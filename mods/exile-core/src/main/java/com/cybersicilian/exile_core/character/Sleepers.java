@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.character;
 import com.cybersicilian.exile.rules.Background;
 import com.cybersicilian.exile.rules.Progress;
 import com.cybersicilian.exile.rules.character.Creation;
+import com.cybersicilian.exile.rules.character.TraitDraw;
 import com.cybersicilian.exile.rules.character.Origin;
 import com.cybersicilian.exile.rules.character.Roster;
 import com.cybersicilian.exile.rules.character.Sheet;
@@ -119,9 +120,14 @@ public final class Sleepers {
         else CharacterNet.openCreation(p, false);
     }
 
+    static TraitDraw draw(ServerPlayer p, Creation.Catalog catalog) {
+        return TraitDraw.deal(catalog, SleeperRegister.get(p.getServer()).drawSeed(p.getUUID()));
+    }
+
     /** Makes a character from the sheet: the waiting body in place, or a new sleeper woken in a fresh body. */
     static void create(ServerPlayer p, Sheet sheet) {
-        Optional<String> problem = Creation.problem(sheet, CharacterTable.catalog());
+        Creation.Catalog catalog = CharacterTable.catalog();
+        Optional<String> problem = draw(p, catalog).problem(sheet, catalog);
         if (problem.isPresent()) {
             Cue.no(p, Why.CHOOSE);   // the sheet names the problem itself (CreationScreen)
             CharacterNet.openCreation(p, awaitingCreation(p));
@@ -255,6 +261,7 @@ public final class Sleepers {
             SkillTable.tree().open(progress);   // the superskills over its head start
             StarterKits.hand(p, CharacterTable.keepsake(origin.id()), "of origin " + origin.id());
         }
+        SleeperRegister.get(p.getServer()).finishDraw(p.getUUID());
     }
 
     /** After any change of character: names, levers, the register saved, and the other mods told. */

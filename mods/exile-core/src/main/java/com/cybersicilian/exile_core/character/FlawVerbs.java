@@ -23,6 +23,8 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -122,7 +124,9 @@ public final class FlawVerbs {
         boolean cramped = TIGHT.contains(p.getUUID()) && !CharacterVerbs.still(p);
         boolean weak = p.getHealth() <= p.getMaxHealth() / 2 && has(p, THIN_BLOODED);
         boolean restless = RESTLESS.contains(p.getUUID());
-        return cramped || weak || restless ? 0.5f : 1f;
+        boolean altitude = has(p, "thin_air") && p.getBlockY() > 128;
+        boolean storm = has(p, "storm_nerves") && p.level().isThundering() && p.level().canSeeSky(p.blockPosition().above());
+        return cramped || weak || restless || altitude || storm ? 0.5f : 1f;
     }
 
     // ---- once a second -----------------------------------------------------------------------------------------------
@@ -130,6 +134,10 @@ public final class FlawVerbs {
     static void tick(ServerPlayer p) {
         if (p.isCreative() || p.isSpectator()) return;
         if (has(p, KINDLED)) burnOn(p);
+        if (has(p, "sun_shy") && p.getItemBySlot(EquipmentSlot.HEAD).isEmpty() && CharacterVerbs.underOpenDay(p))
+            CharacterVerbs.sap(p, false);
+        if (has(p, "tender_soles") && p.getItemBySlot(EquipmentSlot.FEET).isEmpty() && p.onGround()
+                && p.getBlockStateOn().is(BlockTags.MINEABLE_WITH_PICKAXE)) slow(p, 30, 0, true);
         if (has(p, OLD_WOUND) && Sky.wetFromSky(p.level(), p.blockPosition())) slow(p, 60, 0, true);
         if (has(p, AFRAID_OF_THE_DARK) && !com.cybersicilian.exile_core.skills.FeatCalls.steady(p) && p.level().getMaxLocalRawBrightness(BlockPos.containing(p.getEyePosition())) <= DARK_AT) {
             CharacterVerbs.sap(p, true);
@@ -231,6 +239,14 @@ public final class FlawVerbs {
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
+    public void onBreakSpeed(PlayerEvent.BreakSpeed e) {
+        Player p = e.getEntity();
+        if (p.isCreative() || p.isSpectator()) return;
+        if (has(p, "one_track") && !p.getOffhandItem().isEmpty()) e.setNewSpeed(e.getNewSpeed() * 2 / 3);
+        if (has(p, "waterlogged_grip") && p.isUnderWater()) e.setNewSpeed(e.getNewSpeed() / 2);
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
     public void onDig(BlockEvent.BreakEvent e) {
         if (e.isCanceled() || !(e.getPlayer() instanceof ServerPlayer p) || !has(p, SOFT_HANDS)) return;
         if (e.getState().getDestroySpeed(e.getLevel(), e.getPos()) < 0.4f) return;   // grass and leaves are no labour
@@ -267,6 +283,9 @@ public final class FlawVerbs {
     @SubscribeEvent
     public void onHurt(LivingDamageEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || !p.isAlive() || e.getNewDamage() <= 0) return;
+        if (has(p, "blast_shy") && e.getSource().is(DamageTypeTags.IS_EXPLOSION))
+            p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 160, 0, false, false, true));
+        if (has(p, "pin_cushion") && e.getSource().is(DamageTypeTags.IS_PROJECTILE)) slow(p, 80, 0, false);
         if (e.getSource().is(DamageTypeTags.IS_FALL) && has(p, GLASS_BONES)) slow(p, LAME_TICKS, 1, false);
         if (has(p, JUMPY) && !p.isCrouching() && e.getSource().getEntity() instanceof LivingEntity attacker
                 && attacker != p && StrikeVerbs.ready(p, JUMPY)) {

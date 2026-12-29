@@ -11,6 +11,11 @@ Record the build, the action the player changed and whether they could tell why.
 that never influences the choice of route, gear, timing, target or supplies still needs attention.
 See [creation rules](characters.md#boons-and-flaws) for costs, saves and slot limits.
 
+On a fresh sheet count ten distinct options per side after every species and class change.
+Try Roll All, reconnect and reopen. Verify that returning to the same combination restores its offer.
+Complete creation and check the next sleeper has a fresh draw. For each vision trait, try F1,
+window resize, resource reload, Iris on and off, switching characters and disconnecting.
+
 ## Combinations
 
 Use the same world and repeat each test with just one effect removed. Measure damage before armour
@@ -418,6 +423,18 @@ where both routes exist. Include a save and reload halfway through the recovery 
 | Jumpy | `jumpy` | Brace for an incoming strike. Compare stamina with a standing hit and a quick follow-up. |
 | Queasy | `queasy` | Dismount before reaching a fight. Compare strength en route and speed during the first ten seconds on foot. |
 | Vertigo | `vertigo` | Keep a setback from shafts. Compare a deep ledge with a shallow step. |
+| Protanopia | `protanopia` | Compare red wool with green wool, check dark reds against stone and compare their inventory icons. |
+| Deuteranopia | `deuteranopia` | Compare ripe berries with foliage, then check both items on the hotbar. |
+| Tritanopia | `tritanopia` | Compare blue, green and yellow wool in daylight with their inventory icons. |
+| Sun shy | `sun_shy` | Compare attack damage in daylight, under a roof and with a helmet. |
+| Tender soles | `tender_soles` | Walk across stone and soil, then repeat in boots. |
+| Poor swimmer | `poor_swimmer` | Time a crossing swimming and in a boat. |
+| One hand short | `one_track` | Time the same block with a torch in the off hand and again with it empty. |
+| Blast shock | `blast_shy` | Compare a blocked explosion with a damaging one. Check melee damage after eight seconds. |
+| Pinned down | `pin_cushion` | Block an arrow, then take a hit. Time the retreat after each. |
+| Waterlogged grip | `waterlogged_grip` | Mine a submerged block from shore and again underwater. |
+| Storm nerves | `storm_nerves` | Compare recovery under a roof, outside during thunder and in ordinary rain. |
+| Thin air | `thin_air` | Compare stamina recovery at heights 128 and 129. |
 
 ## Species
 

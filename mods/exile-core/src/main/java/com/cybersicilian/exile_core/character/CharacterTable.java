@@ -156,7 +156,7 @@ public final class CharacterTable extends SimpleJsonResourceReloadListener {
                         if (root.has("flaws")) for (JsonElement j : root.getAsJsonArray("flaws")) {
                             JsonObject o = j.getAsJsonObject();
                             Flaw f = new Flaw(str(o, "id"), str(o, "name"), str(o, "text"), effects(o.getAsJsonObject("effects")),
-                                    new LinkedHashSet<>(strings(o, "spares")));
+                                    new LinkedHashSet<>(strings(o, "spares")), str(o, "family"));
                             fl.put(f.id(), f);
                         }
                         if (root.has("feats")) root.getAsJsonObject("feats").entrySet()

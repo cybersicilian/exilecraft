@@ -34,7 +34,8 @@ def check_price(who, effects, flaws, immune):
         price = flaw["effects"]
         adds = set(verbs(price)) - seen
         illness = {key for key, factor in price.get("sickness", {}).items() if factor > 1}
-        if not adds and not illness - immune:
+        modifiers = [m for m in price.get("attributes", []) if m["amount"] < 0]
+        if not adds and not modifiers and not illness - immune:
             raise ValueError(f"{who}: {flaw['id']} has no remaining cost with {sorted(immune)}")
         seen.update(adds)
 
@@ -99,6 +100,9 @@ def audit():
             if (name in DRAWS) != (not grant):
                 raise ValueError(f"{name}: inconsistent class grant")
             for extra in picks(eligible - {price}):
+                families = [flaws[f]["family"] for f in extra if flaws[f].get("family")]
+                if len(families) != len(set(families)):
+                    continue
                 budget = effects.get("trait_points", 0) + cost(extra)
                 charged = frozenset((price, *extra))
                 for mask, count in affordable(grant, budget).items():

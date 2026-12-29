@@ -38,6 +38,7 @@
    null
   ]
  },
+ "more_flaws": {"grid": [4, 3], "cells": ["flaw/protanopia", "flaw/deuteranopia", "flaw/tritanopia", "flaw/sun_shy", "flaw/tender_soles", "flaw/poor_swimmer", "flaw/one_track", "flaw/blast_shy", "flaw/pin_cushion", "flaw/waterlogged_grip", "flaw/storm_nerves", "flaw/thin_air"]},
  "flaws": {
   "grid": [
    5,

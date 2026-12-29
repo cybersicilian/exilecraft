@@ -9,9 +9,14 @@ import java.util.Set;
  *
  * @param spares the species it would never bite (a Cinderborn can't be burn-scarred), by id: they can't take it
  */
-public record Flaw(String id, String name, String text, Effects effects, Set<String> spares) {
+public record Flaw(String id, String name, String text, Effects effects, Set<String> spares, String family) {
+    public Flaw(String id, String name, String text, Effects effects, Set<String> spares) {
+        this(id, name, text, effects, spares, "");
+    }
+
     public Flaw {
         if (id == null || id.isBlank()) throw new IllegalArgumentException("a flaw needs an id");
+        if (family == null) family = "";
         if (effects == null) effects = Effects.NONE;
         spares = spares == null ? Set.of() : Set.copyOf(spares);
     }

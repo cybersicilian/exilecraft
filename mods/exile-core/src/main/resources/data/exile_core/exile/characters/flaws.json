@@ -20,6 +20,18 @@
     {"id": "squeamish", "name": "Squeamish", "text": "Killing an animal up close leaves you sick and weak for 10 seconds.", "effects": {"verbs": ["squeamish"]}},
     {"id": "jumpy", "name": "Jumpy", "text": "You hear phantom foes. Once every 20 seconds a foe's hit costs a dodge roll's stamina. Crouch to brace.", "effects": {"verbs": ["jumpy"]}},
     {"id": "queasy", "name": "Queasy", "text": "Riding makes you weak, and slow for 10 seconds after you step off.", "effects": {"verbs": ["queasy"]}},
-    {"id": "vertigo", "name": "Vertigo", "text": "At the edge of a drop of 10 blocks or more, you can only creep.", "effects": {"verbs": ["vertigo"]}, "spares": ["myrmid"]}
+    {"id": "vertigo", "name": "Vertigo", "text": "At the edge of a drop of 10 blocks or more, you can only creep.", "effects": {"verbs": ["vertigo"]}, "spares": ["myrmid"]},
+    {"id": "protanopia", "name": "Protanopia", "text": "Deep reds look dark. Reds and greens are hard to tell apart. Menus keep their colors.", "effects": {"verbs": ["protanopia"]}, "family": "color_vision"},
+    {"id": "deuteranopia", "name": "Deuteranopia", "text": "Greens and reds look similar in the world. Menus keep their colors.", "effects": {"verbs": ["deuteranopia"]}, "family": "color_vision"},
+    {"id": "tritanopia", "name": "Tritanopia", "text": "Blues can look green and yellows can look pink. Menus keep their colors.", "effects": {"verbs": ["tritanopia"]}, "family": "color_vision"},
+    {"id": "sun_shy", "name": "Sun shy", "text": "Direct sunlight weakens you unless you wear headgear.", "effects": {"verbs": ["sun_shy"]}, "spares": ["duskfolk", "ringtail", "aurochs"]},
+    {"id": "tender_soles", "name": "Tender soles", "text": "Walking barefoot on stone slows you. Wear boots or take a dirt path.", "effects": {"verbs": ["tender_soles"]}, "spares": ["coilkin", "mantlefolk", "myrmid"]},
+    {"id": "poor_swimmer", "name": "Poor swimmer", "text": "You swim 30% slower. Take a boat across open water.", "effects": {"attributes": [{"attribute": "neoforge:swim_speed", "amount": -0.3, "operation": "add_multiplied_total"}]}, "spares": ["wrought"]},
+    {"id": "one_track", "name": "One hand short", "text": "You break blocks a third slower while holding something in your off hand.", "effects": {"verbs": ["one_track"]}},
+    {"id": "blast_shy", "name": "Blast shock", "text": "A blast that hurts you leaves you weak for 8 seconds.", "effects": {"verbs": ["blast_shy"]}},
+    {"id": "pin_cushion", "name": "Pinned down", "text": "A projectile that hurts you slows you for 4 seconds.", "effects": {"verbs": ["pin_cushion"]}, "spares": ["myrmid"]},
+    {"id": "waterlogged_grip", "name": "Waterlogged grip", "text": "You break blocks half as fast with your head underwater.", "effects": {"verbs": ["waterlogged_grip"]}},
+    {"id": "storm_nerves", "name": "Storm nerves", "text": "Your stamina recovers half as fast under an open sky during thunderstorms.", "effects": {"verbs": ["storm_nerves"]}},
+    {"id": "thin_air", "name": "Thin air", "text": "Above 128 blocks of elevation your stamina recovers half as fast.", "effects": {"verbs": ["thin_air"]}}
   ]
 }

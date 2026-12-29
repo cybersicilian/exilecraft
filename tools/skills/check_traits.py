@@ -151,7 +151,7 @@ def main():
         if not ok:
             wrong.append(what)
 
-    # Only the original class boons pair off with backgrounds. CharacterNet sends every active non-knack.
+    # Only the original class boons pair off with backgrounds. Every active non-knack is eligible for the draw.
     class_boons = {f["id"] for f in load("feats/feats.json")["feats"]}
     feats = {}
     for feat in active_feats(DATA):

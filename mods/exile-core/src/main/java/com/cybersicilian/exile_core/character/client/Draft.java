@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.character.client;
 import com.cybersicilian.exile.rules.Naming;
 import com.cybersicilian.exile.rules.character.Appearance;
 import com.cybersicilian.exile.rules.character.TraitRules;
+import com.cybersicilian.exile.rules.character.TraitDraw;
 import com.cybersicilian.exile.rules.character.DialogueTags;
 import com.cybersicilian.exile.rules.character.Garment;
 import com.cybersicilian.exile.rules.character.Sheet;
@@ -50,6 +51,8 @@ final class Draft {
     /** The origin: the Background page's pick, the life before the pod; null when the view offers none. */
     OriginLine origin;
     final Set<String> boons = new LinkedHashSet<>(), flaws = new LinkedHashSet<>();
+    List<Line> offeredBoons, offeredFlaws;
+
     Appearance look;
     /** What a species without hair took off the look, for the next that has it. */
     private final Map<String, Appearance.Pick> shed = new HashMap<>();
@@ -73,6 +76,7 @@ final class Draft {
         species = view.species().isEmpty() ? null : view.species().get(0);
         background = view.backgrounds().isEmpty() ? null : view.backgrounds().get(0);
         origin = view.origins().isEmpty() ? null : view.origins().get(0);
+        refreshTraits();
         look = kit().roll(speciesId(), rng);
         redress();
         name = rollNameFor();
@@ -89,6 +93,14 @@ final class Draft {
 
     String speciesId() { return species == null ? "" : species.id(); }
 
+    private void refreshTraits() {
+        offeredBoons = TraitDraw.choices(view.feats(), Line::id, background == null ? "" : background.boon(), id -> false);
+        offeredFlaws = TraitDraw.choices(view.flaws(), Line::id, classFlaw(background),
+                id -> species != null && species.spared().contains(id));
+        boons.removeIf(id -> !known(offeredBoons, id));
+        flaws.removeIf(id -> !known(offeredFlaws, id));
+    }
+
     void species(String id) {
         String from = speciesId();
         Appearance whole = look;
@@ -96,8 +108,7 @@ final class Draft {
             if (whole.pick(slot).isNone()) whole = whole.with(slot, shed.getOrDefault(slot, Appearance.Pick.NONE));
         }
         species = view.species().stream().filter(s -> s.id().equals(id)).findFirst().orElse(species);
-        if (species != null) flaws.removeAll(species.spared());
-        flaws.remove(classFlaw(background));
+        refreshTraits();
         for (String slot : kit().form(speciesId()).bare()) shed.put(slot, whole.pick(slot));
         look = kit().become(whole, from, speciesId(), rng);
         renameIfRolled();
@@ -125,8 +136,7 @@ final class Draft {
 
     void background(String id) {
         background = view.backgrounds().stream().filter(b -> b.id().equals(id)).findFirst().orElse(background);
-        flaws.remove(classFlaw(background));
-        boons.remove(background.boon());
+        refreshTraits();
         redress();
     }
 
@@ -238,11 +248,10 @@ final class Draft {
         if (!view.origins().isEmpty()) origin = view.origins().get(rng.nextInt(view.origins().size()));
         flaws.clear();
         boons.clear();
-        List<Line> flawPool = new ArrayList<>(view.flaws());
-        flawPool.removeIf(f -> !open(f.id()));
+        refreshTraits();
+        List<Line> flawPool = new ArrayList<>(offeredFlaws);
         Collections.shuffle(flawPool, rng);
-        List<Line> boonPool = new ArrayList<>(view.feats());
-        boonPool.removeIf(f -> background != null && f.id().equals(background.boon()));
+        List<Line> boonPool = new ArrayList<>(offeredBoons);
         Collections.shuffle(boonPool, rng);
         TraitRules.Roll roll = view.traits().roll(budget(), boonPool.stream().map(Line::id).toList(), view.maxBoons(),
                 flawPool.stream().map(Line::id).toList(), view.maxFlaws());
@@ -279,12 +288,7 @@ final class Draft {
     /** Takes a boon or flaw, or drops it when it is taken. */
     void toggle(boolean boon, String id) {
         Set<String> set = boon ? boons : flaws;
-        if (!set.remove(id) && closed(boon, id) == null) set.add(id);
-    }
-
-    /** Whether a flaw is neither the background's own nor one the species is spared. */
-    private boolean open(String flaw) {
-        return (background == null || !classFlaw(background).equals(flaw)) && (species == null || !species.spared().contains(flaw));
+        if (!set.remove(id) && known(boon ? offeredBoons : offeredFlaws, id) && closed(boon, id) == null) set.add(id);
     }
 
     /** What stops the sheet now, as a lang key suffix, or null when it can be woken. */
@@ -298,8 +302,8 @@ final class Draft {
         // The server's own checks (Creation.problem) that the picks above don't already rule out: a sheet it refuses
         // comes back as a fresh creation screen, so the sheet says so here first instead of losing every pick.
         if (!Garment.PLACES.containsAll(clothes.keySet()) || !clothes.values().stream().allMatch(Garment::wellFormed)) return "clothes";
-        if (boons.size() > view.maxBoons() || boons.stream().anyMatch(b -> !known(view.feats(), b) || "background".equals(closed(true, b)))) return "boon";
-        if (flaws.size() > view.maxFlaws() || flaws.stream().anyMatch(f -> !known(view.flaws(), f) || !open(f))) return "flaw";
+        if (boons.size() > view.maxBoons() || boons.stream().anyMatch(b -> !known(offeredBoons, b))) return "boon";
+        if (flaws.size() > view.maxFlaws() || flaws.stream().anyMatch(f -> !known(offeredFlaws, f))) return "flaw";
         return null;
     }
 

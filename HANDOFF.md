@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-29 · [#3813](https://github.com/cybersicilian/exilecraft/issues/3813)** · Creation draws 10 boons and 10 flaws. Twelve new flaws. Pair Rules and Core (creation_view v3) in #3798. Focused Java 21, 40 tests and 21,156 offline rolls passed.
+
 **2026-12-29 · [WATUT previews](docs/cave-effects.md#watut-screen-previews) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Both profiles avoid repeated screen capture allocations. Verify first use, reopen and rejoin in game.
 
 **2026-12-29 · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Pair nearby, Ledger and trade v2 from the latest interaction-lag receipt. Run batchCandidatesPreserveOrdinaryMatches. Check both inventories, stump, locks, Research, rapid offers (#3801), arena protections, Catalogue and XP.
@@ -156,6 +158,8 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 [28 December checks for towns, quest marks, bladder, meadow art, households, Veil, Ponder and crafting](docs/handoff/checks-2026-12-28-towns.md)
 
 ## Triage
+
+- Human, S, #3813 — Verify draws on reconnect, class changes and Roll All, then test vision filters with Iris.
 
 - Human, S, #3812 — Confirm the full resident roll, vacancies and growth hints at a charter and a generated settlement.
 - Human, S, #3811 — Run both paper tests on an improvised line, then check train, air, inscriber and crown credit in Survival.
@@ -290,6 +294,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3813](https://github.com/cybersicilian/exilecraft/issues/3813) — Run [creation trials](docs/creation-playtests.md#flaws) including paired rejection of unoffered traits, character switches, resize and reload.
 
 - [#3812](https://github.com/cybersicilian/exilecraft/issues/3812) — Run GrowthReportTest, TownsfolkArrivalTest and TownLedgerGameTest. Check the roll beyond 60 residents, bare cork and Census Board shortcuts, a first farmer, food, mood and tier changes.
 - [#3811](https://github.com/cybersicilian/exilecraft/issues/3811) — Check late-act events and trial feedback in the combined game. Cover legacy saves, multiplayer, interrupted deliveries and ending gates.
@@ -469,6 +475,8 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 ## Decisions
 
+- #3813 · Keep the draw seed through reconnects until successful creation. Exclude class grants and species immunities. Limit color vision variants to one per draw. Preserve level-up and point costs.
+
 - [#3794](docs/progression/DESIGN-CALLS.md#household-progression-2026-12-28-3794) — Keep first necessities local. Share joinery across trades and mechanize repeat work.
 
 - [#3784](https://github.com/cybersicilian/exilecraft/issues/3784) — Apply the sail default once after config load using the active GL driver. This covers existing and fixed tiers before login and preserves later edits.
@@ -480,6 +488,8 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - [December 27 and earlier decisions](docs/handoff/earlier-checks-and-decisions-2026-12-28.md#earlier-decisions).
 
 ## Deltas
+
+- **2026-12-29 07:53 MST** · codex-mcp-client · `h-ed6180` — Character creation draws ten eligible boons and ten flaws from 356 and 32. **Next:** Pair Rules and Core in .9. **Issues:** opened #3813.
 
 - **2026-12-29 06:42 MST** · codex-mcp-client · `h-c45dae` — #3804 #3798 Food UI 681bb15796 separates labels and shows Cal on hover. **Next:** Check paired .9 HUD, full and half servings and Meals.
 

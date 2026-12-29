@@ -1233,7 +1233,7 @@
   "exile_core.creation.next": "Next",
   "exile_core.creation.roll_all": "Roll all",
   "exile_core.creation.turn": "Drag to turn",
-  "exile_core.creation.traits_text": "Two dots mean 2 points. Each pick uses 1 slot.",
+  "exile_core.creation.traits_text": "Choose from your draw. Two dots cost or give 2 points. Each pick uses 1 slot.",
   "exile_core.creation.home": "Home",
   "exile_core.creation.home_none": "No town known yet",
   "exile_core.creation.home_text": "Your hometown appears on your map. Its residents start friendly.",

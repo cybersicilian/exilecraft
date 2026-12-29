@@ -43,6 +43,7 @@ public final class CharacterClient {
         });
         LookBaker.init();
         CharacterSenses.init();
+        ColorVision.init(modBus);
         SpeciesTrails.init();
     }
 

@@ -6,6 +6,7 @@ import com.cybersicilian.exile.rules.Feats;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.character.Appearance;
 import com.cybersicilian.exile.rules.character.Creation;
+import com.cybersicilian.exile.rules.character.TraitDraw;
 import com.cybersicilian.exile.rules.character.DialogueTags;
 import com.cybersicilian.exile.rules.character.Effects;
 import com.cybersicilian.exile.rules.character.Flaw;
@@ -20,7 +21,6 @@ import com.cybersicilian.exile_core.net.ToClient;
 import com.cybersicilian.exile_core.skills.SkillTable;
 import io.netty.buffer.ByteBuf;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.List;
@@ -302,7 +302,7 @@ public final class CharacterNet {
                         (msg, ctx) -> ctx.enqueueWork(() -> com.cybersicilian.exile_core.character.client.CharacterClient.open(msg)));
                 r.playToClient(Slots.TYPE, Slots.CODEC,
                         (msg, ctx) -> ctx.enqueueWork(() -> com.cybersicilian.exile_core.character.client.DoorSlots.remember(msg.roster())));
-                e.registrar("2").playToClient(CreationView.TYPE, CreationView.CODEC,
+                e.registrar("3").playToClient(CreationView.TYPE, CreationView.CODEC,
                         (msg, ctx) -> ctx.enqueueWork(() -> com.cybersicilian.exile_core.character.client.CharacterClient.open(msg)));
                 r.playToClient(RegisterView.TYPE, RegisterView.CODEC,
                         (msg, ctx) -> ctx.enqueueWork(() -> com.cybersicilian.exile_core.character.client.CharacterClient.open(msg)));
@@ -316,7 +316,7 @@ public final class CharacterNet {
                 r.playToClient(Slots.TYPE, Slots.CODEC, (msg, ctx) -> {});
                 r.playToClient(Faces.TYPE, Faces.CODEC, (msg, ctx) -> {});
                 r.playToClient(Rules.TYPE, Rules.CODEC, (msg, ctx) -> {});
-                e.registrar("2").playToClient(CreationView.TYPE, CreationView.CODEC, (msg, ctx) -> {});
+                e.registrar("3").playToClient(CreationView.TYPE, CreationView.CODEC, (msg, ctx) -> {});
                 r.playToClient(RegisterView.TYPE, RegisterView.CODEC, (msg, ctx) -> {});
             }
             r.configurationToServer(Arrival.TYPE, Arrival.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
@@ -382,13 +382,11 @@ public final class CharacterNet {
         for (Background b : SkillTable.backgrounds().values()) backgrounds.add(new BackgroundLine(b.id(), b.name(),
                 b.group().id(), headStart(b), b.kitText(), b.flaw(), b.flawText(), b.boon(), boonText(b),
                 CharacterTable.clothes(b.id())));
-        List<Line> feats = new ArrayList<>();
-        for (Feats.Feat f : SkillTable.feats().values()) feats.add(trait(f.id(), f.name(), f.text()));
-        List<Line> flaws = new ArrayList<>();
-        for (Flaw f : CharacterTable.flaws().values()) if (f.pickable()) flaws.add(trait(f.id(), f.name(), f.text()));
-        Comparator<Line> shown = Comparator.comparingInt(l -> CharacterTable.traitOrder(l.id()));
-        feats.sort(shown);
-        flaws.sort(shown);
+        TraitDraw draw = Sleepers.draw(p, CharacterTable.catalog());
+        List<Line> feats = draw.boons().stream().map(SkillTable.feats()::get)
+                .map(f -> trait(f.id(), f.name(), f.text())).toList();
+        List<Line> flaws = draw.flaws().stream().map(CharacterTable.flaws()::get)
+                .map(f -> trait(f.id(), f.name(), f.text())).toList();
         List<OriginLine> origins = new ArrayList<>();
         for (Origin o : CharacterTable.origins().values()) origins.add(new OriginLine(o.id(), o.name(), o.text(),
                 skills(o.headStart()), o.keepsakeText()));

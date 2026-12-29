@@ -273,15 +273,13 @@ traits!)". So:
   the Species list and as icon rows under its name on the sheet; hovering one writes it out under the figure.
 - **The Traits page is one table** (`client/TraitTable`): a row per trait group, its boons left of the rule and its
   flaws right of it, each as its icon; the name and what it does wait on hover. Above it the **trait points as coins**
-  (gold free, hollow spent on a boon, red past the budget) and each column's slots taken (Boons 1/2). A trait the
-  background gives is framed with the background's mark at its corner; one that can't be taken now is faded, and the
-  hover says why (the background gives it, the species can't take it, no free slot).
+  (gold free, hollow spent on a boon, red past the budget) and each column's slots taken (Boons 1/2). The class grants appear on the sheet. Optional choices fade when both slots are occupied.
 - **The sheet's Traits block** shows the same coins, then every boon and flaw the sleeper will have: the background's
   (marked), those taken (click to drop), and a dotted slot for each still free (click to turn to the Traits page).
 
 The groups are `exile/characters/trait_groups.json` (Body, Senses, Moving, Combat, Stealth, Beasts, Daily life), shared by
 boons and flaws so each row sets a group's gains against its costs. Every active feat in `exile/feats/` except a knack
-is a creation boon, including entries in `written.json` without `deferred`. Each needs one group and its own
+can be drawn as a creation boon, including entries in `written.json` without `deferred`. Each needs one group and its own
 `perk/<id>` sprite. Run `python3 tools/skills/check_traits.py` and `python3 tools/skills/skill_icons.py --check`
 to check group membership and the shipped art.
 
@@ -650,6 +648,17 @@ text under the figure. Any species may still take any background.
 Ian, 2 Dec 2026: "more unique and interesting boons and penalties … that are more balanced. Same with races and classes."
 
 [Playtest each creation choice](creation-playtests.md) with a matched character on the same route.
+
+**The draw.** Each new sleeper gets ten boons and ten flaws to choose from. Take up to two of each.
+The class already supplies its own traits. Changing class or species replaces ineligible options from the
+same shuffled order, dropping a pick if it leaves the offer. Roll All picks from the current combination’s draw.
+Reopening, reconnecting and reloading the same data preserve the draw. Completing the sleeper consumes it.
+Custom packs with fewer eligible entries show all they have. Level-up drafts are independent.
+
+The server saves a pending seed per account in the world register. TraitDraw reconstructs the same order
+to check submitted sheets. A flaw family supplies at most one variant. The three color vision variants
+use an approximate world filter before the HUD. Menus and item icons keep their usual colors.
+See [the individual trials](creation-playtests.md#flaws) for the full list.
 
 **One slot per choice.** Two dots mark a two-point trait. **Packrat**, **Last Stand** and **Idle Mending**
 cost two points each. **Nearsighted** and **Butterfingers** give two each. Everything else costs or gives one.

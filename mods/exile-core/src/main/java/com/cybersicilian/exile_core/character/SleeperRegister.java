@@ -28,6 +28,20 @@ public final class SleeperRegister extends SavedData {
     public static final String NAME = "exile_core_sleepers";
 
     private final Map<UUID, Roster> rosters = new HashMap<>();
+    private final Map<UUID, Long> pendingDraws = new HashMap<>();
+
+    long drawSeed(UUID account) {
+        return pendingDraws.computeIfAbsent(account, key -> {
+            setDirty();
+            return java.util.concurrent.ThreadLocalRandom.current().nextLong();
+        });
+    }
+
+    void finishDraw(UUID account) {
+        pendingDraws.remove(account);
+        setDirty();
+    }
+
     /** What each character last wore in its vanity places ({@link SleeperClothes}), saved on its line for the door cards. */
     private final Map<UUID, CompoundTag> clothes = new HashMap<>();
     /** How many sleepers an account may keep here, as the server config stood when last seen. */
@@ -112,6 +126,8 @@ public final class SleeperRegister extends SavedData {
         rosters.forEach((account, roster) -> {
             CompoundTag r = rosterTag(roster);
             r.putUUID("account", account);
+            Long draw = pendingDraws.get(account);
+            if (draw != null) r.putLong("trait_draw", draw);
             list.add(r);
         });
         tag.put("rosters", list);
@@ -133,6 +149,7 @@ public final class SleeperRegister extends SavedData {
             }
             if (r.hasUUID("awake")) roster.wake(r.getUUID("awake"));
             reg.rosters.put(r.getUUID("account"), roster);
+            if (r.contains("trait_draw", Tag.TAG_LONG)) reg.pendingDraws.put(r.getUUID("account"), r.getLong("trait_draw"));
         }
         return reg;
     }

@@ -16,10 +16,9 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 
 /**
- * The Traits page's choices (docs/characters.md, The creation sheet): every boon and flaw as its icon in one table, a
+ * The Traits page's choices (docs/characters.md, The creation sheet): the current draw of boons and flaws in one table, a
  * row per trait group (Body, Senses...) with the group's boons left of the rule and its flaws right of it, under the
- * trait points. Click an icon to take or drop it; its name and what it does are written under the figure on hover. A
- * trait the background gives is framed and carries the background's mark; one that can't be taken now is faded.
+ * trait points. Click an icon to take or drop it; its name and what it does are written under the figure on hover. A full column fades its untaken choices.
  */
 final class TraitTable {
     private static final int CELL = Icon.SIZE + 2, PURSE = 14, HEAD = 14, RULE = 5, COIN = 8;
@@ -31,6 +30,7 @@ final class TraitTable {
     private record Group(Component name, int y, int h) {}
 
     private final Draft draft;
+    private List<Line> laidOutBoons, laidOutFlaws;
     private final List<Cell> cells = new ArrayList<>();
     private final List<Group> groups = new ArrayList<>();
     private int x, y, w, h, scroll, total, boonX, flawX;
@@ -53,10 +53,12 @@ final class TraitTable {
 
     /** Lays the groups out in the order the view lists their traits, each as many icon rows as its longer side needs. */
     private void layout(Font font) {
+        laidOutBoons = draft.offeredBoons;
+        laidOutFlaws = draft.offeredFlaws;
         cells.clear();
         groups.clear();
         List<String> order = new ArrayList<>();
-        for (List<Line> side : List.of(draft.view.feats(), draft.view.flaws())) {
+        for (List<Line> side : List.of(draft.offeredBoons, draft.offeredFlaws)) {
             for (Line l : side) if (!order.contains(l.group())) order.add(l.group());
         }
         int labelW = 0;
@@ -78,7 +80,7 @@ final class TraitTable {
     /** Places one side of a group in rows of {@code cols} from {@code ry}, and says how many rows it took. */
     private int lay(boolean boon, String group, int at, int cols, int ry) {
         int i = 0;
-        for (Line l : boon ? draft.view.feats() : draft.view.flaws()) {
+        for (Line l : boon ? draft.offeredBoons : draft.offeredFlaws) {
             if (!l.group().equals(group)) continue;
             cells.add(new Cell(boon, l.id(), at + i % cols * CELL, ry + i / cols * CELL));
             i++;
@@ -93,6 +95,7 @@ final class TraitTable {
     }
 
     void render(GuiGraphics g, Font font, int mx, int my) {
+        if (laidOutBoons != draft.offeredBoons || laidOutFlaws != draft.offeredFlaws) layout(font);
         g.drawString(font, Component.translatable("exile_core.creation.trait_points"), x, y + 2, INK, false);
         purse(g, font, draft, x + w - purseWidth(font, draft), y + 2);
         int hy = y + PURSE;
@@ -116,22 +119,20 @@ final class TraitTable {
             if (cy + CELL <= top || cy >= bottom) continue;
             boolean on = (c.boon() ? draft.boons : draft.flaws).contains(c.id());
             String why = draft.closed(c.boon(), c.id());
-            boolean own = "background".equals(why);
             boolean over = inside && mx >= c.x() && mx < c.x() + CELL && my >= cy && my < cy + CELL;
             if (over) hovered = (c.boon() ? "boon:" : "flaw:") + c.id();
             if (on || over) g.fill(c.x(), cy, c.x() + CELL, cy + CELL, PAPER_SHADE);
-            if (on || own) frame(g, c.x(), cy, c.boon() ? GOLD : RED_INK);
+            if (on) frame(g, c.x(), cy, c.boon() ? GOLD : RED_INK);
             Icon icon = c.boon() ? Icon.boon(c.id()) : Icon.flaw(c.id());
-            if (own) icon = icon.badged(Icon.background(draft.background.id()));
             icon.draw(g, c.x() + 1, cy + 1);
-            if (!own && draft.view.traits().value(c.id()) == 2) {
+            if (draft.view.traits().value(c.id()) == 2) {
                 // A pair of pips on the lower edge marks two points without adding a slot.
                 int right = c.x() + CELL - 1, bottomEdge = cy + CELL - 1;
                 g.fill(right - 7, bottomEdge - 4, right, bottomEdge, PAPER);
                 g.fill(right - 6, bottomEdge - 3, right - 4, bottomEdge - 1, INK);
                 g.fill(right - 3, bottomEdge - 3, right - 1, bottomEdge - 1, INK);
             }
-            if (why != null && !own) g.fill(c.x() + 1, cy + 1, c.x() + CELL - 1, cy + CELL - 1, 0x99EADCB8);
+            if (why != null) g.fill(c.x() + 1, cy + 1, c.x() + CELL - 1, cy + CELL - 1, 0x99EADCB8);
         }
         g.disableScissor();
         if (maxScroll() > 0) {   // a thin rule shows where in the table the page is
