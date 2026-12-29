@@ -2085,26 +2085,8 @@
      ]
     }
    },
-   {
-    "exile_wilderness:block/wild_garden": {
-     "ramps": [
-      "biomass",
-      "flickerroot",
-      "mole_skin"
-     ],
-     "cut": true
-    }
-   },
-   {
-    "exile_wilderness:block/wild_garden_ripe": {
-     "ramps": [
-      "biomass",
-      "cinderbloom",
-      "flickerroot"
-     ],
-     "cut": true
-    }
-   }
+   {},
+   {}
   ]
  },
  "sweep_blocks": {

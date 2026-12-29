@@ -1,10 +1,40 @@
 {
   "variants": {
-    "ripe=false": {
+    "kind=windy,ripe=false": {
       "model": "exile_wilderness:block/wild_garden"
     },
-    "ripe=true": {
+    "kind=windy,ripe=true": {
       "model": "exile_wilderness:block/wild_garden_ripe"
+    },
+    "kind=arid,ripe=false": {
+      "model": "exile_wilderness:block/wild_garden_arid"
+    },
+    "kind=arid,ripe=true": {
+      "model": "exile_wilderness:block/wild_garden_arid_ripe"
+    },
+    "kind=shaded,ripe=false": {
+      "model": "exile_wilderness:block/wild_garden_shaded"
+    },
+    "kind=shaded,ripe=true": {
+      "model": "exile_wilderness:block/wild_garden_shaded_ripe"
+    },
+    "kind=soggy,ripe=false": {
+      "model": "exile_wilderness:block/wild_garden_soggy"
+    },
+    "kind=soggy,ripe=true": {
+      "model": "exile_wilderness:block/wild_garden_soggy_ripe"
+    },
+    "kind=frost,ripe=false": {
+      "model": "exile_wilderness:block/wild_garden_frost"
+    },
+    "kind=frost,ripe=true": {
+      "model": "exile_wilderness:block/wild_garden_frost_ripe"
+    },
+    "kind=tropical,ripe=false": {
+      "model": "exile_wilderness:block/wild_garden_tropical"
+    },
+    "kind=tropical,ripe=true": {
+      "model": "exile_wilderness:block/wild_garden_tropical_ripe"
     }
   }
 }

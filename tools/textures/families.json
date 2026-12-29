@@ -179,6 +179,7 @@
   "marble_vein": ["5d6068", "787b84", "9497a0", "b0b3bb", "cccdd2"]
  },
  "elsewhere": [
+  {"glob": "mods/exile-wilderness/*/textures/block/wild_garden*.png", "by": "tools/textures/gardens.py (#2494)"},
   {"glob": "mods/exile-core/*/textures/block/bloom/*.png", "by": "tools/textures/meadow.py (seasonal flowers, #1781)"},
   {"glob": "mods/exile-core/*/textures/block/mechanisms/*.png", "by": "tools/textures/mechanism_faces.py"},
   {"glob": "mods/exile-tinkers/*/textures/block/lapidary_wheel_*.png", "by": "tools/textures/lapidary_wheel.py"},
