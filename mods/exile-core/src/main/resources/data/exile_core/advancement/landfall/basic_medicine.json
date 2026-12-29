@@ -2,7 +2,7 @@
   "parent": "exile_core:landfall/awake",
   "display": {
     "icon": {
-      "id": "exile_core:dried_herbs"
+      "id": "exile_core:bandage"
     },
     "title": {
       "translate": "exile_core.adv.landfall.basic_medicine"

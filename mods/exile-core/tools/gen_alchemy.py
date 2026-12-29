@@ -304,6 +304,12 @@ alchemy_organs.add(eff, ING, set(E))
 ORGANS = set(E)  # the organ wave keeps its spots too; First Aid's medicines (#1796) settle around it
 alchemy_more.medicines(eff)
 alchemy_more.afflictions(eff)  # holy water (#3060) settles after the medicines
+# Keep learned routes fixed. Field remedies settle around all earlier waves.
+ESTABLISHED = set(E)
+# Clay reach 6.5. Raw yarrow and both other herbs fully ground land within this field alone.
+eff("fever_tonic", D, 0, ["yarrow", "meadowsweet", "chime_lily"], "Fever tonic",
+    "Cures infection and pauses infection buildup in open wounds for 5 minutes",
+    instant="cure_infection", seconds=300, custom=True, at=(-2.65, 5.65))
 BASES = alchemy_more.BASES
 
 # ---------------------------------------------------------------- positions (in 3D; alchemy_place.py)
@@ -417,7 +423,7 @@ def curdles_for(m):
 
 
 pos, chosen = {}, {}
-order = sorted(E, key=lambda i: (i not in SETTLED, i not in HEXALIA, i not in REAGENTS, i not in ORGANS, E[i]["act"], list(E).index(i)))
+order = sorted(E, key=lambda i: (i not in ESTABLISHED, i not in SETTLED, i not in HEXALIA, i not in REAGENTS, i not in ORGANS, E[i]["act"], list(E).index(i)))
 groups = {"inner": [i for i in order if map_of(i) in ("water", "tincture", "resonant")],
           "oil": [i for i in order if map_of(i) == "oil"], **{b: [i for i in order if map_of(i) == b] for b in BASES}}
 for ids in groups.values():

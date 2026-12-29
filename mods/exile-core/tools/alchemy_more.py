@@ -79,7 +79,7 @@ def add(eff, ing):
         instant="ruddle", at=(-7.2, -7.2))
 
     # -- the body and its needs (water, tincture)
-    eff("purging_draught", D, 1, ["yarrow", "bone_ash"], "Purging draught", "Clears poison and venom", instant="purge")
+    eff("purging_draught", D, 1, ["yarrow", "bone_ash"], "Purging draught", "Cures food poisoning and clears Poison and Wither", instant="purge")
     eff("vigil_draught", D, 1, ["coffee_beans", "nightlace"], "Vigil draught",
         "Holds off the need to sleep through one night; you sleep longer the next", seconds=600, custom=True)
     eff("clearbreath_draught", D, 3, ["kelp", "lichen"], "Clearbreath draught",

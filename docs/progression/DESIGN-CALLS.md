@@ -1,5 +1,9 @@
 # Design calls from the progression ledger
 
+## Field medicine (2026-12-28, #3795)
+
+Keep each wild herb useful both at the wound and at the cauldron. One dose per illness halves the time left and eases symptoms. The dose follows the patient across saves so a stack of flowers cannot replace full cures. Yarrow, meadowsweet and chime lily together also make Fever tonic in the clay cauldron. It clears infection and buys time to dress open wounds. [Sources, effects and preparation](../systems/body.md#field-medicine).
+
 ## Personal quest destinations (#3797, 2026-12-28)
 
 The open atlas shows up to three destinations in the current world. Letters carry a seal until

@@ -31,6 +31,15 @@ public record BodyPenalties(
             new BodyPenalties(0, 1, 1, 1, 1, 1, 1, true, true, false, false, false);
 
     public static BodyPenalties of(BodyHealth body, Set<Sickness> sick, BodyConfig cfg) {
+        return of(body, sick, cfg, Set.of());
+    }
+
+    /** Field care halves only this illness's losses. Other causes of nausea and injuries still count. */
+    public static BodyPenalties of(BodyHealth body, Sicknesses sick, BodyConfig cfg) {
+        return of(body, sick.current(), cfg, sick.eased());
+    }
+
+    private static BodyPenalties of(BodyHealth body, Set<Sickness> sick, BodyConfig cfg, Set<Sickness> care) {
         double head = body.injury(BodyPart.HEAD);
         double torso = body.injury(BodyPart.TORSO);
         double arms = (body.injury(BodyPart.LEFT_ARM) + body.injury(BodyPart.RIGHT_ARM)) / 2;
@@ -42,10 +51,12 @@ public record BodyPenalties(
         double speed = 1 - cfg.legSpeedMax() * legs;
         boolean nausea = false;
         for (Sickness s : sick) {
-            if (s.slowsHealing) healing *= cfg.sickHealingFactor();
-            if (s.drainsStamina) stamina *= cfg.sickStaminaFactor();
-            if (s.slows) speed *= cfg.sickSpeedFactor();
-            nausea |= s.nausea;
+            boolean eased = care.contains(s);
+            double severity = eased ? 0.5 : 1;
+            if (s.slowsHealing) healing *= 1 - severity * (1 - cfg.sickHealingFactor());
+            if (s.drainsStamina) stamina *= 1 - severity * (1 - cfg.sickStaminaFactor());
+            if (s.slows) speed *= 1 - severity * (1 - cfg.sickSpeedFactor());
+            nausea |= s.nausea && !eased;
         }
         boolean legBroken = body.broken(BodyPart.LEFT_LEG) || body.broken(BodyPart.RIGHT_LEG);
         boolean armBroken = body.broken(BodyPart.LEFT_ARM) || body.broken(BodyPart.RIGHT_ARM);

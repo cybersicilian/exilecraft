@@ -35,9 +35,9 @@ public final class BodyInit {
             ATTACHMENTS.register("body", () -> AttachmentType.serializable(BodyData::new).build());
 
     public static final DeferredItem<Item> BANDAGE = ITEMS.registerItem("bandage",
-            p -> new TreatmentItem(p, Treatment.BANDAGE), new Item.Properties().stacksTo(16));
+            p -> new TreatmentItem.Dressing(p, Treatment.BANDAGE), new Item.Properties().stacksTo(16));
     public static final DeferredItem<Item> SPLINT = ITEMS.registerItem("splint",
-            p -> new TreatmentItem(p, Treatment.SPLINT), new Item.Properties().stacksTo(8));
+            p -> new TreatmentItem.Dressing(p, Treatment.SPLINT), new Item.Properties().stacksTo(8));
     /** Clicks with the radiation dose where it is held (#1033). */
     public static final DeferredItem<Item> GEIGER_COUNTER = ITEMS.registerItem("geiger_counter",
             GeigerCounterItem::new, new Item.Properties().stacksTo(1));

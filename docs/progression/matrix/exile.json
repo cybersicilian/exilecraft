@@ -22,7 +22,7 @@
           "role": "Hunger is calories and a stomach, waste is a meter, sickness and adrenaline change what the body can do: the need every food and medicine mod answers.",
           "takes": [
             {"from": "exile_core:food", "via": "hook", "what": "calories and spoilage"},
-            {"from": "exile_core:alchemy", "via": "hook", "what": "draughts and flasks treat sickness and change what the body can do"},
+            {"from": "exile_core:alchemy", "via": "hook", "what": "field herbs ease infection, food poisoning and lung sickness. Fever tonic cures infection and pauses wound buildup. Other draughts and flasks treat sickness and change what the body can do"},
             {"from": "exile_core:climate", "via": "hook", "what": "heat and cold reach the body"}
           ]},
         "food": {"name": "Food: calories and spoilage", "pillar": "survive", "act": 0,

@@ -12,7 +12,6 @@ import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.world.RoomClimates;
 import java.util.Map;
-import java.util.Set;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -109,7 +108,8 @@ public final class BodyEvents {
                     }
                 }
             }
-            if (d.wounds.tick(body, 1, ExileBody.cfg(), () -> Characters.sicknessScale(player, Sickness.INFECTION))) {
+            if (d.wounds.tick(body, 1, ExileBody.cfg(), () ->
+                    SicknessSources.warded(player, Sickness.INFECTION) ? 0 : Characters.sicknessScale(player, Sickness.INFECTION))) {
                 ExileBody.sicken(player, Sickness.INFECTION);
             }
             double since = (now - d.lastHurtTick) / 20.0;
@@ -120,9 +120,8 @@ public final class BodyEvents {
         for (Sickness s : d.sicknesses.tick(1)) {
             ExileBody.feel(player, false);   // over it: the body figure clears; the Ledger's Body page names what it was
         }
-        Set<Sickness> sick = d.sicknesses.active();
         BodyHealth view = body != null ? body : BodyHealth.full(0, ExileBody.cfg());
-        d.penalties = BodyPenalties.of(view, sick, ExileBody.cfg());
+        d.penalties = BodyPenalties.of(view, d.sicknesses, ExileBody.cfg());
         apply(player, d.penalties);
         sync(player, d, body);
     }
@@ -147,10 +146,12 @@ public final class BodyEvents {
     private static void modify(ServerPlayer player, Holder<Attribute> attribute, ResourceLocation id, double amount) {
         AttributeInstance inst = player.getAttribute(attribute);
         if (inst == null) return;
+        AttributeModifier old = inst.getModifier(id);
+        var operation = AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL;
         if (Math.abs(amount) < 1e-4) {
-            inst.removeModifier(id);
-        } else {
-            inst.addOrUpdateTransientModifier(new AttributeModifier(id, amount, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+            if (old != null) inst.removeModifier(id);
+        } else if (old == null || old.amount() != amount || old.operation() != operation) {
+            inst.addOrUpdateTransientModifier(new AttributeModifier(id, amount, operation));
         }
     }
 
@@ -163,8 +164,7 @@ public final class BodyEvents {
             if (d.wounds.bandaged(p)) bandaged |= 1 << p.ordinal();
             if (d.wounds.splinted(p)) splinted |= 1 << p.ordinal();
         }
-        int sick = 0;
-        for (Sickness s : d.sicknesses.active()) sick |= 1 << s.ordinal();
+        int sick = BodySync.conditions(d.sicknesses);
         BodyPenalties p = d.penalties;
         BodySync msg = new BodySync(body != null, f, bandaged, splinted, sick, (float) p.visionBlur(), !p.sprint(), p.nausea());
         if (msg.sameAs(d.last)) return;

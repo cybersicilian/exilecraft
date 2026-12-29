@@ -126,7 +126,7 @@
       "pillar": "survive",
       "parent": "basic_medicine",
       "required": false,
-      "icon": "exile_core:bandage",
+      "icon": "exile_core:clothes/arm_wraps",
       "title": "Patched Up",
       "description": "Hold Use for 2 seconds to treat your worst eligible injury. Bandages cover the head, torso and arms. Splints support arms and legs. Aim at a hurt friend to treat them instead.",
       "recipe_items": [
@@ -1277,7 +1277,7 @@
       "required": false,
       "icon": "exile_core:yarrow",
       "title": "Flowers for the Healer",
-      "description": "Break oxeye daisies for yarrow and lilies of the valley for meadowsweet. Gather a sample of each.",
+      "description": "Gather yarrow from oxeye daisies for infection and meadowsweet from lilies of the valley for food poisoning. Alliums also yield chime lily for lung sickness. Hold Use for relief.",
       "frame": "task",
       "criteria": [
         {

@@ -230,7 +230,7 @@ public final class SicknessSources {
 
     /** Adds {@code amount} of a source's sickness, cut by worn protection (public for the lead lining GameTest, #938). */
     public static void expose(ServerPlayer player, Source s, double amount) {
-        for (Ward w : WARDS) if (w.sickness() == s.sickness() && w.holds().test(player)) return;
+        if (warded(player, s.sickness())) return;
         if (s.protectedBy() != null && shield(player, s.protectedBy())) amount *= 1 - s.protection();
         for (Damper d : DAMPERS) {
             if (d.sickness() == s.sickness()) amount *= Math.max(0, Math.min(1, d.factor().applyAsDouble(player)));
@@ -297,6 +297,11 @@ public final class SicknessSources {
     private record Damper(Sickness sickness, ToDoubleFunction<ServerPlayer> factor) {}
 
     private static final List<Damper> DAMPERS = new CopyOnWriteArrayList<>();
+
+    static boolean warded(ServerPlayer player, Sickness sickness) {
+        for (Ward w : WARDS) if (w.sickness() == sickness && w.holds().test(player)) return true;
+        return false;
+    }
 
     /** While {@code holds}, exposure builds none of {@code sickness} (the clearbreath and earthing draughts, #718). */
     public static void ward(Sickness sickness, Predicate<ServerPlayer> holds) {

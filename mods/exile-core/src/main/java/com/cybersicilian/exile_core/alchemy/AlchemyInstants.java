@@ -92,6 +92,7 @@ final class AlchemyInstants {
                 // the purging draught is the restorative cure for food poisoning (#80)
                 ExileBody.cure(player, Sickness.Cure.RESTORATIVE_FLASK);
             }
+            case "cure_infection" -> ExileBody.cure(player, Sickness.Cure.MEDICINAL_DISH);
             case "purge_radiation" -> ExileBody.cure(player, Sickness.Cure.IODINE_DRAUGHT);
             // First Aid's medicines as Core brews (#1796): a grade III painkilling draught numbs like morphine
             case "dull_pain" -> {

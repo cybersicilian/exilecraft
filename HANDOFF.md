@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 23:16 MST, by codex-mcp-client: #1781 Meadow art 0677e1b198. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 23:12 MST, by codex-mcp-client: #3709 Defer 117 of 129 Ponder scene classes in both profile replays. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -100,7 +100,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-28 · [Property maps and model names](docs/state-memory.md#model-names-without-opening-property-maps) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · stateViews off. In a mixed replay, 32,640 model names opened zero maps vs 32,640 in .8. Check real overrides, saves, first draws, heap and FPS. [Previous state results](docs/handoff/earlier-checks-2026-12-28-night.md).
 
-**2026-12-28 · [Landfall medicine](https://github.com/cybersicilian/exilecraft/issues/3791)** · Awake → Basic Medicine → Patched Up → Make a Splint → Field Medic. Body tips show eligible care. Both Java files compiled separately, 36 advancement and 17 body tests passed. In-game check pending.
+**2026-12-28 · [Field medicine](docs/systems/body.md#field-medicine)** · #3791 Landfall teaches dressings. #3795 Three flower drops ease illness. Fever tonic cures infection and delays buildup. Targeted javac and cauldron checks passed.
 
 **2026-12-28 · [Stockpile crates](https://github.com/cybersicilian/exilecraft/issues/3788)** · One quarter stack per square, minimum one. Both ends need take v2. Targeted javac and 10 rules tests passed.
 
@@ -140,7 +140,8 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 
 - Human, S, #3792 — Check the dial during treatment, early release and Splint Self in the next paired build.
 
-- Human, S, #3791 — Check the medicine sequence, two broken legs and treatment tips on the next combined build.
+- Human, S, #3795 — Test herbs, tonic and rejoin.
+- Human, S, #3791 — Test care order, tips and two broken legs.
 
 - Human, S, #3788 — Check crate rendering and retrieval after reload in Survival.
 
@@ -254,6 +255,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 - [#3792](https://github.com/cybersicilian/exilecraft/issues/3792) — Check healing dial timing, readability and cancellation on a connected client.
 
+- [#3795](https://github.com/cybersicilian/exilecraft/issues/3795) — Run herbal_medicine and paired play.
 - [#3791](https://github.com/cybersicilian/exilecraft/issues/3791) — Verify Landfall first aid in play, including early actions, existing saves and Revenari.
 
 - [#3788](https://github.com/cybersicilian/exilecraft/issues/3788) · Run StockpileGameTest and verify mixed piles in the combined client.
@@ -421,6 +423,8 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - [December 27 and earlier decisions](docs/handoff/earlier-checks-and-decisions-2026-12-28.md#earlier-decisions).
 
 ## Deltas
+
+- **2026-12-28 23:15 MST** · codex-mcp-client · `h-a7c4e4` — #3795 Herbal medicine and Fever tonic. **Next:** Paired play #3795. **Issues:** opened #3795.
 
 - **2026-12-28 23:15 MST** · codex-mcp-client · `h-eed7a6` — #3794 Shared household parts, glazed lighting and bulk production. **Next:** Survival on .9 with #3790. **Issues:** opened #3794.
 
