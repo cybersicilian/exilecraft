@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # Java 21. No game. Default checks routing and launcher settings. --gl runs hidden
-# desktop OpenGL instead of the launcher checks. --mac measures reloads, --mac-start the first load.
+# desktop OpenGL instead of the launcher checks. --mac measures reloads, --mac-start the first load,
+# and --mac-lights the cost of unregistered lighting during world passes.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 case "${2:-}" in
-    ""|--gl|--mac|--mac-start) ;;
+    ""|--gl|--mac|--mac-start|--mac-lights) ;;
     *) exit 2 ;;
 esac
 game=$(cd "${1:?Pass the managed .minecraft directory}" && pwd)
@@ -38,7 +39,7 @@ with zipfile.ZipFile(jar) as z:
     inner="dev.simulated_team.simulated.simulated-neoforge-1.21.1-1.3.3.jar"
     (out/'simulated.jar').write_bytes(z.read('META-INF/jarjar/'+inner))
 config=json.loads(Path('mods/exile-core/src/main/resources/exile_core.compat.mixins.json').read_text())
-hooks=['veil.VeilBufferAccess','veil.VeilBuffersMixin','veil.VeilOwnershipMixin']
+hooks=['veil.VeilBufferAccess','veil.VeilBuffersMixin','veil.VeilOwnershipMixin','veil.VeilLightsMixin','veil.VeilDepthMixin']
 assert all(config['client'].count(h)==1 and h not in config['mixins'] for h in hooks)
 subset={k:config[k] for k in ['package','plugin','minVersion','compatibilityLevel','required']}
 (out/'buffers.json').write_text(json.dumps(dict(subset,mixins=hooks)))
@@ -51,9 +52,9 @@ for jar in "$dev"/artifacts/*-merged.jar "$dev"/artifacts/neoforge-21.1.267.jar 
 done
 compile=(javac -J-XX:TieredStopAtLevel=1 -J-Xmx224m -J-XX:ActiveProcessorCount=1 -proc:none --release 21 -sourcepath '')
 "${compile[@]}" -cp "$cp" -d "$out" "$root/$core"/compat/{DeferredScreens,RegistrySuppliers,StateTraitLayout,StateViews}.java \
-    "$core"/mixin/compat/{CompatMixinPlugin,veil/VeilBufferAccess,veil/VeilBuffersMixin,veil/VeilOwnershipMixin}.java \
+    "$core"/mixin/compat/{CompatMixinPlugin,veil/VeilBufferAccess,veil/VeilBuffersMixin,veil/VeilOwnershipMixin,veil/VeilLightsMixin,veil/VeilDepthMixin}.java \
     "$root"/tools/perf/{frames/OfflineMixin,options/CheckOptimizationOptions,options/LoadingModList,options/ModFileInfo}.java \
-    "$core"/client/perf/TargetBindings.java "$root"/tools/perf/InstalledAssets.java \
+    "$core"/client/perf/{TargetBindings,VeilLights,VeilLightDepth}.java "$root"/tools/perf/InstalledAssets.java \
     "$root"/tools/perf/caves/{Window,Minecraft}.java tools/perf/veil/*.java
 jvm=(java -ea -Xmx192m -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -XX:ActiveProcessorCount=1)
 if [[ -z ${2:-} ]]; then
@@ -71,7 +72,7 @@ cd "$out"
 for mode in off sable veil auto; do
     "${jvm[@]}" -cp "$out:$cp" WeaveVeil "$mode"
 done
-if [[ ${2:-} == --mac || ${2:-} == --mac-start ]]; then
+if [[ ${2:-} == --mac || ${2:-} == --mac-start || ${2:-} == --mac-lights ]]; then
     [[ $(uname -s) == Darwin ]] || exit 2
     PYTHONPATH="$root/tools/perf" python3 -B "$perf/veil/measure_veil.py" "$out:$cp" "$2"
 elif [[ ${2:-} == --gl ]]; then

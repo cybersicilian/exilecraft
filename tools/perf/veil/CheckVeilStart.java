@@ -15,7 +15,7 @@ import static org.lwjgl.opengl.GL32C.*;
 
 /** Call the actual protected reload entry point, with a small stand-in main render target. */
 final class CheckVeilStart extends FramebufferManager {
-    private static final ResourceLocation LIGHT = Veil.veilPath("light"), POST = Veil.veilPath("post");
+    static final ResourceLocation LIGHT = Veil.veilPath("light"), POST = Veil.veilPath("post");
     private static final ResourceLocation SHADOW = ResourceLocation.fromNamespaceAndPath("simulated", "end_sea_shadows");
     private final Map<ResourceLocation, FramebufferDefinition> definitions;
 
@@ -24,7 +24,7 @@ final class CheckVeilStart extends FramebufferManager {
                 SHADOW, CheckVeilReload.read(SHADOW));
     }
 
-    private void load(String source) {
+    void load(String source) {
         var pack = InstalledAssets.pack(source);
         ResourceManager resources = (ResourceManager) Proxy.newProxyInstance(getClass().getClassLoader(),
                 new Class<?>[]{ResourceManager.class}, (o, method, args) -> {
@@ -37,13 +37,13 @@ final class CheckVeilStart extends FramebufferManager {
     }
 
     // A public getFramebuffers call must make every entry readable.
-    private boolean allocated(ResourceLocation id) throws Exception {
+    boolean allocated(ResourceLocation id) throws Exception {
         var field = FramebufferManager.class.getDeclaredField("framebuffers");
         field.setAccessible(true);
         return ((Map<?,?>) field.get(this)).containsKey(id);
     }
 
-    private AdvancedFbo firstRead(ResourceLocation id, int width, int height) {
+    AdvancedFbo firstRead(ResourceLocation id, int width, int height) {
         int tex = glGenTextures(), rb = glGenRenderbuffers(), pbo = glGenBuffers();
         int draw = glGenFramebuffers(), read = glGenFramebuffers();
         GlStateManager._bindTexture(tex);

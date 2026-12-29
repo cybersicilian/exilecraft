@@ -158,12 +158,17 @@ public final class CheckVeilGL {
             glfwMakeContextCurrent(win);
             GL.createCapabilities();
             RenderSystem.initRenderThread();
+            if (Boolean.getBoolean("fixture.lights")) {
+                CheckVeilLights.run(deferred);
+                return;
+            }
             if (!Boolean.getBoolean("fixture.start")) {
                 run();
                 CheckVeilReload.run(deferred);
             }
             if (Boolean.getBoolean("fixture.start") || !Boolean.getBoolean("fixture.measure")) {
                 CheckVeilStart.run(deferred);
+                if (!Boolean.getBoolean("fixture.measure")) CheckVeilLights.run(deferred);
             }
         } finally {
             if (win!=0) glfwDestroyWindow(win);
