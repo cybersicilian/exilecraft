@@ -64,13 +64,13 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-29 · Ledger #3793** · Goal buttons. Playtest pending.
+
 **2026-12-29 · [Economy Explorer](server/README.md#economy-explorer) · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Local exporter, Worker, game sprites and browser checks passed. Release Worker before exporter with world_economy.py. Check /economy gem prices, comparisons, route links and cargo after dawn.
 
 **2026-12-29 · Stockpile Rope #3816** · Sneak + Use drops the loose end. Ground and posts show X/Z limits. Pair Core for #3798.
 
 **2026-12-29 · [#3815](https://github.com/cybersicilian/exilecraft/issues/3815)** · Tile Blending defaults on for 18 natural surfaces in Core. Offline checks passed. Verify in #3798.
-
-**2026-12-29 · Ledger #3793** · Inline requirements, routes and higher-contrast chapter tabs. Live check pending.
 
 **2026-12-29 · Controls [#3780](https://github.com/cybersicilian/exilecraft/issues/3780)** · Existing .9 implementation reserves J/H, migrates twelve old shortcuts and supports directional sprinting. The recorded .8 replay covered 512 bindings; current 566-binding plan and Python checks pass. Default Options and Balm remain pinned. Fresh and carried controls, sprint directions, jumps and stop conditions await the next authorized game session.
 
@@ -206,7 +206,7 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 
 - Human, S, #3790 — Check steading and hub furnishings, resident sleep, theft, both shelter crafts, claim and independent fitted versions.
 
-- Human, S, #3793 — Check chapter icons, inline requirements, links, scrolling and pinned HUD.
+- Human, S, #3793 — Test goal buttons and HUD.
 
 - Human, S, #3792 — Check the dial during treatment, early release and Splint Self in the next paired build.
 
@@ -348,7 +348,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 - [#3790](https://github.com/cybersicilian/exilecraft/issues/3790) — Next combined build: run ShelterGameTest and WhittleGameTest, then check placement, sleep and recovery in Survival. See [first shelter](docs/act0-first-hour.md#first-shelter).
 
-- [#3793](https://github.com/cybersicilian/exilecraft/issues/3793) · Playtest [Ledger](docs/progression/advancements.md#what-the-player-sees) and live queue progression in .9.
+- [#3793](https://github.com/cybersicilian/exilecraft/issues/3793) · Playtest the Ledger in .9.
 
 - [#3792](https://github.com/cybersicilian/exilecraft/issues/3792) — Check healing dial timing, readability and cancellation on a connected client.
 
@@ -495,16 +495,11 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 ## Deltas
 
-- **2026-12-29 07:59 MST** · codex-mcp-client · `h-ca20cd` — #3737 Deployed eight map layers and Players on Seattle. **Next:** Under #3737 verify a connected account’s skin, character, position updates, layer travel and logout.
-
-- **2026-12-29 07:53 MST** · codex-mcp-client · `h-ed6180` — Character creation draws ten eligible boons and ten flaws from 356 and 32. **Next:** Pair Rules and Core in .9. **Issues:** opened #3813.
-
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-29 10:19 MST** · codex-mcp-client · `h-f917ae` — #3816 Rope release and X/Z limits 2b5b7b4d7d. **Next:** Pair Core in #3798. **Issues:** opened #3816.
-- **2026-12-29 10:18 MST** · codex-mcp-client · `h-915ed1` — #3798 Economy Explorer a603221b41 passed local tests. **Next:** #3798 Pair Worker and exporter.
 - **2026-12-29 10:18 MST** · codex-mcp-client · `h-d0155d` — #3798 open. **Next:** Resolve nine source holds and recheck owners before repinning.
 <!-- /composite:deltas -->
 

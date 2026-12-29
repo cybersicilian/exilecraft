@@ -5900,7 +5900,7 @@
   "exile_core.ledger.advancements.queue": "Queue (%s)",
   "exile_core.ledger.advancements.queue_tip": "Follow these goals in order until you leave the world.",
   "exile_core.ledger.advancements.no_goals": "Pin a goal or add one to your queue.",
-  "exile_core.ledger.advancements.pin": "Pin now",
+  "exile_core.ledger.advancements.pin": "Pin Now",
   "exile_core.ledger.advancements.pinned": "Pinned",
   "exile_core.ledger.advancements.pin_tip": "Track this goal first. Your other goals stay in the queue.",
   "exile_core.ledger.advancements.append": "+ Queue",
