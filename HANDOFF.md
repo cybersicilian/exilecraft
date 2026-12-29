@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 07:09 MST, by codex-mcp-client: #3709 Private post-cut faceOrder patch, 32 B less allocation per face after warmup. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 07:10 MST, by codex-mcp-client: #3804 #3798 Precision and meal columns 96e0474695, 53 tests passed. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -92,7 +92,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · Interaction lag [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Nearby contents requested with inventory open, search highlights coalesced, Make Now waits for recipe writers. Java 21 targeted compile and three tests passed. Check both inventory hosts, immediate close and cold Catalogue in paired .9.
 
-**2026-12-29 · Food #3804** · Hover shows Cal and nutrients. Alt+Ledger opens Meals. 44 tests passed. Paired .9 check pending.
+**2026-12-29 · Food #3804** · 96e0474695 adds Precision to HUD and Meals with four aligned nutrient columns. 53 tests and 72 offline cases passed. Include the late SHA in #3798 and check paired .9.
 
 **2026-12-29 · [Nightly .9 server source](https://github.com/cybersicilian/exilecraft/issues/3798)** · Eight .8 ticket and generated-sign sources carried into main with Chunky backpressure. Compile paired jars from current source. Check busy settlements and fresh terrain before release.
 
@@ -153,7 +153,7 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 
 - Human, S, #3806 — Follow a regional road to the seat and compare surfaces after reload.
 
-- Human, S, #3804 — Check compact labels, full/half hover, last calorie and Meals on paired .9.
+- Human, S, #3804 — Check Precision 0/20/45, compact labels, half portions, last calorie and six meals on paired .9.
 
 - Human, S, #3800 — Check the Towns spread and both shortcuts in .9.
 
@@ -457,6 +457,8 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - [December 27 and earlier decisions](docs/handoff/earlier-checks-and-decisions-2026-12-28.md#earlier-decisions).
 
 ## Deltas
+
+- **2026-12-29 07:10 MST** · codex-mcp-client · `main` `79f6640`→`70dbd8e` (4 commits) · `h-fdac27` — #3804 #3798 Precision and meal columns 96e0474695, 53 tests passed. **Next:** Reconcile .9 cut and verify both profiles. **Decided:** Keep fill on Self Awareness, digits on Precision.
 
 - **2026-12-29 06:42 MST** · codex-mcp-client · `h-c45dae` — #3804 #3798 Food UI 681bb15796 separates labels and shows Cal on hover. **Next:** Check paired .9 HUD, full and half servings and Meals.
 
