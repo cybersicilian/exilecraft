@@ -60,6 +60,35 @@ public final class RoomUses {
         return room.interior().contains(at) || room.interior().contains(at.offset(0,1,0));
     }
 
+    /** Prefer a free bed in the house entered through the door. Otherwise find space for a guest pallet. */
+    public static BlockPos guestBed(ServerLevel level, BlockPos door) {
+        var state = level.getBlockState(door);
+        var facing = state.getOptionalValue(net.minecraft.world.level.block.DoorBlock.FACING);
+        if (facing.isEmpty()) return null;
+        BlockPos floor = null;
+        for (var direction : new net.minecraft.core.Direction[]{facing.get(), facing.get().getOpposite()}) {
+            BlockPos entry = door.relative(direction);
+            if (!level.hasChunkAt(entry)) continue;
+            var room = roomAt(level, entry);
+            if (room == null) continue;
+            for (var cell : room.interior()) {
+                var pos = new BlockPos(cell.x(), cell.y(), cell.z());
+                if (!level.hasChunkAt(pos)) continue;
+                var below = level.getBlockState(pos.below());
+                var bed = below.getBlock() instanceof net.minecraft.world.level.block.BedBlock ? pos.below() : pos;
+                var s = level.getBlockState(bed);
+                if (s.getBlock() instanceof net.minecraft.world.level.block.BedBlock
+                        && !s.getValue(net.minecraft.world.level.block.BedBlock.OCCUPIED)
+                        && s.getValue(net.minecraft.world.level.block.BedBlock.PART)
+                                == net.minecraft.world.level.block.state.properties.BedPart.HEAD) return bed;
+                if (level.isEmptyBlock(pos) && level.isEmptyBlock(pos.above())
+                        && below.isFaceSturdy(level, pos.below(), net.minecraft.core.Direction.UP)
+                        && (floor == null || pos.distSqr(door) < floor.distSqr(door))) floor = pos;
+            }
+        }
+        return floor;
+    }
+
     private static RoomScan.Room roomAt(ServerLevel level, BlockPos pos) {
         if (pos.getY() >= level.getHeight(Heightmap.Types.MOTION_BLOCKING, pos.getX(), pos.getZ())) return null;
         LoadedBlockGrid grid = new LoadedBlockGrid(level);

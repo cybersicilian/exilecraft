@@ -104,7 +104,7 @@ public final class SkillEffects {
         if (!(event.getEntity() instanceof ServerPlayer p) || p.tickCount % 20 != 0) return;
         Skill weapon = CombatEvents.classOf(p.getMainHandItem());
         set(p.getAttribute(Attributes.ATTACK_SPEED), ATTACK, weapon == null ? 0 : ExileSkills.bonus(p, weapon.id() + ".attack_speed"));
-        boolean building = p.getMainHandItem().getItem() instanceof BlockItem && ExileSkills.has(p, "architect.builders_reach");
+        boolean building = p.isHolding(stack -> stack.getItem() instanceof BlockItem) && ExileSkills.has(p, "architect.builders_reach");
         set(p.getAttribute(Attributes.BLOCK_INTERACTION_RANGE), REACH, building ? BUILDERS_REACH : 0, AttributeModifier.Operation.ADD_VALUE);
         BuiltInRegistries.ATTRIBUTE.getHolder(ULTIMINE_BLOCKS).ifPresent(a -> ultimine(p, a));
         // Iron's Spells' own attributes, absent without it: cast time, and its summons' damage (#744).

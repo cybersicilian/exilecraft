@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.skills;
 import com.cybersicilian.exile_core.character.Characters;
 import java.util.*;
 import net.minecraft.core.*;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.*;
 import net.minecraft.tags.*;
@@ -102,16 +103,34 @@ public final class FeatLuck {
         for (int i = 0; i < box.getContainerSize(); i++) n += box.getItem(i).getCount();
         return n;
     }
+    private record Box(BlockPos at, BlockPos other, Container contents) {
+        boolean includes(BlockPos pos) { return pos.equals(at) || pos.equals(other); }
+    }
+
+    private static Box box(PerkAction c, BlockPos pos) {
+        if (!c.l.hasChunkAt(pos)) return null;
+        var state = c.l.getBlockState(pos);
+        if (!(state.getBlock() instanceof ChestBlock block) || !allowed(c.p, pos) || Locks.keepsOut(c.l, pos, c.p))
+            return null;
+        BlockPos other = null;
+        if (state.getValue(ChestBlock.TYPE) != net.minecraft.world.level.block.state.properties.ChestType.SINGLE) {
+            other = pos.relative(ChestBlock.getConnectedDirection(state));
+            if (!c.l.hasChunkAt(other) || !allowed(c.p, other) || Locks.keepsOut(c.l, other, c.p)) return null;
+        }
+        var contents = ChestBlock.getContainer(block, state, c.l, pos, false);
+        return contents == null ? null : new Box(pos.immutable(), other, contents);
+    }
+
     static boolean compare(PerkAction c) {
-        if (!(c.l.getBlockEntity(c.b) instanceof Container first))
-            return false;
-        for (BlockPos b : BlockPos.withinManhattan(c.b, 5, 2, 5))
-            if (!b.equals(c.b) && allowed(c.p, b) && !Locks.keepsOut(c.l, b, c.p)
-                    && c.l.getBlockState(b).getBlock() instanceof ChestBlock
-                    && c.l.getBlockEntity(b) instanceof Container other) {
-                int n = count(first), k = count(other);
-                return n == k ? c.say("Equal") : guide(c.p, n > k ? c.b : b.immutable());
-            }
+        var first = box(c, c.b);
+        if (first == null) return false;
+        for (BlockPos b : BlockPos.withinManhattan(c.b, 5, 2, 5)) {
+            if (first.includes(b)) continue;
+            var other = box(c, b);
+            if (other == null) continue;
+            int n = count(first.contents()), k = count(other.contents());
+            return n == k ? c.say("Equal") : guide(c.p, n > k ? first.at() : other.at());
+        }
         return false;
     }
     public static boolean third(ServerPlayer p, String task) {
@@ -149,15 +168,25 @@ public final class FeatLuck {
     // A recipient with Black Cat cannot reflect the same application back.
     private static boolean redirecting;
     static void incoming(LivingIncomingDamageEvent e) {
-        if (!(e.getEntity() instanceof ServerPlayer p))
-            return;
         var src = e.getSource();
-        boolean fall = src.is(DamageTypeTags.IS_FALL);
-        if (src.getEntity() instanceof Raider && feat(p, "horseshoe") && close(p, pin(p, "shoe"), 14)) {
-            state(p).remove("dim:shoe");
-            e.setCanceled(true);
-            return;
+        if (src.getEntity() instanceof Raider attacker && attacker.hasActiveRaid()
+                && e.getEntity().level() instanceof ServerLevel level && e.getAmount() > 0) {
+            var victim = e.getEntity();
+            for (var owner : level.players()) {
+                if (!feat(owner, "horseshoe")) continue;
+                var door = pin(owner, "shoe");
+                if (door == null || !door.closerThan(victim.blockPosition(), 24) || !level.hasChunkAt(door)
+                        || !level.getBlockState(door).is(BlockTags.DOORS)) continue;
+                if (victim instanceof net.minecraft.world.entity.monster.Enemy) continue;
+                if (!atDoor(level, victim.blockPosition(), door)) continue;
+                state(owner).remove("dim:shoe");
+                state(owner).remove("at:shoe");
+                e.setCanceled(true);
+                return;
+            }
         }
+        if (!(e.getEntity() instanceof ServerPlayer p)) return;
+        boolean fall = src.is(DamageTypeTags.IS_FALL);
         if ((fall || src.getDirectEntity() instanceof AbstractArrow || src.is(DamageTypes.CACTUS)
                     || src.is(DamageTypes.STALAGMITE) || src.getMsgId().contains("trap"))
                 && feat(p, "rabbit_s_foot") && once(p, "rabbit_s_foot", 1)) {
@@ -172,6 +201,14 @@ public final class FeatLuck {
             }
         }
     }
+    private static boolean atDoor(ServerLevel level, BlockPos victim, BlockPos door) {
+        if (door.closerThan(victim, 2)) return true;
+        var facing = level.getBlockState(door).getOptionalValue(DoorBlock.FACING);
+        if (facing.isEmpty()) return false;
+        return com.cybersicilian.exile_core.house.RoomUses.sharesRoom(level, victim, door.relative(facing.get()))
+                || com.cybersicilian.exile_core.house.RoomUses.sharesRoom(level, victim, door.relative(facing.get().getOpposite()));
+    }
+
     static void tick(ServerPlayer p) {
         if (p.getVehicle() instanceof Boat boat && (feat(p, "bailer")
                 || feat(p, "sailor_s_luck") && p.level().isRaining()) && boat.isInWater()) {

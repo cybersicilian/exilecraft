@@ -19,6 +19,31 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public final class PerkActionsGameTest {
     private PerkActionsGameTest() {}
+
+    @GameTest(template="empty",templateNamespace="exile_core",batch="perk_verbs")
+    public static void railsAndRumours(GameTestHelper h) {
+        checkRoutes();
+        h.succeed();
+    }
+
+    static void checkRoutes() {
+        for (var shape : net.minecraft.world.level.block.state.properties.RailShape.values()) {
+            int ends = 0, raised = 0;
+            for (var side : net.minecraft.core.Direction.values()) {
+                int height = RailEar.height(shape, side);
+                if (height >= 0) ends++;
+                if (height == 1) raised++;
+            }
+            if (ends != 2 || raised != (shape.isAscending() ? 1 : 0))
+                throw new AssertionError("Broken rail shape " + shape);
+        }
+        if (!FeatTown.mentions("Did you see Mae's new horse?", "MAE")
+                || !FeatTown.mentions("A.B. called again", "A.B.")
+                || FeatTown.mentions("Maerie rode home", "Mae")
+                || FeatTown.mentions("AxBy called again", "A.B.")
+                || FeatTown.mentions("Mae_3", "Mae")) throw new AssertionError("Wrong subject");
+    }
+
     @GameTest(template="empty",templateNamespace="exile_core",batch="perk_verbs")
     public static void growingCrystalStats(GameTestHelper h) {
         checkGrowth();

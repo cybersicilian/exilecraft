@@ -321,7 +321,9 @@ public final class Characters {
      */
     static Roster.Sleeper summary(ServerPlayer p, long lastAwake) {
         CharacterData d = p.getData(DATA);
-        SleeperRegister.get(p.server).dress(id(p), SleeperClothes.of(p));
+        var register = SleeperRegister.get(p.server);
+        register.dress(id(p), SleeperClothes.of(p));
+        register.gossipProof(id(p), has(p, "gossip_proof"));
         String bg = ExileXp.of(p).progress().background();
         return new Roster.Sleeper(id(p), name(p), d.species, bg == null ? "" : bg, ExileXp.of(p).progress().characterLevel(),
                 p.level().dimension().location().toString(), p.getBlockX(), p.getBlockY(), p.getBlockZ(), lastAwake, d.created, d.look);

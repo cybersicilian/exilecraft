@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_core.skills;
 
 import java.util.*;
+import com.cybersicilian.exile_core.character.Characters;
+import com.cybersicilian.exile_core.character.SleeperRegister;
 import net.minecraft.core.*;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerLevel;
@@ -31,7 +33,11 @@ public final class FeatTown {
     private static final Map<ServerLevel, Map<String, News>> news = new WeakHashMap<>();
 
     static void init() {
-        ServerPerkTicks.add(e -> tick((ServerPlayer) e.getEntity()));
+        ServerPerkTicks.add(e -> {
+            var p = (ServerPlayer) e.getEntity();
+            StallTrial.tick(p);
+            tick(p);
+        });
         NeoForge.EVENT_BUS.addListener(FeatTown::peace);
         act("haggler_s_ear", "Listen to a merchant’s first quote.",
                 c -> c.mob instanceof Merchant, c -> quote(c, false));
@@ -56,27 +62,35 @@ public final class FeatTown {
                     String next = host.story(c.p, c.mob, "nextTown");
                     if (next.isBlank())
                         return false;
-                    String line = label(c.h);
+                    String text = label(c.h);
+                    String line = text.substring(0, Math.min(120, text.length()));
+                    long lifetime = rumourLife(c.l, line);
                     for (var m : near(c.p, Mob.class, 24))
-                        if (village(m))
-                            rumour(m, c.p, line);
-                    var inbox = news.computeIfAbsent(c.l, x -> new HashMap<>());
-                    inbox.put(next,
-                            new News(line.substring(0, Math.min(120, line.length())),
-                                    c.now + (feat(c.p, "gossip_proof") ? 24000 : 72000)));
+                        if (village(m)) {
+                            state(m).putString("heard", line);
+                            start(m, "telling", lifetime);
+                        }
+                    news.computeIfAbsent(c.l, x -> new HashMap<>()).put(next, new News(line, c.now + lifetime));
                     return c.say(next);
                 });
         act("stranger_s_welcome", "Knock at your first door in town.",
-                c -> c.block && c.s.is(BlockTags.DOORS) && host != null, c -> {
+                c -> host != null && (c.block && c.s.is(BlockTags.DOORS)
+                        || active(c.p, "guestBed") && close(c.p, pin(c.p, "bed"), 2) && night(c.p)), c -> {
+                    if (active(c.p, "guestBed") && close(c.p, pin(c.p, "bed"), 2) && night(c.p)
+                            && !c.l.getBlockState(pin(c.p, "bed")).is(BlockTags.BEDS)
+                            && com.cybersicilian.exile_core.house.RoomUses.sharesRoom(c.l, c.p.blockPosition(), pin(c.p, "bed")))
+                        return FeatRest.rest(c, "guest");
+                    if (!c.block || !c.s.is(BlockTags.DOORS)) return false;
                     String town = host.story(c.p, null, "town");
-                    if (town.isBlank() || c.data.getBoolean("stay:" + town))
-                        return false;
-                    BlockPos bed = find(c.p, 16, s -> s.is(BlockTags.BEDS));
-                    if (bed == null)
-                        return false;
+                    if (town.isBlank() || c.data.getBoolean("stay:" + town)) return false;
+                    BlockPos door = c.s.getOptionalValue(DoorBlock.HALF).orElse(null)
+                            == net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER ? c.b.below() : c.b;
+                    BlockPos bed = com.cybersicilian.exile_core.house.RoomUses.guestBed(c.l, door);
+                    if (bed == null) return false;
                     c.data.putBoolean("stay:" + town, true);
-                    start(c.p, "guestBed", 12000);
+                    start(c.p, "guestBed", 24000 - Math.floorMod(c.l.getDayTime(), 24000L));
                     pin(c.p, "bed", bed);
+                    if (!c.l.getBlockState(bed).is(BlockTags.BEDS)) c.say("☾  Alt + Use");
                     return guide(c.p, bed);
                 });
         act("hearth_friend", "Rest at a lit hearth.", c -> hearth(c.s), c -> {
@@ -89,35 +103,48 @@ public final class FeatTown {
                 c -> c.mob instanceof Merchant, c -> quote(c, true));
         act("good_tipper", "Tip a keeper one copper to reserve the best.",
                 c -> speaker(c) && tavern(c) && c.mob instanceof Merchant, c -> {
-                    if (((Merchant) c.mob)
-                                    .getOffers()
-                                    .stream()
-                                    .noneMatch(o -> !o.isOutOfStock() && !ShopPrice.buysFromPlayer(o))
-                            || !Purse.pay(c.p, 1))
-                        return false;
+                    Merchant merchant = (Merchant) c.mob;
+                    if (merchant.getTradingPlayer() != null || !KeeperStock.reserve(c.p, c.mob, merchant)) return false;
                     host.favour(c.p, c.mob, 2);
-                    c.data.putUUID("keeper", c.mob.getUUID());
                     return quote(c, false);
                 });
         act("regular", "Return to your usual seat after three visits.",
                 c
                 -> tavern(c) && pin(c.p, "seat") != null && close(c.p, pin(c.p, "seat"), 12),
                 c -> guide(c.p, pin(c.p, "seat")));
-        act("card_sharp", "Play dice for a copper.", c -> c.town(), c -> {
+        act("card_sharp", "Play dice for a copper, or hold paper or a deck to play high card.", c -> c.town(), c -> {
             if (Purse.free(c.p) || !ready(c.p, "card_sharp", 200) || !Purse.pay(c.p, 1))
                 return false;
-            int mine = FeatLuck.roll(c.p, "dice", 6), theirs = c.p.getRandom().nextInt(6) + 1;
+            boolean cards = c.h.is(Items.PAPER) || c.hand(".*(deck|card).*");
+            int mine, theirs;
+            if (cards) {
+                // High card, two draws for the sharp. Draw without replacement from a standard deck.
+                var random = c.p.getRandom();
+                int a = random.nextInt(52), b, other;
+                do b = random.nextInt(52); while (a == b);
+                do other = random.nextInt(52); while (other == a || other == b);
+                mine = Math.max(a, b) / 4 + 2;
+                theirs = other / 4 + 2;
+            } else {
+                mine = FeatLuck.roll(c.p, "dice", 6);
+                theirs = c.p.getRandom().nextInt(6) + 1;
+            }
             boolean win = mine >= theirs;
-            FeatLuck.tried(c.p,"dice",win);
+            if (!cards) FeatLuck.tried(c.p,"dice",win);
             if (win)
                 Purse.refund(c.p, 2);
-            return c.say(mine + " ⚄ " + theirs + (win ? " +1" : " −1"));
+            return c.say(mine + (cards ? " ♠ " : " ⚄ ") + theirs + (win ? " +1" : " −1"));
         });
         act("evil_eye", "Hold a townsperson’s gaze.",
-                c -> speaker(c) && still(c.p) && !c.mob.getMainHandItem().isEmpty(), c -> {
+                c -> speaker(c) && still(c.p) && c.mob.hasLineOfSight(c.p)
+                        && (!c.mob.getMainHandItem().isEmpty() || !c.mob.getOffhandItem().isEmpty()), c -> {
                     if (!once(c.p, "evil_eye", 1))
                         return false;
-                    c.mob.spawnAtLocation(c.mob.getMainHandItem().split(1));
+                    for (var hand : net.minecraft.world.InteractionHand.values()) {
+                        var carried = c.mob.getItemInHand(hand);
+                        if (!carried.isEmpty() && c.mob.spawnAtLocation(carried.copy()) != null)
+                            c.mob.setItemInHand(hand, ItemStack.EMPTY);
+                    }
                     host.favour(c.p, c.mob, -3);
                     return true;
                 });
@@ -144,13 +171,12 @@ public final class FeatTown {
         act("palm_reader", "Read a townsperson’s palm.",
                 c -> speaker(c), c -> c.say(host.story(c.p, c.mob, "job") + " · " + host.story(c.p, c.mob, "wants")));
         act("well_wisher", "Drop a copper into a town well.",
-                c
-                -> host != null
-                        && (c.at(".*well.*") || !c.l.getFluidState(look(c.p, 4)).isEmpty()
-                                || c.s.is(Blocks.WATER_CAULDRON)),
+                c -> host != null && c.target == null && well(c),
                 c -> {
+                    String town = host.story(c.p, null, "town");
+                    if (town.isBlank()) return false;
                     for (var m : near(c.p, Mob.class, 32))
-                        if (village(m) && !host.story(c.p, m, "town").isBlank() && Purse.pay(c.p, 1)) {
+                        if (village(m) && town.equals(host.story(c.p, m, "town")) && Purse.pay(c.p, 1)) {
                             host.favour(c.p, m, 1);
                             sound(c.p, SoundEvents.GENERIC_SPLASH, 1);
                             return true;
@@ -158,27 +184,40 @@ public final class FeatTown {
                     return false;
                 });
     }
+    private static boolean well(PerkAction c) {
+        if (c.l.getBlockEntity(c.b) instanceof com.cybersicilian.exile_core.world.capture.CaptureBlockEntity capture)
+            return capture.kind() == com.cybersicilian.exile_core.world.capture.CaptureKind.WELL && capture.stored() > 0;
+        // A built town well has a roof over a filled shaft and a solid rim.
+        BlockPos water = ((BlockHitResult) c.p.pick(4, 1, true)).getBlockPos();
+        if (!c.l.hasChunkAt(water) || !c.l.getFluidState(water).is(FluidTags.WATER)
+                || !c.l.getFluidState(water.below()).is(FluidTags.WATER)) return false;
+        boolean roof = false;
+        for (int n = 2; n <= 6; ++n) if (c.l.getBlockState(water.above(n)).isSolid()) roof = true;
+        if (!roof) return false;
+        for (Direction d : Direction.Plane.HORIZONTAL) {
+            int n = 1;
+            while (n <= 3 && c.l.hasChunkAt(water.relative(d, n))
+                    && c.l.getFluidState(water.relative(d, n)).is(FluidTags.WATER)) n++;
+            if (n > 3 || !c.l.hasChunkAt(water.relative(d,n)) || !c.l.getBlockState(water.relative(d,n)).isSolid()) return false;
+        }
+        return true;
+    }
     static boolean quote(PerkAction c, boolean sample) {
         var merchant = (Merchant) c.mob;
         var offers =
                 merchant.getOffers().stream().filter(o -> !o.isOutOfStock() && !ShopPrice.buysFromPlayer(o)).toList();
         if (offers.isEmpty())
             return false;
-        boolean tipped = c.data.hasUUID("keeper") && c.mob.getUUID().equals(c.data.getUUID("keeper"));
+        boolean tipped = KeeperStock.patron(c.p, c.mob);
         var o = tipped ? Collections.max(offers, Comparator.comparingLong(ShopPrice::coins)) : offers.getFirst();
         if (sample) {
-            if (!once(c.p, "sample:" + c.mob.getUUID(), 1))
-                return false;
-            if (o.getResult().has(DataComponents.FOOD))
-                c.p.getFoodData().eat(1, .1f);
-            else {
-                fx(c.p, MobEffects.DIG_SPEED, 100);
-                return c.say(FieldWays.compare(o.getResult()).getString());
-            }
+            var selected = offers.stream().filter(line -> StallTrial.eligible(c.p, line.getResult())
+                    && (c.h.isEmpty() || c.h.is(line.getResult().getItem()))).findFirst().orElse(null);
+            if (selected == null || !once(c.p, "sample:" + c.mob.getUUID(), 1)) return false;
+            o = selected;
+            StallTrial.tryOne(c.p, o.getResult());
         }
         long cost = ShopPrice.coins(o);
-        if (tipped)
-            start(c.p, "keeperDeal", 400);
         if (cost > 1 && feat(c.p, "haggler_s_ear"))
             start(c.p, "lowerQuote", 400);
         return c.say(label(o.getResult()) + " · " + cost
@@ -216,9 +255,17 @@ public final class FeatTown {
         var look = p.getData(com.cybersicilian.exile_core.character.Characters.DATA).look();
         return !look.own() && !look.pick("scar").isNone();
     }
-    static void rumour(Mob m, ServerPlayer p, String text) {
-        state(m).putString("heard", text.substring(0, Math.min(120, text.length())));
-        start(m, "telling", feat(p, "gossip_proof") ? 24000 : 72000);
+    static boolean mentions(String line, String name) {
+        return !name.isBlank() && java.util.regex.Pattern.compile("(?iu)(?<![\\p{L}\\p{N}_])"
+                + java.util.regex.Pattern.quote(name) + "(?![\\p{L}\\p{N}_])").matcher(line).find();
+    }
+    static long rumourLife(ServerLevel level, String line) {
+        for (ServerPlayer subject : level.getServer().getPlayerList().getPlayers())
+            if (Characters.has(subject, "gossip_proof") && (mentions(line, Characters.name(subject)) || mentions(line, label(subject))
+                    || mentions(line, subject.getGameProfile().getName())
+                    || mentions(line, subject.getDisplayName().getString()))) return 24000;
+        return SleeperRegister.get(level.getServer()).protectedSubject(s ->
+                Characters.awake(level.getServer(), s.id()) == null && mentions(line, s.name())) ? 24000 : 72000;
     }
     static void peace(LivingChangeTargetEvent e) {
         if (!(e.getEntity() instanceof Mob m) || !(e.getNewAboutToBeSetTarget() instanceof Mob other) || !village(m)
@@ -263,11 +310,12 @@ public final class FeatTown {
         String town = host.story(p, null, "town");
         String previous = d.getString("visiting");
         boolean arrive = !town.equals(previous);
-        if (arrive && !previous.isBlank() && feat(p, "parting_gift") && once(p, "parting_gift:" + previous, 1))
+        if (arrive && !previous.isBlank() && feat(p, "parting_gift"))
             give(p, new ItemStack(Items.BREAD));
         if (town.isBlank()) {
             d.remove("visiting");
             d.remove("inTavern");
+            d.remove("dim:seat");
             return;
         }
         d.putString("visiting", town);
@@ -275,7 +323,7 @@ public final class FeatTown {
             var anchor = findCounter(p);
             if (anchor == null) {
                 d.remove("inTavern");
-                d.remove("at:seat");
+                d.remove("dim:seat");
             } else {
                 String key = town + ":" + p.level().dimension().location() + ":" + anchor.asLong();
                 if (!d.getString("inTavern").equals(key)) {
@@ -285,7 +333,7 @@ public final class FeatTown {
                     if (d.getInt(visits) == 3) {
                         if (!d.contains(seat)) d.putLong(seat, p.blockPosition().asLong());
                         pin(p, "seat", BlockPos.of(d.getLong(seat)));
-                    } else d.remove("at:seat");
+                    } else d.remove("dim:seat");
                 }
             }
         }
@@ -293,6 +341,8 @@ public final class FeatTown {
             if (village(m)) {
                 String key = "met:" + m.getUUID();
                 int n = d.getInt(key);
+                var seat = feat(p, "regular") ? pin(p, "seat") : null;
+                if (seat != null && m.blockPosition().closerThan(seat, 1.5)) flee(m, p);
                 if (!ready(p, "greet:" + m.getUUID(), 1200))
                     continue;
                 d.putInt(key, n + 1);
@@ -305,8 +355,6 @@ public final class FeatTown {
                     state(m).putString("heard", mail.text);
                     start(m, "telling", mail.expires - now);
                 }
-                if (feat(p, "regular") && pin(p, "seat") != null && m.blockPosition().closerThan(pin(p, "seat"), 1.5))
-                    flee(m, p);
                 if (active(m, "telling"))
                     tell(p, m, state(m).getString("heard"));
                 if (feat(p, "old_friend") && arrive && d.contains("away:" + town)

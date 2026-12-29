@@ -34,6 +34,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.player.Player;
@@ -128,7 +129,7 @@ public final class CharacterVerbs {
     private static final Map<UUID, Vec3> STOOD = new ConcurrentHashMap<>();
     private static final Set<UUID> STILL = ConcurrentHashMap.newKeySet(), SCENTING = ConcurrentHashMap.newKeySet();
     /** What other systems show a player through walls, lit with the species' own ({@link #sight}). */
-    private static final List<Function<ServerPlayer, ? extends Collection<? extends LivingEntity>>> SIGHTS = new CopyOnWriteArrayList<>();
+    private static final List<Function<ServerPlayer, ? extends Collection<? extends Entity>>> SIGHTS = new CopyOnWriteArrayList<>();
     private static final List<java.util.function.Predicate<ServerPlayer>> DARK_EYES = new CopyOnWriteArrayList<>();
 
     private CharacterVerbs() {}
@@ -316,7 +317,7 @@ public final class CharacterVerbs {
      * Adds something another system shows a player through walls, to them alone (a werewolf's Keen Nose, a lich's Grave
      * Sight): asked once a second, lit together with the species' outlines, since one player has one private glow.
      */
-    public static void sight(Function<ServerPlayer, ? extends Collection<? extends LivingEntity>> source) { SIGHTS.add(source); }
+    public static void sight(Function<ServerPlayer, ? extends Collection<? extends Entity>> source) { SIGHTS.add(source); }
 
     /**
      * Registers eyes that serve in the dark by something other than species (a form's: the vampire's Dark Sight,
@@ -336,9 +337,9 @@ public final class CharacterVerbs {
      */
     private static void outline(ServerPlayer p) {
         if (SenseVerbs.soulsighted(p)) return;
-        Set<LivingEntity> lit = new HashSet<>(BoonVerbs.grudged(p));
+        Set<Entity> lit = new HashSet<>(BoonVerbs.grudged(p));
         lit.addAll(OddVerbs.marked(p));
-        for (Function<ServerPlayer, ? extends Collection<? extends LivingEntity>> sight : SIGHTS) lit.addAll(sight.apply(p));
+        for (Function<ServerPlayer, ? extends Collection<? extends Entity>> sight : SIGHTS) lit.addAll(sight.apply(p));
         if (has(p, KEEN_NOSE) && still(p)) {
             lit.addAll(p.serverLevel().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(NOSE_RANGE),
                     l -> l != p && l.isAlive() && !(l instanceof ArmorStand) && l.distanceTo(p) <= NOSE_RANGE));

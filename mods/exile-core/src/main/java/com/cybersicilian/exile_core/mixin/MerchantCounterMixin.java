@@ -33,6 +33,8 @@ abstract class MerchantCounterMixin extends AbstractContainerMenu implements Sho
     @Inject(method = "<init>(ILnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/world/item/trading/Merchant;)V",
             at = @At("TAIL"))
     private void exile$addCounter(int id, Inventory inventory, Merchant trader, CallbackInfo ci) {
+        if (inventory.player instanceof net.minecraft.server.level.ServerPlayer)
+            com.cybersicilian.exile_core.skills.KeeperStock.opening(trader);
         exile$counter = new SimpleContainer(ShopCounter.SIZE);
         for (int i = 0; i < ShopCounter.SIZE; i++) addSlot(new Slot(exile$counter, i, -10_000, -10_000));
     }

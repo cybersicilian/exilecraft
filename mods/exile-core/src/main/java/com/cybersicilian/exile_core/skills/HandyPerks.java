@@ -32,14 +32,14 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  *       goes out.</li>
  *   <li><b>Deep Breaths' Blow It Back</b>: crouch and use an empty hand at nothing while you stand in a cloud (smoke,
  *       a lingering brew, gas) and you blow it five blocks the way you face.</li>
- *   <li><b>Artisan's Mend in Passing</b>: a piece you craft mends the tool in your hand by a
- *       hundredth of its wear, once every five seconds.</li>
+ *   <li><b>Artisan's Mend in Passing</b>: finishing a piece at a station mends the tool in your hand by a
+ *       hundredth of its wear.</li>
  * </ul>
  */
 public final class HandyPerks {
     public static final String PIE_FACE = "eating.pie_face", TAME_BLAZE = "firemaking.tame_the_blaze",
             BLOW_BACK = "deep_breaths.blow_it_back", MEND = "artisan.mend_in_passing";
-    static final int PIED = 60, MEND_EVERY = 100, BLOW_EVERY = 40;
+    static final int PIED = 60, BLOW_EVERY = 40;
     static final double BLAZE_REACH = 3, BLOW = 5;
     private static final String PIE_TAG = "exile_pie";
 
@@ -109,9 +109,9 @@ public final class HandyPerks {
     }
 
     private static void onCrafted(PlayerEvent.ItemCraftedEvent e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p) || !ExileSkills.has(p, MEND)) return;
+        if (!(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p) || p.containerMenu == p.inventoryMenu || e.getCrafting().isEmpty() || !ExileSkills.has(p, MEND)) return;
         ItemStack tool = p.getMainHandItem();
-        if (!tool.isDamageableItem() || !tool.isDamaged() || !NicheActs.rationed(p, "mend_in_passing", MEND_EVERY)) return;
+        if (!tool.isDamageableItem() || !tool.isDamaged()) return;
         tool.setDamageValue(Math.max(0, tool.getDamageValue() - Math.max(1, tool.getMaxDamage() / 100)));
     }
 }

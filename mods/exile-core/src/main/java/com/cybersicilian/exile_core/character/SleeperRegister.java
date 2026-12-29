@@ -47,6 +47,21 @@ public final class SleeperRegister extends SavedData {
     /** How many sleepers an account may keep here, as the server config stood when last seen. */
     private int slots = 3;
 
+    // Keep this out of view() and roster packets. The server can recognise a name without reading a body file.
+    private final java.util.Set<UUID> protectedNames = new java.util.HashSet<>();
+
+    void gossipProof(UUID id, boolean protect) {
+        if (protect ? protectedNames.add(id) : protectedNames.remove(id)) setDirty();
+    }
+
+    public boolean protectedSubject(java.util.function.Predicate<Roster.Sleeper> mentioned) {
+        if (protectedNames.isEmpty()) return false;
+        for (var roster : rosters.values())
+            for (var sleeper : roster.sleepers())
+                if (protectedNames.contains(sleeper.id()) && mentioned.test(sleeper)) return true;
+        return false;
+    }
+
     public static SleeperRegister get(MinecraftServer server) {
         return server.overworld().getDataStorage().computeIfAbsent(
                 new SavedData.Factory<>(SleeperRegister::new, SleeperRegister::load, null), NAME);
@@ -131,12 +146,17 @@ public final class SleeperRegister extends SavedData {
             list.add(r);
         });
         tag.put("rosters", list);
+        var names = new ListTag();
+        for (var id : protectedNames) names.add(net.minecraft.nbt.NbtUtils.createUUID(id));
+        tag.put("protected_names", names);
         tag.putInt("slots", slots);
         return tag;
     }
 
     private static SleeperRegister load(CompoundTag tag, HolderLookup.Provider registries) {
         SleeperRegister reg = new SleeperRegister();
+        for (var id : tag.getList("protected_names", Tag.TAG_INT_ARRAY))
+            if (((net.minecraft.nbt.IntArrayTag) id).size() == 4) reg.protectedNames.add(net.minecraft.nbt.NbtUtils.loadUUID(id));
         if (tag.contains("slots", Tag.TAG_INT)) reg.slots = tag.getInt("slots");
         for (Tag t : tag.getList("rosters", Tag.TAG_COMPOUND)) {
             CompoundTag r = (CompoundTag) t;

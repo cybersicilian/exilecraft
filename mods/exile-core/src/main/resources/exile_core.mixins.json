@@ -104,6 +104,7 @@
     "MerchantPurseMixin",
     "QuickMovePurseMixin",
     "MerchantCounterMixin",
+    "KeeperStockMixin",
     "ItemCostRefusedMixin",
     "AmmoPickupMixin",
     "guns.IronsArmsBulletSlotMixin",

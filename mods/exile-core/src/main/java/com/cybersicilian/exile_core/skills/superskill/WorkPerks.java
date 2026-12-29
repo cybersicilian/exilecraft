@@ -7,10 +7,8 @@ import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.house.HouseData;
 import com.cybersicilian.exile_core.storage.StockpileData;
 import com.cybersicilian.exile_core.storage.StockpileService;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
@@ -36,7 +34,6 @@ import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.item.ItemTossEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.level.BlockDropsEvent;
@@ -62,18 +59,34 @@ public final class WorkPerks {
     /** Things made in a row without walking off. */
     private record Sitting(BlockPos at, int made) {}
 
-    private static final Map<UUID, Sitting> SITTINGS = new HashMap<>();
+    private static final Map<ServerPlayer, Sitting> SITTINGS = new java.util.WeakHashMap<>();
+
+    @SubscribeEvent
+    public void checkStation(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post event) {
+        if (SITTINGS.isEmpty() || !(event.getEntity() instanceof ServerPlayer p)) return;
+        var s = SITTINGS.get(p);
+        if (s != null && !s.at.closerThan(p.blockPosition(), SITTING)) SITTINGS.remove(p);
+    }
+
+    @SubscribeEvent
+    public void changeLevel(net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerChangedDimensionEvent event) {
+        SITTINGS.remove(event.getEntity());
+    }
 
     static void listen() {
+        com.cybersicilian.exile_core.character.CharacterVerbs.sight(WorkPerks::newFinds);
         ExileXp.onTrained((p, skill) -> {
             if (!FolkPerks.under(skill, "artisan") || !SuperPerks.has(p, "artisan.in_the_swing")) return;
-            Sitting s = SITTINGS.get(p.getUUID());
+            Sitting s = SITTINGS.get(p);
             int made = s != null && s.at.closerThan(p.blockPosition(), SITTING) ? s.made + 1 : 1;
-            SITTINGS.put(p.getUUID(), new Sitting(made == 1 ? p.blockPosition() : s.at, made % SWING));
-            if (made < SWING) return;
+            if (made < SWING) {
+                SITTINGS.put(p, new Sitting(made == 1 ? p.blockPosition() : s.at, made));
+                return;
+            }
+            SITTINGS.remove(p);
             quicken(p);
             if (!SuperPerks.has(p, "artisan.full_workshop")) return;
-            for (Player other : p.level().players()) if (other != p && other.closerThan(p, WORKSHOP)) quicken(other);
+            for (Player other : p.level().players()) if (other != p && other.distanceToSqr(p) <= WORKSHOP * WORKSHOP) quicken(other);
         });
     }
 
@@ -156,16 +169,13 @@ public final class WorkPerks {
 
     // ---- Collector ----------------------------------------------------------------------------------------------
 
-    @SubscribeEvent
-    public void onDropped(EntityJoinLevelEvent e) {
-        if (e.loadedFromDisk() || !(e.getEntity() instanceof ItemEntity drop) || !(e.getLevel() instanceof ServerLevel level)) return;
-        for (ServerPlayer p : level.players()) {
-            if (p.closerThan(drop, SuperPerks.COMPANY) && SuperPerks.has(p, "collector.eye_for_it")
-                    && p.getStats().getValue(Stats.ITEM_PICKED_UP.get(drop.getItem().getItem())) == 0) {
-                drop.setGlowingTag(true);
-                return;
-            }
-        }
+    /** The same drop may be a first discovery for just one of two onlookers. */
+    private static List<ItemEntity> newFinds(ServerPlayer p) {
+        if (!SuperPerks.has(p, "collector.eye_for_it")) return List.of();
+        double range = SuperPerks.COMPANY;
+        return p.serverLevel().getEntitiesOfClass(ItemEntity.class, p.getBoundingBox().inflate(range),
+                drop -> drop.isAlive() && !drop.getItem().isEmpty() && p.distanceToSqr(drop) <= range * range
+                        && p.getStats().getValue(Stats.ITEM_PICKED_UP.get(drop.getItem().getItem())) == 0);
     }
 
     /** Clear the Shelves: a chest's or barrel's contents go to whoever breaks it, as far as they can carry them. */

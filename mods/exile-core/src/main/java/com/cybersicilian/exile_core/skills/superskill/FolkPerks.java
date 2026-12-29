@@ -82,7 +82,7 @@ public final class FolkPerks {
             if (!under(skill, "criminal")) return;
             if (SuperPerks.has(p, "criminal.cut_and_run")) SuperPerks.run(p, CRIME_RUN);
             if (p.isShiftKeyDown() && SuperPerks.has(p, "criminal.nobody_saw")
-                    && NicheActs.rationed(p, "nobody_saw", UNSEEN_EVERY)) Truce.call(p, SuperPerks.COMPANY);
+                    && NicheActs.rationed(p, "nobody_saw", UNSEEN_EVERY)) Truce.rout(p, SuperPerks.COMPANY);
         });
     }
 }

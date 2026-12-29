@@ -175,7 +175,7 @@
     {"id": "free_sample", "name": "Free Sample", "text": "A shopkeeper lets you try one thing from the stall before you buy. Alt + Use · Sample one merchant’s wares before buying."},
     {"id": "good_tipper", "name": "Good Tipper", "text": "A keeper you have tipped saves the best for you. Alt + Use · Tip a keeper one copper to reserve the best."},
     {"id": "regular", "name": "Regular", "text": "In a tavern you have visited three times, your seat is kept for you. Alt + Use · Return to your usual seat after three visits."},
-    {"id": "card_sharp", "name": "Card Sharp", "text": "Dice and cards fall your way when townsfolk play you. Alt + Use · Play dice for a copper. Ties go to you."},
+    {"id": "card_sharp", "name": "Card Sharp", "text": "Dice and cards fall your way when townsfolk play you. Alt + Use · Play dice for a copper, or hold paper or a deck to play high card. Ties go to you."},
     {"id": "coin_flip", "name": "Coin Flip", "text": "A coin you toss lands the way you call it. Alt + Use · Call heads, or crouch to call tails."},
     {"id": "lucky_penny", "name": "Lucky Penny", "text": "The first coin you pick up each day brings one more behind it."},
     {"id": "rabbit_s_foot", "name": "Rabbit's Foot", "text": "Once a day, a trap, a fall or a stray arrow that should have caught you misses."},

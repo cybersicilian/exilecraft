@@ -25,7 +25,6 @@ import com.cybersicilian.exile.rules.weather.Storm;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
 import net.minecraft.world.level.ClipContext;
-import net.minecraft.world.entity.vehicle.AbstractMinecart;
 
 final class FeatSenses {
     static void init() {
@@ -55,21 +54,8 @@ final class FeatSenses {
         });
         act("salt_tongue", "Sample water within reach.", c -> c.h.isEmpty(), c -> taste(c));
         act("cave_shout", "Call out underground.", c -> !c.l.canSeeSky(c.p.blockPosition()), c -> echo(c.p, true));
-        act("rail_ear", "Listen at a rail or pipe.", c -> c.at(".*(rail|pipe).*"), c -> {
-            for (Entity e : near(c.p, Entity.class, 64))
-                if (e instanceof AbstractMinecart && e.getDeltaMovement().lengthSqr() > .0001) {
-                    glance(c.p, e);
-                    return true;
-                }
-            return guide(c.p,
-                    find(c.p, 24,
-                            s
-                            -> name(s).contains("pipe")
-                                    && s.hasProperty(net.minecraft.world.level.block.state.properties
-                                                    .BlockStateProperties.POWERED)
-                                    && s.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties
-                                                    .POWERED)));
-        });
+        act("rail_ear", "Listen at a rail or pipe.", c -> c.block && (c.s.getBlock() instanceof BaseRailBlock
+                || c.at(".*pipe.*")), RailEar::listen);
         act("snake_tongue", "Sample a passing scent.", c -> true, c -> FeatTrails.trace(c, 1200, "scent"));
     }
     static boolean salt(ServerPlayer p, BlockPos b) {

@@ -68,17 +68,33 @@ final class Truce {
             if(p.level().getGameTime()>=rout.until())ROUTED.remove(p.getUUID());
             else if(rout.witnesses().contains(m.getUUID())){e.setCanceled(true);return;}
         }
+        if (m.distanceToSqr(p) > ABSORBED * ABSORBED && atStation(p) && SuperPerks.has(p, "artisan.absorbed")) {
+            e.setNewAboutToBeSetTarget(null);
+            return;
+        }
         if(m.getType().is(Tags.EntityTypes.BOSSES))return;
         boolean far = !m.closerThan(p, OUT_OF_SIGHT);
-        if (holds(p) || far && WildPerks.travels(p) || !m.closerThan(p, ABSORBED) && atStation(p) && SuperPerks.has(p, "artisan.absorbed")) {
+        if (holds(p) || far && WildPerks.travels(p)) {
             e.setCanceled(true);
+        }
+    }
+
+    @SubscribeEvent
+    public void onPursuit(net.neoforged.neoforge.event.tick.EntityTickEvent.Post event) {
+        if (event.getEntity() instanceof Mob m && m.getTarget() instanceof ServerPlayer p
+                && atStation(p) && m.distanceToSqr(p) > ABSORBED * ABSORBED
+                && SuperPerks.has(p, "artisan.absorbed")) {
+            m.setTarget(null);
+            m.getBrain().eraseMemory(MemoryModuleType.ATTACK_TARGET);
+            m.getNavigation().stop();
         }
     }
 
     /** Working at a station: a menu open that is more than a container's. */
     private static boolean atStation(ServerPlayer p) {
         var menu = p.containerMenu;
-        return menu != p.inventoryMenu && !(menu instanceof ChestMenu || menu instanceof ShulkerBoxMenu
+        return menu != p.inventoryMenu && !(menu instanceof net.minecraft.world.inventory.MerchantMenu
+                || menu instanceof net.minecraft.world.inventory.HorseInventoryMenu || menu instanceof ChestMenu || menu instanceof ShulkerBoxMenu
                 || menu instanceof HopperMenu || menu instanceof DispenserMenu);
     }
 

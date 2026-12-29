@@ -242,7 +242,6 @@ public final class TradePerks {
     /** Hard Bargain: extra haggle discount applied on a second pass when opening a merchant window. */
     public static double haggleBonus(ServerPlayer p) {
         double off = NicheActs.real(p) && ExileSkills.has(p, HARD_BARGAIN) ? HARD_BARGAIN_OFF : 0.0;
-        if(FeatKit.feat(p,"good_tipper")&&PerkAction.active(p,"keeperDeal"))off+=.1;
         if(FeatKit.feat(p,"haggler_s_ear")&&PerkAction.active(p,"lowerQuote"))off+=.1;
         return PerkAction.active(p,"discount") && ExileSkills.has(p,"trade.walk_away") ? off + .1 : off;
     }

@@ -42,9 +42,9 @@ public final class BuilderPerks {
     public static final String STRING_LINE = "architect.string_line", FREE_HAND = "architect.free_hand",
             COURSE_BY_COURSE = "architect.course_by_course";
 
-    /** How far a string line runs and a course is laid, and how far ahead of the eyes Free Hand sets a block. */
-    static final int LINE = 8, COURSE = 32;
-    static final double FREE_REACH = 3.5, PICK = 5.0;
+    /** How far a course is laid, and how far ahead of the eyes Free Hand sets a block. */
+    static final int COURSE = 32;
+    static final double FREE_REACH = 3.5;
 
     private BuilderPerks() {}
 
@@ -57,15 +57,16 @@ public final class BuilderPerks {
     /** String Line: every few ticks while crouched with a block, the empty places of the row ahead glow. */
     private static void onTick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer p) || p.tickCount % 5 != 0 || !p.isShiftKeyDown()
-                || !(p.getMainHandItem().getItem() instanceof BlockItem) || !NicheActs.real(p) || !ExileSkills.has(p, STRING_LINE)) return;
-        HitResult hit = p.pick(PICK, 1.0f, false);
+                || !p.isHolding(stack -> stack.getItem() instanceof BlockItem) || !NicheActs.real(p) || !ExileSkills.has(p, STRING_LINE)) return;
+        double reach = p.blockInteractionRange();
+        HitResult hit = p.pick(reach, 1.0f, false);
         if (!(hit instanceof BlockHitResult bh) || hit.getType() != HitResult.Type.BLOCK) return;
         ServerLevel level = p.serverLevel();
         BlockPos start = bh.getBlockPos().relative(bh.getDirection());
         Direction ahead = p.getDirection();
-        for (int i = 0; i < LINE; i++) {
+        for (int i = 0; i <= Math.ceil(reach * 2); i++) {
             BlockPos at = start.relative(ahead, i);
-            if (!level.getBlockState(at).canBeReplaced()) break;
+            if (!level.hasChunkAt(at) || !p.canInteractWithBlock(at, 0) || !level.getBlockState(at).canBeReplaced()) break;
             level.sendParticles(p, ParticleTypes.END_ROD, false, at.getX() + 0.5, at.getY() + 0.1, at.getZ() + 0.5, 1, 0, 0, 0, 0);
         }
     }
