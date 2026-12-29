@@ -61,7 +61,8 @@ def prepare(game, out):
         groups.setdefault(providers[config], []).append(name)
     # Add only .8 hooks that touch this hierarchy. CheckTraits invokes the final layout pass.
     groups["com.cybersicilian.exile_core.mixin.compat"] = [
-        "neoforge.StateIdMixin", "sable.SharedPhysicsMixin", "ferritecore.ShapeCacheMixin", "neoforge.StateTraitsMixin"]
+        "neoforge.StateIdMixin", "sable.SharedPhysicsMixin", "ferritecore.ShapeCacheMixin", "neoforge.StateSlotsMixin",
+        "neoforge.StateTraitsMixin"]
     for i, (package, hooks) in enumerate(groups.items()):
         mini = dict(required=True, package=package, mixins=hooks, minVersion="0.8", compatibilityLevel="JAVA_21")
         (out / f"stack-{i:02}.json").write_text(json.dumps(mini))

@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 17:53 MST, by codex-mcp-client: Deferred Quark tooltip maps until first access in both profiles (#3709). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 18:08 MST, by codex-mcp-client: Shared cold block-state caches across three mods in an opt-in client trial (#3709). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -70,7 +70,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-28 · [Frames](docs/multiblock-fittings.md) · [Guide](docs/machine-services.md#construction-data-and-previews) #3760** · 92 layouts, 57 families, 37 upgrades. Full Act 10 Works, seven variable families and [15 modules for 13 full builds](docs/multiblocks.md#modular-expansions). All 90 bodies now split mapped faces at block boundaries. check_face_grid.py passed four rotations. Ultra views (92 layouts, yards, rigs and five walls) predate this change. Local gallery ~/Documents/Codex/2026-12-28/let/outputs/showcase/index.html. Remote checks #3759, expansion trials #3769, flat-world crash #3773.
 
-**2026-12-28 · [States, models and menus](docs/state-memory.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Eleven trials off. Reusing variant strings saved 63.39–63.73 MiB of allocation over 580,260 model keys in isolation. Weak multipart keys and values saved 8.32 MiB over eight simulated rebuilds with fresh children, with higher CPU on misses. Check model reuse and reload. Replays saved 5.58 MiB on 3,072 unused codecs, 5.75 MiB on 298 screens, 16.78 MiB on Handcrafted faces (extra CPU), 16 B per unopened map, 22.55 MiB per bake. 15,699 registrations across 63 mods used 209 supplier classes, saving 21.89 MiB of Metaspace in isolation. 30 mixins, 128 → 88 B per state plus 48 per row. After #3750 test saves, pistons, lava, drops, menus, RAM, first draws and FPS. [Decocraft](docs/mesh-memory.md#cold-vertex-layout) saved 15.63 MiB across unopened lists.
+**2026-12-28 · [States, models and menus](docs/state-memory.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Twelve trials off. stateSlots saved another 8 B/state less 24 B per private cache row. Check live count and extra read CPU. Reusing variant strings saved 63.39–63.73 MiB of allocation over 580,260 model keys in isolation. Weak multipart keys and values saved 8.32 MiB over eight simulated rebuilds with fresh children, with higher CPU on misses. Check model reuse and reload. Replays saved 5.58 MiB on 3,072 unused codecs, 5.75 MiB on 298 screens, 16.78 MiB on Handcrafted faces (extra CPU), 16 B per unopened map, 22.55 MiB per bake. 15,699 registrations across 63 mods used 209 supplier classes, saving 21.89 MiB of Metaspace in isolation. 30 mixins, 128 → 88 B per state plus 48 per row. After #3750 test saves, pistons, lava, drops, menus, RAM, first draws and FPS. [Decocraft](docs/mesh-memory.md#cold-vertex-layout) saved 15.63 MiB across unopened lists.
 
 **2026-12-28 · [Power conversions](docs/progression/design-calls-laser-power.md) · [#267](https://github.com/cybersicilian/exilecraft/issues/267)** · Fork only for lasers. Stock 160 electrical → 128 beam → 96 electrical. Offline javac, rate sweep and gates passed. Ian kept upstream 1.2.14 pinned.
 
@@ -348,6 +348,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-28 18:08 MST** · codex-mcp-client · `h-81ecd2` — Shared cold block-state caches across three mods in an opt-in client trial (#3709). **Next:** Keep off.
 - **2026-12-28 17:53 MST** · codex-mcp-client · `h-d3153c` — Deferred Quark tooltip maps until first access in both profiles (#3709). **Next:** Keep #3750 paused.
 - **2026-12-28 17:52 MST** · me · `h-249f32` — Require feud trust for peace-gift errands (#3772). **Next:** Verify short and exact deliveries, other characters, ordinary errands and final board in game; tests not run.
 - **2026-12-28 17:49 MST** · codex-mcp-client · `h-7fee86` — Reused model variant strings within each ModernFix builder in an opt-in trial (#3709). **Next:** Keep off.

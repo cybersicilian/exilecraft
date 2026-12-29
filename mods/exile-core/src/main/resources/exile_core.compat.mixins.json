@@ -177,6 +177,7 @@
     "registry.RegistrySuppliersMixin",
     "oritech.DeferredScreensMixin",
     "neoforge.StateCodecsMixin",
+    "neoforge.StateSlotsMixin",
     "neoforge.StateTraitsMixin",
     "neoforge.SelectorCapacityMixin",
     "neoforge.StateIdMixin",

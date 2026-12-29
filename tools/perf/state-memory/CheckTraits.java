@@ -48,6 +48,7 @@ public class CheckTraits extends ClassLoader {
                     "theSift$fluidKind","sable$properties","exile$idPlusOne","ferritecore_globalTable"})
                 assert nodes.values().stream().anyMatch(n -> n.fields.stream().anyMatch(f -> f.name.equals(field))) : field;
         }
+        if (configs.length > 0) CheckSlots.check(nodes,node);
         long before = size(nodes);
         if (configs.length > 0) checkViewFlag(nodes, before);
         if(!StateTraitLayout.apply(node))throw new AssertionError("pinned target refused");

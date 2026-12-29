@@ -2,7 +2,7 @@
 
 [Memory #3709](https://github.com/cybersicilian/exilecraft/issues/3709) · [Release checks](play-measurements.md) · [Class and texture diagnostics](compact-residency.md)
 
-These eleven independent client trials are off by default. Compact accepts the individual
+These twelve independent client trials are off by default. Compact accepts the individual
 flags below. Standard additionally needs `-Dexilecraft.experiment.shared=true`
 ([shared trials](content-consolidation.md)). They use Exile Core
 and the stock pack pins. No launcher setting, registry entry, asset, mod or heap limit
@@ -11,6 +11,7 @@ changes. Omit the property and relaunch to disable each trial.
 | JVM argument for one isolated comparison | Scope | Main risk |
 |---|---|---|
 | `-Dexilecraft.experiment.stateTraits=true` | NeoForge 21.1.267, share eleven values and pack two flags in BlockStateBase | Additional read, private field compatibility |
+| `-Dexilecraft.experiment.stateSlots=true` | NeoForge, ModernFix, FramedBlocks and More Culling, share empty cache fields | Extra read and write cost, active row count, threaded reload |
 | `-Dexilecraft.experiment.stateCodecs=true` | NeoForge 21.1.267, defer standard block state serializers | First use, custom saves and retention after use |
 | `-Dexilecraft.experiment.stateViews=true` | FerriteCore 7.0.3, defer full property maps | Private field access, concurrent first use and warmed lookup cost |
 | `-Dexilecraft.experiment.multipartIndex=true` | FerriteCore 7.0.3 and ModernFix 5.28.0, release unused multipart parents and children | Extra baking after collection, contention |
@@ -95,6 +96,65 @@ multipart fences and furniture in motion. Compare first and repeat opens of ever
 machine, including the centrifuge. Reject any content difference, first-use hitch,
 worse frame-time tails, reduced FPS or increase in steady process memory. Use physical
 footprint for the 6,000,000,000-byte Mac target. Windows still needs direct validation.
+
+## Sparse block-state caches
+
+The client trial `stateSlots` collects three private fields in an immutable row.
+ModernFix 5.28.0 still owns the model's soft reference, FramedBlocks 10.6.3 owns
+its cache and More Culling 1.0.11 owns the face array. NeoForge is pinned at
+21.1.267. The transformation checks the three fields, empty-array initializer,
+LazyCullShapes stale flag and the readers and writers after the other mixins run.
+The .7 scan of 667 archives found no outside field references. Generated code,
+access transformers and reflection need review on upgrades.
+
+Cold states share one row containing the original empty face array. A change to
+any reference publishes a replacement with a compare-and-set on the state.
+It never dereferences the model, locks a state, clones an array, or coalesces
+content-equal caches. Clearing the last nondefault reference restores the shared
+row. The original volatile stale flag and synchronized refill guard still protect
+the contents of a face array during its construction. Before the first assignment
+all three reads retain Java's null defaults.
+
+Run `~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-state-memory.sh "$GAME" --stack`
+against the pinned .7 Compact control. The offline Java 21 check weaves 30 installed
+state mixins and the additional client markers, applies the plugin's slot pass and
+checks the field sites with ASM. It executes the injected binding, default creation
+and access sequences under the original class name with an isolated frame type.
+It also checks seven changed layouts, both profile gates, four pins, 512 rounds
+of three competing writers and soft-reference clearing on a separate fixture.
+It does not bootstrap registries or run a rendering thread.
+
+| Java 21 compressed references | Original | With slots |
+|---|---:|---:|
+| BlockState hierarchy | 128 B | 120 B |
+| Hierarchy with stateTraits | 88 B | 80 B |
+| New cache row per nondefault state, plus one shared | 0 B | 24 B |
+
+The stateViews mode flag fit in all four layouts. The additional saving over
+either baseline is approximately (8 × states − 24 × (private rows + 1)) bytes.
+A state holding several caches pays for one row. A cleared soft reference still
+occupies a slot until the field is reset. At 2,405,090 states the theoretical
+ceiling is **18.35 MiB** and the break-even count is about **802,000 private rows**,
+excluding static fields, the VarHandle and transient updates.
+
+| Assumed private rows | Net saving |
+|---:|---:|
+| 74,196 (the .7 FramedBlocks state count alone) | 16.65 MiB |
+| 250,000 | 12.63 MiB |
+| 500,000 | 6.91 MiB |
+| 1,000,000 | −4.54 MiB |
+
+These scenarios are not estimates of live occupancy. In an isolated hot loop,
+1,048,576 model and face read pairs took 2.83 → 3.69 ms of median thread CPU under
+C1 and 2.42 → 2.73 ms with tiered compilation. Clearing 8,192 model references
+while keeping custom faces allocated an extra 192 KiB. An alternative that
+extended SoftReference did not improve the paired read test and was dropped.
+
+Keep this off. After #3750 verify the transformed class and count live StateSlots
+rows outside timed runs at join, after travel, after reloading packs and on
+reconnect. Check FramedBlocks placement and caches, culling during threaded
+meshing, model replacement, GC, physical footprint, FPS and frame-time tails
+with and without stateTraits. Reject a regression even if the object layout shrinks.
 
 ## Sharing registration factory classes
 

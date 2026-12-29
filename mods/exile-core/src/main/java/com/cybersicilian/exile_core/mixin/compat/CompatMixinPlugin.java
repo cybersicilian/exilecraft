@@ -176,6 +176,10 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.StateCodecsMixin"))
             return sharedTrial("stateCodecs")
                     && loaded("neoforge", "21.1.267");
+        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.StateSlotsMixin"))
+            return sharedTrial("stateSlots") && loaded("neoforge", "21.1.267")
+                    && loaded("modernfix", "5.28.0+mc1.21.1") && loaded("framedblocks", "10.6.3")
+                    && loaded("moreculling", "1.0.11");
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.StateTraitsMixin"))
             return sharedTrial("stateTraits")
                     && loaded("neoforge", "21.1.267");
@@ -503,6 +507,9 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.equals(ORITECH + "DeferredScreensMixin")
                 && targetClassName.equals("rearth.oritech.client.init.ModScreens"))
             com.cybersicilian.exile_core.compat.DeferredScreens.apply(targetClass);
+        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.StateSlotsMixin")
+                && targetClassName.equals("net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase"))
+            com.cybersicilian.exile_core.compat.StateTraitLayout.Slots.apply(targetClass);
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.StateTraitsMixin")
                 && targetClassName.equals("net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase"))
             com.cybersicilian.exile_core.compat.StateTraitLayout.apply(targetClass);

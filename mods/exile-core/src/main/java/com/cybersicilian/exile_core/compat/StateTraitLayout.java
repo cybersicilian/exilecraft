@@ -185,4 +185,110 @@ public final class StateTraitLayout {
         }
         return false;
     }
+
+    /** Run after the providers. Only the verified accesses can be replaced together. */
+    public static final class Slots {
+        private Slots() {}
+        private static final String DATA = "com/cybersicilian/exile_core/client/perf/StateSlots";
+        private static final String SLOT = "L" + DATA + ";";
+        private static final String HANDLE = "Ljava/lang/invoke/VarHandle;";
+        private static final String LOOKUP = "Ljava/lang/invoke/MethodHandles$Lookup;";
+        private static final String OBJECT = "Ljava/lang/Object;";
+        private static final String EMPTY = "moreculling$EMPTY_OCCLUSION_SHAPES";
+        private static final String FACES = "[Lnet/minecraft/world/phys/shapes/VoxelShape;";
+        private static final String FRAME = "Lxfacthd/framedblocks/api/block/cache/StateCache;";
+        private static final String SOFT = "Ljava/lang/ref/SoftReference;";
+        private static final String[] NAMES = {"mfix$model", "framedblocks$cache", "moreculling$cullingShapesByFace"};
+        private static final String[] TYPES = {SOFT, FRAME, FACES};
+        private static final String[] READ = {"model","frame","faces"};
+
+        private static boolean field(ClassNode n, String name, String type, int access) {
+            return n.fields.stream().anyMatch(f -> f.name.equals(name) && f.desc.equals(type) && f.access == access);
+        }
+
+        private static boolean accepts(MethodNode method, FieldInsnNode f, int slot, boolean write) {
+            if (!TYPES[slot].equals(f.desc) || method.name.equals("<clinit>")) return false;
+            if (method.name.equals("<init>")) {
+                if (!write) return false;
+                if (slot == 1) return f.getPrevious() instanceof InsnNode op && op.getOpcode() == ACONST_NULL;
+                return slot == 2 && f.getPrevious() instanceof FieldInsnNode get && get.getOpcode() == GETSTATIC
+                        && get.owner.equals(STATE) && get.name.equals(EMPTY) && get.desc.equals(FACES);
+            }
+            return switch (slot) {
+                case 0 -> method.name.equals(write ? "mfix$setModel" : "mfix$getModel");
+                case 1 -> method.name.equals(write ? "framedblocks$initCache" : "framedblocks$getCache");
+                default -> method.name.equals("moreculling$initShapeCache") || !write
+                        && (method.name.equals("moreculling$getFaceCullingShape")
+                            || method.name.endsWith("$exile_compat$fillOnFirstUse"));
+            };
+        }
+
+        private record Site(MethodNode method, FieldInsnNode instruction, int slot, boolean write) {}
+
+        public static boolean apply(ClassNode node) {
+            if (!STATE.equals(node.name) || node.fields.stream().anyMatch(f -> f.name.startsWith("exile$slot"))
+                    || !field(node, EMPTY, FACES, ACC_PRIVATE | ACC_STATIC | ACC_FINAL)
+                    || !field(node, "exile_compat$stale", "Z", ACC_PRIVATE | ACC_VOLATILE)) return false;
+            for (int i = 0; i < 3; i++)
+                if (!field(node, NAMES[i], TYPES[i], ACC_PRIVATE | (i == 0 ? ACC_VOLATILE : 0))) return false;
+            var sites = new ArrayList<Site>();
+            int[] counts = new int[6];
+            MethodNode clinit = null;
+            FieldInsnNode ready = null;
+            for (var m : node.methods) {
+                if (m.name.equals("<clinit>")) clinit = m;
+                for (var op : m.instructions) {
+                    if (!(op instanceof FieldInsnNode f) || !STATE.equals(f.owner)) continue;
+                    if (f.name.equals(EMPTY) && f.getOpcode() == PUTSTATIC) {
+                        if (m != clinit || ready != null || !FACES.equals(f.desc)) return false;
+                        ready = f;
+                    }
+                    for (int i = 0; i < 3; i++) if (NAMES[i].equals(f.name)) {
+                        boolean write = f.getOpcode() == PUTFIELD;
+                        if ((!write && f.getOpcode() != GETFIELD) || !accepts(m, f, i, write)) return false;
+                        counts[2*i + (write ? 1 : 0)]++;
+                        sites.add(new Site(m, f, i, write));
+                    }
+                }
+            }
+            if (ready == null || !java.util.Arrays.equals(counts, new int[]{1,1,1,2,8,5})) return false;
+
+            node.fields.removeIf(f -> java.util.Arrays.asList(NAMES).contains(f.name));
+            node.fields.add(new FieldNode(ACC_PRIVATE | ACC_VOLATILE, "exile$slots", SLOT, null, null));
+            int shared = ACC_PRIVATE | ACC_STATIC | ACC_FINAL;
+            node.fields.add(new FieldNode(shared, "exile$slotHandle", HANDLE, null, null));
+            node.fields.add(new FieldNode(shared, "exile$slotEmpty", SLOT, null, null));
+            var setup = new InsnList();
+            setup.add(new MethodInsnNode(INVOKESTATIC, "java/lang/invoke/MethodHandles", "lookup", "()"+LOOKUP, false));
+            setup.add(new MethodInsnNode(INVOKESTATIC, DATA, "bind", "("+LOOKUP+")"+HANDLE, false));
+            setup.add(new FieldInsnNode(PUTSTATIC, STATE, "exile$slotHandle", HANDLE));
+            clinit.instructions.insert(setup);
+            var defaults = new InsnList();
+            defaults.add(new FieldInsnNode(GETSTATIC, STATE, EMPTY, FACES));
+            defaults.add(new MethodInsnNode(INVOKESTATIC, DATA, "empty", "("+FACES+")"+SLOT, false));
+            defaults.add(new FieldInsnNode(PUTSTATIC, STATE, "exile$slotEmpty", SLOT));
+            clinit.instructions.insert(ready, defaults);
+            clinit.maxStack++;
+            var changed = new java.util.HashSet<MethodNode>();
+            for (var site : sites) {
+                var code = site.method.instructions;
+                var f = site.instruction;
+                if (site.write) {
+                    code.insertBefore(f, new FieldInsnNode(GETSTATIC, STATE, "exile$slotHandle", HANDLE));
+                    code.insertBefore(f, new FieldInsnNode(GETSTATIC, STATE, "exile$slotEmpty", SLOT));
+                    code.insertBefore(f, new InsnNode(ICONST_0 + site.slot));
+                    code.set(f, new MethodInsnNode(INVOKESTATIC, DATA, "write",
+                            "("+OBJECT+OBJECT+HANDLE+SLOT+"I)V", false));
+                    if (changed.add(site.method)) site.method.maxStack += 3;
+                } else {
+                    code.insertBefore(f, new FieldInsnNode(GETFIELD, STATE, "exile$slots", SLOT));
+                    code.insertBefore(f, new MethodInsnNode(INVOKESTATIC, DATA, READ[site.slot],
+                            "("+SLOT+")"+(site.slot == 1 ? OBJECT : TYPES[site.slot]), false));
+                    if (site.slot != 1) code.remove(f);
+                    else code.set(f, new TypeInsnNode(CHECKCAST, org.objectweb.asm.Type.getType(f.desc).getInternalName()));
+                }
+            }
+            return true;
+        }
+    }
 }
