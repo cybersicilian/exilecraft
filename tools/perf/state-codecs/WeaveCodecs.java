@@ -3,20 +3,26 @@ import java.nio.file.Path;
 import org.objectweb.asm.*;
 import org.objectweb.asm.tree.*;
 
-/** Replay the .7 ModernFix constructor hook together with the candidate. */
+/** Replay the pinned ModernFix constructor with the optional client hook. */
 public final class WeaveCodecs {
     public static void main(String[] args) throws Exception {
         String target = "net.minecraft.world.level.block.state.StateDefinition";
         String resource = target.replace('.', '/') + ".class";
         var transform = OfflineMixin.start(args);
+        boolean published = Boolean.getBoolean("published");
         boolean trial = args.length == 2;
+        String hook = "com/cybersicilian/exile_core/mixin/compat/neoforge/StateCodecsMixin.class";
+        assert ClassLoader.getSystemResource(hook).toString().contains("/exile_core.jar!/") == published;
         try (var in = ClassLoader.getSystemResourceAsStream(resource)) {
             var bytes = transform.transformClassBytes(target, target, in.readAllBytes());
             var node = new ClassNode();
             new ClassReader(bytes).accept(node, 0);
+            int mapped = 0;
             int guards = 0, fast = 0, delayed = 0;
             for (var method : node.methods) {
                 for (var op : method.instructions) {
+                    if (method.name.equals("appendPropertyCodec") && op instanceof MethodInsnNode mappedCall
+                            && mappedCall.name.contains("exile$mapState")) mapped++;
                     if (method.name.equals("<init>") && op instanceof MethodInsnNode call) {
                         if (call.name.contains("useArrayMap")) fast++;
                         if (call.name.contains("exile$delayCodec")) delayed++;
@@ -30,6 +36,7 @@ public final class WeaveCodecs {
                     }
                 }
             }
+            assert mapped == (trial && !published ? 1 : 0);
             assert fast == 1 && delayed == (trial ? 1 : 0) && guards == delayed
                     : fast + "/" + delayed + "/" + guards;
             if (trial) {
@@ -38,7 +45,7 @@ public final class WeaveCodecs {
                 node.accept(writer);
                 bytes = writer.toByteArray();
             }
-            write(trial ? "test" : "control", resource, bytes);
+            write(published ? "published" : trial ? "test" : "control", resource, bytes);
         }
     }
 

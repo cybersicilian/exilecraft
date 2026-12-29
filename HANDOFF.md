@@ -64,6 +64,9 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-29 · [State serializer memory](docs/state-memory.md#property-mappings-after-first-use) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · The opt-in codec trial now retains fewer objects after first use. Verify saves, reload and frame times after #3750.
+
+
 **2026-12-29 · [Bench recipes #3802](https://github.com/cybersicilian/exilecraft/issues/3802)** · The world Ledger uses the active cells of general benches up to 6×6. Bare wood marks locked cells. Targeted Java 21, 16 tests and an offline Ledger fixture passed. Combined client pending.
 
 **2026-12-29 · [Wordless gestures](docs/townsfolk-talk.md#without-a-shared-language) · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Crouch with a stick to ask a resident to step aside (feet) or demonstrate their trade (upper body). Use a bandage to treat wounds. Check `town_gestures` and cue placement in the combined Nightly run.
@@ -452,6 +455,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md) · [17:06–18:01 MST](docs/handoff/deltas-2026-12-28-evening.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 06:29 MST** · codex-mcp-client · `h-f9ed7e` — #3709 stateCodecs trial reduces retained wrappers after use. **Next:** #3798 include landed main in .9, retain opt-ins.
 - **2026-12-29 06:31 MST** · codex-mcp-client · `h-870406` — #3798 Added wordless make-way, work demonstration and bandaging in 057fadbaf9. **Next:** Combined Nightly .9 owner to run town_gestures and check unknown-language gestures, hint and crowded doorways in game under #3798.
 - **2026-12-29 06:22 MST** · codex-mcp-client · `h-defe91` — #3709 Compact and Normal share transient color across three Alex’s Caves effects, blur and outlines. **Next:** #3798 check in-game effects, reload, portals, Iris and frame times on both profiles with the release owner.
 - **2026-12-29 05:25 MST** · codex-mcp-client · `h-ca740b` — #3709 optional atlasRows on Sodium 0.8.13 adjusts V at shader setup. **Next:** Keep Auto off.

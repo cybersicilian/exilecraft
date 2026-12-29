@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Java 21 and cached ModDev jars. Private codec replay only, no game or registries.
+# Java 21 and cached ModDev jars. Optional second argument is the published .8 directory. Private codec replay only, no game or registries.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 game=$(cd "${1:?Pass the installed .minecraft directory}" && pwd)
@@ -12,14 +12,19 @@ trap 'rm -rf -- "$out"' EXIT
 mkdir -p "$out/META-INF/services"
 echo OfflineMixin > "$out/META-INF/services/org.spongepowered.asm.service.IMixinService"
 echo 'OfflineMixin$Properties' > "$out/META-INF/services/org.spongepowered.asm.service.IGlobalPropertyService"
-python3 -B - "$root" "$game" "$out" <<'PY'
+python3 -B - "$root" "$game" "$out" "${@:2}" <<'PY'
 import hashlib, json, sys, tomllib, zipfile
 from pathlib import Path
-root, game, out = map(Path, sys.argv[1:])
+root, game, out = map(Path, sys.argv[1:4])
 pin = tomllib.loads((root / "pack/mods/modernfix.pw.toml").read_text())
 jar = game / "mods" / pin["filename"]
 assert jar.name == "modernfix-neoforge-5.28.0+mc1.21.1.jar"
 assert hashlib.sha512(jar.read_bytes()).hexdigest() == pin["download"]["hash"]
+if len(sys.argv) > 4:
+    sys.path.insert(0, str(root / "tools/perf/state-memory"))
+    from stack import published
+    pins = published(Path(sys.argv[4]), out)
+    assert pins["mods/" + jar.name] == ("sha512", pin["download"]["hash"])
 (out / "dependency").write_text(str(jar))
 with zipfile.ZipFile(jar) as z:
     config = json.loads(z.read("modernfix-modernfix.mixins.json"))
@@ -33,6 +38,7 @@ for file, source, key in [("modern", config, hook), ("trial", core, trial)]:
     (out / (file+".json")).write_text(json.dumps(dict(data, mixins=[key])))
 PY
 cp="$(paste -sd: "$dev/gameTestServerLegacyClasspath.txt")"
+[[ "$cp" == *"/com.mojang/datafixerupper/8.0.16/"* ]] || { echo "Expected DFU 8.0.16" >&2; exit 1; }
 for jar in "$dev"/artifacts/*-merged.jar "$dev"/artifacts/neoforge-21.1.267.jar \
     "$deps"/io.github.llamalad7/mixinextras-neoforge/0.5.5/*/*.jar "$(cat "$out/dependency")" "$game/mods/exile_core.jar"; do
     [[ -f "$jar" ]] || { echo "Missing dependency $jar" >&2; exit 1; }
@@ -49,13 +55,21 @@ cd "$out"
 jvm=(java -XX:+UseSerialGC -XX:ActiveProcessorCount=1 -XX:TieredStopAtLevel=1 -ea -Xmx128m)
 "${jvm[@]}" -cp "$out/options:$out:$cp" CheckOptimizationOptions
 "${jvm[@]}" -cp "$out:$cp" WeaveCodecs modern.json
+modes=(control test)
+if [[ -f exile_core.jar ]]; then
+    "${jvm[@]}" -Dpublished=true -cp "$out/exile_core.jar:$out:$cp" WeaveCodecs modern.json trial.json
+    modes=(control published test)
+fi
 "${jvm[@]}" -cp "$out:$cp" WeaveCodecs modern.json trial.json
 for distinct in false true; do
-    for mode in control test; do
-        "${jvm[@]}" -cp "$out/$mode:$out:$cp" CheckCodecs "$mode" "$distinct"
+    for mode in "${modes[@]}"; do
+        classes="$out/$mode:$out:$cp"
+        if [[ $mode == published ]]; then classes="$out/$mode:$out/exile_core.jar:$out:$cp"; fi
+        "${jvm[@]}" -cp "$classes" CheckCodecs "$mode" "$distinct"
+        if [[ $mode != control ]]; then cmp control.txt "$mode.txt"; fi
     done
-    cmp control.txt test.txt
 done
 "${jvm[@]}" -cp "$out/negative:$out:$cp" CheckCodecs negative
 cmp control.txt negative.txt
+shasum -a 256 control.txt
 echo "PASS identical JSON, compressed JSON, binary NBT, state identity, both defaults, custom properties and first access"

@@ -1725,7 +1725,7 @@ equal but distinct property objects. These tests do not load a saved world.
 
 ### Retained heap and CPU
 
-Each isolated JVM retained 3,072 definitions of three booleans and 24,576
+The following comparison predates the smaller adapters below. Each isolated JVM retained 3,072 definitions of three booleans and 24,576
 states. The first case reuses three property instances. The second creates
 fresh ones for each definition. Each measurement is the net increase in
 used heap after collection under Serial GC. The first encoding pass uses
@@ -1756,6 +1756,80 @@ world copies, default and non-default blocks, chunks saved in both directions,
 datapack reload, registry sync, integrated and remote joins and rejoin. Measure
 which definitions actually build serializers, live heap, physical process memory,
 save latency and p95/p99 frame times. Reject any load, save or frame regression.
+
+### Property mappings after first use
+
+The .8 opt-in still retained a pair of mapping wrappers and a name supplier
+per field after first access. In the checkout the same option retains one
+adapter around the original DFU 8.0.16 pair codec. Both functions, the field
+codec, the default supplier and ordered state transitions stay intact. The
+adapter concatenates both key streams because compressed input depends on
+how DFU enumerates them. It retains the original error and lifecycle handling.
+Only the deferred branch for standard properties uses the adapter. An unfamiliar
+pair implementation still handles its own mapping. Recheck these contracts on
+any NeoForge or DFU update. The default stays off.
+
+Pass the published .8 directory as a second argument to include the shipped
+hook and helper. The replay checks the manifest, archive hashes, class origins,
+constructor and mapping calls. It selects the hook explicitly. Launcher and
+mod-list checks run separately against checkout code with a mock loader.
+
+```sh
+~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-state-codecs.sh "$LIGHT" "$NIGHTLY8_DIR"
+```
+
+Each cell gives the private replay followed by the shared checkout repeat.
+Both used the .8 Light pilot for ModernFix. The input has 3,072 definitions,
+three Boolean properties per definition and 24,576 states. Heap is net used
+MiB after collection, following both encoding and decoding. First encode p95
+uses thread CPU in microseconds per definition. Warm times are median thread
+CPU in milliseconds for 3,072 operations over nine passes after four warmups.
+Each arm uses a separate Java 21 C1 process with one active processor and Serial GC.
+
+| Properties | Mode | Heap MiB | First p95 µs | Encode ms | Decode ms |
+|---|---|---:|---:|---:|---:|
+| Repeated | Off | 23.38 / 23.39 | 4.00 / 6.00 | 4.96 / 5.44 | 11.41 / 12.75 |
+| Repeated | .8 on | 21.73 / 21.73 | 8.00 / 12.00 | 4.55 / 4.92 | 11.72 / 11.90 |
+| Repeated | Checkout on | 20.44 / 20.44 | 10.00 / 8.00 | 4.86 / 5.73 | 12.49 / 13.65 |
+| Distinct | Off | 27.53 / 27.53 | 6.00 / 6.00 | 7.15 / 7.96 | 13.54 / 14.60 |
+| Distinct | .8 on | 27.89 / 27.89 | 18.00 / 11.00 | 6.28 / 6.29 | 14.05 / 14.16 |
+| Distinct | Checkout on | 26.60 / 26.60 | 13.00 / 8.00 | 5.21 / 4.92 | 11.73 / 13.74 |
+
+Both samples retained about **1.29 MiB less** than the .8 trial after use.
+With distinct properties this also reversed the earlier increase versus off.
+The shared checkout allocated 216 → 72 bytes per mapping when creating 8,192
+adapters around the same pair with the same functions on a warmed thread.
+That difference overlaps the heap result. It applies once per property of
+an eligible, used definition, regardless of the number of states it defines.
+For scale, the [Every Compat grids](#repeated-model-variants) have 25,710 axes
+across 9,785 files. At 144 bytes per axis that would mean 3.53 MiB of avoided
+construction allocation if those axes were all eligible and used. Model
+variants alone do not establish either condition.
+
+The fixtures matched through six properties, including key duplicates, compressed
+JSON, binary NBT and exact decoded state identity. The shared output digest was
+`9725066f74d41a48aa5bd766bc033aff2d503e83bfea8ba85beb22effab59f6e`.
+Separate checks compared mapped errors, partial results and lifecycle, and exercised
+the non-pair fallback. The new arm was slower on repeated properties and faster
+on distinct properties in both separate-process warm comparisons.
+
+A separate private probe alternated the original xmap and the new adapter
+inside one JVM. It toggled only adapter construction in a test copy of the
+helper, used the last state of each definition for both directions and
+alternated timing order for 16 pairs after ten warmups. Median thread CPU
+in ms per 3,072 operations follows. The ordinary tiered run used blocking
+compilation. These timings cannot establish a frame-rate improvement.
+
+| Properties | Operation | C1 old → new | Tiered old → new | Tiered faster pairs |
+|---|---|---:|---:|---:|
+| Repeated | Write | 5.277 → 5.786 | 3.241 → 2.307 | 16/16 |
+| Repeated | Read | 13.220 → 13.480 | 4.079 → 3.264 | 12/16 |
+| Distinct | Write | 6.411 → 6.450 | 3.716 → 2.987 | 13/16 |
+| Distinct | Read | 14.941 → 14.615 | 3.568 → 3.614 | 8/16 |
+
+The change has no render hook. Verify real chunk and saved-world compatibility,
+first access and frame times during travel, reload and reconnect after #3750.
+Keep this experiment disabled pending those checks.
 
 ## Multipart model lifetime
 

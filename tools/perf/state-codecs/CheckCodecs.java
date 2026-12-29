@@ -83,6 +83,44 @@ public final class CheckCodecs {
         }
     }
 
+    private static void mappings() {
+        var pair = Codec.mapPair(Codec.INT.fieldOf("left"), Codec.INT.fieldOf("right"));
+        var identity = java.util.function.Function.<com.mojang.datafixers.util.Pair<Integer, Integer>>identity();
+        var stock = pair.xmap(identity, identity);
+        var trial = DeferredStateCodec.mapped(pair, identity, identity);
+        assert stock.getClass() != trial.getClass();
+        assert trial.toString().equals(stock.toString());
+        assert trial.keys(JsonOps.INSTANCE).toList().equals(stock.keys(JsonOps.INSTANCE).toList());
+        for (String raw : List.of("{}", "{\"left\":5}", "{\"left\":1,\"right\":true}",
+                "{\"left\":5,\"right\":\"bad\"}", "{\"left\":5,\"right\":6}")) {
+            var input = JsonParser.parseString(raw);
+            var expected = stock.codec().parse(JsonOps.INSTANCE, input);
+            var actual = trial.codec().parse(JsonOps.INSTANCE, input);
+            assert expected.result().equals(actual.result());
+            assert expected.resultOrPartial().equals(actual.resultOrPartial());
+            assert expected.error().map(e -> e.message()).equals(actual.error().map(e -> e.message()));
+            assert expected.lifecycle() == actual.lifecycle();
+        }
+        var clock = (com.sun.management.ThreadMXBean) ManagementFactory.getThreadMXBean();
+        var maps = new MapCodec<?>[8192];
+        long[] bytes = new long[2];
+        for (int run = 0; run < 4; run++) {
+            int which = run % 2;
+            long start = clock.getCurrentThreadAllocatedBytes();
+            for (int i = 0; i < maps.length; i++) {
+                maps[i] = which == 0 ? pair.xmap(identity, identity)
+                        : DeferredStateCodec.mapped(pair, identity, identity);
+            }
+            bytes[which] = clock.getCurrentThreadAllocatedBytes() - start;
+            java.lang.ref.Reference.reachabilityFence(maps);
+        }
+        assert bytes[1] > 0 && bytes[1] < bytes[0];
+        System.out.printf("Mapping construction, bytes each: %d -> %d%n", bytes[0]/maps.length, bytes[1]/maps.length);
+        var single = Codec.INT.fieldOf("test");
+        var id = java.util.function.Function.<Integer>identity();
+        assert DeferredStateCodec.mapped(single, id, id).getClass() == single.xmap(id, id).getClass();
+    }
+
     private static void simultaneous() throws Exception {
         var source = make(true, TOP, ACTIVE).any().map();
         var field = DeferredStateCodec.field(TOP, TOP.valueCodec(), TOP.getName());
@@ -147,6 +185,8 @@ public final class CheckCodecs {
             var state = sample(distinct).any();
             state.map().codec().encodeStart(JsonOps.INSTANCE, state).getOrThrow();
         }
+        var last = sample(false).getPossibleStates().getLast();
+        var input = last.map().codec().encodeStart(JsonOps.INSTANCE, last).getOrThrow();
         var result = new StateDefinition<?, ?>[3072];
         var times = new long[result.length];
         roots = result;
@@ -174,6 +214,31 @@ public final class CheckCodecs {
         }
         long repeat = clock.getCurrentThreadCpuTime() - start;
         assert fields == result.length * 3;
+        // Repeated readers must still select each definition's own state object.
+        var encode = new long[9];
+        var decode = new long[9];
+        for (int run = -4; run < encode.length; run++) {
+            start = clock.getCurrentThreadCpuTime();
+            for (var def : result) {
+                var state = (State) def.any();
+                var roundtrip = state.map().codec().parse(JsonOps.INSTANCE, input).getOrThrow();
+                assert roundtrip == def.getPossibleStates().getLast();
+            }
+            if (run >= 0) decode[run] = clock.getCurrentThreadCpuTime() - start;
+            start = clock.getCurrentThreadCpuTime();
+            fields = 0;
+            for (var def : result) {
+                var state = (State) def.any();
+                fields += state.map().codec().encodeStart(JsonOps.INSTANCE, state).getOrThrow().getAsJsonObject().size();
+            }
+            assert fields == result.length * 3;
+            if (run >= 0) encode[run] = clock.getCurrentThreadCpuTime() - start;
+        }
+        long used = heap() - base;
+        java.util.Arrays.sort(encode);
+        java.util.Arrays.sort(decode);
+        System.out.printf(Locale.ROOT, "%s distinct=%s afterBoth=%d encodeMs=%.2f decodeMs=%.2f%n",
+                mode, distinct, used, encode[4]/1e6, decode[4]/1e6);
         java.util.Arrays.sort(times);
         System.out.printf(Locale.ROOT,
                 "%s distinct=%s definitions=%d initial=%d quarter=%d all=%d buildMs=%.2f"
@@ -184,7 +249,9 @@ public final class CheckCodecs {
     }
 
     public static void main(String[] args) throws Exception {
-        boolean trial = args[0].equals("test");
+        boolean published = args[0].equals("published");
+        assert DeferredStateCodec.class.getProtectionDomain().getCodeSource().getLocation().getPath().endsWith("/exile_core.jar") == published;
+        boolean trial = args[0].equals("test") || published;
         var custom = new Custom();
         assert !(make(false, WET, custom, ACTIVE).any().map() instanceof DeferredStateCodec);
         assert custom.calls == 1;
@@ -192,12 +259,15 @@ public final class CheckCodecs {
         for (boolean last : List.of(false, true)) {
             check(trial, last, fixture);
             check(trial, last, fixture, ACTIVE);
+            check(trial, last, fixture, WET, TOP, ACTIVE, BooleanProperty.create("hidden"),
+                    BooleanProperty.create("disabled"), BooleanProperty.create("powered"));
             check(trial, last, fixture, WET, IntegerProperty.create("age", 0, 3), ACTIVE);
             check(trial, last, fixture, DirectionProperty.create("facing"),
                     EnumProperty.create("axis", Direction.Axis.class), ACTIVE);
         }
         Files.writeString(Path.of(args[0] + ".txt"), fixture.toString());
         if (trial) simultaneous();
+        if (trial && !published) mappings();
         if (!args[0].equals("negative")) measure(args[0], Boolean.parseBoolean(args[1]));
     }
 }

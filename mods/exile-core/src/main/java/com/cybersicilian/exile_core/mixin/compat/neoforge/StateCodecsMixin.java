@@ -4,6 +4,7 @@ import com.cybersicilian.exile_core.client.perf.DeferredStateCodec;
 import com.google.common.collect.ImmutableSortedMap;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
+import java.util.function.Function;
 import java.util.function.Supplier;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -64,5 +65,15 @@ abstract class StateCodecsMixin {
         if (defaults instanceof DeferredStateCodec.Defaults<?>)
             return DeferredStateCodec.field(property, codec, name);
         return codec.fieldOf(name);
+    }
+
+    @Redirect(method = "appendPropertyCodec", require = 1, allow = 1,
+            at = @At(value = "INVOKE", target = "Lcom/mojang/serialization/MapCodec;"
+                    + "xmap(Ljava/util/function/Function;Ljava/util/function/Function;)Lcom/mojang/serialization/MapCodec;"))
+    private static <A, B> MapCodec<B> exile$mapState(MapCodec<A> pair, Function<A, B> read, Function<B, A> write,
+                                                     MapCodec<?> seed, Supplier<?> defaults, String key, Property<?> property) {
+        if (defaults instanceof DeferredStateCodec.Defaults<?>)
+            return DeferredStateCodec.mapped(pair, read, write);
+        return pair.xmap(read, write);
     }
 }
