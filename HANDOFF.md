@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 13:24 MST, by codex-mcp-client: #3709 First Aid buffer replay. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 13:43 MST, by codex-mcp-client: #3793 Pinned HUD e8c9b05297. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -496,6 +496,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 13:43 MST** · codex-mcp-client · `main` `61f4fb5`→`e8c9b05` (5 commits) · `h-4a0775` — #3793 Pinned HUD e8c9b05297. Offline layout and visibility passed. **Next:** Check direct and routed pins beside quests in .9. **Decided:** Put the actionable item on a ribbon. Separate the goal fraction and queue count.
 - **2026-12-29 13:24 MST** · codex-mcp-client · `main` `80ccd63`→`693596c` (8 commits) · `h-ccc772` — #3709 First Aid buffer replay. **Next:** Verify in play after #3750. **Decided:** Private patch only.
 - **2026-12-29 13:16 MST** · codex-mcp-client · `main` `0c54d6e`→`1fc0dc4` (39 commits) · `h-86908d` — #3461 Screened 1,617 perks and 356 feats. Changed 37 perks and 25 feats across combat, movement, workshops, field work, sleep, towns and trails. See tools/skills/mechanics_review.tsv. **Next:** #1821 #3749 Continue check_mechanics.py --open. 531 candidate gaps, 613 traces, 14 partial changes. Pair Core, Compat and Monster Expansion for #3798 trials. No build or launch. **Decided:** Keep an explicit unresolved queue. Description coverage and Java references cannot verify game behavior.
 - **2026-12-29 13:18 MST** · codex-mcp-client · `main` `c9360b0`→`95408a2` (11 commits) · `h-d8622e` — Shared server album 1fc0dc4b99 (#3737, #3798). Replaces private albums. 22 Java tests and two real screenshots through Minecraft NativeImage, upload, mock Jev and reopen passed. **Next:** #3798 paired build: verify two players, fog and shared sheets, reconnect, server restart and live Jev on/off per docs/location-screenshots.md. Keep public views reviewed. **Decided:** Bind a single PNG to the world and server map decoration. Serialize comparison per site and send previews only for explored labels. Stream native decode to fit real screenshots.
@@ -515,8 +516,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-29 11:02 MST** · codex-mcp-client · `h-546fdd` — World map routes and live caravan cargo 856826de58. **Next:** #3737 #3798 Verify fog, loads and arrival in paired .9.
 - **2026-12-29 11:01 MST** · codex-mcp-client · `h-0cf39c` — #3709 Inline template positions. **Next:** #3798 Check terrain and RAM.
 - **2026-12-29 10:48 MST** · codex-mcp-client · `h-cd54a2` — #3798 Mob skins 9a958d8fa8, 28 sheets and 25 tests passed. **Next:** Check mob lighting in .9.
-- **2026-12-29 10:43 MST** · codex-mcp-client · `h-f77065` — #3461 Field gear, summons, sentries, artillery, Performance and collectors. **Next:** #1821 Playtest in combined .9.
-- **2026-12-29 10:41 MST** · codex-mcp-client · `h-4e6c55` — #3816 Corner Posts 570e955f19. **Next:** Check all four posts under a low roof in #3798.
 <!-- /composite:deltas -->
 
 ## Updating this document
