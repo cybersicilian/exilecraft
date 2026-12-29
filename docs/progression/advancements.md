@@ -34,13 +34,18 @@ library's `leads` package, `tools/leads`), and every advancement of vanilla and 
 - **The tree** (the Ledger's Advancements page; L opens it): one tab per act reached, one per trade begun. A tab appears when its root
   is earned, or when anything in it is earned early. Nodes show the vanilla way: earned ones, and the next two rows
   past them, unless a node is `hidden` (then it shows only once earned: the stumbled-on subjects). Earned steps are
-  drawn in colour in an inked frame, the rest as pencil shapes; a goal's frame has cut corners, a challenge's is doubled
-  in gold. A tree wider or taller than the page is dragged about it; a click on a step writes it out on the left.
+  drawn in colour with a red check. Pencil silhouettes reveal their item on hover or selection. Goals have cut
+  corners and challenges have a double gold frame. Drag anywhere on the chart to pan, even from a mark.
+  Click a mark to centre it and write its instructions on the facing page. Click the entry heading to find it again.
 - **Reading the route.** A filled diamond and heavy line mark the main path. A fork marks a choice
   that can satisfy a route step. A hollow square and dashed line mark a side quest. These marks also appear
   on the wiki map. They are independent of challenge frames and completion. A trade can contain a main step.
   The Ledger centers the next ready route marker when possible. Pick a node to keep reading it while panning.
-  Use the arrows above a long tab list to reach later acts and trades.
+  The compass below the chart names the suggested step. Click it to resume following the route.
+  Scroll out or click **Whole map** to spread the chart over the recipe slip. Pick a distant mark to open it
+  up close, or scroll in to return to the current entry and its recipes.
+  The red ribbon marks the open act or trade. Scroll the index and the ruled notes independently or use
+  their arrows. A long checklist continues below the last visible line.
 - **The grounds**: every tab sits on a quiet tile of our own, one family at one value and low chroma (acts a dark
   speckled stone, trades a lighter grained hide), the hue its only character, so the node frames stay the loudest thing
   on screen. Not vanilla block textures: honeycomb beside redstone beside purpur was a hideous pairing (Ian,

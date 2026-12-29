@@ -336,6 +336,7 @@ public final class LedgerScreen extends Screen {
         float crisp = (float) (Math.floor(fit * gui) / gui);   // whole screen pixels per canvas pixel keep the ink sharp
         k = crisp > 0 ? crisp : fit;
         multiblocks.cancelDrag();
+        if (advancementsPage != null) advancementsPage.camera.cancel();
         book = new LedgerBook(this, font);
         pageW = book.layout((int) (width / k), (int) (height / k)) + 6;
         lx = book.lx;
@@ -597,6 +598,7 @@ public final class LedgerScreen extends Screen {
         if (s == spread && skill == open) return;
         guideBookmark = false;
         multiblocks.cancelDrag();
+        if (advancementsPage != null) advancementsPage.camera.cancel();
         settings.turned();
         if (s != spread) book.turned(s.ordinal() > spread.ordinal());
         spread = s;
@@ -665,6 +667,8 @@ public final class LedgerScreen extends Screen {
         if (search != null) search.focus(false);   // a click on the line takes it back
         if (spread == Spread.MULTIBLOCKS && multiblocks.viewport() != null
                 && !book.hover((int) mouseX, (int) mouseY) && multiblocks.viewport().press(mouseX, mouseY, button)) return true;
+        if (spread == Spread.TREE && button == 0 && !book.hover((int) mouseX, (int) mouseY)
+                && advancementsPage().camera.press(mouseX, mouseY)) return true;
         if (spread.settings() && settings.mouseClicked(spread, mouseX, mouseY, button)) return true;
         if (things() != null && !book.hover((int) mouseX, (int) mouseY) && things().clicked(mouseX, mouseY, button)) return true;
         if (button == 1 && open != null) {   // right-click closes a skill's page, back to the list
@@ -690,6 +694,8 @@ public final class LedgerScreen extends Screen {
             double delta = shift && scrollY == 0 && multiblocks.viewport() != null ? scrollX : scrollY;
             if (multiblocks.scroll(mouseX / k, mouseY / k, delta, shift)) return true;
         }
+        if (spread == Spread.TREE && !book.hover((int) (mouseX / k), (int) (mouseY / k))
+                && advancementsPage().scroll(mouseX / k, mouseY / k, scrollY)) return true;
         if (spread == Spread.GUIDES && guides().scroll(mouseX / k, mouseY / k, scrollY)) return true;
         if (search != null && search.scrolled(mouseX / k, mouseY / k, scrollY)) return true;
         if (things() != null && things().scrolled(mouseX / k, mouseY / k, scrollY)) return true;
@@ -718,13 +724,14 @@ public final class LedgerScreen extends Screen {
                 && multiblocks.viewport().move(mouseX / k, mouseY / k, button)) return true;
         return settings.mouseDragged(mouseX / k, mouseY / k, dragX / k, dragY / k)
                 || LedgerPages.dragged(spread, mouseX / k, mouseY / k, dragX / k, dragY / k)
-                || spread == Spread.TREE && advancementsPage().dragged(mouseX / k, mouseY / k, dragX / k, dragY / k)
+                || spread == Spread.TREE && button == 0 && advancementsPage().camera.move(mouseX / k, mouseY / k)
                 || super.mouseDragged(mouseX, mouseY, button, dragX, dragY);
     }
 
     @Override
     public boolean mouseReleased(double mouseX, double mouseY, int button) {
         if (spread == Spread.MULTIBLOCKS && multiblocks.viewport() != null && multiblocks.viewport().release(button)) return true;
+        if (spread == Spread.TREE && button == 0 && advancementsPage().release(mouseX / k, mouseY / k)) return true;
         return settings.mouseReleased(mouseX / k, mouseY / k) || super.mouseReleased(mouseX, mouseY, button);
     }
 

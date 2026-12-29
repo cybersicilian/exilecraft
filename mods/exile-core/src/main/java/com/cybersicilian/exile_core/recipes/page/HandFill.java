@@ -60,7 +60,7 @@ final class HandFill implements Leaf.Fill {
 
     @Override
     public List<Component> why() {
-        if (!reach) return List.of(Paper.tr("fill.ring"));
+        if (!reach) return List.of(Paper.tr(host.handResult().isActive() ? "fill.ring" : "hand.tip"));
         return makes > 0 ? List.of() : List.of(Paper.tr("fill.missing"));
     }
 

@@ -24,9 +24,8 @@ SHELF = CORE_RES / "data/exile_core/exile/library/survivalist_guide.json"
 
 PAGES = [
     ("Survivalist's Guide",
-     "Start with a knife blade and a crafting stump. Then make a fire, shape clay and cast your first copper "
-     "tool head.\n\nLook at a block and tap the How-to key for help. Hold it to watch a demo where "
-     "available."),
+     "Make a knife blade and a crafting stump. Your inventory has no grid until you take Joinery at "
+     "Construction level 5.\n\nLook at a block and tap How-to for help. Hold it to watch a demo where available."),
     ("The First Hour",
      "Take food, torches and bandages from the barrels by the pod door. Go south. Pull grass for fibre, "
      "gather loose stones and sticks, and break a tree by hand for a log."),
