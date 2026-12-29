@@ -28,7 +28,12 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ChiseledBookShelfBlock;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.ChiseledBookShelfBlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.phys.BlockHitResult;
+import net.neoforged.neoforge.client.model.data.ModelProperty;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.attachment.AttachmentSyncHandler;
@@ -46,6 +51,7 @@ public final class Bookcases {
     public static final int PLAIN_COLUMNS = 8;
     public static final int CHISELED_COLUMNS = 9;
     public static final int PER_FACE = 2 * PLAIN_COLUMNS;
+    public static final ModelProperty<byte[]> NATIVE_BINDINGS = new ModelProperty<>();
     private static final TagKey<Block> CASES = TagKey.create(Registries.BLOCK,
             ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "bookcases"));
     private record Place(long pos, int slot) {}
@@ -66,6 +72,8 @@ public final class Bookcases {
     static final Codec<Bookcases> CODEC = Volume.CODEC.listOf().xmap(Bookcases::new, Bookcases::volumes);
     private final Map<Place, ItemStack> books = new HashMap<>();
     private final Map<Long, Long> masks = new HashMap<>();
+
+    private final Map<Long, byte[]> bindings = new HashMap<>();
 
     private Bookcases() {}
 
@@ -89,14 +97,18 @@ public final class Bookcases {
     public static boolean nativeSlot(int index) { return index % 3 == 1; }
 
     // Coordinates match gen_bookcases.py. The outside rails select the nearest end book.
-    static int slot(Direction face, Vec3 local, boolean chiseled) {
-        double u = 16 * switch (face) {
+    private static double across(Direction face, Vec3 local) {
+        return 16 * switch (face) {
             case NORTH -> 1 - local.x;
             case SOUTH -> local.x;
             case WEST -> local.z;
             case EAST -> 1 - local.z;
             default -> throw new IllegalArgumentException("Not a bookcase side");
         };
+    }
+
+    static int slot(Direction face, Vec3 local, boolean chiseled) {
+        double u = across(face, local);
         int columns = chiseled ? CHISELED_COLUMNS : PLAIN_COLUMNS;
         double pitch = chiseled ? 1.5 : 1.25;
         int column = (int) Math.floor((u - 8) / pitch + columns * .5);
@@ -104,7 +116,45 @@ public final class Bookcases {
         return start + (local.y >= .5 ? 0 : columns) + Math.clamp(column, 0, columns - 1);
     }
 
+    /** The look-at panel and interaction use the same face, row and column. */
+    public static int target(BlockState state, Direction face, Vec3 at) {
+        if (!face.getAxis().isHorizontal()) return -1;
+        boolean chiseled = state.is(Blocks.CHISELED_BOOKSHELF);
+        if (chiseled) {
+            if (state.getValue(HorizontalDirectionalBlock.FACING) != face) return -1;
+        } else if (!state.is(CASES) || state.hasBlockEntity()) return -1;
+        return slot(face, at, chiseled);
+    }
+
+    public static int target(BlockState state, BlockHitResult hit) {
+        Vec3 at = hit.getLocation().subtract(Vec3.atLowerCornerOf(hit.getBlockPos()));
+        int slot = target(state, hit.getDirection(), at);
+        if (slot < 0) return -1;
+        // Corner posts and board edges still make the end books easy to use, but carry no title.
+        double y = at.y * 16;
+        if (y < 1 || y >= 15 || (y >= 7.5 && y < 8.5)) return -1;
+        double half = state.is(Blocks.CHISELED_BOOKSHELF) ? 6.75 : 5;
+        return Math.abs(across(hit.getDirection(), at) - 8) < half ? slot : -1;
+    }
+
+    /** Server side only. Preserve native ownership of the hopper-accessible books. */
+    public static ItemStack bookAt(Level level, BlockPos pos, int index) {
+        if (index < 0 || index >= Long.SIZE || !level.isLoaded(pos)) return ItemStack.EMPTY;
+        if (level.getBlockState(pos).is(Blocks.CHISELED_BOOKSHELF) && nativeSlot(index)) {
+            return index < 2 * CHISELED_COLUMNS && level.getBlockEntity(pos) instanceof ChiseledBookShelfBlockEntity shelf
+                    ? shelf.getItem(index / 3) : ItemStack.EMPTY;
+        }
+        Bookcases cases = level.getChunkAt(pos).getExistingDataOrNull(ExileAttachments.BOOKCASES.get());
+        return cases == null ? ItemStack.EMPTY : cases.books.getOrDefault(new Place(pos.asLong(), index), ItemStack.EMPTY);
+    }
+
+    byte binding(BlockPos pos, int index) {
+        byte[] row = bindings.get(pos.asLong());
+        return row == null ? 0 : row[index];
+    }
+
     private void put(Place p, ItemStack book) {
+        bindings.computeIfAbsent(p.pos, ignored -> new byte[Long.SIZE])[p.slot] = BookBinding.style(book);
         books.put(p, book);
         masks.merge(p.pos, 1L << p.slot, (a, b) -> a | b);
     }
@@ -113,8 +163,13 @@ public final class Bookcases {
         ItemStack book = books.remove(p);
         if (book != null) {
             long rest = masks.get(p.pos) & ~(1L << p.slot);
-            if (rest == 0) masks.remove(p.pos);
-            else masks.put(p.pos, rest);
+            if (rest == 0) {
+                masks.remove(p.pos);
+                bindings.remove(p.pos);
+            } else {
+                masks.put(p.pos, rest);
+                bindings.get(p.pos)[p.slot] = 0;
+            }
         }
         return book;
     }
@@ -131,12 +186,9 @@ public final class Bookcases {
         BlockPos pos = event.getPos();
         var state = level.getBlockState(pos);
         boolean chiseled = state.is(Blocks.CHISELED_BOOKSHELF);
-        if (chiseled) {
-            if (state.getValue(HorizontalDirectionalBlock.FACING) != event.getFace()) return;
-        } else if (!state.is(CASES) || state.hasBlockEntity()) return;
-
         Vec3 at = event.getUseOnContext().getClickLocation().subtract(Vec3.atLowerCornerOf(pos));
-        int index = slot(event.getFace(), at, chiseled);
+        int index = target(state, event.getFace(), at);
+        if (index < 0) return;
         if (chiseled && nativeSlot(index)) {
             // The native block normally ejects a book even when another book is held.
             if (!held.isEmpty() && held.is(ItemTags.BOOKSHELF_BOOKS)
@@ -198,7 +250,7 @@ public final class Bookcases {
         chunk.syncData(ExileAttachments.BOOKCASES.get());
     }
 
-    /** Only occupancy crosses the wire. Written pages and item components stay on the server. */
+    /** One binding byte per occupied slot, in mask order. No titles, pages or other item data. */
     private static final AttachmentSyncHandler<Bookcases> SYNC = new AttachmentSyncHandler<>() {
         @Override public boolean sendToPlayer(IAttachmentHolder holder, ServerPlayer to) {
             return ToClient.canSync(to);
@@ -207,14 +259,25 @@ public final class Bookcases {
         @Override public void write(RegistryFriendlyByteBuf buf, Bookcases cases, boolean initialSync) {
             if (initialSync && cases.masks.isEmpty()) return;
             buf.writeVarInt(cases.masks.size());
-            cases.masks.forEach((pos, mask) -> { buf.writeLong(pos); buf.writeLong(mask); });
+            cases.masks.forEach((pos, mask) -> {
+                buf.writeLong(pos);
+                buf.writeLong(mask);
+                byte[] styles = cases.bindings.get(pos);
+                for (long bits = mask; bits != 0; bits &= bits - 1) buf.writeByte(styles[Long.numberOfTrailingZeros(bits)]);
+            });
         }
 
         @Override public Bookcases read(IAttachmentHolder holder, RegistryFriendlyByteBuf buf, @Nullable Bookcases previous) {
             Bookcases cases = new Bookcases();
-            for (int i = buf.readVarInt(); i > 0; i--) cases.masks.put(buf.readLong(), buf.readLong());
+            for (int i = buf.readVarInt(); i > 0; i--) {
+                long pos = buf.readLong(), mask = buf.readLong();
+                byte[] styles = new byte[Long.SIZE];
+                for (long bits = mask; bits != 0; bits &= bits - 1) styles[Long.numberOfTrailingZeros(bits)] = buf.readByte();
+                cases.masks.put(pos, mask);
+                cases.bindings.put(pos, styles);
+            }
             if (holder instanceof LevelChunk chunk && chunk.getLevel().isClientSide()) {
-                com.cybersicilian.exile_core.storage.client.BookcaseModel.replace(chunk.getPos(), cases.masks);
+                com.cybersicilian.exile_core.storage.client.BookcaseModel.replace(chunk.getPos(), cases.bindings);
             }
             return cases;
         }

@@ -1,13 +1,6 @@
 {
   "textures": {
-    "band": "exile_core:block/cut_brass",
-    "paper": "minecraft:block/birch_planks",
-    "particle": "#cover",
-    "cover": "minecraft:block/warped_planks"
+    "particle": "minecraft:block/oak_planks"
   },
-  "elements": [
-    {"from": [11.90625, 1, 0.25], "to": [13.09375, 6.875, 6], "faces": {"north": {"texture": "#cover", "cullface": "north"}, "east": {"texture": "#cover", "cullface": "north"}, "west": {"texture": "#cover", "cullface": "north"}, "up": {"texture": "#cover", "cullface": "north"}}},
-    {"from": [12.03125, 6.875, 0.4375], "to": [12.96875, 6.9375, 6], "faces": {"up": {"texture": "#paper", "cullface": "north"}}},
-    {"from": [11.90625, 1.625, 0.1875], "to": [13.09375, 1.8125, 0.25], "faces": {"north": {"texture": "#band", "cullface": "north"}}}
-  ]
+  "elements": []
 }

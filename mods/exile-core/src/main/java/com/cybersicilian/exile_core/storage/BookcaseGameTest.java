@@ -4,6 +4,7 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.MockPlayers;
 import com.cybersicilian.exile_core.data.ExileAttachments;
 import java.util.List;
+import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
@@ -14,11 +15,13 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.network.Filterable;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.WrittenBookContent;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.entity.ChiseledBookShelfBlockEntity;
@@ -123,6 +126,59 @@ public final class BookcaseGameTest {
                 level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
                 h.assertTrue(chunk.getData(type).mask(pos) == 0, "Replacement releases all extra places");
             }
+            return null;
+        });
+    }
+
+    @GameTest(template = "empty", templateNamespace = "exile_core", batch = "content_trials")
+    public static void bindingFollowsTheBook(GameTestHelper h) {
+        var player = MockPlayers.join(h, "binding");
+        MockPlayers.check(h, List.of(player), () -> {
+            var level = h.getLevel();
+            var pos = h.absolutePos(new BlockPos(2, 1, 2));
+            var hand = InteractionHand.MAIN_HAND;
+            var book = new ItemStack(Items.WRITTEN_BOOK);
+            book.set(DataComponents.WRITTEN_BOOK_CONTENT, new WrittenBookContent(
+                    new Filterable<>("A Map of Winter", Optional.of("Filtered")), "Ada", 0,
+                    List.of(Filterable.passThrough(Component.literal("Private text"))), true));
+            byte style = BookBinding.style(book);
+            h.assertTrue(style > 0 && BookBinding.title(book, true).getString().equals("Filtered"), "Filtered title");
+            level.setBlockAndUpdate(pos, Blocks.BOOKSHELF.defaultBlockState());
+            var corner = new BlockHitResult(Vec3.atLowerCornerOf(pos).add(.05, .75, 0), Direction.NORTH, pos, false);
+            h.assertTrue(Bookcases.target(level.getBlockState(pos), corner) < 0, "No title on the wooden post");
+            for (Direction face : Direction.Plane.HORIZONTAL) {
+                int slot = face.get2DDataValue() * 4 + 3;
+                int index = face.get2DDataValue() * 16 + slot;
+                player.setItemInHand(hand, book.copy());
+                click(player, pos, face, slot);
+                var stored = Bookcases.bookAt(level, pos, index);
+                var cases = level.getChunkAt(pos).getData(ExileAttachments.BOOKCASES.get());
+                h.assertTrue(cases.binding(pos, index) == style && BookBinding.title(stored, false).getString()
+                        .equals("A Map of Winter"), "Same binding and title on " + face);
+                var ops = level.registryAccess().createSerializationContext(NbtOps.INSTANCE);
+                var saved = Bookcases.CODEC.encodeStart(ops, cases).getOrThrow();
+                h.assertTrue(Bookcases.CODEC.parse(ops, saved).getOrThrow().binding(pos, index) == style, "Reload");
+                click(player, pos, face, slot);
+                h.assertTrue(Bookcases.bookAt(level, pos, index).isEmpty(), "No stale title after pickup");
+            }
+            level.setBlockAndUpdate(pos, Blocks.CHISELED_BOOKSHELF.defaultBlockState());
+            var shelf = (ChiseledBookShelfBlockEntity) level.getBlockEntity(pos);
+            shelf.setItem(0, book.copy());
+            var tag = shelf.getUpdateTag(level.registryAccess());
+            h.assertTrue(tag.getByteArray("ExileBindings")[0] == style && !tag.contains("Items"), "Native binding only");
+            h.assertTrue(BookBinding.title(Bookcases.bookAt(level, pos, 1), false).getString().equals("A Map of Winter"),
+                    "Original chiseled position");
+            player.setItemInHand(hand, book.copy());
+            click(player, pos, Direction.NORTH, 0);
+            h.assertTrue(level.getChunkAt(pos).getData(ExileAttachments.BOOKCASES.get()).binding(pos, 0) == style,
+                    "Hand-filled position beside a native one");
+            var other = new ItemStack(Items.BOOK);
+            other.set(DataComponents.CUSTOM_NAME, Component.literal("Salt Roads"));
+            shelf.setItem(0, other);
+            h.assertTrue(BookBinding.style(other) != style && BookBinding.title(Bookcases.bookAt(level, pos, 1), false)
+                    .getString().equals("Salt Roads"), "A different title replaces the old one");
+            h.assertTrue(shelf.getUpdateTag(level.registryAccess()).getByteArray("ExileBindings")[0] == BookBinding.style(other),
+                    "Occupied-to-occupied change");
             return null;
         });
     }

@@ -50,10 +50,13 @@ A chiseled case has two rows of nine on the front. The middle book in each group
 the original hopper and comparator slot. The twelve other spaces are filled and emptied by hand.
 Sneak to set a book down as a pile.
 
-Wooden oak posts frame the openings. The spines vary in height, color and binding by position.
+Look at a book to see its title in the look-at panel. Signed books use their written title.
+Other books use their item name, including custom names. The same edition keeps its cover,
+height and trim in any position. The 18 bindings can repeat across different books.
 Ordinary cases keep their block identity, recipes, room values and Arcana power. Older saves load
-each book on the same side and row. The chunk saves all hand-only slots and sends only occupied
-positions to clients. Use matching client and server builds for the 64-bit occupancy masks.
+each book on the same side and row. The chunk saves the hand-only slots and the chiseled block
+entity keeps its six native slots. Both send binding numbers for rendering. The title provider
+answers for the targeted slot. Use matching client and server builds for these updates.
 Breaking a case releases its books. Moving an ordinary case leaves its books where it stood.
 Regenerate the case models and tags with `python3 tools/guides/gen_bookcases.py`. Check the assets
 with `python3 tools/guides/test_bookcases.py` and exercise the storage path with `BookcaseGameTest`.

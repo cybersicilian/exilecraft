@@ -1,0 +1,26 @@
+{
+  "textures": {
+    "band": "exile_core:block/cut_brass",
+    "paper": "minecraft:block/birch_planks",
+    "particle": "#cover",
+    "cover": "minecraft:block/green_wool"
+  },
+  "elements": [
+    {"from": [7.4375, 1, 0.3125], "to": [8.5625, 5.375, 2.875], "faces": {"north": {"texture": "#cover", "cullface": "north"}, "east": {"texture": "#cover", "cullface": "north"}, "west": {"texture": "#cover", "cullface": "north"}, "up": {"texture": "#cover", "cullface": "north"}}},
+    {"from": [7.5625, 5.375, 0.5], "to": [8.4375, 5.4375, 2.875], "faces": {"up": {"texture": "#paper", "cullface": "north"}}},
+    {"from": [7.4375, 1.5, 0.25], "to": [8.5625, 1.6875, 0.3125], "faces": {"north": {"texture": "#band", "cullface": "north"}}},
+    {"from": [7.4375, 4.75, 0.25], "to": [8.5625, 4.9375, 0.3125], "faces": {"north": {"texture": "#band", "cullface": "north"}}},
+    {"from": [13.125, 1, 7.4375], "to": [15.6875, 5.375, 8.5625], "faces": {"east": {"texture": "#cover", "cullface": "east"}, "south": {"texture": "#cover", "cullface": "east"}, "north": {"texture": "#cover", "cullface": "east"}, "up": {"texture": "#cover", "cullface": "east"}}},
+    {"from": [13.125, 5.375, 7.5625], "to": [15.5, 5.4375, 8.4375], "faces": {"up": {"texture": "#paper", "cullface": "east"}}},
+    {"from": [15.6875, 1.5, 7.4375], "to": [15.75, 1.6875, 8.5625], "faces": {"east": {"texture": "#band", "cullface": "east"}}},
+    {"from": [15.6875, 4.75, 7.4375], "to": [15.75, 4.9375, 8.5625], "faces": {"east": {"texture": "#band", "cullface": "east"}}},
+    {"from": [7.4375, 1, 13.125], "to": [8.5625, 5.375, 15.6875], "faces": {"south": {"texture": "#cover", "cullface": "south"}, "west": {"texture": "#cover", "cullface": "south"}, "east": {"texture": "#cover", "cullface": "south"}, "up": {"texture": "#cover", "cullface": "south"}}},
+    {"from": [7.5625, 5.375, 13.125], "to": [8.4375, 5.4375, 15.5], "faces": {"up": {"texture": "#paper", "cullface": "south"}}},
+    {"from": [7.4375, 1.5, 15.6875], "to": [8.5625, 1.6875, 15.75], "faces": {"south": {"texture": "#band", "cullface": "south"}}},
+    {"from": [7.4375, 4.75, 15.6875], "to": [8.5625, 4.9375, 15.75], "faces": {"south": {"texture": "#band", "cullface": "south"}}},
+    {"from": [0.3125, 1, 7.4375], "to": [2.875, 5.375, 8.5625], "faces": {"west": {"texture": "#cover", "cullface": "west"}, "north": {"texture": "#cover", "cullface": "west"}, "south": {"texture": "#cover", "cullface": "west"}, "up": {"texture": "#cover", "cullface": "west"}}},
+    {"from": [0.5, 5.375, 7.5625], "to": [2.875, 5.4375, 8.4375], "faces": {"up": {"texture": "#paper", "cullface": "west"}}},
+    {"from": [0.25, 1.5, 7.4375], "to": [0.3125, 1.6875, 8.5625], "faces": {"west": {"texture": "#band", "cullface": "west"}}},
+    {"from": [0.25, 4.75, 7.4375], "to": [0.3125, 4.9375, 8.5625], "faces": {"west": {"texture": "#band", "cullface": "west"}}}
+  ]
+}
