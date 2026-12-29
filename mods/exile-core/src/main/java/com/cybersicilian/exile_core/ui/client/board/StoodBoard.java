@@ -73,6 +73,13 @@ final class StoodBoard {
 
     private boolean open(BlockPos at) { return level.getBlockState(at).getCollisionShape(level, at).isEmpty(); }
 
+    /** The recipe slip takes precedence. Only the local reader gets a personal panel and its hit area. */
+    boolean showsPanel() {
+        return board instanceof WorldBoard.ReaderPanel && side == null && this == WorldBoards.up();
+    }
+
+    float panelX() { return (slipLeft ? -1 : 1) * (WorldBoard.SIDE + 2); }
+
     boolean folding() { return folded >= 0; }
 
     Vec3 middle() { return foot.add(0, 0.5, 0); }

@@ -29,11 +29,12 @@ public final class StockpileView {
             Cue.show(player, pos, Cue.of(StockpileRegistry.CORDAGE));
             return;
         }
-        sendView(player, level, pos, area);
+        sendView(player, pos, area);
     }
 
-    private static void sendView(ServerPlayer player, ServerLevel level, BlockPos post, Stockpiles.Area area) {
-        ToClient.send(player, StockpileService.INSTANCE.view(level, post, area));
+    private static void sendView(ServerPlayer player, BlockPos post, Stockpiles.Area area) {
+        ServerLevel level = player.serverLevel();
+        ToClient.send(player, StockpileService.INSTANCE.view(player, post, area));
         com.cybersicilian.exile_core.hints.ExileHints.fire(player, "exile_core:board", "tally", com.cybersicilian.exile_core.hints.HintTip.Where.of(level.getBlockState(post), post));
     }
 
@@ -51,6 +52,6 @@ public final class StockpileView {
             InventoryLock.evict(player);
             level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.3f, 1f);
         }
-        sendView(player, level, pos, StockpileWatcher.recompute(level, area));
+        sendView(player, pos, StockpileWatcher.recompute(level, area));
     }
 }

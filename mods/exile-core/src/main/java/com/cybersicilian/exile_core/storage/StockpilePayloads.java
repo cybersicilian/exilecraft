@@ -19,15 +19,20 @@ public final class StockpilePayloads {
     public record Entry(ItemStack item, int count, boolean onTop) {}
 
     /** Server to client: open (or refresh) the view of the stockpile cornered by the post at {@code pos}; capacity includes crate allowances. */
-    public record View(BlockPos pos, int used, int capacity, int height, int cap, List<Entry> entries) implements CustomPacketPayload {
+    public record View(BlockPos pos, int used, int capacity, StockpileDimensions dimensions, List<Entry> entries) implements CustomPacketPayload {
         public static final Type<View> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "stockpile_view"));
         public static final StreamCodec<RegistryFriendlyByteBuf, View> CODEC = StreamCodec.of(
                 (buf, m) -> {
                     buf.writeBlockPos(m.pos);
                     buf.writeVarInt(m.used);
                     buf.writeVarInt(m.capacity);
-                    buf.writeVarInt(m.height);
-                    buf.writeVarInt(m.cap);
+                    StockpileDimensions d = m.dimensions;
+                    buf.writeVarInt(d.width());
+                    buf.writeVarInt(d.depth());
+                    buf.writeVarInt(d.height());
+                    buf.writeVarInt(d.cap());
+                    buf.writeVarInt(d.construction());
+                    buf.writeBoolean(d.own());
                     buf.writeVarInt(m.entries.size());
                     for (Entry e : m.entries) {
                         ItemStack.OPTIONAL_STREAM_CODEC.encode(buf, e.item());
@@ -37,13 +42,15 @@ public final class StockpilePayloads {
                 },
                 buf -> {
                     BlockPos pos = buf.readBlockPos();
-                    int used = buf.readVarInt(), capacity = buf.readVarInt(), height = buf.readVarInt(), cap = buf.readVarInt();
+                    int used = buf.readVarInt(), capacity = buf.readVarInt();
+                    var dimensions = new StockpileDimensions(buf.readVarInt(), buf.readVarInt(), buf.readVarInt(),
+                            buf.readVarInt(), buf.readVarInt(), buf.readBoolean());
                     int n = buf.readVarInt();
                     List<Entry> entries = new ArrayList<>(n);
                     for (int i = 0; i < n; i++) {
                         entries.add(new Entry(ItemStack.OPTIONAL_STREAM_CODEC.decode(buf), buf.readVarInt(), buf.readBoolean()));
                     }
-                    return new View(pos, used, capacity, height, cap, entries);
+                    return new View(pos, used, capacity, dimensions, entries);
                 });
 
         @Override

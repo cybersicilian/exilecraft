@@ -153,6 +153,9 @@ public final class WorldBoards {
                     u.plate = y >= PLATE_TOP && y < PLATE_LOW && x >= PLATE_SIDE && x < WorldBoard.SIDE - PLATE_SIDE;
                     int place = WorldBoard.GRID.entry(x, y, u.scroll, u.count());
                     if (place >= 0) entry = u.at(place);
+                } else if (far <= REACH && !hidden && u.showsPanel() && y >= 0 && y < WorldBoard.SIDE
+                        && x >= u.panelX() && x < u.panelX() + WorldBoard.SIDE) {
+                    u.aimed = true;   // don't place or break a block through the read-only face
                 }
             }
         }

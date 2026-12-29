@@ -1,8 +1,11 @@
 package com.cybersicilian.exile_core.storage;
 
 import com.cybersicilian.exile.rules.Pos;
+import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.Stockpiles;
 import com.cybersicilian.exile_core.api.StockpileAccess;
+import com.cybersicilian.exile_core.character.Characters;
+import com.cybersicilian.exile_core.skills.ExileSkills;
 import java.util.ArrayList;
 import java.util.HashSet;
 import com.cybersicilian.exile_core.world.LoadedBlockGrid;
@@ -20,6 +23,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -126,7 +130,8 @@ public final class StockpileService implements StockpileAccess {
     }
 
     /** Corner board groups exact variants, so picking a picture always lifts that variant. */
-    StockpilePayloads.View view(ServerLevel level, BlockPos post, Stockpiles.Area area) {
+    StockpilePayloads.View view(ServerPlayer viewer, BlockPos post, Stockpiles.Area area) {
+        ServerLevel level = viewer.serverLevel();
         StockpileData data = StockpileData.get(level);
         int per = data.perCell(area), capacity = area.capacity() * per, used = 0;
         Map<ItemStack, int[]> seen = net.neoforged.neoforge.common.util.ItemStackMap.createTypeAndTagLinkedMap();
@@ -145,7 +150,9 @@ public final class StockpileService implements StockpileAccess {
         seen.forEach((item, e) -> out.add(new StockpilePayloads.Entry(item, e[0], e[1] == 1)));
         out.sort((a, b) -> b.count() != a.count() ? Integer.compare(b.count(), a.count())
                 : BuiltInRegistries.ITEM.getKey(a.item().getItem()).compareTo(BuiltInRegistries.ITEM.getKey(b.item().getItem())));
-        return new StockpilePayloads.View(post, used, capacity, area.height(), data.cap(area), out);
+        var dimensions = StockpileDimensions.of(area, data.cap(area), ExileSkills.level(viewer, Skill.CONSTRUCTION),
+                !data.isFixed(area) && Characters.id(viewer).equals(data.owner(area)));
+        return new StockpilePayloads.View(post, used, capacity, dimensions, out);
     }
 
     /**

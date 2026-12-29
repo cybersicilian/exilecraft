@@ -20,6 +20,11 @@ import net.minecraft.world.level.Level;
  * (docs/feedback.md).
  */
 public abstract class WorldBoard {
+    /** Optional read-only second face, local to the player using the board. Never serialized by BoardMirrors. */
+    public interface ReaderPanel {
+        void drawPanel(BoardPainter painter, float x);
+    }
+
     /** The board's side in its own pixels, and how many of them make a block (tools/gui/world_boards.py). */
     public static final int SIDE = 72;
     public static final float PX = 1f / SIDE;

@@ -90,6 +90,7 @@ final class BoardDrawing {
         int most = WorldBoard.GRID.maxScroll(u.count());
         if (most > 0) read.piece(side - 3, 6 + (side - 21) * u.scroll / (float) most, 0.4f, 3, 9, 84, 26);
         plate(u, read);
+        if (u.showsPanel()) ((WorldBoard.ReaderPanel) b).drawPanel(read, u.panelX());
         for (int s = first; s < last; s++) {
             int i = u.at(s);
             float x = WorldBoard.GRID.x(s - first) + 5.5f, y = WorldBoard.GRID.y(s - first) + (b.look.cards ? 4.5f : 5);

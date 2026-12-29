@@ -54,15 +54,16 @@ public final class StockpileRegistry {
         BLOCK_ENTITIES.register(modBus);
         Ropes.ATTACHMENTS.register(modBus);
         modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1")
-                .playToClient(StockpilePayloads.View.TYPE, StockpilePayloads.View.CODEC,
-                        (msg, ctx) -> ctx.enqueueWork(() -> StockpileClient.openView(msg)))
                 .playToClient(StockpilePayloads.HeldRope.TYPE, StockpilePayloads.HeldRope.CODEC,
                         (msg, ctx) -> ctx.enqueueWork(() -> RopeGuide.held(msg)))
                 .playToServer(StockpilePayloads.ReleaseRope.TYPE, StockpilePayloads.ReleaseRope.CODEC,
                         (msg, ctx) -> ctx.enqueueWork(() -> {
                             if (ctx.player() instanceof ServerPlayer sp) Ropes.release(sp);
                         }))
-                .versioned("2").playToServer(StockpilePayloads.Take.TYPE, StockpilePayloads.Take.CODEC,
+                .versioned("2")
+                .playToClient(StockpilePayloads.View.TYPE, StockpilePayloads.View.CODEC,
+                        (msg, ctx) -> ctx.enqueueWork(() -> StockpileClient.openView(msg)))
+                .playToServer(StockpilePayloads.Take.TYPE, StockpilePayloads.Take.CODEC,
                         (msg, ctx) -> ctx.enqueueWork(() -> {
                             if (ctx.player() instanceof ServerPlayer sp) StockpileView.take(sp, msg);
                         })));

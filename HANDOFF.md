@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 10:21 MST, by codex-mcp-client: #3818 Campaign trials, powered chargers and Ledger verified offline. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 10:32 MST, by codex-mcp-client: #3816 Private tally tiers. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -72,7 +72,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [Economy Explorer](server/README.md#economy-explorer) · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Local exporter, Worker, game sprites and browser checks passed. Release Worker before exporter with world_economy.py. Check /economy gem prices, comparisons, route links and cargo after dawn.
 
-**2026-12-29 · Stockpile Rope #3816** · Sneak + Use drops the loose end. Ground and posts show X/Z limits. Pair Core for #3798.
+**2026-12-29 · Stockpiles #3816** · Sneak + Use releases rope. X/Z cues and private tally tiers. Pair Core v2 for #3798.
 
 **2026-12-29 · [#3815](https://github.com/cybersicilian/exilecraft/issues/3815)** · Tile Blending defaults on for 18 natural surfaces in Core. Offline checks passed. Verify in #3798.
 
@@ -170,7 +170,7 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 
 - Human, S, #3814 — Pair the Worker, host credential and Core at #3798. Check two players, Find Me and revocation.
 
-- Human, S, #3816 — Release the last string and check X/Z limits in Survival.
+- Human, S, #3816 — Two-player rope and tally checks.
 - Human, S, #3815 — Check terrain seams and chunk rebuilds on both .9 profiles.
 
 - Human, L, #3813 — Verify 10 + 10 draws, exclusions, learning supports and flaw trials on paired profiles.
@@ -313,7 +313,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 - [#3814](https://github.com/cybersicilian/exilecraft/issues/3814) — Follow [Paired Activation](server/README.md#paired-activation) for Minecraft Website Sign-In and verify a real online-mode session.
 
-- [#3816](https://github.com/cybersicilian/exilecraft/issues/3816) — Run StockpileGameTest and verify release, observers and oversize closure.
+- [#3816](https://github.com/cybersicilian/exilecraft/issues/3816) — StockpileGameTest, release, X/Z, two skills at opposite posts, low roofs, private limits, take and search.
 
 - [#3815](https://github.com/cybersicilian/exilecraft/issues/3815) — Compare exposed terrain, corners, covered edges, biome tint and chunk updates with tileBlending on/off in exile_core-motion.toml. Check shader lighting and frame time.
 
@@ -506,6 +506,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 10:32 MST** · codex-mcp-client · `h-f8c8f6` — #3816 Private tally tiers. **Next:** Pair Core for #3798.
 - **2026-12-29 10:21 MST** · codex-mcp-client · `h-4fbeb6` — #3814 Minecraft Website Sign-In. **Next:** For #3798 follow server/README.md Paired Activation. **Issues:** opened #3814.
 - **2026-12-29 10:22 MST** · codex-mcp-client · `h-938e0e` — #3798 Terrain 5e8f4760fd, 138 faces, 22 tests passed. **Next:** Check foliage and ores in .9.
 - **2026-12-29 10:22 MST** · codex-mcp-client · `h-3a39c2` — #3793 Goal buttons 15c52ff7be. **Next:** Playtest pins and queue in .9.

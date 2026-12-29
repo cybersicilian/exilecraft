@@ -1,14 +1,19 @@
 package com.cybersicilian.exile_core.storage;
 
+import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.Stockpiles;
+import com.cybersicilian.exile.rules.XpCurve;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.mojang.authlib.GameProfile;
+import io.netty.buffer.Unpooled;
 import java.util.List;
 import java.util.UUID;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestAssertException;
@@ -25,6 +30,7 @@ import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.neoforge.network.connection.ConnectionType;
 
 /**
  * The roped-stockpile playtest (#228) as game tests ({@code ./gradlew :exile-core:runGameTestServer}). A survival
@@ -182,6 +188,33 @@ public final class StockpileGameTest {
     }
 
     @GameTest(template = "stockpile_ground")
+    public static void stockpileTallyBelongsToItsReader(GameTestHelper h) {
+        FakePlayer builder = player(h), visitor = player(h);
+        stockpile(h, builder);
+        ExileSkills.progress(visitor).addXp(Skill.CONSTRUCTION, XpCurve.xpForLevel(15));
+        var area = area(h);
+        var service = StockpileService.INSTANCE;
+        var mine = service.view(builder, h.absolutePos(CORNERS.get(0)), area).dimensions();
+        var other = service.view(visitor, h.absolutePos(CORNERS.get(2)), area);
+        var theirs = other.dimensions();
+        var buf = new RegistryFriendlyByteBuf(Unpooled.buffer(), h.getLevel().registryAccess(), ConnectionType.NEOFORGE);
+        try {
+            StockpilePayloads.View.CODEC.encode(buf, other);
+            h.assertTrue(other.equals(StockpilePayloads.View.CODEC.decode(buf)) && !buf.isReadable(),
+                    "empty stockpile lost the visitor's dimensions in transit");
+        } finally {
+            buf.release();
+        }
+        h.assertTrue(mine.construction() < 15 && theirs.construction() == 15, "the tally used the builder's skill for a visitor");
+        h.assertTrue(mine.own() && !theirs.own(), "the tally shared its owner's rebuilding advice");
+        h.assertTrue(mine.width() == 4 && mine.depth() == 3 && mine.height() == 2 && mine.cap() == 2,
+                "the tally counted posts or lost height");
+        h.assertTrue(theirs.width() == mine.width() && theirs.depth() == mine.depth()
+                && theirs.height() == mine.height() && theirs.cap() == mine.cap(), "different measurements at opposite posts");
+        h.succeed();
+    }
+
+    @GameTest(template = "stockpile_ground")
     public static void looseGoodsFillOneCratePerSquare(GameTestHelper h) {
         FakePlayer p = player(h);
         stockpile(h, p);
@@ -204,7 +237,7 @@ public final class StockpileGameTest {
         h.assertTrue(pileCount(h, cell.above()) == 3 && p.getMainHandItem().isEmpty(), "second layer missing");
         Stockpiles.Area a = StockpileWatcher.recompute(level, area(h));
         BlockPos post = StockpileData.block(a.stakeA());
-        var board = service.view(level, post, a);
+        var board = service.view(p, post, a);
         int capacity = (a.capacity() - 2) * StockpileData.get(level).perCell(a) + 8;
         h.assertTrue(board.used() == 7 && board.capacity() == capacity && board.entries().size() == 1
                 && ((StickPostBlockEntity) level.getBlockEntity(post)).capacity() == capacity, "wrong mixed capacity");
@@ -245,7 +278,7 @@ public final class StockpileGameTest {
         BlockPos third = h.absolutePos(rel.east(2));
         h.assertTrue(service.put(level, third, third, plain, false).isEmpty(), "no plain crate");
         var a = area(h);
-        h.assertTrue(service.view(level, StockpileData.block(a.stakeA()), a).entries().size() == 2, "board merged variants");
+        h.assertTrue(service.view(p, StockpileData.block(a.stakeA()), a).entries().size() == 2, "board merged variants");
         h.assertTrue(ItemStack.isSameItemSameComponents(service.takeFromTop(level, a, plain, 1), plain),
                 "board took the wrong variant");
         ItemStack got = service.take(level, first, last, st -> ItemStack.isSameItemSameComponents(st, named), 16, false);
@@ -285,6 +318,8 @@ public final class StockpileGameTest {
             h.runAfterDelay(2, () -> {
                 Stockpiles.Area low = area(h);
                 if (low == null || low.height() != 1) throw new GameTestAssertException("ceiling should lower the height to 1, got " + low);
+                h.assertTrue(StockpileService.INSTANCE.view(p, h.absolutePos(CORNERS.get(1)), low).dimensions().lowCeiling(),
+                        "the opening player did not get a ceiling warning");
                 h.assertBlockPresent(Blocks.OAK_SLAB, upper);
                 assertTally(h, 1, 0);
                 h.setBlock(roof, Blocks.AIR);
