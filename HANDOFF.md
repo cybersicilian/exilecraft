@@ -88,7 +88,6 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · Ledger #3793** · Full-page notes, edge tab focus and resumable search. Live check pending.
 
-
 **2026-12-29 · [Landfall storage #3809](https://github.com/cybersicilian/exilecraft/issues/3809)** · Stump stores and early stockpile credit lead to optional Act 1 chests and barrels after stockpile and copper. Fire and night still gate the route. See tools/advancements/test_landfall_storage.py.
 
 **2026-12-29 · #3801** · Party trade and nearby discovery sharing are integrated in `352ff644a` and `449e983bb`. The standalone trade staging check passed 10,000 randomized cases; paired acceptance remains open. This request prohibited Gradle and game boots.
@@ -132,7 +131,6 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 **2026-12-29 · [Nightly .9 integration](https://github.com/cybersicilian/exilecraft/issues/3798)** · Reconciled wheel carry, first-week perks and Starheath, profile and feud regressions. 15 tale tests and paired profile fixtures passed. Use night9/check.py and check_reviews.py at cut. Recheck active changes, overlays and paired game tests.
 
 **2026-12-29 · [Player changelogs](launcher/delivery/README.md#player-changelog-style) · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Use the .9 draft in launcher/changes.json and current operator kit including release_notes.py. Review the final build and save guidance before publishing. Date and pin the released entry for offline history. No Worker deploy required.
-
 
 **2026-12-29 · Work previews [#3808](https://github.com/cybersicilian/exilecraft/issues/3808)** · Knapping, carving and anvil names moved to the Jade panel to keep cells clear. Eight mock checks passed. No build or client run.
 
@@ -493,11 +491,11 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-29 09:05 MST** · codex-mcp-client · `h-cac03a` — Reviewed existing #3780 implementation and reran keybind checks; recorded prior .8 replay and remaining play verification. **Next:** In the next authorized game session verify fresh and carried controls, J/H gestures and alternatives, and directional sprint gates, jumps and stopping.
 - **2026-12-29 09:04 MST** · codex-mcp-client · `h-f362f9` — #3709 Registrate replay, 2052 sites to 86 callback classes. **Next:** After #3750 check visuals, FPS and footprint.
 - **2026-12-29 09:00 MST** · codex-mcp-client · `h-4392f7` — #3798 interaction follow-up 1a916ef498. **Next:** Pair company_marks v2 and time .9 shops, discoveries and parties.
 - **2026-12-29 08:56 MST** · codex-mcp-client · `h-6c729d` — #3798 five interaction fixes c41fe90fa3. **Next:** Repin .9 per interaction-lag receipt and check paired quote and panel v2.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-29 08:53 MST** · codex-mcp-client · `h-ba7f2e` — #3737 Prepared Live Player Positions for the next pack. **Next:** For #3798 follow server/README.md Live Player Positions.
 <!-- /composite:deltas -->
 
