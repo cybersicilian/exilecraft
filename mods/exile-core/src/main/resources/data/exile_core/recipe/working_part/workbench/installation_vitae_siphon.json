@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "ABA",
+    " C ",
+    "ABA"
+  ],
+  "key": {
+    "C": {
+      "item": "exile_core:kiln_hatch"
+    },
+    "A": {
+      "item": "minecraft:obsidian"
+    },
+    "B": {
+      "item": "minecraft:amethyst_shard"
+    }
+  },
+  "result": {
+    "id": "exile_core:installation_vitae_siphon",
+    "count": 1
+  }
+}

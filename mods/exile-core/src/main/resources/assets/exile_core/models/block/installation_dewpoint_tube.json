@@ -1,0 +1,9 @@
+{
+  "parent": "exile_core:block/installation/pipe",
+  "textures": {
+    "shell": "exile_core:formed/foundry/steel_plate",
+    "rim": "exile_core:formed/mill/copper_pipe",
+    "meter": "exile_core:block/installation/pipe",
+    "particle": "exile_core:formed/foundry/steel_plate"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "ABA",
+    " C ",
+    "ABA"
+  ],
+  "key": {
+    "C": {
+      "tag": "c:ingots/gold"
+    },
+    "A": {
+      "item": "minecraft:obsidian"
+    },
+    "B": {
+      "item": "minecraft:gold_ingot"
+    }
+  },
+  "result": {
+    "id": "exile_core:installation_nocturne_chalice",
+    "count": 1
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "groups": {
+    "installation_indexing_carriage": [
+      "oritech:assembler_block",
+      "oritech:centrifuge_block"
+    ],
+    "installation_separator_spindle": [
+      "oritech:assembler_block",
+      "oritech:centrifuge_block"
+    ],
+    "installation_split_anvil": [
+      "oritech:fragment_forge_block",
+      "oritech:pulverizer_block"
+    ],
+    "installation_brine_manifold": [
+      "oritech:cooler_block",
+      "oritech:refinery_block"
+    ],
+    "installation_induction_cradle": [
+      "oritech:foundry_block",
+      "oritech:powered_furnace_block"
+    ],
+    "installation_resistance_bank": [
+      "oritech:foundry_block",
+      "oritech:powered_furnace_block"
+    ],
+    "installation_reflux_head": [
+      "oritech:cooler_block",
+      "oritech:refinery_block"
+    ]
+  },
+  "assemblies": {
+    "installation_indexing_carriage": {
+      "cap": "exile_core:installation_indexing_carriage",
+      "groups": [
+        "installation_indexing_carriage"
+      ],
+      "kind": "speed",
+      "value": 0.25
+    },
+    "installation_separator_spindle": {
+      "cap": "exile_core:installation_separator_spindle",
+      "groups": [
+        "installation_separator_spindle"
+      ],
+      "kind": "speed",
+      "value": 0.25
+    },
+    "installation_split_anvil": {
+      "cap": "exile_core:installation_split_anvil",
+      "groups": [
+        "installation_split_anvil"
+      ],
+      "kind": "speed",
+      "value": 0.25
+    },
+    "installation_brine_manifold": {
+      "cap": "exile_core:installation_brine_manifold",
+      "groups": [
+        "installation_brine_manifold"
+      ],
+      "kind": "efficiency",
+      "value": 0.2
+    },
+    "installation_induction_cradle": {
+      "cap": "exile_core:installation_induction_cradle",
+      "groups": [
+        "installation_induction_cradle"
+      ],
+      "kind": "efficiency",
+      "value": 0.2
+    },
+    "installation_resistance_bank": {
+      "cap": "exile_core:installation_resistance_bank",
+      "groups": [
+        "installation_resistance_bank"
+      ],
+      "kind": "efficiency",
+      "value": 0.2
+    },
+    "installation_reflux_head": {
+      "cap": "exile_core:installation_reflux_head",
+      "groups": [
+        "installation_reflux_head"
+      ],
+      "kind": "efficiency",
+      "value": 0.2
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "skill": "engineering",
+  "level": 5,
+  "recipes": [
+    "exile_core:working_part/stump/installation_grinding_hub",
+    "exile_core:working_part/stump/installation_tank_hoop"
+  ]
+}

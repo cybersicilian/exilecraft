@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "ABA",
+    "BCB",
+    "ABA"
+  ],
+  "key": {
+    "C": {
+      "item": "oritech:magnetic_coil"
+    },
+    "A": {
+      "item": "create:fluid_pipe"
+    },
+    "B": {
+      "item": "create:metal_girder"
+    }
+  },
+  "result": {
+    "id": "exile_core:installation_ignition_tower",
+    "count": 1
+  }
+}

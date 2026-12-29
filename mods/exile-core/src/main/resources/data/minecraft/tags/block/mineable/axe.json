@@ -3,6 +3,7 @@
   "values": [
     "#exile_core:frame_parts/axe",
     "#exile_core:internals/axe",
+    "#exile_core:installations/axe",
     "exile_core:find_crate",
     "exile_core:find_sack",
     "exile_core:find_coffer",

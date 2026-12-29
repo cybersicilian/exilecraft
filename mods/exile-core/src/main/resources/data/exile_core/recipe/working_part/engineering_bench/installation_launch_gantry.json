@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "ABA",
+    "BCB",
+    "ABA"
+  ],
+  "key": {
+    "C": {
+      "item": "oritech:motor"
+    },
+    "A": {
+      "item": "create:metal_girder"
+    },
+    "B": {
+      "item": "exile_core:steel_gear"
+    }
+  },
+  "result": {
+    "id": "exile_core:installation_launch_gantry",
+    "count": 1
+  }
+}

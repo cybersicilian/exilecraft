@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "ABA",
+    " C ",
+    "ABA"
+  ],
+  "key": {
+    "C": {
+      "item": "immersiveengineering:coil_lv"
+    },
+    "A": {
+      "item": "create:copper_sheet"
+    },
+    "B": {
+      "item": "create:fluid_pipe"
+    }
+  },
+  "result": {
+    "id": "exile_core:installation_hot_blast_winding",
+    "count": 1
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "ABA",
+    "BCB",
+    "ABA"
+  ],
+  "key": {
+    "C": {
+      "item": "draconicevolution:draconium_core"
+    },
+    "A": {
+      "item": "draconicevolution:draconium_ingot"
+    },
+    "B": {
+      "item": "oritech:magnetic_coil"
+    }
+  },
+  "result": {
+    "id": "exile_core:installation_fusion_pedestal",
+    "count": 1
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "BAB",
+    "ACA",
+    "BAB"
+  ],
+  "key": {
+    "C": {
+      "item": "oritech:processing_unit"
+    },
+    "A": {
+      "item": "exile_core:lead_glass"
+    },
+    "B": {
+      "item": "exile_core:silver_wire"
+    }
+  },
+  "result": {
+    "id": "exile_core:installation_parallax_array",
+    "count": 1
+  }
+}

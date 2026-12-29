@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "BAB",
+    "ACA",
+    "BAB"
+  ],
+  "key": {
+    "C": {
+      "item": "exile_core:lumen_lens"
+    },
+    "A": {
+      "item": "oritech:superconductor"
+    },
+    "B": {
+      "item": "exile_core:resonance_coil"
+    }
+  },
+  "result": {
+    "id": "exile_core:installation_ergosphere_coupler",
+    "count": 1
+  }
+}

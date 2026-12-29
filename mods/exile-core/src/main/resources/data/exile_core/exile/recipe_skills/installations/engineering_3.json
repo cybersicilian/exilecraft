@@ -1,0 +1,8 @@
+{
+  "skill": "engineering",
+  "level": 15,
+  "recipes": [
+    "exile_core:working_part/workbench/installation_rifling_chuck",
+    "exile_core:working_part/workbench/installation_vault_runner"
+  ]
+}

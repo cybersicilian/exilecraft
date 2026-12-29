@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "ABA",
+    "BCB",
+    "ABA"
+  ],
+  "key": {
+    "C": {
+      "item": "oritech:processing_unit"
+    },
+    "A": {
+      "item": "oritech:superconductor"
+    },
+    "B": {
+      "item": "oritech:magnetic_coil"
+    }
+  },
+  "result": {
+    "id": "exile_core:installation_phase_clock",
+    "count": 1
+  }
+}

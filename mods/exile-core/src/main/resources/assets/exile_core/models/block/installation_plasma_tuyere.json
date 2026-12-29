@@ -1,0 +1,9 @@
+{
+  "parent": "exile_core:block/installation/heat",
+  "textures": {
+    "shell": "exile_core:formed/foundry/cast_iron_panel",
+    "rim": "exile_core:formed/foundry/steel_grille",
+    "meter": "exile_core:block/installation/heat",
+    "particle": "exile_core:formed/foundry/cast_iron_panel"
+  }
+}

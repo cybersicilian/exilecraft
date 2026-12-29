@@ -44,6 +44,7 @@ abstract class RecipeManagerRulesMixin {
             if (!rules.removesById(e.getKey().toString())) kept.put(e.getKey(), e.getValue());
         }
         RecipeRuleFiles.removedById(recipes.size() - kept.size());
+        com.cybersicilian.exile_core.multiblock.installation.Installation.apply(kept);
         return kept;
     }
 

@@ -1,0 +1,8 @@
+{
+  "skill": "arcana",
+  "level": 22,
+  "recipes": [
+    "exile_core:working_part/workbench/installation_source_prism",
+    "exile_core:working_part/workbench/installation_spell_matrix"
+  ]
+}

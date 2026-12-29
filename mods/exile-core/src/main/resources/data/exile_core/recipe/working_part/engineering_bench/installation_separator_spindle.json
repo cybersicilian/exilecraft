@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "ABA",
+    "BCB",
+    "B B"
+  ],
+  "key": {
+    "C": {
+      "tag": "c:ingots/steel"
+    },
+    "A": {
+      "item": "create:shaft"
+    },
+    "B": {
+      "item": "exile_core:steel_gear"
+    }
+  },
+  "result": {
+    "id": "exile_core:installation_separator_spindle",
+    "count": 1
+  }
+}

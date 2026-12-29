@@ -1,0 +1,8 @@
+{
+  "skill": "arcana",
+  "level": 30,
+  "recipes": [
+    "exile_core:working_part/workbench/installation_nocturne_chalice",
+    "exile_core:working_part/workbench/installation_vitae_siphon"
+  ]
+}

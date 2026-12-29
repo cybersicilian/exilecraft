@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "ABA",
+    "BCB",
+    "ABA"
+  ],
+  "key": {
+    "C": {
+      "item": "draconicevolution:wyvern_core"
+    },
+    "A": {
+      "item": "oritech:superconductor"
+    },
+    "B": {
+      "item": "draconicevolution:draconium_ingot"
+    }
+  },
+  "result": {
+    "id": "exile_core:installation_containment_gyre",
+    "count": 1
+  }
+}

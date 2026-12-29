@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "ABA",
+    "BCB",
+    "ABA"
+  ],
+  "key": {
+    "C": {
+      "item": "draconicevolution:chaos_shard"
+    },
+    "A": {
+      "item": "draconicevolution:draconium_ingot"
+    },
+    "B": {
+      "item": "oritech:superconductor"
+    }
+  },
+  "result": {
+    "id": "exile_core:installation_chaos_cage",
+    "count": 1
+  }
+}

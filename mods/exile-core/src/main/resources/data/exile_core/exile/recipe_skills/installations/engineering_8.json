@@ -1,0 +1,17 @@
+{
+  "skill": "engineering",
+  "level": 55,
+  "recipes": [
+    "exile_core:working_part/engineering_bench/installation_splice_die",
+    "exile_core:working_part/engineering_bench/installation_pattern_bus",
+    "exile_core:working_part/engineering_bench/installation_flux_yoke",
+    "exile_core:working_part/engineering_bench/installation_tracking_inverter",
+    "exile_core:working_part/engineering_bench/installation_field_vane",
+    "exile_core:working_part/engineering_bench/installation_containment_gyre",
+    "exile_core:working_part/engineering_bench/installation_fusion_pedestal",
+    "exile_core:working_part/engineering_bench/installation_ignition_tower",
+    "exile_core:working_part/engineering_bench/installation_neutron_monitor",
+    "exile_core:working_part/engineering_bench/installation_phase_clock",
+    "exile_core:working_part/engineering_bench/installation_launch_gantry"
+  ]
+}

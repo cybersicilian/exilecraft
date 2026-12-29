@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "BAB",
+    "ACA",
+    "BAB"
+  ],
+  "key": {
+    "C": {
+      "item": "oritech:superconductor"
+    },
+    "A": {
+      "item": "oritech:magnetic_coil"
+    },
+    "B": {
+      "item": "exile_core:silver_gear"
+    }
+  },
+  "result": {
+    "id": "exile_core:installation_stellar_spindle",
+    "count": 1
+  }
+}

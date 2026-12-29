@@ -1,0 +1,21 @@
+{
+  "skill": "engineering",
+  "level": 46,
+  "recipes": [
+    "exile_core:working_part/engineering_bench/installation_indexing_carriage",
+    "exile_core:working_part/engineering_bench/installation_separator_spindle",
+    "exile_core:working_part/engineering_bench/installation_scheduler_array",
+    "exile_core:working_part/engineering_bench/installation_loss_recovery_coil",
+    "exile_core:working_part/engineering_bench/installation_beam_collimator",
+    "exile_core:working_part/engineering_bench/installation_split_anvil",
+    "exile_core:working_part/engineering_bench/installation_brine_manifold",
+    "exile_core:working_part/engineering_bench/installation_channel_backplane",
+    "exile_core:working_part/engineering_bench/installation_crank_web",
+    "exile_core:working_part/engineering_bench/installation_induction_cradle",
+    "exile_core:working_part/engineering_bench/installation_resistance_bank",
+    "exile_core:working_part/engineering_bench/installation_reflux_head",
+    "exile_core:working_part/engineering_bench/installation_governor_rotor",
+    "exile_core:working_part/engineering_bench/installation_virtual_bus",
+    "exile_core:working_part/engineering_bench/installation_sorting_optic"
+  ]
+}

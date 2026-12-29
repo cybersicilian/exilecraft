@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "ABA",
+    "BCB",
+    "B B"
+  ],
+  "key": {
+    "C": {
+      "item": "oritech:motor"
+    },
+    "A": {
+      "item": "oritech:magnetic_coil"
+    },
+    "B": {
+      "item": "exile_core:steel_grate"
+    }
+  },
+  "result": {
+    "id": "exile_core:installation_induction_cradle",
+    "count": 1
+  }
+}

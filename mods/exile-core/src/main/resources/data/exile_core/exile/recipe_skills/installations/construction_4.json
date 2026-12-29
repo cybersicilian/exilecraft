@@ -1,0 +1,8 @@
+{
+  "skill": "construction",
+  "level": 22,
+  "recipes": [
+    "exile_core:working_part/workbench/installation_coke_flue",
+    "exile_core:working_part/workbench/installation_tuyere_liner"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "ABA",
+    " C "
+  ],
+  "key": {
+    "C": {
+      "item": "create:electron_tube"
+    },
+    "A": {
+      "item": "create:cogwheel"
+    },
+    "B": {
+      "item": "minecraft:copper_ingot"
+    }
+  },
+  "result": {
+    "id": "exile_core:installation_transfer_pawl",
+    "count": 1
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "ABA",
+    " C ",
+    " A "
+  ],
+  "key": {
+    "C": {
+      "tag": "c:gems/source"
+    },
+    "A": {
+      "item": "ars_nouveau:sourcestone"
+    },
+    "B": {
+      "item": "minecraft:gold_ingot"
+    }
+  },
+  "result": {
+    "id": "exile_core:installation_source_prism",
+    "count": 1
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "skill": "construction",
+  "level": 30,
+  "recipes": [
+    "exile_core:working_part/workbench/installation_hot_blast_winding"
+  ]
+}

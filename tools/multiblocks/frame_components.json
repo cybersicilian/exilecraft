@@ -7,7 +7,7 @@
   "abattoir": {"H": {"id": "carcass_trolley", "effect": "speed", "style": "drive", "stock": ["minecraft:chain", "exile_core:bronze_gear", "minecraft:iron_ingot"]}},
   "biogas_digester": {"p": {"id": "digester_valve", "effect": "capacity", "style": "pump", "stock": ["create:fluid_pipe", "exile_core:bronze_rod", "exile_core:bronze_wire"]}},
   "lumber_factory": {"E": {"id": "saw_arbor", "effect": "speed", "style": "drive", "stock": ["minecraft:copper_block", "exile_core:bronze_gear", "exile_core:bronze_rod"]}},
-  "machine_shop": {"E": {"id": "lathe_spindle", "effect": "speed", "style": "drive", "stock": ["minecraft:copper_block", "exile_core:bronze_gear", "exile_core:bronze_rod"]}},
+  "machine_shop": {"E": {"id": "lathe_spindle", "pattern": ["AAA", "BCB", " A "], "effect": "speed", "style": "drive", "stock": ["minecraft:copper_block", "exile_core:bronze_gear", "exile_core:bronze_rod"]}},
   "stoneworks_yard": {"B": {"id": "stone_feed_bed", "effect": "capacity", "style": "drive", "stock": ["minecraft:smooth_stone", "exile_core:bronze_rod", "exile_core:bronze_gear"]}},
   "ballast_breaker": {"a": {"id": "jaw_bearing", "effect": "speed", "style": "drive", "stock": ["create:andesite_casing", "exile_core:steel_gear", "#c:plates/steel"]}},
   "cinder_bath": {"c": {"id": "quench_nozzle", "effect": "speed", "style": "pump", "stock": ["create:fluid_pipe", "exile_core:bronze_rod", "#c:plates/steel"]}},

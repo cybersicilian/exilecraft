@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "AC",
+    " B"
+  ],
+  "key": {
+    "C": {
+      "item": "create:shaft"
+    },
+    "A": {
+      "item": "minecraft:stick"
+    },
+    "B": {
+      "item": "minecraft:string"
+    }
+  },
+  "result": {
+    "id": "exile_core:installation_sail_boss",
+    "count": 1
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "skill": "summoning",
+  "level": 30,
+  "recipes": [
+    "exile_core:working_part/workbench/installation_shade_reliquary"
+  ]
+}

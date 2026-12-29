@@ -1,0 +1,19 @@
+{
+  "skill": "engineering",
+  "level": 65,
+  "recipes": [
+    "exile_core:working_part/engineering_bench/installation_bedrock_crown",
+    "exile_core:working_part/engineering_bench/installation_shadow_aperture",
+    "exile_core:working_part/engineering_bench/installation_sortie_rack",
+    "exile_core:working_part/engineering_bench/installation_stellar_bottle",
+    "exile_core:working_part/engineering_bench/installation_plasma_tuyere",
+    "exile_core:working_part/engineering_bench/installation_tidal_lock",
+    "exile_core:working_part/engineering_bench/installation_density_ram",
+    "exile_core:working_part/engineering_bench/installation_dewpoint_tube",
+    "exile_core:working_part/engineering_bench/installation_ergosphere_coupler",
+    "exile_core:working_part/engineering_bench/installation_entanglement_frame",
+    "exile_core:working_part/engineering_bench/installation_parallax_array",
+    "exile_core:working_part/engineering_bench/installation_stellar_spindle",
+    "exile_core:working_part/engineering_bench/installation_shock_baffle"
+  ]
+}

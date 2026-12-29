@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "BAB",
+    "ACA",
+    "BAB"
+  ],
+  "key": {
+    "C": {
+      "item": "oritech:superconductor"
+    },
+    "A": {
+      "item": "exile_core:steel_grate"
+    },
+    "B": {
+      "item": "oritech:magnetic_coil"
+    }
+  },
+  "result": {
+    "id": "exile_core:installation_plasma_tuyere",
+    "count": 1
+  }
+}

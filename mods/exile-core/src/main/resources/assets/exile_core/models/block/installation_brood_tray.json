@@ -1,0 +1,9 @@
+{
+  "parent": "exile_core:block/installation/timber",
+  "textures": {
+    "shell": "exile_core:formed/hearth/plank_deck",
+    "rim": "exile_core:formed/hearth/pegged_corner",
+    "meter": "exile_core:block/installation/timber",
+    "particle": "exile_core:formed/hearth/plank_deck"
+  }
+}

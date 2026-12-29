@@ -192,6 +192,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.defense.DefenseRegistry.init(modBus);
         com.cybersicilian.exile_core.storage.StockpileRegistry.init(modBus);
         com.cybersicilian.exile_core.multiblock.MultiblockRegistry.init(modBus);
+        com.cybersicilian.exile_core.multiblock.installation.InstallationParts.init(modBus);
         com.cybersicilian.exile_core.crafting.CraftingRegistry.init(modBus);
         com.cybersicilian.exile_core.ui.board.BoardRelay.init(modBus);   // world boards seen by the players around
         com.cybersicilian.exile_core.workshop.Workshops.init(modBus);

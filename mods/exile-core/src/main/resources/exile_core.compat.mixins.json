@@ -46,6 +46,7 @@
     "celestech.CieloLocalSkyMixin",
     "celestech.MissionReturnsMixin",
     "celestech.BuildCostsMixin",
+    "celestech.StructurePartsMixin",
     "celestech.ImplantStrengthMixin",
     "celestech.ImplantUseMixin",
     "celestech.ImplantFrameSocketsMixin",

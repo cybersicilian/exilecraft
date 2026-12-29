@@ -1,0 +1,8 @@
+{
+  "skill": "farming",
+  "level": 46,
+  "recipes": [
+    "exile_core:working_part/workbench/installation_germination_focus",
+    "exile_core:working_part/workbench/installation_essence_cup"
+  ]
+}

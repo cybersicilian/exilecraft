@@ -42,7 +42,10 @@ def inputs(part, price, tuned):
     key = {'C': core, 'A': a, 'B': b}
     if 'grade' in price:
         key['D'] = price['grade']
-    return price['pattern'], key
+    # Changing the layout can distinguish identical bills without changing their price.
+    pattern = part.get('pattern',price['pattern'])
+    assert Counter(''.join(pattern)) == Counter(''.join(price['pattern'])),part['id']
+    return pattern, key
 
 
 def quantities(pattern, key):
@@ -128,10 +131,14 @@ final class FrameParts {
 
 
 def recipes(records):
+    seen = {}
     for name, (family, act, part) in sorted(records.items()):
         for tuned in (False, True):
             key = ('tuned_' if tuned else '') + name
             pattern, ingredients = inputs(part, PRICES[str(act)], tuned)
+            grid = tuple(tuple(ingredients.get(c,' ') for c in row) for row in pattern)
+            for face in (grid,tuple(row[::-1] for row in grid)):
+                assert seen.setdefault(face,key) == key,(key,seen[face])
             yield family, act, key, part, pattern, ingredients
 
 

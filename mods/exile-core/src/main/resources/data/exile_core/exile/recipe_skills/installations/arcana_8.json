@@ -1,0 +1,7 @@
+{
+  "skill": "arcana",
+  "level": 55,
+  "recipes": [
+    "exile_core:working_part/workbench/installation_guardian_crown"
+  ]
+}

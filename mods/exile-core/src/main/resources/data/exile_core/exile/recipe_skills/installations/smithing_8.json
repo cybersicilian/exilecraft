@@ -1,0 +1,9 @@
+{
+  "skill": "smithing",
+  "level": 55,
+  "recipes": [
+    "exile_core:working_part/workbench/installation_ember_throat",
+    "exile_core:working_part/workbench/installation_frost_throat",
+    "exile_core:working_part/workbench/installation_storm_throat"
+  ]
+}
