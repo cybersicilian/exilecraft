@@ -63,7 +63,7 @@ explorer-map{display:grid;grid-template-columns:minmax(0,1fr) minmax(366px,35%);
 .map-pin.distant svg{border-style:dashed;background:#182f40;color:#ffe8af}
 .map-pin.distant:before{display:none}
 .map-pin.active span{color:#acf6ff}
-.map-pin[hidden],.map-pin.small:not(:hover):not(:focus-visible):not(.active) span{display:none}
+.map-pin[hidden],.map-pin.small:not(:hover):not(:focus-visible) span{display:none}
 .unknown{position:absolute;top:45%;width:100%;text-align:center;color:#dee7ed;padding:0 65px;pointer-events:none}
 explorer-map.expanded{position:fixed;inset:8px;z-index:99;margin:0;background:var(--night);box-shadow:0 0 0 12px var(--night);grid-template-columns:1fr}
 .expanded .directory{display:none}

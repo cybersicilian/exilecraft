@@ -153,7 +153,7 @@ export const live=`(function client(){
     filter();year();
   }
   wire();
-  const editing=()=>document.activeElement?.matches("input:not([type=range]),select:not(.map-years select)")||q('.place-view[open],.place-photo:focus,explorer-map:active,.event-list:not([hidden]),.map-years[aria-busy="true"]');
+  const editing=()=>document.activeElement?.matches("input:not([type=range]),select:not(.map-years select)")||q('.place-view[open],.place-photo:focus,explorer-map:active,.map-menu:not([hidden]),.event-list:not([hidden]),.map-years[aria-busy="true"]');
   setInterval(async()=>{
     if(document.hidden||editing()) return;
     try {

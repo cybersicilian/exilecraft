@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-29 · [World Almanac #3737](https://github.com/cybersicilian/exilecraft/issues/3737)** · Map menus support right-click, long-press and Shift+F10. Only browser stars offer Rename Marker and Remove Marker with Undo. Run launcher/delivery/test_map_menu.mjs with Playwright and Chrome. Local Worker tests passed. Publication belongs to the website release.
+
 **2026-12-29 · [Cargo Quotes #3829](https://github.com/cybersicilian/exilecraft/issues/3829)** · [Alt on an item](docs/economy.md#what-the-player-sees) compares bulk prices. A fresh crouch confirms the tray order. The board counts today's settled units. Focused javac, 48 tests and packet round-trip passed. Combined play pending.
 
 **2026-12-29 · [Crafting Grid Progression](docs/progression/design-calls-big-grids.md#designing-later-assemblies)** · Use earned space through 6×6 for later assemblies. The 110 hand and powered recipe pairs match their specs. All 110 shapes and three bench upgrades passed the offline grid check.
@@ -503,6 +505,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 13:49 MST** · codex-mcp-client · `h-65e929` — World Almanac map context menus (#3737). **Next:** Include map_menu.mjs with the next World Almanac website release.
 - **2026-12-29 13:45 MST** · codex-mcp-client · `main` `7f157ed`→`fe97647` (13 commits) · `h-8b28e4` — #3709 Alex’s Caves biome colors share the sky blend. Both profiles passed Java 21 color, pin and launcher checks. **Next:** #3798 Check fog, lighting, water, Iris, RAM and frame times. **Decided:** Keep every lookup and store only immutable RGB results. Shared biomeColors switch.
 - **2026-12-29 13:45 MST** · codex-mcp-client · `main` `693596c`→`fe97647` (8 commits) · `h-a0a864` — Crafting Grid Progression (#700). Future assemblies use earned space through 6×6. Synced two crystal glass specs and five ledger notes with existing recipes. Indexed check passed with five advisory warnings. CraftGrid accepted 110 patterns and three upgrades at their intended size and rejected each a tier below. **Next:** Follow docs/progression/design-calls-big-grids.md when adding advanced assemblies. Shared map generation is unchanged by this work. **Decided:** Use the shape to show how parts fit together. The table is Act 7, generated six-wide or six-tall recipes start in Act 8. No change to game data.
 

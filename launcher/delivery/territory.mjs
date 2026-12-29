@@ -384,10 +384,11 @@ function territories(view,tiles,data,dyes,state,surface,fit,draw){
     dot.style.left=ox+(x+.5)*state.scale+'px';
     dot.style.top=oz+(z+.5)*state.scale+'px';
   }
+  const canOpen=(x,z)=>state.layer===surface&&!state.off.includes('Realms')&&!!at(x,z);
   function open(u,v){
     const W=view.clientWidth,H=view.clientHeight;
     const x=Math.floor(state.x+(u-W/2)/state.scale),z=Math.floor(state.z+(v-H/2)/state.scale);
-    if(state.layer!==surface||state.off.includes('Realms')||!at(x,z)){
+    if(!canOpen(x,z)){
       close(false);show(u,v);return;
     }
     if(state.detail?.page){highlights=[];draw()}
@@ -402,6 +403,6 @@ function territories(view,tiles,data,dyes,state,surface,fit,draw){
   view.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')hide()},{signal:events.signal});
   view.addEventListener('focusout',hide,{signal:events.signal});
   function dispose(){events.abort();dot.remove();hide()}
-  return {dispose,targets:targets.length,paint,show,hide,open,close,back,shaded:paths.size>Number(paths.has(-1)),available:cells.size>0};
+  return {dispose,targets:targets.length,paint,show,hide,open,canOpen,close,back,shaded:paths.size>Number(paths.has(-1)),available:cells.size>0};
 }
 `;

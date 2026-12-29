@@ -1,3 +1,4 @@
+import {menuMarkup,menuStyle,menuClient} from "./map_menu.mjs";
 import {tradeBar,tradeClient,tradeData,tradeStyle} from "./map_trade.mjs";
 import {profilePanel,playerBar,playerClient,playerStyle} from "./map_players.mjs";
 import {photoPanel,photoStyle,photoClient} from "./map_photos.mjs";
@@ -52,6 +53,7 @@ const glyphs={
   swords:"M3 3l4 1 13 16m-6-1 5-5M3 3l1 4 11 10M21 3l-4 1-3 4m7-5-1 4-4 4M4 20l6-7m-5 1 5 5",
   horn:"M3 10v4h5l12 6V4L8 10ZM8 14l2 6h3l-2-5",
   mark:"M16 11a6 6 0 1 0-12 0c0 4 6 11 6 11s3-3 4-6M8 11h4m6-9v8m-4-4h8",
+  rename:"m4 16 12-12 4 4-12 12-5 1ZM14 6l4 4",
   remove:"M5 5l14 14M19 5 5 19",
   layers:"M2 7l10-5 10 5-10 5Zm0 5 10 5 10-5M2 17l10 5 10-5",
   up:"m5 15 7-7 7 7",down:"m5 9 7 7 7-7",
@@ -114,6 +116,7 @@ export function atlas(s,directory,calendar){
           </filter><rect width="100%" height="100%" filter="url(#clouds)"/>
         </svg>
         <canvas aria-hidden="true"></canvas><div class="pins"></div><div class="wagons"></div>${profilePanel}${territoryMarkup}${photoPanel(icon)}
+        ${menuMarkup(icon)}
         <div class="north" aria-hidden="true">N<svg viewBox="0 0 44 52"><path fill="#ffcf88" d="M22 2 9 42 22 34Z"/><path fill="#aa793e" d="M22 2 35 42 22 34Z"/><circle cx="22" cy="26" r="19" fill="none" stroke="#f6cb83" stroke-opacity=".55"/></svg></div>
         <div class="tools">${control("zoomIn","Zoom in")}${control("zoomOut","Zoom out")}${control("fit","Show all discoveries")}${control("expand","Expand map")}</div>
         <div class="ruler"><span></span><i></i></div>
@@ -129,9 +132,9 @@ export function atlas(s,directory,calendar){
   </section>`;
 }
 
-export const atlasStyle=photoStyle+timeStyle+territoryStyle+chartStyle+playerStyle+tradeStyle;
+export const atlasStyle=menuStyle+photoStyle+timeStyle+territoryStyle+chartStyle+playerStyle+tradeStyle;
 
-export const atlasClient=photoClient+tradeClient+timeClient+territoryClient+playerClient+String.raw`
+export const atlasClient=menuClient+photoClient+tradeClient+timeClient+territoryClient+playerClient+String.raw`
 const palette=['','#aebe68','#568b57','#dfc18c','#ac8159','#a19d92','#996242','#e2f0ec','#449bb2','#ec9042'];
 const shade=[.84,1,1.15,.66];
 const clamp=(x,min,max)=>Math.max(min,Math.min(x,max));
@@ -195,7 +198,7 @@ class ExplorerMap extends HTMLElement{
       const pin=document.createElement('button'),span=document.createElement('span');
       span.textContent=label;
       pin.className='map-pin';pin.title=label;pin.setAttribute('aria-label','Locate '+label);
-      pin.dataset.overlay=group;
+      pin.dataset.overlay=group;pin.setAttribute('aria-haspopup','menu');
       const svg=button.querySelector('svg').cloneNode(true);
       if(button.dataset.arms){
         const arms=+button.dataset.arms;
@@ -246,7 +249,7 @@ class ExplorerMap extends HTMLElement{
       state.layer=picker.value=id;
       const opt=picker.selectedOptions[0],index=stack.indexOf(opt);
       up.disabled=index<=0;down.disabled=index<0||index===stack.length-1;
-      view.setAttribute('aria-label',opt.dataset.name+'. Arrow keys pan, plus and minus zoom, Home fits the map.'+(id===surface&&areas.available?' Click or tap for realm details. Enter opens the centre.':''));
+      view.setAttribute('aria-label',opt.dataset.name+'. Arrow keys pan, plus and minus zoom, Home fits the map. Right-click, hold or press Shift+F10 for map actions.'+(id===surface&&areas.available?' Click or tap for realm details. Enter opens the centre.':''));
       for(const p of destinations) p.pin.hidden=true;
       tiles=(maps[id]||[]).map(decode);
       boxes=tiles.map(t=>t.box);
@@ -285,13 +288,13 @@ class ExplorerMap extends HTMLElement{
       updateFilters();
       select(places.includes(chosen)?chosen:null);draw();
     };
-    q('[data-cmd=mark]').onclick=()=>{
-      const x=Math.round(state.x),z=Math.round(state.z);
+    q('[data-cmd=mark]').onclick=()=>mark(Math.round(state.x),Math.round(state.z));
+    function mark(x,z){
       const existing=marks().find(p=>p.layer===state.layer&&p.x===x&&p.z===z);
       if(!existing&&marks().length>=100){q('.readout').textContent='100 marks saved. Remove one first.';return}
       const item=existing||add(q('[data-star]'),state.layer,x,z,'Marked location','Marked',true);
       updateFilters();pick(item);store();name.focus();name.select();
-    };
+    }
     name.oninput=()=>{
       if(!chosen?.local)return;
       chosen.label=name.value.trim()||'Marked location';
@@ -299,16 +302,16 @@ class ExplorerMap extends HTMLElement{
       q('.readout b').textContent=chosen.label;store();draw();
     };
     name.onkeydown=e=>{if(e.key==='Enter'){select(null);view.focus();draw()}};
-    q('[data-cmd=remove]').onclick=()=>{
-      if(!chosen?.local)return;
-      chosen.pin.remove();destinations.splice(destinations.indexOf(chosen),1);
-      const removed=chosen;
+    q('[data-cmd=remove]').onclick=()=>removeMark(chosen);
+    function removeMark(removed){
+      if(!removed?.local||!destinations.includes(removed))return;
+      removed.pin.remove();destinations.splice(destinations.indexOf(removed),1);
       store();updateFilters();select(null);draw();view.focus();
       const undo=document.createElement('button');
-      undo.textContent='Undo removal';
+      undo.textContent='Undo Removal';
       undo.onclick=()=>{destinations.push(removed);q('.pins').append(removed.pin);store();updateFilters();pick(removed)};
       q('.readout').replaceChildren(undo);
-    };
+    }
     function changeLayer(id){
       time.latest();
       const old=options.get(state.layer);
@@ -455,7 +458,7 @@ class ExplorerMap extends HTMLElement{
     q('[data-cmd=fit]').onclick=home;
     q('[data-cmd=expand]').onclick=()=>toggle(!state.wide);
     function resize(){
-      W=view.clientWidth;H=view.clientHeight;
+      menu.close();W=view.clientWidth;H=view.clientHeight;
       view.style.setProperty('--view-width',Math.max(0,H*.76)+'px');
       ratio=Math.min(devicePixelRatio||1,2);
       canvas.width=Math.round(W*ratio);canvas.height=Math.round(H*ratio);
@@ -464,6 +467,20 @@ class ExplorerMap extends HTMLElement{
     q('.player-profile').onpointerdown=e=>e.stopPropagation();
     const pointers=new Map();
     const point=e=>{const r=view.getBoundingClientRect();return [e.clientX-r.left-view.clientLeft,e.clientY-r.top-view.clientTop]};
+    const menu=mapMenu(view,point,(pin,u,v)=>{
+      areas.hide();dragged=true;
+      const item=pin&&places.find(p=>p.pin===pin);
+      const x=item?.x??Math.floor(state.x+(u-W/2)/state.scale);
+      const z=item?.z??Math.floor(state.z+(v-H/2)/state.scale);
+      const commands={
+        locate:()=>{if(item)return pick(item);following=state.auto=false;state.x=x;state.z=z;draw()},
+        crown:areas.canOpen(x,z)&&(()=>areas.open(...project(x+.5,z+.5))),
+        mark:!state.era&&!item?.local&&(()=>mark(x,z)),
+        rename:item?.local&&(()=>{pick(item);name.focus();name.select()}),
+        remove:item?.local&&(()=>removeMark(item))
+      };
+      return {x,z,label:item?.label,commands};
+    });
     function gesture(){
       const [a,b]=pointers.values();
       if(!b)return [a[0],a[1],0];
@@ -471,18 +488,21 @@ class ExplorerMap extends HTMLElement{
     }
     let origin,dragged,touch;
     view.addEventListener('click',e=>{
+      if(e.target.closest('.map-menu'))return;
       if(!dragged&&!e.target.closest('button,.player-profile'))areas.open(...point(e));
       if(dragged&&e.detail&&e.target.closest('.map-pin')){e.stopPropagation();e.preventDefault()}
     },true);
     view.onpointerdown=e=>{
       areas.hide();
+      if(menu.visible()&&e.button===0){menu.close(true);dragged=true;return}
       if(e.target.closest('.tools')||e.button!==0||pointers.size>=2)return;
-      if(!pointers.size){origin=point(e);dragged=false;touch=e.pointerType==='touch'}
-      else {following=false;dragged=true}
+      if(!pointers.size){origin=point(e);dragged=false;touch=e.pointerType==='touch';menu.start(e)}
+      else {following=false;dragged=true;menu.cancel()}
       (e.target.closest('.map-pin')||view).setPointerCapture(e.pointerId);
       pointers.set(e.pointerId,point(e));
     };
     view.onpointermove=e=>{
+      if(menu.visible())return;
       if(!pointers.has(e.pointerId)){
         if(!pointers.size&&e.pointerType!=='touch'&&!e.target.closest('.tools,.place-photo'))areas.show(...point(e));
         else areas.hide();
@@ -490,23 +510,24 @@ class ExplorerMap extends HTMLElement{
       }
       if(!dragged){
         const [x,y]=point(e);if(Math.hypot(x-origin[0],y-origin[1])<4)return;
-        following=false;dragged=true;
+        following=false;dragged=true;menu.cancel();
       }
       const [x,y,gap]=gesture();pointers.set(e.pointerId,point(e));
       const [a,b,next]=gesture();
       state.auto=false;state.x-=(a-x)/state.scale;state.z-=(b-y)/state.scale;
       if(gap>0 && next>0)zoom(next/gap,a,b);draw();
     };
-    view.onpointerup=view.onpointercancel=view.onlostpointercapture=e=>pointers.delete(e.pointerId);
+    view.onpointerup=view.onpointercancel=view.onlostpointercapture=e=>{if(pointers.delete(e.pointerId))menu.cancel()};
     view.addEventListener('wheel',e=>{
       if(!e.deltaY)return;
-      e.preventDefault();zoom(Math.exp(-clamp(e.deltaY*(e.deltaMode?15:1),-220,220)*.003),...point(e));
+      menu.close();e.preventDefault();zoom(Math.exp(-clamp(e.deltaY*(e.deltaMode?15:1),-220,220)*.003),...point(e));
     },{passive:false});
     view.ondblclick=e=>{
       if(touch&&state.layer===surface&&areas.available)return;
       if(!e.target.closest('button'))zoom(2,...point(e));
     };
     this.onkeydown=e=>{
+      if(e.defaultPrevented)return;
       if(e.key==='Escape'&&(areas.back()||areas.close()))return;
       if(e.key==='Escape'&&!q('.territory').hidden){areas.hide();return}
       if(e.key==='Escape'&&(chosen?.local||chosen?.group==='Players'||!q('.place-photo').hidden)){select(null);view.focus();draw();return}
@@ -564,7 +585,7 @@ class ExplorerMap extends HTMLElement{
       }
     }
     const observer=new ResizeObserver(resize);observer.observe(view);
-    this.dispose=()=>{traffic.dispose();players.dispose();time.cancel();areas.dispose();observer.disconnect();cancelAnimationFrame(frame)};
+    this.dispose=()=>{menu.close();traffic.dispose();players.dispose();time.cancel();areas.dispose();observer.disconnect();cancelAnimationFrame(frame)};
   }
   disconnectedCallback(){this.dispose?.()}
 }
