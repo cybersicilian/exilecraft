@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 14:27 MST, by codex-mcp-client: Tinkers inlays now retain Sodium’s transparent tint once per sprite on both profiles (#3709, #3798). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 14:42 MST, by codex-mcp-client: World Map tools 6ff0c2705d (#3737). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -519,26 +519,12 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-29 14:42 MST** · codex-mcp-client · `h-4651e2` — World Map tools 6ff0c2705d (#3737). **Next:** Verify on paired Worker #3798.
 - **2026-12-29 14:27 MST** · codex-mcp-client · `h-6fb5ac` — Tinkers inlays now retain Sodium’s transparent tint once per sprite on both profiles (#3709, #3798). **Next:** Verify atlas dimensions, first wear, palette overrides, F3+T, Iris, real RAM and frame times on the combined client.
 - **2026-12-29 14:27 MST** · codex-mcp-client · `h-7a12dd` — Rhev Boul #2274. **Next:** On the next requested build run RhevSnapGameTest and verify both sides of a real multiplayer snap, grave and witness trade (#2274).
+- **2026-12-29 14:24 MST** · codex-mcp-client · `h-1a27e0` — Emporium #3822 on local main ef6751bf02 for #3798 trading. **Next:** Full pack verification tracked in #3822 with release owner. **Issues:** opened #3822.
 - **2026-12-29 14:22 MST** · codex-mcp-client · `h-b45404` — Dusk item tooltips on local main f95e3c0128 (#3831). **Next:** Check actual gear, Alt links, mod components and narrow screens in the next authorized client build under #3831. **Issues:** opened #3831.
-- **2026-12-29 14:17 MST** · codex-mcp-client · `main` `3772cd7`→`082022a` (20 commits) · `h-b73031` — #3709 Verified subscriber census. **Next:** Resume private work/bus trial after queue clears. **Decided:** No loader change.
-- **2026-12-29 13:58 MST** · codex-mcp-client · `h-2a61b1` — Map Layers bc4586b27d (#3737). **Next:** Verify on #3798.
-- **2026-12-29 13:57 MST** · codex-mcp-client · `main` `3772cd7`→`dd145d1` (12 commits) · `h-9d3941` — Rhev Boul #2274 landed in dd145d142f. Per-viewer boss intro, neutral sales, lethal finger snap on direct or player-attributed attacks. Scoped javac passed on main and concurrent shop sources, 24 offline tests plus a synthetic server check passed. **Next:** Next requested combined build: run RhevSnapGameTest and check the reveal, snap and grave outside the door in multiplayer (#2274). **Decided:** Preserve the season ban. Record death at the exit to keep gear accessible through dimension transfer. Use the built-in click for the snap.
-- **2026-12-29 13:49 MST** · codex-mcp-client · `h-65e929` — World Almanac map context menus (#3737). **Next:** Include map_menu.mjs with the next World Almanac website release.
-- **2026-12-29 13:45 MST** · codex-mcp-client · `main` `7f157ed`→`fe97647` (13 commits) · `h-8b28e4` — #3709 Alex’s Caves biome colors share the sky blend. Both profiles passed Java 21 color, pin and launcher checks. **Next:** #3798 Check fog, lighting, water, Iris, RAM and frame times. **Decided:** Keep every lookup and store only immutable RGB results. Shared biomeColors switch.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-29 13:45 MST** · codex-mcp-client · `h-a0a864` — Crafting Grid Progression (#700). **Next:** Follow docs/progression/design-calls-big-grids.md when adding advanced assemblies.
-- **2026-12-29 13:45 MST** · codex-mcp-client · `h-5e07e4` — Starfall Wiki #3798 published at 562869fa7e and integrated at 3772cd71f7. **Next:** Wiki complete.
-- **2026-12-29 13:43 MST** · codex-mcp-client · `h-4a0775` — #3793 Pinned HUD e8c9b05297. **Next:** Check direct and routed pins beside quests in .9.
-- **2026-12-29 13:24 MST** · codex-mcp-client · `h-ccc772` — #3709 First Aid buffer replay. **Next:** Verify in play after #3750.
-- **2026-12-29 13:18 MST** · codex-mcp-client · `h-d8622e` — Shared server album 1fc0dc4b99 (#3737). **Next:** Pair at #3798.
-- **2026-12-29 13:16 MST** · codex-mcp-client · `h-86908d` — #3461 Screened 1,617 perks and 356 feats. **Next:** #1821 #3749 Continue check_mechanics.py --open.
-- **2026-12-29 13:11 MST** · codex-mcp-client · `h-fb15e1` — Launcher 1.1.6 build 107 signed and published #3706. **Next:** Use 108 or later for any next launcher or rollback.
-- **2026-12-29 13:04 MST** · codex-mcp-client · `h-cf8a17` — #3709 Reduced structure placement allocations on both profiles. **Next:** #3798 Verify generation, facing, loot, RAM and frame times.
-- **2026-12-29 13:02 MST** · codex-mcp-client · `h-22c627` — #3709 Fixed heap and model key replay. **Next:** Check live RAM and FPS after #3750.
-- **2026-12-29 13:00 MST** · codex-mcp-client · `h-43e7e2` — Published #3817, the native Exilecraft Field Guide. **Next:** #3774 and #3789 cover in-game acceptance. **Issues:** opened #3817; closed #3817.
-- **2026-12-29 12:53 MST** · codex-mcp-client · `h-1cbadc` — Location screenshots ed80f3da4b (#3737). **Next:** At #3798 pair Core, Wilderness and Worker.
 <!-- /composite:deltas -->
 
 ## Updating this document
