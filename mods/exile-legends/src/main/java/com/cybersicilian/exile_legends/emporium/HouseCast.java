@@ -98,7 +98,11 @@ final class HouseCast {
         var r=new HouseCast(mc,e);
         r.pose.pushPose();
         r.pose.translate(-camera.x,-camera.y,-camera.z);
-        if (house && stage!=null && HouseStages.inside(stage,mc.player.blockPosition())) {
+        if (house && view.contains("orrery") && BoulCity.inside(mc.player.blockPosition())) {
+            Vec3 centre=Vec3.atBottomCenterOf(BoulCity.CENTRE.above());
+            r.pose.translate(centre.x,centre.y,centre.z);
+            BoulSkyline.draw(r,view.getCompound("orrery"),camera.subtract(centre),view.getLong("arrival"));
+        } else if (house && stage!=null && HouseStages.inside(stage,mc.player.blockPosition())) {
             var base=HouseStages.base(stage);
             r.pose.translate(base.getX()+.5,base.getY()+1,base.getZ()+.5);
             Vec3 offset=Vec3.atBottomCenterOf(base.above());
@@ -141,6 +145,17 @@ final class HouseCast {
                 cameo=p.immutable(); return;
             }
         }
+    }
+    void board(String title,double x,double y,double z,double width) {
+        pose.pushPose();
+        pose.translate(x,y,z);
+        pose.mulPose(mc.getEntityRenderDispatcher().cameraOrientation());
+        int length=mc.font.width(title);
+        float scale=(float)Math.min(.03,width/Math.max(1,length));
+        pose.scale(-scale,-scale,scale);
+        mc.font.drawInBatch(title,-length*.5F,-4,0xfff0c677,false,pose.last().pose(),buffers,
+                net.minecraft.client.gui.Font.DisplayMode.NORMAL,0xf0221724,LightTexture.FULL_BRIGHT);
+        pose.popPose();
     }
     void bird(double x,double y,double z,double size) {
         prop(EmporiumInit.LAWN_FLAMINGO_ITEM.get(),x,y+.48*size,z,size*1.6,-25);

@@ -37,6 +37,15 @@ public final class HouseGameTest {
         } finally {
             house.setBlockAndUpdate(entry, old);
         }
+        BoulCity.build(house);
+        BoulCity.build(house);
+        h.assertTrue(HouseOfBoul.safe(house,BoulCity.ARRIVAL)!=null,"Balcony landing");
+        h.assertTrue(house.isEmptyBlock(BoulCity.ARRIVAL.above()),"Balcony sightline");
+        for (var w:BoulCity.Ward.values()) {
+            h.assertTrue(house.getBlockState(w.desk()).is(HouseFitting.DIRECTORY.block()),w.name);
+            for (int i=0;i<w.signs.size();i++) h.assertFalse(house.isEmptyBlock(w.sign(i)),w.signs.get(i));
+        }
+        for (var scope:BoulCity.SCOPES) h.assertTrue(house.getBlockState(scope).is(HouseFitting.SCALES.block()),"Lens");
         var docket = new Docket();
         for (int i=0;i<=Motions.CASES.size();i++) {
             docket.q = Math.min(i,10);

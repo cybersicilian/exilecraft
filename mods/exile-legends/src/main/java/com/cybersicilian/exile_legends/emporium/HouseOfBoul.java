@@ -86,15 +86,20 @@ public final class HouseOfBoul {
             e.setCancellationResult(InteractionResult.SUCCESS);
             e.setCanceled(true);
             if (TwistedArch.touches(HouseRooms.EXIT, pos)) leave(p, data);
-            else if (!HouseAssignments.use(p,data,pos)) HouseCases.inspect(p, data, pos);
+            else if (!BoulCity.use(p,data,pos) && !HouseAssignments.use(p,data,pos)) HouseCases.inspect(p, data, pos);
         } else if (here == p.server.overworld()) {
             var data = HouseData.get(p.server);
             if (TwistedArch.touches(data.arch, pos)) {
                 var house = p.server.getLevel(LEVEL);
                 if (house == null) return;
-                HouseRooms.furnish(house, data);
+                boolean city=BoulCity.enabled(house);
+                if (city) BoulCity.build(house);
+                else HouseRooms.furnish(house,data);
                 var trip = new HouseData.Journey(here.dimension().location().toString(), p.blockPosition(), p.getYRot(), null);
-                if (travel(p, house, HouseRooms.EXIT.north(2), trip, 0)) HouseCases.arrive(p, data);
+                if (travel(p,house,city ? BoulCity.ARRIVAL : HouseRooms.EXIT.north(2),trip,city ? -7 : 0)) {
+                    if (city) BoulCity.arrive(p,data);
+                    else HouseCases.arrive(p,data);
+                }
             } else if (!HouseView.bargain(p,data,pos) && !HouseCases.deliver(p, data, pos)) return;
             e.setCancellationResult(InteractionResult.SUCCESS);
             e.setCanceled(true);
@@ -104,6 +109,7 @@ public final class HouseOfBoul {
     private static void tick(MinecraftServer server) {
         HouseData data = HouseData.get(server);
         if (data.performance != null) data.performance.tick(server, data);
+        BoulCity.tick(server,data);
         HouseAssignments.tick(server,data);
         if (server.overworld().getGameTime() % 10 != 0) return;
         ServerLevel house = server.getLevel(LEVEL);
@@ -111,10 +117,11 @@ public final class HouseOfBoul {
         TwistedArch.look(server.overworld(), data);
         if (house.players().isEmpty()) return;
         if (data.furnished && house.isLoaded(HouseRooms.ARCHIVE)) HouseRooms.furnish(house, data);
+        if (house.isLoaded(BoulCity.ARCH)) TwistedArch.breathe(house,BoulCity.ARCH);
         if (house.isLoaded(HouseRooms.EXIT)) TwistedArch.breathe(house, HouseRooms.EXIT);
         for (var p : List.copyOf(house.players())) {
             // A disconnected witness never comes back to an empty stage. Rescue falls and orphaned arrivals too.
-            if (p.isAlive() && !HouseAssignments.present(p,data) && data.rescue(p.getUUID(), p.blockPosition())) leave(p, data);
+            if (p.isAlive() && !BoulCity.visiting(p,data) && !HouseAssignments.present(p,data) && data.rescue(p.getUUID(), p.blockPosition())) leave(p, data);
         }
     }
 

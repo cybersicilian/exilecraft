@@ -47,7 +47,9 @@ final class HouseCases {
         var file = data.files.computeIfAbsent(Characters.id(p), id -> new HouseData.File());
         data.setDirty();
         Cue.read(p, List.of(Component.literal("The House of Boul"), Component.literal(objective(file)),
-                Component.literal("Staff register in the middle of the hall. The arch takes you back.")));
+                Component.literal(BoulCity.enabled(p.serverLevel()) ?
+                        "Middle register for cases. East register for the city. The arch takes you home." :
+                        "Staff register in the middle of the hall. The arch takes you back.")));
     }
 
     private static String objective(HouseData.File file) {

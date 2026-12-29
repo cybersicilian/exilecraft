@@ -27,6 +27,8 @@ final class HouseRooms {
     static final BlockPos REGISTER = ARCHIVE.offset(0, 1, 0);
 
     static void furnish(ServerLevel level, HouseData data) {
+        if (level.isEmptyBlock(BoulCity.LINK) && BoulCity.enabled(level))
+            level.setBlockAndUpdate(BoulCity.LINK,HouseFitting.DIRECTORY.block().defaultBlockState());
         if (data.furnished && level.getBlockState(REGISTER).is(HouseFitting.DIRECTORY.block())) return;
         hall(level, ARCHIVE, 13, 13);
         TwistedArch.raise(level, EXIT);

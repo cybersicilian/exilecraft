@@ -52,6 +52,10 @@ record HouseView(CompoundTag state) implements CustomPacketPayload {
             var d = HouseAssignments.docket(p,data);
             CompoundTag view = new CompoundTag();
             if (p.serverLevel()==server.overworld() && sold) view.putBoolean("sold",true);
+            if (p.level().dimension()==HouseOfBoul.LEVEL && BoulCity.inside(p.blockPosition()) && BoulCity.visiting(p,data)) {
+                view.put("orrery",WorldOrrery.forPlayer(p));
+                view.putLong("arrival",BoulCity.arrival(p));
+            }
             if (d!=null && p.isAlive()) {
                 if (p.level().dimension()==HouseOfBoul.LEVEL && HouseAssignments.present(p,data)) {
                     view.put("stage",d.save());

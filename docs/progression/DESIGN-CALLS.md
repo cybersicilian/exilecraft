@@ -8157,6 +8157,17 @@ Combined acceptance for [#3823](https://github.com/cybersicilian/exilecraft/issu
 
 Check a historical room and the palace portrait, a sample of delve plots and occasional cutscenes for the silent background bird. Only a placed purchase should change Rhev’s door odds. Run `DocketTest`, `HouseRulesTest`, `EmporiumRulesTest` and the expanded `HouseGameTest` before live acceptance.
 
+### Nightly .10 City (#3834)
+
+[Full scope and acceptance](https://github.com/cybersicilian/exilecraft/issues/3834). Keep this out of the .9 cut. Include the contents of `pack/tools/nightly-10/house-of-boul` as a server data pack in the .10 candidate. Its `exile_legends:house/city.json` marker selects the new arrival. Without the marker, the arch opens on the old archive. The overlay is staged only. Verify actual inclusion separately.
+
+The balcony faces north over a new plot centred on (0, 64, -512). Walk up to the west register to reach the old archive. The east register there leads back. The arch behind the balcony and the original inner arch both lead home. No existing journey is repointed. The circle links seven ward registers. Each opens its local assignment when the Diary reaches it. The archive remains a shortcut. The last Exchange sign opens a separate warehouse. Its rear counter returns to the Exchange. The original shop door still owns its roll, ban, inventory, private function and return. No shop back door.
+
+- `BoulCity` builds the walkable ring, crossing paths and ward fittings. Check a cold first crossing, a player already inside an old archive, a disconnect, simultaneity, recovery from a fall, and a second entry. Check thirteen bell strikes and the carried papers at eye height.
+- `BoulSkyline` draws 96 sectors of 25 distant facades, orbits and moons. `DistrictScenes` limits detailed props to nearby wards. These are stage models, not 2,400 active houses. Check depth, culling, colour, roof clearance, transparent surfaces, cable silhouettes, rain, arrival view and sustained frame times on the actual pack. Compare server ticks and packet sizes. Check alternating graphics settings with shaders off.
+- `WorldOrrery` samples the generated Terrain ground field at 64 by 32 points on the geography worker, once per server. It uses the inverse of the Geo frame. It cannot show later block edits. A blank blue globe precedes the sample or substitutes for unavailable data. Night bands use the equator, known settlement lights use local time. The player’s saved named locations filter settlement pins. Realm labels and war markers require an already resolved region and the live realm index. Local weather supplies at most twelve storm centres. Five lenses cycle the known towns. Compare two characters with different maps against the atlas. Verify the selected town, current war, local day and weather after a refresh. Live shipping has no confirmed public source.
+- Remaining .10 work includes the full district interiors and environmental details, richer materials, textures, light, physical routes through the vertical tiers, a resolved live shop connection, observed sky and market data coverage, and acceptance above. The pending release checks stay on #3834. Use #3823 for the base journey and all eleven assignment regressions.
+
 ## Rhev Boul's Emporium (2026-12-04, Ian's calls)
 
 Ian: "Rhev Boul's Emporium of Mystical Supplies and Sundries is a magical store that can appear through any door

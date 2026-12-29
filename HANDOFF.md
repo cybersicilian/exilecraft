@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 15:53 MST, by codex-mcp-client: Shared Dusk instruments, Tinkers slots and automation (#3821). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 16:03 MST, by codex-mcp-client: #3823 eleven quests 6428b5b3a. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -98,7 +98,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [Bookcase Storage #3824](https://github.com/cybersicilian/exilecraft/issues/3824)** · Titles appear above spines. Fully covered faces eject their books, including native slots. Offline checks passed. Java and play checks pending.
 
-**2026-12-29 · House of Boul #3823** · Crouch with a clock to call the arch. Modded interiors and revised cases. 23 offline tests pass. Combined play pending.
+**2026-12-29 · House of Boul #3823** · Eleven assignments 6428b5b3a. City #3834 needs the .10 data pack in pack/tools/nightly-10/house-of-boul. Play pending.
 
 **2026-12-29 · [Construction and Joinery #3819](https://github.com/cybersicilian/exilecraft/issues/3819)** · Fitted hand recipes and powered wood profiles at recipe load. Offline replay only.
 
@@ -181,7 +181,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 - Human, S, #3824 — Check spine labels, covered faces, 64 and 18 slots, old saves, hoppers, restart and drops.
 
-- Human, M, #3823 — Verify clock summoning, old arches, revised cases and the private function.
+- Agents, L, #3834 — Finish city art and active shop boundary, verify .10 paired play.
+- Human, M, #3823 — Check arch, eleven assignments, shared sky, cameos and private function in play.
 
 - Human, M, #3819 — Check hand joinery, saw filters and masonry on the next combined build.
 
@@ -342,6 +343,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 - [#3824](https://github.com/cybersicilian/exilecraft/issues/3824) — Run BookcaseGameTest and check [Bookcase Storage](docs/progression/DESIGN-CALLS.md#bookcase-storage-3824) in a client.
 
+- [#3834](https://github.com/cybersicilian/exilecraft/issues/3834) — [.10 City](docs/progression/DESIGN-CALLS.md#nightly-10-city-3834).
 - [#3823](https://github.com/cybersicilian/exilecraft/issues/3823) — [House of Boul checks](docs/progression/DESIGN-CALLS.md#house-of-boul-3823).
 
 - [#3819](https://github.com/cybersicilian/exilecraft/issues/3819) — Run ConstructionRecipesTest and ConstructionGameTest, then check the Ledger, stump, Create, Chipped and Every Compat in Survival. [Patterns](docs/act0-first-hour.md#construction-and-joinery).
@@ -521,6 +523,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 16:03 MST** · codex-mcp-client · `h-829346` — #3823 eleven quests 6428b5b3a. **Next:** Check .10 city art, shop boundary, performance and paired play.
 - **2026-12-29 15:53 MST** · codex-mcp-client · `h-f024e7` — Shared Dusk instruments, Tinkers slots and automation (#3821). **Next:** Check both sides in #3798. **Issues:** opened #3821.
 - **2026-12-29 15:17 MST** · codex-mcp-client · `h-1aa161` — #3709 Checked 282 embedded archives. **Next:** Verify play after #3750.
 - **2026-12-29 15:12 MST** · codex-mcp-client · `h-afdbaf` — Almanac walking routes 861d6a83b7 (#3737). **Next:** At #3798 deploy Worker before exporter and verify a road detour.
