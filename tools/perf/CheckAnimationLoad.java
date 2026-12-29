@@ -29,7 +29,7 @@ import software.bernie.geckolib.loading.object.BakedAnimations;
 /** Matched GeckoLib 4.9.5 loads. Compare the actual hook against the original two-namespace policy. */
 public final class CheckAnimationLoad {
     private static final List<BakedAnimations> PINNED = new ArrayList<>();
-    private static final Set<String> MODS = Set.of("celestech", "superbwarfare", "neovitae", "ntgl", "oritech",
+    static final Set<String> MODS = Set.of("celestech", "superbwarfare", "neovitae", "ntgl", "oritech",
             "irons_spellbooks", "mowziesmobs", "cgs", "terramity");
     private static long positions, changed;
     private static long used() {
@@ -37,7 +37,7 @@ public final class CheckAnimationLoad {
         return ManagementFactory.getMemoryMXBean().getHeapMemoryUsage().getUsed();
     }
 
-    private static ResourceManager manager(String pack, ZipFile zip) {
+    static ResourceManager manager(String pack, ZipFile zip) {
         var loader = CheckAnimationLoad.class.getClassLoader();
         var source = InstalledAssets.pack(pack);
         return (ResourceManager) Proxy.newProxyInstance(loader, new Class<?>[]{ResourceManager.class},

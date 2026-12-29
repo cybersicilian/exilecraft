@@ -83,9 +83,45 @@ duration bits. Scripted values, custom curves, step keys and pack overrides stay
 The test samples the real interpolator at a quarter and three quarters of each replaced
 key. The dictionary lives only during a file bake.
 
+## Bundled animation tracks
+
+**Animation keys** now applies Frontier's per-file storage and playback index
+to the nine mods above and Exile Core in Normal and Compact. Identical ordered
+key references share arrays. Constant built-in curves use the same timing
+index as linear tracks. A distinct editable list for each empty axis allocates
+its backing storage on first write. Step, scripted and unsupported tracks keep
+their original lists. Custom packs bypass the hook. The separate **Frontier
+animations** option still selects the cold codec exclusively for Frontier.
+
+Run `~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-geometry.sh "$GAME" --tracks`
+with the managed .7 assets and Java 21. The control at `ac9118f05` already
+includes Frontier indexing and constant key sharing. Both sides run the same
+transformed GeckoLib 4.9.5 controller in fresh 224 MiB Serial GC processes.
+
+| Replay | Profile | Post-playback MiB before → after | CPU ms per pass before → after | Allocated MiB per pass before → after |
+|---|---|---:|---:|---:|
+| 270 files, ten sources | Normal | 21.633 → 19.445 | 19.15 → 19.17 | 17.74 → 18.22 |
+| 270 files, ten sources | Compact | 21.632 → 19.446 | 14.71 → 15.59 | 17.74 → 18.22 |
+| 124 Frontier files | Normal | 34.380 → 33.602 | 24.68 → 21.18 | 15.93 → 15.93 |
+| 124 Frontier files | Compact | 34.382 → 33.601 | 21.73 → 21.08 | 15.93 → 15.93 |
+
+Each pass sampled 775,092 points across ten sources or 696,204 in Frontier.
+Checksums matched. CPU and allocation figures use the last five of seven
+passes (median). The mixed replay allocated 0.48 MiB more per pass and
+Compact took 0.88 ms longer. Timing varies with the host. Keep these isolated
+heap results separate from process RAM, frame times and earlier comparisons.
+
+Of 372,819 positions outside Frontier, 364,674 used packed lists. Axes with
+nonconstant endpoints (4,233 positions) stayed unpacked and out of the
+deterministic replay. The loader skipped the same four animations on both
+sides (`attack_single`, `supernova`, `animation.qbz_95.edit`, `animation.vector.edit`).
+Across both datasets, 4,277,700 boundary checks matched key identity and raw
+tick bits. Recheck mod interactions, transitions, custom packs and reloads in
+the combined client after #3750 clearance.
+
 ## Frontier animation playback
 
-On both profiles, **Animation keys** now shares identical sequences inside a
+The original **Animation keys** playback change shared identical sequences inside a
 bundled Exile Frontier file as well as individual constant keys. Each axis owns
 its list. The first edit copies that axis and returns it to GeckoLib's ordinary
 scanner. Linear axes of 24 keys or more store the exact accumulated times after
@@ -436,7 +472,7 @@ are pinned to the measured corpus. The animation control logs the four existing 
 | JVM property, default true | Set false to disable |
 |---|---|
 | `exilecraft.optimize.geometry` | Mesh packing, vector sharing and deferred bone matrices |
-| `exilecraft.optimize.animationKeys` | Constant animation key sharing, including built-in curves |
+| `exilecraft.optimize.animationKeys` | Constant key sharing, editable track storage and playback indexes |
 | `exilecraft.optimize.punchyGeometry` | Deferral of unmapped Punchy geometry |
 
 The diagnostic overrides `-Dexilecraft.eagerMeshes=true` and `-Dexilecraft.eagerPunchyGeometry=true`

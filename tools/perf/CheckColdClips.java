@@ -60,22 +60,41 @@ public final class CheckColdClips {
         assert first.xKeyframes().getFirst() == second.xKeyframes().getFirst();
         assert ((PackedKeyframes) first.xKeyframes()).locate(0).keyframe() == first.xKeyframes().getLast();
         assert ((PackedKeyframes) first.xKeyframes()).locate(-1).keyframe() == first.xKeyframes().getFirst();
+        assert first.yKeyframes() != first.zKeyframes() && first.yKeyframes() != second.yKeyframes();
+        try {
+            first.yKeyframes().get(0);
+            throw new AssertionError("Empty axis returned an element");
+        } catch (IndexOutOfBoundsException expected) {}
         first.xKeyframes().clear();
         first.yKeyframes().add(second.xKeyframes().getFirst());
         assert second.xKeyframes().size() == 512 && second.yKeyframes().isEmpty();
+        var edit = first.yKeyframes();
+        assert edit.set(0, second.xKeyframes().get(1)) == second.xKeyframes().getFirst();
+        edit.addAll(second.xKeyframes());
+        edit.subList(0, 512).clear();
+        assert edit.removeFirst() == second.xKeyframes().getLast() && edit.isEmpty();
+        assert first.zKeyframes().isEmpty() && second.yKeyframes().isEmpty();
         var unsupported = sample(512, EasingType.STEP);
         var stepped = unsupported.getAnimation("one").boneAnimations()[0].rotationKeyFrames().xKeyframes();
         assert apply(unsupported, ns, pack).getAnimation("one").boneAnimations()[0]
                 .rotationKeyFrames().xKeyframes() == stepped;
         file = sample(512, EasingType.LINEAR);
+        var original = file.getAnimation("one").boneAnimations()[0];
+        assert apply(file, "superbwarfare", "file/override").getAnimation("one").boneAnimations()[0] == original;
+        assert apply(file, "unknown", "mod/unknown").getAnimation("one").boneAnimations()[0] == original;
         assert apply(file, ns, "file/override").getAnimation("one").boneAnimations()[0]
                 .rotationKeyFrames().xKeyframes() instanceof ObjectArrayList;
         System.setProperty("exilecraft.optimize.coldClips", "true");
         System.setProperty("exilecraft.optimize.animationKeys", "false");
         assert apply(file, ns, pack) == file;
+        assert apply(file, "exile_core", "mod/exile_core").getAnimation("one").boneAnimations()[0] == original;
         System.clearProperty("exilecraft.optimize.animationKeys");
         assert apply(file, ns, "user") == file;
         assert apply(file, "exile_core", "mod/exile_core") == file;
+        assert file.getAnimation("one").boneAnimations()[0].rotationKeyFrames().xKeyframes() instanceof PackedKeyframes;
+        // A second pass over an already indexed clip must decline the cold codec.
+        assert apply(file, ns, pack) == file;
+        file = sample(512, EasingType.LINEAR);
         for (var skip : List.of(sample(511, EasingType.LINEAR), sample(512, EasingType.STEP),
                 sample(45001, EasingType.LINEAR))) assert apply(skip, ns, pack) == skip;
         try (var pool = Executors.newFixedThreadPool(2)) {

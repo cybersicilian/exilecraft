@@ -82,7 +82,7 @@ public final class CompactAnimationKeys {
 
     // Only the built-in curves with the shapes emitted by the pinned loader. Never
     // evaluate an expression or share an extension's potentially stateful easing.
-    private static boolean supported(Keyframe<MathValue> frame) {
+    static boolean supported(Keyframe<MathValue> frame) {
         var type = frame.easingType();
         var args = frame.easingArgs();
         if (type == EasingType.CATMULLROM)

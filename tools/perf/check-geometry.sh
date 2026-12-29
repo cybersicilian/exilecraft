@@ -42,28 +42,46 @@ javac -J-Xmx170m -J-XX:TieredStopAtLevel=1 -J-XX:ActiveProcessorCount=1 -proc:no
     "$tmp/GeckoLibConstants.java" "$core"/client/optional/{CompactAnimationKeys,ColdClips,PackedKeyframes,PunchyGeometry}.java \
     "$core"/mixin/compat/{geckolib/CompactAnimationMixin,geckolib/DeferredBoneMixin,geckolib/IndexedPlaybackMixin,geckolib/StreamGeometryMixin,punchy/MappedModelBonesMixin}.java \
     tools/perf/{frames/OfflineMixin,CheckBoneMatrices,InstalledAssets,MeshParity,CheckAnimationLoad,CheckMeshCache,CheckPlayback,CheckPunchyGeometry,CheckCompactAnimationKeys,CheckColdClips}.java
-if [[ ${2:-} == --attachments || ${2:-} == --skeletons ]]; then
+if [[ ${2:-} == --attachments || ${2:-} == --skeletons || ${2:-} == --tracks ]]; then
     ref=11699e298
-    if [[ $2 == --attachments ]]; then
+    if [[ $2 == --tracks ]]; then
+        ref=ac9118f05
+    elif [[ $2 == --attachments ]]; then
         ref=4d9025811
         superb="$game/mods/superbwarfare-0.8.9.2-hotfix-mc1.21.1-e0c2b27f.jar"
         test -f "$superb"
         cp="$superb:$cp"
     fi
     mkdir -p "$tmp/previous"
-    for src in client/optional/CompactAnimationKeys mixin/compat/geckolib/{CompactAnimationMixin,DeferredBoneMixin}; do
+    sources=(client/optional/CompactAnimationKeys mixin/compat/geckolib/{CompactAnimationMixin,DeferredBoneMixin})
+    if [[ $2 == --tracks ]]; then sources+=(client/optional/PackedKeyframes); fi
+    for src in "${sources[@]}"; do
         git show "$ref:$core/$src.java" > "$tmp/previous/${src##*/}.java"
     done
     javac -J-Xmx170m -J-XX:ActiveProcessorCount=1 -J-XX:TieredStopAtLevel=1 -proc:none --release 21 \
         -sourcepath '' -cp "$tmp:$cp" -d "$tmp/previous" "$tmp"/previous/*.java
 fi
 cd "$tmp"
-if [[ ${2:-} == --playback ]]; then
+if [[ ${2:-} == --playback || ${2:-} == --tracks ]]; then
     front="$game/mods/exile_frontier.jar"
     play=(java -ea -Xbatch -Xmx224m -XX:+UseSerialGC -XX:ActiveProcessorCount=1 -XX:MarkSweepAlwaysCompactCount=1)
     "${play[@]}" -cp "$tmp:$cp" CheckColdClips
     "${play[@]}" -cp "$tmp:$cp" CheckCompactAnimationKeys
     "${play[@]}" -cp "$tmp:$cp" CheckPlayback weave
+    if [[ $2 == --tracks ]]; then
+        "${play[@]}" -cp "$tmp:$cp" CheckAnimationLoad "$game" candidate
+        for input in "$game" "$front"; do
+            "${play[@]}" -cp "$tmp/woven:$tmp:$cp" CheckPlayback verify "$input"
+            for pair in "false previous" "false index" "true index" "true previous"; do
+                read -r compact mode <<< "$pair"
+                path="$tmp:$cp"
+                if [[ $mode == previous ]]; then path="$tmp/previous:$path"; fi
+                echo "compact=$compact mode=$mode"
+                "${play[@]}" -Dexilecraft.compact="$compact" -cp "$tmp/woven:$path" CheckPlayback "$mode" "$input"
+            done
+        done
+        exit 0
+    fi
     "${play[@]}" -cp "$tmp/woven:$tmp:$cp" CheckPlayback verify "$front"
     for pair in "false base" "false index" "true index" "true base" "false fallback"; do
         read -r compact mode <<< "$pair"

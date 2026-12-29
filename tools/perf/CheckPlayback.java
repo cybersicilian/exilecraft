@@ -6,17 +6,14 @@ import java.lang.invoke.MethodHandles;
 import java.lang.invoke.MethodHandle;
 import java.lang.invoke.MethodType;
 import java.lang.management.ManagementFactory;
-import java.lang.reflect.Proxy;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.zip.ZipFile;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
 import org.objectweb.asm.ClassReader;
 import org.objectweb.asm.tree.ClassNode;
@@ -27,9 +24,10 @@ import software.bernie.geckolib.animation.keyframe.KeyframeLocation;
 import software.bernie.geckolib.loading.FileLoader;
 import software.bernie.geckolib.loading.json.typeadapter.BakedAnimationsAdapter;
 import software.bernie.geckolib.loading.math.MathValue;
+import software.bernie.geckolib.loading.math.value.Constant;
 import software.bernie.geckolib.loading.object.BakedAnimations;
 
-/** Replay the pinned controller with the same installed Frontier files in fresh Java 21 processes. */
+/** Replay the pinned controller with the installed animation files in fresh Java 21 processes. */
 public final class CheckPlayback {
     private static final List<BakedAnimations> files = new ArrayList<>();
     private static final ThreadMXBean stats = ManagementFactory.getPlatformMXBean(ThreadMXBean.class);
@@ -54,27 +52,37 @@ public final class CheckPlayback {
         return ManagementFactory.getMemoryMXBean().getHeapMemoryUsage().getUsed();
     }
 
-    private static void load(String path, boolean indexed) throws Exception {
-        var hook = Class.forName("com.cybersicilian.exile_core.mixin.compat.geckolib.CompactAnimationMixin")
-                .getDeclaredMethod("exile$shareAnimationKeys", BakedAnimations.class, ResourceManager.class, ResourceLocation.class);
-        hook.setAccessible(true);
+    private static void load(Path path, boolean useHook) throws Exception {
         BakedAnimationsAdapter.COMPRESSION_CACHE = new ConcurrentHashMap<>();
-        try (var zip = new ZipFile(path)) {
-            var source = InstalledAssets.pack("mod/exile_frontier");
-            var manager = (ResourceManager) Proxy.newProxyInstance(CheckPlayback.class.getClassLoader(),
-                    new Class<?>[]{ResourceManager.class}, (proxy, method, args) -> {
-                        var id = (ResourceLocation) args[0];
-                        var entry = zip.getEntry("assets/exile_frontier/" + id.getPath());
-                        var r = new Resource(source, () -> zip.getInputStream(entry));
-                        return method.getName().equals("getResource") ? Optional.of(r) : r;
-                    });
+        try {
+            if (Files.isDirectory(path)) {
+                try (var paths = Files.list(path.resolve("mods"))) {
+                    for (var jar : paths.filter(p -> p.toString().endsWith(".jar")).sorted().toList())
+                        loadJar(jar, useHook, false);
+                }
+            } else loadJar(path, useHook, true);
+        } finally {
+            BakedAnimationsAdapter.COMPRESSION_CACHE = null;
+        }
+    }
+
+    private static void loadJar(Path path, boolean useHook, boolean frontier) throws Exception {
+        try (var zip = new ZipFile(path.toFile())) {
+            String ns = InstalledAssets.namespace(zip);
+            if (frontier ? !ns.equals("exile_frontier")
+                    : !CheckAnimationLoad.MODS.contains(ns) && !ns.equals("exile_core")) return;
+            var manager = CheckAnimationLoad.manager("mod/" + ns, zip);
+            String root = "assets/" + ns + "/";
+            var hook = Class.forName("com.cybersicilian.exile_core.mixin.compat.geckolib.CompactAnimationMixin")
+                    .getDeclaredMethod("exile$shareAnimationKeys", BakedAnimations.class, ResourceManager.class, ResourceLocation.class);
+            hook.setAccessible(true);
             var entries = zip.entries();
             while (entries.hasMoreElements()) {
                 String name = entries.nextElement().getName();
-                if (!name.startsWith("assets/exile_frontier/animations/") || !name.endsWith(".json")) continue;
-                var id = ResourceLocation.fromNamespaceAndPath("exile_frontier", name.substring("assets/exile_frontier/".length()));
+                if (!name.startsWith(root + "animations/") || !name.endsWith(".json")) continue;
+                var id = ResourceLocation.fromNamespaceAndPath(ns, name.substring(root.length()));
                 var file = FileLoader.loadAnimationsFile(id, manager);
-                if (indexed) {
+                if (useHook) {
                     var result = hook.invoke(null, file, manager, id);
                     assert result == file;
                 } else {
@@ -82,8 +90,6 @@ public final class CheckPlayback {
                 }
                 files.add(file);
             }
-        } finally {
-            BakedAnimationsAdapter.COMPRESSION_CACHE = null;
         }
     }
 
@@ -108,20 +114,41 @@ public final class CheckPlayback {
     }
 
     private record Axis(List<Keyframe<MathValue>> list, double length) {}
-    private static List<Axis> axes(boolean indexed) {
+    private static List<Axis> axes(boolean indexed, boolean frontier) {
         var axes = new ArrayList<Axis>();
-        long count = 0;
+        long count = 0, total = 0, packed = 0, empty = 0;
         for (var file : files) for (var clip : file.animations().values()) for (var b : clip.boneAnimations())
             for (var s : List.of(b.rotationKeyFrames(), b.positionKeyFrames(), b.scaleKeyFrames()))
                 for (var list : List.of(s.xKeyframes(), s.yKeyframes(), s.zKeyframes())) {
-                    assert (list instanceof PackedKeyframes) == indexed;
-                    if (list.isEmpty()) continue;
-                    count += list.size();
+                    if (list.isEmpty()) {
+                        empty++;
+                        continue;
+                    }
+                    if (frontier || !indexed) assert (list instanceof PackedKeyframes) == indexed;
+                    total += list.size();
+                    if (list instanceof PackedKeyframes) packed += list.size();
                     double length = 0;
-                    for (var key : list) length += key.length();
+                    boolean constant = true;
+                    for (var key : list) {
+                        length += key.length();
+                        if (!(key.startValue() instanceof Constant) || !(key.endValue() instanceof Constant))
+                            constant = false;
+                    }
+                    if (!constant) {
+                        assert !(list instanceof PackedKeyframes);
+                        continue;
+                    }
+                    count += list.size();
                     axes.add(new Axis(list, length));
                 }
-        assert files.size() == 124 && count == 1057314 && axes.size() == 58017;
+        System.out.printf("files=%d total=%d packed=%d sampled=%d axes=%d empty=%d%n",
+                files.size(), total, packed, count, axes.size(), empty);
+        if (frontier) {
+            assert files.size() == 124 && count == 1057314 && axes.size() == 58017 && empty == 102183;
+        } else {
+            assert files.size() == 270 && total == 372819 && count == 368586 && axes.size() == 64591 && empty == 65871;
+            assert packed == (indexed ? 364674 : 0);
+        }
         return axes;
     }
 
@@ -151,7 +178,7 @@ public final class CheckPlayback {
                 checks += 3;
             }
         }
-        var axis = axes.stream().filter(a -> a.list.size() >= 80).findFirst().orElseThrow().list;
+        var axis = axes.stream().filter(a -> a.list instanceof PackedKeyframes && a.list.size() >= 80).findFirst().orElseThrow().list;
         for (var tick : new double[]{-1, -0d, 0, Double.POSITIVE_INFINITY, Double.NaN}) compare(axis, tick);
         var copy = new ArrayList<>(axis);
         var packed = (PackedKeyframes) axis;
@@ -183,19 +210,22 @@ public final class CheckPlayback {
         if (!CheckPlayback.class.desiredAssertionStatus()) throw new IllegalStateException("Use -ea");
         boolean indexed = args[0].equals("index") || args[0].equals("verify");
         long start = used();
-        load(args[1], indexed);
+        var path = Path.of(args[1]);
+        boolean frontier = !Files.isDirectory(path);
+        boolean previous = args[0].equals("previous");
+        load(path, indexed || previous);
         long loaded = used();
         System.out.printf("%s retained=%.3f MiB%n",args[0],(loaded-start)/1048576.);
-        if (args[0].equals("verify")) { verify(axes(true)); return; }
-        time(axes(indexed));
+        if (args[0].equals("verify")) { verify(axes(true, frontier)); return; }
+        time(axes(indexed || previous && frontier, frontier), frontier);
         System.out.printf("post-playback=%.3f MiB%n", (used() - start) / 1048576.);
     }
 
-    private static void time(List<Axis> axes) throws Throwable {
+    private static void time(List<Axis> axes, boolean frontier) throws Throwable {
         for (int i = 0; i < 7; i++) {
             long at = stats.getCurrentThreadAllocatedBytes(), ct = stats.getCurrentThreadCpuTime();
             long sum = replay(axes);
-            assert sum == 0x0440d0c8d178f60eL : Long.toHexString(sum);
+            assert sum == (frontier ? 0x0440d0c8d178f60eL : 0xaf921a0bf5d89b40L) : Long.toHexString(sum);
             System.out.printf("sum=%016x cpu=%.2f ms allocated=%.2f MiB%n", sum, (stats.getCurrentThreadCpuTime()-ct)/1e6,
                     (stats.getCurrentThreadAllocatedBytes()-at)/1048576.);
         }

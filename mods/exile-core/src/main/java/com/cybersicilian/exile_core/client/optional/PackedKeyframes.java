@@ -8,7 +8,6 @@ import it.unimi.dsi.fastutil.objects.ObjectOpenCustomHashSet;
 import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
 import java.util.List;
 import java.util.RandomAccess;
-import software.bernie.geckolib.animation.EasingType;
 import software.bernie.geckolib.animation.keyframe.BoneAnimation;
 import software.bernie.geckolib.animation.keyframe.Keyframe;
 import software.bernie.geckolib.animation.keyframe.KeyframeLocation;
@@ -17,7 +16,7 @@ import software.bernie.geckolib.loading.math.MathValue;
 import software.bernie.geckolib.loading.math.value.Constant;
 import software.bernie.geckolib.loading.object.BakedAnimations;
 
-/** Editable per-axis lists for the bundled Frontier animations, after constant key sharing. */
+/** Editable per-axis lists for bundled GeckoLib animations, after constant key sharing. */
 public final class PackedKeyframes extends AbstractObjectList<Keyframe<MathValue>> implements RandomAccess {
     private static final int STEP = 8;
     private static final Keyframe<?>[] EMPTY = new Keyframe<?>[0];
@@ -36,6 +35,26 @@ public final class PackedKeyframes extends AbstractObjectList<Keyframe<MathValue
             return true;
         }
     };
+
+    // Empty axes outnumber populated tracks. Keep their identity and mutability
+    // without allocating fields for keys or a time index until somebody edits.
+    private static final class EmptyAxis extends AbstractObjectList<Keyframe<MathValue>> implements RandomAccess {
+        private ObjectArrayList<Keyframe<MathValue>> edits;
+
+        private ObjectArrayList<Keyframe<MathValue>> edit() {
+            if (edits == null) edits = new ObjectArrayList<>(1);
+            return edits;
+        }
+
+        @Override public int size() { return edits == null ? 0 : edits.size(); }
+        @Override public Keyframe<MathValue> get(int i) {
+            ensureRestrictedIndex(i);
+            return edits.get(i);
+        }
+        @Override public Keyframe<MathValue> set(int i, Keyframe<MathValue> k) { return edit().set(i, k); }
+        @Override public void add(int i, Keyframe<MathValue> k) { edit().add(i, k); }
+        @Override public Keyframe<MathValue> remove(int i) { return edit().remove(i); }
+    }
 
     private Keyframe<?>[] keys;
     private double[] ends;
@@ -70,12 +89,12 @@ public final class PackedKeyframes extends AbstractObjectList<Keyframe<MathValue
 
         List<Keyframe<MathValue>> axis(List<Keyframe<MathValue>> axis) {
             if (axis.getClass() != ObjectArrayList.class) return axis;
-            if (axis.isEmpty()) return new PackedKeyframes(EMPTY, null);
+            if (axis.isEmpty()) return new EmptyAxis();
             double[] index = axis.size() < STEP * 3 ? null : new double[(axis.size() - 1) / STEP];
             double time = 0;
             for (int i = 0; i < axis.size(); i++) {
                 var key = axis.get(i);
-                if (key.easingType() != EasingType.LINEAR || !key.easingArgs().isEmpty()
+                if (!CompactAnimationKeys.supported(key)
                         || !(key.startValue() instanceof Constant) || !(key.endValue() instanceof Constant)
                         || key.length() < 0) return axis;
                 time += key.length();
