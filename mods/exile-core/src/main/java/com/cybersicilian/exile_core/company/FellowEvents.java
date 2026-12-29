@@ -110,39 +110,48 @@ final class FellowEvents {
     }
 
     private static void grant(ServerPlayer p, AdvancementHolder adv, String criterion) {
-        if (p.getAdvancements().getOrStartProgress(adv).getCriterion(criterion) == null) return;
+        var progress = p.getAdvancements().getOrStartProgress(adv).getCriterion(criterion);
+        if (progress == null || progress.isDone()) return;
+        boolean wasSpreading = spreading;
         spreading = true;
         try {
             p.getAdvancements().award(adv, criterion);
         } finally {
-            spreading = false;
+            spreading = wasSpreading;
         }
     }
 
     /** Gives {@code p} every criterion its companies have earned while it was away. */
     static void catchUp(ServerPlayer p) {
-        for (Company c : companies(p)) {
-            for (String key : c.earned()) {
-                int hash = key.lastIndexOf('#');
-                ResourceLocation id = hash < 0 ? null : ResourceLocation.tryParse(key.substring(0, hash));
-                AdvancementHolder adv = id == null ? null : p.server.getAdvancements().get(id);
-                if (adv != null) grant(p, adv, key.substring(hash + 1));
-            }
+        for (Company c : companies(p)) replay(p.server, c, List.of(p));
+    }
+
+    /** Resolve each saved key once for the group. A removed tab no longer authorizes sharing. */
+    private static void replay(MinecraftServer server, Company c, List<ServerPlayer> members) {
+        for (String key : c.earned()) {
+            int hash = key.indexOf('#');
+            ResourceLocation id = hash < 0 ? null : ResourceLocation.tryParse(key.substring(0, hash));
+            if (id == null || !shared(id)) continue;
+            AdvancementHolder adv = server.getAdvancements().get(id);
+            if (adv == null) continue;
+            String criterion = key.substring(hash + 1);
+            for (ServerPlayer member : members) grant(member, adv, criterion);
         }
     }
 
     /** Someone joined {@code c}: what each awake member has earned in the shared tabs becomes everyone's. */
     static void merge(MinecraftServer server, Company c) {
         List<ServerPlayer> members = Fellows.awake(server, c);
-        for (ServerPlayer m : members) {
-            for (AdvancementHolder adv : server.getAdvancements().getAllAdvancements()) {
-                if (!shared(adv.id())) continue;
+        for (ResourceLocation id : ProgressTabs.INSTANCE.sharedIds()) {
+            AdvancementHolder adv = server.getAdvancements().get(id);
+            if (adv == null) continue;
+            for (ServerPlayer m : members) {
                 AdvancementProgress progress = m.getAdvancements().getOrStartProgress(adv);
                 for (String criterion : progress.getCompletedCriteria()) c.earn(adv.id() + "#" + criterion);
             }
         }
         CompanyRegister.get(server).setDirty();
-        members.forEach(FellowEvents::catchUp);
+        replay(server, c, members);
     }
 
     // ---- Where members are -----------------------------------------------------------------------------------------

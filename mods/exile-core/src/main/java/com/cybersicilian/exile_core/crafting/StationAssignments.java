@@ -226,6 +226,9 @@ public final class StationAssignments extends SimpleJsonResourceReloadListener {
     /** A hand grid with no prior match needs just one search. Rank all matches, including ties, as usual. */
     public Optional<RecipeHolder<CraftingRecipe>> forOwnGrid(Level level, CraftingInput input) {
         if (input.isEmpty()) return Optional.empty();
+        if (level instanceof net.minecraft.server.level.ServerLevel server && server.getServer().isSameThread()) {
+            return Optional.ofNullable(RecipeRack.HAND_GRIDS.match(level, HAND, input));
+        }
         return Optional.ofNullable(pick(HAND, level.getRecipeManager().getRecipesFor(RecipeType.CRAFTING, input, level),
                 level.registryAccess()));
     }

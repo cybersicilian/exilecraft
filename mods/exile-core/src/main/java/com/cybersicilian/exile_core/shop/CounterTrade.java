@@ -3,7 +3,10 @@ package com.cybersicilian.exile_core.shop;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.net.ToClient;
 import com.cybersicilian.exile_core.purse.Purse;
+import java.util.IdentityHashMap;
+import java.util.Map;
 import java.util.Optional;
+import java.util.WeakHashMap;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -15,6 +18,7 @@ import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.inventory.MerchantMenu;
 import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.neoforged.bus.api.IEventBus;
@@ -118,11 +122,57 @@ public final class CounterTrade {
     }
 
     /** Server to client: per quoted slot, the copper the merchant pays for the stack and its kind. */
-    public record Quotes(int containerId, long[] copper, byte[] kind) implements CustomPacketPayload {
+    public record Quotes(int containerId, long[] copper, byte[] kind, long changed) implements CustomPacketPayload {
         public static final Type<Quotes> TYPE = new Type<>(id("counter_quotes"));
-        public static final StreamCodec<FriendlyByteBuf, Quotes> CODEC = StreamCodec.of(
-                (b, q) -> { b.writeVarInt(q.containerId); b.writeLongArray(q.copper); b.writeByteArray(q.kind); },
-                b -> new Quotes(b.readVarInt(), b.readLongArray(), b.readByteArray()));
+        static final long ALL = (1L << QUOTED) - 1;
+        public static final StreamCodec<FriendlyByteBuf, Quotes> CODEC = StreamCodec.of(Quotes::write, Quotes::read);
+
+        public Quotes(int containerId, long[] copper, byte[] kind) {
+            this(containerId, copper, kind, ALL);
+        }
+
+        private static void write(FriendlyByteBuf b, Quotes q) {
+            b.writeVarInt(q.containerId);
+            b.writeLong(q.changed);
+            for (int i = 0; i < QUOTED; i++) if ((q.changed & (1L << i)) != 0) {
+                b.writeVarLong(q.copper[i]);
+                b.writeByte(q.kind[i]);
+            }
+        }
+
+        private static Quotes read(FriendlyByteBuf b) {
+            int id = b.readVarInt();
+            long mask = b.readLong();
+            if ((mask & ~ALL) != 0) throw new IllegalArgumentException("invalid quote slots");
+            long[] copper = new long[QUOTED];
+            byte[] kind = new byte[QUOTED];
+            for (int i = 0; i < QUOTED; i++) if ((mask & (1L << i)) != 0) {
+                copper[i] = b.readVarLong();
+                kind[i] = b.readByte();
+            }
+            return new Quotes(id, copper, kind, mask);
+        }
+
+        Quotes since(Quotes last) {
+            if (last == null || last.containerId != containerId) return this;
+            long mask = 0;
+            for (int i = 0; i < QUOTED; i++) {
+                if (last.copper[i] != copper[i] || last.kind[i] != kind[i]) mask |= 1L << i;
+            }
+            return new Quotes(containerId, copper, kind, mask);
+        }
+
+        Quotes applyTo(Quotes last) {
+            if (changed == ALL) return this;
+            if (last.containerId != containerId || last.copper.length != QUOTED) return last;
+            long[] values = last.copper.clone();
+            byte[] kinds = last.kind.clone();
+            for (int i = 0; i < QUOTED; i++) if ((changed & (1L << i)) != 0) {
+                values[i] = copper[i];
+                kinds[i] = kind[i];
+            }
+            return new Quotes(containerId, values, kinds);
+        }
 
         @Override
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
@@ -141,13 +191,14 @@ public final class CounterTrade {
 
     /** The latest quotes the client received; read by the shop screen. */
     public static final class ClientQuotes {
-        private static volatile Quotes last = new Quotes(-1, new long[0], new byte[0]);
+        private static final Quotes EMPTY = new Quotes(-1, new long[QUOTED], new byte[QUOTED]);
+        private static volatile Quotes last = EMPTY;
 
         private ClientQuotes() {}
 
         public static Quotes get(int containerId) {
             Quotes q = last;
-            return q.containerId == containerId ? q : new Quotes(containerId, new long[0], new byte[0]);
+            return q.containerId == containerId ? q : EMPTY;
         }
     }
 
@@ -168,7 +219,7 @@ public final class CounterTrade {
                 .playToServer(Ask.TYPE, Ask.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
                     if (ctx.player() instanceof ServerPlayer p) menu(p).ifPresent(m -> sendQuotes(p, m));
                 }))
-                .playToClient(Quotes.TYPE, Quotes.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> ClientQuotes.last = msg)));
+                .versioned("2").playToClient(Quotes.TYPE, Quotes.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> ClientQuotes.last = msg.applyTo(ClientQuotes.last))));
     }
 
     static Optional<MerchantMenu> menu(ServerPlayer p) {
@@ -304,18 +355,33 @@ public final class CounterTrade {
         sendQuotes(p, m);
     }
 
+    // Server thread. A reopened menu always gets a full baseline even if its numeric id wrapped.
+    private static final Map<MerchantMenu, Quotes> SENT = new WeakHashMap<>();
+
     public static void sendQuotes(ServerPlayer p, MerchantMenu m) {
+        // Buyers can depend on the market, perks and other inventory slots. Reuse exact stacks only
+        // inside this read-only pricing pass, never across transactions or for settlement.
+        var priced = new IdentityHashMap<Item, Integer>();
         long[] copper = new long[QUOTED];
         byte[] kind = new byte[QUOTED];
         for (int i = 0; i < QUOTED; i++) {
             int slot = FIRST_QUOTED + i;
             if (slot >= m.slots.size()) break;
             ItemStack stack = m.getSlot(slot).getItem();
+            if (stack.isEmpty()) continue;
+            Integer previous = priced.put(stack.getItem(), i);
+            if (previous != null && ItemStack.matches(stack, m.getSlot(FIRST_QUOTED + previous).getItem())) {
+                copper[i] = copper[previous];
+                kind[i] = kind[previous];
+                continue;
+            }
             Optional<ShopValues.Quote> q = ShopValues.quote(p, m, stack);
             copper[i] = q.map(ShopValues.Quote::copper).orElse(0L);
             kind[i] = q.isPresent() ? q.get().market() ? MARKET : BUYS : ShopValues.refuses(p, m, stack) ? MARKED : NONE;
         }
-        ToClient.send(p, new Quotes(m.containerId, copper, kind));
+        Quotes current = new Quotes(m.containerId, copper, kind);
+        Quotes update = current.since(SENT.get(m));
+        if (update.changed != 0 && ToClient.send(p, update)) SENT.put(m, current);
         Haggling.sendTerms(p, m);   // whether prices here can be talked down (#2280)
     }
 

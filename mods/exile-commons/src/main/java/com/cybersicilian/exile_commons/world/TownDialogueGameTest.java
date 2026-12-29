@@ -39,6 +39,31 @@ public final class TownDialogueGameTest {
     private TownDialogueGameTest() {}
 
     @GameTest(template = "empty")
+    public static void residentMovesAreVisibleInTheSameTick(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var data = SettlementData.get(level.getServer());
+        var a = data.found(level, helper.absolutePos(new BlockPos(1, 2, 1)), "First");
+        var b = data.found(level, helper.absolutePos(new BlockPos(3, 2, 3)), "Second");
+        try {
+            var id = UUID.randomUUID();
+            var p = new Townsperson(id, null);
+            helper.assertTrue(data.resident(id).isEmpty(), "unexpected resident");
+            a.settlement.people.add(p);
+            helper.assertTrue(data.resident(id).orElseThrow().town() == a, "new resident missing");
+            b.settlement.people.add(p);
+            helper.assertTrue(data.resident(id).orElseThrow().town() == a, "first town lost priority");
+            a.settlement.people.remove(p);
+            helper.assertTrue(data.resident(id).orElseThrow().town() == b, "move was stale");
+            data.forget(b.settlement.id);
+            helper.assertTrue(data.resident(id).isEmpty(), "forgotten resident still indexed");
+        } finally {
+            data.forget(a.settlement.id);
+            data.forget(b.settlement.id);
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
     public static void townCrierMilestonesFireOncePerTown(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         SettlementData data = SettlementData.get(level.getServer());

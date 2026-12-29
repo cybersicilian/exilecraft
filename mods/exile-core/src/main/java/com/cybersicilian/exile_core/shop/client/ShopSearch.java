@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.shop.client;
 
+import com.cybersicilian.exile_core.shop.Affordability;
 import com.cybersicilian.exile_core.ledger.client.ListSearch;
 import com.cybersicilian.exile_core.purse.Purse;
 import com.cybersicilian.exile_core.shop.ShopPrice;
@@ -12,7 +13,6 @@ import javax.annotation.Nullable;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.trading.MerchantOffer;
@@ -58,9 +58,9 @@ final class ShopSearch {
     boolean keeps(MerchantOffer offer) { return kept == null || kept.contains(offer); }
 
     /** Draws the line and filters across {@code w} at (x, y), sifting {@code offers}. */
-    void draw(GuiGraphics g, Font font, int x, int y, int w, List<MerchantOffer> offers, Inventory inv, long budget) {
+    void draw(GuiGraphics g, Font font, int x, int y, int w, List<MerchantOffer> offers, Affordability affordable) {
         boxes.clear();
-        search.draw(g, font, x, y, w, offers, filters(inv, budget),
+        search.draw(g, font, x, y, w, offers, filters(affordable),
                 (bx, by, bw, bh, click, tip) -> boxes.add(new Box(bx, by, bw, bh, click, tip)));
         Set<MerchantOffer> now = Collections.newSetFromMap(new IdentityHashMap<>());
         now.addAll(search.kept());
@@ -95,12 +95,12 @@ final class ShopSearch {
     boolean charTyped(char ch, int modifiers) { return search.charTyped(ch, modifiers); }
 
     /** Ready to trade (you can pay, or have the goods it wants), and what this shop buys. */
-    private static List<ListSearch.Filter<MerchantOffer>> filters(Inventory inv, long budget) {
+    private static List<ListSearch.Filter<MerchantOffer>> filters(Affordability affordable) {
         ItemStack coin = Purse.coin(Purse.Kind.TOPAZ, 1);
         ItemLike purse = coin.isEmpty() ? Items.GOLD_NUGGET : coin.getItem();
         return List.of(
                 new ListSearch.Filter<>("can", "ready", purse, Component.translatable("exile_core.shop.filter.ready"),
-                        o -> !o.isOutOfStock() && ShopPrice.affordable(o, inv, budget)),
+                        affordable),
                 new ListSearch.Filter<>("side", "buys", Items.CHEST, Component.translatable("exile_core.shop.filter.buys"),
                         ShopPrice::buysFromPlayer));
     }

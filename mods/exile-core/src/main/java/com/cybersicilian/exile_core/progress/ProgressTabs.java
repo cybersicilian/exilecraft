@@ -47,6 +47,9 @@ public final class ProgressTabs extends SimpleJsonResourceReloadListener {
     /** Every tab, act tabs first by act, then trade tabs by id. */
     public List<Tab> tabs() { return tabs; }
 
+    /** Reloaded with the tabs. Includes roots, even for tabs with no children. */
+    public java.util.Set<ResourceLocation> sharedIds() { return byNode.keySet(); }
+
     /** The tab whose root this is, or null. */
     @Nullable
     public Tab byRoot(ResourceLocation root) { return byRoot.get(root); }

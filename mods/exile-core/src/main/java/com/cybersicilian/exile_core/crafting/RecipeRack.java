@@ -67,7 +67,12 @@ public final class RecipeRack {
                              int size, long cells, int trayPlaces) {}
     private static final RackIndex<LayoutKey, RecipeHolder<CraftingRecipe>> INDEX = new RackIndex<>();
 
-    static void clearIndex() { INDEX.clear(); }
+    static final BatchRecipes HAND_GRIDS = new BatchRecipes();
+
+    static void clearIndex() {
+        INDEX.clear();
+        HAND_GRIDS.clear();
+    }
 
     /** Only layout and assignment are shared. Quantities, matches, actors and picks stay live. */
     private static List<RecipeHolder<CraftingRecipe>> candidates(Level level, CraftingStumpBlockEntity stump,

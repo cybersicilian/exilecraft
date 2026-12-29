@@ -128,7 +128,7 @@ public final class ExileXp {
         if (gain.characterLevelsGained() > 0) {
             player.level().playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1f, 1f);
             com.cybersicilian.exile_core.skills.SkillDraft.dealIfNeeded(player);
-            com.cybersicilian.exile_core.company.Fellows.saw(player);   // the party's average and ceilings move
+            com.cybersicilian.exile_core.company.Fellows.levelChanged(player);   // the party's average and ceilings move
         }
     }
 

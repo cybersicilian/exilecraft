@@ -298,9 +298,18 @@ public final class Fellows {
 
     /**
      * Notes {@code p}'s character as it stands now (name, level) in its companies, gives it the progress they share,
-     * and sends it its view. Called at login, at a character level, and when a sleeper wakes in the body.
+     * and sends it its view. Called at login and when a sleeper wakes in the body.
      */
     public static void saw(ServerPlayer p) {
+        refreshMember(p, true);
+    }
+
+    /** Level changes move ceilings but do not bring an absent character back online. */
+    public static void levelChanged(ServerPlayer p) {
+        refreshMember(p, false);
+    }
+
+    private static void refreshMember(ServerPlayer p, boolean waking) {
         Companies all = all(p.server);
         UUID me = Characters.id(p);
         String name = Characters.name(p);
@@ -315,7 +324,7 @@ public final class Fellows {
             });
         }
         if (!others.isEmpty()) CompanyRegister.get(p.server).setDirty();
-        FellowEvents.catchUp(p);
+        if (waking) FellowEvents.catchUp(p);
         others.add(me);
         refresh(p.server, others);
     }

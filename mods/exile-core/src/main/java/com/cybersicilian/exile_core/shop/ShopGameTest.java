@@ -53,6 +53,26 @@ public final class ShopGameTest {
 
     private ShopGameTest() {}
 
+    @GameTest(template = "empty")
+    public static void shopGridTracksMutableCostsAndInventory(GameTestHelper h) {
+        var offer = offer(Items.WHEAT, 4, Items.BREAD, 2);
+        var inv = open(h, offer).getInventory();
+        var wheat = new ItemStack(Items.WHEAT, 4);
+        inv.setItem(0, wheat);
+        var prices = new Affordability();
+        prices.refresh(inv, 0, 1);
+        h.assertTrue(prices.test(offer), "valid barter hidden");
+        wheat.shrink(1);
+        prices.refresh(inv, 0, 1);
+        h.assertFalse(prices.test(offer), "stale inventory count");
+        offer.setSpecialPriceDiff(-1);
+        h.assertTrue(prices.test(offer), "discount ignored");
+        offer.setToOutOfStock();
+        h.assertFalse(prices.test(offer), "sold out");
+        h.assertFalse(prices.test(offer(Items.WHEAT, 5, Items.BREAD, 2)), "stale replacement offer");
+        h.succeed();
+    }
+
     /** Stands in for Commons' market: buys diamonds, and only diamonds, as a market good. */
     private static void registerBuyer() {
         if (buyerRegistered) return;

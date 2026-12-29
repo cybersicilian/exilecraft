@@ -30,6 +30,41 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class CompanyGameTest {
     private CompanyGameTest() {}
 
+    @GameTest(template = "empty")
+    public static void onlyJoiningAndWakingReplaySharedProgress(GameTestHelper h) {
+        ServerPlayer lead = player(h, "co_early"), mate = player(h, "co_late");
+        MockPlayers.check(h, List.of(lead, mate), () -> {
+            var tabs = com.cybersicilian.exile_core.progress.ProgressTabs.INSTANCE;
+            for (var tab : tabs.tabs()) {
+                if (!tabs.sharedIds().contains(tab.root()) || !tabs.sharedIds().containsAll(tab.nodes()))
+                    return "missing shared tab root or node";
+                for (var id : tab.nodes()) {
+                    var adv = lead.server.getAdvancements().get(id);
+                    if (adv == null) continue;
+                    for (String key : adv.value().criteria().keySet()) {
+                        var progress = mate.getAdvancements().getOrStartProgress(adv).getCriterion(key);
+                        if (progress == null || progress.isDone()) continue;
+                        lead.getAdvancements().award(adv, key);
+                        party(lead, mate);
+                        try {
+                            var company = Fellows.party(lead).orElseThrow();
+                            FellowEvents.merge(lead.server, company);
+                            if (!progress.isDone()) return "missing criterion after join";
+                            mate.getAdvancements().revoke(adv, key);
+                            Fellows.levelChanged(mate);
+                            if (progress.isDone()) return "level change replayed shared progress";
+                            Fellows.saw(mate);
+                            return progress.isDone() ? null : "wake failed to catch up";
+                        } finally {
+                            part(lead, mate);
+                        }
+                    }
+                }
+            }
+            return "no unearned shared criterion to test";
+        });
+    }
+
     private static ServerPlayer player(GameTestHelper h, String name) {
         ServerPlayer p = MockPlayers.join(h, name);
         p.moveTo(h.absoluteVec(new Vec3(1.5, 2, 1.5)));

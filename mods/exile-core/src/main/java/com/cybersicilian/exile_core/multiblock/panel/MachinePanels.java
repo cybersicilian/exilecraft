@@ -75,9 +75,24 @@ public final class MachinePanels {
     public static final String CREW_ON = "crew_on", CREW_OFF = "crew_off";
 
     /** Server to client: the panel, opening it or refreshing the one open. */
-    public record Show(MachinePanel panel) implements CustomPacketPayload {
+    record Show(PanelBands bands, boolean opens) implements CustomPacketPayload {
         public static final Type<Show> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "machine_panel"));
-        public static final StreamCodec<RegistryFriendlyByteBuf, Show> CODEC = MachinePanelCodec.PANEL.map(Show::new, Show::panel);
+        public static final StreamCodec<RegistryFriendlyByteBuf, Show> CODEC = StreamCodec.of(
+                (b, msg) -> {
+                    b.writeBoolean(msg.opens);
+                    b.writeVarInt(msg.bands.mask());
+                    for (var field : msg.bands.fields()) if (field != null) b.writeByteArray(field);
+                }, b -> {
+                    boolean opens = b.readBoolean();
+                    int mask = b.readVarInt();
+                    if ((mask & ~PanelBands.ALL) != 0 || (opens && mask != PanelBands.ALL))
+                        throw new IllegalArgumentException("invalid panel fields");
+                    var fields = new byte[PanelBands.COUNT][];
+                    for (int i = 0; i < fields.length; i++) if ((mask & (1 << i)) != 0) {
+                        fields[i] = b.readByteArray(Math.min(b.readableBytes(), 1 << 20));
+                    }
+                    return new Show(new PanelBands(fields), opens);
+                });
 
         @Override
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
@@ -97,8 +112,24 @@ public final class MachinePanels {
     /** Set by the client init so this class never loads client code on a server. */
     public static volatile Consumer<MachinePanel> onShow = p -> {};
 
+    // Client thread. Every open replaces the entire baseline before any ordered refreshes.
+    private static PanelBands received;
+
+    private static final class Watch {
+        final GlobalPos at;
+        PanelBands sent;
+
+        Watch(GlobalPos at) { this.at = at; }
+
+        void send(ServerPlayer viewer, Common common, boolean opens) {
+            PanelBands current = common.forViewer(viewer);
+            PanelBands changes = current.since(sent);
+            if (changes.mask() != 0 && ToClient.send(viewer, new Show(changes, opens))) sent = current;
+        }
+    }
+
     /** Who has which machine's panel open. */
-    private static final Map<UUID, GlobalPos> WATCHING = new ConcurrentHashMap<>();
+    private static final Map<UUID, Watch> WATCHING = new ConcurrentHashMap<>();
     /** Finders for hosts whose block entities can't implement {@link MachineHost.Hosted} (#2588). */
     private static final List<MachineHost.Resolver> RESOLVERS = new CopyOnWriteArrayList<>();
 
@@ -109,7 +140,10 @@ public final class MachinePanels {
         com.cybersicilian.exile_core.multiblock.works.Works.init(modBus);   // the Ledger's Works page (#2553)
         modBus.addListener((RegisterPayloadHandlersEvent e) -> {
             var r = e.registrar("1");
-            r.playToClient(Show.TYPE, Show.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onShow.accept(msg.panel())));
+            e.registrar("2").playToClient(Show.TYPE, Show.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
+                received = msg.bands.applyTo(received);
+                onShow.accept(MachinePanelCodec.decode(ctx.player().registryAccess(), received, msg.opens));
+            }));
             r.playToServer(Act.TYPE, Act.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
                 if (ctx.player() instanceof ServerPlayer player) act(player, msg);
             }));
@@ -169,22 +203,25 @@ public final class MachinePanels {
 
     /** Opens a host's panel for {@code player} and keeps it current. */
     public static void open(ServerPlayer player, MachineHost host) {
-        WATCHING.put(player.getUUID(), GlobalPos.of(player.level().dimension(), host.controllerPos().immutable()));
+        Watch watch = new Watch(GlobalPos.of(player.level().dimension(), host.controllerPos().immutable()));
+        WATCHING.put(player.getUUID(), watch);
         com.cybersicilian.exile_core.multiblock.works.Works.adopt(player, host);   // a machine from before Works joins its first user's
         host.refreshPlate();
-        ToClient.send(player, new Show(build(host, player, true)));
+        watch.send(player, common(host), true);
     }
 
     private static void refresh(MinecraftServer server) {
-        for (Iterator<Map.Entry<UUID, GlobalPos>> it = WATCHING.entrySet().iterator(); it.hasNext(); ) {
-            Map.Entry<UUID, GlobalPos> e = it.next();
+        Map<GlobalPos, Common> panels = new java.util.HashMap<>();
+        for (Iterator<Map.Entry<UUID, Watch>> it = WATCHING.entrySet().iterator(); it.hasNext(); ) {
+            Map.Entry<UUID, Watch> e = it.next();
             ServerPlayer player = server.getPlayerList().getPlayer(e.getKey());
-            Optional<MachineHost> master = player == null ? Optional.empty() : watched(player, e.getValue());
+            Optional<MachineHost> master = player == null ? Optional.empty() : watched(player, e.getValue().at);
             if (master.isEmpty()) {
                 it.remove();
                 continue;
             }
-            ToClient.send(player, new Show(build(master.get(), player, false)));
+            Watch watch = e.getValue();
+            watch.send(player, panels.computeIfAbsent(watch.at, ignored -> common(master.get())), false);
         }
     }
 
@@ -197,8 +234,9 @@ public final class MachinePanels {
     }
 
     private static void act(ServerPlayer player, Act msg) {
-        GlobalPos at = WATCHING.get(player.getUUID());
-        if (at == null || !at.pos().equals(msg.at())) return;
+        Watch watch = WATCHING.get(player.getUUID());
+        if (watch == null || !watch.at.pos().equals(msg.at())) return;
+        GlobalPos at = watch.at;
         if (msg.action().equals(CLOSE)) {
             WATCHING.remove(player.getUUID());
             return;
@@ -238,16 +276,24 @@ public final class MachinePanels {
             default -> host.act(player, msg.action(), msg.arg(), msg.value());
         }
         host.refreshPlate();
-        ToClient.send(player, new Show(build(host, player, false)));
+        watch.send(player, common(host), false);
     }
 
-    /** The whole panel as it stands now, for {@code viewer} (the Crew band lists the free hands they could put on). */
-    static MachinePanel build(MachineHost h, ServerPlayer viewer, boolean opens) {
+    /** One refresh only. No viewer or list of available crew enters the shared host snapshot. */
+    private record Common(PanelBands bands, Optional<BlockPos> cell) {
+        PanelBands forViewer(ServerPlayer viewer) {
+            if (cell.isEmpty()) return bands;
+            var hands = CrewAccess.get().hands(viewer, cell.get());
+            return hands.isEmpty() ? bands : bands.withCrew(MachinePanelCodec.crew(viewer.registryAccess(), hands));
+        }
+    }
+
+    private static Common common(MachineHost h) {
         Optional<BlockPos> cell = h.workCell();
-        return new MachinePanel(h.controllerPos(), h.name(), h.era(), h.state(), h.gauges(), h.flow(), h.recipe(),
-                MachineSettings.shown(h, h.settings()), upgradeBand(h),
-                cell.map(c -> CrewAccess.get().hands(viewer, c)).orElse(List.of()),
-                cell.isPresent() && CrewAccess.any(), MachineRecord.series(h), h.jobs(), opens);
+        var panel = new MachinePanel(h.controllerPos(), h.name(), h.era(), h.state(), h.gauges(), h.flow(), h.recipe(),
+                MachineSettings.shown(h, h.settings()), upgradeBand(h), List.of(),
+                cell.isPresent() && CrewAccess.any(), MachineRecord.series(h), h.jobs(), false);
+        return new Common(MachinePanelCodec.encode(h.level().registryAccess(), panel), cell);
     }
 
     /** The cell a machine's crew works (#2583): its source's {@link MachinePanelSource#workCell}, else its kept station. */

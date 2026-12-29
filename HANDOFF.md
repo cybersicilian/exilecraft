@@ -72,7 +72,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [Effect Buffer Memory](docs/cave-effects.md#seamless-loading-screen) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Both profiles release join and exit images. Check fades, icons, WATUT reopen, Lodestone first use, cave effects, portals, Iris and frame times. Keep warmCaves off.
 
-**2026-12-29 · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Pair nearby, Ledger and trade v2 from the latest interaction-lag receipt. Run batchCandidatesPreserveOrdinaryMatches. Check both inventories, stump, locks, Research, rapid offers (#3801), arena protections, Catalogue and XP.
+**2026-12-29 · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Pair nearby, Ledger, trade, counter quotes and machine panels v2 per interaction-lag receipt. Verify both grids, batch, NPC moves, barter, crew privacy, party progress, locks, Research, #3801, arena, Catalogue and XP. Pending paired run.
 
 **2026-12-29 · #3709** · [Class, state and model trials](docs/state-memory.md#model-references-and-render-lists) and [terrain sampling](docs/atlas-rows.md#terrain-correction-after-8) remain off. Private work/modelrefs/paired-lists.patch and [blur reload](docs/state-memory.md#blur-shader-reloads) work/targets/blur-reload.patch stay outside .9. Check reload, pixels, memory and FPS after #3750.
 

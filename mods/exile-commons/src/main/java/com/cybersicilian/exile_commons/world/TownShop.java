@@ -140,8 +140,9 @@ public final class TownShop {
     public static Stall open(ServerLevel level, UUID person) { return open(level, person, null); }
 
     public static Stall open(ServerLevel level, UUID person, @Nullable Player customer) {
-        SettlementData.Town town = townOf(level, person).orElse(null);
-        Townsperson p = town == null ? null : town.settlement.person(person).orElse(null);
+        var resident = SettlementData.get(level.getServer()).resident(person).orElse(null);
+        SettlementData.Town town = resident == null ? null : resident.town();
+        Townsperson p = resident == null ? null : resident.person();
         if (p == null || closed(level, town, p)) return Stall.empty(level.getGameTime());
         TownStock.refresh(level, town);
         return price(level, town, p, customer, TownShops.keepers(level, town), LocalMarket.keeper(town.settlement));
@@ -284,8 +285,9 @@ public final class TownShop {
      * town has none to spare. Their talk offers the shop, and speaks of their prices, only then.
      */
     public static boolean keeps(ServerLevel level, UUID person) {
-        SettlementData.Town town = townOf(level, person).orElse(null);
-        Townsperson p = town == null ? null : town.settlement.person(person).orElse(null);
+        var resident = SettlementData.get(level.getServer()).resident(person).orElse(null);
+        SettlementData.Town town = resident == null ? null : resident.town();
+        Townsperson p = resident == null ? null : resident.person();
         if (p == null || closed(level, town, p)) return false;
         Settlement s = town.settlement;
         Profession job = p.profession == null ? null : DailyTick.professions.get(p.profession);
@@ -671,9 +673,6 @@ public final class TownShop {
     }
 
     static Optional<SettlementData.Town> townOf(ServerLevel level, UUID person) {
-        for (SettlementData.Town town : SettlementData.get(level.getServer()).towns()) {
-            if (town.settlement.person(person).isPresent()) return Optional.of(town);
-        }
-        return Optional.empty();
+        return SettlementData.get(level.getServer()).resident(person).map(SettlementData.Resident::town);
     }
 }

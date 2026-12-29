@@ -275,10 +275,7 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
     }
 
     Optional<SettlementData.Town> town(ServerLevel level) {
-        for (SettlementData.Town town : SettlementData.get(level.getServer()).towns()) {
-            if (town.settlement.person(getUUID()).isPresent()) return Optional.of(town);
-        }
-        return Optional.empty();
+        return SettlementData.get(level.getServer()).resident(getUUID()).map(SettlementData.Resident::town);
     }
 
     // Talk (TownTalk): who is talking to them, so they stand still and face them until the box closes.
@@ -342,11 +339,7 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
     boolean refusesTalk(ServerLevel level, Player player) { return refuses(level, player); }
 
     private Optional<Townsperson> person(ServerLevel level) {
-        for (SettlementData.Town town : SettlementData.get(level.getServer()).towns()) {
-            Optional<Townsperson> person = town.settlement.person(getUUID());
-            if (person.isPresent()) return person;
-        }
-        return Optional.empty();
+        return SettlementData.get(level.getServer()).resident(getUUID()).map(SettlementData.Resident::person);
     }
 
     @Override public InteractionResult mobInteract(Player player, InteractionHand hand) {
@@ -579,15 +572,11 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
      */
     private void followLedger(ServerLevel server) {
         if (bound || keepsPost || isMigrating() || home == null) return;
-        SettlementData data = SettlementData.get(server.getServer());
-        for (SettlementData.Town town : data.towns()) {
-            if (town.settlement.person(getUUID()).isEmpty()) continue;
-            if (com.cybersicilian.exile_commons.town.Settlement.DAY_RUN.test(town.settlement)
-                    && server.dimension().location().toString().equals(town.dimension)
-                    && !town.contains(server, home) && !town.contains(server, blockPosition())) {
-                migrateTo(town.settlement.id);
-            }
-            return;
+        SettlementData.Town town = town(server).orElse(null);
+        if (town != null && com.cybersicilian.exile_commons.town.Settlement.DAY_RUN.test(town.settlement)
+                && server.dimension().location().toString().equals(town.dimension)
+                && !town.contains(server, home) && !town.contains(server, blockPosition())) {
+            migrateTo(town.settlement.id);
         }
     }
 

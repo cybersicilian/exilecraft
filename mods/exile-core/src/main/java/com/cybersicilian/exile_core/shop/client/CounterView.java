@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.shop.client;
 
+import com.cybersicilian.exile_core.shop.StackSnapshot;
 import com.cybersicilian.exile_core.shop.CounterTrade;
 import com.cybersicilian.exile_core.shop.ShopCounter;
 import com.mojang.datafixers.util.Either;
@@ -37,7 +38,7 @@ final class CounterView {
     enum Button { NONE, GIVE, SELL, RETURN }
 
     private final MerchantMenu menu;
-    private int lastHash;
+    private final StackSnapshot slots = new StackSnapshot();
 
     CounterView(MerchantMenu menu) {
         this.menu = menu;
@@ -49,13 +50,8 @@ final class CounterView {
 
     /** Asks the server for fresh quotes whenever the inventory or the counter changes. */
     void tick() {
-        int h = 1;
-        for (int i = CounterTrade.FIRST_QUOTED; i < CounterTrade.FIRST_QUOTED + CounterTrade.QUOTED && i < menu.slots.size(); i++) {
-            ItemStack s = menu.slots.get(i).getItem();
-            h = 31 * h + (s.isEmpty() ? 0 : ItemStack.hashItemAndComponents(s) * 67 + s.getCount());
-        }
-        if (h != lastHash) {
-            lastHash = h;
+        int size = Math.clamp(menu.slots.size() - CounterTrade.FIRST_QUOTED, 0, CounterTrade.QUOTED);
+        if (slots.changed(size, i -> menu.slots.get(CounterTrade.FIRST_QUOTED + i).getItem())) {
             PacketDistributor.sendToServer(new CounterTrade.Ask());
         }
     }

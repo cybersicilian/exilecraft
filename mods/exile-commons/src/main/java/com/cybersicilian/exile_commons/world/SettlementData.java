@@ -154,6 +154,7 @@ public final class SettlementData extends SavedData {
     }
 
     private final Map<UUID, Town> towns = new LinkedHashMap<>();
+    private final Iterable<Town> townView = java.util.Collections.unmodifiableCollection(towns.values());
     /** An outstanding service refusal: the Wayfinder names the first one ({@code Guide}), the refuser repeats it. */
     public record Refusal(UUID town, UUID person, String reason, String detail) {
         /** What the player must do before the resident serves them, in one sentence. */
@@ -212,7 +213,29 @@ public final class SettlementData extends SavedData {
     }
 
     public Iterable<Town> towns() {
-        return towns.values();
+        return townView;
+    }
+
+    record Resident(Town town, Townsperson person) {}
+    private Map<UUID, Resident> residents;
+
+    private void registerTown(Town town) {
+        towns.put(town.settlement.id, town);
+        town.settlement.onRosterChange(() -> residents = null);
+        residents = null;
+    }
+
+    /** Live objects only. Membership changes discard the index immediately, including mid-tick moves.
+     * In case of duplicate ids preserve the old first-in-town-order lookup. */
+    Optional<Resident> resident(UUID id) {
+        if (residents == null) {
+            var index = new HashMap<UUID, Resident>();
+            for (Town town : towns.values()) {
+                for (Townsperson p : town.settlement.people) index.putIfAbsent(p.id, new Resident(town, p));
+            }
+            residents = index;
+        }
+        return Optional.ofNullable(residents.get(id));
     }
 
     public Optional<Town> town(UUID id) {
@@ -256,7 +279,7 @@ public final class SettlementData extends SavedData {
     public Town found(ServerLevel level, BlockPos center, String name) {
         Settlement s = new Settlement(UUID.randomUUID(), name, 0);
         Town t = new Town(s, level.dimension().location().toString(), center.immutable());
-        towns.put(s.id, t);
+        registerTown(t);
         setDirty();
         TrophyWard.mountHanging(level, t); // trophies already hanging ward the new town (#367)
         PostKeepers.claim(level, t); // the dimension's first town takes on the post keepers who had none (#2746)
@@ -268,7 +291,11 @@ public final class SettlementData extends SavedData {
      * and crowd a test that needs its ground to itself (#2917). Never called in play.
      */
     public void forget(UUID town) {
-        if (towns.remove(town) != null) setDirty();
+        Town removed = towns.remove(town);
+        if (removed == null) return;
+        removed.settlement.onRosterChange(() -> {});
+        residents = null;
+        setDirty();
     }
 
     public List<ChunkKeeping.Claim> claims() {
@@ -435,7 +462,7 @@ public final class SettlementData extends SavedData {
         }
         for (Tag raw : tag.getList("towns", Tag.TAG_COMPOUND)) {
             Town t = readTown((CompoundTag) raw);
-            d.towns.put(t.settlement.id, t);
+            d.registerTown(t);
         }
         for (Tag raw : tag.getList("claims", Tag.TAG_COMPOUND)) {
             CompoundTag ct = (CompoundTag) raw;

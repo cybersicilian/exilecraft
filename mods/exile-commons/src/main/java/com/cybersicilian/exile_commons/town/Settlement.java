@@ -36,7 +36,13 @@ public final class Settlement {
     public final UUID id;
     public String name;
     public final Market market;
-    public final List<Townsperson> people = new ArrayList<>();
+    private final Roster<Townsperson> roster = new Roster<>();
+    public final List<Townsperson> people = roster;
+
+    /** Installed by the owner of the world census. Standalone settlements need no index. */
+    public void onRosterChange(Runnable invalidate) {
+        roster.invalidate = invalidate;
+    }
     /** Typed rooms in town, from the room scanner and room-type rules. */
     public final Map<RoomType, Integer> rooms = new EnumMap<>(RoomType.class);
     /** Bedrooms nobody lives in yet. */

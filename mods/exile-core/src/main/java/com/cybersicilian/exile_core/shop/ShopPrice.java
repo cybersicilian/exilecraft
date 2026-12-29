@@ -75,7 +75,12 @@ public final class ShopPrice {
 
     /** True when the player has the coins and goods for one trade. */
     public static boolean affordable(MerchantOffer offer, Inventory inv, long purse) {
-        if (coins(offer) > spendable(inv, purse)) return false;
+        return affordableWith(offer, inv, spendable(inv, purse));
+    }
+
+    /** Same test, with loose coins counted once for a whole grid. */
+    public static boolean affordableWith(MerchantOffer offer, Inventory inv, long available) {
+        if (coins(offer) > available) return false;
         for (Good g : goods(offer)) if (have(inv, g.cost) < g.shown.getCount()) return false;
         return true;
     }

@@ -4,7 +4,10 @@ import com.cybersicilian.exile.rules.ProcessJob;
 
 import com.cybersicilian.exile_core.api.CrewAccess;
 import com.cybersicilian.exile_core.cue.Cue;
+import io.netty.buffer.Unpooled;
 import java.util.ArrayList;
+import net.minecraft.core.RegistryAccess;
+import net.neoforged.neoforge.network.connection.ConnectionType;
 import java.util.List;
 import java.util.function.BiConsumer;
 import java.util.function.Function;
@@ -24,19 +27,62 @@ final class MachinePanelCodec {
     static final int MAX = 32;
     private static final StreamCodec<RegistryFriendlyByteBuf, Item> ITEM = ByteBufCodecs.registry(Registries.ITEM);
 
-    static final StreamCodec<RegistryFriendlyByteBuf, MachinePanel> PANEL = StreamCodec.of(MachinePanelCodec::write, MachinePanelCodec::read);
-
     private MachinePanelCodec() {}
 
-    private static void write(RegistryFriendlyByteBuf b, MachinePanel p) {
+    private static RegistryFriendlyByteBuf buffer(RegistryAccess access) {
+        return new RegistryFriendlyByteBuf(Unpooled.buffer(), access, ConnectionType.NEOFORGE);
+    }
+
+    static PanelBands encode(RegistryAccess access, MachinePanel p) {
+        var b = buffer(access);
+        try {
+            return write(b, p);
+        } finally {
+            b.release();
+        }
+    }
+
+    static byte[] crew(RegistryAccess access, List<CrewAccess.Hand> hands) {
+        var b = buffer(access);
+        try {
+            writeCrew(b, hands);
+            return take(b);
+        } finally {
+            b.release();
+        }
+    }
+
+    static MachinePanel decode(RegistryAccess access, PanelBands bands, boolean opens) {
+        var b = buffer(access);
+        try {
+            for (var field : bands.fields()) b.writeBytes(field);
+            var panel = read(b, opens);
+            if (b.isReadable()) throw new IllegalArgumentException("trailing panel data");
+            return panel;
+        } finally {
+            b.release();
+        }
+    }
+
+    private static byte[] take(RegistryFriendlyByteBuf b) {
+        byte[] field = new byte[b.readableBytes()];
+        b.readBytes(field);
+        b.clear();
+        return field;
+    }
+
+    private static PanelBands write(RegistryFriendlyByteBuf b, MachinePanel p) {
+        var fields = new byte[PanelBands.COUNT][];
         b.writeBlockPos(p.at());
         text(b, p.name());
         b.writeEnum(p.era());
+        fields[0] = take(b);
         b.writeEnum(p.state().kind());
         text(b, p.state().why());
         b.writeBoolean(p.state().at() != null);
         if (p.state().at() != null) b.writeBlockPos(p.state().at());
         stack(b, p.state().wanted());
+        fields[1] = take(b);
         list(b, p.gauges(), (o, g) -> {
             o.writeEnum(g.kind());
             ITEM.encode(o, g.icon());
@@ -45,11 +91,16 @@ final class MachinePanelCodec {
             o.writeUtf(g.unit());
             o.writeUtf(g.label());
         });
+        fields[2] = take(b);
         list(b, p.flow().in(), MachinePanelCodec::buffer);
+        fields[3] = take(b);
         b.writeFloat(p.flow().progress());
+        fields[4] = take(b);
         list(b, p.flow().out(), MachinePanelCodec::buffer);
+        fields[5] = take(b);
         list(b, p.recipe().queue(), MachinePanelCodec::stack);
         b.writeBoolean(p.recipe().locked());
+        fields[6] = take(b);
         list(b, p.settings(), (o, s) -> {
             o.writeUtf(s.id());
             stack(o, s.icon());
@@ -57,6 +108,7 @@ final class MachinePanelCodec {
             list(o, s.options(), MachinePanelCodec::text);
             o.writeVarInt(s.chosen());
         });
+        fields[7] = take(b);
         list(b, p.upgrades().fitted(), (o, f) -> {
             stack(o, f.block());
             o.writeUtf(f.figure());
@@ -65,14 +117,13 @@ final class MachinePanelCodec {
         b.writeVarInt(p.upgrades().open());
         b.writeVarInt(p.upgrades().slots());
         b.writeVarInt(p.upgrades().grade());
-        list(b, p.crew(), (o, c) -> {
-            o.writeUUID(c.id());
-            text(o, c.name());
-            o.writeVarInt(c.skill());
-            o.writeBoolean(c.on());
-        });
+        fields[8] = take(b);
+        writeCrew(b, p.crew());
+        fields[PanelBands.CREW] = take(b);
         b.writeBoolean(p.worked());
+        fields[10] = take(b);
         list(b, p.record(), (o, n) -> o.writeVarInt(n));
+        fields[11] = take(b);
         list(b, p.jobs(), (o, j) -> {
             stack(o, j.product());
             list(o, j.chips(), (q, c) -> {
@@ -85,10 +136,20 @@ final class MachinePanelCodec {
             o.writeBoolean(j.at() != null);
             if (j.at() != null) o.writeBlockPos(j.at());
         });
-        b.writeBoolean(p.opens());
+        fields[12] = take(b);
+        return new PanelBands(fields);
     }
 
-    private static MachinePanel read(RegistryFriendlyByteBuf b) {
+    private static void writeCrew(RegistryFriendlyByteBuf b, List<CrewAccess.Hand> hands) {
+        list(b, hands, (o, c) -> {
+            o.writeUUID(c.id());
+            text(o, c.name());
+            o.writeVarInt(c.skill());
+            o.writeBoolean(c.on());
+        });
+    }
+
+    private static MachinePanel read(RegistryFriendlyByteBuf b, boolean opens) {
         BlockPos at = b.readBlockPos();
         Component name = readText(b);
         MachinePanel.Era era = b.readEnum(MachinePanel.Era.class);
@@ -114,7 +175,7 @@ final class MachinePanelCodec {
                         q.readUtf(), readText(q))),
                 o.readBoolean() ? o.readBlockPos() : null));
         return new MachinePanel(at, name, era, state, gauges, new MachinePanel.Flow(in, progress, out), recipe, settings,
-                upgrades, crew, worked, record, jobs, b.readBoolean());
+                upgrades, crew, worked, record, jobs, opens);
     }
 
     private static void buffer(RegistryFriendlyByteBuf o, MachinePanel.Buffer f) {

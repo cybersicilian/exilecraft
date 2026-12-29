@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.shop.client;
 
 import static com.cybersicilian.exile_core.shop.client.OfferGrid.*;
 
+import com.cybersicilian.exile_core.shop.Affordability;
 import com.cybersicilian.exile_core.purse.Purse;
 import com.cybersicilian.exile_core.shop.CounterTrade;
 import com.cybersicilian.exile_core.shop.Haggling;
@@ -73,6 +74,7 @@ public final class ShopScreen extends AbstractContainerScreen<MerchantMenu> {
     private final Slot[] originals;
     private final CounterView counter;
     private final ShopSearch search;
+    private final Affordability affordability = new Affordability();
     /** Whether the search row shows, and the grid's top under it. */
     private boolean searching;
     private int top = TOP;
@@ -259,9 +261,8 @@ public final class ShopScreen extends AbstractContainerScreen<MerchantMenu> {
     protected void renderBg(GuiGraphics g, float partialTick, int mouseX, int mouseY) {
         int x = leftPos, y = topPos;
         ShopDraw.panel(g, x, y, imageWidth, imageHeight);
-        Inventory inv = minecraft.player.getInventory();
-        long purse = budget();
-        if (searching) search.draw(g, font, x + PAD, y + TOP + 1, W - 2 * PAD, menu.getOffers(), inv, purse);
+        affordability.refresh(minecraft.player.getInventory(), budget(), menu.getOffers().size());
+        if (searching) search.draw(g, font, x + PAD, y + TOP + 1, W - 2 * PAD, menu.getOffers(), affordability);
         ShopDraw.slot(g, x + PAD - 1, y + top - 1, GRID_W + 1, viewH + 2, 0xFF130E0A);
         Layout l = layout();
         scroll = Mth.clamp(scroll, 0, maxScroll(l));
@@ -275,7 +276,7 @@ public final class ShopScreen extends AbstractContainerScreen<MerchantMenu> {
         for (Tile t : l.tiles()) {
             int ty = y + top + t.y() - scroll;
             if (ty + TILE_H < y + top || ty > y + top + viewH) continue;
-            tile(g, t, x + t.x(), ty, t.offer() == hovered, inv, purse, terms);
+            tile(g, t, x + t.x(), ty, t.offer() == hovered, terms);
         }
         if (l.tiles().isEmpty()) emptyLine(g, x, y);
         g.disableScissor();
@@ -308,12 +309,12 @@ public final class ShopScreen extends AbstractContainerScreen<MerchantMenu> {
         return mx >= lx && mx < CounterView.giveX(lx, W - 16) && my >= ly && my < ly + CounterView.HEADER;
     }
 
-    private void tile(GuiGraphics g, Tile tile, int x, int y, boolean hover, Inventory inv, long purse,
+    private void tile(GuiGraphics g, Tile tile, int x, int y, boolean hover,
                       Haggling.Terms terms) {
         MerchantOffer o = menu.getOffers().get(tile.offer());
         int itemX = x + tile.width() / 2 - 9;
         boolean out = o.isOutOfStock();
-        boolean can = !out && ShopPrice.affordable(o, inv, purse);
+        boolean can = affordability.test(o);
         ShopDraw.slot(g, x, y, tile.width() - 1, TILE_H - 1, out ? ShopDraw.SOLD_OUT : hover ? ShopDraw.HOVER : ShopDraw.SLOT);
         ItemStack shown = ShopPrice.shown(o);
         g.renderItem(shown, itemX, y + 3);

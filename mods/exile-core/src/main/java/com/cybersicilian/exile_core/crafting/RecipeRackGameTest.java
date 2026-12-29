@@ -173,6 +173,9 @@ public final class RecipeRackGameTest {
                         new ItemStack(first, count), new ItemStack(first, count)));
                 var full = manager.getRecipesFor(net.minecraft.world.item.crafting.RecipeType.CRAFTING, input, level);
                 h.assertTrue(candidates.containsAll(full), "batch discarded a recipe for " + first);
+                var hand = StationAssignments.INSTANCE.pick(StationAssignments.HAND, full, level.registryAccess());
+                h.assertTrue(java.util.Objects.equals(hand, StationAssignments.INSTANCE.forOwnGrid(level, input).orElse(null)),
+                        "indexed hand grid changed the winning recipe");
                 var expected = StationAssignments.INSTANCE.pick(stump.station(), full, level.registryAccess());
                 h.assertTrue(java.util.Objects.equals(expected, index.match(stump, input)), "batch changed the winning recipe");
                 if (first == Items.OAK_PLANKS) h.assertTrue(expected != null, "missing planks fixture");
