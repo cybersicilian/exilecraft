@@ -22,9 +22,15 @@ public final class WorkTarget {
     private String material = "";
     private ItemStack shown = ItemStack.EMPTY;
     private boolean stale;
+    private int plainCount;
 
     /** The part {@code result} made of {@code material} (a Tinkers material id). */
     public void set(Item result, String material) {
+        set(result, material, 0);
+    }
+
+    public void set(Item result, String material, int plainCount) {
+        this.plainCount = plainCount;
         this.part = BuiltInRegistries.ITEM.getKey(result);
         this.material = material;
         this.stale = true;
@@ -40,19 +46,22 @@ public final class WorkTarget {
         if (part != null) {
             tag.putString(PART, part.toString());
             tag.putString(MATERIAL, material);
+            if (plainCount > 0) tag.putInt("TargetCount", plainCount);
         }
     }
 
     public void read(CompoundTag tag) {
         part = tag.contains(PART) ? ResourceLocation.tryParse(tag.getString(PART)) : null;
         material = tag.getString(MATERIAL);
+        plainCount = tag.getInt("TargetCount");
         stale = true;
     }
 
     /** The finished part as an item to draw; empty when nothing is chosen. Built once per change. */
     public ItemStack stack() {
         if (stale) {
-            shown = part == null ? ItemStack.EMPTY : TinkersParts.part(part, material);
+            shown = part == null ? ItemStack.EMPTY : plainCount > 0
+                    ? new ItemStack(BuiltInRegistries.ITEM.get(part), plainCount) : TinkersParts.part(part, material);
             stale = false;
         }
         return shown;

@@ -1,0 +1,20 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_tinkers"
+    }
+  ],
+  "type": "twilightforest:drying",
+  "filter_time": 1200,
+  "input": {
+    "item": "exile_tinkers:plant_fibre"
+  },
+  "result": {
+    "id": "exile_core:straw_stuffing"
+  }
+}

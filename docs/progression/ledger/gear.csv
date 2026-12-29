@@ -1634,3 +1634,10 @@ exile_core,exile_core:cloning_vat_emblem,Cloning Vat,item,0,"Not offered: the tr
 exile_tinkers,mechanic:drawn_limbs,Drawn (bow limb trait),mechanic,0,"every Tinkers limb material, at its act + 1",,,,keep,datapack,,"verb: a better limb draws harder: exile_tinkers:drawn adds 0.55 arrow damage a level, so a longbow's two limbs add 1.1 x (act + 1); a crossbow's one limb counts twice, so it carries the same. Written onto each limb material's traits by tools/materials/limb_draw.py (Ian's pick for #3565, 2026-12-17)",
 exile_tinkers,mechanic:exile_tinkers:piping,Piping,mechanic,2,Queen's Pipe from Dissonant Thrummother; apply to a helmet at the Tinkers station,,,,keep,none,,"One upgrade slot; below 25% health freezes nearby hostile non-boss mobs for 40 ticks once per minute (#2651; #2659)"
 exile_frontier,mechanic:exile_frontier:wake_spares,Caretaker spares,mechanic,0,An actual bare blade or plant fibre left with the Caretaker at Wake Hall,,,,keep,core-hook,,"Pass a single donated item to a later arrival. One place per kind, empty hand to collect. #3337"
+exile_core,exile_core:wooden_peg,Wooden Peg,item,0,Whittle a stick into four pegs,,,,keep,none,,#3790 first shelter
+exile_core,exile_core:wooden_frame,Wooden Frame,item,0,Three sticks and cordage on the stump,,,,keep,none,,#3790 first shelter
+exile_core,exile_core:woven_panel,Woven Panel,item,0,Two withies crossed with two plant fibres,,,,keep,none,,#3790 first shelter
+exile_core,exile_core:rope_hinge,Rope Hinge,item,0,One wooden peg over cordage,,,,keep,none,,#3790 first shelter
+exile_core,exile_core:straw_stuffing,Straw Stuffing,item,0,Dry plant fibre on a drying rack,,,,keep,none,,#3790 first shelter
+exile_core,exile_core:straw_mattress,Straw Mattress,item,0,Two woven panels over two straw stuffing,,,,keep,none,,#3790 first shelter
+exile_core,exile_core:wattle_door,Wattle Door,block,0,Two rope hinges beside a wooden frame and woven panel,,,,keep,none,,#3790 first shelter

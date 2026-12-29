@@ -97,6 +97,21 @@ public final class WhittleGameTest {
         helper.succeed();
     }
 
+    @GameTest(template = "empty")
+    public static void pegBatchHasNoIndividualToolGrade(GameTestHelper helper) {
+        Setup s = setup(helper);
+        if (s == null) return;
+        var peg = BuiltInRegistries.ITEM.get(ResourceLocation.parse("exile_core:wooden_peg"));
+        for (int i = 0; i < KnapTable.patterns().size() && !s.carving.target().is(peg); i++) {
+            s.carving.cycle(s.carver);
+        }
+        helper.assertTrue(s.carving.target().is(peg) && s.carving.target().getCount() == 4, "four pegs in preview");
+        cutWaste(s, 1000);
+        helper.assertTrue(s.carver.getInventory().contains(stack -> stack.is(peg) && stack.getCount() == 4
+                && !stack.has(Forge.FORGED.get()) && !stack.has(Forge.CARVED.get())), "four stackable pegs");
+        helper.succeed();
+    }
+
     private record Setup(ServerPlayer carver, CarvingBlockEntity carving) {
     }
 
@@ -126,6 +141,17 @@ public final class WhittleGameTest {
             s.carving.cut(s.carver, 10, 2, t);
             t += 100;
         }
+        cutWaste(s, t);
+        for (ItemStack stack : s.carver.getInventory().items) {
+            if (stack.is(BuiltInRegistries.ITEM.get(ResourceLocation.parse("tconstruct:tool_handle")))) {
+                return stack;
+            }
+        }
+        helper.fail("no handle came off the stick");
+        return null;
+    }
+
+    private static void cutWaste(Setup s, long t) {
         for (int pass = 0; pass < 4 * PixelMask.SIZE && !s.carving.isRemoved(); pass++) {
             CarveGrid.Work w = s.carving.work();
             CarveGrid.Grain g = w.grain();
@@ -141,12 +167,5 @@ public final class WhittleGameTest {
                 }
             }
         }
-        for (ItemStack stack : s.carver.getInventory().items) {
-            if (stack.is(BuiltInRegistries.ITEM.get(ResourceLocation.parse("tconstruct:tool_handle")))) {
-                return stack;
-            }
-        }
-        helper.fail("no handle came off the stick");
-        return null;
     }
 }

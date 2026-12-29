@@ -453,17 +453,157 @@
         }
       ]
     },
+    "pegs": {
+      "pillar": "settle",
+      "parent": "stump",
+      "required": false,
+      "icon": "exile_core:wooden_peg",
+      "title": "A Little Joinery",
+      "description": "Sneak and use a stick on solid ground. Sneak and use the untouched wood to cycle to pegs. Sweep a knife around the outline to cut four pegs.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_core:wooden_peg",
+          "say": "Wooden Peg"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:wooden_peg"
+      ]
+    },
+    "frame": {
+      "pillar": "settle",
+      "parent": "stump",
+      "required": false,
+      "icon": "exile_core:wooden_frame",
+      "title": "Frame of Reference",
+      "description": "Put two sticks across the top of the stump. Add a stick and cordage below. Make one frame for a door and two for a bed.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "craft",
+          "match": "exile_core:wooden_frame",
+          "say": "Craft a Wooden Frame"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:wooden_frame"
+      ]
+    },
+    "weave": {
+      "pillar": "settle",
+      "parent": "stump",
+      "required": false,
+      "icon": "exile_core:woven_panel",
+      "title": "Over and Under",
+      "description": "Use a fully grown coppice stool in the Grove of Einhar with an empty hand. Lay two withies diagonally on the stump and fill the gaps with plant fibre. Weave three panels for a door and bed.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "craft",
+          "match": "exile_core:woven_panel",
+          "say": "Craft a Woven Panel"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:woven_panel"
+      ]
+    },
+    "rack": {
+      "pillar": "settle",
+      "parent": "stump",
+      "required": false,
+      "icon": "twilightforest:oak_drying_rack",
+      "title": "Hanging Out",
+      "description": "Set a stick and cordage over two matching planks. Place the drying rack and hang plant fibre on it. Dry two handfuls of straw stuffing for your mattress.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "twilightforest:*_drying_rack",
+          "say": "Place a drying rack"
+        },
+        {
+          "kind": "have",
+          "match": "exile_core:straw_stuffing",
+          "say": "Straw Stuffing"
+        }
+      ],
+      "recipe_items": [
+        "twilightforest:oak_drying_rack",
+        "exile_core:straw_stuffing"
+      ]
+    },
+    "wattle": {
+      "pillar": "settle",
+      "parent": "pegs",
+      "required": false,
+      "icon": "exile_core:wattle_door",
+      "title": "Shut the World Out",
+      "description": "Set a peg over cordage for each rope hinge. Stack two hinges on the left of the stump. Put a wooden frame above a woven panel on the right. Craft and place the door.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "craft",
+          "match": "exile_core:wattle_door",
+          "say": "Craft a Wattle Door"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "exile_core:wattle_door",
+          "say": "Place the Wattle Door"
+        }
+      ],
+      "after": [
+        "frame",
+        "weave"
+      ],
+      "recipe_items": [
+        "exile_core:rope_hinge",
+        "exile_core:wattle_door"
+      ]
+    },
+    "pallet": {
+      "pillar": "settle",
+      "parent": "rack",
+      "required": false,
+      "icon": "meadow:straw_bed",
+      "title": "Off the Ground",
+      "description": "Lay two woven panels over two handfuls of straw stuffing to make a mattress. Set the mattress and cordage over two wooden frames. Craft and place the bed.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "craft",
+          "match": "meadow:straw_bed",
+          "say": "Craft a Straw Bed"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "meadow:straw_bed",
+          "say": "Place the Straw Bed"
+        }
+      ],
+      "after": [
+        "frame",
+        "weave"
+      ],
+      "recipe_items": [
+        "exile_core:straw_mattress",
+        "meadow:straw_bed"
+      ]
+    },
     "roof": {
       "pillar": "settle",
-      "parent": "fire",
+      "parent": "wattle",
       "after": [
-        "keep",
-        "inlay"
+        "pallet"
       ],
       "required": false,
       "icon": "exile_core:cured_fence_gate",
       "title": "A Home",
-      "description": "Build a room with walls, a roof and a door, and put a bed in it (3 wool over 3 planks, on an inlaid stump). Shear sheep with a Kama for wool. Use the bed to make the room your home.",
+      "description": "Enclose a room with walls, a roof and your door. Put a light and your bed inside. Use the bed to claim your home. Later, fit planks around the door or add wool and planks to the bed on an inlaid stump.",
       "criteria": [
         {
           "kind": "hint",
@@ -1305,7 +1445,7 @@
       "required": false,
       "icon": "minecraft:bone",
       "title": "At the Gate",
-      "description": "Hang an oak or birch door and hold off the two kinds of undead outside. Nearby friends can help with the kills.",
+      "description": "Upgrade a Wattle Door with five matching oak or birch planks. Set the door in the middle row of a 2×3 grid. Hang it and kill a zombie and a skeleton. Nearby friends can help.",
       "frame": "goal",
       "criteria": [
         {

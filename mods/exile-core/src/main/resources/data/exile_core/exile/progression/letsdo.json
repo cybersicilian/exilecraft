@@ -16156,10 +16156,7 @@
     {
       "id": "meadow:straw_bed",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "change": "keep"
     },
     {
       "id": "meadow:stripped_pine_log",

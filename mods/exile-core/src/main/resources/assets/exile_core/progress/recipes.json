@@ -834,6 +834,9 @@
   "exile_core:landfall/flour": [
     "create:wheat_flour"
   ],
+  "exile_core:landfall/frame": [
+    "exile_core:wooden_frame"
+  ],
   "exile_core:landfall/frame_gravel_riddle": [
     "exile_core:riddle_mesh",
     "minecraft:cobblestone",
@@ -911,6 +914,10 @@
   "exile_core:landfall/mortar": [
     "exile_core:mortar_and_pestle"
   ],
+  "exile_core:landfall/pallet": [
+    "exile_core:straw_mattress",
+    "meadow:straw_bed"
+  ],
   "exile_core:landfall/pantry_counter": [
     "exile_core:prep_table",
     "exile_core:cooks_table"
@@ -934,6 +941,9 @@
   "exile_core:landfall/pantry_scraps": [
     "exile_core:landfill",
     "exile_core:lined_landfill"
+  ],
+  "exile_core:landfall/pegs": [
+    "exile_core:wooden_peg"
   ],
   "exile_core:landfall/petals": [
     "botania:white_mystical_petal"
@@ -965,6 +975,10 @@
     "exile_core:leaching_tub",
     "exile_core:chemists_bench",
     "exile_core:tannin"
+  ],
+  "exile_core:landfall/rack": [
+    "twilightforest:oak_drying_rack",
+    "exile_core:straw_stuffing"
   ],
   "exile_core:landfall/route_alloy": [
     "create:andesite_alloy",
@@ -1147,6 +1161,13 @@
   ],
   "exile_core:landfall/watch_twist": [
     "exile_core:splint"
+  ],
+  "exile_core:landfall/wattle": [
+    "exile_core:rope_hinge",
+    "exile_core:wattle_door"
+  ],
+  "exile_core:landfall/weave": [
+    "exile_core:woven_panel"
   ],
   "exile_core:landfall/yard_barracks": [
     "minecraft:red_bed",

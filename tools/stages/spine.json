@@ -140,6 +140,7 @@
    },
    {
     "id": "leather",
+    "lock": false,
     "title": "Dry leather or collect a pelt",
     "ways": [
      {

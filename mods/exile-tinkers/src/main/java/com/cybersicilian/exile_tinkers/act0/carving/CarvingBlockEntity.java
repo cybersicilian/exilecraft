@@ -10,7 +10,6 @@ import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.hints.ScenePose;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile_tinkers.act0.Act0;
-import com.cybersicilian.exile_tinkers.act0.TinkersParts;
 import com.cybersicilian.exile_tinkers.act0.knapping.KnapTable;
 import com.cybersicilian.exile_tinkers.act0.knapping.Medium;
 import com.cybersicilian.exile_tinkers.forge.Carved;
@@ -197,7 +196,7 @@ public class CarvingBlockEntity extends BlockEntity implements ScenePose {
 
     private void finish(ServerPlayer player, ServerLevel server, KnapTable.Pattern chosen, BlockParticleOption dust,
                         double cy) {
-        ItemStack part = TinkersParts.part(chosen.result(), material);
+        ItemStack part = chosen.make(material);
         play(display.defaultBlockState().getSoundType().getBreakSound(), 0.8F, 1.5F);
         server.sendParticles(dust, worldPosition.getX() + 0.5, cy, worldPosition.getZ() + 0.5, 12, 0.25, 0.03, 0.25,
                 0.05);
@@ -205,8 +204,10 @@ public class CarvingBlockEntity extends BlockEntity implements ScenePose {
         if (part.isEmpty()) {
             return;
         }
-        stamp(player, part);
-        GunForms.stamp(part, "carving", chosen.id());
+        if (chosen.plainCount() == 0) {
+            stamp(player, part);
+            GunForms.stamp(part, "carving", chosen.id());
+        }
         if (!player.getInventory().add(part)) {
             player.drop(part, false);
         }
@@ -229,7 +230,7 @@ public class CarvingBlockEntity extends BlockEntity implements ScenePose {
 
     private void choose(KnapTable.Pattern p) {
         pattern = p.id();
-        target.set(p.result(), material);
+        target.set(p.result(), material, p.plainCount());
         work = CarveGrid.Work.lay(p.pixels(), medium.grain());
         sync();
     }

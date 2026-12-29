@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-28 · [First shelter #3790](https://github.com/cybersicilian/exilecraft/issues/3790)** · The 2×2 stump, whittled pegs and drying rack make a Wattle Door and Meadow Straw Bed. Plank doors and wool beds consume them. Both pieces lead to A Home. Targeted javac, 38 advancement tests and vanilla JSON checks passed. Pending paired build and survival check.
+
 **2026-12-28 · [Inventory crafting](https://github.com/cybersicilian/exilecraft/issues/388)** · Both inventories show a Joinery notice until the perk opens 2×2. Fine Work opens 3×3. Ledger and starter guides agree. Source, layout and copy checked. Unbuilt.
 
 **2026-12-28 · [Ledger chart](https://github.com/cybersicilian/exilecraft/issues/3793)** · Scrollable notes, map overview and compass. Targeted javac, 41 tests and simulated layout passed. In-game check pending.
@@ -117,6 +119,8 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 [Earlier checks, Landfall, Fathom pressure and December 20–27 archives](docs/handoff/earlier-checks-and-decisions-2026-12-28.md#earlier-checks).
 
 ## Triage
+
+- Human, S, [#3790](https://github.com/cybersicilian/exilecraft/issues/3790) — Craft and place both pieces from a fresh stump, sleep, claim, recover and upgrade them.
 
 - Human, S, #3793 — Check Landfall chart, drag, compass and long notes at minimum scale.
 
@@ -237,6 +241,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3790](https://github.com/cybersicilian/exilecraft/issues/3790) — Next combined build: run ShelterGameTest and WhittleGameTest, then check placement, sleep and recovery in Survival. See [first shelter](docs/act0-first-hour.md#first-shelter).
 
 - [#3793](https://github.com/cybersicilian/exilecraft/issues/3793) · Playtest the [Ledger chart](docs/progression/advancements.md#what-the-player-sees) in the next combined build.
 
@@ -393,6 +399,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md) · [17:06–18:01 MST](docs/handoff/deltas-2026-12-28-evening.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-28 23:00 MST** · codex-mcp-client · `h-c53343` — #3790 First shelter: build the Wattle Door and Straw Bed at a fresh stump. **Next:** On the next combined build run ShelterGameTest and WhittleGameTest, then verify both placements, bed ownership, sleep, drops and upgrades in Survival. **Issues:** opened #3790.
 - **2026-12-28 23:03 MST** · codex-mcp-client · `main` `eb13962`→`cf38ecc` (9 commits) · `h-0d3f67` — #3793 Ledger chart cf38ecc903. Scroll the index and field notes separately, zoom out to find a step, or follow the compass. Targeted javac, 41 tests and offline layout passed. **Next:** Check the next combined build in game per #3793. No Gradle, launch or deployment. **Decided:** Keep vanilla disclosure, Wayfinder order and real recipes. Allocate markers only for the open chapter. **Issues:** opened #3793.
 - **2026-12-28 23:00 MST** · codex-mcp-client · `main` `2a08c16`→`91c1761` (5 commits) · `h-bb2148` — Joinery inventory hint (#388). Replaced unavailable grid controls with a lock and perk name on both screens. Aligned Ledger, Survivalist’s Guide and wiki. Java parse, layout, font, guide generation, five wiki tests and tip checks passed. **Next:** Unbuilt per project instructions. In the next combined client check both inventories before Joinery, after Joinery and after Fine Work. **Decided:** Use the synced result slot to follow perk changes. Keep the existing grants. Reserve Fine Work for expansion.
 - **2026-12-28 22:53 MST** · codex-mcp-client · `main` `9d07429`→`21c4707` (6 commits) · `h-825acc` — #3709 Veil textures on both profiles. Fixed Veil/Sable and Create Aeronautics shadow framebuffer leaks. After two reloads the GL fixture saved 98–101 MB at 1080p and 318–319 MB at 3456×2168. See docs/veil-buffers.md. **Next:** #3709 After #3750 clearance check reload, Iris, End Sea, dynamic light activation, FPS and total RAM on 8 GB Windows. No game, package or release. **Decided:** Manager-created targets alone participate in release. Five dynamic images expand by mask. No physical Mac saving from unused images alone. Shared veilBuffers with opt-out and version checks.

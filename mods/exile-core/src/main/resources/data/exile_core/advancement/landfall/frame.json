@@ -1,0 +1,45 @@
+{
+  "parent": "exile_core:landfall/stump",
+  "display": {
+    "icon": {
+      "id": "exile_core:wooden_frame"
+    },
+    "title": {
+      "translate": "exile_core.adv.landfall.frame"
+    },
+    "description": {
+      "translate": "exile_core.adv.landfall.frame.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "craft",
+        "match": "exile_core:wooden_frame",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/stump"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

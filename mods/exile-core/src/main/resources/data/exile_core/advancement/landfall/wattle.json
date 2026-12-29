@@ -1,0 +1,58 @@
+{
+  "parent": "exile_core:landfall/pegs",
+  "display": {
+    "icon": {
+      "id": "exile_core:wattle_door"
+    },
+    "title": {
+      "translate": "exile_core.adv.landfall.wattle"
+    },
+    "description": {
+      "translate": "exile_core.adv.landfall.wattle.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "craft",
+        "match": "exile_core:wattle_door",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "exile_core:wattle_door",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/pegs",
+          "exile_core:landfall/frame",
+          "exile_core:landfall/weave"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

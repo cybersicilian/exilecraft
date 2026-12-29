@@ -20173,6 +20173,203 @@
    ]
   },
   {
+   "id": "exile_core:landfall/pegs",
+   "tab": "landfall",
+   "tabTitle": "Landfall",
+   "node": "pegs",
+   "act": 0,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "A Little Joinery",
+   "description": "Sneak and use a stick on solid ground. Sneak and use the untouched wood to cycle to pegs. Sweep a knife around the outline to cut four pegs.",
+   "pillar": "settle",
+   "criteria": [
+    "Wooden Peg"
+   ],
+   "parent": "exile_core:landfall/stump",
+   "after": [],
+   "stage": "/function exile_stage:landfall/pegs",
+   "commands": [
+    "# A Little Joinery (exile_core:landfall/pegs), act 0",
+    "gamemode survival @s",
+    "advancement grant @s only exile_core:landfall/root",
+    "advancement grant @s until exile_core:landfall/stump",
+    "exile trial skill all 1",
+    "give @s minecraft:stick 4",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"A Little Joinery\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:landfall/frame",
+   "tab": "landfall",
+   "tabTitle": "Landfall",
+   "node": "frame",
+   "act": 0,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Frame of Reference",
+   "description": "Put two sticks across the top of the stump. Add a stick and cordage below. Make one frame for a door and two for a bed.",
+   "pillar": "settle",
+   "criteria": [
+    "Craft a Wooden Frame"
+   ],
+   "parent": "exile_core:landfall/stump",
+   "after": [],
+   "stage": "/function exile_stage:landfall/frame",
+   "commands": [
+    "# Frame of Reference (exile_core:landfall/frame), act 0",
+    "gamemode survival @s",
+    "advancement grant @s only exile_core:landfall/root",
+    "advancement grant @s until exile_core:landfall/stump",
+    "exile trial skill all 1",
+    "give @s minecraft:stick 4",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Frame of Reference\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:landfall/weave",
+   "tab": "landfall",
+   "tabTitle": "Landfall",
+   "node": "weave",
+   "act": 0,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Over and Under",
+   "description": "Use a fully grown coppice stool in the Grove of Einhar with an empty hand. Lay two withies diagonally on the stump and fill the gaps with plant fibre. Weave three panels for a door and bed.",
+   "pillar": "settle",
+   "criteria": [
+    "Craft a Woven Panel"
+   ],
+   "parent": "exile_core:landfall/stump",
+   "after": [],
+   "stage": "/function exile_stage:landfall/weave",
+   "commands": [
+    "# Over and Under (exile_core:landfall/weave), act 0",
+    "gamemode survival @s",
+    "advancement grant @s only exile_core:landfall/root",
+    "advancement grant @s until exile_core:landfall/stump",
+    "exile trial skill all 1",
+    "give @s minecraft:stick 4",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Over and Under\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:landfall/rack",
+   "tab": "landfall",
+   "tabTitle": "Landfall",
+   "node": "rack",
+   "act": 0,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Hanging Out",
+   "description": "Set a stick and cordage over two matching planks. Place the drying rack and hang plant fibre on it. Dry two handfuls of straw stuffing for your mattress.",
+   "pillar": "settle",
+   "criteria": [
+    "Place a drying rack",
+    "Straw Stuffing"
+   ],
+   "parent": "exile_core:landfall/stump",
+   "after": [],
+   "stage": "/function exile_stage:landfall/rack",
+   "commands": [
+    "# Hanging Out (exile_core:landfall/rack), act 0",
+    "gamemode survival @s",
+    "advancement grant @s only exile_core:landfall/root",
+    "advancement grant @s until exile_core:landfall/stump",
+    "exile trial skill all 1",
+    "give @s minecraft:stick 4",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Hanging Out\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:landfall/wattle",
+   "tab": "landfall",
+   "tabTitle": "Landfall",
+   "node": "wattle",
+   "act": 0,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Shut the World Out",
+   "description": "Set a peg over cordage for each rope hinge. Stack two hinges on the left of the stump. Put a wooden frame above a woven panel on the right. Craft and place the door.",
+   "pillar": "settle",
+   "criteria": [
+    "Craft a Wattle Door",
+    "Place the Wattle Door"
+   ],
+   "parent": "exile_core:landfall/pegs",
+   "after": [
+    "exile_core:landfall/frame",
+    "exile_core:landfall/weave"
+   ],
+   "stage": "/function exile_stage:landfall/wattle",
+   "commands": [
+    "# Shut the World Out (exile_core:landfall/wattle), act 0",
+    "gamemode survival @s",
+    "advancement grant @s only exile_core:landfall/root",
+    "advancement grant @s until exile_core:landfall/pegs",
+    "advancement grant @s until exile_core:landfall/frame",
+    "advancement grant @s until exile_core:landfall/weave",
+    "exile trial skill all 1",
+    "give @s exile_core:wooden_peg 1",
+    "give @s exile_core:wooden_frame 1",
+    "give @s exile_core:woven_panel 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Shut the World Out\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:landfall/pallet",
+   "tab": "landfall",
+   "tabTitle": "Landfall",
+   "node": "pallet",
+   "act": 0,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Off the Ground",
+   "description": "Lay two woven panels over two handfuls of straw stuffing to make a mattress. Set the mattress and cordage over two wooden frames. Craft and place the bed.",
+   "pillar": "settle",
+   "criteria": [
+    "Craft a Straw Bed",
+    "Place the Straw Bed"
+   ],
+   "parent": "exile_core:landfall/rack",
+   "after": [
+    "exile_core:landfall/frame",
+    "exile_core:landfall/weave"
+   ],
+   "stage": "/function exile_stage:landfall/pallet",
+   "commands": [
+    "# Off the Ground (exile_core:landfall/pallet), act 0",
+    "gamemode survival @s",
+    "advancement grant @s only exile_core:landfall/root",
+    "advancement grant @s until exile_core:landfall/rack",
+    "advancement grant @s until exile_core:landfall/frame",
+    "advancement grant @s until exile_core:landfall/weave",
+    "exile trial skill all 1",
+    "give @s exile_core:straw_stuffing 1",
+    "give @s exile_core:wooden_frame 1",
+    "give @s exile_core:woven_panel 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Off the Ground\"}]"
+   ]
+  },
+  {
    "id": "exile_core:landfall/roof",
    "tab": "landfall",
    "tabTitle": "Landfall",
@@ -20184,27 +20381,25 @@
    "exists": false,
    "hidden": false,
    "title": "A Home",
-   "description": "Build a room with walls, a roof and a door, and put a bed in it (3 wool over 3 planks, on an inlaid stump). Shear sheep with a Kama for wool. Use the bed to make the room your home.",
+   "description": "Enclose a room with walls, a roof and your door. Put a light and your bed inside. Use the bed to claim your home. Later, fit planks around the door or add wool and planks to the bed on an inlaid stump.",
    "pillar": "settle",
    "criteria": [
     "Make a room your home"
    ],
-   "parent": "exile_core:landfall/fire",
+   "parent": "exile_core:landfall/wattle",
    "after": [
-    "exile_core:landfall/keep",
-    "exile_core:landfall/inlay"
+    "exile_core:landfall/pallet"
    ],
    "stage": "/function exile_stage:landfall/roof",
    "commands": [
     "# A Home (exile_core:landfall/roof), act 0",
     "gamemode survival @s",
     "advancement grant @s only exile_core:landfall/root",
-    "advancement grant @s until exile_core:landfall/fire",
-    "advancement grant @s until exile_core:landfall/keep",
-    "advancement grant @s until exile_core:landfall/inlay",
+    "advancement grant @s until exile_core:landfall/wattle",
+    "advancement grant @s until exile_core:landfall/pallet",
     "exile trial skill all 1",
-    "give @s exile_core:bow_drill 1",
-    "give @s exile_core:basket 1",
+    "give @s exile_core:wattle_door 1",
+    "give @s meadow:straw_bed 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"A Home\"}]"
    ]
   },
@@ -21438,7 +21633,7 @@
    "exists": false,
    "hidden": false,
    "title": "At the Gate",
-   "description": "Hang an oak or birch door and hold off the two kinds of undead outside. Nearby friends can help with the kills.",
+   "description": "Upgrade a Wattle Door with five matching oak or birch planks. Set the door in the middle row of a 2×3 grid. Hang it and kill a zombie and a skeleton. Nearby friends can help.",
    "pillar": "fight",
    "criteria": [
     "Place an oak or birch door",
@@ -37398,6 +37593,7 @@
    },
    {
     "id": "leather",
+    "lock": false,
     "title": "Dry leather or collect a pelt",
     "ways": [
      {
@@ -37412,9 +37608,6 @@
     "needs": [
      "0/food",
      "0/cordage"
-    ],
-    "locks": [
-     "twilightforest:*_drying_rack"
     ]
    },
    {

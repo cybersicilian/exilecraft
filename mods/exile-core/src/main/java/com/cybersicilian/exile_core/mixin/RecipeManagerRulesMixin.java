@@ -40,8 +40,9 @@ abstract class RecipeManagerRulesMixin {
             Map<ResourceLocation, JsonElement> same, ResourceManager resources, ProfilerFiller profiler) {
         RecipeRules rules = RecipeRuleFiles.load(resources).rules();
         Map<ResourceLocation, JsonElement> kept = new HashMap<>(recipes.size());
+        var shelter = com.cybersicilian.exile_core.crafting.rules.ShelterUpgrades.forPack();
         for (Map.Entry<ResourceLocation, JsonElement> e : recipes.entrySet()) {
-            if (!rules.removesById(e.getKey().toString())) kept.put(e.getKey(), e.getValue());
+            if (!rules.removesById(e.getKey().toString())) kept.put(e.getKey(), shelter.apply(e.getValue()));
         }
         RecipeRuleFiles.removedById(recipes.size() - kept.size());
         com.cybersicilian.exile_core.multiblock.installation.Installation.apply(kept);

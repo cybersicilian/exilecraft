@@ -1,5 +1,5 @@
 {
-  "parent": "exile_core:landfall/fire",
+  "parent": "exile_core:landfall/wattle",
   "display": {
     "icon": {
       "id": "exile_core:cured_fence_gate"
@@ -27,9 +27,8 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_core:landfall/fire",
-          "exile_core:landfall/keep",
-          "exile_core:landfall/inlay"
+          "exile_core:landfall/wattle",
+          "exile_core:landfall/pallet"
         ],
         "any": false
       }
