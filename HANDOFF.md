@@ -75,7 +75,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [Wordless gestures](docs/townsfolk-talk.md#without-a-shared-language) · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Crouch with a stick to ask a resident to step aside (feet) or demonstrate their trade (upper body). Use a bandage to treat wounds. Check `town_gestures` and cue placement in the combined Nightly run.
 
-**2026-12-29 · [How-to cards](docs/feedback.md) #3798** · cf942deb11 lets H close the marked card locally. 17 offline checks passed. Verify two players and recall in .9.
+**2026-12-29 · [How-to cards](docs/feedback.md) #3798** · 0801508d01 adds a clickable × alongside H. Offline input, projection and reentry passed. Verify aim, chat cursor and two viewers in .9.
 
 **2026-12-29 · [Nightly .9 integration](https://github.com/cybersicilian/exilecraft/issues/3798)** · Reconciled wheel carry, first-week perks and Starheath, profile and feud regressions. 15 tale tests and paired profile fixtures passed. Use night9/check.py and check_reviews.py at cut. Recheck active changes, overlays and paired game tests.
 
@@ -441,26 +441,18 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 ## Deltas
 
+[29 December through 06:29 MST](docs/handoff/deltas-2026-12-29-through-0629.md)
+
 - **2026-12-29 06:40 MST** · codex-mcp-client · `h-54d087` — #3790 Humble villages use wattle doors and straw beds. **Next:** Run SettlementGameTest.humbleFurnitureKeepsBothHalvesAndOneHome and check new steading, hamlet, hub, resident sleep and theft with #3790 in the next combined build.
 
-- **2026-12-29 06:28 MST** · codex-mcp-client · `h-63a0ec` — #71 Restore great and elder landmark redwoods. **Next:** Verify grove and square planting in .9 (#3798).
-
-- **2026-12-29 06:29 MST** · codex-mcp-client · `main` `8581862`→`f7edb75` (5 commits) · `h-4ede29` — #3802 Targeted Ledger recipes now follow partial grids through 6×6. Java 21 compile, 16 tests and offline page checks passed. **Next:** Playtest partial 4×4, 5×5 and 6×6 benches in the combined client under #3802. **Decided:** Use the rack layout, check station eligibility, leave locked cells bare, and cache diagrams by station kind and usable cells.
-- **2026-12-29 06:29 MST** · codex-mcp-client · `h-6b37ac` — #3798 cf942deb11 H closes the marked in-world card locally. **Next:** Check recall, two viewers and hold for demo in .9.
-
 [28 December, 23:12–23:47 MST](docs/handoff/deltas-2026-12-28-23.md)
-
-- **2026-12-29 06:27 MST** · codex-mcp-client · `h-143bdb` — #3706 #3798 Drafted Nightly .9 and checked public pack and launcher notes. **Next:** Check final .9 content, date and pin the entry at release.
-- **2026-12-29 06:24 MST** · codex-mcp-client · `h-ca2fb4` — #3808 Knapping, carving and forge target names moved from the work grid to Jade. **Next:** Verify selection, empty targets and steep views in the next client (#3808). **Issues:** opened #3808.
-- **2026-12-29 02:22 MST** · codex-mcp-client · `h-201eb7` — #3805 Wearable slots, clothing use and survival menu checks. **Next:** Run the full-pack wearable GameTests and verify clothing swaps, flight, buoyancy and visual hints in .9 under #3805. **Issues:** opened #3805.
-- **2026-12-29 01:22 MST** · codex-mcp-client · `h-bd9288` — #3706 Deployed and verified the 16-release changelog on both production routes. **Next:** Next signed launcher picks up offline notes.
-- **2026-12-29 01:06 MST** · codex-mcp-client · `h-1b0539` — #3798 Intact crossings, protected timber and dimension-scoped DT growth. **Next:** Fresh terrain and paired tree checks in .9 (#3798, #3497).
 
 [28 December through 10:29 MST](docs/handoff/deltas-2026-12-28-am.md)
 
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md) · [17:06–18:01 MST](docs/handoff/deltas-2026-12-28-evening.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 06:40 MST** · codex-mcp-client · `h-84a16c` — #3798 0801508d01 adds a clickable × to spatial cards. **Next:** Check crosshair, chat and two players in paired .9.
 - **2026-12-29 06:29 MST** · codex-mcp-client · `h-f9ed7e` — #3709 stateCodecs trial reduces retained wrappers after use. **Next:** #3798 include landed main in .9, retain opt-ins.
 - **2026-12-29 06:31 MST** · codex-mcp-client · `h-870406` — #3798 Added wordless make-way, work demonstration and bandaging in 057fadbaf9. **Next:** Combined Nightly .9 owner to run town_gestures and check unknown-language gestures, hint and crowded doorways in game under #3798.
 - **2026-12-29 06:22 MST** · codex-mcp-client · `h-defe91` — #3709 Compact and Normal share transient color across three Alex’s Caves effects, blur and outlines. **Next:** #3798 check in-game effects, reload, portals, Iris and frame times on both profiles with the release owner.
