@@ -45,16 +45,16 @@
           "name": "Forty Winks",
           "text": "doze sitting up against a wall",
           "level": 5,
-          "needs": "",
-          "how": "Crouch against a wall and hold still."
+          "needs": "a wall",
+          "how": "Alt + Use · Rest against the wall."
         },
         {
           "id": "hammock",
           "name": "Hammock",
           "text": "sling a hammock between two trees to sleep in",
           "level": 10,
-          "needs": "cloth and rope",
-          "how": "Use a hammock on two trunks three blocks apart."
+          "needs": "two strings",
+          "how": "Alt + Use · Rest between trees."
         },
         {
           "id": "catnap",

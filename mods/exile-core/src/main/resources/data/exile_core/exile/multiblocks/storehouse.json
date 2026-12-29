@@ -34,6 +34,7 @@
   ],
   "keys": {
     "F": [
+      "minecraft:oak_planks",
       "minecraft:stone_bricks",
       "#minecraft:planks",
       "minecraft:cobblestone"

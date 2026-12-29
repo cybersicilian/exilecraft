@@ -54,7 +54,7 @@
           "text": "put things back as they were and nobody knows you looked",
           "level": 10,
           "needs": "",
-          "how": "Close a container you took nothing from."
+          "how": "Close a container without moving its contents to leave it quiet."
         },
         {
           "id": "nose_for_it",
@@ -101,12 +101,12 @@
   ],
   "ponder": {
     "components": [
-      "minecraft:barrel"
+      "exile_core:oak_barrel"
     ],
     "ground": "minecraft:stone_bricks",
     "show": [
       {
-        "id": "minecraft:chest",
+        "id": "exile_core:oak_chest",
         "at": [
           2,
           1,

@@ -26,6 +26,7 @@ public final class MultiblockRegistry {
             e.addListener(com.cybersicilian.exile_core.multiblock.upgrade.UpgradeTable.INSTANCE);
         });
         NeoForge.EVENT_BUS.register(new MultiblockWatcher());
+        com.cybersicilian.exile_core.multiblock.form.FrameComponent.init(modBus);
         FrameGuide.init(modBus);
         StorehouseRegistry.init(modBus);
         com.cybersicilian.exile_core.multiblock.factory.FactoryRegistry.init(modBus);

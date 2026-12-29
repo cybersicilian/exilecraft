@@ -3,11 +3,14 @@ package com.cybersicilian.exile_core.mixin.compat;
 import java.util.List;
 import java.util.Set;
 import net.neoforged.fml.loading.LoadingModList;
+import org.objectweb.asm.Handle;
 import org.objectweb.asm.Opcodes;
+import org.objectweb.asm.tree.AbstractInsnNode;
 import org.objectweb.asm.tree.ClassNode;
 import org.objectweb.asm.tree.FieldInsnNode;
 import org.objectweb.asm.tree.InsnList;
 import org.objectweb.asm.tree.InsnNode;
+import org.objectweb.asm.tree.InvokeDynamicInsnNode;
 import org.objectweb.asm.tree.JumpInsnNode;
 import org.objectweb.asm.tree.LabelNode;
 import org.objectweb.asm.tree.MethodInsnNode;
@@ -59,6 +62,9 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
     private static final String IRONS = "com.cybersicilian.exile_core.mixin.compat.irons.";
     private static final String MENU_SCREENS = "com.cybersicilian.exile_core.mixin.compat.registry.MenuScreensMixin";
     private static final String REGISTRY_SUPPLIERS = "com.cybersicilian.exile_core.mixin.compat.registry.RegistrySuppliersMixin";
+    private static final String BLOCK_SUPPLIERS = "com.cybersicilian.exile_core.mixin.compat.registry.BlockSuppliersMixin";
+    private static final String ENTITY_SUPPLIERS = "com.cybersicilian.exile_core.mixin.compat.registry.EntitySuppliersMixin";
+    private static final String PIECE_SUPPLIERS = "com.cybersicilian.exile_core.mixin.compat.registry.PieceSuppliersMixin";
     private static final String ORITECH = "com.cybersicilian.exile_core.mixin.compat.oritech.";
     private static final String SODIUM = "com.cybersicilian.exile_core.mixin.compat.sodium.";
     private static final String FLYWHEEL = "com.cybersicilian.exile_core.mixin.compat.flywheel.";
@@ -93,6 +99,8 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
 
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
+        if (LIGHT_SECTIONS.equals(mixinClassName))
+            return frameOption("lightSections") && loaded("sable", "2.0.6") && loaded("flywheel", "1.0.6");
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.sable.SharedPhysicsMixin"))
             return optimize("sableProperties", true) && loaded("sable", "2.0.6");
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.voltaic.VoltaicTurnsMixin"))
@@ -107,6 +115,9 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.macaw.ChairRotationsMixin"))
             return optimize("chairRotations", false) && loaded("mcwfurnitures", "3.4.1")
                     && loaded("neoforge", "21.1.267");
+        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.create_submarine.HullConfigMixin")
+                || mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.create_submarine.HullSyncMixin"))
+            return optimize("hullSettings", true) && loaded("create_submarine", "3.4.8");
         if (mixinClassName.equals(MOONLIGHT + "SwapInputMixin"))
             return optimize("ingredientChecks", true) && loaded("moonlight", "1.21.1-3.8.5")
                     && loaded("neoforge", "21.1.267");
@@ -114,7 +125,16 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
             return optimize("ingredientChecks", true) && loaded("neoforge", "21.1.267");
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.LocalDistanceMixin"))
             return compactOption("distance") && loaded("neoforge", "21.1.267");
-        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.TemplatePositionMixin"))
+        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.veil.VeilBufferAccess")
+                || mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.veil.VeilOwnershipMixin")
+                || mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.veil.VeilBuffersMixin"))
+            return optimize("veilBuffers", true) && loaded("veil", "4.3.2")
+                    && loaded("sable", "2.0.6") && loaded("neoforge", "21.1.267");
+        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.TemplateMapMixin"))
+            return optimize("templatePositions", true) && loaded("neoforge", "21.1.267")
+                    && loaded("lithium", "0.15.4+mc1.21.1");
+        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.TemplateInputMixin")
+                || mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.TemplatePositionMixin"))
             return optimize("templatePositions", true) && loaded("neoforge", "21.1.267");
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.RecipeTextMixin"))
             return optimize("recipeText", true) && loaded("neoforge", "21.1.267");
@@ -124,8 +144,13 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.StateIdMixin")
                 || mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.StateRegistryMixin"))
             return optimize("stateIds", true) && loaded("neoforge", "21.1.267");
-        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.alexscaves.CavePostChainMixin")
-                || mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.alexscaves.CaveTargetMixin"))
+        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.alexscaves.CavePostChainMixin"))
+            return loaded("alexscaves", "1.1.3") && (optimize("caveEffects", false)
+                    || optimize("caveSwap", true) && loaded("neoforge", "21.1.267"));
+        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.alexscaves.CaveSwapMixin")
+                || mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.ScreenEffectsMixin"))
+            return optimize("caveSwap", true) && loaded("alexscaves", "1.1.3") && loaded("neoforge", "21.1.267");
+        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.alexscaves.CaveTargetMixin"))
             return optimize("caveEffects", false) && loaded("alexscaves", "1.1.3");
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.ambientsounds.AirPocketScannerMixin"))
             return frameOption("airScan") && loaded("ambientsounds", "6.3.11");
@@ -170,14 +195,36 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (REGISTRY_SUPPLIERS.equals(mixinClassName))
             return sharedTrial("registrySuppliers") && loaded("neoforge", "21.1.267")
                     && com.cybersicilian.exile_core.compat.RegistrySuppliers.supported(targetClassName, CompatMixinPlugin::loaded);
+        if (BLOCK_SUPPLIERS.equals(mixinClassName))
+            return sharedTrial("blockSuppliers") && loaded("neoforge", "21.1.267")
+                    && com.cybersicilian.exile_core.compat.RegistrySuppliers.BlockEntities.supported(targetClassName, CompatMixinPlugin::loaded);
+        if (ENTITY_SUPPLIERS.equals(mixinClassName))
+            return sharedTrial("entitySuppliers") && loaded("neoforge", "21.1.267")
+                    && com.cybersicilian.exile_core.compat.RegistrySuppliers.Entities.supported(targetClassName, CompatMixinPlugin::loaded);
+        if (PIECE_SUPPLIERS.equals(mixinClassName))
+            return sharedTrial("pieceSuppliers") && loaded("neoforge", "21.1.267")
+                    && com.cybersicilian.exile_core.compat.RegistrySuppliers.Pieces.supported(targetClassName, CompatMixinPlugin::loaded);
         if (mixinClassName.equals(ORITECH + "DeferredScreensMixin"))
             return sharedTrial("deferredScreens")
                     && loaded("oritech", "1.2.14");
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.StateCodecsMixin"))
             return sharedTrial("stateCodecs")
                     && loaded("neoforge", "21.1.267");
+        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.StateSlotsMixin"))
+            return sharedTrial("stateSlots") && loaded("neoforge", "21.1.267")
+                    && loaded("modernfix", "5.28.0+mc1.21.1") && loaded("framedblocks", "10.6.3")
+                    && loaded("moreculling", "1.0.11");
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.StateTraitsMixin"))
-            return sharedTrial("stateTraits")
+            return (sharedTrial("stateTraits") || reactionsOnly() || lightingTrial())
+                    && loaded("neoforge", "21.1.267");
+        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.ElementFacesMixin"))
+            return sharedTrial("elementFaces") && loaded("neoforge", "21.1.267")
+                    && loaded("everycomp", "1.21-2.11.62")
+                    && loaded("handcrafted", "4.0.3") && loaded("the_sift", "2.0.6")
+                    && loaded("ferritecore", "7.0.3") && loaded("moreculling", "1.0.11")
+                    && loaded("sodium", "0.8.13+mc1.21.1");
+        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.FaceOrderMixin"))
+            return sharedTrial("faceOrder")
                     && loaded("neoforge", "21.1.267");
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.SelectorCapacityMixin"))
             return sharedTrial("smallSelectors")
@@ -251,6 +298,9 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.startsWith(DIESEL_GENERATORS)) return loaded("createdieselgenerators");
         if (mixinClassName.startsWith(OFFROAD)) return loaded("offroad");
         if (mixinClassName.startsWith(EFFORTLESS)) return loaded("effortlessbuilding");
+        if (mixinClassName.equals(JEI + "IngredientRowsMixin") || mixinClassName.equals(JEI + "RecipeGroupsMixin")
+                || mixinClassName.equals(JEI + "RecipeListsMixin"))
+            return optimize("recipeRows", true) && loaded("jei", "19.76.1.484");
         if (mixinClassName.startsWith(JEI + "farmersdelight.")) return loaded("jei") && loaded("farmersdelight");
         if (mixinClassName.startsWith(JEI)) return loaded("jei");
         if (mixinClassName.startsWith(CHISELS_AND_BITS + "samples."))
@@ -310,9 +360,21 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         return optimize(key, true) && !Boolean.getBoolean("exilecraft.originalFrameLoops");
     }
 
+    private static boolean lightingTrial() {
+        return trialProfile() && "lighting".equals(System.getProperty("exilecraft.experiment.stateTraits"))
+                && loaded("the_sift", "2.0.6");
+    }
+
+    private static boolean reactionsOnly() {
+        return trialProfile() && "reactions".equals(System.getProperty("exilecraft.experiment.stateTraits"));
+    }
+
+    private static boolean trialProfile() {
+        return Boolean.getBoolean("exilecraft.compact") || Boolean.getBoolean("exilecraft.experiment.shared");
+    }
+
     private static boolean sharedTrial(String feature) {
-        return (Boolean.getBoolean("exilecraft.compact") || Boolean.getBoolean("exilecraft.experiment.shared"))
-                && Boolean.getBoolean("exilecraft.experiment." + feature);
+        return trialProfile() && Boolean.getBoolean("exilecraft.experiment." + feature);
     }
 
     private static boolean compactOption(String key) {
@@ -427,6 +489,63 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         return i == opcodes.length;
     }
 
+    private static final String LIGHT_SECTIONS = "com.cybersicilian.exile_core.mixin.compat.sable.LightSectionsMixin";
+
+    // Sable scans 27 neighbours per changed section. Fold values().stream().anyMatch(...)
+    // as one unit, retaining the original map and section operands. Fail open on shape drift.
+    private static void directSectionCheck(ClassNode owner) {
+        if (!owner.name.equals("dev/ryanhcode/sable/neoforge/compatibility/flywheel/SableFlywheelLightStorage")) return;
+        String scenes = "it/unimi/dsi/fastutil/ints/Int2ObjectMap";
+        String index = "it/unimi/dsi/fastutil/longs/Long2IntMap";
+        String collection = "it/unimi/dsi/fastutil/objects/ObjectCollection";
+        String descriptor = "(L" + scenes + ";J)Z";
+        if (owner.methods.stream().noneMatch(m -> m.name.equals("exile$hasSection") && m.desc.equals(descriptor)
+                && (m.access & Opcodes.ACC_STATIC) != 0)) return;
+        for (var method : owner.methods) {
+            if (!method.name.equals("updateLightSections") || !method.desc.equals("()V")) continue;
+            var code = method.instructions;
+            for (var op : code) {
+                if (!(op instanceof FieldInsnNode field) || field.getOpcode() != Opcodes.GETFIELD
+                        || !field.owner.equals(owner.name) || !field.name.equals("scene2SectionArenaIndexMap")
+                        || !field.desc.equals("L" + scenes + ";")
+                        || !interfaceCall(field.getNext(), scenes, "values", "()L" + collection + ";")) continue;
+                var values = field.getNext();
+                var stream = values.getNext();
+                if (!interfaceCall(stream, collection, "stream", "()Ljava/util/stream/Stream;")
+                        || !(stream.getNext() instanceof VarInsnNode section) || section.getOpcode() != Opcodes.LLOAD
+                        || !(section.getNext() instanceof InvokeDynamicInsnNode predicate)
+                        || !predicate.name.equals("test") || !predicate.desc.equals("(J)Ljava/util/function/Predicate;")
+                        || !predicate.bsm.getOwner().equals("java/lang/invoke/LambdaMetafactory")
+                        || !predicate.bsm.getName().equals("metafactory") || predicate.bsmArgs.length != 3
+                        || !(predicate.bsmArgs[1] instanceof Handle body) || body.getTag() != Opcodes.H_INVOKESTATIC
+                        || !body.getOwner().equals(owner.name) || !body.getDesc().equals("(JL" + index + ";)Z")
+                        || !interfaceCall(predicate.getNext(), "java/util/stream/Stream", "anyMatch",
+                                "(Ljava/util/function/Predicate;)Z")) return;
+                for (var test : owner.methods) {
+                    if (!test.name.equals(body.getName()) || !test.desc.equals(body.getDesc())) continue;
+                    var ops = java.util.Arrays.stream(test.instructions.toArray()).filter(i -> i.getOpcode() >= 0).toList();
+                    if (ops.size() != 4 || !test.tryCatchBlocks.isEmpty()
+                            || !(ops.get(0) instanceof VarInsnNode map) || map.getOpcode() != Opcodes.ALOAD || map.var != 2
+                            || !(ops.get(1) instanceof VarInsnNode key) || key.getOpcode() != Opcodes.LLOAD || key.var != 0
+                            || !interfaceCall(ops.get(2), index, "containsKey", "(J)Z")
+                            || ops.get(3).getOpcode() != Opcodes.IRETURN) return;
+                    code.set(predicate.getNext(), new MethodInsnNode(Opcodes.INVOKESTATIC, owner.name,
+                            "exile$hasSection", descriptor));
+                    code.remove(predicate);
+                    code.remove(stream);
+                    code.remove(values);
+                    return;
+                }
+            }
+        }
+    }
+
+    private static boolean interfaceCall(AbstractInsnNode op, String owner, String name, String desc) {
+        return op instanceof MethodInsnNode call && call.getOpcode() == Opcodes.INVOKEINTERFACE
+                && owner.equals(call.owner) && name.equals(call.name) && desc.equals(call.desc);
+    }
+
+
     private static final String BAKE_KEYS = "com.cybersicilian.exile_core.mixin.compat.modernfix.BakeKeysMixin";
 
     // ModernFix writes an insertion-ordered Set, then publishes read-only views of it.
@@ -456,7 +575,7 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
                 }
             }
             if (init != null)
-                allocation.desc = init.owner = "com/cybersicilian/exile_core/client/perf/AppendOnlySet";
+                allocation.desc = init.owner = "com/cybersicilian/exile_core/client/perf/ModelKeySet";
         }
     }
 
@@ -488,24 +607,74 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         }
     }
 
+    // Lithium replaces Maps.newHashMap with null and then builds a FastUtil map in
+    // a generated handler. Match its complete body before changing the one call site.
+    private static void sizeTemplateMaps(ClassNode owner) {
+        String map = "it/unimi/dsi/fastutil/objects/Object2ObjectOpenHashMap";
+        String factory = "(Ljava/util/Map;)Ljava/util/Map;";
+        for (var method : owner.methods) {
+            if (!method.name.equals("loadCompound") || (method.access & Opcodes.ACC_STATIC) == 0
+                    || !method.desc.equals("(Ljava/io/DataInput;Lnet/minecraft/nbt/NbtAccounter;)Lnet/minecraft/nbt/CompoundTag;")) continue;
+            for (var insn : method.instructions) {
+                if (!(insn instanceof MethodInsnNode call) || call.getOpcode() != Opcodes.INVOKESTATIC
+                        || !call.owner.equals(owner.name) || !call.name.endsWith("$useFasterCollection")
+                        || !call.desc.equals(factory)) continue;
+                for (var handler : owner.methods) {
+                    if (!handler.name.equals(call.name) || !handler.desc.equals(factory)) continue;
+                    var body = new java.util.ArrayList<AbstractInsnNode>();
+                    for (var op : handler.instructions) if (op.getOpcode() >= 0) body.add(op);
+                    if (body.size() != 4 || !(body.get(0) instanceof TypeInsnNode type)
+                            || type.getOpcode() != Opcodes.NEW || !type.desc.equals(map)
+                            || body.get(1).getOpcode() != Opcodes.DUP || !(body.get(2) instanceof MethodInsnNode init)
+                            || init.getOpcode() != Opcodes.INVOKESPECIAL || !init.owner.equals(map)
+                            || !init.name.equals("<init>") || !init.desc.equals("()V")
+                            || body.get(3).getOpcode() != Opcodes.ARETURN) return;
+                    method.instructions.insertBefore(call, new VarInsnNode(Opcodes.ALOAD, 1));
+                    call.owner = "com/cybersicilian/exile_core/budget/TemplateInput";
+                    call.name = "map";
+                    call.desc = "(Ljava/util/Map;Lnet/minecraft/nbt/NbtAccounter;)Ljava/util/Map;";
+                    method.maxStack++;
+                    return;
+                }
+            }
+        }
+    }
+
     /** Queues the mixin for the audit logged at server start (#1383), checked once the target is finished (#1413). */
     @Override public void postApply(String targetClassName, ClassNode targetClass, String mixinClassName, IMixinInfo mixinInfo) {
+        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.TemplateMapMixin")
+                && targetClassName.equals("net.minecraft.nbt.CompoundTag$1")) sizeTemplateMaps(targetClass);
         if (mixinClassName.equals(FERRITECORE + "StateViewsMixin"))
             com.cybersicilian.exile_core.compat.StateViews.apply(targetClass);
         if (mixinClassName.equals(FERRITECORE + "ViewFactoryMixin"))
             com.cybersicilian.exile_core.compat.StateViews.factory(targetClass);
         if (mixinClassName.equals(QUARK + "CompactTooltipMixin")) deferTooltipMaps(targetClass);
+        if (LIGHT_SECTIONS.equals(mixinClassName)) directSectionCheck(targetClass);
         if (BAKE_KEYS.equals(mixinClassName)) indexBakeKeys(targetClass);
         if (MENU_SCREENS.equals(mixinClassName))
             com.cybersicilian.exile_core.compat.DeferredScreens.NeoForge.apply(targetClass);
         if (REGISTRY_SUPPLIERS.equals(mixinClassName))
             com.cybersicilian.exile_core.compat.RegistrySuppliers.apply(targetClass);
+        if (BLOCK_SUPPLIERS.equals(mixinClassName))
+            com.cybersicilian.exile_core.compat.RegistrySuppliers.BlockEntities.apply(targetClass);
+        if (ENTITY_SUPPLIERS.equals(mixinClassName))
+            com.cybersicilian.exile_core.compat.RegistrySuppliers.Entities.apply(targetClass);
+        if (PIECE_SUPPLIERS.equals(mixinClassName))
+            com.cybersicilian.exile_core.compat.RegistrySuppliers.Pieces.apply(targetClass);
         if (mixinClassName.equals(ORITECH + "DeferredScreensMixin")
                 && targetClassName.equals("rearth.oritech.client.init.ModScreens"))
             com.cybersicilian.exile_core.compat.DeferredScreens.apply(targetClass);
-        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.StateTraitsMixin")
+        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.StateSlotsMixin")
                 && targetClassName.equals("net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase"))
-            com.cybersicilian.exile_core.compat.StateTraitLayout.apply(targetClass);
+            com.cybersicilian.exile_core.compat.StateTraitLayout.Slots.apply(targetClass);
+        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.StateTraitsMixin")
+                && targetClassName.equals("net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase")) {
+            if (reactionsOnly()) com.cybersicilian.exile_core.compat.StateTraitLayout.reactions(targetClass);
+            else if (lightingTrial() && !sharedTrial("stateViews"))
+                com.cybersicilian.exile_core.compat.StateTraitLayout.lighting(targetClass);
+            else if (sharedTrial("stateTraits") || lightingTrial())
+                com.cybersicilian.exile_core.compat.StateTraitLayout.apply(targetClass);
+        }
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.modernfix.ModelIndexMixin")
                 && targetClassName.equals("net.minecraft.client.resources.model.ModelManager")) indexStateNames(targetClass);
         try {

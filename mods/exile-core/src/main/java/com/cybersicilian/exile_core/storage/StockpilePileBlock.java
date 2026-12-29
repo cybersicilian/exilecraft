@@ -20,7 +20,7 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * A pile of one kind of block in a stockpile cell, up to {@code per_cell} (8): drawn as half-size copies of the
+ * A full-sized crate of loose items, or a pile of one kind of block in a stockpile cell, up to {@code per_cell} (8): drawn as half-size copies of the
  * block, two by two by two, bottom layer first. Made by using a block on the same block standing in a stockpile
  * ({@link StockpileEvents}); using more adds to it; breaking it takes one back at a time. If it goes any other way
  * (an explosion, a piston, the stockpile tidied away) the blocks it holds spill as items.
@@ -40,7 +40,7 @@ public final class StockpilePileBlock extends BaseEntityBlock {
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
-        return level.getBlockEntity(pos) instanceof StockpilePileBlockEntity p && p.count() <= 4 ? HALF : Shapes.block();
+        return level.getBlockEntity(pos) instanceof StockpilePileBlockEntity p && !p.isCrate() && p.count() <= 4 ? HALF : Shapes.block();
     }
 
     @Override
@@ -53,7 +53,7 @@ public final class StockpilePileBlock extends BaseEntityBlock {
             if (!level.isClientSide() && player instanceof net.minecraft.server.level.ServerPlayer sp
                     && !player.getAbilities().instabuild
                     && level.getBlockEntity(pos) instanceof StockpilePileBlockEntity lastPile && lastPile.count() == 1) {
-                ItemStack last = new ItemStack(lastPile.item());
+                ItemStack last = lastPile.contents();
                 com.cybersicilian.exile_core.api.ExileServices.crimes().lifted(
                         (net.minecraft.server.level.ServerLevel) level, pos, sp, last);
                 lastPile.take(1);
@@ -62,17 +62,16 @@ public final class StockpilePileBlock extends BaseEntityBlock {
             return super.onDestroyedByPlayer(state, level, pos, player, willHarvest, fluid);
         }
         if (!level.isClientSide()) {
-            ItemStack one = new ItemStack(pile.item());
+            ItemStack one = pile.one();
             if (player instanceof net.minecraft.server.level.ServerPlayer sp && !player.getAbilities().instabuild) {
                 com.cybersicilian.exile_core.api.ExileServices.crimes().lifted(
                         (net.minecraft.server.level.ServerLevel) level, pos, sp, one);
             }
             pile.take(1);
             if (!player.getAbilities().instabuild && !player.getInventory().add(one)) Block.popResource(level, pos, one);
-            if (pile.item() instanceof BlockItem bi) {
-                SoundType s = bi.getBlock().defaultBlockState().getSoundType();
-                level.playSound(null, pos, s.getBreakSound(), SoundSource.BLOCKS, (s.getVolume() + 1f) / 2f, s.getPitch() * 0.8f);
-            }
+            SoundType s = !pile.isCrate() && pile.item() instanceof BlockItem bi
+                    ? bi.getBlock().defaultBlockState().getSoundType() : SoundType.WOOD;
+            level.playSound(null, pos, s.getBreakSound(), SoundSource.BLOCKS, (s.getVolume() + 1f) / 2f, s.getPitch() * 0.8f);
         }
         return false;
     }
@@ -81,7 +80,7 @@ public final class StockpilePileBlock extends BaseEntityBlock {
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moved) {
         if (!state.is(newState.getBlock()) && !level.isClientSide() && level.getBlockEntity(pos) instanceof StockpilePileBlockEntity pile) {
             ItemStack left = pile.contents();
-            pile.set(pile.item(), 0);
+            pile.take(pile.count());
             while (!left.isEmpty()) Block.popResource(level, pos, left.split(left.getMaxStackSize()));
         }
         super.onRemove(state, level, pos, newState, moved);

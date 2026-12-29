@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "S S",
+    "BPB",
+    "SGS"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "B": [
+      {
+        "item": "alloyed:steel_block"
+      },
+      {
+        "item": "exile_core:steel_bricks"
+      },
+      {
+        "item": "exile_core:steel_tiles"
+      }
+    ],
+    "P": {
+      "tag": "c:ingots/platinum"
+    },
+    "G": {
+      "item": "exile_core:steel_gear"
+    }
+  },
+  "result": {
+    "id": "exile_core:sintering_die",
+    "count": 1
+  }
+}

@@ -77,6 +77,7 @@ Read `.exilecraft-optimizations.json` beside `.minecraft`. Schema 1 includes `ma
 | Compact | Four Java processors | `workers` |
 | Shared | Fallback translations | `fallbackText` |
 | Shared | Skip menu copies | `panoramaCopies` |
+| Shared | [Moving structure lighting](performance.md#sable-lighting) | `lightSections` |
 | Shared | [Block physics](memory-budget.md#sable-block-physics) | `sableProperties` |
 | Shared | [Property layouts](memory-budget.md#ferritecore-property-layouts) | `propertyLayouts` |
 | Experimental, off. Reuse chair shapes across wood types in Macaw’s Furniture. | Chair rotations | `chairRotations` |
@@ -85,9 +86,12 @@ Read `.exilecraft-optimizations.json` beside `.minecraft`. Schema 1 includes `ma
 | Shared | [Machine shapes](memory-budget.md#combining-shapes) | `voltaicTurns` |
 | Experimental, requires Machine shapes. Simplify eligible collision shapes once per quarter turn. | Batch machine boxes | `voltaicBatches` |
 | Shared | [Shape unions](memory-budget.md#combining-shapes) | `voxelJoins` |
+| Shared | [Submarine hulls](client-allocations.md#submarine-hulls) | `hullSettings` |
 | Shared | [Recipe book checks](world-load-heap.md) | `ingredientChecks` |
 | Shared | [Structure coordinates](world-load-heap.md) | `templatePositions` |
-| Shared | [Recipe text](world-load-heap.md) | `recipeText` |
+| Shared | [Recipe lookups](shared-client-memory.md#recipe-lookups) | `recipeRows` |
+| Shared | [Ledger discovery](shared-client-memory.md#ledger-discovery) | `ledgerItems` |
+| Shared | [Data pack text](world-load-heap.md#data-pack-text) | `recipeText` |
 | Shared | [Registry tags](memory-budget.md#registry-tags) | `tagSets` |
 | Shared | Block state IDs | `stateIds` |
 | Shared | Smaller chunk buffers | `chunkBuffers` |
@@ -132,6 +136,8 @@ Read `.exilecraft-optimizations.json` beside `.minecraft`. Schema 1 includes `ma
 | Compact | [Limit spare terrain buffers](menu-memory.md) | `spareBuffers` |
 | Experimental, off | [Smaller terrain allocations](native-pressure.md) | `terrainStart` |
 | Experimental, off | [Stream long sounds](native-pressure.md) | `streamLongSounds` |
+| Shared | [Veil textures](veil-buffers.md) | `veilBuffers` |
+| Shared | [Effect buffer memory](cave-effects.md#color-only-intermediate-targets) | `caveSwap` |
 | Experimental, off | [Defer cave effects](cave-effects.md) | `caveEffects` |
 | Experimental, off | Share frame buffers | `shareTargets` |
 | Experimental, off | [Oversized textures](pack-hardware.md) | `largeSprites` |

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " D ",
+    "DCD",
+    " D "
+  ],
+  "key": {
+    "D": {
+      "item": "alloyed:steel_ingot"
+    },
+    "C": {
+      "item": "exile_core:quench_nozzle"
+    }
+  },
+  "result": {
+    "id": "exile_core:tuned_quench_nozzle",
+    "count": 1
+  }
+}

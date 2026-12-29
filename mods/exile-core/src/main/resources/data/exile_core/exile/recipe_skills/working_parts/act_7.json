@@ -1,0 +1,10 @@
+{
+  "skill": "engineering",
+  "level": 46,
+  "recipes": [
+    "exile_core:working_part/engineering_bench/condensing_coil",
+    "exile_core:working_part/engineering_bench/contact_comb",
+    "exile_core:working_part/engineering_bench/orrery_mount",
+    "exile_core:working_part/engineering_bench/sample_prism"
+  ]
+}

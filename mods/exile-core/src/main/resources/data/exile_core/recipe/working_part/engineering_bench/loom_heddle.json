@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "ABA",
+    "BCB",
+    " A "
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:oak_fence"
+    },
+    "A": {
+      "item": "minecraft:string"
+    },
+    "B": {
+      "item": "exile_core:steel_gear"
+    }
+  },
+  "result": {
+    "id": "exile_core:loom_heddle",
+    "count": 1
+  }
+}

@@ -2,11 +2,17 @@ package com.cybersicilian.exile_core.recipes;
 
 import com.cybersicilian.exile.rules.recipes.Query;
 import com.cybersicilian.exile.rules.text.Search;
+import com.cybersicilian.exile_core.client.perf.PerfProfiles;
+import com.google.common.collect.Iterators;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Collections;
+import java.util.Iterator;
 import java.util.List;
+import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
+import javax.annotation.Nullable;
 import net.minecraft.Util;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -19,8 +25,31 @@ public final class Catalogue {
     private static final long SLICE_NS = 4_000_000, BUILD_SLICE_NS = 3_000_000;
     private static final int CHECK_STEP = 64;
 
+    static final boolean DEFER = PerfProfiles.launchOption("ledgerItems", true);
+
+    /** One candidate per source ingredient, including hidden ones, so filtering cannot bypass the time check. */
+    public interface Provider {
+        Iterator<? extends Candidate> candidates();
+    }
+
+    /** Snapshot references one group at a time. Never hold a live mod collection iterator across frames.
+     * Stream.flatMap(...).iterator() would convert the entire first group on the first hasNext. */
+    public static <G, V> Iterator<Candidate> grouped(Collection<G> groups,
+            Function<G, ? extends Collection<? extends V>> members, Function<V, Candidate> candidate) {
+        return Iterators.concat(Iterators.transform(List.copyOf(groups).iterator(), group ->
+                Iterators.transform(List.copyOf(members.apply(group)).iterator(), candidate::apply)));
+    }
+
+    private interface Slot {}
+
+    public interface Candidate extends Slot {
+        default boolean discovered() { return true; }
+        /** Resolve on the client thread. Null means the source hides this candidate. */
+        @Nullable Thing visible();
+    }
+
     /** A thing and the words it is found by, each read once, when a search first needs them. */
-    public static final class Entry implements Query.Words {
+    public static final class Entry implements Query.Words, Slot {
         public final Thing thing;
         private String name, mod, tags, tooltip;
 
@@ -62,10 +91,11 @@ public final class Catalogue {
     public static Entry words(Thing thing) { return new Entry(thing); }
 
     private static RecipeBook.Library from;
-    private static java.util.Iterator<Thing> rawItems, rawEffects;
+    private static Iterator<? extends Candidate> raw;
     private static int knownCursor, generation;
-    private static List<Entry> everything, all = new ArrayList<>(), allView = Collections.unmodifiableList(all);
-    private static boolean everythingReady, allReady;
+    private static List<Slot> everything;
+    private static List<Entry> all = new ArrayList<>(), allView = Collections.unmodifiableList(all);
+    private static boolean allReady;
 
     private Catalogue() {}
 
@@ -77,8 +107,7 @@ public final class Catalogue {
         MOD_WORDS.clear();
         from = null;
         everything = null;
-        rawItems = rawEffects = null;
-        everythingReady = false;
+        raw = null;
     }
 
     /** Discovery alone can reuse the expensive source scan within a connection. */
@@ -114,48 +143,38 @@ public final class Catalogue {
     private static void step(long until) {
         if (everything == null) {
             from = RecipeBook.library();
-            rawItems = from != null ? from.everythingIterator() : items();
-            rawEffects = EffectThing.all().iterator();
+            Iterator<? extends Candidate> source = DEFER && from instanceof Provider provider
+                    ? provider.candidates() : direct(from == null ? items() : from.everythingIterator());
+            raw = Iterators.concat(source, direct(EffectThing.all().iterator()));
             everything = new ArrayList<>();
-            everythingReady = false;
             knownCursor = 0;
             all.clear();
-            allReady = false;
         }
-        if (!everythingReady) {
-            int checked = 0;
-            while (rawItems.hasNext()) {
-                Thing t = rawItems.next();
-                if (!RecipeBook.hidden(t)) everything.add(new Entry(t));
-                if ((++checked & (CHECK_STEP - 1)) == 0 && Util.getNanos() >= until) {
-                    advanceKnown(until);
-                    return;
-                }
-            }
-            while (rawEffects.hasNext()) {
-                Thing t = rawEffects.next();
-                if (!RecipeBook.hidden(t)) everything.add(new Entry(t));
-                if ((++checked & (CHECK_STEP - 1)) == 0 && Util.getNanos() >= until) {
-                    advanceKnown(until);
-                    return;
-                }
-            }
-            everythingReady = true;
-            // Release raw staging lists so retained heap only holds the final Entry list.
-            rawItems = null;
-            rawEffects = null;
-        }
-        advanceKnown(until);
-        if (everythingReady && knownCursor >= everything.size()) allReady = true;
-    }
-
-    private static void advanceKnown(long until) {
         int checked = 0;
-        while (knownCursor < everything.size()) {
-            Entry e = everything.get(knownCursor++);
-            if (Known.knows(e.thing)) all.add(e);
+        while (true) {
+            if (knownCursor == everything.size()) {
+                if (raw == null || !raw.hasNext()) {
+                    raw = null;
+                    allReady = true;
+                    return;
+                }
+                everything.add(raw.next());
+            }
+            int index = knownCursor++;
+            Slot slot = everything.get(index);
+            if (slot instanceof Candidate candidate && candidate.discovered()) {
+                Thing thing = candidate.visible();
+                // A null slot remembers an exclusion. Pending candidates survive discovery changes.
+                slot = thing == null || RecipeBook.hidden(thing) ? null : new Entry(thing);
+                everything.set(index, slot);
+            }
+            if (slot instanceof Entry entry && Known.knows(entry.thing)) all.add(entry);
             if ((++checked & (CHECK_STEP - 1)) == 0 && Util.getNanos() >= until) return;
         }
+    }
+
+    private static Iterator<Candidate> direct(Iterator<? extends Thing> source) {
+        return Iterators.transform(source, thing -> () -> thing);
     }
 
     /** With no library to say: each item as it is made. */

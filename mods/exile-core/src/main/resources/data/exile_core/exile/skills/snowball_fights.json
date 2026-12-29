@@ -47,15 +47,15 @@
           "text": "pile snowballs beside you to grab without stooping",
           "level": 5,
           "needs": "snowballs",
-          "how": "Crouch and place snowballs."
+          "how": "Alt + Use · Set a pile. Return with an empty hand to take it."
         },
         {
           "id": "snow_fort",
           "name": "Snow Fort",
           "text": "pack a wall of snow that stops snowballs",
           "level": 10,
-          "needs": "snow",
-          "how": "Crouch and place snow layers."
+          "needs": "four snowballs",
+          "how": "Alt + Use · Build a snow wall."
         },
         {
           "id": "ice_core",

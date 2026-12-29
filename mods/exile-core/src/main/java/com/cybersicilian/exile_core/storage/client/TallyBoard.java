@@ -4,7 +4,6 @@ import com.cybersicilian.exile_core.storage.StockpilePayloads;
 import com.cybersicilian.exile_core.ui.client.board.BoardPainter;
 import com.cybersicilian.exile_core.ui.client.board.WorldBoard;
 import com.cybersicilian.exile_core.ui.client.board.WorldBoards;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -65,7 +64,7 @@ final class TallyBoard extends WorldBoard {
         StockpilePayloads.Entry e = view.entries().get(i);
         if (e.onTop()) {
             awaited++;
-            PacketDistributor.sendToServer(new StockpilePayloads.Take(pos(), BuiltInRegistries.ITEM.getKey(e.item().getItem()), many));
+            PacketDistributor.sendToServer(new StockpilePayloads.Take(pos(), e.item(), many));
         }
         return true;
     }

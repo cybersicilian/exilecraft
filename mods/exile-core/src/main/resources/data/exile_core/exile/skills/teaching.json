@@ -46,16 +46,16 @@
           "name": "Show Me",
           "text": "watch a friend work and see what they did wrong",
           "level": 5,
-          "needs": "",
-          "how": "Stand near a friend who fails at a craft or job."
+          "needs": "a friend at work",
+          "how": "Alt + Use · Check what your friend needs."
         },
         {
           "id": "chalkboard",
           "name": "Chalkboard",
           "text": "write a lesson on a board and whoever reads it learns it",
           "level": 10,
-          "needs": "a board and chalk",
-          "how": "Use chalk on a board."
+          "needs": "named paper",
+          "how": "Alt + Use · Pin a lesson to a board."
         },
         {
           "id": "patience",

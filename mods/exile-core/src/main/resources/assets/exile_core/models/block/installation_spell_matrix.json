@@ -1,0 +1,10 @@
+{
+  "parent": "exile_core:block/installation/ritual",
+  "textures": {
+    "shell": "exile_core:formed/star/dark_ceramic",
+    "rim": "exile_core:formed/star/gilt_conduit",
+    "plate": "exile_core:block/mechanisms/installation_spell_matrix",
+    "meter": "exile_core:block/installation/shard",
+    "particle": "exile_core:formed/star/dark_ceramic"
+  }
+}

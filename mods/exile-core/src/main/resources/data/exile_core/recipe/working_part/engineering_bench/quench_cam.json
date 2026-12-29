@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "ABA",
+    "DCD",
+    "ABA"
+  ],
+  "key": {
+    "C": {
+      "item": "create:shaft"
+    },
+    "A": {
+      "item": "exile_core:steel_gear"
+    },
+    "B": {
+      "tag": "c:plates/steel"
+    },
+    "D": {
+      "item": "exile_core:resonance_coil"
+    }
+  },
+  "result": {
+    "id": "exile_core:quench_cam",
+    "count": 1
+  }
+}

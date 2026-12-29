@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "exile_core:block/digester_valve"
+    }
+  }
+}

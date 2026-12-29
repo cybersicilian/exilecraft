@@ -45,15 +45,15 @@
           "text": "hold a thumb up to a far landmark and the card keeps its bearing while you walk",
           "level": 5,
           "needs": "",
-          "how": "Look at a far landmark and use the card."
+          "how": "Alt + Use · Take a distant bearing."
         },
         {
           "id": "follow_the_water",
           "name": "Follow the Water",
           "text": "the card shows which way the stream beside you runs, and so which way lies downhill",
           "level": 10,
-          "needs": "",
-          "how": "Stand by flowing water with the card out."
+          "needs": "a stream",
+          "how": "Alt + Use · Read the flow."
         },
         {
           "id": "star_bearing",

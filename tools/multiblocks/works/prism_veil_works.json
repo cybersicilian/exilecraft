@@ -3,7 +3,7 @@
   "size": [35,34,35],
   "desk": 17,
   "upgrades": {"slots": 8, "act": 10},
-  "stock_blocks": {"B": "minecraft:smooth_quartz", "S": "minecraft:tinted_glass", "C": "minecraft:calcite"},
+  "stock_blocks": {"B": "minecraft:smooth_quartz", "S": "minecraft:tinted_glass", "C": "exile_core:veil_prism"},
   "process": {"input": "exile_core:prismium_dust", "cost": 1, "recovery": 180, "effect": "minecraft:invisibility", "seconds": 480},
   "finish": ["5c477a","d8acff"],
   "materials": {"B":"222137","G":"413951","F":"dbd5bd","J":"9c744b","T":"e0ac57","P":"ada1ba","A":"46bdb8","C":"e1dfea"},

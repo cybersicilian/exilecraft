@@ -1,0 +1,159 @@
+package com.cybersicilian.exile_core.skills;
+
+import com.cybersicilian.exile_core.character.Characters;
+import com.cybersicilian.exile_core.company.Fellows;
+import com.cybersicilian.exile_core.cue.Cue;
+import java.util.*;
+import net.minecraft.core.*;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.*;
+import net.minecraft.tags.*;
+import net.minecraft.world.Container;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.effect.*;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.animal.*;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.*;
+import net.minecraft.world.item.*;
+import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.*;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.living.*;
+import net.neoforged.neoforge.event.entity.player.*;
+import static com.cybersicilian.exile_core.skills.PerkAction.*;
+import com.cybersicilian.exile.rules.body.*;
+import com.cybersicilian.exile.rules.body.Treatments.Treatment;
+import com.cybersicilian.exile_core.body.*;
+import com.cybersicilian.exile_core.implant.Implants;
+import com.cybersicilian.exile_core.event.NicheTicks;
+
+public final class FieldMedicine {
+    static void init() {
+        ServerPerkTicks.add(e -> tick((ServerPlayer)e.getEntity()));
+        NeoForge.EVENT_BUS.addListener(FieldMedicine::hit);
+        NeoForge.EVENT_BUS.addListener(FieldMedicine::drink);
+        SicknessSources.ward(Sickness.PRESSURE_SICKNESS,p -> has(p,"under_pressure.slow_rise") && p.isInWater()
+                && is(p.getMainHandItem(),"string|lead|.*rope") && p.getDeltaMovement().y<=0.12);
+        SicknessSources.ward(Sickness.INFECTION,p -> active(p,"washed"));
+        add("antivenom.know_the_bite", "a recent wound", "Inspect yourself or a party member.",
+                c -> c.target==null || c.ally(), c -> c.say(state(patient(c)).getString("bite").isEmpty()?"No bite":state(patient(c)).getString("bite")));
+        add("cybernetics.self_surgery", "a workbench", "Remove the first fitted implant.",
+                c -> c.at(".*(workbench|crafting_table)") && Implants.count(c.p)>0, c -> implant(c,true));
+        add("cybernetics.tap_to_wake", "an empty hand", "Sleep or wake the first fitted implant.",
+                c -> c.h.isEmpty() && Implants.count(c.p)>0, c -> implant(c,false));
+        add("deep_breaths.test_the_air", "a candle", "Test the air ahead.",
+                c -> c.hand(".*candle"), c -> {
+            var pos=BlockPos.containing(c.p.getEyePosition().add(c.p.getLookAngle().scale(2)));
+            boolean bad=!c.l.getFluidState(pos).isEmpty() || name(c.l.getBlockState(pos)).matches(".*(gas|smoke|fumes|dust).*")
+                    || ExileBody.data(c.p).sicknesses().exposure(Sickness.LUNG_SICKNESS)>0;
+            Cue.motes(c.l,pos.getCenter(),bad?ParticleTypes.SMOKE:ParticleTypes.FLAME,6,0.1); return true;
+        });
+        add("deep_breaths.cough_it_up", "", "Cough to clear inhaled dust.",
+                c -> ExileBody.data(c.p).sicknesses().exposure(Sickness.LUNG_SICKNESS)>0, c -> {
+            ExileBody.data(c.p).sicknesses().ease(Sickness.LUNG_SICKNESS,Double.MAX_VALUE,0);
+            sound(c.p,SoundEvents.PANDA_SNEEZE,0.7f); return true;
+        });
+        add("fasting.tighten_the_belt", "", "Tighten your belt to quiet hunger for an hour.",
+                c -> !active(c.p,"belt"), c -> c.buff("belt",1000));
+        add("recovery.splint", "stick and off-hand string", "Splint your worst wound.",
+                c -> c.h.is(Items.STICK) && c.o.is(Items.STRING), c -> {
+            if(ExileBody.treatNeediest(c.p,Treatment.SPLINT).isEmpty()) return false;
+            c.h.shrink(1); c.o.shrink(1); return true;
+        });
+        add("resilience.cold_compress", "snow or wet cloth", "Apply a cold compress.",
+                c -> c.hand("snow|snowball|wet_.*"), c -> { c.h.shrink(1); c.p.removeEffect(MobEffects.MOVEMENT_SLOWDOWN); return c.buff("compress",600); });
+        add("rotproof.salt_the_wound", "salt", "Stop withering before it spreads.",
+                c -> c.hand("salt|.*_salt") && c.p.hasEffect(MobEffects.WITHER), c -> { c.h.shrink(1); return c.p.removeEffect(MobEffects.WITHER); });
+        add("rotproof.bind_it", "cloth", "Bind your worst limb during withering.",
+                c -> c.hand(".*(cloth|wool|bandage)") && c.p.hasEffect(MobEffects.WITHER), c -> { c.h.shrink(1); ExileBody.treatNeediest(c.p,Treatment.SPLINT); return c.buff("bound",600); });
+        add("self_awareness.check_yourself", "a mirror or still water", "Check each limb.",
+                c -> c.at(".*mirror") || c.p.isInWater() || c.l.getFluidState(c.b.above()).isSource(), c -> {
+            var health=ExileBody.health(c.p); if(health==null) return false;
+            List<Component> lines=new ArrayList<>();
+            for(BodyPart part:BodyPart.values()) lines.add(ExileBody.name(part).copy().append("  "+(int)health.health(part)+"/"+health.max(part)));
+            Cue.read(c.p,lines); return true;
+        });
+        add("spellshock.ground_out", "", "Ground one lingering spell while standing on solid earth.",
+                c -> c.p.onGround(), c -> {
+            for(var m:List.of(MobEffects.WEAKNESS,MobEffects.BLINDNESS,MobEffects.LEVITATION,MobEffects.CONFUSION,MobEffects.DIG_SLOWDOWN))
+                if(c.p.removeEffect(m)) return true;
+            return false;
+        });
+        add("vampire.clot", "an empty hand", "Close a bleeding wound.",
+                c -> c.h.isEmpty() && c.p.getHealth()<c.p.getMaxHealth(), c -> ExileBody.treatNeediest(c.p,Treatment.BANDAGE).isPresent());
+        add("warding.clean_the_wound", "water bottle or water bucket", "Wash yourself or an ally.",
+                c -> (c.target==null || c.ally()) && (c.h.is(Items.WATER_BUCKET) || c.h.getOrDefault(DataComponents.POTION_CONTENTS,net.minecraft.world.item.alchemy.PotionContents.EMPTY).is(net.minecraft.world.item.alchemy.Potions.WATER)), c -> {
+            var t=patient(c); start(t,"washed",2400); ExileBody.treatNeediest(t,Treatment.BANDAGE);
+            return c.make(new ItemStack(c.h.is(Items.WATER_BUCKET)?Items.BUCKET:Items.GLASS_BOTTLE));
+        });
+        add("warding.shoulder_carry", "a downed party member", "Lift your ally. They can dismount to get down.",
+                c -> c.ally() && weak(c.living) && !c.living.isPassenger(), c -> c.living.startRiding(c.p,true));
+    }
+
+    private static ServerPlayer patient(PerkAction c) { return c.ally()?(ServerPlayer)c.target:c.p; }
+    static boolean weak(LivingEntity p) { return p.getHealth()<=p.getMaxHealth()*.25 || p.hasEffect(MobEffects.MOVEMENT_SLOWDOWN); }
+
+    public static boolean asleep(ServerPlayer p,BodyPart part,int slot) {
+        return slot==0 && part.id().equals(state(p).getString("sleepImplant")) && has(p,"cybernetics.tap_to_wake");
+    }
+    private static boolean implant(PerkAction c,boolean remove) {
+        for(BodyPart part:BodyPart.values()) if(!Implants.data(c.p).loadout().at(part).isEmpty()) {
+            boolean sleep=!remove && !asleep(c.p,part,0);
+            c.data.putString("sleepImplant",sleep?part.id():"");
+            if(remove) give(c.p,Implants.remove(c.p,part,0));
+            else Implants.apply(c.p);
+            sound(c.p,SoundEvents.LEVER_CLICK,sleep?.5f:1.5f); return true;
+        }
+        return false;
+    }
+    public static boolean holdSneeze(ServerPlayer p) {
+        if(has(p,"allergies.hold_it_in") && p.isShiftKeyDown()) { state(p).putBoolean("sneeze",true); return true; }
+        if(has(p,"allergies.bless_you")) for(Mob m:near(p,Mob.class,6)) if(town(m) && ready(m,"bless",1200)) {
+            tell(p,m,"Bless you!"); give(p,named(Items.PAPER,"Handkerchief")); break;
+        }
+        return false;
+    }
+    private static void drink(LivingEntityUseItemEvent.Finish e) {
+        if(e.getEntity() instanceof ServerPlayer p && has(p,"fasting.water_fast") && e.getItem().getOrDefault(DataComponents.POTION_CONTENTS,
+                net.minecraft.world.item.alchemy.PotionContents.EMPTY).is(net.minecraft.world.item.alchemy.Potions.WATER)) {
+            start(p,"belt",2400); p.removeEffect(MobEffects.HUNGER);
+        }
+    }
+    private static void hit(LivingIncomingDamageEvent e) {
+        if(!(e.getEntity() instanceof ServerPlayer p)) return;
+        if(e.getSource().getEntity() instanceof Mob m) state(p).putString("bite",label(m));
+        if(e.getSource().is(net.minecraft.world.damagesource.DamageTypes.WITHER) && active(p,"bound"))
+            p.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
+        if(e.getSource().is(DamageTypeTags.IS_PROJECTILE) && e.getSource().is(net.minecraft.world.damagesource.DamageTypes.INDIRECT_MAGIC)
+                && has(p,"spellshock.hackles")) sound(p,SoundEvents.AMETHYST_BLOCK_CHIME,2);
+    }
+    private static void tick(ServerPlayer p) {
+        if(p.tickCount%10!=0) return;
+        if(!p.isShiftKeyDown() && state(p).getBoolean("sneeze")) { state(p).remove("sneeze"); NicheTicks.sneeze(p); }
+        if(active(p,"compress") || active(p,"bound")) p.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
+        if(has(p,"spellshock.hackles")) for(Projectile bolt:near(p,Projectile.class,12))
+            if((bolt instanceof AbstractHurtingProjectile || bolt instanceof ThrownPotion)
+                    && bolt.getDeltaMovement().dot(p.position().subtract(bolt.position()))>0
+                    && p.getLookAngle().dot(bolt.position().subtract(p.position()))<0 && ready(p,"hackles",30))
+                sound(p,SoundEvents.AMETHYST_BLOCK_CHIME,2);
+        if(p.tickCount%40!=0) return;
+        if(has(p,"afterglow.count_the_ticks") && p.getDeltaMovement().horizontalDistanceSqr()<.001) {
+            int units=GeigerCounterItem.units(GeigerCounterItem.dose(p));
+            if(units>0) { sound(p,SoundEvents.UI_BUTTON_CLICK.value(),Math.min(2,.5f+units*.05f));
+                Cue.show(p,p.blockPosition(),new ItemStack(Items.REDSTONE),units); }
+        }
+        if(p.isSleeping() && has(p,"recovery.sleep_it_off") && ExileBody.mendWounds(p)>0) p.stopSleepInBed(true,true);
+        if(has(p,"warding.bedside_watch") && p.isShiftKeyDown()) for(var friend:near(p,ServerPlayer.class,4))
+            if(friend.isSleeping() && Fellows.sameParty(p,friend)) ExileBody.mendWounds(friend);
+    }
+}

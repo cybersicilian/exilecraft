@@ -2,7 +2,7 @@
   "parent": "minecraft:block/orientable",
   "textures": {
     "top": "minecraft:block/anvil",
-    "front": "minecraft:block/hopper_top",
+    "front": "exile_core:block/stations/grab_blade",
     "side": "minecraft:block/blast_furnace_side"
   }
 }

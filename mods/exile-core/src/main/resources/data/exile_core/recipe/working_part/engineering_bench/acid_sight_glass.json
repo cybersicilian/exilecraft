@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "ABA",
+    "BCB",
+    "DAD"
+  ],
+  "key": {
+    "C": {
+      "item": "exile_core:sapphire_glass"
+    },
+    "A": {
+      "item": "exile_core:lead_wire"
+    },
+    "B": {
+      "item": "exile_core:lead_glass"
+    },
+    "D": {
+      "item": "exile_core:silver_gear"
+    }
+  },
+  "result": {
+    "id": "exile_core:acid_sight_glass",
+    "count": 1
+  }
+}

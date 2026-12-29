@@ -36,6 +36,15 @@ class StorageRulesTest {
     }
 
     @Test
+    void crateHoldsAQuarterOfTheActualStack() {
+        assertEquals(64, Stockpiles.crateCapacity(256));
+        assertEquals(16, Stockpiles.crateCapacity(64));
+        assertEquals(4, Stockpiles.crateCapacity(16));
+        assertEquals(2, Stockpiles.crateCapacity(10));
+        assertEquals(1, Stockpiles.crateCapacity(1));
+    }
+
+    @Test
     void stockpileSizeFollowsConstruction() {
         assertEquals(new Stockpiles.Size(0, 5, 2), Stockpiles.sizeFor(Stockpiles.DEFAULT_SIZES, 0));
         assertEquals(3, Stockpiles.sizeFor(Stockpiles.DEFAULT_SIZES, 7).maxHeight());

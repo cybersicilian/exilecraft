@@ -17,9 +17,9 @@ import net.minecraft.nbt.Tag;
 
 /**
  * What the Ledger's Herbarium and Lapidary show, built on the server as {@link BestiaryView} is: only the pages the
- * player has studied, on each only what its stage has revealed, and how many each book has room for.
+ * player has studied, on each only what its stage has revealed, and the name keys for exact searches of locked pages.
  */
-public record SpecimenView(List<Page> pages, Map<Book, Integer> totals) {
+public record SpecimenView(List<Page> pages, Map<Book, Integer> totals, Map<Book, List<String>> locked) {
     /**
      * One studied plant or mineral.
      *
@@ -32,7 +32,7 @@ public record SpecimenView(List<Page> pages, Map<Book, Integer> totals) {
         public boolean shows(Field f) { return shown.contains(f); }
     }
 
-    public static final SpecimenView EMPTY = new SpecimenView(List.of(), Map.of());
+    public static final SpecimenView EMPTY = new SpecimenView(List.of(), Map.of(), Map.of());
 
     public List<Page> pages(Book book) { return pages.stream().filter(p -> p.kind.book() == book).toList(); }
 
@@ -67,6 +67,7 @@ public record SpecimenView(List<Page> pages, Map<Book, Integer> totals) {
         CompoundTag out = new CompoundTag();
         out.put("pages", list);
         totals.forEach((book, n) -> out.putInt(book.id(), n));
+        locked.forEach((book, ids) -> out.put("locked_" + book.id(), strings(ids)));
         return out;
     }
 
@@ -79,8 +80,12 @@ public record SpecimenView(List<Page> pages, Map<Book, Integer> totals) {
                     strings(t.getList("look", Tag.TAG_STRING)), t.getString("gem"), strings(t.getList("parts", Tag.TAG_STRING))));
         }
         Map<Book, Integer> totals = new EnumMap<>(Book.class);
-        for (Book book : Book.values()) totals.put(book, tag.getInt(book.id()));
-        return new SpecimenView(pages, totals);
+        Map<Book, List<String>> locked = new EnumMap<>(Book.class);
+        for (Book book : Book.values()) {
+            totals.put(book, tag.getInt(book.id()));
+            locked.put(book, strings(tag.getList("locked_" + book.id(), Tag.TAG_STRING)));
+        }
+        return new SpecimenView(pages, totals, locked);
     }
 
     private static ListTag strings(List<String> values) {

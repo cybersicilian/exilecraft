@@ -60,6 +60,35 @@ def required(root: Path) -> dict[str, dict[str, Path]]:
     return dict(jars)
 
 
+def tool_resources(root: Path, version: str) -> dict[str, dict[str, Path]]:
+    """Generated handheld drops the named Tinkers slots before baking (#3781)."""
+    source = root / "mods/exile-tinkers/src/main/resources"
+    assets = {}
+    for path in (source / "assets/exile_tinkers/models/item").rglob("*.json"):
+        model = json.loads(path.read_bytes())
+        if model.get("loader") != "tconstruct:tool":
+            continue
+        parent = model.get("parent", "").removeprefix("minecraft:")
+        if parent in ("item/handheld", "item/handheld_rod", "item/generated", "builtin/generated"):
+            raise ValueError(f"{path} loses named tool layers during item generation")
+        if parent != "neoforge:item/default-tool":
+            continue
+        layers = [model["textures"][part["name"]] for part in model["parts"]]
+        if not any(layer.startswith("exile_tinkers:") for layer in layers):
+            continue
+        assets[path.relative_to(source).as_posix()] = path
+        for layer in layers:
+            if layer.startswith("exile_tinkers:"):
+                key = "assets/" + layer.replace(":", "/textures/") + ".png"
+                assets[key] = source / key
+
+    # Pin the .9 inventory even if a model disappears from both source and package.
+    names = "".join(name + "\n" for name in sorted(assets)).encode()
+    if version == NIGHTLY_9 and hashlib.sha256(names).hexdigest() != TOOL_PATHS_9:
+        raise ValueError("Nightly .9 requires the 102 tool models and 43 layer sprites from 0eec133e16")
+    return {"exile_tinkers.jar": assets}
+
+
 def advancement_resources(root: Path) -> dict[str, dict[str, Path]]:
     """The server supplies the tree, including icons, to the Ledger. Use the generated tab inventory."""
     jars = defaultdict(dict)
@@ -100,6 +129,9 @@ def verify(pack: ZipFile, expected: dict[str, dict[str, Path]], side: str = "cli
 # Nightly .7 (#3726), reviewed at bd6d26408d. Hash the sorted, LF-terminated
 # resource names so even a same-size substitution in the recipe tables fails.
 NIGHTLY_7 = "0.1.0-alpha.20261227.7"
+NIGHTLY_8 = "0.1.0-alpha.20261227.8"
+NIGHTLY_9 = "0.1.0-alpha.20261227.9"
+TOOL_PATHS_9 = "70144f39d1b6ae24c4c713f39e5647cd3a6de66bcb41fd938d448832f4bd567a"
 REVIEWED_PATHS = "400a2c74dc858f19b88c56b08ebf8ed87af7ec0fc3706d794c2606ba3b92edc7"
 
 
@@ -117,7 +149,13 @@ def verify_archive(path: Path) -> str:
     expected = required(ROOT)
     with path.open("rb") as archive, ZipFile(archive) as pack:
         version = json.loads(pack.read("modrinth.index.json"))["versionId"]
+        if version == NIGHTLY_9:
+            sys.path.insert(0, str(ROOT / "launcher/delivery"))
+            from pack_version import verify_inventory
+            verify_inventory(version, pack)
         layers = heirloom_count(version, expected["exile_legends.jar"])
+        if version not in (NIGHTLY_7, NIGHTLY_8):
+            expected["exile_tinkers.jar"].update(tool_resources(ROOT, version)["exile_tinkers.jar"])
         total = verify(pack, expected)
         # Keep the historical .7 check independent of later advancement data.
         advancement_count = 0

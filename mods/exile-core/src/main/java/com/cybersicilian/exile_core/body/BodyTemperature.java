@@ -156,7 +156,7 @@ public final class BodyTemperature {
         BlockPos at = p.blockPosition();
         long now = level.getGameTime();
         boolean fire = fireNear(level, at);
-        if (p.isInWaterRainOrBubble()) s.wet = WET_STEPS;
+        if (p.isInWaterRainOrBubble() && (p.isInWaterOrBubble() || !com.cybersicilian.exile_core.skills.FieldCraft.waxed(p))) s.wet = WET_STEPS;
         else if (s.wet > 0) s.wet = Math.max(0, s.wet - (fire ? 3 : 1));
         double air = RoomClimates.nearby(level, at, level.canSeeSky(at)).tempC();
         BodyHeat.Inputs in = new BodyHeat.Inputs(air, layers(p), fire,

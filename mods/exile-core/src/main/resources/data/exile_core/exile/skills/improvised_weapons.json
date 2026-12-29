@@ -48,16 +48,16 @@
           "name": "Chair Leg",
           "text": "break a chair for a club",
           "level": 5,
-          "needs": "a chair",
-          "how": "Crouch and break a chair."
+          "needs": "a wooden chair",
+          "how": "Alt + Use · Break the chair into a club."
         },
         {
           "id": "fling_a_drink",
           "name": "Fling a Drink",
           "text": "throw your drink in a foe's face",
           "level": 10,
-          "needs": "a drink",
-          "how": "Use a drink on a foe."
+          "needs": "a bottle and a foe",
+          "how": "Alt + Use · Splash your drink in its face."
         },
         {
           "id": "broken_bottle",

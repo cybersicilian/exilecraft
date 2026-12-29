@@ -45,8 +45,8 @@
           "name": "False Bottom",
           "text": "fit a second floor in a barrel or crate that holds one stack unseen",
           "level": 5,
-          "needs": "planks",
-          "how": "Use planks on a barrel or crate."
+          "needs": "a barrel or crate and off-hand planks",
+          "how": "Alt + Use · Fit a private compartment. Use empty-handed to retrieve."
         },
         {
           "id": "lantern_code",
@@ -54,7 +54,7 @@
           "text": "flash a lantern to tell a waiting partner it is safe",
           "level": 10,
           "needs": "a lantern",
-          "how": "Crouch and use a lantern."
+          "how": "Alt + Use · Flash the all-clear to nearby allies."
         },
         {
           "id": "nothing_to_see",

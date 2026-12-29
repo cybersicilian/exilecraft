@@ -31,6 +31,46 @@ A count of zero means the recording did not attribute a sample to the file in th
   worn gear lookups in factories before changing those features. Compare control and treatment
   with equal movement, visibility and sound sources. Preserve flight checks and culling behavior.
 
+## Published .8 coverage
+
+The .7 worksheet remains the source for the recorded samples. For .8, compare the
+client manifest (SHA-256 starting 69531844ea99) with the .7 control (5724fe596b2b)
+by path and digest. Include both downloaded files and overrides. Compare the
+server file map (b6d3eb72a060) separately. Of 435 client and 385 server files,
+379 match across sides. The result is 441 distinct archives at 439 paths.
+
+* Carry forward the static inventory for 420 equal client hashes and three
+  server-only pins verified against the pack index (Chunky, Simple Backups, Async).
+  Keep server profiling separate. Twelve older client paths are absent in .8.
+* Verify each of the other 18 archives against its side's digest. Run
+  `mod_costs.scan` on the embedded bytes, including nested libraries. The server
+  variants of Commons and Wilderness have four and one additional class entries
+  respectively. Writer is server-only. Test their sync and startup on the server.
+* The 15 changed or new client files are grouped below. Keep the stock behavior
+  until a load trace identifies a live cost. Old sample weights do not transfer.
+
+| Client files | Check first |
+|---|---|
+| Core, Compat, Wilderness, Tinkers | Model loading and reload. Core alone has 4,826 model files and 1,464 blockstate files. Tinkers has 15,009 texture files. |
+| Frontier, Legends, SCP, Tide | Measure texture residency and entity first use. Frontier's PNG dimensions imply 266.74 MiB at RGBA8 if all decoded together. Check base, glow and cracks separately. |
+| decor-audit, native-audit | Verify replacement block and item variants on reload. Together they contain 323 model files and 218 blockstate files. |
+| Command, Commons, Early Window, HBM, Satiscraftory | Record class loading through title and first use. Keep registration order and early initialization intact. |
+
+Across all client files the inventory counts 181,912 class entries, 138,753 model
+files, 31,524 blockstate files and 117,454 texture PNGs. These are archive counts.
+They exclude generated assets and do not establish live classes, state instances,
+model retention, visual parity or memory savings.
+
+Chipped 4.0.2 has 6,981 blockstate and 16,832 model files. Only 39 model files
+define elements. Match a single unnamed variant specifying only a model, no
+other blockstate keys, and an item file containing only that model as parent.
+Of 4,092 such pairs, 3,729 use cube_all with **3,729 distinct texture maps**.
+Another 1,427 blockstate files use Athena loaders. Avoid merging by parent or
+assuming every file produces unique geometry. Check whether block and item
+bakes coexist and have equal transforms, render metadata and sprites first.
+See [the registration comparison](state-memory.md#sharing-registration-factory-classes)
+for the matched .8 class trial.
+
 ## Client patches
 
 Use [Optimizations](launcher-optimizations.md) to turn one control off and relaunch for comparison.

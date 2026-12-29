@@ -13,7 +13,7 @@
     ],
     "limit": 5,
     "keys": {
-      "H": "exile_core:lead_bricks",
+      "H": ["chemlib:lead_metal_block", "exile_core:lead_bricks"],
       "B": "minecraft:copper_block",
       "F": "minecraft:iron_block",
       "G": "minecraft:daylight_detector",

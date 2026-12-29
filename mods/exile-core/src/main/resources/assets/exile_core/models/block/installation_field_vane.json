@@ -1,0 +1,10 @@
+{
+  "parent": "exile_core:block/installation/lens",
+  "textures": {
+    "shell": "exile_core:formed/star/dark_ceramic",
+    "rim": "exile_core:formed/star/gilt_corner",
+    "plate": "exile_core:block/mechanisms/installation_field_vane",
+    "meter": "exile_core:block/installation/lens",
+    "particle": "exile_core:formed/star/dark_ceramic"
+  }
+}

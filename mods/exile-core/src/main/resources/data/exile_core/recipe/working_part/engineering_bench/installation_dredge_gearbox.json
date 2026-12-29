@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "ABA",
+    "BCB",
+    " A "
+  ],
+  "key": {
+    "C": {
+      "tag": "c:plates/electrum"
+    },
+    "A": {
+      "item": "exile_core:steel_gear"
+    },
+    "B": {
+      "item": "create:shaft"
+    }
+  },
+  "result": {
+    "id": "exile_core:installation_dredge_gearbox",
+    "count": 1
+  }
+}

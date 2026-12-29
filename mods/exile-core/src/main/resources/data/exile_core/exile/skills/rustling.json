@@ -53,8 +53,8 @@
           "name": "Rebrand",
           "text": "change an animal's brand to yours",
           "level": 10,
-          "needs": "a branding iron",
-          "how": "Use a hot iron on a branded animal."
+          "needs": "shears",
+          "how": "Alt + Use · Replace a stock notch. This does not transfer tame ownership."
         },
         {
           "id": "quiet_gate",

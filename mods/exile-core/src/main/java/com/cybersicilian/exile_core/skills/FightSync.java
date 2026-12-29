@@ -40,8 +40,10 @@ public record FightSync(List<String> perks) implements CustomPacketPayload {
             com.cybersicilian.exile_core.reading.ReadingPerks.SQUINT, com.cybersicilian.exile_core.reading.ReadingPerks.BOOKMARK,
             NavigationPerks.STAR_BEARING, NavigationPerks.BACK_BEARING, ObservationPerks.LONG_LOOK,
             Precision.RULE_OF_THUMB, Precision.DEAD_RECKONING,
+            com.cybersicilian.exile_core.body.TreatmentItem.SPLINT_SELF,
             Senses.GUT_FEELING, Senses.PINS_AND_NEEDLES, Senses.BODY_CLOCK,
             com.cybersicilian.exile_core.stamina.Stamina.LEDGE_HANG,
+            "agility.skid_stop", "agility.handrail", "agility.kip_up", "archery.pick_the_shaft", "getting_ambushed.over_the_shoulder", "photography.frame_up", "photography.self_portrait", "skating.snowplough", "swimming.tread_water",
             TradePerks.SHARP_EYE, HuntingPerks.TROPHY_SCORE,
             com.cybersicilian.exile_core.food.EatingPerks.SNIFF);
 

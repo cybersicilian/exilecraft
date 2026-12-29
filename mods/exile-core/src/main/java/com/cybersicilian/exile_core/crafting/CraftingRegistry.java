@@ -172,6 +172,10 @@ public final class CraftingRegistry {
                         }))
                 .playToClient(RackPayloads.Cards.TYPE, RackPayloads.Cards.CODEC,
                         (msg, ctx) -> ctx.enqueueWork(() -> CraftingClient.openRack(msg)))
+                .playToServer(GridPlacement.TYPE, GridPlacement.CODEC,
+                        (msg, ctx) -> ctx.enqueueWork(() -> {
+                            if (ctx.player() instanceof ServerPlayer sp) msg.apply(sp);
+                        }))
                 .playToServer(RackPayloads.Pick.TYPE, RackPayloads.Pick.CODEC,
                         (msg, ctx) -> ctx.enqueueWork(() -> {
                             if (ctx.player() instanceof ServerPlayer sp) RecipeRack.pick(sp, msg);

@@ -1,0 +1,414 @@
+package com.cybersicilian.exile_core.skills;
+
+import com.cybersicilian.exile_core.character.Characters;
+import com.cybersicilian.exile_core.company.Fellows;
+import com.cybersicilian.exile_core.cue.Cue;
+import java.util.*;
+import net.minecraft.core.*;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.*;
+import net.minecraft.tags.*;
+import net.minecraft.world.Container;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.effect.*;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.animal.*;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.*;
+import net.minecraft.world.item.*;
+import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.*;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.living.*;
+import net.neoforged.neoforge.event.entity.player.*;
+import static com.cybersicilian.exile_core.skills.PerkAction.*;
+import com.cybersicilian.exile_core.calendar.WorldCalendar;
+import com.cybersicilian.exile_core.body.*;
+import com.cybersicilian.exile_core.house.Houses;
+import com.cybersicilian.exile_core.lockpick.Locks;
+import net.minecraft.world.level.saveddata.SavedData;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.neoforged.neoforge.event.tick.LevelTickEvent;
+import net.neoforged.neoforge.event.level.BlockEvent;
+import net.neoforged.neoforge.event.level.ExplosionEvent;
+
+public final class FieldMarks extends SavedData {
+    final Map<Long,CompoundTag> sites=new HashMap<>();
+    static FieldMarks get(ServerLevel l) {
+        return l.getDataStorage().computeIfAbsent(new Factory<>(FieldMarks::new,FieldMarks::load,null),"exile_perk_sites");
+    }
+    private static FieldMarks load(CompoundTag n,HolderLookup.Provider reg) {
+        var data=new FieldMarks();
+        for(var entry:n.getList("sites",10)) {
+            CompoundTag t=(CompoundTag)entry;
+            data.sites.put(t.getLong("pos"),t);
+        }
+        return data;
+    }
+    @Override public CompoundTag save(CompoundTag n,HolderLookup.Provider reg) {
+        ListTag tags=new ListTag(); sites.values().forEach(t->tags.add(t.copy())); n.put("sites",tags); return n;
+    }
+    public static boolean markedAt(ServerLevel l,BlockPos b,String kind) {
+        var t=get(l).sites.get(b.asLong());
+        return t!=null && kind.equals(t.getString("kind"));
+    }
+    static boolean place(PerkAction c,String kind,int cost,long duration) {
+        if(!c.edit() || c.h.getCount()<cost || Locks.keepsOut(c.l,c.b,c.p)) return false;
+        var data=get(c.l);
+        if(data.sites.size()>=4096 || data.sites.containsKey(c.b.asLong())) return false;
+        CompoundTag t=new CompoundTag();
+        t.putLong("pos",c.b.asLong()); t.putString("kind",kind); t.putString("block",name(c.s));
+        t.putUUID("owner",Characters.id(c.p)); t.putString("label",label(c.h));
+        t.putLong("end",c.now+duration);
+        data.sites.put(c.b.asLong(),t); data.setDirty();
+        if(cost>0) c.h.shrink(cost);
+        Cue.mark(c.p,c.b); return true;
+    }
+    static void init() {
+        NeoForge.EVENT_BUS.addListener(FieldMarks::tick);
+        NeoForge.EVENT_BUS.addListener(FieldMarks::blast);
+        NeoForge.EVENT_BUS.addListener(FieldMarks::clear);
+        NeoForge.EVENT_BUS.addListener(FieldMarks::drops);
+        NeoForge.EVENT_BUS.addListener(FieldMarks::trample);
+        NeoForge.EVENT_BUS.addListener(FieldMarks::readSite);
+        Grounding.source(p->active(p,"earth"));
+        add("afterglow.trefoil", "yellow dye", "Paint a radiation warning.",
+                c -> c.edit() && c.h.is(Items.YELLOW_DYE) && GeigerCounterItem.dose(c.p)>0, c -> place(c,"trefoil",1,240000));
+        add("architect.swap_out", "a building block in your home", "Swap ordinary solid blocks.",
+                c -> c.edit() && c.h.getItem() instanceof BlockItem && Houses.inHome(c.p,c.b), c -> swap(c));
+        add("arson.candle_timer", "candle on straw or hay", "Set the tinder alight in one minute.",
+                c -> c.edit() && c.hand(".*candle") && c.at(".*(straw|hay_block)") && c.l.isEmptyBlock(c.b.above()), c -> place(c,"timer",1,1200));
+        add("bushcraft.lean_to", "three sticks", "Prop a lean-to against a tree.",
+                c -> c.edit() && c.s.is(BlockTags.LOGS) && c.h.is(Items.STICK), c -> roof(c));
+        add("bushcraft.fire_reflector", "two logs", "Reflect a campfire’s warmth.",
+                c -> c.edit() && CampfireBlock.isLitCampfire(c.s) && c.h.is(ItemTags.LOGS), c -> place(c,"reflect",2,48000));
+        add("corrosion.neutralise", "ash or lime", "Neutralise acid underfoot.",
+                c -> c.edit() && c.at(".*acid.*") && c.hand(".*(ash|lime)|bone_meal") && !c.s.hasBlockEntity(), c -> { if(!c.l.setBlockAndUpdate(c.b,Blocks.CLAY.defaultBlockState())) return false; c.h.shrink(1); return true; });
+        add("cursed.salt_line", "salt", "Ward a threshold against cursed items.",
+                c -> c.edit() && c.h.is(com.cybersicilian.exile_core.chemistry.SaltLine.SALTS), c -> place(c,"salt",1,24000));
+        add("farming.mulch", "straw or leaves", "Mulch farmland.",
+                c -> c.edit() && c.s.is(Blocks.FARMLAND) && (c.h.is(ItemTags.LEAVES) || c.hand("wheat|.*straw")), c -> place(c,"mulch",1,72000));
+        add("farming.line_tag", "a named tag", "Label a crop and its seed drops.",
+                c -> c.edit() && c.s.is(BlockTags.CROPS) && c.h.is(Items.NAME_TAG) && c.h.has(DataComponents.CUSTOM_NAME), c -> place(c,"line",1,96000));
+        add("farming.sprout_test", "a seed and off-hand cloth by water", "Read the sprouting crop and its traits.",
+                c -> c.hand(".*seeds") && c.off(".*(cloth|wool|paper)") && FieldCraft.byWater(c), c -> {
+            var crop=c.h.getItem() instanceof BlockItem i?i.getBlock().getName().getString():label(c.h);
+            return c.say(crop+" · "+label(c.h)+" · "+c.h.getComponentsPatch().toString().substring(0,Math.min(80,c.h.getComponentsPatch().toString().length())));
+        });
+        add("farming.winter_pruning", "shears in winter", "Prune dormant fruiting leaves.",
+                c -> c.edit() && c.s.is(BlockTags.LEAVES) && c.h.is(Items.SHEARS) && winter(c.l), c -> place(c,"prune",0,2400000));
+        add("farming.picking_ladder", "a ladder", "Reach the ripe crown from a ladder.",
+                c -> c.p.onClimbable() && c.block, c -> pick(c));
+        add("fencing.chalk_sign", "chalk or white dye", "Leave a sign by the fence.",
+                c -> c.edit() && c.hand(".*chalk|white_dye") && near(c.p,Mob.class,14).stream().anyMatch(PerkAction::town), c -> place(c,"fence",1,168000));
+        add("foraging.leave_the_root", "", "Leave a root when picking a wild flower.",
+                c -> c.edit() && c.s.is(BlockTags.SMALL_FLOWERS), c -> root(c));
+        add("foraging.turn_a_stone", "a loose stone or fallen log", "Turn over the cover to flush a critter.",
+                c -> c.edit() && c.at(".*(pebble|loose_stone|log)"), c -> { if(!place(c,"turned",0,24000)) return false; return EntityType.SILVERFISH.spawn(c.l,c.b.above(),MobSpawnType.TRIGGERED)!=null; });
+        add("foraging.pitch_glue", "knife or axe", "Tap conifer bark, then return with a wooden tool.",
+                c -> c.edit() && c.at(".*(spruce|pine|fir).*log"), c -> pitch(c));
+        add("gardening.weed_mat", "sacking or wool", "Suppress weeds at a plant.",
+                c -> c.edit() && c.hand(".*(sack|wool|burlap)") && (c.s.is(BlockTags.CROPS) || c.s.is(BlockTags.FLOWERS)), c -> place(c,"mat",1,96000));
+        add("gardening.stake", "stick", "Stake a flower upright.",
+                c -> c.edit() && c.h.is(Items.STICK) && c.s.is(BlockTags.FLOWERS), c -> place(c,"stake",1,96000));
+        add("grounding.wet_finger", "wet empty hand", "Check a wire without touching it.",
+                c -> c.h.isEmpty() && c.at(".*(wire|cable|redstone).*") && (c.p.isInWaterRainOrBubble() || FieldCraft.byWater(c)), c -> c.show(new ItemStack(c.l.hasNeighborSignal(c.b) || c.s.getSignal(c.l,c.b,Direction.UP)>0 ? Items.REDSTONE_TORCH:Items.STICK)));
+        add("grounding.earth_stake", "a lightning rod", "Ground the area.",
+                c -> c.edit() && c.h.is(Items.LIGHTNING_ROD), c -> place(c,"ground",1,168000));
+        add("hosting.lay_the_table", "a bowl", "Set a place for a guest.",
+                c -> c.edit() && c.h.is(Items.BOWL), c -> place(c,"seat",1,12000));
+        add("hosting.light_in_the_window", "a candle", "Invite visitors at a window.",
+                c -> c.edit() && c.hand(".*candle") && c.at(".*glass.*"), c -> place(c,"window",1,12000));
+        add("husbandry.bait_hive", "honeycomb and empty hive", "Prepare a bait hive for spring.",
+                c -> c.edit() && c.h.is(Items.HONEYCOMB) && c.l.getBlockEntity(c.b) instanceof net.minecraft.world.level.block.entity.BeehiveBlockEntity hive && hive.isEmpty(), c -> place(c,"hive",1,4800000));
+        add("hydrology.puddle_clay", "clay", "Line a water channel bank.",
+                c -> c.edit() && c.h.is(Items.CLAY_BALL) && FieldCraft.byWater(c) && c.s.is(BlockTags.DIRT), c -> { if(!c.l.setBlockAndUpdate(c.b,Blocks.CLAY.defaultBlockState())) return false; c.h.shrink(1); return true; });
+        add("licking.lick_and_stick", "paper", "Stick a note to a wall.",
+                c -> c.edit() && c.h.is(Items.PAPER), c -> place(c,"paper",1,240000));
+        add("masonry.scribe_a_line", "chisel or flint", "Score a straight break along the stone.",
+                c -> c.edit() && c.hand("flint|.*chisel") && c.s.is(BlockTags.MINEABLE_WITH_PICKAXE), c -> score(c));
+        add("napping.forty_winks", "a wall", "Rest against the wall.",
+                c -> c.p.horizontalCollision, c -> c.buff("nap",200));
+        add("napping.hammock", "two strings", "Rest between trees.",
+                c -> c.edit() && c.s.is(BlockTags.LOGS) && c.h.is(Items.STRING), c -> hammock(c));
+        add("property.to_let", "a sign", "Offer a vacant home for inspection.",
+                c -> c.edit() && c.hand(".*sign") && Houses.inHome(c.p,c.b), c -> place(c,"vacant",1,24000));
+        add("siegecraft.sponge_the_bore", "wet sponge", "Swab a cannon for its next charge.",
+                c -> c.edit() && c.at(".*(cannon|mortar).*") && c.h.is(Items.WET_SPONGE), c -> place(c,"sponge",0,1200));
+        add("siegecraft.lay_the_gun", "a cannon", "Sight along the barrel.",
+                c -> c.at(".*(cannon|mortar).*"), c -> { line(c.p,c.b.getCenter(),c.b.getCenter().add(c.p.getLookAngle().scale(32))); return true; });
+        add("siegecraft.tamping", "earth", "Tamp the exposed side of a charge.",
+                c -> c.edit() && c.at(".*(tnt|charge|bomb).*") && c.h.is(ItemTags.DIRT), c -> tamp(c));
+        add("siegecraft.gabions", "dirt and off-hand basket or bowl", "Build a blast shield.",
+                c -> c.edit() && c.h.is(ItemTags.DIRT) && c.off(".*basket|bowl"), c -> wall(c,Blocks.PACKED_MUD,"gabion"));
+        add("siegecraft.stakes", "sticks", "Set a row of stakes.",
+                c -> c.edit() && c.h.is(Items.STICK), c -> stakes(c));
+        add("snowball_fights.stockpile", "snowballs", "Set a pile. Return with an empty hand to take it.",
+                c -> c.edit() && (c.h.is(Items.SNOWBALL) || markedAt(c.l,c.b,"snow")), c -> snow(c));
+        add("snowball_fights.snow_fort", "four snowballs", "Build a snow wall.",
+                c -> c.edit() && c.h.is(Items.SNOWBALL) && c.h.getCount()>=4, c -> wall(c,Blocks.SNOW_BLOCK,"fort"));
+        add("teaching.chalkboard", "named paper", "Pin a lesson to a board.",
+                c -> c.edit() && c.h.is(Items.PAPER) && c.h.has(DataComponents.CUSTOM_NAME) && (c.s.is(BlockTags.PLANKS) || c.at(".*board")), c -> place(c,"lesson",1,168000));
+        add("trapfinding.wedge", "iron nugget", "Wedge a pressure plate.",
+                c -> c.edit() && c.s.is(BlockTags.PRESSURE_PLATES) && c.h.is(Items.IRON_NUGGET), c -> place(c,"wedge",1,12000));
+        add("undertaking.flowers", "a flower", "Protect the grave.",
+                c -> c.edit() && c.h.is(ItemTags.FLOWERS), c -> place(c,"flowers",1,168000));
+        add("warding.chalk_line", "chalk or white dye", "Draw a ward against crawling things.",
+                c -> c.edit() && c.hand(".*chalk|white_dye"), c -> place(c,"chalk",1,24000));
+        add("wayfarer.milestone", "flint or a chisel", "Mark the distance from the last town.",
+                c -> c.edit() && c.hand("flint|.*chisel") && c.s.is(BlockTags.MINEABLE_WITH_PICKAXE) && c.data.contains("town"), c -> milestone(c));
+    }
+
+    static boolean winter(ServerLevel l) { return WorldCalendar.date(l.getServer()).month()>=9; }
+    static boolean swap(PerkAction c) {
+        var next=((BlockItem)c.h.getItem()).getBlock().defaultBlockState();
+        if(c.s.hasBlockEntity() || next.hasBlockEntity()
+                || c.s.getDestroySpeed(c.l,c.b)<0 || !c.s.isCollisionShapeFullBlock(c.l,c.b)
+                || !next.isCollisionShapeFullBlock(c.l,c.b) || !next.canSurvive(c.l,c.b)
+                || c.s.getBlock().asItem()==Items.AIR || c.s.requiresCorrectToolForDrops()
+                || c.s.getBlock() instanceof FallingBlock || next.getBlock() instanceof FallingBlock
+                || c.s.getBlock().getClass()!=Block.class || next.getBlock().getClass()!=Block.class) return false;
+        return c.l.setBlockAndUpdate(c.b,next) && c.make(new ItemStack(c.s.getBlock()));
+    }
+    static boolean roof(PerkAction c) {
+        var pos=c.b.relative(c.face);
+        if(!allowed(c.p,pos) || !c.l.isEmptyBlock(pos) || c.h.getCount()<3) return false;
+        if(!c.l.setBlockAndUpdate(pos,Blocks.OAK_SLAB.defaultBlockState())) return false;
+        c.h.shrink(3); return true;
+    }
+    static boolean hammock(PerkAction c) {
+        for(var pos:BlockPos.betweenClosed(c.b.offset(-4,0,-4),c.b.offset(4,0,4)))
+            if(pos.distSqr(c.b)>=9 && c.l.getBlockState(pos).is(BlockTags.LOGS) && c.h.getCount()>=2) {
+                line(c.p,pos.getCenter(),c.b.getCenter()); c.h.shrink(2); return c.buff("nap",400);
+            }
+        return false;
+    }
+    static boolean pick(PerkAction c) {
+        int n=0;
+        for(var pos:BlockPos.betweenClosed(c.b.offset(-3,-1,-3),c.b.offset(3,4,3))) {
+            var s=c.l.getBlockState(pos);
+            if(!allowed(c.p,pos) || !name(s).matches(".*(fruit|apple|pear|cherry|berr).*")) continue;
+            if(s.hasProperty(BlockStateProperties.BERRIES) && s.getValue(BlockStateProperties.BERRIES)) {
+                CaveVines.use(c.p,s,c.l,pos); n++;
+            } else if(s.getBlock() instanceof SweetBerryBushBlock && s.getValue(SweetBerryBushBlock.AGE)==3) {
+                c.l.setBlockAndUpdate(pos,s.setValue(SweetBerryBushBlock.AGE,1)); give(c.p,new ItemStack(Items.SWEET_BERRIES,2)); n++;
+            } else if(!s.hasBlockEntity() && !s.is(BlockTags.LOGS) && !s.is(BlockTags.LEAVES) && name(s).endsWith("_fruit")
+                    && c.p.gameMode.destroyBlock(pos.immutable())) n++;
+        } return n>0;
+    }
+    static boolean root(PerkAction c) {
+        var sites=get(c.l);
+        if(sites.sites.containsKey(c.b.asLong()) || sites.sites.size()>=4096 || !c.p.gameMode.destroyBlock(c.b)) return false;
+        if(!place(c,"root",0,48000)) return false;
+        get(c.l).sites.get(c.b.asLong()).putString("crop",BuiltInRegistries.BLOCK.getKey(c.s.getBlock()).toString()); return true;
+    }
+    static boolean pitch(PerkAction c) {
+        var m=get(c.l); var t=m.sites.get(c.b.asLong());
+        if(t==null) return (c.hand(".*knife") || c.h.is(ItemTags.AXES)) && place(c,"resin",0,24000);
+        if(!markedAt(c.l,c.b,"resin") || t.getLong("end")>c.now || !c.hand("wooden_.*") || !c.h.isDamaged()) return false;
+        m.sites.remove(c.b.asLong()); m.setDirty();
+        c.h.setDamageValue(Math.max(0,c.h.getDamageValue()-12)); return true;
+    }
+    static boolean score(PerkAction c) {
+        var dir=c.p.getDirection().getClockWise();
+        int n=0;
+        for(int i=-1;i<=1;i++) {
+            var pos=c.b.relative(dir,i);
+            if(c.l.getBlockState(pos).equals(c.s) && allowed(c.p,pos) && !c.s.hasBlockEntity()
+                    && c.s.getDestroySpeed(c.l,pos)>=0 && c.p.hasCorrectToolForDrops(c.s)
+                    && c.p.gameMode.destroyBlock(pos)) n++;
+        }
+        return n>0;
+    }
+    static boolean milestone(PerkAction c) {
+        if(!place(c,"milestone",0,480000)) return false;
+        get(c.l).sites.get(c.b.asLong()).putString("label",Math.round(Math.sqrt(c.b.distSqr(BlockPos.of(c.data.getLong("town")))))+" m"); return true;
+    }
+    static boolean snow(PerkAction c) {
+        if(!markedAt(c.l,c.b,"snow")) {
+            if(!place(c,"snow",1,24000)) return false;
+            get(c.l).sites.get(c.b.asLong()).putInt("count",1+c.h.getCount()); c.h.setCount(0);
+        } else {
+            var m=get(c.l); var pile=m.sites.remove(c.b.asLong()); m.setDirty();
+            give(c.p,new ItemStack(Items.SNOWBALL,pile.getInt("count")));
+        } return true;
+    }
+    static boolean stakes(PerkAction c) {
+        if(c.h.getCount()<3 || !place(c,"stakes",3,24000)) return false;
+        get(c.l).sites.get(c.b.asLong()).putInt("dir",c.p.getDirection().get2DDataValue()); return true;
+    }
+    static boolean wall(PerkAction c,Block material,String kind) {
+        var pos=c.b.relative(c.face);
+        if(!allowed(c.p,pos) || !c.l.isEmptyBlock(pos)) return false;
+        if(material==Blocks.PACKED_MUD && !place(c,kind,1,48000)) return false;
+        if(!c.l.setBlockAndUpdate(pos,material.defaultBlockState())) return false;
+        if(material==Blocks.SNOW_BLOCK) c.h.shrink(4); else c.o.shrink(1); return true;
+    }
+    static boolean tamp(PerkAction c) {
+        if(!place(c,"tamp",1,12000)) return false;
+        get(c.l).sites.get(c.b.asLong()).putInt("face",c.face.get3DDataValue()); return true;
+    }
+    static void blast(ExplosionEvent.Detonate e) {
+        if(!(e.getLevel() instanceof ServerLevel l)) return;
+        var at=e.getExplosion().center();
+        var blocks=e.getAffectedBlocks();
+        for(var t:get(l).sites.values()) {
+            var pos=BlockPos.of(t.getLong("pos"));
+            if(!pos.closerToCenterThan(at,16)) continue;
+            switch(t.getString("kind")) {
+                case "gabion" -> blocks.removeIf(b->b.closerThan(pos,3));
+                case "sponge" -> { if(pos.closerToCenterThan(at,2)) { blocks.clear(); e.getAffectedEntities().clear(); t.putLong("end",0); } }
+                case "tamp" -> {
+                    if(!pos.closerToCenterThan(at,2)) continue;
+                    var normal=Vec3.atLowerCornerOf(Direction.from3DDataValue(t.getInt("face")).getNormal());
+                    blocks.removeIf(b->b.getCenter().subtract(at).dot(normal)>=0);
+                    e.getAffectedEntities().removeIf(v->v.position().subtract(at).dot(normal)>=0);
+                    t.putLong("end",0);
+                }
+            }
+        }
+    }
+    // A fence is the lead attachment. Replace its drop with the exact planted spear, including wear.
+    static boolean plant(PerkAction c) {
+        var map=get(c.l);
+        BlockPos pos=c.b.above();
+        if(!allowed(c.p,pos) || map.sites.size()>=4096 || map.sites.containsKey(pos.asLong())) return false;
+        var tag=new CompoundTag();
+        tag.putString("kind","spear"); tag.putString("block","oak_fence"); tag.putLong("pos",pos.asLong());
+        tag.putLong("end",Long.MAX_VALUE); tag.put("spear",c.h.copyWithCount(1).save(c.l.registryAccess()));
+        if(!c.l.setBlockAndUpdate(pos,Blocks.OAK_FENCE.defaultBlockState())) return false;
+        map.sites.put(pos.asLong(),tag); map.setDirty(); c.h.shrink(1); return true;
+    }
+    static void drops(net.neoforged.neoforge.event.level.BlockDropsEvent e) {
+        if(!(e.getLevel() instanceof ServerLevel l)) return;
+        if(markedAt(l,e.getPos(),"spear")) {
+            var map=get(l); var site=map.sites.remove(e.getPos().asLong()); map.setDirty();
+            e.getDrops().clear();
+            var pos=e.getPos().getCenter();
+            e.getDrops().add(new ItemEntity(l,pos.x,pos.y,pos.z,ItemStack.parseOptional(l.registryAccess(),site.getCompound("spear"))));
+            return;
+        }
+        if(!markedAt(l,e.getPos(),"line")) return;
+        var t=get(l).sites.get(e.getPos().asLong());
+        for(var i:e.getDrops()) if(is(i.getItem(),".*seed.*|potato|carrot")) sign(i.getItem(),t.getString("label"));
+    }
+    static void trample(BlockEvent.FarmlandTrampleEvent e) {
+        if(e.getLevel() instanceof ServerLevel l && (markedAt(l,e.getPos(),"mulch") || markedAt(l,e.getPos().above(),"stake"))) e.setCanceled(true);
+    }
+    static void clear(BlockEvent.BreakEvent e) {
+        if(!(e.getLevel() instanceof ServerLevel l)) return;
+        var m=get(l); var t=m.sites.get(e.getPos().asLong());
+        if(t==null) return;
+        if(t.contains("hat")) Block.popResource(l,e.getPos(),ItemStack.parseOptional(l.registryAccess(),t.getCompound("hat")));
+        if(t.getString("kind").equals("snow")) Block.popResource(l,e.getPos(),new ItemStack(Items.SNOWBALL,t.getInt("count")));
+        if(!t.getString("kind").equals("line") && !t.contains("spear")) { m.sites.remove(e.getPos().asLong()); m.setDirty(); }
+    }
+    static void readSite(PlayerInteractEvent.RightClickBlock e) {
+        if(!(e.getEntity() instanceof ServerPlayer p) || e.getHand()!=InteractionHand.MAIN_HAND) return;
+        var t=get(p.serverLevel()).sites.get(e.getPos().asLong());
+        if(t==null) return;
+        switch(t.getString("kind")) {
+            case "lesson","paper","milestone" -> tell(p,p,t.getString("label"));
+            case "fence" -> Cue.show(p,e.getPos(),new ItemStack(Items.GOLD_NUGGET));
+        }
+    }
+    static void tick(LevelTickEvent.Post e) {
+        if(!(e.getLevel() instanceof ServerLevel l) || l.getGameTime()%10!=0) return;
+        var m=get(l);
+        for(var t:List.copyOf(m.sites.values())) {
+            var pos=BlockPos.of(t.getLong("pos"));
+            if(!l.hasChunkAt(pos)) {
+                if(l.getGameTime()>=t.getLong("end") && !Set.of("hat","snow","root","resin").contains(t.getString("kind"))) {
+                    m.sites.remove(pos.asLong()); m.setDirty();
+                }
+                continue;
+            }
+            if(!run(l,pos,t)) { m.sites.remove(pos.asLong()); m.setDirty(); }
+        }
+    }
+    static boolean run(ServerLevel l,BlockPos b,CompoundTag t) {
+        String k=t.getString("kind"); var s=l.getBlockState(b);
+        boolean end=l.getGameTime()>=t.getLong("end");
+        if(k.equals("root")) {
+            if(!s.isAir()) return false;
+            if(end) {
+                var crop=BuiltInRegistries.BLOCK.get(net.minecraft.resources.ResourceLocation.parse(t.getString("crop")));
+                if(crop.defaultBlockState().canSurvive(l,b)) l.setBlockAndUpdate(b,crop.defaultBlockState());
+            }
+            return !end;
+        }
+        if(k.equals("spear") && !s.is(Blocks.OAK_FENCE)) {
+            Block.popResource(l,b,ItemStack.parseOptional(l.registryAccess(),t.getCompound("spear"))); return false;
+        }
+        if(k.equals("hat") && (end || !name(s).equals(t.getString("block")))) {
+            Block.popResource(l,b.above(),ItemStack.parseOptional(l.registryAccess(),t.getCompound("hat"))); return false;
+        }
+        if(!name(s).equals(t.getString("block")) && !k.equals("tamp")) return false;
+        if(end) {
+            if(k.equals("timer") && l.isEmptyBlock(b.above()) && Characters.awake(l.getServer(),t.getUUID("owner")) instanceof ServerPlayer owner && owner.level()==l && allowed(owner,b.above()) && l.getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_DOFIRETICK))
+                l.setBlockAndUpdate(b.above(),BaseFireBlock.getState(l,b.above()));
+            if(k.equals("snow")) Block.popResource(l,b,new ItemStack(Items.SNOWBALL,t.getInt("count")));
+            return k.equals("resin");
+        }
+        switch(k) {
+            case "smoke" -> FieldSignals.smoke(l,b,t.getInt("colour"));
+            case "reflect" -> {
+                if(CampfireBlock.isLitCampfire(s)) for(ServerPlayer p:l.players()) if(Characters.is(p,t.getUUID("owner")) && p.blockPosition().closerThan(b,6))
+                    BodyTemperature.warmFor(p,40);
+            }
+            case "mulch" -> { if(s.getValue(FarmBlock.MOISTURE)<7) l.setBlockAndUpdate(b,s.setValue(FarmBlock.MOISTURE,7)); }
+            case "hive" -> {
+                if(WorldCalendar.date(l.getServer()).month()<3 && l.getBlockEntity(b) instanceof net.minecraft.world.level.block.entity.BeehiveBlockEntity hive && hive.isEmpty()) {
+                    Bee bee=EntityType.BEE.create(l);
+                    if(bee!=null) { bee.setPos(b.getCenter()); hive.addOccupant(bee); }
+                    return false;
+                }
+            }
+            case "prune" -> {
+                if(!winter(l)) { Block.popResource(l,b,new ItemStack(Items.APPLE,2)); return false; }
+            }
+            case "mat" -> {
+                if(l.getGameTime()%200==0) for(Direction d:Direction.Plane.HORIZONTAL)
+                    if(l.getBlockState(b.relative(d)).is(Blocks.SHORT_GRASS)) l.removeBlock(b.relative(d),false);
+            }
+            case "stake" -> {
+                if(!s.canSurvive(l,b)) return false;
+                for(Mob mob:l.getEntitiesOfClass(Mob.class,new AABB(b).inflate(.6)))
+                    if(mob instanceof Animal) push(mob,mob.position().subtract(b.getCenter()).multiply(1,0,1).normalize().scale(.25));
+            }
+            case "window","seat","vacant" -> {
+                if(l.getGameTime()%60==0) for(Mob m:l.getEntitiesOfClass(Mob.class,new AABB(b).inflate(12),PerkAction::town)) {
+                    if(m.distanceToSqr(b.getCenter())<3) { if(k.equals("seat")) { m.getNavigation().stop(); m.setPose(Pose.SITTING); start(m,"seated",120); } }
+                    else m.getNavigation().moveTo(b.getX()+.5,b.getY()+1,b.getZ()+.5,1);
+                    if(k.equals("seat")) break;
+                }
+            }
+            case "trefoil","ground","salt" -> {
+                for(ServerPlayer p:l.players()) if(p.blockPosition().closerThan(b,k.equals("salt")?1.6:5)) {
+                    if(k.equals("trefoil")) sound(p,SoundEvents.UI_BUTTON_CLICK.value(),1.6f);
+                    if(k.equals("ground")) start(p,"earth",20);
+                    if(k.equals("salt") && p.getInventory().items.stream().anyMatch(CurseSight::cursed))
+                        push(p,p.position().subtract(b.getCenter()).multiply(1,0,1).normalize().scale(.6));
+                }
+            }
+            case "chalk","stakes" -> {
+                Cue.motes(l,b.above().getBottomCenter(),ParticleTypes.CRIT,3,.5);
+                for(var m:l.getEntitiesOfClass(Mob.class,new AABB(b).inflate(1.4))) {
+                    if(k.equals("chalk") ? !kind(m).matches(".*(spider|silverfish|endermite).*") : !(m instanceof Animal || m instanceof net.minecraft.world.entity.raid.Raider)) continue;
+                    m.getNavigation().stop(); push(m,m.position().subtract(b.getCenter()).multiply(1,0,1).normalize().scale(.45));
+                }
+            }
+        }
+        return true;
+    }
+}

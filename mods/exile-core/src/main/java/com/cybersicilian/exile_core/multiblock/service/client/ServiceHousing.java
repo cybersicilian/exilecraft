@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Map;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderType;
+import com.cybersicilian.exile_core.multiblock.service.ServiceEye;
 import net.minecraft.client.renderer.block.BlockModelShaper;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.resources.model.BakedModel;
@@ -17,8 +18,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockAndTintGetter;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.ObserverBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.ModelEvent;
@@ -79,7 +78,7 @@ public final class ServiceHousing extends BakedModelWrapper<BakedModel> {
         for (var side : Direction.Plane.HORIZONTAL) {
             var at = pos.relative(side);
             var eye = level.getBlockState(at);
-            if (eye.is(Blocks.OBSERVER) && eye.getValue(ObserverBlock.FACING) == side && level.getBlockState(at.above()).isAir())
+            if (ServiceEye.target(eye) == side && level.getBlockState(at.above()).isAir())
                 covers.add(parts.get(side));
         }
         return covers.isEmpty() ? base : base.derive().with(COVERS, List.copyOf(covers)).build();

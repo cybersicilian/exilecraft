@@ -45,3 +45,52 @@ Record peak and settled process RAM, post-GC heap, metaspace, native and GPU mem
 frame time percentiles, first use, join and reload times. Repeat with shaders off, on where supported,
 and back off. Check logs for failed injections, missing textures, stale resources and closed images.
 Keep experiments disabled if any visual, feature, timing or reload regression remains.
+
+## Ledger discovery
+
+**Ledger discovery** (`ledgerItems`) defaults on in Compact and Standard. Turn it off to compare the earlier JEI catalogue enumeration. Other recipe lookups and the initial JEI plugin startup are unchanged.
+
+The Ledger checks its clock every 64 source candidates. On Java 21 the original stream's first iterator call could buffer a whole ingredient type before the first time check. The new iterator snapshots references to one type at a time and processes individual candidates. Hidden rows count towards the check. The 3 ms slice is a target. Copying a large collection or running an expensive mod visibility check can take longer.
+
+For JEI 19.76.1.484 item wrappers, the Ledger reads the base item from the holder. It keeps an undiscovered variant in place until its family is learned. At that point it checks JEI visibility and pack exclusions and converts only visible ingredients. The relative order of variants stays fixed. Other ingredient implementations retain their usual conversion and discovery tests. Each learned item ID is stored once, grouped by namespace. Replacing the library or disconnecting releases the source references. Check visibility changes between opening and learning an item, creative mode, effects, fluids, a second server and recipe reloads.
+
+Run `bash tools/perf/check-catalogue.sh /path/to/.minecraft` with Java 21 and cached dependencies. It compiles against the real JEI API and checks the pinned base lookup bytecode. The separate fixture runs the production catalogue and discovery code with a controlled clock, synthetic ingredients and lightweight item wrappers. One type has 56,000 rows. Every seventh is hidden by the source and every eleventh by the pack. The sparse case starts with 560 rows learned. Both profiles gave the same counts.
+
+| Fixture | Source visibility checks before first yield | Conversions by end of scan | Retained heap increase |
+|---|---:|---:|---:|
+| Sparse, off | 56,000 | 48,000 | 2.25 MiB |
+| Sparse, on | 1 | 480 | 1.54 MiB |
+| All available, off | 56,000 | 48,000 | 2.44 MiB |
+| All available, on | 64 | 48,000 | 2.43 MiB |
+
+The checks include source mutation between frames, inactive filtering, whole and incremental discoveries during scanning, duplicates, return order, cached entry reuse and disconnect. The numbers describe fixture objects, excluding real stacks, renderers and plugins. Use live frame timings for first opening, scrolling, discovery and search, and measure resident memory on both profiles after #3750 clears.
+
+## Recipe lookups
+
+**Recipe lookups** (`recipeRows`) defaults on in Compact and Standard for JEI 19.76.1.484 only.
+This affects JEI’s recipe indexes, including plugins used by the Ledger. **Ledger discovery**
+controls the separate catalogue scan. Disable Recipe lookups or pass
+`-Dexilecraft.optimize.recipeRows=false` before startup to restore stock JEI indexing.
+
+JEI creates a temporary ingredient index per recipe and role. A single ID used to allocate two
+33-slot fastutil arrays. The first type, ID and category now fit inside their respective
+collections. A second distinct key promotes each collection to the original kind and capacity
+in insertion order. Recipe lists start with one slot. JEI still computes the UIDs, handles
+grouping, deduplicates input, trims lists and accepts new registrations after compaction.
+Large groups pay for a small wrapper, and large lists may grow more often.
+
+Run `bash tools/perf/check-recipe-rows.sh /path/to/.minecraft` on Java 21 with the installed
+.7 client and existing development caches. The replay runs real stock and transformed JEI code
+in fresh JVMs. It covers all three client mixins, version and setting checks, hash collisions,
+ordered categories, duplicate and missing ingredients, exact results and late additions.
+On 51,696 recipe files with 37,619 distinct ID tokens, both profiles gave the same results.
+
+| Registration and compaction | Stock | Recipe lookups |
+| --- | ---: | ---: |
+| Calling thread allocation | 94.39 MiB | 56.57 MiB |
+| Retained heap increase after collection | 12.32 MiB | 10.38 MiB |
+
+The fixture projects input and output fields from top-level mod JARs before pack overrides.
+It uses file types for categories and one token per tag. Live plugins, registry expansion and
+generated recipes can change group sizes. The two memory measures overlap. Check actual
+join and reload pauses, post-GC heap and Ledger searches in both profiles during matched play.

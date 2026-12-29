@@ -226,7 +226,7 @@
   ],
   "ponder": {
     "components": [
-      "minecraft:shield"
+      "tconstruct:travelers_shield"
     ],
     "ground": "minecraft:stone_bricks",
     "entity": [
@@ -239,6 +239,6 @@
         ]
       }
     ],
-    "item": "minecraft:shield"
+    "item": "tconstruct:travelers_shield"
   }
 }

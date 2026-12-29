@@ -4,7 +4,7 @@
   "layers": [["TSO"], ["EFC"]],
   "keys": {
     "T": "minecraft:copper_block",
-    "S": "minecraft:amethyst_block",
+    "S": "exile_core:sample_prism",
     "O": "minecraft:iron_block",
     "E": "minecraft:redstone_block",
     "F": "minecraft:hopper",

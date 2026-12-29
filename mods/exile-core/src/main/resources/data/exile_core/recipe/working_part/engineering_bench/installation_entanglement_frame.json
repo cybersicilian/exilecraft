@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "BAB",
+    "ACA",
+    "BAB"
+  ],
+  "key": {
+    "C": {
+      "item": "celestech:quantum_circuit"
+    },
+    "A": {
+      "item": "oritech:superconductor"
+    },
+    "B": {
+      "item": "exile_core:lead_glass"
+    }
+  },
+  "result": {
+    "id": "exile_core:installation_entanglement_frame",
+    "count": 1
+  }
+}

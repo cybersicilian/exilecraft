@@ -64,7 +64,7 @@
           "text": "yell on the way down and allies below step aside",
           "level": 10,
           "needs": "",
-          "how": "Use the call key while falling."
+          "how": "Alt + Use · Shout to warn allies below."
         },
         {
           "id": "soft_target",

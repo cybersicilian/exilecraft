@@ -9,11 +9,14 @@ import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.RED_INK;
 
 import com.cybersicilian.exile.rules.body.BodyPart;
 import com.cybersicilian.exile.rules.body.Sickness;
+import com.cybersicilian.exile.rules.body.Treatments;
+import com.cybersicilian.exile.rules.body.Treatments.Treatment;
 import com.cybersicilian.exile_core.body.BodyClientState;
 import com.cybersicilian.exile_core.body.BodyInit;
 import com.cybersicilian.exile_core.body.BodySync;
 import com.cybersicilian.exile_core.body.GrimeSync;
 import com.cybersicilian.exile_core.body.client.BodyClient;
+import com.cybersicilian.exile_core.character.CharacterVerbs;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.ledger.client.BodyPlates.Spot;
 import com.cybersicilian.exile_core.ui.client.BuffLayout;
@@ -134,8 +137,25 @@ final class BodyPage {
         if (now.bandaged(i)) head.append(tr("bandaged"));
         if (now.splinted(i)) head.append(tr("splinted"));
         List<Component> out = new ArrayList<>(List.of(head));
+        if (BodyClientState.get().present() && now.health()[i] < 1) {
+            if (Characters.has(p, CharacterVerbs.UNMENDABLE)) out.add(tr("care.unmendable"));
+            else care(out, part, now);
+        }
         for (ItemStack stack : on(p, part, now)) if (!stack.is(BodyInit.BANDAGE) && !stack.is(BodyInit.SPLINT)) out.add(stack.getHoverName().copy().withStyle(ChatFormatting.GRAY));
         return out;
+    }
+
+    private static void care(List<Component> out, BodyPart part, BodyClient.Readout now) {
+        int i = part.ordinal();
+        boolean bandage = !now.bandaged(i) && Treatments.allowed(Treatment.BANDAGE, part);
+        boolean splint = !now.splinted(i) && Treatments.allowed(Treatment.SPLINT, part);
+        if (bandage || splint) out.add(tr(bandage && splint ? "care.either" : bandage ? "care.bandage" : "care.splint"));
+        if (Treatments.allowed(Treatment.REST, part)) {
+            boolean needsSplint = part.isLeg() && now.health()[i] <= 0 && !now.splinted(i);
+            out.add(tr(needsSplint ? "care.broken_leg" : "care.rest"));
+        }
+        if (Treatments.allowed(Treatment.BED, part)) out.add(tr("care.bed"));
+        if (now.bandaged(i) || now.splinted(i)) out.add(tr("care.flask"));
     }
 
     // ---- What ails you ---------------------------------------------------------------------------------------

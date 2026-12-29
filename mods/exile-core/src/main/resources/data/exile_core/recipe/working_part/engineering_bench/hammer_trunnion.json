@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "ABA",
+    "BCB",
+    " A "
+  ],
+  "key": {
+    "C": {
+      "item": "create:metal_girder"
+    },
+    "A": {
+      "item": "exile_core:steel_gear"
+    },
+    "B": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "result": {
+    "id": "exile_core:hammer_trunnion",
+    "count": 1
+  }
+}

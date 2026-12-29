@@ -1,0 +1,40 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "B B",
+    "SES",
+    " O "
+  ],
+  "key": {
+    "B": [
+      {
+        "item": "alloyed:steel_block"
+      },
+      {
+        "item": "exile_core:steel_bricks"
+      },
+      {
+        "item": "exile_core:steel_tiles"
+      }
+    ],
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "E": [
+      {
+        "item": "minecraft:end_stone"
+      },
+      {
+        "item": "minecraft:end_stone_bricks"
+      }
+    ],
+    "O": {
+      "item": "minecraft:obsidian"
+    }
+  },
+  "result": {
+    "id": "exile_core:anchor_yoke",
+    "count": 1
+  }
+}

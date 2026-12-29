@@ -1,5 +1,5 @@
 {
-  "parent": "exile_core:landfall/first_night",
+  "parent": "exile_core:landfall/basic_medicine",
   "display": {
     "icon": {
       "id": "exile_core:bandage"
@@ -27,7 +27,7 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_core:landfall/first_night"
+          "exile_core:landfall/basic_medicine"
         ],
         "any": false
       }

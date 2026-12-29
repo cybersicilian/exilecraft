@@ -6,6 +6,7 @@ import com.cybersicilian.exile.rules.bestiary.BestiaryEntry;
 import com.cybersicilian.exile.rules.bestiary.BestiaryEntry.Field;
 import com.cybersicilian.exile.rules.bestiary.DietScan;
 import com.cybersicilian.exile.rules.bestiary.Ecology;
+import com.cybersicilian.exile.rules.bestiary.Specimen.Book;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.compat.fossils.FossilRevivals;
 import com.cybersicilian.exile_core.compat.fossils.LegacyFoods;
@@ -58,6 +59,33 @@ public final class BestiaryGameTest {
         if (ModList.get().isLoaded("exile_frontier")
                 && BestiaryBook.get(ResourceLocation.fromNamespaceAndPath("exile_frontier", "tolling_bell")).isEmpty()) {
             helper.fail("Frontier is loaded but its pages were not");
+            return;
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void fieldGuideDiscoverySurvivesLedgerSync(GameTestHelper helper) {
+        ServerPlayer p = player(helper);
+        ResourceLocation id = ModList.get().isLoaded("wildernature")
+                ? ResourceLocation.parse("wildernature:cassowary") : COW;
+        BestiaryView before = BestiaryView.read(Bestiary.view(p).write());
+        if (!before.locked().contains(id.toString()) || !before.pages().isEmpty()) {
+            helper.fail("Expected a locked entry for " + id);
+            return;
+        }
+        Bestiary.study(p, id, 1);
+        BestiaryView after = BestiaryView.read(Bestiary.view(p).write());
+        if (after.locked().contains(id.toString()) || after.total() != before.total()
+                || after.pages().stream().noneMatch(page -> page.entity().equals(id.toString())
+                        && page.shows(Field.NAME) && page.shows(Field.SKETCH) && !page.shows(Field.LORE))) {
+            helper.fail("First study did not open the expected entry for " + id);
+            return;
+        }
+        SpecimenView cabinet = SpecimenView.read(Specimens.view(p).write());
+        if (!cabinet.locked().get(Book.HERBARIUM).contains("quercus_robur")
+                || !cabinet.locked().get(Book.LAPIDARY).contains("diamond") || !cabinet.pages().isEmpty()) {
+            helper.fail("Fresh guides should carry the locked oak and diamond without their contents");
             return;
         }
         helper.succeed();

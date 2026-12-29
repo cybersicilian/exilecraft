@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " D ",
+    "DCD",
+    " D "
+  ],
+  "key": {
+    "D": {
+      "item": "alloyed:steel_ingot"
+    },
+    "C": {
+      "item": "exile_core:jaw_bearing"
+    }
+  },
+  "result": {
+    "id": "exile_core:tuned_jaw_bearing",
+    "count": 1
+  }
+}

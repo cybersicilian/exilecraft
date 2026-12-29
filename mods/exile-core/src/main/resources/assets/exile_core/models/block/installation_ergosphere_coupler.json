@@ -1,0 +1,10 @@
+{
+  "parent": "exile_core:block/installation/coil",
+  "textures": {
+    "shell": "exile_core:formed/foundry/steel_plate",
+    "rim": "exile_core:formed/foundry/contact_comb",
+    "plate": "exile_core:block/mechanisms/installation_ergosphere_coupler",
+    "meter": "exile_core:block/installation/eclipse",
+    "particle": "exile_core:formed/foundry/steel_plate"
+  }
+}

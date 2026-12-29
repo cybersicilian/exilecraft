@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "ABA",
+    "BCB",
+    "D D"
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:quartz_block"
+    },
+    "A": {
+      "item": "minecraft:amethyst_block"
+    },
+    "B": {
+      "item": "exile_core:silver_wire"
+    },
+    "D": {
+      "item": "exile_core:lead_gear"
+    }
+  },
+  "result": {
+    "id": "exile_core:collimator",
+    "count": 1
+  }
+}

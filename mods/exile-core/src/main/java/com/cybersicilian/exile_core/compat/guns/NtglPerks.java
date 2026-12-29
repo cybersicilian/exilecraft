@@ -182,6 +182,11 @@ public final class NtglPerks {
 
     /** Two Guns: an off-hand shot beside a gun in the main hand is refused without the perk. */
     private static void onOffHand(GunFireEvent.Pre e) {
+        if (!e.isClient() && e.getEntity() instanceof ServerPlayer shooter &&
+                com.cybersicilian.exile_core.skills.FieldShots.safety(shooter,e.getStack())) {
+            e.setCanceled(true);
+            return;
+        }
         if (e.isClient() || e.getHand() != InteractionHand.OFF_HAND || !(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)
                 || !(p.getMainHandItem().getItem() instanceof IWeapon) || ExileSkills.has(p, TWO_GUNS)) return;
         e.setCanceled(true);
@@ -189,10 +194,28 @@ public final class NtglPerks {
     }
 
     /** Hip Brace: a heavy gun's round fired on the move strays wide, unless its shooter holds the perk. */
+    public static boolean weapon(ItemStack s) { return s.getItem() instanceof IWeapon; }
+    public static boolean loaded(ItemStack gun, ServerPlayer p) {
+        return gun.getItem() instanceof IWeapon && WeaponStateHelper.hasAmmo(data(gun,p));
+    }
+
+    public static boolean unload(ItemStack gun, ServerPlayer p) {
+        if (!loaded(gun,p)) return false;
+        var d = data(gun,p);
+        var ammo = WeaponStateHelper.getCurrentAmmo(d);
+        if (WeaponStateHelper.isAmmoIgnored(d) || ammo == null || !ammo.canReturnAmmo()) return false;
+        ItemStack round = new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(ammo.getId()));
+        if (round.isEmpty() || !ammo.isAcceptable(round) || ammo.getValue(round) != 1) return false;
+        WeaponStateHelper.setAmmoCount(d, WeaponStateHelper.getAmmoCount(d)-1);
+        if (!p.addItem(round)) p.drop(round,false);
+        return true;
+    }
+
     private static void onHeavyRound(EntityJoinLevelEvent e) {
         if (fanning || e.loadedFromDisk() || e.getLevel().isClientSide() || !(e.getEntity() instanceof ProjectileEntity shot)
                 || !(shot.getShooter() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
         ItemStack gun = shot.getWeapon();
+        com.cybersicilian.exile_core.skills.FieldShots.round(p,shot,p.getMainHandItem());
         if (gun == null || gun.isEmpty()) gun = p.getMainHandItem();
         if (!gun.is(HEAVY) || !onTheMove(p) || ExileSkills.has(p, HIP_BRACE)) return;
         Vec3 v = shot.getDeltaMovement();

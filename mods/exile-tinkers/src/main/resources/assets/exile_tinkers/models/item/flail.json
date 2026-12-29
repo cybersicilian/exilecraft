@@ -1,6 +1,6 @@
 {
   "loader": "tconstruct:tool",
-  "parent": "minecraft:item/handheld",
+  "parent": "neoforge:item/default-tool",
   "textures": {
     "head": "exile_tinkers:item/tool/mace/head",
     "handle": "exile_tinkers:item/tool/mace/handle"

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " D ",
+    "DCD",
+    " D "
+  ],
+  "key": {
+    "D": {
+      "item": "exile_core:bronze_wire"
+    },
+    "C": {
+      "item": "exile_core:saw_arbor"
+    }
+  },
+  "result": {
+    "id": "exile_core:tuned_saw_arbor",
+    "count": 1
+  }
+}

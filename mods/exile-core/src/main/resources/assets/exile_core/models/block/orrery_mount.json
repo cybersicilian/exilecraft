@@ -1,0 +1,9 @@
+{
+  "parent": "exile_core:block/working_part",
+  "textures": {
+    "top": "exile_core:formed/foundry/bolted_flange",
+    "bottom": "exile_core:formed/foundry/steel_plate",
+    "side": "exile_core:formed/foundry/orrery_mount",
+    "casing": "exile_core:block/bronze_tiles"
+  }
+}

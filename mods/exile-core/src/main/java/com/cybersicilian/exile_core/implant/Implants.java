@@ -139,7 +139,7 @@ public final class Implants {
             int slot = 0;
             for (String item : d.loadout.at(part)) {
                 ImplantSpec spec = ImplantTable.INSTANCE.spec(item);
-                if (spec != null) collect(wanted, part, slot, spec, strength);
+                if (spec != null && !com.cybersicilian.exile_core.skills.FieldMedicine.asleep(player,part,slot)) collect(wanted, part, slot, spec, strength);
                 slot++;
             }
         }

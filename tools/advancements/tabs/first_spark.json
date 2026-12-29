@@ -1980,9 +1980,9 @@
       "after": [
         "root"
       ],
-      "icon": "minecraft:bamboo",
+      "icon": "exile_core:beater_roll",
       "title": "Pulp Beater",
-      "description": "Hammer the frame shown in the plan. Beat bamboo into sheets for the first printer, even far from cane. Use 6 × Bamboo on the Pulp Beater to get 3 × Paper.",
+      "description": "Fit the Beater Roll and strike the frame with a hammer. Beat bamboo into sheets for the first printer, even far from cane. Use 6 × Bamboo on the Pulp Beater to get 3 × Paper.",
       "criteria": [
         {
           "kind": "hint",
@@ -1992,9 +1992,13 @@
         }
       ],
       "recipe_items": [
-        "exile_core:bronze_bricks",
-        "minecraft:oak_log",
+        "exile_core:beater_roll",
         "minecraft:bricks",
+        "minecraft:oak_log",
+        "create:andesite_casing",
+        "create:shaft",
+        "create:cogwheel",
+        "create:gearbox",
         "minecraft:bamboo"
       ]
     },
@@ -2004,9 +2008,9 @@
       "after": [
         "root"
       ],
-      "icon": "minecraft:glass_pane",
+      "icon": "exile_core:annealing_rack",
       "title": "Glazing Lehr",
-      "description": "Hammer the frame shown in the plan. Recast spare window panes into whole blocks for greenhouse walls. Use 16 × Glass Pane on the Glazing Lehr to get 4 × Glass.",
+      "description": "Fit the Annealing Rack and strike the frame with a hammer. Recast spare window panes into whole blocks for greenhouse walls. Use 16 × Glass Pane on the Glazing Lehr to get 4 × Glass.",
       "criteria": [
         {
           "kind": "hint",
@@ -2016,9 +2020,12 @@
         }
       ],
       "recipe_items": [
-        "exile_core:bronze_bricks",
-        "minecraft:glass",
+        "exile_core:annealing_rack",
         "minecraft:bricks",
+        "minecraft:glass",
+        "minecraft:terracotta",
+        "minecraft:magma_block",
+        "minecraft:copper_grate",
         "minecraft:glass_pane"
       ]
     },

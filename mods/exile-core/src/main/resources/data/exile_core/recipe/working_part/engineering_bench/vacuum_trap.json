@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "WLW",
+    " P ",
+    " E "
+  ],
+  "key": {
+    "W": {
+      "item": "exile_core:lead_wire"
+    },
+    "L": {
+      "item": "exile_core:lead_glass"
+    },
+    "P": {
+      "tag": "c:ingots/platinum"
+    },
+    "E": [
+      {
+        "item": "minecraft:end_stone"
+      },
+      {
+        "item": "minecraft:end_stone_bricks"
+      }
+    ]
+  },
+  "result": {
+    "id": "exile_core:vacuum_trap",
+    "count": 1
+  }
+}

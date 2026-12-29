@@ -1,10 +1,10 @@
 {
   "variants": {
     "lit=false": {
-      "model": "minecraft:block/chiseled_nether_bricks"
+      "model": "exile_legends:block/magma_hearth"
     },
     "lit=true": {
-      "model": "minecraft:block/magma_block"
+      "model": "exile_legends:block/magma_hearth_on"
     }
   }
 }

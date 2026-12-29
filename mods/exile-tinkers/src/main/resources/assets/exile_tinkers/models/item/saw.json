@@ -1,6 +1,6 @@
 {
   "loader": "tconstruct:tool",
-  "parent": "minecraft:item/handheld",
+  "parent": "neoforge:item/default-tool",
   "textures": {
     "blade": "exile_tinkers:item/tool/saw/blade",
     "handle": "exile_tinkers:item/tool/saw/handle"

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "ABA",
+    "BCB",
+    "DAD"
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:quartz_block"
+    },
+    "A": {
+      "item": "exile_core:silver_wire"
+    },
+    "B": {
+      "item": "minecraft:amethyst_block"
+    },
+    "D": {
+      "item": "exile_core:silver_gear"
+    }
+  },
+  "result": {
+    "id": "exile_core:phase_winding",
+    "count": 1
+  }
+}

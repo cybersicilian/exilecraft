@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "ABA",
+    "BCB",
+    "B B"
+  ],
+  "key": {
+    "C": {
+      "item": "cyberspace:quantum_core"
+    },
+    "A": {
+      "item": "exile_core:silver_wire"
+    },
+    "B": {
+      "item": "oritech:processing_unit"
+    }
+  },
+  "result": {
+    "id": "exile_core:installation_virtual_bus",
+    "count": 1
+  }
+}

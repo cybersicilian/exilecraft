@@ -50,15 +50,15 @@
           "text": "turn your feet in and stop on ice",
           "level": 5,
           "needs": "",
-          "how": "Hold back while skating."
+          "how": "Crouch to stop on ice."
         },
         {
           "id": "tow",
           "name": "Tow",
           "text": "an ally who holds your hand skates along with you",
           "level": 10,
-          "needs": "",
-          "how": "An ally uses an empty hand on you while you skate."
+          "needs": "an ally on ice",
+          "how": "Alt + Use · Take their hand to tow them. Crouch to let go."
         },
         {
           "id": "slapshot",
@@ -118,6 +118,6 @@
         ]
       }
     ],
-    "item": "minecraft:leather_boots"
+    "item": "tconstruct:travelers_boots"
   }
 }

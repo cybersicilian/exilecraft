@@ -4,13 +4,15 @@ from threading import local
 from dataclasses import dataclass
 from hashlib import sha256
 from itertools import islice
+from pathlib import Path
+import sys
 import json
 import re
 import struct
 from urllib.parse import urlsplit
 from zipfile import ZipFile
 
-from pack_version import pack_version
+from pack_version import NIGHTLY_9, release_version
 import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
@@ -55,7 +57,7 @@ def bundle(z, label):
         raise ValueError("Expected a full Exilecraft export")
     if index["dependencies"] != {"minecraft":"1.21.1","neoforge":"21.1.267"}:
         raise ValueError("Unsupported loader or Minecraft version")
-    version = pack_version(index)
+    version = release_version(index, z)
     if not re.fullmatch(r"[^\x00-\x1f]{1,80}", label):
         raise ValueError("Invalid release name")
     objects, layers, upstream = {}, {}, {}
@@ -81,6 +83,14 @@ def bundle(z, label):
             upstream.pop(path,None)
     if "mods/exile_core.jar" not in layers:
         raise ValueError("Missing Exile Core")
+    # A combined Nightly can reuse a previous archive without running export.sh.
+    if version == NIGHTLY_9:
+        root = Path(__file__).resolve().parents[2]
+        tools = str(root / "pack/tools")
+        if tools not in sys.path:
+            sys.path.insert(0, tools)
+        from verify_sprites import tool_resources, verify
+        verify(z, tool_resources(root, version))
     records = []
     for path,info in sorted(layers.items()):
         digest = sha256(z.read(info)).hexdigest()

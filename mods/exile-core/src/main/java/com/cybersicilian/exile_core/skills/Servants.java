@@ -101,6 +101,12 @@ public final class Servants {
     }
 
     /** Moves a servant's time to {@code until}, never earlier. */
+    static void wind(Mob m) {
+        long end = m.getPersistentData().getLong(UNTIL);
+        if (end > 0 && end < FOREVER - 1200) extend(m, end + 1200);
+        else m.heal(4);
+    }
+
     public static void extend(Mob m, long until) {
         if (isServant(m)) m.getPersistentData().putLong(UNTIL, Math.max(until, m.getPersistentData().getLong(UNTIL)));
     }

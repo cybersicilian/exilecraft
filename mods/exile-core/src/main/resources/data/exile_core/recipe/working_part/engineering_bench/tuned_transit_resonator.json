@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " D ",
+    "DCD",
+    " D "
+  ],
+  "key": {
+    "D": {
+      "item": "exile_core:resonance_coil"
+    },
+    "C": {
+      "item": "exile_core:transit_resonator"
+    }
+  },
+  "result": {
+    "id": "exile_core:tuned_transit_resonator",
+    "count": 1
+  }
+}

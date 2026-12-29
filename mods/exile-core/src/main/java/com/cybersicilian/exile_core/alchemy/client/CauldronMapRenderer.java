@@ -46,6 +46,14 @@ public class CauldronMapRenderer implements BlockEntityRenderer<AlchemistCauldro
         // less plain water stands lower, between the hollow's floor and the brim
         float surface = vessel.level(v.water()) / 16f;
         surface(buffers.getBuffer(Sheets.translucentCullBlockSheet()), pose.last(), look.still(), vessel.radius() / 16f, surface, tint, light);
+        if (!be.chalk().isEmpty() && v.outer()>0) {
+            float scale = vessel.radius()/16f/v.outer();
+            for (String pin : java.util.List.of("mark", "taste")) {
+                if (!be.chalk().getString(pin+"Map").equals(v.base())) continue;
+                disc(buffers.getBuffer(RenderType.debugQuads()), pose.last().pose(), be.chalk().getFloat(pin+"X")*scale,
+                        be.chalk().getFloat(pin+"Y")*scale, 0.022f, surface+.006f, pin.equals("mark")?0xffffffff:0xffffba44);
+            }
+        }
         if (!v.sludge()) depthCue(buffers.getBuffer(RenderType.debugQuads()), pose.last().pose(), v, vessel, surface,
                 be.getLevel().getGameTime() + partialTick);
     }

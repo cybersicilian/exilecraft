@@ -155,8 +155,10 @@ final class Ae2Pages {
     }
 
     private static void condense(Writer w, CondenserOutput what, ItemLike out, ButtonToolTips tip) {
-        List<Things> cells = Stream.of(AEItems.CELL_COMPONENT_1K, AEItems.CELL_COMPONENT_4K, AEItems.CELL_COMPONENT_16K, AEItems.CELL_COMPONENT_64K, AEItems.CELL_COMPONENT_256K)
-                .filter(c -> c.asItem() instanceof IStorageComponent s && s.getBytes(c.stack()) * 8 >= what.requiredPower).map(Things::of).toList();
+        List<Things> cells = Stream.of(AEItems.CELL_COMPONENT_1K, AEItems.CELL_COMPONENT_4K)
+                .filter(c -> c.asItem() instanceof IStorageComponent s
+                        && Ae2Cells.condenserCapacity(c.stack(), s.getBytes(c.stack()) * 8.0) >= what.requiredPower)
+                .map(Things::of).toList();
         w.page(new LaidPage(CONDENSER, AppEng.makeId("/" + what.name().toLowerCase(java.util.Locale.ROOT)), 120, 64).keep(Things.any(cells), 4, 4)
                 .plate(Plate.EMPTY_ARROW, 28, 5).out(Things.of(out), 58, 4).text(Component.translatable(tip.getTranslationKey(), what.requiredPower), 4, 26, FADED).shownOnly());
     }

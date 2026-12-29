@@ -22,11 +22,14 @@ public final class CheckPool {
             .registerTypeAdapter(BlockFaceUV.class, new BlockFaceUV.Deserializer()).create();
     private static final String PREFIX = "assets/handcrafted/models/";
     private static final FaceBakery BAKER = new FaceBakery();
-    private static final ModelState IDENTITY = new ModelState() {};
+    private static final boolean PLACED = Boolean.getBoolean("test.placed");
+    // The generic ModelState permits arbitrary rotation, which skips winding even at identity.
+    private static final ModelState IDENTITY = PLACED
+            ? net.minecraft.client.resources.model.BlockModelRotation.X0_Y0 : new ModelState() {};
     private static final Map<String, TextureAtlasSprite> TILES = new HashMap<>();
     private static BakedQuad[][] models;
 
-    private static void reset() throws Exception {
+    static void reset() throws Exception {
         var listener = Class.forName(Deduplicator.class.getName() + "$1");
         var constructor = listener.getDeclaredConstructor();
         constructor.setAccessible(true);
@@ -122,11 +125,11 @@ public final class CheckPool {
         return java.lang.management.ManagementFactory.getMemoryMXBean().getHeapMemoryUsage().getUsed();
     }
 
-    private static TextureAtlasSprite resolve(String name, Map<String,String> textures) {
+    static TextureAtlasSprite resolve(String name, Map<String,String> textures) {
         for (int i = 0; name.startsWith("#") && i <= textures.size(); i++)
             name = textures.getOrDefault(name.substring(1), "missing");
         if (name.startsWith("#")) throw new IllegalStateException("texture cycle");
-        return TILES.computeIfAbsent(name, key -> new TextureAtlasSprite(TILES.size()));
+        return TILES.computeIfAbsent(name, key -> new TextureAtlasSprite(TILES.size(), key));
     }
 
     private static List<BlockElement> elements(JsonObject obj) {
@@ -135,7 +138,12 @@ public final class CheckPool {
         return list;
     }
 
-    private static void bake(String file) throws Exception {
+    @FunctionalInterface
+    interface Visitor {
+        void visit(List<BlockElement> parts, Map<String,String> textures) throws Exception;
+    }
+
+    static int visitModels(String file, Visitor visitor) throws Exception {
         Map<String, JsonObject> sources = new TreeMap<>();
         try (var zip = new ZipFile(file)) {
             var entries = zip.entries();
@@ -150,10 +158,13 @@ public final class CheckPool {
             }
         }
         var parents = new IdentityHashMap<JsonObject, List<BlockElement>>();
-        var result = new ArrayList<BakedQuad[]>();
-        long digest = 0;
-        int total = 0;
-        for (var source : sources.values()) {
+        Collection<JsonObject> models = sources.values();
+        if (Boolean.getBoolean("test.generated")) {
+            try (var rows = java.nio.file.Files.lines(java.nio.file.Path.of("subset"))) {
+                models = rows.map(line -> JsonParser.parseString(line).getAsJsonObject()).toList();
+            }
+        }
+        for (var source : models) {
             var textures = new HashMap<String,String>();
             List<BlockElement> parts = List.of();
             for (int level = 0; source != null; level++) {
@@ -164,7 +175,16 @@ public final class CheckPool {
                     parts = parents.computeIfAbsent(source, CheckPool::elements);
                 source = source.has("parent") ? sources.get(source.get("parent").getAsString()) : null;
             }
-            if (parts.isEmpty()) continue;
+            if (!parts.isEmpty()) visitor.visit(parts, textures);
+        }
+        return models.size();
+    }
+
+    private static void bake(String file) throws Exception {
+        var result = new ArrayList<BakedQuad[]>();
+        class Totals { long digest; int faces; }
+        var totals = new Totals();
+        int files = visitModels(file, (parts, textures) -> {
             var builder = new Builder(true, true, true, null, null);
             var output = (List<?>) FACES.get(builder);
             for (var part : parts) for (var entry : part.faces.entrySet()) {
@@ -178,15 +198,16 @@ public final class CheckPool {
                 assert stored.getVertices() == q.getVertices() && stored.getSprite() == sprite;
                 assert stored.getDirection() == q.getDirection() && stored.getTintIndex() == q.getTintIndex();
                 assert stored.isShade() == q.isShade() && stored.hasAmbientOcclusion() == q.hasAmbientOcclusion();
-                digest = 31 * digest + Arrays.hashCode(stored.getVertices());
-                total++;
+                totals.digest = 31 * totals.digest + Arrays.hashCode(stored.getVertices());
+                totals.faces++;
             }
             result.add(output.toArray(BakedQuad[]::new));
-        }
+        });
         models = result.toArray(BakedQuad[][]::new);
         System.out.printf("files=%d baked=%d tiles=%d faces=%d digest=%x%n",
-                sources.size(), models.length, TILES.size(), total, digest);
-        assert total == 471450 && models.length == 11903 && digest == 0x595469788b72abdcL;
+                files, models.length, TILES.size(), totals.faces, totals.digest);
+        assert files == 12109 && totals.faces == 471450 && models.length == 11903;
+        assert totals.digest == (PLACED ? 0x6d60c50b8cd8ca70L : 0x595469788b72abdcL);
     }
 
     private static int unique() {
@@ -246,7 +267,7 @@ public final class CheckPool {
     }
 
     public static void main(String[] args) throws Exception {
-        boolean trial = args[0].equals("faces");
+        boolean trial = args[0].equals("faces") || args[0].equals("both");
         if (args[0].equals("extra")) {
             var tile = new TextureAtlasSprite(0);
             var first = insert(face(tile, 0), true);
@@ -256,12 +277,14 @@ public final class CheckPool {
             return;
         }
         verify(trial);
-        var clock = java.lang.management.ManagementFactory.getThreadMXBean();
+        var clock = (com.sun.management.ThreadMXBean) java.lang.management.ManagementFactory.getThreadMXBean();
+        long allocation = clock.getCurrentThreadAllocatedBytes();
         long cpu = clock.getCurrentThreadCpuTime();
         long start = System.nanoTime();
         bake(args[1]);
         System.out.printf("bakeMs=%.1f cpuMs=%.1f faceBytes=%d weakBytes=%d%n", (System.nanoTime() - start) / 1e6,
                 (clock.getCurrentThreadCpuTime() - cpu) / 1e6, Sizes.size(models[0][0]), Sizes.size(new WeakReference<>(null)));
+        System.out.printf("allocation=%.3f MiB%n",(clock.getCurrentThreadAllocatedBytes()-allocation)/1048576d);
         for (int keep : new int[]{models.length, 1000, 0}) {
             Arrays.fill(models, keep, models.length, null);
             int vertices = unique(), faces = faces();

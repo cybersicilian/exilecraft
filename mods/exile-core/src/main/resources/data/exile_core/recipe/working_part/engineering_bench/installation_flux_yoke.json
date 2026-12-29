@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "ABA",
+    "BCB",
+    "ABA"
+  ],
+  "key": {
+    "C": {
+      "item": "oritech:superconductor"
+    },
+    "A": {
+      "item": "oritech:magnetic_coil"
+    },
+    "B": {
+      "item": "exile_core:lead_glass"
+    }
+  },
+  "result": {
+    "id": "exile_core:installation_flux_yoke",
+    "count": 1
+  }
+}

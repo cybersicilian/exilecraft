@@ -29,13 +29,13 @@
       "#exile_core:kiln_walls"
     ],
     "F": [
-      "minecraft:stone_bricks",
       "minecraft:bricks",
+      "minecraft:stone_bricks",
       "#exile_core:kiln_walls"
     ],
     "L": [
-      "minecraft:terracotta",
       "minecraft:bricks",
+      "minecraft:terracotta",
       "#exile_core:kiln_walls"
     ],
     "H": [

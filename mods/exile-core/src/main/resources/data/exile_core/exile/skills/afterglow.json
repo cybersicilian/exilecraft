@@ -54,7 +54,7 @@
           "text": "paint a trefoil on a wall and anyone who comes near it hears the ticking, counter or not",
           "level": 10,
           "needs": "yellow dye",
-          "how": "Use yellow dye on a wall near a hot spot."
+          "how": "Alt + Use · Paint a radiation warning."
         },
         {
           "id": "hear_it_tick",

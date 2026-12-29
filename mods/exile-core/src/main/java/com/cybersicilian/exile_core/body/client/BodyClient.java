@@ -24,7 +24,7 @@ import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 /**
  * The body on the HUD (Design tab: The UI kit, HUD; The body). The HUD plate ({@code hud/client/HudPlate}) draws the
  * limb figure, in the species' shape ({@link HudFigure}), from {@link #readout} in its face's material (chalk, enamel or amber) and the sickness drops from
- * {@link #sickness}; this class's own layer only darkens the edges of the view while the head is hurt. No screen: the
+ * {@link #sickness}; this layer draws the head-injury vignette and the healing dial. No screen: the
  * Ledger's Body page names parts, sicknesses and cures.
  *
  * <p>The figure always shows, since it replaces the hearts. Worn armour marks the parts it covers, which replaces
@@ -69,6 +69,7 @@ public final class BodyClient {
         if (mc.options.hideGui || mc.player == null) return;
         BodySync s = BodyClientState.get();
         if (s.blur() > 0.01f) vignette(g, s.blur());
+        if (mc.screen == null) HealingDial.render(g, mc.player, delta.getGameTimeDeltaPartialTick(false));
     }
 
     /**

@@ -62,7 +62,7 @@
       ],
       "steps": 3,
       "icons": [
-        "minecraft:chest",
+        "exile_core:oak_chest",
         "exile_commons:trade_post",
         "exile_commons:garnet_bead"
       ],

@@ -60,9 +60,29 @@ final class ClientFrameTrace {
         f.limit = CompactPacing.limit(mc.options.framerateLimit().get());
         f.vsync = mc.options.enableVsync().get();
         f.commit();
+        if (FrameEvents.OCCUPANCY && !scanFailed && FrameEvents.states())
+            occupancy(f.sequence, f.scene, f.visit);
         if ((lastState == 0 || now - lastState >= 1_000_000_000L) && FrameEvents.states()) {
             state(mc);
             lastState = now;
+        }
+    }
+
+    private static StateOccupancy scan;
+    private static boolean scanFailed;
+
+    private static void occupancy(long sequence, String scene, int visit) {
+        try {
+            // Avoid touching block registries during startup.
+            if (scan == null && !("title".equals(scene) || "game".equals(scene))) return;
+            var registry = net.minecraft.world.level.block.Block.BLOCK_STATE_REGISTRY;
+            if (scan == null) scan = new StateOccupancy(
+                    net.minecraft.world.level.block.state.BlockBehaviour.BlockStateBase.class, registry::byId);
+            scan.sample(sequence, scene, visit, registry.size());
+        } catch (ReflectiveOperationException | RuntimeException | LinkageError failed) {
+            scan = null;
+            scanFailed = true;
+            ExileCore.LOGGER.warn("State occupancy diagnostic unavailable ({})", failed.getClass().getSimpleName());
         }
     }
 

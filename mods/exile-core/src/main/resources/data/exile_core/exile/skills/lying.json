@@ -51,16 +51,16 @@
           "name": "Straight Face",
           "text": "a lie told to someone who likes you leaves no doubt behind",
           "level": 5,
-          "needs": "",
-          "how": "Lie to a townsperson who likes you."
+          "needs": "a friendly townsperson",
+          "how": "Alt + Use · Give them a convincing explanation before they report you."
         },
         {
           "id": "change_the_subject",
           "name": "Change the Subject",
           "text": "asked where you were, you talk about the weather and the guard forgets the question",
           "level": 10,
-          "needs": "",
-          "how": "Pick the weather line when a guard questions you."
+          "needs": "a guard",
+          "how": "Alt + Use · Distract a questioning guard with the weather."
         },
         {
           "id": "wasn_t_me",

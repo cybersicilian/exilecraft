@@ -1,0 +1,11 @@
+{
+  "_comment": "Fire normal sand into clear glass in the kiln. The shaft still vitrifies it. The separate blasting recipe otherwise classifies sand as metal before the generic smelting lookup.",
+  "entries": [
+    {
+      "input": "minecraft:sand",
+      "result": "minecraft:glass",
+      "count": 1,
+      "ticks": 8000
+    }
+  ]
+}

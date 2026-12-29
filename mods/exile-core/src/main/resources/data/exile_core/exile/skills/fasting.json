@@ -48,8 +48,8 @@
           "name": "Tighten the Belt",
           "text": "pull your belt in a notch and your stomach stops growling",
           "level": 5,
-          "needs": "a belt",
-          "how": "Crouch and use an empty hand on yourself when hungry."
+          "needs": "",
+          "how": "Alt + Use · Tighten your belt to quiet hunger for an hour."
         },
         {
           "id": "water_fast",
@@ -128,7 +128,7 @@
     "ground": "minecraft:coarse_dirt",
     "show": [
       {
-        "id": "minecraft:barrel",
+        "id": "exile_core:oak_barrel",
         "at": [
           2,
           1,

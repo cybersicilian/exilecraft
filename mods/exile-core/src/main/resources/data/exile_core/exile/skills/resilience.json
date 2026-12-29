@@ -53,8 +53,8 @@
           "name": "Cold Compress",
           "text": "hold snow or a wet cloth to a bruise and its ache stops",
           "level": 10,
-          "needs": "snow or a wet cloth",
-          "how": "Use snow or a wet cloth on yourself."
+          "needs": "snow or wet cloth",
+          "how": "Alt + Use · Apply a cold compress."
         },
         {
           "id": "roll_with_it",
@@ -106,7 +106,7 @@
     "ground": "minecraft:stone_bricks",
     "show": [
       {
-        "id": "minecraft:anvil",
+        "id": "tconstruct:tinkers_anvil",
         "at": [
           2,
           1,
@@ -114,6 +114,6 @@
         ]
       }
     ],
-    "item": "minecraft:shield"
+    "item": "tconstruct:travelers_shield"
   }
 }

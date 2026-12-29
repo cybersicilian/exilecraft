@@ -52,8 +52,8 @@
           "name": "Check Yourself",
           "text": "look in still water or a mirror to see your own wounds limb by limb",
           "level": 10,
-          "needs": "",
-          "how": "Look at still water or a mirror."
+          "needs": "a mirror or still water",
+          "how": "Alt + Use · Check each limb."
         },
         {
           "id": "gut_feeling",

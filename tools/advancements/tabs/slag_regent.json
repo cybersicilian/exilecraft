@@ -692,9 +692,9 @@
       "after": [
         "root"
       ],
-      "icon": "minecraft:basalt",
+      "icon": "exile_core:breaker_jaw",
       "title": "Ballast Breaker",
-      "description": "Hammer the frame shown in the plan. Break Nether basalt into gravel to bed the railway. Use 3 × Basalt on the Ballast Breaker to get 3 × Gravel.",
+      "description": "Fit the Crusher Jaw and strike the frame with a hammer. Break Nether basalt into gravel to bed the railway. Use 3 × Basalt on the Ballast Breaker to get 3 × Gravel.",
       "criteria": [
         {
           "kind": "hint",
@@ -704,9 +704,14 @@
         }
       ],
       "recipe_items": [
-        "exile_core:steel_bricks",
-        "minecraft:iron_bars",
+        "exile_core:breaker_jaw",
         "minecraft:blackstone",
+        "minecraft:iron_bars",
+        "create:andesite_casing",
+        "create:gearbox",
+        "create:mechanical_piston",
+        "exile_core:steel_pillar",
+        "create:crushing_wheel",
         "minecraft:basalt"
       ]
     },
@@ -716,9 +721,9 @@
       "after": [
         "root"
       ],
-      "icon": "minecraft:soul_soil",
+      "icon": "exile_core:winnowing_fan",
       "title": "Soul Winnower",
-      "description": "Hammer the frame shown in the plan. Winnow soul soil for a bubble lift or the Wither frame. Use 3 × Soul Soil on the Soul Winnower to get 2 × Soul Sand.",
+      "description": "Fit the Winnowing Fan and strike the frame with a hammer. Winnow soul soil for a bubble lift or the Wither frame. Use 3 × Soul Soil on the Soul Winnower to get 2 × Soul Sand.",
       "criteria": [
         {
           "kind": "hint",
@@ -728,9 +733,13 @@
         }
       ],
       "recipe_items": [
-        "exile_core:steel_bricks",
+        "exile_core:winnowing_fan",
+        "minecraft:soul_soil",
         "minecraft:nether_bricks",
-        "minecraft:soul_soil"
+        "neovitae:bloodstone",
+        "ars_nouveau:arcane_pedestal",
+        "minecraft:bone_block",
+        "neovitae:rune_blank"
       ]
     },
     "frame_cinder_bath": {
@@ -739,9 +748,9 @@
       "after": [
         "root"
       ],
-      "icon": "minecraft:magma_cream",
+      "icon": "exile_core:bath_jacket",
       "title": "Cinder Bath",
-      "description": "Hammer the frame shown in the plan. Take a fire ward before crossing the lava sea. Use 2 × Magma Cream on the Cinder Bath to gain Fire Resistance for 3 min.",
+      "description": "Fit the Bath Jacket and strike the frame with a hammer. Take a fire ward before crossing the lava sea. Use 2 × Magma Cream on the Cinder Bath to gain Fire Resistance for 3 min.",
       "criteria": [
         {
           "kind": "hint",
@@ -751,9 +760,13 @@
         }
       ],
       "recipe_items": [
-        "exile_core:bronze_bricks",
-        "minecraft:magma_block",
+        "exile_core:bath_jacket",
         "minecraft:nether_bricks",
+        "minecraft:magma_block",
+        "exile_core:cast_iron_bricks",
+        "create:mechanical_pump",
+        "create:fluid_pipe",
+        "exile_core:copper_bricks",
         "minecraft:magma_cream"
       ]
     },
@@ -763,9 +776,9 @@
       "after": [
         "root"
       ],
-      "icon": "minecraft:quartz_block",
+      "icon": "exile_core:cleaving_vise",
       "title": "Quartz Splitter",
-      "description": "Hammer the frame shown in the plan. Split surplus masonry for loose quartz to feed the silicon line. Use 1 × Quartz Block on the Quartz Splitter to get 2 × Quartz.",
+      "description": "Fit the Cleaving Vise and strike the frame with a hammer. Split surplus masonry for loose quartz to feed the silicon line. Use 1 × Quartz Block on the Quartz Splitter to get 2 × Quartz.",
       "criteria": [
         {
           "kind": "hint",
@@ -775,9 +788,13 @@
         }
       ],
       "recipe_items": [
-        "exile_core:steel_bricks",
+        "exile_core:cleaving_vise",
+        "minecraft:polished_blackstone",
         "minecraft:quartz_block",
-        "minecraft:polished_blackstone"
+        "exile_core:steel_tiles",
+        "create:gearbox",
+        "create:mechanical_press",
+        "create:metal_girder"
       ]
     },
     "frame_evaporation_tower": {

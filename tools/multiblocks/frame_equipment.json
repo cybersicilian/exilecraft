@@ -1,0 +1,584 @@
+{
+  "jobs": {
+    "superheat": [
+      "create:blaze_burner",
+      "create:blaze_cake"
+    ],
+    "pool": [
+      "botania:mana_pool",
+      "job:resonance",
+      "create:mechanical_pump",
+      "create:fluid_pipe"
+    ],
+    "apparatus": [
+      "ars_nouveau:enchanting_apparatus",
+      "ars_nouveau:arcane_pedestal",
+      "ars_nouveau:arcane_core",
+      "ars_nouveau:source_jar",
+      "job:resonance",
+      "create:mechanical_pump"
+    ],
+    "argon": [
+      "celestech:gas_centrifuge",
+      "celestech:air_intake",
+      "create:fluid_pipe",
+      "job:electricity"
+    ],
+    "pit": [
+      "minecraft:wheat",
+      "minecraft:coal",
+      "exile_core:bow_drill",
+      "minecraft:cobblestone"
+    ],
+    "kiln": [
+      "frame:kiln_1",
+      "minecraft:coal",
+      "exile_core:bow_drill"
+    ],
+    "pour": [
+      "minecraft:campfire",
+      "exile_core:bow_drill",
+      "exile_core:crucible"
+    ],
+    "blast": [
+      "frame:bloomery_3",
+      "tfmg:coal_coke",
+      "exile_core:bellows"
+    ],
+    "lab": [
+      "minecraft:campfire",
+      "exile_core:bow_drill",
+      "exile_core:chemists_bench"
+    ],
+    "leach": [
+      "job:lab",
+      "exile_core:leaching_tub",
+      "minecraft:water"
+    ],
+    "rotation": [
+      "create:shaft",
+      "create:water_wheel",
+      "create:cogwheel",
+      "create:large_cogwheel"
+    ],
+    "heat": [
+      "create:blaze_burner",
+      "minecraft:coal"
+    ],
+    "electricity": [
+      "job:rotation",
+      "createaddition:alternator",
+      "immersiveengineering:connector_lv",
+      "immersiveengineering:wirecoil_copper"
+    ],
+    "mix": [
+      "job:rotation",
+      "create:basin",
+      "create:mechanical_mixer"
+    ],
+    "resonance": [
+      "job:mix",
+      "job:heat",
+      "minecraft:amethyst_shard",
+      "minecraft:lapis_lazuli",
+      "minecraft:water_bucket"
+    ],
+    "joinery": [
+      "minecraft:oak_door",
+      "minecraft:oak_planks"
+    ],
+    "fourth": [
+      "job:joinery",
+      "chipped:carpenters_table",
+      "exile_commons:topaz_bead"
+    ],
+    "fifth": [
+      "job:joinery",
+      "exile_commons:sapphire_bead"
+    ],
+    "sixth": [
+      "job:joinery",
+      "frame:grand_assembly",
+      "exile_commons:diamond_bead"
+    ],
+    "cores": [
+      "job:electricity",
+      "oritech:machine_core_1"
+    ],
+    "nebula_gases": [
+      "celestech:nebula_condenser",
+      "celestech:gas_centrifuge",
+      "create:fluid_pipe",
+      "create:mechanical_pump",
+      "job:rotation",
+      "job:electricity"
+    ],
+    "flare_star": [
+      "celestech:forge_core",
+      "celestech:nebula_core",
+      "celestech:containment_cell_1",
+      "job:electricity"
+    ],
+    "white_dwarf": [
+      "job:forge_core_t2",
+      "celestech:containment_cell_2",
+      "celestech:degenerate_matter",
+      "job:nebula_gases"
+    ],
+    "orange_dwarf": [
+      "job:forge_core_t2",
+      "celestech:containment_cell_2",
+      "celestech:degenerate_matter",
+      "celestech:stardust",
+      "job:nebula_gases"
+    ],
+    "cepheid": [
+      "job:forge_core_t3",
+      "celestech:containment_cell_3",
+      "celestech:pulsing_crystal",
+      "celestech:stardust",
+      "job:nebula_gases"
+    ],
+    "blue_star": [
+      "job:forge_core_t3",
+      "celestech:containment_cell_3",
+      "job:star_radar_t3",
+      "job:stellar_cannon_t3",
+      "celestech:star_tablet",
+      "job:electricity",
+      "celestech:stardust",
+      "job:nebula_gases"
+    ],
+    "pulsar": [
+      "celestech:supernova_chamber",
+      "job:blue_star",
+      "celestech:containment_cell_4",
+      "job:electricity"
+    ],
+    "hypergiant": [
+      "job:forge_core_t4",
+      "celestech:containment_cell_4",
+      "celestech:condensed_stellar_wind",
+      "celestech:stardust",
+      "job:nebula_gases"
+    ],
+    "black_hole": [
+      "celestech:supernova_chamber",
+      "job:hypergiant",
+      "celestech:containment_cell_5",
+      "job:electricity"
+    ]
+  },
+  "stations": {
+    "exile_core:arcana_bench": [
+      "exile_core:arcana_bench"
+    ],
+    "botania:petal_apothecary": [
+      "botania:petal_apothecary",
+      "minecraft:water_bucket"
+    ],
+    "botania:mana_infusion": [
+      "job:pool"
+    ],
+    "ars_nouveau:enchanting_apparatus": [
+      "job:apparatus"
+    ],
+    "neovitae:ara_vitae_recipe": [
+      "neovitae:ara_vitae",
+      "job:resonance",
+      "create:mechanical_pump",
+      "create:fluid_pipe"
+    ],
+    "celestech:plasma_arc_furnace": [
+      "celestech:plasma_arc_furnace",
+      "job:electricity"
+    ],
+    "celestech:fabricador": [
+      "celestech:stellar_fabricator",
+      "job:electricity"
+    ],
+    "exile_core:crafting_stump": [
+      "exile_core:oak_crafting_stump"
+    ],
+    "exile_core:workbench": [
+      "exile_core:workbench"
+    ],
+    "exile_core:engineering_bench": [
+      "exile_core:engineering_bench"
+    ],
+    "exile_core:grand_assembly_table": [
+      "exile_core:grand_assembly_table"
+    ],
+    "exile_core:prep_table": [
+      "exile_core:prep_table"
+    ],
+    "minecraft:blasting": [
+      "job:blast"
+    ],
+    "minecraft:smelting": [
+      "job:kiln"
+    ],
+    "minecraft:stonecutting": [
+      "chipped:mason_table"
+    ],
+    "minecraft:campfire_cooking": [
+      "minecraft:campfire",
+      "exile_core:bow_drill"
+    ],
+    "create:crushing": [
+      "job:rotation",
+      "create:crushing_wheel"
+    ],
+    "create:milling": [
+      "job:rotation",
+      "create:millstone"
+    ],
+    "createaddition:rolling": [
+      "job:rotation",
+      "createaddition:rolling_mill"
+    ],
+    "create:mixing": [
+      "job:mix"
+    ],
+    "create:pressing": [
+      "job:rotation",
+      "create:mechanical_press",
+      "create:depot"
+    ],
+    "create:compacting": [
+      "job:rotation",
+      "create:mechanical_press",
+      "create:basin"
+    ],
+    "create:cutting": [
+      "job:rotation",
+      "create:mechanical_saw"
+    ],
+    "create:mechanical_crafting": [
+      "job:rotation",
+      "create:mechanical_crafter"
+    ],
+    "create:sequenced_assembly": [
+      "job:rotation",
+      "create:depot"
+    ],
+    "create:sandpaper_polishing": [
+      "create:sand_paper"
+    ],
+    "create:filling": [
+      "create:spout",
+      "create:depot"
+    ],
+    "ae2:inscriber": [
+      "ae2:inscriber",
+      "job:electricity"
+    ],
+    "oritech:assembler": [
+      "oritech:assembler_block",
+      "job:cores"
+    ],
+    "oritech:pulverizer": [
+      "oritech:pulverizer_block",
+      "job:cores"
+    ],
+    "oritech:centrifuge_fluid": [
+      "oritech:centrifuge_block",
+      "oritech:machine_fluid_addon",
+      "job:cores"
+    ],
+    "oritech:centrifuge": [
+      "oritech:centrifuge_block",
+      "job:cores"
+    ],
+    "oritech:foundry": [
+      "oritech:foundry_block",
+      "job:cores"
+    ],
+    "oritech:particle_collision": [
+      "oritech:accelerator_controller",
+      "oritech:accelerator_ring",
+      "oritech:accelerator_motor",
+      "job:cores"
+    ],
+    "oritech:atomic_forge": [
+      "oritech:atomic_forge_block",
+      "job:cores"
+    ],
+    "exile_core:beam": [
+      "oritech:laser_arm_block",
+      "create:depot",
+      "job:cores"
+    ],
+    "create:splashing": [
+      "job:rotation",
+      "create:encased_fan",
+      "minecraft:water"
+    ],
+    "tconstruct:casting_basin": [
+      "tconstruct:seared_basin",
+      "tconstruct:seared_faucet",
+      "tconstruct:seared_melter",
+      "tconstruct:seared_fuel_tank",
+      "minecraft:lava_bucket"
+    ],
+    "ae2:transform": [],
+    "create:item_application": [],
+    "immersiveengineering:blast_furnace": [],
+    "draconicevolution:fusion_crafting": [
+      "draconicevolution:crafting_core",
+      "job:electricity"
+    ],
+    "tconstruct:casting_table": [
+      "tconstruct:seared_table",
+      "tconstruct:seared_faucet",
+      "tconstruct:seared_melter",
+      "tconstruct:seared_fuel_tank",
+      "minecraft:lava_bucket"
+    ]
+  },
+  "examples": {
+    "coke_oven": {
+      "act": 4,
+      "bill": {
+        "immersiveengineering:cokebrick": 27
+      },
+      "requires": [
+        "exile_tinkers:loose_stone"
+      ]
+    },
+    "blast_furnace": {
+      "act": 4,
+      "bill": {
+        "immersiveengineering:blastbrick": 27
+      },
+      "requires": [
+        "exile_tinkers:loose_stone"
+      ]
+    },
+    "improved_blast_furnace": {
+      "act": 5,
+      "bill": {
+        "immersiveengineering:blastbrick_reinforced": 27,
+        "minecraft:hopper": 1
+      },
+      "requires": [
+        "exile_tinkers:loose_stone"
+      ]
+    },
+    "excavator_full": {
+      "act": 6,
+      "bill": {
+        "alloyed:steel_block": 9,
+        "immersiveengineering:heavy_engineering": 4,
+        "immersiveengineering:light_engineering": 9,
+        "immersiveengineering:radiator": 3,
+        "immersiveengineering:rs_engineering": 1,
+        "immersiveengineering:sheetmetal_steel": 16,
+        "immersiveengineering:steel_scaffolding_standard": 26
+      },
+      "requires": [
+        "exile_tinkers:loose_stone"
+      ]
+    },
+    "smeltery": {
+      "act": 1,
+      "bill": {
+        "tconstruct:seared_bricks": 17,
+        "tconstruct:seared_drain": 1,
+        "tconstruct:seared_fuel_tank": 1,
+        "tconstruct:seared_glass": 1,
+        "tconstruct:smeltery_controller": 1
+      },
+      "requires": [
+        "tconstruct:seared_faucet",
+        "tconstruct:seared_basin"
+      ]
+    },
+    "scorched_foundry": {
+      "act": 4,
+      "bill": {
+        "tconstruct:foundry_controller": 1,
+        "tconstruct:scorched_bricks": 36,
+        "tconstruct:scorched_drain": 2,
+        "tconstruct:scorched_fuel_tank": 1,
+        "tconstruct:scorched_glass": 1
+      },
+      "requires": [
+        "tconstruct:scorched_faucet",
+        "tconstruct:seared_basin"
+      ]
+    },
+    "dragonforge_fire": {
+      "act": 8,
+      "bill": {
+        "iceandfire:dragon_bone_block": 8,
+        "iceandfire:dragonforge_fire_brick": 17,
+        "iceandfire:dragonforge_fire_core_disabled": 1,
+        "iceandfire:dragonforge_fire_input": 1
+      }
+    },
+    "dragonforge_ice": {
+      "act": 8,
+      "bill": {
+        "iceandfire:dragon_bone_block": 8,
+        "iceandfire:dragonforge_ice_brick": 17,
+        "iceandfire:dragonforge_ice_core_disabled": 1,
+        "iceandfire:dragonforge_ice_input": 1
+      }
+    },
+    "dragonforge_lightning": {
+      "act": 8,
+      "bill": {
+        "iceandfire:dragon_bone_block": 8,
+        "iceandfire:dragonforge_lightning_brick": 17,
+        "iceandfire:dragonforge_lightning_core_disabled": 1,
+        "iceandfire:dragonforge_lightning_input": 1
+      }
+    },
+    "mellarium": {
+      "act": 3,
+      "bill": {
+        "complicated_bees:mellarium_base": 26,
+        "complicated_bees:mellarium_output_hatch": 1
+      }
+    },
+    "gaia_arena": {
+      "act": 8,
+      "bill": {
+        "botania:gaia_pylon": 4,
+        "botania:terrasteel_ingot": 1,
+        "minecraft:nether_star": 1
+      },
+      "requires": [
+        "frame:heartblood_circle"
+      ]
+    },
+    "bridge_pair": {
+      "act": 9,
+      "bill": {
+        "ae2:quantum_entangled_singularity": 2,
+        "ae2:quantum_link": 2,
+        "ae2:quantum_ring": 16,
+        "oritech:laser_arm_block": 2
+      },
+      "requires": [
+        "job:electricity"
+      ]
+    },
+    "crafting_cpu": {
+      "act": 7,
+      "bill": {
+        "ae2:1k_crafting_storage": 1,
+        "ae2:crafting_accelerator": 1
+      }
+    },
+    "crop_altar": {
+      "act": 7,
+      "bill": {
+        "mysticalagriculture:infusion_altar": 1,
+        "mysticalagriculture:infusion_pedestal": 8
+      }
+    },
+    "windmill": {
+      "act": 0,
+      "bill": {
+        "create:white_sail": 8,
+        "create:windmill_bearing": 1
+      }
+    },
+    "wheel_crafters": {
+      "act": 2,
+      "bill": {
+        "create:crushing_wheel": 2,
+        "create:mechanical_crafter": 21
+      },
+      "requires": [
+        "job:rotation"
+      ]
+    },
+    "assembler": {
+      "act": 7,
+      "bill": {
+        "oritech:assembler_block": 1,
+        "oritech:machine_core_1": 3
+      }
+    },
+    "fragment_forge": {
+      "act": 7,
+      "bill": {
+        "oritech:fragment_forge_block": 1,
+        "oritech:machine_core_1": 7
+      }
+    },
+    "foundry": {
+      "act": 7,
+      "bill": {
+        "oritech:foundry_block": 1,
+        "oritech:machine_core_1": 3
+      }
+    },
+    "refinery": {
+      "act": 7,
+      "bill": {
+        "oritech:machine_core_1": 9,
+        "oritech:refinery_block": 1
+      }
+    },
+    "centrifuge": {
+      "act": 7,
+      "bill": {
+        "oritech:centrifuge_block": 1,
+        "oritech:machine_core_1": 1
+      }
+    },
+    "cooler": {
+      "act": 7,
+      "bill": {
+        "oritech:cooler_block": 1,
+        "oritech:machine_core_1": 1
+      }
+    },
+    "atomic_forge": {
+      "act": 8,
+      "bill": {
+        "oritech:atomic_forge_block": 1,
+        "oritech:machine_core_1": 8
+      }
+    },
+    "powered_furnace": {
+      "act": 7,
+      "bill": {
+        "oritech:machine_core_1": 1,
+        "oritech:powered_furnace_block": 1
+      }
+    },
+    "shrinker": {
+      "act": 8,
+      "bill": {
+        "oritech:machine_core_1": 4,
+        "oritech:shrinker_block": 1
+      }
+    },
+    "laser_arm": {
+      "act": 7,
+      "bill": {
+        "oritech:laser_arm_block": 1,
+        "oritech:machine_core_1": 1
+      }
+    },
+    "deep_drill": {
+      "act": 9,
+      "bill": {
+        "oritech:deep_drill_block": 1,
+        "oritech:machine_core_1": 26
+      }
+    },
+    "big_solar_panel": {
+      "act": 8,
+      "bill": {
+        "oritech:big_solar_panel_block": 1,
+        "oritech:machine_core_1": 15
+      }
+    }
+  }
+}

@@ -9,7 +9,7 @@ dev="$root/mods/exile-core/build/moddev"
 deps="${GRADLE_USER_HOME:-$HOME/.gradle}/caches/modules-2/files-2.1"
 out=$(mktemp -d)
 trap 'rm -rf -- "$out"' EXIT
-python3 -B tools/perf/bake-keys/inputs.py "$root" "$game" "$out"
+python3 -B tools/perf/bake-keys/inputs.py "$root" "$game" "$out" "${@:2}"
 cp="$(paste -sd: "$dev/gameTestServerLegacyClasspath.txt")"
 for jar in "$dev"/artifacts/*-merged.jar "$dev"/artifacts/neoforge-21.1.267.jar \
     "$deps"/io.github.llamalad7/mixinextras-neoforge/0.5.5/*/*.jar "$game"/mods/exile_core.jar "$(cat "$out/jar")"; do
@@ -21,7 +21,7 @@ echo OfflineMixin > "$out/META-INF/services/org.spongepowered.asm.service.IMixin
 echo 'OfflineMixin$Properties' > "$out/META-INF/services/org.spongepowered.asm.service.IGlobalPropertyService"
 compiler=(javac -J-Xmx168m -J-XX:ActiveProcessorCount=1 -J-XX:TieredStopAtLevel=1 -proc:none --release 21 -sourcepath '')
 "${compiler[@]}" -cp "$cp" -d "$out" "$root/$core"/compat/{DeferredScreens,RegistrySuppliers,StateTraitLayout,StateViews}.java \
-    "$core"/client/perf/AppendOnlySet.java "$core"/mixin/compat/{CompatMixinPlugin,modernfix/BakeKeysMixin}.java \
+    "$core"/client/perf/{AppendOnlySet,ModelKeySet}.java "$core"/mixin/compat/{CompatMixinPlugin,modernfix/BakeKeysMixin}.java \
     "$root"/tools/perf/{frames/OfflineMixin,state-memory/Sizes}.java
 "${compiler[@]}" -cp "$out:$cp" -d "$out" "$root"/tools/perf/options/{ModFileInfo,LoadingModList}.java \
     tools/perf/options/CheckOptimizationOptions.java tools/perf/bake-keys/CheckBakeKeys.java

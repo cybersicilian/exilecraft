@@ -16,6 +16,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ObserverBlock;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -33,7 +34,10 @@ public final class ServiceGameTest {
         var l = h.getLevel();
         var eye = at.relative(side);
         var core = eye.relative(side);
-        l.setBlockAndUpdate(eye, Blocks.OBSERVER.defaultBlockState().setValue(ObserverBlock.FACING, side.getOpposite()));
+        var smart = block("create:content_observer");
+        h.assertTrue(ServiceEye.ingredient() == smart, "service cue must name the craftable observer");
+        l.setBlockAndUpdate(eye, smart.defaultBlockState()
+                .setValue(BlockStateProperties.HORIZONTAL_FACING, side.getOpposite()));
         l.setBlockAndUpdate(core, block("exile_core:brass_machine_core").defaultBlockState());
         return core;
     }
@@ -83,6 +87,18 @@ public final class ServiceGameTest {
         h.assertTrue(MachinePanels.upgrades(m).stats().ticks(130) == 100, "bronze fan");
         l.setBlockAndUpdate(core, block("exile_core:cobalt_machine_core").defaultBlockState());
         h.assertTrue(MachinePanels.upgrades(m).stats().ticks(140) == 100, "cobalt fan");
+        var smart = l.getBlockState(at.south());
+        var target = smart.getBlock().getStateDefinition().getProperty("target");
+        var tilted = smart;
+        for (int i = 0; i < 2; i++) {
+            tilted = tilted.cycle(target);
+            l.setBlockAndUpdate(at.south(), tilted);
+            h.assertTrue(MachinePanels.upgrades(m).stats().count() == 0, "vertical eye counted");
+        }
+        l.setBlockAndUpdate(at.south(), smart.setValue(BlockStateProperties.HORIZONTAL_FACING, side));
+        h.assertTrue(MachinePanels.upgrades(m).stats().count() == 0, "outward smart eye counted");
+        l.setBlockAndUpdate(at.south(), Blocks.OBSERVER.defaultBlockState().setValue(ObserverBlock.FACING, side.getOpposite()));
+        h.assertTrue(MachinePanels.upgrades(m).stats().ticks(140) == 100, "legacy observer disconnected");
         l.setBlockAndUpdate(at.south(), Blocks.OBSERVER.defaultBlockState().setValue(ObserverBlock.FACING, side));
         h.assertTrue(MachinePanels.upgrades(m).stats().count() == 0, "backwards eye counted");
         h.succeed();

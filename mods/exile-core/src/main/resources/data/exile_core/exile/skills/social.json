@@ -45,7 +45,7 @@
           "text": "glance at your party and see who is missing",
           "level": 5,
           "needs": "",
-          "how": "Look at a party member."
+          "how": "Alt + Use · See which party members are away."
         },
         {
           "id": "rendezvous",
@@ -53,7 +53,7 @@
           "text": "name a meeting place and it shows on every party member's map",
           "level": 10,
           "needs": "",
-          "how": "Crouch and use a map on a block."
+          "how": "Alt + Use · Mark a meeting place on party maps."
         },
         {
           "id": "warm_welcome",

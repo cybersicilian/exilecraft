@@ -1,0 +1,177 @@
+package com.cybersicilian.exile_core.skills;
+
+import com.cybersicilian.exile_core.character.Characters;
+import com.cybersicilian.exile_core.company.Fellows;
+import com.cybersicilian.exile_core.cue.Cue;
+import java.util.*;
+import net.minecraft.core.*;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.*;
+import net.minecraft.tags.*;
+import net.minecraft.world.Container;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.effect.*;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.animal.*;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.*;
+import net.minecraft.world.item.*;
+import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.*;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.living.*;
+import net.neoforged.neoforge.event.entity.player.*;
+import static com.cybersicilian.exile_core.skills.PerkAction.*;
+import com.cybersicilian.exile_core.sky.LocalSky;
+import net.minecraft.world.entity.vehicle.Boat;
+import net.minecraft.world.entity.vehicle.AbstractMinecart;
+
+final class FieldMovement {
+    static void init() {
+        ServerPerkTicks.add(e->tick((ServerPlayer)e.getEntity()));
+        NeoForge.EVENT_BUS.addListener(FieldMovement::jump);
+        NeoForge.EVENT_BUS.addListener(FieldMovement::fall);
+        NeoForge.EVENT_BUS.addListener(FieldMovement::pushback);
+        NeoForge.EVENT_BUS.addListener(FieldMovement::damage);
+        NeoForge.EVENT_BUS.addListener(FieldMovement::toss);
+        add("agility.chalk_up", "chalk or white dye", "Chalk your grip before climbing.",
+                c -> c.hand(".*chalk|white_dye"), c -> { c.h.shrink(1); return c.buff("grip",12000); });
+        add("dodging.feint", "a foe winding up", "Step aside and send the swing past you.",
+                c -> c.mob!=null && c.mob.getTarget()==c.p && readyToDodge(c), c -> {
+            Vec3 side=c.p.getLookAngle().cross(new Vec3(0,1,0)).normalize();
+            c.mob.setTarget(null); c.mob.getLookControl().setLookAt(c.p.getEyePosition().add(side.scale(-3)));
+            start(c.mob,"feint",12); start(c.p,"dodged",50); push(c.p,side.scale(.65)); return true;
+        });
+        add("falling.look_out_below", "", "Shout to warn allies below.",
+                c -> c.p.fallDistance>2, c -> {
+            sound(c.p,SoundEvents.GOAT_SCREAMING_AMBIENT,1);
+            for(var ally:near(c.p,ServerPlayer.class,12)) if(ally.getY()<c.p.getY() && Fellows.sameParty(c.p,ally))
+                push(ally,c.p.getLookAngle().cross(new Vec3(0,1,0)).normalize().scale(.5));
+            return true;
+        });
+        add("gliding.wind_sock", "dust or sand", "Scatter dust to reveal rising air.",
+                c -> c.hand(".*dust|sand|redstone"), c -> {
+            c.h.shrink(1);
+            for(BlockPos b:BlockPos.betweenClosed(c.p.blockPosition().offset(-5,-8,-5),c.p.blockPosition().offset(5,0,5)))
+                if(c.l.getBlockState(b).is(BlockTags.FIRE) || c.l.getBlockState(b).is(Blocks.MAGMA_BLOCK)
+                        || c.l.getBlockState(b).is(Blocks.CAMPFIRE)) line(c.p,b.getCenter(),b.above(8).getCenter());
+            return true;
+        });
+        add("helm.heave_to", "aboard a vessel", "Stop your vessel.",
+                c -> c.p.getVehicle()!=null && c.p.getVehicle().getControllingPassenger()==c.p, c -> { push(c.p.getVehicle(),Vec3.ZERO); return c.buff("heave",60); });
+        add("helm.read_the_wind", "aboard a vessel", "Read the wind from the bow.",
+                c -> c.p.isPassenger(), c -> {
+            Vec3 bow=c.p.getVehicle().position().add(c.p.getVehicle().getForward().scale(1.4)).add(0,1,0);
+            line(c.p,bow,bow.add(wind(c.l))); return true;
+        });
+        add("hitchhiking.thumb", "an empty hand", "Signal a passing boat or cart.",
+                c -> c.h.isEmpty() && !c.p.isPassenger(), c -> {
+            for(Entity e:near(c.p,Entity.class,9)) if(e instanceof Boat || e instanceof AbstractMinecart) {
+                push(e,e.getDeltaMovement().scale(.25)); return true;
+            } return false;
+        });
+        add("hitchhiking.good_company", "a ride with a driver", "Tell the driver a story to extend your ride.",
+                c -> c.p.isPassenger() && c.p.getVehicle().getControllingPassenger() instanceof Mob, c -> {
+            Mob driver=(Mob)c.p.getVehicle().getControllingPassenger();
+            var next=c.l.findNearestMapStructure(StructureTags.VILLAGE,c.p.blockPosition().relative(c.p.getDirection(),300),3,false);
+            return next!=null && driver.getNavigation().moveTo(next.getX(),next.getY(),next.getZ(),1);
+        });
+        add("last_legs.crawl", "", "Drag yourself forward while injured.",
+                c -> FieldMedicine.weak(c.p) && c.p.onGround(), c -> { push(c.p,c.p.getLookAngle().multiply(.16,0,.16)); return true; });
+        add("running_away.duck_in", "hay, tall grass or a barrel", "Duck into cover.",
+                c -> c.at("hay_block|.*barrel|tall_grass") || name(c.s).contains("grass"), c -> {
+            if(c.p.distanceToSqr(c.b.getCenter())>4) return false;
+            fx(c.p,MobEffects.INVISIBILITY,80);
+            for(Mob m:near(c.p,Mob.class,12)) if(m.getTarget()==c.p) m.setTarget(null);
+            return true;
+        });
+        add("skating.tow", "an ally on ice", "Take their hand to tow them. Crouch to let go.",
+                c -> c.ally() && c.l.getBlockState(c.p.getOnPos()).is(BlockTags.ICE), c -> { c.data.putUUID("tow",c.target.getUUID()); return true; });
+        add("under_pressure.hand_signs", "underwater", "Signal the direction you are looking.",
+                c -> c.p.isUnderWater(), c -> {
+            for(ServerPlayer a:Fellows.partyNear(c.p,c.p.position(),24)) line(a,c.p.getEyePosition(),c.p.getEyePosition().add(c.p.getLookAngle().scale(5)));
+            return true;
+        });
+        add("watchkeeping.shade_the_lantern", "a lantern", "Shade it to see in the dark.",
+                c -> c.hand(".*lantern") && LocalSky.nightAt(c.l,c.p.blockPosition()), c -> { fx(c.p,MobEffects.NIGHT_VISION,600); return true; });
+    }
+    static Vec3 wind(ServerLevel l) {
+        double angle=l.getGameTime()/2400.0;
+        return new Vec3(Math.sin(angle),0,Math.cos(angle)).scale(l.isRaining()?4:2);
+    }
+    private static boolean readyToDodge(PerkAction c) { return !active(c.p,"dodged") && c.mob.isAggressive(); }
+    private static void jump(LivingEvent.LivingJumpEvent e) {
+        if(!(e.getEntity() instanceof ServerPlayer p)) return;
+        if(has(p,"agility.kip_up") && FieldMedicine.weak(p)) {
+            p.removeEffect(MobEffects.MOVEMENT_SLOWDOWN); p.removeEffect(MobEffects.WEAKNESS);
+            push(p,p.getDeltaMovement().add(0,.12,0));
+        }
+        if(has(p,"jumping.tuck_jump") && p.isShiftKeyDown()) push(p,p.getDeltaMovement().add(0,.13,0));
+        for(ServerPlayer ally:near(p,ServerPlayer.class,2)) if(ally.isShiftKeyDown() && ally.horizontalCollision
+                && Fellows.sameParty(p,ally) && has(ally,"agility.give_a_boost")) push(p,p.getDeltaMovement().add(0,.42,0));
+    }
+    private static void fall(LivingFallEvent e) {
+        if(!(e.getEntity() instanceof ServerPlayer p)) return;
+        if(has(p,"clumsiness.catch_yourself") && e.getDistance()<6 && (!near(p,LivingEntity.class,1.7).isEmpty() || p.horizontalCollision))
+            e.setDistance(0);
+    }
+    private static void pushback(LivingKnockBackEvent e) {
+        if(e.getEntity() instanceof ServerPlayer p && has(p,"bravery.stand_your_ground") && p.onGround()
+                && near(p,Mob.class,8).stream().anyMatch(m->m.getTarget()==p && p.getLookAngle().dot(m.position().subtract(p.position()))>0))
+            e.setCanceled(true);
+    }
+    private static void damage(LivingIncomingDamageEvent e) {
+        if(e.getSource().getEntity() instanceof Mob m && active(m,"feint")) e.setCanceled(true);
+        if(!(e.getEntity() instanceof ServerPlayer p)) return;
+        if(has(p,"improvised_armour.pot_lid") && p.isShiftKeyDown() && (is(p.getOffhandItem(),".*lid|bowl") || is(p.getMainHandItem(),".*lid|bowl"))
+                && e.getSource().getSourcePosition()!=null && p.getLookAngle().dot(e.getSource().getSourcePosition().subtract(p.position()))>0)
+            e.setAmount(e.getAmount()*.4f);
+        if(e.getSource().getEntity() instanceof ServerPlayer other && Fellows.sameParty(p,other)
+                && (has(p,"coaching.spar") || has(other,"coaching.spar")) && is(p.getMainHandItem(),"wooden_.*") && is(other.getMainHandItem(),"wooden_.*"))
+            e.setCanceled(true);
+    }
+    private static void toss(net.neoforged.neoforge.event.entity.item.ItemTossEvent e) {
+        if(e.getPlayer() instanceof ServerPlayer p && has(p,"clumsiness.oops")) near(p,Mob.class,5).stream()
+            .filter(m->m.getTarget()==p && p.hasLineOfSight(m)).min(Comparator.comparingDouble(p::distanceToSqr))
+            .ifPresent(m->{ e.getEntity().setPos(m.position()); fx(m,MobEffects.MOVEMENT_SLOWDOWN,20); });
+    }
+    private static void tick(ServerPlayer p) {
+        var d=state(p);
+        if(active(p,"grip")) {
+            if(p.isInWaterRainOrBubble()) d.remove("grip");
+            else if(p.horizontalCollision && p.getDeltaMovement().y<0) { push(p,p.getDeltaMovement().multiply(1,0,1)); p.fallDistance=0; }
+        }
+        if(d.hasUUID("tow")) {
+            var q=p.server.getPlayerList().getPlayer(d.getUUID("tow"));
+            if(q==null || p.isShiftKeyDown() || q.isShiftKeyDown() || !has(p,"skating.tow") || !Fellows.sameParty(p,q)
+                    || p.distanceTo(q)>5 || !p.level().getBlockState(p.getOnPos()).is(BlockTags.ICE)) d.remove("tow");
+            else if(p.distanceTo(q)>1.5) push(q,p.position().subtract(q.position()).scale(.23));
+        }
+        if(p.tickCount%5!=0) return;
+        if(active(p,"heave") && p.isPassenger() && p.getVehicle().getControllingPassenger()==p) push(p.getVehicle(),Vec3.ZERO);
+        if(has(p,"jumping.puddle_jump")) {
+            if(p.isInWater() && active(p,"landing")) {
+                for(LivingEntity t:near(p,LivingEntity.class,3)) { t.clearFire(); Cue.motes(p.serverLevel(),t.getEyePosition(),ParticleTypes.SPLASH,10,.5); }
+                d.remove("landing");
+            } else if(p.fallDistance>.3f) start(p,"landing",10);
+        }
+        if(has(p,"last_legs.lean_on") && (p.horizontalCollision || !Fellows.partyNear(p,p.position(),1.5).stream().filter(a->a!=p).toList().isEmpty()))
+            p.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
+        if(has(p,"bravery.stare_down") && p.getDeltaMovement().horizontalDistanceSqr()<.002)
+            for(Mob m:near(p,Mob.class,7)) if(m.getTarget()==p && p.hasLineOfSight(m)
+                    && p.getLookAngle().dot(m.getEyePosition().subtract(p.getEyePosition()).normalize())>.98) {
+                var side=m.position().subtract(p.position()).cross(new Vec3(0,1,0)).normalize();
+                m.getNavigation().moveTo(m.getX()+side.x*3,m.getY(),m.getZ()+side.z*3,1);
+                push(m,side.scale(.18));
+            }
+    }
+}

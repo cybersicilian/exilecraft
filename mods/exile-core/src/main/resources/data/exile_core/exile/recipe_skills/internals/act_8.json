@@ -1,0 +1,16 @@
+{
+  "skill": "engineering",
+  "level": 55,
+  "recipes": [
+    "exile_core:working_part/engineering_bench/collimator",
+    "exile_core:working_part/engineering_bench/tuned_collimator",
+    "exile_core:working_part/engineering_bench/descent_pawl",
+    "exile_core:working_part/engineering_bench/tuned_descent_pawl",
+    "exile_core:working_part/engineering_bench/ion_grid",
+    "exile_core:working_part/engineering_bench/tuned_ion_grid",
+    "exile_core:working_part/engineering_bench/pearl_separator",
+    "exile_core:working_part/engineering_bench/tuned_pearl_separator",
+    "exile_core:working_part/engineering_bench/phase_insulator",
+    "exile_core:working_part/engineering_bench/tuned_phase_insulator"
+  ]
+}

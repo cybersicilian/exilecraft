@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "ABA",
+    "BCB",
+    "B B"
+  ],
+  "key": {
+    "C": {
+      "item": "oritech:motor"
+    },
+    "A": {
+      "item": "create:fluid_pipe"
+    },
+    "B": {
+      "item": "create:copper_sheet"
+    }
+  },
+  "result": {
+    "id": "exile_core:installation_reflux_head",
+    "count": 1
+  }
+}

@@ -18,6 +18,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from work_surfaces import apply_surface  # noqa: E402
 from working_blocks import written  # noqa: E402
 from works_kit import Element, box, culled, model  # noqa: E402
 
@@ -109,8 +110,8 @@ def files() -> dict[Path, bytes]:
     out: dict[Path, bytes] = {}
     for name, boxes in models().items():
         still = [culled(copy.deepcopy(el)) for el in boxes]
-        out[ASSETS / f"models/block/{name}.json"] = written(model(still, TEXTURE, "timber")).encode()
-    out[ASSETS / "models/item/toll_post.json"] = written(item(models()["toll_post"])).encode()
+        out[ASSETS / f"models/block/{name}.json"] = written(apply_surface(name, model(still, TEXTURE, "timber"))).encode()
+    out[ASSETS / "models/item/toll_post.json"] = written(apply_surface("toll_post", item(models()["toll_post"]))).encode()
     for name, data in states().items():
         out[ASSETS / f"blockstates/{name}.json"] = written(data).encode()
     return out

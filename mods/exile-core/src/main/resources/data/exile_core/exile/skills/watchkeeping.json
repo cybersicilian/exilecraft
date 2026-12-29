@@ -49,8 +49,8 @@
           "name": "Sound Off",
           "text": "call the hour from your post and townsfolk sleep easier",
           "level": 5,
-          "needs": "",
-          "how": "Use the call key on watch at night."
+          "needs": "night watch",
+          "how": "Alt + Use · Call the local hour to reassure nearby townsfolk."
         },
         {
           "id": "shade_the_lantern",
@@ -58,7 +58,7 @@
           "text": "cover your lantern on watch and your eyes read the dark",
           "level": 10,
           "needs": "a lantern",
-          "how": "Crouch and use your lantern."
+          "how": "Alt + Use · Shade it to see in the dark."
         },
         {
           "id": "night_shift",

@@ -45,6 +45,7 @@ It cannot force an absent or mismatched mod into the game.
 | Both profiles | `vertex`, `emptyPatch`, `modelPrefix`, `hud` | Original drawing order is preserved. Disabling `hud` restores the old per-pixel fill calls. |
 | Both profiles | `decocraft`, `registryNames`, `punchy`, `streamGeometry` | `punchy` controls tuning exports separately from deferred geometry. `exilecraft.fullGeometryStrings=true` wins over streaming. |
 | Both profiles | `airScan`, `culling`, `skyKeys` | `exilecraft.originalFrameLoops=true` bypasses all three. |
+| Both profiles | `hullSettings` | [Create Deep Seas 3.4.8](#submarine-hulls) only. Disable to restore the original config and sync paths. |
 | Both profiles | `tooltips` | Quark 4.1-489 only. Disable to restore the eager map per stack. |
 | Compact | `meshes`, `locations`, `sky` | `exilecraft.eagerClientAssets=true` bypasses meshes and picker locations. |
 
@@ -68,6 +69,41 @@ Each row measures its own fixture. Do not add rows or subtract them from the liv
 | Species 4.1, model key prefixes | Temporary allocation fell from 127.2 to 29.2 MiB. 470,805 comparisons agreed, including the same nine matches on the inventory. | Check emissive layers on reload. |
 | Iris 1.8.14-beta.1+mc1.21.1, 4,116 points | 8,640 fewer bytes per blend in the isolated path. All 216 ordered fetches and result bits matched. | A higher-priority Sodium redirect can win. Count no live saving without execution evidence. |
 | HUD, 256 six-gauge examples | Fill calls fell from 75,811 to 56,335, and with injuries from 149,527 to 97,291. All 53,269 cases and 21,614,409 ordered pixel writes agreed on the recording canvas. | Check small scales, short bars, numeric shadows, injuries, bandages and kit buttons in the client. The drawing harness measures no FPS. |
+
+## Submarine hulls
+
+The .7 Compact allocation samples led to Create Deep Seas 3.4.8 loading
+`config/submarine_hull.json` and replacing settings on server sync.
+The local file has 51,642 block rows and 554 distinct depth and probability
+pairs. Both profiles now stream the generated version 3 layout into a
+temporary insertion-ordered table. The mod still owns edits, migration,
+backups, default calculation and saves. Unexpected fields, older formats
+and parse failures go through the original reader.
+
+Each read or incoming packet can reuse up to 1,024 distinct immutable rules.
+The index is local to that operation. More distinct rules remain independent.
+The decoder still reads each key and value, retains signed zero and leaves
+NaNs separate. No installed configuration or packet format changes.
+
+| Java 21 replay | Original | Compact | Normal |
+|---|---:|---:|---:|
+| Allocated by the config reader, MiB | 49.40 | 17.04 | 17.04 |
+| Parsed map after GC, MiB | 7.52 | 4.87 | 4.87 |
+| Median CPU per read, ms, first run | 84.83 | 66.07 | 67.31 |
+| Median CPU per read, ms, repeat | 74.70 | 58.26 | 83.10 |
+| Rule objects after applying a sync | 51,642 | 554 | 554 |
+
+The table uses separate 164 MiB Serial GC processes with one processor and
+tier 1 compilation. CPU varied across batches of five warm reads. Normal
+was slower on the repeat. Both runs agreed on allocation. The parsed map
+is temporary. The sync result saves 51,088 record objects in the replay.
+These measurements cannot establish the change in whole-process RAM.
+
+The offline check uses the installed mod's parser and network codec with
+a temporary config directory. It compares every key, raw float, encoded
+packet, migration flag and backup result with the unmodified mod. Check
+hull edits, diving, reconnecting and reloading in the live client after
+#3750 clearance.
 
 ## Item tooltip maps
 
@@ -154,6 +190,7 @@ Use Java 21 with the pinned client libraries and existing ModDev classpath. Set
 offline and create isolated test classes. Keep the loader stubs off the game classpath.
 
 ```sh
+~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-hull-settings.sh "$GAME"
 ~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-tooltips.sh "$GAME"
 ~/.local/bin/agent-check -- bash tools/perf/check-client-memory.sh "$GAME" --allocations-only
 python3 -B tools/pack-audit/mixin_statics.py

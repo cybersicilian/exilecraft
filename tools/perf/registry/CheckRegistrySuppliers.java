@@ -32,7 +32,7 @@ public final class CheckRegistrySuppliers extends ClassLoader {
     }
 
     // Independent selection from the installed class. Pick the largest homogeneous group
-    // of literal item or block registrations, regardless of the production target table.
+    // of literal registrations, regardless of the production target table.
     private record Group(int opcode, String receiver, String method, String contract, String result) {}
     private static Group group(String owner, AbstractInsnNode op) {
         if (!(op instanceof MethodInsnNode call) || !call.name.toLowerCase(Locale.ROOT).contains("register")
@@ -44,7 +44,9 @@ public final class CheckRegistrySuppliers extends ClassLoader {
                 || !body.getOwner().equals(owner) || body.getTag() != H_INVOKESTATIC
                 || !body.getName().startsWith("lambda$static$")
                 || !body.getDesc().equals(site.bsmArgs[2].toString())
-                || !(body.getDesc().equals("()Lnet/minecraft/world/item/Item;")
+                || !(call.owner.equals("net/neoforged/neoforge/registries/DeferredRegister")
+                        && (body.getDesc().startsWith("()Lnet/minecraft/") || body.getDesc().startsWith("()Lnet/neoforged/"))
+                || body.getDesc().equals("()Lnet/minecraft/world/item/Item;")
                 || body.getDesc().equals("()Lnet/minecraft/world/level/block/Block;"))) return null;
         return new Group(call.getOpcode(), call.owner, call.name, call.desc, body.getDesc());
     }
@@ -134,7 +136,28 @@ public final class CheckRegistrySuppliers extends ClassLoader {
         LoadingModList.installed.put(mod, new ModFileInfo(List.of(CheckOptimizationOptions.mod(mod,version))));
     }
 
-    private static void gates(List<String> entries, boolean patch) {
+    // Read the actual marker selected by the classpath. Nightly .8 covers
+    // fewer classes. Its other callbacks still run through their stock sites.
+    private static Set<String> marked(boolean packaged) throws Exception {
+        var node = new ClassNode();
+        try (var in = ClassLoader.getSystemResourceAsStream(MIXIN.replace('.', '/')+".class")) {
+            new ClassReader(in).accept(node,ClassReader.SKIP_CODE);
+        }
+        var annotation = node.invisibleAnnotations.stream()
+                .filter(a->a.desc.equals("Lorg/spongepowered/asm/mixin/Mixin;")).findFirst().orElseThrow();
+        var names = (List<?>)annotation.values.get(annotation.values.indexOf("targets")+1);
+        var result = new HashSet<String>();
+        for (var name : names) result.add((String)name);
+        assert result.size()==names.size();
+        assert result.size()==(packaged?92:144);
+        for (var type : List.of(RegistrySuppliers.class, CompatMixinPlugin.class)) {
+            var location=type.getProtectionDomain().getCodeSource().getLocation();
+            assert location.getPath().endsWith("/nightly.jar")==packaged : location;
+        }
+        return result;
+    }
+
+    private static void gates(List<String> entries, boolean patch, Set<String> marked) {
         LoadingModList.installed = new HashMap<>();
         var plugin = new CompatMixinPlugin();
         var neo = "neoforge";
@@ -150,7 +173,8 @@ public final class CheckRegistrySuppliers extends ClassLoader {
             install(id,"0.0.0");
             assert !plugin.shouldApplyMixin(target,MIXIN);
             install(id,version);
-            assert plugin.shouldApplyMixin(target,MIXIN);
+            boolean supported=marked.contains(target);
+            assert plugin.shouldApplyMixin(target,MIXIN)==supported;
             assert !plugin.shouldApplyMixin(target+"Changed",MIXIN);
             install(neo,"21.1.268");
             assert !plugin.shouldApplyMixin(target,MIXIN);
@@ -158,17 +182,18 @@ public final class CheckRegistrySuppliers extends ClassLoader {
             System.setProperty("exilecraft.compact","false");
             assert !plugin.shouldApplyMixin(target,MIXIN);
             System.setProperty("exilecraft.experiment.shared","true");
-            assert plugin.shouldApplyMixin(target,MIXIN);
+            assert plugin.shouldApplyMixin(target,MIXIN)==supported;
             System.clearProperty(FLAG);
             assert !plugin.shouldApplyMixin(target,MIXIN);
         }
         System.setProperty("exilecraft.compact",System.getProperty("test.compact","false"));
-        if (Boolean.getBoolean("exilecraft.compact")) System.clearProperty("exilecraft.experiment.shared");
-        if (patch) System.setProperty(FLAG,"true");
+        // Do not inherit the last missing-owner control's profile or option flags.
+        System.setProperty("exilecraft.experiment.shared",Boolean.toString(!Boolean.getBoolean("exilecraft.compact")));
+        System.setProperty(FLAG, Boolean.toString(patch));
     }
 
     private static void bypass(ClassReader reader, Group selected) {
-        for(int i=0;i<7;i++) {
+        for(int i=0;i<8;i++) {
             var copy = new ClassNode();
             reader.accept(copy,0);
             var init = copy.methods.stream().filter(m->m.name.equals("<clinit>")).findFirst().orElseThrow();
@@ -185,6 +210,13 @@ public final class CheckRegistrySuppliers extends ClassLoader {
                         var body=(Handle)site.bsmArgs[1];
                         site.bsmArgs[1]=new Handle(body.getTag(), "changed/Other", body.getName(), body.getDesc(), false);
                     }
+                    case 7 -> {
+                        var body=(Handle)site.bsmArgs[1];
+                        // A matching site count cannot compensate for a different result type.
+                        String wrong="()Ljava/lang/String;";
+                        site.bsmArgs[1]=new Handle(body.getTag(),body.getOwner(),body.getName(),wrong,false);
+                        site.bsmArgs[2]=Type.getMethodType(wrong);
+                    }
                 }
                 break;
             }
@@ -194,17 +226,30 @@ public final class CheckRegistrySuppliers extends ClassLoader {
         }
     }
 
+    private static int distinctImplementations() {
+        var identities=Collections.newSetFromMap(new IdentityHashMap<Supplier<?>,Boolean>());
+        var implementations=new HashSet<Class<?>>();
+        for(var f:registered) {
+            assert identities.add(f);
+            implementations.add(f.getClass());
+        }
+        return implementations.size();
+    }
+
     public static void main(String[] args) throws Exception {
         if (!CheckRegistrySuppliers.class.desiredAssertionStatus()) throw new AssertionError("use -ea");
-        boolean patch = args[0].equals("patch");
+        boolean nightly=Boolean.getBoolean("test.nightly8");
+        boolean enabled=!args[0].equals("stock");
+        boolean packaged=nightly && !args[0].equals("patch");
+        var marked=marked(packaged);
         var loader = new CheckRegistrySuppliers();
         var expectedKeys = new ArrayList<String>();
         var expectedCalls = new ArrayList<String>();
         var files = new LinkedHashMap<String,byte[]>();
         var entries=Files.readAllLines(Path.of("targets"));
-        gates(entries,patch);
+        gates(entries,enabled,marked);
         var transformer=OfflineMixin.start("registry.json");
-        int groups = 0;
+        int groups = 0, transformed = 0;
         for (String row : entries) {
             int beforeKeys = expectedKeys.size();
             var target=row.split("\t")[0];
@@ -214,6 +259,7 @@ public final class CheckRegistrySuppliers extends ClassLoader {
             var node = new ClassNode();
             reader.accept(node,ClassReader.EXPAND_FRAMES);
             var selected = largest(node);
+            boolean patch=enabled && marked.contains(target.replace('/','.'));
             if (patch) bypass(reader, selected);
             for (var m : node.methods) if (m.name.equals("<clinit>")) {
                 for (var op : m.instructions) if (selected.equals(group(node.name, op))) {
@@ -223,7 +269,9 @@ public final class CheckRegistrySuppliers extends ClassLoader {
                 }
             }
             int groupCount = Math.ceilDiv(expectedKeys.size() - beforeKeys, WIDTH);
-            groups += groupCount;
+            int sites=expectedKeys.size()-beforeKeys;
+            groups += patch ? groupCount : sites;
+            if (patch) transformed+=sites;
             String owner = target.replace('/','.');
             var woven = new ClassNode();
             var bytes = transformer.transformClassBytes(owner,owner,original);
@@ -241,7 +289,10 @@ public final class CheckRegistrySuppliers extends ClassLoader {
         var classes=ManagementFactory.getClassLoadingMXBean();
         var thread=(com.sun.management.ThreadMXBean)ManagementFactory.getThreadMXBean();
         if (!thread.isCurrentThreadCpuTimeSupported()) throw new AssertionError();
+        var memory=ManagementFactory.getMemoryMXBean();
+        memory.getHeapMemoryUsage();
         System.gc();
+        long heapBefore=memory.getHeapMemoryUsage().getUsed();
         long before=meta.getUsage().getUsed(), k=classes.getTotalLoadedClassCount();
         long alloc=thread.getCurrentThreadAllocatedBytes(), start=thread.getCurrentThreadCpuTime();
         for (var entry:files.entrySet()) {
@@ -252,11 +303,12 @@ public final class CheckRegistrySuppliers extends ClassLoader {
         long linked=thread.getCurrentThreadCpuTime(), bytes=thread.getCurrentThreadAllocatedBytes()-alloc;
         long loaded=classes.getTotalLoadedClassCount()-k, used=meta.getUsage().getUsed()-before;
         assert keys.equals(expectedKeys) && bodies.isEmpty();
-        assert registered.size()==15699 && files.size()==92;
-        var identities=Collections.newSetFromMap(new IdentityHashMap<Supplier<?>,Boolean>());
-        var implementations=new HashSet<Class<?>>();
-        for(var f:registered){assert identities.add(f);implementations.add(f.getClass());}
-        assert implementations.size()==(patch?groups:15699);
+        assert registered.size()==(nightly?16694:17615) && files.size()==(nightly?141:144);
+        int selectedSites=packaged?14778:registered.size();
+        assert transformed==(enabled?selectedSites:0) : transformed;
+        assert distinctImplementations()==groups;
+        int expectedGroups=packaged?2114:nightly?252:263;
+        assert groups==(enabled?expectedGroups:registered.size()) : groups;
         long calls=0, first=0;
         for(int pass=0;pass<2;pass++) {
             bodies.clear();
@@ -276,13 +328,25 @@ public final class CheckRegistrySuppliers extends ClassLoader {
             assert bodies.equals(expectedCalls);
         }
         long endMeta=meta.getUsage().getUsed()-before;
+        // Hold the same input bytes and expected callback sequence across both GCs.
+        // Keep validation sets in a separate frame so they cannot inflate this delta.
+        System.gc();
+        long retained=memory.getHeapMemoryUsage().getUsed()-heapBefore;
+        java.lang.ref.Reference.reachabilityFence(loader);
+        java.lang.ref.Reference.reachabilityFence(files);
+        java.lang.ref.Reference.reachabilityFence(expectedCalls);
+        java.lang.ref.Reference.reachabilityFence(expectedKeys);
+        java.lang.ref.Reference.reachabilityFence(transformer);
+        long shallow=0;
+        for (var f:registered) shallow+=Sizes.size(f);
+        System.out.printf("%s heapAfterGc=%d supplierBytes=%d transformed=%d%n",args[0],retained,shallow,transformed);
         Arrays.sort(later);
         System.out.printf(Locale.ROOT,"%s passes=3-32 medianMs=%.3f maxMs=%.3f meta=%d%n",
                 args[0], (later[14]+later[15])/2e6, later[29]/1e6, endMeta);
         fail=true;
         try {registered.getLast().get();throw new AssertionError();}catch(IllegalStateException ex){assert ex==ERROR;}
         System.out.printf("%s entries=%d owners=%d supplierClasses=%d classes=%d meta=%d afterCalls=%d alloc=%d linkCpuMs=%.2f firstCpuMs=%.2f repeatCpuMs=%.2f%n",
-                args[0],keys.size(),files.size(),implementations.size(),loaded,used,afterCalls,
+                args[0],keys.size(),files.size(),groups,loaded,used,afterCalls,
                 bytes,(linked-start)/1e6,first/1e6,(calls-first)/1e6);
     }
 }

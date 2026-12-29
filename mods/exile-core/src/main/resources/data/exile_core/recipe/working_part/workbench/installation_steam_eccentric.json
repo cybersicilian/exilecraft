@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "ABA",
+    " C "
+  ],
+  "key": {
+    "C": {
+      "item": "create:shaft"
+    },
+    "A": {
+      "item": "create:copper_sheet"
+    },
+    "B": {
+      "item": "create:fluid_pipe"
+    }
+  },
+  "result": {
+    "id": "exile_core:installation_steam_eccentric",
+    "count": 1
+  }
+}

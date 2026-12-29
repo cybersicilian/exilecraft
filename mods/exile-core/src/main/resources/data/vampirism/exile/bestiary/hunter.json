@@ -1,0 +1,11 @@
+{
+  "entity": "vampirism:hunter",
+  "kind": "townsfolk",
+  "act": 2,
+  "level": 200,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "lore": "exile_bestiary.account.vampirism.hunter",
+  "behaviour": "exile_core.bestiary.vampirism.hunter.behaviour"
+}

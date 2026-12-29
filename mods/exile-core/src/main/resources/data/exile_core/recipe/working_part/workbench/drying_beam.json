@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "CLC",
+    " W "
+  ],
+  "key": {
+    "C": {
+      "tag": "exile_core:cordage"
+    },
+    "L": {
+      "item": "exile_core:larder"
+    },
+    "W": {
+      "tag": "minecraft:logs"
+    }
+  },
+  "result": {
+    "id": "exile_core:drying_beam",
+    "count": 1
+  }
+}

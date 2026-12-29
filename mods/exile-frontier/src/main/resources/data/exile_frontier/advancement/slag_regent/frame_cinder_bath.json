@@ -8,7 +8,7 @@
   "parent": "exile_frontier:slag_regent/root",
   "display": {
     "icon": {
-      "id": "minecraft:magma_cream"
+      "id": "exile_core:bath_jacket"
     },
     "title": {
       "translate": "exile_frontier.adv.slag_regent.frame_cinder_bath"

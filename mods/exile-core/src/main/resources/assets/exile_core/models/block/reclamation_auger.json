@@ -1,0 +1,9 @@
+{
+  "parent": "exile_core:block/assembly/insert",
+  "textures": {
+    "shell": "exile_core:formed/foundry/bolted_flange",
+    "stripe": "exile_core:formed/mill/iron_strap_grid",
+    "particle": "exile_core:formed/foundry/bolted_flange",
+    "face": "exile_core:block/mechanisms/reclamation_auger"
+  }
+}

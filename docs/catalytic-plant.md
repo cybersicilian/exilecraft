@@ -4,16 +4,26 @@ In Act 7, keep one sample in the plant to make more of that material. Each batch
 
 ## Assembly
 
-Build a wall three blocks wide and two high. Strike the amethyst block with a forming hammer. Hold the Ponder key over an amethyst block to see the plan.
+Make a **Sample Prism** at the Engineering Bench. Put an Amethyst Block between two Brass Wires.
+Set a Silver Plate above the amethyst and Lead Glass underneath. Hold the Ponder key over the
+prism to see the plan. Build a wall three blocks wide and two high, then strike the prism
+with a forming hammer. Crouch to place the hopper above the prism. Once the wall forms,
+that block is the plant’s feed port.
+
+Build the **Catalyst Window** at the Engineering Bench with Engineering 46.
+Put Lead Wire between two Nether Quartz across the top. Set Glass between two
+more Lead Wires in the middle. Place a Steel Gear below the glass. For a 25%
+increase in work rate, put the finished window in the centre of a second recipe
+and place a Silver Ingot on each of its four sides. Fit either grade at top right.
 
 | Row | Left | Middle | Right |
 | --- | --- | --- | --- |
-| Top | Redstone Block · power and controls | Hopper · feed | Glass · companion catalyst |
-| Bottom | Copper Block · Liquid Resonance | Amethyst Block · sample | Iron Block · output |
+| Top | Cinnabar Block · power and controls | Hopper · feed | Catalyst Window · companion catalyst |
+| Bottom | Copper Block · Liquid Resonance | Sample Prism · sample | Iron Block · output |
 
 1. Use the lower middle socket with the original material. If the panel calls for a companion catalyst, fit it at the upper right. A dormant sample needs further progress in its region.
 2. Pipe Liquid Resonance into the copper tank, connect FE at the upper left and send feed into the hopper. Open the controls with an empty hand at the power port.
-3. Extract items at the lower right with a hopper or funnel. For crude oil, install a full oil bucket as the sample and pipe the oil out of that same outlet. The original bucket stays full.
+3. Draw items from the lower right with a chute underneath or an extracting funnel on the side. For crude oil, install a full oil bucket as the sample and pipe the oil out of that same outlet. The original bucket stays full.
 
 A full outlet pauses production without spending supplies. To switch materials, use an empty hand on the sample socket. You get both originals and any unused feed back. Dismantling drops stored items. Use up the Liquid Resonance and drain any oil first.
 

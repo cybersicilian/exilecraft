@@ -3,7 +3,7 @@
   "size": [43,39,23],
   "desk": 21,
   "upgrades": {"slots": 8, "act": 10},
-  "stock_blocks": {"B": ["exile_core:cut_steel", "minecraft:cut_copper"], "S": "minecraft:iron_bars", "C": "exile_core:lead_glass"},
+  "stock_blocks": {"B": ["exile_core:cut_steel", "minecraft:cut_copper"], "S": "minecraft:iron_bars", "C": "exile_core:earth_bus"},
   "process": {"input": "exile_frontier:fulgurium_wire", "cost": 48, "recovery": 180, "output": "exile_core:fulgurium_dust", "count": 8},
   "finish": ["23506b","88eeff"],
   "materials": {"B":"222933","F":"516171","P":"97704e","T":"c78243","J":"374351","A":"529da3","C":"becdda"},

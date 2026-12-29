@@ -34,6 +34,19 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  */
 public final class CraftingEvents {
 
+    /** Carry On runs before normal block use. Reserve only bare grid squares, leaving other hits for lifting. */
+    public static boolean tryInlay(PlayerInteractEvent.RightClickBlock event, ServerPlayer player) {
+        if (event.getHand() != InteractionHand.MAIN_HAND || !player.isShiftKeyDown()
+                || event.getHitVec().getDirection() != Direction.UP) return false;
+        if (!(event.getLevel().getBlockEntity(event.getPos()) instanceof CraftingStumpBlockEntity stump)
+                || stump.kind().tray()) return false;
+        int[] cell = CraftingStumpBlock.cellAt(stump.getBlockState(), event.getPos(), event.getHitVec().getLocation());
+        if (cell == null || stump.grid().owns(cell[0], cell[1])) return false;
+        claim(event);
+        if (!stump.justCut()) stump.buy(player, cell[0], cell[1]);
+        return true;
+    }
+
     @SubscribeEvent
     public void onUse(PlayerInteractEvent.RightClickBlock event) {
         Level level = event.getLevel();

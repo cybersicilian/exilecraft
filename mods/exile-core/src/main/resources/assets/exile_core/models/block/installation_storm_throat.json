@@ -1,0 +1,10 @@
+{
+  "parent": "exile_core:block/installation/coil",
+  "textures": {
+    "shell": "exile_core:formed/foundry/steel_plate",
+    "rim": "exile_core:formed/foundry/contact_comb",
+    "plate": "exile_core:block/mechanisms/installation_storm_throat",
+    "meter": "exile_core:block/installation/storm",
+    "particle": "exile_core:formed/foundry/steel_plate"
+  }
+}

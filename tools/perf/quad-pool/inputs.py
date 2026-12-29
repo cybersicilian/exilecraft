@@ -6,7 +6,7 @@ import sys
 import tomllib
 import zipfile
 
-root, game, out = map(Path, sys.argv[1:])
+root, game, out = map(Path, sys.argv[1:4])
 
 
 def pinned(name):
@@ -29,6 +29,8 @@ def subset(jar, file, hook, dest):
 
 if not tomllib.loads((game / "config/ferritecore-mixin.toml").read_text())["bakedQuadDeduplication"]:
     raise ValueError("Replay requires FerriteCore quad sharing")
+if "--generated" in sys.argv:
+    pinned("every-compat")
 models, ferrite = pinned("handcrafted"), pinned("ferrite-core")
 (out / "models").write_text(str(models))
 (out / "jar").write_text(str(ferrite))
@@ -41,9 +43,15 @@ with zipfile.ZipFile(pinned("sodium")) as archive:
     sodium.write_bytes(archive.read(nested))
 subset(sodium, "sodium-neoforge.mixins", "core.model.quad.BakedQuadMixin", "sodium")
 subset(more, "moreculling.mixins", "BakedQuad_cacheMixin", "more")
-(out / "extra").write_text(f"{sodium}:{more}")
+extra = [sodium, more]
+if sys.argv[4] == "true":
+    sift = pinned("mielons-the-sift")
+    subset(sift, "the_sift.client.mixins", "SiftElementRotationMixin", "element")
+    subset(sift, "the_sift.client.mixins", "SiftFaceRotationMixin", "rotation")
+    extra.append(sift)
+(out / "extra").write_text(":".join(map(str, extra)))
 config = json.loads(Path("mods/exile-core/src/main/resources/exile_core.compat.mixins.json").read_text())
-hooks = ["ferritecore.QuadFacesMixin"]
+hooks = ["ferritecore.QuadFacesMixin", "neoforge.FaceOrderMixin", "neoforge.ElementFacesMixin"]
 for hook in hooks:
     assert config["client"].count(hook) == 1 and hook not in config["mixins"]
 selected = {k: config[k] for k in ("required", "minVersion", "package", "plugin", "compatibilityLevel")}

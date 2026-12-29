@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "ABA",
+    "BCB",
+    "ABA"
+  ],
+  "key": {
+    "C": {
+      "item": "extendedae:machine_frame"
+    },
+    "A": {
+      "item": "exile_core:silver_wire"
+    },
+    "B": {
+      "item": "oritech:processing_unit"
+    }
+  },
+  "result": {
+    "id": "exile_core:installation_pattern_bus",
+    "count": 1
+  }
+}

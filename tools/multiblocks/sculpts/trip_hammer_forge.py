@@ -24,7 +24,7 @@ import sculpt as s  # noqa: E402
 
 T = "exile_core:formed/foundry/"
 PLATE, PANEL, CHEQUER, PORT = T + "steel_plate", T + "cast_iron_panel", T + "chequer_plate", T + "furnace_port"
-FLANGE, HAZARD, PIPE, DIAL = T + "bolted_flange", T + "hazard_stripe", T + "pipe_run", T + "pressure_dial"
+FLANGE, HAZARD, PIPE, DIAL = T + "bolted_flange", T + "hazard_stripe", T + "pipe_run", T + "face_trip_hammer_forge"
 WELD, HATCH = T + "rust_weld", T + "steel_hatch"
 
 PIVOT = (8, 13.5, 9)

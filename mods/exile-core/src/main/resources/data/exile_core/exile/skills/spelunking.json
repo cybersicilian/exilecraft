@@ -68,7 +68,7 @@
           "text": "tie a string at the entrance and follow it back out",
           "level": 10,
           "needs": "string",
-          "how": "Use string on a block at the cave mouth, and walk."
+          "how": "Alt + Use · Tie a guide line at the entrance."
         },
         {
           "id": "glow_smear",

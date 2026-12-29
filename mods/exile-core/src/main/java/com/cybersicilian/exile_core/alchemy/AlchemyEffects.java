@@ -102,7 +102,7 @@ public final class AlchemyEffects {
                 ExileCore.LOGGER.warn("No alchemy effect {}", id);
                 continue;
             }
-            applyOne(target, spec, grade, stats, brew.masterwork(), brew.lasting(), thrown);
+            applyOne(target, spec, grade, stats, brew.masterwork(), brew.lasting(), thrown, brew.finishes().contains("decanted"));
         }
     }
 
@@ -128,10 +128,15 @@ public final class AlchemyEffects {
     /** One effect of a vial; {@code lasting} is the brewer's lengthening ({@link AlchemyComponents.Brew#lasting}). */
     static void applyOne(LivingEntity target, AlchemyTables.EffectSpec spec, int grade, AlchemyFinish.Stats stats,
                          boolean masterwork, double lasting, boolean thrown) {
+        applyOne(target, spec, grade, stats, masterwork, lasting, thrown, false);
+    }
+
+    private static void applyOne(LivingEntity target, AlchemyTables.EffectSpec spec, int grade, AlchemyFinish.Stats stats,
+                                 boolean masterwork, double lasting, boolean thrown, boolean half) {
         Level level = target.level();
         long now = level.getGameTime();
         double str = stats.strengthMult();
-        int ticks = spec.seconds() > 0 ? AlchemyPotency.durationTicks(spec.seconds(), stats.durationMult(), masterwork,
+        int ticks = spec.seconds() > 0 ? AlchemyPotency.durationTicks(spec.seconds(), stats.durationMult() * (half ? .5 : 1), masterwork,
                 lasting * wornLasting(target), CFG) : 0;
         ServerPlayer player = target instanceof ServerPlayer sp ? sp : null;
         boolean recorded = false;

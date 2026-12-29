@@ -140,6 +140,7 @@ public final class CraftingStumpBlock extends BaseEntityBlock implements Part.Pa
             lines.add(Component.translatable("block.exile_core.crafting_stump.cells", owned, kind.cap() * kind.cap()).withStyle(ChatFormatting.GOLD));
         }
         lines.add(Component.translatable("block." + kind.id().getNamespace() + "." + kind.id().getPath() + ".tip").withStyle(ChatFormatting.GRAY));
+        if (kind.general()) lines.add(Component.translatable("exile_core.grid.sweep").withStyle(ChatFormatting.GRAY));
         if (kind.shelf() != null) {
             com.cybersicilian.exile_core.storage.TableShelf.tip(lines, kind.shelf());
         }

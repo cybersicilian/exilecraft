@@ -45,16 +45,16 @@
           "name": "Hover",
           "text": "stand by a cook and they offer you a taste",
           "level": 5,
-          "needs": "",
-          "how": "Stand beside someone cooking."
+          "needs": "a cook",
+          "how": "Alt + Use · Ask for a taste."
         },
         {
           "id": "borrow_a_cup",
           "name": "Borrow a Cup",
           "text": "knock on a door and ask for a cup of flour, sugar or milk",
           "level": 10,
-          "needs": "",
-          "how": "Use an empty hand on a neighbour's door by day."
+          "needs": "a door with someone home",
+          "how": "Alt + Use · Ask a neighbour for sugar."
         },
         {
           "id": "seconds",

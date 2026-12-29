@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "ABA",
+    "BCB",
+    "ABA"
+  ],
+  "key": {
+    "C": {
+      "item": "createaddition:alternator"
+    },
+    "A": {
+      "item": "oritech:magnetic_coil"
+    },
+    "B": {
+      "item": "oritech:processing_unit"
+    }
+  },
+  "result": {
+    "id": "exile_core:installation_tracking_inverter",
+    "count": 1
+  }
+}

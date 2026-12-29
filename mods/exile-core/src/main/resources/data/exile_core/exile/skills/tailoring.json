@@ -71,8 +71,8 @@
           "name": "Darn",
           "text": "mend a torn garment with needle and thread wherever you stand, with no bench",
           "level": 10,
-          "needs": "a needle and thread",
-          "how": "Hold needle and thread and use them on the garment you wear or hold."
+          "needs": "damaged garment and off-hand string",
+          "how": "Alt + Use · Darn a tear."
         },
         {
           "id": "patterns",
@@ -125,8 +125,8 @@
           "name": "Flesh the Hide",
           "text": "scrape a fresh hide clean on a log and it does not rot while it waits for the tanning",
           "level": 5,
-          "needs": "a knife and a log",
-          "how": "Lay the hide on a log and use a knife on it."
+          "needs": "fresh hide on a log",
+          "how": "Alt + Use · Scrape a hide into preserved leather."
         },
         {
           "id": "cut_thong",
@@ -187,16 +187,16 @@
           "name": "Waxed Cloth",
           "text": "rub wax into a cloak or coat and rain no longer wets you through it",
           "level": 5,
-          "needs": "wax",
-          "how": "Use wax on a cloth garment."
+          "needs": "coat and off-hand honeycomb",
+          "how": "Alt + Use · Wax your coat against rain."
         },
         {
           "id": "take_it_in",
           "name": "Take It In",
           "text": "refit a garment cut for another body so that it sits right on yours",
           "level": 10,
-          "needs": "a needle and thread",
-          "how": "Use needle and thread on a garment made for another species or build."
+          "needs": "a garment",
+          "how": "Alt + Use · Refit and mend the garment once for your body."
         },
         {
           "id": "bedroll",

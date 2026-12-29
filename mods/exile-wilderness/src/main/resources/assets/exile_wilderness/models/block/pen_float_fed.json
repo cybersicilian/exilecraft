@@ -1,7 +1,7 @@
 {
   "textures": {
     "particle": "minecraft:block/barrel_side",
-    "side": "minecraft:block/barrel_side",
+    "side": "exile_core:block/stations/moor_float",
     "top": "minecraft:block/barrel_top_open",
     "bottom": "minecraft:block/barrel_bottom",
     "rope": "exile_core:block/fish_pot_rope"

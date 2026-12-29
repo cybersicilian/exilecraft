@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "ABA",
+    "DCD",
+    "ABA"
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:gold_ingot"
+    },
+    "A": {
+      "tag": "c:plates/steel"
+    },
+    "B": {
+      "item": "exile_core:steel_gear"
+    },
+    "D": {
+      "item": "exile_core:resonance_coil"
+    }
+  },
+  "result": {
+    "id": "exile_core:flywheel_counterweight",
+    "count": 1
+  }
+}

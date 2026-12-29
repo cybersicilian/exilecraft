@@ -1,0 +1,9 @@
+{
+  "parent": "exile_core:block/assembly/insert",
+  "textures": {
+    "shell": "exile_core:formed/star/gilt_conduit",
+    "stripe": "exile_core:formed/mill/iron_strap_grid",
+    "particle": "exile_core:formed/star/gilt_conduit",
+    "face": "exile_core:block/mechanisms/grounding_braid"
+  }
+}

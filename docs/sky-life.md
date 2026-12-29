@@ -67,7 +67,7 @@ on Gale Isles too.
 | **Starheath** | A low cushion on snow, stone or turf, holding only at y 320 and up; wild on the peaks and Gale Isles | gather by night | Shut by day; under the stars in the Welkin it opens and glints. Used open it gives a **starheath flower** and shuts till the next night. The flower is chart ink (`#exile_core:chart_ink`, the star chart) and an alchemy ingredient (roster `starheath`) |
 | **Windspar** | A stunted Dynamic Trees conifer (`exile_core:windspar`) in thin stands on the summit flanks and Gale Isles; no other tree grows up there | rig | The rigging wood (calls dashboard, 2026-12-12): light, springy timber. Four planks round a stripped log make two Aeronautics wooden propellers (`recipe/sky/windspar_propeller`). A whole wood family (`WoodSet`, `tools/wood/gen_woods.py`) and its needles |
 
-Code: `block/sky/StarheathBlock` (`OPEN`, `MIN_Y`), `SkyBlocks.STARHEATH`, `STARHEATH_FLOWER`; worldgen
+Code: `block/sky/StarheathBlock` (`OPEN`, `MIN_Y`) and `StarheathBlockEntity` (per-plant harvest night), `SkyBlocks.STARHEATH`, `STARHEATH_FLOWER`; worldgen
 `configured_feature/starheath`, `placed_feature/starheath{,_isle}` in `welkin.json` and `gale_isle.json`;
 `WildBlocks.WINDSPAR`, `WINDSPAR_LEAVES`, `WildBoats.WINDSPAR`; Exile Core `trees/exile_core/{families,species,leaves_properties}/windspar.json`
 and its `world_gen/default.json` entry. Art: starheath in `tools/textures/sky_crops.py`; the flower's icon fitted from
@@ -85,7 +85,7 @@ was overworld birds. Each island biome now has one plant and one creature found 
 | Isle | Plant | Verb | Creature | Verb |
 |---|---|---|---|---|
 | Bloom Isle | **Parasol bloom**: a rose cup that ripens by day in the Welkin into a white clock of seed-parasols. Picked ripe it gives a bloom to plant; left alone the seeds lift off and a few root within 4 blocks, never more than 5 to a stand | sow | **Petal skimmer** (*Petalopteryx florivaga*): flits among the flowers by day, a loose petal until it moves | catch |
-| Sky Isle | **Kitegrass**: tall straw seed-heads that all lean along the island's long axis. The updrafts rise off the two ends of that axis, so a meadow points a glider to its lift | read | **Driftlark** (*Alauda nubivaga*): a lark that sings on the wing over the meadow | — it sings at dawn; a cage holds it |
+| Sky Isle | **Kitegrass**: tall straw seed-heads that naturally lean toward the windward rim. Look along that edge for rising air; a straight line can miss it. Hand-planted grass follows its planter and is not a compass | read | **Driftlark** (*Alauda nubivaga*): a lark that sings on the wing over the meadow | — it sings at dawn; a cage holds it |
 | Sky Fen | **Mistreed**: a pale reed that beads water out of the cloud. A glass bottle on a beaded reed fills; it beads again in time. A slow well on a bare island or a platform | tap | **Mere skater** (*Gerris nubicola*): skates the skin of the meres by day and never leaves the water | catch |
 | Gale Isle | (starheath and the windspar, above) | | **Gale swift** (*Apus procellarum*): screaming parties round the calcite bands | — a cage holds it |
 

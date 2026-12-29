@@ -16,25 +16,37 @@ public final class SharedFaces implements UnaryOperator<Object> {
     private final VarHandle flags, normal, facing, translucent;
 
     private SharedFaces(MethodHandles.Lookup caller) throws ReflectiveOperationException {
+        var layout = layout(caller);
+        flags = layout.flags;
+        normal = layout.normal;
+        facing = layout.facing;
+        translucent = layout.translucent;
+    }
+
+    record Layout(VarHandle flags, VarHandle normal, VarHandle facing, VarHandle translucent) {}
+
+    static Layout layout(MethodHandles.Lookup caller) throws ReflectiveOperationException {
+        int count = 0;
+        for (var field : BakedQuad.class.getDeclaredFields())
+            if (!Modifier.isStatic(field.getModifiers())) count++;
+        // Six NeoForge fields, three Sodium fields, one More Culling field.
+        if (count != 10 || BakedQuad.class.getSuperclass() != Object.class)
+            throw new NoSuchFieldException("unknown face layout");
         var type = BakedQuad.class;
         var lookup = MethodHandles.privateLookupIn(type, caller);
-        flags = lookup.findVarHandle(type, "flags", int.class);
-        normal = lookup.findVarHandle(type, "normal", int.class);
-        facing = lookup.unreflectVarHandle(type.getDeclaredField("normalFace"));
-        translucent = lookup.findVarHandle(type, "moreculling$hasTranslucency", Boolean.class);
+        var flags = lookup.findVarHandle(type, "flags", int.class);
+        var normal = lookup.findVarHandle(type, "normal", int.class);
+        var facing = lookup.unreflectVarHandle(type.getDeclaredField("normalFace"));
+        var translucent = lookup.findVarHandle(type, "moreculling$hasTranslucency", Boolean.class);
         if (!facing.varType().getName().equals("net.caffeinemc.mods.sodium.client.model.quad.properties.ModelQuadFacing"))
             throw new NoSuchFieldException("normalFace");
+        return new Layout(flags, normal, facing, translucent);
     }
 
     /** Resolve once inside the model builder's module. Keep other layouts untouched. */
     public static UnaryOperator<Object> bind(MethodHandles.Lookup caller) {
         try {
-            int count = 0;
-            for (var field : BakedQuad.class.getDeclaredFields())
-                if (!Modifier.isStatic(field.getModifiers())) count++;
-            // Six NeoForge fields, three Sodium fields, one More Culling field.
-            if (count == 10 && BakedQuad.class.getSuperclass() == Object.class)
-                return new SharedFaces(caller);
+            return new SharedFaces(caller);
         } catch (ReflectiveOperationException | LinkageError | SecurityException ignored) {
             // No module opens or forced access.
         }

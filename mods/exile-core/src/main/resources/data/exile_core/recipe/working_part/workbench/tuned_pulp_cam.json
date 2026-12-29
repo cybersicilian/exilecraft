@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " D ",
+    "DCD",
+    " D "
+  ],
+  "key": {
+    "D": {
+      "item": "alloyed:bronze_ingot"
+    },
+    "C": {
+      "item": "exile_core:pulp_cam"
+    }
+  },
+  "result": {
+    "id": "exile_core:tuned_pulp_cam",
+    "count": 1
+  }
+}

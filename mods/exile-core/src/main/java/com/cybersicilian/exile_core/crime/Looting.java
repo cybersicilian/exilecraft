@@ -231,6 +231,13 @@ public final class Looting {
         }
         Hold h = HOLDS.get(p.getUUID());
         if (h == null || h.body() != b || now - h.last() > LET_GO) {
+            if (ExileSkills.has(p, "looting.turn_out_pockets")) {
+                var view = new ArrayList<ItemStack>(b.carried);
+                view.addAll(b.gear);
+                if (!view.isEmpty()) com.cybersicilian.exile_core.cue.Cue.showLoad(p, at, view);
+            }
+            if (ExileSkills.has(p, "lich.speak_with_the_dead"))
+                com.cybersicilian.exile_core.cue.Cue.overheard(p, p, b.source.getLocalizedDeathMessage(b.dead));
             h = new Hold(b, now, now);
             level.playSound(null, at, SoundEvents.BUNDLE_INSERT, SoundSource.PLAYERS, 0.6F, 0.8F);
         } else {
@@ -290,6 +297,15 @@ public final class Looting {
             found.addAll(firstAfterFight && ExileSkills.has(p, VULTURE) ? best(level, b, p) : roll(level, b, p));
             if (SkillPassives.chance(p, POCKET_ROLLS)) found.addAll(roll(level, b, p));
             if (level(p) >= TURN_OUT) found.addAll(b.carried);
+            if (ExileSkills.has(p, "looting.boot_check")) {
+                var gear = new ArrayList<>(b.gear);
+                for (var piece : b.gear) if (piece.is(net.minecraft.tags.ItemTags.FOOT_ARMOR)) {
+                    gear.remove(piece);
+                    found.add(piece);
+                    break;
+                }
+                b.gear = gear;
+            }
             if (b.captain && ExileSkills.has(p, KEYS_AND_NOTES)) found.add(captainsMap(level, b.at));
         }
         LAST_SEARCH.put(p.getUUID(), now);

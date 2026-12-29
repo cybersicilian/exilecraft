@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "exile_core:block/ember_register"
+    }
+  }
+}

@@ -83,6 +83,11 @@ final class TollGate {
         Optional<SettlementData.Town> keeper = keeper(post, level, way);
         long due = (law == TollPostBlock.Law.SHUT || CoreFactionHooks.has(p, CoreFactionHooks.TOLLS_WAIVED)) ? 0L
                 : lighter(p, smallChange(p, TollPost.due(load(p, keeper), post.share(way))));
+        // A receipt covers the same post and direction through the local day, never a shut gate.
+        String key = "exile_receipt_" + level.dimension().location() + "_" + pos.asLong() + "_" + way + "_" + who;
+        long today = com.cybersicilian.exile_core.sky.LocalSky.localDayAt(level, pos);
+        boolean receipt = ExileSkills.has(p, "tax_evasion.receipt");
+        if (receipt && p.getPersistentData().contains(key) && p.getPersistentData().getLong(key) == today) due = 0;
         // A forged toll writ (Forgery's Trade Writ, #1501) is shown in place of coin, once: taken, nothing is owed;
         // seen through, the keeper keeps it, the toll stands and it is fraud against the town that keeps the toll.
         boolean waved = due > 0 && keeper.isPresent() && com.cybersicilian.exile_commons.law.Forgery
@@ -100,6 +105,10 @@ final class TollGate {
             return false;
         }
         if (full > 0) {
+            if (receipt) {
+                p.getPersistentData().putLong(key, today);
+                Cue.show(p,pos,new ItemStack(net.minecraft.world.item.Items.PAPER));
+            }
             keeper.ifPresent(t -> settle(level, who, t, gift));
             level.playSound(null, pos, SoundEvents.CHAIN_PLACE, SoundSource.BLOCKS, 0.7F, 1.6F);
         }

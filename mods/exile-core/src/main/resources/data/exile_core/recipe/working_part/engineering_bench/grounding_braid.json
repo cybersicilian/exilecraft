@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "ABA",
+    "DCD",
+    "ABA"
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:copper_ingot"
+    },
+    "A": {
+      "item": "exile_core:bronze_wire"
+    },
+    "B": {
+      "tag": "c:plates/steel"
+    },
+    "D": {
+      "item": "exile_core:resonance_coil"
+    }
+  },
+  "result": {
+    "id": "exile_core:grounding_braid",
+    "count": 1
+  }
+}

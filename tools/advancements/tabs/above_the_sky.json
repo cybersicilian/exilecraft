@@ -1205,9 +1205,9 @@
       "after": [
         "root"
       ],
-      "icon": "minecraft:snow_block",
+      "icon": "exile_core:vacuum_trap",
       "title": "Vacuum Freezer",
-      "description": "Hammer the frame shown in the plan. Freeze snow into portable water for an enclosed lunar base. Use 4 × Snow Block on the Vacuum Freezer to get 1 × Ice.",
+      "description": "Fit the Vacuum Trap and strike the frame with a hammer. Freeze snow into portable water for an enclosed lunar base. Use 4 × Snow Block on the Vacuum Freezer to get 1 × Ice.",
       "criteria": [
         {
           "kind": "hint",
@@ -1217,9 +1217,15 @@
         }
       ],
       "recipe_items": [
-        "minecraft:end_stone_bricks",
-        "exile_core:lead_glass",
+        "exile_core:vacuum_trap",
         "minecraft:purpur_block",
+        "exile_core:lead_glass",
+        "minecraft:blue_ice",
+        "exile_core:steel_grate",
+        "oritech:machine_core_2",
+        "create:mechanical_pump",
+        "exile_core:steel_pillar",
+        "create:fluid_pipe",
         "minecraft:snow_block"
       ]
     },
@@ -1229,9 +1235,9 @@
       "after": [
         "root"
       ],
-      "icon": "minecraft:copper_block",
+      "icon": "exile_core:solar_collector",
       "title": "Daylight Breeder",
-      "description": "Leave the glass collectors open to the sky to breed fuel for the fusion reactor. Assemble the plan and strike the frame with a hammer.",
+      "description": "Set the Solar Collector between lead and silver bricks. Centre the Lumen Lens between two daylight detectors and hammer the frame. Leave the sky open to breed fusion fuel.",
       "criteria": [
         {
           "kind": "hint",
@@ -1241,7 +1247,11 @@
         }
       ],
       "recipe_items": [
-        "minecraft:copper_block"
+        "exile_core:solar_collector",
+        "exile_core:silver_bricks",
+        "minecraft:daylight_detector",
+        "exile_core:lumen_lens",
+        "exile_core:lead_bricks"
       ]
     },
     "frame_fusion_reactor": {
@@ -1250,9 +1260,9 @@
       "after": [
         "root"
       ],
-      "icon": "minecraft:fire_charge",
+      "icon": "exile_core:injection_lens",
       "title": "Fusion Reactor",
-      "description": "Prepare fuel in the daylight breeder and give the reactor a power outlet for the orbital works. Assemble the plan and strike the frame with a hammer.",
+      "description": "Set the Injection Lens in the ring and hammer the frame. Bring fuel from the Daylight Breeder and connect the power outlet.",
       "criteria": [
         {
           "kind": "hint",
@@ -1262,7 +1272,14 @@
         }
       ],
       "recipe_items": [
-        "minecraft:iron_block"
+        "exile_core:injection_lens",
+        "oritech:reactor_wall",
+        "minecraft:copper_block",
+        "minecraft:redstone_block",
+        "oritech:accelerator_motor",
+        "oritech:accelerator_ring",
+        "exile_core:resonance_coil",
+        "exile_core:lead_glass"
       ]
     },
     "frame_teleporter_pad": {
@@ -1292,9 +1309,9 @@
       "after": [
         "root"
       ],
-      "icon": "minecraft:copper_ingot",
+      "icon": "exile_core:acid_impeller",
       "title": "Dissolving Plant",
-      "description": "Supply hydrochloric acid to the copper tank to separate metals from lunar ore. Assemble the plan and strike the frame with a hammer.",
+      "description": "Fit the Acid Impeller beside the Fluid Tank. Hammer the frame and supply hydrochloric acid to separate metals from lunar ore.",
       "criteria": [
         {
           "kind": "hint",
@@ -1304,7 +1321,10 @@
         }
       ],
       "recipe_items": [
-        "minecraft:copper_block"
+        "exile_core:acid_impeller",
+        "create:fluid_tank",
+        "exile_core:sapphire_glass",
+        "minecraft:redstone_block"
       ]
     },
     "frame_reclaimer": {
@@ -1334,9 +1354,9 @@
       "after": [
         "root"
       ],
-      "icon": "minecraft:magma_block",
+      "icon": "exile_core:sintering_die",
       "title": "Sintering Furnace",
-      "description": "Join the pressing bay to the plasma hearth. Fire carbide powder under argon for cutting tools. Assemble the plan and strike the frame with a hammer.",
+      "description": "Fit the Sintering Die and Mechanical Press in the pressing bay. Join it to the plasma hearth and strike the frame with a hammer. Fire carbide powder under argon for cutting tools.",
       "criteria": [
         {
           "kind": "hint",
@@ -1346,7 +1366,16 @@
         }
       ],
       "recipe_items": [
-        "minecraft:magma_block"
+        "exile_core:sintering_die",
+        "minecraft:nether_bricks",
+        "minecraft:iron_block",
+        "minecraft:magma_block",
+        "minecraft:copper_block",
+        "minecraft:redstone_block",
+        "minecraft:hopper",
+        "minecraft:glass",
+        "create:mechanical_press",
+        "create:gearbox"
       ]
     }
   }

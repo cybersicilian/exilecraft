@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "ACA",
+    " B "
+  ],
+  "key": {
+    "C": {
+      "tag": "c:stones"
+    },
+    "A": {
+      "item": "create:shaft"
+    },
+    "B": {
+      "item": "create:andesite_alloy"
+    }
+  },
+  "result": {
+    "id": "exile_core:installation_grinding_hub",
+    "count": 1
+  }
+}

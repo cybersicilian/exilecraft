@@ -8,7 +8,7 @@
   "parent": "exile_frontier:wither/root",
   "display": {
     "icon": {
-      "id": "exile_core:timer_1s"
+      "id": "exile_core:contact_comb"
     },
     "title": {
       "translate": "exile_frontier.adv.wither.frame_relay_stripper"

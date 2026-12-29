@@ -161,8 +161,11 @@
         "minecraft:sugar",
         "exile_core:cauldron"
       ],
+      "tests": [
+        "MortarGameTest"
+      ],
       "hub": "none",
-      "standalone": "Worked in the hands, anywhere: one tool, one stroke, no stages."
+      "standalone": "The mortar works in either hand. Each stroke changes the grind on the ingredient stack."
     }
   }
 }

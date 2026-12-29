@@ -1,0 +1,11 @@
+{
+  "entity": "exile_frontier:first_voice",
+  "kind": "boss",
+  "act": 10,
+  "level": 999,
+  "habitat": [
+    "exile_frontier:dark_realm"
+  ],
+  "lore": "exile_bestiary.account.exile_frontier.first_voice",
+  "behaviour": "exile_core.bestiary.exile_frontier.first_voice.behaviour"
+}

@@ -43,6 +43,32 @@ public final class GemSettingGameTest {
     }
 
     @GameTest(template = "empty")
+    public static void practiceSuppliesNeedTheRealSequence(GameTestHelper helper) {
+        var files = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM,
+                ResourceLocation.fromNamespaceAndPath("exile_core", "tools/files"));
+        helper.assertTrue(ViseSamples.file().is(files), "the file must work in the vise");
+        ItemStack sword = ViseSamples.sword();
+        ItemStack stone = ViseSamples.matchingStone(sword);
+        helper.assertTrue(!stone.isEmpty() && GemCut.is(stone), "a cut stone that matches the sword");
+        helper.assertTrue(SocketHelper.getSockets(sword) == 0 && Vise.fitter(sword, stone).isEmpty(),
+                "no pre-applied socket or gem");
+        BlockPos at = new BlockPos(1, 1, 1);
+        helper.setBlock(at, Vise.VISE.get());
+        var vise = (ViseBlockEntity) helper.getBlockEntity(at);
+        ServerPlayer smith = FakePlayerFactory.get(helper.getLevel(), new GameProfile(UUID.randomUUID(), "[SocketKit]"));
+        helper.assertTrue(vise.clamp(smith, sword), "clamp the kit sword");
+        helper.assertTrue(vise.lay(smith, new ItemStack(Apoth.Items.SIGIL_OF_SOCKETING)) && vise.strike(smith),
+                "seat the socket first");
+        set(helper, vise, smith, stone);
+        helper.assertTrue(gems(vise) == 1, "socket and cut stone both set");
+        helper.assertTrue(vise.lay(smith, new ItemStack(Apoth.Items.SIGIL_OF_WITHDRAWAL)) && vise.strike(smith),
+                "strike the withdrawal sigil");
+        helper.assertTrue(gems(vise) == 0 && smith.getInventory().countItem(stone.getItem()) == 1,
+                "sigil releases the stone");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
     public static void viseSetsAndPriesGems(GameTestHelper helper) {
         ServerPlayer smith = FakePlayerFactory.get(helper.getLevel(), new GameProfile(UUID.randomUUID(), "[GemSetter]"));
         helper.assertTrue(!GemSetting.whole(smith), "a new smith is below Gemcutting " + GemSetting.WHOLE_PRY_LEVEL);

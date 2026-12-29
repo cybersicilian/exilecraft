@@ -44,16 +44,16 @@
           "name": "Gold Star",
           "text": "stick a star on a thing you made with a skill at 99",
           "level": 5,
-          "needs": "a gold nugget",
-          "how": "Use a gold nugget on something you made."
+          "needs": "an item made at mastery",
+          "how": "Alt + Use · Affix a gold star."
         },
         {
           "id": "hand_up",
           "name": "Hand Up",
           "text": "raise a hand and whoever is teaching nearby turns to you first",
           "level": 10,
-          "needs": "",
-          "how": "Use the wave key near a teacher."
+          "needs": "an empty hand",
+          "how": "Alt + Use · Signal a teacher for attention."
         },
         {
           "id": "humblebrag",

@@ -1,0 +1,16 @@
+{
+  "skill": "engineering",
+  "level": 22,
+  "recipes": [
+    "exile_core:working_part/workbench/carcass_trolley",
+    "exile_core:working_part/workbench/tuned_carcass_trolley",
+    "exile_core:working_part/workbench/digester_valve",
+    "exile_core:working_part/workbench/tuned_digester_valve",
+    "exile_core:working_part/workbench/lathe_spindle",
+    "exile_core:working_part/workbench/tuned_lathe_spindle",
+    "exile_core:working_part/workbench/saw_arbor",
+    "exile_core:working_part/workbench/tuned_saw_arbor",
+    "exile_core:working_part/workbench/stone_feed_bed",
+    "exile_core:working_part/workbench/tuned_stone_feed_bed"
+  ]
+}

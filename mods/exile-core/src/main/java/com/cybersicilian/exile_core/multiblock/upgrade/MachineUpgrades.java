@@ -86,7 +86,7 @@ public final class MachineUpgrades {
     private static java.util.Optional<com.cybersicilian.exile.rules.multiblock.upgrade.Upgrade> candidate(
             ServerLevel level, BlockPos pos, Set<Pos> cells) {
         BlockState state = level.getBlockState(pos);
-        if (state.is(net.minecraft.world.level.block.Blocks.OBSERVER)) {
+        if (com.cybersicilian.exile_core.multiblock.service.ServiceEye.isEye(state)) {
             var service = com.cybersicilian.exile_core.multiblock.service.ServiceLink.attachment(level, pos, state, cells);
             if (service != null) return java.util.Optional.of(service);
         }

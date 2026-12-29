@@ -136,6 +136,7 @@ public final class NicheMods {
      */
     public static void songStarted(Entity musician, @Nullable ResourceLocation melody) {
         if (!(musician instanceof Player p) || !NicheActs.real(p)) return;
+        if (p instanceof net.minecraft.server.level.ServerPlayer sp) com.cybersicilian.exile_core.skills.FieldSongs.heard(sp,melody);
         if (p.getLastHurtByMob() != null && p.tickCount - p.getLastHurtByMobTimestamp() < FIGHT_TICKS) {
             SkillActs.foughtSong(p, melody);
             return;

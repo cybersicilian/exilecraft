@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "LLL",
+    " D ",
+    "WPW"
+  ],
+  "key": {
+    "L": {
+      "item": "exile_core:lead_glass"
+    },
+    "D": {
+      "item": "minecraft:daylight_detector"
+    },
+    "W": {
+      "item": "exile_core:silver_wire"
+    },
+    "P": {
+      "tag": "c:ingots/platinum"
+    }
+  },
+  "result": {
+    "id": "exile_core:solar_collector",
+    "count": 1
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " A ",
+    "BCB",
+    " A "
+  ],
+  "key": {
+    "C": {
+      "item": "create:cogwheel"
+    },
+    "A": {
+      "item": "exile_core:bronze_rod"
+    },
+    "B": {
+      "item": "exile_core:bronze_gear"
+    }
+  },
+  "result": {
+    "id": "exile_core:pulp_cam",
+    "count": 1
+  }
+}

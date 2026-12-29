@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "ABA",
+    "BCB",
+    " A "
+  ],
+  "key": {
+    "C": {
+      "item": "create:fluid_pipe"
+    },
+    "A": {
+      "item": "exile_core:lead_wire"
+    },
+    "B": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "result": {
+    "id": "exile_core:scrubber_packing",
+    "count": 1
+  }
+}

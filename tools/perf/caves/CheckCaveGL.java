@@ -17,6 +17,8 @@ import static org.lwjgl.glfw.GLFW.*;
 import static org.lwjgl.opengl.GL32C.*;
 
 public class CheckCaveGL {
+    static final boolean SWAP = Boolean.getBoolean("fixture.swap");
+    static final String DEFER = "exilecraft.optimize.caveEffects";
     static final String[] EFFECTS = {"irradiated","hologram","purple_witch"};
 
     @SuppressWarnings("unchecked")
@@ -25,8 +27,12 @@ public class CheckCaveGL {
     }
 
     static ResourceManager files(boolean custom) {
+        return files(custom ? "user" : "mod/alexscaves");
+    }
+
+    static ResourceManager files(String packId) {
         var source = stub(PackResources.class, (o, m, args) -> {
-            if ("packId".equals(m.getName())) return custom ? "user" : "mod/alexscaves";
+            if ("packId".equals(m.getName())) return packId;
             throw new UnsupportedOperationException(m.toString());
         });
         return stub(ResourceManager.class, (o, m, args) -> {
@@ -51,6 +57,64 @@ public class CheckCaveGL {
         return (long)w*h*bits/8;
     }
 
+    static int mask(RenderTarget t) {
+        int read=glGetInteger(GL_READ_FRAMEBUFFER_BINDING);
+        glBindFramebuffer(GL_READ_FRAMEBUFFER,t.frameBufferId);
+        try {
+            assert glCheckFramebufferStatus(GL_READ_FRAMEBUFFER)==GL_FRAMEBUFFER_COMPLETE;
+            assert glGetFramebufferAttachmentParameteri(GL_READ_FRAMEBUFFER,GL_STENCIL_ATTACHMENT,
+                    GL_FRAMEBUFFER_ATTACHMENT_OBJECT_TYPE)==GL_RENDERBUFFER;
+            return glGetFramebufferAttachmentParameteri(GL_READ_FRAMEBUFFER,GL_STENCIL_ATTACHMENT,
+                    GL_FRAMEBUFFER_ATTACHMENT_OBJECT_NAME);
+        } finally {
+            glBindFramebuffer(GL_READ_FRAMEBUFFER,read);
+        }
+    }
+
+    static long maskBytes(RenderTarget t) {
+        int old=glGetInteger(GL_RENDERBUFFER_BINDING);
+        glBindRenderbuffer(GL_RENDERBUFFER,mask(t));
+        try {
+            assert glGetRenderbufferParameteri(GL_RENDERBUFFER,GL_RENDERBUFFER_WIDTH)==t.width;
+            assert glGetRenderbufferParameteri(GL_RENDERBUFFER,GL_RENDERBUFFER_HEIGHT)==t.height;
+            int bits=glGetRenderbufferParameteri(GL_RENDERBUFFER,GL_RENDERBUFFER_STENCIL_SIZE);
+            assert bits==8;
+            bits+=glGetRenderbufferParameteri(GL_RENDERBUFFER,GL_RENDERBUFFER_DEPTH_SIZE);
+            return (long)t.width*t.height*bits/8;
+        } finally {
+            glBindRenderbuffer(GL_RENDERBUFFER,old);
+        }
+    }
+
+    static void patternMask(RenderTarget t, int i, boolean write) {
+        int mark=0xa0+i;
+        if (write) {
+            t.bindWrite(true);
+            glStencilMask(255);
+            glClearStencil(mark);
+            glClear(GL_STENCIL_BUFFER_BIT);
+            GlStateManager._enableScissorTest();
+            glScissor(4,4,5,7);
+            glClearStencil(0);
+            glClear(GL_STENCIL_BUFFER_BIT);
+            GlStateManager._disableScissorTest();
+            t.unbindWrite();
+        }
+        glBindFramebuffer(GL_READ_FRAMEBUFFER,t.frameBufferId);
+        int align=glGetInteger(GL_PACK_ALIGNMENT);
+        glPixelStorei(GL_PACK_ALIGNMENT,1);
+        var data=org.lwjgl.system.MemoryUtil.memAlloc(t.width*t.height);
+        try {
+            glReadPixels(0,0,t.width,t.height,GL_STENCIL_INDEX,GL_UNSIGNED_BYTE,data);
+            for (int y=0;y<t.height;y++) for (int x=0;x<t.width;x++)
+                assert (data.get(y*t.width+x)&255)==(x>=4 && x<9 && y>=4 && y<11 ? 0 : mark);
+        } finally {
+            org.lwjgl.system.MemoryUtil.memFree(data);
+            glPixelStorei(GL_PACK_ALIGNMENT,align);
+            glBindFramebuffer(GL_READ_FRAMEBUFFER,0);
+        }
+    }
+
     static long bytes(CaveRegistry c, Set<String> hot) throws Exception {
         long result=0;
         for (var name : EFFECTS) {
@@ -60,9 +124,15 @@ public class CheckCaveGL {
             for (var key : List.of("swap","final")) {
                 var t=chain.getTempTarget(key);
                 assert t.width==w && t.height==h && t.viewWidth==w && t.viewHeight==h;
-                assert t.useDepth && t.isStencilEnabled()==Minecraft.main.isStencilEnabled();
+                boolean slim=SWAP && chain.getClass()!=PostChain.class && key.equals("swap");
+                assert t.useDepth != slim && t.isStencilEnabled()==Minecraft.main.isStencilEnabled();
                 assert glIsFramebuffer(t.frameBufferId);
-                result+=imageBytes(t.getColorTextureId(),w,h)+imageBytes(t.getDepthTextureId(),w,h);
+                result+=imageBytes(t.getColorTextureId(),w,h);
+                if (slim) {
+                    assert t.getDepthTextureId()==-1;
+                    if (t.isStencilEnabled()) result+=maskBytes(t);
+                }
+                else result+=imageBytes(t.getDepthTextureId(),w,h);
             }
         }
         assert glGetError()==GL_NO_ERROR;
@@ -130,7 +200,7 @@ public class CheckCaveGL {
     }
 
     static void verifyPattern(RenderTarget t, int index) {
-        t.copyDepthFrom(Minecraft.main);
+        if (t!=Minecraft.main) t.copyDepthFrom(Minecraft.main);
         t.bindWrite(true);
         GlStateManager._enableScissorTest();
         for (int n=0;n<5;n++) {
@@ -147,6 +217,7 @@ public class CheckCaveGL {
         c.reload();
         c.resize(114,98);
         assert c.request("unknown")==null;
+        if (deferred) assert c.chain(EFFECTS[0]) instanceof com.cybersicilian.exile_core.client.perf.CavePostChain;
         Set<String> hot = new HashSet<>();
         if (!deferred) hot.addAll(List.of(EFFECTS));
         bytes(c,hot);
@@ -169,10 +240,24 @@ public class CheckCaveGL {
                 bytes(c,hot);
                 assert Arrays.equals(read(t),new byte[t.width*t.height*4]) : "incomplete clear";
                 verifyPattern(t,i);
+                if (t.isStencilEnabled()) {
+                    patternMask(t,i,true);
+                    patternMask(c.chain(name).getTempTarget("swap"),i+3,true);
+                }
                 c.enable(name);
             }
+            if (Minecraft.main.isStencilEnabled()) {
+                glEnable(GL_STENCIL_TEST);
+                glStencilFunc(GL_NOTEQUAL,0,255);
+                glStencilOp(GL_KEEP,GL_KEEP,GL_KEEP);
+            }
             c.process();
+            glDisable(GL_STENCIL_TEST);
             for (int i=0;i<Math.min(step+1,3);i++) {
+                if (Minecraft.main.isStencilEnabled()) {
+                    patternMask(c.before(EFFECTS[i]),i,false);
+                    patternMask(c.chain(EFFECTS[i]).getTempTarget("swap"),i+3,false);
+                }
                 var out=read(c.before(EFFECTS[i]));
                 assert !Arrays.equals(out,new byte[out.length]) : EFFECTS[i]+" blank";
                 results.add(out);
@@ -180,14 +265,32 @@ public class CheckCaveGL {
             assert glGetError()==GL_NO_ERROR;
         }
         var target=c.before(EFFECTS[0]);
+        var swap=c.chain(EFFECTS[0]).getTempTarget("swap");
+        int oldMask=swap.isStencilEnabled() && !swap.useDepth ? mask(swap) : 0;
         c.clear();
+        if (oldMask!=0) assert !glIsRenderbuffer(oldMask);
+        assert swap.frameBufferId==-1 && swap.getColorTextureId()==-1 && swap.getDepthTextureId()==-1;
         assert target.frameBufferId==-1 && target.getColorTextureId()==-1 && target.getDepthTextureId()==-1;
         return results;
     }
 
+    static int fullSize, tiny;
+
+    public static void allocation(int w, int h) {
+        if (w == 1 && h == 1) tiny++;
+        else fullSize++;
+    }
+
     static void footprint(CaveRegistry c,boolean deferred) throws Exception {
         c.resize(1708,960);
+        fullSize=tiny=0;
         c.reload();
+        boolean optimized=SWAP && c.chain(EFFECTS[0]).getClass()!=PostChain.class;
+        int setup=Minecraft.main.isStencilEnabled() ? (optimized ? 9 : 12) : 6;
+        int expected=deferred ? 0 : optimized ? 6 : setup+6;
+        assert fullSize==expected : fullSize+" full-size allocations, expected "+expected;
+        assert tiny==(deferred || optimized ? setup : 0) : tiny;
+        System.out.println("registry load full-size="+fullSize+" tiny="+tiny);
         Set<String> hot = new HashSet<>();
         if (!deferred) hot.addAll(List.of(EFFECTS));
         var retained=new ArrayList<Long>();
@@ -202,8 +305,39 @@ public class CheckCaveGL {
             hot.add(name);
             retained.add(bytes(c,hot));
         }
+        assert fullSize==(deferred ? 6 : expected) : "unexpected first-use allocation";
+        boolean eager=c.chain(EFFECTS[0]).getClass()!=PostChain.class;
         c.clear();
-        System.out.println((deferred?"deferred":"original")+" attachment bytes "+retained+" first-use us "+firstUse);
+        System.out.println((deferred?"deferred":eager?"eager":"original")+" attachment bytes "+retained+" first-use us "+firstUse);
+    }
+
+    // Window and main target can disagree during a fullscreen transition. The registry
+    // publishes window-sized targets, without waiting for another resize or a draw.
+    static void windowChange(CaveRegistry c) throws Exception {
+        Minecraft.window=new com.mojang.blaze3d.platform.Window(151,97);
+        try {
+            c.reload();
+            for (String name : EFFECTS) {
+                var chain=c.chain(name);
+                assert c.before(name)==chain.getTempTarget("final");
+                for (var key:List.of("swap","final")) {
+                    var target=chain.getTempTarget(key);
+                    assert target.width==151 && target.height==97;
+                    assert target.isStencilEnabled()==Minecraft.main.isStencilEnabled();
+                    assert glIsFramebuffer(target.frameBufferId);
+                }
+            }
+        } finally {
+            Minecraft.window=null;
+            c.clear();
+        }
+    }
+
+    static void stencil(boolean combined) throws Exception {
+        var field=net.neoforged.neoforge.common.ModConfigSpec.ConfigValue.class.getDeclaredField("cachedValue");
+        field.setAccessible(true);
+        field.set(net.neoforged.neoforge.common.NeoForgeConfig.CLIENT.useCombinedDepthStencilAttachment,combined);
+        Minecraft.main.enableStencil();
     }
 
     static void check() throws Exception {
@@ -212,24 +346,30 @@ public class CheckCaveGL {
         var on=new CaveRegistry(OfflineMixin.start("caves.json"));
         for (int stencil : new int[]{0,1,2}) {
             Minecraft.main=new TextureTarget(96,80,true,true);
-            if(stencil>0) {
-                var field=net.neoforged.neoforge.common.ModConfigSpec.ConfigValue.class.getDeclaredField("cachedValue");
-                field.setAccessible(true);
-                field.set(net.neoforged.neoforge.common.NeoForgeConfig.CLIENT.useCombinedDepthStencilAttachment,stencil==2);
-                Minecraft.main.enableStencil();
-            }
+            if(stencil>0) stencil(stencil==2);
             var a=pixels(off,false);
+            System.setProperty(DEFER,"false");
+            windowChange(off);
+            windowChange(on);
+            var eager=pixels(on,false);
+            assert eager.size()==a.size();
+            for(int i=0;i<a.size();i++) assert Arrays.equals(a.get(i),eager.get(i)) : "eager pixel diff "+i;
+            System.setProperty(DEFER,"true");
             var b=pixels(on,true);
             assert a.size()==9 && b.size()==a.size();
             for(int i=0;i<a.size();i++) assert Arrays.equals(a.get(i),b.get(i)) : "pixel diff "+i;
             System.out.println("pixel matches "+a.size()+" stencil mode "+stencil);
             if(stencil==0 || stencil==2) {
                 footprint(off,false);
+                System.setProperty(DEFER,"false");
+                footprint(on,false);
+                System.setProperty(DEFER,"true");
                 footprint(on,true);
             }
             Minecraft.resources=files(true);
             on.reload();
             for(String name:EFFECTS)assert on.chain(name).getClass()==PostChain.class;
+            bytes(on,Set.of(EFFECTS));
             on.clear();
             Minecraft.resources=files(false);
             on.reload();
@@ -241,10 +381,11 @@ public class CheckCaveGL {
             Minecraft.main.destroyBuffers();
             assert glGetError()==GL_NO_ERROR;
         }
-        System.out.println("PASS three chains, 27 readbacks, reload, override, resize, masks, scissor, depth and cleanup");
+        if (SWAP) CombinedEffects.compare(off,on);
+        System.out.println("PASS swap="+SWAP+" three chains, 54 comparisons, reload, override, resize, masks, scissor, depth and cleanup");
     }
 
-    private static void mark(String label) throws Exception {
+    static void mark(String label) throws Exception {
         glFinish();
         assert glGetError()==GL_NO_ERROR;
         System.out.println("SNAP "+label);
@@ -263,7 +404,9 @@ public class CheckCaveGL {
 
     static void sample(String mode,boolean draw) throws Exception {
         Minecraft.resources=files(false);
-        Minecraft.main=new TextureTarget(1708,960,true,true);
+        System.setProperty(DEFER,Boolean.toString(!SWAP));
+        Minecraft.main=SWAP ? new TextureTarget(3456,2168,true,true) : new TextureTarget(1708,960,true,true);
+        if (Boolean.getBoolean("fixture.stencil")) stencil(true);
         var off=new CaveRegistry(null);
         var on=new CaveRegistry(OfflineMixin.start("caves.json"));
         for (var c:List.of(off,on)) {
@@ -280,14 +423,15 @@ public class CheckCaveGL {
         }
         var c=switch (mode) {
             case "original" -> off;
-            case "deferred" -> on;
+            case "deferred", "color" -> on;
             default -> throw new IllegalArgumentException(mode);
         };
         glFinish();
-        Thread.sleep(2100);
+        // Time for transient high-resolution attachments to retire on the Mac driver.
+        Thread.sleep(SWAP ? 5000 : 2100);
         mark("empty");
         c.reload();
-        bytes(c,c==off ? Set.of(EFFECTS) : Set.of());
+        bytes(c,c==off || SWAP ? Set.of(EFFECTS) : Set.of());
         mark("idle");
         Thread.sleep(2000);
         mark("settled");
@@ -340,9 +484,14 @@ public class CheckCaveGL {
             RenderSystem.initRenderThread();
             Tesselator.init();
             System.out.println("GL "+glGetString(GL_VERSION));
-            if (args.length==0) check();
+            if (args.length==0) {
+                check();
+                if (SWAP) CheckScreenGL.screenCheck();
+            }
+            else if (args.length==2 && args[1].equals("--mac-combined")) CombinedEffects.measure(args[0]);
+            else if (args.length==2 && args[1].equals("--mac-screen")) CheckScreenGL.measure(args[0]);
             else if (args.length==2) sample(args[0],switch (args[1]) {
-                case "--mac-footprint" -> true;
+                case "--mac-footprint", "--mac-swap" -> true;
                 case "--mac-idle-control" -> false;
                 default -> throw new IllegalArgumentException(args[1]);
             });

@@ -59,7 +59,7 @@ public final class Cue {
     }
 
     /** The kinds of {@link Show}; public so a Ponder scene can play the same cues (compat/ponder/SceneCues). */
-    public static final byte NO = 0, WANT = 1, GLANCE = 2, SPENT = 3, MARK = 4, SHOW = 5;
+    public static final byte NO = 0, WANT = 1, GLANCE = 2, SPENT = 3, MARK = 4, SHOW = 5, SNEAK_PRICE = 6;
 
     /**
      * Server to client: one cue for this player to see. {@code why} is a refusal's reason ({@link Why} ordinal, -1 for
@@ -209,6 +209,19 @@ public final class Cue {
         want(player, Vec3.atCenterOf(pos), what.toArray(ItemStack[]::new));
     }
 
+    /** A sneak-use purchase. Keep the full price on both the offer and the refusal, even on repeat attempts. */
+    public static void sneakPrice(ServerPlayer player, BlockPos pos, TagKey<Item> tag, int count, boolean refused) {
+        Vec3 at = Vec3.atCenterOf(pos);
+        List<ItemStack> options = List.of(of(tag));
+        for (ItemStack stack : options) stack.setCount(count);
+        if (refused) {
+            Stuck.refused(player, at, Why.MISSING);
+        } else {
+            player.playNotifySound(SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.25f, 1.6f);
+        }
+        send(player, new Show(SNEAK_PRICE, at, 0, 0, options, refused ? (byte) Why.MISSING.ordinal() : -1, true));
+    }
+
     /** Shows what this is set to make (a ghost of it, no knock): the clay form chosen, the knapping head picked. */
     public static void show(ServerPlayer player, BlockPos pos, ItemStack... what) { show(player, Vec3.atCenterOf(pos), what); }
 
@@ -345,7 +358,7 @@ public final class Cue {
     }
 
     private static void send(ServerPlayer player, Show show) {
-        if (show.kind == NO || show.kind == WANT) {
+        if (show.kind == NO || show.kind == WANT || show.kind == SNEAK_PRICE && show.reason() != null) {
             player.playNotifySound(SoundEvents.DECORATED_POT_INSERT_FAIL, SoundSource.BLOCKS, 0.7f, 1.0f);
         }
         ToClient.send(player, show);

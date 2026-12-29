@@ -166,14 +166,80 @@ const backfill=new Map([
   ["Launcher 1.1.2 · Build 103","launcher-v1.1.2-b103"],
   ["Launcher 1.1.3 · Build 104","launcher-v1.1.3-b104"]
 ]);
+// The published notes predate topic labels. Only apply an outline to its tagged
+// list, excluding the optional rollback marker. Short or unknown lists stay flat.
+const outlines=new Map([
+  ["modpack-v0.1.0-alpha.20261227.8",[
+    ["Before you play",1,"Start a fresh world"],
+    ["Ritual Cairn",3,"Raise the Ritual Cairn"],
+    ["Guides & World Almanac",3,"Open the Ledger with"],
+    ["Industry & automation",5,"In Act 7, feed"],
+    ["Food & furniture",2,"Find related furniture and"],
+    ["Gear & artwork",2,"Look for engravings that"],
+    ["Building & fixes",2,"Save your first blueprint"],
+    ["Performance",1,"Both profiles share repeated"]
+  ]],
+  ["modpack-v0.1.0-alpha.20261227.7",[
+    ["Rituals & building",3,"Open the Sacrificial Plinth’s"],
+    ["Quests, menus & gear",3,"Read clearer rift directions"],
+    ["Servers & performance",2,"The server list remembers"],
+    ["Maps & guides",2,"Explore the Overworld to"]
+  ]],
+  ["modpack-v0.1.0-alpha.20261227.6",[
+    ["Crafting & rituals",3,"Use the Ledger to"],
+    ["Exploration & artwork",2,"Inspect rifts and Hollow"],
+    ["Startup & memory",2,"Check your installed version"]
+  ]],
+  ["modpack-v0.1.0-alpha.20261227.5",[
+    ["Progression & crafting",4,"Follow the main path,"],
+    ["Settlements & machines",2,"Get to know residents"],
+    ["Settings & artwork",2,"Server operators and single-player"]
+  ]]
+]);
+
+function noteGroups(tag,items) {
+  const outline=outlines.get(tag);
+  const start=items[0]===restored?1:0;
+  if (outline) {
+    const groups=start?[["",[restored]]]:[];
+    let offset=start;
+    for (const [topic,count,lead] of outline) {
+      if (!items[offset]?.startsWith(lead)) break;
+      groups.push([topic,items.slice(offset,offset+count)]);
+      offset+=count;
+    }
+    if (offset===items.length && groups.length===outline.length+start) return groups;
+  }
+  // New releases can use a plain-text "Topic — note" in both the launcher and website.
+  const groups=[];
+  for (const item of items) {
+    const match=/^([^—\n]{1,40}) — (\S.*)$/u.exec(item);
+    const topic=match?.[1] ?? "";
+    if (groups.at(-1)?.[0]!==topic) groups.push([topic,[]]);
+    groups.at(-1)[1].push(match?.[2] ?? item);
+  }
+  return groups;
+}
+
+function renderNotes(tag,items) {
+  return noteGroups(tag,items).map(([topic,lines])=>{
+    const heading=topic?"<h4>"+escapeText(topic)+"</h4>":"";
+    const style=topic==="Before you play"?"notice":topic?"topic":"plain";
+    const list=lines.map(line=>"<li>"+escapeText(line)+"</li>").join("");
+    return `<div class="${style}">${heading}<ul>${list}</ul></div>`;
+  }).join("");
+}
+
 function render({id,archive,title,day,items,tag}) {
   if (id) items=gameplay(id,items);
   const kind=title.startsWith("Launcher")?"launcher":"pack";
   tag ??= backfill.get(id ? id+(archive?":"+archive:"") : title);
-  const link=typeof tag==="string" && /^(modpack|launcher)-v[0-9][a-zA-Z0-9.-]*$/.test(tag)
-    ? `<a class="build-tag" href="https://github.com/cybersicilian/exilecraft/tree/${tag}" aria-label="Git tag ${tag}"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h9l9 9-9 9-9-9Z"/><circle cx="8" cy="8" r="1"/></svg>${tag}</a>` : "";
-  return `<article class="${kind}"><time datetime="${day}">${dateLabel.format(new Date(day))}</time>
-    <h3>${escapeText(title)}</h3>${link}<ul>${items.map(t=>"<li>"+escapeText(t)+"</li>").join("")}</ul></article>`;
+  const name=escapeText(title);
+  const heading=typeof tag==="string" && /^(modpack|launcher)-v[0-9][a-zA-Z0-9.-]*$/.test(tag)
+    ? `<a class="build-tag" href="https://github.com/cybersicilian/exilecraft/tree/${tag}" title="Git tag ${tag}">${name}<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h9l9 9-9 9-9-9Z"/><circle cx="8" cy="8" r="1"/></svg><span class="sr"> · Git tag ${tag}</span></a>` : name;
+  return `<article class="${kind}"><div class="release">
+    <h3>${heading}</h3><time datetime="${day}">${dateLabel.format(new Date(day))}</time>
+    </div>${renderNotes(tag,items)}</article>`;
 }
 export async function releaseSections(bucket,key) {
   const results=await Promise.allSettled([

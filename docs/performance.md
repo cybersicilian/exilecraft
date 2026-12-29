@@ -445,3 +445,40 @@ motion and collision order. The replay cannot predict retained RAM or FPS.
 
 Before release compare smoke on land, aboard one moving ship and between overlapping ships
 in both clients. Check motion and tracking on departure and compare frame times and allocation rates.
+
+## Sable lighting
+
+Sable 2.0.6 checks up to 27 neighbours per changed light section. On the
+static lighting path, each neighbour used a fresh stream to search the
+Flywheel scene maps. The first 51.015 seconds of living play in the .7
+Compact recording included 32 allocation samples at this expression.
+
+**Moving structure lighting** checks the current maps directly. It keeps
+Sable's scene selection, sublevel checks, coordinates and lighting updates.
+A lone scene with a nonzero ID still participates. No lighting data is
+cached across checks. The hook requires Flywheel 1.0.6 and the original
+membership expression. Both clients enable it on Auto. Disable with
+`-Dexilecraft.optimize.lightSections=false` or the frame diagnostics
+switch `-Dexilecraft.originalFrameLoops=true`.
+
+| Scene layout | Stock bytes/check | Both profiles bytes/check | Stock CPU ms | Compact CPU ms | Normal CPU ms |
+|---|---:|---:|---:|---:|---:|
+| Empty | 144 | 0 | 1.443 | 0.021 | 0.020 |
+| Static only | 120 | 0 | 1.452 | 0.602 | 0.572 |
+| One moving scene | 120 | 0 | 1.840 | 1.151 | 1.159 |
+| Two scenes | 120 | 0 | 2.278 | 1.502 | 1.443 |
+| Eight scenes | 120 | 0 | 5.388 | 3.078 | 3.304 |
+
+These are medians of five warm passes of 41,472 membership checks per
+layout with the Java 21 optimizing compiler and `-Xbatch`. With compilation
+limited to tier 1, allocation fell from 192 bytes per check to zero for
+empty and static-only maps, and 40 for the other layouts. The fixture
+extracts the actual expression from the transformed Sable class and supplies
+synthetic scene indexes and packed section positions. It checks every result
+and 20,000 map edits against the original predicate.
+
+Run `tools/perf/check-light-sections.sh "$GAME" --jit` with the installed
+client directory and cached ModDev dependencies. After release clearance,
+compare light updates on land and moving ships, at section boundaries and
+after removing a ship. Measure allocation and frame times in both clients.
+This replay measures temporary objects and lookup CPU only.

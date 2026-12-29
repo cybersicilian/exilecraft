@@ -21,9 +21,10 @@ import net.minecraft.nbt.Tag;
  * sent too ({@link Page#track}): that is what its progress bars count to.
  *
  * @param pages     the studied creatures, in the order they were first met in the registry
- * @param unstudied creatures this world can hold that the player has not studied (only the count is sent)
+ * @param unstudied creatures this world can hold that the player has not studied (also read from older servers)
+ * @param locked    ids only, for exact name searches before the first study
  */
-public record BestiaryView(List<Page> pages, int unstudied) {
+public record BestiaryView(List<Page> pages, int unstudied, List<String> locked) {
     /**
      * One studied creature.
      *
@@ -46,7 +47,7 @@ public record BestiaryView(List<Page> pages, int unstudied) {
         public boolean shows(Field f) { return (shown >> f.ordinal() & 1) != 0; }
     }
 
-    public static final BestiaryView EMPTY = new BestiaryView(List.of(), 0);
+    public static final BestiaryView EMPTY = new BestiaryView(List.of(), 0, List.of());
 
     /** Every creature the book has room for in this world: studied ones and the rest. */
     public int total() { return pages.size() + unstudied; }
@@ -99,6 +100,7 @@ public record BestiaryView(List<Page> pages, int unstudied) {
         CompoundTag out = new CompoundTag();
         out.put("pages", list);
         out.putInt("unstudied", unstudied);
+        out.put("locked", strings(locked));
         return out;
     }
 
@@ -116,7 +118,7 @@ public record BestiaryView(List<Page> pages, int unstudied) {
                     strings(t.getList("foods", Tag.TAG_STRING)), t.getInt("unfed"),
                     LastIteration.read(t.getCompound("last_death")), t.getString("abundance")));
         }
-        return new BestiaryView(pages, tag.getInt("unstudied"));
+        return new BestiaryView(pages, tag.getInt("unstudied"), strings(tag.getList("locked", Tag.TAG_STRING)));
     }
 
     static StudyTrack track(CompoundTag t) {

@@ -71,6 +71,7 @@ key_key.ars_nouveau.selection_hud:key.keyboard.v:NONE
 key_key.astikorcartsredux.action:key.keyboard.r:NONE
 key_key.astikorcartsredux.slow:key.keyboard.z:NONE
 key_key.attack:key.mouse.left:NONE
+key_key.avaritia.filter:key.keyboard.apostrophe:ALT
 key_key.back:key.keyboard.s:NONE
 key_key.botania_corporea_request:key.keyboard.c:NONE
 key_key.camping.open:key.keyboard.unknown:NONE
@@ -80,7 +81,7 @@ key_key.celestech.ensamblador_biblioteca:key.keyboard.v:NONE
 key_key.celestech.ensamblador_girar:key.keyboard.r:NONE
 key_key.celestech.ensamblador_subir:key.keyboard.page.up:NONE
 key_key.celestech.implante_bolsillo:key.keyboard.m:ALT
-key_key.celestech.implante_impulso:key.keyboard.h:ALT
+key_key.celestech.implante_impulso:key.keyboard.semicolon:ALT
 key_key.celestech.implante_modo:key.keyboard.n:ALT
 key_key.celestech.implante_sobremarcha:key.keyboard.g:ALT
 key_key.celestech.suavizado:key.keyboard.unknown:NONE
@@ -155,11 +156,11 @@ key_key.goety.lich.laugh:key.keyboard.unknown:NONE
 key_key.goety.lich.lichForm:key.keyboard.l:SHIFT
 key_key.goety.lich.magnet:key.keyboard.r:SHIFT
 key_key.goety.lich.nightVision:key.keyboard.m:SHIFT
-key_key.goety.mount.freeRoam:key.keyboard.h:NONE
+key_key.goety.mount.freeRoam:key.keyboard.left.bracket:ALT
 key_key.goety.mount.roar:key.keyboard.r:NONE
 key_key.goety.wand:key.keyboard.z:NONE
-key_key.goety.witch.brewBag:key.keyboard.h:SHIFT
-key_key.goety.witch.brewCircle:key.keyboard.j:SHIFT
+key_key.goety.witch.brewBag:key.keyboard.left.bracket:SHIFT
+key_key.goety.witch.brewCircle:key.keyboard.right.bracket:SHIFT
 key_key.goety.witch.extractPotions:key.keyboard.e:SHIFT
 key_key.goety.witch.robe:key.keyboard.v:SHIFT
 key_key.gravelminer.toggle:key.keyboard.unknown:NONE
@@ -248,8 +249,8 @@ key_key.jei.toggleWildcardHideIngredient:key.mouse.right:CONTROL
 key_key.jei.transferRecipeBookmark:key.mouse.left:SHIFT
 key_key.jei.transferRecipeGui:key.keyboard.unknown:NONE
 key_key.jetpack.activate_elytra.description:key.keyboard.unknown:NONE
-key_key.jetpack.toggle_active.description:key.keyboard.j:ALT
-key_key.jetpack.toggle_hover.description:key.keyboard.h:ALT
+key_key.jetpack.toggle_active.description:key.keyboard.k:ALT
+key_key.jetpack.toggle_hover.description:key.keyboard.u:ALT
 key_key.jump:key.keyboard.space:NONE
 key_key.l2mods.alt:key.keyboard.left.alt:NONE
 key_key.l2mods.down:key.keyboard.down:NONE
@@ -275,10 +276,10 @@ key_key.minetorio.alt_mode:key.keyboard.i:ALT
 key_key.minetorio.armor_grid:key.keyboard.unknown:NONE
 key_key.minetorio.auto_refill:key.keyboard.unknown:NONE
 key_key.minetorio.belt_path:key.keyboard.k:SHIFT
-key_key.minetorio.belt_planner:key.keyboard.j:NONE
+key_key.minetorio.belt_planner:key.keyboard.comma:ALT
 key_key.minetorio.copy:key.keyboard.c:CONTROL
 key_key.minetorio.cut:key.keyboard.x:CONTROL
-key_key.minetorio.follow_ground:key.keyboard.h:NONE
+key_key.minetorio.follow_ground:key.keyboard.period:ALT
 key_key.minetorio.library:key.keyboard.l:ALT
 key_key.minetorio.logistics:key.keyboard.n:NONE
 key_key.minetorio.network:key.keyboard.n:SHIFT
@@ -361,8 +362,8 @@ key_key.push_to_talk:key.keyboard.unknown:NONE
 key_key.retract:key.keyboard.down:NONE
 key_key.right:key.keyboard.d:NONE
 key_key.rocketnautics.toggle_alignment:key.keyboard.y:ALT
-key_key.rocketnautics.toggle_dampeners:key.keyboard.h:ALT
-key_key.rocketnautics.toggle_jetpack:key.keyboard.j:ALT
+key_key.rocketnautics.toggle_dampeners:key.keyboard.equal:ALT
+key_key.rocketnautics.toggle_jetpack:key.keyboard.minus:ALT
 key_key.satiscraftory.open_build_menu:key.keyboard.b:CONTROL
 key_key.saveToolbarActivator:key.keyboard.unknown:NONE
 key_key.scholar.export_book:key.keyboard.f7:NONE
@@ -407,7 +408,7 @@ key_key.superbwarfare.fire_mode:key.keyboard.n:NONE
 key_key.superbwarfare.free_camera:key.keyboard.c:NONE
 key_key.superbwarfare.hold_zoom:key.mouse.right:NONE
 key_key.superbwarfare.interact:key.keyboard.x:NONE
-key_key.superbwarfare.loiter_config:key.keyboard.j:NONE
+key_key.superbwarfare.loiter_config:key.keyboard.right.bracket:ALT
 key_key.superbwarfare.mark:key.mouse.middle:NONE
 key_key.superbwarfare.melee:key.keyboard.unknown:NONE
 key_key.superbwarfare.move_backward:key.keyboard.s:NONE

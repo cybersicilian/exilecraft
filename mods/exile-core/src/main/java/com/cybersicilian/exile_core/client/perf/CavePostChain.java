@@ -19,8 +19,43 @@ public final class CavePostChain extends PostChain {
 
     public static PostChain create(TextureManager textures, ResourceProvider provider, RenderTarget screen,
                                    ResourceLocation id) throws IOException {
+        return create(textures, provider, screen, id, true);
+    }
+
+    /** Marker for chains whose owners immediately resize all targets before drawing. */
+    public static final class Eager extends PostChain {
+        private final boolean loaded;
+
+        private Eager(TextureManager textures, ResourceProvider provider, RenderTarget screen,
+                      ResourceLocation id) throws IOException {
+            super(textures, provider, screen, id);
+            loaded = true;
+        }
+
+        /** A null result delegates custom chains to the original constructor. */
+        public static Eager screenEffect(TextureManager textures, ResourceProvider provider, RenderTarget screen,
+                                         ResourceLocation id) throws IOException {
+            if (!id.getNamespace().equals("minecraft") || screen.viewWidth <= 1 || screen.viewHeight <= 1)
+                return null;
+            if (!id.getPath().equals("shaders/post/blur.json")
+                    && !id.getPath().equals("shaders/post/entity_outline.json")) return null;
+            var resource = provider.getResource(id).orElse(null);
+            if (resource == null || resource.source() == null || !"vanilla".equals(resource.sourcePackId()))
+                return null;
+            return new Eager(textures, provider, screen, id);
+        }
+
+        /** PostChain adds the bundled targets inside its constructor. */
+        public boolean loadingTargets() {
+            return !loaded;
+        }
+    }
+
+    public static PostChain create(TextureManager textures, ResourceProvider provider, RenderTarget screen,
+                                   ResourceLocation id, boolean defer) throws IOException {
         if (screen.viewWidth > 1 && screen.viewHeight > 1 && bundled(provider, id))
-            return new CavePostChain(textures, provider, screen, id);
+            return defer ? new CavePostChain(textures, provider, screen, id)
+                    : new Eager(textures, provider, screen, id);
         return new PostChain(textures, provider, screen, id);
     }
 

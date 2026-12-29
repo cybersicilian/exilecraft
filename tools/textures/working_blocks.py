@@ -28,6 +28,7 @@ from pathlib import Path
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from work_surfaces import apply_surface  # noqa: E402
 import works_defence  # noqa: E402
 import works_faces  # noqa: E402
 import works_foundry  # noqa: E402
@@ -129,6 +130,8 @@ def files() -> dict[Path, bytes]:
     out: dict[Path, bytes] = {}
 
     def put(path: Path, data: dict[str, object]) -> None:
+        if path.parent.name in ("block", "item") and "elements" in data:
+            data = apply_surface(path.stem, data)
         out[path] = written(data).encode()
 
     tiles = works_faces.faces()

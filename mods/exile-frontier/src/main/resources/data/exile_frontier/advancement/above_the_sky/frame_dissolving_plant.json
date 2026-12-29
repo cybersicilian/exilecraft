@@ -8,7 +8,7 @@
   "parent": "exile_frontier:above_the_sky/root",
   "display": {
     "icon": {
-      "id": "minecraft:copper_ingot"
+      "id": "exile_core:acid_impeller"
     },
     "title": {
       "translate": "exile_frontier.adv.above_the_sky.frame_dissolving_plant"

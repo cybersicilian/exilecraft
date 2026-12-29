@@ -1,0 +1,10 @@
+{
+  "parent": "exile_core:block/installation/drive",
+  "textures": {
+    "shell": "exile_core:formed/foundry/cast_iron_panel",
+    "rim": "exile_core:formed/foundry/bolted_flange",
+    "plate": "exile_core:block/mechanisms/installation_split_anvil",
+    "meter": "exile_core:block/installation/piston",
+    "particle": "exile_core:formed/foundry/cast_iron_panel"
+  }
+}

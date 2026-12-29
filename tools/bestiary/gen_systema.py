@@ -20,7 +20,7 @@ lineage, for the bestiary's tree. Usage:
   python3 tools/bestiary/held.py                     the pages held until their creatures exist: a held creature
                                                      keeps its row in species.csv, and no name is written for it
   python3 tools/bestiary/gen_systema.py --coverage pack-run/server/mods [more dirs or jars] [--log latest.log]
-                                                     list creatures in those jars that have no name: every
+                                                     check names and playable pages against every
                                                      entity with a spawn egg, plus (with --log, a pack boot's
                                                      log) every non-MISC entity type the game registered,
                                                      which catches creatures that have no spawn egg
@@ -37,6 +37,7 @@ import zipfile
 from collections import defaultdict
 from pathlib import Path
 
+import gen_cabinet
 import held
 
 HERE = Path(__file__).resolve().parent
@@ -48,6 +49,14 @@ NAME = re.compile(r"[A-Z][a-z]+ [a-z]+(-[a-z]+)?( [a-z]+(-[a-z]+)?)?")
 # Entities with a spawn egg, or a creature's mob category, that are not creatures: the coverage check skips them.
 # Ian (2026-12-01): every creature gets a name, not every entity.
 NOT_MOBS = {
+    "burnt:falling_slab": "falling debris",
+    "burnt:spark": "a fire particle",
+    "fossilslegacy:egg": "an egg before it hatches",
+    "iceandfire:stone_statue": "a petrified creature",
+    "avaritia:black_hole_debris": "debris from the Endest Pearl",
+    "draconicevolution:guardian_crystal": "a crystal on Chaos Island",
+    "vampirism:dummy_creature": "placeholder for a conversion",
+    "vampirism:vampire_hunter": "the egg translation for vampirism:hunter",
     "create_addon:sit": "a seat",
     "create_addon:potato_entity": "a seat",
     "naturalist:lizard_tail": "a lizard's shed tail",
@@ -93,6 +102,15 @@ NOT_MOBS = {
 }
 # Creatures the ledger keeps that have a name but, on purpose, no bestiary page (docs/bestiary.md, "Left out on purpose").
 PAGELESS = {
+    "exile_frontier:resident": "old Town Folk egg translation, replaced by exile_commons:townsperson",
+    "twilightforest:loyal_zombie": "the zombie scepter is cut",
+    "werewolves:werewolf_minion": "minions are disabled with the other faction minions",
+    "goety:preacher": "raids are off (#1766)",
+    "goety:trampler": "raids are off (#1766)",
+    "goety:trampler_servant": "the trampler is cut (#1766)",
+    "goety:mossy_necromancer": "unused hostile variant (#1766)",
+    "goety:mossy_necromancer_servant": "unused servant variant (#1766)",
+    "goety:skeleton_villager_servant": "unused servant variant (#1766)",
     "gravestone:player_ghost": "off in the pack's config (spawn_ghost=false)",
     "twilightforest:adherent": "nothing in the pack spawns it",
     "twilightforest:plateau_boss": "a placeholder Twilight Forest never fills",
@@ -244,7 +262,15 @@ def living_in(logs):
     return found
 
 
-def ledger_gaps(species):
+def has_page(entity, named, pages):
+    """Mirror Systema.page: a shared name alone is ambiguous when several pages bear it."""
+    if entity in pages:
+        return True
+    same = [p for p in pages if named.get(p) == named[entity]]
+    return len(same) == 1 or any(p.startswith("minecraft:") or p.split(":")[1] in entity.split(":")[1] for p in same)
+
+
+def ledger_gaps(species, discovered=()):
     """What --check fails on, so a newly pinned mod's creatures can't go without (Ice and Fire's did, 2026-12-07):
     every creature a ledger keeps (a mob:, boss or miniboss row not cut or hidden) has a name and a page, or a named
     kin's page; every page has a name. Rows for our own mods' creatures that are not registered yet are skipped,
@@ -259,14 +285,19 @@ def ledger_gaps(species):
         except ValueError:
             continue
         ours |= {k[len("entity."):].replace(".", ":", 1) for k in keys if k.startswith("entity.") and k.count(".") == 2}
-    pages = set()
+    pages, gaps = set(), []
     for page in ROOT.glob("mods/*/src/main/resources/data/*/exile/bestiary/**/*.json"):
         try:
-            pages.add(json.loads(page.read_text())["entity"])
-        except (ValueError, KeyError):
+            entity = json.loads(page.read_text())["entity"]
+        except (ValueError, KeyError, TypeError):
+            gaps.append(f"invalid page: {page}")
             continue
-    paged = {named.get(e) for e in pages}
-    gaps = [f"bestiary page {e} has no name in species.csv" for e in sorted(pages - named.keys())]
+        if entity in pages:
+            gaps.append(f"duplicate page: {entity}")
+        if not str(page).endswith("/data/" + entity.replace(":", "/exile/bestiary/") + ".json"):
+            gaps.append(f"misfiled page: {page} names {entity}")
+        pages.add(entity)
+    gaps += [f"bestiary page {e} has no name in species.csv" for e in sorted(pages - named.keys())]
     gaps += held.problems()
     # Ian, 2026-12-13 (#3457): a page ships only once its creature exists. For our own mods that means a registered
     # entity type, read here as its entity.<namespace>.<path> lang line; a page ahead of its creature is held.
@@ -276,6 +307,9 @@ def ledger_gaps(species):
              for e in sorted(pages) if e.split(":")[0] in own and e not in ours]
     gaps += [f"held page {e} names a registered entity: release it (tools/bestiary/held.py release {e})"
              for e in sorted(waiting & ours)]
+    # Include named forms and observations even when no individual ledger row exists (wildcard families).
+    required = dict.fromkeys(named, "species.csv")
+    required.update(dict.fromkeys(discovered, "pack"))
     for ledger in sorted(LEDGERS.glob("*.csv")):
         with open(ledger, newline="") as f:
             for r in csv.DictReader(f):
@@ -284,12 +318,17 @@ def ledger_gaps(species):
                         or r.get("kind") not in ("mob", "boss", "miniboss")):
                     continue
                 e = item[len("mob:"):]
-                if e in NOT_MOBS or e in waiting or (e.split(":")[0] in our_ns and e not in ours):
-                    continue
-                if e not in named:
-                    gaps.append(f"{e} ({ledger.name}) has no name in species.csv")
-                elif e not in pages and named[e] not in paged and e not in PAGELESS:
-                    gaps.append(f"{e} ({ledger.name}) has no bestiary page")
+                if e.startswith("apotheosis:invaders/") or (e.split(":")[0] in own and e not in ours):
+                    continue  # world-tier rules and planned first-party types
+                required[e] = ledger.name
+    kept = gen_cabinet.verdicts()
+    for e, source in sorted(required.items()):
+        if e in NOT_MOBS or e in waiting or e in PAGELESS or not kept("mob:" + e):
+            continue
+        if e not in named:
+            gaps.append(f"{e} ({source}) has no name in species.csv")
+        elif not has_page(e, named, pages):
+            gaps.append(f"{e} ({source}) has no unambiguous bestiary page")
     return gaps
 
 
@@ -306,13 +345,11 @@ def main(argv):
         logs = [args[i + 1] for i, a in enumerate(args) if a == "--log"]
         mobs, _ = mobs_in([a for i, a in enumerate(args) if a != "--log" and (i == 0 or args[i - 1] != "--log")])
         living = living_in(logs)
-        named = {f"{ns}:{p}" for ns, names in species.items() for p in names}
-        unnamed = sorted((mobs | living) - named - NOT_MOBS.keys())
-        print(f"{len(mobs)} mobs with spawn eggs in the scanned jars, {len(living - mobs)} more creatures from the logs;"
-              f" {len(unnamed)} without a name")
-        for e in unnamed:
-            print("  unnamed:", e)
-        return 1 if unnamed or problems else 0
+        gaps = ledger_gaps(species, mobs | living)
+        print(f"{len(mobs)} egg or page ids from jars, {len(living - mobs)} more from logs, {len(gaps)} gaps")
+        for gap in gaps:
+            print("missing:", gap)
+        return 1 if gaps or problems else 0
     if "--check" in argv:
         gaps = ledger_gaps(species)
         for g in gaps:

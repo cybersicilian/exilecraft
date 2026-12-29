@@ -15,7 +15,7 @@
       "minecraft:oak_log",
       "#minecraft:logs"
     ],
-    "C": "minecraft:gravel",
+    "C": "exile_core:riddle_mesh",
     "a": "minecraft:stripped_oak_log"
   },
   "form": {

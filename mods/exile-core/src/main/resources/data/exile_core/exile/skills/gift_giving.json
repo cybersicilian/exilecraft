@@ -46,16 +46,16 @@
           "name": "Wrap",
           "text": "wrap an item in paper so its receiver cannot tell what it is until they open it",
           "level": 5,
-          "needs": "paper",
-          "how": "Use paper on an item."
+          "needs": "one stack and off-hand paper",
+          "how": "Alt + Use · Wrap a stack. Anyone can use the parcel to open it."
         },
         {
           "id": "gift_card",
           "name": "Gift Card",
           "text": "write a line that the receiver sees when they open your gift",
           "level": 10,
-          "needs": "paper and ink",
-          "how": "Use ink on a wrapped gift."
+          "needs": "a wrapped gift and off-hand named paper",
+          "how": "Alt + Use · Add the paper’s line to the gift."
         },
         {
           "id": "gift_horse",

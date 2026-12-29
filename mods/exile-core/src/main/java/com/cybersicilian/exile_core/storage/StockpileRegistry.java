@@ -58,7 +58,7 @@ public final class StockpileRegistry {
                         (msg, ctx) -> ctx.enqueueWork(() -> StockpileClient.openView(msg)))
                 .playToClient(StockpilePayloads.HeldRope.TYPE, StockpilePayloads.HeldRope.CODEC,
                         (msg, ctx) -> ctx.enqueueWork(() -> RopeGuide.held(msg)))
-                .playToServer(StockpilePayloads.Take.TYPE, StockpilePayloads.Take.CODEC,
+                .versioned("2").playToServer(StockpilePayloads.Take.TYPE, StockpilePayloads.Take.CODEC,
                         (msg, ctx) -> ctx.enqueueWork(() -> {
                             if (ctx.player() instanceof ServerPlayer sp) StockpileView.take(sp, msg);
                         })));

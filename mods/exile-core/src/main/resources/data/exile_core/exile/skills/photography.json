@@ -47,7 +47,7 @@
           "text": "a grid shows in the lens to square your shot",
           "level": 5,
           "needs": "a camera",
-          "how": "Crouch while aiming the camera."
+          "how": "Hold your camera to see the grid."
         },
         {
           "id": "self_portrait",
@@ -55,7 +55,7 @@
           "text": "turn the camera on yourself",
           "level": 10,
           "needs": "a camera",
-          "how": "Use the camera while looking straight down."
+          "how": "Hold Alt + Pick Block with your camera to turn the view around."
         },
         {
           "id": "candid",

@@ -51,16 +51,16 @@
           "name": "Size Up",
           "text": "watch a mark's hands and learn what they want: coin, drink or a favour",
           "level": 5,
-          "needs": "",
-          "how": "Look at a townsperson for three seconds."
+          "needs": "a townsperson",
+          "how": "Alt + Use · Read what they will accept."
         },
         {
           "id": "leave_a_tip",
           "name": "Leave a Tip",
           "text": "a coin left on the counter gets you the day's news with your order",
           "level": 10,
-          "needs": "a coin",
-          "how": "Pay a keeper one coin over the price."
+          "needs": "a townsperson and one copper",
+          "how": "Alt + Use · Pay for today’s news."
         },
         {
           "id": "no_hard_feelings",

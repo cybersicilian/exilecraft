@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "ABA",
+    "DCD",
+    "ABA"
+  ],
+  "key": {
+    "C": {
+      "item": "ars_nouveau:source_gem_block"
+    },
+    "A": {
+      "item": "exile_core:lumen_lens"
+    },
+    "B": {
+      "item": "exile_core:silver_wire"
+    },
+    "D": {
+      "item": "exile_core:resonance_coil"
+    }
+  },
+  "result": {
+    "id": "exile_core:veil_emitter",
+    "count": 1
+  }
+}

@@ -12,6 +12,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.DataSlot;
+import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.items.IItemHandlerModifiable;
@@ -116,6 +117,15 @@ public final class ExileInventoryMenu extends AbstractContainerMenu implements H
     public void broadcastChanges() {
         measure();
         super.broadcastChanges();
+    }
+
+    @Override
+    public void clicked(int slot, int button, ClickType type, Player player) {
+        if (type == ClickType.QUICK_CRAFT && getQuickcraftHeader(button) == 2) {
+            grid.batch(() -> super.clicked(slot, button, type, player));
+        } else {
+            super.clicked(slot, button, type, player);
+        }
     }
 
     @Override

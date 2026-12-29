@@ -46,16 +46,16 @@
           "name": "Heave To",
           "text": "bring a ship to a stop in open water without dropping anchor",
           "level": 5,
-          "needs": "",
-          "how": "Crouch at the helm."
+          "needs": "aboard a vessel",
+          "how": "Alt + Use · Stop your vessel."
         },
         {
           "id": "read_the_wind",
           "name": "Read the Wind",
           "text": "wet a finger and hold it up, and a streamer on your bow shows the wind",
           "level": 10,
-          "needs": "",
-          "how": "Use an empty hand while looking up, aboard or ashore."
+          "needs": "aboard a vessel",
+          "how": "Alt + Use · Read the wind from the bow."
         },
         {
           "id": "steady_deck",

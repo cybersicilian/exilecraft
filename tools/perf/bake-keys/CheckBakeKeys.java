@@ -1,4 +1,5 @@
 import com.cybersicilian.exile_core.client.perf.AppendOnlySet;
+import com.cybersicilian.exile_core.client.perf.ModelKeySet;
 import com.cybersicilian.exile_core.mixin.compat.CompatMixinPlugin;
 import com.google.common.collect.Sets;
 import it.unimi.dsi.fastutil.objects.ObjectLinkedOpenHashSet;
@@ -19,7 +20,7 @@ import static org.objectweb.asm.Opcodes.*;
 public final class CheckBakeKeys {
     private static final String TARGET = "org.embeddedt.modernfix.neoforge.dynresources.ModelBakeEventHelper";
     private static final String STOCK = Type.getInternalName(ObjectLinkedOpenHashSet.class);
-    private static final String PATCH = Type.getInternalName(AppendOnlySet.class);
+    private static final String PATCH = Type.getInternalName(ModelKeySet.class);
     private static final String FIELD = "topLevelModelLocations";
 
     private static void verify(byte[] bytes, String type) throws Exception {
@@ -114,12 +115,57 @@ public final class CheckBakeKeys {
         System.out.println("PASS growth, page boundaries, collisions, duplicates, nulls, identity and encounter order");
     }
 
-    private static long storage(Object set) throws Exception {
-        long bytes = Sizes.size(set);
-        for (var field : set.getClass().getDeclaredFields()) {
+    private static void runs() {
+        var stock = new LinkedHashSet<Object>();
+        var patch = new ModelKeySet<Object>(0);
+        var random = new Random(3709);
+        // An exact prefix can finish early, diverge, or be extended after colliding buckets.
+        for (int g = 0; g < 8; g++) {
+            var id = ResourceLocation.parse("fixture:prefix_" + g);
+            var grid = List.of("start", "an", "c0", "d", "e", "f");
+            for (int i = 0; i < (g == 2 ? 2 : grid.size()); i++) {
+                var key = new ModelResourceLocation(id, g == 5 && i == 4 ? "different" : grid.get(i));
+                for (String value : grid) {
+                    var probe = new ModelResourceLocation(id, value);
+                    assert patch.contains(probe) == stock.contains(probe);
+                }
+                assert patch.add(key) && stock.add(key) && !patch.add(key);
+            }
+        }
+        // Same grids, colliding strings, changing widths, oversized runs and scattered inventory keys.
+        for (int group = 0; group < 800; group++) {
+            var id = ResourceLocation.parse("fixture:group_" + group);
+            int width = group == 0 ? 4200 : group % 7 == 0 ? random.nextInt(130) : 65;
+            for (int j = 0; j < width; j++) {
+                var key = new ModelResourceLocation(id, j == 0 ? "an" : j == 1 ? "c0" : "slot=" + j);
+                assert patch.add(key) && stock.add(key);
+                assert !patch.add(new ModelResourceLocation(ResourceLocation.parse(id.toString()), key.variant()));
+                assert patch.contains(key);
+                if (group == 2 && j == 16) {
+                    assert patch.add(null) && stock.add(null);
+                    assert patch.add(id) && stock.add(id);
+                }
+            }
+        }
+        for (int i = 0; i < 24000; i++) {
+            var id = ResourceLocation.parse("fixture:group_" + random.nextInt(800));
+            var key = new ModelResourceLocation(id, i % 2 == 0 ? "inventory" : "slot=" + random.nextInt(200));
+            assert patch.contains(key) == stock.contains(key);
+            assert patch.add(key) == stock.add(key);
+        }
+        assert patch.equals(stock) && stock.equals(patch);
+        var it = patch.iterator();
+        for (var item : stock) assert it.next() == item;
+        System.out.println("PASS shared layouts, growing runs, interleaved keys, fallback rehash and identity");
+    }
+
+    private static long arrays(Object set, Class<?> owner) throws Exception {
+        long bytes = 0;
+        for (var field : owner.getDeclaredFields()) {
             if (!field.getType().isArray() || java.lang.reflect.Modifier.isStatic(field.getModifiers())) continue;
             field.setAccessible(true);
             Object value = field.get(set);
+            if (value == null) continue;
             bytes += Sizes.size(value);
             if (value instanceof Object[][] pages)
                 for (Object[] page : pages) if (page != null) bytes += Sizes.size(page);
@@ -127,12 +173,38 @@ public final class CheckBakeKeys {
         return bytes;
     }
 
-    private static ModelResourceLocation[] fixture() throws Exception {
-        var keys = new ModelResourceLocation[Integer.parseInt(Files.readString(Path.of("count")))];
+    // Count distinct backing arrays and run records, excluding the caller's original model keys.
+    private static long storage(Object set) throws Exception {
+        if (!(set instanceof ModelKeySet<?>)) return Sizes.size(set) + arrays(set, set.getClass());
+        long bytes = Sizes.size(set) + arrays(set, AppendOnlySet.class);
+        var field = ModelKeySet.class.getDeclaredField("runs");
+        field.setAccessible(true);
+        var runs = (Map<?,?>) field.get(set);
+        bytes += Sizes.size(runs) + arrays(runs, runs.getClass());
+        var tables = Collections.newSetFromMap(new IdentityHashMap<>());
+        for (String name : List.of("scratch", "recent")) {
+            var holder = ModelKeySet.class.getDeclaredField(name);
+            holder.setAccessible(true);
+            var cache = (char[][]) holder.get(set);
+            bytes += Sizes.size(cache);
+            Collections.addAll(tables, cache);
+        }
+        var table = runs.values().iterator().next().getClass().getDeclaredField("offsets");
+        table.setAccessible(true);
+        for (var run : runs.values()) {
+            bytes += Sizes.size(run);
+            tables.add(table.get(run));
+        }
+        for (var offsets : tables) if (offsets != null) bytes += Sizes.size(offsets);
+        return bytes;
+    }
+
+    private static ModelResourceLocation[] fixture(boolean generated) throws Exception {
+        var keys = new ModelResourceLocation[Integer.parseInt(Files.readString(Path.of(generated ? "generatedCount" : "count")))];
         int i = 0;
         var variants = new HashMap<String,String>();
         var names = new HashMap<String,ResourceLocation>();
-        try (var reader = Files.newBufferedReader(Path.of("variants"))) {
+        try (var reader = Files.newBufferedReader(Path.of(generated ? "generated" : "variants"))) {
             for (String row; (row = reader.readLine()) != null;) {
                 int sep = row.indexOf('\t');
                 var block = names.computeIfAbsent(row.substring(0,sep), ResourceLocation::parse);
@@ -176,13 +248,31 @@ public final class CheckBakeKeys {
         try { entries.removeAll(entries); throw new AssertionError(); } catch (UnsupportedOperationException expected) {}
     }
 
-    private static long measure(ModelResourceLocation[] keys, boolean compact) throws Exception {
+    // Define both verified pilot classes together. The loader otherwise sees the same dependencies.
+    private static final class Pilot extends ClassLoader {
+        private Class<?> loadPrevious(String suffix) throws Exception {
+            byte[] bytes = Files.readAllBytes(Path.of("previous" + suffix + ".class"));
+            return defineClass(AppendOnlySet.class.getName() + suffix, bytes, 0, bytes.length);
+        }
+    }
+
+    private static java.lang.reflect.Constructor<?> previous;
+
+    @SuppressWarnings("unchecked")
+    private static long measure(ModelResourceLocation[] keys, String mode) throws Exception {
         var timer = ManagementFactory.getThreadMXBean();
+        var heap = (com.sun.management.ThreadMXBean) timer;
+        long allocated = heap.getCurrentThreadAllocatedBytes();
         long start = timer.getCurrentThreadCpuTime();
-        Set<ModelResourceLocation> set = compact ? new AppendOnlySet<>(keys.length)
-                : new ObjectLinkedOpenHashSet<>(keys.length);
+        Set<ModelResourceLocation> set = switch (mode) {
+            case "stock" -> new ObjectLinkedOpenHashSet<>(keys.length);
+            case "pilot" -> (Set<ModelResourceLocation>) previous.newInstance(keys.length);
+            case "grouped" -> new ModelKeySet<>(keys.length);
+            default -> throw new AssertionError(mode);
+        };
         for (var key : keys) if (!set.add(key)) throw new AssertionError(key);
         long added = timer.getCurrentThreadCpuTime();
+        allocated = heap.getCurrentThreadAllocatedBytes() - allocated;
         int i = 0;
         for (var key : set) if (keys[i++] != key) throw new AssertionError();
         long iterated = timer.getCurrentThreadCpuTime();
@@ -194,29 +284,73 @@ public final class CheckBakeKeys {
         var visible = Collections.unmodifiableSet(filtered);
         int seen = 0;
         for (var key : visible) assert keys[seen++] == key;
-        assert seen > 0 && seen < keys.length && !visible.contains(keys[seen]);
+        assert seen > 0 && (seen == keys.length || !visible.contains(keys[seen]));
         var copy = new ModelResourceLocation(keys[0].id(), keys[0].variant());
         assert visible.contains(copy) && !set.add(copy);
         try { visible.remove(copy); throw new AssertionError(); } catch (UnsupportedOperationException expected) {}
         long bytes = storage(set);
-        System.out.printf(Locale.ROOT,"%s keys=%d visible=%d bytes=%d addMs=%.2f scanMs=%.2f lookupMs=%.2f%n",
-                compact ? "compact" : "stock",i,seen,bytes,(added-start)/1e6,(iterated-added)/1e6,(found-iterated)/1e6);
+        System.out.printf(Locale.ROOT,"%s keys=%d visible=%d bytes=%d allocated=%d addMs=%.2f scanMs=%.2f lookupMs=%.2f%n",
+                mode,i,seen,bytes,allocated,(added-start)/1e6,(iterated-added)/1e6,(found-iterated)/1e6);
         return bytes;
+    }
+
+    // More distinct resources than the run cap. All later keys are interleaved.
+    private static void scattered() throws Exception {
+        int n = 135000;
+        var set = new ModelKeySet<ModelResourceLocation>(2 * n);
+        for (String variant : List.of("first", "last")) {
+            for (int i = 0; i < n; i++) {
+                var id = ResourceLocation.parse("fixture:scattered_" + i);
+                var key = new ModelResourceLocation(id, variant);
+                assert !set.contains(key) && set.add(key);
+            }
+        }
+        int seen = 0;
+        for (var key : set) {
+            assert key.id().getPath().equals("scattered_" + (seen % n));
+            assert key.variant().equals(seen++ < n ? "first" : "last");
+            assert set.contains(key) && !set.add(key);
+        }
+        assert seen == 2 * n && set.size() == seen;
+        long bytes = storage(set);
+        var stock = new ObjectLinkedOpenHashSet<ModelResourceLocation>(seen);
+        assert stock.addAll(set) && stock.equals(set);
+        long stockBytes = storage(stock);
+        assert bytes < stockBytes;
+        System.out.println("PASS scattered keys over the ID cap, bytes=" + bytes + " stock=" + stockBytes);
+    }
+
+    private static void compare(boolean generated) throws Exception {
+        var keys = fixture(generated);
+        for (boolean first : new boolean[]{false,true}) {
+            System.gc();
+            long a = measure(keys, first ? "grouped" : "stock");
+            long pilot = 0;
+            if (previous != null) {
+                System.gc();
+                pilot = measure(keys, "pilot");
+            }
+            System.gc();
+            long b = measure(keys, first ? "stock" : "grouped");
+            if (pilot > 0) assert (first ? a : b) < pilot;
+            long saved = first ? b-a : a-b;
+            assert saved > 0;
+            System.out.printf(Locale.ROOT,"saved %.2f MiB per event set%n", saved / 1048576.0);
+        }
     }
 
     public static void main(String[] args) throws Exception {
         if (!CheckBakeKeys.class.desiredAssertionStatus()) throw new AssertionError();
         weave();
         mutations();
-        var keys = fixture();
-        for (boolean first : new boolean[]{false,true}) {
-            System.gc();
-            long a = measure(keys, first);
-            System.gc();
-            long b = measure(keys, !first);
-            long saved = first ? b-a : a-b;
-            assert saved > 0;
-            System.out.printf(Locale.ROOT,"saved %.2f MiB per event set%n", saved / 1048576.0);
+        runs();
+        if (Files.exists(Path.of("generated"))) {
+            var loader = new Pilot();
+            previous = loader.loadPrevious("").getConstructor(int.class);
+            loader.loadPrevious("$1");
         }
+        compare(false);
+        if (Files.exists(Path.of("generated"))) compare(true);
+        scattered();
     }
 }

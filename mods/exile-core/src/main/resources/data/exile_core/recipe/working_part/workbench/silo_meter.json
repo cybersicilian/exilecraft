@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "ABA",
+    " C "
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:spruce_trapdoor"
+    },
+    "A": {
+      "item": "minecraft:stick"
+    },
+    "B": {
+      "item": "minecraft:flint"
+    }
+  },
+  "result": {
+    "id": "exile_core:silo_meter",
+    "count": 1
+  }
+}

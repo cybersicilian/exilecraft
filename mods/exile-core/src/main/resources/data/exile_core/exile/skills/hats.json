@@ -46,8 +46,8 @@
           "name": "Feather in Your Cap",
           "text": "stick a feather in your hat and your group picks you out in a crowd",
           "level": 5,
-          "needs": "a feather",
-          "how": "Use a feather on your hat."
+          "needs": "feather and off-hand hat",
+          "how": "Alt + Use · Add a plume to your hat."
         },
         {
           "id": "hat_trick",
@@ -55,7 +55,7 @@
           "text": "catch a thrown item in your hat",
           "level": 10,
           "needs": "a hat",
-          "how": "Hold your hat out as something is thrown to you."
+          "how": "Alt + Use · Catch a tossed item."
         },
         {
           "id": "doff",

@@ -99,6 +99,10 @@ Use the current operator kit. No separate website deployment is needed for a rel
   Write one short bullet per player-visible change. Say what players can do, where
   they will notice it, or which problem the fix addresses. Avoid private labels,
   filenames, raw commit messages, file totals and claims of unverified outcomes.
+- For longer lists, start adjacent notes with the same short topic, for example
+  `Industry — Fit tools to formed machines.` The site groups consecutive notes
+  under one heading. Use `Before you play — ` for save or upgrade instructions.
+  Plain bullets still work. The launcher displays the complete text.
 - `publish` automatically reads the matching modpack entry in `launcher/changes.json`
   by `versionId` and, when pinned, exact `manifest`. Use a unique version for a new
   release. The standalone operator can supply one or more `--note` arguments instead.

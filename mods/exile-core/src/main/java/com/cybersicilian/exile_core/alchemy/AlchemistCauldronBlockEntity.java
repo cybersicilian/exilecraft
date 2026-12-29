@@ -127,7 +127,40 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
         return true;
     }
 
+    private String skimmed = "";
+    private CompoundTag chalk = new CompoundTag();
+    public CompoundTag chalk() { return chalk; }
+
+    public boolean chart(boolean taste) {
+        var c = cauldron();
+        if (c == null || c.isSludge()) return false;
+        var pos = c.marker();
+        if (taste) {
+            var node = c.map().nodes().stream().min(java.util.Comparator.comparingDouble(n -> n.pos().distance(c.marker())));
+            if (node.isEmpty()) return false;
+            pos = node.get().pos();
+        }
+        String key = taste ? "taste" : "mark";
+        chalk.putFloat(key+"X", (float)pos.x());
+        chalk.putFloat(key+"Y", (float)pos.y());
+        chalk.putString(key+"Map",c.map().base());
+        changed();
+        return true;
+    }
+
+    public boolean skim() {
+        if (bottling() || !skimmed.isEmpty() || cauldron() == null) return false;
+        var result = cauldron().result().orElse(null);
+        if (result == null || result.sludge() || result.effects().size() < 2) return false;
+        skimmed = result.effects().stream().min(java.util.Comparator.comparingInt(AlchemyBrew.Effect::grade)
+                .thenComparingDouble(AlchemyBrew.Effect::accuracy)).orElseThrow().id();
+        changed();
+        return true;
+    }
+
     public void reset() {
+        skimmed = "";
+        chalk.remove("tasteMap");
         mapId = null;
         lava = false;
         savedSteps = new ArrayList<>();
@@ -315,6 +348,11 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
         Optional<AlchemyBrew> result = c.result();
         if (result.isEmpty()) return ItemStack.EMPTY;
         AlchemyBrew brew = result.get();
+        if (!skimmed.isEmpty()) {
+            var kept = brew.effects().stream().filter(e -> !e.id().equals(skimmed)).toList();
+            if (kept.isEmpty()) return ItemStack.EMPTY;
+            brew = new AlchemyBrew(brew.mapId(), brew.kind(), kept, brew.sludge(), brew.masterwork(), brew.lasting());
+        }
         if (!bottling()) {   // a formed great cauldron's vat bottles three batches (#2302)
             vialsLeft = AlchemyPlayers.vialsPerBrew(player) * (level == null ? 1 : GreatCauldron.batch(level, worldPosition));
         }
@@ -491,6 +529,8 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
+        tag.put("chalk",chalk.copy());
+        tag.putString("skimmed",skimmed);
         if (lava) { tag.putBoolean("lava", true); return; }
         if (mapId == null) return;
         tag.putString("map", mapId);
@@ -518,6 +558,8 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
+        chalk = tag.getCompound("chalk").copy();
+        skimmed = tag.getString("skimmed");
         if (tag.contains("view")) {
             view = CauldronView.read(tag.getCompound("view"));
             return;

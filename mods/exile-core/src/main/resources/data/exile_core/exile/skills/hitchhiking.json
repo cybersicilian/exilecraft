@@ -58,16 +58,16 @@
           "name": "Thumb",
           "text": "hold out a thumb and a passing cart or boat slows for you",
           "level": 5,
-          "needs": "",
-          "how": "Use an empty hand toward a passing vehicle."
+          "needs": "an empty hand",
+          "how": "Alt + Use · Signal a passing boat or cart."
         },
         {
           "id": "good_company",
           "name": "Good Company",
           "text": "tell the driver a story and they take you one town further",
           "level": 10,
-          "needs": "",
-          "how": "Talk to the driver during the ride."
+          "needs": "a ride with a driver",
+          "how": "Alt + Use · Tell the driver a story to extend your ride."
         },
         {
           "id": "backseat",

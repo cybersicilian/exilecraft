@@ -21,7 +21,7 @@
       "item": "oritech:motor"
     },
     "s": {
-      "item": "oritech:processing_unit"
+      "item": "exile_core:timer_1s"
     }
   },
   "pattern": [

@@ -22,6 +22,13 @@ building.
    wall). A port has one role from the shell rule (#449): items in, items out, fluids in, fluids out, or power. Turn it
    with a wrench; its twin follows. A pipe, belt or funnel on one side reaches whatever touches the twin on the other,
    only the way the role says.
+
+   **First transfer.** Put an item input port in the lowest row of the right wall. Against its outside
+   face set an Oak Chest with one stick. In the other room, fit an Andesite Funnel to the matching
+   port with the arrow pointing into the room. Collect the stick. If nothing moves, check the arrow
+   with a wrench and look for a gap behind the outside chest. The port has no storage of its own.
+   The chest accepts sticks and refuses placeable blocks.
+
 5. The room's storage (stockpiles, chests, drawers, anything `StockpileAccess` reads) counts as **stored at the
    controller**: crafting from nearby, the nearby storage panel and towns see it, and an AE2 storage bus or a Create
    funnel on the controller reaches all of it at once.

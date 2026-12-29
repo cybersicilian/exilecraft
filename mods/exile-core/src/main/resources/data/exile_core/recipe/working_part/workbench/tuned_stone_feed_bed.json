@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " D ",
+    "DCD",
+    " D "
+  ],
+  "key": {
+    "D": {
+      "item": "exile_core:bronze_wire"
+    },
+    "C": {
+      "item": "exile_core:stone_feed_bed"
+    }
+  },
+  "result": {
+    "id": "exile_core:tuned_stone_feed_bed",
+    "count": 1
+  }
+}

@@ -54,6 +54,7 @@ public final class ExileTinkers {
         com.cybersicilian.exile_tinkers.molten.MoltenMetals.register(modBus);
         com.cybersicilian.exile_tinkers.bridge.Hollowing.register(modBus);   // irreversible Hollowing gamble at Haunt hearts (#3244)
         com.cybersicilian.exile_tinkers.vise.Vise.register(com.cybersicilian.exile_tinkers.bridge.GemSetting.INSTANCE);
+        com.cybersicilian.exile_tinkers.bridge.ViseSamples.register();
         com.cybersicilian.exile_tinkers.vise.Vise.register(com.cybersicilian.exile_tinkers.bridge.AccessoryUnmaking.INSTANCE);   // after gems, so they are pried first (#2421 gemcutting.unmake)
         com.cybersicilian.exile_tinkers.vise.Vise.register(com.cybersicilian.exile_tinkers.vise.WorktableWork.INSTANCE);   // the modifier worktable's work, by hand (#2560)
         com.cybersicilian.exile_tinkers.vise.Vise.register(com.cybersicilian.exile_tinkers.vise.Engraving.INSTANCE);   // naming, from a book and quill (#2559); before the station, which would take a written book as Writable (#3570)

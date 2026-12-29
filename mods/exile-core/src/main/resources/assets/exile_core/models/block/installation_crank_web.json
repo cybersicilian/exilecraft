@@ -1,0 +1,10 @@
+{
+  "parent": "exile_core:block/installation/drive",
+  "textures": {
+    "shell": "exile_core:formed/foundry/cast_iron_panel",
+    "rim": "exile_core:formed/foundry/bolted_flange",
+    "plate": "exile_core:block/mechanisms/installation_crank_web",
+    "meter": "exile_core:block/installation/drive",
+    "particle": "exile_core:formed/foundry/cast_iron_panel"
+  }
+}

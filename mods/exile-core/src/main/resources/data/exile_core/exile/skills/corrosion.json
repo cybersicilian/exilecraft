@@ -53,8 +53,8 @@
           "name": "Neutralise",
           "text": "throw lime or ash on a pool of acid and it is safe to cross",
           "level": 10,
-          "needs": "lime or ash",
-          "how": "Use lime or ash on acid."
+          "needs": "ash or lime",
+          "how": "Alt + Use · Neutralise acid underfoot."
         },
         {
           "id": "wash_off",

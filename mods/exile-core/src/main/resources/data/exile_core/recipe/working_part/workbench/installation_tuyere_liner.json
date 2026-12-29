@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "ABA",
+    " C ",
+    " A "
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:magma_block"
+    },
+    "A": {
+      "item": "minecraft:clay_ball"
+    },
+    "B": {
+      "item": "create:iron_sheet"
+    }
+  },
+  "result": {
+    "id": "exile_core:installation_tuyere_liner",
+    "count": 1
+  }
+}

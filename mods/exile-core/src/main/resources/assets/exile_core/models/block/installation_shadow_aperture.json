@@ -1,0 +1,10 @@
+{
+  "parent": "exile_core:block/installation/lens",
+  "textures": {
+    "shell": "exile_core:formed/star/dark_ceramic",
+    "rim": "exile_core:formed/star/gilt_corner",
+    "plate": "exile_core:block/mechanisms/installation_shadow_aperture",
+    "meter": "exile_core:block/installation/eclipse",
+    "particle": "exile_core:formed/star/dark_ceramic"
+  }
+}

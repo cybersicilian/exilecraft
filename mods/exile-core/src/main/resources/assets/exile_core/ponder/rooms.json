@@ -102,10 +102,10 @@
       ]
     },
     "room_smithy": {
-      "family": "rooms", "requires": "exile_commons", "title": "Smithy", "components": ["exile_tinkers:iron_anvil"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "family": "rooms", "requires": "exile_commons", "title": "Smithy", "components": ["tconstruct:tinkers_anvil"], "plate": 7, "ground": ["minecraft:oak_planks"],
       "beats": [
         {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
-        {"focus": [1, 1, 1], "say": "an anvil or vise of the smithy", "show": [{"id": "exile_tinkers:iron_anvil", "at": [1, 1, 1]}], "item": "exile_tinkers:iron_anvil"},
+        {"focus": [1, 1, 1], "say": "an anvil or vise of the smithy", "show": [{"id": "tconstruct:tinkers_anvil", "at": [1, 1, 1]}], "item": "tconstruct:tinkers_anvil"},
         {"focus": [3, 1, 3], "say": "Smithy."}
       ]
     },
@@ -265,10 +265,10 @@
       ]
     },
     "room_smokehouse": {
-      "family": "rooms", "requires": "exile_commons", "title": "Smokehouse", "components": ["minecraft:smoker"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "family": "rooms", "requires": "exile_commons", "title": "Smokehouse", "components": ["smoker:smoking_station"], "plate": 7, "ground": ["minecraft:oak_planks"],
       "beats": [
         {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
-        {"focus": [1, 1, 1], "say": "a smoker or smoking station", "show": [{"id": "minecraft:smoker", "at": [1, 1, 1]}], "item": "minecraft:smoker"},
+        {"focus": [1, 1, 1], "say": "a smoker or smoking station", "show": [{"id": "smoker:smoking_station", "at": [1, 1, 1]}], "item": "smoker:smoking_station"},
         {"focus": [3, 1, 3], "say": "Smokehouse. Butcher: Cure Meat."}
       ]
     },
@@ -372,10 +372,10 @@
       ]
     },
     "room_post_house": {
-      "family": "rooms", "requires": "exile_commons", "title": "Post House", "components": ["supplementaries:notice_board"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "family": "rooms", "requires": "exile_commons", "title": "Post House", "components": ["exile_legends:notice_board"], "plate": 7, "ground": ["minecraft:oak_planks"],
       "beats": [
         {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
-        {"focus": [1, 1, 1], "say": "a notice board", "show": [{"id": "supplementaries:notice_board", "at": [1, 1, 1]}], "item": "supplementaries:notice_board"},
+        {"focus": [1, 1, 1], "say": "a notice board", "show": [{"id": "exile_legends:notice_board", "at": [1, 1, 1]}], "item": "exile_legends:notice_board"},
         {"focus": [3, 1, 3], "say": "Post House. Town: Post Errands."}
       ]
     },
@@ -654,10 +654,10 @@
       ]
     },
     "room_quay_house": {
-      "family": "rooms", "requires": "exile_commons", "title": "Quay House", "components": ["supplementaries:pulley_block", "chipped:oak_crate"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "family": "rooms", "requires": "exile_commons", "title": "Quay House", "components": ["create:rope_pulley", "chipped:oak_crate"], "plate": 7, "ground": ["minecraft:oak_planks"],
       "beats": [
         {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
-        {"focus": [1, 1, 1], "say": "a cargo hoist (a pulley)", "show": [{"id": "supplementaries:pulley_block", "at": [1, 1, 1]}], "item": "supplementaries:pulley_block"},
+        {"focus": [1, 1, 1], "say": "a cargo hoist (a pulley)", "show": [{"id": "create:rope_pulley", "at": [1, 1, 1]}], "item": "create:rope_pulley"},
         {"focus": [2, 1, 1], "say": "three crates, barrels or chests of cargo", "show": [{"id": "chipped:oak_crate", "at": [2, 1, 1]}, {"id": "chipped:oak_crate", "at": [3, 1, 1]}, {"id": "chipped:oak_crate", "at": [4, 1, 1]}], "item": "chipped:oak_crate"},
         {"focus": [3, 1, 3], "say": "Quay House. Town: Take Harbour Dues."}
       ]

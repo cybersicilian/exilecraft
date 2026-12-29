@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " D ",
+    "DCD",
+    " D "
+  ],
+  "key": {
+    "D": {
+      "item": "exile_core:resonance_coil"
+    },
+    "C": {
+      "item": "exile_core:flux_shutter"
+    }
+  },
+  "result": {
+    "id": "exile_core:tuned_flux_shutter",
+    "count": 1
+  }
+}

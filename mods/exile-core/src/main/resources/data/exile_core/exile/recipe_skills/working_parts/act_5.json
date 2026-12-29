@@ -1,0 +1,10 @@
+{
+  "skill": "engineering",
+  "level": 30,
+  "recipes": [
+    "exile_core:working_part/engineering_bench/bath_jacket",
+    "exile_core:working_part/engineering_bench/breaker_jaw",
+    "exile_core:working_part/engineering_bench/cleaving_vise",
+    "exile_core:working_part/engineering_bench/winnowing_fan"
+  ]
+}

@@ -13,7 +13,7 @@
     ],
     "limit": 3,
     "keys": {
-      "S": "minecraft:stone_bricks",
+      "S": ["minecraft:stone", "minecraft:cobblestone", "minecraft:andesite", "minecraft:deepslate", "minecraft:stone_bricks"],
       "P": "create:fluid_pipe"
     },
     "layers": [

@@ -9,7 +9,8 @@ package com.cybersicilian.exile_core.skills;
 public final class PerkHooks {
     private PerkHooks() {}
 
-    public static void init() {
+    public static void init(net.neoforged.bus.api.IEventBus modBus) {
+        PerkAction.init(modBus);
         PreservePerks.init();   // Preserving: Cut Away
         SongPerks.init();       // Musicianship: Perfect Pitch (Campfire Song is called from NicheMods)
         StarPerks.init();       // Stargazing: Lunar Calendar

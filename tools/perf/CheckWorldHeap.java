@@ -19,6 +19,7 @@ public final class CheckWorldHeap {
         for (String name : List.of("net.minecraft.client.server.IntegratedServer",
                 "net.mehvahdjukaar.moonlight.api.resources.recipe.BlockTypeSwapIngredient",
                 "net.minecraft.world.item.crafting.Ingredient",
+                "net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager",
                 "net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate",
                 "net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener")) {
             String resource = name.replace('.', '/') + ".class";
@@ -28,7 +29,7 @@ public final class CheckWorldHeap {
                 new ClassReader(bytes).accept(node, 0);
                 var calls = new ArrayList<String>();
                 for (var m : node.methods) {
-                    if (!Set.of("tickServer", "loadPalette", "scanDirectory", "hasNoItems").contains(m.name)) continue;
+                    if (!Set.of("tickServer", "readStructure", "loadPalette", "scanDirectory", "hasNoItems").contains(m.name)) continue;
                     for (var i : m.instructions) if (i instanceof MethodInsnNode call) {
                         if (call.name.contains("exile$")) calls.add(call.name.substring(call.name.indexOf("exile$")));
                         if (Set.of("simulationDistance", "renderDistance", "setViewDistance",
@@ -38,7 +39,8 @@ public final class CheckWorldHeap {
                 System.out.println(name + " " + calls);
                 if (name.endsWith("Server")) assert calls.equals(List.of("renderDistance", "exile$view",
                         "setViewDistance", "simulationDistance", "exile$simulation", "setSimulationDistance"));
-                else if (name.endsWith("Template")) assert calls.equals(List.of("exile$templatePos"));
+                else if (name.endsWith("TemplateManager")) assert calls.equals(List.of("exile$templateInput"));
+                else if (name.endsWith("Template")) assert calls.equals(List.of("exile$templatePos", "exile$templateBlock"));
                 else if (name.endsWith("SwapIngredient")) {
                     assert node.interfaces.contains("com/cybersicilian/exile_core/budget/SwapInput");
                     assert node.methods.stream().anyMatch(m -> m.name.equals("exile$uncachedInput"));
@@ -54,6 +56,34 @@ public final class CheckWorldHeap {
                 }
             }
         }
+    }
+
+    // Copycats wraps this same NEW. Its migration must enclose our lookup even on cache hits.
+    static void migration(boolean first) throws Exception {
+        String name = "net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate";
+        var mixin = first ? OfflineMixin.start("cats.json", "world.json") : OfflineMixin.start("world.json", "cats.json");
+        var node = new ClassNode();
+        try (var in = ClassLoader.getSystemResourceAsStream(name.replace('.', '/') + ".class")) {
+            new ClassReader(mixin.transformClassBytes(name, name, in.readAllBytes())).accept(node, 0);
+        }
+        var chain = new ArrayList<String>();
+        for (var method : node.methods) {
+            for (var insn : method.instructions) if (insn instanceof MethodInsnNode call) {
+                if (method.name.equals("loadPalette") && call.name.endsWith("$migrateStructure")) chain.add("wrap");
+                if (method.name.endsWith("$migrateStructure")) {
+                    if (call.owner.endsWith("/Operation") && call.name.equals("call")) chain.add("original");
+                    if (call.owner.endsWith("/MigrationManager") && call.name.equals("migrateStructure")) chain.add("migration");
+                }
+                if (method.name.startsWith("mixinextras$bridge") && call.name.endsWith("$exile$templateBlock"))
+                    chain.add("bridge");
+                if (method.name.endsWith("$exile$templateBlock") && call.owner.endsWith("/TemplatePositions")
+                        && call.name.equals("block")) chain.add("lookup");
+            }
+        }
+        assert chain.contains("original") && chain.indexOf("original") < chain.indexOf("migration") : chain;
+        Collections.sort(chain);
+        assert chain.equals(List.of("bridge", "lookup", "migration", "original", "wrap")) : chain;
+        System.out.println("Copycats first=" + first + " " + chain);
     }
 
     static long live() {
@@ -151,6 +181,7 @@ public final class CheckWorldHeap {
     }
 
     public static void main(String[] args) throws Exception {
+        if (args[0].equals("migration")) { migration(Boolean.parseBoolean(args[1])); return; }
         if (args[0].equals("weave")) { weave(); return; }
         if (args[0].equals("positions")) {
             var pool = new RecipeText();

@@ -45,8 +45,8 @@
           "name": "Splint",
           "text": "bind a stick to a hurt limb and you can use it while it mends",
           "level": 5,
-          "needs": "a stick and cloth",
-          "how": "Use a stick on yourself with cloth in the other hand."
+          "needs": "stick and off-hand string",
+          "how": "Alt + Use · Splint your worst wound."
         },
         {
           "id": "sleep_it_off",
@@ -54,7 +54,7 @@
           "text": "lie down hurt and you wake when a wound has closed",
           "level": 10,
           "needs": "a bed",
-          "how": "Sleep in the daytime while wounded."
+          "how": "Sleep while wounded to mend a wound."
         },
         {
           "id": "put_your_feet_up",

@@ -49,16 +49,16 @@
           "name": "Lean-To",
           "text": "prop branches against a tree for a shelter that counts as a roof",
           "level": 5,
-          "needs": "branches",
-          "how": "Use branches on a tree trunk."
+          "needs": "three sticks",
+          "how": "Alt + Use · Prop a lean-to against a tree."
         },
         {
           "id": "fire_reflector",
           "name": "Fire Reflector",
           "text": "stack logs behind a campfire and all its warmth comes your way",
           "level": 10,
-          "needs": "logs",
-          "how": "Place two logs upright behind a campfire."
+          "needs": "two logs",
+          "how": "Alt + Use · Reflect a campfire’s warmth."
         },
         {
           "id": "bear_bag",

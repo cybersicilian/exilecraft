@@ -1,7 +1,8 @@
 {
   "textures": {
     "clay": "exile_core:block/fired_clay",
-    "particle": "exile_core:block/fired_clay"
+    "particle": "exile_core:block/fired_clay",
+    "rim": "exile_core:block/stations/baking_glaze"
   },
   "elements": [
     {
@@ -17,16 +18,40 @@
       ],
       "faces": {
         "north": {
-          "texture": "#clay"
+          "texture": "#rim",
+          "uv": [
+            3,
+            6,
+            13,
+            16
+          ]
         },
         "south": {
-          "texture": "#clay"
+          "texture": "#rim",
+          "uv": [
+            3,
+            6,
+            13,
+            16
+          ]
         },
         "east": {
-          "texture": "#clay"
+          "texture": "#rim",
+          "uv": [
+            3,
+            6,
+            13,
+            16
+          ]
         },
         "west": {
-          "texture": "#clay"
+          "texture": "#rim",
+          "uv": [
+            3,
+            6,
+            13,
+            16
+          ]
         },
         "up": {
           "texture": "#clay"

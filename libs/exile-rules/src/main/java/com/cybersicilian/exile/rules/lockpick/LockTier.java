@@ -17,7 +17,7 @@ import java.util.Optional;
  */
 public enum LockTier {
     IRON(3, 3, 9, 0.0, 0, 1),
-    BRASS(5, 4, 18, 0.2, 0, 1),
+    BRASS(5, 4, 20, 0.2, 0, 1),
     STEEL(5, 4, 20, 0.25, 2, 2);
 
     /** Pins in the cylinder. */

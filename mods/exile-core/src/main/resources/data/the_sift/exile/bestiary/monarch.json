@@ -1,0 +1,12 @@
+{
+  "entity": "the_sift:monarch",
+  "kind": "boss",
+  "act": 6,
+  "level": 600,
+  "habitat": [
+    "minecraft:overworld",
+    "the_sift:sift_wastes"
+  ],
+  "lore": "exile_bestiary.account.the_sift.monarch",
+  "behaviour": "exile_core.bestiary.the_sift.monarch.behaviour"
+}

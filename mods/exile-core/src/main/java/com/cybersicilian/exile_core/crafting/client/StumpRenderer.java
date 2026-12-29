@@ -155,11 +155,14 @@ public class StumpRenderer implements BlockEntityRenderer<CraftingStumpBlockEnti
             }
         }
 
+        boolean counts = near && GridCounts.visible(be);
+        GridDrag drag = counts ? GridDrag.on(be) : null;
         for (int r = 0; near && r < size; r++) {
             for (int c = 0; c < size; c++) {
                 ItemStack stack = be.item(r, c);
+                int add = drag == null ? 0 : drag.add(r * size + c);
                 boolean ghost = stack.isEmpty();
-                if (ghost) stack = StumpGhost.at(be.getBlockPos(), r, c);   // the hovered rack card (#170)
+                if (ghost) stack = add > 0 ? drag.held() : StumpGhost.at(be.getBlockPos(), r, c);   // the hovered rack card (#170)
                 if (stack.isEmpty()) continue;
                 int i = (r * size + c) * 2;
                 pose.pushPose();
@@ -199,6 +202,7 @@ public class StumpRenderer implements BlockEntityRenderer<CraftingStumpBlockEnti
             items.renderStatic(result, ItemDisplayContext.FIXED, light, overlay, pose, buffers, be.getLevel(), (int) be.getBlockPos().asLong());
             pose.popPose();
         }
+        if (counts) GridCounts.draw(be, drag, pose, buffers, o, y);
     }
 
     /**

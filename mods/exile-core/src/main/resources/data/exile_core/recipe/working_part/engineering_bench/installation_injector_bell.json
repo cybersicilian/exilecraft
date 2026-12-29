@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "ABA",
+    " C ",
+    "ABA"
+  ],
+  "key": {
+    "C": {
+      "item": "create:fluid_tank"
+    },
+    "A": {
+      "item": "create:fluid_pipe"
+    },
+    "B": {
+      "item": "exile_core:steel_grate"
+    }
+  },
+  "result": {
+    "id": "exile_core:installation_injector_bell",
+    "count": 1
+  }
+}

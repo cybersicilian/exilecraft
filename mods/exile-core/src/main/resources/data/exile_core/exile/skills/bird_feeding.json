@@ -53,8 +53,8 @@
           "name": "Perch",
           "text": "hold out an arm and a fed bird lands on it",
           "level": 10,
-          "needs": "",
-          "how": "Hold use with an empty hand near a bird you have fed."
+          "needs": "seed",
+          "how": "Alt + Use · Feed a bird to bring it onto your shoulder."
         },
         {
           "id": "birdsong",

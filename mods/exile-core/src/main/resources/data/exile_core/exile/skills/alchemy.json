@@ -71,16 +71,16 @@
           "name": "Taste the Spoon",
           "text": "dip a spoon in a brew and taste it: the node the marker stands nearest shows on the cauldron chart",
           "level": 5,
-          "needs": "a wooden spoon",
-          "how": "Use a wooden spoon on a cauldron with a brew in it; the nearest node lights on the chart."
+          "needs": "a spoon or stick",
+          "how": "Alt + Use · Taste the nearest node. Look for the gold dot in the pot."
         },
         {
           "id": "chalk_mark",
           "name": "Chalk Mark",
           "text": "chalk where the marker stands on the cauldron chart, and the mark is still there for your next brew",
           "level": 10,
-          "needs": "chalk",
-          "how": "Use chalk on a cauldron mid-brew; the spot stays marked on its chart until you chalk another."
+          "needs": "chalk or white dye",
+          "how": "Alt + Use · Mark the current position in the pot."
         },
         {
           "id": "steady_paddle",
@@ -133,16 +133,16 @@
           "name": "Skim the Scum",
           "text": "skim a brew with an empty bottle to take its weakest effect out of it",
           "level": 5,
-          "needs": "an empty bottle",
-          "how": "Use an empty bottle on a cauldron before the brew is finished; the weakest effect leaves with the scum."
+          "needs": "a glass bottle",
+          "how": "Alt + Use · Skim the weakest effect before bottling a blend."
         },
         {
           "id": "decant",
           "name": "Decant",
           "text": "pour one draught into an empty vial to make two half doses",
           "level": 10,
-          "needs": "a draught and an empty vial",
-          "how": "Hold a draught in one hand and an empty vial in the other, crouch and use."
+          "needs": "a timed draught and off-hand glass bottle",
+          "how": "Alt + Use · Split it into two half-duration doses."
         },
         {
           "id": "mother_liquor",
@@ -196,7 +196,7 @@
           "text": "empty a vial on the ground to leave a puddle; the first creature to step in it takes the draught",
           "level": 5,
           "needs": "a draught",
-          "how": "Crouch and use a draught on the ground."
+          "how": "Alt + Use · Pour a single-use puddle on the ground."
         },
         {
           "id": "underarm_lob",

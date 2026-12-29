@@ -3,7 +3,10 @@ package com.cybersicilian.exile_core.recipes;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Stream;
+import javax.annotation.Nullable;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.resources.language.I18n;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
@@ -47,6 +50,16 @@ public final class ItemThing implements Thing {
     @Override
     public List<Component> tooltip() { return Screen.getTooltipFromItem(Minecraft.getInstance(), stack); }
 
+    /** A short field instruction for things the player gathers, builds or works in the world.
+     * Resolve through the active language on demand, including after a resource reload. */
+    @Nullable
+    public static Component source(ItemStack stack) {
+        if (stack.isEmpty()) return null;
+        var id = BuiltInRegistries.ITEM.getKey(stack.getItem());
+        String key = "exile_core.ledger.source." + id.getNamespace() + "." + id.getPath();
+        return I18n.exists(key) ? Component.translatable(key) : null;
+    }
+
     @Override
     public Stream<ResourceLocation> tags() { return stack.getTags().map(TagKey::location); }
 
@@ -67,6 +80,8 @@ public final class ItemThing implements Thing {
     @Override
     public void tip(GuiGraphics g, Font font, List<Component> more, int x, int y) {
         List<Component> lines = new ArrayList<>(tooltip());
+        var note = source(stack);
+        if (note != null) lines.add(note.copy().withStyle(ChatFormatting.AQUA));
         lines.addAll(more);
         g.renderTooltip(font, lines, stack.getTooltipImage(), stack, x, y);
     }

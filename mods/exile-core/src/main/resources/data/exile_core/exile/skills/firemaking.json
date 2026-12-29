@@ -46,8 +46,8 @@
           "name": "Feather Stick",
           "text": "shave a stick into curls that light from one spark",
           "level": 5,
-          "needs": "a stick and a knife",
-          "how": "Use a knife on a stick."
+          "needs": "stick and off-hand knife or axe",
+          "how": "Alt + Use · Shave instant tinder. Use on a campfire."
         },
         {
           "id": "read_the_smoke",

@@ -35,13 +35,13 @@
       "#exile_core:blast_furnace_walls"
     ],
     "B": [
-      "minecraft:stone_bricks",
       "minecraft:bricks",
+      "minecraft:stone_bricks",
       "#exile_core:blast_furnace_walls"
     ],
     "R": [
-      "minecraft:deepslate_bricks",
       "minecraft:bricks",
+      "minecraft:deepslate_bricks",
       "#exile_core:blast_furnace_walls"
     ],
     "W": [
@@ -49,8 +49,8 @@
       "#exile_core:blast_furnace_walls"
     ],
     "P": [
-      "minecraft:stone_bricks",
       "minecraft:bricks",
+      "minecraft:stone_bricks",
       "#exile_core:blast_furnace_walls"
     ],
     "T": [

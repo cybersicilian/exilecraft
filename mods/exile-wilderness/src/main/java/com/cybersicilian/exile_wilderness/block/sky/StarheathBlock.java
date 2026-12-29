@@ -18,6 +18,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.BaseEntityBlock;
+import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -33,7 +36,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * it gives a starheath flower and shuts until the next night: the Starwatch's chart ink and an alchemy ingredient.
  * Verb: gather by night. Broken, it drops itself, so it can be moved, but it holds only at that height and opens only in the Welkin.
  */
-public class StarheathBlock extends Block {
+public class StarheathBlock extends BaseEntityBlock {
     public static final MapCodec<StarheathBlock> CODEC = simpleCodec(StarheathBlock::new);
     public static final BooleanProperty OPEN = BlockStateProperties.OPEN;
     /** The lowest it grows: clear above the cloud sea's fog. */
@@ -48,6 +51,16 @@ public class StarheathBlock extends Block {
     @Override
     protected MapCodec<? extends Block> codec() {
         return CODEC;
+    }
+
+    @Override
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new StarheathBlockEntity(pos, state);
+    }
+
+    @Override
+    protected RenderShape getRenderShape(BlockState state) {
+        return RenderShape.MODEL;
     }
 
     @Override
@@ -90,8 +103,14 @@ public class StarheathBlock extends Block {
     /** Opens at dusk where it grows, shuts at dawn anywhere. */
     @Override
     protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        boolean want = level.isNight() && place(level, pos) && level.canSeeSky(pos.above());
+        boolean want = eligible(level, pos);
         if (state.getValue(OPEN) != want) level.setBlock(pos, state.setValue(OPEN, want), Block.UPDATE_CLIENTS);
+    }
+
+    private boolean eligible(Level level, BlockPos pos) {
+        return level.isNight() && place(level, pos) && level.canSeeSky(pos.above())
+                && level.getBlockEntity(pos) instanceof StarheathBlockEntity plant
+                && plant.available(level.getDayTime());
     }
 
     /** Gathered open: one flower, and the cushion shuts until the next night. */
@@ -99,6 +118,11 @@ public class StarheathBlock extends Block {
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!state.getValue(OPEN)) return InteractionResult.PASS;
         if (!level.isClientSide) {
+            if (!eligible(level, pos)) {
+                level.setBlock(pos, state.setValue(OPEN, false), Block.UPDATE_CLIENTS);
+                return InteractionResult.PASS;
+            }
+            ((StarheathBlockEntity) level.getBlockEntity(pos)).pick(level.getDayTime());
             Block.popResource(level, pos, new ItemStack(SkyBlocks.STARHEATH_FLOWER.get()));
             level.setBlock(pos, state.setValue(OPEN, false), Block.UPDATE_CLIENTS);
             level.playSound(null, pos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS, 0.6f, 1.4f);

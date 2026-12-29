@@ -46,16 +46,16 @@
           "name": "Hang to Dry",
           "text": "hang herbs and peppers from a beam and they dry by themselves",
           "level": 5,
-          "needs": "string",
-          "how": "Use herbs on the underside of a block."
+          "needs": "herbs or peppers and a wooden beam",
+          "how": "Alt + Use · Hang to dry. Collect after a day."
         },
         {
           "id": "pot_in_fat",
           "name": "Pot in Fat",
           "text": "seal cooked meat under fat in a crock",
           "level": 10,
-          "needs": "a crock, cooked meat and fat",
-          "how": "Put cooked meat in a crock and pour fat over it."
+          "needs": "cooked meat and off-hand dripping or fat",
+          "how": "Alt + Use · Pack a portion under fat."
         },
         {
           "id": "brine",

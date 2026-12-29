@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " D ",
+    "DCD",
+    " D "
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:copper_ingot"
+    },
+    "C": {
+      "item": "exile_core:weir_tripline"
+    }
+  },
+  "result": {
+    "id": "exile_core:tuned_weir_tripline",
+    "count": 1
+  }
+}

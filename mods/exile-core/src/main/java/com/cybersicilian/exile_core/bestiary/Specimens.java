@@ -80,11 +80,11 @@ public final class Specimens {
         });
     }
 
-    /** The specimen of a block: its own item's, else that of what it is picked as (a crop's seed, a fruit's bush). */
+    /** The specimen of a block: its explicit page, its item, or what it is picked as (a crop's seed, a fruit's bush). */
     private static Optional<Specimen> at(ServerPlayer p, BlockHitResult hit) {
         BlockPos pos = hit.getBlockPos();
         BlockState state = p.level().getBlockState(pos);
-        return SpecimenBook.of(new ItemStack(state.getBlock())).or(() -> {
+        return SpecimenBook.of(state.getBlock()).or(() -> SpecimenBook.of(new ItemStack(state.getBlock()))).or(() -> {
             ItemStack picked = state.getCloneItemStack(hit, p.level(), pos, p);
             return picked.isEmpty() ? Optional.empty() : SpecimenBook.of(picked);
         });
@@ -114,11 +114,13 @@ public final class Specimens {
     public static SpecimenView view(ServerPlayer p) {
         List<SpecimenView.Page> pages = new ArrayList<>();
         Map<Book, Integer> totals = new EnumMap<>(Book.class);
+        Map<Book, List<String>> locked = new EnumMap<>(Book.class);
         for (Specimen s : SpecimenBook.all()) {
             totals.merge(s.book(), 1, Integer::sum);
             StudyTrack track = track(p, s);
             if (track.studies() > 0) pages.add(SpecimenView.page(s, track));
+            else locked.computeIfAbsent(s.book(), k -> new ArrayList<>()).add(ResourceLocation.parse(s.id()).getPath());
         }
-        return new SpecimenView(pages, totals);
+        return new SpecimenView(pages, totals, locked);
     }
 }

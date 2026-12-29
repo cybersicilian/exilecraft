@@ -57,15 +57,15 @@
           "text": "crouch as you pick a wild plant and you leave its root, so it is back in days and not seasons",
           "level": 5,
           "needs": "",
-          "how": "Crouch while picking a wild plant."
+          "how": "Alt + Use · Leave a root when picking a wild flower."
         },
         {
           "id": "nibble_test",
           "name": "Nibble Test",
           "text": "nibble a wild plant you don't know to learn whether it is food, medicine or poison, without the sickness",
           "level": 10,
-          "needs": "an unknown wild plant",
-          "how": "Crouch and use the plant in your hand."
+          "needs": "a wild plant",
+          "how": "Alt + Use · Sample the plant safely."
         },
         {
           "id": "season_sense",
@@ -118,8 +118,8 @@
           "name": "Turn a Stone",
           "text": "flip a loose stone or a fallen log to find the critters under it",
           "level": 5,
-          "needs": "",
-          "how": "Crouch and use an empty hand on a loose stone or log on the ground."
+          "needs": "a loose stone or fallen log",
+          "how": "Alt + Use · Turn over the cover to flush a critter."
         },
         {
           "id": "cupped_hands",
@@ -127,7 +127,7 @@
           "text": "catch a critter in your bare hands and carry it a minute without a jar",
           "level": 10,
           "needs": "empty hands",
-          "how": "Use both empty hands on a critter."
+          "how": "Alt + Use · Cup a small creature for up to a minute."
         },
         {
           "id": "net_sweep",
@@ -180,16 +180,16 @@
           "name": "Bark Cup",
           "text": "fold a strip of bark into a cup that carries one drink of water",
           "level": 5,
-          "needs": "a strip of bark",
-          "how": "Crouch and use a bark strip on water."
+          "needs": "bark or stripped wood",
+          "how": "Alt + Use · Fold a single-use cup and fill at water."
         },
         {
           "id": "pitch_glue",
           "name": "Pitch Glue",
           "text": "cut a conifer's bark and come back for the resin, which mends a wooden tool a little",
           "level": 10,
-          "needs": "a knife and a conifer",
-          "how": "Use a knife on a spruce or pine trunk, then gather the resin next day."
+          "needs": "knife or axe",
+          "how": "Alt + Use · Tap conifer bark, then return with a wooden tool."
         },
         {
           "id": "bark_tan",

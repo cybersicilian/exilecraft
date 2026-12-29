@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "WFW",
+    "RLR",
+    " C "
+  ],
+  "key": {
+    "F": {
+      "tag": "c:ingots/fulgurium"
+    },
+    "W": {
+      "item": "exile_core:silver_wire"
+    },
+    "R": {
+      "item": "exile_core:lead_rod"
+    },
+    "L": {
+      "item": "exile_core:lead_glass"
+    },
+    "C": {
+      "item": "minecraft:cut_copper"
+    }
+  },
+  "result": {
+    "id": "exile_core:earth_bus",
+    "count": 1
+  }
+}

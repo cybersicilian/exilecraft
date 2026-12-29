@@ -1,6 +1,6 @@
 {
   "loader": "tconstruct:tool",
-  "parent": "minecraft:item/handheld",
+  "parent": "neoforge:item/default-tool",
   "textures": {
     "cord": "exile_tinkers:item/tool/sling/cord",
     "pouch": "exile_tinkers:item/tool/sling/pouch"

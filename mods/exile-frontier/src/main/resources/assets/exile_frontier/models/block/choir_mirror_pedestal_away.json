@@ -4,7 +4,8 @@
   "textures": {
     "particle": "minecraft:block/quartz_pillar",
     "stone": "minecraft:block/quartz_pillar",
-    "notch": "minecraft:block/gray_stained_glass"
+    "notch": "minecraft:block/gray_stained_glass",
+    "scale": "exile_core:block/stations/choir_groove"
   },
   "elements": [
     {
@@ -20,16 +21,40 @@
       ],
       "faces": {
         "north": {
-          "texture": "#stone"
+          "texture": "#scale",
+          "uv": [
+            2,
+            1,
+            14,
+            15
+          ]
         },
         "south": {
-          "texture": "#stone"
+          "texture": "#scale",
+          "uv": [
+            2,
+            1,
+            14,
+            15
+          ]
         },
         "east": {
-          "texture": "#stone"
+          "texture": "#scale",
+          "uv": [
+            2,
+            1,
+            14,
+            15
+          ]
         },
         "west": {
-          "texture": "#stone"
+          "texture": "#scale",
+          "uv": [
+            2,
+            1,
+            14,
+            15
+          ]
         },
         "up": {
           "texture": "#stone"

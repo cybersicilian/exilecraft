@@ -275,8 +275,8 @@ public final class PackInventoryScreen extends BackpackScreen {
 
     @Override
     protected void renderTooltip(GuiGraphics g, int mouseX, int mouseY) {
-        List<Component> working = hoveredSlot == null ? null : InventoryControls.workTooltip(hoveredSlot, menu.getCarried(), pack(),
-                getTooltipFromContainerItem(hoveredSlot.getItem()));
+        List<Component> working = InventoryControls.workTooltip(hoveredSlot, menu.getCarried(), pack(),
+                this::getTooltipFromContainerItem);
         if (working != null) g.renderComponentTooltip(font, working, mouseX, mouseY);
         else super.renderTooltip(g, mouseX, mouseY);
     }

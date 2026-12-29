@@ -1,0 +1,163 @@
+import com.cybersicilian.exile_core.budget.TemplateInput;
+import net.neoforged.fml.loading.LoadingModList;
+import net.neoforged.fml.loading.moddiscovery.ModFileInfo;
+import java.io.*;
+import java.lang.management.ManagementFactory;
+import java.nio.file.*;
+import java.security.*;
+import java.util.*;
+import java.util.zip.ZipFile;
+import net.minecraft.nbt.*;
+import org.objectweb.asm.ClassReader;
+import org.objectweb.asm.tree.*;
+
+/** Offline comparison of the installed Lithium reader with and without structure-specific sizing. */
+public final class CheckTemplateInput {
+    private static void weave(String arm) throws Exception {
+        if (arm.equals("lithium")) System.setProperty("exilecraft.optimize.templatePositions", "false");
+        var lithium = arm.equals("mismatch") ? "0.15.5" : "0.15.4+mc1.21.1";
+        LoadingModList.installed = Map.of(
+                "neoforge", new ModFileInfo(List.of(CheckOptimizationOptions.mod("neoforge", "21.1.267"))),
+                "lithium", new ModFileInfo(List.of(CheckOptimizationOptions.mod("lithium", lithium))));
+        Files.writeString(Path.of("lithium-reader.json"), """
+                {"required":true,"package":"net.caffeinemc.mods.lithium.mixin","minVersion":"0.8",
+                "compatibilityLevel":"JAVA_21","mixins":["alloc.nbt.CompoundTagMixin$Type"]}
+                """);
+        var transform = OfflineMixin.start("lithium-reader.json", "template-input.json");
+        for (String name : List.of("net.minecraft.nbt.CompoundTag$1",
+                "net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager")) {
+            String resource = name.replace('.', '/') + ".class";
+            try (var in = ClassLoader.getSystemResourceAsStream(resource)) {
+                byte[] woven = transform.transformClassBytes(name, name, in.readAllBytes());
+                var node = new ClassNode();
+                new ClassReader(woven).accept(node, 0);
+                boolean reader = name.endsWith("$1");
+                int hits = 0;
+                for (var m : node.methods) for (var i : m.instructions)
+                    if (i instanceof MethodInsnNode call && call.owner.endsWith("/TemplateInput")) hits++;
+                boolean active = reader ? arm.equals("shared") : !arm.equals("lithium");
+                assert hits == (active ? 1 : 0) : name + " " + arm + " " + hits;
+                if (reader) {
+                    assert node.methods.stream().anyMatch(m -> m.name.endsWith("$useFasterCollection"));
+                    var output = Path.of(arm, resource);
+                    Files.createDirectories(output.getParent());
+                    Files.write(output, woven);
+                }
+            }
+        }
+        System.out.println("Verified template reader hooks: " + arm);
+    }
+
+    private static final com.sun.management.ThreadMXBean cpu =
+            (com.sun.management.ThreadMXBean) ManagementFactory.getThreadMXBean();
+
+    private static long heap() {
+        System.gc();
+        return Runtime.getRuntime().totalMemory() - Runtime.getRuntime().freeMemory();
+    }
+
+    private static void controls() throws Exception {
+        var input = new TemplateInput();
+        var plain = NbtAccounter.unlimitedHeap();
+        for (int i = 0; i < 512; i++) {
+            input.pushDepth();
+            plain.pushDepth();
+            for (var key : List.of("blocks", "pos", "state", "nbt", "名", "x\0y")) {
+                assert key.equals(input.readUTF(new String(key)));
+                plain.readUTF(key);
+                assert input.getUsage() == plain.getUsage();
+            }
+        }
+        for (var counter : List.of(input, plain)) {
+            try { counter.pushDepth(); throw new AssertionError("depth limit"); }
+            catch (NbtAccounterException expected) {}
+        }
+        var table = it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap.class.getDeclaredField("n");
+        table.setAccessible(true);
+        var reader = new TemplateInput();
+        reader.pushDepth();
+        for (var key : List.of("palette", "blocks", "entities")) {
+            reader.readUTF(key);
+            reader.pushDepth();
+            reader.pushDepth();
+            var map = TemplateInput.map(null, reader);
+            assert table.getInt(map) == (key.equals("blocks") ? 8 : 32);
+            for (int i = 0; i < 64; i++) map.put("key"+i, IntTag.valueOf(i));
+            for (int i = 0; i < 64; i++) assert map.remove("key"+i).equals(IntTag.valueOf(i));
+            reader.pushDepth();
+            assert table.getInt(TemplateInput.map(null, reader)) == 32;
+            reader.popDepth();
+            reader.popDepth();
+            reader.popDepth();
+        }
+        assert table.getInt(TemplateInput.map(null, NbtAccounter.unlimitedHeap())) == 32;
+    }
+
+    private static boolean largeTemplate(String path) {
+        return path.equals("data/incendium/structure/sanctum/top.nbt")
+                || path.equals("data/betteroceanmonuments/structure/start.nbt")
+                || path.matches("data/legendary_monsters/structure/space_station_(main|part[1-9])\\.nbt");
+    }
+
+    private static void replay(Path jar, boolean share, boolean large) throws Exception {
+        var digest = MessageDigest.getInstance("SHA-256");
+        int count = 0;
+        long rows = 0;
+        try (var zip = new ZipFile(jar.toFile());
+                var out = new DataOutputStream(new BufferedOutputStream(new DigestOutputStream(OutputStream.nullOutputStream(), digest)))) {
+            var files = zip.stream().filter(e -> e.getName().contains("/structure/") && e.getName().endsWith(".nbt"))
+                    .filter(e -> !large || largeTemplate(e.getName()))
+                    .sorted(Comparator.comparingLong(java.util.zip.ZipEntry::getSize).reversed()).toList();
+            if (large) assert files.size() == (jar.getFileName().toString().startsWith("legendary") ? 10 : 1);
+            else assert files.size() >= 16;
+            // Warm classes with small inputs and measure the largest after dropping previous trees.
+            for (int i = large ? files.size() - 1 : 15; i >= 0; i--) {
+                var e = files.get(large || i < 4 ? i : (files.size()-1) * i / 15);
+                byte[] data;
+                try (var in = zip.getInputStream(e)) { data = in.readAllBytes(); }
+                NbtAccounter reader = share ? new TemplateInput() : NbtAccounter.unlimitedHeap();
+                long before = (large || i == 0) ? heap() : 0;
+                long alloc = cpu.getCurrentThreadAllocatedBytes();
+                long start = cpu.getCurrentThreadCpuTime();
+                var tag = NbtIo.readCompressed(new ByteArrayInputStream(data), reader);
+                long elapsed = cpu.getCurrentThreadCpuTime() - start;
+                alloc = cpu.getCurrentThreadAllocatedBytes() - alloc;
+                long retained = (large || i == 0) ? heap() - before : 0;
+                assert reader.getDepth() == 0;
+                var blocks = tag.getList("blocks", Tag.TAG_COMPOUND);
+                rows += blocks.size();
+                count++;
+                out.writeLong(reader.getUsage());
+                NbtIo.write(tag, out);
+                if (large || i == 0) {
+                    assert blocks.size() > 1000;
+                    System.out.printf("compact=%s share=%s file=%s blocks=%d retained=%d allocated=%d cpuNs=%d%n",
+                            Boolean.getBoolean("exilecraft.compact"), share, e.getName(), blocks.size(), retained, alloc, elapsed);
+                    var a = blocks.getCompound(0);
+                    var b = blocks.getCompound(1);
+                    if (share) for (var key : a.getAllKeys()) if (key.equals("pos") || key.equals("state"))
+                        assert b.getAllKeys().stream().anyMatch(k -> k == key);
+                    a.putString("extra", "scope");
+                    assert !b.contains("extra");
+                }
+                tag = null;
+                blocks = null;
+            }
+        }
+        System.out.printf("parity %s templates=%d blocks=%d %s%n", jar.getFileName(), count, rows,
+                HexFormat.of().formatHex(digest.digest()));
+    }
+
+    public static void main(String[] args) throws Exception {
+        if (args[0].equals("weave")) { weave(args[1]); return; }
+        controls();
+        boolean large = args[2].equals("--large-input");
+        try (var list = Files.list(Path.of(args[1]))) {
+            var mods = list.filter(p -> p.getFileName().toString().matches(
+                    large ? "(Incendium_|YungsBetterOceanMonuments|legendary_monsters).*\\.jar" :
+                    "(AdditionalStructures|Explorify|MoogsVoyager|dungeons-and-taverns-v).*\\.jar")).sorted().toList();
+            assert mods.size() == (large ? 3 : 4);
+            for (var jar : mods) replay(jar, args[0].equals("shared"), large);
+        }
+    }
+}

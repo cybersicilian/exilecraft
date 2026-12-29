@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "ABA",
+    " C ",
+    "ABA"
+  ],
+  "key": {
+    "C": {
+      "item": "create:fluid_pipe"
+    },
+    "A": {
+      "item": "exile_core:bronze_rod"
+    },
+    "B": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "result": {
+    "id": "exile_core:quench_nozzle",
+    "count": 1
+  }
+}

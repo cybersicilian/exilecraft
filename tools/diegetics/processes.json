@@ -153,13 +153,13 @@
       {"at": [-1, 0, 1], "to": [1, 1, 3], "block": "minecraft:air"},
       {"at": [-1, 2, 1], "to": [1, 2, 3], "block": "minecraft:chain"},
       {"at": [-2, 3, 0], "to": [2, 3, 4], "block": "minecraft:spruce_planks"},
-      {"at": [0, 3, 2], "block": "minecraft:spruce_log"},
+      {"at": [0, 3, 2], "block": "exile_core:drying_beam"},
       {"at": [0, 0, 0], "block": "minecraft:spruce_door[half=lower,facing=away]"},
       {"at": [0, 1, 0], "block": "minecraft:spruce_door[half=upper,facing=away]"},
       {"at": [-4, 0, 0], "block": "exile_core:oak_crafting_stump[facing=toward]"}
     ],
     "items": ["minecraft:flint", "minecraft:beef 4", "exile_core:rock_salt 4"],
-    "note": "use flint on a wall to form the chamber; salt beef at the stump on the left, walk in, hang it on a ceiling chain"
+    "note": "The Drying Beam sits at roof centre. Strike the wall with flint. Salt beef at the stump on the left and hang it from a chain. Keep the room cool."
   },
   "exile_core:workshop_table": {
     "blocks": [
@@ -283,12 +283,11 @@
       {"at": [-2, 0, 1], "to": [2, 2, 5], "block": "minecraft:air"},
       {"at": [0, 0, 0], "to": [0, 1, 0], "block": "minecraft:air"},
       {"at": [-1, 0, 0], "block": "exile_core:factory_controller[facing=toward]"},
-      {"at": [3, 1, 3], "block": "exile_core:factory_port"},
-      {"at": [4, 1, 3], "block": "minecraft:hopper[facing=left]"},
-      {"at": [4, 2, 3], "block": "exile_core:oak_chest"}
+      {"at": [3, 0, 3], "block": "exile_core:factory_port[role=item_in]"},
+      {"at": [4, 0, 3], "block": "exile_core:oak_chest[facing=toward]"}
     ],
-    "items": ["create:wrench", "minecraft:cobblestone 32"],
-    "note": "use the controller to form the factory; put cobblestone in the chest outside the right wall (the hopper feeds the port); wrench the port to change its role"
+    "items": ["create:wrench", "create:andesite_funnel", "minecraft:stick 4"],
+    "note": "Form the hall. Leave the right port on Items In. Put one stick in the chest against it. Enter and mount the funnel on the matching port, pointing into the room. Collect the stick."
   },
   "exile_core:process_storehouse": {
     "blocks": [
@@ -299,13 +298,26 @@
     ],
     "note": "use the controller (left of the doorway) bare-handed to check the walls; once it stands, its tags hang out"
   },
+  "exile_core:catalytic_plant": {
+    "blocks": [
+      {"at": [-1, 0, 0], "block": "minecraft:copper_block"},
+      {"at": [0, 0, 0], "block": "exile_core:sample_prism"},
+      {"at": [1, 0, 0], "block": "minecraft:iron_block"},
+      {"at": [-1, 1, 0], "block": "minecraft:redstone_block"},
+      {"at": [0, 1, 0], "block": "minecraft:hopper"},
+      {"at": [1, 1, 0], "block": "exile_core:catalyst_window"},
+      {"at": [-2, 1, 0], "block": "createaddition:creative_energy"}
+    ],
+    "items": ["exile_tinkers:loose_stone", "minecraft:lapis_lazuli", "create_enchantment_industry:experience_bucket", "minecraft:cobblestone 8"],
+    "note": "Act 7. Strike the Sample Prism with the loose stone. Set lapis there, pour Resonance at lower left and feed 8 cobblestone above. Take 8 lapis at lower right after 5 seconds."
+  },
   "exile_core:process_wiring": {
     "blocks": [
       {"at": [-1, 0, 0], "block": "createaddition:creative_energy"},
       {"at": [1, 0, 0], "block": "createaddition:electric_motor"}
     ],
     "items": ["exile_core:red_wire 8", "exile_core:blue_wire 4", "create:wrench", "exile_core:breaker"],
-    "note": "place a red wire between source and motor, add a blue strand on that tile, wrench a strand to set in, out, both or off; set a breaker in the line and use it to open and close it"
+    "note": "Connect the motor to the demo supply with red wire. Add blue on the same tile. Wrench a strand to choose direction. Use the breaker to isolate it. In Survival, drive an Alternator."
   },
   "exile_core:process_pollution": {
     "blocks": [
@@ -422,7 +434,7 @@
     "blocks": [
       {"at": [0, 0, 0], "block": "minecraft:oak_log[axis=y]"}
     ],
-    "items": ["minecraft:oak_log", "tconstruct:small_blade[tconstruct:material=\"tconstruct:flint\"]"],
+    "items": ["minecraft:oak_log", "tconstruct:small_blade[custom_data={Material:\"tconstruct:flint\"}]"],
     "note": "drop the oak log and pick it up for the card; then use the knife on the standing log's top (not sneaking): it becomes a stump and pops a bark strip"
   },
   "exile_core:first_knap_stone": {
@@ -437,7 +449,7 @@
       {"at": [-1, 0, 0], "block": "minecraft:smooth_stone"},
       {"at": [1, 0, 0], "block": "exile_core:oak_crafting_stump[facing=toward]"}
     ],
-    "items": ["tconstruct:pick_head[tconstruct:material=\"tconstruct:flint\"]", "tconstruct:small_blade[tconstruct:material=\"tconstruct:flint\"]", "minecraft:stick 2", "exile_tinkers:cordage 2", "exile_tinkers:loose_granite"],
+    "items": ["tconstruct:pick_head[custom_data={Material:\"tconstruct:flint\"}]", "tconstruct:small_blade[custom_data={Material:\"tconstruct:flint\"}]", "minecraft:stick 2", "exile_tinkers:cordage 2", "exile_tinkers:loose_granite"],
     "note": "drop the head and pick it up; carve a handle from a stick on the stone with the knife, lay head, handle and cordage on the stump and strike with the granite"
   },
   "exile_core:first_stump": {
@@ -463,7 +475,7 @@
     "blocks": [
       {"at": [-1, -1, 0], "to": [1, -1, 1], "block": "minecraft:clay"}
     ],
-    "note": "dig clay by hand; sneak-use a ball on a block to start a piece, use bare-handed to pick the form, add and pinch to the outline"
+    "note": "Dig the clay by hand. Crouch and use a ball on a solid top. Choose the bowl with an empty hand. Add clay and pinch it back to the outline."
   },
   "exile_core:first_unfired": {
     "blocks": [
@@ -491,7 +503,7 @@
       {"at": [0, 0, 0], "block": "minecraft:smooth_stone"}
     ],
     "items": ["minecraft:clay_ball 16"],
-    "note": "sneak-use clay on the stone; use bare-handed to pick the shape, clay to add, hit to pinch"
+    "note": "Crouch and use clay on the stone to begin. Cycle to a bowl with an empty hand. Add clay with Use and pinch by hitting a column. Fire the finished blank in a pit kiln."
   },
   "exile_core:pit_kiln": {
     "blocks": [
@@ -565,8 +577,8 @@
       {"at": [0, 0, 0], "block": "exile_core:bench_vise[facing=toward]"}
     ],
     "items": ["minecraft:iron_ingot 2", "createaddition:iron_rod 2"],
-    "note": "use an ingot on the vise, then the draw plate on its side bare-handed (five pulls) for rods; clamp a rod and file it (four strokes) for screws",
-    "gap": "no file yet: files come with #2333, until then filing can't be tried"
+    "commands": ["exile demo_state filing_tool"],
+    "note": "Clamp an ingot. Pull the side plate 5 times with an empty hand for rods. Clamp a rod and use the file 4 times for 4 screws."
   },
   "exile_core:quern": {
     "blocks": [
@@ -637,15 +649,15 @@
     "blocks": [
       {"at": [0, 0, 0], "block": "tconstruct:tinkers_anvil"}
     ],
-    "items": ["tconstruct:pick_head[tconstruct:material=\"tconstruct:flint\"]", "tconstruct:tool_handle[tconstruct:material=\"tconstruct:wood\"]", "tconstruct:tool_binding[tconstruct:material=\"tconstruct:flint\"]", "exile_tinkers:loose_granite"],
-    "note": "sneak-use the head on the top, add handle and binding, strike with the granite until it locks"
+    "items": ["tconstruct:pick_head[custom_data={Material:\"tconstruct:flint\"}]", "tconstruct:tool_handle[custom_data={Material:\"tconstruct:wood\"}]", "tconstruct:tool_binding[custom_data={Material:\"tconstruct:flint\"}]", "exile_tinkers:loose_granite"],
+    "note": "Crouch and put the head on the anvil. Add handle and binding, then use the granite until the tool locks."
   },
   "exile_core:assembly": {
     "blocks": [
       {"at": [0, 0, 0], "block": "exile_core:oak_crafting_stump[facing=toward]"}
     ],
-    "items": ["tconstruct:pick_head[tconstruct:material=\"tconstruct:flint\"]", "tconstruct:tool_handle[tconstruct:material=\"tconstruct:wood\"]", "tconstruct:tool_binding[tconstruct:material=\"tconstruct:flint\"]", "exile_tinkers:loose_granite"],
-    "note": "lay the parts on the station, then strike: the first blow seats the head, each after drives it from the side you hit"
+    "items": ["tconstruct:pick_head[custom_data={Material:\"tconstruct:flint\"}]", "tconstruct:tool_handle[custom_data={Material:\"tconstruct:wood\"}]", "tconstruct:tool_binding[custom_data={Material:\"tconstruct:flint\"}]", "exile_tinkers:loose_granite"],
+    "note": "Crouch and put the head on the stump. Add handle and binding. Use granite on the top to seat the head, then strike from the side you want to adjust."
   },
   "exile_core:workpiece": {
     "blocks": [
@@ -659,8 +671,9 @@
     "blocks": [
       {"at": [0, 0, 0], "block": "exile_tinkers:gunsmith_vise[facing=toward]"}
     ],
-    "items": ["exile_tinkers:gun_barrel[custom_data={Material:\"tconstruct:iron\"}]", "exile_tinkers:gun_lock[custom_data={Material:\"tconstruct:iron\"}]", "exile_tinkers:gun_stock[custom_data={Material:\"tconstruct:wood\"}]", "apotheosis:sigil_of_socketing 2", "exile_tinkers:loose_granite", "tconstruct:repair_kit[tconstruct:material=\"tconstruct:wood\"]", "minecraft:redstone 45", "minecraft:writable_book"],
-    "note": "clamp the work in the vise, lay the sigil of socketing on it, strike with the granite to seat it; bare hand unclamps. For a Tinkers tool (the tinker_station kit makes one): lay the repair kit, cinnabar dust or a written book and quill and strike"
+    "items": ["exile_tinkers:gun_barrel[custom_data={Material:\"tconstruct:iron\"}]", "exile_tinkers:gun_lock[custom_data={Material:\"tconstruct:iron\"}]", "exile_tinkers:gun_stock[custom_data={Material:\"tconstruct:wood\"}]", "apotheosis:sigil_of_socketing 2", "exile_tinkers:loose_granite", "tconstruct:repair_kit[custom_data={Material:\"tconstruct:wood\"}]", "minecraft:redstone 45", "minecraft:writable_book"],
+    "commands": ["exile demo_state socket_stock"],
+    "note": "Clamp the finished sword. Lay a Sigil of Socketing on it. Strike with granite, fit the supplied gem and strike again. Use an empty hand to unclamp."
   },
   "exile_tinkers:quench": {
     "blocks": [
@@ -676,12 +689,12 @@
       {"at": [0, 0, 0], "block": "exile_tinkers:gunsmith_vise[facing=toward]"}
     ],
     "items": ["apotheosis:sigil_of_socketing 2", "apotheosis:sigil_of_withdrawal", "exile_tinkers:loose_granite"],
-    "note": "clamp a Tinkers tool or a gun, lay a sigil of socketing and strike to add a socket, then lay a gem (the Apotheosis creative tab) and strike to set it; the card stands on the first gem set. A sigil of withdrawal takes the gems back out",
-    "gap": "no tool or gem is given: make a Tinkers tool with the tinker_station kit (or a gun with the guns kit) and take a gem from the Apotheosis creative tab"
+    "commands": ["exile demo_state socket_stock"],
+    "note": "Clamp the sword. Lay the Sigil of Socketing and strike it with the granite. Strike in the cut gem. Use the Sigil of Withdrawal the same way to lift it whole."
   },
   "exile_core:mortar": {
-    "items": ["exile_core:mortar_and_pestle", "minecraft:sugar 8"],
-    "note": "hold the mortar in the main hand and sugar in the off hand, then use it a few times; the sugar's tooltip shows how ground it is"
+    "items": ["exile_core:mortar_and_pestle", "minecraft:sugar 8", "minecraft:campfire", "exile_core:cauldron", "minecraft:water_bucket", "exile_core:paddle"],
+    "note": "Hold the mortar in your main hand and sugar in the other. Aim into open air. Use four times for 100%. Add one sugar to a water cauldron over a lit campfire and stir."
   },
   "exile_command:alarm_bell": {
     "blocks": [
@@ -850,8 +863,8 @@
       {"at": [0, 0, 0], "block": "minecraft:campfire[lit=true]"},
       {"at": [0, 1, 0], "block": "herbalbrews:tea_kettle"}
     ],
-    "items": ["minecraft:water_bucket", "herbalbrews:dried_green_tea 2", "minecraft:glass_bottle 2"],
-    "note": "pour water in, then dried green tea and a glass bottle one by one, wait, then take the green tea bare-handed; no screen opens"
+    "items": ["minecraft:water_bucket", "herbalbrews:dried_green_tea 2", "minecraft:glass_bottle 2", "minecraft:blaze_powder 2"],
+    "note": "Fill the kettle from the bucket. Add Dried Green Tea and a glass bottle. Add Blaze Powder twice for heat. Wait, then take Green Tea with an empty hand."
   },
   "exile_core:process_stove": {
     "blocks": [
@@ -923,7 +936,7 @@
     "blocks": [
       {"at": [0, 0, 0], "block": "minecraft:oak_log"}
     ],
-    "items": ["minecraft:stick 8", "minecraft:bone 4", "minecraft:leather 4", "minecraft:string 4", "minecraft:feather 4", "minecraft:crimson_planks 2", "tconstruct:small_blade[tconstruct:material=\"tconstruct:flint\"]"],
+    "items": ["minecraft:stick 8", "minecraft:bone 4", "minecraft:leather 4", "minecraft:string 4", "minecraft:feather 4", "minecraft:crimson_planks 2", "tconstruct:small_blade[custom_data={Material:\"tconstruct:flint\"}]"],
     "note": "sneak-use a stick, leather or a feather on the log's top to lay it (planks and string with the blade in the other hand), then hold use with the flint blade and sweep off the stock outside the outline"
   },
   "exile_tinkers:knapping_surface": {
@@ -1002,18 +1015,17 @@
   },
   "exile_core:collector": {
     "blocks": [
-      {"at": [0, 0, 0], "block": "exile_core:oak_chest"},
-      {"at": [0, 1, 0], "block": "minecraft:hopper"},
-      {"at": [0, 2, 0], "block": "avaritia:neutron_collector"}
+      {"at": [0, 0, 0], "block": "exile_core:oak_chest[facing=toward]"},
+      {"at": [0, 1, 0], "block": "avaritia:neutron_collector"}
     ],
-    "note": "Check the collector empty-handed. Look in the chest after it makes a pile."
+    "note": "Check progress empty-handed. Sneak and use the collector. Under Configure Input and Output, set the bottom to Active Output. Check the chest after the first pile forms."
   },
   "exile_core:compressor": {
     "blocks": [
       {"at": [0, 0, 0], "block": "avaritia:neutron_compressor"}
     ],
     "items": ["minecraft:iron_ingot 64"],
-    "note": "Feed iron into the compressor and check the total before adding more. A full batch takes 4,096 units."
+    "note": "Sneak and use the compressor to load the 64 iron ingots in the input slot. Check the count empty-handed. A full batch takes 4,096 ingots of one metal."
   },
   "exile_core:crystals": {
     "blocks": [
@@ -1086,8 +1098,8 @@
       {"at": [0, 0, 0], "block": "draconicevolution:energy_pylon"},
       {"at": [2, 0, 0], "block": "draconicevolution:energy_core"}
     ],
-    "items": ["minecraft:glass 2"],
-    "note": "Place glass on top of the pylon. Check the transfer direction with an empty hand."
+    "items": ["minecraft:glass 2", "draconicevolution:energy_core_stabilizer 4", "draconicevolution:draconium_block 8"],
+    "note": "Form and activate the core with four stabilisers at its height. Put glass on top of the pylon. Use the pylon empty-handed to trace the link. Crouch and use it to select another core."
   },
   "exile_core:excavator_bucket": {
     "blocks": [
@@ -1190,10 +1202,10 @@
   },
   "exile_core:process_celestech_structures": {
     "blocks": [
-      {"at": [0, 0, 0], "block": "celestech:structure_loader"}
+      {"at": [0, 0, 0], "block": "createaddition:creative_energy"}
     ],
-    "items": ["celestech:structure_assembler"],
-    "note": "Choose a blueprint in the loader. Insert the assembler and add the listed materials from the creative inventory."
+    "items": ["celestech:structure_loader", "celestech:structure_assembler", "minecraft:copper_ingot 16", "celestech:containment_crystal 6", "minecraft:redstone 16", "minecraft:fire_charge 4", "alloyed:steel_ingot 24", "create:mechanical_piston 8", "alloyed:steel_sheet 5", "exile_core:installation_stellar_spindle 8"],
+    "note": "Place the loader on the power block with room for its 2×2 base. Select the tier 1 Stellar Fabricator. Insert the assembler and the parts, then start. Place the package in a clear 3×3×3 space."
   },
   "exile_core:process_fish_pot": {
     "blocks": [
@@ -1409,10 +1421,21 @@
   },
   "exile_frontier:discovery_sextons_lectern": {
     "blocks": [
-      {"at": [0, 0, 0], "block": "exile_frontier:sextons_lectern"}
+      {"at": [-8, 1, 2], "to": [-8, 1, 2], "block": "exile_frontier:grave_lid", "mode": "keep"},
+      {"at": [0, 1, 2], "to": [0, 1, 2], "block": "exile_frontier:grave_lid", "mode": "keep"},
+      {"at": [8, 1, 2], "to": [8, 1, 2], "block": "exile_frontier:grave_lid", "mode": "keep"},
+      {"at": [-8, 1, 10], "to": [-8, 1, 10], "block": "exile_frontier:grave_lid", "mode": "keep"},
+      {"at": [0, 1, 10], "to": [0, 1, 10], "block": "exile_frontier:grave_lid", "mode": "keep"},
+      {"at": [8, 1, 10], "to": [8, 1, 10], "block": "exile_frontier:grave_lid", "mode": "keep"},
+      {"at": [-8, 1, 18], "to": [-8, 1, 18], "block": "exile_frontier:grave_lid", "mode": "keep"},
+      {"at": [0, 1, 18], "to": [0, 1, 18], "block": "exile_frontier:grave_lid", "mode": "keep"},
+      {"at": [8, 1, 18], "to": [8, 1, 18], "block": "exile_frontier:grave_lid", "mode": "keep"},
+      {"at": [-10, 1, 0], "to": [10, 1, 20], "block": "minecraft:stone_bricks", "mode": "keep"},
+      {"at": [-1, 0, -1], "to": [1, 0, -1], "block": "minecraft:stone_bricks", "mode": "keep"},
+      {"at": [0, 2, 0], "to": [0, 2, 0], "block": "exile_frontier:sextons_lectern", "mode": "keep"}
     ],
     "items": ["exile_frontier:sextons_register"],
-    "note": "Lay the register on the lectern in the graveyard."
+    "note": "In a clear test field, count 9 lids on the raised court. Open the Register on the lectern to call the Dread Lich. Keep other grave lids more than 26 blocks away."
   },
   "exile_frontier:discovery_tally_board": {
     "blocks": [
@@ -1437,10 +1460,10 @@
   },
   "exile_frontier:noon_reader": {
     "blocks": [
-      {"at": [0, 0, 0], "block": "minecraft:end_rod"}
+      {"at": [0, 0, 0], "block": "exile_core:heartblood_altar"}
     ],
-    "items": ["minecraft:amethyst_shard"],
-    "note": "Run in Long Noon. Stand within five blocks of the end rod, then crouch and use amethyst on it with your other hand empty."
+    "items": ["exile_frontier:starlit_lens", "minecraft:amethyst_shard"],
+    "note": "In the Long Noon, leave the Ritual Cairn open to the sky. Crouch and use the Starlit Lens or shard with your other hand empty. Stand and use it in open air."
   },
   "exile_genomics:seed_library": {
     "blocks": [
@@ -1571,7 +1594,7 @@
       {"at": [0, -1, 0], "block": "minecraft:dirt"},
       {"at": [0, 0, 0], "block": "exile_wilderness:starheath"}
     ],
-    "note": "Run in the Welkin at Y 320 or higher under a clear night sky. Pick an open flower empty-handed."
+    "note": "Run in the Welkin at Y 320 or higher under a clear night sky. Pick an open flower empty-handed; it reopens on a later clear night."
   },
   "exile_wilderness:warding_eye": {
     "blocks": [

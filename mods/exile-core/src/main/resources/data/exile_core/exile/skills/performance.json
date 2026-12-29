@@ -52,16 +52,16 @@
           "name": "Muster",
           "text": "a call that tells every ally in earshot which way you are",
           "level": 5,
-          "needs": "a horn",
-          "how": "Sound the horn with no call chosen."
+          "needs": "",
+          "how": "Alt + Use · Call allies to your position."
         },
         {
           "id": "sound_the_hour",
           "name": "Sound the Hour",
           "text": "a call at dawn or dusk wakes every sleeper in earshot and tells them the hour",
           "level": 10,
-          "needs": "a horn",
-          "how": "Sound the horn at dawn or dusk."
+          "needs": "a horn at twilight",
+          "how": "Alt + Use · Wake sleepers and sound the local hour."
         },
         {
           "id": "charge_call",
@@ -115,15 +115,15 @@
           "text": "tune your instrument before you play and a wrong note cannot break the song",
           "level": 5,
           "needs": "an instrument",
-          "how": "Crouch and use the instrument before playing."
+          "how": "Alt + Use · Tune up to recover from the next missed beat."
         },
         {
           "id": "play_a_request",
           "name": "Play a Request",
           "text": "a townsperson names a song, and tips you when you play it",
           "level": 10,
-          "needs": "an instrument",
-          "how": "Use an instrument on a townsperson, then play what they name."
+          "needs": "an instrument and a townsperson",
+          "how": "Alt + Use · Hear their request. Play it back with that instrument."
         },
         {
           "id": "lullaby",
@@ -177,15 +177,15 @@
           "text": "count a song in and everyone who joins it starts on the same beat",
           "level": 5,
           "needs": "an instrument",
-          "how": "Crouch and use the instrument four times."
+          "how": "Alt + Use · Count four beats to bring nearby players in together."
         },
         {
           "id": "hum_along",
           "name": "Hum Along",
           "text": "an ally with no instrument can hum, and joins your song",
           "level": 10,
-          "needs": "",
-          "how": "An ally crouches near you while you play."
+          "needs": "an instrument near a crouching ally",
+          "how": "Alt + Use · Lead a chorus. Nearby allies can hum along."
         },
         {
           "id": "harmony",

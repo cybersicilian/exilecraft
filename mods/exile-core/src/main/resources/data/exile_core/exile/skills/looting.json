@@ -52,7 +52,7 @@
           "text": "a body shows what it carries before you search it",
           "level": 5,
           "needs": "",
-          "how": "Look at a body."
+          "how": "Start searching a body to see its contents."
         },
         {
           "id": "boot_check",

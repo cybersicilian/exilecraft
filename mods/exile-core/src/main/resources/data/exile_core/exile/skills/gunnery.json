@@ -55,8 +55,8 @@
           "name": "Tap and Rack",
           "text": "a misfired gun clears when you slap it with your empty hand, with no reload",
           "level": 10,
-          "needs": "a misfired gun",
-          "how": "With the misfired gun in one hand, use your empty other hand."
+          "needs": "misfired gun and empty off hand",
+          "how": "Alt + Use · Clear the lock for the next shot."
         },
         {
           "id": "snap_shot",
@@ -117,8 +117,8 @@
           "name": "Sling",
           "text": "a long gun on your back swings into your hands when you start to aim, and goes back when you stop",
           "level": 10,
-          "needs": "a long gun in the back slot",
-          "how": "Hold aim with empty hands while a long gun is on your back."
+          "needs": "a gun on your hotbar",
+          "how": "Alt + Use · Draw the gun. Crouch and release to return it."
         },
         {
           "id": "rest",
@@ -171,8 +171,8 @@
           "name": "Dig In",
           "text": "crouch two seconds with a heavy gun on soft ground and you scrape up a low bank of earth to fire over",
           "level": 5,
-          "needs": "a heavy gun, on dirt, sand or gravel",
-          "how": "Crouch still for two seconds on soft ground."
+          "needs": "a gun and dirt",
+          "how": "Crouch still on dirt for two seconds with a gun and dirt in your pack."
         },
         {
           "id": "tracers",
@@ -180,7 +180,7 @@
           "text": "every fifth round you fire glows, and your group sees where your fire is going",
           "level": 10,
           "needs": "",
-          "how": "Works by itself with any gun that fires in bursts."
+          "how": "Every fifth shot glows."
         },
         {
           "id": "hip_brace",

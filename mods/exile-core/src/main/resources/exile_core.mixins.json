@@ -4,6 +4,7 @@
   "package": "com.cybersicilian.exile_core.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "WedgedPlateMixin",
     "LegacyBeaconMixin",
     "PacketFrameMixin",
     "AnimalAteMixin",
@@ -199,6 +200,7 @@
     "gametest.GameTestMockPlayerMixin"
   ],
   "client": [
+    "SleeveMixin",
     "ui.DisplayWordsMixin",
     "ui.VisualOrderWordsMixin",
     "ui.SequenceWordsMixin",
@@ -267,6 +269,7 @@
     "vanity.CompositeStateAccessor",
     "elytra.LocalPlayerBackFlightMixin",
     "SprintGateMixin",
+    "SprintJumpMixin",
     "perf.CompactAtlasMixin",
     "perf.AtlasRowsMixin",
     "perf.AtlasUploadMixin",

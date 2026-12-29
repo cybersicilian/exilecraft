@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "ABA",
+    " C ",
+    " A "
+  ],
+  "key": {
+    "C": {
+      "item": "create:andesite_casing"
+    },
+    "A": {
+      "item": "exile_core:bronze_gear"
+    },
+    "B": {
+      "item": "create:metal_girder"
+    }
+  },
+  "result": {
+    "id": "exile_core:installation_barrel_clamp",
+    "count": 1
+  }
+}

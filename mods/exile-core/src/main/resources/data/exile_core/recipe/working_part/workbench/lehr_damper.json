@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " A ",
+    "BCB",
+    " A "
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:copper_grate"
+    },
+    "A": {
+      "item": "exile_core:bronze_rod"
+    },
+    "B": {
+      "item": "minecraft:glass"
+    }
+  },
+  "result": {
+    "id": "exile_core:lehr_damper",
+    "count": 1
+  }
+}

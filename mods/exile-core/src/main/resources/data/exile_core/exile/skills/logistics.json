@@ -46,16 +46,16 @@
           "name": "Manifest",
           "text": "read what a package holds without opening it",
           "level": 5,
-          "needs": "a package",
-          "how": "Crouch and look at a package."
+          "needs": "a parcel",
+          "how": "Alt + Use · View its manifest."
         },
         {
           "id": "fragile",
           "name": "Fragile",
           "text": "mark a package fragile and nothing is stacked on it, so what is in it arrives unbroken",
           "level": 10,
-          "needs": "a package and red dye",
-          "how": "Use red dye on a package."
+          "needs": "a package",
+          "how": "Alt + Use · Mark a single parcel fragile."
         },
         {
           "id": "sealed",

@@ -8,6 +8,8 @@ import java.util.UUID;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -132,6 +134,95 @@ public final class StockpileGameTest {
         h.assertBlockNotPresent(StockpileRegistry.PILE.get(), cell);
         int back = p.getInventory().countItem(Items.COBBLESTONE);
         if (back < per - 1) throw new GameTestAssertException("expected " + (per - 1) + " cobblestone back in hand, got " + back);
+        h.succeed();
+    }
+
+    @GameTest(template = "stockpile_ground")
+    public static void looseGoodsFillOneCratePerSquare(GameTestHelper h) {
+        FakePlayer p = player(h);
+        stockpile(h, p);
+        BlockPos cell = new BlockPos(1, 1, 1);
+        BlockPos abs = h.absolutePos(cell);
+        var level = h.getLevel();
+        var service = StockpileService.INSTANCE;
+        ItemStack goods = new ItemStack(Items.IRON_INGOT, 6);
+        goods.set(DataComponents.MAX_STACK_SIZE, 16);
+        hold(p, goods.copyWithCount(1));
+        use(h, p, cell.below());
+        h.assertTrue(p.getMainHandItem().isEmpty() && pileCount(h, cell) == 1, "floor did not take one ingot");
+        hold(p, goods.copy());
+        use(h, p, cell);
+        h.assertTrue(pileCount(h, cell) == 4 && p.getMainHandItem().getCount() == 3, "crate did not stop at four");
+        h.assertTrue(level.getBlockEntity(abs) instanceof StockpilePileBlockEntity be && be.isCrate(),
+                "loose goods did not produce a crate");
+        h.assertTrue(service.put(level, abs, abs, goods, false).getCount() == 6, "overfilled a crate");
+        use(h, p, cell);
+        h.assertTrue(pileCount(h, cell.above()) == 3 && p.getMainHandItem().isEmpty(), "second layer missing");
+        Stockpiles.Area a = StockpileWatcher.recompute(level, area(h));
+        BlockPos post = StockpileData.block(a.stakeA());
+        var board = service.view(level, post, a);
+        int capacity = (a.capacity() - 2) * StockpileData.get(level).perCell(a) + 8;
+        h.assertTrue(board.used() == 7 && board.capacity() == capacity && board.entries().size() == 1
+                && ((StickPostBlockEntity) level.getBlockEntity(post)).capacity() == capacity, "wrong mixed capacity");
+        ItemStack taken = service.takeFromTop(level, a, goods, 16);
+        h.assertTrue(taken.getCount() == 7 && ItemStack.isSameItemSameComponents(goods, taken), "wrong board withdrawal");
+        h.assertBlockPresent(Blocks.AIR, cell);
+        h.assertBlockPresent(Blocks.AIR, cell.above());
+        h.succeed();
+    }
+
+    @GameTest(template = "stockpile_ground")
+    public static void cratesPreserveVariantsAndSimulateOverflow(GameTestHelper h) {
+        FakePlayer p = player(h);
+        stockpile(h, p);
+        var level = h.getLevel();
+        var service = StockpileService.INSTANCE;
+        BlockPos rel = new BlockPos(1, 1, 1);
+        BlockPos first = h.absolutePos(rel), last = h.absolutePos(rel.east());
+        ItemStack named = new ItemStack(Items.PAPER, 10);
+        named.set(DataComponents.CUSTOM_NAME, Component.literal("Manifest"));
+        named.set(DataComponents.MAX_STACK_SIZE, 16);
+        h.assertTrue(service.put(level, first, last, named, true).getCount() == 2, "wrong simulated remainder");
+        h.assertBlockPresent(Blocks.AIR, rel);
+        h.assertTrue(service.put(level, first, last, named, false).getCount() == 2 && named.getCount() == 10,
+                "deposit disagrees with simulation or mutated the input");
+        var be = (StockpilePileBlockEntity) level.getBlockEntity(first);
+        var saved = be.saveWithoutMetadata(level.registryAccess());
+        var reloaded = new StockpilePileBlockEntity(first, be.getBlockState());
+        reloaded.loadWithComponents(saved, level.registryAccess());
+        h.assertTrue(reloaded.isCrate() && reloaded.count() == 4 && reloaded.matches(named), "lost variant on reload");
+        var cells = StockpileCells.in(level, first, first);
+        h.assertTrue(ItemStack.isSameItemSameComponents(cells.extractItem(0, 1, true), named)
+                && ItemStack.isSameItemSameComponents(cells.extractItem(0, 1, false), named)
+                && be.count() == 3, "crafting extraction lost components or simulation took goods");
+        ItemStack plain = new ItemStack(Items.PAPER);
+        h.assertTrue(!service.put(level, first, first, plain, false).isEmpty(), "merged different variants");
+        h.assertTrue(service.put(level, first, first, named, false).getCount() == 9, "did not fill matching crate");
+        BlockPos third = h.absolutePos(rel.east(2));
+        h.assertTrue(service.put(level, third, third, plain, false).isEmpty(), "no plain crate");
+        var a = area(h);
+        h.assertTrue(service.view(level, StockpileData.block(a.stakeA()), a).entries().size() == 2, "board merged variants");
+        h.assertTrue(ItemStack.isSameItemSameComponents(service.takeFromTop(level, a, plain, 1), plain),
+                "board took the wrong variant");
+        ItemStack got = service.take(level, first, last, st -> ItemStack.isSameItemSameComponents(st, named), 16, false);
+        h.assertTrue(got.getCount() == 8 && ItemStack.isSameItemSameComponents(got, named), "lost named paper");
+        h.succeed();
+    }
+
+    @GameTest(template = "stockpile_ground")
+    public static void unstackableGearBreaksBackIntact(GameTestHelper h) {
+        FakePlayer p = player(h);
+        stockpile(h, p);
+        BlockPos cell = new BlockPos(1, 1, 1);
+        ItemStack shears = new ItemStack(Items.SHEARS);
+        shears.setDamageValue(7);
+        hold(p, shears.copy());
+        use(h, p, cell.below());
+        h.assertTrue(pileCount(h, cell) == 1 && p.getMainHandItem().isEmpty(), "gear did not occupy one crate");
+        p.gameMode.destroyBlock(h.absolutePos(cell));
+        h.assertBlockPresent(Blocks.AIR, cell);
+        h.assertTrue(p.getInventory().items.stream().anyMatch(st -> ItemStack.isSameItemSameComponents(st, shears)),
+                "breaking the crate did not return the worn shears");
         h.succeed();
     }
 

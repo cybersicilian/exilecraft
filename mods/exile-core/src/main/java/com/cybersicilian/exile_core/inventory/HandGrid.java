@@ -22,7 +22,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
-import net.minecraft.world.item.crafting.RecipeType;
 
 /**
  * Your own crafting grid, for whichever menu hosts the inventory: 3x3 at most ({@link CraftGrid#HAND_MAX}), its
@@ -41,6 +40,8 @@ public final class HandGrid {
 
     private final AbstractContainerMenu menu;
     private final Player player;
+    private int batchDepth;
+    private int pendingResult = -1;
     private final CraftingContainer craft;
     private final ResultContainer result = new ResultContainer();
     private final DataSlot ring = DataSlot.standalone();
@@ -100,7 +101,7 @@ public final class HandGrid {
 
             @Override
             public void onTake(Player p, ItemStack stack) {
-                super.onTake(p, stack);
+                batch(() -> super.onTake(p, stack));
                 worked.set(0);   // the next one is worked from the start, even when it is the same thing
             }
         };
@@ -122,21 +123,44 @@ public final class HandGrid {
 
     public boolean isResult(Slot slot) { return slot.container == result; }
 
+    /**
+     * Drag release and taking a result each write several cells, including remainders. Finish the outer operation
+     * before matching so no partial pattern starts work or changes the client's menu state id.
+     */
+    public void batch(Runnable change) {
+        batchDepth++;
+        try {
+            change.run();
+        } finally {
+            if (--batchDepth == 0 && pendingResult >= 0) {
+                int index = pendingResult;
+                pendingResult = -1;
+                update(index);
+            }
+        }
+    }
+
     /** Recomputes the result and sends it to the client, the result being the host's slot {@code resultIndex}. */
     public void update(int resultIndex) {
         if (!(player.level() instanceof ServerLevel level) || !(player instanceof ServerPlayer sp)) return;
+        if (batchDepth > 0) {
+            pendingResult = resultIndex;
+            return;
+        }
         CraftingInput input = craft.asCraftInput();
-        Optional<RecipeHolder<CraftingRecipe>> found = StationAssignments.INSTANCE.forOwnGrid(
-                level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, input, level), level, input);
+        Optional<RecipeHolder<CraftingRecipe>> found = StationAssignments.INSTANCE.forOwnGrid(level, input);
         ItemStack out = ItemStack.EMPTY;
         if (found.isPresent() && result.setRecipeUsed(level, sp, found.get())) {
             ItemStack made = found.get().value().assemble(input, level.registryAccess());
             if (made.isItemEnabled(level.enabledFeatures())) out = made;
         }
-        if (!ItemStack.matches(out, result.getItem(0))) {   // new work: start over
+        // A take can already have emptied the output. Clear its timer even when there's nothing new to send.
+        boolean changed = !ItemStack.matches(out, result.getItem(0));
+        if (changed || out.isEmpty()) {
             worked.set(0);
-            needed.set(out.isEmpty() ? 0 : CraftGrid.handTicks(StationAssignments.ingredients(found.get())));
+            needed.set(out.isEmpty() ? 0 : CraftGrid.handTicks(StationAssignments.ingredients(found.orElseThrow())));
         }
+        if (!changed) return;   // the normal menu sync still corrects any mispredicted click
         result.setItem(0, out);
         menu.setRemoteSlot(resultIndex, out);
         sp.connection.send(new ClientboundContainerSetSlotPacket(menu.containerId, menu.incrementStateId(), resultIndex, out));

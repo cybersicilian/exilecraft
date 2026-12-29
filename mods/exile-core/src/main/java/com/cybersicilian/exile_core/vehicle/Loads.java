@@ -57,9 +57,12 @@ public final class Loads {
 
     /** How many more of this item fit under {@code capacity}, given the {@code slots} that count. */
     public static int room(Container hold, int slots, float capacity, ItemStack stack) {
-        float free = capacity - of(hold, slots);
-        float each = each(stack);
-        return each <= 0.0F || free <= 0.0F ? 0 : (int) Math.floor(free / each + 1.0E-4F);
+        long used = 0;
+        for (int i = 0, n = Math.min(slots, hold.getContainerSize()); i < n; i++) {
+            ItemStack held = hold.getItem(i);
+            used += (long) LoadArithmetic.units(each(held)) * held.getCount();
+        }
+        return LoadArithmetic.room(used, capacity, LoadArithmetic.units(each(stack)));
     }
 
     /** A guess from what the block sounds like, for blocks no tag names. */

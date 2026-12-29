@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "ACA",
+    " B "
+  ],
+  "key": {
+    "C": {
+      "tag": "c:barrels/wooden"
+    },
+    "A": {
+      "item": "minecraft:copper_ingot"
+    },
+    "B": {
+      "item": "minecraft:glass"
+    }
+  },
+  "result": {
+    "id": "exile_core:installation_tank_hoop",
+    "count": 1
+  }
+}

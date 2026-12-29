@@ -59,6 +59,24 @@ public final class KegWork implements Workable {
     private KegWork() {}
 
     /** Registers the kegs as stations; from {@code ExileFood.init}. */
+    public static int remaining(ServerLevel level, BlockPos pos) {
+        var be = level.getBlockEntity(pos);
+        return be == null ? 0 : Ferment.of(be).map(f -> f.clock(be)).map(Ferment.Clock::left).orElse(0);
+    }
+
+    public static boolean topUp(ServerLevel level, BlockPos pos, ItemStack held, net.minecraft.server.level.ServerPlayer p) {
+        if (remaining(level,pos)==0 || held.isEmpty()) return false;
+        var tank = level.getCapability(Capabilities.FluidHandler.BLOCK, pos, Direction.UP);
+        if (tank == null || tank.getTanks()==0 || tank.getFluidInTank(0).isEmpty()) return false;
+        var fluid = FluidUtil.getFluidContained(held.copyWithCount(1)).orElse(null);
+        if (fluid == null || !net.neoforged.neoforge.fluids.FluidStack.isSameFluidSameComponents(fluid,tank.getFluidInTank(0))) return false;
+        var result = FluidUtil.tryEmptyContainer(held.copyWithCount(1),tank,Integer.MAX_VALUE,null,true);
+        if (!result.isSuccess()) return false;
+        held.shrink(1);
+        if (!result.getResult().isEmpty() && !p.addItem(result.getResult())) p.drop(result.getResult(),false);
+        return true;
+    }
+
     public static void register() {
         Workables.register(KEGS, new KegWork());
     }

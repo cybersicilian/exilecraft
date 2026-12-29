@@ -175,6 +175,7 @@ public final class EnchantingPerks {
         ItemStack held = p.getMainHandItem(), source = p.getOffhandItem();
 
         // Catalogue: passively record any enchantments seen on main or off hand at the table
+        if (!FieldObjects.mayStrip(p, held) || !FieldObjects.mayStrip(p, source)) return;
         recordCatalogue(p, held);
         recordCatalogue(p, source);
 

@@ -83,8 +83,7 @@
       "skill": "smithing",
       "blocks": [
         "exile_tinkers:workpiece",
-        "exile_tinkers:iron_anvil",
-        "exile_tinkers:steel_anvil"
+        "tconstruct:tinkers_anvil"
       ],
       "hint": "exile_core.hint.process.workpiece",
       "kit": "forging",
@@ -116,7 +115,7 @@
       "skill": "smithing",
       "blocks": [
         "exile_tinkers:assembly",
-        "tconstruct:tinker_station"
+        "#exile_tinkers:assembly_benches"
       ],
       "hint": "exile_core.hint.process.assembly",
       "kit": "knapping",
@@ -145,7 +144,7 @@
       "skill": "smithing",
       "blocks": [
         "exile_tinkers:assembly",
-        "tconstruct:tinker_station"
+        "#exile_tinkers:assembly_benches"
       ],
       "hint": "exile_core.hint.process.assembly",
       "kit": "grindstone",
@@ -159,7 +158,8 @@
         "tconstruct:pick_head"
       ],
       "tests": [
-        "AssemblyGameTest"
+        "AssemblyGameTest",
+        "StationGameTest"
       ],
       "hub": "smithy"
     },

@@ -1,0 +1,9 @@
+{
+  "parent": "exile_core:block/assembly/tuned_insert",
+  "textures": {
+    "shell": "exile_core:formed/star/gilt_conduit",
+    "stripe": "exile_core:formed/star/gilt_corner",
+    "particle": "exile_core:formed/star/gilt_conduit",
+    "face": "exile_core:block/mechanisms/tuned_flux_shutter"
+  }
+}

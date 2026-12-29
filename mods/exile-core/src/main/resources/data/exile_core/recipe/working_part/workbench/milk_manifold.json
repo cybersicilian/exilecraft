@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " A ",
+    "BCB",
+    " A "
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:spruce_log"
+    },
+    "A": {
+      "item": "exile_core:bronze_rod"
+    },
+    "B": {
+      "item": "minecraft:bucket"
+    }
+  },
+  "result": {
+    "id": "exile_core:milk_manifold",
+    "count": 1
+  }
+}

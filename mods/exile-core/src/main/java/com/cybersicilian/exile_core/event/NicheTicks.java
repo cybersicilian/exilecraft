@@ -196,6 +196,7 @@ public final class NicheTicks {
 
     /** A sneeze: a sound, a little stagger, and Allergies XP. Public so GameTests can sneeze on cue. */
     public static void sneeze(ServerPlayer p) {
+        if (com.cybersicilian.exile_core.skills.FieldMedicine.holdSneeze(p)) return;
         p.level().playSound(null, p.blockPosition(), net.minecraft.sounds.SoundEvents.PANDA_SNEEZE,
                 net.minecraft.sounds.SoundSource.PLAYERS, 1F, 1.4F);
         p.push(-p.getLookAngle().x * SNEEZE_NUDGE, 0, -p.getLookAngle().z * SNEEZE_NUDGE);

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " D ",
+    "DCD",
+    " D "
+  ],
+  "key": {
+    "D": {
+      "item": "alloyed:bronze_ingot"
+    },
+    "C": {
+      "item": "exile_core:milk_manifold"
+    }
+  },
+  "result": {
+    "id": "exile_core:tuned_milk_manifold",
+    "count": 1
+  }
+}

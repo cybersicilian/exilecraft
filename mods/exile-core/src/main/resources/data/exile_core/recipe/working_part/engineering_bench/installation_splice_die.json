@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "ABA",
+    "BCB",
+    "ABA"
+  ],
+  "key": {
+    "C": {
+      "tag": "c:ingots/platinum"
+    },
+    "A": {
+      "item": "exile_core:steel_gear"
+    },
+    "B": {
+      "item": "oritech:processing_unit"
+    }
+  },
+  "result": {
+    "id": "exile_core:installation_splice_die",
+    "count": 1
+  }
+}

@@ -2,7 +2,20 @@ package com.cybersicilian.exile_tinkers.assembly.client;
 
 import com.google.gson.JsonParser;
 import com.mojang.blaze3d.platform.NativeImage;
+import java.io.ByteArrayInputStream;
 import java.io.InputStreamReader;
+import java.lang.reflect.Proxy;
+import java.util.concurrent.Executors;
+import java.util.function.Function;
+import java.util.function.Predicate;
+import com.cybersicilian.exile_core.client.perf.InstalledAssets;
+import com.mojang.serialization.JsonOps;
+import net.minecraft.client.renderer.texture.SpriteLoader;
+import net.minecraft.client.renderer.texture.atlas.SpriteResourceLoader;
+import net.minecraft.client.renderer.texture.atlas.SpriteSource;
+import net.minecraft.client.renderer.texture.atlas.sources.PalettedPermutations;
+import net.minecraft.server.packs.resources.Resource;
+import net.minecraft.server.packs.resources.ResourceManager;
 import java.nio.file.*;
 import java.util.*;
 import java.util.zip.ZipFile;
@@ -43,7 +56,7 @@ public class CheckNative {
         if (!CheckNative.class.desiredAssertionStatus()) throw new IllegalArgumentException("Use -ea");
         menus();
         for (int count : new int[]{8192,16384}) mesh(count);
-        Map<String,int[]> assets = new HashMap<>();
+        Map<String,byte[]> assets = new HashMap<>();
         Set<ResourceLocation> trims = new HashSet<>();
         List<Path> paths = new ArrayList<>(List.of(Path.of(args[1])));
         try (var mods = Files.list(Path.of(args[0]))) {
@@ -66,74 +79,121 @@ public class CheckNative {
                 var e = entries.nextElement();
                 String n = e.getName();
                 if (!n.startsWith("assets/") || !n.endsWith(".png") || !n.contains("/textures/trims/")) continue;
-                try (var input = zip.getInputStream(e); var img = NativeImage.read(NativeImage.Format.RGBA, input)) {
-                    assets.put(n, img.getPixelsRGBA());
+                try (var input = zip.getInputStream(e)) {
+                    assets.put(n, input.readAllBytes());
                 }
             }
         }
-        var eager = new ArrayList<SpriteContents>();
-        long pixels=0, bytes=0;
+        PalettedPermutations source;
         try (var zip = new ZipFile(paths.stream().filter(p -> p.endsWith("exile_tinkers.jar")).findFirst().orElseThrow().toFile());
              var reader = new InputStreamReader(zip.getInputStream(zip.getEntry(atlas)))) {
-            var spec = JsonParser.parseReader(reader).getAsJsonObject().getAsJsonArray("sources").get(0).getAsJsonObject();
-            int[] keys = lookup(assets, spec.get("palette_key").getAsString());
-            for (var name : spec.getAsJsonArray("textures")) {
-                int[] mask = lookup(assets, name.getAsString());
-                assert mask.length == 2048;
-                for (var metal : spec.getAsJsonObject("permutations").entrySet()) {
-                    int[] palette = lookup(assets, metal.getValue().getAsString());
-                    var id = ResourceLocation.parse(name.getAsString()).withSuffix("_"+metal.getKey());
-                    NativeImage img = new NativeImage(64,32,true);
-                    for (int i=0;i<mask.length;i++) if (mask[i]!=0) {
-                        int j=0;
-                        while (keys[j]!=mask[i]) j++;
-                        img.setPixelRGBA(i%64,i/64,palette[j]);
-                    }
-                    SpriteContents full = sprite(id,img);
-                    var data = Objects.requireNonNull(InlayAtlas.Pixels.read(full));
-                    bytes += 6L*data.offsets().length;
-                    try (var sparse = data.expand(id); var reference = sprite(id, img.mappedCopy(v -> v))) {
-                        sparse.increaseMipLevel(4);
-                        reference.increaseMipLevel(4);
-                        for (int i=0;i<=4;i++) {
-                            int[] a = sparse.byMipLevel[i].getPixelsRGBA();
-                            assert Arrays.equals(a,reference.byMipLevel[i].getPixelsRGBA()) : id;
-                            pixels+=a.length;
-                        }
-                    }
-                    eager.add(full);
+            var spec = JsonParser.parseReader(reader).getAsJsonObject().getAsJsonArray("sources").get(0);
+            source = PalettedPermutations.CODEC.codec().parse(JsonOps.INSTANCE, spec).getOrThrow();
+        }
+        var sheet = ResourceLocation.parse("minecraft:textures/atlas/armor_trims.png");
+        assert !InlayAtlas.enabled(InlayAtlas.KEY);
+        System.setProperty("exilecraft.optimize.inlays", "false");
+        assert !InlayAtlas.enabled(sheet);
+        System.clearProperty("exilecraft.optimize.inlays");
+        var pack = InstalledAssets.pack("mod/exile_tinkers");
+        var resources = (ResourceManager)Proxy.newProxyInstance(CheckNative.class.getClassLoader(),
+                new Class<?>[]{ResourceManager.class}, (proxy, method, params) -> {
+                    if (!method.getName().equals("getResource")) throw new AssertionError(method);
+                    var id = (ResourceLocation)params[0];
+                    var png = Objects.requireNonNull(assets.get("assets/"+id.getNamespace()+"/"+id.getPath()), id::toString);
+                    return Optional.of(new Resource(pack, () -> new ByteArrayInputStream(png)));
+                });
+        try (var pool = Executors.newFixedThreadPool(2)) {
+            var eager = SpriteLoader.runSpriteSuppliers(null, factories(source, resources), pool).join();
+            assert eager.size() == 3024;
+            var jobs = factories(source, resources);
+            var extra = sprite(ResourceLocation.parse("other:test"), new NativeImage(64,32,true));
+            jobs.add(loader -> extra);
+            jobs.add(loader -> null);
+            var result = InlayAtlas.load(jobs, tasks -> SpriteLoader.runSpriteSuppliers(null, tasks, pool)
+                    .thenApply(loaded -> {
+                        assert loaded.equals(List.of(extra)) : loaded.size();
+                        return loaded;
+                    })).toCompletableFuture().join();
+            assert result.size() == 2 && result.getFirst() == extra;
+            try (extra; InlayAtlas bank = (InlayAtlas)result.getLast()) {
+                compare(bank, eager);
+            }
+            fallbacks(factories(source, resources));
+        }
+        System.out.printf("Declared trim atlas %s -> %s%n",pack(trims,false),pack(trims,true));
+    }
+
+    static List<Function<SpriteResourceLoader,SpriteContents>> factories(PalettedPermutations source, ResourceManager resources) {
+        var jobs = new ArrayList<Function<SpriteResourceLoader,SpriteContents>>();
+        source.run(resources, new SpriteSource.Output() {
+            public void add(ResourceLocation id, SpriteSource.SpriteSupplier factory) { jobs.add(factory); }
+            public void removeAll(Predicate<ResourceLocation> filter) { throw new AssertionError(); }
+        });
+        return jobs;
+    }
+
+    static void compare(InlayAtlas bank, List<SpriteContents> eager) throws Exception {
+        var field = InlayAtlas.class.getDeclaredField("images");
+        field.setAccessible(true);
+        var images = (Map<?,?>)field.get(bank);
+        assert images.size() == eager.size();
+        long pixels=0, bytes=0, bases=0;
+        for (var reference : eager) {
+            var id = reference.name();
+            var data = (InlayAtlas.Pixels)images.get(id);
+            bytes += 6L * data.offsets().length;
+            bases += 4L * reference.width() * reference.height();
+            try (reference; var sparse = data.expand(id)) {
+                sparse.increaseMipLevel(4);
+                reference.increaseMipLevel(4);
+                for (int i=0;i<=4;i++) {
+                    int[] a = sparse.byMipLevel[i].getPixelsRGBA();
+                    assert Arrays.equals(a,reference.byMipLevel[i].getPixelsRGBA()) : id;
+                    pixels+=a.length;
                 }
             }
         }
-        assert eager.size()==3024;
-        var extra = sprite(ResourceLocation.parse("other:test"),new NativeImage(64,32,true));
-        eager.add(extra);
-        var sheet = ResourceLocation.parse("minecraft:textures/atlas/armor_trims.png");
-        assert InlayAtlas.prepare(extra.name(), eager) == eager;
-        System.setProperty("exilecraft.optimize.inlays", "false");
-        assert InlayAtlas.prepare(sheet, eager) == eager;
-        System.clearProperty("exilecraft.optimize.inlays");
-        var dense = new NativeImage(64, 32, true);
-        dense.fillRect(0,0,64,32,-1);
-        try (var override = sprite(eager.getFirst().name(),dense)) {
-            assert InlayAtlas.Pixels.read(override)==null;
-        }
-        var reduced = InlayAtlas.pack(eager);
-        assert reduced.size()==2 && reduced.getFirst()==extra;
-        try (extra; InlayAtlas bank=(InlayAtlas)reduced.getLast()) {
-            bank.increaseMipLevel(4);
-            assert bank.resolve(extra.name())==null;
-            var first = bank.resolve(eager.getFirst().name());
-            assert first != null && first == bank.resolve(eager.getFirst().name());
-            assert InlayAtlas.pack(reduced)==reduced;
-        }
-        System.out.printf("Inlays %d, pixels %d, sparse payload %d B. Declared trim atlas %s -> %s%n",
-                eager.size()-1,pixels,bytes,pack(trims,false),pack(trims,true));
+        bank.increaseMipLevel(4);
+        var first = bank.resolve(eager.getFirst().name());
+        assert first != null && first == bank.resolve(eager.getFirst().name());
+        assert bank.resolve(InlayAtlas.KEY) == null;
+        assert pixels == 8249472 && bases == 24772608 && bytes == 590436;
+        System.out.printf("Compact=%s inlays %d, pixels %d, sparse %d B, joined native variant bases %d -> 0 B%n",
+                Boolean.getBoolean("exilecraft.compact"),eager.size(),pixels,bytes,bases);
     }
 
-    static int[] lookup(Map<String,int[]> assets,String path) {
-        var id = ResourceLocation.parse(path);
-        return Objects.requireNonNull(assets.get("assets/"+id.getNamespace()+"/textures/"+id.getPath()+".png"),path);
+    static void fallbacks(List<Function<SpriteResourceLoader,SpriteContents>> jobs) {
+        var failed = jobs.removeFirst();
+        var first = (PalettedPermutations.PalettedSpriteSupplier)jobs.removeFirst();
+        for (var job : jobs) ((SpriteSource.SpriteSupplier)job).discard();
+        var failure = new IllegalArgumentException("failed sprite");
+        var aborted = InlayAtlas.load(List.of(failed, loader -> { throw failure; }),
+                tasks -> SpriteLoader.runSpriteSuppliers(null, tasks, Runnable::run)).toCompletableFuture();
+        try {
+            aborted.join();
+            throw new AssertionError("failed load published a partial bank");
+        } catch (java.util.concurrent.CompletionException expected) {
+            assert expected.getCause() == failure : expected;
+        }
+        var id = first.permutationLocation();
+        try (var marker = sprite(InlayAtlas.KEY, new NativeImage(64,32,true));
+             var custom = sprite(id.withSuffix("_test"), new NativeImage(64,32,true))) {
+            var result = InlayAtlas.load(List.of(first, loader -> marker, loader -> custom),
+                    tasks -> SpriteLoader.runSpriteSuppliers(null, tasks, Runnable::run)).toCompletableFuture().join();
+            assert result.size() == 3 && result.contains(marker) && result.contains(custom);
+            try (var restored = result.stream().filter(s -> s.name().equals(id)).findFirst().orElseThrow()) {
+                assert restored.getClass() == SpriteContents.class;
+            }
+            var dense = custom.getOriginalImage();
+            dense.fillRect(0,0,64,8,-1);
+            dense.setPixelRGBA(63,31,0x00abcdef);
+            assert InlayAtlas.Pixels.read(custom) == null;
+            dense.setPixelRGBA(0,0,0);
+            try (var copy = InlayAtlas.Pixels.read(custom).expand(custom.name())) {
+                assert Arrays.equals(copy.getOriginalImage().getPixelsRGBA(),dense.getPixelsRGBA());
+            }
+        }
     }
     static SpriteContents sprite(ResourceLocation id,NativeImage img) {
         return new SpriteContents(id,new FrameSize(64,32),img,ResourceMetadata.EMPTY);

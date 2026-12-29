@@ -1,0 +1,11 @@
+{
+  "skill": "engineering",
+  "level": 55,
+  "recipes": [
+    "exile_core:working_part/engineering_bench/anchor_yoke",
+    "exile_core:working_part/engineering_bench/descent_brake",
+    "exile_core:working_part/engineering_bench/pearl_cradle",
+    "exile_core:working_part/engineering_bench/retort_throat",
+    "exile_core:working_part/engineering_bench/sighting_lens"
+  ]
+}

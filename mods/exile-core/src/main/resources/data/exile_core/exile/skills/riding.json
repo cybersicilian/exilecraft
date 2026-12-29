@@ -48,7 +48,7 @@
           "text": "whistle and your mount comes to you",
           "level": 5,
           "needs": "",
-          "how": "Use the whistle key with your mount in earshot."
+          "how": "Alt + Use · Call your last mount."
         },
         {
           "id": "ground_tie",

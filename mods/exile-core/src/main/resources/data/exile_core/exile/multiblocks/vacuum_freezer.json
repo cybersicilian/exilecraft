@@ -30,7 +30,7 @@
   "keys": {
     "B": "minecraft:purpur_block",
     "S": "exile_core:lead_glass",
-    "C": "minecraft:end_stone_bricks",
+    "C": "exile_core:vacuum_trap",
     "a": "minecraft:blue_ice",
     "b": "exile_core:steel_grate",
     "c": "oritech:machine_core_2",

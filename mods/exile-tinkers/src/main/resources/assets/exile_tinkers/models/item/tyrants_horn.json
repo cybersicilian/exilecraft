@@ -1,6 +1,6 @@
 {
   "loader": "tconstruct:tool",
-  "parent": "minecraft:item/handheld",
+  "parent": "neoforge:item/default-tool",
   "textures": {
     "bell": "exile_tinkers:item/tool/brass_horn/bell",
     "reed": "exile_tinkers:item/tool/brass_horn/reed"

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " T ",
+    "WCW",
+    " L "
+  ],
+  "key": {
+    "T": {
+      "tag": "c:raw_materials/prismium"
+    },
+    "W": {
+      "item": "exile_core:silver_wire"
+    },
+    "C": {
+      "item": "minecraft:calcite"
+    },
+    "L": {
+      "item": "exile_core:lead_glass"
+    }
+  },
+  "result": {
+    "id": "exile_core:veil_prism",
+    "count": 1
+  }
+}

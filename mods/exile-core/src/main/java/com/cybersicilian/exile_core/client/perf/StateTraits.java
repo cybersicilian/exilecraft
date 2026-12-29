@@ -56,4 +56,66 @@ public record StateTraits(float destroySpeed, boolean needsTool, StatePredicate 
     public static boolean particles(StateTraits row) { return row != null && row.particles; }
     public static NoteBlockInstrument sound(StateTraits row) { return row == null ? null : row.sound; }
     public static boolean replaceable(StateTraits row) { return row != null && row.replaceable; }
+
+    /** Additional layout trial. Each constructor write publishes the complete state so far.
+     * The small initial rows contain no game references. Final rows are weakly cached. */
+    public record Lit(int emission, boolean shape, boolean liquid, byte reaction, StateTraits traits) {
+        private static final int SHAPE = 256, LIQUID = 512;
+        private static final Lit[] INITIAL = initial();
+        private static final ThreadLocal<WeakReference<Lit>[]> LAST_LIGHTS = ThreadLocal.withInitial(Lit::slots);
+
+        private static Lit[] initial() {
+            var rows = new Lit[64 * 16];
+            for (int i = 0; i < rows.length; i++)
+                rows[i] = new Lit(i & 15, (i & SHAPE) != 0, (i & LIQUID) != 0, (byte) (i >>> 4 & 15), null);
+            return rows;
+        }
+
+        @SuppressWarnings("unchecked")
+        private static WeakReference<Lit>[] slots() {
+            return (WeakReference<Lit>[]) new WeakReference<?>[INITIAL.length];
+        }
+
+        private static Lit row(int emission, boolean shape, boolean liquid, byte reaction, StateTraits traits) {
+            // In the common range use one slot per shape, liquid, reaction and light
+            // combination. An XOR hash can miss on every state of a repeated grid.
+            int slot = (shape ? SHAPE : 0) | (liquid ? LIQUID : 0) | ((reaction & 15) << 4) | (emission & 15);
+            if (traits == null && emission >= 0 && emission < 16 && (reaction & 240) == 0)
+                return INITIAL[slot];
+            var cache = LAST_LIGHTS.get();
+            var ref = cache[slot];
+            var prior = ref == null ? null : ref.get();
+            if (prior != null && prior.emission == emission && prior.shape == shape && prior.liquid == liquid
+                    && prior.reaction == reaction && prior.traits == traits)
+                return prior;
+            var next = new Lit(emission, shape, liquid, reaction, traits);
+            cache[slot] = new WeakReference<>(next);
+            return next;
+        }
+
+        public static int light(Lit row) { return row == null ? 0 : row.emission; }
+        public static boolean shape(Lit row) { return row != null && row.shape; }
+        public static boolean liquid(Lit row) { return row != null && row.liquid; }
+        public static byte reaction(Lit row) { return row == null ? 0 : row.reaction; }
+        public static StateTraits late(Lit row) { return row == null ? null : row.traits; }
+
+        public static Lit light(int value, Lit prior) {
+            if (prior == null) return row(value, false, false, (byte) 0, null);
+            return value == prior.emission ? prior : row(value, prior.shape, prior.liquid, prior.reaction, prior.traits);
+        }
+
+        // These three values are assigned once, in order, before the map-color callback.
+        public static Lit shape(boolean value, Lit prior) {
+            return value ? row(prior.emission, true, false, (byte) 0, null) : prior;
+        }
+        public static Lit liquid(boolean value, Lit prior) {
+            return value ? row(prior.emission, prior.shape, true, (byte) 0, null) : prior;
+        }
+        public static Lit reaction(byte value, Lit prior) {
+            return row(prior.emission, prior.shape, prior.liquid, value, null);
+        }
+        public static Lit late(StateTraits traits, Lit prior) {
+            return row(prior.emission, prior.shape, prior.liquid, prior.reaction, traits);
+        }
+    }
 }

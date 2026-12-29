@@ -48,11 +48,61 @@ public final class CheckColdClips {
         return (BakedAnimations) hook.invoke(null, input, manager, id);
     }
 
+    private static void linearRows() throws Exception {
+        var row = PackedKeyframes.class.getDeclaredField("state");
+        row.setAccessible(true);
+        try (var pool = Executors.newFixedThreadPool(2)) {
+            for (int n : new int[]{4, 5, 24, 512, 513}) {
+                var file = sample(n, EasingType.LINEAR);
+                var a = file.getAnimation("one").boneAnimations()[0].rotationKeyFrames().xKeyframes();
+                var b = file.getAnimation("two").boneAnimations()[0].rotationKeyFrames().xKeyframes();
+                for (var axis : List.of(a, b)) {
+                    MathValue value = new Constant(1);
+                    for (int i = 0; i < n; i++) {
+                        if (i == 6) value = new Constant(123); // Discontinuity.
+                        var end = new Constant(i);
+                        double length = i == 0 ? (axis == a ? -0d : +0d) : i * 0.1;
+                        axis.set(i, new Keyframe<>(length, value, end, EasingType.LINEAR, List.of()));
+                        value = end;
+                    }
+                }
+                if (n > 10) b.set(9, a.get(9)); // Shared key, followed by a distinct start reference.
+                var expectedA = List.copyOf(a);
+                var expectedB = List.copyOf(b);
+                apply(file, "exile_core", "mod/exile_core");
+                var x = (PackedKeyframes) file.getAnimation("one").boneAnimations()[0].rotationKeyFrames().xKeyframes();
+                var y = (PackedKeyframes) file.getAnimation("two").boneAnimations()[0].rotationKeyFrames().xKeyframes();
+                assert x.size() == n && y.size() == n;
+                assert (row.get(x) == null) == (n < 5 || n > 512);
+                var ready = new java.util.concurrent.CyclicBarrier(2);
+                var left = pool.submit(() -> { ready.await(); return x.locate(0).keyframe(); });
+                var right = pool.submit(() -> { ready.await(); return x.get(1); });
+                assert left.get() == right.get() && right.get() == x.get(1);
+                assert row.get(x) == null;
+                // Editing before any read must detach the correct frame, even on a cold axis.
+                var old = y.set(0, x.get(0));
+                assert y.set(0, old) == x.get(0) && y.locate(0) == null;
+                if (n > 10) assert x.get(9) == y.get(9);
+                for (int i = 0; i < n; i++) {
+                    same(expectedA.get(i), x.get(i));
+                    same(expectedB.get(i), y.get(i));
+                }
+            }
+        }
+    }
+
+    private static void same(Keyframe<MathValue> a, Keyframe<MathValue> b) {
+        assert a.startValue() == b.startValue() && a.endValue() == b.endValue();
+        assert Double.doubleToRawLongBits(a.length()) == Double.doubleToRawLongBits(b.length());
+        assert a.easingType() == b.easingType() && b.easingArgs().isEmpty();
+    }
+
     public static void main(String[] args) throws Exception {
         if (!CheckColdClips.class.desiredAssertionStatus()) throw new IllegalArgumentException("Use -ea");
         String ns = "exile_frontier", pack = "mod/" + ns;
         var file = sample(512, EasingType.LINEAR);
         System.clearProperty("exilecraft.optimize.coldClips");
+        linearRows();
         assert apply(file, ns, pack) == file;
         var first = file.getAnimation("one").boneAnimations()[0].rotationKeyFrames();
         var second = file.getAnimation("two").boneAnimations()[0].rotationKeyFrames();
@@ -118,6 +168,6 @@ public final class CheckColdClips {
         for (var entry : map.entrySet()) assert entry.getValue().boneAnimations()[0].boneName().equals("arm");
         var clip = map.remove("two");
         assert map.get("two") == null && map.put("two", clip) == null && map.get("two") == clip;
-        System.out.println("PASS cold clips, pack and size gates, concurrent playback, aliases and map edits");
+        System.out.println("PASS linear rows, cold clips, pack and size gates, concurrent playback, aliases and map edits");
     }
 }

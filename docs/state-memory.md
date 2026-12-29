@@ -2,7 +2,7 @@
 
 [Memory #3709](https://github.com/cybersicilian/exilecraft/issues/3709) · [Release checks](play-measurements.md) · [Class and texture diagnostics](compact-residency.md)
 
-These eleven independent client trials are off by default. Compact accepts the individual
+These seventeen independent client trials are off by default. Compact accepts the individual
 flags below. Standard additionally needs `-Dexilecraft.experiment.shared=true`
 ([shared trials](content-consolidation.md)). They use Exile Core
 and the stock pack pins. No launcher setting, registry entry, asset, mod or heap limit
@@ -10,17 +10,98 @@ changes. Omit the property and relaunch to disable each trial.
 
 | JVM argument for one isolated comparison | Scope | Main risk |
 |---|---|---|
-| `-Dexilecraft.experiment.stateTraits=true` | NeoForge 21.1.267, share eleven values and pack two flags in BlockStateBase | Additional read, private field compatibility |
+| `-Dexilecraft.experiment.stateTraits=true`, `reactions` or `lighting` | NeoForge 21.1.267, [layout choices](#block-state-layout-choices) | Additional read, private field compatibility |
+| `-Dexilecraft.experiment.stateSlots=true` | NeoForge, ModernFix, FramedBlocks and More Culling, share empty cache fields | Extra read and write cost, active row count, threaded reload |
 | `-Dexilecraft.experiment.stateCodecs=true` | NeoForge 21.1.267, defer standard block state serializers | First use, custom saves and retention after use |
 | `-Dexilecraft.experiment.stateViews=true` | FerriteCore 7.0.3, defer full property maps | Private field access, concurrent first use and warmed lookup cost |
 | `-Dexilecraft.experiment.multipartIndex=true` | FerriteCore 7.0.3 and ModernFix 5.28.0, release unused multipart parents and children | Extra baking after collection, contention |
 | `-Dexilecraft.experiment.smallSelectors=true` | NeoForge 21.1.267, start multipart selector maps at capacity for four entries | Extra resizing on complex models |
 | `-Dexilecraft.experiment.menuScreens=true` | NeoForge 21.1.267, defer 298 screens from 23 mods | First menu latency |
 | `-Dexilecraft.experiment.deferredScreens=true` | Oritech 1.2.14, link typed factories on first use | First menu latency and extra wrappers after all menus open |
-| `-Dexilecraft.experiment.registrySuppliers=true` | NeoForge 21.1.267, shared block and item factory classes | Registry compatibility, first invocation |
+| `-Dexilecraft.experiment.registrySuppliers=true` | NeoForge 21.1.267, shared typed registration factory classes | Registry compatibility, first invocation |
+| `-Dexilecraft.experiment.entitySuppliers=true` | NeoForge 21.1.267, [defer selected nonliving entities](#deferred-nonliving-entity-factories) | First spawn or projectile latency |
+| `-Dexilecraft.experiment.pieceSuppliers=true` | NeoForge 21.1.267, [defer structure piece loaders](#deferred-structure-piece-loaders) in three mods | First local structure load |
+| `-Dexilecraft.experiment.blockSuppliers=true` | NeoForge 21.1.267, defer block entity classes across 18 mods | First chunk latency |
+| `-Dexilecraft.experiment.elementFaces=true` | [Reuse Handcrafted faces before baking](#reusing-model-faces-before-baking) | Cache misses, mutable faces and first draw |
 | `-Dexilecraft.experiment.quadFaces=true` | FerriteCore 7.0.3, share identical baked faces | Extra bake CPU, object identity and cache mutations |
+| `-Dexilecraft.experiment.faceOrder=true` | NeoForge 21.1.267, [skip redundant face sorting](#avoiding-redundant-face-sorting) | Corner order and UV compatibility |
 | `-Dexilecraft.experiment.bakeKeys=true` | ModernFix 5.28.0, insertion-ordered model keys during reload | Index growth and event compatibility |
 | `-Dexilecraft.experiment.bakeVariants=true` | ModernFix 5.28.0, reuse repeated model variant strings | Grid order, cost for unique grids |
+
+## Where deferral can help
+
+The sealed .7 Compact multiplayer control on Dec 27 used a 4 GiB heap on
+the 128 GiB Mac. The target is 6,000,000,000 bytes for the entire process.
+These are medians from the title interval and the first 50 seconds of the
+first visit, before death. Focus changes and menus limit frame comparisons.
+
+| Phase | Physical samples | Footprint GB | Gap MiB | JVM samples | Heap used MiB | Metaspace used MiB |
+|---|---:|---:|---:|---:|---:|---:|
+| Title | 34 | 8.511 | 2,395 | 3 | 3,759 | 976 |
+| First visit | 50 | 9.455 | 3,295 | 4 | 3,694 | 1,053 |
+
+Source is the operator's `compact7` control for `5724fe596b2b`. Verify
+`proc.csv`, `heap.log` and `intervals.json` against `SHA256SUMS`. Take
+`physical_MiB` and the JVM's heap and Metaspace used KiB separately over
+the half-open windows. Metaspace already includes class space. Heap usage
+includes garbage. These counters overlap the OS total and cannot be added
+or subtracted to estimate native memory.
+
+Title Metaspace use was 93% of the first visit's median.
+Prioritize startup classes that stay unused through travel and rejoin.
+For factories, measure after the first real chunk or menu as well as at
+registration. The [block factory replay](#deferred-block-entity-factories)
+lost most of its initial advantage after every link. Class metadata alone
+is smaller than the gap. Even the [89 MiB state layout estimate](#block-state-layout-choices)
+and [17 MiB face replay](#sharing-baked-faces) each cover under 3% of it.
+Keep full-process measurement, graphics and native allocations on the same
+[play route](play-measurements.md). The [older OS breakdown](compact-memory.md)
+comes from another build and cannot explain a .7 or .8 delta.
+
+The offline survey found 835 constructor references implementing EntityType.EntityFactory
+in 20 archives, including 311 at Goety's ModEntityType and 102 at Tide's
+TideFish. For comparison, 1,644 EntityRendererProvider and 613
+BlockEntityRendererProvider references include factories that a reload may
+invoke immediately. One class may appear at several sites. The scan of 667
+archives including nested dependencies grouped LambdaMetafactory sites by
+method and factory interface, retained groups of five or more and counted
+constructor handles. The .7 recording used aggregate class counts and sampled
+allocations. Neither establishes when each constructor class loaded.
+Before widening [the factory patch](#deferred-block-entity-factories), check
+the concrete targets in the [diagnostic class log](compact-residency.md)
+through title, reload, play and rejoin. Test attribute registration for
+early links and check first-spawn frame time.
+
+### What the .8 Light pilot adds
+
+One closed Compact Light recording on the busy Mac used the pre-release ABCD
+manifest `99e7c49eea6e`, Java 21, a 4 GiB heap, 6 chunks, 3456 × 2168 and
+a 60 FPS cap. The client shares 426 of 435 archive hashes with published
+`69531844ea99`. Neither visit had a continuous 60-second focused HUD window.
+Do not compare these numbers with the .7 route as a patch effect or use them
+to certify FPS. This build predates the published package.
+
+| Remote visit | Focused stretches | OS readings | Median physical GB | Peak in stretches GB |
+|---|---:|---:|---:|---:|
+| First | 4 | 30 | 9.806 | 9.819 |
+| Rejoin | 5 | 85 | 10.041 | 10.332 |
+| Pooled | 9 | 115 | 9.936 | 10.332 |
+
+The pooled median exceeded six billion bytes by **3,935,872,256 bytes**.
+Session high water was **10,691,289,440 bytes**. Even charging the full
+4,294,967,296-byte heap leaves at least 5,640,904,960 bytes outside that heap
+at the median. This lower bound cannot identify graphics memory or imply any
+particular amount can be freed. At this heap commitment, a 6 GB budget leaves
+1,705,032,704 bytes outside the heap if all of it is physically charged.
+
+The closed operator evidence is ABCD/attempt-01. Verify the digests of
+play.jfr (`83f0980ab839`), foreground.tsv and os.csv (`c5b4a50c7108`) from
+focused-segments.json. Pool unique physicalBytes readings with unixNs inside
+its half-open intervals. High water is the maximum peakBytes across the whole
+file. The pilot debug log (`033b25578161`) reports 2,755 FramedBlocks caches
+for 74,180 states and 4,784 permanent top-level baked models after ModernFix
+initial baking. Neither counts the active state-held model references later in
+play. The pilot lacks [cache sweeps](#measuring-state-cache-occupancy).
 
 ## Offline evidence
 
@@ -96,56 +177,581 @@ machine, including the centrifuge. Reject any content difference, first-use hitc
 worse frame-time tails, reduced FPS or increase in steady process memory. Use physical
 footprint for the 6,000,000,000-byte Mac target. Windows still needs direct validation.
 
+## Block state layout choices
+
+Use one value of `-Dexilecraft.experiment.stateTraits` for each isolated run.
+Omitting the argument keeps the original fields. All three experimental values require
+the pinned NeoForge client. Standard also requires the shared flag above.
+
+| Value | State | With stateSlots | Additional trait storage |
+|---|---:|---:|---|
+| Omitted | 128 B | 120 B | None |
+| `reactions` | 120 B | 112 B | None |
+| `true` | 88 B | 80 B | 48 B per distinct live snapshot object |
+| `lighting` | 80 B | 72 B | Full storage plus 24 B per live lighting row |
+
+These Java 21 sizes use the 30-mixin replay above. The stateViews flag fits in the
+first three modes. The cache costs below apply separately to the stateSlots column.
+The stateTraits options overlap. At 2,405,090 states, packing only reactions
+would save **18.35 MiB** of shallow heap regardless of how often properties change.
+The full option saves another 32 bytes per state less the snapshot rows. It beats
+the smaller change below 1,603,394 rows. At one row per block the estimated total
+remains 89.38 MiB. All three still need in-game memory and FPS checks.
+
+Try the full option first for memory. If it causes a regression, isolate the
+piston and lava change with `reactions`. This version leaves the air copy, all
+eleven later fields and all their getters in place. It packs a nullable piston
+reaction and the lava ignition flag in a byte before the map-color callback.
+No per-state snapshot, cache or lookup map is needed. FerriteCore's neighbour
+table remains intact. The pinned builder sets it and checks it on repeat
+population. Dropping that field alone would leave the full layout at 88 bytes.
+
+Run `~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-state-memory.sh "$GAME" --stack`
+with the same .7 control. The checker compares every method's instruction trace.
+Only the constructor, ignitedByLava and getPistonPushReaction change in this
+mode. It executes the constructor segment and both getters with a controlled
+block override, testing all five enum values and null, both lava values and
+all override results. Five changed layouts bypass the rewrite. The option
+checks cover disabled, malformed, Compact and Standard settings and version pins.
+
+With the installed mixins, 1,048,576 pairs of lava and fallback piston reads
+took 7.457 ms stock and 7.707 ms packed in the shared checkout. A private repeat
+took 9.488 and 8.853 ms. These are median thread CPU times over nine alternating
+C1 samples after four warmups. The differences changed direction. Check real
+piston overrides, lava, saves, frame times and process memory after #3750.
+
+### Published .8 replay
+
+Pass the same [Nightly directory](#comparing-the-published-8-client) used in the
+registry comparison. Run the following with Java 21 to compare the packaged
+helpers and the checkout on the same provider files.
+
+```sh
+~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-state-memory.sh "$GAME" --stack "$NIGHTLY8_DIR"
+```
+
+Use either the .7 Compact control or the private .8 Light pilot for GAME.
+Include the matching operator log. The .7 control has 30 recorded mixins
+and 28 dependency archives including nested providers. The Light pilot has
+32 and 27 respectively. It parked Iris and already included the Exilecraft
+shape, state ID and Sable hooks. The replay verifies each log's ordered list
+and applies grouped configurations, with the layout passes tested separately.
+It verifies provider hashes and checks the two recorded Core and Compat
+classes for .7 or all five for Light against the published replacements.
+The packaged plugin and helper origins are checked before sizing. An altered
+manifest and changed core were rejected separately. Neither input establishes
+the published client's live order, state counts, row occupancy or play memory.
+
+Both implementations reproduced the table above. The published full trial
+used 88 bytes per state and 48 per snapshot. The layout with stateSlots used
+80 per state plus cache rows. The newer full-face sharing change affects
+the number of private cache rows, leaving shallow state size unchanged.
+The packaged comparison checks layouts and transformed instructions.
+The full-face execution and concurrent write checks use the checkout.
+
+### Keeping light emission on the state
+
+A private layout probe left the emission integer in place. Moving map color,
+liquid and shape alone left the state at 88 bytes. Including the reaction byte
+reached 80 bytes, or 88 with stateViews. The alternative snapshot held color,
+liquid, shape and reaction alongside the full traits. Its size rose from 48
+to 56 bytes. If the .7 census had one original snapshot per block, one color
+row per block would save an additional 17.95 MiB, four would save 9.67 MiB
+and sixteen would **cost** 23.46 MiB. These scenarios exclude index overhead.
+
+Discarded before implementation. A synthetic probe used padded Java objects,
+64 states per block and 1, 4 or 16 color variants. Each sample read light
+and shape 1,048,576 times with stride 317 over 8,192 or 65,536 states. After
+eight warmups the median of eleven alternating thread CPU samples was slower
+in all twelve comparisons. The six C1 increases ranged from 18.7% to 101.8%
+and the six tiered increases from 14.9% to 56.7%. Emission alone and a mix
+including color, tool, reaction and liquid gave inconsistent results.
+The probe excludes constructor work, real rendering and FPS.
+
+### Sharing light and shape values
+
+The optional `lighting` mode requires The Sift 2.0.6. It puts emission, shape
+occlusion, liquid and the packed lava and piston flags into one immutable object
+that points to the full snapshot. Early constructor callbacks see only values
+already assigned. The Sift still handles null properties and raises emission to
+at least 12 on ichorlogged states. The constructor assigns the final reference
+after that private hook returns. Changed hook instructions, missing reads, extra
+direct accesses or unexpected writes in the target bypass this pass. The .7
+scan of 667 archives including nested dependencies (184,316 classes) found
+no direct field references from mods to the three private game fields on this
+hierarchy. The Sift uses a mixin shadow. Reflection and later rewrites remain risks.
+
+The extra benefit over `true` is **8 bytes per state minus 24 per live lighting
+row**. At the .7 counts of 2,405,090 states and 51,697 blocks, sharing one full
+snapshot per block gives the following estimates before indexes and JVM overhead.
+
+| Lighting rows per block | Extra saving over full | Total over stock |
+|---:|---:|---:|
+| 1 | 17.17 MiB | 106.55 MiB |
+| 4 | 13.62 MiB | 103.00 MiB |
+| 8 | 8.88 MiB | 98.26 MiB |
+| 16 | −0.58 MiB | 88.80 MiB |
+
+Measure actual live rows after loading, travel and reload. At 801,697 lighting
+rows the extra benefit disappears even before overhead. The 1,024 initial rows
+consume about 28 KiB including their array. Each constructing thread has 1,024
+weak slots. A 32-slot hash made 8,192 rows for a repeating 64-value grid.
+Direct indexing retained just 64 in that replay. Out-of-range lights still
+compare their full integer values and can displace other entries. When
+`stateViews` is requested, its extra flag takes the eight bytes back and the
+plugin falls back to `true`.
+
+The same `--stack` check verifies both sizes, five changed inputs and 1,536 cases
+per cache layout using the transformed assignments and Sift branches. It supplies
+the ichor predicate result and samples each stage with controlled inputs.
+The timing probe uses corresponding 88 and 80 byte objects, six warmups and nine
+alternating samples of 1,048,576 reads. Each pair below is median thread CPU in
+milliseconds for **full / lighting**. Mixed reads also include the packed reaction,
+shape, liquid and tool requirement. The grid shares 64 rows. The second workload
+uses 128 blocks of 64 states with four lights per block and 512 rows in total.
+
+| Synthetic read pattern | Private repeat | Shared checkout |
+|---|---:|---:|
+| Grid, emission | 3.050 / 3.812 | 2.096 / 2.709 |
+| Grid, mixed | 7.182 / 8.820 | 7.122 / 8.508 |
+| Block groups, emission | 2.585 / 4.103 | 2.729 / 3.997 |
+| Block groups, mixed | 7.261 / 10.889 | 6.217 / 9.568 |
+
+Keep this mode off. The extra read slowed every case in both
+runs. Check ichorlogged lighting, chunk rebuilds, median and slow-frame times
+against both stock and full on the same route before considering it. A smaller
+object alone cannot establish a process or frame-time win.
+
+## Sparse block-state caches
+
+The client trial `stateSlots` collects three private fields in an immutable row.
+ModernFix 5.28.0 still owns the model's soft reference, FramedBlocks 10.6.3 owns
+its cache and More Culling 1.0.11 owns the face array. NeoForge is pinned at
+21.1.267. The transformation checks the three fields, both shared array initializers,
+LazyCullShapes stale flag and the readers and writers after the other mixins run.
+The .7 scan of 667 archives found no outside field references. Generated code,
+access transformers and reflection need review on upgrades.
+
+States with no model reference or frame cache share one of two rows when
+their face array is exactly More Culling's empty or full-block array. A change to
+any reference publishes a replacement with a compare-and-set on the state.
+It never dereferences the model, locks a state, clones an array, or coalesces
+content-equal caches. Clearing the last model or frame reference restores the
+corresponding shared row when the array qualifies. A redundant null write
+to the nonvolatile frame field returns after a volatile read. This skips
+the second compare-and-set in normal state construction. Model writes always
+retain volatile publication, including writes of null.
+The original volatile stale flag and synchronized refill guard still protect
+the contents of a face array during its construction. Before the first assignment
+all three reads retain Java's null defaults.
+
+Run `~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-state-memory.sh "$GAME" --stack`
+against the pinned .7 Compact control. The offline Java 21 check weaves 30 installed
+state mixins and the additional client markers, applies the plugin's slot pass and
+checks the field sites with ASM. It executes the injected binding, default creation
+and access sequences under the original class name with an isolated frame type.
+It also checks eleven changed layouts, both profile gates, four pins, 512 rounds
+of three competing writers and soft-reference clearing on a separate fixture.
+It does not bootstrap registries or run a rendering thread.
+
+| Java 21 compressed references | Original | With slots |
+|---|---:|---:|
+| BlockState hierarchy | 128 B | 120 B |
+| Hierarchy with stateTraits=reactions | 120 B | 112 B |
+| Hierarchy with stateTraits=true | 88 B | 80 B |
+| New cache row per private state, plus two shared | 0 B | 24 B |
+
+The stateViews mode flag fit in all six layouts above. The additional saving over
+each baseline is approximately (8 × states − 24 × (private rows + 2)) bytes.
+A state holding several caches pays for one row. A cleared soft reference still
+occupies a private row until the field is reset. At 2,405,090 states the theoretical
+ceiling is **18.35 MiB** and the break-even count is about **802,000 private rows**,
+excluding static fields, the VarHandle and transient updates.
+
+| Assumed private rows | Net saving |
+|---:|---:|
+| 74,196 (the .7 FramedBlocks state count alone) | 16.65 MiB |
+| 250,000 | 12.63 MiB |
+| 500,000 | 6.91 MiB |
+| 1,000,000 | −4.54 MiB |
+
+These scenarios are not estimates of live occupancy. In an isolated hot loop,
+1,048,576 model and face read pairs took 2.83 → 3.69 ms of median thread CPU under
+C1 and 2.42 → 2.73 ms with tiered compilation. Clearing 8,192 model references
+while keeping custom faces allocated an extra 192 KiB. An alternative that
+extended SoftReference did not improve the paired read test and was dropped.
+
+### Full-block cache rows
+
+The updated replay checks that full and empty arrays use separate shared
+rows, that a clone of the full array keeps its own identity, and that
+dropping either cache restores sharing only when the other is absent.
+A cleared soft reference stays private. Three concurrent writers alternate
+between active, empty and full states. The read instructions are unchanged
+from the previous typed trial.
+
+For 65,536 states with the same full-block array and no frame cache, the
+previous helper allocated 1,572,864 bytes when clearing model references.
+The new helper allocated **zero bytes** during that operation and all states
+ended on one 24-byte row created at class initialization. One equal but
+separate array supplied to all states retained 65,536 distinct rows. The
+difference in row storage is 1,572,840 bytes. How often all three conditions
+hold on a live client remains unknown.
+
+| Clear 65,536 model references | Median C1 ms | Median tiered ms | Allocated bytes |
+|---|---:|---:|---:|
+| Previous helper, full array | 1.461 | 0.367 | 1,572,864 |
+| Updated helper, equal copy | 1.518 | 0.332 | 1,572,864 |
+| Updated helper, full array | 1.430 | 0.155 | 0 |
+
+The updated cases alternate over ten samples after six warmups. The
+previous helper ran separately with the same inputs. The updated paired
+read test took 2.125 → 3.008 ms under C1 and 1.714 → 1.818 ms under
+tiered compilation for stock and trial. A private alternative storing
+a lone face array or model reference directly avoided more rows, but a
+shuffled mix took 3.285 ms per million tiered read pairs against 2.113
+for the typed trial. That alternative was discarded.
+
+Keep this off. After #3750 verify the transformed class and count live StateSlots
+rows outside timed runs at join, after travel, after reloading packs and on
+reconnect. Check FramedBlocks placement and caches, culling during threaded
+meshing, model replacement, GC, physical footprint, FPS and frame-time tails
+with and without stateTraits. Reject a regression even if the object layout shrinks.
+
+### Measuring state cache occupancy
+
+Run separately from frame comparisons on an operator-approved build containing
+the probe. The published .8 package predates this diagnostic. Give the existing
+private frame/state recorder one extra JVM option,
+`-Dexilecraft.diagnostic.stateOccupancy=true`. Use normal title, play, travel,
+pack reload and rejoin intervals. Keep each scene stable long enough for several
+sweeps. Remove the option for timing. No second observer or forced GC is needed.
+After the recording closes, run from the checkout with Java 21.
+
+```sh
+~/.local/bin/agent-check --gib 1 -- python3 -B tools/perf/state_occupancy.py "$EVIDENCE/play.jfr"
+python3 -B tools/perf/test_state_occupancy.py
+```
+
+The probe visits at most 4,096 state IDs per recorded frame. At 2,405,090 states
+one pass spans 588 frames, about ten seconds at 60 FPS. It emits one
+`exilecraft.StateOccupancy` event per complete pass. A gap, scene change, visit
+change or size change restarts the pass. The reader checks frame coverage,
+world, visit and diagnostic flags. Inspect allFocused and allAlive before using
+a sweep. Measurements span time. Collection and cache changes can occur within
+a pass, even without a scene change. Discard passes overlapping transitions.
+A missing field, denied lookup or registry hole stops sampling for that launch.
+Keep the normal module access rules. Missing observations give no estimate.
+
+* **present** counts states with a soft model reference whose referent had
+  not cleared at observation. **cleared** counts empty reference objects that
+  still occupy the field. The reader uses `refersTo(null)`, never `get()`.
+  Several states may refer to the same model. No models are loaded or retained
+  by the scan. Neither count measures distinct models, faces or texture bytes.
+* **framed**, **custom** and **full** count non-null frame caches, nonstandard
+  face arrays and the canonical full-block array. **needsRow** counts the union
+  of all model references, frame caches and custom faces. With the slot trial
+  active, **privateRows** counts actual rows other than the two shared defaults.
+  **slotEstimateBytes** uses privateRows for the current packed layout and
+  needsRow as a projection for stock. Negative values indicate a cost.
+* **traitRuns** counts adjacent identity runs within batches. Shared snapshots
+  crossing a batch boundary or recurring later are counted again. Under stable
+  registry contents, **traitEstimateFloorBytes** uses this upper bound on
+  snapshot count for a conservative full-trait layout estimate. It is absent
+  as a number without the full layout. Both estimates use the Java 21 compressed
+  reference sizes above. Neither is an observed physical memory delta.
+
+The offline checks use the normal JFR settings, interrupted sequences, an
+instrumented reference whose getter fails the test, a 2,405,090-visit synthetic
+sweep and an actual transformed cache fixture. Confirm private field access,
+coverage and the mixin layout in a live diagnostic before using the projections.
+
 ## Sharing registration factory classes
 
-The opt-in client patch covers 8,288 item and 7,411 block registrations in 92
-classes across 63 pinned mods. Each registration keeps its key, order and distinct
-supplier instance. Instead of linking a new supplier class at every site, a group of
-up to 96 sites links one class. Each supplier captures its index. A local switch
-invokes the same private method on every request, with no reflection, global lookup
-or cache of game objects. Registration and construction retain their original timing
-relative to the caller. No tick or render code changes.
+Each registration keeps its key, order and distinct supplier. Up to 96 sites share
+one generated supplier class. Each instance captures an index. A local switch
+invokes the same private method on every request. This avoids class generation
+without delaying registration, caching a game object or adding a render hook.
 
-The marker checks the mod version and NeoForge pin. Each group of eligible calls
-must match the expected count for its owner, an exact registration overload,
-constant keys and adjacent uncaptured lambdas with unique local synthetic bodies
-returning Item or Block. This includes some mods' own registration helpers.
-Computed keys in Ice and Fire, constructor references, creative tabs and unrelated
-overloads stay untouched. A count mismatch or failed body check skips the owner
-before any edits. Keep this off for dedicated servers and release defaults.
+The original client trial covers item and block suppliers. The extension adds
+1,916 callbacks in 52 classes across 25 mods, including 436 entity types,
+378 particles, 261 block entity types and 166 component types. These extra
+groups require the exact DeferredRegister.register(String, Supplier) overload,
+DeferredHolder return and a pinned result descriptor for the private method.
+All groups require the mod and NeoForge versions, expected site count, literal
+keys and adjacent capture-free lambdas with unique local synthetic bodies.
+Computed keys, constructor references and other overloads stay untouched.
+A count or body mismatch skips the owner before editing. Keep this off by default.
 
-Run `~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-registry-suppliers.sh "$GAME"`.
-The Java 21 check verifies the installed JARs against the pack, uses a mock mod list
-and runs the actual plugin with Mixin. ASM verifies the initializers and new methods.
-The test restores just the rewritten expressions and compares instruction traces.
-A separate loader executes the linkage and dispatch with observable callbacks in
-place of registry writes and constructors. It checks key and body order, supplier
-identity, deferred invocation, repeat calls, exception propagation, seven changes
-to the target shapes, version mismatches and profile gates.
+### Comparing the published .8 client
 
-| Isolated Java 21 replay, fresh JVMs, one active processor, C1 | Original | Shared |
+Run with Java 21 and the installed .7 Compact archive as GAME. NIGHTLY8_DIR
+contains the published client manifest.json (SHA-256 starting 69531844ea99)
+and Nightly.mrpack. The check verifies the packaged core against the manifest,
+loads its plugin, marker and helper for both published arms and verifies every
+selected input against both its pack pin and the .8 client manifest.
+
+```sh
+~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-registry-suppliers.sh "$GAME" "$NIGHTLY8_DIR"
+~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-registry-suppliers.sh "$GAME"
+```
+
+The .8 comparison uses the same 16,694 callbacks from 141 classes in 72 archives
+in each arm. The .7 control includes three additional registration classes from
+Burnt Dynamic Trees, Create Gunsmithing and Nuclear Science. Their 921 sites are
+absent from **all** .8 arms. No test alters the manifest or a managed install.
+
+| .8 replay, Compact / Standard | Published off | Published on | Expanded on |
+|---|---:|---:|---:|
+| Rewritten sites | 0 | 14,778 | 16,694 |
+| Supplier classes | 16,694 | 2,114 | 252 |
+| Metaspace growth through 32 passes, MiB | 30.01 | 9.41 | 6.80 |
+| Heap growth after collection, MiB | 9.54 / 8.98 | 4.16 | 3.21 |
+| Linking thread allocation, MiB | 128.54 | 19.64 | 5.34 |
+| Link CPU, ms | 806 / 672 | 160 / 161 | 116 / 102 |
+| First calls CPU, ms | 32.2 / 28.2 | 23.5 / 23.9 | 23.1 / 22.6 |
+| Passes 3–32 median CPU, ms | 3.73 / 2.38 | 2.13 / 2.37 | 1.96 / 1.82 |
+
+The expansion saved **2.61 MiB of Metaspace** and **0.95 MiB of post-GC heap**
+over the published opt-in trial. Against the off control the respective differences
+were 23.21 MiB and 5.76–6.33 MiB. Each arm retained 267,104 shallow bytes of
+suppliers. The heap delta includes linkage and the test harness. Allocation
+includes temporary objects. These measurements overlap earlier trials.
+The full .7 control went from 17,615 to 263 supplier classes in 144 owners
+across 75 archives. The block entity, entity and structure piece replays passed
+separately. Their target classes and dependencies can overlap.
+
+The check uses a mock mod list and real Mixin transformations. ASM verifies the
+initializers and generated methods. Restoring just the supplier expressions must
+recover the original instruction traces. A separate loader replays the linkage,
+replacing registration and constructor bodies with observable callbacks. Checks
+cover keys, order, identity, late invocation, repeat calls, exceptions, eight
+target mutations, version mismatches and profile gates. Each arm uses a fresh
+single-processor C1 JVM, reversing order on Standard. Both GC samples retain
+the fixture inputs. The timed region excludes transformation and real construction.
+
+An earlier unbounded switch cost 199–202 ms on the second pass. Keep the group
+limit and test first use. Before enabling, compare registry and sync IDs, recipes,
+tabs, world generation, particles, spawns, server joins, startup, GC, frame times
+and physical footprint on the release JDK. These checks establish neither FPS nor
+whole-process memory savings.
+
+## Deferred block entity factories
+
+The client trial `blockSuppliers` keeps 554 of 580 concrete block entity classes
+unloaded at the end of an isolated registration replay. It saves **11.30–11.36 MiB**
+of Metaspace at that point. After resolving every constructor the difference
+shrinks to **0.85–0.88 MiB**. These are increments in used JVM class metadata.
+Other game code can load the same classes early. The replay cannot predict total
+process memory, world coverage or FPS.
+
+Across 19 registration methods in 18 pinned mods, 609 supplier expressions
+include 24 custom targets and five intermediate return types. Those 29 stay
+unchanged. Five of the remaining 580 keep their original eager factories.
+In preliminary tests, deferring everything in a smaller set of 520 led to
+13.44 ms of thread CPU for one lookup. Keeping the boss spawner, crafting
+machine, crystal assembler, pulverizer and enchanting Wixie cauldron eager
+also links 20 Minetorio peers and one Ars Nouveau base class.
+
+The other 575 factories use 20 shared lambda classes. Each site captures a
+slot in its own instance. Groups of up to 96 use a direct switch to call the
+original constructor with the supplied position and state. A cast to the
+common BlockEntity type lets the verifier check the return without looking
+up the concrete classes. The patch leaves the registry writes in place and
+does no reflective lookup on the creation path. It checks the owner, version,
+method, bootstrap, signatures, count and any required eager target before
+rewriting. The flag is independent of `registrySuppliers`.
+
+### Offline checks
+
+Use Java 21, Python 3.11+, cached ModDev dependencies and the private .7
+Compact installation as `$GAME`. Run sequentially from the checkout.
+
+```sh
+~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-block-suppliers.sh "$GAME"
+~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-block-suppliers.sh "$GAME" --cold
+~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-registry-suppliers.sh "$GAME"
+```
+
+Each mode checks archive hashes and applies the pinned Ars Nouveau access
+rule for Entity.setRemoved to a temporary copy. A mock mod list exercises
+the actual Mixin plugin, including disabled profiles and changed inputs.
+The test verifies the transformed instructions, restores only the selected
+expressions and compares the original registration traces. It then isolates
+factory creation from mod setup. Class logs check which real classes load.
+A separate probe resolves each real constructor handle twice without invoking it.
+Finally, instrumented stand-ins exercise the extracted factories with 32 passes
+and a throwing pass. All 19,140 calls per case check the argument identities,
+constructor selection on successful calls and propagation of the same exception.
+
+| One CPU, C1, stock → trial | Preloaded, forward | Cold, reverse |
 |---|---:|---:|
-| Supplier classes | 15,699 | 209 |
-| Metaspace growth through 32 passes | 27.91 MiB | 6.02 MiB |
-| Allocation on the linking thread | 119.51 MiB | 3.75 MiB |
-| Link CPU, Compact / Standard | 641 / 965 ms | 77 / 156 ms |
-| First calls CPU, Compact / Standard | 28.2 / 33.3 ms | 18.1 / 37.5 ms |
-| Second calls CPU, Compact / Standard | 3.50 / 3.41 ms | 1.68 / 3.07 ms |
-| Passes 3–32 median CPU, Compact / Standard | 3.20 / 2.85 ms | 1.81 / 2.09 ms |
-| Passes 3–32 maximum CPU, Compact / Standard | 3.83 / 4.57 ms | 2.06 / 3.92 ms |
+| Concrete classes at registration | 580 → 26 | 580 → 26 |
+| Factory classes | 580 → 25 | 580 → 25 |
+| Registration Metaspace, MiB | 13.19 → 1.89 | 13.60 → 2.24 |
+| After all lookups, MiB | 13.20 → 12.35 | 13.60 → 12.72 |
+| Registration CPU, ms | 430.45 → 53.97 | 457.73 → 61.45 |
+| Total first lookup CPU, ms | 0.98 → 350.26 | 1.11 → 324.11 |
+| First lookup p95, ms | 0.002 → 1.673 | 0.002 → 1.693 |
+| Slowest first lookup, ms | 0.320 → 5.827 | 0.371 → 4.772 |
+| All repeat lookups, ms | 0.84 → 2.11 | 1.01 → 1.74 |
+| First pass of 580 stand-ins, ms | 2.176 → 3.584 | 2.426 → 3.393 |
+| Passes 3–32 median, ms | 0.163 → 0.172 | 0.166 → 0.166 |
+| Passes 3–32 maximum, ms | 0.283 → 1.855 | 0.264 → 1.020 |
 
-A single switch per owner cost 199–202 ms on the second pass in the expanded
-fixture. Bounding the groups cost about 0.24 MiB of metadata and avoided this stall
-in two 32-pass replays. First-call results varied. The shared-checkout run above
-was slower on Standard while the earlier replay took 21.0 ms versus 25.6 ms stock.
-Keep first use in the release checks.
+The forward run uses Compact gating and inspects the constructors of BlockPos,
+BlockState and BlockEntity first. The reverse run uses Standard shared gating
+and omits that preload. The modes test sensitivity to ordering. They cannot
+isolate a profile effect. Registration omits transformation time. Class
+logging adds overhead and the lookup probe differs from the direct game call.
 
-The **21.89 MiB** Metaspace difference includes the earlier 8,244-site trial
-(11.68 MiB). The allocation delta includes transient objects. Both measurements
-exclude Mixin transformation and real constructors. Neither establishes the
-process footprint or FPS. After #3750 compare registry and sync IDs, recipes, tabs,
-block and item construction, server joins, startup, GC, frame times and physical
-footprint in both profiles on the release JDK.
+Keep this off. First-use work may cluster when entering a machine-heavy chunk.
+After #3750, compare with and without this flag on the same release and route.
+Check registry IDs, saved NBT, placement, rendering, ticking, unloading, reload
+and reconnect. Measure physical footprint and frame times on matched live
+visits in both profiles. Collect class logs separately. Reject regressions in
+first-chunk latency, FPS or frame pacing even if startup improves.
+
+## Deferred nonliving entity factories
+
+The client trial `entitySuppliers` applies to 210 of 484 constructor sites
+in eight pinned mods. Of 480 distinct target classes, 331 linked during the
+isolated registration test. That left **149 unloaded**, saving 3.23–3.24 MiB
+of used Metaspace. Linking everything reduced the difference to 0.22–0.24 MiB.
+Other startup code could already have loaded these classes.
+
+| Owner | Distinct classes selected | Still unloaded at registration in the private replay |
+|---|---:|---:|
+| Goety | 115 | 72 |
+| Create Big Cannons | 20 | 20 |
+| Ars Nouveau | 19 | 15 |
+| Ice and Fire CE | 19 | 12 |
+| Botania | 14 | 12 |
+| The Factory Must Grow | 8 | 8 |
+| Create Things and Misc | 7 | 7 |
+| The Sift | 6 | 3 |
+
+The [survey](#where-deferral-can-help) includes repeated constructors and
+methods outside static initialization. A wider 12-mod test with 640 targets
+saved about 14 MiB after loading 362 classes with direct references in
+registration or attribute handlers. That shortcut missed indirect users.
+Resolving Twilight Forest's Yeti took 26 ms in one reverse-order pass.
+Expanding the scan to 15 pinned mods identified 433 LivingEntity subclasses
+by ancestry and 19 further directly referenced classes. The narrower
+selection keeps all of them eager. A subsequent nine-mod test still saw a
+9.7 ms first lookup for a Create contraption. Leave Create's own registration
+untouched. Keep the Botania mana minecart, Ars spell wall, cannon carriage,
+pitch-oriented contraption and machine-gun projectile eager too.
+
+The same two-argument factory emitter now serves block entities and entities.
+Each captured slot selects the original constructor with the same arguments.
+The two trials have independent client markers and switches. For entities,
+each pin also checks SHA-256 over the ordered internal constructor owner names,
+encoded as UTF-8 with a zero byte after every name. Each pair of zero-based
+indices selects a range including its start and excluding its end, among
+eligible constructor expressions only. A changed name, order, count or
+unsupported shape bypasses the rewrite. No hierarchy scan runs in the game.
+
+### Checking the entity replay
+
+Use the same Java 21 and private .7 Compact snapshot as the block factory test.
+
+```sh
+~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-block-suppliers.sh "$GAME" --entities
+~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-block-suppliers.sh "$GAME" --entities --cold
+```
+
+| Shared checkout, original → trial | Forward, common types preloaded | Reverse, cold |
+|---|---:|---:|
+| Distinct factory classes | 484 → 283 | 484 → 283 |
+| Metaspace saved at registration, MiB | 3.23 | 3.24 |
+| Saved after all constructor links, MiB | 0.22 | 0.24 |
+| First lookup p95 thread CPU, ms | 0.004 → 0.906 | 0.003 → 0.818 |
+| Slowest lookup thread CPU, ms | 0.534 → 2.009 | 0.709 → 2.580 |
+
+The fixture verifies archive hashes and reproduces the pinned Ars Nouveau
+and Ice and Fire access rules on private class copies. It checks both profile
+gates, changed pins, an altered constructor with an unchanged site count,
+argument order, distinct factories, exception propagation and original call
+order. It loads the 267 living classes and direct attribute and registration
+references without initialization as a separate checkpoint. All were already
+linked in these eight owners. Every run makes 15,972 calls with inert
+constructors. Real classes are resolved separately without spawning entities.
+The Metaspace readings exclude transformation and game initialization.
+Latency varies with link order, compilation and other work.
+
+Keep this disabled. After #3750 clearance, compare observed target loads at
+title, join and rejoin with the [class log](compact-residency.md). In separate
+timed visits, measure first launches of volleys, cannon shells, spells and
+contraptions, reload, save restoration, p95/p99 frame times and total process
+footprint. Check both client profiles and a local world. Reject any first-use
+stalls, rendering differences or FPS loss.
+
+The regression replays on the same checkout still deferred 554 of 580
+block entity targets in both orders. One forward block entity lookup took
+7.83 ms, so the existing first-chunk latency check remains important.
+At that revision the block and item patch handled 15,699 sites with 209
+supplier classes. Do not add the three tests' Metaspace deltas together.
+Their class dependencies overlap.
+
+## Deferred structure piece loaders
+
+`pieceSuppliers` changes client-side registration of saved structure piece
+deserializers in Aether 1.5.10, Spawn 4.0.8-1.21.1 and Twilight Forest
+4.8.3345. Remote play makes these worth testing because the server normally
+reads the structure starts. A client hosting a local world can use them.
+The patch leaves registry keys, generation rules, saved tag formats and the
+dedicated server untouched. Keep it off pending tests with a copied local save
+and a remote server.
+
+The shared two-argument factory emitter now accepts the actual interface
+method name. Here it emits `load(StructurePieceSerializationContext, CompoundTag)`
+for the structure piece interface. It validates the exact pinned constructor order
+and signatures before changing a registration class. Four factory classes
+cover 187 sites. The other eight keep their original factories. Twilight
+Forest's separate static `TwilightJigsawPiece.defaultDeserialize` remains intact.
+
+Deferring all 195 constructors saved 3.11–3.35 MiB of used Metaspace at
+registration in a preliminary isolated test. The worst first lookup took
+23.77 ms forward and 44.11 ms in reverse. Keeping only Hollow Hill eager
+still produced a 6.81 ms reverse lookup. The final selection keeps each
+constructor that crossed 4 ms in either initial run. The test names all eight
+in `tools/perf/block-suppliers/compare.py`. Their dependencies consume part
+of the apparent saving. The final replay also links the original static
+jigsaw factory in both arms.
+
+| Stock → trial | Preloaded, forward | Cold, reverse |
+|---|---:|---:|
+| Loaded piece classes at registration | 195 → 80 | 195 → 80 |
+| Factory classes for constructor sites | 195 → 12 | 195 → 12 |
+| Registration Metaspace, MiB | 3.15 → 1.67 | 3.46 → 1.96 |
+| After all lookups, MiB | 3.16 → 2.93 | 3.46 → 3.23 |
+| Registration CPU, ms | 145.88 → 59.82 | 88.10 → 53.67 |
+| First lookup p95, ms | 0.002 → 1.157 | 0.002 → 0.893 |
+| Slowest first lookup, ms | 0.528 → 2.774 | 0.271 → 2.097 |
+
+The eight eager sites pulled in 72 additional Twilight Forest classes.
+That left **115 unloaded** out of 195 until forced linkage. Factory counts
+exclude the unchanged jigsaw site. The forward run preloads constructors of
+the base piece, serialization context and tag. The reverse run omits that step.
+
+Run sequentially on the pinned .7 Compact fixture with the same Java 21
+environment as the block entity replay.
+
+```sh
+~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-block-suppliers.sh "$GAME" --pieces
+~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-block-suppliers.sh "$GAME" --pieces --cold
+```
+
+The fixture checks real class loads, not full mod startup. It verifies the
+registration instruction trace and resolves each real constructor handle
+twice. Stand-ins exercise 6,435 calls per arm, including exception identity.
+No real world data is deserialized. Registration timing excludes transformation and
+includes class logging. Other mods and startup hooks may load more classes.
+Before enabling, check loaded classes at title and after remote travel and
+rejoin, then reopen a copied single-player world with saved structures from
+all three mods. Compare saved tags, missing-piece warnings, chunk stalls,
+slow frames and physical footprint with the same route and settings.
 
 ## Model keys during baking
 
@@ -156,42 +762,91 @@ The .7 Compact debug log records the Alex's Caves visibility restriction in both
 
 With `bakeKeys` the client plugin changes only the allocation of the private final
 `topLevelModelLocations` set. It checks the owner, field, constructor and assignment
-before substituting AppendOnlySet. The keys, insertion order, namespace filter and
+before substituting ModelKeySet. The keys, insertion order, namespace filter and
 on-demand model supplier stay with ModernFix. FerriteCore already shares variant strings.
 No extra string pool, model bake, frame callback or cross-reload cache is involved.
 
-AppendOnlySet keeps original objects in insertion order in 4,096-entry pages. Its
-power-of-two hash table stores one integer per slot. The low bits hold the one-based
-position and the spare high bits reject most unrelated keys before reading a page.
-A load limit below capacity keeps every position representable. More locations than
-expected can grow the table. This collection requires a single writer, stable key hashes,
-no removal and safe publication before concurrent reads. Recheck the event wrappers on
-any upgrade, particularly their mutation paths and assumptions about specific set types.
+AppendOnlySet keeps the original objects in insertion order in 4,096-entry pages.
+Its general hash table stores one-based positions. The table can index just a subset
+of the pages' keys, so growth rehashes only occupied slots and positions use the full
+integer. The old hash tags depended on the table being larger than the entire set.
+The collection requires a single writer, stable keys, no removals and safe publication
+before concurrent reads. Check all four assumptions and the wrappers on upgrades.
 
-Run `~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-bake-keys.sh "$GAME"`
-with Java 21, the .7 client census and generated Every Compat resources. The check
-verifies the installed ModernFix hash and the transformed constructor with the real
-plugin and a mock mod list. It tests the pinned lazy entry iterator with a stand-in
-registry, including key-only scans with zero value reads, explicit access and writes.
-The registry size tracks registered models even when the iterator sees more keys.
+ModelKeySet indexes the first contiguous run per resource ID. It budgets one
+ID per 16 expected keys, clamped between 1,024 and 131,072.
+The first variant is tested directly. Another 3,072 fit in a local table of
+16-bit offsets at 75% load. A later inventory key for the same ID, an oversized
+tail, an unrelated object or null goes through the general table after checking
+for duplicates. Each insertion still appends the exact object to the same pages.
+An equal ID and variant must imply model key equality in this pinned release.
 
-The offline replay used 2,405,090 states plus 65,442 items from the census. It used
-404,440 actual generated Handcrafted variant keys and filled the remaining slots with
-synthetic model IDs. Other event-specific additions and overlaps were not reconstructed.
-A Java agent sized the set and all backing arrays, excluding the identical key objects.
-The two passes reversed measurement order. Timings are thread CPU with tier 1 compilation.
+While a grid exactly matches the previous grid's prefix, it can read that
+grid's table. Linear probing inserts offsets in order. A bucket belonging to
+a later key was empty during prefix construction, so it terminates a search.
+A divergence builds a private table from the prefix before inserting anything.
+A completed private table can also share an earlier array of the same length
+after comparing every slot. Offsets always address the current ID's keys.
+Only unshared arrays go back into the builder's scratch space. A lookup never
+constructs a key or touches the model value. A retained registry view can still
+keep the entire index alive. Scattered IDs and unique layouts can cost extra
+memory and resizing compared with the earlier flat experiment.
 
-| Per set, 2,470,532 locations | Original | Trial |
-|---|---:|---:|
-| Index storage | 48.00 MiB | 25.45 MiB |
-| Insert all | 473–480 ms | 191–192 ms |
-| Iterate all in order | 295–299 ms | 15–19 ms |
-| Look up all existing keys | 626–639 ms | 186–202 ms |
+Use Java 21 with the .7 Compact census and optionally the .8 Light pilot.
 
-An earlier version without hash tags cost about 125 ms more than stock to populate.
-Timing varied across runs. The current version saved **22.55 MiB per event set** in
-the fixture. The two lifetimes may be disjoint. Do not double this number or count it
-as retained play memory. No FPS or process delta has been measured.
+```sh
+~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-bake-keys.sh "$GAME" "$LIGHT"
+```
+
+The offline check verifies the installed ModernFix pin and the transformed constructor
+with the real plugin and a mock mod list. It exercises the pinned lazy entry iterator
+with a stand-in registry, including key-only scans with zero value reads, explicit
+access and writes. It tests collisions, reordered keys, repeated grids, late additions,
+growth, object identity, filters and unsupported removal. The optional second path
+adds an isolated copy of the two hash-checked pilot index classes to both comparisons.
+
+The census sample used 2,405,090 states plus 65,442 items. It includes 404,440
+actual generated Handcrafted variant keys with synthetic groups of 64 to fill
+the count. The Light sample uses 583,593 Every Compat JSON variant entries in
+sorted file order without filler. Neither reconstructs all game keys, registry
+order, visibility, overrides or overlaps. The pilot column is its opt-in code
+replayed offline. The pilot was a pre-release build.
+
+The ModernFix archive and both earlier index classes also matched the published
+.8 client (manifest SHA-256 prefix 69531844ea99). Check the ModernFix SHA-512
+in modrinth.index.json and compare AppendOnlySet and AppendOnlySet$1 from
+overrides/mods/exile_core.jar with the two class digests in inputs.py.
+
+The Java agent measures the set, auxiliary records and distinct backing arrays,
+excluding the same model keys in all arms. Construction allocation uses the
+current thread's counter. Timings are thread CPU under Java 21 C1. Ranges
+cover four measurements with the outer arms reversed and pilot in the middle.
+
+| Sample | Index | Storage MiB | Allocated MiB | Add ms | Scan ms | Find ms |
+|---|---|---:|---:|---:|---:|---:|
+| Census | stock | 48.00 | 48.00 | 535.3–923.8 | 338.3–566.7 | 754.4–1209.2 |
+| Census | pilot | 25.45 | 25.45–25.49 | 270.6–368.5 | 19.8–28.8 | 284.4–355.1 |
+| Census | grouped | 12.87 | 12.88 | 81.0–95.9 | 16.4–22.4 | 136.8–165.1 |
+| Light | stock | 12.00 | 12.00 | 92.4–138.8 | 44.6–83.0 | 122.6–154.4 |
+| Light | pilot | 6.24 | 6.24 | 35.9–48.2 | 5.2–7.8 | 33.7–51.0 |
+| Light | grouped | 4.40 | 4.41 | 50.5–70.9 | 5.6–6.7 | 37.4–45.8 |
+
+On census inputs this saves **35.13 MiB** against stock, **12.58 MiB** over
+the earlier trial. The all-generated sample saves **7.60 MiB** against stock
+and **1.83 MiB** over the earlier trial. These are alternate fixtures. The
+synthetic grids share unusually regular layouts. Construction on the generated
+sample could take longer than the earlier trial. Check cold reloads directly.
+
+An adverse control inserts 135,000 unique IDs, then revisits all of them in order
+with a second variant. Before limiting group count by expected size the trial
+used 7.03 MiB, exceeding stock's 6.00 MiB. The bounded version used 3.67 MiB
+and preserved identity, lookups and encounter order. Very small sets and ID
+distributions different from these samples can still lose memory.
+
+Each figure covers one event set. The two lifetimes may be disjoint. Do not
+double the savings or deduct them from sustained process memory. The Light log
+shows 21.04 s in ModifyBakingResult delivery to mods. That includes other work
+outside this replay. No end-to-end time, FPS or process delta has been measured.
 
 After #3750 clearance, confirm both transformations and compare cold start, resource
 reload, peak footprint, GC, world entry, alive play, reconnect and frame times.
@@ -269,7 +924,7 @@ return point lookups to the replacement map. No global map tracks the states. Re
 other transformations added after these checks require separate compatibility review.
 
 Run `~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-state-views.sh "$GAME"`
-with Java 21 and the pinned client. The harness checks three JAR hashes and four
+with Java 21 and the pinned client. The harness checks six JAR hashes and four
 FerriteCore settings. It applies the actual Accessories, Create and FerriteCore mixins,
 FerriteCore's post-apply rewrite and the client plugin, using a mock mod list.
 It substitutes the verified configuration constants for game configuration queries
@@ -306,7 +961,7 @@ full use. The retained version follows FerriteCore's interface calls.
 | 100% | 27.81 ms | 29.41 ms |
 
 Each timing covers 1,048,576 iterations of two point reads and a membership check.
-The comparison warms both implementations and alternates order with four samples per side
+The original comparison warmed both implementations and alternated order with four samples per side
 in the same isolated JVM. Cold-map observations overlapped widely. The full-use
 difference was about 1.6 ms per million iterations on this run. Neither this result
 nor smaller retained heap establishes a frame-rate improvement.
@@ -321,6 +976,85 @@ After #3750 clearance, measure the actual fraction of opened maps and both remot
 and integrated play. Compare startup, reload, reconnect, property cycling, fluid
 updates, collisions, rendering, registry synchronization, peak and steady memory,
 frame times and tick times. Reject any regression before considering a default.
+
+### Model names without opening property maps
+
+With `stateViews` enabled, building a model name on an ordinary block state can
+keep the property map closed. On a cache miss ModernFix 5.28.0's
+`ModelLocationCache$1` calls `BlockModelShaper.stateToModelLocation`.
+Previously the two-argument method asked for the full map. That created a
+16-byte FerriteCore wrapper retained by the state, then a temporary entry set
+and entries just to iterate the properties.
+
+The shortcut replaces the adjacent map read and formatter call. It checks the
+call site, formatter length, delimiters and property naming methods. The same
+model ID and constructor still handle the result. The helper uses the same
+property set in its current iteration order and looks up each value through
+the holder. It keeps no cache. Only a concrete BlockState with an installed
+direct-access flag can take this path. Construction, singletons, subclasses,
+explicit map replacements and holders missing the marker use the original
+formatter. Full map requests still return one stable map. Recheck custom
+properties that mutate the state while formatting, later transformers and
+changes to either getter on upgrades. The guards cannot detect all of them.
+
+Use Java 21, the .8 Light pilot or .7 Compact control and the optional
+[published .8 directory](#comparing-the-published-8-client).
+
+```sh
+~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-state-views.sh "$LIGHT" "$NIGHTLY8_DIR"
+```
+
+The second argument adds the previous opt-in alongside the published off
+control and the checkout opt-in. It verifies the manifest, core and six provider
+pins. The replay applies the three holder mixins, FerriteCore's post-processing,
+PropertyLayoutMixin and the ModernFix, Confluence Magic Lib and More Culling
+shaper mixins in the order recorded in Light. It extracts the actual transformed
+static formatting methods and substitutes a synthetic StateHolder subtype for
+BlockState. It bypasses game startup, registry lookup, model caches and rendering.
+The mixed sample shuffles two sets of eight grids. Each grid has 64 integer
+values and between zero and seven Boolean properties. All names are checked
+against the original formatter. Additional cases cover a mutated key set,
+custom maps, missing hooks, six changed instruction sequences and later access.
+
+| Synthetic inputs | .8 off | .8 on | Checkout on |
+|---|---:|---:|---:|
+| Full maps after 4,096 names | 4,096 | 4,096 | 0 |
+| Full maps after 32,640 mixed names | 32,640 | 32,640 | 0 |
+| Thread allocation for mixed names, MiB | 25.24 | 25.73 | 16.44 |
+
+The mixed replay avoided **522,240 retained wrapper bytes** versus both .8
+controls at that checkpoint. The construction counter includes temporary
+allocations and the output array. Its reduction of **9.29 MiB** against
+the .8 opt-in includes the avoided wrappers. These figures overlap each
+other and the deferred-map ceiling above. A later map request still opens
+the view. Live savings require states that reach this path before a full map
+request and keep the view closed afterwards.
+
+Thread CPU below is median milliseconds of six measurements per arm after
+warmup, rotating and reversing order in one Java 21 tiered JVM. The two
+columns within each cell show the isolated replay and a checkout repeat.
+Naming rebuilds 32,768 locations on the small grid. Point reads cover the
+same uniform workload as the earlier table. Mixed reads do 261,120 iterations
+of one integer lookup, a hit and a same-name identity miss on shuffled grids.
+The percentages apply to full maps opened before the point-read measurements.
+The naming sample repeats over warmed states.
+
+| Operation | .8 off | .8 on | Checkout on |
+|---|---:|---:|---:|
+| Model names | 8.68 / 11.02 | 9.19 / 11.58 | 5.98 / 8.84 |
+| Uniform reads, 0% | 15.85 / 41.33 | 19.49 / 48.48 | 19.45 / 50.29 |
+| Uniform reads, 25% | 15.04 / 40.35 | 18.91 / 51.18 | 18.78 / 50.80 |
+| Uniform reads, 100% | 13.56 / 43.71 | 17.09 / 49.31 | 17.16 / 48.62 |
+| Mixed reads, 0% | 42.32 / 96.22 | 15.42 / 48.75 | 19.87 / 49.82 |
+| Mixed reads, 25% | 63.46 / 100.27 | 34.57 / 48.57 | 32.53 / 51.95 |
+| Mixed reads, 100% | 63.18 / 97.13 | 32.48 / 51.56 | 43.02 / 56.11 |
+
+The name shortcut was faster than either .8 arm in these tests. The existing
+deferred map option was slower than off on the uniform reads and faster on the
+mixed ones. The shortcut leaves those point reads unchanged. Timing varied
+between runs. Keep the option off pending live verification of names and
+overrides, first draw, FPS, frame-time tails and total process memory in both
+profiles during travel, resource reload and reconnect.
 
 ## Sharing baked faces
 
@@ -386,6 +1120,320 @@ times, chunk rebuilds and process memory with the option off and on. Include
 shader changes, resource reloads and rejoin. Check for consumers that attach
 data by face identity or modify a face after insertion, especially cache resets.
 Reject a regression in rendering, frame time or first-use latency.
+
+## Avoiding redundant face sorting
+
+`faceOrder` reduces temporary allocations during baking. It has no cache of
+models or vertices. It reuses a private array for two direction counts and
+one read-only scan. It bypasses FaceBakery's winding pass only for rectangles
+already in the corner order required by FaceInfo. Each fixed coordinate and
+pair of endpoints must match bit for bit. Bounds must stay inside the game's
+±999 sentinels and both spans must exceed the matching tolerance or equal
+its boundary. This leaves each UV pair with a single exact source corner.
+Mixed zero signs, coincident corners, NaN, infinities, out-of-range coordinates
+and unexpected layouts fall through. The original face creation, rotation,
+normal packing, lighting and tinting code still runs.
+
+With the same Java 21 .7 control and cached dependencies as the face-sharing
+check, run the two commands sequentially.
+
+```sh
+~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-quad-pool.sh "$GAME"
+~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-quad-pool.sh "$GAME" --winding
+```
+
+The first test still uses a generic ModelState. NeoForge treats it as
+potentially arbitrarily rotated and skips winding. The second uses the
+game's BlockModelRotation.X0_Y0 for the full set of 11,903 models, includes
+both Sift 2.0.6 rotation mixins, and checks the three direction call sites.
+All four cases produced the same vertex stream checksum `6d60c50b8cd8ca70`
+across 471,450 faces. The older control checksum differs because the
+transformation and winding path differ.
+
+| Isolated catalog | Allocated MiB | Face objects held | Heap MiB |
+|---|---:|---:|---:|
+| Original | 558.151 | 471,450 | 48.710 |
+| faceOrder | 525.971 | 471,450 | 48.713 |
+| quadFaces | 559.407 | 97,562 | 31.920 |
+| Both | 527.316 | 97,286 | 31.898 |
+
+The allocation column covers all work on the test thread during the catalog
+pass, including JSON and test copies. The heap column follows collection
+with the entire catalog held. Face sharing accounts for the retained reduction.
+Avoiding redundant sorting reduces allocation pressure. Keep those figures
+separate. Real residency depends on ModernFix and the player's route.
+In this run the four catalog passes used 430.6, 360.0, 350.1 and 504.4 ms of
+thread CPU respectively. With both switches enabled that was slower than
+stock. These single passes also include parsing, checks and class loading.
+
+The checker tested 98,304 inputs against the shortcut. For all 34,069
+accepted inputs it ran the original sort and compared every word. It also
+compared pairs of complete bakes on 4,998 combinations of six directions,
+16 block rotations plus generic identity and 49 bounding boxes, including
+UV restoration, face data and independent vertex arrays.
+
+| Builder | Rotation | CPU ms, original → faceOrder | Bytes per face, original → faceOrder |
+|---|---|---:|---:|
+| Original | Zero degrees | 2.154 → 1.702 | 510 → 286 |
+| Original | All 16 | 2.292 → 2.116 | 510 → 409 |
+| Original | Generic identity | 1.599 → 1.567 | 326 → 286 |
+| quadFaces | Zero degrees | 2.891 → 2.382 | 510 → 286 |
+| quadFaces | All 16 | 3.275 → 2.882 | 510 → 409 |
+| quadFaces | Generic identity | 2.274 → 2.216 | 326 → 286 |
+
+These are median thread CPU times and allocated bytes per face for a baker
+and builder on one thread. Each sample bakes 16,384 faces with one builder
+per 32 faces. The test alternates the two bakeries in one JVM for nine samples
+after five warmups, then repeats with face sharing in another JVM. Compare
+within each pair. Full catalog CPU varied across processes. No GPU, real
+atlas, shader or in-world frame timing is involved.
+
+Keep both options off pending #3750. Check model rotations, texture seams,
+Sift Euler rotations, custom resource packs, first draws, shader changes,
+reload, reconnect, GC, physical memory and frame times. Compare stock, each
+flag alone and both together. Reject any visual or frame pacing regression.
+
+## Matched face bakes
+
+Run `~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-quad-pool.sh "$GAME" --paired`
+against the same .7 Compact snapshot. This isolates the work of baking and
+inserting faces. One Java 21 process loads four separately transformed pairs
+of FaceBakery and SimpleBakedModel.Builder. They share the parsed elements,
+resolved synthetic tiles and transformed quad class. The run uses the same
+11,903 models at X0_Y0 with unculled insertion. Each pass verifies per-model
+lengths and compares all 471,450 faces in sequence to the original, including
+every vertex word, sprite identity, direction, tint, shade and ambient occlusion.
+The reference vertex checksum is `6d60c50b8cd8ca70`.
+
+After two warmups, eight rounds rotate the four configurations so each
+runs twice in each position. Before each pair the fixture resets FerriteCore
+and requests collection. The repeat builds a second set with the first
+still live, without another reset. Both use new builders. The columns show
+median thread CPU, median thread allocation, the range of additional face
+objects and the number of rounds faster than the corresponding original.
+Only bake and insertion work, including builder creation and storage, is
+timed. Checks, reset and parsing are outside the timed region.
+
+| Pass | Options | CPU ms | Allocated MiB | New live faces | Faster |
+|---|---|---:|---:|---:|---:|
+| Fresh | Original | 192.174 | 230.191 | 471,450 | — |
+| Fresh | faceOrder | 180.495 | 198.234 | 471,450 | 6/8 |
+| Fresh | quadFaces | 281.342 | 231.445 | 96,403–98,027 | 0/8 |
+| Fresh | Both | 278.074 | 199.491 | 96,091–97,995 | 0/8 |
+| Repeat | Original | 188.278 | 229.690 | 471,450 | — |
+| Repeat | faceOrder | 164.778 | 197.734 | 471,450 | 8/8 |
+| Repeat | quadFaces | 292.631 | 230.774 | 94,417–96,166 | 0/8 |
+| Repeat | Both | 273.859 | 198.821 | 94,252–96,322 | 0/8 |
+
+Each additional face costs 48 bytes on this JVM. The repeat counts only
+identities absent from the first set. Table cost, other retained objects
+and garbage collection affect the actual heap delta. A second full set
+is a reuse stress test. ModernFix can keep far fewer live models in play.
+
+The initial private comparison at 262eef421 had fresh CPU medians of
+169.0 ms for the original and 227.3 ms with both trials. On the repeat
+they were 156.4 and 246.1 ms. Three alternatives failed to reverse that
+result. Storing the bindings in a record, passing constant field handles
+with 32,768 slots, and moving cache comparisons into the builder with
+8,192 slots all lost to their same-run control in eight out of eight
+fresh and repeat comparisons with both options. The larger index lowered
+fresh face counts to 50,646–51,573, but its repeat took 315.5 ms against
+191.7 ms. It also quadrupled the table's slot count. None of these
+alternatives changed the shipped paths.
+
+Keep the trials disabled. Test faceOrder independently first. A faster
+repeated bake would still need a first-draw and p95/p99 frame-time check
+on the same route. A slower isolated bake signals a risk to on-demand
+loading and does not establish an FPS loss.
+
+On the shared checkout, faceOrder alone cut temporary allocations by
+31.96 MiB per pass. Its CPU medians fell by 6% fresh and 12% on repeat.
+With both options, the first set avoided about 17.1 MiB of face objects
+before table costs. The repeat avoided another 17.2 MiB while the first
+set stayed live. Both passes took about 45% more thread CPU than stock.
+These percentages describe the fixture only. No player setting changed.
+
+## Reusing model faces before baking
+
+`elementFaces` tests the Handcrafted 4.0.3 block catalog under NeoForge
+21.1.267. The earlier `quadFaces` trial looks for matches after geometry
+creation. This one looks up a face before calling BlockModel.bakeFace in
+ElementsModel.addQuads. A hit still goes through the original culled or
+unculled builder call, including FerriteCore. The trial adds no draw hook.
+
+The original catalog path accepts `handcrafted:block/`. The
+[generated furniture trial](#generated-furniture-and-small-model-sets)
+also accepts `everycomp:block/hc/` with an ordinary Handcrafted sprite in
+`block/table/sheet/` or `block/fancy_bed/cushion/`. Only the stock block
+context, simple builder, sprite, element, UV class, default face data and
+identity block rotation qualify. Ordinary element rotations are part of the
+key. A non-null quaternion from The Sift bypasses the cache even for an
+element with a zero angle. Other model states, including root transforms,
+take the original path. This experiment also pins The Sift 2.0.6, Sodium
+0.8.13, FerriteCore 7.0.3 and More Culling 1.0.11. Different face or rotation
+field layouts or a failed private lookup leave caching disabled.
+
+The index checks all six coordinates and four UV words by raw float bits,
+UV rotation, element rotation origin, axis, angle and rescale, input side,
+sprite identity, tint and shading. An eligible miss bakes on a copy of the
+four UV values because the stock baker temporarily shrinks them in place.
+A hit checks the final direction, ambient occlusion, 32 vertex words and
+four mod cache fields against the saved result. A replaced but equal vertex
+array is valid. A changed result forces a miss. A collision can only lose
+reuse. A second miss with the same hash can displace a live entry.
+The hint holds no objects and never establishes equality. The entries hold weak references to the faces and never store sprite
+or model references directly.
+
+### Offline catalog replay
+
+Run `~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-quad-pool.sh "$GAME" --elements`
+on the same .7 Compact fixture. This uses the [matched bake protocol](#matched-face-bakes)
+with four combinations of element reuse and winding. The weave check runs
+both lists through ElementsModel.addQuads with the actual BlockModel.bakeFace,
+stubbed model construction and material lookup. It verifies collection,
+namespace and item exclusions with the trial enabled and disabled.
+The timed loop calls the
+same cache implementation directly with the real transformed FaceBakery,
+quad and builder. It supplies eligible models and synthetic sprite tiles.
+It excludes the redirect's caller checks, model resolution and rendering.
+Tests also exercise changed provider versions, unsupported layouts, signed
+zero, mutated UVs, Euler overrides, changed vertex and mod fields, weak
+collection and three concurrent callers.
+
+The first 4,096-slot attempt replaced the entry on every miss. Shuffling
+made it allocate 276.57 MiB against 230.19 MiB stock and it lost all four
+CPU pairs. Requiring a second miss reduced replacement work. With 8,192
+slots the private shuffled replay allocated 163–164 MiB and still lost
+all four pairs. The version below uses 16,384 slots and static field handles.
+
+| File order | Options | CPU ms | Allocated MiB | Additional faces | Faster than stock |
+|---|---|---:|---:|---:|---:|
+| fresh | stock | 114.828 | 230.191 | 471,450 | — |
+| fresh | order | 107.201 | 198.234 | 471,450 | 7/8 |
+| fresh | elements | 76.473 | 61.112 | 71,603–71,608 | 8/8 |
+| fresh | combined | 76.835 | 56.688 | 71,603–71,608 | 8/8 |
+| repeat | stock | 108.617 | 229.690 | 471,450 | — |
+| repeat | order | 98.957 | 197.734 | 471,450 | 7/8 |
+| repeat | elements | 77.833 | 55.069 | 66,768 | 8/8 |
+| repeat | combined | 73.628 | 51.057 | 66,768 | 8/8 |
+
+A second check shuffles whole models with seed 3709. It keeps face order
+within each model and checks the corresponding reference spans. The medians
+below cover eight rounds using the same balanced four-mode schedule.
+
+| Shuffled | CPU ms | Allocated MiB | New faces | Faster than stock |
+|---|---:|---:|---:|---:|
+| stock | 106.002 | 230.191 | 471,450 | — |
+| order | 99.725 | 198.234 | 471,450 | 7/8 |
+| elements | 99.864 | 119.681 | 161,284 | 7/8 |
+| combined | 96.145 | 109.370 | 161,284 | 8/8 |
+
+The 16,384 slots use about 4.38 MiB when full. Each uses a 128-byte
+entry, a 144-byte copy of the vertex words, a four-byte slot and a
+four-byte replacement hint.
+Cleared weak entries still occupy space until replaced. Face storage below
+uses the measured 48-byte face size. Thread allocation includes short-lived
+objects and cannot be subtracted from process memory.
+
+With all models held and the full index cost charged once, the first set
+saved about **13.93 MiB** of face storage in catalog order and **9.82 MiB**
+shuffled. Compute this as 48 times the reduction in face count less 16,384
+times 280 bytes. A full index needs more than 95,573 avoided faces to pay
+for itself. Smaller live sets, reload and eviction can erase the benefit.
+
+Test `elementFaces` with `faceOrder` first after #3750 clearance. In this
+run that combination beat stock in all eight fresh, repeat and shuffled
+rounds. The shuffled median CPU fell 9% and allocation fell 52%. The cache
+alone was less consistent. In an earlier four-pair shuffle with the final
+cache it won only two pairs, taking 120.07 ms against 113.39 ms stock.
+Keep both options off by default. Check actual model names and eligible
+hits, live faces after GC, textures, lighting, culling and resource reload.
+Compare first draws, p95/p99 frame times, FPS and physical footprint on
+the same furniture route. The Handcrafted catalog test covers no generated Every Compat models
+and does not measure gameplay or establish a process-level saving.
+
+## Generated furniture and small model sets
+
+Run `~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-quad-pool.sh "$GAME" --generated`
+on the completed .7 Compact control above. The replay verifies the Every Compat
+1.21-2.11.62 JAR and a digest of the generated sample. Of 80,561 distinct model
+names used by a variant with only the model field, take the first 4,096 by
+SHA-256 of the name. Sort those by name and omit 78 vanilla cube parents.
+The 4,018 Handcrafted children inherit geometry, resolve their own textures
+and produce 155,130 faces. Stock vertex digest `6bf2c15ab8d44c2c`.
+This samples different woods and furniture. Player request frequencies are unknown.
+
+Use the same four separately woven bake paths as above. Start with a new
+index per fresh or shuffled pass, outside the timed interval. Retain the
+same index and the first pass models for the repeat. In a separate untimed
+pass walk progressively larger prefixes of the seed 3709 shuffle. Charge
+8 bytes for every slot plus 272 for every occupied entry, count each
+avoided face at 48 bytes and omit fixed object headers. This assumes the
+same compressed reference layout as the earlier replay. A negative result
+means the cache costs memory. Model eviction can make that cost larger.
+
+A private attempt waited for a second miss even at an empty slot and tried
+every eligible generated face. It saved 54,667 face objects but filled
+12,165 slots, costing **815,936 bytes net** at 4,018 models. On the original
+Handcrafted shuffle this admission rule with faceOrder lost seven of eight
+CPU comparisons against stock. Discarded. The sample has 653 different
+wood textures, 65 cushion textures, 17 table sheets and 16 bed sheets.
+
+The first fabric filter looked for those words in each face reference.
+It passed artificial names and then got **zero** hits on the sample.
+The real parents use numbered keys, including `#0` for both fabric and
+wood. The corrected test supplies named sprite contents and uses numbered
+keys at the actual mixin site. Of 155,130 face references, 65,021 resolve
+through cushion, sheet or sheets aliases. It checks included and excluded namespaces,
+the two face lists and collector bypass. The timing loop passes a constant
+qualifying model name and the resolved sprite. It omits context and builder
+type checks and uses synthetic atlas positions as in the source test.
+
+Indexing all six fabric families with the original admission policy cost
+0.68, 0.77 and 0.33 MiB at 256, 1,024 and 2,048 models. It saved 0.84 MiB
+at 4,018, with 5,231 occupied slots. The narrower trial below looks at
+the two families with the best observed reuse of identical geometry
+across wood species. It leaves the original Handcrafted path unchanged
+and uses its existing index. The Every Compat version is now also
+required at the mixin gate. Launch options are unchanged.
+
+| Shuffled models held | Faces | Avoided | Entries | Net saving in MiB |
+|---:|---:|---:|---:|---:|
+| 256 | 10,308 | 924 | 791 | -0.29 |
+| 1,024 | 40,920 | 5,746 | 1,357 | -0.21 |
+| 2,048 | 79,806 | 12,027 | 1,492 | +0.04 |
+| 4,018 | 155,130 | 25,221 | 1,549 | +0.63 |
+
+| Shuffle | Median CPU ms | Allocated MiB | Faster than stock |
+|---|---:|---:|---:|
+| stock | 74.519 | 75.938 | — |
+| order | 71.054 | 64.737 | 3/8 |
+| elements | 77.269 | 65.476 | 1/8 |
+| combined | 72.491 | 55.973 | 5/8 |
+
+The narrowed trial with faceOrder saved **0.63 MiB** of face storage
+when all 4,018 models stayed live. At 1,024 models it still cost 0.21 MiB.
+The shuffled median allocation fell 26% against stock. The combination
+beat stock in five CPU pairs and trailed faceOrder alone on median CPU.
+In name order, first-pass medians were 90.517 ms stock and 82.975 ms
+combined, with 75.938 and 55.993 MiB allocated respectively.
+
+The original `--elements` regression matched all 471,450 faces in 11,903
+Handcrafted models. Under the same updated protocol, the first 256, 1,024
+and 2,048 shuffled models cost 1.47, 1.71 and 0.78 MiB respectively.
+Holding the entire set saved **10.69 MiB** with 13,149 occupied entries.
+The previous 9.82 MiB estimate charged a completely full index.
+Combined median CPU in source order fell from 129.878 to 82.251 ms.
+Shuffled CPU rose from 159.601 to 163.118 ms despite winning five of eight
+pairs. The earlier shuffled CPU win did not reproduce consistently.
+
+Keep the trial disabled. Test a mixed furniture route and eviction with
+the release operator. The two catalogs can compete for the same slots,
+so their savings cannot be added together. Confirm the sprites in the
+active packs, check first-draw and p95/p99 frame times and FPS, and
+measure the process after leaving the area and after resource reload.
+A positive offline result on a fully retained sample does not establish
+a live memory reduction.
 
 ## Deferring NeoForge menu screens
 

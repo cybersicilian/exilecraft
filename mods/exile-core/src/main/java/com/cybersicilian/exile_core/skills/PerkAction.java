@@ -1,0 +1,234 @@
+package com.cybersicilian.exile_core.skills;
+
+import com.cybersicilian.exile_core.character.Characters;
+import com.cybersicilian.exile_core.company.Fellows;
+import com.cybersicilian.exile_core.cue.Cue;
+import java.util.*;
+import net.minecraft.core.*;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.*;
+import net.minecraft.tags.*;
+import net.minecraft.world.Container;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.effect.*;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.animal.*;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.*;
+import net.minecraft.world.item.*;
+import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.*;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.living.*;
+import net.neoforged.neoforge.event.entity.player.*;
+import java.util.function.Predicate;
+import com.cybersicilian.exile_core.net.ToClient;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.codec.*;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+
+/** A deliberate action, separate from ordinary Use. The client supplies only an id.
+ * Rebuild the target from server sight lines and check the hands, permission and perk again on selection. */
+final class PerkAction {
+    record Action(String needs, String how, Predicate<PerkAction> matches, Predicate<PerkAction> run) {}
+    static final Map<String, Action> actions = new LinkedHashMap<>();
+    static void add(String id, String needs, String how, Predicate<PerkAction> matches, Predicate<PerkAction> run) {
+        if (actions.putIfAbsent(id, new Action(needs, how, matches, run)) != null)
+            throw new IllegalArgumentException(id);
+    }
+
+    record Request(String id) implements CustomPacketPayload {
+        static final Type<Request> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath("exile_core","perk_use"));
+        static final StreamCodec<FriendlyByteBuf, Request> CODEC = ByteBufCodecs.stringUtf8(96).map(Request::new, Request::id).cast();
+        public Type<Request> type() { return TYPE; }
+    }
+    record Choices(List<String> rows) implements CustomPacketPayload {
+        static final Type<Choices> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath("exile_core","perk_choices"));
+        static final StreamCodec<FriendlyByteBuf, Choices> CODEC = ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list(512))
+                .map(Choices::new, Choices::rows).cast();
+        public Type<Choices> type() { return TYPE; }
+    }
+    static void init(IEventBus modBus) {
+        register();
+        modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1")
+            .playToServer(Request.TYPE, Request.CODEC, (msg, ctx) -> {
+                if (ctx.player() instanceof ServerPlayer p) use(p, msg.id);
+            }).playToClient(Choices.TYPE, Choices.CODEC, (msg, ctx) -> PerkPicker.open(msg.rows)));
+        if (net.neoforged.fml.loading.FMLEnvironment.dist == net.neoforged.api.distmarker.Dist.CLIENT)
+            PerkPicker.register();
+    }
+
+    static void register() {
+        FieldMedicine.init();
+        FieldMovement.init();
+        FieldAnimals.init();
+        FieldLab.init();
+        FieldCraft.init();
+        FieldWays.init();
+        FieldShots.init();
+        FieldMarks.init();
+        FieldObjects.init();
+        FieldSociety.init();
+        FieldOrders.init();
+        FieldSongs.init();
+        FieldAftermath.init();
+        FieldSignals.init();
+    }
+
+    // A menu is a short-lived offer, never authority to run an action on another target.
+    record Offer(long expires, net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> world, UUID target, BlockPos block, ItemStack main, ItemStack off, Set<String> ids) {
+        boolean valid(PerkAction c,String id) {
+            return world.equals(c.l.dimension()) && expires>=c.now && ids.contains(id) && Objects.equals(target,c.target==null?null:c.target.getUUID())
+                    && Objects.equals(block,c.block?c.b:null) && ItemStack.matches(main,c.h) && ItemStack.matches(off,c.o);
+        }
+    }
+    static final Map<ServerPlayer,Offer> offers=new WeakHashMap<>();
+
+    static void use(ServerPlayer p, String id) {
+        if (!p.isAlive() || p.isSpectator() || p.isSleeping() || !p.mayBuild()) return;
+        if (!ready(p, id.isEmpty() ? "picker" : "action", 4)) return;
+        if (id.equals("next") || id.equals("prev")) { FieldShots.cycle(p,id.equals("next")?1:-1); return; }
+        PerkAction c = new PerkAction(p);
+        if (id.isEmpty()) {
+            offers.remove(p);
+            Set<String> ids=new HashSet<>();
+            List<String> rows = new ArrayList<>();
+            for (var entry : actions.entrySet()) {
+                Action a = entry.getValue();
+                if (has(p,entry.getKey()) && a.matches.test(c) && ids.add(entry.getKey()))
+                    rows.add(entry.getKey()+"\n"+a.needs+"\n"+a.how);
+            }
+            if (rows.isEmpty()) Cue.no(p);
+            else {
+                offers.put(p,new Offer(c.now+1200,c.l.dimension(),c.target==null?null:c.target.getUUID(),c.block?c.b:null,c.h.copy(),c.o.copy(),ids));
+                ToClient.send(p,new Choices(rows));
+            }
+            return;
+        }
+        Offer offer=offers.remove(p);
+        if(offer==null || !offer.valid(c,id)) { Cue.no(p); return; }
+        Action a = actions.get(id);
+        if (a == null || !has(p,id) || !a.matches.test(c) || !a.run.test(c)) Cue.no(p);
+        else p.swing(InteractionHand.MAIN_HAND,true);
+    }
+
+    final ServerPlayer p;
+    final ServerLevel l;
+    final ItemStack h, o;
+    final BlockPos b;
+    final Direction face;
+    final BlockState s;
+    final Entity target;
+    final LivingEntity living;
+    final Mob mob;
+    final boolean block;
+    final long now;
+    final CompoundTag data;
+
+    PerkAction(ServerPlayer player) {
+        p=player; l=p.serverLevel(); h=p.getMainHandItem(); o=p.getOffhandItem();
+        now=l.getGameTime(); data=state(p);
+        Vec3 start=p.getEyePosition();
+        BlockHitResult hit=(BlockHitResult)p.pick(Math.min(5,p.blockInteractionRange()),1,false);
+        Vec3 end=hit.getLocation();
+        var entity=ProjectileUtil.getEntityHitResult(p,start,end,new AABB(start,end).inflate(1),
+                e -> e.isAlive() && !e.isSpectator() && (e.isPickable() || e instanceof ItemEntity),
+                Math.min(start.distanceToSqr(end),Math.pow(p.entityInteractionRange(),2)));
+        target=entity==null?null:entity.getEntity();
+        living=target instanceof LivingEntity v?v:null;
+        mob=target instanceof Mob m?m:null;
+        block=target==null && hit.getType()==HitResult.Type.BLOCK;
+        b=block?hit.getBlockPos():p.blockPosition();
+        face=hit.getDirection(); s=l.getBlockState(b);
+    }
+    boolean edit() { return block && allowed(p,b) && !com.cybersicilian.exile_core.lockpick.Locks.keepsOut(l,b,p); }
+    static boolean allowed(ServerPlayer p,BlockPos pos) {
+        return p.mayBuild() && p.level().hasChunkAt(pos) && p.level().getWorldBorder().isWithinBounds(pos)
+                && p.level().mayInteract(p,pos) && p.mayUseItemAt(pos,Direction.UP,p.getMainHandItem());
+    }
+    boolean ally() { return target instanceof ServerPlayer other && Fellows.sameParty(p,other); }
+    boolean town() { return mob!=null && town(mob); }
+    static boolean town(Mob m) {
+        return m instanceof net.minecraft.world.entity.npc.AbstractVillager || kind(m).matches(".*(settler|townsfolk|townsperson|citizen|villager|merchant|guard|worker|folk|traveller|trader).*");
+    }
+    boolean hand(String pattern) { return is(h,pattern); }
+    boolean off(String pattern) { return is(o,pattern); }
+    boolean at(String pattern) { return block && name(s).matches(pattern); }
+    static boolean is(ItemStack stack,String pattern) { return !stack.isEmpty() && name(stack).matches(pattern); }
+    static String name(ItemStack stack) { return BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath(); }
+    static String name(BlockState s) { return BuiltInRegistries.BLOCK.getKey(s.getBlock()).getPath(); }
+    static String kind(Entity e) { return BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getPath(); }
+    static boolean has(ServerPlayer p,String key) {
+        if(!ExileSkills.has(p,key)) return false;
+        if(key.startsWith("werewolf.")) return com.cybersicilian.exile_core.forms.Werewolf.beast(p);
+        if(key.startsWith("vampire.")) return com.cybersicilian.exile_core.forms.Forms.has(p,com.cybersicilian.exile_core.forms.Vampire.FORM);
+        return !key.startsWith("lich.") || LichPerks.lich(p);
+    }
+    static CompoundTag state(Entity e) {
+        var root=e.getPersistentData();
+        if(e instanceof ServerPlayer) {
+            if(!root.contains(Player.PERSISTED_NBT_TAG)) root.put(Player.PERSISTED_NBT_TAG,new CompoundTag());
+            root=root.getCompound(Player.PERSISTED_NBT_TAG);
+        }
+        String key=e instanceof ServerPlayer p?"exile_actions_"+Characters.id(p):"exile_actions";
+        if (!root.contains(key)) root.put(key,new CompoundTag());
+        return root.getCompound(key);
+    }
+    static boolean active(Entity e,String k) { return state(e).getLong(k)>e.level().getGameTime(); }
+    static void start(Entity e,String k,long duration) { state(e).putLong(k,e.level().getGameTime()+duration); }
+    static boolean ready(Entity e,String k,long duration) {
+        if (active(e,k)) return false;
+        start(e,k,duration); return true;
+    }
+    static void push(Entity e, Vec3 v) { e.setDeltaMovement(v); e.hurtMarked=true; }
+    static <T extends Entity> List<T> near(Entity e, Class<T> type, double radius) {
+        return e.level().getEntitiesOfClass(type,e.getBoundingBox().inflate(radius),
+                t -> t!=e && t.isAlive() && !t.isSpectator() && e.distanceToSqr(t)<=radius*radius);
+    }
+    static void fx(LivingEntity e, Holder<MobEffect> effect,int ticks) {
+        e.addEffect(new MobEffectInstance(effect,ticks,0,true,false));
+    }
+    static void give(ServerPlayer p,ItemStack stack) { if (!p.addItem(stack)) p.drop(stack,false); }
+    static CompoundTag tag(ItemStack stack) { return stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag(); }
+    static void mark(ItemStack stack,String key,String value) {
+        CustomData.update(DataComponents.CUSTOM_DATA,stack,t -> t.putString("exile_"+key,value));
+    }
+    static String read(ItemStack stack,String key) { return tag(stack).getString("exile_"+key); }
+    static boolean marked(ItemStack stack,String key) { return !read(stack,key).isEmpty(); }
+    static void sign(ItemStack stack,String text) {
+        stack.set(DataComponents.CUSTOM_NAME,Component.literal(text));
+    }
+    static ItemStack named(Item item,String title) {
+        ItemStack out=new ItemStack(item); sign(out,title); return out;
+    }
+    static void tell(ServerPlayer p,Entity speaker,String text) { Cue.overheard(p,speaker,Component.literal(text)); }
+    static String label(Entity e) { return e.getName().getString(); }
+    static String label(ItemStack s) { return s.getHoverName().getString(); }
+    boolean say(String text) { tell(p,target==null?p:target,text); return true; }
+    boolean show(ItemStack item) { Cue.show(p,b,item); return true; }
+    boolean make(ItemStack result) { if(result.isEmpty()) return false; h.shrink(1); give(p,result); return true; }
+    boolean buff(String key,int ticks) { start(p,key,ticks); Cue.done(l,p.blockPosition()); return true; }
+    static void line(ServerPlayer p,Vec3 from,Vec3 to) {
+        int steps=Math.min(24,1+(int)(from.distanceTo(to)*2));
+        for(int i=1;i<=steps;i++) {
+            var v=from.lerp(to,(double)i/steps);
+            p.serverLevel().sendParticles(p,ParticleTypes.END_ROD,true,v.x,v.y,v.z,1,0,0,0,0);
+        }
+    }
+    static void glance(ServerPlayer p,Entity at) { line(p,p.getEyePosition(),at.getEyePosition()); }
+    static void sound(Entity e,SoundEvent sound,float pitch) {
+        e.level().playSound(null,e.blockPosition(),sound,SoundSource.PLAYERS,1,pitch);
+    }
+}

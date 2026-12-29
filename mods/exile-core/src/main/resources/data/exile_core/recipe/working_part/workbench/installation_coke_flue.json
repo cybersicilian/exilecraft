@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "ABA",
+    " C ",
+    " A "
+  ],
+  "key": {
+    "C": {
+      "tag": "c:sandstone/blocks"
+    },
+    "A": {
+      "item": "minecraft:clay_ball"
+    },
+    "B": {
+      "item": "minecraft:charcoal"
+    }
+  },
+  "result": {
+    "id": "exile_core:installation_coke_flue",
+    "count": 1
+  }
+}

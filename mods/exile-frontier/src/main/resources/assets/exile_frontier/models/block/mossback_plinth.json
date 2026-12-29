@@ -1,7 +1,8 @@
 {
   "textures": {
     "particle": "minecraft:block/oxidized_cut_copper",
-    "frame": "minecraft:block/oxidized_cut_copper"
+    "frame": "minecraft:block/oxidized_cut_copper",
+    "gear": "exile_core:block/stations/moss_spindle"
   },
   "elements": [
     {
@@ -17,7 +18,7 @@
       ],
       "faces": {
         "up": {
-          "texture": "#frame"
+          "texture": "#gear"
         },
         "down": {
           "texture": "#frame"

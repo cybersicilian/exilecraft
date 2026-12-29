@@ -51,16 +51,16 @@
           "name": "Tinder Bundle",
           "text": "carry a bundle of dry grass that takes a spark even in the rain",
           "level": 5,
-          "needs": "dry grass and string",
-          "how": "Make the bundle, then strike a spark with it in the off hand."
+          "needs": "grass or straw and off-hand string",
+          "how": "Alt + Use · Tie a dry bundle to light a campfire even in rain."
         },
         {
           "id": "candle_timer",
           "name": "Candle Timer",
           "text": "stand a candle in tinder and it sets the fire when it burns down, long after you have gone",
           "level": 10,
-          "needs": "a candle and tinder",
-          "how": "Place a candle on tinder or straw and light it."
+          "needs": "candle on straw or hay",
+          "how": "Alt + Use · Set the tinder alight in one minute."
         },
         {
           "id": "strike_anywhere",
@@ -107,7 +107,7 @@
   ],
   "ponder": {
     "components": [
-      "minecraft:flint_and_steel"
+      "tconstruct:flint_and_brick"
     ],
     "ground": "minecraft:oak_planks",
     "show": [
@@ -128,7 +128,7 @@
         ]
       }
     ],
-    "item": "minecraft:flint_and_steel",
+    "item": "tconstruct:flint_and_brick",
     "smoke": true
   }
 }

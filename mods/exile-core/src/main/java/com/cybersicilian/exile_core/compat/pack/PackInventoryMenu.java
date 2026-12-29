@@ -14,6 +14,7 @@ import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.p3pp3rf1y.sophisticatedbackpacks.common.gui.BackpackContainer;
@@ -144,6 +145,15 @@ public final class PackInventoryMenu extends BackpackContainer implements HandGr
     public void broadcastChanges() {
         grid.tick();
         super.broadcastChanges();
+    }
+
+    @Override
+    public void clicked(int slot, int button, ClickType type, Player player) {
+        if (type == ClickType.QUICK_CRAFT && getQuickcraftHeader(button) == 2) {
+            grid.batch(() -> super.clicked(slot, button, type, player));
+        } else {
+            super.clicked(slot, button, type, player);
+        }
     }
 
     @Override

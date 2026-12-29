@@ -11,6 +11,9 @@ The .8 source targets lower memory at startup, reload and world entry in both St
 Compact. Keep the .7 server handshake, saves and content. The following isolated Java 21 replays
 use the same .7 client files (`5724fe596b2b`, 444 active JARs, Distant Horizons parked) on the Mac.
 The first two rows are median **retained heap increases** across three fresh processes per case.
+The archive row records the original .8 plan with 93 staged files. See the
+[updated staging comparison](compact-archives.md#one-archive-channel-per-copy) for the 128-file
+tier and the tradeoff between temporary allocation, retained heap and file handles.
 The last row counts decoded base pixels. These tests measure separate workloads. Do not add the rows
 or infer a system RAM minimum, frame rate or GPU allocation from them.
 

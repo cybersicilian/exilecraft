@@ -8,7 +8,7 @@
   "parent": "exile_frontier:hollow_star/root",
   "display": {
     "icon": {
-      "id": "exile_frontier:raw_tensium"
+      "id": "exile_core:index_wheel"
     },
     "title": {
       "translate": "exile_frontier.adv.hollow_star.frame_escapement_mill"

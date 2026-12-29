@@ -26,7 +26,7 @@
   "keys": {
     "B": "minecraft:obsidian",
     "S": "minecraft:iron_block",
-    "C": "minecraft:end_stone",
+    "C": "exile_core:anchor_yoke",
     "a": "minecraft:crying_obsidian",
     "b": "ars_nouveau:arcane_core",
     "c": "minecraft:purpur_pillar",

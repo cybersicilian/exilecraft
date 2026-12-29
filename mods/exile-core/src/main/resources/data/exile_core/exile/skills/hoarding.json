@@ -46,16 +46,16 @@
           "name": "Sit on It",
           "text": "sit on your hoard and you know how many of each thing it holds",
           "level": 5,
-          "needs": "",
-          "how": "Sit on a chest of your hoard."
+          "needs": "a store",
+          "how": "Alt + Use · Count your hoard."
         },
         {
           "id": "squirrel_away",
           "name": "Squirrel Away",
           "text": "bury a small cache that only you can dig up",
           "level": 10,
-          "needs": "a pot or small chest",
-          "how": "Crouch and use a pot on dirt."
+          "needs": "soil",
+          "how": "Alt + Use · Bury a stack. Return empty-handed to dig it up."
         },
         {
           "id": "just_in_case",
@@ -102,12 +102,12 @@
   ],
   "ponder": {
     "components": [
-      "minecraft:chest"
+      "exile_core:oak_chest"
     ],
     "ground": "minecraft:oak_planks",
     "show": [
       {
-        "id": "minecraft:chest",
+        "id": "exile_core:oak_chest",
         "at": [
           1,
           1,
@@ -115,7 +115,7 @@
         ]
       },
       {
-        "id": "minecraft:chest",
+        "id": "exile_core:oak_chest",
         "at": [
           2,
           1,
@@ -123,7 +123,7 @@
         ]
       },
       {
-        "id": "minecraft:chest",
+        "id": "exile_core:oak_chest",
         "at": [
           3,
           1,

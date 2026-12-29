@@ -46,7 +46,7 @@
           "text": "rub salt in and withering cannot spread to another limb",
           "level": 5,
           "needs": "salt",
-          "how": "Use salt on yourself while withered."
+          "how": "Alt + Use · Stop withering before it spreads."
         },
         {
           "id": "bind_it",
@@ -54,7 +54,7 @@
           "text": "bind a withered limb in cloth and it keeps its use",
           "level": 10,
           "needs": "cloth",
-          "how": "Use cloth on yourself while withered."
+          "how": "Alt + Use · Bind your worst limb during withering."
         },
         {
           "id": "bleed_it_out",

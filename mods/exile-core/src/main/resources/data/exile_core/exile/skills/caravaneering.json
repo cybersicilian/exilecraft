@@ -46,16 +46,16 @@
           "name": "Hitch On",
           "text": "tie a pack animal to a caravan's tail and it follows the caravan",
           "level": 5,
-          "needs": "a lead",
-          "how": "Use a led animal on a caravan's last wagon."
+          "needs": "lead",
+          "how": "Alt + Use · Hitch a llama to a nearby caravan."
         },
         {
           "id": "road_news",
           "name": "Road News",
           "text": "ask a caravan master what the road behind them was like",
           "level": 10,
-          "needs": "",
-          "how": "Talk to a caravan master."
+          "needs": "a travelling merchant",
+          "how": "Alt + Use · Ask for road conditions."
         },
         {
           "id": "load_check",

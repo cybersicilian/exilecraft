@@ -21,7 +21,6 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.entity.player.UseItemOnBlockEvent;
 
@@ -37,8 +36,8 @@ public final class StockpileEvents {
         Player player = e.getEntity();
         ItemStack stack = e.getItemStack();
         Level level = e.getLevel();
-        if (stack.isEmpty()) return;
-        if (player.isShiftKeyDown() || !(stack.getItem() instanceof BlockItem bi) || bi.getBlock() instanceof EntityBlock) return;
+        if (player.isShiftKeyDown() || !StorageRules.isPlaceable(stack)
+                || !(stack.getItem() instanceof BlockItem bi) || bi.getBlock() instanceof EntityBlock) return;
         boolean piled = level instanceof ServerLevel sl ? pile(player, sl, e.getPos(), stack, bi.getBlock())
                 // the client's guess from the posts it has loaded (#269): no ghost placement while the server piles
                 : StockpileMirror.inStockpile(level, e.getPos())
@@ -59,15 +58,16 @@ public final class StockpileEvents {
         e.cancelWithResult(ItemInteractionResult.FAIL);
     }
 
-    /** A plain use of a stick on a block's top plants a post, after the block had its say (a chest still opens). */
+    /** After the block has its say, pack loose goods inside a yard or plant a stick as a post outside it. */
     @SubscribeEvent
     public void onUseItemOnBlock(UseItemOnBlockEvent e) {
-        if (e.getUsePhase() != UseItemOnBlockEvent.UsePhase.ITEM_AFTER_BLOCK || e.getFace() != Direction.UP) return;
+        if (e.getUsePhase() != UseItemOnBlockEvent.UsePhase.ITEM_AFTER_BLOCK) return;
         Player player = e.getPlayer();
         ItemStack stack = e.getItemStack();
-        if (player == null || player.isSecondaryUseActive() || !stack.is(Tags.Items.RODS_WOODEN)) return;
+        if (player == null || player.isSecondaryUseActive()) return;
         Level level = e.getLevel();
-        if (plant(player, level, e.getPos(), stack)) {
+        if (StockpileCrates.deposit(player, level, e.getPos(), e.getFace(), stack)
+                || (e.getFace() == Direction.UP && stack.is(Tags.Items.RODS_WOODEN) && plant(player, level, e.getPos(), stack))) {
             e.cancelWithResult(ItemInteractionResult.sidedSuccess(level.isClientSide()));
         }
     }

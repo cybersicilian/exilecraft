@@ -18,7 +18,6 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
@@ -320,7 +319,7 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
         if (!skilled(player, ring)) return;
         StationAssignments.Cost cost = StationAssignments.INSTANCE.station(station()).cellCost(ring);
         if (cost != null && !player.getAbilities().instabuild && !pay(player, cost)) {
-            Cue.want(player, worldPosition, Cue.of(cost.tag()));   // a ghost of the coin it takes
+            Cue.sneakPrice(player, worldPosition, cost.tag(), cost.count(), true);
             return;
         }
         g.buy(row, col);
@@ -347,7 +346,7 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
         return false;
     }
 
-    /** What a bare cell costs: a ghost of its coin over the stump (use again to pay). */
+    /** What a bare cell costs: show the full price and the sneak-use binding without charging. */
     void showCost(ServerPlayer player, int row, int col) {
         int ring = CraftGrid.ringOf(row, col);
         StationAssignments.Cost cost = StationAssignments.INSTANCE.station(station()).cellCost(ring);
@@ -355,12 +354,7 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
             buy(player, row, col); // explains why not, or (free cell) inlays it
             return;
         }
-        Cue.show(player, worldPosition, Cue.of(cost.tag()));
-    }
-
-    private static Component coinName(StationAssignments.Cost cost) {
-        return Component.translatable("tag.item." + cost.tag().location().getNamespace() + "."
-                + cost.tag().location().getPath().replace('/', '.'));
+        Cue.sneakPrice(player, worldPosition, cost.tag(), cost.count(), false);
     }
 
     private static boolean pay(ServerPlayer player, StationAssignments.Cost cost) {

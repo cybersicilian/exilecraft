@@ -47,8 +47,8 @@
           "name": "Scribe a Line",
           "text": "score a line across stone and blocks break only along it",
           "level": 5,
-          "needs": "a chisel",
-          "how": "Use a chisel on two stone blocks in a row."
+          "needs": "chisel or flint",
+          "how": "Alt + Use · Score a straight break along the stone."
         },
         {
           "id": "dress_stone",

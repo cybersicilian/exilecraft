@@ -149,8 +149,14 @@ public class BrewItem extends Item {
     /** Splash hits everyone in a small area; lingering leaves a cloud (Alchemy tab, finishing). */
     static void throwBrew(ServerPlayer player, AlchemyComponents.Brew brew, AlchemyFinish.Stats stats) {
         ServerLevel level = player.serverLevel();
-        HitResult hit = player.pick(AlchemyEffects.THROW_RANGE, 0, false);
+        boolean lob = player.isShiftKeyDown() && com.cybersicilian.exile_core.skills.ExileSkills.has(player, "alchemy.underarm_lob");
+        HitResult hit = player.pick(lob ? 4 : AlchemyEffects.THROW_RANGE, 0, false);
         Vec3 at = hit.getLocation();
+        if (lob) for (int i=1; i<10; i++) {
+            double t=i*.1;
+            Vec3 point=player.getEyePosition().lerp(at,t).add(0,t*(1-t)*2,0);
+            level.sendParticles(ParticleTypes.SPLASH, point.x,point.y,point.z,2,0,0,0,0);
+        }
         double r = AlchemyEffects.SPLASH_RADIUS * stats.radiusMult();
         level.sendParticles(ParticleTypes.SPLASH, at.x, at.y + 0.2, at.z, 30, r / 2, 0.2, r / 2, 0.1);
         level.playSound(null, at.x, at.y, at.z, SoundEvents.SPLASH_POTION_BREAK, SoundSource.PLAYERS, 1f, 1f);

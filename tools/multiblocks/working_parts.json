@@ -1,0 +1,476 @@
+{
+  "gravel_riddle": {
+    "id": "riddle_mesh",
+    "name": "Woven Riddle",
+    "role": "Catch flint in a knotted screen.",
+    "pattern": [
+      "SS",
+      "CC"
+    ],
+    "key": {
+      "S": "#c:rods/wooden",
+      "C": "#exile_core:cordage"
+    },
+    "casing": "exile_core:formed/hearth/plank_deck"
+  },
+  "curing_chamber": {
+    "id": "drying_beam",
+    "name": "Drying Beam",
+    "role": "Support the nine chains above the curing room.",
+    "pattern": [
+      "CLC",
+      " W "
+    ],
+    "key": {
+      "C": "#exile_core:cordage",
+      "L": "exile_core:larder",
+      "W": "#minecraft:logs"
+    },
+    "face": "face_curing_chamber",
+    "casing": "exile_core:formed/hearth/timber_frame"
+  },
+  "glazing_lehr": {
+    "id": "annealing_rack",
+    "name": "Annealing Rack",
+    "role": "Space hot panes on bronze runners.",
+    "pattern": [
+      "R R",
+      "RGR",
+      " B "
+    ],
+    "key": {
+      "R": "exile_core:bronze_rod",
+      "G": "minecraft:glass",
+      "B": "alloyed:bronze_block"
+    },
+    "casing": "exile_core:block/bronze_bricks"
+  },
+  "pulp_beater": {
+    "id": "beater_roll",
+    "name": "Beater Roll",
+    "role": "Crush soaked stalks between fluted rollers.",
+    "pattern": [
+      " S ",
+      "RGR",
+      "BSB"
+    ],
+    "key": {
+      "B": "alloyed:bronze_block",
+      "S": "#c:plates/bronze",
+      "R": "exile_core:bronze_rod",
+      "G": "exile_core:bronze_gear"
+    },
+    "casing": "exile_core:block/bronze_bricks"
+  },
+  "ballast_breaker": {
+    "id": "breaker_jaw",
+    "name": "Crusher Jaw",
+    "role": "Grip basalt between opposing steel teeth.",
+    "pattern": [
+      "S S",
+      " G ",
+      "BTB"
+    ],
+    "key": {
+      "T": "alloyed:steel_block",
+      "S": "#c:plates/steel",
+      "G": "exile_core:steel_gear",
+      "B": "minecraft:blackstone"
+    },
+    "casing": "exile_core:block/steel_bricks"
+  },
+  "cinder_bath": {
+    "id": "bath_jacket",
+    "name": "Bath Jacket",
+    "role": "Circulate heat around the bath.",
+    "pattern": [
+      "W W",
+      "WMW",
+      " B "
+    ],
+    "key": {
+      "W": "exile_core:bronze_wire",
+      "M": "minecraft:magma_block",
+      "B": "alloyed:bronze_block"
+    },
+    "casing": "exile_core:block/bronze_bricks"
+  },
+  "quartz_splitter": {
+    "id": "cleaving_vise",
+    "name": "Cleaving Vise",
+    "role": "Hold quartz steady against a cobalt edge.",
+    "pattern": [
+      " C ",
+      "SVS",
+      " B "
+    ],
+    "key": {
+      "C": "#c:ingots/cobalt",
+      "S": "#c:plates/steel",
+      "V": "exile_core:bench_vise",
+      "B": "alloyed:steel_block"
+    },
+    "casing": "exile_core:block/steel_bricks"
+  },
+  "soul_winnower": {
+    "id": "winnowing_fan",
+    "name": "Winnowing Fan",
+    "role": "Separate light soul sand from the heavier soil.",
+    "pattern": [
+      "NPN",
+      "PGP",
+      "TWT"
+    ],
+    "key": {
+      "T": "alloyed:steel_block",
+      "N": "minecraft:nether_brick",
+      "P": "minecraft:paper",
+      "G": "exile_core:bronze_gear",
+      "W": "exile_core:brass_wire"
+    },
+    "casing": "exile_core:block/steel_bricks"
+  },
+  "gas_wash_plant": {
+    "id": "scrubber_drum",
+    "name": "Scrubber Drum",
+    "role": "Wash gas through a roll of bronze mesh.",
+    "pattern": [
+      "SWS",
+      " G ",
+      "SWS"
+    ],
+    "key": {
+      "S": "#c:plates/steel",
+      "W": "exile_core:bronze_wire",
+      "G": "exile_core:steel_gear"
+    },
+    "casing": "exile_core:formed/foundry/steel_plate"
+  },
+  "catalytic_plant": {
+    "id": "sample_prism",
+    "name": "Sample Prism",
+    "role": "Seat the original sample behind lead glass.",
+    "pattern": [
+      " S ",
+      "WAW",
+      " L "
+    ],
+    "key": {
+      "S": "#c:plates/silver",
+      "W": "exile_core:brass_wire",
+      "A": "minecraft:amethyst_block",
+      "L": "exile_core:lead_glass"
+    },
+    "casing": "exile_core:block/silver_tiles"
+  },
+  "observatory": {
+    "id": "orrery_mount",
+    "name": "Orrery Mount",
+    "role": "Turn a sighting lens against the sky.",
+    "pattern": [
+      " L ",
+      "RGR",
+      " S "
+    ],
+    "key": {
+      "L": "exile_core:lead_glass",
+      "G": "exile_core:silver_gear",
+      "R": "exile_core:bronze_rod",
+      "S": "ars_nouveau:arcane_core"
+    },
+    "casing": "exile_core:block/bronze_tiles"
+  },
+  "relay_stripper": {
+    "id": "contact_comb",
+    "name": "Contact Comb",
+    "role": "Strip wire from a spent relay.",
+    "pattern": [
+      "WWW",
+      " G ",
+      " L "
+    ],
+    "key": {
+      "W": "exile_core:silver_wire",
+      "G": "exile_core:steel_gear",
+      "L": "exile_core:lead_glass"
+    },
+    "casing": "exile_core:block/cut_silver"
+  },
+  "soul_condenser": {
+    "id": "condensing_coil",
+    "name": "Condensing Coil",
+    "role": "Cool vapour into drops inside lead glass.",
+    "pattern": [
+      " WL",
+      "WSW",
+      "LW "
+    ],
+    "key": {
+      "S": "minecraft:soul_sand",
+      "W": "exile_core:silver_wire",
+      "L": "exile_core:lead_glass"
+    },
+    "casing": "exile_core:block/cut_silver"
+  },
+  "charge_retort": {
+    "id": "retort_throat",
+    "name": "Retort Throat",
+    "role": "Meter fire charges into the hot chamber.",
+    "pattern": [
+      "L L",
+      "SBS",
+      " E "
+    ],
+    "key": {
+      "L": "exile_core:lead_glass",
+      "S": "#c:plates/steel",
+      "B": "minecraft:magma_block",
+      "E": "minecraft:end_stone"
+    },
+    "casing": "exile_core:block/cut_steel"
+  },
+  "descent_rig": {
+    "id": "descent_brake",
+    "name": "Descent Brake",
+    "role": "Brake a loaded line during a fall.",
+    "pattern": [
+      "W W",
+      " P ",
+      "SES"
+    ],
+    "key": {
+      "W": "exile_core:lead_wire",
+      "P": "exile_core:drive_pulley",
+      "S": "#c:plates/steel",
+      "E": "minecraft:end_stone"
+    },
+    "casing": "exile_core:block/cut_steel"
+  },
+  "horizon_scope": {
+    "id": "sighting_lens",
+    "name": "Sighting Lens",
+    "role": "Align a long quartz sight with a silver reticle.",
+    "pattern": [
+      " W ",
+      "QLQ",
+      " E "
+    ],
+    "key": {
+      "W": "exile_core:silver_wire",
+      "Q": "minecraft:quartz",
+      "L": "exile_core:lead_glass",
+      "E": "minecraft:end_stone"
+    },
+    "casing": "exile_core:block/cut_silver"
+  },
+  "pearl_recovery": {
+    "id": "pearl_cradle",
+    "name": "Pearl Cradle",
+    "role": "Ease a pearl out of its eye without crushing it.",
+    "pattern": [
+      "R R",
+      "WRW",
+      " E "
+    ],
+    "key": {
+      "R": "exile_core:bronze_rod",
+      "W": "exile_core:silver_wire",
+      "E": "minecraft:end_stone"
+    },
+    "casing": "exile_core:block/bronze_tiles"
+  },
+  "void_anchor": {
+    "id": "anchor_yoke",
+    "name": "Anchor Yoke",
+    "role": "Brace the anchor against a shock.",
+    "pattern": [
+      "B B",
+      "SES",
+      " O "
+    ],
+    "key": {
+      "B": "alloyed:steel_block",
+      "S": "#c:plates/steel",
+      "E": "minecraft:end_stone",
+      "O": "minecraft:obsidian"
+    },
+    "casing": "exile_core:block/steel_bricks"
+  },
+  "daylight_breeder": {
+    "id": "solar_collector",
+    "name": "Solar Collector",
+    "role": "Concentrate daylight into the breeding blanket.",
+    "pattern": [
+      "LLL",
+      " D ",
+      "WPW"
+    ],
+    "key": {
+      "L": "exile_core:lead_glass",
+      "D": "minecraft:daylight_detector",
+      "W": "exile_core:silver_wire",
+      "P": "#c:ingots/platinum"
+    },
+    "casing": "exile_core:block/silver_tiles"
+  },
+  "dissolving_plant": {
+    "id": "acid_impeller",
+    "name": "Acid Impeller",
+    "role": "Drive a corrosion-resistant paddle through the wash.",
+    "pattern": [
+      " G ",
+      "BWB",
+      "LPL"
+    ],
+    "key": {
+      "B": "chemlib:lead_metal_block",
+      "G": "exile_core:lead_gear",
+      "W": "exile_core:lead_rod",
+      "L": "exile_core:lead_glass",
+      "P": "#c:ingots/platinum"
+    },
+    "casing": "exile_core:block/lead_bricks"
+  },
+  "fusion_reactor": {
+    "id": "injection_lens",
+    "name": "Injection Lens",
+    "role": "Focus the heating beam into the ring.",
+    "pattern": [
+      "WPW",
+      "LBL",
+      "WFW"
+    ],
+    "key": {
+      "F": "exile_core:beam_face",
+      "W": "exile_core:silver_wire",
+      "P": "#c:ingots/platinum",
+      "L": "exile_core:lead_glass",
+      "B": "exile_core:lumen_lens"
+    },
+    "casing": "exile_core:block/silver_tiles"
+  },
+  "sintering_furnace": {
+    "id": "sintering_die",
+    "name": "Sintering Die",
+    "role": "Hold powder under the ram while the arc fires.",
+    "pattern": [
+      "S S",
+      "BPB",
+      "SGS"
+    ],
+    "key": {
+      "S": "#c:plates/steel",
+      "B": "alloyed:steel_block",
+      "P": "#c:ingots/platinum",
+      "G": "exile_core:steel_gear"
+    },
+    "casing": "exile_core:block/steel_tiles"
+  },
+  "vacuum_freezer": {
+    "id": "vacuum_trap",
+    "name": "Vacuum Trap",
+    "role": "Freeze moisture against a cold coil.",
+    "pattern": [
+      "WLW",
+      " P ",
+      " E "
+    ],
+    "key": {
+      "W": "exile_core:lead_wire",
+      "L": "exile_core:lead_glass",
+      "P": "#c:ingots/platinum",
+      "E": "minecraft:end_stone"
+    },
+    "casing": "minecraft:block/end_stone_bricks"
+  },
+  "ember_chimney": {
+    "id": "draught_valve",
+    "name": "Draught Valve",
+    "role": "Set the draught over burning Pyrrhium.",
+    "pattern": [
+      " S ",
+      "RGR",
+      " T "
+    ],
+    "key": {
+      "S": "#c:dusts/pyrrhium",
+      "R": "exile_core:lead_rod",
+      "G": "exile_core:bronze_gear",
+      "T": "minecraft:tinted_glass"
+    },
+    "casing": "exile_core:block/cut_lead"
+  },
+  "escapement_mill": {
+    "id": "index_wheel",
+    "name": "Index Wheel",
+    "role": "Advance the crushing drum one tooth at a time.",
+    "pattern": [
+      " R ",
+      "PGP",
+      " B "
+    ],
+    "key": {
+      "R": "#c:raw_materials/tensium",
+      "P": "#c:ingots/platinum",
+      "G": "exile_core:steel_gear",
+      "B": "alloyed:steel_block"
+    },
+    "plan": "escapement_mill_works",
+    "casing": "exile_core:block/steel_bricks"
+  },
+  "prism_veil": {
+    "id": "veil_prism",
+    "name": "Veil Prism",
+    "role": "Split the light through calcite and tinted glass.",
+    "pattern": [
+      " T ",
+      "WCW",
+      " L "
+    ],
+    "key": {
+      "T": "#c:raw_materials/prismium",
+      "W": "exile_core:silver_wire",
+      "C": "minecraft:calcite",
+      "L": "exile_core:lead_glass"
+    },
+    "plan": "prism_veil_works",
+    "casing": "exile_core:block/cut_silver"
+  },
+  "starfire_temper": {
+    "id": "tempering_tuyere",
+    "name": "Tempering Tuyere",
+    "role": "Channel the coil’s heat into a narrow blast.",
+    "pattern": [
+      "WSW",
+      " C ",
+      " Q "
+    ],
+    "key": {
+      "W": "exile_core:bronze_wire",
+      "S": "#c:plates/steel",
+      "C": "exile_core:pyrrhium_coil",
+      "Q": "minecraft:smooth_quartz"
+    },
+    "plan": "starfire_temper_works",
+    "casing": "exile_core:block/cut_steel"
+  },
+  "storm_ground": {
+    "id": "earth_bus",
+    "name": "Earthing Bar",
+    "role": "Drain charge along a row of bonded contacts.",
+    "pattern": [
+      "WFW",
+      "RLR",
+      " C "
+    ],
+    "key": {
+      "F": "#c:ingots/fulgurium",
+      "W": "exile_core:silver_wire",
+      "R": "exile_core:lead_rod",
+      "L": "exile_core:lead_glass",
+      "C": "minecraft:cut_copper"
+    },
+    "plan": "storm_ground_works",
+    "casing": "minecraft:block/cut_copper"
+  }
+}

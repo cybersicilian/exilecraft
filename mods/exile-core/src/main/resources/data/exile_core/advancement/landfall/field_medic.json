@@ -1,0 +1,56 @@
+{
+  "parent": "exile_core:landfall/make_splint",
+  "display": {
+    "icon": {
+      "id": "exile_core:flask"
+    },
+    "title": {
+      "translate": "exile_core.adv.landfall.field_medic"
+    },
+    "description": {
+      "translate": "exile_core.adv.landfall.field_medic.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "exile_core:limb_treated",
+        "match": "exile_core:bandage",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "exile_core:limb_treated",
+        "match": "exile_core:splint",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/make_splint"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

@@ -1,9 +1,8 @@
 {
-  "_comment": "Stand-in: vanilla textures until its own art is drawn (docs/sprite-style.md; #2295).",
   "parent": "minecraft:block/cube_bottom_top",
   "textures": {
-    "top": "minecraft:block/dispenser_front_vertical",
-    "side": "minecraft:block/chain_command_block_side",
+    "top": "exile_core:block/stations/winch_launcher",
+    "side": "exile_core:block/stations/winch_guard",
     "bottom": "minecraft:block/obsidian"
   }
 }

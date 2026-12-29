@@ -46,7 +46,7 @@
           "text": "spit a seed to press a button or knock a small thing down",
           "level": 5,
           "needs": "a seed",
-          "how": "Spit at a button or a small item."
+          "how": "Alt + Use · Spit at a button or frame."
         },
         {
           "id": "spit_and_sow",
@@ -54,7 +54,7 @@
           "text": "spit a seed onto tilled soil and it plants",
           "level": 10,
           "needs": "a seed",
-          "how": "Spit at farmland."
+          "how": "Alt + Use · Spit onto tilled soil."
         },
         {
           "id": "trick_shot",

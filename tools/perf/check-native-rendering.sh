@@ -45,5 +45,7 @@ for mod, names in {
     Path(sys.argv[1], f"native-{mod}.json").write_text(json.dumps(dict(subset, mixins=names)))
 PY
 (cd "$tmp"; java -Xmx320m -XX:ActiveProcessorCount=1 -ea -cp "$tmp:$cp" WeaveNative)
-(cd "$tmp"; java -Xmx160m -XX:ActiveProcessorCount=1 -ea -cp "$tmp:$cp" \
-    com.cybersicilian.exile_tinkers.assembly.client.CheckNative "$game/mods" "$cache/neoformruntime/artifacts/minecraft_1.21.1_client.jar")
+for compact in true false; do
+    (cd "$tmp"; java -Xmx160m -XX:ActiveProcessorCount=1 -ea -Dexilecraft.compact="$compact" -cp "$tmp:$cp" \
+        com.cybersicilian.exile_tinkers.assembly.client.CheckNative "$game/mods" "$cache/neoformruntime/artifacts/minecraft_1.21.1_client.jar")
+done

@@ -48,16 +48,16 @@
           "name": "Sponge the Bore",
           "text": "swab a fired cannon with a wet sponge and the next charge you load cannot go off early",
           "level": 5,
-          "needs": "a wet sponge",
-          "how": "Use a wet sponge on a cannon you have just fired."
+          "needs": "wet sponge",
+          "how": "Alt + Use · Swab a cannon for its next charge."
         },
         {
           "id": "lay_the_gun",
           "name": "Lay the Gun",
           "text": "sight along a cannon's barrel and the line of its shot shows before you fire",
           "level": 10,
-          "needs": "",
-          "how": "Crouch behind a cannon's breech and look along it."
+          "needs": "a cannon",
+          "how": "Alt + Use · Sight along the barrel."
         },
         {
           "id": "ranging_shot",
@@ -110,8 +110,8 @@
           "name": "Tamping",
           "text": "pack earth over a charge and its blast goes all one way, away from the earth",
           "level": 5,
-          "needs": "dirt, sand or gravel",
-          "how": "Place earth against a set charge on the side you want shielded."
+          "needs": "earth",
+          "how": "Alt + Use · Tamp the exposed side of a charge."
         },
         {
           "id": "ear_to_the_ground",
@@ -172,16 +172,16 @@
           "name": "Gabions",
           "text": "fill a basket with earth for a quick wall that soaks up a blast instead of breaking",
           "level": 5,
-          "needs": "a basket and dirt",
-          "how": "Use dirt on a placed basket."
+          "needs": "dirt and off-hand basket or bowl",
+          "how": "Alt + Use · Build a blast shield."
         },
         {
           "id": "stakes",
           "name": "Stakes",
           "text": "plant sharpened stakes in a row, and a charging raider or beast is stopped on them",
           "level": 10,
-          "needs": "sharpened sticks",
-          "how": "Use sharpened sticks on the ground, pointing where the charge will come from."
+          "needs": "sticks",
+          "how": "Alt + Use · Set a row of stakes."
         },
         {
           "id": "field_of_fire",

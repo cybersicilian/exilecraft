@@ -53,7 +53,7 @@ public final class HungerPerks {
 
     private static void onTick(PlayerTickEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || !p.isAlive() || p.tickCount % CHECK_EVERY != 0) return;
-        if (ExileSkills.has(p, GRUMBLING) && ExileXp.of(p).calories().fraction() < HUNGRY) {
+        if (!PerkAction.active(p, "belt") && ExileSkills.has(p, GRUMBLING) && ExileXp.of(p).calories().fraction() < HUNGRY) {
             handout(p, "grumbling", new ItemStack(Items.BREAD));
         }
         if (ExileSkills.has(p, PITY) && NightPerks.cold(p)) {

@@ -1,4 +1,5 @@
 # Key defaults as the mods ship them (read from Ian's first-look instance options.txt, 2026-11-29; Exile Core dodge is X since 2026-11-29). One binding per line.
+key.avaritia.filter:key.keyboard.h
 key.attack:key.mouse.left
 key.use:key.mouse.right
 key.forward:key.keyboard.w

@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " R ",
+    "PGP",
+    " B "
+  ],
+  "key": {
+    "R": {
+      "tag": "c:raw_materials/tensium"
+    },
+    "P": {
+      "tag": "c:ingots/platinum"
+    },
+    "G": {
+      "item": "exile_core:steel_gear"
+    },
+    "B": [
+      {
+        "item": "alloyed:steel_block"
+      },
+      {
+        "item": "exile_core:steel_bricks"
+      },
+      {
+        "item": "exile_core:steel_tiles"
+      }
+    ]
+  },
+  "result": {
+    "id": "exile_core:index_wheel",
+    "count": 1
+  }
+}

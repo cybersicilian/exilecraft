@@ -1,0 +1,6 @@
+{
+  "bronze": ["alloyed:bronze_block", "exile_core:bronze_bricks"],
+  "steel": ["alloyed:steel_block", "exile_core:steel_bricks", "exile_core:steel_tiles"],
+  "lead": ["chemlib:lead_metal_block", "exile_core:lead_bricks"],
+  "end_stone": ["minecraft:end_stone", "minecraft:end_stone_bricks"]
+}

@@ -63,16 +63,16 @@
           "name": "Laid Ready",
           "text": "lay a recipe's ingredients out beside the pot and each goes in by itself, in order, as you stir",
           "level": 5,
-          "needs": "a pot, and the ingredients set on the blocks beside it",
-          "how": "Set the ingredients down next to the pot, then stir."
+          "needs": "ingredients on the ground beside a cooking pot",
+          "how": "Alt + Use · Stir in the next item in drop order."
         },
         {
           "id": "render",
           "name": "Render",
           "text": "melt fat trimmings in a pan into dripping, which fries a dish with no oil",
           "level": 10,
-          "needs": "fat trimmings and a pan",
-          "how": "Cook trimmings in a pan over a fire."
+          "needs": "fat or raw pork and a hot pan",
+          "how": "Alt + Use · Render dripping. Use it with raw meat to fry."
         },
         {
           "id": "butchery",
@@ -125,16 +125,16 @@
           "name": "Wax Seal",
           "text": "seal a crock or jar with wax and what is in it stops ageing until someone breaks the seal",
           "level": 5,
-          "needs": "wax and a filled crock or jar",
-          "how": "Use wax on a filled crock or jar."
+          "needs": "food and off-hand honeycomb",
+          "how": "Alt + Use · Seal one portion. Select again to open."
         },
         {
           "id": "salt_down",
           "name": "Salt Down",
           "text": "rub salt into raw meat by hand, with no rack, and it keeps for a few days more",
           "level": 10,
-          "needs": "salt and raw meat",
-          "how": "Hold salt in one hand and raw meat in the other, crouch and use."
+          "needs": "raw meat and off-hand salt",
+          "how": "Alt + Use · Salt one portion."
         },
         {
           "id": "curing_chamber",
@@ -187,16 +187,16 @@
           "name": "Dinner Bell",
           "text": "ring a bell by a laid table and everyone in your group sees where the meal is",
           "level": 5,
-          "needs": "a bell near a table with food on it",
-          "how": "Ring a bell within a few blocks of a table that has a dish on it."
+          "needs": "a bell beside your table",
+          "how": "Alt + Use · Call the party to the meal."
         },
         {
           "id": "stock_pot",
           "name": "Stock Pot",
           "text": "boil bones and scraps into stock, and a soup begun on stock starts with one ingredient already in",
           "level": 10,
-          "needs": "bones or scraps and a pot of water",
-          "how": "Cook bones or scraps alone in a pot of water."
+          "needs": "bone and off-hand bowl or stock and a mushroom",
+          "how": "Alt + Use · Boil stock, then add a mushroom to finish soup."
         },
         {
           "id": "trail_rations",

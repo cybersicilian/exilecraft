@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " G ",
+    "BWB",
+    "LPL"
+  ],
+  "key": {
+    "B": [
+      {
+        "item": "chemlib:lead_metal_block"
+      },
+      {
+        "item": "exile_core:lead_bricks"
+      }
+    ],
+    "G": {
+      "item": "exile_core:lead_gear"
+    },
+    "W": {
+      "item": "exile_core:lead_rod"
+    },
+    "L": {
+      "item": "exile_core:lead_glass"
+    },
+    "P": {
+      "tag": "c:ingots/platinum"
+    }
+  },
+  "result": {
+    "id": "exile_core:acid_impeller",
+    "count": 1
+  }
+}

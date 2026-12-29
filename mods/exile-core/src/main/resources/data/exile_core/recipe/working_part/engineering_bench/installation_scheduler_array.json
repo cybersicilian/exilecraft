@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "ABA",
+    "BCB",
+    "B B"
+  ],
+  "key": {
+    "C": {
+      "item": "ae2:logic_processor"
+    },
+    "A": {
+      "item": "exile_core:lead_wire"
+    },
+    "B": {
+      "item": "oritech:processing_unit"
+    }
+  },
+  "result": {
+    "id": "exile_core:installation_scheduler_array",
+    "count": 1
+  }
+}

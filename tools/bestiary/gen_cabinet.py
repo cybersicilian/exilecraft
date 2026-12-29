@@ -29,6 +29,7 @@ ROOT = HERE.parents[1]
 CORE = ROOT / "mods/exile-core/src/main/resources"
 DATA = CORE / "data/exile_core/exile/cabinet"
 LANG = CORE / "assets/exile_cabinet/lang/en_us.json"
+
 CUT = {"cut", "hide", "merge", "remove"}
 PLANTS = "tree shrub flower crop wild fungus water".split()      # Specimen.Kind, book HERBARIUM
 MINERALS = "gem ore mineral rock".split()                        # book LAPIDARY
@@ -147,12 +148,47 @@ def ranks(page):
     return [page["of"], " ".join(page["of"].split()[:2])] + own + [page["kind"]]
 
 
+def coverage(books, kept):
+    """Check independent sources too: a missing row cannot make its own generated files stale."""
+    wrong, owners, cuts = [], {}, {}
+    for pages in books.values():
+        for p in pages:
+            for item in p["items"]:
+                if item in owners:
+                    wrong.append(f"{item} belongs to both {owners[item]} and {p['id']}")
+                owners[item] = p["id"]
+            if p["gem"]:
+                cuts[p["gem"]] = p["of"]
+    for gem in json.loads((ROOT / "docs/progression/gems.json").read_text())["gems"]:
+        if cuts.get(gem["gem"]) != gem["id"]:
+            wrong.append(f"no Lapidary page for cut gem {gem['id']}")
+        for rough in gem["rough"]:
+            if kept(rough) and not owners.get(rough, "").startswith("exile_lapidary:"):
+                wrong.append(f"no Lapidary page for rough {rough}")
+    for path in sorted((ROOT / "docs/progression/ledger").glob("*.csv")):
+        for r in rows(path):
+            item = r["item"]
+            if not re.fullmatch(r"[a-z0-9_.-]+:[a-z0-9_/.-]+", item) or not kept(item):
+                continue
+            if r["kind"] not in {"item", "block"}:
+                continue
+            if item.endswith("_ore"):
+                book = "lapidary"
+            elif item.endswith("_seeds") or "herbarium row" in (r.get("notes") or "").lower():
+                book = "herbarium"
+            else:
+                continue
+            if not owners.get(item, "").startswith(f"exile_{book}:"):
+                wrong.append(f"{item} ({path.name}) has no {book} page")
+    return wrong
+
+
 def main():
     kept = verdicts()
     books = {"herbarium": plants(kept), "lapidary": minerals(kept)}
     words = {r["id"]: r for r in rows(HERE / "cabinet.csv")} if (HERE / "cabinet.csv").exists() else {}
     notes = {(r["of"], r["part"]): f"{r['term']}: {r['note']}" for r in rows(HERE / "cabinet_notes.csv")} if (HERE / "cabinet_notes.csv").exists() else {}
-    lang, wrong, used = {}, [], set()
+    lang, wrong, used = {}, coverage(books, kept), set()
     seen = {}
     for name, pages in books.items():
         for p in pages:

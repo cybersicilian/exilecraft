@@ -45,16 +45,16 @@
           "name": "Trace",
           "text": "trace a signature through thin paper",
           "level": 5,
-          "needs": "thin paper and a signed page",
-          "how": "Use thin paper on a signed page."
+          "needs": "paper and a signed book in the off hand",
+          "how": "Alt + Use · Trace the author’s signature."
         },
         {
           "id": "blot",
           "name": "Blot",
           "text": "lift fresh ink off a page with bread, leaving it blank",
           "level": 10,
-          "needs": "bread",
-          "how": "Use bread on a page written today."
+          "needs": "quill book and off-hand bread",
+          "how": "Alt + Use · Lift the ink."
         },
         {
           "id": "aged_ink",

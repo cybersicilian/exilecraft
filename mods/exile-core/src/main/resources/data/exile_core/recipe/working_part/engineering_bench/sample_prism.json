@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " S ",
+    "WAW",
+    " L "
+  ],
+  "key": {
+    "S": {
+      "tag": "c:plates/silver"
+    },
+    "W": {
+      "item": "exile_core:brass_wire"
+    },
+    "A": {
+      "item": "minecraft:amethyst_block"
+    },
+    "L": {
+      "item": "exile_core:lead_glass"
+    }
+  },
+  "result": {
+    "id": "exile_core:sample_prism",
+    "count": 1
+  }
+}

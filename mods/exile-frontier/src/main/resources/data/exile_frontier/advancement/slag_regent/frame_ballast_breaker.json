@@ -8,7 +8,7 @@
   "parent": "exile_frontier:slag_regent/root",
   "display": {
     "icon": {
-      "id": "minecraft:basalt"
+      "id": "exile_core:breaker_jaw"
     },
     "title": {
       "translate": "exile_frontier.adv.slag_regent.frame_ballast_breaker"

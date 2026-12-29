@@ -54,7 +54,7 @@ public final class FenceSale implements ShopValues.Fence {
     }
 
     /** Opens {@code fence}'s window to {@code player}; false when the fence is serving someone else. */
-    static boolean open(ServerPlayer player, TownspersonEntity fence, UUID town) {
+    public static boolean open(ServerPlayer player, TownspersonEntity fence, UUID town) {
         Player serving = fence.getTradingPlayer();
         if (serving != null && serving != player) return false;
         fence.setTradingPlayer(player);

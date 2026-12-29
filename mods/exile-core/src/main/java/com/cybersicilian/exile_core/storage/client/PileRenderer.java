@@ -1,15 +1,15 @@
 package com.cybersicilian.exile_core.storage.client;
 
-import net.minecraft.world.item.ItemStack;
 import com.cybersicilian.exile_core.part.client.Arrivals;
 import com.cybersicilian.exile_core.storage.StockpilePileBlockEntity;
+import com.cybersicilian.exile_core.storage.StorageRegistry;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.block.BlockRenderDispatcher;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.item.ItemStack;
 
 /**
  * A pile: half-size copies of its block, two by two by two, filling the bottom layer first, so you can count a pile
@@ -22,7 +22,13 @@ public final class PileRenderer implements BlockEntityRenderer<StockpilePileBloc
 
     @Override
     public void render(StockpilePileBlockEntity be, float partialTick, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
-        if (be.getLevel() == null || !(be.item() instanceof BlockItem)) return;
+        if (be.getLevel() == null) return;
+        if (be.isCrate()) {
+            if (be.count() > 0) blocks.renderSingleBlock(StorageRegistry.CRATES.get("oak").get().defaultBlockState(),
+                    pose, buffers, light, overlay);
+            return;
+        }
+        if (!(be.item() instanceof BlockItem)) return;
         ItemStack one = new ItemStack(be.item());
         Arrivals.Seats seats = Arrivals.seats(be, 8, be.getLevel().getGameTime() + (double) partialTick);
         for (int k = 0; k < 8; k++) {

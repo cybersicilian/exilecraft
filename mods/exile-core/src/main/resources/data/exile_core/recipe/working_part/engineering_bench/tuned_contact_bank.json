@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " D ",
+    "DCD",
+    " D "
+  ],
+  "key": {
+    "D": {
+      "item": "chemlib:silver_ingot"
+    },
+    "C": {
+      "item": "exile_core:contact_bank"
+    }
+  },
+  "result": {
+    "id": "exile_core:tuned_contact_bank",
+    "count": 1
+  }
+}

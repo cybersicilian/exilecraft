@@ -54,7 +54,7 @@
           "text": "touch the ground and a spell's lingering effect on you drains into it",
           "level": 10,
           "needs": "",
-          "how": "Crouch and use an empty hand on bare earth or stone."
+          "how": "Alt + Use · Ground one lingering spell while standing on solid earth."
         },
         {
           "id": "hold_the_thought",

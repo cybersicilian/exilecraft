@@ -167,7 +167,7 @@ public final class Pickpocket {
         int level = level(p);
         List<ItemStack> items = Pockets.view(p.serverLevel(), v, mark, p);
         int full = 0;
-        if (!PickpocketRules.seesContents(level)) {
+        if (!PickpocketRules.seesContents(level) && !ExileSkills.has(p, "pickpocketing.window_shop")) {
             for (int i = 0; i < items.size(); i++) {
                 if (!items.get(i).isEmpty()) full |= 1 << i;
                 items.set(i, ItemStack.EMPTY);
@@ -283,7 +283,9 @@ public final class Pickpocket {
         ItemStack got = Pockets.take(level, v, s.mark(), s.slot());
         if (got.isEmpty()) return; // an empty pocket: nothing to show for it, nothing learned
         if (!ExileSkills.has(p, CLEAN_HANDS)) LiftedMark.mark(got, Characters.idOf(v), (v instanceof Player vp ? Characters.name(vp) : v.getName().getString()));
-        if (!p.getInventory().add(got)) p.drop(got, false);
+        if (ExileSkills.has(p, "pickpocketing.cutpurse") && BuiltInRegistries.ITEM.getKey(p.getMainHandItem().getItem()).getPath().endsWith("knife")) {
+            v.spawnAtLocation(got);
+        } else if (!p.getInventory().add(got)) p.drop(got, false);
         NicheActs.credit(p, LIFT, BuiltInRegistries.ENTITY_TYPE.getKey(v.getType()), 0);
     }
 

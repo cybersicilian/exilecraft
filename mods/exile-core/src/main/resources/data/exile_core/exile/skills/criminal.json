@@ -89,16 +89,16 @@
           "name": "Hood Up",
           "text": "pull your hood up and no name shows over your head",
           "level": 5,
-          "needs": "a hooded garment",
-          "how": "Use the hood key."
+          "needs": "a hood or helmet",
+          "how": "Alt + Use · Toggle your hood."
         },
         {
           "id": "whistle_from_the_corner",
           "name": "Whistle from the Corner",
           "text": "an ally you post on a corner whistles when a guard comes near",
           "level": 10,
-          "needs": "",
-          "how": "Ask an ally to stand watch; they whistle by themselves."
+          "needs": "party member",
+          "how": "Alt + Use · Post a lookout by the corner."
         },
         {
           "id": "soft_latch",
@@ -113,8 +113,8 @@
           "name": "Loose Board",
           "text": "hide an item under a loose floorboard that only you can find",
           "level": 25,
-          "needs": "a wooden floor",
-          "how": "Crouch and use an item on a wooden floor block."
+          "needs": "a plank floor",
+          "how": "Alt + Use · Stash a stack underfoot. Return empty-handed."
         },
         {
           "id": "cut_and_run",
@@ -129,8 +129,8 @@
           "name": "Alibi",
           "text": "be seen in a tavern, and for the next hour witnesses elsewhere doubt it was you",
           "level": 65,
-          "needs": "",
-          "how": "Buy a drink in a tavern."
+          "needs": "tavern witness",
+          "how": "Alt + Use · Establish your alibi here."
         },
         {
           "id": "nobody_saw",
@@ -150,7 +150,7 @@
     "ground": "minecraft:oak_planks",
     "show": [
       {
-        "id": "minecraft:chest",
+        "id": "exile_core:oak_chest",
         "at": [
           2,
           1,

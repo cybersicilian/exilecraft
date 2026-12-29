@@ -45,16 +45,16 @@
           "name": "Ask the Elders",
           "text": "the oldest townsperson in a town tells you who founded it",
           "level": 5,
-          "needs": "",
-          "how": "Talk to a town's oldest resident."
+          "needs": "a town elder",
+          "how": "Alt + Use · Ask who founded the town."
         },
         {
           "id": "date_it",
           "name": "Date It",
           "text": "look at a ruin's stonework to tell which age it was built in",
           "level": 10,
-          "needs": "",
-          "how": "Crouch and look closely at a ruin's wall."
+          "needs": "ruin stone",
+          "how": "Alt + Use · Inspect the age of its masonry."
         },
         {
           "id": "ground_sense",

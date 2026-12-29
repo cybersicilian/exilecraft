@@ -1,0 +1,770 @@
+{
+  "celestech:stellar_fabricator": {
+    "tier": 1,
+    "walls": 13,
+    "base": {
+      "minecraft:copper_ingot": 16,
+      "celestech:containment_crystal": 6,
+      "minecraft:redstone": 16,
+      "minecraft:fire_charge": 4,
+      "alloyed:steel_ingot": 24,
+      "create:mechanical_piston": 8,
+      "alloyed:steel_sheet": 5,
+      "exile_core:installation_stellar_spindle": 8
+    },
+    "tiers": {
+      "1": {},
+      "2": {
+        "celestech:solar_alloy_plate": 8,
+        "chemlib:titanium_ingot": 2,
+        "celestech:containment_glass": 1
+      },
+      "3": {
+        "celestech:degenerate_plate": 10,
+        "celestech:iridium_alloy": 4,
+        "celestech:moissanite_lens": 2
+      },
+      "4": {
+        "celestech:iridium_plate": 6,
+        "celestech:technetium_rod": 6,
+        "celestech:stellar_diamond": 3
+      },
+      "5": {
+        "celestech:neutronium": 16,
+        "celestech:core_iron": 8,
+        "celestech:condensed_stellar_wind": 4
+      }
+    },
+    "act": 9,
+    "site": {
+      "west": 1,
+      "east": 1,
+      "north": 1,
+      "south": 1,
+      "height": 3,
+      "positions": 27
+    }
+  },
+  "celestech:surgery_chair": {
+    "tier": 1,
+    "walls": 9,
+    "base": {
+      "chemlib:titanium_ingot": 12,
+      "celestech:basic_circuit": 12,
+      "celestech:battery_cell_1": 4,
+      "celestech:copper_coil": 8,
+      "celestech:containment_glass": 8,
+      "alloyed:steel_ingot": 16,
+      "alloyed:steel_sheet": 4
+    },
+    "tiers": {
+      "1": {},
+      "2": {
+        "celestech:solar_alloy_plate": 8,
+        "celestech:containment_glass": 2,
+        "chemlib:titanium_ingot": 2
+      },
+      "3": {
+        "celestech:degenerate_plate": 10,
+        "celestech:moissanite_lens": 4
+      },
+      "4": {
+        "celestech:iridium_plate": 6,
+        "celestech:stellar_diamond": 6,
+        "celestech:technetium_rod": 3
+      },
+      "5": {
+        "celestech:neutronium": 16,
+        "celestech:condensed_stellar_wind": 8,
+        "oritech:superconductor": 4
+      }
+    },
+    "act": 9,
+    "site": {
+      "west": 1,
+      "east": 1,
+      "north": 1,
+      "south": 1,
+      "height": 4,
+      "positions": 17
+    }
+  },
+  "celestech:drone_hangar": {
+    "tier": 1,
+    "walls": 63,
+    "base": {
+      "alloyed:steel_ingot": 24,
+      "celestech:basic_circuit": 16,
+      "celestech:battery_cell_1": 6,
+      "chemlib:titanium_ingot": 8,
+      "chemlib:titanium_plate": 8,
+      "celestech:containment_glass": 8,
+      "alloyed:steel_sheet": 21,
+      "exile_core:installation_sortie_rack": 6
+    },
+    "tiers": {
+      "1": {},
+      "2": {
+        "celestech:solar_alloy_plate": 16,
+        "chemlib:titanium_ingot": 2,
+        "celestech:solar_alloy": 1
+      },
+      "3": {
+        "celestech:degenerate_plate": 20,
+        "celestech:iridium_alloy": 4,
+        "celestech:solar_alloy": 2
+      },
+      "4": {
+        "celestech:iridium_plate": 12,
+        "celestech:technetium_rod": 6,
+        "celestech:pulsing_crystal": 3
+      },
+      "5": {
+        "celestech:neutronium": 32,
+        "celestech:core_iron": 8,
+        "oritech:superconductor": 4
+      }
+    },
+    "act": 9,
+    "site": {
+      "west": 1,
+      "east": 2,
+      "north": 0,
+      "south": 3,
+      "height": 4,
+      "positions": 64
+    }
+  },
+  "celestech:rocket_shipyard": {
+    "tier": 1,
+    "walls": 352,
+    "base": {
+      "alloyed:steel_ingot": 32,
+      "chemlib:titanium_plate": 16,
+      "celestech:basic_circuit": 16,
+      "create:fluid_pipe": 8,
+      "celestech:containment_glass": 12,
+      "celestech:copper_coil": 12,
+      "alloyed:steel_sheet": 118,
+      "exile_core:installation_launch_gantry": 4
+    },
+    "tiers": {
+      "1": {},
+      "2": {
+        "celestech:solar_alloy_plate": 24,
+        "chemlib:titanium_ingot": 2,
+        "celestech:condensed_plasma": 1
+      },
+      "3": {
+        "celestech:degenerate_plate": 30,
+        "celestech:iridium_alloy": 4
+      },
+      "4": {
+        "celestech:iridium_plate": 18,
+        "celestech:technetium_rod": 6,
+        "celestech:iridium_alloy": 3
+      },
+      "5": {
+        "celestech:neutronium": 48,
+        "celestech:core_iron": 8
+      }
+    },
+    "act": 9,
+    "site": {
+      "west": 10,
+      "east": 12,
+      "north": 0,
+      "south": 8,
+      "height": 14,
+      "positions": 787
+    }
+  },
+  "celestech:launch_platform": {
+    "tier": 1,
+    "walls": 426,
+    "base": {
+      "alloyed:steel_ingot": 48,
+      "chemlib:titanium_plate": 24,
+      "celestech:basic_circuit": 24,
+      "celestech:containment_glass": 16,
+      "celestech:battery_cell_1": 8,
+      "alloyed:steel_sheet": 142,
+      "exile_core:installation_ignition_tower": 4
+    },
+    "tiers": {
+      "1": {},
+      "2": {
+        "celestech:solar_alloy_plate": 24,
+        "chemlib:titanium_ingot": 2,
+        "celestech:condensed_plasma": 1
+      },
+      "3": {
+        "celestech:degenerate_plate": 30,
+        "celestech:iridium_alloy": 4
+      },
+      "4": {
+        "celestech:iridium_plate": 18,
+        "celestech:technetium_rod": 6,
+        "celestech:iridium_alloy": 3
+      },
+      "5": {
+        "celestech:neutronium": 48,
+        "celestech:core_iron": 8
+      }
+    },
+    "act": 9,
+    "site": {
+      "west": 5,
+      "east": 12,
+      "north": 0,
+      "south": 18,
+      "height": 28,
+      "positions": 1718
+    }
+  },
+  "celestech:star_radar": {
+    "tier": 1,
+    "walls": 10,
+    "base": {
+      "alloyed:steel_ingot": 12,
+      "minecraft:spyglass": 2,
+      "celestech:basic_circuit": 12,
+      "celestech:containment_crystal": 6,
+      "celestech:copper_coil": 8,
+      "chemlib:titanium_ingot": 6,
+      "alloyed:steel_sheet": 4,
+      "exile_core:installation_parallax_array": 4
+    },
+    "tiers": {
+      "1": {},
+      "2": {
+        "celestech:solar_alloy_plate": 8,
+        "celestech:containment_glass": 2,
+        "chemlib:titanium_ingot": 2
+      },
+      "3": {
+        "celestech:degenerate_plate": 10,
+        "celestech:moissanite_lens": 4,
+        "celestech:solar_alloy": 2
+      },
+      "4": {
+        "celestech:iridium_plate": 6,
+        "celestech:stellar_diamond": 6,
+        "celestech:pulsing_crystal": 3
+      },
+      "5": {
+        "celestech:neutronium": 16,
+        "celestech:condensed_stellar_wind": 8,
+        "oritech:superconductor": 4
+      }
+    },
+    "act": 9,
+    "site": {
+      "west": 1,
+      "east": 1,
+      "north": 1,
+      "south": 1,
+      "height": 4,
+      "positions": 36
+    }
+  },
+  "celestech:stellar_cannon": {
+    "tier": 1,
+    "walls": 73,
+    "base": {
+      "celestech:copper_coil": 24,
+      "celestech:containment_crystal": 8,
+      "celestech:basic_circuit": 20,
+      "minecraft:blaze_rod": 8,
+      "alloyed:steel_ingot": 24,
+      "chemlib:titanium_ingot": 16,
+      "alloyed:steel_sheet": 25
+    },
+    "tiers": {
+      "1": {},
+      "2": {
+        "celestech:solar_alloy_plate": 16,
+        "celestech:containment_glass": 2,
+        "chemlib:titanium_ingot": 2
+      },
+      "3": {
+        "celestech:degenerate_plate": 20,
+        "celestech:moissanite_lens": 4,
+        "celestech:iridium_alloy": 2
+      },
+      "4": {
+        "celestech:iridium_plate": 12,
+        "celestech:stellar_diamond": 6,
+        "celestech:iridium_alloy": 3
+      },
+      "5": {
+        "celestech:neutronium": 32,
+        "celestech:condensed_stellar_wind": 8,
+        "celestech:core_iron": 4
+      }
+    },
+    "act": 9,
+    "site": {
+      "west": 1,
+      "east": 2,
+      "north": 1,
+      "south": 5,
+      "height": 5,
+      "positions": 74
+    }
+  },
+  "celestech:nebula_condenser": {
+    "tier": 1,
+    "walls": 55,
+    "base": {
+      "alloyed:steel_ingot": 16,
+      "celestech:containment_crystal": 12,
+      "celestech:copper_coil": 12,
+      "celestech:basic_circuit": 12,
+      "create:fluid_pipe": 12,
+      "celestech:containment_glass": 8,
+      "alloyed:steel_sheet": 19,
+      "exile_core:installation_dewpoint_tube": 6
+    },
+    "tiers": {
+      "1": {},
+      "2": {
+        "celestech:solar_alloy_plate": 16,
+        "celestech:condensed_plasma": 2,
+        "chemlib:titanium_ingot": 2
+      },
+      "3": {
+        "celestech:degenerate_plate": 20,
+        "celestech:iridium_alloy": 4,
+        "celestech:moissanite_lens": 2
+      },
+      "4": {
+        "celestech:iridium_plate": 12,
+        "celestech:iridium_alloy": 6,
+        "celestech:technetium_rod": 3
+      },
+      "5": {
+        "celestech:neutronium": 32,
+        "celestech:core_iron": 8,
+        "oritech:superconductor": 4
+      }
+    },
+    "act": 9,
+    "site": {
+      "west": 1,
+      "east": 2,
+      "north": 0,
+      "south": 4,
+      "height": 4,
+      "positions": 56
+    }
+  },
+  "celestech:forge_core": {
+    "tier": 1,
+    "walls": 33,
+    "base": {
+      "celestech:copper_coil": 16,
+      "celestech:containment_crystal": 8,
+      "celestech:basic_circuit": 16,
+      "minecraft:fire_charge": 8,
+      "alloyed:steel_ingot": 24,
+      "alloyed:steel_sheet": 11
+    },
+    "tiers": {
+      "1": {},
+      "2": {
+        "celestech:solar_alloy_plate": 16,
+        "celestech:condensed_plasma": 2,
+        "chemlib:titanium_ingot": 1
+      },
+      "3": {
+        "celestech:degenerate_plate": 20,
+        "celestech:iridium_alloy": 4
+      },
+      "4": {
+        "celestech:iridium_plate": 12,
+        "celestech:iridium_alloy": 6,
+        "celestech:technetium_rod": 3
+      },
+      "5": {
+        "celestech:neutronium": 32,
+        "celestech:core_iron": 8
+      }
+    },
+    "act": 9,
+    "site": {
+      "west": 1,
+      "east": 1,
+      "north": 1,
+      "south": 1,
+      "height": 4,
+      "positions": 36
+    }
+  },
+  "celestech:foundry_core": {
+    "tier": 1,
+    "walls": 128,
+    "base": {
+      "create:mechanical_piston": 8,
+      "exile_core:cauldron": 4,
+      "celestech:ceramic_crucible": 8,
+      "celestech:basic_circuit": 16,
+      "celestech:copper_coil": 16,
+      "alloyed:steel_ingot": 32,
+      "alloyed:steel_sheet": 43
+    },
+    "tiers": {
+      "1": {},
+      "2": {
+        "celestech:solar_alloy_plate": 24,
+        "celestech:condensed_plasma": 2,
+        "chemlib:titanium_ingot": 2
+      },
+      "3": {
+        "celestech:degenerate_plate": 30,
+        "celestech:iridium_alloy": 4,
+        "celestech:moissanite_lens": 2
+      },
+      "4": {
+        "celestech:iridium_plate": 18,
+        "celestech:iridium_alloy": 6,
+        "celestech:stellar_diamond": 3
+      },
+      "5": {
+        "celestech:neutronium": 48,
+        "celestech:core_iron": 8,
+        "celestech:condensed_stellar_wind": 4
+      }
+    },
+    "act": 9,
+    "site": {
+      "west": 4,
+      "east": 4,
+      "north": 0,
+      "south": 8,
+      "height": 6,
+      "positions": 486
+    }
+  },
+  "celestech:dwarf_reactor": {
+    "tier": 1,
+    "walls": 33,
+    "base": {
+      "celestech:containment_crystal": 12,
+      "celestech:copper_coil": 16,
+      "celestech:basic_circuit": 12,
+      "alloyed:steel_ingot": 16,
+      "chemlib:titanium_ingot": 8,
+      "celestech:containment_glass": 8,
+      "alloyed:steel_sheet": 11,
+      "exile_core:installation_stellar_bottle": 10
+    },
+    "tiers": {
+      "1": {},
+      "2": {
+        "celestech:solar_alloy_plate": 16,
+        "celestech:condensed_plasma": 2,
+        "chemlib:titanium_ingot": 2
+      },
+      "3": {
+        "celestech:degenerate_plate": 20,
+        "celestech:iridium_alloy": 4,
+        "celestech:solar_alloy": 2
+      },
+      "4": {
+        "celestech:iridium_plate": 12,
+        "celestech:iridium_alloy": 6,
+        "celestech:pulsing_crystal": 3
+      },
+      "5": {
+        "celestech:neutronium": 32,
+        "celestech:core_iron": 8,
+        "oritech:superconductor": 4
+      }
+    },
+    "act": 9,
+    "site": {
+      "west": 1,
+      "east": 1,
+      "north": 1,
+      "south": 1,
+      "height": 4,
+      "positions": 36
+    }
+  },
+  "celestech:giant_crucible": {
+    "tier": 1,
+    "walls": 97,
+    "base": {
+      "celestech:degenerate_plate": 16,
+      "celestech:moissanite_lens": 8,
+      "celestech:containment_glass": 8,
+      "celestech:copper_coil": 24,
+      "celestech:basic_circuit": 16,
+      "celestech:containment_crystal": 8,
+      "alloyed:steel_sheet": 33,
+      "exile_core:installation_plasma_tuyere": 8
+    },
+    "tiers": {
+      "1": {},
+      "2": {
+        "celestech:solar_alloy_plate": 16,
+        "celestech:condensed_plasma": 2,
+        "chemlib:titanium_ingot": 1
+      },
+      "3": {
+        "celestech:degenerate_plate": 20,
+        "celestech:iridium_alloy": 4
+      },
+      "4": {
+        "celestech:iridium_plate": 12,
+        "celestech:iridium_alloy": 6,
+        "celestech:technetium_rod": 3
+      },
+      "5": {
+        "celestech:neutronium": 32,
+        "celestech:core_iron": 8
+      }
+    },
+    "act": 9,
+    "site": {
+      "west": 3,
+      "east": 2,
+      "north": 2,
+      "south": 2,
+      "height": 5,
+      "positions": 128
+    }
+  },
+  "celestech:supernova_chamber": {
+    "tier": 3,
+    "walls": 40,
+    "base": {
+      "celestech:degenerate_plate": 16,
+      "celestech:moissanite_lens": 8,
+      "celestech:containment_glass": 8,
+      "celestech:copper_coil": 16,
+      "celestech:basic_circuit": 12,
+      "minecraft:obsidian": 16,
+      "alloyed:steel_sheet": 14,
+      "exile_core:installation_shock_baffle": 16
+    },
+    "tiers": {
+      "3": {
+        "celestech:degenerate_plate": 20,
+        "celestech:moissanite_lens": 4,
+        "celestech:iridium_alloy": 2
+      },
+      "4": {
+        "celestech:iridium_plate": 12,
+        "celestech:technetium_rod": 6,
+        "celestech:iridium_alloy": 3
+      },
+      "5": {
+        "celestech:neutronium": 32,
+        "oritech:superconductor": 8,
+        "celestech:core_iron": 4
+      }
+    },
+    "act": 9,
+    "site": {
+      "west": 2,
+      "east": 2,
+      "north": 2,
+      "south": 2,
+      "height": 5,
+      "positions": 110
+    }
+  },
+  "celestech:neutron_stabilizer": {
+    "tier": 1,
+    "walls": 32,
+    "base": {
+      "celestech:iridium_plate": 12,
+      "celestech:moissanite_lens": 8,
+      "celestech:copper_coil": 16,
+      "celestech:basic_circuit": 16,
+      "celestech:stellar_diamond": 4,
+      "celestech:containment_glass": 8,
+      "alloyed:steel_sheet": 11
+    },
+    "tiers": {
+      "1": {},
+      "2": {
+        "celestech:solar_alloy_plate": 16,
+        "celestech:copper_coil": 2,
+        "chemlib:titanium_ingot": 2
+      },
+      "3": {
+        "celestech:degenerate_plate": 20,
+        "celestech:moissanite_lens": 4,
+        "celestech:solar_alloy": 2
+      },
+      "4": {
+        "celestech:iridium_plate": 12,
+        "celestech:technetium_rod": 6,
+        "celestech:pulsing_crystal": 3
+      },
+      "5": {
+        "celestech:neutronium": 32,
+        "oritech:superconductor": 8
+      }
+    },
+    "act": 9,
+    "site": {
+      "west": 1,
+      "east": 1,
+      "north": 1,
+      "south": 1,
+      "height": 6,
+      "positions": 54
+    }
+  },
+  "celestech:penrose_engine": {
+    "tier": 5,
+    "walls": 56,
+    "base": {
+      "celestech:iridium_plate": 16,
+      "oritech:superconductor": 12,
+      "celestech:neutronium": 6,
+      "celestech:stellar_diamond": 6,
+      "celestech:basic_circuit": 16,
+      "celestech:containment_glass": 8,
+      "alloyed:steel_sheet": 19,
+      "exile_core:installation_ergosphere_coupler": 16
+    },
+    "tiers": {
+      "5": {
+        "celestech:neutronium": 32,
+        "oritech:superconductor": 8,
+        "celestech:condensed_stellar_wind": 4
+      }
+    },
+    "act": 9,
+    "site": {
+      "west": 2,
+      "east": 2,
+      "north": 2,
+      "south": 2,
+      "height": 6,
+      "positions": 103
+    }
+  },
+  "celestech:gravitational_collapser": {
+    "tier": 5,
+    "walls": 102,
+    "base": {
+      "celestech:iridium_plate": 32,
+      "oritech:superconductor": 24,
+      "celestech:neutronium": 12,
+      "celestech:containment_glass": 16,
+      "celestech:stellar_diamond": 8,
+      "celestech:basic_circuit": 16,
+      "alloyed:steel_sheet": 34,
+      "exile_core:installation_tidal_lock": 12
+    },
+    "tiers": {
+      "5": {
+        "celestech:neutronium": 32,
+        "oritech:superconductor": 8,
+        "celestech:core_iron": 4
+      }
+    },
+    "act": 9,
+    "site": {
+      "west": 3,
+      "east": 3,
+      "north": 3,
+      "south": 3,
+      "height": 7,
+      "positions": 179
+    }
+  },
+  "celestech:dark_matter_collector": {
+    "tier": 5,
+    "walls": 25,
+    "base": {
+      "celestech:iridium_plate": 16,
+      "oritech:superconductor": 12,
+      "celestech:basic_circuit": 16,
+      "minecraft:ender_eye": 8,
+      "minecraft:sculk_sensor": 8,
+      "celestech:containment_glass": 8,
+      "alloyed:steel_sheet": 9,
+      "exile_core:installation_shadow_aperture": 12
+    },
+    "tiers": {
+      "5": {
+        "celestech:neutronium": 16,
+        "oritech:superconductor": 8,
+        "celestech:core_iron": 4
+      }
+    },
+    "act": 9,
+    "site": {
+      "west": 1,
+      "east": 1,
+      "north": 1,
+      "south": 1,
+      "height": 3,
+      "positions": 27
+    }
+  },
+  "celestech:matter_compactor": {
+    "tier": 5,
+    "walls": 1,
+    "base": {
+      "celestech:iridium_plate": 24,
+      "celestech:neutronium": 12,
+      "oritech:superconductor": 12,
+      "celestech:degenerate_matter": 32,
+      "celestech:basic_circuit": 16,
+      "create:mechanical_piston": 16,
+      "alloyed:steel_sheet": 4,
+      "exile_core:installation_density_ram": 8
+    },
+    "tiers": {
+      "5": {
+        "celestech:neutronium": 16,
+        "celestech:core_iron": 8,
+        "oritech:superconductor": 4
+      }
+    },
+    "act": 9,
+    "site": {
+      "west": 0,
+      "east": 0,
+      "north": 0,
+      "south": 0,
+      "height": 2,
+      "positions": 2
+    }
+  },
+  "celestech:matter_injector": {
+    "tier": 5,
+    "walls": 0,
+    "base": {
+      "celestech:iridium_plate": 16,
+      "oritech:superconductor": 12,
+      "celestech:copper_coil": 32,
+      "celestech:quantum_circuit": 8,
+      "celestech:containment_glass": 16,
+      "alloyed:steel_sheet": 4
+    },
+    "tiers": {
+      "5": {
+        "celestech:neutronium": 16,
+        "oritech:superconductor": 8
+      }
+    },
+    "act": 9,
+    "site": {
+      "west": 0,
+      "east": 0,
+      "north": 0,
+      "south": 0,
+      "height": 1,
+      "positions": 1
+    }
+  }
+}

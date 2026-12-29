@@ -245,6 +245,12 @@
     "Perciformes",
     "Pomacentridae"
   ],
+  "Amphistium": [
+    "Animalia",
+    "Actinopterygii",
+    "Pleuronectiformes",
+    "Amphistiidae"
+  ],
   "Anacardium": [
     "Plantae",
     "Magnoliopsida",
@@ -977,6 +983,12 @@
     "Lamniformes",
     "Lamnidae"
   ],
+  "Carcinanthropus": [
+    "Animalia",
+    "Malacostraca",
+    "Decapoda",
+    "Carcinidae"
+  ],
   "Carcinus": [
     "Animalia",
     "Malacostraca",
@@ -1180,6 +1192,12 @@
     "Mammalia",
     "Carnivora",
     "Canidae"
+  ],
+  "Chrysomallon": [
+    "Animalia",
+    "Gastropoda",
+    "Neomphalida",
+    "Peltospiridae"
   ],
   "Cicer": [
     "Plantae",
@@ -2800,6 +2818,12 @@
     "Magnoliopsida",
     "Solanales",
     "Convolvulaceae"
+  ],
+  "Isistius": [
+    "Animalia",
+    "Chondrichthyes",
+    "Squaliformes",
+    "Dalatiidae"
   ],
   "Istiophorus": [
     "Animalia",
@@ -5548,6 +5572,12 @@
     "Insecta",
     "Lepidoptera",
     "Tenebrolepidae"
+  ],
+  "Terebravia": [
+    "Automata",
+    "Artificia",
+    "Fusoriformes",
+    "Terebraviidae"
   ],
   "Testudo": [
     "Animalia",

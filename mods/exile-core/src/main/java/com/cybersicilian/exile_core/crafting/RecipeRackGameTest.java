@@ -134,6 +134,30 @@ public final class RecipeRackGameTest {
         h.succeed();
     }
 
+    @GameTest(template = "stockpile_ground", batch = "hand_work")
+    public static void aGridSweepChecksTheWholePatternBeforeSpending(GameTestHelper h) {
+        FakePlayer p = player(h);
+        CraftingStumpBlockEntity grid = stump(h);
+        BlockPos at = grid.getBlockPos();
+        var oak = BuiltInRegistries.ITEM.getKey(Items.OAK_PLANKS);
+        p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(Items.OAK_PLANKS, 10));
+        int slot = p.getInventory().selected;
+        // Slots 0, 1 and 3 are open. Slot 2 is still locked.
+        new GridPlacement(at, slot, oak, 7, 3).apply(p);
+        if (laid(grid) != 0 || p.getMainHandItem().getCount() != 10)
+            throw new GameTestAssertException("a locked cell must reject the stale sweep without spending");
+        grid.setAt(1, 0, new ItemStack(Items.STONE));
+        new GridPlacement(at, slot, oak, 11, 3).apply(p);
+        if (laid(grid) != 1 || !grid.item(1, 0).is(Items.STONE) || p.getMainHandItem().getCount() != 10)
+            throw new GameTestAssertException("a sweep replaced an incompatible stack");
+        grid.setAt(1, 0, ItemStack.EMPTY);
+        new GridPlacement(at, slot, oak, 11, 3).apply(p);
+        if (grid.item(0, 0).getCount() != 3 || grid.item(0, 1).getCount() != 3 || grid.item(1, 0).getCount() != 3
+                || p.getMainHandItem().getCount() != 1)
+            throw new GameTestAssertException("expected 3 + 3 + 3 on the grid and 1 in hand");
+        h.succeed();
+    }
+
     /** How many items lie on the stump's grid. */
     private static int laid(CraftingStumpBlockEntity stump) {
         int n = 0;

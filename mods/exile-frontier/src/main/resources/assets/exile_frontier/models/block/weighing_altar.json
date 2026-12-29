@@ -5,7 +5,8 @@
     "gold": "minecraft:block/gold_block",
     "chain": "minecraft:block/gilded_blackstone",
     "heart": "minecraft:block/nether_wart_block",
-    "particle": "minecraft:block/polished_blackstone"
+    "particle": "minecraft:block/polished_blackstone",
+    "crest": "exile_core:block/stations/altar_scale"
   },
   "elements": [
     {
@@ -21,48 +22,48 @@
       ],
       "faces": {
         "north": {
-          "texture": "#stone",
+          "texture": "#crest",
           "uv": [
-            0,
-            0,
-            12,
-            6
+            1,
+            2,
+            15,
+            14
           ]
         },
         "south": {
-          "texture": "#stone",
+          "texture": "#crest",
           "uv": [
-            0,
-            0,
-            12,
-            6
+            1,
+            2,
+            15,
+            14
           ]
         },
         "east": {
-          "texture": "#stone",
+          "texture": "#crest",
           "uv": [
-            0,
-            0,
-            12,
-            6
+            1,
+            2,
+            15,
+            14
           ]
         },
         "west": {
-          "texture": "#stone",
+          "texture": "#crest",
           "uv": [
-            0,
-            0,
-            12,
-            6
+            1,
+            2,
+            15,
+            14
           ]
         },
         "up": {
-          "texture": "#stone",
+          "texture": "#crest",
           "uv": [
-            0,
-            0,
-            12,
-            12
+            2,
+            2,
+            14,
+            14
           ]
         },
         "down": {

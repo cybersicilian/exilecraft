@@ -56,8 +56,8 @@
           "name": "Wedge",
           "text": "jam a spike under a pressure plate so it cannot sink",
           "level": 10,
-          "needs": "an iron spike",
-          "how": "Use a spike on a pressure plate."
+          "needs": "iron nugget",
+          "how": "Alt + Use · Wedge a pressure plate."
         },
         {
           "id": "ten_foot_pole",
@@ -117,7 +117,7 @@
         ]
       },
       {
-        "id": "minecraft:dispenser",
+        "id": "create:deployer",
         "at": [
           2,
           1,
@@ -125,6 +125,6 @@
         ]
       }
     ],
-    "item": "minecraft:shears"
+    "item": "tconstruct:kama"
   }
 }

@@ -1,0 +1,11 @@
+{
+  "entity": "exile_legends:bounty_hunter",
+  "kind": "townsfolk",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "lore": "exile_bestiary.account.exile_legends.bounty_hunter",
+  "behaviour": "exile_core.bestiary.exile_legends.bounty_hunter.behaviour"
+}

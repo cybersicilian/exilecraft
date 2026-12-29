@@ -60,15 +60,16 @@ final class FrameDiagram {
             if (block != Blocks.AIR || !choice.isEmpty() && !"minecraft:air".equals(choice)
                     || choice.isEmpty() && material.options().stream()
                     .noneMatch(m -> m.kind() == BlockMatcher.Kind.ANY || m.kind() == BlockMatcher.Kind.AIR)) {
-                int units = materials.add(state, icon, cells, provider != null && !provider.automatic(state));
-                if (units != cells) tip.add(tr("frames.units", units));
+                int units = materials.add(state, icon, cells, provider != null && !provider.automatic(state), exact != null);
+                if (block == Blocks.WATER && exact == null) tip.add(tr("frames.current"));
+                else if (units != cells) tip.add(tr("frames.units", units));
             }
             for (BlockMatcher option : material.options()) {
                 if (option.kind() == BlockMatcher.Kind.EXACT && !option.value().equals(choice)) tip.add(nameOf(option.value()));
                 if (option.kind() == BlockMatcher.Kind.TAG) tip.add(Component.literal("#" + option.value()));
                 if (option.kind() == BlockMatcher.Kind.AIR && !choice.isEmpty()) tip.add(tr("frames.air"));
             }
-            tiles.put(key, new Tile(name, icon, tip));
+            tiles.put(key, new Tile(name, icon, FrameMaterials.withSource(icon, tip)));
         });
     }
 
@@ -128,7 +129,7 @@ final class FrameDiagram {
                     c.text(Component.literal(String.valueOf(key)), 0, 0, INK);
                     c.g().pose().popPose();
                 }
-                c.hot().add(left, at, cell, cell, null, tile.tip());
+                c.hot().add(left, at, cell, cell, LedgerRecipes.making(tile.icon()), tile.tip());
             }
         }
         Component front = tr("frames.front");
@@ -144,7 +145,7 @@ final class FrameDiagram {
             icon(c.g(), tile.icon(), left + 8, at - 2, 12);
             String line = entry.getValue() + "× " + tile.label().getString();
             c.g().drawString(c.font(), c.font().plainSubstrByWidth(line, colWidth - 25), left + 22, at, INK, false);
-            c.hot().add(left, at - 2, colWidth, 12, null, tile.tip());
+            c.hot().add(left, at - 2, colWidth, 12, LedgerRecipes.making(tile.icon()), tile.tip());
         }
     }
 

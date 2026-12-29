@@ -87,6 +87,9 @@ final class Witnesses {
         boolean stranger = false;
         for (Townsperson w : witnesses) {   // Lying 40: a guard shows a trespasser the way out instead
             if (CrimePerks.gone(level, w.id)) continue;   // Intimidation 70: scared off, they keep away and say nothing
+            if (offender != null && w.relationship(crime.offender()) > 0
+                    && com.cybersicilian.exile_core.skills.ExileSkills.has(offender, "lying.straight_face")
+                    && com.cybersicilian.exile_core.skills.FieldSociety.hasStory(offender, w.id)) continue;
             if (LawPerks.wrongGuy(level.getEntity(w.id), offender)) {   // Lying 70: they name a stranger
                 stranger = true;
                 continue;

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " D ",
+    "DCD",
+    " D "
+  ],
+  "key": {
+    "D": {
+      "item": "chemlib:silver_ingot"
+    },
+    "C": {
+      "item": "exile_core:drill_coupling"
+    }
+  },
+  "result": {
+    "id": "exile_core:tuned_drill_coupling",
+    "count": 1
+  }
+}

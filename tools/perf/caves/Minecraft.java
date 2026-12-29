@@ -12,7 +12,8 @@ public final class Minecraft {
     public static RenderTarget main;
     public static ResourceManager resources;
     public static Minecraft getInstance() { return SELF; }
-    public Window getWindow() { return new Window(main.width, main.height); }
+    public static Window window;
+    public Window getWindow() { return window != null ? window : new Window(main.width, main.height); }
     public RenderTarget getMainRenderTarget() { return main; }
     public ResourceManager getResourceManager() { return resources; }
     public TextureManager getTextureManager() { return null; }

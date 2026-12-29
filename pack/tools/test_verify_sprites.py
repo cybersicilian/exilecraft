@@ -1,11 +1,13 @@
 """Release regression tests with nested JARs, including a client-only override."""
 import io
+import json
 import tempfile
 import unittest
 from pathlib import Path
 from zipfile import ZipFile
 
-from verify_sprites import NIGHTLY_7, ROOT, advancement_resources, heirloom_count, required, verify
+from verify_sprites import (NIGHTLY_7, NIGHTLY_9, RENDERERS, ROOT, advancement_resources,
+                            heirloom_count, required, tool_resources, verify)
 
 
 def jar_bytes(resources):
@@ -42,6 +44,31 @@ class SpriteReleaseTest(unittest.TestCase):
         assets[prefix + "unreviewed.png"] = removed
         with self.assertRaisesRegex(ValueError, "543 reviewed"):
             heirloom_count(NIGHTLY_7, assets)
+
+    def test_nightly_9_named_layers_and_stale_client_jar(self):
+        expected = tool_resources(ROOT, NIGHTLY_9)
+        assets = expected["exile_tinkers.jar"]
+        models = [json.loads(path.read_bytes()) for name, path in assets.items() if name.endswith(".json")]
+        self.assertEqual((len(models), sum(len(m["parts"]) for m in models), len(assets)), (102, 262, 145))
+        fixed = {key: path.read_bytes() for key, path in assets.items()}
+        for renderer in RENDERERS["exile_tinkers.jar"]:
+            fixed[f"com/cybersicilian/{renderer}.class"] = b"fixture"
+        name = "mods/exile_tinkers.jar"
+        files = {"overrides/" + name: jar_bytes(fixed)}
+        with ZipFile(io.BytesIO(jar_bytes(files))) as pack:
+            self.assertEqual(verify(pack, expected), 145)
+        wand = "assets/exile_tinkers/models/item/wand.json"
+        old = json.loads(fixed[wand])
+        old["parent"] = "minecraft:item/handheld"
+        files["client-overrides/" + name] = jar_bytes(fixed | {wand: json.dumps(old).encode()})
+        with ZipFile(io.BytesIO(jar_bytes(files))) as pack:
+            with self.assertRaisesRegex(ValueError, "client-overrides.*wand.json"):
+                verify(pack, expected)
+
+    def test_nightly_9_requires_the_reviewed_inventory(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaisesRegex(ValueError, "102 tool models"):
+                tool_resources(Path(tmp), NIGHTLY_9)
 
     def test_native_gear_textures(self):
         assets = required(ROOT)["exile_tinkers.jar"]

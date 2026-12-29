@@ -331,9 +331,9 @@
         "exile_frontier:shards_and_steam/root"
       ],
       "frame": "goal",
-      "icon": "minecraft:chain",
+      "icon": "exile_core:drying_beam",
       "title": "The curing chamber",
-      "description": "Wall a 5 by 5 room, hang nine chains from its ceiling and strike the ridge beam with a hammer. Every chain cures four cuts, as a larder's hooks do.",
+      "description": "Enclose a 5 by 5 room. Hang nine chains under the roof and strike the central Drying Beam with a hammer. Each chain holds four cuts. Keep the room cool.",
       "criteria": [
         {
           "kind": "hint",
@@ -341,6 +341,14 @@
           "match": "exile_core:curing_chamber",
           "say": "Form a curing chamber"
         }
+      ],
+      "recipe_items": [
+        "exile_core:drying_beam",
+        "minecraft:mud_bricks",
+        "minecraft:stone_bricks",
+        "minecraft:spruce_planks",
+        "minecraft:chain",
+        "minecraft:spruce_door"
       ]
     },
     "grain_silo": {

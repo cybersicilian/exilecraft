@@ -41,6 +41,8 @@ public final class CheckOptimizationOptions {
             new Option("shapeCaches", "ferritecore", "ShapeRowMixin", "7.0.3", false),
             new Option("emptyPatch", "owo", "DerivedComponentsMixin", "0.12.15.6-beta.1+1.21", false),
             new Option("emptyPatch", "ferritecore", "CompactEmptyPatchMixin", "7.0.3", false),
+            new Option("hullSettings", "create_submarine", "HullConfigMixin", "3.4.8", false),
+            new Option("hullSettings", "create_submarine", "HullSyncMixin", "3.4.8", false),
             new Option("tooltips", "quark", "CompactTooltipMixin", "4.1-489", false),
             new Option("sky", "iris", "CompactSkyMixin", "1.8.14-beta.1+mc1.21.1", true),
             new Option("animationKeys", "geckolib", "CompactAnimationMixin", "4.9.5", false),
@@ -146,6 +148,7 @@ public final class CheckOptimizationOptions {
                     new Option("bakeVariants", "modernfix", "BakeVariantsMixin", "5.28.0+mc1.21.1", true),
                     new Option("quadFaces", "ferritecore", "QuadFacesMixin", "7.0.3", true),
                     new Option("stateViews", "ferritecore", "StateViewsMixin", "7.0.3", true),
+                    new Option("faceOrder", "neoforge", "FaceOrderMixin", "21.1.267", true),
                     new Option("stateCodecs", "neoforge", "StateCodecsMixin", "21.1.267", true),
                     new Option("stateTraits", "neoforge", "StateTraitsMixin", "21.1.267", true),
                     new Option("smallSelectors", "neoforge", "SelectorCapacityMixin", "21.1.267", true));
@@ -158,6 +161,15 @@ public final class CheckOptimizationOptions {
                 System.setProperty("exilecraft.experiment.shared", "true");
                 for (var item : experiments) check(item, item == experiment);
                 System.clearProperty("exilecraft.experiment.shared");
+                if (experiment.key().equals("stateTraits")) {
+                    System.setProperty(flag, "reactions");
+                    check(experiment, compact);
+                    System.setProperty("exilecraft.experiment.shared", "true");
+                    check(experiment, true);
+                    System.setProperty(flag, "unknown");
+                    check(experiment, false);
+                    System.clearProperty("exilecraft.experiment.shared");
+                }
                 System.clearProperty(flag);
             }
             for (boolean eager : List.of(false, true)) for (boolean strings : List.of(false, true)) {

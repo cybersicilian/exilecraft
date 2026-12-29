@@ -338,7 +338,7 @@ hash = "1673b1e9ca60de26cb0c6c246e7d9a37819469f3e0e56bbc4137b15d0b50dcb7"
 
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
-hash = "dc24d2f60dd7ba6bfdd3497710b94de65f2a0e4b6a3575bdedcd54b594e2d14f"
+hash = "8d03b1cc93568f628a1dbce9d58ce4aeba3177751734e7e48d1b271892d92317"
 
 [[files]]
 file = "config/defaultoptions/options.txt"
@@ -2953,4 +2953,4 @@ metafile = true
 
 [[files]]
 file = "shaderpacks/ExileLantern.zip"
-hash = "e14fd4ae1f157aa2c50a93a318eede3dca72eca93b298732ff7b798ab08c9f33"
+hash = "3b6d01774668bf6dab704f49c846df8b5b24569f9c496b8608eb9c249208c240"

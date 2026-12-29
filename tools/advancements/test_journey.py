@@ -48,6 +48,40 @@ class JourneyTest(unittest.TestCase):
                         self.assertIn(parent, earlier(self.advs[child]), child)
                         self.assertEqual(child in route, kind == "route")
 
+    def test_landfall_medicine_is_one_ordered_side_path(self):
+        base = "exile_core:landfall/"
+        awake, kit, patch, craft, medic = [base + k for k in
+            ("awake", "basic_medicine", "bandage", "make_splint", "field_medic")]
+        for parent, child in ((awake, kit), (kit, patch), (patch, craft), (craft, medic)):
+            self.assertEqual(self.advs[child]["parent"], parent)
+            self.assertEqual(earlier(self.advs[child]), {parent})
+            self.assertNotIn(child, self.tabs[0]["required"])
+        self.assertEqual(self.advs[craft]["criteria"]["c0"]["conditions"],
+                         {"trigger": "craft", "match": "exile_core:splint", "count": 1})
+        # Make and use a splint first. A second splint cannot stand in for a bandage.
+        p = Player(self.advs, self.tabs)
+        for rid in (base + "root", awake, kit, craft):
+            p.award_own(rid)
+        p.settle()
+        self.assertTrue(p.has(kit))
+        self.assertFalse(p.has(craft))
+
+        def treat(item):
+            for rid in (patch, medic):
+                for key, c in self.advs[rid]["criteria"].items():
+                    cond = c["conditions"]
+                    if cond.get("trigger") == "exile_core:limb_treated" and cond.get("match", item) == item:
+                        p.done[rid].add(key)
+            p.settle()
+
+        treat("exile_core:splint")
+        self.assertTrue(p.has(patch) and p.has(craft))
+        treat("exile_core:splint")
+        self.assertFalse(p.has(medic))
+        treat("exile_core:bandage")
+        self.assertTrue(p.has(medic))
+        self.assertFalse(p.has(base + "first_night"))
+
     def test_early_work_waits_then_counts_without_repeating(self):
         p = Player(self.advs, self.tabs)
         base = "exile_core:landfall/"

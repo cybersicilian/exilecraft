@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " D ",
+    "DCD",
+    " D "
+  ],
+  "key": {
+    "D": {
+      "item": "exile_core:steel_gear"
+    },
+    "C": {
+      "item": "exile_core:planter_carriage"
+    }
+  },
+  "result": {
+    "id": "exile_core:tuned_planter_carriage",
+    "count": 1
+  }
+}

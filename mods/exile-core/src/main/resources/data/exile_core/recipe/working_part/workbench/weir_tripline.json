@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "ABA",
+    " C "
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:spruce_fence"
+    },
+    "A": {
+      "tag": "exile_core:cordage"
+    },
+    "B": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "id": "exile_core:weir_tripline",
+    "count": 1
+  }
+}

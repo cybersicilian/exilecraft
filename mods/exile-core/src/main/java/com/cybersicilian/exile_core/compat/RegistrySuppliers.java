@@ -31,12 +31,23 @@ public final class RegistrySuppliers {
         }
     }
 
-    private record Target(String mod, String version, int count, boolean items, Call call) {
+    private record Target(String mod, String version, int count, String result, Call call) {
+        Target(String mod, String version, int count, boolean items, Call call) {
+            this(mod, version, count, items ? "Lnet/minecraft/world/item/Item;" : "Lnet/minecraft/world/level/block/Block;", call);
+        }
+
         Target(String mod, String version, int count, boolean items) {
             this(mod, version, count, items, new Call(INVOKEVIRTUAL,
                     REG + (items ? "Register$Items" : "Register$Blocks"), "register", REG + (items ? "Item" : "Block")));
         }
     }
+
+    private static final Call DIRECT = new Call(INVOKEVIRTUAL, REG + "Register", "register", REG + "Holder");
+
+    private static Map.Entry<String, Target> direct(String owner, String mod, String version, int count, String result) {
+        return Map.entry(owner, new Target(mod, version, count, "L" + result + ";", DIRECT));
+    }
+
     private static final Map<String, Target> TARGETS = Map.ofEntries(
             Map.entry("com/mcwbridges/kikoz/init/BlockInit", new Target("mcwbridges", "3.1.2", 145, false)),
             Map.entry("com/mcwbridges/kikoz/init/ItemInit", new Target("mcwbridges", "3.1.2", 146, true)),
@@ -178,7 +189,60 @@ public final class RegistrySuppliers {
             Map.entry("net/satisfy/wildernature/core/registry/ObjectRegistry", new Target("wildernature", "1.1.9", 46, true,
                     new Call(INVOKESTATIC, null, "registerItem", "dev/architectury/registry/registries/RegistrySupplier"))),
             Map.entry("net/satisfy/wok_and_bowl/core/registry/ObjectRegistry", new Target("wok_and_bowl", "1.0.1", 33, true,
-                    new Call(INVOKESTATIC, null, "registerItem", "dev/architectury/registry/registries/RegistrySupplier")))
+                    new Call(INVOKESTATIC, null, "registerItem", "dev/architectury/registry/registries/RegistrySupplier"))),
+        // Literal keys on NeoForge DeferredRegister.register(String, Supplier).
+        direct("com/Imphuls3/createcafe/core/registry/ItemRegistry", "createcafe", "1.4.3", 21, "net/minecraft/world/item/Item"),
+        direct("com/Polarice3/Goety/client/particles/ModParticleTypes", "goety", "3.2.3", 110, "net/minecraft/core/particles/SimpleParticleType"),
+        direct("com/Polarice3/Goety/common/blocks/entities/ModBlockEntities", "goety", "3.2.3", 64, "net/minecraft/world/level/block/entity/BlockEntityType"),
+        direct("com/Polarice3/Goety/common/effects/GoetyEffects", "goety", "3.2.3", 69, "net/minecraft/world/effect/MobEffect"),
+        direct("com/Polarice3/Goety/init/ModAttributes", "goety", "3.2.3", 27, "net/minecraft/world/entity/ai/attributes/Attribute"),
+        direct("com/Polarice3/Goety/init/ModPaintings", "goety", "3.2.3", 28, "net/minecraft/world/entity/decoration/PaintingVariant"),
+        direct("com/accbdd/complicated_bees/registry/BlockEntitiesRegistration", "complicated_bees", "1.21.1-3.6.2", 40, "net/minecraft/world/level/block/entity/BlockEntityType"),
+        direct("com/accbdd/complicated_bees/registry/MenuRegistration", "complicated_bees", "1.21.1-3.6.2", 17, "net/minecraft/world/inventory/MenuType"),
+        direct("com/aetherteam/aether/entity/AetherEntityTypes", "aether", "1.5.10", 38, "net/minecraft/world/entity/EntityType"),
+        direct("com/bobmowzie/mowziesmobs/server/entity/EntityHandler", "mowziesmobs", "1.8.2", 41, "net/minecraft/world/entity/EntityType"),
+        direct("com/brandon3055/draconicevolution/handlers/DESounds", "draconicevolution", "3.1.4.633", 27, "net/minecraft/sounds/SoundEvent"),
+        direct("com/brandon3055/draconicevolution/init/DEContent", "draconicevolution", "3.1.4.633", 31, "net/minecraft/world/level/block/entity/BlockEntityType"),
+        direct("com/brandon3055/draconicevolution/init/ItemData", "draconicevolution", "3.1.4.633", 42, "net/minecraft/core/component/DataComponentType"),
+        direct("com/breakinblocks/neovitae/common/entity/NVEntities", "neovitae", "1.1.54", 22, "net/minecraft/world/entity/EntityType"),
+        direct("com/breakinblocks/neovitae/common/menu/NVMenus", "neovitae", "1.1.54", 16, "net/minecraft/world/inventory/MenuType"),
+        direct("com/breakinblocks/neovitae/common/recipe/NVRecipes", "neovitae", "1.1.54", 25, "net/minecraft/world/item/crafting/RecipeSerializer"),
+        direct("com/crist/celestech/registro/ModBlockEntities", "celestech", "0.601.2", 34, "net/minecraft/world/level/block/entity/BlockEntityType"),
+        direct("com/crist/celestech/registro/ModMenus", "celestech", "0.601.2", 33, "net/minecraft/world/inventory/MenuType"),
+        direct("com/github/alexmodguy/alexscaves/client/particle/ACParticleRegistry", "alexscaves", "1.1.3", 94, "net/minecraft/core/particles/SimpleParticleType"),
+        direct("com/github/alexmodguy/alexscaves/server/block/blockentity/ACBlockEntityRegistry", "alexscaves", "1.1.3", 20, "net/minecraft/world/level/block/entity/BlockEntityType"),
+        direct("com/github/alexmodguy/alexscaves/server/entity/ACEntityRegistry", "alexscaves", "1.1.3", 83, "net/minecraft/world/entity/EntityType"),
+        direct("com/github/alexmodguy/alexscaves/server/level/feature/ACFeatureRegistry", "alexscaves", "1.1.3", 50, "net/minecraft/world/level/levelgen/feature/Feature"),
+        direct("com/github/alexmodguy/alexscaves/server/level/structure/piece/ACStructurePieceRegistry", "alexscaves", "1.1.3", 15, "net/minecraft/world/level/levelgen/structure/pieces/StructurePieceType"),
+        direct("com/github/alexthe666/alexsmobs/client/particle/AMParticleRegistry", "alexsmobs", "2.3.0", 22, "net/minecraft/core/particles/SimpleParticleType"),
+        direct("com/github/alexthe666/alexsmobs/effect/AMEffectRegistry", "alexsmobs", "2.3.0", 19, "net/minecraft/world/effect/MobEffect"),
+        direct("com/github/alexthe666/alexsmobs/entity/AMEntityRegistry", "alexsmobs", "2.3.0", 116, "net/minecraft/world/entity/EntityType"),
+        direct("com/github/ysbbbbbb/kaleidoscopecookery/init/ModBlocks", "kaleidoscope_cookery", "1.7.0-neoforge+mc1.21.1", 18, "net/minecraft/world/level/block/entity/BlockEntityType"),
+        direct("com/hollingsworth/arsnouveau/setup/registry/DataComponentRegistry", "ars_nouveau", "5.13.5", 22, "net/minecraft/core/component/DataComponentType"),
+        direct("com/leclowndu93150/particular/NeoForgeParticles", "particular", "1.6.1", 45, "net/minecraft/core/particles/SimpleParticleType"),
+        direct("com/ninni/spawn/registry/SpawnFeatures", "spawn", "4.0.8-1.21.1", 23, "net/minecraft/world/level/levelgen/feature/Feature"),
+        direct("com/ninni/species/registry/SpeciesEntities", "species", "4.1", 30, "net/minecraft/world/entity/EntityType"),
+        direct("com/ninni/species/registry/SpeciesParticles", "species", "4.1", 37, "net/minecraft/core/particles/SimpleParticleType"),
+        direct("com/pam/pamhc2trees/worldgen/ConfiguredFeatures", "pamhc2trees", "1.0.9", 50, "net/minecraft/world/level/levelgen/feature/foliageplacers/FoliagePlacerType"),
+        direct("committee/nova/mods/avaritia/init/registry/ModEntities", "avaritia", "1.4.5", 16, "net/minecraft/world/entity/EntityType"),
+        direct("de/nightstudio/light_bulb_addon_create_crafts_and__addions/registry/ModBlockEntities", "light_bulb_addon_create_crafts_and__addions", "1.21.1_1.0.10", 20, "net/minecraft/world/level/block/entity/BlockEntityType"),
+        direct("de/nightstudio/light_bulb_addon_create_crafts_and__addions/registry/ModItems", "light_bulb_addon_create_crafts_and__addions", "1.21.1_1.0.10", 37, "net/minecraft/world/item/BlockItem"),
+        direct("dev/flomik/delightfulcreators/block/ModBlocks", "delightfulcreators", "1.2.1", 19, "net/minecraft/world/level/block/LiquidBlock"),
+        direct("dev/flomik/delightfulcreators/fluid/ModFluids", "delightfulcreators", "1.2.1", 38, "net/minecraft/world/level/material/FlowingFluid"),
+        direct("dev/flomik/delightfulcreators/fluid/ModFluidsTypes", "delightfulcreators", "1.2.1", 19, "net/neoforged/neoforge/fluids/FluidType"),
+        direct("io/redspace/ironsspellbooks/registries/FluidRegistry", "irons_spellbooks", "1.21.1-3.16.4", 16, "net/neoforged/neoforge/fluids/FluidType"),
+        direct("io/redspace/ironsspellbooks/registries/MobEffectRegistry", "irons_spellbooks", "1.21.1-3.16.4", 30, "net/minecraft/world/effect/MobEffect"),
+        direct("io/redspace/ironsspellbooks/registries/ParticleRegistry", "irons_spellbooks", "1.21.1-3.16.4", 21, "net/minecraft/core/particles/SimpleParticleType"),
+        direct("net/miauczel/legendary_monsters/entity/ModEntities", "legendary_monsters", "1.21.1", 57, "net/minecraft/world/entity/EntityType"),
+        direct("net/p3pp3rf1y/sophisticatedcore/init/ModCoreDataComponents", "sophisticatedcore", "1.5.43", 58, "net/minecraft/core/component/DataComponentType"),
+        direct("quek/undergarden/registry/UGEntityTypes", "undergarden", "0.9.6", 33, "net/minecraft/world/entity/EntityType"),
+        direct("quek/undergarden/registry/UGParticleTypes", "undergarden", "0.9.6", 22, "net/minecraft/core/particles/SimpleParticleType"),
+        direct("twilightforest/init/TFBlockEntities", "twilightforest", "4.8.3345", 34, "net/minecraft/world/level/block/entity/BlockEntityType"),
+        direct("twilightforest/init/TFDataAttachments", "twilightforest", "4.8.3345", 29, "net/neoforged/neoforge/attachment/AttachmentType"),
+        direct("twilightforest/init/TFDataComponents", "twilightforest", "4.8.3345", 44, "net/minecraft/core/component/DataComponentType"),
+        direct("twilightforest/init/TFFeatures", "twilightforest", "4.8.3345", 47, "net/minecraft/world/level/levelgen/feature/Feature"),
+        direct("twilightforest/init/TFParticleType", "twilightforest", "4.8.3345", 27, "net/minecraft/core/particles/SimpleParticleType"),
+        direct("vectorwing/farmersdelight/common/registry/ModSounds", "farmersdelight", "1.3.4", 20, "net/minecraft/sounds/SoundEvent")
     );
 
     public static boolean supported(String className, java.util.function.BiPredicate<String, String> installed) {
@@ -189,7 +253,7 @@ public final class RegistrySuppliers {
     public static boolean apply(ClassNode node) {
         var pin = TARGETS.get(node.name);
         if (pin == null || (node.access & ACC_INTERFACE) != 0) return false;
-        String result = pin.items ? "Lnet/minecraft/world/item/Item;" : "Lnet/minecraft/world/level/block/Block;";
+        String result = pin.result;
         var local = new HashSet<String>();
         MethodNode init = null;
         for (var m : node.methods) {
@@ -200,7 +264,7 @@ public final class RegistrySuppliers {
         }
         if (init == null) return false;
         var sites = new ArrayList<InvokeDynamicInsnNode>();
-        // Match only local item/block lambdas immediately followed by the pinned overload.
+        // Match only local lambdas of the exact return type immediately followed by the pinned overload.
         for (var op : init.instructions) {
             if (!(op instanceof InvokeDynamicInsnNode site) || !site.desc.equals("()" + SUPPLIER)) continue;
             if (!(op.getNext() instanceof MethodInsnNode call) || !pin.call.matches(node.name, call)) continue;
@@ -264,5 +328,247 @@ public final class RegistrySuppliers {
     private static void branch(MethodNode method, Label label) {
         method.visitLabel(label);
         method.visitFrame(F_NEW, 1, new Object[]{INTEGER}, 0, null);
+    }
+
+    private record Pin(String mod, String version, int count, String method, String desc, String eager,
+                       String digest, int[] ranges) {
+        Pin(String mod, String version, int count, String method, String desc, String eager) {
+            this(mod, version, count, method, desc, eager, null, null);
+        }
+        Pin(String mod, String version, int count, String digest, int... ranges) {
+            this(mod, version, count, "<clinit>", "()V", null, digest, ranges);
+        }
+        Pin(String mod, String version, int count) { this(mod, version, count, null); }
+        Pin(String mod, String version, int count, String eager) {
+            this(mod, version, count, "<clinit>", "()V", eager);
+        }
+    }
+
+    public static final class BlockEntities {
+        private BlockEntities() {}
+        private static final PairFactories PLAN = new PairFactories("exile$blockFactory$", "create",
+                "net/minecraft/world/level/block/entity/BlockEntity",
+                "Lnet/minecraft/world/level/block/entity/BlockEntityType$BlockEntitySupplier;",
+                "net/minecraft/core/BlockPos", "net/minecraft/world/level/block/state/BlockState");
+        private static final Map<String, Pin> PINS = Map.ofEntries(
+                Map.entry("dev/shadowsoffire/apotheosis/Apoth$Tiles", new Pin("apotheosis", "8.9.0", 4,
+                        "dev/shadowsoffire/apotheosis/mobs/BossSpawnerBlock$BossSpawnerTile")),
+                Map.entry("com/glodblock/github/extendedae/common/EAESingletons", new Pin("extendedae", "1.21-2.2.43-neoforge", 22, "init", "(Lcom/glodblock/github/extendedae/common/EAERegistryHandler;)V",
+                        "com/glodblock/github/extendedae/common/tileentities/TileCrystalAssembler")),
+                Map.entry("xfacthd/framedblocks/common/FBContent", new Pin("framedblocks", "10.6.3", 48)),
+                Map.entry("blusunrize/immersiveengineering/common/register/IEBlockEntities", new Pin("immersiveengineering", "12.4.2-194", 50)),
+                Map.entry("com/blakebr0/mysticalagriculture/init/ModTileEntities", new Pin("mysticalagriculture", "8.0.29", 12)),
+                Map.entry("slimeknights/tconstruct/smeltery/TinkerSmeltery", new Pin("tconstruct", "1.21.1-3.12.1-v1.33-dev", 16)),
+                Map.entry("slimeknights/tconstruct/tables/TinkerTables", new Pin("tconstruct", "1.21.1-3.12.1-v1.33-dev", 7)),
+                Map.entry("committee/nova/mods/avaritia/init/registry/ModTileEntities", new Pin("avaritia", "1.4.5", 6)),
+                Map.entry("com/github/jarva/arsadditions/setup/registry/AddonBlockRegistry", new Pin("ars_additions", "1.21.1-21.3.0", 5,
+                        "com/github/jarva/arsadditions/common/block/tile/EnchantingWixieCauldronTile")),
+                Map.entry("com/hollingsworth/arsnouveau/setup/registry/BlockRegistry", new Pin("ars_nouveau", "5.13.5", 55)),
+                Map.entry("com/teamabnormals/blueprint/core/registry/BlueprintBlockEntityTypes", new Pin("blueprint", "8.2.0", 6)),
+                Map.entry("vazkii/botania/common/block/block_entity/BotaniaBlockEntities", new Pin("botania", "457-SNAPSHOT", 101)),
+                Map.entry("dan200/computercraft/shared/ModRegistry$BlockEntities", new Pin("computercraft", "1.122.0", 2)),
+                Map.entry("net/mcreator/createatam/init/CreateThingsAndMiscModBlockEntities", new Pin("create_things_and_misc", "4.1.1", 6)),
+                Map.entry("electrodynamics/common/block/subtype/SubtypeMachine", new Pin("electrodynamics", "1.1.1", 71)),
+                Map.entry("com/projectreddog/minetorio/registry/ModBlockEntities", new Pin("minetorio", "1.21.1-0.1.0-beta.112", 35,
+                        "com/projectreddog/minetorio/machine/CraftingMachineBlockEntity")),
+                Map.entry("com/breakinblocks/neovitae/common/blockentity/NVTiles", new Pin("neovitae", "1.1.54", 41)),
+                Map.entry("nuclearscience/common/block/subtype/SubtypeNuclearMachine", new Pin("nuclearscience", "0.9.4", 32)),
+                Map.entry("rearth/oritech/init/BlockEntitiesContent", new Pin("oritech", "1.2.14", 61,
+                        "rearth/oritech/block/entity/processing/PulverizerBlockEntity"))
+        );
+
+        public static boolean supported(String name, java.util.function.BiPredicate<String, String> installed) {
+            var pin = PINS.get(name.replace('.', '/'));
+            return pin != null && installed.test(pin.mod, pin.version);
+        }
+
+        public static boolean apply(ClassNode node) {
+            return PLAN.apply(node, PINS.get(node.name));
+        }
+    }
+
+    /** EntityFactory sites verified against class files. Leave LivingEntity subclasses and
+     * expensive first links eager. See tools/perf/check-block-suppliers.sh GAME --entities. */
+    public static final class Entities {
+        private Entities() {}
+        private static final PairFactories PLAN = new PairFactories("exile$entityFactory$", "create",
+                "net/minecraft/world/entity/Entity",
+                "Lnet/minecraft/world/entity/EntityType$EntityFactory;",
+                "net/minecraft/world/entity/EntityType", "net/minecraft/world/level/Level");
+        private static final Map<String, Pin> PINS = Map.ofEntries(
+                Map.entry("com/iafenvoy/iceandfire/registry/IafEntities", new Pin("iceandfire", "2.2.2", 47,
+                        "6245897f4c59e9d3cff96f6a57125de132f530a550c1cd3aa10ba80fad68179b",
+                        1, 2, 6, 10, 18, 19, 20, 21, 22, 24, 26, 27, 28, 33, 39, 40, 43, 45, 46, 47)),
+                Map.entry("com/hollingsworth/arsnouveau/setup/registry/ModEntities", new Pin("ars_nouveau", "5.13.5", 47,
+                        "bab4f7d2f22bf794d32082b792f8fa1f1cdb2a2a2f3c4861d10037c1f872c281",
+                        0, 1, 2, 3, 6, 7, 9, 11, 12, 14, 20, 21, 23, 25, 31, 32, 34, 39, 44, 47)),
+                Map.entry("vazkii/botania/common/entity/BotaniaEntities", new Pin("botania", "457-SNAPSHOT", 18,
+                        "ad2d3479476b5f0973b84ea8a44a154d687247eaed120910f33027ea8c70739e",
+                        0, 1, 2, 4, 5, 12, 14, 18)),
+                Map.entry("net/mcreator/createatam/init/CreateThingsAndMiscModEntities", new Pin("create_things_and_misc", "4.1.1", 10,
+                        "3cadb20a91685934bde99c62fd1d329ebf359f4797d6991fbd8d7bae92d46a84",
+                        3, 10)),
+                Map.entry("rbasamoyai/createbigcannons/index/CBCEntityTypes", new Pin("createbigcannons", "5.11.7", 23,
+                        "73eceac09ca903249abfb8cb1af24f1c33d558841c0fcea0bab715cf8429bf2b",
+                        1, 18, 19, 21, 22, 23)),
+                Map.entry("com/Polarice3/Goety/common/entities/ModEntityType", new Pin("goety", "3.2.3", 311,
+                        "1c61b8e3d4d5cf648f41096932c57577ffbd22c57de1a5a924485733890ea647",
+                        0, 71, 79, 80, 85, 94, 95, 96, 275, 296, 297, 308, 309, 311)),
+                Map.entry("mielon/thesift/entity/ModEntities", new Pin("the_sift", "2.0.6", 20,
+                        "51e5ab1682569ddae080dc6d2dd71cd49978bccc78343ffcedc6b00c56e2ca81",
+                        6, 7, 9, 11, 16, 20)),
+                Map.entry("com/drmangotea/tfmg/registry/TFMGEntityTypes", new Pin("tfmg", "1.3.3a-community", 8,
+                        "e367a19a8bd4e1f8375ef4d4414cad8b130087be3421262bfe18cb890c4b10da",
+                        0, 8))
+        );
+
+        public static boolean supported(String name, java.util.function.BiPredicate<String, String> installed) {
+            var pin = PINS.get(name.replace('.', '/'));
+            return pin != null && installed.test(pin.mod, pin.version);
+        }
+
+        public static boolean apply(ClassNode node) {
+            return PLAN.apply(node, PINS.get(node.name));
+        }
+    }
+
+    /** Deserializers for stored structure starts. Leave non-constructor loaders unchanged. */
+    public static final class Pieces {
+        private Pieces() {}
+        private static final PairFactories PLAN = new PairFactories("exile$pieceFactory$", "load",
+                "net/minecraft/world/level/levelgen/structure/StructurePiece",
+                "Lnet/minecraft/world/level/levelgen/structure/pieces/StructurePieceType;",
+                "net/minecraft/world/level/levelgen/structure/pieces/StructurePieceSerializationContext",
+                "net/minecraft/nbt/CompoundTag");
+        private static final Map<String, Pin> PINS = Map.ofEntries(
+                Map.entry("com/aetherteam/aether/world/structurepiece/AetherStructurePieceTypes",
+                        new Pin("aether", "1.5.10", 15,
+                                "f5d44b8d9983ad000af97856630326a5a318a3796f16e3c954eb0a9e2d22d548",
+                                0, 1, 2, 15)),
+                Map.entry("com/ninni/spawn/registry/SpawnStructurePieceTypes",
+                        new Pin("spawn", "4.0.8-1.21.1", 6,
+                                "eab9b3d8dc4a60589a12dfe9f950dec199e2a940fa3aab655a39e08fc05ad6fd", 0, 6)),
+                Map.entry("twilightforest/init/TFStructurePieceTypes",
+                        new Pin("twilightforest", "4.8.3345", 174,
+                                "76fff86c7d6d36eb93be7f4d0e211ed19d31dae8656136acb982340a062bcb3a",
+                                1, 13, 14, 18, 19, 57, 58, 93, 94, 146, 147, 173))
+        );
+
+        public static boolean supported(String name, java.util.function.BiPredicate<String, String> installed) {
+            var pin = PINS.get(name.replace('.', '/'));
+            return pin != null && installed.test(pin.mod, pin.version);
+        }
+
+        public static boolean apply(ClassNode node) {
+            return PLAN.apply(node, PINS.get(node.name));
+        }
+    }
+
+    /** Only zero-capture constructor references with two exact reference parameters qualify. */
+    private record PairFactories(String prefix, String method, String base, String factory, String first, String second) {
+        boolean apply(ClassNode node, Pin pin) {
+            if (pin == null || (node.access & ACC_INTERFACE) != 0) return false;
+            MethodNode init = null;
+            for (var m : node.methods) {
+                if (m.name.startsWith(prefix)) return false;
+                if (m.name.equals(pin.method) && m.desc.equals(pin.desc)) init = m;
+            }
+            if (init == null) return false;
+            var args = "(L" + first + ";L" + second + ";)";
+            var signature = args + "L" + base + ";";
+            var sites = new ArrayList<InvokeDynamicInsnNode>();
+            for (var op : init.instructions) {
+                if (!(op instanceof InvokeDynamicInsnNode s) || !s.desc.equals("()" + factory)
+                        || s.bsmArgs.length != 3 || !(s.bsmArgs[1] instanceof Handle ctor)
+                        || ctor.getTag() != H_NEWINVOKESPECIAL) continue;
+                if (!s.name.equals(method) || !META.equals(s.bsm) || !Type.getMethodType(signature).equals(s.bsmArgs[0])
+                        || ctor.isInterface() || !ctor.getName().equals("<init>") || !ctor.getDesc().equals(args + "V"))
+                    return false;
+                // Leave factories with an intermediate return type to the original metafactory.
+                if (Type.getMethodType(signature).equals(s.bsmArgs[2])
+                        || Type.getMethodType(args + "L" + ctor.getOwner() + ";").equals(s.bsmArgs[2])) sites.add(s);
+            }
+            if (sites.size() != pin.count) return false;
+            // Preserve the original eager lambda for expensive first links and their shared dependencies.
+            if (pin.eager != null) {
+                sites.removeIf(site -> ((Handle) site.bsmArgs[1]).getOwner().equals(pin.eager));
+                if (sites.size() != pin.count - 1) return false;
+            }
+            if (pin.digest != null && !select(pin, sites)) return false;
+            for (int start = 0; start < sites.size(); start += WIDTH)
+                emit(node, init, signature, sites.subList(start, Math.min(start + WIDTH, sites.size())), start / WIDTH);
+            return true;
+        }
+
+        // The ranges are zero-based, end-exclusive and verified against the ordered constructor names.
+        // A changed order or target disables the entire owner. Never load an entity to inspect its ancestry.
+        private static boolean select(Pin pin, ArrayList<InvokeDynamicInsnNode> sites) {
+            var names = new StringBuilder();
+            for (var site : sites) names.append(((Handle) site.bsmArgs[1]).getOwner()).append('\0');
+            try {
+                var sha = java.security.MessageDigest.getInstance("SHA-256");
+                var bytes = names.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8);
+                if (!java.util.HexFormat.of().formatHex(sha.digest(bytes)).equals(pin.digest)) return false;
+            } catch (java.security.NoSuchAlgorithmException missing) {
+                return false;
+            }
+            if (pin.ranges.length == 0 || pin.ranges.length % 2 != 0) return false;
+            int end = 0, cursor = 0;
+            for (int i = 0; i < pin.ranges.length; i += 2) {
+                int begin = pin.ranges[i];
+                if (begin < end) return false;
+                end = pin.ranges[i + 1];
+                if (end <= begin || end > sites.size()) return false;
+                for (int j = begin; j < end; j++) sites.set(cursor++, sites.get(j));
+            }
+            sites.subList(cursor, sites.size()).clear();
+            return true;
+        }
+
+        private void emit(ClassNode node, MethodNode init, String signature, java.util.List<InvokeDynamicInsnNode> sites, int group) {
+            int access = ACC_PRIVATE | ACC_STATIC | ACC_SYNTHETIC;
+            var select = new MethodNode(access, prefix + "select" + group, "(I)" + factory, null, null);
+            var create = new MethodNode(access, prefix + "create" + group, "(I" + signature.substring(1), null, null);
+            var sam = Type.getMethodType(signature);
+            select.visitVarInsn(ILOAD, 0);
+            select.visitInvokeDynamicInsn(method, select.desc, META, sam,
+                    new Handle(H_INVOKESTATIC, node.name, create.name, create.desc, false), sam);
+            select.visitInsn(ARETURN);
+            select.visitMaxs(1, 1);
+
+            var labels = new Label[sites.size()];
+            for (int i = 0; i < labels.length; i++) labels[i] = new Label();
+            var bad = new Label();
+            create.visitVarInsn(ILOAD, 0);
+            create.visitTableSwitchInsn(0, labels.length - 1, bad, labels);
+            for (int i = 0; i < labels.length; i++) {
+                var site = sites.get(i);
+                var ctor = (Handle) site.bsmArgs[1];
+                jump(create, labels[i]);
+                create.visitTypeInsn(NEW, ctor.getOwner());
+                create.visitInsn(DUP);
+                create.visitVarInsn(ALOAD, 1);
+                create.visitVarInsn(ALOAD, 2);
+                create.visitMethodInsn(INVOKESPECIAL, ctor.getOwner(), "<init>", ctor.getDesc(), false);
+                // The verifier can check the erased return without resolving every concrete class.
+                create.visitTypeInsn(CHECKCAST, base);
+                create.visitInsn(ARETURN);
+                init.instructions.insertBefore(site, new IntInsnNode(SIPUSH, i));
+                init.instructions.set(site, new MethodInsnNode(INVOKESTATIC, node.name, select.name, select.desc, false));
+            }
+            jump(create, bad);
+            create.visitTypeInsn(NEW, "java/lang/AssertionError");
+            create.visitInsn(DUP);
+            create.visitMethodInsn(INVOKESPECIAL, "java/lang/AssertionError", "<init>", "()V", false);
+            create.visitInsn(ATHROW);
+            create.visitMaxs(4, 3);
+            node.methods.add(select);
+            node.methods.add(create);
+        }
+
+        private void jump(MethodNode m, Label label) {
+            m.visitLabel(label);
+            m.visitFrame(F_NEW, 3, new Object[]{INTEGER, first, second}, 0, null);
+        }
     }
 }

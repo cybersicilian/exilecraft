@@ -1,0 +1,9 @@
+{
+  "parent": "exile_core:block/working_part",
+  "textures": {
+    "top": "exile_core:formed/mill/riveted_copper_panel",
+    "bottom": "exile_core:formed/mill/oak_frame_with_iron_strap",
+    "side": "exile_core:formed/mill/winnowing_fan",
+    "casing": "exile_core:block/steel_bricks"
+  }
+}

@@ -51,16 +51,16 @@
           "name": "Kick the Tyres",
           "text": "kick a machine to hear whether it is loaded or empty",
           "level": 5,
-          "needs": "",
-          "how": "Crouch and hit a machine."
+          "needs": "a machine",
+          "how": "Alt + Use · Hear whether it contains items."
         },
         {
           "id": "dislodge",
           "name": "Dislodge",
           "text": "thump a jammed chute or funnel and it runs free",
           "level": 10,
-          "needs": "",
-          "how": "Hit a jammed chute, funnel or hopper."
+          "needs": "a chute or funnel",
+          "how": "Alt + Use · Shake one trapped item into the outlet."
         },
         {
           "id": "rattle_test",

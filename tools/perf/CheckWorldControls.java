@@ -7,7 +7,7 @@ public class CheckWorldControls {
     public static void main(String[] args) {
         var machine = new Machine(8192, 4);
         for (var mode : List.of(MemoryMode.COMPACT, MemoryMode.STANDARD)) {
-            for (var option : List.of(INGREDIENT_CHECKS, TEMPLATE_POSITIONS, RECIPE_TEXT, DISTANCE)) {
+            for (var option : List.of(INGREDIENT_CHECKS, TEMPLATE_POSITIONS, RECIPE_ROWS, LEDGER_ITEMS, RECIPE_TEXT, DISTANCE)) {
                 boolean auto = Options.AUTO.enabled(option, mode, machine);
                 assert auto == (option != DISTANCE || mode == MemoryMode.COMPACT);
                 var flags = Options.AUTO.with(option, auto ? Choice.OFF : Choice.ON).resolve(mode, machine);

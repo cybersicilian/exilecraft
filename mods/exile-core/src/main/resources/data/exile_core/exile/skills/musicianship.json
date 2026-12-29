@@ -46,16 +46,16 @@
           "name": "Hum a Few Bars",
           "text": "hum a tune you heard and write it down later",
           "level": 5,
-          "needs": "",
-          "how": "Crouch near a playing jukebox, bard or note blocks."
+          "needs": "paper after hearing a song",
+          "how": "Alt + Use · Write down the last tune you heard."
         },
         {
           "id": "busk",
           "name": "Busk",
           "text": "set a hat down while you play and passers-by drop coins in it",
           "level": 10,
-          "needs": "a hat and an instrument",
-          "how": "Place a hat on the ground and play beside it."
+          "needs": "a hat on solid ground",
+          "how": "Alt + Use · Set out your hat. Play nearby for tips, then retrieve it."
         },
         {
           "id": "campfire_song",

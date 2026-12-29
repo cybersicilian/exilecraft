@@ -53,8 +53,8 @@
           "name": "Blow the Whistle",
           "text": "blow a whistle and allies turn to look where you look",
           "level": 5,
-          "needs": "a whistle",
-          "how": "Use a whistle while looking at a spot."
+          "needs": "whistle or horn",
+          "how": "Alt + Use · Point out your line of sight."
         },
         {
           "id": "spar",

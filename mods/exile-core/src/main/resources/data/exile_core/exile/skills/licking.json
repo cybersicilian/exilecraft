@@ -45,8 +45,8 @@
           "name": "Salt Lick",
           "text": "lick a rock and tell whether it holds salt",
           "level": 5,
-          "needs": "",
-          "how": "Use the lick key on stone."
+          "needs": "stone",
+          "how": "Alt + Use · Taste the rock for salt."
         },
         {
           "id": "lick_and_stick",
@@ -54,7 +54,7 @@
           "text": "lick a paper and it sticks to any wall",
           "level": 10,
           "needs": "paper",
-          "how": "Use paper on a wall."
+          "how": "Alt + Use · Stick a note to a wall."
         },
         {
           "id": "frozen_pole",

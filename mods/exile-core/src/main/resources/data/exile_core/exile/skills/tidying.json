@@ -46,16 +46,16 @@
           "name": "Sweep",
           "text": "a broom gathers dropped items into one pile",
           "level": 5,
-          "needs": "a broom",
-          "how": "Swing a broom over dropped items."
+          "needs": "a broom or brush",
+          "how": "Alt + Use · Sweep loose items into one place."
         },
         {
           "id": "straighten",
           "name": "Straighten",
           "text": "nudge a crooked frame, painting or sign square",
           "level": 10,
-          "needs": "",
-          "how": "Use an empty hand on it."
+          "needs": "a frame or sign",
+          "how": "Alt + Use · Square it up."
         },
         {
           "id": "dust_off",
@@ -102,12 +102,12 @@
   ],
   "ponder": {
     "components": [
-      "minecraft:chest"
+      "exile_core:oak_chest"
     ],
     "ground": "minecraft:oak_planks",
     "show": [
       {
-        "id": "minecraft:chest",
+        "id": "exile_core:oak_chest",
         "at": [
           2,
           1,
@@ -115,7 +115,7 @@
         ]
       },
       {
-        "id": "minecraft:barrel",
+        "id": "exile_core:oak_barrel",
         "at": [
           3,
           1,

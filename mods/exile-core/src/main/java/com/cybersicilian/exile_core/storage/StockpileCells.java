@@ -48,7 +48,7 @@ public final class StockpileCells implements IItemHandler {
     public ItemStack getStackInSlot(int slot) {
         BlockPos bp = cells.get(slot);
         StockpileService.Held h = StockpileService.held(level, bp, level.getBlockState(bp));
-        return h == null ? ItemStack.EMPTY : new ItemStack(h.item(), h.count());
+        return h == null ? ItemStack.EMPTY : h.stack(h.count());
     }
 
     @Override
@@ -60,9 +60,9 @@ public final class StockpileCells implements IItemHandler {
         BlockState s = level.getBlockState(bp);
         StockpileService.Held h = StockpileService.held(level, bp, s);
         if (h == null || amount <= 0) return ItemStack.EMPTY;
-        int want = Math.min(amount, Math.min(h.count(), new ItemStack(h.item()).getMaxStackSize()));
+        int want = Math.min(amount, Math.min(h.count(), h.stack(1).getMaxStackSize()));
         int got = simulate ? want : StockpileService.takeFrom(level, bp, s, h, want);
-        return got == 0 ? ItemStack.EMPTY : new ItemStack(h.item(), got);
+        return got == 0 ? ItemStack.EMPTY : h.stack(got);
     }
 
     @Override

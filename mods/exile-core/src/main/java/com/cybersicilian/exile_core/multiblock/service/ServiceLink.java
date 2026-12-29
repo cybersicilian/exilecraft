@@ -15,7 +15,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.ObserverBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -54,7 +53,7 @@ public record ServiceLink(BlockPos core, BlockPos target, Direction side, Resour
         var eye = core.relative(side.getOpposite());
         if (!level.isLoaded(eye)) return null;
         var state = level.getBlockState(eye);
-        if (!state.is(Blocks.OBSERVER) || state.getValue(ObserverBlock.FACING) != side.getOpposite()) return null;
+        if (ServiceEye.target(state) != side.getOpposite()) return null;
         var at = eye.relative(side.getOpposite());
         var id = host(level, at);
         return id != null && ServiceBook.current().hosts().contains(id) ? new ServiceLink(core.immutable(), at, side, id) : null;
@@ -78,8 +77,8 @@ public record ServiceLink(BlockPos core, BlockPos target, Direction side, Resour
 
     /** Called only for an observer in the existing perimeter scan. An adjacent machine cannot borrow another face. */
     public static Upgrade attachment(ServerLevel level, BlockPos eye, BlockState state, Set<UpgradeSearch.Pos> cells) {
-        Direction into = state.getValue(ObserverBlock.FACING);
-        if (!into.getAxis().isHorizontal()) return null;
+        Direction into = ServiceEye.target(state);
+        if (into == null) return null;
         var target = eye.relative(into);
         if (!cells.contains(new UpgradeSearch.Pos(target.getX(), target.getY(), target.getZ()))) return null;
         var link = from(level, eye.relative(into.getOpposite()), into.getOpposite());
@@ -95,7 +94,7 @@ public record ServiceLink(BlockPos core, BlockPos target, Direction side, Resour
         ArrayList<UpgradeEffect> effects = null;
         for (var side : SIDES) {
             var eye = pos.relative(side);
-            if (!level.isLoaded(eye) || !level.getBlockState(eye).is(Blocks.OBSERVER)) continue;
+            if (!level.isLoaded(eye) || !ServiceEye.isEye(level.getBlockState(eye))) continue;
             var link = from(level, eye.relative(side), side);
             var module = link == null ? null : link.module(level);
             if (module != null) {

@@ -61,7 +61,7 @@
           "text": "sit by an ally who is resting and they heal as if in a better bed",
           "level": 10,
           "needs": "",
-          "how": "Sit within two blocks of a sleeping or resting ally."
+          "how": "Crouch beside a sleeping party member."
         },
         {
           "id": "radiance",
@@ -114,16 +114,16 @@
           "name": "Chalk Line",
           "text": "draw a chalk line that crawling things will not cross: spiders, silverfish and their kind",
           "level": 5,
-          "needs": "chalk",
-          "how": "Use chalk along the ground."
+          "needs": "chalk or white dye",
+          "how": "Alt + Use · Draw a ward against crawling things."
         },
         {
           "id": "keepsake",
           "name": "Keepsake",
           "text": "give an ally a keepsake; if they fall while they carry it, you know at once, and which way",
           "level": 10,
-          "needs": "any small item to give",
-          "how": "Crouch and give an item to an ally."
+          "needs": "a keepsake and a party member",
+          "how": "Alt + Use · Give one to the ally. It signals their fall."
         },
         {
           "id": "aegis_ward",
@@ -176,16 +176,16 @@
           "name": "Clean the Wound",
           "text": "wash a wound with clean water or spirits and it cannot fester",
           "level": 5,
-          "needs": "clean water or spirits",
-          "how": "Use clean water or spirits on a wounded limb."
+          "needs": "water bottle or water bucket",
+          "how": "Alt + Use · Wash yourself or an ally."
         },
         {
           "id": "shoulder_carry",
           "name": "Shoulder Carry",
           "text": "lift a downed ally onto your shoulders and carry them out",
           "level": 10,
-          "needs": "empty hands",
-          "how": "Crouch and use both empty hands on a downed ally."
+          "needs": "a downed party member",
+          "how": "Alt + Use · Lift your ally. They can dismount to get down."
         },
         {
           "id": "tourniquet",

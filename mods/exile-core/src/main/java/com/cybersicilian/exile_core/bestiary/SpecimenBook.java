@@ -18,6 +18,7 @@ import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
 import net.neoforged.fml.ModList;
 
 /**
@@ -27,6 +28,7 @@ import net.neoforged.fml.ModList;
  */
 public final class SpecimenBook extends SimpleJsonResourceReloadListener {
     private static volatile Map<ResourceLocation, Specimen> specimens = Map.of();
+    private static volatile Map<Block, ResourceLocation> byBlock = Map.of();
     private static volatile Map<Item, ResourceLocation> byItem = Map.of();
     private static volatile Map<String, ResourceLocation> byGem = Map.of();
 
@@ -37,6 +39,7 @@ public final class SpecimenBook extends SimpleJsonResourceReloadListener {
     @Override
     protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager manager, ProfilerFiller profiler) {
         Map<ResourceLocation, Specimen> loaded = new HashMap<>();
+        Map<Block, ResourceLocation> blocks = new HashMap<>();
         Map<Item, ResourceLocation> items = new HashMap<>();
         Map<String, ResourceLocation> gems = new HashMap<>();
         List<String> absent = new ArrayList<>();   // a page with nothing to study it by stays out of the book
@@ -52,6 +55,10 @@ public final class SpecimenBook extends SimpleJsonResourceReloadListener {
                     }
                     ResourceLocation id = ResourceLocation.parse(s.id());
                     loaded.put(id, new Specimen(s.id(), s.kind(), s.latin(), s.act(), s.lineage(), s.hardness(), here, gem));
+                    // A crop stem or vine may have neither a BlockItem nor a useful pick stack.
+                    for (String part : s.items()) {
+                        BuiltInRegistries.BLOCK.getOptional(ResourceLocation.parse(part)).ifPresent(block -> blocks.put(block, id));
+                    }
                     here.forEach(i -> items.put(BuiltInRegistries.ITEM.get(ResourceLocation.parse(i)), id));
                     if (!gem.isEmpty()) gems.put(gem, id);
                 }
@@ -61,6 +68,7 @@ public final class SpecimenBook extends SimpleJsonResourceReloadListener {
         });
         parts(loaded, items);
         specimens = Map.copyOf(loaded);
+        byBlock = Map.copyOf(blocks);
         byItem = Map.copyOf(items);
         byGem = Map.copyOf(gems);
         ExileCore.LOGGER.info("Specimens: {} plants, {} minerals", count(Book.HERBARIUM), count(Book.LAPIDARY));
@@ -97,6 +105,10 @@ public final class SpecimenBook extends SimpleJsonResourceReloadListener {
     private static boolean isLooks(ResourceLocation tag) { return tag.getNamespace().equals("chipped") || tag.getPath().startsWith("chipped/"); }
 
     static Optional<Specimen> get(ResourceLocation id) { return Optional.ofNullable(specimens.get(id)); }
+
+    static Optional<Specimen> of(Block block) {
+        return Optional.ofNullable(byBlock.get(block)).flatMap(SpecimenBook::get);
+    }
 
     /** What a stack is a specimen of: its item, or the gem it is cut as. */
     static Optional<Specimen> of(ItemStack stack) {

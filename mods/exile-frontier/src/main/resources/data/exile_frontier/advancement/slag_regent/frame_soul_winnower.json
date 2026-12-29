@@ -8,7 +8,7 @@
   "parent": "exile_frontier:slag_regent/root",
   "display": {
     "icon": {
-      "id": "minecraft:soul_soil"
+      "id": "exile_core:winnowing_fan"
     },
     "title": {
       "translate": "exile_frontier.adv.slag_regent.frame_soul_winnower"

@@ -19,9 +19,9 @@ Goal: Guide a brew to an effect on the map and bottle it.
 
 Goal: Grind an ingredient to extend its path on the cauldron map.
 
-- [ ] 1. Hold the mortar and pestle in one hand and the ingredient in the other.
-- [ ] 2. Press Use repeatedly. Check the ingredient's tooltip for progress up to 100%.
-- [ ] 3. Add the ground ingredient to a heated cauldron.
+- [ ] 1. Hold the mortar and pestle in your main hand and sugar in your off hand. Aim away from the cauldron.
+- [ ] 2. Press Use once per stroke. Check the sugar tooltip. Four strokes give 100% grind.
+- [ ] 3. Fill a cauldron with water. Add one ground sugar and stir with a paddle. A finer grind travels farther.
 - [ ] Card stands on first look; steps listed; tooltip goal line; Ledger ticks it met
 
 ## apothecary
@@ -163,9 +163,9 @@ Goal: Breed crops and bees for specific traits.
 
 Goal: Recover parts from a worn tool.
 
-- [ ] 1. Put the tool on the assembly bench.
-- [ ] 2. Strike the tool to separate the joints.
-- [ ] 3. Collect the parts. They keep their wear.
+- [ ] 1. Crouch and put one finished Tinkers tool on a bare crafting stump.
+- [ ] 2. Use a hammerstone or hammer on the tool to separate its parts.
+- [ ] 3. Collect the parts in their original materials. A broken tool loses its head. Salvaging removes modifiers.
 - [ ] Card stands on first look; steps listed; tooltip goal line; Ledger ticks it met
 
 ## guns
@@ -213,32 +213,32 @@ Goal: Cook soups and stews over a fire or stove.
 
 ### Keg
 
-Goal: Ferment drinks over several days.
+Goal: Ferment drinks in a keg.
 
 - [ ] 1. Pour the base liquid into the keg.
 - [ ] 2. Add the ingredients one at a time.
-- [ ] 3. Close the keg and wait. Warmth speeds fermentation.
+- [ ] 3. Close the keg and wait. Keep the temperature dial in the recipe's range.
 - [ ] 4. Fill a mug or bottle from the keg.
 - [ ] Card stands on first look; steps listed; tooltip goal line; Ledger ticks it met
 
 ### Fermentation barrel
 
-Goal: Ferment juice into wine over several days.
+Goal: Ferment juice into wine.
 
-- [ ] 1. Pour grape or apple juice into the barrel.
-- [ ] 2. Add the other ingredients through the side one at a time.
-- [ ] 3. Add empty wine bottles and wait for fermentation.
-- [ ] 4. Collect the wine with an empty hand.
+- [ ] 1. Pour red grape juice into the top of the barrel.
+- [ ] 2. Use one sugar on a side of the barrel.
+- [ ] 3. Wait while the wine ferments in the returned bottle.
+- [ ] 4. Collect Red Wine with an empty hand. Add sugar and a spare bottle for the next batch.
 - [ ] Card stands on first look; steps listed; tooltip goal line; Ledger ticks it met
 
 ### Tea kettle
 
 Goal: Brew tea or coffee.
 
-- [ ] 1. Set the kettle over a fire or stove.
-- [ ] 2. Fill with water from a bucket or bottle.
-- [ ] 3. Add leaves one at a time and let them steep.
-- [ ] 4. Take the tea with an empty hand.
+- [ ] 1. Set a Tea Kettle over a lit campfire.
+- [ ] 2. Fill the kettle from a water bucket.
+- [ ] 3. Add Dried Green Tea and a glass bottle.
+- [ ] 4. Add Blaze Powder twice. Wait, then take Green Tea with an empty hand.
 - [ ] Card stands on first look; steps listed; tooltip goal line; Ledger ticks it met
 
 ### Stove
@@ -559,10 +559,10 @@ Goal: Shape stone into ashlar, brick or carved stone.
 
 Goal: Pack a machine in the Structure Loader and place it with a Structure Assembler.
 
-- [ ] 1. Choose a blueprint in the Structure Loader to see the required materials and tier.
-- [ ] 2. Insert a Structure Assembler and add the materials.
-- [ ] 3. Hold the assembler and select the packed machine from its library.
-- [ ] 4. Rotate and raise the preview until it fits, then right-click to build.
+- [ ] 1. Place the Structure Loader on a clear 2×2 site. Connect power, then choose a blueprint and tier.
+- [ ] 2. Insert the assembler and the listed parts. Start the loader. A tier 1 Stellar Fabricator takes 8 Stellar Spindles and 6,080 FE.
+- [ ] 3. Wait for “Package ready!” Take the assembler and select the machine from its library.
+- [ ] 4. Clear a 3×3×3 space for the Fabricator. Rotate or raise the preview until it fits, then right-click to build.
 - [ ] Card stands on first look; steps listed; tooltip goal line; Ledger ticks it met
 
 ## process/quern
@@ -613,12 +613,12 @@ Goal: Crush raw ore or flatten ingots into plates.
 
 ### Stockpile
 
-Goal: Store and count blocks inside a rope boundary.
+Goal: Store and count blocks and loose items inside a rope boundary.
 
 - [ ] 1. Stand upright and use a stick on the ground at each corner of a level rectangle.
 - [ ] 2. Use cordage on each post in order, then on the first again to close the loop.
-- [ ] 3. Place blocks inside. Stack up to eight matching blocks per spot.
-- [ ] 4. Check the tally at a corner post empty-handed. Select a picture to take one block or sneak to take a stack.
+- [ ] 3. Stack up to eight matching blocks per spot. Use loose items on the floor to fill a crate with up to a quarter stack.
+- [ ] 4. Check the tally empty-handed at a corner post. Select a picture to take one or sneak to take a stack.
 - [ ] Card stands on first look; steps listed; tooltip goal line; Ledger ticks it met
 
 ### Racks and shelves

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Checks the diegetics kits: every id a kit gives or places is known to the pack and not cut, merged or hidden;
+the process registry and Ponder examples avoid retired items and blocks;
 every diegetic process (a hint with "tooltip": true) has its own kit in processes.json or is listed there as a
 situation; and the process kits are up to date with processes.json (gen_processes.py).
 
@@ -17,6 +18,7 @@ sys.path.insert(0, os.path.join(ROOT, "tools", "advancements"))
 sys.path.insert(0, os.path.join(ROOT, "tools", "diegetics"))
 from ids import Ids  # noqa: E402
 import gen_processes  # noqa: E402
+import gen_ponder  # noqa: E402
 
 KITS = os.path.join(ROOT, "tools", "diegetics", "pack", "data", "diegetics", "function")
 BAD = {"cut", "merge", "hide"}
@@ -61,8 +63,44 @@ def coverage():
     return problems
 
 
+def teaching_items(scene):
+    """The physical things demonstrated. Block states can stand in a room without being inventory items."""
+    yield from scene.get("components", [])
+    yield from scene.get("ground", [])
+    for beat in scene["beats"]:
+        if beat.get("item"):
+            yield beat["item"]
+        for name in ("show", "set", "drop"):
+            for entry in beat.get(name, []):
+                yield entry["id"].split("[")[0]
+
+
+def teaching(known):
+    """Retired stations or tools in a card can mislead even if its test kit is correct."""
+    where = {}
+    for path in gen_ponder.SCENE_FILES:
+        for key, scene in json.loads(path.read_text())["scenes"].items():
+            where[f"{path.name}/{key}"] = set(teaching_items(scene))
+    for path in sorted(gen_ponder.PROCESSES.glob("*.json")):
+        for key, process in json.loads(path.read_text())["processes"].items():
+            where[f"{path.name}/{key}"] = {value for field in ("blocks", "icons", "in", "out")
+                                           for value in process.get(field, [])
+                                           if not value.startswith("#") and "*" not in value}
+    rows = {item: known.look("item", item) for item in sorted(set().union(*where.values()))}
+    problems = []
+    for key, items in where.items():
+        for item in sorted(items):
+            row = rows[item]
+            if row is None:
+                problems.append(f"{key}: unknown {item}")
+            elif row.change == "cut":
+                problems.append(f"{key}: retired {item} ({row.where})")
+    return problems
+
+
 def main():
     known, problems = Ids.load(), coverage()
+    problems.extend(teaching(known))
     for path in sorted(glob.glob(os.path.join(KITS, "**", "*.mcfunction"), recursive=True)):
         for n, line in enumerate(open(path), 1):
             for kind, ident in [("item", i) for i in ID.findall(line)] + [("mob", i) for i in MOB.findall(line)]:
@@ -72,7 +110,7 @@ def main():
                     problems.append(f"{where}: unknown {ident}")
                 elif row.change in (PROCESS_BAD if path.startswith(PROCESS_KITS) else BAD) and ident not in ALLOWED:
                     problems.append(f"{where}: {ident} is {row.change} ({row.where})")
-    print("\n".join(problems) or "diegetics kits: all ids known and kept")
+    print("\n".join(problems) or "diegetics kits, process records and Ponder examples use supported stock")
     return 1 if problems else 0
 
 

@@ -8,7 +8,7 @@
   "parent": "exile_frontier:above_the_sky/root",
   "display": {
     "icon": {
-      "id": "minecraft:fire_charge"
+      "id": "exile_core:injection_lens"
     },
     "title": {
       "translate": "exile_frontier.adv.above_the_sky.frame_fusion_reactor"

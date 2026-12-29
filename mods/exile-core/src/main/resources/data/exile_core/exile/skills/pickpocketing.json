@@ -60,7 +60,7 @@
           "text": "cut a purse's strings with a knife so it falls, to be picked up later",
           "level": 10,
           "needs": "a knife",
-          "how": "Use a knife on a mark from behind."
+          "how": "Pick a pocket with a knife in hand. The item falls at their feet."
         },
         {
           "id": "bump",

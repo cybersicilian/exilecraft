@@ -3,6 +3,6 @@
   "textures": {
     "top": "exile_frontier:block/foundry_bricks",
     "side": "exile_frontier:block/foundry_bricks",
-    "front": "minecraft:block/chiseled_bookshelf_empty"
+    "front": "exile_core:block/stations/foundry_tally"
   }
 }

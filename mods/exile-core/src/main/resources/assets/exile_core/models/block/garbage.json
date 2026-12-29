@@ -1,7 +1,7 @@
 {
   "textures": {
     "particle": "#all",
-    "all": "minecraft:block/brown_concrete_powder"
+    "all": "exile_core:block/stations/waste_mix"
   },
   "elements": [
     {

@@ -54,8 +54,8 @@
           "name": "Memo",
           "text": "pin a note to a station and its worker follows it while you are away",
           "level": 10,
-          "needs": "paper",
-          "how": "Use paper on a work station."
+          "needs": "named paper at an employee’s station",
+          "how": "Alt + Use · Pin a Hold or Work order."
         },
         {
           "id": "pep_rally",

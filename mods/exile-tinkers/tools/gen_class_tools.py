@@ -139,7 +139,8 @@ def layout(name: str, spec: dict, index: int) -> dict:
 
 def model(name: str, spec: dict) -> dict:
     textures = {tex: f"{NS}:item/tool/{name}/{tex}" for _, tex in spec["parts"]}
-    return {"loader": "tconstruct:tool", "parent": "minecraft:item/handheld", "textures": textures,
+    # The generated handheld parent discards named part textures before Tinkers bakes the tool.
+    return {"loader": "tconstruct:tool", "parent": "neoforge:item/default-tool", "textures": textures,
             "parts": [{"name": tex, "index": i} for i, (_, tex) in enumerate(spec["parts"])]}
 
 

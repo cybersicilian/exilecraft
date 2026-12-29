@@ -46,8 +46,8 @@
           "name": "Lay the Table",
           "text": "set places and your guests sit where you put them",
           "level": 5,
-          "needs": "plates",
-          "how": "Place a plate at each seat."
+          "needs": "a bowl",
+          "how": "Alt + Use · Set a place for a guest."
         },
         {
           "id": "light_in_the_window",
@@ -55,7 +55,7 @@
           "text": "a candle in your window tells townsfolk you are home to callers",
           "level": 10,
           "needs": "a candle",
-          "how": "Place a lit candle in a window of your home."
+          "how": "Alt + Use · Invite visitors at a window."
         },
         {
           "id": "welcome_mat",

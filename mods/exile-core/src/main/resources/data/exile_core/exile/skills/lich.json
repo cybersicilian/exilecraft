@@ -46,15 +46,15 @@
           "text": "ask a fresh corpse what killed it",
           "level": 5,
           "needs": "",
-          "how": "Crouch and use an empty hand on a body."
+          "how": "Start searching a body as a lich."
         },
         {
           "id": "bone_pile",
           "name": "Bone Pile",
           "text": "heap bones into a pile that a servant can later rise from",
           "level": 10,
-          "needs": "bones",
-          "how": "Crouch and place bones on the ground."
+          "needs": "three bones on the ground",
+          "how": "Alt + Use · Heap the bones. Return empty-handed to raise a servant."
         },
         {
           "id": "grave_calling",
@@ -115,8 +115,8 @@
           "name": "Bottle a Soul",
           "text": "catch a soul in a glass bottle to carry, and let it out later",
           "level": 10,
-          "needs": "a glass bottle",
-          "how": "Use an empty bottle where a creature just died."
+          "needs": "a glass bottle near your recent kill",
+          "how": "Alt + Use · Catch the soul, or release a bottled soul into your reserve."
         },
         {
           "id": "reap",
@@ -177,8 +177,8 @@
           "name": "Death Rattle",
           "text": "let out a rattle and a foe turns to look behind it",
           "level": 10,
-          "needs": "",
-          "how": "Use the dread key while looking at a foe."
+          "needs": "a hostile creature",
+          "how": "Alt + Use · Rattle behind it to draw its attention away."
         },
         {
           "id": "frightful_presence",

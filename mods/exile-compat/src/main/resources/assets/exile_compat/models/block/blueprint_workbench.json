@@ -4,9 +4,9 @@
     "legs": "minecraft:block/stripped_dark_oak_log",
     "wood": "minecraft:block/spruce_planks",
     "particle": "minecraft:block/spruce_planks",
-    "blue": "minecraft:block/blue_concrete",
+    "blue": "exile_core:block/stations/blueprint_desktop",
     "ink": "minecraft:block/light_blue_concrete",
-    "paper": "minecraft:block/smooth_quartz",
+    "paper": "minecraft:block/quartz_block_bottom",
     "pencil": "minecraft:block/yellow_concrete"
   },
   "elements": [

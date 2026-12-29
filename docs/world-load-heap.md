@@ -19,7 +19,7 @@ A separate flat-world replay, `7-compact-near-six`, used the same 6/5 distances 
 
 **Recipe book checks** (`ingredientChecks`) can prove a single ordinary item or populated item tag is present without expanding all its stacks. This includes Moonlight 1.21.1-3.8.5 swaps. Its conversion returns one or more converted stacks or falls back to the full input. Already cached swaps, nested custom inputs, missing and empty tags, barriers, patched stacks and ambiguous cases use the original check. Actual matching, display, crafting and packet formats stay unchanged. The failed run's Every Compat cache contained 12,291 generated recipe JSON files with 23,918 swap definitions. Of these, 22,165 wrapped one item and 1,753 wrapped one tag. These are input shapes before recipe filtering, not measured hits. Test resized and refilled tags, disabled recipes, recipe book, Ledger and crafting after sync.
 
-**Recipe text** shares short immutable property names and string primitives as each JSON file enters the recipe map. The scan owns two bounded lookup arrays. A collision loses reuse only. Objects, arrays, numeric representations, IDs, conditional decoding, resource precedence and edit order remain independent. The second tree costs temporary work during parsing. Disable `recipeText` to compare load time and peak heap.
+**Data pack text** (`recipeText`) shares short immutable property names and string primitives while reading recipes, loot tables and advancements. Each scan gets its own bounded tables. A collision only loses reuse. The loader builds each object and array once, so editors still receive independent mutable trees. Gson reads the scalar values and takes over entire subtrees beyond depth 64. The existing scalar experiment remains recipe-only. Resource precedence, conditions and IDs stay with the original scanner and data consumers.
 
 **Structure coordinates** reuses immutable BlockPos values for local coordinates in [0,48) × [0,32) × [0,48). The process-wide table is lazy and bounded at 73,728 positions. World locations, mutable positions, block states and NBT stay outside it. Disable `templatePositions` to restore ordinary allocation.
 
@@ -32,10 +32,79 @@ Run `bash tools/perf/check-world-heap.sh /path/to/.minecraft` with the existing 
 | Isolated .7 asset replay | Result |
 |---|---:|
 | 8,779 recipe files, stock retained heap increase | 21,911,320 bytes |
-| Same files, shared | 13,520,128 bytes |
+| Same files, shared | 13,520,032 bytes |
 | Same sample, reduction | 8.00 MiB (38.3%) |
 | 256 structure templates, repeated positions reused | 613,409 of 671,773 |
 
 The test replays the injected presence check for 44 cases and the pinned Moonlight conversion method for 364 input sequences using small registry and item fixtures. The template replay reads up to 64 small files per jar from Additional Structures, Explorify, Moog's Voyager Structures and Dungeons and Taverns. It counts repeated identities across the sample, independent of live world access. The measured recipe delta is one isolated pair. Do not extrapolate either figure to process RAM.
+
+### Data pack text
+
+Run `bash tools/perf/check-data-text.sh /path/to/.minecraft` with the same development caches. The offline replay weaves the NeoForge 21.1.267 directory scanner with Flerovium 1.2.0's retained reader in both arms. The control applies the prior second pass on recipe map insertion. For loot and advancements the control uses the ordinary scanner. Both arms check every result against Minecraft's strict GsonHelper output, including member order and numeric spelling.
+
+| 11 installed .7 mods | Files | Retained before → after (MiB) | Allocated before → after (MiB) |
+|---|---:|---:|---:|
+| Recipes | 16,990 | 23.34 → 23.34 | 114.91 → 91.16 |
+| Advancements | 7,929 | 30.40 → 18.83 | 58.97 → 57.52 |
+| Loot tables | 10,699 | 31.37 → 21.05 | 68.27 → 66.42 |
+
+The sample includes Create, Create Deco, Decocraft, Design n' Decor, Quark, Botania, Goety, Garnished, Immersive Engineering, NeoTinkers and Exile Core. A fresh Java 21 VM ran each arm in each profile. Both profiles agreed to 0.01 MiB. Retained heap is the change after forced collection with one directory's output still live. Allocations count cumulative bytes on the scanning thread. The three scans need not overlap. These figures cannot establish process RAM, elapsed time or FPS.
+
+Append `--all` for a separate parser comparison against every matching entry in the installed top-level mod JARs, before pack precedence. All 54,103 recipes, 25,803 advancements and 32,146 loot tables matched. That comparison excludes generated packs, vanilla data and nested dependencies. The scanner test also covers malformed input, fallback beyond 64 levels, duplicate keys, independent edits, reload and unrelated directories. Check the combined pack's dynamic recipes, Almost Unified edits, advancement criteria and loot after a reload and a second join.
+
+### Shared template blocks
+
+Both clients extend **Structure coordinates** to share immutable block records during palette loading. A record must have the same position and block state by identity, with no block entity tag. Mutable positions, coordinates outside the local range and all tagged records still get independent objects. A collision only replaces a cache entry. Placement, save data and the order of the lists are unchanged.
+
+The table holds at most 65,536 references and is created on first use. With compressed references this costs about 256 KiB, so a few small templates can cost more than they save. The existing integrated server sweep releases the whole table every 600 ticks and on shutdown. Already loaded templates keep their own references. Without an integrated server sweep the table stays bounded. Use `-Dexilecraft.optimize.templatePositions=false` to disable both forms of sharing.
+
+The Java 21 replay above holds the same 256 templates with 671,773 blocks, including 13,723 tagged entries. It uses real NBT, positions and `StructureBlockInfo` records, with one stand-in per distinct saved palette state (1,472) instead of starting a registry. It checks the position, state and tag of every result. Both modes gave the same figures rounded to 0.01 MiB.
+
+| Structure replay, MiB | Retained heap increase | Allocated in block loops |
+|---|---:|---:|
+| Existing position reuse | 37.09 | 16.71 |
+| Share records in one batch | 27.76 | 7.38 |
+| Clear table every 32 templates | 29.01 | 10.63 |
+
+Each row uses a fresh VM for each mode. The cleared case simulates shorter bursts without assuming any particular loading speed. Object identity hashes, input order and sweep timing affect reuse. The offline transformer also checks that Copycats 3.0.11 still wraps the lookup with its migration in both mixin orders. Check actual migrations, block entities, placement, template eviction and reload in the combined pack.
+
+### Reading large structures
+
+The .8 client uses **Structure coordinates** for this step in Normal and Compact.
+A block in a compressed template has a position, a state and sometimes a block entity.
+On NeoForge 21.1.267 the reader reuses the names of those fields while charging each
+read as before. Inside the root `blocks` list, Lithium 0.15.4+mc1.21.1 can start each
+row with eight map slots instead of 32. That preserves the order of these three
+keys and still permits additions. Extra custom keys may iterate in a different order.
+Nested block entity data, other root fields and ordinary saves keep their default sizing.
+The map change requires the pinned Lithium factory and checks its instructions.
+Both changes follow `exilecraft.optimize.templatePositions`.
+
+These measurements use the .8 ABCD fixture `99e7c49eea6e` and the actual Lithium
+reader mixin. Each number is for **one** decoded template before data fixes or
+placement. The heap column measures an increase after collection with the decoded
+tree still live. The allocation column counts bytes allocated by the decoding thread.
+The two metrics overlap. Both profiles gave the same reductions to within 0.1 MiB.
+
+| Template | Blocks | Heap MiB before → after | Allocated MiB before → after |
+|---|---:|---:|---:|
+| Incendium, sanctum top | 815,936 | 436.51 → 212.38 | 443.23 → 293.82 |
+| YUNG’s Better Ocean Monuments, start | 607,824 | 327.77 → 160.80 | 327.78 → 216.48 |
+| Legendary Monsters, station main | 558,742 | 300.97 → 147.51 | 300.98 → 198.67 |
+| Dungeons and Taverns, lower citadel frame 12 | 98,173 | 55.92 → 28.85 | 55.93 → 37.96 |
+| Moog’s Voyager, jungle tower base | 94,548 | 51.11 → 25.14 | 51.12 → 33.81 |
+| Additional Structures, pyramid dungeon | 15,979 | 8.05 → 3.67 | 8.85 → 5.93 |
+| Explorify, badlands pyramid | 8,609 | 4.67 → 2.30 | 4.68 → 3.10 |
+
+Use Java 21 and run `bash tools/perf/check-world-heap.sh "$GAME" --input` for
+64 templates from the last four mods. Use `--large-input` separately for the first
+three mods with a single 896 MiB heap at a time. The station pool references
+`space_station_main` and nine parts. The separate six-million-block
+`space_station.nbt` was excluded. The 76 templates contain 6,152,235 rows.
+The replay checks serialized NBT and byte accounting together, depth limits, growth
+and edits. CPU time varied. Reading the sanctum took 499 → 553 ms of thread CPU in
+the first Normal pair. These results show no consistent speedup. Keep the per-file results
+separate from one another and from block record reuse. Verify actual world
+generation, custom packs, reloads, frame times and peak process RAM on 8 GB Windows.
 
 For acceptance replay both terrain types at the same seed and settings. Confirm the Foundry and its surrounding decoration, a second living join, recipe sync, a reload, full-GC pauses and physical bytes against 6,000,000,000. Compare Short view separately at equal starting preferences and record the effective server distances. Keep 4,096 MiB for Compact until a matched run shows headroom.

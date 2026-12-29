@@ -38,12 +38,15 @@ final class CheckOptimizations {
             assert off.resolve(profile, small).args().contains("-Dexilecraft.optimize.attachmentNames=false");
             assert off.with(ATTACHMENT_NAMES, Choice.ON).enabled(ATTACHMENT_NAMES, profile, small);
         }
-        for (var profile : List.of(COMPACT, STANDARD, AUTO)) for (var machine : List.of(small, large)) {
-            assert auto.enabled(TOOLTIPS, profile, machine);
-            assert !auto.resolve(profile, machine).args().contains("optimize.tooltips");
-            var off = auto.with(TOOLTIPS, Choice.OFF);
-            assert off.resolve(profile, machine).args().contains("-Dexilecraft.optimize.tooltips=false");
-            assert off.with(TOOLTIPS, Choice.ON).enabled(TOOLTIPS, profile, machine);
+        for (var key : List.of(TOOLTIPS, HULL_SETTINGS, LIGHT_SECTIONS)) {
+            for (var profile : List.of(COMPACT, STANDARD, AUTO)) for (var machine : List.of(small, large)) {
+                assert auto.enabled(key, profile, machine);
+                String property = "optimize." + key.key;
+                assert !auto.resolve(profile, machine).args().contains(property);
+                var off = auto.with(key, Choice.OFF);
+                assert off.resolve(profile, machine).args().contains("-Dexilecraft." + property + "=false");
+                assert off.with(key, Choice.ON).enabled(key, profile, machine);
+            }
         }
         assert auto.enabled(ENTRY_RULES,AUTO,small) && auto.enabled(ENTRY_RULES,AUTO,large);
         for(var mode:List.of(COMPACT,STANDARD)) {
