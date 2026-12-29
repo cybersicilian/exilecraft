@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 07:26 MST, by codex-mcp-client: #3809 Copper storage goals for all 82 woods. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 07:29 MST, by codex-mcp-client: #3793 Full-page advancement notes and keyboard edge tabs 3c5e18fe11. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -482,12 +482,12 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md) · [17:06–18:01 MST](docs/handoff/deltas-2026-12-28-evening.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 07:29 MST** · codex-mcp-client · `h-6c6e5a` — #3793 Full-page advancement notes and keyboard edge tabs 3c5e18fe11. **Next:** Playtest focus, folding search and notes in the combined client.
 - **2026-12-29 07:26 MST** · codex-mcp-client · `h-66b03d` — #3809 Copper storage goals for all 82 woods. **Next:** Check chest and barrel placement, mixed and single-item storage in the next paired Survival run under #3809.
 - **2026-12-29 07:14 MST** · codex-mcp-client · `h-09b4d8` — #3709 #3798 Lodestone 1.8.2 scene depth on Compact and Normal. **Next:** Reconcile the memory receipt with the next #3798 source pin after 79f66405c.
 - **2026-12-29 07:12 MST** · codex-mcp-client · `ej/20261229-071009-858712` at `70dbd8e`, no commits · `h-4b56a0` — Audited integrated #3801 trade and discovery sharing; standalone staging check passed 10,000 randomized cases. **Next:** Paired play remains for consent, cancellation, disconnect, full inventories, discovery XP and private marks; no Gradle or boot permitted in this request. **Decided:** Keep the already-integrated implementation and atlas changes; do not reapply prior work.
 - **2026-12-29 07:12 MST** · codex-mcp-client · `main` `056f2f0`→`a47bed1` (4 commits) · `h-60171d` — #3809 Landfall storage at the crafting stump. Verified 48 advancement tests, 3 wiki tests, generator parity, IDs and Acts 0–10 offline. **Next:** Next combined Survival run under #3809: place a basket, a non-oak crate or a sack before fire, move a full sack and check stockpile credit after night. **Decided:** Three independent placements. The stockpile can register before fire while route_keep still requires fire and night. Stand upright to plant posts.
 - **2026-12-29 07:11 MST** · codex-mcp-client · `main` `79f6640`→`a47bed1` (5 commits) · `h-26eb6f` — #3702 Personal Diary sketches after .9 cut. 14 tests passed. **Next:** Check margins in paired Survival. **Decided:** Match heard replies, public trades and task keys. Never cover text.
-- **2026-12-29 07:10 MST** · codex-mcp-client · `main` `79f6640`→`70dbd8e` (4 commits) · `h-fdac27` — #3804 #3798 Precision and meal columns 96e0474695, 53 tests passed. **Next:** Reconcile .9 cut and verify both profiles. **Decided:** Keep fill on Self Awareness, digits on Precision.
 <!-- /composite:deltas -->
 
 Earlier 29 December entries are in [the dated archive](docs/handoff/deltas-2026-12-29-early.md). Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
