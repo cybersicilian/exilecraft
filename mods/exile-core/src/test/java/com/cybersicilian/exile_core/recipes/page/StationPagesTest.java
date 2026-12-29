@@ -1,0 +1,40 @@
+package com.cybersicilian.exile_core.recipes.page;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import com.cybersicilian.exile_core.recipes.EffectThing;
+import com.cybersicilian.exile_core.recipes.Things;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.stream.IntStream;
+import org.junit.jupiter.api.Test;
+
+class StationPagesTest {
+    // Only occupancy matters. Avoid booting the item registry in a layout test.
+    private static final Things INPUT = Things.of(new EffectThing(null));
+
+    @Test void shapelessPreviewAndFillUseTheSmallestUnlockedSquare() {
+        var cells = new ArrayList<>(Collections.nCopies(9, Things.EMPTY));
+        for (int n = 1; n <= 9; n++) {
+            cells.set(n - 1, INPUT);
+            var grid = new StationPages.Grid(cells, 3, 3, true, Things.EMPTY);
+            int[] shown = IntStream.range(0, n).map(grid::slot).toArray();
+            if (n == 3) assertArrayEquals(new int[]{0, 1, 3}, shown, "cordage");
+            assertEquals(9, IntStream.range(0, 9).map(grid::slot).distinct().count());
+            assertArrayEquals(shown, grid.ownCells());
+            assertEquals(Math.max(0, n - 4), grid.outerCells());
+            for (int ring = 0; ring <= 3; ring++)
+                assertEquals(n <= ring * ring, HandFill.fits(shown, ring), n + " inputs, ring " + ring);
+        }
+    }
+
+    @Test void shapedRecipesKeepGapsAndStillRequireTheirFullWidth() {
+        var cells = new ArrayList<>(Collections.nCopies(9, Things.EMPTY));
+        cells.set(0, INPUT);
+        cells.set(2, INPUT);
+        var grid = new StationPages.Grid(cells, 3, 1, false, Things.EMPTY);
+        assertArrayEquals(new int[]{0, 2}, grid.ownCells());
+        assertEquals(1, grid.outerCells());
+        assertFalse(HandFill.fits(grid.ownCells(), 2));
+    }
+}

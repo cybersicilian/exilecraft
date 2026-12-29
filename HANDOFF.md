@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 23:03 MST, by codex-mcp-client: #3793 Ledger chart cf38ecc903. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 23:08 MST, by codex-mcp-client: #3802 Ledger grid previews. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-28 · [#3802](https://github.com/cybersicilian/exilecraft/issues/3802) · Ledger crafting** · Shapeless diagrams and autofill use the smallest square first. Three fibres form an L. Targeted Java 21 compile and both layout tests passed. Combined client pending.
+
 **2026-12-28 · Nightly .9 [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Include all active chat contributions. Run `python3 ~/Documents/Codex/2026-12-27/so/work/night9/check.py` in main. Inspect receipts, passes.json and #3798 before cutoff. Ported Starheath codec from .8, no .9 build or deployment.
 
 **2026-12-28 · [First shelter #3790](https://github.com/cybersicilian/exilecraft/issues/3790)** · The 2×2 stump, whittled pegs and drying rack make a Wattle Door and Meadow Straw Bed. Plank doors and wool beds consume them. Both pieces lead to A Home. Targeted javac, 38 advancement tests and vanilla JSON checks passed. Pending paired build and survival check.
@@ -121,6 +123,8 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 [Earlier checks, Landfall, Fathom pressure and December 20–27 archives](docs/handoff/earlier-checks-and-decisions-2026-12-28.md#earlier-checks).
 
 ## Triage
+
+- Human, S, #3802 — Check 2×2 cordage.
 
 - Agents, L, #3798 — Verify each .9 owner receipt, reconcile reviewed fixes and .8 overlays, then check both packaged sides when authorized.
 
@@ -245,6 +249,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3802](https://github.com/cybersicilian/exilecraft/issues/3802) · Verify recipe placement and hand autofill on 2×2 and 3×3 in the combined client.
 
 - [#3798](https://github.com/cybersicilian/exilecraft/issues/3798) — Combined Nightly .9 scope, optimization, visuals and paired acceptance.
 
@@ -405,6 +411,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md) · [17:06–18:01 MST](docs/handoff/deltas-2026-12-28-evening.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-28 23:08 MST** · codex-mcp-client · `main` `2a08c16`→`f7b3384` (10 commits) · `h-5fa973` — #3802 Ledger previews now use autofill’s slot order. Three plant fibres form an L. Focused Java 21 compilation and two JUnit tests passed. **Next:** Check Joinery and Fine Work in the combined client under #3802. **Decided:** Use the smallest square for shapeless inputs so one cached diagram fits every eligible hand grid. Preserve shaped gaps and input order. **Issues:** opened #3802.
 - **2026-12-28 23:00 MST** · codex-mcp-client · `h-c53343` — #3790 First shelter: build the Wattle Door and Straw Bed at a fresh stump. **Next:** On the next combined build run ShelterGameTest and WhittleGameTest, then verify both placements, bed ownership, sleep, drops and upgrades in Survival. **Issues:** opened #3790.
 - **2026-12-28 23:03 MST** · codex-mcp-client · `main` `eb13962`→`cf38ecc` (9 commits) · `h-0d3f67` — #3793 Ledger chart cf38ecc903. Scroll the index and field notes separately, zoom out to find a step, or follow the compass. Targeted javac, 41 tests and offline layout passed. **Next:** Check the next combined build in game per #3793. No Gradle, launch or deployment. **Decided:** Keep vanilla disclosure, Wayfinder order and real recipes. Allocate markers only for the open chapter. **Issues:** opened #3793.
 - **2026-12-28 23:00 MST** · codex-mcp-client · `main` `2a08c16`→`91c1761` (5 commits) · `h-bb2148` — Joinery inventory hint (#388). Replaced unavailable grid controls with a lock and perk name on both screens. Aligned Ledger, Survivalist’s Guide and wiki. Java parse, layout, font, guide generation, five wiki tests and tip checks passed. **Next:** Unbuilt per project instructions. In the next combined client check both inventories before Joinery, after Joinery and after Fine Work. **Decided:** Use the synced result slot to follow perk changes. Keep the existing grants. Reserve Fine Work for expansion.

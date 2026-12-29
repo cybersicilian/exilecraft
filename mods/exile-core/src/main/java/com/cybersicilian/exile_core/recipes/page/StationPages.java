@@ -34,8 +34,9 @@ final class StationPages {
     private static final ResourceLocation INLAY = Paper.id("textures/block/crafting_stump_inlay.png");
 
     /**
-     * A shaped or shapeless crafting recipe as a {@code side} x {@code side} list (row-major; side 3 up to a 3x3, else
-     * the recipe's longer side, up to 6 for {@code exile_core:shaped}) plus its shape; null for special recipes.
+     * A shaped or shapeless crafting recipe as a {@code side} x {@code side} list (row-major for shapes, input order for
+     * shapeless recipes). The side is at least 3, or
+     * the recipe's longer side (up to 6 for {@code exile_core:shaped}). Special recipes have no grid.
      */
     record Grid(List<Things> cells, int width, int height, boolean shapeless, Things output, int side) {
         Grid(List<Things> cells, int width, int height, boolean shapeless, Things output) {
@@ -48,30 +49,26 @@ final class StationPages {
             return n;
         }
 
-        /**
-         * Where each filled cell goes on your own 3x3 grid, in input order: a shaped recipe's own places, a shapeless
-         * one's in ring order (the top-left cell, then the 2x2, then the 3x3), so it fills the smallest ring it can.
-         */
+        // The hand grid grows from the top left. Finish each square before using the next ring.
+        private static final int[] SHAPELESS_ORDER = {0, 1, 3, 4, 2, 5, 6, 7, 8};
+
+        /** The same physical slot for the diagram and autofill, preserving ingredient order. */
+        int slot(int i) { return shapeless ? SHAPELESS_ORDER[i] : i; }
+
         int[] ownCells() {
             int[] out = new int[used()];
             int k = 0;
-            if (!shapeless) {
-                for (int i = 0; i < 9; i++) if (!cells.get(i).isEmpty()) out[k++] = i;
-                return out;
-            }
-            for (int ring = 1; ring <= 3 && k < out.length; ring++) {
-                for (int i = 0; i < 9 && k < out.length; i++) if (CraftGrid.ringOf(i / 3, i % 3) == ring) out[k++] = i;
-            }
+            for (int i = 0; i < cells.size(); i++) if (!cells.get(i).isEmpty()) out[k++] = slot(i);
             return out;
         }
 
         /** Cells of the outer ring (row or column 3) the recipe needs, set into the top-left corner. */
         int outerCells() {
             if (side > 3) return 0;
-            if (shapeless) return Math.max(0, used() - 4);
             int n = 0;
-            for (int r = 0; r < 3; r++) for (int c = 0; c < 3; c++) {
-                if ((r == 2 || c == 2) && !cells.get(r * 3 + c).isEmpty()) n++;
+            for (int i = 0; i < cells.size(); i++) {
+                int cell = slot(i);
+                if (CraftGrid.ringOf(cell / side, cell % side) == 3 && !cells.get(i).isEmpty()) n++;
             }
             return n;
         }
@@ -168,8 +165,9 @@ final class StationPages {
             int side = grid.side(), span = side * 18, x = span + 10;
             if (side > 3) benchTop(w, side);
             else stumpTop(w, grid.outerCells() > 0);
-            for (int r = 0; r < side; r++) for (int c = 0; c < side; c++) {
-                w.addSlot(grid.cells().get(r * side + c), 6 + c * 18, 6 + r * 18).drawBack(side > 3);
+            for (int i = 0; i < grid.cells().size(); i++) {
+                int cell = grid.slot(i);
+                w.addSlot(grid.cells().get(i), 6 + cell % side * 18, 6 + cell / side * 18).drawBack(side > 3);
             }
             if (grid.shapeless()) {
                 w.addTexture(Plate.SHAPELESS, x + 2, 4);
