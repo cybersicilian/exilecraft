@@ -76,7 +76,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [Worldgen](docs/worldgen.md#bridges) #3798 #3497** · Intact spans, protected frames and living trees. Verify new banks, cave growth and redwoods in .9.
 
-**2026-12-29 · [Party #3801](https://github.com/cybersicilian/exilecraft/issues/3801)** · Company Ledger invites, party trade and nearby charted places. Targeted Java 21 and offline checks passed. Exo h-4c808a retains the source checkout pending reconciliation and paired play.
+**2026-12-29 · [Party #3801](https://github.com/cybersicilian/exilecraft/issues/3801)** · Company invitations, paged roster, nearby trade and shared charts. Trade protects open screens and rejects empty offers. Java 21 and offline checks passed. Paired .9 play remains.
 
 **2026-12-29 · Trade #3798** · Local counters, gestures and shop fixes. Java 21 and 57 tests passed. .9 play pending.
 
@@ -120,7 +120,7 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 
 - Human, S, #3797 — Check a summons before and after replying, then decline or finish.
 
-- Agents, S, #3801 — Reconcile Exo party follow-up with main, check requests during other screens and verify paired .9 play.
+- Human, S, #3801 — Check invitations, trade cancellation and first discovery credit with two clients in .9.
 
 - Human, S, #3794 — Try the free stump traps, kitchen, pouch and bulk production with #3790 on .9.
 
@@ -243,7 +243,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 - [#3797](https://github.com/cybersicilian/exilecraft/issues/3797) · Check private quest marks and Waymark on paired .9 clients.
 
-- [#3801](https://github.com/cybersicilian/exilecraft/issues/3801) · Check trade cancellation, consent and full packs on two clients, then discovery credit and private marks. Retain .claude/worktrees/ej-20261228-230023-f8391a on ej/20261228-230023-f8391a at 24658efe8 with owner h-4c808a until Exo reconciles its party sources, test files and unfinished TradeConsent helper.
+- [#3801](https://github.com/cybersicilian/exilecraft/issues/3801) · Verify trade and chart privacy in paired play. Exo h-4c808a owns .claude/worktrees/ej-20261228-230023-f8391a on ej/20261228-230023-f8391a at 8909ef61e until Exo reconciles the local integration and unused TradeConsent draft. Do not reapply the integrated changes.
 
 - [#3803](https://github.com/cybersicilian/exilecraft/issues/3803) — Run ContinenceGameTest.openGroundWorksAsSoonAsThePotAppears and check the gesture and Diary on the next combined build.
 

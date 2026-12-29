@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.company.client;
 
 import com.cybersicilian.exile_core.company.PartyTradeNet;
 import com.cybersicilian.exile_core.storage.InventoryLock;
+import java.util.UUID;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
@@ -12,15 +13,22 @@ import net.neoforged.neoforge.network.PacketDistributor;
 /** Select a stack, inspect both offers, then accept the current revision. Escape cancels. */
 public final class PartyTradeScreen extends Screen {
     private static final int W = 202, H = 176;
+    private static Screen requestingScreen;
     private PartyTradeNet.View view;
     private boolean serverClosed;
     private boolean full;
+    private boolean empty;
 
     private PartyTradeScreen(PartyTradeNet.View view) {
         super(Component.translatable("exile_core.company.trade.title"));
         this.view = view;
     }
     public static void initClient() { PartyTradeNet.onView = PartyTradeScreen::receive; }
+    /** Remember the exact screen that initiated the request; never replace a later screen. */
+    public static void request(UUID character) {
+        requestingScreen = Minecraft.getInstance().screen;
+        PacketDistributor.sendToServer(new PartyTradeNet.Action(character, PartyTradeNet.Action.REQUEST, -1, 0));
+    }
     private static void receive(PartyTradeNet.View v) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null) return;
@@ -33,9 +41,14 @@ public final class PartyTradeScreen extends Screen {
             } else {
                 s.view = v;
                 s.full = v.status() == PartyTradeNet.View.FULL;
+                s.empty = v.status() == PartyTradeNet.View.EMPTY;
             }
-        } else if (v.status() == PartyTradeNet.View.OPEN) {
-            mc.setScreen(new PartyTradeScreen(v));
+        } else if (v.status() == PartyTradeNet.View.START || v.status() == PartyTradeNet.View.INVITE) {
+            boolean permitted = v.status() == PartyTradeNet.View.START
+                    ? requestingScreen != null && mc.screen == requestingScreen : mc.screen == null;
+            if (v.status() == PartyTradeNet.View.START) requestingScreen = null;
+            if (permitted) mc.setScreen(new PartyTradeScreen(v));
+            else PacketDistributor.sendToServer(new PartyTradeNet.Action(v.id(), PartyTradeNet.Action.CANCEL, -1, v.revision()));
         }
     }
     private void action(int operation, int slot) {
@@ -70,6 +83,7 @@ public final class PartyTradeScreen extends Screen {
         g.drawCenteredString(font, Component.translatable("exile_core.company.trade.accept"), x + 56, y + 158, 0xffffffff);
         g.drawCenteredString(font, Component.translatable("gui.cancel"), x + 146, y + 158, 0xffffffff);
         if (full) g.drawCenteredString(font, Component.translatable("exile_core.company.trade.full"), width / 2, y - 12, 0xffffb0a0);
+        if (empty) g.drawCenteredString(font, Component.translatable("exile_core.company.trade.empty"), width / 2, y - 12, 0xffffb0a0);
         ItemStack hover = ItemStack.EMPTY;
         if (mx >= x + 40 && mx < x + 56 && my >= y + 39 && my < y + 55) hover = view.mine();
         if (mx >= x + 138 && mx < x + 154 && my >= y + 39 && my < y + 55) hover = view.theirs();

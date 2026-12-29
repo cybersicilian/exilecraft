@@ -8227,6 +8227,7 @@
   "exile_core.company.trade.waiting": "Waiting",
   "exile_core.company.trade.accept": "Accept",
   "exile_core.company.trade.full": "An inventory is full; change an offer.",
+  "exile_core.company.trade.empty": "Offer an item before accepting.",
   "exile_core.company.trade.done": "Trade complete.",
   "exile_core.company.trade.cancelled": "Trade cancelled.",
   "exile_core.company.house.none": "No house. Hold a banner to found one, or have a house's officer bring you in.",
