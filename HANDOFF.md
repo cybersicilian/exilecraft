@@ -84,7 +84,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-28 · [Feats](docs/creation-playtests.md#boons) · [#3461](https://github.com/cybersicilian/exilecraft/issues/3461)** · All 356 feats are selectable. The last 284 have 152 Alt + Use actions and passive hooks. Standalone Java, creation and picker codecs, trait combinations and 3,257 sprites passed. No Gradle build or play pass.
 
-**2026-12-28 · [#3802](https://github.com/cybersicilian/exilecraft/issues/3802) · Ledger crafting** · Shapeless diagrams and autofill use the smallest square first. Three fibres form an L. Targeted Java 21 compile and both layout tests passed. Combined client pending.
+**2026-12-28 · [#3802](https://github.com/cybersicilian/exilecraft/issues/3802) · Ledger crafting** · Hand previews match autofill. Rack slips and the world Ledger use the targeted stump’s active cells, including offsets and mirrors. Java 21, 14 tests and an offline Ledger fixture passed. Combined client pending.
 
 **2026-12-28 · Nightly .9 [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Include all active chat contributions. Run `python3 ~/Documents/Codex/2026-12-27/so/work/night9/check.py` in main. Inspect receipts, passes.json and #3798 before cutoff. Ported Starheath codec from .8, no .9 build or deployment.
 
@@ -132,7 +132,7 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 
 - Human, S, #3796 — Try Grandma, Gnome and plain Disguise over a helmet, then an imprinted Wicked Mask in the helmet slot.
 
-- Human, S, #3802 — Check 2×2 cordage.
+- Human, S, #3802 — Check cordage and partial stump inlays.
 
 - Agents, L, #3798 — Verify each .9 owner receipt, reconcile reviewed fixes and .8 overlays, then check both packaged sides when authorized.
 
@@ -247,7 +247,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 - [#3796](https://github.com/cybersicilian/exilecraft/issues/3796) — Run the two disguise tests in VanityGameTest with Simple Hats and Species loaded. Verify the model, eye toggle, retrieval and imprint in survival.
 
-- [#3802](https://github.com/cybersicilian/exilecraft/issues/3802) · Verify recipe placement and hand autofill on 2×2 and 3×3 in the combined client.
+- [#3802](https://github.com/cybersicilian/exilecraft/issues/3802) · Compare the rack slip, ghost, placement and world Ledger on partly inlaid stumps. Verify hand autofill on 2×2 and 3×3.
 
 - [#3798](https://github.com/cybersicilian/exilecraft/issues/3798) — Combined Nightly .9 scope, optimization, visuals and paired acceptance.
 
@@ -426,6 +426,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 ## Deltas
 
+- **2026-12-28 23:17 MST** · codex-mcp-client · `h-68809c` — #3802 Stump slips and world Ledger diagrams use the same active cells as ghosts and placement. **Next:** Test the partially inlaid stump and hand grids in the combined client under #3802.
 - **2026-12-28 23:17 MST** · codex-mcp-client · `h-3723e5` — #3706 Revised 16 player releases through Nightly .8 and launcher 1.1.5. **Next:** Deploy the Worker and verify /changelog with the next authorized release.
 - **2026-12-28 23:15 MST** · codex-mcp-client · `h-a7c4e4` — #3795 Herbal medicine and Fever tonic. **Next:** Paired play #3795. **Issues:** opened #3795.
 

@@ -181,6 +181,13 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
 
     public CraftGrid grid() { return new CraftGrid(size, cells); }
 
+    /** The cells a recipe may use now. Higher inlays stay saved while a station's tier is reduced. */
+    public long usableCells() {
+        int ring = tierRing();
+        if (ring <= 0) return 0;
+        return ring == size ? cells : cells & CraftGrid.square(ring).bits();
+    }
+
     /** Whether any cell beyond the starting 2x2 has been inlaid. */
     public boolean upgraded() { return cells != start; }
 
