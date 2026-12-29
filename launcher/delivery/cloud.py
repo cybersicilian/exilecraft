@@ -130,7 +130,9 @@ def ensure_private(api,create=False):
 
 
 def config(pin, database):
+    # Browser functions served via toString() must not reference Wrangler’s Worker-only __name helper.
     result=dict(name=NAME,main="worker.mjs",account_id=pin["account_id"],compatibility_date="2025-09-01",
+                keep_names=False,
                 workers_dev=True,preview_urls=False,observability={"enabled":False},
                 vars=dict(OWNER_ID=pin["account_id"],MS_CLIENT_ID=pin["client"] or "",IDENTITY_MODE=pin["mode"]),
                 d1_databases=[dict(binding="DB",database_name=DATABASE,database_id=database)],
