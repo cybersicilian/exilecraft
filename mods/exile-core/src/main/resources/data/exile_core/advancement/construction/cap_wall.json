@@ -1,0 +1,45 @@
+{
+  "parent": "exile_core:construction/dress",
+  "display": {
+    "icon": {
+      "id": "minecraft:stone_brick_wall"
+    },
+    "title": {
+      "translate": "exile_core.adv.construction.cap_wall"
+    },
+    "description": {
+      "translate": "exile_core.adv.construction.cap_wall.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "#minecraft:walls",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:construction/dress"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

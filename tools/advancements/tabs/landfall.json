@@ -526,7 +526,7 @@
       "required": false,
       "icon": "exile_core:wooden_peg",
       "title": "A Little Joinery",
-      "description": "Sneak and use a stick on solid ground. Sneak and use the untouched wood to cycle to pegs. Sweep a knife around the outline to cut four pegs.",
+      "description": "Sneak and use a stick on solid ground. Cycle the untouched wood to pegs and trace the outline with a knife for four. A hand saw cuts two pegs from a stick. A powered saw cuts four.",
       "criteria": [
         {
           "kind": "have",
@@ -535,7 +535,8 @@
         }
       ],
       "recipe_items": [
-        "exile_core:wooden_peg"
+        "exile_core:wooden_peg",
+        "exile_tinkers:saw"
       ]
     },
     "frame": {
@@ -1360,7 +1361,7 @@
       "frame": "task",
       "icon": "create:gearbox",
       "title": "Round the Corner",
-      "description": "A shaft only turns straight on. A gearbox (andesite casing and cogwheels) takes the turning round a corner or splits it four ways.",
+      "description": "Pin four cogwheels around an andesite casing with two wooden pegs. Place the gearbox between shafts to turn a corner or split the drive.",
       "criteria": [
         {
           "kind": "hint",
@@ -1368,6 +1369,11 @@
           "match": "create:gearbox",
           "say": "Place a gearbox"
         }
+      ],
+      "recipe_items": [
+        "create:gearbox",
+        "create:cogwheel",
+        "exile_core:wooden_peg"
       ]
     },
     "belt": {
@@ -1377,13 +1383,17 @@
       "frame": "task",
       "icon": "create:belt_connector",
       "title": "A Belt Between Shafts",
-      "description": "Dry six kelp and lay them in two rows of three at the workbench. Take the belt connector and use it on two parallel shafts to carry goods between them.",
+      "description": "Lay three dried kelp across the top and bottom. Tie the rows together with cordage at both ends. Use the belt connector on two parallel shafts to carry goods between them.",
       "criteria": [
         {
           "kind": "have",
           "match": "create:belt_connector",
           "say": "A belt connector"
         }
+      ],
+      "recipe_items": [
+        "create:belt_connector",
+        "exile_tinkers:cordage"
       ]
     },
     "depot": {
@@ -1527,7 +1537,7 @@
       "required": false,
       "icon": "exile_core:sketching_kit",
       "title": "The Surveyor’s Pack",
-      "description": "Plant cane along the bank. Turn the cut cane into paper and put it with a feather and a stick for a sketching kit.",
+      "description": "Plant cane along the bank. Put three cut canes in a row over a wooden frame to make paper. Add a feather and a stick for a sketching kit.",
       "frame": "task",
       "criteria": [
         {
@@ -1543,6 +1553,11 @@
           "say": "Make a sketching kit",
           "match": "exile_core:sketching_kit"
         }
+      ],
+      "recipe_items": [
+        "minecraft:paper",
+        "exile_core:wooden_frame",
+        "exile_core:sketching_kit"
       ]
     },
     "trail_under": {
@@ -1551,7 +1566,7 @@
       "required": false,
       "icon": "minecraft:ladder",
       "title": "The Dark Stair",
-      "description": "Mark a way down to the deep slate. Lay six ladders for the climb out and bring up stone from below.",
+      "description": "Lash seven sticks with two lengths of cordage for three ladders. Lay six ladders down to the deep slate and bring up stone from below.",
       "frame": "task",
       "criteria": [
         {
@@ -1567,6 +1582,10 @@
           "say": "Collect cobbled deepslate",
           "count": 4
         }
+      ],
+      "recipe_items": [
+        "minecraft:ladder",
+        "exile_tinkers:cordage"
       ]
     },
     "trail_geode": {
@@ -2529,7 +2548,7 @@
       "required": false,
       "icon": "create:hand_crank",
       "title": "By Hand",
-      "description": "Stack two andesite alloy at the workbench for eight shafts. Set three planks over one alloy to make a hand crank. Place the crank and connect two shafts.",
+      "description": "Pin a peg between two andesite alloy for eight shafts. Set three planks over a peg on the left and alloy on the right for a crank. Place the crank and connect two shafts.",
       "frame": "task",
       "criteria": [
         {
@@ -2545,6 +2564,11 @@
           "match": "create:shaft",
           "count": 2
         }
+      ],
+      "recipe_items": [
+        "create:shaft",
+        "create:hand_crank",
+        "exile_core:wooden_peg"
       ]
     },
     "mill_ratio": {
@@ -2553,7 +2577,7 @@
       "required": false,
       "icon": "create:large_cogwheel",
       "title": "Two Speeds",
-      "description": "Combine a shaft with one plank for a small cogwheel and another with two planks for a large one. Set them diagonally so the teeth mesh. Turn the large one to speed up the small one.",
+      "description": "Fit a peg and a plank to a shaft for a small cogwheel. Use two planks for a large one. Set them diagonally so the teeth mesh. Turn the large one to speed up the small one.",
       "frame": "task",
       "criteria": [
         {
@@ -2568,6 +2592,11 @@
           "say": "Place a small cogwheel",
           "match": "create:cogwheel"
         }
+      ],
+      "recipe_items": [
+        "create:cogwheel",
+        "create:large_cogwheel",
+        "create:shaft"
       ]
     },
     "mill_loft": {
@@ -2576,7 +2605,7 @@
       "required": false,
       "icon": "create:turntable",
       "title": "The Turning Floor",
-      "description": "Set four cogwheels against the sides of an andesite casing to make a gearbox. Craft it into a vertical gearbox to send power upstairs. Fit a wooden slab over a shaft for a turntable and mount it on top.",
+      "description": "Pin four cogwheels around an andesite casing with two pegs. Set the cogs in the corners for a vertical gearbox. Mount a turntable on top to carry the turning upstairs.",
       "frame": "task",
       "criteria": [
         {
@@ -2590,6 +2619,11 @@
           "say": "Set a turntable",
           "match": "create:turntable"
         }
+      ],
+      "recipe_items": [
+        "create:gearbox",
+        "create:vertical_gearbox",
+        "create:turntable"
       ]
     },
     "mill_loaf": {
@@ -2644,7 +2678,7 @@
       "required": false,
       "icon": "create:white_sail",
       "title": "Craft Eight Sails",
-      "description": "To power the second millstone, shear sheep for four wool. At the workbench, put wool and a stick in the top row, then a stick and andesite alloy below. Each batch makes two sails. Craft four batches.",
+      "description": "Bind wool, two sticks and andesite alloy together with cordage. Each batch makes two sails. Craft four batches to drive the second millstone.",
       "criteria": [
         {
           "kind": "hint",
@@ -2653,6 +2687,10 @@
           "say": "Craft 8 sails",
           "count": 8
         }
+      ],
+      "recipe_items": [
+        "create:white_sail",
+        "exile_tinkers:cordage"
       ]
     },
     "mill_bearing": {
@@ -2661,7 +2699,7 @@
       "required": false,
       "icon": "create:windmill_bearing",
       "title": "A Hub for the Sails",
-      "description": "Stack a wooden slab, stone and a shaft from top to bottom at the workbench. Take the windmill bearing. Its front holds the sails and the shaft behind it drives the mill.",
+      "description": "Set a slab above a stone and a Sail Boss below it. Pin the stone on both sides with wooden pegs. Mount the sails on the front of the bearing and drive the mill from the back.",
       "criteria": [
         {
           "kind": "hint",
@@ -2669,6 +2707,11 @@
           "match": "create:windmill_bearing",
           "say": "Craft a windmill bearing"
         }
+      ],
+      "recipe_items": [
+        "create:windmill_bearing",
+        "exile_core:installation_sail_boss",
+        "exile_core:wooden_peg"
       ]
     },
     "mill_coop": {
@@ -3186,6 +3229,85 @@
       "parent": "route_wheel",
       "after": [
         "route_sow"
+      ]
+    },
+    "hand_file": {
+      "parent": "stump",
+      "required": false,
+      "pillar": "settle",
+      "icon": "exile_tinkers:file",
+      "title": "A File for the Stump",
+      "description": "Set a small blade, tool binding and handle on the stump. Cycle the tool plan to File. Use the file with a metal ingot for a rod, then with the rod to cut screws.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "#exile_core:tools/files",
+          "say": "Hold a file"
+        }
+      ],
+      "recipe_items": [
+        "exile_tinkers:file",
+        "createaddition:copper_rod",
+        "satiscraftory:screws"
+      ]
+    },
+    "rope_hinge": {
+      "parent": "pegs",
+      "required": false,
+      "pillar": "settle",
+      "icon": "exile_core:rope_hinge",
+      "title": "A Flexible Joint",
+      "description": "Set a wooden peg above cordage to make a rope hinge. Make two for a gate or a door.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_core:rope_hinge",
+          "say": "Make a rope hinge"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:rope_hinge",
+        "exile_core:wooden_peg",
+        "exile_tinkers:cordage"
+      ]
+    },
+    "ladder": {
+      "parent": "twist",
+      "required": false,
+      "pillar": "settle",
+      "icon": "minecraft:scaffolding",
+      "title": "Over the Eaves",
+      "description": "Lash seven sticks with two lengths of cordage for three ladders, or brace bamboo scaffolding with a peg. Place a section to reach the roof.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "minecraft:ladder|*:*_ladder|minecraft:scaffolding",
+          "say": "Place a ladder or scaffolding"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:ladder",
+        "minecraft:scaffolding"
+      ]
+    },
+    "bowl": {
+      "parent": "pegs",
+      "required": false,
+      "pillar": "settle",
+      "icon": "minecraft:bowl",
+      "title": "Bowls for Supper",
+      "description": "Put a peg between two planks and one plank underneath for four bowls. Fill one with stew or use it to fit out a cook’s table.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "minecraft:bowl",
+          "say": "Hold a wooden bowl"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:bowl",
+        "exile_core:wooden_peg"
       ]
     }
   }

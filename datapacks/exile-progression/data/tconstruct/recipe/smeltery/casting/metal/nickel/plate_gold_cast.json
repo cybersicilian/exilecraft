@@ -1,0 +1,22 @@
+{
+  "type": "tconstruct:casting_table",
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:plates/nickel"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "chemlib"
+    }
+  ],
+  "cast": {
+    "tag": "tconstruct:casts/multi_use/plate"
+  },
+  "cooling_time": 65,
+  "fluid": {
+    "tag": "c:molten_nickel",
+    "amount": 90
+  },
+  "result": "chemlib:nickel_plate"
+}

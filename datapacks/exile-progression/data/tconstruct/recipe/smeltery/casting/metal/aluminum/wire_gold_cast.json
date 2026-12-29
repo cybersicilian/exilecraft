@@ -1,0 +1,22 @@
+{
+  "type": "tconstruct:casting_table",
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:wires/aluminum"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tfmg"
+    }
+  ],
+  "cast": {
+    "tag": "tconstruct:casts/multi_use/wire"
+  },
+  "cooling_time": 33,
+  "fluid": {
+    "tag": "c:molten_aluminum",
+    "amount": 45
+  },
+  "result": "tfmg:aluminum_wire"
+}

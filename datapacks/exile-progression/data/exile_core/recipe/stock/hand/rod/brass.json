@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createaddition"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_tinkers"
+    }
+  ],
+  "type": "exile_core:tool_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:ingots/brass"
+    },
+    {
+      "tag": "exile_core:tools/files"
+    }
+  ],
+  "result": {
+    "id": "createaddition:brass_rod",
+    "count": 1
+  }
+}

@@ -288,6 +288,200 @@
           "say": "Quench a forged part"
         }
       ]
+    },
+    "rods": {
+      "icon": "createaddition:iron_rod",
+      "title": "Straight Stock",
+      "description": "File one ingot for a rod. For two, draw it in a bench vise or feed it to a rolling mill. Keep iron rods for handles, links and axles.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "#exile_core:metal_stock/rods",
+          "say": "Hold a metal rod"
+        }
+      ],
+      "recipe_items": [
+        "createaddition:iron_rod",
+        "exile_tinkers:file",
+        "exile_core:bench_vise",
+        "createaddition:rolling_mill"
+      ]
+    },
+    "screws": {
+      "parent": "rods",
+      "after": [
+        "rods"
+      ],
+      "icon": "satiscraftory:screws",
+      "title": "Cut a Thread",
+      "description": "File a metal rod for two sets of screws. Four file strokes on a clamped rod or one pass through a powered saw give four sets.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "#c:screws",
+          "say": "Hold a set of screws"
+        }
+      ],
+      "recipe_items": [
+        "satiscraftory:screws",
+        "exile_tinkers:file",
+        "create:mechanical_saw"
+      ]
+    },
+    "fasten": {
+      "parent": "screws",
+      "after": [
+        "screws"
+      ],
+      "icon": "create:metal_bracket",
+      "title": "Bolt It Together",
+      "description": "Cycle the blade, binding and handle plan on the stump to Screwdriver. Tighten screws between two iron sheets for four chutes, or add andesite alloy to fit brackets.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "create:chute|*:brass_chute|create:metal_bracket",
+          "say": "Hold chutes or metal brackets"
+        }
+      ],
+      "recipe_items": [
+        "create:chute",
+        "create:metal_bracket",
+        "exile_tinkers:screwdriver"
+      ]
+    },
+    "pail": {
+      "parent": "rods",
+      "after": [
+        "rods"
+      ],
+      "icon": "minecraft:bucket",
+      "title": "Bend a Handle",
+      "description": "Set an iron rod across the open top of three iron ingots to make a bucket. A mechanical crafter bends the handle from the same three ingots.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "minecraft:bucket",
+          "say": "Hold an empty bucket"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:bucket",
+        "createaddition:iron_rod"
+      ]
+    },
+    "links": {
+      "parent": "rods",
+      "after": [
+        "rods"
+      ],
+      "icon": "minecraft:chain",
+      "title": "Links and Bars",
+      "description": "Pair two iron rods with two nuggets to form a chain. For bars, fit four iron rods around four ingots. Hang a sign from chains or guard an opening with bars.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "#c:chains|minecraft:iron_bars|exile_core:*_chain|exile_core:*_bars",
+          "say": "Hold a chain or bars"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:chain",
+        "minecraft:iron_bars",
+        "createaddition:iron_rod"
+      ]
+    },
+    "stock_press": {
+      "icon": "create:iron_sheet",
+      "title": "Beat Out a Sheet",
+      "description": "Lay a cold copper or iron ingot on the stone anvil and strike it six times with a hammer. A powered press makes a sheet in one pass.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "#c:plates/copper|#c:plates/iron|#c:plates/steel|#c:plates/bronze|#c:plates/tin|#c:plates/zinc|#c:plates/lead|#c:plates/silver|#c:plates/gold|#c:plates/cast_iron",
+          "say": "Hold a metal sheet"
+        }
+      ],
+      "recipe_items": [
+        "create:iron_sheet",
+        "create:copper_sheet",
+        "create:mechanical_press"
+      ]
+    },
+    "cut_wire": {
+      "parent": "stock_press",
+      "after": [
+        "stock_press"
+      ],
+      "icon": "createaddition:copper_wire",
+      "title": "Draw Wire",
+      "description": "Cycle the blade, binding and handle plan to Wire Cutters. Snip one copper sheet for one wire. Draw it at the vise or roll it under power for two.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "#c:wires/copper",
+          "say": "Hold copper wire"
+        }
+      ],
+      "recipe_items": [
+        "createaddition:copper_wire",
+        "exile_tinkers:wire_cutters",
+        "createaddition:rolling_mill"
+      ]
+    },
+    "seat_gear": {
+      "parent": "stock_press",
+      "after": [
+        "stock_press"
+      ],
+      "icon": "exile_core:iron_gear",
+      "title": "Seat the Hub",
+      "description": "Fit a hammer head to a handle for a soft mallet. Seat a rod in four plates of the same metal with the mallet, or let a mechanical crafter seat it.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "#c:gears/iron|#c:gears/copper|exile_core:*_gear",
+          "say": "Hold a fitted metal gear"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:iron_gear",
+        "exile_core:copper_gear",
+        "exile_tinkers:soft_mallet"
+      ]
+    },
+    "vise": {
+      "parent": "cast",
+      "after": [
+        "cast"
+      ],
+      "icon": "exile_core:bench_vise",
+      "title": "A Second Pair of Hands",
+      "description": "Set four copper ingots and a stick over three cobblestones. Place the vise. Clamp an iron ingot or a copper sheet and pull the side plate five times for two rods or two wires.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "exile_core:bench_vise",
+          "say": "Place a bench vise"
+        }
+      ]
+    },
+    "draw_bench": {
+      "parent": "vise",
+      "after": [
+        "vise"
+      ],
+      "icon": "exile_core:drawing_bench",
+      "title": "From Pulls to Turns",
+      "description": "Build a second vise into a drawing bench. Feed ingots through the rolls for plates or plates through the die for wire. Turn the crank three times per piece.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "exile_core:drawing_bench",
+          "say": "Place a drawing bench"
+        }
+      ]
     }
   }
 }

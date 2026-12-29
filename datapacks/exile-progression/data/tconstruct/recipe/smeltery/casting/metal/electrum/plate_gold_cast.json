@@ -1,0 +1,22 @@
+{
+  "type": "tconstruct:casting_table",
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:plates/electrum"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createaddition"
+    }
+  ],
+  "cast": {
+    "tag": "tconstruct:casts/multi_use/plate"
+  },
+  "cooling_time": 59,
+  "fluid": {
+    "tag": "c:molten_electrum",
+    "amount": 90
+  },
+  "result": "createaddition:electrum_sheet"
+}

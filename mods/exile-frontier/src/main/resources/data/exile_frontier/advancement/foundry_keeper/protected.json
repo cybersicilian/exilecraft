@@ -3,12 +3,16 @@
     {
       "type": "neoforge:mod_loaded",
       "modid": "exile_core"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tconstruct"
     }
   ],
   "parent": "exile_frontier:foundry_keeper/steel",
   "display": {
     "icon": {
-      "id": "minecraft:shield"
+      "id": "tconstruct:plate_leggings"
     },
     "title": {
       "translate": "exile_frontier.adv.foundry_keeper.protected"

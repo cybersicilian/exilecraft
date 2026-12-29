@@ -135,22 +135,102 @@
   "exile_core:botany/terrasteel": [
     "botania:terrasteel_ingot"
   ],
+  "exile_core:construction/banner": [
+    "minecraft:white_banner",
+    "exile_tinkers:cordage"
+  ],
+  "exile_core:construction/bind_book": [
+    "minecraft:book",
+    "minecraft:paper",
+    "exile_tinkers:cordage"
+  ],
+  "exile_core:construction/cap_wall": [
+    "minecraft:stone_brick_wall",
+    "minecraft:stone_brick_slab",
+    "exile_tinkers:chisel"
+  ],
   "exile_core:construction/carpentry": [
     "chipped:carpenters_table"
+  ],
+  "exile_core:construction/display": [
+    "minecraft:item_frame",
+    "exile_core:wooden_frame"
+  ],
+  "exile_core:construction/dress": [
+    "minecraft:stone_slab",
+    "exile_tinkers:chisel",
+    "chipped:mason_table"
   ],
   "exile_core:construction/earthworks": [
     "superbwarfare:sandbag",
     "superbwarfare:dragon_teeth"
   ],
+  "exile_core:construction/fence": [
+    "minecraft:oak_fence",
+    "exile_core:wooden_peg"
+  ],
   "exile_core:construction/furnished": [
     "handcrafted:oak_chair"
+  ],
+  "exile_core:construction/gate": [
+    "minecraft:oak_fence_gate",
+    "exile_core:rope_hinge",
+    "exile_core:wooden_frame"
   ],
   "exile_core:construction/glass": [
     "chipped:glassblower",
     "minecraft:white_stained_glass"
   ],
+  "exile_core:construction/glaze": [
+    "minecraft:glass_pane",
+    "exile_tinkers:chisel"
+  ],
+  "exile_core:construction/hanging": [
+    "minecraft:oak_hanging_sign",
+    "minecraft:chain"
+  ],
+  "exile_core:construction/lantern": [
+    "minecraft:lantern",
+    "minecraft:soul_lantern",
+    "minecraft:glass_pane"
+  ],
   "exile_core:construction/masonry": [
     "chipped:mason_table"
+  ],
+  "exile_core:construction/notice": [
+    "minecraft:oak_sign",
+    "exile_core:wooden_peg"
+  ],
+  "exile_core:construction/paper": [
+    "minecraft:paper",
+    "exile_core:wooden_frame"
+  ],
+  "exile_core:construction/plant_pot": [
+    "minecraft:flower_pot",
+    "minecraft:brick"
+  ],
+  "exile_core:construction/pottery": [
+    "minecraft:brick"
+  ],
+  "exile_core:construction/shelve": [
+    "minecraft:bookshelf",
+    "minecraft:book",
+    "exile_core:wooden_frame"
+  ],
+  "exile_core:construction/steps": [
+    "minecraft:oak_stairs",
+    "exile_core:wooden_frame",
+    "exile_core:wooden_peg",
+    "create:mechanical_saw"
+  ],
+  "exile_core:construction/timber": [
+    "minecraft:oak_slab",
+    "exile_tinkers:saw",
+    "create:mechanical_saw"
+  ],
+  "exile_core:construction/weave_floor": [
+    "minecraft:white_carpet",
+    "exile_tinkers:cordage"
   ],
   "exile_core:critters/critter_jar": [
     "exile_core:critter_jar"
@@ -229,6 +309,15 @@
     "exile_core:bronze_processing_upgrade",
     "exile_core:bronze_yield_upgrade"
   ],
+  "exile_core:engineering/cargo": [
+    "minecraft:oak_chest_boat",
+    "exile_core:oak_chest"
+  ],
+  "exile_core:engineering/cart": [
+    "minecraft:minecart",
+    "create:iron_sheet",
+    "createaddition:iron_rod"
+  ],
   "exile_core:engineering/cobalt_upgrade": [
     "exile_core:cobalt_speed_upgrade",
     "exile_core:cobalt_capacity_upgrade",
@@ -236,20 +325,59 @@
     "exile_core:cobalt_processing_upgrade",
     "exile_core:cobalt_yield_upgrade"
   ],
+  "exile_core:engineering/contact": [
+    "minecraft:oak_pressure_plate",
+    "minecraft:stone_pressure_plate"
+  ],
   "exile_core:engineering/crafter": [
-    "create:mechanical_crafter"
+    "create:mechanical_crafter",
+    "exile_core:iron_gear",
+    "create:chute",
+    "create:crushing_wheel"
   ],
   "exile_core:engineering/crank": [
     "create:hand_crank"
   ],
+  "exile_core:engineering/ensemble": [
+    "immersive_melodies:lute",
+    "immersive_melodies:tiny_drum",
+    "immersive_melodies:triangle"
+  ],
   "exile_core:engineering/freewheel": [
     "create_connected:freewheel_clutch"
+  ],
+  "exile_core:engineering/freight": [
+    "minecraft:chest_minecart",
+    "create:chute"
   ],
   "exile_core:engineering/goggles": [
     "create:goggles"
   ],
+  "exile_core:engineering/hull": [
+    "minecraft:oak_boat",
+    "exile_core:wooden_frame",
+    "exile_tinkers:cordage"
+  ],
+  "exile_core:engineering/note": [
+    "minecraft:note_block",
+    "exile_core:wooden_frame"
+  ],
+  "exile_core:engineering/play": [
+    "minecraft:jukebox",
+    "minecraft:note_block",
+    "createaddition:iron_rod"
+  ],
   "exile_core:engineering/shear_pin": [
     "create_connected:shear_pin"
+  ],
+  "exile_core:engineering/switch": [
+    "minecraft:lever",
+    "exile_core:wooden_peg"
+  ],
+  "exile_core:engineering/tracks": [
+    "minecraft:rail",
+    "minecraft:oak_slab",
+    "exile_core:wooden_peg"
   ],
   "exile_core:engineering/transformer": [
     "immersiveengineering:transformer",
@@ -262,8 +390,17 @@
     "exile_core:brass_processing_upgrade",
     "exile_core:brass_yield_upgrade"
   ],
+  "exile_core:engineering/woodwind": [
+    "immersive_melodies:flute",
+    "exile_tinkers:cordage"
+  ],
   "exile_core:engineering/wrench": [
     "create:wrench"
+  ],
+  "exile_core:fields/compost": [
+    "minecraft:composter",
+    "minecraft:oak_slab",
+    "exile_core:wooden_frame"
   ],
   "exile_core:fields/fertigation": [
     "create_things_and_misc:diluted_bonemeal_bucket"
@@ -277,6 +414,10 @@
   "exile_core:fields/inferium": [
     "mysticalagriculture:inferium_seeds",
     "mysticalagriculture:inferium_essence"
+  ],
+  "exile_core:fields/meal": [
+    "minecraft:composter",
+    "minecraft:bone_meal"
   ],
   "exile_core:fields/packet": [
     "exile_genomics:seed_packet"
@@ -596,6 +737,10 @@
   "exile_core:husbandry/eggs": [
     "minecraft:egg"
   ],
+  "exile_core:husbandry/lead": [
+    "minecraft:lead",
+    "exile_core:rope_hinge"
+  ],
   "exile_core:husbandry/loupe": [
     "exile_genomics:breeders_loupe"
   ],
@@ -604,6 +749,10 @@
   ],
   "exile_core:husbandry/trough": [
     "animal_feeding_trough:feeding_trough"
+  ],
+  "exile_core:husbandry/water_trough": [
+    "farm_and_charm:water_trough",
+    "exile_core:wooden_frame"
   ],
   "exile_core:husbandry/wool": [
     "minecraft:white_wool"
@@ -762,10 +911,15 @@
     "exile_core:bellows"
   ],
   "exile_core:landfall/belt": [
-    "create:belt_connector"
+    "create:belt_connector",
+    "exile_tinkers:cordage"
   ],
   "exile_core:landfall/bound": [
     "tconstruct:hand_axe"
+  ],
+  "exile_core:landfall/bowl": [
+    "minecraft:bowl",
+    "exile_core:wooden_peg"
   ],
   "exile_core:landfall/charcoal": [
     "exile_core:charcoal_pit",
@@ -852,13 +1006,20 @@
     "handcrafted:oak_chair"
   ],
   "exile_core:landfall/gearbox": [
-    "create:gearbox"
+    "create:gearbox",
+    "create:cogwheel",
+    "exile_core:wooden_peg"
   ],
   "exile_core:landfall/glide": [
     "paraglider:paraglider"
   ],
   "exile_core:landfall/hafted": [
     "tconstruct:dagger"
+  ],
+  "exile_core:landfall/hand_file": [
+    "exile_tinkers:file",
+    "createaddition:copper_rod",
+    "satiscraftory:screws"
   ],
   "exile_core:landfall/hands": [
     "exile_tinkers:plant_fibre"
@@ -910,6 +1071,10 @@
     "exile_core:crock",
     "exile_core:storage_jar"
   ],
+  "exile_core:landfall/ladder": [
+    "minecraft:ladder",
+    "minecraft:scaffolding"
+  ],
   "exile_core:landfall/lore": [
     "exile_core:lore_book"
   ],
@@ -920,15 +1085,18 @@
     "tconstruct:mattock"
   ],
   "exile_core:landfall/mill_bearing": [
-    "create:windmill_bearing"
+    "create:windmill_bearing",
+    "exile_core:installation_sail_boss",
+    "exile_core:wooden_peg"
   ],
   "exile_core:landfall/mill_coop": [
     "create:windmill_bearing",
     "create:millstone"
   ],
   "exile_core:landfall/mill_handle": [
+    "create:shaft",
     "create:hand_crank",
-    "create:shaft"
+    "exile_core:wooden_peg"
   ],
   "exile_core:landfall/mill_loading": [
     "create:andesite_tunnel",
@@ -939,15 +1107,18 @@
     "exile_core:ash_flatbread"
   ],
   "exile_core:landfall/mill_loft": [
+    "create:gearbox",
     "create:vertical_gearbox",
     "create:turntable"
   ],
   "exile_core:landfall/mill_ratio": [
+    "create:cogwheel",
     "create:large_cogwheel",
-    "create:cogwheel"
+    "create:shaft"
   ],
   "exile_core:landfall/mill_sails": [
-    "create:white_sail"
+    "create:white_sail",
+    "exile_tinkers:cordage"
   ],
   "exile_core:landfall/mortar": [
     "exile_core:mortar_and_pestle"
@@ -981,7 +1152,8 @@
     "exile_core:lined_landfill"
   ],
   "exile_core:landfall/pegs": [
-    "exile_core:wooden_peg"
+    "exile_core:wooden_peg",
+    "exile_tinkers:saw"
   ],
   "exile_core:landfall/petals": [
     "botania:white_mystical_petal"
@@ -1016,6 +1188,11 @@
   "exile_core:landfall/rack": [
     "twilightforest:oak_drying_rack",
     "exile_core:straw_stuffing"
+  ],
+  "exile_core:landfall/rope_hinge": [
+    "exile_core:rope_hinge",
+    "exile_core:wooden_peg",
+    "exile_tinkers:cordage"
   ],
   "exile_core:landfall/route_alloy": [
     "create:andesite_alloy",
@@ -1155,7 +1332,8 @@
     "exile_core:rock_salt"
   ],
   "exile_core:landfall/trail_paper": [
-    "minecraft:sugar_cane",
+    "minecraft:paper",
+    "exile_core:wooden_frame",
     "exile_core:sketching_kit"
   ],
   "exile_core:landfall/trail_press": [
@@ -1168,7 +1346,7 @@
   ],
   "exile_core:landfall/trail_under": [
     "minecraft:ladder",
-    "minecraft:cobbled_deepslate"
+    "exile_tinkers:cordage"
   ],
   "exile_core:landfall/turning": [
     "create:millstone",
@@ -1327,11 +1505,29 @@
   "exile_core:smithing/cobalt": [
     "tconstruct:cobalt_ingot"
   ],
+  "exile_core:smithing/cut_wire": [
+    "createaddition:copper_wire",
+    "exile_tinkers:wire_cutters",
+    "createaddition:rolling_mill"
+  ],
+  "exile_core:smithing/draw_bench": [
+    "exile_core:drawing_bench"
+  ],
   "exile_core:smithing/enderite": [
     "exile_wilderness:enderite_ingot"
   ],
+  "exile_core:smithing/fasten": [
+    "create:chute",
+    "create:metal_bracket",
+    "exile_tinkers:screwdriver"
+  ],
   "exile_core:smithing/foundry": [
     "tconstruct:foundry_controller"
+  ],
+  "exile_core:smithing/links": [
+    "minecraft:chain",
+    "minecraft:iron_bars",
+    "createaddition:iron_rod"
   ],
   "exile_core:smithing/nether_alloys": [
     "tconstruct:manyullyn_ingot",
@@ -1341,14 +1537,42 @@
   "exile_core:smithing/netherite": [
     "minecraft:netherite_ingot"
   ],
+  "exile_core:smithing/pail": [
+    "minecraft:bucket",
+    "createaddition:iron_rod"
+  ],
   "exile_core:smithing/repair": [
     "tconstruct:repair_kit"
+  ],
+  "exile_core:smithing/rods": [
+    "createaddition:iron_rod",
+    "exile_tinkers:file",
+    "exile_core:bench_vise",
+    "createaddition:rolling_mill"
+  ],
+  "exile_core:smithing/screws": [
+    "satiscraftory:screws",
+    "exile_tinkers:file",
+    "create:mechanical_saw"
+  ],
+  "exile_core:smithing/seat_gear": [
+    "exile_core:iron_gear",
+    "exile_core:copper_gear",
+    "exile_tinkers:soft_mallet"
   ],
   "exile_core:smithing/starsteel": [
     "exile_tinkers:starsteel_ingot"
   ],
   "exile_core:smithing/steel": [
     "alloyed:steel_ingot"
+  ],
+  "exile_core:smithing/stock_press": [
+    "create:iron_sheet",
+    "create:copper_sheet",
+    "create:mechanical_press"
+  ],
+  "exile_core:smithing/vise": [
+    "exile_core:bench_vise"
   ],
   "exile_core:spellcraft/blood_cauldron": [
     "irons_spellbooks:blood_cauldron"
@@ -2738,7 +2962,10 @@
     "apotheosis:gem_dust"
   ],
   "exile_frontier:shards_and_steam/route_crafter": [
-    "create:mechanical_crafter"
+    "create:mechanical_crafter",
+    "exile_core:iron_gear",
+    "create:chute",
+    "create:crushing_wheel"
   ],
   "exile_frontier:shards_and_steam/route_crush": [
     "create:crushed_raw_iron",
@@ -3100,7 +3327,9 @@
     "chiselsandbits:chisel_iron"
   ],
   "exile_frontier:tolling_ring/chute": [
-    "create:chute"
+    "create:chute",
+    "satiscraftory:screws",
+    "exile_tinkers:screwdriver"
   ],
   "exile_frontier:tolling_ring/coke": [
     "tfmg:cast_iron_ingot"
@@ -3353,7 +3582,8 @@
   "exile_frontier:tolling_ring/ring_safe_exit": [
     "minecraft:ladder",
     "minecraft:stone_bricks",
-    "minecraft:lantern"
+    "minecraft:lantern",
+    "minecraft:glass_pane"
   ],
   "exile_frontier:tolling_ring/ring_seam": [
     "create:zinc_ore",
@@ -3491,7 +3721,10 @@
     "minecraft:raw_iron"
   ],
   "exile_frontier:tolling_ring/saw": [
-    "create:mechanical_saw"
+    "create:mechanical_saw",
+    "createaddition:iron_rod",
+    "minecraft:oak_stairs",
+    "satiscraftory:screws"
   ],
   "exile_frontier:tolling_ring/schematic": [
     "create:schematicannon"

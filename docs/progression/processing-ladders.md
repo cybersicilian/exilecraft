@@ -63,8 +63,9 @@ Only the idea of the tool suite is taken: **a crafting tool is a verb**, used on
   - In a grid recipe, a tool comes back worn by one instead of used up: recipe type `exile_core:tool_shapeless`
     (`crafting/ToolShapelessRecipe`, [#2334](https://github.com/cybersicilian/exilecraft/issues/2334)) hands back every ingredient in `#exile_core:tools`
     (the verb tags join it; shears too) through the item's own damage, so a Tinkers tool breaks to a broken tool. It
-    works in every grid, Create's crafter and AE2 included. Recipes on it: `exile_core:sawn_sticks` (a plank and a
-    saw, four sticks). The crank sawmill's own recipe still takes a saw as its blade, used up on purpose.
+    works in the hand grid, at a stump or bench, in Create crafters and in AE2. Saw a plank for
+    sticks or a stick for wooden pegs. File stock, cut wire, seat a gear or tighten screws with the
+    corresponding tool. The crank sawmill still takes a saw as its permanent blade.
 
 | Tool | Call | Verb | Item | Act | Where it works |
 | --- | --- | --- | --- | --- | --- |
@@ -73,11 +74,11 @@ Only the idea of the tool suite is taken: **a crafting tool is a verb**, used on
 | Hammer | Exists | Beat a workpiece; spall ore; strike a frame to form it | hammerstones and Tinkers hammers; every hammer is in `#exile_core:forming_hammers` | 0 | Forge anvil; the ore and metal ladders' hand rung; forming multiblocks |
 | Mortar | Exists | Grind | `exile_core:mortar_and_pestle` (`#exile_core:kitchen_tools/mortar`) | 0 | Prep table handwork, alchemy |
 | Wrench | Exists | Turn, set and take down machines | Create's wrench (`compat/MachineWrench`) | 1 | Every machine |
-| **File** | **Built** ([#2333](https://github.com/cybersicilian/exilecraft/issues/2333)) | True up: cut a thread on a rod (screws and bolts), deburr a casting, put an edge on a blade | `exile_tinkers:file` (small blade + tool binding + tool handle), `#exile_core:tools/files` | 1 | The bench vise: a rod files into screws (#2337) |
-| **Wire cutters** | **Built** ([#2333](https://github.com/cybersicilian/exilecraft/issues/2333)), surface [#2690](https://github.com/cybersicilian/exilecraft/issues/2690) | Cut a strand out of a wire tile and get the wire back (`wiring/WireCutters`) | `exile_tinkers:wire_cutters` (small blade + tool binding + tool handle), `#exile_core:tools/wire_cutters` | 3 | Wiring (docs/wiring.md), the metal ladder |
+| **File** | **Built** ([#2333](https://github.com/cybersicilian/exilecraft/issues/2333)) | File an ingot into a rod or thread a rod into screws | `exile_tinkers:file` (small blade + tool binding + tool handle), `#exile_core:tools/files` | 0 | Hand grid and Bench Vise |
+| **Wire cutters** | **Built** ([#2333](https://github.com/cybersicilian/exilecraft/issues/2333)), surface [#2690](https://github.com/cybersicilian/exilecraft/issues/2690) | Snip wire from a sheet or retrieve it from a wire tile | `exile_tinkers:wire_cutters` (small blade + tool binding + tool handle), `#exile_core:tools/wire_cutters` | 0 | Hand grid and wiring |
 | **Chisel** | **Built**, Ian's card ([#2333](https://github.com/cybersicilian/exilecraft/issues/2333)) | Dress stone: rough block to ashlar, brick or carved face | `exile_tinkers:chisel` (small blade + tool binding + tool handle), `#exile_core:tools/chisels` | 0 | The stone ladder's mason table (#2335) |
-| **Screwdriver** | **Built**, Ian's card ([#2333](https://github.com/cybersicilian/exilecraft/issues/2333)), surface [#2690](https://github.com/cybersicilian/exilecraft/issues/2690) | Unscrew a machine's upgrade plate to take back its drive shards or echo core (`MachineBoosts.unscrew`) | `exile_tinkers:screwdriver` (small blade + tool binding + tool handle), `#exile_core:tools/screwdrivers` | 3 | Machines; the metal ladder's screws |
-| **Soft mallet** | **Built**, Ian's card ([#2333](https://github.com/cybersicilian/exilecraft/issues/2333)), surface [#2690](https://github.com/cybersicilian/exilecraft/issues/2690) | True a seated head on the assembly bench a step at a time, without driving it (`Fitting.tap`) | `exile_tinkers:soft_mallet` (hammer head + tool handle), `#exile_core:tools/soft_mallets` | 1 | Machines; the metal ladder's fitting |
+| **Screwdriver** | **Built**, Ian's card ([#2333](https://github.com/cybersicilian/exilecraft/issues/2333)), surface [#2690](https://github.com/cybersicilian/exilecraft/issues/2690) | Fit screwed joints or remove drive upgrades | `exile_tinkers:screwdriver` (small blade + tool binding + tool handle), `#exile_core:tools/screwdrivers` | 0 | Chutes, brackets and machine upgrade plates |
+| **Soft mallet** | **Built**, Ian's card ([#2333](https://github.com/cybersicilian/exilecraft/issues/2333)), surface [#2690](https://github.com/cybersicilian/exilecraft/issues/2690) | Seat a gear hub or true a fitted head | `exile_tinkers:soft_mallet` (hammer head + tool handle), `#exile_core:tools/soft_mallets` | 0 | Metal gears and the assembly bench |
 | Crowbar, plunger, scoop | Cut | GregTech's cover removal, fluid unclogging, bee catching | none | - | The wrench, pipes, and the bug net already cover these |
 
 The sprites follow [docs/sprite-style.md](../sprite-style.md): `tools/textures/tinkers_tool_drafts/craft_raw.png`
@@ -202,20 +203,26 @@ The parts of the built dressing rungs (`exile_core` `dressing/`, #2336):
   - Without Create nothing dresses.
 - **Tests:** `dressing/DressingGameTest` (it skips without Create) and `DressingTest` (the rungs).
 
-### Metal stock: plates, rods, wire, screws (the GregTech parts)
+### Metal Stock, Wire and Fasteners
 
-| Rung | Act | Power | Setup | Verb | State |
+| Stage | Act | Power | Work | Action | Implementation |
 | --- | --- | --- | --- | --- | --- |
-| Hand stock | 0-1 | Hand, hammer, file, wire cutters | Beat a cold ingot to the press's plate with a hammer on the stone anvil (`stock/Beating`, six blows); clamp an ingot or plate at the bench vise's draw plate and pull it through, five pulls, to the rolling mill's rods or wire; clamp a metal rod in its jaws and file it, four strokes, into four screws (`#c:screws`) | Beat, draw, file | Built, unbooted ([#2337](https://github.com/cybersicilian/exilecraft/issues/2337), `stock/`, rungs in `rules/work/Stock`); filing waits on the file ([#2333](https://github.com/cybersicilian/exilecraft/issues/2333), `#exile_core:tools/files` is empty until then) |
-| Crank bench | 1 | Crank | The crank drawing bench: a stack of ingots through the hand rolls to plates, or of plates through the die to wire, three turns a piece; hoppers, funnels, a deployer and townsfolk work it | Crank | Built, unbooted ([#2337](https://github.com/cybersicilian/exilecraft/issues/2337), `stock/DrawingBench*`) |
-| Press, rolling mill | 1 | Rotation | Create's press (sheets) and Crafts & Additions' rolling mill (rods, wire) | Feed | Create, Additions |
+| Hand Tools | 0+ | Hand | File one ingot for one rod. Snip one sheet for one wire. File a metal rod for two sets of screws. | Work stock with a reusable tool | [#3830](https://github.com/cybersicilian/exilecraft/issues/3830) |
+| Stone Anvil | 0+ | Hammer | Six blows on a cold ingot make one sheet. | Beat | `stock/Beating` |
+| Bench Vise | 0+ | Hand | Five pulls draw two rods per ingot or two wires per plate. Four file strokes thread one rod into four sets of screws. | Draw or file | `stock/BenchViseBlock` |
+| Drawing Bench | 1 | Crank | Work a stack of ingots into plates or plates into wire. | Three turns per piece | `stock/DrawingBenchBlock` |
+| Press, Rolling Mill and Saw | 1+ | Rotation | Press ingots to sheets. Roll ingots to rods and plates to wire. Saw rods into screws. | Feed | Create and Crafts & Additions |
 | **Machine shop** | 4 (laser grade 7) | Electricity, then beam | One formed shop: a bar rack, a lathe and parts bins. A pass of ingots is cut to the plan set on its panel, plates, rods, wire or screws, or a kit of all four in one pass. At its Act 7 grade it cuts with a beam, from sheet and bar as well as ingots | Plan the parts | [#2337](https://github.com/cybersicilian/exilecraft/issues/2337): written (`stock/MachineShop`), not compiled |
 
-Each stock rung reads the recipe of the machine above it, as the ore rungs do: beating gives what `create:pressing`
-makes of the ingot, drawing what `createaddition:rolling` makes of the ingot or plate, so a metal the machines take
-works at every rung and no rung beats them on yield (`rules/work/Stock`). Screws have no machine recipe to follow: a
-rod files into four of the first `#c:screws` item (`satiscraftory:screws`). The bench vise is its own
-block, not the gunsmith's vise: that one fits parts into guns, this one works stock from Act 0.
+The hand grid needs no vise. A powered operation can save time, material, wear or a separate
+fitting step. The generator in `tools/progression/workshop_stock.py` ties hand recipes and casts to
+the same owners as Almost Unified. Its rod tag excludes wooden sticks, special rods and rebar.
+The vise, the file and the powered saw all thread the same metal rods into `satiscraftory:screws`.
+
+The anvil takes only press results that are plates. For a rod or wire, `stock/MetalStock` checks
+the rolling result's form before falling back to a matching powered cut. Aluminium rolls into
+airframe sheet and saws into rods. The vise and machine shop can therefore draw its rods without
+ever delivering sheet for a rod order. The gunsmith's vise remains a separate assembly station.
 
 - **Machine shop** (`exile/multiblocks/machine_shop.json`, #2337): two bench vises as the bar rack, the crank drawing
   bench as the lathe (the controller), two parts bins (barrels or crafting tables), a copper block behind the lathe as

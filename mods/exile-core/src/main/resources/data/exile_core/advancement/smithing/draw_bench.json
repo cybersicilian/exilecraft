@@ -1,0 +1,45 @@
+{
+  "parent": "exile_core:smithing/vise",
+  "display": {
+    "icon": {
+      "id": "exile_core:drawing_bench"
+    },
+    "title": {
+      "translate": "exile_core.adv.smithing.draw_bench"
+    },
+    "description": {
+      "translate": "exile_core.adv.smithing.draw_bench.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "exile_core:drawing_bench",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:smithing/vise"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

@@ -40,6 +40,7 @@ if [ "$CHECK" = 1 ]; then
   python3 tools/progression/build.py --index "$IDX" --check --verify || status=1
   tools/progression/generators/check_folded.sh --index "$IDX" || status=1   # #1292, #1293
   python3 tools/accessories/gen_artifact_loot.py --index "$IDX" --check || status=1
+  python3 tools/progression/workshop_stock.py --check || status=1
   python3 tools/progression/recipe_rules.py check || status=1
   python3 -I tools/progression/generators/vitae/vitae_guide.py --jars "$RUN/client/mods" --check || status=1   # Scriptura Vitae drops cut content (#1366)
   python3 tools/progression/check_drawer_gates.py || status=1   # #76: catch overwritten Resonium gates
@@ -72,6 +73,7 @@ python3 tools/progression/mob_spans.py --index "$IDX" > /dev/null   # each monst
 python3 tools/progression/scrub_gear_loot.py --run "$RUN" --index "$IDX"
 python3 tools/progression/scrub_purposeless_loot.py --run "$RUN" --index "$IDX"   # loot with no purpose goes (purpose_flags.json)
 python3 tools/progression/fixup_datapack.py
+python3 tools/progression/workshop_stock.py
 python3 tools/progression/recipe_rules.py fold --index "$IDX"
 python3 -I tools/progression/generators/vitae/vitae_guide.py --jars "$RUN/client/mods"   # after the cuts and rules it reads (#1366)
 python3 tools/progression/check_drawer_gates.py   # #76: fail if a later pass overwrote a gate

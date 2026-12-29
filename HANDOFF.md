@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-29 · Hand Tools and Shared Stock [#3830](https://github.com/cybersicilian/exilecraft/issues/3830)** · A hand saw cuts pegs, a file shapes rods and screws, and cutters make wire. The vise is optional. Casting and machines share stock across mods. The Ledger adds 47 optional steps with unchanged act gates. Source checks only. Combined pack checks remain with #3798.
+
 **2026-12-29 · [Machine Controls](docs/multiblock-look-and-panels.md#part-2--machine-controls) [#3821](https://github.com/cybersicilian/exilecraft/issues/3821)** · Dusk controls and Tinkers wells. Ports use live machine storage. Panel v3 needs matching sides. Checked 90 layouts in four rotations offline. Paired play remains with #3798.
 
 **2026-12-29 · [Material Names #3751](https://github.com/cybersicilian/exilecraft/issues/3751)** · 155 names changed, 122 already matched. Apple pressing prefers enabled Quark with Fruits Delight fallback. Keep 67 Review rows pending in Composite `o-4421ddc3c2ad`. Check both outcomes on #3798. [Press index #3229](https://github.com/cybersicilian/exilecraft/issues/3229) still has the same 23 differences.
@@ -165,6 +167,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 [28 December checks for towns, quest marks, bladder, meadow art, households, Veil, Ponder and crafting](docs/handoff/checks-2026-12-28-towns.md)
 
 ## Triage
+
+- Blocked, M, #3830 — Run handToolsAndPoweredStockAgree and follow the stock and assembly branches in the combined pack.
 
 - Blocked, M, #3821 — Verify controllers, slots and automation in #3798.
 
@@ -318,6 +322,10 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3830](https://github.com/cybersicilian/exilecraft/issues/3830) — Verify tool wear, stock identity, aluminium rods versus airframe sheet and the optional craft sequences on #3798. See [Hand Tools and Shared Stock](docs/progression/DESIGN-CALLS.md#hand-tools-and-shared-stock-3830).
+
+- [#3832](https://github.com/cybersicilian/exilecraft/issues/3832) — Repair the three malformed HarvestCraft Tofabbit recipes and swapped campfire input under #3751. The stock scan excluded those invalid JSON files.
 
 - [#3821](https://github.com/cybersicilian/exilecraft/issues/3821) — Check [fittings](docs/multiblock-fittings.md#connecting-a-machine), physical controls, multiplayer and slot overlays on the paired build.
 
@@ -507,6 +515,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Current gotchas and operational cautions](docs/handoff/gotchas-2026-12-29.md).
 
 ## Decisions
+
+- 2026-12-29 · #3830 — Keep the Wooden Peg as the dowel. Credit the finished part regardless of production method so a machine can replace a hand step without stalling the Ledger.
 
 - #3821 · Draw ports from the synced frame. Manual and automated jobs share the same stores and costs.
 

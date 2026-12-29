@@ -2,7 +2,7 @@
   "type": "create:cutting",
   "ingredients": [
     {
-      "tag": "c:rods/iron"
+      "tag": "exile_core:metal_stock/rods"
     }
   ],
   "results": [

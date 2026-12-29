@@ -30,6 +30,14 @@ final class WorkshopParts {
                 return b.bind(PEG, null); // Create already supplies deploying
             return false;
         }
+        // A fitted hub or a screwed joint takes a hand tool. A driven crafter
+        // seats it directly, retaining the original parts and batch size.
+        if (out.startsWith("exile_core:") && out.endsWith("_gear") && b.shape(2, 5)
+                && raw.startsWith("#c:plates/") && b.material(1).startsWith("#c:rods/"))
+            return b.tool("#exile_core:tools/soft_mallets");
+        if (b.has("#c:screws") && (out.equals("create:metal_bracket")
+                || out.equals("create:chute") || out.equals("create_connected:brass_chute")))
+            return b.tool("#exile_core:tools/screwdrivers");
         if (out.endsWith("_pressure_plate")) {
             if (b.shape(1, 2)) return b.fit("00/JN");
             if (b.shape(2, 4)) return b.fit("00/11/JN");
@@ -47,7 +55,8 @@ final class WorkshopParts {
             case "minecraft:lead" -> b.bind(HINGE, null);
             case "supplementaries:rope" -> b.with("exile_tinkers:cordage").fit("0/X/0");
             case "minecraft:composter" -> b.fit("0J0/0F0/000");
-            case "exile_core:basket" -> b.bind(PEG, null);
+            // Landfall's starter basket already binds sticks with cord. Keep both routes 2x2.
+            case "exile_core:basket" -> b.shape(1, 4) && b.fit("0C/00");
             case "farm_and_charm:water_trough" -> b.bind(FRAME, null);
             case "farmersdelight:wooden_basket", "farmersdelight:bamboo_basket",
                  "dustydecorations:wicker_basket", "kaleidoscope_cookery:fruit_basket",

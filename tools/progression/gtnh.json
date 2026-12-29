@@ -934,11 +934,11 @@
       ]
     },
     "cutting/iron_screws": {
-      "_why": "the line road to screws beside filing at the vise and the grid",
+      "_why": "saw any threadable metal rod into four sets of screws, twice the hand file yield",
       "type": "create:cutting",
       "ingredients": [
         {
-          "tag": "c:rods/iron"
+          "tag": "exile_core:metal_stock/rods"
         }
       ],
       "results": [

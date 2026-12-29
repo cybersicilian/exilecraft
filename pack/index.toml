@@ -86,7 +86,7 @@ hash = "4b0e2eb9318e39a40a011adb1c033c394d49a607624eab1d266d3175f800cb80"
 
 [[files]]
 file = "config/almostunified/unification/materials.json"
-hash = "f5ca12c7e4a02aa26eee842b034181623c466ebe7a2f558e7933772dc44b4116"
+hash = "53f0dcf955837438bb7c76caab878220c33ac4335f396ccdca3873da87d68120"
 
 [[files]]
 file = "config/alpinewhispers-common.toml"

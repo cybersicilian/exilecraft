@@ -651,10 +651,6 @@
     "recipe": "exile_tinkers:tools/building/chisel",
     "hint": "Lay a small blade, tool binding and tool handle on the crafting stump. Cycle the plans with an empty hand until Chisel appears."
   },
-  "exile_tinkers:file": {
-    "recipe": "exile_tinkers:tools/building/file",
-    "hint": "Set a small blade, a tool binding and a handle on the crafting stump. Cycle to File. Four strokes on a clamped rod cut 4 screws."
-  },
   "exile_tinkers:gun_barrel": {
     "action": "shape",
     "hint": "At the anvil, choose the barrel plan. Use 3 hot ingots of the same metal. Match the outline and finish the bore."
@@ -681,7 +677,7 @@
   },
   "exile_tinkers:saw": {
     "recipe": "exile_tinkers:tools/building/saw",
-    "hint": "Use a small blade and tool handle at the crafting stump. Cycle the plans to Saw."
+    "hint": "Fit a small blade to a tool handle at the stump. Cycle to Saw. Cut a stick for 2 wooden pegs or split 2 planks into 4 slabs."
   },
   "exile_tinkers:tongs": {
     "recipe": "exile_tinkers:act0/tongs",
@@ -1046,5 +1042,65 @@
   "vinery:wine_bottle": {
     "recipe": "vinery:wine_bottle",
     "hint": "Stack 2 glass bottles at the stump for 2 wine bottles. Save an empty one for the barrel."
+  },
+  "createhorsepower:horse_crank": {
+    "recipe": "createhorsepower:horse_crank",
+    "hint": "Centre the crank on a clear 7 by 7 dirt or gravel pad. Leash a fed adult to it. Feed daily, or every two days in a stable. Leave room for the animal to walk."
+  },
+  "goety:dark_wand": {
+    "recipe": "goety:dark_wand",
+    "hint": "Make the wand and basic foci at an Arcana Bench. Fit one focus to cast. Look for advanced foci at the Enchanting Apparatus and storm rituals at the Dark Altar."
+  },
+  "goety:magic_emerald": {
+    "recipe": "goety:magic_emerald",
+    "hint": "Infuse jade in a Cursed Infuser. For four at once, surround a totem with four jade and four lapis."
+  },
+  "goety:sword_focus": {
+    "recipe": "goety:apparatus/focus/sword_focus",
+    "hint": "Place Soul Bolt in the Enchanting Apparatus. Add a Ruby of Souls, Fireball and Vexing foci, a book and 50 Source."
+  },
+  "goety:soul_bolt_focus": {
+    "recipe": "goety:focus/soul_bolt_focus",
+    "hint": "At the Arcana Bench, put arrows above and beside a Soul Light Focus, with ectoplasm below. Save one for Magic Bolt or Magic Sword."
+  },
+  "hexalia:censer": {
+    "recipe": "hexalia:censer",
+    "hint": "Burn two different herbs together. Try Siren Kelp with Spirit Bloom for Tidewarden, or Dreamshroom with Ghost Fern for Phantom Drift."
+  },
+  "ars_nouveau:glyph_harm": {
+    "recipe": "ars_nouveau:glyph_harm",
+    "hint": "Bring an Earth Essence, two iron ingots, flint and an evocation reagent to the Scribe’s Table. Pay Resonance. Pair Harm with Projectile for a ranged attack."
+  },
+  "ars_nouveau:glyph_light": {
+    "recipe": "ars_nouveau:glyph_light",
+    "hint": "Bring a lantern and a torch to the Scribe’s Table. Pay Resonance. Pair Light with a shape to place the light."
+  },
+  "arsomega:glyph_missile": {
+    "recipe": "arsomega:glyph_missile",
+    "hint": "Bring two firework rockets, Air Essence and Fire Essence to the Scribe’s Table. Pay Resonance. Missile carries the effect you add to your spell."
+  },
+  "goety:empty_focus": {
+    "recipe": "goety:empty_focus_craft",
+    "hint": "A totem and four amethysts make four blanks at the Arcana Bench. A Cursed Infuser turns one amethyst into one blank."
+  },
+  "goety:soul_light_focus": {
+    "recipe": "goety:focus/soul_light_focus",
+    "hint": "Surround an Empty Focus with coal and sticks at the Arcana Bench. Add glowstone dust and netherrack for Glow Light, or arrows and ectoplasm for Soul Bolt."
+  },
+  "goety:magic_bolt_focus": {
+    "recipe": "goety:apparatus/focus/magic_bolt_focus",
+    "hint": "Put a Soul Bolt Focus in the Enchanting Apparatus. Supply the pedestal ingredients and 10 Source. Magic Bolt can curse its target."
+  },
+  "goety:soul_heal_focus": {
+    "recipe": "goety:apparatus/focus/soul_heal_focus",
+    "hint": "Use an Empty Focus, two Cursed Metal Ingots, a glistering melon slice and 10 Source at the Enchanting Apparatus. Soul Heal can also heal nearby allies."
+  },
+  "exile_frontier:keepers_crucible": {
+    "recipe": "exile_frontier:keepers_crucible",
+    "hint": "Combine the Foundry Keeper’s Cold Crucible with a Gearwork Heart at the Heartblood Altar. Set it against a basin, alloyer or smeltery wall."
+  },
+  "molten_metals:ingot_mold": {
+    "recipe": "molten_metals:ingot_mold",
+    "hint": "At Engineering 5, set iron ingots over the ends of a row of three iron sheets. Fill with 90 mB at a spout, then splash to release the ingot or drain to recover the metal."
   }
 }

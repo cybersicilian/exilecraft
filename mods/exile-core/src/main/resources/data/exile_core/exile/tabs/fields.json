@@ -16,7 +16,9 @@
     "exile_core:fields/inferium",
     "exile_core:fields/imperium",
     "exile_core:fields/harvester",
-    "exile_core:fields/supremium"
+    "exile_core:fields/supremium",
+    "exile_core:fields/compost",
+    "exile_core:fields/meal"
   ],
   "required": [
     "exile_core:fields/sow",
@@ -34,7 +36,9 @@
     "exile_core:fields/inferium",
     "exile_core:fields/imperium",
     "exile_core:fields/harvester",
-    "exile_core:fields/supremium"
+    "exile_core:fields/supremium",
+    "exile_core:fields/compost",
+    "exile_core:fields/meal"
   ],
   "notes": {},
   "flags": {},

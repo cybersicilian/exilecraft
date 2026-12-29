@@ -116,7 +116,7 @@ New recipes:
 
 - `exile_core:gtnh/pressing/tin_plate` (create:pressing): tin had no plate maker; tin plate is solder and plating stock (tin's role)
 - `exile_core:gtnh/pressing/cobalt_plate` (create:pressing): cobalt had no plate maker; the Cobalt hull needs it
-- `exile_core:gtnh/cutting/iron_screws` (create:cutting): the line road to screws beside filing at the vise and the grid
+- `exile_core:gtnh/cutting/iron_screws` (create:cutting): saw any threadable metal rod into four sets of screws, twice the hand file yield
 - `exile_core:gtnh/assembly/electron_tube` (create:sequenced_assembly): the Electric Age's tier part on a line: an iron plate base, a glass envelope deployed on, a copper filament deployed in, the seal pressed. Two tubes a pass where the grid gives one; the grid stays the hand road
 - `exile_core:gtnh/assembly/capacitor` (create:sequenced_assembly): the Alloy Age's tier part on a line: a zinc plate, a paper separator, a wetting of sulphuric acid (the lead chamber's acid), a copper plate, pressed. Two capacitors a pass where the grid gives one
 - `exile_core:gtnh/mixing/crucible_steel` (create:mixing): steel by a process, the Act 4 road beside the superheated alloyer: iron and charcoal sealed in a crucible with sand for a glass flux, at plain heat, slow and costly (two irons a steel)

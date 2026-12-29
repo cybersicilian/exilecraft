@@ -3058,7 +3058,7 @@
       "change": "gate",
       "skill": "engineering",
       "level": 65,
-      "station": "createaddition:rolling_mill"
+      "station": "create:mechanical_saw"
     },
     {
       "id": "immersiveengineering:stick_iron",
@@ -3068,7 +3068,7 @@
     {
       "id": "immersiveengineering:stick_netherite",
       "act": 5,
-      "change": "merge"
+      "change": "recipe"
     },
     {
       "id": "immersiveengineering:stick_steel",

@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_tinkers"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tfmg"
+    }
+  ],
+  "type": "exile_core:tool_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:plates/aluminum"
+    },
+    {
+      "tag": "exile_core:tools/wire_cutters"
+    }
+  ],
+  "result": {
+    "id": "tfmg:aluminum_wire",
+    "count": 1
+  }
+}

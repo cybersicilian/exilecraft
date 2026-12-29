@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createaddition"
+    }
+  ],
+  "parent": "exile_core:smithing/root",
+  "display": {
+    "icon": {
+      "id": "createaddition:iron_rod"
+    },
+    "title": {
+      "translate": "exile_core.adv.smithing.rods"
+    },
+    "description": {
+      "translate": "exile_core.adv.smithing.rods.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "#exile_core:metal_stock/rods",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

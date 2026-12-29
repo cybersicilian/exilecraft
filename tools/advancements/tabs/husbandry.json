@@ -288,6 +288,49 @@
           "say": "Form a cloning vat"
         }
       ]
+    },
+    "lead": {
+      "icon": "exile_core:rope_hinge",
+      "title": "Knot a Lead",
+      "description": "Tie four strings to a slimeball with a rope hinge to make two leads. Bring animals back to the pen and secure them to a fence.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "minecraft:lead",
+          "say": "Hold a lead"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "#minecraft:fences",
+          "say": "Place a fence for the lead"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:lead",
+        "exile_core:rope_hinge"
+      ]
+    },
+    "water_trough": {
+      "parent": "lead",
+      "after": [
+        "lead"
+      ],
+      "icon": "farm_and_charm:water_trough",
+      "title": "Water at the Pen",
+      "description": "Brace two planks and three wooden slabs with a wooden frame to make two troughs. Set one inside the pen.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "farm_and_charm:water_trough",
+          "say": "Place a water trough"
+        }
+      ],
+      "recipe_items": [
+        "farm_and_charm:water_trough",
+        "exile_core:wooden_frame"
+      ]
     }
   }
 }

@@ -1,0 +1,32 @@
+{
+  "parent": "exile_core:construction/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:glass_pane"
+    },
+    "title": {
+      "translate": "exile_core.adv.construction.glaze"
+    },
+    "description": {
+      "translate": "exile_core.adv.construction.glaze.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "#c:glass_panes",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

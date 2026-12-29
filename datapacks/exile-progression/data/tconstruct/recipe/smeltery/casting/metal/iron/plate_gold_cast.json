@@ -1,0 +1,22 @@
+{
+  "type": "tconstruct:casting_table",
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:plates/iron"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "cast": {
+    "tag": "tconstruct:casts/multi_use/plate"
+  },
+  "cooling_time": 60,
+  "fluid": {
+    "tag": "c:molten_iron",
+    "amount": 90
+  },
+  "result": "create:iron_sheet"
+}

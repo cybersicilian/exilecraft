@@ -1,5 +1,9 @@
 {
   "values": [
-    "exile_tinkers:wire_cutters"
+    "exile_tinkers:wire_cutters",
+    {
+      "id": "immersiveengineering:wirecutter",
+      "required": false
+    }
   ]
 }

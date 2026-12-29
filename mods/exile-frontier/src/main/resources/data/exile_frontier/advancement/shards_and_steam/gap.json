@@ -8,7 +8,7 @@
   "parent": "exile_frontier:shards_and_steam/precision",
   "display": {
     "icon": {
-      "id": "minecraft:hopper_minecart"
+      "id": "minecraft:chest_minecart"
     },
     "title": {
       "translate": "exile_frontier.adv.shards_and_steam.gap"

@@ -28,8 +28,8 @@ import net.neoforged.neoforge.event.server.ServerStoppedEvent;
  * <ul>
  *   <li>beating: an ingot ({@code #c:ingots}) gives its {@code create:pressing} recipe's result (Create's sheets, the
  *       {@code #c:plates} forms);</li>
- *   <li>drawing: an ingot or a plate gives its {@code createaddition:rolling} recipe's result (rods from an ingot,
- *       wire from a plate);</li>
+ *   <li>drawing: an ingot yields rods and a plate yields wire. Prefer the rolling mill, then a matching
+ *       powered saw cut, so an ingot rolled for sheet still has a rod route;</li>
  *   <li>filing: a metal rod ({@link #RODS}) gives {@link Stock#SCREWS_PER_ROD} of the first {@code #c:screws} item.</li>
  * </ul>
  * Recipes are read by type id, so Exile Core needs no Create or Additions classes; without them nothing beats or draws.
@@ -37,12 +37,14 @@ import net.neoforged.neoforge.event.server.ServerStoppedEvent;
  */
 public final class MetalStock {
     public static final TagKey<Item> PLATES = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "plates"));
+    private static final TagKey<Item> WIRES = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "wires"));
     public static final TagKey<Item> SCREWS = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "screws"));
     /** Metal rods that take a thread: {@code #c:rods} less the wooden, blaze and breeze ones. */
     public static final TagKey<Item> RODS = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "metal_stock/rods"));
     /** Files ({@code #exile_core:tools/files}; the Tinkers file, #2333). */
     public static final TagKey<Item> FILES = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "tools/files"));
     static final ResourceLocation PRESSING = ResourceLocation.fromNamespaceAndPath("create", "pressing");
+    private static final ResourceLocation CUTTING = ResourceLocation.fromNamespaceAndPath("create", "cutting");
     static final ResourceLocation ROLLING = ResourceLocation.fromNamespaceAndPath("createaddition", "rolling");
 
     private static RecipeManager known;
@@ -66,7 +68,7 @@ public final class MetalStock {
         return ingot.is(Tags.Items.INGOTS) ? lookUp(level, ingot, PRESSING, PRESSED) : ItemStack.EMPTY;
     }
 
-    /** What one ingot or plate gives through the rolling mill (rods or wire), or empty when it doesn't roll. */
+    /** The matching rod or wire batch, independent of the order of unrelated mill recipes. */
     public static ItemStack rolled(ServerLevel level, ItemStack piece) {
         return piece.is(Tags.Items.INGOTS) || piece.is(PLATES) ? lookUp(level, piece, ROLLING, ROLLED) : ItemStack.EMPTY;
     }
@@ -112,11 +114,19 @@ public final class MetalStock {
             PRESSED.clear();
             ROLLED.clear();
         }
-        return cache.computeIfAbsent(in.getItem(), item -> first(level, recipes, in.copyWithCount(1), typeId)).copy();
+        return cache.computeIfAbsent(in.getItem(), item -> {
+            ItemStack piece = in.copyWithCount(1);
+            if (typeId.equals(PRESSING)) return first(level, recipes, piece, PRESSING, PLATES);
+            TagKey<Item> form = piece.is(PLATES) ? WIRES : RODS;
+            ItemStack drawn = first(level, recipes, piece, ROLLING, form);
+            // Aluminium rolls into sheet. Read the rod cut for the vise and shop instead.
+            return drawn.isEmpty() ? first(level, recipes, piece, CUTTING, form) : drawn;
+        }).copy();
     }
 
-    /** The first single-input recipe of {@code typeId} that takes {@code in}: its result, or empty. */
-    private static ItemStack first(ServerLevel level, RecipeManager recipes, ItemStack in, ResourceLocation typeId) {
+    /** Only single-piece recipes producing the requested form are stock operations. */
+    private static ItemStack first(ServerLevel level, RecipeManager recipes, ItemStack in,
+                                   ResourceLocation typeId, TagKey<Item> form) {
         Optional<RecipeType<?>> type = BuiltInRegistries.RECIPE_TYPE.getOptional(typeId);
         if (type.isEmpty()) return ItemStack.EMPTY;
         for (RecipeHolder<?> holder : recipes.getRecipes()) {
@@ -124,7 +134,7 @@ public final class MetalStock {
             if (recipe.getType() != type.get() || recipe.getIngredients().size() != 1) continue;
             if (!recipe.getIngredients().get(0).test(in)) continue;
             ItemStack out = recipe.getResultItem(level.registryAccess());
-            if (!out.isEmpty()) return out.copy();
+            if (!out.isEmpty() && out.is(form)) return out.copy();
         }
         return ItemStack.EMPTY;
     }

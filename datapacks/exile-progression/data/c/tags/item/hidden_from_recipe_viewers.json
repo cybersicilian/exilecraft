@@ -36958,10 +36958,6 @@
       "required": false
     },
     {
-      "id": "immersiveengineering:stick_netherite",
-      "required": false
-    },
-    {
       "id": "immersiveengineering:stick_steel",
       "required": false
     },

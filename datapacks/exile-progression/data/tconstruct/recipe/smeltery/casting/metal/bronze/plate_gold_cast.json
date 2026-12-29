@@ -1,0 +1,22 @@
+{
+  "type": "tconstruct:casting_table",
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:plates/bronze"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alloyed"
+    }
+  ],
+  "cast": {
+    "tag": "tconstruct:casts/multi_use/plate"
+  },
+  "cooling_time": 57,
+  "fluid": {
+    "tag": "c:molten_bronze",
+    "amount": 90
+  },
+  "result": "alloyed:bronze_sheet"
+}

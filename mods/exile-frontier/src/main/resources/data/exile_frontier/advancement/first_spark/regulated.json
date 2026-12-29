@@ -8,7 +8,7 @@
   "parent": "exile_frontier:first_spark/spark",
   "display": {
     "icon": {
-      "id": "minecraft:comparator"
+      "id": "minecraft:paper"
     },
     "title": {
       "translate": "exile_frontier.adv.first_spark.regulated"

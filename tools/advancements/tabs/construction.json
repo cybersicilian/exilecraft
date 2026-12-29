@@ -247,6 +247,346 @@
           "say": "Reach Construction level 99"
         }
       ]
+    },
+    "timber": {
+      "icon": "minecraft:oak_slab",
+      "title": "Half a Board",
+      "description": "Use a hand saw on two matching planks for four slabs. A powered saw turns a single plank into two slabs. Keep some for steps, tracks and composters.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "#minecraft:wooden_slabs",
+          "say": "Hold a wooden slab"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:oak_slab",
+        "exile_tinkers:saw",
+        "create:mechanical_saw"
+      ]
+    },
+    "steps": {
+      "parent": "timber",
+      "after": [
+        "timber"
+      ],
+      "icon": "minecraft:oak_stairs",
+      "title": "Fit the Treads",
+      "description": "Pin three matching planks to a frame with two pegs for four stairs. On a powered saw, select the stair you want and feed one matching plank per step.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "#minecraft:wooden_stairs",
+          "say": "Place a wooden stair"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:oak_stairs",
+        "exile_core:wooden_frame",
+        "exile_core:wooden_peg",
+        "create:mechanical_saw"
+      ]
+    },
+    "fence": {
+      "icon": "minecraft:oak_fence",
+      "title": "Fence the Yard",
+      "description": "Set a plank between two sticks at top and bottom. Pin the sides with two wooden pegs for four fences. A powered saw cuts one fence per plank.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "#minecraft:wooden_fences",
+          "say": "Place a wooden fence"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:oak_fence",
+        "exile_core:wooden_peg"
+      ]
+    },
+    "gate": {
+      "parent": "fence",
+      "after": [
+        "fence"
+      ],
+      "icon": "minecraft:oak_fence_gate",
+      "title": "Swing the Gate",
+      "description": "Hang two matching planks and a frame on two rope hinges. Set a peg on the latch side. Place the gate in the fence line.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "#minecraft:fence_gates",
+          "say": "Place a fence gate"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:oak_fence_gate",
+        "exile_core:rope_hinge",
+        "exile_core:wooden_frame"
+      ]
+    },
+    "dress": {
+      "icon": "minecraft:stone_slab",
+      "title": "Dress the Stone",
+      "description": "Fit a small blade, binding and handle into a chisel. Cut a stone block into two slabs or cut it at the side of a Masonry Table. Keep the slabs to cap a wall.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "minecraft:stone_slab|minecraft:cobblestone_slab|minecraft:stone_brick_slab|*:*stone_slab",
+          "say": "Hold a dressed stone slab"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:stone_slab",
+        "exile_tinkers:chisel",
+        "chipped:mason_table"
+      ]
+    },
+    "cap_wall": {
+      "parent": "dress",
+      "after": [
+        "dress"
+      ],
+      "icon": "minecraft:stone_brick_wall",
+      "title": "Cap the Wall",
+      "description": "Chisel four stone brick blocks and two matching slabs with a ball of clay to make six wall sections. Place a section to start the course.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "#minecraft:walls",
+          "say": "Place a wall section"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:stone_brick_wall",
+        "minecraft:stone_brick_slab",
+        "exile_tinkers:chisel"
+      ]
+    },
+    "glaze": {
+      "icon": "minecraft:glass_pane",
+      "title": "Cut the Glazing",
+      "description": "Chisel six glass blocks into sixteen panes. A mechanical crafter can divide the glass without a hand tool. Save two panes for a lantern.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "#c:glass_panes",
+          "say": "Hold glass panes"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:glass_pane",
+        "exile_tinkers:chisel"
+      ]
+    },
+    "lantern": {
+      "parent": "glaze",
+      "after": [
+        "glaze"
+      ],
+      "icon": "minecraft:lantern",
+      "title": "Light the Doorstep",
+      "description": "Put a torch between two panes, with three iron nuggets above and three below. Hang the lantern over a doorway.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "#exile_core:workshop/lanterns|exile_core:*_lantern",
+          "say": "Place a lantern"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:lantern",
+        "minecraft:soul_lantern",
+        "minecraft:glass_pane"
+      ]
+    },
+    "notice": {
+      "icon": "minecraft:spruce_sign",
+      "title": "Post a Notice",
+      "description": "Pin six matching planks to a stick with two wooden pegs. Put up a sign to mark a path or label a store.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "#minecraft:signs",
+          "say": "Hold a sign"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:oak_sign",
+        "exile_core:wooden_peg"
+      ]
+    },
+    "hanging": {
+      "parent": "notice",
+      "after": [
+        "notice"
+      ],
+      "icon": "minecraft:oak_hanging_sign",
+      "title": "Hang a Sign",
+      "description": "Set a peg between two chains over six matching stripped logs. Hang the sign where passers-by can see it.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "#minecraft:hanging_signs",
+          "say": "Hold a hanging sign"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:oak_hanging_sign",
+        "minecraft:chain"
+      ]
+    },
+    "weave_floor": {
+      "icon": "minecraft:white_carpet",
+      "title": "Bind the Edge",
+      "description": "Put cordage under two blocks of matching wool to bind three lengths of carpet. Lay one beside a bed.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "#minecraft:wool_carpets",
+          "say": "Lay a wool carpet"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:white_carpet",
+        "exile_tinkers:cordage"
+      ]
+    },
+    "banner": {
+      "parent": "weave_floor",
+      "after": [
+        "weave_floor"
+      ],
+      "icon": "minecraft:white_banner",
+      "title": "Fly Your Colours",
+      "description": "Bind six matching wool blocks to a stick with cordage and an iron nugget. Raise the banner above the door.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "#minecraft:banners",
+          "say": "Hold a banner"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:white_banner",
+        "exile_tinkers:cordage"
+      ]
+    },
+    "paper": {
+      "icon": "minecraft:paper",
+      "title": "A Screen for Pulp",
+      "description": "Lay three canes in a row over a wooden frame for three sheets. The pulp beater and press can make paper in batches.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "minecraft:paper",
+          "say": "Hold paper"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:paper",
+        "exile_core:wooden_frame"
+      ]
+    },
+    "bind_book": {
+      "parent": "paper",
+      "after": [
+        "paper"
+      ],
+      "icon": "minecraft:book",
+      "title": "Bind a Book",
+      "description": "Sew three sheets to a leather cover with cordage. A mechanical crafter can bind the cover directly.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "minecraft:book",
+          "say": "Hold a book"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:book",
+        "minecraft:paper",
+        "exile_tinkers:cordage"
+      ]
+    },
+    "shelve": {
+      "parent": "bind_book",
+      "after": [
+        "bind_book"
+      ],
+      "icon": "minecraft:bookshelf",
+      "title": "A Shelf of Your Own",
+      "description": "Set three books between rows of planks. Brace the shelf with a frame and a peg, then put it in a reading room.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "#c:bookshelves",
+          "say": "Hold a bookshelf"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:bookshelf",
+        "minecraft:book",
+        "exile_core:wooden_frame"
+      ]
+    },
+    "pottery": {
+      "icon": "minecraft:brick",
+      "title": "Fire the Clay",
+      "description": "Fire clay balls into bricks. Set aside three bricks and a fresh ball of clay for a pot.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "minecraft:brick",
+          "say": "Hold a fired brick"
+        }
+      ]
+    },
+    "plant_pot": {
+      "parent": "pottery",
+      "after": [
+        "pottery"
+      ],
+      "icon": "minecraft:flower_pot",
+      "title": "A Place for a Cutting",
+      "description": "Put a clay ball between two bricks with a third brick below. Place the flower pot on a sill.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "#exile_core:workshop/flower_pots",
+          "say": "Place a flower pot"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:flower_pot",
+        "minecraft:brick"
+      ]
+    },
+    "display": {
+      "parent": "notice",
+      "after": [
+        "notice"
+      ],
+      "icon": "minecraft:item_frame",
+      "title": "Show the Goods",
+      "description": "Pin a peg between two sticks. Set leather between two frames in the middle row and cordage between two sticks below. Mount the item frame beside a sign.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "#exile_core:workshop/item_frames",
+          "say": "Hold an item frame"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:item_frame",
+        "exile_core:wooden_frame"
+      ]
     }
   }
 }

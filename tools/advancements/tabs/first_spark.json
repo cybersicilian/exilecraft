@@ -2091,7 +2091,7 @@
       "pillar": "power",
       "parent": "spark",
       "required": false,
-      "icon": "minecraft:comparator",
+      "icon": "minecraft:paper",
       "title": "Enough Is Enough",
       "description": "Crouch and use paper twice on one store holding a single kind of item. Keep it closed. Draw stock for half a second, refill exactly to the mark and hold it for two seconds.",
       "criteria": [

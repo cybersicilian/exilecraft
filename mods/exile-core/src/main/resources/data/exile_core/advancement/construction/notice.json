@@ -1,0 +1,32 @@
+{
+  "parent": "exile_core:construction/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:spruce_sign"
+    },
+    "title": {
+      "translate": "exile_core.adv.construction.notice"
+    },
+    "description": {
+      "translate": "exile_core.adv.construction.notice.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "#minecraft:signs",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

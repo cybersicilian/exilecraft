@@ -8,7 +8,7 @@
   "parent": "exile_frontier:wither/clean_room",
   "display": {
     "icon": {
-      "id": "minecraft:hopper_minecart"
+      "id": "exile_core:oak_chest"
     },
     "title": {
       "translate": "exile_frontier.adv.wither.clean_delivery"

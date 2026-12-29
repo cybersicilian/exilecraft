@@ -263,6 +263,48 @@
           "say": "Supremium essence"
         }
       ]
+    },
+    "compost": {
+      "parent": "sow",
+      "after": [
+        "sow"
+      ],
+      "icon": "minecraft:composter",
+      "title": "Return the Straw",
+      "description": "Fit seven wooden slabs around a frame and a peg. Place the composter beside your field and fill it with spare seeds or leaves.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "minecraft:composter",
+          "say": "Place a composter"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:composter",
+        "minecraft:oak_slab",
+        "exile_core:wooden_frame"
+      ]
+    },
+    "meal": {
+      "parent": "compost",
+      "after": [
+        "compost"
+      ],
+      "icon": "minecraft:bone_meal",
+      "title": "Feed the Next Crop",
+      "description": "Let the full composter settle. Use it again to collect bone meal. Spread it on a young crop to speed up the next harvest.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "minecraft:bone_meal",
+          "say": "Collect bone meal"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:composter",
+        "minecraft:bone_meal"
+      ]
     }
   }
 }

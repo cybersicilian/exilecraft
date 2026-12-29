@@ -14,7 +14,9 @@
     "exile_core:husbandry/nether_stock",
     "exile_core:husbandry/sky_stock",
     "exile_core:husbandry/drover",
-    "exile_core:husbandry/cloning_vat"
+    "exile_core:husbandry/cloning_vat",
+    "exile_core:husbandry/lead",
+    "exile_core:husbandry/water_trough"
   ],
   "required": [
     "exile_core:husbandry/pen",
@@ -30,7 +32,9 @@
     "exile_core:husbandry/nether_stock",
     "exile_core:husbandry/sky_stock",
     "exile_core:husbandry/drover",
-    "exile_core:husbandry/cloning_vat"
+    "exile_core:husbandry/cloning_vat",
+    "exile_core:husbandry/lead",
+    "exile_core:husbandry/water_trough"
   ],
   "notes": {},
   "flags": {},

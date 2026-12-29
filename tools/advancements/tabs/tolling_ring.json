@@ -773,7 +773,7 @@
       "frame": "task",
       "icon": "create:mechanical_saw",
       "title": "Mechanical Saw",
-      "description": "A mechanical saw fells a tree in front of it as it turns. Face it up under a belt and it cuts logs into planks and stone into its cut forms instead.",
+      "description": "Fit a blade above an iron rod, with a sheet on each side and a casing below. Face the powered saw up. Select stairs to cut one per plank, or feed it rods to cut screws.",
       "criteria": [
         {
           "kind": "hint",
@@ -781,6 +781,12 @@
           "match": "create:mechanical_saw",
           "say": "Place a mechanical saw"
         }
+      ],
+      "recipe_items": [
+        "create:mechanical_saw",
+        "createaddition:iron_rod",
+        "minecraft:oak_stairs",
+        "satiscraftory:screws"
       ]
     },
     "harvester": {
@@ -879,7 +885,7 @@
       "frame": "task",
       "icon": "create:chute",
       "title": "Chute",
-      "description": "Place a Chute to drop items straight down. To move items upward, put an Encased Fan underneath and blow air up through the chute.",
+      "description": "Tighten screws between two iron sheets with a screwdriver to make four chutes. Place one to drop goods. Blow air up through it with an Encased Fan to lift them.",
       "criteria": [
         {
           "kind": "hint",
@@ -887,6 +893,11 @@
           "match": "create:chute",
           "say": "Place a chute"
         }
+      ],
+      "recipe_items": [
+        "create:chute",
+        "satiscraftory:screws",
+        "exile_tinkers:screwdriver"
       ]
     },
     "iron_tool": {
@@ -1345,7 +1356,7 @@
       "frame": "challenge",
       "icon": "minecraft:ladder",
       "title": "A Second Way Out",
-      "description": "Build a ladder on a stone brick wall out of the mine. Hang a lantern at the surface exit.",
+      "description": "Lash seven sticks with two lengths of cordage for three ladders. Set a ladder on stone bricks. Hang a lantern made with a torch, two panes and six iron nuggets at the exit.",
       "criteria": [
         {
           "kind": "hint",
@@ -1366,6 +1377,12 @@
           "match": "minecraft:lantern",
           "say": "Hang a lantern"
         }
+      ],
+      "recipe_items": [
+        "minecraft:ladder",
+        "minecraft:stone_bricks",
+        "minecraft:lantern",
+        "minecraft:glass_pane"
       ]
     },
     "ring_seam": {
@@ -1408,7 +1425,7 @@
       "frame": "challenge",
       "icon": "minecraft:chest_minecart",
       "title": "Pithead Loading Bay",
-      "description": "Lay eight rails at the pithead. Install a Cart Assembler and fit an Item Hatch for loading the cart workshop.",
+      "description": "Make sixteen rails from six iron ingots, a stick, a wooden peg and a slab. Lay eight at the pithead. Install a Cart Assembler and an Item Hatch to load the cart workshop.",
       "criteria": [
         {
           "kind": "hint",
@@ -1429,6 +1446,11 @@
           "match": "create:item_hatch",
           "say": "Fit an Item Hatch"
         }
+      ],
+      "recipe_items": [
+        "minecraft:rail",
+        "create:cart_assembler",
+        "create:item_hatch"
       ]
     },
     "ring_twin_pours": {

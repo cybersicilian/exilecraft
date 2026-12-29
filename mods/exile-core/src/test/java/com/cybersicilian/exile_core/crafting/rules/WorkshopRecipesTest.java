@@ -52,6 +52,47 @@ class WorkshopRecipesTest {
     private WorkshopRecipes.Batch hand(String key) { return batch("test:" + key); }
     private WorkshopRecipes.Batch powered(String key) { return batch("exile_core:workshop/test/" + key); }
 
+    @Test void fitHubsAndScrewsByHandOrUseADrivenCrafter() {
+        add("gear", "exile_core:tin_gear", 1, " 0 /010/ 0 ", "#c:plates/tin", "#c:rods/tin");
+        add("chute", "create:chute", 4, "0/1/0", "#c:plates/iron", "#c:screws");
+        add("brass", "create_connected:brass_chute", 4, "0/1/0", "create:brass_sheet", "#c:screws");
+        add("bracket", "create:metal_bracket", 4, "111/020", "#c:plates/iron",
+                "#c:screws", "create:andesite_alloy");
+        apply(true);
+        for (String key : new String[]{"gear", "chute", "brass", "bracket"}) {
+            String tool = "#exile_core:tools/" + (key.equals("gear") ? "soft_mallets" : "screwdrivers");
+            assertEquals("exile_core:tool_shapeless", text(recipes.get("test:" + key).getAsJsonObject().get("type")));
+            assertTrue(hand(key).has(tool));
+            assertFalse(powered(key).has(tool));
+            assertEquals(hand(key).parts.size() - 1, powered(key).parts.size());
+            assertEquals(hand(key).count, powered(key).count);
+            assertTrue(powered(key).has(key.equals("gear") ? "#c:rods/tin" : "#c:screws"));
+        }
+    }
+
+    @Test void firstBasketFitsTheHandGrid() {
+        add("starter", "exile_core:basket", 1, "01/10", "#c:rods/wooden", "#exile_core:cordage");
+        add("withies", "exile_core:basket", 1, "00/00", "exile_wilderness:withy");
+        apply(true);
+        for (String key : new String[]{"starter", "withies"}) {
+            assertTrue(hand(key).has("#exile_core:cordage"));
+            assertEquals(4, hand(key).parts.size());
+        }
+    }
+
+    @Test void keepNeoForgeWoodenChestsAndTheirTrappedChestExclusion() {
+        var hopper = add("funnel", "minecraft:hopper", 1, "0 0/010/ 0 ", "#c:ingots/iron", "minecraft:chest");
+        JsonObject chest = new JsonObject();
+        chest.addProperty("type", "neoforge:difference");
+        chest.add("base", ingredient("#c:chests/wooden"));
+        chest.add("subtracted", ingredient("#c:chests/trapped"));
+        hopper.getAsJsonObject("key").add("1", chest);
+        apply(true);
+        assertTrue(hand("funnel").parts.contains(chest));
+        assertTrue(powered("funnel").parts.contains(chest));
+        assertTrue(hand("funnel").has("#c:plates/iron"));
+    }
+
     @Test void metalCostsCoverRemeltingAndShortcutsCannotSkipTheChest() {
         add("bucket", "minecraft:bucket", 1, "0 0/ 0 ", "minecraft:iron_ingot");
         add("bars", "minecraft:iron_bars", 16, "000/000", "minecraft:iron_ingot");
@@ -74,6 +115,27 @@ class WorkshopRecipesTest {
             assertEquals(6, powered(key).parts.size());
             assertFalse(hand(key).stone);
         }
+    }
+
+    @Test void hardwareMatchesItsStockAcrossStonecuttingOnlyProviders() {
+        add("bars", "tfmg:aluminum_bars", 4, null, "#c:ingots/aluminum");
+        add("ladder", "alloyed:steel_ladder", 2, null, "#c:plates/steel");
+        add("scaffold", "create:brass_scaffolding", 2, null, "#c:ingots/brass");
+        add("chain", "dndecor:large_netherite_chain", 1, null, "#c:ingots/netherite");
+        add("industrial", "createdeco:industrial_iron_bars", 16, "000/000", "createdeco:industrial_iron_ingot");
+        add("block", "dndecor:large_industrial_chain", 1, null, "create:industrial_iron_block");
+        add("other", "create:andesite_ladder", 2, null, "create:andesite_alloy");
+        apply(true);
+        assertTrue(hand("bars").has("#c:rods/aluminum"));
+        assertTrue(hand("ladder").has("#c:rods/steel"));
+        assertTrue(hand("scaffold").has("#c:rods/brass"));
+        assertTrue(hand("chain").has("#c:rods/netherite"));
+        assertTrue(hand("industrial").has("#c:rods/cast_iron"));
+        assertTrue(hand("block").has("#c:rods/iron"));
+        assertTrue(hand("other").has("#c:rods/iron"));
+        assertEquals(18, powered("bars").count);
+        assertTrue(powered("ladder").has("#c:plates/steel"));
+        assertFalse(powered("chain").has("#c:rods/netherite"));
     }
 
     @Test void generatedWoodsPreserveConditionsAndDirectUpgradesRequireTheHull() {

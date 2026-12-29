@@ -900,7 +900,7 @@
       "pillar": "fight",
       "parent": "steel",
       "required": false,
-      "icon": "minecraft:shield",
+      "icon": "tconstruct:plate_leggings",
       "title": "Take the Blow",
       "description": "Survive a mob hit worth at least three hearts while cutting the damage by half or more. A complete suit of steel plate also counts.",
       "criteria": [

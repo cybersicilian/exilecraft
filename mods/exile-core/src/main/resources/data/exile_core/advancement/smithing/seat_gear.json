@@ -1,0 +1,44 @@
+{
+  "parent": "exile_core:smithing/stock_press",
+  "display": {
+    "icon": {
+      "id": "exile_core:iron_gear"
+    },
+    "title": {
+      "translate": "exile_core.adv.smithing.seat_gear"
+    },
+    "description": {
+      "translate": "exile_core.adv.smithing.seat_gear.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "#c:gears/iron|#c:gears/copper|exile_core:*_gear",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:smithing/stock_press"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

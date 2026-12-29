@@ -117,7 +117,7 @@
       "frame": "goal",
       "icon": "create:mechanical_crafter",
       "title": "Mechanical crafters",
-      "description": "Make mechanical crafters at the workbench with electron tubes and brass casings. Place a crafter and connect shaft power. Build a grid of 21 to make a pair of crushing wheels.",
+      "description": "Power a grid of mechanical crafters. Let the drive seat a gear on its rod or bolt a chute together without a hand tool. A grid of 21 makes a pair of crushing wheels.",
       "criteria": [
         {
           "kind": "hint",
@@ -125,6 +125,12 @@
           "match": "create:mechanical_crafter",
           "say": "Place a mechanical crafter"
         }
+      ],
+      "recipe_items": [
+        "create:mechanical_crafter",
+        "exile_core:iron_gear",
+        "create:chute",
+        "create:crushing_wheel"
       ]
     },
     "bronze_upgrade": {
@@ -277,6 +283,220 @@
           "level": 99,
           "say": "Reach Engineering level 99"
         }
+      ]
+    },
+    "hull": {
+      "icon": "minecraft:oak_boat",
+      "title": "Launch a Boat",
+      "description": "Lash two sticks with cordage, fit a frame between two planks and close the bottom with three more planks. Use matching planks for the hull.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "#minecraft:boats",
+          "say": "Hold a boat or raft"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:oak_boat",
+        "exile_core:wooden_frame",
+        "exile_tinkers:cordage"
+      ]
+    },
+    "cargo": {
+      "parent": "hull",
+      "after": [
+        "hull"
+      ],
+      "icon": "minecraft:oak_chest_boat",
+      "title": "Cargo Afloat",
+      "description": "Fit a chest to a finished boat or raft. Use it to carry building supplies across the water.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "#minecraft:chest_boats",
+          "say": "Hold a boat or raft with a chest"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:oak_chest_boat",
+        "exile_core:oak_chest"
+      ]
+    },
+    "tracks": {
+      "icon": "minecraft:rail",
+      "title": "Set the Sleepers",
+      "description": "Lay six iron ingots down the sides. Set a peg, stick and wooden slab down the middle for sixteen rails. Place the first stretch.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "#exile_core:workshop/rails",
+          "say": "Lay a rail"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:rail",
+        "minecraft:oak_slab",
+        "exile_core:wooden_peg"
+      ]
+    },
+    "cart": {
+      "parent": "tracks",
+      "after": [
+        "tracks"
+      ],
+      "icon": "minecraft:minecart",
+      "title": "Fit an Axle",
+      "description": "Set two ingots on three iron sheets and pin an iron rod between two nuggets underneath. A mechanical crafter forms the cart from five iron ingots.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "minecraft:minecart|minecraft:*_minecart",
+          "say": "Hold a minecart"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:minecart",
+        "create:iron_sheet",
+        "createaddition:iron_rod"
+      ]
+    },
+    "freight": {
+      "parent": "cart",
+      "after": [
+        "cart"
+      ],
+      "icon": "minecraft:chest_minecart",
+      "title": "Freight by Rail",
+      "description": "Fit a chest to a finished minecart. Stop the cart beneath a chute to load it with supplies.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "minecraft:chest_minecart",
+          "say": "Hold a freight cart"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:chest_minecart",
+        "create:chute"
+      ]
+    },
+    "switch": {
+      "icon": "minecraft:lever",
+      "title": "A Hand Switch",
+      "description": "Peg a stick to cobblestone. Place the lever next to a powered rail or a lamp to control it by hand.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "#exile_core:workshop/levers",
+          "say": "Place a lever"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:lever",
+        "exile_core:wooden_peg"
+      ]
+    },
+    "contact": {
+      "parent": "switch",
+      "after": [
+        "switch"
+      ],
+      "icon": "minecraft:oak_pressure_plate",
+      "title": "Underfoot",
+      "description": "Set two planks over a peg and an iron nugget to make a pressure plate. Place it by a door so a footstep opens it.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "#exile_core:workshop/pressure_plates",
+          "say": "Place a pressure plate"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:oak_pressure_plate",
+        "minecraft:stone_pressure_plate"
+      ]
+    },
+    "note": {
+      "parent": "switch",
+      "after": [
+        "switch"
+      ],
+      "icon": "minecraft:note_block",
+      "title": "Sound the Signal",
+      "description": "Put redstone dust between two wooden frames. Add five planks and cordage. Place the note block beside your lever and tune it with Use.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "minecraft:note_block",
+          "say": "Place a note block"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:note_block",
+        "exile_core:wooden_frame"
+      ]
+    },
+    "play": {
+      "parent": "note",
+      "after": [
+        "note"
+      ],
+      "icon": "minecraft:jukebox",
+      "title": "A Record Player",
+      "description": "Fit an iron rod over a note block and an amethyst shard below it. Enclose the sides in six planks and place the jukebox.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "minecraft:jukebox",
+          "say": "Place a jukebox"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:jukebox",
+        "minecraft:note_block",
+        "createaddition:iron_rod"
+      ]
+    },
+    "woodwind": {
+      "icon": "immersive_melodies:flute",
+      "title": "A Simple Air",
+      "description": "Bind two sticks and a bone with cordage to make a flute. Hold it to play the first notes.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "immersive_melodies:flute",
+          "say": "Hold a flute"
+        }
+      ],
+      "recipe_items": [
+        "immersive_melodies:flute",
+        "exile_tinkers:cordage"
+      ]
+    },
+    "ensemble": {
+      "parent": "woodwind",
+      "after": [
+        "woodwind"
+      ],
+      "icon": "immersive_melodies:lute",
+      "title": "Play Together",
+      "description": "String a framed wooden lute with steel wire, stretch leather over a frame for a drum, or bend brass around a rod for a triangle.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "immersive_melodies:lute|immersive_melodies:tiny_drum|immersive_melodies:triangle",
+          "say": "Hold a lute, drum or triangle"
+        }
+      ],
+      "recipe_items": [
+        "immersive_melodies:lute",
+        "immersive_melodies:tiny_drum",
+        "immersive_melodies:triangle"
       ]
     }
   }

@@ -261,7 +261,7 @@
   },
   "ars_nouveau:archwood_slab": {
     "recipe": "ars_nouveau:archwood_slab",
-    "hint": "Set 3 Archwood planks in a row for 6 slabs. Keep the full set for the Resonance Jar."
+    "hint": "Saw 2 Archwood planks into 4 slabs. Make two batches for the Resonance Jar."
   },
   "ars_nouveau:blue_archwood_log": {
     "action": "fell",
@@ -1266,7 +1266,7 @@
   },
   "create:basin": {
     "recipe": "create:crafting/kinetics/basin",
-    "hint": "Set 5 andesite alloy in a shallow U. Use a basin below a press for blocks or a mixer for alloys."
+    "hint": "Set 5 andesite alloy in a shallow U. Press blocks or mix alloys above it. Set a Keeper’s Crucible against the basin for Act 5 and later fluid alloys."
   },
   "create:blaze_burner": {
     "recipe": "create:crafting/kinetics/blaze_burner_from_coal",
@@ -1309,7 +1309,7 @@
   },
   "create:chute": {
     "recipe": "create:crafting/kinetics/chute",
-    "hint": "Put screws between 2 iron sheets for 4 chutes. One iron rod makes 4 sets of screws."
+    "hint": "Use a screwdriver to tighten screws between 2 iron sheets for 4 chutes. A mechanical crafter fits the same parts without the tool."
   },
   "create:cinder_flour": {
     "recipe": "create:crushing/netherrack",
@@ -1414,7 +1414,7 @@
   },
   "create:iron_sheet": {
     "recipe": "create:pressing/iron_ingot",
-    "hint": "Set an iron ingot on a depot under a turning press. Take the sheet once the ram lifts."
+    "hint": "Beat a cold iron ingot on the stone anvil with 6 hammer blows. For steady production, set it on a depot under a turning Mechanical Press."
   },
   "create:item_vault": {
     "recipe": "create:crafting/kinetics/item_vault",
@@ -1584,7 +1584,7 @@
   },
   "createaddition:copper_rod": {
     "recipe": "createaddition:rolling/copper_ingot",
-    "hint": "Roll one copper ingot into 2 rods. The connector recipe needs three."
+    "hint": "File one copper ingot for one rod, or roll it for 2. The connector needs 3 rods."
   },
   "createaddition:copper_spool": {
     "recipe": "createaddition:crafting/copper_spool",
@@ -1592,7 +1592,7 @@
   },
   "createaddition:copper_wire": {
     "recipe": "createaddition:rolling/copper_plate",
-    "hint": "Clamp a copper plate and pull the side of the vise 5 times for 2 wires, or roll the plate."
+    "hint": "Cut one copper sheet with wire cutters for one wire. Pull the sheet through a vise 5 times or run it through the rolling mill for 2."
   },
   "createaddition:electric_motor": {
     "recipe": "createaddition:mechanical_crafting/electric_motor",
@@ -1608,11 +1608,11 @@
   },
   "createaddition:electrum_wire": {
     "recipe": "createaddition:rolling/electrum_plate",
-    "hint": "Roll an electrum sheet into 2 wires. A linear motor takes 3."
+    "hint": "Cut a sheet of electrum for one wire or roll it for 2. A linear motor takes 3."
   },
   "createaddition:iron_rod": {
-    "recipe": "createaddition:rolling/iron_ingot",
-    "hint": "Clamp one iron ingot in the Bench Vise. Pull the side plate 5 times with an empty hand for 2 rods."
+    "recipe": "exile_core:stock/hand/rod/iron",
+    "hint": "File an iron ingot for one rod. For 2 rods, clamp the ingot in the Bench Vise and pull 5 times, or feed it into a rolling mill."
   },
   "createaddition:rolling_mill": {
     "recipe": "createaddition:crafting/rolling_mill",
@@ -1812,7 +1812,7 @@
   },
   "exile_core:bench_vise": {
     "recipe": "exile_core:bench_vise",
-    "hint": "Set 4 copper ingots and a wooden rod over 3 cobblestones. Make a second vise to build the Drawing Bench."
+    "hint": "Set 4 copper ingots and a stick over 3 cobblestones. Clamp an ingot or sheet and pull the side plate 5 times to draw 2 rods or wires."
   },
   "exile_core:beryl_crystal": {
     "action": "mine",
@@ -1840,7 +1840,7 @@
   },
   "exile_core:brass_wire": {
     "recipe": "exile_core:metal_family/wire/brass",
-    "hint": "Roll a brass plate for 2 lengths. Make brass by mixing copper with zinc under heat."
+    "hint": "Snip a brass sheet with wire cutters for one wire, or roll it for 2. Mix copper and zinc under heat for brass."
   },
   "exile_core:brine_bucket": {
     "action": "mix",
@@ -1861,7 +1861,7 @@
   },
   "exile_core:bronze_gear": {
     "recipe": "exile_core:metal_family/gear/bronze",
-    "hint": "Fit 4 bronze sheets around a bronze rod. Mix copper with tin and roll an ingot into rods."
+    "hint": "Seat a bronze rod in 4 bronze sheets with a soft mallet. Mechanical crafters fit the same parts without the mallet."
   },
   "exile_core:bronze_machine_core": {
     "recipe": "exile_core:bronze_machine_core",
@@ -1869,11 +1869,11 @@
   },
   "exile_core:bronze_rod": {
     "recipe": "exile_core:metal_family/rod/bronze",
-    "hint": "Roll a bronze ingot into 2 rods. The Annealing Rack uses 4 rods."
+    "hint": "File a bronze ingot for one rod. A vise or rolling mill draws 2 from the same ingot."
   },
   "exile_core:bronze_wire": {
     "recipe": "exile_core:metal_family/wire/bronze",
-    "hint": "Roll a bronze sheet for 2 lengths. Make bronze by mixing copper with tin under heat."
+    "hint": "Snip a bronze sheet with wire cutters for one wire. A vise or rolling mill draws 2 from the same sheet."
   },
   "exile_core:cast_iron_bricks": {
     "recipe": "exile_core:metal_family/bricks/cast_iron",
@@ -1972,7 +1972,7 @@
   },
   "exile_core:lead_gear": {
     "recipe": "exile_core:metal_family/gear/lead",
-    "hint": "Press 4 lead ingots into plates. Arrange them around a rolled lead rod."
+    "hint": "Seat a lead rod in 4 lead sheets with a soft mallet. Mechanical crafters fit the same parts without the mallet."
   },
   "exile_core:lead_glass": {
     "recipe": "exile_core:laser/lead_glass",
@@ -1983,11 +1983,11 @@
   },
   "exile_core:lead_rod": {
     "recipe": "exile_core:metal_family/rod/lead",
-    "hint": "Roll a lead ingot into 2 rods. Keep one for the impeller shaft."
+    "hint": "File a lead ingot for one rod. A vise or rolling mill draws 2 from the same ingot."
   },
   "exile_core:lead_wire": {
     "recipe": "exile_core:metal_family/wire/lead",
-    "hint": "Press lead into a sheet and roll the sheet into 2 lengths of wire."
+    "hint": "Snip a lead sheet with wire cutters for one wire. A vise or rolling mill draws 2 from the same sheet."
   },
   "exile_core:logic_gate_lamp": {
     "recipe": "exile_core:wiring/logic_gate_lamp",
@@ -2083,15 +2083,15 @@
   },
   "exile_core:silver_gear": {
     "recipe": "exile_core:metal_family/gear/silver",
-    "hint": "Press 4 silver plates and set them around a rolled silver rod."
+    "hint": "Seat a silver rod in 4 silver sheets with a soft mallet. Mechanical crafters fit the same parts without the mallet."
   },
   "exile_core:silver_rod": {
     "recipe": "exile_core:metal_family/rod/silver",
-    "hint": "Pass a silver ingot through the rolling mill for 2 rods."
+    "hint": "File a silver ingot for one rod. A vise or rolling mill draws 2 from the same ingot."
   },
   "exile_core:silver_wire": {
     "recipe": "exile_core:metal_family/wire/silver",
-    "hint": "Press silver into a sheet and roll the sheet into 2 lengths of wire."
+    "hint": "Snip a silver sheet with wire cutters for one wire. A vise or rolling mill draws 2 from the same sheet."
   },
   "exile_core:starglass": {
     "action": "mine",
@@ -2111,7 +2111,7 @@
   },
   "exile_core:steel_gear": {
     "recipe": "exile_core:metal_family/gear/steel",
-    "hint": "Fit 4 pressed steel sheets around a Steel Rod."
+    "hint": "Seat a steel rod in 4 steel sheets with a soft mallet. Mechanical crafters fit the same parts without the mallet."
   },
   "exile_core:steel_grate": {
     "recipe": "exile_core:metal_family/grate/steel",
@@ -2123,7 +2123,7 @@
   },
   "exile_core:steel_rod": {
     "recipe": "exile_core:metal_family/rod/steel",
-    "hint": "Roll 1 steel ingot into 2 Steel Rods. Use one as the axle of a Steel Gear."
+    "hint": "File a steel ingot for one rod. A vise or rolling mill draws 2 from the same ingot."
   },
   "exile_core:steel_tiles": {
     "recipe": "exile_core:metal_family/tiles/steel",
@@ -2158,7 +2158,7 @@
       "minecraft:stick",
       "tconstruct:small_blade"
     ],
-    "hint": "Sneak and lay down a stick. Cycle to pegs before cutting. Whittle four with a blade, or feed the stick to a Mechanical Saw."
+    "hint": "Sneak and lay down a stick. Cycle to pegs and whittle 4 with a knife. A hand saw cuts 2 pegs from a stick and a Mechanical Saw cuts 4."
   },
   "exile_core:workbench": {
     "recipe": "exile_core:station/workbench",
@@ -2222,6 +2222,17 @@
   "exile_tinkers:cordage": {
     "recipe": "exile_tinkers:act0/cordage",
     "hint": "Twist 3 plant fibres at the stump for one cordage. Two rushes also work."
+  },
+  "exile_tinkers:file": {
+    "action": "fit",
+    "hint": "Fit a small blade, binding and handle at the stump. Cycle to File. File an ingot for one rod or a metal rod for 2 sets of screws.",
+    "requires": [
+      "tconstruct:small_blade",
+      "tconstruct:tool_binding",
+      "tconstruct:tool_handle",
+      "exile_core:oak_crafting_stump",
+      "exile_tinkers:loose_stone"
+    ]
   },
   "exile_tinkers:green_gem_powder": {
     "recipe": "exile_core:milling/green_gem_powder",
@@ -2432,7 +2443,7 @@
   },
   "goety:shade_stone_slab": {
     "recipe": "goety:shade/shade_stone_slab",
-    "hint": "Lay 3 Shade Stone in a row to cut 6 slabs."
+    "hint": "Cut Shade Stone with a chisel or at the Mason Table for 2 slabs."
   },
   "goety:totem_of_roots": {
     "recipe": "goety:totem_of_roots",
@@ -2704,7 +2715,7 @@
   },
   "minecraft:brick_wall": {
     "recipe": "minecraft:brick_wall",
-    "hint": "Fill 2 rows with 6 brick blocks for 6 wall sections. Use a wall section wherever the mounting plan calls for one."
+    "hint": "Set 4 brick blocks, 2 brick slabs and a clay ball with a chisel for 6 wall sections."
   },
   "minecraft:bricks": {
     "recipe": "minecraft:bricks",
@@ -2712,7 +2723,7 @@
   },
   "minecraft:bucket": {
     "recipe": "minecraft:bucket",
-    "hint": "Arrange 3 iron ingots in a V. Centre an iron rod above the rim. Draw 2 rods from an ingot at the Bench Vise. Mechanical Crafters can fold the handle directly."
+    "hint": "Bend an iron rod over 3 ingots in a V. File an ingot for one rod or draw 2 at a vise. Mechanical crafters can fold the handle from the 3 ingots."
   },
   "minecraft:cactus": {
     "action": "gather",
@@ -3138,11 +3149,11 @@
   },
   "minecraft:oak_fence": {
     "recipe": "minecraft:oak_fence",
-    "hint": "Set 2 sticks between 4 oak planks for 3 fences. Four batches cover the 10 stakes and posts of the Fish Weir."
+    "hint": "Flank an oak plank with sticks in the top and bottom rows. Put a peg at each end of the middle row for 4 fences. Three batches cover the 10 posts of the Fish Weir."
   },
   "minecraft:oak_fence_gate": {
     "recipe": "minecraft:oak_fence_gate",
-    "hint": "Fill a 2 by 3 grid with 2 oak planks down the middle and 4 sticks on the sides."
+    "hint": "Lay a rope hinge, oak plank and peg above a second hinge, frame and oak plank."
   },
   "minecraft:oak_log": {
     "action": "fell",
@@ -3154,15 +3165,15 @@
   },
   "minecraft:oak_slab": {
     "recipe": "minecraft:oak_slab",
-    "hint": "Lay 3 oak planks in a row for 6 slabs. Save one for the Windmill Bearing."
+    "hint": "Use a hand saw with 2 oak planks for 4 slabs. A Mechanical Saw cuts 2 slabs per plank. Save one for the Windmill Bearing."
   },
   "minecraft:oak_stairs": {
     "recipe": "minecraft:oak_stairs",
-    "hint": "Set 6 oak planks in a stair shape for 4 stairs. Three finish the Windmill ridge."
+    "hint": "Pin 3 oak planks to a wooden frame with 2 pegs for 4 stairs. A Mechanical Saw cuts 1 stair per plank. Three finish the Windmill ridge."
   },
   "minecraft:oak_trapdoor": {
     "recipe": "minecraft:oak_trapdoor",
-    "hint": "Lay 6 oak planks in two rows for 2 trapdoors. Use them as greenhouse vents."
+    "hint": "Set a wooden frame between 2 rope hinges. Place 2 oak planks beside the upper hinge and frame for 1 trapdoor."
   },
   "minecraft:obsidian": {
     "action": "cool",
@@ -3205,7 +3216,7 @@
   },
   "minecraft:polished_blackstone_slab": {
     "recipe": "minecraft:polished_blackstone_slab",
-    "hint": "Line up 3 polished blackstone blocks for 6 slabs."
+    "hint": "Cut a polished blackstone block with a chisel or at the Mason Table for 2 slabs."
   },
   "minecraft:polished_deepslate": {
     "recipe": "minecraft:polished_deepslate",
@@ -3249,7 +3260,7 @@
   },
   "minecraft:purpur_slab": {
     "recipe": "minecraft:purpur_slab",
-    "hint": "Line up 3 purpur blocks at a stump for 6 slabs."
+    "hint": "Cut a purpur block with a chisel or at the Mason Table for 2 slabs."
   },
   "minecraft:quartz": {
     "action": "mine",
@@ -3261,7 +3272,7 @@
   },
   "minecraft:quartz_slab": {
     "recipe": "minecraft:quartz_slab",
-    "hint": "Lay 3 quartz blocks in a row for 6 slabs.",
+    "hint": "Cut a quartz block with a chisel or at the Mason Table for 2 slabs.",
     "choose": [
       "minecraft:quartz_block"
     ]
@@ -3338,7 +3349,7 @@
   },
   "minecraft:smooth_stone_slab": {
     "recipe": "minecraft:smooth_stone_slab",
-    "hint": "Cut a row of 3 smooth stone into 6 slabs."
+    "hint": "Cut a smooth stone block with a chisel or at the Mason Table for 2 slabs."
   },
   "minecraft:snow_block": {
     "recipe": "minecraft:snow_block",
@@ -3362,11 +3373,11 @@
   },
   "minecraft:spruce_fence": {
     "recipe": "minecraft:spruce_fence",
-    "hint": "Flank 2 sticks with 4 spruce planks for 3 fences."
+    "hint": "Flank a spruce plank with sticks in the top and bottom rows. Put a peg at each end of the middle row for 4 fences."
   },
   "minecraft:spruce_fence_gate": {
     "recipe": "minecraft:spruce_fence_gate",
-    "hint": "Flank 2 spruce planks with 4 sticks. Fit the gate where the animal enters."
+    "hint": "Lay a rope hinge, spruce plank and peg above a second hinge, frame and spruce plank."
   },
   "minecraft:spruce_log": {
     "action": "fell",
@@ -3378,15 +3389,15 @@
   },
   "minecraft:spruce_slab": {
     "recipe": "minecraft:spruce_slab",
-    "hint": "Set 3 spruce planks in a straight row for 6 slabs."
+    "hint": "Use a hand saw with 2 spruce planks for 4 slabs. A Mechanical Saw cuts 2 slabs per plank."
   },
   "minecraft:spruce_stairs": {
     "recipe": "minecraft:spruce_stairs",
-    "hint": "Arrange 6 spruce planks in a stair pattern for 4 stairs. Put them along the roof of the Grain Silo."
+    "hint": "Pin 3 spruce planks to a wooden frame with 2 pegs for 4 stairs. A Mechanical Saw cuts 1 stair per plank. Use them on the Grain Silo roof."
   },
   "minecraft:spruce_trapdoor": {
     "recipe": "minecraft:spruce_trapdoor",
-    "hint": "Lay 6 spruce planks in two rows for 2 trapdoors. Keep one for the silo."
+    "hint": "Set a wooden frame between 2 rope hinges. Place 2 spruce planks beside the upper hinge and frame for 1 trapdoor."
   },
   "minecraft:spyglass": {
     "recipe": "minecraft:spyglass",
@@ -3859,7 +3870,10 @@
   },
   "satiscraftory:screws": {
     "recipe": "satiscraftory:screws",
-    "hint": "Work one iron rod into 4 sets of screws at a stump."
+    "hint": "File a metal rod for 2 sets of screws. For 4 sets, clamp the rod in a Bench Vise and file it 4 times, or feed it to a Mechanical Saw.",
+    "choose": [
+      "createaddition:iron_rod"
+    ]
   },
   "simulated:redstone_magnet": {
     "recipe": "simulated:redstone_magnet",

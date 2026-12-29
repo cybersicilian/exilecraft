@@ -1,0 +1,30 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:wooden_pressure_plates",
+    "minecraft:stone_pressure_plate",
+    "minecraft:polished_blackstone_pressure_plate",
+    "minecraft:heavy_weighted_pressure_plate",
+    "minecraft:light_weighted_pressure_plate",
+    {
+      "id": "framedblocks:framed_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "framedblocks:framed_stone_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "framedblocks:framed_obsidian_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "framedblocks:framed_gold_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "framedblocks:framed_iron_pressure_plate",
+      "required": false
+    }
+  ]
+}

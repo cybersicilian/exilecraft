@@ -881,7 +881,7 @@
       "pillar": "power",
       "parent": "clean_room",
       "required": false,
-      "icon": "minecraft:hopper_minecart",
+      "icon": "exile_core:oak_chest",
       "title": "Clean Delivery",
       "description": "Move goods from outside into a clean room. Crouch and mark two closed stores of the same goods with paper, source first, eight blocks apart or farther. Or place a diesel engine to power your works.",
       "criteria": [

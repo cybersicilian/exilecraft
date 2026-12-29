@@ -16,7 +16,17 @@
     "exile_core:smithing/trip_hammer",
     "exile_core:smithing/starsteel",
     "exile_core:smithing/enderite",
-    "exile_core:smithing/masterwork"
+    "exile_core:smithing/masterwork",
+    "exile_core:smithing/rods",
+    "exile_core:smithing/screws",
+    "exile_core:smithing/fasten",
+    "exile_core:smithing/pail",
+    "exile_core:smithing/links",
+    "exile_core:smithing/stock_press",
+    "exile_core:smithing/cut_wire",
+    "exile_core:smithing/seat_gear",
+    "exile_core:smithing/vise",
+    "exile_core:smithing/draw_bench"
   ],
   "required": [
     "exile_core:smithing/cast",
@@ -34,7 +44,17 @@
     "exile_core:smithing/trip_hammer",
     "exile_core:smithing/starsteel",
     "exile_core:smithing/enderite",
-    "exile_core:smithing/masterwork"
+    "exile_core:smithing/masterwork",
+    "exile_core:smithing/rods",
+    "exile_core:smithing/screws",
+    "exile_core:smithing/fasten",
+    "exile_core:smithing/pail",
+    "exile_core:smithing/links",
+    "exile_core:smithing/stock_press",
+    "exile_core:smithing/cut_wire",
+    "exile_core:smithing/seat_gear",
+    "exile_core:smithing/vise",
+    "exile_core:smithing/draw_bench"
   ],
   "notes": {},
   "flags": {},

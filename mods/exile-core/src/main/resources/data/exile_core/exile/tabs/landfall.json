@@ -146,7 +146,11 @@
     "exile_core:landfall/mill_coop",
     "exile_core:landfall/frame_gravel_riddle",
     "exile_core:landfall/harvest",
-    "exile_core:landfall/supper"
+    "exile_core:landfall/supper",
+    "exile_core:landfall/hand_file",
+    "exile_core:landfall/rope_hinge",
+    "exile_core:landfall/ladder",
+    "exile_core:landfall/bowl"
   ],
   "required": [
     "exile_core:landfall/turning",

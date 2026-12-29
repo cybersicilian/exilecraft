@@ -13,6 +13,31 @@ Core sockets sleep while their limb is missing. A piston increases force or stri
 a clockwork hand speeds work and a shock absorber softens landings. Each fitting
 uses the existing injury curve and the same payment choices as flaw removal.
 
+## Hand Tools and Shared Stock (#3830)
+
+Use the same part for the same job across the hand grid, work surfaces and powered machines.
+A wooden peg is the dowel. Stock of one metal and form stacks together. Keep different metals,
+decorative bolts, placed shafts, reinforcing bar and insulated cable distinct. Existing rods
+remain valid inputs by tag. Almost Unified, casting tables and machine outputs must agree on
+the visible item. Suppress duplicate recipes before output substitution, including the stock
+recipes of the Electrodynamics dependency.
+
+| Stock | Hand Grid | With Equipment |
+| --- | --- | --- |
+| Wooden Pegs | Saw a stick for 2 | Whittle 4 with a knife or saw 4 under power |
+| Metal Rods | File one ingot for 1 | Draw 2 at a vise or roll 2. Saw aluminium for rods so the mill can still roll airframe sheet. |
+| Wire | Cut one sheet for 1 | Draw or roll 2 per sheet |
+| Screws | File one metal rod for 2 sets | File 4 sets at the vise or cut 4 on a powered saw |
+| Metal Gears | Seat a rod in 4 matching plates with a soft mallet | A driven crafter seats the hub. Casting takes 360 mB. |
+| Chutes and Brackets | Tighten the fasteners with a screwdriver | A driven crafter works the same parts directly |
+
+The vise is optional. The Ledger follows stock into a useful assembly, regardless of the
+tool or machine that produced it. Hand-tool practice, the vise and the drawing bench have
+their own branches. New lessons do not open or close acts. The working definitions live in
+`tools/progression/workshop_stock.py`, `tools/advancements/tabs` and `WorkshopParts`.
+Run both workshop test modules and the `handToolsAndPoweredStockAgree` GameTest alongside
+the construction and fabrication checks.
+
 ## Workshop Fabrication (#3825)
 
 Work from the product and the material a recipe actually consumes. Apply the workshop rules

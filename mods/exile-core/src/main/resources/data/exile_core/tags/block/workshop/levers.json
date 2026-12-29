@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:lever",
+    {
+      "id": "create:analog_lever",
+      "required": false
+    },
+    {
+      "id": "framedblocks:framed_lever",
+      "required": false
+    }
+  ]
+}

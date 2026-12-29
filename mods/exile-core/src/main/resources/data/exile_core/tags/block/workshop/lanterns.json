@@ -1,0 +1,71 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:lantern",
+    "minecraft:soul_lantern",
+    {
+      "id": "framedblocks:framed_lantern",
+      "required": false
+    },
+    {
+      "id": "framedblocks:framed_soul_lantern",
+      "required": false
+    },
+    {
+      "id": "mcwlights:bell_lantern",
+      "required": false
+    },
+    {
+      "id": "mcwlights:bell_wall_lantern",
+      "required": false
+    },
+    {
+      "id": "mcwlights:chain_lantern",
+      "required": false
+    },
+    {
+      "id": "mcwlights:chain_wall_lantern",
+      "required": false
+    },
+    {
+      "id": "mcwlights:covered_lantern",
+      "required": false
+    },
+    {
+      "id": "mcwlights:covered_wall_lantern",
+      "required": false
+    },
+    {
+      "id": "mcwlights:cross_lantern",
+      "required": false
+    },
+    {
+      "id": "mcwlights:cross_wall_lantern",
+      "required": false
+    },
+    {
+      "id": "mcwlights:festive_lantern",
+      "required": false
+    },
+    {
+      "id": "mcwlights:festive_wall_lantern",
+      "required": false
+    },
+    {
+      "id": "mcwlights:striped_lantern",
+      "required": false
+    },
+    {
+      "id": "mcwlights:striped_wall_lantern",
+      "required": false
+    },
+    {
+      "id": "mcwlights:tavern_lantern",
+      "required": false
+    },
+    {
+      "id": "mcwlights:tavern_wall_lantern",
+      "required": false
+    }
+  ]
+}

@@ -9,11 +9,28 @@ final class Fabrication {
     private Fabrication() {}
 
     private static final Set<String> DRAWN = Set.of("iron", "copper", "gold", "brass", "bronze",
-            "cast_iron", "lead", "silver", "steel", "tin", "zinc");
+            "cast_iron", "lead", "silver", "steel", "tin", "zinc", "electrum", "aluminum", "netherite");
 
     private static String rod(String stock) {
-        String metal = stock.replace("#c:ingots/", "").replace("minecraft:", "").replace("_ingot", "");
+        // Recipes can still carry Create Deco's old name before Almost Unified
+        // folds industrial ingots and sheets into cast iron. Its block is distinct.
+        String metal = switch (stock) {
+            case "createdeco:industrial_iron_ingot", "#c:ingots/industrial_iron",
+                 "#c:plates/industrial_iron" -> "cast_iron";
+            default -> stock.replace("#c:ingots/", "").replace("#c:plates/", "")
+                    .replace("minecraft:", "").replace("_ingot", "");
+        };
         return DRAWN.contains(metal) ? "#c:rods/" + metal : null;
+    }
+
+    private static boolean woodenChest(Batch b) {
+        // NeoForge accepts wooden chests except trapped ones. Keep its full
+        // ingredient in both recipes, including the exclusion and modded woods.
+        var chest = b.stock.get(1);
+        if (chest instanceof com.google.gson.JsonObject o
+                && FittedRecipes.text(o.get("type")).equals("neoforge:difference")) chest = o.get("base");
+        String input = FittedRecipes.id(chest);
+        return input.equals("minecraft:chest") || input.equals("#c:chests/wooden");
     }
 
     static boolean fit(Batch b) {
@@ -24,14 +41,18 @@ final class Fabrication {
             // products that have no ordinary crafting recipe (Create, TFMG, DnDecor).
             if (out.endsWith("_pressure_plate")) return true;
             if (out.startsWith("createdeco:") && out.endsWith("_hull")) return true;
+            String stockRod = rod(raw);
             if (out.endsWith("_bars")) {
                 if (out.startsWith("createdeco:")) return true; // also supplied as a six-ingot grid
+                if (stockRod != null) return b.with(stockRod).batch(16).pair("X0X/0 0/X0X", "000/ 0 /0 0");
                 return b.batch(16).pair("0N0/0 0/0N0", "000/ 0 /0 0");
             }
-            if (out.endsWith("_ladder")) return b.batch(6).pair("0R0/ R / 0 ", "0 0/  0");
-            if (out.endsWith("_scaffolding")) return b.batch(4).pair("0L0/R R", "0 0");
+            // Use iron supports only for stock without its own workable rod.
+            String support = stockRod == null ? "#c:rods/iron" : stockRod;
+            if (out.endsWith("_ladder")) return b.with(support).batch(6).pair("0X0/ X / 0 ", "0 0/  0");
+            if (out.endsWith("_scaffolding")) return b.with(support).batch(4).pair("0L0/X X", "0 0");
             if (out.startsWith("dndecor:large_") && out.endsWith("_chain"))
-                return b.pair(" R / 0 / R ", "0 / 0");
+                return b.with(support).pair(" X / 0 / X ", "0 / 0");
             if (out.equals("copycats:copycat_shaft")) return b.batch(8).pair("0K0", "0 0/ K ");
             if (out.equals("create:ornate_iron_window")) return b.pair("0G/JJ", "0G");
             return false;
@@ -54,7 +75,7 @@ final class Fabrication {
                 return b.pair(" R /I I/ I ", "I I/ I ");
             case "minecraft:hopper":
                 // Quark can also supply a hopper from logs alone. Keep one chest-based route.
-                if (!b.shape(2, 6) || !b.has("minecraft:chest")) return true;
+                if (!b.shape(2, 6) || !woodenChest(b)) return true;
                 return b.pair("B B/I1I/ B ", "I I/I1I/ I ");
             case "minecraft:minecart":
                 return b.pair("I I/BBB/NRN", "I I/III");

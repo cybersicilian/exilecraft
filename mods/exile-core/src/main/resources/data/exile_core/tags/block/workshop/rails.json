@@ -1,0 +1,30 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:rails",
+    {
+      "id": "create:controller_rail",
+      "required": false
+    },
+    {
+      "id": "alexscaves:magnetic_levitation_rail",
+      "required": false
+    },
+    {
+      "id": "framedblocks:framed_fancy_rail",
+      "required": false
+    },
+    {
+      "id": "framedblocks:framed_fancy_powered_rail",
+      "required": false
+    },
+    {
+      "id": "framedblocks:framed_fancy_activator_rail",
+      "required": false
+    },
+    {
+      "id": "framedblocks:framed_fancy_detector_rail",
+      "required": false
+    }
+  ]
+}

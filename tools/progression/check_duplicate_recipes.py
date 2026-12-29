@@ -124,6 +124,10 @@ def load_ours(recipes, tags, mods):
             if j.get("replace"):
                 tags[tag] = set()
             tags[tag].update(v for v in vals if isinstance(v, str))
+            # NeoForge can subtract a specific entry from a shared tag, e.g.
+            # structural rebar from the otherwise threadable steel rods.
+            for entry in j.get("remove", []):
+                tags[tag].discard(entry if isinstance(entry, str) else entry.get("id"))
     return origin
 
 
@@ -221,7 +225,7 @@ def station(r):
         return t
     if "pattern" in r and "key" in r:
         return "grid" if ("craft" in t or "shaped" in t) else None
-    if isinstance(r.get("ingredients"), list) and "crafting" in t:
+    if isinstance(r.get("ingredients"), list) and ("crafting" in t or t == "exile_core:tool_shapeless"):
         return "grid"
     if t in COOKING:
         return t
