@@ -26,6 +26,10 @@ class MaterialNames(unittest.TestCase):
         self.assertEqual(len(labels), 10)
         self.assertNotIn(names("goety")["block.goety.rotten_chest"], labels)
 
+    def test_pixie_dust_names_distinguish_the_sources(self):
+        self.assertEqual(names("botania")["item.botania.pixie_dust"], "Resonant Pixie Dust")
+        self.assertEqual(names("iceandfire")["item.iceandfire.pixie_dust"], "Village Pixie Dust")
+
     def test_sapling_pair(self):
         tinker = names("tconstruct")
         sapling = tinker["block.tconstruct.sky_slime_sapling"]

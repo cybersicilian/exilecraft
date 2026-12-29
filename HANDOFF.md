@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 16:19 MST, by codex-mcp-client: #3709 Reject 32-byte faces. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 16:26 MST, by codex-mcp-client: Verified all 250 large recipe pairs and 99 fitting bindings (#700). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,13 +64,13 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-**2026-12-29 · [Crafting Grid Progression #700](docs/progression/design-calls-big-grids.md#machinery-and-assemblies)** · 140 recipes for 138 items now span 4, 5 or 6 cells. All 250 hand and powered pairs match. The three bench upgrades still fit the preceding grids. The next combined play check belongs to [#3798](https://github.com/cybersicilian/exilecraft/issues/3798).
+**2026-12-29 · [Crafting Grid Progression #700](docs/progression/design-calls-big-grids.md#machinery-and-assemblies)** · 140 recipes for 138 items now use the larger grids. All 250 hand and powered pairs, three bench upgrades and 99 fitting bindings passed. Put specific Ledger rows after defaults so the RBMK Console keeps its station. Combined play is with [#3798](https://github.com/cybersicilian/exilecraft/issues/3798).
 
 **2026-12-29 · Hand Tools and Shared Stock [#3830](https://github.com/cybersicilian/exilecraft/issues/3830)** · A hand saw cuts pegs, a file shapes rods and screws, and cutters make wire. The vise is optional. Casting and machines share stock across mods. The Ledger adds 47 optional steps with unchanged act gates. Source checks only. Combined pack checks remain with #3798.
 
 **2026-12-29 · [Machine Controls](docs/multiblock-look-and-panels.md#part-2--machine-controls) [#3821](https://github.com/cybersicilian/exilecraft/issues/3821)** · Dusk controls and Tinkers wells. Ports use live machine storage. Panel v3 needs matching sides. Checked 90 layouts in four rotations offline. Paired play remains with #3798.
 
-**2026-12-29 · [Material Names #3751](https://github.com/cybersicilian/exilecraft/issues/3751)** · 155 names changed, 122 already matched. Apple pressing prefers enabled Quark with Fruits Delight fallback. Keep 67 Review rows pending in Composite `o-4421ddc3c2ad`. Check both outcomes on #3798. [Press index #3229](https://github.com/cybersicilian/exilecraft/issues/3229) still has the same 23 differences.
+**2026-12-29 · [Materials #3751](https://github.com/cybersicilian/exilecraft/issues/3751)** · All 3,361 approved. 157 English names changed, 122 matched. Quark apple press with Fruits Delight fallback. Plain candles exclude Amberwax. Nine Botania recipes require Resonant Pixie Dust. Index passed. Check both sides in #3798. See Composite `o-2857af3a4aa1` and [press index #3229](https://github.com/cybersicilian/exilecraft/issues/3229).
 
 **2026-12-29 · [Item Tooltips #3831](https://github.com/cybersicilian/exilecraft/issues/3831)** · Dusk item cards place rarity gems and one Alt key below the wrapped name. Focused Java 21 checks and an offline scale-3 preview passed. Client check pending.
 
@@ -531,19 +531,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- **2026-12-29 16:19 MST** · codex-mcp-client · `h-d9973f` — #3709 Reject 32-byte faces. **Next:** Measure play after #3750.
-- **2026-12-29 16:13 MST** · codex-mcp-client · `h-51c6fc` — Both profiles release idle Ars Nouveau Sky Weave depth once per target under Effect Buffer Memory (#3709 #3798). **Next:** Release owner to verify first view and return with Iris, frame times and 8 GB Windows memory.
-- **2026-12-29 16:03 MST** · codex-mcp-client · `h-829346` — #3823 eleven quests 6428b5b3a. **Next:** Check .10 city art, shop boundary, performance and paired play.
-- **2026-12-29 15:53 MST** · codex-mcp-client · `h-f024e7` — Shared Dusk instruments, Tinkers slots and automation (#3821). **Next:** Check both sides in #3798. **Issues:** opened #3821.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-29 15:53 MST** · codex-mcp-client · `h-31bbdc` — Public market names live. **Next:** Retain labels in the paired game and viewer release under #3798.
-- **2026-12-29 15:42 MST** · codex-mcp-client · `h-2fb4c3` — Expanded 140 small crafting paths for 138 Exilecraft items (#700), with 25 Workbench, 43 Engineering Bench and 72 Grand Assembly Table recipes. **Next:** The full indexed comparison is queued.
-- **2026-12-29 15:17 MST** · codex-mcp-client · `h-1aa161` — #3709 Checked 282 embedded archives. **Next:** Verify play after #3750.
-- **2026-12-29 15:12 MST** · codex-mcp-client · `h-afdbaf` — Almanac walking routes 861d6a83b7 (#3737). **Next:** At #3798 deploy Worker before exporter and verify a road detour.
-- **2026-12-29 15:06 MST** · codex-mcp-client · `h-6e6e3b` — Reduced repeated Accessories sorting allocations on both profiles (#3709 #3798). **Next:** Check Create goggles, backtank depletion, restricted slot changes and frame times in play.
-- **2026-12-29 14:49 MST** · codex-mcp-client · `h-57982b` — Material names and apple press #3751. **Next:** Hold 67 decisions for Ian.
-- **2026-12-29 14:47 MST** · codex-mcp-client · `h-3f71b2` — Seattle public boards live. **Next:** Pair game, DB and viewer under #3798.
-- **2026-12-29 14:42 MST** · codex-mcp-client · `h-4651e2` — World Map tools 6ff0c2705d (#3737). **Next:** Verify on paired Worker #3798.
+- **2026-12-29 16:26 MST** · codex-mcp-client · `h-657f00` — Verified all 250 large recipe pairs and 99 fitting bindings (#700). **Next:** Combined in-game play check with #3798.
+- **2026-12-29 16:23 MST** · codex-mcp-client · `h-82930e` — All 67 material decisions approved. **Next:** Verify the two labels and ten recipes in paired play under #3798.
 <!-- /composite:deltas -->
 
 ## Updating this document

@@ -48,7 +48,7 @@ iceandfire,mob:iceandfire:hippogryph,Hippogryph,mob,3,"Wild on mountains and pla
 iceandfire,iceandfire:hippogryph_egg,Hippogryph egg,item,3,Laid in nests; hatches a young one,,,,keep,none,,
 iceandfire,iceandfire:hippogryph_talon,Hippogryph talon,item,3,Dropped by hippogryphs,,,,keep,none,,
 iceandfire,mob:iceandfire:pixie,Pixie,mob,2,Lives in pixie villages in forests; houses and jars; level band 120-200,,,,keep,none,,Verb: a captured pixie is a tiny lamp and a guide; its dust is a fae reagent for the alchemy chart
-iceandfire,iceandfire:pixie_*,Pixie items,item,2,"Pixie dust, wings and a wand from its village",,,,keep,none,,
+iceandfire,iceandfire:pixie_*,Pixie items,item,2,"Village Pixie Dust, wings and a wand from its village",,,,keep,none,,
 iceandfire,iceandfire:pixie_wand,Pixie wand,item,6,"Pixie wings, fire rods and a diamond",,,,keep,none,,Split from iceandfire:pixie_*: its diamond opens at Act 6 (#1093)
 iceandfire,iceandfire:pixie_house_*,Pixie houses,block,2,Found in forests; a pixie's home,,,,keep,none,,
 iceandfire,iceandfire:pixie_jar_*,Pixie jars,block,2,A pixie in a jar,,,,keep,none,,

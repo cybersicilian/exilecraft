@@ -25210,7 +25210,7 @@
    "name": "Manasteel, runes, terrasteel and elementium",
    "pillar": "make",
    "act": 4,
-   "role": "Botania's charged materials: steel infused into manasteel (Act 4), sixteen runes on the apparatus, then terrasteel, elementium, pixie dust and dragonstone (Act 6); they go into lenses, flowers, accessories and the Gaia pylons, not gear.",
+   "role": "Botania's charged materials: steel infused into manasteel (Act 4), sixteen runes on the apparatus, then terrasteel, elementium, Resonant Pixie Dust and dragonstone (Act 6); they go into lenses, flowers, accessories and the Gaia pylons, not gear.",
    "gap": "",
    "takes": [
     {
@@ -25263,7 +25263,7 @@
     {
      "to": "botania:gaia",
      "via": "part",
-     "what": "elementium and pixie dust in the Gaia pylons"
+     "what": "elementium and Resonant Pixie Dust in the Gaia pylons"
     },
     {
      "to": "exile_tinkers:molten",
@@ -28123,7 +28123,7 @@
    "family": "botania",
    "mod": "botania",
    "modName": "Botania",
-   "name": "The elven materials: terrasteel, elementium, dragonstone, pixie dust, dreamwood, alfglass",
+   "name": "The elven materials: terrasteel, elementium, dragonstone, Resonant Pixie Dust, dreamwood, alfglass",
    "pillar": "magic",
    "act": 6,
    "role": "Botania's Alfheim tier without the portal: a terrasteel nugget on every elven recipe holds them at Act 6 on the enchanting apparatus, so terrasteel (Terra Beam) and elementium (Pixie Kin) become Tinkers metals and the elven spreader, fabulous pool and sin runes open.",
@@ -28155,7 +28155,7 @@
     {
      "to": "botania:gaia",
      "via": "material",
-     "what": "elementium and pixie dust are the elven tier's (Act 6)"
+     "what": "elementium and Resonant Pixie Dust are the elven tier's (Act 6)"
     }
    ]
   },
@@ -30553,14 +30553,14 @@
     {
      "from": "botania:materials",
      "via": "part",
-     "what": "elementium and pixie dust in the Gaia pylons",
+     "what": "elementium and Resonant Pixie Dust in the Gaia pylons",
      "known": true,
      "optional": false
     },
     {
      "from": "botania:elven",
      "via": "material",
-     "what": "elementium and pixie dust are the elven tier's (Act 6)",
+     "what": "elementium and Resonant Pixie Dust are the elven tier's (Act 6)",
      "known": true,
      "optional": false
     },
@@ -34381,13 +34381,13 @@
   "ledger": {
    "rows": 27361,
    "byChange": {
-    "keep": 13969,
+    "keep": 13966,
     "loot": 525,
     "cut": 5643,
     "hide": 2641,
-    "merge": 1235,
+    "merge": 1234,
     "retag": 52,
-    "recipe": 1984,
+    "recipe": 1988,
     "config": 100,
     "gate": 924,
     "hook": 89,
@@ -34438,9 +34438,9 @@
      "keep": 916,
      "hide": 185,
      "retag": 3,
-     "recipe": 111,
+     "recipe": 112,
      "config": 14,
-     "merge": 52,
+     "merge": 51,
      "gate": 78,
      "worldgen": 34,
      "cut": 1,
@@ -34489,10 +34489,10 @@
      "retag": 10
     },
     "6": {
-     "keep": 490,
+     "keep": 487,
      "retag": 1,
      "loot": 31,
-     "recipe": 63,
+     "recipe": 66,
      "gate": 26,
      "worldgen": 7,
      "cut": 1,

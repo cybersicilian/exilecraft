@@ -49,7 +49,7 @@
             {"from": "minecraft:terrain", "via": "material", "what": "stone, logs, quartz and glass to transform"}
           ]},
         "materials": {"name": "Manasteel, runes, terrasteel and elementium", "pillar": "make", "act": 4,
-          "role": "Botania's charged materials: steel infused into manasteel (Act 4), sixteen runes on the apparatus, then terrasteel, elementium, pixie dust and dragonstone (Act 6); they go into lenses, flowers, accessories and the Gaia pylons, not gear.",
+          "role": "Botania's charged materials: steel infused into manasteel (Act 4), sixteen runes on the apparatus, then terrasteel, elementium, Resonant Pixie Dust and dragonstone (Act 6); they go into lenses, flowers, accessories and the Gaia pylons, not gear.",
           "takes": [
             {"from": "botania:infusion", "via": "part", "what": "manasteel, mana pearl, mana diamond and mana quartz from the pool"},
             {"from": "botania:stones", "via": "part", "what": "livingrock as every rune's reagent"},
@@ -64,7 +64,7 @@
             {"from": "botania:materials", "via": "part", "what": "manasteel, runes, mana diamond and elementium"},
             {"from": "botania:gaia", "via": "drop", "what": "gaia spirits in the Flügel Tiara"}
           ]},
-        "elven": {"name": "The elven materials: terrasteel, elementium, dragonstone, pixie dust, dreamwood, alfglass", "pillar": "magic", "act": 6,
+        "elven": {"name": "The elven materials: terrasteel, elementium, dragonstone, Resonant Pixie Dust, dreamwood, alfglass", "pillar": "magic", "act": 6,
           "role": "Botania's Alfheim tier without the portal: a terrasteel nugget on every elven recipe holds them at Act 6 on the enchanting apparatus, so terrasteel (Terra Beam) and elementium (Pixie Kin) become Tinkers metals and the elven spreader, fabulous pool and sin runes open.",
           "takes": [
             {"from": "botania:materials", "via": "material", "what": "manasteel, mana diamond and runes as the elven recipes' base"},
@@ -74,8 +74,8 @@
         "gaia": {"name": "The Gaia ritual and Gaia Guardian", "pillar": "fight", "act": 8,
           "role": "Botania's own boss at Act 8: four Gaia Pylons (platinum) around a supercharged Ritual Cairn summon the Guardian, whose spirits make the gaia ingot, gaia spreader and Flügel Tiara.",
           "takes": [
-            {"from": "botania:materials", "via": "part", "what": "elementium and pixie dust in the Gaia pylons"},
-            {"from": "botania:elven", "via": "material", "what": "elementium and pixie dust are the elven tier's (Act 6)"},
+            {"from": "botania:materials", "via": "part", "what": "elementium and Resonant Pixie Dust in the Gaia pylons"},
+            {"from": "botania:elven", "via": "material", "what": "elementium and Resonant Pixie Dust are the elven tier's (Act 6)"},
             {"from": "chemlib:elements", "via": "material", "what": "#c:ingots/platinum in each pylon"},
             {"from": "minecraft:bosses", "via": "drop", "what": "a Nether Star to supercharge the Ritual Cairn"}
           ]}

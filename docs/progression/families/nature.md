@@ -169,7 +169,7 @@ sepia fungus since #1375. What stays static, with reasons: `EXCEPTIONS` in `tool
 - **materials:** a `#c:wax` tag (`complicated_bees:beeswax`; `minecraft:honeycomb` if vanilla keeps waxing with it), and
   `#c:gems/shardglass`, `#c:gems/starglass`, `#c:gems/resonium` so the apiary (Shardglass window) and the mutator
   (Resonium) can move onto act materials. Until then they use silver and amethyst bronze.
-- **vanilla:** switch `minecraft:candle` to `#c:wax`; remove `minecraft:gyrofuge_panel` (a Complicated Bees recipe in
+- **vanilla:** use `#c:wax` except Amberwax in `minecraft:candle`; remove `minecraft:gyrofuge_panel` (a Complicated Bees recipe in
   the minecraft namespace); make Dynamic Trees seeds compostable (`neoforge:data_maps/item/compostables`, 0.3 like
   saplings: they already burn through `#minecraft:saplings`); decide whether the vanilla beehive is the Act 1 skep.
 - **food:** a food-table row for Dynamic Trees Plus' saguaro fruit drop; confirm honey bread and honey porkchop

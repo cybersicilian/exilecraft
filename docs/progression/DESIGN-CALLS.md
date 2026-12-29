@@ -1,5 +1,14 @@
 # Design calls from the progression ledger
 
+## Candle Wax and Pixie Dust (#3751)
+
+A plain candle accepts honeycomb, beeswax, tallow or Wicked Wax. Subtract Amberwax only there so
+automated candles leave the Thrummother drop available for seals. The shared wax tag stays intact.
+
+Nine Botania recipes require Resonant Pixie Dust from the enchanting apparatus. Village Pixie Dust
+from Ice and Fire keeps its own recipes and remains in `#c:dusts/pixie`. Both items keep their IDs.
+See [the nine recipes](families/botania.md) and [the regression checks](../../tools/progression/test_material_recipes.py).
+
 ## Meatboy’s Limb Surgery (#3822)
 
 Each visit rolls two grafts per joint and patient, each with a distinct extra quality. They leave the recipient’s species and Cybernetics
