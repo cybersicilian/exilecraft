@@ -206,6 +206,7 @@
     {"glob": "mods/exile-frontier/*/textures/block/sealed_royal_comb*.png", "by": "tools/textures/block_faces.py (block_drafts/faces.json, ChatGPT drafts)"},
     {"glob": "mods/exile-frontier/*/textures/block/smoke_pot_*.png", "by": "tools/textures/block_faces.py (block_drafts/faces.json, ChatGPT drafts)"},
     {"glob": "mods/exile-core/*/textures/block/saw_*.png", "by": "tools/textures/block_faces.py (block_drafts/faces.json, ChatGPT drafts)"},
+  {"glob": "mods/exile-wilderness/*/textures/block/*_leaves.png", "by": "tools/textures/canopy.py (orchard scions, #2521)"},
   {"glob": "mods/exile-core/*/textures/block/find_*.png", "by": "tools/textures/structure_faces.py"},
   {"glob": "mods/exile-core/*/textures/block/wattle_door_*.png", "by": "tools/textures/structure_faces.py"},
   {"glob": "mods/exile-legends/*/textures/block/coffin_*.png", "by": "tools/textures/structure_faces.py"},
