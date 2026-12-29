@@ -17,6 +17,7 @@ import sys
 import frame_stock as stock
 import working_parts as parts
 import installation_stock as installation
+import stellar_stock
 
 sys.path.insert(0, str(parts.ROOT / "tools/progression"))
 sys.path.insert(0, str(parts.ROOT / "tools/advancements"))
@@ -152,11 +153,14 @@ class Pack:
         kind = row["type"]
         results = row.get("results", [row.get("result", row.get("output"))])
         if kind == "celestech:fabricador":
-            require(row["tier"] == 1, f"{rid} needs a higher Stellar Fabricator tier")
+            require(row["tier"] in range(1, 6), f"unknown Stellar Fabricator tier in {rid}")
             results = [row["salida"]]
         elif kind == "celestech:plasma_arc_furnace":
-            require(row["fluidos_entrada"] == [{"amount": 100, "tag": "c:argon"}]
-                    and row["ticks"] == 600, "recheck argon and timing")
+            if item == "celestech:solar_alloy":
+                require(not row.get("fluidos_entrada") and row["ticks"] == 400, "check arc furnace alloy")
+            else:
+                require(row["fluidos_entrada"] == [{"amount": 100, "tag": "c:argon"}]
+                        and row["ticks"] == 600, "recheck argon and timing")
             results = [slot["item"] for slot in row["salidas"]]
         result = next((out for out in results if self.result(item, out)), None)
         require(result, f"{rid} does not produce {item}")
@@ -164,6 +168,26 @@ class Pack:
         if kind in {"celestech:fabricador", "celestech:plasma_arc_furnace"}:
             cells = [self.cell(v) for v in row["entradas"] for _ in range(v.get("count", 1))]
             where = kind
+        elif kind == "draconicevolution:fusion_crafting":
+            catalyst = row["catalyst"]
+            if catalyst.get("type") == "draconicevolution:stack":
+                cells = [self.cell({"item": catalyst["items"]})] * catalyst["count"]
+            else:
+                cells = [self.cell(catalyst)]
+            require(all(v["consume"] for v in row["ingredients"]), f"check injectors for {rid}")
+            cells.extend(self.cell(v["ingredient"]) for v in row["ingredients"])
+            where = kind
+        elif kind == "tconstruct:retextured_casting_basin":
+            # Trace each pour back through the melting recipe, including the larger paid volume.
+            fluid = row["fluid"]
+            metal = {"c:molten_copper": "metal/copper/ingot", "tconstruct:molten_obsidian": "obsidian/block"}
+            melt = self.raw["tconstruct:smeltery/melting/" + metal[fluid["tag"]]]
+            product = melt["result"]
+            amount, remainder = divmod(fluid["amount"], product["amount"])
+            require(product.get("fluid", product.get("tag")) == fluid["tag"] and amount and not remainder,
+                    f"check casting volume for {rid}")
+            cells = [self.cell(row["cast"])] + [self.cell(melt["ingredient"])] * amount
+            where = "tconstruct:casting_basin"
         elif kind == "ars_nouveau:enchanting_apparatus":
             cells = [self.cell(v) for v in [*row["pedestalItems"], row["reagent"]]]
             where = kind
@@ -228,8 +252,10 @@ def graph(pack, plans, sources, services):
         if doc.get("form"):
             required.add(stock.TOOL)
         needs["frame:" + name] = required
-    first = {installation.LOADER, installation.ASSEMBLER, "job:electricity", *installation.loader_bill()}
-    require(set(sources[installation.FABRICATOR]["requires"]) == first, "missing tier-one Fabricator stock")
+    needs.update(installation.loader_jobs(sources))
+    results = dict(installation.targets())
+    for result in set(results.values()):
+        require(results.get(sources[result].get("recipe")) == result, f"missing installed result {result}")
     for key, row in sources.items():
         extra = set(row.get("requires", []))
         deps = set(extra)
@@ -239,6 +265,15 @@ def graph(pack, plans, sources, services):
             require(cells, f"no inputs for {key}")
             picked = select(key, cells, set(sources) | set(needs), row.get("choose", []))
             deps.update(services["stations"][where])
+            recipe = pack.raw[row["recipe"]]
+            if where == "draconicevolution:fusion_crafting":
+                grades = {"draconium": "basic", "wyvern": "wyvern", "draconic": "awakened", "chaotic": "chaotic"}
+                tool = "draconicevolution:" + grades[recipe["techLevel"]] + "_crafting_injector"
+                require(tool in extra, f"incorrect injector grade for {key}")
+            if where == "celestech:fabricador":
+                deps.add(installation.machine(installation.FABRICATOR, recipe["tier"]))
+            if where == "celestech:plasma_arc_furnace" and recipe.get("fluidos_entrada"):
+                deps.add("job:argon")
             if where in GRID:
                 for ring in range(3, side + 1):
                     deps.add(RINGS[ring])
@@ -309,6 +344,16 @@ def controls(graph):
         ("minecraft:glass", "ars_nouveau:source_jar"),
         ("celestech:air_intake", "exile_core:lumen_lens"),
         (installation.LOADER, "celestech:air_intake"),
+        ("exile_core:installation_ignition_tower", "celestech:launch_platform"),
+        ("exile_core:installation_chaos_cage", "draconicevolution:reactor_core"),
+        ("tconstruct:scorched_bricks", "tconstruct:foundry_controller"),
+        ("celestech:flare_plasma", "celestech:solar_alloy"),
+        ("celestech:solar_alloy_plate", "celestech:degenerate_matter"),
+        ("celestech:degenerate_plate", "celestech:pulsing_crystal"),
+        ("job:pulsar", "celestech:neutronium"),
+        ("celestech:containment_cell_5", "celestech:gravitons"),
+        ("celestech:core_iron", "celestech:quantum_circuit"),
+        ("celestech:condensed_stellar_wind", "celestech:matter_injector"),
         ("exile_core:installation_stellar_spindle", "celestech:gas_centrifuge"),
         ("exile_core:installation_tank_hoop", "create:fluid_tank"),
         ("exile_core:installation_indexing_carriage", "oritech:assembler_block"),
@@ -399,6 +444,7 @@ def first_tools():
 def audit(pack, plans, sources, services, report=None):
     first_tools()
     pack.supply()
+    stellar_stock.check(pack.raw)
     stock.check_routes(sources, plans)
     needs, evidence = graph(pack, plans, sources, services)
     depth = solve(needs)
@@ -410,6 +456,10 @@ def audit(pack, plans, sources, services, report=None):
     for part in installation.fittings():
         key = installation.item(part)
         require(early[key] <= part["act"], f"{key} is not reachable in act {part['act']}")
+    for name in installation.LOADERS:
+        for tier in installation.LOADERS[name]["tiers"]:
+            key = installation.machine(name, int(tier))
+            require(early[key] <= 9, f"late material in {name} tier {tier}")
     lots = batches(plans)
     if report:
         payload = dict(depth=depth, rows=evidence, batches=lots, acts=early, needs={k: sorted(v) for k, v in needs.items()})

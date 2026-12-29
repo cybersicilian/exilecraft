@@ -17,7 +17,15 @@ import net.minecraft.resources.ResourceLocation;
  * The catalogue is packaged with the mod. A pack can still override any of the actual part recipes. */
 public record Installation(String name, int act, String skill, String note, String host,
                            Map<String,String> recipes, String key, int count, String part, List<String> stock,
-                           String fluid, int amount, String extra, int slots, String cap, int cores) {
+                           String fluid, int amount, String extra, int slots, String cap, int cores, Included included) {
+    /** A row paid at the bench instead of in a limited tray. A changed external bill stays intact. */
+    public record Included(String item, String row) {}
+
+    public boolean includes(String material, int total) {
+        return included != null && included.item().equals(material) && total > 0
+                && total == included.row().length() * count;
+    }
+
     public static final List<Installation> ALL = read();
     private static final Map<String, Installation> BY_ITEM = index();
 

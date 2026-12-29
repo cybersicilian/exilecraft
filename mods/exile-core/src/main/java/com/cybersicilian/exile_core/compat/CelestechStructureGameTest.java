@@ -3,7 +3,12 @@ package com.cybersicilian.exile_core.compat;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.MockPlayers;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import java.io.IOException;
+import java.io.InputStreamReader;
 import java.lang.reflect.Method;
+import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -18,6 +23,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.capabilities.Capabilities;
@@ -61,6 +67,7 @@ public final class CelestechStructureGameTest {
             BlockPos origin = h.absolutePos(new BlockPos(1, 1, 1));
             Object loader = machine.getMethod("ponerEntero", Level.class, BlockPos.class).invoke(null, h.getLevel(), origin);
             h.assertTrue(loader != null && (boolean) machine.getMethod("isFormado").invoke(loader), "incomplete 2×2 loader");
+            checkQuotes(h, blueprint, loader);
             machine.getMethod("elegirParaPruebas", blueprint, int.class).invoke(loader, plan, 1);
             ItemStack assembler = pack(h, origin, loader);
             place(h, assembler, (String) blueprint.getMethod("id").invoke(plan));
@@ -68,6 +75,74 @@ public final class CelestechStructureGameTest {
             throw new GameTestAssertException("CelesTech loader or placement failed: " + e + " (" + e.getCause() + ")");
         }
         h.succeed();
+    }
+
+    /** Compare every legal direct selection, including combined wall charges, tier stock and actual stack limits. */
+    private static void checkQuotes(GameTestHelper h, Class<?> blueprint, Object loader) throws ReflectiveOperationException {
+        JsonObject reference;
+        try (var input = CelestechStructureGameTest.class.getResourceAsStream("/assets/exile_core/loader_stock.json")) {
+            if (input == null) throw new GameTestAssertException("missing loader stock reference");
+            reference = JsonParser.parseReader(new InputStreamReader(input, StandardCharsets.UTF_8)).getAsJsonObject();
+        } catch (IOException e) {
+            throw new GameTestAssertException("unreadable loader reference " + e);
+        }
+        Class<?> costs = Class.forName(ASSEMBLY + "CosteEstructura");
+        Class<?> machine = loader.getClass();
+        Method select = machine.getMethod("elegirParaPruebas", blueprint, int.class);
+        Method quote = machine.getMethod("coste");
+        Method status = machine.getMethod("motivo");
+        var tray = (ItemStackHandler) machine.getMethod("inventario").invoke(loader);
+        h.assertTrue(tray.insertItem(ASSEMBLER, stack("celestech:structure_assembler", 1), false).isEmpty(),
+                "could not seat the assembler");
+        Method ticks = costs.getMethod("ticks", blueprint, int.class);
+        Method power = costs.getMethod("energiaPorTick", int.class);
+        int[] rates = {40, 150, 500, 1500, 3000};
+        int tested = 0;
+        for (Object plan : blueprint.getEnumConstants()) {
+            Block controller = (Block) blueprint.getMethod("controlador").invoke(plan);
+            String host = BuiltInRegistries.BLOCK.getKey(controller).toString();
+            if (!reference.has(host)) continue;
+            JsonObject row = reference.remove(host).getAsJsonObject();
+            int first = (int) blueprint.getMethod("tierMinimo").invoke(plan);
+            int walls = (int) blueprint.getMethod("paredes").invoke(plan);
+            h.assertTrue(row.get("tier").getAsInt() == first && row.get("walls").getAsInt() == walls,
+                    host + " has tier " + first + " and " + walls + " walls");
+            for (int tier = first; tier <= 5; tier++) {
+                String name = host + " tier " + tier;
+                var expected = new HashMap<String, Integer>();
+                addCosts(expected, row.getAsJsonObject("base"));
+                addCosts(expected, row.getAsJsonObject("tiers").getAsJsonObject(Integer.toString(tier)));
+                var actual = new HashMap<String, Integer>();
+                int slots = 0;
+                select.invoke(loader, plan, tier);
+                for (var entry : (List<?>) quote.invoke(loader)) {
+                    ItemStack stack = (ItemStack) entry;
+                    h.assertFalse(stack.isEmpty(), name + " has empty stock");
+                    ItemStack remaining = stack.copy();
+                    while (!remaining.isEmpty()) {
+                        h.assertTrue(slots < ASSEMBLER, name + " needs a larger tray");
+                        int size = remaining.getCount();
+                        remaining = tray.insertItem(slots++, remaining, false);
+                        h.assertTrue(remaining.getCount() < size, name + " refused " + stack);
+                    }
+                    actual.merge(BuiltInRegistries.ITEM.getKey(stack.getItem()).toString(), stack.getCount(), Integer::sum);
+                }
+                h.assertTrue(actual.equals(expected), name + " costs " + actual + ", expected " + expected);
+                h.assertTrue((int) status.invoke(loader) == 0, name + " refused the exact payment");
+                tray.extractItem(slots - 1, 1, false);
+                h.assertTrue((int) status.invoke(loader) == 3, name + " accepted a short payment");
+                for (int slot = 0; slot < slots; slot++) tray.extractItem(slot, 64, false);
+                h.assertTrue((int) ticks.invoke(null, plan, tier) == 100 + 4 * walls
+                        && (int) power.invoke(null, tier) == rates[tier - 1], name + " time or FE changed");
+                tested++;
+            }
+        }
+        tray.extractItem(ASSEMBLER, 1, false);
+        h.assertTrue(reference.isEmpty() && tested == 73, "checked " + tested + " quotes, missing " + reference.keySet());
+    }
+
+    private static void addCosts(Map<String, Integer> bill, JsonObject items) {
+        items.entrySet().forEach(line -> bill.merge(line.getKey(), line.getValue().getAsInt(), Integer::sum));
     }
 
     private static ItemStack pack(GameTestHelper h, BlockPos at, Object loader) throws ReflectiveOperationException {

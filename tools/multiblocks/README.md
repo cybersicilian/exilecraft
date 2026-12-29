@@ -122,6 +122,19 @@ python3 -B tools/multiblocks/build_book.py /tmp/exilecraft-construction.html
 - `installation_stock.py` applies the installation catalogue to the loaded recipes
   before tracing their inputs. Include all eight payment lines in the first
   Stellar Fabricator kit. Its 13 walls cost five additional Steel Sheets.
+- The game prices each CelesTech build. Compare the reference in
+  `assets/exile_core/loader_stock.json` with all 73 selections using
+  `CelestechStructureGameTest` in a full pack. It tries the quoted payment
+  and removes one item to test rejection. Only the tier 1 Fabricator runs
+  through powered assembly and placement. The reference lists wall-inclusive
+  base costs and one surcharge per selectable tier. Add only the chosen line.
+- On the Launch Platform the 12 loose pipes move into the four tower recipes.
+  Each takes seven Fluid Pipes total. Keep the twelve material slots
+  separate from the assembler slot.
+- `stellar_stock.py` checks six core recipes and seven foundry examples.
+  Make the first Solar Alloy with Condensed Plasma in the arc furnace. A
+  Flare Star alone cannot reach gold's 2,600 K melting point in the foundry.
+  A magnetar has a magnetic signature. For Neutronium, use a pulsar for heat.
 - `../textures/machine_faces.txt` and `../textures/station_tiles.txt` hold the
   16-pixel drawings. Match the casing to an ingredient. The first side quad
   exposes its material to the construction renderer. Subsequent quads show the mark.
@@ -161,6 +174,7 @@ and station tests. The optional report argument takes a path for JSON results.
 ```sh
 python3 -B tools/multiblocks/frame_components.py --check
 python3 -B tools/multiblocks/working_parts.py --check
+python3 -B tools/multiblocks/installations.py --check
 python3 -B tools/multiblocks/frame_stock.py --check
 python3 -B tools/multiblocks/check_frame_layouts.py
 python3 -B tools/multiblocks/check_frame_sources.py

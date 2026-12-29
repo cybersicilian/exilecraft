@@ -19,6 +19,11 @@ public final class InstallationCheck {
             for (var plan : Installation.ALL) {
                 if (plan.host() != null) {
                     if (Installation.find(plan.host()) != plan || plan.count() < 1) throw new AssertionError(plan);
+                    if (plan.host().equals("celestech:launch_platform")) {
+                        String pipe = "celestech:insulated_pipe";
+                        if (!plan.includes(pipe,12) || plan.includes(pipe,11) || plan.includes(pipe,13)
+                                || plan.includes("celestech:iron_pipe",12)) throw new AssertionError(plan);
+                    } else if (plan.included() != null) throw new AssertionError(plan);
                     bills++;
                     continue;
                 }

@@ -20,6 +20,8 @@
     "celestech:steel_plate": "alloyed:steel_sheet",
     "celestech:titanium_ingot": "chemlib:titanium_ingot",
     "celestech:titanium_plate": "chemlib:titanium_plate",
+    "celestech:iron_pipe": "create:fluid_pipe",
+    "celestech:insulated_pipe": "create:fluid_pipe",
     "celestech:silicon": "ae2:silicon",
     "celestech:superconductor": "oritech:superconductor",
     "minecraft:piston": "create:mechanical_piston",

@@ -22,6 +22,15 @@ abstract class StructurePartsMixin {
         if (plan == null || plan.host() == null) return base;
         var parts = new ArrayList<>(base);
         var item = BuiltInRegistries.ITEM.getOptional(ResourceLocation.parse(plan.itemId())).orElseThrow();
+        if (plan.included() != null) {
+            String material = plan.included().item();
+            var paid = BuiltInRegistries.ITEM.getOptional(ResourceLocation.parse(material));
+            if (paid.isPresent()) {
+                int total = 0;
+                for (var stack : base) if (stack.is(paid.get())) total += stack.getCount();
+                if (plan.includes(material, total)) parts.removeIf(stack -> stack.is(paid.get()));
+            }
+        }
         parts.add(new ItemStack(item, plan.count()));
         return parts;
     }

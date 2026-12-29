@@ -6,6 +6,7 @@ No replacement changes the recipe id, station, output count, original footprint 
 """
 from collections import Counter
 from copy import deepcopy
+import json
 
 import installations
 
@@ -41,17 +42,53 @@ def part_rows():
         yield item(spec), row
 
 
-def loader_bill():
-    """Tier 1. CosteBase + installation stock + the loader's wall rounding. No upgrade materials.
+# A reference for the field directions and the optional full-pack GameTest. The game
+# charges CelesTech's real quotes. Direct builds pay for the selected tier only.
+LOADERS = json.loads((installations.ART / "loader_stock.json").read_text())
 
-    CelestechStructureGameTest compares the effective quote and actual payment with this first run.
-    The Fabricator uses 8 walls around its controller and 5 on the second course. The top of the
-    3x3x3 clearance belongs to the model and contributes no wall cost.
-    """
-    plan = next(row for row in installations.SPECS if row.get("host") == FABRICATOR)
-    return {"minecraft:copper_ingot": 16, "celestech:containment_crystal": 6, "minecraft:redstone": 16,
-            "minecraft:fire_charge": 4, "alloyed:steel_ingot": 24, "create:mechanical_piston": 8,
-            "alloyed:steel_sheet": 5, item(plan): plan["count"]}
+
+def loader_bill(host=FABRICATOR, tier=None):
+    plan = LOADERS[host]
+    extras = plan["tiers"][str(tier if tier is not None else plan["tier"])]
+    return dict(Counter(plan["base"]) + Counter(extras))
+
+
+def machine(host, tier):
+    return host if LOADERS[host]["tier"] == tier else "job:" + host.split(":")[1] + "_t" + str(tier)
+
+
+def targets():
+    for spec in installations.SPECS:
+        yield from spec.get("recipes", {}).items()
+
+
+def loader_jobs(sources):
+    """Require every accessible build to have a usable material path at the selected tier."""
+    fittings_by_host = {s["host"]: s for s in fittings() if "host" in s}
+    if not fittings_by_host.keys() <= LOADERS.keys():
+        raise ValueError("missing a fitted structure")
+    for host, plan in LOADERS.items():
+        if set(plan["tiers"]) != {str(t) for t in range(plan["tier"], 6)}:
+            raise ValueError(f"check selectable tiers for {host}")
+        for key in plan["tiers"]:
+            bill = loader_bill(host, key)
+            spec = fittings_by_host.get(host)
+            if spec and bill.get(item(spec)) != spec["count"]:
+                raise ValueError(f"missing fitting in {host} tier {key}")
+            if host == "celestech:launch_platform" and "create:fluid_pipe" in bill:
+                raise ValueError("towers already include every pipe")
+            if not all(n > 0 for n in bill.values()) or set(bill) - sources.keys():
+                raise ValueError(f"untraced material for {host} tier {key}")
+            slots = sum(n if k == "minecraft:spyglass" else (n + 63) // 64 for k, n in bill.items())
+            if slots > 12:
+                raise ValueError(f"{host} tier {key} needs {slots} slots")
+            deps = {LOADER, ASSEMBLER, "job:electricity", *bill}
+            name = machine(host, int(key))
+            if name == host:
+                if set(sources[host]["requires"]) != deps:
+                    raise ValueError(f"check first-load list for {host}")
+            else:
+                yield name, deps
 
 
 def adjusted(recipe, spec, target):

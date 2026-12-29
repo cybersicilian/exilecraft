@@ -103,41 +103,17 @@
     "recipe": "culturaldelights:aging/fermenting/vinegar",
     "hint": "Put 250 mB water, 1 sugar, a brown mushroom and a glass bottle in a keg. Let the batch ferment before taking it to the crock."
   },
-  "draconicevolution:basic_crafting_injector": {
-    "recipe": "draconicevolution:machines/basic_crafting_injector",
-    "hint": "Combine 2 diamonds, a Draconium Core, 5 stone and an iron block. Face the injector toward the Fusion Crafting Core."
-  },
   "draconicevolution:basic_relay_crystal": {
     "recipe": "draconicevolution:machines/basic_relay_crystal",
     "hint": "Set 4 diamonds around a Wyvern Energy Core for 4 crystals. Carry a Crystal Binder to link them."
-  },
-  "draconicevolution:crafting_core": {
-    "recipe": "draconicevolution:machines/crafting_core",
-    "hint": "Place 4 lapis blocks in the corners and 4 diamonds around a Fusion Pedestal. Leave room for injectors along both axes."
   },
   "draconicevolution:crystal_binder": {
     "recipe": "draconicevolution:tools/crystal_binder",
     "hint": "Combine 2 draconium ingots, a diamond, a blaze rod and a Draconium Core. Carry it to both ends of the link."
   },
-  "draconicevolution:draconium_block": {
-    "recipe": "draconicevolution:compress/draconium_block",
-    "hint": "Fill a 3 × 3 crafting grid with 9 draconium ingots."
-  },
-  "draconicevolution:energy_core": {
-    "recipe": "draconicevolution:machines/energy_core",
-    "hint": "Combine 6 draconium ingots, 2 Wyvern Energy Cores and a Containment Gyre. Allow for the shell before placing it."
-  },
-  "draconicevolution:energy_core_stabilizer": {
-    "recipe": "draconicevolution:machines/energy_core_stabilizer",
-    "hint": "Set a Field Vane between 4 diamonds in the corners. Make a matched set of stabilizers for the core."
-  },
   "draconicevolution:energy_pylon": {
     "recipe": "draconicevolution:machines/energy_pylon",
     "hint": "Use 4 draconium ingots, an Eye of Ender, 2 emeralds, a Draconium Core and a diamond for 2 pylons."
-  },
-  "draconicevolution:reactor_core": {
-    "recipe": "draconicevolution:machines/reactor_core",
-    "hint": "Use a Chaos Cage as the focus for Chaotic Fusion. Load 4 awakened draconium ingots, 3 draconium ingots and 2 large chaos fragments."
   },
   "draconicevolution:reactor_injector": {
     "recipe": "draconicevolution:machines/reactor_injector",

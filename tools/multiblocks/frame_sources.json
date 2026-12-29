@@ -25,6 +25,14 @@
       "job:resonance"
     ]
   },
+  "ae2:controller": {
+    "recipe": "ae2:network/blocks/controller",
+    "hint": "At the Engineering Bench, put a Channel Backplane on each side of a Nether Star. Add 2 Engineering Processors, 4 Fluix Crystals and 12 smooth Sky Stone blocks."
+  },
+  "ae2:crafting_unit": {
+    "recipe": "ae2:network/crafting/cpu_crafting_unit",
+    "hint": "Put a Scheduler Array between 2 glass cables. Use 4 iron sheets in the corners and a Calculation Processor above and below."
+  },
   "ae2:engineering_processor": {
     "recipe": "ae2:inscriber/engineering_processor",
     "hint": "In a powered Inscriber, put the Engineering Circuit on top, Cinnabar Dust in the middle and Printed Silicon below it."
@@ -40,12 +48,31 @@
       "job:resonance"
     ]
   },
+  "ae2:fluix_covered_cable": {
+    "recipe": "ae2:network/cables/covered_fluix",
+    "hint": "Wrap one Fluix Glass Cable with one wool. Prepare four to bundle into a dense cable.",
+    "choose": [
+      "minecraft:white_wool"
+    ]
+  },
+  "ae2:fluix_covered_dense_cable": {
+    "recipe": "ae2:network/cables/dense_covered_fluix",
+    "hint": "Combine 4 covered Fluix cables in one batch. Leave one dense cable for each smart connection."
+  },
   "ae2:fluix_crystal": {
     "recipe": "ae2:transform/fluix_crystals",
     "hint": "Drop charged Certus, Cinnabar Dust and Nether Quartz together into water. Collect the 2 Fluix Crystals.",
     "requires": [
       "minecraft:water"
     ]
+  },
+  "ae2:fluix_glass_cable": {
+    "recipe": "ae2:network/cables/glass_fluix",
+    "hint": "Alternate 3 Fluix Crystals with 2 Quartz Fibres across the middle row. Fill the top and bottom rows with plastic sheets for 4 cables."
+  },
+  "ae2:fluix_smart_dense_cable": {
+    "recipe": "ae2:network/cables/dense_smart_fluix",
+    "hint": "Add Cinnabar Dust and Glowstone Dust to a dense covered Fluix cable. Watch the illuminated channels after connection."
   },
   "ae2:inscriber": {
     "recipe": "ae2:network/blocks/inscribers",
@@ -75,9 +102,23 @@
     "recipe": "ae2:inscriber/silicon_print",
     "hint": "Put silicon in an Inscriber fitted with the Silicon Press."
   },
+  "ae2:quantum_ring": {
+    "recipe": "ae2:network/blocks/quantum_ring",
+    "hint": "Set an Entanglement Frame between an Engineering Processor and a smart dense cable. Add 4 prometheum ingots and 2 Logic Processors."
+  },
+  "ae2:quartz_fiber": {
+    "recipe": "ae2:network/parts/quartz_fiber_part",
+    "hint": "Sandwich 3 Certus Quartz Dust between two rows of 3 glass. Keep 2 of the 3 fibres for your first cable batch.",
+    "choose": [
+      "minecraft:glass"
+    ]
+  },
   "ae2:quartz_glass": {
     "recipe": "ae2:decorative/quartz_glass",
-    "hint": "Place Certus Quartz Dust in the centre and corners, with glass on each side. One batch makes 4 Quartz Glass."
+    "hint": "Place Certus Quartz Dust in the centre and corners, with glass on each side. One batch makes 4 Quartz Glass.",
+    "choose": [
+      "minecraft:glass"
+    ]
   },
   "ae2:silicon": {
     "recipe": "extendedae:blasting/quartz_blend",
@@ -94,6 +135,10 @@
   "ae2:sky_stone_block": {
     "action": "mine",
     "hint": "Mine Sky Stone in a Starfall crater. Look for the Mysterious Cube in the same deposit."
+  },
+  "ae2:smooth_sky_stone_block": {
+    "recipe": "ae2:smelting/smooth_sky_stone_block",
+    "hint": "Fire one Sky Stone Block in a kiln to smooth it. Save the smooth blocks for your ME Controller."
   },
   "alexscaves:azure_neodymium_ingot": {
     "recipe": "alexscaves:azure_neodymium_ingot",
@@ -134,6 +179,10 @@
   "alloyed:steel_sheet": {
     "recipe": "alloyed:pressing/steel_sheet",
     "hint": "Press a steel ingot into a sheet. For a small batch use 3 crank turns per ingot."
+  },
+  "alloyed:steel_sheet_metal": {
+    "recipe": "alloyed:stonecutting/steel_sheet_metal_from_steel_block",
+    "hint": "Turn one Steel Block into 4 Steel Sheet Metal blocks on a Mason Table. Change their finish for engineering frames."
   },
   "animal_feeding_trough:feeding_trough": {
     "recipe": "animal_feeding_trough:feeding_trough",
@@ -196,6 +245,14 @@
     "recipe": "botania:apparatus/alfglass",
     "hint": "Set 7 Managlass and 1 Terrasteel nugget on 8 pedestals. Use an eighth Managlass on the Apparatus with 100 Resonance for 8 Alfglass."
   },
+  "botania:elementium_ingot": {
+    "recipe": "botania:apparatus/elementium_ingot",
+    "hint": "Put Manasteel and a Terrasteel Nugget on two Arcane Pedestals. Offer a second Manasteel Ingot to the Enchanting Apparatus with 50 source."
+  },
+  "botania:gaia_pylon": {
+    "recipe": "botania:gaia_pylon",
+    "hint": "Fit a Guardian Crown between 2 Elementium Ingots with Pixie Dust above and gold below. Repeat for the four pylons."
+  },
   "botania:livingrock": {
     "action": "convert",
     "hint": "Plant a Pure Daisy. Place stone around it on the same level, wait for the pale surface, then collect the Livingrock.",
@@ -239,6 +296,10 @@
       "botania:white_mystical_petal"
     ]
   },
+  "botania:pixie_dust": {
+    "recipe": "botania:apparatus/pixie_dust",
+    "hint": "Set a Terrasteel Nugget on an Arcane Pedestal. Use a Mana Pearl on the Enchanting Apparatus with 50 source."
+  },
   "botania:pure_daisy": {
     "recipe": "botania:petal_apothecary/pure_daisy",
     "hint": "Fill the Petal Apothecary with water. Drop in 4 white mystical petals and finish with wheat seeds.",
@@ -274,6 +335,51 @@
     "recipe": "celestech:fabricador/celda_bateria_1",
     "hint": "Combine 4 nickel plates, 4 lithium ingots and 3 Cinnabar Dust in the Stellar Fabricator."
   },
+  "celestech:ceramic_crucible": {
+    "recipe": "celestech:mesa/crisol_ceramico",
+    "hint": "Fire each unfired crucible in a kiln. Reserve 8 for your first Stellar Foundry."
+  },
+  "celestech:condensed_plasma": {
+    "action": "fuse",
+    "hint": "Forge a Flare Star into a tier 1 cell. Move the star to the Stellar Foundry. Heat 1 Flare Plasma and 1 Containment Glass to 1,200 K with the Flares signature.",
+    "requires": [
+      "job:flare_star",
+      "celestech:foundry_core",
+      "celestech:flare_plasma",
+      "celestech:containment_glass",
+      "job:electricity"
+    ]
+  },
+  "celestech:condensed_stellar_wind": {
+    "action": "extract",
+    "hint": "Use a tier 4 radar and cannon on a Hypergiant to recover 3 Condensed Stellar Wind. Save one with its Stellar Matter for a new core.",
+    "requires": [
+      "job:star_radar_t4",
+      "job:stellar_cannon_t4",
+      "celestech:star_tablet",
+      "job:electricity"
+    ]
+  },
+  "celestech:containment_cell_1": {
+    "recipe": "celestech:fabricador/celda_contencion_1",
+    "hint": "At the tier 1 Stellar Fabricator, use 4 steel sheets, 4 Containment Crystals and one Basic Circuit. Bring an empty cell and a Nebula Core to the Stellar Forge."
+  },
+  "celestech:containment_cell_2": {
+    "recipe": "celestech:fabricador/celda_contencion_2",
+    "hint": "At the tier 2 Stellar Fabricator, add 4 Solar Alloy and 4 Containment Crystals to an empty tier 1 cell. Use this cell for a White Dwarf or Orange Dwarf."
+  },
+  "celestech:containment_cell_3": {
+    "recipe": "celestech:fabricador/celda_contencion_3",
+    "hint": "Fit 4 Degenerate Plates and 4 Moissanite Lenses to an empty tier 2 cell in a tier 3 Stellar Fabricator. Use it for a Cepheid Variable or Blue Star."
+  },
+  "celestech:containment_cell_4": {
+    "recipe": "celestech:fabricador/celda_contencion_4",
+    "hint": "Fit 4 Iridium Alloy and 4 Moissanite Lenses to an empty tier 3 cell in a tier 4 Stellar Fabricator. Keep one empty for the remnant of a Blue Star."
+  },
+  "celestech:containment_cell_5": {
+    "recipe": "celestech:fabricador/celda_contencion_5",
+    "hint": "In a tier 5 Stellar Fabricator, add 4 Neutronium and 4 Superconductors to an empty tier 4 cell. Use it to catch a black hole in the Supernova Chamber."
+  },
   "celestech:containment_crystal": {
     "recipe": "celestech:mesa/cristal_contencion",
     "hint": "At the Grand Assembly Table, bind 5 Containment Glass with 4 steel sheets to make 4 crystals. Set aside six crystals for the first Stellar Fabricator."
@@ -286,55 +392,448 @@
     "recipe": "celestech:fabricador/bobina_cobre",
     "hint": "Wind 4 copper ingots around a nickel plate at the Stellar Fabricator for 2 coils."
   },
+  "celestech:core_iron": {
+    "action": "extract",
+    "hint": "Scan a Red Supergiant on a tier 4 Star Radar. Fire a tier 4 Stellar Cannon at the mark for 3 Core Iron.",
+    "requires": [
+      "job:star_radar_t4",
+      "job:stellar_cannon_t4",
+      "celestech:star_tablet",
+      "job:electricity"
+    ]
+  },
+  "celestech:dark_matter_collector": {
+    "action": "place",
+    "hint": "Start at tier 5. 12 × Shadow Aperture. Allow 9 steel sheets for 25 wall blocks. Load the full bill and supply 600,000 FE.",
+    "requires": [
+      "celestech:structure_loader",
+      "celestech:structure_assembler",
+      "job:electricity",
+      "celestech:iridium_plate",
+      "oritech:superconductor",
+      "celestech:basic_circuit",
+      "minecraft:ender_eye",
+      "minecraft:sculk_sensor",
+      "celestech:containment_glass",
+      "alloyed:steel_sheet",
+      "exile_core:installation_shadow_aperture",
+      "celestech:neutronium",
+      "celestech:core_iron"
+    ]
+  },
+  "celestech:degenerate_matter": {
+    "action": "extract",
+    "hint": "Use a tier 2 radar and cannon on an orange, yellow or white dwarf. Collect 16 Degenerate Matter. Save the matching Stellar Matter.",
+    "requires": [
+      "job:star_radar_t2",
+      "job:stellar_cannon_t2",
+      "celestech:star_tablet",
+      "job:electricity"
+    ]
+  },
+  "celestech:degenerate_plate": {
+    "action": "roll",
+    "hint": "Feed 2 Degenerate Matter into a powered Magnetic Rolling Mill. Allow 120 ticks for one plate.",
+    "requires": [
+      "celestech:degenerate_matter",
+      "celestech:magnetic_rolling_mill",
+      "job:electricity"
+    ]
+  },
+  "celestech:drone_hangar": {
+    "action": "place",
+    "hint": "Start at tier 1. 6 × Sortie Rack. Allow 21 steel sheets for 63 wall blocks. Load the full bill and supply 14,080 FE.",
+    "requires": [
+      "celestech:structure_loader",
+      "celestech:structure_assembler",
+      "job:electricity",
+      "alloyed:steel_ingot",
+      "celestech:basic_circuit",
+      "celestech:battery_cell_1",
+      "chemlib:titanium_ingot",
+      "chemlib:titanium_plate",
+      "celestech:containment_glass",
+      "alloyed:steel_sheet",
+      "exile_core:installation_sortie_rack"
+    ]
+  },
+  "celestech:dwarf_reactor": {
+    "action": "place",
+    "hint": "Start at tier 1. 10 × Stellar Bottle. Allow 11 steel sheets for 33 wall blocks. Load the full bill and supply 9,280 FE.",
+    "requires": [
+      "celestech:structure_loader",
+      "celestech:structure_assembler",
+      "job:electricity",
+      "celestech:containment_crystal",
+      "celestech:copper_coil",
+      "celestech:basic_circuit",
+      "alloyed:steel_ingot",
+      "chemlib:titanium_ingot",
+      "celestech:containment_glass",
+      "alloyed:steel_sheet",
+      "exile_core:installation_stellar_bottle"
+    ]
+  },
+  "celestech:flare_plasma": {
+    "action": "extract",
+    "hint": "Fire the tier 1 Stellar Cannon at a Flare Star. Keep 1 of the 8 Flare Plasma and matching Stellar Matter for its core.",
+    "requires": [
+      "celestech:star_radar",
+      "celestech:stellar_cannon",
+      "celestech:star_tablet",
+      "job:electricity"
+    ]
+  },
+  "celestech:forge_core": {
+    "action": "place",
+    "hint": "Start at tier 1. Insert the assembler. Allow 11 steel sheets for 33 wall blocks. Load the full bill and supply 9,280 FE.",
+    "requires": [
+      "celestech:structure_loader",
+      "celestech:structure_assembler",
+      "job:electricity",
+      "celestech:copper_coil",
+      "celestech:containment_crystal",
+      "celestech:basic_circuit",
+      "minecraft:fire_charge",
+      "alloyed:steel_ingot",
+      "alloyed:steel_sheet"
+    ]
+  },
+  "celestech:foundry_core": {
+    "action": "place",
+    "hint": "Start at tier 1. Insert the assembler. Allow 43 steel sheets for 128 wall blocks. Load the full bill and supply 24,480 FE.",
+    "requires": [
+      "celestech:structure_loader",
+      "celestech:structure_assembler",
+      "job:electricity",
+      "create:mechanical_piston",
+      "exile_core:cauldron",
+      "celestech:ceramic_crucible",
+      "celestech:basic_circuit",
+      "celestech:copper_coil",
+      "alloyed:steel_ingot",
+      "alloyed:steel_sheet"
+    ]
+  },
   "celestech:gas_centrifuge": {
     "recipe": "celestech:fabricador/centrifugadora_gases",
     "hint": "Take 4 steel ingots, 2 Basic Circuits, 2 Copper Coils, a Battery Cell and a Containment Crystal to the Stellar Fabricator."
   },
-  "celestech:gravitons": {
-    "action": "extract",
-    "hint": "Feed a stellar black hole in the Penrose Engine. Collect one graviton from the output for every 16 items it swallows.",
+  "celestech:giant_crucible": {
+    "action": "place",
+    "hint": "Start at tier 1. 8 × Plasma Tuyere. Allow 33 steel sheets for 97 wall blocks. Load the full bill and supply 19,520 FE.",
     "requires": [
       "celestech:structure_loader",
       "celestech:structure_assembler",
-      "exile_core:installation_ergosphere_coupler"
+      "job:electricity",
+      "celestech:degenerate_plate",
+      "celestech:moissanite_lens",
+      "celestech:containment_glass",
+      "celestech:copper_coil",
+      "celestech:basic_circuit",
+      "celestech:containment_crystal",
+      "alloyed:steel_sheet",
+      "exile_core:installation_plasma_tuyere"
+    ]
+  },
+  "celestech:gravitational_collapser": {
+    "action": "place",
+    "hint": "Start at tier 5. 12 × Tidal Lock. Allow 34 steel sheets for 102 wall blocks. Load the full bill and supply 1,524,000 FE.",
+    "requires": [
+      "celestech:structure_loader",
+      "celestech:structure_assembler",
+      "job:electricity",
+      "celestech:iridium_plate",
+      "oritech:superconductor",
+      "celestech:neutronium",
+      "celestech:containment_glass",
+      "celestech:stellar_diamond",
+      "celestech:basic_circuit",
+      "alloyed:steel_sheet",
+      "exile_core:installation_tidal_lock",
+      "celestech:core_iron"
+    ]
+  },
+  "celestech:gravitons": {
+    "action": "extract",
+    "hint": "Collapse a Hypergiant over an empty tier 5 cell. Use its stellar black hole in the Penrose Engine. Feed 16 items for each graviton.",
+    "requires": [
+      "job:black_hole",
+      "celestech:penrose_engine",
+      "job:electricity"
     ]
   },
   "celestech:ilmenite_dust": {
     "recipe": "celestech:crushing/raw_titanium",
     "hint": "Pass raw titanium through powered Crushing Wheels. Collect 1 guaranteed dust and a possible second."
   },
+  "celestech:iridium_alloy": {
+    "action": "fuse",
+    "hint": "Heat one Netherite Scrap in a tier 2 Stellar Foundry with a White Dwarf. Reach 8,000 K and watch for the finished alloy.",
+    "requires": [
+      "job:white_dwarf",
+      "job:foundry_core_t2",
+      "minecraft:netherite_scrap",
+      "job:electricity"
+    ]
+  },
+  "celestech:iridium_plate": {
+    "action": "roll",
+    "hint": "Run an Iridium Alloy through the powered Magnetic Rolling Mill for 160 ticks. Keep the CelesTech plate separate from the elemental metal.",
+    "requires": [
+      "celestech:iridium_alloy",
+      "celestech:magnetic_rolling_mill",
+      "job:electricity"
+    ]
+  },
   "celestech:kilonova_gold": {
     "action": "fuse",
-    "hint": "Combine two neutron stars in the Gravitational Collapser. Pulsars and magnetars work. After two minutes, collect 4 Kilonova Gold.",
+    "hint": "Feed two neutron stars in cells to a Gravitational Collapser. Pulsars and magnetars work. Allow 2,400 ticks and collect 4 Kilonova Gold.",
+    "requires": [
+      "job:pulsar",
+      "celestech:gravitational_collapser",
+      "job:electricity"
+    ]
+  },
+  "celestech:launch_platform": {
+    "action": "place",
+    "hint": "Start at tier 1. Pack 4 Ignition Towers with all 28 Fluid Pipes already fitted. Allow 142 steel sheets for 426 wall blocks. Load the full bill and supply 72,160 FE.",
     "requires": [
       "celestech:structure_loader",
       "celestech:structure_assembler",
-      "exile_core:installation_tidal_lock"
+      "job:electricity",
+      "alloyed:steel_ingot",
+      "chemlib:titanium_plate",
+      "celestech:basic_circuit",
+      "celestech:containment_glass",
+      "celestech:battery_cell_1",
+      "alloyed:steel_sheet",
+      "exile_core:installation_ignition_tower"
+    ]
+  },
+  "celestech:magnetic_rolling_mill": {
+    "recipe": "celestech:mesa/compresor",
+    "hint": "At the Grand Assembly Table use 4 steel ingots, 8 steel sheets, 2 nickel plates, 2 Mechanical Pistons, a superconductor and an iron block."
+  },
+  "celestech:matter_compactor": {
+    "action": "place",
+    "hint": "Start at tier 5. 8 × Density Ram. Allow 4 steel sheets as the minimum wall charge. Load the full bill and supply 312,000 FE.",
+    "requires": [
+      "celestech:structure_loader",
+      "celestech:structure_assembler",
+      "job:electricity",
+      "celestech:iridium_plate",
+      "celestech:neutronium",
+      "oritech:superconductor",
+      "celestech:degenerate_matter",
+      "celestech:basic_circuit",
+      "create:mechanical_piston",
+      "alloyed:steel_sheet",
+      "exile_core:installation_density_ram",
+      "celestech:core_iron"
+    ]
+  },
+  "celestech:matter_injector": {
+    "action": "place",
+    "hint": "Start at tier 5. Insert the assembler. Allow 4 steel sheets as the minimum wall charge. Load the full bill and supply 300,000 FE.",
+    "requires": [
+      "celestech:structure_loader",
+      "celestech:structure_assembler",
+      "job:electricity",
+      "celestech:iridium_plate",
+      "oritech:superconductor",
+      "celestech:copper_coil",
+      "celestech:quantum_circuit",
+      "celestech:containment_glass",
+      "alloyed:steel_sheet",
+      "celestech:neutronium"
+    ]
+  },
+  "celestech:moissanite_lens": {
+    "action": "fuse",
+    "hint": "Heat 2 Amethyst Shards with an Orange Dwarf in a tier 2 Stellar Foundry. The lens is delicate. Bring the crucible just above 2,500 K.",
+    "requires": [
+      "job:orange_dwarf",
+      "job:foundry_core_t2",
+      "minecraft:amethyst_shard",
+      "job:electricity"
+    ]
+  },
+  "celestech:nebula_condenser": {
+    "action": "place",
+    "hint": "Start at tier 1. 6 × Dewpoint Tube. Add 12 Fluid Pipes. Allow 19 steel sheets for 55 wall blocks. Load the full bill and supply 12,800 FE.",
+    "requires": [
+      "celestech:structure_loader",
+      "celestech:structure_assembler",
+      "job:electricity",
+      "alloyed:steel_ingot",
+      "celestech:containment_crystal",
+      "celestech:copper_coil",
+      "celestech:basic_circuit",
+      "create:fluid_pipe",
+      "celestech:containment_glass",
+      "alloyed:steel_sheet",
+      "exile_core:installation_dewpoint_tube"
+    ]
+  },
+  "celestech:nebula_core": {
+    "action": "condense",
+    "hint": "In the Nebula Condenser combine Flare Star matter, 2 Stardust, 1 Flare Plasma, 1,000 mB of Nebula Gas and 2,000 mB of hydrogen. Keep the core with its cell.",
+    "requires": [
+      "celestech:stellar_matter",
+      "celestech:stardust",
+      "celestech:flare_plasma",
+      "job:nebula_gases"
+    ]
+  },
+  "celestech:neutron_stabilizer": {
+    "action": "place",
+    "hint": "Start at tier 1. Insert the assembler. Allow 11 steel sheets for 32 wall blocks. Load the full bill and supply 9,120 FE.",
+    "requires": [
+      "celestech:structure_loader",
+      "celestech:structure_assembler",
+      "job:electricity",
+      "celestech:iridium_plate",
+      "celestech:moissanite_lens",
+      "celestech:copper_coil",
+      "celestech:basic_circuit",
+      "celestech:stellar_diamond",
+      "celestech:containment_glass",
+      "alloyed:steel_sheet"
+    ]
+  },
+  "celestech:neutronium": {
+    "action": "fuse",
+    "hint": "Collapse a Blue Star without a coil to try for a pulsar. Use the pulsar in a tier 4 Stellar Foundry. Heat 2 Blue Star matter to 200,000 K with Neutron flux.",
+    "requires": [
+      "job:pulsar",
+      "job:foundry_core_t4",
+      "job:star_radar_t3",
+      "job:stellar_cannon_t3",
+      "celestech:star_tablet",
+      "job:electricity",
+      "celestech:stellar_matter"
+    ]
+  },
+  "celestech:penrose_engine": {
+    "action": "place",
+    "hint": "Start at tier 5. 16 × Ergosphere Coupler. Allow 19 steel sheets for 56 wall blocks. Load the full bill and supply 972,000 FE.",
+    "requires": [
+      "celestech:structure_loader",
+      "celestech:structure_assembler",
+      "job:electricity",
+      "celestech:iridium_plate",
+      "oritech:superconductor",
+      "celestech:neutronium",
+      "celestech:stellar_diamond",
+      "celestech:basic_circuit",
+      "celestech:containment_glass",
+      "alloyed:steel_sheet",
+      "exile_core:installation_ergosphere_coupler",
+      "celestech:condensed_stellar_wind"
     ]
   },
   "celestech:plasma_arc_furnace": {
     "recipe": "celestech:mesa/horno_arco",
     "hint": "Use 6 coal blocks, 4 Fireproof Bricks, 2 graphite ingots, a superconductor, a Blast Furnace and 4 Cinnabar Dust at a Grand Assembly Table."
   },
-  "celestech:quantum_circuit": {
-    "action": "assemble",
-    "hint": "Run the tier 5 Stellar Fabricator with one Kilonova Gold, one graviton, 2 Basic Circuits and one Stellar Diamond.",
+  "celestech:pulsing_crystal": {
+    "action": "extract",
+    "hint": "Mark a Cepheid Variable with the tier 3 Star Radar. Fire a tier 3 Stellar Cannon for 4 Pulsing Crystals. Keep one with its Stellar Matter.",
     "requires": [
-      "celestech:stellar_fabricator",
-      "celestech:kilonova_gold",
-      "celestech:gravitons",
-      "celestech:basic_circuit",
-      "celestech:stellar_diamond",
+      "job:star_radar_t3",
+      "job:stellar_cannon_t3",
+      "celestech:star_tablet",
       "job:electricity"
+    ]
+  },
+  "celestech:quantum_circuit": {
+    "recipe": "celestech:fabricador/circuito_cuantico",
+    "hint": "Run the tier 5 Stellar Fabricator with one Kilonova Gold, one graviton, 2 Basic Circuits and one Stellar Diamond."
+  },
+  "celestech:rocket_shipyard": {
+    "action": "place",
+    "hint": "Start at tier 1. 4 × Launch Gantry. Add 8 Fluid Pipes. Allow 118 steel sheets for 352 wall blocks. Load the full bill and supply 60,320 FE.",
+    "requires": [
+      "celestech:structure_loader",
+      "celestech:structure_assembler",
+      "job:electricity",
+      "alloyed:steel_ingot",
+      "chemlib:titanium_plate",
+      "celestech:basic_circuit",
+      "create:fluid_pipe",
+      "celestech:containment_glass",
+      "celestech:copper_coil",
+      "alloyed:steel_sheet",
+      "exile_core:installation_launch_gantry"
+    ]
+  },
+  "celestech:solar_alloy": {
+    "recipe": "celestech:horno_arco/aleacion_solar",
+    "hint": "Start with the Plasma Arc Furnace. Use 2 steel ingots and 1 Condensed Plasma for 2 Solar Alloy. Later, melt gold at 2,600 K using an Orange Dwarf."
+  },
+  "celestech:solar_alloy_plate": {
+    "action": "roll",
+    "hint": "Roll 1 Solar Alloy in a powered Magnetic Rolling Mill for one plate. Allow 80 ticks at 20 FE per tick.",
+    "requires": [
+      "celestech:solar_alloy",
+      "celestech:magnetic_rolling_mill",
+      "job:electricity"
+    ]
+  },
+  "celestech:star_radar": {
+    "action": "place",
+    "hint": "Start at tier 1. 4 × Parallax Array. Allow 4 steel sheets for 10 wall blocks. Load the full bill and supply 5,600 FE.",
+    "requires": [
+      "celestech:structure_loader",
+      "celestech:structure_assembler",
+      "job:electricity",
+      "alloyed:steel_ingot",
+      "minecraft:spyglass",
+      "celestech:basic_circuit",
+      "celestech:containment_crystal",
+      "celestech:copper_coil",
+      "chemlib:titanium_ingot",
+      "alloyed:steel_sheet",
+      "exile_core:installation_parallax_array"
+    ]
+  },
+  "celestech:star_tablet": {
+    "recipe": "celestech:fabricador/tableta_estelar",
+    "hint": "Load 6 steel sheets, a Containment Crystal and a Basic Circuit into the tier 1 Stellar Fabricator. Store a radar target on the tablet and bring it to the cannon."
+  },
+  "celestech:stardust": {
+    "recipe": "oritech:particle/stardust_from_starlight_crystal",
+    "hint": "Collide a mature Starlight Crystal with a Charged Certus Quartz Crystal at the Particle Accelerator. Collect 4 Stardust."
+  },
+  "celestech:starlight_crystal": {
+    "action": "mine",
+    "hint": "Find the core of a sidereal bolide. Mine a mature Starlight Crystal for the block. Early growth drops Stardust directly."
+  },
+  "celestech:stellar_cannon": {
+    "action": "place",
+    "hint": "Start at tier 1. Insert the assembler. Allow 25 steel sheets for 73 wall blocks. Load the full bill and supply 15,680 FE.",
+    "requires": [
+      "celestech:structure_loader",
+      "celestech:structure_assembler",
+      "job:electricity",
+      "celestech:copper_coil",
+      "celestech:containment_crystal",
+      "celestech:basic_circuit",
+      "minecraft:blaze_rod",
+      "alloyed:steel_ingot",
+      "chemlib:titanium_ingot",
+      "alloyed:steel_sheet"
     ]
   },
   "celestech:stellar_diamond": {
     "action": "fuse",
-    "hint": "Take one coal block to the CelesTech Foundry. Heat it to the 7,500 K fusion point and keep it in the working range for 200 ticks.",
+    "hint": "Heat one coal block with a White Dwarf in a tier 2 Stellar Foundry. Hold just above 7,500 K. Move the orbit outward if the crucible overheats.",
     "requires": [
+      "job:white_dwarf",
+      "job:foundry_core_t2",
       "minecraft:coal_block",
-      "celestech:structure_loader",
-      "celestech:structure_assembler"
+      "job:electricity"
     ]
   },
   "celestech:stellar_fabricator": {
@@ -354,6 +853,16 @@
       "exile_core:installation_stellar_spindle"
     ]
   },
+  "celestech:stellar_matter": {
+    "action": "extract",
+    "hint": "Scan a Flare Star at the Star Radar. Aim the Stellar Cannon with the Star Tablet. Keep the star type on each stack. Match it to the core you want.",
+    "requires": [
+      "celestech:star_radar",
+      "celestech:stellar_cannon",
+      "celestech:star_tablet",
+      "job:electricity"
+    ]
+  },
   "celestech:structure_assembler": {
     "recipe": "celestech:mesa/ensamblador_fabricador",
     "hint": "At the Grand Assembly Table, use 6 steel ingots, 4 steel sheets, 2 motors, 2 Engineering Processors, a Containment Crystal and a superconductor."
@@ -361,6 +870,54 @@
   "celestech:structure_loader": {
     "recipe": "celestech:mesa/nucleo_cargador_estructuras",
     "hint": "At the Grand Assembly Table, use 8 steel sheets, 2 superconductors, 2 Cinnabar Dust, 2 motors, a hopper and 2 Containment Crystals."
+  },
+  "celestech:supernova_chamber": {
+    "action": "place",
+    "hint": "Start at tier 3. 16 × Shock Baffle. Allow 14 steel sheets for 40 wall blocks. Load the full bill and supply 130,000 FE.",
+    "requires": [
+      "celestech:structure_loader",
+      "celestech:structure_assembler",
+      "job:electricity",
+      "celestech:degenerate_plate",
+      "celestech:moissanite_lens",
+      "celestech:containment_glass",
+      "celestech:copper_coil",
+      "celestech:basic_circuit",
+      "minecraft:obsidian",
+      "alloyed:steel_sheet",
+      "exile_core:installation_shock_baffle",
+      "celestech:iridium_alloy"
+    ]
+  },
+  "celestech:surgery_chair": {
+    "action": "place",
+    "hint": "Start at tier 1. Insert the assembler. Allow 4 steel sheets for 9 wall blocks. Load the full bill and supply 5,440 FE.",
+    "requires": [
+      "celestech:structure_loader",
+      "celestech:structure_assembler",
+      "job:electricity",
+      "chemlib:titanium_ingot",
+      "celestech:basic_circuit",
+      "celestech:battery_cell_1",
+      "celestech:copper_coil",
+      "celestech:containment_glass",
+      "alloyed:steel_ingot",
+      "alloyed:steel_sheet"
+    ]
+  },
+  "celestech:technetium_rod": {
+    "action": "fuse",
+    "hint": "Use a Cepheid Variable for the Pulses signature in a tier 3 Stellar Foundry. Heat 4 Cinnabar Dust just above 3,000 K. The rod is delicate.",
+    "requires": [
+      "job:cepheid",
+      "job:foundry_core_t3",
+      "minecraft:redstone",
+      "job:electricity"
+    ]
+  },
+  "celestech:unfired_ceramic_crucible": {
+    "recipe": "celestech:mesa/crisol_ceramico_crudo",
+    "hint": "Place 7 clay balls in a deep U on the stump. Leave the centre and top middle empty."
   },
   "chemlib:chromium_oxide_dust": {
     "recipe": "create:splashing/immersiveengineering/crushed_raw_nickel",
@@ -424,6 +981,14 @@
     "recipe": "create:pressing/compat/immersiveengineering/plate_nickel",
     "hint": "Pass nickel under the powered press. Six plates cover a batch of four magnetic coils."
   },
+  "chemlib:osmium_ingot": {
+    "recipe": "chemlib:osmium_nugget_to_ingot",
+    "hint": "Fill a 3 × 3 grid with 9 osmium nuggets. Reserve an ingot for the Bedrock Extractor."
+  },
+  "chemlib:osmium_nugget": {
+    "recipe": "create:splashing/crushed_raw_platinum",
+    "hint": "Wash crushed raw platinum in a fan stream through water. Each wash yields 9 platinum nuggets and has a 25% chance to add one osmium nugget."
+  },
   "chemlib:platinum_ingot": {
     "recipe": "oritech:platinum_ingot_from_blasting_raw_platinum",
     "hint": "Blast raw platinum from the outer End. Set ingots aside for the high-temperature parts."
@@ -479,6 +1044,10 @@
       "minecraft:coal"
     ]
   },
+  "chemlib:titanium_plate": {
+    "recipe": "rocketnautics:pressing/titanium_ingot",
+    "hint": "Put one titanium ingot under a driven Mechanical Press. Each ingot makes one plate for space construction."
+  },
   "chemlib:tungsten_dust": {
     "recipe": "create:crushing/tungsten_ingot",
     "hint": "Feed a tungsten ingot between turning Crushing Wheels. Reserve 7 portions of dust for a carbide batch."
@@ -503,6 +1072,19 @@
     "recipe": "minecraft:workbench/mason_table",
     "hint": "Assemble 3 bricks, 2 cobblestone, 3 logs and a spare crafting stump. Use the side of the finished table for stonecutting."
   },
+  "chipped:tinkering_table": {
+    "recipe": "minecraft:workbench/tinkering_table",
+    "hint": "Bring 2 logs, 2 iron ingots, 2 signal torches, Cinnabar Dust and a crafting stump. Set the table beside the steel stock."
+  },
+  "complicated_bees:beeswax": {
+    "action": "press",
+    "hint": "Press Honey Combs under a rotating Mechanical Press for a 40% chance of Beeswax per comb. Collect 4 wax for a batch of Mellarium Panels.",
+    "requires": [
+      "complicated_bees:comb",
+      "create:mechanical_press",
+      "job:rotation"
+    ]
+  },
   "complicated_bees:comb": {
     "action": "gather",
     "hint": "Collect a honey comb from a working bee colony. Check the comb type before pressing it."
@@ -519,6 +1101,27 @@
   "complicated_bees:honeyed_planks": {
     "recipe": "complicated_bees:honeyed_planks",
     "hint": "Surround one Honey Droplet with 8 planks to coat the whole batch."
+  },
+  "complicated_bees:mellarium_base": {
+    "recipe": "complicated_bees:mellarium_base",
+    "hint": "Surround a Brood Tray with 8 Mellarium Panels. Two panel batches give enough for one base."
+  },
+  "complicated_bees:mellarium_panel": {
+    "recipe": "complicated_bees:mellarium_panel",
+    "hint": "Run 3 Honeyed Planks from top right to bottom left. Place Royal Jelly at top left, Pollen at bottom right and 4 Beeswax in the gaps. Take 4 panels."
+  },
+  "complicated_bees:pollen": {
+    "action": "gather",
+    "hint": "Collect Pollen from an Industrious or Tireless colony. Their respective production chances are 10% and 5% per roll."
+  },
+  "complicated_bees:royal_jelly": {
+    "action": "mill",
+    "hint": "Keep Imperial bees where they can yield Royal Combs. Mill Royal Combs in a rotating Millstone. Each has a 20% chance to yield Royal Jelly.",
+    "requires": [
+      "complicated_bees:comb",
+      "create:millstone",
+      "job:rotation"
+    ]
   },
   "create:andesite_alloy": {
     "recipe": "create:crafting/materials/andesite_alloy",
@@ -553,6 +1156,10 @@
   "create:blaze_cake_base": {
     "recipe": "create:compacting/blaze_cake",
     "hint": "Put 1 egg, 1 sugar and 1 Cinder Flour into a basin under the Mechanical Press. Keep the pressed base."
+  },
+  "create:brass_block": {
+    "recipe": "exile_core:pressing/create/brass_block",
+    "hint": "Compact 9 brass ingots in a Basin under a rotating Mechanical Press."
   },
   "create:brass_casing": {
     "recipe": "create:item_application/brass_casing_from_log",
@@ -620,9 +1227,13 @@
     "recipe": "create:crushing/raw_nickel",
     "hint": "Feed raw nickel between crushing wheels to prepare it for the shaft."
   },
+  "create:crushed_raw_platinum": {
+    "recipe": "create:crushing/raw_platinum",
+    "hint": "Drop raw platinum between inward-turning Crushing Wheels. Save the crushed material for washing."
+  },
   "create:crushing_wheel": {
     "recipe": "create:mechanical_crafting/crushing_wheel",
-    "hint": "Put a Grinding Hub in the centre of the crafter wall. Surround it with 4 planks and a border of 16 andesite alloy. Drive the two wheels inward."
+    "hint": "Make the Grinding Hub in Act 1. From Act 2, centre it in a crafter wall with 4 planks and 16 andesite alloy. The pair turns inward."
   },
   "create:deployer": {
     "recipe": "create:crafting/kinetics/deployer",
@@ -743,6 +1354,10 @@
     "recipe": "create:sandpaper_polishing/rose_quartz",
     "hint": "Put Rose Quartz in the off hand and use sandpaper in the main hand until the surface shines."
   },
+  "create:portable_fluid_interface": {
+    "recipe": "create:crafting/kinetics/portable_fluid_interface",
+    "hint": "Join one Copper Casing and one Chute at a crafting stump to make a Portable Fluid Interface."
+  },
   "create:powdered_obsidian": {
     "recipe": "create:crushing/obsidian",
     "hint": "Pass obsidian between crushing wheels. Start each Sturdy Sheet with one portion of powder."
@@ -778,6 +1393,10 @@
     "recipe": "create:crafting/kinetics/spout",
     "hint": "Set a copper casing above dried kelp. Feed it liquid and place the target on the depot beneath."
   },
+  "create:steam_engine": {
+    "recipe": "create:crafting/kinetics/steam_engine",
+    "hint": "Work over 4 copper blocks. Put a pipe left of 2 Andesite Alloys and a Steam Eccentric to the right. Set 2 lead ingots above the alloys."
+  },
   "create:stockpile_switch": {
     "recipe": "create:crafting/logistics/stockpile_switch",
     "hint": "Combine an Electron Tube, a brass casing and quartz to make the Threshold Switch."
@@ -812,6 +1431,10 @@
   "create:zinc_ingot": {
     "recipe": "create:blasting/zinc_ingot_from_raw_ore",
     "hint": "Blast raw zinc in the shaft. Keep a third of your brass charge as zinc."
+  },
+  "create:zinc_nugget": {
+    "recipe": "create:crafting/materials/zinc_nugget_from_decompacting",
+    "hint": "Split one zinc ingot into nine nuggets. Keep one for a pair of engine pistons."
   },
   "createaddition:alternator": {
     "recipe": "createaddition:mechanical_crafting/alternator",
@@ -861,9 +1484,41 @@
     "recipe": "createaddition:crafting/spool",
     "hint": "Place an iron rod between 2 iron plates in a column to make 24 empty spools."
   },
+  "createbigcannons:cannon_builder": {
+    "recipe": "createbigcannons:cannon_builder",
+    "hint": "At the Workbench put a Barrel Clamp between 2 steel sheets. Use 2 nuggets, an iron sheet, 2 cogwheels and 2 extension poles to complete the frame."
+  },
+  "createbigcannons:cannon_drill": {
+    "recipe": "createbigcannons:cannon_drill",
+    "hint": "At the Workbench put a Rifling Chuck over the casing. Flank the casing with 2 pipes and the upper of 2 extension poles with 2 cogwheels."
+  },
+  "createbigcannons:casting_sand": {
+    "recipe": "createbigcannons:casting_sand",
+    "hint": "Combine 2 sand, 2 clay balls and a dirt block to make one Casting Sand. Shape it around a mould before you pour."
+  },
+  "createdieselgenerators:diesel_engine": {
+    "recipe": "createdieselgenerators:crafting/diesel_engine",
+    "hint": "On the Engineering Bench combine a Fluid Tank, 2 Engine Pistons, 4 cast iron sheets, 1 brass block, 2 plastic sheets and a flint."
+  },
+  "createdieselgenerators:engine_piston": {
+    "recipe": "createdieselgenerators:crafting/engine_piston",
+    "hint": "Place a steel sheet at top left, a shaft in the centre and a zinc nugget at bottom right for 2 Engine Pistons."
+  },
+  "createdieselgenerators:large_diesel_engine": {
+    "recipe": "createdieselgenerators:crafting/large_diesel_engine",
+    "hint": "At the Engineering Bench build around an existing Diesel Engine with a Crank Web, 4 plastic, 2 cast iron and 2 brass sheets plus an Andesite Alloy."
+  },
   "createpropulsion:ion_thruster": {
     "recipe": "createpropulsion:crafting/ion_thruster",
     "hint": "Fit a slot cover between 2 brass sheets. Set the magnet over a chute and surround both on the sides with 4 Sturdy Sheets."
+  },
+  "createpropulsion:thruster": {
+    "recipe": "createpropulsion:crafting/thruster",
+    "hint": "Set an Injector Bell between iron sheets. Centre a Portable Fluid Interface above it and a Chute below it. Use copper sheets above and iron sheets below at the corners."
+  },
+  "cyberspace:graphene_coated_iron_ingot": {
+    "recipe": "cyberspace:graphene_coated_iron_ingot_recipe",
+    "hint": "Place an iron ingot in the centre. Put Graphene Mesh on each of its four sides to coat a pair of ingots."
   },
   "cyberspace:graphene_mesh": {
     "recipe": "cyberspace:graphene_mesh_recipe",
@@ -881,9 +1536,50 @@
     "recipe": "cyberspace:synthetic_capsule_recipe",
     "hint": "Set one plastic sheet between two pieces of Graphene Mesh in a column."
   },
+  "cyberspace:virtual_machine_core": {
+    "recipe": "cyberspace:virtual_machine_core_recipe",
+    "hint": "Put a Virtual Bus above a Fluix Crystal. Add Quartz Fibre on the three other sides and 4 graphene-coated iron ingots in the corners."
+  },
+  "draconicevolution:awakened_crafting_injector": {
+    "recipe": "draconicevolution:machines/awakened_crafting_injector",
+    "hint": "Fuse a Wyvern injector with 4 diamonds, 2 Wyvern Cores and an awakened block. Use Wyvern injectors and 256,000 energy.",
+    "requires": [
+      "draconicevolution:wyvern_crafting_injector"
+    ]
+  },
+  "draconicevolution:awakened_draconium_block": {
+    "recipe": "draconicevolution:awakened_draconium_block",
+    "hint": "Place 4 draconium blocks in the core. In Wyvern injectors, offer 6 Draconium Cores and a Dragon Heart. Use 50 million energy to awaken 4 blocks.",
+    "requires": [
+      "draconicevolution:wyvern_crafting_injector"
+    ]
+  },
+  "draconicevolution:awakened_draconium_ingot": {
+    "recipe": "draconicevolution:decompress/awakened_draconium_ingot",
+    "hint": "Divide one awakened block into 9 ingots. Keep 4 for the outer ingredients of a Draconic Reactor."
+  },
+  "draconicevolution:basic_crafting_injector": {
+    "recipe": "draconicevolution:machines/basic_crafting_injector",
+    "hint": "Combine 2 diamonds, a Draconium Core, 5 stone and an iron block. Face the injector toward the Fusion Crafting Core."
+  },
   "draconicevolution:chaos_shard": {
     "action": "hunt",
     "hint": "Defeat the Chaos Guardian on a Chaos Island. Collect the shard from its crystal and leave the island promptly."
+  },
+  "draconicevolution:chaotic_crafting_injector": {
+    "recipe": "draconicevolution:machines/chaotic_crafting_injector",
+    "hint": "Fuse an awakened injector with 4 diamonds, 4 large chaos fragments and a Dragon Egg. Use Draconic injectors and 8 million energy.",
+    "requires": [
+      "draconicevolution:awakened_crafting_injector"
+    ]
+  },
+  "draconicevolution:crafting_core": {
+    "recipe": "draconicevolution:machines/crafting_core",
+    "hint": "Place 4 lapis blocks in the corners and 4 diamonds around a Fusion Pedestal. Leave room for injectors along both axes."
+  },
+  "draconicevolution:draconium_block": {
+    "recipe": "draconicevolution:compress/draconium_block",
+    "hint": "Fill a 3 × 3 crafting grid with 9 draconium ingots."
   },
   "draconicevolution:draconium_core": {
     "recipe": "draconicevolution:components/draconium_core",
@@ -897,13 +1593,47 @@
     "recipe": "draconicevolution:components/draconium_ingot_from_dust",
     "hint": "Heat a portion of Draconium Dust to produce one ingot. Reserve four for each Draconium Core."
   },
+  "draconicevolution:dragon_heart": {
+    "action": "hunt",
+    "hint": "Defeat the Ender Dragon and collect its Dragon Heart. Keep the heart for awakening four draconium blocks in a single batch."
+  },
+  "draconicevolution:energy_core": {
+    "recipe": "draconicevolution:machines/energy_core",
+    "hint": "Combine 6 draconium ingots, 2 Wyvern Energy Cores and a Containment Gyre. Allow for the shell before placing it."
+  },
+  "draconicevolution:energy_core_stabilizer": {
+    "recipe": "draconicevolution:machines/energy_core_stabilizer",
+    "hint": "Set a Field Vane between 4 diamonds in the corners. Make a matched set of stabilizers for the core."
+  },
+  "draconicevolution:large_chaos_frag": {
+    "recipe": "draconicevolution:decompress/large_chaos_frag",
+    "hint": "Break down one Chaos Shard at a stump for 9 large fragments. Set aside 2 for the reactor core before upgrading injectors."
+  },
   "draconicevolution:particle_generator": {
     "recipe": "draconicevolution:machines/particle_generator",
     "hint": "Place 4 Blaze Rods around a Draconium Core. Fill the corners with Cinnabar Blocks."
   },
+  "draconicevolution:reactor_core": {
+    "recipe": "draconicevolution:machines/reactor_core",
+    "hint": "Use a Chaos Cage as the focus for Chaotic Fusion. Load 4 awakened draconium ingots, 3 draconium ingots and 2 large chaos fragments.",
+    "requires": [
+      "draconicevolution:chaotic_crafting_injector"
+    ]
+  },
   "draconicevolution:wyvern_core": {
     "recipe": "draconicevolution:components/wyvern_core",
     "hint": "Set a Nether Star between 4 Draconium Cores and fill the corners with draconium ingots."
+  },
+  "draconicevolution:wyvern_crafting_injector": {
+    "recipe": "draconicevolution:machines/wyvern_crafting_injector",
+    "hint": "Fuse a basic injector with 4 diamonds, 2 Draconium Cores, a Wyvern Core and a draconium block. Use basic injectors and 32,000 energy.",
+    "requires": [
+      "draconicevolution:basic_crafting_injector"
+    ]
+  },
+  "draconicevolution:wyvern_energy_core": {
+    "recipe": "draconicevolution:components/wyvern_energy_core",
+    "hint": "Arrange 4 draconium ingots and 4 Cinnabar Blocks around a Draconium Core. The Energy Core takes two of these."
   },
   "exile_commons:diamond_bead": {
     "action": "earn",
@@ -1369,6 +2099,10 @@
     "action": "dig",
     "hint": "Collect termite clay from the tall mounds in the Termite Savanna."
   },
+  "extendedae:assembler_matrix_frame": {
+    "recipe": "extendedae:assembler_matrix_frame",
+    "hint": "Surround a Pattern Bus with lapis on each side and Nether Quartz in each corner. Keep the blocks for the outer frame."
+  },
   "extendedae:entro_crystal": {
     "action": "grow",
     "hint": "Drop an Entro Seed in water. Let it grow into a crystal before picking it up.",
@@ -1408,6 +2142,117 @@
     "recipe": "garnished:milling/crushed_ender_pearl",
     "hint": "Mill one Ender Pearl. Collect one guaranteed portion of crushed pearl, with a chance of a second."
   },
+  "goety:crypt_bricks": {
+    "recipe": "goety:crypt/crypt_bricks",
+    "hint": "Place 4 polished Crypt Stone in a square. Take 4 Crypt Bricks for the dark masonry."
+  },
+  "goety:crypt_stone": {
+    "action": "find",
+    "hint": "Recover Crypt Stone in Hardlands structures. Fire the whole block, then fit its polished face in the crypt variant of a Dark Altar."
+  },
+  "goety:crypt_stone_polished": {
+    "recipe": "goety:crypt/crypt_stone_polished_smelting",
+    "hint": "Fire a Crypt Stone in the kiln. Group four polished blocks for the brick finish."
+  },
+  "goety:dark_altar": {
+    "recipe": "goety:dark_altar",
+    "hint": "Place a Shade Reliquary between two blocks of Shade Stone. Set an emerald over each outer block.",
+    "choose": [
+      "goety:shade_stone"
+    ]
+  },
+  "goety:dark_altar_blackstone": {
+    "recipe": "goety:dark_altar_blackstone",
+    "hint": "Place a Shade Reliquary between two blocks of Blackstone. Set an emerald over each outer block.",
+    "choose": [
+      "minecraft:blackstone"
+    ]
+  },
+  "goety:dark_altar_crypt_stone": {
+    "recipe": "goety:dark_altar_crypt_stone",
+    "hint": "Place a Shade Reliquary between two blocks of Crypt Bricks. Set an emerald over each outer block.",
+    "choose": [
+      "goety:crypt_bricks"
+    ]
+  },
+  "goety:dark_altar_deepslate": {
+    "recipe": "goety:dark_altar_deepslate",
+    "hint": "Place a Shade Reliquary between two blocks of Deepslate Bricks. Set an emerald over each outer block.",
+    "choose": [
+      "minecraft:deepslate_bricks"
+    ]
+  },
+  "goety:dark_altar_end_stone": {
+    "recipe": "goety:dark_altar_end_stone",
+    "hint": "Place a Shade Reliquary between two blocks of End Stone Bricks. Set an emerald over each outer block.",
+    "choose": [
+      "minecraft:end_stone_bricks"
+    ]
+  },
+  "goety:dark_altar_highrock": {
+    "recipe": "goety:dark_altar_highrock",
+    "hint": "Place a Shade Reliquary between two blocks of Highrock. Set an emerald over each outer block.",
+    "choose": [
+      "goety:highrock"
+    ]
+  },
+  "goety:dark_altar_marble": {
+    "recipe": "goety:dark_altar_marble",
+    "hint": "Place a Shade Reliquary between two blocks of Marble. Set an emerald over each outer block.",
+    "choose": [
+      "goety:marble"
+    ]
+  },
+  "goety:dark_altar_nether_brick": {
+    "recipe": "goety:dark_altar_nether_brick",
+    "hint": "Place a Shade Reliquary between two blocks of Nether Bricks. Set an emerald over each outer block.",
+    "choose": [
+      "minecraft:nether_bricks"
+    ]
+  },
+  "goety:dark_altar_ominous_stone": {
+    "recipe": "goety:dark_altar_ominous_stone",
+    "hint": "Place a Shade Reliquary between two blocks of Ominous Stone. Set an emerald over each outer block.",
+    "choose": [
+      "goety:ominous_stone"
+    ]
+  },
+  "goety:dark_altar_prismarine": {
+    "recipe": "goety:dark_altar_prismarine",
+    "hint": "Place a Shade Reliquary between two blocks of Prismarine Bricks. Set an emerald over each outer block.",
+    "choose": [
+      "minecraft:prismarine_bricks"
+    ]
+  },
+  "goety:dark_altar_stone": {
+    "recipe": "goety:dark_altar_stone",
+    "hint": "Place a Shade Reliquary between two blocks of Stone. Set an emerald over each outer block.",
+    "choose": [
+      "minecraft:stone"
+    ]
+  },
+  "goety:ectoplasm": {
+    "action": "find",
+    "hint": "Search chests and urns in Hardlands crypts. Preserve one Ectoplasm for a Totem of Roots."
+  },
+  "goety:highrock": {
+    "recipe": "goety:highrock/highrock",
+    "hint": "Put 2 andesite in opposite corners of a square. Fill the other two with stone. Take 4 Highrock."
+  },
+  "goety:marble": {
+    "recipe": "goety:marble/marble_craft",
+    "hint": "Place a Totem of Roots in the centre of 8 Calcite to make 8 Marble.",
+    "choose": [
+      "goety:totem_of_roots"
+    ]
+  },
+  "goety:ominous_stone": {
+    "recipe": "goety:ominous/ominous_stone",
+    "hint": "Surround a Lapis Lazuli with 8 blocks of andesite. Take 8 Ominous Stone.",
+    "choose": [
+      "minecraft:andesite"
+    ]
+  },
   "goety:pedestal": {
     "recipe": "goety:pedestal",
     "hint": "Make a column of two Shade Stone Slabs with a full Shade Stone block in the middle."
@@ -1419,6 +2264,10 @@
   "goety:shade_stone_slab": {
     "recipe": "goety:shade/shade_stone_slab",
     "hint": "Lay 3 Shade Stone in a row to cut 6 slabs."
+  },
+  "goety:totem_of_roots": {
+    "recipe": "goety:totem_of_roots",
+    "hint": "Put Ectoplasm in the centre and one stick on each side. Add lapis in the two upper corners."
   },
   "hbm:rbmk_blank": {
     "recipe": "hbm:rbmk/blank",
@@ -1436,6 +2285,63 @@
     "recipe": "hbm:rbmk/shield",
     "hint": "Ring 1 lead ingot with 8 stone bricks for 8 shield blocks."
   },
+  "iceandfire:dragonforge_fire_brick": {
+    "recipe": "iceandfire:dragonforge_fire_brick",
+    "hint": "Put 5 fire dragon scale blocks in the corners and centre. Fill the four sides with Stone Bricks. One batch makes 4 forge bricks.",
+    "choose": [
+      "iceandfire:dragonscale_bronze"
+    ]
+  },
+  "iceandfire:dragonforge_fire_core_disabled": {
+    "recipe": "iceandfire:dragonforge_fire_core_disabled",
+    "hint": "Ring a Ember Throat with 8 Fire Dragonforge Bricks. Prepare two brick batches for the core before making its outer walls."
+  },
+  "iceandfire:dragonforge_ice_brick": {
+    "recipe": "iceandfire:dragonforge_ice_brick",
+    "hint": "Put 5 ice dragon scale blocks in the corners and centre. Fill the four sides with Stone Bricks. One batch makes 4 forge bricks.",
+    "choose": [
+      "iceandfire:dragonscale_blue"
+    ]
+  },
+  "iceandfire:dragonforge_ice_core_disabled": {
+    "recipe": "iceandfire:dragonforge_ice_core_disabled",
+    "hint": "Ring a Frost Throat with 8 Ice Dragonforge Bricks. Prepare two brick batches for the core before making its outer walls."
+  },
+  "iceandfire:dragonforge_lightning_brick": {
+    "recipe": "iceandfire:dragonforge_lightning_brick",
+    "hint": "Put 5 lightning dragon scale blocks in the corners and centre. Fill the four sides with Stone Bricks. One batch makes 4 forge bricks.",
+    "choose": [
+      "iceandfire:dragonscale_amethyst"
+    ]
+  },
+  "iceandfire:dragonforge_lightning_core_disabled": {
+    "recipe": "iceandfire:dragonforge_lightning_core_disabled",
+    "hint": "Ring a Storm Throat with 8 Lightning Dragonforge Bricks. Prepare two brick batches for the core before making its outer walls."
+  },
+  "iceandfire:dragonscale_amethyst": {
+    "recipe": "exile_core:pressing/iceandfire/dragonscale_amethyst",
+    "hint": "Compact 9 matching amethyst scales in a Basin under a rotating Mechanical Press. Each press produces one block."
+  },
+  "iceandfire:dragonscale_blue": {
+    "recipe": "exile_core:pressing/iceandfire/dragonscale_blue",
+    "hint": "Compact 9 matching blue scales in a Basin under a rotating Mechanical Press. Each press produces one block."
+  },
+  "iceandfire:dragonscale_bronze": {
+    "recipe": "exile_core:pressing/iceandfire/dragonscale_bronze",
+    "hint": "Compact 9 matching bronze scales in a Basin under a rotating Mechanical Press. Each press produces one block."
+  },
+  "iceandfire:dragonscales_amethyst": {
+    "action": "hunt",
+    "hint": "Collect amethyst scales from a lightning dragon of that colour. Keep 9 matching scales for each full block."
+  },
+  "iceandfire:dragonscales_blue": {
+    "action": "hunt",
+    "hint": "Collect blue scales from a ice dragon of that colour. Keep 9 matching scales for each full block."
+  },
+  "iceandfire:dragonscales_bronze": {
+    "action": "hunt",
+    "hint": "Collect bronze scales from a fire dragon of that colour. Keep 9 matching scales for each full block."
+  },
   "iceandfire:fire_dragon_heart": {
     "action": "hunt",
     "hint": "Recover the heart of an elder fire dragon. Check its element against the forge you are building."
@@ -1452,13 +2358,45 @@
     "recipe": "immersiveengineering:crafting/blastbrick",
     "hint": "Set 4 bricks and 4 Nether Bricks around a Tuyere Liner for 3 Blast Bricks. Prepare 9 batches for the 27-block furnace."
   },
+  "immersiveengineering:blastbrick_reinforced": {
+    "recipe": "immersiveengineering:crafting/blastbrick_reinforced",
+    "hint": "Combine a Blast Brick, a steel sheet and an iron sheet. Repeat for 27 reinforced bricks. Top the assembled furnace with a hopper."
+  },
+  "immersiveengineering:blastfurnace_preheater": {
+    "recipe": "immersiveengineering:crafting/blastfurnace_preheater",
+    "hint": "Put a Hot Blast Winding in the centre with a brick below it. Fill the remaining 7 positions with Iron Sheetmetal."
+  },
   "immersiveengineering:coil_lv": {
     "recipe": "immersiveengineering:crafting/coil_lv",
     "hint": "Wind 8 copper wire coils around an iron rod. One LV coil fits the centre of a Hot Blast Winding."
   },
+  "immersiveengineering:cokebrick": {
+    "recipe": "immersiveengineering:crafting/cokebrick",
+    "hint": "Centre a Coke Flue between 4 fired bricks. Put 4 clay balls in the corners for 3 Coke Bricks. Repeat 9 times for the oven."
+  },
+  "immersiveengineering:component_steel": {
+    "recipe": "immersiveengineering:crafting/component_steel",
+    "hint": "Lay four steel sheets in the corners of a 3 × 3 grid and copper wire in the middle."
+  },
   "immersiveengineering:connector_lv": {
     "recipe": "immersiveengineering:crafting/connector_lv",
     "hint": "Use 3 copper rods and 4 terracotta for 4 LV Connectors. Fit one on the generator and one on the machine."
+  },
+  "immersiveengineering:heavy_engineering": {
+    "recipe": "immersiveengineering:crafting/heavy_engineering",
+    "hint": "Place 4 Steel Sheetmetal in the corners, 4 Steel Mechanical Components on the sides and the Dredge Gearbox in the middle. Take 4 heavy engineering blocks."
+  },
+  "immersiveengineering:sheetmetal_iron": {
+    "recipe": "immersiveengineering:crafting/sheetmetal_iron",
+    "hint": "Leave the centre empty. Put an iron sheet on each side of it for 4 blocks of Iron Sheetmetal."
+  },
+  "immersiveengineering:sheetmetal_steel": {
+    "action": "finish",
+    "hint": "Use a Tinkering Table to change Steel Sheet Metal to Steel Sheetmetal with Construction 22. Check for the Immersive Engineering block before filling the corners.",
+    "requires": [
+      "chipped:tinkering_table",
+      "alloyed:steel_sheet_metal"
+    ]
   },
   "immersiveengineering:wirecoil_copper": {
     "recipe": "immersiveengineering:crafting/wirecoil_copper",
@@ -1581,7 +2519,10 @@
   },
   "minecraft:candle": {
     "recipe": "minecraft:candle",
-    "hint": "Pair string with honeycomb on the stump. Save one candle for the Arcana Bench."
+    "hint": "Pair string with honeycomb on the stump. Save one candle for the Arcana Bench.",
+    "choose": [
+      "minecraft:honeycomb"
+    ]
   },
   "minecraft:carrot": {
     "action": "grow",
@@ -1711,6 +2652,10 @@
     "action": "dig",
     "hint": "Dig ordinary dirt near water. Wet the block to make mud."
   },
+  "minecraft:dragon_egg": {
+    "action": "hunt",
+    "hint": "Collect the Ender Dragon trophy once. For repeats, grow the Dragon Egg crop on its Crux. Make three chunks from 27 essence and combine them for another egg."
+  },
   "minecraft:dried_kelp": {
     "recipe": "minecraft:dried_kelp_from_campfire_cooking",
     "hint": "Collect kelp underwater and cook it on the campfire for the spout’s seal."
@@ -1722,6 +2667,10 @@
   "minecraft:egg": {
     "action": "gather",
     "hint": "Check the ground near adult chickens. Collect a laid egg for pickling."
+  },
+  "minecraft:emerald": {
+    "action": "mine",
+    "hint": "Look for emerald ore in mountain stone. Use a suitable mining head and keep the gem for the altar."
   },
   "minecraft:end_stone": {
     "action": "mine",
@@ -1858,6 +2807,10 @@
   "minecraft:kelp": {
     "action": "cut",
     "hint": "Cut kelp above its lowest stem in the sea. Dry the harvest for use in funnels and belts."
+  },
+  "minecraft:lapis_block": {
+    "recipe": "exile_core:pressing/minecraft/lapis_block",
+    "hint": "Add 9 Lapis Lazuli and 100 mB water to a Basin under a driven Mechanical Press. Keep 4 blocks for the corners of the Fusion Crafting Core."
   },
   "minecraft:lapis_lazuli": {
     "action": "mine",
@@ -2057,6 +3010,10 @@
     "action": "pick",
     "hint": "Pick a red poppy in an open meadow."
   },
+  "minecraft:prismarine_bricks": {
+    "recipe": "minecraft:prismarine_bricks",
+    "hint": "Fit 9 Prismarine Shards into a full square. Reserve the block for the ocean finish of the Dark Altar."
+  },
   "minecraft:prismarine_crystals": {
     "action": "hunt",
     "hint": "Collect crystals from guardians at an ocean monument. Keep the shards separately."
@@ -2150,6 +3107,10 @@
     "recipe": "minecraft:sandstone",
     "hint": "Pack 4 sand into a square on a stump for a sandstone block. Keep the whole block for a Coke Flue."
   },
+  "minecraft:sculk_sensor": {
+    "action": "find",
+    "hint": "Retrieve a sensor from the Deep Dark with a Silky tool. Wool between you and the sensor blocks vibration. Keep it for the collector."
+  },
   "minecraft:sea_lantern": {
     "recipe": "minecraft:sea_lantern",
     "hint": "Put 4 prismarine shards in the corners at the stump. Fill the cross with 5 prismarine crystals."
@@ -2213,6 +3174,10 @@
   "minecraft:spruce_trapdoor": {
     "recipe": "minecraft:spruce_trapdoor",
     "hint": "Lay 6 spruce planks in two rows for 2 trapdoors. Keep one for the silo."
+  },
+  "minecraft:spyglass": {
+    "recipe": "minecraft:spyglass",
+    "hint": "Make a column with an Amethyst Shard on top of two copper ingots. Fit the Spyglass to the Star Radar package."
   },
   "minecraft:stick": {
     "recipe": "minecraft:stick",
@@ -2326,6 +3291,14 @@
       "tconstruct:kama"
     ]
   },
+  "mysticalagriculture:infusion_altar": {
+    "recipe": "mysticalagriculture:infusion_altar",
+    "hint": "Set a Germination Focus between 2 gold ingots. Add an obsidian block underneath and three more along the bottom."
+  },
+  "mysticalagriculture:infusion_pedestal": {
+    "recipe": "mysticalagriculture:infusion_pedestal",
+    "hint": "Place gold on either side of an Essence Cup and stand the cup on 2 obsidian. Prepare eight pedestals for the infusion circle."
+  },
   "mysticalagriculture:prosperity_shard": {
     "recipe": "mysticalagriculture:prosperity_shard",
     "hint": "Arrange 8 Certus Quartz Crystals around one Nether Star for 16 Prosperity Shards."
@@ -2378,6 +3351,10 @@
     "recipe": "oritech:foundry/alloy/adamant",
     "hint": "Combine diamond and nickel in a Foundry. Put one ingot in the centre of the Assembler recipe."
   },
+  "oritech:advanced_battery": {
+    "recipe": "oritech:motor/advbattery",
+    "hint": "Put lithium over 2 Energite Ingots in a column. Flank the two lower rows with 4 steel sheets."
+  },
   "oritech:advanced_computing_engine": {
     "recipe": "oritech:atomicforge/advcomputer",
     "hint": "Use a Processing Unit, a Calculation Processor and a Silicon Wafer at the Atomic Forge."
@@ -2390,6 +3367,10 @@
     "recipe": "oritech:crafting/atomicforge",
     "hint": "On the Grand Assembly Table, fit 6 iron plating blocks and 2 each of Flux Gates, Flux Yokes, duratium, plastic, platinum and Enderic Compound."
   },
+  "oritech:big_solar_panel_block": {
+    "recipe": "oritech:crafting/solar",
+    "hint": "At the Grand Assembly Table, line up 6 wafers over 6 Energite. Put the Advanced Battery left of the Tracking Inverter with Flux Gates at the ends."
+  },
   "oritech:carbon_fibre_strands": {
     "recipe": "oritech:centrifuge/carbon",
     "hint": "Spin coal dust in a centrifuge to separate the carbon fibres."
@@ -2401,6 +3382,14 @@
   "oritech:coal_dust": {
     "recipe": "oritech:pulverizer/coal",
     "hint": "Grind coal or charcoal into fine dust. Keep it separate from the coke used for graphite."
+  },
+  "oritech:cooler_block": {
+    "recipe": "oritech:crafting/cooler",
+    "hint": "At the Engineering Bench, put the Brine Manifold between 2 fluid pipes. Add 7 iron ingots, 2 copper sheets, 2 ice and a cauldron."
+  },
+  "oritech:deep_drill_block": {
+    "recipe": "oritech:crafting/deepdrill",
+    "hint": "Make a 3 × 6 pattern at the Grand Assembly Table. Seat the osmium between two coils and put the Bedrock Crown directly below the steel sheet."
   },
   "oritech:dubios_container": {
     "recipe": "oritech:motor/dubios",
@@ -2434,6 +3423,10 @@
     "recipe": "oritech:crafting/foundry",
     "hint": "Fit an Induction Cradle above a cauldron with 7 Fireproof Brick blocks, 2 copper ingots, 2 magnetic coils and 2 graphite ingots."
   },
+  "oritech:fragment_forge_block": {
+    "recipe": "oritech:crafting/crusher",
+    "hint": "At the Engineering Bench, put a Split Anvil between 2 steel sheets. Add 6 plastic sheets, 2 motors and 3 iron plating blocks."
+  },
   "oritech:heisenberg_compensator": {
     "recipe": "oritech:atomicforge/compensator",
     "hint": "Feed a Super AI Chip and 2 adamant ingots into the Atomic Forge."
@@ -2465,9 +3458,21 @@
     "recipe": "oritech:crafting/core3",
     "hint": "Surround a capacitor with 8 carbon fibre strands. Keep this Oritech core for its marked socket."
   },
+  "oritech:machine_efficiency_addon": {
+    "recipe": "oritech:crafting/addon/eff",
+    "hint": "Put the Loss Recovery Coil above an iron plating block. Add 5 plastic sheets around the top and sides and 2 Carbon Fibre Strands at the bottom corners."
+  },
   "oritech:machine_fluid_addon": {
     "recipe": "oritech:crafting/addon/fluid",
     "hint": "Wrap 5 Carbon Fibre Strands around a copper sheet. Place silicon between 2 bronze ingots on the bottom row. Connect the addon to your Centrifuge."
+  },
+  "oritech:machine_speed_addon": {
+    "recipe": "oritech:crafting/addon/speed",
+    "hint": "Put the Governor Rotor above an iron plating block. Add 5 plastic sheets around the top and sides and 2 Magnetic Coils at the bottom corners."
+  },
+  "oritech:machine_yield_addon": {
+    "recipe": "oritech:crafting/addon/yield",
+    "hint": "Put the Sorting Optic above an iron plating block. Add 5 plastic sheets around the top and sides and 2 Electrum Wires at the bottom corners."
   },
   "oritech:magnetic_coil": {
     "recipe": "oritech:crafting/magnet",
@@ -2503,6 +3508,10 @@
     "recipe": "oritech:crafting/manualresin",
     "hint": "Mix 3 sand with a bucket of light naphtha to make resin."
   },
+  "oritech:powered_furnace_block": {
+    "recipe": "oritech:crafting/electricfurnace",
+    "hint": "At the Engineering Bench, set the Resistance Bank between 2 fireproof bricks. Add 5 copper ingots, 2 silicon, 4 magnetic coils and a Kiln Hatch."
+  },
   "oritech:processing_unit": {
     "recipe": "oritech:assembler/processingunit",
     "hint": "Feed a plastic sheet, carbon fibre, a tin ingot and an Electron Tube into the Assembler. One unit goes into the Grand Assembly Table."
@@ -2535,6 +3544,10 @@
     "action": "mine",
     "hint": "Mine uranium ore with the required protection. Set aside raw pieces for the Flux Gates."
   },
+  "oritech:reactor_controller": {
+    "recipe": "oritech:crafting/controller",
+    "hint": "At the Grand Assembly Table put a Neutron Monitor beside a Reactor Wall. Add 8 lead plates, 2 plastic sheets and 2 processing units."
+  },
   "oritech:reactor_wall": {
     "recipe": "oritech:crafting/reactorplatingcrafting",
     "hint": "Put nickel in the centre. Fill the corners with steel ingots and the remaining spaces with 4 iron plating blocks for 4 walls.",
@@ -2549,6 +3562,10 @@
   "oritech:refinery_module_block": {
     "recipe": "oritech:crafting/refinerymodulealt",
     "hint": "Build a module from 5 copper, one Metal Beam, 2 silicon and a Fluid Tank. Make 3 for a refinery."
+  },
+  "oritech:shrinker_block": {
+    "recipe": "oritech:crafting/shrinker",
+    "hint": "At the Grand Assembly Table fit a Splice Die and Strange Matter Bucket between 2 coils and 2 superconductors. Fill the top row with 6 containers."
   },
   "oritech:silicon_wafer": {
     "recipe": "exile_core:beam/silicon_wafer",
@@ -2572,6 +3589,17 @@
       "oritech:pump_block",
       "minecraft:bucket",
       "job:cores"
+    ]
+  },
+  "oritech:still_strange_matter_bucket": {
+    "action": "refine",
+    "hint": "Refine lava with Enderic Compound. Draw 100 mB of Strange Matter from the last outlet per run. Collect 10 batches to fill a bucket.",
+    "requires": [
+      "oritech:refinery_block",
+      "minecraft:bucket",
+      "minecraft:lava_bucket",
+      "oritech:enderic_compound",
+      "job:electricity"
     ]
   },
   "oritech:super_ai_chip": {
@@ -2639,6 +3667,14 @@
     "recipe": "tconstruct:common/materials/cobalt_ingot_blasting",
     "hint": "Blast raw cobalt from the Nether and tap one ingot. Reserve it for the Cleaving Vise."
   },
+  "tconstruct:foundry_controller": {
+    "recipe": "tconstruct:smeltery/casting/scorched/foundry_controller",
+    "hint": "Set Scorched Bricks in a casting basin. Melt two obsidian blocks at 1,000 °C. Pour 2,000 mB of molten obsidian over the masonry for the controller.",
+    "choose": [
+      "tconstruct:scorched_bricks",
+      "minecraft:obsidian"
+    ]
+  },
   "tconstruct:grout": {
     "recipe": "tconstruct:smeltery/seared/grout",
     "hint": "Mix a ball of clay, sand and gravel to make 2 grout."
@@ -2653,6 +3689,10 @@
       "exile_core:oak_crafting_stump",
       "exile_tinkers:loose_stone"
     ]
+  },
+  "tconstruct:nether_grout": {
+    "recipe": "tconstruct:smeltery/scorched/nether_grout",
+    "hint": "Mix a Magma Cream, a Soul Sand and a Gravel for two portions of Nether Grout."
   },
   "tconstruct:pick_head": {
     "action": "shape",
@@ -2677,13 +3717,25 @@
     "action": "mine",
     "hint": "Mine Nether cobalt with a cobalt-capable pick. Bring the raw ore back to the shaft."
   },
+  "tconstruct:scorched_brick": {
+    "recipe": "tconstruct:smeltery/scorched/scorched_brick_kiln",
+    "hint": "Charge the blast shaft with Nether Grout and coke. Work the bellows. One portion makes one Scorched Brick."
+  },
+  "tconstruct:scorched_bricks": {
+    "recipe": "tconstruct:smeltery/scorched/scorched_bricks_from_brick",
+    "hint": "Set four individual scorched bricks in a square to make one block. Keep a whole block for the casting basin."
+  },
   "tconstruct:seared_basin": {
     "recipe": "tconstruct:smeltery/seared/basin",
-    "hint": "Make a deep U of 7 Seared Bricks. Place it a block below the Faucet and put the Nether Star in before pouring."
+    "hint": "Shape 7 individual Seared Bricks into a U. Set the basin below a faucet. Fit a whole masonry block for a controller or a Nether Star for a steel pour."
   },
   "tconstruct:seared_brick": {
     "recipe": "tconstruct:smeltery/seared/seared_brick_kiln",
     "hint": "Drop grout down the blast shaft with coke. Pump the bellows for Seared Bricks."
+  },
+  "tconstruct:seared_bricks": {
+    "recipe": "tconstruct:smeltery/seared/seared_bricks_from_brick",
+    "hint": "Set four individual seared bricks in a square to make one block. Keep a whole block for the casting basin."
   },
   "tconstruct:seared_faucet": {
     "recipe": "tconstruct:smeltery/seared/faucet",
@@ -2691,15 +3743,21 @@
   },
   "tconstruct:seared_fuel_gauge": {
     "recipe": "tconstruct:smeltery/seared/fuel_gauge",
-    "hint": "Set 4 Seared Bricks at the corners and 5 glass in the cross. Leave the gauge empty to build the Melter."
+    "hint": "Set 4 Seared Bricks at the corners and 5 glass in the cross. Leave the gauge empty to build the Melter.",
+    "choose": [
+      "minecraft:glass"
+    ]
   },
   "tconstruct:seared_fuel_tank": {
     "recipe": "tconstruct:smeltery/seared/fuel_tank",
-    "hint": "Surround clear glass with 8 Seared Bricks. Set the tank under a Seared Melter and fuel it with lava."
+    "hint": "Surround clear glass with 8 Seared Bricks. Set the tank under a Seared Melter and fuel it with lava.",
+    "choose": [
+      "minecraft:glass"
+    ]
   },
   "tconstruct:seared_melter": {
     "recipe": "tconstruct:smeltery/seared/melter",
-    "hint": "Support an empty fuel gauge with 5 Seared Bricks. Set it over lava fuel. Feed 8 steel ingots for 720 mB of molten steel."
+    "hint": "Make a Melter from an empty gauge and 5 individual Seared Bricks. Place it on a lava tank. Melt 8 copper ingots for the Smeltery or steel for later casting."
   },
   "tconstruct:small_blade": {
     "action": "shape",
@@ -2707,6 +3765,13 @@
     "requires": [
       "minecraft:flint",
       "exile_tinkers:loose_stone"
+    ]
+  },
+  "tconstruct:smeltery_controller": {
+    "recipe": "tconstruct:smeltery/casting/seared/smeltery_controller",
+    "hint": "Put one Seared Bricks block in a casting basin. Melt 8 copper ingots in a lava-fired Melter. Pour 720 mB over the block for one controller.",
+    "choose": [
+      "tconstruct:seared_bricks"
     ]
   },
   "tconstruct:tool_binding": {
@@ -2728,6 +3793,10 @@
   "tfmg:cast_iron_ingot": {
     "recipe": "tfmg:compacting/cast_iron",
     "hint": "Under a Mechanical Press, heat 1 iron ingot and 1 coal in a basin. Take the cast iron ingot."
+  },
+  "tfmg:cast_iron_sheet": {
+    "recipe": "tfmg:pressing/cast_iron_ingot",
+    "hint": "Place a cast iron ingot under a rotating Mechanical Press. Feed sheets to both sizes of diesel engine."
   },
   "tfmg:coal_coke": {
     "action": "fire",
@@ -2768,5 +3837,9 @@
   "twilightforest:oak_drying_rack": {
     "recipe": "twilightforest:wood/oak_drying_rack",
     "hint": "Tie a stick to 2 oak planks with cordage. Set the rack out of the rain. Place a fire below to speed drying."
+  },
+  "vampirism:altar_infusion": {
+    "recipe": "vampirism:vampire/altar_infusion",
+    "hint": "Set Crying Obsidian between 2 Nocturne Chalices. Add a full row of 3 Crying Obsidian below."
   }
 }

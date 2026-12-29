@@ -104,6 +104,69 @@
     "cores": [
       "job:electricity",
       "oritech:machine_core_1"
+    ],
+    "nebula_gases": [
+      "celestech:nebula_condenser",
+      "celestech:gas_centrifuge",
+      "create:fluid_pipe",
+      "create:mechanical_pump",
+      "job:rotation",
+      "job:electricity"
+    ],
+    "flare_star": [
+      "celestech:forge_core",
+      "celestech:nebula_core",
+      "celestech:containment_cell_1",
+      "job:electricity"
+    ],
+    "white_dwarf": [
+      "job:forge_core_t2",
+      "celestech:containment_cell_2",
+      "celestech:degenerate_matter",
+      "job:nebula_gases"
+    ],
+    "orange_dwarf": [
+      "job:forge_core_t2",
+      "celestech:containment_cell_2",
+      "celestech:degenerate_matter",
+      "celestech:stardust",
+      "job:nebula_gases"
+    ],
+    "cepheid": [
+      "job:forge_core_t3",
+      "celestech:containment_cell_3",
+      "celestech:pulsing_crystal",
+      "celestech:stardust",
+      "job:nebula_gases"
+    ],
+    "blue_star": [
+      "job:forge_core_t3",
+      "celestech:containment_cell_3",
+      "job:star_radar_t3",
+      "job:stellar_cannon_t3",
+      "celestech:star_tablet",
+      "job:electricity",
+      "celestech:stardust",
+      "job:nebula_gases"
+    ],
+    "pulsar": [
+      "celestech:supernova_chamber",
+      "job:blue_star",
+      "celestech:containment_cell_4",
+      "job:electricity"
+    ],
+    "hypergiant": [
+      "job:forge_core_t4",
+      "celestech:containment_cell_4",
+      "celestech:condensed_stellar_wind",
+      "celestech:stardust",
+      "job:nebula_gases"
+    ],
+    "black_hole": [
+      "celestech:supernova_chamber",
+      "job:hypergiant",
+      "celestech:containment_cell_5",
+      "job:electricity"
     ]
   },
   "stations": {
@@ -128,7 +191,7 @@
     ],
     "celestech:plasma_arc_furnace": [
       "celestech:plasma_arc_furnace",
-      "job:argon"
+      "job:electricity"
     ],
     "celestech:fabricador": [
       "celestech:stellar_fabricator",
@@ -260,6 +323,10 @@
     ],
     "ae2:transform": [],
     "create:item_application": [],
-    "immersiveengineering:blast_furnace": []
+    "immersiveengineering:blast_furnace": [],
+    "draconicevolution:fusion_crafting": [
+      "draconicevolution:crafting_core",
+      "job:electricity"
+    ]
   }
 }

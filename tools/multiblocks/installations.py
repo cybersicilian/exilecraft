@@ -47,8 +47,12 @@ def recipe(plan):
                plan['skill'] == 'engineering' else 'workbench')
     path = 'working_part/'+station+'/installation_'+plan['part']
     stock = dict(zip('CAB',plan['stock'],strict=True))
-    return path, {'type':'minecraft:crafting_shaped','category':'building',
-                  'pattern':GRIDS[act], 'key':{k:ingredient(v) for k,v in stock.items()},
+    pattern = GRIDS[act]
+    if 'included' in plan:
+        pattern = [*pattern,plan['included']['row']]
+    kind = 'exile_core:shaped' if len(pattern) > 3 else 'minecraft:crafting_shaped'
+    return path, {'type':kind,'category':'building',
+                  'pattern':pattern, 'key':{k:ingredient(v) for k,v in stock.items()},
                   'result':{'id':'exile_core:installation_'+plan['part'],'count':1}}
 
 
@@ -140,6 +144,7 @@ def check_specs():
         return next((ledger[key] for key in wildcards if fnmatch.fnmatchcase(item,key)),None)
 
     sources = {path.name:path for path in (ROOT/'mods/oritech/common/src/main/java').rglob('*Entity.java')}
+    materials = json.loads((ART/'celestech_tables.json').read_text())['pack_materials']
     signatures = set()
     recipes, parts, hosts = set(), set(), set()
     for p in SPECS:
@@ -162,8 +167,16 @@ def check_specs():
             continue
         assert p['part'] not in parts
         parts.add(p['part'])
+        if 'included' in p:
+            # Pay for one full row per part at the bench in place of loose stock in the tray.
+            charge = p['included']
+            row = charge['row']
+            path,_ = recipe(p)
+            assert p.get('host') and path.startswith('working_part/engineering_bench/')
+            assert len(row) == len(GRIDS[p['act']][0]) == 3 and len(set(row)) == 1
+            assert materials[charge['item']] == p['stock']['CAB'.index(row[0])]
         grid = tuple(tuple(p['stock']['CAB'.index(c)] if c != ' ' else c for c in row)
-                     for row in GRIDS[p['act']])
+                     for row in recipe(p)[1]['pattern'])
         assert grid not in signatures,p['part']
         signatures.update((grid,tuple(row[::-1] for row in grid)))
         for item in p['stock']:
