@@ -1,7 +1,45 @@
 {
-  "build": 106,
-  "version": "1.1.5",
+  "build": 107,
+  "version": "1.1.6",
   "entries": [
+    {
+      "name": "Launcher 1.1.6",
+      "date": "29 DEC 2026",
+      "items": [
+        "Open Changelog to see save and setup instructions under “Before you play” and browse changes by topic.",
+        "Choose All, Modpack or Launcher to filter the release history. The latest release of each kind appears first.",
+        "Read the updated notes through Nightly .8 even when you’re offline."
+      ]
+    },
+    {
+      "name": "Modpack 0.1.0-alpha.20261227.8",
+      "versionId": "0.1.0-alpha.20261227.8",
+      "manifest": "69531844ea992b77a791329cb9f1b63aa7f716d536911a738040f20cad726aaa",
+      "archive": "4c8d729037783be028f7b471a4d9c4f46c8e06e5c066459fd653cdda3fd22099",
+      "date": "28 DEC 2026",
+      "items": [
+        "Before you play — Turn off “Keep saves” and start a fresh world for .8. Leave older worlds in their original installations. They may need mods that .8 replaces.",
+        "Ritual Cairn — Build the Cairn in five layers to unlock 33 rites. Touch a base stone with an amethyst shard to find missing blocks. Touch the basin with the shard to cast.",
+        "Ritual Cairn — Fit a storm rod to defend your base or a blood tap to draw blood from captive monsters. Battle increases nearby monster spawns. Peace reduces them.",
+        "Ritual Cairn — Supercharge the Cairn with a Nether Star or a mined Beacon to unlock six star rites. Surround it with four Gaia Pylons and offer a Terrasteel Ingot to summon the Gaia Guardian.",
+        "Ritual Cairn — Build a Confluence with red stained glass. Link a blood altar, a Resonance pool and a Resonance jar to the Cairn. Each type cuts channeling time by 10%, up to 30%.",
+        "Ledger & Almanac — Press J and open Diary → Guides. Search by mod, title or chapter and play Ponder lessons right in the Ledger.",
+        "Ledger & Almanac — Switch map layers in the World Almanac to filter discoveries, invasions, villages and landmarks. Your private markers stay in your browser.",
+        "Ledger & Almanac — Select explored territory to see its ruler, coat of arms, vassals and wars. Once you have two surveys, press Play to watch wars, successions and land transfers at 0.5× to 4× speed.",
+        "Act 7 industry — Choose one of six reusable samples to tell the Deep Bore what to mine. In the Foundry, combine an iron block with Coal Coke Dust for nine steel ingots.",
+        "Act 7 industry — Spin Sourceberries with ethanol in a centrifuge to make Liquid Resonance. Cool it in the Industrial Chiller for Resonium Dust.",
+        "Automation — Automate 15 materials in the Catalytic Plant. Each batch consumes feed, Liquid Resonance and power. Your sample and any companion catalyst stay in their sockets.",
+        "Automation — The Ledger now has full-size plans for the Storm Ground Works, Starfire Temper Works, Prism Veil Works and Escapement Mill Works. The smaller layouts take the same fittings.",
+        "Automation — Check the structure guide for places to fit tools and outlets. Inspect the Machine Core with an empty hand to see its connections and plan your next upgrade.",
+        "Food & furniture — The Ledger groups related furniture and dishes. Search by name for a particular variant. You can make more dishes at the same stations, but similar flavors share variety credit.",
+        "Food & furniture — Wild meats and berries can spoil. Hold Shift over food to see its properties and calories per serving.",
+        "Heirlooms & art — An heirloom’s engravings tell its history and show its wear. Gear keeps its wear when it changes hands, and unique finds keep their identity.",
+        "Heirlooms & art — New artwork marks milestones across all 32 advancement tabs and helps distinguish seeds, grists, fish, gems and gear. Gem beads sit beside your currency totals.",
+        "Building & hauling — Saving your first blueprint no longer crashes the game when you choose a variant. A quill beside the crosshair shows when the Sketching Kit records a study.",
+        "Building & hauling — Carve out enclosed scraps without splitting the wood. Haulers can now deliver ammunition past retired hoppers. Crouch to place a hopper for dairy work or decoration.",
+        "Memory — Both profiles share model, animation and block data and free more memory when you leave a world. Compact starts with Distant Horizons and shaders off. Multiplayer on 8 GB PCs is still experimental."
+      ]
+    },
     {
       "name": "Modpack 0.1.0-alpha.20261227.7",
       "versionId": "0.1.0-alpha.20261227.7",
@@ -9,25 +47,27 @@
       "archive": "bc3d113da9fa7da7239640a986bc5b97dab71a830bee80f84d110942d59dd5de",
       "date": "27 DEC 2026",
       "items": [
-        "Open the Sacrificial Plinth’s illustrated book to choose from 15 rites. Carry blood, call a wolf or golem, change the weather or bind a soul to your gear.",
-        "Draft a blueprint, copy a whole building and save designs in a private server library. Rotate and zoom the isometric view or peel back the roof to see inside. Organize builds with folders, icons and favorites. Send a copy to another player, even while they’re offline. It waits in their journal.",
-        "Open doors and windows to exchange heat and moisture between rooms and the outdoors. Cure timber on indoor drying racks, build a sauna and watch heat, cold and humidity change exposed materials. Heat speeds up rot in damp rooms and makes dry rooms more flammable.",
-        "Read clearer rift directions in Act 10 and inspect the Draconic Crystals demonstration with its new preview fix.",
-        "Look for 256 rotating title messages and a more spacious version footer. Aether’s loading tips are disabled.",
-        "Roll 33 powers across 11 heirloom forms and find heirloom drops across the full range of supported Tinkers gear. Realm commissions now have 46 more illustrated parts.",
-        "The server list remembers characters by account and address. First-time servers show “Join to load.” The launcher carries your saved roster forward when you update.",
-        "Compact uses less memory for nested mods, animations and models and does less work during login. It skips extra submarine lighting effects and remains experimental on 8 GB systems.",
-        "Explore the Overworld to uncover terrain on the World Almanac map. Select a discovered place to see its marker.",
-        "Follow clearer steps for 69 processes in the Ledger, demonstrations and in-game books, alongside 310 revised hints."
+        "Rites & heirlooms — Choose from 15 rites in the Sacrificial Plinth’s illustrated book. Carry blood, summon a wolf or golem, change the weather or bind a soul to your gear.",
+        "Rites & heirlooms — Heirlooms can drop across the full range of supported Tinkers gear, with 33 powers across 11 forms. Realm commissions have 46 more illustrated parts.",
+        "Blueprints — Sketch a design or copy a whole building. Rotate and zoom the view, then peel back the roof to inspect the rooms.",
+        "Blueprints — Sort your private server library with folders, icons and favorites. Send a copy to a friend’s journal even when they’re offline.",
+        "Room climate — Open a door or window to let heat and moisture move between rooms or outdoors. Cure timber on indoor racks or turn a room into a sauna.",
+        "Room climate — Heat speeds up rot in damp rooms and makes dry rooms more prone to fire. Exposed materials respond to cold and humidity, too.",
+        "Maps & guides — Explore the Overworld to reveal terrain in the World Almanac. Select a place you’ve discovered to see its marker.",
+        "Maps & guides — Act 10 gives clearer directions to rifts. The Draconic Crystals demonstration now shows its preview correctly.",
+        "Maps & guides — The Ledger, demonstrations and in-game books walk you through 69 processes in more detail. Another 310 hints have been revised.",
+        "Menus & servers — The title screen cycles through 256 messages and gives the version number more room. Aether tips no longer appear during loading.",
+        "Menus & servers — The server list remembers your characters for each account and address. New servers show “Join to load.” Your roster carries over when you update.",
+        "Memory — Compact trims memory use for mods, animations and models, does less work at login and skips extra submarine lighting. Support for 8 GB PCs is still experimental."
       ]
     },
     {
       "name": "Launcher 1.1.5",
       "date": "27 DEC 2026",
       "items": [
-        "Adjust the Java heap with the RAM slider. Reset it to use the selected profile’s default. Custom settings in Minecraft Launcher and Prism are preserved.",
-        "Compact excludes Distant Horizons before launch. Standard restores the same verified mod without changing your worlds or terrain data.",
-        "Keep saved character profiles and pending deletions when carrying player data to a new release."
+        "Use the RAM slider to set Java’s memory limit. Choose Reset to return to your profile’s default. Custom settings in Minecraft Launcher and Prism stay intact.",
+        "Compact leaves out Distant Horizons. Switch to Standard to restore it without changing your worlds or terrain data.",
+        "When you move player data to a new release, the launcher keeps your saved character profiles and remembers which ones you marked for deletion."
       ]
     },
     {
@@ -37,21 +77,21 @@
       "archive": "171ef9b0b235f3432cfb92bc05e54fb295a1f96c87ae3a79a4158d615ee3060a",
       "date": "27 DEC 2026",
       "items": [
-        "Use the Ledger to project multiblock builds by act and send construction drones from new or pinned holograms.",
-        "Lay out a Heartblood Circle and use the Demon Altar’s four chalices and six wells for summoning rites.",
-        "Dry leather for armor, backpacks and upgrades. Control damp rooms with climate pans and protect timber with oil.",
-        "Inspect rifts and Hollow Star gear, spot the last short cut on the Hundredcar and bind a return to the Delve.",
-        "See new item icons, layered heirloom artwork and clearer instructions for forging, coupling and timed choices.",
-        "Check your installed version during loading and on the title screen. Individual mods now leave update notices to Exilecraft.",
-        "Try the experimental low-memory renderer in multiplayer with launcher 1.1.4."
+        "Crafting & rituals — Choose an act in the Ledger to project a multiblock structure. Send construction drones from a new hologram or one you’ve pinned.",
+        "Crafting & rituals — Lay out a Heartblood Circle for summoning rites. The Demon Altar holds four chalices and six wells.",
+        "Crafting & rituals — Dry leather for armor, backpacks and upgrades. Use climate pans to control dampness and oil to protect timber.",
+        "Exploration & gear — Inspect rifts and Hollow Star gear, and bind your return to the Delve. A second crossbar marks the last short cut on the Hundredcar.",
+        "Exploration & gear — Heirlooms have layered artwork and items have new icons. Forging, coupling and timed choices have clearer instructions.",
+        "Startup & memory — Check your version as the game loads or on the title screen. Exilecraft handles update notices for individual mods.",
+        "Startup & memory — With launcher 1.1.4, you can try the experimental low-memory renderer in multiplayer."
       ]
     },
     {
       "name": "Launcher 1.1.4",
       "date": "27 DEC 2026",
       "items": [
-        "Auto selects the experimental 4 GiB heap for multiplayer on compatible packs when your PC reports 8 GiB of RAM or less. You can choose Standard or Experimental yourself. Full play on an 8 GB PC is still unverified.",
-        "Save disk space by sharing identical mod files across older installs. Your saves, unique files and most recent rollback stay available."
+        "On compatible packs, Auto selects a 4 GiB Java heap for multiplayer if your PC reports 8 GiB of RAM or less. You can also choose Standard or Experimental. Play on 8 GB PCs remains unverified.",
+        "Older installations share identical mod files to save space. Your saves, unique files and latest rollback stay available."
       ]
     },
     {
@@ -61,14 +101,14 @@
       "archive": "f388de544ff453a8c63733318a8f5b1317e7cd3eda0abc876052ec6e2bfdfc8c",
       "date": "27 DEC 2026",
       "items": [
-        "Follow the main path, optional routes and side quests through all eleven acts in the Ledger. Open an advancement for ingredient layouts and crafting steps.",
-        "Bring boss materials to the Heartblood Altar and use its six wells to make summoning items and trophies.",
-        "Use the Brass Compass in Act 2 to find metal deposits and surface biomes.",
-        "Read clearer pouring, grip and anvil cues when casting and forging.",
-        "Get to know residents through personal stories and new settlement favours. Your choices carry over between visits.",
-        "Find new multiblock machines and their progression goals throughout the acts.",
-        "Server operators and single-player hosts can test and change writing provider keys in the pause menu without restarting.",
-        "See the missing Carcini icons, new tool modifier artwork and clearer power and signal labels."
+        "Ledger & crafting — Follow the main path, optional routes and side quests through all eleven acts. Open an advancement in the Ledger to see where each ingredient goes and what to do next.",
+        "Ledger & crafting — Fill the Heartblood Altar’s six wells with boss materials to craft summoning items and trophies.",
+        "Ledger & crafting — In Act 2, use the Brass Compass to find metal deposits and surface biomes.",
+        "Ledger & crafting — New prompts guide your pour, grip and anvil work as you cast and forge.",
+        "Towns & machines — Residents share personal stories and ask for new favors. They remember your choices between visits.",
+        "Towns & machines — Look for new multiblock machines and their goals as you progress through the acts.",
+        "Settings & art — Server operators and single-player hosts can change and test writing provider keys from the pause menu without restarting.",
+        "Settings & art — Carcini icons are back. Tool modifiers have new artwork, and power and signal labels are easier to tell apart."
       ]
     },
     {
@@ -78,14 +118,14 @@
       "archive": "a050b04262af34778159f59a859b2a60da4e588d80f61d6d8341713aecda4b08",
       "date": "27 DEC 2026",
       "items": [
-        "Fixed a crash when hovering over equipment in a container while an accessory slot was unavailable."
+        "Fixed a crash when you hovered over gear in a container while an accessory slot was unavailable."
       ]
     },
     {
       "name": "Launcher 1.1.3",
       "date": "27 DEC 2026",
       "items": [
-        "Look for the silver E with a blue spark in your Dock or taskbar. Download the latest Mac or Windows launcher to update the icon on disk too."
+        "The silver E with a blue spark marks Exilecraft in your Dock or taskbar. Download the Mac or Windows launcher again to update the icon on disk, too."
       ]
     },
     {
@@ -95,7 +135,7 @@
       "archive": "519f4b07aedc076eec3d22b4ef39462ac38175c11f829c67c6d8de7ee74e6e6a",
       "date": "27 DEC 2026",
       "items": [
-        "Exilecraft now sends world data in smaller pieces when you join a server. This addresses a problem that could disconnect you before the world loaded."
+        "Fixed a disconnect that could happen before the world loaded. The server now sends world data in smaller pieces as you join."
       ]
     },
     {
@@ -105,25 +145,25 @@
       "archive": "be4cc69ad3779dc46be28dd1ff9bf38706ea9f5b23125445fb8d26d212965e0d",
       "date": "27 DEC 2026",
       "items": [
-        "Builders can now sell a half load of construction supplies.",
-        "Revisit a Delve to see your past discoveries alongside shared findings.",
-        "Loading tips favor things you haven’t discovered yet.",
-        "When all wake pods are full, new arrivals can wake safely in the hall."
+        "Builders can sell construction supplies by the half load.",
+        "Return to a Delve to see what you discovered alongside what others found.",
+        "Loading tips now favor things you’ve yet to discover.",
+        "If every wake pod is full, you’ll wake safely in the hall."
       ]
     },
     {
       "name": "Launcher 1.1.2",
       "date": "27 DEC 2026",
       "items": [
-        "See the modpack version before installing and when choosing an instance. Your worlds and custom profile names stay in place."
+        "Check the modpack version before you install or beside each installed profile. Your worlds and custom profile names stay in place."
       ]
     },
     {
       "name": "Launcher 1.1.1",
       "date": "27 DEC 2026",
       "items": [
-        "Open Multiplayer and choose Exilecraft. The launcher adds it to new and existing Exilecraft instances.",
-        "Your other servers and custom names stay in place. You can rename or remove the entry."
+        "Open Multiplayer and choose Exilecraft to join. The launcher adds the server to new and existing installations.",
+        "Rename or remove the entry whenever you like. Your other servers and custom names stay as you left them."
       ]
     },
     {
@@ -133,16 +173,16 @@
       "archive": "a451986a24ee88d58d3046381db0417fcff90e5a360d2e517081253dda272df5",
       "date": "27 DEC 2026",
       "items": [
-        "The private alpha pairs the Nightly client and dedicated server."
+        "You can join the dedicated server with the matching Nightly build."
       ]
     },
     {
       "name": "Launcher 1.1.0",
       "date": "27 DEC 2026",
       "items": [
-        "The launcher now checks for signed updates when you open it. Keep using the same shortcut.",
-        "The release channel and install location sit alongside quick controls for updates, files and saves.",
-        "Open Changelog to see what changed, even when you’re offline."
+        "Open your usual shortcut to check for signed launcher updates.",
+        "Find your release channel and install location next to the controls for updates, files and saves.",
+        "Read the Changelog even when you’re offline."
       ]
     },
     {
@@ -150,8 +190,8 @@
       "manifest": "d0064578e143e4335868ac8e8ef050b1e3a84adaefc2ebba3a35eebbe349b341",
       "date": "27 DEC 2026",
       "items": [
-        "The first Nightly build includes 445 client mods for Minecraft 1.21.1 and NeoForge 21.1.267.",
-        "Updates reuse matching files. Each build has its own worlds and settings."
+        "Play the first Nightly preview on Minecraft 1.21.1 with NeoForge 21.1.267 and 445 client mods.",
+        "Each build keeps its own worlds and settings. Updates reuse files you already have."
       ],
       "versionId": "0.1.0",
       "archive": "28d61da292c8a0b52f0fab49763309b13e7de0caf786f4c679ddfb60ef27b17f"
@@ -160,8 +200,8 @@
       "name": "Launcher 1.0.0",
       "date": "27 DEC 2026",
       "items": [
-        "Detect existing Minecraft and Prism installations and install without CurseForge.",
-        "Mark a working build as good and roll back to its saved instance."
+        "Install without CurseForge. Exilecraft finds Minecraft Launcher and Prism on your computer.",
+        "Mark a working build as good to keep a copy you can roll back to."
       ]
     }
   ]

@@ -110,6 +110,7 @@ public class Check {
             suite(root);
             CheckOffload.run(root);
             CheckVersions.run(root);
+            CheckChanges.run();
             CheckMemory.run(root);
             CheckReuse.run(root);
             CheckUpdate.run(root);
