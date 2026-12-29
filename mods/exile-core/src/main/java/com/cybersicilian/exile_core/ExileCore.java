@@ -323,7 +323,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.skills.HuntingPerks.init();    // Hunting: Trophy Score inspection (#1818)
         com.cybersicilian.exile_core.skills.FightSync.init(modBus);   // client-side fight perks: Arc Shot, Quick Draw, Field of Fire (#2421)
         com.cybersicilian.exile_core.reading.ReadingPerks.init(modBus);   // Reading: Bookmark, Read Aloud, Squint, Fine Hand (#2421)
-        com.cybersicilian.exile_core.skills.PerkHooks.init();   // make and odd-jobs perk verbs (#1819, #1821)
+        com.cybersicilian.exile_core.skills.PerkHooks.init(modBus);   // make and odd-jobs perk verbs (#1819, #1821)
         com.cybersicilian.exile_core.skills.NavigationPerks.init(modBus);   // Navigation: the compass card's marks (#2421)
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.skills.client.FightClient.init();
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.reading.client.Bookmarks.init();   // Reading's Bookmark (#2421)
