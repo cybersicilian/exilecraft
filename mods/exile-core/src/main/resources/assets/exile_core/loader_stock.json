@@ -34,6 +34,15 @@
         "celestech:core_iron": 8,
         "celestech:condensed_stellar_wind": 4
       }
+    },
+    "act": 9,
+    "site": {
+      "west": 1,
+      "east": 1,
+      "north": 1,
+      "south": 1,
+      "height": 3,
+      "positions": 27
     }
   },
   "celestech:surgery_chair": {
@@ -69,6 +78,15 @@
         "celestech:condensed_stellar_wind": 8,
         "oritech:superconductor": 4
       }
+    },
+    "act": 9,
+    "site": {
+      "west": 1,
+      "east": 1,
+      "north": 1,
+      "south": 1,
+      "height": 4,
+      "positions": 17
     }
   },
   "celestech:drone_hangar": {
@@ -106,6 +124,15 @@
         "celestech:core_iron": 8,
         "oritech:superconductor": 4
       }
+    },
+    "act": 9,
+    "site": {
+      "west": 1,
+      "east": 2,
+      "north": 0,
+      "south": 3,
+      "height": 4,
+      "positions": 64
     }
   },
   "celestech:rocket_shipyard": {
@@ -141,6 +168,15 @@
         "celestech:neutronium": 48,
         "celestech:core_iron": 8
       }
+    },
+    "act": 9,
+    "site": {
+      "west": 10,
+      "east": 12,
+      "north": 0,
+      "south": 8,
+      "height": 14,
+      "positions": 787
     }
   },
   "celestech:launch_platform": {
@@ -175,6 +211,15 @@
         "celestech:neutronium": 48,
         "celestech:core_iron": 8
       }
+    },
+    "act": 9,
+    "site": {
+      "west": 5,
+      "east": 12,
+      "north": 0,
+      "south": 18,
+      "height": 28,
+      "positions": 1718
     }
   },
   "celestech:star_radar": {
@@ -212,6 +257,15 @@
         "celestech:condensed_stellar_wind": 8,
         "oritech:superconductor": 4
       }
+    },
+    "act": 9,
+    "site": {
+      "west": 1,
+      "east": 1,
+      "north": 1,
+      "south": 1,
+      "height": 4,
+      "positions": 36
     }
   },
   "celestech:stellar_cannon": {
@@ -248,6 +302,15 @@
         "celestech:condensed_stellar_wind": 8,
         "celestech:core_iron": 4
       }
+    },
+    "act": 9,
+    "site": {
+      "west": 1,
+      "east": 2,
+      "north": 1,
+      "south": 5,
+      "height": 5,
+      "positions": 74
     }
   },
   "celestech:nebula_condenser": {
@@ -285,6 +348,15 @@
         "celestech:core_iron": 8,
         "oritech:superconductor": 4
       }
+    },
+    "act": 9,
+    "site": {
+      "west": 1,
+      "east": 2,
+      "north": 0,
+      "south": 4,
+      "height": 4,
+      "positions": 56
     }
   },
   "celestech:forge_core": {
@@ -318,6 +390,15 @@
         "celestech:neutronium": 32,
         "celestech:core_iron": 8
       }
+    },
+    "act": 9,
+    "site": {
+      "west": 1,
+      "east": 1,
+      "north": 1,
+      "south": 1,
+      "height": 4,
+      "positions": 36
     }
   },
   "celestech:foundry_core": {
@@ -354,6 +435,15 @@
         "celestech:core_iron": 8,
         "celestech:condensed_stellar_wind": 4
       }
+    },
+    "act": 9,
+    "site": {
+      "west": 4,
+      "east": 4,
+      "north": 0,
+      "south": 8,
+      "height": 6,
+      "positions": 486
     }
   },
   "celestech:dwarf_reactor": {
@@ -391,6 +481,15 @@
         "celestech:core_iron": 8,
         "oritech:superconductor": 4
       }
+    },
+    "act": 9,
+    "site": {
+      "west": 1,
+      "east": 1,
+      "north": 1,
+      "south": 1,
+      "height": 4,
+      "positions": 36
     }
   },
   "celestech:giant_crucible": {
@@ -426,6 +525,15 @@
         "celestech:neutronium": 32,
         "celestech:core_iron": 8
       }
+    },
+    "act": 9,
+    "site": {
+      "west": 3,
+      "east": 2,
+      "north": 2,
+      "south": 2,
+      "height": 5,
+      "positions": 128
     }
   },
   "celestech:supernova_chamber": {
@@ -457,6 +565,15 @@
         "oritech:superconductor": 8,
         "celestech:core_iron": 4
       }
+    },
+    "act": 9,
+    "site": {
+      "west": 2,
+      "east": 2,
+      "north": 2,
+      "south": 2,
+      "height": 5,
+      "positions": 110
     }
   },
   "celestech:neutron_stabilizer": {
@@ -492,6 +609,15 @@
         "celestech:neutronium": 32,
         "oritech:superconductor": 8
       }
+    },
+    "act": 9,
+    "site": {
+      "west": 1,
+      "east": 1,
+      "north": 1,
+      "south": 1,
+      "height": 6,
+      "positions": 54
     }
   },
   "celestech:penrose_engine": {
@@ -513,6 +639,15 @@
         "oritech:superconductor": 8,
         "celestech:condensed_stellar_wind": 4
       }
+    },
+    "act": 9,
+    "site": {
+      "west": 2,
+      "east": 2,
+      "north": 2,
+      "south": 2,
+      "height": 6,
+      "positions": 103
     }
   },
   "celestech:gravitational_collapser": {
@@ -534,6 +669,15 @@
         "oritech:superconductor": 8,
         "celestech:core_iron": 4
       }
+    },
+    "act": 9,
+    "site": {
+      "west": 3,
+      "east": 3,
+      "north": 3,
+      "south": 3,
+      "height": 7,
+      "positions": 179
     }
   },
   "celestech:dark_matter_collector": {
@@ -555,6 +699,15 @@
         "oritech:superconductor": 8,
         "celestech:core_iron": 4
       }
+    },
+    "act": 9,
+    "site": {
+      "west": 1,
+      "east": 1,
+      "north": 1,
+      "south": 1,
+      "height": 3,
+      "positions": 27
     }
   },
   "celestech:matter_compactor": {
@@ -576,6 +729,15 @@
         "celestech:core_iron": 8,
         "oritech:superconductor": 4
       }
+    },
+    "act": 9,
+    "site": {
+      "west": 0,
+      "east": 0,
+      "north": 0,
+      "south": 0,
+      "height": 2,
+      "positions": 2
     }
   },
   "celestech:matter_injector": {
@@ -594,6 +756,15 @@
         "celestech:neutronium": 16,
         "oritech:superconductor": 8
       }
+    },
+    "act": 9,
+    "site": {
+      "west": 0,
+      "east": 0,
+      "north": 0,
+      "south": 0,
+      "height": 1,
+      "positions": 1
     }
   }
 }

@@ -131,6 +131,14 @@ python3 -B tools/multiblocks/build_book.py /tmp/exilecraft-construction.html
   and removes one item to test rejection. Only the tier 1 Fabricator runs
   through powered assembly and placement. The reference lists wall-inclusive
   base costs and one surcharge per selectable tier. Add only the chosen line.
+- Hold Shift over a controller or its fitting to see the site size and anchor.
+  The fitting act is for the part. The loader act is for the complete bill.
+  Face the plan north. Count columns east and rows south from the north-west
+  corner, starting at one. Rotate the whole plan when changing facing.
+  The site field stores the extents from the controller, total height and
+  number of checked positions. The placement test compares all four rotations
+  to the assembler, including clearance beyond the paid walls. For example,
+  a Launch Platform needs an 18 × 19 × 28 site around its 17 × 11 × 3 bill.
 - On the Launch Platform the 12 loose pipes move into the four tower recipes.
   Each takes seven Fluid Pipes total. Keep the twelve material slots
   separate from the assembler slot.

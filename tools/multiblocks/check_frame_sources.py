@@ -492,8 +492,9 @@ def audit(pack, plans, sources, services, report=None):
     for part in installation.fittings():
         key = installation.item(part)
         require(early[key] <= part["act"], f"{key} is not reachable in act {part['act']}")
-    for name in installation.LOADERS:
-        for tier in installation.LOADERS[name]["tiers"]:
+    for name, details in installation.LOADERS.items():
+        require(early[name] == details["act"], f"{name} first available in act {early[name]}")
+        for tier in details["tiers"]:
             key = installation.machine(name, int(tier))
             require(early[key] <= 9, f"late material in {name} tier {tier}")
     for name, example in services["examples"].items():

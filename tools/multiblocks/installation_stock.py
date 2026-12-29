@@ -62,12 +62,26 @@ def targets():
         yield from spec.get("recipes", {}).items()
 
 
+def check_site(host, plan):
+    """Geometry comes from the assembler, independently of the price. Check the shared tooltip and test data."""
+    site = plan["site"]
+    if set(site) != {"west", "east", "north", "south", "height", "positions"}:
+        raise ValueError(f"missing placement offsets for {host}")
+    if any(type(value) is not int or value < 0 for value in site.values()):
+        raise ValueError(f"invalid site for {host}")
+    width = 1 + site["west"] + site["east"]
+    depth = 1 + site["north"] + site["south"]
+    if not plan["walls"] < site["positions"] <= width * depth * site["height"]:
+        raise ValueError(f"impossible clearance for {host}")
+
+
 def loader_jobs(sources):
     """Require every accessible build to have a usable material path at the selected tier."""
     fittings_by_host = {s["host"]: s for s in fittings() if "host" in s}
     if not fittings_by_host.keys() <= LOADERS.keys():
         raise ValueError("missing a fitted structure")
     for host, plan in LOADERS.items():
+        check_site(host, plan)
         if set(plan["tiers"]) != {str(t) for t in range(plan["tier"], 6)}:
             raise ValueError(f"check selectable tiers for {host}")
         for key in plan["tiers"]:

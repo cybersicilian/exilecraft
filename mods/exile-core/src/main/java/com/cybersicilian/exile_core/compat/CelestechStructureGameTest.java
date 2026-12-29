@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.compat;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.MockPlayers;
+import com.cybersicilian.exile_core.multiblock.installation.AssemblySite;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import java.io.IOException;
@@ -12,6 +13,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -90,6 +92,8 @@ public final class CelestechStructureGameTest {
         Class<?> machine = loader.getClass();
         Method select = machine.getMethod("elegirParaPruebas", blueprint, int.class);
         Method quote = machine.getMethod("coste");
+        Method cells = Class.forName(ASSEMBLY + "Colocacion")
+                .getMethod("celdas", blueprint, BlockPos.class, Direction.class);
         Method status = machine.getMethod("motivo");
         var tray = (ItemStackHandler) machine.getMethod("inventario").invoke(loader);
         h.assertTrue(tray.insertItem(ASSEMBLER, stack("celestech:structure_assembler", 1), false).isEmpty(),
@@ -107,6 +111,7 @@ public final class CelestechStructureGameTest {
             int walls = (int) blueprint.getMethod("paredes").invoke(plan);
             h.assertTrue(row.get("tier").getAsInt() == first && row.get("walls").getAsInt() == walls,
                     host + " has tier " + first + " and " + walls + " walls");
+            checkSite(h, host, cells, plan);
             for (int tier = first; tier <= 5; tier++) {
                 String name = host + " tier " + tier;
                 var expected = new HashMap<String, Integer>();
@@ -139,6 +144,30 @@ public final class CelestechStructureGameTest {
         }
         tray.extractItem(ASSEMBLER, 1, false);
         h.assertTrue(reference.isEmpty() && tested == 73, "checked " + tested + " quotes, missing " + reference.keySet());
+    }
+
+    /** Include decorative hitboxes and required air. Counting just the paid shell misses overhead obstructions. */
+    private static void checkSite(GameTestHelper h, String host, Method cells, Object plan)
+            throws ReflectiveOperationException {
+        AssemblySite expected = AssemblySite.find(host).site();
+        for (Direction side : Direction.Plane.HORIZONTAL) {
+            Set<?> offsets = (Set<?>) cells.invoke(null, plan, BlockPos.ZERO, side);
+            int west = 0, east = 0, north = 0, south = 0, height = 1;
+            for (Object point : offsets) {
+                var pos = (BlockPos) point;
+                int x = pos.getX(), z = pos.getZ();
+                int forward = x * side.getStepX() + z * side.getStepZ();
+                int right = z * side.getStepX() - x * side.getStepZ();
+                h.assertTrue(pos.getY() >= 0, host + " extends below the controller");
+                west = Math.max(west, -right);
+                east = Math.max(east, right);
+                north = Math.max(north, forward);
+                south = Math.max(south, -forward);
+                height = Math.max(height, pos.getY() + 1);
+            }
+            var actual = new AssemblySite(west, east, north, south, height, offsets.size());
+            h.assertTrue(actual.equals(expected), host + " facing " + side + " needs " + actual + ", expected " + expected);
+        }
     }
 
     private static void addCosts(Map<String, Integer> bill, JsonObject items) {
