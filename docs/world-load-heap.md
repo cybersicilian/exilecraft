@@ -38,4 +38,20 @@ Run `bash tools/perf/check-world-heap.sh /path/to/.minecraft` with the existing 
 
 The test replays the injected presence check for 44 cases and the pinned Moonlight conversion method for 364 input sequences using small registry and item fixtures. The template replay reads up to 64 small files per jar from Additional Structures, Explorify, Moog's Voyager Structures and Dungeons and Taverns. It counts repeated identities across the sample, independent of live world access. The measured recipe delta is one isolated pair. Do not extrapolate either figure to process RAM.
 
+### Shared template blocks
+
+Both clients extend **Structure coordinates** to share immutable block records during palette loading. A record must have the same position and block state by identity, with no block entity tag. Mutable positions, coordinates outside the local range and all tagged records still get independent objects. A collision only replaces a cache entry. Placement, save data and the order of the lists are unchanged.
+
+The table holds at most 65,536 references and is created on first use. With compressed references this costs about 256 KiB, so a few small templates can cost more than they save. The existing integrated server sweep releases the whole table every 600 ticks and on shutdown. Already loaded templates keep their own references. Without an integrated server sweep the table stays bounded. Use `-Dexilecraft.optimize.templatePositions=false` to disable both forms of sharing.
+
+The Java 21 replay above holds the same 256 templates with 671,773 blocks, including 13,723 tagged entries. It uses real NBT, positions and `StructureBlockInfo` records, with one stand-in per distinct saved palette state (1,472) instead of starting a registry. It checks the position, state and tag of every result. Both modes gave the same figures rounded to 0.01 MiB.
+
+| Structure replay, MiB | Retained heap increase | Allocated in block loops |
+|---|---:|---:|
+| Existing position reuse | 37.09 | 16.71 |
+| Share records in one batch | 27.76 | 7.38 |
+| Clear table every 32 templates | 29.01 | 10.63 |
+
+Each row uses a fresh VM for each mode. The cleared case simulates shorter bursts without assuming any particular loading speed. Object identity hashes, input order and sweep timing affect reuse. The offline transformer also checks that Copycats 3.0.11 still wraps the lookup with its migration in both mixin orders. Check actual migrations, block entities, placement, template eviction and reload in the combined pack.
+
 For acceptance replay both terrain types at the same seed and settings. Confirm the Foundry and its surrounding decoration, a second living join, recipe sync, a reload, full-GC pauses and physical bytes against 6,000,000,000. Compare Short view separately at equal starting preferences and record the effective server distances. Keep 4,096 MiB for Compact until a matched run shows headroom.

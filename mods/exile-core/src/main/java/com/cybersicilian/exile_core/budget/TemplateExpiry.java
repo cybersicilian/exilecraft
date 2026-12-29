@@ -41,9 +41,13 @@ public final class TemplateExpiry {
             if (templates != null && ++ticks >= SWEEP_TICKS) {
                 ticks = 0;
                 templates.cleanUp();
+                TemplatePositions.clearBlocks();
             }
         });
-        NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> templates = null);
+        NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> {
+            templates = null;
+            TemplatePositions.clearBlocks();
+        });
     }
 
     private static void install(StructureTemplateManager manager) {
