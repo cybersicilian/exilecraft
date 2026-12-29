@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 16:26 MST, by codex-mcp-client: Verified all 250 large recipe pairs and 99 fitting bindings (#700). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 16:42 MST, by codex-mcp-client: #3709 verified 5,329 matching .8 mixins. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -130,7 +130,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Pair nearby, Ledger, trade, quotes, panels and company_houses v2 per interaction-lag receipt. Check Monster Lore, party hitbox counts, tell_refresh with mixed permissions, outfit changes and Bestiary tracking on paired Core. Run PartyMobsGameTest and compare matched frame and tick times. Test gas, pack swaps, builds, trophies, owned chests and affiliations alongside prior #3801 checks.
 
-**2026-12-29 · #3709** · [Face layouts](docs/state-memory.md#sharing-private-face-fields) and listener trials off.
+**2026-12-29 · #3709** · [Mixin methods](docs/state-memory.md#retained-mixin-methods), face and listener trials off.
 
 **2026-12-29 · Favicons** · [Player site](https://mc.iancaltabiano.com/) and [Starfall Wiki](https://cybersicilian.github.io/exilecraft/) use `launcher/icons` for browser and touch icons. Published `910088ae8` and verified both live.
 
@@ -531,6 +531,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 16:42 MST** · codex-mcp-client · `h-011405` — #3709 verified 5,329 matching .8 mixins. **Next:** Check actual repeat reads, physical memory and frame times after #3750.
 - **2026-12-29 16:26 MST** · codex-mcp-client · `h-657f00` — Verified all 250 large recipe pairs and 99 fitting bindings (#700). **Next:** Combined in-game play check with #3798.
 - **2026-12-29 16:23 MST** · codex-mcp-client · `h-82930e` — All 67 material decisions approved. **Next:** Verify the two labels and ten recipes in paired play under #3798.
 <!-- /composite:deltas -->

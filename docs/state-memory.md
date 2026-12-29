@@ -1122,6 +1122,78 @@ the savings are small against the process gap. CPU varied on this shared
 Mac. The classpath redirect is not a deployable loader patch. Do not
 extrapolate these timings to FPS or add these figures to the state replay.
 
+### Retained Mixin Methods
+
+**Keep the global cache intact.** The [earlier server audit](memory-budget.md)
+forced target classes to load, including a client-only dependency. Mixin
+0.8.7 keeps another source of heap use. Each `MixinInfo.State` retains the
+original ASM tree even after releasing its validation copy. It visits the
+original again to produce independent copies for target transformations.
+Reclaiming part of that tree would save Java heap. It would leave the
+loaded classes and JVM Metaspace in place.
+
+The Light pilot recorded 6,286 applications of 6,146 distinct config and
+mixin pairs. Checking the [published .8 archives](mod-costs.md#published-8-coverage)
+matched 5,329 pairs in 299 unchanged providers, covering 5,434 applications.
+Exclude 624 on changed providers, 186 with multiple matches and seven absent.
+Only 35 matched pairs appeared more than once. These counts omit other
+inspection calls, unused registrations and future reloads.
+
+The private replay in `work/mixinmeta/evidence.zip` constructs the pinned
+State and ClassInfo from each source definition with an offline service.
+It uses no game classes, live mixin configs or plugins. It creates the
+validation copy, invokes `complete` and requests the recorded number of
+copies per source in catalog order. The outer mixin owner is null.
+Tests compare serialized bytes and ASM text traces before and after
+mutating one returned copy, check ClassInfo identity and repeat reads with
+both regular and expanded stack frames. They exercise the source files
+before loader transformations. Real plugin edits, class loading order and
+thread safety remain untested.
+
+**Whole trees.** An isolated classpath patch serialized each original
+after its first post-validation copy and decoded it again on later reads.
+All 5,329 sources passed both checks. Across eight Java 21 processes it
+saved 56.11–59.09 MiB after repeated reads. Caller CPU for the first pass
+increased by 156–174 ms, and repeated passes took 3.42–3.43 times stock
+CPU. Exclude this approach from the release.
+
+**Method lists.** Two further replays leave the loader unchanged. After
+the first pass, a single sweep replaces plain method lists on the source
+trees with serialized data. The first later read restores the full list
+and releases the payload. Both variants packed 5,315 of 5,329 sources
+and passed the same equivalence checks. The second keeps the method name
+and descriptor strings and trims new array lists on restoration. Neither
+runs a scan on the render loop.
+
+The table compares post-collection heap against stock at the same stage.
+Positive numbers mean less heap. The partial read requests every tenth
+source (533 total). The final read includes all sources again. Each row
+uses the median difference between two fresh processes per arm in
+opposite order. All replays used Serial GC, one active processor, a 384 MiB
+heap limit and three explicit collections per heap reading.
+
+| Method Lists | Stack Frames | After Sweep MiB | After 533 Reads MiB | After All Reads MiB |
+|---|---|---:|---:|---:|
+| Plain | Regular | 53.07 | 48.58 | −4.18 |
+| Plain | Expanded | 56.04 | 51.36 | −4.30 |
+| Reused strings and trimmed lists | Regular | 52.82 | 48.53 | −2.10 |
+| Reused strings and trimmed lists | Expanded | 55.79 | 51.31 | −2.22 |
+
+The revised sweep consumed 109–125 ms of caller CPU and allocated
+97–117 MiB during the pass. Reading 533 sources cost an extra 12–13 ms in
+total. In the subsequent full pass the extra cost was 54–55 ms. Even
+after three further passes, warm allocation matched stock but median
+CPU over seven passes ranged from 1.02 to 1.72 times stock across the
+two frame modes. The timings come from a shared machine.
+
+**Keep both variants private.** The savings depend on how often the loader
+rereads applied mixins. Reopening the entire set erases the gain and leaves
+a small heap penalty. Do not mutate live method lists without verifying
+exclusive access and compatibility with transformed classes. Before any
+loader integration, measure actual repeat reads and when they happen,
+then compare first-use latency, reloads, frame times and physical memory
+in both profiles after #3750. No FPS or process savings are established.
+
 ## Deferred block entity factories
 
 The client trial `blockSuppliers` keeps 554 of 580 concrete block entity classes
