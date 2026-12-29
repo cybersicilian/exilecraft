@@ -122,8 +122,8 @@ public final class SpinningWheelBlock extends HandStationBlock {
         Cue.made(level, pos, string, who.body());
         Cue.done(level, pos);
         who.receive(string.copy());
-        // what a stroke in a full swing does past this wool goes into the next
-        if (done > STROKES && dress(wheel, held, who)) wheel.work(done - STROKES);
+        // One result per use: a flourish can nearly finish the next wool, but cannot queue another result.
+        if (done > STROKES && dress(wheel, held, who)) wheel.work(Math.min(STROKES - 1, done - STROKES));
         wound(wheel);
         return true;
     }
@@ -138,7 +138,7 @@ public final class SpinningWheelBlock extends HandStationBlock {
 
     /** The bobbin shows what is spun. */
     private static void wound(HeldPieceBlockEntity wheel) {
-        wheel.parts().set(wheel, YARN, wheel.worked() / (float) STROKES);
+        wheel.parts().set(wheel, YARN, Mth.clamp(wheel.worked() / (float) STROKES, 0, 1));
         wheel.setChanged();
     }
 }

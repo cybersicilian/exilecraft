@@ -188,6 +188,32 @@ class TaleRulesTest {
     }
 
     @Test
+    void hotFeudWithoutSuitableGiftStillNeedsBothFriendlyPledges() {
+        Folk a = add("Wren"), b = add("Tobin");
+        UUID me = UUID.randomUUID();
+        TaleRules.atOdds(tales, on(1), a.id, b.id, "blows", "", TaleRules.SIDES_AT);
+        Tale t = tales.get(0);
+        assertEquals(TaleRules.Word.AGREED, TaleRules.plead(t, on(1), a.id, me, 25, g -> false));
+        assertTrue(TaleAsks.want(t, s, JOBS, 1).isEmpty());
+        assertEquals(TaleRules.Word.REFUSED, TaleRules.plead(t, on(1), b.id, me, 24, g -> false));
+        assertTrue(t.open());
+        assertEquals(TaleRules.Word.MENDED, TaleRules.plead(t, on(1), b.id, me, 25, g -> false));
+        assertEquals(Tie.Kind.FRIEND, a.tie(b.id).orElseThrow().kind());
+    }
+
+    @Test
+    void ordinaryErrandsRemainAvailableAtNeutral() {
+        for (Tale.Kind kind : List.of(Tale.Kind.BLAME, Tale.Kind.VOW)) {
+            Tale t = new Tale(UUID.randomUUID(), s.id, kind, UUID.randomUUID(), "A", UUID.randomUUID(), "B",
+                    "", "", null, 1);
+            t.heat = TaleRules.SIDES_AT;
+            assertFalse(TaleErrands.eligible(t, -1));
+            assertTrue(TaleErrands.eligible(t, 0));
+            assertTrue(TaleErrands.eligible(t, 24));
+        }
+    }
+
+    @Test
     void aHotFeudWantsAGiftAndTheGiftEndsIt() {
         Folk a = add("Wren"), b = add("Tobin");
         body(a).profession = "mason";

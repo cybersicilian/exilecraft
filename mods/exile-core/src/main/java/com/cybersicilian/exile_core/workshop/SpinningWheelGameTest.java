@@ -66,4 +66,26 @@ public final class SpinningWheelGameTest {
         helper.assertTrue(arm.getInventory().countItem(Items.STRING) == SpinningWheelBlock.STRING, "its string at once");
         helper.succeed();
     }
+
+    @GameTest(template = "room7")
+    public static void surplusCannotQueueAnotherPiece(GameTestHelper helper) {
+        helper.setBlock(AT, Workshops.SPINNING_WHEEL.get());
+        HeldPieceBlockEntity wheel = (HeldPieceBlockEntity) helper.getBlockEntity(AT);
+        List<ItemStack> got = new ArrayList<>();
+        Worker who = Worker.mob(helper.spawnWithNoFreeWill(EntityType.VILLAGER, new BlockPos(1, 2, 1)), skill -> 1, s -> {
+            got.add(s.copy());
+            return ItemStack.EMPTY;
+        });
+        ItemStack wool = new ItemStack(Items.WHITE_WOOL, 2);
+        wheel.put(new ItemStack(Items.WHITE_WOOL));
+        wheel.work(12); // Also covers a wheel saved with the old excessive carry.
+        SpinningWheelBlock.spin(helper.getLevel(), helper.absolutePos(AT), wool, who);
+        helper.assertTrue(got.size() == 1 && wool.getCount() == 1, "one result and one replacement wool");
+        helper.assertTrue(wheel.worked() == 3 && wheel.parts().target(SpinningWheelBlock.YARN) == 0.75f, "surplus is capped below a finished wool");
+        SpinningWheelBlock.spin(helper.getLevel(), helper.absolutePos(AT), ItemStack.EMPTY, who);
+        helper.assertTrue(got.size() == 2 && wheel.piece().isEmpty(), "empty hand finishes the loaded wool without spending another");
+        SpinningWheelBlock.spin(helper.getLevel(), helper.absolutePos(AT), wool, who);
+        helper.assertTrue(wool.isEmpty() && wheel.worked() == 1, "last wool is spent once and stays on the wheel");
+        helper.succeed();
+    }
 }

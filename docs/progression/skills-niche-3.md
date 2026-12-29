@@ -67,9 +67,9 @@ is false by default and the pack keeps it.
   Performance Review: talk to a worker to learn what's slowing them (no input, full output, tired). 70 Overtime: once
   a week, ask a worker to work through the night. 99 Promotion: a worker who has served you a season becomes a
   foreman and restocks their station from your crates.
-- **Branch, Synergy:** 15 Pep Rally (a speech lifts every worker's mood in earshot) · 30 Team Building (two workers at
-  neighbouring stations share one crate) · 50 Casual Friday (once a week, workers take half pay and are happier for
-  it) · 70 Restructuring (move a worker to another station without them quitting) · 90 Hostile Takeover (hire a worker
+- **Branch, Synergy:** 15 Pep Rally (a speech lifts every worker's mood in earshot) · 25 Team Building (sneak-use a villager for 20 seconds of Haste I) · 40 Casual Friday (once per week,
+  sneak-use a villager for 20 seconds of Regeneration I). Shared crate access and reduced wages are not established;
+  supply each station and budget the full wage until verified (#3775) · 70 Restructuring (move a worker to another station without them quitting) · 90 Hostile Takeover (hire a worker
   away from another town without its grudge).
 - **Bonus:** −20% wages; workers quit 50% less.
 

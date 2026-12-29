@@ -6,6 +6,7 @@ import com.cybersicilian.exile_core.world.capture.Catch;
 import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.cybersicilian.exile_wilderness.block.sky.SkyBlocks;
 import com.cybersicilian.exile_wilderness.block.sky.StarheathBlock;
+import com.cybersicilian.exile_wilderness.block.sky.StarheathBlockEntity;
 import com.cybersicilian.exile_wilderness.world.landmark.LandmarkCommands;
 import com.cybersicilian.exile_wilderness.world.landmark.LandmarkKind;
 import com.cybersicilian.exile_wilderness.world.landmark.LandmarkPiece;
@@ -91,8 +92,30 @@ public final class WelkinLifeGameTest {
                 helper.fail("Gathered open, starheath should give a flower and shut");
                 return;
             }
-            // A second player and another random tick cannot harvest the same plant tonight.
+            // A later player cannot pick immediately, even before another random tick.
             Player another = helper.makeMockPlayer(GameType.SURVIVAL);
+            welkin.getBlockState(at).useWithoutItem(welkin, another,
+                    new BlockHitResult(Vec3.atCenterOf(at), Direction.UP, at, false));
+            if (!welkin.getEntitiesOfClass(ItemEntity.class, new AABB(at).inflate(2)).isEmpty()) {
+                helper.fail("A second immediate use must not yield a flower");
+                return;
+            }
+            // Round-trip the block entity's saved data as a chunk unload/reload would.
+            StarheathBlockEntity plant = (StarheathBlockEntity) welkin.getBlockEntity(at);
+            var saved = plant.saveWithoutMetadata(welkin.registryAccess());
+            StarheathBlockEntity reloaded = new StarheathBlockEntity(at, welkin.getBlockState(at));
+            reloaded.loadWithComponents(saved, welkin.registryAccess());
+            if (reloaded.available(NIGHT) || !reloaded.available(24000L + NIGHT)) {
+                helper.fail("Harvest night must survive saving and loading");
+                return;
+            }
+            // A new plant has no harvest history.
+            StarheathBlockEntity fresh = new StarheathBlockEntity(at, shut);
+            if (!fresh.available(NIGHT)) {
+                helper.fail("A newly placed starheath should be available");
+                return;
+            }
+            // Another random tick cannot make the picked plant available tonight.
             welkin.getBlockState(at).randomTick(welkin, at, welkin.random);
             welkin.getBlockState(at).useWithoutItem(welkin, another,
                     new BlockHitResult(Vec3.atCenterOf(at), Direction.UP, at, false));

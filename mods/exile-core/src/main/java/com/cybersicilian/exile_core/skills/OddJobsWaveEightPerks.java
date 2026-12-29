@@ -264,6 +264,13 @@ public final class OddJobsWaveEightPerks {
         }
     }
 
+    /** One visit per player and world week, including the first week of a new world. */
+    static boolean claimCasualWeek(net.minecraft.nbt.CompoundTag data, long week) {
+        if (data.contains(CASUAL_WEEK) && data.getLong(CASUAL_WEEK) == week) return false;
+        data.putLong(CASUAL_WEEK, week);
+        return true;
+    }
+
     private static void onEntityUse(PlayerInteractEvent.EntityInteract event) {
         if (!(event.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
         if (event.getHand() != InteractionHand.MAIN_HAND) return;
@@ -280,8 +287,7 @@ public final class OddJobsWaveEightPerks {
             }
             if (ExileSkills.has(p, CASUAL_FRIDAY)) {
                 long week = level.getDayTime() / (24000L * 7L);
-                if (p.getPersistentData().getLong(CASUAL_WEEK) != week) {
-                    p.getPersistentData().putLong(CASUAL_WEEK, week);
+                if (claimCasualWeek(p.getPersistentData(), week)) {
                     v.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 400, 0));
                     Cue.done(level, v.blockPosition());
                     ExileXp.awardFirst(p, Skill.named("middle_management"), 5.0, "casual_friday:" + week);

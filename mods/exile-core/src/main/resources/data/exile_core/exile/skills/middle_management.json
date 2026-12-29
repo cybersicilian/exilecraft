@@ -68,18 +68,18 @@
         {
           "id": "team_building",
           "name": "Team Building",
-          "text": "two workers at neighbouring stations share one crate",
+          "text": "sneak-use a villager to give them Haste I for 20 seconds",
           "level": 25,
-          "needs": "two workers",
-          "how": "Place two workers at neighbouring stations to share one crate."
+          "needs": "a villager",
+          "how": "Sneak-use a villager with your main hand. The villager gains Haste I for 20 seconds."
         },
         {
           "id": "casual_friday",
           "name": "Casual Friday",
-          "text": "once a week, workers take half pay and are happier for it",
+          "text": "once per week, sneak-use a villager to give them Regeneration I for 20 seconds",
           "level": 40,
           "needs": "",
-          "how": "Once a week, workers take half pay and are happier for it."
+          "how": "Once per player per week, sneak-use a villager with your main hand. The villager gains Regeneration I for 20 seconds."
         },
         {
           "id": "restructuring",

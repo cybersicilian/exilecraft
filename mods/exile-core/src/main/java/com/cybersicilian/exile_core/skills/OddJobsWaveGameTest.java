@@ -21,6 +21,17 @@ public final class OddJobsWaveGameTest {
     private OddJobsWaveGameTest() {}
 
     @GameTest(template = "empty")
+    public static void casualFridayIncludesFirstWeekAndLimitsRepeatVisits(GameTestHelper h) {
+        var data = new net.minecraft.nbt.CompoundTag();
+        h.assertTrue(OddJobsWaveEightPerks.claimCasualWeek(data, 0), "First visit in week zero must work");
+        h.assertFalse(OddJobsWaveEightPerks.claimCasualWeek(data, 0), "Repeat visit in week zero must wait");
+        h.assertTrue(OddJobsWaveEightPerks.claimCasualWeek(data, 1), "First visit in the next week must work");
+        h.assertFalse(OddJobsWaveEightPerks.claimCasualWeek(data, 1), "Repeat visit in the same week must wait");
+        h.assertTrue(OddJobsWaveEightPerks.claimCasualWeek(data, 2), "Later weeks must work too");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
     public static void colourfastAndCamouflageMatchRules(GameTestHelper h) {
         ItemStack tunic = new ItemStack(Items.LEATHER_CHESTPLATE);
         h.assertFalse(DyePerks.isColourfast(tunic), "Fresh tunic should not be colourfast");

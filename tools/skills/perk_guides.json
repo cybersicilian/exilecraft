@@ -2860,7 +2860,7 @@
  },
  "middle_management.casual_friday": {
   "needs": "",
-  "how": "Once a week, workers take half pay and are happier for it."
+  "how": "Once per player per week, sneak-use a villager with your main hand. The villager gains Regeneration I for 20 seconds."
  },
  "middle_management.hostile_takeover": {
   "needs": "",
@@ -2875,8 +2875,8 @@
   "how": "Move a worker to another station without them quitting."
  },
  "middle_management.team_building": {
-  "needs": "two workers",
-  "how": "Place two workers at neighbouring stations to share one crate."
+  "needs": "a villager",
+  "how": "Sneak-use a villager with your main hand. The villager gains Haste I for 20 seconds."
  },
  "mining.assayer": {
   "needs": "",
