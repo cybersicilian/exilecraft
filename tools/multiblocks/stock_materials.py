@@ -1,4 +1,6 @@
-"""Original low contrast stock for structural members. Keep instruments and working faces separate."""
+"""Block materials. Each drawing uses indices into a seven-shade ramp, darkest first."""
+import json
+from pathlib import Path
 import struct
 import zlib
 
@@ -13,31 +15,45 @@ SHEETS = {
 }
 
 
-def enamel(colour, code):
-    """Generate a continuous swatch. No fake bevels at block boundaries."""
-    rgb = bytes.fromhex(colour)
-    assert len(rgb) == 3
+ART = json.loads(Path(__file__).with_name('material_patterns.json').read_text())
+
+
+def ramp(colour):
+    # Tint the shadow toward slate and the top-left glint toward warm ivory.
+    # Leave headroom in the midtones for the working light and shader bloom.
+    base = bytes.fromhex(colour)
+    assert len(base) == 3
+    steps = ((43, 0), (59, 0), (75, 0), (86, 0), (94, 3), (88, 15), (78, 30))
+    return [bytes(min(255, (v*weight + glint*light)//100 + (dark*(100-weight))//100)
+                  for v, dark, light in zip(base, (6, 10, 22), (255, 239, 203)))
+            for weight, glint in steps]
+
+
+def tile(pattern, shades):
+    rows = ART['patterns'][pattern]
+    assert len(rows) == 16 and all(len(row) == 16 for row in rows)
+    assert len(shades) == 7 and all(len(rgb) == 3 for rgb in shades)
     pixels = bytearray()
-    for y in range(16):
+    for row in rows:
         pixels.append(0)
-        for x in range(16):
-            if code == 'L':
-                # Incandescent facets, with one long highlight.
-                tone = (0, 6, 2, 0)[((x // 4) + y // 3) % 4]
-            elif code in 'TPJ':
-                tone = (0, 2, 8, 4, 1, -3, -5, -2)[y // 2]
-            elif code == 'F':
-                tone = (0, 0, 3, 4, 1, 0, -3, -2)[x // 2]
-            else:
-                tone = (0, 1, 2, 1, 0, -2, -3, -1)[y // 2]
-                if (x, y) in ((3, 5), (4, 5), (5, 5), (12, 11), (13, 11)):
-                    tone += 3
-            pixels.extend(max(0, min(255, c + tone)) for c in rgb)
+        for index in row:
+            pixels.extend(shades[int(index)])
     def chunk(kind, data):
         return struct.pack('>I',len(data)) + kind + data + struct.pack('>I',zlib.crc32(kind+data))
     return (bytes.fromhex('89504e470d0a1a0a') + chunk(b'IHDR',struct.pack('>IIBBBBB',16,16,8,2,0,0,0))
             + chunk(b'IDAT',zlib.compress(pixels,9)) + chunk(b'IEND',b''))
 
+
+
+def enamel(colour, code, era):
+    kind = ART['eras'].get(era, {}).get(code, ART['stock'][code])
+    return tile(ART['overrides'].get(colour, kind), ramp(colour))
+
+
+def facings(era):
+    for name, spec in ART['facings'].get(era, {}).items():
+        kind, colour = spec.split()
+        yield name, tile(kind, ramp(colour))
 
 
 def stock(era):

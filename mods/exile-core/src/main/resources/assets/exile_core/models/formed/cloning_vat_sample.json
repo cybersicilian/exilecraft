@@ -4,6 +4,6 @@
   "ambientocclusion": false,
   "textures": {"particle": "exile_core:formed/star/stock_l_a1f7ee", "t0": "exile_core:formed/star/stock_l_a1f7ee"},
   "elements": [
-    {"from": [-15.6174, -11.1128, 5.0686], "to": [-15.1288, -5.25, 10.9314], "faces": {"north": {"uv": [15.5, 5.0, 16.0, 11.0], "texture": "#t0"}, "south": {"uv": [15.5, 5.0, 16.0, 11.0], "texture": "#t0"}, "west": {"uv": [5.0, 5.0, 11.0, 11.0], "texture": "#t0"}, "east": {"uv": [5.0, 5.0, 11.0, 11.0], "texture": "#t0"}, "down": {"uv": [15.5, 5.0, 16.0, 11.0], "texture": "#t0"}, "up": {"uv": [15.5, 5.0, 16.0, 11.0], "texture": "#t0"}}}
+    {"from": [-15.1735, -10.7536, 3.9827], "to": [-14.6942, -5.001, 9.7354], "faces": {"north": {"uv": [15.5, 5.0, 16.0, 11.0], "texture": "#t0"}, "south": {"uv": [15.5, 5.0, 16.0, 11.0], "texture": "#t0"}, "west": {"uv": [5.0, 5.0, 11.0, 11.0], "texture": "#t0"}, "east": {"uv": [5.0, 5.0, 11.0, 11.0], "texture": "#t0"}, "down": {"uv": [15.5, 5.0, 16.0, 11.0], "texture": "#t0"}, "up": {"uv": [15.5, 5.0, 16.0, 11.0], "texture": "#t0"}}}
   ]
 }

@@ -57,7 +57,7 @@
   },
   "form": {
     "model": "exile_core:formed/abattoir",
-    "body": {"scale": 1.6667, "at": [-24, 14.08, -24]},
+    "body": {"scale": 1.7609, "at": [-24, 14.08, -21.739]},
     "signature": {"part": "trolley", "model": "exile_core:formed/abattoir_trolley", "pivot": [-40, 29, -56], "axis": "x", "motion": "slide", "swing": 32, "scale": 1},
     "dress": [{"model": "exile_core:formed/abattoir_carcasses", "when": ["working"]}, {"model": "exile_core:formed/abattoir_carcasses", "when": ["blocked"]}],
     "keep": [

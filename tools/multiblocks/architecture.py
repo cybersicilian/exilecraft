@@ -13,6 +13,9 @@ from workshop_mesh import skin
 DRAWINGS = json.loads(Path(__file__).with_name('architecture.json').read_text())
 
 
+FITTINGS = json.loads(Path(__file__).with_name('fittings.json').read_text())
+
+
 def palette(drawing):
     return {**DRAWINGS['stock'], **drawing.get('finish', {})}
 
@@ -40,6 +43,19 @@ def apply(p, look):
         look.body.boxes.clear()
         look.body.cubes.clear()
     draw(look.body, drawing['body'])
+    # Anchor fittings in pattern blocks, draw the insert itself in sixteenths.
+    # Size changes affect its local geometry, never the anchor or repeat count.
+    def resize(commands, scale):
+        for op, *args in commands:
+            if op == 'repeat':
+                count, x, y, z, *children = args
+                yield [op, count, x*scale, y*scale, z*scale, *resize(children, scale)]
+            else:
+                yield [op, *(v*scale for v in args)]
+
+    for name, x, y, z, scale in FITTINGS['mounts'][group]:
+        origin = tuple(coordinate(n,p)*16 for n in (x,y,z))
+        pieces(look.body, colours, resize(FITTINGS['parts'][name], scale), origin)
     if drawing.get('replace'):
         skin(look.body)
     if 'rotor' in drawing:

@@ -4,7 +4,7 @@
   "ambientocclusion": false,
   "textures": {"particle": "exile_core:formed/star/stock_l_dfa4ff", "t0": "exile_core:formed/star/stock_l_dfa4ff"},
   "elements": [
-    {"from": [20.5, -8.64, 4.3], "to": [27.5, 5.36, 11.3], "faces": {"north": {"uv": [4.5, 1.0, 11.5, 15.0], "texture": "#t0"}, "south": {"uv": [4.5, 1.0, 11.5, 15.0], "texture": "#t0"}, "west": {"uv": [4.5, 1.0, 11.5, 15.0], "texture": "#t0"}, "east": {"uv": [4.5, 1.0, 11.5, 15.0], "texture": "#t0"}, "down": {"uv": [4.5, 4.5, 11.5, 11.5], "texture": "#t0"}, "up": {"uv": [4.5, 4.5, 11.5, 11.5], "texture": "#t0"}}},
-    {"from": [20.5, 7.36, 4.3], "to": [27.5, 21.36, 11.3], "faces": {"north": {"uv": [4.5, 1.0, 11.5, 15.0], "texture": "#t0"}, "south": {"uv": [4.5, 1.0, 11.5, 15.0], "texture": "#t0"}, "west": {"uv": [4.5, 1.0, 11.5, 15.0], "texture": "#t0"}, "east": {"uv": [4.5, 1.0, 11.5, 15.0], "texture": "#t0"}, "down": {"uv": [4.5, 4.5, 11.5, 11.5], "texture": "#t0"}, "up": {"uv": [4.5, 4.5, 11.5, 11.5], "texture": "#t0"}}}
+    {"from": [20.5, -8.64, 3.22], "to": [27.5, 5.36, 10.22], "faces": {"north": {"uv": [4.5, 1.0, 11.5, 15.0], "texture": "#t0"}, "south": {"uv": [4.5, 1.0, 11.5, 15.0], "texture": "#t0"}, "west": {"uv": [4.5, 1.0, 11.5, 15.0], "texture": "#t0"}, "east": {"uv": [4.5, 1.0, 11.5, 15.0], "texture": "#t0"}, "down": {"uv": [4.5, 4.5, 11.5, 11.5], "texture": "#t0"}, "up": {"uv": [4.5, 4.5, 11.5, 11.5], "texture": "#t0"}}},
+    {"from": [20.5, 7.36, 3.22], "to": [27.5, 21.36, 10.22], "faces": {"north": {"uv": [4.5, 1.0, 11.5, 15.0], "texture": "#t0"}, "south": {"uv": [4.5, 1.0, 11.5, 15.0], "texture": "#t0"}, "west": {"uv": [4.5, 1.0, 11.5, 15.0], "texture": "#t0"}, "east": {"uv": [4.5, 1.0, 11.5, 15.0], "texture": "#t0"}, "down": {"uv": [4.5, 4.5, 11.5, 11.5], "texture": "#t0"}, "up": {"uv": [4.5, 4.5, 11.5, 11.5], "texture": "#t0"}}}
   ]
 }

@@ -35,14 +35,14 @@ import net.minecraft.world.phys.AABB;
 public final class FormedMasterRenderer implements BlockEntityRenderer<FormedMasterBlockEntity> {
     private final BlockRenderDispatcher blocks;
 
-    public FormedMasterRenderer(BlockEntityRendererProvider.Context ctx) { this.blocks = ctx.getBlockRenderDispatcher(); }
+    public FormedMasterRenderer(BlockEntityRendererProvider.Context ctx) { this.blocks = ctx.getBlockRenderDispatcher(); FrameMaterials.reset(); }
 
     @Override
     public void render(FormedMasterBlockEntity be, float partial, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
         Level level = be.getLevel();
         if (level == null) return;
         com.cybersicilian.exile_core.ui.client.machine.MachinePlate.draw(be, pose, buffers);   // the control part's plate (#2552)
-        BakedModel model = model(be.model());
+        BakedModel model = FrameMaterials.apply(be, model(be.model()));
         float formed = FormedBodyRenderer.ease(FormedBodyRenderer.forming(be.body(), level, partial));   // #2547
         light = surfaceLight(level, be.getBlockPos(), light);
         int glow = FormedBodyRenderer.light(be.body(), light);

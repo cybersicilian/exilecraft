@@ -39,7 +39,8 @@ def merge(rects):
 
 
 def skin(shape):
-    shape.tile = False
+    # Retain the hidden-face cull. Long visible spans still need block-density UVs.
+    shape.tile = True
     source = [tuple(round(n, 8) for n in box[:6]) + box[6:] for box in shape.boxes]
     planes = defaultdict(list)
     for axis, pair in enumerate(PLANES):

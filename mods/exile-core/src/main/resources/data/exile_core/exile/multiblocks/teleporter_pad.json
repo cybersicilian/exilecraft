@@ -69,7 +69,7 @@
   },
   "form": {
     "model": "exile_core:formed/teleporter_pad",
-    "body": {"scale": 1.698, "at": [8, -16.64, 40.75]},
+    "body": {"scale": 1.7213, "at": [8, -16.64, 41.31]},
     "signature": {"part": "ring", "model": "exile_core:formed/teleporter_pad_ring", "pivot": [8, -2, 40], "axis": "y", "motion": "spin", "scale": 1},
     "dress": [{"model": "exile_core:formed/teleporter_pad_key", "when": ["key:key"], "lit": true}, {"model": "exile_core:formed/teleporter_pad_pulse", "when": ["working"], "lit": true}, {"model": "exile_core:formed/teleporter_pad_active", "when": ["working"], "lit": true}],
     "parts": {

@@ -12,7 +12,7 @@ from pathlib import Path
 import formed_models as fm
 import works
 from workshop_mesh import mortise, skin
-from stock_materials import enamel, stock, swatch
+from stock_materials import enamel, facings, stock, swatch
 
 DRAWINGS = Path(__file__).with_name("workshop")
 
@@ -111,7 +111,7 @@ def render(p, res, spec=None):
         name = {'E': p.name + '_enamel', 'L': p.name + '_light'}.get(code, swatch(code, colour))
         palette[code] = name
         tile = fm.CORE/'assets/exile_core/textures/formed'/era/(name+'.png')
-        tiles[tile] = enamel(colour, code)
+        tiles[tile] = enamel(colour, code, era)
     look = geometry(p, spec, palette, era)
     for shape in [look.body, look.sig[1], *(s for _,s,_ in look.dress)]:
         skin(shape)
@@ -132,9 +132,10 @@ def main(check):
             era = make(fm.Pattern(path.stem, data, ns)).era
             swatches[era].update(architecture.palette(drawing).items())
     for era, colours in swatches.items():
-        for code, colour in sorted(colours):
-            path = fm.CORE/'assets/exile_core/textures/formed'/era/(swatch(code,colour)+'.png')
-            pixels = enamel(colour, code)
+        sheet = {swatch(code,colour):enamel(colour,code,era) for code,colour in sorted(colours)}
+        sheet.update(facings(era))
+        for name, pixels in sheet.items():
+            path = fm.CORE/'assets/exile_core/textures/formed'/era/(name+'.png')
             if not path.exists() or path.read_bytes() != pixels:
                 if check:
                     stale.append(path.name)

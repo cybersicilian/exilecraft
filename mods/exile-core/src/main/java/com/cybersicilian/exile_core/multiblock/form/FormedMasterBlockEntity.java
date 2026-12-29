@@ -41,7 +41,11 @@ public final class FormedMasterBlockEntity extends BlockEntity implements Formed
     private ResourceLocation definition = UNFORMED;
     private int rotation;
     private String model = "";
-    private final Map<BlockPos, BlockState> originals = new LinkedHashMap<>();
+    private Map<BlockPos, BlockState> originals = new LinkedHashMap<>();
+    private long materialRevision;
+
+    /** Changes when the construction changes. A working-state packet alone preserves the cached skin. */
+    public long materialRevision() { return materialRevision; }
     @Nullable private CompoundTag ownData;
     private CompoundTag data = new CompoundTag();
     private boolean unforming;
@@ -61,6 +65,7 @@ public final class FormedMasterBlockEntity extends BlockEntity implements Formed
         this.definition = definition;
         this.rotation = rotation;
         this.model = model;
+        materialRevision++;
         this.originals.clear();
         this.originals.putAll(originals);
         this.ownData = ownData;
@@ -209,11 +214,13 @@ public final class FormedMasterBlockEntity extends BlockEntity implements Formed
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
+        var previous = originals;
+        int previousTurn = rotation;
         ResourceLocation id = ResourceLocation.tryParse(tag.getString("definition"));
         definition = id == null ? UNFORMED : id;
         rotation = tag.getInt("rotation");
         model = tag.getString("model");
-        originals.clear();
+        originals = new LinkedHashMap<>();
         for (Tag t : tag.getList("originals", Tag.TAG_COMPOUND)) {
             CompoundTag c = (CompoundTag) t;
             BlockState state = FormedParts.readState(registries, c.getCompound("state"));
@@ -221,6 +228,7 @@ public final class FormedMasterBlockEntity extends BlockEntity implements Formed
                 for (long at : c.getLongArray("offsets")) originals.put(BlockPos.of(at), state);
             } else originals.put(BlockPos.of(c.getLong("at")), state);
         }
+        if (previousTurn != rotation || !previous.equals(originals)) materialRevision++;
         ownData = FormedParts.optional(tag, "own");
         data = tag.getCompound("data");
         body.load(tag.getCompound("body"));

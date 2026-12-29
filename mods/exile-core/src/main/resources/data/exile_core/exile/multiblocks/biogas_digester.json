@@ -55,7 +55,7 @@
   },
   "form": {
     "model": "exile_core:formed/biogas_digester",
-    "body": {"scale": 1.45, "at": [10.64, 18.8, -6.88]},
+    "body": {"scale": 1.45, "at": [10.64, 18.8, -4.9075]},
     "signature": {"part": "crank", "model": "exile_core:formed/biogas_digester_crank", "pivot": [-17, 8, -8], "axis": "x", "motion": "spin", "scale": 1},
     "dress": [{"model": "exile_core:formed/biogas_digester_load", "level": "load", "of": 64, "base": -8}, {"model": "exile_core:formed/biogas_digester_relief", "slide": "$cycle", "axis": "y", "step": 3}],
     "keep": [

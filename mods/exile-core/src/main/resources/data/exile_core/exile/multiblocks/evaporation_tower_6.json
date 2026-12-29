@@ -74,7 +74,7 @@
   },
   "form": {
     "model": "exile_core:formed/evaporation_tower_6",
-    "body": {"scale": 2.0617, "at": [8, 49.48, -7.44]},
+    "body": {"scale": 2.0617, "at": [8, 49.48, -6.6]},
     "signature": {"part": "cowl", "model": "exile_core:formed/evaporation_tower_6_cowl", "pivot": [8, 102, -8], "axis": "y", "motion": "spin", "scale": 1},
     "dress": [{"model": "exile_core:formed/evaporation_tower_6_brine", "level": "brine.amount", "of": 16000, "base": 16}, {"model": "exile_core:formed/evaporation_tower_6_float", "slide": "$cycle", "axis": "y", "step": 7}],
     "group": "evaporation_tower",

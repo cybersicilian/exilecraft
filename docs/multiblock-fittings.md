@@ -97,6 +97,45 @@ Run `python3 -B tools/multiblocks/hand_models.py` to regenerate plans, meshes an
 `formed_models.py` for the other generated bodies. Reload resources and server data together.
 Re-form existing machines to pick up changes to saved model keys or geometry.
 
+### Construction materials
+
+A formed machine keeps the block states used to build it. The grain silo takes its wall
+texture from each wall block, its footing from the foundation and its roof from the roof
+course. Changing spruce to birch, logs or bricks changes the corresponding surface. Two
+controller buildings already show the placed blocks directly.
+
+In `tools/multiblocks/construction.json`, each family maps a surface to one or more
+pattern letters. A capital letter names a stock texture channel. A full tile name
+selects one sculpted surface. Keep the moving parts, lights, labels and small fittings
+on their own art. Run `python3 -B tools/multiblocks/construction.py` after changing the
+geometry, keys or bindings. It writes local cell offsets to
+`assets/exile_core/formed_materials.json`. Resource packs can replace that file.
+
+The client rotates offsets and face directions with the machine. For mixed materials,
+each visible quad samples the nearest bound cell to its centre. A section spanning
+several cells can take a single material if it is one unsplit quad. The source block
+supplies its face sprite, or its particle sprite when the face has no culled quad.
+The shaped surface retains its own UVs, lighting and geometry. Block entities,
+connected textures and biome tints are not replayed. Unavailable sources retain
+the authored surface. No world lookups or extra block state packets are needed.
+
+`fittings.json` places reusable small details in block coordinates. Insert dimensions
+are in sixteenths. `material_patterns.json` holds the original 16-pixel relief and grain
+maps for the remaining surfaces. Each digit indexes a seven-shade material ramp.
+Regenerate the hand models, formed models, service models and Heartblood tiles
+before running the checks below.
+
+### Check the wall materials in game
+
+Build two 5 × 5 × 5 grain silos with the same foundation, roof, chute and control
+plate. Use 34 spruce planks for the first wall. For the second, stand at the chute
+and use 15 birch planks to the left of the centre line, 15 dark oak planks to the
+right and four stripped oak logs on the line. Form both with the hammer. Check
+both faces of the second silo and compare the roof, footing and moving parts.
+Turn the pattern a quarter turn and repeat. After a resource reload and a remote
+rejoin, verify the same arrangement from a second client. Dismantle and check
+that the logs keep their original axes.
+
 ## Checks
 
 Run from the root with Python and JDK 21. Use `check_fittings.py --catalogue` to compare dimensions,
@@ -109,6 +148,8 @@ python3 -B tools/multiblocks/check_services.py
 python3 -B tools/multiblocks/hand_models.py --check
 python3 -B tools/multiblocks/check_workshop.py
 python3 -B tools/multiblocks/formed_models.py --check
+python3 -B tools/multiblocks/construction.py --check
+python3 -B tools/multiblocks/heartblood.py --check
 python3 -B tools/multiblocks/look_check.py --check
 python3 -B tools/structures/check_hearth_stamps.py
 python3 -B tools/advancements/test_act_multiblocks.py

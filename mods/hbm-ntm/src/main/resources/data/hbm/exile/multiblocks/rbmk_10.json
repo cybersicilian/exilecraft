@@ -45,7 +45,7 @@
   },
   "form": {
     "model": "hbm:formed/rbmk_10",
-    "body": {"scale": 4.0167, "at": [0, 21.12, -79.6]},
+    "body": {"scale": 4.0667, "at": [0, 21.12, -78.4]},
     "dress": [{"model": "hbm:formed/rbmk_10_scram", "when": ["hot"], "lit": true}, {"model": "hbm:formed/rbmk_10_lamp", "when": ["working"], "lit": true}, {"model": "hbm:formed/rbmk_10_indicator", "slide": "$cycle", "axis": "y", "step": 6}],
     "group": "rbmk",
     "keep": [

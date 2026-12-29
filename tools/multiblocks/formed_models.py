@@ -155,19 +155,16 @@ class Shape:
                         self.px(c, 7, y, 8 + w / 2, 9, y + 3, 24 - w / 2, tex)
 
     def bars(self, c, tex, group):
-        """Iron bars: a thin post and a pane toward each neighbour of the group."""
+        """Open wrought railings. Keep the sightline through the pen and the gantry."""
         self.post(c, tex, 2)
-        linked = False
-        for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-            if (c[0] + dx, c[1], c[2] + dz) in group:
-                linked = True
+        ends = [(dx,dz) for dx,dz in ((1,0),(-1,0),(0,1),(0,-1))
+                if (c[0]+dx,c[1],c[2]+dz) in group]
+        for dx,dz in ends or [(1,0),(-1,0)]:
+            for y in (2,12):
                 if dx:
-                    self.px(c, 9 if dx > 0 else 0, 0, 7, 16 if dx > 0 else 7, 16, 9, tex)
+                    self.px(c, 9 if dx>0 else 0, y, 7, 16 if dx>0 else 7, y+2, 9, tex)
                 else:
-                    self.px(c, 7, 0, 9 if dz > 0 else 0, 9, 16, 16 if dz > 0 else 7, tex)
-        if not linked:
-            self.px(c, 0, 0, 7, 7, 16, 9, tex)
-            self.px(c, 9, 0, 7, 16, 16, 9, tex)
+                    self.px(c, 7, y, 9 if dz>0 else 0, 9, y+2, 16 if dz>0 else 7, tex)
 
     def glaze(self, c, tex, filled, t=2):
         """Glazing as mullions (the sheets have no glass): bars along the cell's low edges in the wall's plane."""
@@ -290,8 +287,13 @@ def model_json(shape: Shape, space: Space, era: str, comment: str, sheet: str = 
 
     elements = []
     for x0, y0, z0, x1, y1, z1, tex, rot, skip in shape.all_boxes():
-        whole = rot is not None or not shape.tile
-        xs, ys, zs = ([(x0, x1)] if whole else cuts(x0, x1)), ([(y0, y1)] if whole else cuts(y0, y1)), ([(z0, z1)] if whole else cuts(z0, z1))
+        # Spans shorter than a block can use a shifted UV window. Never split
+        # the thin back of an exposed quad, or add a seam to a rotated part.
+        def spans(lo, hi):
+            if rot is not None or not shape.tile or hi - lo <= 1 + EPS:
+                return [(lo,hi)]
+            return cuts(lo,hi)
+        xs, ys, zs = spans(x0,x1), spans(y0,y1), spans(z0,z1)
         for ax, bx in xs:
             for ay, by in ys:
                 for az, bz in zs:
@@ -1226,7 +1228,11 @@ def main() -> None:
         preview(args.preview)
         return
     if args.check:
-        stale = [p for p, text in plan().items() if not p.exists() or p.read_text() != text]
+        import construction
+        files = plan()
+        # The shipped bindings must agree with hand-built and sculpted models too.
+        files[construction.TARGET] = construction.plan()
+        stale = [p for p, text in files.items() if not p.exists() or p.read_text() != text]
         for p in stale:
             print(f"out of date: {p.relative_to(ROOT)}")
         sys.exit(1 if stale else 0)

@@ -61,7 +61,7 @@
   },
   "form": {
     "model": "exile_core:formed/deep_bore",
-    "body": {"scale": 1.3167, "at": [8, -16.4, 8]},
+    "body": {"scale": 1.3167, "at": [8, -16.4, 9.649]},
     "signature": {"part": "head", "model": "exile_core:formed/deep_bore_head", "pivot": [8, -40, 8], "axis": "y", "motion": "spin", "scale": 1},
     "dress": [{"model": "exile_core:formed/deep_bore_lens", "when": ["key:lens"]}, {"model": "exile_core:formed/deep_bore_beam", "when": ["working"], "lit": true}],
     "keep": [

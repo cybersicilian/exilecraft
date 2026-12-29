@@ -33,7 +33,7 @@
   },
   "form": {
     "model": "exile_core:formed/stoneworks_yard",
-    "body": {"scale": 1.58, "at": [7.84, 21.76, 8.48]},
+    "body": {"scale": 1.58, "at": [7.84, 21.755, 8.775]},
     "signature": {"part": "blade", "model": "exile_core:formed/stoneworks_yard_blade", "pivot": [-7.84, 27.52, 19.84], "axis": "x", "motion": "slide", "swing": 30, "scale": 1},
     "dress": [{"model": "exile_core:formed/stoneworks_yard_stock", "when": ["working"]}, {"model": "exile_core:formed/stoneworks_yard_saw_carriage", "slide": "$cycle", "axis": "x", "step": 30}],
     "keep": [

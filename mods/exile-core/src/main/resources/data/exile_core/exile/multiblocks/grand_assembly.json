@@ -28,7 +28,7 @@
   },
   "form": {
     "model": "exile_core:formed/grand_assembly",
-    "body": {"scale": 1, "at": [24, 17.72, 8]},
+    "body": {"scale": 1, "at": [24, 17.72, 8.5422]},
     "signature": {"part": "press", "model": "exile_core:formed/grand_assembly_press", "pivot": [8, 24, 8], "axis": "y", "motion": "slide", "swing": -5, "scale": 1},
     "dress": [{"model": "exile_core:formed/grand_assembly_lamp", "when": ["working"], "lit": true}, {"model": "exile_core:formed/grand_assembly_claw", "slide": "$cycle", "axis": "y", "step": -5}],
     "keep": [

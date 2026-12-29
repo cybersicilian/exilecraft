@@ -37,7 +37,7 @@
   },
   "form": {
     "model": "exile_core:formed/lumber_factory",
-    "body": {"scale": 1.6667, "at": [8, 18.72, 8.4]},
+    "body": {"scale": 1.6667, "at": [8, 18.72, 8.835]},
     "signature": {"part": "blade", "model": "exile_core:formed/lumber_factory_blade", "pivot": [8, 22.08, 9.28], "axis": "z", "motion": "spin", "scale": 1},
     "dress": [{"model": "exile_core:formed/lumber_factory_stock", "when": ["working"]}, {"model": "exile_core:formed/lumber_factory_pushrod", "slide": "$cycle", "axis": "x", "step": 7}],
     "parts": {

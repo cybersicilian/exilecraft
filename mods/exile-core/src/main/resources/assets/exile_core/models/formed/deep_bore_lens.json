@@ -4,6 +4,6 @@
   "ambientocclusion": false,
   "textures": {"particle": "exile_core:formed/foundry/glass_gauge", "t0": "exile_core:formed/foundry/glass_gauge"},
   "elements": [
-    {"from": [6.1013, 1.4685, 6.1013], "to": [9.8987, 5.2659, 9.8987], "faces": {"north": {"uv": [5.5, 4.0, 10.5, 9.0], "texture": "#t0"}, "south": {"uv": [5.5, 4.0, 10.5, 9.0], "texture": "#t0"}, "west": {"uv": [5.5, 4.0, 10.5, 9.0], "texture": "#t0"}, "east": {"uv": [5.5, 4.0, 10.5, 9.0], "texture": "#t0"}, "down": {"uv": [5.5, 5.5, 10.5, 10.5], "texture": "#t0"}, "up": {"uv": [5.5, 5.5, 10.5, 10.5], "texture": "#t0"}}}
+    {"from": [6.1013, 1.4685, 4.8489], "to": [9.8987, 5.2659, 8.6463], "faces": {"north": {"uv": [5.5, 4.0, 10.5, 9.0], "texture": "#t0"}, "south": {"uv": [5.5, 4.0, 10.5, 9.0], "texture": "#t0"}, "west": {"uv": [5.5, 4.0, 10.5, 9.0], "texture": "#t0"}, "east": {"uv": [5.5, 4.0, 10.5, 9.0], "texture": "#t0"}, "down": {"uv": [5.5, 5.5, 10.5, 10.5], "texture": "#t0"}, "up": {"uv": [5.5, 5.5, 10.5, 10.5], "texture": "#t0"}}}
   ]
 }

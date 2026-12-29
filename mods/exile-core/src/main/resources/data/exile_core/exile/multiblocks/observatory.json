@@ -32,7 +32,7 @@
   },
   "form": {
     "model": "exile_core:formed/observatory",
-    "body": {"scale": 1.0134, "at": [7.68, 20.4, 8]},
+    "body": {"scale": 1.0134, "at": [7.68, 20.698, 8]},
     "signature": {"part": "telescope", "model": "exile_core:formed/observatory_telescope", "pivot": [8, 38.24, 8], "axis": "y", "motion": "rock", "swing": 30, "scale": 1},
     "dress": [{"model": "exile_core:formed/observatory_eye", "when": ["working"], "lit": true}],
     "parts": {

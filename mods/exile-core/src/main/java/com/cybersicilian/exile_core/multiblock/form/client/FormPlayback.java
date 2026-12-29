@@ -47,7 +47,7 @@ public final class FormPlayback {
         Level level = be.getLevel();
         if (level == null) return;
         level.playLocalSound(be.getBlockPos(), SoundEvents.ANVIL_PLACE, SoundSource.BLOCKS, 0.4f, 0.55f, false);
-        BakedModel model = FormedMasterRenderer.model(be.model());
+        BakedModel model = FrameMaterials.apply(be, FormedMasterRenderer.model(be.model()));
         if (model != null) GHOSTS.add(new Ghost(level.dimension(), be.getBlockPos(), model, be.rotation(), be.renderBox(), level.getGameTime()));
     }
 

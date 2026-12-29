@@ -97,7 +97,7 @@
   },
   "form": {
     "model": "exile_core:formed/grain_silo_7",
-    "body": {"scale": 2.41, "at": [8, 41.84, -24]},
+    "body": {"scale": 2.41, "at": [8, 41.84, -22.075]},
     "signature": {"part": "gate", "model": "exile_core:formed/grain_silo_7_gate", "pivot": [8, 8, 16.48], "axis": "y", "motion": "slide", "swing": 5, "scale": 1},
     "dress": [{"model": "exile_core:formed/grain_silo_7_grain", "level": "silo.count", "of": 23040, "base": 0}, {"model": "exile_core:formed/grain_silo_7_counterweight", "slide": "$cycle", "axis": "y", "step": -4}],
     "group": "grain_silo",

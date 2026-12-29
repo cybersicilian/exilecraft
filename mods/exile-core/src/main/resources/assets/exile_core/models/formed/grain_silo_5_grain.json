@@ -4,8 +4,8 @@
   "ambientocclusion": false,
   "textures": {"particle": "exile_core:formed/hearth/stock_t_ebaf56", "t0": "exile_core:formed/hearth/stock_t_ebaf56"},
   "elements": [
-    {"from": [-2.7545, -6.6261, 30.6411], "to": [0.6416, 2.4303, 31.0033], "faces": {"north": {"uv": [5.0, 0, 11.0, 16], "texture": "#t0"}, "south": {"uv": [5.0, 0, 11.0, 16], "texture": "#t0"}, "west": {"uv": [0, 0, 0.64, 16], "texture": "#t0"}, "east": {"uv": [0, 0, 0.64, 16], "texture": "#t0"}, "down": {"uv": [5.0, 0, 11.0, 0.64], "texture": "#t0"}}},
-    {"from": [-2.7545, 2.4303, 30.6411], "to": [0.6416, 11.4867, 31.0033], "faces": {"north": {"uv": [5.0, 0, 11.0, 16], "texture": "#t0"}, "south": {"uv": [5.0, 0, 11.0, 16], "texture": "#t0"}, "west": {"uv": [0, 0, 0.64, 16], "texture": "#t0"}, "east": {"uv": [0, 0, 0.64, 16], "texture": "#t0"}}},
-    {"from": [-2.7545, 11.4867, 30.6411], "to": [0.6416, 20.5432, 31.0033], "faces": {"north": {"uv": [5.0, 0, 11.0, 16], "texture": "#t0"}, "south": {"uv": [5.0, 0, 11.0, 16], "texture": "#t0"}, "west": {"uv": [0, 0, 0.64, 16], "texture": "#t0"}, "east": {"uv": [0, 0, 0.64, 16], "texture": "#t0"}, "up": {"uv": [5.0, 0, 11.0, 0.64], "texture": "#t0"}}}
+    {"from": [-2.2875, -5.991, 28.6156], "to": [0.9612, 2.6722, 28.9622], "faces": {"north": {"uv": [5.0, 0, 11.0, 16], "texture": "#t0"}, "south": {"uv": [5.0, 0, 11.0, 16], "texture": "#t0"}, "west": {"uv": [0, 0, 0.64, 16], "texture": "#t0"}, "east": {"uv": [0, 0, 0.64, 16], "texture": "#t0"}, "down": {"uv": [5.0, 0, 11.0, 0.64], "texture": "#t0"}}},
+    {"from": [-2.2875, 2.6722, 28.6156], "to": [0.9612, 11.3353, 28.9622], "faces": {"north": {"uv": [5.0, 0, 11.0, 16], "texture": "#t0"}, "south": {"uv": [5.0, 0, 11.0, 16], "texture": "#t0"}, "west": {"uv": [0, 0, 0.64, 16], "texture": "#t0"}, "east": {"uv": [0, 0, 0.64, 16], "texture": "#t0"}}},
+    {"from": [-2.2875, 11.3353, 28.6156], "to": [0.9612, 19.9985, 28.9622], "faces": {"north": {"uv": [5.0, 0, 11.0, 16], "texture": "#t0"}, "south": {"uv": [5.0, 0, 11.0, 16], "texture": "#t0"}, "west": {"uv": [0, 0, 0.64, 16], "texture": "#t0"}, "east": {"uv": [0, 0, 0.64, 16], "texture": "#t0"}, "up": {"uv": [5.0, 0, 11.0, 0.64], "texture": "#t0"}}}
   ]
 }

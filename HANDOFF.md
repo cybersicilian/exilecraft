@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 17:03 MST, by codex-mcp-client: Deferred standard block state serialization and shared field codecs in an opt-in client trial (#3709). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 17:06 MST, by codex-mcp-client: Bound 90 formed bodies to actual construction blocks and updated 16px art and fittings. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -68,7 +68,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-28 · Davy lamp [#3758](https://github.com/cybersicilian/exilecraft/issues/3758)** · Prior change makes low reachable and refreshes a held lamp on a sky cut. GameTest and fresh Survival verification remain open: the restricted sandbox denies `ps`, so the game-slot tool refuses to inspect or launch. Run both with normal process access; keep the issue open.
 
-**2026-12-28 · [Frames](docs/multiblock-fittings.md) · [Guide](docs/machine-services.md#construction-data-and-previews) #3760** · 92 layouts, 57 families, 37 upgrades. Full Act 10 Works, seven variable families and [15 modules for 13 full builds](docs/multiblocks.md#modular-expansions). Java and offline checks passed. Live assembly and reload #3759, expansion trials #3769.
+**2026-12-28 · [Frames](docs/multiblock-fittings.md) · [Guide](docs/machine-services.md#construction-data-and-previews) #3760** · 92 layouts, 57 families, 37 upgrades. Full Act 10 Works, seven variable families and [15 modules for 13 full builds](docs/multiblocks.md#modular-expansions). All 90 formed bodies sample construction blocks. Isolated Ultra shader review covered 92 layouts, yards, four rigs and five silo walls with staged motion. Local gallery ~/Documents/Codex/2026-12-28/let/outputs/showcase/index.html. Remote checks #3759, expansion trials #3769, flat-world crash #3773.
 
 **2026-12-28 · [States, models and menus](docs/state-memory.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Nine trials off. Replays saved 5.58 MiB on 3,072 unused codecs, 5.75 MiB on 298 screens, 16.78 MiB on Handcrafted faces (extra CPU), 16 B per unopened map, 22.55 MiB per bake. 8,244 registrations, 27 supplier classes. 30 mixins, 128 → 88 B per state plus 48 per row. After #3750 test saves, pistons, lava, drops, menus, RAM, first draws and FPS. [Decocraft](docs/mesh-memory.md#cold-vertex-layout) saved 15.63 MiB across unopened lists.
 
@@ -114,17 +114,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-28 · [Seattle](server/README.md#private-simulation-on-the-seattle-server)** · Private DB restored. 12 towns and 52 residents verified. Keep storage.py on updates.
 
-**2026-12-28 · [Boss damage](docs/memory-budget.md#guide-layers-and-damage-overlays-in-8) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Both .8 clients retire idle fallback damage levels and clear on logout. Compact releases CPU pixels after synchronous upload. Java 21 replay passed both profiles and rollback. Mac GL verified 752 sheets per profile. h-d65612 owns repin, build and shader/rejoin checks. No whole-process credit yet.
-
-**2026-12-28 · [Pack hardware](docs/pack-hardware.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · .8 source cutoff 73eeb46de sent to h-d65612. Both profiles use exact vertex conversion. Standard Oversized textures and six world timers are opt-in. Replay reduced base pixels by 258 MiB across 96 sprites. Check actual memory, detail and GPU timestamps in matched Windows play.
-
-**2026-12-28 · Content review · [#3751](https://github.com/cybersicilian/exilecraft/issues/3751)** · 1a7b7ac6c routes and food, bda6136cc station pairs, 495e14136 opt-in rescues, 33ee80044 package checks, 7701cb540 Ledger grouping. Seven single-jar omissions checked offline. Turret haulers ignore inert hoppers. Create retains eight factory routes. After .8 hardware cutoff, b5a201eda journal stock and Create exchange, 5ebb996e2 ME duplicate order checks, 4f8b498aa optional spacing trial and calorie/portion fixes. Post-cutoff [ecology](http://exo/office/o-70c80869a7db) adds 46 food rows and fixes Spinosaurus loot. Pair Core with the matching datapack. 109 species still flagged. Test restart, protected placement and paired walks. No release pin removed. Game, save and player trials pending. [Decisions](docs/progression/DESIGN-CALLS.md) · [Review](http://exo/office/o-6afa540fc3c1).
-
-**2026-12-28 · [Compact architecture](docs/compact-architecture.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Optional cloud retirement released 784,000 vertex bytes in the hidden GL fixture. Whole-game savings unknown. Check Welkin transitions, empty meshes and rejoin on the packaged client before changing defaults.
-
-**2026-12-28 · [Generated content](docs/mod-overhead.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Both .8 clients share generated folders and select exact variants. All 149,450 generated files matched offline. Tinkers model caching stays opt-in. Verify old saves, reload and actual RAM on both profiles.
-
-**2026-12-28 · [Title memory](docs/menu-memory.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Compact Auto returns idle G1 pages and limits spare terrain buffers. Both modes defer world cues. The idle test saved 247 MiB in a synthetic process. Verify both joins, menu pauses and 8 GB Windows.
+[Boss damage, pack hardware, content review, compact architecture, generated content and title memory](docs/handoff/earlier-checks-2026-12-28-afternoon.md).
 
 **2026-12-28 · Nightly .8 [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · [Detailed state and pending checks](docs/handoff/nightly-8-state-2026-12-28.md).
 
@@ -137,6 +127,8 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 [Earlier checks, Landfall, Fathom pressure and December 20–27 archives](docs/handoff/earlier-checks-and-decisions-2026-12-28.md#earlier-checks).
 
 ## Triage
+
+- Human, S, [#3760](https://github.com/cybersicilian/exilecraft/issues/3760) — Review standing views and mixed materials in the shader gallery.
 
 - Human, M, [#3769](https://github.com/cybersicilian/exilecraft/issues/3769) — Verify modular bays, shared supplies and removal in the next authorized game run.
 
@@ -237,7 +229,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 - [#3756](https://github.com/cybersicilian/exilecraft/issues/3756) — Prove laser and pump behavior with stock loaded through removal and reload.
 - [#3759](https://github.com/cybersicilian/exilecraft/issues/3759) — Live inspection, chutes, treatment, graphics and structure placement.
-- [#3760](https://github.com/cybersicilian/exilecraft/issues/3760) — Check silhouettes from player height, grade and cover legibility, service additions and remaining family-specific fittings in the pack.
+- [#3760](https://github.com/cybersicilian/exilecraft/issues/3760) — Review construction materials, silhouettes and service equipment from player height.
+- [#3773](https://github.com/cybersicilian/exilecraft/issues/3773) — Reproduce the isolated flat-world decoration crash near chunk (609, −2).
 
 - [#3757](https://github.com/cybersicilian/exilecraft/issues/3757) — [Source archive retention](tools/release_archives/README.md) runs at 03:40 America/Denver after approval. Confirm the first scheduled pass preserves all local releases.
 
@@ -355,6 +348,8 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-28 17:06 MST** · codex-mcp-client · `h-51ec46` — Bound 90 formed bodies to actual construction blocks and updated 16px art and fittings. **Next:** Check rotated mixed walls, reload, remote play and Flywheel yard occlusion (#3759). **Issues:** opened #3773.
 - **2026-12-28 17:03 MST** · codex-mcp-client · `h-bd942d` — Deferred standard block state serialization and shared field codecs in an opt-in client trial (#3709). **Next:** Keep off until #3750 clears.
 - **2026-12-28 16:54 MST** · codex-mcp-client · `h-41dd56` — Packed 99 more Decocraft variants in both profiles (#3709). **Next:** #3750 h-d65612 holds.
 - **2026-12-28 16:47 MST** · codex-mcp-client · `h-5bdc29` — Deferred 298 screen classes in an opt-in client trial across 23 mods (#3709). **Next:** Keep off.
@@ -362,10 +357,8 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-28 16:25 MST** · codex-mcp-client · `h-2c3acd` — Kept unused Superb Warfare attachments compressed in both profiles (#3709). **Next:** #3750 h-d65612 holds.
 - **2026-12-28 16:15 MST** · codex-mcp-client · `h-74b165` — Shared matching baked faces in an opt-in client trial. **Next:** Keep off.
 - **2026-12-28 16:12 MST** · codex-mcp-client · `h-d289df` — GeckoLib kept meshes packed during skeleton lookups in both profiles, avoiding 74.45 MiB of expansion across 812 models offline (#3709). **Next:** After #3750 clearance include CompactAnimationKeys and DeferredBoneMixin together.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-28 16:09 MST** · codex-mcp-client · `h-7fe3c0` — Added 15 repeatable modules across 13 full machines, with an expandable-only build book, ledger hints and two GameTest scenarios. **Next:** Run the new fusion and catalytic GameTests and verify in-world costs, clearance, partial loading and dismantling under #3769 with the next authorized build. **Issues:** opened #3769.
 - **2026-12-28 15:59 MST** · codex-mcp-client · `h-8cc449` — CelesTech allocated 140 MiB less per 53-file machine open and repack cycle in both profiles (#3709). **Next:** After #3750 clearance include PackedMeshes in the combined core.
-- **2026-12-28 15:50 MST** · codex-mcp-client · `h-229de1` — Fixed Oritech mask and formed body lighting (#3759, #268). **Next:** Keep #3759 open for remaining layouts, reload and dedicated client visuals.
 <!-- /composite:deltas -->
 
 Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
