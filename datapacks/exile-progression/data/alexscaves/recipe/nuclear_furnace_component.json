@@ -1,4 +1,6 @@
 {
+  "type": "exile_core:shaped",
+  "category": "misc",
   "key": {
     "C": {
       "item": "alexscaves:charred_remnant"
@@ -6,18 +8,34 @@
     "F": {
       "item": "exile_core:blast_furnace"
     },
+    "G": {
+      "item": "exile_core:lead_glass"
+    },
+    "P": {
+      "item": "create:fluid_pipe"
+    },
     "U": {
       "tag": "c:raw_materials/uranium"
     }
   },
   "pattern": [
-    "UCU",
-    "CFC",
-    "UCU"
+    "U CC U",
+    " G  G ",
+    "C FP C",
+    "U    U"
   ],
   "result": {
     "count": 2,
     "id": "alexscaves:nuclear_furnace_component"
   },
-  "type": "minecraft:crafting_shaped"
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alexscaves"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
 }

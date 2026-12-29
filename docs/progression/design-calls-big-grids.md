@@ -29,35 +29,61 @@ skill target.
   the larger shape does. Run `python3 -B tools/progression/big_recipes.py --check --index pack-run/content-index`
   with a current index to check the hand recipe, Create pattern, ingredients and Ledger station.
 
-## Key Technology Recipes (#700)
+## Machinery and Assemblies
 
-Edit `tools/progression/big_recipes/<mod>.json` and run [the generator](../../tools/progression/big_recipes.py)
-to write the data pack and ledger. Review the resulting diff before committing.
+The machinery pass expands 140 small crafting recipes for 138 items. The two additional paths are
+the alternate Auxiliary Processing Chamber and the Quarry Addon for installations without a Laser Mirror.
+The Workbench takes 25 of the patterns, the Engineering Bench takes 43 and the Grand Assembly Table
+takes 72. The numbers count shapes, including both quarry configurations. Create can repeat each shape
+at its original batch size.
 
-1. **Key items.** The original pass covered machines, multiblock controllers, gear parts (quickfiring
-   mechanism, drill head, nozzle) and the beacon, conduit and respawn anchor. Most decor, storage blocks, cables,
-   buses, cells, intermediates, add-ons, machine cores and simple upgrades still fit a 3×3 grid.
-2. **Rings follow the item's ledger act**: Acts 2-4 use ring 4 (workbench), 5-7 ring 5 (engineering bench), and 8+
-   ring 6 (grand assembly table). The ledger `station` follows the ring. The bench comes from the ring, never from a
-   station file.
-3. **Shapes vary within each act**: wide (4x3, 5x3, 6x3, 6x2), tall (3x4, 3x6, 4x5), full squares with holes (the AE2
-   controller is 5x5, the quantum link a hollow 6x6), and one diagonal (the ore-excavation drill, 6x6).
-4. **More parts, chosen by material role** (material-roles.md). Each recipe keeps the jar's ingredients and adds one to
-   three parts from its own act or earlier. Examples: lead for weights and batteries, bronze for vats and
-   water-facing parts, cast iron for engine blocks, steel for drill heads and pylons, silver for optics, platinum for
-   electrodes and catalysts, prometheum for wireless and quantum parts.
-5. **Act fixes.** The fragment forge's Act 8 flux gate becomes a Create crushing wheel, and the kinetic battery's Act 3
-   redstone becomes lead and a large cogwheel.
-6. **One recipe per item.** Other 3x3s that made a retooled item are removed in
-   `exile_core/exile/recipe_rules/big_grid.json`: Oritech's three `*alt` recipes, Big Cannons' mirrored welder and
-   Tinkers' beacon.
-7. **Every big recipe is also Create mechanical crafting at base cost** (`exile_core:mechanical/<mod>/...`, mirrored,
-   loads only with Create).
-8. **Skipped for now:**
-   - Hook rows: their replacement isn't built yet.
-   - Create Enchantment Industry: magic family, with the Arcana bench follow-up.
-   - TFMG: only its materials are kept. EnderIO: conduits only.
-   - Tide and Sophisticated upgrades: no machines.
-   - Crafts & Additions' motor and alternator: already mechanical crafting.
-   - Alex's Caves nuclear furnace and quarry: their Act 2 rows already ask for Act 5 uranium and Act 6 diamond; the
-     depths family should settle their acts first.
+| Assembly | Width × Height | How to Read It |
+| --- | --- | --- |
+| [Mechanical Crafter](../../tools/progression/big_recipes/create.json) | 4×2 | The Crafting Stump and casing sit above a transfer pawl and a driven pair of gears. One batch makes three crafters. |
+| [Oritech Motor](../../tools/progression/big_recipes/oritech.json) | 5×4 | A shaft crosses a steel gear between nickel poles. The precision mechanism and two coil banks sit on the same axis. This motor fits the bench that makes the Grand Assembly Table. |
+| [Decompression Chamber](../../tools/progression/big_recipes/create_submarine.json) | 5×5 | Twin valves flank a pump. Bronze protects the wet end and a glazed opening surrounds the pump. |
+| [Carbide Drill Head](../../tools/progression/big_recipes/exile_core.json) | 3×6 | Three carbide teeth lead into a steel shank. Two rods brace the gear above the drive shaft. |
+| [Accelerator Ring](../../tools/progression/big_recipes/oritech_assemblies.json) | 6×6 | The steel crown and glass sides leave a clear 4×4 beam path. The superconductor and control torch share the lower rail. |
+| [Dragonforge Cores](../../tools/progression/big_recipes/iceandfire.json) | 6×6 | Eight matching bricks and a steel frame surround one fitted throat and a kiln hatch. Fire, ice and lightning each use their own throat. |
+
+An earlier mechanism often supplies the centre of the new shape. Choose materials by
+[their job](material-roles.md). Copper carries current, bronze protects wet surfaces, steel supports
+moving loads and silver reflects light. When a part is unavailable at the right act, look for an existing
+component with the same function. The fragment forge uses a crushing wheel and the kinetic battery
+uses lead and a large cogwheel.
+
+### When a Small Recipe Still Fits
+
+- Keep early tools, common stock, plain casings, basic cells, cable conversions and simple fittings compact.
+  A starter bench must remain buildable on the preceding grid. The three upgrades need only 3×3, 4×4 and 5×5.
+- Keep the serializer for a repair or upgrade that carries the original device's data. For instance, adding
+  a peripheral to a Pocket Computer preserves the computer. The initial build uses a 3×4 pattern.
+- A small upgrade can consume an already assembled device. The wireless crafting and pattern encoding
+  upgrades both start from a working wireless terminal. The direct builds share a 3×6 handset layout.
+- Keep dedicated stations, rituals, fusion, powered-only recipes and multiblock construction on their own
+  paths. The large pattern describes the parts players actually assemble in the grid.
+
+### Keeping Both Routes in Sync
+
+1. Edit [the recipe specs](../../tools/progression/big_recipes/). Keep the original recipe ID so the
+   pack replaces the small recipe even for a locally built mod. Use `remove` for redundant mirrors.
+   Give a genuinely different bill its own ID and `alternate_of` naming the primary recipe. Match
+   its output, batch size and ring. Both versions of the Auxiliary Processing Chamber use two motors,
+   a shaft and the same footprint.
+2. Keep prerequisites available. Both Pattern Providers arrive in Act 8, so their ME Pattern Access
+   Terminal also belongs there. The Act 7 Neural Jack connects directly through formation and
+   annihilation cores. The Cyberspace Store uses the surviving 4k component. Wireless receivers
+   remain an Act 9 part.
+3. The generator applies `requires` and NeoForge `conditions` to both recipes. The Quarry Addon uses
+   lead glass above silver on upstream Oritech. Where a Laser Mirror exists, that optic takes its place.
+   Either route keeps the two motors and the same guide rods.
+4. Preserve the swaps in [the parts list](../../tools/progression/gtnh.json). Its generator checks
+   those ingredients and leaves the large layout to [the grid generator](../../tools/progression/big_recipes.py).
+   For a [fitted installation](../../mods/exile-core/src/main/resources/assets/exile_core/installations.json),
+   register both the original ID and its `exile_core:mechanical/<mod>/<path>` partner. Preserve the stock key
+   and its count so the server charges the same fitting either way.
+5. Give each item an exact Ledger row. Run `python3 -B tools/progression/big_recipes.py` and regenerate
+   the progression data from the Ledger. Review both the source and generated changes. Run the indexed
+   check above, `python3 -B tools/progression/test_big_recipes.py` and
+   `python3 -B tools/progression/test_quarry_routes.py`. Check the installation catalogue against the
+   pack jars and compare station collisions with the starting pack.

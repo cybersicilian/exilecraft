@@ -1,0 +1,46 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:plates/iron"
+    },
+    "R": {
+      "tag": "c:rods/iron"
+    },
+    "a": {
+      "tag": "minecraft:wool"
+    },
+    "b": {
+      "item": "ae2:calculation_processor"
+    },
+    "c": {
+      "tag": "c:ingots/iron"
+    },
+    "d": {
+      "tag": "c:chests/wooden"
+    }
+  },
+  "pattern": [
+    "a b a",
+    "PRdRP",
+    "c c c",
+    " c c "
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:cell_workbench"
+  },
+  "show_notification": false,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

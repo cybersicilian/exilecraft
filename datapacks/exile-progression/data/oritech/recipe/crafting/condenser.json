@@ -1,6 +1,13 @@
 {
+  "type": "exile_core:shaped",
   "category": "misc",
   "key": {
+    "P": {
+      "item": "create:fluid_pipe"
+    },
+    "S": {
+      "tag": "c:rods/steel"
+    },
     "c": {
       "item": "minecraft:ice"
     },
@@ -12,16 +19,20 @@
     }
   },
   "pattern": [
-    " t ",
-    "fcf",
-    "fcf"
+    "  tP  ",
+    " fccf ",
+    "Sf  fS",
+    "  P   "
   ],
   "result": {
     "count": 1,
     "id": "oritech:reactor_condenser"
   },
-  "type": "minecraft:crafting_shaped",
   "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
     {
       "type": "neoforge:mod_loaded",
       "modid": "oritech"

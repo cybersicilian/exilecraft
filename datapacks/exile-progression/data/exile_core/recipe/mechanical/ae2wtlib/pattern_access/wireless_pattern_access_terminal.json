@@ -1,0 +1,52 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "ae2:quartz_glass"
+    },
+    "P": {
+      "tag": "c:plates/iron"
+    },
+    "W": {
+      "tag": "c:wires/copper"
+    },
+    "a": {
+      "item": "ae2:wireless_receiver"
+    },
+    "b": {
+      "item": "ae2:pattern_access_terminal"
+    },
+    "c": {
+      "item": "ae2:energy_cell"
+    }
+  },
+  "pattern": [
+    " a ",
+    " W ",
+    "GbG",
+    "P P",
+    "WcW",
+    " P "
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2wtlib:wireless_pattern_access_terminal"
+  },
+  "show_notification": false,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2wtlib"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+ "mod": "numismatics",
+ "about": "Large crafting patterns for numismatics. Run tools/progression/big_recipes.py to generate hand and powered recipes.",
+ "recipes": [
+  {
+   "item": "numismatics:bank_terminal",
+   "id": "numismatics:crafting/bank_terminal",
+   "pattern": [
+    " TG ",
+    "WP W",
+    " I  "
+   ],
+   "key": {
+    "P": "create:precision_mechanism",
+    "I": "create:industrial_iron_block",
+    "T": "create:electron_tube",
+    "G": "#c:glass_panes",
+    "W": "#c:wires/copper"
+   },
+   "why": "Wire the tube and glazed display into the precision mechanism. An industrial iron block anchors the counter."
+  },
+  {
+   "item": "numismatics:vendor",
+   "id": "numismatics:crafting/vendor",
+   "pattern": [
+    " oI ",
+    "W# W",
+    "P  P"
+   ],
+   "key": {
+    "#": "create:brass_casing",
+    "I": "create:electron_tube",
+    "o": "create:framed_glass",
+    "P": "#c:plates/iron",
+    "W": "#c:wires/copper"
+   },
+   "why": "Place the viewing pane and tube on top of a wired brass casing. Brace both sides of the delivery gap with iron."
+  }
+ ]
+}

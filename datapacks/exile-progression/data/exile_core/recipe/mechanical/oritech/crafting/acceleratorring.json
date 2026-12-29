@@ -1,0 +1,48 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "R": {
+      "tag": "c:rods/steel"
+    },
+    "W": {
+      "tag": "c:wires/copper"
+    },
+    "a": {
+      "tag": "c:plates/steel"
+    },
+    "e": {
+      "item": "minecraft:redstone_torch"
+    },
+    "m": {
+      "item": "oritech:superconductor"
+    },
+    "s": {
+      "item": "oritech:industrial_glass_block"
+    }
+  },
+  "pattern": [
+    " aaaa ",
+    "R    R",
+    "s    s",
+    "s    s",
+    "R    R",
+    " WmeW "
+  ],
+  "result": {
+    "count": 1,
+    "id": "oritech:accelerator_ring"
+  },
+  "show_notification": false,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "exile_core:steel_gear"
+    },
+    "S": {
+      "item": "create:shaft"
+    },
+    "e": {
+      "item": "immersiveengineering:light_engineering"
+    },
+    "f": {
+      "item": "immersiveengineering:steel_fence"
+    },
+    "s": {
+      "item": "immersiveengineering:steel_scaffolding_standard"
+    }
+  },
+  "pattern": [
+    "sfs",
+    " G ",
+    "sfs",
+    "eSe",
+    " f "
+  ],
+  "result": {
+    "count": 1,
+    "id": "immersiveengineering:sample_drill"
+  },
+  "show_notification": false,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "immersiveengineering"
+    }
+  ]
+}

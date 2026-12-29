@@ -1,0 +1,40 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "create:brass_casing"
+    },
+    "I": {
+      "item": "create:electron_tube"
+    },
+    "P": {
+      "tag": "c:plates/iron"
+    },
+    "W": {
+      "tag": "c:wires/copper"
+    },
+    "o": {
+      "item": "create:framed_glass"
+    }
+  },
+  "pattern": [
+    " oI ",
+    "W# W",
+    "P  P"
+  ],
+  "result": {
+    "count": 1,
+    "id": "numismatics:vendor"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "numismatics"
+    }
+  ]
+}

@@ -37,6 +37,41 @@
     "B": "create:brass_casing"
    },
    "why": "A brass chart table; silver optics (silver's role: optics) and an electron tube (4x3)."
+  },
+  {
+   "item": "simulated:analog_transmission",
+   "id": "simulated:analog_transmission",
+   "pattern": [
+    " TW ",
+    "SCGS",
+    "  G "
+   ],
+   "key": {
+    "C": "create:brass_casing",
+    "S": "create:shaft",
+    "G": "create:cogwheel",
+    "T": "create:electron_tube",
+    "W": "#c:wires/copper"
+   },
+   "why": "A wired tube trims two meshing gears between the input and output shafts."
+  },
+  {
+   "item": "simulated:rope_winch",
+   "id": "simulated:rope_winch",
+   "pattern": [
+    " IG ",
+    "BHHR",
+    " SS "
+   ],
+   "key": {
+    "H": "create:shaft",
+    "I": "#c:plates/iron",
+    "S": "create:industrial_iron_block",
+    "G": "create:cogwheel",
+    "B": "create:mechanical_bearing",
+    "R": "create:rope_pulley"
+   },
+   "why": "Two shaft sections wind rope between a bearing and a pulley. The iron bed carries the load."
   }
  ]
 }

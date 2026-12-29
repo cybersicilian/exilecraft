@@ -1,0 +1,45 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "draconicevolution:reactor_prt_in_rotor"
+    },
+    "B": {
+      "item": "draconicevolution:reactor_prt_out_rotor"
+    },
+    "C": {
+      "item": "draconicevolution:wyvern_core"
+    },
+    "D": {
+      "tag": "c:ingots/draconium"
+    },
+    "G": {
+      "item": "create:mechanical_bearing"
+    },
+    "S": {
+      "item": "create:shaft"
+    }
+  },
+  "pattern": [
+    "  AB  ",
+    "SCDDGS",
+    "  AB  "
+  ],
+  "result": {
+    "count": 1,
+    "id": "draconicevolution:reactor_prt_rotor_full"
+  },
+  "show_notification": false,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "draconicevolution"
+    }
+  ]
+}

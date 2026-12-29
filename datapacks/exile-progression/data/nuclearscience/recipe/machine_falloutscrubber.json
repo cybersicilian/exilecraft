@@ -1,27 +1,36 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "exile_core:shaped",
   "category": "misc",
   "key": {
-    "P": {
-      "tag": "c:plates/steel"
-    },
     "B": {
       "item": "minecraft:iron_bars"
+    },
+    "C": {
+      "item": "oritech:processing_unit"
     },
     "M": {
       "item": "oritech:motor"
     },
+    "P": {
+      "tag": "c:plates/steel"
+    },
+    "Q": {
+      "item": "create:fluid_pipe"
+    },
     "T": {
       "item": "create:fluid_tank"
     },
-    "C": {
-      "item": "oritech:processing_unit"
+    "t": {
+      "tag": "c:wires/copper"
     }
   },
   "pattern": [
-    "PPP",
-    "BMB",
-    "TCT"
+    "B B",
+    " M ",
+    "tCt",
+    "P P",
+    "Q Q",
+    "TPT"
   ],
   "result": {
     "count": 1,
@@ -30,15 +39,15 @@
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
       "modid": "nuclearscience"
     },
     {
       "type": "neoforge:mod_loaded",
       "modid": "oritech"
-    },
-    {
-      "type": "neoforge:mod_loaded",
-      "modid": "create"
     }
   ]
 }

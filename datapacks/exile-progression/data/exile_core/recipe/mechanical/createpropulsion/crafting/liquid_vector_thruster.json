@@ -1,0 +1,49 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "create:mechanical_bearing"
+    },
+    "C": {
+      "item": "create:copper_sheet"
+    },
+    "G": {
+      "item": "simulated:gyroscopic_mechanism"
+    },
+    "L": {
+      "item": "create:redstone_link"
+    },
+    "S": {
+      "item": "create:sturdy_sheet"
+    },
+    "T": {
+      "item": "createpropulsion:thruster"
+    }
+  },
+  "pattern": [
+    "C   C",
+    " STS ",
+    "LBGBL"
+  ],
+  "result": {
+    "count": 1,
+    "id": "createpropulsion:liquid_vector_thruster"
+  },
+  "show_notification": false,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createpropulsion"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "simulated"
+    }
+  ]
+}

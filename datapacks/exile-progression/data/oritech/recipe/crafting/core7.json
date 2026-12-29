@@ -1,24 +1,35 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "exile_core:shaped",
   "category": "misc",
   "key": {
+    "P": {
+      "tag": "c:plates/plastic"
+    },
+    "T": {
+      "tag": "c:plates/tin"
+    },
+    "W": {
+      "tag": "c:wires/copper"
+    },
     "c": {
       "item": "oritech:superconductor"
     },
-    "s": {
-      "item": "oritech:prometheum_ingot"
+    "e": {
+      "item": "oritech:advanced_computing_engine"
     },
     "g": {
       "item": "oritech:energite_ingot"
     },
-    "e": {
-      "item": "oritech:advanced_computing_engine"
+    "s": {
+      "item": "oritech:prometheum_ingot"
     }
   },
   "pattern": [
-    "geg",
-    "ece",
-    "gsg"
+    "g eT g",
+    " W  W ",
+    "e cT e",
+    " P  P ",
+    "g Ws g"
   ],
   "result": {
     "count": 1,

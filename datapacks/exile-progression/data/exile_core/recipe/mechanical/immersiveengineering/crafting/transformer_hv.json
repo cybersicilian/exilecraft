@@ -1,0 +1,52 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:plates/steel"
+    },
+    "V": {
+      "tag": "immersiveengineering:connector_insulator"
+    },
+    "W": {
+      "tag": "c:wires/copper"
+    },
+    "b": {
+      "item": "immersiveengineering:coil_hv"
+    },
+    "e": {
+      "item": "immersiveengineering:component_electronic"
+    },
+    "h": {
+      "item": "immersiveengineering:connector_hv"
+    },
+    "i": {
+      "tag": "c:plates/iron"
+    },
+    "m": {
+      "item": "immersiveengineering:connector_mv"
+    }
+  },
+  "pattern": [
+    "m    h",
+    " V  V ",
+    " WbeW ",
+    " iPPi "
+  ],
+  "result": {
+    "count": 1,
+    "id": "immersiveengineering:transformer_hv"
+  },
+  "show_notification": false,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "immersiveengineering"
+    }
+  ]
+}

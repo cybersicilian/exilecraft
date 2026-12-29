@@ -1,5 +1,16 @@
 {
+  "type": "exile_core:shaped",
+  "category": "misc",
   "key": {
+    "G": {
+      "item": "ae2:quartz_glass"
+    },
+    "P": {
+      "tag": "c:plates/iron"
+    },
+    "W": {
+      "tag": "c:wires/copper"
+    },
     "a": {
       "item": "ae2:wireless_receiver"
     },
@@ -11,13 +22,25 @@
     }
   },
   "pattern": [
-    "a",
-    "b",
-    "c"
+    " a ",
+    " W ",
+    "GbG",
+    "P P",
+    "WcW",
+    " P "
   ],
   "result": {
     "count": 1,
     "id": "ae2wtlib:wireless_pattern_encoding_terminal"
   },
-  "type": "minecraft:crafting_shaped"
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2wtlib"
+    }
+  ]
 }

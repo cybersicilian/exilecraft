@@ -1,0 +1,52 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "W": {
+      "tag": "c:wires/copper"
+    },
+    "a": {
+      "item": "ae2:crafting_accelerator"
+    },
+    "c": {
+      "tag": "c:ingots/copper"
+    },
+    "e": {
+      "tag": "c:ingots/iron"
+    },
+    "i": {
+      "tag": "ae2:interface"
+    },
+    "p": {
+      "item": "ae2:engineering_processor"
+    },
+    "s": {
+      "item": "minecraft:amethyst_shard"
+    }
+  },
+  "pattern": [
+    "e i e",
+    "aWpWa",
+    " csc "
+  ],
+  "result": {
+    "count": 1,
+    "id": "merequester:requester"
+  },
+  "show_notification": false,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "merequester"
+    }
+  ]
+}

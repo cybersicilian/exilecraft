@@ -1,6 +1,10 @@
 {
+  "type": "exile_core:shaped",
   "category": "misc",
   "key": {
+    "W": {
+      "tag": "c:wires/copper"
+    },
     "b": {
       "item": "immersiveengineering:coil_mv"
     },
@@ -18,15 +22,14 @@
     }
   },
   "pattern": [
-    "lm",
-    "eb",
-    "ii"
+    "l  m",
+    "WbeW",
+    " ii "
   ],
   "result": {
     "count": 1,
     "id": "immersiveengineering:transformer"
   },
-  "type": "minecraft:crafting_shaped",
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",

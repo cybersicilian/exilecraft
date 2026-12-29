@@ -1,0 +1,48 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "W": {
+      "tag": "c:wires/copper"
+    },
+    "b": {
+      "tag": "oritech:plating"
+    },
+    "c": {
+      "item": "oritech:machine_speed_addon"
+    },
+    "f": {
+      "item": "oritech:overcharged_crystal"
+    },
+    "m": {
+      "item": "oritech:heisenberg_compensator"
+    },
+    "s": {
+      "item": "oritech:machine_efficiency_addon"
+    }
+  },
+  "pattern": [
+    "  s  ",
+    "f W f",
+    " W W ",
+    "m c m",
+    "  W  ",
+    " bbb "
+  ],
+  "result": {
+    "count": 1,
+    "id": "oritech:machine_ultimate_addon"
+  },
+  "show_notification": false,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    }
+  ]
+}

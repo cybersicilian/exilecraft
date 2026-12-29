@@ -1,0 +1,47 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "tag": "c:plates/iron"
+    },
+    "B": {
+      "item": "create:analog_lever"
+    },
+    "C": {
+      "tag": "c:storage_blocks/redstone"
+    },
+    "D": {
+      "item": "draconicevolution:draconium_core"
+    },
+    "E": {
+      "item": "create:stockpile_switch"
+    },
+    "P": {
+      "tag": "c:plates/plastic"
+    },
+    "W": {
+      "tag": "c:wires/copper"
+    }
+  },
+  "pattern": [
+    "  BW  ",
+    "ACWWCA",
+    " PDEP ",
+    " A  A "
+  ],
+  "result": {
+    "count": 1,
+    "id": "draconicevolution:flux_gate"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "draconicevolution"
+    }
+  ]
+}

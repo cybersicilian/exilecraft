@@ -1,0 +1,50 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "create:brass_sheet"
+    },
+    "C": {
+      "item": "create:crafter_slot_cover"
+    },
+    "H": {
+      "item": "create:chute"
+    },
+    "M": {
+      "item": "simulated:redstone_magnet"
+    },
+    "S": {
+      "item": "create:sturdy_sheet"
+    },
+    "W": {
+      "tag": "c:wires/copper"
+    }
+  },
+  "pattern": [
+    " BCB ",
+    "S W S",
+    " WMW ",
+    "S H S"
+  ],
+  "result": {
+    "count": 1,
+    "id": "createpropulsion:ion_thruster"
+  },
+  "show_notification": false,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createpropulsion"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "simulated"
+    }
+  ]
+}

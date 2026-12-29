@@ -1836,7 +1836,7 @@
       "change": "gate",
       "skill": "engineering",
       "level": 55,
-      "station": "exile:engineering_bench"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "draconicevolution:basic_io_crystal",
@@ -1963,7 +1963,7 @@
       "change": "gate",
       "skill": "engineering",
       "level": 55,
-      "station": "exile:engineering_bench"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "draconicevolution:creative_capacitor",
@@ -2142,7 +2142,7 @@
       "change": "gate",
       "skill": "engineering",
       "level": 55,
-      "station": "exile:engineering_bench"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "draconicevolution:energy_core_stabilizer",
@@ -2150,7 +2150,7 @@
       "change": "gate",
       "skill": "engineering",
       "level": 55,
-      "station": "exile:engineering_bench"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "draconicevolution:energy_pylon",
@@ -2158,7 +2158,7 @@
       "change": "gate",
       "skill": "engineering",
       "level": 55,
-      "station": "exile:engineering_bench"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "draconicevolution:energy_transfuser",
@@ -2166,7 +2166,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 55,
-      "station": "exile:engineering_bench"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "draconicevolution:entity_detector",
@@ -2174,7 +2174,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 55,
-      "station": "exile:engineering_bench"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "draconicevolution:entity_detector_advanced",
@@ -2182,7 +2182,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 55,
-      "station": "exile:engineering_bench"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "draconicevolution:fluid_gate",
@@ -2190,7 +2190,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 55,
-      "station": "exile:engineering_bench"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "draconicevolution:flux_gate",
@@ -2198,7 +2198,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 55,
-      "station": "exile:engineering_bench"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "draconicevolution:generator",
@@ -2211,7 +2211,7 @@
       "change": "gate",
       "skill": "engineering",
       "level": 55,
-      "station": "exile:engineering_bench"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "draconicevolution:info_tablet",
@@ -2632,7 +2632,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 55,
-      "station": "exile:engineering_bench"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "draconicevolution:placed_item",
@@ -2686,7 +2686,7 @@
       "change": "gate",
       "skill": "engineering",
       "level": 75,
-      "station": "draconicevolution:crafting_core"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "draconicevolution:reactor_prt_in_rotor",
@@ -2710,7 +2710,7 @@
       "change": "gate",
       "skill": "engineering",
       "level": 75,
-      "station": "draconicevolution:crafting_core"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "draconicevolution:reactor_prt_stab_frame",
@@ -2718,7 +2718,7 @@
       "change": "gate",
       "skill": "engineering",
       "level": 75,
-      "station": "draconicevolution:crafting_core"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "draconicevolution:reactor_stabilizer",

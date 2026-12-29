@@ -337,6 +337,219 @@
     "c": "#c:ingots/copper"
    },
    "why": "The item case's sibling with a copper base for fluids (#2394, 5x3, hollow)."
+  },
+  {
+   "item": "ae2:crafting_unit",
+   "id": "ae2:network/crafting/cpu_crafting_unit",
+   "pattern": [
+    "a b a",
+    "cWdWc",
+    "a b a"
+   ],
+   "key": {
+    "a": "#c:plates/iron",
+    "b": "ae2:calculation_processor",
+    "c": "ae2:fluix_glass_cable",
+    "d": "ae2:logic_processor",
+    "W": "#c:wires/copper"
+   },
+   "why": "Two calculation processors face the scheduler array. Copper traces run to the cable sockets between four iron corners."
+  },
+  {
+   "item": "ae2:growth_accelerator",
+   "id": "ae2:network/blocks/crystal_processing_growth_accelerator",
+   "pattern": [
+    "a b a",
+    " W W ",
+    "c d c",
+    " W W ",
+    "a b a"
+   ],
+   "key": {
+    "a": "#c:plates/iron",
+    "b": "ae2:fluix_glass_cable",
+    "c": "ae2:quartz_glass",
+    "d": "ae2:fluix_block",
+    "W": "#c:wires/copper"
+   },
+   "why": "Feed a central fluix block through two cable poles. Leave space to either side of the crystal between the windings and quartz windows."
+  },
+  {
+   "item": "ae2:cell_workbench",
+   "id": "ae2:network/blocks/cell_workbench",
+   "pattern": [
+    "a b a",
+    "PRdRP",
+    "c c c",
+    " c c "
+   ],
+   "key": {
+    "a": "#minecraft:wool",
+    "b": "ae2:calculation_processor",
+    "c": "#c:ingots/iron",
+    "d": "#c:chests/wooden",
+    "R": "#c:rods/iron",
+    "P": "#c:plates/iron"
+   },
+   "why": "Line the cell cradle with wool. Guide the cell past the calculation processor on two rails over an iron stand."
+  },
+  {
+   "item": "ae2:chest",
+   "id": "ae2:network/blocks/storage_chest",
+   "pattern": [
+    "a b a",
+    "c   c",
+    "dReRd"
+   ],
+   "key": {
+    "a": "#c:glass_blocks/cheap",
+    "b": "ae2:terminal",
+    "c": "ae2:fluix_glass_cable",
+    "d": "#c:plates/iron",
+    "e": "#c:wires/copper",
+    "R": "#c:rods/iron"
+   },
+   "why": "Leave a drive bay open below the terminal. Cable uprights flank the opening and iron rails guide the drive into its copper contact."
+  },
+  {
+   "item": "ae2:interface",
+   "id": "ae2:network/blocks/interfaces_interface",
+   "pattern": [
+    "a b a",
+    "c F d",
+    "a b a"
+   ],
+   "key": {
+    "a": "#c:plates/iron",
+    "b": "#c:glass_blocks/cheap",
+    "c": "ae2:annihilation_core",
+    "d": "ae2:formation_core",
+    "F": "ae2:quartz_fiber"
+   },
+   "why": "A quartz fibre carries the signal between the opposing annihilation and formation cores, with inspection windows above and below."
+  },
+  {
+   "item": "ae2:molecular_assembler",
+   "id": "ae2:network/crafting/molecular_assembler",
+   "pattern": [
+    " abba ",
+    " P  P ",
+    "cWdGWe",
+    " aSSa "
+   ],
+   "key": {
+    "a": "#c:plates/iron",
+    "b": "ae2:quartz_glass",
+    "c": "ae2:annihilation_core",
+    "d": "#exile_core:crafting_stumps",
+    "e": "ae2:formation_core",
+    "P": "#c:rods/steel",
+    "S": "create:shaft",
+    "W": "#c:wires/copper",
+    "G": "exile_core:steel_gear"
+   },
+   "why": "Use opposing cores to take apart and rebuild stock across the crafting surface. Guides flank the chamber between its quartz window and geared bed."
+  },
+  {
+   "item": "ae2:quantum_ring",
+   "id": "ae2:network/blocks/quantum_ring",
+   "pattern": [
+    " aFba ",
+    "R    R",
+    "c    e",
+    "F    F",
+    "R    R",
+    " abda "
+   ],
+   "key": {
+    "a": "#c:ingots/prometheum",
+    "b": "ae2:logic_processor",
+    "c": "ae2:engineering_processor",
+    "d": "celestech:quantum_circuit",
+    "e": "#ae2:smart_dense_cable",
+    "F": "ae2:quartz_fiber",
+    "R": "#c:rods/steel"
+   },
+   "why": "Mount the fitted frame on the lower rail. Link the logic processors to the engineering processor and cable socket around an open centre."
+  },
+  {
+   "item": "ae2:spatial_pylon",
+   "id": "ae2:network/blocks/spatial_io_pylon",
+   "pattern": [
+    " a ",
+    "b b",
+    "a a",
+    "cdc",
+    "W W",
+    " a "
+   ],
+   "key": {
+    "a": "ae2:quartz_glass",
+    "b": "ae2:fluix_glass_cable",
+    "c": "#c:dusts/fluix",
+    "d": "#ae2:all_fluix",
+    "W": "#c:wires/copper"
+   },
+   "why": "Feed a vertical fluix focus through paired copper leads. Quartz glass caps the pylon above and below its windows."
+  },
+  {
+   "item": "ae2:wireless_terminal",
+   "id": "ae2:network/wireless_terminal",
+   "pattern": [
+    " a ",
+    " W ",
+    "GbG",
+    "P P",
+    "WcW",
+    " P "
+   ],
+   "key": {
+    "a": "ae2:wireless_receiver",
+    "b": "ae2:terminal",
+    "c": "ae2:energy_cell",
+    "W": "#c:wires/copper",
+    "G": "ae2:quartz_glass",
+    "P": "#c:plates/iron"
+   },
+   "why": "The aerial feeds a terminal behind a quartz face, with copper contacts down to a protected battery compartment."
+  },
+  {
+   "item": "ae2:wireless_crafting_terminal",
+   "id": "ae2:network/wireless_crafting_terminal",
+   "pattern": [
+    " a ",
+    " W ",
+    "GbG",
+    "P P",
+    "WcW",
+    " P "
+   ],
+   "key": {
+    "a": "ae2:wireless_receiver",
+    "b": "ae2:crafting_terminal",
+    "c": "ae2:energy_cell",
+    "W": "#c:wires/copper",
+    "G": "ae2:quartz_glass",
+    "P": "#c:plates/iron"
+   },
+   "why": "Use the same radio and protected battery layout around a complete crafting terminal. A finished wireless terminal can still take the separate upgrade."
+  },
+  {
+   "item": "ae2:pattern_access_terminal",
+   "id": "ae2:network/parts/terminals_pattern_access",
+   "pattern": [
+    "  PG  ",
+    " GE G ",
+    "W B  W"
+   ],
+   "key": {
+    "P": "#ae2:illuminated_panel",
+    "E": "ae2:engineering_processor",
+    "B": "#ae2:pattern_provider",
+    "G": "ae2:quartz_glass",
+    "W": "#c:wires/copper"
+   },
+   "why": "Put the display above the engineering processor. Quartz windows guard the leads connecting the pattern provider."
   }
  ]
 }

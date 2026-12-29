@@ -1,7 +1,13 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "exile_core:shaped",
   "category": "misc",
   "key": {
+    "P": {
+      "tag": "c:plates/plastic"
+    },
+    "W": {
+      "tag": "c:wires/copper"
+    },
     "c": {
       "item": "oritech:energite_ingot"
     },
@@ -14,8 +20,11 @@
   },
   "pattern": [
     " s ",
+    "W W",
     "wcw",
-    "wcw"
+    " W ",
+    "wcw",
+    "P P"
   ],
   "result": {
     "count": 1,

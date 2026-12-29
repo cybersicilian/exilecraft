@@ -1,0 +1,43 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "key": {
+    "D": {
+      "item": "create:item_drain"
+    },
+    "E": {
+      "item": "create:electron_tube"
+    },
+    "L": {
+      "item": "create:redstone_link"
+    },
+    "N": {
+      "item": "create:nozzle"
+    },
+    "P": {
+      "item": "create:propeller"
+    },
+    "V": {
+      "item": "create:fluid_valve"
+    }
+  },
+  "pattern": [
+    "  P  ",
+    "L N L",
+    "EVDVE"
+  ],
+  "result": {
+    "count": 1,
+    "id": "create_submarine:oxygene_diffuser"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create_submarine"
+    }
+  ]
+}

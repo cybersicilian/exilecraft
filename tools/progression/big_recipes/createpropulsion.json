@@ -1,0 +1,152 @@
+{
+ "mod": "createpropulsion",
+ "about": "Large crafting patterns for createpropulsion. Run tools/progression/big_recipes.py to generate hand and powered recipes.",
+ "recipes": [
+  {
+   "item": "createpropulsion:solid_fuel_thruster",
+   "id": "createpropulsion:crafting/solid_fuel_thruster",
+   "pattern": [
+    " FB ",
+    "CAAC",
+    "IPPI",
+    " II "
+   ],
+   "key": {
+    "A": "create:andesite_alloy",
+    "B": "create:chute",
+    "C": "create:copper_sheet",
+    "I": "create:iron_sheet",
+    "P": "create:fluid_pipe",
+    "F": "create:andesite_funnel"
+   },
+   "why": "Feed fuel through a funnel and chute into a split manifold. Iron sheets enclose the two pipes to form the nozzle."
+  },
+  {
+   "item": "createpropulsion:thruster",
+   "id": "createpropulsion:crafting/thruster",
+   "pattern": [
+    "  F  ",
+    " PTP ",
+    "IVCVI",
+    " I I "
+   ],
+   "key": {
+    "C": "create:chute",
+    "F": "create:portable_fluid_interface",
+    "I": "create:iron_sheet",
+    "P": "create:copper_sheet",
+    "T": "create:fluid_tank",
+    "V": "create:fluid_valve"
+   },
+   "why": "Align the mobile coupling, injector bell and exhaust chute. Regulate the two sides with matching valves in an iron jacket."
+  },
+  {
+   "item": "createpropulsion:liquid_vector_thruster",
+   "id": "createpropulsion:crafting/liquid_vector_thruster",
+   "pattern": [
+    "C   C",
+    " STS ",
+    "LBGBL"
+   ],
+   "key": {
+    "C": "create:copper_sheet",
+    "G": "simulated:gyroscopic_mechanism",
+    "L": "create:redstone_link",
+    "S": "create:sturdy_sheet",
+    "T": "createpropulsion:thruster",
+    "B": "create:mechanical_bearing"
+   },
+   "why": "Hold the liquid engine on two bearings. A gyroscopic mechanism reads both links beneath the pivot."
+  },
+  {
+   "item": "createpropulsion:ion_thruster",
+   "id": "createpropulsion:crafting/ion_thruster",
+   "pattern": [
+    " BCB ",
+    "S W S",
+    " WMW ",
+    "S H S"
+   ],
+   "key": {
+    "B": "create:brass_sheet",
+    "C": "create:crafter_slot_cover",
+    "H": "create:chute",
+    "M": "simulated:redstone_magnet",
+    "S": "create:sturdy_sheet",
+    "W": "#c:wires/copper"
+   },
+   "why": "Wrap the field magnet with a three-sided copper winding. Brace the exhaust with four sturdy sheets."
+  },
+  {
+   "item": "createpropulsion:vector_thruster",
+   "id": "createpropulsion:crafting/vector_thruster",
+   "pattern": [
+    " P  P ",
+    "SB  BS",
+    "L IG L"
+   ],
+   "key": {
+    "G": "simulated:gyroscopic_mechanism",
+    "I": "createpropulsion:ion_thruster",
+    "L": "create:redstone_link",
+    "P": "#c:plates/platinum",
+    "S": "create:sturdy_sheet",
+    "B": "create:mechanical_bearing"
+   },
+   "why": "Suspend the ion stage in a platinum yoke. Fit control links on either side of the gyroscope below the pivot."
+  },
+  {
+   "item": "createpropulsion:rcs_thruster",
+   "id": "createpropulsion:crafting/rcs_thruster",
+   "pattern": [
+    " I  I ",
+    "CWRPWC",
+    "L I  L"
+   ],
+   "key": {
+    "C": "create:chute",
+    "I": "create:iron_sheet",
+    "L": "create:redstone_link",
+    "P": "create:copper_sheet",
+    "R": "minecraft:redstone_block",
+    "W": "#c:wires/copper"
+   },
+   "why": "Aim paired jets in opposite directions. Give each one a control link and a copper lead on the mounting plate."
+  },
+  {
+   "item": "createpropulsion:single_rcs_thruster",
+   "id": "createpropulsion:crafting/single_rcs_thruster",
+   "pattern": [
+    "  II  ",
+    "LWRPWC",
+    "   I  "
+   ],
+   "key": {
+    "C": "create:chute",
+    "I": "create:iron_sheet",
+    "L": "create:redstone_link",
+    "P": "create:copper_sheet",
+    "R": "minecraft:redstone_block",
+    "W": "#c:wires/copper"
+   },
+   "why": "Run a control link from one end of the bracket to a single offset jet. Short copper leads connect the valve."
+  },
+  {
+   "item": "createpropulsion:redstone_converter",
+   "id": "createpropulsion:crafting/redstone_converter",
+   "pattern": [
+    "T  T",
+    "RPAR",
+    " WW "
+   ],
+   "key": {
+    "A": "exile_core:and_gate",
+    "P": "#c:plates/brass",
+    "R": "minecraft:redstone",
+    "T": "minecraft:redstone_torch",
+    "W": "#c:wires/copper"
+   },
+   "why": "Place the two signal torches at opposite ends. A brass plate mounts the AND gate above the copper leads."
+  }
+ ]
+}

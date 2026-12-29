@@ -1,18 +1,10 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:mod_loaded",
-      "modid": "minetorio"
-    }
-  ],
-  "type": "minecraft:crafting_shaped",
+  "type": "exile_core:shaped",
   "category": "redstone",
-  "pattern": [
-    "INI",
-    "QRQ",
-    "IWI"
-  ],
   "key": {
+    "G": {
+      "item": "minecraft:iron_bars"
+    },
     "I": {
       "tag": "c:plates/iron"
     },
@@ -29,8 +21,19 @@
       "tag": "c:wires/copper"
     }
   },
+  "pattern": [
+    "IGGI",
+    "QNRQ",
+    "IWWI"
+  ],
   "result": {
-    "id": "minetorio:programmable_speaker",
-    "count": 1
-  }
+    "count": 1,
+    "id": "minetorio:programmable_speaker"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "minetorio"
+    }
+  ]
 }

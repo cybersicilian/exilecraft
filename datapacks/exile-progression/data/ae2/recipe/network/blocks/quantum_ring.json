@@ -1,6 +1,13 @@
 {
+  "type": "exile_core:shaped",
   "category": "misc",
   "key": {
+    "F": {
+      "item": "ae2:quartz_fiber"
+    },
+    "R": {
+      "tag": "c:rods/steel"
+    },
     "a": {
       "tag": "c:ingots/prometheum"
     },
@@ -18,13 +25,25 @@
     }
   },
   "pattern": [
-    "aba",
-    "cde",
-    "aba"
+    " aFba ",
+    "R    R",
+    "c    e",
+    "F    F",
+    "R    R",
+    " abda "
   ],
   "result": {
     "count": 1,
     "id": "ae2:quantum_ring"
   },
-  "type": "minecraft:crafting_shaped"
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "celestech"
+    }
+  ]
 }

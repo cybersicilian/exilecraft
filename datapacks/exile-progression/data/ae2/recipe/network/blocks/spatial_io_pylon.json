@@ -1,0 +1,39 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "key": {
+    "W": {
+      "tag": "c:wires/copper"
+    },
+    "a": {
+      "item": "ae2:quartz_glass"
+    },
+    "b": {
+      "item": "ae2:fluix_glass_cable"
+    },
+    "c": {
+      "tag": "c:dusts/fluix"
+    },
+    "d": {
+      "tag": "ae2:all_fluix"
+    }
+  },
+  "pattern": [
+    " a ",
+    "b b",
+    "a a",
+    "cdc",
+    "W W",
+    " a "
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:spatial_pylon"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    }
+  ]
+}

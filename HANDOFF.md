@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-29 · [Crafting Grid Progression #700](docs/progression/design-calls-big-grids.md#machinery-and-assemblies)** · 140 recipes for 138 items now span 4, 5 or 6 cells. All 250 hand and powered pairs match. The three bench upgrades still fit the preceding grids. The next combined play check belongs to [#3798](https://github.com/cybersicilian/exilecraft/issues/3798).
+
 **2026-12-29 · Hand Tools and Shared Stock [#3830](https://github.com/cybersicilian/exilecraft/issues/3830)** · A hand saw cuts pegs, a file shapes rods and screws, and cutters make wire. The vise is optional. Casting and machines share stock across mods. The Ledger adds 47 optional steps with unchanged act gates. Source checks only. Combined pack checks remain with #3798.
 
 **2026-12-29 · [Machine Controls](docs/multiblock-look-and-panels.md#part-2--machine-controls) [#3821](https://github.com/cybersicilian/exilecraft/issues/3821)** · Dusk controls and Tinkers wells. Ports use live machine storage. Panel v3 needs matching sides. Checked 90 layouts in four rotations offline. Paired play remains with #3798.
@@ -79,8 +81,6 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 **2026-12-29 · [World Almanac #3737](https://github.com/cybersicilian/exilecraft/issues/3737)** · Map menus support right-click, long-press and Shift+F10. Only browser stars offer Rename Marker and Remove Marker with Undo. Run launcher/delivery/test_map_menu.mjs with Playwright and Chrome. Local Worker tests passed. Publication belongs to the website release.
 
 **2026-12-29 · [Tooltip Pages #3826](https://github.com/cybersicilian/exilecraft/issues/3826) and [Cargo Quotes #3829](https://github.com/cybersicilian/exilecraft/issues/3829)** · [Item cards](docs/economy.md#what-the-player-sees) use topic icons with one active caption. Alt shows names. ← → or Shift-scroll switch topics, ↑ ↓ page towns and Space changes cargo. 11 market GameTests passed. Full pack checks remain below.
-
-**2026-12-29 · [Crafting Grid Progression](docs/progression/design-calls-big-grids.md#designing-later-assemblies)** · Use earned space through 6×6 for later assemblies. The 110 hand and powered recipe pairs match their specs. All 110 shapes and three bench upgrades passed the offline grid check.
 
 **2026-12-29 · [Starfall Wiki #3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · [Getting Started](https://cybersicilian.github.io/exilecraft/guide-getting-started.html) has four steps and links to Landfall. The player edition has 25 guides. [Authoring and offline checks](tools/wiki/README.md#player-copy). Keep the starter under 16 KiB with [Field Guide #3817](https://github.com/cybersicilian/exilecraft/issues/3817) enabled.
 
@@ -533,6 +533,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 15:42 MST** · codex-mcp-client · `h-2fb4c3` — Expanded 140 small crafting paths for 138 Exilecraft items (#700), with 25 Workbench, 43 Engineering Bench and 72 Grand Assembly Table recipes. **Next:** The full indexed comparison is queued.
 - **2026-12-29 16:03 MST** · codex-mcp-client · `h-829346` — #3823 eleven quests 6428b5b3a. **Next:** Check .10 city art, shop boundary, performance and paired play.
 - **2026-12-29 15:53 MST** · codex-mcp-client · `h-f024e7` — Shared Dusk instruments, Tinkers slots and automation (#3821). **Next:** Check both sides in #3798. **Issues:** opened #3821.
 - **2026-12-29 15:17 MST** · codex-mcp-client · `h-1aa161` — #3709 Checked 282 embedded archives. **Next:** Verify play after #3750.

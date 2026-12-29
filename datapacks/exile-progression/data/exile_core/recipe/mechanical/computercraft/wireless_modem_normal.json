@@ -1,0 +1,39 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "c:plates/iron"
+    },
+    "T": {
+      "tag": "c:plates/tin"
+    },
+    "W": {
+      "tag": "c:wires/copper"
+    },
+    "X": {
+      "tag": "c:ender_pearls"
+    }
+  },
+  "pattern": [
+    "IWWI",
+    " TX ",
+    "IWWI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "computercraft:wireless_modem_normal"
+  },
+  "show_notification": false,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "computercraft"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

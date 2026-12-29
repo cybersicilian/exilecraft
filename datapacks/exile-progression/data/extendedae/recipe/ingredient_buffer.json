@@ -1,6 +1,10 @@
 {
+  "type": "exile_core:shaped",
   "category": "misc",
   "key": {
+    "F": {
+      "item": "ae2:quartz_fiber"
+    },
     "G": {
       "item": "ae2:quartz_glass"
     },
@@ -12,15 +16,16 @@
     }
   },
   "pattern": [
-    "IKI",
-    "G G",
-    "IKI"
+    "I K I",
+    " F F ",
+    "G   G",
+    " F F ",
+    "I K I"
   ],
   "result": {
     "count": 1,
     "id": "extendedae:ingredient_buffer"
   },
-  "type": "minecraft:crafting_shaped",
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",

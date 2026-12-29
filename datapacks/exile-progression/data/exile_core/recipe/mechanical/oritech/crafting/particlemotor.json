@@ -1,0 +1,46 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "i": {
+      "item": "oritech:duratium_ingot"
+    },
+    "o": {
+      "item": "createpropulsion:ion_thruster"
+    },
+    "r": {
+      "tag": "c:wires/electrum"
+    },
+    "t": {
+      "item": "oritech:superconductor"
+    }
+  },
+  "pattern": [
+    "  tr  ",
+    "oSi So",
+    " r  r "
+  ],
+  "result": {
+    "count": 1,
+    "id": "oritech:accelerator_motor"
+  },
+  "show_notification": false,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createpropulsion"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    }
+  ]
+}

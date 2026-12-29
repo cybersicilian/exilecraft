@@ -1,0 +1,44 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "P": {
+      "item": "create:fluid_pipe"
+    },
+    "W": {
+      "tag": "c:wires/copper"
+    },
+    "b": {
+      "tag": "c:bricks"
+    },
+    "c": {
+      "item": "immersiveengineering:coil_lv"
+    },
+    "s": {
+      "tag": "c:sheetmetals/iron"
+    }
+  },
+  "pattern": [
+    " s ",
+    "sWs",
+    "scs",
+    "sWs",
+    "PbP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "immersiveengineering:blastfurnace_preheater"
+  },
+  "show_notification": false,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "immersiveengineering"
+    }
+  ]
+}

@@ -1,27 +1,36 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "exile_core:shaped",
   "category": "misc",
   "key": {
+    "C": {
+      "item": "oritech:processing_unit"
+    },
     "L": {
       "tag": "c:plates/lead"
     },
-    "T": {
-      "item": "create:fluid_tank"
+    "M": {
+      "item": "exile_core:cauldron"
     },
     "P": {
       "tag": "c:plates/steel"
     },
-    "M": {
-      "item": "minecraft:cauldron"
+    "R": {
+      "tag": "c:rods/steel"
     },
-    "C": {
-      "item": "oritech:processing_unit"
+    "T": {
+      "item": "create:fluid_tank"
+    },
+    "W": {
+      "tag": "c:wires/copper"
     }
   },
   "pattern": [
-    "LTL",
-    "PMP",
-    "LCL"
+    "L T L",
+    " R R ",
+    "P M P",
+    " WCW ",
+    " R R ",
+    "L   L"
   ],
   "result": {
     "count": 1,
@@ -30,15 +39,15 @@
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
       "modid": "nuclearscience"
     },
     {
       "type": "neoforge:mod_loaded",
       "modid": "oritech"
-    },
-    {
-      "type": "neoforge:mod_loaded",
-      "modid": "create"
     }
   ]
 }

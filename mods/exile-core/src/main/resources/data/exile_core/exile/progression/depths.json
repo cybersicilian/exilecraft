@@ -1940,7 +1940,7 @@
       "change": "recipe",
       "skill": "engineering",
       "level": 55,
-      "station": "exile:engineering_bench"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "alexscaves:nuclear_siren",
@@ -1948,7 +1948,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 55,
-      "station": "exile:engineering_bench"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "alexscaves:occult_gem",

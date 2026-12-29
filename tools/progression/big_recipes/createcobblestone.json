@@ -1,0 +1,27 @@
+{
+ "mod": "createcobblestone",
+ "about": "Large crafting patterns for createcobblestone. Run tools/progression/big_recipes.py to generate hand and powered recipes.",
+ "recipes": [
+  {
+   "item": "createcobblestone:mechanical_generator",
+   "id": "createcobblestone:mechanical_generator",
+   "category": "redstone",
+   "pattern": [
+    " IE ",
+    "WPPL",
+    "IDBI",
+    " I  "
+   ],
+   "key": {
+    "B": "create:brass_casing",
+    "D": "create:mechanical_drill",
+    "E": "create:electron_tube",
+    "I": "create:brass_ingot",
+    "L": "minecraft:lava_bucket",
+    "W": "minecraft:water_bucket",
+    "P": "create:fluid_pipe"
+   },
+   "why": "Bring water and lava together through opposed pipes. Suspend the drill under the joint between brass braces."
+  }
+ ]
+}

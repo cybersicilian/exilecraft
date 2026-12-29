@@ -1,0 +1,39 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "key": {
+    "L": {
+      "item": "minecraft:lapis_lazuli"
+    },
+    "M": {
+      "item": "extendedae:machine_frame"
+    },
+    "Q": {
+      "tag": "c:gems/quartz"
+    },
+    "R": {
+      "tag": "c:rods/steel"
+    },
+    "S": {
+      "tag": "c:screws"
+    }
+  },
+  "pattern": [
+    "Q LL Q",
+    " R  R ",
+    "  MS  ",
+    "  SS  ",
+    " R  R ",
+    "Q LL Q"
+  ],
+  "result": {
+    "count": 1,
+    "id": "extendedae:assembler_matrix_frame"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "extendedae"
+    }
+  ]
+}

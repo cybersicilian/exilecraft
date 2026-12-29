@@ -1,24 +1,31 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "exile_core:shaped",
   "category": "misc",
   "key": {
+    "T": {
+      "tag": "c:plates/tin"
+    },
+    "W": {
+      "tag": "c:wires/copper"
+    },
     "c": {
       "item": "oritech:advanced_computing_engine"
     },
-    "s": {
-      "item": "oritech:adamant_ingot"
+    "e": {
+      "item": "oritech:energite_ingot"
     },
     "g": {
       "item": "oritech:processing_unit"
     },
-    "e": {
-      "item": "oritech:energite_ingot"
+    "s": {
+      "item": "oritech:adamant_ingot"
     }
   },
   "pattern": [
-    "gsg",
-    "ece",
-    "gsg"
+    "g ss g",
+    " W  W ",
+    "e cT e",
+    "g    g"
   ],
   "result": {
     "count": 1,

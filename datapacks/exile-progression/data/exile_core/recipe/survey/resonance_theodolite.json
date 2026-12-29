@@ -1,0 +1,37 @@
+{
+  "type": "exile_core:shaped",
+  "category": "equipment",
+  "key": {
+    "B": {
+      "tag": "c:ingots/brass"
+    },
+    "D": {
+      "tag": "c:gems/diamond"
+    },
+    "E": {
+      "tag": "c:nuggets/electrum"
+    },
+    "G": {
+      "tag": "c:glass_blocks/crystal"
+    },
+    "R": {
+      "item": "exile_core:resonance_cell"
+    },
+    "S": {
+      "tag": "c:screws"
+    },
+    "W": {
+      "tag": "c:rods/wooden"
+    }
+  },
+  "pattern": [
+    "E D E",
+    "BGRGB",
+    " S S ",
+    "W   W"
+  ],
+  "result": {
+    "count": 1,
+    "id": "exile_core:resonance_theodolite"
+  }
+}

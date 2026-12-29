@@ -1,0 +1,40 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "ae2:quartz_glass"
+    },
+    "L": {
+      "item": "ae2:engineering_processor"
+    },
+    "P": {
+      "tag": "ae2:illuminated_panel"
+    },
+    "R": {
+      "item": "schematicenergistics:cannon_interface"
+    },
+    "W": {
+      "tag": "c:wires/copper"
+    }
+  },
+  "pattern": [
+    "  PG  ",
+    " GL G ",
+    "W R  W"
+  ],
+  "result": {
+    "count": 1,
+    "id": "schematicenergistics:cannon_interface_terminal"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "schematicenergistics"
+    }
+  ]
+}

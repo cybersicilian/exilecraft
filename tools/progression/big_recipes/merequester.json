@@ -1,0 +1,66 @@
+{
+ "mod": "merequester",
+ "about": "Large crafting patterns for merequester. Run tools/progression/big_recipes.py to generate hand and powered recipes.",
+ "recipes": [
+  {
+   "item": "merequester:requester",
+   "id": "merequester:requester",
+   "pattern": [
+    "e i e",
+    "aWpWa",
+    " csc "
+   ],
+   "key": {
+    "a": "ae2:crafting_accelerator",
+    "c": "#c:ingots/copper",
+    "e": "#c:ingots/iron",
+    "i": "#ae2:interface",
+    "p": "ae2:engineering_processor",
+    "s": "minecraft:amethyst_shard",
+    "W": "#c:wires/copper"
+   },
+   "why": "The interface feeds a processor between twin crafting accelerators. Leads return to the copper base beside the crystal."
+  },
+  {
+   "item": "merequester:requester_terminal",
+   "id": "merequester:requester_terminal",
+   "pattern": [
+    "  P  ",
+    " GLG ",
+    "W R W"
+   ],
+   "key": {
+    "P": "#ae2:illuminated_panel",
+    "L": "ae2:logic_processor",
+    "R": "merequester:requester",
+    "G": "#c:glass_blocks/cheap",
+    "W": "#c:wires/copper"
+   },
+   "why": "Mount the illuminated panel over the logic processor. Run leads from the requester beneath two glass shields."
+  },
+  {
+   "item": "merequester:wireless_requester_terminal",
+   "id": "merequester:wireless/wireless_requester_terminal",
+   "requires": [
+    "ae2wtlib"
+   ],
+   "pattern": [
+    " a ",
+    " W ",
+    "GbG",
+    "P P",
+    "WcW",
+    " P "
+   ],
+   "key": {
+    "a": "ae2:wireless_receiver",
+    "b": "merequester:requester_terminal",
+    "c": "ae2:energy_cell",
+    "W": "#c:wires/copper",
+    "G": "ae2:quartz_glass",
+    "P": "#c:plates/iron"
+   },
+   "why": "Connect the requester panel to the aerial through paired leads and brace its dense energy cell with the same radio frame."
+  }
+ ]
+}

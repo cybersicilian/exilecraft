@@ -1,0 +1,55 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "F": {
+      "item": "ae2:quartz_fiber"
+    },
+    "R": {
+      "tag": "c:rods/steel"
+    },
+    "a": {
+      "tag": "c:ingots/prometheum"
+    },
+    "b": {
+      "item": "ae2:logic_processor"
+    },
+    "c": {
+      "item": "ae2:engineering_processor"
+    },
+    "d": {
+      "item": "celestech:quantum_circuit"
+    },
+    "e": {
+      "tag": "ae2:smart_dense_cable"
+    }
+  },
+  "pattern": [
+    " aFba ",
+    "R    R",
+    "c    e",
+    "F    F",
+    "R    R",
+    " abda "
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:quantum_ring"
+  },
+  "show_notification": false,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "celestech"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

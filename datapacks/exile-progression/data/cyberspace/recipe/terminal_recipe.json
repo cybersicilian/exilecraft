@@ -1,0 +1,43 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "tag": "c:glass_blocks/cheap"
+    },
+    "W": {
+      "tag": "c:wires/copper"
+    },
+    "a": {
+      "item": "cyberspace:graphene_coated_iron_ingot"
+    },
+    "b": {
+      "item": "minecraft:redstone_torch"
+    },
+    "c": {
+      "item": "minecraft:redstone"
+    },
+    "d": {
+      "item": "minecraft:glass"
+    },
+    "e": {
+      "item": "minecraft:copper_ingot"
+    }
+  },
+  "pattern": [
+    "a b a",
+    "aGdGa",
+    "cWaWc",
+    "  e  "
+  ],
+  "result": {
+    "count": 1,
+    "id": "cyberspace:terminal"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "cyberspace"
+    }
+  ]
+}

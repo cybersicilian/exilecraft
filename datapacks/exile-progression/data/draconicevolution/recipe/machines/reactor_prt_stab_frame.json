@@ -1,0 +1,33 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "tag": "c:plates/iron"
+    },
+    "B": {
+      "item": "draconicevolution:wyvern_core"
+    },
+    "C": {
+      "tag": "c:ingots/draconium_awakened"
+    },
+    "R": {
+      "tag": "c:rods/steel"
+    }
+  },
+  "pattern": [
+    "AAA R ",
+    "BCRR R",
+    "AAA R "
+  ],
+  "result": {
+    "count": 1,
+    "id": "draconicevolution:reactor_prt_stab_frame"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "draconicevolution"
+    }
+  ]
+}

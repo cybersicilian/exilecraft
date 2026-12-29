@@ -1,0 +1,36 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "alexscaves:charred_remnant"
+    },
+    "I": {
+      "tag": "alexscaves:ingots/iron"
+    },
+    "N": {
+      "item": "minecraft:note_block"
+    },
+    "U": {
+      "tag": "c:raw_materials/uranium"
+    },
+    "W": {
+      "tag": "c:wires/copper"
+    }
+  },
+  "pattern": [
+    "C NN C",
+    " WUW  ",
+    " I  I "
+  ],
+  "result": {
+    "count": 1,
+    "id": "alexscaves:nuclear_siren"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alexscaves"
+    }
+  ]
+}

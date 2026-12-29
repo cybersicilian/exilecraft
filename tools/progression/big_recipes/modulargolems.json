@@ -1,0 +1,27 @@
+{
+ "mod": "modulargolems",
+ "about": "Large crafting patterns for modulargolems. Run tools/progression/big_recipes.py to generate hand and powered recipes.",
+ "recipes": [
+  {
+   "item": "modulargolems:golem_workbench",
+   "id": "modulargolems:golem_workbench",
+   "pattern": [
+    "A G A",
+    "RWTWR",
+    "E I E",
+    " S S "
+   ],
+   "key": {
+    "A": "minecraft:amethyst_shard",
+    "E": "minecraft:echo_shard",
+    "G": "modulargolems:golem_slicing_axe",
+    "I": "tconstruct:tinkers_anvil",
+    "R": "minecraft:redstone",
+    "T": "modulargolems:golem_workbench_simple",
+    "W": "#c:wires/copper",
+    "S": "#c:rods/steel"
+   },
+   "why": "Keep the original workbench between wired controls. The slicing head faces the anvil, with two braces supporting the bench."
+  }
+ ]
+}

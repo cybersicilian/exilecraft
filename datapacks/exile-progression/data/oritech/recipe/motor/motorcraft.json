@@ -1,26 +1,36 @@
 {
+  "type": "exile_core:shaped",
   "category": "misc",
   "key": {
+    "G": {
+      "item": "exile_core:steel_gear"
+    },
+    "S": {
+      "item": "create:shaft"
+    },
+    "a": {
+      "tag": "c:plates/nickel"
+    },
     "c": {
       "item": "oritech:magnetic_coil"
     },
-    "w": {
-      "tag": "c:plates/steel"
-    },
     "p": {
       "item": "create:precision_mechanism"
+    },
+    "w": {
+      "tag": "c:plates/steel"
     }
   },
   "pattern": [
-    " p ",
-    "wcw",
-    "wcw"
+    "  p  ",
+    " wcw ",
+    "SaGaS",
+    " wcw "
   ],
   "result": {
     "count": 1,
     "id": "oritech:motor"
   },
-  "type": "minecraft:crafting_shaped",
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",

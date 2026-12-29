@@ -57,6 +57,42 @@
     "B": "minecraft:iron_block"
    },
    "why": "Four antennae on an aluminium hull (aluminium's role: rocket hulls) with silicon cells (6x3, Act 9)."
+  },
+  {
+   "item": "rocketnautics:rcs_thruster",
+   "id": "rocketnautics:crafting/mechanisms/rcs_thruster",
+   "pattern": [
+    "  A   ",
+    "SIBWIC",
+    "  S   "
+   ],
+   "key": {
+    "A": "#c:dusts/redstone",
+    "B": "create:andesite_alloy",
+    "C": "#c:plates/titanium",
+    "I": "#c:plates/iron",
+    "W": "#c:wires/copper",
+    "S": "#c:screws"
+   },
+   "why": "Fit a titanium jet to a braced alloy arm, with a wired redstone contact and two retaining screws."
+  },
+  {
+   "item": "rocketnautics:vector_thruster",
+   "id": "rocketnautics:crafting/mechanisms/vector_thruster",
+   "pattern": [
+    " B  B ",
+    "SWRTWS",
+    " P  P "
+   ],
+   "key": {
+    "T": "rocketnautics:rocket_thruster",
+    "R": "#c:dusts/redstone",
+    "B": "create:mechanical_bearing",
+    "S": "create:shaft",
+    "W": "#c:wires/copper",
+    "P": "#c:plates/steel"
+   },
+   "why": "Gimbal the rocket engine on two driven bearings. Feed a redstone control line across the lower bracket."
   }
  ]
 }

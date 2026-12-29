@@ -196,6 +196,61 @@
    },
    "category": "combat",
    "why": "A long cast-iron barrel (cannon blanks) laid by a brass mechanism, steel recoil parts (steel's role: load), blast-proof obsidian plates (obsidian's role) and a traversing ring, on a poured concrete base (concrete's role) (5x3)."
+  },
+  {
+   "item": "minetorio:construction_robot",
+   "id": "minetorio:construction_robot",
+   "pattern": [
+    "P L P",
+    "SIMIS",
+    "  G  "
+   ],
+   "key": {
+    "P": "create:propeller",
+    "L": "#c:ingots/lithium",
+    "I": "#c:plates/iron",
+    "M": "create:precision_mechanism",
+    "G": "create:super_glue",
+    "S": "create:shaft"
+   },
+   "why": "Outboard propellers turn on stub shafts. The central drive holds the adhesive tool under its battery."
+  },
+  {
+   "item": "minetorio:logistic_robot",
+   "id": "minetorio:logistic_robot",
+   "pattern": [
+    "P L P",
+    "SIMIS",
+    "  H  "
+   ],
+   "key": {
+    "P": "create:propeller",
+    "L": "#c:ingots/lithium",
+    "I": "#c:plates/iron",
+    "M": "create:precision_mechanism",
+    "H": "create:brass_hand",
+    "S": "create:shaft"
+   },
+   "why": "Use the same paired rotor drives as the construction robot and mount a brass hand below the central mechanism."
+  },
+  {
+   "item": "minetorio:programmable_speaker",
+   "id": "minetorio:programmable_speaker",
+   "category": "redstone",
+   "pattern": [
+    "IGGI",
+    "QNRQ",
+    "IWWI"
+   ],
+   "key": {
+    "I": "#c:plates/iron",
+    "N": "minecraft:note_block",
+    "Q": "#c:gems/quartz",
+    "R": "#c:dusts/redstone",
+    "W": "#c:wires/copper",
+    "G": "minecraft:iron_bars"
+   },
+   "why": "Set a grille above the note block and its redstone contact. Twin copper leads run between the iron feet."
   }
  ]
 }

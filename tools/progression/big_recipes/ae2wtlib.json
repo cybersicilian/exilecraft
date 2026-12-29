@@ -1,0 +1,48 @@
+{
+ "mod": "ae2wtlib",
+ "about": "Large crafting patterns for ae2wtlib. Run tools/progression/big_recipes.py to generate hand and powered recipes.",
+ "recipes": [
+  {
+   "item": "ae2wtlib:wireless_pattern_access_terminal",
+   "id": "ae2wtlib:pattern_access/wireless_pattern_access_terminal",
+   "pattern": [
+    " a ",
+    " W ",
+    "GbG",
+    "P P",
+    "WcW",
+    " P "
+   ],
+   "key": {
+    "a": "ae2:wireless_receiver",
+    "b": "ae2:pattern_access_terminal",
+    "c": "ae2:energy_cell",
+    "W": "#c:wires/copper",
+    "G": "ae2:quartz_glass",
+    "P": "#c:plates/iron"
+   },
+   "why": "Connect the pattern access panel to the same aerial, quartz screen and battery contacts as the other wireless terminals."
+  },
+  {
+   "item": "ae2wtlib:wireless_pattern_encoding_terminal",
+   "id": "ae2wtlib:pattern_encoding/wireless_pattern_encoding_terminal",
+   "pattern": [
+    " a ",
+    " W ",
+    "GbG",
+    "P P",
+    "WcW",
+    " P "
+   ],
+   "key": {
+    "a": "ae2:wireless_receiver",
+    "b": "ae2:pattern_encoding_terminal",
+    "c": "ae2:energy_cell",
+    "W": "#c:wires/copper",
+    "G": "ae2:quartz_glass",
+    "P": "#c:plates/iron"
+   },
+   "why": "Connect the pattern encoding panel to the same aerial, quartz screen and battery contacts as the other wireless terminals."
+  }
+ ]
+}

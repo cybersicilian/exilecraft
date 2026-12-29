@@ -1,0 +1,42 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "F": {
+      "item": "ae2:quartz_fiber"
+    },
+    "a": {
+      "tag": "c:plates/iron"
+    },
+    "b": {
+      "tag": "c:glass_blocks/cheap"
+    },
+    "c": {
+      "item": "ae2:annihilation_core"
+    },
+    "d": {
+      "item": "ae2:formation_core"
+    }
+  },
+  "pattern": [
+    "a b a",
+    "c F d",
+    "a b a"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:interface"
+  },
+  "show_notification": false,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

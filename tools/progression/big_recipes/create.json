@@ -163,6 +163,93 @@
     "E": "create:electron_tube"
    },
    "why": "Throttle and brake levers on a railway-cased desk with sturdy sheet footing (5x3, Act 5)."
+  },
+  {
+   "item": "create:mechanical_crafter",
+   "id": "create:crafting/kinetics/mechanical_crafter",
+   "count": 3,
+   "pattern": [
+    " RC ",
+    "GBSG"
+   ],
+   "key": {
+    "B": "create:electron_tube",
+    "C": "create:brass_casing",
+    "R": "#exile_core:crafting_stumps",
+    "G": "create:cogwheel",
+    "S": "create:shaft"
+   },
+   "why": "Set the Crafting Stump beside the casing. Tie two gears to a common shaft and time the feed with the transfer pawl."
+  },
+  {
+   "item": "create:clockwork_bearing",
+   "id": "create:crafting/kinetics/clockwork_bearing",
+   "pattern": [
+    " B  ",
+    "GCSg",
+    " A  "
+   ],
+   "key": {
+    "B": "#minecraft:wooden_slabs",
+    "C": "create:brass_casing",
+    "S": "create:electron_tube",
+    "G": "create:large_cogwheel",
+    "g": "create:cogwheel",
+    "A": "create:shaft"
+   },
+   "why": "Fit the hour and minute gears to the casing and tube. Mount the clock on a common shaft."
+  },
+  {
+   "item": "create:sequenced_gearshift",
+   "id": "create:crafting/kinetics/sequenced_gearshift",
+   "pattern": [
+    " T  ",
+    "SCGS",
+    " L  "
+   ],
+   "key": {
+    "C": "create:brass_casing",
+    "G": "create:cogwheel",
+    "T": "create:electron_tube",
+    "S": "create:shaft",
+    "L": "minecraft:lever"
+   },
+   "why": "The tube reads the sequence, the lever selects it and the two shaft ends carry rotation through the gear."
+  },
+  {
+   "item": "create:track_station",
+   "id": "create:crafting/kinetics/track_station",
+   "count": 2,
+   "pattern": [
+    " LC  ",
+    "IRWRI"
+   ],
+   "key": {
+    "R": "create:railway_casing",
+    "C": "minecraft:compass",
+    "L": "create:redstone_link",
+    "I": "#c:plates/iron",
+    "W": "#c:wires/copper"
+   },
+   "why": "Wire a compass and signal link above two railway casings. Fit iron stops at both ends of the platform."
+  },
+  {
+   "item": "create:track_signal",
+   "id": "create:crafting/kinetics/track_signal",
+   "count": 4,
+   "pattern": [
+    "  T  ",
+    " GRG ",
+    "W C W"
+   ],
+   "key": {
+    "C": "create:railway_casing",
+    "T": "create:electron_tube",
+    "G": "#c:glass_panes",
+    "R": "#c:dusts/redstone",
+    "W": "#c:wires/copper"
+   },
+   "why": "Put the tube above a two-sided signal head with a redstone contact. Bring both leads down to the railway casing."
   }
  ]
 }

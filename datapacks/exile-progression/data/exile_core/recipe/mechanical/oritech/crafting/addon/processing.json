@@ -1,0 +1,54 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "S": {
+      "item": "create:shaft"
+    },
+    "W": {
+      "tag": "c:wires/copper"
+    },
+    "a": {
+      "item": "oritech:advanced_computing_engine"
+    },
+    "b": {
+      "tag": "oritech:plating"
+    },
+    "c": {
+      "item": "oritech:flux_gate"
+    },
+    "f": {
+      "item": "oritech:motor"
+    },
+    "m": {
+      "item": "oritech:super_ai_chip"
+    },
+    "s": {
+      "tag": "c:ingots/platinum"
+    }
+  },
+  "pattern": [
+    " s ",
+    "f f",
+    "W W",
+    "mca",
+    " S ",
+    "bbb"
+  ],
+  "result": {
+    "count": 1,
+    "id": "oritech:machine_processing_addon"
+  },
+  "show_notification": false,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    }
+  ]
+}

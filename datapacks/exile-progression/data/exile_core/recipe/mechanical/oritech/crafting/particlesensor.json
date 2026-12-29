@@ -1,0 +1,42 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "G": {
+      "tag": "c:glass_blocks/crystal"
+    },
+    "R": {
+      "tag": "c:rods/steel"
+    },
+    "W": {
+      "tag": "c:wires/copper"
+    },
+    "a": {
+      "item": "oritech:accelerator_ring"
+    },
+    "b": {
+      "item": "create:content_observer"
+    }
+  },
+  "pattern": [
+    "  GG  ",
+    " Wb W ",
+    "R a  R"
+  ],
+  "result": {
+    "count": 1,
+    "id": "oritech:accelerator_sensor"
+  },
+  "show_notification": false,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "W": {
+      "tag": "c:wires/copper"
+    },
+    "a": {
+      "tag": "c:plates/iron"
+    },
+    "b": {
+      "item": "ae2:calculation_processor"
+    },
+    "c": {
+      "item": "ae2:fluix_glass_cable"
+    },
+    "d": {
+      "item": "ae2:logic_processor"
+    }
+  },
+  "pattern": [
+    "a b a",
+    "cWdWc",
+    "a b a"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:crafting_unit"
+  },
+  "show_notification": false,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

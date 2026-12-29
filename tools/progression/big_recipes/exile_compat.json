@@ -1,0 +1,27 @@
+{
+ "mod": "exile_compat",
+ "about": "Large crafting patterns for exile_compat. Run tools/progression/big_recipes.py to generate hand and powered recipes.",
+ "recipes": [
+  {
+   "item": "exile_compat:blueprint_workbench",
+   "id": "exile_compat:blueprint_workbench",
+   "requires": [
+    "exile_core",
+    "minetorio"
+   ],
+   "pattern": [
+    "P B P",
+    "WWTWW",
+    "R   R"
+   ],
+   "key": {
+    "B": "#c:dyes/blue",
+    "P": "#exile_core:writing_surfaces",
+    "T": "create:electron_tube",
+    "W": "#minecraft:planks",
+    "R": "#c:rods/iron"
+   },
+   "why": "Lay out the drawing surfaces on either side of the dye well. Put the tube below and reinforce the two outer legs."
+  }
+ ]
+}

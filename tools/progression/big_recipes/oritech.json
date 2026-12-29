@@ -341,6 +341,62 @@
     "s": "#c:ingots/steel"
    },
    "why": "A silicon face takes the beam, superconductor carries it to osmium contacts that never wear (osmium's role, #1507) (6x4, laser grid #1104)."
+  },
+  {
+   "item": "oritech:motor",
+   "id": "oritech:motor/motorcraft",
+   "pattern": [
+    "  p  ",
+    " wcw ",
+    "SaGaS",
+    " wcw "
+   ],
+   "key": {
+    "c": "oritech:magnetic_coil",
+    "w": "#c:plates/steel",
+    "p": "create:precision_mechanism",
+    "S": "create:shaft",
+    "a": "#c:plates/nickel",
+    "G": "exile_core:steel_gear"
+   },
+   "why": "Run a geared shaft through two coil banks. Nickel poles drive the rotor inside a steel shell."
+  },
+  {
+   "item": "oritech:pump_block",
+   "id": "oritech:crafting/pump",
+   "pattern": [
+    " fff ",
+    "PfcfP",
+    "s b s"
+   ],
+   "key": {
+    "b": "#oritech:plating",
+    "c": "oritech:motor",
+    "f": "#c:ingots/copper",
+    "s": "#c:silicon",
+    "P": "create:fluid_pipe"
+   },
+   "why": "Put the motor in its copper body between inlet and discharge pipes. Silicon contacts sit alongside the base."
+  },
+  {
+   "item": "oritech:advanced_battery",
+   "id": "oritech:motor/advbattery",
+   "pattern": [
+    " s ",
+    "W W",
+    "wcw",
+    " W ",
+    "wcw",
+    "P P"
+   ],
+   "key": {
+    "c": "oritech:energite_ingot",
+    "s": "#c:ingots/lithium",
+    "w": "#c:plates/steel",
+    "W": "#c:wires/copper",
+    "P": "#c:plates/plastic"
+   },
+   "why": "Stack two energite cells in a steel case. Run copper leads down from the lithium contact and insulate the foot."
   }
  ]
 }

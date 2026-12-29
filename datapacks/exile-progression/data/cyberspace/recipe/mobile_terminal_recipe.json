@@ -1,0 +1,36 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "key": {
+    "W": {
+      "tag": "c:wires/copper"
+    },
+    "a": {
+      "item": "minecraft:redstone_torch"
+    },
+    "b": {
+      "item": "cyberspace:graphene_coated_iron_ingot"
+    },
+    "c": {
+      "item": "cyberspace:quantum_core"
+    },
+    "d": {
+      "item": "cyberspace:graphene_mesh"
+    }
+  },
+  "pattern": [
+    "  a  ",
+    "bWcWb",
+    " dbd "
+  ],
+  "result": {
+    "count": 1,
+    "id": "cyberspace:mobile_terminal"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "cyberspace"
+    }
+  ]
+}

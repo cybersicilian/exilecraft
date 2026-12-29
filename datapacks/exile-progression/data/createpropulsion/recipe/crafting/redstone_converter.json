@@ -1,0 +1,36 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "exile_core:and_gate"
+    },
+    "P": {
+      "tag": "c:plates/brass"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "T": {
+      "item": "minecraft:redstone_torch"
+    },
+    "W": {
+      "tag": "c:wires/copper"
+    }
+  },
+  "pattern": [
+    "T  T",
+    "RPAR",
+    " WW "
+  ],
+  "result": {
+    "count": 1,
+    "id": "createpropulsion:redstone_converter"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createpropulsion"
+    }
+  ]
+}

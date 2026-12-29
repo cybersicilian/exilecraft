@@ -19,6 +19,25 @@
     "W": "#c:wires/copper"
    },
    "why": "Lead plates make it a battery (lead's role: lead-acid cells), wound with a copper spool (4x3)."
+  },
+  {
+   "item": "createaddition:servo_motor",
+   "id": "createaddition:crafting/servo_motor",
+   "category": "redstone",
+   "pattern": [
+    "  T  ",
+    " W W ",
+    "RBMSR"
+   ],
+   "key": {
+    "B": "create:mechanical_bearing",
+    "M": "createaddition:electric_motor",
+    "T": "create:electron_tube",
+    "S": "create:shaft",
+    "W": "#c:wires/copper",
+    "R": "#c:plates/iron"
+   },
+   "why": "Wire the feedback tube to the motor. A bearing supports the output shaft inside a pair of retaining plates."
   }
  ]
 }

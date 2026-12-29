@@ -1,0 +1,304 @@
+{
+ "mod": "draconicevolution",
+ "about": "Large crafting patterns for draconicevolution. Run tools/progression/big_recipes.py to generate hand and powered recipes.",
+ "recipes": [
+  {
+   "item": "draconicevolution:crafting_core",
+   "id": "draconicevolution:machines/crafting_core",
+   "pattern": [
+    " ABBA ",
+    " P  P ",
+    "W CG W",
+    "W    W",
+    " P  P ",
+    " ABBA "
+   ],
+   "key": {
+    "A": "#c:storage_blocks/lapis",
+    "B": "#c:gems/diamond",
+    "C": "draconicevolution:draconium_core",
+    "P": "#c:rods/steel",
+    "W": "#c:wires/copper",
+    "G": "#c:glass_blocks/crystal"
+   },
+   "why": "Lapis corners and diamond contacts frame a clear infusion chamber. Conductors on either side feed the matrix beside a crystal window."
+  },
+  {
+   "item": "draconicevolution:energy_core",
+   "id": "draconicevolution:machines/energy_core",
+   "pattern": [
+    "  AA  ",
+    " A  A ",
+    "W    W",
+    "B CG B",
+    " W  W ",
+    "  AA  "
+   ],
+   "key": {
+    "A": "#c:ingots/draconium",
+    "B": "draconicevolution:wyvern_energy_core",
+    "C": "draconicevolution:wyvern_core",
+    "W": "#c:wires/copper",
+    "G": "#c:glass_blocks/crystal"
+   },
+   "why": "Couple the two energy stores across an open chamber. Leave room inside the draconium shell for a regulator and a crystal window."
+  },
+  {
+   "item": "draconicevolution:energy_core_stabilizer",
+   "id": "draconicevolution:machines/energy_core_stabilizer",
+   "pattern": [
+    "A    A",
+    " R  R ",
+    "  BW  ",
+    "  WW  ",
+    " R  R ",
+    "A    A"
+   ],
+   "key": {
+    "A": "#c:gems/diamond",
+    "B": "draconicevolution:particle_generator",
+    "R": "#c:rods/steel",
+    "W": "#c:wires/copper"
+   },
+   "why": "Brace the particle generator between four diagonal stays. Copper winds around the centre and diamonds mark the field corners."
+  },
+  {
+   "item": "draconicevolution:basic_crafting_injector",
+   "id": "draconicevolution:machines/basic_crafting_injector",
+   "pattern": [
+    " B ",
+    "A A",
+    " D ",
+    "R R",
+    "C C",
+    "CCC"
+   ],
+   "key": {
+    "A": "#c:gems/diamond",
+    "B": "draconicevolution:draconium_core",
+    "C": "#c:stones",
+    "D": "#c:storage_blocks/iron",
+    "R": "#c:rods/steel"
+   },
+   "why": "Point the core through a pair of diamond contacts. Iron ballast sits above twin guide rails on a stone foot."
+  },
+  {
+   "item": "draconicevolution:particle_generator",
+   "id": "draconicevolution:machines/particle_generator",
+   "pattern": [
+    "A WW A",
+    " B  B ",
+    "  CG  ",
+    " B  B ",
+    "A WW A"
+   ],
+   "key": {
+    "A": "#c:storage_blocks/redstone",
+    "B": "#exile_core:fire_rods",
+    "C": "draconicevolution:draconium_core",
+    "W": "#c:wires/copper",
+    "G": "#c:glass_blocks/crystal"
+   },
+   "why": "Aim four fire rods inward from the redstone corner banks. Copper windings feed the core beside a crystal window."
+  },
+  {
+   "item": "draconicevolution:energy_pylon",
+   "id": "draconicevolution:machines/energy_pylon",
+   "count": 2,
+   "pattern": [
+    " B ",
+    "CGC",
+    " D ",
+    "AWA",
+    " E ",
+    "AWA"
+   ],
+   "key": {
+    "A": "#c:ingots/draconium",
+    "B": "minecraft:ender_eye",
+    "C": "#c:gems/fluix",
+    "D": "draconicevolution:draconium_core",
+    "E": "#c:gems/diamond",
+    "W": "#c:wires/copper",
+    "G": "#c:glass_blocks/crystal"
+   },
+   "why": "Mount the eye above fluix contacts and a crystal lens. Copper runs across two draconium crossbars above and below the diamond."
+  },
+  {
+   "item": "draconicevolution:energy_transfuser",
+   "id": "draconicevolution:machines/energy_transfuser",
+   "pattern": [
+    "  BG  ",
+    " W  W ",
+    "ACDWCA",
+    " AWCA "
+   ],
+   "key": {
+    "A": "#c:ingots/draconium",
+    "B": "draconicevolution:energy_core_stabilizer",
+    "C": "draconicevolution:draconium_core",
+    "D": "exile_core:arcana_bench",
+    "G": "#c:glass_blocks/crystal",
+    "W": "#c:wires/copper"
+   },
+   "why": "Give the stabilizer a clear span above the Arcana Bench. Three cores feed its sides and base. A crystal window covers the top contact."
+  },
+  {
+   "item": "draconicevolution:grinder",
+   "id": "draconicevolution:machines/grinder",
+   "pattern": [
+    " AB A ",
+    "CSDGSC",
+    " A EA "
+   ],
+   "key": {
+    "A": "#c:plates/iron",
+    "B": "#c:ingots/draconium",
+    "C": "create:mechanical_saw",
+    "D": "draconicevolution:wyvern_energy_core",
+    "E": "#minecraft:skulls",
+    "S": "create:shaft",
+    "G": "exile_core:steel_gear"
+   },
+   "why": "Mount two mechanical saws on driven shafts. Set a power unit and gear between them with the skull beneath the cutting space."
+  },
+  {
+   "item": "draconicevolution:entity_detector",
+   "id": "draconicevolution:entity_detector",
+   "pattern": [
+    "A G A",
+    "  B  ",
+    "C W C",
+    " WDW ",
+    "  F  ",
+    "E   E"
+   ],
+   "key": {
+    "A": "#c:gems/lapis",
+    "B": "minecraft:ender_eye",
+    "C": "#c:dusts/redstone",
+    "D": "#c:ingots/draconium",
+    "E": "#c:ingots/iron",
+    "F": "draconicevolution:draconium_core",
+    "W": "#c:wires/copper",
+    "G": "#c:glass_blocks/crystal"
+   },
+   "why": "Align a crystal window and eye above the draconium. Lapis receivers and redstone contacts flank the wired core on its iron feet."
+  },
+  {
+   "item": "draconicevolution:entity_detector_advanced",
+   "id": "draconicevolution:entity_detector_advanced",
+   "pattern": [
+    "A   A",
+    " GBG ",
+    "C W C",
+    " WDW ",
+    "  F  ",
+    "E   E"
+   ],
+   "key": {
+    "A": "#c:storage_blocks/redstone",
+    "B": "minecraft:skeleton_skull",
+    "C": "#c:storage_blocks/lapis",
+    "D": "#c:gems/diamond",
+    "E": "#c:ingots/draconium",
+    "F": "draconicevolution:entity_detector",
+    "W": "#c:wires/copper",
+    "G": "#c:glass_blocks/crystal"
+   },
+   "why": "Mount the original detector below the diamond. Twin windows protect the skull sensor between the redstone and lapis banks."
+  },
+  {
+   "item": "draconicevolution:fluid_gate",
+   "id": "draconicevolution:fluid_gate",
+   "pattern": [
+    "  BW  ",
+    "ACPPCA",
+    " WDEW ",
+    " A  A "
+   ],
+   "key": {
+    "A": "#c:plates/iron",
+    "B": "create:analog_lever",
+    "C": "minecraft:bucket",
+    "D": "draconicevolution:draconium_core",
+    "E": "create:stockpile_switch",
+    "P": "create:fluid_pipe",
+    "W": "#c:wires/copper"
+   },
+   "why": "Align the two reservoirs along a pipe. An analog lever sets the flow and a wired switch closes the gate."
+  },
+  {
+   "item": "draconicevolution:flux_gate",
+   "id": "draconicevolution:flux_gate",
+   "pattern": [
+    "  BW  ",
+    "ACWWCA",
+    " PDEP ",
+    " A  A "
+   ],
+   "key": {
+    "A": "#c:plates/iron",
+    "B": "create:analog_lever",
+    "C": "#c:storage_blocks/redstone",
+    "D": "draconicevolution:draconium_core",
+    "E": "create:stockpile_switch",
+    "W": "#c:wires/copper",
+    "P": "#c:plates/plastic"
+   },
+   "why": "Run a copper bus between the redstone banks. Insulate the core and switch under the analog lever."
+  },
+  {
+   "item": "draconicevolution:reactor_prt_focus_ring",
+   "id": "draconicevolution:machines/reactor_prt_focus_ring",
+   "pattern": [
+    " ABBA ",
+    "R    R",
+    "C    C",
+    "R    R",
+    " A BA "
+   ],
+   "key": {
+    "A": "#c:ingots/gold",
+    "B": "#c:gems/diamond",
+    "C": "draconicevolution:wyvern_core",
+    "R": "#c:rods/steel"
+   },
+   "why": "Hold three diamonds in a gold bezel. Twin cores face each other across the central aperture."
+  },
+  {
+   "item": "draconicevolution:reactor_prt_rotor_full",
+   "id": "draconicevolution:machines/reactor_prt_rotor_full",
+   "pattern": [
+    "  AB  ",
+    "SCDDGS",
+    "  AB  "
+   ],
+   "key": {
+    "A": "draconicevolution:reactor_prt_in_rotor",
+    "B": "draconicevolution:reactor_prt_out_rotor",
+    "C": "draconicevolution:wyvern_core",
+    "D": "#c:ingots/draconium",
+    "S": "create:shaft",
+    "G": "create:mechanical_bearing"
+   },
+   "why": "Balance upper and lower blade pairs around the two-piece rotor. A bearing and shaft ends carry the spin."
+  },
+  {
+   "item": "draconicevolution:reactor_prt_stab_frame",
+   "id": "draconicevolution:machines/reactor_prt_stab_frame",
+   "pattern": [
+    "AAA R ",
+    "BCRR R",
+    "AAA R "
+   ],
+   "key": {
+    "A": "#c:plates/iron",
+    "B": "draconicevolution:wyvern_core",
+    "C": "#c:ingots/draconium_awakened",
+    "R": "#c:rods/steel"
+   },
+   "why": "Project the stabilizer arms forward from the core joint. An open bracket receives the rotor."
+  }
+ ]
+}

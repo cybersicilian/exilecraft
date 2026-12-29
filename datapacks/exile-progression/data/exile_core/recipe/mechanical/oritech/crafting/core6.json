@@ -1,0 +1,50 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:plates/plastic"
+    },
+    "T": {
+      "tag": "c:plates/tin"
+    },
+    "W": {
+      "tag": "c:wires/copper"
+    },
+    "c": {
+      "item": "oritech:dubios_container"
+    },
+    "e": {
+      "item": "oritech:energite_ingot"
+    },
+    "g": {
+      "item": "oritech:processing_unit"
+    },
+    "s": {
+      "item": "oritech:duratium_ingot"
+    }
+  },
+  "pattern": [
+    "g eT g",
+    " W  W ",
+    "e cT e",
+    " P  P ",
+    "g Ws g"
+  ],
+  "result": {
+    "count": 1,
+    "id": "oritech:machine_core_6"
+  },
+  "show_notification": false,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    }
+  ]
+}

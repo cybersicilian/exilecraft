@@ -1,6 +1,10 @@
 {
+  "type": "exile_core:shaped",
   "category": "misc",
   "key": {
+    "W": {
+      "tag": "c:wires/copper"
+    },
     "a": {
       "tag": "c:plates/iron"
     },
@@ -15,15 +19,14 @@
     }
   },
   "pattern": [
-    "aba",
-    "cdc",
-    "aba"
+    "a b a",
+    "cWdWc",
+    "a b a"
   ],
   "result": {
     "count": 1,
     "id": "ae2:crafting_unit"
   },
-  "type": "minecraft:crafting_shaped",
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",

@@ -1,0 +1,42 @@
+{
+ "mod": "schematicenergistics",
+ "about": "Large crafting patterns for schematicenergistics. Run tools/progression/big_recipes.py to generate hand and powered recipes.",
+ "recipes": [
+  {
+   "item": "schematicenergistics:cannon_interface",
+   "id": "schematicenergistics:cannon_interface",
+   "pattern": [
+    " BC B ",
+    " R  R ",
+    "AS ISA",
+    " BC B "
+   ],
+   "key": {
+    "A": "create:andesite_alloy",
+    "B": "create:brass_casing",
+    "C": "create:cogwheel",
+    "I": "ae2:interface",
+    "S": "create:shaft",
+    "R": "#c:rods/steel"
+   },
+   "why": "Run two shafts past the interface. Connect the paired gears with steel guides between the brass corners."
+  },
+  {
+   "item": "schematicenergistics:cannon_interface_terminal",
+   "id": "schematicenergistics:cannon_interface_terminal",
+   "pattern": [
+    "  PG  ",
+    " GL G ",
+    "W R  W"
+   ],
+   "key": {
+    "P": "#ae2:illuminated_panel",
+    "R": "schematicenergistics:cannon_interface",
+    "L": "ae2:engineering_processor",
+    "G": "ae2:quartz_glass",
+    "W": "#c:wires/copper"
+   },
+   "why": "Place the processor beneath the display and run leads from both sides of the cannon interface."
+  }
+ ]
+}

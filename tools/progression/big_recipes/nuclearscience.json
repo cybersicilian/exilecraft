@@ -1,0 +1,70 @@
+{
+ "mod": "nuclearscience",
+ "about": "Large crafting patterns for nuclearscience. Run tools/progression/big_recipes.py to generate hand and powered recipes.",
+ "recipes": [
+  {
+   "item": "nuclearscience:chemicalextractor",
+   "id": "nuclearscience:machine_chemicalextractor",
+   "pattern": [
+    "  S  ",
+    " M M ",
+    "S C S",
+    " Q Q ",
+    "  T  ",
+    "S   S"
+   ],
+   "key": {
+    "S": "#c:plates/steel",
+    "M": "oritech:motor",
+    "C": "oritech:processing_unit",
+    "T": "create:fluid_tank",
+    "Q": "create:fluid_pipe"
+   },
+   "why": "Two motors straddle the controller inside a steel frame. Paired pipes lead down to the collection tank."
+  },
+  {
+   "item": "nuclearscience:falloutscrubber",
+   "id": "nuclearscience:machine_falloutscrubber",
+   "pattern": [
+    "B B",
+    " M ",
+    "tCt",
+    "P P",
+    "Q Q",
+    "TPT"
+   ],
+   "key": {
+    "P": "#c:plates/steel",
+    "B": "minecraft:iron_bars",
+    "M": "oritech:motor",
+    "T": "create:fluid_tank",
+    "C": "oritech:processing_unit",
+    "Q": "create:fluid_pipe",
+    "t": "#c:wires/copper"
+   },
+   "why": "A motor draws air through two grilles above the wired controller. Run twin pipes down to tanks on either side of the steel foot."
+  },
+  {
+   "item": "nuclearscience:radioactiveprocessor",
+   "id": "nuclearscience:machine_radioactiveprocessor",
+   "pattern": [
+    "L T L",
+    " R R ",
+    "P M P",
+    " WCW ",
+    " R R ",
+    "L   L"
+   ],
+   "key": {
+    "L": "#c:plates/lead",
+    "T": "create:fluid_tank",
+    "P": "#c:plates/steel",
+    "M": "exile_core:cauldron",
+    "C": "oritech:processing_unit",
+    "R": "#c:rods/steel",
+    "W": "#c:wires/copper"
+   },
+   "why": "Feed the vessel from the upper tank. Shield its circuit with four lead corners and brace the steel sides with rods."
+  }
+ ]
+}

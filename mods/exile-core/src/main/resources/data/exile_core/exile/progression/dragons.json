@@ -1214,7 +1214,8 @@
     {
       "id": "iceandfire:dragonforge_fire_core_disabled",
       "act": 8,
-      "change": "keep"
+      "change": "recipe",
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "iceandfire:dragonforge_fire_input",
@@ -1234,7 +1235,8 @@
     {
       "id": "iceandfire:dragonforge_ice_core_disabled",
       "act": 8,
-      "change": "keep"
+      "change": "recipe",
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "iceandfire:dragonforge_ice_input",
@@ -1254,7 +1256,8 @@
     {
       "id": "iceandfire:dragonforge_lightning_core_disabled",
       "act": 8,
-      "change": "keep"
+      "change": "recipe",
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "iceandfire:dragonforge_lightning_input",

@@ -416,7 +416,7 @@
     {
       "id": "aeroworks:control_desk",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "engineering",
       "level": 22,
       "station": "exile:workbench"
@@ -547,7 +547,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 30,
-      "station": "exile:workbench"
+      "station": "exile:engineering_bench"
     },
     {
       "id": "aeroworks:joystick",
@@ -2051,7 +2051,7 @@
     {
       "id": "create_hypertube:hypertube_accelerator",
       "act": 3,
-      "change": "keep",
+      "change": "recipe",
       "skill": "engineering",
       "level": 15,
       "station": "exile:workbench"
@@ -2143,7 +2143,7 @@
     {
       "id": "create_submarine:ballast_tank",
       "act": 6,
-      "change": "keep",
+      "change": "recipe",
       "skill": "engineering",
       "level": 38,
       "station": "exile:engineering_bench"
@@ -2193,7 +2193,7 @@
     {
       "id": "create_submarine:decompression_chamber",
       "act": 6,
-      "change": "keep",
+      "change": "recipe",
       "skill": "engineering",
       "level": 38,
       "station": "exile:engineering_bench"
@@ -2211,7 +2211,7 @@
     {
       "id": "create_submarine:electrolyzer",
       "act": 6,
-      "change": "keep",
+      "change": "recipe",
       "skill": "engineering",
       "level": 38,
       "station": "exile:engineering_bench"
@@ -2259,7 +2259,7 @@
     {
       "id": "create_submarine:oxygene_diffuser",
       "act": 6,
-      "change": "keep",
+      "change": "recipe",
       "skill": "engineering",
       "level": 38,
       "station": "exile:engineering_bench"
@@ -2288,7 +2288,7 @@
     {
       "id": "create_submarine:pump_controller",
       "act": 6,
-      "change": "keep",
+      "change": "recipe",
       "skill": "engineering",
       "level": 38,
       "station": "exile:engineering_bench"
@@ -2312,7 +2312,7 @@
     {
       "id": "create_submarine:sonar",
       "act": 6,
-      "change": "keep",
+      "change": "recipe",
       "skill": "engineering",
       "level": 38,
       "station": "exile:engineering_bench"
@@ -2448,7 +2448,7 @@
     {
       "id": "create_submarine:water_thruster",
       "act": 6,
-      "change": "keep",
+      "change": "recipe",
       "skill": "engineering",
       "level": 38,
       "station": "exile:engineering_bench"
@@ -4684,7 +4684,7 @@
       "change": "gate",
       "skill": "engineering",
       "level": 65,
-      "station": "exile:engineering_bench"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "createpropulsion:reaction_wheel",
@@ -4718,7 +4718,7 @@
       "change": "gate",
       "skill": "engineering",
       "level": 65,
-      "station": "exile:engineering_bench"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "createpropulsion:solid_burner",
@@ -4845,7 +4845,7 @@
       "change": "gate",
       "skill": "engineering",
       "level": 55,
-      "station": "exile:engineering_bench"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "createpropulsion:wing",

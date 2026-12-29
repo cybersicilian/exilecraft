@@ -1,0 +1,45 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "create:precision_mechanism"
+    },
+    "D": {
+      "item": "minecraft:iron_door"
+    },
+    "I": {
+      "tag": "c:plates/iron"
+    },
+    "P": {
+      "tag": "c:ingots/prometheum"
+    },
+    "R": {
+      "tag": "c:rods/steel"
+    },
+    "W": {
+      "tag": "c:wires/copper"
+    }
+  },
+  "pattern": [
+    "I PP I",
+    " W  W ",
+    "BRD RB",
+    " R  R ",
+    "I    I"
+  ],
+  "result": {
+    "count": 1,
+    "id": "exile_core:factory_controller"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_core"
+    }
+  ]
+}

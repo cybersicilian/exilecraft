@@ -1,0 +1,45 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "superbwarfare:cemented_carbide_ingot"
+    },
+    "G": {
+      "item": "exile_core:steel_gear"
+    },
+    "H": {
+      "item": "create:shaft"
+    },
+    "R": {
+      "tag": "c:rods/steel"
+    },
+    "S": {
+      "tag": "c:ingots/steel"
+    }
+  },
+  "pattern": [
+    " C ",
+    "CSC",
+    " S ",
+    "RGR",
+    " S ",
+    " H "
+  ],
+  "result": {
+    "count": 1,
+    "id": "exile_core:carbide_drill_head"
+  },
+  "show_notification": false,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "superbwarfare"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "oritech:processing_unit"
+    },
+    "L": {
+      "tag": "c:plates/lead"
+    },
+    "M": {
+      "item": "exile_core:cauldron"
+    },
+    "P": {
+      "tag": "c:plates/steel"
+    },
+    "R": {
+      "tag": "c:rods/steel"
+    },
+    "T": {
+      "item": "create:fluid_tank"
+    },
+    "W": {
+      "tag": "c:wires/copper"
+    }
+  },
+  "pattern": [
+    "L T L",
+    " R R ",
+    "P M P",
+    " WCW ",
+    " R R ",
+    "L   L"
+  ],
+  "result": {
+    "count": 1,
+    "id": "nuclearscience:radioactiveprocessor"
+  },
+  "show_notification": false,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "nuclearscience"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    }
+  ]
+}

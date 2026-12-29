@@ -1,6 +1,10 @@
 {
+  "type": "exile_core:shaped",
   "category": "misc",
   "key": {
+    "R": {
+      "tag": "c:rods/iron"
+    },
     "a": {
       "tag": "c:glass_blocks/cheap"
     },
@@ -18,15 +22,14 @@
     }
   },
   "pattern": [
-    "aba",
-    "c c",
-    "ded"
+    "a b a",
+    "c   c",
+    "dReRd"
   ],
   "result": {
     "count": 1,
     "id": "ae2:chest"
   },
-  "type": "minecraft:crafting_shaped",
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",

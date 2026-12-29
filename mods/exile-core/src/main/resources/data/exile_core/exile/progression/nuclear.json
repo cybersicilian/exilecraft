@@ -3684,7 +3684,8 @@
     {
       "id": "hbm:icf",
       "act": 8,
-      "change": "keep"
+      "change": "recipe",
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "hbm:irradiated_uranium",
@@ -3778,7 +3779,8 @@
       "act": 8,
       "change": "keep",
       "skill": "engineering",
-      "level": 55
+      "level": 55,
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "hbm:rbmk_absorber",
@@ -3813,7 +3815,8 @@
       "act": 8,
       "change": "keep",
       "skill": "engineering",
-      "level": 55
+      "level": 55,
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "hbm:rbmk_control",
@@ -3834,14 +3837,16 @@
       "act": 8,
       "change": "keep",
       "skill": "engineering",
-      "level": 55
+      "level": 55,
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "hbm:rbmk_crane",
       "act": 8,
       "change": "keep",
       "skill": "engineering",
-      "level": 55
+      "level": 55,
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "hbm:rbmk_debris",
@@ -3995,7 +4000,8 @@
       "act": 8,
       "change": "keep",
       "skill": "engineering",
-      "level": 55
+      "level": 55,
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "hbm:rtg_pellet",
@@ -4007,7 +4013,8 @@
     {
       "id": "hbm:silex",
       "act": 8,
-      "change": "keep"
+      "change": "recipe",
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "hbm:strategic_missile",
@@ -4151,7 +4158,8 @@
       "act": 8,
       "change": "keep",
       "skill": "chemistry",
-      "level": 55
+      "level": 55,
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "nuclearscience:chunkloader",
@@ -4211,7 +4219,8 @@
       "act": 8,
       "change": "keep",
       "skill": "chemistry",
-      "level": 60
+      "level": 60,
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "nuclearscience:fissiledust",
@@ -4476,7 +4485,8 @@
       "act": 8,
       "change": "keep",
       "skill": "chemistry",
-      "level": 60
+      "level": 60,
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "nuclearscience:radioisotopegenerator",

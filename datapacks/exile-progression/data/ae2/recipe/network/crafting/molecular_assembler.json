@@ -1,6 +1,19 @@
 {
+  "type": "exile_core:shaped",
   "category": "misc",
   "key": {
+    "G": {
+      "item": "exile_core:steel_gear"
+    },
+    "P": {
+      "tag": "c:rods/steel"
+    },
+    "S": {
+      "item": "create:shaft"
+    },
+    "W": {
+      "tag": "c:wires/copper"
+    },
     "a": {
       "tag": "c:plates/iron"
     },
@@ -18,19 +31,23 @@
     }
   },
   "pattern": [
-    "aba",
-    "cde",
-    "aba"
+    " abba ",
+    " P  P ",
+    "cWdGWe",
+    " aSSa "
   ],
   "result": {
     "count": 1,
     "id": "ae2:molecular_assembler"
   },
-  "type": "minecraft:crafting_shaped",
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",
       "modid": "ae2"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
     }
   ]
 }

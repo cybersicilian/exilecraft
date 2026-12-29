@@ -1,0 +1,385 @@
+{
+ "mod": "oritech",
+ "about": "Reactor and accelerator assemblies, advanced cores and add-ons. Run tools/progression/big_recipes.py to generate both crafting routes.",
+ "recipes": [
+  {
+   "item": "oritech:accelerator_ring",
+   "id": "oritech:crafting/acceleratorring",
+   "pattern": [
+    " aaaa ",
+    "R    R",
+    "s    s",
+    "s    s",
+    "R    R",
+    " WmeW "
+   ],
+   "key": {
+    "a": "#c:plates/steel",
+    "e": "minecraft:redstone_torch",
+    "m": "oritech:superconductor",
+    "s": "oritech:industrial_glass_block",
+    "W": "#c:wires/copper",
+    "R": "#c:rods/steel"
+   },
+   "why": "Leave the beam path open between glass walls. A superconductor and a control torch feed the lower bus opposite the steel crown."
+  },
+  {
+   "item": "oritech:accelerator_motor",
+   "id": "oritech:crafting/particlemotor",
+   "pattern": [
+    "  tr  ",
+    "oSi So",
+    " r  r "
+   ],
+   "key": {
+    "i": "oritech:duratium_ingot",
+    "o": "createpropulsion:ion_thruster",
+    "r": "#c:wires/electrum",
+    "t": "oritech:superconductor",
+    "S": "#c:plates/steel"
+   },
+   "why": "Twin ion drives flank the duratium rotor, with an electrum winding and a superconductor feed."
+  },
+  {
+   "item": "oritech:accelerator_sensor",
+   "id": "oritech:crafting/particlesensor",
+   "pattern": [
+    "  GG  ",
+    " Wb W ",
+    "R a  R"
+   ],
+   "key": {
+    "a": "oritech:accelerator_ring",
+    "b": "create:content_observer",
+    "G": "#c:glass_blocks/crystal",
+    "W": "#c:wires/copper",
+    "R": "#c:rods/steel"
+   },
+   "why": "Set the observer on an accelerator ring. Fit two crystal windows with copper pickups on the mounting rail."
+  },
+  {
+   "item": "oritech:reactor_condenser",
+   "id": "oritech:crafting/condenser",
+   "pattern": [
+    "  tP  ",
+    " fccf ",
+    "Sf  fS",
+    "  P   "
+   ],
+   "key": {
+    "c": "minecraft:ice",
+    "f": "#c:glass_blocks",
+    "t": "#c:plates/steel",
+    "P": "create:fluid_pipe",
+    "S": "#c:rods/steel"
+   },
+   "why": "Enclose both ice blocks in glass. Brace the cooling unit with steel rods between its upper and lower pipes."
+  },
+  {
+   "item": "oritech:reactor_energy_port",
+   "id": "oritech:crafting/energyport",
+   "pattern": [
+    " t ",
+    "r r",
+    "oro",
+    "r r",
+    " i ",
+    "PGP"
+   ],
+   "key": {
+    "i": "oritech:reactor_wall",
+    "o": "#c:plates/iron",
+    "r": "#c:wires/copper",
+    "t": "#exile_core:energy_wires",
+    "P": "#c:plates/plastic",
+    "G": "#c:screws"
+   },
+   "why": "Bring the supply wire down to two copper rails. Join the contact plates above the wall block and secure it in a plastic foot."
+  },
+  {
+   "item": "oritech:reactor_absorber_port",
+   "id": "oritech:crafting/absorberport",
+   "pattern": [
+    " r ",
+    "rrr",
+    "o o",
+    "V V",
+    " i ",
+    "S S"
+   ],
+   "key": {
+    "i": "oritech:reactor_wall",
+    "o": "minecraft:ice",
+    "r": "minecraft:hopper",
+    "V": "create:fluid_valve",
+    "S": "#c:rods/steel"
+   },
+   "why": "Use the same hopper bank with ice pockets and paired valves above the wall fitting. Steel supports carry the lower section."
+  },
+  {
+   "item": "oritech:reactor_fuel_port",
+   "id": "oritech:crafting/fuelport",
+   "pattern": [
+    " r ",
+    "rrr",
+    "o o",
+    "G G",
+    " i ",
+    "S S"
+   ],
+   "key": {
+    "i": "oritech:reactor_wall",
+    "o": "#c:chests",
+    "r": "minecraft:hopper",
+    "G": "create:brass_funnel",
+    "S": "#c:rods/iron"
+   },
+   "why": "Feed two storage pockets from a bank of hoppers. Brass funnels release fuel into the wall fitting above the iron supports."
+  },
+  {
+   "item": "oritech:reactor_redstone_port",
+   "id": "oritech:crafting/redstoneport",
+   "pattern": [
+    " t ",
+    "rrr",
+    "W W",
+    "oio",
+    "W W",
+    "S S"
+   ],
+   "key": {
+    "i": "oritech:reactor_wall",
+    "o": "minecraft:redstone_torch",
+    "r": "oritech:processing_unit",
+    "t": "exile_core:timer_1s",
+    "W": "#c:wires/copper",
+    "S": "#c:screws"
+   },
+   "why": "Run paired copper leads down from the timer and processors. Two torches mark the wall socket above its mounting screws."
+  },
+  {
+   "item": "oritech:reactor_vent",
+   "id": "oritech:crafting/reactorvent",
+   "pattern": [
+    "  oo  ",
+    "oScBSo",
+    "  G   "
+   ],
+   "key": {
+    "c": "oritech:motor",
+    "o": "#c:carbon_fibre",
+    "S": "create:shaft",
+    "B": "create:mechanical_bearing",
+    "G": "minecraft:iron_bars"
+   },
+   "why": "A motor and bearing carry a shaft between four carbon vanes above a grille."
+  },
+  {
+   "item": "oritech:machine_ultimate_addon",
+   "id": "oritech:crafting/addon/ultimate",
+   "pattern": [
+    "  s  ",
+    "f W f",
+    " W W ",
+    "m c m",
+    "  W  ",
+    " bbb "
+   ],
+   "key": {
+    "b": "#oritech:plating",
+    "c": "oritech:machine_speed_addon",
+    "f": "oritech:overcharged_crystal",
+    "m": "oritech:heisenberg_compensator",
+    "s": "oritech:machine_efficiency_addon",
+    "W": "#c:wires/copper"
+   },
+   "why": "Wire the efficiency module to the speed module between two compensators. Place overcharged crystals at the outer contacts."
+  },
+  {
+   "item": "oritech:machine_core_5",
+   "id": "oritech:crafting/core5",
+   "pattern": [
+    "g ss g",
+    " W  W ",
+    "e cT e",
+    "g    g"
+   ],
+   "key": {
+    "c": "oritech:advanced_computing_engine",
+    "s": "oritech:adamant_ingot",
+    "g": "oritech:processing_unit",
+    "e": "oritech:energite_ingot",
+    "T": "#c:plates/tin",
+    "W": "#c:wires/copper"
+   },
+   "why": "Connect corner processors to a copper bus. Fit the computing engine and a tin board between the energite contacts."
+  },
+  {
+   "item": "oritech:machine_core_6",
+   "id": "oritech:crafting/core6",
+   "pattern": [
+    "g eT g",
+    " W  W ",
+    "e cT e",
+    " P  P ",
+    "g Ws g"
+   ],
+   "key": {
+    "c": "oritech:dubios_container",
+    "s": "oritech:duratium_ingot",
+    "g": "oritech:processing_unit",
+    "e": "oritech:energite_ingot",
+    "T": "#c:plates/tin",
+    "W": "#c:wires/copper",
+    "P": "#c:plates/plastic"
+   },
+   "why": "Keep the four processing units in the same corner sockets. Insulate the wired container and brace it with duratium."
+  },
+  {
+   "item": "oritech:machine_core_7",
+   "id": "oritech:crafting/core7",
+   "pattern": [
+    "g eT g",
+    " W  W ",
+    "e cT e",
+    " P  P ",
+    "g Ws g"
+   ],
+   "key": {
+    "c": "oritech:superconductor",
+    "s": "oritech:prometheum_ingot",
+    "g": "oritech:energite_ingot",
+    "e": "oritech:advanced_computing_engine",
+    "T": "#c:plates/tin",
+    "W": "#c:wires/copper",
+    "P": "#c:plates/plastic"
+   },
+   "why": "Pair the superconductor with tin boards between three computing engines. Energite replaces the corner processors above a prometheum mount."
+  },
+  {
+   "item": "oritech:machine_extender",
+   "id": "oritech:crafting/extender",
+   "category": "redstone",
+   "pattern": [
+    "e aa e",
+    " R  R ",
+    "a cR a",
+    " R  R ",
+    "e    e"
+   ],
+   "key": {
+    "a": "#oritech:plating",
+    "c": "oritech:duratium_ingot",
+    "e": "oritech:machine_core_2",
+    "R": "#c:rods/steel"
+   },
+   "why": "Carry four improved cores on steel rails. Reinforce the duratium centre and leave space on each face for an add-on."
+  },
+  {
+   "item": "oritech:machine_processing_addon",
+   "id": "oritech:crafting/addon/processing",
+   "pattern": [
+    " s ",
+    "f f",
+    "W W",
+    "mca",
+    " S ",
+    "bbb"
+   ],
+   "key": {
+    "b": "#oritech:plating",
+    "c": "oritech:flux_gate",
+    "f": "oritech:motor",
+    "m": "oritech:super_ai_chip",
+    "s": "#c:ingots/platinum",
+    "a": "oritech:advanced_computing_engine",
+    "S": "create:shaft",
+    "W": "#c:wires/copper"
+   },
+   "why": "Set two motors below the platinum contact. Run copper leads down to a flux gate and its processors above a driven shaft."
+  },
+  {
+   "item": "oritech:machine_processing_addon",
+   "id": "oritech:crafting/addon/processingalt",
+   "pattern": [
+    " s ",
+    "f f",
+    "W W",
+    "mcm",
+    " S ",
+    "bbb"
+   ],
+   "key": {
+    "b": "#oritech:plating",
+    "c": "create:stockpile_switch",
+    "f": "oritech:motor",
+    "m": "oritech:unholy_intelligence",
+    "s": "#c:ingots/electrum",
+    "S": "create:shaft",
+    "W": "#c:wires/copper"
+   },
+   "why": "Use the same motor and shaft layout with paired Unholy Intelligence units and a stockpile switch.",
+   "alternate_of": "oritech:crafting/addon/processing"
+  },
+  {
+   "item": "oritech:quarry_addon",
+   "id": "oritech:crafting/addon/quarry",
+   "conditions": [
+    {
+     "type": "neoforge:item_exists",
+     "item": "oritech:quarry_addon"
+    },
+    {
+     "type": "neoforge:item_exists",
+     "item": "oritech:laser_mirror"
+    }
+   ],
+   "pattern": [
+    "f f f",
+    " fcf ",
+    "sRbRs"
+   ],
+   "key": {
+    "b": "#oritech:plating",
+    "c": "oritech:laser_mirror",
+    "f": "#c:plates/plastic",
+    "s": "oritech:motor",
+    "R": "#c:rods/steel"
+   },
+   "why": "Set a laser mirror above a plated support. Twin motors on steel guide rods aim the quarry beam."
+  },
+  {
+   "item": "oritech:quarry_addon",
+   "id": "oritech:crafting/addon/quarry_optics",
+   "new": true,
+   "conditions": [
+    {
+     "type": "neoforge:item_exists",
+     "item": "oritech:quarry_addon"
+    },
+    {
+     "type": "neoforge:not",
+     "value": {
+      "type": "neoforge:item_exists",
+      "item": "oritech:laser_mirror"
+     }
+    }
+   ],
+   "pattern": [
+    "f g f",
+    " fcf ",
+    "sRbRs"
+   ],
+   "key": {
+    "b": "#oritech:plating",
+    "c": "#c:plates/silver",
+    "f": "#c:plates/plastic",
+    "s": "oritech:motor",
+    "g": "exile_core:lead_glass",
+    "R": "#c:rods/steel"
+   },
+   "why": "Make the optic from lead glass over polished silver. Use the same powered guides and plated support as the mirror version.",
+   "alternate_of": "oritech:crafting/addon/quarry"
+  }
+ ]
+}

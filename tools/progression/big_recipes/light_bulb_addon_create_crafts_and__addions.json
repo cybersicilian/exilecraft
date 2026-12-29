@@ -1,0 +1,64 @@
+{
+ "mod": "light_bulb_addon_create_crafts_and__addions",
+ "about": "Large crafting patterns for light_bulb_addon_create_crafts_and__addions. Run tools/progression/big_recipes.py to generate hand and powered recipes.",
+ "recipes": [
+  {
+   "item": "light_bulb_addon_create_crafts_and__addions:transformer_box",
+   "id": "light_bulb_addon_create_crafts_and__addions:transformer_box",
+   "category": "building",
+   "pattern": [
+    "S  S",
+    "SWWS",
+    "CBC ",
+    " SS "
+   ],
+   "key": {
+    "B": "#c:storage_blocks/redstone",
+    "C": "#c:storage_blocks/copper",
+    "S": "#c:plates/steel",
+    "W": "#c:wires/copper"
+   },
+   "why": "Carry two copper windings past the redstone control under a vented steel cover."
+  },
+  {
+   "item": "light_bulb_addon_create_crafts_and__addions:power_meter",
+   "id": "light_bulb_addon_create_crafts_and__addions:power_meter",
+   "category": "redstone",
+   "pattern": [
+    " DD ",
+    "SWEW",
+    "SSCS",
+    " TT "
+   ],
+   "key": {
+    "C": "create:stockpile_switch",
+    "D": "#c:glass_panes/colorless",
+    "E": "create:electron_tube",
+    "S": "#c:plates/iron",
+    "W": "#c:wires/copper",
+    "T": "#c:screws"
+   },
+   "why": "A wide window covers the tube and current leads. Seat the switch in the iron base."
+  },
+  {
+   "item": "light_bulb_addon_create_crafts_and__addions:transfer_switch",
+   "id": "light_bulb_addon_create_crafts_and__addions:transfer_switch",
+   "category": "redstone",
+   "pattern": [
+    "W  W",
+    "LCRL",
+    "ISRI",
+    " I  "
+   ],
+   "key": {
+    "C": "create:stockpile_switch",
+    "I": "#c:plates/iron",
+    "L": "minecraft:lever",
+    "R": "#c:dusts/redstone",
+    "W": "#c:wires/copper",
+    "S": "#c:screws"
+   },
+   "why": "Flank the contacts with two levers. A screw holds the iron foot between the separate redstone feeds."
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "tag": "c:ingots/draconium"
+    },
+    "B": {
+      "item": "draconicevolution:energy_core_stabilizer"
+    },
+    "C": {
+      "item": "draconicevolution:draconium_core"
+    },
+    "D": {
+      "item": "exile_core:arcana_bench"
+    },
+    "G": {
+      "tag": "c:glass_blocks/crystal"
+    },
+    "W": {
+      "tag": "c:wires/copper"
+    }
+  },
+  "pattern": [
+    "  BG  ",
+    " W  W ",
+    "ACDWCA",
+    " AWCA "
+  ],
+  "result": {
+    "count": 1,
+    "id": "draconicevolution:energy_transfuser"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "draconicevolution"
+    }
+  ]
+}

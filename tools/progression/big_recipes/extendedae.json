@@ -19,6 +19,44 @@
     "M": "extendedae:machine_frame"
    },
    "why": "A concurrent processor drives the assembler's frame (6x3, Act 8)."
+  },
+  {
+   "item": "extendedae:ingredient_buffer",
+   "id": "extendedae:ingredient_buffer",
+   "pattern": [
+    "I K I",
+    " F F ",
+    "G   G",
+    " F F ",
+    "I K I"
+   ],
+   "key": {
+    "G": "ae2:quartz_glass",
+    "I": "#c:plates/iron",
+    "K": "ae2:cell_component_1k",
+    "F": "ae2:quartz_fiber"
+   },
+   "why": "Set the two storage components above and below an open ingredient bay. Four fibres connect their contacts behind the glass sides."
+  },
+  {
+   "item": "extendedae:assembler_matrix_frame",
+   "id": "extendedae:assembler_matrix_frame",
+   "pattern": [
+    "Q LL Q",
+    " R  R ",
+    "  MS  ",
+    "  SS  ",
+    " R  R ",
+    "Q LL Q"
+   ],
+   "key": {
+    "L": "minecraft:lapis_lazuli",
+    "M": "extendedae:machine_frame",
+    "Q": "#c:gems/quartz",
+    "R": "#c:rods/steel",
+    "S": "#c:screws"
+   },
+   "why": "Fasten the pattern bus between lapis signal rails. Tie the quartz corners to the centre with diagonal steel stays."
   }
  ]
 }

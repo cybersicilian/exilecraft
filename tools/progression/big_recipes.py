@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Big-grid recipes (#700): key items rewritten into 4x4 to 6x6 patterns, one spec per mod.
+"""Big-grid recipes (#700): key items rewritten into 4x4 to 6x6 patterns, grouped by mod.
 
     python3 tools/progression/big_recipes.py                  # write recipes, rule file and ledger rows from the specs
     python3 tools/progression/big_recipes.py --check [--index DIR]   # validate the specs and the written files
 
-Specs live in tools/progression/big_recipes/<mod>.json:
+Specs live in tools/progression/big_recipes/<mod>[_<family>].json:
     {"mod": "create", "about": "...", "recipes": [
         {"item": "create:mechanical_arm", "id": "create:crafting/kinetics/mechanical_arm",
          "pattern": ["...."], "key": {"A": "create:andesite_alloy", "B": "#c:plates/brass", "C": ["a:x", "#b:y"]},
@@ -13,14 +13,18 @@ A key value is an item id, a `#tag`, or a list of those (any of them). `count` d
 `"fork": true` marks an item only our fork of its mod registers (mods/oritech, #1104): both written recipes then also
 carry a `neoforge:item_exists` condition on it, so they load quietly while the pack ships the upstream jar (#1414).
 
+Use `requires` for extra mod ids and `conditions` for NeoForge predicates shared by the hand and powered routes.
+A second ingredient bill for the same output must name the primary recipe id in `alternate_of`. Both bills
+must make the same count on the same ring. A conversion that needs the completed item can stay small.
+
 For each recipe the generator writes
   - datapacks/exile-progression/data/<ns>/recipe/<path>.json: the mod's own recipe id, now `exile_core:shaped`, so the
-    jar's 3x3 is replaced (Exile Core picks the station from the ring: 4 workbench, 5 engineering bench, 6 grand
+    jar's small recipe is replaced (Exile Core picks the station from the ring: 4 workbench, 5 engineering bench, 6 grand
     assembly table);
   - datapacks/exile-progression/data/exile_core/recipe/mechanical/<item mod>/<path>.json: the same shape as Create
     mechanical crafting at base cost (loads only with Create and the item's mod);
   - datapacks/exile-progression/data/exile_core/exile/recipe_rules/big_grid.json: the `remove` ids (other 3x3
-    recipes that still make a retooled item: alternates and mirrors), so each item has one recipe;
+    recipes that still make a retooled item, including redundant mirrors);
   - the item's ledger row: station set to the ring's station, notes gain `ring N recipe (#700)`.
 
 The ring (max of width and height) follows the item's act (ledger): Acts 2-4 ring 4, 5-7 ring 5, 8+ ring 6.
@@ -109,14 +113,16 @@ def mods_needed(r):
         for x in labels(v):
             if not x.startswith("#"):
                 need.add(x.split(":")[0])
-    return sorted(need - always)
+    return sorted((need - always) | set(r.get("requires", [])))
 
 
 def conditions(mods, r=None):
-    """mod_loaded for each mod, and item_exists on the result when the spec marks it fork-only (#1414)."""
+    """Include optional integrations and the fork-only result check (#1414) on both routes."""
     out = [{"type": "neoforge:mod_loaded", "modid": m} for m in mods]
     if r is not None and r.get("fork"):
         out.append({"type": "neoforge:item_exists", "item": r["item"]})
+    if r is not None:
+        out.extend(r.get("conditions", []))
     return out
 
 
@@ -124,9 +130,9 @@ def build_override(r):
     out = {"type": TYPE, "category": r.get("category", "misc"),
            "key": {k: ingredient(v) for k, v in sorted(r["key"].items())},
            "pattern": r["pattern"], "result": {"count": r.get("count", 1), "id": r["item"]}}
-    mods = mods_needed(r)
-    if mods:
-        out["neoforge:conditions"] = conditions(mods, r)
+    guards = conditions(mods_needed(r), r)
+    if guards:
+        out["neoforge:conditions"] = guards
     return out
 
 
@@ -271,6 +277,17 @@ def jar_recipes(idxdir, ids):
     return out
 
 
+def alternate_error(r, primary):
+    """Every route to one item uses the same batch size and grid tier."""
+    if not primary or primary.get("alternate_of") or primary["item"] != r["item"]:
+        return "alternate_of must name a primary recipe for this item"
+    if primary.get("count", 1) != r.get("count", 1):
+        return "different batch size from primary recipe"
+    if ring_of(primary["pattern"]) != ring_of(r["pattern"]):
+        return "different ring from primary recipe"
+    return None
+
+
 def check(specs, idxdir):
     """Without a content index (CI) only what needs none is checked: shapes, rings against the ledger's exact rows,
     the recipe rules, the written files and the ledger rows."""
@@ -326,6 +343,7 @@ def check(specs, idxdir):
             for o in set(outs) & targets:
                 makers.setdefault(o, []).append((rid, j.get("type")))
 
+    by_id = {r["id"]: r for r in specs if r.get("id") and r.get("item") and r.get("pattern")}
     seen_ids, seen_items = {}, {}
     for r in specs:
         where = f"{r['_file']}: {r.get('item')}"
@@ -336,9 +354,15 @@ def check(specs, idxdir):
             continue
         if r["id"] in seen_ids:
             errors.append(f"{where}: recipe id {r['id']} also in {seen_ids[r['id']]}")
-        if r["item"] in seen_items:
+        seen_ids[r["id"]] = where
+        if "alternate_of" in r:
+            problem = alternate_error(r, by_id.get(r["alternate_of"]))
+            if problem:
+                errors.append(f"{where}: {problem}")
+        elif r["item"] in seen_items:
             errors.append(f"{where}: item also retooled in {seen_items[r['item']]}")
-        seen_ids[r["id"]], seen_items[r["item"]] = where, where
+        else:
+            seen_items[r["item"]] = where
         pat, key = r["pattern"], r["key"]
         width = len(pat[0])
         if len(pat) > MAX or any(len(row) > MAX for row in pat):
@@ -390,7 +414,7 @@ def check(specs, idxdir):
         # other crafting recipes that still make it
         removed = set(r.get("remove", []))
         for rid, typ in makers.get(r["item"], ()):
-            if rid != r["id"] and rid not in removed:
+            if rid not in by_id and rid not in removed:
                 warns.append(f"{where}: {rid} ({typ}) still makes it")
         if isinstance(jar, dict) and isinstance(jar.get("key"), dict) and len(key) <= len(jar["key"]):
             warns.append(f"{where}: {len(key)} distinct parts, the jar's recipe had {len(jar['key'])}")

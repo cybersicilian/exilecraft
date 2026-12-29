@@ -1,0 +1,78 @@
+{
+ "mod": "aeroworks",
+ "about": "Large crafting patterns for aeroworks. Run tools/progression/big_recipes.py to generate hand and powered recipes.",
+ "recipes": [
+  {
+   "item": "aeroworks:mechanical_servo",
+   "id": "aeroworks:mechanical_servo",
+   "pattern": [
+    " A  ",
+    "DBSD",
+    " CW "
+   ],
+   "key": {
+    "A": "create:precision_mechanism",
+    "B": "create:sequenced_gearshift",
+    "C": "create:electron_tube",
+    "D": "#c:ingots/brass",
+    "S": "create:shaft",
+    "W": "#c:wires/copper"
+   },
+   "why": "Link the sequential gearshift to an output shaft between brass cheeks. Wire the tube to the precision mechanism."
+  },
+  {
+   "item": "aeroworks:stepper_servo",
+   "id": "aeroworks:stepper_servo",
+   "pattern": [
+    " A  ",
+    "BCSB",
+    " DW "
+   ],
+   "key": {
+    "A": "create:precision_mechanism",
+    "B": "create:sequenced_gearshift",
+    "C": "#c:ingots/brass",
+    "D": "create:electron_tube",
+    "S": "create:shaft",
+    "W": "#c:wires/copper"
+   },
+   "why": "Two gearshifts step a common output shaft. A wired tube selects the stepping sequence."
+  },
+  {
+   "item": "aeroworks:control_desk",
+   "id": "aeroworks:control_desk",
+   "pattern": [
+    "TA P",
+    "IBCI",
+    " W W"
+   ],
+   "key": {
+    "A": "create:redstone_link",
+    "B": "create:brass_casing",
+    "C": "create:electron_tube",
+    "P": "create:precision_mechanism",
+    "T": "create:transmitter",
+    "I": "#c:plates/iron",
+    "W": "#c:wires/copper"
+   },
+   "why": "The transmitter and link sit along the upper console, above the casing, indicator tube and twin control leads."
+  },
+  {
+   "item": "aeroworks:gyroscope",
+   "id": "aeroworks:gyroscope",
+   "pattern": [
+    "  G  ",
+    "B F B",
+    " RSR "
+   ],
+   "key": {
+    "F": "create:flywheel",
+    "G": "simulated:gimbal_sensor",
+    "B": "create:mechanical_bearing",
+    "R": "#c:rods/iron",
+    "S": "create:shaft"
+   },
+   "why": "Suspend the flywheel on opposing bearings, with a gimbal sensor above the shaft and braced feet below."
+  }
+ ]
+}

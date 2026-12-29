@@ -1,0 +1,48 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:nether_star"
+    },
+    "G": {
+      "tag": "c:glass_blocks"
+    },
+    "L": {
+      "tag": "c:ingots/lead"
+    },
+    "P": {
+      "tag": "c:ingots/platinum"
+    },
+    "S": {
+      "tag": "c:ingots/steel"
+    },
+    "W": {
+      "tag": "c:wires/copper"
+    }
+  },
+  "pattern": [
+    "L GG L",
+    " S  S ",
+    "P WW P",
+    " WBGW ",
+    " S  S ",
+    "L    L"
+  ],
+  "result": {
+    "count": 1,
+    "id": "hbm:icf"
+  },
+  "show_notification": false,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "hbm"
+    }
+  ]
+}

@@ -868,7 +868,7 @@
       "change": "keep",
       "skill": "summoning",
       "level": 5,
-      "station": "minecraft:crafting_table"
+      "station": "exile:engineering_bench"
     },
     {
       "id": "modulargolems:golem_workbench_simple",

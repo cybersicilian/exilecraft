@@ -504,7 +504,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 30,
-      "station": "exile:masonry_table"
+      "station": "exile:engineering_bench"
     },
     {
       "id": "immersiveengineering:blueprint",
@@ -2007,7 +2007,7 @@
       "change": "gate",
       "skill": "engineering",
       "level": 65,
-      "station": "exile:workbench"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "immersiveengineering:redstone_state_cell",
@@ -3295,7 +3295,7 @@
       "change": "gate",
       "skill": "engineering",
       "level": 65,
-      "station": "exile:engineering_bench"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "immersiveengineering:treated_catwalk",

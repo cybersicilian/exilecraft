@@ -186,3 +186,6 @@ iceandfire,iceandfire:banner_pattern_troll,Banner pattern (troll),item,3,Paper a
 iceandfire,iceandfire:banner_pattern_weezer,,item,-,Cut,,,,cut,datapack,nothing (a joke pattern),"Its one recipe needs the cut Weezer disc: recipe removed (weave_holes.json, #1368)"
 iceandfire,iceandfire:bestiary,Bestiary,item,0,The Ledger's Bestiary replaces its guide book,,,,hide,datapack,,Guide books are hidden
 iceandfire,iceandfire:manuscript,Manuscript,item,0,Loot,,,,keep,none,,
+iceandfire,iceandfire:dragonforge_fire_core_disabled,Dragonforge Fire Core,block,8,"Eight fire forge bricks, a kiln hatch and a fitted ember throat",exile:grand_assembly_table,,,recipe,datapack,,ring 6 recipe (#700)
+iceandfire,iceandfire:dragonforge_ice_core_disabled,Dragonforge Ice Core,block,8,"Eight ice forge bricks, a kiln hatch and a fitted frost throat",exile:grand_assembly_table,,,recipe,datapack,,ring 6 recipe (#700)
+iceandfire,iceandfire:dragonforge_lightning_core_disabled,Dragonforge Lightning Core,block,8,"Eight lightning forge bricks, a kiln hatch and a fitted storm throat",exile:grand_assembly_table,,,recipe,datapack,,ring 6 recipe (#700)

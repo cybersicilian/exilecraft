@@ -1,6 +1,16 @@
 {
+  "type": "exile_core:shaped",
   "category": "misc",
   "key": {
+    "P": {
+      "tag": "c:plates/steel"
+    },
+    "V": {
+      "tag": "immersiveengineering:connector_insulator"
+    },
+    "W": {
+      "tag": "c:wires/copper"
+    },
     "b": {
       "item": "immersiveengineering:coil_hv"
     },
@@ -18,15 +28,15 @@
     }
   },
   "pattern": [
-    "mh",
-    "eb",
-    "ii"
+    "m    h",
+    " V  V ",
+    " WbeW ",
+    " iPPi "
   ],
   "result": {
     "count": 1,
     "id": "immersiveengineering:transformer_hv"
   },
-  "type": "minecraft:crafting_shaped",
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",

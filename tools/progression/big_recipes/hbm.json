@@ -1,0 +1,133 @@
+{
+ "mod": "hbm",
+ "about": "Large crafting patterns for hbm. Run tools/progression/big_recipes.py to generate hand and powered recipes.",
+ "recipes": [
+  {
+   "item": "hbm:purex",
+   "id": "hbm:cycle/purex",
+   "pattern": [
+    " SGGS ",
+    "PCBSCP",
+    " S  S "
+   ],
+   "key": {
+    "B": "exile_core:cauldron",
+    "C": "#c:ingots/copper",
+    "G": "#c:glass_blocks",
+    "S": "#c:ingots/steel",
+    "P": "create:fluid_pipe"
+   },
+   "why": "Mount a cauldron under a double window. Side pipes meet the copper collars between the steel posts."
+  },
+  {
+   "item": "hbm:rtg",
+   "id": "hbm:cycle/rtg",
+   "pattern": [
+    " LCCL ",
+    "W S  W",
+    " LCCL "
+   ],
+   "key": {
+    "C": "#c:ingots/copper",
+    "L": "#c:ingots/lead",
+    "S": "#c:ingots/steel",
+    "W": "#c:wires/copper"
+   },
+   "why": "Fit copper contacts to opposite faces of the steel case. Two leads leave the protected frame."
+  },
+  {
+   "item": "hbm:rbmk_console",
+   "id": "hbm:rbmk/console",
+   "pattern": [
+    "SGGGGS",
+    " RC R ",
+    " WSW  ",
+    " S  S "
+   ],
+   "key": {
+    "C": "create:stockpile_switch",
+    "G": "#c:glass_panes",
+    "R": "minecraft:redstone",
+    "S": "#c:ingots/steel",
+    "W": "#c:wires/copper"
+   },
+   "why": "Set a broad instrument window over the stockpile switch. A pair of leads runs down to the separated console feet."
+  },
+  {
+   "item": "hbm:rbmk_cooling_tower",
+   "id": "hbm:rbmk/cooling_tower",
+   "pattern": [
+    "S   S",
+    " S S ",
+    "  B  ",
+    " Q Q ",
+    "  P  ",
+    "S   S"
+   ],
+   "key": {
+    "B": "minecraft:bucket",
+    "P": "create:mechanical_piston",
+    "S": "#c:ingots/steel",
+    "Q": "create:fluid_pipe"
+   },
+   "why": "Flare the top of a tall steel tower above the cooling pipes. Fit the piston beneath the bucket between the tower feet."
+  },
+  {
+   "item": "hbm:rbmk_crane",
+   "id": "hbm:rbmk/crane",
+   "pattern": [
+    "SSSSSS",
+    "P A  P",
+    "S H  S"
+   ],
+   "key": {
+    "H": "minecraft:hopper",
+    "P": "create:mechanical_piston",
+    "S": "#c:ingots/steel",
+    "A": "create:rope_pulley"
+   },
+   "why": "A full-width steel beam carries a hoist over the hopper. Pistons move the carriage between uprights."
+  },
+  {
+   "item": "hbm:silex",
+   "id": "hbm:laser/silex",
+   "pattern": [
+    " G ",
+    " G ",
+    "PAP",
+    "C C",
+    "S S",
+    "SSS"
+   ],
+   "key": {
+    "A": "#c:gems/amethyst",
+    "C": "#c:ingots/copper",
+    "G": "#c:glass_blocks",
+    "S": "#c:ingots/steel",
+    "P": "#c:plates/silver"
+   },
+   "why": "Align two windows over an amethyst crystal between silver reflectors. Fit paired copper contacts above the steel bed."
+  },
+  {
+   "item": "hbm:icf",
+   "id": "hbm:laser/icf",
+   "pattern": [
+    "L GG L",
+    " S  S ",
+    "P WW P",
+    " WBGW ",
+    " S  S ",
+    "L    L"
+   ],
+   "key": {
+    "B": "minecraft:nether_star",
+    "G": "#c:glass_blocks",
+    "L": "#c:ingots/lead",
+    "P": "#c:ingots/platinum",
+    "S": "#c:ingots/steel",
+    "W": "#c:wires/copper"
+   },
+   "why": "Seat a star beside a window at the focus of the chamber. Copper leads run between platinum contacts inside a steel frame with lead corners."
+  }
+ ]
+}

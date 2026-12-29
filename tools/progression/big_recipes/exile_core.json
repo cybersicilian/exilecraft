@@ -1,0 +1,170 @@
+{
+ "mod": "exile_core",
+ "about": "Large crafting patterns for exile_core. Run tools/progression/big_recipes.py to generate hand and powered recipes.",
+ "recipes": [
+  {
+   "item": "exile_core:factory_controller",
+   "id": "exile_core:factory_controller",
+   "requires": [
+    "exile_core"
+   ],
+   "pattern": [
+    "I PP I",
+    " W  W ",
+    "BRD RB",
+    " R  R ",
+    "I    I"
+   ],
+   "key": {
+    "B": "create:precision_mechanism",
+    "D": "minecraft:iron_door",
+    "I": "#c:plates/iron",
+    "P": "#c:ingots/prometheum",
+    "W": "#c:wires/copper",
+    "R": "#c:rods/steel"
+   },
+   "why": "Carry two precision drives on steel rails at the sides of the factory door. Prometheum contacts bridge the top of the frame."
+  },
+  {
+   "item": "exile_core:factory_port",
+   "id": "exile_core:factory_port",
+   "requires": [
+    "exile_core"
+   ],
+   "count": 2,
+   "pattern": [
+    " I  I ",
+    "BPHFPB",
+    " S  S "
+   ],
+   "key": {
+    "B": "#c:plates/brass",
+    "H": "minecraft:hopper",
+    "I": "#c:plates/iron",
+    "P": "create:fluid_pipe",
+    "S": "#c:screws",
+    "F": "create:brass_funnel"
+   },
+   "why": "Join a hopper and a brass funnel between the two pipe mouths. Lock the outer collars in place to make a pair of ports."
+  },
+  {
+   "item": "exile_core:resonance_theodolite",
+   "id": "exile_core:survey/resonance_theodolite",
+   "category": "equipment",
+   "pattern": [
+    "E D E",
+    "BGRGB",
+    " S S ",
+    "W   W"
+   ],
+   "key": {
+    "B": "#c:ingots/brass",
+    "D": "#c:gems/diamond",
+    "E": "#c:nuggets/electrum",
+    "R": "exile_core:resonance_cell",
+    "W": "#c:rods/wooden",
+    "G": "#c:glass_blocks/crystal",
+    "S": "#c:screws"
+   },
+   "why": "Line up the diamond between electrum sights. A pair of crystal lenses flanks the resonance cell above the folding stand."
+  },
+  {
+   "item": "exile_core:geiger_counter",
+   "id": "exile_core:geiger_counter",
+   "requires": [
+    "exile_core"
+   ],
+   "category": "equipment",
+   "pattern": [
+    " G ",
+    "BGB",
+    " P ",
+    "W W",
+    "B B",
+    "R R"
+   ],
+   "key": {
+    "B": "#c:plates/brass",
+    "G": "#c:glass_panes",
+    "P": "oritech:processing_unit",
+    "W": "#c:wires/copper",
+    "R": "#c:rods/copper"
+   },
+   "why": "Mount a tall gauge in a brass frame. The processor sends two leads down to exposed sensing rods."
+  },
+  {
+   "item": "exile_core:neural_jack",
+   "id": "exile_core:neural_jack",
+   "category": "equipment",
+   "pattern": [
+    " mmm ",
+    "wWqWu",
+    "f   f"
+   ],
+   "key": {
+    "f": "ae2:fluix_glass_cable",
+    "m": "cyberspace:graphene_mesh",
+    "q": "cyberspace:quantum_core",
+    "w": "ae2:annihilation_core",
+    "W": "#c:wires/copper",
+    "u": "ae2:formation_core"
+   },
+   "why": "Bend a mesh band over the quantum core. A formation core and an annihilation core connect the headset to the terminal through fluix cables."
+  },
+  {
+   "item": "exile_core:cyberspace_store",
+   "id": "exile_core:cyberspace_store",
+   "pattern": [
+    "m q m",
+    "mFhFm",
+    "m c m"
+   ],
+   "key": {
+    "c": "ae2:cell_component_4k",
+    "h": "ae2:item_cell_housing",
+    "m": "cyberspace:graphene_mesh",
+    "q": "cyberspace:quantum_core",
+    "F": "ae2:quartz_fiber"
+   },
+   "why": "Run two fibres between the mesh rails. Align the core, housing and 4k component down the centre."
+  },
+  {
+   "item": "exile_core:carbide_drill_head",
+   "id": "exile_core:carbide_drill_head",
+   "pattern": [
+    " C ",
+    "CSC",
+    " S ",
+    "RGR",
+    " S ",
+    " H "
+   ],
+   "key": {
+    "C": "superbwarfare:cemented_carbide_ingot",
+    "H": "create:shaft",
+    "S": "#c:ingots/steel",
+    "G": "exile_core:steel_gear",
+    "R": "#c:rods/steel"
+   },
+   "why": "Set three carbide teeth around a steel wedge. Twin rods brace the gear that drives the head from its shaft."
+  },
+  {
+   "item": "exile_core:breaker",
+   "id": "exile_core:wiring/breaker",
+   "category": "redstone",
+   "pattern": [
+    "S L S",
+    "WPGPW",
+    "S   S"
+   ],
+   "key": {
+    "L": "minecraft:lever",
+    "P": "#c:plates/plastic",
+    "S": "#c:plates/steel",
+    "W": "#c:wires/copper",
+    "G": "#c:plates/brass"
+   },
+   "why": "Use a lever to open the gap between insulated contacts. A brass joint carries the arm above the two feet."
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "tag": "c:storage_blocks/lapis"
+    },
+    "B": {
+      "tag": "c:gems/diamond"
+    },
+    "C": {
+      "item": "draconicevolution:draconium_core"
+    },
+    "G": {
+      "tag": "c:glass_blocks/crystal"
+    },
+    "P": {
+      "tag": "c:rods/steel"
+    },
+    "W": {
+      "tag": "c:wires/copper"
+    }
+  },
+  "pattern": [
+    " ABBA ",
+    " P  P ",
+    "W CG W",
+    "W    W",
+    " P  P ",
+    " ABBA "
+  ],
+  "result": {
+    "count": 1,
+    "id": "draconicevolution:crafting_core"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "draconicevolution"
+    }
+  ]
+}

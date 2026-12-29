@@ -36,7 +36,7 @@ superbwarfare,superbwarfare:buckshot,Buckshot,item,-,cut,,,,cut,datapack,Iron's 
 superbwarfare,superbwarfare:c4_bomb,C4,item,3,explosives and a clock,,engineering,,keep,none,,timed or set off by the detonator
 superbwarfare,superbwarfare:cannon_core,Cannon Core,item,5,steel and a precision mechanism,superbwarfare:vehicle_assembling_table,engineering,,recipe,datapack,,gun action swapped for Create's precision mechanism
 superbwarfare,superbwarfare:cast_no_shadows,Cast No Shadows,item,-,cut,,,,cut,datapack,"gun modifiers seated at the gunsmith's vise (docs/warfare.md, Perks)",perk
-superbwarfare,superbwarfare:catapult_controller,Catapult Controller,block,9,"the assembling table, Engineering 65",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
+superbwarfare,superbwarfare:catapult_controller,Catapult Controller,block,9,A wired stockpile switch inside an iron plate frame,exile:grand_assembly_table,engineering,,keep,none,,vehicles are Act 9 and 10; ring 6 recipe (#700)
 superbwarfare,superbwarfare:catapult_shuttle,Catapult Shuttle,item,9,"the assembling table, Engineering 65",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
 superbwarfare,superbwarfare:cell,Cell,item,3,"redstone, gold and iron",,engineering,,keep,none,,
 superbwarfare,superbwarfare:cemented_carbide_action,Cemented Carbide Action,item,-,cut,,,,cut,datapack,"Exile Tinkers barrel, lock and stock",gun parts for cut guns
@@ -51,7 +51,7 @@ superbwarfare,superbwarfare:cemented_carbide_shovel,Cemented Carbide Shovel,item
 superbwarfare,superbwarfare:cemented_carbide_spring,Cemented Carbide Spring,item,-,cut,,,,cut,datapack,"Exile Tinkers barrel, lock and stock",gun parts for cut guns
 superbwarfare,superbwarfare:cemented_carbide_sword,Cemented Carbide Sword,item,-,cut,,,,cut,datapack,Tinkers tools and weapons,gear rule
 superbwarfare,superbwarfare:cemented_carbide_trigger,Cemented Carbide Trigger,item,-,cut,,,,cut,datapack,"Exile Tinkers barrel, lock and stock",gun parts for cut guns
-superbwarfare,superbwarfare:charging_station,Charging Station,block,7,a blast furnace and cells,superbwarfare:vehicle_assembling_table,engineering,,keep,none,,relays FE to towers and vehicles in range; its fuel burner is off
+superbwarfare,superbwarfare:charging_station,Charging Station,block,7,A blast furnace between cells and wired copper plates,exile:engineering_bench,engineering,,keep,none,,relays FE to towers and vehicles in range; its fuel burner is off; ring 5 recipe (#700)
 superbwarfare,superbwarfare:claymore_mine,Claymore,item,3,a tripwire hook and explosives,,engineering,,keep,none,,directional mine: the gate trap
 superbwarfare,superbwarfare:cm_head,Cluster Munitions Warhead,item,4,its recipe,superbwarfare:vehicle_assembling_table,engineering,,keep,none,,
 superbwarfare,superbwarfare:coal_iron_powder,Coal-Iron Powder,item,4,one item: alloyed:steel_ingot,superbwarfare:vehicle_assembling_table,,,merge,datapack,alloyed:steel_ingot,one item per material (Almost Unified)
@@ -171,7 +171,7 @@ superbwarfare,superbwarfare:large_shell_cm,Large Caliber Cluster Munitions Shell
 superbwarfare,superbwarfare:large_shell_gs,Large Caliber Grapeshot Shell,item,9,"the assembling table, Engineering 65",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
 superbwarfare,superbwarfare:large_shell_he,Large Caliber High Explosive Shell,item,9,"the assembling table, Engineering 65",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
 superbwarfare,superbwarfare:large_shell_wp,Large Caliber White Phosphorus Shell,item,9,"the assembling table, Engineering 65",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
-superbwarfare,superbwarfare:laser_unit,Laser Unit,item,9,"diamond, steel, amethyst",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,verb: the emitter: nine build the Wave-Force Tower and thirty-two the Annihilator at the assembling table; the Wave-Force tower's and Annihilator's emitter
+superbwarfare,superbwarfare:laser_unit,Laser Unit,item,9,"diamond, steel, amethyst",exile:grand_assembly_table,engineering,,keep,none,,verb: the emitter: nine build the Wave-Force Tower and thirty-two the Annihilator at the assembling table; the Wave-Force tower's and Annihilator's emitter; ring 6 recipe (#700)
 superbwarfare,superbwarfare:lead_block,Lead Block,block,2,one item: chemlib:lead_metal_block,,,,merge,datapack,chemlib:lead_metal_block,one item per material (Almost Unified)
 superbwarfare,superbwarfare:lead_ingot,Lead Ingot,item,2,one item: chemlib:lead_ingot,,,,merge,datapack,chemlib:lead_ingot,one item per material (Almost Unified)
 superbwarfare,superbwarfare:legendary_blueprint_data_chip,Legendary Blueprint Data Chip,item,-,cut,,,,cut,datapack,Exile Tinkers gun plans and the act ladder,"blueprint research and loot packs: plans, not drops, set what can be built"

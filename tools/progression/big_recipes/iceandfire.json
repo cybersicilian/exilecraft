@@ -1,0 +1,69 @@
+{
+ "mod": "iceandfire",
+ "about": "Large crafting patterns for iceandfire. Run tools/progression/big_recipes.py to generate hand and powered recipes.",
+ "recipes": [
+  {
+   "item": "iceandfire:dragonforge_fire_core_disabled",
+   "id": "iceandfire:dragonforge_fire_core_disabled",
+   "category": "building",
+   "pattern": [
+    " BBBB ",
+    "S    S",
+    "B HV B",
+    "S    S",
+    "P    P",
+    " SBBS "
+   ],
+   "key": {
+    "B": "iceandfire:dragonforge_fire_brick",
+    "H": "iceandfire:fire_dragon_heart",
+    "S": "#c:rods/steel",
+    "V": "exile_core:kiln_hatch",
+    "P": "#c:plates/steel"
+   },
+   "why": "Frame the fire heart with eight matching forge bricks. Brace the opening with steel stays and leave a hatch beside the fitted heart."
+  },
+  {
+   "item": "iceandfire:dragonforge_ice_core_disabled",
+   "id": "iceandfire:dragonforge_ice_core_disabled",
+   "category": "building",
+   "pattern": [
+    " BBBB ",
+    "S    S",
+    "B HV B",
+    "S    S",
+    "P    P",
+    " SBBS "
+   ],
+   "key": {
+    "B": "iceandfire:dragonforge_ice_brick",
+    "H": "iceandfire:ice_dragon_heart",
+    "S": "#c:rods/steel",
+    "V": "exile_core:kiln_hatch",
+    "P": "#c:plates/steel"
+   },
+   "why": "Frame the ice heart with eight matching forge bricks. Brace the opening with steel stays and leave a hatch beside the fitted heart."
+  },
+  {
+   "item": "iceandfire:dragonforge_lightning_core_disabled",
+   "id": "iceandfire:dragonforge_lightning_core_disabled",
+   "category": "building",
+   "pattern": [
+    " BBBB ",
+    "S    S",
+    "B HV B",
+    "S    S",
+    "P    P",
+    " SBBS "
+   ],
+   "key": {
+    "B": "iceandfire:dragonforge_lightning_brick",
+    "H": "iceandfire:lightning_dragon_heart",
+    "S": "#c:rods/steel",
+    "V": "exile_core:kiln_hatch",
+    "P": "#c:plates/steel"
+   },
+   "why": "Frame the lightning heart with eight matching forge bricks. Brace the opening with steel stays and leave a hatch beside the fitted heart."
+  }
+ ]
+}

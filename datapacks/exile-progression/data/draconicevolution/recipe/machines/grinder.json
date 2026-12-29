@@ -1,0 +1,46 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "tag": "c:plates/iron"
+    },
+    "B": {
+      "tag": "c:ingots/draconium"
+    },
+    "C": {
+      "item": "create:mechanical_saw"
+    },
+    "D": {
+      "item": "draconicevolution:wyvern_energy_core"
+    },
+    "E": {
+      "tag": "minecraft:skulls"
+    },
+    "G": {
+      "item": "exile_core:steel_gear"
+    },
+    "S": {
+      "item": "create:shaft"
+    }
+  },
+  "pattern": [
+    " AB A ",
+    "CSDGSC",
+    " A EA "
+  ],
+  "result": {
+    "count": 1,
+    "id": "draconicevolution:grinder"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "draconicevolution"
+    }
+  ]
+}

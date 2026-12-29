@@ -37,9 +37,10 @@ import recipe_rules  # noqa: E402
 from recipe_stations import StationModel, Unifier  # noqa: E402
 
 RULE_FILE = os.path.join(REPO, "datapacks/exile-progression/data/exile_core/exile/recipe_rules/duplicates.json")
+# Like the server, apply pack overrides last, including overrides of our locally built mods.
 OUR_ROOTS = sorted(set(glob.glob(os.path.join(REPO, "mods/*/src/*/resources/data")))
-                   - set(glob.glob(os.path.join(REPO, "mods/*/src/generated-1.20*/resources/data")))
-                   | set(glob.glob(os.path.join(REPO, "datapacks/*/data"))))
+                   - set(glob.glob(os.path.join(REPO, "mods/*/src/generated-1.20*/resources/data"))))
+OUR_ROOTS += sorted(glob.glob(os.path.join(REPO, "datapacks/*/data")))
 # Types worked somewhere other than the crafting table, though their JSON carries a pattern and key.
 NOT_GRID = {"create:mechanical_crafting", "create_jetpack:copy_components_mechanical_crafting",
             "alloyed:forging_shaped", "twilightforest:uncrafting", "farm_and_charm:crafting_bowl",

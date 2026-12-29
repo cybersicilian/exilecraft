@@ -1,6 +1,13 @@
 {
+  "type": "exile_core:shaped",
   "category": "misc",
   "key": {
+    "G": {
+      "item": "create:brass_funnel"
+    },
+    "S": {
+      "tag": "c:rods/iron"
+    },
     "i": {
       "item": "oritech:reactor_wall"
     },
@@ -9,19 +16,28 @@
     },
     "r": {
       "item": "minecraft:hopper"
-    },
-    "t": {
-      "item": "minecraft:hopper"
     }
   },
   "pattern": [
-    " t ",
+    " r ",
     "rrr",
-    "oio"
+    "o o",
+    "G G",
+    " i ",
+    "S S"
   ],
   "result": {
     "count": 1,
     "id": "oritech:reactor_fuel_port"
   },
-  "type": "minecraft:crafting_shaped"
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    }
+  ]
 }

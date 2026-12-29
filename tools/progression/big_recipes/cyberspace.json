@@ -1,0 +1,80 @@
+{
+ "mod": "cyberspace",
+ "about": "Large crafting patterns for cyberspace. Run tools/progression/big_recipes.py to generate hand and powered recipes.",
+ "recipes": [
+  {
+   "item": "cyberspace:quantum_core",
+   "id": "cyberspace:quantum_core_recipe",
+   "pattern": [
+    "g l g",
+    "eFsFe",
+    "g c g"
+   ],
+   "key": {
+    "g": "cyberspace:graphene_mesh",
+    "l": "ae2:logic_processor",
+    "e": "ae2:engineering_processor",
+    "c": "ae2:calculation_processor",
+    "s": "cyberspace:synthetic_capsule",
+    "F": "ae2:quartz_fiber"
+   },
+   "why": "Connect the capsule to opposed engineering processors through fibre. Logic and calculation processors share the vertical bus."
+  },
+  {
+   "item": "cyberspace:virtual_machine_core",
+   "id": "cyberspace:virtual_machine_core_recipe",
+   "pattern": [
+    "i q i",
+    " W W ",
+    "q c q",
+    " WfW ",
+    "i q i"
+   ],
+   "key": {
+    "i": "cyberspace:graphene_coated_iron_ingot",
+    "q": "ae2:quartz_fiber",
+    "c": "cyberspace:quantum_core",
+    "f": "ae2:fluix_crystal",
+    "W": "#c:wires/copper"
+   },
+   "why": "Place the virtual bus over the fluix clock. Connect all four sides with quartz fibres and copper traces inside the graphene corners."
+  },
+  {
+   "item": "cyberspace:terminal",
+   "id": "cyberspace:terminal_recipe",
+   "pattern": [
+    "a b a",
+    "aGdGa",
+    "cWaWc",
+    "  e  "
+   ],
+   "key": {
+    "a": "cyberspace:graphene_coated_iron_ingot",
+    "b": "minecraft:redstone_torch",
+    "c": "minecraft:redstone",
+    "d": "minecraft:glass",
+    "e": "minecraft:copper_ingot",
+    "W": "#c:wires/copper",
+    "G": "#c:glass_blocks/cheap"
+   },
+   "why": "Fit an indicator above a three-piece screen. Put the power contact below the signal traces and copper leads."
+  },
+  {
+   "item": "cyberspace:mobile_terminal",
+   "id": "cyberspace:mobile_terminal_recipe",
+   "pattern": [
+    "  a  ",
+    "bWcWb",
+    " dbd "
+   ],
+   "key": {
+    "a": "minecraft:redstone_torch",
+    "b": "cyberspace:graphene_coated_iron_ingot",
+    "c": "cyberspace:quantum_core",
+    "d": "cyberspace:graphene_mesh",
+    "W": "#c:wires/copper"
+   },
+   "why": "Brace the portable core under its indicator. Connect two leads to the mesh-backed hand grips."
+  }
+ ]
+}

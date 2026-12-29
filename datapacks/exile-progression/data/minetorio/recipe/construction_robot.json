@@ -1,4 +1,35 @@
 {
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "create:super_glue"
+    },
+    "I": {
+      "tag": "c:plates/iron"
+    },
+    "L": {
+      "tag": "c:ingots/lithium"
+    },
+    "M": {
+      "item": "create:precision_mechanism"
+    },
+    "P": {
+      "item": "create:propeller"
+    },
+    "S": {
+      "item": "create:shaft"
+    }
+  },
+  "pattern": [
+    "P L P",
+    "SIMIS",
+    "  G  "
+  ],
+  "result": {
+    "count": 1,
+    "id": "minetorio:construction_robot"
+  },
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",
@@ -8,33 +39,5 @@
       "type": "neoforge:mod_loaded",
       "modid": "minetorio"
     }
-  ],
-  "type": "minecraft:crafting_shaped",
-  "category": "misc",
-  "pattern": [
-    "PLP",
-    "IMI",
-    " G "
-  ],
-  "key": {
-    "P": {
-      "item": "create:propeller"
-    },
-    "L": {
-      "tag": "c:ingots/lithium"
-    },
-    "I": {
-      "tag": "c:plates/iron"
-    },
-    "M": {
-      "item": "create:precision_mechanism"
-    },
-    "G": {
-      "item": "create:super_glue"
-    }
-  },
-  "result": {
-    "id": "minetorio:construction_robot",
-    "count": 1
-  }
+  ]
 }

@@ -73,6 +73,59 @@
     "R": "#c:dusts/redstone"
    },
    "why": "A drive mechanism and read tube in a wide iron case (4x3)."
+  },
+  {
+   "item": "computercraft:pocket_computer_normal",
+   "id": "computercraft:pocket_computer_normal",
+   "category": "redstone",
+   "pattern": [
+    "IGI",
+    "TET",
+    "W W",
+    "III"
+   ],
+   "key": {
+    "I": "#c:plates/iron",
+    "G": "#c:glass_panes",
+    "T": "#c:plates/tin",
+    "E": "create:electron_tube",
+    "W": "#c:wires/copper"
+   },
+   "why": "Set the tube behind a narrow glass screen. Tin side plates and copper leads fit between the iron ends of the handset."
+  },
+  {
+   "item": "computercraft:wireless_modem_normal",
+   "id": "computercraft:wireless_modem_normal",
+   "category": "redstone",
+   "pattern": [
+    "IWWI",
+    " TX ",
+    "IWWI"
+   ],
+   "key": {
+    "I": "#c:plates/iron",
+    "W": "#c:wires/copper",
+    "X": "#c:ender_pearls",
+    "T": "#c:plates/tin"
+   },
+   "why": "Stretch the aerial across both sides of a tin board. Fit an ender pearl in the remaining socket."
+  },
+  {
+   "item": "computercraft:wireless_modem_advanced",
+   "id": "computercraft:wireless_modem_advanced",
+   "category": "redstone",
+   "pattern": [
+    "IWWI",
+    " TY ",
+    "IWWI"
+   ],
+   "key": {
+    "I": "#c:plates/iron",
+    "W": "#c:wires/copper",
+    "Y": "minecraft:ender_eye",
+    "T": "#c:plates/tin"
+   },
+   "why": "Stretch the aerial across both sides of a tin board. Fit an eye of ender in the remaining socket."
   }
  ]
 }

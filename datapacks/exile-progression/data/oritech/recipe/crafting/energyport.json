@@ -1,6 +1,13 @@
 {
+  "type": "exile_core:shaped",
   "category": "misc",
   "key": {
+    "G": {
+      "tag": "c:screws"
+    },
+    "P": {
+      "tag": "c:plates/plastic"
+    },
     "i": {
       "item": "oritech:reactor_wall"
     },
@@ -16,14 +23,16 @@
   },
   "pattern": [
     " t ",
-    "rrr",
-    "oio"
+    "r r",
+    "oro",
+    "r r",
+    " i ",
+    "PGP"
   ],
   "result": {
     "count": 1,
     "id": "oritech:reactor_energy_port"
   },
-  "type": "minecraft:crafting_shaped",
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",

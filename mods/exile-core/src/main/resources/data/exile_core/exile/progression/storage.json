@@ -332,7 +332,7 @@
     {
       "id": "ae2:cell_workbench",
       "act": 7,
-      "change": "keep",
+      "change": "recipe",
       "skill": "engineering",
       "level": 46,
       "station": "exile:engineering_bench"
@@ -415,7 +415,7 @@
     {
       "id": "ae2:chest",
       "act": 7,
-      "change": "keep",
+      "change": "recipe",
       "skill": "engineering",
       "level": 46,
       "station": "exile:engineering_bench"
@@ -550,7 +550,7 @@
     {
       "id": "ae2:crafting_unit",
       "act": 7,
-      "change": "keep",
+      "change": "recipe",
       "skill": "engineering",
       "level": 46,
       "station": "exile:engineering_bench"
@@ -1156,7 +1156,7 @@
     {
       "id": "ae2:growth_accelerator",
       "act": 7,
-      "change": "keep",
+      "change": "recipe",
       "skill": "engineering",
       "level": 46,
       "station": "exile:engineering_bench"
@@ -1185,7 +1185,7 @@
     {
       "id": "ae2:interface",
       "act": 7,
-      "change": "keep",
+      "change": "recipe",
       "skill": "engineering",
       "level": 46,
       "station": "exile:engineering_bench"
@@ -1606,7 +1606,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 55,
-      "station": "exile:engineering_bench"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "ae2:monitor",
@@ -1750,11 +1750,11 @@
     },
     {
       "id": "ae2:pattern_access_terminal",
-      "act": 7,
-      "change": "keep",
+      "act": 8,
+      "change": "recipe",
       "skill": "engineering",
       "level": 46,
-      "station": "exile:engineering_bench"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "ae2:pattern_encoding_terminal",
@@ -2005,7 +2005,7 @@
       "change": "gate",
       "skill": "engineering",
       "level": 65,
-      "station": "exile:engineering_bench"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "ae2:quartz_block",
@@ -2500,10 +2500,10 @@
     {
       "id": "ae2:spatial_pylon",
       "act": 9,
-      "change": "keep",
+      "change": "recipe",
       "skill": "engineering",
       "level": 65,
-      "station": "exile:engineering_bench"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "ae2:spatial_storage_cell_128",
@@ -2684,7 +2684,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 65,
-      "station": "exile:engineering_bench"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "ae2:wireless_receiver",
@@ -2700,7 +2700,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 65,
-      "station": "exile:engineering_bench"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "ae2:wrapped_generic_stack",
@@ -2782,18 +2782,18 @@
     {
       "id": "ae2wtlib:wireless_pattern_access_terminal",
       "act": 9,
-      "change": "keep",
+      "change": "recipe",
       "skill": "engineering",
       "level": 65,
-      "station": "exile:engineering_bench"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "ae2wtlib:wireless_pattern_encoding_terminal",
       "act": 9,
-      "change": "keep",
+      "change": "recipe",
       "skill": "engineering",
       "level": 65,
-      "station": "exile:engineering_bench"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "ae2wtlib:wireless_universal_terminal",
@@ -2829,7 +2829,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 65,
-      "station": "exile:engineering_bench"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "exile_core:factory_port",
@@ -2837,7 +2837,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 65,
-      "station": "exile:engineering_bench"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "exile_core:factory_wall",
@@ -2898,10 +2898,10 @@
     {
       "id": "extendedae:assembler_matrix_frame",
       "act": 8,
-      "change": "keep",
+      "change": "recipe",
       "skill": "engineering",
       "level": 55,
-      "station": "exile:engineering_bench"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "extendedae:assembler_matrix_glass",
@@ -4094,15 +4094,15 @@
       "change": "keep",
       "skill": "engineering",
       "level": 65,
-      "station": "exile:engineering_bench"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "schematicenergistics:cannon_interface",
       "act": 8,
-      "change": "keep",
+      "change": "recipe",
       "skill": "engineering",
       "level": 55,
-      "station": "exile:engineering_bench"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "schematicenergistics:cannon_interface_part",
@@ -4115,10 +4115,10 @@
     {
       "id": "schematicenergistics:cannon_interface_terminal",
       "act": 8,
-      "change": "keep",
+      "change": "recipe",
       "skill": "engineering",
       "level": 55,
-      "station": "exile:engineering_bench"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "schematicenergistics:display_base",

@@ -1,0 +1,42 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "W": {
+      "tag": "c:wires/copper"
+    },
+    "a": {
+      "tag": "c:plates/copper"
+    },
+    "b": {
+      "tag": "c:ingots/iron"
+    },
+    "c": {
+      "item": "exile_core:blast_furnace"
+    },
+    "d": {
+      "item": "superbwarfare:cell"
+    }
+  },
+  "pattern": [
+    "a d a",
+    "dWcWd",
+    "a b a"
+  ],
+  "result": {
+    "count": 1,
+    "id": "superbwarfare:charging_station"
+  },
+  "show_notification": false,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "superbwarfare"
+    }
+  ]
+}

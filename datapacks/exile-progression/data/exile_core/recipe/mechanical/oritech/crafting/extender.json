@@ -1,0 +1,41 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "R": {
+      "tag": "c:rods/steel"
+    },
+    "a": {
+      "tag": "oritech:plating"
+    },
+    "c": {
+      "item": "oritech:duratium_ingot"
+    },
+    "e": {
+      "item": "oritech:machine_core_2"
+    }
+  },
+  "pattern": [
+    "e aa e",
+    " R  R ",
+    "a cR a",
+    " R  R ",
+    "e    e"
+  ],
+  "result": {
+    "count": 1,
+    "id": "oritech:machine_extender"
+  },
+  "show_notification": false,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    }
+  ]
+}

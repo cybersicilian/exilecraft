@@ -1,0 +1,45 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "create:brass_funnel"
+    },
+    "S": {
+      "tag": "c:rods/iron"
+    },
+    "i": {
+      "item": "oritech:reactor_wall"
+    },
+    "o": {
+      "tag": "c:chests"
+    },
+    "r": {
+      "item": "minecraft:hopper"
+    }
+  },
+  "pattern": [
+    " r ",
+    "rrr",
+    "o o",
+    "G G",
+    " i ",
+    "S S"
+  ],
+  "result": {
+    "count": 1,
+    "id": "oritech:reactor_fuel_port"
+  },
+  "show_notification": false,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    }
+  ]
+}

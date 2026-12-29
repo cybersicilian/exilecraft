@@ -1,7 +1,16 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "exile_core:shaped",
   "category": "misc",
   "key": {
+    "S": {
+      "item": "create:shaft"
+    },
+    "W": {
+      "tag": "c:wires/copper"
+    },
+    "a": {
+      "item": "oritech:advanced_computing_engine"
+    },
     "b": {
       "tag": "oritech:plating"
     },
@@ -16,14 +25,14 @@
     },
     "s": {
       "tag": "c:ingots/platinum"
-    },
-    "a": {
-      "item": "oritech:advanced_computing_engine"
     }
   },
   "pattern": [
-    "fsf",
+    " s ",
+    "f f",
+    "W W",
     "mca",
+    " S ",
     "bbb"
   ],
   "result": {
@@ -31,6 +40,10 @@
     "id": "oritech:machine_processing_addon"
   },
   "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
     {
       "type": "neoforge:mod_loaded",
       "modid": "oritech"

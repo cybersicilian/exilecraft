@@ -1,0 +1,46 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "create:chute"
+    },
+    "F": {
+      "item": "create:portable_fluid_interface"
+    },
+    "I": {
+      "item": "create:iron_sheet"
+    },
+    "P": {
+      "item": "create:copper_sheet"
+    },
+    "T": {
+      "item": "create:fluid_tank"
+    },
+    "V": {
+      "item": "create:fluid_valve"
+    }
+  },
+  "pattern": [
+    "  F  ",
+    " PTP ",
+    "IVCVI",
+    " I I "
+  ],
+  "result": {
+    "count": 1,
+    "id": "createpropulsion:thruster"
+  },
+  "show_notification": false,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createpropulsion"
+    }
+  ]
+}

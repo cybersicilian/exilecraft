@@ -1,4 +1,5 @@
 {
+  "type": "exile_core:shaped",
   "category": "redstone",
   "key": {
     "C": {
@@ -13,18 +14,31 @@
     "S": {
       "tag": "c:plates/iron"
     },
+    "T": {
+      "tag": "c:screws"
+    },
     "W": {
       "tag": "c:wires/copper"
     }
   },
   "pattern": [
-    "SDS",
-    "WEW",
-    "SCS"
+    " DD ",
+    "SWEW",
+    "SSCS",
+    " TT "
   ],
   "result": {
     "count": 1,
     "id": "light_bulb_addon_create_crafts_and__addions:power_meter"
   },
-  "type": "minecraft:crafting_shaped"
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "light_bulb_addon_create_crafts_and__addions"
+    }
+  ]
 }

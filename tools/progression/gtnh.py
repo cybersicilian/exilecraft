@@ -6,6 +6,7 @@ plates, rods, wire and screws by hand, crank, rotation and factory (docs/progres
 nothing asked for them. This script reads tools/progression/gtnh.json and:
 
 * for each `parts` entry, takes the recipe (our own file where we ship it, else the jar's copy from the content index),
+  verifies the stock in big-grid recipes (their layout and both outputs belong to big_recipes.py), otherwise
   applies its `swap` (old ingredient -> new, on every slot that asks for exactly the old one) and its `pattern`/`key`,
   and writes it back: in place for our files, or as an override at the recipe's own id under
   `datapacks/exile-progression/data/<ns>/recipe/` for a jar's;
@@ -21,6 +22,9 @@ Usage: python3 tools/progression/gtnh.py [--index DIR] [--check]
 import argparse, copy, glob, json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import big_recipes  # noqa: E402
+
 CONF = os.path.join(ROOT, "tools/progression/gtnh.json")
 LOCK = os.path.join(ROOT, "tools/progression/gtnh.lock.json")
 DP = os.path.join(ROOT, "datapacks/exile-progression/data")
@@ -89,10 +93,22 @@ def apply(rid, r, spec):
     return r
 
 
+def check_grid_stock(grid, spec):
+    """One generator owns both routes. Check each material swap without restoring the old small pattern."""
+    rid = grid["id"]
+    if "pattern" in spec:
+        raise SystemExit(f"{rid}: define the pattern only in big_recipes")
+    parts = list(grid["key"].values())
+    for old, new in spec.get("swap", {}).items():
+        if new not in parts or any(old in big_recipes.labels(v) for v in parts):
+            raise SystemExit(f"{rid}: big recipe must replace {old} with {new}")
+
+
 def build(idx):
     conf = json.load(open(CONF))
     lock = json.load(open(LOCK)) if os.path.exists(LOCK) else {}
     mine = ours()
+    grids = {r["id"]: r for r in big_recipes.load_specs()}
     jar_ids = {rid for rid in conf["parts"] if rid not in mine or lock.get(rid) == "index"}
     jar = index_recipes(idx, jar_ids)
     files, newlock, rows = {}, {}, []
@@ -107,7 +123,10 @@ def build(idx):
             path = mine[rid]
             base = json.load(open(path))
             newlock[rid] = "ours"
-        files[path] = apply(rid, base, spec)
+        if rid in grids:
+            check_grid_stock(grids[rid], spec)
+        else:
+            files[path] = apply(rid, base, spec)
         rows.append((spec["act"], rid, spec.get("why", ""), spec))
     for rid, r in conf.get("recipes", {}).items():
         r = {k: v for k, v in r.items() if not k.startswith("_")}

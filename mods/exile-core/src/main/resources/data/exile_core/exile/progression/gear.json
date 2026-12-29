@@ -2130,7 +2130,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 38,
-      "station": "exile:workbench"
+      "station": "exile:engineering_bench"
     },
     {
       "id": "exile_compat:multiblock_plan",

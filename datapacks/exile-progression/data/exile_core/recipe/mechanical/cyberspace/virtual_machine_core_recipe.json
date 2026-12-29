@@ -1,0 +1,48 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "W": {
+      "tag": "c:wires/copper"
+    },
+    "c": {
+      "item": "cyberspace:quantum_core"
+    },
+    "f": {
+      "item": "ae2:fluix_crystal"
+    },
+    "i": {
+      "item": "cyberspace:graphene_coated_iron_ingot"
+    },
+    "q": {
+      "item": "ae2:quartz_fiber"
+    }
+  },
+  "pattern": [
+    "i q i",
+    " W W ",
+    "q c q",
+    " WfW ",
+    "i q i"
+  ],
+  "result": {
+    "count": 1,
+    "id": "cyberspace:virtual_machine_core"
+  },
+  "show_notification": false,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "cyberspace"
+    }
+  ]
+}

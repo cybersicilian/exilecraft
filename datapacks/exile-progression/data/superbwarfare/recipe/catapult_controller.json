@@ -1,0 +1,40 @@
+{
+  "type": "exile_core:shaped",
+  "category": "redstone",
+  "key": {
+    "G": {
+      "item": "create:clutch"
+    },
+    "W": {
+      "tag": "c:wires/copper"
+    },
+    "a": {
+      "item": "create:stockpile_switch"
+    },
+    "c": {
+      "tag": "c:ingots/copper"
+    },
+    "d": {
+      "tag": "c:plates/iron"
+    }
+  },
+  "pattern": [
+    "dd  dd",
+    "cWaGWc",
+    " d  d "
+  ],
+  "result": {
+    "count": 1,
+    "id": "superbwarfare:catapult_controller"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "superbwarfare"
+    }
+  ]
+}

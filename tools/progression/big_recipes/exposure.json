@@ -1,0 +1,22 @@
+{
+ "mod": "exposure",
+ "about": "Large crafting patterns for exposure. Run tools/progression/big_recipes.py to generate hand and powered recipes.",
+ "recipes": [
+  {
+   "item": "exposure:interplanar_projector",
+   "id": "exposure:interplanar_projector",
+   "pattern": [
+    "P RP",
+    "RSER",
+    "PR P"
+   ],
+   "key": {
+    "E": "minecraft:ender_eye",
+    "P": "minecraft:tinted_glass",
+    "R": "minecraft:redstone",
+    "S": "#c:plates/silver"
+   },
+   "why": "Seat the eye against a silver reflector. Redstone leads run between four tinted glass corners."
+  }
+ ]
+}

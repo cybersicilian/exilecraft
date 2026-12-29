@@ -1,0 +1,127 @@
+{
+ "mod": "create_submarine",
+ "about": "Large crafting patterns for create_submarine. Run tools/progression/big_recipes.py to generate hand and powered recipes.",
+ "recipes": [
+  {
+   "item": "create_submarine:decompression_chamber",
+   "id": "create_submarine:decompression_chamber",
+   "pattern": [
+    "S G S",
+    "G   G",
+    "V P V",
+    "B   B",
+    "S G S"
+   ],
+   "key": {
+    "G": "#c:glass_blocks",
+    "P": "create:mechanical_pump",
+    "S": "create:copper_sheet",
+    "V": "create:fluid_valve",
+    "B": "#c:plates/bronze"
+   },
+   "why": "Build a glazed chamber with a central pump and equalising valves. Protect the wet side with bronze plates below the valves."
+  },
+  {
+   "item": "create_submarine:electrolyzer",
+   "id": "create_submarine:electrolyzer",
+   "pattern": [
+    "G S G",
+    "CWEWC",
+    "C C C"
+   ],
+   "key": {
+    "C": "minecraft:copper_block",
+    "E": "create:electron_tube",
+    "G": "minecraft:glass",
+    "S": "simulated:spring",
+    "W": "#c:wires/copper"
+   },
+   "why": "A wired tube sits between two copper terminals. A spring closes the top contact between the sight glasses."
+  },
+  {
+   "item": "create_submarine:pump_controller",
+   "id": "create_submarine:pump_controller",
+   "pattern": [
+    "C   C",
+    "CPMPC",
+    "C T C"
+   ],
+   "key": {
+    "C": "minecraft:copper_block",
+    "M": "create:mechanical_pump",
+    "T": "create:transmitter",
+    "P": "create:fluid_pipe"
+   },
+   "why": "Run pipes through a centrally mounted pump. Seat its transmitter on the lower copper crossbar."
+  },
+  {
+   "item": "create_submarine:water_thruster",
+   "id": "create_submarine:water_thruster",
+   "pattern": [
+    " C C ",
+    "PCSBW",
+    " C C "
+   ],
+   "key": {
+    "C": "minecraft:copper_block",
+    "P": "create:mechanical_pump",
+    "W": "create:propeller",
+    "S": "create:shaft",
+    "B": "create:mechanical_bearing"
+   },
+   "why": "Couple a pump to the propeller through a shaft and bearing inside a split copper shroud."
+  },
+  {
+   "item": "create_submarine:ballast_tank",
+   "id": "create_submarine:ballast_tank",
+   "pattern": [
+    "I A I",
+    "APTPA",
+    "I A I"
+   ],
+   "key": {
+    "A": "create:andesite_alloy",
+    "I": "create:iron_sheet",
+    "T": "create:fluid_tank",
+    "P": "create:fluid_pipe"
+   },
+   "why": "Clamp an air space around the tank and run paired water lines through its midsection."
+  },
+  {
+   "item": "create_submarine:oxygene_diffuser",
+   "id": "create_submarine:oxygen_diffuser",
+   "pattern": [
+    "  P  ",
+    "L N L",
+    "EVDVE"
+   ],
+   "key": {
+    "D": "create:item_drain",
+    "E": "create:electron_tube",
+    "L": "create:redstone_link",
+    "N": "create:nozzle",
+    "P": "create:propeller",
+    "V": "create:fluid_valve"
+   },
+   "why": "Centre the fan over the nozzle and fit two air valves between the drain and the control tubes."
+  },
+  {
+   "item": "create_submarine:sonar",
+   "id": "create_submarine:sonar",
+   "pattern": [
+    "A T A",
+    "SWMWS",
+    " CCC "
+   ],
+   "key": {
+    "A": "minecraft:amethyst_shard",
+    "C": "create:copper_sheet",
+    "M": "create:precision_mechanism",
+    "S": "create:brass_sheet",
+    "T": "create:transmitter",
+    "W": "#c:wires/copper"
+   },
+   "why": "Space the two amethyst pickups apart. Their leads converge at the timing mechanism above a copper mounting strip."
+  }
+ ]
+}

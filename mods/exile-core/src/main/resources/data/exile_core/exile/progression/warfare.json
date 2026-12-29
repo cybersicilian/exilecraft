@@ -221,7 +221,7 @@
       "act": 9,
       "change": "keep",
       "skill": "engineering",
-      "station": "superbwarfare:vehicle_assembling_table"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "superbwarfare:catapult_shuttle",
@@ -305,7 +305,7 @@
       "act": 7,
       "change": "keep",
       "skill": "engineering",
-      "station": "superbwarfare:vehicle_assembling_table"
+      "station": "exile:engineering_bench"
     },
     {
       "id": "superbwarfare:claymore_mine",
@@ -960,7 +960,7 @@
       "act": 9,
       "change": "keep",
       "skill": "engineering",
-      "station": "superbwarfare:vehicle_assembling_table"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "superbwarfare:lead_block",

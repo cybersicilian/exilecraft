@@ -1,15 +1,12 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:mod_loaded",
-      "modid": "computercraft"
-    }
-  ],
-  "type": "minecraft:crafting_shaped",
+  "type": "exile_core:shaped",
   "category": "redstone",
   "key": {
     "I": {
       "tag": "c:plates/iron"
+    },
+    "T": {
+      "tag": "c:plates/tin"
     },
     "W": {
       "tag": "c:wires/copper"
@@ -19,12 +16,18 @@
     }
   },
   "pattern": [
-    "IWI",
-    "WYW",
-    "IWI"
+    "IWWI",
+    " TY ",
+    "IWWI"
   ],
   "result": {
     "count": 1,
     "id": "computercraft:wireless_modem_advanced"
-  }
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "computercraft"
+    }
+  ]
 }

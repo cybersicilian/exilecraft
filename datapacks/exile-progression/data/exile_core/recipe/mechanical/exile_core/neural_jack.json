@@ -1,0 +1,49 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "W": {
+      "tag": "c:wires/copper"
+    },
+    "f": {
+      "item": "ae2:fluix_glass_cable"
+    },
+    "m": {
+      "item": "cyberspace:graphene_mesh"
+    },
+    "q": {
+      "item": "cyberspace:quantum_core"
+    },
+    "u": {
+      "item": "ae2:formation_core"
+    },
+    "w": {
+      "item": "ae2:annihilation_core"
+    }
+  },
+  "pattern": [
+    " mmm ",
+    "wWqWu",
+    "f   f"
+  ],
+  "result": {
+    "count": 1,
+    "id": "exile_core:neural_jack"
+  },
+  "show_notification": false,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "cyberspace"
+    }
+  ]
+}

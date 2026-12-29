@@ -1,6 +1,10 @@
 {
+  "type": "exile_core:shaped",
   "category": "misc",
   "key": {
+    "F": {
+      "item": "ae2:quartz_fiber"
+    },
     "a": {
       "tag": "c:plates/iron"
     },
@@ -15,15 +19,14 @@
     }
   },
   "pattern": [
-    "aba",
-    "c d",
-    "aba"
+    "a b a",
+    "c F d",
+    "a b a"
   ],
   "result": {
     "count": 1,
     "id": "ae2:interface"
   },
-  "type": "minecraft:crafting_shaped",
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",

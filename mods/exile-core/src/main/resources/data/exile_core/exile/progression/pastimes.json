@@ -226,7 +226,8 @@
     {
       "id": "exposure:interplanar_projector",
       "act": 4,
-      "change": "keep"
+      "change": "keep",
+      "station": "exile:workbench"
     },
     {
       "id": "exposure:interplanar_projector_active",

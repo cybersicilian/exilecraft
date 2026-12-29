@@ -1,0 +1,153 @@
+{
+ "mod": "immersiveengineering",
+ "about": "Large crafting patterns for immersiveengineering. Run tools/progression/big_recipes.py to generate hand and powered recipes.",
+ "recipes": [
+  {
+   "item": "immersiveengineering:transformer",
+   "id": "immersiveengineering:crafting/transformer",
+   "pattern": [
+    "l  m",
+    "WbeW",
+    " ii "
+   ],
+   "key": {
+    "b": "immersiveengineering:coil_mv",
+    "e": "immersiveengineering:component_electronic",
+    "i": "#c:plates/iron",
+    "l": "immersiveengineering:connector_lv",
+    "m": "immersiveengineering:connector_mv",
+    "W": "#c:wires/copper"
+   },
+   "why": "Wind the medium-voltage coil between the low and medium terminals. Bolt its regulator to an iron foot."
+  },
+  {
+   "item": "immersiveengineering:current_transformer",
+   "id": "immersiveengineering:crafting/current_transformer",
+   "pattern": [
+    " m  ",
+    "bWWb",
+    "ie i"
+   ],
+   "key": {
+    "b": "#immersiveengineering:connector_insulator",
+    "e": "immersiveengineering:component_electronic",
+    "i": "#c:plates/iron",
+    "m": "immersiveengineering:voltmeter",
+    "W": "#c:wires/copper"
+   },
+   "why": "Mount the voltmeter above an insulated sampling wire. Set the circuit on an iron base."
+  },
+  {
+   "item": "immersiveengineering:transformer_hv",
+   "id": "immersiveengineering:crafting/transformer_hv",
+   "pattern": [
+    "m    h",
+    " V  V ",
+    " WbeW ",
+    " iPPi "
+   ],
+   "key": {
+    "b": "immersiveengineering:coil_hv",
+    "e": "immersiveengineering:component_electronic",
+    "h": "immersiveengineering:connector_hv",
+    "i": "#c:plates/iron",
+    "m": "immersiveengineering:connector_mv",
+    "V": "#immersiveengineering:connector_insulator",
+    "W": "#c:wires/copper",
+    "P": "#c:plates/steel"
+   },
+   "why": "Separate the terminals on tall insulators. Copper leads meet the high-voltage coil and its controller over a braced base."
+  },
+  {
+   "item": "immersiveengineering:blastfurnace_preheater",
+   "id": "immersiveengineering:crafting/blastfurnace_preheater",
+   "pattern": [
+    " s ",
+    "sWs",
+    "scs",
+    "sWs",
+    "PbP"
+   ],
+   "key": {
+    "s": "#c:sheetmetals/iron",
+    "c": "immersiveengineering:coil_lv",
+    "b": "#c:bricks",
+    "W": "#c:wires/copper",
+    "P": "create:fluid_pipe"
+   },
+   "why": "Wind copper through a sheet metal tower. Centre the hot blast winding between two leads and put ducts beside its brick foot."
+  },
+  {
+   "item": "immersiveengineering:sample_drill",
+   "id": "immersiveengineering:crafting/sample_drill",
+   "pattern": [
+    "sfs",
+    " G ",
+    "sfs",
+    "eSe",
+    " f "
+   ],
+   "key": {
+    "e": "immersiveengineering:light_engineering",
+    "f": "immersiveengineering:steel_fence",
+    "s": "immersiveengineering:steel_scaffolding_standard",
+    "G": "exile_core:steel_gear",
+    "S": "create:shaft"
+   },
+   "why": "A geared shaft lowers the sampling column between scaffold legs and through two drive housings."
+  },
+  {
+   "item": "immersiveengineering:heavy_engineering",
+   "id": "immersiveengineering:crafting/heavy_engineering",
+   "count": 4,
+   "pattern": [
+    "i g i",
+    "gSeSg",
+    "i g i"
+   ],
+   "key": {
+    "e": "#c:plates/electrum",
+    "g": "immersiveengineering:component_steel",
+    "i": "#c:sheetmetals/steel",
+    "S": "create:shaft"
+   },
+   "why": "Brace the dredge gearbox between two shafts. A steel component on each face locks the sheet metal corners together."
+  },
+  {
+   "item": "immersiveengineering:radiator",
+   "id": "immersiveengineering:crafting/radiator",
+   "count": 2,
+   "pattern": [
+    "s c s",
+    "PcwcP",
+    "s c s"
+   ],
+   "key": {
+    "s": "#c:sheetmetals/steel",
+    "c": "#c:plates/copper",
+    "w": "minecraft:water_bucket",
+    "P": "create:fluid_pipe"
+   },
+   "why": "Copper fins surround a water charge between inlet and outlet pipes. Steel brackets secure both radiator panels."
+  },
+  {
+   "item": "immersiveengineering:redstone_breaker",
+   "id": "immersiveengineering:crafting/redstone_breaker",
+   "pattern": [
+    "h    h",
+    " Vr V ",
+    " Wc W ",
+    " i  i "
+   ],
+   "key": {
+    "c": "immersiveengineering:component_electronic",
+    "h": "immersiveengineering:connector_hv",
+    "i": "#c:plates/iron",
+    "r": "exile_core:timer_1s",
+    "V": "#immersiveengineering:connector_insulator",
+    "W": "#c:wires/copper"
+   },
+   "why": "Spread the high voltage terminals over separate insulators. A timer controls the copper leads above two iron feet."
+  }
+ ]
+}

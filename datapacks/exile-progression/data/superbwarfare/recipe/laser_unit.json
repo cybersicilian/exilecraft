@@ -1,0 +1,45 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "tag": "c:glass_blocks/crystal"
+    },
+    "W": {
+      "tag": "c:wires/copper"
+    },
+    "a": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "b": {
+      "item": "minecraft:diamond"
+    },
+    "c": {
+      "item": "minecraft:redstone"
+    },
+    "d": {
+      "tag": "c:ingots/steel"
+    },
+    "e": {
+      "item": "minecraft:copper_ingot"
+    }
+  },
+  "pattern": [
+    " a ",
+    "eGe",
+    "d d",
+    " b ",
+    "d d",
+    "WcW"
+  ],
+  "result": {
+    "count": 1,
+    "id": "superbwarfare:laser_unit"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "superbwarfare"
+    }
+  ]
+}

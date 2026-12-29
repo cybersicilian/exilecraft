@@ -1,0 +1,23 @@
+{
+ "mod": "delightfulcreators",
+ "about": "Large crafting patterns for delightfulcreators. Run tools/progression/big_recipes.py to generate hand and powered recipes.",
+ "recipes": [
+  {
+   "item": "delightfulcreators:mechanical_cutter",
+   "id": "delightfulcreators:crafting/mechanical_cutter",
+   "pattern": [
+    " SG ",
+    "RPCP",
+    " P  "
+   ],
+   "key": {
+    "C": "create:andesite_casing",
+    "P": "#c:plates/iron",
+    "S": "create:shaft",
+    "G": "create:cogwheel",
+    "R": "#c:rods/iron"
+   },
+   "why": "Lead a shaft into a gear above the casing. A rod guides the three iron cutting plates."
+  }
+ ]
+}

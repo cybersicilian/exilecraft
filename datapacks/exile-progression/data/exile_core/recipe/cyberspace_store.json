@@ -1,0 +1,40 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "key": {
+    "F": {
+      "item": "ae2:quartz_fiber"
+    },
+    "c": {
+      "item": "ae2:cell_component_4k"
+    },
+    "h": {
+      "item": "ae2:item_cell_housing"
+    },
+    "m": {
+      "item": "cyberspace:graphene_mesh"
+    },
+    "q": {
+      "item": "cyberspace:quantum_core"
+    }
+  },
+  "pattern": [
+    "m q m",
+    "mFhFm",
+    "m c m"
+  ],
+  "result": {
+    "count": 1,
+    "id": "exile_core:cyberspace_store"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "cyberspace"
+    }
+  ]
+}

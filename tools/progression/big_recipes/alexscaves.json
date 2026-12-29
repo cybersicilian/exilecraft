@@ -33,6 +33,42 @@
     "I": "#alexscaves:ingots/iron"
    },
    "why": "Silver mirrors (silver's role: optics) throw the image (4x3)."
+  },
+  {
+   "item": "alexscaves:nuclear_furnace_component",
+   "id": "alexscaves:nuclear_furnace_component",
+   "count": 2,
+   "pattern": [
+    "U CC U",
+    " G  G ",
+    "C FP C",
+    "U    U"
+   ],
+   "key": {
+    "C": "alexscaves:charred_remnant",
+    "F": "exile_core:blast_furnace",
+    "U": "#c:raw_materials/uranium",
+    "P": "create:fluid_pipe",
+    "G": "exile_core:lead_glass"
+   },
+   "why": "Support the blast furnace between four ore corners and inspection panes. A side pipe vents the furnace housing."
+  },
+  {
+   "item": "alexscaves:nuclear_siren",
+   "id": "alexscaves:nuclear_siren",
+   "pattern": [
+    "C NN C",
+    " WUW  ",
+    " I  I "
+   ],
+   "key": {
+    "C": "alexscaves:charred_remnant",
+    "I": "#alexscaves:ingots/iron",
+    "U": "#c:raw_materials/uranium",
+    "N": "minecraft:note_block",
+    "W": "#c:wires/copper"
+   },
+   "why": "Mount two sounders between the charred guards. Run copper leads from the uranium sensor to the iron posts."
   }
  ]
 }

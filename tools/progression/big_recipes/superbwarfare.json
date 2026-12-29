@@ -1,0 +1,63 @@
+{
+ "mod": "superbwarfare",
+ "about": "Large crafting patterns for superbwarfare. Run tools/progression/big_recipes.py to generate hand and powered recipes.",
+ "recipes": [
+  {
+   "item": "superbwarfare:charging_station",
+   "id": "superbwarfare:charging_station",
+   "pattern": [
+    "a d a",
+    "dWcWd",
+    "a b a"
+   ],
+   "key": {
+    "a": "#c:plates/copper",
+    "b": "#c:ingots/iron",
+    "c": "exile_core:blast_furnace",
+    "d": "superbwarfare:cell",
+    "W": "#c:wires/copper"
+   },
+   "why": "Seat the furnace between the charging cells. Copper leads reach both sides of the station above an iron base."
+  },
+  {
+   "item": "superbwarfare:laser_unit",
+   "id": "superbwarfare:laser_unit",
+   "pattern": [
+    " a ",
+    "eGe",
+    "d d",
+    " b ",
+    "d d",
+    "WcW"
+   ],
+   "key": {
+    "a": "minecraft:amethyst_shard",
+    "b": "minecraft:diamond",
+    "c": "minecraft:redstone",
+    "d": "#c:ingots/steel",
+    "e": "minecraft:copper_ingot",
+    "G": "#c:glass_blocks/crystal",
+    "W": "#c:wires/copper"
+   },
+   "why": "Align an amethyst tip, a crystal lens and a diamond inside a steel barrel. Feed the redstone contact through copper leads."
+  },
+  {
+   "item": "superbwarfare:catapult_controller",
+   "id": "superbwarfare:catapult_controller",
+   "category": "redstone",
+   "pattern": [
+    "dd  dd",
+    "cWaGWc",
+    " d  d "
+   ],
+   "key": {
+    "a": "create:stockpile_switch",
+    "c": "#c:ingots/copper",
+    "d": "#c:plates/iron",
+    "W": "#c:wires/copper",
+    "G": "create:clutch"
+   },
+   "why": "Wire the stockpile switch to a release clutch. Copper contacts sit on either side of the iron plate frame."
+  }
+ ]
+}

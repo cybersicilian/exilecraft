@@ -1,0 +1,42 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "create:mechanical_bearing"
+    },
+    "G": {
+      "item": "minecraft:iron_bars"
+    },
+    "S": {
+      "item": "create:shaft"
+    },
+    "c": {
+      "item": "oritech:motor"
+    },
+    "o": {
+      "tag": "c:carbon_fibre"
+    }
+  },
+  "pattern": [
+    "  oo  ",
+    "oScBSo",
+    "  G   "
+  ],
+  "result": {
+    "count": 1,
+    "id": "oritech:reactor_vent"
+  },
+  "show_notification": false,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    }
+  ]
+}

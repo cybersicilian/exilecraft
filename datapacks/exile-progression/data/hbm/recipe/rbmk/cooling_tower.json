@@ -1,0 +1,40 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:bucket"
+    },
+    "P": {
+      "item": "create:mechanical_piston"
+    },
+    "Q": {
+      "item": "create:fluid_pipe"
+    },
+    "S": {
+      "tag": "c:ingots/steel"
+    }
+  },
+  "pattern": [
+    "S   S",
+    " S S ",
+    "  B  ",
+    " Q Q ",
+    "  P  ",
+    "S   S"
+  ],
+  "result": {
+    "count": 1,
+    "id": "hbm:rbmk_cooling_tower"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "hbm"
+    }
+  ]
+}

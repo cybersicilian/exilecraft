@@ -1,25 +1,42 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "exile_core:shaped",
   "category": "misc",
-  "pattern": [
-    "sss",
-    "scs",
-    "sbs"
-  ],
   "key": {
-    "s": {
-      "tag": "c:sheetmetals/iron"
+    "P": {
+      "item": "create:fluid_pipe"
+    },
+    "W": {
+      "tag": "c:wires/copper"
+    },
+    "b": {
+      "tag": "c:bricks"
     },
     "c": {
       "item": "immersiveengineering:coil_lv"
     },
-    "b": {
-      "tag": "c:bricks"
+    "s": {
+      "tag": "c:sheetmetals/iron"
     }
   },
+  "pattern": [
+    " s ",
+    "sWs",
+    "scs",
+    "sWs",
+    "PbP"
+  ],
   "result": {
-    "id": "immersiveengineering:blastfurnace_preheater",
-    "count": 1
+    "count": 1,
+    "id": "immersiveengineering:blastfurnace_preheater"
   },
-  "_comment": "#796: an LV coil heats it; the cut furnace heater and fluid pipe are gone"
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "immersiveengineering"
+    }
+  ]
 }

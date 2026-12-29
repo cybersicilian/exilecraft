@@ -1,0 +1,44 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "B": {
+      "tag": "c:plates/bronze"
+    },
+    "G": {
+      "tag": "c:glass_blocks"
+    },
+    "P": {
+      "item": "create:mechanical_pump"
+    },
+    "S": {
+      "item": "create:copper_sheet"
+    },
+    "V": {
+      "item": "create:fluid_valve"
+    }
+  },
+  "pattern": [
+    "S G S",
+    "G   G",
+    "V P V",
+    "B   B",
+    "S G S"
+  ],
+  "result": {
+    "count": 1,
+    "id": "create_submarine:decompression_chamber"
+  },
+  "show_notification": false,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create_submarine"
+    }
+  ]
+}

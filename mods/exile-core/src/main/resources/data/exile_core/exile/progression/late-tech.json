@@ -3080,7 +3080,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 55,
-      "station": "exile:engineering_bench"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "exile_core:incomplete_capacitor",
@@ -3158,21 +3158,24 @@
       "act": 8,
       "change": "gate",
       "skill": "engineering",
-      "level": 55
+      "level": 55,
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "oritech:accelerator_ring",
       "act": 8,
       "change": "gate",
       "skill": "engineering",
-      "level": 55
+      "level": 55,
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "oritech:accelerator_sensor",
       "act": 8,
       "change": "gate",
       "skill": "engineering",
-      "level": 55
+      "level": 55,
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "oritech:adamant_block",
@@ -3213,7 +3216,8 @@
       "act": 8,
       "change": "gate",
       "skill": "engineering",
-      "level": 55
+      "level": 55,
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "oritech:advanced_computing_engine",
@@ -4053,21 +4057,24 @@
       "act": 8,
       "change": "keep",
       "skill": "engineering",
-      "level": 55
+      "level": 55,
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "oritech:machine_core_6",
       "act": 8,
       "change": "keep",
       "skill": "engineering",
-      "level": 55
+      "level": 55,
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "oritech:machine_core_7",
       "act": 9,
       "change": "keep",
       "skill": "engineering",
-      "level": 65
+      "level": 65,
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "oritech:machine_core_hidden",
@@ -4088,7 +4095,7 @@
       "change": "gate",
       "skill": "engineering",
       "level": 55,
-      "station": "exile:engineering_bench"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "oritech:machine_fluid_addon",
@@ -4162,7 +4169,7 @@
       "change": "gate",
       "skill": "engineering",
       "level": 55,
-      "station": "exile:engineering_bench"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "oritech:machine_redstone_addon",
@@ -4193,7 +4200,8 @@
       "act": 8,
       "change": "gate",
       "skill": "engineering",
-      "level": 55
+      "level": 55,
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "oritech:machine_yield_addon",
@@ -4233,7 +4241,7 @@
       "change": "recipe",
       "skill": "engineering",
       "level": 46,
-      "station": "oritech:assembler"
+      "station": "exile:engineering_bench"
     },
     {
       "id": "oritech:netherite_paint",
@@ -4584,7 +4592,8 @@
       "act": 8,
       "change": "gate",
       "skill": "engineering",
-      "level": 55
+      "level": 55,
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "oritech:reactor_cold_indicator_block",
@@ -4596,7 +4605,8 @@
       "act": 8,
       "change": "gate",
       "skill": "engineering",
-      "level": 55
+      "level": 55,
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "oritech:reactor_controller",
@@ -4618,7 +4628,8 @@
       "act": 8,
       "change": "gate",
       "skill": "engineering",
-      "level": 55
+      "level": 55,
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "oritech:reactor_explosion_large",
@@ -4640,7 +4651,8 @@
       "act": 8,
       "change": "gate",
       "skill": "engineering",
-      "level": 55
+      "level": 55,
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "oritech:reactor_heat_pipe",
@@ -4671,7 +4683,8 @@
       "act": 8,
       "change": "gate",
       "skill": "engineering",
-      "level": 55
+      "level": 55,
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "oritech:reactor_reflector",
@@ -4692,7 +4705,8 @@
       "act": 8,
       "change": "gate",
       "skill": "engineering",
-      "level": 55
+      "level": 55,
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "oritech:reactor_wall",
@@ -5679,10 +5693,10 @@
     {
       "id": "rocketnautics:rcs_thruster",
       "act": 9,
-      "change": "gate",
+      "change": "recipe",
       "skill": "engineering",
       "level": 65,
-      "station": "create:mechanical_crafter"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "rocketnautics:rocket_thruster",
@@ -5816,7 +5830,7 @@
       "change": "gate",
       "skill": "engineering",
       "level": 65,
-      "station": "create:mechanical_crafter"
+      "station": "exile:grand_assembly_table"
     }
   ]
 }

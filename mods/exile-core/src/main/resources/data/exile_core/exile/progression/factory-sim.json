@@ -472,7 +472,7 @@
       "change": "recipe",
       "skill": "engineering",
       "level": 38,
-      "station": "exile:workbench"
+      "station": "exile:engineering_bench"
     },
     {
       "id": "minetorio:copper_cable",
@@ -948,7 +948,7 @@
       "change": "recipe",
       "skill": "engineering",
       "level": 38,
-      "station": "exile:workbench"
+      "station": "exile:engineering_bench"
     },
     {
       "id": "minetorio:logistic_science_pack",

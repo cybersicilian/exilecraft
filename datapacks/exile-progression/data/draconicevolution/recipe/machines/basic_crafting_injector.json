@@ -1,0 +1,39 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "tag": "c:gems/diamond"
+    },
+    "B": {
+      "item": "draconicevolution:draconium_core"
+    },
+    "C": {
+      "tag": "c:stones"
+    },
+    "D": {
+      "tag": "c:storage_blocks/iron"
+    },
+    "R": {
+      "tag": "c:rods/steel"
+    }
+  },
+  "pattern": [
+    " B ",
+    "A A",
+    " D ",
+    "R R",
+    "C C",
+    "CCC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "draconicevolution:basic_crafting_injector"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "draconicevolution"
+    }
+  ]
+}

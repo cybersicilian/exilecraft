@@ -1,0 +1,38 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "tag": "c:storage_blocks/redstone"
+    },
+    "B": {
+      "tag": "exile_core:fire_rods"
+    },
+    "C": {
+      "item": "draconicevolution:draconium_core"
+    },
+    "G": {
+      "tag": "c:glass_blocks/crystal"
+    },
+    "W": {
+      "tag": "c:wires/copper"
+    }
+  },
+  "pattern": [
+    "A WW A",
+    " B  B ",
+    "  CG  ",
+    " B  B ",
+    "A WW A"
+  ],
+  "result": {
+    "count": 1,
+    "id": "draconicevolution:particle_generator"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "draconicevolution"
+    }
+  ]
+}

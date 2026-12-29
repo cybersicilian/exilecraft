@@ -1,0 +1,46 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "V": {
+      "tag": "immersiveengineering:connector_insulator"
+    },
+    "W": {
+      "tag": "c:wires/copper"
+    },
+    "c": {
+      "item": "immersiveengineering:component_electronic"
+    },
+    "h": {
+      "item": "immersiveengineering:connector_hv"
+    },
+    "i": {
+      "tag": "c:plates/iron"
+    },
+    "r": {
+      "item": "exile_core:timer_1s"
+    }
+  },
+  "pattern": [
+    "h    h",
+    " Vr V ",
+    " Wc W ",
+    " i  i "
+  ],
+  "result": {
+    "count": 1,
+    "id": "immersiveengineering:redstone_breaker"
+  },
+  "show_notification": false,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "immersiveengineering"
+    }
+  ]
+}

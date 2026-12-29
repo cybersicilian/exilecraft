@@ -1,25 +1,37 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "exile_core:shaped",
   "category": "misc",
-  "pattern": [
-    "scs",
-    "cwc",
-    "scs"
-  ],
   "key": {
-    "s": {
-      "tag": "c:sheetmetals/steel"
+    "P": {
+      "item": "create:fluid_pipe"
     },
     "c": {
       "tag": "c:plates/copper"
+    },
+    "s": {
+      "tag": "c:sheetmetals/steel"
     },
     "w": {
       "item": "minecraft:water_bucket"
     }
   },
+  "pattern": [
+    "s c s",
+    "PcwcP",
+    "s c s"
+  ],
   "result": {
-    "id": "immersiveengineering:radiator",
-    "count": 2
+    "count": 2,
+    "id": "immersiveengineering:radiator"
   },
-  "_comment": "#796: copper plates stand in for constantan (cut)"
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "immersiveengineering"
+    }
+  ]
 }
