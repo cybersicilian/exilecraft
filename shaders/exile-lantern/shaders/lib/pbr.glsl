@@ -90,20 +90,21 @@ vec2 parallax(vec2 uv, vec4 sprite, vec3 tangentView, bool useMap, float strengt
 #endif
 
 // generatedFade: how much generated relief a surface without a normal map may get (0 none, 1 full).
-Material readMaterial(int mat, vec3 albedo, vec2 uv, vec4 sprite, mat3 tbn, float generatedFade) {
+Material readMaterial(int mat, vec3 albedo, vec2 uv, vec2 dx, vec2 dy,
+                      vec4 sprite, mat3 tbn, float generatedFade) {
     Material m;
     m.sss = 0.0; m.emission = 0.0; m.ao = 1.0;
     vec3 tn = vec3(0.0, 0.0, 1.0);
 #if PBR_MODE > 0
-    vec4 nm = texture(normals, uv);
-    vec4 sm = texture(specular, uv);
+    vec4 nm = textureGrad(normals, uv, dx, dy);
+    vec4 sm = textureGrad(specular, uv, dx, dy);
     if (hasNormalMap(nm)) {
         vec2 xy = nm.rg * 2.0 - 1.0;
         tn = normalize(vec3(xy * NORMAL_STRENGTH, sqrt(saturate(1.0 - dot(xy, xy)))));
         m.ao = nm.b;
     }
   #if PBR_MODE > 1
-    else if (generatedFade > 0.0) {
+    else if (generatedFade > 0.0 && all(greaterThan(sprite.xy, vec2(0.0)))) {
         float rs = reliefStrength(mat) * generatedFade;
         if (rs > 0.0) tn = generatedNormal(uv, sprite, rs);
     }

@@ -87,14 +87,16 @@ void main() {
     vec3 N = safeNormalize(viewNormal, vec3(0.0, 0.0, 1.0));
     vec3 T = safeNormalize(viewTangent, anyPerpendicular(N));
     mat3 tbn = mat3(T, safeNormalize(viewBinormal, cross(N, T)), N);
+    // Measure the pixel footprint before branching, marching or wrapping inside a sprite.
+    // A depth step or a wrap between adjacent pixels otherwise selects a much coarser mip (#3783).
+    vec2 dx = dFdx(texUV), dy = dFdy(texUV);
     vec2 uv = texUV;
     float pomDepth = 0.0;
 
 #if defined POM && defined WORLD_SURFACE && PBR_MODE > 0
     // Depth: only up close, only on faces with relief to give.
     float dist = length(playerPos);
-    if (dist < POM_DISTANCE && reliefStrength(m) > 0.5 && sprite.x > 0.0) {
-        vec2 dx = dFdx(texUV), dy = dFdy(texUV);
+    if (dist < POM_DISTANCE && reliefStrength(m) > 0.5 && all(greaterThan(sprite.xy, vec2(0.0)))) {
         vec4 nm = textureGrad(normals, texUV, dx, dy);
         bool useMap = hasNormalMap(nm) && nm.a < 0.999;
         bool generated = false;
@@ -112,7 +114,7 @@ void main() {
     }
 #endif
 
-    vec4 tex = texture(gtexture, uv) * glColor;
+    vec4 tex = textureGrad(gtexture, uv, dx, dy) * glColor;
     if (tex.a < 0.1) discard;
 #ifdef PROGRAM_ENTITIES
     tex.rgb = mix(tex.rgb, entityColor.rgb, entityColor.a);
@@ -132,7 +134,7 @@ void main() {
 #else
     float generatedFade = 0.0; // entities and held items use real maps only
 #endif
-    Material mt = readMaterial(m, s.albedo, uv, sprite, tbn, generatedFade);
+    Material mt = readMaterial(m, s.albedo, uv, dx, dy, sprite, tbn, generatedFade);
     s.shadeNormal = mt.normal;
     s.smoothness = mt.smoothness;
     s.f0 = mt.f0;
