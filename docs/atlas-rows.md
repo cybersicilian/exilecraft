@@ -6,7 +6,7 @@
 
 ## What changed
 
-With trimming enabled, both profiles keep the packer's exact sprite positions. After stitching, Exile Core walks the placements once more and rounds the occupied height up to a 256-row boundary. The loader still applies its minimum dimensions. Only the block atlas is eligible, with a power-of-two starting height of at least 4096, and mip levels 0 through 8. A missing, out-of-bounds or misaligned placement fails conservatively. No image is cropped or resampled by this step.
+With trimming enabled, both profiles keep the packer's exact sprite positions. After stitching, Exile Core walks the placements once more and rounds the occupied height up to a 256-row boundary. The loader still applies its minimum dimensions. Only the block atlas is eligible, with a power-of-two starting height from 4096 through 16384, and mip levels 0 through 8. A missing, out-of-bounds or misaligned placement fails conservatively. No image is cropped or resampled by this step.
 
 Fabric, Applied Energistics 2 and GuideME use normalized UV quadtrees. Simply shrinking the texture drove one Compact finder from roughly 7 to 352 MiB of heap in an early local probe. Many edges crossed a split at every depth. The three trees now index and query V in power-of-two units, with a scale local to each finder across reloads. Rendered UVs still address the real texture. The off control keeps all original dimensions and lookup units. The broader `-Dexilecraft.fullAtlas=true` also disables this change.
 
@@ -18,7 +18,7 @@ Use JDK 21, the populated NeoForge 21.1.267 ModDev caches and the pinned game di
 ~/.local/bin/agent-check -- bash tools/perf/check-atlas-rows.sh "/path/to/.minecraft"
 ```
 
-The replay applies the three actual client mixins to seven target classes offline. It models directory sources in the vanilla client and the installed .7 client’s top-level jars with .8 sprite policies, then runs STB packing at candidate sizes. It compares on/off runs with identical input and checks bounds, overlap, mip alignment, UV round trips, tree sizes and three queries on every sprite in each finder. It does not reproduce the complete resource stack, generated and single sources, nested packs, live ordering, reload minima, GPU allocation or other transformations on the targets.
+The replay applies four client mixins to eight target classes offline. It models directory sources in the vanilla client and the installed client’s top-level jars with .8 sprite policies, then runs STB packing at candidate sizes. It compares on/off runs with identical input and checks bounds, overlap, mip alignment, UV round trips, tree sizes and three queries on every sprite in each finder. It does not reproduce the complete resource stack, generated and single sources, nested packs, live ordering, reload minima, GPU allocation or other transformations on the targets.
 
 | Modeled input | Padded → trimmed | Mip levels included | Raw RGBA8 difference | Nodes per finder off → on |
 |---|---|---|---:|---:|
@@ -37,6 +37,25 @@ The separate `tools/perf/check-client-memory.sh "$GAME" --atlas-only` replay che
 ## Packed terrain vertices
 
 Sodium 0.8.13 rounds the coordinate to 1/32768, moves it one step toward the quad center and encodes the direction. Its default terrain shader compensates using the texture size and the device's subtexel precision. At eight subtexel bits, a sweep of mip-aligned starting rows gives outward shifts of up to 0.067 texel at 4864 and 0.122 texel at 12288. The power-of-two controls stay 1/256 texel inside. The hardware may use a different precision. These checks model full-sprite boundaries. Visible seams require an in-game check.
+
+### Terrain correction after .8
+
+The opt-in now adjusts only the V shrink uniform during default terrain pass setup on Sodium `0.8.13+mc1.21.1`. It leaves the shader, vertex format, model data and U calculation alone. Auto, fullAtlas, absent Sodium and other Sodium versions skip the hook. A different shader can bypass the correction. Leave trimming off for unverified clients.
+
+For an integer row and a height divisible by 256 up to 16384, the fractional part of the encoded coordinate is a multiple of 1/d, where d is the odd part of the height. Rounding can move the edge by at most (d − 1)/(2d) steps. Leave that fraction of the inward step in place plus one float rounding margin. Power-of-two heights keep Sodium's exact result. The probe found that at height 22016 an endpoint on row 22015 can wrap to zero in the packed field before shader setup. Keep larger original atlases intact.
+
+The Java 21 test extracts the woven uniform calculation, supplies the atlas and subtexel precision, captures both floats before upload and runs the installed vertex encoder. It checks the GLSL expressions and models their decode on CPU. All 3,194,880 tested one-row endpoints at 256-row intervals of atlas height through 16384 stayed in their rows at 4, 8 and 12 subtexel bits. At 8 bits the padded controls had zero outward endpoints. The following counts compare the same trimmed layout with and without compensation.
+
+| Directory inputs | Mode | Height | Outward before → after | Largest inward shift after, texels | Raw RGBA8 saved by trimming |
+|---|---|---:|---:|---:|---:|
+| .8 Light pilot | Compact capped | 4352 | 86,235 → 0 | 0.1292 | 157.50 MiB |
+| .8 Light pilot | Compact uncapped | 4352 | 86,408 → 0 | 0.1292 | 159.84 MiB |
+| .8 Light pilot | Standard policies | 9728 | 87,064 → 0 | 0.2859 | 554.13 MiB |
+| .7 | Compact capped | 4864 | 97,183 → 0 | 0.1449 | 136.50 MiB |
+| .7 | Compact uncapped | 4864 | 97,546 → 0 | 0.1449 | 138.53 MiB |
+| .7 | Standard policies | 12288 | 68,562 → 0 | 0.2547 | 341.00 MiB |
+
+Light pilot `99e7c49eea6e` provided 91,858 sprites, or 183,716 endpoints per mode. Frame table SHA-256 `977db3c4692f14b4a6599fb395bdd62f1acd17c178004cfcf532d3587f98840c`. Sodium, AE2 and GuideME matched published .8. The Standard row applies its policies to the same Light files. The .7 fixture has 205,524 endpoints per mode. The correction itself saves zero extra bytes. Counts represent potential crossings on full-sprite quads. The replay also checks 5% and 95% insets. Check fractional and degenerate UVs, face edges in motion, distant mips, transparent and animated surfaces, Veil and alternative shaders in game. The inward shift can change filtering. Require matched frame times and physical memory through reload and rejoin before promotion.
 
 ## Five checks for the combined client
 

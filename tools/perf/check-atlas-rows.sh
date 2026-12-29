@@ -23,22 +23,43 @@ cp="$out:$out/finder.jar:$out/sodium.jar:$cp"
 mkdir -p "$out/META-INF/services"
 echo OfflineMixin > "$out/META-INF/services/org.spongepowered.asm.service.IMixinService"
 echo 'OfflineMixin$Properties' > "$out/META-INF/services/org.spongepowered.asm.service.IGlobalPropertyService"
-python3 - mods/exile-core/src/main/resources/exile_core.mixins.json > "$out/rows.json" <<'PY'
-import json, sys
+python3 - mods/exile-core/src/main/resources/exile_core.mixins.json "$out/sodium.jar" > "$out/rows.json" <<'PY'
+import json, sys, zipfile
+# Reject shader changes that would invalidate TerrainUV's CPU decode.
+with zipfile.ZipFile(sys.argv[2]) as sodium:
+    def shader(path):
+        return " ".join(sodium.read("assets/sodium/shaders/" + path).decode().split())
+    vertex = shader("include/chunk_vertex.glsl")
+    assert "const uint TEXTURE_BITS = 15u;" in vertex
+    assert "return vec2(a_TexCoord & TEXTURE_MAX_VALUE) / float(TEXTURE_MAX_COORD);" in vertex
+    assert "return mix(vec2(-1.0), vec2(1.0), bvec2(a_TexCoord >> TEXTURE_BITS));" in vertex
+    assert "v_TexCoord = (_vert_tex_diffuse_coord_bias * u_TexCoordShrink) + _vert_tex_diffuse_coord;" in shader(
+        "blocks/block_layer_opaque.vsh")
 with open(sys.argv[1]) as source:
     config = json.load(source)
 names = ["perf.AtlasRowsMixin", "perf.FinderRowsMixin", "perf.FinderNodeRowsMixin"]
 for name in names:
     if config["client"].count(name) != 1 or name in config["mixins"]:
         raise SystemExit("Expected client mixin " + name)
+with open(sys.argv[1].replace(".mixins.", ".compat.mixins.")) as source:
+    compat = json.load(source)
+bias = "sodium.AtlasBiasMixin"
+assert compat["package"] == config["package"] + ".compat"
+assert compat["client"].count(bias) == 1 and bias not in compat["mixins"]
+names.append("compat." + bias)
 json.dump(dict(required=True, minVersion=config["minVersion"], package=config["package"],
                compatibilityLevel=config["compatibilityLevel"], mixins=names), sys.stdout)
 PY
-javac -J-Xmx384m -J-XX:ActiveProcessorCount=2 -proc:none --release 21 -sourcepath '' -cp "$cp" -d "$out" \
+compiler=(javac -J-Xmx384m -J-XX:ActiveProcessorCount=2 -proc:none --release 21 -sourcepath '')
+"${compiler[@]}" -cp "$cp" -d "$out" \
+    "$core"/compat/{DeferredScreens,RegistrySuppliers,StateTraitLayout,StateViews}.java \
+    "$core"/mixin/compat/{CompatMixinPlugin,sodium/AtlasBiasMixin}.java \
     "$core"/mixin/perf/{AtlasRows,FinderRows,FinderNodeRows}Mixin.java \
     "$core"/client/perf/{AtlasRows,PanoramaCopies,PerfProfiles,CompactSprites,StaticSprite}.java \
     libs/exile-rules/src/main/java/com/cybersicilian/exile/rules/perf/*.java \
-    tools/perf/InstalledAssets.java tools/perf/frames/OfflineMixin.java tools/perf/rows/*.java
+    tools/perf/InstalledAssets.java tools/perf/frames/OfflineMixin.java
+"${compiler[@]}" -cp "$cp" -d "$out" tools/perf/options/{LoadingModList,ModFileInfo,CheckOptimizationOptions}.java \
+    tools/perf/rows/*.java
 cd "$out"
 opts=(-ea -XX:ActiveProcessorCount=2 -XX:+UseSerialGC)
 pkg=com.cybersicilian.exile_core.client.perf

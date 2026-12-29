@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 04:15 MST, by codex-mcp-client: #3798 Wild flora 067420bb35. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 05:25 MST, by codex-mcp-client: #3709 optional atlasRows on Sodium 0.8.13 adjusts V at shader setup. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,9 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2026-12-29 · [Terrain edges](docs/atlas-rows.md#terrain-correction-after-8) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Atlas trimming stays off. Light capped replay eliminated 86,235 outward UV endpoints. Check seams, footprint and FPS after #3750.
+
 
 **2026-12-29 · [Wild plants](tools/textures/biome_flora.py) · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · 067420bb35 adds six garden forms, woodland caps and biome flora. Eight tests passed offline. Verify in .9.
 
@@ -449,6 +452,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md) · [17:06–18:01 MST](docs/handoff/deltas-2026-12-28-evening.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 05:25 MST** · codex-mcp-client · `h-ca740b` — #3709 optional atlasRows on Sodium 0.8.13 adjusts V at shader setup. **Next:** Keep Auto off.
 - **2026-12-29 04:15 MST** · codex-mcp-client · `h-0ffb08` — #3798 Wild flora 067420bb35. **Next:** Verify .9 in game (#3798).
 - **2026-12-29 02:57 MST** · codex-mcp-client · `h-094d47` — #3702 #3798 Diary, cultural chat and keyboard replies. **Next:** Check in paired .9 Survival.
 - **2026-12-29 03:14 MST** · codex-mcp-client · `h-1be35a` — #3793 #3798 A2 Ledger search, chapter keys, queue and HUD f7fe45d03e + 65143963f4. **Next:** Playtest long notes, keyboard, gate and HUD with combined .9.

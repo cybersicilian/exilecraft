@@ -29,6 +29,7 @@ public final class CheckAtlasRows {
             }
         };
         assert AtlasRows.height(pack, 8192, 2) == (AtlasRows.ENABLED ? 4352 : 8192);
+        assert AtlasRows.height(pack, 32768, 2) == 32768;
         assert AtlasRows.height(pack, 6144, 2) == 6144;
         assert AtlasRows.height(pack, 8192, 9) == 8192;
         var empty = new Stitcher<Tile>(8192, 8192, 2);
@@ -71,31 +72,6 @@ public final class CheckAtlasRows {
             }
         }
         System.out.println(name + " hits=" + queries + " nodes=" + nodes);
-    }
-
-    // Model the endpoints of a full-sprite quad. Sodium 0.8.13 CompactChunkVertex
-    // rounds to 15 bits and adds an inward step. DefaultShaderInterface and
-    // block_layer_opaque.vsh undo most of it. Eight subtexel bits is a test case.
-    private static void precision(Collection<TextureAtlasSprite> sprites, int height) throws Exception {
-        Class<?> encoder = Class.forName("net.caffeinemc.mods.sodium.client.render.chunk.vertex.format.impl.CompactChunkVertex");
-        Method encode = encoder.getDeclaredMethod("encodeTexture", float.class, float.class);
-        encode.setAccessible(true);
-        float shrink = (float)(1.0 / 32768 - 1.0 / height / 256);
-        int outside = 0;
-        double worst = 0;
-        for (var sprite : sprites) {
-            float mid = (sprite.getV0() + sprite.getV1()) * .5f;
-            for (boolean top : new boolean[]{true, false}) {
-                int y = sprite.getY() + (top ? 0 : sprite.contents().height());
-                int bits = (int)encode.invoke(null, mid, top ? sprite.getV0() : sprite.getV1());
-                float decoded = (bits & 32767) / 32768f + ((bits & 32768) == 0 ? -shrink : shrink);
-                double inward = ((double)decoded * height - y) * (top ? 1 : -1);
-                if (inward < 0) outside++;
-                worst = Math.max(worst, -inward);
-            }
-        }
-        System.out.printf("Sodium model: %d/%d outward endpoints, max %.6f texel%n", outside, sprites.size()*2, worst);
-        if (Integer.bitCount(height) == 1) assert outside == 0;
     }
 
     private static int align(int n, int mip) {
@@ -159,7 +135,7 @@ public final class CheckAtlasRows {
                         if (icons.put(tile.name, sprite) != null) throw new AssertionError(tile.name);
                     });
                     assert icons.size() == tiles.size();
-                    precision(icons.values(), crop);
+                    TerrainUV.precision(icons.values(), w, crop);
                     probe("net.fabricmc.fabric.impl.renderer.SpriteFinderImpl", icons);
                     probe("appeng.thirdparty.fabric.SpriteFinderImpl", icons);
                     probe("guideme.scene.export.SpriteFinder", icons);
@@ -174,7 +150,10 @@ public final class CheckAtlasRows {
         if (!CheckAtlasRows.class.desiredAssertionStatus()) throw new IllegalArgumentException("Use -ea");
         if (System.getProperty("exilecraft.optimize.atlasRows") == null) assert !AtlasRows.ENABLED;
         controls();
-        if (args.length == 0) return;
+        if (args.length == 0) {
+            TerrainUV.controls();
+            return;
+        }
         for (int i : new int[]{2, 0}) {
             var tiles = new ArrayList<Tile>();
             for (String row : Files.readAllLines(Path.of(args[0]))) {

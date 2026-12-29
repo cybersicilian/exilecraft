@@ -227,6 +227,7 @@
     "irons.client.SpellWheelKitMixin",
     "sodium.BlockRendererPaintMixin",
     "neoforge.StreamLongSoundsMixin",
+    "sodium.AtlasBiasMixin",
     "sodium.RegionBudgetMixin",
     "sodium.SpareArenaAccess",
     "sodium.UploadPacingMixin",

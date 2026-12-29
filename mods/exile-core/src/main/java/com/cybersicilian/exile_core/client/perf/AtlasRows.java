@@ -8,13 +8,17 @@ import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 public final class AtlasRows {
     static final ResourceLocation BLOCKS = ResourceLocation.withDefaultNamespace("textures/atlas/blocks.png");
 
+    // A 15-bit terrain coordinate needs room for the encoder's extra inward step.
+    public static final int MAX_HEIGHT = 16384;
+
     private AtlasRows() {}
 
     public static final boolean ENABLED = !Boolean.getBoolean("exilecraft.fullAtlas")
             && Boolean.getBoolean("exilecraft.optimize.atlasRows");
 
     public static <T extends Stitcher.Entry> int height(Stitcher<T> packed, int original, int mip) {
-        if (!ENABLED || original < 4096 || mip < 0 || mip > 8 || Integer.bitCount(original) != 1)
+        if (!ENABLED || original < 4096 || original > MAX_HEIGHT
+                || mip < 0 || mip > 8 || Integer.bitCount(original) != 1)
             return original;
         // Both vanilla and ModernFix's STB stitcher allow a second, read-only traversal.
         // The loader still applies the current minimum dimensions after this calculation.
@@ -51,7 +55,7 @@ public final class AtlasRows {
         float end = sprite.getV1();
         if (!(end > 0 && end <= 1)) return 1;
         int height = Math.round((sprite.getY() + sprite.contents().height()) / end);
-        if (height < 256 || height > 32768 || (height & 255) != 0 || Integer.bitCount(height) == 1)
+        if (height < 256 || height > MAX_HEIGHT || (height & 255) != 0 || Integer.bitCount(height) == 1)
             return 1;
         return (float)height / (Integer.highestOneBit(height) << 1);
     }

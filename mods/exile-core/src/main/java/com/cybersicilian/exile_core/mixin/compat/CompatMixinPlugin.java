@@ -261,6 +261,9 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
                     && loaded("ferritecore", "7.0.3");
         if (mixinClassName.equals(SODIUM + "UploadPacingMixin"))
             return compactOption("framePacing") && loaded("sodium", "0.8.13+mc1.21.1");
+        if (mixinClassName.equals(SODIUM + "AtlasBiasMixin"))
+            return optimize("atlasRows", false) && !Boolean.getBoolean("exilecraft.fullAtlas")
+                    && loaded("sodium", "0.8.13+mc1.21.1");
         if (mixinClassName.equals(SODIUM + "RegionBudgetMixin"))
             return optimize("terrainStart", false) && loaded("sodium", "0.8.13+mc1.21.1");
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.StreamLongSoundsMixin"))
