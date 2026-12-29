@@ -41,6 +41,7 @@ export function follow(f: Follow): void {
       roads: [...db.econ_road.iter()],
       caravans: [...db.econ_caravan.iter()],
       recipes: [...db.econ_recipe.iter()],
+      processes: [...db.econ_process.iter()],
       prices: [...db.econ_price.iter()],
       lines: [...db.factory_line.iter()],
       stores: [...db.factory_store.iter()],
@@ -80,7 +81,7 @@ export function follow(f: Follow): void {
         .onError(() => f.onLost('subscription refused'))
         .subscribe([
           tables.econ_world, tables.econ_good, tables.econ_town, tables.econ_market, tables.econ_person,
-          tables.econ_driver, tables.econ_road, tables.econ_caravan, tables.econ_recipe, tables.econ_price,
+          tables.econ_driver, tables.econ_road, tables.econ_caravan, tables.econ_recipe, tables.econ_process, tables.econ_price,
           tables.factory_line, tables.factory_store, tables.factory_stage,
         ]);
     })
@@ -88,7 +89,7 @@ export function follow(f: Follow): void {
     .onDisconnect(() => f.onLost('disconnected'))
     .build();
   for (const t of [conn.db.econ_world, conn.db.econ_good, conn.db.econ_town, conn.db.econ_market,
-    conn.db.econ_person, conn.db.econ_driver, conn.db.econ_road, conn.db.econ_caravan, conn.db.econ_recipe,
+    conn.db.econ_person, conn.db.econ_driver, conn.db.econ_road, conn.db.econ_caravan, conn.db.econ_recipe, conn.db.econ_process,
     conn.db.econ_price, conn.db.factory_line, conn.db.factory_store, conn.db.factory_stage]) {
     t.onInsert(soon);
     t.onDelete(soon);

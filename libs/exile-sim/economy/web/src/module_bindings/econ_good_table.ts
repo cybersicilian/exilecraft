@@ -19,4 +19,5 @@ export default __t.row({
   food: __t.bool(),
   minTier: __t.string().name("min_tier"),
   spoil: __t.f64(),
+  seasonYield: __t.option(__t.string()).name("season_yield"),
 });

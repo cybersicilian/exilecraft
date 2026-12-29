@@ -45,6 +45,16 @@ final class EconomyExport {
         }
         JsonObject snapshot = EconomyView.snapshot(server.getWorldData().getLevelName(), day, Market.priceLevel(),
                 DailyTick.goods, DailyTick.professions, places, data.links(), TownLinks.lastHaul());
+        // Server properties are read only by the game. Browser experiments never set them.
+        JsonObject policy = new JsonObject();
+        policy.addProperty("wage_tax", Math.clamp(Integer.getInteger("exile.economy.wageTax", 0), 0, 100));
+        policy.addProperty("dividend", Math.clamp(Integer.getInteger("exile.economy.dividend", 0), 0, 10000));
+        String good = System.getProperty("exile.economy.good", "");
+        if (good.matches("[a-z0-9_]{1,48}")) {
+            policy.addProperty("good", good);
+            policy.addProperty("ceiling", Math.clamp(Integer.getInteger("exile.economy.ceiling", 0), 0, 1000000000));
+        }
+        snapshot.add("policy", policy);
         EconomySteps.addTo(snapshot); // the trades' station steps, for the database's simulation (#2155)
         snapshot.add("inflation", inflation(data, day)); // the database steps the price level from it (#2323)
         return snapshot;

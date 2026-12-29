@@ -50,6 +50,7 @@ import EconGoodRow from "./econ_good_table";
 import EconMarketRow from "./econ_market_table";
 import EconPersonRow from "./econ_person_table";
 import EconPriceRow from "./econ_price_table";
+import EconProcessRow from "./econ_process_table";
 import EconRecipeRow from "./econ_recipe_table";
 import EconRoadRow from "./econ_road_table";
 import EconTownRow from "./econ_town_table";
@@ -146,6 +147,20 @@ const tablesSchema = __schema({
       { name: 'econ_price_id_key', constraint: 'unique', columns: ['id'] },
     ],
   }, EconPriceRow),
+  econ_process: __table({
+    name: 'econ_process',
+    indexes: [
+      { accessor: 'id', name: 'econ_process_id_idx_btree', algorithm: 'btree', columns: [
+        'id',
+      ] },
+      { accessor: 'world', name: 'econ_process_world_idx_btree', algorithm: 'btree', columns: [
+        'world',
+      ] },
+    ],
+    constraints: [
+      { name: 'econ_process_id_key', constraint: 'unique', columns: ['id'] },
+    ],
+  }, EconProcessRow),
   econ_recipe: __table({
     name: 'econ_recipe',
     indexes: [

@@ -363,3 +363,46 @@ fn room_verbs_apply_yield_make_and_coin_from_snapshot_json() {
     );
 }
 
+
+#[test]
+fn dividend_arrears_survive_a_policy_change_and_conserve_coin() {
+    let mut p = place(town(0, 3, &[]), vec![person("a","",0), person("b","",0)]);
+    p.tally.policy.dividend = 5;
+    policy::settle(&mut p);
+    assert_eq!((p.town.treasury, p.tally.transfers, p.tally.arrears), (1,2,8));
+    p.tally.policy.dividend = 0;
+    p.town.treasury += 7;
+    policy::settle(&mut p);
+    assert_eq!((p.town.treasury, p.tally.arrears), (0,0));
+    assert!(p.people.iter().all(|q| q.purse == 5));
+}
+
+#[test]
+fn utility_changes_the_basket_and_a_ceiling_changes_it_back() {
+    let mut q = person("buyer","",1);
+    for id in ["ale","silk"] { q.appetite.insert(id.into(), Portion { per_day:1.,kind:Kind::Want }); }
+    let mut w = world(vec![place(town(0,0,&[("ale",4.),("silk",4.)]),vec![q])]);
+    w.goods.push(good("silk",1,Kind::Want,false));
+    w.places[0].town.uses = BTreeMap::from([("ale".into(),1.),("silk".into(),1.)]);
+    let mut capped = w.clone();
+    capped.places[0].tally.policy = Policy { ceiling:1,good:"ale".into(),..Default::default() };
+    advance(&mut w, DAY_TICKS);
+    advance(&mut capped, DAY_TICKS);
+    assert_eq!(w.places[0].town.stock("silk"),3.);
+    assert_eq!(capped.places[0].town.stock("silk"),4.);
+    assert_eq!(capped.places[0].town.stock("ale"),3.);
+    assert_eq!(w.places[0].spent,1);
+    assert!(policy::utility(Kind::Want,2.) < 2.*policy::utility(Kind::Want,1.));
+}
+
+#[test]
+fn withholding_does_not_issue_coin_or_change_gross_output() {
+    let mut w = world(vec![place(town(0,100,&[]),vec![person("a","farmer",0)])]);
+    w.goods[0].base=80;
+    w.places[0].tally.policy.wage_tax=50;
+    advance(&mut w,DAY_TICKS);
+    let p=&w.places[0];
+    assert!(p.tally.taxes>0 && p.tally.output["grain"]>0.);
+    assert_eq!(p.town.treasury+p.people[0].purse,100);
+    assert!(p.wages>=p.tally.taxes);
+}

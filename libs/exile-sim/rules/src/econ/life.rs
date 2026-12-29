@@ -14,6 +14,7 @@
 //! Pure and deterministic: [`advance`] runs whole slices, so the same world advanced in one call or many ends the same.
 
 use super::season;
+use super::policy::{self, Policy};
 use super::steps::{Act, Action};
 use super::trade::{Good, Road, Town, dispatch};
 use super::{Kind, demand_share, price_multiplier};
@@ -288,6 +289,19 @@ pub struct Place {
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct Tally {
     #[serde(default)]
+    pub policy: Policy,
+    #[serde(default)]
+    pub arrears: i64,
+    #[serde(default)]
+    pub taxes: i64,
+    #[serde(default)]
+    pub transfers: i64,
+    /// Signed production by good, net of intermediate inputs since dawn.
+    #[serde(default)]
+    pub output: BTreeMap<String, f64>,
+    #[serde(default)]
+    pub utility: f64,
+    #[serde(default)]
     pub today: BTreeMap<String, [f64; 2]>,
     #[serde(default)]
     pub met: BTreeMap<String, f64>,
@@ -453,8 +467,17 @@ fn dawn(w: &mut World, t: i64, r: &mut Report) {
     r.dawns.push(t.div_euclid(DAY_TICKS));
     for p in &mut w.places {
         p.town.spoil_factors = p.room_verbs.keep.clone();
+        p.tally.output.clear();
+        p.tally.taxes = 0;
+        p.tally.transfers = 0;
+        p.tally.utility = 0.0;
         p.town.harvest(&w.goods);
+        for (id, amount) in &p.town.makes {
+            let factor = w.goods.iter().find(|g| g.id == *id).map_or(1.0, |g| g.yield_at(&p.town));
+            p.tally.output.insert(id.clone(), amount * factor);
+        }
         room_work(p, &w.goods);
+        policy::settle(p);
         (p.spent, p.alms, p.wages) = (0, 0, 0);
         p.tally.close();
     }
@@ -504,8 +527,10 @@ fn room_work(p: &mut Place, goods: &[Good]) {
         }
         for (in_good, &in_per) in &m.from {
             p.town.add(in_good, -amount * in_per);
+            *p.tally.output.entry(in_good.clone()).or_default() -= amount * in_per;
         }
         p.town.add(&m.good, amount);
+        *p.tally.output.entry(m.good.clone()).or_default() += amount;
     }
     if p.room_verbs.coin != 0 {
         p.town.treasury += p.room_verbs.coin;
@@ -586,7 +611,7 @@ fn work(w: &mut World, pi: usize, i: usize, mut budget: i64) {
     while budget > 0 && guard < 10_000 && !acts.is_empty() {
         guard += 1;
         if task.step == Step::Idle {
-            task = begin(&mut place.town, &acts, 0, pace, &keep);
+            task = begin(place, &acts, 0, pace, &keep);
             continue;
         }
         let used = budget.min(task.left);
@@ -596,7 +621,7 @@ fn work(w: &mut World, pi: usize, i: usize, mut budget: i64) {
             break;
         }
         if task.step == Step::Wait {
-            task = begin(&mut place.town, &acts, task.index, pace, &keep);
+            task = begin(place, &acts, task.index, pace, &keep);
             continue;
         }
         let Some(done) = acts.get(task.index as usize) else {
@@ -606,24 +631,27 @@ fn work(w: &mut World, pi: usize, i: usize, mut budget: i64) {
         for (g, &u) in &done.outputs {
             let u = if *g == product { u * yields } else { u };
             place.town.add(g, u);
+            *place.tally.output.entry(g.clone()).or_default() += u;
             if *g == product {
                 place.people[i].made += u;
             }
         }
-        task = if (task.index + 1) as usize >= acts.len() { Task::default() } else { begin(&mut place.town, &acts, task.index + 1, pace, &keep) };
+        task = if (task.index + 1) as usize >= acts.len() { Task::default() } else { begin(place, &acts, task.index + 1, pace, &keep) };
     }
     place.people[i].task = task;
 }
 
 /// Begins act `index` when the stores hold its inputs over what the town `keep`s back (using them), else waits at the
 /// station to look again.
-fn begin(town: &mut Town, acts: &[Act], index: i64, pace: f64, keep: &BTreeMap<String, f64>) -> Task {
+fn begin(place: &mut Place, acts: &[Act], index: i64, pace: f64, keep: &BTreeMap<String, f64>) -> Task {
+    let town = &mut place.town;
     let Some(act) = acts.get(index as usize) else { return Task::default() };
     if act.inputs.iter().any(|(g, &u)| town.stock(g) - keep.get(g).copied().unwrap_or(0.0) + 1e-9 < u) {
         return Task { step: Step::Wait, left: RECHECK_TICKS, index };
     }
     for (g, &u) in &act.inputs {
         town.add(g, -u);
+        *place.tally.output.entry(g.clone()).or_default() -= u;
     }
     let ticks = if act.action.by_hand() { ((act.ticks as f64 / pace.max(1e-6)).round() as i64).max(1) } else { act.ticks.max(1) };
     Task { step: Step::of(act.action), left: ticks, index }
@@ -637,8 +665,11 @@ fn pay(w: &mut World, pi: usize, i: usize) {
     let value = |id: &str| w.good(id).map_or(0, |g| w.price(town, g)) as f64;
     let inputs: f64 = recipe.inputs.iter().map(|(g, u)| value(g) * u).sum();
     let owed = ((p.made * (value(&recipe.product) - inputs)).max(0.0) * WAGE_SHARE).round() as i64;
-    let paid = owed.min(town.treasury.max(0));
+    let gross = owed.min(town.treasury.max(0));
     let place = &mut w.places[pi];
+    let tax = (i128::from(gross) * i128::from(place.tally.policy.wage_tax) / 100) as i64;
+    let paid = gross - tax;
+    place.tally.taxes += tax;
     place.town.treasury -= paid;
     place.wages += paid;
     place.people[i].purse += paid;
@@ -662,16 +693,32 @@ fn eat(w: &mut World, pi: usize, i: usize) {
     w.places[pi].people[i].fed = 1.0 - left / FOOD_PER_DAY;
 }
 
+pub fn household_price(w: &World, place: &Place, g: &Good) -> (i64, f64) {
+    let price = w.price(&place.town, g);
+    let charged = place.tally.policy.price(&g.id, price);
+    let ratio = price_multiplier(place.town.stock(&g.id), place.town.target(g));
+    (charged, if charged == price { ratio } else { charged as f64 / (w.price_level * g.base.max(1) as f64) })
+}
+
 /// Their own buying at the market hour: needs first, then wants, each along the demand curve at today's price.
 fn shop(w: &mut World, pi: usize, i: usize) {
     let appetite = w.places[pi].people[i].appetite.clone();
     let (mut needs, mut wants) = (Vec::new(), Vec::new());
     for kind in [Kind::Need, Kind::Want] {
-        for (good, portion) in appetite.iter().filter(|(_, p)| p.kind == kind && p.per_day > 0.0) {
+        let mut basket: Vec<_> = appetite.iter().filter(|(_, p)| p.kind == kind && p.per_day > 0.0).collect();
+        if kind == Kind::Want {
+            let place = &w.places[pi];
+            basket.sort_by_cached_key(|(id, portion)| {
+                let Some(g) = w.good(id) else { return std::cmp::Reverse(0) };
+                let (price, ratio) = household_price(w, place, g);
+                let score = policy::preference(portion.per_day, ratio, price, place.town.stock(id), place.people[i].purse);
+                std::cmp::Reverse(score.to_bits())
+            });
+        }
+        for (good, portion) in basket {
             let Some(g) = w.good(good).cloned() else { continue };
             let town = &w.places[pi].town;
-            let price = w.price(town, &g);
-            let ratio = price_multiplier(town.stock(good), town.target(&g));
+            let (price, ratio) = household_price(w, &w.places[pi], &g);
             let purse = w.places[pi].people[i].purse;
             let mut units = portion.per_day * demand_share(kind, ratio);
             if kind == Kind::Want {
@@ -689,6 +736,7 @@ fn shop(w: &mut World, pi: usize, i: usize) {
             }
             place.people[i].purse -= paid;
             place.tally.add(good, portion.per_day, units);
+            place.tally.utility += policy::utility(kind, units / portion.per_day);
             let met = (units / portion.per_day).min(1.0);
             if kind == Kind::Need { needs.push(met) } else { wants.push(met) }
         }

@@ -24,4 +24,7 @@ export default __t.row({
   price: __t.i64(),
   reserve: __t.f64(),
   met: __t.f64(),
+  keep: __t.f64(),
+  asked: __t.f64(),
+  got: __t.f64(),
 });

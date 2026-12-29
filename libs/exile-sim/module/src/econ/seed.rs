@@ -16,16 +16,7 @@ use exile_sim_rules::econ::dawn::{self, Home, Moved};
 use spacetimedb::{ReducerContext, Table};
 use std::collections::{BTreeMap, BTreeSet};
 
-/// A caravan's pace in blocks a tick and the share of its cargo lost on the way, by the link's kind (Commons
-/// `Transport.Kind`: a trail is slow and lossy, a train fast and safe).
-pub fn road_kind(kind: &str) -> (f64, f64) {
-    match kind.to_ascii_lowercase().as_str() {
-        "trail" => (0.10, 0.15),
-        "river" => (0.20, 0.05),
-        "train" | "rail" => (0.60, 0.0),
-        _ => (0.15, 0.05),
-    }
-}
+pub use exile_sim_rules::econ::snapshot::road_kind;
 
 pub fn reconcile(ctx: &ReducerContext, w: u64, s: &snap::Snapshot) {
     shape(ctx, w, s);
@@ -39,7 +30,11 @@ pub fn reconcile(ctx: &ReducerContext, w: u64, s: &snap::Snapshot) {
     let old_towns: BTreeMap<String, EconTown> = ctx.db.econ_town().world().filter(w).map(|t| (t.town.clone(), t)).collect();
     for t in &s.towns {
         let dead = t.people.iter().filter(|p| gone.contains(&p.id)).count() as i32;
+        let mut accounts = old_towns.get(&t.id).and_then(|o| o.accounts.as_deref())
+            .and_then(|a| serde_json::from_str::<exile_sim_rules::econ::life::Tally>(a).ok()).unwrap_or_default();
+        accounts.policy = s.policy.clone();
         let row = EconTown {
+            accounts: serde_json::to_string(&accounts).ok(),
             id: 0, world: w, town: t.id.clone(), name: t.name.clone(), tier: t.tier.clone(),
             population: (t.population - dead + away(&t.id, &t.people)).max(0),
             treasury: t.treasury, mood: t.mood, dimension: t.dimension.clone(), x: t.x, z: t.z, purses: t.purses,
@@ -124,13 +119,7 @@ fn shape(ctx: &ReducerContext, w: u64, s: &snap::Snapshot) {
     }
     ctx.db.econ_process().world().delete(w);
     for r in &s.recipes {
-        let made = |p: &&exile_sim_rules::econ::steps::Process| {
-            let key = p.product.item.clone().or_else(|| p.product.tag.as_ref().map(|t| format!("#{}", t.trim_start_matches('#'))));
-            key.and_then(|k| s.items.get(&k)).is_some_and(|g| *g == r.product)
-        };
-        let tier = r.tier.max(1);
-        let Some(p) = s.processes.iter().filter(made).filter(|p| p.tier <= tier).max_by_key(|p| p.tier) else { continue };
-        let acts = p.acts(tier, &s.items);
+        let Some(acts) = s.station(r) else { continue };
         ctx.db.econ_process().insert(EconProcess {
             id: 0, world: w, trade: r.trade.clone(), acts: serde_json::to_string(&acts).unwrap_or_default(),
         });

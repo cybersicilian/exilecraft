@@ -23,4 +23,10 @@ export default __t.row({
   pace: __t.f64(),
   owedAb: __t.i64().name("owed_ab"),
   owedBa: __t.i64().name("owed_ba"),
+  terrain: __t.f64(),
+  sea: __t.bool(),
+  pass: __t.bool(),
+  building: __t.i32(),
+  laid: __t.f64(),
+  trunk: __t.bool(),
 });

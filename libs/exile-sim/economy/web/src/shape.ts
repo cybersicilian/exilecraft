@@ -1,7 +1,7 @@
 // Rebuilds the game's economy document (Exile Commons `EconomyView`, version 1) from the database's rows, so the
 // page draws a live world exactly as it draws a save file. 64-bit columns arrive as bigint and leave as numbers.
 import type {
-  EconCaravan, EconDriver, EconGood, EconMarket, EconPerson, EconPrice, EconRecipe, EconRoad, EconTown, EconWorld,
+  EconCaravan, EconDriver, EconGood, EconProcess, EconMarket, EconPerson, EconPrice, EconRecipe, EconRoad, EconTown, EconWorld,
   FactoryLine, FactoryStage, FactoryStore,
 } from './module_bindings/types';
 
@@ -17,6 +17,7 @@ export interface Rows {
   roads: EconRoad[];
   caravans: EconCaravan[];
   recipes: EconRecipe[];
+  processes: EconProcess[];
   prices: EconPrice[];
   lines: FactoryLine[];
   stores: FactoryStore[];
@@ -32,7 +33,9 @@ export interface Snapshot {
   /** The simulation's time in game ticks. */
   time: number;
   priceLevel: number;
-  goods: { id: string; base: number; kind: string; food: boolean; minTier: string }[];
+  inflation?: unknown;
+  recipes: Record<string, unknown>[];
+  goods: { id: string; base: number; kind: string; food: boolean; minTier: string; spoil: number; seasonYield: unknown }[];
   towns: Record<string, unknown>[];
   links: Record<string, unknown>[];
   shipments: Record<string, unknown>[];
@@ -74,7 +77,11 @@ export interface Day {
   towns: Record<string, Record<string, number>>;
 }
 
-const n = (v: bigint | number): number => Number(v);
+function n(v: bigint | number): number {
+  if (typeof v === "bigint" && !Number.isSafeInteger(Number(v))) throw Error("Economy value exceeds integer precision");
+  return Number(v);
+}
+const optional = (s?: string): unknown => s ? JSON.parse(s) as unknown : undefined;
 const known = (v: number): number | undefined => (v < 0 ? undefined : v);
 
 export function rebuild(rows: Rows, w: EconWorld): { snap: Snapshot; history: Day[] } {
@@ -88,12 +95,15 @@ export function rebuild(rows: Rows, w: EconWorld): { snap: Snapshot; history: Da
   const people = byTown(mine(rows.people));
   const drivers = byTown(mine(rows.drivers));
   const recipes = new Map(mine(rows.recipes).map((r) => [r.trade, r]));
-  const towns = mine(rows.towns).sort((a, b) => a.name.localeCompare(b.name)).map((t) => ({
+  const acts = new Map(mine(rows.processes).map(p => [p.trade,optional(p.acts)]));
+  const towns = mine(rows.towns).map((t) => ({
     id: t.town, name: t.name, tier: t.tier, population: t.population, treasury: n(t.treasury), mood: t.mood,
+    month: t.month, swing: t.swing, roomVerbs: optional(t.roomVerbs), accounts: optional(t.accounts),
+    census: optional(t.census), features: optional(t.features),
     dimension: t.dimension, x: t.x, z: t.z, spent: n(t.spent), alms: n(t.alms), purses: n(t.purses), wages: n(t.wages),
     market: (markets.get(t.town) ?? []).sort((a, b) => a.good.localeCompare(b.good)).map((m) => ({
       good: m.good, stock: m.stock, target: m.target, perDay: m.perDay, makes: m.makes, need: m.need, ratio: m.ratio,
-      price: n(m.price), reserve: m.reserve, met: known(m.met),
+      price: n(m.price), keep: m.keep, asked: m.asked, got: m.got, reserve: m.reserve, met: known(m.met),
     })),
     demand: (drivers.get(t.town) ?? []).map((d) => ({
       trait: d.traitName, people: d.people, adds: JSON.parse(d.adds || '{}') as Record<string, number>, scale: d.scale,
@@ -101,19 +111,25 @@ export function rebuild(rows: Rows, w: EconWorld): { snap: Snapshot; history: Da
     people: (people.get(t.town) ?? []).map((p) => ({
       id: p.person, trade: p.trade || undefined, specialist: p.specialist || undefined, child: p.child,
       purse: n(p.purse), wage: n(p.wage), mood: p.mood, needsMet: known(p.needsMet), wantsMet: known(p.wantsMet),
+      task: {step: p.step || "Idle",left:n(p.stepLeft),index:n(p.stepIndex)}, phase:p.phase || undefined,
+      home: optional(p.home), offset:p.offset, appetite:optional(p.appetite), fed:p.fed,
       level: p.level, made: p.made, doing: doing(p, recipes.get(p.trade)),
     })),
   }));
   const time = n(w.time);
   const snap: Snapshot = {
-    version: 1, world: w.name, sample: w.sample, day: n(w.day), time, priceLevel: w.priceLevel,
-    goods: mine(rows.goods).map((g) => ({ id: g.good, base: n(g.base), kind: g.kind, food: g.food, minTier: g.minTier })),
+    factories: [], version: 1, world: w.name, sample: w.sample, day: n(w.day), time, priceLevel: w.priceLevel,
+    inflation: optional(w.inflation),
+    recipes: [...recipes.values()].map(r => ({ trade:r.trade, product:r.product, output:r.output,
+      inputs:optional(r.inputs), strokeTicks:n(r.strokeTicks), offSeason:r.offSeason, surplus:r.surplus, acts:acts.get(r.trade) })),
+    goods: mine(rows.goods).map((g) => ({ id: g.good, base: n(g.base), kind: g.kind, food: g.food, minTier: g.minTier, spoil:g.spoil, seasonYield:optional(g.seasonYield) })),
     towns,
     links: mine(rows.roads).map((r) => ({
+      pace:r.pace, balances:[n(r.owedAb),n(r.owedBa)], sea:r.sea, pass:r.pass, terrain:r.terrain,
       a: r.a, b: r.b, kind: r.kind, length: r.length, carries: r.carries, cargoPerDay: r.cargoPerDay, owed: n(r.owed),
     })),
     shipments: mine(rows.caravans).map((c) => ({
-      from: c.fromTown, to: c.toTown, good: c.good, units: Math.round(c.cargo * 100) / 100,
+      from: c.fromTown, to: c.toTown, good: c.good, units: c.cargo,
       received: c.arrived ? c.cargo : 0, paid: n(c.paid), owed: 0, toll: n(c.toll), onRoad: !c.arrived,
       arrivesIn: Math.max(0, n(c.arrives) - time),
     })),

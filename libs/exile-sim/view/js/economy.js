@@ -343,3 +343,16 @@ $('file').addEventListener('change', async (e) => {
 $('search').addEventListener('input', (e) => { view.search = e.target.value; renderTab(); });
 
 if (params.get('src')) fallBack(); else follow().catch((e) => { $('status').textContent = `No live link: ${e.message}`; fallBack(); });
+
+// A live redraw can never replace a pinned what-if frame.
+$('simulate').onclick = async () => {
+  const panel = $('observatory');
+  panel.hidden = !panel.hidden;
+  $('simulate').setAttribute('aria-expanded', String(!panel.hidden));
+  if (panel.hidden || panel.shadowRoot) return;
+  try {
+    const [{mount}, {default: engine}] = await Promise.all([import('./observatory.mjs'), import('./observatory-engine.mjs')]);
+    await mount(panel, {bytes: Uint8Array.from(atob(engine), c => c.charCodeAt(0)),
+      worker: './js/observatory-worker.mjs', latest: () => [view.snap, view.from]});
+  } catch { panel.textContent = 'Unable to load the economic rules. Close and reopen to retry.'; }
+};

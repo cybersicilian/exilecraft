@@ -22,4 +22,5 @@ export default __t.row({
   gameTime: __t.i64().name("game_time"),
   heardAt: __t.timestamp().name("heard_at"),
   pushedAt: __t.timestamp().name("pushed_at"),
+  inflation: __t.option(__t.string()),
 });

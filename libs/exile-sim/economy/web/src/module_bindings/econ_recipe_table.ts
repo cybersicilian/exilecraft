@@ -18,4 +18,6 @@ export default __t.row({
   output: __t.f64(),
   inputs: __t.string(),
   strokeTicks: __t.i64().name("stroke_ticks"),
+  offSeason: __t.option(__t.string()).name("off_season"),
+  surplus: __t.bool(),
 });

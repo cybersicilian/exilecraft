@@ -128,6 +128,9 @@ pub struct EconTown {
     /// none from a game that runs the town day itself. The dawn settles its day count, bedrooms and safety in it.
     #[default(None::<String>)]
     pub census: Option<String>,
+    /// Daily value added and town obligations. Old worlds start with no arrears.
+    #[default(None::<String>)]
+    pub accounts: Option<String>,
 }
 
 /// A road nobody is laying (`EconRoad::building`).

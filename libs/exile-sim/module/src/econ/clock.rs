@@ -59,7 +59,7 @@ pub fn load(ctx: &ReducerContext, w: &EconWorld) -> Loaded {
             town: Town { id: i as i32, people: t.population, treasury: t.treasury, stock: BTreeMap::new(),
                 makes: BTreeMap::new(), uses: BTreeMap::new(), month: Some(t.month).filter(|m| *m >= 0), swing: t.swing,
                 keeps: BTreeMap::new(), spoil_factors },
-            people: vec![], spent: t.spent, alms: t.alms, wages: t.wages, tally: Default::default(), room_verbs,
+            people: vec![], spent: t.spent, alms: t.alms, wages: t.wages, tally: t.accounts.as_deref().and_then(|a| serde_json::from_str(a).ok()).unwrap_or_default(), room_verbs,
         }
     }).collect();
     for m in &markets {
@@ -160,7 +160,9 @@ pub fn store(ctx: &ReducerContext, w: &EconWorld, l: Loaded, r: &Report) {
     for (i, t) in l.towns.iter().enumerate() {
         let p = &world.places[i];
         let purses = p.people.iter().map(|q| q.purse).sum();
-        let row = EconTown { treasury: p.town.treasury, spent: p.spent, alms: p.alms, wages: p.wages, purses, ..t.clone() };
+        // Market rows own today's asks and the last day's fulfillment.
+        let accounts = life::Tally { today: Default::default(), met: Default::default(), ..p.tally.clone() };
+        let row = EconTown { accounts: serde_json::to_string(&accounts).ok(), treasury: p.town.treasury, spent: p.spent, alms: p.alms, wages: p.wages, purses, ..t.clone() };
         if row != *t {
             ctx.db.econ_town().id().update(row);
         }

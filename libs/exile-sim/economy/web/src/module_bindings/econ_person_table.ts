@@ -32,4 +32,11 @@ export default __t.row({
   stepLeft: __t.i64().name("step_left"),
   stepIndex: __t.i64().name("step_index"),
   made: __t.f64(),
+  home: __t.option(__t.string()),
+  needFood: __t.f64().name("need_food"),
+  needHome: __t.f64().name("need_home"),
+  needWork: __t.f64().name("need_work"),
+  needSafety: __t.f64().name("need_safety"),
+  needCommunity: __t.f64().name("need_community"),
+  ownRoom: __t.bool().name("own_room"),
 });

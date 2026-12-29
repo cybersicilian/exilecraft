@@ -51,6 +51,7 @@ export const EconGood = __t.object("EconGood", {
   food: __t.bool(),
   minTier: __t.string(),
   spoil: __t.f64(),
+  seasonYield: __t.option(__t.string()),
 });
 export type EconGood = __Infer<typeof EconGood>;
 
@@ -68,6 +69,9 @@ export const EconMarket = __t.object("EconMarket", {
   price: __t.i64(),
   reserve: __t.f64(),
   met: __t.f64(),
+  keep: __t.f64(),
+  asked: __t.f64(),
+  got: __t.f64(),
 });
 export type EconMarket = __Infer<typeof EconMarket>;
 
@@ -93,6 +97,13 @@ export const EconPerson = __t.object("EconPerson", {
   stepLeft: __t.i64(),
   stepIndex: __t.i64(),
   made: __t.f64(),
+  home: __t.option(__t.string()),
+  needFood: __t.f64(),
+  needHome: __t.f64(),
+  needWork: __t.f64(),
+  needSafety: __t.f64(),
+  needCommunity: __t.f64(),
+  ownRoom: __t.bool(),
 });
 export type EconPerson = __Infer<typeof EconPerson>;
 
@@ -106,6 +117,14 @@ export const EconPrice = __t.object("EconPrice", {
 });
 export type EconPrice = __Infer<typeof EconPrice>;
 
+export const EconProcess = __t.object("EconProcess", {
+  id: __t.u64(),
+  world: __t.u64(),
+  trade: __t.string(),
+  acts: __t.string(),
+});
+export type EconProcess = __Infer<typeof EconProcess>;
+
 export const EconRecipe = __t.object("EconRecipe", {
   id: __t.u64(),
   world: __t.u64(),
@@ -114,6 +133,8 @@ export const EconRecipe = __t.object("EconRecipe", {
   output: __t.f64(),
   inputs: __t.string(),
   strokeTicks: __t.i64(),
+  offSeason: __t.option(__t.string()),
+  surplus: __t.bool(),
 });
 export type EconRecipe = __Infer<typeof EconRecipe>;
 
@@ -130,6 +151,12 @@ export const EconRoad = __t.object("EconRoad", {
   pace: __t.f64(),
   owedAb: __t.i64(),
   owedBa: __t.i64(),
+  terrain: __t.f64(),
+  sea: __t.bool(),
+  pass: __t.bool(),
+  building: __t.i32(),
+  laid: __t.f64(),
+  trunk: __t.bool(),
 });
 export type EconRoad = __Infer<typeof EconRoad>;
 
@@ -149,6 +176,12 @@ export const EconTown = __t.object("EconTown", {
   wages: __t.i64(),
   spent: __t.i64(),
   alms: __t.i64(),
+  month: __t.i32(),
+  swing: __t.f64(),
+  features: __t.option(__t.string()),
+  roomVerbs: __t.option(__t.string()),
+  census: __t.option(__t.string()),
+  accounts: __t.option(__t.string()),
 });
 export type EconTown = __Infer<typeof EconTown>;
 
@@ -164,6 +197,7 @@ export const EconWorld = __t.object("EconWorld", {
   gameTime: __t.i64(),
   heardAt: __t.timestamp(),
   pushedAt: __t.timestamp(),
+  inflation: __t.option(__t.string()),
 });
 export type EconWorld = __Infer<typeof EconWorld>;
 

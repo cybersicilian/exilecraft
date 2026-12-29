@@ -54,6 +54,7 @@ pub(crate) fn owned(owner: Identity, name: &str) -> String {
 #[reducer]
 pub fn econ_push(ctx: &ReducerContext, name: String, snapshot: String) -> Result<(), String> {
     let s: snap::Snapshot = serde_json::from_str(&snapshot).map_err(|e| format!("not an economy: {e}"))?;
+    if !s.policy.valid() { return Err("invalid economic policy".into()); }
     if s.version != 1 {
         return Err(format!("economy version {} is not 1", s.version));
     }

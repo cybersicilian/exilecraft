@@ -155,7 +155,7 @@ function board(s){
 export function economy(s){
   return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Economy Explorer · Exilecraft</title>${faviconLinks()}<style>${style}${css}${routeStyle}${financeStyle}</style>
-  <body>${navigation("economy")}<main>${board(s)}
+  <body>${navigation("economy")}<main><a href="/economy/observatory">⌁ Economic Observatory</a>${board(s)}
   <footer><a href="/world#atlas">↖ World Map</a><span id="notice" role="status"></span><a href="/economy" id="refresh">Refresh ↻</a></footer>
   </main><script defer src="/economy/explorer.js"></script></body></html>`;
 }

@@ -26,4 +26,10 @@ export default __t.row({
   wages: __t.i64(),
   spent: __t.i64(),
   alms: __t.i64(),
+  month: __t.i32(),
+  swing: __t.f64(),
+  features: __t.option(__t.string()),
+  roomVerbs: __t.option(__t.string()).name("room_verbs"),
+  census: __t.option(__t.string()),
+  accounts: __t.option(__t.string()),
 });
