@@ -11,6 +11,8 @@ pub mod dawn;
 pub mod far;
 pub mod famine;
 pub mod feeder;
+/// Pure settlement rules; no authoritative persistence or player access is wired yet.
+pub mod finance;
 pub mod keeping;
 pub mod life;
 pub mod links;
