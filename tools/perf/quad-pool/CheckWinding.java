@@ -27,7 +27,7 @@ public final class CheckWinding extends ClassLoader {
             (com.sun.management.ThreadMXBean) ManagementFactory.getThreadMXBean();
     private static final BakedQuad[] KEEP = new BakedQuad[16384];
 
-    private CheckWinding(String mode) throws Exception {
+    CheckWinding(String mode) throws Exception {
         directory = Path.of(mode);
         var type = loadClass(BAKERY);
         var signature = MethodType.methodType(BakedQuad.class, Vector3f.class, Vector3f.class, BlockElementFace.class,
@@ -37,12 +37,14 @@ public final class CheckWinding extends ClassLoader {
     }
 
     @Override protected Class<?> loadClass(String name, boolean resolve) throws ClassNotFoundException {
-        if (!name.equals(BAKERY) && !name.startsWith(BAKERY+"$")) return super.loadClass(name, resolve);
+        boolean builder = name.equals("net.minecraft.client.resources.model.SimpleBakedModel$Builder");
+        if (!builder && !name.equals("CompareBakes$Runner") && !name.equals(BAKERY) && !name.startsWith(BAKERY+"$"))
+            return super.loadClass(name, resolve);
         synchronized (getClassLoadingLock(name)) {
             var type = findLoadedClass(name);
             if (type == null) {
                 String file = name.replace('.', '/')+".class";
-                try (var source = name.equals(BAKERY) ? Files.newInputStream(directory.resolve(file))
+                try (var source = name.equals(BAKERY) || builder ? Files.newInputStream(directory.resolve(file))
                         : getSystemResourceAsStream(file)) {
                     byte[] data = source.readAllBytes();
                     type = defineClass(name, data, 0, data.length);

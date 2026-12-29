@@ -11,8 +11,8 @@ out=$(mktemp -d)
 trap 'rm -rf -- "$out"' EXIT
 case ${2:-} in
     "") modes=(stock faces); placed=false ;;
-    --winding) modes=(stock order faces both); placed=true ;;
-    *) echo "Expected GAME [--winding]" >&2; exit 1 ;;
+    --winding|--paired) modes=(stock order faces both); placed=true ;;
+    *) echo "Expected GAME [--winding | --paired]" >&2; exit 1 ;;
 esac
 python3 -B tools/perf/quad-pool/inputs.py "$root" "$game" "$out" "$placed"
 cp="$(cat "$out/extra"):$(paste -sd: "$dev/gameTestServerLegacyClasspath.txt")"
@@ -42,8 +42,13 @@ jvm=(java -XX:+UseSerialGC -XX:ActiveProcessorCount=1 -XX:CICompilerCount=2 -Xba
 jvm+=("-Dtest.placed=$placed")
 for mode in "${modes[@]}"; do
     "${jvm[@]}" -cp "$out:$cp" -XX:TieredStopAtLevel=1 -Xmx128m WeavePool "$mode"
+    if [[ ${2:-} == --paired ]]; then continue; fi
     "${jvm[@]}" -cp "$out/$mode:$out:$cp" -Xmx224m -javaagent:probe.jar CheckPool "$mode" "$(cat models)"
 done
+if [[ ${2:-} == --paired ]]; then
+    "${jvm[@]}" -cp "$out/stock:$out:$cp" -Xmx224m CompareBakes "$(cat models)"
+    exit
+fi
 "${jvm[@]}" -cp "$out/unknown:$out/faces:$out:$cp" -XX:TieredStopAtLevel=1 -Xmx96m CheckPool extra
 if [[ "$placed" == true ]]; then
     for builder in stock faces; do

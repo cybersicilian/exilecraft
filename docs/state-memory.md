@@ -25,6 +25,50 @@ changes. Omit the property and relaunch to disable each trial.
 | `-Dexilecraft.experiment.bakeKeys=true` | ModernFix 5.28.0, insertion-ordered model keys during reload | Index growth and event compatibility |
 | `-Dexilecraft.experiment.bakeVariants=true` | ModernFix 5.28.0, reuse repeated model variant strings | Grid order, cost for unique grids |
 
+## Where deferral can help
+
+The sealed .7 Compact multiplayer control on Dec 27 used a 4 GiB heap on
+the 128 GiB Mac. The target is 6,000,000,000 bytes for the entire process.
+These are medians from the title interval and the first 50 seconds of the
+first visit, before death. Focus changes and menus limit frame comparisons.
+
+| Phase | Physical samples | Footprint GB | Gap MiB | JVM samples | Heap used MiB | Metaspace used MiB |
+|---|---:|---:|---:|---:|---:|---:|
+| Title | 34 | 8.511 | 2,395 | 3 | 3,759 | 976 |
+| First visit | 50 | 9.455 | 3,295 | 4 | 3,694 | 1,053 |
+
+Source is the operator's `compact7` control for `5724fe596b2b`. Verify
+`proc.csv`, `heap.log` and `intervals.json` against `SHA256SUMS`. Take
+`physical_MiB` and the JVM's heap and Metaspace used KiB separately over
+the half-open windows. Metaspace already includes class space. Heap usage
+includes garbage. These counters overlap the OS total and cannot be added
+or subtracted to estimate native memory.
+
+Title Metaspace use was 93% of the first visit's median.
+Prioritize startup classes that stay unused through travel and rejoin.
+For factories, measure after the first real chunk or menu as well as at
+registration. The [block factory replay](#deferred-block-entity-factories)
+lost most of its initial advantage after every link. Class metadata alone
+is smaller than the gap. Even the [89 MiB state layout estimate](#block-state-layout-choices)
+and [17 MiB face replay](#sharing-baked-faces) each cover under 3% of it.
+Keep full-process measurement, graphics and native allocations on the same
+[play route](play-measurements.md). The [older OS breakdown](compact-memory.md)
+comes from another build and cannot explain a .7 or .8 delta.
+
+The offline survey found 835 constructor references implementing EntityType.EntityFactory
+in 20 archives, including 311 at Goety's ModEntityType and 102 at Tide's
+TideFish. For comparison, 1,644 EntityRendererProvider and 613
+BlockEntityRendererProvider references include factories that a reload may
+invoke immediately. One class may appear at several sites. The scan of 667
+archives including nested dependencies grouped LambdaMetafactory sites by
+method and factory interface, retained groups of five or more and counted
+constructor handles. The .7 recording used aggregate class counts and sampled
+allocations. Neither establishes when each constructor class loaded.
+Before widening [the factory patch](#deferred-block-entity-factories), check
+the concrete targets in the [diagnostic class log](compact-residency.md)
+through title, reload, play and rejoin. Test attribute registration for
+early links and check first-spawn frame time.
+
 ## Offline evidence
 
 With Java 21, Python 3.11+, the cached ModDev dependencies and an installed client,
@@ -639,6 +683,66 @@ Keep both options off pending #3750. Check model rotations, texture seams,
 Sift Euler rotations, custom resource packs, first draws, shader changes,
 reload, reconnect, GC, physical memory and frame times. Compare stock, each
 flag alone and both together. Reject any visual or frame pacing regression.
+
+## Matched face bakes
+
+Run `~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-quad-pool.sh "$GAME" --paired`
+against the same .7 Compact snapshot. This isolates the work of baking and
+inserting faces. One Java 21 process loads four separately transformed pairs
+of FaceBakery and SimpleBakedModel.Builder. They share the parsed elements,
+resolved synthetic tiles and transformed quad class. The run uses the same
+11,903 models at X0_Y0 with unculled insertion. Each pass verifies per-model
+lengths and compares all 471,450 faces in sequence to the original, including
+every vertex word, sprite identity, direction, tint, shade and ambient occlusion.
+The reference vertex checksum is `6d60c50b8cd8ca70`.
+
+After two warmups, eight rounds rotate the four configurations so each
+runs twice in each position. Before each pair the fixture resets FerriteCore
+and requests collection. The repeat builds a second set with the first
+still live, without another reset. Both use new builders. The columns show
+median thread CPU, median thread allocation, the range of additional face
+objects and the number of rounds faster than the corresponding original.
+Only bake and insertion work, including builder creation and storage, is
+timed. Checks, reset and parsing are outside the timed region.
+
+| Pass | Options | CPU ms | Allocated MiB | New live faces | Faster |
+|---|---|---:|---:|---:|---:|
+| Fresh | Original | 192.174 | 230.191 | 471,450 | — |
+| Fresh | faceOrder | 180.495 | 198.234 | 471,450 | 6/8 |
+| Fresh | quadFaces | 281.342 | 231.445 | 96,403–98,027 | 0/8 |
+| Fresh | Both | 278.074 | 199.491 | 96,091–97,995 | 0/8 |
+| Repeat | Original | 188.278 | 229.690 | 471,450 | — |
+| Repeat | faceOrder | 164.778 | 197.734 | 471,450 | 8/8 |
+| Repeat | quadFaces | 292.631 | 230.774 | 94,417–96,166 | 0/8 |
+| Repeat | Both | 273.859 | 198.821 | 94,252–96,322 | 0/8 |
+
+Each additional face costs 48 bytes on this JVM. The repeat counts only
+identities absent from the first set. Table cost, other retained objects
+and garbage collection affect the actual heap delta. A second full set
+is a reuse stress test. ModernFix can keep far fewer live models in play.
+
+The initial private comparison at 262eef421 had fresh CPU medians of
+169.0 ms for the original and 227.3 ms with both trials. On the repeat
+they were 156.4 and 246.1 ms. Three alternatives failed to reverse that
+result. Storing the bindings in a record, passing constant field handles
+with 32,768 slots, and moving cache comparisons into the builder with
+8,192 slots all lost to their same-run control in eight out of eight
+fresh and repeat comparisons with both options. The larger index lowered
+fresh face counts to 50,646–51,573, but its repeat took 315.5 ms against
+191.7 ms. It also quadrupled the table's slot count. None of these
+alternatives changed the shipped paths.
+
+Keep the trials disabled. Test faceOrder independently first. A faster
+repeated bake would still need a first-draw and p95/p99 frame-time check
+on the same route. A slower isolated bake signals a risk to on-demand
+loading and does not establish an FPS loss.
+
+On the shared checkout, faceOrder alone cut temporary allocations by
+31.96 MiB per pass. Its CPU medians fell by 6% fresh and 12% on repeat.
+With both options, the first set avoided about 17.1 MiB of face objects
+before table costs. The repeat avoided another 17.2 MiB while the first
+set stayed live. Both passes took about 45% more thread CPU than stock.
+These percentages describe the fixture only. No player setting changed.
 
 ## Deferring NeoForge menu screens
 
