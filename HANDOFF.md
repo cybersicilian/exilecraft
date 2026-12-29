@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-29 · [Landfall storage #3809](https://github.com/cybersicilian/exilecraft/issues/3809)** · Basket, wooden crate and hide sack are independent stump goals. A stockpile counts early. The route still waits for fire and night. 48 advancement and 3 wiki tests passed. Check placement and full sack pickup in the next combined client.
+
 **2026-12-29 · #3801** · Party trade and nearby discovery sharing are integrated in `352ff644a` and `449e983bb`. The standalone trade staging check passed 10,000 randomized cases; paired acceptance remains open. This request prohibited Gradle and game boots.
 
 **2026-12-29 · [Diary sketches](docs/dialogue/neighbours.md) #3702** · Stories, trades and tasks pick margin art. After the .9 source cut. Paired check pending.
@@ -147,7 +149,7 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 ## Triage
 - Human, S, #3810 — Check remedies and rejoin.
 
-- Human, S, #3809 — In .9, test solo and shared work, old saves and both power networks.
+- Human, S, #3809 — Check pre-fire containers, stockpile credit after night, solo and shared work, old saves and both power networks.
 
 - Human, S, #3807 — Try both tiers in a fresh lodge, sheepfold and settler capital after .9 integration.
 

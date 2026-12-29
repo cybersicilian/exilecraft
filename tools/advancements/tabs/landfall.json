@@ -111,7 +111,7 @@
       "pillar": "survive",
       "parent": "awake",
       "required": false,
-      "icon": "exile_core:dried_herbs",
+      "icon": "exile_core:bandage",
       "title": "Basic Medicine",
       "description": "Look for bandages in the barrels by the pod. At a crafting stump, combine 2 paper and 1 string for 2 bandages, or 2 sticks and 1 string for a splint. Legs need splints.",
       "criteria": [
@@ -320,7 +320,7 @@
       "parent": "stump",
       "icon": "exile_tinkers:plant_fibre",
       "title": "Cordage",
-      "description": "Craft three plant fibres into one cordage on the stump. Use cordage for bindings, stockpile ropes and a bow drill.",
+      "description": "Craft three plant fibres into one cordage on the stump. For storage, use one cordage for a wooden crate or hide sack, or two for a basket. Save more for bindings, a bow drill and stockpile ropes.",
       "criteria": [
         {
           "kind": "have",
@@ -335,6 +335,64 @@
       "required": false,
       "recipe_items": [
         "exile_tinkers:cordage"
+      ]
+    },
+    "basket": {
+      "pillar": "store",
+      "parent": "stump",
+      "required": false,
+      "icon": "exile_core:basket",
+      "title": "A Basket for Loose Items",
+      "description": "On the stump, put two sticks in opposite corners and fill the other two with cordage. Place the basket beside your stump for flint and spare fibre. Stack logs and stone in a stockpile.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "exile_core:basket",
+          "say": "Place a basket"
+        }
+      ],
+      "notes": [
+        "exile_core:first_container"
+      ]
+    },
+    "wooden_crate": {
+      "pillar": "store",
+      "parent": "stump",
+      "required": false,
+      "icon": "exile_core:oak_crate",
+      "title": "A Roomier Crate",
+      "description": "Short on fibre? Put three matching planks on the stump and one cordage in the bottom right. Place the wooden crate for loose items. It holds more than a basket.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "#exile_core:wooden_crates",
+          "say": "Place any wooden crate"
+        }
+      ],
+      "notes": [
+        "exile_core:first_container"
+      ]
+    },
+    "hide_sack": {
+      "pillar": "store",
+      "parent": "stump",
+      "required": false,
+      "icon": "exile_core:hide_sack",
+      "title": "A Sack for the Road",
+      "description": "Set one cordage in the top right of the stump and hides in the other three slots. Place the hide sack and pack your supplies. Break it to take the contents with you.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "exile_core:hide_sack",
+          "say": "Place a hide sack"
+        }
+      ],
+      "notes": [
+        "exile_core:first_container",
+        "exile_core:first_hide"
       ]
     },
     "hafted": {
@@ -410,11 +468,11 @@
     },
     "keep": {
       "pillar": "store",
-      "parent": "fire",
+      "parent": "stump",
       "frame": "goal",
-      "icon": "exile_core:basket",
+      "icon": "minecraft:oak_log",
       "title": "A Stockpile",
-      "description": "Stand upright and use sticks on level ground to mark four corners of a rectangle. Leave at least one block between posts. Tie cordage to each post in order, then back to the first. Place a basket or crate inside.",
+      "description": "For blocks, stand upright and plant four sticks at the corners of a level rectangle. Leave at least one block between posts. Tie cordage to each in turn, then back to the first. Place a container for loose items nearby.",
       "criteria": [
         {
           "kind": "hint",
@@ -425,7 +483,7 @@
           "kind": "hint",
           "trigger": "place",
           "match": "exile_core:basket|exile_core:*_crate|exile_core:hide_sack|exile_core:crock|exile_core:storage_jar",
-          "say": "Place a basket, crate or crock"
+          "say": "Place basket, crate, sack, crock or jar"
         }
       ],
       "notes": [
@@ -436,7 +494,16 @@
       "flags": [
         "stockpile"
       ],
-      "required": false
+      "required": false,
+      "recipe_items": [
+        "minecraft:stick",
+        "exile_tinkers:cordage",
+        "exile_core:basket",
+        "exile_core:oak_crate",
+        "exile_core:hide_sack",
+        "exile_core:crock",
+        "exile_core:storage_jar"
+      ]
     },
     "inlay": {
       "pillar": "make",
@@ -755,7 +822,7 @@
     "hunt": {
       "pillar": "fight",
       "parent": "fire",
-      "icon": "exile_core:hide_sack",
+      "icon": "exile_core:raw_hide",
       "title": "The Hunt",
       "description": "Kill two grazing animals such as cows, sheep or goats. Collect two rawhide strips. Combine three raw hides with one cordage to make a Hide Sack.",
       "criteria": [
@@ -2747,7 +2814,7 @@
       "icon": "exile_tinkers:cordage",
       "title": "Twist cordage",
       "frame": "task",
-      "description": "Craft three plant fibres into one cordage on the stump. Use cordage for bindings, stockpile ropes and a bow drill.",
+      "description": "Craft three plant fibres into one cordage on the stump. For storage, use one cordage for a wooden crate or hide sack, or two for a basket. Save more for bindings, a bow drill and stockpile ropes.",
       "criteria": [
         {
           "kind": "advancement",
@@ -2814,7 +2881,7 @@
       "icon": "exile_core:stockpile_stake",
       "title": "Set up a stockpile",
       "frame": "task",
-      "description": "Stand upright and use sticks on level ground to mark four corners of a rectangle. Leave at least one block between posts. Tie cordage to each post in order, then back to the first. Place a basket or crate inside.",
+      "description": "For blocks, stand upright and plant four sticks at the corners of a level rectangle. Leave at least one block between posts. Tie cordage to each in turn, then back to the first. Place a container for loose items nearby.",
       "criteria": [
         {
           "kind": "advancement",

@@ -2202,7 +2202,7 @@
    "exists": false,
    "hidden": false,
    "title": "Vacuum Freezer",
-   "description": "Hammer the frame shown in the plan. Freeze snow into portable water for an enclosed lunar base. Use 4 × Snow Block on the Vacuum Freezer to get 1 × Ice.",
+   "description": "Fit the Vacuum Trap and strike the frame with a hammer. Freeze snow into portable water for an enclosed lunar base. Use 4 × Snow Block on the Vacuum Freezer to get 1 × Ice.",
    "pillar": "settle",
    "criteria": [
     "Work the Vacuum Freezer"
@@ -2250,7 +2250,7 @@
    "exists": false,
    "hidden": false,
    "title": "Daylight Breeder",
-   "description": "Leave the glass collectors open to the sky to breed fuel for the fusion reactor. Assemble the plan and strike the frame with a hammer.",
+   "description": "Set the Solar Collector between lead and silver bricks. Centre the Lumen Lens between two daylight detectors and hammer the frame. Leave the sky open to breed fusion fuel.",
    "pillar": "power",
    "criteria": [
     "Form the Daylight Breeder"
@@ -2298,7 +2298,7 @@
    "exists": false,
    "hidden": false,
    "title": "Fusion Reactor",
-   "description": "Prepare fuel in the daylight breeder and give the reactor a power outlet for the orbital works. Assemble the plan and strike the frame with a hammer.",
+   "description": "Set the Injection Lens in the ring and hammer the frame. Bring fuel from the Daylight Breeder and connect the power outlet.",
    "pillar": "power",
    "criteria": [
     "Form the Fusion Reactor"
@@ -2394,7 +2394,7 @@
    "exists": false,
    "hidden": false,
    "title": "Dissolving Plant",
-   "description": "Supply hydrochloric acid to the copper tank to separate metals from lunar ore. Assemble the plan and strike the frame with a hammer.",
+   "description": "Fit the Acid Impeller beside the Fluid Tank. Hammer the frame and supply hydrochloric acid to separate metals from lunar ore.",
    "pillar": "make",
    "criteria": [
     "Form the Dissolving Plant"
@@ -2490,7 +2490,7 @@
    "exists": false,
    "hidden": false,
    "title": "Sintering Furnace",
-   "description": "Join the pressing bay to the plasma hearth. Fire carbide powder under argon for cutting tools. Assemble the plan and strike the frame with a hammer.",
+   "description": "Fit the Sintering Die and Mechanical Press in the pressing bay. Join it to the plasma hearth and strike the frame with a hammer. Fire carbide powder under argon for cutting tools.",
    "pillar": "make",
    "criteria": [
     "Form the Sintering Furnace"
@@ -7088,7 +7088,7 @@
    "exists": false,
    "hidden": false,
    "title": "Descent Rig",
-   "description": "Hammer the frame shown in the plan. Rig a slow descent before the Dragon throws you from a tower. Use 1 × Phantom Membrane on the Descent Rig to gain Slow Falling for 3 min.",
+   "description": "Fit the Descent Brake and strike the frame with a hammer. Rig a slow descent before the Dragon throws you from a tower. Use 1 × Phantom Membrane on the Descent Rig to gain Slow Falling for 3 min.",
    "pillar": "survive",
    "criteria": [
     "Work the Descent Rig"
@@ -7135,7 +7135,7 @@
    "exists": false,
    "hidden": false,
    "title": "Horizon Scope",
-   "description": "Hammer the frame shown in the plan. See through the dark while searching the End towers. Use 2 × Golden Carrot on the Horizon Scope to gain Night Vision for 6 min.",
+   "description": "Fit the Sighting Lens and strike the frame with a hammer. See through the dark while searching the End towers. Use 2 × Golden Carrot on the Horizon Scope to gain Night Vision for 6 min.",
    "pillar": "explore",
    "criteria": [
     "Work the Horizon Scope"
@@ -7182,7 +7182,7 @@
    "exists": false,
    "hidden": false,
    "title": "Pearl Recovery",
-   "description": "Hammer the frame shown in the plan. Recover pearls from spare Eyes after opening the portal. Keep them for jumps between ledges. Use 1 × Ender Eye on the Pearl Recovery to get 1 × Ender Pearl.",
+   "description": "Fit the Pearl Cradle and strike the frame with a hammer. Recover pearls from spare Eyes after opening the portal. Keep them for jumps between ledges. Use 1 × Ender Eye on the Pearl Recovery to get 1 × Ender Pearl.",
    "pillar": "move",
    "criteria": [
     "Work the Pearl Recovery"
@@ -7229,7 +7229,7 @@
    "exists": false,
    "hidden": false,
    "title": "Charge Retort",
-   "description": "Hammer the frame shown in the plan. Recover blaze powder from surplus fire charges for Eyes of Ender. Use 3 × Fire Charge on the Charge Retort to get 1 × Blaze Powder.",
+   "description": "Fit the Retort Throat and strike the frame with a hammer. Recover blaze powder from surplus fire charges for Eyes of Ender. Use 3 × Fire Charge on the Charge Retort to get 1 × Blaze Powder.",
    "pillar": "make",
    "criteria": [
     "Work the Charge Retort"
@@ -7276,7 +7276,7 @@
    "exists": false,
    "hidden": false,
    "title": "Void Anchor",
-   "description": "Hammer the frame shown in the plan. Brace for the Dragon’s blows while tearing down the caged crystals. Use 4 × Obsidian on the Void Anchor to gain Resistance for 2 min.",
+   "description": "Fit the Anchor Yoke and strike the frame with a hammer. Brace for the Dragon’s blows while tearing down the caged crystals. Use 4 × Obsidian on the Void Anchor to gain Resistance for 2 min.",
    "pillar": "fight",
    "criteria": [
     "Work the Void Anchor"
@@ -7424,7 +7424,7 @@
    "exists": false,
    "hidden": false,
    "title": "Shear pin",
-   "description": "Make a Shear Pin. Fit it to a machine’s shaft to protect the machine if the load gets too high.",
+   "description": "Cut a Shaft on a Mechanical Saw to make a Shear Pin. It breaks under overload to disconnect the line.",
    "pillar": "",
    "criteria": [
     "A shear pin"
@@ -7525,7 +7525,7 @@
    "exists": false,
    "hidden": false,
    "title": "Freewheel",
-   "description": "Make a Freewheel Clutch. It turns a shaft in one direction and lets the machine coast when the drive stops.",
+   "description": "Make a Freewheel Clutch. It transmits rotation in one direction and disconnects when the drive reverses.",
    "pillar": "",
    "criteria": [
     "A freewheel clutch"
@@ -11513,7 +11513,7 @@
    "exists": false,
    "hidden": false,
    "title": "Pulp Beater",
-   "description": "Hammer the frame shown in the plan. Beat bamboo into sheets for the first printer, even far from cane. Use 6 × Bamboo on the Pulp Beater to get 3 × Paper.",
+   "description": "Fit the Beater Roll and strike the frame with a hammer. Beat bamboo into sheets for the first printer, even far from cane. Use 6 × Bamboo on the Pulp Beater to get 3 × Paper.",
    "pillar": "make",
    "criteria": [
     "Work the Pulp Beater"
@@ -11549,7 +11549,7 @@
    "exists": false,
    "hidden": false,
    "title": "Glazing Lehr",
-   "description": "Hammer the frame shown in the plan. Recast spare window panes into whole blocks for greenhouse walls. Use 16 × Glass Pane on the Glazing Lehr to get 4 × Glass.",
+   "description": "Fit the Annealing Rack and strike the frame with a hammer. Recast spare window panes into whole blocks for greenhouse walls. Use 16 × Glass Pane on the Glazing Lehr to get 4 × Glass.",
    "pillar": "build",
    "criteria": [
     "Work the Glazing Lehr"
@@ -17579,7 +17579,7 @@
    "exists": false,
    "hidden": false,
    "title": "Escapement Mill Works",
-   "description": "Build the full Escapement Mill Works and hammer the front centre controller. Grind 16 Raw Tensium into 8 Tensium Dust for the top layer of the Starlit Lens.",
+   "description": "Build the full Escapement Mill Works and hammer the Index Wheel at front centre. Grind 16 Raw Tensium into 8 Tensium Dust for the top layer of the Starlit Lens.",
    "pillar": "make",
    "criteria": [
     "Operate the Escapement Mill Works"
@@ -17631,7 +17631,7 @@
    "exists": false,
    "hidden": false,
    "title": "Ember Chimney",
-   "description": "Hammer the frame shown in the plan. Turn Glassmelt heat into a burst of mining speed for the Prismium dig. Use 1 × Pyrrhium Dust on the Ember Chimney to gain Haste for 5 min.",
+   "description": "Fit the Draught Valve and strike the frame with a hammer. Turn Glassmelt heat into a burst of mining speed for the Prismium dig. Use 1 × Pyrrhium Dust on the Ember Chimney to gain Haste for 5 min.",
    "pillar": "make",
    "criteria": [
     "Work the Ember Chimney"
@@ -17683,7 +17683,7 @@
    "exists": false,
    "hidden": false,
    "title": "Storm Ground Works",
-   "description": "Build the full Storm Ground Works and hammer the front centre controller. Recover 8 Fulgurium Dust from 48 Fulgurium Wire for the lower layer of the Starlit Lens.",
+   "description": "Build the full Storm Ground Works and hammer the Earthing Bar at front centre. Recover 8 Fulgurium Dust from 48 Fulgurium Wire for the lower layer of the Starlit Lens.",
    "pillar": "power",
    "criteria": [
     "Operate the Storm Ground Works"
@@ -17735,7 +17735,7 @@
    "exists": false,
    "hidden": false,
    "title": "Prism Veil Works",
-   "description": "Build the full Prism Veil Works and hammer the front centre controller. Spend 1 Prismium Dust for 8 minutes of Invisibility. Stow visible armour before scouting the Long Noon.",
+   "description": "Build the full Prism Veil Works and hammer the Veil Prism at front centre. Spend 1 Prismium Dust for 8 minutes of Invisibility. Stow visible armour before scouting the Long Noon.",
    "pillar": "explore",
    "criteria": [
     "Operate the Prism Veil Works"
@@ -17787,7 +17787,7 @@
    "exists": false,
    "hidden": false,
    "title": "Starfire Temper Works",
-   "description": "Build the full Starfire Temper Works and hammer the front centre controller. Spend 4 Blaze Powder for 5 minutes of Strength before the Hollow Star’s close passes.",
+   "description": "Build the full Starfire Temper Works and hammer the Tempering Tuyere at front centre. Spend 4 Blaze Powder for 5 minutes of Strength before the Hollow Star’s close passes.",
    "pillar": "fight",
    "criteria": [
     "Operate the Starfire Temper Works"
@@ -19509,7 +19509,7 @@
    "exists": false,
    "hidden": false,
    "title": "The curing chamber",
-   "description": "Wall a 5 by 5 room, hang nine chains from its ceiling and strike the ridge beam with a hammer. Every chain cures four cuts, as a larder's hooks do.",
+   "description": "Enclose a 5 by 5 room. Hang nine chains under the roof and strike the central Drying Beam with a hammer. Each chain holds four cuts. Keep the room cool.",
    "pillar": "",
    "criteria": [
     "Form a curing chamber"
@@ -20005,7 +20005,7 @@
    "exists": false,
    "hidden": false,
    "title": "Cordage",
-   "description": "Craft three plant fibres into one cordage on the stump. Use cordage for bindings, stockpile ropes and a bow drill.",
+   "description": "Craft three plant fibres into one cordage on the stump. For storage, use one cordage for a wooden crate or hide sack, or two for a basket. Save more for bindings, a bow drill and stockpile ropes.",
    "pillar": "make",
    "criteria": [
     "2 cordage"
@@ -20021,6 +20021,96 @@
     "exile trial skill all 1",
     "give @s minecraft:stick 4",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Cordage\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:landfall/basket",
+   "tab": "landfall",
+   "tabTitle": "Landfall",
+   "node": "basket",
+   "act": 0,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "A Basket for Loose Items",
+   "description": "On the stump, put two sticks in opposite corners and fill the other two with cordage. Place the basket beside your stump for flint and spare fibre. Stack logs and stone in a stockpile.",
+   "pillar": "store",
+   "criteria": [
+    "Place a basket"
+   ],
+   "parent": "exile_core:landfall/stump",
+   "after": [],
+   "stage": "/function exile_stage:landfall/basket",
+   "commands": [
+    "# A Basket for Loose Items (exile_core:landfall/basket), act 0",
+    "gamemode survival @s",
+    "advancement grant @s only exile_core:landfall/root",
+    "advancement grant @s until exile_core:landfall/stump",
+    "exile trial skill all 1",
+    "give @s minecraft:stick 4",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"A Basket for Loose Items\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:landfall/wooden_crate",
+   "tab": "landfall",
+   "tabTitle": "Landfall",
+   "node": "wooden_crate",
+   "act": 0,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "A Roomier Crate",
+   "description": "Short on fibre? Put three matching planks on the stump and one cordage in the bottom right. Place the wooden crate for loose items. It holds more than a basket.",
+   "pillar": "store",
+   "criteria": [
+    "Place any wooden crate"
+   ],
+   "parent": "exile_core:landfall/stump",
+   "after": [],
+   "stage": "/function exile_stage:landfall/wooden_crate",
+   "commands": [
+    "# A Roomier Crate (exile_core:landfall/wooden_crate), act 0",
+    "gamemode survival @s",
+    "advancement grant @s only exile_core:landfall/root",
+    "advancement grant @s until exile_core:landfall/stump",
+    "exile trial skill all 1",
+    "give @s minecraft:stick 4",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"A Roomier Crate\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:landfall/hide_sack",
+   "tab": "landfall",
+   "tabTitle": "Landfall",
+   "node": "hide_sack",
+   "act": 0,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "A Sack for the Road",
+   "description": "Set one cordage in the top right of the stump and hides in the other three slots. Place the hide sack and pack your supplies. Break it to take the contents with you.",
+   "pillar": "store",
+   "criteria": [
+    "Place a hide sack"
+   ],
+   "parent": "exile_core:landfall/stump",
+   "after": [],
+   "stage": "/function exile_stage:landfall/hide_sack",
+   "commands": [
+    "# A Sack for the Road (exile_core:landfall/hide_sack), act 0",
+    "gamemode survival @s",
+    "advancement grant @s only exile_core:landfall/root",
+    "advancement grant @s until exile_core:landfall/stump",
+    "exile trial skill all 1",
+    "give @s minecraft:stick 4",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"A Sack for the Road\"}]"
    ]
   },
   {
@@ -20132,22 +20222,22 @@
    "exists": false,
    "hidden": false,
    "title": "A Stockpile",
-   "description": "Stand upright and use sticks on level ground to mark four corners of a rectangle. Leave at least one block between posts. Tie cordage to each post in order, then back to the first. Place a basket or crate inside.",
+   "description": "For blocks, stand upright and plant four sticks at the corners of a level rectangle. Leave at least one block between posts. Tie cordage to each in turn, then back to the first. Place a container for loose items nearby.",
    "pillar": "store",
    "criteria": [
     "Rope off a stockpile",
-    "Place a basket, crate or crock"
+    "Place basket, crate, sack, crock or jar"
    ],
-   "parent": "exile_core:landfall/fire",
+   "parent": "exile_core:landfall/stump",
    "after": [],
    "stage": "/function exile_stage:landfall/keep",
    "commands": [
     "# A Stockpile (exile_core:landfall/keep), act 0",
     "gamemode survival @s",
     "advancement grant @s only exile_core:landfall/root",
-    "advancement grant @s until exile_core:landfall/fire",
+    "advancement grant @s until exile_core:landfall/stump",
     "exile trial skill all 1",
-    "give @s exile_core:bow_drill 1",
+    "give @s minecraft:stick 4",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"A Stockpile\"}]"
    ]
   },
@@ -20163,7 +20253,7 @@
    "exists": false,
    "hidden": false,
    "title": "Inlay the Stump",
-   "description": "Hold 10 Garnet Beads from monster drops. Sneak and use a locked stump cell beside an open one to unlock it. Open all five outer cells for a 3×3 grid.",
+   "description": "Save 10 Garnet Beads per cell. Leave them in your purse. Sneak and use a locked stump cell beside an open one to unlock it. Open all five outer cells for a 3×3 grid.",
    "pillar": "make",
    "criteria": [
     "Inlay a stump cell"
@@ -20300,6 +20390,216 @@
     "exile trial skill all 1",
     "give @s minecraft:stick 4",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Hanging Out\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:landfall/home_lashed_stool",
+   "tab": "landfall",
+   "tabTitle": "Landfall",
+   "node": "home_lashed_stool",
+   "act": 0,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Take a Load Off",
+   "description": "Sit beside a fire. The upholstered chair helps you catch your breath.",
+   "pillar": "settle",
+   "criteria": [
+    "Place the Lashed Stool"
+   ],
+   "parent": "exile_core:landfall/weave",
+   "after": [],
+   "stage": "/function exile_stage:landfall/home_lashed_stool",
+   "commands": [
+    "# Take a Load Off (exile_core:landfall/home_lashed_stool), act 0",
+    "gamemode survival @s",
+    "advancement grant @s only exile_core:landfall/root",
+    "advancement grant @s until exile_core:landfall/weave",
+    "exile trial skill all 1",
+    "give @s exile_core:woven_panel 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Take a Load Off\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:landfall/home_wattle_window",
+   "tab": "landfall",
+   "tabTitle": "Landfall",
+   "node": "home_wattle_window",
+   "act": 0,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Let the Air In",
+   "description": "Open a shutter to move air. A glazed casement lets light through even when shut.",
+   "pillar": "settle",
+   "criteria": [
+    "Place the Wattle Shutter"
+   ],
+   "parent": "exile_core:landfall/weave",
+   "after": [],
+   "stage": "/function exile_stage:landfall/home_wattle_window",
+   "commands": [
+    "# Let the Air In (exile_core:landfall/home_wattle_window), act 0",
+    "gamemode survival @s",
+    "advancement grant @s only exile_core:landfall/root",
+    "advancement grant @s until exile_core:landfall/weave",
+    "exile trial skill all 1",
+    "give @s exile_core:woven_panel 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Let the Air In\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:landfall/home_low_table",
+   "tab": "landfall",
+   "tabTitle": "Landfall",
+   "node": "home_low_table",
+   "act": 0,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "A Place at the Table",
+   "description": "Set down one item. The refectory table has four places above and four below.",
+   "pillar": "settle",
+   "criteria": [
+    "Place the Low Trestle Table"
+   ],
+   "parent": "exile_core:landfall/frame",
+   "after": [],
+   "stage": "/function exile_stage:landfall/home_low_table",
+   "commands": [
+    "# A Place at the Table (exile_core:landfall/home_low_table), act 0",
+    "gamemode survival @s",
+    "advancement grant @s only exile_core:landfall/root",
+    "advancement grant @s until exile_core:landfall/frame",
+    "exile trial skill all 1",
+    "give @s exile_core:wooden_frame 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"A Place at the Table\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:landfall/home_washstand",
+   "tab": "landfall",
+   "tabTitle": "Landfall",
+   "node": "home_washstand",
+   "act": 0,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Clean Hands",
+   "description": "Use a water bottle or bucket, then wash with an empty hand. Fit a basin next to a water store to draw from it.",
+   "pillar": "settle",
+   "criteria": [
+    "Place the Washstand"
+   ],
+   "parent": "exile_core:landfall/frame",
+   "after": [],
+   "stage": "/function exile_stage:landfall/home_washstand",
+   "commands": [
+    "# Clean Hands (exile_core:landfall/home_washstand), act 0",
+    "gamemode survival @s",
+    "advancement grant @s only exile_core:landfall/root",
+    "advancement grant @s until exile_core:landfall/frame",
+    "exile trial skill all 1",
+    "give @s exile_core:wooden_frame 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Clean Hands\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:landfall/home_straw_mat",
+   "tab": "landfall",
+   "tabTitle": "Landfall",
+   "node": "home_straw_mat",
+   "act": 0,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Leave the Mud Outside",
+   "description": "Stand on a mat under cover to dry. Sew a lined mat for a faster change after rain.",
+   "pillar": "settle",
+   "criteria": [
+    "Place the Straw Mat"
+   ],
+   "parent": "exile_core:landfall/weave",
+   "after": [],
+   "stage": "/function exile_stage:landfall/home_straw_mat",
+   "commands": [
+    "# Leave the Mud Outside (exile_core:landfall/home_straw_mat), act 0",
+    "gamemode survival @s",
+    "advancement grant @s only exile_core:landfall/root",
+    "advancement grant @s until exile_core:landfall/weave",
+    "exile trial skill all 1",
+    "give @s exile_core:woven_panel 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Leave the Mud Outside\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:landfall/home_fodder_net",
+   "tab": "landfall",
+   "tabTitle": "Landfall",
+   "node": "home_fodder_net",
+   "act": 0,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "One Mouth at a Time",
+   "description": "Hang on a wall and add wheat. One hungry grazer eats without breeding. Use a trough for the herd.",
+   "pillar": "settle",
+   "criteria": [
+    "Place the Hanging Fodder Net"
+   ],
+   "parent": "exile_core:landfall/weave",
+   "after": [],
+   "stage": "/function exile_stage:landfall/home_fodder_net",
+   "commands": [
+    "# One Mouth at a Time (exile_core:landfall/home_fodder_net), act 0",
+    "gamemode survival @s",
+    "advancement grant @s only exile_core:landfall/root",
+    "advancement grant @s until exile_core:landfall/weave",
+    "exile trial skill all 1",
+    "give @s exile_core:woven_panel 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"One Mouth at a Time\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:landfall/home_pantry_basket",
+   "tab": "landfall",
+   "tabTitle": "Landfall",
+   "node": "home_pantry_basket",
+   "act": 0,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Within Reach",
+   "description": "Hang on a wall. Point at either side to put in food or take it back. A cupboard holds nine stacks.",
+   "pillar": "settle",
+   "criteria": [
+    "Place the Hanging Pantry Basket"
+   ],
+   "parent": "exile_core:landfall/weave",
+   "after": [],
+   "stage": "/function exile_stage:landfall/home_pantry_basket",
+   "commands": [
+    "# Within Reach (exile_core:landfall/home_pantry_basket), act 0",
+    "gamemode survival @s",
+    "advancement grant @s only exile_core:landfall/root",
+    "advancement grant @s until exile_core:landfall/weave",
+    "exile trial skill all 1",
+    "give @s exile_core:woven_panel 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Within Reach\"}]"
    ]
   },
   {
@@ -21406,7 +21706,7 @@
    "exists": false,
    "hidden": false,
    "title": "Flowers for the Healer",
-   "description": "Break oxeye daisies for yarrow and lilies of the valley for meadowsweet. Gather a sample of each.",
+   "description": "Gather yarrow from oxeye daisies for infection and meadowsweet from lilies of the valley for food poisoning. Alliums also yield chime lily for lung sickness. Hold Use for relief.",
    "pillar": "magic",
    "criteria": [
     "Gather yarrow",
@@ -23009,7 +23309,7 @@
    "exists": false,
    "hidden": false,
    "title": "Gravel Riddle",
-   "description": "Lay three cobblestones in a row. Put a log above each end and gravel above the centre. Strike with a hammer. Sift flint for knapping. Use 3 × Gravel on the Gravel Riddle to get 1 × Flint.",
+   "description": "Set a stripped oak log between two cobblestones. Stand a log on each stone and fit the Woven Riddle between them. Strike it with a loose stone. Use 3 × Gravel on the Gravel Riddle to get 1 × Flint.",
    "pillar": "make",
    "criteria": [
     "Work the Gravel Riddle"
@@ -28480,7 +28780,7 @@
    "exists": false,
    "hidden": false,
    "title": "Ballast Breaker",
-   "description": "Hammer the frame shown in the plan. Break Nether basalt into gravel to bed the railway. Use 3 × Basalt on the Ballast Breaker to get 3 × Gravel.",
+   "description": "Fit the Crusher Jaw and strike the frame with a hammer. Break Nether basalt into gravel to bed the railway. Use 3 × Basalt on the Ballast Breaker to get 3 × Gravel.",
    "pillar": "move",
    "criteria": [
     "Work the Ballast Breaker"
@@ -28520,7 +28820,7 @@
    "exists": false,
    "hidden": false,
    "title": "Soul Winnower",
-   "description": "Hammer the frame shown in the plan. Winnow soul soil for a bubble lift or the Wither frame. Use 3 × Soul Soil on the Soul Winnower to get 2 × Soul Sand.",
+   "description": "Fit the Winnowing Fan and strike the frame with a hammer. Winnow soul soil for a bubble lift or the Wither frame. Use 3 × Soul Soil on the Soul Winnower to get 2 × Soul Sand.",
    "pillar": "make",
    "criteria": [
     "Work the Soul Winnower"
@@ -28560,7 +28860,7 @@
    "exists": false,
    "hidden": false,
    "title": "Cinder Bath",
-   "description": "Hammer the frame shown in the plan. Take a fire ward before crossing the lava sea. Use 2 × Magma Cream on the Cinder Bath to gain Fire Resistance for 3 min.",
+   "description": "Fit the Bath Jacket and strike the frame with a hammer. Take a fire ward before crossing the lava sea. Use 2 × Magma Cream on the Cinder Bath to gain Fire Resistance for 3 min.",
    "pillar": "survive",
    "criteria": [
     "Work the Cinder Bath"
@@ -28600,7 +28900,7 @@
    "exists": false,
    "hidden": false,
    "title": "Quartz Splitter",
-   "description": "Hammer the frame shown in the plan. Split surplus masonry for loose quartz to feed the silicon line. Use 1 × Quartz Block on the Quartz Splitter to get 2 × Quartz.",
+   "description": "Fit the Cleaving Vise and strike the frame with a hammer. Split surplus masonry for loose quartz to feed the silicon line. Use 1 × Quartz Block on the Quartz Splitter to get 2 × Quartz.",
    "pillar": "make",
    "criteria": [
     "Work the Quartz Splitter"
@@ -34520,7 +34820,7 @@
    "exists": false,
    "hidden": false,
    "title": "Gas Wash Plant",
-   "description": "Supply oxygen to the manifold, power the port and load ore into the drum to recover more metal. Assemble the plan and strike the frame with a hammer.",
+   "description": "Set the Mechanical Pump on the Scrubber Drum and strike the frame with a hammer. Supply oxygen at the manifold, power the port and load ore into the drum.",
    "pillar": "make",
    "criteria": [
     "Form the Gas Wash Plant"
@@ -36227,7 +36527,7 @@
    "exists": false,
    "hidden": false,
    "title": "Relay Stripper",
-   "description": "Hammer the frame shown in the plan. Recover dust for Fluix crystals from spare timers. Use 2 × 1 Second Timer on the Relay Stripper to get 3 × Cinnabar Dust.",
+   "description": "Fit the Contact Comb and strike the frame with a hammer. Recover dust for Fluix crystals from spare timers. Use 2 × 1 Second Timer on the Relay Stripper to get 3 × Cinnabar Dust.",
    "pillar": "power",
    "criteria": [
     "Work the Relay Stripper"
@@ -36272,7 +36572,7 @@
    "exists": false,
    "hidden": false,
    "title": "Soul Condenser",
-   "description": "Hammer the frame shown in the plan. Draw a healing reserve just before you summon the Wither. Use 1 × Ghast Tear on the Soul Condenser to gain Regeneration for 45 s.",
+   "description": "Fit the Condensing Coil and strike the frame with a hammer. Draw a healing reserve just before you summon the Wither. Use 1 × Ghast Tear on the Soul Condenser to gain Regeneration for 45 s.",
    "pillar": "fight",
    "criteria": [
     "Work the Soul Condenser"
@@ -36303,6 +36603,51 @@
     "advancement grant @s until exile_frontier:wither/root",
     "exile trial skill all 46",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Soul Condenser\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:wither/frame_catalytic_plant",
+   "tab": "wither",
+   "tabTitle": "The Wither",
+   "node": "frame_catalytic_plant",
+   "act": 7,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Catalytic Plant",
+   "description": "Fit the Sample Prism under the hopper. Hammer the frame. Keep the original in its socket and add feed, power and Liquid Resonance for each batch. Some routes also need a catalyst.",
+   "pillar": "make",
+   "criteria": [
+    "Form the Catalytic Plant"
+   ],
+   "parent": "exile_frontier:wither/root",
+   "after": [
+    "exile_frontier:wither/route_current"
+   ],
+   "stage": "/function exile_stage:wither/frame_catalytic_plant",
+   "commands": [
+    "# Catalytic Plant (exile_frontier:wither/frame_catalytic_plant), act 7",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s only exile_frontier:wither/root",
+    "advancement grant @s until exile_frontier:wither/route_current",
+    "exile trial skill all 46",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Catalytic Plant\"}]"
    ]
   },
   {
@@ -36362,7 +36707,7 @@
    "exists": false,
    "hidden": false,
    "title": "Observatory",
-   "description": "Give the telescope open sky. Read the moon phase on the dial before attempting a night working. Assemble the plan and strike the frame with a hammer.",
+   "description": "Fit the Orrery Mount between Sourcestone and an Arcane Pedestal. Leave the sky clear, then strike the frame with a hammer. Read the moon phase on the dial.",
    "pillar": "magic",
    "criteria": [
     "Form the Observatory"

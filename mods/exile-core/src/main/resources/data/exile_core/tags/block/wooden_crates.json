@@ -1,0 +1,18 @@
+{
+  "values": [
+    "exile_core:oak_crate",
+    "exile_core:spruce_crate",
+    "exile_core:birch_crate",
+    "exile_core:jungle_crate",
+    "exile_core:acacia_crate",
+    "exile_core:dark_oak_crate",
+    "exile_core:mangrove_crate",
+    "exile_core:cherry_crate",
+    "exile_core:bamboo_crate",
+    "exile_core:crimson_crate",
+    "exile_core:warped_crate",
+    "exile_core:redwood_crate",
+    "#exile_core:fruit_wood_crates",
+    "#exile_core:pack_wood_crates"
+  ]
+}
