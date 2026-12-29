@@ -67,6 +67,7 @@ public final class EmporiumVisits {
         boolean flamingo = DoorRules.nearFlamingo(door, data.flamingos, s.flamingoRange());
         if (level.getRandom().nextDouble() >= DoorRules.chance(s.chancePerDoor(), s.flamingoFactor(), flamingo)) return;
         open(player, level, door, today);
+        PrivateFunction.invite(server, data.visit.seed);
     }
 
     /** Opens the shop behind {@code door} for {@code player}; the door rules are the caller's to check. */
@@ -103,10 +104,11 @@ public final class EmporiumVisits {
             } else {
                 if (now % 10 == 0) glow(at, v.door);
                 if (st.getValue(DoorBlock.OPEN)) {
-                    for (ServerPlayer p : at.players()) {
+                    for (ServerPlayer p : java.util.List.copyOf(at.players())) {
                         BlockPos b = p.blockPosition();
                         if (b.getX() == v.door.x() && b.getZ() == v.door.z() && Math.abs(b.getY() - v.door.y()) <= 1) {
                             enter(p, st, v, data);
+                            if (data.visit != v) return;
                         }
                     }
                 }
@@ -164,6 +166,10 @@ public final class EmporiumVisits {
         if (side == 0) side = 1;
         Vec3 back = axis.scale(-side);
         float yaw = (float) (Mth.atan2(back.z, back.x) * Mth.RAD_TO_DEG) - 90F;
+        if (PrivateFunction.intercept(player, v, pos(v.door).offset((int) back.x, 0, (int) back.z), yaw)) {
+            close(data);
+            return;
+        }
         data.returns.put(player.getUUID(), new Return(v.door.dimension(), v.door.x() + 0.5 + back.x * 1.2,
                 v.door.y(), v.door.z() + 0.5 + back.z * 1.2, yaw));
         v.entered = true;

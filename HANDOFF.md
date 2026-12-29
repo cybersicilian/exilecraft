@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 11:24 MST, by codex-mcp-client: #3709 Neighbor scan verified 435 .8 jars. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 11:32 MST, by codex-mcp-client: #3823 House of Boul. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2026-12-29 · House of Boul #3823** · Legends archive, three cases and private function. 18 offline tests pass. Await combined play.
 
 **2026-12-29 · [Construction and Joinery #3819](https://github.com/cybersicilian/exilecraft/issues/3819)** · Fitted hand recipes and powered wood profiles at recipe load. Offline replay only.
 
@@ -157,6 +159,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 [28 December checks for towns, quest marks, bladder, meadow art, households, Veil, Ponder and crafting](docs/handoff/checks-2026-12-28-towns.md)
 
 ## Triage
+
+- Human, M, #3823 — Verify the arch, grain receipt, disconnect and private function.
 
 - Human, M, #3819 — Check hand joinery, saw filters and masonry on the next combined build.
 
@@ -302,6 +306,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3823](https://github.com/cybersicilian/exilecraft/issues/3823) — [House of Boul checks](docs/progression/DESIGN-CALLS.md#house-of-boul-3823).
 
 - [#3819](https://github.com/cybersicilian/exilecraft/issues/3819) — Run ConstructionRecipesTest and ConstructionGameTest, then check the Ledger, stump, Create, Chipped and Every Compat in Survival. [Patterns](docs/act0-first-hour.md#construction-and-joinery).
 
@@ -508,6 +514,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-29 10:48 MST** · codex-mcp-client · `h-cd54a2` — #3798 Mob skins 9a958d8fa8, 28 sheets and 25 tests passed. **Next:** Check mob lighting in .9.
 - **2026-12-29 10:43 MST** · codex-mcp-client · `h-f77065` — #3461 Field gear, summons, sentries, artillery, Performance and collectors. **Next:** #1821 Playtest in combined .9.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-29 11:32 MST** · codex-mcp-client · `h-a0c867` — #3823 House of Boul. **Next:** Combined arch, town and council playtest. **Issues:** opened #3823.
 - **2026-12-29 10:41 MST** · codex-mcp-client · `h-4e6c55` — #3816 Corner Posts 570e955f19. **Next:** Check all four posts under a low roof in #3798.
 - **2026-12-29 10:37 MST** · codex-mcp-client · `h-b40293` — #3814 One-click Website sign-in. **Next:** At #3798 follow server/README.md Paired Activation.
 - **2026-12-29 10:36 MST** · codex-mcp-client · `h-043012` — #3709 Neighbor layout measured, private draft uncompiled after queue timeout. **Next:** Run work/neighbours/evidence.zip replay.sh when capacity permits.

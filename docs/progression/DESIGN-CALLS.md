@@ -8016,6 +8016,15 @@ convert those into structural analogues and create that into a workflow?", and t
    image-to-3D: ChatGPT draws the concept, elevation and an architect's sheet; Claude scripts the building in Blender
    from `tools/blender/kit.py`. The first piece, the Basilica of the Lens, closed #2263.
 
+## House of Boul (#3823)
+
+Legends keeps the House in its own void dimension. The Emporium room, merchandise, bans and introductory scene keep their existing owners. House journeys follow player UUIDs across reconnects. The Diary and the one-time delivery follow character IDs. No data conversion is needed.
+
+- One twisted arch settles on a clear 5 × 3 grass, podzol or moss patch in lightly travelled Overworld chunks, beyond the first 512 blocks by grid distance and away from towns. Once it exists, crouch with a clock to see the bearing. Use a stone or the ground between its feet. Use the matching arch in the archive to leave. The Diary keeps the coordinates.
+- The Unwritten Minutes leads from the black desk to the west light. By Pure Coincidence sends one wheat from the gold weights to any Overworld town. Sneak-use it on solid ground to add 17 grain to that market once. Proof of Death takes the visitor back to the skull, bell and red seal. Check individual receipts and another character after a restart.
+- A natural visit has one chance in 512, sampled from the odd visit seed. Only a first entrant who has seen the introduction can witness the private function, once per world. Its actors have no persistence, trades or bans. Captions leave no transcript. No quest reads the roll or mentions the incident.
+- On a disposable combined build run HouseGameTest, then check an ordinary shop, two simultaneous crossings, removal of the outside door, obstructed returns and a disconnect mid-caption. For deterministic scene QA in a debugger set the newly constructed natural Visit seed to 1 before the invitation. Keep the live odds and the admin command unchanged.
+
 ## Rhev Boul's Emporium (2026-12-04, Ian's calls)
 
 Ian: "Rhev Boul's Emporium of Mystical Supplies and Sundries is a magical store that can appear through any door

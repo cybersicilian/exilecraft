@@ -64,6 +64,9 @@ final class RhevModel extends EntityModel<RhevBoulEntity> {
 
     @Override
     public void setupAnim(RhevBoulEntity rhev, float limbSwing, float limbSwingAmount, float age, float yaw, float pitch) {
+        boolean seated = rhev instanceof BoulDelegate;
+        if (rhev instanceof BoulDelegate delegate && delegate.frozen()) age = 0;
+        root.getChild("left_leg").xRot = root.getChild("right_leg").xRot = seated ? -1.45F : 0F;
         head.yRot = yaw * Mth.DEG_TO_RAD;
         head.xRot = pitch * Mth.DEG_TO_RAD;
         float twitch = Math.max(0, Mth.sin(age * 0.37F)) * Math.max(0, Mth.sin(age * 0.11F));
@@ -72,7 +75,7 @@ final class RhevModel extends EntityModel<RhevBoulEntity> {
         nose.xRot = Mth.sin(age * 0.6F) * 0.08F * Math.max(0, Mth.sin(age * 0.09F));
         leftArm.xRot = Mth.sin(age * 0.23F) * 0.25F - 0.3F;
         rightArm.xRot = Mth.cos(age * 0.19F) * 0.25F - 0.3F;
-        root.y = Mth.sin(age * 0.08F) * 0.2F;
+        root.y = seated ? 4.8F : Mth.sin(age * 0.08F) * 0.2F;
     }
 
     @Override
