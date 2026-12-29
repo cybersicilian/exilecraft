@@ -58,7 +58,7 @@ enum Optimization {
     HULL_SETTINGS("hullSettings", "Submarine hulls", "Read hull rules one block at a time and share matching strength settings.", Rule.SHARED),
     INGREDIENT_CHECKS("ingredientChecks", "Recipe book checks", "Check simple ingredients without expanding entire item tags during login.", Rule.SHARED),
     TEMPLATE_POSITIONS("templatePositions", "Structure coordinates", "Reuse identical local positions across structure templates.", Rule.SHARED),
-    RECIPE_TEXT("recipeText", "Recipe text", "Share repeated names while loading local recipes.", Rule.SHARED),
+    RECIPE_TEXT("recipeText", "Data pack text", "Share repeated text while loading recipes, loot tables and advancements.", Rule.SHARED),
     TAG_SETS("tagSets", "Registry tags", "Share matching tag lists while joining a world or reloading data.", Rule.SHARED),
     STATE_IDS("stateIds", "Block state IDs", "Look up block states without a second large table.", Rule.SHARED),
     CHUNKS("chunkBuffers", "Smaller chunk buffers", "Start terrain mesh buffers smaller and grow when needed.", Rule.SHARED),

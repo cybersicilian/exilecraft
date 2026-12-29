@@ -19,7 +19,7 @@ A separate flat-world replay, `7-compact-near-six`, used the same 6/5 distances 
 
 **Recipe book checks** (`ingredientChecks`) can prove a single ordinary item or populated item tag is present without expanding all its stacks. This includes Moonlight 1.21.1-3.8.5 swaps. Its conversion returns one or more converted stacks or falls back to the full input. Already cached swaps, nested custom inputs, missing and empty tags, barriers, patched stacks and ambiguous cases use the original check. Actual matching, display, crafting and packet formats stay unchanged. The failed run's Every Compat cache contained 12,291 generated recipe JSON files with 23,918 swap definitions. Of these, 22,165 wrapped one item and 1,753 wrapped one tag. These are input shapes before recipe filtering, not measured hits. Test resized and refilled tags, disabled recipes, recipe book, Ledger and crafting after sync.
 
-**Recipe text** shares short immutable property names and string primitives as each JSON file enters the recipe map. The scan owns two bounded lookup arrays. A collision loses reuse only. Objects, arrays, numeric representations, IDs, conditional decoding, resource precedence and edit order remain independent. The second tree costs temporary work during parsing. Disable `recipeText` to compare load time and peak heap.
+**Data pack text** (`recipeText`) shares short immutable property names and string primitives while reading recipes, loot tables and advancements. Each scan gets its own bounded tables. A collision only loses reuse. The loader builds each object and array once, so editors still receive independent mutable trees. Gson reads the scalar values and takes over entire subtrees beyond depth 64. The existing scalar experiment remains recipe-only. Resource precedence, conditions and IDs stay with the original scanner and data consumers.
 
 **Structure coordinates** reuses immutable BlockPos values for local coordinates in [0,48) × [0,32) × [0,48). The process-wide table is lazy and bounded at 73,728 positions. World locations, mutable positions, block states and NBT stay outside it. Disable `templatePositions` to restore ordinary allocation.
 
@@ -32,11 +32,25 @@ Run `bash tools/perf/check-world-heap.sh /path/to/.minecraft` with the existing 
 | Isolated .7 asset replay | Result |
 |---|---:|
 | 8,779 recipe files, stock retained heap increase | 21,911,320 bytes |
-| Same files, shared | 13,520,128 bytes |
+| Same files, shared | 13,520,032 bytes |
 | Same sample, reduction | 8.00 MiB (38.3%) |
 | 256 structure templates, repeated positions reused | 613,409 of 671,773 |
 
 The test replays the injected presence check for 44 cases and the pinned Moonlight conversion method for 364 input sequences using small registry and item fixtures. The template replay reads up to 64 small files per jar from Additional Structures, Explorify, Moog's Voyager Structures and Dungeons and Taverns. It counts repeated identities across the sample, independent of live world access. The measured recipe delta is one isolated pair. Do not extrapolate either figure to process RAM.
+
+### Data pack text
+
+Run `bash tools/perf/check-data-text.sh /path/to/.minecraft` with the same development caches. The offline replay weaves the NeoForge 21.1.267 directory scanner with Flerovium 1.2.0's retained reader in both arms. The control applies the prior second pass on recipe map insertion. For loot and advancements the control uses the ordinary scanner. Both arms check every result against Minecraft's strict GsonHelper output, including member order and numeric spelling.
+
+| 11 installed .7 mods | Files | Retained before → after (MiB) | Allocated before → after (MiB) |
+|---|---:|---:|---:|
+| Recipes | 16,990 | 23.34 → 23.34 | 114.91 → 91.16 |
+| Advancements | 7,929 | 30.40 → 18.83 | 58.97 → 57.52 |
+| Loot tables | 10,699 | 31.37 → 21.05 | 68.27 → 66.42 |
+
+The sample includes Create, Create Deco, Decocraft, Design n' Decor, Quark, Botania, Goety, Garnished, Immersive Engineering, NeoTinkers and Exile Core. A fresh Java 21 VM ran each arm in each profile. Both profiles agreed to 0.01 MiB. Retained heap is the change after forced collection with one directory's output still live. Allocations count cumulative bytes on the scanning thread. The three scans need not overlap. These figures cannot establish process RAM, elapsed time or FPS.
+
+Append `--all` for a separate parser comparison against every matching entry in the installed top-level mod JARs, before pack precedence. All 54,103 recipes, 25,803 advancements and 32,146 loot tables matched. That comparison excludes generated packs, vanilla data and nested dependencies. The scanner test also covers malformed input, fallback beyond 64 levels, duplicate keys, independent edits, reload and unrelated directories. Check the combined pack's dynamic recipes, Almost Unified edits, advancement criteria and loot after a reload and a second join.
 
 ### Shared template blocks
 
