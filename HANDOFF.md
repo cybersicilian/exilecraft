@@ -76,7 +76,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-28 · [First shelter #3790](https://github.com/cybersicilian/exilecraft/issues/3790)** · The 2×2 stump, whittled pegs and drying rack make a Wattle Door and Meadow Straw Bed. Plank doors and wool beds consume them. Both pieces lead to A Home. Targeted javac, 38 advancement tests and vanilla JSON checks passed. Pending paired build and survival check.
 
-**2026-12-28 · [Inventory crafting](https://github.com/cybersicilian/exilecraft/issues/388)** · Both inventories show a Joinery notice until the perk opens 2×2. Fine Work opens 3×3. Ledger and starter guides agree. Source, layout and copy checked. Unbuilt.
+**2026-12-28 · [Inventory crafting](https://github.com/cybersicilian/exilecraft/issues/388)** · Both inventories show Joinery and Construction level 5 without hovering. Taking Joinery opens 2×2. Fine Work opens 3×3. Ledger and starter guides agree. Source, layout and copy checked. Unbuilt.
 
 **2026-12-28 · [Ledger chart](https://github.com/cybersicilian/exilecraft/issues/3793)** · Scrollable notes, map overview and compass. Targeted javac, 41 tests and simulated layout passed. In-game check pending.
 
@@ -407,6 +407,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md) · [17:06–18:01 MST](docs/handoff/deltas-2026-12-28-evening.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-28 23:12 MST** · codex-mcp-client · `h-90ba2d` — Show Construction level 5 beneath Joinery on both inventories without hovering (#388). **Next:** Unbuilt per project policy.
 - **2026-12-28 23:12 MST** · codex-mcp-client · `main` `ae52109`→`976cd63` (15 commits) · `h-fcd73b` — #3709 Defer 117 of 129 Ponder scene classes in both profile replays. Verified 395 callback destinations and all three constructor suites. **Next:** Compare real guide ordering, text, animation and cold opens, reload and matched RAM and frame times when cleared. **Decided:** Opt-in only. Keep one reference for each of 12 slow classes eager. The benefit dropped to 0.49 MiB after all links.
 - **2026-12-28 23:08 MST** · codex-mcp-client · `main` `2a08c16`→`f7b3384` (10 commits) · `h-6267b7` — #3796 Simple Hats use head vanity and Wicked Mask uses helmet equipment. Java 21 and catalog checks passed. **Next:** Check #3796 in the combined game with both mods loaded. **Decided:** Use the upstream hat tag for cosmetic placement and a narrow equipment exception for Species, which reads the actual head slot. **Issues:** opened #3796.
 - **2026-12-28 23:08 MST** · codex-mcp-client · `main` `0d7cfc1`→`f7b3384` (22 commits) · `h-be8f3b` — #3461 Enabled the remaining 284 feats. All 356 pass ownership and creation packet checks. Picker and SAVE craft pass for #3798. **Next:** Run perk_verbs and creation trials on the next approved paired build (#3749, #1821). **Decided:** Reuse the server action picker and trait verbs. Require reciprocal sharing. Keep world approximations and test scope in DESIGN-CALLS.
