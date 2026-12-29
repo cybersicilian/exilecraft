@@ -1,0 +1,17 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "metal": "exile_frontier:block/bellbronze_block",
+    "tip": "exile_core:block/gold_tiles",
+    "chain": "exile_core:block/cast_iron_tiles",
+    "particle": "exile_frontier:block/bellbronze_block"
+  },
+  "elements": [
+    {"from": [5, 14, 5], "to": [11, 16, 11], "faces": {"up": {"texture": "#metal"}, "down": {"texture": "#metal"}, "north": {"texture": "#metal"}, "south": {"texture": "#metal"}, "east": {"texture": "#metal"}, "west": {"texture": "#metal"}}},
+    {"from": [7, 9, 7], "to": [9, 14, 9], "faces": {"up": {"texture": "#chain"}, "down": {"texture": "#chain"}, "north": {"texture": "#chain"}, "south": {"texture": "#chain"}, "east": {"texture": "#chain"}, "west": {"texture": "#chain"}}},
+    {"from": [6, 7, 6], "to": [10, 9, 10], "faces": {"up": {"texture": "#tip"}, "down": {"texture": "#tip"}, "north": {"texture": "#tip"}, "south": {"texture": "#tip"}, "east": {"texture": "#tip"}, "west": {"texture": "#tip"}}},
+    {"from": [5, 5, 5], "to": [11, 7, 11], "faces": {"up": {"texture": "#metal"}, "down": {"texture": "#metal"}, "north": {"texture": "#metal"}, "south": {"texture": "#metal"}, "east": {"texture": "#metal"}, "west": {"texture": "#metal"}}},
+    {"from": [6, 3, 6], "to": [10, 5, 10], "faces": {"up": {"texture": "#tip"}, "down": {"texture": "#tip"}, "north": {"texture": "#tip"}, "south": {"texture": "#tip"}, "east": {"texture": "#tip"}, "west": {"texture": "#tip"}}},
+    {"from": [7, 1, 7], "to": [9, 3, 9], "faces": {"up": {"texture": "#tip"}, "down": {"texture": "#tip"}, "north": {"texture": "#tip"}, "south": {"texture": "#tip"}, "east": {"texture": "#tip"}, "west": {"texture": "#tip"}}}
+  ]
+}

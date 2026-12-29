@@ -1,0 +1,20 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "glass": "exile_frontier:block/glow_propolis",
+    "band": "exile_core:block/cut_brass",
+    "frame": "exile_core:block/cast_iron_tiles",
+    "particle": "exile_frontier:block/glow_propolis"
+  },
+  "elements": [
+    {"from": [0.25, 2, 0.25], "to": [15.75, 14, 15.75], "faces": {"up": {"texture": "#glass"}, "down": {"texture": "#glass"}, "north": {"texture": "#glass"}, "south": {"texture": "#glass"}, "east": {"texture": "#glass"}, "west": {"texture": "#glass"}}},
+    {"from": [0, 0, 0], "to": [16, 1, 16], "faces": {"up": {"texture": "#frame"}, "down": {"texture": "#frame"}, "north": {"texture": "#frame"}, "south": {"texture": "#frame"}, "east": {"texture": "#frame"}, "west": {"texture": "#frame"}}},
+    {"from": [0, 1, 0], "to": [16, 2, 16], "faces": {"up": {"texture": "#band"}, "down": {"texture": "#band"}, "north": {"texture": "#band"}, "south": {"texture": "#band"}, "east": {"texture": "#band"}, "west": {"texture": "#band"}}},
+    {"from": [0, 15, 0], "to": [16, 16, 16], "faces": {"up": {"texture": "#frame"}, "down": {"texture": "#frame"}, "north": {"texture": "#frame"}, "south": {"texture": "#frame"}, "east": {"texture": "#frame"}, "west": {"texture": "#frame"}}},
+    {"from": [0, 14, 0], "to": [16, 15, 16], "faces": {"up": {"texture": "#band"}, "down": {"texture": "#band"}, "north": {"texture": "#band"}, "south": {"texture": "#band"}, "east": {"texture": "#band"}, "west": {"texture": "#band"}}},
+    {"from": [0, 2, 0], "to": [1, 14, 1], "faces": {"up": {"texture": "#band"}, "down": {"texture": "#band"}, "north": {"texture": "#band"}, "south": {"texture": "#band"}, "east": {"texture": "#band"}, "west": {"texture": "#band"}}},
+    {"from": [0, 2, 15], "to": [1, 14, 16], "faces": {"up": {"texture": "#band"}, "down": {"texture": "#band"}, "north": {"texture": "#band"}, "south": {"texture": "#band"}, "east": {"texture": "#band"}, "west": {"texture": "#band"}}},
+    {"from": [15, 2, 0], "to": [16, 14, 1], "faces": {"up": {"texture": "#band"}, "down": {"texture": "#band"}, "north": {"texture": "#band"}, "south": {"texture": "#band"}, "east": {"texture": "#band"}, "west": {"texture": "#band"}}},
+    {"from": [15, 2, 15], "to": [16, 14, 16], "faces": {"up": {"texture": "#band"}, "down": {"texture": "#band"}, "north": {"texture": "#band"}, "south": {"texture": "#band"}, "east": {"texture": "#band"}, "west": {"texture": "#band"}}}
+  ]
+}

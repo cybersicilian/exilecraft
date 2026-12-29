@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "exile_legends:block/census_board_side",
+    "bottom": "exile_legends:block/coffin_wood",
+    "top": "exile_core:block/stations/register_page",
+    "particle": "exile_legends:block/census_board_side"
+  }
+}

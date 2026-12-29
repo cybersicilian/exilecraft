@@ -1,9 +1,9 @@
 package com.cybersicilian.exile_legends.emporium;
 
+import com.cybersicilian.exile_legends.emporium.HouseRules.Step;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
-import com.cybersicilian.exile_legends.emporium.HouseRules.Step;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -26,6 +26,8 @@ final class HouseData extends SavedData {
     }
 
     BlockPos arch;
+    boolean archUpgraded;
+    final ArchSearch search = new ArchSearch();
     boolean furnished;
     long invitation;
     boolean spent;
@@ -51,6 +53,7 @@ final class HouseData extends SavedData {
 
     @Override public CompoundTag save(CompoundTag tag, HolderLookup.Provider lookup) {
         if (arch != null) tag.putLong("arch", arch.asLong());
+        tag.putBoolean("arch_upgraded", archUpgraded);
         tag.putBoolean("furnished", furnished);
         tag.putLong("invitation", invitation);
         tag.putBoolean("spent", spent);
@@ -81,6 +84,7 @@ final class HouseData extends SavedData {
     static HouseData load(CompoundTag tag, HolderLookup.Provider lookup) {
         HouseData data = new HouseData();
         if (tag.contains("arch")) data.arch = BlockPos.of(tag.getLong("arch"));
+        data.archUpgraded = tag.getBoolean("arch_upgraded");
         data.furnished = tag.getBoolean("furnished");
         data.invitation = tag.getLong("invitation");
         data.spent = tag.getBoolean("spent");

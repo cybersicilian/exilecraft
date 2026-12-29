@@ -1,0 +1,11 @@
+{
+  "parent": "exile_frontier:block/weighing_altar",
+  "textures": {
+    "stone": "exile_core:block/cast_iron_tiles",
+    "gold": "exile_core:block/gold_tiles",
+    "chain": "exile_core:block/cut_brass",
+    "heart": "exile_frontier:block/bellbronze_block",
+    "crest": "exile_core:block/stations/altar_scale",
+    "particle": "exile_core:block/cast_iron_tiles"
+  }
+}

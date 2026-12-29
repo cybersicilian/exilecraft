@@ -1,0 +1,9 @@
+{
+  "parent": "exile_frontier:block/sextons_lectern_open",
+  "textures": {
+    "oak": "exile_legends:block/coffin_wood",
+    "gilt": "exile_core:block/cut_brass",
+    "book": "exile_core:block/stations/register_page",
+    "particle": "exile_legends:block/coffin_wood"
+  }
+}

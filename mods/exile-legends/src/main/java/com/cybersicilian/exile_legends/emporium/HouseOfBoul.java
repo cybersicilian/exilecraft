@@ -42,6 +42,7 @@ public final class HouseOfBoul {
                     .noSave().noSummon().clientTrackingRange(8).build("exile_legends:boul_delegate"));
 
     public static void init(IEventBus bus) {
+        HouseFitting.register();
         bus.addListener((EntityAttributeCreationEvent e) ->
                 e.put(DELEGATE.get(), RhevBoulEntity.createAttributes().build()));
         if (FMLEnvironment.dist == Dist.CLIENT) HouseClient.init(bus);
@@ -107,6 +108,7 @@ public final class HouseOfBoul {
         if (house == null) return;
         TwistedArch.look(server.overworld(), data);
         if (house.players().isEmpty()) return;
+        if (data.furnished && house.isLoaded(HouseRooms.ARCHIVE)) HouseRooms.furnish(house, data);
         if (house.isLoaded(HouseRooms.EXIT)) TwistedArch.breathe(house, HouseRooms.EXIT);
         for (var p : List.copyOf(house.players())) {
             // A disconnected witness never comes back to an empty stage. Rescue falls and orphaned arrivals too.

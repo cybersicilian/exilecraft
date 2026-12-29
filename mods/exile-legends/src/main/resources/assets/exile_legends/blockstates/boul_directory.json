@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "": {
+      "model": "exile_legends:block/boul_directory",
+      "y": 180
+    }
+  }
+}

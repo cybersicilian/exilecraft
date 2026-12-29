@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 12:15 MST, by codex-mcp-client: #3709 Two neighbor layouts rejected. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 12:26 MST, by codex-mcp-client: #3823 House of Boul clock summons, modded masonry and fixtures, revised cases. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -66,7 +66,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [Bookcase Storage #3824](https://github.com/cybersicilian/exilecraft/issues/3824)** · Recessed shelves, six books per exposed side. Models checked offline. Java and play checks pending.
 
-**2026-12-29 · House of Boul #3823** · Legends archive, three cases and private function. 18 offline tests pass. Await combined play.
+**2026-12-29 · House of Boul #3823** · Crouch with a clock to call the arch. Modded interiors and revised cases. 23 offline tests pass. Combined play pending.
 
 **2026-12-29 · [Construction and Joinery #3819](https://github.com/cybersicilian/exilecraft/issues/3819)** · Fitted hand recipes and powered wood profiles at recipe load. Offline replay only.
 
@@ -164,7 +164,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 - Human, S, #3824 — Check shelf interaction, restart and drops on the next combined build.
 
-- Human, M, #3823 — Verify the arch, grain receipt, disconnect and private function.
+- Human, M, #3823 — Verify clock summoning, old arches, revised cases and the private function.
 
 - Human, M, #3819 — Check hand joinery, saw filters and masonry on the next combined build.
 
@@ -494,6 +494,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 12:26 MST** · codex-mcp-client · `main` `de3565b`→`181f15d` (3 commits) · `h-78e4ad` — #3823 House of Boul clock summons, modded masonry and fixtures, revised cases. 23 offline tests pass. **Next:** Combined playtest including clock, migration, warrants and gallery. **Decided:** One saved site. Only refit matching old stones.
 - **2026-12-29 12:15 MST** · codex-mcp-client · `main` `49dd8e1`→`f4d2732` (9 commits) · `h-df79da` — #3709 Two neighbor layouts rejected. Census fixture saved 129.53 MiB heap with three opt-ins. **Next:** Recheck work/rowcost/full at fixed heap when admitted. Live occupancy and FPS after #3750. **Decided:** Keep original lookups and .9 defaults.
 - **2026-12-29 12:02 MST** · codex-mcp-client · `main` `dac0969`→`de3565b` (10 commits) · `h-b1880b` — #3709 Reuse overlapping template palettes. **Next:** #3798 Check placement and RAM. **Decided:** Bound reuse at 96.
 - **2026-12-29 11:39 MST** · codex-mcp-client · `h-eeb77b` — Desktop Changelog #3706 groups notes by topic and highlights player actions. **Next:** Include in the next authorized signed launcher update.

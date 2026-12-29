@@ -46,7 +46,7 @@ final class HouseCases {
         var file = data.files.computeIfAbsent(Characters.id(p), id -> new HouseData.File());
         data.setDirty();
         Cue.read(p, List.of(Component.literal("The House of Boul"), Component.literal(file.step.objective),
-                Component.literal("The central lodestone holds the directory. Use the twisted arch behind you to leave.")));
+                Component.literal("Staff register in the middle of the hall. The arch takes you back.")));
     }
 
     static void inspect(ServerPlayer p, HouseData data, BlockPos pos) {
@@ -89,7 +89,10 @@ final class HouseCases {
         p.serverLevel().playSound(null, p.blockPosition(), station == Station.BELL ? SoundEvents.BELL_BLOCK :
                 SoundEvents.BOOK_PAGE_TURN, SoundSource.BLOCKS, 0.7F, 0.8F);
         String heading = station == Station.TOWN ? before.heading + " · " + file.town : before.heading;
-        Cue.read(p, List.of(Component.literal(heading), Component.literal(before.reading),
-                Component.literal(file.step.objective)));
+        var page = new java.util.ArrayList<Component>();
+        page.add(Component.literal(heading));
+        before.text(file.town).lines().map(Component::literal).forEach(page::add);
+        page.add(Component.literal(file.step.objective));
+        Cue.read(p, page);
     }
 }

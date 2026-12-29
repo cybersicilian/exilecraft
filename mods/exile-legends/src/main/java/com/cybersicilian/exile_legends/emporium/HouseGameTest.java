@@ -2,8 +2,11 @@ package com.cybersicilian.exile_legends.emporium;
 
 import com.cybersicilian.exile_legends.ExileLegends;
 import java.util.UUID;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -24,7 +27,7 @@ public final class HouseGameTest {
         var entry = HouseRooms.EXIT.north(2);
         h.assertTrue(HouseOfBoul.safe(house, entry) != null, "Safe archive landing");
         for (var stone : TwistedArch.FRAME.entrySet())
-            h.assertTrue(house.getBlockState(HouseRooms.EXIT.offset(stone.getKey())).is(stone.getValue()), "Return arch");
+            h.assertTrue(house.getBlockState(HouseRooms.EXIT.offset(stone.getKey())).is(stone.getValue().material().get()), "Return arch");
         HouseRooms.DESKS.forEach((pos, station) -> h.assertFalse(house.isEmptyBlock(pos), "Missing " + station));
         var old = house.getBlockState(entry);
         try {
@@ -35,6 +38,8 @@ public final class HouseGameTest {
             house.setBlockAndUpdate(entry, old);
         }
         HouseRooms.chamber(house);
+        assertFittings(h, house, HouseRooms.ARCHIVE, 13, 13);
+        assertFittings(h, house, HouseRooms.CHAMBER, 9, 16);
         var show = new PrivateFunction(UUID.randomUUID());
         var bounds = new AABB(HouseRooms.CHAMBER).inflate(12);
         try {
@@ -48,5 +53,14 @@ public final class HouseGameTest {
             show.clear();
         }
         h.succeed();
+    }
+
+    private static void assertFittings(GameTestHelper h, ServerLevel level, BlockPos base, int width, int length) {
+        for (var at : BlockPos.betweenClosed(base.offset(-width, 0, -length), base.offset(width, 9, length))) {
+            var state = level.getBlockState(at);
+            if (state.isAir()) continue;
+            var key = BuiltInRegistries.BLOCK.getKey(state.getBlock());
+            if (!key.getNamespace().startsWith("exile_")) h.fail("Unexpected " + key + " at " + at);
+        }
     }
 }

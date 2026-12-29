@@ -7,10 +7,54 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import org.junit.jupiter.api.Test;
 
 class HouseRulesTest {
+    @Test void firstClockPulseCanFindAnArchBeforeExploring() {
+        var search = new ArchSearch();
+        BlockPos at = new BlockPos(8, 72, -7);
+        assertEquals(at.east(48), search.seek(at, Direction.EAST, pos -> pos));
+    }
+
+    @Test void sparkBearingSurvivesBlockedGroundAndKeepsLooking() {
+        var search = new ArchSearch();
+        var seen = new HashSet<BlockPos>();
+        BlockPos at = BlockPos.ZERO;
+        assertNull(search.seek(at, Direction.NORTH, pos -> { seen.add(pos); return null; }));
+        assertEquals(9, seen.size());
+        assertEquals(at.north(48), search.aim());
+        assertEquals(at.north(40), search.seek(at, Direction.EAST, pos -> pos));
+        assertNull(search.seek(at.north(30), Direction.NORTH, pos -> null));
+        assertEquals(at.north(78), search.aim());
+    }
+
+    @Test void anAbsentBearerCannotStrandAnotherPlayer() {
+        var search = new ArchSearch();
+        search.seek(BlockPos.ZERO, Direction.NORTH, pos -> null);
+        BlockPos far = new BlockPos(812, 90, 135);
+        assertEquals(far.south(48), search.seek(far, Direction.SOUTH, pos -> pos));
+    }
+
+    @Test void oldSavesKeepTheirArchAndNewSavesRememberTheRefit() {
+        var old = new CompoundTag();
+        BlockPos at = new BlockPos(-375, 90, 80);
+        old.putLong("arch", at.asLong());
+        var data = HouseData.load(old, null);
+        assertEquals(at, data.arch);
+        assertFalse(data.archUpgraded);
+        data.archUpgraded = true;
+        assertTrue(roundTrip(data).archUpgraded);
+        assertEquals(at, roundTrip(data).arch);
+    }
+
+    @Test void theLastWarrantNamesTheTownThatGotTheGrain() {
+        for (Step step : Step.values()) assertFalse(step.text("King’s Ford").contains("%s"));
+        assertTrue(Step.CANCEL.text("King’s Ford").contains("miller of King’s Ford"));
+        assertTrue(Step.CANCEL.text("King’s Ford").endsWith("VOID"));
+    }
+
     @Test void oddSeedsPickOneOpeningPer512() {
         int hits = 0;
         for (long n = -51200; n < 51200; n++) if (HouseRules.privateDoor(n * 2 + 1)) hits++;

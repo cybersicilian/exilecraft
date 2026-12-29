@@ -1,0 +1,18 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "side": "minecraft:block/bookshelf",
+    "wood": "exile_legends:block/coffin_wood",
+    "band": "exile_core:block/cut_brass",
+    "cloth": "exile_core:block/stations/register_cover",
+    "particle": "minecraft:block/bookshelf"
+  },
+  "elements": [
+    {"from": [0.3, 1, 0.3], "to": [15.7, 15, 15.7], "faces": {"up": {"texture": "#side"}, "down": {"texture": "#side"}, "north": {"texture": "#side"}, "south": {"texture": "#side"}, "east": {"texture": "#side"}, "west": {"texture": "#side"}}},
+    {"from": [0, 0, 0], "to": [16, 1, 16], "faces": {"up": {"texture": "#wood"}, "down": {"texture": "#wood"}, "north": {"texture": "#wood"}, "south": {"texture": "#wood"}, "east": {"texture": "#wood"}, "west": {"texture": "#wood"}}},
+    {"from": [0, 15, 0], "to": [16, 16, 16], "faces": {"up": {"texture": "#wood"}, "down": {"texture": "#wood"}, "north": {"texture": "#wood"}, "south": {"texture": "#wood"}, "east": {"texture": "#wood"}, "west": {"texture": "#wood"}}},
+    {"from": [0, 7.5, 0], "to": [16, 8.5, 16], "faces": {"up": {"texture": "#band"}, "down": {"texture": "#band"}, "north": {"texture": "#band"}, "south": {"texture": "#band"}, "east": {"texture": "#band"}, "west": {"texture": "#band"}}},
+    {"from": [1, 1, 0], "to": [3, 7.5, 16], "faces": {"up": {"texture": "#cloth"}, "down": {"texture": "#cloth"}, "north": {"texture": "#cloth"}, "south": {"texture": "#cloth"}, "east": {"texture": "#cloth"}, "west": {"texture": "#cloth"}}},
+    {"from": [12, 8.5, 0], "to": [14, 15, 16], "faces": {"up": {"texture": "#cloth"}, "down": {"texture": "#cloth"}, "north": {"texture": "#cloth"}, "south": {"texture": "#cloth"}, "east": {"texture": "#cloth"}, "west": {"texture": "#cloth"}}}
+  ]
+}
