@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 10:10 MST, by codex-mcp-client: #3815 Tile Blending landed in Core 113c6c7b8d for #3798. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 10:19 MST, by codex-mcp-client: #3816 Rope release and X/Z limits 2b5b7b4d7d. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -65,6 +65,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 ## Current state
 
 **2026-12-29 · [Economy Explorer](server/README.md#economy-explorer) · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Local exporter, Worker, game sprites and browser checks passed. Release Worker before exporter with world_economy.py. Check /economy gem prices, comparisons, route links and cargo after dawn.
+
+**2026-12-29 · Stockpile Rope #3816** · Sneak + Use drops the loose end. Ground and posts show X/Z limits. Pair Core for #3798.
 
 **2026-12-29 · [#3815](https://github.com/cybersicilian/exilecraft/issues/3815)** · Tile Blending defaults on for 18 natural surfaces in Core. Offline checks passed. Verify in #3798.
 
@@ -164,6 +166,7 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 
 ## Triage
 
+- Human, S, #3816 — Release the last string and check X/Z limits in Survival.
 - Human, S, #3815 — Check terrain seams and chunk rebuilds on both .9 profiles.
 
 - Human, L, #3813 — Verify 10 + 10 draws, exclusions, learning supports and flaw trials on paired profiles.
@@ -301,6 +304,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3816](https://github.com/cybersicilian/exilecraft/issues/3816) — Run StockpileGameTest and verify release, observers and oversize closure.
 
 - [#3815](https://github.com/cybersicilian/exilecraft/issues/3815) — Compare exposed terrain, corners, covered edges, biome tint and chunk updates with tileBlending on/off in exile_core-motion.toml. Check shader lighting and frame time.
 
@@ -497,12 +502,10 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-29 10:19 MST** · codex-mcp-client · `h-f917ae` — #3816 Rope release and X/Z limits 2b5b7b4d7d. **Next:** Pair Core in #3798. **Issues:** opened #3816.
 - **2026-12-29 10:18 MST** · codex-mcp-client · `h-915ed1` — #3798 Economy Explorer a603221b41 passed local tests. **Next:** #3798 Pair Worker and exporter.
-- **2026-12-29 10:10 MST** · codex-mcp-client · `h-ff6ac9` — #3815 Tile Blending landed in Core 113c6c7b8d for #3798. **Next:** On the combined .9 client compare both profiles with tileBlending on and off, including corners, cover, tint, shader lighting, frame time and chunk updates. **Issues:** opened #3815.
-- **2026-12-29 10:06 MST** · codex-mcp-client · `h-99d5f6` — #3709 Release unused sounds. **Next:** #3798 Check cold playback.
-- **2026-12-29 09:59 MST** · codex-mcp-client · `h-951f24` — #3793 Inline checklist and higher-contrast chapter tabs bf255d7ff1. **Next:** Check filters, links, icons and pinned routes in the combined client.
-- **2026-12-29 09:55 MST** · codex-mcp-client · `h-d94586` — #3798 515bbef041. **Next:** Pair company_houses v2 and test the five interactions per receipt.
-- **2026-12-29 09:51 MST** · codex-mcp-client · `h-a5a505` — #3798 aecef21ada. **Next:** Check .9 towns, Ledger, holding, workers and looting in play.
+- **2026-12-29 10:18 MST** · codex-mcp-client · `h-d0155d` — #3798 open. **Next:** Resolve nine source holds and recheck owners before repinning.
 <!-- /composite:deltas -->
 
 ## Updating this document
