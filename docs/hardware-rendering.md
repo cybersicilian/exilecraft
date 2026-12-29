@@ -16,6 +16,12 @@ The current OpenGL renderer and pack rules select the visual tier. The cheaper w
 
 Desktop GPU names are hints. The launcher remembers only RAM, tier and an optional dedicated marker, with no device ID. A legacy two-line hint stays conservative. First launch can start with a two-level cap. After the game identifies the active renderer, the next managed launch can lift that cap. A stale hint, mismatched RAM or invalid record cannot grant the exemption. Switching GPUs on the same PC can leave a previous launch hint until the next registration. Check the active renderer, real atlas dimensions and actual mip levels. Packs, alignment and available GPU memory still matter.
 
+## High Seas sails on Windows
+
+On the first launch with an active AMD or ATI OpenGL driver, Exile Core sets `visual.shaderpackSails = false` in `config/create_high_seas-client.toml`. This applies to new and existing profiles, including fixed graphics tiers. It leaves Iris enabled if selected and draws flat sails to avoid the High Seas shader probe that crashed during login. The active GPU determines eligibility, so an AMD CPU alone has no effect.
+
+After the migration, `config/exile_core/windows-amd-sails-v1` preserves later choices in that instance. Removing just this marker reapplies the default on the next matching launch. Keep sails flat until the driver interaction is resolved. For the next build, [check first join and reconnect on Windows AMD](https://github.com/cybersicilian/exilecraft/issues/3784).
+
 ## Renderer controls
 
 | Launcher setting | Auto | Mechanism and rollback |

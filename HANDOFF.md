@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-28 · [High Seas sails](docs/hardware-rendering.md#high-seas-sails-on-windows) · [#3784](https://github.com/cybersicilian/exilecraft/issues/3784)** · Next Exile Core defaults to flat shader sails on Windows AMD. Fresh and existing profiles passed offline. Physical join pending.
+
 **2026-12-28 · Exile Lantern [#3783](https://github.com/cybersicilian/exilecraft/issues/3783)** · Stable texture detail across parallax seams. M5 Max offscreen check passed. Optional .8 shader pack “ExileLantern - Stable Textures” installed alongside the original. In-game check pending.
 
 **2026-12-28 · [Combined effects](docs/cave-effects.md#five-effects-together) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Reuse nine unchanged targets on both profiles. Check GUI scale, portals and Windows RAM in game.
@@ -109,6 +111,8 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 [Earlier checks, Landfall, Fathom pressure and December 20–27 archives](docs/handoff/earlier-checks-and-decisions-2026-12-28.md#earlier-checks).
 
 ## Triage
+
+- Human, S, [#3784](https://github.com/cybersicilian/exilecraft/issues/3784) — Verify first join and reconnect with Iris on Windows AMD in the next combined client.
 
 - Human, S, [#3783](https://github.com/cybersicilian/exilecraft/issues/3783) — Strafe past the Wake Hall stair. Check the orange pillar rings and wall textures with Lantern enabled.
 
@@ -211,6 +215,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3784](https://github.com/cybersicilian/exilecraft/issues/3784) — Test new and upgraded Windows AMD profiles with shaders enabled. Record driver, build and login results.
 
 - [#3783](https://github.com/cybersicilian/exilecraft/issues/3783) — Compare the .8 shader pair at shallow angles. Confirm stable edges and visible relief in game.
 
@@ -333,6 +339,8 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - A roofed GameTest (the default, `skyAccess = false`) has a barrier ceiling, so a heightmap read over it hits the roof: a walker set down "on the surface" walks the roof. Give tests that set things down or read the top block `skyAccess = true` ([#1985](https://github.com/cybersicilian/exilecraft/issues/1985); likely part of [#1995](https://github.com/cybersicilian/exilecraft/issues/1995)).
 
 ## Decisions
+
+- [#3784](https://github.com/cybersicilian/exilecraft/issues/3784) — Apply the sail default once after config load using the active GL driver. This covers existing and fixed tiers before login and preserves later edits.
 
 - [#3780](https://github.com/cybersicilian/exilecraft/issues/3780) — Reserve J/H even under modifiers to preserve sneak gestures. Share the previous and next defaults between the pack generator and the client. Keep forward double-tap and the existing stamina and injury checks.
 

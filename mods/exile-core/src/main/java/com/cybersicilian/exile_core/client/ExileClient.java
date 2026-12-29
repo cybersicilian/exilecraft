@@ -24,6 +24,7 @@ public final class ExileClient {
 
     public static void init(IEventBus modBus) {
         modBus.addListener((FMLClientSetupEvent e) -> e.enqueueWork(() -> {
+            com.cybersicilian.exile_core.client.perf.HighSeasDefaults.apply();
             applyFirstLaunchDefaults();
             noTutorial();
         }));
