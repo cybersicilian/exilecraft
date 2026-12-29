@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-29 · [Wordless gestures](docs/townsfolk-talk.md#without-a-shared-language) · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Crouch with a stick to ask a resident to step aside (feet) or demonstrate their trade (upper body). Use a bandage to treat wounds. Check `town_gestures` and cue placement in the combined Nightly run.
+
 **2026-12-29 · [How-to cards](docs/feedback.md) #3798** · cf942deb11 lets H close the marked card locally. 17 offline checks passed. Verify two players and recall in .9.
 
 **2026-12-29 · [Nightly .9 integration](https://github.com/cybersicilian/exilecraft/issues/3798)** · Reconciled wheel carry, first-week perks and Starheath, profile and feud regressions. 15 tale tests and paired profile fixtures passed. Use night9/check.py and check_reviews.py at cut. Recheck active changes, overlays and paired game tests.

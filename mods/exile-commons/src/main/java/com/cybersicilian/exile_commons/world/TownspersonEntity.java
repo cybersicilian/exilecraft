@@ -284,6 +284,20 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
     // Talk (TownTalk): who is talking to them, so they stand still and face them until the box closes.
     @Nullable private Player listener;
     private long listenUntil;
+    private long nextGesture;
+
+    boolean occupied() {
+        return listener != null || customer != null || level().getGameTime() < nextGesture;
+    }
+
+    void pauseGestures(int ticks) {
+        nextGesture = level().getGameTime() + ticks;
+    }
+
+    boolean busyMoving() {
+        return goalSelector.getAvailableGoals().stream().anyMatch(g -> g.isRunning()
+                && g.getPriority() <= 2 && g.getFlags().contains(Goal.Flag.MOVE));
+    }
 
     /** Talks to {@code player} for the next half minute (null ends it). */
     void listenTo(@Nullable Player player) {
@@ -350,7 +364,11 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
             return InteractionResult.sidedSuccess(false);
         }
         // Talking opens the box with their line and buttons (TownTalk), as Terraria's townsfolk talk.
-        if (player instanceof net.minecraft.server.level.ServerPlayer sp && !isSleeping()) TownTalk.greet(sp, this);
+        if (player instanceof net.minecraft.server.level.ServerPlayer sp && !isSleeping()) {
+            if (hand == InteractionHand.MAIN_HAND && TownGestures.tryUse(sp, this)) return InteractionResult.SUCCESS;
+            TownTalk.greet(sp, this);
+            if (!isBaby()) TownGestures.hint(sp);
+        }
         return InteractionResult.sidedSuccess(false);
     }
 

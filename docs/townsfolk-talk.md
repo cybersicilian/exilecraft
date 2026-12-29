@@ -5,6 +5,17 @@ please. Don't just have dialogue for the sake of dialogue." So the rule for the 
 **a button does something or tells the player something they will use; anything else goes.** Information rides on
 what is already there (the greeting, the shop, the town reply) instead of adding buttons.
 
+## Without a shared language
+
+Crouch and use the main hand on an awake townsperson within reach. These gestures happen in the world.
+Empty-hand controls for pickpocketing and family orders stay free. Gifts, a guard's stop, a witness's accusation and other pending business keep priority.
+
+| Main hand | Gesture | What happens |
+| --- | --- | --- |
+| Stick aimed at feet | Make way | A free adult tries one safe step to the side or, in a narrow passage, away from you. Guards and hired fighters keep their posts. |
+| Stick aimed at upper body | Point at their hands | A worker shows example materials or a tool, then the product above their head. Only you see the demonstration. It shows the trade, without specifying a crafting recipe or moving stock. |
+| Bandage | Dress a wound | One unmarked bandage restores up to two hearts. The life dial shows health after treatment. You keep the bandage if no health is restored. |
+
 ## The row
 
 | Button | Shown | Does |
