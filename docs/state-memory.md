@@ -807,9 +807,23 @@ within 0.04 MiB of each observed heap difference. Physical results were
 less stable. Stock physical growth varied by 58.20 MiB even with 570 MiB
 committed in both runs. The two combined runs committed 355 and 459 MiB.
 
-Both attempts to hold the JVM heap at 600 MiB for a second comparison
-expired in the workstation queue before starting. That control remains
-open. Treat the physical differences as fixture observations only.
+A second series used the same counts and method, setting initial and maximum
+heap to 600 MiB. All eight processes reported 600 MiB committed at both
+measurement points. The full layout replay reproduced every shallow size.
+
+| Layout | Heap increase | Heap saved | Physical increase, forward | Physical increase, reverse | Physical saved |
+|---|---:|---:|---:|---:|---:|
+| Stock | 339.79 | 0 | 364.53 | 358.50 | 0 |
+| Full traits | 250.46 | 89.33 | 270.86 | 270.78 | 90.70 |
+| Full traits and slots | 237.70 | 102.09 | 258.45 | 258.45 | 103.06 |
+| Full traits, slots and deferred views | 210.18 | 129.61 | 230.91 | 230.89 | 130.62 |
+
+With equal commitment the combined physical difference was **130.62 MiB**,
+close to the **129.61 MiB** heap difference. The earlier 147.52 MiB physical
+difference did not repeat. Two runs per layout cannot isolate the cause.
+The controls test the memory occupied by these data structures. Keep the
+launcher heap settings unchanged. The follow-up evidence is in
+`work/fixedcensus/evidence.zip`.
 
 These assumptions change the result considerably. With a million private
 rows and all eligible maps opened, the modeled saving falls to **84.84 MiB**.
@@ -1440,6 +1454,63 @@ cannot be deducted from steady process memory or added to index storage savings.
 After #3750 verify both event passes, resource pack replacements, visual variants,
 GC, startup and reload peaks, sustained footprint, gameplay FPS and frame-time tails
 on the same release JDK before considering a default change.
+
+### Combined Model Key Replay
+
+**Keep FerriteCore's string pool.** The larger opportunity is in the work
+before a string reaches it. Test `bakeVariants` and `bakeKeys` together on
+the next cleared client. The former skips repeated Cartesian products.
+The latter shrinks the ordered index. Neither removes a model. These are
+still opt-in and this replay excludes graphics, real baking and FPS.
+
+The published .8 provider scan checked 435 pinned archives and 222 embedded
+JarJar entries. In 31,524 blockstate files it found 14,427 complete, nonempty
+grids in 197 top-level archives, yielding 319,104 keys. The four largest
+contributors were Handcrafted (60,884), Steam ’n’ Rails (26,381), Macaw’s
+Roofs (18,467) and Chipped (13,760). This is a file survey. It uses first
+encounter in archive order, skips four duplicate eligible IDs and excludes
+one unparseable Beachparty file (`beach_parasol.json`, extra JSON data).
+Partial, multipart and empty descriptions cannot supply complete grids.
+
+The pre-release Light cache added 9,693 grids with 573,706 keys. Together
+the inputs have **892,810 keys but only 28,708 distinct variant strings**.
+They do not reconstruct resource pack priority, which blocks register, or
+which variants are ever used. The comparison uses the real ModernFix
+builder with fixture properties, the woven FerriteCore constructor, and
+either the original ordered set or the checkout's ModelKeySet. A separate
+chunked replay compared every key for equality, order, distinct location
+objects, identical string references and membership. Each full replay
+also checked size, membership and the ordered hash.
+
+| Serial GC trial | First allocation MiB | Repeat allocation MiB | First CPU ms | Repeat CPU ms |
+|---|---:|---:|---:|---:|
+| Stock | 148.48 | 146.35 | 1,016 | 1,046 |
+| Variant reuse | 57.01 | 54.88 | 767 | 724 |
+| Grouped index | 131.51 | 129.38 | 901 | 839 |
+| Both | 40.05 | 37.91 | 539 | 515 |
+
+Each row reports medians from two Java 21 C1 processes with one active
+processor, first in table order, then reversed. Each process warms all
+paths on the first 200 grids and clears the isolated string pool. Each
+pass creates a fresh set and builder. The repeat keeps the pool. The
+timed region includes construction and generation, excluding verification.
+The shared trial avoided **108.43 MiB of thread allocation** per pass.
+This includes temporary objects. Do not add the separate trials or count
+these bytes as persistent savings.
+
+Four fresh G1 processes ran stock, both, both, stock with the same heap
+settings and GC logging enabled. With one set live, the post-collection
+heap difference was **17.95 MiB** on the first pass and **17.77 MiB** on
+repeat. After dropping the sets, clearing FerriteCore's 28,708-entry pool
+recovered 3.25 MiB in both arms. Serial GC reported zero at this last
+step even with thread-local allocation buffers disabled. Use the G1
+readings for this comparison. Only the offline fixture forces collection
+and clears the pool.
+
+These keys describe a temporary stage of model loading. The test does
+not measure the retained size of the baked models or prove any change
+in gameplay memory. The per-archive coverage, checks and replay scripts
+are in the private #3709 archive `work/fixedcensus/evidence.zip`.
 
 ## Deferred property maps
 

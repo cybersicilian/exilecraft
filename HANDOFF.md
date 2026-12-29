@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 12:53 MST, by codex-mcp-client: Location screenshots ed80f3da4b (#3737). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 13:02 MST, by codex-mcp-client: #3709 Fixed heap and model key replay. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -106,7 +106,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Pair nearby, Ledger, trade, quotes, panels and company_houses v2 per interaction-lag receipt. Check Monster Lore, party hitbox counts, tell_refresh with mixed permissions, outfit changes and Bestiary tracking on paired Core. Run PartyMobsGameTest and compare matched frame and tick times. Test gas, pack swaps, builds, trophies, owned chests and affiliations alongside prior #3801 checks.
 
-**2026-12-29 · #3709** · [State, model and class trials](docs/state-memory.md), [terrain](docs/atlas-rows.md#terrain-correction-after-8) off. Private .8 trials outside .9. [Neighbor rows](docs/state-memory.md#neighbor-table-references) rejected on lookup CPU. [Full replay](docs/state-memory.md#full-census-replay) offline. Check pixels, reload, RAM and FPS after #3750.
+**2026-12-29 · #3709** · [Fixed heap](docs/state-memory.md#full-census-replay) and [model keys](docs/state-memory.md#combined-model-key-replay) offline. Trials off. Verify RAM, pixels and FPS after #3750.
 
 **2026-12-29 · Favicons** · [Player site](https://mc.iancaltabiano.com/) and [Starfall Wiki](https://cybersicilian.github.io/exilecraft/) use `launcher/icons` for browser and touch icons. Published `910088ae8` and verified both live.
 
@@ -508,6 +508,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 13:02 MST** · codex-mcp-client · `h-22c627` — #3709 Fixed heap and model key replay. **Next:** Check live RAM and FPS after #3750.
 - **2026-12-29 12:53 MST** · codex-mcp-client · `h-1cbadc` — Location screenshots ed80f3da4b (#3737). **Next:** At #3798 pair Core, Wilderness and Worker.
 - **2026-12-29 12:49 MST** · codex-mcp-client · `h-c7643a` — #3755 Field Guide, workshop supplies, herbal art, pot exchange and raid trials. **Next:** Test Survival supply and live raids after clearance. **Issues:** opened #3755.
 - **2026-12-29 12:26 MST** · codex-mcp-client · `main` `de3565b`→`181f15d` (3 commits) · `h-78e4ad` — #3823 House of Boul clock summons, modded masonry and fixtures, revised cases. 23 offline tests pass. **Next:** Combined playtest including clock, migration, warrants and gallery. **Decided:** One saved site. Only refit matching old stones.
