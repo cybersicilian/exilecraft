@@ -11,7 +11,8 @@
   "block.alexscaves.smooth_limestone_slab": "Smooth Primordial Limestone Slab",
   "block.alexscaves.smooth_limestone_stairs": "Smooth Primordial Limestone Stairs",
   "block.alexscaves.smooth_limestone_wall": "Smooth Primordial Limestone Wall",
-  "block.alexscaves.sulfur": "Block of Sulfur",
+  "block.alexscaves.sulfur": "Toxic Cave Sulfur",
   "item.alexscaves.limestone_spear": "Primordial Limestone Spear",
-  "item.alexscaves.limestone_spear_inventory": "Primordial Limestone Spear"
+  "item.alexscaves.limestone_spear_inventory": "Primordial Limestone Spear",
+  "item.alexscaves.pearl": "Abyssal Pearl"
 }

@@ -38,6 +38,10 @@
     {
       "type": "neoforge:mod_loaded",
       "modid": "quark"
+    },
+    {
+      "flag": "apple_crate",
+      "type": "zeta:flag"
     }
   ]
 }

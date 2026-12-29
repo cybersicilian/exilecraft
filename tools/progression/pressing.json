@@ -23,6 +23,10 @@
     }
   ],
   "wet_binder_mb": 100,
+  "_conditional_outputs": "Preferred block to fallback. Inherit the preferred grid's conditions for its press. Keep both hand-unpacking recipes.",
+  "conditional_outputs": {
+    "quark:apple_crate": "fruitsdelight:apple_crate"
+  },
   "not_goods": [
     "dndecor:*_lamp",
     "autumnity:*maple_leaves",

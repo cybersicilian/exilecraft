@@ -1,3 +1,13 @@
 {
+  "block.quark.permafrost": "Permafrost Stone",
+  "block.quark.permafrost_bricks": "Permafrost Stone Bricks",
+  "block.quark.permafrost_bricks_slab": "Permafrost Stone Brick Slab",
+  "block.quark.permafrost_bricks_stairs": "Permafrost Stone Brick Stairs",
+  "block.quark.permafrost_bricks_vertical_slab": "Permafrost Stone Brick Vertical Slab",
+  "block.quark.permafrost_bricks_wall": "Permafrost Stone Brick Wall",
+  "block.quark.permafrost_slab": "Permafrost Stone Slab",
+  "block.quark.permafrost_stairs": "Permafrost Stone Stairs",
+  "block.quark.permafrost_vertical_slab": "Permafrost Stone Vertical Slab",
+  "block.quark.permafrost_wall": "Permafrost Stone Wall",
   "item.quark.bottled_cloud": "Bottled Cloud"
 }

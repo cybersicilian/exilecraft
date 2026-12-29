@@ -80,7 +80,7 @@ Every compressed block is made by a Mechanical Press over a Basin (`create:compa
 | `farmersdelight:rice_bale` | 9 `farmersdelight:rice_panicle` |
 | `farmersdelight:straw_bale` | 9 `farmersdelight:straw` |
 | `farmersdelight:tomato_crate` | 9 `farmersdelight:tomato` |
-| `fruitsdelight:apple_crate` | 9 `minecraft:apple` |
+| `fruitsdelight:apple_crate` | 9 `minecraft:apple` if `quark:apple_crate` is unavailable |
 | `fruitsdelight:bayberry_crate` | 9 `fruitsdelight:bayberry` |
 | `fruitsdelight:blueberry_crate` | 9 `fruitsdelight:blueberry` |
 | `fruitsdelight:fig_crate` | 9 `fruitsdelight:fig` |

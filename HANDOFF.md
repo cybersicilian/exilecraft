@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 14:47 MST, by codex-mcp-client: Seattle public boards live. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 14:49 MST, by codex-mcp-client: Material names and apple press #3751. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2026-12-29 · [Material Names #3751](https://github.com/cybersicilian/exilecraft/issues/3751)** · 155 names changed, 122 already matched. Apple pressing prefers enabled Quark with Fruits Delight fallback. Keep 67 Review rows pending in Composite `o-4421ddc3c2ad`. Check both outcomes on #3798. [Press index #3229](https://github.com/cybersicilian/exilecraft/issues/3229) still has the same 23 differences.
 
 **2026-12-29 · [Item Tooltips #3831](https://github.com/cybersicilian/exilecraft/issues/3831)** · Dusk item cards place rarity gems and one Alt key below the wrapped name. Focused Java 21 checks and an offline scale-3 preview passed. Client check pending.
 
@@ -519,6 +521,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 14:49 MST** · codex-mcp-client · `h-57982b` — Material names and apple press #3751. **Next:** Hold 67 decisions for Ian.
 - **2026-12-29 14:47 MST** · codex-mcp-client · `h-3f71b2` — Seattle public boards live. **Next:** Pair game, DB and viewer under #3798.
 - **2026-12-29 14:42 MST** · codex-mcp-client · `h-4651e2` — World Map tools 6ff0c2705d (#3737). **Next:** Verify on paired Worker #3798.
 - **2026-12-29 14:27 MST** · codex-mcp-client · `h-6fb5ac` — Tinkers inlays now retain Sodium’s transparent tint once per sprite on both profiles (#3709, #3798). **Next:** Verify atlas dimensions, first wear, palette overrides, F3+T, Iris, real RAM and frame times on the combined client.
