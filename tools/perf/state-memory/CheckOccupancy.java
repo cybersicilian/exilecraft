@@ -17,7 +17,13 @@ public final class CheckOccupancy {
     private static final VoxelShape[] FULL = new VoxelShape[6];
     private static final VoxelShape[] EMPTY = new VoxelShape[6];
 
-    private static class Plain {
+    private static class Holder {
+        boolean exile$stateView$direct;
+        volatile java.util.Map<?, ?> values;
+        public java.util.Map<?, ?> getValues() { throw new AssertionError("opened a deferred view"); }
+    }
+
+    private static class Plain extends Holder {
         private static final VoxelShape[] moreculling$EMPTY_OCCLUSION_SHAPES = EMPTY;
         private static final VoxelShape[] moreculling$FULL_BLOCK_OCCLUSION_SHAPES = FULL;
         private volatile SoftReference<?> mfix$model;
@@ -48,6 +54,7 @@ public final class CheckOccupancy {
         var list = record(config, () -> probe.sample(3, "title", 0, 2));
         assert list.size() == 1;
         var e = list.getFirst();
+        assert !e.getBoolean("views") && e.getInt("directViews") == 0 && e.getInt("unopenedViews") == 0;
         assert e.getBoolean("packed") && e.getInt("privateRows") == 1 && e.getInt("needsRow") == 1;
         assert e.getInt("present") == 1 && e.getInt("custom") == 1 && e.getInt("framed") == 1;
         System.out.println("PASS current generated state slots, combined private row counted once");
@@ -67,6 +74,7 @@ public final class CheckOccupancy {
             throw new AssertionError("accepted unfamiliar layout");
         } catch (NoSuchFieldException expected) {}
         var active = new Plain();
+        active.exile$stateView$direct = true;
         active.mfix$model = new Ref();
         active.framedblocks$cache = new Object();
         active.moreculling$cullingShapesByFace = FULL.clone();
@@ -74,6 +82,8 @@ public final class CheckOccupancy {
         cleared.mfix$model = new Ref();
         cleared.mfix$model.clear();
         var full = new Plain();
+        full.exile$stateView$direct = true;
+        full.values = java.util.Map.of();
         full.moreculling$cullingShapesByFace = FULL;
         var blank = new Plain();
         var probe = new StateOccupancy(Plain.class, i -> switch (i & 3) {
@@ -98,6 +108,9 @@ public final class CheckOccupancy {
         assert list.size() == 2;
         var e = list.getFirst();
         int q = StateOccupancy.BATCH / 4;
+        assert e.getInt("headerBytes") == 12 && e.getBoolean("views");
+        assert e.getInt("directViews") == 2*q+1 && e.getInt("unopenedViews") == q+1;
+        assert active.values == null;
         assert !e.getBoolean("packed") && e.getLong("firstFrame") == 8 && e.getLong("lastFrame") == 9;
         assert e.getInt("visit") == 2 && e.getInt("states") == 4*q+1;
         assert e.getInt("framed") == q+1 && e.getInt("custom") == q+1 && e.getInt("full") == q;

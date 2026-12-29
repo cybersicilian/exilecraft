@@ -1,7 +1,8 @@
-"""Read completed sweeps in a closed diagnostic. Byte projections assume the Java 21 replay layout."""
+"""Read completed sweeps in a closed diagnostic. Project bytes only for known layouts."""
 import argparse
 import json
 from pathlib import Path
+import re
 import subprocess
 
 from jfr_hot import jfr_bin
@@ -9,14 +10,36 @@ from playbench.telemetry import Recording, require
 
 EVENT = "exilecraft.StateOccupancy"
 COUNTS = ("present", "cleared", "framed", "full", "custom", "needsRow", "privateRows", "traitRuns")
+MARKERS = {"headerBytes", "views", "directViews", "unopenedViews"}
+FLAGS = ("packed", "traits", "lighting")
+
+
+def layout(v, feature):
+    if not MARKERS.intersection(v):
+        # The original recorder predated the VM marker and assumed stock Java 21.
+        return (12, "assumed") if feature == "21" else (None, "unavailable")
+    require(MARKERS <= v.keys(), "Incomplete layout markers")
+    header = v["headerBytes"]
+    require(type(header) is int and (header == 0 or header == 12 and feature in ("21", "25")
+            or header == 8 and feature == "25"), "Invalid JVM layout")
+    require(type(v["views"]) is bool and type(v["directViews"]) is int
+            and type(v["unopenedViews"]) is int
+            and 0 <= v["unopenedViews"] <= v["directViews"] <= v["states"]
+            and (v["views"] or v["directViews"] == 0), "Inconsistent deferred views")
+    return (header, "observed") if header else (None, "unavailable")
 
 
 def summarize(trace, events):
     trace.identity()
     runtime = trace.events.get("runtime", [])
-    require(len(runtime) == len(trace.states) and all(row[-1] == "true" for row in runtime),
+    require(runtime and len(runtime) == len(trace.states) and all(
+        len(row) == 3 and row[1] == runtime[0][1] and row[2] == "true" for row in runtime),
             "Expected a diagnostic recording")
     require(events, "No completed occupancy sweeps")
+    version = runtime[0][1]
+    match = re.match(r"^(\d+)(?:[.+-]|$)", version)
+    feature = match.group(1) if match else None
+    profile = None
     first = trace.frames[0].seq
     previous = first - 1
     rows = []
@@ -33,6 +56,11 @@ def summarize(trace, events):
         require(all((f.scene, f.visit, f.world) == (scene, visit, world) for f in frames),
                 "Scene or connection changed during sweep")
         require(all(type(v[k]) is int and 0 <= v[k] <= n for k in COUNTS), "Invalid state counts")
+        require(all(type(v[k]) is bool for k in FLAGS), "Invalid layout flags")
+        header, source = layout(v, feature)
+        current = (header, source, v.get("views"), *(v[k] for k in FLAGS))
+        require(profile is None or profile == current, "Changing JVM or state layout")
+        profile = current
         refs = v["present"] + v["cleared"]
         require(v["full"] + v["custom"] <= n
                 and max(refs, v["framed"], v["custom"]) <= v["needsRow"] <= refs + v["framed"] + v["custom"],
@@ -43,15 +71,23 @@ def summarize(trace, events):
         # One row per qualifying state plus the two shared rows. The sparse estimate
         # excludes class/static overhead and uses the current helper, even for stock input.
         slots = v["privateRows"] if v["packed"] else v["needsRow"]
+        # Compact headers already shrink the stock state by eight bytes.
+        trait_delta = 32 if header == 8 else 40
         rows.append(dict(firstFrame=a, lastFrame=b, scene=scene, visit=visit, world=world, states=n,
                          allFocused=all(f.active and f.focused for f in frames),
                          allAlive=all(f.alive for f in frames) if visit else None,
                          packed=v["packed"], traits=v["traits"], lighting=v["lighting"],
                          **{k: v[k] for k in COUNTS},
-                         slotEstimateBytes=8*n-24*(slots+2),
-                         traitEstimateFloorBytes=40*n-48*v["traitRuns"] if v["traits"] else None))
+                         views=v.get("views"), directViews=v.get("directViews"),
+                         unopenedViews=v.get("unopenedViews"),
+                         unopenedViewBytes=16*v["unopenedViews"] if header and v.get("views") else None,
+                         slotEstimateBytes=8*n-24*(slots+2) if header else None,
+                         traitEstimateFloorBytes=trait_delta*n-48*v["traitRuns"]
+                         if header and v["traits"] else None))
         previous = b
-    return {"diagnosticOnly": True, "layout": "Java 21 compressed references", "sweeps": rows}
+    label = f"Java {feature} compressed references" if header else "unknown"
+    return {"diagnosticOnly": True, "layout": label, "headerBytes": header,
+            "headerSource": source, "sweeps": rows}
 
 
 if __name__ == "__main__":

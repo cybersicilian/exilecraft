@@ -64,6 +64,9 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-29 · #3709** · [Runtime object sizes](docs/state-memory.md#runtime-object-sizes), [codecs](docs/state-memory.md#property-mappings-after-first-use) and [terrain sampling](docs/atlas-rows.md#terrain-correction-after-8) stay opt-in. Check unopened maps, saves, seams, RAM and FPS after #3750.
+
+
 **2026-12-29 · Acts 0–3 #3809** · Working machinery, freight, commerce and storage choices. 45 route and guidance checks passed. Survival pending in #3798.
 
 **2026-12-29 · [Structure input](docs/world-load-heap.md#block-fields) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Both profiles keep standard template fields inline. Verify world generation, reload and peak process RAM.
@@ -92,8 +95,6 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · Ledger #3793** · Left chapter tabs and separate Notes / Checklist. Live check pending.
 
-**2026-12-29 · [State serializer memory](docs/state-memory.md#property-mappings-after-first-use) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · The opt-in codec trial now retains fewer objects after first use. Verify saves, reload and frame times after #3750.
-
 
 **2026-12-29 · [Bench recipes #3802](https://github.com/cybersicilian/exilecraft/issues/3802)** · The world Ledger uses the active cells of general benches up to 6×6. Bare wood marks locked cells. Targeted Java 21, 16 tests and an offline Ledger fixture passed. Combined client pending.
 
@@ -108,8 +109,6 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 **2026-12-29 · [Effect memory](docs/cave-effects.md#shared-color-storage) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Both profiles share one scratch color across five effects. Verify Iris, portals and frame times.
 
 **2026-12-29 · Work previews [#3808](https://github.com/cybersicilian/exilecraft/issues/3808)** · Knapping, carving and anvil names moved to the Jade panel to keep cells clear. Eight mock checks passed. No build or client run.
-
-**2026-12-29 · [Terrain edges](docs/atlas-rows.md#terrain-correction-after-8) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Atlas trimming stays off. Light capped replay eliminated 86,235 outward UV endpoints. Check seams, footprint and FPS after #3750.
 
 **2026-12-29 · [Worldgen](docs/worldgen.md#bridges) #3798 #3497** · Check fresh bridges and forests. DT redwoods 1/3, landmarks 5/7 (#71).
 
@@ -478,6 +477,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md) · [17:06–18:01 MST](docs/handoff/deltas-2026-12-28-evening.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 06:50 MST** · codex-mcp-client · `h-284476` — #3709 Private JFR counts deferred maps and accounts for JVM headers. **Next:** After #3750 verify RAM, FPS and reloads in both profiles.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-29 06:50 MST** · codex-mcp-client · `h-babb74` — #3798 15e102e01a pipelines nearby reads, coalesces search and defers Make Now. **Next:** Check both inventories, search close and cold Ledger in paired .9.
 - **2026-12-29 06:47 MST** · codex-mcp-client · `h-7217e7` — #3798 Cave, sea and dimension sprites in a1855f67ec. **Next:** Review reefs and crystal nests in .9.
