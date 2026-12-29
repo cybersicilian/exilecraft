@@ -92,7 +92,7 @@ public final class Scan {
         int wisps = wisps(com.cybersicilian.exile_core.pollution.PollutionService.INSTANCE.airAt(level, pos));
         if (wisps > 0) level.sendParticles(p, net.minecraft.core.particles.ParticleTypes.SQUID_INK, true, x, y + 0.6, z, wisps, 0.35, 0.2, 0.35, 0.005);
         if (Seeps.seep(level, pos) instanceof Seeps.Face face) {
-            int motes = motes(face.getFluidInTank(0).getAmount());
+            int motes = motes(face.dailyLeft());
             if (motes > 0) level.sendParticles(p, net.minecraft.core.particles.ParticleTypes.GLOW, true, x, y, z, motes, 0.3, 0.3, 0.3, 0.02);
         }
     }

@@ -63,6 +63,9 @@ public final class Seeps {
 
     /** The drain-only face of one crater. Holds no state; the crater's tally is {@link Tally}'s. */
     record Face(ServerLevel level, long crater) implements IFluidHandler {
+        /** The lens reads the day's supply, independently of this tick's pump allowance. */
+        int dailyLeft() { return Tally.of(level).dailyLeft(level, crater); }
+
         @Override public int getTanks() { return 1; }
 
         @Override public FluidStack getFluidInTank(int tank) {
@@ -94,8 +97,7 @@ public final class Seeps {
             return level.getDataStorage().computeIfAbsent(new SavedData.Factory<>(Tally::new, Tally::load, null), NAME);
         }
 
-        private long[] row(ServerLevel level, long crater) {
-            long day = level.getDayTime() / 24000L, tick = level.getGameTime();
+        private long[] row(long day, long tick, long crater) {
             long[] r = given.computeIfAbsent(crater, k -> new long[] {day, 0, tick, 0});
             if (r[0] != day) { r[0] = day; r[1] = 0; }
             if (r[2] != tick) { r[2] = tick; r[3] = 0; }
@@ -103,12 +105,24 @@ public final class Seeps {
         }
 
         int left(ServerLevel level, long crater) {
-            long[] r = row(level, crater);
+            long[] r = row(level.getDayTime() / 24000L, level.getGameTime(), crater);
             return allowed(DAILY, (int) r[1], (int) r[3]);
         }
 
+        int dailyLeft(ServerLevel level, long crater) {
+            return dailyLeft(level.getDayTime() / 24000L, level.getGameTime(), crater);
+        }
+
+        int dailyLeft(long day, long tick, long crater) {
+            return Math.max(0, DAILY - (int) row(day, tick, crater)[1]);
+        }
+
         int take(ServerLevel level, long crater, int want, boolean execute) {
-            long[] r = row(level, crater);
+            return take(level.getDayTime() / 24000L, level.getGameTime(), crater, want, execute);
+        }
+
+        int take(long day, long tick, long crater, int want, boolean execute) {
+            long[] r = row(day, tick, crater);
             int mb = allowed(want, (int) r[1], (int) r[3]);
             if (execute && mb > 0) { r[1] += mb; r[3] += mb; setDirty(); }
             return mb;

@@ -23,4 +23,29 @@ public final class SeepsGameTest {
         h.assertTrue(Seeps.seep(h.getLevel(), h.absolutePos(BlockPos.ZERO)) == null, "a test plot is no crater");
         h.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void lensReadsDailySupplyWhileTapsShareTheirLimits(GameTestHelper h) {
+        Seeps.Tally tally = new Seeps.Tally();
+        long crater = 42, day = 10, tick = 0;
+        h.assertTrue(Scan.motes(tally.dailyLeft(day, tick, crater)) == 12, "full crater shows twelve motes");
+        h.assertTrue(tally.take(day, tick, crater, 5, false) == 5, "simulation offers the tick rate");
+        h.assertTrue(tally.dailyLeft(day, tick, crater) == 1000, "simulation does not spend supply");
+        for (; tick < 100; tick++) {
+            h.assertTrue(tally.take(day, tick, crater, 5, true) == 5, "draw five per tick");
+            h.assertTrue(tally.take(day, tick, crater, 5, true) == 0, "second tap shares tick limit");
+        }
+        h.assertTrue(Scan.motes(tally.dailyLeft(day, tick - 1, crater)) == 6, "half supply shows six even after a draw");
+        h.assertTrue(Scan.motes(tally.dailyLeft(day, tick, crater)) == 6, "half supply shows six on an idle tick");
+        for (; tick < 199; tick++) tally.take(day, tick, crater, 5, true);
+        h.assertTrue(tally.take(day, tick, crater, 4, true) == 4, "draw down to one");
+        h.assertTrue(Scan.motes(tally.dailyLeft(day, tick, crater)) == 1, "one mB shows one mote");
+        h.assertTrue(tally.take(day, tick, crater, 5, true) == 1, "last mB remains available in tick");
+        h.assertTrue(Scan.motes(tally.dailyLeft(day, tick, crater)) == 0, "spent supply shows no motes");
+        h.assertTrue(tally.take(day, tick + 1, crater, 5, true) == 0, "daily cap persists on next tick");
+        h.assertTrue(Scan.motes(tally.dailyLeft(day + 1, tick + 1, crater)) == 12, "new day restores motes");
+        h.assertTrue(tally.take(day + 1, tick + 1, crater, 5, true) == 5, "new day permits a draw");
+        h.assertTrue(tally.dailyLeft(day + 1, tick + 1, crater) == 995, "draw updates new day's supply");
+        h.succeed();
+    }
 }
