@@ -74,7 +74,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-28 · [High Seas sails](docs/hardware-rendering.md#high-seas-sails-on-windows) · [#3784](https://github.com/cybersicilian/exilecraft/issues/3784)** · Next Exile Core defaults to flat shader sails on Windows AMD. Fresh and existing profiles passed offline. Physical join pending.
 
-**2026-12-28 · Exile Lantern [#3783](https://github.com/cybersicilian/exilecraft/issues/3783)** · Stable texture detail across parallax seams. M5 Max offscreen check passed. Optional .8 shader pack “ExileLantern - Stable Textures” installed alongside the original. In-game check pending.
+**2026-12-28 · Exile Lantern [#3783](https://github.com/cybersicilian/exilecraft/issues/3783)** · .9 requires the corrected default ExileLantern.zip from 67b055d77c. Replace the .8 shader in any reused archive. Local feed, export and delivery check both programs and Iris defaults. See `night9/lantern-3783.json`. Fresh install and migration rehearsed with launcher 106.
 
 **2026-12-28 · [Combined effects](docs/cave-effects.md#five-effects-together) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Reuse nine unchanged targets on both profiles. Check GUI scale, portals and Windows RAM in game.
 
@@ -238,7 +238,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 - [#3784](https://github.com/cybersicilian/exilecraft/issues/3784) — Test new and upgraded Windows AMD profiles with shaders enabled. Record driver, build and login results.
 
-- [#3783](https://github.com/cybersicilian/exilecraft/issues/3783) — Compare the .8 shader pair at shallow angles. Confirm stable edges and visible relief in game.
+- [#3783](https://github.com/cybersicilian/exilecraft/issues/3783) — Verify final .9 manifest and Wake Hall movement with the built-in ExileLantern.zip and no optional .8 shader.
 
 - [#3782](https://github.com/cybersicilian/exilecraft/issues/3782) — Check field guide discovery and shared forms with [#3572](https://github.com/cybersicilian/exilecraft/issues/3572).
 

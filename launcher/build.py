@@ -134,8 +134,8 @@ def release(pack, label, out):
             if item.get("env", {}).get("client", "required") == "required":
                 if not any(url.startswith("https://cdn.modrinth.com/") for url in item["downloads"]):
                     raise ValueError(f"Missing Modrinth source for {item['path']}")
-    from delivery.pack_version import pack_version
-    version = pack_version(index)
+        from delivery.pack_version import archive_version
+        version = archive_version(index, archive)
     sha = digest(pack)
     filename = f"Exilecraft-{version}.mrpack"
     target = out / filename
