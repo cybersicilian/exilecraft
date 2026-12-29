@@ -469,6 +469,75 @@ reconnect. Check FramedBlocks placement and caches, culling during threaded
 meshing, model replacement, GC, physical footprint, FPS and frame-time tails
 with and without stateTraits. Reject a regression even if the object layout shrinks.
 
+### Model references and render lists
+
+The private #3709 trials below use Java 21 and NeoForge 21.1.267 with published
+.8 providers and the Light pilot's recorded mixin order. They are outside .9.
+The pilot JFR has no individual class loads or allocation samples. File counts
+and isolated allocations cannot establish live model counts or total process RAM.
+
+**Prefer the smaller render-list patch for a future trial.** SimpleBakedModel
+creates two immutable singleton lists for a nonempty RenderTypeGroup. When the
+ordinary and Fabulous item types are the same object, reuse the first list
+within that model. This saves 24 bytes per match. Distinct instances, including
+equal ones, still get separate lists. Empty groups retain two null fields.
+There is no global table, extra field, helper class or change to block render
+sets. A consumer comparing list identities could observe the difference.
+
+In the Light Every Compat cache, only two block models declare cutout directly.
+Following parent hints through generated models and matching mod archives
+found 81,918 block and 4,904 item descriptions with cutout, including those two.
+The check covered 111,481 block and 11,359 item files. It verified 15 parent
+archives and left 13,825 paths into Minecraft assets unresolved. Pack priority,
+custom loaders and dynamic baking can all change which models materialize.
+NeoForge's built-in cutout uses the same item type in both modes.
+
+With **one synthetic construction per cutout description**, the two list
+assignments allocated 2,083,728 fewer bytes (1.99 MiB). The replay used the
+real group record with stand-in render types. It executed the constructor
+segment after weaving all five recorded model hooks and compared it with
+the stock segment. Fields and existing non-constructor method traces matched
+between weaves after normalizing Mixin session and handler IDs. This excludes
+geometry construction, GPU work and rendering.
+
+| 86,822 constructions | Allocation saved | Tiered G1, ms | Tiered Serial, ms | C1 Serial, ms |
+|---|---:|---:|---:|---:|
+| Matching types | 2,083,728 B | 1.517 → 1.214 | 1.265 → 0.914 | 9.187 → 8.867 |
+| Different types | 0 | 1.619 → 1.641 | 1.133 → 1.135 | 9.797 → 9.848 |
+| Mixed | 1,041,888 B | 1.427 → 1.259 | 0.981 → 0.830 | 9.288 → 9.320 |
+| Empty | 0 | 0.933 → 0.895 | 0.516 → 0.496 | 8.177 → 8.434 |
+
+Medians are thread CPU over 11 alternating pairs after five warmups. A second
+G1 run saved the same bytes and took 1.649 → 1.281 ms for matching types
+and 1.868 → 1.840 ms for split types. Small changes varied in direction. Mixed
+cycles through matching, matching with another type, empty and distinct.
+A registry table saved twice as much on named matches but slowed custom
+types under C1 from 10.29 to 15.83 ms. Leave it out. Before promotion check
+the two constructor sites again, actual loaded classes, pack reload, regular
+and Fabulous item rendering, shaders, cutout pixels, first draw, frame-time
+tails, FPS and physical memory after #3750. Do not combine the list estimates.
+
+**Leave ModernFix references alone.** BlockModelShaper installs a model after
+a cache miss and resets references on reload. The fixture assigned one model
+identity per distinct complete variant description across 583,593 entries in
+10,633 generated block-state files. That produced 398,022 synthetic identities.
+Actual model identity and access order are unknown. These are separate tests
+from the render-list replay, each with eight alternating pairs after two warmups.
+
+| Sharing method | Ordered MiB saved | Shuffled MiB saved | Shuffled setter CPU, tiered Serial, ms |
+|---|---:|---:|---:|
+| 1,024 registry ID hints | 7.07 | 0.04 | 22.64 → 151.27 |
+| Previous registry ID | 5.73 | 2.87 | 23.07 → 48.09 |
+| Reference on SimpleBakedModel | 7.08 | 7.08 | 29.27 → 39.20 |
+
+The last method used existing padding in the 56-byte field layout. Models
+were collectible under pressure with the states live. But if every model
+remains independently held after reset, all 398,022 wrappers can remain too
+(15.18 MiB at 40 bytes each). Unique assignments saved zero. Sharing changes
+soft-reference access timestamps and couples clearing across states. Keep the
+original getter and setter. Use the [occupancy probe](#measuring-state-cache-occupancy)
+to bound the population before further work.
+
 ### Runtime object sizes
 
 Use Java 21 for the offline transformations. The optional last argument is an
