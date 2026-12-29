@@ -13,6 +13,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
@@ -39,11 +40,15 @@ public final class TellRenderer {
 
     @Nullable
     private static Live live;
+    // The animation may expire during a slow tick. Keep one baseline until fold or disconnect.
+    @Nullable private static Tells.Show last;
 
     private TellRenderer() {}
 
     public static void init() {
         Tells.onShow = TellRenderer::show;
+        Tells.onRefresh = TellRenderer::refresh;
+        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> clear());
         NeoForge.EVENT_BUS.addListener(TellRenderer::render);
     }
 
@@ -56,16 +61,22 @@ public final class TellRenderer {
         return l == null || l.folding || !l.show.pos().equals(pos) || l.show.step().isEmpty() ? null : l.show.step();
     }
 
-    static void clear() { live = null; }
+    static void clear() { live = null; last = null; }
+
+    static void refresh(Tells.Refresh msg) {
+        if (last != null && last.pos().equals(msg.pos())) show(last);
+    }
 
     static void show(Tells.Show s) {
         long now = System.currentTimeMillis();
         Live was = live;
         boolean same = was != null && was.show.pos().equals(s.pos()) && !was.folding;
         if (!s.on()) {
+            if (last != null && last.pos().equals(s.pos())) last = null;
             if (same) live = new Live(was.show, was.born, now, was.needle(now), true);
             return;
         }
+        last = s;
         live = same ? new Live(s, was.born, now, was.needle(now), false) : new Live(s, now, now, 0f, false);
     }
 

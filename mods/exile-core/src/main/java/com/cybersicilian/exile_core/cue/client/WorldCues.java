@@ -34,6 +34,7 @@ public final class WorldCues {
     void bind() {
         Cue.onShow = msg -> { cues = true; CueRenderer.show(msg); };
         Tells.onShow = msg -> { tells = true; TellRenderer.show(msg); };
+        Tells.onRefresh = TellRenderer::refresh;
         Made.onShow = msg -> { made = true; MadeRenderer.show(msg); };
         Handed.onFly = msg -> { handed = true; HandedRenderer.add(msg); };
         Words.onSay = msg -> { speech = true; SpeechRenderer.say(msg); };

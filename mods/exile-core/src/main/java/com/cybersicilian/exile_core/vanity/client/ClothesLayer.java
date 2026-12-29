@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.look.Layers;
 import com.cybersicilian.exile.rules.look.LookKit;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.character.client.Legless;
+import com.cybersicilian.exile_core.character.client.OutfitFit;
 import com.cybersicilian.exile_core.character.client.SleeperSkins;
 import com.cybersicilian.exile_core.look.client.LookBaker;
 import com.cybersicilian.exile_core.look.client.Shapes;
@@ -42,14 +43,22 @@ public final class ClothesLayer extends RenderLayer<AbstractClientPlayer, Player
     public void render(PoseStack pose, MultiBufferSource buffer, int light, AbstractClientPlayer p, float limbSwing,
                        float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
         if (p.isInvisible()) return;
-        boolean slim = p.getSkin().model() == PlayerSkin.Model.SLIM;
-        List<LookKit.Worn> look = p.hasData(Characters.DATA.get()) ? SleeperSkins.shapes(p.getData(Characters.DATA).look()) : List.of();
+        boolean slim = false, legless = false;
+        List<String> cuts = null;
         for (Place row : ROWS) {
             ItemStack s = shown(p, row);
-            if (!(s.getItem() instanceof ClothesItem)) continue;
+            if (!(s.getItem() instanceof ClothesItem item)) continue;
+            if (cuts == null) {
+                slim = p.getSkin().model() == PlayerSkin.Model.SLIM;
+                List<LookKit.Worn> look = p.hasData(Characters.DATA.get())
+                        ? SleeperSkins.shapes(p.getData(Characters.DATA).look()) : List.of();
+                legless = Legless.of(look);
+                cuts = OutfitFit.of(p).garmentCuts(look);
+            }
+            if (legless && bare(item)) continue;
             MultiBufferSource dyed = DyedBuffers.begin(buffer, pose, p, row);
             try {
-                draw(pose, dyed, getParentModel(), s, slim, ageInTicks, limbSwingAmount, light, look);
+                drawFitted(pose, dyed, getParentModel(), s, item, slim, ageInTicks, limbSwingAmount, light, cuts);
             } finally {
                 DyedBuffers.end();
             }
@@ -62,9 +71,17 @@ public final class ClothesLayer extends RenderLayer<AbstractClientPlayer, Player
 
     /** The shapes of the garments this player shows, for the look's parts to part round (FeatureLayer). */
     public static List<String> shapes(AbstractClientPlayer p, List<LookKit.Worn> look) {
-        List<ItemStack> out = new ArrayList<>();
-        for (Place row : ROWS) out.add(shown(p, row));
-        return shapes(out, look);
+        List<String> out = new ArrayList<>();
+        collectShapes(p, look, out);
+        return List.copyOf(out);
+    }
+
+    /** Append current visible shapes in draw order without retaining live stacks. */
+    public static void collectShapes(AbstractClientPlayer p, List<LookKit.Worn> look, List<String> out) {
+        boolean legless = Legless.of(look);
+        for (Place row : ROWS) {
+            if (shown(p, row).getItem() instanceof ClothesItem c && !(legless && bare(c))) out.add(c.piece().shape());
+        }
     }
 
     /** The shapes of the garments among these stacks that are drawn on a body wearing {@code look}. */
@@ -89,10 +106,16 @@ public final class ClothesLayer extends RenderLayer<AbstractClientPlayer, Player
     public static void draw(PoseStack pose, MultiBufferSource buffer, HumanoidModel<?> model, ItemStack stack, boolean slim,
                             float age, float walk, int light, List<LookKit.Worn> on) {
         if (!(stack.getItem() instanceof ClothesItem item) || bare(item) && Legless.of(on)) return;
+        drawFitted(pose, buffer, model, stack, item, slim, age, walk, light,
+                LookKit.around(LookKit.garment(item.piece().shape()), on));
+    }
+
+    private static void drawFitted(PoseStack pose, MultiBufferSource buffer, HumanoidModel<?> model, ItemStack stack,
+                                   ClothesItem item, boolean slim, float age, float walk, int light, List<String> cuts) {
         Dressed d = DRESSED.computeIfAbsent(new Key(item, item.colour(stack), item.second(stack), slim), ClothesLayer::dress);
         Layers look = d.look();
         String shape = item.piece().shape();
-        Shapes.garment(shape, d.fit(), look, slim, LookKit.around(LookKit.garment(shape), on))
+        Shapes.garment(shape, d.fit(), look, slim, cuts)
                 .ifPresent(mesh -> mesh.draw(pose, buffer.getBuffer(RenderType.entityCutoutNoCull(LookBaker.texture(look, null))),
                         model, age, Math.min(walk, 1), false, light, OverlayTexture.NO_OVERLAY));
     }

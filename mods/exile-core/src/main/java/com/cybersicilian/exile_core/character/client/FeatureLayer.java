@@ -9,8 +9,8 @@ import com.cybersicilian.exile_core.look.client.Shapes;
 import com.cybersicilian.exile_core.vanity.Vanity;
 import com.cybersicilian.exile_core.vanity.client.ClothesLayer;
 import com.mojang.blaze3d.vertex.PoseStack;
+import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Stream;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.player.AbstractClientPlayer;
@@ -32,7 +32,8 @@ import net.minecraft.world.item.Items;
  * boxes, so it shows faintly in the dark; the slot its form grows swells a step at each turning of its blood.
  */
 final class FeatureLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> {
-    private static final String HAIR = "hair", BACK = "back";
+    private static final String HAIR = "hair";
+    private final List<String> garments = new ArrayList<>();
 
     /** What the wearer has on that hides boxes: something over the crown, something down the back. */
     record Hidden(boolean crown, boolean back) {}
@@ -55,25 +56,28 @@ final class FeatureLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<A
         ItemStack chest = Vanity.shown(p, EquipmentSlot.CHEST, p.getItemBySlot(EquipmentSlot.CHEST));
         Hidden hidden = new Hidden(ClothesLayer.coversCrown(Vanity.shown(p, EquipmentSlot.HEAD, p.getItemBySlot(EquipmentSlot.HEAD))),
                 !Vanity.cape(p).isEmpty() || chest.is(Items.ELYTRA));
-        draw(pose, buffer, getParentModel(), shapes, look.slender(), hidden, ageInTicks, Math.min(limbSwingAmount, 1), light,
-                LivingEntityRenderer.getOverlayCoords(p, 0), ClothesLayer.shapes(p, shapes), form, d.turnings());
+        garments.clear();
+        ClothesLayer.collectShapes(p, shapes, garments);
+        var parts = OutfitFit.of(p).parts(shapes, hidden.back, garments);
+        draw(pose, buffer, getParentModel(), parts, look.slender(), hidden, ageInTicks, Math.min(limbSwingAmount, 1), light,
+                LivingEntityRenderer.getOverlayCoords(p, 0), form, d.turnings());
     }
 
     static void draw(PoseStack pose, MultiBufferSource buffer, HumanoidModel<?> model, List<LookKit.Worn> shapes, boolean slim,
                      Hidden hidden, float age, float walk, int light, int overlay, List<String> garments) {
-        draw(pose, buffer, model, shapes, slim, hidden, age, walk, light, overlay, garments, Form.plain(""), 0);
+        draw(pose, buffer, model, OutfitFit.fit(shapes, hidden.back, garments), slim, hidden, age, walk, light, overlay,
+                Form.plain(""), 0);
     }
 
     /** The same, as a form changes them in play: grown by its turnings, and glowing. */
-    static void draw(PoseStack pose, MultiBufferSource buffer, HumanoidModel<?> model, List<LookKit.Worn> shapes, boolean slim,
-                     Hidden hidden, float age, float walk, int light, int overlay, List<String> garments, Form form, int turnings) {
-        List<LookKit.Worn> drawn = hidden.back ? shapes.stream().filter(w -> !w.slot().equals(BACK)).toList() : shapes;
-        List<LookKit.Worn> all = Stream.concat(drawn.stream(), garments.stream().map(LookKit::garment)).toList();
-        for (LookKit.Worn w : drawn) {
+    private static void draw(PoseStack pose, MultiBufferSource buffer, HumanoidModel<?> model, List<OutfitFit.Part> parts,
+                             boolean slim, Hidden hidden, float age, float walk, int light, int overlay, Form form, int turnings) {
+        for (var part : parts) {
+            LookKit.Worn w = part.worn();
             boolean hatted = hidden.crown && w.slot().equals(HAIR);
             float grow = form.growth(w.slot(), turnings);
             // each is cut round the firmer parts worn with it: hair round horns and brims, a beard round a snout
-            Shapes.mesh(w.shape(), slim, LookKit.around(w, all)).ifPresent(mesh -> {
+            Shapes.mesh(w.shape(), slim, part.around()).ifPresent(mesh -> {
                 var texture = LookBaker.texture(w.layers(), null);
                 mesh.draw(pose, buffer.getBuffer(RenderType.entityCutoutNoCull(texture)), model, age, walk, hatted, light,
                         overlay, 0xFFFFFFFF, grow);

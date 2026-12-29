@@ -69,9 +69,10 @@ public final class LorePerks {
 
     private static void onTick(PlayerTickEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % TELL_EVERY != 0 || !NicheActs.real(p)) return;
+        if (!ExileSkills.has(p, MONSTER_LORE)) return;
         ServerLevel level = p.serverLevel();
         var hunters = level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(TELL_RADIUS), m -> m.isAlive() && m.getTarget() == p);
-        if (hunters.isEmpty() || !ExileSkills.has(p, MONSTER_LORE)) return;
+        if (hunters.isEmpty()) return;
         long now = level.getGameTime();
         for (Mob mob : hunters) {
             if (!(mob.isWithinMeleeAttackRange(p) || mob.isUsingItem())) continue;

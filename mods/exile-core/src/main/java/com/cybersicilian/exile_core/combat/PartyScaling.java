@@ -107,8 +107,7 @@ public final class PartyScaling extends SimpleJsonResourceReloadListener {
 
     private static int playersNear(LivingEntity entity) {
         double r = table().rangeBlocks();
-        return entity.level().getEntitiesOfClass(Player.class, entity.getBoundingBox().inflate(r),
-                p -> p.isAlive() && !p.isSpectator()).size();
+        return PartyMobs.playersIn((ServerLevel) entity.level(), entity.getBoundingBox().inflate(r));
     }
 
     /** Raises the mob or boss's party factor to {@code factor}, keeping its share of health; never lowers it. */

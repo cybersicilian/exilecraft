@@ -5,21 +5,27 @@ import com.cybersicilian.exile_core.ui.client.dusk.Dusk;
 import com.cybersicilian.exile_core.ui.client.dusk.DuskArt;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import org.joml.Matrix4f;
 
@@ -35,16 +41,26 @@ public final class BestiaryTrack {
     private static final String[] EYE = {"..###..", ".#...#.", "#..#..#", ".#...#.", "..###.."};
     private static final float PIXEL = 0.06f, EDGE = 0.35f, ABOVE = 0.6f;
 
-    private static final Set<String> TRACKED = new HashSet<>();
+    private static final Set<EntityType<?>> TRACKED = new HashSet<>();
+    private static final List<LivingEntity> nearby = new ArrayList<>();
+    private static ClientLevel scanned;
 
     private BestiaryTrack() {}
 
     /** Whether the creature of this entity type id is tracked. */
-    public static boolean tracked(String entity) { return TRACKED.contains(entity); }
+    public static boolean tracked(String entity) {
+        ResourceLocation id = ResourceLocation.tryParse(entity);
+        return id != null && BuiltInRegistries.ENTITY_TYPE.getOptional(id).filter(TRACKED::contains).isPresent();
+    }
 
     /** Tracks the creature, or lets it go. */
     public static void toggle(String entity) {
-        if (!TRACKED.remove(entity)) TRACKED.add(entity);
+        ResourceLocation id = ResourceLocation.tryParse(entity);
+        if (id == null) return;
+        BuiltInRegistries.ENTITY_TYPE.getOptional(id).ifPresent(type -> {
+            if (!TRACKED.remove(type)) TRACKED.add(type);
+            invalidate();
+        });
     }
 
     /** The eye drawn on the page, a pixel to each of its dots, {@code colour} in ARGB; 7 by 5. */
@@ -55,22 +71,45 @@ public final class BestiaryTrack {
     }
 
     @SubscribeEvent
-    static void onLogout(ClientPlayerNetworkEvent.LoggingOut e) { TRACKED.clear(); }
+    static void onLogout(ClientPlayerNetworkEvent.LoggingOut e) {
+        TRACKED.clear();
+        invalidate();
+    }
+
+    @SubscribeEvent
+    static void tick(ClientTickEvent.Post e) { invalidate(); }
+
+    private static void invalidate() {
+        nearby.clear();
+        scanned = null;
+    }
+
+    /** Scan lazily once per client tick, even with many render passes. Never scan for a hidden HUD. */
+    private static void collect(ClientLevel level, LivingEntity viewer) {
+        if (scanned == level) return;
+        nearby.clear();
+        for (Entity who : level.entitiesForRendering()) {
+            if (who instanceof LivingEntity living && TRACKED.contains(who.getType())
+                    && who.distanceToSqr(viewer) <= RANGE * RANGE && living.isAlive()) nearby.add(living);
+        }
+        scanned = level;
+    }
 
     @SubscribeEvent
     static void render(RenderLevelStageEvent e) {
         Minecraft mc = Minecraft.getInstance();
         if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS || TRACKED.isEmpty() || mc.level == null
                 || mc.player == null || mc.options.hideGui) return;
+        collect(mc.level, mc.player);
+        if (nearby.isEmpty()) return;
         Vec3 c = e.getCamera().getPosition();
         float pt = e.getPartialTick().getGameTimeDeltaPartialTick(false);
         float bob = Mth.sin((mc.level.getGameTime() + pt) * 0.1f) * 0.05f;
         PoseStack pose = e.getPoseStack();
         MultiBufferSource.BufferSource buffers = mc.renderBuffers().bufferSource();
         VertexConsumer out = buffers.getBuffer(RenderType.textBackgroundSeeThrough());
-        for (Entity who : mc.level.entitiesForRendering()) {
-            if (!(who instanceof LivingEntity living) || !living.isAlive() || who.distanceToSqr(mc.player) > RANGE * RANGE
-                    || !TRACKED.contains(BuiltInRegistries.ENTITY_TYPE.getKey(who.getType()).toString())) continue;
+        for (LivingEntity who : nearby) {
+            if (!who.isAlive() || who.distanceToSqr(mc.player) > RANGE * RANGE) continue;
             Vec3 at = who.getPosition(pt).add(0, who.getBbHeight() + ABOVE, 0);
             pose.pushPose();
             pose.translate(at.x - c.x, at.y - c.y + bob, at.z - c.z);

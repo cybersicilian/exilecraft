@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.combat;
 
 import com.cybersicilian.exile.rules.Scaling;
 import com.cybersicilian.exile_core.ExileCore;
+import java.lang.ref.WeakReference;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -14,6 +15,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.FinalizeSpawnEvent;
 
@@ -39,7 +41,7 @@ public final class PartyMobs {
         if (type != MobSpawnType.NATURAL && type != MobSpawnType.PATROL && type != MobSpawnType.REINFORCEMENT) return;
         if (mob.getType().getCategory() != MobCategory.MONSTER || mob.getType().is(PartyScaling.SCALED)) return;
         ServerLevel level = event.getLevel().getLevel();
-        int players = playersNear(level, mob.position().x, mob.position().y, mob.position().z);
+        int players = atSpawn(event);
         if (players <= 1) return;
         scale(mob, Scaling.partyMobHealth(players));
         if (type == MobSpawnType.REINFORCEMENT) return;   // joiners (and a zombie's own reinforcements) call in none
@@ -60,15 +62,47 @@ public final class PartyMobs {
         MobSpawnType type = event.getSpawnType();
         if (type != MobSpawnType.NATURAL && type != MobSpawnType.PATROL) return chance;
         if (mob.getType().getCategory() != MobCategory.MONSTER || mob.getType().is(PartyScaling.SCALED)) return chance;
-        int players = playersNear(event.getLevel().getLevel(), mob.position().x, mob.position().y, mob.position().z);
+        int players = atSpawn(event);
         return players <= 1 ? chance : (float) Scaling.partyEliteChance(chance, players);
+    }
+
+    // Apotheosis and our listener can run in either order. Share only this exact event at this
+    // position. Nested spawns just evict the entry. Never retain the mob or level after dispatch.
+    private static WeakReference<FinalizeSpawnEvent> lastSpawn = new WeakReference<>(null);
+    private static Vec3 lastPosition;
+    private static int lastCount;
+
+    private static int atSpawn(FinalizeSpawnEvent event) {
+        ServerLevel level = event.getLevel().getLevel();
+        Vec3 at = event.getEntity().position();
+        if (!level.getServer().isSameThread() || event.getSpawnType() == MobSpawnType.REINFORCEMENT)
+            return playersNear(level, at.x, at.y, at.z);
+        if (lastSpawn.get() == event && at.equals(lastPosition)) return lastCount;
+        int count = playersNear(level, at.x, at.y, at.z);
+        lastSpawn = new WeakReference<>(event);
+        lastPosition = at;
+        lastCount = count;
+        return count;
     }
 
     /** Players alive and in play within the radius of a point. */
     public static int playersNear(ServerLevel level, double x, double y, double z) {
         double r = PartyScaling.RADIUS;
-        return level.getEntitiesOfClass(Player.class, new AABB(x - r, y - r, z - r, x + r, y + r, z + r),
-                p -> p.isAlive() && !p.isSpectator()).size();
+        return playersIn(level, new AABB(x - r, y - r, z - r, x + r, y + r, z + r));
+    }
+
+    /** Use the level's live roster for ordinary parties. Keep the spatial index for large
+     * populations and off-thread callers. Intersect hitboxes, just as the spatial query does. */
+    static int playersIn(ServerLevel level, AABB bounds) {
+        if (!level.getServer().isSameThread() || level.players().size() > 64)
+            return level.getEntitiesOfClass(Player.class, bounds, p -> p.isAlive() && !p.isSpectator()).size();
+        int count = 0;
+        var players = level.players();
+        for (int i = 0; i < players.size(); i++) {
+            Player p = players.get(i);
+            if (bounds.intersects(p.getBoundingBox()) && p.isAlive() && !p.isSpectator()) count++;
+        }
+        return count;
     }
 
     /** Sets the mob's party health factor and fills it to the new maximum (it has just spawned). */

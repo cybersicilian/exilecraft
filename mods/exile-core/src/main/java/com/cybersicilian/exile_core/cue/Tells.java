@@ -25,11 +25,11 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
@@ -72,6 +72,19 @@ public final class Tells {
             return new Show(pos, on, dialed, tint, share, holds, verb, why, ghosts, step, List.copyOf(lines));
         }
 
+        // Dial, ghosts and slip icons are detached copies. Compare their contents, not stack identity.
+        boolean sameReading(Show other) {
+            if (!pos.equals(other.pos) || on != other.on || dialed != other.dialed || tint != other.tint
+                    || Float.compare(share, other.share) != 0 || verb != other.verb || why != other.why
+                    || !step.equals(other.step) || slip.size() != other.slip.size()
+                    || !ItemStack.listMatches(holds, other.holds) || !ItemStack.listMatches(ghosts, other.ghosts)) return false;
+            for (int i = 0; i < slip.size(); i++) {
+                Slip a = slip.get(i), b = other.slip.get(i);
+                if (!a.skill.equals(b.skill) || !a.value.equals(b.value) || !ItemStack.matches(a.icon, b.icon)) return false;
+            }
+            return true;
+        }
+
         /** The next step's mark, or null. */
         public Verb mark() { return Verb.of(verb); }
 
@@ -82,37 +95,62 @@ public final class Tells {
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
+    /** Renew the last reading on this ordered connection without resending stacks or figures. */
+    public record Refresh(BlockPos pos) implements CustomPacketPayload {
+        static final Type<Refresh> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "tell_refresh"));
+        static final StreamCodec<RegistryFriendlyByteBuf, Refresh> CODEC = StreamCodec.composite(
+                BlockPos.STREAM_CODEC, Refresh::pos, Refresh::new);
+
+        @Override public Type<Refresh> type() { return TYPE; }
+    }
+
     /** Set by the client init so this class never loads client code on a server. */
     public static volatile Consumer<Show> onShow = s -> {};
+    public static volatile Consumer<Refresh> onRefresh = r -> {};
 
-    /** The block each player was last told of, to fold it when they look away. */
-    private static final Map<UUID, BlockPos> LOOKING = new HashMap<>();
+    /** Last successfully sent reading per viewer. Re-evaluate skill gates and figures on every poll. */
+    private static final Map<UUID, Show> LOOKING = new HashMap<>();
 
     static void register(PayloadRegistrar r) {
         r.playToClient(Show.TYPE, Show.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onShow.accept(msg)));
+        r.optional().playToClient(Refresh.TYPE, Refresh.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onRefresh.accept(msg)));
     }
 
     static void listen() {
         NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post e) -> {
-            if (e.getServer().getTickCount() % EVERY != 0) return;
-            for (ServerPlayer p : e.getServer().getPlayerList().getPlayers()) look(p);
+            int slot = Math.floorMod(e.getServer().getTickCount(), EVERY);
+            for (ServerPlayer p : e.getServer().getPlayerList().getPlayers())
+                if (Math.floorMod(p.getId(), EVERY) == slot) look(p);
         });
+        NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> LOOKING.clear());
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e) -> LOOKING.remove(e.getEntity().getUUID()));
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerChangedDimensionEvent e) -> reset(e));
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerRespawnEvent e) -> reset(e));
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> {
             LOOKING.remove(e.getEntity().getUUID());
             Stuck.forget(e.getEntity().getUUID());
         });
     }
 
+    private static void reset(PlayerEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer p)) return;
+        Show was = LOOKING.remove(p.getUUID());
+        if (was != null) ToClient.send(p, Show.fold(was.pos));
+    }
+
     static void look(ServerPlayer p) {
-        BlockPos was = LOOKING.get(p.getUUID());
+        UUID id = p.getUUID();
+        Show was = LOOKING.get(id);
         Show show = p.isSpectator() ? null : read(p);
+        if (was != null) {
+            if (show == null || !was.pos.equals(show.pos)) {
+                ToClient.send(p, Show.fold(was.pos));
+                LOOKING.remove(id);
+            } else if (was.sameReading(show) && ToClient.send(p, new Refresh(show.pos))) return;
+        }
         if (show != null) {
-            if (was != null && !was.equals(show.pos)) ToClient.send(p, Show.fold(was));
-            LOOKING.put(p.getUUID(), show.pos);
-            ToClient.send(p, show);
-        } else if (was != null) {
-            LOOKING.remove(p.getUUID());
-            ToClient.send(p, Show.fold(was));
+            if (ToClient.send(p, show)) LOOKING.put(id, show);
+            else LOOKING.remove(id);
         }
     }
 
@@ -136,9 +174,9 @@ public final class Tells {
     static Show read(ServerPlayer p) {
         HitResult hit = p.pick(p.blockInteractionRange(), 1.0f, false);
         if (!(hit instanceof BlockHitResult bh) || hit.getType() != HitResult.Type.BLOCK) return null;
-        Show show = read(p.serverLevel(), bh.getBlockPos());
-        Tell tell = show == null || !p.isShiftKeyDown() ? null : tellAt(p.serverLevel(), bh.getBlockPos());
-        return tell == null ? show : show.withSlip(slip(p, tell.figures(p)));
+        Tell tell = tellAt(p.serverLevel(), bh.getBlockPos());
+        Show show = read(p.serverLevel(), bh.getBlockPos(), tell);
+        return show != null && tell != null && p.isShiftKeyDown() ? show.withSlip(slip(p, tell.figures(p))) : show;
     }
 
     /**
@@ -155,7 +193,7 @@ public final class Tells {
             if (out.size() >= SLIP_LINES) break;
             int i = rules.match(f.line());
             if (i < 0 || known.get(i)) {
-                out.add(new Slip(f.icon().copyWithCount(1), f.value(), ""));
+                out.add(new Slip(f.icon().copyWithCount(1), f.value().copy(), ""));
             } else {
                 String skill = rules.line(i).firstSkill();
                 out.add(new Slip(f.icon().copyWithCount(1), Component.empty(), skill == null ? "observation" : skill));
@@ -204,7 +242,11 @@ public final class Tells {
 
     @Nullable
     public static Show read(ServerLevel level, BlockPos pos) {
-        Tell tell = tellAt(level, pos);
+        return read(level, pos, tellAt(level, pos));
+    }
+
+    @Nullable
+    private static Show read(ServerLevel level, BlockPos pos, @Nullable Tell tell) {
         Tell.Dial dial = tell == null ? null : tell.dial();
         Step step = Workables.at(level, pos).map(w -> w.next(level, pos)).orElse(tell == null ? null : tell.next());
         if (dial == null && step == null) return null;

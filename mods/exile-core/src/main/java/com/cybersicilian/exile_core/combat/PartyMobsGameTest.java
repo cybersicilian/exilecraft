@@ -12,6 +12,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.monster.Zombie;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -24,6 +25,30 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public final class PartyMobsGameTest {
     private PartyMobsGameTest() {}
+
+    @GameTest(template = "empty", timeoutTicks = 60)
+    public static void partyCountsFollowHitboxesAndSpectators(GameTestHelper helper) {
+        BlockPos at = helper.absolutePos(new BlockPos(1, 1, 1));
+        AABB bounds = new AABB(at);
+        ServerPlayer p = MockPlayers.join(helper, "party_edge");
+        try {
+            for (double offset : new double[]{0.1, 0.5, 0.0}) {
+                p.teleportTo(bounds.maxX + offset, bounds.minY, bounds.minZ + 0.5);
+                checkCount(helper, bounds);
+            }
+            p.setGameMode(net.minecraft.world.level.GameType.SPECTATOR);
+            checkCount(helper, bounds);
+            helper.succeed();
+        } finally {
+            MockPlayers.leave(p);
+        }
+    }
+
+    private static void checkCount(GameTestHelper helper, AABB bounds) {
+        var level = helper.getLevel();
+        int expected = level.getEntitiesOfClass(Player.class, bounds, p -> p.isAlive() && !p.isSpectator()).size();
+        helper.assertTrue(PartyMobs.playersIn(level, bounds) == expected, "live party count matches player hitboxes");
+    }
 
     @GameTest(template = "empty", timeoutTicks = 60)
     public static void fourPlayersMakeATougherBiggerPack(GameTestHelper helper) {

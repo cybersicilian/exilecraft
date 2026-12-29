@@ -133,6 +133,7 @@ public final class SleeperSkins {
         BUILDS.clear();
         LAYERS.clear();
         SHAPES.clear();
+        OutfitFit.clear();
         Figure.forgetPortraits();
     }
 }
