@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-28 · Kitegrass [#3767](https://github.com/cybersicilian/exilecraft/issues/3767)** · Guidance now points natural grass toward the windward rim and tells players to search along it; planted grass is not a compass. A 408-shape isolated Java regression passed with a cardinal-direction stand-in. Live isolated Sky Isle texture, particles, glider lift and opposite rim remain unverified: the sandbox denies game-slot process inspection.
+
 **2026-12-28 · Fermentation teaching [#3766](https://github.com/cybersicilian/exilecraft/issues/3766)** · Keg guidance uses the recipe temperature range; the barrel kit teaches red wine and the returned bottle. Generated kits are current. Isolated Survival hand input, dial, tankards, wine, repeat batch and XP at low and trained Fermentation remain unverified: game-slot cannot inspect processes in this sandbox.
 
 **2026-12-28 · Davy lamp [#3758](https://github.com/cybersicilian/exilecraft/issues/3758)** · Prior change makes low reachable and refreshes a held lamp on a sky cut. GameTest and fresh Survival verification remain open: the restricted sandbox denies `ps`, so the game-slot tool refuses to inspect or launch. Run both with normal process access; keep the issue open.
@@ -345,14 +347,13 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 [28 December through 10:29 MST](docs/handoff/deltas-2026-12-28-am.md)
 
-[10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md)
+[10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md) · [17:06–18:01 MST](docs/handoff/deltas-2026-12-28-evening.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - **2026-12-28 18:15 MST** · me · `h-3380ff` — Starheath records per-plant harvest night; checks eligibility on use and updates drill (#3768). **Next:** Keep #3768 open: compile and run GameTest, then verify unload/reload, newly placed plants and multiplayer in game.
 - **2026-12-28 18:15 MST** · me · `h-ee51d1` — Corrected kitegrass guidance and added generated-heading updraft regression (#3767). **Next:** Keep #3767 open for an isolated Sky Isle client trial: texture, visible air and glider lift at a marked open column, and opposite rim.
 - **2026-12-28 18:12 MST** · codex-mcp-client · `h-0594ae` — Streamed Create Deep Seas hull settings and reused identical synced rules in both clients (#3709). **Next:** Keep #3750 paused.
 - **2026-12-28 18:08 MST** · codex-mcp-client · `h-81ecd2` — Shared cold block-state caches across three mods in an opt-in client trial (#3709). **Next:** Keep off.
-- [Earlier evening hand-offs](docs/handoff/deltas-2026-12-28-evening.md).
 <!-- /composite:deltas -->
 
 Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

@@ -287,8 +287,8 @@ public final class IslandShape {
     }
 
     /**
-     * The compass direction nearest the island's long axis: the way its kitegrass leans (docs/sky-life.md). The
-     * updrafts rise off the two ends of that axis.
+     * The compass direction nearest the island's heading: the way naturally grown kitegrass leans (docs/sky-life.md).
+     * Updrafts rise off the windward rim and may be offset along it.
      */
     public net.minecraft.core.Direction lean() {
         return net.minecraft.core.Direction.getNearest(cosHeading, 0, sinHeading);

@@ -13,9 +13,8 @@ import net.minecraft.world.level.block.state.properties.DirectionProperty;
 
 /**
  * Kitegrass (docs/sky-life.md): the Sky Isle's own grass, tall seed-heads that all lean one way. An island sets its
- * kitegrass leaning along its long axis ({@code SkyIslandPiece}, {@code IslandShape.lean}), and the updrafts rise off
- * the two ends of that axis, so a meadow of it points a glider to its lift. Verb: read. Planted by hand it leans the
- * way the planter faces.
+ * kitegrass leaning toward its windward rim ({@code SkyIslandPiece}, {@code IslandShape.lean}). Updrafts can be
+ * offset along that edge. Verb: read. Planted by hand it leans the way the planter faces, not toward island lift.
  */
 public class KitegrassBlock extends IslePlantBlock {
     public static final MapCodec<KitegrassBlock> CODEC = simpleCodec(KitegrassBlock::new);
