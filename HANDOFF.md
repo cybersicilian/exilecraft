@@ -96,7 +96,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [#3813](https://github.com/cybersicilian/exilecraft/issues/3813)** · Pair Rules and Core (creation_view v4) in #3798. Ten choices per side from 356 boons and 356 flaws. 81 exclusions and eight study traits. Focused Java 21, 44 tests, codec and 56,416 offline draws passed. Live trials pending.
 
-**2026-12-29 · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Both profiles. Check [sound buffers](docs/native-pressure.md#sound-buffer-memory), [structure coordinates](docs/world-load-heap.md#block-coordinates) and [effects](docs/cave-effects.md) in play. Verify cold replay after a skipped visit, generation, reload, fades, icons, WATUT, Lodestone, caves, portals, Iris, RAM and frame times. Keep warmCaves off.
+**2026-12-29 · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Both profiles. Check [sound buffers](docs/native-pressure.md#sound-buffer-memory), [template memory](docs/world-load-heap.md#shared-template-blocks) and [effects](docs/cave-effects.md) in play. Verify cold replay after a skipped visit, generation, reload, fades, icons, WATUT, Lodestone, caves, portals, Iris, RAM and frame times. Keep warmCaves off.
 
 **2026-12-29 · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Pair nearby, Ledger, trade, quotes, panels and company_houses v2 per interaction-lag receipt. Check Monster Lore, party hitbox counts, tell_refresh with mixed permissions, outfit changes and Bestiary tracking on paired Core. Run PartyMobsGameTest and compare matched frame and tick times. Test gas, pack swaps, builds, trophies, owned chests and affiliations alongside prior #3801 checks.
 
@@ -495,6 +495,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - **2026-12-29 12:15 MST** · codex-mcp-client · `main` `49dd8e1`→`f4d2732` (9 commits) · `h-df79da` — #3709 Two neighbor layouts rejected. Census fixture saved 129.53 MiB heap with three opt-ins. **Next:** Recheck work/rowcost/full at fixed heap when admitted. Live occupancy and FPS after #3750. **Decided:** Keep original lookups and .9 defaults.
+- **2026-12-29 12:02 MST** · codex-mcp-client · `main` `dac0969`→`de3565b` (10 commits) · `h-b1880b` — #3709 Reuse overlapping template palettes. **Next:** #3798 Check placement and RAM. **Decided:** Bound reuse at 96.
 - **2026-12-29 11:39 MST** · codex-mcp-client · `h-eeb77b` — Desktop Changelog #3706 groups notes by topic and highlights player actions. **Next:** Include in the next authorized signed launcher update.
 - **2026-12-29 11:32 MST** · codex-mcp-client · `h-a0c867` — #3823 House of Boul. **Next:** Combined arch, town and council playtest. **Issues:** opened #3823.
 - **2026-12-29 11:24 MST** · codex-mcp-client · `h-db8c9f` — #3709 Neighbor scan verified 435 .8 jars. **Next:** Replay work/neighborcheck after queue clears.

@@ -64,6 +64,16 @@ lithium="$game/mods/lithium-neoforge-0.15.4+mc1.21.1.jar"
 for arm in lithium mismatch shared; do
     "${jvm[@]}" -cp "$out/loader:$out:$lithium:$cp" CheckTemplateInput weave "$arm"
 done
+if [[ ${2:-} == --palettes ]]; then
+    for compact in false true; do
+        for group in medium large; do
+            "${jvm[@]}" -Xmx512m -XX:MarkSweepAlwaysCompactCount=1 -Dexilecraft.compact="$compact" \
+                -cp "$out/shared:$out/tokens:$out:$cp" com.cybersicilian.exile_core.budget.CheckTemplateBlocks \
+                "$game/mods" true 0 "$group"
+        done
+    done
+    exit 0
+fi
 heap=160m
 if [[ ${2:-} == --large-input ]]; then heap=896m; fi
 for compact in false true; do

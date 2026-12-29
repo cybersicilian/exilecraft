@@ -52,13 +52,67 @@ The sample includes Create, Create Deco, Decocraft, Design n' Decor, Quark, Bota
 
 Append `--all` for a separate parser comparison against every matching entry in the installed top-level mod JARs, before pack precedence. All 54,103 recipes, 25,803 advancements and 32,146 loot tables matched. That comparison excludes generated packs, vanilla data and nested dependencies. The scanner test also covers malformed input, fallback beyond 64 levels, duplicate keys, independent edits, reload and unrelated directories. Check the combined pack's dynamic recipes, Almost Unified edits, advancement criteria and loot after a reload and a second join.
 
-### Shared template blocks
+### Shared Template Blocks
 
-Both clients extend **Structure coordinates** to share immutable block records during palette loading. A record must have the same position and block state by identity, with no block entity tag. Mutable positions, coordinates outside the local range and all tagged records still get independent objects. A collision only replaces a cache entry. Placement, save data and the order of the lists are unchanged.
+Both clients use **Structure Coordinates** to share immutable block records
+while loading structure palettes. Reuse requires identical position and block
+state objects. Mutable positions, tagged blocks and positions outside the
+supported range receive separate records. Block entity data stays private.
+Disable with `-Dexilecraft.optimize.templatePositions=false`.
 
-The table holds at most 65,536 references and is created on first use. With compressed references this costs about 256 KiB, so a few small templates can cost more than they save. The existing integrated server sweep releases the whole table every 600 ticks and on shutdown. Already loaded templates keep their own references. Without an integrated server sweep the table stays bounded. Use `-Dexilecraft.optimize.templatePositions=false` to disable both forms of sharing.
+For local coordinates inside 48 × 32 × 48, the existing position array stays
+the same size. A direct table preserves the first state at each position.
+Other states use a 65,536-slot hash table. A collision can only lose a hit.
+Together the two record tables occupy about 544 KiB with compressed references
+once allocated, plus the records themselves.
 
-The Java 21 replay above holds the same 256 templates with 671,773 blocks, including 13,723 tagged entries. It uses real NBT, positions and `StructureBlockInfo` records, with one stand-in per distinct saved palette state (1,472) instead of starting a registry. It checks the position, state and tag of every result. Both modes gave the same figures rounded to 0.01 MiB.
+Larger structures reuse the most recent record at each position up to 95
+inclusive on each axis. These records supply their own positions, avoiding
+a second position array. Only occupied 8 × 8 × 8 pages are allocated. The
+outer index has room for 811,008 record references at most, about 3.1 MiB
+plus page metadata and the records themselves. It is softly held so the
+collector can reclaim it under pressure. The integrated server drops all
+record tables every 600 ticks and on shutdown. Loaded palettes keep their
+own references. Reuse never changes the order or size of their block lists.
+
+#### Palette Measurements
+
+The comparison uses the same .8 files and the previous shared reader at
+`dac0969a3`. Each row holds all palettes in that set at once. The Java 21
+fixture reads real NBT including block entity data and uses one state token
+per distinct saved palette entry in place of a full registry. It checks every
+position and the identity of every state and tag. Each profile used a fresh
+pair of 512 MiB G1 processes with the order reversed between profiles.
+
+| Retained Heap Above Baseline | Blocks | Normal MiB | Compact MiB |
+| --- | ---: | ---: | ---: |
+| 42 medium structures | 2,814,276 | 91.09 → 52.01 | 91.15 → 52.01 |
+| 12 large structures | 5,372,071 | 250.21 → 120.20 | 250.37 → 120.24 |
+| Same large structures after index cleanup | 5,372,071 | 249.96 → 117.04 | 250.11 → 116.92 |
+
+The large group includes Incendium, YUNG’s Better Ocean Monuments and
+Legendary Monsters. The medium group covers Moog’s End Structures, Moog’s
+Voyager Structures, YUNG’s Better Jungle Temples and Dungeons and Taverns.
+Loading the large batch used 1.60 → 1.67 seconds of reader thread CPU in
+Normal and 1.55 → 1.59 in Compact. The medium batch took 1.02 → 1.01 and
+1.07 → 1.05 seconds respectively. Timing varies with the host.
+
+Reuse depends on which templates overlap between sweeps. A separate
+coordinate replay kept state identities and tagged flags, with empty tags
+in place of block entity contents. Loading the first large template alone
+cost 2.03 MiB extra for the index. Clearing the index every three large
+files saved about 73 MiB across the twelve retained palettes. Clearing it
+after every file eliminated the saving. These measurements overlap and
+cannot establish a whole-game RAM reduction.
+
+Run `bash tools/perf/check-world-heap.sh "$GAME" --palettes` with the pinned
+.8 files for the two larger groups and concurrent cleanup checks. The default
+suite covers the small templates and Copycats migration. Verify actual
+generation, placements, frame times and cache expiry in both clients.
+
+#### Earlier Small Template Replay
+
+The earlier 65,536-slot reader was measured with the same 256 templates with 671,773 blocks, including 13,723 tagged entries. It uses real NBT, positions and `StructureBlockInfo` records, with one stand-in per distinct saved palette state (1,472) instead of starting a registry. It checks the position, state and tag of every result. Both modes gave the same figures rounded to 0.01 MiB.
 
 | Structure replay, MiB | Retained heap increase | Allocated in block loops |
 |---|---:|---:|
