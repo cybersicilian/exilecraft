@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-29 · Ledger #3793** · Inline requirements, routes and higher-contrast chapter tabs. Live check pending.
+
 **2026-12-29 · Controls [#3780](https://github.com/cybersicilian/exilecraft/issues/3780)** · Existing .9 implementation reserves J/H, migrates twelve old shortcuts and supports directional sprinting. The recorded .8 replay covered 512 bindings; current 566-binding plan and Python checks pass. Default Options and Balm remain pinned. Fresh and carried controls, sprint directions, jumps and stop conditions await the next authorized game session.
 
 **2026-12-29 · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Pair company_marks v2. Test .9 Core and Commons shops, parties, Ledger, holding, workers and loot.
@@ -85,8 +87,6 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 **2026-12-29 · [Settlement Register](docs/town-growth.md#reading-a-settlement) [#3812](https://github.com/cybersicilian/exilecraft/issues/3812)** · New and existing towns gain Town Hall signs and a Census Board with the roll, vacancies and growth advice. Isolated checks passed for 32 bearings, 28 layouts and reloads. Paired play pending.
 
 **2026-12-29 · Late acts #3811** · Acts 4–10 judge delivered goods, rail service, extraction, precision work, replenishment, breathable flight and the installed Cannon lens. Paper marks two stores for a live trial.
-
-**2026-12-29 · Ledger #3793** · Full-page notes, edge tab focus and resumable search. Live check pending.
 
 **2026-12-29 · [Landfall storage #3809](https://github.com/cybersicilian/exilecraft/issues/3809)** · Stump stores and early stockpile credit lead to optional Act 1 chests and barrels after stockpile and copper. Fire and night still gate the route. See tools/advancements/test_landfall_storage.py.
 
@@ -197,7 +197,7 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 
 - Human, S, #3790 — Check steading and hub furnishings, resident sleep, theft, both shelter crafts, claim and independent fitted versions.
 
-- Human, S, #3793 — Check full-page notes, tab focus, search, gates and goal HUD.
+- Human, S, #3793 — Check chapter icons, inline requirements, links, scrolling and pinned HUD.
 
 - Human, S, #3792 — Check the dial during treatment, early release and Splint Self in the next paired build.
 
@@ -493,11 +493,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-29 09:37 MST** · codex-mcp-client · `h-e11412` — #3709 Reject lazy directional face lists. **Next:** Focus on retained memory.
 - **2026-12-29 09:11 MST** · codex-mcp-client · `h-183158` — #3709 Size sound buffers. **Next:** #3798 Verify playback and RAM.
 - **2026-12-29 09:05 MST** · codex-mcp-client · `h-cac03a` — Reviewed existing #3780 implementation and reran keybind checks; recorded prior .8 replay and remaining play verification. **Next:** In the next authorized game session verify fresh and carried controls, J/H gestures and alternatives, and directional sprint gates, jumps and stopping.
-- **2026-12-29 09:04 MST** · codex-mcp-client · `h-f362f9` — #3709 Registrate replay, 2052 sites to 86 callback classes. **Next:** After #3750 check visuals, FPS and footprint.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-29 09:00 MST** · codex-mcp-client · `h-4392f7` — #3798 interaction follow-up 1a916ef498. **Next:** Pair company_marks v2 and time .9 shops, discoveries and parties.
-- **2026-12-29 08:56 MST** · codex-mcp-client · `h-6c729d` — #3798 five interaction fixes c41fe90fa3. **Next:** Repin .9 per interaction-lag receipt and check paired quote and panel v2.
-- **2026-12-29 08:53 MST** · codex-mcp-client · `h-ba7f2e` — #3737 Prepared Live Player Positions for the next pack. **Next:** For #3798 follow server/README.md Live Player Positions.
 <!-- /composite:deltas -->
 
 ## Updating this document

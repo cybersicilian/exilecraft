@@ -17,9 +17,9 @@ entire progression system." His calls (question cards, same day):
   also in the journal", then 2026-12-12: "the advancement view should be reconfigured to be in the journal
   completely"). The advancements key (L) and the pause menu's Advancements button open the Ledger at its Advancements
   page (`LedgerClient.advancementsInBook`, which also turns any other mod's tree screen back into the book); L inside the
-  book turns to the page, or shuts the book from it. Better Advancements left the pack the same day. The left page lists
-  every act and trade begun with how much of it is earned, and under them the step picked: title, what to do, and its
-  requirements as a checklist. The right page draws the open tab as a tree in ink, laid out as the game lays it out
+  book turns to the page, or shuts the book from it. Better Advancements left the pack the same day. The left edge holds
+  the chapter tabs. The left page shows the selected step, its instructions and a checklist of its requirements.
+  The right page draws the open tab as a tree in ink, laid out as the game lays it out
   (`ledger/client/AdvancementsPage`). Tab order comes from `assets/exile_core/progress/tabs.json`, which `gen.py`
   writes (`ProgressIndex`).
 - **How and why from the other mods** (Ian 2026-12-11): each act tab carries optional nodes for the other mods' content
@@ -52,9 +52,10 @@ library's `leads` package, `tools/leads`), and every advancement of vanilla and 
   Secrets stay hidden. A brass key marks each step needed to open the next act. The key below the map names
   that act and counts the requirements you have met. Click it for the full list. Trade chapters show their
   opening action instead.
-- **Read an entry.** The left page holds the selected advancement and its instructions. Choose **Checklist** to see individual requirements
-  and the route to a pinned goal. **Notes** returns to the instructions. On the checklist, click a partial
-  progress count to hide completed steps. Follow an arrow to a linked step and the back arrow to return.
+- **Read an Entry.** The checklist follows the description on the same page. Indented steps belong to the
+  requirement above them. Follow an arrow to a linked step and the back arrow to return. Click a partial
+  progress count to hide completed requirements and click it again to show them. For a pinned goal,
+  **Next Steps** lists the route below the requirements.
 
 - **Find a step.** Search titles, chapter names, instructions and checklist lines. Title matches come first.
   The two books filter unfinished and earned steps. The compass, shears and feather filter main paths, choices

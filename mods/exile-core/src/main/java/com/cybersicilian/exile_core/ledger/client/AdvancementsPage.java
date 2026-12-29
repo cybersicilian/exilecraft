@@ -50,7 +50,7 @@ final class AdvancementsPage {
     });
     private boolean planning;
     private final ArrayDeque<ResourceLocation> trail = new ArrayDeque<>();
-    private boolean checklist, missingOnly;
+    private boolean missingOnly;
     private final ListScroll notes = new ListScroll();
     @Nullable private String openRoot;
     @Nullable private AdvancementNode picked, reading, chapter;
@@ -139,8 +139,6 @@ final class AdvancementsPage {
         if (reading != selected.node()) {
             reading = selected.node();
             notes.home();
-            // The map's chapter key opens its requirements directly. Ordinary entries start with the field note.
-            checklist = reading.parent() == null && !selected.earned();
             missingOnly = false;
             focus = true;
         }
@@ -211,7 +209,17 @@ final class AdvancementsPage {
                 : c.font().plainSubstrByWidth(words, space - c.font().width("…")) + "…");
     }
 
-    private record Line(FormattedCharSequence words, @Nullable Boolean tick, @Nullable Hit link) {}
+    private enum LineKind { TEXT, HEADING, SUBSTEP }
+
+    private record Line(FormattedCharSequence words, @Nullable Boolean tick, @Nullable Hit link, LineKind kind) {
+        Line(FormattedCharSequence words, @Nullable Boolean tick, @Nullable Hit link) {
+            this(words, tick, link, LineKind.TEXT);
+        }
+
+        static void labelSection(List<Line> lines, int start, String key) {
+            if (lines.size() > start) lines.add(start, new Line(tr(key).getVisualOrderText(), null, null, LineKind.HEADING));
+        }
+    }
 
     private void back(LedgerCtx c, int y) {
         while (!trail.isEmpty()) {
@@ -256,46 +264,23 @@ final class AdvancementsPage {
         var requirements = holder.value().requirements();
         var guide = AdvancementGuide.get();
         List<ResourceLocation> gate = s.node().parent() == null ? guide.links(holder.id(), "c0") : List.of();
-        var path = AdvancementTracker.route();
-        boolean routed = path.size() > 1 && holder.id().equals(path.getFirst().id());
-        boolean showGroups = requirements.size() >= 2 || (s.node().parent() == null && !s.earned());
-        boolean details = !gate.isEmpty() || showGroups || routed;
-        if (!details || !checklist) {
-            for (var line : c.font().split(s.display().getDescription(), w() - indent)) lines.add(new Line(line, null, null));
-        }
-        if (details) {
-            Component toggle = checklist ? Component.literal("◀ ").append(tr("advancements.notes"))
-                    : tr("advancements.checklist").copy().append(" ▶");
-            c.text(fit(c, toggle, w() - 155), left + 33, y + 14, RED_INK);
-            c.hot().add(left + 30, y + 11, w() - 151, 15, () -> {
-                checklist = !checklist;
-                notes.home();
-            }, List.of(toggle));
-        } else {
-            AdvancementChart.badge(g, s.role(), left + 37, y + 17);
-            c.text(s.state(), left + 45, y + 13, BRASS_DARK);
-        }
-        if (checklist && routed) {
-            lines.add(new Line(tr("advancements.route").getVisualOrderText(), null, null));
-            for (int i = path.size() - 1; i >= 1; i--) {
-                Hit via = search.lookup(path.get(i).id());
-                if (via == null) continue;
-                var label = Component.literal((path.size() - i) + ". ").append(via.display().getTitle());
-                lines.add(new Line(fit(c, label, w() - indent - 14).getVisualOrderText(), null, via));
-            }
-        }
+        AdvancementChart.badge(g, s.role(), left + 37, y + 17);
+        c.text(s.state(), left + 45, y + 13, BRASS_DARK);
+        for (var line : c.font().split(s.display().getDescription(), w() - indent)) lines.add(new Line(line, null, null));
+
+        int checklistStart = lines.size();
         if (!gate.isEmpty()) {
             int count = 0;
             for (var id : gate) {
                 boolean met = guide.done(id);
                 if (met) count++;
-                if (!checklist || (missingOnly && met && !s.earned())) continue;
+                if (missingOnly && met && !s.earned()) continue;
                 Hit target = search.lookup(id);
                 if (target != null) lines.add(new Line(fit(c, target.display().getTitle(), w() - indent - 14)
                         .getVisualOrderText(), met, target));
             }
             requirementCount(c, s, y, count, gate.size());
-        } else if (showGroups) {
+        } else if (requirements.size() >= 2 || (s.node().parent() == null && !s.earned())) {
             AdvancementProgress p = progress().get(holder);
             int earned = 0;
             for (List<String> group : requirements.requirements()) {
@@ -305,47 +290,82 @@ final class AdvancementsPage {
                     if (cp != null && cp.isDone()) met = true;
                 }
                 if (met) earned++;
-                if (!checklist || (missingOnly && met && !s.earned())) continue;
+                if (missingOnly && met && !s.earned()) continue;
                 for (String name : group) {
                     CriterionProgress cp = p == null ? null : p.getCriterion(name);
                     Boolean tick = cp != null && cp.isDone();
-                    List<Hit> targets = guide.links(holder.id(), name).stream().map(search::lookup)
+                    var rule = guide.rule(holder.id(), name);
+                    List<Hit> targets = rule == null ? List.of() : rule.targets().stream().map(search::lookup)
                             .filter(java.util.Objects::nonNull).toList();
                     Hit link = targets.size() == 1 ? targets.getFirst() : null;
-                    Component words = criterion(holder, name);
+                    // Keep the original instruction if any link is unavailable.
+                    Component words = rule != null && targets.size() > 1 && targets.size() == rule.targets().size()
+                            ? tr(rule.any() ? "advancements.choose_one" : "advancements.complete_all")
+                            : criterion(holder, name);
                     if (group.size() > 1) words = tr("advancements.option", words);
                     for (var line : c.font().split(words, w() - indent - (link == null ? 0 : 14))) {
                         lines.add(new Line(line, tick, link));
                         tick = null;
                     }
                     if (targets.size() > 1) for (Hit target : targets) {
-                        Component title = fit(c, target.display().getTitle(), w() - indent - 23);
-                        lines.add(new Line(title.getVisualOrderText(), target.earned(), target));
+                        Component title = fit(c, target.display().getTitle(), w() - indent - 26);
+                        lines.add(new Line(title.getVisualOrderText(), null, target, LineKind.SUBSTEP));
                     }
                 }
             }
             requirementCount(c, s, y, earned, requirements.size());
         }
+        Line.labelSection(lines, checklistStart, "advancements.checklist");
+
+        var path = AdvancementTracker.route();
+        if (path.size() > 1 && holder.id().equals(path.getFirst().id())) {
+            int routeStart = lines.size();
+            for (int i = path.size() - 1; i >= 1; i--) {
+                Hit via = search.lookup(path.get(i).id());
+                if (via == null) continue;
+                var label = Component.literal((path.size() - i) + ". ").append(via.display().getTitle());
+                lines.add(new Line(fit(c, label, w() - indent - 14).getVisualOrderText(), null, via));
+            }
+            Line.labelSection(lines, routeStart, "advancements.route");
+        }
         int foot = desk.actions(c, s, bottom - 13) ? bottom - 21 : bottom;
         y += 34;
         int rows = (foot - y - 4) / LINE;
-        boolean clipped = lines.size() > rows;
+        // Give sections breathing room only when every line already fits.
+        int spare = rows - lines.size();
+        boolean clipped = spare < 0;
         if (clipped) rows--;
         int first = notes.from(lines.size(), rows, left, split, w(), bottom - split);
         LedgerInk.ruled(g, left, y, w(), rows, LINE, indent);
         for (int i = 0; i < rows && first + i < lines.size(); i++) {
             Line line = lines.get(first + i);
+            if (line.kind() == LineKind.HEADING) {
+                if (spare > 0) { y += LINE; spare--; }
+                LedgerInk.dated(g, c.font(), line.words(), left + indent, y, LINE);
+                y += LINE;
+                continue;
+            }
             if (line.tick() != null) {
                 LedgerInk.outline(g, left + 1, y + 2, 7, 7, FADED);
                 if (line.tick()) AdvancementChart.check(g, left + 5, y + 4, RED_INK);
             }
             Hit target = line.link();
+            int textX = left + indent;
             if (target != null) {
+                if (line.kind() == LineKind.SUBSTEP) {
+                    // A linked choice is part of its parent requirement, not an extra box to complete.
+                    if (target.earned()) AdvancementChart.check(g, textX + 4, y + 4, RED_INK);
+                    else {
+                        g.fill(textX + 2, y + 1, textX + 3, y + 6, FADED);
+                        g.fill(textX + 2, y + 6, textX + 8, y + 7, FADED);
+                    }
+                    textX += 12;
+                }
                 c.right("→", left + w() - 2, y + 1, RED_INK);
                 c.hot().add(left, y, w(), LINE, () -> visit(target), List.of(target.display().getTitle(),
                         target.chapter(), target.display().getDescription()));
             }
-            g.drawString(c.font(), line.words(), left + indent, y + 1, target == null ? INK : RED_INK, false);
+            g.drawString(c.font(), line.words(), textX, y + 1, target == null ? INK : RED_INK, false);
             y += LINE;
         }
         if (clipped) {
@@ -358,7 +378,7 @@ final class AdvancementsPage {
         String count = earned + "/" + total;
         int right = left + w();
         LedgerInk.bar(c.g(), right - 111, y + 15, 54, 5, earned / (float) Math.max(1, total), RED_INK);
-        if (checklist && earned > 0 && !s.earned()) {
+        if (earned > 0 && !s.earned()) {
             c.right((missingOnly ? "− " : "+ ") + count, right, y + 13, RED_INK);
             c.hot().add(right - 51, y + 11, 51, 15, () -> {
                 missingOnly = !missingOnly;

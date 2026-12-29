@@ -144,9 +144,14 @@ final class AdvancementGuide implements GoalPath.Graph<ResourceLocation> {
         return rules.getOrDefault(id, List.of());
     }
 
+    @Nullable Rule<ResourceLocation> rule(ResourceLocation step, String name) {
+        for (var group : groups(step)) for (var rule : group) if (rule.name().equals(name)) return rule;
+        return null;
+    }
+
     List<ResourceLocation> links(ResourceLocation step, String name) {
-        for (var group : groups(step)) for (var rule : group) if (rule.name().equals(name)) return rule.targets();
-        return List.of();
+        var rule = rule(step, name);
+        return rule == null ? List.of() : rule.targets();
     }
 
     @Override public boolean done(ResourceLocation id) {

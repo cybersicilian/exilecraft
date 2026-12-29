@@ -79,10 +79,14 @@ final class AdvancementTabs {
         var g = c.g();
         if (active) g.setColor(0.82f, 0.25f, 0.17f, 1f);
         else if (hover) g.setColor(1f, 0.86f, 0.57f, 1f);
-        else g.setColor(0.83f, 0.70f, 0.48f, 1f);
+        else g.setColor(0.57f, 0.39f, 0.25f, 1f);
         g.blitSprite(LedgerScreen.sprite("tab"), left, y, x + WIDTH - left, HEIGHT);
         g.setColor(1f, 1f, 1f, 1f);
-        g.renderItem(tab.display().getIcon(), left + 2, y + 4);
+        // A smooth paper inset keeps fine item silhouettes clear of the mottled leather.
+        int icon = left + (x + WIDTH - left - 16) / 2;
+        g.fill(icon - 1, y + 3, icon + 17, y + 21, INK);
+        g.fill(icon, y + 4, icon + 16, y + 20, LedgerScreen.PAPER);
+        g.renderItem(tab.display().getIcon(), icon, y + 4);
         if (active) {
             for (int i = 0; i < 4; i++) g.fill(x + WIDTH - 1 + i, y + 8 + i, x + WIDTH + i, y + 16 - i, RED_INK);
         }
