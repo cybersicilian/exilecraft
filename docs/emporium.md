@@ -32,14 +32,32 @@ Wear the gilt lens in an accessory slot to read every tag and term and pay 25% f
 
 ## The Meat Lab
 
-Crouch and use Rhev or use the centre of his counter, then choose **Meat Lab**. Rhev remains in the shop.
-Behind the counter, use Meatboy or the operating slab and pick a flaw. He can remove a character flaw,
+Crouch and use Rhev or use the centre of his counter, then choose **Meat Lab · Flaws & Limbs**. Rhev remains in the shop.
+Behind the counter, use Meatboy or the operating slab. He can remove a character flaw,
 a background flaw or the loss of color sight. A surrendered boon stays gone. Each procedure offers a bead
-price based on the flaw, character and visit. To pay in kind, hold one heirloom, relic or genuine unique Artefact
+price based on the procedure, character and visit. To pay in kind, hold one heirloom, relic or genuine unique Artefact
 in your main hand before requesting a price, then select its icon. Impressions in the gallery have no value.
-Review the terms and confirm. The server checks the character, visit, technician, flaw and exact payment
-again before removing anything. The receipt names the flaw removed and the payment consumed.
+Review the terms and confirm. The server checks the character, visit, technician, flaw or limb and exact payment
+again before removing anything. The surgical record lists the outcome and shows the beads paid or the item surrendered. Narration reads the denominations aloud.
 Use the brass-trimmed door or **Back to Shop** to return to the counter.
+
+### Limbs & Cybernetics
+
+Choose a left or right limb to see what Meatboy can fit. He can replace it in one operation, even
+if you still have the original. Tail-bodied patients can choose either arm. Review the side, effect
+and payment before signing. Meatboy keeps the old part.
+
+| Procedure | Effect per limb at full health |
+| --- | --- |
+| Piston Arm | +2 attack damage |
+| Clockwork Hand | +12% attack speed and +30% mining speed |
+| Piston Leg | +15% movement speed |
+| Shock Absorber | +4 blocks of safe fall distance |
+| Amputate or Remove Prosthesis | A missing arm costs 25% attack speed and 30% mining speed. A missing leg costs 30% movement speed. |
+| Graft Flesh | Restores the natural limb. Existing injuries remain. |
+
+Injuries weaken cybernetics. Healing and respawning leave the chosen limb in place. A missing
+limb stays missing until you pay for a replacement or graft. You keep access to your gear.
 
 Rhev and the House delegates share *Gobelinus nundinarius*. Meatboy is a four-handed meat golem,
 *Golemus carneus*. The Systema tables live in `tools/bestiary/`. Regenerate the skin with

@@ -28,6 +28,18 @@ mechanism and the body; CelesTech's implants (Acts 8-10) keep their own surgery 
   arm, left arm, right leg, left leg (so two servos fill both arms before either gets a second).
 - Implants stay through death (attachment `copyOnDeath`): surgery is part of the body, not carried gear.
 
+## Limb Surgery
+
+[Meatboy](emporium.md#limbs--cybernetics) changes one limb per signed order. Core checks the quoted
+starting state and anatomy before invoking payment. The public `limbs` attachment survives death
+and syncs appearance separately from the private frame. Its two-bit fields run from low to high
+in left arm, right arm, left leg, right leg order. Values 0–3 mean flesh, missing, power and
+precision. Old saves default to flesh.
+
+A fitted limb counts toward Cybernetics and uses the existing injury curve. Core sockets on a
+missing limb go dormant and reject new implants. Replacing or grafting the limb reactivates
+the saved sockets. CelesTech keeps its own zone rules. The mirror reports the current limb.
+
 ## Data: `data/<ns>/exile/implants/*.json`
 
 ```json

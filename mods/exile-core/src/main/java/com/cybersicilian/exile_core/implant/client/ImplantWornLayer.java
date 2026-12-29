@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.implant.client;
 
 import com.cybersicilian.exile.rules.body.BodyPart;
+import com.cybersicilian.exile.rules.implant.LimbState;
 import com.cybersicilian.exile_core.implant.ImplantSync;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
@@ -65,11 +66,17 @@ public final class ImplantWornLayer extends RenderLayer<AbstractClientPlayer, Pl
     public void render(PoseStack pose, MultiBufferSource buffer, int light, AbstractClientPlayer p, float limbSwing,
                        float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
         if (p.isInvisible()) return;
+        var limbs = com.cybersicilian.exile_core.implant.Implants.limbs(p);
+        if (limbs.bits()!=0) {
+            for (var part : LimbState.LIMBS) ProsthesisModel.draw(pose,buffer,light,part(part),part,limbs.at(part),
+                    p.getSkin().model()==PlayerSkin.Model.SLIM);
+        }
         List<ImplantSync.Worn> worn = ImplantSync.heard(p.getId());
         if (worn.isEmpty()) return;
         int[] seen = new int[BodyPart.values().length];
         int seed = p.getId() * 31;
         for (ImplantSync.Worn w : worn) {
+            if (limbs.at(w.part())==LimbState.Kind.MISSING) continue;
             int slot = seen[w.part().ordinal()]++;
             if (slot >= SHOWN) continue;
             float[] at = spot(w.part(), slot);

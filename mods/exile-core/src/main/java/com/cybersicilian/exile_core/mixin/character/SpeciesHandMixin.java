@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_core.mixin.character;
 
 import com.cybersicilian.exile.rules.look.Build;
+import com.cybersicilian.exile_core.implant.Implants;
+import com.cybersicilian.exile_core.implant.client.ProsthesisModel;
 import com.cybersicilian.exile_core.character.client.SpeciesBody;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.model.geom.ModelPart;
@@ -15,6 +17,16 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 /** The first-person hand keeps its species' thickness but hangs where a human's does, whatever the body's shoulders. */
 @Mixin(PlayerRenderer.class)
 public abstract class SpeciesHandMixin {
+    @Inject(method = "renderHand", at = @At("RETURN"))
+    private void exile$metal(PoseStack pose, MultiBufferSource buffer, int light, AbstractClientPlayer player,
+                             ModelPart arm, ModelPart sleeve, CallbackInfo ci) {
+        var model = ((PlayerRenderer) (Object) this).getModel();
+        var part = arm==model.leftArm ? com.cybersicilian.exile.rules.body.BodyPart.LEFT_ARM
+                : com.cybersicilian.exile.rules.body.BodyPart.RIGHT_ARM;
+        ProsthesisModel.draw(pose,buffer,light,arm,part,Implants.limbs(player).at(part),
+                player.getSkin().model()==net.minecraft.client.resources.PlayerSkin.Model.SLIM);
+    }
+
     @Inject(method = "renderHand", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/client/model/PlayerModel;setupAnim(Lnet/minecraft/world/entity/LivingEntity;FFFFF)V",
             shift = At.Shift.AFTER))

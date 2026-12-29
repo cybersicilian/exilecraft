@@ -7,7 +7,6 @@ import com.cybersicilian.exile.rules.character.TraitPrice;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.net.ToClient;
 import com.cybersicilian.exile_core.purse.Purse;
-import com.cybersicilian.exile_core.purse.BeadText;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.names.Fluency;
 import com.cybersicilian.exile_core.skills.ExileSkills;
@@ -159,7 +158,7 @@ final class BoulMarket {
             TraitPrice t = terms.get(i);
             prices.add(new Price(t, cost));
             cards.add(new Card(item, t == null ? Purse.format(cost) : BoulBargains.label(t),
-                    t == null ? "Pay " + BeadText.readable(Purse.format(cost)) + " from your purse or loose beads." : BoulBargains.consequence(t),
+                    t == null ? "Pay " + Purse.format(cost) + " from your purse or loose beads." : BoulBargains.consequence(t),
                     t == null ? "Lovely, ordinary money. My creditors will be astonished." : BoulBargains.pitch(t),
                     snag == null ? "" : snag.description(), o.isOutOfStock(), t != null || cost > 0 && available >= cost));
         }
@@ -179,15 +178,15 @@ final class BoulMarket {
         return tech.current(p) && q.character.equals(Characters.id(p)) && q.seed==tech.visitSeed();
     }
 
-    static void operation(Meatboy doctor, ServerPlayer p, TraitExchange.Removal flaw) {
+    static void operation(Meatboy doctor, ServerPlayer p, MeatTreatment treatment) {
         var id = Characters.id(p);
         var data = EmporiumData.get(p.server);
         boolean lens = FinePrint.worn(p);
-        var options = MeatLab.prices(p,flaw,seed(doctor.visitSeed(),id),lens);
+        var options = MeatLab.prices(p,treatment,seed(doctor.visitSeed(),id),lens);
         var cards = options.stream().map(o -> o.card(p)).toList();
         String note = options.size()==1 ? "Hold a relic or heirloom to offer it instead." : "Choose beads or the treasure in your hand.";
         var page = new Page(UUID.randomUUID(),cards,data.signatories.contains(id),SURGERY,note,
-                reading(p,"surgery/"+flaw.id()),lens,data.bookmark(id));
+                reading(p,"surgery/"+treatment.id()),lens,data.bookmark(id));
         QUOTES.put(p,new Quote(id,doctor.getUUID(),doctor.visitSeed(),page,List.of(),true,options));
         ToClient.send(p,page);
     }

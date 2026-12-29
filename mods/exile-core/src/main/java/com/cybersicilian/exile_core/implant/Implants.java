@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.implant;
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile.rules.body.BodyHealth;
 import com.cybersicilian.exile.rules.body.BodyPart;
+import com.cybersicilian.exile.rules.implant.LimbState;
 import com.cybersicilian.exile.rules.implant.ImplantConfig;
 import com.cybersicilian.exile.rules.implant.ImplantLoadout;
 import com.cybersicilian.exile.rules.implant.ImplantLoadout.Fit;
@@ -24,6 +25,8 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import com.cybersicilian.exile_core.character.Characters;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.player.Player;
@@ -40,9 +43,27 @@ public final class Implants {
 
     public static ImplantData data(Player player) { return player.getData(ImplantInit.IMPLANTS); }
 
+    public static LimbState limbs(Player p) {
+        return p.hasData(ImplantInit.LIMBS.get()) ? p.getData(ImplantInit.LIMBS.get()) : LimbState.WHOLE;
+    }
+
+    public static boolean hasLegs(Player p) {
+        var species = Characters.species(p);
+        return species == null || !species.effects().verbs().contains("bare_feet");
+    }
+
+    /** A separate paid change of anatomy. Never convert a socketed implant into an item. */
+    public static boolean operate(ServerPlayer p, LimbState.Change change, java.util.function.BooleanSupplier charge) {
+        var next = change.perform(limbs(p),hasLegs(p),charge);
+        if (next.isEmpty()) return false;
+        p.setData(ImplantInit.LIMBS.get(),next.get());
+        apply(p);
+        return true;
+    }
+
     /** How many known implants the player has installed, CelesTech's too (Cybernetics' dawn credit). */
     public static int count(Player player) {
-        int n = CelestechImplants.count(player);
+        int n = CelestechImplants.count(player) + (int) limbs(player).poweredCount();
         for (BodyPart part : BodyPart.values()) {
             for (String item : data(player).loadout.at(part)) if (ImplantTable.INSTANCE.spec(item) != null) n++;
         }
@@ -82,6 +103,7 @@ public final class Implants {
 
     /** Puts the implant in the next free slot of {@code part}; applies it at once on success. */
     public static Fit install(ServerPlayer player, BodyPart part, ImplantSpec spec) {
+        if (limbs(player).at(part)==LimbState.Kind.MISSING) return Fit.WRONG_PART;
         Fit fit = data(player).loadout.install(part, spec, ImplantSettings.rules());
         if (fit == Fit.OK) apply(player);
         return fit;
@@ -89,7 +111,7 @@ public final class Implants {
 
     /** Where using {@code spec} puts it (see {@link ImplantLoadout#placement}), or empty when nothing has room. */
     public static Optional<BodyPart> placement(ServerPlayer player, ImplantSpec spec) {
-        return data(player).loadout.placement(spec, ImplantSettings.rules());
+        return data(player).loadout.placement(spec, ImplantSettings.rules(),limbs(player));
     }
 
     /** Takes the implant out of slot {@code slot} (0-based) of {@code part}; returns its item, or empty if none. */
@@ -131,7 +153,8 @@ public final class Implants {
     /** Writes every installed implant's modifiers, scaled by the part's health in {@code body} (null: full health). */
     public static void apply(ServerPlayer player, BodyHealth body) {
         ImplantData d = data(player);
-        if (d.loadout.isEmpty() && d.applied.isEmpty()) return;
+        var limbs = limbs(player);
+        if (limbs.bits()==0 && d.loadout.isEmpty() && d.applied.isEmpty()) return;
         ImplantConfig cfg = ImplantSettings.rules();
         double floor = ExileSkills.bonus(player, "cybernetics.implant_strength_floor");
         if (floor > 0) cfg = new ImplantConfig(cfg.strengthFloor() + floor, cfg.baseSlots(), cfg.frameSlots());
@@ -139,6 +162,23 @@ public final class Implants {
         boolean hardened = CyberneticsPerks.isHardenedShielded(player);
         for (BodyPart part : BodyPart.values()) {
             double strength = hardened ? 1.0 : cfg.strength(healthFraction(body, part));
+            for (var effect : limbs.effects(part,strength)) {
+                var attribute = switch (effect.stat()) {
+                    case ATTACK_SPEED -> Attributes.ATTACK_SPEED;
+                    case MINING_SPEED -> Attributes.BLOCK_BREAK_SPEED;
+                    case MOVEMENT_SPEED -> Attributes.MOVEMENT_SPEED;
+                    case DAMAGE -> Attributes.ATTACK_DAMAGE;
+                    case SAFE_FALL -> Attributes.SAFE_FALL_DISTANCE;
+                };
+                var op = switch (effect.stat()) {
+                    case DAMAGE, SAFE_FALL -> AttributeModifier.Operation.ADD_VALUE;
+                    default -> AttributeModifier.Operation.ADD_MULTIPLIED_BASE;
+                };
+                var id = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID,
+                        "limb/" + part.id() + "/" + effect.stat().name().toLowerCase(java.util.Locale.ROOT));
+                wanted.put(id,new Wanted(attribute,new AttributeModifier(id,effect.amount(),op)));
+            }
+            if (limbs.at(part) == LimbState.Kind.MISSING) continue;
             int slot = 0;
             for (String item : d.loadout.at(part)) {
                 ImplantSpec spec = ImplantTable.INSTANCE.spec(item);

@@ -1,6 +1,9 @@
 package com.cybersicilian.exile_legends.emporium;
 
 import com.cybersicilian.exile.rules.character.TraitPrice;
+import com.cybersicilian.exile.rules.body.BodyPart;
+import com.cybersicilian.exile.rules.implant.LimbState;
+import com.cybersicilian.exile_core.purse.BeadText;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -10,6 +13,27 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class BoulBargainsTest {
+    @Test void surgicalAmountsUseThePurseGlyphsAndNarrateInWords() {
+        String text = MeatLab.Procedure.paid(13645);
+        assertEquals("Paid " + BeadText.format(13645),text);
+        assertEquals(3,text.chars().filter(c -> BeadText.isIcon((char)c)).count());
+        assertEquals("Paid 1 sapphire bead 36 topaz beads 45 garnet beads",BeadText.readable(text));
+    }
+
+    @Test void surgeryReceiptsNameTheSideAndDescribeTheActualChange() {
+        var ids = new HashSet<String>();
+        for (var part : LimbState.LIMBS) for (var kind : LimbState.Kind.values()) {
+            var before = kind == LimbState.Kind.FLESH ? LimbState.Kind.MISSING : LimbState.Kind.FLESH;
+            var op = new MeatTreatment.Surgery(new LimbState.Change(part,before,kind));
+            assertTrue(ids.add(op.id()));
+            assertTrue(op.title().contains(MeatTreatment.Surgery.side(part)));
+            assertTrue(op.outcome().contains(MeatTreatment.Surgery.side(part)));
+            assertTrue(op.outcome().contains(op.effect()));
+            assertEquals(op.cost(74,false)*3/4,op.cost(74,true));
+            assertTrue(op.cost(74,true)>0);
+        }
+    }
+
     @Test void personalValuationsAreStableAndBounded() {
         var amounts = new HashSet<Long>();
         for (long visitor=0; visitor<256; visitor++) {

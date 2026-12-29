@@ -72,7 +72,11 @@ public final class ImplantLoadout {
      * the emptiest, ties broken by {@link #ORDER} (so two servos fill the right arm then the left, not one arm twice).
      */
     public Optional<BodyPart> placement(ImplantSpec spec, ImplantConfig cfg) {
-        return ORDER.stream().filter(p -> canInstall(p, spec, cfg) == Fit.OK)
+        return placement(spec,cfg,LimbState.WHOLE);
+    }
+
+    public Optional<BodyPart> placement(ImplantSpec spec, ImplantConfig cfg, LimbState limbs) {
+        return ORDER.stream().filter(p -> limbs.at(p)!=LimbState.Kind.MISSING && canInstall(p, spec, cfg) == Fit.OK)
                 .min(Comparator.comparingInt(this::count).thenComparingInt(ORDER::indexOf));
     }
 }

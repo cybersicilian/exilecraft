@@ -1,5 +1,13 @@
 # Design calls from the progression ledger
 
+## Meatboy’s Limb Surgery (#3822)
+
+One operation replaces a limb directly. Patients can also leave it missing or return for
+a flesh graft. Keep equipment usable so patients can earn the fee for another operation.
+Core sockets sleep while their limb is missing. A piston increases force or stride,
+a clockwork hand speeds work and a shock absorber softens landings. Each fitting
+uses the existing injury curve and the same payment choices as flaw removal.
+
 ## Workshop Fabrication (#3825)
 
 Work from the product and the material a recipe actually consumes. Apply the workshop rules

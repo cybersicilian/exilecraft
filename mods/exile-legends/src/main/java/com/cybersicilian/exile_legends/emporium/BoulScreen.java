@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_legends.emporium;
 
 import java.util.List;
+import com.cybersicilian.exile_core.purse.BeadText;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -19,6 +20,7 @@ final class BoulScreen extends Screen {
             net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("exile_legends","textures/gui/boul_parchment.png");
     private boolean contract, confirming, waiting;
     private String receipt;
+    private String tender;
     private Button previous, next;
     private int leaf, dwell;
     private int continuations() { return Math.max(0,(lines.size()-1)/rows); }
@@ -128,7 +130,18 @@ final class BoulScreen extends Screen {
         int y = top + h - 39;
         previous = next = null;
         if (receipt != null) {
-            lines = font.split(Component.literal(receipt),w-46);
+            String body = receipt;
+            tender = null;
+            int paid = receipt.lastIndexOf("\n\nPaid ");
+            if (surgery() && paid>=0 && receipt.endsWith(".")) {
+                String line = receipt.substring(paid+2,receipt.length()-1);
+                if (line.chars().anyMatch(ch -> BeadText.isIcon((char) ch)) && font.width(line)*1.5F < w-74) {
+                    tender = line;
+                    body = receipt.substring(0,paid);
+                    rows = Math.max(1,rows-3);
+                }
+            }
+            lines = font.split(Component.literal(body),w-46);
             if (!surgery()) button("Back to Cases",left+18,y,96,() -> { receipt=null; reset(); });
             button("Leave",left+w-99,y,81,this::onClose);
             if (lastPage()>0) pages(y);
@@ -199,6 +212,7 @@ final class BoulScreen extends Screen {
         if (receipt != null) {
             String note = surgery() ? "Meatboy  •  Outpatients" : "Paid in Full  •  All Sales Final";
             g.drawString(font,note,(width-font.width(note))/2,top+41,RED,false);
+            if (tender!=null) drawPayment(g);
         } else if (!contract && !confirming) {
             int size = Math.min(23,(w-36)/Math.max(1, Math.min(14,page.cards().size())));
             int start = chosen / 14 * 14;
@@ -224,11 +238,11 @@ final class BoulScreen extends Screen {
             g.drawString(font,font.plainSubstrByWidth(item,w-68),left+20,top+44,INK,false);
             var ink = BoulTag.read(page,chosen,true);
             var price = font.split(ink,w-54);
-            for (int i=0; i<Math.min(2,price.size()); i++) g.drawString(font,price.get(i),left+20,top+54+10*i,RED,false);
+            for (int i=0; i<Math.min(2,price.size()); i++) g.drawString(font,beads(price.get(i)),left+20,top+54+10*i,RED,false);
         }
         g.fill(left+10,top+71,left+w-10,top+72,0xffbb8d57);
         for(int i=0; i<rows && i+offset<lines.size(); i++)
-            g.drawString(font,lines.get(i+offset),left+20,top+80+i*11,INK,false);
+            g.drawString(font,beads(lines.get(i+offset)),left+20,top+80+i*11,INK,false);
         if (contract) {
             int ink = page.read().get(leaf) ? 36 : Math.min(36,dwell*36/20);
             g.fill(width/2-18,top+h-22,width/2+18,top+h-21,0xffb78c5c);
@@ -237,6 +251,25 @@ final class BoulScreen extends Screen {
         String foot = waiting ? "…" : lastPage()>0 ? ((contract ? leaf : offset/rows)+1) + "/" + (lastPage()+1)
                 : receipt != null && w>370 ? "Witnessed by the fish." : "";
         g.drawString(font,foot,(width-font.width(foot))/2,top+h-33,RED,false);
+    }
+
+    // Glyphs in the default bitmap font are multiplied by the text colour. Give only the beads white ink.
+    private static FormattedCharSequence beads(FormattedCharSequence line) {
+        return sink -> line.accept((index, style, code) -> sink.accept(index,
+                code<=Character.MAX_VALUE && BeadText.isIcon((char) code) ? style.withColor(0xffffff) : style,code));
+    }
+
+    private void drawPayment(GuiGraphics g) {
+        int half=(int)(font.width(tender)*.75F)+17, cx=width/2, cy=top+h-69;
+        g.fill(cx-half-2,cy-14,cx+half+2,cy+14,INK);
+        g.fill(cx-half,cy-12,cx+half,cy+12,0xff422336);
+        g.renderOutline(cx-half,cy-12,half*2,24,GOLD);
+        var pose = g.pose();
+        pose.pushPose();
+        pose.translate(cx,cy,0);
+        pose.scale(1.5F,1.5F,1);
+        g.drawString(font,tender,-font.width(tender)/2,-4,0xffffffff,false);
+        pose.popPose();
     }
 
     private void inspect(GuiGraphics g, BoulMarket.Card c) {
@@ -271,6 +304,11 @@ final class BoulScreen extends Screen {
         pose.popPose();
         if (page.focus()!=BoulMarket.RECEIPT && !page.notice().isBlank())
             g.drawString(font,font.plainSubstrByWidth(page.notice(),w-42),left+20,top+h-50,RED,false);
+    }
+
+    @Override public Component getNarrationMessage() {
+        return receipt == null ? super.getNarrationMessage()
+                : Component.literal(BeadText.readable(receipt));
     }
 
     @Override public boolean isPauseScreen() { return false; }

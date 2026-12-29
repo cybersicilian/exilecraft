@@ -2,6 +2,9 @@ package com.cybersicilian.exile_core.implant;
 
 import com.cybersicilian.exile_core.ExileCore;
 import java.util.function.Supplier;
+import com.cybersicilian.exile.rules.implant.LimbState;
+import com.mojang.serialization.Codec;
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -40,6 +43,13 @@ public final class ImplantInit {
      */
     public static final Supplier<AttachmentType<ImplantData>> IMPLANTS = ATTACHMENTS.register("implants",
             () -> AttachmentType.serializable(ImplantData::new).copyOnDeath().sync(new ImplantData.Sync()).build());
+
+    // Body shape is visible to observers. Do not expose the private frame or socket data.
+    static final Supplier<AttachmentType<LimbState>> LIMBS = ATTACHMENTS.register("limbs",
+            () -> AttachmentType.builder(() -> LimbState.WHOLE)
+                    .serialize(Codec.intRange(0,255).xmap(LimbState::new, LimbState::bits))
+                    .copyOnDeath().sync((holder, to) -> com.cybersicilian.exile_core.net.ToClient.canSync(to),
+                            ByteBufCodecs.VAR_INT.map(LimbState::new,LimbState::bits)).build());
 
     /** Fitted once by using it (Act 9): one more socket in every CelesTech zone the chair has not yet opened (#3389). */
     public static final DeferredItem<Item> IMPLANT_FRAME = ITEMS.registerSimpleItem("implant_frame", new Item.Properties().stacksTo(1));
