@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 10:32 MST, by codex-mcp-client: #3816 Private tally tiers. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 10:36 MST, by codex-mcp-client: #3709 Neighbor layout measured, private draft uncompiled after queue timeout. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -90,7 +90,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Pair nearby, Ledger, trade, quotes, panels and company_houses v2 per interaction-lag receipt. Check Monster Lore, party hitbox counts, tell_refresh with mixed permissions, outfit changes and Bestiary tracking on paired Core. Run PartyMobsGameTest and compare matched frame and tick times. Test gas, pack swaps, builds, trophies, owned chests and affiliations alongside prior #3801 checks.
 
-**2026-12-29 · #3709** · [State and model trials](docs/state-memory.md#model-references-and-render-lists) and [terrain sampling](docs/atlas-rows.md#terrain-correction-after-8) off. Private [callbacks](docs/state-memory.md#registrate-builder-callbacks), paired lists and [blur](docs/state-memory.md#blur-shader-reloads) outside .9. [Bake lists](docs/state-memory.md#directional-face-lists) rejected. Check pixels, reload, RAM and FPS after #3750.
+**2026-12-29 · #3709** · [State and model trials](docs/state-memory.md#model-references-and-render-lists) and [terrain sampling](docs/atlas-rows.md#terrain-correction-after-8) off. Private [callbacks](docs/state-memory.md#registrate-builder-callbacks), paired lists and [blur](docs/state-memory.md#blur-shader-reloads) outside .9. [Neighbor rows](docs/state-memory.md#neighbor-table-references) private. [Bake lists](docs/state-memory.md#directional-face-lists) rejected. Check pixels, reload, RAM and FPS after #3750.
 
 **2026-12-29 · Favicons** · [Player site](https://mc.iancaltabiano.com/) and [Starfall Wiki](https://cybersicilian.github.io/exilecraft/) use `launcher/icons` for browser and touch icons. Published `910088ae8` and verified both live.
 
@@ -506,6 +506,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 10:36 MST** · codex-mcp-client · `h-043012` — #3709 Neighbor layout measured, private draft uncompiled after queue timeout. **Next:** Run work/neighbours/evidence.zip replay.sh when capacity permits.
 - **2026-12-29 10:32 MST** · codex-mcp-client · `h-f8c8f6` — #3816 Private tally tiers. **Next:** Pair Core for #3798.
 - **2026-12-29 10:21 MST** · codex-mcp-client · `h-4fbeb6` — #3814 Minecraft Website Sign-In. **Next:** For #3798 follow server/README.md Paired Activation. **Issues:** opened #3814.
 - **2026-12-29 10:22 MST** · codex-mcp-client · `h-938e0e` — #3798 Terrain 5e8f4760fd, 138 faces, 22 tests passed. **Next:** Check foliage and ores in .9.

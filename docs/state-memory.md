@@ -676,6 +676,45 @@ made that 88 on ordinary headers and 80 with compact headers. The existing
 fallback to full traits remains in effect for that combination on all runtimes.
 Keep the current runtime and trial defaults pending live performance checks.
 
+### Neighbor Table References
+
+FerriteCore 7.0.3 with neighbor lookup replacement enabled and neighbor table
+population disabled still assigns a reference to every StateHolder. A
+single-state definition uses an empty immutable table. Multiple states use
+the same CrashNeighborTable sentinel. The existing getter distinguishes
+both cases from an uninitialized holder. An arbitrary table can also arrive
+through the public setter. Nulling the field or always returning the sentinel
+would break those contracts.
+
+The .8 Light field replay used 32 installed state mixins and 27 verified
+archives. The Java 21 size agent compared the same three-level hierarchy
+before and after replacing the two reference fields for the FastMap and
+neighbor table with one reference. Values are shallow bytes per block state.
+
+| State layout | Original | One fewer reference | With stateViews | With stateViews and one fewer reference |
+|---|---:|---:|---:|---:|
+| Stock | 128 | 120 | 128 | 120 |
+| Reactions | 120 | 120 | 120 | 120 |
+| Full traits | 88 | 88 | 88 | 88 |
+| Lighting | 80 | 80 | 88 | 80 |
+
+Each `stateSlots` combination measured eight bytes less in every column.
+Alignment consumes the entire saving with full traits and with reactions.
+At the .7 census scale of 2,405,090 states, eight bytes per state would
+save 18.35 MiB before paying for shared objects. One 24-byte row for each of 51,697
+definitions would leave 17.17 MiB. At 801,697 live rows the saving disappears.
+These counts model a layout choice. They do not measure .8 retention or FPS.
+
+The private #3709 draft `work/neighbours/neighbor-rows.patch` pairs references
+by identity. Separate weak entries cover pending, initialized and single-state
+definitions. A different pair can cost a new row. The draft adds a read on the
+property path and serializes writes. Leave it out of .9. The layout replay
+passed and the patch applies cleanly, but the Mac compiler queue reached its
+deadline before the runtime candidate could compile. The full .8 caller scan,
+configuration guard, woven method checks, replacement and concurrency tests,
+and matched lookup and transition timings remain open. In particular, avoid
+this design with a separate neighbor table per state.
+
 ### Measuring state cache occupancy
 
 Run separately from frame comparisons on an operator-approved build containing
