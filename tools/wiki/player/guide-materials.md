@@ -1,15 +1,28 @@
-A fired clay [[crucible]] holds up to four ingots’ worth of one metal. Place it on a lit [[campfire]] and add [[native copper]], nuggets or raw ore. Check the melt at the top with an empty hand. When the last piece melts, lift the crucible by its side and pour into a fired clay mold. Wait for the glow and hiss to fade before opening the mold.
+For a first copper pick, bring **two raw copper or 18 pieces of native copper**, a fired crucible and a fired pick head mould. One casting gives you the head. You still need a handle and a binding.
 
-## Choose a heat source
+## Find and Melt Copper
 
-| Heat | Source | Forging temperature |
+1. Follow loose copper samples and mine the ore with a [[guide-knapping|stone pick]]. If you have clay but no pot, [[guide-clay|fire the crucible and mould together]].
+2. Put the [[crucible]] on a lit campfire or a burning pit kiln. Set the mould on the ground nearby.
+3. Add one kind of metal. The pot holds four ingots’ worth. Use the top with an empty hand to check it. Each piece melts in turn.
+4. Wait until the last solid piece sinks. Empty both hands and use a **raised side grip** to lift the pot. Lifting it early gives the solid pieces back.
+
+## Pour a Head or an Ingot
+
+Use the full crucible on the mould. If the pour won’t start, check that the mould takes that metal and the pot has enough for a whole casting. A short pour leaves the metal in the pot.
+
+Wait for the smoke, glow and hiss to stop. Use an empty hand to break the mould and collect the casting. **Opening it hot spills the metal.** Fit the cooled part on the [[crafting stump]].
+
+{{casting}}
+
+Save a copper ingot for [[guide-mill|andesite alloy]]. Split it into nine nuggets. Two nuggets and two andesite make one batch of alloy.
+
+## Choose a Heat Source
+
+| Source | Forge Heat | What to Work |
 | --- | --- | --- |
-| Fire | Lit campfire or smoker | 1,100 °C |
-| Hot | Lava or a lava cauldron | 1,400 °C |
-| Blazing | Seething blaze burner | 1,700 °C |
+| Lit campfire | 1,100 °C | Copper, bronze, iron and steel |
+| Lava or a lava cauldron | 1,400 °C | A longer working window for hot metal |
+| Seething Blaze Burner | 1,700 °C | Cobalt, manyullyn and hepatizon |
 
-Watch the heat dial while you hold an ingot over the fire. The bell sounds at working heat. A hotter fire gives you more time to shape the metal before it cools. Cobalt, manyullyn and hepatizon need at least 1,500 °C, so use a Blazing fire.
-
-## Work the metal
-
-[[Copper]] and [[bronze]] can take cold hammer blows, which harden the metal. For [[steel]], heat the ingot, shape it on a steel anvil and quench the part while it is hot. A hotter quench favors damage and mining speed. A cooler blue temper favors durability.
+A hotter fire keeps an ingot workable for longer. For shaping, grading and quenching, see [[guide-gear|Gear and Forging]]. For the heights of ore veins, see [[guide-mining|Finding Ore]].

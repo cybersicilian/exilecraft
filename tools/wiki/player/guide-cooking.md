@@ -1,15 +1,24 @@
-Place each appliance against the [[Cook’s Table]] or against an appliance touching it. Pick a recipe at the table to use ingredients from your inventory, input crates and cupboards. Use the cutting board to repeat the last dish.
+A potato and a fire are enough for the simplest recipe at a [[Cook’s Table]]. For a first meal on the road, hang meat on a [[adv:exile_core:landfall/rack|drying rack]] for jerky. Save some wheat to [[guide-mill|mill into flour]].
 
-## First meals
+For [[adv:exile_core:landfall/route_eat|Eat Well]], eat one meal in a claimed home while the host is there, or eat three meals on the road.
 
-| Dish | Ingredients | Equipment | Cooking time |
-| --- | --- | --- | --- |
-| [[Baked potato]] | 1 potato | Fire | 6 seconds |
-| [[Bread]] | 3 wheat | Oven | 8 seconds |
-| Mushroom stew | 1 bowl, 1 red mushroom, 1 brown mushroom | Pot and fire | 10 seconds |
-| Beetroot soup | 1 bowl, 6 beetroots | Pot and fire | 10 seconds |
-| [[Pumpkin pie]] | 1 pumpkin, 1 sugar, 1 egg, 2 wheat | Oven and prep surface | 16 seconds |
+## Set Up a Kitchen
 
-## Cooking in batches
+1. Put each appliance against the table or against an appliance that touches it. Put a [[adv:exile_core:kitchen/pot|cooking pot]] over heat for soups and stews.
+2. If you use a stove, build a **three-block chimney** directly behind it. Stack stone or brick vertically. Look for dust where a block is missing.
+3. Select a recipe at the table. It draws ingredients from your pack, input crates and cupboards. Collect the finished dish from the top.
+4. To repeat the last recipe, use the cutting board. Check the output count before making another batch. One batch of cookies makes eight. One batch of chowder feeds two.
 
-Two wheat and one cocoa bean make eight cookies in the oven. For a savory batch, combine cooked angler fish, bloom berries, a potato and [[spice mix]] in a pot over a fire. One batch makes two servings of [[lamplit chowder]].
+## First Meals
+
+{{meals}}
+
+## Cure Meat for a Journey
+
+Make a [[larder]] on the [[crafting stump]] with a log and a wooden frame above two bones. Put it in a cool cellar, an icehouse or a winter shed.
+
+1. Grind calcite for salt or fill a [[salt pan]] with seawater. Dry the pan in sunlight for a day or over a fire for a few minutes. Keep the rain off and scrape out the salt.
+2. Combine salt and raw meat on the stump. Hang the cut from a larder hook.
+3. Count **three cool days**. Warm days pause curing. Use an empty hand to take the cut that’s furthest along.
+
+Cured meat keeps eight times as long and can be eaten cold. For more ingredients, see [[guide-fields|Farming and Fishing]].

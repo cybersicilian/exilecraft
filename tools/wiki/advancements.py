@@ -115,6 +115,7 @@ class Atlas:
             return text
         # Discovery mode hides numeric skill gates, even on route mirrors.
         # Keep the practical instructions after the gate.
+        text = re.sub(r"Below ([A-Z][a-z]+) level \d+ the craft can fail\.", r"Low \1 can cause the craft to fail.", text)
         return gameplay_text(re.sub(r"^Reach (?:[A-Z][a-z]+ )+(?:level )?[0-9]+\. ", "", text))
 
     def icon(self, rid):
@@ -227,11 +228,11 @@ class Atlas:
             (acts if is_act else trades).append(
                 f'<li><a href="{slug(root)}.html">{mark}{slot}<strong>{esc(self.text(root))}</strong>'
                 f'<small>{len(tab["nodes"])} steps</small></a></li>')
-        return (f'<article class="page atlas">{self.site.crumbs()}<h1>Advancement map</h1>'
+        return (f'<article class="page atlas">{self.site.crumbs()}<h1>Advancement Map</h1>'
                 + self.screen(next(iter(self.tabs))) +
                 '<p>Acts run in order. You can work on trades alongside them.</p>'
-                '<nav class="atlas-jump"><a href="#acts">Story acts ↓</a> · <a href="#trades">Trades ↓</a></nav>'
-                '<div class="atlas-columns"><section><h2 id="acts">Story acts</h2>'
+                '<nav class="atlas-jump"><a href="#acts">Story Acts ↓</a> · <a href="#trades">Trades ↓</a></nav>'
+                '<div class="atlas-columns"><section><h2 id="acts">Story Acts</h2>'
                 f'<ol class="act-path">{"".join(acts)}</ol></section><section><h2 id="trades">Trades</h2>'
                 f'<ul>{"".join(trades)}</ul></section></div></article>')
 
@@ -247,7 +248,7 @@ class Atlas:
             return (f'<li id="{slug(rid)}"><a href="{slug(rid)}.html">{slot}<strong>{esc(title)}</strong>'
                     f'<small>{status}</small></a>{children}</li>')
 
-        return ('<h2 id="branches">Text tree</h2><p>The lines match the Ledger. A parent step isn’t always required.</p>'
+        return ('<h2 id="branches">Text Tree</h2><p>The lines match the Ledger. A parent step isn’t always required.</p>'
                 '<ul class="adv-tree">' + "".join(map(branch, self.branches[root])) + '</ul>')
 
     def skipped(self, criterion):
@@ -290,12 +291,12 @@ class Atlas:
         root = self.roots[rid]
         node, tab = self.nodes[rid], self.tabs[root]
         title = self.text(rid)
-        trail = [self.site.link("advancements", "Advancement map")]
+        trail = [self.site.link("advancements", "Advancement Map")]
         if rid != root:
             trail.append(f'<a href="{slug(root)}.html#node-{slug(rid)}">{esc(self.text(root))} map</a>')
         meta = [self.group(root)]
         if rid == root:
-            meta.append('<a href="#branches">Text tree ↓</a>')
+            meta.append('<a href="#branches">Text Tree ↓</a>')
         else:
             meta.append(node["display"]["frame"].capitalize())
             meta.append(mark(self.roles.get(rid, "side")))
@@ -305,36 +306,36 @@ class Atlas:
                  self.screen(rid) if rid == root else '',
                  (f'<p>{esc(self.about(rid))}</p>' if self.about(rid) else ""),
                  self.recipes.section(rid),
-                 '<h2>How to earn it</h2><ul class="adv-criteria">']
+                 '<h2>How to Earn It</h2><ul class="adv-criteria">']
         for group in node["requirements"]:
             # EarnedTrigger treats an absent prerequisite as met.
             if any(self.skipped(node["criteria"][name]) for name in group):
                 continue
             choices = [self.criterion(rid, name) for name in group]
             if len(choices) > 1:
-                parts.append('<li>Choose one<ul>' + "".join(f"<li>{c}</li>" for c in choices) + "</ul></li>")
+                parts.append('<li>Choose One<ul>' + "".join(f"<li>{c}</li>" for c in choices) + "</ul></li>")
             else:
                 parts.append(f"<li>{choices[0]}</li>")
         parts.append("</ul>")
         related = self.related(rid)
         if related:
-            parts.append(f"<h2>Related pages</h2><p>{related}</p>")
+            parts.append(f"<h2>Related Pages</h2><p>{related}</p>")
         if rid == root:
             parts.append(self.tree(root))
         else:
             parent = node["parent"]
-            parts.append(f'<h2>On the map</h2><p>Parent · {self.link(parent)}</p>')
+            parts.append(f'<h2>On the Map</h2><p>Parent · {self.link(parent)}</p>')
             kids = self.branches.get(rid, [])
             if kids:
                 parts.append('<p>Branches · ' + " · ".join(map(self.link, kids)) + '</p>')
         if self.next.get(rid):
             links = (self.link(d, root) for d in self.next[rid])
-            parts.append('<h2>Counts toward</h2><p>' + " · ".join(links) + '</p>')
+            parts.append('<h2>Counts Toward</h2><p>' + " · ".join(links) + '</p>')
         return "".join(parts) + "</article>"
 
     def write(self, write, title):
-        write("advancements.html", f"Advancement map · {title}", self.directory())
-        rows = [["Advancement map", "advancements", "Guide", "", ""]]
+        write("advancements.html", f"Advancement Map · {title}", self.directory())
+        rows = [["Advancement Map", "advancements", "Guide", "", ""]]
         for rid, root in self.roots.items():
             name = self.text(rid)
             group = self.group(root) if rid == root else self.text(root)

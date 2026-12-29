@@ -1,0 +1,109 @@
+{
+  "exile_frontier:tolling_ring": {
+    "start": "Sound the Cracked Tuning Fork at night under open sky.",
+    "counter": "Jump the shockwave when you hear the low toll and see sparks. Destroy the four shielding bells first.",
+    "step": "exile_frontier:tolling_ring/route_ring"
+  },
+  "exile_frontier:ooze_regent": {
+    "start": "Lower a Sounding Weight into a pool on an earth or sky slime island.",
+    "counter": "Enter through the open face and strike the nucleus. Get out when it starts to race."
+  },
+  "exile_frontier:splinter_matriarch": {
+    "start": "Break the world’s third natural Discord Heart.",
+    "counter": "Break the peg holding her strand. Strike the exposed core when she falls.",
+    "step": "exile_frontier:shards_and_steam/route_matriarch"
+  },
+  "exile_frontier:thrummother": {
+    "start": "In a Waxen Hollow’s Royal Chamber, hold the Uncapping Knife on the north wall’s Sealed Royal Comb for two seconds.",
+    "counter": "Avoid the gold shimmer that marks the swarm’s landing. Attack while she dances."
+  },
+  "exile_frontier:mossback_engine": {
+    "start": "Find the sunken shrine in the Verdigris Wilds, 3,000 to 5,400 blocks from the Foundry. Fit two cogwheels, a shaft and a bronze ingot to the plinth. Hold Use with a hand crank.",
+    "counter": "Lead the burrowing charge into a stone pier. Hit the heart during the three seconds it lies exposed.",
+    "step": "exile_frontier:first_spark/route_mossback"
+  },
+  "exile_frontier:foundry_keeper": {
+    "start": "Talk to the bound Archivist in the Archive at night. Go down to the bench in the Keeper’s Hall.",
+    "counter": "Dodge the glowing lines. Pull the chain when the white-hot Keeper is under a sluice.",
+    "step": "exile_frontier:foundry_keeper/route_keeper"
+  },
+  "exile_frontier:slag_regent": {
+    "start": "In the Nether below the Descent, use the Kindled Crucible on the cold furnace mouth on the north rim of the Regent’s Forge.",
+    "counter": "Hold Use to shut each damper. Close all four before the Regent opens them again.",
+    "step": "exile_frontier:slag_regent/route_regent"
+  },
+  "exile_frontier:gale_orrery": {
+    "start": "In a thunderstorm, use a Storm Lens on a summit lightning rod at Y 140 or higher.",
+    "counter": "Crouch into the gusts. Knock out the two planets when they shield the Orrery.",
+    "step": "exile_frontier:slag_regent/route_orrery"
+  },
+  "minecraft:warden": {
+    "start": "Place and ring a Sculk Tuning Bell at the heart of an ancient city.",
+    "counter": "Distract it with a louder sound. Its boom passes through walls and armour.",
+    "step": "exile_frontier:warden/route_warden"
+  },
+  "minecraft:wither": {
+    "start": "Find a round Tithe Court at a Nether fortress bridge junction. On the central dais, set four soul sand in a T with three wither skeleton skulls on top.",
+    "counter": "Fight inside the court. Switch from arrows to melee at half health.",
+    "step": "exile_frontier:wither/route_wither"
+  },
+  "minecraft:ender_dragon": {
+    "start": "After the Wither falls, follow thrown eyes of ender to the Sealed Gate in the Hardlands. Fill all twelve frames in the vault and cross.",
+    "counter": "Break the healing crystals. Harpoon the dragon with a winch and reel it down.",
+    "step": "exile_frontier:ender_dragon/route_dragon"
+  },
+  "exile_frontier:sapper_leviathan": {
+    "start": "Roll a gorging cask down the stall’s feed chute beneath the Stonewood Barrens.",
+    "counter": "Stretch it across the spoil. Crack a plate and strike the bare ring before lice cover it.",
+    "step": "exile_frontier:above_the_sky/route_leviathan"
+  },
+  "exile_frontier:crane_foreman": {
+    "start": "Hang a work order on the tally board in the Raising Yard at the edge of the Stormglass Erg.",
+    "counter": "Cross two booms to jam the crane. Keep the riggers away from the knot.",
+    "step": "exile_frontier:above_the_sky/route_foreman"
+  },
+  "exile_frontier:iron_harrier": {
+    "start": "Swing a lure from the falconer’s post above the launch shaft under the Tusk Steppe.",
+    "counter": "It dives at the highest player. Force a steep climb to stall it.",
+    "step": "exile_frontier:above_the_sky/route_harrier"
+  },
+  "exile_frontier:selenarch": {
+    "start": "Open the Air Lure on the tether stone at Starwatch on the Shelf in the Moon’s Highlands.",
+    "counter": "Crouch against its throws. After a charge, throw it off the Shelf. A twelve-block fall breaks a plate.",
+    "step": "exile_frontier:above_the_sky/route_selenarch"
+  },
+  "draconicevolution:draconic_guardian": {
+    "start": "Touch the crystal on a Chaos Island in the outer End.",
+    "counter": "Break the shield crystals. Dodge charges and watch for withers. Mine the chaos crystal after the fight.",
+    "step": "exile_frontier:above_the_sky/chaos_guardian"
+  },
+  "exile_frontier:escapement": {
+    "start": "On the Great Dial in the Stillwork, hold Use with a Winding Key in the keyhole until the last click.",
+    "counter": "Move out of the paths marked by frozen blows and teeth before time restarts.",
+    "step": "exile_frontier:hollow_star/route_escapement"
+  },
+  "exile_frontier:crucible_wyrm": {
+    "start": "In the Glassmelt, walk south along the pier and cast the Starfire Lure from the Casting Stone.",
+    "counter": "Board its back as it breaches. Break the beads and jump off before it dives.",
+    "step": "exile_frontier:hollow_star/route_wyrm"
+  },
+  "exile_frontier:arc_tyrant": {
+    "start": "In the Strikefields, hold a Fulgurium Fuse Plate against the Master Switch for two seconds.",
+    "counter": "Follow the current. Trip the breaker on the destination spire before the Tyrant lands.",
+    "step": "exile_frontier:hollow_star/route_tyrant"
+  },
+  "exile_frontier:prism_choir": {
+    "start": "In the Long Noon, use a Mended Fork on the tuning stone in the keeper’s hall.",
+    "counter": "Use the mirrors to turn beams back on the Choir. Sneak to turn a mirror backwards.",
+    "step": "exile_frontier:hollow_star/route_choir"
+  },
+  "exile_frontier:kaplan": {
+    "start": "Enter Kaplan’s Keep at the centre of the Core. Find him kneeling in the King’s Bay.",
+    "counter": "Pull the last key from a bay to drop its floor. Collapse the span under both feet to break his stand."
+  },
+  "exile_frontier:hollow_star": {
+    "start": "Cross the Stellar Cannon’s muzzle to the Landing in the Dark Realm. Head south over the rubble.",
+    "counter": "Use the closed shell as footing. Strike while the Star opens to feed.",
+    "step": "exile_frontier:hollow_star/route_star"
+  }
+}

@@ -9,13 +9,13 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": 
 /* ------------------------------------------------ old links */
 if (location.hash.length > 1 && /(^|\/)(index\.html)?$/.test(location.pathname)) {
   const s = decodeURIComponent(location.hash.slice(1));
-  if (/^[a-z0-9-]+$/.test(s) && s !== "main") location.replace(s === "all" ? "all.html" : s + ".html");
+  if (/^[a-z0-9-]+$/.test(s) && s !== "main" && !document.getElementById(s)) location.replace(s === "all" ? "all.html" : s + ".html");
 }
 
 /* ------------------------------------------------ search */
 let IDX = null;
-function index() { // [title, slug, kind, icon, ids] for every page; loaded once, on first use
-  if (!IDX) IDX = fetch("search.json").then(r => r.json()).then(rows => rows.map(r => ({ t: r[0], s: r[1], k: r[2], i: r[3], l: r[0].toLowerCase(), id: (r[4] || "").toLowerCase() })));
+function index() { // [title, slug, kind, icon, ids, optional guide topics] for every page; loaded once, on first use
+  if (!IDX) IDX = fetch("search.json").then(r => r.json()).then(rows => rows.map(r => ({ t: r[0], s: r[1], k: r[2], i: r[3], l: r[0].toLowerCase(), id: (r[4] || "").toLowerCase(), topics: r[5] || "" })));
   return IDX;
 }
 
@@ -35,10 +35,20 @@ function score(p, q, words) {
   else if (t.includes(q)) s = 45; else if (p.id.includes(q)) s = 35;
   else if (words.length > 1 && words.every(w => t.includes(w))) s = 40;
   else { let j = 0; for (const ch of t) if (ch === q[j]) j++; if (j === q.length && q.length > 2) s = 10; }
+  if (p.topics && q.length >= 3 && s < 90) {
+    const terms = words.filter(w => !/^(a|an|the|how|do|does|can|i|my|to|where|is|are|in|for|make|get|find|what|why|on|of|it)$/.test(w));
+    const tokens = (t + " " + p.topics).split(/[\s'-]+/);
+    if (terms.length && terms.every(w => tokens.includes(w))) {
+      s = Math.max(s, (" " + p.topics + " ").includes(" " + q + " ") ? 88 : 75);
+    }
+  }
+  // A task like "first night" can also be a Ledger title. Keep the guide above the map entry.
+  if (p.k.startsWith("Advancement")) s = Math.min(s, 86);
+  if (p.k.startsWith("Material") && s === 100) s += 1;
   return s ? s + (p.k.startsWith("Perk") ? -3 : 0) - t.length / 100 : 0;
 }
 async function search(q, lim) {
-  q = q.trim().toLowerCase().replace(/^the\s+/, "");
+  q = q.trim().toLowerCase().replace(/^the\s+/, "").replace(/[?!.]+$/, "");
   if (!q) return [];
   const words = q.split(/\s+/), out = [];
   for (const p of await index()) { const s = score(p, q, words); if (s) out.push([s, p]); }

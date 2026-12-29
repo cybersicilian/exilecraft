@@ -32,7 +32,7 @@ import sys
 import zlib
 
 sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
-from player_text import gameplay_text  # noqa: E402
+from player_text import gameplay_text, player_line, player_title  # noqa: E402
 import models as M  # noqa: E402
 import elements as E  # noqa: E402
 import makeup as MK  # noqa: E402
@@ -1380,7 +1380,8 @@ def read_skills():
                 W.add_ib(p, "Head start", ", ".join(W.link(f"skill:{s}", pretty(s)) for s in b.get("head_start", [])))
                 W.add_ib(p, "Trait", esc(b.get("trait_text", "")))
                 W.add_ib(p, "Flaw", esc(b.get("flaw_text", "")))
-                p["d"] = f"<p><b>{esc(b['name'])}</b> is a starting background, chosen when you first wake in the Wake Hall.</p>"
+                if kit := b.get("kit_text"):
+                    p["d"] = f"<p>As a {esc(b['name'])}, you start with {esc(kit.rstrip('.'))}.</p>"
 
 
 def link_tag(tag: str) -> str:
@@ -1419,7 +1420,7 @@ def read_food():
                                   **({"time": f"{v['seconds']} s"} if v.get("seconds") else {})})
 
 
-def read_alchemy():
+def read_alchemy(reference: bool = False):
     ingredients = {}
     for d in exile_dirs("alchemy_ingredients"):
         for f in d.glob("*.json"):
@@ -1430,7 +1431,7 @@ def read_alchemy():
         p["alch"] = v
         items = v.get("items", [])
         if items:
-            W.add_ib(p, "Stand-in item", ", ".join(W.ilink(i) for i in items))
+            W.add_ib(p, "Add to the Cauldron", ", ".join(W.ilink(i) for i in items))
             p["s"] = sprite_for(items[0])
             p["placeholder"] = True
         legs = v.get("path", [])
@@ -1453,34 +1454,53 @@ def read_alchemy():
         if acts:
             p["a"] = min(acts)
         ings = list(dict.fromkeys(i for _, v in tiers for i in v.get("ingredients", [])))
-        W.add_ib(p, "Kind", esc(pretty(kind)))
+        if reference:
+            W.add_ib(p, "Kind", esc(pretty(kind)))
+        else:
+            desc = gameplay_text(W.lang.get(f"exile_core.alchemy.effect.{tiers[0][0]}.desc", ""))
+            if desc:
+                p["d"] = f"<p>{esc(desc.rstrip('.'))}.</p>"
         W.add_ib(p, "Brewed at", W.link("exile_core:cauldron", "Cauldron"))
         if ings:
-            W.add_ib(p, "Ingredients", ", ".join(W.link(f"ingredient:{i}", pretty(i)) for i in ings))
+            if reference:
+                W.add_ib(p, "Ingredients", ", ".join(W.link(f"ingredient:{i}", pretty(i)) for i in ings))
             for i in ings:
                 ip = W.pages.get(f"ingredient:{i}")
                 if ip is not None:
                     ip.setdefault("usedby", []).append(f"potion:{base}")
         skip = {"kind", "act", "ingredients"}
         cols = list(dict.fromkeys(k for _, v in tiers for k in v if k not in skip))
-        if len(tiers) > 1 or cols:
-            head = "<th>Tier</th><th>Act</th>" + "".join(f"<th>{esc(pretty(c))}</th>" for c in cols)
+        if not reference:
+            # The union of all tiers would tell a beginner to fetch four tiers of reagents.
+            cols = [c for c in ("heal", "mana", "seconds", "charges", "hits", "wards") if c in cols]
+        if len(tiers) > 1 or cols or ings:
+            head = "<th>Brew</th><th>Act</th>" + ("" if reference else "<th>Ingredients</th>")
+            head += "".join(f"<th>{esc(pretty(c))}</th>" for c in cols)
             body = ""
             for eid, v in sorted(tiers, key=lambda t: (t[1].get("act", 0), t[0])):
-                tier = re.search(r"_(\d+)$", eid)
-                body += f"<tr><td>{['', 'I', 'II', 'III', 'IV', 'V', 'VI'][int(tier.group(1))] if tier and int(tier.group(1)) < 7 else esc(eid)}</td><td class='num'>{W.link(f'act:{v.get('act')}', str(v.get('act', '')))}</td>" + "".join(f"<td>{esc(fmt_val(v.get(c, '')))}</td>" for c in cols) + "</tr>"
-            W.add_sec(p, "Tiers", f"<div class='tw'><table class='wt'><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>")
+                name = W.lang.get(f"exile_core.alchemy.effect.{eid}", pretty(eid))
+                act = W.link(f"act:{v.get('act')}", str(v.get("act", "")))
+                body += f"<tr><th scope='row'>{esc(name)}</th><td class='num'>{act}</td>"
+                if not reference:
+                    links = [W.link(f"ingredient:{i}", pretty(i)) for i in v.get("ingredients", [])]
+                    body += "<td>" + (", ".join(links) or "—") + "</td>"
+                body += "".join(f"<td>{esc(fmt_val(v.get(c, '')))}</td>" for c in cols) + "</tr>"
+            title = "Tiers" if reference else "Brewing" if len(tiers) == 1 else "Brewing by Tier"
+            W.add_sec(p, title, f"<div class='tw'><table class='wt'><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>")
         p["nav"] = "potions"
+    finishes = defaultdict(list)
     for d in exile_dirs("alchemy_finishes"):
-        for f in d.glob("*.json"):
+        for f in sorted(d.glob("*.json")):
             for fid, items in (jload(f) or {}).get("finishes", {}).items():
-                p = W.page(f"finish:{fid}", t=pretty(fid), k="potion", m="exile_core", sub="Finish")
-                p["auto_t"] = True
-                p["cat"].add("Finishes")
-                W.add_ib(p, "Kind", "Finish")
-                W.add_ib(p, "Added with", ", ".join(W.ilink(i) for i in items))
-                W.add_ib(p, "Applied at", W.link("exile_core:alchemy_bench", "Alchemy Bench"))
-                p["nav"] = "potions"
+                finishes[fid].extend(items)
+    for fid, items in finishes.items():
+        p = W.page(f"finish:{fid}", t=pretty(fid), k="potion", m="exile_core", sub="Finish")
+        p["auto_t"] = True
+        p["cat"].add("Finishes")
+        W.add_ib(p, "Added with", " or ".join(W.ilink(i) for i in dict.fromkeys(items)))
+        W.add_ib(p, "Applied at", W.link("exile_core:alchemy_bench", "Alchemy Bench"))
+        p["d"] = "<p>Hold the brew in your main hand and one finishing ingredient in the other. Use the Alchemy Bench.</p>"
+        p["nav"] = "potions"
 
 
 def fmt_val(v):
@@ -1514,14 +1534,16 @@ def read_frontier():
             beh = W.lang.get(j.get("behaviour", ""), "")
             if beh:
                 W.add_sec(p, "Behaviour", f"<p>{esc(beh)}</p>")
+            if j.get("resistances"):
+                W.add_ib(p, "Resists", ", ".join(esc(pretty(w)) for w in j["resistances"]))
             if j.get("weaknesses"):
                 W.add_ib(p, "Weak to", ", ".join(esc(pretty(w)) for w in j["weaknesses"]))
             if j.get("tiers"):
                 rows = ""
                 for t in j["tiers"]:
-                    need = f"{t.get('kills')} kills" + (f", Exploration {t['exploration']}" if t.get("exploration") else "")
+                    need = f"{t.get('kills')} kill" + ("" if t.get("kills") == 1 else "s") + (f", Exploration {t['exploration']}" if t.get("exploration") else "")
                     rows += f"<tr><td>{esc(need)}</td><td>{esc(', '.join(pretty(x) for x in t.get('reveals', [])))}</td></tr>"
-                W.add_sec(p, "Bestiary entry", f"<p>Its bestiary page fills in as you hunt it.</p><div class='tw'><table class='wt'><thead><tr><th>Needs</th><th>Reveals</th></tr></thead><tbody>{rows}</tbody></table></div>")
+                W.add_sec(p, "Bestiary Entry", f"<p>Its bestiary page fills in as you hunt it.</p><div class='tw'><table class='wt'><thead><tr><th>Needs</th><th>Reveals</th></tr></thead><tbody>{rows}</tbody></table></div>")
     for d in exile_dirs("foundry_spawns"):
         for f in sorted(d.glob("*.json")):
             j = jload(f) or {}
@@ -1643,7 +1665,13 @@ def read_player_progression():
         W.by_norm[norm(f"act {act.act}")] = key
         W.add_ib(p, "Age", esc(act.age))
         # Parentheses in the gate column contain sourcing and editorial context.
-        gate = act.row["Opens with"].split(" (", 1)[0] if act.act != 1 else "First water wheel and millstone"
+        gate = act.row["Opens with"].split(" (", 1)[0]
+        if act.act == 0:
+            gate = "Wake in the Wake Hall"
+        elif act.act == 1:
+            gate = "First millstone batch on wind or water power"
+        elif act.act == 9:
+            gate = "Defeat the Ender Dragon to start the Second Starfall"
         W.add_ib(p, "Gate", esc(gate))
         W.add_ib(p, "Materials", esc(act.row["Materials"]))
         p["d"] = f"<p>{esc(name)} begins the {esc(act.age)}.</p>"
@@ -1751,9 +1779,9 @@ def ledger_station(st: str) -> str:
     if ":" in st:
         ns, pth = st.split(":", 1)
         if ns != "exile" and (f"block.{ns}.{pth}" in W.lang or f"{ns}:{pth}" in W.by_id):
-            return W.ilink(st)
-        return esc(pretty(pth))
-    return esc(st)
+            return st  # station_link resolves the ID after the page and item indexes exist
+        return pretty(pth)
+    return st
 
 
 def mod_name(ns: str) -> str:
@@ -1923,7 +1951,8 @@ def ledger_mod_pages(reference: bool):
             p["d"] = f"<p><b>{esc(name)}</b> is a mod in the pack.</p>"
         p["m"] = ns
         p.setdefault("sub", "In the pack")
-        W.add_ib(p, "Namespace", f"<code>{esc(ns)}</code>")
+        if reference:
+            W.add_ib(p, "Namespace", f"<code>{esc(ns)}</code>")
         ch = LEDGER_CHANGES.get(ns)
         if reference and ch:
             rows = "".join(f"<tr><td><code>{esc(r.get('item'))}</code>{f'<div class=sub>{esc(r.get(chr(110)+chr(97)+chr(109)+chr(101)))}</div>' if r.get('name') else ''}</td><td class='num'>{esc(r.get('act', ''))}</td><td>{esc(r.get('change', ''))}</td><td>{esc(r.get('gate', ''))}</td><td>{esc(r.get('notes', ''))}</td></tr>" for r in ch[:200])
@@ -1937,9 +1966,9 @@ def read_our_mods(reference: bool):
         d = ROOT / m["dir"]
         p = W.page(f"mod:{ns}", t=m["name"], k="mod", m=ns)
         p["sub"] = "Exilecraft" if ns.startswith("exile") else "Pack fork"
-        W.add_ib(p, "Namespace", f"<code>{esc(ns)}</code>")
         if not reference:
             continue  # the README describes implementation and planned work
+        W.add_ib(p, "Namespace", f"<code>{esc(ns)}</code>")
         W.add_ib(p, "Source", f"<code>{esc(m['dir'])}</code>")
         rd = d / "README.md"
         if rd.is_file():
@@ -2360,7 +2389,7 @@ def lang_notes() -> dict[str, dict]:
     return out
 
 
-def add_lang_sections() -> int:
+def add_lang_sections(reference: bool) -> int:
     notes = lang_notes()
     n = 0
     for p in W.pages.values():
@@ -2370,6 +2399,10 @@ def add_lang_sections() -> int:
         for rid in ids:
             for k in got:
                 got[k] += notes.get(rid, {}).get(k, []) if rid in notes else []
+        if not reference:
+            for k in ("tip", "ponder"):
+                got[k] = [(i, text) for i, v in got[k] if (text := player_line(v))]
+            got["adv"] = [(t, v) for t, v in got["adv"] if player_line(t) and player_line(v)]
         if not any(got.values()):
             continue
         n += 1
@@ -2379,12 +2412,12 @@ def add_lang_sections() -> int:
                 if v not in seen and len(lines) < 8:
                     seen.add(v)
                     lines.append(v)
-            W.add_sec(p, "In-game description", "".join(f"<p>{md_inline(x)}</p>" for x in lines))
+            W.add_sec(p, "In-Game Description", "".join(f"<p>{md_inline(x)}</p>" for x in lines))
         if got["ponder"]:
             steps = [v for i, v in sorted(set(got["ponder"])) if i > 0][:12]
             head = next((v for i, v in got["ponder"] if i == 0), "")
             if steps:
-                W.add_sec(p, "How it works", (f"<p><b>{esc(head)}</b></p>" if head else "") + "<ol>" + "".join(f"<li>{md_inline(x)}</li>" for x in steps) + "</ol>")
+                W.add_sec(p, "How It Works", (f"<p><b>{esc(head)}</b></p>" if head else "") + "<ol>" + "".join(f"<li>{md_inline(x)}</li>" for x in steps) + "</ol>")
         if got["adv"]:
             W.add_sec(p, "Advancements", "<ul>" + "".join(f"<li><b>{esc(t)}</b>: {esc(d)}</li>" for t, d in got["adv"][:4]) + "</ul>")
     return n
@@ -2465,7 +2498,7 @@ def finalize(doc: Doc, vanilla_ok: bool, reference: bool):
                 led.pop("change", None)
                 led.pop("replaced_by", None)
     cluster_variants()
-    add_lang_sections()
+    add_lang_sections(reference)
     # Every page gets a mod, a sprite, categories and an infobox header.
     for p in W.pages.values():
         if p.get("id") and full(p["id"]) in W.portraits:
@@ -2524,15 +2557,23 @@ def finalize(doc: Doc, vanilla_ok: bool, reference: bool):
             p["cat"].add("Planned (design document)")
         if p.get("a") is not None and p["k"] != "act":
             p["cat"].add(f"Act {p['a']}")
-        if p.get("ledger"):
+        if reference and p.get("ledger"):
             p["cat"].add("In the progression ledger")
         if p.get("cut"):
             p["cat"].add("Cut from the pack")
-        if p.get("id") and not p.get("s") and full(p["id"]) not in CONF.get("iconless", {}):
+        if reference and p.get("id") and not p.get("s") and full(p["id"]) not in CONF.get("iconless", {}):
             p["cat"].add("Pages without a sprite")
-        if p.get("placeholder"):
+        if reference and p.get("placeholder"):
             p["cat"].add("Placeholder art")
     assign_slugs()
+    if not reference:
+        # Leave bookmarks and in-game ID lookups stable when improving display names.
+        for p in W.pages.values():
+            p["t"] = player_title(p["t"])
+            if p.get("tip"):
+                p["tip"] = player_line(p["tip"])
+            if p.get("var"):
+                p["var"] = [[rid, player_title(label), act] for rid, label, act in p["var"]]
 
 
 def sprite_texes(sp) -> list[str]:
@@ -2583,7 +2624,7 @@ def resolve_tokens(s: str) -> str:
         p = W.pages.get(key) or (W.pages.get(W.by_id.get(key, "")) if key else None)
         if key.startswith("act:") and p is None:
             return text or esc(key)
-        if p is None and key.startswith("guide-"):
+        if p is None and (key.startswith(("guide-", "adv-")) or key in ("advancements", "periodic-table", "removed-content")):
             return f"<a href='#{key}'>{text or esc(key)}</a>"
         if p is None:
             return text or esc(key)
@@ -2595,7 +2636,7 @@ def resolve_tokens(s: str) -> str:
     return TOKEN_ITEM.sub(it, TOKEN_LINK.sub(lk, s))
 
 
-def autolink(html_text: str, titles_re, self_key: str, linked: set) -> str:
+def autolink(html_text: str, titles_re, self_key: str, linked: set, *, player: bool = False) -> str:
     """Link the first mention of other page titles in prose (outside tags and links)."""
     if not html_text:
         return html_text
@@ -2606,6 +2647,9 @@ def autolink(html_text: str, titles_re, self_key: str, linked: set) -> str:
             continue
 
         def rep(m):
+            # A ring of bells or a gift still present in a chest need not name an item.
+            if player and " " not in m[0] and m[0].islower():
+                return m[0]
             k = TITLE_MAP.get(m.group(0).lower())
             if not k or k == self_key or k in linked:
                 return m.group(0)
@@ -2653,22 +2697,22 @@ def summary_for(p: dict) -> str:
     return f"<p><b>{esc(p['t'])}</b> is {kind}{sub}{f' from {esc(src)}' if src else ''}{actt}.{tail}</p>"
 
 
-def export() -> dict:
+def export(reference: bool = False) -> dict:
     title_re = build_title_re()
     out_pages = []
     for p in W.pages.values():
         linked: set = set()
-        d = resolve_tokens(summary_for(p))
+        d = resolve_tokens(summary_for(p) if reference else p.get("d", ""))
         if p.get("tip"):
             d += f"<p class='tip'>“{esc(p['tip'])}”</p>"
-        d = autolink(d, title_re, p["key"], linked)
+        d = autolink(d, title_re, p["key"], linked, player=not reference)
         ib = []
         for lab, val in p["ib"]:
             v = val
             if v.startswith("\u0007"):
-                v = autolink(v[1:], title_re, p["key"], linked)
+                v = autolink(v[1:], title_re, p["key"], linked, player=not reference)
             ib.append([lab, resolve_tokens(v)])
-        sec = [[h, autolink(resolve_tokens(b), title_re, p["key"], linked)] for h, b in p["sec"]]
+        sec = [[h, autolink(resolve_tokens(b), title_re, p["key"], linked, player=not reference)] for h, b in p["sec"]]
         rec = {"s": p["slug"], "t": p["t"], "k": p["k"], "d": d}
         for k in ("id", "m", "a", "sub", "s", "led", "cut", "food", "ore", "biome", "art", "path", "order", "mxp"):
             v = p.get(k)
@@ -2722,12 +2766,16 @@ def export() -> dict:
         sp = W.pages[key].get("s") if own else (sprite_for(rid) or (W.pages[key].get("s") if key else None))
         if sp:
             W.used_tex.update(sprite_texes(sp))
-        items[rid] = {"t": W.pages[key]["t"] if own else W.name(rid), **({"s": W.pages[key]["slug"]} if key else {}), **({"sp": sp} if sp else {})}
+        title = W.pages[key]["t"] if own else W.name(rid)
+        items[rid] = {"t": title if reference else player_title(title), **({"s": W.pages[key]["slug"]} if key else {}), **({"sp": sp} if sp else {})}
     for r in W.recipes:
         for s in r["in"] + r["out"]:
             for o in s.get("o", [])[:16]:
                 need(o)
     for p in W.pages.values():
+        station = p.get("led", {}).get("station", "")
+        if re.fullmatch(r"[a-z0-9_.-]+:[a-z0-9_./-]+", station):
+            need(station)
         for e in p.get("drops", []):
             need(e["id"])
         for m in p.get("members", [])[:400]:
@@ -2814,36 +2862,50 @@ def nav_for(p) -> list[str]:
 
 def player_link(match: re.Match) -> str:
     """Only link deliberate mentions. 'Lead the boss' is not a metal reference."""
-    label = match[1]
-    page = W.find(label)
+    target, _, label = match[1].partition("|")
+    label = label or target
+    if target.startswith("adv:"):
+        from advancements import slug
+        return W.link(slug(target[4:]), label)
+    if target.startswith("guide-") or target in ("advancements", "periodic-table", "removed-content"):
+        return W.link(target, label)
+    if ":" in target:
+        page = W.pages.get(W.by_id.get(target, target))
+        return W.link(page["key"], label) if page else label
+    page = W.find(target)
     # The fuzzy index folds "Apotheosis (default)" into "Apotheosis".
-    if not page or page["t"].casefold() != label.casefold():
-        page = next((p for p in W.pages.values() if p["t"].casefold() == label.casefold()), page)
-    return W.link(page["key"], label) if page else label
+    if not page or page["t"].casefold() != target.casefold():
+        page = next((p for p in W.pages.values() if p["t"].casefold() == target.casefold()), page)
+    if page and norm(page["t"]) == norm(target):
+        return W.link(page["key"], label)
+    return label
 
 
 def player_guides() -> list[dict]:
     out = []
     for g in CONF["guides"]:
         slug = g["slug"]
-        body = ""
-        if g.get("generated") != "progression":
+        if (HERE / "player" / f"{slug}.md").is_file():
             text = (HERE / "player" / f"{slug}.md").read_text(encoding="utf-8")
             if not text.strip() or gameplay_text(text) != text.strip():
                 raise ValueError(f"Review player guide for editorial notes: {slug}")
             text = re.sub(r"\[\[([^\]\n]+)\]\]", player_link, text)
             body = resolve_tokens(md_block(text, heading_offset=0))
+        else:
+            raise ValueError(f"Missing player guide: {slug}")
         out.append({"s": slug, "t": g["title"], "k": "guide", "blurb": g["blurb"],
-                    "gen": g.get("generated"), "html": body})
+                    "gen": g.get("generated"), "section": g["section"], "topics": g["topics"], "html": body})
     # Keep the lookup URL, but only show replacements that resolve to live pages.
     rows = []
+    seen = set()
     for r in sorted(REMOVED, key=lambda r: r["t"].casefold()):
         target = W.pages.get(W.by_id.get(r["by"]))
-        if target and target.get("id") != r["id"]:
-            rows.append(f"<tr><td>{esc(r['t'])}</td><td>{W.link(target['key'])}</td></tr>")
-    table = ("<div class='tw'><table class='wt'><thead><tr><th>Looking for</th><th>Use</th></tr></thead>"
+        if target and target.get("id") != r["id"] and (r["t"], target["key"]) not in seen:
+            seen.add((r["t"], target["key"]))
+            rows.append(f"<tr><td>{esc(player_title(r['t']))}</td><td>{W.link(target['key'])}</td></tr>")
+    table = ("<div class='tw'><table class='wt'><thead><tr><th>Looking For</th><th>Use</th></tr></thead>"
              f"<tbody>{''.join(rows)}</tbody></table></div>") if rows else "<p>See the everyday tasks guide for equipment and supplies.</p>"
-    out.append({"s": "removed-content", "t": "Item equivalents", "k": "guide",
+    out.append({"s": "removed-content", "t": "Item Equivalents", "k": "guide", "section": "Reference",
                 "blurb": "Find the item that serves the same purpose.", "html": resolve_tokens(table)})
     return out
 
@@ -2851,7 +2913,7 @@ def player_guides() -> list[dict]:
 def guides(doc: Doc, reference: bool) -> list[dict]:
     out = reference_guides(doc) if reference else player_guides()
     if W.elements:
-        out.append({"s": "periodic-table", "t": "The Chemist's Chart", "k": "guide", "gen": "elements", "html": "",
+        out.append({"s": "periodic-table", "t": "The Chemist's Chart", "k": "guide", "section": "Reference", "gen": "elements", "html": "",
                     "blurb": "The elements in your items, arranged by act."})
     if reference:
         title_re = build_title_re()
@@ -2863,6 +2925,8 @@ def guides(doc: Doc, reference: bool) -> list[dict]:
 def reference_guides(doc: Doc) -> list[dict]:
     out = []
     for g in CONF["guides"]:
+        if g.get("player_only"):
+            continue
         body = []
         for fname, heading in g.get("from", []):
             sec = doc.get(fname, heading)
@@ -3049,7 +3113,7 @@ def main() -> int:
     read_loot(ALL_ROOTS)
     read_skills()
     read_food()
-    read_alchemy()
+    read_alchemy(a.reference)
     read_frontier()
     read_ores()
     read_machine_xp()
@@ -3061,7 +3125,7 @@ def main() -> int:
     hidden_skill_pages = 0 if a.reference else player_build()  # before the ledger tables are drawn
     ledger_mod_pages(a.reference)
     finalize(doc, bool(a.vanilla), a.reference)
-    data = export()
+    data = export(a.reference)
     data["guides"] = guides(doc, a.reference)
     makeups = item_makeups(data["pages"])
     makeups.update({i: formula_elements(f) for i, f in FORMULAS.items() if i in makeups})  # a formula is the makeup, exactly
