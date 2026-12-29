@@ -1,0 +1,21 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "mcwpaths:diorite_crystal_floor_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:diorite_flagstone_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:diorite_running_bond_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:diorite_windmill_weave_stairs",
+      "required": false
+    }
+  ]
+}

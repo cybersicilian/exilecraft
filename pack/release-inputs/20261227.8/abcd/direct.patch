@@ -1,0 +1,12 @@
+--- a/launcher/DirectInstall.java
++++ b/launcher/DirectInstall.java
+@@ -26,6 +26,9 @@
+ 
+     static Target settings(Target target, boolean quiet, boolean irisOff) {
+         var options = Options.AUTO.with(LIGHT, Choice.ON);
++        if (Boolean.getBoolean("exilecraft.trial.presentation"))
++            for (var key : List.of(IRIS,FIRST,THIRD,AMBIENCE,FOOTSTEPS,ANIMATIONS,ITEMS))
++                options=options.with(key,target.options().choice(key));
+         if (quiet) for (var key : List.of(FOOTSTEPS, AMBIENCE, ANIMATIONS, ITEMS))
+             options = options.with(key, Choice.OFF);
+         if (irisOff) options = options.with(IRIS, Choice.OFF);

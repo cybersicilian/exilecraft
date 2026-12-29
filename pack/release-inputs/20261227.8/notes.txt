@@ -1,0 +1,19 @@
+Start a fresh world for .8. Turn off Keep saves and leave older worlds in their original installations. This release replaces mods those worlds may require.
+Raise the Ritual Cairn through five layers to unlock 33 rites. Use amethyst to trace missing stones and cast. Fit a storm rod to defend your base or a blood tap to draw blood from captive hostiles.
+Supercharge a formed Cairn with a Nether Star. If you already have a Beacon, mine it and use it on the Cairn to recover its power. Choose among six star rites and use Battle or Peace to influence nearby monster spawns.
+Build a Confluence with red stained glass. Connect a blood altar, Resonance pool and Resonance jar to cut channel time by up to 30%. For Gaia, place four Gaia Pylons around a supercharged Cairn and offer a Terrasteel Ingot.
+Open the Ledger with J and choose Diary → Guides. Search by mod, title or chapter, read guides on the page and play linked Ponder lessons without closing the journal.
+Switch layers on the World Almanac and filter discoveries, invasions, villages and landmarks. Select explored territory to inspect its ruler, coat of arms, vassals and wars. Save private marks in your browser.
+Follow wars, successions and land transfers on the Almanac timeline. Once two surveys are available, press Play and choose a speed from 0.5× to 4×.
+In Act 7, feed the Deep Bore one of six reusable samples to target a resource. Use the Industrial Chiller to turn Liquid Resonance into Resonium Dust.
+Centrifuge Sourceberries with ethanol for Liquid Resonance. Combine an iron block and Coal Coke Dust in the Foundry to make nine steel ingots.
+Automate 15 materials in the Catalytic Plant. Each batch uses feed, Liquid Resonance and power while your sample and any companion catalyst stay in their sockets.
+Build the full-size Storm Ground Works, Starfire Temper Works, Prism Veil Works and Escapement Mill Works from plans in the Ledger. The smaller layouts still accept the same attachments.
+Fit tools and outlets to formed machines. Check the structure guide for connections and upgrade the core to improve service.
+Find related furniture and dishes together in the Ledger. Search by name to see individual variants. Choose from more dishes at the same stations. Related flavors share variety credit.
+Wild meats and berries now have shelf lives. Hold Shift to inspect food properties alongside serving calories.
+Look for engravings that reflect an heirloom’s history and wear. Transferred gear keeps its wear, and unique finds keep their identity.
+Distinguish advancement milestones across all 32 tabs. Gem beads now appear beside currency counts, and new artwork helps tell seeds, grists, fish, gems and equipment apart.
+Save your first blueprint without the variant selection crash. Watch the quill beside the crosshair when the Sketching Kit records a study.
+Pare away enclosed scraps in carving patterns without splitting the wood. Haulers can deliver ammunition past a retired hopper. Crouch to place one for dairy work or decoration.
+Both profiles share repeated model, animation and block data and release more cached data when you leave a world. Compact keeps Distant Horizons and shaders off by default. Support for 8 GB systems remains experimental.

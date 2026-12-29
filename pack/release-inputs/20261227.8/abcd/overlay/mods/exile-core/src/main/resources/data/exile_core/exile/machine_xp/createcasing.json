@@ -1,0 +1,44 @@
+{
+  "createcasing:andesite_automatic_clutch": {
+    "build": 3
+  },
+  "createcasing:andesite_configurable_gearbox": {
+    "build": 3
+  },
+  "createcasing:brass_automatic_clutch": {
+    "build": 3
+  },
+  "createcasing:brass_configurable_gearbox": {
+    "build": 3
+  },
+  "createcasing:copper_automatic_clutch": {
+    "build": 3
+  },
+  "createcasing:copper_configurable_gearbox": {
+    "build": 3
+  },
+  "createcasing:industrial_iron_automatic_clutch": {
+    "build": 3
+  },
+  "createcasing:industrial_iron_configurable_gearbox": {
+    "build": 3
+  },
+  "createcasing:railway_automatic_clutch": {
+    "build": 3
+  },
+  "createcasing:railway_configurable_gearbox": {
+    "build": 3
+  },
+  "createcasing:weathered_iron_automatic_clutch": {
+    "build": 3
+  },
+  "createcasing:weathered_iron_configurable_gearbox": {
+    "build": 3
+  },
+  "createcasing:zinc_automatic_clutch": {
+    "build": 3
+  },
+  "createcasing:zinc_configurable_gearbox": {
+    "build": 3
+  }
+}
