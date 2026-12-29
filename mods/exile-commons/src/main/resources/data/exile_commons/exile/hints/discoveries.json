@@ -1,4 +1,10 @@
 {
+  "settlement_charter": {
+    "trigger": "look",
+    "match": "exile_commons:charter",
+    "text": "exile_commons.hint.settlement_charter",
+    "tooltip": true
+  },
   "discovery_bunkroom": {
     "trigger": "place",
     "match": "#minecraft:beds",

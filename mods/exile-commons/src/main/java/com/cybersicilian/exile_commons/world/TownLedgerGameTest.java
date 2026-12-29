@@ -133,11 +133,30 @@ public final class TownLedgerGameTest {
                 h.fail("a visit should unlock all four sections, even for a namesake town");
                 return;
             }
+            // More than a board of faces and more than a window of towns. Only one knows either reader.
+            for (int i = 0; i < TownBook.WINDOW; i++) {
+                var resident = new Townsperson(UUID.randomUUID(), null);
+                resident.profession = "farmer";
+                town.settlement.people.add(resident);
+            }
+            town.settlement.freeBedrooms = 3;
+            town.settlement.freeBeds = 7;
+            view = TownBook.view(reader, read, false, TownBook.Tab.TOWN);
             var buf = new RegistryFriendlyByteBuf(Unpooled.buffer(), level.registryAccess(),
                     net.neoforged.neoforge.network.connection.ConnectionType.NEOFORGE);
             try {
                 TownBook.View.CODEC.encode(buf, view);
                 var decoded = TownBook.View.CODEC.decode(buf);
+                var rows = decoded.lines().stream().filter(line -> line.tab() == TownBook.Tab.TOWN).toList();
+                int roll = rows.indexOf(new TownBook.Line(TownBook.Tab.TOWN, TownBook.Style.HEADING,
+                        TownBook.tr("roll"), Component.empty()));
+                long names = rows.stream().skip(roll + 1L).filter(line -> line.style() == TownBook.Style.FACT).count();
+                if (roll < 0 || names != town.settlement.population()
+                        || rows.stream().noneMatch(line -> line.label().equals(TownBook.tr("rooms"))
+                                && line.value().getString().equals("3"))) {
+                    h.fail("every resident must be listed, with open places from the room survey");
+                    return;
+                }
                 if (buf.isReadable() || !decoded.towns().equals(view.towns()) || !decoded.selected().equals(id)
                         || decoded.lines().size() != view.lines().size() || decoded.ticket() != 42) {
                     h.fail("the register and translated details should survive transport");

@@ -1,7 +1,7 @@
 package com.cybersicilian.exile_command.compat;
 
 import com.cybersicilian.exile_command.net.TownView;
-import com.cybersicilian.exile_commons.economy.Tier;
+import com.cybersicilian.exile_commons.town.GrowthReport;
 import com.cybersicilian.exile_commons.town.ChainReadout;
 import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_commons.world.DailyTick;
@@ -35,19 +35,13 @@ public final class CommonsTownView {
     public record Part(List<TownView.Room> rooms, TownView.Figures figures, List<TownView.Good> goods) {}
 
     static TownView.Figures figures(Settlement s) {
-        Tier[] tiers = Tier.values();
-        Tier next = s.tier.ordinal() + 1 < tiers.length ? tiers[s.tier.ordinal() + 1] : null;
-        List<String> lacks = new ArrayList<>();
-        int shortBy = 0;
-        if (next != null) {
-            shortBy = Math.max(0, next.population - s.population());
-            for (String f : next.features) if (!s.features.contains(f)) lacks.add(f);
-            lacks.sort(String::compareTo);
-        }
+        var expansion = GrowthReport.expansion(s);
         int mood = s.people.isEmpty() ? -1 : (int) Math.round(s.averageMood());
         int safety = (int) Math.round(s.safetyWithGuards());
         return new TownView.Figures(s.population(), s.freeBedrooms, mood, safety, s.market.treasury(),
                 s.tier.name().toLowerCase(java.util.Locale.ROOT),
-                next == null ? "" : next.name().toLowerCase(java.util.Locale.ROOT), shortBy, List.copyOf(lacks));
+                expansion.map(e -> e.tier().name().toLowerCase(java.util.Locale.ROOT)).orElse(""),
+                expansion.map(GrowthReport.Expansion::shortBy).orElse(0),
+                expansion.map(GrowthReport.Expansion::missing).orElse(List.of()));
     }
 }

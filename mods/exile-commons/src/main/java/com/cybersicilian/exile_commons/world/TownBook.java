@@ -231,8 +231,9 @@ public final class TownBook {
         var s = t.settlement;
         Tab tab = Tab.TOWN;
         fact(out, tab, "tier", tr("tier." + s.tier.name().toLowerCase(Locale.ROOT)));
-        fact(out, tab, "population", s.population());
-        fact(out, tab, "rooms", s.freeBedrooms);
+        var report = com.cybersicilian.exile_commons.town.GrowthReport.of(s, DailyTick.goods);
+        TownRoll.growth(out, t, report, DailyTick.level(p.server, t.dimension)
+                .filter(level -> TownRooms.loaded(level, t)).isPresent());
         gauge(out, "mood", s.averageMood());
         gauge(out, "safety", s.safetyWithGuards());
         fact(out, tab, "guards", s.guards);
@@ -248,6 +249,7 @@ public final class TownBook {
             for (var extra : TownLedgerBlock.LINES) extra.apply(level, t).ifPresent(line -> note(out, tab, line));
             break;
         }
+        TownRoll.residents(p.server, out, s, report);
     }
 
     private static Component regard(int value) {

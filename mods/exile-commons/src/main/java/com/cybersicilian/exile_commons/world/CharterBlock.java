@@ -3,7 +3,15 @@ package com.cybersicilian.exile_commons.world;
 import com.cybersicilian.exile_core.part.Turned;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
+import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -31,6 +39,16 @@ public final class CharterBlock extends HorizontalDirectionalBlock {
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext ctx) {
         return defaultBlockState().setValue(FACING, ctx.getHorizontalDirection().getOpposite());
+    }
+
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (level instanceof ServerLevel server && player instanceof ServerPlayer reader) {
+            SettlementData.get(server.getServer()).townAt(server, pos).ifPresentOrElse(town -> {
+                if (!TownBook.open(reader, town, TownBook.Tab.TOWN)) Cue.no(reader, pos, Why.MISSING);
+            }, () -> Cue.no(reader, pos, Why.PLACE));
+        }
+        return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
     @Override

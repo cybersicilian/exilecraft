@@ -7,6 +7,7 @@ import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_commons.world.BuildAsks;
 import com.cybersicilian.exile_commons.world.ErrandBoard;
 import com.cybersicilian.exile_commons.world.SettlementData;
+import com.cybersicilian.exile_commons.world.TownBook;
 import com.cybersicilian.exile_core.ask.Asks;
 import com.cybersicilian.exile_core.ask.QuestPins;
 import com.cybersicilian.exile_core.calendar.WorldCalendar;
@@ -47,6 +48,8 @@ public final class NoticeBoard {
     /** How near the board's foot a pick must come from. */
     private static final double REACH = 9;
 
+    public static final String REGISTER = "town_register";
+
     private NoticeBoard() {}
 
     /** What using a sheet does now, as its last line says it. */
@@ -63,6 +66,10 @@ public final class NoticeBoard {
         Optional<SettlementData.Town> town = SettlementData.get(level.getServer()).townAt(level, pos);
         if (town.isEmpty()) {
             Cue.no(player, pos, Why.PLACE);
+            return;
+        }
+        if (REGISTER.equals(m.id())) {
+            if (!TownBook.open(player, town.get(), TownBook.Tab.TOWN)) Cue.no(player, pos, Why.MISSING);
             return;
         }
         use(level, pos, player, town.get(), m.id(), m.deliver());

@@ -11,6 +11,29 @@ Code on main, **not compiled yet** (AGENTS.md: no Gradle by default). Compile, G
 Base system: [docs/handoff/town-systems/lanes/settlements.md](handoff/town-systems/lanes/settlements.md) (Millénaire
 layouts, `TownGrowth`, `BuildWork`, menders raise plans from the stores).
 
+## Reading a settlement
+
+Use the Town Charter or the open book on the Town Hall Ledger. At the Census Board, crouch and use it with
+empty hands. The same gesture on **bare cork** at the Notice Board opens the register. A pinned notice still
+has its usual action. In the register, select **Residents ▶** to jump to everyone on the town's books, including
+children, keepers away at their posts and people you have never met. Select **◀ Resident roll** to return.
+The Census Board also shows vacancies on the bed and the boundary on the map.
+
+Open places are admissions from the last room survey. A private bedroom offers one place, a bunkroom one per
+available bunk. A spare bed in an occupied family room can serve a child. A town closed to arrivals offers zero.
+A resident without housing is marked on the roll. Refresh the book after a survey or dawn to see the new counts.
+
+For a first farmer, build an enclosed bedroom (try a 4 × 4 interior with three blocks of headroom, a door, a lamp
+and a bed) and place a composter near the hall if the town has no farmer. Each dawn, eligible specialists have
+priority, then missing core trades with a worksite. Other arrivals require average mood of at least 40 and two
+days of food in the market. Keep a place free for each newcomer.
+
+The boundary grows automatically at the daily count. A hamlet holds a radius of 96 blocks. Six residents make a
+village (128). Fifteen plus a mill and smithy make a town (160). Thirty plus those facilities, a train station
+and a powered workshop make a city (192). The register names missing facilities and a block that qualifies for
+each. Keep new doors, facilities and worksites within 96 blocks of the hall, even when the boundary is wider.
+The room survey needs the area around the hall loaded.
+
 ## Growth while nobody is near (`AwayGrowth`)
 
 Kept cheap: nothing in an unloaded town is touched, and no chunk is loaded for it.

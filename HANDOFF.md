@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-29 · [Settlement register](docs/town-growth.md#reading-a-settlement) [#3812](https://github.com/cybersicilian/exilecraft/issues/3812)** · Charter, desk and boards show surveyed openings, residents and growth needs. 11 isolated JUnit checks passed. Paired play pending.
+
 **2026-12-29 · Late acts #3811** · Acts 4–10 judge delivered goods, rail service, extraction, precision work, replenishment, breathable flight and the installed Cannon lens. Paper marks two stores for a live trial.
 
 **2026-12-29 · #3709** · [Resize and heap](docs/state-memory.md#separating-the-window-resize-from-class-and-heap-growth) · Private `work/phase8/blood-vision.patch` beside the bake trial. Outside .9. Verify pixels, FPS and footprint after #3750.
@@ -155,6 +157,8 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 [28 December checks for towns, quest marks, bladder, meadow art, households, Veil, Ponder and crafting](docs/handoff/checks-2026-12-28-towns.md)
 
 ## Triage
+
+- Human, S, #3812 — Confirm the full resident roll, vacancies and growth hints at a charter and a generated settlement.
 - Human, S, #3811 — Run both paper tests on an improvised line, then check train, air, inscriber and crown credit in Survival.
 
 - Human, S, #3810 — Check remedies and rejoin.
@@ -287,6 +291,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3812](https://github.com/cybersicilian/exilecraft/issues/3812) — Run GrowthReportTest, TownsfolkArrivalTest and TownLedgerGameTest. Check the roll beyond 60 residents, bare cork and Census Board shortcuts, a first farmer, food, mood and tier changes.
 - [#3811](https://github.com/cybersicilian/exilecraft/issues/3811) — Check late-act events and trial feedback in the combined game. Cover legacy saves, multiplayer, interrupted deliveries and ending gates.
 
 - [#3810](https://github.com/cybersicilian/exilecraft/issues/3810) · Check herbal_medicine and paired rescue.
@@ -489,6 +495,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md) · [17:06–18:01 MST](docs/handoff/deltas-2026-12-28-evening.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 07:43 MST** · codex-mcp-client · `h-043a5f` — #3812 Settlement roll, vacancies and growth advice at the charter, hall ledger and boards. **Next:** Run GrowthReportTest, TownsfolkArrivalTest and TownLedgerGameTest in the next paired build. **Issues:** opened #3812.
 - **2026-12-29 07:39 MST** · codex-mcp-client · `h-2f28f6` — #3798 Structure faces 081827b533. **Next:** Check trap states and towns in .9.
 - **2026-12-29 07:31 MST** · codex-mcp-client · `h-540704` — #3709 Resize coincided with +1.155 GB. **Next:** After #3750 check pixels, frames and memory.
 - **2026-12-29 07:29 MST** · codex-mcp-client · `h-6c6e5a` — #3793 Full-page advancement notes and keyboard edge tabs 3c5e18fe11. **Next:** Playtest focus, folding search and notes in the combined client.

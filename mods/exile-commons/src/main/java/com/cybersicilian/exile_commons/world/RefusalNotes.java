@@ -155,8 +155,7 @@ public final class RefusalNotes {
 
     static Component who(MinecraftServer server, UUID id, Optional<Townsperson> person) {
         @Nullable Component trade = person.map(RefusalNotes::trade).orElse(null);
-        Optional<String> name = folk.name(server, id).filter(s -> !s.isBlank());
-        if (name.isEmpty()) name = loadedName(server, id);
+        Optional<String> name = residentName(server, id);
         if (name.isPresent() && trade != null && !(person.isPresent() && person.get().isSpecialist())) {
             return Component.translatable(KEY + "who.named_trade", name.get(), trade);
         }
@@ -174,6 +173,10 @@ public final class RefusalNotes {
         }
         return p.profession == null || p.profession.isEmpty() ? null
                 : Component.translatable("exile_commons.trade." + p.profession);
+    }
+
+    static Optional<String> residentName(MinecraftServer server, UUID id) {
+        return folk.name(server, id).filter(s -> !s.isBlank()).or(() -> loadedName(server, id));
     }
 
     private static Optional<String> loadedName(MinecraftServer server, UUID person) {

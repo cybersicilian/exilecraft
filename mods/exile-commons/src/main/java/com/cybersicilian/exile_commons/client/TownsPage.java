@@ -195,7 +195,7 @@ public final class TownsPage implements LedgerPages.Page {
         if (paintedWidth != w() || paintedTab != tab) {
             paintedTab = tab;
             paintedWidth = w();
-            ink = pages.get(tab).stream().map(line -> layout(c.font(), line)).toList();
+            ink = pages.get(tab).stream().flatMap(line -> layout(c.font(), line)).toList();
         }
         List<Ink> lines = ink;
         int from = detail.from(lines.size(), n, x, y, w(), n * STEP);
@@ -211,7 +211,11 @@ public final class TownsPage implements LedgerPages.Page {
                 LedgerInk.bar(c.g(), x + w() - 104, y + 4, 66, 6, line.percent() / 100f, GREEN);
             }
             c.right(row.value(), x + w() - 4, y + 3, ink);
-            if (c.mouseX() >= x && c.mouseX() < x + w() && c.mouseY() >= y && c.mouseY() < y + STEP)
+            if (tab == Tab.TOWN && line.label().equals(tr("population"))) {
+                c.hot().add(x, y, w(), STEP, this::showRoll, List.of(tr("roll")));
+            } else if (tab == Tab.TOWN && line.style() == Style.HEADING && line.label().equals(tr("roll"))) {
+                c.hot().add(x, y, w(), STEP, detail::home, List.of(tr("town")));
+            } else if (c.mouseX() >= x && c.mouseX() < x + w() && c.mouseY() >= y && c.mouseY() < y + STEP)
                 c.hot().add(x, y, w(), STEP, null, row.value().isEmpty() ? List.of(line.label())
                         : List.of(line.label(), line.value()));
         }
@@ -221,12 +225,26 @@ public final class TownsPage implements LedgerPages.Page {
         }
     }
 
-    /** Fit once per selection, tab or resize. Full text remains on hover. */
-    private static Ink layout(Font font, Line line) {
+    private void showRoll() {
+        for (int i = 0; i < ink.size(); i++) {
+            Line row = ink.get(i).source();
+            if (row.style() == Style.HEADING && row.label().equals(tr("roll"))) {
+                detail.reveal(i, 1);
+                return;
+            }
+        }
+    }
+
+    /** Wrap notes before pagination so every instruction can be read without hovering. */
+    private static java.util.stream.Stream<Ink> layout(Font font, Line line) {
+        if (line.tab() == Tab.TOWN && line.style() == Style.NOTE) {
+            return font.getSplitter().splitLines(line.label(), w() - 8, net.minecraft.network.chat.Style.EMPTY)
+                    .stream().map(part -> new Ink(line, part.getString(), ""));
+        }
         String raw = line.value().getString();
         String value = fit(font, raw, w() / 2).getString();
         int room = w() - 8 - (line.percent() >= 0 ? 110 : value.isEmpty() ? 0 : font.width(value) + 8);
-        return new Ink(line, fit(font, line.label().getString(), room), value);
+        return java.util.stream.Stream.of(new Ink(line, fit(font, line.label().getString(), room), value));
     }
 
     private static void link(LedgerCtx c, int x, int y, String key, Runnable action) {

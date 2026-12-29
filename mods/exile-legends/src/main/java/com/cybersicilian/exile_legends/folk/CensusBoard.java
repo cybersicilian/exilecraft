@@ -1,7 +1,11 @@
 package com.cybersicilian.exile_legends.folk;
 
 import com.cybersicilian.exile_commons.look.FolkFace;
+import com.cybersicilian.exile_commons.town.GrowthReport;
 import com.cybersicilian.exile_commons.town.Settlement;
+import com.cybersicilian.exile_commons.world.DailyTick;
+import com.cybersicilian.exile_commons.world.TownBook;
+import com.cybersicilian.exile_commons.world.TownRoll;
 import com.cybersicilian.exile_commons.town.Townsperson;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_core.cue.Cue;
@@ -45,6 +49,7 @@ public final class CensusBoard {
             Cue.no(player, pos, Why.PLACE);
             return;
         }
+        if (player.isShiftKeyDown() && TownBook.open(player, town.get(), TownBook.Tab.TOWN)) return;
         List<Row> rows = rows(level, town.get(), Gossip.busybody(player));
         if (rows.isEmpty()) Cue.no(player, pos, Why.EMPTY);
         else ToClient.send(player, new NoticePayloads.View(pos, rows));
@@ -59,8 +64,12 @@ public final class CensusBoard {
         Settlement s = town.settlement;
         long day = Towns.day(server);
         UUID reeve = ReeveData.get(server).reeve(s.id);
-        // The holdings the town stands in come first (#1420), so a full town's cards never push them off the board.
-        List<Row> rows = new ArrayList<>(com.cybersicilian.exile_legends.realm.RealmHoldings.rows(server, s.id));
+        // Put capacity and the boundary before portraits. The unabridged roll is in the book, even past MOST.
+        List<Row> rows = new ArrayList<>();
+        GrowthReport report = GrowthReport.of(s, DailyTick.goods);
+        rows.add(new Row("", new ItemStack(Items.RED_BED), report.openings(), report.openings() > 0, TownRoll.capacity(report)));
+        rows.add(new Row("", new ItemStack(Items.MAP), 0, true, TownRoll.boundary(town, report)));
+        rows.addAll(com.cybersicilian.exile_legends.realm.RealmHoldings.rows(server, s.id));
         FolkData data = FolkData.get(server);
         for (Townsperson p : s.people) {
             MutableComponent line = FolkHooks.resident(server, s, p, reeve, day, false);

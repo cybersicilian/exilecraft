@@ -73,7 +73,7 @@ public final class CoreArrivals {
     }
 
     /** The block a work site is, by name ("Fletching Table"), from its point-of-interest type. */
-    static Component siteName(List<ResourceLocation> pois) {
+    public static Component siteName(List<ResourceLocation> pois) {
         Optional<Component> name = pois.stream()
                 .flatMap(id -> BuiltInRegistries.POINT_OF_INTEREST_TYPE.getOptional(id).stream())
                 .flatMap(type -> type.matchingStates().stream()).findFirst()

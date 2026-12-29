@@ -106,6 +106,9 @@ public final class NoticeClient {
             if (!p.id().isEmpty()) PacketDistributor.sendToServer(new NoticePayloads.Pick(foot, p.id(), deliver));
         } else if (!player.getMainHandItem().isEmpty()) {
             PacketDistributor.sendToServer(new NoticePayloads.Pick(foot, "", false));
+        } else if (player.isShiftKeyDown()) {
+            PacketDistributor.sendToServer(new NoticePayloads.Pick(foot,
+                    com.cybersicilian.exile_legends.reeve.NoticeBoard.REGISTER, false));
         } else {
             turn(board, pages.size(), 1);
         }
