@@ -6,7 +6,7 @@ import static com.cybersicilian.exile_commons.finance.Exchange.*;
 /** A branch can forward an observation already made, never a query of tomorrow's market.
  * Delivery persists with the book. No remote IDs, prices or rumours enter the website. */
 public final class Dispatches {
-    record Letter(String origin,long observed,long arrives,long ore,boolean loss,boolean rumour,boolean spirit,Map<String,Long> offers) {}
+    record Letter(String origin,long observed,long arrives,long ore,boolean loss,boolean rumour,boolean spirit,Map<String,Long> offers,List<Correspondents.Circular> credit) {}
     private final List<Letter> letters=new ArrayList<>();
     private int audits;
     public void carry(String source,Exchange from,long today,int distance,int speed,boolean shipment) {
@@ -18,16 +18,17 @@ public final class Dispatches {
             if(from.quotes.containsKey(id)) offers.put(id,from.quotes.get(id));
         boolean loss=from.firms.values().stream().anyMatch(f->f.lastLoss==from.day);
         long travel=shipment?1:Math.max(1,(distance+speed-1L)/speed);
-        letters.add(new Letter(source,from.day,from.day+travel,price,loss,false,false,offers));
+        var credit=Correspondents.observe(from);
+        letters.add(new Letter(source,from.day,from.day+travel,price,loss,false,false,offers,credit));
         if(from.cash(HOARD)>from.firms.get(1).reserve)
-            letters.add(new Letter(source,from.day,from.day+1,price,loss,false,true,offers));
+            letters.add(new Letter(source,from.day,from.day+1,price,loss,false,true,offers,credit));
         while(letters.size()>256) letters.removeFirst();
     }
     void rumour(Exchange b,String author,long claim) {
         require(!b.quotes.isEmpty()&&b.quotes.containsKey("ore")&&letters.size()<250,"No local ore board");
         require(letters.stream().noneMatch(l->l.rumour&&l.origin.equals(author)),"One outstanding circular per author");
         b.pay(author,HOARD,2); b.firms.get(1).income+=2;
-        letters.add(new Letter(author,b.day,b.day+1,claim,claim!=b.quotes.get("ore"),true,false,null));
+        letters.add(new Letter(author,b.day,b.day+1,claim,claim!=b.quotes.get("ore"),true,false,null,null));
     }
     void dawn(Exchange b) {
         // Compare the claim with the price actually observed when it was posted.
@@ -39,6 +40,15 @@ public final class Dispatches {
             audits++;
         }
         letters.removeIf(l->l.rumour?l.arrives<b.day:l.observed+10<b.day);
+    }
+    boolean hasCredit(String origin,long day) {
+        return letters.stream().anyMatch(l->l.origin.equals(origin) && l.arrives<=day && l.observed+7>=day &&
+            l.credit!=null && !l.credit.isEmpty());
+    }
+    List<Correspondents.Circular> offers(String origin,long day,boolean spirit) {
+        for(var l:letters.reversed()) if(l.origin.equals(origin) && !l.rumour && l.arrives<=day && l.observed+7>=day &&
+                (!l.spirit || spirit)) return l.credit==null?List.of():l.credit;
+        return List.of();
     }
     long price(String origin,String good,long day,boolean banker) {
         for(var l:letters.reversed())

@@ -20,7 +20,7 @@ final class Banking {
         return min(100,base+min(4,f.missed)*10);
     }
     static long liquid(Exchange b,Firm f) {
-        long keep=f.reserve;
+        long keep=addExact(f.reserve,b.estates.due(f.id));
         for(Deal d:b.deals.values()) if(d.live()) {
             if(d.kind()==Kind.FUTURE && d.holder().equals(f.key()))
                 keep=addExact(keep,d.face()-b.cash(lock(d.id())));
@@ -47,7 +47,7 @@ final class Banking {
             .orElse(b.firms.get(1));
     }
     static boolean accepts(Exchange b,Firm bank,Deal d) {
-        if(!d.debt() || d.live() || d.end()<=b.day || d.kind()==Kind.SAVINGS ||
+        if(b.estates.due(bank.id)>0 || !d.debt() || d.live() || d.end()<=b.day || d.kind()==Kind.SAVINGS ||
            d.writer().equals(bank.key()) || d.writer().equals(bank.director)) return false;
         long available=liquid(b,bank);
         if(b.perils.unrest(b.day)) {

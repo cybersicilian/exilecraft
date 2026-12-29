@@ -11,6 +11,7 @@ public final class MarketDay {
     public record Resident(String id,long purse,long wage,int mood,boolean fed,String trade,int regard) {}
     public record Conditions(long day,long safety,boolean storm,boolean shut,int roads,long salt) {}
     public final Map<String,Long> stock=new TreeMap<>(), prices=new TreeMap<>(), purses=new TreeMap<>();
+    public final Map<String,Long> needed=new TreeMap<>();
     public final Map<String,String> counters=new TreeMap<>();
     public final List<Resident> people=new ArrayList<>();
     public final Households households=new Households();
@@ -35,6 +36,21 @@ public final class MarketDay {
         for(var p:people) {
             before=addExact(before,p.purse);
             purses.put(p.id,p.purse);
+        }
+        if(local) {
+            // A frightened or hungry depositor can demand principal, never a
+            // guaranteed payout. Later requests face the remaining reserves.
+            for(var d:List.copyOf(b.deals.values())) {
+                if(!d.live() || d.kind()!=Kind.SAVINGS || d.end()<=b.day || !purses.containsKey(d.holder())) continue;
+                var bank=b.firms.get(Integer.parseInt(d.writer().substring(1)));
+                boolean alarm=bank.news==News.RUN || bank.missed>0 || b.perils.unrest(b.day) && b.cash(d.writer())<due(b,d.writer());
+                if(!alarm && purses.get(d.holder())>=6) continue;
+                if(b.cash(d.writer())>=d.face()) {
+                    command(b,d.holder(),new String[]{"redeem",""+d.id()});
+                    b.change(d.holder(),CASH,-d.face());
+                    purses.merge(d.holder(),d.face(),Math::addExact);
+                } else bank.report(News.RUN,b.day);
+            }
         }
         households.support(this);
         for(Order o:List.copyOf(b.orders.values())) if(c.day-o.day()>=7 && !o.who().startsWith("f"))
@@ -71,6 +87,7 @@ public final class MarketDay {
                 }
             }
         }
+        if(local && !c.shut) b.estates.liquidateGoods(b,needed);
         settle(b);
         if(local && !shortage && !c.shut) {
             b.perils.insure(b,people.size());
@@ -201,7 +218,7 @@ public final class MarketDay {
                 break;
             }
         }
-        if(Banking.liquid(b,f)<1 || b.deals.size()>=230 || b.orders.size()>=490) return;
+        if(b.estates.due(f.id)>0 || Banking.liquid(b,f)<1 || b.deals.size()>=230 || b.orders.size()>=490) return;
         if(f.kind==Trade.INSURER || f.kind==Trade.HOARD) {
             if(Banking.liquid(b,f)>=4 && b.deals.values().stream().noneMatch(d->d.writer().equals(who)&&d.kind()==Kind.POLICY))
                 offer(b,who,Kind.POLICY,CASH,1,4,1,4);

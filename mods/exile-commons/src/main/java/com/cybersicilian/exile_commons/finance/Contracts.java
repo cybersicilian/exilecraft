@@ -33,7 +33,7 @@ final class Contracts {
         b.entry(b.invited.get(d.id),text);
     }
     static long due(Exchange b,String who) {
-        long sum=0;
+        long sum=who.startsWith("f")?b.estates.due(Integer.parseInt(who.substring(1))):0;
         for(Deal d:b.deals.values()) if(d.live() && d.kind==Kind.FUTURE && d.holder.equals(who))
             sum=addExact(sum,d.face()-b.cash(lock(d.id)));
         else if(d.live() && d.debt() && d.writer.equals(who))
@@ -80,6 +80,19 @@ final class Contracts {
                     take(b,buyer,amended);
                     dueNotice(b,d,"accepted at "+proposal.price);
                 } else dueNotice(b,d,"refunded");
+            }
+            case "redeem" -> {
+                require(d.live() && d.kind==Kind.SAVINGS && who.equals(d.holder),"Deposit holder only");
+                require(b.cash(d.writer)>=d.face(),"Insufficient bank cash. Principal remains at risk.");
+                b.pay(d.writer,who,d.face());
+                b.entry(who,"Deposit #"+d.id+" withdrawn early · returned "+d.face()+" · interest forfeited "+d.fee);
+                b.entry(d.writer,"Deposit #"+d.id+" withdrawn early · paid "+d.face());
+                BranchRecord.record(b,d,RETURNED);
+                finish(b,d);
+                if(b.cash(d.writer)<due(b,d.writer)) {
+                    Firm bank=b.firms.get(Integer.parseInt(d.writer.substring(1)));
+                    bank.report(News.RUN,b.day);
+                }
             }
             case "repay" -> {
                 require(d.live() && d.writer.equals(who) && (d.kind==Kind.LOAN || d.kind==Kind.MORTGAGE),
@@ -324,11 +337,14 @@ final class Contracts {
             BranchRecord.record(b,d,outcome);
             finish(b,d);
         }
+        b.estates.recover(b);
         Receivers.clear(b);
     }
     static void merge(Exchange b,Firm parent,Firm sub) {
         require(parent!=sub && sub.id!=1 && parent.kind==Trade.CORPORATION,"Choose a corporate parent and another firm");
         for(String asset:List.of("c"+sub.id,"p"+sub.id)) require(b.get(parent.key(),asset)==b.issued(asset),"All outside shares required");
+        require(!b.branches.owed(sub.id),"Await outstanding branch collections");
+        require(!b.estates.owed(sub.key()),"Wait for the receiver to clear outstanding claims");
         require(!b.invited.containsValue(sub.key()) && b.deals.values().stream().noneMatch(d->d.writer.equals(sub.key())||d.holder.equals(sub.key())||
                 d.asset.equals("c"+sub.id)||d.asset.equals("p"+sub.id)),"Settle outstanding deeds first");
         for(Order o:List.copyOf(b.orders.values())) if(o.who().equals(sub.key()) || o.asset().substring(1).equals(""+sub.id))

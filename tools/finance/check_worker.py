@@ -49,6 +49,7 @@ def check(path, filings, contracts, works, inspect=False):
         assert len(civic)==len(rows)+2 and put(civic)==204
         assert 'n-smith' not in json.dumps(civic) and 'shop-owner' not in json.dumps(civic)
         assert civic[0]['steward'] in ('TITHE','VELLUM')
+        assert civic[0]['events'][0]==dict(day=2,kind='SAVINGS',writer=True,result='RETURNED')
         event=civic[-1]['events'][0]
         assert event==dict(kind='WRIT',result='DELIVERED',writer=False,day=2)
         for bad in [dict(writer=1),dict(holder='private'),dict(kind='LOAN'),dict(result='constructor'),dict(day=3)]:

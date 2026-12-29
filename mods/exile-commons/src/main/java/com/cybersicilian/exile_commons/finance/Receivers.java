@@ -89,13 +89,15 @@ final class Receivers {
             if(gain<0) expense(b,d.holder(),-gain);
             expense(b,borrower,interest);
             if(paid<owed) {
+                if(rank(d)>0 && borrower.startsWith("f"))
+                    b.estates.leave(Integer.parseInt(borrower.substring(1)),rank(d),d.holder(),owed-paid);
                 b.release(lock(d.id()),d.holder());
                 if(d.holder().startsWith("f")) b.firms.get(Integer.parseInt(d.holder().substring(1))).report(News.DEFAULT,b.day);
             }
             finish(b,d);
         }
     }
-    private static void sell(Exchange b,Firm f,long needed) {
+    static void sell(Exchange b,Firm f,long needed) {
         String who=f.key();
         for(String asset:List.copyOf(b.holdings.getOrDefault(who,Map.of()).keySet())) {
             if(!asset.matches("[cp][1-9][0-9]{0,8}") || asset.substring(1).equals(""+f.id)) continue;

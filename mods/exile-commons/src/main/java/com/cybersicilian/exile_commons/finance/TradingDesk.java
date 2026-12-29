@@ -9,7 +9,7 @@ public final class TradingDesk {
     private TradingDesk() {}
     public record Level(long price,long size) {}
     public record Tick(long day,long price,long size) {}
-    public record Stock(String asset,String name,long issued,long owned,long free,long paid,long earnings,
+    public record Stock(String asset,String name,Trade kind,long issued,long owned,long free,long paid,long earnings,
                         boolean director,boolean closed,List<Level> bids,List<Level> asks,List<Tick> tape) {}
     public record Resting(int id,String asset,boolean bid,long units,long limit,long day) {}
     public record Claim(int id,String asset,String kind,long units,long strike,long premium,long end,
@@ -59,7 +59,7 @@ public final class TradingDesk {
     public record Statement(String town,long day,long ledger,long vault,Flows flows,List<Stock> stocks,
                             List<Resting> orders,List<Claim> claims,int account,List<Integer> accounts,List<String> counters,
                             Map<String,Long> quotes,Map<String,Long> stores,List<String> history,List<Integer> writs,
-                            long subscription,List<Integer> registrars,List<String> heirs,String voice) {
+                            long subscription,List<Integer> registrars,List<String> heirs,String voice,List<String> recoveries) {
         public String encode() {
             String json=JSON.toJson(this);
             require(json.length()<=230_000,"Statement too large. Read the paged register.");
@@ -109,7 +109,7 @@ public final class TradingDesk {
                 ticks.addFirst(new Tick(t.day(),t.price(),t.units()));
                 if(ticks.size()==16) break;
             }
-            stocks.add(new Stock(asset,f.id==1?BANK:f.kind.name()+" #"+f.id,issued,owners.getOrDefault(who,0L),
+            stocks.add(new Stock(asset,f.id==1?BANK:f.kind.name()+" #"+f.id,f.kind,issued,owners.getOrDefault(who,0L),
                     b.get(who,asset),f.paid,f.earnings(),who.equals(f.director),f.failed,
                     levels(b,asset,true),levels(b,asset,false),ticks));
         }
@@ -119,10 +119,12 @@ public final class TradingDesk {
             b.resale.containsKey(d.id()) || !d.live() && b.invited.getOrDefault(d.id(),who).equals(who))
             .map(d->claim(b,d,who)).sorted(Comparator.comparingLong(Claim::end).thenComparingLong(Claim::strike)
                 .thenComparing(Claim::kind).thenComparingInt(Claim::id)).toList();
+        var claimsOwed=b.estates.statement(who);
+        if(account>0) claimsOwed.addAll(b.branches.statement(account));
         return new Statement(town,max(0,b.day),ledger,b.cash(who),b.flows.getOrDefault(who,Flows.EMPTY),stocks,orders,claims,account,
             accounts,b.shops.available(b),b.quotes,b.holdings.getOrDefault(who,Map.of()),
             b.statements.getOrDefault(who,List.of()),b.writs.held(principal),b.projects.mandates.getOrDefault(who,0L),
-            b.firms.values().stream().filter(Banking::registrar).map(f->f.id).toList(),heirs,BranchRecord.voice(b.firm(1)));
+            b.firms.values().stream().filter(Banking::registrar).map(f->f.id).toList(),heirs,BranchRecord.voice(b.firm(1)),claimsOwed);
     }
 
     /** Run only after successful simulation. Quote actual fills and remaining collateral from that draft. */
@@ -153,6 +155,10 @@ public final class TradingDesk {
                 if(d.debt()) note+=" Due "+(d.face()+d.fee())+" on day "+d.end()+".";
                 if(a[0].equals("exercise") && d.kind()==Contracts.Kind.CREDIT) note+=" Pay charter #"+a[2]+" "+d.face()+" now.";
                 if(a[0].equals("exercise")) note+=" Exercise ends the deed.";
+            }
+            case "redeem" -> {
+                var d=before.deals.get((int)number(a[1]));
+                note="Return "+d.face()+" now. Forfeit "+d.fee()+" interest. This closes the deposit.";
             }
             case "repay" -> {
                 var d=before.deals.get((int)number(a[1]));

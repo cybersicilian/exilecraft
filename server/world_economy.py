@@ -131,7 +131,7 @@ def filings(town, day, goods):
             return False
         kinds={
             'SIGNED': DEEDS, 'EXERCISED': ('CALL','PUT','CONVERTIBLE','CREDIT'),
-            'DELIVERED': ('FUTURE','FORWARD','WRIT'), 'RETURNED': ('SHORT',),
+            'DELIVERED': ('FUTURE','FORWARD','WRIT'), 'RETURNED': ('SHORT','SAVINGS'),
             'DEFAULT': ('BOND','SOVEREIGN','SAVINGS','CONVERTIBLE','LOAN','MORTGAGE','FUTURE','SHORT'),
             'REPAID': ('BOND','SOVEREIGN','SAVINGS','CONVERTIBLE','LOAN','MORTGAGE'),
             'CLAIM': ('POLICY','CALAMITY'), 'DENIED': ('POLICY',), 'FIXED': ('SWAP',),

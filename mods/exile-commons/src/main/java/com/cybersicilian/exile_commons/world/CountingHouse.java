@@ -124,7 +124,7 @@ final class CountingHouse {
             if(draft.day<0) draft.day=Math.max(0,p.server.overworld().getDayTime()/24000L);
             String order=input.strip().toLowerCase(Locale.ROOT).replaceAll(" +"," ");
             if(order.startsWith("file ") || order.contains(" take ") || order.startsWith("take ") ||
-                    order.matches("(manage [0-9]+ )?(exercise|return|margin|purchase|close|assign|list|unlist|offer|forward|agree|counter|decline|retract|repay) .*")) Exchange.require(
+                    order.matches("(manage [0-9]+ )?(exercise|return|margin|purchase|close|assign|list|unlist|offer|forward|agree|counter|decline|retract|repay|redeem) .*")) Exchange.require(
                     draft.day>=p.server.overworld().getDayTime()/24000L,"Wait for the market to open for the day");
             if(order.contains(" sponsor ")) Exchange.require(local(),"An active local counter is required");
             if(order.startsWith("relief ")) Exchange.require(local(),"The treasury is not local");
@@ -222,6 +222,34 @@ final class CountingHouse {
         return TownTrade.law().terms(TownTrade.stall(from),TownTrade.stall(to)).open();
     }
 
+    private static void correspondents(SettlementData data,long day) {
+        List<SettlementData.Town> towns=new ArrayList<>();
+        data.towns().forEach(towns::add);
+        towns.sort(Comparator.comparing(t->t.settlement.id));
+        for(var from:towns) {
+            var s=from.settlement;
+            if(from.finance.day!=day || Settlement.SHUT.test(s)) continue;
+            var links=TownLinks.linksOf(data,s.id);
+            links.sort(Comparator.comparingInt((com.cybersicilian.exile_commons.town.Transport.Link l)->l.length)
+                .thenComparing(l->l.a).thenComparing(l->l.b));
+            for(var link:links) {
+                if(!link.inRange()) continue;
+                var other=data.town(link.a.equals(s.id)?link.b:link.a).orElse(null);
+                if(other==null || other.finance.day!=day || Settlement.SHUT.test(other.settlement) ||
+                    !open(s,other.settlement) || !open(other.settlement,s)) continue;
+                try {
+                    var pair=com.cybersicilian.exile_commons.finance.Correspondents.clear(s.id,from.finance,
+                            other.settlement.id,other.finance,true);
+                    if(pair==null) continue;
+                    from.finance=pair.source();
+                    other.finance=pair.destination();
+                    data.setDirty();
+                } catch(IllegalArgumentException | ArithmeticException ex) {
+                    ExileCommons.LOG.warn("Correspondent transfer refused on day {}: {}",day,ex.getMessage());
+                }
+            }
+        }
+    }
     static boolean dawn(MinecraftServer server,SettlementData data,long day) {
         if(EconomyLink.financeBusy()) return false; // retry after the in-flight Annal checkpoint
         boolean pendingDay=false;
@@ -252,7 +280,11 @@ final class CountingHouse {
                     long price=s.market.price(g,s.target(g));
                     if(price<=0 || price>1_000_000) continue;
                     m.prices.put(g.id(),price);
-                    if(owned) before.put(g.id(),Math.max(0L,(long)s.market.stock(g.id())-s.keep(g)));
+                    if(owned) {
+                        before.put(g.id(),Math.max(0L,(long)s.market.stock(g.id())-s.keep(g)));
+                        if(g.food() || g.id().equals("tools"))
+                            m.needed.put(g.id(),Math.max(0L,(long)(s.keep(g)-s.market.stock(g.id()))));
+                    }
                 }
                 m.stock.putAll(before);
                 for(var q:s.people) if(!q.isChild(s.day)) {
@@ -300,7 +332,10 @@ final class CountingHouse {
                 ExileCommons.LOG.warn("Finance day {} was not settled: {}",day,ex.getMessage());
             }
         }
-        if(changed && owned) PublicWorks.close(data,day);
+        if(changed && owned) {
+            PublicWorks.close(data,day);
+            correspondents(data,day);
+        }
         return changed;
     }
 }

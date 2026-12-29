@@ -301,6 +301,11 @@ public final class TradingScreen extends Screen {
                 " · day "+o.day(),"Cancel",()->preview("cancel "+o.id())));
             for(var c:state.claims()) if(c.writer() && !c.live() || c.holder() && c.ask()>0) rows.add(row(c));
         } else if(category==2) {
+            for(String entry:state.recoveries()) rows.add(new Row(entry,"Terms",()->{
+                returnTo=Sheet.MAIN; message=entry+(entry.startsWith("Branch")?". A closed road can strand payment. The borrower can default.":
+                    ". The receiver sells to real bidders. Unpaid deposits rank before bonds. There may be no further recovery.");
+                sheet=Sheet.NOTE; reviewPage=0; rebuildWidgets();
+            }));
             state.claims().stream().filter(d->d.writer() || d.holder()).sorted(Comparator.comparingLong(Claim::margin).reversed())
                 .map(this::row).forEach(rows::add);
         } else for(String entry:state.history()) rows.add(new Row(entry,"Read",()->{

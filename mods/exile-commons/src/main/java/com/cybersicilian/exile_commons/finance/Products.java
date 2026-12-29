@@ -33,7 +33,7 @@ public final class Products {
             case CALL -> "Lock shares until exercise or expiry. The buyer pays strike for delivery.";
             case PUT -> "Lock the full strike. The buyer must deliver shares to exercise.";
             case BOND,SOVEREIGN -> "Unsecured. The issuer owes principal plus interest. Recovery follows secured claims and deposits.";
-            case SAVINGS -> "Bank owes principal plus interest at maturity. No guarantee. Secured lenders rank first.";
+            case SAVINGS -> "Early withdrawal forfeits interest and depends on available cash. Secured lenders rank first.";
             case CONVERTIBLE -> "Lock treasury shares. The lender can take them instead of repayment before maturity.";
             case LOAN,MORTGAGE -> "Lock shares. Miss repayment and the lender takes the pledge. A mortgage requires shop or factory stock.";
             case SHORT -> "Lender locks shares. Borrower posts face and returns shares. Recall can cost all margin.";
@@ -120,6 +120,11 @@ public final class Products {
             if(!s.writs().isEmpty()) out.add(form("File Expedition Proof","Report at the issuing branch.","file",select("Writ",s.writs())));
             out.add(form("Town Relief","Permanent treasury gift.","relief",amount("Beads",1)));
         } else {
+            if(s.stocks().stream().anyMatch(i->i.asset().equals("c"+s.account()) &&
+                    (i.kind()==Trade.BANK || i.kind()==Trade.COOP))) {
+                out.add(form("Branch Lending","One observed public debt issue. Tied to an open trading link.","branch",amount("Maximum",5)));
+                out.add(form("Recall Mandate","Cancel unused lending authority.","recall now"));
+            }
             out.add(form("Sponsor Counter","Pay six now for a seven-day commission.","sponsor",select("Counter",s.counters())));
         }
         for(String v:List.of("stock","deliver")) out.add(goods(s,v,""));
@@ -165,6 +170,7 @@ public final class Products {
                     if(d.kind().equals("SHORT") && d.margin()>0) out.add(form("Return",terms,"return "+d.id()));
                 }
                 case LOAN,MORTGAGE,SAVINGS,BOND,SOVEREIGN,CONVERTIBLE -> {
+                    if(d.kind().equals("SAVINGS")) out.add(form("Redeem",terms,"redeem "+d.id()));
                     out.add(form("Assign",terms,"assign "+d.id(),firm));
                     if(Set.of("BOND","SOVEREIGN","CONVERTIBLE").contains(d.kind())) {
                         if(d.ask()>0) out.add(form("Unlist",terms,"unlist "+d.id()));

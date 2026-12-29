@@ -57,6 +57,8 @@ public final class Exchange {
     long danger;
     public Expeditions writs=new Expeditions();
     public Concessions shops=new Concessions();
+    public Correspondents branches=new Correspondents();
+    Estates estates=new Estates();
     Perils perils=new Perils();
     public Projects projects=new Projects();
     public Dispatches dispatches=new Dispatches();
@@ -94,6 +96,8 @@ public final class Exchange {
         x.quotes=new TreeMap<>(x.quotes);
         for(Firm f:x.firms.values()) f.votes=new TreeMap<>(f.votes);
         x.projects.restore();
+        x.branches.restore();
+        x.estates.restore();
         x.perils.restore();
         x.shops.restore();
         x.writs.restore();
@@ -138,6 +142,8 @@ public final class Exchange {
         return sum;
     }
     void audit() {
+        branches.audit(this);
+        estates.audit(this);
         shops.audit(this);
         writs.audit(this);
         if(projects.debt!=0) {
@@ -295,6 +301,7 @@ public final class Exchange {
         f.votes.put(voter,candidate);
         long votes=register.entrySet().stream().filter(e->candidate.equals(f.votes.get(e.getKey()))).mapToLong(Map.Entry::getValue).sum();
         if(votes*2>issued("c"+f.id)) {
+            if(!f.director.equals(candidate)) branches.revoke(f.id);
             f.director=candidate; f.report(News.ELECTION,day);
         }
     }
@@ -316,7 +323,7 @@ public final class Exchange {
         }
     }
     public boolean hasEstate(String who) {
-        return holdings.containsKey(who) || orders.values().stream().anyMatch(o->o.who.equals(who)) ||
+        return estates.owed(who) || holdings.containsKey(who) || orders.values().stream().anyMatch(o->o.who.equals(who)) ||
                 deals.values().stream().anyMatch(d->d.writer().equals(who)||d.holder().equals(who)) ||
                 firms.values().stream().anyMatch(f->who.equals(f.director)) || projects.mandates.containsKey(who);
     }
@@ -324,12 +331,13 @@ public final class Exchange {
         require(!dead.equals(heir),"Self inheritance");
         release(dead,heir);
         statements.remove(dead);
+        estates.inherit(dead,heir);
         flows.remove(dead); // the heir receives title, not the deceased’s trade history
         orders.replaceAll((i,o)->o.who.equals(dead)?new Order(i,heir,o.asset,o.bid,o.price,o.units,o.day):o);
         resale.keySet().removeIf(i->deals.get(i).holder().equals(dead));
         deals.replaceAll((i,d)->d.inherit(dead,heir));
         for(var f:firms.values()) {
-            if(dead.equals(f.director)) f.director=heir;
+            if(dead.equals(f.director)) { branches.revoke(f.id); f.director=heir; }
             f.votes.remove(dead);
             f.votes.values().removeIf(dead::equals);
         }
@@ -403,6 +411,9 @@ public final class Exchange {
                     ". The debt may default. A resale does not pay the borrower twice.";
             }
             case "list" -> "A buyer keeps the claim and collateral rights. Your proceeds arrive only on sale.";
+            case "branch" -> "Authorize one external bond up to "+a[1]+" beads, subject to the branch reserve. One to fourteen days. Delivery, road closures and default can delay or prevent recovery. No fixed yield.";
+            case "recall" -> "Revoke the unfilled branch instruction. A signed advance remains due.";
+            case "redeem" -> "Withdraw principal now. Forfeit all promised interest. A cash shortage can prevent withdrawal.";
             case "repay" -> "Settle the outstanding principal and all promised interest early. The pledge returns now.";
             case "counter" -> "The branch holds the revised price and fee in full until accepted, withdrawn or expired.";
             case "agree" -> "Accept the funded price. Receive the fee now and the balance on physical delivery.";
@@ -447,7 +458,7 @@ public final class Exchange {
                 actor=f.key();
                 a=Arrays.copyOfRange(a,2,a.length);
                 op=a[0];
-                require(Set.of("buy","sell","offer","forward","take","exercise","cancel","close","assign","margin","return","list","unlist","purchase","sponsor","counter","agree","retract","decline","repay").contains(op),"Outside the charter");
+                require(Set.of("buy","sell","offer","forward","take","exercise","cancel","close","assign","margin","return","list","unlist","purchase","sponsor","counter","agree","retract","decline","repay","redeem","branch","recall").contains(op),"Outside the charter");
             }
             if(!Set.of("found","buy","sell","offer","forward","exercise","margin","list","assign","merge","elect","counter").contains(op))
                 require(a.length==2,"Unexpected terms. Read /finance help");
@@ -457,6 +468,11 @@ public final class Exchange {
                 case "buy","sell" -> {
                     require(a.length==4,"buy/sell cN quantity price");
                     order(actor,a[1],op.equals("buy"),number(a[2]),number(a[3]));
+                }
+                case "branch","recall" -> {
+                    require(!actor.equals(who),"Select the lending bank first");
+                    if(op.equals("recall")) require(a[1].equals("now"),"Choose recall now");
+                    branches.mandate(this,firm(Integer.parseInt(actor.substring(1))),op.equals("branch")?number(a[1]):0);
                 }
                 case "file" -> writs.file(this,who,(int)number(a[1]));
                 case "sponsor" -> {

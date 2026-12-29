@@ -548,6 +548,12 @@ public final class CheckFinance {
         assert lender.writs.witness(lender,officer,2,false,true,true);
         lender.act(officer,0,lender.revision,"file "+serial);
         assert !lender.bulletin().contains(officer);
+        offer(lender,HOARD,Kind.SAVINGS,CASH,1,4,1,7);
+        int deposit=lender.next-1;
+        take(lender,officer,lender.deals.get(deposit));
+        lender.act(officer,0,lender.revision,"redeem "+deposit);
+        assert lender.firm(1).events.getFirst().result()==BranchRecord.Result.RETURNED;
+        assert !lender.bulletin().contains(officer);
         System.out.println("WORKS "+lender.bulletin());
         assert snapshot.contains("basket");
         b.act(A,0,b.revision,"offer call c2 1 3 1 5");
