@@ -23,11 +23,13 @@ final class DiaryInk {
     private final String query;
     private final Search search;
     private final Entry portrait;
+    private final DiarySketch.Spread sketches;
     private final boolean large;
     private int match = -1;
 
     DiaryInk(LedgerCtx c, Entry e, String typed) {
         entry = e;
+        sketches = DiarySketch.of(e);
         width = w();
         query = typed;
         search = Search.of(typed);
@@ -122,14 +124,7 @@ final class DiaryInk {
         else PlayerFaceRenderer.draw(c.g(), texture, x, y, size);
     }
 
-    static void sketch(LedgerCtx c, int x, int freeTop, int foot, boolean town) {
-        int sw = town ? 220 : 110, sh = town ? 60 : 44;
-        if (w() >= sw && foot - freeTop >= sh + 6)
-            c.g().blitSprite(sprite(town ? "diary/village" : "diary/sprig"), x + (w() - sw) / 2,
-                    foot - sh - 3, sw, sh);
-    }
-
-    void draw(LedgerCtx c, int from, int depth, int foot, java.util.function.Consumer<Entry> follow) {
+    void draw(LedgerCtx c, int from, int depth, int listEnd, int foot, java.util.function.Consumer<Entry> follow) {
         int x = c.rx(), top = c.top();
         if (from == 0) {
             if (portrait != null) face(c, portrait, x + 3, top + 1, 32);
@@ -161,7 +156,9 @@ final class DiaryInk {
         }
         if (from == 0 && entry.contact != null)
             c.hot().add(x, top, 38, 35, () -> follow.accept(entry.contact), List.of(entry.contact.title));
-        if (from == 0 && portrait != null && entry.tab != Tab.PEOPLE)
-            sketch(c, x, top + size() * LINE, foot, true);
+        int end = from == 0 ? top + size() * LINE : foot;
+        var art = sketches.fit(width, foot - listEnd, foot - end);
+        if (art.left() != null) art.left().draw(c, c.lx(), listEnd, foot);
+        if (art.right() != null) art.right().draw(c, x, end, foot);
     }
 }

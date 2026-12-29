@@ -66,6 +66,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · #3801** · Party trade and nearby discovery sharing are integrated in `352ff644a` and `449e983bb`. The standalone trade staging check passed 10,000 randomized cases; paired acceptance remains open. This request prohibited Gradle and game boots.
 
+**2026-12-29 · [Diary sketches](docs/dialogue/neighbours.md) #3702** · Stories, trades and tasks pick margin art. After the .9 source cut. Paired check pending.
+
 **2026-12-29 · #3709** · [Bake memory](docs/state-memory.md#temporary-storage-during-face-baking) · Private follow-up h-56b860 in `~/Documents/Codex/2026-12-28/goal-in-exilecraft-go-through-every/work/normals/bake-scratch.patch`. Outside .9. Offline allocation fell 32 B per face after warmup. Check live frames and memory after #3750.
 
 [Herbalism](docs/systems/body.md#herbalism) · 35 plants. Pair Core for #3810.
@@ -94,7 +96,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · Interaction lag [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Nearby contents requested with inventory open, search highlights coalesced, Make Now waits for recipe writers. Java 21 targeted compile and three tests passed. Check both inventory hosts, immediate close and cold Catalogue in paired .9.
 
-**2026-12-29 · Food #3804** · Hover shows Cal and nutrients. Alt+Ledger opens Meals. 44 tests passed. Paired .9 check pending.
+**2026-12-29 · Food #3804** · 96e0474695 adds Precision to HUD and Meals with four aligned nutrient columns. 53 tests and 72 offline cases passed. Include the late SHA in #3798 and check paired .9.
 
 **2026-12-29 · [Nightly .9 server source](https://github.com/cybersicilian/exilecraft/issues/3798)** · Eight .8 ticket and generated-sign sources carried into main with Chunky backpressure. Compile paired jars from current source. Check busy settlements and fresh terrain before release.
 
@@ -155,7 +157,7 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 
 - Human, S, #3806 — Follow a regional road to the seat and compare surfaces after reload.
 
-- Human, S, #3804 — Check compact labels, full/half hover, last calorie and Meals on paired .9.
+- Human, S, #3804 — Check Precision 0/20/45, compact labels, half portions, last calorie and six meals on paired .9.
 
 - Human, S, #3800 — Check the Towns spread and both shortcuts in .9.
 
@@ -460,6 +462,8 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 ## Deltas
 
+- **2026-12-29 07:10 MST** · codex-mcp-client · `main` `79f6640`→`70dbd8e` (4 commits) · `h-fdac27` — #3804 #3798 Precision and meal columns 96e0474695, 53 tests passed. **Next:** Reconcile .9 cut and verify both profiles. **Decided:** Keep fill on Self Awareness, digits on Precision.
+
 - **2026-12-29 06:42 MST** · codex-mcp-client · `h-c45dae` — #3804 #3798 Food UI 681bb15796 separates labels and shows Cal on hover. **Next:** Check paired .9 HUD, full and half servings and Meals.
 
 [29 December through 06:29 MST](docs/handoff/deltas-2026-12-29-through-0629.md)
@@ -478,7 +482,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-29 07:11 MST** · codex-mcp-client · `main` `79f6640`→`a47bed1` (5 commits) · `h-26eb6f` — #3702 Personal Diary sketches after .9 cut. 14 tests passed. **Next:** Check margins in paired Survival. **Decided:** Match heard replies, public trades and task keys. Never cover text.
 - **2026-12-29 07:10 MST** · codex-mcp-client · `main` `79f6640`→`70dbd8e` (4 commits) · `h-fdac27` — #3804 #3798 Precision and meal columns 96e0474695, 53 tests passed. **Next:** Reconcile .9 cut and verify both profiles. **Decided:** Keep fill on Self Awareness, digits on Precision.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-29 07:09 MST** · codex-mcp-client · `h-56b860` — #3709 Private post-cut faceOrder patch, 32 B less allocation per face after warmup. **Next:** Review for next source window after #3798.
+- **2026-12-29 07:09 MST** · codex-mcp-client · `main` `2beb352`→`96e0474` (4 commits) · `h-56b860` — #3709 Private post-cut faceOrder patch, 32 B less allocation per face after warmup. Matched pinned Java 21 checks and original geometry. **Next:** Review for next source window after #3798. Check sprite seams, rendering, physical footprint, GC and frame times after #3750. Windows unverified. **Decided:** Keep .9 source and flags untouched. Preserve the patch with its replay controls and checksums in work/normals.
 - **2026-12-29 06:59 MST** · codex-mcp-client · `h-0be51f` — #3798 .9 local source pin 79f66405c365e73075686b8a23f14608e6c030cf. **Next:** #3798 package and live verification.
 - **2026-12-29 06:51 MST** · codex-mcp-client · `h-0d1032` — #3810 Herbalism across 35 plants. **Next:** Paired .9 herbal_medicine and rejoin. **Issues:** opened #3810.
 - **2026-12-29 06:50 MST** · codex-mcp-client · `h-284476` — #3709 Private JFR counts deferred maps and accounts for JVM headers. **Next:** After #3750 verify RAM, FPS and reloads in both profiles.

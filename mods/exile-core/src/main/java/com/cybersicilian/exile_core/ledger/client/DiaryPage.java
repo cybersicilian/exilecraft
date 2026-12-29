@@ -143,10 +143,9 @@ final class DiaryPage {
             c.g().fill(x, y + ROW - 1, x + w(), y + ROW, LedgerInk.RULE);
             c.hot().add(x, y, w(), ROW, () -> d.select(e), null);
         }
-        DiaryInk.sketch(c, x, y, foot, false);
         d.scroll().arrows(c.g(), c.font(), x + 3, foot, capacity, c.hot());
         c.right(tr("guides.range", from + 1, end, kept.size()).getString(), x + w(), foot, FADED);
-        read(c, d, places);
+        read(c, d, places, y);
     }
 
     private static final class Filters {
@@ -189,7 +188,7 @@ final class DiaryPage {
         c.text(Component.literal(GuidesPage.fit(c, text.getString(), w() - indent - room)), x + indent, y, colour);
     }
 
-    private void read(LedgerCtx c, Directory d, Runnable places) {
+    private void read(LedgerCtx c, Directory d, Runnable places, int listEnd) {
         Entry e = d.selected;
         if (e == null) return;
         int x = c.rx(), foot = c.bottom() - 10, top = c.top();
@@ -200,7 +199,7 @@ final class DiaryPage {
             if (leaf.match() >= depth) d.scroll(1).reveal(Math.max(0, leaf.match() - 2), 1);
         }
         int from = d.scroll(1).from(leaf.size(), depth, x, top, w(), foot - top);
-        leaf.draw(c, from, depth, foot, this::follow);
+        leaf.draw(c, from, depth, listEnd, foot, this::follow);
         d.scroll(1).arrows(c.g(), c.font(), x + 3, foot, depth, c.hot());
         if (e.mark.equals("⌖")) {
             c.right(tr("diary.to_places").getString(), x + w(), foot, RED_INK);
