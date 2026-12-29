@@ -35,6 +35,14 @@ public final class CompanyNet {
         @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
+    /** The party page's explicit invitation or acceptance, independent of held banners. */
+    public record ReachParty(int target) implements CustomPacketPayload {
+        public static final Type<ReachParty> TYPE = payloadType("company_reach_party");
+        public static final StreamCodec<FriendlyByteBuf, ReachParty> CODEC = ByteBufCodecs.VAR_INT.<FriendlyByteBuf>cast()
+                .map(ReachParty::new, ReachParty::target);
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
     /** What a member does from the Ledger's Company page. */
     public enum Verb { LEAVE, EXPEL, PROMOTE, DEMOTE, DISBAND, FOUND, RESTYLE, LAW, HEIR }
 
@@ -145,6 +153,10 @@ public final class CompanyNet {
                 .playToServer(Reach.TYPE, Reach.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
                     if (ctx.player() instanceof ServerPlayer p
                             && p.level().getEntity(msg.target()) instanceof ServerPlayer to) Fellows.reach(p, to);
+                }))
+                .playToServer(ReachParty.TYPE, ReachParty.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
+                    if (ctx.player() instanceof ServerPlayer p
+                            && p.level().getEntity(msg.target()) instanceof ServerPlayer to) Fellows.reachParty(p, to);
                 }))
                 .playToServer(Act.TYPE, Act.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
                     if (ctx.player() instanceof ServerPlayer p) Fellows.act(p, msg);

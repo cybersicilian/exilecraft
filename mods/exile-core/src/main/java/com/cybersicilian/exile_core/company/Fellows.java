@@ -51,8 +51,11 @@ public final class Fellows {
     public static void init(IEventBus modBus, ModContainer container) {
         CompanyConfig.register(container);
         CompanyNet.init(modBus);
+        PartyTradeNet.init(modBus);
+        PartyTrade.init();
         if (net.neoforged.fml.loading.FMLEnvironment.dist == net.neoforged.api.distmarker.Dist.CLIENT) {
             com.cybersicilian.exile_core.company.client.CompanyClient.init(modBus);
+            com.cybersicilian.exile_core.company.client.PartyTradeScreen.initClient();
         }
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e) -> {
             if (e.getEntity() instanceof ServerPlayer p) saw(p);
@@ -162,6 +165,18 @@ public final class Fellows {
         if (took) return;
         Kind kind = banner(from).isPresent() && all.houseOf(me).isPresent() ? Kind.HOUSE : Kind.PARTY;
         told(from, to, kind, all.reach(member(from), member(to), kind, now, CompanyConfig.partySize(), UUID::randomUUID));
+    }
+
+    /** The Ledger's explicit party action: the same proximity and membership rules as the gesture. */
+    static void reachParty(ServerPlayer from, ServerPlayer to) {
+        if (from == to || from.isSpectator() || to.isSpectator() || from.level() != to.level()
+                || from.distanceTo(to) > REACH || !Characters.created(from) || !Characters.created(to)) return;
+        Companies companies = all(from.server);
+        Set<UUID> before = companions(from);
+        Outcome outcome = companies.reach(member(from), member(to), Kind.PARTY, System.currentTimeMillis(),
+                CompanyConfig.partySize(), UUID::randomUUID);
+        if (outcome == Outcome.JOINED) joined(from, companies.partyOf(Characters.id(from)).orElseThrow(), before);
+        else told(from, to, Kind.PARTY, outcome);
     }
 
     private static void told(ServerPlayer from, ServerPlayer to, Kind kind, Outcome o) {

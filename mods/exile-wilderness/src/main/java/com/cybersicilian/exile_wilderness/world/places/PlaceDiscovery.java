@@ -346,7 +346,7 @@ public final class PlaceDiscovery {
 
     private static void arrive(ServerPlayer player, String key, String name, String kind, BlockPos at, Component label) {
         CompoundTag all = player.getPersistentData().getCompound(KEY);
-        if (all.contains(key)) {
+        if (LandmarkDiscovery.found(all, key)) {
             LandmarkDiscovery.announce(player, name, label); // #518: coming back rings the same bell
             return;
         }
@@ -393,7 +393,7 @@ public final class PlaceDiscovery {
         }
         String key = LandmarkDiscovery.villageKey(level.dimension(), start.getChunkPos());
         CompoundTag all = player.getPersistentData().getCompound(LandmarkDiscovery.KEY);
-        if (all.contains(key)) {
+        if (LandmarkDiscovery.found(all, key)) {
             return;
         }
         BlockPos at = start.getChunkPos().getMiddleBlockPosition(pos.getY());

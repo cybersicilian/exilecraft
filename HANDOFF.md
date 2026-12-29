@@ -66,6 +66,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [Worldgen](docs/worldgen.md#bridges) #3798 #3497** · Intact spans, protected frames and living trees. Verify new banks, cave growth and redwoods in .9.
 
+**2026-12-29 · [Party #3801](https://github.com/cybersicilian/exilecraft/issues/3801)** · Company Ledger invites, party trade and nearby charted places. Targeted Java 21 and offline checks passed. Exo h-4c808a retains the source checkout pending reconciliation and paired play.
+
 **2026-12-29 · Trade #3798** · Local counters, gestures and shop fixes. Java 21 and 57 tests passed. .9 play pending.
 
 **2026-12-29 · [Nightly .9 review fixes](https://github.com/cybersicilian/exilecraft/issues/3798)** · Inventory, picker, hints, guide focus, cellar, apothecary and station cues. Targeted javac and five tests passed. Check paired play and latest owner revisions before release.
@@ -135,6 +137,8 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 - Human, S, #3800 — Check the Towns spread and both shortcuts in .9.
 
 - Human, S, #3797 — Check a summons before and after replying, then decline or finish.
+
+- Agents, S, #3801 — Reconcile Exo party follow-up with main, check requests during other screens and verify paired .9 play.
 
 - Human, S, #3794 — Try the free stump traps, kitchen, pouch and bulk production with #3790 on .9.
 
@@ -250,6 +254,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - [#3800](https://github.com/cybersicilian/exilecraft/issues/3800) · Two readers, court heat, desk and law in paired .9 play.
 
 - [#3797](https://github.com/cybersicilian/exilecraft/issues/3797) · Check private quest marks and Waymark on paired .9 clients.
+
+- [#3801](https://github.com/cybersicilian/exilecraft/issues/3801) · Check trade cancellation, consent and full packs on two clients, then discovery credit and private marks. Retain .claude/worktrees/ej-20261228-230023-f8391a on ej/20261228-230023-f8391a at 24658efe8 with owner h-4c808a until Exo reconciles its party sources, test files and unfinished TradeConsent helper.
 
 - [#3803](https://github.com/cybersicilian/exilecraft/issues/3803) — Run ContinenceGameTest.openGroundWorksAsSoonAsThePotAppears and check the gesture and Diary on the next combined build.
 
