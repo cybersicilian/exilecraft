@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 23:15 MST, by codex-mcp-client: #3709 Veil first load on both profiles. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 23:16 MST, by codex-mcp-client: #1781 Meadow art 0677e1b198. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2026-12-28 · [Meadow art](tools/textures/meadow.py) · [#1781](https://github.com/cybersicilian/exilecraft/issues/1781)** · 0677e1b198 replaces 24 flower stages and ten goldenrod and sungrass textures. Offline models and seams checked. Nightly .9 verification under [#3798](https://github.com/cybersicilian/exilecraft/issues/3798).
 
 **2026-12-28 · [Household progression #3794](https://github.com/cybersicilian/exilecraft/issues/3794)** · Shelter parts now serve 15 household recipes. Twelve lanterns take panes. Saw, crafter and loom handle batches. Data checks pass. Survival pending.
 
@@ -200,14 +202,7 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 
 - Human, M, #3705 — On .6 check cold and rotated landings, wrong-slot gear, 11/12-car splits, two last sellers, a stale character prompt and the .5 board, tracks, freight and fork cases.
 
-- Human, M, #3702 — Try the Wake Hall and How’s the town? with two Survival characters. Check personal marks, one paid delivery, household holds and [favour receipts](docs/dialogue/favours.md) after restart.
-
-- Human, M, #3707 — Test direct join with a second authenticated account and confirm provider backups. Rehearse off-host restore and a second approved release on disposable data.
-
-- Human, M, #3706 — Verify Nightly .5 and rollback with players before promoting stable. Never use TPD.
-
 - Owners, M, #3704 — Reconcile each recovered file with its owner and latest main before applying it.
-- Human, M, #3703 — Verify first launch on clean Windows and Mac, personal signing, signed-in Multiplayer entry and world rollback.
 
 - Agents, M, #3580 — Run construction reserve, poster and fixed-stock tests. Confirm a stale offer cannot pay.
 - Agents, M, #3091 — Close and reprice a load. Reject its old Take. Reload a partial slip and reject duplicate pay.
@@ -215,7 +210,6 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 - Agents, M, #3641 — Test tall and wide visitors, both rotations, a blocked door, decoys and a quick return before a hint.
 - Agents, M, #3341 — Check field notes, species, region edges and salt attraction on expiry.
 - Agents, S, #3699 — Teach plain use for posts and verify against whittling.
-- Agents, M, #3700 — Play alternate routes through Mossback on the alpha. Verify the press, cupel, heart credit, join and rejoin without grants.
 
 - Agents, M, #3573 — Check LocalMobCapMixin applies and mob limits hold across moving players. Compare matched saves and entity counts for tick CPU, scheduling gaps, tag lookups and the late entity spike.
 - Agents, M, #3644 — Rank by the projected shrine start and recheck the installed seed with the original spread, links and biome gates.
@@ -425,16 +419,9 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md) · [17:06–18:01 MST](docs/handoff/deltas-2026-12-28-evening.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-28 23:16 MST** · codex-mcp-client · `main` `eb13962`→`ff75e88` (20 commits) · `h-9a8bce` — #1781 Meadow art 0677e1b198. Verified 34 cutouts and crossed previews offline. Coverage #297 reports 661 unrelated unowned textures. **Next:** Check the clearing in the combined .9 client (#3798). **Decided:** Use native stamps sized to the open blooms and mod_look for tinted grass and goldenrod.
 - **2026-12-28 23:15 MST** · codex-mcp-client · `h-2337f4` — #3709 Veil first load on both profiles. **Next:** Coordinate combined Nightly via memory receipt.
 - **2026-12-28 23:09 MST** · codex-mcp-client · `main` `21c4707`→`f7b3384` (11 commits) · `h-749f98` — #3799 Atlas party view and Waymark pins. Targeted javac, 14 tests passed. **Next:** Check .9 paired clients under #3799. **Decided:** Show position to all, heading with compass. Store pins on the book. Group bearings and reserve packet space for people. **Issues:** opened #3799.
-- **2026-12-28 23:12 MST** · codex-mcp-client · `h-90ba2d` — Show Construction level 5 beneath Joinery on both inventories without hovering (#388). **Next:** Unbuilt per project policy.
-- **2026-12-28 23:12 MST** · codex-mcp-client · `main` `ae52109`→`976cd63` (15 commits) · `h-fcd73b` — #3709 Defer 117 of 129 Ponder scene classes in both profile replays. Verified 395 callback destinations and all three constructor suites. **Next:** Compare real guide ordering, text, animation and cold opens, reload and matched RAM and frame times when cleared. **Decided:** Opt-in only. Keep one reference for each of 12 slow classes eager. The benefit dropped to 0.49 MiB after all links.
-- **2026-12-28 23:08 MST** · codex-mcp-client · `main` `2a08c16`→`f7b3384` (10 commits) · `h-6267b7` — #3796 Simple Hats use head vanity and Wicked Mask uses helmet equipment. Java 21 and catalog checks passed. **Next:** Check #3796 in the combined game with both mods loaded. **Decided:** Use the upstream hat tag for cosmetic placement and a narrow equipment exception for Species, which reads the actual head slot. **Issues:** opened #3796.
-- **2026-12-28 23:08 MST** · codex-mcp-client · `main` `0d7cfc1`→`f7b3384` (22 commits) · `h-be8f3b` — #3461 Enabled the remaining 284 feats. All 356 pass ownership and creation packet checks. Picker and SAVE craft pass for #3798. **Next:** Run perk_verbs and creation trials on the next approved paired build (#3749, #1821). **Decided:** Reuse the server action picker and trait verbs. Require reciprocal sharing. Keep world approximations and test scope in DESIGN-CALLS.
-- **2026-12-28 23:08 MST** · codex-mcp-client · `main` `2a08c16`→`f7b3384` (10 commits) · `h-5fa973` — #3802 Ledger previews now use autofill’s slot order. Three plant fibres form an L. Focused Java 21 compilation and two JUnit tests passed. **Next:** Check Joinery and Fine Work in the combined client under #3802. **Decided:** Use the smallest square for shapeless inputs so one cached diagram fits every eligible hand grid. Preserve shaped gaps and input order. **Issues:** opened #3802.
-- **2026-12-28 23:00 MST** · codex-mcp-client · `h-c53343` — #3790 First shelter: build the Wattle Door and Straw Bed at a fresh stump. **Next:** On the next combined build run ShelterGameTest and WhittleGameTest, then verify both placements, bed ownership, sleep, drops and upgrades in Survival. **Issues:** opened #3790.
-- **2026-12-28 23:03 MST** · codex-mcp-client · `main` `eb13962`→`cf38ecc` (9 commits) · `h-0d3f67` — #3793 Ledger chart cf38ecc903. Scroll the index and field notes separately, zoom out to find a step, or follow the compass. Targeted javac, 41 tests and offline layout passed. **Next:** Check the next combined build in game per #3793. No Gradle, launch or deployment. **Decided:** Keep vanilla disclosure, Wayfinder order and real recipes. Allocate markers only for the open chapter. **Issues:** opened #3793.
-- **2026-12-28 23:00 MST** · codex-mcp-client · `main` `2a08c16`→`91c1761` (5 commits) · `h-bb2148` — Joinery inventory hint (#388). Replaced unavailable grid controls with a lock and perk name on both screens. Aligned Ledger, Survivalist’s Guide and wiki. Java parse, layout, font, guide generation, five wiki tests and tip checks passed. **Next:** Unbuilt per project instructions. In the next combined client check both inventories before Joinery, after Joinery and after Fine Work. **Decided:** Use the synced result slot to follow perk changes. Keep the existing grants. Reserve Fine Work for expansion.
 <!-- /composite:deltas -->
 
 Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
