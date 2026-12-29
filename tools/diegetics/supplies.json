@@ -409,7 +409,7 @@
   },
   "exile_core:stick_post": {
     "action": "place",
-    "hint": "Crouch and use a stick on the ground to stand it upright."
+    "hint": "Stand upright and use a stick on solid ground to plant a post."
   },
   "exile_core:storage_jar": {
     "action": "shape",

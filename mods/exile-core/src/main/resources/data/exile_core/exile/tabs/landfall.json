@@ -42,6 +42,9 @@
     "exile_core:landfall/edge",
     "exile_core:landfall/stump",
     "exile_core:landfall/twist",
+    "exile_core:landfall/basket",
+    "exile_core:landfall/wooden_crate",
+    "exile_core:landfall/hide_sack",
     "exile_core:landfall/hafted",
     "exile_core:landfall/bound",
     "exile_core:landfall/fire",
@@ -191,6 +194,16 @@
     ],
     "exile_core:landfall/twist": [
       "exile_core:first_plant_fibre"
+    ],
+    "exile_core:landfall/basket": [
+      "exile_core:first_container"
+    ],
+    "exile_core:landfall/wooden_crate": [
+      "exile_core:first_container"
+    ],
+    "exile_core:landfall/hide_sack": [
+      "exile_core:first_container",
+      "exile_core:first_hide"
     ],
     "exile_core:landfall/hafted": [
       "exile_core:first_tool_head"

@@ -1,8 +1,8 @@
 {
-  "parent": "exile_core:landfall/fire",
+  "parent": "exile_core:landfall/stump",
   "display": {
     "icon": {
-      "id": "exile_core:basket"
+      "id": "minecraft:oak_log"
     },
     "title": {
       "translate": "exile_core.adv.landfall.keep"
@@ -35,7 +35,7 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_core:landfall/fire"
+          "exile_core:landfall/stump"
         ],
         "any": false
       }

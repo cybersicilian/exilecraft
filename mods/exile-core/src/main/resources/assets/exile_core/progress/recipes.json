@@ -755,6 +755,9 @@
     "exile_core:bandage",
     "exile_core:splint"
   ],
+  "exile_core:landfall/basket": [
+    "exile_core:basket"
+  ],
   "exile_core:landfall/bellows": [
     "exile_core:bellows"
   ],
@@ -860,6 +863,9 @@
   "exile_core:landfall/hands": [
     "exile_tinkers:plant_fibre"
   ],
+  "exile_core:landfall/hide_sack": [
+    "exile_core:hide_sack"
+  ],
   "exile_core:landfall/home_fodder_net": [
     "exile_core:fodder_net",
     "animal_feeding_trough:feeding_trough"
@@ -896,7 +902,10 @@
     "exile_core:hide_sack"
   ],
   "exile_core:landfall/keep": [
+    "minecraft:stick",
+    "exile_tinkers:cordage",
     "exile_core:basket",
+    "exile_core:oak_crate",
     "exile_core:hide_sack",
     "exile_core:crock",
     "exile_core:storage_jar"
@@ -1087,7 +1096,10 @@
     "hexalia:celestial_bloom"
   ],
   "exile_core:landfall/route_keep": [
+    "minecraft:stick",
+    "exile_tinkers:cordage",
     "exile_core:basket",
+    "exile_core:oak_crate",
     "exile_core:hide_sack",
     "exile_core:crock",
     "exile_core:storage_jar"
@@ -1198,6 +1210,9 @@
   ],
   "exile_core:landfall/weave": [
     "exile_core:woven_panel"
+  ],
+  "exile_core:landfall/wooden_crate": [
+    "exile_core:oak_crate"
   ],
   "exile_core:landfall/yard_barracks": [
     "minecraft:red_bed",

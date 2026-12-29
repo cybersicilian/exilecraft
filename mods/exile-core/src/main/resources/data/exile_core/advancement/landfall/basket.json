@@ -1,0 +1,45 @@
+{
+  "parent": "exile_core:landfall/stump",
+  "display": {
+    "icon": {
+      "id": "exile_core:basket"
+    },
+    "title": {
+      "translate": "exile_core.adv.landfall.basket"
+    },
+    "description": {
+      "translate": "exile_core.adv.landfall.basket.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "exile_core:basket",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/stump"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

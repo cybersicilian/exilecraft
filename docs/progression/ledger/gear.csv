@@ -278,7 +278,7 @@ exile_core,exile_core:lined_landfill,Lined Landfill,item,0,A landfill lined with
 exile_core,exile_core:nullium_bin,Nullium Bin,item,10,"A lined landfill bound with four Nullium dust and four obsidian, Engineering 70",exile:engineering_bench,engineering,70,keep,none,,"verb: unmakes garbage and tailings fed by hand or hopper; never fills, leaves no heap and no pollution (#1077, Store Act 10)"
 exile_core,exile_core:night_soil,Night Soil,item,0,"Emptied from a toilet, or left by penned livestock; composts fully",,,,keep,none,,#165 Act 0 camp
 exile_core,exile_core:rot,Rot,item,0,Food that spoils past its shelf life; composts,,,,keep,none,,#165 Act 0 camp
-exile_core,exile_core:stick_post,Stick Post,block,0,Sneak-use a stick on the ground,,,,keep,none,,"#165 Act 0 camp: placed in the world, not crafted"
+exile_core,exile_core:stick_post,Stick Post,block,0,Stand upright and use a stick on solid ground,,,,keep,none,,"#165 Act 0 camp: placed in the world, not crafted"
 exile_core,exile_core:stockpile_stake,Old Stockpile Stake,block,0,A stick post roped into a stockpile's corner,,,,keep,none,,"#165 Act 0 camp: placed in the world, not crafted"
 exile_core,exile_core:stockpile_pile,Pile,block,0,Items dropped inside a roped stockpile,,,,keep,none,,"#165 Act 0 camp: placed in the world, not crafted"
 exile_core,exile_core:charcoal_pile,Charcoal Pile,block,0,What a charcoal pit's logs become; broken for charcoal,,,,keep,none,,"#165 Act 0 camp: placed in the world, not crafted"

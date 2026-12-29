@@ -8,7 +8,7 @@
   "parent": "exile_core:landfall/fire",
   "display": {
     "icon": {
-      "id": "exile_core:hide_sack"
+      "id": "exile_core:raw_hide"
     },
     "title": {
       "translate": "exile_core.adv.landfall.hunt"
