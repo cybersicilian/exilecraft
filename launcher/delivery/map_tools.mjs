@@ -53,8 +53,12 @@ export function mapPanel(groups,options,icon,control){
         <div data-details></div><h3>Nearest Features</h3><div data-nearby></div>
       </section>
       <section data-pane="route" hidden>
-        <div class="distance"><strong></strong><span></span></div>
-        <p>Tap the map or a pin to add a stop. Legs are straight lines, including across unexplored ground.</p>
+        <div class="map-presets route-modes" role="group" aria-label="Walking Route">
+          <button data-walk="roads" aria-pressed="true">Prefer Roads</button>
+          <button data-walk="short" aria-pressed="false">Shortest Walk</button>
+        </div>
+        <div class="distance" role="status"><strong></strong><span></span></div>
+        <p class="route-info" aria-live="polite"></p>
         <div class="plan-actions"><button data-add>Add Centre</button>
           ${button("undo","Undo route change","data-undo","Undo")}${button("fit","Fit route","data-fit-plan")}
           ${button("show","Show route on map",'data-visible aria-pressed="true"')}

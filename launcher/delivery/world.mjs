@@ -1,3 +1,4 @@
+import {validWalking,routingClient} from "./map_routing.mjs";
 import {viewImage} from "./map_photos.mjs";
 import {websiteEnabled} from "./account.mjs";
 import {currentPlayers,validPlayers,playerBar,liveLifetime} from "./map_players.mjs";
@@ -11,7 +12,7 @@ import {almanac,live} from "./almanac.mjs";
 
 const key="world/current.json";
 const headers={"Cache-Control":"no-store","X-Content-Type-Options":"nosniff","Referrer-Policy":"no-referrer",
-  "X-Robots-Tag":"noindex, nofollow","Content-Security-Policy":"default-src 'none'; img-src 'self' https://textures.minecraft.net; style-src 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'"};
+  "X-Robots-Tag":"noindex, nofollow","Content-Security-Policy":"default-src 'none'; img-src 'self' https://textures.minecraft.net; style-src 'unsafe-inline'; script-src 'self'; worker-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'"};
 const empty=status=>new Response(null,{status,headers});
 const integer=(n,min=0,max=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(n)&&n>=min&&n<=max;
 const name=s=>typeof s==="string" && /^[\p{L}][\p{L} .’'–-]{0,71}$/u.test(s);
@@ -142,6 +143,7 @@ function validAtlas(a,sites) {
       if(Object.hasOwn(map,"layers")) fields.push("layers");
     }
     if(Object.hasOwn(map,"marks")) fields.push("marks");
+    if(Object.hasOwn(map,"walk")) fields.push("walk");
     if(!row(map,fields)) return false;
     if (!list(map.pins,sites.length,p=>{
       if (!Array.isArray(p)||p.length!==3||!integer(p[0],0,sites.length-1)||ids.has(p[0])) return false;
@@ -157,6 +159,7 @@ function validAtlas(a,sites) {
       else visible.set(x+","+z,ink);
       return /^[.E-h]+$/.test(ink) && /[E-h]/.test(ink);
     })) return false;
+    if(Object.hasOwn(map,"walk")&&!validWalking(map,visible)) return false;
     if(Object.hasOwn(map,"territory")&&!validTerritory(map)) return false;
     if(Object.hasOwn(map,"borders")&&!validBorders(map,visible)) return false;
     return !Object.hasOwn(map,"marks")||list(map.marks,256,m=>{
@@ -258,6 +261,7 @@ export async function world(req,env,path) {
   if(beadPaths.includes(path))return new Response(req.method==="HEAD"?null:beadImage(path),
     {headers:{...headers,"Content-Type":"image/png","Cache-Control":"public, max-age=86400"}});
   if (path==="/economy/explorer.js") return reply(explorer,"text/javascript");
+  if (path==="/world/routing.js") return reply(routingClient,"text/javascript");
   if (path==="/world/atlas.js") return reply(atlasClient,"text/javascript");
   if (path==="/world/live.js") return reply(websiteEnabled(env)?accountClient+live:live,"text/javascript");
   if(path==="/world/map.json"){

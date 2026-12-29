@@ -81,6 +81,7 @@ function control(action,title){
 export function atlas(s,directory,calendar){
   const {tiles=[],layers={},limited}=s.atlas??{};
   const maps={[surface]:tiles,...Object.fromEntries(Object.entries(layers).map(([id,m])=>[id,m.tiles]))};
+  const walk=Object.fromEntries(Object.entries({[surface]:s.atlas,...layers}).map(([id,m])=>[id,m?.walk??[]]));
   const options=Object.entries(globe).map(([id,{name,scale,parallel}])=>{
     const label=name+(scale===1?"":" · 1∶"+1/scale);
     const option=`<option data-scale="${scale}" data-name="${name}" value="${id}" ${id===surface?"selected":""}>${label}</option>`;
@@ -93,7 +94,7 @@ export function atlas(s,directory,calendar){
     })).join("");
   return `<section class="world-map" aria-label="World Map" id="atlas">
     <explorer-map>
-      <template>${JSON.stringify({maps,trade:tradeData(s,surface),borders:s.atlas?.borders??[],territory:s.atlas?.territory,dates:stops(s,calendar)})}</template>
+      <template>${JSON.stringify({maps,walk,trade:tradeData(s,surface),borders:s.atlas?.borders??[],territory:s.atlas?.territory,dates:stops(s,calendar)})}</template>
       <div class="chart">
       <div hidden>${extras}<i data-cart>${icon("cart")}</i><i data-star>${icon("star")}</i></div>
       <div class="edit-mark" hidden>
@@ -127,7 +128,7 @@ class ExplorerMap extends HTMLElement{
   connectedCallback(){
     if(!this.querySelector('canvas')) return;
     const q=s=>this.querySelector(s), view=q('.viewport'),canvas=q('canvas'),ctx=canvas.getContext('2d');
-    const {maps,borders,territory,dates,trade}=JSON.parse(q('template').content.textContent);
+    const {maps,walk,borders,territory,dates,trade}=JSON.parse(q('template').content.textContent);
     const surface='minecraft:overworld';
     let political,internal,areas;
     const keyRealm=q('.line-key span'),keyRegion=q('.line-key span+span');
@@ -221,9 +222,11 @@ class ExplorerMap extends HTMLElement{
     let tiles,places,boxes,all,summary,here;
     const read=()=>({tiles,places,areas,traffic,here});
     const go=(x,z)=>{following=state.auto=false;state.x=x;state.z=z;draw()};
-    const plan=mapPlan(q,view,state,{read,project,draw,go,pick,fit:b=>{
-      following=state.auto=false;fit(b);state.scale=Math.min(state.scale,6);
-    }});
+    const plan=mapPlan(q,view,state,{read,project,draw,go,pick,
+      survey:()=>({tiles:maps[state.layer]??[],walk:walk?.[state.layer]??[],roads:walkingRoads(trade,state.layer)}),
+      fit:b=>{
+        following=state.auto=false;fit(b);state.scale=Math.min(state.scale,6);
+      }});
     const tools=mapTools(q,view,state,{refresh:updateFilters,select,fit,draw,closeArea:()=>areas.close(false),read,plan});
     function openArea(u,v){
       if(tools.active)tools.show('',false);
@@ -566,7 +569,7 @@ class ExplorerMap extends HTMLElement{
       }
     }
     const observer=new ResizeObserver(resize);observer.observe(view);
-    this.dispose=()=>{menu.close();traffic.dispose();players.dispose();time.cancel();areas.dispose();observer.disconnect();cancelAnimationFrame(frame)};
+    this.dispose=()=>{plan.dispose();menu.close();traffic.dispose();players.dispose();time.cancel();areas.dispose();observer.disconnect();cancelAnimationFrame(frame)};
   }
   disconnectedCallback(){this.dispose?.()}
 }

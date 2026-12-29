@@ -54,12 +54,9 @@ assert.ok(!flag.flags.has("dot")&&village.flags.has("dot"));
 flag.x=390;
 placeLabels(context,pins,null,640,400);
 assert.ok(!flag.flags.has("dot")&&!village.flags.has("dot"));
-const {legs,terrainAt}=runInNewContext(planClient+"\n;({legs,terrainAt})",{});
-const trip=legs([[0,0],[3,4],[3,-6]]);
-assert.equal(trip.total,15);
-assert.equal(trip.segments[1].bearing,"SE");
-assert.equal(trip.segments[2].bearing,"N");
-assert.equal(legs([]).total,0);
+const {bearing,terrainAt}=runInNewContext(planClient+"\n;({bearing,terrainAt})",{});
+assert.equal(bearing([0,0],[3,4]),"SE");
+assert.equal(bearing([3,4],[3,-6]),"N");
 
 const sheet=decode([-4,8,2,".bJ."]),patch=decode([-4,8,1,".F.."]);
 for(const material of [2,8,0]){
@@ -73,4 +70,4 @@ assert.equal(terrainAt([sheet,patch],-3,8).kind,1);
 assert.equal(terrainAt([sheet,patch],-2,8).kind,8);
 assert.equal(terrainAt([sheet,patch],-4,10).step,2);
 assert.equal(terrainAt([sheet,patch],0,9),null);
-console.log("PASS terrain, focus views, fog, inspection, distance, bearings, map scale and symbol priority");
+console.log("PASS terrain, focus views, fog, inspection, bearings, map scale and symbol priority");

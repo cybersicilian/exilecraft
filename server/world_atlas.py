@@ -77,12 +77,12 @@ def sheet_tile(reference, data):
     return [x-64*step,z-64*step,step,pixels]
 
 
-# Keep only rendered pixels. Hash the sector payload, not a region's mtime, as
+# Keep rendered survey columns only. Hash the sector payload, not a region's mtime, as
 # neighboring chunks can change independently during a save.
 _rendered=OrderedDict()
 
 
-def read_chunk(world,cx,cz,decode,ceiling=False):
+def read_chunk(world,cx,cz,decode,ceiling=False,columns=None):
     # Same Anvil format as tools/worldgen/world_blocks.py, but read only the selected sector range.
     path=world/'region'/f'r.{cx>>5}.{cz>>5}.mca'
     if path.is_symlink() or not path.is_file():
@@ -102,7 +102,9 @@ def read_chunk(world,cx,cz,decode,ceiling=False):
     key=ceiling,cx,cz,kind,blake2s(raw).digest()
     if key in _rendered:
         _rendered.move_to_end(key)
-        return _rendered[key]
+        pixels,ground=_rendered[key]
+        if columns is not None: columns[cx,cz]=ground
+        return pixels
     if kind!=3:
         stream=zlib.decompressobj(31 if kind==1 else 15)
         raw=stream.decompress(raw,8<<20)
@@ -112,8 +114,10 @@ def read_chunk(world,cx,cz,decode,ceiling=False):
     if ((chunk.get('xPos'),chunk.get('zPos'))!=(cx,cz)
             or chunk.get('Status') not in ('minecraft:full','full')):
         return None
-    pixels=surface(chunk,ceiling)
-    _rendered[key]=pixels
+    ground=[]
+    pixels=surface(chunk,ceiling,ground)
+    if columns is not None: columns[cx,cz]=ground
+    _rendered[key]=pixels,ground
     if len(_rendered)>MAX_TILES:
         _rendered.popitem(last=False)
     return pixels
@@ -133,24 +137,38 @@ def material(name):
     return 5
 
 
-def surface(chunk,ceiling=False):
+def path_block(name):
+    # The stock RoadSurfaces families. Plain stone and gravel are not roads.
+    return (name=='minecraft:dirt_path' or
+            name.startswith('mcwpaths:') and name.endswith(('_path_block','_paving','_flagstone')) or
+            name.startswith('stoneworks:') and name.endswith('_pavers'))
+
+
+def surface(chunk,ceiling=False,ground=None):
     """Top material, or the first floor below a roof as in CaveFloor. No block IDs, interiors, ores, entities or structure starts."""
     ink=[0]*256
     heights=[None]*256
+    flags=bytearray(256)
+    clearance=[0]*256
     left=256
     roof=[False]*256
     opened=[not ceiling]*256
     previous=None
     for section in sorted(chunk['sections'],key=lambda s:s['Y'],reverse=True):
         states=section.get('block_states',{})
-        palette=[material(p['Name']) for p in states.get('palette',[])]
+        names=[p['Name'] for p in states.get('palette',[])]
+        palette=[material(name) for name in names]
+        paths=[path_block(name) for name in names]
         if ceiling:
             # Empty or omitted air sections count only after we passed a roof.
             if previous is not None and previous-section['Y']>1:
                 opened=roof.copy()
+                clearance=[16]*256
             previous=section['Y']
         if not any(palette):
-            if ceiling: opened=roof.copy()
+            if ceiling:
+                opened=roof.copy()
+                clearance=[16]*256
             continue
         words=states.get('data',[])
         bits=max(4,(len(palette)-1).bit_length())
@@ -161,12 +179,16 @@ def surface(chunk,ceiling=False):
                 idx=y*256+i
                 offset=(words[idx//per]>>(idx%per*bits))&mask if len(palette)>1 else 0
                 if not palette[offset]:
-                    if ceiling and roof[i]: opened[i]=True
+                    if ceiling and roof[i]:
+                        opened[i]=True
+                        clearance[i]+=1
                 elif not opened[i]:
                     roof[i]=True
                 else:
                     ink[i]=palette[offset]
                     heights[i]=16*section['Y']+y
+                    if paths[offset]: flags[i]|=16
+                    if ceiling and clearance[i]<2: flags[i]|=32
                     left-=1
                     break
         if not left: break
@@ -181,7 +203,48 @@ def surface(chunk,ceiling=False):
         slope=2*h-(north if north is not None else h)-(west if west is not None else h)
         shade=2 if slope>0 else 3 if slope<-2 else 0 if slope<0 else 1
         result.append(chr(65+m*4+shade))
+    if ground is not None: ground.extend((heights,flags))
     return ''.join(result)
+
+
+# Bits 0–1 and 2–3 compare this surface to its west and north neighbours.
+# 0 level, 1 up, 2 down, 3 too steep. Never compare across unreported columns.
+WALK='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'
+
+def walking_cells(columns,cx,cz):
+    heights,flags=columns[cx,cz]
+    west=columns.get((cx-1,cz))
+    north=columns.get((cx,cz-1))
+    def edge(h,other):
+        if other is None or h==other: return 0
+        return 1 if h==other+1 else 2 if h==other-1 else 3
+    out=[]
+    for i,h in enumerate(heights):
+        if h is None:
+            out.append('A')
+            continue
+        w=heights[i-1] if i%16 else west[0][i+15] if west else None
+        n=heights[i-16] if i>=16 else north[0][i+240] if north else None
+        out.append(WALK[flags[i]|edge(h,w)|(edge(h,n)<<2)])
+    return ''.join(out)
+
+
+def add_walking(report,surveys):
+    # Reserve space for skins and the final upload. Terrain and trade take priority.
+    left=3500000-len(json.dumps(report,separators=(',',':')).encode())
+    atlas=report['atlas']
+    for dim,layer in [(OVERWORLD,atlas),*atlas.get('layers',{}).items()]:
+        columns=surveys.get(dim,{})
+        rows=[]
+        left-=12
+        for i,(x,z,_,ink) in enumerate(layer['tiles']):
+            if len(ink)!=256 or (x//16,z//16) not in columns: continue
+            if left<270: break
+            cells=walking_cells(columns,x//16,z//16)
+            if cells=='A'*256: cells='A'
+            rows.append([i,cells])
+            left-=len(cells)+12
+        if rows: layer['walk']=rows
 
 
 def minimum_view(centres):
@@ -257,7 +320,7 @@ class Exploration:
             json.dump(dict(world=identity,cells=sorted(self.chunks)),out)
         os.replace(out.name,file)
 
-    def render(self,world,listed,read,decode):
+    def render(self,world,listed,read,decode,surveys=None):
         maps={dim:dict(tiles=[],pins=[]) for dim in ROOTS}
         for index,ident in enumerate(listed):
             if ident in self.pins:
@@ -292,7 +355,8 @@ class Exploration:
                 break
             if dim not in roots: continue
             try:
-                pixels=read_chunk(roots[dim],x,z,decode,dim in self.ceilings)
+                columns=None if surveys is None else surveys.setdefault(dim,{})
+                pixels=read_chunk(roots[dim],x,z,decode,dim in self.ceilings,columns)
                 if pixels and pixels.strip('.'):
                     maps[dim]['tiles'].append([16*x,16*z,1,pixels])
             except errors:

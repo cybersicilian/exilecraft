@@ -249,6 +249,9 @@ body:has(.expanded){overflow:hidden}
 .layer-row button[data-filter][aria-pressed=true] svg:first-child{color:var(--sky)}
 .map-pin:not(:hover,:focus-visible,.active){opacity:var(--pin-alpha,1)}
 .wagons{opacity:var(--opacity-Trade,1)}
+.map-panel .route-modes{grid-template-columns:1fr 1fr;margin-top:10px}
+.map-panel .route-info{line-height:1.4;margin-top:6px}
+.plan-list .gap,.map-panel .route-info.gap{color:#ffc2a4}
 .map-panel .distance{justify-content:space-between;border-block:1px solid var(--rule);margin-top:8px;padding:10px 0}
 .distance strong{font-size:22px;color:var(--sky)}
 .distance span,.plan-list small,[data-nearby] small{color:var(--dim);font-weight:500;font-size:12px}

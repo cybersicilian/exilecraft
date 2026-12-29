@@ -132,7 +132,7 @@ export default {
       catch { return response(503); }
     }
     if (publicHost && env.IDENTITY_MODE==="launcher" &&
-        [...viewPaths,...beadPaths,"/economy","/economy/","/economy/explorer.js","/world","/world/","/world/live.js","/world/atlas.js","/world/snapshot.json","/world/map.json","/world/caravans","/v1/world/caravans","/world/players","/v1/world/players","/v1/world/snapshot"].includes(url.pathname)) {
+        [...viewPaths,...beadPaths,"/economy","/economy/","/economy/explorer.js","/world","/world/","/world/live.js","/world/atlas.js","/world/routing.js","/world/snapshot.json","/world/map.json","/world/caravans","/v1/world/caravans","/world/players","/v1/world/players","/v1/world/snapshot"].includes(url.pathname)) {
       try { return await world(request,env,url.pathname); }
       catch { return response(503); }
     }

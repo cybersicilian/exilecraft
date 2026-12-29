@@ -24,7 +24,7 @@ if not Path(__file__).with_name('templates.py').exists():
 from templates import read_nbt
 from world_economy import add_economy
 from world_traffic import Traffic, publish_traffic
-from world_atlas import ROOTS, Exploration, minimum_view, overlays, borders, label
+from world_atlas import ROOTS, Exploration, minimum_view, overlays, borders, label, add_walking
 
 LIMIT = 32 * 1024 * 1024
 # Only fixed descriptions. Never publish raw notes, personal names, coordinates or arbitrary arguments.
@@ -267,7 +267,8 @@ def snapshot(world, online, names=None, traffic=None, previous=None):
         # The game's union is already masked per player. Never expand it a second time.
         atlas.visit_log(discoveries['visited'])
         atlas.visit_layers(discoveries.get('visitedLayers',{}))
-    geography=atlas.render(world,[ident for ident,_ in sites[:250]],read,read_nbt)
+    surveys={}
+    geography=atlas.render(world,[ident for ident,_ in sites[:250]],read,read_nbt,surveys)
     overlays(geography,saved)
     discovered={key:places[key] for key,_ in sites if key in places}
     borders(geography,saved('exile_legends_atlas_borders'),discovered)
@@ -288,6 +289,7 @@ def snapshot(world, online, names=None, traffic=None, previous=None):
             traffic.attach(report, saved('exile_commons_settlements').get('links', []),previous)
         except (KeyError,TypeError,ValueError,AttributeError,struct.error):
             print('Trade overlay skipped: invalid road data',flush=True)
+    add_walking(report,surveys)
     return report
 
 

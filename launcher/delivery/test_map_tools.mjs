@@ -1,16 +1,17 @@
 // Run with Playwright installed, or set PLAYWRIGHT_MODULE to its index.mjs.
 import assert from 'node:assert/strict';
+import {routingClient} from './map_routing.mjs';
 import {almanac,live} from './almanac.mjs';
 import {atlasClient,surface} from './atlas.mjs';
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
-const terrain=[[-16,0,1,'J'.repeat(256)],[0,0,1,'b'.repeat(256)]];
+const terrain=[[-16,0,1,'F'.repeat(256)],[0,0,1,'F'.repeat(256)]];
 const report={
   updated:Date.now()/1000,saved:1,day:1,date:0,minute:800,weather:'Clear',distance:1250,online:[0,8],
   totals:[2,0,0],sites:[{name:'Salt Bay',kind:'Village',day:0},{name:'Mill',kind:'Village',day:0}],events:[],items:[],
   economy:{markets:[0,1].map(site=>({site,layer:surface,tile:site})),
-    routes:[{a:0,b:1,kind:'trail',length:16,capacity:8,open:true}]},
-  trade:{survey:'abc123',runs:[[0,[-9,8,7,8]]]},
-  atlas:{tiles:terrain,pins:[[0,-9,8],[1,7,8]],territory:{areas:[['Salt Bay','Kingdom of Salt','House Flint',14]],tiles:[[0,256],[1,256]]}}
+    routes:[{a:0,b:1,kind:'road',length:16,capacity:8,open:true}]},
+  trade:{survey:'abc123',runs:[[0,[-9,8,-9,5,7,5,7,8]]]},
+  atlas:{tiles:terrain,walk:[[0,"A"],[1,"A"]],pins:[[0,-9,8],[1,7,8]],territory:{areas:[['Salt Bay','Kingdom of Salt','House Flint',14]],tiles:[[0,256],[1,256]]}}
 };
 const html=almanac(report);
 const browser=await chromium.launch({timeout:90000,channel:process.env.CHROME_CHANNEL||undefined});
@@ -22,6 +23,7 @@ try{
     page.on('pageerror',e=>{errors.push(e);console.error(e)});
     await page.route('**/*',route=>{
       const path=new URL(route.request().url()).pathname;
+      if(path==='/world/routing.js')return route.fulfill({contentType:'text/javascript',body:routingClient});
       if(path==='/world')return route.fulfill({contentType:'text/html',body:html});
       if(path==='/world/atlas.js'||path==='/world/live.js')return route.fulfill({
         contentType:'text/javascript',body:path.endsWith('atlas.js')?atlasClient:live
@@ -32,7 +34,10 @@ try{
     const q=s=>page.locator(s);
     const press=async s=>mobile?q(s).tap():q(s).click();
     const pressed=s=>q(s).getAttribute('aria-pressed');
-    const distance=()=>q('.distance strong').innerText();
+    const distance=async()=>{
+      await page.waitForFunction(()=>document.querySelector('.distance strong').textContent!=='Routing…');
+      return q('.distance strong').innerText();
+    };
     const dimension=id=>q('.map-panel select').selectOption(id);
     const dock=await q('.map-dock').boundingBox(),view=await q('.viewport').boundingBox();
     assert(dock.y>=view.y+view.height-1);
@@ -56,6 +61,9 @@ try{
     assert.match(await q('[data-details]').innerText(),/House Flint/);
     await press('[data-to-route]');
     await press('.map-pin[aria-label="Locate Mill"]');
+    assert(parseFloat(await distance())>16);
+    assert.match(await q('.route-info').innerText(),/% on roads/);
+    await press('[data-walk=short]');
     assert.equal(await distance(),'16 blocks');
     await press('[data-fit-plan]');
     await press('[data-visible]');
@@ -65,6 +73,11 @@ try{
     await press('[data-undo]');
     await dimension('minecraft:the_nether');
     assert.equal(await distance(),'0 blocks');
+    await press('[data-add]');
+    await q('.viewport').press('ArrowRight');
+    await press('[data-add]');
+    assert.equal(await distance(),'Incomplete');
+    assert.match(await q('.plan-list').innerText(),/Unsurveyed stop/);
     await dimension(surface);
     assert.equal(await distance(),'16 blocks');
     assert.match(await q('.plan-list').innerText(),/Salt Bay/);
@@ -75,6 +88,7 @@ try{
     assert.equal(await q('[data-opacity=Villages]').inputValue(),'100');
     await press('button[data-tool=route]');
     assert.equal(await distance(),'16 blocks');
+    assert.equal(await pressed('[data-walk=short]'),'true');
     await q('.viewport').press('Escape');
     assert(await q('.map-panel').isHidden());
     assert.deepEqual(errors,[]);

@@ -148,6 +148,13 @@ def check(path):
                     dict(layers={dim:layer|dict(tiles=[[0,0,1,'<'*256]])}),
                     dict(layers={dim:layer|dict(tiles=tiles*4096)}),dict(layers=[])]:
             assert send(layered|bad)==400
+        routing=anon.get(site+'/world/routing.js')
+        assert routing.status_code==200 and 'walkingMap' in routing.text and 'javascript' in routing.headers['Content-Type']
+        assert send(layered|dict(walk=[[0,'Q'+'A'*255]]))==204
+        assert send(layered|dict(layers={dim:layer|dict(walk=[[0,'A']])}))==204
+        for invalid in [[[1,'A']],[[0,'A'],[0,'A']],[[0,'Q']],[[0,'A'*255+'Q']],
+                        [[0,'B'+'A'*255]],[[0,'<'*256]],[[0,'A','private']]]:
+            assert send(layered|dict(walk=invalid))==400
         assert send(layered)==204
         assert anon.get(snapshot).json()['atlas']==layered
         html=anon.get(site+'/world').text
@@ -255,6 +262,7 @@ def check(path):
         assert 'aria-label="Playback speed"' in html
         assert 'Major events by survey' in html and 'House Flint → House New' in html
         subprocess.run(['node','test_map_cartography.mjs'],cwd=Path(__file__).parent,check=True)
+        subprocess.run(['node','test_map_routing.mjs'],cwd=Path(__file__).parent,check=True)
         subprocess.run(['node','test_map_events.mjs'],cwd=Path(__file__).parent,check=True)
         subprocess.run(['node','test_map_playback.mjs'],cwd=Path(__file__).parent,check=True)
         subprocess.run(['node','test_map_trade.mjs'],cwd=Path(__file__).parent,check=True)
