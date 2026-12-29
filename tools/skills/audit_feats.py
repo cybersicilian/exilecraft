@@ -10,6 +10,7 @@ import re
 from pathlib import Path
 
 from check_perks import DATA, ROOT
+from check_pool import active_feats
 
 # Keep string literals intact while discarding both kinds of Java comments.
 JAVA_TOKEN = re.compile(r'"(?:\\.|[^"\\])*"|/\*.*?\*/|//[^\n]*', re.S)
@@ -34,12 +35,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--missing', action='store_true')
     args = parser.parse_args()
-    feats = json.loads((DATA / 'feats/feats.json').read_text())['feats']
+    feats = [f for f in active_feats(DATA) if not f.get('knack')]
     effects = json.loads((DATA / 'characters/feats.json').read_text())['feats']
     paths = [*ROOT.glob('mods/*/src/main/java/**/*.java'), *ROOT.glob('libs/*/src/main/java/**/*.java')]
     sources = {str(p.relative_to(ROOT)): p.read_text(encoding='utf-8', errors='ignore')
                for p in paths if not p.name.endswith('GameTest.java')}
     rows = audit(feats, effects, sources)
+    # A verb declaration only routes ownership. Check for a production implementation too.
+    production = set().union(*(literals(source) for source in sources.values()))
+    unwired = [v for row in effects.values() for v in row.get('verbs', []) if f'"{v}"' not in production]
+    for verb in unwired:
+        print(f'Missing production reference for {verb}')
     for feat_id, effect, refs in rows:
         if args.missing and (effect or refs):
             continue
@@ -48,7 +54,7 @@ def main():
             print(f'  {ref}')
     missing = sum(not effect and not refs for _, effect, refs in rows)
     print(f'{len(rows)} feats; {missing} without effect rows or literal references; behavior requires review')
-    return int(bool(missing))
+    return int(bool(missing or unwired))
 
 
 if __name__ == '__main__':

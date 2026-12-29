@@ -1,0 +1,300 @@
+package com.cybersicilian.exile_core.skills;
+
+import com.cybersicilian.exile_core.company.Fellows;
+import java.util.*;
+import net.minecraft.core.*;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.*;
+import net.minecraft.tags.*;
+import net.minecraft.world.effect.*;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.animal.*;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.projectile.*;
+import net.minecraft.world.item.*;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.phys.*;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.living.*;
+import net.neoforged.neoforge.event.entity.player.*;
+import static com.cybersicilian.exile_core.skills.PerkAction.*;
+import com.cybersicilian.exile_core.body.BodyTemperature;
+import com.cybersicilian.exile_core.lockpick.Locks;
+import static com.cybersicilian.exile_core.skills.FeatKit.*;
+import com.cybersicilian.exile_core.world.weather.Sky;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.FluidTags;
+import net.neoforged.neoforge.event.level.BlockEvent;
+
+final class FeatWild {
+    static void init() {
+        ServerPerkTicks.add(e -> tick((ServerPlayer) e.getEntity()));
+        NeoForge.EVENT_BUS.addListener(FeatWild::hit);
+        NeoForge.EVENT_BUS.addListener(FeatWild::touch);
+        NeoForge.EVENT_BUS.addListener(FeatWild::grow);
+        NeoForge.EVENT_BUS.addListener((LivingDropsEvent e) -> {
+            if (!(e.getEntity() instanceof Mob bird) || !FieldAnimals.bird(bird)
+                    || near(bird, ServerPlayer.class, 32).stream().noneMatch(p -> feat(p, "feather_reader")))
+                return;
+            for (ItemEntity d : e.getDrops())
+                if (d.getItem().is(Items.FEATHER) && e.getEntity() instanceof Mob m && FieldAnimals.bird(m))
+                    mark(d.getItem(), "bird", kind(m));
+        });
+        act("ice_fisher", "Open ice with a tool, then stay beside the hole.",
+                c -> c.edit() && c.s.is(Blocks.ICE) && c.h.isDamageableItem(), c -> {
+                    if (!c.p.gameMode.destroyBlock(c.b))
+                        return false;
+                    pin(c.p, "hole", c.b);
+                    return true;
+                });
+        act("icicle", "Snap a dagger from hanging ice.",
+                c -> c.edit() && (c.at(".*icicle.*") || c.face == Direction.DOWN && c.s.is(BlockTags.ICE)), c -> {
+                    if (!c.p.gameMode.destroyBlock(c.b))
+                        return false;
+                    ItemStack i = named(Items.PRISMARINE_SHARD, "Icicle");
+                    mark(i, "ice", Long.toString(c.now + 1200));
+                    give(c.p, i);
+                    return true;
+                });
+        act("warm_hands", "Thaw the edge of ice, a frozen pipe or a lock.",
+                c
+                -> c.edit() && c.h.isEmpty()
+                        && (c.s.is(Blocks.ICE) || c.s.is(Blocks.FROSTED_ICE) || c.at(".*(pipe|lock).*")
+                                || Locks.at(c.l, c.b).isPresent()),
+                c -> {
+                    if (c.s.is(BlockTags.ICE))
+                        return c.l.setBlockAndUpdate(c.b, Blocks.WATER.defaultBlockState());
+                    for (var side : Direction.values()) {
+                        var b = c.b.relative(side);
+                        if (c.l.getBlockState(b).is(Blocks.ICE) && allowed(c.p, b))
+                            return c.l.setBlockAndUpdate(b, Blocks.WATER.defaultBlockState());
+                    }
+                    return FieldMarks.place(c, "thawed", 0, 2400);
+                });
+        act("puddle_reader", "Look down into a puddle.",
+                c
+                -> c.p.getXRot() > 30
+                        && (c.p.isInWater() || Sky.wetFromSky(c.l, c.b) || !c.s.getFluidState().isEmpty()),
+                c -> {
+                    for (var m : near(c.p, LivingEntity.class, 10))
+                        if (m != c.p && m.position().subtract(c.p.position()).dot(c.p.getLookAngle()) < 0)
+                            return c.say(label(m));
+                    return c.say("Clear");
+                });
+        act("mud_reader", "Read mud for the last rainfall.",
+                c
+                -> c.at(".*mud.*|dirt"),
+                c
+                -> c.say(c.data.contains("lastRain") ? (c.now - c.data.getLong("lastRain")) / 1000 + " h"
+                                                     : "Dry since you arrived"));
+        act("wind_reader", "Feel the wind.", c -> true, c -> {
+            Vec3 v = Sky.wind(c.l, c.b);
+            if (v.lengthSqr() < .0001)
+                return c.say("Calm");
+            point(c.p, BlockPos.containing(c.p.position().add(v.normalize().scale(8))));
+            return c.say(Direction.getNearest(v.x, v.y, v.z).getName());
+        });
+        act("kite_flyer", "Fly wool with an off-hand string in a breeze.",
+                c -> c.h.is(ItemTags.WOOL) && c.o.is(Items.STRING) && Sky.breeze(c.l, c.b) > 0, c -> {
+                    start(c.p, "kite", 1200);
+                    return true;
+                });
+        act("leaf_boat", "Launch a leaf on water.",
+                c
+                -> c.h.is(ItemTags.LEAVES) && c.p.pick(5, 1, true) instanceof BlockHitResult hit
+                        && c.l.getFluidState(hit.getBlockPos()).is(FluidTags.WATER),
+                c -> {
+                    BlockPos b = ((BlockHitResult) c.p.pick(5, 1, true)).getBlockPos();
+                    ItemEntity leaf = new ItemEntity(c.l, b.getX() + .5, b.getY() + .8, b.getZ() + .5, c.h.split(1));
+                    leaf.setDeltaMovement(c.l.getFluidState(b).getFlow(c.l, b));
+                    leaf.setGlowingTag(true);
+                    return c.l.addFreshEntity(leaf);
+                });
+        act("stream_leaper", "Step across a narrow stream.",
+                c
+                -> c.p.onGround()
+                        && c.l.getFluidState(c.p.blockPosition().relative(c.p.getDirection()).below())
+                                .is(FluidTags.WATER),
+                c -> {
+                    for (int i = 2; i <= 5; i++) {
+                        BlockPos b = c.p.blockPosition().relative(c.p.getDirection(), i);
+                        if (c.l.getBlockState(b.below()).isSolid()) {
+                            push(c.p,
+                                    Vec3.atLowerCornerOf(c.p.getDirection().getNormal()).scale(i * .14).add(0, .32, 0));
+                            return true;
+                        }
+                        if (c.l.getFluidState(b.below()).isEmpty())
+                            break;
+                    }
+                    return false;
+                });
+        act("rope_swing", "Swing from a hanging rope or vine.", c -> vine(c) && c.l.isEmptyBlock(c.b.below()), c -> {
+            push(c.p, c.p.getLookAngle().scale(.87).add(0, .48, 0));
+            c.p.fallDistance = 0;
+            return true;
+        });
+        act("vine_sense", "Test a vine’s support.",
+                c
+                -> vine(c),
+                c
+                -> c.say(c.l.getBlockState(c.b.above()).isAir() && c.l.isEmptyBlock(c.b.relative(c.face.getOpposite()))
+                                ? "Loose"
+                                : "Firm"));
+        act("nettle_hand", "Pick nettles with a bare hand.",
+                c
+                -> c.edit() && c.h.isEmpty() && c.at(".*nettle.*|sweet_berry_bush"),
+                c -> c.p.gameMode.destroyBlock(c.b));
+        act("thorn_reader", "Look for a gap in thorns.", c -> c.at(".*(thorn|bramble|berry_bush|cactus).*"), c -> {
+            for (BlockPos b : BlockPos.withinManhattan(c.b, 5, 1, 5))
+                if (c.l.isEmptyBlock(b) && c.l.isEmptyBlock(b.above()) && c.l.getBlockState(b.below()).isSolid())
+                    return guide(c.p, b.immutable());
+            return false;
+        });
+        act("moss_reader", "Read north on a tree trunk.", c -> c.s.is(BlockTags.LOGS), c -> {
+            point(c.p, c.b.north(6));
+            return c.say("↑ N");
+        });
+        act("ring_counter", "Count a stump’s rings.", c -> c.s.is(BlockTags.LOGS), c -> {
+            int logs = BlockSense.near(c.l, c.b, 4, s -> s.is(c.s.getBlock()), 64).size();
+            return c.say(Math.max(1, logs) + " growth rings");
+        });
+        act("sap_taster", "Taste a tree’s sap.",
+                c -> c.s.is(BlockTags.LOGS), c -> c.say(c.at(".*(maple|birch|oak).*") ? "Sweet · syrup" : "Bitter"));
+        act("seed_memory", "Identify a seed.",
+                c
+                -> seed(c.h),
+                c -> c.say(c.h.getItem() instanceof BlockItem i ? i.getBlock().getName().getString() : label(c.h)));
+        act("root_finder", "Look for roots in the soil.",
+                c
+                -> c.s.is(BlockTags.DIRT) || c.s.is(Blocks.FARMLAND),
+                c -> guide(c.p, find(c.p, 14, s -> name(s).matches(".*(carrot|potato|beetroot|tuber|root).*"))));
+        act("berry_stain", "Stain your fingers with berries.", c -> c.h.is(Items.SWEET_BERRIES), c -> {
+            c.h.shrink(1);
+            start(c.p, "stain", 2400);
+            return true;
+        });
+        act("worm_charmer", "Stamp the soil for bait.", c -> c.p.getBlockStateOn().is(BlockTags.DIRT), c -> {
+            if (!ready(c.p, "worms", 600))
+                return false;
+            give(c.p,
+                    new ItemStack(BuiltInRegistries.ITEM.getOptional(ResourceLocation.parse("tide:bait"))
+                                    .orElse(Items.STRING)));
+            sound(c.p, SoundEvents.ROOTED_DIRT_BREAK, 1);
+            return true;
+        });
+        act("cricket_count", "Count crickets on a clear night.",
+                c
+                -> night(c.p) && !Sky.rainingNear(c.l, c.b),
+                c -> c.say(Math.round(10 + 18 * c.l.getBiome(c.b).value().getBaseTemperature()) + " °C"));
+        act("bird_clock", "Listen to birdsong.",
+                c -> near(c.p, Mob.class, 24).stream().anyMatch(FieldAnimals::bird), c -> c.say(hour(c.p)));
+        act("feather_reader", "Read a feather.",
+                c
+                -> c.hand(".*feather.*"),
+                c
+                -> c.say(marked(c.h, "bird")            ? read(c.h, "bird")
+                                : c.h.is(Items.FEATHER) ? "Chicken"
+                                                        : label(c.h)));
+    }
+    static boolean seed(ItemStack s) {
+        return is(s, ".*(seeds?|acorn|sapling)$");
+    }
+    static boolean vine(PerkAction c) {
+        return c.at(".*(vine|rope).*");
+    }
+    static void hit(LivingIncomingDamageEvent e) {
+        if (e.getSource().getEntity() instanceof ServerPlayer p && e.getSource().getDirectEntity() == p
+                && marked(p.getMainHandItem(), "ice")) {
+            e.setAmount(e.getAmount() + 5);
+            p.getMainHandItem().shrink(1);
+        }
+        if (e.getEntity() instanceof ServerPlayer p && any(p, "burr_proof", "nettle_hand")
+                && e.getSource().is(DamageTypes.SWEET_BERRY_BUSH))
+            e.setCanceled(true);
+    }
+    static void touch(PlayerInteractEvent.RightClickBlock e) {
+        if (!(e.getEntity() instanceof ServerPlayer p))
+            return;
+        if (active(p, "stain"))
+            pin(p, "berry" + (p.tickCount % 8), e.getPos());
+        if (feat(p, "green_thumbprint") && seed(e.getItemStack())
+                || feat(p, "acorn_pocket") && e.getItemStack().is(stateSeed(p)) && active(p, "sprout")) {
+            pin(p, "seed", e.getPos().above());
+            start(p, "planting", 10);
+        }
+    }
+    static Item stateSeed(ServerPlayer p) {
+        String id = state(p).getString("seedType");
+        return id.isEmpty() ? Items.AIR : BuiltInRegistries.ITEM.get(ResourceLocation.parse(id));
+    }
+    static void grow(BlockEvent.EntityPlaceEvent e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || !active(p, "planting") || !e.getPos().equals(pin(p, "seed")))
+            return;
+        start(p, "planting", 0);
+        start(p, "sprout", 0);
+        state(p).remove("seedTime");
+        pin(p, "growing", e.getPos());
+        start(p, "nurture", 5);
+    }
+    static void tick(ServerPlayer p) {
+        var l = p.serverLevel();
+        var d = state(p);
+        if (active(p, "nurture")) {
+            start(p, "nurture", 0);
+            var b = pin(p, "growing");
+            if (b != null && allowed(p, b) && l.getBlockState(b).getBlock() instanceof BonemealableBlock crop
+                    && crop.isValidBonemealTarget(l, b, l.getBlockState(b)))
+                crop.performBonemeal(l, l.random, b, l.getBlockState(b));
+        }
+        if (p.tickCount % 20 != 0)
+            return;
+        for (ItemStack held : p.getHandSlots())
+            if (held.is(Items.PRISMARINE_SHARD) && marked(held, "ice")) {
+                long end;
+                try {
+                    end = Long.parseLong(read(held, "ice"));
+                } catch (NumberFormatException ignored) {
+                    continue;
+                }
+                if (feat(p, "cold_hands"))
+                    mark(held, "ice", Long.toString(Math.max(end + 20, l.getGameTime() + 20)));
+                else if (l.getGameTime() >= end && !FeatLight.cold(p))
+                    held.shrink(1);
+            }
+        if (feat(p, "mud_reader") && Sky.rainingNear(l, p.blockPosition()))
+            d.putLong("lastRain", l.getGameTime());
+        if (feat(p, "ice_fisher") && still(p) && close(p, pin(p, "hole"), 5)) {
+            var b = pin(p, "hole");
+            if (allowed(p, b) && l.getBlockState(b).is(Blocks.ICE))
+                l.setBlockAndUpdate(b, Blocks.WATER.defaultBlockState());
+        }
+        if (feat(p, "snow_cave") && !l.canSeeSky(p.blockPosition()) && find(p, 3, s -> s.is(BlockTags.SNOW)) != null)
+            BodyTemperature.warmFor(p, 80);
+        if (feat(p, "cold_hands") && p.isHolding(i -> is(i, ".*(ice|snowball|icicle).*")))
+            BodyTemperature.coolFor(p, 60);
+        if (active(p, "kite"))
+            for (var q : Fellows.partyNear(p, p.position(), 96))
+                if (q != p)
+                    point(q, p.blockPosition().above(8));
+        if (feat(p, "berry_stain"))
+            for (int i = 0; i < 8; i++) {
+                var b = pin(p, "berry" + i);
+                if (close(p, b, 12))
+                    point(p, b);
+            }
+        if (feat(p, "acorn_pocket")) {
+            var stack = p.getInventory().items.stream().filter(FeatWild::seed).findFirst().orElse(ItemStack.EMPTY);
+            if (stack.isEmpty() || !stack.is(stateSeed(p))) {
+                d.remove("seedTime");
+                d.remove("sprout");
+                d.putString(
+                        "seedType", stack.isEmpty() ? "" : BuiltInRegistries.ITEM.getKey(stack.getItem()).toString());
+            } else if (!d.contains("seedTime"))
+                start(p, "seedTime", 7 * 24000);
+            else if (!active(p, "seedTime"))
+                start(p, "sprout", 40);
+        }
+    }
+}

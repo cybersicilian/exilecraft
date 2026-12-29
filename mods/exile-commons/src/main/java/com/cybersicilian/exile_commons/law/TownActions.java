@@ -51,6 +51,18 @@ final class TownActions implements FieldSociety.Town {
                 var who=other(p,m);
                 yield who==null?"":p.serverLevel().getEntity(who.id).getName().getString()+" · "+who.likesKey();
             }
+            case "town" -> s.name;
+            case "nextTown" -> {
+                double best=Double.POSITIVE_INFINITY;
+                String name="";
+                for(var other:SettlementData.get(p.server).towns()){
+                    if(other==town||!other.dimension.equals(town.dimension))continue;
+                    double d=other.center.distSqr(town.center);
+                    if(d<best){best=d;name=other.settlement.name;}
+                }
+                yield name;
+            }
+            case "tomorrow" -> s.name+" · "+s.guards+" guards on the watch";
             case "road" -> s.name+" · "+s.guards+" guards · "+Math.round(s.safety)+"% safe";
             default -> s.name+" · "+s.people.size()+" residents · "+s.freeBeds+" free beds · "+s.guards+" guards";
         };

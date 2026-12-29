@@ -1,5 +1,14 @@
 # Design calls from the progression ledger
 
+## Character feats (2026-12-28, #3461)
+
+Creation and level-up use the same feat IDs. All 356 are available. The 30 knacks stay level-up only. The 284 additions have the ordinary one-point creation cost. `characters/feats.json` grants the verbs, `trait_groups.json` assigns their creation rows and the written sprite table supplies the icons. The client shows these same icons beside actions. Scroll or use the two arrows to change pages.
+
+- Hold **Alt + Use** to see actions for the current target and equipment. Passive effects run on their game events. Hold **Alt + Pick Block** for Owl Neck. Sneak to squeeze through a gap with Small Frame. Sleepwalker leaves bed at night. The sleep vote counts rest in place, in a boat or on horseback.
+- Both characters choose Trusted Hand, Common Purse, Twin Speech or Blood Oath on each other. The server checks the party and character IDs. Sneak and select the sharing action to revoke. A trusted transfer moves one selected item. Common Purse draws the shortfall within 16 blocks. A rider signals consent by crouching. Key Bender consumes a key or lockpick for a short pass on a town lock. Player locks still require permission.
+- World cues use available systems. The tide is a local twice-daily estimate. Eclipse Eye uses new-moon midday. Weather, biome and local time drive the other sky signs. Tree rings estimate growth from nearby wood. Camel uses heat and stamina. Small wildlife without a dedicated creature uses local animals, sounds, navigation cues or gifts. Contortionist conceals the character beside the container. Third Time Lucky tracks dice and lock pins separately. Recent tracks and deaths have bounded, session-local histories. Tracks are sampled only in levels with someone who can read them.
+- Keep `FeatKit`, the `Feat*` action descriptions, written feat text and trial list together. Check `audit_feats.py --missing`, `check_traits.py`, `check_combinations.py`, `check_pool.py --strict` and `skill_icons.py --check`. Static references and codecs cannot establish gameplay. Run `perk_verbs` and [creation trials](../creation-playtests.md#boons) on the next paired build. Check movement prediction and lighting cleanup across chunk unload, sleep votes, changed hands and characters, payment refusal and revocation, effects after death or logout, and gathering costs with a second player.
+
 ## Perk controls and verification (2026-12-28, #3461)
 
 Use **Alt + Use** with the specified hands and target. One shared menu keeps ordinary Use available even when several perks work on the same block. A selection expires after a minute. The server checks the held stacks, dimension, target, ownership and action conditions again. Camera perks use **Alt + Pick Block**. A drawn bow uses the wheel to choose a shaft.

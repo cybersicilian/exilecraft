@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-28 · [Feats](docs/creation-playtests.md#boons) · [#3461](https://github.com/cybersicilian/exilecraft/issues/3461)** · All 356 feats are selectable. The last 284 have 152 Alt + Use actions and passive hooks. Standalone Java, creation and picker codecs, trait combinations and 3,257 sprites passed. No Gradle build or play pass.
+
 **2026-12-28 · [#3802](https://github.com/cybersicilian/exilecraft/issues/3802) · Ledger crafting** · Shapeless diagrams and autofill use the smallest square first. Three fibres form an L. Targeted Java 21 compile and both layout tests passed. Combined client pending.
 
 **2026-12-28 · Nightly .9 [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Include all active chat contributions. Run `python3 ~/Documents/Codex/2026-12-27/so/work/night9/check.py` in main. Inspect receipts, passes.json and #3798 before cutoff. Ported Starheath codec from .8, no .9 build or deployment.
@@ -86,27 +88,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-28 · [Stockpile crates](https://github.com/cybersicilian/exilecraft/issues/3788)** · One quarter stack per square, minimum one. Both ends need take v2. Targeted javac and 10 rules tests passed.
 
-**2026-12-28 · Nightly .9 inventory [#3787](https://github.com/cybersicilian/exilecraft/issues/3787)** · Rebuild Exile Core with eb7a9d2c82 for both sides. Export, local feed and paired manifest reject stale inventory classes. Tested offline. Paired play pending.
-
-**2026-12-28 · [Structure reads](docs/world-load-heap.md#reading-large-structures) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Both profiles reduce temporary heap for large structures. Check generation and RAM on 8 GB Windows.
-
-**2026-12-28 · [Skill perks](docs/skills/perk-tally.md) · [#3461](https://github.com/cybersicilian/exilecraft/issues/3461)** · All 1,617 have hooks and guides. Alt + Use offers learned actions for the current target. Standalone Java and 289 packet checks passed. No Gradle, boot or play pass.
-
-**2026-12-28 · [Crafting grids](docs/crafting-stations.md#placing-stacks-on-a-grid) · [#3785](https://github.com/cybersicilian/exilecraft/issues/3785)** · Counts, one-per-cell drag, even sneak split and wheel adjustment. Targeted javac and 14 tests passed. Combined client pending.
-
-**2026-12-28 · Grid inlay** · [#3786](https://github.com/cybersicilian/exilecraft/issues/3786) · Locked cells take priority over lifting. Price and refusal cues show counts. Targeted javac and isolated payments passed.
-
-**2026-12-28 · [High Seas sails](docs/hardware-rendering.md#high-seas-sails-on-windows) · [#3784](https://github.com/cybersicilian/exilecraft/issues/3784)** · Next Exile Core defaults to flat shader sails on Windows AMD. Fresh and existing profiles passed offline. Physical join pending.
-
-**2026-12-28 · Exile Lantern [#3783](https://github.com/cybersicilian/exilecraft/issues/3783)** · .9 requires the corrected default ExileLantern.zip from 67b055d77c. Replace the .8 shader in any reused archive. Local feed, export and delivery check both programs and Iris defaults. See `night9/lantern-3783.json`. Fresh install and migration rehearsed with launcher 106.
-
-**2026-12-28 · [Combined effects](docs/cave-effects.md#five-effects-together) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Reuse nine unchanged targets on both profiles. Check GUI scale, portals and Windows RAM in game.
-
-**2026-12-28 · [Web changelog](launcher/delivery/README.md#automatic-website-releases) · [#3706](https://github.com/cybersicilian/exilecraft/issues/3706)** · Nightlies .5–.8 have topics and .8 highlights save instructions. Verified 62 notes and 16 tag links locally. Check /changelog on the next authorized Worker deployment.
-
-**2026-12-28 · [Field guides](docs/bestiary.md) · [#3782](https://github.com/cybersicilian/exilecraft/issues/3782)** · 1,236 creatures, 625 plants and 207 minerals passed the Java readers. Exact searches can identify locked pages. Targeted javac and offline sync passed. Combined client pending.
-
-**2026-12-28 · Tool textures [#3781](https://github.com/cybersicilian/exilecraft/issues/3781)** · .9 requires `0eec133e16`. Export and delivery check 102 models and 43 PNGs in the effective client JAR. Rebuild Exile Tinkers. Verify without the temporary .8 pack. Scope in `night9/tool-models-3781.json`.
+[Inventory, structures, perks, crafting, sails, lanterns, effects, web and guide checks](docs/handoff/earlier-checks-2026-12-28-late.md)
 
 [Earlier checks for controls, machines, teaching, .8 art, guides and retention](docs/handoff/earlier-checks-2026-12-28-night.md)
 
@@ -168,7 +150,7 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 
 - Blocked, L, #3750 — h-d65612 to verify explicit Mac clearance, finish the source review, then build, test and deploy the paired Nightly. Compare two isolated visits per profile.
 - Agents, L, #3751 — Test individual package cuts, building, species and progression against the review. Keep player saves intact.
-- Blocked, S, #3749 — Playtest traits.
+- Blocked, L, #3749 — Run the 356 boon trials on a paired build.
 - Agents, L, #3709 — Prioritize .8 Compact and Standard. Compare paired .7 routes, RAM, GC, reload and rejoin. Verify 8 GB Windows headroom with a player.
 - Blocked, S, #3737 — Verify .8 event jumps live.
 - Blocked, S, #3733 — Verify open and closed vents in pack.
@@ -296,7 +278,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - [#3750](https://github.com/cybersicilian/exilecraft/issues/3750) — Nightly .8 release and client comparisons.
 - [#3751](https://github.com/cybersicilian/exilecraft/issues/3751) — Follow the content review through matched new and copied worlds. Check survivor routes, rescue_trial, rewards and client/server compatibility.
 
-- [#3749](https://github.com/cybersicilian/exilecraft/issues/3749) — Verify combat timing, recovery, wound care and trait text on new characters.
+- [#3749](https://github.com/cybersicilian/exilecraft/issues/3749) — Verify combat timing, recovery, wound care and the [boon trials](docs/creation-playtests.md#boons). Include a two-player purse, pack revocation, sleep and character switch.
 
 - [#3738](https://github.com/cybersicilian/exilecraft/issues/3738) · Next requested client only. Run the shop_counter kit and check the stock, then try the kitchen and apothecary.
 - [#3739](https://github.com/cybersicilian/exilecraft/issues/3739) · Next requested client only. Play Ballast Breaker, Lumber Mill, Sintering Furnace and Sauna. Check the item links and client log.
@@ -411,6 +393,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md) · [17:06–18:01 MST](docs/handoff/deltas-2026-12-28-evening.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-28 23:08 MST** · codex-mcp-client · `main` `0d7cfc1`→`f7b3384` (22 commits) · `h-be8f3b` — #3461 Enabled the remaining 284 feats. All 356 pass ownership and creation packet checks. Picker and SAVE craft pass for #3798. **Next:** Run perk_verbs and creation trials on the next approved paired build (#3749, #1821). **Decided:** Reuse the server action picker and trait verbs. Require reciprocal sharing. Keep world approximations and test scope in DESIGN-CALLS.
 - **2026-12-28 23:08 MST** · codex-mcp-client · `main` `2a08c16`→`f7b3384` (10 commits) · `h-5fa973` — #3802 Ledger previews now use autofill’s slot order. Three plant fibres form an L. Focused Java 21 compilation and two JUnit tests passed. **Next:** Check Joinery and Fine Work in the combined client under #3802. **Decided:** Use the smallest square for shapeless inputs so one cached diagram fits every eligible hand grid. Preserve shaped gaps and input order. **Issues:** opened #3802.
 - **2026-12-28 23:00 MST** · codex-mcp-client · `h-c53343` — #3790 First shelter: build the Wattle Door and Straw Bed at a fresh stump. **Next:** On the next combined build run ShelterGameTest and WhittleGameTest, then verify both placements, bed ownership, sleep, drops and upgrades in Survival. **Issues:** opened #3790.
 - **2026-12-28 23:03 MST** · codex-mcp-client · `main` `eb13962`→`cf38ecc` (9 commits) · `h-0d3f67` — #3793 Ledger chart cf38ecc903. Scroll the index and field notes separately, zoom out to find a step, or follow the compass. Targeted javac, 41 tests and offline layout passed. **Next:** Check the next combined build in game per #3793. No Gradle, launch or deployment. **Decided:** Keep vanilla disclosure, Wayfinder order and real recipes. Allocate markers only for the open chapter. **Issues:** opened #3793.

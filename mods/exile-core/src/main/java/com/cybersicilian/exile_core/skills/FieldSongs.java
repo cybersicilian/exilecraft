@@ -157,7 +157,7 @@ public final class FieldSongs {
         long hour=(6+LocalSky.solarTickOfDayAt(c.l,c.b)/1000)%24;
         sound(c.p,SoundEvents.BELL_BLOCK,1);
         for(LivingEntity e:near(c.p,LivingEntity.class,24)) {
-            if(wake && e.isSleeping()) e.stopSleeping();
+            if(wake && e.isSleeping() && !(e instanceof ServerPlayer sleeper && FeatKit.feat(sleeper,"heavy_sleeper"))) e.stopSleeping();
             if(e instanceof ServerPlayer q) tell(q,c.p,hour+":00");
             if(!wake && e instanceof Mob m && town(m)) fx(m,MobEffects.REGENERATION,200);
         }

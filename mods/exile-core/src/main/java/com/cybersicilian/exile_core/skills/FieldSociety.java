@@ -176,7 +176,7 @@ public final class FieldSociety {
             if(drink && !is(offer.getResult(),".*(wine|beer|ale|cider|drink|mead|juice).*")) continue;
             c.data.putLong("debt",due); c.data.putUUID("creditor",c.mob.getUUID());
             c.data.putBoolean("tab",drink); start(c.p,"grace",200);
-            if(!drink) c.h.shrink(1);
+            if(!drink) { c.h.shrink(1); c.data.putString("onLoan",name(offer.getResult())); }
             give(c.p,offer.getResult().copy()); trader.notifyTrade(offer);
             return c.say("−"+due);
         } return false;
@@ -233,10 +233,11 @@ public final class FieldSociety {
         return true;
     }
     public static boolean hasStory(ServerPlayer p,UUID id) {
-        return active(p,"straight") && state(p).hasUUID("excuse") && id.equals(state(p).getUUID("excuse"))
+        return FeatTown.believed(p) || active(p,"straight") && state(p).hasUUID("excuse") && id.equals(state(p).getUUID("excuse"))
                 || active(p,"change") && state(p).hasUUID("story") && id.equals(state(p).getUUID("story"));
     }
     public static boolean unrecognised(ServerPlayer p,Entity seen) {
+        if(FeatTown.anonymous(p,seen))return true;
         if(active(p,"alibi") && !p.blockPosition().closerThan(BlockPos.of(state(p).getLong("alibiAt")),24)) return true;
         if(active(p,"roadMask") && name(p.level().getBlockState(p.getOnPos())).matches(".*(path|road|gravel).*")) return true;
         return seen instanceof Mob m && guard(m) && active(p,"change") && hasStory(p,m.getUUID()) && ready(p,"distracted",1200);
@@ -292,7 +293,8 @@ public final class FieldSociety {
                 Cue.mark(p,b); tell(p,p,"∅"); d.remove("watchHome");
             }
         }
-        if(d.getLong("debt")>0 && !active(p,"grace") && (d.getBoolean("tab")?LocalSky.nightAt(p.serverLevel(),p.blockPosition()):
+        if(d.getLong("debt")>0 && !active(p,"grace")
+                && !(FeatKit.feat(p,"borrower")&&!d.getBoolean("tab")&&d.getString("onLoan").equals(name(p.getMainHandItem()))) && (d.getBoolean("tab")?LocalSky.nightAt(p.serverLevel(),p.blockPosition()):
                 p.serverLevel().getEntity(d.getUUID("creditor")) instanceof Mob m && m.distanceTo(p)<6)) {
             if(Purse.pay(p,d.getLong("debt"))) d.remove("debt");
         }

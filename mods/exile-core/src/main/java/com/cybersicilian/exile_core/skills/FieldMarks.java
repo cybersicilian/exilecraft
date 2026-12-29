@@ -328,7 +328,7 @@ public final class FieldMarks extends SavedData {
         for(var t:List.copyOf(m.sites.values())) {
             var pos=BlockPos.of(t.getLong("pos"));
             if(!l.hasChunkAt(pos)) {
-                if(l.getGameTime()>=t.getLong("end") && !Set.of("hat","snow","root","resin").contains(t.getString("kind"))) {
+                if(l.getGameTime()>=t.getLong("end") && !Set.of("hat","snow","root","resin","glimmer").contains(t.getString("kind"))) {
                     m.sites.remove(pos.asLong()); m.setDirty();
                 }
                 continue;
@@ -339,6 +339,11 @@ public final class FieldMarks extends SavedData {
     static boolean run(ServerLevel l,BlockPos b,CompoundTag t) {
         String k=t.getString("kind"); var s=l.getBlockState(b);
         boolean end=l.getGameTime()>=t.getLong("end");
+        if(k.equals("glimmer")) {
+            if(!s.is(Blocks.LIGHT))return false;
+            if(end)l.removeBlock(b,false);
+            return !end;
+        }
         if(k.equals("root")) {
             if(!s.isAir()) return false;
             if(end) {

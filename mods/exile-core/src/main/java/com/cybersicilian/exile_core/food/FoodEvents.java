@@ -142,7 +142,7 @@ public final class FoodEvents {
 
         double poison = com.cybersicilian.exile.rules.body.Hygiene.poisonChance(Cuisine.poisonChance(food, stage, ExileFood.CFG),
                 food.tier(), com.cybersicilian.exile_core.body.Grime.grimy(player));
-        if (poison > 0 && player.getRandom().nextDouble() < poison
+        if (poison > 0 && !com.cybersicilian.exile_core.skills.FeatMeals.safe(player, eaten) && player.getRandom().nextDouble() < poison
                 && !NeoForge.EVENT_BUS.post(new FoodPoisoningEvent(player, food, stage)).isCanceled()) {
             player.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 200));
             player.addEffect(new MobEffectInstance(MobEffects.POISON, 100));

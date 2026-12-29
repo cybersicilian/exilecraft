@@ -48,9 +48,49 @@ public final class PerkActionsGameTest {
     }
 
     @GameTest(template="empty",templateNamespace="exile_core",batch="perk_verbs")
+    public static void featsUseCharacterOwnershipAndSpendOnce(GameTestHelper h) {
+        var plain=player(h,"plain_puppet",1);
+        var trained=com.cybersicilian.exile_core.character.CreatureFeatVerbsGameTest.player(
+                h,"carver",new BlockPos(3,1,1),"lantern_jaw","lucky_penny","third_time_lucky");
+        MockPlayers.check(h,List.of(plain,trained),()->{
+            String id="feat.lantern_jaw";
+            for(var p:List.of(plain,trained)) {
+                p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.LANTERN,2));
+                PerkAction.use(p,"");
+                var offer=PerkAction.offers.get(p);
+                if((offer!=null&&offer.ids().contains(id))!=(p==trained))return "Wrong owner offered a feat";
+                PerkAction.use(p,id);
+                if(p.getMainHandItem().getCount()!=(p==plain?2:1))return "Lantern cost";
+                if(FeatLuck.penny(p)!=(p==plain?0:1)||FeatLuck.penny(p)!=0)return "Penny once per day";
+                FeatLuck.tried(p,"pick",false);
+                FeatLuck.tried(p,"pick",false);
+                if(FeatLuck.third(p,"pick")!=(p==trained)||FeatLuck.third(p,"dice"))return "Wrong streak";
+                FeatLuck.tried(p,"pick",true);
+                if(FeatLuck.third(p,"pick"))return "Streak did not reset";
+            }
+            PerkAction.state(trained).remove("action");
+            PerkAction.use(trained,id);
+            if(!PerkAction.state(trained).contains("jaw"))return "Replayed selection";
+            PerkAction.state(trained).remove("picker");
+            PerkAction.state(trained).remove("action");
+            PerkAction.use(trained,"");
+            PerkAction.use(trained,id);
+            return trained.getInventory().countItem(Items.LANTERN)==2&&!PerkAction.state(trained).contains("jaw")?null:"Lost or duplicated lantern";
+        });
+    }
+
+    @GameTest(template="empty",templateNamespace="exile_core",batch="perk_verbs")
     public static void everyActionHasAGuide(GameTestHelper h) {
         if(PerkAction.actions.isEmpty()) { h.fail("Empty action registry"); return; }
         for(var entry:PerkAction.actions.entrySet()) {
+            if(entry.getKey().startsWith("feat.")) {
+                String id=entry.getKey().substring(5);
+                if(!SkillTable.feats().containsKey(id) || !SkillTable.feats().get(id).text().contains(entry.getValue().how())) {
+                    h.fail("Missing feat control for "+id);
+                    return;
+                }
+                continue;
+            }
             var guide=PerkGuide.of(entry.getKey());
             if(!guide.live() || !guide.how().equals("Alt + Use · "+entry.getValue().how())
                     || !guide.needs().equals(entry.getValue().needs())) {
