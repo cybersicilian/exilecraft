@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 01:55 MST, by codex-mcp-client: #3806 Regional roads feed realm seats. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 02:38 MST, by codex-mcp-client: #3709 Optional faceBytes packs two private baked face fields. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2026-12-29 · [Baked face layout](docs/state-memory.md#baked-face-layout) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · faceBytes off. Replay measured 48 → 40 bytes per face. Check shaders, opacity, lighting, reload and matched FPS and memory in both profiles.
 
 **2026-12-29 · Wearables #3805** · Functional gear uses its native slots. Clothing use reaches vanity. Targeted Java compile and offline checks passed.
 
@@ -441,6 +443,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md) · [17:06–18:01 MST](docs/handoff/deltas-2026-12-28-evening.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 02:38 MST** · codex-mcp-client · `h-f01749` — #3709 Optional faceBytes packs two private baked face fields. **Next:** Verify shader and culling visuals, resource reload, first draws, FPS, frame times and physical memory in both profiles.
 - **2026-12-29 01:55 MST** · codex-mcp-client · `main` `0677e1b`→`91397e4` (25 commits) · `h-5895a4` — #3804 Food HUD and Meals 768284f62b accepted by .9 source check. **Next:** Check Alt+Ledger, low and empty on paired .9. **Decided:** Use reserve for HUD v2 so the last calorie stays visible. **Issues:** opened #3804.
 - **2026-12-29 01:37 MST** · codex-mcp-client · `h-d7b080` — #3798 Local trade and gesture cues 76798cafe5. **Next:** Check bare counter, signals and haggle tiles on .9.
 - **2026-12-29 00:49 MST** · codex-mcp-client · `h-8b1741` — #3799 Party flags, 15s pings, Navigation accuracy. **Next:** Check privacy, expiry and accuracy on paired .9 under #3799.

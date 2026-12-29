@@ -69,8 +69,15 @@ public final class CheckPool {
         var q = new BakedQuad(raw, change == 2 ? 0 : -1, change == 3 ? Direction.DOWN : Direction.UP,
                 change == 4 ? new TextureAtlasSprite(0) : tile, change != 5, change != 6);
         if (change == 8) field(BakedQuad.class, "normal").setInt(q, 22);
-        if (change == 9) field(BakedQuad.class, "flags").setInt(q, -211);
-        if (change == 10) field(BakedQuad.class, "moreculling$hasTranslucency").set(q, true);
+        if (change == 9) {
+            var f = field(BakedQuad.class, "flags");
+            f.setByte(q, (byte)(f.getInt(q)^1));
+        }
+        if (change == 10) {
+            var f = field(BakedQuad.class, "moreculling$hasTranslucency");
+            if (f.getType()==byte.class) f.setByte(q, (byte)2);
+            else f.set(q, true);
+        }
         if (change == 11) {
             var f = field(BakedQuad.class, "normalFace");
             f.set(q, f.getType().getEnumConstants()[0]);
@@ -267,7 +274,7 @@ public final class CheckPool {
     }
 
     public static void main(String[] args) throws Exception {
-        boolean trial = args[0].equals("faces") || args[0].equals("both");
+        boolean trial = args[0].equals("faces") || args[0].equals("both") || args[0].equals("packedShared");
         if (args[0].equals("extra")) {
             var tile = new TextureAtlasSprite(0);
             var first = insert(face(tile, 0), true);
@@ -281,10 +288,13 @@ public final class CheckPool {
         long allocation = clock.getCurrentThreadAllocatedBytes();
         long cpu = clock.getCurrentThreadCpuTime();
         long start = System.nanoTime();
+        boolean packed = args[0].startsWith("packed");
         bake(args[1]);
         System.out.printf("bakeMs=%.1f cpuMs=%.1f faceBytes=%d weakBytes=%d%n", (System.nanoTime() - start) / 1e6,
                 (clock.getCurrentThreadCpuTime() - cpu) / 1e6, Sizes.size(models[0][0]), Sizes.size(new WeakReference<>(null)));
+        assert Sizes.size(models[0][0]) == (packed ? 40 : 48);
         System.out.printf("allocation=%.3f MiB%n",(clock.getCurrentThreadAllocatedBytes()-allocation)/1048576d);
+        if (Boolean.getBoolean("test.faceBytes")) CheckFaceBytes.check(models);
         for (int keep : new int[]{models.length, 1000, 0}) {
             Arrays.fill(models, keep, models.length, null);
             int vertices = unique(), faces = faces();

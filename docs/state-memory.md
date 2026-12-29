@@ -2,7 +2,7 @@
 
 [Memory #3709](https://github.com/cybersicilian/exilecraft/issues/3709) · [Release checks](play-measurements.md) · [Class and texture diagnostics](compact-residency.md)
 
-These eighteen independent client trials are off by default. Compact accepts the individual
+These nineteen independent client trials are off by default. Compact accepts the individual
 flags below. Standard additionally needs `-Dexilecraft.experiment.shared=true`
 ([shared trials](content-consolidation.md)). They use Exile Core
 and the stock pack pins. No launcher setting, registry entry, asset, mod or heap limit
@@ -24,6 +24,7 @@ changes. Omit the property and relaunch to disable each trial.
 | `-Dexilecraft.experiment.pieceSuppliers=true` | NeoForge 21.1.267, [defer structure piece loaders](#deferred-structure-piece-loaders) in three mods | First local structure load |
 | `-Dexilecraft.experiment.blockSuppliers=true` | NeoForge 21.1.267, defer block entity classes across 18 mods | First chunk latency |
 | `-Dexilecraft.experiment.elementFaces=true` | [Reuse Handcrafted faces before baking](#reusing-model-faces-before-baking) | Cache misses, mutable faces and first draw |
+| `-Dexilecraft.experiment.faceBytes=true` | [Pack private face caches](#baked-face-layout) in Sodium and More Culling | Shader compatibility, bake and render timing |
 | `-Dexilecraft.experiment.quadFaces=true` | FerriteCore 7.0.3, share identical baked faces | Extra bake CPU, object identity and cache mutations |
 | `-Dexilecraft.experiment.faceOrder=true` | NeoForge 21.1.267, [skip redundant face sorting](#avoiding-redundant-face-sorting) | Corner order and UV compatibility |
 | `-Dexilecraft.experiment.bakeKeys=true` | ModernFix 5.28.0, insertion-ordered model keys during reload | Index growth and event compatibility |
@@ -1133,6 +1134,85 @@ mixed ones. The shortcut leaves those point reads unchanged. Timing varied
 between runs. Keep the option off pending live verification of names and
 overrides, first draw, FPS, frame-time tails and total process memory in both
 profiles during travel, resource reload and reconnect.
+
+## Baked face layout
+
+The optional `faceBytes` setting reduces the shallow size of a standard
+BakedQuad from 48 to 40 bytes on Java 21 with compressed references. It
+requires NeoForge 21.1.267, Sodium 0.8.13+mc1.21.1, More Culling 1.0.11
+and FerriteCore 7.0.3. It can run alone or alongside the two sharing
+trials. Those trials inspect both layouts and bypass unknown fields.
+
+Sodium's getQuadFlags produces only partial, parallel and aligned bits.
+The trial uses a byte for the private flags field. The public getter still
+returns an int. A second byte replaces More Culling's nullable Boolean.
+Zero means untested. The low bit stores the answer and the next bit marks
+a valid entry. A hit reads this byte once, including during a concurrent
+reset. A miss uses the original sprite opacity call. Reset clears only the
+opacity byte. Normal, facing, shade, tint, ambient occlusion and vertex
+data are unchanged. No side table or shared face ownership is required.
+
+The rewrite checks the ten-field layout, private types, field users,
+flag producer call, cache branch targets and opcode sequences after the
+three installed mixins. A scan of 435 published .8 client archives plus
+nested dependencies found no external field references to either cache
+on BakedQuad. Exile Core's two existing face trials use reflective access.
+Review later transformations, reflection, shader mods and changes to the
+three-bit producer on upgrades. A version check cannot catch a rewrite
+inside that producer. The private field types also affect subclasses.
+
+### Reproduce the baked face comparison
+
+```sh
+~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-quad-pool.sh "$LIGHT" --bytes
+```
+
+Use the .8 Light fixture. All five contributing mod archives matched
+the published .8 hashes. The harness weaves the real providers and uses
+synthetic sprites, without native images or a graphics context. It checks
+both profile gates, six incompatible layouts, opacity changes and resets,
+and field comparisons in both sharing trials. The Handcrafted catalog
+produced 471,450 faces from 11,903 models in all five runs. Vertex digest
+`6d60c50b8cd8ca70` and flag digest `9a060b02275c66c` matched across arms.
+Each flags result was checked against Sodium's own computation.
+
+| Catalog retained | Face bytes | Unique faces | Post-GC heap MiB | Thread allocation MiB |
+|---|---:|---:|---:|---:|
+| Off | 48 | 471,450 | 48.997 | 558.876 |
+| Compact, faceBytes | 40 | 471,450 | 45.404 | 555.280 |
+| Standard, faceBytes | 40 | 471,450 | 45.398 | 555.280 |
+| quadFaces alone | 48 | 97,104 | 32.165 | 560.125 |
+| Both | 40 | 97,171 | 31.453 | 556.518 |
+
+The saving in plain face objects is 3,771,600 bytes or **3.60 MiB**.
+With sharing, the observed additional heap reduction was **0.71 MiB**.
+The number of reused faces varies with identity hashes and collisions.
+The heap totals include the harness. Allocation and retention overlap.
+
+The following paired medians measure 1,048,576 reads of both the flags
+and warmed opacity per sample. Two isolated implementations use identical
+synthetic inputs in one tiered JVM. Change the stride and working set,
+warm up for twelve rounds and alternate which runs first for sixteen pairs.
+Times are thread CPU in milliseconds. Each cell shows stock → trial.
+
+| Faces | Stride | Private | Checkout |
+|---:|---:|---:|---:|
+| 4,096 | 1 | 1.274 → 1.113 | 0.835 → 0.715 |
+| 4,096 | 317 | 1.445 → 1.202 | 0.917 → 0.810 |
+| 65,536 | 1 | 1.018 → 0.895 | 0.829 → 0.717 |
+| 65,536 | 317 | 2.480 → 2.229 | 1.445 → 1.188 |
+
+An earlier encoding using addition and a shift slowed one of the four
+patterns. The final bit mask was faster in 54 of 64 private pairs and
+59 of 64 checkout pairs. Whole-catalog bake CPU was variable in separate
+processes. In the checkout pass the stock bake took 274 ms against 295 ms
+and 479 ms with packing in Compact and Standard. This evidence establishes
+a layout saving and a faster median in these read samples only.
+
+Keep the option off. Check actual face counts, shader and no-shader scenes,
+translucent edges, ambient occlusion, lighting, chunk rebuilds and resource
+reloads. Compare first draw, FPS, frame-time tails and process memory
+through travel and reconnect before considering a default change.
 
 ## Sharing baked faces
 

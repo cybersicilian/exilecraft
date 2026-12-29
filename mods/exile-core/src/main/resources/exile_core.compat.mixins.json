@@ -192,6 +192,7 @@
     "neoforge.StateCodecsMixin",
     "neoforge.StateSlotsMixin",
     "neoforge.StateTraitsMixin",
+    "neoforge.FaceBytesMixin",
     "neoforge.FaceOrderMixin",
     "neoforge.ElementFacesMixin",
     "neoforge.SelectorCapacityMixin",
