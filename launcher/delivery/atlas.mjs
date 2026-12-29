@@ -94,7 +94,7 @@ export function atlas(s,directory,calendar){
     })).join("");
   return `<section class="world-map" aria-label="World Map" id="atlas">
     <explorer-map>
-      <template>${JSON.stringify({maps,walk,trade:tradeData(s,surface),borders:s.atlas?.borders??[],territory:s.atlas?.territory,dates:stops(s,calendar)})}</template>
+      <template>${JSON.stringify({maps,walk,trade:tradeData(s,globe),borders:s.atlas?.borders??[],territory:s.atlas?.territory,dates:stops(s,calendar)})}</template>
       <div class="chart">
       <div hidden>${extras}<i data-cart>${icon("cart")}</i><i data-star>${icon("star")}</i></div>
       <div class="edit-mark" hidden>

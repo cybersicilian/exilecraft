@@ -49,13 +49,41 @@ export function validCarts(data,{row,list,integer}){
     });
 }
 
-// Only the data needed for the overlay, without duplicating the price history.
-export function tradeData(s,surface){
-  if(!s.trade)return null;
-  const markets=s.economy.markets.map(({tile,layer,site})=>{
-    const [x,z]=(layer===surface?s.atlas:s.atlas.layers[layer]).tiles[tile];
-    return {layer,name:s.sites[site]?.name??"Market "+x/16+", "+z/16,x,z};
+// Shared with the browser Observatory. Derive names only from the public layer's pins.
+// Tile centres locate already visible chunks, never the settlement's private position.
+export function marketLocations(report,globe){
+  const {atlas,sites,economy}=report;
+  const locations=economy.markets.map(({layer,tile,site})=>{
+    const map=atlas.layers?.[layer]??atlas;
+    const [x,z]=map.tiles[tile];
+    const area=globe[layer].name+" · "+x/16+", "+z/16;
+    const coordinates=globe[layer].name+" · X "+(x+8)+" · Z "+(z+8);
+    let linked,local,near;
+    for(const [index,px,pz] of map.pins){
+      const pin=sites[index];
+      if(!pin?.name)continue;
+      const village=pin.kind==="Village";
+      if(village&&index===site)linked=pin.name;
+      const distance=Math.hypot(px-x-8,pz-z-8);
+      const candidate={name:pin.name,distance};
+      const closer=other=>!other||distance<other.distance||(distance===other.distance&&pin.name<other.name);
+      if(village&&px>=x&&px<x+16&&pz>=z&&pz<z+16&&closer(local))local=candidate;
+      if(distance<=96&&!["Region","Land"].includes(pin.kind)&&closer(near))near=candidate;
+    }
+    const name=linked??local?.name??(near?"Near "+near.name:coordinates);
+    const previous=linked?linked+" · "+area:area;
+    return {layer,x,z,name,coordinates,previous};
   });
+  const counts=new Map();
+  for(const {name} of locations)counts.set(name,(counts.get(name)??0)+1);
+  for(const m of locations)if(counts.get(m.name)>1)m.name+=" · "+m.coordinates;
+  return locations;
+}
+
+// Only the data needed for the overlay, without duplicating the price history.
+export function tradeData(s,globe){
+  if(!s.trade)return null;
+  const markets=marketLocations(s,globe).map(({layer,x,z,name})=>({layer,x,z,name}));
   return {...s.trade,markets,routes:s.economy.routes.map(({a,b,kind,sea,length,capacity})=>
     ({a,b,kind:sea&&kind==="river"?"sea lane":kind,length,capacity}))};
 }

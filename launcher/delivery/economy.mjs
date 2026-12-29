@@ -1,3 +1,4 @@
+import {marketLocations} from "./map_trade.mjs";
 import {validFinance,financePanel,financeStyle,filingFilters,filingClient} from "./finance.mjs";
 import {validRoutes,routePanel,routeClient,routeStyle} from "./trade_routes.mjs";
 import {globe,surface} from "./atlas.mjs";
@@ -82,15 +83,13 @@ function chart(prices,day){
     <title>${desc}</title><path stroke="currentColor" stroke-width="1.8" fill="none" d="${line}"/>${dots}</svg></button>`;
 }
 
-function listings({economy:e,atlas,sites}){
-  return e.markets.flatMap((m,index)=>{
-    const layer=m.layer===surface?atlas:atlas.layers[m.layer];
-    const [x,z]=layer.tiles[m.tile], area=globe[m.layer].name+" · "+x/16+", "+z/16;
-    const name=sites[m.site]?.name;
-    const market=name?name+" · "+area:area;
+function listings(s){
+  const places=marketLocations(s,globe);
+  return s.economy.markets.flatMap((m,index)=>{
+    const {x,z,name:market,previous}=places[index];
     return m.quotes.map(([good,stock,target,...prices])=>{
       const price=prices[6],change=prices[5]===null?null:price-prices[5];
-      return {index,x,z,layer:globe[m.layer].name,layerId:m.layer,good,market,stock,target,prices,price,change,state:supply(stock,target)};
+      return {index,x,z,layer:globe[m.layer].name,layerId:m.layer,good,market,previous,stock,target,prices,price,change,state:supply(stock,target)};
     });
   }).sort((a,b)=>a.good.localeCompare(b.good)||a.price-b.price||a.market.localeCompare(b.market));
 }
@@ -111,13 +110,13 @@ function listing({index,x,z,layer,layerId,good,market,stock,target,prices,price,
 function board(s){
   const e=s?.economy;
   const rows=e?listings(s):[];
-  const markets=[...new Set(rows.map(r=>r.market))].sort();
+  const markets=new Map(rows.map(r=>[r.market,r.previous]));
   const goods=[...new Set(rows.map(r=>r.good))];
   const stale=s&&Date.now()/1000-s.updated>360;
   const stamp=e?"Market Day "+fmt(e.day)+(e.day<s.day?" · World Day "+fmt(s.day):""):"Daily market boards";
   const check=s?`<span class="status ${stale?"late":""}">${stale?"Last report":"Checked"} ${relative(s.updated)}</span>`:"";
   const banner=`<div class="hero"><div><h1>Economy Explorer</h1><p class="date"><b>${stamp}</b></p></div>
-    <div class="conditions">${rows.length?`<span>${icon("Places")}${fmt(markets.length)} ${markets.length===1?"market":"markets"}</span>
+    <div class="conditions">${rows.length?`<span>${icon("Places")}${fmt(markets.size)} ${markets.size===1?"market":"markets"}</span>
     <span>${icon("Blocks")}${fmt(goods.length)} ${goods.length===1?"good":"goods"}</span>`:""}${check}</div></div>`;
   if(!rows.length)return banner+`<p class="blank">${e?"No markets are visible yet. Explore a town and check again after the next world save.":"Waiting for the server’s first daily market report."}</p>`;
   const heading=(key,name)=>`<th scope="col" ${key==="good"?'aria-sort="ascending"':""}><button data-sort="${key}">${name}</button></th>`;
@@ -128,7 +127,7 @@ function board(s){
     <p class="caption" id="hint">Prices per unit. Arrows show the change since yesterday. Shop prices can vary.</p>
     <form id="filters">
       <label class="search">${icon("Search")}<input name="q" type="search" placeholder="Find a good or market" aria-label="Search goods and markets"></label>
-      <select name="market" aria-label="Market"><option value="">All Markets</option>${markets.map(m=>`<option>${m}</option>`).join("")}</select>
+      <select name="market" aria-label="Market"><option value="">All Markets</option>${[...markets.keys()].sort().map(m=>`<option data-previous="${markets.get(m)}">${m}</option>`).join("")}</select>
       <select name="good" aria-label="Good"><option value="">All Goods</option>${goods.map(g=>`<option value="${g}">${title(g)}</option>`).join("")}</select>
       <select name="state" aria-label="Supply"><option value="">All Supply</option><option value="Short">▽ Short</option><option value="Even">◇ Even</option><option value="Surplus">△ Surplus</option></select>
       <select hidden name="travel" aria-label="Route status"><option value="">All Routes</option><option value="open">In Range</option><option value="closed">Out of Range</option></select>
@@ -148,7 +147,7 @@ function board(s){
       <p class="caption"></p><dl></dl>
       <template>${Object.keys(gems).map(bead).join("")}</template>
     </dialog>
-    <p class="caption" id="supply">Markets are labeled by map layer and chunk. Short means below 70% of target. Surplus means above about 143%.
+    <p class="caption" id="supply">Only markets visible on the shared map appear here. Unnamed markets show a nearby landmark or the centre of their map chunk. Short means below 70% of target. Surplus means above about 143%.
     </p>${e.limited?'<p class="caption">Only part of this market report is shown.</p>':""}`;
 }
 
@@ -174,6 +173,10 @@ export const explorer=`(function(){
     const fields=Array.from(form.querySelectorAll("[name]"));
     for(const f of fields){
       f.value=params.get(f.name)||"";
+      if(f.name==="market"&&f.selectedIndex===-1){
+        const old=Array.from(f.options).find(o=>o.dataset.previous===params.get("market"));
+        if(old)f.value=old.value;
+      }
       if(f.selectedIndex===-1)f.selectedIndex=0;
     }
     if(!Array.from(form.elements.book.options).some(o=>o.value===form.elements.book.value))form.elements.book.value="";

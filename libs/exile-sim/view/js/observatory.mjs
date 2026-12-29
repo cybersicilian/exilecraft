@@ -112,7 +112,11 @@ export async function mount(root,options) {
     $("lab").hidden=false;
     $("advanced").hidden=$("help").hidden=boards;
     $("stamp").textContent=(s.sample?"Sample · ":"")+source+" · Day "+s.day+" · Frozen until recaptured";
-    choices("town",(s.markets??s.towns).map((t,i)=>[i,t.name||"Market "+(i+1)]));
+    const places=frame.markets??frame.towns;
+    for(const t of places)if(!t.name?.trim()){
+      t.name=[t.dimension,Number.isFinite(t.x)&&Number.isFinite(t.z)?"X "+t.x+" · Z "+t.z:""].filter(Boolean).join(" · ")||"Unknown Location";
+    }
+    choices("town",places.map((t,i)=>[i,t.name]));
     goods();reset();invalidate();
     if(boards)publicMarket();
     else {
