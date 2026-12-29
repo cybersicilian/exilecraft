@@ -42,7 +42,7 @@ public final class ShelterGameTest {
     }
 
     @GameTest(template = "empty")
-    public static void firstShelterAndUpgrades(GameTestHelper h) {
+    public static void firstShelterAndFittedJoinery(GameTestHelper h) {
         var mods = ModList.get();
         if (!mods.isLoaded("exile_wilderness") || !mods.isLoaded("exile_tinkers")) {
             h.succeed();
@@ -56,11 +56,28 @@ public final class ShelterGameTest {
         check(h, true, panel, 2, withy, fibre, fibre, withy);
         check(h, true, hinge, 1, "exile_core:wooden_peg", cord);
         check(h, true, door, 2, hinge, frame, hinge, panel);
+        String peg = "exile_core:wooden_peg", strip = "exile_tinkers:rawhide_strip";
+        String oak = "minecraft:oak_planks";
+        if (mods.isLoaded("mcwdoors")) {
+            check(h, false, "mcwdoors:oak_barn_door", 2, stick, stick, oak, oak, oak, oak);
+            check(h, true, "mcwdoors:oak_barn_door", 3, hinge, stick, stick, frame, oak, oak, strip, oak, oak);
+        }
+        if (mods.isLoaded("framedblocks")) {
+            String cube = "framedblocks:framed_cube";
+            check(h, false, "framedblocks:framed_door", 2, cube, cube, cube, cube, cube, cube);
+            check(h, true, "framedblocks:framed_door", 3, hinge, cube, peg, frame, cube, cube, hinge, cube, strip);
+        }
+        if (mods.isLoaded("camping")) {
+            String wool = "minecraft:white_wool";
+            check(h, false, "camping:sleeping_bag_white", 1, wool, wool, wool);
+            check(h, true, "camping:sleeping_bag_white", 3, wool, panel, strip, wool, panel, wool, strip, panel, strip);
+        }
         for (String wood : List.of("oak", "birch", "jungle", "spruce", "dark_oak", "mangrove", "acacia",
                 "cherry", "bamboo", "crimson", "warped")) {
             String p = "minecraft:" + wood + "_planks", d = "minecraft:" + wood + "_door";
             check(h, false, d, 2, p, p, p, p, p, p);
-            check(h, true, d, 2, p, p, door, p, p, p);
+            check(h, false, d, 2, p, p, door, p, p, p);
+            check(h, true, d, 3, hinge, p, peg, frame, p, p, hinge, p, strip);
         }
         if (mods.isLoaded("meadow") && mods.isLoaded("twilightforest")) {
             String bed = "meadow:straw_bed", p = "minecraft:oak_planks", wheat = "minecraft:wheat";
@@ -68,10 +85,14 @@ public final class ShelterGameTest {
             check(h, true, mat, 2, panel, panel, straw, straw);
             check(h, true, bed, 2, mat, cord, frame, frame);
             check(h, false, bed, 3, wheat, wheat, wheat, p, p, p);
+            String cloth = "meadow:linen";
+            check(h, false, "meadow:linen_bed", 3, cloth, cloth, cloth, p, p, p);
+            check(h, true, "meadow:linen_bed", 3, cloth, cloth, cloth, strip, panel, strip, p, frame, p);
             for (DyeColor colour : DyeColor.values()) {
                 String wool = "minecraft:" + colour.getName() + "_wool", result = "minecraft:" + colour.getName() + "_bed";
                 check(h, false, result, 3, wool, wool, wool, p, p, p);
-                check(h, true, result, 3, wool, wool, wool, p, bed, p);
+                check(h, false, result, 3, wool, wool, wool, p, bed, p);
+                check(h, true, result, 3, wool, wool, wool, strip, panel, strip, p, frame, p);
             }
         }
         h.succeed();

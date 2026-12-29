@@ -2992,7 +2992,7 @@
   },
   "minecraft:iron_door": {
     "recipe": "minecraft:iron_door",
-    "hint": "Set 6 iron ingots in two upright columns for 3 doors. Each fills two spaces."
+    "hint": "Put a lever between two copper ingots in the left column. Fill the other two columns with iron ingots for one door."
   },
   "minecraft:iron_ingot": {
     "recipe": "minecraft:iron_ingot_from_blasting_raw_iron",
@@ -3130,7 +3130,7 @@
   },
   "minecraft:oak_door": {
     "recipe": "minecraft:oak_door",
-    "hint": "Make two upright columns of 3 oak planks for 3 doors. Each door fills two spaces."
+    "hint": "Set two rope hinges above and below a frame. Fill the middle column with oak planks. Put a peg, oak plank and rawhide strip down the right."
   },
   "minecraft:oak_fence": {
     "recipe": "minecraft:oak_fence",
@@ -3354,7 +3354,7 @@
   },
   "minecraft:spruce_door": {
     "recipe": "minecraft:spruce_door",
-    "hint": "Stand 6 spruce planks in two columns for 3 doors. Place one door at the lower mark."
+    "hint": "Set two rope hinges above and below a frame. Fill the middle column with spruce planks. Put a peg, spruce plank and rawhide strip down the right."
   },
   "minecraft:spruce_fence": {
     "recipe": "minecraft:spruce_fence",

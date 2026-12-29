@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.foundry;
 
+import com.cybersicilian.exile_core.lumber.Shelter;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -107,8 +108,9 @@ public final class WakeLodge {
         b.set(DOOR + 1, y + 3, SOUTH, FoundryBuilder.stair(Blocks.DEEPSLATE_BRICK_STAIRS, Direction.WEST, true));
         b.set(DOOR - 1, y + HEIGHT, SOUTH + 1, FoundryBuilder.hanging(Blocks.LANTERN)); // from the eave
         // Hung, the pair closes the lodge so it reads as the Bunkroom it is (#3198).
-        b.door(DOOR, y + 1, SOUTH, Blocks.SPRUCE_DOOR, Direction.NORTH, false);
-        b.door(DOOR + 1, y + 1, SOUTH, Blocks.SPRUCE_DOOR, Direction.NORTH, true);
+        var leaf = Shelter.DOOR.get();
+        b.door(DOOR, y + 1, SOUTH, leaf, Direction.NORTH, false);
+        b.door(DOOR + 1, y + 1, SOUTH, leaf, Direction.NORTH, true);
     }
 
     /** A hipped roof of deepslate tiles, overhanging by one, lower than the hall's. */
@@ -135,7 +137,7 @@ public final class WakeLodge {
     }
 
     /**
-     * Bunks under the north wall, heads to it: a made bed in its own sheets, a nightstand at its head and a soul lamp
+     * Bunks under the north wall, heads to it: a straw bed, a nightstand at its head and a soul lamp
      * over it. Real furniture from the Wake Hall's palette (Ian, 2026-12-07: no stair, slab or barrel stand-ins).
      */
     private void bunks(int y) {

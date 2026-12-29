@@ -40,9 +40,22 @@ A fresh 2×2 stump fits every step. For a door, a bed and a rack, gather 11 stic
 - **Off the Ground.** Lay two panels over two lots of stuffing. Place the mattress and cordage over two frames.
   Set the straw bed inside, light the room and use the bed to claim **A Home**.
 
-On an inlaid stump, replace one middle-row plank in the 2×3 door pattern with the wattle door to
-make one matching wooden door. For a wool bed, put three matching wool over plank, straw bed, plank.
-The two upgrades use different extensions of the initial square. Each needs just two extra cells.
+The Wake Lodge, trapper lodges and wayside camps use straw beds. Wattle doors hang at the lodge and rustic huts.
+Craft and place your own pieces for the two shelter advancements.
+
+### Fitted joinery
+
+Use a 3×3 stump for these independent recipes. Dry one raw hide on the rack for three rawhide strips,
+enough for the latch and both mattress straps. You can leave the first-night furniture in place.
+
+| Row | Plank door | Wool bed |
+| --- | --- | --- |
+| Top | Rope hinge · plank · wooden peg | Three matching wool |
+| Middle | Wooden frame · plank · plank | Rawhide strip · woven panel · rawhide strip |
+| Bottom | Rope hinge · plank · rawhide strip | Plank · wooden frame · plank |
+
+Match all four door planks. Framed doors take framed cubes in the same places. A metal door takes
+a lever between two copper ingots beside two columns of its metal. Each recipe makes one piece.
 
 ## A late arrival at the Hall
 

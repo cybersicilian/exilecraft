@@ -603,7 +603,7 @@
       "required": false,
       "icon": "exile_core:cured_fence_gate",
       "title": "A Home",
-      "description": "Enclose a room with walls, a roof and your door. Put a light and your bed inside. Use the bed to claim your home. Later, fit planks around the door or add wool and planks to the bed on an inlaid stump.",
+      "description": "Enclose and light a room. Use your Straw Bed inside to claim it. For a wool bed, put three matching wool above a woven panel between rawhide strips. Set a frame between two planks below.",
       "criteria": [
         {
           "kind": "hint",
@@ -1445,7 +1445,7 @@
       "required": false,
       "icon": "minecraft:bone",
       "title": "At the Gate",
-      "description": "Upgrade a Wattle Door with five matching oak or birch planks. Set the door in the middle row of a 2×3 grid. Hang it and kill a zombie and a skeleton. Nearby friends can help.",
+      "description": "On a 3×3 stump, lay out hinge, plank, peg / frame, plank, plank / hinge, plank, rawhide strip. Use oak or birch planks. Hang the door and kill a zombie and a skeleton. Nearby friends can help.",
       "frame": "goal",
       "criteria": [
         {

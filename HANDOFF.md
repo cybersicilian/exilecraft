@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 23:18 MST, by codex-mcp-client: #3800 Nightly .9 Towns register, relations and crime in the Ledger. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 23:47 MST, by codex-mcp-client: #3790 Fitted door, bed and sleeping bag recipes use parts directly. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -90,7 +90,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-28 · Nightly .9 [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Include all active chat contributions. Run `python3 ~/Documents/Codex/2026-12-27/so/work/night9/check.py` in main. Inspect since-8.json, receipts and passes.json before cutoff. Reconcile local dials, machine costs and routes, late roads and food UI, branch fixes and both #3755 checks. Ported Starheath codec from .8, no .9 build or deployment.
 
-**2026-12-28 · [First shelter #3790](https://github.com/cybersicilian/exilecraft/issues/3790)** · The 2×2 stump, whittled pegs and drying rack make a Wattle Door and Meadow Straw Bed. Plank doors and wool beds consume them. Both pieces lead to A Home. Targeted javac, 38 advancement tests and vanilla JSON checks passed. Pending paired build and survival check.
+**2026-12-28 · [First shelter #3790](https://github.com/cybersicilian/exilecraft/issues/3790)** · The 2×2 Wattle Door and Meadow Straw Bed lead to A Home. Independent 3×3 recipes add rawhide fittings to simple doors, beds and sleeping bags. Rustic and Wake Lodge palettes use primitive furniture. Targeted Java and offline recipe checks passed. Combined build and Survival pending.
 
 **2026-12-28 · [Inventory crafting](https://github.com/cybersicilian/exilecraft/issues/388)** · Both inventories show Joinery and Construction level 5 without hovering. Taking Joinery opens 2×2. Fine Work opens 3×3. Ledger and starter guides agree. Source, layout and copy checked. Unbuilt.
 
@@ -140,7 +140,7 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 
 - Agents, L, #3798 — Verify each .9 owner receipt, reconcile reviewed fixes and .8 overlays, then check both packaged sides when authorized.
 
-- Human, S, #3790 — Craft and place both pieces from a fresh stump, sleep, claim, recover and upgrade them.
+- Human, S, #3790 — Check primitive furniture in rustic sites, craft and place both pieces, sleep, claim and make fitted versions independently.
 
 - Human, S, #3793 — Check Landfall chart, drag, compass and long notes at minimum scale.
 
@@ -432,6 +432,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 ## Deltas
 
+- **2026-12-28 23:47 MST** · codex-mcp-client · `h-9a33a2` — #3790 Fitted door, bed and sleeping bag recipes use parts directly. **Next:** Run ShelterGameTest, WhittleGameTest and Survival checks in the combined .9 build.
 - **2026-12-28 23:31 MST** · codex-mcp-client · `h-a82977` — #3798 Added since-8.json to the shared .9 check. **Next:** Run night9/check.py in main.
 - **2026-12-28 23:18 MST** · codex-mcp-client · `h-1d2994` — #3800 Nightly .9 Towns register, relations and crime in the Ledger. **Next:** Run town_ledger and check paired .9. **Issues:** opened #3800.
 - **2026-12-28 23:17 MST** · codex-mcp-client · `h-68809c` — #3802 Stump slips and world Ledger diagrams use the same active cells as ghosts and placement. **Next:** Test the partially inlaid stump and hand grids in the combined client under #3802.

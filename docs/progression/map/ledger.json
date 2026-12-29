@@ -25313,7 +25313,7 @@
 ["vanilla","minecraft:glass_bottle","Glass Bottle","item",0,"Glass at the workbench; flask bodies are Exile Core's","keep","construction","1","exile:workbench",""],
 ["vanilla","minecraft:*_wool","Wool","block",0,"Sheared from sheep; dyed at the loom","keep","tailoring","1","exile:loom",""],
 ["vanilla","minecraft:*_carpet","Carpet","block",0,"Wool at the loom","keep","tailoring","1","exile:loom",""],
-["vanilla","minecraft:*_bed","Bed","block",0,"Wool and planks at the loom","keep","tailoring","1","exile:loom",""],
+["vanilla","minecraft:*_bed","Bed","block",0,"Matching wool over a woven panel with rawhide straps and a frame between planks on a 3x3 stump","keep","","","",""],
 ["vanilla","minecraft:*_banner","Banner","block",1,"Wool, a stick and an iron nugget for the crossbar fitting; patterns on the vanilla loom","recipe","tailoring","1","exile:loom",""],
 ["vanilla","minecraft:*_dye","Dye","item",0,"From flowers and minerals on the crafting stump","keep","farming","1","",""],
 ["vanilla","minecraft:candle","Candle","block",0,"String and wax (#c:wax: honeycomb or Complicated Bees' beeswax)","recipe","construction","1","exile:workbench",""],
