@@ -428,6 +428,41 @@ public final class CheckFinance {
     }
 
 
+    static void counters() {
+        reset();
+        b.shops.staff(b,Map.of("smelter","n-smith"));
+        trade(D,"found shop 10");
+        int shop=b.next-3;
+        String manage="manage "+shop+" sponsor smelter";
+        reject(()->trade(B,manage));
+        trade(D,manage);
+        reject(()->trade(D,manage));
+        assert b.cash(TOWN)==4 && b.cash("n-smith")==2 && b.cash("f"+shop)==14;
+        assert b.shops.expanded(b,"smelter") && !b.shops.expanded(b,"sawyer");
+        assert b.shops.sale(b,"n-cook",99,99)==0;
+        assert b.shops.sale(b,"n-smith",19,19)==0;
+        b=b.draft();
+        assert b.shops.sale(b,"n-smith",21,40)==2;
+        assert b.census()+38==340 && b.firm(shop).earnings()==-4;
+        String notice=b.bulletin();
+        assert !notice.contains("n-smith") && notice.contains("smelter");
+        b.shops.staff(b,Map.of("smelter","n-new"));
+        assert b.shops.sale(b,"n-new",100,100)==0 && !b.shops.expanded(b,"smelter");
+        b.day+=7;
+        b.shops.staff(b,Map.of("smelter","n-smith"));
+        assert b.shops.sale(b,"n-smith",100,100)==0;
+        reset();
+        trade(B,"found factory 10");
+        int factory=b.next-3;
+        b.shops.staff(b,Map.of("smelter",B));
+        assert b.shops.report(factory).end()==8 && b.census()==300;
+        b.day=8;
+        b.shops.staff(b,Map.of("smelter",B));
+        assert !b.shops.expanded(b,"smelter");
+        System.out.println("PASS private and resident sponsorship, real receipts, split purchases, replacement, expiry and loss");
+    }
+
+
     static void world() {
         b=new Exchange();
         var m=dawn(1,false);
@@ -457,6 +492,12 @@ public final class CheckFinance {
         assert Perils.record(lender,Perils.Cause.SACK,2,5);
         assert Perils.record(lender,Perils.Cause.CONTEST,2,0);
         assert !lender.bulletin().contains("underwriter");
+        lender.act("shop-owner",60,lender.revision,"deposit 60");
+        lender.act("shop-owner",0,lender.revision,"found shop 10");
+        int shop=lender.next-3;
+        lender.shops.staff(lender,Map.of("smelter","n-smith"));
+        lender.act("shop-owner",0,lender.revision,"manage "+shop+" sponsor smelter");
+        assert lender.shops.sale(lender,"n-smith",121,121)==6;
         System.out.println("WORKS "+lender.bulletin());
         assert snapshot.contains("basket");
         b.act(A,0,b.revision,"offer call c2 1 3 1 5");
@@ -472,6 +513,6 @@ public final class CheckFinance {
     }
     public static void main(String[] args) {
         if(!CheckFinance.class.desiredAssertionStatus()) throw new IllegalStateException("Enable assertions");
-        orders(); deeds(); obligations(); reports(); recovery(); margins(); longevity(); banking(); resale(); localStores(); projects(); estates(); shifts(); claims(); world();
+        orders(); deeds(); obligations(); reports(); recovery(); margins(); longevity(); banking(); resale(); localStores(); projects(); estates(); shifts(); claims(); counters(); world();
     }
 }

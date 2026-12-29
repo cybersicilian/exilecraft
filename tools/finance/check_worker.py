@@ -46,7 +46,15 @@ def check(path, filings, contracts, works, inspect=False):
         assert session.get(site+'/world/snapshot.json').json()['economy']['finance']==rows
         print('PASS real Java filings → exporter → HTTPS Worker. Private fields and hidden markets rejected.', flush=True)
         civic=project(dict(day=2,towns=[dict(town, filings=works)]), report, {})['finance']
-        assert len(civic)==len(rows) and put(civic)==204
+        assert len(civic)==len(rows)+1 and put(civic)==204
+        assert 'n-smith' not in json.dumps(civic) and 'shop-owner' not in json.dumps(civic)
+        store=civic[-1]
+        assert store['counter']['earned']==6 and store['counter']['gross']==121
+        for bad in [dict(shop='private'),dict(keeper='private'),dict(earned=7),dict(end=10)]:
+            assert put([store | dict(counter=store['counter'] | bad)])==400
+        for bad in [[11,0], [0,5], [True,0], ['name',0]]:
+            assert put([store | dict(corporate=bad)])==400
+        print('PASS counter receipts and ownership without keeper or shareholder identities', flush=True)
         incident=civic[0]['incidents'][0]
         assert incident==dict(cause='FLOOD',day=2,lost=18,paid=12)
         assert "underwriter" not in json.dumps(civic)

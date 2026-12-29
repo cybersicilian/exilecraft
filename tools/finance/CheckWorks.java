@@ -28,6 +28,26 @@ public final class CheckWorks {
     }
     public static void main(String[] args) {
         if(!CheckWorks.class.desiredAssertionStatus()) throw new IllegalStateException("Enable assertions");
+        // Retail and bulk sales share this receipt. The keeper keeps their
+        // turnover score and the town remits only the commission.
+        var market=village(4);
+        var keeperId=market.people.getFirst().id;
+        Exchange shop=new Exchange();
+        MarketDay opening=new MarketDay(shop);
+        opening.local=true; opening.treasury=5;
+        opening.counters.put("smelter","n"+keeperId);
+        opening.run(new MarketDay.Conditions(1,80,false,false,0,42));
+        shop.act("owner",40,shop.revision,"deposit 40");
+        shop.act("owner",0,shop.revision,"found shop 10");
+        shop.act("owner",0,shop.revision,"manage 2 sponsor smelter");
+        market.retailReceipt=(id,coins)->market.market.addTreasury(-shop.shops.sale(shop,"n"+id,coins,market.market.treasury()));
+        for(int sale:List.of(19,81)) {
+            market.market.addTreasury(sale);
+            ShopFronts.sold(market,market.people.getFirst(),sale);
+        }
+        assert market.market.treasury()==95 && shop.census()==45 && market.people.getFirst().turnover>0;
+        System.out.println("PASS shop front sale receipts conserve cash and preserve keeper turnover");
+
         Settlement seller=village(1),buyer=village(2),control=village(3);
         seller.market.setStock("stone",100);
         var route=new Transport.Link(seller.id,buyer.id,8);

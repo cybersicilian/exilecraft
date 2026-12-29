@@ -102,6 +102,7 @@ public final class ShopFronts {
 
     /** A sale to a customer, on top of the day's trade. */
     static void sold(Settlement s, Townsperson p, long copper) {
+        s.retailReceipt.accept(p.id,copper);
         p.turnover += copper / Math.max(1e-6, s.market.level());
     }
 

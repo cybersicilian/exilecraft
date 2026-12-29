@@ -45,6 +45,7 @@ public final class Exchange {
     public Map<String,String> heirs = new TreeMap<>();
     Map<String,Long> quotes = new TreeMap<>();
     long danger;
+    public Concessions shops=new Concessions();
     Perils perils=new Perils();
     public Projects projects=new Projects();
     public Dispatches dispatches=new Dispatches();
@@ -80,6 +81,7 @@ public final class Exchange {
         for(Firm f:x.firms.values()) f.votes=new TreeMap<>(f.votes);
         x.projects.restore();
         x.perils.restore();
+        x.shops.restore();
         x.audit();
         return x;
     }
@@ -121,6 +123,7 @@ public final class Exchange {
         return sum;
     }
     void audit() {
+        shops.audit(this);
         if(projects.debt!=0) {
             var debt=deals.get(projects.debt);
             require(debt!=null && debt.kind()==Contracts.Kind.SOVEREIGN && debt.live() && debt.writer().equals(TOWN) &&
@@ -345,6 +348,7 @@ public final class Exchange {
                     "Fee "+d.fee()+" paid on signing by the taker. Collateral stays locked. Rights expire at dawn.");
             }
             case "will" -> "Assets, orders and debts pass together when this sleeper leaves the register.";
+            case "sponsor" -> "Seven days at "+a[1]+". Pay the town four beads and the keeper two now. Earn one per twenty in receipts. A change of keeper suspends commissions. No refund if the shop closes.";
             case "subscribe" -> "One local public works loan up to this limit. Seven days at 5% rounded up. The town may default. Cash stays available. Use unsubscribe now before funding to revoke.";
             case "unsubscribe" -> "Cancel the standing instruction. Signed debt stays in force.";
             case "rumour" -> "Two beads to print. Misstating the ore fixing risks another six at audit.";
@@ -388,7 +392,7 @@ public final class Exchange {
                 actor=f.key();
                 a=Arrays.copyOfRange(a,2,a.length);
                 op=a[0];
-                require(Set.of("buy","sell","offer","forward","take","exercise","cancel","close","assign","margin","return","list","unlist","purchase").contains(op),"Outside the charter");
+                require(Set.of("buy","sell","offer","forward","take","exercise","cancel","close","assign","margin","return","list","unlist","purchase","sponsor").contains(op),"Outside the charter");
             }
             if(!Set.of("found","buy","sell","offer","forward","exercise","margin","list","assign","merge","elect").contains(op))
                 require(a.length==2,"Unexpected terms. Read /finance help");
@@ -398,6 +402,10 @@ public final class Exchange {
                 case "buy","sell" -> {
                     require(a.length==4,"buy/sell cN quantity price");
                     order(actor,a[1],op.equals("buy"),number(a[2]),number(a[3]));
+                }
+                case "sponsor" -> {
+                    require(!actor.equals(who),"Use manage charter-number sponsor counter");
+                    shops.sign(this,firm(Integer.parseInt(actor.substring(1))),a[1]);
                 }
                 case "subscribe" -> projects.authorize(this,actor,number(a[1]));
                 case "unsubscribe" -> { require(a[1].equals("now"),"unsubscribe now"); projects.authorize(this,actor,0); }

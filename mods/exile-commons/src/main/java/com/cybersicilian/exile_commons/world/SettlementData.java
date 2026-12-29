@@ -112,6 +112,7 @@ public final class SettlementData extends SavedData {
 
         Town(Settlement settlement, String dimension, BlockPos center) {
             this.settlement = settlement;
+            settlement.retailReceipt=(keeper,copper)->CountingHouse.retail(this,keeper,copper);
             this.dimension = dimension;
             this.center = center;
         }

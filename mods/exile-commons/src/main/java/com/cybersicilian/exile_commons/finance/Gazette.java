@@ -7,7 +7,15 @@ import static com.cybersicilian.exile_commons.finance.Exchange.*;
 final class Gazette {
     record Quote(long issued,long bid,long ask,long depth,List<long[]> tape) {}
     record Filing(int id,Trade kind,long cash,long reserve,long income,long wages,long inputs,long fees,long debt,
-                  long dividends,long newsDay,News news,boolean failed,Quote common,Quote preferred,List<List<Object>> terms,List<long[]> basket,long[] desk,Projects.Notice project,List<Perils.Entry> incidents) {}
+                  long dividends,long newsDay,News news,boolean failed,Quote common,Quote preferred,List<List<Object>> terms,List<long[]> basket,long[] desk,Projects.Notice project,List<Perils.Entry> incidents,Concessions.Report counter,long[] corporate) {}
+    private static long corporate(Exchange b,Firm issuer,String asset) {
+        long units=0;
+        for(var e:b.owners(asset+issuer.id).entrySet()) {
+            String owner=e.getKey();
+            if(owner.startsWith("f") && !owner.equals(issuer.key())) units+=e.getValue();
+        }
+        return units;
+    }
     static Quote quote(Exchange b,String a) {
         Order bid=b.best(a,true,""),ask=b.best(a,false,"");
         List<long[]> prints=b.tape.reversed().stream().filter(p->p.asset().equals(a)).limit(7)
@@ -46,7 +54,7 @@ final class Gazette {
             out.add(new Filing(f.id,f.kind,b.cash(f.key()),f.reserve,f.income,f.wages,f.inputs,f.fees,
                     Contracts.due(b,f.key()),f.paid,f.newsDay,f.news,f.failed,quote(b,"c"+f.id),quote(b,"p"+f.id),terms,portfolios.get(f.key()),
                     Banking.registrar(f)?new long[]{f.missed,Banking.cushion(f),Banking.liquid(b,f)}:null,f.id==1?b.projects.last:null,
-                    f.id==1&&!incidents.isEmpty()?incidents:null));
+                    f.id==1&&!incidents.isEmpty()?incidents:null,b.shops.report(f.id),new long[]{corporate(b,f,"c"),corporate(b,f,"p")}));
         }
         return JSON.toJson(out);
     }
@@ -60,6 +68,7 @@ final class Gazette {
             lines.add("Day "+e.day()+" · "+e.cause()+" · "+e.lost()+" units lost · indemnity "+e.paid());
             if(e.cause()==Perils.Cause.SACK) lines.add("Tithe: Arson is covered. Arson with a flag is foreign policy.");
         }
+        b.shops.describe(b,lines);
         b.dispatches.read(b.day,lines);
         if(b.projects.last!=null) lines.add(b.projects.text());
         if(b.projects.mandates.containsKey(who)) lines.add("Public works · one loan up to "+b.projects.mandates.get(who)+" beads");

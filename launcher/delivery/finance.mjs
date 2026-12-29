@@ -16,6 +16,7 @@ const news={
   MERGER:"Merger recorded",RECOVERY:"Insurance paid",AUDIT:"Accounts examined",MARGIN:"Additional short collateral required"
 };
 const kinds="CALL PUT FORWARD FUTURE BOND SOVEREIGN CONVERTIBLE MORTGAGE LOAN SHORT POLICY SWAP CREDIT SAVINGS CALAMITY".split(" ");
+const counters="fishmonger chandler smelter gem_dealer sawyer mason corn_factor greengrocer draper tanner collier victualler ironmonger glazier joiner stationer apothecary armourer importer".split(" ");
 const figures="cash reserve income wages inputs fees debt dividends".split(" ");
 export function validFinance(e,{list,row,integer}){
   if(!Object.hasOwn(e,"finance"))return true;
@@ -24,7 +25,7 @@ export function validFinance(e,{list,row,integer}){
     integer(q.depth,0,max)&&amount(q.bid)&&amount(q.ask)&&list(q.tape,7,p=>Array.isArray(p)&&p.length===4&&
       integer(p[0],0,e.day)&&integer(p[1],1,1e12)&&integer(p[2],1,max)&&integer(p[3],0,1));
   return list(e.finance,96,f=>{
-    if(!row(f,["market","id","kind","news","newsDay","failed","common","preferred","terms",...(f&&Object.hasOwn(f,"project")?["project"]:[]),...(f&&Object.hasOwn(f,"desk")?["desk"]:[]),...(f&&Object.hasOwn(f,"basket")?["basket"]:[]),...(f&&Object.hasOwn(f,"incidents")?["incidents"]:[]),...figures])||
+    if(!row(f,["market","id","kind","news","newsDay","failed","common","preferred","terms",...(f&&Object.hasOwn(f,"project")?["project"]:[]),...(f&&Object.hasOwn(f,"desk")?["desk"]:[]),...(f&&Object.hasOwn(f,"basket")?["basket"]:[]),...(f&&Object.hasOwn(f,"incidents")?["incidents"]:[]),...["corporate","counter"].filter(k=>f&&Object.hasOwn(f,k)),...figures])||
        !integer(f.market,0,e.markets.length-1)||!integer(f.id,1,999999999))return false;
     const key=f.market+"-"+f.id;
     if(keys.has(key))return false;
@@ -32,6 +33,14 @@ export function validFinance(e,{list,row,integer}){
     if(Object.hasOwn(f,"desk")&&(!["HOARD","BANK","COOP","BROKER","EXCHANGE"].includes(f.kind)||
        !Array.isArray(f.desk)||f.desk.length!==3||!amount(f.desk[0])||!integer(f.desk[1],0,100)||
        !amount(f.desk[2])||f.desk[2]>f.cash))return false;
+    if(Object.hasOwn(f,"corporate")&&(!Array.isArray(f.corporate)||f.corporate.length!==2||
+       !integer(f.corporate[0],0,10)||!integer(f.corporate[1],0,4)||f.corporate[0]>f.common?.issued||f.corporate[1]>f.preferred?.issued))return false;
+    if(Object.hasOwn(f,"counter")){
+      const a=f.counter;
+      if(!["SHOP","WORKSHOP","FACTORY","TRADER","CORPORATION"].includes(f.kind)||
+         !row(a,["shop","end","gross","earned"])||!counters.includes(a.shop)||!integer(a.end,7,e.day+7)||
+         !amount(a.gross)||!amount(a.earned)||a.earned!==Math.floor(a.gross/20)||a.earned>f.income)return false;
+    }
     if(Object.hasOwn(f,"incidents")&&(f.kind!=="HOARD"||!list(f.incidents,4,a=>validLoss(a,e.day,row,integer))))return false;
     if(Object.hasOwn(f,"project")){
       const a=f.project;
@@ -274,6 +283,11 @@ function filing(f,day,market,rank,filings){
    <p>Outside shareholders hold ${q.issued}/10 common${f.kind!=="HOARD"?" and "+f.preferred.issued+"/4 preferred":""}. Market cap at last trades ${cap}.</p>
    ${f.desk?`<p><b>Filing Desk №${f.id}</b> · 1 bead per charter · ${fmt(f.desk[0])} missed payments<br>
      ${fmt(f.desk[2])} available for operations · ${f.desk[1]}% held against longer debt. Today’s and tomorrow’s payments take priority.</p>`:""}
+   ${f.corporate?`<p><b>Ownership</b> · Common / Preferred<br>
+     Other charters ${f.corporate[0]} / ${f.corporate[1]} · Remaining holders ${q.issued-f.corporate[0]} / ${f.preferred.issued-f.corporate[1]} ·
+     Unissued ${10-q.issued} / ${(f.id===1?0:4)-f.preferred.issued}</p>`:""}
+   ${f.counter?`<p><b>${f.counter.shop.split("_").map(label).join(" ")} Counter</b> · ${day>=f.counter.end?"Ended":"Term to"} day ${f.counter.end}<br>
+     ${fmt(f.counter.gross)} in receipts · ${fmt(f.counter.earned)} in commissions · 6 paid up front</p>`:""}
    ${fundReport(f,filings,day)}
    <div class="columns"><div><b>Common · Last Trades</b><ul>${tape(q,day)}</ul></div>
    <div><b>Preferred · Bid ${f.preferred.bid||"—"} / Ask ${f.preferred.ask||"—"}</b><ul>${tape(f.preferred,day)}</ul></div>

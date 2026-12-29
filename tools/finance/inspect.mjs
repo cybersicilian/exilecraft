@@ -14,8 +14,14 @@ try {
     p.setDefaultTimeout(60000);
     await p.goto(site+'/economy',{waitUntil:"domcontentloaded"});
     await p.locator('#capital').click();
-    assert.equal(await p.locator('#filings details:visible').count(),3);
+    assert.equal(await p.locator('#filings details:visible').count(),process.env.WORKS?4:3);
     if(process.env.WORKS){
+      await p.locator('[name=q]').fill('smelter');
+      const store=p.locator('#filings details:visible');
+      assert.equal(await store.count(),1);
+      await store.locator('summary').click();
+      assert.match(await store.innerText(),/6 in commissions/);
+      await p.locator('[name=q]').fill('');
       await p.locator('[name=book]').selectOption('Works');
       const projects=p.locator('#worksList .project[data-market]:visible');
       assert.equal(await projects.count(),1);

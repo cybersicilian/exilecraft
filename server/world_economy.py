@@ -87,6 +87,7 @@ def routes(raw, ids, markets):
 CHARTERS = set('HOARD VENTURE SHOP WORKSHOP FACTORY TRADER BANK COOP BROKER INSURER FUND INDEX EXCHANGE CORPORATION'.split())
 NOTICES = set('CHARTER WAGES RETURN EATEN SALVAGE DISPUTE RUN DEFAULT LIQUIDATED DIVIDEND ELECTION EXPANSION MERGER RECOVERY AUDIT MARGIN'.split())
 DEEDS = set('CALL PUT FORWARD FUTURE BOND SOVEREIGN CONVERTIBLE MORTGAGE LOAN SHORT POLICY SWAP CREDIT SAVINGS CALAMITY'.split())
+COUNTERS = set('fishmonger chandler smelter gem_dealer sawyer mason corn_factor greengrocer draper tanner collier victualler ironmonger glazier joiner stationer apothecary armourer importer'.split())
 FIGURES = 'cash reserve income wages inputs fees debt dividends'.split()
 
 
@@ -119,6 +120,22 @@ def filings(town, day, goods):
                 and (asset == 'beads' or asset in goods or re.fullmatch('[cp][1-9][0-9]{0,8}', asset))
                 and all(price(n) and n <= 10**6 for n in (units, strike, fee))
                 and count(end, day + 120) and end > day and type(signed) is bool)
+
+    def ownership(f):
+        if 'corporate' not in f:
+            return True
+        c=f['corporate']
+        return (isinstance(c,list) and len(c)==2 and count(c[0],f['common']['issued'])
+                and count(c[1],f['preferred']['issued']))
+
+    def concession(f):
+        if 'counter' not in f:
+            return True
+        a=f['counter']
+        return (f['kind'] in ('SHOP','WORKSHOP','FACTORY','TRADER','CORPORATION') and isinstance(a,dict)
+                and set(a)=={'shop','end','gross','earned'} and isinstance(a['shop'],str) and a['shop'] in COUNTERS
+                and count(a['end'],day+7) and a['end']>=7 and count(a['gross']) and count(a['earned'])
+                and a['earned']==a['gross']//20 and a['earned']<=f['income'])
 
     def incident(a):
         if not isinstance(a,dict) or set(a) != {'cause','day','lost','paid'}:
@@ -182,7 +199,7 @@ def filings(town, day, goods):
         return
     seen = set()
     for f in rows[:64]:
-        if not isinstance(f, dict) or set(f) - {'basket','desk','project','incidents'} != set(FIGURES) | {
+        if not isinstance(f, dict) or set(f) - {'basket','desk','project','incidents','corporate','counter'} != set(FIGURES) | {
                 'id', 'kind', 'news', 'newsDay', 'failed', 'common', 'preferred', 'terms'}:
             continue
         if (price(f['id']) and f['id'] <= 999999999 and f['id'] not in seen
@@ -190,6 +207,7 @@ def filings(town, day, goods):
                 and isinstance(f['news'], str) and f['news'] in NOTICES and count(f['newsDay'], day)
                 and type(f['failed']) is bool and all(count(f[k]) for k in FIGURES)
                 and incidents(f) and project_notice(f) and desk(f) and basket(f) and quote(f['common'], 10) and quote(f['preferred'], 4)
+                and ownership(f) and concession(f)
                 and isinstance(f['terms'], list) and len(f['terms']) <= 12 and all(map(term, f['terms']))):
             seen.add(f['id'])
             yield f

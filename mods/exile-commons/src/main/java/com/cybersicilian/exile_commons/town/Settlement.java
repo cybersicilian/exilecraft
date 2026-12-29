@@ -36,6 +36,8 @@ public final class Settlement {
     private final Set<UUID> workedToday=new HashSet<>();
     public boolean workedToday(UUID person) { return workedToday.contains(person); }
 
+    /** Called after the customer paid for an outgoing sale. Never used for purchases by the town. */
+    public java.util.function.ObjLongConsumer<UUID> retailReceipt=(keeper,copper)->{};
     public final UUID id;
     public String name;
     public final Market market;

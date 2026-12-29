@@ -70,7 +70,7 @@ final class CountingHouse {
             if(input.equals("help")) {
                 for(String s:List.of("found shop 2","buy c2 1 2","sell p2 1 3","cancel 3","elect 2","dividend 2",
                         "retain 2","expand 2","merge 2 3","relief 10","subscribe 10","unsubscribe now","rumour 9","stock grain 1","deliver grain 1","offer call c2 1 4 1 7","offer calamity beads 1 8 1 7",
-                        "list 5 8","unlist 5","purchase 5","forward 2 ore 1 4 1 7","take 5","close 5","exercise 5","margin 5 2","return 5","assign 5 2","manage 2 offer bond beads 1 8 1 6","will "))
+                        "list 5 8","unlist 5","purchase 5","forward 2 ore 1 4 1 7","take 5","close 5","exercise 5","margin 5 2","return 5","assign 5 2","manage 2 offer bond beads 1 8 1 6","manage 2 sponsor smelter","will "))
                     action(p,s,s,false);
                 p.sendSystemMessage(Component.literal("Charters "+Arrays.toString(Exchange.Trade.values())+
                     " · 2 founder shares plus 1 bead fee. c votes, p has dividend priority.\n"+
@@ -90,6 +90,7 @@ final class CountingHouse {
             var draft=book.draft();
             if(draft.day<0) draft.day=Math.max(0,p.server.overworld().getDayTime()/24000L);
             String order=input.strip().toLowerCase(Locale.ROOT);
+            if(order.contains(" sponsor ")) Exchange.require(local(),"An active local counter is required");
             if(order.startsWith("relief ")) Exchange.require(local(),"The treasury is not local");
             if(order.startsWith("will ")) {
                 String name=order.substring(5);
@@ -146,6 +147,17 @@ final class CountingHouse {
         }
     }
 
+    static void retail(SettlementData.Town t,UUID keeper,long gross) {
+        String who="n"+keeper;
+        if(!t.finance.shops.hasKeeper(who) || !local()) return;
+        var market=t.settlement.market;
+        var draft=t.finance.draft();
+        long share=draft.shops.sale(draft,who,gross,market.treasury());
+        if(draft.revision==t.finance.revision) return;
+        market.addTreasury(-share);
+        t.finance=draft;
+    }
+
     private static boolean open(Settlement from,Settlement to) {
         return TownTrade.law().terms(TownTrade.stall(from),TownTrade.stall(to)).open();
     }
@@ -192,6 +204,8 @@ final class CountingHouse {
                         s.wage(q,DailyTick.professions,DailyTick.goods),(int)q.needs.mood(),
                         q.needs.food>=60 && q.housed,Objects.toString(q.profession,""),regard));
                 }
+                if(owned) DailyTick.level(server,t.dimension).ifPresent(level->
+                    TownShops.keepers(level,t).forEach((keeper,kind)->m.counters.put(kind.id(),"n"+keeper)));
                 int roads=0;
                 for(var link:TownLinks.linksOf(data,s.id)) {
                     if(!link.inRange()) continue;

@@ -11,6 +11,7 @@ public final class MarketDay {
     public record Resident(String id,long purse,long wage,int mood,boolean fed,String trade,int regard) {}
     public record Conditions(long day,long safety,boolean storm,boolean shut,int roads,long salt) {}
     public final Map<String,Long> stock=new TreeMap<>(), prices=new TreeMap<>(), purses=new TreeMap<>();
+    public final Map<String,String> counters=new TreeMap<>();
     public final List<Resident> people=new ArrayList<>();
     public final Set<String> onDuty=new HashSet<>();
     public boolean shortage;
@@ -38,6 +39,7 @@ public final class MarketDay {
             b.cancel(o.who(),o.id());
         if(local && !shortage && b.projects.barredUntil<=b.day && treasury<5 && b.deals.size()<220 && b.deals.values().stream().noneMatch(d->d.writer().equals(TOWN)))
             offer(b,TOWN,Kind.SOVEREIGN,CASH,1,10,1,6);
+        if(local) b.shops.staff(b,c.shut?Map.of():counters);
         int active=0;
         for(Resident p:people) if(p.fed && active++<24) invest(p,c);
         var candidates=people.stream().filter(p->p.fed&&!onDuty.contains(p.id)).toList();
