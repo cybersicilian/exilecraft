@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_tinkers.act0.knapping;
 
+import com.cybersicilian.exile_core.api.WorkPreview;
 import com.cybersicilian.exile_core.hints.ScenePose;
 import com.cybersicilian.exile_core.anim.Beats;
 import com.cybersicilian.exile_core.anim.WorkBeat;
@@ -45,7 +46,7 @@ import org.jetbrains.annotations.Nullable;
  * Wood and bone are cut at the pixel instead, on a carving ({@code act0/carving}).
  */
 @KeepsState.Exempt("A worksite: a stone laid down to knap; breaking it returns the stone.")
-public class KnapSurfaceBlockEntity extends BlockEntity implements ScenePose {
+public class KnapSurfaceBlockEntity extends BlockEntity implements ScenePose, WorkPreview {
     /** Smithing XP for a finished head (five times for the first of each kind, Core's "first" rule). */
     static final double XP_PER_HEAD = 6.0;
     /** Knapping trains Smithing only at its lowest levels; past this it gives nothing. */
@@ -70,6 +71,7 @@ public class KnapSurfaceBlockEntity extends BlockEntity implements ScenePose {
     }
 
     /** Client side: the head being knapped, in the stone, for the renderer to show; empty before one is chosen. */
+    @Override
     public ItemStack target() {
         return target.stack();
     }
@@ -261,10 +263,12 @@ public class KnapSurfaceBlockEntity extends BlockEntity implements ScenePose {
         sync();
     }
 
-    /** The chosen head's own name ("Knife Blade"), for the preview's label; empty before one is chosen. */
-    public Component headName() {
-        return pattern == null ? Component.empty()
-                : Component.translatable("exile_tinkers.knapping.pattern." + pattern.getNamespace() + "." + pattern.getPath());
+    /** The chosen head's own name ("Knife Blade"), for the look-at panel; empty before one is chosen. */
+    @Override
+    public Component patternName() {
+        if (pattern == null) return Component.empty();
+        String key = "exile_tinkers.knapping.pattern." + pattern.getNamespace() + "." + pattern.getPath();
+        return Component.translatableWithFallback(key, "");
     }
 
     private static int indexOf(List<KnapTable.Pattern> patterns, @Nullable ResourceLocation id) {
@@ -323,7 +327,7 @@ public class KnapSurfaceBlockEntity extends BlockEntity implements ScenePose {
         tag.putLong("Chips", chips);
         tag.putLong("PatternMask", patternMask);
         if (pattern != null) {
-            tag.putString("Pattern", pattern.toString());   // the client names the head over its preview
+            tag.putString("Pattern", pattern.toString());   // the look-at panel distinguishes similar heads
         }
         tag.putString("Display", BuiltInRegistries.BLOCK.getKey(display).toString());
         target.write(tag);

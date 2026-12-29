@@ -7,6 +7,7 @@ import com.cybersicilian.exile.rules.knapping.PixelMask;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.api.WorkPreview;
 import com.cybersicilian.exile_core.hints.ScenePose;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile_tinkers.act0.Act0;
@@ -50,7 +51,7 @@ import org.jetbrains.annotations.Nullable;
  * crossed. A fresh hit after a pause starts a new stroke.
  */
 @KeepsState.Exempt("A worksite: a stick or bone laid down to carve; breaking it untouched returns the stock.")
-public class CarvingBlockEntity extends BlockEntity implements ScenePose {
+public class CarvingBlockEntity extends BlockEntity implements ScenePose, WorkPreview {
     /** Ticks between two hits of one held stroke (vanilla repeats a held use every 4). */
     static final int STROKE_GAP = 6;
     /** Construction XP for a finished part (five times for the first of each kind, Core's "first" rule). */
@@ -79,6 +80,7 @@ public class CarvingBlockEntity extends BlockEntity implements ScenePose {
     }
 
     /** Client side: the part being cut, in the stock's material, for the renderer to show. */
+    @Override
     public ItemStack target() {
         return target.stack();
     }

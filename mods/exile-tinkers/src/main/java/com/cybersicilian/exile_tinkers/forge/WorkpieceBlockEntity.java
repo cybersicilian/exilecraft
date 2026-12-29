@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_tinkers.forge;
 
+import com.cybersicilian.exile_core.api.WorkPreview;
 import com.cybersicilian.exile_core.hints.ScenePose;
 import com.cybersicilian.exile_core.anim.Beats;
 import com.cybersicilian.exile_core.anim.WorkBeat;
@@ -47,7 +48,7 @@ import org.jetbrains.annotations.Nullable;
  * renderer.
  */
 @KeepsState.Exempt("A worksite: metal laid on an anvil; breaking it drops the metal with its work.")
-public class WorkpieceBlockEntity extends BlockEntity implements Tell, ScenePose {
+public class WorkpieceBlockEntity extends BlockEntity implements Tell, ScenePose, WorkPreview {
     /** Ticks between blows: holding use repeats every 4, so a held hammer rings every other repeat. */
     public static final int STRIKE_TICKS = 8;
 
@@ -505,6 +506,7 @@ public class WorkpieceBlockEntity extends BlockEntity implements Tell, ScenePose
      * Client side, for the renderer: the whole finished part, shown turning above the anvil so the smith sees what they
      * are forging. Empty before a part is chosen.
      */
+    @Override
     public ItemStack target() {
         Work work = piece.get(Forge.WORK.get());
         if (work == null) {

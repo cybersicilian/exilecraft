@@ -10,7 +10,6 @@ import java.util.List;
 import com.cybersicilian.exile_tinkers.forge.PixelFace;
 import com.cybersicilian.exile_tinkers.forge.client.PixelCells;
 import net.minecraft.client.Minecraft;
-import net.minecraft.network.chat.Component;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
@@ -85,8 +84,7 @@ public class CarvingRenderer implements BlockEntityRenderer<CarvingBlockEntity> 
             PixelCells.outline(facing, work.piece(), H + 0.004F, pose, buffers.getBuffer(RenderType.lines()),
                     PixelCells.inkFor(carving.display()));
             if (carving.getLevel() != null) {
-                TargetGhost.render(carving.target(), Component.empty(), carving.getBlockPos(), H, partialTick,
-                        carving.getLevel(), pose, buffers, light, overlay);
+                TargetGhost.render(carving.target(), H, partialTick, carving.getLevel(), pose, buffers, light, overlay);
             }
         }
     }

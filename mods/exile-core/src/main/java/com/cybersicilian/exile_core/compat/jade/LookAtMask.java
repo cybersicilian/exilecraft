@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.compat.jade;
 import com.cybersicilian.exile.rules.LookAtRules;
 import com.cybersicilian.exile.rules.LookAtRules.Line;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.api.WorkPreview;
 import com.cybersicilian.exile_core.ui.client.dusk.Dusk;
 import java.util.ArrayList;
 import java.util.BitSet;
@@ -11,6 +12,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import javax.annotation.Nullable;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -50,6 +52,15 @@ public final class LookAtMask {
         @Override
         public void appendTooltip(ITooltip tooltip, BlockAccessor accessor, IPluginConfig config) {
             mask(tooltip, accessor, LookAtJade.Reads.BLOCK.decodeFromData(accessor));
+            // The player's chosen output is always readable. Keep its name off the cells they aim at.
+            if (accessor.getBlockEntity() instanceof WorkPreview work) {
+                ItemStack part = work.target();
+                if (part.isEmpty()) return;
+                Component pattern = work.patternName();
+                boolean named = !pattern.getString().isEmpty();
+                if (named) tooltip.add(pattern);
+                tooltip.add(named ? part.getHoverName().copy().withStyle(ChatFormatting.GRAY) : part.getHoverName());
+            }
         }
 
         @Override

@@ -13,7 +13,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
-import net.minecraft.network.chat.Component;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -92,8 +91,7 @@ public class WorkpieceRenderer implements BlockEntityRenderer<WorkpieceBlockEnti
         PixelCells.outline(facing, draw.piece(), TOP, pose, lines);
         marks(facing, draw, pose, lines, entity.workable(level.getGameTime()));
         aim(entity, facing, draw, pose, lines);
-        TargetGhost.render(entity.target(), Component.empty(), entity.getBlockPos(), TOP, partialTick, level, pose,
-                buffers, light, overlay);
+        TargetGhost.render(entity.target(), TOP, partialTick, level, pose, buffers, light, overlay);
     }
 
     /** Frame the actual cell under the hammer, even at an angle. No hint about which blow is best. */

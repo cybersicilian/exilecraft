@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 05:25 MST, by codex-mcp-client: #3709 optional atlasRows on Sodium 0.8.13 adjusts V at shader setup. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 06:24 MST, by codex-mcp-client: #3808 Knapping, carving and forge target names moved from the work grid to Jade. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-29 · Work previews [#3808](https://github.com/cybersicilian/exilecraft/issues/3808)** · Knapping, carving and anvil names moved to the Jade panel to keep cells clear. Eight mock checks passed. No build or client run.
+
 **2026-12-29 · [Terrain edges](docs/atlas-rows.md#terrain-correction-after-8) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Atlas trimming stays off. Light capped replay eliminated 86,235 outward UV endpoints. Check seams, footprint and FPS after #3750.
 
 **2026-12-29 · [Wild plants](tools/textures/biome_flora.py) · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · 067420bb35 adds six garden forms, woodland caps and biome flora. Eight tests passed offline. Verify in .9.
@@ -117,6 +119,8 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 [28 December checks for towns, quest marks, bladder, meadow art, households, Veil, Ponder and crafting](docs/handoff/checks-2026-12-28-towns.md)
 
 ## Triage
+
+- Human, S, #3808 — Cycle parts and aim straight down across all three grids in the next client.
 
 - Human, S, #3805 — Verify survival slots, clothing swaps and wearable effects in .9.
 
@@ -240,6 +244,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3808](https://github.com/cybersicilian/exilecraft/issues/3808) — Verify the names follow the selection in Jade and no text floats over the knapping, carving or forge grid.
 
 - [#3805](https://github.com/cybersicilian/exilecraft/issues/3805) — Run the full-pack wearable GameTests and check [equipment](docs/accessories.md) in survival.
 
@@ -442,6 +448,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 [28 December, 23:12–23:47 MST](docs/handoff/deltas-2026-12-28-23.md)
 
+- **2026-12-29 06:24 MST** · codex-mcp-client · `h-ca2fb4` — #3808 Knapping, carving and forge target names moved from the work grid to Jade. **Next:** Verify selection, empty targets and steep views in the next client (#3808). **Issues:** opened #3808.
 - **2026-12-29 02:22 MST** · codex-mcp-client · `h-201eb7` — #3805 Wearable slots, clothing use and survival menu checks. **Next:** Run the full-pack wearable GameTests and verify clothing swaps, flight, buoyancy and visual hints in .9 under #3805. **Issues:** opened #3805.
 - **2026-12-29 01:22 MST** · codex-mcp-client · `h-bd9288` — #3706 Deployed and verified the 16-release changelog on both production routes. **Next:** Next signed launcher picks up offline notes.
 - **2026-12-29 01:06 MST** · codex-mcp-client · `h-1b0539` — #3798 Intact crossings, protected timber and dimension-scoped DT growth. **Next:** Fresh terrain and paired tree checks in .9 (#3798, #3497).
