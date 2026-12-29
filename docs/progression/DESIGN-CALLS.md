@@ -48,6 +48,14 @@ supply diamond. Keep a full glass block per bottle or washable window before cut
 Run `WorkshopRecipesTest` for the templates and `workshopProfiles` against the combined
 recipe manager to catch conditional recipes, generated wood sets and serializer changes.
 
+## Tooltip Pages (#3826, #3829)
+
+Show one topic at a time. Keep the item's own details on its first page, including food
+warnings. Features can contribute a named page while the card is gathered. A page keeps
+its identity when new prices arrive. Ask for a bulk quote on opening Economics and
+keep the Trading comparison available while it loads. Leave ordinary scrolling to the
+inventory and Alt to the glossary. Searches still see the original description.
+
 ## Cargo Quotes (#3829)
 
 A shop locks a whole lot for the visit. Compare one keeper at a time, preferring the most

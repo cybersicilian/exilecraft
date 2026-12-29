@@ -202,11 +202,15 @@ stores, and a rich trade's folk drink better than a poor one's.
 
 **Known Markets**
 
-Hover over an item to see what you can buy and sell in nearby towns, nearest first.
+Use **←** and **→** or hold Shift and scroll over an item to switch views. Only available
+views appear. Food opens on **Nutrition**. **Chemistry** lists an item's elements.
+Hold Alt to expand the current view. In **Trading**, compare nearby towns, nearest first.
+Use **↑** and **↓** to page through towns.
+
 Read each row from your side of the trade. **Qty** is the number of items in one lot.
 **Price** is the cost or payment for that whole lot. **Lots** tells you how many times
 you can trade at that price. For example, a Buy row with 4 items, 12 garnets and 3 lots
-offers up to 12 items for 36 garnets. Press Shift for the next page of towns.
+offers up to 12 items for 36 garnets.
 
 Trade reaches 512 blocks at level 1, 1,280 at 50 and 2,048 at 99, measured across the ground in
 your dimension. Visiting a town, discovering its village, hearing a matching rumour, reading a
@@ -222,8 +226,9 @@ and a bargain struck at the counter can change what you actually trade.
 
 **Cargo Quotes**
 
-Tap Alt over an item to price the stack under your pointer. Tap again for 64, then 256, then
-the usual lots. The card skips duplicate sizes. Shift moves to the next town. Each row is
+Choose **Economics** for a quote on the stack under your pointer. Press Space to cycle
+between your stack, 64 and 256 items. Duplicate sizes are skipped. Use **↑** and **↓**
+to change towns. Each row is
 a separate way to trade. **Qty** shows how many items you can trade for the **Total**.
 **Rate** shows the price for one item or bundle. An arrow connects the first and last
 unit prices. **Limit** explains why a trade would stop short.

@@ -7,10 +7,11 @@ import com.cybersicilian.exile_commons.world.MarketNews.View;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.food.ExileFood;
 import com.cybersicilian.exile_core.ui.client.IconLine;
+import com.cybersicilian.exile_core.ui.client.dusk.CardPages;
 import com.mojang.datafixers.util.Either;
 import java.util.List;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screens.Screen;
+import org.lwjgl.glfw.GLFW;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -26,8 +27,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 public final class MarketCards {
     private MarketCards() {}
     private static int ticket, next, refresh, page, lastTick;
-    private static boolean down, alt;
-    private static int quantity, pageSize = 1;
+    private static int quantity, requested, received, town;
     private static Key key;
     private static View view;
     private record Key(ResourceLocation item, boolean cured, int count, int player, String name, ResourceLocation dimension, BlockPos at) {}
@@ -41,7 +41,10 @@ public final class MarketCards {
     }
 
     public static void accept(View result) {
-        if (result.ticket() == ticket) view = result;
+        if (result.ticket() == ticket) {
+            view = result;
+            received = requested;
+        }
     }
 
     @SubscribeEvent
@@ -63,43 +66,60 @@ public final class MarketCards {
             ticket++;
             view = null;
             page = refresh = 0;
-            down = Screen.hasShiftDown();
-            quantity = 0;
-            alt = false;
+            quantity = key.count;
+            requested = received = town = 0;
         }
-        boolean pressed = Screen.hasAltDown();
-        if (pressed && !alt) {
-            quantity = nextSize();
-            ticket++;
-            view = null;
-            refresh = 0;
-        }
-        alt = pressed;
         if (p.tickCount >= next && p.tickCount >= refresh) {
-            PacketDistributor.sendToServer(new Read(++ticket, key.item, key.cured, quantity));
+            PacketDistributor.sendToServer(new Read(++ticket, key.item, key.cured, requested));
             next = p.tickCount + 3;
             refresh = p.tickCount + 100;
         }
         if (view == null || view.rows().isEmpty()) return;
-        int space = mc.getWindow().getGuiScaledHeight() - event.getTooltipElements().size() * (mc.font.lineHeight + 2);
-        int size = quantity > 0 ? 1 : Math.clamp((space - 60) / 24, 1, 3);
-        if (size != pageSize) page = page * pageSize / size;
-        pageSize = size;
-        int pages = Math.ceilDiv(view.rows().size(), size);
-        boolean shift = Screen.hasShiftDown();
-        if (shift && !down) page++;
-        down = shift;
+        int count = view.rows().size();
+        int size = Math.clamp((mc.getWindow().getGuiScaledHeight() - 100) / 24, 1, 3);
+        int pages = Math.ceilDiv(count, size);
         page %= pages;
-        var rows = view.rows().subList(page * size, Math.min(view.rows().size(), (page + 1) * size));
-        // A posted offer is executable as written. Keep coins, quantities and navigation out of prose folding
-        // and Precision rounding, regardless of how long a translated label is.
-        var table = new MarketTable(mc.font, rows, view.radius(), quantity, nextSize(), page + 1, pages);
-        event.getTooltipElements().add(Either.right(new IconLine(List.of(table))));
+        town %= count;
+        CardPages.add(event, "exile_commons.market.trading", "Trading", 10, () -> {
+            var rows = view.rows().subList(page * size, Math.min(count, (page + 1) * size));
+            return Either.right(new IconLine(List.of(
+                    new MarketTable(mc.font, rows, view.radius(), 0, 0, page + 1, pages))));
+        }, code -> {
+            int step = direction(code);
+            if (pages == 1 || step == 0) return false;
+            page = Math.floorMod(page + step, pages);
+            town = page * size;
+            return true;
+        });
+        CardPages.add(event, "exile_commons.market.economics", "Economics", 20, () -> {
+            // Ask for fills only when this page is read. Keep the other pages while a new quote travels.
+            if (requested != quantity) {
+                requested = quantity;
+                ticket++;
+                refresh = 0;
+            }
+            if (received != quantity) return Either.left(net.minecraft.network.chat.Component.literal("…"));
+            return Either.right(new IconLine(List.of(new MarketTable(mc.font, List.of(view.rows().get(town)),
+                    view.radius(), quantity, nextSize(), town + 1, count))));
+        }, code -> {
+            if (code == GLFW.GLFW_KEY_SPACE && nextSize() != quantity) {
+                quantity = nextSize();
+                return true;
+            }
+            int step = direction(code);
+            if (count == 1 || step == 0) return false;
+            town = Math.floorMod(town + step, count);
+            page = town / size;
+            return true;
+        });
+    }
+
+    private static int direction(int code) {
+        return code == GLFW.GLFW_KEY_UP ? -1 : code == GLFW.GLFW_KEY_DOWN ? 1 : 0;
     }
 
     private static int nextSize() {
-        if (quantity == 0) return key.count;
-        if (quantity < 64) return 64;
-        return quantity < MarketNews.MAX_CARGO ? MarketNews.MAX_CARGO : 0;
+        if (quantity == key.count) return key.count == 64 ? MarketNews.MAX_CARGO : 64;
+        return quantity == 64 && key.count != MarketNews.MAX_CARGO ? MarketNews.MAX_CARGO : key.count;
     }
 }

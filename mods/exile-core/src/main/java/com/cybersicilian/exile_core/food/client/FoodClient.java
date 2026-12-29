@@ -21,6 +21,7 @@ import com.cybersicilian.exile_core.hud.client.HudPlate;
 import com.cybersicilian.exile_core.hud.client.InnerEar;
 import com.cybersicilian.exile_core.skills.Senses;
 import com.cybersicilian.exile_core.ui.client.IconLine;
+import com.cybersicilian.exile_core.ui.client.dusk.CardPages;
 import com.cybersicilian.exile.rules.Food;
 import com.cybersicilian.exile.rules.sense.Figures;
 import com.cybersicilian.exile_core.ui.client.dusk.Dusk;
@@ -163,10 +164,12 @@ public final class FoodClient {
 
     /** One approximation sign per line. Alt and searches still see the complete nutrient list. */
     private static void serving(RenderTooltipEvent.GatherComponents e) {
-        if (IconLine.words() || Minecraft.getInstance().level == null) return;
+        if (Minecraft.getInstance().level == null || e.getItemStack().isEmpty()) return;
         var stack = e.getItemStack();
         Food food = FoodStacks.food(stack);
         if (food == null) return;
+        CardPages.primary(e, "exile_core.card.nutrition", "Nutrition");
+        if (IconLine.words()) return;
         var lines = e.getTooltipElements();
         int precision = Senses.precision();
         String prefix = Figures.exact(precision) ? "" : "≈ ";

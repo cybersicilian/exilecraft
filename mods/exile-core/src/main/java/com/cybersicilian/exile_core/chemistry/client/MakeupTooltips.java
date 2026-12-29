@@ -6,6 +6,7 @@ import com.cybersicilian.exile_core.bestiary.GemStacks;
 import com.cybersicilian.exile_core.itemtext.ItemSubtitles;
 import com.cybersicilian.exile_core.rockhound.Assay;
 import com.cybersicilian.exile_core.ui.client.IconLine;
+import com.cybersicilian.exile_core.ui.client.dusk.CardPages;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -169,9 +170,18 @@ public final class MakeupTooltips {
      */
     static void chips(RenderTooltipEvent.GatherComponents e) {
         ItemStack stack = e.getItemStack();
-        if (stack.isEmpty() || Screen.hasShiftDown() || Assay.hidden(id(stack))) return;
+        if (stack.isEmpty() || Assay.hidden(id(stack))) return;
         Component words = words(stack);
         if (words == null) return;
+        var lines = e.getTooltipElements();
+        int at = IconLine.find(lines, words);
+        if (at < 1) return;
+        if (!Screen.hasShiftDown() && !IconLine.words()) drawChips(e, stack, words);
+        var line = lines.remove(at);
+        CardPages.add(e, "exile_core.card.chemistry", "Chemistry", 30, () -> line, code -> false);
+    }
+
+    private static void drawChips(RenderTooltipEvent.GatherComponents e, ItemStack stack, Component words) {
         List<IconLine.Piece> pieces = new ArrayList<>();
         for (String symbol : MakeupData.of(stack).elements()) {
             Element el = elements.get(symbol);

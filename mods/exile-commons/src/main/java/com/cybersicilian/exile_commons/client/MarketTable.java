@@ -35,7 +35,7 @@ final class MarketTable implements IconLine.Piece {
         cargo = quantity > 0;
         String paging = pages == 1 ? "" : page + "/" + pages;
         shift = pages == 1 ? "" : tr(cargo ? "next" : "next_page");
-        next = nextSize == 0 ? tr("back") : tr("more", nextSize);
+        next = nextSize == quantity ? "" : tr("more", nextSize);
         if (cargo) {
             var town = rows.getFirst();
             title = tr("cargo", quantity);
@@ -60,7 +60,7 @@ final class MarketTable implements IconLine.Piece {
         // Constrain generated place names without truncating any of the price or quantity fields.
         if (!cargo) widths[0] = Math.min(widths[0], 86);
         int table = Arrays.stream(widths).sum() + GAP * (widths.length - 1);
-        int controls = font.width("Alt " + next) + (shift.isEmpty() ? 0 : font.width("Shift " + shift) + 24);
+        int controls = (next.isEmpty() ? 0 : font.width(tr("space") + " " + next)) + (shift.isEmpty() ? 0 : font.width("↑↓ " + shift) + 24);
         width = Math.max(table, Math.max(controls, font.width(title) + GAP + Math.min(144, font.width(detail))));
     }
 
@@ -96,10 +96,10 @@ final class MarketTable implements IconLine.Piece {
     }
 
     @Override public int width(Font font) { return width; }
-    @Override public int height() { return 48 + PITCH * offers.size(); }
+    @Override public int height() { return (next.isEmpty() && shift.isEmpty() ? 29 : 44) + PITCH * offers.size(); }
 
     @Override public void draw(GuiGraphics g, Font font, int x, int y) {
-        g.fill(x, y + 2, x + width, y + 3, 0xFF000000 | Dusk.LINE);
+        y -= 5;
         draw(g, font, title, x, y + 7, Dusk.GILT_HI);
         String right = fit(font, detail, width - font.width(title) - GAP);
         draw(g, font, right, x + width - font.width(right), y + 7, Dusk.TEXT);
@@ -112,9 +112,10 @@ final class MarketTable implements IconLine.Piece {
             top += PITCH;
             shade = !shade;
         }
+        if (next.isEmpty() && shift.isEmpty()) return;
         g.fill(x, top, x + width, top + 1, 0xFF000000 | Dusk.MARK);
-        key(g, font, x, top + 5, "Alt", next);
-        if (!shift.isEmpty()) key(g, font, x + width - font.width("Shift " + shift) - 5, top + 5, "Shift", shift);
+        if (!next.isEmpty()) key(g, font, x, top + 5, tr("space"), next);
+        if (!shift.isEmpty()) key(g, font, x + width - font.width("↑↓ " + shift) - 5, top + 5, "↑↓", shift);
     }
 
     private void row(GuiGraphics g, Font font, int x, int y, String[] cells, int tint) {

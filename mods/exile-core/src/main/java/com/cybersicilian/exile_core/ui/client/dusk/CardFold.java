@@ -19,6 +19,7 @@ public final class CardFold {
     private CardFold() {}
 
     public static void init(IEventBus modBus) {
+        CardPages.init();
         modBus.addListener((RegisterClientTooltipComponentFactoriesEvent e) -> {
             e.register(CardRule.class, row -> row);
             e.register(CardRule.Gap.class, gap -> gap);
@@ -28,6 +29,7 @@ public final class CardFold {
 
     private static void fold(RenderTooltipEvent.GatherComponents e) {
         if (e.getItemStack().isEmpty()) return;
+        CardPages.arrange(e);
         arrange(e.getTooltipElements(), ItemRank.of(e.getItemStack()),
                 !IconLine.words() && !Screen.hasShiftDown() && !Screen.hasControlDown());
     }
