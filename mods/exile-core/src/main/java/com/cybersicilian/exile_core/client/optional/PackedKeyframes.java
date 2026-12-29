@@ -10,6 +10,7 @@ import it.unimi.dsi.fastutil.objects.ReferenceOpenHashSet;
 import java.util.List;
 import java.util.RandomAccess;
 import software.bernie.geckolib.animation.EasingType;
+import software.bernie.geckolib.animation.keyframe.AnimationPoint;
 import software.bernie.geckolib.animation.keyframe.BoneAnimation;
 import software.bernie.geckolib.animation.keyframe.Keyframe;
 import software.bernie.geckolib.animation.keyframe.KeyframeLocation;
@@ -158,6 +159,16 @@ public final class PackedKeyframes extends AbstractObjectList<Keyframe<MathValue
     @SuppressWarnings("unchecked") // All expanded entries originate from List<Keyframe<MathValue>>.
     private Keyframe<MathValue> key(int i) {
         return (Keyframe<MathValue>) keys[i];
+    }
+
+    // Only constant endpoints reach the indexed lookup. GeckoLib 4.9.5 applies
+    // axis signs and degree conversion exclusively to nonconstant expressions.
+    // Keep the temporary location local even when the final point enters a queue.
+    public AnimationPoint point(double tick) {
+        var location = locate(tick);
+        if (location == null) return null;
+        var k = location.keyframe();
+        return new AnimationPoint(k, location.startTick(), k.length(), k.startValue().get(), k.endValue().get());
     }
 
     // Match AnimationController's strict end > tick and its exact order of subtraction.

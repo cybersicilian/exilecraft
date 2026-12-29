@@ -41,12 +41,16 @@ PYTHON
 javac -J-Xmx170m -J-XX:TieredStopAtLevel=1 -J-XX:ActiveProcessorCount=1 -proc:none -sourcepath '' --release 21 -cp "$cp" -d "$tmp" \
     "$tmp/GeckoLibConstants.java" "$core"/client/optional/{CompactAnimationKeys,ColdClips,PackedKeyframes,PunchyGeometry}.java \
     "$core"/mixin/compat/{geckolib/CompactAnimationMixin,geckolib/DeferredBoneMixin,geckolib/IndexedPlaybackMixin,geckolib/StreamGeometryMixin,punchy/MappedModelBonesMixin}.java \
-    tools/perf/{frames/OfflineMixin,CheckBoneMatrices,InstalledAssets,MeshParity,CheckAnimationLoad,CheckMeshCache,CheckPlayback,CheckPunchyGeometry,CheckCompactAnimationKeys,CheckColdClips}.java
+    tools/perf/{frames/OfflineMixin,CheckBoneMatrices,InstalledAssets,MeshParity,CheckAnimationLoad,CheckMeshCache,CheckPlayback,CheckPlaybackPair,CheckPunchyGeometry,CheckCompactAnimationKeys,CheckColdClips}.java
+paired=false
+if [[ ${2:-} == --paired || ${2:-} == --queues ]]; then paired=true; fi
 tracks=false
-if [[ ${2:-} == --tracks || ${2:-} == --linear ]]; then tracks=true; fi
+if [[ ${2:-} == --tracks || $paired == true || ${2:-} == --linear ]]; then tracks=true; fi
 if [[ ${2:-} == --attachments || ${2:-} == --skeletons || $tracks == true ]]; then
     ref=11699e298
-    if [[ $2 == --linear ]]; then
+    if [[ $2 == --queues ]]; then
+        ref=5d82a83de
+    elif [[ $2 == --linear || $2 == --paired ]]; then
         ref=f2d2abd37
     elif [[ $2 == --tracks ]]; then
         ref=ac9118f05
@@ -59,6 +63,7 @@ if [[ ${2:-} == --attachments || ${2:-} == --skeletons || $tracks == true ]]; th
     mkdir -p "$tmp/previous"
     sources=(client/optional/CompactAnimationKeys mixin/compat/geckolib/{CompactAnimationMixin,DeferredBoneMixin})
     if [[ $tracks == true ]]; then sources+=(client/optional/PackedKeyframes); fi
+    if [[ $paired == true ]]; then sources+=(mixin/compat/geckolib/IndexedPlaybackMixin); fi
     for src in "${sources[@]}"; do
         git show "$ref:$core/$src.java" > "$tmp/previous/${src##*/}.java"
     done
@@ -71,8 +76,19 @@ if [[ ${2:-} == --playback || $tracks == true ]]; then
     play=(java -ea -Xbatch -Xmx224m -XX:+UseSerialGC -XX:ActiveProcessorCount=1 -XX:MarkSweepAlwaysCompactCount=1)
     "${play[@]}" -cp "$tmp:$cp" CheckColdClips
     "${play[@]}" -cp "$tmp:$cp" CheckCompactAnimationKeys
-    "${play[@]}" -cp "$tmp:$cp" CheckPlayback weave
+    "${play[@]}" -cp "$tmp:$cp" CheckPlayback weave samples
     if [[ $tracks == true ]]; then
+        if [[ $paired == true ]]; then
+            cp play.json previous/
+            (cd previous && "${play[@]}" -cp "$tmp/previous:$tmp:$cp" CheckPlayback weave)
+            for input in "$front" "$game"; do
+                for compact in false true; do
+                    "${play[@]}" -Dexilecraft.compact="$compact" -cp "$tmp" CheckPlaybackPair "$input" \
+                        "$tmp/previous/woven:$tmp/previous:$tmp:$cp" "$tmp/woven:$tmp:$cp" "$2"
+                done
+            done
+            exit 0
+        fi
         "${play[@]}" -cp "$tmp:$cp" CheckAnimationLoad "$game" candidate
         for input in "$game" "$front"; do
             "${play[@]}" -cp "$tmp/woven:$tmp:$cp" CheckPlayback verify "$input"

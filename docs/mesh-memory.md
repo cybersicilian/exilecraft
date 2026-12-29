@@ -83,6 +83,55 @@ duration bits. Scripted values, custom curves, step keys and pack overrides stay
 The test samples the real interpolator at a quarter and three quarters of each replaced
 key. The dictionary lives only during a file bake.
 
+## Queued animation samples
+
+Both clients use **Animation keys** for GeckoLib 4.9.5. During normal clip
+playback, the controller queues points for three axes each of rotation,
+position and scale. Untouched packed tracks have constant endpoints. This
+version applies rotation sign and degree conversion only to nonconstant
+expressions. Construct the point at the indexed lookup so its temporary
+location can stay local, even when the point itself escapes into a queue.
+Keep a fresh point per request. Edited lists, expressions and custom packs
+use the original operation. Transitions, interpolation, event handling and
+queue order stay with GeckoLib. Recheck all nine call sites on version changes.
+
+With Java 21 and the managed .7 files, run
+`~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-geometry.sh "$GAME" --queues`.
+The control at `5d82a83de` already includes the single-use storage below. Each
+profile runs both transformed controllers on the same thread in a 224 MiB JVM
+with separate class loaders. Compact reverses the loading order. The first
+four pairs warm up. The remaining ten alternate which version runs first.
+
+The fixture uses eight ticks per clip, real bone queues and empty event lists.
+It keeps positive finite clips with constant endpoints. Before timing, each
+queued result must select the scanner's key object and exact local tick bits.
+The replay checks queue lengths, durations, start and end values, edits
+and reevaluation at the same tick. CPU and allocations are medians per sweep.
+The paired CPU change is the median of ten individual relative changes.
+
+| Clips | Profile | Allocated MiB | CPU ms | Paired CPU change | Faster pairs |
+|---|---|---:|---:|---:|---:|
+| Frontier, 1,176 | Normal | 32.085 → 32.085 | 26.61 → 26.49 | +0.1% | 4/10 |
+| Frontier, 1,176 | Compact | 32.085 → 32.085 | 25.45 → 25.92 | +4.7% | 2/10 |
+| Ten sources, 1,497 | Normal | 39.848 → 30.229 | 20.52 → 20.2 | -2.8% | 7/10 |
+| Ten sources, 1,497 | Compact | 39.848 → 30.229 | 23.35 → 23.8 | +1.1% | 5/10 |
+
+The four existing parser skips below were the same in both implementations.
+A tested eight-slot point cache also reduced allocation, but increased CPU
+by 15–17% on Frontier. Direct sampling keeps no additional cache.
+The allocation figures are temporary bytes per sweep. The test does not
+measure retained heap, frames or process RAM. Check first play, transitions,
+scripted rotations, reloading and equipment swaps on both clients once
+the #3750 safety hold clears.
+
+For the earlier single-use change, `--paired` compares `f2d2abd37` with
+the current lookup using the same alternating harness. Mode 0 samples
+all axes, mode 1 uses batches of 128, and mode 2 passes those batches
+through one animation point queue. The latter forces points to survive
+the call. It exposed a mixed-track slowdown missed by the value-only
+checks. This synthetic queue calls the individual sampler. Use `--queues`
+to exercise the actual current-clip loop and individual bone queues.
+
 ## Single-use animation keys
 
 The shared **Animation keys** setting in Normal and Compact now keeps qualifying
