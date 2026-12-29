@@ -72,4 +72,26 @@ class DiaryIndexTest {
         assertTrue(job.words().contains("partly heard"));
         assertEquals(3, answer.getSiblings().size());
     }
+
+    @Test void sketchesUseHeardComponentsNotTextOrUnseenOptions() {
+        var person = new DiaryIndex.Entry(Tab.PEOPLE, 0, "!", Component.literal("Mara"),
+                Component.empty().append(Component.translatable("exile_commons.trade.smith")));
+        var job = new DiaryIndex.Entry(Tab.QUESTS, 0, "?", Component.translatable("exile_legends.favours.chalk.title"), person.title);
+        job.contact = person;
+        var hidden = Component.translatable("exile_legends.favours.chat.settler.supper.line");
+        var question = new DiaryIndex.Exchange(hidden, Component.literal("pie"), "");
+        person.days.put(12L, List.of(question));
+        assertEquals(DiarySketch.FORGE, DiarySketch.of(job).left());
+        assertEquals(DiarySketch.CHALK, DiarySketch.of(job).right());
+        person.days.put(12L, List.of(question, new DiaryIndex.Exchange(Component.empty(), Component.empty().append(hidden), "")));
+        assertEquals(DiarySketch.PIE, DiarySketch.of(job).left());
+        person.days.put(11L, List.of(new DiaryIndex.Exchange(Component.empty(),
+                Component.translatable("exile_legends.favours.kin.smallfolk.story"), "")));
+        assertEquals(DiarySketch.PIE, DiarySketch.of(person).left());
+        assertEquals(DiarySketch.CHALK, DiarySketch.of(job).fit(266, 90, 20).left());
+        assertNull(DiarySketch.of(job).fit(266, 90, 20).right());
+        assertEquals(DiarySketch.PIE, DiarySketch.of(person).fit(266, 0, 80).right());
+        assertEquals(new DiarySketch.Spread(null, null), DiarySketch.of(job).fit(266, 65, 65));
+        assertEquals(new DiarySketch.Spread(null, null), DiarySketch.of(job).fit(191, 100, 100));
+    }
 }

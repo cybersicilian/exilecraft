@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-29 · [Diary sketches](docs/dialogue/neighbours.md) #3702** · Stories, trades and tasks pick margin art. After the .9 source cut. Paired check pending.
+
 **2026-12-29 · #3709** · [Bake memory](docs/state-memory.md#temporary-storage-during-face-baking) · Private follow-up h-56b860 in `~/Documents/Codex/2026-12-28/goal-in-exilecraft-go-through-every/work/normals/bake-scratch.patch`. Outside .9. Offline allocation fell 32 B per face after warmup. Check live frames and memory after #3750.
 
 [Herbalism](docs/systems/body.md#herbalism) · 35 plants. Pair Core for #3810.
@@ -473,6 +475,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md) · [17:06–18:01 MST](docs/handoff/deltas-2026-12-28-evening.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 07:11 MST** · codex-mcp-client · `h-26eb6f` — #3702 Personal Diary sketches after .9 cut. **Next:** Check margins in paired Survival.
 - **2026-12-29 07:09 MST** · codex-mcp-client · `main` `2beb352`→`96e0474` (4 commits) · `h-56b860` — #3709 Private post-cut faceOrder patch, 32 B less allocation per face after warmup. Matched pinned Java 21 checks and original geometry. **Next:** Review for next source window after #3798. Check sprite seams, rendering, physical footprint, GC and frame times after #3750. Windows unverified. **Decided:** Keep .9 source and flags untouched. Preserve the patch with its replay controls and checksums in work/normals.
 - **2026-12-29 06:51 MST** · codex-mcp-client · `h-0d1032` — #3810 Herbalism across 35 plants. **Next:** Paired .9 herbal_medicine and rejoin. **Issues:** opened #3810.
 - **2026-12-29 06:50 MST** · codex-mcp-client · `h-284476` — #3709 Private JFR counts deferred maps and accounts for JVM headers. **Next:** After #3750 verify RAM, FPS and reloads in both profiles.
