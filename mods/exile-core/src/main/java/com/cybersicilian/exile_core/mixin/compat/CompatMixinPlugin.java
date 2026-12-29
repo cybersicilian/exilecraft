@@ -779,6 +779,49 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         }
     }
 
+    /** The pinned reader fills the list and passes it to ListTag. Resume at the first unread element. */
+    private static void sizeTemplateLists(ClassNode owner) {
+        for (var method : owner.methods) {
+            if (!method.name.equals("loadList") || (method.access & Opcodes.ACC_STATIC) == 0
+                    || !method.desc.equals("(Ljava/io/DataInput;Lnet/minecraft/nbt/NbtAccounter;)Lnet/minecraft/nbt/ListTag;")) continue;
+            var ops = new java.util.ArrayList<AbstractInsnNode>();
+            for (var op : method.instructions) if (op.getOpcode() >= 0) ops.add(op);
+            // Guard both consumers before changing the concrete factory result to List.
+            // The loop loads its element type, DataInput and accounter from the same locals.
+            int i = ops.size() - 22;
+            if (i < 2 || !(ops.get(i - 2) instanceof VarInsnNode type) || type.getOpcode() != Opcodes.ASTORE
+                    || !(ops.get(i) instanceof MethodInsnNode factory) || factory.getOpcode() != Opcodes.INVOKESTATIC
+                    || !factory.owner.equals("com/google/common/collect/Lists")
+                    || !factory.name.equals("newArrayListWithCapacity") || !factory.desc.equals("(I)Ljava/util/ArrayList;")
+                    || !(ops.get(i + 1) instanceof VarInsnNode list) || list.getOpcode() != Opcodes.ASTORE
+                    || ops.get(i + 2).getOpcode() != Opcodes.ICONST_0 || ops.get(i + 3).getOpcode() != Opcodes.ISTORE
+                    || !loads(ops.get(i + 7), list.var) || !loads(ops.get(i + 8), type.var)
+                    || !loads(ops.get(i + 9), 0) || !loads(ops.get(i + 10), 1)
+                    || !(ops.get(i + 11) instanceof MethodInsnNode load) || !load.owner.equals("net/minecraft/nbt/TagType")
+                    || !load.name.equals("load") || !load.desc.equals("(Ljava/io/DataInput;Lnet/minecraft/nbt/NbtAccounter;)Lnet/minecraft/nbt/Tag;")
+                    || !(ops.get(i + 12) instanceof MethodInsnNode add) || !add.owner.equals("java/util/List")
+                    || !add.name.equals("add") || !add.desc.equals("(Ljava/lang/Object;)Z")
+                    || !loads(ops.get(i + 18), list.var)
+                    || !(ops.get(i + 20) instanceof MethodInsnNode init) || !init.owner.equals("net/minecraft/nbt/ListTag")
+                    || !init.name.equals("<init>") || !init.desc.equals("(Ljava/util/List;B)V")) return;
+            var code = method.instructions;
+            code.insertBefore(factory, new VarInsnNode(Opcodes.ALOAD, type.var));
+            code.insertBefore(factory, new VarInsnNode(Opcodes.ALOAD, 0));
+            code.insertBefore(factory, new VarInsnNode(Opcodes.ALOAD, 1));
+            factory.owner = "com/cybersicilian/exile_core/budget/TemplateInput";
+            factory.name = "list";
+            factory.desc = "(ILnet/minecraft/nbt/TagType;Ljava/io/DataInput;Lnet/minecraft/nbt/NbtAccounter;)Ljava/util/List;";
+            code.insertBefore(ops.get(i + 2), new VarInsnNode(Opcodes.ALOAD, list.var));
+            code.set(ops.get(i + 2), new MethodInsnNode(Opcodes.INVOKEINTERFACE, "java/util/List", "size", "()I", true));
+            method.maxStack += 3;
+            return;
+        }
+    }
+
+    private static boolean loads(AbstractInsnNode op, int slot) {
+        return op instanceof VarInsnNode var && var.getOpcode() == Opcodes.ALOAD && var.var == slot;
+    }
+
     // Lithium replaces Maps.newHashMap with null and then builds a FastUtil map in
     // a generated handler. Match its complete body before changing the one call site.
     private static void sizeTemplateMaps(ClassNode owner) {
@@ -816,6 +859,8 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
     @Override public void postApply(String targetClassName, ClassNode targetClass, String mixinClassName, IMixinInfo mixinInfo) {
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.TemplateMapMixin")
                 && targetClassName.equals("net.minecraft.nbt.CompoundTag$1")) sizeTemplateMaps(targetClass);
+        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.TemplateMapMixin")
+                && targetClassName.equals("net.minecraft.nbt.ListTag$1")) sizeTemplateLists(targetClass);
         if (mixinClassName.equals(FERRITECORE + "StateViewsMixin"))
             com.cybersicilian.exile_core.compat.StateViews.apply(targetClass);
         if (mixinClassName.equals(FERRITECORE + "ViewFactoryMixin"))

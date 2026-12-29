@@ -24,7 +24,7 @@ public final class CheckTemplateInput {
                 "compatibilityLevel":"JAVA_21","mixins":["alloc.nbt.CompoundTagMixin","alloc.nbt.CompoundTagMixin$Type"]}
                 """);
         var transform = OfflineMixin.start("lithium-reader.json", "template-input.json");
-        for (String name : List.of("net.minecraft.nbt.CompoundTag", "net.minecraft.nbt.CompoundTag$1",
+        for (String name : List.of("net.minecraft.nbt.CompoundTag", "net.minecraft.nbt.CompoundTag$1", "net.minecraft.nbt.ListTag$1",
                 "net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager")) {
             String resource = name.replace('.', '/') + ".class";
             try (var in = ClassLoader.getSystemResourceAsStream(resource)) {
@@ -39,7 +39,8 @@ public final class CheckTemplateInput {
                 boolean active = reader ? arm.equals("shared") : !compound && !arm.equals("lithium");
                 assert hits == (active ? 1 : 0) : name + " " + arm + " " + hits;
                 if (reader || compound) {
-                    assert node.methods.stream().anyMatch(m -> m.name.endsWith("$useFasterCollection"));
+                    if (!name.endsWith(".ListTag$1"))
+                        assert node.methods.stream().anyMatch(m -> m.name.endsWith("$useFasterCollection"));
                     var output = Path.of(arm, resource);
                     Files.createDirectories(output.getParent());
                     Files.write(output, woven);
@@ -85,6 +86,7 @@ public final class CheckTemplateInput {
             if (key.equals("blocks")) {
                 assert !table.getDeclaringClass().isInstance(map);
                 rowChecks(reader);
+                coordinateChecks(reader);
             } else assert table.getInt(map) == 32;
             for (int i = 0; i < 64; i++) map.put("key"+i, IntTag.valueOf(i));
             for (int i = 0; i < 64; i++) assert map.remove("key"+i).equals(IntTag.valueOf(i));
@@ -95,6 +97,62 @@ public final class CheckTemplateInput {
             reader.popDepth();
         }
         assert table.getInt(TemplateInput.map(null, NbtAccounter.unlimitedHeap())) == 32;
+    }
+
+    private static void coordinateChecks(TemplateInput input) throws IOException {
+        byte[] bytes = java.nio.ByteBuffer.allocate(12).putInt(Integer.MIN_VALUE).putInt(0).putInt(Integer.MAX_VALUE).array();
+        for (var key : List.of("pos", "nbt", "state", "custom")) {
+            var data = new DataInputStream(new ByteArrayInputStream(bytes));
+            input.readUTF(key);
+            input.pushDepth();
+            assert TemplateInput.list(3, IntTag.TYPE, data, NbtAccounter.unlimitedHeap()) instanceof ArrayList;
+            assert TemplateInput.list(2, IntTag.TYPE, data, input) instanceof ArrayList;
+            assert TemplateInput.list(4, IntTag.TYPE, data, input) instanceof ArrayList;
+            assert TemplateInput.list(3, LongTag.TYPE, data, input) instanceof ArrayList;
+            input.pushDepth();
+            assert TemplateInput.list(3, IntTag.TYPE, data, input) instanceof ArrayList;
+            input.popDepth();
+            assert data.available() == bytes.length;
+            var coords = TemplateInput.list(3, IntTag.TYPE, data, input);
+            if (!key.equals("pos")) {
+                assert coords instanceof ArrayList && coords.isEmpty() && data.available() == bytes.length;
+                input.popDepth();
+                continue;
+            }
+            assert data.available() == 0;
+            for (int n = 0; n < bytes.length; n++) {
+                var shortInput = new DataInputStream(new ByteArrayInputStream(bytes, 0, n));
+                long before = input.getUsage();
+                try {
+                    TemplateInput.list(3, IntTag.TYPE, shortInput, input);
+                    throw new AssertionError("short triple");
+                } catch (EOFException expected) {
+                    var plain = NbtAccounter.unlimitedHeap();
+                    var stock = new DataInputStream(new ByteArrayInputStream(bytes, 0, n));
+                    try {
+                        for (int i = 0; i < 3; i++) IntTag.TYPE.load(stock, plain);
+                        throw new AssertionError("short vanilla triple");
+                    } catch (EOFException same) {
+                        assert input.getUsage() - before == plain.getUsage();
+                    }
+                }
+            }
+            input.popDepth();
+            var ref = List.of(IntTag.valueOf(Integer.MIN_VALUE), IntTag.valueOf(0), IntTag.valueOf(Integer.MAX_VALUE));
+            assert coords.equals(ref) && ref.equals(coords);
+            var view = coords.subList(1, 3);
+            var iterator = coords.listIterator();
+            assert iterator.next().equals(ref.getFirst());
+            var replacement = IntTag.valueOf(19);
+            coords.set(1, replacement);
+            assert view.getFirst() == replacement && iterator.next() == replacement;
+            iterator.remove();
+            iterator.add(IntTag.valueOf(37));
+            coords.addFirst(replacement);
+            assert coords.size() == 4 && coords.remove(2).equals(IntTag.valueOf(37));
+            coords.clear();
+            assert coords.isEmpty();
+        }
     }
 
     private static void rowChecks(TemplateInput reader) {
@@ -207,6 +265,18 @@ public final class CheckTemplateInput {
                         assert b.getAllKeys().stream().anyMatch(k -> k == key);
                     a.putString("extra", "scope");
                     assert !b.contains("extra");
+                    var backing = ListTag.class.getDeclaredField("list");
+                    backing.setAccessible(true);
+                    assert (backing.get(coords) instanceof ArrayList) != share;
+                    var old = coords.get(1);
+                    assert !coords.setTag(1, LongTag.valueOf(1));
+                    assert coords.remove(1) == old;
+                    coords.add(1, old);
+                    coords.add(IntTag.valueOf(-1));
+                    assert coords.size() == 4 && coords.get(1) == old;
+                    coords.clear();
+                    coords.add(StringTag.valueOf("reset"));
+                    assert coords.getString(0).equals("reset") && cloned.size() == 2;
                 }
                 tag = null;
                 blocks = null;

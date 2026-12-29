@@ -1,18 +1,28 @@
 package com.cybersicilian.exile_core.budget;
 
+import com.google.common.collect.Lists;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
+import java.io.DataInput;
+import java.io.IOException;
+import java.util.AbstractList;
 import java.util.AbstractMap;
 import java.util.AbstractSet;
+import java.util.ArrayList;
 import java.util.Iterator;
+import java.util.List;
 import java.util.Map;
 import java.util.NoSuchElementException;
+import java.util.Objects;
+import java.util.RandomAccess;
 import java.util.Set;
+import net.minecraft.nbt.IntTag;
 import net.minecraft.nbt.NbtAccounter;
 import net.minecraft.nbt.Tag;
+import net.minecraft.nbt.TagType;
 
 /** One per compressed structure. Mirrors NbtAccounter.unlimitedHeap() on NeoForge 21.1.267. */
 public final class TemplateInput extends NbtAccounter {
-    private boolean blocks;
+    private boolean blocks, position;
 
     public TemplateInput() {
         super(Long.MAX_VALUE, 512);
@@ -21,18 +31,76 @@ public final class TemplateInput extends NbtAccounter {
     @Override public String readUTF(String input) {
         String key = super.readUTF(input);
         if (getDepth() == 1) blocks = "blocks".equals(key);
-        if (!blockRow() || key == null) return key;
-        return switch (key) {
-            case "pos" -> "pos";
-            case "state" -> "state";
-            case "nbt" -> "nbt";
-            default -> key;
-        };
+        position = false;
+        if (!blockRow()) return key;
+        if ("pos".equals(key)) {
+            position = true;
+            return "pos";
+        }
+        if ("state".equals(key)) return "state";
+        return "nbt".equals(key) ? "nbt" : key;
     }
 
     private boolean blockRow() {
         // Root compound -> blocks list -> row. Contents of block entity tags are deeper.
         return blocks && getDepth() == 3;
+    }
+
+    /** Return either a complete triple or an empty list for the original fill loop. */
+    public static List<Tag> list(int capacity, TagType<?> type, DataInput data, NbtAccounter reader) throws IOException {
+        if (capacity == 3 && reader instanceof TemplateInput input && input.position
+                && input.getDepth() == 4 && type == IntTag.TYPE) {
+            // Use the same element loader for byte order, accounting and malformed input.
+            return new Coordinates(IntTag.TYPE.load(data, reader), IntTag.TYPE.load(data, reader),
+                    IntTag.TYPE.load(data, reader));
+        }
+        return Lists.newArrayListWithCapacity(capacity);
+    }
+
+    /** The ListTag remains mutable. Only edited positions need a separate storage array. */
+    private static final class Coordinates extends AbstractList<Tag> implements RandomAccess {
+        private Tag x, y, z;
+        private ArrayList<Tag> edits;
+
+        Coordinates(Tag x, Tag y, Tag z) {
+            this.x = x;
+            this.y = y;
+            this.z = z;
+        }
+
+        @Override public int size() { return edits == null ? 3 : edits.size(); }
+
+        @Override public Tag get(int index) {
+            if (edits != null) return edits.get(index);
+            Objects.checkIndex(index, 3);
+            return index == 0 ? x : index == 1 ? y : z;
+        }
+
+        @Override public void add(int index, Tag value) {
+            expand().add(index, value);
+            modCount++;
+        }
+
+        @Override public Tag set(int index, Tag value) {
+            return expand().set(index, value);
+        }
+
+        @Override public Tag remove(int index) {
+            Tag old = expand().remove(index);
+            modCount++;
+            return old;
+        }
+
+        private ArrayList<Tag> expand() {
+            if (edits == null) {
+                edits = new ArrayList<>(4);
+                edits.add(x);
+                edits.add(y);
+                edits.add(z);
+                x = y = z = null;
+            }
+            return edits;
+        }
     }
 
     /** Lithium 0.15.4 discards the original argument and always creates an independent map. */

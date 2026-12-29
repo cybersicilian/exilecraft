@@ -68,6 +68,47 @@ The Java 21 replay above holds the same 256 templates with 671,773 blocks, inclu
 
 Each row uses a fresh VM for each mode. The cleared case simulates shorter bursts without assuming any particular loading speed. Object identity hashes, input order and sweep timing affect reuse. The offline transformer also checks that Copycats 3.0.11 still wraps the lookup with its migration in both mixin orders. Check actual migrations, block entities, placement, template eviction and reload in the combined pack.
 
+### Block Coordinates
+
+**Structure Coordinates** in both profiles now stores the three integer tags of
+each block position in a single list object. The ordinary `ListTag` still owns
+a separate, mutable list. Its first edit moves the tags into an array. Each
+coordinate uses Minecraft's integer reader with the original byte accounting.
+
+This targets compressed template input on NeoForge 21.1.267 with Lithium
+0.15.4+mc1.21.1. The hook checks the list factory and its consumers, then
+starts the fill loop at the number of elements already read. Only a three-int
+`pos` in a block row qualifies. Other lists start empty and take the ordinary
+loop. Use `-Dexilecraft.optimize.templatePositions=false` to bypass this and
+the other coordinate changes.
+
+The comparison starts with the inline block fields at `9fc2f14de`. It excludes
+earlier map savings. Retained heap is the decoded tree above the pre-read
+baseline after collection. Each file was read separately with a 192 MiB heap.
+
+| Structure | Blocks | Previous MiB | Normal MiB | Compact MiB |
+| --- | ---: | ---: | ---: | ---: |
+| Incendium, sanctum top | 815,936 | 110.40 | 91.71 | 91.73 |
+| YUNG’s Better Ocean Monuments, start | 607,824 | 81.96 | 68.05 | 68.05 |
+| Legendary Monsters, station main | 558,742 | 75.04 | 62.25 | 62.25 |
+
+Serialized NBT and accounting matched across 6,152,235 blocks in 76 structures
+in both profiles. The checks include all 12 truncated byte lengths, fallback
+lists, live views across edits, independent copies and resetting element type.
+Use `bash tools/perf/check-world-heap.sh "$GAME" --input` and repeat with
+`--large-input` to compare against stock Lithium with the installed .8 assets.
+
+With Java 21 limited to first-tier compilation, read CPU across the 16 timed
+files went from 2.33 to 2.45 s in Normal and 2.60 to 2.47 s in Compact. These
+single comparisons reused the same baseline runs across two implementations.
+A separate test used normal tiered compilation, a 160 MiB heap and five reads
+of the Incendium file in each fresh VM. Median CPU for the last three reads
+went from 190 to 161 ms in Normal and 193 to 189 ms in Compact. Visiting all
+coordinates took 10.3 to 8.2 ms and 15.1 to 8.5 ms respectively. The host was
+busy and timings varied. The measured benefit is about 24 bytes per block
+while the input tree is live. Check placement, generation times, frame times
+and process RAM separately in the integrated game.
+
 ### Block fields
 
 With **Structure coordinates** on in Normal or Compact, the pinned Lithium
