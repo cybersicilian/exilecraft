@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 01:06 MST, by codex-mcp-client: #3798 Intact crossings, protected timber and dimension-scoped DT growth. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 01:37 MST, by codex-mcp-client: #3798 Local trade and gesture cues 76798cafe5. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -454,6 +454,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md) · [17:06–18:01 MST](docs/handoff/deltas-2026-12-28-evening.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 01:37 MST** · codex-mcp-client · `h-d7b080` — #3798 Local trade and gesture cues 76798cafe5. **Next:** Check bare counter, signals and haggle tiles on .9.
 - **2026-12-29 00:49 MST** · codex-mcp-client · `h-8b1741` — #3799 Party flags, 15s pings, Navigation accuracy. **Next:** Check privacy, expiry and accuracy on paired .9 under #3799.
 - **2026-12-28 23:12 MST** · codex-mcp-client · `main` `2a08c16`→`976cd63` (13 commits) · `h-e08f06` — #3797 Private quest marks on M, Waymark bearing. Java 21, 3 tests and 18,144 projections passed. **Next:** Check populated payloads and play in .9 with #3799. Standalone codec needs game registries. **Decided:** Three destinations, one edge arrow, one earned compass bearing. Keep invitations off the compass. **Issues:** opened #3797.
 - **2026-12-28 23:15 MST** · codex-mcp-client · `h-67b818` — #3803 Day-one bladder relief. **Next:** Check the new GameTest and Survival controls on the next combined build (#3803). **Issues:** opened #3803.
