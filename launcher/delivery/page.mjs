@@ -89,14 +89,16 @@ function install(base,host,releases,prefix) {
   </section>
   ${start(host)}
 </div>
-<a class="compat" href="${prefix}/requirements">${icon("requirements")}<span>16 GB of RAM · 2.1 GB pack</span><b>System requirements ${icon("arrow")}</b></a>`;
+<a class="compat" href="${prefix}/requirements">${icon("requirements")}<span>16 GB RAM recommended · 8 GB multiplayer (experimental) · 2.1 GB pack</span><b>System requirements ${icon("arrow")}</b></a>`;
 }
 
 function requirements() {
   return `<section id="requirements"><h2>${icon("requirements")}System requirements</h2>
     <dl>
       <dt>System</dt><dd>Windows x64, Mac (Apple silicon or Intel) or Linux. On Linux, install Java 21 separately.</dd>
-      <dt>Memory</dt><dd><b>16 GB of RAM</b> or more. The game uses an 8 GB Java heap.</dd>
+      <dt>System RAM</dt><dd><b>16 GB or more recommended</b> for singleplayer and multiplayer.</dd>
+      <dt>8 GB PCs</dt><dd><b>Experimental for multiplayer only.</b> Leave Memory on <b>Auto</b> in the launcher. It selects the compact settings on an 8 GB computer. You may still run out of memory.</dd>
+      <dt>Java heap</dt><dd>Standard uses up to <b>8 GiB</b> by default. The <b>8 GB PC · Experimental</b> setting uses up to <b>4 GiB</b>. Graphics and other parts of the game use additional RAM.</dd>
       <dt>Storage</dt><dd>About <b>2.1 GB</b> for the pack. Leave room for Minecraft, your worlds and a second copy of the pack during updates.</dd>
       <dt>Game</dt><dd>Minecraft Java Edition 1.21.1 and NeoForge 21.1.267. Use Minecraft Launcher or Prism.</dd>
       <dt>Account</dt><dd>Sign in with an account that owns Java Edition. Enable multiplayer to join a server. You need internet access to download the pack and play online.</dd>

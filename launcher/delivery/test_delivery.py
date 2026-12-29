@@ -107,6 +107,12 @@ def worker(path,mode,server="",world=""):
                                 tag=f'href="{root}/{name}"'
                                 assert tag in html and tag in single.text
                             assert single.text.count("<section ")==1 and f'id="{target}"' in single.text
+                            if target=="requirements":
+                                for text in ("16 GB or more recommended","Experimental for multiplayer only",
+                                             "8 GB PC · Experimental","4 GiB","8 GiB","additional RAM"):
+                                    assert text in single.text and text in html
+                            if target=="downloads":
+                                assert "16 GB RAM recommended · 8 GB multiplayer (experimental)" in single.text
                             assert anon.head(url+path).status_code==200 and anon.post(url+path).status_code==405
                             if root:
                                 assert anon.get(url+path.replace("x"*32,"z"*32)).status_code==404
