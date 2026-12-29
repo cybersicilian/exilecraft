@@ -111,6 +111,12 @@ const pages=new Map([
 ]);
 export const isPage=name=>pages.has(name);
 
+export function faviconLinks(prefix="") {
+  return `<link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="${prefix}/favicon.ico">
+<link rel="icon" type="image/png" sizes="180x180" href="${prefix}/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="${prefix}/apple-touch-icon.png">`;
+}
+
 export function page(base,host,releases,view) {
   const prefix=host?"":base;
   const home=prefix || "/";
@@ -130,8 +136,7 @@ export function page(base,host,releases,view) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#091321"><title>Exilecraft · ${title}</title>
-<link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="${prefix}/favicon.ico">
-<link rel="apple-touch-icon" sizes="180x180" href="${prefix}/apple-touch-icon.png">
+${faviconLinks(prefix)}
 <style>${style}
 header{background-image:linear-gradient(0deg,#060f1feb,transparent 45%),url("${base}/exilecraft_title.jpg")}</style></head>
 <body id="top"><a class="sr" href="#content">Skip to content</a>

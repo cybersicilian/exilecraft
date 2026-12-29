@@ -165,6 +165,10 @@ def write_site(data: dict, tex: dict[str, bytes], quads: dict[str, list], art: d
     rev = hashlib.sha1(css + js).hexdigest()[:8]
     (out / "wiki.css").write_bytes(css)
     (out / "wiki.js").write_bytes(js)
+    branding = HERE.parents[1] / "launcher" / "icons"
+    for name in ("favicon.ico", "apple-touch-icon.png"):
+        shutil.copyfile(branding / name, out / name)
+    shutil.copyfile(branding / "32.png", out / "favicon.png")
     rail = layout.rail(site)
     title = data["meta"].get("title", "Starfall Wiki")
 
