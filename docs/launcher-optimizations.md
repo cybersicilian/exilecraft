@@ -77,6 +77,7 @@ Read `.exilecraft-optimizations.json` beside `.minecraft`. Schema 1 includes `ma
 | Compact | Four Java processors | `workers` |
 | Shared | Fallback translations | `fallbackText` |
 | Shared | Skip menu copies | `panoramaCopies` |
+| Shared | [Moving structure lighting](performance.md#sable-lighting) | `lightSections` |
 | Shared | [Block physics](memory-budget.md#sable-block-physics) | `sableProperties` |
 | Shared | [Property layouts](memory-budget.md#ferritecore-property-layouts) | `propertyLayouts` |
 | Experimental, off. Reuse chair shapes across wood types in Macaw’s Furniture. | Chair rotations | `chairRotations` |

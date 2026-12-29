@@ -184,6 +184,7 @@
     "neoforge.SelectorCapacityMixin",
     "neoforge.StateIdMixin",
     "sable.SharedPhysicsMixin",
+    "sable.LightSectionsMixin",
     "neoforge.StateRegistryMixin",
     "draconicevolution.client.CrystalPonderMixin",
     "alexscaves.CavePostChainMixin",

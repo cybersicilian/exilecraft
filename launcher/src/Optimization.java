@@ -46,6 +46,7 @@ enum Optimization {
     WORKERS("workers", "Four Java processors", "Report four processors to Java to limit parallel workers.", Rule.COMPACT),
     FALLBACK("fallbackText", "Fallback translations", "Share matching text with the English fallback dictionary.", Rule.SHARED),
     PANORAMAS("panoramaCopies", "Skip menu copies", "Keep menu panoramas out of the block texture atlas.", Rule.SHARED),
+    LIGHT_SECTIONS("lightSections", "Moving structure lighting", "Check lit sections directly when Sable updates nearby lighting.", Rule.SHARED),
     SABLE_PROPERTIES("sableProperties", "Block physics", "Share identical Sable properties across block states.", Rule.SHARED),
     PROPERTY_LAYOUTS("propertyLayouts", "Property layouts", "Reuse matching property indexes across blocks.", Rule.SHARED),
     CHAIR_ROTATIONS("chairRotations", "Chair rotations", "Experimental. Reuse matching chair shapes across wood types in Macaw's Furniture.", Rule.EXPERIMENTAL),

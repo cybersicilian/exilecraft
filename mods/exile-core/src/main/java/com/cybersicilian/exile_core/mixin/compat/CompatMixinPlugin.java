@@ -3,11 +3,14 @@ package com.cybersicilian.exile_core.mixin.compat;
 import java.util.List;
 import java.util.Set;
 import net.neoforged.fml.loading.LoadingModList;
+import org.objectweb.asm.Handle;
 import org.objectweb.asm.Opcodes;
+import org.objectweb.asm.tree.AbstractInsnNode;
 import org.objectweb.asm.tree.ClassNode;
 import org.objectweb.asm.tree.FieldInsnNode;
 import org.objectweb.asm.tree.InsnList;
 import org.objectweb.asm.tree.InsnNode;
+import org.objectweb.asm.tree.InvokeDynamicInsnNode;
 import org.objectweb.asm.tree.JumpInsnNode;
 import org.objectweb.asm.tree.LabelNode;
 import org.objectweb.asm.tree.MethodInsnNode;
@@ -93,6 +96,8 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
 
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
+        if (LIGHT_SECTIONS.equals(mixinClassName))
+            return frameOption("lightSections") && loaded("sable", "2.0.6") && loaded("flywheel", "1.0.6");
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.sable.SharedPhysicsMixin"))
             return optimize("sableProperties", true) && loaded("sable", "2.0.6");
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.voltaic.VoltaicTurnsMixin"))
@@ -434,6 +439,63 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         return i == opcodes.length;
     }
 
+    private static final String LIGHT_SECTIONS = "com.cybersicilian.exile_core.mixin.compat.sable.LightSectionsMixin";
+
+    // Sable scans 27 neighbours per changed section. Fold values().stream().anyMatch(...)
+    // as one unit, retaining the original map and section operands. Fail open on shape drift.
+    private static void directSectionCheck(ClassNode owner) {
+        if (!owner.name.equals("dev/ryanhcode/sable/neoforge/compatibility/flywheel/SableFlywheelLightStorage")) return;
+        String scenes = "it/unimi/dsi/fastutil/ints/Int2ObjectMap";
+        String index = "it/unimi/dsi/fastutil/longs/Long2IntMap";
+        String collection = "it/unimi/dsi/fastutil/objects/ObjectCollection";
+        String descriptor = "(L" + scenes + ";J)Z";
+        if (owner.methods.stream().noneMatch(m -> m.name.equals("exile$hasSection") && m.desc.equals(descriptor)
+                && (m.access & Opcodes.ACC_STATIC) != 0)) return;
+        for (var method : owner.methods) {
+            if (!method.name.equals("updateLightSections") || !method.desc.equals("()V")) continue;
+            var code = method.instructions;
+            for (var op : code) {
+                if (!(op instanceof FieldInsnNode field) || field.getOpcode() != Opcodes.GETFIELD
+                        || !field.owner.equals(owner.name) || !field.name.equals("scene2SectionArenaIndexMap")
+                        || !field.desc.equals("L" + scenes + ";")
+                        || !interfaceCall(field.getNext(), scenes, "values", "()L" + collection + ";")) continue;
+                var values = field.getNext();
+                var stream = values.getNext();
+                if (!interfaceCall(stream, collection, "stream", "()Ljava/util/stream/Stream;")
+                        || !(stream.getNext() instanceof VarInsnNode section) || section.getOpcode() != Opcodes.LLOAD
+                        || !(section.getNext() instanceof InvokeDynamicInsnNode predicate)
+                        || !predicate.name.equals("test") || !predicate.desc.equals("(J)Ljava/util/function/Predicate;")
+                        || !predicate.bsm.getOwner().equals("java/lang/invoke/LambdaMetafactory")
+                        || !predicate.bsm.getName().equals("metafactory") || predicate.bsmArgs.length != 3
+                        || !(predicate.bsmArgs[1] instanceof Handle body) || body.getTag() != Opcodes.H_INVOKESTATIC
+                        || !body.getOwner().equals(owner.name) || !body.getDesc().equals("(JL" + index + ";)Z")
+                        || !interfaceCall(predicate.getNext(), "java/util/stream/Stream", "anyMatch",
+                                "(Ljava/util/function/Predicate;)Z")) return;
+                for (var test : owner.methods) {
+                    if (!test.name.equals(body.getName()) || !test.desc.equals(body.getDesc())) continue;
+                    var ops = java.util.Arrays.stream(test.instructions.toArray()).filter(i -> i.getOpcode() >= 0).toList();
+                    if (ops.size() != 4 || !test.tryCatchBlocks.isEmpty()
+                            || !(ops.get(0) instanceof VarInsnNode map) || map.getOpcode() != Opcodes.ALOAD || map.var != 2
+                            || !(ops.get(1) instanceof VarInsnNode key) || key.getOpcode() != Opcodes.LLOAD || key.var != 0
+                            || !interfaceCall(ops.get(2), index, "containsKey", "(J)Z")
+                            || ops.get(3).getOpcode() != Opcodes.IRETURN) return;
+                    code.set(predicate.getNext(), new MethodInsnNode(Opcodes.INVOKESTATIC, owner.name,
+                            "exile$hasSection", descriptor));
+                    code.remove(predicate);
+                    code.remove(stream);
+                    code.remove(values);
+                    return;
+                }
+            }
+        }
+    }
+
+    private static boolean interfaceCall(AbstractInsnNode op, String owner, String name, String desc) {
+        return op instanceof MethodInsnNode call && call.getOpcode() == Opcodes.INVOKEINTERFACE
+                && owner.equals(call.owner) && name.equals(call.name) && desc.equals(call.desc);
+    }
+
+
     private static final String BAKE_KEYS = "com.cybersicilian.exile_core.mixin.compat.modernfix.BakeKeysMixin";
 
     // ModernFix writes an insertion-ordered Set, then publishes read-only views of it.
@@ -502,6 +564,7 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.equals(FERRITECORE + "ViewFactoryMixin"))
             com.cybersicilian.exile_core.compat.StateViews.factory(targetClass);
         if (mixinClassName.equals(QUARK + "CompactTooltipMixin")) deferTooltipMaps(targetClass);
+        if (LIGHT_SECTIONS.equals(mixinClassName)) directSectionCheck(targetClass);
         if (BAKE_KEYS.equals(mixinClassName)) indexBakeKeys(targetClass);
         if (MENU_SCREENS.equals(mixinClassName))
             com.cybersicilian.exile_core.compat.DeferredScreens.NeoForge.apply(targetClass);
