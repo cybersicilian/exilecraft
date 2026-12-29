@@ -28,6 +28,20 @@ class StationPagesTest {
         }
     }
 
+    @Test void shapelessBenchRecipesKeepAllInputsThroughSixBySix() {
+        for (int n = 10; n <= 36; n++) {
+            int side = StationPages.Grid.shapelessSide(n);
+            assertEquals(n <= 16 ? 4 : n <= 25 ? 5 : 6, side);
+            var cells = new ArrayList<>(Collections.nCopies(side * side, Things.EMPTY));
+            Collections.fill(cells.subList(0, n), INPUT);
+            var grid = new StationPages.Grid(cells, side, side, true, Things.EMPTY, side, null);
+            assertEquals(n, grid.used());
+            assertEquals(0, grid.outerCells());
+            for (int i = 0; i < cells.size(); i++) assertEquals(i, grid.slot(i));
+        }
+        assertTrue(StationPages.Grid.shapelessSide(37) > 6);
+    }
+
     @Test void shapedRecipesKeepGapsAndStillRequireTheirFullWidth() {
         var cells = new ArrayList<>(Collections.nCopies(9, Things.EMPTY));
         cells.set(0, INPUT);

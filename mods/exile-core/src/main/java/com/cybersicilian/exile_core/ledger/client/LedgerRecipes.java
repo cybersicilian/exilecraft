@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.ledger.client;
 
+import com.cybersicilian.exile_core.crafting.CraftingStumpBlockEntity;
 import com.cybersicilian.exile_core.recipes.ItemThing;
 import com.cybersicilian.exile_core.recipes.Leaf;
 import com.cybersicilian.exile_core.recipes.PageKind;
@@ -12,6 +13,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
 
 /** The Ledger's recipe pages, opened from anywhere over whatever screen is open, and back to it when the Ledger closes. */
 public final class LedgerRecipes {
@@ -52,6 +55,16 @@ public final class LedgerRecipes {
     /** The screen the Ledger was opened over, or null. */
     @Nullable
     public static Screen parent() { return Minecraft.getInstance().screen instanceof LedgerScreen s ? s.parent() : null; }
+
+    /** Only the world Ledger follows a grid under the crosshair. Inventory pages follow hand autofill. */
+    @Nullable
+    public static CraftingStumpBlockEntity targetGrid() {
+        Minecraft mc = Minecraft.getInstance();
+        if (!(mc.screen instanceof LedgerScreen book) || book.parent() != null || mc.level == null
+                || !(mc.hitResult instanceof BlockHitResult hit) || hit.getType() != HitResult.Type.BLOCK) return null;
+        return mc.level.getBlockEntity(hit.getBlockPos()) instanceof CraftingStumpBlockEntity bench
+                && bench.kind().general() && !bench.kind().tray() ? bench : null;
+    }
 
     private static LedgerScreen ledger() {
         Screen now = Minecraft.getInstance().screen;

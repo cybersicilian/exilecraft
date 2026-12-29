@@ -8,28 +8,53 @@ import java.util.stream.IntStream;
 import org.junit.jupiter.api.Test;
 
 class StumpLayoutTest {
-    @Test void everySubsetOfTheOuterRingKeepsShapelessInputsOnOwnedCells() {
-        int[] outer = {2, 5, 6, 7, 8};
-        for (int mask = 0; mask < 32; mask++) {
-            long bits = CraftGrid.startBits(3);
-            for (int i = 0; i < outer.length; i++) {
-                int cell = outer[i];
-                if ((mask & (1 << i)) != 0) bits |= 1L << (cell / 3 * CraftGrid.MAX + cell % 3);
+    @Test void everyOuterRingSubsetKeepsShapelessInputsOnUsableCells() {
+        for (int side = 3; side <= CraftGrid.MAX; side++) {
+            long inner = CraftGrid.square(side - 1).bits();
+            long ring = CraftGrid.square(side).bits() ^ inner;
+            for (long mask = ring; ; mask = (mask - 1) & ring) {
+                checkShapeless(new CraftGrid(side, inner | mask));
+                if (mask == 0) break;
             }
-            CraftGrid stump = new CraftGrid(3, bits);
-            for (int n = 1; n <= 9; n++) {
-                var placement = RecipeRack.shapeless(stump, n);
-                if (n > stump.size()) {
-                    assertNull(placement);
-                    continue;
-                }
-                var inputs = IntStream.rangeClosed(1, n).boxed().toList();
-                var shown = RecipeRack.diagram(3, placement, inputs, 0);
-                assertEquals(9, shown.size());
-                assertEquals(inputs, shown.stream().filter(i -> i != 0).toList());
-                for (int i = 0; i < 9; i++)
-                    if (!stump.owns(i / 3, i % 3)) assertEquals(0, shown.get(i));
+        }
+    }
+
+    private static void checkShapeless(CraftGrid grid) {
+        int side = grid.ringCap();
+        var inputs = IntStream.rangeClosed(1, side * side).boxed().toList();
+        for (int n = 1; n <= inputs.size(); n++) {
+            var placement = RecipeRack.shapeless(grid, n);
+            if (n > grid.size()) {
+                assertNull(placement);
+                continue;
             }
+            var shown = RecipeRack.diagram(side, placement, inputs.subList(0, n), 0);
+            assertEquals(side * side, shown.size());
+            int seen = 0;
+            for (int i = 0; i < shown.size(); i++) {
+                if (shown.get(i) == 0) continue;
+                assertTrue(grid.owns(i / side, i % side));
+                assertEquals(++seen, shown.get(i));
+            }
+            assertEquals(n, seen);
+        }
+    }
+
+    @Test void narrowPathsThroughMultipleIncompleteRingsKeepOffsetsAndMirrors() {
+        for (int side = 4; side <= CraftGrid.MAX; side++) {
+            var bench = new CraftGrid(side);
+            String row = "x".repeat(side);
+            for (int c = 2; c < side; c++) {
+                assertNull(bench.place(new String[]{row}));
+                assertTrue(bench.buy(1, c));
+            }
+            var placement = bench.place(new String[]{" ".repeat(side - 1) + "x", row});
+            var inputs = IntStream.rangeClosed(1, side + 1).boxed().toList();
+            var shown = RecipeRack.diagram(side, placement, inputs, 0);
+            assertEquals(1, shown.get(0));
+            for (int col = 0; col < side; col++) assertEquals(side + 1 - col, shown.get(side + col));
+            assertNull(bench.place(new String[]{row, row}));
+            checkShapeless(bench);
         }
     }
 

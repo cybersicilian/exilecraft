@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.recipes.page;
 
 import static com.cybersicilian.exile_core.recipes.page.Paper.*;
 
+import com.cybersicilian.exile.rules.CraftGrid;
 import com.cybersicilian.exile.rules.alchemy.AlchemyFinish;
 import com.cybersicilian.exile.rules.alchemy.AlchemyMap;
 import com.cybersicilian.exile_core.ExileCore;
@@ -159,7 +160,7 @@ public final class CorePages {
             ResourceLocation rid = holder.id();
             String path = rid.getNamespace() + "/" + rid.getPath();
             boolean single = grid.used() == 1;
-            boolean own = stations.allows(StationAssignments.HAND, holder, registries);   // the Ledger may fill your own grid
+            boolean own = grid.side() <= CraftGrid.HAND_MAX && stations.allows(StationAssignments.HAND, holder, registries);
             if (a.station().equals(StationAssignments.HAND)) {
                 if (single) r.page(new StationPages.Hand(HAND, Paper.id("/hand/" + path), grid));
                 else r.page(stump(Paper.id("/crafting_stump/" + path), grid, false, ringCost, own));

@@ -64,6 +64,8 @@ final class RecipesPage extends ThingPage {
     /** The packing cursor, kept so newly read leaves are pasted after the last without laying the rest again. */
     private int curPage, curCol, curX, curY, curRow;
     /** The page geometry the slips were laid for; a change (a resize) lays them all again. */
+    private int laidSide;
+    private long laidCells;
     private int laidTop, laidHigh, laidWide, laidLx, laidRx;
     private LedgerCtx at;
     private final Map<Leaf, Leaf.Fill> fills = new HashMap<>();
@@ -206,8 +208,12 @@ final class RecipesPage extends ThingPage {
     private void lay(LedgerCtx c) {
         List<Leaf> leaves = view.leaves();
         int top = c.top() + HEAD + KINDS, high = c.bottom() - 12 - top, wide = LedgerCtx.w(), lx = c.lx(), rx = c.rx();
-        if (laid != leaves || leaves.size() < laidN || top != laidTop || high != laidHigh || wide != laidWide
-                || lx != laidLx || rx != laidRx) {
+        // A different bench or a newly unlocked cell can change the size of an existing recipe slip.
+        var bench = LedgerRecipes.targetGrid();
+        int side = bench == null ? 0 : bench.size();
+        long cells = bench == null ? 0 : bench.usableCells();
+        if (side != laidSide || cells != laidCells || laid != leaves || leaves.size() < laidN
+                || top != laidTop || high != laidHigh || wide != laidWide || lx != laidLx || rx != laidRx) {
             laid = leaves;
             laidN = 0;
             slips = new ArrayList<>();
@@ -215,6 +221,8 @@ final class RecipesPage extends ThingPage {
             pageStarts.add(0);
             pages = 1;
             curPage = curCol = curX = curY = curRow = 0;
+            laidSide = side;
+            laidCells = cells;
             laidTop = top;
             laidHigh = high;
             laidWide = wide;
@@ -223,8 +231,9 @@ final class RecipesPage extends ThingPage {
         }
         for (int i = laidN; i < leaves.size(); i++) {
             Leaf leaf = leaves.get(i);
-            float scale = Math.min(1f, Math.min((wide - 2 * PAD - MARGIN) / (float) leaf.width(), (high - 2 * PAD) / (float) leaf.height()));
-            int w = (int) Math.ceil(leaf.width() * scale) + 2 * PAD + MARGIN, h = Math.max(LEAST, (int) Math.ceil(leaf.height() * scale) + 2 * PAD);
+            int width = leaf.width(), height = leaf.height();
+            float scale = Math.min(1f, Math.min((wide - 2 * PAD - MARGIN) / (float) width, (high - 2 * PAD) / (float) height));
+            int w = (int) Math.ceil(width * scale) + 2 * PAD + MARGIN, h = Math.max(LEAST, (int) Math.ceil(height * scale) + 2 * PAD);
             if (curX > 0 && curX + w > wide) {
                 curY += curRow + GAP;
                 curX = curRow = 0;

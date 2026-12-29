@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-29 · [Bench recipes #3802](https://github.com/cybersicilian/exilecraft/issues/3802)** · The world Ledger uses the active cells of general benches up to 6×6. Bare wood marks locked cells. Targeted Java 21, 16 tests and an offline Ledger fixture passed. Combined client pending.
+
 **2026-12-29 · [Wordless gestures](docs/townsfolk-talk.md#without-a-shared-language) · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Crouch with a stick to ask a resident to step aside (feet) or demonstrate their trade (upper body). Use a bandage to treat wounds. Check `town_gestures` and cue placement in the combined Nightly run.
 
 **2026-12-29 · [How-to cards](docs/feedback.md) #3798** · cf942deb11 lets H close the marked card locally. 17 offline checks passed. Verify two players and recall in .9.
@@ -126,7 +128,7 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 
 - Human, S, #3796 — Try Grandma, Gnome and plain Disguise over a helmet, then an imprinted Wicked Mask in the helmet slot.
 
-- Human, S, #3802 — Check cordage and partial stump inlays.
+- Human, S, #3802 — Check cordage and partial grids up to 6×6.
 
 - Agents, L, #3798 — Verify each .9 owner receipt, reconcile reviewed fixes and .8 overlays, then check both packaged sides when authorized.
 
@@ -253,7 +255,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 - [#3796](https://github.com/cybersicilian/exilecraft/issues/3796) — Run the two disguise tests in VanityGameTest with Simple Hats and Species loaded. Verify the model, eye toggle, retrieval and imprint in survival.
 
-- [#3802](https://github.com/cybersicilian/exilecraft/issues/3802) · Compare the rack slip, ghost, placement and world Ledger on partly inlaid stumps. Verify hand autofill on 2×2 and 3×3.
+- [#3802](https://github.com/cybersicilian/exilecraft/issues/3802) · Compare the rack slip, ghost, placement and world Ledger on partial stumps and benches through 6×6. Verify hand autofill on 2×2 and 3×3.
 
 - [#3798](https://github.com/cybersicilian/exilecraft/issues/3798) — Combined Nightly .9 scope, optimization, visuals and paired acceptance.
 
@@ -432,6 +434,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 ## Deltas
 
+- **2026-12-29 06:29 MST** · codex-mcp-client · `main` `8581862`→`f7edb75` (5 commits) · `h-4ede29` — #3802 Targeted Ledger recipes now follow partial grids through 6×6. Java 21 compile, 16 tests and offline page checks passed. **Next:** Playtest partial 4×4, 5×5 and 6×6 benches in the combined client under #3802. **Decided:** Use the rack layout, check station eligibility, leave locked cells bare, and cache diagrams by station kind and usable cells.
 - **2026-12-29 06:29 MST** · codex-mcp-client · `h-6b37ac` — #3798 cf942deb11 H closes the marked in-world card locally. **Next:** Check recall, two viewers and hold for demo in .9.
 
 [28 December, 23:12–23:47 MST](docs/handoff/deltas-2026-12-28-23.md)

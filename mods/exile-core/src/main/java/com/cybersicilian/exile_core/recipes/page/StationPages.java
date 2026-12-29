@@ -4,18 +4,15 @@ import static com.cybersicilian.exile_core.recipes.page.Paper.*;
 
 import com.cybersicilian.exile.rules.CraftGrid;
 import com.cybersicilian.exile_core.crafting.CraftingRegistry;
-import com.cybersicilian.exile_core.crafting.CraftingStumpBlockEntity;
 import com.cybersicilian.exile_core.crafting.RecipeRack;
 import com.cybersicilian.exile_core.crafting.StationAssignments;
 import com.cybersicilian.exile_core.crafting.StationKind;
 import com.cybersicilian.exile_core.ledger.client.LedgerRecipes;
-import com.cybersicilian.exile_core.ledger.client.LedgerScreen;
 import com.cybersicilian.exile_core.recipes.PageKind;
 import com.cybersicilian.exile_core.recipes.Things;
 import java.util.ArrayList;
 import java.util.List;
 import javax.annotation.Nullable;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.network.chat.Component;
@@ -27,8 +24,6 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.ShapedRecipe;
 import net.minecraft.world.item.crafting.ShapelessRecipe;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.HitResult;
 
 /**
  * The crafting grid's recipes, sorted by the station that makes them ({@code exile/stations}): your own hands (the
@@ -46,7 +41,7 @@ final class StationPages {
      * shapeless recipes). The side is at least 3, or
      * the recipe's longer side (up to 6 for {@code exile_core:shaped}). Special recipes have no grid.
      */
-    record Grid(List<Things> cells, int width, int height, boolean shapeless, Things output, int side, @Nullable CraftingRecipe recipe) {
+    record Grid(List<Things> cells, int width, int height, boolean shapeless, Things output, int side, @Nullable RecipeHolder<CraftingRecipe> holder) {
         Grid(List<Things> cells, int width, int height, boolean shapeless, Things output) {
             this(cells, width, height, shapeless, output, 3, null);
         }
@@ -61,7 +56,11 @@ final class StationPages {
         private static final int[] SHAPELESS_ORDER = {0, 1, 3, 4, 2, 5, 6, 7, 8};
 
         /** The same physical slot for the diagram and autofill, preserving ingredient order. */
-        int slot(int i) { return shapeless ? SHAPELESS_ORDER[i] : i; }
+        int slot(int i) { return shapeless && side == 3 ? SHAPELESS_ORDER[i] : i; }
+
+        static int shapelessSide(int count) {
+            return Math.max(3, (int) Math.ceil(Math.sqrt(count)));
+        }
 
         int[] ownCells() {
             int[] out = new int[used()];
@@ -94,13 +93,15 @@ final class StationPages {
                 while (cells.size() < side * side) cells.add(Things.EMPTY);
                 List<Ingredient> ings = shaped.getIngredients();
                 for (int r = 0; r < h; r++) for (int c = 0; c < w; c++) cells.set(r * side + c, Things.of(ings.get(r * w + c)));
-                return new Grid(cells, w, h, false, Things.of(out), side, recipe);
+                return new Grid(cells, w, h, false, Things.of(out), side, holder);
             }
             if (recipe instanceof ShapelessRecipe) {
                 List<Ingredient> ings = recipe.getIngredients();
-                if (ings.size() > 9) return null;
+                int side = shapelessSide(ings.size());
+                if (side > CraftGrid.MAX) return null;
+                while (cells.size() < side * side) cells.add(Things.EMPTY);
                 for (int i = 0; i < ings.size(); i++) cells.set(i, Things.of(ings.get(i)));
-                return new Grid(cells, 3, 3, true, Things.of(out), 3, recipe);
+                return new Grid(cells, side, side, true, Things.of(out), side, holder);
             }
             return null;
         }
@@ -146,22 +147,23 @@ final class StationPages {
     }
 
     /**
-     * The crafting stump: the 3x3 on the stump's top; ring 3 cells drawn inlaid when the recipe needs them. A recipe
-     * your own grid may also make ({@code StationAssignments.allows(HAND, ...)}) fills it from the Ledger too.
+     * A grid recipe on the general station under the crosshair, or its usual diagram elsewhere.
+     * Only recipes available to the hand grid may fill it from the Ledger.
      */
     static class Stump extends Page {
         private final Grid grid;
         private final boolean byHandToo;
-        private final StationAssignments.Cost cost;
         private final Component inlay;
+        @Nullable private StationKind lastKind;
         private long lastCells;
+        private record Diagram(CraftGrid surface, List<Things> slots) {}
+        @Nullable private Diagram diagram;
         @Nullable private PageSheet targeted;
 
         Stump(PageKind category, ResourceLocation id, Grid grid, boolean byHandToo, StationAssignments.Cost cost) {
-            super(category, id, Math.max(128, grid.side() * 18 + 74), grid.side() * 18 + 10);
+            super(category, id, gridWidth(grid.side()), gridHeight(grid.side()));
             this.grid = grid;
             this.byHandToo = byHandToo;
-            this.cost = cost;
             int n = grid.outerCells();
             this.inlay = n == 0 ? null : cost == null ? tr("stump.inlay", n)
                     : tr("stump.inlay_cost", n, cost.count(), Component.translatable(tagName(cost)));
@@ -170,40 +172,71 @@ final class StationPages {
             outputs.add(grid.output());
         }
 
-        /** World Ledger only. Inventory pages must keep matching hand autofill, even while looking at a stump. */
-        @Override
-        protected PageSheet sheet() {
-            Minecraft mc = Minecraft.getInstance();
-            if (grid.side() != 3 || grid.recipe() == null || kind() != CorePages.STUMP || mc.level == null
-                    || !(mc.screen instanceof LedgerScreen) || LedgerRecipes.parent() != null
-                    || !(mc.hitResult instanceof BlockHitResult hit) || hit.getType() != HitResult.Type.BLOCK
-                    || !(mc.level.getBlockEntity(hit.getBlockPos()) instanceof CraftingStumpBlockEntity stump)
-                    || stump.kind() != StationKind.STUMP) return super.sheet();
-            long bits = stump.usableCells();
-            if (bits != lastCells) {
+        /** Resolve once per station kind and usable cell mask. Equal masks can belong to different sized benches. */
+        private int targetSide() {
+            if (grid.holder() == null) return 0;
+            var bench = LedgerRecipes.targetGrid();
+            if (bench == null || grid.side() > bench.size() || bench.getLevel() == null) return 0;
+            long bits = bench.usableCells();
+            if (bench.kind() != lastKind || bits != lastCells) {
+                lastKind = bench.kind();
                 lastCells = bits;
                 targeted = null;
-                CraftGrid surface = new CraftGrid(3, bits);
-                List<int[]> placement = RecipeRack.layout(grid.recipe(), surface);
-                if (placement != null && placement.size() == inputs.size()) {
-                    targeted = new PageSheet(width, height);
-                    drawGrid(targeted, surface, RecipeRack.diagram(3, placement, inputs, Things.EMPTY));
+                diagram = null;
+                if (inputs.size() <= Long.bitCount(bits) && StationAssignments.INSTANCE.allows(
+                        bench.station(), grid.holder(), bench.getLevel().registryAccess())) {
+                    CraftGrid active = new CraftGrid(bench.size(), bits);
+                    List<int[]> placement = RecipeRack.layout(grid.holder().value(), active);
+                    if (placement != null && placement.size() == inputs.size()) {
+                        diagram = new Diagram(active, RecipeRack.diagram(bench.size(), placement, inputs, Things.EMPTY));
+                    }
                 }
             }
-            return targeted == null ? super.sheet() : targeted;
+            return diagram == null ? 0 : diagram.surface().ringCap();
+        }
+
+        private static int gridWidth(int side) { return side * 18 + 74; }
+        private static int gridHeight(int side) { return side * 18 + 10; }
+
+        @Override
+        public int width() {
+            int side = targetSide();
+            return side == 0 ? super.width() : gridWidth(side);
         }
 
         @Override
-        protected void draw(PageSheet w) { drawGrid(w, null, null); }
+        public int height() {
+            int side = targetSide();
+            return side == 0 ? super.height() : gridHeight(side);
+        }
 
-        private void drawGrid(PageSheet w, @Nullable CraftGrid surface, @Nullable List<Things> placed) {
-            int side = grid.side(), span = side * 18, x = span + 10;
+        @Override
+        protected PageSheet sheet() {
+            int side = targetSide();
+            if (side == 0) return super.sheet();
+            if (targeted == null) {
+                targeted = new PageSheet(gridWidth(side), gridHeight(side));
+                drawGrid(targeted, diagram);
+            }
+            return targeted;
+        }
+
+        @Override
+        protected void draw(PageSheet w) { drawGrid(w, null); }
+
+        private void drawGrid(PageSheet w, @Nullable Diagram layout) {
+            CraftGrid surface = layout == null ? null : layout.surface();
+            int side = surface == null ? grid.side() : surface.ringCap();
+            int span = side * 18, x = span + 10;
             if (side > 3) benchTop(w, side);
             else stumpTop(w, surface != null ? surface : grid.outerCells() > 0 ? CraftGrid.square(3) : null);
-            for (int i = 0; i < grid.cells().size(); i++) {
-                int cell = placed == null ? grid.slot(i) : i;
-                Things input = placed == null ? grid.cells().get(i) : placed.get(i);
-                w.addSlot(input, 6 + cell % side * 18, 6 + cell / side * 18).drawBack(side > 3);
+            for (int i = 0; i < side * side; i++) {
+                int cell = layout == null ? grid.slot(i) : i;
+                int row = cell / side, col = cell % side;
+                // Locked cells stay bare wood, exactly as on the bench.
+                if (surface != null && !surface.owns(row, col)) continue;
+                Things input = layout == null ? grid.cells().get(i) : layout.slots().get(i);
+                w.addSlot(input, 6 + col * 18, 6 + row * 18).drawBack(side > 3);
             }
             if (grid.shapeless()) {
                 w.addTexture(Plate.SHAPELESS, x + 2, 4);
@@ -216,7 +249,7 @@ final class StationPages {
                 w.addDrawable(x + 46, 4, 16, 16, (g, mx, my, d) -> HAND_ICON.draw(g, 0, 0));
                 w.addTooltipText(List.of(tr("stump.by_hand_too")), x + 46, 4, 16, 16);
             }
-            if (placed == null && inlay != null) inkWrapped(w, inlay, 4, span + 10, 120, RED_INK);
+            if (layout == null && inlay != null) inkWrapped(w, inlay, 4, span + 10, 120, RED_INK);
         }
 
         Grid grid() { return grid; }
