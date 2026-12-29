@@ -135,6 +135,7 @@ Read `.exilecraft-optimizations.json` beside `.minecraft`. Schema 1 includes `ma
 | Compact | [Return idle memory](menu-memory.md) | `menuHeap` |
 | Compact | [Limit spare terrain buffers](menu-memory.md) | `spareBuffers` |
 | Experimental, off | [Smaller terrain allocations](native-pressure.md) | `terrainStart` |
+| Shared | [Sound Buffer Memory](native-pressure.md#sound-buffer-memory) | `soundSizes` |
 | Experimental, off | [Stream long sounds](native-pressure.md) | `streamLongSounds` |
 | Shared | [Veil textures](veil-buffers.md) | `veilBuffers` |
 | Shared | [Effect Buffer Memory](cave-effects.md#color-only-intermediate-targets) | `caveSwap` |

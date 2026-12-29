@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 09:05 MST, by codex-mcp-client: Reviewed existing #3780 implementation and reran keybind checks; recorded prior .8 replay and remaining play verification. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 09:11 MST, by codex-mcp-client: #3709 Size sound buffers. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -74,7 +74,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [#3813](https://github.com/cybersicilian/exilecraft/issues/3813)** · Creation draws 10 boons and 10 flaws. Twelve new flaws. Pair Rules and Core (creation_view v3) in #3798. Focused Java 21, 40 tests and 21,156 offline rolls passed.
 
-**2026-12-29 · [Effect Buffer Memory](docs/cave-effects.md#seamless-loading-screen) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Both profiles release join and exit images. Check fades, icons, WATUT reopen, Lodestone first use, cave effects, portals, Iris and frame times. Keep warmCaves off.
+**2026-12-29 · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Both profiles. Check [sound buffers](docs/native-pressure.md#sound-buffer-memory), [structure input](docs/world-load-heap.md#block-fields) and [effects](docs/cave-effects.md) in play. Verify audio, generation, reload, fades, icons, WATUT, Lodestone, caves, portals, Iris, RAM and frame times. Keep warmCaves off.
 
 **2026-12-29 · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Pair nearby, Ledger, trade, counter quotes and machine panels v2 per interaction-lag receipt. Verify both grids, batch, NPC moves, barter, crew privacy, party progress, locks, Research, #3801, arena, Catalogue and XP. Pending paired run.
 
@@ -100,7 +100,6 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · Acts 0–3 #3809** · Working machinery, freight, commerce and storage choices. 45 route and guidance checks passed. Survival pending in #3798.
 
-**2026-12-29 · [Structure input](docs/world-load-heap.md#block-fields) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Both profiles keep standard template fields inline. Verify world generation, reload and peak process RAM.
 
 **2026-12-29 · Recipe hover [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · PageSheet supplies hover colors. KitchenPages prints world conditions without block tag lookup. Recheck first Ledger recipe hover, Starfire and hidden items in paired .9.
 
@@ -491,6 +490,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 09:11 MST** · codex-mcp-client · `h-183158` — #3709 Size sound buffers. **Next:** #3798 Verify playback and RAM.
 - **2026-12-29 09:05 MST** · codex-mcp-client · `h-cac03a` — Reviewed existing #3780 implementation and reran keybind checks; recorded prior .8 replay and remaining play verification. **Next:** In the next authorized game session verify fresh and carried controls, J/H gestures and alternatives, and directional sprint gates, jumps and stopping.
 - **2026-12-29 09:04 MST** · codex-mcp-client · `h-f362f9` — #3709 Registrate replay, 2052 sites to 86 callback classes. **Next:** After #3750 check visuals, FPS and footprint.
 - **2026-12-29 09:00 MST** · codex-mcp-client · `h-4392f7` — #3798 interaction follow-up 1a916ef498. **Next:** Pair company_marks v2 and time .9 shops, discoveries and parties.

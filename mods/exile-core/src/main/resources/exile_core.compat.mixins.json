@@ -269,6 +269,7 @@
     "irons.client.SpellWheelKitMixin",
     "sodium.SurveyOverlayMixin",
     "sodium.BlockRendererPaintMixin",
+    "neoforge.SizeAudioMixin",
     "neoforge.StreamLongSoundsMixin",
     "sodium.AtlasBiasMixin",
     "sodium.RegionBudgetMixin",
