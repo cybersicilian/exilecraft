@@ -149,6 +149,10 @@ def verify_archive(path: Path) -> str:
     expected = required(ROOT)
     with path.open("rb") as archive, ZipFile(archive) as pack:
         version = json.loads(pack.read("modrinth.index.json"))["versionId"]
+        if version == NIGHTLY_9:
+            sys.path.insert(0, str(ROOT / "launcher/delivery"))
+            from pack_version import verify_inventory
+            verify_inventory(version, pack)
         layers = heirloom_count(version, expected["exile_legends.jar"])
         if version not in (NIGHTLY_7, NIGHTLY_8):
             expected["exile_tinkers.jar"].update(tool_resources(ROOT, version)["exile_tinkers.jar"])

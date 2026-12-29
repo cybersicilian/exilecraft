@@ -12,7 +12,7 @@ import struct
 from urllib.parse import urlsplit
 from zipfile import ZipFile
 
-from pack_version import NIGHTLY_9, archive_version
+from pack_version import NIGHTLY_9, release_version
 import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
@@ -57,7 +57,7 @@ def bundle(z, label):
         raise ValueError("Expected a full Exilecraft export")
     if index["dependencies"] != {"minecraft":"1.21.1","neoforge":"21.1.267"}:
         raise ValueError("Unsupported loader or Minecraft version")
-    version = archive_version(index, z)
+    version = release_version(index, z)
     if not re.fullmatch(r"[^\x00-\x1f]{1,80}", label):
         raise ValueError("Invalid release name")
     objects, layers, upstream = {}, {}, {}

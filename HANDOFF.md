@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 22:47 MST, by codex-mcp-client: #3709 Opt-in model names keep deferred maps closed. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 22:51 MST, by codex-mcp-client: #3787 Required inventory fixes in Nightly .9. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -70,7 +70,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-28 · [Stockpile crates](https://github.com/cybersicilian/exilecraft/issues/3788)** · One quarter stack per square, minimum one. Both ends need take v2. Targeted javac and 10 rules tests passed.
 
-**2026-12-28 · Inventory [#3787](https://github.com/cybersicilian/exilecraft/issues/3787)** · Exile Core predicts chest bead removal and batches hand-grid updates. Targeted javac and isolated comparisons passed. Paired play pending.
+**2026-12-28 · Nightly .9 inventory [#3787](https://github.com/cybersicilian/exilecraft/issues/3787)** · Rebuild Exile Core with eb7a9d2c82 for both sides. Export, local feed and paired manifest reject stale inventory classes. Tested offline. Paired play pending.
 
 **2026-12-28 · [Structure reads](docs/world-load-heap.md#reading-large-structures) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Both profiles reduce temporary heap for large structures. Check generation and RAM on 8 GB Windows.
 
@@ -112,7 +112,7 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 
 - Human, S, #3788 — Check crate rendering and retrieval after reload in Survival.
 
-- Human, S, #3787 — Verify rapid chest transfers and grid splits on the next matching client and server.
+- Human, S, #3787 — Check chest transfers and grid splits on the paired .9 client and server.
 
 - Human, L, [#1821](https://github.com/cybersicilian/exilecraft/issues/1821) — Check Alt + Use in the combined build. Try a missed target, a party command and a returned parcel.
 
@@ -228,7 +228,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 - [#3788](https://github.com/cybersicilian/exilecraft/issues/3788) · Run StockpileGameTest and verify mixed piles in the combined client.
 
-- [#3787](https://github.com/cybersicilian/exilecraft/issues/3787) — Run hand_work and recheck chest bead credit, split counts, remainders, timers and resyncs in both inventory hosts.
+- [#3787](https://github.com/cybersicilian/exilecraft/issues/3787) — Verify the final .9 archive, run hand_work and recheck bead credit, split counts, remainders, timers and resyncs in both inventory hosts.
 
 - [#1818](https://github.com/cybersicilian/exilecraft/issues/1818) · [#1819](https://github.com/cybersicilian/exilecraft/issues/1819) · [#1821](https://github.com/cybersicilian/exilecraft/issues/1821) — Run `perk_verbs` and existing wave GameTests on the next approved build. Verify controls with trained and untrained players, including two-player actions. Record only observed perks in `verified.json`. [#3461](https://github.com/cybersicilian/exilecraft/issues/3461) also tracks feats.
 
@@ -375,6 +375,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md) · [17:06–18:01 MST](docs/handoff/deltas-2026-12-28-evening.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-28 22:51 MST** · codex-mcp-client · `main` `666af9d`→`eb13962` (1 commit) · `h-50e5e1` — #3787 Required inventory fixes in Nightly .9. Export, local feed and paired manifest reject stale Exile Core on either side. All 22 offline tests and the Java 21 fixture passed. **Next:** Use the night9 inventory-3787.json requirement. Check the final .9 archive and paired gameplay under #3787. **Decided:** Rebuild from eb7a9d2c82 or later. Old .8 and dist classes each failed all ten substitutions. Preserve rollback and stage the pack label before layering.
 - **2026-12-28 22:47 MST** · codex-mcp-client · `main` `9d07429`→`666af9d` (3 commits) · `h-cabe01` — #3709 Opt-in model names keep deferred maps closed. 32,640 mixed keys matched, avoiding 522,240 wrapper bytes. **Next:** Check aliases and model overrides, property access, first draw, frame times and process memory on approved matched routes. **Decided:** Keep stateViews disabled. Point read results vary by grid. Naming preserves identity, public map access still opens the wrapper.
 - **2026-12-28 22:43 MST** · codex-mcp-client · `main` at `22f3b90`, no commits · `h-73b5b0` — #3791 Landfall now teaches medicine in order from Awake. Body hover shows care. Rejected Revenari treatment no longer consumes medicine. Passed targeted javac, 36 advancement tests, Acts 0–10 walk, 17 body tests and two-leg recovery probe. **Next:** Verify on next combined build per #3791. Only medicine steps refreshed in stages to retain unrelated existing differences. **Decided:** Keep the optional chain independent of nightfall. Retain Patched Up and count earlier uses of each treatment. **Issues:** opened #3791.
 - **2026-12-28 22:32 MST** · codex-mcp-client · `main` `0d7cfc1`→`9d07429` (5 commits) · `h-47d6d9` — #3788 Stockpiles hold a quarter stack per oak crate. Targeted javac and 10 rules tests passed. **Next:** Run StockpileGameTest and check crate visuals and variant retrieval on matching builds. **Decided:** Use the live stack limit, minimum one. Retain components and existing block saves. Automatic item transfers try containers first. **Issues:** opened #3788.
