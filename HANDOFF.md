@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-29 · [Field Guide #3817](https://github.com/cybersicilian/exilecraft/issues/3817)** · [Player site](https://mc.iancaltabiano.com/wiki) and [Starfall Wiki](https://cybersicilian.github.io/exilecraft/field-guide.html) live. 20 sections, 411 walkthroughs. Edit `tools/wiki/field/`. Source `82b6f93f96`. Public search, 52 HTTP checks and 10 browser views passed.
+
 **2026-12-29 · #3755** · [Field Guide](http://exo/office/o-75df57919f73) covers 92 builds. [Siegecraft](http://exo/office/o-2704646251d3) adds two offline trials. A098 lists 20 repeats and 116 open BC27 checks.
 
 **2026-12-29 · Living Finance [#3820](https://github.com/cybersicilian/exilecraft/issues/3820)** · [Local charter books, Ledger and Explorer](docs/finance/implementation-3820.md). Focused Java and local Worker checks only. Hosted mirror cannot fund town or NPC transfers. Paired game pending #3798.
@@ -321,6 +323,10 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Open work
 
+- [#3774](https://github.com/cybersicilian/exilecraft/issues/3774) — Check 116 BC27 procedures without direct coverage and repeat the flagged trials in play.
+
+- [#3789](https://github.com/cybersicilian/exilecraft/issues/3789) — Capture the Nightly workshops and Ritual Cairn in play and check the illustrated instructions.
+
 - [#3755](https://github.com/cybersicilian/exilecraft/issues/3755) — Verify herb drops, pot exchange, loaders, portals and Patch in play.
 
 - [#3820](https://github.com/cybersicilian/exilecraft/issues/3820) — [Living finance acceptance and follow-ups](docs/finance/implementation-3820.md).
@@ -509,6 +515,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - **2026-12-29 13:02 MST** · codex-mcp-client · `h-22c627` — #3709 Fixed heap and model key replay. **Next:** Check live RAM and FPS after #3750.
+- **2026-12-29 13:00 MST** · codex-mcp-client · `h-43e7e2` — Published #3817, the native Exilecraft Field Guide. **Next:** #3774 and #3789 cover in-game acceptance. **Issues:** opened #3817; closed #3817.
 - **2026-12-29 12:53 MST** · codex-mcp-client · `h-1cbadc` — Location screenshots ed80f3da4b (#3737). **Next:** At #3798 pair Core, Wilderness and Worker.
 - **2026-12-29 12:49 MST** · codex-mcp-client · `h-c7643a` — #3755 Field Guide, workshop supplies, herbal art, pot exchange and raid trials. **Next:** Test Survival supply and live raids after clearance. **Issues:** opened #3755.
 - **2026-12-29 12:26 MST** · codex-mcp-client · `main` `de3565b`→`181f15d` (3 commits) · `h-78e4ad` — #3823 House of Boul clock summons, modded masonry and fixtures, revised cases. 23 offline tests pass. **Next:** Combined playtest including clock, migration, warrants and gallery. **Decided:** One saved site. Only refit matching old stones.
