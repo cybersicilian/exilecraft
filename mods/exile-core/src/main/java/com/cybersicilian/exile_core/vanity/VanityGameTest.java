@@ -10,6 +10,8 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -23,6 +25,7 @@ import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.entity.BannerPatternLayers;
 import net.minecraft.world.level.block.entity.BannerPatterns;
+import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -86,6 +89,62 @@ public final class VanityGameTest {
         Slot chest = menu.slots.stream().filter(s -> s instanceof DyeSlot d && d.row() == Place.CHEST).findFirst().orElseThrow();
         menu.quickMoveStack(player, chest.index);
         helper.assertTrue(items.dye(Place.CHEST).isEmpty() && inv.getItem(0).getCount() == 3, "the dye went back to the bag");
+        helper.succeed();
+    }
+
+    /** Species reads the actual head equipment to apply the imprinted mob's disguise. */
+    @GameTest(template = "empty")
+    public static void wickedMaskUsesTheRealHeadSlot(GameTestHelper helper) {
+        if (ModList.get().isLoaded("species")) {
+            Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+            Inventory inv = player.getInventory();
+            ExileInventoryMenu menu = new ExileInventoryMenu(0, inv, List.of());
+            ItemStack mask = new ItemStack(BuiltInRegistries.ITEM.getOptional(ResourceLocation.parse("species:wicked_mask")).orElseThrow());
+            inv.setItem(0, mask.copy());
+            menu.quickMoveStack(player, ExileInventoryMenu.HOTBAR);
+            helper.assertTrue(inv.getItem(0).isEmpty() && ItemStack.matches(player.getItemBySlot(EquipmentSlot.HEAD), mask)
+                    && player.getData(Vanity.ITEMS.get()).get(Place.HEAD).isEmpty(), "Wicked Mask is equipped for imprinting");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void disguisesUseHeadVanityOverAHelmet(GameTestHelper helper) {
+        if (!ModList.get().isLoaded("simplehats")) {
+            helper.succeed();
+            return;
+        }
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        Inventory inv = player.getInventory();
+        ItemStack helmet = new ItemStack(Items.IRON_HELMET);
+        player.setItemSlot(EquipmentSlot.HEAD, helmet);
+        ExileInventoryMenu menu = new ExileInventoryMenu(0, inv, List.of());
+        Slot head = menu.slots.stream().filter(s -> s instanceof VanitySlot v && v.place() == Place.HEAD)
+                .findFirst().orElseThrow();
+        VanityItems items = player.getData(Vanity.ITEMS.get());
+        for (String id : List.of("simplehats:grandmadisguise", "simplehats:disguise",
+                "simplehats:gnome_clover_wig", "simplehats:ghostmask")) {
+            ItemStack hat = new ItemStack(BuiltInRegistries.ITEM.getOptional(ResourceLocation.parse(id)).orElseThrow());
+            hat.set(DataComponents.CUSTOM_NAME, Component.literal("Keepsake"));
+            helper.assertTrue(head.isActive() && head.mayPlace(hat) && !Vanity.fits(Place.CHEST, hat, player), id);
+            helper.assertFalse(menu.slots.get(ExileInventoryMenu.ARMOR).mayPlace(hat), "no armour from a cosmetic");
+            inv.setItem(0, hat.copy());
+            menu.quickMoveStack(player, ExileInventoryMenu.HOTBAR);
+            helper.assertTrue(inv.getItem(0).isEmpty() && ItemStack.matches(Vanity.shown(player, EquipmentSlot.HEAD, helmet), hat),
+                    "shift-click shows the original disguise: " + id);
+            items.toggle(Place.HEAD);
+            helper.assertTrue(Vanity.shown(player, EquipmentSlot.HEAD, helmet).isEmpty(), "hide the disguise");
+            items.toggle(Place.HEAD);
+            menu.quickMoveStack(player, head.index);
+            helper.assertTrue(!head.hasItem() && inv.items.stream().filter(s -> ItemStack.matches(s, hat)).count() == 1
+                    && player.getItemBySlot(EquipmentSlot.HEAD) == helmet && Vanity.shown(player, EquipmentSlot.HEAD, helmet) == helmet,
+                    "taking off the disguise returns one stack and reveals the same helmet");
+            inv.removeItemNoUpdate(inv.findSlotMatchingItem(hat));
+        }
+        for (String id : List.of("simplehats:hatbag_common", "simplehats:hatscraps_common", "simplehats:hatdisplay")) {
+            ItemStack other = new ItemStack(BuiltInRegistries.ITEM.getOptional(ResourceLocation.parse(id)).orElseThrow());
+            helper.assertFalse(head.mayPlace(other), id + " is not a hat");
+        }
         helper.succeed();
     }
 

@@ -56,7 +56,7 @@ public final class VanityContainer implements Container {
 
     @Override
     public void setItem(int slot, ItemStack stack) {
-        items().set(slot, stack);
+        Vanity.setPlace(player, slot, stack);
         setChanged();
     }
 

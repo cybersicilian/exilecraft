@@ -1736,8 +1736,9 @@ Added at Ian's request on 2026-11-29 and fitted under the wire-in pass. Generato
    cantor*. Their trades are hard-coded in Java, for amethyst shards plus enchanted gear, so they need an Exile
    Commons hook to turn them into coin trades (the ledger row is `hook`, #591). Until the hook lands they trade as
    shipped.
-7. **Simple Hats, More Mob Variants and TrashSlot are kept as shipped.** Hats are vanity in their own Curios slot,
-   not the accessory pool. The variants are coats on vanilla mobs, with no new entities. TrashSlot does the delete
+7. **Simple Hats, More Mob Variants and TrashSlot are kept as shipped.** Simple Hats use head vanity
+   over helmets (#3796). The pack removes the separate Curios head slot. Species checks the actual head equipment
+   for the Wicked Mask, so that mask alone gets a helmet slot exception. The variants are coats on vanilla mobs, with no new entities. TrashSlot does the delete
    job of the cut Trash Cans. More Mob Variants was then set aside (#631): it stops the dedicated server at load.
 
 ## goety and the 2026-11-29 adds: Goety, Eternal Nether, Weapon Master, Explosive Enhancement, Jump Over Fences (#645-#647, #669, #670)

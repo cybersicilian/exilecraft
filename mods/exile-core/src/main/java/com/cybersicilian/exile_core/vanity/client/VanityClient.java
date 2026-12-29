@@ -15,6 +15,7 @@ import com.cybersicilian.exile_core.vanity.VanityItems.Place;
 import com.cybersicilian.exile_core.vanity.VanityOutfitPayload;
 import com.cybersicilian.exile_core.vanity.VanityLayout;
 import com.cybersicilian.exile_core.vanity.dye.DyeSlot;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.sounds.SoundEvents;
@@ -35,6 +36,7 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
 /**
  * Client side of vanity: the slot frames in every inventory view ({@link InventoryViews}: vanilla's, Exile's, a worn
@@ -73,6 +75,11 @@ public final class VanityClient {
         }, i.get())));
         NeoForge.EVENT_BUS.addListener(VanityClient::frames);
         NeoForge.EVENT_BUS.addListener(VanityClient::emptyTooltip);
+        NeoForge.EVENT_BUS.addListener((ItemTooltipEvent e) -> {
+            if (e.getItemStack().is(Vanity.VANITY_HEAD)) {
+                e.getToolTip().add(Component.translatable("exile_core.vanity.slot.head").withStyle(ChatFormatting.GRAY));
+            }
+        });
         NeoForge.EVENT_BUS.addListener(VanityClient::clickEye);
     }
 

@@ -5225,7 +5225,7 @@
     {
      "to": "simplehats:hats",
      "via": "host",
-     "what": "the Curios hat slot"
+     "what": "the head vanity slot"
     },
     {
      "to": "firstaid:limbs",
@@ -13626,7 +13626,7 @@
    "name": "Hats and hat bags",
    "pillar": "settle",
    "act": 0,
-   "role": "Vanity: hats worn in their own Curios slot, found in bags that mobs drop; never stats, never the accessory pool.",
+   "role": "Hats and disguises from mob drops go in the head vanity slot over a helmet without using an accessory slot.",
    "gap": "",
    "takes": [
     {
@@ -13639,7 +13639,7 @@
     {
      "from": "exile_core:body",
      "via": "host",
-     "what": "the Curios hat slot",
+     "what": "the head vanity slot",
      "known": true,
      "optional": false
     }

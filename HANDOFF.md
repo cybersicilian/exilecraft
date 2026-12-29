@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-28 · Disguises [#3796](https://github.com/cybersicilian/exilecraft/issues/3796)** · Simple Hats use head vanity. The Wicked Mask uses the actual helmet slot. Targeted Java 21 compilation passed. Survival check pending.
+
 **2026-12-28 · [Feats](docs/creation-playtests.md#boons) · [#3461](https://github.com/cybersicilian/exilecraft/issues/3461)** · All 356 feats are selectable. The last 284 have 152 Alt + Use actions and passive hooks. Standalone Java, creation and picker codecs, trait combinations and 3,257 sprites passed. No Gradle build or play pass.
 
 **2026-12-28 · [#3802](https://github.com/cybersicilian/exilecraft/issues/3802) · Ledger crafting** · Shapeless diagrams and autofill use the smallest square first. Three fibres form an L. Targeted Java 21 compile and both layout tests passed. Combined client pending.
@@ -106,11 +108,13 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 
 ## Triage
 
+- Human, S, #3796 — Try Grandma, Gnome and plain Disguise over a helmet, then an imprinted Wicked Mask in the helmet slot.
+
 - Human, S, #3802 — Check 2×2 cordage.
 
 - Agents, L, #3798 — Verify each .9 owner receipt, reconcile reviewed fixes and .8 overlays, then check both packaged sides when authorized.
 
-- Human, S, [#3790](https://github.com/cybersicilian/exilecraft/issues/3790) — Craft and place both pieces from a fresh stump, sleep, claim, recover and upgrade them.
+- Human, S, #3790 — Craft and place both pieces from a fresh stump, sleep, claim, recover and upgrade them.
 
 - Human, S, #3793 — Check Landfall chart, drag, compass and long notes at minimum scale.
 
@@ -122,7 +126,7 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 
 - Human, S, #3787 — Check chest transfers and grid splits on the paired .9 client and server.
 
-- Human, L, [#1821](https://github.com/cybersicilian/exilecraft/issues/1821) — Check Alt + Use in the combined build. Try a missed target, a party command and a returned parcel.
+- Human, L, #1821 — Check Alt + Use in the combined build. Try a missed target, a party command and a returned parcel.
 
 - Human, S, #3785 — Check counts, split preview and release on 3×3 and 6×6 grids.
 
@@ -198,22 +202,22 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 - Human, M, #3337 — Start Survival, share a spare, mill flour, open The Tolling Ring and rejoin. Record unaided stalls.
 - Agents, M, #3641 — Test tall and wide visitors, both rotations, a blocked door, decoys and a quick return before a hint.
 - Agents, M, #3341 — Check field notes, species, region edges and salt attraction on expiry.
-- Agents, S, [#3699](https://github.com/cybersicilian/exilecraft/issues/3699) — Teach plain use for posts and verify against whittling.
+- Agents, S, #3699 — Teach plain use for posts and verify against whittling.
 - Agents, M, #3700 — Play alternate routes through Mossback on the alpha. Verify the press, cupel, heart credit, join and rejoin without grants.
 
 - Agents, M, #3573 — Check LocalMobCapMixin applies and mob limits hold across moving players. Compare matched saves and entity counts for tick CPU, scheduling gaps, tag lookups and the late entity spike.
 - Agents, M, #3644 — Rank by the projected shrine start and recheck the installed seed with the original spread, links and biome gates.
 - Agents, S, #1484 — All 21 boss tables loaded. Check painting, disc and comparator on each first kill and the repeat table on refight.
 - Agents, M, #3636 — Resolve the frost and fed-tray checks, then verify natural digs, spell hits and gravity.
-- Agents, M, [#3463](https://github.com/cybersicilian/exilecraft/issues/3463) — Verify host batch results and recovery against a live provider when authorized.
+- Agents, M, [#3463][gh3463] — Verify host batch results and recovery against a live provider when authorized.
 - Agents, M, #3638 — Trace the 17 intermittent Create Dragons Plus polishing IDs and continue the remaining pack audit.
 - Blocked, S, #3637 — Verify the older 504/1200 generation on its own next connection or with an authorized owner read.
 
 - Human, S, #3618 and #3613 — One client. Outline a smithy from the post, check its Works bill, bench worker and Jobs (O). File any faults.
 - Agents, S, #3626 — Command volley and builder waiting for materials must pass five runs straight or have the cause named.
-- Agents, S, [#3628](https://github.com/cybersicilian/exilecraft/issues/3628) — Ian’s Core and Wilderness build. Tick the sea creatures, eggs, traps, icons and worn wings table in one client.
-- Agents, S, [#3630](https://github.com/cybersicilian/exilecraft/issues/3630) + [#3631](https://github.com/cybersicilian/exilecraft/issues/3631) — Ian’s Core, Command and Wilderness boot. Verify desert, coast, taiga, swamp towns and hub rails against both issues.
-- Human, S, [#3629](https://github.com/cybersicilian/exilecraft/issues/3629) — Decide reuse of specialist outfits, job icons and Aviari blocks.
+- Agents, S, [#3628][gh3628] — Ian’s Core and Wilderness build. Tick the sea creatures, eggs, traps, icons and worn wings table in one client.
+- Agents, S, [#3630][gh3630] + [#3631][gh3631] — Ian’s Core, Command and Wilderness boot. Verify desert, coast, taiga, swamp towns and hub rails against both issues.
+- Human, S, [#3629][gh3629] — Decide reuse of specialist outfits, job icons and Aviari blocks.
 
 ## Set up/run/test/deploy
 
@@ -231,6 +235,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3796](https://github.com/cybersicilian/exilecraft/issues/3796) — Run the two disguise tests in VanityGameTest with Simple Hats and Species loaded. Verify the model, eye toggle, retrieval and imprint in survival.
 
 - [#3802](https://github.com/cybersicilian/exilecraft/issues/3802) · Verify recipe placement and hand autofill on 2×2 and 3×3 in the combined client.
 
@@ -352,6 +358,12 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 - Pack tooling and performance items (#3156, #2902, #2905, #3073–#3090, #3126, #2906, #2901): [docs/handoff/open-work-infra-perf.md](docs/handoff/open-work-infra-perf.md).
 
+[gh3463]: https://github.com/cybersicilian/exilecraft/issues/3463
+[gh3628]: https://github.com/cybersicilian/exilecraft/issues/3628
+[gh3630]: https://github.com/cybersicilian/exilecraft/issues/3630
+[gh3631]: https://github.com/cybersicilian/exilecraft/issues/3631
+[gh3629]: https://github.com/cybersicilian/exilecraft/issues/3629
+
 ## Known issues and gotchas
 
 - **#567 dynamic lights:** Immersive Lanterns is back (unofficial 1.0.7, not booted); the dynamic-light engine is still open. Findings and plan: [docs/handoff/dynamic-lights-567.md](docs/handoff/dynamic-lights-567.md).
@@ -393,6 +405,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md) · [17:06–18:01 MST](docs/handoff/deltas-2026-12-28-evening.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-28 23:08 MST** · codex-mcp-client · `main` `2a08c16`→`f7b3384` (10 commits) · `h-6267b7` — #3796 Simple Hats use head vanity and Wicked Mask uses helmet equipment. Java 21 and catalog checks passed. **Next:** Check #3796 in the combined game with both mods loaded. **Decided:** Use the upstream hat tag for cosmetic placement and a narrow equipment exception for Species, which reads the actual head slot. **Issues:** opened #3796.
 - **2026-12-28 23:08 MST** · codex-mcp-client · `main` `0d7cfc1`→`f7b3384` (22 commits) · `h-be8f3b` — #3461 Enabled the remaining 284 feats. All 356 pass ownership and creation packet checks. Picker and SAVE craft pass for #3798. **Next:** Run perk_verbs and creation trials on the next approved paired build (#3749, #1821). **Decided:** Reuse the server action picker and trait verbs. Require reciprocal sharing. Keep world approximations and test scope in DESIGN-CALLS.
 - **2026-12-28 23:08 MST** · codex-mcp-client · `main` `2a08c16`→`f7b3384` (10 commits) · `h-5fa973` — #3802 Ledger previews now use autofill’s slot order. Three plant fibres form an L. Focused Java 21 compilation and two JUnit tests passed. **Next:** Check Joinery and Fine Work in the combined client under #3802. **Decided:** Use the smallest square for shapeless inputs so one cached diagram fits every eligible hand grid. Preserve shaped gaps and input order. **Issues:** opened #3802.
 - **2026-12-28 23:00 MST** · codex-mcp-client · `h-c53343` — #3790 First shelter: build the Wattle Door and Straw Bed at a fresh stump. **Next:** On the next combined build run ShelterGameTest and WhittleGameTest, then verify both placements, bed ownership, sleep, drops and upgrades in Survival. **Issues:** opened #3790.
