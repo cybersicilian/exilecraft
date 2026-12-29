@@ -58,6 +58,7 @@ if [[ ${2:-} == --stack ]]; then
     "${jvm[@]}" -cp "$out/options:$out:$cp" CheckSlotPins
     "${jvm[@]}" -javaagent:probe.jar -cp "$out:$(cat stack.cp):$cp" CheckTraits stack-*.json
     java -ea -XX:ActiveProcessorCount=1 -Xbatch -XX:CICompilerCount=2 -XX:+UseSerialGC -Xmx96m -cp "$out:$cp" CheckSlots
+    java -ea -XX:ActiveProcessorCount=1 -Xbatch -XX:CICompilerCount=2 -XX:+UseSerialGC -Xmx96m -javaagent:probe.jar -cp "$out:$cp" CheckLighting
 fi
 for mode in stock patch full; do
     args=("$mode")

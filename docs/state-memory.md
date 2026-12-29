@@ -10,7 +10,7 @@ changes. Omit the property and relaunch to disable each trial.
 
 | JVM argument for one isolated comparison | Scope | Main risk |
 |---|---|---|
-| `-Dexilecraft.experiment.stateTraits=true` or `reactions` | NeoForge 21.1.267, [full or reactions only](#block-state-layout-choices) | Additional read, private field compatibility |
+| `-Dexilecraft.experiment.stateTraits=true`, `reactions` or `lighting` | NeoForge 21.1.267, [layout choices](#block-state-layout-choices) | Additional read, private field compatibility |
 | `-Dexilecraft.experiment.stateSlots=true` | NeoForge, ModernFix, FramedBlocks and More Culling, share empty cache fields | Extra read and write cost, active row count, threaded reload |
 | `-Dexilecraft.experiment.stateCodecs=true` | NeoForge 21.1.267, defer standard block state serializers | First use, custom saves and retention after use |
 | `-Dexilecraft.experiment.stateViews=true` | FerriteCore 7.0.3, defer full property maps | Private field access, concurrent first use and warmed lookup cost |
@@ -147,7 +147,7 @@ footprint for the 6,000,000,000-byte Mac target. Windows still needs direct vali
 ## Block state layout choices
 
 Use one value of `-Dexilecraft.experiment.stateTraits` for each isolated run.
-Omitting the argument keeps the original fields. Both experimental values require
+Omitting the argument keeps the original fields. All three experimental values require
 the pinned NeoForge client. Standard also requires the shared flag above.
 
 | Value | State | With stateSlots | Additional trait storage |
@@ -155,14 +155,15 @@ the pinned NeoForge client. Standard also requires the shared flag above.
 | Omitted | 128 B | 120 B | None |
 | `reactions` | 120 B | 112 B | None |
 | `true` | 88 B | 80 B | 48 B per distinct live snapshot object |
+| `lighting` | 80 B | 72 B | Full storage plus 24 B per live lighting row |
 
-These Java 21 sizes use the 30-mixin replay above. The stateViews flag fits in all
-six layouts. The cache costs below apply separately to the stateSlots column.
-The two stateTraits options overlap. At 2,405,090 states, packing only reactions
+These Java 21 sizes use the 30-mixin replay above. The stateViews flag fits in the
+first three modes. The cache costs below apply separately to the stateSlots column.
+The stateTraits options overlap. At 2,405,090 states, packing only reactions
 would save **18.35 MiB** of shallow heap regardless of how often properties change.
 The full option saves another 32 bytes per state less the snapshot rows. It beats
 the smaller change below 1,603,394 rows. At one row per block the estimated total
-remains 89.38 MiB. Neither layout has a measured in-game memory or FPS result.
+remains 89.38 MiB. All three still need in-game memory and FPS checks.
 
 Try the full option first for memory. If it causes a regression, isolate the
 piston and lava change with `reactions`. This version leaves the air copy, all
@@ -185,6 +186,60 @@ took 7.457 ms stock and 7.707 ms packed in the shared checkout. A private repeat
 took 9.488 and 8.853 ms. These are median thread CPU times over nine alternating
 C1 samples after four warmups. The differences changed direction. Check real
 piston overrides, lava, saves, frame times and process memory after #3750.
+
+### Sharing light and shape values
+
+The optional `lighting` mode requires The Sift 2.0.6. It puts emission, shape
+occlusion, liquid and the packed lava and piston flags into one immutable object
+that points to the full snapshot. Early constructor callbacks see only values
+already assigned. The Sift still handles null properties and raises emission to
+at least 12 on ichorlogged states. The constructor assigns the final reference
+after that private hook returns. Changed hook instructions, missing reads, extra
+direct accesses or unexpected writes in the target bypass this pass. The .7
+scan of 667 archives including nested dependencies (184,316 classes) found
+no direct field references from mods to the three private game fields on this
+hierarchy. The Sift uses a mixin shadow. Reflection and later rewrites remain risks.
+
+The extra benefit over `true` is **8 bytes per state minus 24 per live lighting
+row**. At the .7 counts of 2,405,090 states and 51,697 blocks, sharing one full
+snapshot per block gives the following estimates before indexes and JVM overhead.
+
+| Lighting rows per block | Extra saving over full | Total over stock |
+|---:|---:|---:|
+| 1 | 17.17 MiB | 106.55 MiB |
+| 4 | 13.62 MiB | 103.00 MiB |
+| 8 | 8.88 MiB | 98.26 MiB |
+| 16 | −0.58 MiB | 88.80 MiB |
+
+Measure actual live rows after loading, travel and reload. At 801,697 lighting
+rows the extra benefit disappears even before overhead. The 1,024 initial rows
+consume about 28 KiB including their array. Each constructing thread has 1,024
+weak slots. A 32-slot hash made 8,192 rows for a repeating 64-value grid.
+Direct indexing retained just 64 in that replay. Out-of-range lights still
+compare their full integer values and can displace other entries. When
+`stateViews` is requested, its extra flag takes the eight bytes back and the
+plugin falls back to `true`.
+
+The same `--stack` check verifies both sizes, five changed inputs and 1,536 cases
+per cache layout using the transformed assignments and Sift branches. It supplies
+the ichor predicate result and samples each stage with controlled inputs.
+The timing probe uses corresponding 88 and 80 byte objects, six warmups and nine
+alternating samples of 1,048,576 reads. Each pair below is median thread CPU in
+milliseconds for **full / lighting**. Mixed reads also include the packed reaction,
+shape, liquid and tool requirement. The grid shares 64 rows. The second workload
+uses 128 blocks of 64 states with four lights per block and 512 rows in total.
+
+| Synthetic read pattern | Private repeat | Shared checkout |
+|---|---:|---:|
+| Grid, emission | 3.050 / 3.812 | 2.096 / 2.709 |
+| Grid, mixed | 7.182 / 8.820 | 7.122 / 8.508 |
+| Block groups, emission | 2.585 / 4.103 | 2.729 / 3.997 |
+| Block groups, mixed | 7.261 / 10.889 | 6.217 / 9.568 |
+
+Keep this mode off. The extra read slowed every case in both
+runs. Check ichorlogged lighting, chunk rebuilds, median and slow-frame times
+against both stock and full on the same route before considering it. A smaller
+object alone cannot establish a process or frame-time win.
 
 ## Sparse block-state caches
 
@@ -220,8 +275,8 @@ It does not bootstrap registries or run a rendering thread.
 | Hierarchy with stateTraits=true | 88 B | 80 B |
 | New cache row per nondefault state, plus one shared | 0 B | 24 B |
 
-The stateViews mode flag fit in all four layouts. The additional saving over
-either baseline is approximately (8 × states − 24 × (private rows + 1)) bytes.
+The stateViews mode flag fit in all six layouts above. The additional saving over
+each baseline is approximately (8 × states − 24 × (private rows + 1)) bytes.
 A state holding several caches pays for one row. A cleared soft reference still
 occupies a slot until the field is reset. At 2,405,090 states the theoretical
 ceiling is **18.35 MiB** and the break-even count is about **802,000 private rows**,

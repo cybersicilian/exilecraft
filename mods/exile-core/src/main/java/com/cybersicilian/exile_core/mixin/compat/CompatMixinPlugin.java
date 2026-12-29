@@ -197,7 +197,7 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
                     && loaded("modernfix", "5.28.0+mc1.21.1") && loaded("framedblocks", "10.6.3")
                     && loaded("moreculling", "1.0.11");
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.StateTraitsMixin"))
-            return (sharedTrial("stateTraits") || reactionsOnly())
+            return (sharedTrial("stateTraits") || reactionsOnly() || lightingTrial())
                     && loaded("neoforge", "21.1.267");
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.FaceOrderMixin"))
             return sharedTrial("faceOrder")
@@ -331,6 +331,11 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
 
     private static boolean frameOption(String key) {
         return optimize(key, true) && !Boolean.getBoolean("exilecraft.originalFrameLoops");
+    }
+
+    private static boolean lightingTrial() {
+        return trialProfile() && "lighting".equals(System.getProperty("exilecraft.experiment.stateTraits"))
+                && loaded("the_sift", "2.0.6");
     }
 
     private static boolean reactionsOnly() {
@@ -601,7 +606,10 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.StateTraitsMixin")
                 && targetClassName.equals("net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase")) {
             if (reactionsOnly()) com.cybersicilian.exile_core.compat.StateTraitLayout.reactions(targetClass);
-            else if (sharedTrial("stateTraits")) com.cybersicilian.exile_core.compat.StateTraitLayout.apply(targetClass);
+            else if (lightingTrial() && !sharedTrial("stateViews"))
+                com.cybersicilian.exile_core.compat.StateTraitLayout.lighting(targetClass);
+            else if (sharedTrial("stateTraits") || lightingTrial())
+                com.cybersicilian.exile_core.compat.StateTraitLayout.apply(targetClass);
         }
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.modernfix.ModelIndexMixin")
                 && targetClassName.equals("net.minecraft.client.resources.model.ModelManager")) indexStateNames(targetClass);

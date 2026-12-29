@@ -298,4 +298,170 @@ public final class StateTraitLayout {
             return true;
         }
     }
+
+    /** Fold initial lighting and shape data into the snapshot. No field changes until both passes validate. */
+    public static boolean lighting(ClassNode state) {
+        return Lighting.apply(state);
+    }
+
+    private static final class Lighting {
+        private static final String LIGHT = ROW + "$Lit";
+        private static final String LIT = "L" + LIGHT + ";";
+        private static final String STORAGE = "exile$lit";
+        private static final String EMISSION = "lightEmission";
+        private static final String SHAPE = "useShapeForLightOcclusion";
+        private static final String LIQUID = "liquid";
+        private static final String SIFT = "$theSift$ichorLight";
+        private static final String HOOK = "(Lnet/minecraft/world/level/block/Block;"
+                + "Lit/unimi/dsi/fastutil/objects/Reference2ObjectArrayMap;Lcom/mojang/serialization/MapCodec;"
+                + "Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V";
+
+        private static boolean field(FieldNode f, String desc, int access, String annotation) {
+            return f.desc.equals(desc) && f.access == access && f.invisibleAnnotations == null
+                    && (annotation == null ? f.visibleAnnotations == null : f.visibleAnnotations != null
+                    && f.visibleAnnotations.size() == 1 && f.visibleAnnotations.getFirst().desc.equals(annotation));
+        }
+
+        private static boolean apply(ClassNode state) {
+            if (!state.name.equals(STATE)) return false;
+            int found = 0;
+            for (var f : state.fields) {
+                switch (f.name) {
+                    case STORAGE -> { return false; }
+                    case EMISSION -> {
+                        if (!field(f, "I", ACC_PRIVATE, "Lorg/spongepowered/asm/mixin/Final;")) return false;
+                    }
+                    case SHAPE -> { if (!field(f, "Z", ACC_PRIVATE | ACC_FINAL, null)) return false; }
+                    case LIQUID -> {
+                        if (!field(f, "Z", ACC_PRIVATE | ACC_FINAL | ACC_DEPRECATED, "Ljava/lang/Deprecated;")) return false;
+                    }
+                    default -> { continue; }
+                }
+                found++;
+            }
+            if (found != 3) return false;
+            MethodNode init = null, handler = null;
+            MethodInsnNode invoke = null;
+            var writes = new ArrayList<String>();
+            var reads = new ArrayList<String>();
+            for (var m : state.methods) {
+                if (m.name.equals("<init>")) {
+                    if (init != null || !m.tryCatchBlocks.isEmpty()) return false;
+                    init = m;
+                }
+                if (m.name.endsWith(SIFT)) {
+                    if (handler != null || !validHook(m)) return false;
+                    handler = m;
+                }
+                for (var op : m.instructions) {
+                    if (m == init && (op instanceof JumpInsnNode || op instanceof TableSwitchInsnNode
+                            || op instanceof LookupSwitchInsnNode)) return false;
+                    if (op instanceof MethodInsnNode call && call.owner.equals(STATE) && call.name.endsWith(SIFT)) {
+                        if (m != init || invoke != null || !call.desc.equals(HOOK) || call.getOpcode() != INVOKESPECIAL)
+                            return false;
+                        invoke = call;
+                        writes.add(SIFT);
+                    }
+                    if (!(op instanceof FieldInsnNode f) || !f.owner.equals(STATE)) continue;
+                    if (f.name.equals(STORAGE) || f.name.equals(FIELD) || f.name.equals(REACTION)) return false;
+                    if (f.name.equals("replaceable") && m == init && f.getOpcode() == PUTFIELD) writes.add(FIELD);
+                    if (!List.of(EMISSION, SHAPE, LIQUID).contains(f.name)) continue;
+                    if (!f.desc.equals(f.name.equals(EMISSION) ? "I" : "Z")) return false;
+                    if (m == handler && f.name.equals(EMISSION)) continue;
+                    if (m == init && f.getOpcode() == PUTFIELD) writes.add(f.name);
+                    else if (f.getOpcode() == GETFIELD && m.desc.equals("()" + f.desc)
+                            && m.name.equals(f.name.equals(EMISSION) ? "getLightEmission" : f.name))
+                        reads.add(f.name);
+                    else return false;
+                }
+            }
+            if (init == null || handler == null || invoke == null || !invoke.name.equals(handler.name)
+                    || !writes.equals(List.of(EMISSION, SHAPE, LIQUID, FIELD, SIFT))
+                    || reads.size() != 3 || !reads.containsAll(List.of(EMISSION, SHAPE, LIQUID))) return false;
+            if (!StateTraitLayout.apply(state)) return false;
+            state.fields.removeIf(f -> accessor(f.name) != null);
+            state.fields.add(new FieldNode(ACC_PRIVATE | ACC_FINAL, STORAGE, LIT, null, null));
+            for (var m : state.methods) for (var op : m.instructions.toArray()) {
+                if (m == handler && op.getOpcode() == RETURN) {
+                    var code = new InsnList();
+                    code.add(new VarInsnNode(ALOAD, 0));
+                    code.add(storage(GETFIELD));
+                    m.instructions.insertBefore(op, code);
+                    m.instructions.set(op, new InsnNode(ARETURN));
+                }
+                if (!(op instanceof FieldInsnNode f) || !STATE.equals(f.owner)) continue;
+                var name = accessor(f.name);
+                if (name == null) continue;
+                var code = new InsnList();
+                if (f.getOpcode() == GETFIELD) {
+                    code.add(storage(GETFIELD));
+                    code.add(new MethodInsnNode(INVOKESTATIC, LIGHT, name, "(" + LIT + ")" + f.desc, false));
+                } else {
+                    // Stack is receiver, value. Preserve the receiver only when storing in <init>.
+                    code.add(new InsnNode(SWAP));
+                    if (m == init) code.add(new InsnNode(DUP_X1));
+                    code.add(storage(GETFIELD));
+                    code.add(new MethodInsnNode(INVOKESTATIC, LIGHT, name, "(" + f.desc + LIT + ")" + LIT, false));
+                    code.add(m == init ? storage(PUTFIELD) : new InsnNode(ARETURN));
+                }
+                m.instructions.insertBefore(f, code);
+                m.instructions.remove(f);
+            }
+            // Sift's private tail handler returns the original or brightened snapshot. Only
+            // the constructor can write the final field. Its branching and fluid-kind write stay intact.
+            invoke.desc = handler.desc = HOOK.substring(0, HOOK.length() - 1) + LIT;
+            var finish = new InsnList();
+            finish.add(new VarInsnNode(ALOAD, 0));
+            finish.add(new InsnNode(SWAP));
+            finish.add(storage(PUTFIELD));
+            init.instructions.insert(invoke, finish);
+            init.maxStack++;
+            return true;
+        }
+
+        private static FieldInsnNode storage(int opcode) { return new FieldInsnNode(opcode, STATE, STORAGE, LIT); }
+
+        private static String accessor(String name) {
+            return switch (name) {
+                case EMISSION -> "light";
+                case SHAPE -> "shape";
+                case LIQUID -> "liquid";
+                case REACTION -> "reaction";
+                case FIELD -> "late";
+                default -> null;
+            };
+        }
+
+        private static AbstractInsnNode destination(AbstractInsnNode jump) {
+            AbstractInsnNode target = ((JumpInsnNode) jump).label;
+            while (target != null && target.getOpcode() < 0) target = target.getNext();
+            return target;
+        }
+
+        private static boolean validHook(MethodNode m) {
+            if (m.access != ACC_PRIVATE || !m.desc.equals(HOOK) || m.signature != null || !m.tryCatchBlocks.isEmpty()) return false;
+            var ops = java.util.Arrays.stream(m.instructions.toArray()).filter(op -> op.getOpcode() >= 0).toList();
+            int[] expected = {ALOAD, IFNONNULL, ALOAD, ICONST_1, PUTFIELD, RETURN, ALOAD, CHECKCAST,
+                    INVOKESTATIC, IFEQ, ALOAD, ALOAD, GETFIELD, BIPUSH, INVOKESTATIC, PUTFIELD, RETURN};
+            if (ops.size() != expected.length) return false;
+            for (int i = 0; i < expected.length; i++) if (ops.get(i).getOpcode() != expected[i]) return false;
+            if (destination(ops.get(1)) != ops.get(6) || destination(ops.get(9)) != ops.get(16)
+                    || ((VarInsnNode) ops.get(0)).var != 2) return false;
+            for (int i : new int[]{2, 6, 10, 11}) if (((VarInsnNode) ops.get(i)).var != 0) return false;
+            var check = (MethodInsnNode) ops.get(8);
+            String blockState = "net/minecraft/world/level/block/state/BlockState";
+            if (!((TypeInsnNode) ops.get(7)).desc.equals(blockState) || !check.desc.equals("(L" + blockState + ";)Z"))
+                return false;
+            var max = (MethodInsnNode) ops.get(14);
+            var kind = (FieldInsnNode) ops.get(4);
+            for (int i : new int[]{12, 15}) {
+                var field = (FieldInsnNode) ops.get(i);
+                if (!STATE.equals(field.owner) || !EMISSION.equals(field.name) || !"I".equals(field.desc)) return false;
+            }
+            return kind.owner.equals(STATE) && kind.name.equals("theSift$fluidKind") && kind.desc.equals("B")
+                    && check.owner.equals("mielon/thesift/fluid/IchorWaterlogging") && check.name.equals("isIchorlogged")
+                    && ((IntInsnNode) ops.get(13)).operand == 12 && max.owner.equals("java/lang/Math")
+                    && max.name.equals("max") && max.desc.equals("(II)I");
+        }
+    }
 }

@@ -50,6 +50,7 @@ public class CheckTraits extends ClassLoader {
         }
         CheckReactions.check(nodes,node,configs.length > 0);
         if (configs.length > 0) CheckSlots.check(nodes,node);
+        if (configs.length > 0) CheckLighting.check(nodes,node);
         long before = size(nodes);
         if (configs.length > 0) checkViewFlag(nodes, before);
         if(!StateTraitLayout.apply(node))throw new AssertionError("pinned target refused");
