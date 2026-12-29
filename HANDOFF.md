@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 13:58 MST, by codex-mcp-client: Map Layers bc4586b27d (#3737) adds the World Almanac Map Key, aligned terrain, lighter realm colors, distinct points and water labels. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 13:58 MST, by codex-mcp-client: Map Layers bc4586b27d (#3737). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -114,9 +114,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Pair company_marks v2. Test .9 Core and Commons shops, parties, Ledger, holding, workers and loot.
 
-**2026-12-29 · [Location Screenshots](docs/location-screenshots.md) · [#3737](https://github.com/cybersicilian/exilecraft/issues/3737)** · Server album per world and explored label. Two reviewed Almanac views. Java 21, mock Jev and local Worker/browser passed. Pair Core, Wilderness and Worker at #3798. Two-player, restart and live Jev checks pending.
-
-**2026-12-29 · [World Map](https://mc.iancaltabiano.com/world#atlas) · [#3737](https://github.com/cybersicilian/exilecraft/issues/3737)** · Seattle shows eight layers, profiles and saved X/Z. Local Map Key, terrain, overlay and label checks passed at 320–1440 px. Verify paired styling under #3798. [Live Player Positions](server/README.md#live-player-positions) passed local Java, exporter, Worker and desktop/mobile checks. At #3798 only, pair Wilderness, Worker and exporter with EXILECRAFT_LIVE_MAP=1 at the planned service restart.
+**2026-12-29 · [World Map](https://mc.iancaltabiano.com/world#atlas) · [#3737](https://github.com/cybersicilian/exilecraft/issues/3737)** · Seattle shows eight layers and saved X/Z. Map Key and labels tested at 320–1440 px. Only at #3798 pair Core, Wilderness, Worker and exporter with [EXILECRAFT_LIVE_MAP=1](server/README.md#live-player-positions). Verify [shared photos](docs/location-screenshots.md) with two players, restart and live Jev.
 
 **2026-12-29 · Feats** · [#3749](https://github.com/cybersicilian/exilecraft/issues/3749) needs paired [world trials](docs/creation-playtests.md#boons) for weather, wildlife, water, histories and container exits.
 
@@ -509,24 +507,22 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- **2026-12-29 13:58 MST** · codex-mcp-client · `h-2a61b1` — Map Layers bc4586b27d (#3737) adds the World Almanac Map Key, aligned terrain, lighter realm colors, distinct points and water labels. **Next:** Verify the Worker with the paired #3798 release.
+- **2026-12-29 13:58 MST** · codex-mcp-client · `h-2a61b1` — Map Layers bc4586b27d (#3737). **Next:** Verify on #3798.
 - **2026-12-29 13:57 MST** · codex-mcp-client · `main` `3772cd7`→`dd145d1` (12 commits) · `h-9d3941` — Rhev Boul #2274 landed in dd145d142f. Per-viewer boss intro, neutral sales, lethal finger snap on direct or player-attributed attacks. Scoped javac passed on main and concurrent shop sources, 24 offline tests plus a synthetic server check passed. **Next:** Next requested combined build: run RhevSnapGameTest and check the reveal, snap and grave outside the door in multiplayer (#2274). **Decided:** Preserve the season ban. Record death at the exit to keep gear accessible through dimension transfer. Use the built-in click for the snap.
 - **2026-12-29 13:49 MST** · codex-mcp-client · `h-65e929` — World Almanac map context menus (#3737). **Next:** Include map_menu.mjs with the next World Almanac website release.
 - **2026-12-29 13:45 MST** · codex-mcp-client · `main` `7f157ed`→`fe97647` (13 commits) · `h-8b28e4` — #3709 Alex’s Caves biome colors share the sky blend. Both profiles passed Java 21 color, pin and launcher checks. **Next:** #3798 Check fog, lighting, water, Iris, RAM and frame times. **Decided:** Keep every lookup and store only immutable RGB results. Shared biomeColors switch.
-- **2026-12-29 13:45 MST** · codex-mcp-client · `main` `693596c`→`fe97647` (8 commits) · `h-a0a864` — Crafting Grid Progression (#700). Future assemblies use earned space through 6×6. Synced two crystal glass specs and five ledger notes with existing recipes. Indexed check passed with five advisory warnings. CraftGrid accepted 110 patterns and three upgrades at their intended size and rejected each a tier below. **Next:** Follow docs/progression/design-calls-big-grids.md when adding advanced assemblies. Shared map generation is unchanged by this work. **Decided:** Use the shape to show how parts fit together. The table is Act 7, generated six-wide or six-tall recipes start in Act 8. No change to game data.
-- **2026-12-29 13:45 MST** · codex-mcp-client · `main` `18e4f32`→`fe97647` (50 commits) · `h-5e07e4` — Starfall Wiki #3798 published at 562869fa7e and integrated at 3772cd71f7. All 25 guides and #3817 link together. Getting Started is 6,357 bytes with four steps and no table. The 19,062-page check and 58 live browser checks passed. **Next:** Wiki complete. #3798 stays with the release owner for game acceptance. **Decided:** Link to the Landfall catalogue and guard the starter at 16 KiB. Keep the technical reference separate. Only the verified wiki paths went to Pages.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-29 13:45 MST** · codex-mcp-client · `h-a0a864` — Crafting Grid Progression (#700). **Next:** Follow docs/progression/design-calls-big-grids.md when adding advanced assemblies.
+- **2026-12-29 13:45 MST** · codex-mcp-client · `h-5e07e4` — Starfall Wiki #3798 published at 562869fa7e and integrated at 3772cd71f7. **Next:** Wiki complete.
 - **2026-12-29 13:43 MST** · codex-mcp-client · `h-4a0775` — #3793 Pinned HUD e8c9b05297. **Next:** Check direct and routed pins beside quests in .9.
 - **2026-12-29 13:24 MST** · codex-mcp-client · `h-ccc772` — #3709 First Aid buffer replay. **Next:** Verify in play after #3750.
-- **2026-12-29 13:18 MST** · codex-mcp-client · `h-d8622e` — Shared server album 1fc0dc4b99 (#3737, #3798). **Next:** #3798 paired build: verify two players, fog and shared sheets, reconnect, server restart and live Jev on/off per docs/location-screenshots.md.
+- **2026-12-29 13:18 MST** · codex-mcp-client · `h-d8622e` — Shared server album 1fc0dc4b99 (#3737). **Next:** Pair at #3798.
 - **2026-12-29 13:16 MST** · codex-mcp-client · `h-86908d` — #3461 Screened 1,617 perks and 356 feats. **Next:** #1821 #3749 Continue check_mechanics.py --open.
 - **2026-12-29 13:11 MST** · codex-mcp-client · `h-fb15e1` — Launcher 1.1.6 build 107 signed and published #3706. **Next:** Use 108 or later for any next launcher or rollback.
 - **2026-12-29 13:04 MST** · codex-mcp-client · `h-cf8a17` — #3709 Reduced structure placement allocations on both profiles. **Next:** #3798 Verify generation, facing, loot, RAM and frame times.
 - **2026-12-29 13:02 MST** · codex-mcp-client · `h-22c627` — #3709 Fixed heap and model key replay. **Next:** Check live RAM and FPS after #3750.
 - **2026-12-29 13:00 MST** · codex-mcp-client · `h-43e7e2` — Published #3817, the native Exilecraft Field Guide. **Next:** #3774 and #3789 cover in-game acceptance. **Issues:** opened #3817; closed #3817.
 - **2026-12-29 12:53 MST** · codex-mcp-client · `h-1cbadc` — Location screenshots ed80f3da4b (#3737). **Next:** At #3798 pair Core, Wilderness and Worker.
-- **2026-12-29 12:49 MST** · codex-mcp-client · `h-c7643a` — #3755 Field Guide, workshop supplies, herbal art, pot exchange and raid trials. **Next:** Test Survival supply and live raids after clearance. **Issues:** opened #3755.
-- **2026-12-29 12:26 MST** · codex-mcp-client · `h-78e4ad` — #3823 House of Boul clock summons, modded masonry and fixtures, revised cases. **Next:** Combined playtest including clock, migration, warrants and gallery.
 <!-- /composite:deltas -->
 
 ## Updating this document
