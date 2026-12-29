@@ -68,4 +68,43 @@ The Java 21 replay above holds the same 256 templates with 671,773 blocks, inclu
 
 Each row uses a fresh VM for each mode. The cleared case simulates shorter bursts without assuming any particular loading speed. Object identity hashes, input order and sweep timing affect reuse. The offline transformer also checks that Copycats 3.0.11 still wraps the lookup with its migration in both mixin orders. Check actual migrations, block entities, placement, template eviction and reload in the combined pack.
 
+### Reading large structures
+
+The .8 client uses **Structure coordinates** for this step in Normal and Compact.
+A block in a compressed template has a position, a state and sometimes a block entity.
+On NeoForge 21.1.267 the reader reuses the names of those fields while charging each
+read as before. Inside the root `blocks` list, Lithium 0.15.4+mc1.21.1 can start each
+row with eight map slots instead of 32. That preserves the order of these three
+keys and still permits additions. Extra custom keys may iterate in a different order.
+Nested block entity data, other root fields and ordinary saves keep their default sizing.
+The map change requires the pinned Lithium factory and checks its instructions.
+Both changes follow `exilecraft.optimize.templatePositions`.
+
+These measurements use the .8 ABCD fixture `99e7c49eea6e` and the actual Lithium
+reader mixin. Each number is for **one** decoded template before data fixes or
+placement. The heap column measures an increase after collection with the decoded
+tree still live. The allocation column counts bytes allocated by the decoding thread.
+The two metrics overlap. Both profiles gave the same reductions to within 0.1 MiB.
+
+| Template | Blocks | Heap MiB before → after | Allocated MiB before → after |
+|---|---:|---:|---:|
+| Incendium, sanctum top | 815,936 | 436.51 → 212.38 | 443.23 → 293.82 |
+| YUNG’s Better Ocean Monuments, start | 607,824 | 327.77 → 160.80 | 327.78 → 216.48 |
+| Legendary Monsters, station main | 558,742 | 300.97 → 147.51 | 300.98 → 198.67 |
+| Dungeons and Taverns, lower citadel frame 12 | 98,173 | 55.92 → 28.85 | 55.93 → 37.96 |
+| Moog’s Voyager, jungle tower base | 94,548 | 51.11 → 25.14 | 51.12 → 33.81 |
+| Additional Structures, pyramid dungeon | 15,979 | 8.05 → 3.67 | 8.85 → 5.93 |
+| Explorify, badlands pyramid | 8,609 | 4.67 → 2.30 | 4.68 → 3.10 |
+
+Use Java 21 and run `bash tools/perf/check-world-heap.sh "$GAME" --input` for
+64 templates from the last four mods. Use `--large-input` separately for the first
+three mods with a single 896 MiB heap at a time. The station pool references
+`space_station_main` and nine parts. The separate six-million-block
+`space_station.nbt` was excluded. The 76 templates contain 6,152,235 rows.
+The replay checks serialized NBT and byte accounting together, depth limits, growth
+and edits. CPU time varied. Reading the sanctum took 499 → 553 ms of thread CPU in
+the first Normal pair. These results show no consistent speedup. Keep the per-file results
+separate from one another and from block record reuse. Verify actual world
+generation, custom packs, reloads, frame times and peak process RAM on 8 GB Windows.
+
 For acceptance replay both terrain types at the same seed and settings. Confirm the Foundry and its surrounding decoration, a second living join, recipe sync, a reload, full-GC pauses and physical bytes against 6,000,000,000. Compare Short view separately at equal starting preferences and record the effective server distances. Keep 4,096 MiB for Compact until a matched run shows headroom.

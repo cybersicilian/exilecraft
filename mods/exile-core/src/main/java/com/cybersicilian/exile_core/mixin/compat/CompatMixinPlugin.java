@@ -125,7 +125,11 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
             return optimize("ingredientChecks", true) && loaded("neoforge", "21.1.267");
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.LocalDistanceMixin"))
             return compactOption("distance") && loaded("neoforge", "21.1.267");
-        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.TemplatePositionMixin"))
+        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.TemplateMapMixin"))
+            return optimize("templatePositions", true) && loaded("neoforge", "21.1.267")
+                    && loaded("lithium", "0.15.4+mc1.21.1");
+        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.TemplateInputMixin")
+                || mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.TemplatePositionMixin"))
             return optimize("templatePositions", true) && loaded("neoforge", "21.1.267");
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.RecipeTextMixin"))
             return optimize("recipeText", true) && loaded("neoforge", "21.1.267");
@@ -598,8 +602,43 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         }
     }
 
+    // Lithium replaces Maps.newHashMap with null and then builds a FastUtil map in
+    // a generated handler. Match its complete body before changing the one call site.
+    private static void sizeTemplateMaps(ClassNode owner) {
+        String map = "it/unimi/dsi/fastutil/objects/Object2ObjectOpenHashMap";
+        String factory = "(Ljava/util/Map;)Ljava/util/Map;";
+        for (var method : owner.methods) {
+            if (!method.name.equals("loadCompound") || (method.access & Opcodes.ACC_STATIC) == 0
+                    || !method.desc.equals("(Ljava/io/DataInput;Lnet/minecraft/nbt/NbtAccounter;)Lnet/minecraft/nbt/CompoundTag;")) continue;
+            for (var insn : method.instructions) {
+                if (!(insn instanceof MethodInsnNode call) || call.getOpcode() != Opcodes.INVOKESTATIC
+                        || !call.owner.equals(owner.name) || !call.name.endsWith("$useFasterCollection")
+                        || !call.desc.equals(factory)) continue;
+                for (var handler : owner.methods) {
+                    if (!handler.name.equals(call.name) || !handler.desc.equals(factory)) continue;
+                    var body = new java.util.ArrayList<AbstractInsnNode>();
+                    for (var op : handler.instructions) if (op.getOpcode() >= 0) body.add(op);
+                    if (body.size() != 4 || !(body.get(0) instanceof TypeInsnNode type)
+                            || type.getOpcode() != Opcodes.NEW || !type.desc.equals(map)
+                            || body.get(1).getOpcode() != Opcodes.DUP || !(body.get(2) instanceof MethodInsnNode init)
+                            || init.getOpcode() != Opcodes.INVOKESPECIAL || !init.owner.equals(map)
+                            || !init.name.equals("<init>") || !init.desc.equals("()V")
+                            || body.get(3).getOpcode() != Opcodes.ARETURN) return;
+                    method.instructions.insertBefore(call, new VarInsnNode(Opcodes.ALOAD, 1));
+                    call.owner = "com/cybersicilian/exile_core/budget/TemplateInput";
+                    call.name = "map";
+                    call.desc = "(Ljava/util/Map;Lnet/minecraft/nbt/NbtAccounter;)Ljava/util/Map;";
+                    method.maxStack++;
+                    return;
+                }
+            }
+        }
+    }
+
     /** Queues the mixin for the audit logged at server start (#1383), checked once the target is finished (#1413). */
     @Override public void postApply(String targetClassName, ClassNode targetClass, String mixinClassName, IMixinInfo mixinInfo) {
+        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.TemplateMapMixin")
+                && targetClassName.equals("net.minecraft.nbt.CompoundTag$1")) sizeTemplateMaps(targetClass);
         if (mixinClassName.equals(FERRITECORE + "StateViewsMixin"))
             com.cybersicilian.exile_core.compat.StateViews.apply(targetClass);
         if (mixinClassName.equals(FERRITECORE + "ViewFactoryMixin"))

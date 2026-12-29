@@ -58,7 +58,7 @@ enum Optimization {
     VOXEL_JOINS("voxelJoins", "Shape unions", "Reduce temporary objects when combining block shapes.", Rule.SHARED),
     HULL_SETTINGS("hullSettings", "Submarine hulls", "Read hull rules one block at a time and share matching strength settings.", Rule.SHARED),
     INGREDIENT_CHECKS("ingredientChecks", "Recipe book checks", "Check simple ingredients without expanding entire item tags during login.", Rule.SHARED),
-    TEMPLATE_POSITIONS("templatePositions", "Structure coordinates", "Reuse identical local positions across structure templates.", Rule.SHARED),
+    TEMPLATE_POSITIONS("templatePositions", "Structure coordinates", "Share local positions and use smaller maps when loading structure blocks.", Rule.SHARED),
     RECIPE_ROWS("recipeRows", "Recipe lookups", "Keep small JEI ingredient and category indexes compact as recipes load.", Rule.SHARED),
     LEDGER_ITEMS("ledgerItems", "Ledger discovery", "Load JEI catalogue items as you discover them.", Rule.SHARED),
     RECIPE_TEXT("recipeText", "Data pack text", "Share repeated text while loading recipes, loot tables and advancements.", Rule.SHARED),

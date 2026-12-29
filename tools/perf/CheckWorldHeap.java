@@ -19,6 +19,7 @@ public final class CheckWorldHeap {
         for (String name : List.of("net.minecraft.client.server.IntegratedServer",
                 "net.mehvahdjukaar.moonlight.api.resources.recipe.BlockTypeSwapIngredient",
                 "net.minecraft.world.item.crafting.Ingredient",
+                "net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager",
                 "net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate",
                 "net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener")) {
             String resource = name.replace('.', '/') + ".class";
@@ -28,7 +29,7 @@ public final class CheckWorldHeap {
                 new ClassReader(bytes).accept(node, 0);
                 var calls = new ArrayList<String>();
                 for (var m : node.methods) {
-                    if (!Set.of("tickServer", "loadPalette", "scanDirectory", "hasNoItems").contains(m.name)) continue;
+                    if (!Set.of("tickServer", "readStructure", "loadPalette", "scanDirectory", "hasNoItems").contains(m.name)) continue;
                     for (var i : m.instructions) if (i instanceof MethodInsnNode call) {
                         if (call.name.contains("exile$")) calls.add(call.name.substring(call.name.indexOf("exile$")));
                         if (Set.of("simulationDistance", "renderDistance", "setViewDistance",
@@ -38,6 +39,7 @@ public final class CheckWorldHeap {
                 System.out.println(name + " " + calls);
                 if (name.endsWith("Server")) assert calls.equals(List.of("renderDistance", "exile$view",
                         "setViewDistance", "simulationDistance", "exile$simulation", "setSimulationDistance"));
+                else if (name.endsWith("TemplateManager")) assert calls.equals(List.of("exile$templateInput"));
                 else if (name.endsWith("Template")) assert calls.equals(List.of("exile$templatePos", "exile$templateBlock"));
                 else if (name.endsWith("SwapIngredient")) {
                     assert node.interfaces.contains("com/cybersicilian/exile_core/budget/SwapInput");
