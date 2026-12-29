@@ -47,7 +47,8 @@ Both profiles defer Veil's bundled light and post targets. The manager keeps
 the latest dimensions through resizes and runs Veil's original builder and
 clear when a caller first requests a target. It restores the caller's texture,
 renderbuffer, pixel upload buffer, separate read and draw bindings, viewport
-and write masks. Depth, resolution, formats and manual clearing stay unchanged.
+and write masks. The original resolution and manual clearing stay unchanged. The Mac
+depth-format correction is described below.
 
 This applies only to the two definitions from `mod/veil`. End Sea shadows,
 custom packs, manual buffers and editor definitions keep their existing
@@ -69,8 +70,8 @@ deferred path in milliseconds, without waiting for GPU completion.
 | Compact | 1920 × 1080 | 48.1 | 18.8 | 2.1 | 5.67 / 0.59 |
 | Compact | 3456 × 2168 | 165.6 | 65.8 | 2.5 | 7.07 / 0.46 |
 
-Veil requests lighting during world rendering even with no visible lights.
-The first column of savings applies only until that request. A post pipeline
+The original draw method requests lighting even with no visible lights.
+The idle check below can delay that request. A post pipeline
 or inspector can open both targets. Once both are open there is no storage
 saving from deferral. Treat the remaining difference as run-to-run variation.
 In the deferred process itself the post target added 16.7 MB at 1080p and
@@ -81,6 +82,55 @@ An earlier trial mixed setup reloads into each process and sampled after
 350 ms. Its fully opened controls differed by up to 186 MB. The table uses
 fresh processes without those reloads. Check first-frame cost in game,
 especially the first light lookup.
+
+## Idle lighting
+
+Veil 4.3.2 normally opens the light target before checking the light list.
+Both profiles skip this pass while the bundled target is still pending,
+the light renderer has no registered types and all dynamic buffers are off.
+With those conditions Veil would return false and disable already inactive
+channels. The caller still unbinds. Empty passes omit the lighting profiler
+section. Once any type registers, even a fully culled one, Veil runs as usual.
+Reading the target directly or requesting the entire map still allocates it.
+
+The comparison uses the installed draw method with and without this check,
+with the same transformed managers in each process. It supplies a test
+renderer for shader changes and runs Veil's actual light dispatch. These are
+two rounds of fresh Mac OpenGL 4.1 processes using Java 21 with a fixed
+192 MiB heap and first-tier compilation. The table gives the reduction in
+physical footprint after 1,000 empty calls in decimal MB. Each measurement
+takes three samples after two seconds and uses their median. Timings in the
+last two columns show original / optimized. Empty cost is the median of
+seven batches of 10,000 calls. Activation times the first call after adding a
+visible light, including the deferred allocation and excluding GPU completion.
+
+| Round | Profile | Resolution | MB saved | Empty ns per call | Activation ms |
+|---|---|---|---:|---:|---:|
+| 1 | Normal | 1920 × 1080 | 25.0 | 45 / 42 | 0.03 / 5.75 |
+| 1 | Normal | 3456 × 2168 | 101.9 | 41 / 67 | 0.03 / 8.01 |
+| 1 | Compact | 1920 × 1080 | 26.9 | 90 / 42 | 0.05 / 6.21 |
+| 1 | Compact | 3456 × 2168 | 99.1 | 90 / 226 | 0.07 / 54.67 |
+| 2 | Normal | 1920 × 1080 | 26.3 | 52 / 57 | 0.04 / 6.75 |
+| 2 | Normal | 3456 × 2168 | 99.9 | 46 / 44 | 0.03 / 6.70 |
+| 2 | Compact | 1920 × 1080 | 27.3 | 43 / 39 | 0.02 / 3.68 |
+| 2 | Compact | 3456 × 2168 | 100.8 | 52 / 43 | 0.03 / 5.24 |
+
+The initial and post-registration footprints differed by at most 1.6 MB.
+The light saving disappears once opened. It overlaps the first-load numbers.
+Empty-call timings were mixed. Compact at high resolution took 54.67 ms to
+activate once and 5.24 ms on repeat. Check for a first-light hitch in play.
+This fixture does not measure world FPS or how often real scenes qualify.
+
+### Light depth on macOS
+
+The original first lit frame on this Mac returned GL_INVALID_OPERATION
+during the depth blit. Minecraft's MainTarget used 32-bit float depth and
+Veil's renderbuffer used fixed-point 32. The bundled light renderbuffer now
+uses 32-bit float depth when that matches MainTarget. The change applies at
+creation and resize. It leaves other packs, stencil formats, manual targets
+and other platforms alone. The check reads a color marker and the copied
+depth value of 0.375 at the far corner before and after resize. Real shaders,
+Iris and Windows still need coverage.
 
 ## Dynamic textures
 
@@ -105,7 +155,7 @@ images. Recheck dedicated GPU allocation and first activation on Windows.
 ## Reproduction
 
 Use Java 21, the .8 client and existing NeoForge development caches. Run from
-the repository root. Each invocation uses disposable files. The last three need
+the repository root. Each invocation uses disposable files. The last four need
 a desktop OpenGL context and open only hidden windows.
 
 ```sh
@@ -113,6 +163,7 @@ a desktop OpenGL context and open only hidden windows.
 ~/.local/bin/agent-check --gib 1.5 -- bash tools/perf/check-veil-buffers.sh "$GAME" --gl
 ~/.local/bin/agent-check --gib 1.5 -- bash tools/perf/check-veil-buffers.sh "$GAME" --mac
 ~/.local/bin/agent-check --gib 1.5 -- bash tools/perf/check-veil-buffers.sh "$GAME" --mac-start
+~/.local/bin/agent-check --gib 1.5 -- bash tools/perf/check-veil-buffers.sh "$GAME" --mac-lights
 ```
 
 The fixture transforms the pinned managers and private texture record. It checks

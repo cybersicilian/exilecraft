@@ -34,10 +34,12 @@ public final class SharedFaces implements UnaryOperator<Object> {
             throw new NoSuchFieldException("unknown face layout");
         var type = BakedQuad.class;
         var lookup = MethodHandles.privateLookupIn(type, caller);
-        var flags = lookup.findVarHandle(type, "flags", int.class);
+        // Byte flags widen to int and the three opacity codes box to cached Byte identities.
+        boolean packed = type.getDeclaredField("flags").getType() == byte.class;
+        var flags = lookup.findVarHandle(type, "flags", packed ? byte.class : int.class);
         var normal = lookup.findVarHandle(type, "normal", int.class);
         var facing = lookup.unreflectVarHandle(type.getDeclaredField("normalFace"));
-        var translucent = lookup.findVarHandle(type, "moreculling$hasTranslucency", Boolean.class);
+        var translucent = lookup.findVarHandle(type, "moreculling$hasTranslucency", packed ? byte.class : Boolean.class);
         if (!facing.varType().getName().equals("net.caffeinemc.mods.sodium.client.model.quad.properties.ModelQuadFacing"))
             throw new NoSuchFieldException("normalFace");
         return new Layout(flags, normal, facing, translucent);

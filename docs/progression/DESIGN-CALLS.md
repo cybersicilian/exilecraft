@@ -18285,6 +18285,12 @@ way to preserve a timber's original grain in place. The same heated pan can run 
 makes the room legible, and refilling the pan lets the builder trade a dry cure for a steam bath.
 Use the pack's existing weathering pairs for damp masonry, rust and thatch. Leave cracks to heat.
 
+## Wearable slots (#3805, 2026-12-29)
+
+Use the slot the item's effect checks. The Life Preserver reads the legs, Monarch Elytra reads the chest,
+and disguise heads need the helmet slot. Keep these exceptions in `#exile_core:worn_as_armor` or the skull
+tag. Decorative headwear goes in head vanity, so it can show over a helmet. [Slot guide](../accessories.md).
+
 ## Damp cellars (#3720) · 2026-12-27
 
 Use the room panel's existing Damp band for both the cost of a wet cellar and its crop.

@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.vanity.client;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.accessory.ArmorSlots;
 import com.cybersicilian.exile_core.ui.client.InventoryViews;
 import com.cybersicilian.exile_core.ui.client.dusk.Dusk;
 import com.cybersicilian.exile_core.ui.client.dusk.DuskArt;
@@ -78,6 +79,11 @@ public final class VanityClient {
         NeoForge.EVENT_BUS.addListener((ItemTooltipEvent e) -> {
             if (e.getItemStack().is(Vanity.VANITY_HEAD)) {
                 e.getToolTip().add(Component.translatable("exile_core.vanity.slot.head").withStyle(ChatFormatting.GRAY));
+            } else if (e.getItemStack().is(ArmorSlots.WORN_AS_ARMOR) && e.getEntity() != null) {
+                var slot = e.getEntity().getEquipmentSlotForItem(e.getItemStack());
+                if (slot.getType() == net.minecraft.world.entity.EquipmentSlot.Type.HUMANOID_ARMOR) {
+                    e.getToolTip().add(Component.translatable("exile_core.equipment." + slot.getName()).withStyle(ChatFormatting.GRAY));
+                }
             }
         });
         NeoForge.EVENT_BUS.addListener(VanityClient::clickEye);

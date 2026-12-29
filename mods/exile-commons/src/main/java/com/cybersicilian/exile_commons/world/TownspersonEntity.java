@@ -291,6 +291,21 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
         listenUntil = level().getGameTime() + 600;
     }
 
+    @Override public Component diaryDescription(net.minecraft.server.level.ServerPlayer player) {
+        var description = Component.empty();
+        var kin = com.cybersicilian.exile_core.character.CharacterTable.species().get(species());
+        if (kin != null) description.append(kin.name());
+        if (!outfit().isBlank()) {
+            if (kin != null) description.append(" · ");
+            description.append(Component.translatableWithFallback("exile_commons.trade." + outfit(), outfit().replace('_', ' ')));
+        }
+        talkTown(player.serverLevel()).map(t -> t.settlement.name).filter(n -> !n.isBlank()).ifPresent(n -> {
+            if (!description.getSiblings().isEmpty()) description.append(" · ");
+            description.append(n);
+        });
+        return description;
+    }
+
     @Override public void choose(net.minecraft.server.level.ServerPlayer player, String option) {
         if (watch.choose(player, option)) {   // a guard's stop holds the box, its Close included (law/watch)
             listener = null;

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_commons.world;
 
+import com.cybersicilian.exile_commons.town.RoadGrade;
 import com.cybersicilian.exile_commons.town.Route;
 import com.cybersicilian.exile_commons.town.RoutePlanner;
 import com.cybersicilian.exile_commons.town.Transport;
@@ -41,6 +42,8 @@ import net.minecraft.world.level.levelgen.Heightmap;
 public final class RoadWorks {
     /** The road network; Via Romana's when it is loaded ({@code compat/ViaRomanaRoads}). */
     public static RoadNetwork network = RoadNetwork.NONE;
+    /** Whether recent attacks along the route make the work dangerous (Legends' Road Agent). */
+    public static volatile java.util.function.BiPredicate<ServerLevel, Route> feared = (level, route) -> false;
     /** Where a town's roads end: its centre, or a cavern town's mouth (Exile Command's {@code SettlementHubs}, #2661). */
     public static volatile java.util.function.Function<SettlementData.Town, BlockPos> gate = t -> t.center;
     /** How near a town's centre a charted road must start to count as reaching the town. */
@@ -80,7 +83,7 @@ public final class RoadWorks {
         if (!link.charted && link.built.ordinal() <= Transport.Kind.ROAD.ordinal()) {
             network.chartedBetween(level, a.center, b.center, REACH).ifPresent(r -> Transport.charted(link, r));
         }
-        int paved = pave(level, link, budget);
+        int paved = pave(level, link, a, b, budget);
         paved += wear(level, link, budget - paved);
         if (!link.charted && link.built == Transport.Kind.ROAD && link.paved.cardinality() >= link.route.size()) {
             chart(level, link, a, b);
@@ -145,18 +148,27 @@ public final class RoadWorks {
     static int target(Transport.Link link) {
         if (link.sea) return 0; // a sea lane: nothing is laid over the water (#1950)
         if (link.built == Transport.Kind.ROAD) return link.route.size();
-        if (link.building != Transport.Kind.ROAD) return 0;
+        if (link.building != Transport.Kind.ROAD || link.laid <= 0) return 0;
         return link.route.pointBefore(link.progress()) + 1;
     }
 
-    private static int pave(ServerLevel level, Transport.Link link, int budget) {
+    private static int pave(ServerLevel level, Transport.Link link, SettlementData.Town a, SettlementData.Town b,
+                            int budget) {
         int done = 0;
         int end = target(link);
         for (int i = link.paved.nextClearBit(0); i < end && done < budget; i = link.paved.nextClearBit(i + 1)) {
             int nx = i + 1 < link.route.size() ? i + 1 : i;
-            if (!level.isLoaded(new BlockPos(link.route.x(i), 0, link.route.z(i)))
-                    || !level.isLoaded(new BlockPos(link.route.x(nx), 0, link.route.z(nx)))) continue;
-            paveSegment(level, link.route.x(i), link.route.z(i), link.route.x(nx), link.route.z(nx));
+            // Include both verges. Reading the height next to a chunk boundary must not load a neighbour.
+            int ax = link.route.x(i), az = link.route.z(i), bx = link.route.x(nx), bz = link.route.z(nx);
+            int wz = Math.abs(bx - ax) >= Math.abs(bz - az) ? 1 : 0, wx = 1 - wz;
+            if (!level.hasChunksAt(Math.min(ax, bx) - wx, Math.min(az, bz) - wz,
+                    Math.max(ax, bx) + wx, Math.max(az, bz) + wz)) continue;
+            if (link.grade == null) {
+                link.grade = RoadGrade.choose(a.settlement.riches(DailyTick.goods), b.settlement.riches(DailyTick.goods),
+                        a.settlement.safetyWithGuards(), b.settlement.safetyWithGuards(),
+                        link.terrain, link.pass, link.trunk, a.capital || b.capital, feared.test(level, link.route));
+            }
+            paveSegment(level, ax, az, bx, bz, link.grade);
             link.paved.set(i);
             heights(link)[i] = ground(level, link.route.x(i), link.route.z(i));
             done++;
@@ -195,8 +207,9 @@ public final class RoadWorks {
     }
 
     /** Three blocks wide from one route point to the next: paving over soil, sand and gravel, a deck over water. */
-    private static void paveSegment(ServerLevel level, int ax, int az, int bx, int bz) {
-        BlockState road = surface();
+    private static void paveSegment(ServerLevel level, int ax, int az, int bx, int bz, RoadGrade grade) {
+        BlockState road = RoadSurfaces.town(grade);
+        BlockState verge = grade == RoadGrade.GRAVEL ? RoadSurfaces.bare() : road;
         int steps = Math.max(1, Math.max(Math.abs(bx - ax), Math.abs(bz - az)));
         boolean alongX = Math.abs(bx - ax) >= Math.abs(bz - az);
         for (int s = 0; s <= steps; s++) {
@@ -215,7 +228,8 @@ public final class RoadWorks {
                 BlockState over = level.getBlockState(above);
                 if (!over.isAir() && !over.canBeReplaced()) continue;
                 if (!over.isAir()) level.setBlock(above, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
-                level.setBlock(ground, road, Block.UPDATE_ALL);
+                // A cart track has packed earth verges. Keep the full bridge deck even on a poor road.
+                level.setBlock(ground, w == 0 ? road : verge, Block.UPDATE_ALL);
             }
         }
     }
@@ -225,7 +239,7 @@ public final class RoadWorks {
     }
 
     /**
-     * The road surface town roads are paved with (a district road's too, #2446): the town material's road in the
+     * The standard surface for district roads (#2446): the town material's road in the
      * shared surface table the player's road tamper reads too ({@link RoadSurfaces#town}, #1465), Macaw's cobblestone
      * paving as shipped (stone, which the builders pay for).
      */

@@ -59,6 +59,7 @@ public final class ClothesItem extends Item implements Equipable {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack held = player.getItemInHand(hand);
+        if (!Vanity.fits(piece.place(), held, player)) return InteractionResultHolder.fail(held);
         if (!(player instanceof ServerPlayer p)) return InteractionResultHolder.sidedSuccess(held, true);
         ItemStack before = Vanity.wear(p, piece.place(), held.copyWithCount(1));
         Cue.done(p.serverLevel(), p.blockPosition());

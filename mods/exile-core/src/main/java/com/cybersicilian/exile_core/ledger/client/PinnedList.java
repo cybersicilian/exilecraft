@@ -49,6 +49,11 @@ final class PinnedList {
         int h = PAD * 2 + CELL + 3 + Math.max(1, shown) * CELL + (more > 0 ? 10 : 0);
         // under the quest tracker when it shows (#2683): taken quests hold the corner
         int x = g.guiWidth() - w - 4, y = Math.max(TOP, com.cybersicilian.exile_core.ask.client.QuestTracker.bottom() + 4);
+        int afterGoal = AdvancementTracker.bottom() + 4;
+        if (afterGoal > y) {
+            if (afterGoal + h <= g.guiHeight() - 4) y = afterGoal;
+            else x = 4; // keep the shopping list visible on short screens
+        }
         LedgerInk.slip(g, x, y, w, h, false);
         for (int i = 0; i < goals.size(); i++) {
             goals.get(i).draw(g, x + PAD + i * CELL, y + PAD);

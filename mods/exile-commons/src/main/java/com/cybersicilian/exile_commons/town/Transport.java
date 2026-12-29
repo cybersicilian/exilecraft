@@ -79,6 +79,8 @@ public final class Transport {
         public Route route;
         /** Route points whose road blocks are in the world (the glue lays only in loaded chunks, so gaps fill later). */
         public final java.util.BitSet paved = new java.util.BitSet();
+        /** Town paving standard, locked at the first laid segment. Unstarted roads have none yet. */
+        public RoadGrade grade;
         /** Route points a trail has worn to a footpath (#2699): one block of dirt path, before any road is laid. */
         public final java.util.BitSet worn = new java.util.BitSet();
         /** The finished road is charted as a Via Romana road, with a signpost at each town. */
@@ -284,6 +286,7 @@ public final class Transport {
         link.charted = true;
         link.sea = false; // the player's road is on the ground, whatever it crosses
         link.surveyed = true;
+        link.grade = RoadGrade.PAVED; // player-charted surfaces stay exactly as laid
         link.paved.set(0, route.size());
         if (link.built.ordinal() < Kind.ROAD.ordinal()) link.built = Kind.ROAD;
         if (link.building != null && link.building.ordinal() <= Kind.ROAD.ordinal()) {

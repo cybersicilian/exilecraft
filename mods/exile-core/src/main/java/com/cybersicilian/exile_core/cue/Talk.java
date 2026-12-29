@@ -69,6 +69,16 @@ public final class Talk {
 
     private Talk() {}
 
+    // The label is context for the reply, never authority to execute it. Only remember visible options.
+    private record Page(java.util.UUID speaker, java.util.UUID reader, List<Option> choices) {}
+    private static final java.util.Map<ServerPlayer, Page> pages = new java.util.WeakHashMap<>();
+    private static final java.util.Map<ServerPlayer, Entity> answering = new java.util.WeakHashMap<>();
+    private static final java.util.Map<ServerPlayer, Component> questions = new java.util.WeakHashMap<>();
+
+    public static boolean replying(ServerPlayer player, Entity speaker) {
+        return answering.get(player) == speaker;
+    }
+
     static void register(PayloadRegistrar r) {
         r.playToClient(Open.TYPE, Open.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onOpen.accept(msg)));
         r.playToServer(Choose.TYPE, Choose.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
@@ -83,8 +93,20 @@ public final class Talk {
             Entity speaker = player.level().getEntity(msg.speaker());
             if (!(speaker instanceof Talker talker) || !speaker.isAlive()) return;
             if (!msg.option().equals(CLOSE) && player.distanceToSqr(speaker) > REACH * REACH) return;
+            Page page = pages.remove(player);
+            if (page != null && page.speaker.equals(speaker.getUUID())
+                    && page.reader.equals(com.cybersicilian.exile_core.character.Characters.id(player))) {
+                for (Option choice : page.choices) {
+                    if (!choice.id.equals(msg.option())) continue;
+                    answering.put(player, speaker);
+                    questions.put(player, choice.label);
+                    break;
+                }
+            }
             talker.choose(player, msg.option());
         } finally {
+            answering.remove(player);
+            questions.remove(player);
             TalkOffers.finished(player, msg.option());
         }
     }
@@ -111,6 +133,11 @@ public final class Talk {
             player.playNotifySound(voice, SoundSource.NEUTRAL, 0.5f, 0.6f + player.getRandom().nextFloat() * 0.15f);
         }
         Component heard = TalkStages.compose(player, speaker, line);   // situation, voice, register, tongue (#2490 M5)
-        ToClient.send(player, new Open(speaker.getId(), speaker.getDisplayName(), heard, List.copyOf(shown)));
+        var open = new Open(speaker.getId(), speaker.getDisplayName(), heard, List.copyOf(shown));
+        if (ToClient.send(player, open)) {
+            pages.put(player, new Page(speaker.getUUID(), com.cybersicilian.exile_core.character.Characters.id(player), open.options()));
+            Component asked = replying(player, speaker) ? questions.get(player) : Component.empty();
+            com.cybersicilian.exile_core.ledger.Diary.heard(player, speaker, asked, heard);
+        }
     }
 }

@@ -114,7 +114,8 @@ public final class CheckElements {
                 q = bake(p,s);
                 var field = BakedQuad.class.getDeclaredField(name);
                 field.setAccessible(true);
-                if (field.getType()==int.class) field.setInt(q,field.getInt(q)^1);
+                if (field.getType()==byte.class) field.setByte(q, (byte)(field.getByte(q)^1));
+                else if (field.getType()==int.class) field.setInt(q,field.getInt(q)^1);
                 else if (field.getType()==Boolean.class) field.set(q,field.get(q)==null?true:null);
                 else field.set(q,field.get(q)==null?field.getType().getEnumConstants()[0]:null);
                 assert q != bake(p,s) : name;

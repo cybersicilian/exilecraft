@@ -17,6 +17,7 @@ import com.cybersicilian.exile_core.ask.Places;
 import com.cybersicilian.exile_core.calendar.WorldCalendar;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Talk;
+import com.cybersicilian.exile_core.ledger.Diary;
 import com.cybersicilian.exile_core.purse.Purse;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -59,6 +60,20 @@ public final class TownErrands {
 
     static void init() {
         TownTopics.register(CarryTalk.INSTANCE);
+        Diary.source((player, tasks, finished) -> {
+            for (var promise : Errands.get(player.server).promises(Characters.id(player)).values()) {
+                Ask a = promise.ask();
+                var row = tasks.get(a);
+                if (row == null) continue;
+                // The HUD icon can be a spawn egg or an empty map. Write the actual target here.
+                var progress = row.body().copy();
+                if (a.kind() == Ask.Kind.DELIVERY || a.kind() == Ask.Kind.ERRAND)
+                    progress.append("\n").append(Component.translatable("exile_core.ledger.diary.pack",
+                            held(player, a.want()), a.remaining()));
+                tasks.put(a, new Diary.Line(row.kind(), a.giver(), row.day(), subject(player, a), progress,
+                        row.by(), row.extra()));
+            }
+        });
         Asks.register(new Asks.Source() {
             @Override
             public Collection<Ask> of(ServerPlayer player, Entity giver) {
@@ -405,11 +420,7 @@ public final class TownErrands {
      */
     static MutableComponent describe(ServerPlayer player, Errand x) {
         Ask a = x.ask();
-        Component what = switch (a.kind()) {
-            case HUNT -> TownPests.name(a.want());
-            case CLEAR -> placeName(player, a);
-            default -> TownShop.goods(a.want()).<Component>map(Item::getDescription).orElse(Component.literal(a.want()));
-        };
+        Component what = subject(player, a);
         if (a.kind() != Ask.Kind.CLEAR && TownTongues.needsGating(player, a.town())) {
             what = Component.literal(what.getString().toLowerCase(Locale.ROOT));
         }
@@ -421,6 +432,14 @@ public final class TownErrands {
         if (x.to() != null) request.append(" ").append(Component.translatableWithFallback(
                 "exile_commons.errand.shipment.pay", "On delivery: %s copper.", x.pay()));
         return request;
+    }
+
+    static Component subject(ServerPlayer player, Ask a) {
+        return switch (a.kind()) {
+            case HUNT -> TownPests.name(a.want());
+            case CLEAR -> placeName(player, a);
+            default -> TownShop.goods(a.want()).<Component>map(Item::getDescription).orElse(Component.literal(a.want()));
+        };
     }
 
     /** A CLEAR errand's place as the giver names it, with which way it lies and how far ("Hrolf's camp, north, 900"). */

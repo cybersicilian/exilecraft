@@ -1,6 +1,18 @@
 {
   "replace": false,
   "values": [
-    { "id": "species:wicked_mask", "required": false }
+    "minecraft:carved_pumpkin",
+    { "id": "species:wicked_mask", "required": false },
+    { "id": "chiselsandbits:monocle", "required": false },
+    { "id": "crabbersdelight:life_preserver", "required": false },
+    { "id": "create_submarine:pressure_goggles", "required": false },
+    { "id": "spawn:dodo_translator", "required": false },
+    { "id": "the_sift:monarch_elytra", "required": false },
+    { "id": "twilightforest:mystic_crown", "required": false },
+    { "id": "undergarden:denizen_mask", "required": false },
+    { "id": "undergarden:carved_gloomgourd", "required": false },
+    { "id": "undergarden:gronglet", "required": false },
+    { "id": "undergarden:rogdoric_gronglet", "required": false },
+    { "id": "undergarden:utheric_gronglet", "required": false }
   ]
 }

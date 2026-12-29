@@ -211,18 +211,24 @@ remembers it (`attended`, +3) and warms to them as for a courting walk, once a g
 ## Roads between towns
 
 Towns are joined by Commons' links (`town/Transport`, `world/TownLinks`, docs/realms.md § realm roads): every town of a
-realm by a realm road toward its capital, whatever the distance; other towns, and towns of two realms, only when they
-are within a road's reach (Ian's card, 2026-12-05: "By reach only"). Roads are Via Romana roads (`world/RoadWorks`):
+region feeds its local capital or largest town, and those chiefs join the road to their realm’s seat at any distance.
+Mapped regions without a liege also have local roads. Between realms the usual reach limits apply. Via Romana roads
+(`world/RoadWorks`) are
 paved in loaded chunks along a route that follows the terrain, then charted with a signpost at each town for fast
 travel. Merchants, refugees and pilgrims walk the route.
 
+- **Road quality** ([#3806](https://github.com/cybersicilian/exilecraft/issues/3806)). A cart track has gravel
+  between packed-earth verges. Better roads have cobblestones or cut flagstones. Town treasuries and surplus goods
+  fund better surfaces, especially on the way to a capital. Steep ground, snowy passes, recent named highway
+  robberies and danger at either end reduce the standard. Guards help. The builders keep the same material
+  from the first stretch to the last, even after a reload. Old paving and player-charted roads stay in place.
 - **Road gangs** (Ian's card, 2026-12-05: "Gang scales with size"). A town lays its road with its builders, or with
   one hand per 8 townsfolk when that is more (`TownLinks.builders`), so a fresh village with no builder still paves its
   roads. Stone comes from its market (masons, a core trade, make it).
 - **The settlements' tree** (#2699, docs/worldgen.md § Paths). Towns founded from generated settlements and in no
   realm join by a tree as realm roads do, whatever the distance: each hamlet and steading feeds toward the hub nearest
   it, each hub toward the next hub in to the Foundry (`TownLinks.hubs`, Exile Command `compat/SettlementHubs`). A
-  hamlet's or steading's link is a worn footpath until both ends are villages; hub to hub it is a road from the start.
+  village can pave a feeder to a hamlet. Two hamlets share a worn footpath until one grows.
 - **Charted end by end** (2026-12-05). Each end's signpost goes up when that town is loaded, and each point's height is
   kept from paving, so a finished road is charted without both towns being loaded at once (they never were: they are a
   road's length apart). Charting draws the road on Via Romana's map; it no longer warps anyone.

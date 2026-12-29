@@ -44,8 +44,12 @@ final class FavourLore {
                 f.add(Action.MORE, line(speaker, "ask"));
                 yield custom(f);
             }
-            case MORE -> line(speaker, "reply");
+            case MORE -> {
+                SmallTalk.visit(f);
+                yield line(speaker, "reply");
+            }
             case GUEST -> {
+                SmallTalk.supper(f);
                 Species player = Characters.species(f.player);
                 if (player != null && speaker != null && player.id().equals(speaker.id()))
                     yield text("among", line(speaker, "guest"));
@@ -63,6 +67,7 @@ final class FavourLore {
                 var level = f.player.serverLevel();
                 String time = level.isThundering() ? "storm" : level.isRainingAt(f.speaker.blockPosition()) ? "rain" :
                         level.isNight() ? "night" : Acts.of(f.player) == 0 ? "landfall" : "day";
+                SmallTalk.start(f);
                 var lineNow = text("weather." + time);
                 SeasonTalk.season(f.ctx.town(), DailyTick.goods).ifPresent(s -> lineNow.append(" ").append(s));
                 yield lineNow;

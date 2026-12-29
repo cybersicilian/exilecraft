@@ -1,5 +1,7 @@
 {
   "values": [
-    { "id": "#simplehats:all_hats", "required": false }
+    { "id": "#simplehats:all_hats", "required": false },
+    { "id": "creeperoverhaul:tiny_cactus", "required": false },
+    { "id": "spawn:dangling_date_leaves", "required": false }
   ]
 }

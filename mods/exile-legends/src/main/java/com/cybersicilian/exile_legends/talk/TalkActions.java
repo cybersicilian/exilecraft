@@ -154,6 +154,7 @@ public final class TalkActions {
 
         @Override
         public Optional<List<Talk.Option>> follow(ServerPlayer player, TownspersonEntity e, String option) {
+            if ((BOX + "chat").equals(option)) return FavourTalk.afterChat(player, e);
             if ((BOX + "town").equals(option)) return NeighbourTalk.open(player, e);
             return NeighbourTalk.handles(option) ? NeighbourTalk.follow(player) : Optional.empty();
         }

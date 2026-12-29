@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_commons.world;
 
+import com.cybersicilian.exile_commons.town.RoadGrade;
 import com.cybersicilian.exile_commons.town.Route;
 import com.cybersicilian.exile_commons.economy.Tier;
 import com.cybersicilian.exile_commons.economy.trade.TownTrade;
@@ -26,7 +27,7 @@ import net.minecraft.nbt.Tag;
  * best kind they could have, then planned and built every day by {@link Transport}, and saved with the settlements.
  * Towns of one realm are joined whatever the distance (Ian, 2026-12-03): each feeds the town its realm's
  * {@link FeederTree} names, nearer the capital, by a realm road the nearer town builds ({@link Transport.Link#trunk}).
- * Between realms, and for towns in no realm, links open only by reach (Ian's card, 2026-12-05: "By reach only"), except
+ * Outside a realm, towns in the same mapped region feed their own chief. Between realms, links open only by reach (Ian's card, 2026-12-05: "By reach only"), except
  * along the generated settlements' tree of {@link #hubs} (#2699): a hamlet or steading feeds its nearest hub and a hub
  * the next hub toward the Foundry, as realm roads do, whatever the distance.
  * Other mods read them through {@link SettlementData#links()} (Legends' roads send travelers along the ones in range).
@@ -101,7 +102,7 @@ public final class TownLinks {
         List<SettlementData.Town> towns = new ArrayList<>();
         data.towns().forEach(towns::add);
         links.values().removeIf(l -> data.town(l.a).isEmpty() || data.town(l.b).isEmpty());
-        Map<String, UUID> trunks = trunks(data);
+        Map<String, UUID> trunks = trunks(server, data);
         for (int i = 0; i < towns.size(); i++) {
             for (int j = i + 1; j < towns.size(); j++) {
                 SettlementData.Town a = towns.get(i), b = towns.get(j);
@@ -126,6 +127,11 @@ public final class TownLinks {
                     continue;
                 }
                 SettlementData.Town from = link.a.equals(a.settlement.id) ? a : b;
+                if (link.trunk && from.settlement.tier == Tier.HAMLET) {
+                    // A former local link may have the hamlet first. Keep route, progress and debts in their saved order.
+                    SettlementData.Town other = from == a ? b : a;
+                    if (other.settlement.tier != Tier.HAMLET) from = other;
+                }
                 // Between two towns the economy's database runs, it plans and builds the link and EconomyLink reads
                 // how far back (#2326); here it is only opened and paved. It also runs their trade, by its caravans
                 // (docs/economy.md § What runs where).
@@ -151,7 +157,9 @@ public final class TownLinks {
         Tier tierA = a.settlement.tier;
         Tier tierB = b.settlement.tier;
         if (toward != null) {
-            Tier builder = toward.equals(a.settlement.id) ? tierA : tierB;
+            boolean inwardA = toward.equals(a.settlement.id);
+            Tier builder = inwardA ? tierA : tierB;
+            if (builder == Tier.HAMLET) builder = inwardA ? tierB : tierA;
             tierA = builder;
             tierB = builder;
         }
@@ -159,16 +167,23 @@ public final class TownLinks {
     }
 
     /**
-     * The realm roads wanted today, then the history's ({@link #history}), then the settlement tree's ({@link #hubs}): for each feed, the pair's key and the
+     * The realm and regional roads wanted today, then the history's ({@link #history}), then the settlement tree's ({@link #hubs}): for each feed, the pair's key and the
      * town nearer the capital. Feeds between dimensions are left out (realms hold the overworld), and so are the tree's
      * feeds from a town a realm holds.
      */
-    static Map<String, UUID> trunks(SettlementData data) {
+    static Map<String, UUID> trunks(@javax.annotation.Nullable net.minecraft.server.MinecraftServer server,
+                                    SettlementData data) {
         Map<String, UUID> out = new HashMap<>();
         List<FeederTree.Group<UUID>> groups = realms.realms(data);
         Set<UUID> held = new HashSet<>();
         groups.forEach(g -> members(g, held));
         feeds(data, groups, Set.of(), out);
+        // The live realms cover only surveyed holdings. Elsewhere keep local roads even without a generated hub.
+        // Geography supplies known keys without forcing generation. Pending regions join on a later dawn.
+        if (server != null) {
+            feeds(data, RegionalRoads.unheld(data.towns(), held, t -> DailyTick.level(server, t.dimension)
+                    .flatMap(level -> ExileServices.lands().regionAt(level, t.center))), Set.of(), out);
+        }
         for (FeederTree.Feed<UUID> f : history.apply(data)) {
             Optional<SettlementData.Town> from = data.town(f.from()), to = data.town(f.to());
             if (held.contains(f.from()) || from.isEmpty() || to.isEmpty() || !from.get().dimension.equals(to.get().dimension)) continue;
@@ -239,6 +254,7 @@ public final class TownLinks {
             if (l.heights != null) c.putIntArray("heights", l.heights);
             if (l.signA != Transport.Link.NO_SIGN) c.putLong("signA", l.signA);
             if (l.signB != Transport.Link.NO_SIGN) c.putLong("signB", l.signB);
+            if (l.grade != null) c.putString("roadGrade", l.grade.name());
             if (l.trunk) c.putBoolean("trunk", true);
             if (l.sea) c.putBoolean("sea", true);
             if (l.surveyed) c.putBoolean("surveyed", true);
@@ -269,6 +285,7 @@ public final class TownLinks {
                 if (c.contains("signB")) l.signB = c.getLong("signB");
             }
             l.owed = c.getLong("owed");
+            l.grade = RoadGrade.saved(c.getString("roadGrade"), !l.paved.isEmpty());
             l.trunk = c.getBoolean("trunk");
             l.sea = c.getBoolean("sea");
             l.surveyed = c.getBoolean("surveyed"); // links saved before #1950 are read for open sea again

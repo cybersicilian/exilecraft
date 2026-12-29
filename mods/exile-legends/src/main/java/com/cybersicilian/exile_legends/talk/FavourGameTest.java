@@ -87,6 +87,12 @@ public final class FavourGameTest {
                 var trail = new FavourTrail();
                 giver.relationships.put(me, 0);
                 long before = Purse.balance(first);
+                var chat = open(first, a).press("chat.ask").press("chat.supper");
+                if (!key(chat.line(), "chat.settler.supper.line")) return "wrong supper";
+                var answer = chat.press("chat.settler.supper.ask_a");
+                if (!key(answer.line(), "chat.settler.supper.a")
+                        || !key(answer.press("chat.visit").line(), "chat.settler.visit.line")
+                        || data.book(me).active() != null || Purse.balance(first) != before) return "lost thread";
                 open(first, a).press("jobs").press("chalk.title").press("accept");
                 if (trail.held(first).size() != 1 || !trail.held(second).isEmpty()) return "wrong tracker";
                 var lookup = h.getLevel().registryAccess();

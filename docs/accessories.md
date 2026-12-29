@@ -11,7 +11,7 @@ to add to it.
 | Accessory pool (`curio`) | any accessory of any mod but wings, packs, ammo and shields (Ian, 2026-11-30): rings, necklaces, belts, charms, hats, gloves, shoes, goggles, the atlas, Tide's gauges, the Aether's gloves and pendants | 3, growing to 6 (the Seal Harness adds 1, #3455; the implant frame adds 2, #2968; Mantlefolk have all 6) |
 | Back (`back`) | one backpack, or wings (the elytra, or a pair from [the catalogue](accessories-catalogue.md)), or a jetpack: fly or carry. The Paraglider and grappling hooks are held, not worn | 1 |
 | Spellbook (`spellbook`) | Iron's spell book (its casting reads only this slot) | 1 |
-| Armour (head, chest, legs, feet) | armour only: any `ArmorItem` (Tinkers' armour too) and `#exile_core:worn_as_armor` | 4 |
+| Armour (head, chest, legs, feet) | any `ArmorItem` (including Tinkers' armour), wearable skulls and `#exile_core:worn_as_armor` | 4 |
 | Arrows (`ammo`) | arrows and rockets, drawn by bows and crossbows after a hand and before the bag | 1, growing to 3 |
 | Bullets (`bullets`) | rounds, drawn by guns | 1, growing to 3 |
 | Shield (`shield`) | any item that blocks as a shield; raised as if held (below) | 1 |
@@ -35,6 +35,11 @@ that takes it, before the bag's other rows, and back out again (`ExileInventoryM
 Grandma Disguise, Disguise and Gnome Disguise all show over a helmet. Use the eye on the head row to hide or show
 them. The hat tag feeds `#exile_core:vanity_head`, keeping bags, scraps and stands out. A hat takes no accessory slot.
 The Wicked Mask from Species goes in the helmet slot itself. Its imprinted disguise works there and gives no armour.
+
+**Other wearables (#3805).** Wear mob heads, carved pumpkins, the Dodo Translator and Pressure Goggles in
+the helmet slot. The Life Preserver goes in the leggings slot and the Monarch Elytra in the chest slot.
+Hover over special equipment to see its slot. Tiny Cactus and Dangling Date Leaves go in head vanity.
+Right-click clothing to wear it and return the previous outfit piece to your hand.
 
 Coins are not a slot: they live in the purse beside the slots.
 
@@ -65,8 +70,11 @@ cooldowns are the held shield's (`gear/WornShield`, `compat/curios/CuriosShield`
   artifacts). Re-run it when a mod is added: `python3 tools/accessories/gen_slots.py` (`--check` in CI).
 - Some mods give an accessory's stats only in the slot it was made for (Iron's rings only in `ring`). In the pool it
   also gets what it would give in its own kind of slot (`compat/CuriosPool`), so nothing is lost by the move.
-- Using an equippable thing that isn't armour (Create's goggles, a pumpkin) puts it in a free pool slot. Armour slots
-  refuse it, placed or shift-clicked (`accessory/ArmorSlots`).
+- Using Create's goggles puts them in a free pool slot. When an effect checks a particular armour slot,
+  add the item to `#exile_core:worn_as_armor`. The item's own equip rule still decides which slot accepts it.
+- With the full pack loaded, `CuriosAccessoryGameTest.obtainableWearablesHaveAWorkingSlot` checks enabled,
+  uncut default stacks against the empty survival menu. `AccessoryGameTest` covers equipment shift-click
+  and the clothing use event. Check component-specific variants and visible effects in play.
 
 ## Affixes
 

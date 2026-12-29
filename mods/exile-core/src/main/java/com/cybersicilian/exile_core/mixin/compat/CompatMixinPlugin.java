@@ -127,6 +127,8 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.LocalDistanceMixin"))
             return compactOption("distance") && loaded("neoforge", "21.1.267");
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.veil.VeilBufferAccess")
+                || mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.veil.VeilDepthMixin")
+                || mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.veil.VeilLightsMixin")
                 || mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.veil.VeilOwnershipMixin")
                 || mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.veil.VeilBuffersMixin"))
             return optimize("veilBuffers", true) && loaded("veil", "4.3.2")
@@ -244,6 +246,10 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
                 || mixinClassName.equals(FERRITECORE + "MultipartReloadMixin"))
             return sharedTrial("multipartIndex") && loaded("ferritecore", "7.0.3")
                     && loaded("modernfix", "5.28.0+mc1.21.1");
+        if (FACE_BYTES.equals(mixinClassName))
+            return sharedTrial("faceBytes") && loaded("neoforge", "21.1.267")
+                    && loaded("sodium", "0.8.13+mc1.21.1") && loaded("moreculling", "1.0.11")
+                    && loaded("ferritecore", "7.0.3");
         if (mixinClassName.equals(FERRITECORE + "QuadFacesMixin"))
             return sharedTrial("quadFaces") && loaded("ferritecore", "7.0.3");
         if (mixinClassName.equals(FERRITECORE + "StateViewsMixin")
@@ -493,6 +499,100 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         return i == opcodes.length;
     }
 
+    private static final String FACE_BYTES = "com.cybersicilian.exile_core.mixin.compat.neoforge.FaceBytesMixin";
+
+    // Sodium's private flags come only from the three low bits of getQuadFlags. More Culling
+    // caches unknown, false and true. Keep two independent byte stores so cache reset cannot
+    // race a flags update. Do not alter the geometry, direction, normal or tint fields.
+    private static void compactFace(ClassNode n) {
+        String opacity = "moreculling$hasTranslucency";
+        String sprite = "ca/fxco/moreculling/api/sprite/SpriteOpacity";
+        String quad = "net/caffeinemc/mods/sodium/client/model/quad/";
+        if (!n.name.equals("net/minecraft/client/renderer/block/model/BakedQuad")
+                || !n.superName.equals("java/lang/Object") || n.fields.size() != 10) return;
+        var fields = n.fields.stream().filter(f -> f.name.equals("flags") || f.name.equals(opacity)).toList();
+        if (fields.size() != 2 || fields.get(0).name.equals(fields.get(1).name)) return;
+        for (var f : fields) if (f.access != Opcodes.ACC_PRIVATE || f.signature != null || f.value != null
+                || !f.desc.equals(f.name.equals("flags") ? "I" : "Ljava/lang/Boolean;")) return;
+
+        var sites = new java.util.ArrayList<FieldInsnNode>();
+        MethodNode read = null, reset = null;
+        boolean init = false, getter = false;
+        for (var m : n.methods) for (var op : m.instructions) {
+            if (!(op instanceof FieldInsnNode f) || !f.owner.equals(n.name)) continue;
+            if (f.name.equals("flags")) {
+                if (!f.desc.equals("I")) return;
+                if (f.getOpcode() == Opcodes.PUTFIELD && !init && m.name.endsWith("$init")
+                        && f.getPrevious() instanceof MethodInsnNode call && call.getOpcode() == Opcodes.INVOKESTATIC
+                        && call.owner.equals(quad + "properties/ModelQuadFlags") && call.name.equals("getQuadFlags")
+                        && call.desc.equals("(L" + quad + "ModelQuadView;Lnet/minecraft/core/Direction;)I")) init = true;
+                else if (f.getOpcode() == Opcodes.GETFIELD && !getter && m.name.equals("getFlags")
+                        && m.desc.equals("()I") && straightLine(m, Opcodes.ALOAD, Opcodes.GETFIELD, Opcodes.IRETURN)) getter = true;
+                else return;
+            } else if (f.name.equals(opacity)) {
+                if (!f.desc.equals("Ljava/lang/Boolean;")) return;
+                if (m.name.equals("moreculling$getTextureTranslucency") && m.desc.equals("()Z")) read = m;
+                else if (m.name.equals("moreculling$resetTranslucencyCache") && m.desc.equals("()V")) reset = m;
+                else return;
+            } else continue;
+            sites.add(f);
+        }
+        if (!init || !getter || sites.size() != 6 || read == null || reset == null
+                || !straightLine(reset, Opcodes.ALOAD, Opcodes.ACONST_NULL, Opcodes.PUTFIELD, Opcodes.RETURN)
+                || !straightLine(read, Opcodes.ALOAD, Opcodes.GETFIELD, Opcodes.IFNONNULL,
+                    Opcodes.ALOAD, Opcodes.ALOAD, Opcodes.GETFIELD, Opcodes.CHECKCAST, Opcodes.INVOKEINTERFACE,
+                    Opcodes.INVOKESTATIC, Opcodes.DUP_X1, Opcodes.PUTFIELD, Opcodes.GOTO,
+                    Opcodes.ALOAD, Opcodes.GETFIELD, Opcodes.INVOKEVIRTUAL, Opcodes.IRETURN)) return;
+        var ops = new java.util.ArrayList<AbstractInsnNode>();
+        for (var op : read.instructions) if (op.getOpcode() >= 0) ops.add(op);
+        var box = (MethodInsnNode) ops.get(8);
+        var unbox = (MethodInsnNode) ops.get(14);
+        if (!((FieldInsnNode) ops.get(5)).name.equals("sprite")
+                || !((TypeInsnNode) ops.get(6)).desc.equals(sprite)
+                || !interfaceCall(ops.get(7), sprite, "moreculling$hasTranslucency", "()Z")
+                || !box.owner.equals("java/lang/Boolean") || !box.name.equals("valueOf")
+                || !box.desc.equals("(Z)Ljava/lang/Boolean;") || !unbox.owner.equals(box.owner)
+                || !unbox.name.equals("booleanValue") || !unbox.desc.equals("()Z")
+                || destination((JumpInsnNode) ops.get(2)) != ops.get(12)
+                || destination((JumpInsnNode) ops.get(11)) != ops.get(14)) return;
+
+        for (var f : fields) f.desc = "B";
+        for (var f : sites) f.desc = "B";
+        for (var op : reset.instructions) if (op.getOpcode() == Opcodes.ACONST_NULL) {
+            reset.instructions.set(op, new InsnNode(Opcodes.ICONST_0));
+            break;
+        }
+        // A single cache read serves both the hit test and the result, including during resets.
+        // Misses run the exact same sprite call. The low bit is the answer. Bit 1 marks a filled cache.
+        var code = read.instructions;
+        code.clear();
+        if (read.localVariables != null) read.localVariables.clear();
+        var hit = new LabelNode();
+        code.add(ops.get(0).clone(null));
+        code.add(ops.get(1).clone(null));
+        code.add(new InsnNode(Opcodes.DUP));
+        code.add(new JumpInsnNode(Opcodes.IFNE, hit));
+        code.add(new InsnNode(Opcodes.POP));
+        for (int i = 3; i <= 7; i++) code.add(ops.get(i).clone(null));
+        code.add(new InsnNode(Opcodes.ICONST_2));
+        code.add(new InsnNode(Opcodes.IOR));
+        code.add(ops.get(9).clone(null));
+        code.add(ops.get(10).clone(null));
+        code.add(hit);
+        code.add(new org.objectweb.asm.tree.FrameNode(Opcodes.F_NEW, 1, new Object[]{n.name},
+                1, new Object[]{Opcodes.INTEGER}));
+        code.add(new InsnNode(Opcodes.ICONST_1));
+        code.add(new InsnNode(Opcodes.IAND));
+        code.add(new InsnNode(Opcodes.IRETURN));
+        read.maxStack = 3;
+    }
+
+    private static AbstractInsnNode destination(JumpInsnNode jump) {
+        AbstractInsnNode op = jump.label;
+        while (op != null && op.getOpcode() < 0) op = op.getNext();
+        return op;
+    }
+
     private static final String LIGHT_SECTIONS = "com.cybersicilian.exile_core.mixin.compat.sable.LightSectionsMixin";
 
     // Sable scans 27 neighbours per changed section. Fold values().stream().anyMatch(...)
@@ -653,6 +753,7 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.equals(FERRITECORE + "ViewFactoryMixin"))
             com.cybersicilian.exile_core.compat.StateViews.factory(targetClass);
         if (mixinClassName.equals(QUARK + "CompactTooltipMixin")) deferTooltipMaps(targetClass);
+        if (FACE_BYTES.equals(mixinClassName)) compactFace(targetClass);
         if (LIGHT_SECTIONS.equals(mixinClassName)) directSectionCheck(targetClass);
         if (BAKE_KEYS.equals(mixinClassName)) indexBakeKeys(targetClass);
         if (MENU_SCREENS.equals(mixinClassName))

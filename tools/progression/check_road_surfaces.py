@@ -28,6 +28,9 @@ def roads(paths: list[str]) -> dict[str, str]:
         with open(path) as f:
             table = json.load(f)
         rel = os.path.relpath(path, ROOT)
+        for grade, material in table.get("grades", {}).items():
+            if grade not in {"gravel", "paved", "flagstone"} or material not in table.get("surfaces", {}):
+                raise ValueError(f"{rel}: invalid road grade or missing material {grade} -> {material}")
         if "bare" in table:
             out[table["bare"]] = f"{rel}: bare"
         for material, road in table.get("surfaces", {}).items():

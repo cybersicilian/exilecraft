@@ -127,7 +127,7 @@ public final class LedgerScreen extends Screen {
     private Spread spread = lastSpread;
     /** The skill whose page is open, or null for the list of them. */
     private Skill open;
-    private final DiaryPage diaryPage = new DiaryPage();
+    final DiaryPage diaryPage = new DiaryPage();
     private final SelfPage selfPage = new SelfPage();
     private final BestiaryPage bestiaryPage = new BestiaryPage();
     private final SpecimenPage herbarium = new SpecimenPage(Specimen.Book.HERBARIUM), lapidary = new SpecimenPage(Specimen.Book.LAPIDARY);
@@ -174,6 +174,7 @@ public final class LedgerScreen extends Screen {
 
     void update(LedgerView v) {
         this.view = v;
+        diaryPage.refresh();
         natureLinks = null;
     }
 
@@ -207,6 +208,8 @@ public final class LedgerScreen extends Screen {
         stopFilm();
         sceneIndex = null;
         guides = null;
+        if (advancementsPage != null) advancementsPage.reload();
+        diaryPage.refresh();
     }
 
     void watch(LedgerFilm.Request request) {
@@ -336,7 +339,7 @@ public final class LedgerScreen extends Screen {
         float crisp = (float) (Math.floor(fit * gui) / gui);   // whole screen pixels per canvas pixel keep the ink sharp
         k = crisp > 0 ? crisp : fit;
         multiblocks.cancelDrag();
-        if (advancementsPage != null) advancementsPage.camera.cancel();
+        if (advancementsPage != null) advancementsPage.resetInput();
         book = new LedgerBook(this, font);
         pageW = book.layout((int) (width / k), (int) (height / k)) + 6;
         lx = book.lx;
@@ -598,7 +601,7 @@ public final class LedgerScreen extends Screen {
         if (s == spread && skill == open) return;
         guideBookmark = false;
         multiblocks.cancelDrag();
-        if (advancementsPage != null) advancementsPage.camera.cancel();
+        if (advancementsPage != null) advancementsPage.resetInput();
         settings.turned();
         if (s != spread) book.turned(s.ordinal() > spread.ordinal());
         spread = s;
@@ -635,7 +638,9 @@ public final class LedgerScreen extends Screen {
             case PLACES -> placesPage().search;
             case FISHING -> fishGallery().search;
             case LIBRARY -> libraryPage().search;
+            case DIARY -> diaryPage.search();
             case GUIDES -> guides().activeSearch();
+            case TREE -> advancementsPage().search;
             case CATALOGUE -> CataloguePage.search();
             case BREWS -> brewsPage().search;
             case PROCESSES -> processesPage().search;
@@ -664,6 +669,7 @@ public final class LedgerScreen extends Screen {
             return true;
         }
         ListSearch<?> search = search();
+        if (spread == Spread.TREE) advancementsPage().resetInput();
         if (search != null) search.focus(false);   // a click on the line takes it back
         if (spread == Spread.MULTIBLOCKS && multiblocks.viewport() != null
                 && !book.hover((int) mouseX, (int) mouseY) && multiblocks.viewport().press(mouseX, mouseY, button)) return true;
@@ -754,6 +760,8 @@ public final class LedgerScreen extends Screen {
             return true;
         }
         if (settings.keyPressed(spread, keyCode, scanCode)) return true;
+        if (spread == Spread.DIARY && diaryPage.key(keyCode)) return true;
+        if (spread == Spread.TREE && advancementsPage().key(keyCode)) return true;
         if (spread == Spread.GUIDES && guides().key(keyCode, scanCode, modifiers)) return true;
         ListSearch<?> search = search();
         if (spread != Spread.GUIDES && search != null && search.keyPressed(keyCode, scanCode, modifiers)) return true;

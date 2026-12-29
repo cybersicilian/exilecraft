@@ -61,9 +61,12 @@ public final class WeavePool {
         boolean elements = args[0].equals("elements") || args[0].equals("combined");
         boolean order = args[0].equals("order") || args[0].equals("both") || args[0].equals("combined");
         CheckElements.pins(elements);
+        boolean packed = args[0].startsWith("packed");
+        if (packed) CheckFaceBytes.pins(args[0].equals("packedStandard"));
+        faces |= args[0].equals("packedShared");
         System.setProperty("exilecraft.experiment.faceOrder", Boolean.toString(order));
         System.setProperty("exilecraft.experiment.quadFaces", Boolean.toString(faces));
-        System.setProperty("exilecraft.compact", "true");
+        if (!packed) System.setProperty("exilecraft.compact", "true");
         boolean placed = Boolean.getBoolean("test.placed");
         var configs = new java.util.ArrayList<>(List.of("sodium.json", "access.json", "more.json",
                 "builder.json", "angles.json"));
@@ -114,6 +117,8 @@ public final class WeavePool {
         new ClassReader(result).accept(shape, 0);
         assert shape.methods.stream().anyMatch(m -> m.name.equals("setVertices"));
         assert shape.fields.size() == 10 : shape.fields;
+        assert shape.fields.stream().anyMatch(f -> f.name.equals("flags") && f.desc.equals(packed ? "B" : "I"));
+        if (args[0].equals("stock")) CheckFaceBytes.guards(result);
         write(args[0], quad, result);
         if (faces || elements) {
             shape.fields.add(new FieldNode(Opcodes.ACC_PRIVATE, "extra", "I", null, null));

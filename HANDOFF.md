@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 03:25 MST, by codex-mcp-client: Party follow-up protects unrelated screens and closed sessions, and rejects empty trades; original implementation is integrated on main as 352ff644aeeeb2b5dfa91e99abd2b569d8857e2c. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 03:14 MST, by codex-mcp-client: #3793 #3798 A2 Ledger search, chapter keys, queue and HUD f7fe45d03e + 65143963f4. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,11 +64,23 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-29 · [Diary](docs/dialogue/neighbours.md) #3702 #3798** · Quests link to People and heard replies. Cultural chat and keyboard answers. 38 checks passed. Paired Survival pending.
+
+**2026-12-29 · [Veil idle lighting](docs/veil-buffers.md#idle-lighting) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Both profiles skip empty Veil light passes and match Mac depth. Verify first lit frame and Iris.
+
+**2026-12-29 · [Baked face layout](docs/state-memory.md#baked-face-layout) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · faceBytes off. Replay measured 48 → 40 bytes per face. Check shaders, opacity, lighting, reload and matched FPS and memory in both profiles.
+
+**2026-12-29 · Wearables #3805** · Functional gear uses its native slots. Clothing use reaches vanity. Targeted Java compile and offline checks passed.
+
+**2026-12-29 · Ledger #3793** · Search, keyboard, chapter keys and goal HUD. 51 checks passed. Live check pending.
+
+**2026-12-29 · [Regional roads #3806](https://github.com/cybersicilian/exilecraft/issues/3806)** · Regional chiefs feed realm seats. Public wealth, terrain, safety and robbery risk set paving when building starts. 52 targeted Java and five Rust tests, module check and 28 surfaces passed. Combined game check pending.
+
 **2026-12-29 · Food #3804** · 768284f62b Alt+Ledger opens Meals. HUD v2 needs paired Core in .9. 36 tests passed.
 
 **2026-12-29 · [Worldgen](docs/worldgen.md#bridges) #3798 #3497** · Intact spans, protected frames and living trees. Verify new banks, cave growth and redwoods in .9.
 
-**2026-12-29 · [Party #3801](https://github.com/cybersicilian/exilecraft/issues/3801)** · Company Ledger invites, party trade and nearby charted places. The follow-up protects other screens, ignores updates after closing and rejects empty exchanges; source checks passed, paired play remains. Exo h-4c808a retains the follow-up checkout and unused helper until integration.
+**2026-12-29 · [Party #3801](https://github.com/cybersicilian/exilecraft/issues/3801)** · Company invitations, paged roster, nearby trade and shared charts. Trade protects open screens and rejects empty offers. Java 21 and offline checks passed. Paired .9 play remains.
 
 **2026-12-29 · Trade #3798** · Local counters, gestures and shop fixes. Java 21 and 57 tests passed. .9 play pending.
 
@@ -78,29 +90,9 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [Atlas #3799](https://github.com/cybersicilian/exilecraft/issues/3799)** · F frames the party. P pings for 15s. Waymark shares pins. Targeted javac and 20 tests passed. Paired .9 play pending.
 
-**2026-12-28 · Disguises [#3796](https://github.com/cybersicilian/exilecraft/issues/3796)** · Simple Hats use head vanity. The Wicked Mask uses the actual helmet slot. Targeted Java 21 compilation passed. Survival check pending.
-
-**2026-12-28 · [Feats](docs/creation-playtests.md#boons) · [#3461](https://github.com/cybersicilian/exilecraft/issues/3461)** · All 356 feats are selectable. The last 284 have 152 Alt + Use actions and passive hooks. Standalone Java, creation and picker codecs, trait combinations and 3,257 sprites passed. No Gradle build or play pass.
-
 **2026-12-28 · Nightly .9 [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Include all active chat contributions. Run `python3 ~/Documents/Codex/2026-12-27/so/work/night9/check.py` in main. Inspect since-8.json, receipts and passes.json before cutoff. Reconcile local dials, machine costs and routes, late roads and food UI, branch fixes and both #3755 checks. Ported Starheath codec from .8, no .9 build or deployment.
 
-**2026-12-28 · [First shelter #3790](https://github.com/cybersicilian/exilecraft/issues/3790)** · The 2×2 Wattle Door and Meadow Straw Bed lead to A Home. Independent 3×3 recipes add rawhide fittings to simple doors, beds and sleeping bags. Rustic and Wake Lodge palettes use primitive furniture. Targeted Java and offline recipe checks passed. Combined build and Survival pending.
-
-**2026-12-28 · [Inventory crafting](https://github.com/cybersicilian/exilecraft/issues/388)** · Both inventories show Joinery and Construction level 5 without hovering. Taking Joinery opens 2×2. Fine Work opens 3×3. Ledger and starter guides agree. Source, layout and copy checked. Unbuilt.
-
-**2026-12-28 · [Ledger chart](https://github.com/cybersicilian/exilecraft/issues/3793)** · Scrollable notes, map overview and compass. Targeted javac, 41 tests and simulated layout passed. In-game check pending.
-
-**2026-12-28 · Starfall lens [#3771](https://github.com/cybersicilian/exilecraft/issues/3771)** · Lens reads the crater’s daily remainder separately from the pump’s tick allowance. Extracted Java tally regression passed; GameTest and in-play pump-on/off particles and registration remain unverified because game-slot cannot inspect processes in the sandbox.
-
-**2026-12-28 · [Veil textures](docs/veil-buffers.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Both clients release manager-owned buffers at reload and defer five images. Check Iris, End Sea and RAM.
-
-**2026-12-28 · [Healing dial](https://github.com/cybersicilian/exilecraft/issues/3792)** · Timed treatments and healing drinks show a heart above the sight. Targeted javac, five dial positions and 30 simulations passed. Paired play pending.
-
-**2026-12-28 · [Property maps and model names](docs/state-memory.md#model-names-without-opening-property-maps) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · stateViews off. In a mixed replay, 32,640 model names opened zero maps vs 32,640 in .8. Check real overrides, saves, first draws, heap and FPS. [Previous state results](docs/handoff/earlier-checks-2026-12-28-night.md).
-
-**2026-12-28 · [Field medicine](docs/systems/body.md#field-medicine)** · #3791 Landfall teaches dressings. #3795 Three flower drops ease illness. Fever tonic cures infection and delays buildup. Targeted javac and cauldron checks passed.
-
-**2026-12-28 · [Stockpile crates](https://github.com/cybersicilian/exilecraft/issues/3788)** · One quarter stack per square, minimum one. Both ends need take v2. Targeted javac and 10 rules tests passed.
+[December 28 checks for crafting, towns, healing, rendering and gear](docs/handoff/earlier-checks-2026-12-28-towns.md)
 
 [Inventory, structures, perks, crafting, sails, lanterns, effects, web and guide checks](docs/handoff/earlier-checks-2026-12-28-late.md)
 
@@ -122,13 +114,17 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 
 ## Triage
 
+- Human, S, #3805 — Verify survival slots, clothing swaps and wearable effects in .9.
+
+- Human, S, #3806 — Follow a regional road to the seat and compare surfaces after reload.
+
 - Human, S, #3804 — Check the last calorie, XP and Alt+J on paired .9.
 
 - Human, S, #3800 — Check the Towns spread and both shortcuts in .9.
 
 - Human, S, #3797 — Check a summons before and after replying, then decline or finish.
 
-- Agents, S, #3801 — Integrate the scoped follow-up and verify requests during other screens, cancellation and paired .9 play.
+- Human, S, #3801 — Check invitations, trade cancellation and first discovery credit with two clients in .9.
 
 - Human, S, #3794 — Try the free stump traps, kitchen, pouch and bulk production with #3790 on .9.
 
@@ -142,7 +138,7 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 
 - Human, S, #3790 — Check primitive furniture in rustic sites, craft and place both pieces, sleep, claim and make fitted versions independently.
 
-- Human, S, #3793 — Check Landfall chart, drag, compass and long notes at minimum scale.
+- Human, S, #3793 — Check search, keys, map, long notes, chapter gates and queued HUD at minimum scale.
 
 - Human, S, #3792 — Check the dial during treatment, early release and Splint Self in the next paired build.
 
@@ -241,13 +237,17 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Open work
 
+- [#3805](https://github.com/cybersicilian/exilecraft/issues/3805) — Run the full-pack wearable GameTests and check [equipment](docs/accessories.md) in survival.
+
+- [#3806](https://github.com/cybersicilian/exilecraft/issues/3806) — Check regional roads, sea lanes and partial paving with the matching economy module in the next combined build.
+
 - [#3804](https://github.com/cybersicilian/exilecraft/issues/3804) · Food HUD, Meals and hover checks for #3798.
 
 - [#3800](https://github.com/cybersicilian/exilecraft/issues/3800) · Two readers, court heat, desk and law in paired .9 play.
 
 - [#3797](https://github.com/cybersicilian/exilecraft/issues/3797) · Check private quest marks and Waymark on paired .9 clients.
 
-- [#3801](https://github.com/cybersicilian/exilecraft/issues/3801) · Integrate h-4c808a's scoped trade follow-up; check cancellation, consent and full packs on two clients, then discovery credit and private marks. Retain .claude/worktrees/ej-20261228-230023-f8391a on ej/20261228-230023-f8391a with owner h-4c808a for its unused TradeConsent helper and existing logs until reconciled.
+- [#3801](https://github.com/cybersicilian/exilecraft/issues/3801) · Verify trade and chart privacy in paired play. Exo h-4c808a owns .claude/worktrees/ej-20261228-230023-f8391a on ej/20261228-230023-f8391a at 8909ef61e until Exo reconciles the local integration and unused TradeConsent draft. Do not reapply the integrated changes.
 
 - [#3803](https://github.com/cybersicilian/exilecraft/issues/3803) — Run ContinenceGameTest.openGroundWorksAsSoonAsThePotAppears and check the gesture and Diary on the next combined build.
 
@@ -263,7 +263,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 - [#3790](https://github.com/cybersicilian/exilecraft/issues/3790) — Next combined build: run ShelterGameTest and WhittleGameTest, then check placement, sleep and recovery in Survival. See [first shelter](docs/act0-first-hour.md#first-shelter).
 
-- [#3793](https://github.com/cybersicilian/exilecraft/issues/3793) · Playtest the [Ledger chart](docs/progression/advancements.md#what-the-player-sees) in the next combined build.
+- [#3793](https://github.com/cybersicilian/exilecraft/issues/3793) · Playtest [Ledger](docs/progression/advancements.md#what-the-player-sees) and live queue progression in .9.
 
 - [#3792](https://github.com/cybersicilian/exilecraft/issues/3792) — Check healing dial timing, readability and cancellation on a connected client.
 
@@ -438,6 +438,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 [28 December, 23:12–23:47 MST](docs/handoff/deltas-2026-12-28-23.md)
 
+- **2026-12-29 02:22 MST** · codex-mcp-client · `h-201eb7` — #3805 Wearable slots, clothing use and survival menu checks. **Next:** Run the full-pack wearable GameTests and verify clothing swaps, flight, buoyancy and visual hints in .9 under #3805. **Issues:** opened #3805.
 - **2026-12-29 01:22 MST** · codex-mcp-client · `h-bd9288` — #3706 Deployed and verified the 16-release changelog on both production routes. **Next:** Next signed launcher picks up offline notes.
 - **2026-12-29 01:06 MST** · codex-mcp-client · `h-1b0539` — #3798 Intact crossings, protected timber and dimension-scoped DT growth. **Next:** Fresh terrain and paired tree checks in .9 (#3798, #3497).
 
@@ -446,12 +447,15 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md) · [17:06–18:01 MST](docs/handoff/deltas-2026-12-28-evening.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-29 03:25 MST** · codex-mcp-client · `h-4c808a` — Party follow-up protects unrelated screens and closed sessions, and rejects empty trades; original implementation is integrated on main as 352ff644aeeeb2b5dfa91e99abd2b569d8857e2c. **Next:** Integrate the scoped follow-up; test both peers with other screens, cancellation, inventory changes, discovery credit and private pins in paired play.
 - **2026-12-29 03:14 MST** · codex-mcp-client · `h-1be35a` — #3793 #3798 A2 Ledger search, chapter keys, queue and HUD f7fe45d03e + 65143963f4. **Next:** Playtest long notes, keyboard, gate and HUD with combined .9.
-- **2026-12-29 02:57 MST** · codex-mcp-client · `h-ad1569` — #3801 Exo owner source integrated on main 352ff644a and 449e983bb. **Next:** Keep #3801 for paired .9 play.
 - **2026-12-29 02:57 MST** · codex-mcp-client · `h-094d47` — #3702 #3798 Diary, cultural chat and keyboard replies. **Next:** Check in paired .9 Survival.
+- **2026-12-29 02:38 MST** · codex-mcp-client · `h-8f4c24` — #3709 Veil idle lighting and Mac depth match. **Next:** Verify both profiles in combined Nightly with first visible light, Iris, frame times, memory and Windows 8 GB.
 - **2026-12-29 02:38 MST** · codex-mcp-client · `h-f01749` — #3709 Optional faceBytes packs two private baked face fields. **Next:** Verify shader and culling visuals, resource reload, first draws, FPS, frame times and physical memory in both profiles.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-29 01:55 MST** · codex-mcp-client · `h-5895a4` — #3804 Food HUD and Meals 768284f62b accepted by .9 source check. **Next:** Check Alt+Ledger, low and empty on paired .9. **Issues:** opened #3804.
+- **2026-12-29 01:55 MST** · codex-mcp-client · `h-09f527` — #3806 Regional roads feed realm seats. **Next:** Check #3806 in a combined game with matching economy module. **Issues:** opened #3806.
+- **2026-12-29 01:37 MST** · codex-mcp-client · `h-d7b080` — #3798 Local trade and gesture cues 76798cafe5. **Next:** Check bare counter, signals and haggle tiles on .9.
+- **2026-12-29 00:49 MST** · codex-mcp-client · `h-8b1741` — #3799 Party flags, 15s pings, Navigation accuracy. **Next:** Check privacy, expiry and accuracy on paired .9 under #3799.
 <!-- /composite:deltas -->
 
 Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

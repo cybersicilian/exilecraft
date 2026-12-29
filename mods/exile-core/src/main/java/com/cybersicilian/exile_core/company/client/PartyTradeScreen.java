@@ -2,7 +2,6 @@ package com.cybersicilian.exile_core.company.client;
 
 import com.cybersicilian.exile_core.company.PartyTradeNet;
 import com.cybersicilian.exile_core.storage.InventoryLock;
-import java.lang.ref.WeakReference;
 import java.util.UUID;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -14,7 +13,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 /** Select a stack, inspect both offers, then accept the current revision. Escape cancels. */
 public final class PartyTradeScreen extends Screen {
     private static final int W = 202, H = 176;
-    private static WeakReference<Screen> requestingScreen = new WeakReference<>(null);
+    private static Screen requestingScreen;
     private PartyTradeNet.View view;
     private boolean serverClosed;
     private boolean full;
@@ -27,7 +26,7 @@ public final class PartyTradeScreen extends Screen {
     public static void initClient() { PartyTradeNet.onView = PartyTradeScreen::receive; }
     /** Remember the exact screen that initiated the request; never replace a later screen. */
     public static void request(UUID character) {
-        requestingScreen = new WeakReference<>(Minecraft.getInstance().screen);
+        requestingScreen = Minecraft.getInstance().screen;
         PacketDistributor.sendToServer(new PartyTradeNet.Action(character, PartyTradeNet.Action.REQUEST, -1, 0));
     }
     private static void receive(PartyTradeNet.View v) {
@@ -45,10 +44,9 @@ public final class PartyTradeScreen extends Screen {
                 s.empty = v.status() == PartyTradeNet.View.EMPTY;
             }
         } else if (v.status() == PartyTradeNet.View.START || v.status() == PartyTradeNet.View.INVITE) {
-            Screen requestedFrom = requestingScreen.get();
             boolean permitted = v.status() == PartyTradeNet.View.START
-                    ? requestedFrom != null && mc.screen == requestedFrom : mc.screen == null;
-            if (v.status() == PartyTradeNet.View.START) requestingScreen.clear();
+                    ? requestingScreen != null && mc.screen == requestingScreen : mc.screen == null;
+            if (v.status() == PartyTradeNet.View.START) requestingScreen = null;
             if (permitted) mc.setScreen(new PartyTradeScreen(v));
             else PacketDistributor.sendToServer(new PartyTradeNet.Action(v.id(), PartyTradeNet.Action.CANCEL, -1, v.revision()));
         }

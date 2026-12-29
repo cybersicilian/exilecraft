@@ -207,6 +207,8 @@ public class ListSearch<T> {
         changed();
     }
 
+    boolean focused() { return box != null && box.isFocused(); }
+
     public String typed() { return typed; }
 
     /** Searches for {@code words}, as if they had been typed. */

@@ -1,10 +1,13 @@
 package com.cybersicilian.exile_commons.world;
 
 import com.cybersicilian.exile_commons.ExileCommons;
+import com.cybersicilian.exile_commons.town.RoadGrade;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import java.util.EnumMap;
 import java.util.LinkedHashMap;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -34,10 +37,11 @@ public final class RoadSurfaces extends SimpleJsonResourceReloadListener {
     private static final ResourceLocation DIRT_PATH = ResourceLocation.withDefaultNamespace("dirt_path");
 
     /** The loaded table: carried item to road block, the bare road, and the town material. */
-    private record Table(Map<ResourceLocation, ResourceLocation> surfaces, ResourceLocation bare, Optional<ResourceLocation> town) {
+    private record Table(Map<ResourceLocation, ResourceLocation> surfaces, ResourceLocation bare,
+                         Optional<ResourceLocation> town, Map<RoadGrade, ResourceLocation> grades) {
     }
 
-    private static volatile Table table = new Table(Map.of(), DIRT_PATH, Optional.empty());
+    private static volatile Table table = new Table(Map.of(), DIRT_PATH, Optional.empty(), Map.of());
 
     private RoadSurfaces() {
         super(new Gson(), "exile/road_surfaces");
@@ -46,6 +50,7 @@ public final class RoadSurfaces extends SimpleJsonResourceReloadListener {
     @Override
     protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager manager, ProfilerFiller profiler) {
         Map<ResourceLocation, ResourceLocation> surfaces = new LinkedHashMap<>();
+        Map<RoadGrade, ResourceLocation> grades = new EnumMap<>(RoadGrade.class);
         ResourceLocation bare = DIRT_PATH;
         Optional<ResourceLocation> town = Optional.empty();
         for (var file : files.entrySet()) {
@@ -53,6 +58,10 @@ public final class RoadSurfaces extends SimpleJsonResourceReloadListener {
                 JsonObject o = file.getValue().getAsJsonObject();
                 if (o.has("bare")) bare = ResourceLocation.parse(o.get("bare").getAsString());
                 if (o.has("town")) town = Optional.of(ResourceLocation.parse(o.get("town").getAsString()));
+                if (o.has("grades")) for (var e : o.getAsJsonObject("grades").entrySet()) {
+                    RoadGrade grade = RoadGrade.valueOf(e.getKey().toUpperCase(Locale.ROOT));
+                    grades.put(grade, ResourceLocation.parse(e.getValue().getAsString()));
+                }
                 if (o.has("surfaces")) for (var e : o.getAsJsonObject("surfaces").entrySet()) {
                     if (e.getKey().startsWith("_")) continue;
                     surfaces.put(ResourceLocation.parse(e.getKey()), ResourceLocation.parse(e.getValue().getAsString()));
@@ -61,7 +70,7 @@ public final class RoadSurfaces extends SimpleJsonResourceReloadListener {
                 ExileCommons.LOG.error("Road surfaces {} is invalid: {}", file.getKey(), ex.toString());
             }
         }
-        table = new Table(Map.copyOf(surfaces), bare, town);
+        table = new Table(Map.copyOf(surfaces), bare, town, Map.copyOf(grades));
     }
 
     /** The road laid with nothing carried: tamped earth. */
@@ -74,6 +83,13 @@ public final class RoadSurfaces extends SimpleJsonResourceReloadListener {
         Table t = table;
         return t.town().map(t.surfaces()::get).flatMap(RoadSurfaces::block)
                 .or(() -> block(TOWN_FALLBACK)).orElse(Blocks.DIRT_PATH.defaultBlockState());
+    }
+
+    /** Grade overrides name materials in the same chartable table as the tamper. Older packs keep their town road. */
+    public static BlockState town(RoadGrade grade) {
+        Table t = table;
+        ResourceLocation material = t.grades().get(grade);
+        return material == null ? town() : block(t.surfaces().get(material)).orElseGet(RoadSurfaces::town);
     }
 
     /** The road a carried stack makes: its material's surface, or itself when it is a road block of the table. */

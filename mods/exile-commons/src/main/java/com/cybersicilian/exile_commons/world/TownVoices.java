@@ -46,6 +46,8 @@ public final class TownVoices {
      */
     public static Component applyVoice(ServerPlayer listener, Entity speaker, Component line) {
         if (!(speaker instanceof TownspersonEntity e)) return line;
+        // A salutation belongs at the door. Let a follow-up pick up exactly where the question left off.
+        if (com.cybersicilian.exile_core.cue.Talk.replying(listener, speaker)) return line;
         ServerLevel level = listener.serverLevel();
         Optional<SettlementData.Town> town = e.talkTown(level);
         Optional<Townsperson> person = e.talkPerson(level);

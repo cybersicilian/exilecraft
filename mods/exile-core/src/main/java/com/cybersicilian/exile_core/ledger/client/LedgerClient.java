@@ -50,14 +50,19 @@ public final class LedgerClient {
     private static void resourcesChanged(net.minecraft.server.packs.resources.ResourceManager manager) {
         RoomSketch.clearFailures();
         AdvancementRecipes.clear();
+        AdvancementGuide.clear();
+        AdvancementTracker.invalidate();
         if (Minecraft.getInstance().screen instanceof LedgerScreen ledger) ledger.reloadGuides();
     }
 
     static void disconnected() {
+        AdvancementTracker.clear();
         LedgerHud.hud = Ledger.Hud.EMPTY;
         HomeLevels.clear();
         RoomSketch.clearFailures();
         AdvancementRecipes.clear();
+        AdvancementGuide.clear();
+        AdvancementTracker.invalidate();
         if (latest == null) return;
         latest = null;
         FishingPage.latest = FishingPage.EMPTY;
@@ -79,6 +84,9 @@ public final class LedgerClient {
                         LedgerClient::resourcesChanged));
         WorksPage.install();   // the Works page's lists (#2553)
         modBus.addListener((RegisterKeyMappingsEvent e) -> e.register(OPEN));
+        com.cybersicilian.exile_core.ledger.DiarySync.receive = part -> {
+            if (Minecraft.getInstance().screen instanceof LedgerScreen s) s.diaryPage.accept(part);
+        };
         Ledger.onPages = p -> {
             latest = LedgerView.read(p.data());
             FishingPage.latest = FishingPage.read(p.data().getCompound("fishing"));
@@ -116,6 +124,7 @@ public final class LedgerClient {
         NearbyPanel.init();
         BodyPlates.init(modBus);
         RecipeKeys.init(modBus);
+        AdvancementTracker.init(modBus);
         PinnedList.init(modBus);
         RecipeBook.add(CorePages::write);
         com.cybersicilian.exile_core.compat.jei.JeiHold.init();   // JEI starts when the Craft spreads first want it (#3009)
