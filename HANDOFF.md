@@ -76,7 +76,6 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · #3709** · [Class, state and model trials](docs/state-memory.md#cache-admission-for-small-scenes) and [terrain sampling](docs/atlas-rows.md#terrain-correction-after-8) remain off. Private patches outside .9. Check saves, pixels, memory and FPS after #3750.
 
-
 **2026-12-29 · Favicons** · [Player site](https://mc.iancaltabiano.com/) and [Starfall Wiki](https://cybersicilian.github.io/exilecraft/) use `launcher/icons` for browser and touch icons. Published `910088ae8` and verified both live.
 
 **2026-12-29 · [Settlement register](docs/town-growth.md#reading-a-settlement) [#3812](https://github.com/cybersicilian/exilecraft/issues/3812)** · New and old towns add a Census Board by the hall. Register shows vacancies, people and growth. 11 isolated tests, 28 layouts and save checks passed. Paired play pending.
@@ -496,6 +495,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-29 07:55 MST** · codex-mcp-client · `h-93c630` — #3461 Feats now follow the sky, water, wildlife, tree ages, containers and recorded events. **Next:** #3749 paired world trials and perk_verbs.
 - **2026-12-29 07:52 MST** · codex-mcp-client · `h-2a95dd` — #3798 five interaction fixes e4b37fc6b0. **Next:** Reconcile latest interaction-lag receipt and test paired nearby v2.
 - **2026-12-29 07:52 MST** · codex-mcp-client · `h-8107ea` — #3709 #3798 WATUT previews defer the full input and reuse clean same-size targets on both profiles. **Next:** Include the next memory receipt revision in #3798.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-29 07:51 MST** · codex-mcp-client · `h-b8bc46` — #3709 Cold cache replay. **Next:** Check eligible live faces after #3750.
 - **2026-12-29 07:46 MST** · codex-mcp-client · `h-27b819` — Published Exilecraft favicons on the wiki and player site (910088ae8, Pages 52542871879, Worker 41c9d112-f139-4294-a4c7-80880f9ac935). **Next:** Complete.
 - **2026-12-29 07:43 MST** · codex-mcp-client · `h-043a5f` — #3812 Settlement roll, vacancies and growth advice at the charter, hall ledger and boards. **Next:** Run GrowthReportTest, TownsfolkArrivalTest and TownLedgerGameTest in the next paired build. **Issues:** opened #3812.
