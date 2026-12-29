@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 15:17 MST, by codex-mcp-client: #3709 Checked 282 embedded archives. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 15:53 MST, by codex-mcp-client: Public market names live. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -82,7 +82,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · Ledger #3793** · Pinned goal HUD. Playtest pending.
 
-**2026-12-29 · [Economic Observatory](libs/exile-sim/observatory/README.md)** · 6c2018946. Seattle live boards, 26/26 visible quotes and 643/643 opening prices matched on days 59–61. Native and served replay agree. Day 61 had one copper less than forecast. Pair the game, database and viewer and trace dawn transactions in [#3798](https://github.com/cybersicilian/exilecraft/issues/3798).
+**2026-12-29 · [Economic Observatory](libs/exile-sim/observatory/README.md)** · 244cd26a3e labels public markets by village, nearby pin or chunk centre across the Almanac. 6c2018946. Seattle live boards, 26/26 visible quotes and 643/643 opening prices matched on days 59–61. Native and served replay agree. Day 61 had one copper less than forecast. Pair the game, database and viewer and trace dawn transactions in [#3798](https://github.com/cybersicilian/exilecraft/issues/3798).
 
 **2026-12-29 · [Mechanics Audit #1821](https://github.com/cybersicilian/exilecraft/issues/1821)** · [Review](tools/skills/mechanics_review.tsv) covers 1,617 perks and 356 feats. h-2d6f65 #3461 · 88 further reviews (16 corrections) including spell pages, growth and lobs. 1,070 open. Continue #3461 and #3749 with `python3 tools/skills/check_mechanics.py --open`. Pair Core, Compat and Monster Expansion for #3798. Run hand_work and perk_verbs before acceptance.
 
@@ -526,6 +526,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-29 15:06 MST** · codex-mcp-client · `h-6e6e3b` — Reduced repeated Accessories sorting allocations on both profiles (#3709 #3798). **Next:** Check Create goggles, backtank depletion, restricted slot changes and frame times in play.
 - **2026-12-29 14:49 MST** · codex-mcp-client · `h-57982b` — Material names and apple press #3751. **Next:** Hold 67 decisions for Ian.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-29 15:53 MST** · codex-mcp-client · `h-31bbdc` — Public market names live. **Next:** Retain labels in the paired game and viewer release under #3798.
 - **2026-12-29 14:47 MST** · codex-mcp-client · `h-3f71b2` — Seattle public boards live. **Next:** Pair game, DB and viewer under #3798.
 - **2026-12-29 14:42 MST** · codex-mcp-client · `h-4651e2` — World Map tools 6ff0c2705d (#3737). **Next:** Verify on paired Worker #3798.
 <!-- /composite:deltas -->
