@@ -467,8 +467,8 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-29 05:25 MST** · codex-mcp-client · `h-ca740b` — #3709 optional atlasRows on Sodium 0.8.13 adjusts V at shader setup. **Next:** Keep Auto off.
 - **2026-12-29 04:15 MST** · codex-mcp-client · `h-0ffb08` — #3798 Wild flora 067420bb35. **Next:** Verify .9 in game (#3798).
 - **2026-12-29 03:14 MST** · codex-mcp-client · `h-1be35a` — #3793 #3798 A2 Ledger search, chapter keys, queue and HUD f7fe45d03e + 65143963f4. **Next:** Playtest long notes, keyboard, gate and HUD with combined .9.
-- **2026-12-29 02:57 MST** · codex-mcp-client · `h-094d47` — #3702 #3798 Diary, cultural chat and keyboard replies. **Next:** Check in paired .9 Survival.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-29 02:57 MST** · codex-mcp-client · `h-094d47` — #3702 #3798 Diary, cultural chat and keyboard replies. **Next:** Check in paired .9 Survival.
 - **2026-12-29 02:38 MST** · codex-mcp-client · `h-8f4c24` — #3709 Veil idle lighting and Mac depth match. **Next:** Verify both profiles in combined Nightly with first visible light, Iris, frame times, memory and Windows 8 GB.
 - **2026-12-29 02:38 MST** · codex-mcp-client · `h-f01749` — #3709 Optional faceBytes packs two private baked face fields. **Next:** Verify shader and culling visuals, resource reload, first draws, FPS, frame times and physical memory in both profiles.
 - **2026-12-29 01:55 MST** · codex-mcp-client · `h-5895a4` — #3804 Food HUD and Meals 768284f62b accepted by .9 source check. **Next:** Check Alt+Ledger, low and empty on paired .9. **Issues:** opened #3804.
