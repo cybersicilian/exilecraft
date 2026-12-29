@@ -3,7 +3,9 @@ package com.cybersicilian.exile_core.storage;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.data.ExileAttachments;
 import com.cybersicilian.exile_core.net.ToClient;
+import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.HashMap;
 import java.util.List;
@@ -23,6 +25,9 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.ChiseledBookShelfBlock;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.Vec3;
@@ -34,24 +39,33 @@ import org.jetbrains.annotations.Nullable;
 
 /**
  * Full-cube bookcases have no facing or block entity. Keep the original block (including its
- * enchant power and drops) and save only occupied places in the chunk. Chiseled cases already
- * have their own inventory and comparator, so they share only the book tag and geometry.
+ * enchant power and drops) and save only occupied places in the chunk. On a chiseled shelf the middle book of each
+ * group of three stays in the original inventory for hoppers and comparators.
  */
 public final class Bookcases {
+    public static final int PLAIN_COLUMNS = 8;
+    public static final int CHISELED_COLUMNS = 9;
+    public static final int PER_FACE = 2 * PLAIN_COLUMNS;
     private static final TagKey<Block> CASES = TagKey.create(Registries.BLOCK,
             ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "bookcases"));
     private record Place(long pos, int slot) {}
     private record Volume(Place place, ItemStack book) {
+        // Old saves numbered three columns per row. A distinct field keeps the upgrade one-way
+        // and unambiguous, including saves made while only the first few places are occupied.
+        private static final MapCodec<Integer> INDEX = Codec.mapEither(
+                Codec.intRange(0, Long.SIZE - 1).fieldOf("index"), Codec.intRange(0, 23).fieldOf("slot"))
+                .xmap(value -> value.map(i -> i, Bookcases::legacyIndex), Either::left);
+
         static final Codec<Volume> CODEC = RecordCodecBuilder.create(b -> b.group(
                 Codec.LONG.fieldOf("pos").forGetter(v -> v.place.pos),
-                Codec.intRange(0, 23).fieldOf("slot").forGetter(v -> v.place.slot),
+                INDEX.forGetter(v -> v.place.slot),
                 ItemStack.SINGLE_ITEM_CODEC.fieldOf("book").forGetter(Volume::book)
         ).apply(b, (pos, slot, book) -> new Volume(new Place(pos, slot), book)));
     }
 
     static final Codec<Bookcases> CODEC = Volume.CODEC.listOf().xmap(Bookcases::new, Bookcases::volumes);
     private final Map<Place, ItemStack> books = new HashMap<>();
-    private final Map<Long, Integer> masks = new HashMap<>();
+    private final Map<Long, Long> masks = new HashMap<>();
 
     private Bookcases() {}
 
@@ -67,51 +81,83 @@ public final class Bookcases {
         return AttachmentType.builder(() -> new Bookcases()).serialize(CODEC, c -> !c.books.isEmpty()).sync(SYNC).build();
     }
 
-    // South, west, north, east in get2DDataValue order. Upper row first, left to right as seen.
-    static int slot(Direction face, Vec3 local) {
-        double u = switch (face) {
+    static int legacyIndex(int old) {
+        int column = switch (old % 3) { case 0 -> 1; case 1 -> 4; default -> 6; };
+        return old / 3 * PLAIN_COLUMNS + column;
+    }
+
+    public static boolean nativeSlot(int index) { return index % 3 == 1; }
+
+    // Coordinates match gen_bookcases.py. The outside rails select the nearest end book.
+    static int slot(Direction face, Vec3 local, boolean chiseled) {
+        double u = 16 * switch (face) {
             case NORTH -> 1 - local.x;
             case SOUTH -> local.x;
             case WEST -> local.z;
             case EAST -> 1 - local.z;
             default -> throw new IllegalArgumentException("Not a bookcase side");
         };
-        return 6 * face.get2DDataValue() + (local.y >= .5 ? 0 : 3) + (u < 6.0 / 16 ? 0 : u < 10.0 / 16 ? 1 : 2);
+        int columns = chiseled ? CHISELED_COLUMNS : PLAIN_COLUMNS;
+        double pitch = chiseled ? 1.5 : 1.25;
+        int column = (int) Math.floor((u - 8) / pitch + columns * .5);
+        int start = chiseled ? 0 : face.get2DDataValue() * PER_FACE;
+        return start + (local.y >= .5 ? 0 : columns) + Math.clamp(column, 0, columns - 1);
     }
 
     private void put(Place p, ItemStack book) {
         books.put(p, book);
-        masks.merge(p.pos, 1 << p.slot, (a, b) -> a | b);
+        masks.merge(p.pos, 1L << p.slot, (a, b) -> a | b);
     }
 
     private ItemStack take(Place p) {
         ItemStack book = books.remove(p);
         if (book != null) {
-            int rest = masks.get(p.pos) & ~(1 << p.slot);
+            long rest = masks.get(p.pos) & ~(1L << p.slot);
             if (rest == 0) masks.remove(p.pos);
             else masks.put(p.pos, rest);
         }
         return book;
     }
 
-    int mask(BlockPos pos) { return masks.getOrDefault(pos.asLong(), 0); }
+    long mask(BlockPos pos) { return masks.getOrDefault(pos.asLong(), 0L); }
 
     static void use(UseItemOnBlockEvent event) {
         if (event.getUsePhase() != UseItemOnBlockEvent.UsePhase.BLOCK || !event.getFace().getAxis().isHorizontal()) return;
         Player player = event.getPlayer();
-        if (player == null || player.isSecondaryUseActive() || player.isSpectator()) return;
+        if (player == null || player.isSpectator()) return;
         // The BLOCK event's context holds a copy. Consume from the actual hand.
         ItemStack held = player.getItemInHand(event.getHand());
-        if (!held.isEmpty() && !held.is(ItemTags.BOOKSHELF_BOOKS)) return;
         var level = event.getLevel();
         BlockPos pos = event.getPos();
         var state = level.getBlockState(pos);
-        if (!state.is(CASES) || state.hasBlockEntity()) return;
+        boolean chiseled = state.is(Blocks.CHISELED_BOOKSHELF);
+        if (chiseled) {
+            if (state.getValue(HorizontalDirectionalBlock.FACING) != event.getFace()) return;
+        } else if (!state.is(CASES) || state.hasBlockEntity()) return;
+
         Vec3 at = event.getUseOnContext().getClickLocation().subtract(Vec3.atLowerCornerOf(pos));
-        Place p = new Place(pos.asLong(), slot(event.getFace(), at));
+        int index = slot(event.getFace(), at, chiseled);
+        if (chiseled && nativeSlot(index)) {
+            // The native block normally ejects a book even when another book is held.
+            if (!held.isEmpty() && held.is(ItemTags.BOOKSHELF_BOOKS)
+                    && state.getValue(ChiseledBookShelfBlock.SLOT_OCCUPIED_PROPERTIES.get(index / 3))) {
+                event.cancelWithResult(ItemInteractionResult.sidedSuccess(level.isClientSide()));
+            }
+            return;
+        }
+        if (player.isSecondaryUseActive() || (!held.isEmpty() && !held.is(ItemTags.BOOKSHELF_BOOKS))) {
+            if (chiseled) event.cancelWithResult(ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION);
+            return;
+        }
+
+        Place p = new Place(pos.asLong(), index);
         LevelChunk chunk = level.getChunkAt(pos);
         Bookcases cases = chunk.getExistingDataOrNull(ExileAttachments.BOOKCASES.get());
-        if (held.isEmpty() && (cases == null || (cases.mask(pos) & (1 << p.slot)) == 0)) return;
+        if (held.isEmpty() && (cases == null || (cases.mask(pos) & (1L << index)) == 0)) {
+            // Never fall through to vanilla's much wider hit zones for a neighbouring volume.
+            if (chiseled) event.cancelWithResult(ItemInteractionResult.CONSUME);
+            return;
+        }
         event.cancelWithResult(ItemInteractionResult.sidedSuccess(level.isClientSide()));
         if (level.isClientSide()) return;
 
@@ -140,8 +186,8 @@ public final class Bookcases {
     public static void release(LevelChunk chunk, BlockPos pos) {
         Bookcases cases = chunk.getExistingDataOrNull(ExileAttachments.BOOKCASES.get());
         if (cases == null || cases.mask(pos) == 0) return;
-        for (int bits = cases.mask(pos); bits != 0; bits &= bits - 1) {
-            ItemStack book = cases.take(new Place(pos.asLong(), Integer.numberOfTrailingZeros(bits)));
+        for (long bits = cases.mask(pos); bits != 0; bits &= bits - 1) {
+            ItemStack book = cases.take(new Place(pos.asLong(), Long.numberOfTrailingZeros(bits)));
             if (book != null) Block.popResource(chunk.getLevel(), pos, book);
         }
         changed(chunk);
@@ -161,12 +207,12 @@ public final class Bookcases {
         @Override public void write(RegistryFriendlyByteBuf buf, Bookcases cases, boolean initialSync) {
             if (initialSync && cases.masks.isEmpty()) return;
             buf.writeVarInt(cases.masks.size());
-            cases.masks.forEach((pos, mask) -> { buf.writeLong(pos); buf.writeInt(mask); });
+            cases.masks.forEach((pos, mask) -> { buf.writeLong(pos); buf.writeLong(mask); });
         }
 
         @Override public Bookcases read(IAttachmentHolder holder, RegistryFriendlyByteBuf buf, @Nullable Bookcases previous) {
             Bookcases cases = new Bookcases();
-            for (int i = buf.readVarInt(); i > 0; i--) cases.masks.put(buf.readLong(), buf.readInt());
+            for (int i = buf.readVarInt(); i > 0; i--) cases.masks.put(buf.readLong(), buf.readLong());
             if (holder instanceof LevelChunk chunk && chunk.getLevel().isClientSide()) {
                 com.cybersicilian.exile_core.storage.client.BookcaseModel.replace(chunk.getPos(), cases.masks);
             }
