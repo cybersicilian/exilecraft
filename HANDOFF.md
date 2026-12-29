@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-29 · [Ledger #3793](https://github.com/cybersicilian/exilecraft/issues/3793)** · Search, keyboard map, chapter keys and session goal queue with HUD. Targeted javac, 51 tests and generation check passed. Live check pending.
+
 **2026-12-29 · [Regional roads #3806](https://github.com/cybersicilian/exilecraft/issues/3806)** · Regional chiefs feed realm seats. Public wealth, terrain, safety and robbery risk set paving when building starts. 52 targeted Java and five Rust tests, module check and 28 surfaces passed. Combined game check pending.
 
 **2026-12-29 · Food #3804** · 768284f62b Alt+Ledger opens Meals. HUD v2 needs paired Core in .9. 36 tests passed.
@@ -126,7 +128,7 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 
 - Human, S, #3790 — Check primitive furniture in rustic sites, craft and place both pieces, sleep, claim and make fitted versions independently.
 
-- Human, S, #3793 — Check Landfall chart, drag, compass and long notes at minimum scale.
+- Human, S, #3793 — Check search, keys, map, long notes, chapter gates and queued HUD at minimum scale.
 
 - Human, S, #3792 — Check the dial during treatment, early release and Splint Self in the next paired build.
 
@@ -249,7 +251,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 - [#3790](https://github.com/cybersicilian/exilecraft/issues/3790) — Next combined build: run ShelterGameTest and WhittleGameTest, then check placement, sleep and recovery in Survival. See [first shelter](docs/act0-first-hour.md#first-shelter).
 
-- [#3793](https://github.com/cybersicilian/exilecraft/issues/3793) · Playtest the [Ledger chart](docs/progression/advancements.md#what-the-player-sees) in the next combined build.
+- [#3793](https://github.com/cybersicilian/exilecraft/issues/3793) · Playtest [Ledger](docs/progression/advancements.md#what-the-player-sees) and live queue progression in .9.
 
 - [#3792](https://github.com/cybersicilian/exilecraft/issues/3792) — Check healing dial timing, readability and cancellation on a connected client.
 

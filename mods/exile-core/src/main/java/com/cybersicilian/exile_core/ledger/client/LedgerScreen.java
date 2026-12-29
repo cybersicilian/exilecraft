@@ -207,6 +207,7 @@ public final class LedgerScreen extends Screen {
         stopFilm();
         sceneIndex = null;
         guides = null;
+        if (advancementsPage != null) advancementsPage.reload();
     }
 
     void watch(LedgerFilm.Request request) {
@@ -336,7 +337,7 @@ public final class LedgerScreen extends Screen {
         float crisp = (float) (Math.floor(fit * gui) / gui);   // whole screen pixels per canvas pixel keep the ink sharp
         k = crisp > 0 ? crisp : fit;
         multiblocks.cancelDrag();
-        if (advancementsPage != null) advancementsPage.camera.cancel();
+        if (advancementsPage != null) advancementsPage.resetInput();
         book = new LedgerBook(this, font);
         pageW = book.layout((int) (width / k), (int) (height / k)) + 6;
         lx = book.lx;
@@ -598,7 +599,7 @@ public final class LedgerScreen extends Screen {
         if (s == spread && skill == open) return;
         guideBookmark = false;
         multiblocks.cancelDrag();
-        if (advancementsPage != null) advancementsPage.camera.cancel();
+        if (advancementsPage != null) advancementsPage.resetInput();
         settings.turned();
         if (s != spread) book.turned(s.ordinal() > spread.ordinal());
         spread = s;
@@ -636,6 +637,7 @@ public final class LedgerScreen extends Screen {
             case FISHING -> fishGallery().search;
             case LIBRARY -> libraryPage().search;
             case GUIDES -> guides().activeSearch();
+            case TREE -> advancementsPage().search;
             case CATALOGUE -> CataloguePage.search();
             case BREWS -> brewsPage().search;
             case PROCESSES -> processesPage().search;
@@ -664,6 +666,7 @@ public final class LedgerScreen extends Screen {
             return true;
         }
         ListSearch<?> search = search();
+        if (spread == Spread.TREE) advancementsPage().resetInput();
         if (search != null) search.focus(false);   // a click on the line takes it back
         if (spread == Spread.MULTIBLOCKS && multiblocks.viewport() != null
                 && !book.hover((int) mouseX, (int) mouseY) && multiblocks.viewport().press(mouseX, mouseY, button)) return true;
@@ -754,6 +757,7 @@ public final class LedgerScreen extends Screen {
             return true;
         }
         if (settings.keyPressed(spread, keyCode, scanCode)) return true;
+        if (spread == Spread.TREE && advancementsPage().key(keyCode)) return true;
         if (spread == Spread.GUIDES && guides().key(keyCode, scanCode, modifiers)) return true;
         ListSearch<?> search = search();
         if (spread != Spread.GUIDES && search != null && search.keyPressed(keyCode, scanCode, modifiers)) return true;

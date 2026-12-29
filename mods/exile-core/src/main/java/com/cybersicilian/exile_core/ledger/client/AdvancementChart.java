@@ -17,6 +17,8 @@ import com.cybersicilian.exile_core.ledger.client.AdvancementsPage.Step;
 import com.cybersicilian.exile_core.ledger.client.AdvancementsPage.Tab;
 import com.cybersicilian.exile_core.ledger.client.ProgressIndex.Role;
 import java.util.List;
+import java.util.Set;
+import net.minecraft.resources.ResourceLocation;
 import javax.annotation.Nullable;
 import net.minecraft.advancements.AdvancementNode;
 import net.minecraft.advancements.AdvancementType;
@@ -35,6 +37,14 @@ final class AdvancementChart {
     private static final String[] LENS = {".####....", "#....#...", "#....#...", "#....#...", "#....#...", ".#####...", ".....##..", "......##.", ".......##"};
     private static final List<Role> ORDER = List.of(Role.SIDE, Role.CHOICE, Role.MAIN);
     private final ChartCamera camera;
+    private Set<ResourceLocation> gates = Set.of();
+    private boolean keyboard;
+
+    void marks(Set<ResourceLocation> gates, boolean keyboard) {
+        this.gates = gates;
+        this.keyboard = keyboard;
+    }
+
     private List<Step> steps = List.of();
 
     AdvancementChart(ChartCamera camera) { this.camera = camera; }
@@ -99,7 +109,12 @@ final class AdvancementChart {
                 if (cx < x - 16 || cx > right + 16 || cy < y - 16 || cy > base + 16) continue;
                 if (small) pin(g, s, cx, cy);
                 else marker(g, s, cx, cy, s == selected || s == hover);
+                if (gates.contains(s.node().holder().id())) {
+                    if (small) g.fill(cx - 2, cy + 3, cx + 3, cy + 4, BRASS_DARK);
+                    else key(g, cx + 9, cy + 9);
+                }
             }
+            if (keyboard) brackets(g, cx(selected), cy(selected), small ? 7 : 16, INK);
             brackets(g, cx(selected), cy(selected), small ? 5 : 14, RED_INK);
             if (hover != null && hover != selected) brackets(g, cx(hover), cy(hover), small ? 4 : 13, BRASS_DARK);
         } finally {
@@ -109,6 +124,13 @@ final class AdvancementChart {
             c.hot().add(x + 2, y + 2, w() - 4, base - y - 4, null, List.of(hover.display().getTitle(),
                     label(hover.role()).copy().append(" · ").append(hover.state()), hover.display().getDescription()));
         }
+    }
+
+    static void key(GuiGraphics g, int x, int y) {
+        g.fill(x - 5, y - 4, x + 6, y + 4, PAPER);
+        LedgerInk.outline(g, x - 5, y - 3, 6, 6, BRASS_DARK);
+        g.fill(x, y - 1, x + 5, y + 1, BRASS_DARK);
+        g.fill(x + 3, y, x + 5, y + 3, BRASS_DARK);
     }
 
     private int cx(Step s) { return camera.x(s.display().getX()); }

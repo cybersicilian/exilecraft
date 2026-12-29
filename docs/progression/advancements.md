@@ -44,6 +44,24 @@ library's `leads` package, `tools/leads`), and every advancement of vanilla and 
   The compass below the chart names the suggested step. Click it to resume following the route.
   Scroll out or click **Whole map** to spread the chart over the recipe slip. Pick a distant mark to open it
   up close, or scroll in to return to the current entry and its recipes.
+  **Journal** shows the chapters you have begun. **Plan ahead** also shows public steps in later chapters.
+  Secrets stay hidden. A brass key marks each step needed to open the next act. The key below the map names
+  that act and counts the requirements you have met. Click it for the full list. Trade chapters show their
+  opening action instead. An arrow beside a requirement takes you to the linked step. The back arrow retraces
+  your visits. Click the fraction beside a partially complete entry to show only unmet requirements.
+
+- **Find a step.** Search titles, chapter names, instructions and checklist lines. Title matches come first.
+  The two books filter unfinished and earned steps. The compass, shears and feather filter main paths, choices
+  and side quests. Combine a state with a route type. Ctrl/Cmd+F focuses search. Up and Down move through
+  results and Enter opens one. Escape clears the search. Tab and Shift+Tab move between the list, chart and
+  search. In the chapter list, use Up and Down then Enter. On the chart, Left follows the parent, Right follows
+  a child and Up and Down move between marks in a column. Page Up and Page Down scroll notes.
+- **Follow a goal.** Pin now puts it first and keeps the other goals in order. + Queue adds it at the end.
+  Open Queue to inspect, promote or remove a goal. The pinned entry lists the current path. Follow its arrow
+  to the next action. When the book is closed a paper slip shows the goal, the next action and their progress.
+  The route updates as you earn steps, including alternative solutions. Completed goals leave the queue
+  automatically. The queue lasts until you leave the world.
+
   The red ribbon marks the open act or trade. Scroll the index and the ruled notes independently or use
   their arrows. A long checklist continues below the last visible line.
 - **The grounds**: every tab sits on a quiet tile of our own, one family at one value and low chroma (acts a dark
@@ -96,7 +114,9 @@ The display tree follows the deepest ancestor whose resource conditions the chil
 the full requirements even when the tree skips a conditional parent. Existing combined checklist keys stay
 intact. Additional prerequisites can delay credit on existing saves until the chain catches up.
 
-Regenerate with `python3 -B tools/advancements/gen.py`. It writes the route order and roles to the client tab
+The planning chart reads `assets/exile_core/progress/routes.json`, generated from the final requirement groups,
+criterion targets, item and mod conditions. Only public entries are indexed. Client projections never award
+progress. Regenerate with `python3 -B tools/advancements/gen.py`. It writes the route order and roles to the client tab
 index for the Ledger and map. Check with `python3 -B -m unittest discover -s tools/advancements` and
 `python3 -B tools/wiki/test_map_roles.py`.
 

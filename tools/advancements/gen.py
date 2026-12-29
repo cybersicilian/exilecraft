@@ -9,7 +9,8 @@ For each tab it writes, into the tab's mod's resources:
                                                                   checklist line (labels.py; others kept as they are)
 and, once for all tabs, mods/exile-core/.../assets/exile_core/progress/tabs.json: every tab's root in order (acts
 0-10, then the trades) with its act, which the Ledger's Advancements page reads (ProgressIndex).
-and removes generated files the sources no longer produce. Never edit the generated files.
+The public planning index in progress/routes.json uses the same final criteria and resource conditions.
+The generator removes generated files the sources no longer produce. Never edit the generated files.
 
     python3 tools/advancements/gen.py           # write
     python3 tools/advancements/gen.py --check   # write nothing; exit 1 listing what would change, or on a problem
@@ -300,9 +301,31 @@ def required(t):
     return [qual(t, nid) for nid, n in t.get("nodes", {}).items() if n.get("required", True)]
 
 
+def route_record(adv):
+    """Only the display and dependency data needed to plan a future goal. Keep AND groups and OR alternatives."""
+    display = adv["display"]
+    entry = {"icon": display["icon"]["id"], "title": display["title"]["translate"],
+             "frame": display["frame"], "groups": adv["requirements"]}
+    if adv.get("parent"):
+        entry["parent"] = adv["parent"]
+    for condition in adv.get("neoforge:conditions", []):
+        if "modid" in condition:
+            entry.setdefault("mods", []).append(condition["modid"])
+        if "item" in condition:
+            entry.setdefault("items", []).append(condition["item"])
+    for key, rule in adv["criteria"].items():
+        if rule["trigger"] == "exile_core:earned":
+            cond = rule["conditions"]
+            entry.setdefault("links", {})[key] = cond["advancements"]
+            if cond.get("any"):
+                entry.setdefault("any", []).append(key)
+    return entry
+
+
 def generate(tabs, problems):
     """Every output file (path relative to ROOT -> text) and every mod's generated lang keys."""
     files, lang = {}, {m: {} for m in MODULES}
+    routes = {}
     by_act = {t["act"]: t for t in tabs if "act" in t}
     titles = {f"{t['mod']}:{t['tab']}/root": t.get("title", "") for t in tabs}
     titles.update({qual(t, nid): n.get("title", "") for t in tabs for nid, n in t.get("nodes", {}).items()})
@@ -340,6 +363,7 @@ def generate(tabs, problems):
                 problems.append(f"{t['_file']}: act root icon {t['icon']} must be vanilla's or {t['mod']}'s (act roots load whatever mods are missing)")
         files[f"{adv_dir}/root.json"] = dump(advancement([] if is_act else namespaces(t, t["icon"], opens or [], []), None, disp,
                                                          crit, reqs))
+        routes[root_id] = route_record(json.loads(files[f"{adv_dir}/root.json"]))
         lang[mod][root_key] = t.get("title", "")
         lang[mod][root_key + ".desc"] = t.get("description", "")
         lang[mod].update({labels.key(root_id, name): say for name, say in says.items()})
@@ -373,6 +397,8 @@ def generate(tabs, problems):
             files[f"{adv_dir}/{nid}.json"] = dump(advancement(
                 namespaces(t, n["icon"], n.get("criteria", []), gives, n.get("requires", [])), parent, disp, crit, reqs, reward,
                 n.get("exists", [])))
+            if not disp["hidden"]:
+                routes[node_id] = route_record(json.loads(files[f"{adv_dir}/{nid}.json"]))
             lang[mod][key] = n.get("title", "")
             kind = n.get("shared", t.get("shared"))   # a group closes it for all its members (#262)
             lang[mod][key + ".desc"] = n.get("description", "") + (SHARED_NOTE.get(kind, "") if kind else "")
@@ -392,6 +418,9 @@ def generate(tabs, problems):
             # right action before the separately required signature can jump the queue.
             side["nodes"].sort(key=lambda ref: "/route_" not in ref)
         files[f"{base}/data/{mod}/exile/tabs/{tab}.json"] = dump(side)
+    path = f"{res('exile_core')}/assets/exile_core/progress/routes.json"
+    files[path] = "{\n" + ",\n".join(f"  {json.dumps(k)}: {json.dumps(v, separators=(',', ':'))}"
+                                      for k, v in routes.items()) + "\n}\n"
     return files, lang
 
 
