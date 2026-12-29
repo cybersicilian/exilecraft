@@ -3,6 +3,7 @@
   "textures": {
     "shell": "exile_core:formed/star/dark_ceramic",
     "rim": "exile_core:formed/star/gilt_conduit",
+    "plate": "exile_core:block/mechanisms/installation_nocturne_chalice",
     "meter": "exile_core:block/installation/blood",
     "particle": "exile_core:formed/star/dark_ceramic"
   }

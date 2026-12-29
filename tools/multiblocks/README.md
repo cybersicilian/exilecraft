@@ -141,6 +141,12 @@ python3 -B tools/multiblocks/build_book.py /tmp/exilecraft-construction.html
   Keep the front inlay supported and clear of moving parts. `working_panels.json`
   locates panels in pixels relative to the controller. Use the hand drawings or
   sculpt where geometry is specific to one family.
+- Draw the mechanism on the ten exposed rows in `../textures/internal_faces.txt`
+  or `../textures/installation_faces.txt`. Give each line its key, three palette
+  ramps and up to ten rows. Paint with `../textures/mechanism_faces.py`.
+  Rebuild the part models afterwards. Look for the extra corner ties
+  and the repeat mark on top of a tuned insert. Fittings carry the mechanism
+  on the exposed caps, leaving all four animated instruments unobstructed.
 - Frame matching still uses the ordinary pattern. A formed master saves the actual
   blocks. Dismantling restores them. An older build may return a previous controller
   material, so make the working part before forming that frame again.
@@ -189,6 +195,7 @@ python3 -B tools/diegetics/gen_skill_ponder.py --check
 python3 -B tools/diegetics/gen_ponder.py --check
 python3 -B tools/diegetics/audit.py --check
 python3 -B tools/textures/machine_faces.py --check
+python3 -B tools/textures/mechanism_faces.py --check
 python3 -B tools/textures/station_tiles.py --check
 python3 -B tools/textures/working_blocks.py --check
 python3 -B tools/textures/works_sweep.py --check

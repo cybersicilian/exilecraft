@@ -1,9 +1,9 @@
 {
-  "parent": "exile_core:block/assembly/insert",
+  "parent": "exile_core:block/assembly/tuned_insert",
   "textures": {
     "shell": "exile_core:formed/foundry/steel_grille",
-    "face": "exile_core:formed/foundry/furnace_port",
     "stripe": "exile_core:formed/star/gilt_corner",
-    "particle": "exile_core:formed/foundry/steel_grille"
+    "particle": "exile_core:formed/foundry/steel_grille",
+    "face": "exile_core:block/mechanisms/tuned_lehr_damper"
   }
 }

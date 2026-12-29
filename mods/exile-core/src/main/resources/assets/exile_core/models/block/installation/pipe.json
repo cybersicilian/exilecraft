@@ -17,7 +17,7 @@
           "texture": "#shell"
         },
         "down": {
-          "texture": "#shell"
+          "texture": "#plate"
         },
         "north": {
           "texture": "#shell"
@@ -46,7 +46,7 @@
       ],
       "faces": {
         "up": {
-          "texture": "#shell"
+          "texture": "#plate"
         },
         "down": {
           "texture": "#shell"

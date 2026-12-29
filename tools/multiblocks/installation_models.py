@@ -150,7 +150,9 @@ def model(style):
         parts.append({'from':[x,y,z], 'to':[w,h,d], 'faces':faces})
 
     box(0,0,0,16,2,16,'shell')
+    parts[-1]['faces']['down'] = {'texture':'#plate'}
     box(0,14,0,16,16,16,'shell')
+    parts[-1]['faces']['up'] = {'texture':'#plate'}
     box(2,2,2,14,14,14,'shell')
     if style in ('coil','heat'):
         for y in (2, 4, 11, 13):

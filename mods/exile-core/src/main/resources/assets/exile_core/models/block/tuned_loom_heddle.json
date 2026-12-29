@@ -1,9 +1,9 @@
 {
-  "parent": "exile_core:block/assembly/insert",
+  "parent": "exile_core:block/assembly/tuned_insert",
   "textures": {
     "shell": "exile_core:formed/hearth/timber_frame",
-    "face": "exile_core:formed/hearth/rope_lashing",
     "stripe": "exile_core:formed/star/gilt_corner",
-    "particle": "exile_core:formed/hearth/timber_frame"
+    "particle": "exile_core:formed/hearth/timber_frame",
+    "face": "exile_core:block/mechanisms/tuned_loom_heddle"
   }
 }

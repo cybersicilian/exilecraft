@@ -3,6 +3,7 @@
   "textures": {
     "shell": "exile_core:formed/hearth/plank_deck",
     "rim": "exile_core:formed/hearth/pegged_corner",
+    "plate": "exile_core:block/mechanisms/installation_brood_tray",
     "meter": "exile_core:block/installation/hive",
     "particle": "exile_core:formed/hearth/plank_deck"
   }

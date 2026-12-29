@@ -3,6 +3,7 @@
   "textures": {
     "shell": "exile_core:formed/foundry/cast_iron_panel",
     "rim": "exile_core:formed/foundry/bolted_flange",
+    "plate": "exile_core:block/mechanisms/installation_tidal_lock",
     "meter": "exile_core:block/installation/orbit",
     "particle": "exile_core:formed/foundry/cast_iron_panel"
   }

@@ -3,6 +3,7 @@
   "textures": {
     "shell": "exile_core:formed/foundry/steel_plate",
     "rim": "exile_core:formed/foundry/contact_comb",
+    "plate": "exile_core:block/mechanisms/installation_flux_yoke",
     "meter": "exile_core:block/installation/coil",
     "particle": "exile_core:formed/foundry/steel_plate"
   }

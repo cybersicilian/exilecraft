@@ -1,9 +1,9 @@
 {
-  "parent": "exile_core:block/assembly/insert",
+  "parent": "exile_core:block/assembly/tuned_insert",
   "textures": {
     "shell": "exile_core:formed/star/dark_ceramic",
-    "face": "exile_core:formed/star/crystal_inlay",
     "stripe": "exile_core:formed/star/gilt_corner",
-    "particle": "exile_core:formed/star/dark_ceramic"
+    "particle": "exile_core:formed/star/dark_ceramic",
+    "face": "exile_core:block/mechanisms/tuned_transit_resonator"
   }
 }

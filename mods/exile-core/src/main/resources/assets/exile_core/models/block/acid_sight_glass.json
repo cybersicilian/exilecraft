@@ -2,8 +2,8 @@
   "parent": "exile_core:block/assembly/insert",
   "textures": {
     "shell": "exile_core:formed/mill/copper_pipe",
-    "face": "exile_core:formed/foundry/pressure_dial",
     "stripe": "exile_core:formed/mill/iron_strap_grid",
-    "particle": "exile_core:formed/mill/copper_pipe"
+    "particle": "exile_core:formed/mill/copper_pipe",
+    "face": "exile_core:block/mechanisms/acid_sight_glass"
   }
 }

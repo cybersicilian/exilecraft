@@ -1,9 +1,9 @@
 {
-  "parent": "exile_core:block/assembly/insert",
+  "parent": "exile_core:block/assembly/tuned_insert",
   "textures": {
     "shell": "exile_core:formed/mill/copper_pipe",
-    "face": "exile_core:formed/foundry/pressure_dial",
     "stripe": "exile_core:formed/star/gilt_corner",
-    "particle": "exile_core:formed/mill/copper_pipe"
+    "particle": "exile_core:formed/mill/copper_pipe",
+    "face": "exile_core:block/mechanisms/tuned_quench_nozzle"
   }
 }

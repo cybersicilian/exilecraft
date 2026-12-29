@@ -3,6 +3,7 @@
   "textures": {
     "shell": "exile_core:formed/star/dark_ceramic",
     "rim": "exile_core:formed/star/gilt_corner",
+    "plate": "exile_core:block/mechanisms/installation_entanglement_frame",
     "meter": "exile_core:block/installation/orbit",
     "particle": "exile_core:formed/star/dark_ceramic"
   }

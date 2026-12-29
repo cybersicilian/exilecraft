@@ -2,8 +2,8 @@
   "parent": "exile_core:block/assembly/insert",
   "textures": {
     "shell": "exile_core:formed/foundry/bolted_flange",
-    "face": "exile_core:formed/mill/gear_window",
     "stripe": "exile_core:formed/mill/iron_strap_grid",
-    "particle": "exile_core:formed/foundry/bolted_flange"
+    "particle": "exile_core:formed/foundry/bolted_flange",
+    "face": "exile_core:block/mechanisms/carcass_trolley"
   }
 }

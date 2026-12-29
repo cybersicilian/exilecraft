@@ -2,8 +2,8 @@
   "parent": "exile_core:block/assembly/insert",
   "textures": {
     "shell": "exile_core:formed/hearth/plank_deck",
-    "face": "exile_core:formed/hearth/pegged_corner",
     "stripe": "exile_core:formed/mill/iron_strap_grid",
-    "particle": "exile_core:formed/hearth/plank_deck"
+    "particle": "exile_core:formed/hearth/plank_deck",
+    "face": "exile_core:block/mechanisms/silo_meter"
   }
 }

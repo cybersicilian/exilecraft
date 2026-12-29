@@ -3,6 +3,7 @@
   "textures": {
     "shell": "exile_core:formed/foundry/steel_plate",
     "rim": "exile_core:formed/mill/copper_pipe",
+    "plate": "exile_core:block/mechanisms/installation_frost_throat",
     "meter": "exile_core:block/installation/frost",
     "particle": "exile_core:formed/foundry/steel_plate"
   }

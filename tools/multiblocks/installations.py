@@ -98,6 +98,7 @@ def outputs():
         dial = p.get('dial',style)
         assert dial in STYLES or dial in DIALS
         textures = {'shell':'exile_core:formed/'+shell,'rim':'exile_core:formed/'+rim,
+                    'plate':'exile_core:block/mechanisms/'+name,
                     'meter':'exile_core:block/installation/'+dial,'particle':'exile_core:formed/'+shell}
         yield ART/f'models/block/{name}.json', {'parent':'exile_core:block/installation/'+style,'textures':textures}
         yield ART/f'models/item/{name}.json', {'parent':'exile_core:block/'+name}

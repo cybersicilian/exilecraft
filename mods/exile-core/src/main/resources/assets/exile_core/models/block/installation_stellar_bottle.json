@@ -3,6 +3,7 @@
   "textures": {
     "shell": "exile_core:formed/foundry/steel_plate",
     "rim": "exile_core:formed/foundry/contact_comb",
+    "plate": "exile_core:block/mechanisms/installation_stellar_bottle",
     "meter": "exile_core:block/installation/orbit",
     "particle": "exile_core:formed/foundry/steel_plate"
   }

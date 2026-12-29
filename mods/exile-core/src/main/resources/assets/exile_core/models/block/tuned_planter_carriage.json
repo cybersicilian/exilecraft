@@ -1,9 +1,9 @@
 {
-  "parent": "exile_core:block/assembly/insert",
+  "parent": "exile_core:block/assembly/tuned_insert",
   "textures": {
     "shell": "exile_core:formed/foundry/bolted_flange",
-    "face": "exile_core:formed/mill/gear_window",
     "stripe": "exile_core:formed/star/gilt_corner",
-    "particle": "exile_core:formed/foundry/bolted_flange"
+    "particle": "exile_core:formed/foundry/bolted_flange",
+    "face": "exile_core:block/mechanisms/tuned_planter_carriage"
   }
 }

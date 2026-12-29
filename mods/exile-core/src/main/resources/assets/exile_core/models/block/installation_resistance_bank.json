@@ -3,6 +3,7 @@
   "textures": {
     "shell": "exile_core:formed/foundry/cast_iron_panel",
     "rim": "exile_core:formed/foundry/steel_grille",
+    "plate": "exile_core:block/mechanisms/installation_resistance_bank",
     "meter": "exile_core:block/installation/heat",
     "particle": "exile_core:formed/foundry/cast_iron_panel"
   }

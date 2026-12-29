@@ -20,14 +20,14 @@ SOURCE = MAIN/'java/com/cybersicilian/exile_core/multiblock/form'
 PARTS, FINISHES, PRICES = (json.loads((HERE/f'frame_{name}.json').read_text())
                             for name in ('components', 'finishes', 'prices'))
 EFFECT = {'speed': 'work rate', 'efficiency': 'energy efficiency', 'capacity': 'capacity'}
-FACES = {
-    'drive': ('foundry/bolted_flange', 'mill/gear_window'),
-    'power': ('star/gilt_conduit', 'star/crystal_lattice'),
-    'pump': ('mill/copper_pipe', 'foundry/pressure_dial'),
-    'heat': ('foundry/steel_grille', 'foundry/furnace_port'),
-    'arcane': ('star/dark_ceramic', 'star/crystal_inlay'),
-    'fiber': ('hearth/timber_frame', 'hearth/rope_lashing'),
-    'timber': ('hearth/plank_deck', 'hearth/pegged_corner'),
+SHELLS = {
+    'drive': 'foundry/bolted_flange',
+    'power': 'star/gilt_conduit',
+    'pump': 'mill/copper_pipe',
+    'heat': 'foundry/steel_grille',
+    'arcane': 'star/dark_ceramic',
+    'fiber': 'hearth/timber_frame',
+    'timber': 'hearth/plank_deck',
 }
 
 
@@ -89,15 +89,17 @@ def layout(frame, family):
     return {'controller': frame['controller'], 'slots': slots}, counts
 
 
-def model(style, tuned):
+def model(style, key, tuned):
     # The end caps are continuous where a formed rail takes its edge material.
-    shell, centre = FACES[style]
+    shell = SHELLS[style]
     band = 'star/gilt_corner' if tuned else 'mill/iron_strap_grid'
     textures = {k:'exile_core:formed/'+v for k,v in
-                [('shell',shell), ('face',centre), ('stripe',band), ('particle',shell)]}
+                [('shell',shell), ('stripe',band), ('particle',shell)]}
+    textures['face'] = 'exile_core:block/mechanisms/' + key
     for path in textures.values():
         assert (ASSETS/'textures'/(path.split(':')[1]+'.png')).exists(), path
-    return {'parent':'exile_core:block/assembly/insert', 'textures':textures}
+    shape = 'tuned_insert' if tuned else 'insert'
+    return {'parent':'exile_core:block/assembly/'+shape, 'textures':textures}
 
 
 def insert():
@@ -111,6 +113,19 @@ def insert():
             faces[side] = {'texture':'#shell'}
         elements.append({'from':[inset,bottom,inset], 'to':[16-inset,top,16-inset], 'faces':faces})
     return {'parent':'minecraft:block/block', 'elements':elements}
+
+
+def tuned_insert():
+    # Keep the shell for rail sampling. Cross-ties bridge the recess at the four
+    # corners. A second impression identifies the tuned grade from above.
+    block = insert()
+    pieces = block['elements']
+    pieces[-1]['faces']['up'] = {'texture':'#face'}
+    for x in (0,15):
+        for z in (0,15):
+            sides = {side:{'texture':'#stripe','uv':[0,3,2,13]} for side in ('east','west','north','south')}
+            pieces.append({'from':[x,3,z], 'to':[x+1,13,z+1], 'faces':sides})
+    return block
 
 
 def registry(records):
@@ -162,6 +177,7 @@ def resources(records):
     yield ROOT/'docs/progression/ledger/machine-internals.csv', ledger(records)
     yield SOURCE/'FrameParts.java', registry(records)
     yield ASSETS/'models/block/assembly/insert.json', insert()
+    yield ASSETS/'models/block/assembly/tuned_insert.json', tuned_insert()
     for _, act, key, part, pattern, ingredients in recipes(records):
         station = 'workbench' if act < 5 else 'engineering_bench'
         tuned = key.startswith('tuned_')
@@ -176,7 +192,7 @@ def resources(records):
             'key':{k:({'tag':v[1:]} if v.startswith('#') else {'item':v}) for k,v in ingredients.items()},
             'result':{'id':item, 'count':1}}
         yield ASSETS/f'blockstates/{key}.json', {'variants':{'':{'model':'exile_core:block/'+key}}}
-        yield ASSETS/f'models/block/{key}.json', model(part['style'], tuned)
+        yield ASSETS/f'models/block/{key}.json', model(part['style'], key, tuned)
         yield ASSETS/f'models/item/{key}.json', {'parent':'exile_core:block/'+key}
         yield DATA/f'loot_table/blocks/{key}.json', {'type':'minecraft:block', 'pools':[
             {'rolls':1, 'entries':[{'type':'minecraft:item','name':item}],
