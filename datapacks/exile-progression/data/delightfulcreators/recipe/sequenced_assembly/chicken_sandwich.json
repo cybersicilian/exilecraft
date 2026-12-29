@@ -1,0 +1,79 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "delightfulcreators"
+    }
+  ],
+  "ingredient": {
+    "tag": "c:foods/bread"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "farmersdelight:chicken_sandwich"
+    }
+  ],
+  "sequence": [
+    {
+      "ingredients": [
+        {
+          "item": "delightfulcreators:incomplete_chicken_sandwich"
+        },
+        {
+          "tag": "c:foods/cooked_chicken"
+        }
+      ],
+      "results": [
+        {
+          "id": "delightfulcreators:incomplete_chicken_sandwich"
+        }
+      ],
+      "type": "create:deploying"
+    },
+    {
+      "ingredients": [
+        {
+          "item": "delightfulcreators:incomplete_chicken_sandwich"
+        },
+        {
+          "tag": "c:foods/leafy_green"
+        }
+      ],
+      "results": [
+        {
+          "id": "delightfulcreators:incomplete_chicken_sandwich"
+        }
+      ],
+      "type": "create:deploying"
+    },
+    {
+      "ingredients": [
+        {
+          "item": "delightfulcreators:incomplete_chicken_sandwich"
+        },
+        {
+          "tag": "c:crops/carrot"
+        }
+      ],
+      "results": [
+        {
+          "id": "delightfulcreators:incomplete_chicken_sandwich"
+        }
+      ],
+      "type": "create:deploying"
+    }
+  ],
+  "transitional_item": {
+    "id": "delightfulcreators:incomplete_chicken_sandwich"
+  },
+  "type": "create:sequenced_assembly"
+}

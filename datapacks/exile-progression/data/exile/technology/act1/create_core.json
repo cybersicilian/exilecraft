@@ -1,12 +1,12 @@
 {
-  "_comment": "Act 1 create-core (#1145): its 188 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "_comment": "Act 1 create-core (#1145): its 161 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
   "prerequisites": [],
   "ingredients": [
     {
       "item": "exile_core:brass_kit"
     }
   ],
-  "count": 57,
+  "count": 51,
   "time": 5,
   "unlocks": [
     "create:adjustable_chain_gearshift",
@@ -167,36 +167,9 @@
     "gnkinetics:shaftless_tiny_cogwheel",
     "gnkinetics:tiny_brass_gear",
     "gnkinetics:tiny_cogwheel",
-    "petrolsparts:andesite_encased_corner_shaft",
-    "petrolsparts:andesite_encased_separate_shaft_halves_assemblage",
-    "petrolsparts:andesite_encased_single_shaft_assemblage",
-    "petrolsparts:andesite_encased_straight_corner_shaft",
     "petrolsparts:bevel_cogwheel",
-    "petrolsparts:bevel_cogwheel/diagonal/dual",
-    "petrolsparts:bevel_cogwheel/diagonal/encased/dual/andesite",
-    "petrolsparts:bevel_cogwheel/diagonal/encased/dual/brass",
-    "petrolsparts:bevel_cogwheel/diagonal/encased/single/andesite",
-    "petrolsparts:bevel_cogwheel/diagonal/encased/single/brass",
-    "petrolsparts:bevel_cogwheel/diagonal/single",
-    "petrolsparts:bevel_cogwheel/orthogonal/corner",
-    "petrolsparts:bevel_cogwheel/orthogonal/corner_and_shaft",
-    "petrolsparts:bevel_cogwheel/orthogonal/four",
-    "petrolsparts:bevel_cogwheel/orthogonal/four_and_shaft",
-    "petrolsparts:bevel_cogwheel/orthogonal/opposite",
-    "petrolsparts:bevel_cogwheel/orthogonal/opposite_and_shaft",
-    "petrolsparts:bevel_cogwheel/orthogonal/single_and_shaft",
-    "petrolsparts:bevel_cogwheel/orthogonal/single_axis",
-    "petrolsparts:bevel_cogwheel/orthogonal/three",
-    "petrolsparts:bevel_cogwheel/orthogonal/three_and_shaft",
-    "petrolsparts:brass_encased_corner_shaft",
-    "petrolsparts:brass_encased_separate_shaft_halves_assemblage",
-    "petrolsparts:brass_encased_single_shaft_assemblage",
-    "petrolsparts:brass_encased_straight_corner_shaft",
     "petrolsparts:corner_shaft",
-    "petrolsparts:separate_shaft_halves_assemblage",
-    "petrolsparts:shaft_half",
-    "petrolsparts:single_shaft_assemblage",
-    "petrolsparts:straight_corner_shaft"
+    "petrolsparts:shaft_half"
   ],
   "order": 104
 }

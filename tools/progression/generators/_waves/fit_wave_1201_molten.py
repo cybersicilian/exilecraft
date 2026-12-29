@@ -17,10 +17,11 @@ The calls are in docs/progression/design-calls-mod-wave-1201-d.md. In short:
     Big Cannons' basin melt already does). Ingots, nuggets and blocks only: raw ore stays the crusher's and the
     smeltery's (ore doubling is theirs).
   - Alloy (Ian, 2026-12-01: fluid alloying allowed, gated by act): every Tinkers alloy the pack keeps is also a Create
-    mixer recipe on the same fluids at Tinkers' ratios. Its heat is chosen so it never opens before the alloy's act:
+    mixer recipe at Tinkers' ratios, using solids beyond two fluids. Its heat is chosen so it never opens before the alloy's act:
     heated (Act 1) when the alloy is below Act 4 and its inputs already arrive at its act, else superheated (Act 4);
     an alloy whose inputs and superheat still come before its act gets no Create recipe (the smeltery's Keeper's
-    Crucible, #930, gates the smeltery's own alloying at Act 4).
+    Crucible, #930, gates the smeltery's own alloying at Act 4). In Create, Act 5 and later fluid alloys also
+    need the crucible touching the basin. Remelting solid stock still takes only heat.
   - Pour: a spout fills the port's iron ingot mold with 90 mB; the mold becomes Exile Tinkers' one filled ingot mold
     (exile_tinkers:filled_ingot_mold, the fluid in a component, tinted by dyed_color); fan splashing quenches it into
     the ingot and the mold comes back; an item drain empties it again.
@@ -263,7 +264,7 @@ def alloys(idx, tags, cov):
     return made, skipped
 
 
-def write_alloys(made):
+def basin_inputs(a):
     # Create accepts two fluid inputs. Use the matching solid volume for the rest (#3638).
     solids = {
         ("cinderslime", "tconstruct:scorched_stone", 250): {"item": "tconstruct:scorched_brick"},
@@ -272,10 +273,27 @@ def write_alloys(made):
         ("queens_slime", "c:magma", 250): {"item": "minecraft:magma_cream"},
         ("slimesteel", "tconstruct:seared_stone", 250): {"item": "tconstruct:seared_brick"},
     }
+    return [solids.get((a["alloy"], x.get("tag"), x.get("amount")), x) for x in a["inputs"]]
+
+
+def keeper_tag(made):
+    return {"values": [{"id": a["result"]["id"], "required": False} for a in made if a["act"] >= 5]}
+
+
+def alloy_gate(a):
+    labels = []
+    for x in basin_inputs(a):
+        label = "#" + x["tag"] if "tag" in x else x.get("item") or x["fluid"]
+        labels.append(f"{x['amount']} mB {label}" if "amount" in x else label)
+    where = " beside the Keeper's Crucible" if a["act"] >= 5 else ""
+    return f"{a['heat'].title()} mixer{where}: {' + '.join(labels)} to {a['result']['amount']} mB {a['result']['id']}"
+
+
+def write_alloys(made):
+    w.write(os.path.join(w.DP, "exile_core", "tags", "fluid", "keeper_alloys.json"), keeper_tag(made))
     for a in made:
         w.write(rp(f"alloying/{a['alloy']}"), {
-            "type": "create:mixing", "heat_requirement": a["heat"], "ingredients": [
-                solids.get((a["alloy"], x.get("tag"), x.get("amount")), x) for x in a["inputs"]],
+            "type": "create:mixing", "heat_requirement": a["heat"], "ingredients": basin_inputs(a),
             "results": [a["result"]], "neoforge:conditions": COND(*a["mods"])})
 
 
@@ -395,10 +413,8 @@ def rows_for(cov, made, jar):
                           station="create:spout", change="recipe", mech="datapack",
                           notes="Create's pour; draining/" + m + " empties a filled mold back into the fluid"))
     for a in made:
-        ins = " + ".join(f"{x['amount']} mB {'#' + x['tag'] if 'tag' in x else x['fluid']}" for x in a["inputs"])
         rows.append(w.row(NS, f"recipe:{NS}:alloying/{a['alloy']}", f"Alloying {a['alloy'].replace('_', ' ')}",
-                          "recipe", a["opens"], f"{a['heat'].title()} mixer: {ins} to {a['result']['amount']} mB "
-                          f"{a['result']['id']}", station="create:mechanical_mixer", change="recipe", mech="datapack",
+                          "recipe", a["opens"], alloy_gate(a), station="create:mechanical_mixer", change="recipe", mech="datapack",
                           notes=f"Tinkers' alloy {a['recipe']} on Create's mixer (Ian, 2026-12-01); its heat keeps it "
                           f"from opening before the alloy's Act {a['act']}"))
     for path, (name, kind) in sorted(items.items()):
@@ -453,13 +469,14 @@ def write_matrix(cov, made):
         "Create's melt and pour", "make", 1,
         f"Every metal the pack melts ({len(cov)}) melts in a heated mixer (superheated from Act 4) into Tinkers' own "
         "fluid at Tinkers' 90 mB an ingot, and pours from a spout into an iron ingot mold that a fan quenches: the "
-        f"smeltery's job, done on a belt. {len(made)} Tinkers alloys mix from their fluids too, each at the heat that "
-        "keeps it at or after its act.",
+        f"smeltery's job, done on a belt. The mixer makes {len(made)} alloys with up to two liquids and solid additions. Act 5 and later fluid alloys need a Keeper's Crucible against the basin.",
         [w.take("tconstruct:smeltery", "fluid", "the one molten fluid per metal (#c:molten_*), and its units"),
          w.take("create:processing", "gate", "the heated mixer, the spout, the fan's splashing and the item drain"),
          w.take("createbigcannons:artillery", "fluid", "molten cast iron and nethersteel, which Tinkers has no fluid for",
                 optional=True),
-         w.take("oritech:machines", "fluid", "molten adamant, energite and duratium (Act 7-8)", optional=True)],
+         w.take("oritech:machines", "fluid", "molten adamant, energite and duratium (Act 7-8)", optional=True),
+         w.take("exile_tinkers:molten", "fluid", "the pack metals' own molten fluids (exile_tinkers:molten_*), and the one filled mold a pour makes"),
+         w.take("exile_frontier:bosses", "gate", "a Keeper's Crucible touching the basin for Act 5 and later fluid alloys")],
         leaf="make: ingots; its molten fluids feed Tinkers' casting and Big Cannons' casts")}})
 
 

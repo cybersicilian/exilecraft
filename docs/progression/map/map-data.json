@@ -2633,7 +2633,7 @@
     {
      "to": "exile_tinkers:assembly",
      "via": "part",
-     "what": "silk moth silk in the Hexalia prefabs"
+     "what": "silk binds the Bloomwrap Hat"
     },
     {
      "to": "hexalia:herbcraft",
@@ -2962,7 +2962,22 @@
     {
      "to": "hexalia:herbcraft",
      "via": "part",
-     "what": "those salts are ChemLib's dusts (sulfur, calcium oxide, sodium chloride), and Hexalia's own salt is ChemLib's"
+     "what": "sulfur for the fire node"
+    },
+    {
+     "to": "hexalia:herbcraft",
+     "via": "part",
+     "what": "potassium nitrate for the air node"
+    },
+    {
+     "to": "hexalia:herbcraft",
+     "via": "part",
+     "what": "sodium chloride for the water node"
+    },
+    {
+     "to": "hexalia:herbcraft",
+     "via": "part",
+     "what": "calcium oxide for the earth node"
     },
     {
      "to": "irons_spellbooks:spells",
@@ -3671,7 +3686,7 @@
     {
      "to": "create_enchantment_industry:enchanting",
      "via": "power",
-     "what": "rotation and a blaze burner"
+     "what": "rotation for the processing line"
     },
     {
      "to": "create_enchantment_industry:printer",
@@ -5358,11 +5373,6 @@
    ],
    "feeds": [
     {
-     "to": "hexalia:herbcraft",
-     "via": "part",
-     "what": "each element node takes the lab's salt of its element: sulfur, quicklime, saltpeter and salt"
-    },
-    {
      "to": "irons_spellbooks:scribing",
      "via": "gate",
      "what": "common ink is iron-gall ink made in the leaching tub at the Chemist's bench (#1124)"
@@ -5743,21 +5753,28 @@
     {
      "from": "farm_and_charm:kitchen",
      "via": "part",
-     "what": "yeast in every keg ferment; wild nettle in nettle beer",
+     "what": "wild nettle and yeast ferment with hops",
      "known": true,
      "optional": false
     },
     {
      "from": "brewery:pub",
      "via": "part",
-     "what": "hops and kiln-dried grains ferment into the pack's beers; its bottled beers and whiskeys empty into the same fluids",
+     "what": "hops and kiln-dried barley ferment into barley beer",
      "known": true,
      "optional": true
     },
     {
      "from": "culturaldelights:drinks",
      "via": "part",
-     "what": "agave and mint in tequila and the mojito; its bottled drinks empty into the pack's drink fluids",
+     "what": "mint in a chilled mojito",
+     "known": true,
+     "optional": true
+    },
+    {
+     "from": "culturaldelights:drinks",
+     "via": "part",
+     "what": "two agave in tequila",
      "known": true,
      "optional": true
     },
@@ -6010,11 +6027,6 @@
     },
     {
      "to": "smoker:smoking",
-     "via": "hook",
-     "what": "calories and spoilage"
-    },
-    {
-     "to": "lilis_lucky_lures:fish_meals",
      "via": "hook",
      "what": "calories and spoilage"
     },
@@ -6321,7 +6333,7 @@
     {
      "to": "exile_tinkers:act0_tools",
      "via": "part",
-     "what": "copper cast in moulds"
+     "what": "two ingots of molten copper make a pick head in a fired mould"
     }
    ]
   },
@@ -6492,12 +6504,12 @@
     {
      "to": "gnkinetics:gears",
      "via": "gate",
-     "what": "Engineering 1 to 5"
+     "what": "Engineering 5 for shaft routing and 10 for worm, ring and planetary gears"
     },
     {
      "to": "petrolsparts:gearing",
      "via": "gate",
-     "what": "Engineering 1 to 10"
+     "what": "Engineering 5 to 10"
     },
     {
      "to": "createcasing:encased",
@@ -7309,7 +7321,7 @@
     {
      "from": "exile_tinkers:act0_tools",
      "via": "part",
-     "what": "a knapped knife opens the stump. Pack a hide with bark or salt rotten flesh before hanging it. Dry leather in arid air for cordage. Salt pans adjust room humidity and spread heat or cold",
+     "what": "pack a raw hide with two bark strips before hanging it",
      "known": true,
      "optional": false
     },
@@ -7410,7 +7422,7 @@
     {
      "to": "createhorsepower:horse_crank",
      "via": "gate",
-     "what": "the engineering bench"
+     "what": "the workbench"
     },
     {
      "to": "handcrafted:furniture",
@@ -7743,6 +7755,16 @@
      "what": "a placeable grave at the masonry table"
     },
     {
+     "to": "goety:necromancy",
+     "via": "gate",
+     "what": "the Arcana Bench makes the Dark Wand, blanks and grid foci"
+    },
+    {
+     "to": "goety:spells",
+     "via": "gate",
+     "what": "the Arcana Bench makes the Dark Wand, blanks and grid foci"
+    },
+    {
      "to": "irons_artifice:guns",
      "via": "gate",
      "what": "exile:engineering_bench makes the components"
@@ -7808,7 +7830,7 @@
      "what": "exile:kitchen"
     },
     {
-     "to": "lilis_lucky_lures:fish_meals",
+     "to": "lilis_lucky_lures:fish_bag",
      "via": "gate",
      "what": "exile:kitchen"
     },
@@ -8556,7 +8578,7 @@
     {
      "from": "exile_core:pottery",
      "via": "part",
-     "what": "copper cast in moulds",
+     "what": "two ingots of molten copper make a pick head in a fired mould",
      "known": true,
      "optional": false
     }
@@ -8565,12 +8587,22 @@
     {
      "to": "exile_core:stations",
      "via": "part",
-     "what": "a knapped knife opens the stump. Pack a hide with bark or salt rotten flesh before hanging it. Dry leather in arid air for cordage. Salt pans adjust room humidity and spread heat or cold"
+     "what": "pack a raw hide with two bark strips before hanging it"
     },
     {
      "to": "tconstruct:tools",
      "via": "part",
-     "what": "cordage, bark and rawhide bindings as Act 0 materials"
+     "what": "bark binding"
+    },
+    {
+     "to": "tconstruct:tools",
+     "via": "part",
+     "what": "rawhide binding"
+    },
+    {
+     "to": "tconstruct:tools",
+     "via": "part",
+     "what": "cordage binding"
     },
     {
      "to": "immersive_weathering:bark",
@@ -8593,21 +8625,21 @@
     {
      "from": "tconstruct:tools",
      "via": "part",
-     "what": "Tinkers parts: blades, handles, plating and maille",
+     "what": "helmet plating and maille form the Bloomwrap Hat",
      "known": true,
      "optional": false
     },
     {
      "from": "hexalia:herbcraft",
      "via": "part",
-     "what": "Hexalia's herbs, resin, element nodes and celestial crystal are the fittings of its twenty prefabs (the athame first, #1497)",
+     "what": "an earth node and rabbage fit the Bloomwrap Hat",
      "known": true,
      "optional": false
     },
     {
      "from": "butterflies:bugs",
      "via": "part",
-     "what": "silk moth silk in the Hexalia prefabs",
+     "what": "silk binds the Bloomwrap Hat",
      "known": true,
      "optional": false
     },
@@ -8663,14 +8695,35 @@
     {
      "from": "deeperdarker:otherside",
      "via": "part",
-     "what": "sculk bone (Echolocation) and resonarium (Sonic Ward), #347; echo wood strips to bark like any log",
+     "what": "sculk bone for Echolocation",
+     "known": true,
+     "optional": true
+    },
+    {
+     "from": "deeperdarker:otherside",
+     "via": "part",
+     "what": "resonarium for Sonic Ward",
      "known": true,
      "optional": true
     },
     {
      "from": "alexscaves:creatures",
      "via": "part",
-     "what": "corrodent teeth (Burrowing), shadow silk (Shrouded) and heavyweight (Wrecking), #347",
+     "what": "corrodent teeth for Burrowing",
+     "known": true,
+     "optional": true
+    },
+    {
+     "from": "alexscaves:creatures",
+     "via": "part",
+     "what": "shadow silk for Shrouded",
+     "known": true,
+     "optional": true
+    },
+    {
+     "from": "alexscaves:creatures",
+     "via": "part",
+     "what": "heavyweight for Wrecking",
      "known": true,
      "optional": true
     },
@@ -9050,7 +9103,7 @@
     {
      "to": "exile_core:food",
      "via": "part",
-     "what": "yeast in every keg ferment; wild nettle in nettle beer"
+     "what": "wild nettle and yeast ferment with hops"
     },
     {
      "to": "candlelight:dining",
@@ -9883,45 +9936,6 @@
    "feeds": []
   },
   {
-   "id": "gnkinetics:gears",
-   "family": "create-core",
-   "mod": "gnkinetics",
-   "modName": "Create: Gears n' Kinetics",
-   "name": "Gears: tiny, hollow, brass, industrial, magnet, planetary, ring and worm gears, cog cranks",
-   "pillar": "power",
-   "act": 0,
-   "role": "Gear shapes Create lacks, for compact ratio and direction changes in a rotation line; the pack's one set of shaftless and cog-crank parts.",
-   "gap": "",
-   "takes": [
-    {
-     "from": "create:kinetics",
-     "via": "part",
-     "what": "Create shafts and cogwheels",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 1 to 5",
-     "known": true,
-     "optional": false
-    }
-   ],
-   "feeds": [
-    {
-     "to": "create:kinetics",
-     "via": "host",
-     "what": "its gears are ordinary blocks in Create's stress network"
-    },
-    {
-     "to": "petrolsparts:gearing",
-     "via": "part",
-     "what": "shaftless cogwheels cut into coaxial gears and the differential"
-    }
-   ]
-  },
-  {
    "id": "gravestone:graves",
    "family": "gear",
    "mod": "gravestone",
@@ -10113,16 +10127,30 @@
      "optional": false
     },
     {
-     "from": "exile_core:chemistry",
+     "from": "chemlib:elements",
      "via": "part",
-     "what": "each element node takes the lab's salt of its element: sulfur, quicklime, saltpeter and salt",
+     "what": "sulfur for the fire node",
      "known": true,
      "optional": false
     },
     {
      "from": "chemlib:elements",
      "via": "part",
-     "what": "those salts are ChemLib's dusts (sulfur, calcium oxide, sodium chloride), and Hexalia's own salt is ChemLib's",
+     "what": "potassium nitrate for the air node",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "chemlib:elements",
+     "via": "part",
+     "what": "sodium chloride for the water node",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "chemlib:elements",
+     "via": "part",
+     "what": "calcium oxide for the earth node",
      "known": true,
      "optional": false
     },
@@ -10143,7 +10171,7 @@
     {
      "to": "exile_tinkers:assembly",
      "via": "part",
-     "what": "Hexalia's herbs, resin, element nodes and celestial crystal are the fittings of its twenty prefabs (the athame first, #1497)"
+     "what": "an earth node and rabbage fit the Bloomwrap Hat"
     }
    ]
   },
@@ -10516,41 +10544,6 @@
      "from": "hybrid_birds:birds",
      "via": "host",
      "what": "turkeys lay into it",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "exile_core:food",
-     "via": "hook",
-     "what": "calories and spoilage",
-     "known": true,
-     "optional": false
-    }
-   ],
-   "feeds": []
-  },
-  {
-   "id": "lilis_lucky_lures:fish_meals",
-   "family": "letsdo",
-   "mod": "lilis_lucky_lures",
-   "modName": "Let's Do Lili's Lucky Lures",
-   "name": "Fish meals, fish pools, nets and trophy frames",
-   "pillar": "survive",
-   "act": 0,
-   "role": "Fish platters and rolls at the kitchen, and the fishing spot's dressing: river and ocean pools, floating debris, nets and frames that show the catch. Tide is the one fishing engine.",
-   "gap": "",
-   "takes": [
-    {
-     "from": "minecraft:fishing",
-     "via": "material",
-     "what": "cod, salmon, pufferfish and tropical fish",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "exile_core:stations",
-     "via": "gate",
-     "what": "exile:kitchen",
      "known": true,
      "optional": false
     },
@@ -11744,9 +11737,9 @@
      "what": "a tropical fish, salmon or pufferfish as bait; fish and bone meal in the chum bucket"
     },
     {
-     "to": "lilis_lucky_lures:fish_meals",
+     "to": "lilis_lucky_lures:fish_bag",
      "via": "material",
-     "what": "cod, salmon, pufferfish and tropical fish"
+     "what": "nine fish"
     }
    ]
   },
@@ -13257,47 +13250,6 @@
    ]
   },
   {
-   "id": "petrolsparts:gearing",
-   "family": "create-core",
-   "mod": "petrolsparts",
-   "modName": "Petrol's Parts",
-   "name": "Bevel and coaxial cogwheels, corner shafts, differential, planetary gearset, hydraulic transmission",
-   "pillar": "power",
-   "act": 0,
-   "role": "Gearing that turns, splits and sums rotation (bevel corners, the differential, planetary sets, hydraulic transmission at Act 2), so a line bends without a gearbox per turn.",
-   "gap": "",
-   "takes": [
-    {
-     "from": "create:kinetics",
-     "via": "part",
-     "what": "Create shafts",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 1 to 10",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "gnkinetics:gears",
-     "via": "part",
-     "what": "shaftless cogwheels cut into coaxial gears and the differential",
-     "known": true,
-     "optional": false
-    }
-   ],
-   "feeds": [
-    {
-     "to": "create:kinetics",
-     "via": "host",
-     "what": "bevel, coaxial and differential gearing joins the same network"
-    }
-   ]
-  },
-  {
    "id": "quark:building_blocks",
    "family": "quark",
    "mod": "quark",
@@ -14271,7 +14223,21 @@
     {
      "from": "exile_tinkers:act0_tools",
      "via": "part",
-     "what": "cordage, bark and rawhide bindings as Act 0 materials",
+     "what": "bark binding",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_tinkers:act0_tools",
+     "via": "part",
+     "what": "rawhide binding",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_tinkers:act0_tools",
+     "via": "part",
+     "what": "cordage binding",
      "known": true,
      "optional": false
     },
@@ -14348,7 +14314,7 @@
     {
      "to": "exile_tinkers:assembly",
      "via": "part",
-     "what": "Tinkers parts: blades, handles, plating and maille"
+     "what": "helmet plating and maille form the Bloomwrap Hat"
     },
     {
      "to": "alexsmobs:creatures",
@@ -15081,7 +15047,13 @@
      "optional": false
     }
    ],
-   "feeds": []
+   "feeds": [
+    {
+     "to": "createhorsepower:horse_crank",
+     "via": "hook",
+     "what": "a trough meal or hand feeding keeps a draft animal working"
+    }
+   ]
   },
   {
    "id": "apotheosis:affixes",
@@ -15545,10 +15517,10 @@
    "family": "decor",
    "mod": "bits_n_bobs",
    "modName": "Create: Bits 'n' Bobs",
-   "name": "Chain drives, flanged and gigantic cogwheels, flywheel bearing",
+   "name": "Chain drives, flanged cogwheels, carriage and flywheel bearing",
    "pillar": "power",
    "act": 1,
-   "role": "Rotation shapes Create lacks: chain drives carry rotation along a chain, flanged and gigantic cogwheels and the flywheel bearing.",
+   "role": "Route a belt or rope over flanged wheels. A chain carriage moves along a run. The flywheel bearing carries a rotating build.",
    "gap": "",
    "takes": [
     {
@@ -15619,7 +15591,7 @@
     {
      "to": "exile_core:food",
      "via": "part",
-     "what": "hops and kiln-dried grains ferment into the pack's beers; its bottled beers and whiskeys empty into the same fluids"
+     "what": "hops and kiln-dried barley ferment into barley beer"
     }
    ]
   },
@@ -16333,7 +16305,7 @@
     {
      "to": "creategoggles:goggles",
      "via": "part",
-     "what": "one pair of Create goggles"
+     "what": "one pair of goggles fitted at the Tinkers worktable"
     },
     {
      "to": "create_sa:recipes",
@@ -16393,7 +16365,12 @@
     {
      "to": "create_enchantment_industry:enchanting",
      "via": "part",
-     "what": "brass sheets, brass casing and andesite alloy in every machine"
+     "what": "a blaze burner beneath the spouted template and bookshelf"
+    },
+    {
+     "to": "create_enchantment_industry:enchanting",
+     "via": "part",
+     "what": "a mechanical press above the spouted template and burner"
     },
     {
      "to": "create_enchantment_industry:printer",
@@ -16657,11 +16634,6 @@
      "to": "create:processing",
      "via": "host",
      "what": "the freezing, sanding and ending fan types"
-    },
-    {
-     "to": "create_enchantment_industry:enchanting",
-     "via": "part",
-     "what": "the blaze enchanter and forger take Dragons Plus' blaze upgrade template"
     }
    ]
   },
@@ -16896,7 +16868,7 @@
     {
      "to": "exile_core:heater",
      "via": "part",
-     "what": "two copper spools, the coil"
+     "what": "two copper spools wind the coil"
     },
     {
      "to": "satiscraftory:power",
@@ -17082,7 +17054,7 @@
    "name": "Horse Crank",
    "pillar": "power",
    "act": 1,
-   "role": "Animal power (Act 1): a leashed draft animal walking a laid path turns a shaft, with no river, wind or fuel; the path sets the speed.",
+   "role": "Animal power (Act 1): a fed adult walking a clear circle turns a shaft away from wind and rivers. The path sets the speed. A stable meal lasts two days.",
    "gap": "",
    "takes": [
     {
@@ -17102,9 +17074,16 @@
     {
      "from": "exile_core:stations",
      "via": "gate",
-     "what": "the engineering bench",
+     "what": "the workbench",
      "known": true,
      "optional": false
+    },
+    {
+     "from": "animal_feeding_trough:trough",
+     "via": "hook",
+     "what": "a trough meal or hand feeding keeps a draft animal working",
+     "known": true,
+     "optional": true
     }
    ],
    "feeds": []
@@ -17218,7 +17197,12 @@
     {
      "to": "exile_core:food",
      "via": "part",
-     "what": "agave and mint in tequila and the mojito; its bottled drinks empty into the pack's drink fluids"
+     "what": "mint in a chilled mojito"
+    },
+    {
+     "to": "exile_core:food",
+     "via": "part",
+     "what": "two agave in tequila"
     }
    ]
   },
@@ -18035,6 +18019,11 @@
      "what": "alloying opens with the Foundry Keeper (hook 6)"
     },
     {
+     "to": "molten_metals:pour",
+     "via": "gate",
+     "what": "a Keeper's Crucible touching the basin for Act 5 and later fluid alloys"
+    },
+    {
      "to": "complicated_bees:apiary",
      "via": "drop",
      "what": "The Thrummother drops the Royal Comb needed for the apiary."
@@ -18231,7 +18220,7 @@
     {
      "from": "molten_metals:pour",
      "via": "part",
-     "what": "the iron ingot mold: filled by a spout it becomes the filled mold",
+     "what": "a spout fills the iron ingot mold with 90 mB of molten iron",
      "known": true,
      "optional": false
     },
@@ -18441,6 +18430,45 @@
     }
    ],
    "feeds": []
+  },
+  {
+   "id": "gnkinetics:gears",
+   "family": "create-core",
+   "mod": "gnkinetics",
+   "modName": "Create: Gears n' Kinetics",
+   "name": "Gears: tiny, hollow, brass, industrial, magnet, planetary, ring and worm gears, cog cranks",
+   "pillar": "power",
+   "act": 1,
+   "role": "Use a tiny cog or worm for a tight ratio change. Thread a shaft through a hollow cog. Link chainable wheels for a long run or turn a train by hand with a cog crank.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "create:kinetics",
+     "via": "part",
+     "what": "Create shafts and cogwheels",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:skills",
+     "via": "gate",
+     "what": "Engineering 5 for shaft routing and 10 for worm, ring and planetary gears",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": [
+    {
+     "to": "create:kinetics",
+     "via": "host",
+     "what": "its gears are ordinary blocks in Create's stress network"
+    },
+    {
+     "to": "petrolsparts:gearing",
+     "via": "part",
+     "what": "shaftless cogwheels cut into coaxial gears and the differential"
+    }
+   ]
   },
   {
    "id": "immersive_weathering:iron_decor",
@@ -18785,6 +18813,34 @@
    "feeds": []
   },
   {
+   "id": "lilis_lucky_lures:fish_bag",
+   "family": "letsdo",
+   "mod": "lilis_lucky_lures",
+   "modName": "Let's Do Lili's Lucky Lures",
+   "name": "Fishmonger's sack",
+   "pillar": "build",
+   "act": 1,
+   "role": "Pack nine fish into a sack for a market stall or dock.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "minecraft:fishing",
+     "via": "material",
+     "what": "nine fish",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:stations",
+     "via": "gate",
+     "what": "exile:kitchen",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
+  },
+  {
    "id": "manifold:research",
    "family": "factory-sim",
    "mod": "manifold",
@@ -19014,7 +19070,7 @@
    "name": "Create's melt and pour",
    "pillar": "make",
    "act": 1,
-   "role": "Every metal the pack melts (53) melts in a heated mixer (superheated from Act 4) into Tinkers' own fluid at Tinkers' 90 mB an ingot, and pours from a spout into an iron ingot mold that a fan quenches: the smeltery's job, done on a belt. 12 Tinkers alloys mix from their fluids too, each at the heat that keeps it at or after its act.",
+   "role": "Every metal the pack melts (53) melts in a heated mixer (superheated from Act 4) into Tinkers' own fluid at Tinkers' 90 mB an ingot, and pours from a spout into an iron ingot mold that a fan quenches: the smeltery's job, done on a belt. The mixer makes 12 alloys with up to two liquids and solid additions. Act 5 and later fluid alloys need a Keeper's Crucible against the basin.",
    "gap": "",
    "takes": [
     {
@@ -19051,13 +19107,20 @@
      "what": "the pack metals' own molten fluids (exile_tinkers:molten_*), and the one filled mold a pour makes",
      "known": true,
      "optional": false
+    },
+    {
+     "from": "exile_frontier:bosses",
+     "via": "gate",
+     "what": "a Keeper's Crucible touching the basin for Act 5 and later fluid alloys",
+     "known": true,
+     "optional": false
     }
    ],
    "feeds": [
     {
      "to": "exile_tinkers:molten",
      "via": "part",
-     "what": "the iron ingot mold: filled by a spout it becomes the filled mold"
+     "what": "a spout fills the iron ingot mold with 90 mB of molten iron"
     }
    ]
   },
@@ -19298,6 +19361,47 @@
     }
    ],
    "feeds": []
+  },
+  {
+   "id": "petrolsparts:gearing",
+   "family": "create-core",
+   "mod": "petrolsparts",
+   "modName": "Petrol's Parts",
+   "name": "Bevel and coaxial cogwheels, corner shafts, differential, planetary gearset, hydraulic transmission and colossal cogwheel",
+   "pillar": "power",
+   "act": 1,
+   "role": "Turn a corner with bevels or run two speeds on one axis. A differential combines rotation. A colossal wheel turns once per three large or six small turns.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "create:kinetics",
+     "via": "part",
+     "what": "Create shafts",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:skills",
+     "via": "gate",
+     "what": "Engineering 5 to 10",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "gnkinetics:gears",
+     "via": "part",
+     "what": "shaftless cogwheels cut into coaxial gears and the differential",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": [
+    {
+     "to": "create:kinetics",
+     "via": "host",
+     "what": "bevel, coaxial and differential gearing joins the same network"
+    }
+   ]
   },
   {
    "id": "quark:redstone",
@@ -20077,7 +20181,7 @@
     {
      "to": "exile_core:heater",
      "via": "part",
-     "what": "fireproof bricks, the lining"
+     "what": "six fireproof bricks line the heater"
     },
     {
      "to": "satiscraftory:power",
@@ -20435,7 +20539,17 @@
     {
      "to": "exile_tinkers:modifiers",
      "via": "part",
-     "what": "corrodent teeth (Burrowing), shadow silk (Shrouded) and heavyweight (Wrecking), #347"
+     "what": "corrodent teeth for Burrowing"
+    },
+    {
+     "to": "exile_tinkers:modifiers",
+     "via": "part",
+     "what": "shadow silk for Shrouded"
+    },
+    {
+     "to": "exile_tinkers:modifiers",
+     "via": "part",
+     "what": "heavyweight for Wrecking"
     },
     {
      "to": "accdelight:dishes",
@@ -20721,7 +20835,7 @@
     {
      "from": "create:processing",
      "via": "part",
-     "what": "one pair of Create goggles",
+     "what": "one pair of goggles fitted at the Tinkers worktable",
      "known": true,
      "optional": false
     },
@@ -23960,14 +24074,14 @@
     {
      "from": "createaddition:rolling",
      "via": "part",
-     "what": "two copper spools, the coil",
+     "what": "two copper spools wind the coil",
      "known": true,
      "optional": false
     },
     {
      "from": "tfmg:industry",
      "via": "part",
-     "what": "fireproof bricks, the lining",
+     "what": "six fireproof bricks line the heater",
      "known": true,
      "optional": false
     },
@@ -25032,12 +25146,12 @@
     {
      "to": "goety:necromancy",
      "via": "gate",
-     "what": "every summon focus is assembled on the apparatus (#646)"
+     "what": "18 summoning foci take Source at the apparatus"
     },
     {
      "to": "goety:spells",
      "via": "gate",
-     "what": "every focus is assembled on the apparatus (#646)"
+     "what": "59 Channeling foci take Source at the apparatus"
     },
     {
      "to": "neovitae:blood",
@@ -25330,14 +25444,14 @@
     {
      "from": "create:processing",
      "via": "part",
-     "what": "brass sheets, brass casing and andesite alloy in every machine",
+     "what": "a blaze burner beneath the spouted template and bookshelf",
      "known": true,
      "optional": false
     },
     {
      "from": "create:kinetics",
      "via": "power",
-     "what": "rotation and a blaze burner",
+     "what": "rotation for the processing line",
      "known": true,
      "optional": false
     },
@@ -25370,9 +25484,9 @@
      "optional": false
     },
     {
-     "from": "create_dragons_plus:fan_types",
+     "from": "create:processing",
      "via": "part",
-     "what": "the blaze enchanter and forger take Dragons Plus' blaze upgrade template",
+     "what": "a mechanical press above the spouted template and burner",
      "known": true,
      "optional": false
     }
@@ -27241,7 +27355,7 @@
    "name": "The dark altar and pedestals",
    "pillar": "magic",
    "act": 5,
-   "role": "The ritual station for what the apparatus can't do: summoning, binding and converting a living mob, the storm foci (the thunderstorm is their ingredient) and the lich potion (a sacrifice). Its other crafting rituals are Ars' apparatus recipes (#646), and a ritual's soul cost is the casting player's Resonance (#645).",
+   "role": "Built at the Arcana Bench for rituals the apparatus cannot perform: summoning, binding and converting a living mob, the storm foci (the thunderstorm is their ingredient) and the lich potion (a sacrifice). Its other crafting rituals are Ars' apparatus recipes (#646), and a ritual's soul cost is the casting player's Resonance (#645).",
    "gap": "",
    "takes": [
     {
@@ -27377,7 +27491,14 @@
     {
      "from": "ars_nouveau:apparatus",
      "via": "gate",
-     "what": "every summon focus is assembled on the apparatus (#646)",
+     "what": "18 summoning foci take Source at the apparatus",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:stations",
+     "via": "gate",
+     "what": "the Arcana Bench makes the Dark Wand, blanks and grid foci",
      "known": true,
      "optional": false
     },
@@ -27444,13 +27565,20 @@
    "name": "Goety's spells: 102 foci cast from the Dark Wand, and the lich form",
    "pillar": "magic",
    "act": 5,
-   "role": "Magic's fourth cast mode: one focus in the Dark Wand at a time, each opening at its ritual's act (Nether, sky, storm, End), flight at Act 9; the Potion of Transformation makes a lich, whose skill multiplier comes from the home alone (#669).",
+   "role": "Magic's fourth cast mode: one focus in the Dark Wand at a time, each opening with its ingredients and school (Nether, sky, storm, End), flight at Act 9; the Potion of Transformation makes a lich, whose skill multiplier comes from the home alone (#669).",
    "gap": "",
    "takes": [
     {
      "from": "ars_nouveau:apparatus",
      "via": "gate",
-     "what": "every focus is assembled on the apparatus (#646)",
+     "what": "59 Channeling foci take Source at the apparatus",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:stations",
+     "via": "gate",
+     "what": "the Arcana Bench makes the Dark Wand, blanks and grid foci",
      "known": true,
      "optional": false
     },
@@ -28152,7 +28280,12 @@
     {
      "to": "exile_tinkers:modifiers",
      "via": "part",
-     "what": "sculk bone (Echolocation) and resonarium (Sonic Ward), #347; echo wood strips to bark like any log"
+     "what": "sculk bone for Echolocation"
+    },
+    {
+     "to": "exile_tinkers:modifiers",
+     "via": "part",
+     "what": "resonarium for Sonic Ward"
     }
    ]
   },
@@ -34242,16 +34375,16 @@
  "stats": {
   "matrix": {
    "subsystems": 543,
-   "links": 1854,
+   "links": 1865,
    "mods": 273
   },
   "ledger": {
-   "rows": 27352,
+   "rows": 27333,
    "byChange": {
-    "keep": 13983,
+    "keep": 13969,
     "loot": 525,
-    "cut": 5636,
-    "hide": 2653,
+    "cut": 5643,
+    "hide": 2641,
     "merge": 1235,
     "retag": 52,
     "recipe": 1956,
@@ -34262,10 +34395,10 @@
    },
    "byActChange": {
     "1": {
-     "keep": 2822,
+     "keep": 2783,
      "merge": 238,
      "recipe": 442,
-     "hide": 459,
+     "hide": 465,
      "loot": 48,
      "cut": 20,
      "worldgen": 33,
@@ -34277,7 +34410,7 @@
     "2": {
      "loot": 70,
      "merge": 106,
-     "keep": 1405,
+     "keep": 1407,
      "hook": 7,
      "worldgen": 25,
      "recipe": 133,
@@ -34285,12 +34418,12 @@
      "retag": 2,
      "config": 14,
      "gate": 67,
-     "hide": 80
+     "hide": 83
     },
     "4": {
      "loot": 140,
      "merge": 101,
-     "keep": 1171,
+     "keep": 1172,
      "recipe": 230,
      "worldgen": 17,
      "cut": 5,
@@ -34302,8 +34435,8 @@
     },
     "5": {
      "loot": 85,
-     "keep": 918,
-     "hide": 184,
+     "keep": 916,
+     "hide": 185,
      "retag": 3,
      "recipe": 111,
      "config": 14,
@@ -34315,7 +34448,7 @@
     },
     "8": {
      "loot": 25,
-     "keep": 715,
+     "keep": 716,
      "recipe": 87,
      "gate": 160,
      "hide": 159,
@@ -34327,7 +34460,7 @@
      "retag": 2
     },
     "cut": {
-     "cut": 5545
+     "cut": 5552
     },
     "0": {
      "hide": 1158,
@@ -34343,11 +34476,11 @@
      "worldgen": 29
     },
     "3": {
-     "keep": 1353,
+     "keep": 1375,
      "merge": 72,
      "recipe": 193,
      "gate": 116,
-     "hide": 248,
+     "hide": 226,
      "loot": 36,
      "cut": 8,
      "worldgen": 22,
@@ -34356,7 +34489,7 @@
      "retag": 10
     },
     "6": {
-     "keep": 489,
+     "keep": 490,
      "retag": 1,
      "loot": 31,
      "recipe": 56,
@@ -34493,9 +34626,9 @@
     },
     "create-core": {
      "0": 158,
-     "1": 328,
+     "1": 300,
      "4": 108,
-     "2": 105,
+     "2": 104,
      "5": 32,
      "3": 8,
      "7": 15,
@@ -34515,7 +34648,7 @@
     },
     "decor": {
      "0": 1117,
-     "1": 990,
+     "1": 992,
      "2": 35,
      "4": 258,
      "5": 13,
@@ -34594,10 +34727,10 @@
     "food": {
      "1": 487,
      "3": 632,
-     "4": 116,
+     "4": 117,
      "0": 745,
-     "8": 74,
-     "2": 605,
+     "8": 75,
+     "2": 611,
      "6": 40,
      "7": 1,
      "5": 90,
@@ -34626,10 +34759,10 @@
      "9": 47
     },
     "goety": {
-     "5": 258,
+     "5": 257,
      "8": 29,
      "3": 5,
-     "6": 61,
+     "6": 62,
      "7": 8,
      "9": 1,
      "2": 1
@@ -34688,7 +34821,7 @@
     },
     "letsdo": {
      "0": 1502,
-     "1": 404,
+     "1": 397,
      "4": 10,
      "3": 70,
      "2": 131,

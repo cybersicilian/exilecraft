@@ -67,13 +67,14 @@ def regional(data, regions):
 
 
 # Conditions that say where in the overworld a fish bites; a sky fish drops them for the Welkin's islands.
-PLACE = {"tide:found_in", "tide:found_in_structures", "tide:below", "tide:above", "tide:depth_range", "tide:dimension"}
+PLACE = {"tide:exact_biome", "tide:found_in", "tide:found_in_structures", "tide:below", "tide:above", "tide:depth_range", "tide:dimension"}
 
 
 def sky(data, spec):
     conds = [c for c in data["conditions"] if c["type"] not in PLACE]
-    data["conditions"] = [{"type": "tide:found_in", "biomes": [spec["biomes"]]},
-                          {"type": "tide:dimension", "dimensions": [spec["dimension"]]}] + conds
+    # Check the dimension before looking up a tag. A neighbouring island cannot turn open water into a lake.
+    data["conditions"] = [{"type": "tide:dimension", "dimensions": [spec["dimension"]]},
+                          {"type": "tide:exact_biome", "biomes": [spec["biomes"]]}] + conds
     data.get("journal_profile", {}).pop("location", None)
     return data
 

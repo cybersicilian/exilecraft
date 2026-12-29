@@ -90,6 +90,7 @@ final class CreateCompat {
             e.register(BeltBodyGameTest.class);   // #2392
             e.register(com.cybersicilian.exile_core.compat.drill.CarbideHeadGameTest.class);   // #3295
             e.register(BasinCookingGameTest.class);   // #2924
+            e.register(HorseCrankGameTest.class);
             e.register(TankSharesGameTest.class);   // #2861
         });
         // Build XP needs no registration: MachineBuilding pays any block in machine_xp (#544). First runs are mixins.

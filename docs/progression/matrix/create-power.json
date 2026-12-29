@@ -119,12 +119,13 @@
       "name": "Create Horse Power",
       "subsystems": {
         "horse_crank": {"name": "Horse Crank", "pillar": "power", "act": 1,
-          "role": "Animal power (Act 1): a leashed draft animal walking a laid path turns a shaft, with no river, wind or fuel; the path sets the speed.",
+          "role": "Animal power (Act 1): a fed adult walking a clear circle turns a shaft away from wind and rivers. The path sets the speed. A stable meal lasts two days.",
           "leaf": "A rotation source: what it turns is Create's kinetic network, which the machines already take power from.",
           "takes": [
-            {"from": "create:kinetics", "via": "part", "what": "a cogwheel in the crank", "items": ["create:cogwheel", "createhorsepower:horse_crank"]},
+            {"from": "create:kinetics", "via": "part", "what": "a cogwheel in the crank", "items": ["create:cogwheel", "createhorsepower:horse_crank"], "recipe": "createhorsepower:horse_crank"},
             {"from": "exile_core:skills", "via": "gate", "what": "Engineering 5"},
-            {"from": "exile_core:stations", "via": "gate", "what": "the engineering bench"}
+            {"from": "exile_core:stations", "via": "gate", "what": "the workbench"},
+            {"from": "animal_feeding_trough:trough", "via": "hook", "what": "a trough meal or hand feeding keeps a draft animal working", "optional": true}
           ]}
       }
     }

@@ -423,18 +423,12 @@
     {
       "id": "bits_n_bobs:gigantic_cogwheel",
       "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:workbench"
+      "change": "hide"
     },
     {
       "id": "bits_n_bobs:gigantic_cogwheel_satellite",
       "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:workbench"
+      "change": "hide"
     },
     {
       "id": "bits_n_bobs:girder_strut",

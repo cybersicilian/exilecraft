@@ -2016,24 +2016,33 @@
     {
       "id": "createcafe:apricot_milk_tea",
       "act": 3,
-      "change": "hide"
+      "change": "keep",
+      "skill": "cooking",
+      "level": 20,
+      "station": "exile:kitchen"
     },
     {
       "id": "createcafe:apricot_tea",
       "act": 3,
-      "change": "hide"
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "exile:kitchen"
     },
     {
       "id": "createcafe:apricot_tea_bucket",
       "act": 3,
-      "change": "hide"
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "exile:kitchen"
     },
     {
       "id": "createcafe:avocado_milk_tea",
       "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 15,
+      "level": 20,
       "station": "exile:kitchen"
     },
     {
@@ -2251,17 +2260,26 @@
     {
       "id": "createcafe:cherry_milk_tea",
       "act": 3,
-      "change": "hide"
+      "change": "keep",
+      "skill": "cooking",
+      "level": 20,
+      "station": "exile:kitchen"
     },
     {
       "id": "createcafe:cherry_tea",
       "act": 3,
-      "change": "hide"
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "exile:kitchen"
     },
     {
       "id": "createcafe:cherry_tea_bucket",
       "act": 3,
-      "change": "hide"
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "exile:kitchen"
     },
     {
       "id": "createcafe:citron_milk_tea",
@@ -2382,24 +2400,33 @@
     {
       "id": "createcafe:dragonfruit_milk_tea",
       "act": 3,
-      "change": "hide"
+      "change": "keep",
+      "skill": "cooking",
+      "level": 20,
+      "station": "exile:kitchen"
     },
     {
       "id": "createcafe:dragonfruit_tea",
       "act": 3,
-      "change": "hide"
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "exile:kitchen"
     },
     {
       "id": "createcafe:dragonfruit_tea_bucket",
       "act": 3,
-      "change": "hide"
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "exile:kitchen"
     },
     {
       "id": "createcafe:durian_milk_tea",
       "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 15,
+      "level": 20,
       "station": "exile:kitchen"
     },
     {
@@ -2431,7 +2458,7 @@
       "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 15,
+      "level": 20,
       "station": "exile:kitchen"
     },
     {
@@ -2469,62 +2496,98 @@
     {
       "id": "createcafe:gooseberry_milk_tea",
       "act": 3,
-      "change": "hide"
+      "change": "keep",
+      "skill": "cooking",
+      "level": 20,
+      "station": "exile:kitchen"
     },
     {
       "id": "createcafe:gooseberry_tea",
       "act": 3,
-      "change": "hide"
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "exile:kitchen"
     },
     {
       "id": "createcafe:gooseberry_tea_bucket",
       "act": 3,
-      "change": "hide"
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "exile:kitchen"
     },
     {
       "id": "createcafe:grape_milk_tea",
       "act": 3,
-      "change": "keep"
+      "change": "keep",
+      "skill": "cooking",
+      "level": 20,
+      "station": "exile:kitchen"
     },
     {
       "id": "createcafe:grape_tea",
       "act": 3,
-      "change": "keep"
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "exile:kitchen"
     },
     {
       "id": "createcafe:grape_tea_bucket",
       "act": 3,
-      "change": "keep"
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "exile:kitchen"
     },
     {
       "id": "createcafe:grapefruit_milk_tea",
       "act": 3,
-      "change": "hide"
+      "change": "keep",
+      "skill": "cooking",
+      "level": 20,
+      "station": "exile:kitchen"
     },
     {
       "id": "createcafe:grapefruit_tea",
       "act": 3,
-      "change": "hide"
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "exile:kitchen"
     },
     {
       "id": "createcafe:grapefruit_tea_bucket",
       "act": 3,
-      "change": "hide"
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "exile:kitchen"
     },
     {
       "id": "createcafe:guava_milk_tea",
       "act": 3,
-      "change": "hide"
+      "change": "keep",
+      "skill": "cooking",
+      "level": 20,
+      "station": "exile:kitchen"
     },
     {
       "id": "createcafe:guava_tea",
       "act": 3,
-      "change": "hide"
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "exile:kitchen"
     },
     {
       "id": "createcafe:guava_tea_bucket",
       "act": 3,
-      "change": "hide"
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "exile:kitchen"
     },
     {
       "id": "createcafe:iced_coffee",
@@ -2586,7 +2649,7 @@
       "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 15,
+      "level": 20,
       "station": "exile:kitchen"
     },
     {
@@ -2608,24 +2671,33 @@
     {
       "id": "createcafe:lavender_milk_tea",
       "act": 3,
-      "change": "keep"
+      "change": "keep",
+      "skill": "cooking",
+      "level": 20,
+      "station": "exile:kitchen"
     },
     {
       "id": "createcafe:lavender_tea",
       "act": 3,
-      "change": "keep"
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "exile:kitchen"
     },
     {
       "id": "createcafe:lavender_tea_bucket",
       "act": 3,
-      "change": "keep"
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "exile:kitchen"
     },
     {
       "id": "createcafe:lemon_milk_tea",
       "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 15,
+      "level": 20,
       "station": "exile:kitchen"
     },
     {
@@ -2647,24 +2719,33 @@
     {
       "id": "createcafe:lime_milk_tea",
       "act": 3,
-      "change": "hide"
+      "change": "keep",
+      "skill": "cooking",
+      "level": 20,
+      "station": "exile:kitchen"
     },
     {
       "id": "createcafe:lime_tea",
       "act": 3,
-      "change": "hide"
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "exile:kitchen"
     },
     {
       "id": "createcafe:lime_tea_bucket",
       "act": 3,
-      "change": "hide"
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "exile:kitchen"
     },
     {
       "id": "createcafe:lychee_milk_tea",
       "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 15,
+      "level": 20,
       "station": "exile:kitchen"
     },
     {
@@ -2777,7 +2858,7 @@
       "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 15,
+      "level": 20,
       "station": "exile:kitchen"
     },
     {
@@ -2871,17 +2952,26 @@
     {
       "id": "createcafe:papaya_milk_tea",
       "act": 3,
-      "change": "hide"
+      "change": "keep",
+      "skill": "cooking",
+      "level": 20,
+      "station": "exile:kitchen"
     },
     {
       "id": "createcafe:papaya_tea",
       "act": 3,
-      "change": "hide"
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "exile:kitchen"
     },
     {
       "id": "createcafe:papaya_tea_bucket",
       "act": 3,
-      "change": "hide"
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "exile:kitchen"
     },
     {
       "id": "createcafe:passionfruit_milk_tea",
@@ -2903,7 +2993,7 @@
       "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 15,
+      "level": 20,
       "station": "exile:kitchen"
     },
     {
@@ -2927,7 +3017,7 @@
       "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 15,
+      "level": 20,
       "station": "exile:kitchen"
     },
     {
@@ -2951,7 +3041,7 @@
       "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 15,
+      "level": 20,
       "station": "exile:kitchen"
     },
     {
@@ -2973,24 +3063,33 @@
     {
       "id": "createcafe:plum_milk_tea",
       "act": 3,
-      "change": "hide"
+      "change": "keep",
+      "skill": "cooking",
+      "level": 20,
+      "station": "exile:kitchen"
     },
     {
       "id": "createcafe:plum_tea",
       "act": 3,
-      "change": "hide"
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "exile:kitchen"
     },
     {
       "id": "createcafe:plum_tea_bucket",
       "act": 3,
-      "change": "hide"
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "exile:kitchen"
     },
     {
       "id": "createcafe:pomegranate_milk_tea",
       "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 15,
+      "level": 20,
       "station": "exile:kitchen"
     },
     {
@@ -3130,17 +3229,26 @@
     {
       "id": "createcafe:starfruit_milk_tea",
       "act": 3,
-      "change": "hide"
+      "change": "keep",
+      "skill": "cooking",
+      "level": 20,
+      "station": "exile:kitchen"
     },
     {
       "id": "createcafe:starfruit_tea",
       "act": 3,
-      "change": "hide"
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "exile:kitchen"
     },
     {
       "id": "createcafe:starfruit_tea_bucket",
       "act": 3,
-      "change": "hide"
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "exile:kitchen"
     },
     {
       "id": "createcafe:strawberry_iced_coffee",
@@ -3217,17 +3325,26 @@
     {
       "id": "createcafe:tamarind_milk_tea",
       "act": 3,
-      "change": "hide"
+      "change": "keep",
+      "skill": "cooking",
+      "level": 20,
+      "station": "exile:kitchen"
     },
     {
       "id": "createcafe:tamarind_tea",
       "act": 3,
-      "change": "hide"
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "exile:kitchen"
     },
     {
       "id": "createcafe:tamarind_tea_bucket",
       "act": 3,
-      "change": "hide"
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "exile:kitchen"
     },
     {
       "id": "createcafe:tapioca_flour",
@@ -23689,11 +23806,11 @@
     },
     {
       "id": "goetydelight:royal_cake",
-      "act": 5,
+      "act": 8,
       "change": "keep",
       "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
+      "level": 55,
+      "station": "farmersdelight:cutting_board"
     },
     {
       "id": "goetydelight:royal_cake_block",
@@ -39237,35 +39354,35 @@
     },
     {
       "id": "trailandtales_delight:cherry_cake",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 5,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
       "id": "trailandtales_delight:cherry_cake_slice",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
+      "level": 10,
+      "station": "farmersdelight:cutting_board"
     },
     {
       "id": "trailandtales_delight:cherry_cheese_pie",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 5,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
       "id": "trailandtales_delight:cherry_cheese_pie_slice",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
+      "level": 10,
+      "station": "farmersdelight:cutting_board"
     },
     {
       "id": "trailandtales_delight:cherry_cheese_slice",
@@ -39652,19 +39769,19 @@
     },
     {
       "id": "trailandtales_delight:lantern_fruit_cheesecake",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 5,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
       "id": "trailandtales_delight:lantern_fruit_cheesecake_slice",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
+      "level": 10,
+      "station": "farmersdelight:cutting_board"
     },
     {
       "id": "trailandtales_delight:lantern_fruit_crate",

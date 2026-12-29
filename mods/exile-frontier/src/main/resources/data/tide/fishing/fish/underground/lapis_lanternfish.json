@@ -3,15 +3,15 @@
   "bucket": "tide:lapis_lanternfish_bucket",
   "conditions": [
     {
-      "type": "tide:found_in",
-      "biomes": [
-        "#exile_wilderness:sky_isles"
-      ]
-    },
-    {
       "type": "tide:dimension",
       "dimensions": [
         "exile_wilderness:welkin"
+      ]
+    },
+    {
+      "type": "tide:exact_biome",
+      "biomes": [
+        "#exile_wilderness:sky_isles"
       ]
     },
     {

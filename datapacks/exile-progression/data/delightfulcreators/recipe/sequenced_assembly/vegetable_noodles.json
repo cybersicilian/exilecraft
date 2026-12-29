@@ -1,0 +1,101 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "delightfulcreators"
+    }
+  ],
+  "ingredient": {
+    "item": "delightfulcreators:incomplete_pasta_dish"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "farmersdelight:vegetable_noodles"
+    }
+  ],
+  "sequence": [
+    {
+      "ingredients": [
+        {
+          "item": "delightfulcreators:incomplete_vegetable_noodles"
+        },
+        {
+          "tag": "c:crops/carrot"
+        }
+      ],
+      "results": [
+        {
+          "id": "delightfulcreators:incomplete_vegetable_noodles"
+        }
+      ],
+      "type": "create:deploying"
+    },
+    {
+      "ingredients": [
+        {
+          "item": "delightfulcreators:incomplete_vegetable_noodles"
+        },
+        {
+          "tag": "c:foods/leafy_green"
+        }
+      ],
+      "results": [
+        {
+          "id": "delightfulcreators:incomplete_vegetable_noodles"
+        }
+      ],
+      "type": "create:deploying"
+    },
+    {
+      "ingredients": [
+        {
+          "item": "delightfulcreators:incomplete_vegetable_noodles"
+        },
+        {
+          "base": {
+            "tag": "c:foods/vegetable"
+          },
+          "subtracted": {
+            "item": "minecraft:melon_slice"
+          },
+          "type": "neoforge:difference"
+        }
+      ],
+      "results": [
+        {
+          "id": "delightfulcreators:incomplete_vegetable_noodles"
+        }
+      ],
+      "type": "create:deploying"
+    },
+    {
+      "ingredients": [
+        {
+          "item": "delightfulcreators:incomplete_vegetable_noodles"
+        },
+        {
+          "tag": "c:mushrooms"
+        }
+      ],
+      "results": [
+        {
+          "id": "delightfulcreators:incomplete_vegetable_noodles"
+        }
+      ],
+      "type": "create:deploying"
+    }
+  ],
+  "transitional_item": {
+    "id": "delightfulcreators:incomplete_vegetable_noodles"
+  },
+  "type": "create:sequenced_assembly"
+}

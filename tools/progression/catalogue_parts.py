@@ -119,7 +119,34 @@ def finish_group(mod, part):
     return None
 
 
+def gear_finishes():
+    """Only pair finishes that share both a footprint and a shaft connection."""
+    for slug, namespace, pairs in (
+        ("gears-n-kinetics", "gnkinetics", (
+            ("tiny_cogwheel", "tiny_brass_gear"),
+            ("shaftless_tiny_cogwheel", "shaftless_tiny_brass_gear"),
+            ("shaftless_cogwheel", "shaftless_brass_gear"),
+            ("shaftless_large_cogwheel", "shaftless_large_brass_gear"),
+            ("hollow_cogwheel", "hollow_brass_gear"),
+            ("hollow_large_cogwheel", "hollow_large_brass_gear"),
+            ("cogstone", "industrial_gear"),
+            ("shaftless_cogstone", "shaftless_industrial_gear"),
+        )),
+        ("create-bits-n-bobs", "bits_n_bobs", (
+            ("andesite_encased_flanged_cogwheel", "brass_encased_flanged_cogwheel"),
+            ("andesite_encased_large_flanged_cogwheel", "brass_encased_large_flanged_cogwheel"),
+        )),
+    ):
+        available = models(slug, namespace)
+        for base, finish in pairs:
+            for part in (base, finish):
+                if part not in available:
+                    raise ValueError(f"Missing gear model {namespace}:{part}")
+                yield f"{namespace}:{part}", "kinetics/" + base
+
+
 def parts():
+    yield from gear_finishes()
     for (slug, mod), shapes in SHAPES.items():
         for part in sorted(models(slug, mod)):
             if part.startswith(('base_', 'creative_')):

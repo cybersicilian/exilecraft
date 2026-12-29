@@ -131,7 +131,7 @@ public final class CritterBaitGameTest {
     }
 
     /** A Tide stone rod holding {@code bait} (Tide's bait component, by reflection: Core names no Tide class). */
-    private static ItemStack rod(List<ItemStack> bait) throws ReflectiveOperationException {
+    static ItemStack rod(List<ItemStack> bait) throws ReflectiveOperationException {
         ItemStack rod = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("tide", "stone_fishing_rod")));
         rod.set(baitType(), Class.forName("com.li64.tide.data.rods.BaitContents").getConstructor(List.class).newInstance(bait));
         return rod;

@@ -12,7 +12,7 @@
   "type": "create:emptying",
   "ingredients": [
     {
-      "item": "createcafe:vanilla_milk_tea"
+      "item": "createcafe:grapefruit_milk_tea"
     }
   ],
   "results": [
@@ -21,7 +21,7 @@
     },
     {
       "amount": 250,
-      "id": "createcafe:vanilla_tea"
+      "id": "createcafe:grapefruit_tea"
     }
   ]
 }

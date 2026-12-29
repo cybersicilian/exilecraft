@@ -1,0 +1,79 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "delightfulcreators"
+    }
+  ],
+  "ingredient": {
+    "tag": "c:foods/bread"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "farmersdelight:mutton_wrap"
+    }
+  ],
+  "sequence": [
+    {
+      "ingredients": [
+        {
+          "item": "delightfulcreators:incomplete_mutton_wrap"
+        },
+        {
+          "tag": "c:foods/cooked_mutton"
+        }
+      ],
+      "results": [
+        {
+          "id": "delightfulcreators:incomplete_mutton_wrap"
+        }
+      ],
+      "type": "create:deploying"
+    },
+    {
+      "ingredients": [
+        {
+          "item": "delightfulcreators:incomplete_mutton_wrap"
+        },
+        {
+          "tag": "c:foods/leafy_green"
+        }
+      ],
+      "results": [
+        {
+          "id": "delightfulcreators:incomplete_mutton_wrap"
+        }
+      ],
+      "type": "create:deploying"
+    },
+    {
+      "ingredients": [
+        {
+          "item": "delightfulcreators:incomplete_mutton_wrap"
+        },
+        {
+          "tag": "c:crops/onion"
+        }
+      ],
+      "results": [
+        {
+          "id": "delightfulcreators:incomplete_mutton_wrap"
+        }
+      ],
+      "type": "create:deploying"
+    }
+  ],
+  "transitional_item": {
+    "id": "delightfulcreators:incomplete_mutton_wrap"
+  },
+  "type": "create:sequenced_assembly"
+}

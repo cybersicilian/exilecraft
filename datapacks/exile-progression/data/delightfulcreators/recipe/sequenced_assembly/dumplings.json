@@ -1,7 +1,21 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "delightfulcreators"
+    }
+  ],
   "type": "create:sequenced_assembly",
   "ingredient": {
-    "tag": "c:foods/dough/wheat"
+    "tag": "c:foods/dough"
   },
   "loops": 1,
   "results": [
@@ -63,7 +77,7 @@
           "item": "delightfulcreators:incomplete_dumplings"
         },
         {
-          "tag": "c:foods/cabbage"
+          "tag": "c:crops/cabbage"
         }
       ],
       "results": [

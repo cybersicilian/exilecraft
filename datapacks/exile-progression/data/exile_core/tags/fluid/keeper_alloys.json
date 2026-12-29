@@ -1,0 +1,28 @@
+{
+  "values": [
+    {
+      "id": "exile_tinkers:molten_titanium_alloy",
+      "required": false
+    },
+    {
+      "id": "tconstruct:molten_cinderslime",
+      "required": false
+    },
+    {
+      "id": "tconstruct:molten_hepatizon",
+      "required": false
+    },
+    {
+      "id": "tconstruct:molten_manyullyn",
+      "required": false
+    },
+    {
+      "id": "tconstruct:molten_netherite",
+      "required": false
+    },
+    {
+      "id": "tconstruct:molten_queens_slime",
+      "required": false
+    }
+  ]
+}

@@ -60,6 +60,11 @@ from something and feeds something, or says why it doesn't.
 - A `part`, `material`, `fluid` or `power` link from a later act than the consumer's is an error, unless the link has
   `"optional": true`: a later source feeding something that already works without it (drilled ore into Act 1 crushing).
 
+- On a part link, use "recipe" with "items" set to [input ID, result ID] when the exact recipe matters.
+  This checks both ends even when a worktable applies a modifier instead of producing another item.
+  For an assembly plan or clay casting table, use "prefab" or "mould" with the data filename without its
+  extension. In-house parts need an explicit route or an item pair to avoid matching an unrelated recipe.
+
 ## Canonical subsystem ids
 
 Use these when you link to a hub; the family that owns the mod uses the same ids.

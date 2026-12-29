@@ -230,6 +230,8 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.startsWith(TANKS)) return loaded("betterfishtanks", "1.4.2");
         if (mixinClassName.startsWith(BREWERY)) return loaded("brewery") && loaded("brewinandchewin");
         if (mixinClassName.startsWith(CIF)) return loaded("create_integrated_farming");
+        if (mixinClassName.equals(CREATE + "HorseCrankMixin"))
+            return loaded("createhorsepower", "1.21.1-1.1.0") && loaded("create");
         if (mixinClassName.startsWith(CREATE)) return loaded("create");
         if (mixinClassName.startsWith(IRONS)) return loaded("irons_spellbooks");
         if (MENU_SCREENS.equals(mixinClassName))

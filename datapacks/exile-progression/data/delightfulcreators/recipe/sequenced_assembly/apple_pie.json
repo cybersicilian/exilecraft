@@ -1,0 +1,159 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "delightfulcreators"
+    }
+  ],
+  "ingredient": {
+    "item": "farmersdelight:pie_crust"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "farmersdelight:apple_pie"
+    }
+  ],
+  "sequence": [
+    {
+      "ingredients": [
+        {
+          "item": "delightfulcreators:incomplete_apple_pie"
+        },
+        {
+          "item": "minecraft:apple"
+        }
+      ],
+      "results": [
+        {
+          "id": "delightfulcreators:incomplete_apple_pie"
+        }
+      ],
+      "type": "create:deploying"
+    },
+    {
+      "ingredients": [
+        {
+          "item": "delightfulcreators:incomplete_apple_pie"
+        },
+        {
+          "item": "minecraft:apple"
+        }
+      ],
+      "results": [
+        {
+          "id": "delightfulcreators:incomplete_apple_pie"
+        }
+      ],
+      "type": "create:deploying"
+    },
+    {
+      "ingredients": [
+        {
+          "item": "delightfulcreators:incomplete_apple_pie"
+        },
+        {
+          "item": "minecraft:apple"
+        }
+      ],
+      "results": [
+        {
+          "id": "delightfulcreators:incomplete_apple_pie"
+        }
+      ],
+      "type": "create:deploying"
+    },
+    {
+      "ingredients": [
+        {
+          "item": "delightfulcreators:incomplete_apple_pie"
+        },
+        {
+          "item": "create:wheat_flour"
+        }
+      ],
+      "results": [
+        {
+          "id": "delightfulcreators:incomplete_apple_pie"
+        }
+      ],
+      "type": "create:deploying"
+    },
+    {
+      "ingredients": [
+        {
+          "item": "delightfulcreators:incomplete_apple_pie"
+        },
+        {
+          "item": "create:wheat_flour"
+        }
+      ],
+      "results": [
+        {
+          "id": "delightfulcreators:incomplete_apple_pie"
+        }
+      ],
+      "type": "create:deploying"
+    },
+    {
+      "ingredients": [
+        {
+          "item": "delightfulcreators:incomplete_apple_pie"
+        },
+        {
+          "item": "create:wheat_flour"
+        }
+      ],
+      "results": [
+        {
+          "id": "delightfulcreators:incomplete_apple_pie"
+        }
+      ],
+      "type": "create:deploying"
+    },
+    {
+      "ingredients": [
+        {
+          "item": "delightfulcreators:incomplete_apple_pie"
+        },
+        {
+          "tag": "exile_core:sweeteners"
+        }
+      ],
+      "results": [
+        {
+          "id": "delightfulcreators:incomplete_apple_pie"
+        }
+      ],
+      "type": "create:deploying"
+    },
+    {
+      "ingredients": [
+        {
+          "item": "delightfulcreators:incomplete_apple_pie"
+        },
+        {
+          "tag": "exile_core:sweeteners"
+        }
+      ],
+      "results": [
+        {
+          "id": "delightfulcreators:incomplete_apple_pie"
+        }
+      ],
+      "type": "create:deploying"
+    }
+  ],
+  "transitional_item": {
+    "id": "delightfulcreators:incomplete_apple_pie"
+  },
+  "type": "create:sequenced_assembly"
+}

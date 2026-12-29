@@ -1,0 +1,65 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "delightfulcreators"
+    }
+  ],
+  "ingredient": {
+    "item": "delightfulcreators:incomplete_pasta_dish"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "farmersdelight:pasta_with_mutton_chop"
+    }
+  ],
+  "sequence": [
+    {
+      "ingredients": [
+        {
+          "item": "delightfulcreators:incomplete_pasta_with_mutton_chop"
+        },
+        {
+          "tag": "c:foods/cooked_mutton"
+        }
+      ],
+      "results": [
+        {
+          "id": "delightfulcreators:incomplete_pasta_with_mutton_chop"
+        }
+      ],
+      "type": "create:deploying"
+    },
+    {
+      "ingredients": [
+        {
+          "item": "delightfulcreators:incomplete_pasta_with_mutton_chop"
+        },
+        {
+          "type": "neoforge:single",
+          "fluid": "delightfulcreators:tomato_sauce",
+          "amount": 333
+        }
+      ],
+      "results": [
+        {
+          "id": "delightfulcreators:incomplete_pasta_with_mutton_chop"
+        }
+      ],
+      "type": "create:filling"
+    }
+  ],
+  "transitional_item": {
+    "id": "delightfulcreators:incomplete_pasta_with_mutton_chop"
+  },
+  "type": "create:sequenced_assembly"
+}

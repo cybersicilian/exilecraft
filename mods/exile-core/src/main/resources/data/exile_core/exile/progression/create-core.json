@@ -14550,8 +14550,8 @@
     },
     {
       "id": "gnkinetics:planetary_gear_struct",
-      "act": 1,
-      "change": "keep"
+      "act": 2,
+      "change": "hide"
     },
     {
       "id": "gnkinetics:ring_gear",
@@ -14563,8 +14563,8 @@
     },
     {
       "id": "gnkinetics:ring_gear_struct",
-      "act": 1,
-      "change": "keep"
+      "act": 2,
+      "change": "hide"
     },
     {
       "id": "gnkinetics:shaftless_andesite_cogwheel",
@@ -15405,34 +15405,22 @@
     {
       "id": "petrolsparts:andesite_encased_corner_shaft",
       "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:workbench"
+      "change": "hide"
     },
     {
       "id": "petrolsparts:andesite_encased_separate_shaft_halves_assemblage",
       "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:workbench"
+      "change": "hide"
     },
     {
       "id": "petrolsparts:andesite_encased_single_shaft_assemblage",
       "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:workbench"
+      "change": "hide"
     },
     {
       "id": "petrolsparts:andesite_encased_straight_corner_shaft",
       "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:workbench"
+      "change": "hide"
     },
     {
       "id": "petrolsparts:assemblage",
@@ -15453,82 +15441,82 @@
     {
       "id": "petrolsparts:bevel_cogwheel/diagonal/dual",
       "act": 1,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "petrolsparts:bevel_cogwheel/diagonal/encased/dual/andesite",
       "act": 1,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "petrolsparts:bevel_cogwheel/diagonal/encased/dual/brass",
       "act": 1,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "petrolsparts:bevel_cogwheel/diagonal/encased/single/andesite",
       "act": 1,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "petrolsparts:bevel_cogwheel/diagonal/encased/single/brass",
       "act": 1,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "petrolsparts:bevel_cogwheel/diagonal/single",
       "act": 1,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "petrolsparts:bevel_cogwheel/orthogonal/corner",
       "act": 1,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "petrolsparts:bevel_cogwheel/orthogonal/corner_and_shaft",
       "act": 1,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "petrolsparts:bevel_cogwheel/orthogonal/four",
       "act": 1,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "petrolsparts:bevel_cogwheel/orthogonal/four_and_shaft",
       "act": 1,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "petrolsparts:bevel_cogwheel/orthogonal/opposite",
       "act": 1,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "petrolsparts:bevel_cogwheel/orthogonal/opposite_and_shaft",
       "act": 1,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "petrolsparts:bevel_cogwheel/orthogonal/single_and_shaft",
       "act": 1,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "petrolsparts:bevel_cogwheel/orthogonal/single_axis",
       "act": 1,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "petrolsparts:bevel_cogwheel/orthogonal/three",
       "act": 1,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "petrolsparts:bevel_cogwheel/orthogonal/three_and_shaft",
       "act": 1,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "petrolsparts:brass_depot",
@@ -15554,34 +15542,22 @@
     {
       "id": "petrolsparts:brass_encased_corner_shaft",
       "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:workbench"
+      "change": "hide"
     },
     {
       "id": "petrolsparts:brass_encased_separate_shaft_halves_assemblage",
       "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:workbench"
+      "change": "hide"
     },
     {
       "id": "petrolsparts:brass_encased_single_shaft_assemblage",
       "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:workbench"
+      "change": "hide"
     },
     {
       "id": "petrolsparts:brass_encased_straight_corner_shaft",
       "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:workbench"
+      "change": "hide"
     },
     {
       "id": "petrolsparts:coaxial_cogwheel",
@@ -15594,10 +15570,7 @@
     {
       "id": "petrolsparts:coaxial_gear",
       "act": 2,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 10,
-      "station": "exile:workbench"
+      "change": "hide"
     },
     {
       "id": "petrolsparts:colossal_cogwheel",
@@ -15658,10 +15631,7 @@
     {
       "id": "petrolsparts:large_coaxial_gear",
       "act": 2,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 10,
-      "station": "exile:workbench"
+      "change": "hide"
     },
     {
       "id": "petrolsparts:large_shaftless_cogwheel",
@@ -15708,10 +15678,7 @@
     {
       "id": "petrolsparts:separate_shaft_halves_assemblage",
       "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:workbench"
+      "change": "hide"
     },
     {
       "id": "petrolsparts:shaft_half",
@@ -15729,18 +15696,12 @@
     {
       "id": "petrolsparts:single_shaft_assemblage",
       "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:workbench"
+      "change": "hide"
     },
     {
       "id": "petrolsparts:straight_corner_shaft",
       "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:workbench"
+      "change": "hide"
     }
   ]
 }

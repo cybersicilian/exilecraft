@@ -2325,77 +2325,77 @@
   },
   "goety:dark_altar": {
     "recipe": "goety:dark_altar",
-    "hint": "Place a Shade Reliquary between two blocks of Shade Stone. Set an emerald over each outer block.",
+    "hint": "At the Arcana Bench, set a Ritual Pedestal between two blocks of Shade Stone. Set an Awakened Emerald over each outer block.",
     "choose": [
       "goety:shade_stone"
     ]
   },
   "goety:dark_altar_blackstone": {
     "recipe": "goety:dark_altar_blackstone",
-    "hint": "Place a Shade Reliquary between two blocks of Blackstone. Set an emerald over each outer block.",
+    "hint": "At the Arcana Bench, set a Ritual Pedestal between two blocks of Blackstone. Set an Awakened Emerald over each outer block.",
     "choose": [
       "minecraft:blackstone"
     ]
   },
   "goety:dark_altar_crypt_stone": {
     "recipe": "goety:dark_altar_crypt_stone",
-    "hint": "Place a Shade Reliquary between two blocks of Crypt Bricks. Set an emerald over each outer block.",
+    "hint": "At the Arcana Bench, set a Ritual Pedestal between two blocks of Crypt Bricks. Set an Awakened Emerald over each outer block.",
     "choose": [
       "goety:crypt_bricks"
     ]
   },
   "goety:dark_altar_deepslate": {
     "recipe": "goety:dark_altar_deepslate",
-    "hint": "Place a Shade Reliquary between two blocks of Deepslate Bricks. Set an emerald over each outer block.",
+    "hint": "At the Arcana Bench, set a Ritual Pedestal between two blocks of Deepslate Bricks. Set an Awakened Emerald over each outer block.",
     "choose": [
       "minecraft:deepslate_bricks"
     ]
   },
   "goety:dark_altar_end_stone": {
     "recipe": "goety:dark_altar_end_stone",
-    "hint": "Place a Shade Reliquary between two blocks of End Stone Bricks. Set an emerald over each outer block.",
+    "hint": "At the Arcana Bench, set a Ritual Pedestal between two blocks of End Stone Bricks. Set an Awakened Emerald over each outer block.",
     "choose": [
       "minecraft:end_stone_bricks"
     ]
   },
   "goety:dark_altar_highrock": {
     "recipe": "goety:dark_altar_highrock",
-    "hint": "Place a Shade Reliquary between two blocks of Highrock. Set an emerald over each outer block.",
+    "hint": "At the Arcana Bench, set a Ritual Pedestal between two blocks of Highrock. Set an Awakened Emerald over each outer block.",
     "choose": [
       "goety:highrock"
     ]
   },
   "goety:dark_altar_marble": {
     "recipe": "goety:dark_altar_marble",
-    "hint": "Place a Shade Reliquary between two blocks of Marble. Set an emerald over each outer block.",
+    "hint": "At the Arcana Bench, set a Ritual Pedestal between two blocks of Marble. Set an Awakened Emerald over each outer block.",
     "choose": [
       "goety:marble"
     ]
   },
   "goety:dark_altar_nether_brick": {
     "recipe": "goety:dark_altar_nether_brick",
-    "hint": "Place a Shade Reliquary between two blocks of Nether Bricks. Set an emerald over each outer block.",
+    "hint": "At the Arcana Bench, set a Ritual Pedestal between two blocks of Nether Bricks. Set an Awakened Emerald over each outer block.",
     "choose": [
       "minecraft:nether_bricks"
     ]
   },
   "goety:dark_altar_ominous_stone": {
     "recipe": "goety:dark_altar_ominous_stone",
-    "hint": "Place a Shade Reliquary between two blocks of Ominous Stone. Set an emerald over each outer block.",
+    "hint": "At the Arcana Bench, set a Ritual Pedestal between two blocks of Ominous Stone. Set an Awakened Emerald over each outer block.",
     "choose": [
       "goety:ominous_stone"
     ]
   },
   "goety:dark_altar_prismarine": {
     "recipe": "goety:dark_altar_prismarine",
-    "hint": "Place a Shade Reliquary between two blocks of Prismarine Bricks. Set an emerald over each outer block.",
+    "hint": "At the Arcana Bench, set a Ritual Pedestal between two blocks of Prismarine Bricks. Set an Awakened Emerald over each outer block.",
     "choose": [
       "minecraft:prismarine_bricks"
     ]
   },
   "goety:dark_altar_stone": {
     "recipe": "goety:dark_altar_stone",
-    "hint": "Place a Shade Reliquary between two blocks of Stone. Set an emerald over each outer block.",
+    "hint": "At the Arcana Bench, set a Ritual Pedestal between two blocks of Stone. Set an Awakened Emerald over each outer block.",
     "choose": [
       "minecraft:stone"
     ]
@@ -2424,7 +2424,7 @@
   },
   "goety:pedestal": {
     "recipe": "goety:pedestal",
-    "hint": "Make a column of two Shade Stone Slabs with a full Shade Stone block in the middle."
+    "hint": "At the Arcana Bench, stack a Shade Stone block between two Shade Stone Slabs."
   },
   "goety:shade_stone": {
     "action": "find",

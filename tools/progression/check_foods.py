@@ -100,6 +100,40 @@ def load_intermediates():
     return json.load(open(INTERMEDIATES, encoding="utf-8"))
 
 
+def heated_batch(pack, recipe):
+    """Only count a live, multi-input preparation. A drain is never a source."""
+    if (recipe.get("type") != "create:mixing" or recipe.get("heat_requirement") not in ("heated", "superheated")
+            or len(recipe.get("ingredients", [])) < 2):
+        return False
+    import world as W
+    conditions = []
+    for c in recipe.get("neoforge:conditions", []):
+        if c.get("type") == "neoforge:not" and c.get("value", {}).get("type") == "neoforge:tag_empty":
+            ids = pack.resolve(W.tag_key(c["value"]["tag"]))
+            # Conditions run on the loaded tag. The ingredient may already
+            # have been rewritten from its old tag to a replacement item.
+            if not ids:
+                return False
+        else:
+            conditions.append(c)
+    for ingredient in recipe.get("ingredients", []):
+        if isinstance(ingredient, dict) and "amount" not in ingredient:
+            slots = W.recipe_io({"ingredients": [ingredient]}, pack)[1]
+            if slots and not any(pack.last.get(i, {}).get("change") not in build.HIDDEN for _, ids in slots for i in ids):
+                return False
+    return pack.enabled({**recipe, "neoforge:conditions": conditions})
+
+
+def serves_batch(recipe, prepared):
+    """An exact fluid serving can come from a keg or a spout."""
+    if recipe.get("type") == "brewinandchewin:keg_pouring":
+        return recipe.get("fluid", {}).get("id") in prepared
+    if recipe.get("type") == "create:filling":
+        return any(isinstance(i, dict) and i.get("amount", 0) > 0 and i.get("fluid") in prepared
+                   for i in recipe.get("ingredients", []))
+    return False
+
+
 def check_intermediates(foods, kitchen, ids, world, spec, last):
     """(errors, warnings) for complex dishes made with no intermediate (see the module docstring)."""
     errs, warns = [], []
@@ -147,10 +181,7 @@ def check_intermediates(foods, kitchen, ids, world, spec, last):
         # A pour is a serving of an already prepared liquid. Only accept a live,
         # heated mixing recipe with multiple inputs, never emptying the drink back.
         prepared_fluids = {out["id"] for rid, recipe in world.recipes.items()
-                           if rid not in world.disabled and world.possible(recipe)
-                           and recipe.get("type") == "create:mixing"
-                           and recipe.get("heat_requirement") in ("heated", "superheated")
-                           and len(recipe.get("ingredients", [])) >= 2
+                           if rid not in world.disabled and isinstance(recipe, dict) and heated_batch(world, recipe)
                            for out in recipe.get("results", [])
                            if isinstance(out, dict) and out.get("amount", 0) > 0 and "id" in out}
         complex_ = {i for i, v in foods.items() if v.get("tier") == "complex"}
@@ -161,8 +192,7 @@ def check_intermediates(foods, kitchen, ids, world, spec, last):
             if not complex_ & set(outs):
                 continue
             seen.add(rid)
-            if (j.get("type") == "brewinandchewin:keg_pouring"
-                    and j.get("fluid", {}).get("id") in prepared_fluids):
+            if serves_batch(j, prepared_fluids):
                 if rid in exempt:
                     warns.append(f"{rid}: prepared fluid now tracked, remove it from kitchen_intermediates.json")
                 continue

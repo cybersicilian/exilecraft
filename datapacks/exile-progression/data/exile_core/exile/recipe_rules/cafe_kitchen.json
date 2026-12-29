@@ -1,0 +1,23 @@
+{
+  "_comment": "Each retained mixer accepts every available fruit for its flavour. Whole and cut avocado use separate inputs.",
+  "remove": [
+    "createcafe:mixing/banana_tea_mixing",
+    "createcafe:mixing/blackberry_tea_mixing",
+    "createcafe:mixing/blueberries_tea_mixing2",
+    "createcafe:mixing/blueberry_tea_mixing2",
+    "createcafe:mixing/durian_tea_mixing",
+    "createcafe:mixing/fig_tea_mixing",
+    "createcafe:mixing/kiwi_tea_mixing",
+    "createcafe:mixing/lemon_tea_mixing",
+    "createcafe:mixing/lychee_tea_mixing",
+    "createcafe:mixing/mango_tea_mixing",
+    "createcafe:mixing/orange_tea_mixing",
+    "createcafe:mixing/peach_tea_mixing",
+    "createcafe:mixing/persimmon_tea_mixing",
+    "createcafe:mixing/pineapple_tea_mixing",
+    "createcafe:mixing/raspberries_tea_mixing2",
+    "createcafe:mixing/raspberry_tea_mixing",
+    "createcafe:mixing/strawberry_tea_mixing",
+    "createcafe:mixing/strawberry_tea_mixing2"
+  ]
+}

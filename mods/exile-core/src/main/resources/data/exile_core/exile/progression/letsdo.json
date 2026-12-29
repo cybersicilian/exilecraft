@@ -13890,11 +13890,8 @@
     },
     {
       "id": "lilis_lucky_lures:cooked_cod_meal",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "lilis_lucky_lures:dynamite",
@@ -13961,11 +13958,8 @@
     },
     {
       "id": "lilis_lucky_lures:grilled_tropical_fish",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "lilis_lucky_lures:hanging_frame",
@@ -13989,11 +13983,8 @@
     },
     {
       "id": "lilis_lucky_lures:puffer_plater",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "lilis_lucky_lures:redstone_coil",
@@ -14007,11 +13998,8 @@
     },
     {
       "id": "lilis_lucky_lures:salmon_rolls",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "lilis_lucky_lures:soaked_bag",
@@ -14025,27 +14013,18 @@
     },
     {
       "id": "lilis_lucky_lures:uncooked_cod_meal",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "lilis_lucky_lures:uncooked_puffer_plater",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "lilis_lucky_lures:uncooked_tropical_fish",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "lilis_pottery:amphore",

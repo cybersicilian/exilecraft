@@ -3,7 +3,9 @@ package com.cybersicilian.exile_core.fishing;
 import com.cybersicilian.exile.rules.FishingRules;
 import com.cybersicilian.exile_core.compat.cif.TrapWater;
 import com.cybersicilian.exile_core.skills.ExileSkills;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.function.BiFunction;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import javax.annotation.Nullable;
@@ -40,7 +42,14 @@ public final class NightLines {
     public static final TagKey<Item> RODS = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("tide", "casts_tide_hook"));
     private static Function<LootParams, List<ItemStack>> roller = p -> List.of();
 
+    private static BiFunction<LootParams, Consumer<ItemStack>, List<ItemStack>> lineRoller = (p, returns) -> roll(p);
+
     private NightLines() {}
+
+    /** A holder receives spent bait containers locally, even when its setter is far away. */
+    public static Consumer<BiFunction<LootParams, Consumer<ItemStack>, List<ItemStack>>> lineSink() {
+        return r -> lineRoller = r;
+    }
 
     /** What Core sends Tide: a sink that keeps Tide's roller. */
     public static Consumer<Function<LootParams, List<ItemStack>>> sink() {
@@ -78,10 +87,14 @@ public final class NightLines {
                 .withParameter(LootContextParams.TOOL, rod)
                 .withParameter(LootContextParams.THIS_ENTITY, setter)
                 .create(LootContextParamSets.FISHING);
-        List<ItemStack> caught = roller.apply(params);
+        List<ItemStack> returned = new ArrayList<>();
+        List<ItemStack> caught = lineRoller.apply(params, returned::add);
         if (caught.isEmpty()) return caught;
         TrapWater.take(level, water);
         rod.hurtAndBreak(1, level, setter, item -> {});
-        return caught;
+        if (returned.isEmpty()) return caught;
+        List<ItemStack> haul = new ArrayList<>(caught);
+        haul.addAll(returned);
+        return haul;
     }
 }

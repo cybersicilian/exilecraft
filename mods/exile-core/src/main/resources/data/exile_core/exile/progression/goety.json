@@ -282,7 +282,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:black_beast_cursed_armor",
@@ -489,7 +489,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:bone_shard",
@@ -550,10 +550,7 @@
     {
       "id": "goety:bouldering_focus",
       "act": 5,
-      "change": "keep",
-      "skill": "summoning",
-      "level": 30,
-      "station": "goety:dark_altar"
+      "change": "hide"
     },
     {
       "id": "goety:bouncy_bubble_focus",
@@ -663,7 +660,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:bygone_scroll",
@@ -742,7 +739,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:chill_fabric",
@@ -755,7 +752,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:chipped_dark_anvil",
@@ -1245,7 +1242,7 @@
       "change": "keep",
       "skill": "summoning",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:command_horn",
@@ -1532,7 +1529,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:crag_brick_slab",
@@ -1949,7 +1946,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:cyclone_focus",
@@ -1970,7 +1967,7 @@
       "change": "keep",
       "skill": "summoning",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:dark_altar_blackstone",
@@ -1978,7 +1975,7 @@
       "change": "keep",
       "skill": "summoning",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:dark_altar_crypt_stone",
@@ -1986,7 +1983,7 @@
       "change": "keep",
       "skill": "summoning",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:dark_altar_deepslate",
@@ -1994,7 +1991,7 @@
       "change": "keep",
       "skill": "summoning",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:dark_altar_end_stone",
@@ -2002,7 +1999,7 @@
       "change": "keep",
       "skill": "summoning",
       "level": 55,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:dark_altar_highrock",
@@ -2010,7 +2007,7 @@
       "change": "keep",
       "skill": "summoning",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:dark_altar_marble",
@@ -2018,7 +2015,7 @@
       "change": "keep",
       "skill": "summoning",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:dark_altar_nether_brick",
@@ -2026,7 +2023,7 @@
       "change": "keep",
       "skill": "summoning",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:dark_altar_ominous_stone",
@@ -2034,7 +2031,7 @@
       "change": "keep",
       "skill": "summoning",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:dark_altar_prismarine",
@@ -2042,7 +2039,7 @@
       "change": "keep",
       "skill": "summoning",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:dark_altar_stone",
@@ -2050,7 +2047,7 @@
       "change": "keep",
       "skill": "summoning",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:dark_anvil",
@@ -2178,7 +2175,7 @@
       "change": "keep",
       "skill": "summoning",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:dark_wolf_armor",
@@ -2450,7 +2447,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:ectoplasm",
@@ -2473,7 +2470,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:empty_focus",
@@ -2481,7 +2478,7 @@
       "change": "keep",
       "skill": "summoning",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:empty_soul_jar",
@@ -3022,7 +3019,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:fireball_focus",
@@ -3030,7 +3027,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:firethorn",
@@ -3091,7 +3088,8 @@
     {
       "id": "goety:focus_bag",
       "act": 5,
-      "change": "keep"
+      "change": "keep",
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:focus_pack",
@@ -3144,7 +3142,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:frost_crown",
@@ -3294,7 +3292,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:gnasher_spawn_egg",
@@ -4122,7 +4120,7 @@
       "change": "keep",
       "skill": "summoning",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:hurricane_core",
@@ -4165,7 +4163,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:ice_storm_focus",
@@ -4204,7 +4202,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:ill_bomb",
@@ -4217,7 +4215,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:illusion_focus",
@@ -4321,7 +4319,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:iron_ice_axe",
@@ -4783,7 +4781,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:maverick_servant_spawn_egg",
@@ -4832,7 +4830,7 @@
       "change": "keep",
       "skill": "summoning",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:mistral_scroll",
@@ -5499,7 +5497,7 @@
       "change": "keep",
       "skill": "summoning",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:pedestal_blackstone",
@@ -5507,7 +5505,7 @@
       "change": "keep",
       "skill": "summoning",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:pedestal_crypt_stone",
@@ -5515,7 +5513,7 @@
       "change": "keep",
       "skill": "summoning",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:pedestal_deepslate",
@@ -5523,7 +5521,7 @@
       "change": "keep",
       "skill": "summoning",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:pedestal_dummy",
@@ -5536,7 +5534,7 @@
       "change": "keep",
       "skill": "summoning",
       "level": 55,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:pedestal_highrock",
@@ -5544,7 +5542,7 @@
       "change": "keep",
       "skill": "summoning",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:pedestal_marble",
@@ -5552,7 +5550,7 @@
       "change": "keep",
       "skill": "summoning",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:pedestal_nether_brick",
@@ -5560,7 +5558,7 @@
       "change": "keep",
       "skill": "summoning",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:pedestal_ominous_stone",
@@ -5568,7 +5566,7 @@
       "change": "keep",
       "skill": "summoning",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:pedestal_prismarine",
@@ -5576,7 +5574,7 @@
       "change": "keep",
       "skill": "summoning",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:pedestal_stone",
@@ -5584,7 +5582,7 @@
       "change": "keep",
       "skill": "summoning",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:pendant_of_hunger",
@@ -5930,7 +5928,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:poison_quill_seed",
@@ -6139,7 +6137,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:prisoner_spawn_egg",
@@ -6152,7 +6150,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:pure_unholy_blood",
@@ -6183,7 +6181,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:quick_growing_kelp_spawn_egg",
@@ -6510,7 +6508,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:rotten_boat",
@@ -6752,7 +6750,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:sculk_converter",
@@ -6852,7 +6850,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:shade_brazier",
@@ -7081,7 +7079,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:shockwave_focus",
@@ -7097,7 +7095,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:shriek_obelisk",
@@ -7469,7 +7467,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:smooth_end_basalt_bricks",
@@ -8102,7 +8100,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:soul_candlestick",
@@ -8173,7 +8171,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:soul_mender",
@@ -8254,7 +8252,7 @@
       "change": "keep",
       "skill": "summoning",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:sprite_spawn_egg",
@@ -8282,7 +8280,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:steep_button",
@@ -8582,7 +8580,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:swarm_focus",
@@ -8590,14 +8588,14 @@
       "change": "keep",
       "skill": "summoning",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:sword_focus",
-      "act": 5,
+      "act": 6,
       "change": "keep",
       "skill": "channeling",
-      "level": 30,
+      "level": 38,
       "station": "ars_nouveau:enchanting_apparatus"
     },
     {
@@ -8644,7 +8642,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:telekinesis_focus",
@@ -8698,7 +8696,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 38,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:thunderstorm_focus",
@@ -8920,7 +8918,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:vanguard_focus",
@@ -9268,7 +9266,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:water_whip_focus",
@@ -9276,7 +9274,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:wavewhisperer_spawn_egg",
@@ -9441,7 +9439,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "exile:arcana_bench"
     },
     {
       "id": "goety:wind_blower",

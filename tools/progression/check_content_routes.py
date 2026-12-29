@@ -85,7 +85,7 @@ def checks(index):
             yield f"{fruit} cobbler lacks its prepared filling"
         if foods[cobbler]["tier"] != "complex" or foods[pie]["tier"] == "complex":
             yield f"{fruit} preparations no longer distinguish the extra work"
-    for group, minimum in [("iced_coffee", 7), ("milk_tea", 25)]:
+    for group, minimum in [("iced_coffee", 7), ("milk_tea", 36)]:
         members = [i for i, row in foods.items() if i.startswith("createcafe:") and row.get("variety") == group]
         if len(members) < minimum:
             yield f"missing {group} flavours, found {len(members)}"

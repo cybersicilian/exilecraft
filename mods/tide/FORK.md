@@ -209,3 +209,9 @@ treasure loot is overridden there too (`data/tide/loot_table/`, from `tools/fish
     asked only for the baits that were eaten). `ForeignRods.use` casts at `CatchGates.castPower`. Exile Core sends the
     first three from its bait data (`exile/bait`: `draws`, `crates`, `keep`); nothing sends
     `cast_power` today: the four rod kinds it was made for were cut the same day (Ian: one generic rod).
+
+23. **Bait on shared lines (#3751).** One bite uses one share of each bait before the catch event.
+    A tandem hook can draw on what remains. Spent bait returns its container through the same rule
+    on the rod and deep line. The optional IMC message `line_roller` hands a holder a
+    `BiFunction<LootParams, Consumer<ItemStack>, List<ItemStack>>` so empty nets stay with the haul.
+    Only fish enter the catch result. Rodless traps still use `catch_roller` without spending rod bait.

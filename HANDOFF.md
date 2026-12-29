@@ -116,7 +116,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · Amenities #3807** · Seven independent craft pairs in lodges, sheepfolds and settler capitals. Java 21 source probe and pack audit passed. Live verification pending.
 
-**2026-12-29 · [Content review #3751](https://github.com/cybersicilian/exilecraft/issues/3751)** · Nightly .9 includes the combined source pass through regional kitchens. Keep the existing item IDs for saves. Use the [register](http://exo/office/o-ccf1884fa338) for remaining groups and trials. Recheck merged recipes, personal loot, agriculture, travel, catalogue, assets and upgrades in the packaged build with #3798. Do not reapply the candidate.
+**2026-12-29 · [Content Review #3751](https://github.com/cybersicilian/exilecraft/issues/3751)** · .9 source includes kitchens, fishing, gearing, molten metals, Horse Power and spell routes. Keep saves and item IDs. Check casting, stock, fish, food credit, crank clearance and prior [review trials](http://exo/office/o-ccf1884fa338) with #3798. No experimental jar cuts. Do not reapply either patch.
 
 **2026-12-29 · [Skill guides #3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · All 163 Ledger and wiki skill blurbs share the English language file. Check with `python3 -B tools/wiki/test_skill_blurbs.py`. All 33 outstanding bonuses across 31 skills now have gameplay hooks ([#2421](https://github.com/cybersicilian/exilecraft/issues/2421)). Run SkillGainsTest and tools/skills/passives.py --check. Verify the optional mod hooks, menus and synced actions in the combined client and server.
 

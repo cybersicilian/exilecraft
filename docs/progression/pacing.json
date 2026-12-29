@@ -205,7 +205,7 @@
     {
       "id": "second-kitchen",
       "to": 1,
-      "why": "Act 0 cooks on a campfire and in the clay pot. Farm & Charm's plated dishes, Herbal Brews' teas and Lucky Lures' fish meals are the second kitchen, beside Act 1's stove, pot and bakery.",
+      "why": "Act 0 cooks on a campfire and in the clay pot. Farm & Charm's plated dishes, Herbal Brews' teas and Lucky Lures' fish bag are the second kitchen, beside Act 1's stove, pot and bakery.",
       "rows": [
         {"family": "letsdo", "from": [0], "mod": "^(farm_and_charm|herbalbrews|lilis_lucky_lures)$", "station": "^exile:kitchen$"}
       ],

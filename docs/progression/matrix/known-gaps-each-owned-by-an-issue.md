@@ -15,8 +15,8 @@ Recipe links (3 or more recipes) between two placed mods that the matrix doesn't
 | Consumer | Supplier | Recipes | Example parts |
 | --- | --- | --- | --- |
 | pamhc2foodextended | pamhc2crops | 179 | `#c:crops/blackberry`, `#c:crops/broccoli`, `#c:crops/cauliflower`, `#c:crops/celery` |
-| pamhc2foodextended | fruitsdelight | 116 | `#c:crops/fig`, `#c:crops/lemon`, `#c:crops/mango`, `#c:crops/orange` |
-| pamhc2foodextended | farmersdelight | 115 | `#c:crops/onion`, `#c:crops/tomato`, `farmersdelight:chicken_sandwich`, `farmersdelight:fried_egg` |
+| pamhc2foodextended | farmersdelight | 123 | `#c:crops/onion`, `#c:crops/tomato`, `#c:pasta`, `farmersdelight:chicken_sandwich` |
+| pamhc2foodextended | fruitsdelight | 115 | `#c:crops/lemon`, `#c:crops/mango`, `#c:crops/orange`, `#c:crops/peach` |
 | pamhc2foodextended | pamhc2trees | 95 | `#c:citrusfruits`, `#c:crops/apricot`, `#c:crops/grapefruit`, `#c:crops/jackfruit` |
 | pamhc2foodextended | bakery | 63 | `bakery:toast` |
 | pamhc2foodextended | culturaldelights | 57 | `#c:crops/avocado`, `#c:crops/bean`, `#c:crops/cucumber`, `#c:crops/eggplant` |
@@ -25,19 +25,22 @@ Recipe links (3 or more recipes) between two placed mods that the matrix doesn't
 | pamhc2foodextended | farm_and_charm | 44 | `#c:crops/barley`, `#c:crops/corn`, `#c:crops/lettuce`, `#c:crops/oats` |
 | pamhc2foodextended | expandeddelight | 36 | `#c:crops/asparagus`, `#c:crops/chilipepper`, `#c:crops/cinnamon`, `#c:crops/cranberry` |
 | create | bloomingnature | 33 | `bloomingnature:aspen_slab`, `bloomingnature:baobab_slab`, `bloomingnature:cactus_slab`, `bloomingnature:chestnut_slab` |
+| pamhc2foodextended | chemlib | 28 | `#c:salt` |
 | pamhc2foodextended | vinery | 26 | `#c:crops/cherry`, `#c:crops/grape`, `#c:fruits/cherry`, `#c:fruits/grapes` |
 | pamhc2foodcore | rusticdelight | 25 | `rusticdelight:batter`, `rusticdelight:fried_chicken` |
-| pamhc2foodextended | garnished | 25 | `#c:crops/almond`, `#c:crops/cashew`, `#c:crops/chestnut`, `#c:crops/pecan` |
+| pamhc2foodextended | garnished | 24 | `#c:crops/almond`, `#c:crops/cashew`, `#c:crops/chestnut`, `#c:crops/pecan` |
+| exile_core | ae2 | 23 | `#c:gems/certus_quartz`, `#c:silicon`, `ae2:charged_certus_quartz_crystal`, `ae2:engineering_processor` |
 | pamhc2foodextended | create | 22 | `create:bar_of_chocolate` |
-| create_submarine | create | 20 | `create:andesite_alloy`, `create:andesite_casing`, `create:brass_sheet`, `create:copper_nugget` |
-| exile_core | ae2 | 19 | `#c:gems/certus_quartz`, `#c:silicon`, `ae2:charged_certus_quartz_crystal`, `ae2:engineering_processor` |
+| exile_core | exile_frontier | 21 | `#c:ingots/fulgurium`, `#c:ores/prismium`, `#c:ores/pyrrhium`, `#c:ores/tensium` |
 | create | goety | 18 | `goety:chorus_slab`, `goety:corrupt_chorus_slab`, `goety:haunted_slab`, `goety:marsh_slab` |
-| exile_core | exile_frontier | 18 | `#c:ores/prismium`, `#c:ores/pyrrhium`, `#c:ores/tensium`, `#c:raw_materials/prismium` |
+| create_submarine | create | 18 | `create:andesite_alloy`, `create:andesite_casing`, `create:brass_sheet`, `create:copper_nugget` |
 | exile_wilderness | create | 18 | `#c:ingots/brass`, `create:cut_asurine_bricks`, `create:cut_crimsite_bricks`, `create:cut_ochrum_bricks` |
+| pamhc2foodcore | farmersdelight | 15 | `#c:pasta`, `farmersdelight:melon_juice`, `farmersdelight:minced_beef` |
 | pamhc2foodcore | pamhc2foodextended | 15 | `#c:cookingoil` |
+| exile_core | ars_nouveau | 14 | `#c:gems/source`, `ars_nouveau:air_essence`, `ars_nouveau:arcane_core`, `ars_nouveau:archwood_planks` |
+| hbm | chemlib | 14 | `#c:dusts/boron`, `#c:dusts/graphite`, `#c:ingots/beryllium`, `#c:ingots/platinum` |
 | exile_core | undergarden | 13 | `undergarden:grongle_planks`, `undergarden:rogdorium`, `undergarden:smogstem_planks`, `undergarden:wigglewood_planks` |
 | pamhc2foodcore | create_confectionery | 13 | `create_confectionery:caramel`, `create_confectionery:cocoa_powder`, `create_confectionery:marshmallow` |
-| hbm | chemlib | 12 | `#c:dusts/boron`, `#c:dusts/graphite`, `#c:ingots/beryllium`, `#c:ingots/platinum` |
 | pamhc2foodextended | brewery | 12 | `brewery:mashed_potatoes`, `brewery:sausage` |
 | exile_core | astikorcartsredux | 11 | `astikorcartsredux:wheel` |
 | createcafe | pamhc2trees | 10 | `#c:fruits/apricot`, `#c:fruits/dragonfruit`, `#c:fruits/gooseberry`, `#c:fruits/grapefruit` |
@@ -49,30 +52,31 @@ Recipe links (3 or more recipes) between two placed mods that the matrix doesn't
 | pamhc2foodextended | alexsmobs | 9 | `#c:crops/banana`, `#c:fruits/banana` |
 | create | satiscraftory | 8 | `#c:screws` |
 | exile_tinkers | quark | 8 | `quark:black_corundum_cluster`, `quark:blue_corundum_cluster`, `quark:green_corundum_cluster`, `quark:indigo_corundum_cluster` |
-| exile_core | ars_nouveau | 8 | `ars_nouveau:air_essence`, `ars_nouveau:archwood_planks`, `ars_nouveau:glyph_dispel`, `ars_nouveau:green_archwood_log` |
 | create | garnished | 7 | `garnished:nut_slab`, `garnished:sepia_slab`, `garnished:torrid_blend` |
 | hbm | create | 7 | `create:deployer`, `create:mechanical_piston`, `create:stockpile_switch` |
 | not_enough_glyphs | exile_core | 7 | `exile_core:timer_1s` |
-| pamhc2foodcore | farmersdelight | 7 | `farmersdelight:melon_juice`, `farmersdelight:minced_beef` |
 | pamhc2foodextended | spawn | 7 | `#c:crops/date`, `#c:fruits/date` |
+| brewinandchewin | brewery | 6 | `brewery:beer_barley`, `brewery:beer_haley`, `brewery:beer_hops`, `brewery:beer_nettle` |
 | create | hexalia | 6 | `hexalia:cottonwood_slab`, `hexalia:willow_slab` |
 | create | spawn | 6 | `spawn:date_slab`, `spawn:rotten_slab` |
 | create | botania | 6 | `botania:dreamwood_slab`, `botania:livingwood_slab` |
 | create | alexscaves | 6 | `alexscaves:pewen_slab`, `alexscaves:thornwood_slab` |
+| pamhc2foodcore | chemlib | 6 | `#c:salt` |
 | pamhc2foodextended | autumnity | 6 | `#c:crops/maple` |
 | create | createaddition | 5 | `#c:rods/iron`, `#c:wires/copper`, `#c:wires/electrum` |
 | exile_tinkers | exile_wilderness | 5 | `#c:ingots/enderite`, `exile_wilderness:gorgon_eye`, `exile_wilderness:hoplite_spearhead`, `exile_wilderness:larvikite_core` |
 | exile_tinkers | irons_spellbooks | 5 | `#c:ingots/pyrium`, `irons_spellbooks:divine_pearl`, `irons_spellbooks:lightning_bottle` |
 | exile_core | rocketnautics | 5 | `rocketnautics:lunar_regolith`, `rocketnautics:titanium_alloy`, `rocketnautics:titanium_alloy_sheet` |
+| exile_core | neovitae | 5 | `neovitae:blood_stained_glass`, `neovitae:bloodstone_brick`, `neovitae:rune_blank`, `neovitae:tabula_animata` |
 | create_high_seas | create | 5 | `create:copycat_panel`, `create:iron_sheet`, `create:propeller`, `create:shaft` |
 | exile_frontier | tconstruct | 5 | `#c:ingots/cobalt`, `tconstruct:ender_slime_crystal`, `tconstruct:seared_brick`, `tconstruct:sky_congealed_slime` |
 | exile_frontier | create | 5 | `#c:ingots/brass`, `#c:plates/brass`, `create:nozzle`, `create:precision_mechanism` |
 | pamhc2foodcore | bakery | 5 | `bakery:toast` |
 | pamhc2foodcore | expandeddelight | 5 | `expandeddelight:apple_juice`, `expandeddelight:sweet_berry_jelly`, `expandeddelight:sweet_berry_juice` |
+| pamhc2foodextended | twilightdelight | 5 | `twilightdelight:blackberry_jelly`, `twilightdelight:raspberry_jelly` |
 | pamhc2foodextended | herbalbrews | 5 | `#c:crops/tealeaf` |
 | pamhc2foodextended | fishofthieves | 5 | `#c:fruits/pomegranate` |
 | create | tconstruct | 4 | `#tconstruct:casts/multi_use/nugget`, `#tconstruct:casts/single_use/nugget`, `tconstruct:pick_head`, `tconstruct:small_blade` |
-| chemlib | oritech | 4 | `oritech:coal_dust`, `oritech:copper_gem`, `oritech:iron_gem`, `oritech:nickel_gem` |
 | exile_core | aether | 4 | `aether:skyroot_planks` |
 | exile_core | alpinewhispers | 4 | `alpinewhispers:arolla_pine_planks` |
 | exile_core | immersive_weathering | 4 | `immersive_weathering:charred_planks` |
@@ -81,10 +85,11 @@ Recipe links (3 or more recipes) between two placed mods that the matrix doesn't
 | exile_core | autumnity | 4 | `autumnity:maple_planks` |
 | exile_core | meadow | 4 | `meadow:pine_planks` |
 | exile_core | beachparty | 4 | `beachparty:palm_planks` |
-| exile_core | neovitae | 4 | `neovitae:blood_stained_glass`, `neovitae:bloodstone_brick`, `neovitae:tabula_animata` |
-| createcafe | farm_and_charm | 4 | `#c:foods/strawberry`, `#c:fruits/strawberries`, `#neoforge:fruits/strawberry`, `farm_and_charm:strawberry` |
+| exile_core | celestech | 4 | `celestech:containment_crystal`, `celestech:quantum_circuit` |
+| exile_core | draconicevolution | 4 | `draconicevolution:chaos_shard`, `draconicevolution:draconium_core`, `draconicevolution:draconium_ingot`, `draconicevolution:particle_generator` |
+| chemlib | culturaldelights | 4 | `culturaldelights:salt_block`, `culturaldelights:salt_spike` |
+| chemlib | oritech | 4 | `oritech:coal_dust`, `oritech:copper_gem`, `oritech:iron_gem`, `oritech:nickel_gem` |
 | pamhc2foodcore | create | 4 | `create:bar_of_chocolate` |
-| pamhc2foodextended | twilightdelight | 4 | `twilightdelight:blackberry_jelly`, `twilightdelight:raspberry_jelly` |
 | create | aether | 3 | `aether:skyroot_slab` |
 | create | alpinewhispers | 3 | `alpinewhispers:arolla_pine_slab` |
 | create | immersive_weathering | 3 | `immersive_weathering:charred_slab` |
@@ -94,11 +99,11 @@ Recipe links (3 or more recipes) between two placed mods that the matrix doesn't
 | create | autumnity | 3 | `autumnity:maple_slab` |
 | create | meadow | 3 | `meadow:pine_slab` |
 | create | beachparty | 3 | `beachparty:palm_slab` |
+| exile_core | cyberspace | 3 | `cyberspace:graphene_mesh`, `cyberspace:quantum_core` |
+| exile_core | irons_spellbooks | 3 | `#irons_spellbooks:blood_focus`, `irons_spellbooks:legendary_ink` |
 | chemlib | celestech | 3 | `#c:dusts/ilmenite`, `celestech:spodumene` |
 | chemlib | exile_core | 3 | `exile_core:alum`, `exile_core:beryl_crystal`, `exile_core:raw_tin_block` |
-| exile_core | irons_spellbooks | 3 | `#irons_spellbooks:blood_focus`, `irons_spellbooks:legendary_ink` |
 | create_submarine | simulated | 3 | `simulated:gyroscopic_mechanism`, `simulated:rope_coupling`, `simulated:spring` |
-| createcafe | pamhc2crops | 3 | `#c:fruits/blackberry`, `#c:fruits/raspberry` |
 | dustydecorations | farmersdelight | 3 | `farmersdelight:canvas` |
 | exile_frontier | exile_wilderness | 3 | `#c:glass_blocks/crystal`, `#c:ingots/enderite` |
 | goety | tconstruct | 3 | `tconstruct:tinkers_anvil` |
@@ -163,7 +168,7 @@ Recipe links (3 or more recipes) between two placed mods that the matrix doesn't
 | `ftblibrary` | frameworks | Library for FTB Ultimine; its two items are technical and hidden. |
 | `guideme` | magic | Guide library for AE2; its item is hidden. |
 | `hapi` | fauna | Library for Hybrid Birds. |
-| `immersive_armors` | gear | Its ten sets come in as Exile Tinkers prefabs and look templates (rule 6, #1007): its own pieces are hidden and their recipes removed, and the jar stays for the models. Counted under exile_tinkers:assembly. |
+| `immersive_armors` | gear | Nine sets have Tinkers prefabs. The tenth supplies a look for the slimesuit. All ten looks use Immersive Armors models, with the original gear hidden. The emerald chestplate has no prefab. |
 | `immersive_portals_core` | bosses | Left the pack (Ian, 2026-11-30, #1228; ROSTER, Not added on purpose): its see-through doorways cost every player all the time. Exile Core's SeeThroughPortals stays as the extension point and returns empty, so the Descent takes its plain-teleport fallback. |
 | `infiniverse` | ars | Dimension library bundled in the Ars jar; registers no content (the planarium that used it is cut). |
 | `integrated_api` | aether | Library for Integrated Aether's structures; no content of its own. |

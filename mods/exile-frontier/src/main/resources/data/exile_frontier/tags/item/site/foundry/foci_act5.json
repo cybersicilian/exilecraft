@@ -13,10 +13,6 @@
       "required": false
     },
     {
-      "id": "goety:bouldering_focus",
-      "required": false
-    },
-    {
       "id": "goety:bulwark_focus",
       "required": false
     },
@@ -217,10 +213,6 @@
       "required": false
     },
     {
-      "id": "goety:sonic_boom_focus",
-      "required": false
-    },
-    {
       "id": "goety:soul_bolt_focus",
       "required": false
     },
@@ -249,10 +241,6 @@
       "required": false
     },
     {
-      "id": "goety:sword_focus",
-      "required": false
-    },
-    {
       "id": "goety:teeth_focus",
       "required": false
     },
@@ -262,10 +250,6 @@
     },
     {
       "id": "goety:terminus_scroll",
-      "required": false
-    },
-    {
-      "id": "goety:thunderbolt_focus",
       "required": false
     },
     {

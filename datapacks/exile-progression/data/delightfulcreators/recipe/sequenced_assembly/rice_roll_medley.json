@@ -1,0 +1,159 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "delightfulcreators"
+    }
+  ],
+  "ingredient": {
+    "item": "minecraft:bowl"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "farmersdelight:rice_roll_medley_block"
+    }
+  ],
+  "sequence": [
+    {
+      "ingredients": [
+        {
+          "item": "delightfulcreators:incomplete_rice_roll_medley"
+        },
+        {
+          "item": "farmersdelight:kelp_roll_slice"
+        }
+      ],
+      "results": [
+        {
+          "id": "delightfulcreators:incomplete_rice_roll_medley"
+        }
+      ],
+      "type": "create:deploying"
+    },
+    {
+      "ingredients": [
+        {
+          "item": "delightfulcreators:incomplete_rice_roll_medley"
+        },
+        {
+          "item": "farmersdelight:kelp_roll_slice"
+        }
+      ],
+      "results": [
+        {
+          "id": "delightfulcreators:incomplete_rice_roll_medley"
+        }
+      ],
+      "type": "create:deploying"
+    },
+    {
+      "ingredients": [
+        {
+          "item": "delightfulcreators:incomplete_rice_roll_medley"
+        },
+        {
+          "item": "farmersdelight:kelp_roll_slice"
+        }
+      ],
+      "results": [
+        {
+          "id": "delightfulcreators:incomplete_rice_roll_medley"
+        }
+      ],
+      "type": "create:deploying"
+    },
+    {
+      "ingredients": [
+        {
+          "item": "delightfulcreators:incomplete_rice_roll_medley"
+        },
+        {
+          "item": "farmersdelight:cod_roll"
+        }
+      ],
+      "results": [
+        {
+          "id": "delightfulcreators:incomplete_rice_roll_medley"
+        }
+      ],
+      "type": "create:deploying"
+    },
+    {
+      "ingredients": [
+        {
+          "item": "delightfulcreators:incomplete_rice_roll_medley"
+        },
+        {
+          "item": "farmersdelight:cod_roll"
+        }
+      ],
+      "results": [
+        {
+          "id": "delightfulcreators:incomplete_rice_roll_medley"
+        }
+      ],
+      "type": "create:deploying"
+    },
+    {
+      "ingredients": [
+        {
+          "item": "delightfulcreators:incomplete_rice_roll_medley"
+        },
+        {
+          "item": "farmersdelight:salmon_roll"
+        }
+      ],
+      "results": [
+        {
+          "id": "delightfulcreators:incomplete_rice_roll_medley"
+        }
+      ],
+      "type": "create:deploying"
+    },
+    {
+      "ingredients": [
+        {
+          "item": "delightfulcreators:incomplete_rice_roll_medley"
+        },
+        {
+          "item": "farmersdelight:salmon_roll"
+        }
+      ],
+      "results": [
+        {
+          "id": "delightfulcreators:incomplete_rice_roll_medley"
+        }
+      ],
+      "type": "create:deploying"
+    },
+    {
+      "ingredients": [
+        {
+          "item": "delightfulcreators:incomplete_rice_roll_medley"
+        },
+        {
+          "item": "farmersdelight:salmon_roll"
+        }
+      ],
+      "results": [
+        {
+          "id": "delightfulcreators:incomplete_rice_roll_medley"
+        }
+      ],
+      "type": "create:deploying"
+    }
+  ],
+  "transitional_item": {
+    "id": "delightfulcreators:incomplete_rice_roll_medley"
+  },
+  "type": "create:sequenced_assembly"
+}

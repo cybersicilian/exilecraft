@@ -10,8 +10,8 @@ is a declared root) and useful (some other subsystem takes from it, or it is a d
   unplaced    ledger namespaces that are in no family file's mods or excluded
   invalid     a bad pillar, act or carrier, or a reference to no subsystem (or to a mod with several subsystems)
   parts       'part' links checked against recipes: OK, MISSING (no recipe of the consumer's mod takes a part of the
-              supplier's mod; or, with items, check_weave's check), UNCHECKED (our mods' recipes, or a mod whose jar
-              the index lacks)
+              supplier's mod; or, with items, check_weave's check), UNCHECKED (an external mod missing from
+              the index). Custom moulds and prefab plans are checked directly against their data files.
   act         a part, material, fluid or power taken from a later act than the consumer's (unless the link is
               optional: a later source feeding something that already works without it)
   orphans     unrooted or dead-end subsystems with no 'gap' issue that owns the work
@@ -23,6 +23,7 @@ _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 
 from repo_paths import CONTENT_INDEX as _IDX  # noqa: E402  (#1042)
 import glob, json, os, sys
 from collections import Counter, defaultdict
+from pathlib import Path
 from types import SimpleNamespace
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import world, check_weave, split_report
@@ -86,6 +87,46 @@ def act(s):
     return s["act"] if isinstance(s.get("act"), int) else None
 
 
+def recipe_part(pack, link):
+    """A modifier result may be a registered effect instead of an inventory item."""
+    rid = link["recipe"]
+    recipe = pack.recipes.get(rid)
+    if rid in pack.disabled or not recipe or not pack.enabled(recipe):
+        return "MISSING", f"no available recipe at `{rid}`"
+    src, dst = link["items"]
+    outputs, inputs = world.recipe_io(recipe, pack)
+    if dst not in outputs or not any(src in choices for _, choices in inputs):
+        return "MISSING", f"`{rid}` must take {src} to make {dst}"
+    return "OK", f"`{rid}`"
+
+
+def custom_part(pack, link):
+    """Assembly fittings and clay moulds are loaded by their own data listeners."""
+    src, dst = link["items"]
+    route = "prefab" if "prefab" in link else "mould"
+    key = link[route]
+    if not key or not key.replace("_", "").isalnum():
+        return "MISSING", "invalid plan name"
+    root = Path(world.ROOT) / "mods"
+    if route == "prefab":
+        folder = root / "exile-tinkers/src/main/resources/data/exile_tinkers/exile_tinkers/prefab_plans"
+    else:
+        folder = root / "exile-core/src/main/resources/data/exile_core/exile/mould_casting"
+    path = folder / (key + ".json")
+    if not path.is_file():
+        return "MISSING", str(path.relative_to(world.ROOT))
+    body = json.loads(path.read_text())
+    if route == "prefab":
+        inputs = set(body["parts"]) | {v["item"] for v in body["fittings"] if "item" in v}
+        found = src in inputs and body["output"] == dst
+    else:
+        found = any(row["mould"] == src and row["result"]["item"] == dst and row["amount"] > 0
+                    for row in body["entries"])
+    if not found or src in pack.cut or dst in pack.cut:
+        return "MISSING", f"{path.name} must take {src} to make {dst}"
+    return "OK", f"{folder.name}/{path.name}"
+
+
 def main(argv):
     if "--format" in argv:
         for p in sorted(glob.glob(os.path.join(MATRIX, "*.json"))):
@@ -127,10 +168,18 @@ def main(argv):
                 cm, sm = s["mod"], subs[src]["mod"]
                 if cm == sm:
                     continue
-                if t.get("items"):
+                witnesses = t.keys() & {"recipe", "prefab", "mould"}
+                if witnesses:
+                    if (len(witnesses) != 1 or not isinstance(t[next(iter(witnesses))], str)
+                            or not isinstance(t.get("items"), list)
+                            or len(t["items"]) != 2 or not all(isinstance(v, str) for v in t["items"])):
+                        invalid.append(f"{k} requires one route and an input/result pair")
+                        continue
+                    status, note = recipe_part(w, t) if "recipe" in t else custom_part(w, t)
+                elif t.get("items"):
                     status, note = check_weave.check_part(w, makers, {"from": t["items"][0], "to": t["items"][1]})
                 elif cm.startswith(OURS) or sm.startswith(OURS):
-                    status, note = "UNCHECKED", "our mods' recipes are not indexed"
+                    status, note = "MISSING", "name the recipe, mould or prefab for an in-house part"
                 elif unindexed := [m for m in (cm, sm) if m not in w.mods]:
                     status, note = "UNCHECKED", f"`{unindexed[0]}` is not in the content index"
                 else:
@@ -197,8 +246,9 @@ def main(argv):
         L += [f"## {pn}", "", "| Act | Mod | Subsystem | Role | Takes from | Feeds |", "| --- | --- | --- | --- | --- | --- |"]
         for k in rows:
             s = subs[k]
-            ins = "; ".join(f"`{p}` ({t['via']})" for _, p, t in inbound[k]) or ("root" if s.get("root") else "")
-            outs = "; ".join(f"`{c}`" for c, _, _ in outbound[k]) or ("leaf" if s.get("leaf") else "")
+            # Several recipes can prove the same link. Keep each proof in the parts report.
+            ins = "; ".join(dict.fromkeys(f"`{p}` ({t['via']})" for _, p, t in inbound[k])) or ("root" if s.get("root") else "")
+            outs = "; ".join(dict.fromkeys(f"`{c}`" for c, _, _ in outbound[k])) or ("leaf" if s.get("leaf") else "")
             gap = f" Gap: {s['gap']}." if s.get("gap") else ""
             L.append(f"| {act(s)} | {mods[s['mod']].get('name', s['mod'])} | {s.get('name', k)} (`{k}`) | {s.get('role', '')}{gap} | {ins} | {outs} |")
         L.append("")

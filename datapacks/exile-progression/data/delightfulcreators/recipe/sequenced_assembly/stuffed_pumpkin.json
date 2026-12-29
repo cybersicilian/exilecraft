@@ -1,0 +1,133 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "delightfulcreators"
+    }
+  ],
+  "ingredient": {
+    "item": "minecraft:pumpkin"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "farmersdelight:stuffed_pumpkin_block"
+    }
+  ],
+  "sequence": [
+    {
+      "ingredients": [
+        {
+          "item": "delightfulcreators:incomplete_stuffed_pumpkin"
+        },
+        {
+          "tag": "c:crops/rice"
+        }
+      ],
+      "results": [
+        {
+          "id": "delightfulcreators:incomplete_stuffed_pumpkin"
+        }
+      ],
+      "type": "create:deploying"
+    },
+    {
+      "ingredients": [
+        {
+          "item": "delightfulcreators:incomplete_stuffed_pumpkin"
+        },
+        {
+          "tag": "c:crops/potato"
+        }
+      ],
+      "results": [
+        {
+          "id": "delightfulcreators:incomplete_stuffed_pumpkin"
+        }
+      ],
+      "type": "create:deploying"
+    },
+    {
+      "ingredients": [
+        {
+          "item": "delightfulcreators:incomplete_stuffed_pumpkin"
+        },
+        {
+          "item": "minecraft:brown_mushroom"
+        }
+      ],
+      "results": [
+        {
+          "id": "delightfulcreators:incomplete_stuffed_pumpkin"
+        }
+      ],
+      "type": "create:deploying"
+    },
+    {
+      "ingredients": [
+        {
+          "item": "delightfulcreators:incomplete_stuffed_pumpkin"
+        },
+        {
+          "tag": "c:crops/onion"
+        }
+      ],
+      "results": [
+        {
+          "id": "delightfulcreators:incomplete_stuffed_pumpkin"
+        }
+      ],
+      "type": "create:deploying"
+    },
+    {
+      "ingredients": [
+        {
+          "item": "delightfulcreators:incomplete_stuffed_pumpkin"
+        },
+        {
+          "tag": "c:foods/berry"
+        }
+      ],
+      "results": [
+        {
+          "id": "delightfulcreators:incomplete_stuffed_pumpkin"
+        }
+      ],
+      "type": "create:deploying"
+    },
+    {
+      "ingredients": [
+        {
+          "item": "delightfulcreators:incomplete_stuffed_pumpkin"
+        },
+        {
+          "base": {
+            "tag": "c:foods/vegetable"
+          },
+          "subtracted": {
+            "item": "minecraft:melon_slice"
+          },
+          "type": "neoforge:difference"
+        }
+      ],
+      "results": [
+        {
+          "id": "delightfulcreators:incomplete_stuffed_pumpkin"
+        }
+      ],
+      "type": "create:deploying"
+    }
+  ],
+  "transitional_item": {
+    "id": "delightfulcreators:incomplete_stuffed_pumpkin"
+  },
+  "type": "create:sequenced_assembly"
+}

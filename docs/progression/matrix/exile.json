@@ -14,7 +14,7 @@
           "takes": [
             {"from": "exile_core:skills", "via": "gate", "what": "a station's tier opens at a skill level"},
             {"from": "exile_core:racks", "via": "carry", "what": "craft from nearby and the recipe rack draw on what racks and the brew shelf hold (GearRackGameTest)"},
-            {"from": "exile_tinkers:act0_tools", "via": "part", "what": "a knapped knife opens the stump. Pack a hide with bark or salt rotten flesh before hanging it. Dry leather in arid air for cordage. Salt pans adjust room humidity and spread heat or cold"},
+            {"from": "exile_tinkers:act0_tools", "via": "part", "what": "pack a raw hide with two bark strips before hanging it", "recipe": "exile_core:barked_hide", "items": ["exile_tinkers:bark_strip", "exile_core:barked_hide"]},
             {"from": "alloyed:alloys", "via": "material", "what": "steel in the Grand Assembly Table and the vent cap (Act 7); a bronze arc on the sextant (Act 3)", "optional": true}
           ]},
         "body": {"name": "Body: calories, stomach, continence, sickness, adrenaline", "pillar": "survive", "act": 0,
@@ -41,9 +41,10 @@
             {"from": "duckling:ducks", "via": "drop", "what": "duck meat and duck eggs (foods/duckling.json)"},
             {"from": "fishofthieves:fish", "via": "drop", "what": "raw fish (#c:foods/raw_fish) and their cooked forms; food rows are a follow-up"},
             {"from": "fishofthieves:island", "via": "material", "what": "banana, coconut and pomegranate (#c:fruits/sweet)"},
-            {"from": "farm_and_charm:kitchen", "via": "part", "what": "yeast in every keg ferment; wild nettle in nettle beer"},
-            {"from": "brewery:pub", "via": "part", "what": "hops and kiln-dried grains ferment into the pack's beers; its bottled beers and whiskeys empty into the same fluids", "optional": true},
-            {"from": "culturaldelights:drinks", "via": "part", "what": "agave and mint in tequila and the mojito; its bottled drinks empty into the pack's drink fluids", "optional": true},
+            {"from": "farm_and_charm:kitchen", "via": "part", "what": "wild nettle and yeast ferment with hops", "recipe": "brewery:exile/brewing/nettle_beer", "items": ["farm_and_charm:wild_nettle", "exile_core:beer_nettle"]},
+            {"from": "brewery:pub", "via": "part", "what": "hops and kiln-dried barley ferment into barley beer", "optional": true, "recipe": "brewery:exile/brewing/barley_beer", "items": ["brewery:dried_barley", "exile_core:beer_barley"]},
+            {"from": "culturaldelights:drinks", "via": "part", "what": "mint in a chilled mojito", "optional": true, "recipe": "culturaldelights:aging/chilling/mojito", "items": ["culturaldelights:mint", "exile_core:mojito"]},
+            {"from": "culturaldelights:drinks", "via": "part", "what": "two agave in tequila", "optional": true, "recipe": "culturaldelights:aging/distilling/tequila", "items": ["culturaldelights:agave", "exile_core:tequila"]},
             {"from": "expandeddelight:crops", "via": "material", "what": "cinnamon (#c:dusts/cinnamon) in cola and butterbeer; cinnamon wood has its crate"},
             {"from": "fruitsdelight:orchard", "via": "material", "what": "its fruit in the food table; a sheared leaf is the scion that grafts each species' seed (exile_core:<fruit>_seed)"},
             {"from": "dustydecorations:props", "via": "material", "what": "its bratwurst links, raw, smoked and in a hot dog (the pack's one sausage link)"},
@@ -129,8 +130,8 @@
           "takes": [
             {"from": "exile_core:wiring", "via": "power", "what": "25 FE/t (a burner's 50 kW) while its heat is used"},
             {"from": "oritech:machines", "via": "power", "what": "an Enderic Laser's beam of 100 FE/t gives Superheated (Act 7, #1344)", "optional": true},
-            {"from": "createaddition:rolling", "via": "part", "what": "two copper spools, the coil"},
-            {"from": "tfmg:industry", "via": "part", "what": "fireproof bricks, the lining"},
+            {"from": "createaddition:rolling", "via": "part", "what": "two copper spools wind the coil", "recipe": "exile_core:electric_heater", "items": ["createaddition:copper_spool", "exile_core:electric_heater"]},
+            {"from": "tfmg:industry", "via": "part", "what": "six fireproof bricks line the heater", "recipe": "exile_core:electric_heater", "items": ["tfmg:fireproof_brick", "exile_core:electric_heater"]},
             {"from": "exile_core:stations", "via": "gate", "what": "the workbench (ring 4)"},
             {"from": "exile_core:skills", "via": "gate", "what": "Engineering 15"}
           ]},
@@ -460,8 +461,11 @@
             {"from": "undergarden:metals", "via": "material", "what": "froststeel (Shatter) and utherium (Rotbane) are Exile Tinkers materials (#616)", "optional": true},
             {"from": "undergarden:catacombs", "via": "drop", "what": "the Forgotten Guardian's forgotten ingot is forgotten metal (Homeground), #616"},
             {"from": "create:processing", "via": "material", "what": "brass in the bandolier and opening shot modifiers; brass and iron sheets in the steampunk and heavy looks", "optional": true},
-            {"from": "deeperdarker:otherside", "via": "part", "what": "sculk bone (Echolocation) and resonarium (Sonic Ward), #347; echo wood strips to bark like any log", "optional": true},
-            {"from": "alexscaves:creatures", "via": "part", "what": "corrodent teeth (Burrowing), shadow silk (Shrouded) and heavyweight (Wrecking), #347", "optional": true},
+            {"from": "deeperdarker:otherside", "via": "part", "what": "sculk bone for Echolocation", "optional": true, "recipe": "exile_tinkers:modifiers/echolocation", "items": ["deeperdarker:sculk_bone", "exile_tinkers:echolocation"]},
+            {"from": "deeperdarker:otherside", "via": "part", "what": "resonarium for Sonic Ward", "optional": true, "recipe": "exile_tinkers:modifiers/sonic_ward", "items": ["deeperdarker:resonarium", "exile_tinkers:sonic_ward"]},
+            {"from": "alexscaves:creatures", "via": "part", "what": "corrodent teeth for Burrowing", "optional": true, "recipe": "exile_tinkers:modifiers/burrowing", "items": ["alexscaves:corrodent_teeth", "exile_tinkers:burrowing"]},
+            {"from": "alexscaves:creatures", "via": "part", "what": "shadow silk for Shrouded", "optional": true, "recipe": "exile_tinkers:modifiers/shrouded", "items": ["alexscaves:shadow_silk", "exile_tinkers:shrouded"]},
+            {"from": "alexscaves:creatures", "via": "part", "what": "heavyweight for Wrecking", "optional": true, "recipe": "exile_tinkers:modifiers/wrecking", "items": ["alexscaves:heavyweight", "exile_tinkers:wrecking"]},
             {"from": "chemlib:elements", "via": "material", "what": "lead in the Lead Lined modifier"}
           ]},
         "act0_tools": {"name": "Act 0 tools", "pillar": "fight", "act": 0,
@@ -471,22 +475,22 @@
             {"from": "twilightforest:woods", "via": "material", "what": "any log stripped on a cutting board gives bark strips, the pack's one bark", "optional": true},
             {"from": "culturaldelights:woods", "via": "material", "what": "avocado and lemon logs give bark strips", "optional": true},
             {"from": "spawn:creatures", "via": "material", "what": "date and rotten logs give bark strips"},
-            {"from": "exile_core:pottery", "via": "part", "what": "copper cast in moulds"}
+            {"from": "exile_core:pottery", "via": "part", "what": "two ingots of molten copper make a pick head in a fired mould", "mould": "copper", "items": ["exile_core:pick_head_mould", "tconstruct:pick_head"]}
           ]},
         "assembly": {"name": "The assembly bench: tools, prefabs and looks", "pillar": "fight", "act": 0,
           "role": "Where gear is put together in the world: parts are laid out on a bench and assembled on a plan. A prefab is another mod's gear rebuilt as a real Tinkers item on a fixed plan of parts and fittings, born with its set's gimmick, with fewer slots, modifiable and graded like any Tinkers piece (rule 6, #1007); a look template redraws armour with another set's model.",
           "leaf": "Gear: it ends in the player's hands.",
           "takes": [
-            {"from": "tconstruct:tools", "via": "part", "what": "Tinkers parts: blades, handles, plating and maille"},
-            {"from": "hexalia:herbcraft", "via": "part", "what": "Hexalia's herbs, resin, element nodes and celestial crystal are the fittings of its twenty prefabs (the athame first, #1497)"},
-            {"from": "butterflies:bugs", "via": "part", "what": "silk moth silk in the Hexalia prefabs"},
+            {"from": "tconstruct:tools", "via": "part", "what": "helmet plating and maille form the Bloomwrap Hat", "prefab": "bloomwrap_hat", "items": ["tconstruct:helmet_plating", "exile_tinkers:bloomwrap_hat"]},
+            {"from": "hexalia:herbcraft", "via": "part", "what": "an earth node and rabbage fit the Bloomwrap Hat", "prefab": "bloomwrap_hat", "items": ["hexalia:earth_node", "exile_tinkers:bloomwrap_hat"]},
+            {"from": "butterflies:bugs", "via": "part", "what": "silk binds the Bloomwrap Hat", "prefab": "bloomwrap_hat", "items": ["butterflies:silk", "exile_tinkers:bloomwrap_hat"]},
             {"from": "exile_core:skills", "via": "gate", "what": "Smithing"}
           ]},
         "molten": {"name": "Molten pack metals and the filled ingot mold", "pillar": "make", "act": 1,
           "role": "A molten fluid for every pack metal Tinkers has none for (#1494: bellbronze, scorchsteel, cinderite, manasteel, terrasteel, elementium, froststeel, lithium, titanium and the rest), at Tinkers' units, so each melts and casts in the smeltery like Tinkers' own; and the one filled ingot mold, which holds whichever metal a spout poured into it.",
           "takes": [
             {"from": "tconstruct:smeltery", "via": "gate", "what": "melted and cast in the smeltery at Tinkers' temperatures and units (90, 10 and 810 mB)"},
-            {"from": "molten_metals:pour", "via": "part", "what": "the iron ingot mold: filled by a spout it becomes the filled mold"},
+            {"from": "molten_metals:pour", "via": "part", "what": "a spout fills the iron ingot mold with 90 mB of molten iron", "recipe": "molten_metals:pouring/iron", "items": ["molten_metals:ingot_mold", "exile_tinkers:filled_ingot_mold"]},
             {"from": "exile_frontier:bosses", "via": "material", "what": "bellbronze, scorchsteel and cinderite, the boss metals"},
             {"from": "chemlib:elements", "via": "material", "what": "lithium and titanium"},
             {"from": "botania:materials", "via": "material", "what": "manasteel, elementium, terrasteel and Gaia ingots (Acts 4-8)", "optional": true},

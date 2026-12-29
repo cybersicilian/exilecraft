@@ -4,9 +4,8 @@ Ian added Goety on 2026-11-29. Goety 3.2.3 (MIT) brings 1,505 items, 836 blocks,
 structure sets. Most of that does jobs the pack already gives to another mod. This pass keeps the one verb nothing else
 has, keeps its spells (Ian's call), and cuts the rest by the family rules (README § "Rules every family follows").
 
-Generator: `tools/progression/generators/goety/gen_goety.py INDEX_DIR`, rerunnable. It writes `ledger/goety.csv` and
-everything under `datapacks/exile-progression/data/goety/`, plus one line in `exile_command`'s commandable tag. Matrix:
-`matrix/goety.json`.
+Maintain the ledger in `ledger/goety.csv`, progression recipes in `datapacks/exile-progression/data/goety/`
+and the matrix in `matrix/goety.json`. Check the effective routes with `tools/progression/test_focus_routes.py`.
 
 ## Its verbs: bind the dead, and cast from a focus
 
@@ -21,13 +20,14 @@ The schools open in two steps (pacing, 30 Nov 2026): the necroturgy rituals, mag
 schools (frost, overgrown, deep, geoturgy, adept Nether) at Act 6, where every apparatus recipe of an Act 6 school (sky and
 animation too) takes an echo shard from the Warden's ancient cities (`CRAFT_ACT` and `ACT_KEY` in `gen_goety.py`).
 
-- **Kept:** the Dark Wand (Goety's one caster), the Focus Bag, all 127 foci, and the dark altar and its pedestals
-  (summoning, binding and converting; crafting is Ars' apparatus, below).
-  The 25 foci in `SUMMON_FOCI` raise, call or command servants and train Summoning. The other 102 are Goety's spells
+- **Kept:** the Dark Wand (Goety's one caster), the Focus Bag, all 125 filled foci and the Empty Focus, and the dark altar and its pedestals
+  for summons, bindings, conversions and storms. A focus can be made at the Arcana Bench, at the Enchanting
+  Apparatus or in a storm ritual.
+  The 23 summoning foci in `SUMMON_FOCI` raise, call or command servants and train Summoning. The other 102 are Goety's spells
   and train Channeling (Ian, 2026-11-29: "Keep its spells too"). That makes Goety magic's fourth cast mode, beside
   Iron's named spells, Ars' composed spells and Neo Vitae's held sigils. Each focus opens at the act of its ritual's
-  craft type (`CRAFT_ACT`: Nether rituals at 5 or 7, sky and storm at 6, End at 8). The flight focus waits for Act 9:
-  its ritual takes a prometheum ingot in place of one shulker shell. Pulverize stays as a spell. Also
+  craft type (`CRAFT_ACT`: Nether rituals at 5 or 7, sky and storm at 6, End at 8). The Flight Focus waits for Act 9:
+  its apparatus recipe takes an aluminium ingot, a shulker shell and an End ship wing membrane among other materials. Pulverize stays as a spell. Also
   Goety's materials, scrolls (its research unlocks), five
   wood sets (its pine is merged into Meadow's, #1403, below), the stone palettes and decor.
 - **Servants obey the Command Post:** `#goety:servants` joins `#exile_command:commandable`.
@@ -44,7 +44,7 @@ animation too) takes an echo shard from the Warden's ancient cities (`CRAFT_ACT`
 | Witch brewing: brew cauldrons, ladles, brews, brew bag (27 brewing and 6 cauldron recipes) | Exile Core alchemy, the brewing family | 1 |
 | 54 enchanting rituals (they cost vanilla XP levels) | Apothic Enchanting | 1, 8 |
 | 20 locating rituals, the Arca Compass, the teleport ritual | the maps and the atlas (#485, #520) | 1 |
-| Haunted Broom, Flying Ointment, the flight focus | Act 9 flight (the Flügel Tiara, Exile Tinkers' wings) | finite early |
+| Haunted Broom, Flying Ointment | Act 9 flight (the Flügel Tiara, Exile Tinkers' wings) | finite early |
 | Dark anvils, Soul Mender, Repair Putty | Tinkers repair | 1 |
 | Totem of Souls, Soul Absorber (#645) | the body's one Resonance bar; Draw's three sources | magic-roots: Hold, Draw |
 | Villager and trader conversions (witch, warlock, ravaged, neollager, reprobate), cow-to-mooshroom, pig-to-hoglin | none: villagers are townsfolk (Exile Commons) | a ritual never turns a townsperson into a servant |
@@ -90,7 +90,22 @@ applies: those are hazards, not needs. The Ledger's reckoning reads "Lich: no bo
   become their brewing reagents (glistering melon, fermented spider eye, phantom membrane), because brewed potions are
   not made here. Pure unholy blood becomes a `neoforge:components` ingredient on its custom data.
 
-## Crafting on the apparatus (#646)
+## Making a Focus (#3751)
+
+| Station | Filled Foci | What to Bring |
+| --- | ---: | --- |
+| Arcana Bench | 43 | The grid ingredients, often an Empty Focus or a simpler focus |
+| Enchanting Apparatus | 77 | A reagent, pedestal ingredients and Source |
+| Dark Altar | 5 | A thunderstorm under open sky and the ritual ingredients |
+
+Make the wand, bag, pedestals and altar at the Arcana Bench. A totem recipe makes four blanks there.
+A Cursed Infuser makes one blank from one amethyst. An empty focus carries no spell.
+
+Soul Light branches into Glow Light and Soul Bolt. Glow Light leads to Illuminate. Soul Bolt is the
+reagent for Magic Bolt, Ghost Fire, Skull and Magic Sword. Magic Sword also takes a Vexing Focus,
+so it opens at Act 6. Keep the five weather rituals at the Dark Altar.
+
+## Crafting on the Apparatus (#646)
 
 Ars' enchanting apparatus is the one assemble-around-a-core station (magic-roots.md, "Shape"), so Goety's crafting
 rituals (`goety:craft`) are apparatus recipes under `data/goety/recipe/apparatus/`, and the original rituals are off.

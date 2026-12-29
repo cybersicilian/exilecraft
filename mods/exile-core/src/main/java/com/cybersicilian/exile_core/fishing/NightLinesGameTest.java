@@ -70,6 +70,14 @@ public final class NightLinesGameTest {
         if (haul.isEmpty()) { h.fail("a baited line over water should haul a fish"); return; }
         if (rod.getDamageValue() != 1) { h.fail("the haul should wear the rod by one"); return; }
         if (TrapWater.stock(h.getLevel(), at) != stock - 1) { h.fail("the haul should take one fish from the trap stock"); return; }
+        // A bee is ordinary live bait with no keep chance. Its test net is a piece of string.
+        ItemStack live = CritterBaitGameTest.rod(List.of(CritterBaitGameTest.netted("minecraft:bee")));
+        int before = setter.getInventory().countItem(Items.STRING);
+        List<ItemStack> basket = NightLines.haul(h.getLevel(), at, setter, live);
+        h.assertTrue(basket.size() == 2 && basket.getLast().is(Items.STRING), "the holder gets the catch and its net");
+        h.assertTrue(setter.getInventory().countItem(Items.STRING) == before, "no remote delivery to the setter");
+        h.assertTrue(NightLines.haul(h.getLevel(), at, setter, live).isEmpty(), "spent bait cannot catch twice");
+        h.assertTrue(TrapWater.stock(h.getLevel(), at) == stock - 2, "one stock debit per fish, none for a net");
         h.succeed();
     }
 

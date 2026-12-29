@@ -15,7 +15,6 @@ import com.li64.tide.data.fishing.FishingContext;
 import com.li64.tide.data.fishing.mediums.FishingMedium;
 import com.li64.tide.data.item.TideItemData;
 import com.li64.tide.data.loot.LootTableRef;
-import com.li64.tide.data.rods.BaitContents;
 import com.li64.tide.data.rods.CustomRodManager;
 import com.li64.tide.network.messages.EchoRodHookedMsg;
 import com.li64.tide.registries.TideItems;
@@ -666,6 +665,10 @@ public class TideFishingHook extends Projectile {
                     if (medium == FishingMedium.VOID) TideCriteriaTriggers.FISHED_IN_VOID.trigger(serverPlayer);
                     CriteriaTriggers.FISHING_ROD_HOOKED.trigger(serverPlayer, rod, player.fishing, hookedItems);
 
+                    // The tandem rig listens to ItemFishedEvent. Its roll must see the bait left by this bite.
+                    if (catchType == CatchType.FISH && !player.isCreative() && hookedItems.stream().anyMatch(s -> !s.isEmpty())) {
+                        BaitUtils.spend(rod, player, this.random, left -> BaitUtils.giveBack(player, left));
+                    }
                     List<ItemStack> hookedItemsCopy = hookedItems.stream().map(ItemStack::copy).toList();
                     //? if neoforge {
                     /*NeoForge.EVENT_BUS.post(new ItemFishedEvent(List.copyOf(hookedItemsCopy), this.onGround() ? 2 : 1, player.fishing));
@@ -717,18 +720,6 @@ public class TideFishingHook extends Projectile {
                                 this.random.nextInt(4) + 1));
 
                         if (catchType == CatchType.FISH) {
-                            if (!player.isCreative() && BaitUtils.hasBait(rod)) {
-                                // consume used bait
-                                BaitContents.Mutable contents = new BaitContents.Mutable(TideItemData.BAIT_CONTENTS.getOrDefault(rod, new BaitContents()));
-                                // Exilecraft fork (FORK.md, change 15): a spent bait may leave something (a netted critter's net).
-                                // Change 22: a bait the gates say the fish left stays on the hook and leaves nothing.
-                                for (ItemStack spent : contents.shrinkEaten(player, this.random)) {
-                                    ItemStack left = CatchGates.baitLeft(spent);
-                                    if (!left.isEmpty() && !player.getInventory().add(left)) player.drop(left, false);
-                                }
-                                TideItemData.BAIT_CONTENTS.set(rod, contents.toImmutable());
-                            }
-
                             // add catch to journal stats
                             TideUtils.tryLogCatch(stack, serverPlayer);
                         }

@@ -74,6 +74,7 @@ public final class CatchGates {
     public static final String CAST_AIM = "cast_aim";
     public static final String TARGET_WEIGHT = "target_weight";
     public static final String CATCH_ROLLER = "catch_roller";
+    public static final String LINE_ROLLER = "line_roller";
     public static final String DEPTH_BAND = "depth_band";
     public static final String SEASON = "season";
     public static final String BAIT = "bait";
@@ -163,6 +164,11 @@ public final class CatchGates {
         }
         if (method.equals(TARGET_WEIGHT) && gate instanceof ToDoubleBiFunction<?, ?> target) {
             TARGET.add((ToDoubleBiFunction<Player, Item>) target);
+            return;
+        }
+        if (method.equals(LINE_ROLLER) && gate instanceof Consumer<?> sink) {
+            BiFunction<LootParams, Consumer<ItemStack>, List<ItemStack>> line = UnattendedCatch::roll;
+            ((Consumer<BiFunction<LootParams, Consumer<ItemStack>, List<ItemStack>>>) sink).accept(line);
             return;
         }
         if (method.equals(CATCH_ROLLER) && gate instanceof Consumer<?> sink) {

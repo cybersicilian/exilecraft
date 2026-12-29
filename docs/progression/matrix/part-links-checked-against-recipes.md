@@ -38,8 +38,8 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 | OK | `brewinandchewin:keg` | `farmersdelight:crops` | crops and mushrooms as ingredients | 12 recipes, e.g. `#c:crops/tomato`, `#c:foods/cabbage`, `#c:foods/onion` |
 | OK | `cccbridge:bridge` | `create:logistics` | the display sources the Target block reads | 2 recipes, e.g. `create:brass_hand`, `create:display_link` |
 | OK | `celestech:implants` | `chemlib:elements` | iridium plates in the upper implant tables | `celestech:mesa/mesa_implantes_4` (Act 9 into Act 9) |
-| OK | `celestech:implants` | `oritech:atomic` | overcharged crystal, superconductor, platinum gem and duratium in tier I (pacing move implants-tier-1) | 103 recipes, e.g. `#c:plates/plastic`, `oritech:motor`, `oritech:overcharged_crystal` |
-| OK | `celestech:implants` | `oritech:reactor` | uranium pellets in tier I | 103 recipes, e.g. `#c:plates/plastic`, `oritech:motor`, `oritech:overcharged_crystal` |
+| OK | `celestech:implants` | `oritech:atomic` | overcharged crystal, superconductor, platinum gem and duratium in tier I (pacing move implants-tier-1) | 104 recipes, e.g. `#c:plates/plastic`, `oritech:motor`, `oritech:overcharged_crystal` |
+| OK | `celestech:implants` | `oritech:reactor` | uranium pellets in tier I | 104 recipes, e.g. `#c:plates/plastic`, `oritech:motor`, `oritech:overcharged_crystal` |
 | OK | `celestech:refining` | `create:kinetics` | a mechanical piston in the rolling mill and the resonant pulverizer | `celestech:mesa/compresor` (Act 0 into Act 8) |
 | OK | `celestech:refining` | `rocketnautics:titanium_ore` | raw titanium crushes to ilmenite dust (weave) | `celestech:crushing/raw_titanium` (Act 8 into Act 8) |
 | OK | `celestech:refining` | `tfmg:industry` | fireproof bricks line the plasma arc furnace (weave) | `celestech:mesa/horno_arco` (Act 1 into Act 9) |
@@ -66,13 +66,13 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 | OK | `create_dragons_plus:fan_types` | `create:fluids` | an item drain in the fluid hatch; copper sheet in the fragile tank | 2 recipes, e.g. `create:copper_sheet`, `create:item_drain` |
 | OK | `create_enchantment_industry:enchanting` | `apotheosis:affixes` | Apotheosis materials and gem dust in the gem cutter, essences and affix templates | 7 recipes, e.g. `apotheosis:common_material`, `apotheosis:epic_material`, `apotheosis:gem_dust` |
 | OK | `create_enchantment_industry:enchanting` | `apothic_enchanting:enchanting` | pearl endshelf, infused breath and ender lead | 6 recipes, e.g. `apothic_enchanting:ender_lead`, `apothic_enchanting:infused_breath`, `apothic_enchanting:pearl_endshelf` |
-| OK | `create_enchantment_industry:enchanting` | `create:processing` | brass sheets, brass casing and andesite alloy in every machine | 14 recipes, e.g. `#c:ingots/brass`, `#c:plates/brass`, `create:andesite_alloy` |
-| OK | `create_enchantment_industry:enchanting` | `create_dragons_plus:fan_types` | the blaze enchanter and forger take Dragons Plus' blaze upgrade template | `create_enchantment_industry:smithing/blaze_enchanter` (Act 4 into Act 4) |
+| OK | `create_enchantment_industry:enchanting` | `create:processing` | a blaze burner beneath the spouted template and bookshelf | `create_enchantment_industry:smithing/blaze_enchanter` |
+| OK | `create_enchantment_industry:enchanting` | `create:processing` | a mechanical press above the spouted template and burner | `create_enchantment_industry:smithing/blaze_forger` |
 | OK | `create_enchantment_industry:printer` | `create:processing` | brass sheet and a spout | 14 recipes, e.g. `#c:ingots/brass`, `#c:plates/brass`, `create:andesite_alloy` |
 | OK | `create_hypertube:tubes` | `create:processing` | brass sheets and precision mechanisms | 10 recipes, e.g. `create:andesite_alloy`, `create:brass_hand`, `create:brass_sheet` |
 | OK | `create_jetpack:jetpack` | `create:fluids` | a Create fluid tank | 1 recipes, e.g. `create:chute`, `create:fluid_tank`, `create:precision_mechanism` |
 | OK | `create_jetpack:jetpack` | `create:kinetics` | a propeller and a shaft | 1 recipes, e.g. `create:chute`, `create:fluid_tank`, `create:precision_mechanism` |
-| OK | `create_mechanical_extruder:extruder` | `create:kinetics` | an andesite casing and shaft (brass casing for the brass extruder) | `create_mechanical_extruder:crafting/mechanical_extruder` (Act 0 into Act 7) |
+| OK | `create_mechanical_extruder:extruder` | `create:kinetics` | an andesite casing and shaft for the basic extruder. The brass upgrade takes the original machine and a brass casing | `create_mechanical_extruder:crafting/mechanical_extruder` (Act 0 into Act 7) |
 | OK | `create_mobile_packages:robo_bees` | `create:packages` | a packager in the mobile packager | `create_mobile_packages:mobile_packager` (Act 4 into Act 4) |
 | OK | `create_mobile_packages:robo_bees` | `create:vaults` | an item vault in each robo bee | `create_mobile_packages:robo_bee` (Act 3 into Act 4) |
 | OK | `create_pattern_schematics:patterns` | `create:processing` | an iron sheet in the empty pattern schematic | `create_pattern_schematics:pattern_schematic` (Act 1 into Act 1) |
@@ -103,13 +103,13 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 | OK | `createdieselgenerators:fuels` | `garnished:nuts` | peanuts pressed into plant oil (a second input from Act 3; seeds give it at Act 1) | 1 recipes, e.g. `garnished:garnish_powder`, `garnished:peanut` |
 | OK | `createframed:framed_glass_and_cardboard` | `create:processing` | Create's framed glass, cardboard and pulp | 228 recipes, e.g. `create:bound_cardboard_block`, `create:cardboard`, `create:cardboard_block` |
 | OK | `creategbd:turrets` | `create:kinetics` | a shaft | 2 recipes, e.g. `create:shaft`, `create:zinc_nugget` |
-| OK | `creategoggles:goggles` | `create:processing` | Create's goggles and brass sheets | 1 recipes, e.g. `#c:plates/brass`, `create:goggles` |
-| OK | `createhorsepower:horse_crank` | `create:kinetics` | a cogwheel in the crank | `createhorsepower:horse_crank` (Act 0 into Act 1) |
+| OK | `creategoggles:goggles` | `create:processing` | one pair of goggles fitted at the Tinkers worktable | `exile_tinkers:modifiers/goggles` |
+| OK | `createhorsepower:horse_crank` | `create:kinetics` | a cogwheel in the crank | `createhorsepower:horse_crank` |
 | OK | `createpropulsion:cockpit` | `simulated:sensors` | an optical sensor in the lidar; Simulated's gyroscopic mechanism and redstone magnets in the vectoring and ion thrusters | 9 recipes, e.g. `simulated:gyroscopic_mechanism`, `simulated:optical_sensor`, `simulated:redstone_magnet` |
 | OK | `createrailwaysnavigator:navigator` | `create:trains` | railway casing, display board, precision mechanism | 5 recipes, e.g. `#c:ingots/zinc`, `#c:plates/obsidian`, `create:andesite_alloy` |
 | OK | `culturaldelights:kitchen` | `expandeddelight:pantry` | the cask's cheese in crackers, chips and wraps (one cheese maker, #1384) | 3 recipes, e.g. `#c:dusts/cinnamon` |
-| OK | `delightfulcreators:kitchen` | `create:processing` | the mixer, spout and deployer recipes | 7 recipes, e.g. `#c:foods/dough/wheat`, `create:andesite_casing`, `create:shaft` |
-| OK | `delightfulcreators:kitchen` | `farmersdelight:kitchen` | the dishes and intermediates it automates | 110 recipes, e.g. `#c:crops/onion`, `#c:crops/tomato`, `#c:foods/cabbage` |
+| OK | `delightfulcreators:kitchen` | `create:processing` | the mixer, spout and deployer recipes | 9 recipes, e.g. `create:andesite_casing`, `create:shaft`, `create:wheat_flour` |
+| OK | `delightfulcreators:kitchen` | `farmersdelight:kitchen` | the dishes and intermediates it automates | 127 recipes, e.g. `#c:crops/onion`, `#c:crops/tomato`, `#c:foods/cooked_bacon` |
 | OK | `dndecor:containers` | `create:logistics` | a Create item vault (Act 3) | 170 recipes, e.g. `#c:ingots/brass`, `#c:ingots/zinc`, `#c:nuggets/brass` |
 | OK | `dndecor:palette` | `create:kinetics` | andesite alloy, brass and sheets | 170 recipes, e.g. `#c:ingots/brass`, `#c:ingots/zinc`, `#c:nuggets/brass` |
 | OK | `dndecor:palette` | `create:kinetics` | cogwheels, flywheels, crushing wheels and millstones to dye | 170 recipes, e.g. `#c:ingots/brass`, `#c:ingots/zinc`, `#c:nuggets/brass` |
@@ -128,6 +128,13 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 | OK | `everycomp:wood_sets` | `quark:woods` | a drying rack in each of its woods (our recipes for Every Compat's Twilight rack) | 3 recipes, e.g. `quark:ancient_planks`, `quark:azalea_planks`, `quark:blossom_planks` |
 | OK | `everycomp:wood_sets` | `spawn:islands` | a drying rack in date wood and in the forests' rotten wood | 2 recipes, e.g. `spawn:date_planks`, `spawn:rotten_planks` |
 | OK | `everycomp:wood_sets` | `tconstruct:slime_islands` | a drying rack in each of its woods (our recipes for Every Compat's Twilight rack) | 4 recipes, e.g. `tconstruct:bloodshroom_planks`, `tconstruct:enderbark_planks`, `tconstruct:greenheart_planks` |
+| OK | `exile_core:food` | `brewery:pub` | hops and kiln-dried barley ferment into barley beer | `brewery:exile/brewing/barley_beer` |
+| OK | `exile_core:food` | `culturaldelights:drinks` | mint in a chilled mojito | `culturaldelights:aging/chilling/mojito` |
+| OK | `exile_core:food` | `culturaldelights:drinks` | two agave in tequila | `culturaldelights:aging/distilling/tequila` |
+| OK | `exile_core:food` | `farm_and_charm:kitchen` | wild nettle and yeast ferment with hops | `brewery:exile/brewing/nettle_beer` |
+| OK | `exile_core:heater` | `createaddition:rolling` | two copper spools wind the coil | `exile_core:electric_heater` |
+| OK | `exile_core:heater` | `tfmg:industry` | six fireproof bricks line the heater | `exile_core:electric_heater` |
+| OK | `exile_core:stations` | `exile_tinkers:act0_tools` | pack a raw hide with two bark strips before hanging it | `exile_core:barked_hide` |
 | OK | `exile_core:stockpiles` | `alexscaves:caves` | pewen and thornwood crates | `exile_core:pewen_crate` (Act 2 into Act 2) |
 | OK | `exile_core:stockpiles` | `bloomingnature:biomes` | a crate from each Blooming Nature wood's planks (#1025) | `exile_core:aspen_crate` (Act 0 into Act 0) |
 | OK | `exile_core:stockpiles` | `botania:stones` | livingwood and dreamwood crates | `exile_core:livingwood_crate` (Act 3 into Act 3) |
@@ -135,6 +142,16 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 | OK | `exile_core:stockpiles` | `garnished:nuts` | nut and sepia wood crates | `exile_core:nut_crate` (Act 0 into Act 3) |
 | OK | `exile_core:stockpiles` | `goety:decor` | a crate from each Goety wood's planks (Acts 5-8) | `exile_core:chorus_crate` (Act 8 into Act 8) |
 | OK | `exile_core:stockpiles` | `tconstruct:slime_islands` | a crate from each slime-island wood's planks | `exile_core:greenheart_crate` (Act 0 into Act 1) |
+| OK | `exile_tinkers:act0_tools` | `exile_core:pottery` | two ingots of molten copper make a pick head in a fired mould | mould_casting/copper.json |
+| OK | `exile_tinkers:assembly` | `butterflies:bugs` | silk binds the Bloomwrap Hat | prefab_plans/bloomwrap_hat.json |
+| OK | `exile_tinkers:assembly` | `hexalia:herbcraft` | an earth node and rabbage fit the Bloomwrap Hat | prefab_plans/bloomwrap_hat.json |
+| OK | `exile_tinkers:assembly` | `tconstruct:tools` | helmet plating and maille form the Bloomwrap Hat | prefab_plans/bloomwrap_hat.json |
+| OK | `exile_tinkers:modifiers` | `alexscaves:creatures` | corrodent teeth for Burrowing | `exile_tinkers:modifiers/burrowing` |
+| OK | `exile_tinkers:modifiers` | `alexscaves:creatures` | heavyweight for Wrecking | `exile_tinkers:modifiers/wrecking` |
+| OK | `exile_tinkers:modifiers` | `alexscaves:creatures` | shadow silk for Shrouded | `exile_tinkers:modifiers/shrouded` |
+| OK | `exile_tinkers:modifiers` | `deeperdarker:otherside` | resonarium for Sonic Ward | `exile_tinkers:modifiers/sonic_ward` |
+| OK | `exile_tinkers:modifiers` | `deeperdarker:otherside` | sculk bone for Echolocation | `exile_tinkers:modifiers/echolocation` |
+| OK | `exile_tinkers:molten` | `molten_metals:pour` | a spout fills the iron ingot mold with 90 mB of molten iron | `molten_metals:pouring/iron` |
 | OK | `expandeddelight:pantry` | `farmersdelight:kitchen` | the pot and board | 10 recipes, e.g. `#c:crops/onion`, `#c:crops/tomato`, `#c:foods/pasta` |
 | OK | `exposure:photography` | `create:processing` | sequenced assembly develops film faster | 1 recipes, e.g. `#c:ingots/brass` |
 | OK | `extendedae:addons` | `ae2:network` | interfaces, pattern providers, cables and processors | 48 recipes, e.g. `#ae2:all_certus_quartz`, `#ae2:all_quartz_dust`, `#ae2:glass_cable` |
@@ -157,7 +174,10 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 | OK | `hearth_and_timber:timber` | `bloomingnature:biomes` | each Blooming Nature wood's planks, slabs and stripped logs make its beams, boards, pillars and railings | 76 recipes, e.g. `bloomingnature:aspen_planks`, `bloomingnature:aspen_slab`, `bloomingnature:baobab_planks` |
 | OK | `hearth_and_timber:timber` | `meadow:alpine` | pine planks and slabs | 6 recipes, e.g. `meadow:pine_planks`, `meadow:pine_slab` |
 | OK | `hexalia:herbcraft` | `butterflies:bugs` | silk moth silk (Hexalia's own silk merged into it) in the silk idol | 1 recipes, e.g. `butterflies:silk` |
-| OK | `hexalia:herbcraft` | `chemlib:elements` | those salts are ChemLib's dusts (sulfur, calcium oxide, sodium chloride), and Hexalia's own salt is ChemLib's | `hexalia:fire_node_from_ritual_table` (Act 0 into Act 1) |
+| OK | `hexalia:herbcraft` | `chemlib:elements` | calcium oxide for the earth node | `hexalia:earth_node_from_ritual_table` |
+| OK | `hexalia:herbcraft` | `chemlib:elements` | potassium nitrate for the air node | `hexalia:air_node_from_ritual_table` |
+| OK | `hexalia:herbcraft` | `chemlib:elements` | sodium chloride for the water node | `hexalia:water_node_from_ritual_table` |
+| OK | `hexalia:herbcraft` | `chemlib:elements` | sulfur for the fire node | `hexalia:fire_node_from_ritual_table` |
 | OK | `interiors:seats` | `create:kinetics` | a Create seat in each colour | 32 recipes, e.g. `create:black_seat`, `create:blue_seat`, `create:brown_seat` |
 | OK | `irons_spellbooks:elixirs` | `farmers_spell:gluttony` | the alchemist's pot cooks an oakskin elixir with foodgeist seasoning; a wheat book cuts back to dough and arcane essence | 1 recipes, e.g. `farmers_spell:wheat_book` |
 | OK | `irons_spellbooks:scribing` | `chemlib:elements` | silver in uncommon ink | 1 recipes, e.g. `chemlib:iron_ii_sulfate_dust` |
@@ -167,7 +187,7 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 | OK | `legendary_monsters:side_bosses` | `alexscaves:tech` | scarlet neodymium in the eyes of magma and moss (Act 3) | 2 recipes, e.g. `alexscaves:scarlet_neodymium_ingot` |
 | OK | `light_bulb_addon_create_crafts_and__addions:fittings` | `create:processing` | electron tubes in the meters | `light_bulb_addon_create_crafts_and__addions:power_meter` (Act 2 into Act 4) |
 | OK | `light_bulb_addon_create_crafts_and__addions:fittings` | `createaddition:power` | a capacitor in the fuse box | `light_bulb_addon_create_crafts_and__addions:fuse_box` (Act 3 into Act 3) |
-| OK | `light_bulb_addon_create_crafts_and__addions:fittings` | `createaddition:rolling` | gold and electrum wire in fuses and breakers | 24 recipes, e.g. `#c:wires/copper`, `#c:wires/iron`, `createaddition:capacitor` |
+| OK | `light_bulb_addon_create_crafts_and__addions:fittings` | `createaddition:rolling` | copper wire and spools in fuses and breakers | 24 recipes, e.g. `#c:wires/copper`, `#c:wires/iron`, `createaddition:capacitor` |
 | OK | `light_bulb_addon_create_crafts_and__addions:high_voltage` | `immersiveengineering:wires` | an IE MV connector in every pylon arm | `light_bulb_addon_create_crafts_and__addions:pylon_arm` (Act 4 into Act 4) |
 | OK | `light_bulb_addon_create_crafts_and__addions:street` | `create:processing` | Create brass and sheets | 11 recipes, e.g. `#c:ingots/brass`, `#c:nuggets/brass`, `create:andesite_casing` |
 | OK | `light_bulb_addon_create_crafts_and__addions:street` | `createdieselgenerators:asphalt` | asphalt in the painted road lines (Act 7) | 2 recipes, e.g. `createdieselgenerators:asphalt_block` |
@@ -200,7 +220,7 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 | OK | `oritech:machines` | `createbiomass:biofuel` | bio-pellets for biopolymer (one biomass line) | 1 recipes, e.g. `createbiomass:bio_pellet` |
 | OK | `oritech:machines` | `tfmg:industry` | fireproof bricks line the powered furnace and the foundry (weave) | `exile_core:mechanical/oritech/crafting/foundry` (Act 1 into Act 7) |
 | OK | `oritech:oil` | `create:fluids` | the refinery module takes a Create fluid tank | 39 recipes, e.g. `create:andesite_casing`, `create:andesite_funnel`, `create:brass_casing` |
-| OK | `pamhc2foodextended:dishes` | `pamhc2foodcore:dishes` | its staples and utensils | 828 recipes, e.g. `#c:boiledegg`, `#c:condiments/mayonaise`, `#c:groundmeats/groundfish` |
+| OK | `pamhc2foodextended:dishes` | `pamhc2foodcore:dishes` | its staples and utensils | 825 recipes, e.g. `#c:boiledegg`, `#c:condiments/mayonaise`, `#c:groundmeats/groundfish` |
 | OK | `pantographsandwires:catenary` | `create:processing` | andesite alloy and cogwheels | 17 recipes, e.g. `#c:nuggets/zinc`, `create:andesite_alloy`, `create:cogwheel` |
 | OK | `petrolsparts:gearing` | `create:kinetics` | Create shafts | `petrolsparts:cutting/shaft_half_from_shaft` (Act 0 into Act 1) |
 | OK | `petrolsparts:gearing` | `gnkinetics:gears` | shaftless cogwheels cut into coaxial gears and the differential | 3 recipes, e.g. `gnkinetics:shaftless_cogwheel`, `gnkinetics:shaftless_large_cogwheel` |
@@ -224,6 +244,9 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 | OK | `superbwarfare:vehicles` | `oritech:machines` | Oritech's motor in 27 of the vehicles (tanks, helicopters, trucks, the towers) | 28 recipes, e.g. `#c:dusts/coal`, `oritech:motor` |
 | OK | `tconstruct:modifiers` | `create:kinetics` | a mechanical piston in the spring modifiers (double jump, knockback, punch, reach, multishot, bounce) | 18 recipes, e.g. `#c:ingots/brass`, `#c:ingots/zinc`, `#c:nuggets/brass` |
 | OK | `tconstruct:smeltery` | `mysticalagriculture:resource_crops` | cobalt, rose gold, amethyst bronze and the Nether alloys grow as resource crops (Acts 7-8) | 7 recipes, e.g. `mysticalagriculture:amethyst_bronze_essence`, `mysticalagriculture:cobalt_essence`, `mysticalagriculture:hepatizon_essence` |
+| OK | `tconstruct:tools` | `exile_tinkers:act0_tools` | bark binding | `exile_tinkers:act0/tool_binding_bark` |
+| OK | `tconstruct:tools` | `exile_tinkers:act0_tools` | cordage binding | `exile_tinkers:act0/tool_binding_cordage` |
+| OK | `tconstruct:tools` | `exile_tinkers:act0_tools` | rawhide binding | `exile_tinkers:act0/tool_binding_rawhide` |
 | OK | `tfmg:concrete` | `create:processing` | Create limestone crushed to limesand, cinder flour | `tfmg:crushing/limestone` (Act 1 into Act 1) |
 | OK | `tfmg:industry` | `create:processing` | the coke oven is Create industrial iron (weave) | `tfmg:crafting/materials/coke_oven` (Act 1 into Act 1) |
 | OK | `tfmg:industry` | `tconstruct:smeltery` | cast iron is poured into Tinkers casts (the Act 1 sand cast) | `tconstruct:smeltery/casting/metal/pig_iron/ingot_sand_cast` (Act 1 into Act 1) |
@@ -232,18 +255,3 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 | OK | `twilightforest:materials` | `mysticalagriculture:resource_crops` | ironwood, steeleaf, knightmetal and fiery grow as resource crops (Acts 7-8) | 4 recipes, e.g. `mysticalagriculture:fiery_ingot_essence`, `mysticalagriculture:ironwood_essence`, `mysticalagriculture:knightmetal_essence` |
 | OK | `undergarden:metals` | `mysticalagriculture:resource_crops` | cloggrum, froststeel, utherium, regalium, rogdorium and forgotten metal grow as resource crops (Acts 7-8) | 6 recipes, e.g. `mysticalagriculture:cloggrum_essence`, `mysticalagriculture:forgotten_metal_essence`, `mysticalagriculture:froststeel_essence` |
 | OK | `weather2:storms` | `create:processing` | electron tubes, a precision mechanism and pressed sheets in the tornado sensor, siren and deflector (Acts 3-4) | 3 recipes, e.g. `#c:ingots/brass`, `create:electron_tube`, `create:precision_mechanism` |
-| UNCHECKED | `exile_core:food` | `brewery:pub` | hops and kiln-dried grains ferment into the pack's beers; its bottled beers and whiskeys empty into the same fluids | our mods' recipes are not indexed |
-| UNCHECKED | `exile_core:food` | `culturaldelights:drinks` | agave and mint in tequila and the mojito; its bottled drinks empty into the pack's drink fluids | our mods' recipes are not indexed |
-| UNCHECKED | `exile_core:food` | `farm_and_charm:kitchen` | yeast in every keg ferment; wild nettle in nettle beer | our mods' recipes are not indexed |
-| UNCHECKED | `exile_core:heater` | `createaddition:rolling` | two copper spools, the coil | our mods' recipes are not indexed |
-| UNCHECKED | `exile_core:heater` | `tfmg:industry` | fireproof bricks, the lining | our mods' recipes are not indexed |
-| UNCHECKED | `exile_core:stations` | `exile_tinkers:act0_tools` | a knapped knife opens the stump. Pack a hide with bark or salt rotten flesh before hanging it. Dry leather in arid air for cordage. Salt pans adjust room humidity and spread heat or cold | our mods' recipes are not indexed |
-| UNCHECKED | `exile_tinkers:act0_tools` | `exile_core:pottery` | copper cast in moulds | our mods' recipes are not indexed |
-| UNCHECKED | `exile_tinkers:assembly` | `butterflies:bugs` | silk moth silk in the Hexalia prefabs | our mods' recipes are not indexed |
-| UNCHECKED | `exile_tinkers:assembly` | `hexalia:herbcraft` | Hexalia's herbs, resin, element nodes and celestial crystal are the fittings of its twenty prefabs (the athame first, #1497) | our mods' recipes are not indexed |
-| UNCHECKED | `exile_tinkers:assembly` | `tconstruct:tools` | Tinkers parts: blades, handles, plating and maille | our mods' recipes are not indexed |
-| UNCHECKED | `exile_tinkers:modifiers` | `alexscaves:creatures` | corrodent teeth (Burrowing), shadow silk (Shrouded) and heavyweight (Wrecking), #347 | our mods' recipes are not indexed |
-| UNCHECKED | `exile_tinkers:modifiers` | `deeperdarker:otherside` | sculk bone (Echolocation) and resonarium (Sonic Ward), #347; echo wood strips to bark like any log | our mods' recipes are not indexed |
-| UNCHECKED | `exile_tinkers:molten` | `molten_metals:pour` | the iron ingot mold: filled by a spout it becomes the filled mold | our mods' recipes are not indexed |
-| UNCHECKED | `hexalia:herbcraft` | `exile_core:chemistry` | each element node takes the lab's salt of its element: sulfur, quicklime, saltpeter and salt | our mods' recipes are not indexed |
-| UNCHECKED | `tconstruct:tools` | `exile_tinkers:act0_tools` | cordage, bark and rawhide bindings as Act 0 materials | our mods' recipes are not indexed |

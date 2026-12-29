@@ -492,9 +492,7 @@ gnkinetics,gnkinetics:large_industrial_gear,Large Industrial Gear,item,2,Enginee
 gnkinetics,gnkinetics:large_magnet_gear,Large Magnet Gear,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,paced: exotic-gearing
 gnkinetics,gnkinetics:magnet_gear,Magnet Gear,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,paced: exotic-gearing
 gnkinetics,gnkinetics:planetary_gear,Planetary Gear,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,paced: exotic-gearing
-gnkinetics,gnkinetics:planetary_gear_struct,Planetary Gear,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,paced: exotic-gearing
 gnkinetics,gnkinetics:ring_gear,Ring Gear,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,paced: exotic-gearing
-gnkinetics,gnkinetics:ring_gear_struct,Ring Gear,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,paced: exotic-gearing
 gnkinetics,gnkinetics:shaftless_brass_gear,Shaftless Brass Gear,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
 gnkinetics,gnkinetics:shaftless_cogstone,Shaftless Cogstone,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
 gnkinetics,gnkinetics:shaftless_cogwheel,Shaftless Cogwheel,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
@@ -508,34 +506,10 @@ gnkinetics,gnkinetics:tiny_brass_gear,Tiny Brass Gear,item,1,Engineering 5; its 
 gnkinetics,gnkinetics:tiny_cogwheel,Tiny Cogwheel,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
 gnkinetics,gnkinetics:worm_gear,Worm Gear,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,paced: exotic-gearing
 gnkinetics,gnkinetics:creative_gear_motor,,item,0,Creative only,,,,hide,datapack,,
-gnkinetics,gnkinetics:*_struct,,item,1,Internal multiblock part,,,,keep,none,,
-petrolsparts,petrolsparts:andesite_encased_corner_shaft,Andesite Encased Corner Shaft,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
-petrolsparts,petrolsparts:andesite_encased_separate_shaft_halves_assemblage,,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
-petrolsparts,petrolsparts:andesite_encased_single_shaft_assemblage,,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
-petrolsparts,petrolsparts:andesite_encased_straight_corner_shaft,,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
+gnkinetics,gnkinetics:*_struct,,block,2,Internal part of a ring or planetary gear,,,,hide,datapack,,The assembled gear supplies its own footprint.
 petrolsparts,petrolsparts:bevel_cogwheel,Bevel Cogwheel,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
-petrolsparts,petrolsparts:bevel_cogwheel/diagonal/dual,,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
-petrolsparts,petrolsparts:bevel_cogwheel/diagonal/encased/dual/andesite,,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
-petrolsparts,petrolsparts:bevel_cogwheel/diagonal/encased/dual/brass,,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
-petrolsparts,petrolsparts:bevel_cogwheel/diagonal/encased/single/andesite,,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
-petrolsparts,petrolsparts:bevel_cogwheel/diagonal/encased/single/brass,,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
-petrolsparts,petrolsparts:bevel_cogwheel/diagonal/single,,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
-petrolsparts,petrolsparts:bevel_cogwheel/orthogonal/corner,,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
-petrolsparts,petrolsparts:bevel_cogwheel/orthogonal/corner_and_shaft,,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
-petrolsparts,petrolsparts:bevel_cogwheel/orthogonal/four,,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
-petrolsparts,petrolsparts:bevel_cogwheel/orthogonal/four_and_shaft,,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
-petrolsparts,petrolsparts:bevel_cogwheel/orthogonal/opposite,,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
-petrolsparts,petrolsparts:bevel_cogwheel/orthogonal/opposite_and_shaft,,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
-petrolsparts,petrolsparts:bevel_cogwheel/orthogonal/single_and_shaft,,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
-petrolsparts,petrolsparts:bevel_cogwheel/orthogonal/single_axis,,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
-petrolsparts,petrolsparts:bevel_cogwheel/orthogonal/three,,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
-petrolsparts,petrolsparts:bevel_cogwheel/orthogonal/three_and_shaft,,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
-petrolsparts,petrolsparts:brass_encased_corner_shaft,Brass Encased Corner Shaft,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
-petrolsparts,petrolsparts:brass_encased_separate_shaft_halves_assemblage,,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
-petrolsparts,petrolsparts:brass_encased_single_shaft_assemblage,,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
-petrolsparts,petrolsparts:brass_encased_straight_corner_shaft,,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
 petrolsparts,petrolsparts:coaxial_cogwheel,Coaxial Cogwheel,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,paced: exotic-gearing
-petrolsparts,petrolsparts:coaxial_gear,,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,paced: exotic-gearing
+petrolsparts,petrolsparts:coaxial_gear,,block,2,Legacy block,,,,hide,datapack,petrolsparts:coaxial_cogwheel,Existing builds retain the old block. Cut a coaxial cogwheel at the saw.
 petrolsparts,petrolsparts:colossal_cogwheel,Colossal Cogwheel,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,paced: exotic-gearing
 petrolsparts,petrolsparts:corner_shaft,Corner Shaft,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
 petrolsparts,petrolsparts:differential,Differential,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,paced: exotic-gearing
@@ -543,18 +517,15 @@ petrolsparts,petrolsparts:friction_heater,Friction Heater,item,-,Engineering 22;
 petrolsparts,petrolsparts:high_friction_compound,High-Friction Compound,item,-,Not made,exile:engineering_bench,engineering,22,cut,datapack,create:blaze_burner,"Only fed the friction heater (cut, rule 2, #432); cut with it (#1134)"
 petrolsparts,petrolsparts:hydraulic_transmission,Hydraulic Transmission,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,
 petrolsparts,petrolsparts:large_coaxial_cogwheel,Large Coaxial Cogwheel,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,paced: exotic-gearing
-petrolsparts,petrolsparts:large_coaxial_gear,,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,paced: exotic-gearing
+petrolsparts,petrolsparts:large_coaxial_gear,,block,2,Legacy block,,,,hide,datapack,petrolsparts:large_coaxial_cogwheel,Existing builds retain the old block. Cut a coaxial cogwheel at the saw.
 petrolsparts,petrolsparts:movement,Movement,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,
 petrolsparts,petrolsparts:overload_clutch,Overload Clutch,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,paced: exotic-gearing
 petrolsparts,petrolsparts:planetary_gearset,Planetary Gearset,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,paced: exotic-gearing
-petrolsparts,petrolsparts:separate_shaft_halves_assemblage,,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
 petrolsparts,petrolsparts:shaft_half,Shaft Half,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
-petrolsparts,petrolsparts:single_shaft_assemblage,,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
-petrolsparts,petrolsparts:straight_corner_shaft,,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
-petrolsparts,petrolsparts:*encased*,,item,1,Engineering 5; casing on a part,exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
-petrolsparts,petrolsparts:brass_encased*,,item,1,Engineering 5; brass casing,exile:workbench,engineering,5,keep,none,,
-petrolsparts,petrolsparts:bevel_cogwheel/*,,item,1,Model,,,,keep,none,,paced: kinetic-refinements
-petrolsparts,petrolsparts:*assemblage*,,item,1,Engineering 5; shaft parts,exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
+petrolsparts,petrolsparts:straight_corner_shaft,,block,1,Assembly state,,,,hide,datapack,petrolsparts:corner_shaft,Place the corner shaft to turn a line.
+petrolsparts,petrolsparts:*encased*,,block,1,Assembly state,,,,hide,datapack,,Apply a casing to a placed part.
+petrolsparts,petrolsparts:bevel_cogwheel/*,,block,1,Assembly state,,,,hide,datapack,,Fit individual bevels to a shaft.
+petrolsparts,petrolsparts:*assemblage*,,block,1,Assembly state,,,,hide,datapack,,Assemble the halves in place.
 petrolsparts,petrolsparts:pneumatic_tube,Pneumatic Tube,item,-,Not offered: see replaced_by,,,,cut,config,"Create belts, chutes and chain conveyors",recipes.pneumaticTube = false: one item transport (redundancy audit)
 petrolsparts,petrolsparts:friction_heater,Friction Heater,item,-,"Engineering 22; high-friction compound (obsidian, superheated)",exile:engineering_bench,engineering,22,cut,datapack,create:blaze_burner,Rule 2 (#432): a heated basin with no new verb; its recipe is off
 petrolsparts,petrolsparts:redstone_transmission,,item,2,Engineering 10; shaft and redstone,exile:workbench,engineering,10,keep,none,,"verb: shift: a gearbox a lit signal wire shifts (#3382); rotation stays on shafts. Tracked: #2498 S4 (Ian may overrule, DESIGN-CALLS § Wiring S4)."

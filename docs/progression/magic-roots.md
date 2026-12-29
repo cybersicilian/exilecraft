@@ -19,15 +19,15 @@ There is one magical substance, **Resonance**: the charge stored in Resonium, th
 Every mod's energy is Resonance under one name and one unit. Ars Nouveau's Source, Botania's mana, Neo Vitae's Life
 Essence and Create: Enchantment Industry's liquid are all Resonance. Magic has four verbs, and each verb has **one
 owner**. You **Draw** Resonance from the world, **Hold** it in your body or in vessels, **Shape** it into things at one
-of three stations, and **Cast** it in one of three ways. Anything in the four mods that does a verb its owner already
+of three stations, and **Cast** it in one of four ways. Anything in the four mods that does a verb its owner already
 does is cut, and so is anything that needs its own currency, rune grammar or multiblock to learn.
 
 ```
    DRAW                    HOLD                       SHAPE                      CAST (from your body)
-   refining (tech) ──┐     body: one mana bar   ──►   pool: infuse one item      Iron's foci and tomes: fight
-   the garden      ──┼──►  vessels: tanks, pools,     apparatus: assemble        Ars spell book: compose utility
+   refining (tech) ──┐     body: one mana bar   ──►   pool: infuse one item      Iron's named spells: fight
+   the garden      ──┼──►  vessels: tanks, pools,     apparatus: assemble        Ars spells: compose effects
    blood           ──┘     jars, one fluid            inscription: write pages   blood sigils: held toggles
-                           carried by pipe or light
+                           carried by pipe or light          Goety's foci: cast or command
 ```
 
 ## Draw: three sources, each with its own cost
@@ -71,9 +71,9 @@ grammar, rune-type altar maths, Demon Will crucibles and Botania's brewing (Exil
 Enchanting stays Apothic Enchanting's job. Ars' enchantments (mana boost, mana regen, reactive) and the apparatus's
 enchanting recipes are cut, because the mana pool's size comes from gear traits, implants and Resonant Soul.
 
-## Cast: three modes, never two for one job
+## Four Ways to Cast
 
-All three draw on the body's one bar, and all three train Channeling.
+All four draw on the same bar. Summon and command foci train Summoning. The other foci train Channeling.
 
 | Mode | Owner | What it's for | Cut because a mode already owns it |
 | --- | --- | --- | --- |
@@ -81,12 +81,30 @@ All three draw on the body's one bar, and all three train Channeling.
 | Composed spells | Ars Nouveau's grammar: sentences of forms, effects and augments, written onto cards and played from wands as decks ([spellcraft.md](spellcraft.md)) | Fighting and shaping the world: bolts, zones and traps of any school; break, place, harvest, grow, light, blink, leap | Botania's rods (the Lands, Skies, Bifrost, Terra Firma and others are glyphs already); Neo Vitae's one-shot sigils |
 | Held toggles | Neo Vitae's sigils: switch one on, and it drains while it runs | Standing effects: magnetism, water walking, fire ward, projectile deflection, void-of-fluid | Sigils that repeat a glyph, a machine or a number: water, lava, blood light, green grove, phantom bridge, haste, holding |
 
-**A fourth mode: Goety's foci** (Ian, 2026-11-29: "Keep its spells too"). A focus in Goety's Dark Wand casts one of its 127 spells. Its 25 summon foci are the necromancer's (servants that stay) and train Summoning; the rest train Channeling. Its soul energy becomes the one bar through the bridge (#645). Where a focus repeats an Iron's spell (fireball, lightning, blizzard), both stay: one is cast from a focus, the other from a scroll or tome (families/goety.md).
+**A fourth mode: Goety's foci** (Ian, 2026-11-29: "Keep its spells too"). A focus in Goety's Dark Wand casts one of its 125 spells. Its 23 summon foci are the necromancer's (servants that stay) and train Summoning; the rest train Channeling. Its soul energy becomes the one bar through the bridge (#645). Where a focus repeats an Iron's spell (fireball, lightning, blizzard), both stay: one is cast from a focus, the other from a scroll or tome (families/goety.md).
+
+### Choosing a Spell
+
+| Job | Ready to Use | Composed Spell or Focus |
+| --- | --- | --- |
+| Heal | Iron’s Heal and Greater Heal use the holy school. | Soul Heal also reaches nearby allies and owned creatures. The Ars Heal glyph stays disabled. |
+| Light | Use a torch or lantern for a fixed light. | Ars Light takes a shape. Soul Light can become Glow Light, then Illuminate, or branch to Soul Bolt. |
+| Strike at range | Iron’s Firebolt and Magic Missile are complete spells with their own damage and school. | Projectile, Missile and Homing are delivery methods. Add Harm for damage or another effect for utility. Magic Bolt uses a Soul Bolt Focus and can curse a target. |
+| Raise the dead | Iron’s Raise Dead summons for a fight. | Goety servants can stay, level and take orders. |
+
+Each Ars form still accepts effects, filters and propagation. Harm takes the evocation reagent.
+Scribing a glyph spends Resonance at the table. The default base casting costs for Projectile, Missile and Homing are 10, 20 and 75 respectively, before an
+effect such as Harm (15). Iron’s Firebolt and Magic Missile each have a base of 10 and a level
+increment of 2. These are the mods’ starting values. The equipped spell, conversion and modifiers
+determine what a particular cast spends. Source for assembling a focus is a separate crafting cost.
+
+The censer uses two distinct plants from Dreamshroom, Ghost Fern, Siren Kelp, Spirit Bloom and
+Witchweed. The ten pairs produce ten effects without a wand or a tome.
 
 Since Spellcraft (2026-11-29, #528), Ars' ten damage glyphs are back, each under its Iron's school, and both kinds of
 spell are cast from the same vessels. A glyph or sigil with a school (Ignite and Freeze, for example) takes that school's reagent, the scroll forge's
 `irons_spellbooks:<school>_focus` tag, so it opens with its school. Ars' summon glyphs and familiars are cut:
-Summoning belongs to Iron's summons and our constructs.
+Summoning includes Iron’s temporary summons, Goety’s lasting servants and our constructs.
 
 ## Workers, accessories and gear
 

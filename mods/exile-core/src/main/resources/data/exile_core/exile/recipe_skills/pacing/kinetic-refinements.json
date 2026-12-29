@@ -13,6 +13,7 @@
     "create_connected:crafting/kinetics/vertical_parallel_gearbox_from_conversion",
     "create_connected:crafting/kinetics/vertical_six_way_gearbox_from_conversion",
     "create_things_and_misc:new_trapdoor_copper",
+    "exile_core:dedupe/gnkinetics/crafting/tiny_cogwheel",
     "gnkinetics:crafting/cogstone",
     "gnkinetics:crafting/cogstone_from_conversion",
     "gnkinetics:crafting/hollow_cogwheel_from_conversion",

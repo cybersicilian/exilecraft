@@ -4,6 +4,16 @@
     "mb": 250,
     "container": "createcafe:boba_cup"
   },
+  "createcafe:apricot_milk_tea": {
+    "fluid": "createcafe:apricot_tea",
+    "mb": 250,
+    "container": "createcafe:boba_cup"
+  },
+  "createcafe:avocado_milk_tea": {
+    "fluid": "createcafe:avocado_tea",
+    "mb": 250,
+    "container": "createcafe:boba_cup"
+  },
   "createcafe:banana_milk_tea": {
     "fluid": "createcafe:banana_tea",
     "mb": 250,
@@ -19,8 +29,78 @@
     "mb": 250,
     "container": "createcafe:boba_cup"
   },
+  "createcafe:cherry_milk_tea": {
+    "fluid": "createcafe:cherry_tea",
+    "mb": 250,
+    "container": "createcafe:boba_cup"
+  },
   "createcafe:coconut_milk_tea": {
     "fluid": "createcafe:coconut_tea",
+    "mb": 250,
+    "container": "createcafe:boba_cup"
+  },
+  "createcafe:dragonfruit_milk_tea": {
+    "fluid": "createcafe:dragonfruit_tea",
+    "mb": 250,
+    "container": "createcafe:boba_cup"
+  },
+  "createcafe:durian_milk_tea": {
+    "fluid": "createcafe:durian_tea",
+    "mb": 250,
+    "container": "createcafe:boba_cup"
+  },
+  "createcafe:fig_milk_tea": {
+    "fluid": "createcafe:fig_tea",
+    "mb": 250,
+    "container": "createcafe:boba_cup"
+  },
+  "createcafe:gooseberry_milk_tea": {
+    "fluid": "createcafe:gooseberry_tea",
+    "mb": 250,
+    "container": "createcafe:boba_cup"
+  },
+  "createcafe:grape_milk_tea": {
+    "fluid": "createcafe:grape_tea",
+    "mb": 250,
+    "container": "createcafe:boba_cup"
+  },
+  "createcafe:grapefruit_milk_tea": {
+    "fluid": "createcafe:grapefruit_tea",
+    "mb": 250,
+    "container": "createcafe:boba_cup"
+  },
+  "createcafe:guava_milk_tea": {
+    "fluid": "createcafe:guava_tea",
+    "mb": 250,
+    "container": "createcafe:boba_cup"
+  },
+  "createcafe:iced_coffee": {
+    "fluid": "createcafe:coffee",
+    "mb": 250,
+    "container": "createcafe:iced_coffee_cup_ice"
+  },
+  "createcafe:kiwi_milk_tea": {
+    "fluid": "createcafe:kiwi_tea",
+    "mb": 250,
+    "container": "createcafe:boba_cup"
+  },
+  "createcafe:lavender_milk_tea": {
+    "fluid": "createcafe:lavender_tea",
+    "mb": 250,
+    "container": "createcafe:boba_cup"
+  },
+  "createcafe:lemon_milk_tea": {
+    "fluid": "createcafe:lemon_tea",
+    "mb": 250,
+    "container": "createcafe:boba_cup"
+  },
+  "createcafe:lime_milk_tea": {
+    "fluid": "createcafe:lime_tea",
+    "mb": 250,
+    "container": "createcafe:boba_cup"
+  },
+  "createcafe:lychee_milk_tea": {
+    "fluid": "createcafe:lychee_tea",
     "mb": 250,
     "container": "createcafe:boba_cup"
   },
@@ -29,8 +109,43 @@
     "mb": 250,
     "container": "createcafe:boba_cup"
   },
+  "createcafe:orange_milk_tea": {
+    "fluid": "createcafe:orange_tea",
+    "mb": 250,
+    "container": "createcafe:boba_cup"
+  },
   "createcafe:oreo_milk_tea": {
     "fluid": "createcafe:oreo_tea",
+    "mb": 250,
+    "container": "createcafe:boba_cup"
+  },
+  "createcafe:papaya_milk_tea": {
+    "fluid": "createcafe:papaya_tea",
+    "mb": 250,
+    "container": "createcafe:boba_cup"
+  },
+  "createcafe:peach_milk_tea": {
+    "fluid": "createcafe:peach_tea",
+    "mb": 250,
+    "container": "createcafe:boba_cup"
+  },
+  "createcafe:persimmon_milk_tea": {
+    "fluid": "createcafe:persimmon_tea",
+    "mb": 250,
+    "container": "createcafe:boba_cup"
+  },
+  "createcafe:pineapple_milk_tea": {
+    "fluid": "createcafe:pineapple_tea",
+    "mb": 250,
+    "container": "createcafe:boba_cup"
+  },
+  "createcafe:plum_milk_tea": {
+    "fluid": "createcafe:plum_tea",
+    "mb": 250,
+    "container": "createcafe:boba_cup"
+  },
+  "createcafe:pomegranate_milk_tea": {
+    "fluid": "createcafe:pomegranate_tea",
     "mb": 250,
     "container": "createcafe:boba_cup"
   },
@@ -44,6 +159,11 @@
     "mb": 250,
     "container": "createcafe:boba_cup"
   },
+  "createcafe:starfruit_milk_tea": {
+    "fluid": "createcafe:starfruit_tea",
+    "mb": 250,
+    "container": "createcafe:boba_cup"
+  },
   "createcafe:strawberry_milk_tea": {
     "fluid": "createcafe:strawberry_tea",
     "mb": 250,
@@ -54,14 +174,14 @@
     "mb": 250,
     "container": "createcafe:boba_cup"
   },
+  "createcafe:tamarind_milk_tea": {
+    "fluid": "createcafe:tamarind_tea",
+    "mb": 250,
+    "container": "createcafe:boba_cup"
+  },
   "createcafe:watermelon_milk_tea": {
     "fluid": "createcafe:watermelon_tea",
     "mb": 250,
     "container": "createcafe:boba_cup"
-  },
-  "createcafe:iced_coffee": {
-    "fluid": "createcafe:coffee",
-    "mb": 250,
-    "container": "createcafe:iced_coffee_cup_ice"
   }
 }

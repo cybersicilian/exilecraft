@@ -3276,7 +3276,7 @@
   "exile_frontier.adv.tolling_ring.concrete.desc": "Crush limestone to limesand. In a mixer, clay and limesand make cement; sand, cement and gravel make concrete mix; mix it with water and bucket it.",
   "betteradvancements.criterion.exile_frontier:tolling_ring/concrete.c0": "A bucket of liquid concrete",
   "exile_frontier.adv.tolling_ring.horse_crank": "Horse Power",
-  "exile_frontier.adv.tolling_ring.horse_crank.desc": "Leash a horse to a horse crank. Run a shaft to a millstone and stay within 12 blocks of the stone while the horse grinds a batch.",
+  "exile_frontier.adv.tolling_ring.horse_crank.desc": "Feed an adult cow or horse and leash it to a horse crank on a clear 7 by 7 dirt pad. Run a shaft to a millstone and stay within 12 blocks of the stone while it grinds a batch.",
   "betteradvancements.criterion.exile_frontier:tolling_ring/horse_crank.c0": "Mill a batch with horse power",
   "betteradvancements.criterion.exile_frontier:tolling_ring/horse_crank.after": "After: Let the Land Work",
   "exile_frontier.adv.tolling_ring.chisel": "Iron Chisel",

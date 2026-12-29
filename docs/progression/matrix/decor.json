@@ -432,8 +432,8 @@
     "bits_n_bobs": {
       "name": "Create: Bits 'n' Bobs",
       "subsystems": {
-        "kinetic_extras": {"name": "Chain drives, flanged and gigantic cogwheels, flywheel bearing", "pillar": "power", "act": 1,
-          "role": "Rotation shapes Create lacks: chain drives carry rotation along a chain, flanged and gigantic cogwheels and the flywheel bearing.",
+        "kinetic_extras": {"name": "Chain drives, flanged cogwheels, carriage and flywheel bearing", "pillar": "power", "act": 1,
+          "role": "Route a belt or rope over flanged wheels. A chain carriage moves along a run. The flywheel bearing carries a rotating build.",
           "leaf": "A transmission: it passes rotation back to Create's machines.",
           "takes": [
             {"from": "create:kinetics", "via": "power", "what": "rotation it carries on (its recipes carry feature conditions the checker cannot read)"},

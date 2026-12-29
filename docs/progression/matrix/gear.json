@@ -22,7 +22,9 @@
           "takes": [
             {"from": "exile_core:stations", "via": "gate", "what": "part builder, tinker station and pattern at the workbench"},
             {"from": "exile_core:skills", "via": "gate", "what": "Smithing sets each tool's level"},
-            {"from": "exile_tinkers:act0_tools", "via": "part", "what": "cordage, bark and rawhide bindings as Act 0 materials"},
+            {"from": "exile_tinkers:act0_tools", "via": "part", "what": "bark binding", "recipe": "exile_tinkers:act0/tool_binding_bark", "items": ["exile_tinkers:bark_strip", "tconstruct:tool_binding"]},
+            {"from": "exile_tinkers:act0_tools", "via": "part", "what": "rawhide binding", "recipe": "exile_tinkers:act0/tool_binding_rawhide", "items": ["exile_tinkers:rawhide_strip", "tconstruct:tool_binding"]},
+            {"from": "exile_tinkers:act0_tools", "via": "part", "what": "cordage binding", "recipe": "exile_tinkers:act0/tool_binding_cordage", "items": ["exile_tinkers:cordage", "tconstruct:tool_binding"]},
             {"from": "minecraft:terrain", "via": "material", "what": "flint and rock heads"},
             {"from": "minecraft:wood", "via": "material", "what": "wood handles and patterns"},
             {"from": "tconstruct:slime_islands", "via": "material", "what": "greenheart and earth slime materials"},
@@ -133,7 +135,7 @@
         "goggles": {"name": "Goggle fitting", "pillar": "make", "act": 2,
           "role": "Fit a pair of Create goggles to a Tinkers helmet at the worktable. Machine readouts and a gold inlay work together.",
           "takes": [
-            {"from": "create:processing", "via": "part", "what": "one pair of Create goggles"},
+            {"from": "create:processing", "via": "part", "what": "one pair of goggles fitted at the Tinkers worktable", "recipe": "exile_tinkers:modifiers/goggles", "items": ["create:goggles", "exile_tinkers:goggles"]},
             {"from": "exile_core:stations", "via": "gate", "what": "Engineering 10 for the goggles, then the Tinkers worktable"}
           ]}
       }

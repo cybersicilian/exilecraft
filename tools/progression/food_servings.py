@@ -32,6 +32,7 @@ CUTS = {
     "rusticdelight:pumpkin_pancakes": ("rusticdelight:pumpkin_pancake", 6),
     "rusticdelight:syrup_cheesecake": ("rusticdelight:syrup_cheesecake_slice", 4),
     "rusticdelight:vegetable_pancakes": ("rusticdelight:vegetable_pancake", 6),
+    "trailandtales_delight:cherry_cake": ("trailandtales_delight:cherry_cake_slice", 4),
     "trailandtales_delight:cherry_cheese_pie": ("trailandtales_delight:cherry_cheese_pie_slice", 4),
     "trailandtales_delight:crystal_crabapple_pie": ("trailandtales_delight:crystal_crabapple_pie_slice", 4),
     "trailandtales_delight:lantern_fruit_cheesecake": ("trailandtales_delight:lantern_fruit_cheesecake_slice", 4),
@@ -39,6 +40,7 @@ CUTS = {
     "twilightdelight:cooked_naga_meat": ("twilightdelight:cooked_naga_piece", 2),
     "twilightdelight:torchberry_cake": ("twilightdelight:torchberry_cake_slice", 7),
     "twilightdelight:torchberry_pie": ("twilightdelight:torchberry_pie_slice", 4),
+    "twilightdelight:twilight_cake": ("twilightdelight:twilight_cake_slice", 7),
 }
 
 # Farmer's Delight FeastBlock and its subclasses give four servings. The fondue

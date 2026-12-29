@@ -10,6 +10,7 @@ import com.cybersicilian.exile_core.food.FoodStacks;
 import com.simibubi.create.AllRecipeTypes;
 import com.simibubi.create.content.processing.basin.BasinBlockEntity;
 import com.simibubi.create.content.processing.basin.BasinRecipe;
+import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 import com.simibubi.create.content.processing.recipe.HeatCondition;
 import java.util.Comparator;
 import java.util.Optional;
@@ -23,6 +24,9 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.level.block.Blocks;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 
@@ -37,6 +41,41 @@ public final class BasinCookingGameTest {
     private static final BlockPos AT = new BlockPos(1, 2, 1);
 
     private BasinCookingGameTest() {}
+
+    @GameTest(template = "empty", templateNamespace = "exile_core")
+    public static void manyullynNeedsTheCrucibleUntilTheMixFinishes(GameTestHelper h) {
+        var found = h.getLevel().getRecipeManager()
+                .getAllRecipesFor(AllRecipeTypes.MIXING.<net.minecraft.world.item.crafting.RecipeInput, BasinRecipe>getType())
+                .stream().filter(r -> r.id().toString().equals("molten_metals:alloying/manyullyn")).findFirst();
+        if (found.isEmpty()) {
+            h.succeed(); // Core can run without the metal pack. Its recipe presence is checked in the pack test.
+            return;
+        }
+        var recipe = found.get().value();
+        var crucible = BuiltInRegistries.BLOCK.get(ResourceLocation.parse("exile_frontier:keepers_crucible"));
+        var burner = BuiltInRegistries.BLOCK.get(ResourceLocation.parse("create:blaze_burner"));
+        h.setBlock(AT.below(), burner.defaultBlockState().setValue(BlazeBurnerBlock.HEAT_LEVEL, BlazeBurnerBlock.HeatLevel.SEETHING));
+        h.setBlock(AT, BuiltInRegistries.BLOCK.get(ResourceLocation.parse("create:basin")));
+        if (!(h.getBlockEntity(AT) instanceof BasinBlockEntity basin)) {
+            h.fail("no basin");
+            return;
+        }
+        var tank = basin.inputTank.getCapability();
+        var cobalt = BuiltInRegistries.FLUID.get(ResourceLocation.parse("tconstruct:molten_cobalt"));
+        var debris = BuiltInRegistries.FLUID.get(ResourceLocation.parse("tconstruct:molten_debris"));
+        h.assertTrue(tank.fill(new FluidStack(cobalt, 270), IFluidHandler.FluidAction.EXECUTE) == 270, "cobalt");
+        h.assertTrue(tank.fill(new FluidStack(debris, 90), IFluidHandler.FluidAction.EXECUTE) == 90, "debris");
+        h.assertFalse(BasinRecipe.match(basin, recipe), "heat alone allowed Manyullyn");
+        h.setBlock(AT.east().south(), crucible);
+        h.assertFalse(BasinRecipe.match(basin, recipe), "diagonal crucible counted");
+        h.setBlock(AT.east(), crucible);
+        h.assertTrue(BasinRecipe.match(basin, recipe), "adjacent crucible missed");
+        h.setBlock(AT.east(), Blocks.AIR);
+        h.assertFalse(BasinRecipe.apply(basin, recipe), "moved crucible still worked");
+        h.setBlock(AT.east(), crucible);
+        h.assertTrue(BasinRecipe.apply(basin, recipe), "failed mix consumed inputs or blocked retry");
+        h.succeed();
+    }
 
     @GameTest(template = "empty", templateNamespace = "exile_core")
     public static void aMixedDishIsStampedAndTrainsItsLoader(GameTestHelper h) {

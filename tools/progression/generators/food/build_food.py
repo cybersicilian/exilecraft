@@ -276,9 +276,8 @@ CF = "createcafe"
 L(CF, "createcafe:*", 3, "Fallback: Act 3 Create kitchen, Cooking 15", station="exile:kitchen", skill="cooking", level=15, kind="block")
 # Fruits Delight (2026-11-29) brings durian, fig, kiwi, lemon, lychee, orange, peach, persimmon and pineapple:
 # fit_fruits_delight.py keeps those teas and bridges their c:fruits/<t> tags
-ABSENT = {"aloe", "apricot", "avocado", "barberry", "blood", "cherry", "citron", "coconut", "dragonfruit", "gooseberry", "grape", "grapefruit",
-          "guava", "jackfruit", "lavender", "lime", "mana", "mana_berry", "mandarin", "papaya", "passionfruit",
-          "plum", "pomegranate", "pomelo", "redlove", "starfruit", "tamarind", "yucca", "blood_orange"}
+ABSENT = {"aloe", "barberry", "blood", "blood_orange", "citron", "jackfruit", "mana", "mana_berry", "mandarin",
+          "passionfruit", "pomelo", "redlove", "yucca"}
 for t in sorted(ABSENT):
     L(CF, f"createcafe:{t}_tea*", 3, "Tea of a fruit the pack lacks", "hide", mech="none",
       notes="Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it")

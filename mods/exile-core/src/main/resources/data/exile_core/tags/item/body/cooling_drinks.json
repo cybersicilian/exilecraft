@@ -50,6 +50,10 @@
       "required": false
     },
     {
+      "id": "createcafe:apricot_milk_tea",
+      "required": false
+    },
+    {
       "id": "createcafe:avocado_milk_tea",
       "required": false
     },
@@ -74,11 +78,19 @@
       "required": false
     },
     {
+      "id": "createcafe:cherry_milk_tea",
+      "required": false
+    },
+    {
       "id": "createcafe:coconut_iced_coffee",
       "required": false
     },
     {
       "id": "createcafe:coconut_milk_tea",
+      "required": false
+    },
+    {
+      "id": "createcafe:dragonfruit_milk_tea",
       "required": false
     },
     {
@@ -90,7 +102,19 @@
       "required": false
     },
     {
+      "id": "createcafe:gooseberry_milk_tea",
+      "required": false
+    },
+    {
       "id": "createcafe:grape_milk_tea",
+      "required": false
+    },
+    {
+      "id": "createcafe:grapefruit_milk_tea",
+      "required": false
+    },
+    {
+      "id": "createcafe:guava_milk_tea",
       "required": false
     },
     {
@@ -114,6 +138,10 @@
       "required": false
     },
     {
+      "id": "createcafe:lime_milk_tea",
+      "required": false
+    },
+    {
       "id": "createcafe:lychee_milk_tea",
       "required": false
     },
@@ -130,6 +158,10 @@
       "required": false
     },
     {
+      "id": "createcafe:papaya_milk_tea",
+      "required": false
+    },
+    {
       "id": "createcafe:peach_milk_tea",
       "required": false
     },
@@ -139,6 +171,10 @@
     },
     {
       "id": "createcafe:pineapple_milk_tea",
+      "required": false
+    },
+    {
+      "id": "createcafe:plum_milk_tea",
       "required": false
     },
     {
@@ -158,6 +194,10 @@
       "required": false
     },
     {
+      "id": "createcafe:starfruit_milk_tea",
+      "required": false
+    },
+    {
       "id": "createcafe:strawberry_iced_coffee",
       "required": false
     },
@@ -167,6 +207,10 @@
     },
     {
       "id": "createcafe:sweetberry_milk_tea",
+      "required": false
+    },
+    {
+      "id": "createcafe:tamarind_milk_tea",
       "required": false
     },
     {

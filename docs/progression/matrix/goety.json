@@ -10,12 +10,13 @@
           "leaf": "A sink: servants fight, guard and follow for their necromancer; the Command Post orders them through #exile_command:commandable.",
           "takes": [
             {"from": "exile_core:skills", "via": "gate", "what": "Summoning trains on every summon (hook #99)"},
-            {"from": "ars_nouveau:apparatus", "via": "gate", "what": "every summon focus is assembled on the apparatus (#646)"},
+            {"from": "ars_nouveau:apparatus", "via": "gate", "what": "18 summoning foci take Source at the apparatus"},
+            {"from": "exile_core:stations", "via": "gate", "what": "the Arcana Bench makes the Dark Wand, blanks and grid foci"},
             {"from": "goety:altar", "via": "gate", "what": "every binding and conversion is a dark altar ritual"},
             {"from": "neovitae:blood", "via": "gate", "what": "opens with the blood school at Act 5"}
           ]},
         "altar": {"name": "The dark altar and pedestals", "pillar": "magic", "act": 5,
-          "role": "The ritual station for what the apparatus can't do: summoning, binding and converting a living mob, the storm foci (the thunderstorm is their ingredient) and the lich potion (a sacrifice). Its other crafting rituals are Ars' apparatus recipes (#646), and a ritual's soul cost is the casting player's Resonance (#645).",
+          "role": "Built at the Arcana Bench for rituals the apparatus cannot perform: summoning, binding and converting a living mob, the storm foci (the thunderstorm is their ingredient) and the lich potion (a sacrifice). Its other crafting rituals are Ars' apparatus recipes (#646), and a ritual's soul cost is the casting player's Resonance (#645).",
           "takes": [
             {"from": "exile_core:skills", "via": "hook", "what": "a ritual's soul cost comes from the body's Resonance bar (DarkAltarSoulsMixin, #645)"},
             {"from": "chemlib:elements", "via": "material", "what": "silver is its ominous metal (#goety:ominous_metal_ingot): the monstrous core, pale crystal ball and shackles"},
@@ -41,10 +42,11 @@
             {"from": "goety:places", "via": "place", "what": "the trees and stones are found in Goety's structures and the Windswept Peaks"}
           ]},
         "spells": {"name": "Goety's spells: 102 foci cast from the Dark Wand, and the lich form", "pillar": "magic", "act": 5,
-          "role": "Magic's fourth cast mode: one focus in the Dark Wand at a time, each opening at its ritual's act (Nether, sky, storm, End), flight at Act 9; the Potion of Transformation makes a lich, whose skill multiplier comes from the home alone (#669).",
+          "role": "Magic's fourth cast mode: one focus in the Dark Wand at a time, each opening with its ingredients and school (Nether, sky, storm, End), flight at Act 9; the Potion of Transformation makes a lich, whose skill multiplier comes from the home alone (#669).",
           "leaf": "A sink: spells are cast, they make nothing.",
           "takes": [
-            {"from": "ars_nouveau:apparatus", "via": "gate", "what": "every focus is assembled on the apparatus (#646)"},
+            {"from": "ars_nouveau:apparatus", "via": "gate", "what": "59 Channeling foci take Source at the apparatus"},
+            {"from": "exile_core:stations", "via": "gate", "what": "the Arcana Bench makes the Dark Wand, blanks and grid foci"},
             {"from": "goety:altar", "via": "gate", "what": "the storm foci and the lich potion stay dark altar rituals (a thunderstorm, a sacrifice)"},
             {"from": "exile_core:skills", "via": "gate", "what": "Channeling trains on every cast (hook #99)"},
             {"from": "exile_core:home", "via": "hook", "what": "a lich's multiplier is the home score alone (#669)"},

@@ -21,6 +21,23 @@ class CatalogueTests(unittest.TestCase):
                 self.assertNotIn("creative", item)
                 self.assertFalse(item.endswith("_sheet"))
 
+    def test_gearing(self):
+        pairs = {k: v for k, v in GROUPS.items() if any(i.startswith(("gnkinetics:", "bits_n_bobs:")) for i in v)}
+        self.assertEqual(10, len(pairs))
+        for group, ids in pairs.items():
+            self.assertEqual(2, len(ids), group)
+            self.assertTrue(HIDDEN.isdisjoint(ids), group)
+            for shape in ("shaftless", "hollow", "large", "tiny", "flanged"):
+                self.assertEqual(shape in ids[0], shape in ids[1], group)
+        self.assertEqual(ITEMS["gnkinetics:cogstone"], ITEMS["gnkinetics:industrial_gear"])
+        for part in ("petrolsparts:differential", "petrolsparts:planetary_gearset", "petrolsparts:colossal_cogwheel",
+                     "gnkinetics:worm_gear", "gnkinetics:planetary_gear", "bits_n_bobs:cogwheel_chain_carriage"):
+            self.assertNotIn(part, ITEMS)
+            self.assertNotIn(part, HIDDEN)
+        self.assertIn("bits_n_bobs:gigantic_cogwheel", HIDDEN)
+        self.assertIn("petrolsparts:coaxial_gear", HIDDEN)
+        self.assertNotIn("petrolsparts:coaxial_cogwheel", HIDDEN)
+
     def test_storage_and_protection(self):
         for item in ("create:fluid_tank", "create_connected:fluid_vessel"):
             self.assertEqual(ITEMS[item], "kinetics/fluid_tank")

@@ -171,22 +171,22 @@
     "gnkinetics": {
       "name": "Create: Gears n' Kinetics",
       "subsystems": {
-        "gears": {"name": "Gears: tiny, hollow, brass, industrial, magnet, planetary, ring and worm gears, cog cranks", "pillar": "power", "act": 0,
-          "role": "Gear shapes Create lacks, for compact ratio and direction changes in a rotation line; the pack's one set of shaftless and cog-crank parts.",
+        "gears": {"name": "Gears: tiny, hollow, brass, industrial, magnet, planetary, ring and worm gears, cog cranks", "pillar": "power", "act": 1,
+          "role": "Use a tiny cog or worm for a tight ratio change. Thread a shaft through a hollow cog. Link chainable wheels for a long run or turn a train by hand with a cog crank.",
           "takes": [
             {"from": "create:kinetics", "via": "part", "what": "Create shafts and cogwheels", "items": ["create:shaft", "gnkinetics:cogstone"]},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 1 to 5"}
+            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 5 for shaft routing and 10 for worm, ring and planetary gears"}
           ]}
       }
     },
     "petrolsparts": {
       "name": "Petrol's Parts",
       "subsystems": {
-        "gearing": {"name": "Bevel and coaxial cogwheels, corner shafts, differential, planetary gearset, hydraulic transmission", "pillar": "power", "act": 0,
-          "role": "Gearing that turns, splits and sums rotation (bevel corners, the differential, planetary sets, hydraulic transmission at Act 2), so a line bends without a gearbox per turn.",
+        "gearing": {"name": "Bevel and coaxial cogwheels, corner shafts, differential, planetary gearset, hydraulic transmission and colossal cogwheel", "pillar": "power", "act": 1,
+          "role": "Turn a corner with bevels or run two speeds on one axis. A differential combines rotation. A colossal wheel turns once per three large or six small turns.",
           "takes": [
             {"from": "create:kinetics", "via": "part", "what": "Create shafts", "items": ["create:shaft", "petrolsparts:shaft_half"]},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 1 to 10"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 5 to 10"},
             {"from": "gnkinetics:gears", "via": "part", "what": "shaftless cogwheels cut into coaxial gears and the differential"}
           ]}
       }

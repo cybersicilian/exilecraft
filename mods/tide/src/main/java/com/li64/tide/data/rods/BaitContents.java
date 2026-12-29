@@ -123,7 +123,7 @@ public class BaitContents {
                 this.items.set(index, worn);
                 return;
             }
-            bait.shrink(1);
+            this.items.set(index, bait.copyWithCount(bait.getCount() - 1));
         }
 
         public void shrinkAll() {

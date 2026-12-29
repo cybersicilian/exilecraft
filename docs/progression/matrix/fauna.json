@@ -194,7 +194,7 @@
       "subsystems": {
         "trough": {"name": "The feeding trough", "pillar": "settle", "act": 1,
           "role": "Self-feeding pens: animals eat from the trough, the one husbandry automation before Create.",
-          "leaf": "A pen fixture: it feeds animals and is taken by nothing.",
+          "leaf": "A pen fixture that feeds the herd, including draft animals.",
           "takes": [
             {"from": "minecraft:farming", "via": "host", "what": "feeds the farm's animals"},
             {"from": "exile_core:stations", "via": "gate", "what": "exile:carpentry_bench"},

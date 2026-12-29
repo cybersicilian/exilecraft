@@ -1,5 +1,5 @@
 {
-  "_comment": "Act 2 create-core (#1145): its 77 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "_comment": "Act 2 create-core (#1145): its 73 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
   "prerequisites": [
     "exile:act1/create_core"
   ],
@@ -11,7 +11,7 @@
       "item": "exile_core:brass_kit"
     }
   ],
-  "count": 40,
+  "count": 39,
   "time": 10,
   "unlocks": [
     "create:brass_funnel",
@@ -70,9 +70,7 @@
     "gnkinetics:large_magnet_gear",
     "gnkinetics:magnet_gear",
     "gnkinetics:planetary_gear",
-    "gnkinetics:planetary_gear_struct",
     "gnkinetics:ring_gear",
-    "gnkinetics:ring_gear_struct",
     "gnkinetics:shaftless_industrial_gear",
     "gnkinetics:shaftless_large_industrial_gear",
     "gnkinetics:worm_gear",
@@ -81,12 +79,10 @@
     "numismatics:salepoint",
     "numismatics:vendor",
     "petrolsparts:coaxial_cogwheel",
-    "petrolsparts:coaxial_gear",
     "petrolsparts:colossal_cogwheel",
     "petrolsparts:differential",
     "petrolsparts:hydraulic_transmission",
     "petrolsparts:large_coaxial_cogwheel",
-    "petrolsparts:large_coaxial_gear",
     "petrolsparts:movement",
     "petrolsparts:overload_clutch",
     "petrolsparts:planetary_gearset",

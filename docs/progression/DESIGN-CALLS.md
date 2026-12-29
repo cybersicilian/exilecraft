@@ -1,5 +1,27 @@
 # Design calls from the progression ledger
 
+## Focus Recipes and Casting Roles (#3751)
+
+The 3.2.3 jar registers 126 focus items including the blank. Bouldering has a model alone. Remove its offer
+and restore the 17 grid recipes and Monsoon ritual still suppressed by the old removal list. Keep every
+apparatus replacement in force. The grid belongs at the Arcana Bench, including the altar and pedestals.
+Magic Sword follows Vexing into Act 6. Foundry loot and shop stock also respect Act 6 for Sonic Boom and Thunderbolt. Flight keeps its aluminium and wing membrane at Act 9.
+
+## Draft Animals at the Crank (#3751)
+
+Animal power works away from rivers and wind. It uses the same meal as milk and wool, including the extra day
+for a stable meal. The crank keeps its own path speeds and worker sizes. A lead alone supplies no power.
+Only a fed adult taking a step in a clear circle can drive the shaft. Check the next step immediately and the
+whole circle once a second. Keep the animal and lead in place when hungry or blocked so work can resume.
+
+## Alloys at the Basin (#3751)
+
+Keep early brass and the other early mixes available at their existing heat. Once an alloy belongs to Act 5
+or later, mixing its fluids in Create also takes the Foundry Keeper's Crucible against a face of the basin.
+Use the same block tag as Tinkers. Check again when the mixer finishes so moving the crucible cannot bypass it.
+Remelting stock, pouring and quenching still work on their own. The ledger names the solid additions that fit
+a two-fluid basin. A smeltery can still take the full liquid recipe.
+
 ## Field medicine (2026-12-28, #3795)
 
 Keep each wild herb useful both at the wound and at the cauldron. One dose per illness halves the time left and eases symptoms. The dose follows the patient across saves so a stack of flowers cannot replace full cures. Yarrow, meadowsweet and chime lily together also make Fever tonic in the clay cauldron. It clears infection and buys time to dress open wounds. [Sources, effects and preparation](../systems/body.md#field-medicine).
@@ -1788,9 +1810,9 @@ Added at Ian's request on 2026-11-29 and fitted under the wire-in pass. Generato
 
 Ruled by Ian, 2026-11-29 (question cards): calls 1, 3 and 9 below.
 
-1. **Goety keeps its spells (Ian: "Keep its spells too").** All 127 foci stay. Goety is magic's fourth cast mode, a
+1. **Goety keeps its spells (Ian: "Keep its spells too").** All 125 filled foci and the blank stay. Goety is magic's fourth cast mode, a
    focus in the Dark Wand, beside Iron's named spells, Ars' composed spells and Neo Vitae's held sigils. Each focus
-   opens at its ritual's act. The flight focus waits for Act 9. The 25 summon and command foci train Summoning, the
+   opens at its ritual's act. The flight focus waits for Act 9. The 23 summon and command foci train Summoning, the
    rest Channeling. Still cut: staffs, robes, gear, accessories, witch brewing, enchanting and locating rituals, the
    broom (families/goety.md). Open: where Goety's spells and Iron's overlap (fireball, lightning, blizzard), the two
    are kept, one cast from a focus and one from a scroll or tome. Balance them in play.
@@ -18355,3 +18377,27 @@ On the atlas, **P** or middle-click sends a short party signal. With Waymark, **
 Navigation sets the maximum horizontal error at 16, 8, 4, 2 and 0 blocks across its existing milestones. Each new mark snaps to the centre of a cell small enough to fit inside that radius. This keeps everyone's reading consistent and prevents repeated pings from averaging away the uncertainty. Old labels retain their position.
 
 A traveller can find their party from the first atlas. The compass supplies heading. The existing Navigation 25 Waymark perk lets a traveller write on explored ground. This preserves the survey tools and keeps Rendezvous useful for announcing a meeting point to the whole party. The atlas carries its ink, so a copied book serves as a route guide and later edits stay with each copy.
+
+## Fishing and the dock kitchen (#3751)
+
+- The Tinkers rod takes Tide's tackle. A tandem rig rolls after the first bite has used its bait.
+  A spent insect returns its net to the angler or the overnight holder. A returned container earns no catch credit.
+- Windbass, gilded minnow, luminescent jellyfish and lapis lanternfish bite in the Welkin's island water at Fishing 20.
+  The hook must be in the biome itself, as a neighbouring island can be within reach of open water.
+- Keep Lili's sack as a fishmonger's display. Its seven food items duplicate existing cuts and plates.
+  Farmer's Delight rolls salmon, Ocean's Delight stuffs cod and prepares fugu, and Crabber's Delight cooks tropical fish.
+  Ocean's Delight keeps its squid, guardian and elder guardian cuts. The guardian dishes follow their source in Act 5.
+
+## Create gearing and fittings (#3751)
+
+- Browse matching finishes together. A shaftless wheel leaves a gap. A hollow wheel accepts a passing
+  shaft. The two remain separate, as do thick gears, bevels, coaxial wheels and the two sizes of flange.
+  Recipes still ask for the specified material. The large hollow brass gear feeds the ring gear.
+- Use a chainable cog for linked shafts and a flanged pair for belt or rope. The chain carriage carries a build.
+  Petrol's colossal wheel meshes with large and small cogs. The gigantic wheel in Bits 'n' Bobs is locked
+  in release builds. Keep the saved blocks and leave their internal parts out of the Catalogue.
+- The tiny wooden cog takes a shaft and a wooden button at Engineering 5. A slab on that shaft makes a turntable.
+- The goggles fitting consumes Create goggles at the Tinkers worktable. Both blaze machines take a burner
+  and a spouted template. The bookshelf and lapis make the Enchanter, the press and iron make the Forger.
+- Research teaches the parts a player crafts. Placed bevel arrangements, old coaxial blocks and internal
+  gear footprints are excluded. The usual kit formula counts 161 unlocks in Act 1 and 73 in Act 2.

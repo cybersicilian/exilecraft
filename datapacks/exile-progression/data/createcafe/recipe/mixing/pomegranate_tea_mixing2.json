@@ -10,7 +10,7 @@
       "type": "neoforge:tag"
     },
     {
-      "amount": 125,
+      "amount": 250,
       "fluid": "create_confectionery:caramel",
       "type": "neoforge:single"
     }

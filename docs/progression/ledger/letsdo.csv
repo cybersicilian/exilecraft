@@ -1794,7 +1794,7 @@ herbalbrews,herbalbrews:yerba_mate_tea_block,Yerba Mate Tea,block,1,"Act 1 kitch
 lilis_lucky_lures,lilis_lucky_lures:anglers_hat,Anglers Hat,item,-,Cut,,,,cut,datapack,Tinkers armor; Simple Hats for looks,Rule 6: no other mod's armor or wear in the armor slots
 lilis_lucky_lures,lilis_lucky_lures:bamboo_fishing_rod,Bamboo Fishing Rod,item,-,Cut,,,,cut,datapack,Tide (#322); Create Integrated Farming's fishing net,One fishing engine; spear and dynamite are rule 6
 lilis_lucky_lures,lilis_lucky_lures:bamboo_fishing_rod_cast,Bamboo Fishing Rod Cast,item,-,Cut,,,,cut,datapack,Tide (#322); Create Integrated Farming's fishing net,One fishing engine; spear and dynamite are rule 6
-lilis_lucky_lures,lilis_lucky_lures:cooked_cod_meal,Cooked Cod Meal,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
+lilis_lucky_lures,lilis_lucky_lures:cooked_cod_meal,Cooked Cod Meal,item,-,Cut,,,,cut,datapack,oceansdelight:cooked_stuffed_cod,Serve the cooked stuffed cod.
 lilis_lucky_lures,lilis_lucky_lures:dynamite,Dynamite,item,-,Cut,,,,cut,datapack,Tide (#322); Create Integrated Farming's fishing net,One fishing engine; spear and dynamite are rule 6
 lilis_lucky_lures,lilis_lucky_lures:elastic_fishing_net,Elastic Fishing Net,block,-,Cut,,,,cut,datapack,none: decor placed only by the cut fish net,"Placed by lilis_lucky_lures:fish_net, which is cut; nothing else makes it (#584)"
 lilis_lucky_lures,lilis_lucky_lures:fish_bag,Fish Bag,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,"Verb: packs nine fish into a block, a fishmonger's sack (storage decor, #584); paced: second-kitchen"
@@ -1807,20 +1807,20 @@ lilis_lucky_lures,lilis_lucky_lures:fishing_net,Fishing Net,item,-,Cut,,,,cut,da
 lilis_lucky_lures,lilis_lucky_lures:fishing_net_full,Fishing Net Full,item,-,Cut,,,,cut,datapack,Tide (#322); Create Integrated Farming's fishing net,One fishing engine; spear and dynamite are rule 6
 lilis_lucky_lures,lilis_lucky_lures:floating_books,Floating Books,item,-,Cut,,,,cut,datapack,Tide's catch tables,"A floating loot pool of enchanted books (rules 1 and 8). Creative-only spawn item; the pool itself never spawns (#exile_core:never_spawns, #584)"
 lilis_lucky_lures,lilis_lucky_lures:floating_debris,Floating Debris,item,-,Cut,,,,cut,datapack,Tide's catch tables,"A floating junk pool (rule 1). Creative-only spawn item; the pool itself never spawns (#exile_core:never_spawns, #584)"
-lilis_lucky_lures,lilis_lucky_lures:grilled_tropical_fish,Grilled Tropical Fish,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
+lilis_lucky_lures,lilis_lucky_lures:grilled_tropical_fish,Grilled Tropical Fish,item,-,Cut,,,,cut,datapack,crabbersdelight:cooked_tropical_fish,Roast tropical fish at the fire.
 lilis_lucky_lures,lilis_lucky_lures:hanging_frame,Hanging Frame,block,-,Cut,,,,cut,datapack,tide:fish_display,"A rack that hangs a catch on show: Tide's fish display does it (rule 1, #584)"
 lilis_lucky_lures,lilis_lucky_lures:lilis_lucky_lures_banner,Completionist Banner: Lili's Lucky Lures,block,-,Cut,,,,cut,datapack,the Ledger,Completionist banners reward collecting; the Ledger tracks that (rule 4). WilderNature's bounty banners go with its bounties
 lilis_lucky_lures,lilis_lucky_lures:lilis_lucky_lures_wall_banner,Lilis Lucky Lures Wall Banner,block,-,Cut,,,,cut,datapack,the Ledger,Completionist banners reward collecting; the Ledger tracks that (rule 4). WilderNature's bounty banners go with its bounties
 lilis_lucky_lures,lilis_lucky_lures:ocean_fish_pool,Ocean Fish Pool,item,-,Cut,,,,cut,datapack,Tide's catch tables,"Its fishing pools hand out vanilla fish to any rod, outside Tide's catch tables (rule 1). Creative-only spawn item; the pool itself never spawns (#exile_core:never_spawns, #584)"
-lilis_lucky_lures,lilis_lucky_lures:puffer_plater,Puffer Platter,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
+lilis_lucky_lures,lilis_lucky_lures:puffer_plater,Puffer Platter,item,-,Cut,,,,cut,datapack,oceansdelight:fugu_roll,Wrap fugu slices around cooked rice.
 lilis_lucky_lures,lilis_lucky_lures:redstone_coil,Redstone Coil,block,-,Cut,,,,cut,datapack,the warfare family's turrets (docs/warfare.md),"A tesla coil that zaps fish, players or monsters: a turret (base defence is the warfare family's) and a fish farm outside Tide (rule 1, #584)"
 lilis_lucky_lures,lilis_lucky_lures:river_fish_pool,River Fish Pool,item,-,Cut,,,,cut,datapack,Tide's catch tables,"Its fishing pools hand out vanilla fish to any rod, outside Tide's catch tables (rule 1). Creative-only spawn item; the pool itself never spawns (#exile_core:never_spawns, #584)"
-lilis_lucky_lures,lilis_lucky_lures:salmon_rolls,Salmon Rolls,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
+lilis_lucky_lures,lilis_lucky_lures:salmon_rolls,Salmon Rolls,item,-,Cut,,,,cut,datapack,farmersdelight:salmon_roll,Roll sliced salmon with cooked rice.
 lilis_lucky_lures,lilis_lucky_lures:soaked_bag,Soaked Bag,item,-,Cut,,,,cut,datapack,Tide's catch tables,"A loot bag only the cut net and pools gave: fish, iron, diamonds and enchanted books (rules 1 and 8, #584)"
 lilis_lucky_lures,lilis_lucky_lures:spear,Spear,item,-,Cut,,,,cut,datapack,Tide (#322); Create Integrated Farming's fishing net,One fishing engine; spear and dynamite are rule 6
-lilis_lucky_lures,lilis_lucky_lures:uncooked_cod_meal,Uncooked Cod Meal,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
-lilis_lucky_lures,lilis_lucky_lures:uncooked_puffer_plater,Uncooked Puffer Platter,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
-lilis_lucky_lures,lilis_lucky_lures:uncooked_tropical_fish,Uncooked Tropical Fish,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
+lilis_lucky_lures,lilis_lucky_lures:uncooked_cod_meal,Uncooked Cod Meal,item,-,Cut,,,,cut,datapack,oceansdelight:stuffed_cod,Stuff a cod with vegetables and kelp.
+lilis_lucky_lures,lilis_lucky_lures:uncooked_puffer_plater,Uncooked Puffer Platter,item,-,Cut,,,,cut,datapack,oceansdelight:fugu_slice,Prepare pufferfish at the cutting board.
+lilis_lucky_lures,lilis_lucky_lures:uncooked_tropical_fish,Uncooked Tropical Fish,item,-,Cut,,,,cut,datapack,minecraft:tropical_fish,Cook the catch directly on a campfire.
 lilis_pottery,lilis_pottery:amphore,Amphore,block,0,"Act 0 masonry table, Construction 1",exile:masonry_table,construction,1,keep,none,,Glazed decor pottery; Lili's kiln against Exile Core's kiln is a call in #583
 lilis_pottery,lilis_pottery:black_amphore,Black Amphore,block,0,"Act 0 masonry table, Construction 1",exile:masonry_table,construction,1,keep,none,,Glazed decor pottery; Lili's kiln against Exile Core's kiln is a call in #583
 lilis_pottery,lilis_pottery:black_brick,Black Brick,item,0,"Act 0 masonry table, Construction 1",exile:masonry_table,construction,1,keep,none,,Glazed decor pottery; Lili's kiln against Exile Core's kiln is a call in #583

@@ -113,13 +113,12 @@
     "lilis_lucky_lures": {
       "name": "Let's Do Lili's Lucky Lures",
       "subsystems": {
-        "fish_meals": {"name": "Fish meals, fish pools, nets and trophy frames", "pillar": "survive", "act": 0,
-          "role": "Fish platters and rolls at the kitchen, and the fishing spot's dressing: river and ocean pools, floating debris, nets and frames that show the catch. Tide is the one fishing engine.",
-          "leaf": "Ends in the body.",
+        "fish_bag": {"name": "Fishmonger's sack", "pillar": "build", "act": 1,
+          "role": "Pack nine fish into a sack for a market stall or dock.",
+          "leaf": "A display for the day's catch.",
           "takes": [
-            {"from": "minecraft:fishing", "via": "material", "what": "cod, salmon, pufferfish and tropical fish"},
-            {"from": "exile_core:stations", "via": "gate", "what": "exile:kitchen"},
-            {"from": "exile_core:food", "via": "hook", "what": "calories and spoilage"}
+            {"from": "minecraft:fishing", "via": "material", "what": "nine fish"},
+            {"from": "exile_core:stations", "via": "gate", "what": "exile:kitchen"}
           ]}
       }
     },

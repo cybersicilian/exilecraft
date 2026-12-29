@@ -36,6 +36,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.neoforged.neoforge.common.util.FakePlayer;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.player.Player;
@@ -119,6 +120,7 @@ public final class Fishing {
 
     /** Credit a hand-retrieved catch made without a fishing-hook entity. */
     public static void recordCatch(ServerPlayer player, Iterable<ItemStack> catches) {
+        if (player instanceof FakePlayer) return;
         for (ItemStack stack : catches) {
             if (stack.isEmpty()) continue;
             FishingRules.Catch kind = kindOf(stack);
@@ -159,6 +161,7 @@ public final class Fishing {
         InterModComms.sendTo(TIDE, "cast_aim", () -> aim);
         InterModComms.sendTo(TIDE, "target_weight", () -> target);
         InterModComms.sendTo(TIDE, "catch_roller", NightLines::sink);
+        InterModComms.sendTo(TIDE, "line_roller", NightLines::lineSink);
         // The Deep's band on the depth meter's reading (#1299, FORK.md change 12): the sounding road.
         ToIntFunction<Player> deep = p -> p instanceof ServerPlayer sp ? AreaExposure.depthBand(sp) : 0;
         InterModComms.sendTo(TIDE, "depth_band", () -> deep);

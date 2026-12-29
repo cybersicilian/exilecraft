@@ -9,14 +9,33 @@ import com.li64.tide.data.rods.BaitData;
 import com.li64.tide.registries.TideItems;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.function.Consumer;
 
 public class BaitUtils {
+    /** Commit the bait before another hook can use it. Only spent bait leaves a container. */
+    public static void spend(ItemStack rod, Player angler, RandomSource rng, Consumer<ItemStack> returns) {
+        if (!hasBait(rod)) return;
+        BaitContents.Mutable contents = new BaitContents.Mutable(TideItemData.BAIT_CONTENTS.getOrDefault(rod, new BaitContents()));
+        List<ItemStack> eaten = contents.shrinkEaten(angler, rng);
+        TideItemData.BAIT_CONTENTS.set(rod, contents.toImmutable());
+        for (ItemStack spent : eaten) {
+            ItemStack left = CatchGates.baitLeft(spent);
+            if (!left.isEmpty()) returns.accept(left);
+        }
+    }
+
+    public static void giveBack(Player angler, ItemStack left) {
+        if (!angler.getInventory().add(left)) angler.drop(left, false);
+    }
+
     public static boolean hasBait(ItemStack rod) {
         if (rod == null) return false;
         return !getBaitItems(rod).isEmpty();

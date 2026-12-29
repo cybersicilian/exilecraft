@@ -10,8 +10,10 @@
           "leaf": "Ends in the Alchemy bench and the ritual table's plants",
           "takes": [
             {"from": "exile_core:alchemy", "via": "hook", "what": "Hexalia's brew effects are Core brews on the Alchemy map; its own small cauldron is cut (rule 1)"},
-            {"from": "exile_core:chemistry", "via": "part", "what": "each element node takes the lab's salt of its element: sulfur, quicklime, saltpeter and salt"},
-            {"from": "chemlib:elements", "via": "part", "what": "those salts are ChemLib's dusts (sulfur, calcium oxide, sodium chloride), and Hexalia's own salt is ChemLib's", "items": ["chemlib:sulfur_dust", "hexalia:fire_node"]},
+            {"from": "chemlib:elements", "via": "part", "what": "sulfur for the fire node", "items": ["chemlib:sulfur_dust", "hexalia:fire_node"], "recipe": "hexalia:fire_node_from_ritual_table"},
+            {"from": "chemlib:elements", "via": "part", "what": "potassium nitrate for the air node", "items": ["chemlib:potassium_nitrate_dust", "hexalia:air_node"], "recipe": "hexalia:air_node_from_ritual_table"},
+            {"from": "chemlib:elements", "via": "part", "what": "sodium chloride for the water node", "items": ["chemlib:sodium_chloride_dust", "hexalia:water_node"], "recipe": "hexalia:water_node_from_ritual_table"},
+            {"from": "chemlib:elements", "via": "part", "what": "calcium oxide for the earth node", "items": ["chemlib:calcium_oxide_dust", "hexalia:earth_node"], "recipe": "hexalia:earth_node_from_ritual_table"},
             {"from": "butterflies:bugs", "via": "part", "what": "silk moth silk (Hexalia's own silk merged into it) in the silk idol"}
           ]}
       }
@@ -101,13 +103,13 @@
           "role": "The Blaze Enchanter writes a template with Liquid Resonance. The Blaze Forger applies it. The gem cutter and affix augmentor handle Apotheosis gear. Skill experience stays with the player.",
           "leaf": "A sink: it finishes gear and gems on a Create line (enchantments, affixes, gem cuts); the gear is the product.",
           "takes": [
-            {"from": "create:processing", "via": "part", "what": "brass sheets, brass casing and andesite alloy in every machine"},
-            {"from": "create:kinetics", "via": "power", "what": "rotation and a blaze burner"},
+            {"from": "create:processing", "via": "part", "what": "a blaze burner beneath the spouted template and bookshelf", "recipe": "create_enchantment_industry:smithing/blaze_enchanter", "items": ["create:blaze_burner", "create_enchantment_industry:blaze_enchanter"]},
+            {"from": "create:kinetics", "via": "power", "what": "rotation for the processing line"},
             {"from": "apotheosis:affixes", "via": "part", "what": "Apotheosis materials and gem dust in the gem cutter, essences and affix templates"},
             {"from": "apothic_enchanting:enchanting", "via": "part", "what": "pearl endshelf, infused breath and ender lead"},
             {"from": "create_enchantment_industry:resonance", "via": "fluid", "what": "250 mB of Liquid Resonance spouted onto each enchanting template"},
             {"from": "exile_core:skills", "via": "gate", "what": "Engineering 22 to 55"},
-            {"from": "create_dragons_plus:fan_types", "via": "part", "what": "the blaze enchanter and forger take Dragons Plus' blaze upgrade template", "items": ["create_dragons_plus:blaze_upgrade_smithing_template", "create_enchantment_industry:blaze_enchanter"]}
+            {"from": "create:processing", "via": "part", "what": "a mechanical press above the spouted template and burner", "recipe": "create_enchantment_industry:smithing/blaze_forger", "items": ["create:mechanical_press", "create_enchantment_industry:blaze_forger"]}
           ]},
         "printer": {"name": "Printer", "pillar": "make", "act": 3,
           "role": "Copies written books, schematics, addresses and names on a Create line; enchanted-book copying is off (no duplicators).",

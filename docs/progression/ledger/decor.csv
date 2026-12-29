@@ -563,7 +563,7 @@ dndesires,dndesires:rare_*,,item,4,Easter-egg package skins,,,,hide,datapack,,
 dndesires,recipe:dndesires:seething/*,,recipe,-,Removed,,,,cut,datapack,create:crushing_wheel then splashing and smelting,"One ore chain; also removes diamonds from coal, lapis from calcite, debris doubling"
 dndesires,recipe:dndesires:freezing/*,,recipe,-,Removed,,,,cut,datapack,"vanilla's own recipes for ice, snow, obsidian, slime",
 dndesires,recipe:dndesires:hydraulic_compacting/*_gen,,recipe,-,"Cobblestone, stone and basalt generators removed",,,,cut,datapack,createcobblestone:* (the one early infinite),"Rule 5. The palette-stone, calcite and tuff compacting recipes stay (they consume lava and stone)"
-bits_n_bobs,bits_n_bobs:*,Bits 'n' Bobs,block,1,"Create parts and iron at the workbench, Engineering 5",exile:workbench,engineering,5,keep,none,,"Kinetic extras (flanged cogwheels, chain drives, gigantic cogwheel, flywheel bearing, chain pulley) and decor; Coverage (#1403): tiles for 13 stones, colour sets in 16 colours. Its encased flanged cogwheels and piston poles are live in andesite and brass casing and cut in its two iron casings (wave 3). Settled by Ian, 1 Dec, by card (#1591): the iron casings stay cut, andesite and brass stay live. Not open"
+bits_n_bobs,bits_n_bobs:*,Bits 'n' Bobs,block,1,"Create parts and iron at the workbench, Engineering 5",exile:workbench,engineering,5,keep,none,,"Kinetic extras (flanged cogwheels, chain drives, carriage and flywheel bearing) and decor; Coverage (#1403): tiles for 13 stones, colour sets in 16 colours. Its encased flanged cogwheels and piston poles are live in andesite and brass casing and cut in its two iron casings (wave 3). Settled by Ian, 1 Dec, by card (#1591): the iron casings stay cut, andesite and brass stay live. Not open"
 bits_n_bobs,bits_n_bobs:andesite_*,,block,0,Needs andesite alloy (Act 0),exile:workbench,engineering,1,keep,none,,
 bits_n_bobs,bits_n_bobs:brass_*,,block,1,Needs brass (Act 1),exile:workbench,engineering,5,gate,none,,
 bits_n_bobs,bits_n_bobs:*_tile*,,block,0,Needs Create's palette stones,exile:masonry_table,construction,1,keep,none,,
@@ -581,6 +581,8 @@ bits_n_bobs,bits_n_bobs:*girder*,,block,1,Needs Create girders (Act 1),exile:mas
 bits_n_bobs,bits_n_bobs:*_chair,,block,-,Cut by config: a third coloured chair,,,,cut,config,interiors:*_chair,bits_n_bobs-common.toml featureFlags.blocks.chairs = false
 bits_n_bobs,bits_n_bobs:brass_lamp,,block,-,Off in the mod's default config,,,,cut,config,createdeco:*_brass_lamp,
 bits_n_bobs,bits_n_bobs:test_rope,,item,1,Debug item,,,,hide,datapack,,
+bits_n_bobs,bits_n_bobs:gigantic_cogwheel,Gigantic Cogwheel,block,1,Development only,,,,hide,datapack,petrolsparts:colossal_cogwheel,Locked in Bits n Bobs release builds. The colossal wheel meshes with large and small cogs.
+bits_n_bobs,bits_n_bobs:gigantic_cogwheel_satellite,Gigantic Cogwheel Satellite,block,1,Internal part,,,,hide,datapack,,Internal footprint of the development wheel.
 bits_n_bobs,mechanic:bits_n_bobs:ponderous_planes,,mechanic,0,World preset (a flat Create test world),,,,keep,none,,Only shows on world creation; the server uses our world generation
 createdeco,recipe:createdeco:*,,recipe,1,Create metals by c: tag,,,,recipe,datapack,,"create:zinc_ingot, brass_ingot, *_sheet, *_nugget -> #c: tags (rule 7), wherever a kept recipe named them"
 dndecor,recipe:dndecor:*,,recipe,1,Create metals by c: tag,,,,recipe,datapack,,"create:zinc_ingot, brass_ingot, *_sheet, *_nugget -> #c: tags (rule 7), wherever a kept recipe named them"
