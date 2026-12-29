@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 07:46 MST, by codex-mcp-client: Published Exilecraft favicons on the wiki and player site (910088ae8, Pages 52542871879, Worker 41c9d112-f139-4294-a4c7-80880f9ac935). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 07:51 MST, by codex-mcp-client: #3709 Cold cache replay. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,13 +64,14 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-29 · #3709** · [Class, state and model trials](docs/state-memory.md#cache-admission-for-small-scenes) and [terrain sampling](docs/atlas-rows.md#terrain-correction-after-8) remain off. Private patches outside .9. Check saves, pixels, memory and FPS after #3750.
+
+
 **2026-12-29 · Favicons** · [Player site](https://mc.iancaltabiano.com/) and [Starfall Wiki](https://cybersicilian.github.io/exilecraft/) use `launcher/icons` for browser and touch icons. Published `910088ae8` and verified both live.
 
 **2026-12-29 · [Settlement register](docs/town-growth.md#reading-a-settlement) [#3812](https://github.com/cybersicilian/exilecraft/issues/3812)** · Charter, desk and boards show surveyed openings, residents and growth needs. 11 isolated JUnit checks passed. Paired play pending.
 
 **2026-12-29 · Late acts #3811** · Acts 4–10 judge delivered goods, rail service, extraction, precision work, replenishment, breathable flight and the installed Cannon lens. Paper marks two stores for a live trial.
-
-**2026-12-29 · #3709** · [Resize and heap](docs/state-memory.md#separating-the-window-resize-from-class-and-heap-growth) · Private `work/phase8/blood-vision.patch` beside the bake trial. Outside .9. Verify pixels, FPS and footprint after #3750.
 
 **2026-12-29 · Ledger #3793** · Full-page notes, edge tab focus and resumable search. Live check pending.
 
@@ -84,13 +85,9 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [Diary sketches](docs/dialogue/neighbours.md) #3702** · Stories, trades and tasks pick margin art. After the .9 source cut. Paired check pending.
 
-**2026-12-29 · #3709** · [Bake memory](docs/state-memory.md#temporary-storage-during-face-baking) · Private follow-up h-56b860 in `~/Documents/Codex/2026-12-28/goal-in-exilecraft-go-through-every/work/normals/bake-scratch.patch`. Outside .9. Offline allocation fell 32 B per face after warmup. Check live frames and memory after #3750.
-
 [Herbalism](docs/systems/body.md#herbalism) · 35 plants. Pair Core for #3810.
 
 **2026-12-29 · [Nightly .9 source cut](https://github.com/cybersicilian/exilecraft/issues/3798)** · 34 contributions. Recheck night9/check.py, check_reviews.py and stitch.py HEAD at cut. Use combined-3798.json overlay order, rebuild both sides with the server fixes, verify gameplay. Ledger regenerated against 470 indexed inputs.
-
-**2026-12-29 · #3709** · [Runtime object sizes](docs/state-memory.md#runtime-object-sizes), [codecs](docs/state-memory.md#property-mappings-after-first-use) and [terrain sampling](docs/atlas-rows.md#terrain-correction-after-8) stay opt-in. Check unopened maps, saves, seams, RAM and FPS after #3750.
 
 **2026-12-29 · Acts 0–3 #3809** · Working machinery, freight, commerce and storage choices. 45 route and guidance checks passed. Survival pending in #3798.
 
@@ -497,6 +494,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md) · [17:06–18:01 MST](docs/handoff/deltas-2026-12-28-evening.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 07:51 MST** · codex-mcp-client · `h-b8bc46` — #3709 Cold cache replay. **Next:** Check eligible live faces after #3750.
 - **2026-12-29 07:46 MST** · codex-mcp-client · `h-27b819` — Published Exilecraft favicons on the wiki and player site (910088ae8, Pages 52542871879, Worker 41c9d112-f139-4294-a4c7-80880f9ac935). **Next:** Complete.
 - **2026-12-29 07:43 MST** · codex-mcp-client · `h-043a5f` — #3812 Settlement roll, vacancies and growth advice at the charter, hall ledger and boards. **Next:** Run GrowthReportTest, TownsfolkArrivalTest and TownLedgerGameTest in the next paired build. **Issues:** opened #3812.
 - **2026-12-29 07:39 MST** · codex-mcp-client · `h-2f28f6` — #3798 Structure faces 081827b533. **Next:** Check trap states and towns in .9.

@@ -1744,6 +1744,72 @@ measure the process after leaving the area and after resource reload.
 A positive offline result on a fully retained sample does not establish
 a live memory reduction.
 
+### Cache admission for small scenes
+
+Keep the current `elementFaces` option off. Waiting for a second request
+reduces the memory penalty when a player sees only a few models. It can also
+force extra geometry work on the first visit. None of the measured admission
+rules removes the penalty at 256 shuffled Handcrafted models.
+
+The #3709 private Java 21 replay at `0ed31c210` compared insertion on
+misses 1, 2, 3, 4, 6 and 8. Each slot keeps a hash hint and, after admission,
+a weak face reference with an exact input and output snapshot. Hash collisions
+can change admission. Reuse always requires the full comparison. The control
+admits immediately to empty slots and needs a second miss to displace a live
+entry. The private change also needs two matching hints on cold slots. Neither
+touches drawing, assets, the list order, save data or any other cache size.
+
+The first shuffle (seed 3709) took the Handcrafted 256-model cost from
+1.48 to 0.53 MiB on the second miss, 0.21 MiB on the third and 0.13 MiB on
+the eighth. Waiting until the eighth dropped the full-catalog saving from
+10.62 to 6.10 MiB. Only the second-miss rule went on to timing.
+
+The second shuffle (10972) used the same input models and sprites for
+four implementations in each JVM. All faces matched stock in 32 vertex
+words, sprite identity, tint, direction, shade and ambient occlusion.
+The two catalogs are separate. Positive values below indicate net storage
+saved against no sharing. Negative values indicate extra memory. The estimate
+uses 48 bytes per avoided face, charges 272 bytes per occupied slot plus
+131,072 bytes for index and hint array payloads, and excludes array headers
+and fixed wrapper objects. It assumes every sampled model remains live.
+
+| Shuffled set | Models | Current MiB | Second miss MiB |
+|---|---:|---:|---:|
+| Handcrafted | 256 | −1.529 | −0.503 |
+| Handcrafted | 1,024 | −1.762 | −1.242 |
+| Handcrafted | 2,048 | −0.798 | −0.793 |
+| Handcrafted | 11,903 | +10.686 | +10.794 |
+| Every Compat | 256 | −0.325 | −0.233 |
+| Every Compat | 1,024 | −0.195 | −0.195 |
+| Every Compat | 2,048 | +0.043 | +0.035 |
+| Every Compat | 4,018 | +0.633 | +0.563 |
+
+Eight shuffled passes used the balanced four-way order above. Both cache
+arms used faceOrder. Values are median thread CPU in milliseconds and
+allocated MiB for a fresh bake. This includes geometry and the woven builder,
+with the same synthetic atlas tiles as above. Desktop contention limits
+timing precision. The experiment does not measure FPS or process memory.
+
+| Catalog | Stock | faceOrder | Current with faceOrder | Second miss with faceOrder |
+|---|---:|---:|---:|---:|
+| Handcrafted | 224.38 / 230.19 | 227.73 / 198.23 | 258.77 / 108.60 | 266.43 / 112.53 |
+| Every Compat | 78.47 / 75.94 | 66.64 / 64.74 | 65.68 / 55.88 | 75.87 / 56.59 |
+
+The private change won three of eight CPU pairs against the current trial
+in Handcrafted and two of eight in Every Compat. It lost all eight against
+stock in Handcrafted. Full-catalog retention improved by only 0.11 MiB
+there and fell by 0.07 MiB in Every Compat. Leave the trial and this
+candidate out of the default path. Next, measure live eligible model counts
+and cache occupancy before spending more CPU on geometry reuse.
+
+Local #3709 follow-ups live under
+`~/Documents/Codex/2026-12-28/goal-in-exilecraft-go-through-every/work/`.
+The rejected admission experiment is `coldfaces/admission.patch` with
+`coldfaces/evidence.zip`. The separate [bake scratch](#temporary-storage-during-face-baking)
+and [blood vision](#separating-the-window-resize-from-class-and-heap-growth)
+experiments are `normals/bake-scratch.patch` and `phase8/blood-vision.patch`.
+All three are outside .9.
+
 ## Deferring NeoForge menu screens
 
 The client trial covers 305 direct constructor registrations in 23 pinned mods.
