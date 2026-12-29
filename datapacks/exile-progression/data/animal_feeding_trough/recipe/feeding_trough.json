@@ -1,0 +1,39 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MCM",
+    "AFA",
+    "AJA"
+  ],
+  "key": {
+    "F": {
+      "item": "exile_core:wooden_frame"
+    },
+    "J": {
+      "item": "exile_core:wooden_peg"
+    },
+    "A": {
+      "tag": "minecraft:wooden_slabs"
+    },
+    "M": {
+      "item": "minecraft:iron_ingot"
+    },
+    "C": {
+      "item": "create:chute"
+    }
+  },
+  "result": {
+    "id": "animal_feeding_trough:feeding_trough",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "animal_feeding_trough"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}
