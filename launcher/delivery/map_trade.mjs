@@ -60,9 +60,59 @@ export function tradeData(s,surface){
     ({a,b,kind:sea&&kind==="river"?"sea lane":kind,length,capacity}))};
 }
 
+// Small map symbols for the Commons commodities. Keep the subjects consistent with
+// Legends' roads/goods.json. Extra data packs get a parcel and a visible name.
+const freight={
+  grain:["#ffcf59","M3 18 16 5M7 14Q1 13 3 8Q8 9 7 14M11 10Q5 9 7 4Q12 5 11 10M7 14Q12 13 13 17Q8 19 7 14M11 10Q16 9 17 13Q12 15 11 10M14 7Q12 2 18 2Q19 7 14 7"],
+  produce:["#ff9047","M3 17Q6 1 13 7Q19 14 3 17Z","M14 6 18 2M13 5V2M15 7H18","#93dc88"],
+  meat:["#ff9484","M3 16C-1 10 9 0 15 3S19 13 14 14 6 20 3 16Z","M10 7a2 2 0 1 0 4 0 2 2 0 1 0-4 0"],
+  fish:["#8ce3fa","M2 10Q7 1 14 9L18 5V15L14 11Q7 19 2 10Z","M7 9v1M10 8v4"],
+  meals:["#edab55","M2 13C3 7 11 0 16 4S16 14 9 17Q1 20 2 13Z","M6 8l3 3m0-6 3 3m0-5 3 3"],
+  drink:["#ffb657","M3 4H14V17H3Z","M14 7H18V13H14M4 7H13M7 10V14M10 10V14"],
+  wool:["#fff5dd","M5 16Q0 15 3 10Q0 5 6 5Q10 0 14 5Q20 5 17 10Q20 16 14 16Q10 20 5 16Z","M7 9q4-5 6 0t-5 4"],
+  timber:["#e3aa65","M2 11 12 2 18 5V10L8 18 2 16Z","M2 11 8 13 18 5M8 13V18M5 8 10 10 15 6"],
+  stone:["#c4cdd2","M2 12 5 5 12 3 18 10 16 16 6 17Z","M2 12 9 10 12 3M9 10 16 16"],
+  ore:["#f3b28c","M2 12 5 8 10 10 11 15 6 18 2 16ZM8 7 11 2 16 3 18 8 14 11 11 8Z","M3 12 7 13 9 11M7 13 6 17M10 6 14 7 16 4M14 7V10"],
+  ingots:["#dce8f5","M2 12 11 4 16 5 18 10 9 17 2 15Z","M2 12 8 13 16 5M8 13 9 17"],
+  cloth:["#f3e4ed","M2 5 11 3 18 6 16 16 9 14 3 17Z","M11 4 9 14M4 13 8 11M12 11 16 12"],
+  glass:["#83def4","M3 4H17V17H3Z","M5 10 10 5M7 13 13 7M13 15 15 13"],
+  fuel:["#97a5b8","M2 10 7 4 14 3 18 9 14 16 6 17Z","M3 10 9 8 14 4M9 8 13 12 17 9M13 12 7 16"],
+  tools:["#c9dce5","M3 16 12 7 14 9 5 18ZM6 6 10 2 18 10 14 14Z"],
+  furniture:["#e7aa78","M4 2H8V11H17V18H14V14H7V18H4Z"],
+  create_parts:["#ffbd68","M8 2H12L13 5 17 5 18 9 16 11 17 15 13 17 10 15 7 18 3 15 4 12 2 9 4 5 7 6Z","M7 10a3 3 0 1 0 6 0 3 3 0 1 0-6 0"],
+  armor_parts:["#b4cbe4","M2 4 7 2Q10 9 13 2L18 4 15 10V17H5V10Z","M6 12H14M10 7V11"],
+  blade_parts:["#d4e4ed","M3 13 6 16 17 6 18 2 13 3Z","M7 13 15 5"],
+  arrow_parts:["#f7dfbf","M9 4 18 2 16 11 13 8 5 17 3 15 11 7Z"],
+  flasks:["#86daf7","M7 2H13V5H12V8Q22 17 12 18H8Q-2 17 8 8V5H7Z","M5 12H15M8 5H12"],
+  paper:["#f6eed8","M4 2H12L16 6V18H4Z","M12 3V7H16M7 10H13M7 13H11"],
+  deeds:["#f5ce92","M3 3H16V15H3Z","M6 6H12M6 9H9M12 14V18M10 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0"],
+  resonance_goods:["#d7aeff","M3 9 6 5 8 11 10 2 14 5 13 12 17 8 18 13 12 18 5 16Z"],
+  salt:["#f6f9ff","M1 16 7 6 11 9 14 5 19 16Z","M5 14 8 11M13 10 15 13"],
+  hides:["#efa675","M3 5 6 2Q10 7 14 2L17 5Q12 10 17 15L14 18Q10 13 6 18L3 15Q8 10 3 5Z"],
+  gems:["#78ead5","M2 8 6 3H14L18 8 10 18Z","M2 8H18M10 18 7 8 10 3 13 8 10 18"],
+  dyes:["#fc84bd","M10 2Q2 11 5 15Q10 21 15 15Q18 11 10 2Z","M8 11Q7 14 10 15"],
+  books:["#df8a65","M3 5 13 2 17 5V17H5L3 15Z","M4 6H16M7 7V16M10 10H14"],
+  abyssal_goods:["#91beff","M2 12Q1 3 10 3T18 12L11 17H9Z","M5 8 9 15M10 6V15M15 8 11 15"],
+  grove_goods:["#98e883","M4 15Q-1 5 17 2Q19 19 4 15Z","M2 18 13 7M8 12V8"],
+  stores:["#ffcf83","M4 4H16L18 10 16 17H4L2 10Z","M4 7H16M4 14H16M8 4V17M12 4V17"],
+  parcel:["#efca93","M2 6 10 2 18 6V14L10 18 2 14Z","M2 6 10 10 18 6M10 10V18M6 4 14 8V12"]
+};
+function cargoSymbol([id,[color,shape,detail,accent]]){
+  return `<svg data-good="${id}" aria-hidden="true" viewBox="0 0 20 20" fill="${color}" stroke-linejoin="round" stroke-linecap="round">
+    <path d="${shape}" stroke="${color}" stroke-width="1.4"/>
+    ${detail?`<path d="${detail}" fill="none" stroke="${accent??"#182630"}" stroke-width="1.6"/>`:""}
+  </svg>`;
+}
+
 export const tradeBar=`<div class="trade-bar" hidden>
   <select aria-label="Locate trade route"></select><span class="freight-state"></span>
   <select aria-label="Locate caravan" hidden></select><a href="/economy?view=routes">Prices ↗</a>
+  <div hidden>${Object.entries(freight).map(cargoSymbol).join("")}
+    <svg data-heading aria-hidden="true" viewBox="0 0 20 20">
+      <path d="M2 2 18 10 2 18 5 10Z" fill="#ffcd53" stroke="#10212b" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M5 5 15 10 7 10Z" fill="#fff6cd"/>
+    </svg>
+  </div>
 </div>`;
 
 export const tradeStyle=`
@@ -72,20 +122,21 @@ export const tradeStyle=`
 .trade-bar a{color:var(--sky);margin-left:auto;white-space:nowrap}
 .trade-bar option{background:var(--night)}
 .wagons{position:absolute;inset:0;pointer-events:none}
-.wagons button{position:absolute;transform:translate(-15px,-15px);display:flex;padding:0;gap:4px;pointer-events:auto;z-index:3;white-space:nowrap}
-.wagons svg{width:30px;height:30px;color:#122029;background:#ffe09f;border:2px solid #fff3cd;box-shadow:0 2px 6px #0009;border-radius:8px;padding:3px}
-.wagons span{background:#10212bef;color:white;padding:4px 7px;border-radius:3px;font-size:12px}
-.wagons button:before{content:"";position:absolute;left:12px;top:0;width:8px;height:8px;border-top:3px solid #15232a;border-right:3px solid #15232a;background:#fff1b2;transform-origin:3px 15px;transform:rotate(calc(var(--heading) + 90deg)) translateY(-5px) rotate(-45deg);pointer-events:none}
-.wagons button.west:before{left:auto;right:11px}
-.wagons button.active,.wagons button:hover,.wagons button:focus-visible{z-index:5}
-.wagons button.active svg{box-shadow:0 0 0 3px #c7f7ff}
-.wagons button.west{flex-direction:row-reverse;transform:translate(calc(-100% + 15px),-15px)}
-.wagons button.compact:not(:hover,:focus-visible,.active) span{display:none}
+.wagons button{position:absolute;transform:translate(-50%,-50%);display:flex;padding:0;width:30px;height:30px;min-height:0;pointer-events:auto;z-index:3;white-space:nowrap;border-radius:50%}
+.wagons .cart{width:30px;height:30px;color:#122029;background:#ffe09f;border:2px solid #14232d;box-shadow:0 2px 5px #0008,inset 0 0 0 1px #fff3cd;border-radius:50%;padding:3px}
+.wagons [data-heading]{position:absolute;left:5px;top:5px;width:20px;height:20px;transform:rotate(var(--heading)) translateX(24px);pointer-events:none;filter:drop-shadow(0 1px 1px #0007)}
+.wagons .cargo{position:absolute;left:calc(100% + var(--gap));display:flex;align-items:center;gap:4px;padding:3px 7px 3px 5px;background:#10212bfa;color:white;border-radius:5px;box-shadow:0 1px 3px #0006;font-size:13px;font-weight:700}
+.wagons .west .cargo{left:auto;right:calc(100% + var(--gap))}
+.wagons [data-good]{width:19px;height:19px}
+.wagons .cargo small{max-width:var(--room);overflow:hidden;text-overflow:ellipsis;font-size:12px;font-weight:600}
+.wagons button:is(.active,:hover,:focus-visible){z-index:5}
+.wagons button.active .cart{box-shadow:0 0 0 3px #c7f7ff}
+.wagons button:not(:hover,:focus-visible,.active) .cargo:not(.unlisted) small,
+.wagons button.compact:not(:hover,:focus-visible,.active) .cargo{display:none}
 @container(max-width:650px){
  .trade-bar{font-size:11px;gap:3px;padding:0 4px 4px}
  .trade-bar select{max-width:none;font-size:12px;padding-inline:4px}
  .trade-bar:has(select:last-of-type:not([hidden])) .freight-state{display:none}
- .wagons span{font-size:11px;padding:3px 5px}
  .viewport:has(.wagons:not([hidden]) button:not([hidden])) .map-pin:not(:hover,:focus-visible,.active) span{display:none}
  .overlays{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
  .overlays button{flex-direction:row;min-height:30px}
@@ -97,6 +148,30 @@ export const tradeStyle=`
 `;
 
 export const tradeClient=String.raw`
+// The economy keeps the remainder after route losses. CaravanRoads.traveler
+// loads only whole pieces, and a sub-unit balance has no physical stack.
+function cargoLabel(count,name){
+  const pieces=Math.floor(count);
+  const quantity=pieces?pieces.toLocaleString('en-US'):'<1';
+  const text=pieces?quantity+' × '+name:name+' · no whole items';
+  if(pieces===count)return {quantity,text};
+  const balance=count<.001?'<0.001':count.toLocaleString('en-US',{maximumFractionDigits:3,roundingMode:'trunc'});
+  return {quantity,text:text+' · '+balance+' trade units after losses'};
+}
+
+// At a bend use the outgoing segment. At the very end retain the arrival bearing.
+function cartPose({along,xy},t,forward){
+  const want=t*along.at(-1);
+  let lo=1,hi=along.length-1;
+  while(lo<hi){
+    const mid=(lo+hi)>>1;
+    if(along[mid]<want||(forward&&along[mid]===want))lo=mid+1;else hi=mid;
+  }
+  const i=2*lo,k=(want-along[lo-1])/(along[lo]-along[lo-1]);
+  const dx=xy[i]-xy[i-2],dz=xy[i+1]-xy[i-1],sign=forward?1:-1;
+  return {x:xy[i-2]+k*dx+.5,z:xy[i-1]+k*dz+.5,heading:Math.atan2(sign*dz,sign*dx)};
+}
+
 function mapTrade(q,data,state,project,fit,draw,view){
   const bar=q('.trade-bar'),select=bar.querySelector('select'),loads=bar.querySelector('select:last-of-type');
   const status=bar.querySelector('.freight-state'),holder=q('.wagons');
@@ -121,15 +196,29 @@ function mapTrade(q,data,state,project,fit,draw,view){
   const menu=(name,value)=>new Option(name,String(value));
   const items=new Map(),reduced=matchMedia('(prefers-reduced-motion: reduce)');
   let disposed=false,timer,expires,anim,stamp=0,linked=null,active=[],layer;
-  function point(run,t){
-    const {along,xy}=run,want=t*along.at(-1);
-    let lo=1,hi=along.length-1;
-    while(lo<hi){
-      const mid=(lo+hi)>>1;
-      if(along[mid]<want)lo=mid+1;else hi=mid;
-    }
-    const i=2*lo,k=(want-along[lo-1])/(along[lo]-along[lo-1]);
-    return [xy[i-2]+k*(xy[i]-xy[i-2])+.5,xy[i-1]+k*(xy[i+1]-xy[i-1])+.5];
+  const symbols=new Map([...bar.querySelectorAll('[data-good]')].map(el=>[el.dataset.good,el]));
+  symbols.set('iron_ore',symbols.get('ore'));
+  function makePin(id){
+    const pin=document.createElement('button'),cart=q('[data-cart] svg').cloneNode(true);
+    cart.classList.add('cart');
+    const badge=document.createElement('span');
+    badge.className='cargo';
+    pin.type='button';
+    pin.append(cart,q('[data-heading]').cloneNode(true),badge);
+    pin.onpointerdown=e=>e.stopPropagation();
+    pin.onfocus=pin.onblur=()=>move();
+    pin.onclick=()=>{loads.value=id;loads.onchange()};
+    holder.append(pin);
+    return {id,pin,badge};
+  }
+  function showCargo(c,good,count){
+    if(c.good===good&&c.count===count)return;
+    const name=title(good),{quantity,text}=cargoLabel(count,name);
+    const symbol=symbols.get(good),label=document.createElement('small');
+    label.textContent=name;
+    c.badge.classList.toggle('unlisted',!symbol);
+    c.badge.replaceChildren((symbol??symbols.get('parcel')).cloneNode(true),quantity,label);
+    Object.assign(c,{good,count,text,width:39+quantity.length*9,extra:Math.min(120,name.length*8+5),unlisted:!symbol});
   }
   function position(c,now){
     const k=reduced.matches?1:Math.min(1,Math.max(0,(now-c.start)/c.duration));
@@ -138,25 +227,42 @@ function mapTrade(q,data,state,project,fit,draw,view){
   function move(){
     cancelAnimationFrame(anim);
     if(disposed||bar.hidden||document.hidden)return;
-    const now=performance.now(),busy=[];
+    const now=performance.now(),busy=[],visible=[];
+    const width=view.clientWidth,height=view.clientHeight;
     let moving=false;
     for(const c of items.values()){
       const pin=c.pin;
       pin.hidden=c.run.layer!==state.layer;
       if(pin.hidden)continue;
-      const t=position(c,now),[x,z]=project(...point(c.run,t));
+      const t=position(c,now),pose=cartPose(c.run,t,c.forward),[x,z]=project(pose.x,pose.z);
       moving||=t!==c.to&&now<c.start+c.duration&&!reduced.matches;
-      pin.hidden=x<0||z<0||x>view.clientWidth||z>view.clientHeight;
+      pin.hidden=x<0||z<0||x>width||z>height;
       if(pin.hidden)continue;
       pin.style.left=x+'px';pin.style.top=z+'px';
-      const west=x>view.clientWidth/2;
-      pin.classList.toggle('west',west);
-      const [aheadX,aheadZ]=point(c.run,Math.max(0,Math.min(1,t+(c.forward ? .001 : -.001))));
-      const [ax,az]=project(aheadX,aheadZ);
-      pin.style.setProperty('--heading',Math.atan2(az-z,ax-x)+'rad');
+      pin.style.setProperty('--heading',pose.heading+'rad');
       pin.classList.toggle('active',loads.value===c.id);
-      pin.classList.toggle('compact',busy.some(([a,b])=>Math.abs(x-a)<155&&Math.abs(z-b)<32));
-      busy.push([x,z]);
+      visible.push({c,x,z,dx:Math.cos(pose.heading)});
+      busy.push([x-34,x+34,z,c]);
+    }
+    // Reserve the wagons and their arrows before placing any inventory.
+    for(const {c,x,z,dx} of visible){
+      const {pin}=c,preferred=Math.abs(dx)<.35?(x>width/2?-1:1):dx>0?-1:1;
+      const expanded=c.unlisted||pin.classList.contains('active')||pin.matches(':focus-visible');
+      const extra=expanded?c.extra:0;
+      const options=[preferred,-preferred].map(side=>{
+        const gap=side*dx>.35?21:3,start=x+side*(15+gap);
+        const room=(side>0?width-(z<225?58:4)-start:start-(z<86?63:4))-c.width;
+        const end=start+side*(c.width+Math.min(extra,Math.max(0,room))),l=Math.min(start,end),r=Math.max(start,end);
+        const fits=room>=0&&!busy.some(([a,b,h,owner])=>owner!==c&&Math.abs(h-z)<32&&l<b&&r>a);
+        return {side,gap,room,l,r,fits};
+      });
+      const choice=options.find(o=>o.fits&&o.room>=extra)
+        ??options.reduce((a,b)=>a.fits!==b.fits?(a.fits?a:b):a.room>b.room?a:b);
+      pin.classList.toggle('west',choice.side<0);
+      pin.classList.toggle('compact',!choice.fits);
+      pin.style.setProperty('--gap',choice.gap+'px');
+      pin.style.setProperty('--room',Math.max(0,Math.min(120,choice.room))+'px');
+      if(choice.fits)busy.push([choice.l,choice.r,z]);
     }
     if(moving)anim=requestAnimationFrame(move);
   }
@@ -180,21 +286,14 @@ function mapTrade(q,data,state,project,fit,draw,view){
       const run=runs[index];
       if(!run)continue;
       let c=items.get(id);
-      if(!c){
-        const pin=document.createElement('button');
-        pin.append(q('[data-cart] svg').cloneNode(true),document.createElement('span'));
-        pin.onpointerdown=e=>e.stopPropagation();
-        pin.onclick=()=>{loads.value=id;loads.onchange()};
-        c={id,pin};items.set(id,c);holder.append(pin);
-      }
+      if(!c){c=makePin(id);items.set(id,c)}
       // Never extrapolate or join two runs across fog, a time skip or an expired feed.
       const smooth=c.run===run&&c.forward===forward&&frame.observed-stamp<=6;
       const prev=smooth?position(c,now):t;
-      const text=count.toLocaleString('en-US',{maximumFractionDigits:3})+' × '+title(good);
+      showCargo(c,good,count);
       const trip=names(run.r,forward);
-      Object.assign(c,{run,forward,text,trip,prev,to:t,start:now,duration:Math.min(4000,(frame.observed-stamp)*1000)});
-      c.pin.lastChild.textContent=text;
-      c.pin.title=text+' · '+trip;
+      Object.assign(c,{run,forward,trip,prev,to:t,start:now,duration:Math.min(4000,(frame.observed-stamp)*1000)});
+      c.pin.title=c.text+' · '+trip;
       c.pin.setAttribute('aria-label',c.pin.title);
       seen.add(id);
     }

@@ -253,6 +253,7 @@ def check(path):
         assert 'Major events by survey' in html and 'House Flint → House New' in html
         subprocess.run(['node','test_map_events.mjs'],cwd=Path(__file__).parent,check=True)
         subprocess.run(['node','test_map_playback.mjs'],cwd=Path(__file__).parent,check=True)
+        subprocess.run(['node','test_map_trade.mjs'],cwd=Path(__file__).parent,check=True)
         assert anon.get(url).headers['Cache-Control']=='no-store'
         assert len(survey(1,later,'b'*32))==1 and anon.get(url).status_code==404
         assert send(first)==204 and 'timeline' not in anon.get(snapshot).json()
