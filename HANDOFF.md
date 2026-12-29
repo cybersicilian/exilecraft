@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-28 · [Ledger chart](https://github.com/cybersicilian/exilecraft/issues/3793)** · Scrollable notes, map overview and compass. Targeted javac, 41 tests and simulated layout passed. In-game check pending.
+
 **2026-12-28 · Starfall lens [#3771](https://github.com/cybersicilian/exilecraft/issues/3771)** · Lens reads the crater’s daily remainder separately from the pump’s tick allowance. Extracted Java tally regression passed; GameTest and in-play pump-on/off particles and registration remain unverified because game-slot cannot inspect processes in the sandbox.
 
 **2026-12-28 · [Veil textures](docs/veil-buffers.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Both clients release manager-owned buffers at reload and defer five images. Check Iris, End Sea and RAM.
@@ -113,6 +115,8 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 [Earlier checks, Landfall, Fathom pressure and December 20–27 archives](docs/handoff/earlier-checks-and-decisions-2026-12-28.md#earlier-checks).
 
 ## Triage
+
+- Human, S, #3793 — Check Landfall chart, drag, compass and long notes at minimum scale.
 
 - Human, S, #3792 — Check the dial during treatment, early release and Splint Self in the next paired build.
 
@@ -231,6 +235,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3793](https://github.com/cybersicilian/exilecraft/issues/3793) · Playtest the [Ledger chart](docs/progression/advancements.md#what-the-player-sees) in the next combined build.
 
 - [#3792](https://github.com/cybersicilian/exilecraft/issues/3792) — Check healing dial timing, readability and cancellation on a connected client.
 
