@@ -1,0 +1,380 @@
+package com.cybersicilian.exile_commons.finance;
+
+import com.google.gson.Gson;
+import java.util.*;
+import static java.lang.Math.*;
+
+/**
+ * One private clearing book per settlement. Only work on detached drafts. A successful
+ * command replaces the saved book and the caller's Ledger balance on the server thread.
+ * Custody is physical: cash or securities leave free balances when a lien is opened.
+ */
+public final class Exchange {
+    public static final String BANK = "The Eternal Hoard", SIGN = "Formerly Lehman Brother's";
+    public static final String DISCLOSURE = "Your claim survives the death of the expedition. We regret that the collateral may not.";
+    static final String CASH = "beads", HOARD = "f1", TOWN = "treasury";
+    static final Gson JSON = new Gson();
+    public enum Trade { HOARD, VENTURE, SHOP, WORKSHOP, FACTORY, TRADER, BANK, COOP, BROKER, INSURER, FUND, INDEX, EXCHANGE, CORPORATION }
+    enum News { CHARTER, WAGES, RETURN, EATEN, SALVAGE, DISPUTE, RUN, DEFAULT, LIQUIDATED, DIVIDEND, ELECTION, EXPANSION, MERGER, RECOVERY, AUDIT, MARGIN }
+    static final class Firm {
+        int id, scale = 1;
+        Trade kind;
+        String director, clerk;
+        long income, wages, inputs, fees, paid, reserve = 2, lastLoss = -1, lastRun = -1;
+        boolean failed, retain;
+        News news = News.CHARTER;
+        long newsDay;
+        Map<String,String> votes = new TreeMap<>();
+        String key() { return "f"+id; }
+        long earnings() { return income-wages-inputs-fees; }
+        void report(News event, long day) { news = event; newsDay = day; }
+    }
+    record Order(int id, String who, String asset, boolean bid, long price, long units, long day) {}
+    record Print(long day, String asset, long price, long units, boolean primary) {}
+    private int version = 1;
+    int next = 2;
+    public long day = -1, revision;
+    Map<Integer,Firm> firms = new TreeMap<>();
+    Map<String, Map<String,Long>> holdings = new TreeMap<>();
+    Map<Integer,Order> orders = new TreeMap<>();
+    Map<Integer,Contracts.Deal> deals = new TreeMap<>();
+    List<Print> tape = new ArrayList<>();
+    public Map<String,String> heirs = new TreeMap<>();
+    Map<String,Long> quotes = new TreeMap<>();
+    long danger;
+    public Dispatches dispatches=new Dispatches();
+    public Exchange() {
+        Firm h = new Firm();
+        h.kind = Trade.HOARD;
+        h.id = 1;
+        h.director = "Vellum";
+        firms.put(1,h);
+        change("Vellum","c1",6);
+        change("Tithe","c1",4);
+    }
+
+    public String save() { return JSON.toJson(this); }
+    public static Exchange load(String json) {
+        require(json.contains("\"version\""), "Missing charter seal");
+        Exchange x = JSON.fromJson(json,Exchange.class);
+        require(x.version==1 && x.firms.get(1).kind==Trade.HOARD, "Unknown charter seal");
+        // Gson instantiates insertion-ordered maps for interface fields. Restore
+        // canonical order before elections, NPC selection and subsequent saves.
+        x.firms=new TreeMap<>(x.firms);
+        x.orders=new TreeMap<>(x.orders);
+        x.deals=new TreeMap<>(x.deals);
+        x.holdings=new TreeMap<>(x.holdings);
+        x.holdings.replaceAll((key,assets)->new TreeMap<>(assets));
+        x.heirs=new TreeMap<>(x.heirs);
+        x.quotes=new TreeMap<>(x.quotes);
+        for(Firm f:x.firms.values()) f.votes=new TreeMap<>(f.votes);
+        x.audit();
+        return x;
+    }
+    public Exchange draft() { return load(save()); }
+    public static void require(boolean ok,String reason) {
+        if (!ok) throw new IllegalArgumentException(reason);
+    }
+    static long number(String term) {
+        long n=Long.parseLong(term);
+        require(n>0 && n<=1_000_000,"Enter between 1 and 1,000,000");
+        return n;
+    }
+    int serial() { next=incrementExact(next); return next-1; }
+    static String lock(int id) { return "l"+id; }
+    long get(String who,String asset) { return holdings.getOrDefault(who,Map.of()).getOrDefault(asset,0L); }
+    public long cash(String who) { return get(who,CASH); }
+    void change(String who,String asset,long delta) {
+        long after=addExact(get(who,asset),delta);
+        require(after>=0,"Insufficient free "+asset);
+        if(after>0) holdings.computeIfAbsent(who,k->new TreeMap<>()).put(asset,after);
+        else if(holdings.containsKey(who)) {
+            holdings.get(who).remove(asset);
+            if(holdings.get(who).isEmpty()) holdings.remove(who);
+        }
+    }
+    void send(String a,String b,String asset,long n) {
+        require(n>=0 && !a.equals(b),"Both parties must be distinct");
+        change(a,asset,-n);
+        change(b,asset,n);
+    }
+    void pay(String a,String b,long n) { send(a,b,CASH,n); }
+    void release(String from,String to) {
+        new TreeMap<>(holdings.getOrDefault(from,Map.of())).forEach((a,n)->send(from,to,a,n));
+    }
+    public long census() { return total(CASH); }
+    long total(String asset) {
+        long sum=0;
+        for(var h:holdings.values()) sum=addExact(sum,h.getOrDefault(asset,0L));
+        return sum;
+    }
+    void audit() {
+        require(firms.size()<=64 && orders.size()<=512 && deals.size()<=256 && holdings.size()<=4096,"Register full");
+        for(var h:holdings.values()) for(long v:h.values()) require(v>0,"Bad custody");
+        for(var f:firms.values()) {
+            require(total("c"+f.id)==10 && total("p"+f.id)==(f.id==1?0:4),"Broken share register");
+        }
+        for(var d:deals.values()) {
+            String escrow=lock(d.id());
+            long pledged=switch(d.kind()) {
+                case PUT,SWAP,CREDIT,POLICY -> d.face();
+                default -> 0L;
+            };
+            if(d.live()) pledged+=switch(d.kind()) {
+                case SWAP,SHORT,CREDIT,FORWARD,FUTURE -> d.face();
+                default -> 0L;
+            };
+            require(cash(escrow)>=pledged,"Missing margin");
+            switch(d.kind()) {
+                case CALL,LOAN,MORTGAGE,CONVERTIBLE,FUTURE,FORWARD ->
+                    require(get(escrow,d.asset())==d.units(),"Missing security");
+                case SHORT -> require(d.live() || get(escrow,d.asset())==d.units(),"Missing loan stock");
+                default -> { }
+            }
+        }
+        for(var o:orders.values()) require(get(lock(o.id),o.bid?CASH:o.asset)==
+                (o.bid?multiplyExact(o.units,o.price):o.units),"Unfunded order");
+        census();
+    }
+    Firm firm(int id) {
+        require(firms.containsKey(id) && !firms.get(id).failed,"Charter closed or unknown");
+        return firms.get(id);
+    }
+    Firm security(String asset) {
+        require(asset.matches("[cp][1-9][0-9]{0,8}"),"Use c for common or p for preferred and the charter number");
+        return firm(Integer.parseInt(asset.substring(1)));
+    }
+    long free(Firm f) {
+        long debt=Contracts.due(this,f.key());
+        return max(0,cash(f.key())-f.reserve-debt);
+    }
+    int found(String who,Trade kind,long price) {
+        require(kind!=Trade.HOARD && firms.size()<64,"Charter unavailable");
+        pay(who,HOARD,1);
+        firms.get(1).income++;
+        Firm f=new Firm();
+        f.kind=kind; f.id=serial(); f.director=who; f.newsDay=day;
+        firms.put(f.id,f);
+        change(f.key(),"c"+f.id,10);
+        change(f.key(),"p"+f.id,4);
+        send(f.key(),who,"c"+f.id,2);
+        pay(who,f.key(),multiplyExact(2,price));
+        print("c"+f.id,price,2,true);
+        order(f.key(),"c"+f.id,false,8,price);
+        order(f.key(),"p"+f.id,false,4,addExact(price,1));
+        return f.id;
+    }
+    void print(String asset,long price,long units,boolean issue) {
+        tape.add(new Print(day,asset,price,units,issue));
+        if(tape.size()>256) tape.removeFirst();
+    }
+    Order best(String asset,boolean bid,String skip) {
+        return orders.values().stream().filter(o->o.asset.equals(asset)&&o.bid==bid&&!o.who.equals(skip))
+                .min(Comparator.comparingLong((Order o)->bid?-o.price:o.price).thenComparingInt(Order::id)).orElse(null);
+    }
+    void order(String who,String asset,boolean buy,long units,long limit) {
+        Firm f=security(asset);
+        require(units>0 && limit>0 && orders.size()<512,"Bad lot or book full");
+        require(!buy || !who.equals(f.key()),"No treasury wash sales");
+        Order opposite=best(asset,!buy,"");
+        if(opposite!=null && opposite.who.equals(who))
+            require(buy?limit<opposite.price:limit>opposite.price,"Cancel your crossing order first");
+        int id=serial();
+        send(who,lock(id),buy?CASH:asset,buy?multiplyExact(units,limit):units);
+        while(units>0) {
+            Order m=best(asset,!buy,"");
+            if(m==null || (buy?m.price>limit:m.price<limit)) break;
+            require(!who.equals(m.who),"No wash trades");
+            long size=min(units,m.units);
+            String buyer=buy?who:m.who, seller=buy?m.who:who;
+            pay(lock(buy?id:m.id),seller,multiplyExact(size,m.price));
+            send(lock(buy?m.id:id),buyer,asset,size);
+            if(buy && limit>m.price) pay(lock(id),who,multiplyExact(size,limit-m.price));
+            print(asset,m.price,size,seller.equals(f.key()));
+            orders.remove(m.id);
+            if(size<m.units) orders.put(m.id,new Order(m.id,m.who,asset,m.bid,m.price,m.units-size,m.day));
+            units-=size;
+        }
+        if(units>0) orders.put(id,new Order(id,who,asset,buy,limit,units,day));
+    }
+    void cancel(String who,int id) {
+        Order o=orders.get(id);
+        require(o!=null && o.who.equals(who),"No such order of yours");
+        release(lock(id),who);
+        orders.remove(id);
+    }
+    Map<String,Long> owners(String asset) {
+        Map<String,Long> out=new TreeMap<>();
+        for(String who:holdings.keySet()) {
+            long n=get(who,asset);
+            if(n==0) continue;
+            String owner=who;
+            if(who.startsWith("l")) {
+                int id=Integer.parseInt(who.substring(1));
+                owner=orders.containsKey(id)?orders.get(id).who:deals.get(id).writer();
+            }
+            out.merge(owner,n,Math::addExact);
+        }
+        return out;
+    }
+    long issued(String asset) {
+        return total(asset)-owners(asset).getOrDefault("f"+asset.substring(1),0L);
+    }
+    void elect(String voter,Firm f,String candidate) {
+        Map<String,Long> register=owners("c"+f.id);
+        require(register.containsKey(voter)&&register.containsKey(candidate)&&!candidate.equals(f.key()),"Only common holders stand");
+        f.votes.put(voter,candidate);
+        long votes=register.entrySet().stream().filter(e->candidate.equals(f.votes.get(e.getKey()))).mapToLong(Map.Entry::getValue).sum();
+        if(votes*2>issued("c"+f.id)) {
+            f.director=candidate; f.report(News.ELECTION,day);
+        }
+    }
+    void dividend(Firm f) {
+        long available=min(free(f),f.earnings()-f.paid);
+        for(String key:List.of("p"+f.id,"c"+f.id)) {
+            long n=issued(key);
+            if(n<=0 || available<=0) continue;
+            long each=min(available/n,key.startsWith("p")?1:Long.MAX_VALUE);
+            if(each==0) break;
+            for(var e:owners(key).entrySet()) if(!e.getKey().equals(f.key())) {
+                long amount=each*e.getValue();
+                pay(f.key(),e.getKey(),amount);
+                available-=amount; f.paid+=amount;
+            }
+            f.report(News.DIVIDEND,day);
+        }
+    }
+    public void inherit(String dead,String heir) {
+        require(!dead.equals(heir),"Self inheritance");
+        release(dead,heir);
+        orders.replaceAll((i,o)->o.who.equals(dead)?new Order(i,heir,o.asset,o.bid,o.price,o.units,o.day):o);
+        deals.replaceAll((i,d)->d.inherit(dead,heir));
+        for(var f:firms.values()) {
+            if(dead.equals(f.director)) f.director=heir;
+            f.votes.remove(dead);
+            f.votes.values().removeIf(dead::equals);
+        }
+        heirs.remove(dead);
+        revision++;
+    }
+    /** Spot delivery. Only the authority owning the goods may supply these figures. */
+    public long spot(String who,String good,long units,long value,long stores,long treasury,boolean buy) {
+        require(quotes.containsKey(good) && units>0 && units<=100 && value>0,"Unknown local lot");
+
+        if(buy) require(stores>=units,"Insufficient stock");
+        else require(treasury>=value,"Treasury cannot pay");
+        long cost=buy?value:-value;
+        addExact(treasury,cost);
+        change(who,CASH,-cost);
+        change(who,good,buy?units:-units);
+        revision++;
+        audit();
+        return cost;
+    }
+    public String bulletin() { return Gazette.publish(this); }
+    public String receipt(String who) {
+        var assets=new StringJoiner(" · ");
+        assets.add(cash(who)+" beads");
+        holdings.getOrDefault(who,Map.of()).forEach((asset,n)->{
+            if(!asset.equals(CASH)) assets.add(n+" × "+asset);
+        });
+        return assets.toString();
+    }
+    public String warning(String instruction) {
+        String[] a=instruction.split(" +");
+        if(a[0].equals("manage")) a=Arrays.copyOfRange(a,2,a.length);
+        return switch(a[0]) {
+            case "buy" -> "Up to "+multiplyExact(number(a[2]),number(a[3]))+" beads committed. Unfilled bids lock cash. Shares can lose all value.";
+            case "sell" -> "Up to "+a[2]+" shares leave your free register. Unfilled lots stay locked until cancelled or expired.";
+            case "found" -> "Two founder shares cost "+multiplyExact(2,number(a[2]))+" beads. Filing costs 1. "+DISCLOSURE;
+            case "take","offer" -> {
+                Contracts.Deal d=deals.get(a[0].equals("take")?(int)number(a[1]):next-1);
+                yield "Face "+d.face()+" · due day "+d.end()+" · "+(d.debt()?
+                    "Repayment "+addExact(d.face(),d.fee())+" subject to default. Pledged assets can be seized.":
+                    "Fee "+d.fee()+" paid on signing by the taker. Collateral stays locked. Rights expire at dawn.");
+            }
+            case "will" -> "Assets, orders and debts pass together when this sleeper leaves the register.";
+            case "rumour" -> "Two beads to print. Misstating the ore fixing risks another six at audit.";
+            case "merge" -> "The subsidiary closes permanently. Its assets pass to the parent.";
+            case "relief" -> "A permanent gift to the town treasury.";
+            case "assign" -> "The recipient acquires the repayment claim for no consideration.";
+            case "dividend" -> "Preferred holders are paid first. Only uncommitted realised gains can leave.";
+            default -> "Only the displayed instruction will be signed. It expires in 30 seconds.";
+        };
+    }
+    public List<String> page(String who) { return Gazette.page(this,who); }
+
+    /** A draft may be discarded after any error. The caller supplies the authentic Ledger balance. */
+    public long act(String who,long balance,long expected,String request) {
+        require(revision==expected,"The book changed. Read it again");
+        long before=addExact(census(),balance);
+        String[] a=request.toLowerCase(Locale.ROOT).strip().split(" +");
+        require(request.length()<=160 && a.length>=2,"Read the prospectus first");
+        String op=a[0];
+        if(op.equals("will")) {
+            require(a.length==2 && a[1].matches("p[0-9a-f-]{36}") && !who.equals(a[1]),"Name another sleeper");
+            heirs.put(who,a[1]);
+        } else if(op.equals("deposit") || op.equals("withdraw")) {
+            require(a.length==2,"Give one amount");
+            long n=number(a[1])*(op.equals("deposit")?1:-1);
+            balance=subtractExact(balance,n);
+            require(balance>=0,"Insufficient town Ledger balance");
+            change(who,CASH,n);
+        } else {
+            String actor=who;
+            if(op.equals("manage")) {
+                Firm f=firm((int)number(a[1]));
+                require((f.director.equals(who) || f.director.startsWith("f") &&
+                    firm(Integer.parseInt(f.director.substring(1))).director.equals(who)) && f.id!=1 && a.length>=4,"Director only");
+                actor=f.key();
+                a=Arrays.copyOfRange(a,2,a.length);
+                op=a[0];
+                require(Set.of("buy","sell","offer","take","exercise","cancel","close","assign").contains(op),"Outside the charter");
+            }
+            if(!Set.of("found","buy","sell","offer","exercise","margin","assign","merge","elect").contains(op))
+                require(a.length==2,"Unexpected terms. Read /finance help");
+            switch(op) {
+                case "found" -> { require(a.length==3,"found type price"); found(actor,Trade.valueOf(a[1].toUpperCase(Locale.ROOT)),number(a[2])); }
+                case "buy","sell" -> {
+                    require(a.length==4,"buy/sell cN quantity price");
+                    order(actor,a[1],op.equals("buy"),number(a[2]),number(a[3]));
+                }
+                case "rumour" -> dispatches.rumour(this,actor,number(a[1]));
+                case "relief" -> {
+                    long amount=number(a[1]);
+                    pay(actor,TOWN,amount);
+                }
+                case "cancel" -> cancel(actor,(int)number(a[1]));
+                case "elect" -> {
+                    Firm f=firm((int)number(a[1]));
+                    elect(actor,f,a.length==3 && a[2].equals("incumbent")?f.director:actor);
+                }
+                case "dividend","retain","expand","merge" -> {
+                    Firm f=firm((int)number(a[1]));
+                    require(f.director.equals(actor),"Director only");
+                    if(op.equals("retain")) f.retain=true;
+                    if(op.equals("dividend")) { f.retain=false; dividend(f); }
+                    if(op.equals("expand")) {
+                        require(free(f)>=10 && f.scale<10,"Expansion costs 10 free beads");
+                        pay(f.key(),HOARD,10); f.inputs+=10; firms.get(1).income+=10;
+                        f.scale++; f.report(News.EXPANSION,day);
+                    }
+                    if(op.equals("merge")) {
+                        require(a.length==3,"merge parent subsidiary");
+                        Contracts.merge(this,f,firm((int)number(a[2])));
+                    }
+                }
+                default -> Contracts.command(this,actor,a);
+            }
+            if(actor.startsWith("f")) {
+                Firm f=firm(Integer.parseInt(actor.substring(1)));
+                require(cash(actor)>=f.reserve,"Operating reserve");
+                if(op.equals("buy")) require(cash(actor)-f.reserve>=Contracts.due(this,actor),"Cash committed to creditors");
+            }
+        }
+        audit();
+        require(addExact(census(),balance)==before,"Unbalanced settlement");
+        revision=incrementExact(revision);
+        return balance;
+    }
+}

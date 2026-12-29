@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-29 · Living Finance [#3820](https://github.com/cybersicilian/exilecraft/issues/3820)** · [Local charter books, Ledger and Explorer](docs/finance/implementation-3820.md). Focused Java and local Worker checks only. Hosted mirror cannot fund town or NPC transfers. Paired game pending #3798.
+
 **2026-12-29 · [Bookcase Storage #3824](https://github.com/cybersicilian/exilecraft/issues/3824)** · Recessed shelves, six books per exposed side. Models checked offline. Java and play checks pending.
 
 **2026-12-29 · House of Boul #3823** · Crouch with a clock to call the arch. Modded interiors and revised cases. 23 offline tests pass. Combined play pending.
@@ -161,6 +163,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 [28 December checks for towns, quest marks, bladder, meadow art, households, Veil, Ponder and crafting](docs/handoff/checks-2026-12-28-towns.md)
 
 ## Triage
+
+- Agents, L, #3820 — Prove migrated custody and character succession, then extend institutional and world-event coverage.
 
 - Human, S, #3824 — Check shelf interaction, restart and drops on the next combined build.
 
@@ -310,6 +314,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3820](https://github.com/cybersicilian/exilecraft/issues/3820) — [Living finance acceptance and follow-ups](docs/finance/implementation-3820.md).
 
 - [#3824](https://github.com/cybersicilian/exilecraft/issues/3824) — Run BookcaseGameTest and check [Bookcase Storage](docs/progression/DESIGN-CALLS.md#bookcase-storage-3824) in a client.
 

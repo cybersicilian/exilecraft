@@ -248,7 +248,7 @@ def deploy(pin,api,keys):
         raise PermissionError("The operator secret file must be private")
     with tempfile.TemporaryDirectory() as tmp:
         folder=Path(tmp)
-        for file in ("worker.mjs","account.mjs","account_ui.mjs","startup.mjs","friends.mjs","host.mjs","downloads.mjs","releases.mjs","release_archive.mjs","page.mjs","world.mjs","economy.mjs","trade_routes.mjs","almanac.mjs","atlas.mjs","map_trade.mjs","atlas_style.mjs","map_players.mjs","territory.mjs","map_history.mjs"):
+        for file in ("worker.mjs","account.mjs","account_ui.mjs","startup.mjs","friends.mjs","host.mjs","downloads.mjs","releases.mjs","release_archive.mjs","page.mjs","world.mjs","economy.mjs","finance.mjs","trade_routes.mjs","almanac.mjs","atlas.mjs","map_trade.mjs","atlas_style.mjs","map_players.mjs","territory.mjs","map_history.mjs"):
             shutil.copy(ROOT/file,folder/file)
         (folder/"wrangler.json").write_bytes(encode(config(pin,uuid)))
         bundle=keys.resolve()

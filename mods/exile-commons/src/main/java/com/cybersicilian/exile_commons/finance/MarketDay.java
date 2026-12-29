@@ -1,0 +1,228 @@
+package com.cybersicilian.exile_commons.finance;
+
+import java.util.*;
+import static com.cybersicilian.exile_commons.finance.Exchange.*;
+import static com.cybersicilian.exile_commons.finance.Contracts.*;
+import static java.lang.Math.*;
+
+/** The caller lends this draft whole units of actual stores and treasury for one day.
+ * Return all unused assets, including fractional stock left at the market, on commit. */
+public final class MarketDay {
+    public record Resident(String id,long purse,long wage,int mood,boolean fed,String trade,int regard) {}
+    public record Conditions(long day,long safety,boolean storm,boolean shut,int roads,long salt) {}
+    public final Map<String,Long> stock=new TreeMap<>(), prices=new TreeMap<>(), purses=new TreeMap<>();
+    public final List<Resident> people=new ArrayList<>();
+    public long treasury;
+    public boolean local;
+    private final Exchange b;
+    public MarketDay(Exchange draft) { b=draft; }
+
+    public void run(Conditions c) {
+        if(c.day<=b.day) return;
+        long before=addExact(b.census(),treasury);
+        b.day=c.day; b.revision=incrementExact(b.revision);
+        b.quotes=new TreeMap<>(prices);
+        b.danger=clamp(85-c.safety+(c.storm?16:0)+(c.shut?45:0)-min(10,c.roads),5,97);
+        b.dispatches.dawn(b);
+        // Relief already in the local chest is paid to the town only when its balance is authoritative.
+        b.change(TOWN,CASH,treasury);
+        stock.forEach((k,v)->b.change(TOWN,k,v));
+        people.sort(Comparator.comparing(Resident::id));
+        for(var p:people) {
+            before=addExact(before,p.purse);
+            purses.put(p.id,p.purse);
+        }
+        for(Order o:List.copyOf(b.orders.values())) if(c.day-o.day()>=7 && !o.who().startsWith("f"))
+            b.cancel(o.who(),o.id());
+        if(local && treasury<5 && b.deals.size()<220 && b.deals.values().stream().noneMatch(d->d.writer().equals(TOWN)))
+            offer(b,TOWN,Kind.SOVEREIGN,CASH,1,10,1,6);
+        int active=0;
+        for(Resident p:people) if(p.fed && active++<24) invest(p,c);
+        int crew=0;
+        for(Firm f:List.copyOf(b.firms.values())) {
+            if(f.failed) continue;
+            switch(f.kind) {
+                case HOARD,BANK,COOP,INSURER,BROKER,EXCHANGE,FUND,INDEX -> institution(f);
+                case CORPORATION -> {
+                    for(Firm sub:b.firms.values()) {
+                        if(sub!=f && !sub.failed && b.get(f.key(),"c"+sub.id)>0) b.elect(f.key(),sub,f.key());
+                    }
+                }
+                default -> {
+                    if(crew<people.size()) operate(f,people.get(crew++),c);
+                }
+            }
+        }
+        settle(b);
+        for(Firm f:b.firms.values()) if(!f.failed && !f.retain && b.day%5==0) b.dividend(f);
+        treasury=local?b.cash(TOWN):0;
+        b.change(TOWN,CASH,-treasury);
+        stock.replaceAll((k,v)->{
+            long n=b.get(TOWN,k);
+            b.change(TOWN,k,-n);
+            return n;
+        });
+        long after=addExact(b.census(),treasury);
+        for(long purse:purses.values()) after=addExact(after,purse);
+        require(before==after,"Money census mismatch");
+        b.audit();
+    }
+
+    private void invest(Resident p,Conditions c) {
+        long reserve=max(6,min(1_000_000,p.wage)*3);
+        int risk=10+floorMod(p.id.hashCode()+p.trade.hashCode()+p.regard,31);
+        long budget=local?min(1000,max(0,p.purse-reserve))*risk/100:0;
+        if(budget>0) {
+            purses.put(p.id,p.purse-budget);
+            b.change(p.id,CASH,budget);
+        }
+        long funds=b.cash(p.id);
+        if(funds>=5 && b.orders.size()<480 && b.firms.size()<min(32,2+people.size()/3)
+                && b.firms.values().stream().noneMatch(f->p.id.equals(f.director))) {
+            Trade kind=b.firms.size()==1?Trade.VENTURE:
+                switch(floorMod(p.trade.hashCode()+p.id.hashCode(),8)) {
+                    case 0 -> Trade.BANK;
+                    case 1 -> Trade.FUND;
+                    case 2 -> Trade.INSURER;
+                    case 3 -> Trade.WORKSHOP;
+                    case 4 -> Trade.INDEX;
+                    case 5 -> Trade.TRADER;
+                    case 6 -> Trade.COOP;
+                    default -> Trade.SHOP;
+                };
+            b.found(p.id,kind,2);
+        }
+        if(b.orders.size()>490) return;
+        if(p.mood>60 && risk<20 && b.cash(p.id)>=8) {
+            for(Deal d:b.deals.values()) if(!d.live() && d.kind()==Kind.SAVINGS && d.end()>b.day &&
+                    d.face()<=b.cash(p.id) && b.cash(d.writer())>=due(b,d.writer())+d.face()) {
+                take(b,p.id,d); break;
+            }
+        }
+        for(Firm f:b.firms.values()) {
+            if(f.failed || f.id==1) continue;
+            String a="c"+f.id;
+            long held=b.get(p.id,a);
+            if(b.orders.values().stream().anyMatch(o->o.asset().equals(a) && o.who().equals(p.id))) continue;
+            if(held>0) {
+                b.elect(p.id,f,p.id);
+                if((p.mood<45 || b.danger>risk+40 || c.day%5==0) && !p.id.equals(f.director)) {
+                    b.order(p.id,a,false,1,max(1,b.cash(f.key())/10+1)); break;
+                }
+            }
+            // An observer prices only local recoverable ore, net of the expedition's prior charges.
+            long ore=b.quotes.getOrDefault("ore",0L);
+            long recovery=b.dispatches.estimate(b.day,ore,false,risk>25)*5;
+            long residue=max(0,recovery-4-b.quotes.getOrDefault("grain",0L)-due(b,f.key()));
+            long ceiling=f.kind==Trade.VENTURE?residue*clamp(100-b.danger+risk/2,0,100)/1000:
+                max(0,b.cash(f.key())+f.earnings())/10+max(0,p.mood-45)/15;
+            Order ask=b.best(a,false,p.id);
+            if(held<3 && ask!=null && ask.price()<=min(b.cash(p.id),ceiling)) {
+                b.order(p.id,a,true,1,ask.price()); break;
+            }
+        }
+        if(local && b.cash(p.id)>0) {
+            long back=b.cash(p.id);
+            b.change(p.id,CASH,-back);
+            purses.merge(p.id,back,Math::addExact);
+        }
+    }
+
+    private void institution(Firm f) {
+        String who=f.key();
+        if(f.kind==Trade.HOARD) {
+            // Vellum hoards liquid fees. Tithe would rather own the expedition.
+            f.director=b.day%2==0?"Vellum":"Tithe";
+            f.reserve=f.director.equals("Vellum")?6:2;
+        }
+        if(b.free(f)<1 || b.deals.size()>=230 || b.orders.size()>=490) return;
+        if(f.kind==Trade.INSURER || f.kind==Trade.HOARD) {
+            if(b.free(f)>=4 && b.deals.values().stream().noneMatch(d->d.writer().equals(who)&&d.kind()==Kind.POLICY))
+                offer(b,who,Kind.POLICY,CASH,1,4,1,4);
+        }
+        if(isBank(b,who)) {
+            if(b.deals.values().stream().noneMatch(d->d.writer().equals(who)&&d.kind()==Kind.SAVINGS))
+                offer(b,who,Kind.SAVINGS,CASH,1,8,1,7);
+            for(Deal d:List.copyOf(b.deals.values())) if(d.debt() && !d.live() && d.end()>b.day &&
+                    d.kind()!=Kind.SAVINGS && !who.equals(d.writer()) && d.face()<=b.free(f)/2 &&
+                    (f.kind==Trade.COOP || d.kind()==Kind.SOVEREIGN || b.get(lock(d.id()),d.asset())>0)) {
+                take(b,who,d); break;
+            }
+        }
+        if(f.kind==Trade.INDEX || f.kind==Trade.FUND || f.kind==Trade.BROKER || "Tithe".equals(f.director)) {
+            for(Firm target:b.firms.values()) {
+                if(target.failed || target==f || target.id==1 || target.kind==Trade.INDEX || target.kind==Trade.FUND) continue;
+                String a="c"+target.id;
+                Order ask=b.best(a,false,who);
+                if(ask==null || ask.price()>b.free(f) || b.get(who,a)>0) continue;
+                if(f.kind==Trade.FUND && target.earnings()<=0) continue;
+                if(f.kind==Trade.HOARD && target.kind==Trade.VENTURE &&
+                        b.dispatches.estimate(b.day,b.quotes.getOrDefault("ore",0L),true,false)<ask.price()*2) continue;
+                if(b.orders.values().stream().anyMatch(o->o.asset().equals(a) && o.who().equals(who) && !o.bid())) continue;
+                b.order(who,a,true,1,ask.price());
+                if(f.kind!=Trade.INDEX) break;
+            }
+        }
+    }
+
+    private void operate(Firm f,Resident worker,Conditions c) {
+        String who=f.key();
+        if(c.shut || !worker.fed) return;
+        String input=switch(f.kind) {
+            case VENTURE -> "grain";
+            case WORKSHOP -> "timber";
+            case FACTORY -> "ore";
+            default -> "produce";
+        };
+        String output=switch(f.kind) {
+            case VENTURE -> "ore";
+            case WORKSHOP -> "furniture";
+            case FACTORY -> "ingots";
+            default -> "meals";
+        };
+        if(!b.quotes.containsKey(output)||!b.quotes.containsKey(input)) return;
+        long cost=b.quotes.get(input),wage=clamp(worker.wage,1,10);
+        long toll=f.kind==Trade.VENTURE?2:1;
+        if(f.kind==Trade.VENTURE && f.director.startsWith("n") && b.danger>35 &&
+                b.deals.values().stream().noneMatch(d->d.kind()==Kind.POLICY && d.holder().equals(who))) {
+            for(Deal d:b.deals.values()) if(d.kind()==Kind.POLICY && !d.live() && d.end()>b.day &&
+                    d.fee()+wage+toll+cost<=b.free(f) && d.fee()<=d.face()/3) {
+                take(b,who,d); break;
+            }
+        }
+        long count=min(f.scale,b.free(f)/(cost+wage+toll));
+        count=min(count,b.get(TOWN,input));
+        if(f.kind==Trade.TRADER && c.roads==0) count=0;
+        if(local && count>0) {
+            b.send(TOWN,who,input,count);
+            b.change(who,input,-count);
+            b.pay(who,TOWN,cost*count);
+            b.pay(who,worker.id,wage*count);
+            b.pay(who,HOARD,toll*count);
+            income(b,HOARD,toll*count);
+            f.wages+=wage*count; f.inputs+=cost*count; f.fees+=toll*count;
+            f.clerk=worker.id; f.lastRun=b.day;
+            boolean lost=f.kind==Trade.VENTURE && new Random(c.salt^((long)f.id<<32)^c.day*7919).nextInt(100)<b.danger;
+            if(lost) {
+                f.lastLoss=b.day; f.report(News.EATEN,b.day);
+            } else {
+                long units=f.kind==Trade.VENTURE?count*5:count;
+                if(f.kind==Trade.VENTURE && c.day%4==0) {
+                    // The miners' guild recognises its own pick marks and takes prior salvage.
+                    b.change(TOWN,output,count); units-=count; f.report(News.SALVAGE,b.day);
+                } else f.report(News.RETURN,b.day);
+                b.change(who,output,units);
+            }
+        }
+        long price=b.quotes.get(output);
+        long sell=local?min(b.get(who,output),b.cash(TOWN)/price):0;
+        if(sell>0) {
+            b.send(who,TOWN,output,sell);
+            b.pay(TOWN,who,sell*price);
+            f.income+=sell*price;
+        }
+        if(local && f.director.startsWith("n") && b.free(f)<cost+wage+toll && b.deals.size()<220 &&
+                b.deals.values().stream().noneMatch(d->d.writer().equals(who)))
+            offer(b,who,Kind.BOND,CASH,1,8,1,6);
+    }
+}

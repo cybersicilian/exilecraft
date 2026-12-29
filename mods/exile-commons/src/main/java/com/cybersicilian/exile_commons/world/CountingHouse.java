@@ -1,0 +1,206 @@
+package com.cybersicilian.exile_commons.world;
+
+import com.cybersicilian.exile_commons.ExileCommons;
+import com.cybersicilian.exile_commons.economy.trade.TownTrade;
+import com.cybersicilian.exile_commons.economy.Market;
+import com.cybersicilian.exile_commons.finance.Exchange;
+import com.cybersicilian.exile_commons.finance.MarketDay;
+import com.cybersicilian.exile_commons.town.Settlement;
+import com.cybersicilian.exile_core.character.Characters;
+import com.cybersicilian.exile_core.character.SleeperRegister;
+import com.cybersicilian.exile_core.sim.SimSetup;
+import com.mojang.brigadier.arguments.StringArgumentType;
+import java.util.*;
+import net.minecraft.commands.Commands;
+import net.minecraft.network.chat.ClickEvent;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
+
+/** The active character signs at the local counter. Never accept a principal or town from chat. */
+final class CountingHouse {
+    private record Signature(UUID token,UUID town,long revision,long balance,String order,String result,int deadline) {}
+    private static final Map<ServerPlayer,Signature> pending=new WeakHashMap<>();
+    private static final String PREFIX="/finance ";
+    private static String key(UUID id) { return "p"+id; }
+    private static boolean local() {
+        // Annal restores visible balances from this save. A hosted delta mirror never owns them.
+        return SimSetup.target().isEmpty() && !EconomyLink.financeBusy();
+    }
+    static void register(RegisterCommandsEvent e) {
+        e.getDispatcher().register(Commands.literal("finance")
+            .executes(c->use(c.getSource().getPlayerOrException(),""))
+            .then(Commands.argument("instruction",StringArgumentType.greedyString()).executes(c->
+                use(c.getSource().getPlayerOrException(),StringArgumentType.getString(c,"instruction")))));
+    }
+    private static void action(ServerPlayer p,String label,String instruction,boolean submit) {
+        p.sendSystemMessage(Component.literal(label).withStyle(s->s.withUnderlined(true).withColor(0xF3CC78)
+                .withClickEvent(new ClickEvent(submit?ClickEvent.Action.RUN_COMMAND:ClickEvent.Action.SUGGEST_COMMAND,PREFIX+instruction))));
+    }
+    static void open(ServerPlayer p) { use(p,""); }
+    private static int use(ServerPlayer p,String input) {
+        try {
+            Exchange.require(!p.isSpectator() && Characters.created(p),"Choose a living character first");
+            var data=SettlementData.get(p.server);
+            var t=data.townAt(p.serverLevel(),p.blockPosition()).orElseThrow(()->new IllegalArgumentException("Visit a town first"));
+            UUID id=Characters.id(p);
+            String who=key(id);
+            long balance=data.balance(t,id);
+            Exchange book=t.finance;
+            if(input.isBlank()) {
+                p.sendSystemMessage(Component.literal("Town Ledger "+balance+" · day "+Math.max(0,book.day)));
+                book.page(who).forEach(line->p.sendSystemMessage(Component.literal(line)));
+                action(p,"↓ Deposit","deposit 10",false);
+                action(p,"↑ Withdraw","withdraw 10",false);
+                action(p,"⚒ Charter an Expedition","found venture 2",false);
+                action(p,"⇄ Place a Bid","buy c2 1 2",false);
+                action(p,"↑ Offer Shares","sell c2 1 3",false);
+                action(p,"✎ Take a Deed","take ",false);
+                action(p,"§ Terms and Instructions","help",true);
+                return 1;
+            }
+            if(input.equals("help")) {
+                for(String s:List.of("found shop 2","buy c2 1 2","sell p2 1 3","cancel 3","elect 2","dividend 2",
+                        "retain 2","expand 2","merge 2 3","relief 10","rumour 9","stock grain 1","deliver grain 1","offer call c2 1 4 1 7",
+                        "take 5","close 5","exercise 5","margin 5 2","return 5","assign 5 2","manage 2 offer bond beads 1 8 1 6","will "))
+                    action(p,s,s,false);
+                p.sendSystemMessage(Component.literal("Charters "+Arrays.toString(Exchange.Trade.values())+
+                    " · 2 founder shares plus 1 bead fee. c votes, p has dividend priority.\n"+
+                    "Deeds · kind, asset, units, unit price, total fee, days. Calls lock shares, puts lock strike. "+
+                    "Future / forward deliver stores. Swap caps both sides at face. Loan / mortgage pledge shares. "+
+                    "Short requires margin. Bond / convertible pay face plus fee. Savings can default. "+
+                    "Policy covers expeditions, except disputed toll claims below a quarter premium. Credit names a beneficiary on exercise."));
+                return 1;
+            }
+            Signature sig=pending.remove(p);
+            boolean signing=input.startsWith("sign ");
+            if(signing) {
+                Exchange.require(sig!=null && input.equals("sign "+sig.token) && sig.deadline>=p.server.getTickCount()
+                    && sig.town.equals(t.settlement.id) && sig.revision==book.revision && sig.balance==balance,"Receipt expired. Preview again");
+                input=sig.order;
+            }
+            var draft=book.draft();
+            if(draft.day<0) draft.day=Math.max(0,p.server.overworld().getDayTime()/24000L);
+            String order=input.strip().toLowerCase(Locale.ROOT);
+            if(order.startsWith("relief ")) Exchange.require(local(),"The treasury is not local");
+            if(order.startsWith("will ")) {
+                String name=order.substring(5);
+                var roster=SleeperRegister.get(p.server).find(p.getUUID());
+                Exchange.require(roster!=null,"No register");
+                var matches=roster.sleepers().stream().filter(s->s.created()&&s.name().equalsIgnoreCase(name)).toList();
+                Exchange.require(matches.size()==1,"Name one other sleeper on your register");
+                order="will "+key(matches.getFirst().id());
+            }
+            String good=null;
+            long delta=0,cost=0,after=balance;
+            var market=t.settlement.market;
+            if(order.startsWith("stock ")||order.startsWith("deliver ")) {
+                String[] parts=order.split(" +");
+                Exchange.require(parts.length==3 && local(),"Local market required. Try stock grain 1");
+                good=parts[1];
+                var commodity=DailyTick.goods.get(good).orElseThrow(()->new IllegalArgumentException("No local quote"));
+                long qty=Long.parseLong(parts[2]);
+                delta=order.startsWith("stock ")?-qty:qty;
+                Exchange.require(qty>0 && qty<=100,"Choose 1 to 100 units");
+                var trial=new Market(market.treasury());
+                trial.setRingFactor(market.ringFactor());
+                trial.setStock(good,market.stock(good));
+                double target=t.settlement.target(commodity);
+                Market.Trade lot=delta<0?trial.buyFromTown(commodity,(int)qty,target,1,book.cash(who)):
+                        trial.sellToTown(commodity,(int)qty,target,1);
+                Exchange.require(lot.units()==qty && (delta>0 || trial.stock(good)>=t.settlement.keep(commodity)),
+                        "Not enough unreserved stock or cash");
+                cost=draft.spot(who,good,qty,lot.coins(),(long)market.stock(good),market.treasury(),delta<0);
+            } else after=draft.act(who,balance,book.revision,order);
+            String result="Ledger "+balance+" → "+after+" · free vault "+book.receipt(who)+" → "+draft.receipt(who);
+            if(!signing) {
+                UUID nonce=UUID.randomUUID();
+                pending.put(p,new Signature(nonce,t.settlement.id,book.revision,balance,input,who+result,p.server.getTickCount()+600));
+                p.sendSystemMessage(Component.literal(input+"\n"+result+"\n"+draft.warning(order)));
+                var original=new HashSet<>(book.page(who));
+                for(String line:draft.page(who)) if(!original.contains(line)) p.sendSystemMessage(Component.literal(line));
+                action(p,"✎ Sign Within 30 Seconds","sign "+nonce,true);
+                return 1;
+            }
+            Exchange.require(sig.result.equals(who+result),"Quote changed. Preview again");
+            if(good!=null) {
+                market.addTreasury(cost);
+                market.addStock(good,delta);
+            }
+            if(after!=balance) t.accounts.put(id,after);
+            t.finance=draft;
+            data.setDirty();
+            p.sendSystemMessage(Component.literal("Sealed · "+result));
+            return 1;
+        } catch(IllegalArgumentException|ArithmeticException ex) {
+            p.sendSystemMessage(Component.literal("Unsigned · "+ex.getMessage()+" · /finance help"));
+            return 0;
+        }
+    }
+
+    private static boolean open(Settlement from,Settlement to) {
+        return TownTrade.law().terms(TownTrade.stall(from),TownTrade.stall(to)).open();
+    }
+
+    static void dawn(MinecraftServer server,SettlementData data,long day) {
+        if(EconomyLink.financeBusy()) return; // retry after the in-flight Annal checkpoint
+        boolean owned=local();
+        // Freeze all origins at the previous close so iteration order cannot create instant news.
+        Map<UUID,Exchange> prior=new HashMap<>();
+        data.towns().forEach(t->prior.put(t.settlement.id,t.finance));
+        for(var t:data.towns()) {
+            if(t.finance.day>=day) continue;
+            try {
+                var s=t.settlement;
+                var b=t.finance.draft();
+                if(!b.heirs.isEmpty()) {
+                    var registry=SleeperRegister.get(server);
+                    for(var e:Map.copyOf(b.heirs).entrySet())
+                        if(registry.sleeper(UUID.fromString(e.getKey().substring(1))).isEmpty() &&
+                           registry.sleeper(UUID.fromString(e.getValue().substring(1))).isPresent()) b.inherit(e.getKey(),e.getValue());
+                }
+                MarketDay m=new MarketDay(b);
+                m.local=owned;
+                m.treasury=owned?s.market.treasury():0;
+                Map<String,Long> before=new HashMap<>();
+                for(var g:DailyTick.goods.all()) {
+                    long price=s.market.price(g,s.target(g));
+                    if(price<=0 || price>1_000_000) continue;
+                    m.prices.put(g.id(),price);
+                    if(owned) before.put(g.id(),Math.max(0L,(long)s.market.stock(g.id())-s.keep(g)));
+                }
+                m.stock.putAll(before);
+                for(var q:s.people) if(!q.isChild(s.day)) {
+                    int regard=q.relationships.values().stream().mapToInt(Integer::intValue).sum();
+                    m.people.add(new MarketDay.Resident("n"+q.id,owned?q.purse:0,
+                        s.wage(q,DailyTick.professions,DailyTick.goods),(int)q.needs.mood(),
+                        q.needs.food>=60 && q.housed,Objects.toString(q.profession,""),regard));
+                }
+                int roads=0;
+                for(var link:TownLinks.linksOf(data,s.id)) {
+                    if(!link.inRange()) continue;
+                    UUID origin=link.a.equals(s.id)?link.b:link.a;
+                    var other=data.town(origin).orElse(null);
+                    if(other==null || !open(other.settlement,s)) continue;
+                    roads++;
+                    boolean shipment=TownLinks.lastHaul().stream().anyMatch(load->load.from().equals(origin) &&
+                        load.to().equals(s.id) && load.received()>0);
+                    b.dispatches.carry(origin.toString(),prior.get(origin),day,link.length,
+                            Math.max(1,(int)link.built.cargoPerDay*4),shipment);
+                }
+                m.run(new MarketDay.Conditions(day,(long)s.safetyWithGuards(),server.overworld().isThundering(),
+                        Settlement.SHUT.test(s),roads,s.id.getLeastSignificantBits()));
+                if(owned) {
+                    s.market.addTreasury(m.treasury-s.market.treasury());
+                    before.forEach((g,n)->s.market.addStock(g,m.stock.get(g)-n));
+                    for(var q:s.people) q.purse=m.purses.getOrDefault("n"+q.id,q.purse);
+                }
+                t.finance=b;
+                data.setDirty();
+            } catch(IllegalArgumentException|ArithmeticException ex) {
+                ExileCommons.LOG.warn("Finance day {} was not settled: {}",day,ex.getMessage());
+            }
+        }
+    }
+}

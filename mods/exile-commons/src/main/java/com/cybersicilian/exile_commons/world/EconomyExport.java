@@ -71,7 +71,10 @@ final class EconomyExport {
         o.add("spend", spend);
         double[] players = data.economy().moneyAndDemand(p, new WorldEconomy.Census(0, 0), day);
         long accounts = 0;
-        for (SettlementData.Town t : data.towns()) for (long v : t.accounts.values()) accounts += v;
+        for (SettlementData.Town t : data.towns()) {
+            accounts = Math.addExact(accounts, t.finance.census());
+            for (long v : t.accounts.values()) accounts = Math.addExact(accounts, v);
+        }
         o.addProperty("money", players[0] + accounts);
         o.addProperty("demand", players[1]);
         return o;
@@ -80,7 +83,15 @@ final class EconomyExport {
     static void write(MinecraftServer server, SettlementData data, long day) {
         JsonObject snapshot = snapshot(server, data, day);
         EconomyLink.push(server, snapshot);   // the live page on Maincloud (#2127)
-        String today = PRETTY.toJson(snapshot);
+        // Never attach even the public filings to the object already handed to the link thread.
+        JsonObject daily = snapshot.deepCopy();
+        for (var item : daily.getAsJsonArray("towns")) {
+            JsonObject row = item.getAsJsonObject();
+            data.town(java.util.UUID.fromString(row.get("id").getAsString())).ifPresent(t -> {
+                if (t.finance.day == day) row.add("filings", com.google.gson.JsonParser.parseString(t.finance.bulletin()));
+            });
+        }
+        String today = PRETTY.toJson(daily);
         String line = LINE.toJson(history(snapshot)) + "\n";
         Path dir = server.getWorldPath(LevelResource.ROOT).resolve("exile");
         CompletableFuture.runAsync(() -> {

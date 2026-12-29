@@ -42,6 +42,7 @@ public final class SettlementData extends SavedData {
         public final String dimension;
         public final BlockPos center;
         final StoreCount shelves = new StoreCount();
+        com.cybersicilian.exile_commons.finance.Exchange finance = new com.cybersicilian.exile_commons.finance.Exchange();
         public final Map<UUID, Long> accounts = new HashMap<>();
         /** Specialist definition to the first settlement day on which it may return. */
         public final Map<String, Long> specialistReturnDay = new HashMap<>();
@@ -194,6 +195,7 @@ public final class SettlementData extends SavedData {
         long money = 0;
         double demand = 0;
         for (Town t : towns.values()) {
+            money = Math.addExact(money, t.finance.census());
             money = Math.addExact(money, t.settlement.market.treasury());
             for (long v : t.accounts.values()) money = Math.addExact(money, v);
             for (var p : t.settlement.people) money = Math.addExact(money, p.purse); // townsfolk's own coin
@@ -560,6 +562,7 @@ public final class SettlementData extends SavedData {
         CompoundTag accounts = new CompoundTag();
         t.accounts.forEach((k, v) -> accounts.putLong(k.toString(), v));
         tag.put("accounts", accounts);
+        tag.putByteArray("finance", t.finance.save().getBytes(java.nio.charset.StandardCharsets.UTF_8));
         CompoundTag returns = new CompoundTag();
         t.specialistReturnDay.forEach(returns::putLong);
         tag.put("specialistReturns", returns);
@@ -670,6 +673,8 @@ public final class SettlementData extends SavedData {
         if (tag.contains("shipmentReturn")) t.returning = CarryTransfer.Returning.load(tag.getCompound("shipmentReturn"));
         if (tag.hasUUID("charteredBy")) t.charteredBy = tag.getUUID("charteredBy");
         if (tag.contains("tavern")) t.tavern = BlockPos.of(tag.getLong("tavern"));
+        if (tag.contains("finance")) t.finance = com.cybersicilian.exile_commons.finance.Exchange.load(
+                new String(tag.getByteArray("finance"), java.nio.charset.StandardCharsets.UTF_8));
         CompoundTag accounts = tag.getCompound("accounts");
         for (String k : accounts.getAllKeys()) t.accounts.put(UUID.fromString(k), accounts.getLong(k));
         CompoundTag returns = tag.getCompound("specialistReturns");

@@ -40,6 +40,7 @@ public final class TownBook {
     public static final int WINDOW = 128;
     private static final String VISITS = "exile_commons:visited_towns";
     public enum Tab { TOWN, RELATIONS, CRIME, CHARTER }
+    public static final Component VAULT = Component.literal("◆ The Eternal Hoard");
     public enum Style { HEADING, FACT, WARNING, NOTE }
     public record Line(Tab tab, Style style, Component label, Component value, int percent) {
         public Line(Tab tab, Style style, Component label, Component value) {
@@ -240,6 +241,7 @@ public final class TownBook {
         if (s.population() > 0) fact(out, tab, "food", tr("days", (int) RegionTowns.foodDays(s)));
         fact(out, tab, "treasury", Coins.format(s.market.treasury()));
         fact(out, tab, "account", Coins.format(SettlementData.get(p.server).balance(t, me)));
+        out.add(new Line(tab, Style.FACT, VAULT, Component.literal(Coins.format(t.finance.cash("p" + me)))));
         var gate = t.gate();
         fact(out, tab, "dimension", t.dimension);
         fact(out, tab, "gate", gate.toShortString());

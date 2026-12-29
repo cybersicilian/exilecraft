@@ -96,6 +96,10 @@ public final class EconomyLink {
         String token = "";
     }
 
+    static boolean financeBusy() {
+        return SimSetup.annalEnabled() && BUSY.get();
+    }
+
     private EconomyLink() {
     }
 

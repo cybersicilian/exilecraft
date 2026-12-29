@@ -41,6 +41,11 @@ final class TownGestures {
         if (!player.isShiftKeyDown() || player.isSpectator() || person.isBound() || person.isSleeping()
                 || !person.isAlive() || !player.canInteractWithEntity(person, 0) || !player.hasLineOfSight(person)) return false;
         ItemStack hand = player.getMainHandItem();
+        if (hand.is(Items.PAPER) && !person.isBaby() && !person.occupied() && person.getTarget() == null
+                && !person.isMigrating() && TownTopics.held(player, person).isEmpty()) {
+            CountingHouse.open(player);
+            return true;
+        }
         boolean aid = hand.is(BodyInit.BANDAGE.get());
         if (!aid && (person.isBaby() || !hand.is(Items.STICK))) return false;
         if (TownTopics.held(player, person).isPresent()) return false;

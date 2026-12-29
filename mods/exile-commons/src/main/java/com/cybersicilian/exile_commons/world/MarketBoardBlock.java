@@ -33,7 +33,10 @@ public class MarketBoardBlock extends Block {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (level instanceof ServerLevel server && player instanceof ServerPlayer sp) MarketBoard.open(server, pos, sp);
+        if (level instanceof ServerLevel server && player instanceof ServerPlayer sp) {
+            if (sp.isShiftKeyDown()) CountingHouse.open(sp);
+            else MarketBoard.open(server, pos, sp);
+        }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
 }

@@ -84,12 +84,59 @@ def routes(raw, ids, markets):
     return list(links.values()), False
 
 
+CHARTERS = set('HOARD VENTURE SHOP WORKSHOP FACTORY TRADER BANK COOP BROKER INSURER FUND INDEX EXCHANGE CORPORATION'.split())
+NOTICES = set('CHARTER WAGES RETURN EATEN SALVAGE DISPUTE RUN DEFAULT LIQUIDATED DIVIDEND ELECTION EXPANSION MERGER RECOVERY AUDIT MARGIN'.split())
+DEEDS = set('CALL PUT FORWARD FUTURE BOND SOVEREIGN CONVERTIBLE MORTGAGE LOAN SHORT POLICY SWAP CREDIT SAVINGS'.split())
+FIGURES = 'cash reserve income wages inputs fees debt dividends'.split()
+
+
+def filings(town, day, goods):
+    """Accept only typed issuer disclosures. Never copy extra fields or private parties."""
+    def count(n, cap=MAX_VALUE):
+        return type(n) is int and 0 <= n <= cap
+
+    def quote(q, size):
+        if not isinstance(q, dict) or set(q) != {'bid', 'ask', 'issued', 'depth', 'tape'}:
+            return False
+        tape = q['tape']
+        return (count(q['issued'], size) and count(q['depth'], size) and count(q['bid']) and count(q['ask'])
+                and isinstance(tape, list) and len(tape) <= 7 and all(
+                    isinstance(p, list) and len(p) == 4 and count(p[0], day) and price(p[1])
+                    and price(p[2]) and p[2] <= size and count(p[3], 1) for p in tape))
+
+    def term(t):
+        if not isinstance(t, list) or len(t) != 7:
+            return False
+        kind, asset, units, strike, fee, end, signed = t
+        return (isinstance(kind, str) and kind in DEEDS and isinstance(asset, str)
+                and (asset == 'beads' or asset in goods or re.fullmatch('[cp][1-9][0-9]{0,8}', asset))
+                and all(price(n) and n <= 10**6 for n in (units, strike, fee))
+                and count(end, day + 120) and end > day and type(signed) is bool)
+
+    rows = town.get('filings')
+    if not isinstance(rows, list):
+        return
+    seen = set()
+    for f in rows[:64]:
+        if not isinstance(f, dict) or set(f) != set(FIGURES) | {
+                'id', 'kind', 'news', 'newsDay', 'failed', 'common', 'preferred', 'terms'}:
+            continue
+        if (price(f['id']) and f['id'] <= 999999999 and f['id'] not in seen
+                and isinstance(f['kind'], str) and f['kind'] in CHARTERS and (f['id'] == 1) == (f['kind'] == 'HOARD')
+                and isinstance(f['news'], str) and f['news'] in NOTICES and count(f['newsDay'], day)
+                and type(f['failed']) is bool and all(count(f[k]) for k in FIGURES)
+                and quote(f['common'], 10) and quote(f['preferred'], 4)
+                and isinstance(f['terms'], list) and len(f['terms']) <= 12 and all(map(term, f['terms']))):
+            seen.add(f['id'])
+            yield f
+
+
 def project(raw, report, history, ids=None):
     # A hall can differ from the village's discovery marker (e.g. an underground gate).
     # Use only the already public name of a nearby village on the same layer.
     atlas = report['atlas']
     tiles = dict(visible(atlas))
-    markets, used = [], set()
+    markets, used, finance = [], set(), []
     if ids is None:
         ids = {}
     remaining = MAX_QUOTES
@@ -132,10 +179,18 @@ def project(raw, report, history, ids=None):
             remaining -= 1
         if quotes:
             ids[town["id"]] = len(markets)
+            for filing in filings(town, day, goods):
+                if len(finance) >= 96:
+                    limited = True
+                    break
+                finance.append(dict(filing, market=len(markets)))
             markets.append(dict(layer=dim, tile=index, site=site, quotes=quotes))
             used.add(key)
     connections, truncated = routes(raw, ids, markets)
-    return dict(day=day, markets=markets, routes=connections, limited=limited or truncated)
+    result = dict(day=day, markets=markets, routes=connections, limited=limited or truncated)
+    if finance:
+        result["finance"] = finance
+    return result
 
 
 def add_economy(world, report, read, ids=None):
@@ -153,7 +208,11 @@ def add_economy(world, report, read, ids=None):
             history = {}
         economy = project(raw, report, history, ids)
         # Leave room for the map under the Worker's existing 3.6 MB request limit.
-        if len(json.dumps(report, separators=(',', ':')).encode()) + len(json.dumps(economy)) < 3570000:
+        budget = 3570000 - len(json.dumps(report, separators=(',', ':')).encode())
+        if len(json.dumps(economy)) >= budget and "finance" in economy:
+            economy.pop("finance")
+            economy["limited"] = True
+        if len(json.dumps(economy)) < budget:
             report['economy'] = economy
     except (OSError, ValueError, KeyError, TypeError, AttributeError, RecursionError):
         # A broken optional export must never interrupt map or player updates.

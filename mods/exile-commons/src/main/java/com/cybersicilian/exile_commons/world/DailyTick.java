@@ -99,6 +99,7 @@ public final class DailyTick {
         }
         long days = Math.min(MAX_CATCH_UP_DAYS, day - data.lastDay());
         if (days <= 0) {
+            if (day == data.lastDay()) CountingHouse.dawn(server, data, day);
             return;
         }
         for (long i = 0; i < days; i++) {
@@ -150,6 +151,7 @@ public final class DailyTick {
         data.stepLinks(server);
         RoadWorks.tend(server, data);
         upkeep(server, data);
+        CountingHouse.dawn(server, data, day);
         economyDay(server, data, day);
         com.cybersicilian.exile_commons.economy.PriceBook.post(server, data);   // the market boards' prices for today (#2123)
         data.setDirty();

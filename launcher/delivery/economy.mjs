@@ -1,3 +1,4 @@
+import {validFinance,financePanel,financeStyle} from "./finance.mjs";
 import {validRoutes,routePanel,routeClient,routeStyle} from "./trade_routes.mjs";
 import {globe,surface} from "./atlas.mjs";
 import {icon,navigation,relative,style} from "./almanac.mjs";
@@ -8,7 +9,7 @@ import {faviconLinks} from "./page.mjs";
 export function validEconomy({economy:e,atlas,sites},{row,list,integer}){
   let budget=2048;
   const used=new Set(),amount=n=>Number.isFinite(n)&&n>=0&&n<=1e12;
-  return atlas&&row(e,["day","limited","markets",...(e&&Object.hasOwn(e,"routes")?["routes"]:[])])&&integer(e.day,0,1e7)&&typeof e.limited==="boolean"&&
+  return atlas&&row(e,["day","limited","markets",...(e&&Object.hasOwn(e,"finance")?["finance"]:[]),...(e&&Object.hasOwn(e,"routes")?["routes"]:[])])&&integer(e.day,0,1e7)&&typeof e.limited==="boolean"&&
     list(e.markets,128,m=>{
       if(!row(m,["layer","tile","site","quotes"])||typeof m.layer!=="string"||!Object.hasOwn(globe,m.layer))return false;
       const layer=m.layer===surface?atlas:atlas.layers?.[m.layer];
@@ -26,7 +27,7 @@ export function validEconomy({economy:e,atlas,sites},{row,list,integer}){
         goods.add(good);
         return amount(stock)&&amount(target)&&prices.every((p,i)=>i<6&&p===null||integer(p,1,1e12));
       })&&m.quotes.length>0;
-    })&&validRoutes(e,{list,row,integer});
+    })&&validRoutes(e,{list,row,integer})&&validFinance(e,{list,row,integer});
 }
 
 const fmt=n=>n.toLocaleString("en-US",{maximumFractionDigits:2});
@@ -122,7 +123,7 @@ function board(s){
   const heading=(key,name)=>`<th scope="col" ${key==="good"?'aria-sort="ascending"':""}><button data-sort="${key}">${name}</button></th>`;
   return banner+`<section class="chart" aria-labelledby="ledger">
     <div class="heading"><h2 id="ledger"><button id="prices" aria-pressed="true">${icon("Chronicle")}Market Prices</button>
-      <button id="connections" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="5" cy="18" r="3"/><circle cx="19" cy="6" r="3"/><path d="M8 18h9a3 3 0 0 0 0-6H7a3 3 0 0 1 0-6h9"/></svg>Trade Routes</button></h2>
+      <button id="connections" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="5" cy="18" r="3"/><circle cx="19" cy="6" r="3"/><path d="M8 18h9a3 3 0 0 0 0-6H7a3 3 0 0 1 0-6h9"/></svg>Trade Routes</button><button id="capital" aria-pressed="false">Finance</button></h2>
       <span class="key">100${bead("garnet")} = 1${bead("topaz")} · 100${bead("topaz")} = 1${bead("sapphire")} · 100${bead("sapphire")} = 1${bead("diamond")}</span><span id="count" role="status">${fmt(rows.length)} listings</span></div>
     <p class="caption" id="hint">Prices per unit. Arrows show the change since yesterday. Shop prices can vary.</p>
     <form id="filters">
@@ -139,6 +140,7 @@ function board(s){
     <tbody>${rows.map(r=>listing(r,e.day)).join("")}</tbody></table>
     <p id="none" class="blank" hidden>No matching listings. Clear the filters to see all markets.</p></div>
     ${routePanel(e.routes??[],s.trade?.runs??[])}
+    ${financePanel(e,rows)}
     </section>
     <dialog aria-labelledby="detail" data-day="${e.day}">
       <form method="dialog" class="heading"><h2 id="detail">Price History</h2><button aria-label="Close" autofocus>×</button></form>
@@ -151,7 +153,7 @@ function board(s){
 
 export function economy(s){
   return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Economy Explorer · Exilecraft</title>${faviconLinks()}<style>${style}${css}${routeStyle}</style>
+  <title>Economy Explorer · Exilecraft</title>${faviconLinks()}<style>${style}${css}${routeStyle}${financeStyle}</style>
   <body>${navigation("economy")}<main>${board(s)}
   <footer><a href="/world#atlas">↖ World Map</a><span id="notice" role="status"></span><a href="/economy" id="refresh">Refresh ↻</a></footer>
   </main><script defer src="/economy/explorer.js"></script></body></html>`;
@@ -198,20 +200,29 @@ export const explorer=`(function(){
       routes=false;sort="price";desc=false;order();
       form.elements.good.focus({preventScroll:true});
     }
-    let routes=params.get("view")==="routes";
+    let finance=params.get("view")==="finance",routes=params.get("view")==="routes";
     const trade=tradeView(form,rows,amount,selectGood);
-    q("#prices").onclick=()=>{routes=false;filter()};
-    q("#connections").onclick=()=>{routes=true;filter()};
+    q("#prices").onclick=()=>{finance=routes=false;filter()};
+    q("#connections").onclick=()=>{finance=false;routes=true;filter()};
+    q("#capital").onclick=()=>{finance=true;routes=false;filter()};
     function filter(){
-      q("#prices").setAttribute("aria-pressed",String(!routes));
+      q("#prices").setAttribute("aria-pressed",String(!routes&&!finance));
       q("#connections").setAttribute("aria-pressed",String(routes));
-      q("#quotes").hidden=q("#supply").hidden=form.elements.state.hidden=routes;
+      q("#quotes").hidden=q("#supply").hidden=form.elements.state.hidden=routes||finance;
+      q("#capital").setAttribute("aria-pressed",String(finance));
+      q("#filings").hidden=!finance;
+      form.elements.good.hidden=finance;
+      form.elements.q.placeholder=finance?"Find an issuer, market or deed":"Find a good or market";
+      form.elements.q.setAttribute("aria-label",form.elements.q.placeholder);
       q("#routes").hidden=form.elements.travel.hidden=!routes;
       q("#hint").textContent=routes?"Select a market on the diagram or expand a route to compare goods. The largest price gap appears first on each link.":"Prices per unit. Arrows show the change since yesterday. Shop prices can vary.";
-      trade.range();
+      if(finance){
+        q("#range").hidden=true;
+        q("#hint").textContent="Select a charter for ownership, contracts and trade history. Earnings include losses. Offered terms can expire unfilled.";
+      }else trade.range();
       const url=new URL(location.href);
       url.search="";
-      if(routes)url.searchParams.set("view","routes");
+      if(routes||finance)url.searchParams.set("view",finance?"finance":"routes");
       for(const f of fields)if(f.value)url.searchParams.set(f.name,f.value);
       if(sort!=="good")url.searchParams.set("sort",sort);
       if(desc)url.searchParams.set("dir","desc");
@@ -219,6 +230,16 @@ export const explorer=`(function(){
       if(routes){trade.draw();return}
       const term=form.elements.q.value.toLowerCase().trim();
       let count=0;
+      if(finance){
+        for(const detail of q("#filings").querySelectorAll("details")){
+          detail.hidden=!detail.textContent.toLowerCase().includes(term)||
+            !!form.elements.market.value&&form.elements.market.value!==detail.dataset.market;
+          if(!detail.hidden)count++;
+        }
+        q("#count").textContent=count+(count===1?" charter":" charters");
+        q("#noFilings").hidden=count>0;
+        return;
+      }
       for(const row of rows){
         row.hidden=!(row.dataset.good.replaceAll("_"," ")+" "+row.dataset.market).toLowerCase().includes(term)||
           fields.some(f=>f.name!=="q"&&f.name!=="travel"&&f.value&&row.dataset[f.name]!==f.value);
@@ -287,12 +308,12 @@ export const explorer=`(function(){
       const next=new DOMParser().parseFromString(await response.text(),"text/html").querySelector("main");
       if(!next?.querySelector("#refresh"))throw Error();
       if(!manual&&editing())return;
-      const pane=q("#routes")?.hidden?".scroll":".transfers";
+      const pane=q("#filings")&&!q("#filings").hidden?"#filings":q("#routes")?.hidden?".scroll":".transfers";
       const offset=q(pane)?.scrollTop, focus=document.activeElement;
       q("main").replaceWith(next);wire();
       if(offset&&q(pane))q(pane).scrollTop=offset;
       if(focus.dataset.sort)q('[data-sort="'+focus.dataset.sort+'"]')?.focus({preventScroll:true});
-      else if(["refresh","prices","connections"].includes(focus.id))q("#"+focus.id)?.focus({preventScroll:true});
+      else if(["refresh","prices","connections","capital"].includes(focus.id))q("#"+focus.id)?.focus({preventScroll:true});
       else if(focus.closest(".scroll"))q(pane)?.focus({preventScroll:true});
     }catch{q("#notice").textContent="Refresh failed. Showing the last report."}
     finally{busy=false}

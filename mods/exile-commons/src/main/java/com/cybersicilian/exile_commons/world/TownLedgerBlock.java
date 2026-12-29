@@ -73,6 +73,10 @@ public final class TownLedgerBlock extends FacingEntityBlock implements Part.Par
         }
         if (level instanceof ServerLevel serverLevel) {
             move(level, pos, PAGE);
+            if (player.isShiftKeyDown() && player instanceof net.minecraft.server.level.ServerPlayer signer) {
+                CountingHouse.open(signer);
+                return InteractionResult.SUCCESS;
+            }
             SettlementData.get(serverLevel.getServer()).townAt(serverLevel, pos).ifPresentOrElse(town -> {
                 if (player instanceof net.minecraft.server.level.ServerPlayer readerPlayer
                         && TownBook.open(readerPlayer, town, TownBook.Tab.TOWN)) return;

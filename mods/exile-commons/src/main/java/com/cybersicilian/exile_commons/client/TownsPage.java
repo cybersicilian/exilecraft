@@ -211,7 +211,15 @@ public final class TownsPage implements LedgerPages.Page {
                 LedgerInk.bar(c.g(), x + w() - 104, y + 4, 66, 6, line.percent() / 100f, GREEN);
             }
             c.right(row.value(), x + w() - 4, y + 3, ink);
-            if (tab == Tab.TOWN && line.label().equals(tr("population"))) {
+            if (tab == Tab.TOWN && line.label().equals(VAULT)) {
+                c.hot().add(x, y, w(), STEP, selected.here() ? () -> {
+                    Minecraft mc = Minecraft.getInstance();
+                    if (mc.player == null) return;
+                    mc.setScreen(null);
+                    mc.player.connection.sendCommand("finance");
+                } : null, List.of(VAULT, line.value(), Component.literal(selected.here()
+                        ? "Open Shares and Deeds" : "Visit this branch to trade.")));
+            } else if (tab == Tab.TOWN && line.label().equals(tr("population"))) {
                 c.hot().add(x, y, w(), STEP, this::showRoll, List.of(tr("roll")));
             } else if (tab == Tab.TOWN && line.style() == Style.HEADING && line.label().equals(tr("roll"))) {
                 c.hot().add(x, y, w(), STEP, detail::home, List.of(tr("town")));
@@ -239,7 +247,7 @@ public final class TownsPage implements LedgerPages.Page {
     private static java.util.stream.Stream<Ink> layout(Font font, Line line) {
         if (line.tab() == Tab.TOWN && line.style() == Style.NOTE) {
             return font.getSplitter().splitLines(line.label(), w() - 8, net.minecraft.network.chat.Style.EMPTY)
-                    .stream().map(part -> new Ink(line, part.getString(), ""));
+                    .stream().map(part -> new Ink(line, Component.literal(part.getString()), ""));
         }
         String raw = line.value().getString();
         String value = fit(font, raw, w() / 2).getString();

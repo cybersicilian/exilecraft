@@ -24,6 +24,19 @@ class MarketTest(unittest.TestCase):
                          x=-16, z=0, treasury=1234, people=['private'], market=[self.item])
         self.raw = dict(version=1, day=12, towns=[self.town], world='private')
 
+    def test_charter_privacy(self):
+        q = dict(issued=0, bid=0, ask=0, depth=0, tape=[])
+        f = dict(id=1, kind="HOARD", cash=9, reserve=2, income=2, wages=0, inputs=0, fees=0, debt=0,
+                 dividends=0, newsDay=1, news="CHARTER", failed=False, common=q, preferred=q, terms=[])
+        self.town["filings"] = [f]
+        self.assertEqual(project(self.raw, self.report, {})["finance"], [dict(f, market=0)])
+        for bad in [dict(holder="private"), dict(id=True), dict(news="private"), dict(cash=-1),
+                    dict(common=q | dict(tape=[[13, 2, 2, 1]])), dict(terms=[["CALL","private",2,2,1,14,True]])]:
+            self.town["filings"] = [f | bad]
+            self.assertNotIn("finance", project(self.raw, self.report, {}))
+        self.town.update(filings=[f], x=-15)
+        self.assertNotIn("finance", project(self.raw, self.report, {}))
+
     def test_snapshot(self):
         self.path.write_text(json.dumps(self.raw))
         self.history.write_text(''.join(json.dumps(dict(day=d,towns={'private':{'iron_ore':p}}))+'\n'

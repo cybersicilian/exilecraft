@@ -400,3 +400,30 @@ Recorded in `docs/progression/DESIGN-CALLS.md` § The economy's needs and wants.
 - #2131: see the loop in the world (a boot with townsfolk arriving, the price moving on the counter).
 - #2128: species baskets for townsfolk, once `Townsperson.species` is on `main`.
 - #26, #619, #1525, #1526, #1915, #1916, #1918, #1919, #1926 stay as filed; each now prices from this demand.
+
+## Finance and the Eternal Hoard
+
+Crouch and use the top of a Town Ledger or a market board. You can also crouch and show paper to an available adult resident, select **The Eternal Hoard** on the local Ledger town page, or use `/finance` in town. The drawer still handles withdrawals. An old line under the bank's name reads *Formerly Lehman Brother's*. Vellum prefers a liquid reserve. Tithe will underwrite a venture while the ink is still wet.
+
+Put beads into your character's town account at the desk first. Use the following instructions after `/finance`. Each instruction previews the result. The signature expires after 30 seconds or when the account or register changes. Crouch-use refers to the usual default controls.
+
+| Instruction | What Happens |
+| --- | --- |
+| `deposit 30`, `withdraw 10` | Move between this character's local Ledger and free vault. The vault earns nothing. |
+| `found venture 2` | Buy two common shares at two beads each, pay one filing bead, and offer eight more common shares and four preferred. Other charter types include shop, workshop, factory, trader, corporation, bank, coop, insurer, broker, exchange, fund and index. |
+| `buy c2 2 3`, `sell p2 1 5`, `cancel 8` | Place a limit order against the local charter number. Common uses c, preferred uses p. Cash or stock stays locked until filled or cancelled. Personal orders expire after seven days. |
+| `elect 2`, `elect 2 incumbent` | Vote common shares for yourself or the director. A majority controls the charter. |
+| `retain 2`, `dividend 2`, `expand 2` | Keep profit for operations, pay available earnings with preferred holders first, or spend ten free beads on capacity. |
+| `manage 2 buy c5 2 3`, `merge 2 5` | Trade as director. A corporation can absorb a firm after owning all outside shares and clearing its deeds. |
+| `stock ore 3`, `deliver ore 3` | Buy actual stores into custody or sell them back at successive town prices. |
+| `offer call c2 1 5 1 4` | Write one covered call at five beads, one bead total premium, four days. Every offer specifies kind, asset, quantity, unit price, total fee or interest, and days. |
+| `take 9`, `exercise 9`, `close 9` | Accept, exercise before dawn on the expiry date or withdraw an unsigned offer. A credit draw takes a beneficiary charter number after the deed. |
+| `return 9`, `margin 9 2`, `assign 9 3` | Return borrowed shares, add margin, or give a loan claim to a charter. |
+| `will Ada` | Name another created sleeper on your register. The estate includes debts and outstanding orders. It passes at a finance dawn after the character leaves the register. |
+| `relief 10`, `rumour 20` | Give to the treasury or circulate an ore price. Publication costs two beads. A false circular risks a fine of six more. |
+
+**Deeds.** Calls lock shares and puts lock the strike. A short borrows real shares, with margin measured at the last local trade. Forward and future contracts lock goods and the entire purchase price for delivery. A commodity swap caps each side's loss at face. Use a local good for these contracts. A loan pledges shares and a mortgage pledges a shop or factory stake. Convertible debt can deliver pledged issuer shares. Use `beads` for bond, sovereign, savings, policy or credit. Only the town offers sovereign debt. A policy covers a venture loss after signing. Some supposed monsters are licensed toll collectors, so a premium below a quarter of cover can leave a claim unpaid.
+
+**Salvage.** The company buys grain, hires a resident and pays clearing expenses. Crews may return with ore or lose the expedition. The miners' guild can recover a fifth before any sale. A town has to afford the recovered goods before the firm can count a sale as income.
+
+**Public Reports.** Economy Explorer → Finance shows only visible markets. The register numbers are local to each market. A missing bid or last price appears as a dash. Market capitalisation requires a recorded trade in every issued class. You keep your personal portfolio in game.

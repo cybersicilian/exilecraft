@@ -24,6 +24,7 @@ public final class CommonsCommands {
     }
 
     public static void register(RegisterCommandsEvent event) {
+        CountingHouse.register(event);
         event.getDispatcher().register(Commands.literal("commons")
                 .then(Commands.literal("info").executes(CommonsCommands::info))
                 .then(Commands.literal("economy").executes(CommonsCommands::economy)

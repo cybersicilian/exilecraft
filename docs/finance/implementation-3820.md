@@ -21,3 +21,32 @@ An actual issuer finances an expedition; a player and an NPC use real, conserved
 - The existing `econ_*` tables are public; they must not hold private finance data. `EconomyExport.inflation` counts Ledger accounts and player money outside town treasury and purses; the simulation census counts town treasury and individual purses. Trace each finance asset's custody before adding a census entry.
 - The economy clock follows game heartbeats and stops after a minute without one. Do not promise offline-world finance until the time and catch-up authority is established.
 - The earlier map changes landed in `856826de5`; check current ownership and coordinate before touching the map, Explorer, exporter or shared handoff. No deployment, publication, Gradle builds or game launches are authorized for this work.
+
+## Settlement Boundary and Verification Plan · 2026-12-29
+
+The map handoff is complete at 856826de58. The release queue remains separate (#3798).
+Preserve the name The Eternal Hoard and the faded inscription “Formerly Lehman Brother's”.
+
+1. Keep private books beside character Ledger balances in SettlementData. Stage edits against a private copy on the game thread, compare exact cash and security totals, then replace together. Reject stale confirmations. Use the same world save for the dawn cursor, detached custody, and player balances. Port the prototype's covered collateral and subsistence checks there. Never send a financial instruction over the additive econ_sync link.
+2. Exercise local issuance, price/time priority, resale, cancel, capital loss, a financed salvage expedition and The Eternal Hoard's finite fees. Check deterministic dawn, failed orders, serialization and replay with a standalone Java 21 harness. Keep world transfers within the active authority. A disconnected remote mirror cannot fund trades.
+3. Project only a bounded typed public bulletin per visible market. Verify a real rules-produced listing, hidden towns, invalid keys and stale reports through Python and Worker checks. Inspect desktop and narrow browser layouts. Keep private interactions in game.
+4. Extend the same book to governance, estates, credit, secured derivatives, physical goods, investing institutions and news. Verify settlement/default and conservation for each. Preserve limitations here and on #3820. Check the actual paired game later under #3798. No release action.
+
+## Authority and Remaining Acceptance · #3820
+
+The private book belongs to a settlement in the overworld save. Its keys are scoped by world, town, charter, class, and monotonically allocated local serial. The server supplies the active character and location. A one-use signature binds the preview to the character, town, account balance, revision and server tick deadline. Only a detached draft may be discarded on error. The account balance and book are replaced together on the server thread. A world without the byte array starts with an empty branch. A newer seal must fail closed. Back up the world before trying the combined build. Opening it with older Commons and saving would drop custody.
+
+Cash in free vaults, business accounts, pending relief and collateral contributes exactly once to the local and exported census. Shares, deposit claims and pledged goods add no money. The old hosted mirror cannot originate financial purse, treasury or stock transfers because additive sync is unsafe to retry. Annal sources balances from the game save. Ignore in-flight checkpoints and retry on a quiet tick. No wall-clock interest is added separately. Town dawn handles absent players and unloaded towns. A skipped day can mature a claim but cannot manufacture missed production.
+
+Use the standalone Java 21 probe in `tools/finance/CheckFinance.java` with the Commons finance package and Gson. Run with assertions and redirect stdout to a temporary file. With the delivery test environment installed, run `python3 -B tools/finance/check_worker.py FILE` on that file. The last line is the actual projected bulletin. Server tests live in `server/test_world_economy.py`. The website path is EconomyExport → world_economy.project → validEconomy → Finance. No private holdings endpoint exists.
+
+### Follow-Ups
+
+Keep [#3820](https://github.com/cybersicilian/exilecraft/issues/3820) open. These are implementation and verification gates for the original brief.
+
+- Exercise the paired release under [#3798](https://github.com/cybersicilian/exilecraft/issues/3798) when authorised. Prove NPC and player funding with a fresh and a migrated save, interrupted Annal round, replayed signature, character retirement, market-board and Ledger gestures, real daily export, hidden town and restart. Compare census, inventories and positions before and after. Preserve the release owner's queue.
+- Bring hosted custody to parity only with authoritative acknowledged transfers. Test denied access, lost reply, rewind and catch-up. Validate full Annal absence catch-up beyond the Commons daily cap.
+- Extend private charter operations to named existing shops, workshops, actual expeditions, guilds, families, kingdoms and religious orders. Distinguish exchange venues and broker fees. Separate employee work allocation from existing jobs. Carry director succession, NPC estates, full household needs and the branch network across settlements.
+- Implement independent negotiated counterparties and exchange margin for futures, registered land mortgages, instalments, discounted bond trading and detailed waterfalls for multiple creditors, estate trustees, cross-default and claim recovery. Verify default priority and short squeezes with asset-by-asset tests.
+- Broaden observations beyond ore and local closures to realm succession, war, labour, disease, harvests, discoveries, technical change, shipping, espionage and prosecutions. Use actual event provenance for each. Resolve monster classification against quest evidence. Verify construction, relief, political and trade feedback.
+- Expand website comparisons to option chains, fund constituents and performance, yields, aggregate ownership, more complete time series and linked cause reports. Keep all views discovery-filtered. Add explicit in-game pagination and controller and keyboard acceptance for large registers.
