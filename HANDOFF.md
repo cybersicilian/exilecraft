@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-28 · Controls [#3780](https://github.com/cybersicilian/exilecraft/issues/3780)** · J opens the Ledger and H recalls How-to. Twelve former shortcuts move on fresh and carried defaults. On foot the sprint key accepts eight directions and sprint jumps track travel. Pinned Java 21 compile, four unit checks, 545 defaults and a 512-key .8 replay passed. Ian selected .9. Pending in-game verification. Published .8 unchanged.
+
 **2026-12-28 · Brass locks [#3776](https://github.com/cybersicilian/exilecraft/issues/3776)** · Entry tension is 20, enough for any perfect brass layout; oversets and loose pins still cost attempts. Isolated lock rules JUnit tests pass; in-game verification and Gradle build were not run.
 
 **2026-12-28 · Hand cart [#3779](https://github.com/cybersicilian/exilecraft/issues/3779)** · Admission uses exact 1/320 weight units; standalone partition and mixed-load boundary regression passes. Isolated player placement, quick move and reopen conservation remain unverified: game-slot cannot inspect processes in this sandbox.
@@ -135,6 +137,8 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 [Earlier checks, Landfall, Fathom pressure and December 20–27 archives](docs/handoff/earlier-checks-and-decisions-2026-12-28.md#earlier-checks).
 
 ## Triage
+
+- Human, S, [#3780](https://github.com/cybersicilian/exilecraft/issues/3780) — Check J/H on a mount and with a blueprint, custom keys on update, then sideways and backward sprints and jumps.
 
 - Human, S, [#3760](https://github.com/cybersicilian/exilecraft/issues/3760) — Form a patterned silo, recover a tuned meter and verify mixed grades at both benches.
 
@@ -230,6 +234,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3780](https://github.com/cybersicilian/exilecraft/issues/3780) — Check fresh and imported controls in the next authorized game run. Verify sprint gates, mounts, swimming and stopping.
 
 - [#3769](https://github.com/cybersicilian/exilecraft/issues/3769) — Check thirteen expanded machines in play, including partial loads and dismantling.
 
@@ -344,6 +350,8 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - A roofed GameTest (the default, `skyAccess = false`) has a barrier ceiling, so a heightmap read over it hits the roof: a walker set down "on the surface" walks the roof. Give tests that set things down or read the top block `skyAccess = true` ([#1985](https://github.com/cybersicilian/exilecraft/issues/1985); likely part of [#1995](https://github.com/cybersicilian/exilecraft/issues/1995)).
 
 ## Decisions
+
+- [#3780](https://github.com/cybersicilian/exilecraft/issues/3780) — Reserve J/H even under modifiers to preserve sneak gestures. Share the previous and next defaults between the pack generator and the client. Keep forward double-tap and the existing stamina and injury checks.
 
 - 2026-12-28 · Use explicit physical fittings for specialist feeds. The general grade search cannot reach those jobs. Keep Oritech in charge of its own assembly, socket positions and yield.
 

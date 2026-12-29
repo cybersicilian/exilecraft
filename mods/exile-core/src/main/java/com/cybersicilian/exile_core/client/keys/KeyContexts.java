@@ -38,6 +38,7 @@ public final class KeyContexts {
     private static final Map<String, ContextualConflict> CONTEXTS = new HashMap<>();
     private static Set<String> winners = Set.of();
     private static boolean fresh;
+    private static boolean checkedDefaults;
     private static Screen lastScreen;
     private static boolean refreshing;
     private static PlayerKeyWorld world;
@@ -57,7 +58,18 @@ public final class KeyContexts {
 
     public static void init(IEventBus modBus) {
         modBus.addListener((RegisterClientReloadListenersEvent e) -> e.registerReloadListener(new KeyRuleLoader()));
-        NeoForge.EVENT_BUS.addListener((ClientTickEvent.Pre e) -> refresh());
+        NeoForge.EVENT_BUS.addListener((ClientTickEvent.Pre e) -> {
+            Minecraft mc = Minecraft.getInstance();
+            // Wait for options and the initial resource reload. Never redo the migration on F3+T.
+            if (!checkedDefaults && mc.getOverlay() == null && !CONTEXTS.isEmpty()) {
+                checkedDefaults = true;
+                if (KeyMoves.upgrade(mc.options)) {
+                    dirty = true;
+                    KeyReport.write(mc.options.keyMappings, CONTEXTS);
+                }
+            }
+            refresh();
+        });
         NeoForge.EVENT_BUS.addListener((TagsUpdatedEvent e) -> PlayerKeyWorld.forgetItems());
     }
 

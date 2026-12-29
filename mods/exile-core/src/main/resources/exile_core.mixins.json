@@ -267,6 +267,7 @@
     "vanity.CompositeStateAccessor",
     "elytra.LocalPlayerBackFlightMixin",
     "SprintGateMixin",
+    "SprintJumpMixin",
     "perf.CompactAtlasMixin",
     "perf.AtlasRowsMixin",
     "perf.AtlasUploadMixin",

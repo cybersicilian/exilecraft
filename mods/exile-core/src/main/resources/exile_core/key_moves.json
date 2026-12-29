@@ -1,0 +1,14 @@
+{
+  "key.avaritia.filter":                     {"from":"key.keyboard.h:NONE",  "to":"key.keyboard.apostrophe:ALT"},
+  "key.minetorio.belt_planner":              {"from":"key.keyboard.j:NONE",  "to":"key.keyboard.comma:ALT"},
+  "key.minetorio.follow_ground":             {"from":"key.keyboard.h:NONE",  "to":"key.keyboard.period:ALT"},
+  "key.goety.mount.freeRoam":                {"from":"key.keyboard.h:NONE",  "to":"key.keyboard.left.bracket:ALT"},
+  "key.superbwarfare.loiter_config":         {"from":"key.keyboard.j:NONE",  "to":"key.keyboard.right.bracket:ALT"},
+  "key.goety.witch.brewBag":                 {"from":"key.keyboard.h:SHIFT", "to":"key.keyboard.left.bracket:SHIFT"},
+  "key.goety.witch.brewCircle":              {"from":"key.keyboard.j:SHIFT", "to":"key.keyboard.right.bracket:SHIFT"},
+  "key.celestech.implante_impulso":          {"from":"key.keyboard.h:ALT",   "to":"key.keyboard.semicolon:ALT"},
+  "key.jetpack.toggle_active.description":   {"from":"key.keyboard.j:ALT",   "to":"key.keyboard.k:ALT"},
+  "key.jetpack.toggle_hover.description":    {"from":"key.keyboard.h:ALT",   "to":"key.keyboard.u:ALT"},
+  "key.rocketnautics.toggle_jetpack":        {"from":"key.keyboard.j:ALT",   "to":"key.keyboard.minus:ALT"},
+  "key.rocketnautics.toggle_dampeners":      {"from":"key.keyboard.h:ALT",   "to":"key.keyboard.equal:ALT"}
+}

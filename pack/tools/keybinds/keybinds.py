@@ -29,7 +29,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PACK = os.path.dirname(os.path.dirname(HERE))
 ROOT = os.path.dirname(PACK)
 OUT = os.path.join(PACK, "config", "defaultoptions", "keybindings.txt")
-RULES = os.path.join(ROOT, "mods", "exile-core", "src", "main", "resources", "assets", "exile_core", "exile_keys", "pack.json")
+RESOURCES = os.path.join(ROOT, "mods", "exile-core", "src", "main", "resources")
+RULES = os.path.join(RESOURCES, "assets", "exile_core", "exile_keys", "pack.json")
 U = "key.keyboard.unknown"
 
 # binding -> (new key[:MODIFIER], why). Only what no rule can fix: two always-live bindings on one key.
@@ -72,14 +73,11 @@ REMAP = {
     "key.oritech.augment_screen": ("key.keyboard.g:SHIFT", "G is accessories"),
     "key.celestech.implante_modo": ("key.keyboard.n:ALT", "implants are worn inside; their keys live on Alt"),
     "key.celestech.implante_sobremarcha": ("key.keyboard.g:ALT", "implants live on Alt"),
-    "key.celestech.implante_impulso": ("key.keyboard.h:ALT", "implants live on Alt"),
     "key.celestech.implante_bolsillo": ("key.keyboard.m:ALT", "implants live on Alt"),
     "key.celestech.ver_mundo": ("key.keyboard.o:ALT", "Y was free but Ctrl+Y is redo; the guide pair sits on O"),
     # Worn gear is on all the time, so it can't take V (cast), B (backpack), G or H from the player.
     "key.celestech.visor_alternar": ("key.keyboard.v:ALT", "V is spell casting"),
     "key.celestech.visor_prospectar": ("key.keyboard.b:ALT", "B is the backpack"),
-    "key.jetpack.toggle_active.description": ("key.keyboard.j:ALT", "G is accessories; J is the Ledger"),
-    "key.jetpack.toggle_hover.description": ("key.keyboard.h:ALT", "worn gear lives on Alt"),
     # A rule may not take chat or movement keys, so these tool keys sit on Alt even with the rule.
     # Both shift keys of a vehicle on C would tie with the vehicle console's C.
     "tfmg.keyinfo.transmission_shift_up": ("key.keyboard.page.up", "C and V are the console's; Page Up/Down shift gears"),
@@ -90,7 +88,6 @@ REMAP = {
     "key.ntgl.leave": (U, "G is accessories; NTGL's power armor is cut (guns.csv: NTGL is CGS's runtime only)"),
     # H is the how-to key (Exile Core's process cards come back on it); what else sat on plain H moves off.
     "accessories.key.open_accessories_screen": (U, "H is the how-to card; G is Curios' screen, and Accessories' own has its button in the inventory"),
-    "key.goety.witch.brewBag": ("key.keyboard.h:SHIFT", "H is the how-to card; only a witch uses it"),
     "key.hide_icons": (U, "H is the how-to card; voice chat's own settings hide the icons"),
     "key.neovitae.edit_hud": (U, "H is the how-to card; the HUD layout editor is rare, bind it to rearrange the HUD"),
     "key.superbwarfare.edit_mode": (U, "H is the how-to card; Superb Warfare's hand guns are cut (docs/warfare.md)"),
@@ -102,8 +99,7 @@ REMAP = {
     "key.ars_nouveau.head_curio_hotkey": (U, "G is Curios; the head curio's menu opens from it"),
     "key.goety.activate_curio": ("key.keyboard.a:SHIFT", "G is Curios; Shift+A activates a Goety curio"),
     "key.goety.ceaseFire": ("key.keyboard.f:SHIFT", "B is the backpack; Shift+F holds or releases your servants' fire"),
-    "key.goety.witch.extractPotions": ("key.keyboard.e:SHIFT", "witch keys sit on Shift (brew bag Shift+H); G is Curios"),
-    "key.goety.witch.brewCircle": ("key.keyboard.j:SHIFT", "witch keys sit on Shift; J is the Ledger"),
+    "key.goety.witch.extractPotions": ("key.keyboard.e:SHIFT", "witch keys sit on Shift; G is Curios"),
     "key.goety.witch.robe": ("key.keyboard.v:SHIFT", "witch keys sit on Shift; V casts"),
     "key.goety.lich.lichForm": ("key.keyboard.l:SHIFT", "lich keys sit on Shift (night vision Shift+M)"),
     "key.goety.lich.magnet": ("key.keyboard.r:SHIFT", "lich keys sit on Shift; R is the spell wheel"),
@@ -113,8 +109,6 @@ REMAP = {
     "key.legendary_monsters.mossy_chestplate_ability": ("key.keyboard.e:ALT", "worn gear lives on Alt; R is the spell wheel"),
     "key.legendary_monsters.fiery_boots_ability": ("key.keyboard.f:ALT", "worn gear lives on Alt; X dodges"),
     "key.deeperdarker.boost": ("key.keyboard.w:ALT", "worn gear lives on Alt; B is the backpack"),
-    "key.rocketnautics.toggle_jetpack": ("key.keyboard.j:ALT", "worn gear lives on Alt, beside the Create jetpack's Alt+J (one chest at a time)"),
-    "key.rocketnautics.toggle_dampeners": ("key.keyboard.h:ALT", "beside the Create jetpack's hover on Alt+H (one chest at a time)"),
     "key.rocketnautics.toggle_alignment": ("key.keyboard.y:ALT", "worn gear lives on Alt; Y is MineTorio research"),
     "key.aether.invisibility_toggle.desc": ("key.keyboard.i:SHIFT", "V casts; Shift+I for invisibility"),
     "key.aero_cam_sync.toggle": (U, "a viewing preference; set it in its config"),
@@ -155,6 +149,12 @@ REMAP = {
     "key.presencefootsteps.settings": (U, "no menus: a client setting nobody needs mid-game"),
     "key.ars_nouveau.open_documentation": (U, "no menus (Ian, 2026-12-06): held Ctrl opened a doc page on every press; the Ledger is the manual"),
 }
+# The client reads the same transitions for players carrying options.txt across updates.
+with open(os.path.join(RESOURCES, "exile_core", "key_moves.json")) as f:
+    MOVES = json.load(f)
+REMAP.update({name: (move["to"], "reserve J and H including sneak gestures (#3780)") for name, move in MOVES.items()})
+EXCLUSIVE = {"key.keyboard.j": "key.exile_core.ledger", "key.keyboard.h": "key.exile_core.how_to"}
+
 REMAP.update({f"key.ntgl.debug_{k}": (U, "NTGL's model-tuning debug keys") for k in (
     "x_add", "x_sub", "y_add", "y_sub", "z_add", "z_sub", "rx_add", "rx_sub", "ry_add", "ry_sub", "rz_add", "rz_sub",
     "zero", "show", "tuning_mode")})
@@ -290,6 +290,10 @@ def check(binds, contexts, rules):
         if key != U:
             when, prio, index = rule_for(n, rules)
             groups[(key, mod)].append((n, context_of(n, contexts, when), index, prio))
+    for key, owner in EXCLUSIVE.items():
+        owners = [(row[0], mod) for (code, mod), rows in groups.items() if code == key for row in rows]
+        if owners != [(owner, "NONE")]:
+            errors.append(f"EXCLUSIVE {key} must belong only to {owner}, found {owners}")
     for (key, mod), members in sorted(groups.items()):
         for i, (a, ca, wa, pa) in enumerate(members):
             for b, cb, wb, pb in members[i + 1:]:
@@ -345,11 +349,18 @@ def apply_to(instance):
         name, rest = l[len("key_"):].split(":", 1)
         plan[name] = split(rest)
     lines, moved = open(opts).read().split("\n"), 0
+    current = {l[4:].split(":", 1)[0]: split(l.split(":", 1)[1])
+               for l in lines if l.startswith("key_") and ":" in l}
     for i, l in enumerate(lines):
         if not l.startswith("key_") or ":" not in l:
             continue
         name, value = l[len("key_"):].split(":", 1)
-        if name in plan and name in defaults and split(value) == defaults[name] and plan[name] != defaults[name]:
+        legacy = name in MOVES and split(value) == split(MOVES[name]["from"])
+        if legacy:
+            old = split(value)[0]
+            if current.get(EXCLUSIVE[old]) != (old, "NONE") or plan[name] in current.values():
+                continue
+        if name in plan and (legacy or split(value) == defaults.get(name)) and plan[name] != split(value):
             key, mod = plan[name]
             lines[i] = f"key_{name}:{key}" + ("" if mod == "NONE" else f":{mod}")
             moved += 1
@@ -374,13 +385,14 @@ def main():
         sys.exit(1)
     ruled = sum(1 for n in binds if rule_for(n, rules)[1] > 0)
     print(f"{len(binds)} bindings: {ruled} contextual, {len(REMAP)} moved, no clashes outside the shared keys")
+    lines = [f"key_{n}:{':'.join(split(final[n]))}" for n in sorted(final)]
     if "--check" in sys.argv:
+        if read_lines(OUT) != lines:
+            sys.exit("Stale default keybindings. Regenerate with keybinds.py")
         return
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w") as f:
-        for n in sorted(final):
-            key, mod = split(final[n])
-            f.write(f"key_{n}:{key}:{mod}\n")
+        print(*lines, sep="\n", file=f)
     print(f"wrote {os.path.relpath(OUT, ROOT)}")
 
 

@@ -19,6 +19,28 @@ pure logic (conditions, the arbiter, disjointness) is `libs/exile-rules` `keys/`
 `REMAP` in `keybinds.py`, written to `pack/config/defaultoptions/keybindings.txt` for the Default Options mod (with
 Balm). Default Options sets defaults only: a player's own changed keys stay, Reset returns to the pack's.
 
+## Journal and How-to (#3780)
+
+J opens the Ledger. H recalls the how-to card and holding it plays the associated scene. The generator reserves
+these letters across modifiers so sneaking cannot redirect either gesture to another mod. Existing Exile actions
+such as confirming an active projection still apply. The shared table in
+`mods/exile-core/src/main/resources/exile_core/key_moves.json` gives the .8 shortcuts and their replacements.
+The client checks once at startup after options load. It only moves an old shortcut while the original journal or
+how-to key is still assigned and the destination is free. Other user choices and unbound keys stay put.
+
+| Action | Shortcut |
+| --- | --- |
+| Avaritia filter | Alt+Apostrophe |
+| MineTorio belt planner / follow ground | Alt+Comma / Alt+Period |
+| Goety mount free roam / Superb Warfare loiter settings | Alt+[ / Alt+] |
+| Goety brew bag / brew circle | Shift+[ / Shift+] |
+| CelesTech impulse | Alt+Semicolon |
+| Create jetpack / hover | Alt+K / Alt+U |
+| Rocketnautics jetpack / dampeners | Alt+Minus / Alt+Equals |
+
+On foot, use the configured sprint key with any direction. Forward double-tap still starts a normal sprint.
+The sprint jump follows travel even when strafing or backing up.
+
 ## Files
 
 - `defaults.txt`: every binding's mod default, read from an instance's `options.txt`.
