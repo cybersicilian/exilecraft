@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-28 · Party management [#3801](https://github.com/cybersicilian/exilecraft/issues/3801)** · The Company Ledger lists nearby players for an explicit party invite or acceptance and asks before leaving, expelling or disbanding. The server retains party permissions and six-block reach. Dedicated trade and nearby discovery sharing remain unfinished; coordinate atlas files with h-749f98. No Gradle or game boot was run.
+
 **2026-12-28 · Starfall lens [#3771](https://github.com/cybersicilian/exilecraft/issues/3771)** · Lens reads the crater’s daily remainder separately from the pump’s tick allowance. Extracted Java tally regression passed; GameTest and in-play pump-on/off particles and registration remain unverified because game-slot cannot inspect processes in the sandbox.
 
 **2026-12-28 · [Veil textures](docs/veil-buffers.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Both clients release manager-owned buffers at reload and defer five images. Check Iris, End Sea and RAM.
@@ -113,6 +115,8 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 [Earlier checks, Landfall, Fathom pressure and December 20–27 archives](docs/handoff/earlier-checks-and-decisions-2026-12-28.md#earlier-checks).
 
 ## Triage
+
+- Agents, L, [#3801](https://github.com/cybersicilian/exilecraft/issues/3801) — Finish server-authoritative party trade and bounded nearby discovery sharing; preserve discovery rewards and private pins, then verify paired play.
 
 - Human, S, #3792 — Check the dial during treatment, early release and Splint Self in the next paired build.
 

@@ -6,14 +6,18 @@ import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.*;
 import com.cybersicilian.exile.rules.company.Company.Kind;
 import com.cybersicilian.exile.rules.company.Company.Rank;
 import com.cybersicilian.exile_core.company.CompanyNet.Verb;
+import com.cybersicilian.exile_core.company.CompanyNet;
 import com.cybersicilian.exile_core.company.CompanyView;
 import com.cybersicilian.exile_core.company.client.CompanyClient;
 import com.cybersicilian.exile_core.company.client.HouseNameScreen;
 import java.util.List;
 import java.util.UUID;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.ConfirmScreen;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.BannerItem;
+import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.Nullable;
 
 /**
@@ -44,6 +48,8 @@ final class CompanySpread {
                 boolean banner = holdsBanner();
                 y = slip(c, x, y, tr("house.found"), banner, tr(banner ? "house.found_tip" : "house.found_need"),
                         () -> Minecraft.getInstance().setScreen(new HouseNameScreen(Verb.FOUND, "")));
+            } else {
+                nearby(c, x, y, c.bottom());
             }
             return;
         }
@@ -69,7 +75,28 @@ final class CompanySpread {
         }
         if (kind == Kind.PARTY && v.ceiling() > 0) y = c.wrap(tr("band.ceiling", v.ceiling()), x, y + 4, FADED);
         if (kind == Kind.PARTY && v.cached() > 0) y = c.wrap(tr("band.cached", v.cached()), x, y + 2, RESONANT);
+        if (kind == Kind.PARTY) nearby(c, x, y + 4, c.bottom() - 42);
         verbs(c, x, Math.max(y + 6, c.bottom() - 38), kind, roll, picked);
+    }
+
+    /** The same six-block reach as the gesture; the server checks it again when clicked. */
+    private static void nearby(LedgerCtx c, int x, int y, int bottom) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null || mc.level == null || y + ROW * 2 > bottom) return;
+        var players = mc.level.players().stream()
+                .filter(p -> p != mc.player && !p.isSpectator() && mc.player.distanceToSqr(p) <= 36)
+                .sorted(java.util.Comparator.comparingDouble(p -> mc.player.distanceToSqr(p))).toList();
+        if (players.isEmpty()) return;
+        c.text(tr("party.nearby"), x, y, FADED);
+        y += ROW;
+        for (var player : players) {
+            if (y + ROW > bottom) break;
+            Component label = tr("party.reach", player.getName());
+            c.text(Component.literal(c.font().plainSubstrByWidth(label.getString(), w())), x, y, INK);
+            c.hot().add(x, y - 2, w(), ROW, () -> PacketDistributor.sendToServer(new CompanyNet.ReachParty(player.getId())),
+                    List.of(tr("party.reach_tip")));
+            y += ROW;
+        }
     }
 
     /** The slips under a roll: for the member picked (rank allowing), then the company's own. */
@@ -88,14 +115,14 @@ final class CompanySpread {
             }
         }
         if (target != null && roll.mine().above(target.rank()) && roll.mine() != Rank.MEMBER) {
-            at = inline(c, at, y, tr("verb.expel"), () -> act(kind, Verb.EXPEL, picked));
+            at = inline(c, at, y, tr("verb.expel"), () -> confirm(kind, Verb.EXPEL, picked, target.name()));
         }
         y += SLIP_H + 3;
         at = x;
-        at = inline(c, at, y, tr("verb.leave"), () -> act(kind, Verb.LEAVE, null));
+        at = inline(c, at, y, tr("verb.leave"), () -> confirm(kind, Verb.LEAVE, null, roll.name()));
         if (kind == Kind.HOUSE && roll.leads()) {
             at = inline(c, at, y, tr("verb.restyle"), () -> Minecraft.getInstance().setScreen(new HouseNameScreen(Verb.RESTYLE, roll.name())));
-            at = inline(c, at, y, tr("verb.disband"), () -> act(kind, Verb.DISBAND, null));
+            at = inline(c, at, y, tr("verb.disband"), () -> confirm(kind, Verb.DISBAND, null, roll.name()));
             // The house's succession law (#3110): each click moves to the next, LEADER, HEIR, ELDEST.
             var laws = com.cybersicilian.exile.rules.company.Company.Succession.values();
             var next = laws[(roll.law().ordinal() + 1) % laws.length];
@@ -107,6 +134,17 @@ final class CompanySpread {
     private static void act(Kind kind, Verb verb, @Nullable UUID target) {
         CompanyClient.act(kind, verb, target, "");
         pick(kind, null);
+    }
+
+    /** Recheck the server's current permissions on confirmation, not when the slip is drawn. */
+    private static void confirm(Kind kind, Verb verb, @Nullable UUID target, String name) {
+        Minecraft mc = Minecraft.getInstance();
+        Screen parent = mc.screen;
+        Component subject = verb == Verb.LEAVE && kind == Kind.PARTY ? tr("party") : Component.literal(name);
+        mc.setScreen(new ConfirmScreen(yes -> {
+            mc.setScreen(parent);
+            if (yes) act(kind, verb, target);
+        }, tr("confirm." + verb.name().toLowerCase(java.util.Locale.ROOT), subject), tr("confirm.detail")));
     }
 
     private static void pick(Kind kind, @Nullable UUID id) {
