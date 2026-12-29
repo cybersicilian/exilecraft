@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 13:04 MST, by codex-mcp-client: #3709 Reduced structure placement allocations on both profiles. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 13:11 MST, by codex-mcp-client: Launcher 1.1.6 build 107 signed and published #3706. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -154,7 +154,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [Nightly .9 integration](https://github.com/cybersicilian/exilecraft/issues/3798)** · Reconciled wheel carry, first-week perks and Starheath, profile and feud regressions. 15 tale tests and paired profile fixtures passed. Use night9/check.py and check_reviews.py at cut. Recheck active changes, overlays and paired game tests.
 
-**2026-12-29 · [Player changelogs](launcher/delivery/README.md#player-changelog-style) · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Use the .9 draft in launcher/changes.json and current operator kit including release_notes.py. Review the final build and save guidance before publishing. Date and pin the released entry for offline history. No Worker deploy required. The desktop [Changelog](launcher/README.md#launcher-updates-and-changelog) groups notes and highlights player actions in the next signed launcher [#3706](https://github.com/cybersicilian/exilecraft/issues/3706). Build 106 still ends at .7.
+**2026-12-29 · [Player changelogs](launcher/delivery/README.md#player-changelog-style) · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Use the .9 draft in launcher/changes.json and current operator kit including release_notes.py. Review the final build and save guidance before publishing. Date and pin the released entry for offline history. No Worker deploy required. Signed [Launcher 1.1.6 build 107](https://github.com/cybersicilian/exilecraft/tree/launcher-v1.1.6-b107) is live [#3706](https://github.com/cybersicilian/exilecraft/issues/3706). Changelog-only patch on 106 through Nightly .8. Use build 108 or higher for the next update, including any rollback.
 
 **2026-12-29 · Work previews [#3808](https://github.com/cybersicilian/exilecraft/issues/3808)** · Knapping, carving and anvil names moved to the Jade panel to keep cells clear. Eight mock checks passed. No build or client run.
 
@@ -530,6 +530,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-29 12:26 MST** · codex-mcp-client · `main` `de3565b`→`181f15d` (3 commits) · `h-78e4ad` — #3823 House of Boul clock summons, modded masonry and fixtures, revised cases. 23 offline tests pass. **Next:** Combined playtest including clock, migration, warrants and gallery. **Decided:** One saved site. Only refit matching old stones.
 - **2026-12-29 12:15 MST** · codex-mcp-client · `main` `49dd8e1`→`f4d2732` (9 commits) · `h-df79da` — #3709 Two neighbor layouts rejected. Census fixture saved 129.53 MiB heap with three opt-ins. **Next:** Recheck work/rowcost/full at fixed heap when admitted. Live occupancy and FPS after #3750. **Decided:** Keep original lookups and .9 defaults.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-29 13:11 MST** · codex-mcp-client · `h-fb15e1` — Launcher 1.1.6 build 107 signed and published #3706. **Next:** Use 108 or later for any next launcher or rollback.
 - **2026-12-29 12:02 MST** · codex-mcp-client · `h-b1880b` — #3709 Reuse overlapping template palettes. **Next:** #3798 Check placement and RAM.
 - **2026-12-29 11:39 MST** · codex-mcp-client · `h-eeb77b` — Desktop Changelog #3706 groups notes by topic and highlights player actions. **Next:** Include in the next authorized signed launcher update.
 - **2026-12-29 11:32 MST** · codex-mcp-client · `h-a0c867` — #3823 House of Boul. **Next:** Combined arch, town and council playtest. **Issues:** opened #3823.

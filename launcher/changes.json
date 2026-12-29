@@ -1,6 +1,6 @@
 {
-  "build": 106,
-  "version": "1.1.5",
+  "build": 107,
+  "version": "1.1.6",
   "entries": [
     {
       "name": "Modpack 0.1.0-alpha.20261227.9",
@@ -26,6 +26,15 @@
         "Gear & inventory — Shift-clicking beads out of a chest now clears the slot immediately. Drag a stack across the crafting grid to split it. The recipe checks once you finish.",
         "Gear & inventory — Wands, staves, instruments and workshop tools now show their individual parts and materials.",
         "Lighting — Exile Lantern reduces flicker when you look across brick or stone at a shallow angle."
+      ]
+    },
+    {
+      "name": "Launcher 1.1.6",
+      "date": "29 DEC 2026",
+      "items": [
+        "Open Changelog to see save and setup instructions under “Before you play” and browse changes by topic.",
+        "Choose All, Modpack or Launcher to filter the release history. The latest release of each kind appears first.",
+        "Read the updated notes through Nightly .8 even when you’re offline."
       ]
     },
     {
