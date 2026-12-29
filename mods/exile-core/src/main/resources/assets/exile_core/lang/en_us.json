@@ -5604,6 +5604,8 @@
   "exile_core.ledger.advancements.gates": "Open the chapter’s checklist. Keys mark required steps.",
   "exile_core.ledger.advancements.locked": "Locked",
   "exile_core.ledger.advancements.option": "Either · %s",
+  "exile_core.ledger.advancements.checklist": "Checklist",
+  "exile_core.ledger.advancements.notes": "Notes",
   "exile_core.ledger.advancements.route": "Next steps",
   "exile_core.ledger.advancements.find": "Search steps and requirements",
   "exile_core.ledger.advancements.no_match": "No matching steps in your journal.",

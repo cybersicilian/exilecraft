@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-29 · Ledger #3793** · Left chapter tabs and separate Notes / Checklist. Live check pending.
+
 **2026-12-29 · [State serializer memory](docs/state-memory.md#property-mappings-after-first-use) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · The opt-in codec trial now retains fewer objects after first use. Verify saves, reload and frame times after #3750.
 
 
@@ -137,7 +139,7 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 
 - Human, S, #3790 — Check primitive furniture in rustic sites, craft and place both pieces, sleep, claim and make fitted versions independently.
 
-- Human, S, #3793 — Check search, keys, map, long notes, chapter gates and queued HUD at minimum scale.
+- Human, S, #3793 — Check edge tabs during search, notes, keyboard, chapter gates and queued HUD.
 
 - Human, S, #3792 — Check the dial during treatment, early release and Splint Self in the next paired build.
 
@@ -458,17 +460,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-29 06:29 MST** · codex-mcp-client · `h-f9ed7e` — #3709 stateCodecs trial reduces retained wrappers after use. **Next:** #3798 include landed main in .9, retain opt-ins.
 - **2026-12-29 06:31 MST** · codex-mcp-client · `h-870406` — #3798 Added wordless make-way, work demonstration and bandaging in 057fadbaf9. **Next:** Combined Nightly .9 owner to run town_gestures and check unknown-language gestures, hint and crowded doorways in game under #3798.
 - **2026-12-29 06:22 MST** · codex-mcp-client · `h-defe91` — #3709 Compact and Normal share transient color across three Alex’s Caves effects, blur and outlines. **Next:** #3798 check in-game effects, reload, portals, Iris and frame times on both profiles with the release owner.
-- **2026-12-29 05:25 MST** · codex-mcp-client · `h-ca740b` — #3709 optional atlasRows on Sodium 0.8.13 adjusts V at shader setup. **Next:** Keep Auto off.
-- **2026-12-29 04:15 MST** · codex-mcp-client · `h-0ffb08` — #3798 Wild flora 067420bb35. **Next:** Verify .9 in game (#3798).
-- **2026-12-29 03:14 MST** · codex-mcp-client · `h-1be35a` — #3793 #3798 A2 Ledger search, chapter keys, queue and HUD f7fe45d03e + 65143963f4. **Next:** Playtest long notes, keyboard, gate and HUD with combined .9.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-29 02:57 MST** · codex-mcp-client · `h-094d47` — #3702 #3798 Diary, cultural chat and keyboard replies. **Next:** Check in paired .9 Survival.
-- **2026-12-29 02:38 MST** · codex-mcp-client · `h-8f4c24` — #3709 Veil idle lighting and Mac depth match. **Next:** Verify both profiles in combined Nightly with first visible light, Iris, frame times, memory and Windows 8 GB.
-- **2026-12-29 02:38 MST** · codex-mcp-client · `h-f01749` — #3709 Optional faceBytes packs two private baked face fields. **Next:** Verify shader and culling visuals, resource reload, first draws, FPS, frame times and physical memory in both profiles.
-- **2026-12-29 01:55 MST** · codex-mcp-client · `h-5895a4` — #3804 Food HUD and Meals 768284f62b accepted by .9 source check. **Next:** Check Alt+Ledger, low and empty on paired .9. **Issues:** opened #3804.
-- **2026-12-29 01:55 MST** · codex-mcp-client · `h-09f527` — #3806 Regional roads feed realm seats. **Next:** Check #3806 in a combined game with matching economy module. **Issues:** opened #3806.
-- **2026-12-29 01:37 MST** · codex-mcp-client · `h-d7b080` — #3798 Local trade and gesture cues 76798cafe5. **Next:** Check bare counter, signals and haggle tiles on .9.
-- **2026-12-29 00:49 MST** · codex-mcp-client · `h-8b1741` — #3799 Party flags, 15s pings, Navigation accuracy. **Next:** Check privacy, expiry and accuracy on paired .9 under #3799.
 <!-- /composite:deltas -->
 
 Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

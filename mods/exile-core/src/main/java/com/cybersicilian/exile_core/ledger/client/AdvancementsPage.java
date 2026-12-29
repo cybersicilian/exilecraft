@@ -42,6 +42,7 @@ final class AdvancementsPage {
     private final AdvancementChart chart = new AdvancementChart(camera);
     private final AdvancementRecipes recipes = new AdvancementRecipes();
     final AdvancementSearch search = new AdvancementSearch(this::visit);
+    final AdvancementTabs edge = new AdvancementTabs(this::open);
     private final AdvancementKeys keys = new AdvancementKeys();
     private final AdvancementDesk desk = new AdvancementDesk(id -> {
         Hit hit = search.lookup(id);
@@ -49,7 +50,7 @@ final class AdvancementsPage {
     });
     private boolean planning;
     private final ArrayDeque<ResourceLocation> trail = new ArrayDeque<>();
-    private boolean missingOnly, returnToIndex;
+    private boolean checklist, missingOnly, returnToIndex;
     private final ListScroll index = new ListScroll(), notes = new ListScroll();
     @Nullable private String openRoot;
     @Nullable private AdvancementNode picked, reading, chapter;
@@ -116,6 +117,7 @@ final class AdvancementsPage {
         List<Tab> tabs = tabs();
         Tab open = tabs.stream().filter(t -> t.root().holder().id().toString().equals(openRoot)).findFirst()
                 .orElseGet(() -> latestAct(tabs));
+        edge.frame(tabs, open, planning);
         c.header(tr("tab.tree"), c.lx());
         if (open == null) {
             c.wrap(tr("advancements.none"), c.lx(), c.top() + 22, INK);
@@ -136,6 +138,8 @@ final class AdvancementsPage {
         if (reading != selected.node()) {
             reading = selected.node();
             notes.home();
+            // The map's chapter key opens its requirements directly. Ordinary entries start with the field note.
+            checklist = reading.parent() == null && !selected.earned();
             missingOnly = false;
             focus = true;
         }
@@ -183,6 +187,7 @@ final class AdvancementsPage {
 
     boolean scroll(double x, double y, double dy) {
         if (chapter == null) return false;
+        if (edge.scroll(x, y, dy)) return true;
         if (camera.contains(x, y)) {
             if (dy < 0) camera.overview(true);
             if (dy > 0 && camera.overview()) locate();
@@ -256,19 +261,35 @@ final class AdvancementsPage {
         g.renderItem(s.display().getIcon(), left + 5, y + 3);
         back(c, y);
         c.text(fit(c, s.display().getTitle(), w() - 54), left + 33, y, INK);
-        AdvancementChart.badge(g, s.role(), left + 37, y + 16);
-        c.text(AdvancementChart.label(s.role()).copy().append(" · ").append(s.state()), left + 45, y + 12, RED_INK);
-        c.hot().add(left, y - 2, w() - 18, 13, this::locate, List.of(s.display().getTitle(), tr("advancements.return")));
+        c.hot().add(left, y - 2, w() - 18, 13, this::locate, List.of(s.display().getTitle(),
+                AdvancementChart.label(s.role()).copy().append(" · ").append(s.state()), tr("advancements.return")));
 
         List<Line> lines = new ArrayList<>();
         int indent = 17;
-        for (var line : c.font().split(s.display().getDescription(), w() - indent)) lines.add(new Line(line, null, null));
         AdvancementHolder holder = s.node().holder();
         var requirements = holder.value().requirements();
         var guide = AdvancementGuide.get();
         List<ResourceLocation> gate = s.node().parent() == null ? guide.links(holder.id(), "c0") : List.of();
         var path = AdvancementTracker.route();
-        if (path.size() > 1 && holder.id().equals(path.getFirst().id())) {
+        boolean routed = path.size() > 1 && holder.id().equals(path.getFirst().id());
+        boolean showGroups = requirements.size() >= 2 || (s.node().parent() == null && !s.earned());
+        boolean details = !gate.isEmpty() || showGroups || routed;
+        if (!details || !checklist) {
+            for (var line : c.font().split(s.display().getDescription(), w() - indent)) lines.add(new Line(line, null, null));
+        }
+        if (details) {
+            Component toggle = checklist ? Component.literal("◀ ").append(tr("advancements.notes"))
+                    : tr("advancements.checklist").copy().append(" ▶");
+            c.text(fit(c, toggle, w() - 155), left + 33, y + 14, RED_INK);
+            c.hot().add(left + 30, y + 11, w() - 151, 15, () -> {
+                checklist = !checklist;
+                notes.home();
+            }, List.of(toggle));
+        } else {
+            AdvancementChart.badge(g, s.role(), left + 37, y + 17);
+            c.text(s.state(), left + 45, y + 13, BRASS_DARK);
+        }
+        if (checklist && routed) {
             lines.add(new Line(tr("advancements.route").getVisualOrderText(), null, null));
             for (int i = path.size() - 1; i >= 1; i--) {
                 Hit via = search.lookup(path.get(i).id());
@@ -282,13 +303,13 @@ final class AdvancementsPage {
             for (var id : gate) {
                 boolean met = guide.done(id);
                 if (met) count++;
-                if (missingOnly && met && !s.earned()) continue;
+                if (!checklist || (missingOnly && met && !s.earned())) continue;
                 Hit target = search.lookup(id);
                 if (target != null) lines.add(new Line(fit(c, target.display().getTitle(), w() - indent - 14)
                         .getVisualOrderText(), met, target));
             }
             requirementCount(c, s, y, count, gate.size());
-        } else if (requirements.size() >= 2 || s.node().parent() == null && !s.earned()) {
+        } else if (showGroups) {
             AdvancementProgress p = progress().get(holder);
             int earned = 0;
             for (List<String> group : requirements.requirements()) {
@@ -298,7 +319,7 @@ final class AdvancementsPage {
                     if (cp != null && cp.isDone()) met = true;
                 }
                 if (met) earned++;
-                if (met && missingOnly && !s.earned()) continue;
+                if (!checklist || (missingOnly && met && !s.earned())) continue;
                 for (String name : group) {
                     CriterionProgress cp = p == null ? null : p.getCriterion(name);
                     Boolean tick = cp != null && cp.isDone();
@@ -319,8 +340,9 @@ final class AdvancementsPage {
             }
             requirementCount(c, s, y, earned, requirements.size());
         }
-        y = desk.actions(c, s, y + 31);
-        int rows = (bottom - y - 4) / LINE;
+        int foot = desk.actions(c, s, bottom - 13) ? bottom - 21 : bottom;
+        y += 34;
+        int rows = (foot - y - 4) / LINE;
         boolean clipped = lines.size() > rows;
         if (clipped) rows--;
         int first = notes.from(lines.size(), rows, left, split, w(), bottom - split);
@@ -348,13 +370,15 @@ final class AdvancementsPage {
 
     private void requirementCount(LedgerCtx c, Step s, int y, int earned, int total) {
         String count = earned + "/" + total;
-        if (earned > 0 && !s.earned()) {
-            c.right((missingOnly ? "− " : "+ ") + count, left + w(), y + 12, RED_INK);
-            c.hot().add(left + w() - 50, y + 10, 50, 13, () -> {
+        int right = left + w();
+        LedgerInk.bar(c.g(), right - 111, y + 15, 54, 5, earned / (float) Math.max(1, total), RED_INK);
+        if (checklist && earned > 0 && !s.earned()) {
+            c.right((missingOnly ? "− " : "+ ") + count, right, y + 13, RED_INK);
+            c.hot().add(right - 51, y + 11, 51, 15, () -> {
                 missingOnly = !missingOnly;
                 notes.home();
             }, List.of(tr(missingOnly ? "advancements.all" : "advancements.missing")));
-        } else c.right(count, left + w(), y + 12, BRASS_DARK);
+        } else c.right(count, right, y + 13, BRASS_DARK);
     }
 
     /** The furthest act begun, else the first tab: where the page opens. */

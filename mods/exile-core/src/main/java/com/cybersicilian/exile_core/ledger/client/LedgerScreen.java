@@ -481,6 +481,7 @@ public final class LedgerScreen extends Screen {
             case LAST_PAGE -> LastPageSpread.draw(c);
         }
         g.disableScissor();
+        if (film == null && spread == Spread.TREE) advancementsPage().edge.draw(c);
         if (film == null && guideBookmark) {
             String back = "↶ " + tr("tab.guides").getString();
             int x = rx + 2, y = bottom + 2;

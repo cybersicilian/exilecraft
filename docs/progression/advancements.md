@@ -44,11 +44,17 @@ library's `leads` package, `tools/leads`), and every advancement of vanilla and 
   The compass below the chart names the suggested step. Click it to resume following the route.
   Scroll out or click **Whole map** to spread the chart over the recipe slip. Pick a distant mark to open it
   up close, or scroll in to return to the current entry and its recipes.
-  **Journal** shows the chapters you have begun. **Plan ahead** also shows public steps in later chapters.
+
+- **Switch chapters.** Click an item tab along the left edge of the journal. The red tab points to the open
+  chapter. Hover for its name and progress. Use the wheel over the tabs or the arrows at their ends to see more.
+  The tabs stay in place during a search and while you browse the queue.
+  **Journal** shows the chapters you have begun. **Plan ahead** adds later chapters with a small lock on each unopened tab.
   Secrets stay hidden. A brass key marks each step needed to open the next act. The key below the map names
   that act and counts the requirements you have met. Click it for the full list. Trade chapters show their
-  opening action instead. An arrow beside a requirement takes you to the linked step. The back arrow retraces
-  your visits. Click the fraction beside a partially complete entry to show only unmet requirements.
+  opening action instead.
+- **Read an entry.** The note gives the instructions. Choose **Checklist** to see individual requirements
+  and the route to a pinned goal. **Notes** returns to the instructions. On the checklist, click a partial
+  progress count to hide completed steps. Follow an arrow to a linked step and the back arrow to return.
 
 - **Find a step.** Search titles, chapter names, instructions and checklist lines. Title matches come first.
   The two books filter unfinished and earned steps. The compass, shears and feather filter main paths, choices

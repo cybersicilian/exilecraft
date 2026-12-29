@@ -41,24 +41,24 @@ final class AdvancementDesk {
         return y + 15;
     }
 
-    int actions(LedgerCtx c, Step step, int y) {
+    boolean actions(LedgerCtx c, Step step, int y) {
         ResourceLocation id = step.node().holder().id();
-        if (step.earned() || AdvancementGuide.get().node(id) == null) return y;
-        int pos = QUEUE.index(id), x = c.lx();
+        if (step.earned() || AdvancementGuide.get().node(id) == null) return false;
+        int pos = QUEUE.index(id), x = c.lx() + 12; // clear the page-turn corner
         if (pos != 0) link(c, x, y, 63, tr("advancements.pin"), false, () -> QUEUE.pin(id), tr("advancements.pin_tip"));
         else link(c, x, y, 63, tr("advancements.pinned"), true, () -> QUEUE.remove(id), tr("advancements.remove"));
         if (pos < 0) link(c, x + 66, y, 76, tr("advancements.append"), false, () -> QUEUE.add(id), tr("advancements.queue_tip"));
-        else link(c, x + 66, y, 76, tr("advancements.remove"), false, () -> QUEUE.remove(id), tr("advancements.remove"));
+        else if (pos > 0) link(c, x + 66, y, 76, tr("advancements.remove"), false, () -> QUEUE.remove(id), tr("advancements.remove"));
         if (pos == 0) {
             var path = AdvancementTracker.route();
             if (path.size() > 1) {
                 var action = path.getLast();
                 Component title = AdvancementGuide.get().title(action.id());
-                link(c, x + 143, y, w() - 143, Component.literal("→ ").append(title), false,
+                link(c, x + 66, y, w() - 78, Component.literal("→ ").append(title), false,
                         () -> visit.accept(action.id()), AdvancementTracker.action(action));
             }
-        } else if (pos > 0) c.right(tr("advancements.position", pos + 1).getString(), x + w(), y, BRASS_DARK);
-        return y + 16;
+        } else if (pos > 0) c.right(tr("advancements.position", pos + 1).getString(), c.lx() + w(), y, BRASS_DARK);
+        return true;
     }
 
     /** Return the new bottom of the chart. The strip opens the same root whose rules supply the count. */
