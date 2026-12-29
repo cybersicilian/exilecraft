@@ -1,8 +1,10 @@
+import {archiveNotes} from "./release_archive.mjs";
+
 // The active channel or signed ZIP selects its own history. Staging files is invisible.
 const legacyDay = "2026-12-27";
 const opening = {id:"3791a699670c87b3c31f7e9068910c8d0f6b61ee410a70e17a31cc57bd91fc32",
   title:"Nightly · 0.1.0-alpha.20261227", day:legacyDay,
-  items:["The client and server now use the same Nightly build."]};
+  items:["The first paired alpha brought matching client and server builds."]};
 const december = {id:"1f1581fa8ee49e5201df65b8cdcaeb0469afb79562ad2c001c52287d3ae6fa12",
   title:"Nightly · 0.1.0-alpha.20261227.2",day:legacyDay,items:[
     "Builders can now sell a half load of construction supplies.",
@@ -230,10 +232,24 @@ function renderNotes(tag,items) {
   }).join("");
 }
 
-function render({id,archive,title,day,items,tag}) {
+// A channel can retain a rollback marker or carry a different explicit note for
+// the same version. Never replace an operator edit, a partial list or a new tag.
+async function reviewed(tag,items) {
+  const snapshot=archiveNotes.get(tag);
+  if (!snapshot) return items;
+  const rollback=items[0]===restored;
+  const bytes=new TextEncoder().encode(JSON.stringify(rollback?items.slice(1):items));
+  const hash=await crypto.subtle.digest("SHA-256",bytes);
+  const hex=Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,"0")).join("");
+  if (hex!==snapshot.original) return items;
+  return rollback?[restored,...snapshot.items]:snapshot.items;
+}
+
+async function render({id,archive,title,day,items,tag}) {
   if (id) items=gameplay(id,items);
   const kind=title.startsWith("Launcher")?"launcher":"pack";
   tag ??= backfill.get(id ? id+(archive?":"+archive:"") : title);
+  items=await reviewed(tag,items);
   const name=escapeText(title);
   const heading=typeof tag==="string" && /^(modpack|launcher)-v[0-9][a-zA-Z0-9.-]*$/.test(tag)
     ? `<a class="build-tag" href="https://github.com/cybersicilian/exilecraft/tree/${tag}" title="Git tag ${tag}">${name}<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h9l9 9-9 9-9-9Z"/><circle cx="8" cy="8" r="1"/></svg><span class="sr"> · Git tag ${tag}</span></a>` : name;
@@ -241,18 +257,21 @@ function render({id,archive,title,day,items,tag}) {
     <h3>${heading}</h3><time datetime="${day}">${dateLabel.format(new Date(day))}</time>
     </div>${renderNotes(tag,items)}</article>`;
 }
-export async function releaseSections(bucket,key) {
+export async function releaseSections(bucket,key,includeLog=true) {
   const results=await Promise.allSettled([
     channelHistory(bucket,"nightly"),bucket.head(key).then(file=>launcherHistory(bucket,file)),
     channelHistory(bucket,"beta"),channelHistory(bucket,"stable")
   ]);
   const lists=results.flatMap(r=>r.status==="fulfilled" && r.value.length ? [r.value] : []);
   const latest=lists.map(entries=>entries[0]);
+  const summary=latest.map(entry=>"<span>"+escapeText(entry.title)+"</span>").join("");
+  if (!includeLog) return {summary,log:""};
   const older=lists.flatMap(entries=>entries.slice(1)).sort((a,b)=>b.day.localeCompare(a.day));
   const unavailable=results.some(r=>r.status==="rejected") || !latest.length;
+  const articles=await Promise.all([...latest,...older].map(render));
   return {
-    summary:latest.map(entry=>"<span>"+escapeText(entry.title)+"</span>").join(""),
-    log:latest.map(render).join("")+(unavailable?"<small>Some release details are temporarily unavailable.</small>":"")+
-      (older.length?"<details><summary>Earlier releases</summary>"+older.map(render).join("")+"</details>":"")
+    summary,
+    log:articles.slice(0,latest.length).join("")+(unavailable?"<small>Some release details are temporarily unavailable.</small>":"")+
+      (older.length?"<details><summary>Earlier releases</summary>"+articles.slice(latest.length).join("")+"</details>":"")
   };
 }

@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 23:12 MST, by codex-mcp-client: #3709 Defer 117 of 129 Ponder scene classes in both profile replays. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 23:17 MST, by codex-mcp-client: #3706 Revised 16 player releases through Nightly .8 and launcher 1.1.5. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2026-12-28 · [Player changelog](launcher/delivery/README.md#automatic-website-releases) · [#3706](https://github.com/cybersicilian/exilecraft/issues/3706)** · All 16 releases through Nightly .8 and launcher 1.1.5 revised. Local Worker and R2 replay passed, 70 bullets, 16 tag links, filters at 320/390/1280 px. Pending Worker deployment and next signed launcher.
 
 **2026-12-28 · [#3797](https://github.com/cybersicilian/exilecraft/issues/3797)** · Court letters and active destinations on M. Waymark earns one bearing. Core, Commons, Legends and Wilderness passed targeted javac and three selection tests.
 
@@ -424,6 +426,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 ## Deltas
 
+- **2026-12-28 23:17 MST** · codex-mcp-client · `h-3723e5` — #3706 Revised 16 player releases through Nightly .8 and launcher 1.1.5. **Next:** Deploy the Worker and verify /changelog with the next authorized release.
 - **2026-12-28 23:15 MST** · codex-mcp-client · `h-a7c4e4` — #3795 Herbal medicine and Fever tonic. **Next:** Paired play #3795. **Issues:** opened #3795.
 
 - **2026-12-28 23:15 MST** · codex-mcp-client · `h-eed7a6` — #3794 Shared household parts, glazed lighting and bulk production. **Next:** Survival on .9 with #3790. **Issues:** opened #3794.

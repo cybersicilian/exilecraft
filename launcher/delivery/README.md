@@ -115,6 +115,14 @@ Use the current operator kit. No separate website deployment is needed for a rel
   publication leaves the history unchanged. Rollback selects the prior version and its notes.
   Each channel and the launcher retain up to ten entries on the page. Dates use UTC.
 
+The editorial pass through Nightly .8 and launcher 1.1.5 lives in `changes.json`
+and the matching public snapshot in `release_archive.mjs`. The Worker uses the
+snapshot only for the original tag and SHA-256 of the published JSON item array
+(excluding a leading rollback marker). Keep the original digest when correcting
+copy. Update both sets of items and run `node test_releases.mjs` before deploying
+the Worker. New releases use their published copy directly. Never republish a
+build or move a tag to edit prose.
+
 Check `/changelog` against the release receipt. The local `test_delivery.py`
 exercises launcher replacement, promotion, rollback, rejected writes and older publishers.
 
