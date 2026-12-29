@@ -19,8 +19,22 @@ public final class CavePostChain extends PostChain {
 
     public static PostChain create(TextureManager textures, ResourceProvider provider, RenderTarget screen,
                                    ResourceLocation id) throws IOException {
+        return create(textures, provider, screen, id, true);
+    }
+
+    /** Marker for the ordinary full-size path. Only the registry creates it for bundled effects. */
+    public static final class Eager extends PostChain {
+        private Eager(TextureManager textures, ResourceProvider provider, RenderTarget screen,
+                      ResourceLocation id) throws IOException {
+            super(textures, provider, screen, id);
+        }
+    }
+
+    public static PostChain create(TextureManager textures, ResourceProvider provider, RenderTarget screen,
+                                   ResourceLocation id, boolean defer) throws IOException {
         if (screen.viewWidth > 1 && screen.viewHeight > 1 && bundled(provider, id))
-            return new CavePostChain(textures, provider, screen, id);
+            return defer ? new CavePostChain(textures, provider, screen, id)
+                    : new Eager(textures, provider, screen, id);
         return new PostChain(textures, provider, screen, id);
     }
 

@@ -17,6 +17,8 @@ import static org.lwjgl.glfw.GLFW.*;
 import static org.lwjgl.opengl.GL32C.*;
 
 public class CheckCaveGL {
+    static final boolean SWAP = Boolean.getBoolean("fixture.swap");
+    static final String DEFER = "exilecraft.optimize.caveEffects";
     static final String[] EFFECTS = {"irradiated","hologram","purple_witch"};
 
     @SuppressWarnings("unchecked")
@@ -60,9 +62,13 @@ public class CheckCaveGL {
             for (var key : List.of("swap","final")) {
                 var t=chain.getTempTarget(key);
                 assert t.width==w && t.height==h && t.viewWidth==w && t.viewHeight==h;
-                assert t.useDepth && t.isStencilEnabled()==Minecraft.main.isStencilEnabled();
+                boolean colorOnly=SWAP && chain.getClass()!=PostChain.class && key.equals("swap")
+                        && !Minecraft.main.isStencilEnabled();
+                assert t.useDepth != colorOnly && t.isStencilEnabled()==Minecraft.main.isStencilEnabled();
                 assert glIsFramebuffer(t.frameBufferId);
-                result+=imageBytes(t.getColorTextureId(),w,h)+imageBytes(t.getDepthTextureId(),w,h);
+                result+=imageBytes(t.getColorTextureId(),w,h);
+                if (colorOnly) assert t.getDepthTextureId()==-1;
+                else result+=imageBytes(t.getDepthTextureId(),w,h);
             }
         }
         assert glGetError()==GL_NO_ERROR;
@@ -147,6 +153,7 @@ public class CheckCaveGL {
         c.reload();
         c.resize(114,98);
         assert c.request("unknown")==null;
+        if (deferred) assert c.chain(EFFECTS[0]) instanceof com.cybersicilian.exile_core.client.perf.CavePostChain;
         Set<String> hot = new HashSet<>();
         if (!deferred) hot.addAll(List.of(EFFECTS));
         bytes(c,hot);
@@ -180,7 +187,9 @@ public class CheckCaveGL {
             assert glGetError()==GL_NO_ERROR;
         }
         var target=c.before(EFFECTS[0]);
+        var swap=c.chain(EFFECTS[0]).getTempTarget("swap");
         c.clear();
+        assert swap.frameBufferId==-1 && swap.getColorTextureId()==-1 && swap.getDepthTextureId()==-1;
         assert target.frameBufferId==-1 && target.getColorTextureId()==-1 && target.getDepthTextureId()==-1;
         return results;
     }
@@ -202,8 +211,9 @@ public class CheckCaveGL {
             hot.add(name);
             retained.add(bytes(c,hot));
         }
+        boolean eager=c.chain(EFFECTS[0]).getClass()!=PostChain.class;
         c.clear();
-        System.out.println((deferred?"deferred":"original")+" attachment bytes "+retained+" first-use us "+firstUse);
+        System.out.println((deferred?"deferred":eager?"eager":"original")+" attachment bytes "+retained+" first-use us "+firstUse);
     }
 
     static void check() throws Exception {
@@ -219,17 +229,26 @@ public class CheckCaveGL {
                 Minecraft.main.enableStencil();
             }
             var a=pixels(off,false);
+            System.setProperty(DEFER,"false");
+            var eager=pixels(on,false);
+            assert eager.size()==a.size();
+            for(int i=0;i<a.size();i++) assert Arrays.equals(a.get(i),eager.get(i)) : "eager pixel diff "+i;
+            System.setProperty(DEFER,"true");
             var b=pixels(on,true);
             assert a.size()==9 && b.size()==a.size();
             for(int i=0;i<a.size();i++) assert Arrays.equals(a.get(i),b.get(i)) : "pixel diff "+i;
             System.out.println("pixel matches "+a.size()+" stencil mode "+stencil);
             if(stencil==0 || stencil==2) {
                 footprint(off,false);
+                System.setProperty(DEFER,"false");
+                footprint(on,false);
+                System.setProperty(DEFER,"true");
                 footprint(on,true);
             }
             Minecraft.resources=files(true);
             on.reload();
             for(String name:EFFECTS)assert on.chain(name).getClass()==PostChain.class;
+            bytes(on,Set.of(EFFECTS));
             on.clear();
             Minecraft.resources=files(false);
             on.reload();
@@ -241,7 +260,7 @@ public class CheckCaveGL {
             Minecraft.main.destroyBuffers();
             assert glGetError()==GL_NO_ERROR;
         }
-        System.out.println("PASS three chains, 27 readbacks, reload, override, resize, masks, scissor, depth and cleanup");
+        System.out.println("PASS swap="+SWAP+" three chains, 54 comparisons, reload, override, resize, masks, scissor, depth and cleanup");
     }
 
     private static void mark(String label) throws Exception {
@@ -263,7 +282,8 @@ public class CheckCaveGL {
 
     static void sample(String mode,boolean draw) throws Exception {
         Minecraft.resources=files(false);
-        Minecraft.main=new TextureTarget(1708,960,true,true);
+        System.setProperty(DEFER,Boolean.toString(!SWAP));
+        Minecraft.main=SWAP ? new TextureTarget(3456,2168,true,true) : new TextureTarget(1708,960,true,true);
         var off=new CaveRegistry(null);
         var on=new CaveRegistry(OfflineMixin.start("caves.json"));
         for (var c:List.of(off,on)) {
@@ -280,14 +300,15 @@ public class CheckCaveGL {
         }
         var c=switch (mode) {
             case "original" -> off;
-            case "deferred" -> on;
+            case "deferred", "color" -> on;
             default -> throw new IllegalArgumentException(mode);
         };
         glFinish();
-        Thread.sleep(2100);
+        // Time for transient high-resolution attachments to retire on the Mac driver.
+        Thread.sleep(SWAP ? 5000 : 2100);
         mark("empty");
         c.reload();
-        bytes(c,c==off ? Set.of(EFFECTS) : Set.of());
+        bytes(c,c==off || SWAP ? Set.of(EFFECTS) : Set.of());
         mark("idle");
         Thread.sleep(2000);
         mark("settled");
@@ -342,7 +363,7 @@ public class CheckCaveGL {
             System.out.println("GL "+glGetString(GL_VERSION));
             if (args.length==0) check();
             else if (args.length==2) sample(args[0],switch (args[1]) {
-                case "--mac-footprint" -> true;
+                case "--mac-footprint", "--mac-swap" -> true;
                 case "--mac-idle-control" -> false;
                 default -> throw new IllegalArgumentException(args[1]);
             });

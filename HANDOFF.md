@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 21:07 MST, by codex-mcp-client: Brass starting tension is 20, covering every perfect layout; added boundary and mistake regressions. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 21:07 MST, by codex-mcp-client: #3709 Cave swap depth off on three private color passes without stencil. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -355,8 +355,10 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - **2026-12-28 21:07 MST** · codex-mcp-client · `h-157188` — Brass starting tension is 20, covering every perfect layout; added boundary and mistake regressions. **Next:** Verify in game in a future authorized combined build; no Gradle or game launch was run.
+- **2026-12-28 21:07 MST** · codex-mcp-client · `h-9f0e4f` — #3709 Cave swap depth off on three private color passes without stencil. **Next:** Keep #3750 release independent.
 - **2026-12-28 21:05 MST** · me · `h-bc0e46` — #3779 exact cart admission in fixed weight units; standalone boundary regression passes **Next:** Run isolated player normal placement and quick move, 960/961 and reopen conservation; game-slot process inspection denied in sandbox.
 - **2026-12-28 21:02 MST** · codex-mcp-client · `h-2f0676` — #3709 Generated furniture face reuse and small-set memory checks. **Next:** Coordinate with #3750 operator on a matched .8 mixed furniture route comparing faceOrder alone and combined, with eviction, rejoin, frame tails, FPS and physical memory.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-28 20:48 MST** · codex-mcp-client · `h-b92eb3` — #3760 Local service-core production routes, 213 jobs covering 57 native families and the installation catalogue. **Next:** Run RouteGameTest in service_fittings in the next authorized combined pack.
 <!-- /composite:deltas -->
 

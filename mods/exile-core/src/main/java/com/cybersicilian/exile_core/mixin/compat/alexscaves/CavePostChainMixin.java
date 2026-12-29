@@ -19,6 +19,6 @@ abstract class CavePostChainMixin {
             at = @At(value = "NEW", target = "net/minecraft/client/renderer/PostChain"))
     private static PostChain exile$buffers(TextureManager textures, ResourceProvider resources,
                                             RenderTarget main, ResourceLocation id) throws IOException {
-        return CavePostChain.create(textures, resources, main, id);
+        return CavePostChain.create(textures, resources, main, id, Boolean.getBoolean("exilecraft.optimize.caveEffects"));
     }
 }

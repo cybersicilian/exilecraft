@@ -42,6 +42,7 @@ enum Optimization {
     TERRAIN_START("terrainStart", "Smaller terrain allocations", "Experimental. Grow GPU buffers as terrain fills each region.", Rule.EXPERIMENTAL),
     STREAM_LONG("streamLongSounds", "Stream long sounds", "Experimental. Decode selected boss and disc tracks during playback.", Rule.EXPERIMENTAL),
     SPARE_BUFFERS("spareBuffers", "Limit spare terrain buffers", "Keep up to 12 MiB of spare terrain buffers between uploads and release them on renderer shutdown.", Rule.COMPACT),
+    CAVE_SWAP("caveSwap", "Cave effect memory", "Skip unused depth textures in three Alex’s Caves effects when stencil is off.", Rule.SHARED),
     CAVE_EFFECTS("caveEffects", "Defer cave effects", "Experimental. Expand buffers on first use and release them at the menu.", Rule.EXPERIMENTAL),
     WORKERS("workers", "Four Java processors", "Report four processors to Java to limit parallel workers.", Rule.COMPACT),
     FALLBACK("fallbackText", "Fallback translations", "Share matching text with the English fallback dictionary.", Rule.SHARED),
