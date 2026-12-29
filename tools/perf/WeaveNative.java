@@ -1,4 +1,8 @@
 import java.util.List;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import org.objectweb.asm.ClassWriter;
+import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.ClassReader;
 import org.objectweb.asm.tree.ClassNode;
 import org.objectweb.asm.tree.MethodInsnNode;
@@ -23,7 +27,32 @@ public final class WeaveNative {
     }
 
     public static void main(String[] args) throws Exception {
-        var transformer = OfflineMixin.start("native-core.json", "native-tinkers.json");
+        var transformer = OfflineMixin.start("native-core.json", "native-tinkers.json",
+                "native-sodium.json");
+        // Replay the actual renderer's transparent RGB fill, mip filtering and stitcher.
+        String texture = "net.minecraft.client.renderer.texture.";
+        for (var name : List.of("com.mojang.blaze3d.platform.NativeImage", texture + "SpriteContents",
+                texture + "MipmapGenerator", texture + "Stitcher$Holder")) {
+            var file = Path.of("patched", name.replace('.', '/') + ".class");
+            try (var stream = ClassLoader.getSystemResourceAsStream(name.replace('.', '/') + ".class")) {
+                var original = stream.readAllBytes();
+                byte[] bytes;
+                if (name.endsWith("$Holder")) {
+                    // Apply the public class access from ModernFix's access transformer.
+                    var cls = new ClassNode();
+                    new ClassReader(original).accept(cls, 0);
+                    cls.access |= Opcodes.ACC_PUBLIC;
+                    var writer = new ClassWriter(0);
+                    cls.accept(writer);
+                    bytes = writer.toByteArray();
+                } else {
+                    bytes = transformer.transformClassBytes(name, name, original);
+                    if (java.util.Arrays.equals(bytes, original)) throw new AssertionError("Missing hook " + name);
+                }
+                Files.createDirectories(file.getParent());
+                Files.write(file, bytes);
+            }
+        }
         for (var name : List.of("net.minecraft.client.renderer.texture.SpriteLoader",
                 "net.caffeinemc.mods.sodium.client.render.chunk.compile.ChunkBuildBuffers",
                 "slimeknights.tconstruct.library.client.armor.texture.TrimArmorTextureSupplier$TrimArmorTexture")) {

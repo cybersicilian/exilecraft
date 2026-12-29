@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Java 21, pinned .7 client assets and the existing NeoForge moddev cache. No Minecraft launch.
+# Java 21, pinned .8 client assets and the existing NeoForge moddev cache. No Minecraft launch.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 game=$(cd "${1:?Pass the managed .minecraft directory}" && pwd)
@@ -18,7 +18,8 @@ done
 tmp=$(mktemp -d)
 trap 'rm -rf -- "$tmp"' EXIT
 unzip -p "$game"/mods/sodium-neoforge-0.8.13+mc1.21.1.jar 'META-INF/jarjar/*-mod.jar' > "$tmp/sodium.jar"
-cp="$tmp/sodium.jar:$cp"
+modernfix="$game/mods/modernfix-neoforge-5.28.0+mc1.21.1.jar"
+cp="$modernfix:$tmp/sodium.jar:$cp"
 javac -J-Xmx240m -J-XX:ActiveProcessorCount=1 --release 21 -proc:none -sourcepath '' -cp "$cp" -d "$tmp" \
     "$core"/client/perf/{PanoramaCopies,PerfProfiles,CompactSprites,StaticSprite}.java \
     "$core"/mixin/perf/{CompactAtlasMixin,SodiumScratchMixin}.java \
@@ -29,9 +30,23 @@ javac -J-Xmx240m -J-XX:ActiveProcessorCount=1 --release 21 -proc:none -sourcepat
 mkdir -p "$tmp/META-INF/services"
 echo OfflineMixin > "$tmp/META-INF/services/org.spongepowered.asm.service.IMixinService"
 echo 'OfflineMixin$Properties' > "$tmp/META-INF/services/org.spongepowered.asm.service.IGlobalPropertyService"
-python3 - "$tmp" <<'PY'
-import json, sys
+python3 - "$tmp" "$modernfix" <<'PY'
+import json, sys, zipfile
 from pathlib import Path
+out = Path(sys.argv[1])
+with zipfile.ZipFile(sys.argv[2]) as archive:
+    access = archive.read("META-INF/accesstransformer.cfg").decode().splitlines()
+    if "public net.minecraft.client.renderer.texture.Stitcher$Holder" not in access:
+        raise SystemExit("Missing ModernFix stitcher access")
+with zipfile.ZipFile(out / "sodium.jar") as archive:
+    data = json.loads(archive.read("sodium-common.mixins.json"))
+hooks = ["features.textures.NativeImageAccessor", "features.textures.mipmaps.SpriteContentsMixin",
+         "features.textures.mipmaps.MipmapGeneratorMixin"]
+for hook in hooks:
+    if hook not in data["client"]:
+        raise SystemExit(f"Missing Sodium hook {hook}")
+(out / "native-sodium.json").write_text(json.dumps(dict(package=data["package"], mixins=hooks,
+    required=True, minVersion="0.8", compatibilityLevel="JAVA_21")))
 for mod, names in {
     "core": ["perf.CompactAtlasMixin", "perf.SodiumScratchMixin"],
     "tinkers": ["client.InlayAtlasMixin", "client.InlayTextureMixin"],
@@ -45,7 +60,10 @@ for mod, names in {
     Path(sys.argv[1], f"native-{mod}.json").write_text(json.dumps(dict(subset, mixins=names)))
 PY
 (cd "$tmp"; java -Xmx320m -XX:ActiveProcessorCount=1 -ea -cp "$tmp:$cp" WeaveNative)
-for compact in true false; do
-    (cd "$tmp"; java -Xmx160m -XX:ActiveProcessorCount=1 -ea -Dexilecraft.compact="$compact" -cp "$tmp:$cp" \
-        com.cybersicilian.exile_tinkers.assembly.client.CheckNative "$game/mods" "$cache/neoformruntime/artifacts/minecraft_1.21.1_client.jar")
+# Separate JVMs prevent the vanilla replay from resolving any transformed classes.
+for mode in patched vanilla; do
+    for compact in true false; do
+        (cd "$tmp"; java -Xmx160m -XX:ActiveProcessorCount=1 -ea -Dexilecraft.compact="$compact" -cp "$tmp/$mode:$tmp:$cp" \
+            com.cybersicilian.exile_tinkers.assembly.client.CheckNative "$game/mods" "$cache/neoformruntime/artifacts/minecraft_1.21.1_client.jar" "$mode")
+    done
 done

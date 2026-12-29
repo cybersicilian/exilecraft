@@ -54,6 +54,7 @@ public class CheckNative {
     }
     public static void main(String[] args) throws Exception {
         if (!CheckNative.class.desiredAssertionStatus()) throw new IllegalArgumentException("Use -ea");
+        patched = args[2].equals("patched");
         menus();
         for (int count : new int[]{8192,16384}) mesh(count);
         Map<String,byte[]> assets = new HashMap<>();
@@ -106,6 +107,16 @@ public class CheckNative {
         try (var pool = Executors.newFixedThreadPool(2)) {
             var eager = SpriteLoader.runSpriteSuppliers(null, factories(source, resources), pool).join();
             assert eager.size() == 3024;
+            var rejected = new HashSet<ResourceLocation>();
+            for (var sprite : eager) {
+                int count = 0;
+                for (int pixel : sprite.getOriginalImage().getPixelsRGBA()) if (pixel != 0) count++;
+                if (count > 512) rejected.add(sprite.name());
+            }
+            var previous = new HashSet<>(trims);
+            previous.removeIf(id -> InlayAtlas.owned(id) && !rejected.contains(id));
+            System.out.printf("%s previous rejections %d, previous atlas %s%n", args[2], rejected.size(), pack(previous, false));
+            assert rejected.size() == (patched ? 3024 : 0);
             var jobs = factories(source, resources);
             var extra = sprite(ResourceLocation.parse("other:test"), new NativeImage(64,32,true));
             jobs.add(loader -> extra);
@@ -121,7 +132,9 @@ public class CheckNative {
             }
             fallbacks(factories(source, resources));
         }
-        System.out.printf("Declared trim atlas %s -> %s%n",pack(trims,false),pack(trims,true));
+        String full = pack(trims, false), deferred = pack(trims, true);
+        assert full.equals("4096x4096") && deferred.equals("4096x2048") : full + " -> " + deferred;
+        System.out.printf("Declared trim atlas %s -> %s%n", full, deferred);
     }
 
     static List<Function<SpriteResourceLoader,SpriteContents>> factories(PalettedPermutations source, ResourceManager resources) {
@@ -142,7 +155,7 @@ public class CheckNative {
         for (var reference : eager) {
             var id = reference.name();
             var data = (InlayAtlas.Pixels)images.get(id);
-            bytes += 6L * data.offsets().length;
+            bytes += Integer.BYTES + 6L * data.offsets().length;
             bases += 4L * reference.width() * reference.height();
             try (reference; var sparse = data.expand(id)) {
                 sparse.increaseMipLevel(4);
@@ -158,7 +171,7 @@ public class CheckNative {
         var first = bank.resolve(eager.getFirst().name());
         assert first != null && first == bank.resolve(eager.getFirst().name());
         assert bank.resolve(InlayAtlas.KEY) == null;
-        assert pixels == 8249472 && bases == 24772608 && bytes == 590436;
+        assert pixels == 8249472 && bases == 24772608 && bytes == 602532;
         System.out.printf("Compact=%s inlays %d, pixels %d, sparse %d B, joined native variant bases %d -> 0 B%n",
                 Boolean.getBoolean("exilecraft.compact"),eager.size(),pixels,bytes,bases);
     }
@@ -189,9 +202,22 @@ public class CheckNative {
             dense.fillRect(0,0,64,8,-1);
             dense.setPixelRGBA(63,31,0x00abcdef);
             assert InlayAtlas.Pixels.read(custom) == null;
-            dense.setPixelRGBA(0,0,0);
-            try (var copy = InlayAtlas.Pixels.read(custom).expand(custom.name())) {
-                assert Arrays.equals(copy.getOriginalImage().getPixelsRGBA(),dense.getPixelsRGBA());
+            dense.setPixelRGBA(0,0,0x00abc123);
+            assert InlayAtlas.Pixels.read(custom) == null;
+            dense.setPixelRGBA(63,31,0);
+            var isolated = InlayAtlas.Pixels.read(custom);
+            assert isolated.background() == 0 && isolated.offsets().length == 512;
+            assert isolated.offsets()[0] == 0 && isolated.colors()[0] == 0x00abc123;
+            // A constructor can recolor synthetic transparent RGB. Check the stored exceptions
+            // directly here and every pixel after real construction in compare().
+            dense.fillRect(0,0,64,32,0x00445566);
+            dense.setPixelRGBA(0,0,-1);
+            dense.setPixelRGBA(63,31,0);
+            var tinted = InlayAtlas.Pixels.read(custom);
+            assert tinted.background() == 0x00445566 && tinted.offsets().length == 2;
+            assert tinted.colors()[0] == -1 && tinted.colors()[1] == 0 && tinted.offsets()[1] == 2047;
+            if (!patched) try (var copy = tinted.expand(custom.name())) {
+                assert Arrays.equals(copy.getOriginalImage().getPixelsRGBA(), dense.getPixelsRGBA());
             }
         }
     }
@@ -199,11 +225,31 @@ public class CheckNative {
         return new SpriteContents(id,new FrameSize(64,32),img,ResourceMetadata.EMPTY);
     }
     record Tile(int width,int height,ResourceLocation name) implements Stitcher.Entry {}
-    static String pack(Set<ResourceLocation> trims,boolean lazy) {
+    static boolean patched;
+    static String pack(Set<ResourceLocation> trims,boolean lazy) throws ReflectiveOperationException {
         var stitch = new Stitcher<Tile>(16384,16384,4);
         stitch.registerSprite(new Tile(16,16,ResourceLocation.parse("missingno")));
         if (lazy) stitch.registerSprite(new Tile(16,16,InlayAtlas.KEY));
         for (var id:trims) if (!lazy || !InlayAtlas.owned(id)) stitch.registerSprite(new Tile(64,32,id));
+        if (patched) {
+            // Call ModernFix directly. Its outer mixin requires a running Forge loading service.
+            var entries = Stitcher.class.getDeclaredField("texturesToBeStitched");
+            var comparator = Stitcher.class.getDeclaredField("HOLDER_COMPARATOR");
+            entries.setAccessible(true);
+            comparator.setAccessible(true);
+            @SuppressWarnings("unchecked")
+            var list = new ArrayList<>((List<Object>)entries.get(stitch));
+            @SuppressWarnings("unchecked")
+            var order = (Comparator<Object>)comparator.get(null);
+            list.sort(order);
+            var holder = Class.forName(Stitcher.class.getName() + "$Holder");
+            var array = java.lang.reflect.Array.newInstance(holder, list.size());
+            list.toArray((Object[])array);
+            var method = org.embeddedt.modernfix.textures.StbStitcher.class.getMethod("packRects", array.getClass());
+            var result = (com.mojang.datafixers.util.Pair<?,?>)method.invoke(null, array);
+            var size = (com.mojang.datafixers.util.Pair<?,?>)result.getFirst();
+            return size.getFirst() + "x" + size.getSecond();
+        }
         stitch.stitch();
         return stitch.getWidth()+"x"+stitch.getHeight();
     }

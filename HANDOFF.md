@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 14:22 MST, by codex-mcp-client: Dusk item tooltips on local main f95e3c0128 (#3831). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 14:27 MST, by codex-mcp-client: Tinkers inlays now retain Sodium’s transparent tint once per sprite on both profiles (#3709, #3798). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -124,7 +124,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [#3813](https://github.com/cybersicilian/exilecraft/issues/3813)** · Pair Rules and Core (creation_view v4) in #3798. Ten choices per side from 356 boons and 356 flaws. 81 exclusions and eight study traits. Focused Java 21, 44 tests, codec and 56,416 offline draws passed. Live trials pending.
 
-**2026-12-29 · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Both profiles. Check [sound buffers](docs/native-pressure.md#sound-buffer-memory), [template memory](docs/world-load-heap.md#shared-template-blocks), [placement](docs/world-load-heap.md#structure-placement), [biome colors](docs/client-allocations.md#biome-colors) and [effects](docs/cave-effects.md) in play. Verify cold replay after a skipped visit, generation, reload, fades, icons, WATUT, Lodestone, caves, portals, Iris, RAM and frame times. Keep warmCaves off.
+**2026-12-29 · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Both profiles. Check [sound buffers](docs/native-pressure.md#sound-buffer-memory), [template memory](docs/world-load-heap.md#shared-template-blocks), [placement](docs/world-load-heap.md#structure-placement), [biome colors](docs/client-allocations.md#biome-colors), [armor inlays](docs/native-rendering.md#armor-reload-memory) and [effects](docs/cave-effects.md) in play. Verify cold replay after a skipped visit, generation, reload, fades, icons, WATUT, Lodestone, caves, portals, Iris, RAM and frame times. Keep warmCaves off.
 
 **2026-12-29 · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Pair nearby, Ledger, trade, quotes, panels and company_houses v2 per interaction-lag receipt. Check Monster Lore, party hitbox counts, tell_refresh with mixed permissions, outfit changes and Bestiary tracking on paired Core. Run PartyMobsGameTest and compare matched frame and tick times. Test gas, pack swaps, builds, trophies, owned chests and affiliations alongside prior #3801 checks.
 
@@ -519,6 +519,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 14:27 MST** · codex-mcp-client · `h-6fb5ac` — Tinkers inlays now retain Sodium’s transparent tint once per sprite on both profiles (#3709, #3798). **Next:** Verify atlas dimensions, first wear, palette overrides, F3+T, Iris, real RAM and frame times on the combined client.
 - **2026-12-29 14:27 MST** · codex-mcp-client · `h-7a12dd` — Rhev Boul #2274. **Next:** On the next requested build run RhevSnapGameTest and verify both sides of a real multiplayer snap, grave and witness trade (#2274).
 - **2026-12-29 14:22 MST** · codex-mcp-client · `h-b45404` — Dusk item tooltips on local main f95e3c0128 (#3831). **Next:** Check actual gear, Alt links, mod components and narrow screens in the next authorized client build under #3831. **Issues:** opened #3831.
 - **2026-12-29 14:17 MST** · codex-mcp-client · `main` `3772cd7`→`082022a` (20 commits) · `h-b73031` — #3709 Verified subscriber census. **Next:** Resume private work/bus trial after queue clears. **Decided:** No loader change.

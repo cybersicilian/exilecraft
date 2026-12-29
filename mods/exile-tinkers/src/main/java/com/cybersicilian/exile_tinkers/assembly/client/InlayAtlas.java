@@ -18,7 +18,7 @@ import net.neoforged.fml.loading.LoadingModList;
 import slimeknights.tconstruct.library.client.armor.texture.ArmorTextureSupplier.ArmorTexture;
 
 /**
- * Store only nonzero pixels of our loose/askew overlays after the real palette loader has run.
+ * Store only differences from a transparent background of our loose/askew overlays after the real palette loader has run.
  * A tiny transparent sprite ties the table to one atlas generation, including aborted reloads.
  * Never swap a static global table while the previous atlas is being rendered.
  */
@@ -91,7 +91,7 @@ public final class InlayAtlas extends SpriteContents {
     }
 
     // Keep transparent RGB too. Mip generation may sample it.
-    record Pixels(short[] offsets, int[] colors) {
+    record Pixels(int background, short[] offsets, int[] colors) {
         static Pixels read(SpriteContents sprite) {
             if (!owned(sprite.name()) || sprite.getClass() != SpriteContents.class
                     || sprite.metadata() != ResourceMetadata.EMPTY || sprite.byMipLevel.length != 1
@@ -100,22 +100,32 @@ public final class InlayAtlas extends SpriteContents {
             if (image.getWidth() != 64 || image.getHeight() != 32 || image.format() != NativeImage.Format.RGBA
                     || sprite.byMipLevel[0] != image) return null;
             // Two direct passes avoid a temporary 8 KiB heap array per variant.
-            int count = 0;
-            for (int i = 0; i < 2048; i++)
-                if (image.getPixelRGBA(i & 63, i >> 6) != 0 && ++count > 512) return null;
+            // Sodium colors transparent texels in the constructor. Encode that exact tint
+            // once. Keep zero as a candidate for overlays with a few isolated RGB values.
+            int background = -1, differences = 0, nonzero = 0;
+            for (int i = 0; i < 2048; i++) {
+                int pixel = image.getPixelRGBA(i & 63, i >> 6);
+                if (background == -1 && pixel >>> 24 == 0) background = pixel;
+                if (background == -1 || pixel != background) differences++;
+                if (pixel != 0) nonzero++;
+                if (differences > 512 && nonzero > 512) return null;
+            }
+            if (nonzero < differences) background = 0;
+            int count = Math.min(nonzero, differences);
             short[] offsets = new short[count];
             int[] colors = new int[count];
             for (int i = 0, j = 0; i < 2048 && j < count; i++) {
                 int pixel = image.getPixelRGBA(i & 63, i >> 6);
-                if (pixel == 0) continue;
+                if (pixel == background) continue;
                 offsets[j] = (short)i;
                 colors[j++] = pixel;
             }
-            return new Pixels(offsets, colors);
+            return new Pixels(background, offsets, colors);
         }
 
         SpriteContents expand(ResourceLocation id) {
-            NativeImage image = new NativeImage(64, 32, true);
+            NativeImage image = new NativeImage(64, 32, background == 0);
+            if (background != 0) image.fillRect(0, 0, 64, 32, background);
             for (int i = 0; i < offsets.length; i++)
                 image.setPixelRGBA(offsets[i] & 63, offsets[i] >> 6, colors[i]);
             return new SpriteContents(id, new FrameSize(64, 32), image, ResourceMetadata.EMPTY);
