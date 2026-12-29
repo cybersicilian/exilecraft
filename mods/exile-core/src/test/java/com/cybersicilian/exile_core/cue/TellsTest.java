@@ -7,7 +7,6 @@ import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
@@ -48,17 +47,19 @@ class TellsTest {
     }
 
     @Test void refreshOnlyCarriesThePosition() {
-        var access = RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);
-        var buf = new RegistryFriendlyByteBuf(Unpooled.buffer(), access);
+        // Plain JUnit has no negotiated item registry. Use a waiting dial with no stacks for
+        // the wire comparison and test stack contents separately above.
+        var buf = new RegistryFriendlyByteBuf(Unpooled.buffer(), RegistryAccess.EMPTY);
         try {
-            var show = reading(0.25f, new ItemStack(Items.COAL));
+            var show = new Tells.Show(new BlockPos(-4, 20, 1), true, true, 0xabcdef, 0.25f,
+                    List.of(), (byte) Verb.WAIT.ordinal(), (byte) -1, List.of(), "wait", List.of());
             Tells.Show.CODEC.encode(buf, show);
             int full = buf.readableBytes();
             assertTrue(show.sameReading(Tells.Show.CODEC.decode(buf)));
             assertFalse(buf.isReadable());
             Tells.Refresh.CODEC.encode(buf, new Tells.Refresh(show.pos()));
             assertEquals(8, buf.readableBytes());
-            assertTrue(full > buf.readableBytes());
+            assertEquals(28, full);
             assertEquals(show.pos(), Tells.Refresh.CODEC.decode(buf).pos());
             assertFalse(buf.isReadable());
         } finally {
