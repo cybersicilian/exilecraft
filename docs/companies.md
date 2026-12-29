@@ -20,7 +20,7 @@ minute to accept. No menu. A banner tells each side what happened. (Sneaking wit
 | --- | --- |
 | No friendly fire | A member's hit, shot, minion or pet does another member no harm. |
 | Kill XP nearby | A foe killed by a member pays every other member within `shareRange` (48) half the foe's health × 4 XP, in the combat skill of what they hold (a gun Gunnery, a bow Archery, a weapon its class, else Warrior). |
-| Map and compass | Same-dimension members update each second on the compass bar, minimap, atlas and Ledger map. Open **M** and press **F** to frame the party. Hover a diamond or edge pointer for names and distances. **Space** returns to you. See [atlas pins](worldgen.md#maps-and-the-atlas). |
+| Map and compass | Same-dimension members update each second on the compass bar, minimap, atlas and Ledger map. Open **M** and press **F** to frame the party. Hover a diamond or edge pointer for names and distances. **Space** returns to you. **P** or middle-click pings explored ground for 15 seconds. With Waymark, Shift-click to [share an atlas pin](worldgen.md#maps-and-the-atlas). |
 | Progress | A criterion of the act and trade tabs (`ProgressTabs`) one member earns, every member earns; those away on their return. Joining merges: everyone gets the union. Leaving keeps what you earned. |
 | Bounties | A raid leader's bounty (Bounty Hunting) pays every member near the body. |
 | Asks (#1847) | A shared ask (a bounty, hunt, undertaking or clear) credits every member within `shareRange` of where it was met: a town hunt's head counts on each member's own promise of that hunt, as a cleared place does. Goods handed in (relief, deliveries, errands, commissions, callings) credit whoever handed them. One rule, `Ask.share` read through Core's `Asks.credited`. |

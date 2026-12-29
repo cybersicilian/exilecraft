@@ -7,6 +7,7 @@ import com.cybersicilian.exile_wilderness.world.atlas.AtlasFinder;
 import com.cybersicilian.exile_wilderness.world.atlas.AtlasItem;
 import com.cybersicilian.exile_wilderness.world.atlas.AtlasPin;
 import com.cybersicilian.exile_wilderness.world.atlas.AtlasView;
+import com.cybersicilian.exile_wilderness.world.atlas.PartySignals;
 import com.cybersicilian.exile_wilderness.world.gazetteer.Gazetteer;
 import com.cybersicilian.exile_wilderness.world.gazetteer.RegionReport;
 import com.cybersicilian.exile_wilderness.world.places.PlaceSync;
@@ -68,6 +69,7 @@ public final class AtlasScreen extends Screen {
     private int zoom = START_ZOOM;
     private Component notice;
     private long noticeUntil;
+    private int cursorX, cursorY;
     /** The block at the centre of the plate. */
     private double cx;
     private double cz;
@@ -175,6 +177,8 @@ public final class AtlasScreen extends Screen {
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
         super.render(g, mouseX, mouseY, partialTick);
+        cursorX = mouseX;
+        cursorY = mouseY;
         ItemStack atlas = atlas();
         if (atlas.isEmpty() || minecraft == null || minecraft.player == null || minecraft.level == null) {
             return;
@@ -382,6 +386,10 @@ public final class AtlasScreen extends Screen {
             return true;
         }
         int[] at = plate();
+        if (button == 2 && !onList && Math.abs(mouseX - pressX) <= CLICK_SLOP && Math.abs(mouseY - pressY) <= CLICK_SLOP) {
+            ping(mouseX, mouseY);
+            return true;
+        }
         if (button == 1 && !onList && minecraft != null && minecraft.level != null && mouseX >= at[0] && mouseX <= at[2] && mouseY >= at[1] && mouseY <= at[3]
                 && MapLayers.order(view(at), Mth.floor(cx + (mouseX - (at[0] + at[2]) / 2.0) / ppb()), Mth.floor(cz + (mouseY - (at[1] + at[3]) / 2.0) / ppb()), hasShiftDown())) {
             return true; // a spidertron sent, say (#2105)
@@ -401,6 +409,15 @@ public final class AtlasScreen extends Screen {
         if (hasShiftDown() && minecraft != null && minecraft.level != null) {
             editPin(new AtlasView(p, cx, cz, ppb()), mouseX, mouseY);
             return true;
+        }
+        if (minecraft != null && minecraft.level != null) {
+            var point = PartyInk.edgePing(new AtlasView(p, cx, cz, ppb()),
+                    minecraft.level.dimension().location().toString(), minecraft.level.getGameTime(), mouseX, mouseY);
+            if (point != null) {
+                cx = point.x() + 0.5;
+                cz = point.z() + 0.5;
+                return true;
+            }
         }
         if (askedAt != 0 && System.currentTimeMillis() - askedAt < ASK_TIMEOUT) {
             return true; // still surveying the last one
@@ -430,6 +447,23 @@ public final class AtlasScreen extends Screen {
         askedAt = 0;
     }
 
+    private void ping(double mx, double my) {
+        int[] p = plate();
+        if (minecraft == null || minecraft.level == null || mx < p[0] || mx >= p[2] || my < p[1] || my >= p[3]) return;
+        var view = new AtlasView(p, cx, cz, ppb());
+        var party = PartyInk.party();
+        int x = view.blockX(mx), z = view.blockZ(my);
+        if (party.equals(PartySignals.NONE)) notice = AtlasSymbols.text("party_needed");
+        else if (!AtlasPin.charted(minecraft.level, AtlasItem.contents(atlas()), x, z)) notice = AtlasSymbols.text("uncharted");
+        else {
+            var point = new AtlasPin(minecraft.level.dimension().location().toString(), x, z, "");
+            PacketDistributor.sendToServer(AtlasPin.Edit.from(hand, point, "", AtlasPin.Action.PING, party));
+            notice = null;
+            return;
+        }
+        noticeUntil = System.currentTimeMillis() + 3000;
+    }
+
     private void editPin(AtlasView view, double mx, double my) {
         var level = minecraft.level;
         String dim = level.dimension().location().toString();
@@ -437,6 +471,11 @@ public final class AtlasScreen extends Screen {
         List<AtlasPin> pins = AtlasPin.read(book);
         AtlasPin pin = view.hit(pins, dim, mx, my);
         int x = view.blockX(mx), z = view.blockZ(my);
+        var shared = PartyInk.own(view, dim, mx, my);
+        if (shared != null && (pin == null || !AtlasPinScreen.unlocked())) {
+            PacketDistributor.sendToServer(AtlasPin.Edit.from(hand, shared.pin(), "", AtlasPin.Action.WITHDRAW, PartyInk.party()));
+            return;
+        }
         if (!AtlasPinScreen.unlocked()) {
             notice = AtlasSymbols.text("locked");
         } else if (pin == null && pins.size() >= AtlasPin.LIMIT) {
@@ -445,7 +484,8 @@ public final class AtlasScreen extends Screen {
             notice = AtlasSymbols.text("uncharted");
         } else {
             notice = null;
-            minecraft.setScreen(new AtlasPinScreen(this, hand, pin == null ? new AtlasPin(dim, x, z, "") : pin));
+            minecraft.setScreen(new AtlasPinScreen(this, hand, pin == null ? new AtlasPin(dim, x, z, "") : pin,
+                    shared != null && shared.pin().equals(pin)));
             return;
         }
         noticeUntil = System.currentTimeMillis() + 3000;
@@ -501,6 +541,10 @@ public final class AtlasScreen extends Screen {
     @Override
     public boolean keyPressed(int key, int scan, int modifiers) {
         if (listing() && landmarks.keyPressed(key, scan, modifiers)) {
+            return true;
+        }
+        if (key == org.lwjgl.glfw.GLFW.GLFW_KEY_P) {
+            ping(cursorX, cursorY);
             return true;
         }
         if (key == org.lwjgl.glfw.GLFW.GLFW_KEY_F && minecraft != null && minecraft.player != null) {

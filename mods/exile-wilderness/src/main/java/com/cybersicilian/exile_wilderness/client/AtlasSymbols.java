@@ -88,10 +88,15 @@ final class AtlasSymbols {
                 }
             }
         }
+        PartyInk.draw(g, view, dim, px, pz, player.level().getGameTime(), mini, hover, mx, my, tips);
         if (hover) {
             AtlasPin pin = view.hit(pins, dim, mx, my);
             if (pin != null) {
+                int x = (int) Math.round(view.x(pin.x() + 0.5));
+                int y = (int) Math.round(view.y(pin.z() + 0.5));
+                PartyInk.circle(g, x, y, pin.radius() * view.ppb(), PAPER);
                 tips.add(range(pin.name(), pin.x() + 0.5 - px, pin.z() + 0.5 - pz));
+                tips.add(PartyInk.accuracy(pin.radius()));
                 if (Minecraft.getInstance().screen instanceof AtlasScreen && AtlasPinScreen.unlocked()) tips.add(text("edit_hint"));
             }
         }
@@ -124,7 +129,7 @@ final class AtlasSymbols {
         return Math.abs(x - at.x()) <= 6 && Math.abs(y - at.y()) <= 6;
     }
 
-    private static void pointer(GuiGraphics g, AtlasView view, Mark at, int color, boolean mini) {
+    static void pointer(GuiGraphics g, AtlasView view, Mark at, int color, boolean mini) {
         var pose = g.pose();
         pose.pushPose();
         pose.translate(at.x(), at.y(), 0);

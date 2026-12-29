@@ -3032,7 +3032,7 @@
  },
  "navigation.waymark": {
   "needs": "an atlas or a compass",
-  "how": "Shift-click explored ground in the open atlas to name a pin. Shift-click a pin to edit or remove it. Sneak and use a compass on a block to set your one compass mark, then repeat to lift it."
+  "how": "Shift-click explored ground to save a pin or share it with your party. Shift-click a flag to edit, withdraw or remove it. Navigation narrows the error circle. Sneak and use a compass on a block to set or lift your compass mark."
  },
  "observation.appraiser": {
   "needs": "",

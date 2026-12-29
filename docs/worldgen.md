@@ -1462,7 +1462,17 @@ filled map is the survey map (#239). The plan and what's left is #520.
   - **Write on the map.** With Waymark (Navigation 25), **Shift-click** explored ground in the open atlas, type
     a name and press Enter. Shift-click a red flag to rename or remove it. Search for pins in Landmarks and
     click a result to centre the map. A book holds 64 pins across dimensions. Anyone who carries the book
-    can read them. Copying it gives the new atlas its own copy of the pins. For a party meeting use Rendezvous.
+    can read them. Copying it gives the new atlas its own copy of the pins.
+  - **Share a flag.** Choose **Share with party** when naming a pin or Shift-click an existing flag to share it.
+    Everyone in the party can see the teal pennant in that dimension, including members who join later.
+    The author can Shift-click to update the party pin, make a rename private or stop sharing. Withdrawing a
+    flag keeps the book's own pin. The party can hold 64 flags. Leaving removes the flags you shared.
+  - **Ping a spot.** On the open atlas, point at explored ground and press **P** or middle-click. Everyone in
+    your party in that dimension gets a 15-second pulse. Click a pulse on the rim to centre on it.
+    No perk is needed. A new ping replaces yours after a two-second cooldown.
+  - **Read the margin of error.** Hover a pin or ping to see its radius. Navigation gives a maximum error of
+    16 blocks to start, 8 at level 20, 4 at 45, 2 at 70 and an exact block at 99. Waymark still unlocks named
+    pins at 25. An existing mark keeps its reading when shared or renamed. Party positions stay accurate.
   - Other systems' layers lie over its maps and the minimap (`client/AtlasLayers`, Exile Core's `map/MapLayers`;
     Ian, 2026-12-04: MineTorio's map screen "Fold into atlas", #2105): air pollution as a sooty wash per chunk,
     the biter nests a radar has charted (`pollution/NestChart`, shared by everyone in the dimension), MineTorio's

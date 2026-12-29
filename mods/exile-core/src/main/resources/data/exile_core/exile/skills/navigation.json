@@ -19,19 +19,19 @@
   "unlocks": [
     {
       "level": 20,
-      "text": "Waymarks: the compass bar shows the half-points, and the places you've found show on it as pips"
+      "text": "Waymarks: the compass bar shows the half-points, and the places you've found show on it as pips. Pins and pings land within 8 blocks."
     },
     {
       "level": 45,
-      "text": "Steady Card: the card stops drifting off the true heading and marks every 15 degrees"
+      "text": "Steady Card: the card stops drifting off the true heading and marks every 15 degrees. Pins and pings land within 4 blocks."
     },
     {
       "level": 70,
-      "text": "Near and Far: a found place's pip is brighter the nearer it is"
+      "text": "Near and Far: a found place's pip is brighter the nearer it is. Pins and pings land within 2 blocks."
     },
     {
       "level": 99,
-      "text": "Lodestone: the card holds north in every world, the Nether and below included"
+      "text": "Lodestone: the card holds north in every world, the Nether and below included. Pins and pings mark the exact block."
     }
   ],
   "branches": [
@@ -66,10 +66,10 @@
         {
           "id": "waymark",
           "name": "Waymark",
-          "text": "name pins on charted ground in an atlas and mark one spot on your compass card",
+          "text": "name and share atlas pins and mark one spot on your compass card",
           "level": 25,
           "needs": "an atlas or a compass",
-          "how": "Shift-click explored ground in the open atlas to name a pin. Shift-click a pin to edit or remove it. Sneak and use a compass on a block to set your one compass mark, then repeat to lift it."
+          "how": "Shift-click explored ground to save a pin or share it with your party. Shift-click a flag to edit, withdraw or remove it. Navigation narrows the error circle. Sneak and use a compass on a block to set or lift your compass mark."
         },
         {
           "id": "back_bearing",

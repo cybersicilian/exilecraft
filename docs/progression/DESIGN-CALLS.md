@@ -18320,4 +18320,8 @@ Deep stone contributes 0.125 firedamp and 0.25 blackdamp per cut, so a fresh sti
 
 ## Party positions and Waymark pins (2026-12-28, #3799)
 
+On the atlas, **P** or middle-click sends a short party signal. With Waymark, **Share with party** puts a flag on a separate, persistent party layer. The author can withdraw it. Leaving removes their flags. The server verifies the writer, party and charted ground. A party never receives the contents of the book.
+
+Navigation sets the maximum horizontal error at 16, 8, 4, 2 and 0 blocks across its existing milestones. Each new mark snaps to the centre of a cell small enough to fit inside that radius. This keeps everyone's reading consistent and prevents repeated pings from averaging away the uncertainty. Old labels retain their position.
+
 A traveller can find their party from the first atlas. The compass supplies heading. The existing Navigation 25 Waymark perk lets a traveller write on explored ground. This preserves the survey tools and keeps Rendezvous useful for announcing a meeting point to the whole party. The atlas carries its ink, so a copied book serves as a route guide and later edits stay with each copy.

@@ -5,6 +5,7 @@ import com.cybersicilian.exile_core.ledger.client.ListSearch.Filter;
 import com.cybersicilian.exile_wilderness.world.atlas.AtlasContents;
 import com.cybersicilian.exile_wilderness.world.atlas.AtlasPin;
 import com.cybersicilian.exile_wilderness.world.atlas.AtlasPlaces;
+import com.cybersicilian.exile_wilderness.world.atlas.PartyMap;
 import com.cybersicilian.exile_wilderness.world.atlas.AtlasPlaces.Mark;
 import com.cybersicilian.exile_wilderness.world.places.PlaceMaps.Label;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -46,6 +47,7 @@ final class LandmarkList {
     /** Handwritten entries have no generated map decoration. */
     record Place(@Nullable Label label, String name, int x, int z) {}
     private List<AtlasPin> readPins = List.of();
+    private List<PartyMap.Entry> shared = List.of();
     private String readDimension = "";
 
     private final Font font;
@@ -79,9 +81,11 @@ final class LandmarkList {
     void read(ClientLevel level, List<AtlasContents.Sheet> sheets, List<AtlasPin> pins) {
         String dim = level.dimension().location().toString();
         long now = level.getGameTime();
-        if (readDimension.equals(dim) && pins.equals(readPins) && sheets.size() == readSheets && now >= readAt && now - readAt < READ_EVERY) {
+        var entries = PartyInk.entries(dim);
+        if (shared == entries && readDimension.equals(dim) && pins.equals(readPins) && sheets.size() == readSheets && now >= readAt && now - readAt < READ_EVERY) {
             return;
         }
+        shared = entries;
         readPins = pins;
         readDimension = dim;
         readAt = now;
@@ -103,6 +107,12 @@ final class LandmarkList {
         List<Place> merged = new ArrayList<>();
         for (AtlasPin pin : pins) {
             if (pin.dimension().equals(dim)) merged.add(new Place(null, pin.name(), pin.x(), pin.z()));
+        }
+        for (var entry : shared) {
+            var pin = entry.pin();
+            if (entry.ping() || pins.contains(pin)) continue;
+            String label = AtlasSymbols.text("shared_by", pin.name(), entry.by()).getString();
+            merged.add(new Place(null, label, pin.x(), pin.z()));
         }
         for (var place : AtlasPlaces.merge(seen)) {
             merged.add(new Place(place.label(), place.name(), place.x(), place.z()));

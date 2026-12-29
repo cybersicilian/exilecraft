@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 23:47 MST, by codex-mcp-client: #3790 Fitted door, bed and sleeping bag recipes use parts directly. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 00:49 MST, by codex-mcp-client: #3799 Party flags, 15s pings, Navigation accuracy. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -78,7 +78,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-28 · [Veil first load](docs/veil-buffers.md#first-load) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Both profiles defer bundled light and post targets until requested. Check world entry, first effect and frame times.
 
-**2026-12-28 · [Atlas #3799](https://github.com/cybersicilian/exilecraft/issues/3799)** · F frames the party. Waymark enables named pins. Targeted javac and 14 tests passed. Paired .9 play pending.
+**2026-12-29 · [Atlas #3799](https://github.com/cybersicilian/exilecraft/issues/3799)** · F frames the party. P pings for 15s. Waymark shares pins. Targeted javac and 20 tests passed. Paired .9 play pending.
 
 **2026-12-28 · [Ponder scenes](docs/state-memory.md#deferred-ponder-scenes) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · sceneSuppliers off. The .8 replay deferred 117 of 129 scene classes and preserved 395 callback destinations. Check first guide, reload, frame times and process memory in both profiles.
 
@@ -132,7 +132,7 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 
 - Human, S, #3794 — Try the free stump traps, kitchen, pouch and bulk production with #3790 on .9.
 
-- Human, S, #3799 — Check bearings, overlapping players and pins on two .9 clients.
+- Human, S, #3799 — Verify bearings, party privacy, ping expiry and pin accuracy in .9.
 
 - Human, S, #3796 — Try Grandma, Gnome and plain Disguise over a helmet, then an imprinted Wicked Mask in the helmet slot.
 
@@ -249,7 +249,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 - [#3794](https://github.com/cybersicilian/exilecraft/issues/3794) — Run `python3 -I tools/progression/check_household.py` and play the household routes on the next combined build. Check nearby pouch draws, crude glass and powered batches.
 
-- [#3799](https://github.com/cybersicilian/exilecraft/issues/3799) — [Party atlas](docs/worldgen.md#maps-and-the-atlas) multiplayer check.
+- [#3799](https://github.com/cybersicilian/exilecraft/issues/3799) — [Atlas](docs/worldgen.md#maps-and-the-atlas) sharing and ping playtest.
 
 - [#3796](https://github.com/cybersicilian/exilecraft/issues/3796) — Run the two disguise tests in VanityGameTest with Simple Hats and Species loaded. Verify the model, eye toggle, retrieval and imprint in survival.
 
@@ -446,11 +446,11 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md) · [17:06–18:01 MST](docs/handoff/deltas-2026-12-28-evening.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 00:49 MST** · codex-mcp-client · `h-8b1741` — #3799 Party flags, 15s pings, Navigation accuracy. **Next:** Check privacy, expiry and accuracy on paired .9 under #3799.
 - **2026-12-28 23:12 MST** · codex-mcp-client · `main` `2a08c16`→`976cd63` (13 commits) · `h-e08f06` — #3797 Private quest marks on M, Waymark bearing. Java 21, 3 tests and 18,144 projections passed. **Next:** Check populated payloads and play in .9 with #3799. Standalone codec needs game registries. **Decided:** Three destinations, one edge arrow, one earned compass bearing. Keep invitations off the compass. **Issues:** opened #3797.
 - **2026-12-28 23:15 MST** · codex-mcp-client · `h-67b818` — #3803 Day-one bladder relief. **Next:** Check the new GameTest and Survival controls on the next combined build (#3803). **Issues:** opened #3803.
 - **2026-12-28 23:16 MST** · codex-mcp-client · `main` `eb13962`→`ff75e88` (20 commits) · `h-9a8bce` — #1781 Meadow art 0677e1b198. Verified 34 cutouts and crossed previews offline. Coverage #297 reports 661 unrelated unowned textures. **Next:** Check the clearing in the combined .9 client (#3798). **Decided:** Use native stamps sized to the open blooms and mod_look for tinted grass and goldenrod.
 - **2026-12-28 23:15 MST** · codex-mcp-client · `h-2337f4` — #3709 Veil first load on both profiles. **Next:** Coordinate combined Nightly via memory receipt.
-- **2026-12-28 23:09 MST** · codex-mcp-client · `main` `21c4707`→`f7b3384` (11 commits) · `h-749f98` — #3799 Atlas party view and Waymark pins. Targeted javac, 14 tests passed. **Next:** Check .9 paired clients under #3799. **Decided:** Show position to all, heading with compass. Store pins on the book. Group bearings and reserve packet space for people. **Issues:** opened #3799.
 <!-- /composite:deltas -->
 
 Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

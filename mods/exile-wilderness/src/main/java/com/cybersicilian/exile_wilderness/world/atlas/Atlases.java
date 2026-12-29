@@ -44,6 +44,13 @@ public final class Atlases {
         CompassBearing.init(modBus);
         modBus.addListener(AtlasBind::register);
         modBus.addListener(AtlasPin.Edit::register);
+        modBus.addListener(PartySignals::register);
+        NeoForge.EVENT_BUS.addListener(PartySignals::tick);
+        NeoForge.EVENT_BUS.addListener(PartySignals::logout);
+        NeoForge.EVENT_BUS.addListener(PartySignals::unload);
+        NeoForge.EVENT_BUS.addListener(PartySignals::stop);
+        NeoForge.EVENT_BUS.addListener(PartySignals::changedWorld);
+        NeoForge.EVENT_BUS.addListener(PartySignals::clonePlayer);
         modBus.addListener(SurveyReadings::register); // the theodolite's and star chart's layers (#1790)
     }
 }
