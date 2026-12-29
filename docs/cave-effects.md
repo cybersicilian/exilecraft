@@ -11,6 +11,56 @@ It covers the registry’s three private chains plus [Minecraft blur and entity
 outlines](#blur-and-entity-outlines). The property keeps its original name so a
 saved opt-out still disables the whole change.
 
+## Sky Weave Depth
+
+Ars Nouveau 5.13.5 draws a second sky for Sky Weave blocks. When no Sky Weave
+has drawn for a second, the existing pass gate skips that draw. **Effect Buffer
+Memory** then shrinks the private depth texture to 1 × 1 in Compact and Normal.
+The last sky stays in the full-size color texture so a returning block can
+sample it immediately. Before the next sky pass, the hook restores full depth
+and Ars clears it as usual. After this first restoration the target
+keeps its full depth, even if the blocks leave view. This limits the risk
+of a driver stall to one release and one restoration per target.
+
+The hook keeps the same framebuffer and texture IDs and follows target
+replacement on window resize. It requires NeoForge 21.1.267 and skips
+stencil, immutable and custom targets. Turning **Effect Buffer Memory** off
+keeps the existing draw policy and full depth storage.
+
+The Java 21 check applies the mixin to the published .8 jar, verifies the
+color sampler and depth clear, and uses Ars’s own target setup in a hidden
+OpenGL context. It compares every color pixel before and after each
+transition and checks depth at the far corner, bindings, repeated idle
+frames, resize, stencil recreation, version changes and the launcher opt-out.
+Set `GAME` to the managed `.minecraft` directory.
+
+```sh
+bash tools/perf/check-sky-depth.sh "$GAME" --gl
+bash tools/perf/check-sky-depth.sh "$GAME" --mac
+```
+
+The Mac test runs Auto and Off in separate processes in opposite order for
+each profile. Use the median of the last five of 21 physical footprint
+samples at each stage. Compare the restored target with the idle target in
+the same process and subtract the same change with the option off. This
+avoids treating memory that persists after destruction as a saving.
+
+| Profile | Resolution | Idle Reduction | Release | Restore |
+| --- | --- | ---: | ---: | ---: |
+| Normal | 1920 × 1080 | 8.50 MB | 12.32 ms | 0.24 ms |
+| Compact | 1920 × 1080 | 8.45 MB | 8.57 ms | 0.17 ms |
+| Normal | 3456 × 2168 | 30.62 MB | 11.02 ms | 0.11 ms |
+| Compact | 3456 × 2168 | 22.05 MB | 4.35 ms | 0.52 ms |
+
+Each row covers one isolated comparison on a busy Mac. At 3456 × 2168,
+Compact moved 30.61 MB in Auto and 8.55 MB in Off. Treat the difference
+as approximate given the control drift. The timings include
+a GPU wait. An earlier trial saw a 188 ms release and a transient 145 MB
+swing in the Compact 1080p control. We discarded that pair and reran all
+four after limiting releases. The separate final color check saw a 46 ms
+Compact restoration. Check first-draw stalls, resize and returning sky color
+with and without Iris in both clients. Whole-game RAM and FPS remain open.
+
 ## Lodestone scene depth
 
 The same **Effect Buffer Memory** option controls Lodestone 1.8.2 on

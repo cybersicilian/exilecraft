@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 16:03 MST, by codex-mcp-client: #3823 eleven quests 6428b5b3a. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 16:13 MST, by codex-mcp-client: Both profiles release idle Ars Nouveau Sky Weave depth once per target under Effect Buffer Memory (#3709 #3798). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -128,7 +128,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [#3813](https://github.com/cybersicilian/exilecraft/issues/3813)** · Pair Rules and Core (creation_view v4) in #3798. Ten choices per side from 356 boons and 356 flaws. 81 exclusions and eight study traits. Focused Java 21, 44 tests, codec and 56,416 offline draws passed. Live trials pending.
 
-**2026-12-29 · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Both profiles. Check [sound buffers](docs/native-pressure.md#sound-buffer-memory), [template memory](docs/world-load-heap.md#shared-template-blocks), [placement](docs/world-load-heap.md#structure-placement), [biome colors](docs/client-allocations.md#biome-colors), [armor inlays](docs/native-rendering.md#armor-reload-memory), [equipment scans](docs/mod-costs.md#equipment-scans) and [effects](docs/cave-effects.md) in play. Verify cold replay after a skipped visit, generation, reload, fades, icons, WATUT, Lodestone, caves, portals, Iris, RAM and frame times. Keep warmCaves off.
+**2026-12-29 · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Both profiles. Check [sound buffers](docs/native-pressure.md#sound-buffer-memory), [template memory](docs/world-load-heap.md#shared-template-blocks), [placement](docs/world-load-heap.md#structure-placement), [biome colors](docs/client-allocations.md#biome-colors), [armor inlays](docs/native-rendering.md#armor-reload-memory), [equipment scans](docs/mod-costs.md#equipment-scans), [Sky Weave](docs/cave-effects.md#sky-weave-depth) and [effects](docs/cave-effects.md) in play. Verify cold replay after a skipped visit, generation, reload, fades, icons, WATUT, Lodestone, caves, portals, Iris, RAM and frame times. Keep warmCaves off.
 
 **2026-12-29 · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Pair nearby, Ledger, trade, quotes, panels and company_houses v2 per interaction-lag receipt. Check Monster Lore, party hitbox counts, tell_refresh with mixed permissions, outfit changes and Bestiary tracking on paired Core. Run PartyMobsGameTest and compare matched frame and tick times. Test gas, pack swaps, builds, trophies, owned chests and affiliations alongside prior #3801 checks.
 
@@ -533,6 +533,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 16:13 MST** · codex-mcp-client · `h-51c6fc` — Both profiles release idle Ars Nouveau Sky Weave depth once per target under Effect Buffer Memory (#3709 #3798). **Next:** Release owner to verify first view and return with Iris, frame times and 8 GB Windows memory.
 - **2026-12-29 15:42 MST** · codex-mcp-client · `h-2fb4c3` — Expanded 140 small crafting paths for 138 Exilecraft items (#700), with 25 Workbench, 43 Engineering Bench and 72 Grand Assembly Table recipes. **Next:** The full indexed comparison is queued.
 - **2026-12-29 16:03 MST** · codex-mcp-client · `h-829346` — #3823 eleven quests 6428b5b3a. **Next:** Check .10 city art, shop boundary, performance and paired play.
 - **2026-12-29 15:53 MST** · codex-mcp-client · `h-f024e7` — Shared Dusk instruments, Tinkers slots and automation (#3821). **Next:** Check both sides in #3798. **Issues:** opened #3821.
