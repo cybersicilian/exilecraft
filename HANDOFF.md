@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 07:39 MST, by codex-mcp-client: #3798 Structure faces 081827b533. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 07:46 MST, by codex-mcp-client: Published Exilecraft favicons on the wiki and player site (910088ae8, Pages 52542871879, Worker 41c9d112-f139-4294-a4c7-80880f9ac935). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2026-12-29 · Favicons** · [Player site](https://mc.iancaltabiano.com/) and [Starfall Wiki](https://cybersicilian.github.io/exilecraft/) use `launcher/icons` for browser and touch icons. Published `910088ae8` and verified both live.
 
 **2026-12-29 · [Settlement register](docs/town-growth.md#reading-a-settlement) [#3812](https://github.com/cybersicilian/exilecraft/issues/3812)** · Charter, desk and boards show surveyed openings, residents and growth needs. 11 isolated JUnit checks passed. Paired play pending.
 
@@ -495,6 +497,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md) · [17:06–18:01 MST](docs/handoff/deltas-2026-12-28-evening.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 07:46 MST** · codex-mcp-client · `h-27b819` — Published Exilecraft favicons on the wiki and player site (910088ae8, Pages 52542871879, Worker 41c9d112-f139-4294-a4c7-80880f9ac935). **Next:** Complete.
 - **2026-12-29 07:43 MST** · codex-mcp-client · `h-043a5f` — #3812 Settlement roll, vacancies and growth advice at the charter, hall ledger and boards. **Next:** Run GrowthReportTest, TownsfolkArrivalTest and TownLedgerGameTest in the next paired build. **Issues:** opened #3812.
 - **2026-12-29 07:39 MST** · codex-mcp-client · `h-2f28f6` — #3798 Structure faces 081827b533. **Next:** Check trap states and towns in .9.
 - **2026-12-29 07:31 MST** · codex-mcp-client · `h-540704` — #3709 Resize coincided with +1.155 GB. **Next:** After #3750 check pixels, frames and memory.
