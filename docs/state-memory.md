@@ -105,6 +105,55 @@ for 74,180 states and 4,784 permanent top-level baked models after ModernFix
 initial baking. Neither counts the active state-held model references later in
 play. The pilot lacks [cache sweeps](#measuring-state-cache-occupancy).
 
+### Separating the window resize from class and heap growth
+
+All 115 focused readings above came **after** the only recorded pixel-size
+change. Within the same half-open intervals, the client reported these
+independent medians. The counters have different sample times and overlap
+the physical footprint.
+
+| Counter | Samples | Median |
+|---|---:|---:|
+| Heap committed | 123 | 4,294,967,296 B |
+| Heap used at periodic checks | 123 | 3,535,678,848 B |
+| Heap just after collection | 10 | 3,013,551,732 B |
+| Metaspace used, including class space | 10 | 1,043,222,116 B |
+| Loaded classes, net | 63 | 254,551 |
+| Direct buffer memory | 63 | 47,126,747 B |
+
+Across the 22,415 frames, 914 state readings and 182 collections, there
+was no full GC. Post-collection heap includes objects that may be collected
+later. It cannot identify retained block states, quads or models. For that,
+sample the state and model counters on the same route with the same window
+size before and after the first guide, chunk load, resource reload and rejoin.
+
+At 950.621 to 950.763 seconds after launch, frames 11,452 and 11,453 in a
+remote menu changed from 1708 × 960 to 3456 × 2168. The enclosing pair of OS
+readings at 949.934 and 950.934 seconds rose from 8,493,523,056 to
+9,648,038,000 bytes. That **1,154,514,944-byte** rise was the largest
+positive step in 1,128 readings. No collection fell inside the step.
+The two state checks around the frame transition still showed 4 GiB
+committed. Used heap grew 58,720,256 bytes between them. The surrounding
+class samples were 230 classes apart. These clocks are asynchronous and the
+OS step alone cannot attribute bytes to a framebuffer. A later 1,246,003,848-byte
+drop in the menu coincided with heap commitment falling to 3,072,327,680
+bytes at unchanged resolution. Keep both signals in a repeated resize test.
+Use identical gameplay resolution across optimization arms.
+
+A separate constant-pool survey across all 435 published .8 client archives
+found 168 relevant constructor, resize or framebuffer method references in
+95 classes across 43 archives. One reference can execute repeatedly or never.
+The scan cannot see every graphics allocation. The private #3709 candidate
+for Vampirism 1.10.13 uses the [existing scratch image](cave-effects.md)
+for its bundled blood vision chain. Its JSON writes swap before the handler
+reads it. Custom chain resources retain the original path. With an existing
+same-size pooled image, a separate RGBA8 color image holds 29,970,432 bytes
+at 3456 × 2168. This describes pixel storage only. Credit zero process
+savings until matched measurements. The offline transformation and gate
+checks leave Werewolves unchanged. Verify pack source identity, stencil,
+shader packs, overlapping effects, reload, first draw and frame tails before
+considering integration. This candidate is outside the .9 cut.
+
 ## Offline evidence
 
 With Java 21, Python 3.11+, the cached ModDev dependencies and an installed client,

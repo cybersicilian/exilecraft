@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 07:29 MST, by codex-mcp-client: #3793 Full-page advancement notes and keyboard edge tabs 3c5e18fe11. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 07:31 MST, by codex-mcp-client: #3709 Resize coincided with +1.155 GB. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,9 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2026-12-29 · #3709** · [Resize and heap](docs/state-memory.md#separating-the-window-resize-from-class-and-heap-growth) · Private `work/phase8/blood-vision.patch` beside the bake trial. Outside .9. Verify pixels, FPS and footprint after #3750.
+
 
 **2026-12-29 · Ledger #3793** · Full-page notes, edge tab focus and resumable search. Live check pending.
 
@@ -482,6 +485,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md) · [17:06–18:01 MST](docs/handoff/deltas-2026-12-28-evening.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 07:31 MST** · codex-mcp-client · `h-540704` — #3709 Resize coincided with +1.155 GB. **Next:** After #3750 check pixels, frames and memory.
 - **2026-12-29 07:29 MST** · codex-mcp-client · `h-6c6e5a` — #3793 Full-page advancement notes and keyboard edge tabs 3c5e18fe11. **Next:** Playtest focus, folding search and notes in the combined client.
 - **2026-12-29 07:26 MST** · codex-mcp-client · `h-66b03d` — #3809 Copper storage goals for all 82 woods. **Next:** Check chest and barrel placement, mixed and single-item storage in the next paired Survival run under #3809.
 - **2026-12-29 07:14 MST** · codex-mcp-client · `h-09b4d8` — #3709 #3798 Lodestone 1.8.2 scene depth on Compact and Normal. **Next:** Reconcile the memory receipt with the next #3798 source pin after 79f66405c.
