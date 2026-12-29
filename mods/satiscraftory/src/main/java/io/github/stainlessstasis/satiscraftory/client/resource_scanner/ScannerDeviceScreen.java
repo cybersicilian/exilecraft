@@ -77,6 +77,7 @@ public class ScannerDeviceScreen extends Screen {
 
     /** The ring of kinds (each its ore block, small), the chosen one glowing, and the knob turned to it. */
     private void drawDial(GuiGraphics g) {
+        PanelDraw.selector(g, left + DIAL_X, top + DIAL_Y, RING_R);
         float scale = iconScale();
         int chosen = indexOf(selected);
         for (int i = 0; i < kinds.size(); i++) {
@@ -89,7 +90,8 @@ public class ScannerDeviceScreen extends Screen {
         }
         float target = chosen < 0 ? (float) Math.PI : angle(chosen);
         knobAngle = Float.isNaN(knobAngle) ? target : PanelDraw.turn(knobAngle, target, 0.3f);
-        PanelDraw.knob(g, left + DIAL_X, top + DIAL_Y, knobAngle);
+        PanelDraw.knob(g, left + DIAL_X, top + DIAL_Y, knobAngle,
+                chosen < 0 ? ItemStack.EMPTY : kinds.get(chosen).icon());
     }
 
     @Override

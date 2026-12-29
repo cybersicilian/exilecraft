@@ -157,10 +157,7 @@ public final class CueRenderer {
         }
     }
 
-    static final int RIM = 0xFFB8913E, FACE = 0xFF2A1E12;
-    static final int TICKS = 16;
-
-    /** The brass dial: a dark face, a ring of ticks lit up to the share in the measure's tint, the held thing inside. */
+    /** The brass dial with a clockwise sweep in the measure's tint and the held thing inside. */
     static void dial(PoseStack pose, MultiBufferSource buffers, Minecraft mc, Cue.Show s, long age, float shown) {
         dial(pose, buffers, mc, s.tint(), s.items(), age, shown);
     }
@@ -170,20 +167,9 @@ public final class CueRenderer {
         // the needle settles on its value over a third of a second, like a gauge (Live.needle)
         VertexConsumer v = buffers.getBuffer(RenderType.debugQuads());
         Matrix4f m = pose.last().pose();
-        // three bands that never overlap (no z-fighting): the face, the ring of ticks, the brass rim
-        float r0 = 0.11f, r1 = 0.165f, r2 = 0.2f;
-        ring(v, m, 0, r0, FACE, 0f, 1f, 32);
-        ring(v, m, r1, r2, RIM, 0f, 1f, 40);
-        int lit = Math.round(shown * TICKS);
-        float gap = 0.008f;
-        for (int i = 0; i < TICKS; i++) {
-            float a0 = i / (float) TICKS, a1 = (i + 1) / (float) TICKS;
-            ring(v, m, r0, r1, FACE, a0, a0 + gap, 1);
-            ring(v, m, r0, r1, i < lit ? tint : 0xFF4A3A28, a0 + gap, a1 - gap, 3);
-            ring(v, m, r0, r1, FACE, a1 - gap, a1, 1);
-        }
-        if (!items.isEmpty()) {
-            ItemStack stack = items.get((int) (age / CYCLE_MS) % items.size());
+        ItemStack stack = items.isEmpty() ? ItemStack.EMPTY : items.get((int) (age / CYCLE_MS) % items.size());
+        DialFace.draw(v, m, 0.2f, tint, shown, false, stack.isEmpty() ? DialFace.mark(tint) : DialFace.Mark.ITEM);
+        if (!stack.isEmpty()) {
             pose.pushPose();
             pose.translate(0, 0, 0.02f);   // local +z faces the camera
             pose.scale(0.17f, 0.17f, 0.17f);

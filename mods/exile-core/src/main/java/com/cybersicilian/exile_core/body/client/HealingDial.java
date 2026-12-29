@@ -3,9 +3,8 @@ package com.cybersicilian.exile_core.body.client;
 import com.cybersicilian.exile_core.alchemy.AlchemyTables;
 import com.cybersicilian.exile_core.alchemy.BrewItem;
 import com.cybersicilian.exile_core.body.TreatmentItem;
-import com.cybersicilian.exile_core.cue.client.CueRenderer;
+import com.cybersicilian.exile_core.cue.client.DialFace;
 import com.cybersicilian.exile_core.holder.HolderItem;
-import com.cybersicilian.exile_core.hud.client.HudGlyph;
 import com.cybersicilian.exile_core.ui.client.dusk.Dusk;
 import com.cybersicilian.exile_core.ui.client.dusk.DuskArt;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -34,9 +33,8 @@ final class HealingDial {
         // Above the sight, clear of the attack meter and the crouching distance readout.
         var pose = g.pose();
         pose.pushPose();
-        pose.translate(g.guiWidth() / 2, g.guiHeight() / 2 - 24, 0);
+        pose.translate(g.guiWidth() / 2 + 0.5f, g.guiHeight() / 2 - 23.5f, 0);
         face(g.bufferSource().getBuffer(RenderType.gui()), pose.last().pose(), progress);
-        DuskArt.bitmap(g, -2, -2, HudGlyph.HEART.rows(), HudGlyph.SIZE, HudGlyph.SIZE, DuskArt.opaque(Dusk.TEXT));
         pose.popPose();
     }
 
@@ -61,12 +59,6 @@ final class HealingDial {
     }
 
     static void face(VertexConsumer v, Matrix4f m, float progress) {
-        CueRenderer.ring(v, m, 0, 11, DuskArt.opaque(Dusk.EDGE), 0, 1, 48);
-        CueRenderer.ring(v, m, 9, 10, DuskArt.opaque(Dusk.GILT), 0, 1, 48);
-        CueRenderer.ring(v, m, 5, 8, DuskArt.opaque(Dusk.SLOT_EDGE), 0, 1, 48);
-        // GUI y grows down, so noon is half a turn and clockwise runs toward zero.
-        float tip = 0.5f - progress;
-        if (progress > 0) CueRenderer.ring(v, m, 5, 8, DuskArt.opaque(Dusk.UNCOMMON), tip, 0.5f, 48);
-        CueRenderer.ring(v, m, 4, 9, DuskArt.opaque(Dusk.GILT_HI), tip - 0.02f, tip + 0.02f, 3);
+        DialFace.draw(v, m, 11.5f, DuskArt.opaque(Dusk.UNCOMMON), progress, true, DialFace.Mark.HEART);
     }
 }

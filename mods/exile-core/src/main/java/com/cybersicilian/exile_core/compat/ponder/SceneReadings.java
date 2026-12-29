@@ -3,7 +3,7 @@ package com.cybersicilian.exile_core.compat.ponder;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.cue.Verb;
-import com.cybersicilian.exile_core.cue.client.CueRenderer;
+import com.cybersicilian.exile_core.cue.client.DialFace;
 import com.cybersicilian.exile_core.ledger.client.LedgerScreen;
 import java.util.List;
 import javax.annotation.Nullable;
@@ -11,6 +11,7 @@ import net.createmod.catnip.math.Pointing;
 import net.createmod.ponder.api.scene.SceneBuilder;
 import net.createmod.ponder.api.scene.SceneBuildingUtil;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -26,8 +27,6 @@ import net.minecraft.world.level.Level;
  * fuel dial, over the beat, as the block's own dial would while it works.
  */
 final class SceneReadings {
-    /** Pixels per block unit for the dial, so its rim (0.2 units) is about 7 px, inside a 16 px icon. */
-    private static final float DIAL_SCALE = 36f;
     private static final int ROW = 11, ICON = 9, PAD = 3, GAP = 3;
 
     /** A beat's own reading: a gauge and how far along, and the slip's lines (icon id, figure). */
@@ -66,12 +65,12 @@ final class SceneReadings {
         return verb == Verb.WAIT || verb == Verb.FUEL || own != null || posed;
     }
 
-    /** The world dial (CueRenderer.dial), drawn flat in the 16 px icon cell at (x, y), its first held thing inside. */
+    /** The world dial, drawn flat in the 16 px icon cell at (x, y), its first held thing inside. */
     private static void dial(GuiGraphics g, int x, int y, int tint, float share, ItemStack holds) {
         g.pose().pushPose();
         g.pose().translate(x + 8, y + 8, 0);
-        g.pose().scale(DIAL_SCALE, -DIAL_SCALE, 1f);   // the dial's +y is up; the screen's is down
-        CueRenderer.dial(g.pose(), g.bufferSource(), Minecraft.getInstance(), tint, List.of(), 0, Math.max(0, Math.min(1, share)));
+        DialFace.draw(g.bufferSource().getBuffer(RenderType.gui()), g.pose().last().pose(), 8, tint, share, true,
+                holds.isEmpty() ? DialFace.mark(tint) : DialFace.Mark.ITEM);
         g.pose().popPose();
         g.flush();
         if (holds.isEmpty()) return;

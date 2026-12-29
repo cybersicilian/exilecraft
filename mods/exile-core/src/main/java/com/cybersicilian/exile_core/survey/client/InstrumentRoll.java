@@ -5,11 +5,14 @@ import com.cybersicilian.exile.rules.survey.Readings.Instrument;
 import com.cybersicilian.exile.rules.survey.Readings.Sight;
 import com.cybersicilian.exile.rules.world.Geo;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.cue.client.DialFace;
 import com.cybersicilian.exile_core.geo.GeoFrames;
 import com.cybersicilian.exile_core.geo.GeoText;
 import com.cybersicilian.exile_core.skills.FightSync;
 import com.cybersicilian.exile_core.skills.Precision;
 import com.cybersicilian.exile_core.survey.Survey;
+import com.cybersicilian.exile_core.ui.client.dusk.Dusk;
+import com.cybersicilian.exile_core.ui.client.dusk.DuskArt;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import java.util.EnumMap;
@@ -20,6 +23,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
@@ -100,7 +104,11 @@ public final class InstrumentRoll {
             if (!carried.contains(i)) continue;
             int x = x0 + FIRST + Math.round(i.ordinal() * STEP) - FACE / 2, y = y0 + HOLLOW_Y - FACE / 2;
             g.blitSprite(FACES[i.ordinal()], x, y, FACE, FACE);
-            if (Readings.reads(i, carried, sight)) reading(g, mc.font, player, i, carried, sight, x, y, y0 + PLATE, tick);
+            boolean working = Readings.reads(i, carried, sight);
+            if (i == Instrument.COMPASS || i == Instrument.WATCH) {
+                dial(g, x + FACE / 2, y + 15, i == Instrument.WATCH, working);
+            }
+            if (working) reading(g, mc.font, player, i, carried, sight, x, y, y0 + PLATE, tick);
             else keptFix(g, mc.font, i, mc.level.getGameTime(), x + FACE / 2, y0 + PLATE);
         }
         g.disableScissor();
@@ -128,8 +136,8 @@ public final class InstrumentRoll {
             }
             case WATCH -> {
                 int minutes = Readings.minutes(level.getTimeOfDay(tick));
-                turn(g, HAND, cx, cy, minutes / 2f, 0.55f);
-                turn(g, HAND, cx, cy, minutes % 60 * 6f, 0.85f);
+                hand(g, cx, cy, minutes / 2f, 5, Dusk.GILT_HI);
+                hand(g, cx, cy, minutes % 60 * 6f, 8, Dusk.TEXT);
                 plate(g, font, cx, plate, Readings.clock(level.getTimeOfDay(tick)), 0.8f);
             }
             case DEPTH -> {
@@ -162,6 +170,27 @@ public final class InstrumentRoll {
 
     private static GeoText.Parts parts(LocalPlayer player, int decimals) {
         return GeoText.parts(frame(player.level()), player.getX(), player.getY(), player.getZ(), decimals, 0);
+    }
+
+    /** The original case and crown surround a dark face. Time and direction wrap, so keep the
+     * fixed divisions and moving hands instead of implying a fraction remaining. */
+    private static void dial(GuiGraphics g, int cx, int cy, boolean watch, boolean working) {
+        var pose = g.pose();
+        pose.pushPose();
+        pose.translate(cx, cy, 0);
+        DialFace.instrument(g.bufferSource().getBuffer(RenderType.gui()), pose.last().pose(), watch, working);
+        pose.popPose();
+        g.flush();
+    }
+
+    private static void hand(GuiGraphics g, int cx, int cy, float degrees, int length, int colour) {
+        var pose = g.pose();
+        pose.pushPose();
+        pose.translate(cx + 0.5f, cy + 0.5f, 0);
+        pose.mulPose(Axis.ZP.rotationDegrees(degrees));
+        pose.translate(-0.5f, -0.5f, 0);
+        g.fill(0, -length, 1, 1, DuskArt.opaque(colour));
+        pose.popPose();
     }
 
     /** A needle or hand about a point, {@code degrees} clockwise from straight up. */

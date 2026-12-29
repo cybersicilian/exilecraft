@@ -91,7 +91,8 @@ public class MinerScreen extends FactoryScreen<MinerMenu> {
         }
         float target = knobTarget(chosen);
         knobAngle = Float.isNaN(knobAngle) ? target : PanelDraw.turn(knobAngle, target, 0.3f);
-        PanelDraw.knob(g, x + KNOB_X, y + KNOB_Y, knobAngle);
+        PanelDraw.knob(g, x + KNOB_X, y + KNOB_Y, knobAngle,
+                chosen < 0 || chosen >= samples.size() ? ItemStack.EMPTY : oreStack(samples.get(chosen)));
     }
 
     @Override
