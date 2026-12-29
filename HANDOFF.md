@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-28 · Nightly .9 [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Include all active chat contributions. Run `python3 ~/Documents/Codex/2026-12-27/so/work/night9/check.py` in main. Inspect receipts, passes.json and #3798 before cutoff. Ported Starheath codec from .8, no .9 build or deployment.
+
 **2026-12-28 · [First shelter #3790](https://github.com/cybersicilian/exilecraft/issues/3790)** · The 2×2 stump, whittled pegs and drying rack make a Wattle Door and Meadow Straw Bed. Plank doors and wool beds consume them. Both pieces lead to A Home. Targeted javac, 38 advancement tests and vanilla JSON checks passed. Pending paired build and survival check.
 
 **2026-12-28 · [Inventory crafting](https://github.com/cybersicilian/exilecraft/issues/388)** · Both inventories show a Joinery notice until the perk opens 2×2. Fine Work opens 3×3. Ledger and starter guides agree. Source, layout and copy checked. Unbuilt.
@@ -106,7 +108,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 [Earlier checks for controls, machines, teaching, .8 art, guides and retention](docs/handoff/earlier-checks-2026-12-28-night.md)
 
-**2026-12-28 · [Nightly .8](https://github.com/cybersicilian/exilecraft/issues/3750)** · h-d65612 owns build, delivery and isolated Tester. Mac hold by Ian after two freezes. No package. Required scope and receipts in ~/Documents/Codex/2026-12-27/so/work/night8/readiness.json. Consolidation 7b906c47f included. Await models, Survival and overlap. Keep Garric untouched. [#3709](docs/native-pressure.md) keeps .7 Compact 4 GiB failures separate from 6 GiB.
+**2026-12-28 · [Nightly .8](https://github.com/cybersicilian/exilecraft/issues/3750)** · Published paired Nightly at c30b8a8f1 per h-d65612 at 21:09 MST (night8/PROGRESS.md). No game validation or Seattle change. Review A–D and server overlays for .9.
 
 **2026-12-28 · [Seattle](server/README.md#private-simulation-on-the-seattle-server)** · Private DB restored. 12 towns and 52 residents verified. Keep storage.py on updates.
 
@@ -119,6 +121,8 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 [Earlier checks, Landfall, Fathom pressure and December 20–27 archives](docs/handoff/earlier-checks-and-decisions-2026-12-28.md#earlier-checks).
 
 ## Triage
+
+- Agents, L, #3798 — Verify each .9 owner receipt, reconcile reviewed fixes and .8 overlays, then check both packaged sides when authorized.
 
 - Human, S, [#3790](https://github.com/cybersicilian/exilecraft/issues/3790) — Craft and place both pieces from a fresh stump, sleep, claim, recover and upgrade them.
 
@@ -241,6 +245,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3798](https://github.com/cybersicilian/exilecraft/issues/3798) — Combined Nightly .9 scope, optimization, visuals and paired acceptance.
 
 - [#3790](https://github.com/cybersicilian/exilecraft/issues/3790) — Next combined build: run ShelterGameTest and WhittleGameTest, then check placement, sleep and recovery in Survival. See [first shelter](docs/act0-first-hour.md#first-shelter).
 
