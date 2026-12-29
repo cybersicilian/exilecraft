@@ -479,9 +479,9 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-29 07:09 MST** · codex-mcp-client · `main` `2beb352`→`96e0474` (4 commits) · `h-56b860` — #3709 Private post-cut faceOrder patch, 32 B less allocation per face after warmup. Matched pinned Java 21 checks and original geometry. **Next:** Review for next source window after #3798. Check sprite seams, rendering, physical footprint, GC and frame times after #3750. Windows unverified. **Decided:** Keep .9 source and flags untouched. Preserve the patch with its replay controls and checksums in work/normals.
 - **2026-12-29 06:51 MST** · codex-mcp-client · `h-0d1032` — #3810 Herbalism across 35 plants. **Next:** Paired .9 herbal_medicine and rejoin. **Issues:** opened #3810.
 - **2026-12-29 06:50 MST** · codex-mcp-client · `h-284476` — #3709 Private JFR counts deferred maps and accounts for JVM headers. **Next:** After #3750 verify RAM, FPS and reloads in both profiles.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-29 06:50 MST** · codex-mcp-client · `h-babb74` — #3798 15e102e01a pipelines nearby reads, coalesces search and defers Make Now. **Next:** Check both inventories, search close and cold Ledger in paired .9.
 - **2026-12-29 06:47 MST** · codex-mcp-client · `h-7217e7` — #3798 Cave, sea and dimension sprites in a1855f67ec. **Next:** Review reefs and crystal nests in .9.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-29 06:47 MST** · codex-mcp-client · `h-7cfc42` — #3809 Landfall through Act 3 rewards working machines, movement and stocked stores. **Next:** Nightly .9 #3798 owner to verify Survival witnesses, old saves, load and transmission on both networks. **Issues:** opened #3809.
 - **2026-12-29 06:47 MST** · codex-mcp-client · `h-3135d6` — #3709 inline fields in template block maps on both profiles. **Next:** #3798 include the main commit with the memory receipt.
 - **2026-12-29 06:46 MST** · codex-mcp-client · `h-38c691` — #3798 Skill blurbs landed in a2cd737693. **Next:** Release owner to check Ledger, forms and /exile skill in combined .9 client under #3798.
