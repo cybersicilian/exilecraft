@@ -15,7 +15,7 @@ from zipfile import ZipFile
 
 from manage import Supervisor, serve, stage
 import release
-from runtime import Game, Gate, LOOPBACK
+from runtime import Game, Gate, JVM, LOOPBACK
 from storage import Store, migrate, privacy
 
 
@@ -85,6 +85,11 @@ class Fixture:
 
 
 class Packaging(Fixture, unittest.TestCase):
+    def test_chunky_backpressure(self):
+        self.assertEqual([arg for arg in JVM if arg.startswith("-Dchunky.maxWorkingCount=")],
+                         ["-Dchunky.maxWorkingCount=1"])
+        self.assertLess(JVM.index("-Dchunky.maxWorkingCount=1"), JVM.index("@" + release.ARGS))
+
     def test_sim_home_moves_only_on_managed_promotion(self):
         old = self.store.game(self.candidate())
         new = self.store.game(self.candidate())

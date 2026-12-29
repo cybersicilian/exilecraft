@@ -11,6 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
+import com.cybersicilian.exile_wilderness.world.GeneratedSign;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -166,8 +167,7 @@ final class CityScars {
         if (c.level.getBlockEntity(p) instanceof SignBlockEntity be) {
             SignText text = be.getFrontText();
             for (int i = 0; i < Math.min(4, lines.size()); i++) text = text.setMessage(i, Component.literal(lines.get(i)));
-            be.setText(text, true);
-            be.setWaxed(true);
+            GeneratedSign.write(be, text, c.level.registryAccess());
         }
     }
 

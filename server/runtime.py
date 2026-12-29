@@ -11,7 +11,8 @@ from release import ARGS
 from storage import privacy
 
 LOOPBACK = "127.0.0.1"
-JVM = ["java", "-Xmx8G", "-XX:ReservedCodeCacheSize=512m", "-XX:+UseStringDeduplication",
+# Chunky 1.4.23 otherwise allows 50 outstanding chunk requests alongside players and town upkeep.
+JVM = ["java", "-Dchunky.maxWorkingCount=1", "-Xmx8G", "-XX:ReservedCodeCacheSize=512m", "-XX:+UseStringDeduplication",
        "-XX:SoftRefLRUPolicyMSPerMB=100", "@" + ARGS, "nogui"]
 # As in pack/tools/boot-check.py, require both Done and a fresh console response.
 DONE = re.compile(r"\]: Done \(\d+(?:\.\d+)?s\)! For help")

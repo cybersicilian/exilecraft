@@ -35,6 +35,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 /**
@@ -55,9 +56,20 @@ public final class DailyTick {
     private DailyTick() {
     }
 
+    /** Requeue unfinished paid work after NeoForge restored saved tickets. Never bill a second time. */
+    @SubscribeEvent
+    public static void resumeKeeping(ServerStartedEvent event) {
+        MinecraftServer server = event.getServer();
+        SettlementData data = SettlementData.get(server);
+        for (ChunkKeeping.Claim c : data.claims()) {
+            if (c.keepRequested) level(server, data.claimDimension(c)).ifPresent(l -> Keeping.apply(l, c, true));
+        }
+    }
+
     @SubscribeEvent
     public static void onServerTick(ServerTickEvent.Post event) {
         MinecraftServer server = event.getServer();
+        for (ServerLevel level : server.getAllLevels()) Keeping.tick(level);
         if (server.getTickCount() % 20 != 0) {
             return;
         }

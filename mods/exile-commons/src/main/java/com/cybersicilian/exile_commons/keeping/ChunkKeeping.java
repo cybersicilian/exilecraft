@@ -39,6 +39,8 @@ public final class ChunkKeeping {
         public final long placedDay;
         public int radius;
         public int missedDays;
+        /** Last accepted upkeep decision, including tickets still waiting for terrain. */
+        public boolean keepRequested;
         public boolean keeperPresent;
         public double keeperMood = 50;
         public int keeperRelationship;

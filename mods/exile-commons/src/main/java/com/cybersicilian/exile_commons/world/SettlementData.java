@@ -409,6 +409,7 @@ public final class SettlementData extends SavedData {
             ct.putLong("placed", c.placedDay);
             ct.putInt("missed", c.missedDays);
             ct.putBoolean("keeper", c.keeperPresent);
+            ct.putBoolean("keepRequested", c.keepRequested);
             ct.putString("dim", claimDimensions.getOrDefault(c.id, "minecraft:overworld"));
             cl.add(ct);
         }
@@ -442,6 +443,7 @@ public final class SettlementData extends SavedData {
                     ct.getBoolean("outpost"), ct.getInt("x"), ct.getInt("z"), ct.getInt("radius"), ct.getLong("placed"));
             c.missedDays = ct.getInt("missed");
             c.keeperPresent = ct.getBoolean("keeper");
+            c.keepRequested = ct.getBoolean("keepRequested");
             d.claims.add(c);
             d.claimDimensions.put(c.id, ct.getString("dim"));
         }

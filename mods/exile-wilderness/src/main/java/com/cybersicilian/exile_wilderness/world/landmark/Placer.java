@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_wilderness.world.landmark;
 
+import com.cybersicilian.exile_wilderness.world.GeneratedSign;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -305,8 +306,7 @@ public final class Placer {
             for (int i = 0; i < Math.min(4, lines.length); i++) {
                 text = text.setMessage(i, Component.literal(lines[i]));
             }
-            be.setText(text, true);
-            be.setWaxed(true);
+            GeneratedSign.write(be, text, level.registryAccess());
         }
     }
 
