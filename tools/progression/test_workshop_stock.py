@@ -122,6 +122,13 @@ class WorkshopStock(unittest.TestCase):
                     mill = recipe(f"exile_core:metal_family/{form}/{metal}")
                     self.assertEqual(mill["results"], [{"id": item, "count": 2}])
 
+    def test_field_directions_do_not_cite_replaced_recipes(self):
+        for source in ("multiblocks/frame_sources.json", "diegetics/supplies.json"):
+            routes = read(ROOT / "tools" / source)
+            for item, route in routes.items():
+                if "recipe" in route:
+                    self.assertNotIn(route["recipe"], self.removed, item)
+
     def test_first_screws_need_no_vise_or_mill(self):
         routes = read(ROOT / "tools/multiblocks/frame_sources.json")
         file = read(TOOLS.parents[3] / "exile_tinkers/recipe/tools/building/file.json")["result"]

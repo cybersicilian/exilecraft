@@ -1051,10 +1051,6 @@
     "recipe": "goety:dark_wand",
     "hint": "Make the wand and basic foci at an Arcana Bench. Fit one focus to cast. Look for advanced foci at the Enchanting Apparatus and storm rituals at the Dark Altar."
   },
-  "goety:magic_emerald": {
-    "recipe": "goety:magic_emerald",
-    "hint": "Infuse jade in a Cursed Infuser. For four at once, surround a totem with four jade and four lapis."
-  },
   "goety:sword_focus": {
     "recipe": "goety:apparatus/focus/sword_focus",
     "hint": "Place Soul Bolt in the Enchanting Apparatus. Add a Ruby of Souls, Fireball and Vexing foci, a book and 50 Source."

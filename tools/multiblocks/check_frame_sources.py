@@ -250,9 +250,9 @@ def select(key, cells, known, chosen):
     for cell in cells:
         options = set(cell) & known
         require(options, f"{key} needs one of {sorted(cell)[:6]}")
-        # Without a preference, a mod id sorting before minecraft could send a
-        # first-day player to hunt Archwood for sticks, a bed or a common post.
-        preferred = (*chosen, "minecraft:oak_log", "minecraft:oak_planks", "minecraft:oak_slab")
+        # Explicit choices win. For generic tags use ordinary oak and glass before
+        # alphabetically earlier Archwood or Crystal Glass from a later act.
+        preferred = (*chosen, "minecraft:oak_log", "minecraft:oak_planks", "minecraft:oak_slab", "minecraft:glass")
         pick = next((x for x in preferred if x in options), min(options))
         used.add(pick)
         take.append(pick)

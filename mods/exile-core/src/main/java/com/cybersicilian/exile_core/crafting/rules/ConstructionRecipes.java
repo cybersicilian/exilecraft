@@ -30,7 +30,9 @@ public final class ConstructionRecipes {
             "minecraft:cobbled_deepslate", "minecraft:blackstone");
 
     private static boolean timber(String material) {
-        if (material.contains("petrified_wood")) return false;
+        // The provider groups both clay-bearing roofs with stone stairs.
+        if (material.contains("petrified_wood") || material.equals("hearth_and_timber:terracotta_shingles")
+                || material.equals("hearth_and_timber:patchwork_shingles")) return false;
         return material.endsWith("_planks") || material.endsWith("_plank") || material.endsWith("_boards")
                 || material.endsWith("_log") || material.endsWith("_wood") || TIMBER.contains(material)
                 || material.equals("createdieselgenerators:chip_wood_block")
@@ -130,7 +132,8 @@ public final class ConstructionRecipes {
         for (var route : routes) {
             String out = route.out;
             if (route.type.equals(STONE)) {
-                if (role(out).endsWith("_slab")) continue; // A cutter is a legitimate way to dress a half block.
+                // Keep dressed stone slabs. A stonecutter must not replace the saw for wooden slabs.
+                if (role(out).endsWith("_slab") && !powered.containsKey(out)) continue;
                 if (out.endsWith("nagastone_stairs_left") && id(route.source.get("ingredient")).endsWith("_stairs_right"))
                     continue; // The hand route makes left stairs. Cut the dressed piece to turn it either way.
                 if (made.contains(out)) {

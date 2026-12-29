@@ -46,6 +46,40 @@ class ConstructionRecipesTest {
         assertEquals(1, saw.getAsJsonArray("results").get(0).getAsJsonObject().get("count").getAsInt());
     }
 
+    @Test void woodenAndClayShinglesFollowTheirMaterialsWithAndWithoutCreate() {
+        for (boolean create : new boolean[] {false, true}) {
+            recipes.clear();
+            for (String kind : new String[] {"oak", "patchwork", "terracotta"}) {
+                String id = "hearth_and_timber:" + kind + "_shingle";
+                add(kind + "_slab", """
+                        {"type":"minecraft:crafting_shaped","pattern":["xxx"],"key":{"x":{"item":"%s"}},
+                         "result":{"id":"%s","count":6}}
+                        """.formatted(id + "s", id + "_slab"));
+                add(kind + "_cut", """
+                        {"type":"minecraft:stonecutting","ingredient":{"item":"%s"},"result":{"id":"%s","count":2}}
+                        """.formatted(id + "s", id + "_slab"));
+                add(kind + "_stairs", """
+                        {"type":"minecraft:crafting_shaped","pattern":["x  ","xx ","xxx"],"key":{"x":{"item":"%s"}},
+                         "result":{"id":"%s","count":4}}
+                        """.formatted(id + "s", id + "_stairs"));
+            }
+            apply(create);
+            String saw = "exile_core:joinery/saw/hearth_and_timber/";
+            assertFalse(recipes.containsKey("oak_cut"));
+            assertEquals(create, recipes.containsKey(saw + "oak_shingle_slab"));
+            assertEquals(create, recipes.containsKey(saw + "oak_shingle_stairs"));
+            assertTrue(at("oak_stairs").getAsJsonObject("key").has("F"));
+            for (String kind : new String[] {"patchwork", "terracotta"}) {
+                assertEquals("minecraft:stonecutting", at(kind + "_cut").get("type").getAsString());
+                for (String part : new String[] {"slab", "stairs"}) {
+                    var bill = at(kind + "_" + part).getAsJsonArray("ingredients");
+                    assertEquals("#exile_core:tools/chisels", FittedRecipes.id(bill.get(bill.size() - 1)));
+                    assertFalse(recipes.containsKey(saw + kind + "_shingle_" + part));
+                }
+            }
+        }
+    }
+
     @Test void stoneOnlyProviderRetainsItsFinishAndRecutsRequireFinishedStairs() {
         add("stone:stairs", """
                 {"type":"minecraft:stonecutting","ingredient":{"item":"minecraft:stone"},"result":{"id":"stone:paver_stairs"}}

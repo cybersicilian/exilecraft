@@ -66,7 +66,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [Crafting Grid Progression #700](docs/progression/design-calls-big-grids.md#machinery-and-assemblies)** · 140 recipes for 138 items now use the larger grids. All 250 hand and powered pairs, three bench upgrades and 99 fitting bindings passed. Put specific Ledger rows after defaults so the RBMK Console keeps its station. Combined play is with [#3798](https://github.com/cybersicilian/exilecraft/issues/3798).
 
-**2026-12-29 · Hand Tools and Shared Stock [#3830](https://github.com/cybersicilian/exilecraft/issues/3830)** · A hand saw cuts pegs, a file shapes rods and screws, and cutters make wire. The vise is optional. Casting and machines share stock across mods. The Ledger adds 47 optional steps with unchanged act gates. Source checks only. Combined pack checks remain with #3798.
+**2026-12-29 · Hand Tools and Shared Stock [#3830](https://github.com/cybersicilian/exilecraft/issues/3830)** · Local 2597aa8dfa. Hand tools cover pegs, rods, screws and wire. Powered work shares the outputs. The vise is optional. The Ledger adds 47 optional steps. All 92 construction plans pass by act. The saw replay covers 137 stair variants. Verify in the combined pack under #3798.
 
 **2026-12-29 · [Machine Controls](docs/multiblock-look-and-panels.md#part-2--machine-controls) [#3821](https://github.com/cybersicilian/exilecraft/issues/3821)** · Dusk controls and Tinkers wells. Ports use live machine storage. Panel v3 needs matching sides. Checked 90 layouts in four rotations offline. Paired play remains with #3798.
 

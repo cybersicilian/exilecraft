@@ -989,6 +989,15 @@
     "recipe": "celestech:mesa/crisol_ceramico_crudo",
     "hint": "Place 7 clay balls in a deep U on the stump. Leave the centre and top middle empty."
   },
+  "chemlib:calcium_oxide_dust": {
+    "action": "roast",
+    "hint": "Heat a Roasting Hearth at the Chemist’s Lab. Roast a block of calcite or limestone for 15 seconds to make quicklime.",
+    "requires": [
+      "minecraft:calcite",
+      "exile_core:roasting_hearth",
+      "job:lab"
+    ]
+  },
   "chemlib:chromium_oxide_dust": {
     "recipe": "create:splashing/immersiveengineering/crushed_raw_nickel",
     "hint": "Wash crushed nickel in the air stream from a fan blowing through water. Each piece has a 1 in 4 chance of yielding the oxide."
@@ -1023,7 +1032,7 @@
     ]
   },
   "chemlib:lead_plate": {
-    "recipe": "create:pressing/compat/immersiveengineering/plate_lead",
+    "recipe": "tfmg:pressing/lead_ingot",
     "hint": "Flatten a lead ingot under a powered press. Put the plate through the rolls for wire."
   },
   "chemlib:lithium_dust": {
@@ -1048,7 +1057,7 @@
     "hint": "Blast crushed nickel. Split the ingots between magnetic coils and adamant."
   },
   "chemlib:nickel_plate": {
-    "recipe": "create:pressing/compat/immersiveengineering/plate_nickel",
+    "recipe": "tfmg:pressing/nickel_ingot",
     "hint": "Pass nickel under the powered press. Six plates cover a batch of four magnetic coils."
   },
   "chemlib:osmium_ingot": {
@@ -1291,6 +1300,10 @@
       "minecraft:stripped_oak_log"
     ]
   },
+  "create:brass_funnel": {
+    "recipe": "create:crafting/logistics/brass_funnel",
+    "hint": "Stack an Electron Tube, a brass sheet and dried kelp from top to bottom to make 2 Brass Funnels."
+  },
   "create:brass_hand": {
     "recipe": "create:crafting/kinetics/brass_hand",
     "hint": "Fit 4 brass sheets to one andesite alloy for the Deployer’s fingers."
@@ -1388,6 +1401,10 @@
   "create:fluid_tank": {
     "recipe": "create:crafting/kinetics/fluid_tank",
     "hint": "Set a Tank Hoop between two copper sheets in a column. One hoop holds an empty wooden barrel, 2 copper ingots and a glass block."
+  },
+  "create:fluid_valve": {
+    "recipe": "create:crafting/kinetics/fluid_valve",
+    "hint": "Fit an iron sheet to a Fluid Pipe to make a Fluid Valve."
   },
   "create:flywheel": {
     "recipe": "create:crafting/kinetics/flywheel",
@@ -1603,7 +1620,7 @@
     "hint": "Alloy a gold ingot and a silver ingot in a heated basin for 2 electrum. Keep one whole and press the other."
   },
   "createaddition:electrum_sheet": {
-    "recipe": "create:pressing/compat/immersiveengineering/plate_electrum",
+    "recipe": "createaddition:pressing/electrum_ingot",
     "hint": "Flatten electrum on a Depot with a Mechanical Press. Take the sheet to the Rolling Mill."
   },
   "createaddition:electrum_wire": {
@@ -1652,7 +1669,7 @@
   },
   "createpropulsion:thruster": {
     "recipe": "createpropulsion:crafting/thruster",
-    "hint": "Set an Injector Bell between iron sheets. Centre a Portable Fluid Interface above it and a Chute below it. Use copper sheets above and iron sheets below at the corners."
+    "hint": "At the Engineering Bench, set the Injector Bell under a Portable Fluid Interface and over a Chute. Fit 2 Fluid Valves, 2 copper sheets and 4 iron sheets."
   },
   "cyberspace:graphene_coated_iron_ingot": {
     "recipe": "cyberspace:graphene_coated_iron_ingot_recipe",
@@ -1713,7 +1730,7 @@
   },
   "draconicevolution:crafting_core": {
     "recipe": "draconicevolution:machines/crafting_core",
-    "hint": "Place 4 lapis blocks in the corners and 4 diamonds around a Fusion Pedestal. Leave room for injectors along both axes."
+    "hint": "At the Grand Assembly Table, set Crystal Glass beside a Fusion Pedestal. Fit 4 lapis blocks, 4 diamonds, 4 steel rods and 4 copper wires."
   },
   "draconicevolution:draconium_block": {
     "recipe": "draconicevolution:compress/draconium_block",
@@ -1737,7 +1754,7 @@
   },
   "draconicevolution:energy_core": {
     "recipe": "draconicevolution:machines/energy_core",
-    "hint": "Combine 6 draconium ingots, 2 Wyvern Energy Cores and a Containment Gyre. Allow for the shell before placing it."
+    "hint": "At the Grand Assembly Table, pair Crystal Glass with a Containment Gyre. Add 6 draconium ingots, 2 Wyvern Energy Cores and 4 copper wires."
   },
   "draconicevolution:energy_core_stabilizer": {
     "recipe": "draconicevolution:machines/energy_core_stabilizer",
@@ -1749,7 +1766,7 @@
   },
   "draconicevolution:particle_generator": {
     "recipe": "draconicevolution:machines/particle_generator",
-    "hint": "Place 4 Blaze Rods around a Draconium Core. Fill the corners with Cinnabar Blocks."
+    "hint": "At the Grand Assembly Table, pair a Draconium Core with Crystal Glass. Add 4 Blaze Rods, 4 Cinnabar Blocks and 4 copper wires."
   },
   "draconicevolution:reactor_core": {
     "recipe": "draconicevolution:machines/reactor_core",
@@ -1929,7 +1946,7 @@
   },
   "exile_core:factory_port": {
     "recipe": "exile_core:factory_port",
-    "hint": "Fit a hopper with 2 iron and 2 brass plates for 2 ports. Install them in the wall or roof."
+    "hint": "At the Grand Assembly Table, pair a hopper and a Brass Funnel. Add 2 pipes, 2 iron sheets, 2 brass sheets and 2 sets of screws for 2 ports."
   },
   "exile_core:gold_bricks": {
     "recipe": "exile_core:metal_family/bricks/gold",
@@ -2256,6 +2273,10 @@
       "alloyed:steel_ingot"
     ]
   },
+  "exile_wilderness:crystal_glass": {
+    "recipe": "exile_core:mixing/crystal_glass",
+    "hint": "In a heated basin, mix 4 quartz, quicklime and either potash or soda ash to make 4 Crystal Glass."
+  },
   "exile_wilderness:glasswort": {
     "action": "pick",
     "hint": "Harvest Glasswort in the Salt Marsh along the coast. Leach 4 plants for one measure of soda ash."
@@ -2336,77 +2357,77 @@
   },
   "goety:dark_altar": {
     "recipe": "goety:dark_altar",
-    "hint": "At the Arcana Bench, set a Ritual Pedestal between two blocks of Shade Stone. Set an Awakened Emerald over each outer block.",
+    "hint": "At the Arcana Bench, set a Shade Reliquary between two blocks of Shade Stone. Set an Awakened Emerald over each outer block.",
     "choose": [
       "goety:shade_stone"
     ]
   },
   "goety:dark_altar_blackstone": {
     "recipe": "goety:dark_altar_blackstone",
-    "hint": "At the Arcana Bench, set a Ritual Pedestal between two blocks of Blackstone. Set an Awakened Emerald over each outer block.",
+    "hint": "At the Arcana Bench, set a Shade Reliquary between two blocks of Blackstone. Set an Awakened Emerald over each outer block.",
     "choose": [
       "minecraft:blackstone"
     ]
   },
   "goety:dark_altar_crypt_stone": {
     "recipe": "goety:dark_altar_crypt_stone",
-    "hint": "At the Arcana Bench, set a Ritual Pedestal between two blocks of Crypt Bricks. Set an Awakened Emerald over each outer block.",
+    "hint": "At the Arcana Bench, set a Shade Reliquary between two blocks of Crypt Bricks. Set an Awakened Emerald over each outer block.",
     "choose": [
       "goety:crypt_bricks"
     ]
   },
   "goety:dark_altar_deepslate": {
     "recipe": "goety:dark_altar_deepslate",
-    "hint": "At the Arcana Bench, set a Ritual Pedestal between two blocks of Deepslate Bricks. Set an Awakened Emerald over each outer block.",
+    "hint": "At the Arcana Bench, set a Shade Reliquary between two blocks of Deepslate Bricks. Set an Awakened Emerald over each outer block.",
     "choose": [
       "minecraft:deepslate_bricks"
     ]
   },
   "goety:dark_altar_end_stone": {
     "recipe": "goety:dark_altar_end_stone",
-    "hint": "At the Arcana Bench, set a Ritual Pedestal between two blocks of End Stone Bricks. Set an Awakened Emerald over each outer block.",
+    "hint": "At the Arcana Bench, set a Shade Reliquary between two blocks of End Stone Bricks. Set an Awakened Emerald over each outer block.",
     "choose": [
       "minecraft:end_stone_bricks"
     ]
   },
   "goety:dark_altar_highrock": {
     "recipe": "goety:dark_altar_highrock",
-    "hint": "At the Arcana Bench, set a Ritual Pedestal between two blocks of Highrock. Set an Awakened Emerald over each outer block.",
+    "hint": "At the Arcana Bench, set a Shade Reliquary between two blocks of Highrock. Set an Awakened Emerald over each outer block.",
     "choose": [
       "goety:highrock"
     ]
   },
   "goety:dark_altar_marble": {
     "recipe": "goety:dark_altar_marble",
-    "hint": "At the Arcana Bench, set a Ritual Pedestal between two blocks of Marble. Set an Awakened Emerald over each outer block.",
+    "hint": "At the Arcana Bench, set a Shade Reliquary between two blocks of Marble. Set an Awakened Emerald over each outer block.",
     "choose": [
       "goety:marble"
     ]
   },
   "goety:dark_altar_nether_brick": {
     "recipe": "goety:dark_altar_nether_brick",
-    "hint": "At the Arcana Bench, set a Ritual Pedestal between two blocks of Nether Bricks. Set an Awakened Emerald over each outer block.",
+    "hint": "At the Arcana Bench, set a Shade Reliquary between two blocks of Nether Bricks. Set an Awakened Emerald over each outer block.",
     "choose": [
       "minecraft:nether_bricks"
     ]
   },
   "goety:dark_altar_ominous_stone": {
     "recipe": "goety:dark_altar_ominous_stone",
-    "hint": "At the Arcana Bench, set a Ritual Pedestal between two blocks of Ominous Stone. Set an Awakened Emerald over each outer block.",
+    "hint": "At the Arcana Bench, set a Shade Reliquary between two blocks of Ominous Stone. Set an Awakened Emerald over each outer block.",
     "choose": [
       "goety:ominous_stone"
     ]
   },
   "goety:dark_altar_prismarine": {
     "recipe": "goety:dark_altar_prismarine",
-    "hint": "At the Arcana Bench, set a Ritual Pedestal between two blocks of Prismarine Bricks. Set an Awakened Emerald over each outer block.",
+    "hint": "At the Arcana Bench, set a Shade Reliquary between two blocks of Prismarine Bricks. Set an Awakened Emerald over each outer block.",
     "choose": [
       "minecraft:prismarine_bricks"
     ]
   },
   "goety:dark_altar_stone": {
     "recipe": "goety:dark_altar_stone",
-    "hint": "At the Arcana Bench, set a Ritual Pedestal between two blocks of Stone. Set an Awakened Emerald over each outer block.",
+    "hint": "At the Arcana Bench, set a Shade Reliquary between two blocks of Stone. Set an Awakened Emerald over each outer block.",
     "choose": [
       "minecraft:stone"
     ]
@@ -2418,6 +2439,17 @@
   "goety:highrock": {
     "recipe": "goety:highrock/highrock",
     "hint": "Put 2 andesite in opposite corners of a square. Fill the other two with stone. Take 4 Highrock."
+  },
+  "goety:jade": {
+    "action": "mine",
+    "hint": "Mine Jade Ore in the mountains of the Hardlands or Outlands at Y 64 or higher."
+  },
+  "goety:magic_emerald": {
+    "recipe": "goety:magic_emerald_craft",
+    "hint": "Infuse jade in a Cursed Infuser. For four at once, surround a totem with four jade and four lapis.",
+    "choose": [
+      "goety:totem_of_roots"
+    ]
   },
   "goety:marble": {
     "recipe": "goety:marble/marble_craft",

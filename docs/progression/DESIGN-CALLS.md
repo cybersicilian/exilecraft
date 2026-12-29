@@ -155,6 +155,10 @@ The powered Mechanical Saw can profile a plank directly into one stair or two sl
 and repeated hand work. Four stairs by hand take three planks and the fittings. Compare each machine on
 its actual savings under the [family rules](README.md#rules-every-family-follows).
 
+For Hearth & Timber, use a saw on wooden shingles. Terracotta and patchwork shingles both contain
+clay and use the masonry route. The Mason Table can cut those slabs. Keep wooden slabs on the hand
+or powered saw even when a provider also advertises a stonecutter shortcut.
+
 ## Focus Recipes and Casting Roles (#3751)
 
 The 3.2.3 jar registers 126 focus items including the blank. Bouldering has a model alone. Remove its offer
