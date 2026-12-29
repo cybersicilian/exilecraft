@@ -188,6 +188,22 @@ class Pack:
                     f"check casting volume for {rid}")
             cells = [self.cell(row["cast"])] + [self.cell(melt["ingredient"])] * amount
             where = "tconstruct:casting_basin"
+        elif kind == "tconstruct:casting_table":
+            # A table takes a fraction of a block. Quote a full melt, including repeated dry pours.
+            fluid = row["fluid"]
+            melt = self.raw["tconstruct:smeltery/melting/obsidian/block"]
+            lava = self.raw["tconstruct:smeltery/melting/fuel/lava"]
+            require("cast" not in row and fluid["tag"] == melt["result"]["fluid"]
+                    and 0 < fluid["amount"] <= melt["result"]["amount"]
+                    and melt["temperature"] <= lava["temperature"], f"check table or heat for {rid}")
+            pours, remainder = divmod(melt["result"]["amount"], fluid["amount"])
+            require(not remainder, f"check table remainder for {rid}")
+            count *= pours
+            cells, where = [self.cell(melt["ingredient"])], kind
+        elif kind == "immersiveengineering:turn_and_copy":
+            # IE accepts the original shaped crafting pattern on the stump, even if it can rotate.
+            cells = [self.cell(row["key"][c]) for line in row["pattern"] for c in line if c != " "]
+            where = "exile_core:crafting_stump"
         elif kind == "ars_nouveau:enchanting_apparatus":
             cells = [self.cell(v) for v in [*row["pedestalItems"], row["reagent"]]]
             where = kind
@@ -247,6 +263,12 @@ def graph(pack, plans, sources, services):
     needs, evidence = stock.extensions(plans), {}
     for name, jobs in services["jobs"].items():
         needs["job:" + name] = set(jobs)
+    for name, example in services["examples"].items():
+        key = "job:build_" + name
+        bill = example["bill"]
+        require(key not in needs and bill and all(type(n) == int and n > 0 for n in bill.values()),
+                f"invalid bill for {name}")
+        needs[key] = set(bill) | set(example.get("requires", []))
     for name, doc in plans.items():
         required = set(stock.materials(doc))
         if doc.get("form"):
@@ -337,6 +359,20 @@ def controls(graph):
         ("exile_core:riddle_mesh", "frame:gravel_riddle"),
         ("minecraft:nether_star", "exile_tinkers:starsteel_ingot"),
         ("exile_core:larder", "frame:curing_chamber"),
+        ("tconstruct:seared_drain", "job:build_smeltery"),
+        ("tconstruct:seared_table", "job:build_scorched_foundry"),
+        ("iceandfire:dragonbone", "job:build_dragonforge_fire"),
+        ("iceandfire:dragonforge_ice_input", "job:build_dragonforge_ice"),
+        ("iceandfire:dragonforge_lightning_input", "job:build_dragonforge_lightning"),
+        ("immersiveengineering:rs_engineering", "job:build_excavator_full"),
+        ("complicated_bees:mellarium_output_hatch", "job:build_mellarium"),
+        ("frame:heartblood_circle", "botania:gaia_ingot"),
+        ("ae2:cell_component_4k", "ae2:quantum_entangled_singularity"),
+        ("ae2:quantum_link", "job:build_bridge_pair"),
+        ("ae2:singularity", "job:build_bridge_pair"),
+        ("ae2:crafting_accelerator", "job:build_crafting_cpu"),
+        ("create:mechanical_crafter", "job:build_wheel_crafters"),
+        ("oritech:machine_core_1", "job:build_deep_drill"),
         ("create:blaze_cake", "exile_core:sapphire_glass"),
         ("chemlib:sodium_chloride_dust", "chemlib:titanium_ingot"),
         ("tconstruct:tool_binding", "minecraft:white_wool"),
@@ -460,9 +496,13 @@ def audit(pack, plans, sources, services, report=None):
         for tier in installation.LOADERS[name]["tiers"]:
             key = installation.machine(name, int(tier))
             require(early[key] <= 9, f"late material in {name} tier {tier}")
+    for name, example in services["examples"].items():
+        when = early["job:build_" + name]
+        require(when <= example["act"], f"{name} cannot be built until act {when}")
     lots = batches(plans)
     if report:
-        payload = dict(depth=depth, rows=evidence, batches=lots, acts=early, needs={k: sorted(v) for k, v in needs.items()})
+        payload = dict(depth=depth, rows=evidence, batches=lots, acts=early, examples=services["examples"],
+                       needs={k: sorted(v) for k, v in needs.items()})
         Path(report).write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(len(plans), "plans checked by act,", len(lots), "batches,", len(sources), "directions,",
           sum("recipe" in row for row in sources.values()), "recipes,", len(depth), "reachable nodes,",

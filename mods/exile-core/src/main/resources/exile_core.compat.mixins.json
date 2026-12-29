@@ -37,6 +37,7 @@
     "ae2.AssemblerPatternMixin",
     "ae2.CraftingPatternAccess",
     "ae2.BasicCellRefusesBlocksMixin",
+    "ae2.CondenserComponentMixin",
     "ae2.P2PAttunementMixin",
     "ae2.CraftingTermGridMixin",
     "ae2.CraftingTermSlotGridMixin",

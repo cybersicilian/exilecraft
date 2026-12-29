@@ -113,7 +113,10 @@ python3 -B tools/multiblocks/build_book.py /tmp/exilecraft-construction.html
 - `frame_sources.json` identifies one viable source per default material. For a
   recipe, `choose` resolves a tag to specific reachable material. An action lists
   its prerequisites in `requires`. `frame_equipment.json` adds the station, tools,
-  heat, power and process dependencies. `../diegetics/supplies.json` covers remaining
+  heat, power and process dependencies. Its `examples` section records actual block
+  counts for a specific build. Keep reusable tools and energy in `requires`.
+  Check each material by the stated act, including the casing and fittings.
+  `../diegetics/supplies.json` covers remaining
   setup materials. Keep actions independent of operator equipment. Run `frame_stock.py`
   to write the English hints, then regenerate the advancement tabs and Ponder scenes.
 - Read [Machine internals](../../docs/machine-components.md) for the two grades of each
@@ -165,6 +168,9 @@ funnel for moving stock between containers.
 | Tea kettle | Fill the kettle, add Dried Green Tea and a glass bottle, then use Blaze Powder twice over the campfire. | The recipe needs 40 heat. One powder adds only 35. |
 | Catalytic Plant | Form the wall, install lapis, add 250 mB Liquid Resonance, supply 12,000 FE and put 8 cobblestone in the formed feed. | The plant makes 8 lapis in 5 seconds. Remove the original separately. |
 | Mortar and pestle | Put sugar in your other hand. Grind it four times, waiting eight ticks per stroke. Add one to a water cauldron and stir. | Each stroke adds 25%. The remaining stack stays at 100%. Two ordinary stirs cover the full two units. |
+| Matter Condenser | Select Singularity. Insert a 4k Resonium component. Feed the configured cost less one, then the final unit. | Only the last unit produces the Singularity. With the default cost of 256,000, a 1k component cannot finish. |
+| Quantum bridge | Give each of two rings of eight a chamber and one half of the matched pair. Aim a powered Enderic Laser at each chamber. | Both ends connect. Cut one beam and let the charge drain. The link drops, then reforms when charged. |
+| Gaia arena | Charge a formed Ritual Cairn with a Nether Star. Place a Gaia Pylon four blocks out on both axes at each corner, one above altar height. Clear the floor. | A Terrasteel offering starts the fight. A missing pylon blocks it. |
 | Stellar Fabricator | Load the tier 1 plan, an assembler and the quoted materials, including 8 Stellar Spindles. Supply 6,080 FE. Try to place it under a two-block roof, then clear the third layer. | The blocked attempt keeps the package. Placing it in a clear 3×3×3 space in Survival spends the package once. |
 
 The preparation commands are operator fixtures. The checks compare visible inputs to

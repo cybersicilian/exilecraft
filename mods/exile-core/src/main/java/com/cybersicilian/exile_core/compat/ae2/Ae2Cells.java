@@ -1,7 +1,9 @@
 package com.cybersicilian.exile_core.compat.ae2;
 
+import appeng.api.config.CondenserOutput;
 import appeng.api.stacks.AEItemKey;
 import appeng.api.stacks.AEKey;
+import appeng.core.definitions.AEItems;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.storage.StorageRules;
 import net.minecraft.core.registries.Registries;
@@ -25,6 +27,16 @@ public final class Ae2Cells {
             TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "storage/holds_blocks"));
 
     private Ae2Cells() {}
+
+    /**
+     * The storage ledger merges 16k through 256k into the 4k Resonium component. In the condenser
+     * only, it must buffer one configured singularity. AE2 still charges the entire batch.
+     * Use the same capacity when choosing components to show in the Ledger.
+     */
+    public static double condenserCapacity(ItemStack component, double ordinary) {
+        if (ordinary <= 0 || !component.is(AEItems.CELL_COMPONENT_4K.asItem())) return ordinary;
+        return Math.max(ordinary, CondenserOutput.SINGULARITY.requiredPower);
+    }
 
     /** True when {@code cell} must turn {@code what} away: a placeable block offered to a cell that isn't Resonium. */
     public static boolean refuses(ItemStack cell, AEKey what) {

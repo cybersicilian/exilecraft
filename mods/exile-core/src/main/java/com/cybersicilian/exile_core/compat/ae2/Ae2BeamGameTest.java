@@ -47,6 +47,11 @@ public final class Ae2BeamGameTest {
         if (!skipped(helper)) Ae2BeamChecks.linkWaitsForBothBeams(helper);
     }
 
+    @GameTest(template = "room7", timeoutTicks = 100)
+    public static void resoniumCanCondenseOneWholeSingularity(GameTestHelper helper) {
+        if (!skipped(helper)) Ae2CondenserChecks.oneBatch(helper);
+    }
+
     /** Not a beam case: a redstone signal stops the molecular assembler (#1355). */
     @GameTest(template = "empty", timeoutTicks = 300)
     public static void assemblerStopsOnASignal(GameTestHelper helper) {

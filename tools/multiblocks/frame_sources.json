@@ -1,4 +1,8 @@
 {
+  "ae2:1k_crafting_storage": {
+    "recipe": "ae2:network/crafting/1k_cpu_crafting_storage",
+    "hint": "Fit a 1k storage component to a Crafting Unit. Join the block to the solid CPU body. Add another for larger crafting jobs."
+  },
   "ae2:calculation_processor": {
     "recipe": "ae2:inscriber/calculation_processor",
     "hint": "Place a Printed Calculation Circuit over Cinnabar Dust with Printed Silicon underneath. Let the Inscriber finish."
@@ -6,6 +10,17 @@
   "ae2:calculation_processor_press": {
     "action": "find",
     "hint": "Open the Mysterious Cube in a Starfall crater. Keep this press to stamp calculation circuits."
+  },
+  "ae2:cell_component_1k": {
+    "recipe": "ae2:network/cells/item_storage_components_cell_1k_part",
+    "hint": "Place a Logic Processor in the middle. Put four Certus Quartz Crystals at the edge centres and Cinnabar Dust at the corners.",
+    "choose": [
+      "ae2:certus_quartz_crystal"
+    ]
+  },
+  "ae2:cell_component_4k": {
+    "recipe": "ae2:network/cells/item_storage_components_cell_4k_part",
+    "hint": "Set Quartz Glass in the centre, Calculation Processor above and 1k components below and on both sides. Put Resonium Dust in all four corners."
   },
   "ae2:certus_quartz_crystal": {
     "action": "grow",
@@ -25,9 +40,20 @@
       "job:resonance"
     ]
   },
+  "ae2:condenser": {
+    "recipe": "ae2:network/blocks/io_condenser",
+    "hint": "On a Grand Assembly Table use four Platinum, four Duratium, eight glass blocks and four Fluix Dust. Choose an output before feeding it stock.",
+    "choose": [
+      "minecraft:glass"
+    ]
+  },
   "ae2:controller": {
     "recipe": "ae2:network/blocks/controller",
     "hint": "At the Engineering Bench, put a Channel Backplane on each side of a Nether Star. Add 2 Engineering Processors, 4 Fluix Crystals and 12 smooth Sky Stone blocks."
+  },
+  "ae2:crafting_accelerator": {
+    "recipe": "ae2:network/crafting/cpu_crafting_accelerator",
+    "hint": "Combine a Crafting Unit and an Engineering Processor. Add this block to the CPU for another simultaneous crafting task."
   },
   "ae2:crafting_unit": {
     "recipe": "ae2:network/crafting/cpu_crafting_unit",
@@ -66,9 +92,20 @@
       "minecraft:water"
     ]
   },
+  "ae2:fluix_dust": {
+    "recipe": "ae2:inscriber/fluix_dust",
+    "hint": "Process a Fluix Crystal in the Inscriber’s middle slot. Keep four dust for a Fluix Pearl and four more for a Matter Condenser."
+  },
   "ae2:fluix_glass_cable": {
     "recipe": "ae2:network/cables/glass_fluix",
     "hint": "Alternate 3 Fluix Crystals with 2 Quartz Fibres across the middle row. Fill the top and bottom rows with plastic sheets for 4 cables."
+  },
+  "ae2:fluix_pearl": {
+    "recipe": "ae2:misc/fluixpearl",
+    "hint": "Set an Ender Pearl in the middle, Fluix Dust at the four corners and Fluix Crystals on the sides. A Quantum Link Chamber takes eight pearls.",
+    "choose": [
+      "ae2:fluix_crystal"
+    ]
   },
   "ae2:fluix_smart_dense_cable": {
     "recipe": "ae2:network/cables/dense_smart_fluix",
@@ -102,6 +139,17 @@
     "recipe": "ae2:inscriber/silicon_print",
     "hint": "Put silicon in an Inscriber fitted with the Silicon Press."
   },
+  "ae2:quantum_entangled_singularity": {
+    "recipe": "ae2:transform/entangled_singularity",
+    "hint": "Drop one Singularity beside Crushed Ender Pearl. Catch both in the same in-game explosion. Collect the matched pair and take one to each bridge.",
+    "requires": [
+      "minecraft:tnt"
+    ]
+  },
+  "ae2:quantum_link": {
+    "recipe": "ae2:network/blocks/quantum_link",
+    "hint": "Use the Grand Assembly Table. Frame two Prometheum and two Engineering Processors with twelve Quartz Glass and eight Fluix Pearls. Build a chamber at both ends."
+  },
   "ae2:quantum_ring": {
     "recipe": "ae2:network/blocks/quantum_ring",
     "hint": "Set an Entanglement Frame between an Engineering Processor and a smart dense cable. Add 4 prometheum ingots and 2 Logic Processors."
@@ -127,6 +175,14 @@
   "ae2:silicon_press": {
     "action": "find",
     "hint": "Recover the Silicon Press from a Starfall crater’s Mysterious Cube. Fit it above the silicon."
+  },
+  "ae2:singularity": {
+    "action": "condense",
+    "requires": [
+      "ae2:condenser",
+      "ae2:cell_component_4k"
+    ],
+    "hint": "Put a 4k Resonium storage component in the Matter Condenser. Select Singularity mode, then supply 256,000 spare items. The 1k component is too small."
   },
   "ae2:sky_dust": {
     "recipe": "ae2:inscriber/sky_stone_dust",
@@ -249,9 +305,23 @@
     "recipe": "botania:apparatus/elementium_ingot",
     "hint": "Put Manasteel and a Terrasteel Nugget on two Arcane Pedestals. Offer a second Manasteel Ingot to the Enchanting Apparatus with 50 source."
   },
+  "botania:gaia_ingot": {
+    "recipe": "botania:gaia_ingot",
+    "hint": "Fit a Terrasteel Ingot between four Gaia Spirits in a cross. Offer the finished ingot on a charged Ritual Cairn to call the harder Guardian."
+  },
   "botania:gaia_pylon": {
     "recipe": "botania:gaia_pylon",
     "hint": "Fit a Guardian Crown between 2 Elementium Ingots with Pixie Dust above and gold below. Repeat for the four pylons."
+  },
+  "botania:gaia_spirit": {
+    "action": "hunt",
+    "requires": [
+      "botania:gaia_pylon",
+      "frame:heartblood_circle",
+      "minecraft:nether_star",
+      "botania:terrasteel_ingot"
+    ],
+    "hint": "Fit a Nether Star to a formed Ritual Cairn. Set four Gaia Pylons diagonally around the altar. Use Terrasteel on the altar and defeat the Guardian."
   },
   "botania:livingrock": {
     "action": "convert",
@@ -1106,9 +1176,62 @@
     "recipe": "complicated_bees:mellarium_base",
     "hint": "Surround a Brood Tray with 8 Mellarium Panels. Two panel batches give enough for one base."
   },
+  "complicated_bees:mellarium_energy_cell": {
+    "recipe": "complicated_bees:mellarium_energy_cell",
+    "hint": "Give the Mellarium a power connection. Combine a base with a capacitor, a copper wire, two iron ingots and four extra panels."
+  },
+  "complicated_bees:mellarium_frame_housing_1": {
+    "recipe": "complicated_bees:mellarium_frame_housing_1",
+    "hint": "Fit a base, two iron ingots and six extra panels. Install the housing below the roof to hold one frame."
+  },
+  "complicated_bees:mellarium_frame_housing_2": {
+    "recipe": "complicated_bees:mellarium_frame_housing_2",
+    "hint": "Upgrade the first frame housing with two steel ingots and six more panels to hold two frames."
+  },
+  "complicated_bees:mellarium_frame_housing_3": {
+    "recipe": "complicated_bees:mellarium_frame_housing_3",
+    "hint": "Fit the two-frame housing with one cobalt ingot and seven more panels to hold three frames."
+  },
+  "complicated_bees:mellarium_hydroregulator": {
+    "recipe": "complicated_bees:mellarium_hydroregulator",
+    "hint": "Combine one base, two clear glass blocks and one bronze ingot. Fit the module below the roof to adjust humidity.",
+    "choose": [
+      "minecraft:glass"
+    ]
+  },
+  "complicated_bees:mellarium_mutator": {
+    "recipe": "complicated_bees:mellarium_mutator_r9",
+    "hint": "Combine one base with four iron ingots and Resonium Dust. Put the mutator below the roof for breeding."
+  },
+  "complicated_bees:mellarium_output_hatch": {
+    "recipe": "complicated_bees:mellarium_output_hatch",
+    "hint": "Fit a base with four more panels, two brass ingots, an oak chest and a brass sheet. Leave the outer face accessible for extraction.",
+    "choose": [
+      "exile_core:oak_chest"
+    ]
+  },
   "complicated_bees:mellarium_panel": {
     "recipe": "complicated_bees:mellarium_panel",
     "hint": "Run 3 Honeyed Planks from top right to bottom left. Place Royal Jelly at top left, Pollen at bottom right and 4 Beeswax in the gaps. Take 4 panels."
+  },
+  "complicated_bees:mellarium_rain_shield": {
+    "recipe": "complicated_bees:mellarium_rain_shield",
+    "hint": "Use three bronze ingots, a bronze sheet, two glass panes and one Mellarium Block. Fit the shield in the lower two layers."
+  },
+  "complicated_bees:mellarium_skybox": {
+    "recipe": "complicated_bees:mellarium_skybox",
+    "hint": "Add a clear glass block, a brass sheet, two iron ingots and four extra panels to a base for a skybox.",
+    "choose": [
+      "minecraft:glass"
+    ]
+  },
+  "complicated_bees:mellarium_temp_unit": {
+    "recipe": "complicated_bees:mellarium_temp_unit",
+    "hint": "Set four copper sheets and four iron ingots around one base. Use the module to bring the temperature closer to the bees’ preferred range."
+  },
+  "complicated_bees:mellarium_temporal_simulator": {
+    "recipe": "complicated_bees:mellarium_temporal_simulator",
+    "hint": "Fit a clock, two steel ingots, one steel sheet and four extra panels around a base. Put the simulator below the roof."
   },
   "complicated_bees:pollen": {
     "action": "gather",
@@ -1301,6 +1424,10 @@
     "recipe": "create:crafting/kinetics/large_cogwheel",
     "hint": "Fit 2 planks to a shaft. Keep 5 large wheels beside the 5 small ones for a Precision Mechanism."
   },
+  "create:mechanical_bearing": {
+    "recipe": "create:crafting/kinetics/mechanical_bearing",
+    "hint": "Stack a wood slab above an Andesite Casing and a shaft below. Couple the bearing to a rotating drive. Leave the sweep clear."
+  },
   "create:mechanical_crafter": {
     "recipe": "create:crafting/kinetics/mechanical_crafter",
     "hint": "Stack a Transfer Pawl, Brass Casing and a spare stump from top to bottom for 3 crafters. Aim the arrows toward a common exit."
@@ -1381,6 +1508,10 @@
     "recipe": "create:crafting/materials/rose_quartz",
     "hint": "Combine Nether Quartz and 8 Cinnabar Dust. Leave the pink crystal whole for polishing."
   },
+  "create:sail_frame": {
+    "recipe": "create:crafting/kinetics/sail_frame_from_conversion",
+    "hint": "Convert a White Sail to a bare frame. Use the frame to extend a sail assembly without adding a cloth panel."
+  },
   "create:sand_paper": {
     "recipe": "create:crafting/materials/sand_paper",
     "hint": "Combine paper with sand. Keep the abrasive in one hand and the crystal in the other."
@@ -1420,6 +1551,13 @@
   "create:whisk": {
     "recipe": "create:crafting/kinetics/whisk",
     "hint": "Fit 5 iron plates to a vertical pair of andesite alloy."
+  },
+  "create:white_sail": {
+    "recipe": "create:crafting/kinetics/white_sail",
+    "hint": "Set wool opposite Andesite Alloy in a square with sticks in the two remaining corners. One batch makes two white sails.",
+    "choose": [
+      "minecraft:white_wool"
+    ]
   },
   "create:windmill_bearing": {
     "recipe": "create:crafting/kinetics/windmill_bearing",
@@ -1819,7 +1957,10 @@
   },
   "exile_core:larder": {
     "recipe": "exile_core:larder",
-    "hint": "Fit 2 bones below 2 logs. Empty the hooks before taking the larder down for a Drying Beam."
+    "hint": "Fit 2 bones below 2 logs. Empty the hooks before taking the larder down for a Drying Beam.",
+    "choose": [
+      "minecraft:bone"
+    ]
   },
   "exile_core:leaching_tub": {
     "recipe": "exile_core:leaching_tub",
@@ -2285,6 +2426,14 @@
     "recipe": "hbm:rbmk/shield",
     "hint": "Ring 1 lead ingot with 8 stone bricks for 8 shield blocks."
   },
+  "iceandfire:dragon_bone_block": {
+    "recipe": "exile_core:pressing/iceandfire/dragon_bone_block",
+    "hint": "Compact nine Dragon Bones in a basin under a Mechanical Press. Make eight blocks for the two rings of a Dragonforge."
+  },
+  "iceandfire:dragonbone": {
+    "action": "hunt",
+    "hint": "Harvest bones from a fallen dragon. Set 72 aside for the eight Dragon Bone Blocks in a forge. Keep the scales for its bricks."
+  },
   "iceandfire:dragonforge_fire_brick": {
     "recipe": "iceandfire:dragonforge_fire_brick",
     "hint": "Put 5 fire dragon scale blocks in the corners and centre. Fill the four sides with Stone Bricks. One batch makes 4 forge bricks.",
@@ -2295,6 +2444,10 @@
   "iceandfire:dragonforge_fire_core_disabled": {
     "recipe": "iceandfire:dragonforge_fire_core_disabled",
     "hint": "Ring a Ember Throat with 8 Fire Dragonforge Bricks. Prepare two brick batches for the core before making its outer walls."
+  },
+  "iceandfire:dragonforge_fire_input": {
+    "recipe": "iceandfire:dragonforge_fire_input",
+    "hint": "Put four Fire Dragonforge Bricks in the corners, with iron ingots at the four edge centres. Keep the centre empty. Fit the opening toward a fire dragon."
   },
   "iceandfire:dragonforge_ice_brick": {
     "recipe": "iceandfire:dragonforge_ice_brick",
@@ -2307,6 +2460,10 @@
     "recipe": "iceandfire:dragonforge_ice_core_disabled",
     "hint": "Ring a Frost Throat with 8 Ice Dragonforge Bricks. Prepare two brick batches for the core before making its outer walls."
   },
+  "iceandfire:dragonforge_ice_input": {
+    "recipe": "iceandfire:dragonforge_ice_input",
+    "hint": "Use Ice Dragonforge Bricks in the four corners and four iron ingots at the edge centres. Leave the centre open. Face the intake toward an ice dragon."
+  },
   "iceandfire:dragonforge_lightning_brick": {
     "recipe": "iceandfire:dragonforge_lightning_brick",
     "hint": "Put 5 lightning dragon scale blocks in the corners and centre. Fill the four sides with Stone Bricks. One batch makes 4 forge bricks.",
@@ -2317,6 +2474,10 @@
   "iceandfire:dragonforge_lightning_core_disabled": {
     "recipe": "iceandfire:dragonforge_lightning_core_disabled",
     "hint": "Ring a Storm Throat with 8 Lightning Dragonforge Bricks. Prepare two brick batches for the core before making its outer walls."
+  },
+  "iceandfire:dragonforge_lightning_input": {
+    "recipe": "iceandfire:dragonforge_lightning_input",
+    "hint": "Set Lightning Dragonforge Bricks at the four corners and four iron ingots at the edge centres. Keep the centre open. Face a lightning dragon."
   },
   "iceandfire:dragonscale_amethyst": {
     "recipe": "exile_core:pressing/iceandfire/dragonscale_amethyst",
@@ -2374,6 +2535,10 @@
     "recipe": "immersiveengineering:crafting/cokebrick",
     "hint": "Centre a Coke Flue between 4 fired bricks. Put 4 clay balls in the corners for 3 Coke Bricks. Repeat 9 times for the oven."
   },
+  "immersiveengineering:component_iron": {
+    "recipe": "immersiveengineering:crafting/component_iron",
+    "hint": "Fit a copper wire between four iron sheets in the corners. The Light Engineering Block recipe uses four of these components per batch."
+  },
   "immersiveengineering:component_steel": {
     "recipe": "immersiveengineering:crafting/component_steel",
     "hint": "Lay four steel sheets in the corners of a 3 × 3 grid and copper wire in the middle."
@@ -2386,6 +2551,18 @@
     "recipe": "immersiveengineering:crafting/heavy_engineering",
     "hint": "Place 4 Steel Sheetmetal in the corners, 4 Steel Mechanical Components on the sides and the Dredge Gearbox in the middle. Take 4 heavy engineering blocks."
   },
+  "immersiveengineering:light_engineering": {
+    "recipe": "immersiveengineering:crafting/light_engineering",
+    "hint": "Place Iron Sheetmetal at the four corners. Set an iron mechanical component on each edge and copper in the centre for four blocks. Make three batches for the dig."
+  },
+  "immersiveengineering:radiator": {
+    "recipe": "immersiveengineering:crafting/radiator",
+    "hint": "Put a water bucket in the middle. Frame it with four copper sheets on the sides and Steel Sheetmetal in the corners. Two batches of two cover the excavator."
+  },
+  "immersiveengineering:rs_engineering": {
+    "recipe": "immersiveengineering:crafting/rs_engineering",
+    "hint": "Surround a copper ingot with four Cinnabar Dust on the sides and four Iron Sheetmetal in the corners. A batch makes four. One goes into the excavator."
+  },
   "immersiveengineering:sheetmetal_iron": {
     "recipe": "immersiveengineering:crafting/sheetmetal_iron",
     "hint": "Leave the centre empty. Put an iron sheet on each side of it for 4 blocks of Iron Sheetmetal."
@@ -2397,6 +2574,10 @@
       "chipped:tinkering_table",
       "alloyed:steel_sheet_metal"
     ]
+  },
+  "immersiveengineering:steel_scaffolding_standard": {
+    "recipe": "immersiveengineering:crafting/steel_scaffolding_standard",
+    "hint": "Fill the top row with steel ingots. Put Rebar in the middle and both bottom corners. Five batches of six cover the dig and wheel."
   },
   "immersiveengineering:wirecoil_copper": {
     "recipe": "immersiveengineering:crafting/wirecoil_copper",
@@ -2564,6 +2745,10 @@
   "minecraft:clay_ball": {
     "action": "dig",
     "hint": "Dig clay from a riverbed. Keep a ball for a cistern and form the rest into brick blanks."
+  },
+  "minecraft:clock": {
+    "recipe": "minecraft:clock",
+    "hint": "Place a gold ingot at each arm of a cross around Cinnabar Dust. Keep one clock for the Mellarium’s temporal simulator."
   },
   "minecraft:coal": {
     "action": "mine",
@@ -3247,6 +3432,13 @@
     "recipe": "minecraft:tinted_glass",
     "hint": "Surround a glass block with 4 amethyst shards in a cross for 2 blocks of Tinted Glass."
   },
+  "minecraft:tnt": {
+    "recipe": "minecraft:tnt",
+    "hint": "Put gunpowder in the four corners and centre with sand in the four gaps. For an entangled pair, set the game block away from your machines.",
+    "choose": [
+      "minecraft:sand"
+    ]
+  },
   "minecraft:water": {
     "action": "site",
     "hint": "Set the weir across a river or a current. Keep water in all 10 marked spaces and point the V downstream."
@@ -3694,6 +3886,13 @@
     "recipe": "tconstruct:smeltery/scorched/nether_grout",
     "hint": "Mix a Magma Cream, a Soul Sand and a Gravel for two portions of Nether Grout."
   },
+  "tconstruct:obsidian_pane": {
+    "recipe": "tconstruct:smeltery/casting/obsidian/pane",
+    "hint": "Melt one Obsidian with lava fuel for 1,000 mB. Pour 250 mB at a time onto an empty Seared Casting Table. Take each pane before the next pour.",
+    "choose": [
+      "minecraft:obsidian"
+    ]
+  },
   "tconstruct:pick_head": {
     "action": "shape",
     "hint": "Sneak-use a second flint. Select Pick Head and tap outside the curve with a Loose Stone. Later you can cast one with 180 mB of copper.",
@@ -3725,6 +3924,22 @@
     "recipe": "tconstruct:smeltery/scorched/scorched_bricks_from_brick",
     "hint": "Set four individual scorched bricks in a square to make one block. Keep a whole block for the casting basin."
   },
+  "tconstruct:scorched_drain": {
+    "recipe": "tconstruct:smeltery/scorched/drain",
+    "hint": "Put one Scorched Brick in each corner. Set Obsidian Panes midway down the two sides. Leave the middle column clear."
+  },
+  "tconstruct:scorched_faucet": {
+    "recipe": "tconstruct:smeltery/scorched/faucet",
+    "hint": "Set three Scorched Bricks in a V for three faucets. Put one on the outside face of a drain over the casting surface."
+  },
+  "tconstruct:scorched_fuel_tank": {
+    "recipe": "tconstruct:smeltery/scorched/fuel_tank",
+    "hint": "Place a quartz gem in the centre and eight individual Scorched Bricks around it. Set the fuel tank into a foundry wall."
+  },
+  "tconstruct:scorched_glass": {
+    "recipe": "tconstruct:smeltery/scorched/scorched_glass",
+    "hint": "Make a cross of four Scorched Bricks around a quartz gem. Set the window in a wall. Use solid blocks under the melt."
+  },
   "tconstruct:seared_basin": {
     "recipe": "tconstruct:smeltery/seared/basin",
     "hint": "Shape 7 individual Seared Bricks into a U. Set the basin below a faucet. Fit a whole masonry block for a controller or a Nether Star for a steel pour."
@@ -3736,6 +3951,14 @@
   "tconstruct:seared_bricks": {
     "recipe": "tconstruct:smeltery/seared/seared_bricks_from_brick",
     "hint": "Set four individual seared bricks in a square to make one block. Keep a whole block for the casting basin."
+  },
+  "tconstruct:seared_channel": {
+    "recipe": "tconstruct:smeltery/seared/channel",
+    "hint": "Fill the lower row with three Seared Bricks. Add one above each end to make five channels. Run a channel under a faucet."
+  },
+  "tconstruct:seared_drain": {
+    "recipe": "tconstruct:smeltery/seared/drain",
+    "hint": "Place four Seared Bricks in the corners and a copper ingot midway down each side. Leave the middle column open. Fit the drain in a wall."
   },
   "tconstruct:seared_faucet": {
     "recipe": "tconstruct:smeltery/seared/faucet",
@@ -3755,9 +3978,17 @@
       "minecraft:glass"
     ]
   },
+  "tconstruct:seared_glass": {
+    "recipe": "tconstruct:smeltery/seared/seared_glass",
+    "hint": "Put clear glass in the centre and a Seared Brick on each side of it in a cross. Use the window in a wall. Keep the floor solid."
+  },
   "tconstruct:seared_melter": {
     "recipe": "tconstruct:smeltery/seared/melter",
     "hint": "Make a Melter from an empty gauge and 5 individual Seared Bricks. Place it on a lava tank. Melt 8 copper ingots for the Smeltery or steel for later casting."
+  },
+  "tconstruct:seared_table": {
+    "recipe": "tconstruct:smeltery/seared/table",
+    "hint": "Place three Seared Bricks across the top and two down each leg. Put the table below a faucet. Leave it empty for Obsidian Panes."
   },
   "tconstruct:small_blade": {
     "action": "shape",
