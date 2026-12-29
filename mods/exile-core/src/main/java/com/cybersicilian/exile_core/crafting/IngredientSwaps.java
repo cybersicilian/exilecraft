@@ -10,6 +10,7 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.TreeMap;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -26,6 +27,7 @@ import net.minecraft.world.item.crafting.CustomRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.ShapelessRecipe;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.event.TagsUpdatedEvent;
@@ -120,6 +122,16 @@ public final class IngredientSwaps extends SimpleJsonResourceReloadListener {
         return i < now.size() && now.get(i) == to;
     }
 
+    /** Keep a direct exchange from the old item to its replacement. Swapping here would require
+     * the finished item to make itself, as with a recovered vanilla cauldron (#3755). */
+    static boolean converts(Recipe<?> recipe, String target, HolderLookup.Provider registries) {
+        if (recipe.getClass() != ShapelessRecipe.class || recipe.getIngredients().size() != 1
+                || target.startsWith("#")) return false;
+        ItemStack result = recipe.getResultItem(registries);
+        return result.getCount() == 1 && result.getComponentsPatch().isEmpty()
+                && target.equals(BuiltInRegistries.ITEM.getKey(result.getItem()).toString());
+    }
+
     static void rewrite(MinecraftServer server) {
         Map<Item, String> table = INSTANCE.swaps;
         IngredientRoles roles = IngredientRoles.INSTANCE;
@@ -141,6 +153,7 @@ public final class IngredientSwaps extends SimpleJsonResourceReloadListener {
             String id = holder.id().toString();
             for (int i = 0; i < list.size(); i++) {
                 Item cut = onlyCut(list.get(i), table);
+                if (cut != null && converts(recipe, table.get(cut), server.registryAccess())) continue;
                 IngredientRoles.Role role = cut == null && roles.active() ? roles.match(id, list.get(i)) : null;
                 Ingredient to = cut != null ? resolved.computeIfAbsent(cut, c -> target(table.get(c)))
                         : role != null ? Ingredient.of(role.to()) : null;

@@ -101,6 +101,15 @@ def _label(o):
     return o["item"] if isinstance(o.get("item"), str) else "#" + o["tag"].lstrip("#")
 
 
+def converts(recipe, target):
+    """Mirror IngredientSwaps.converts for a plain, one-for-one shapeless exchange."""
+    if recipe.get("type") != "minecraft:crafting_shapeless" or target.startswith("#"):
+        return False
+    result = recipe.get("result")
+    return (len(recipe.get("ingredients") or []) == 1 and isinstance(result, dict)
+            and result.get("id") == target and result.get("count", 1) == 1 and not result.get("components"))
+
+
 class Rewriter:
     """Re-points recipe JSON as Core does. items: registered item ids; resolve(tag) -> item ids for a bare tag id
     ('c:paper'); out_keys/in_keys: the recipe keys that hold results and inputs (world.OUT_KEYS, world.IN_KEYS)."""
@@ -171,6 +180,8 @@ class Rewriter:
             return j, []
         log = []
         new = self._walk(j, None, rid, log, not copies_ingredients(j), True)
+        if len(log) == 1 and log[0].kind == "swap" and converts(j, log[0].after):
+            return j, []
         return new, log
 
     def all(self, recipes):

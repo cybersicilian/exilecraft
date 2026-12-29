@@ -22,6 +22,7 @@ import stellar_stock
 sys.path.insert(0, str(parts.ROOT / "tools/progression"))
 sys.path.insert(0, str(parts.ROOT / "tools/advancements"))
 import check_duplicate_recipes as recipes
+from ingredient_rewrite import converts
 from ids import Ids
 from recipe_stations import StationModel, Unifier
 
@@ -124,7 +125,7 @@ class Pack:
         options = recipes.ingredient(value, self.tags) or set()
         return self.normalize(options)
 
-    def normalize(self, options):
+    def normalize(self, options, recipe=None):
         unifier = self.world[0]
         if len(options) == 1 and next(iter(options)).startswith("{"):
             wrapper = json.loads(next(iter(options)))
@@ -133,7 +134,7 @@ class Pack:
         options = unifier.items(options)
         if len(options) == 1:
             key = next(iter(options))
-            if key in self.swaps:
+            if key in self.swaps and not (recipe and converts(recipe, self.swaps[key])):
                 options = unifier.items(recipes.ingredient(self.swaps[key], self.tags) or set())
         return options
 
@@ -211,7 +212,7 @@ class Pack:
             cells = [self.cell(v) for v in [*row["ingredients"], row["reagent"]]]
             where = kind
         elif record:
-            cells = [self.normalize(cell) for cell in record.cells]
+            cells = [self.normalize(cell, row) for cell in record.cells]
             where = record.where
             if where == "minecraft:smelting":
                 # KilnRecipes.metal accepts a named ore with a smelting fallback.

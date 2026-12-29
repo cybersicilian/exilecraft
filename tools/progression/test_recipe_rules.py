@@ -6,6 +6,7 @@
 import os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ingredient_rewrite as ir  # noqa: E402
 import recipe_rules as rr  # noqa: E402
 
 CASES = os.path.join(rr.ROOT, "libs/exile-rules/src/test/resources/recipe_rules_cases.txt")
@@ -40,7 +41,23 @@ def collapse_cases():
     assert rr.collapse({"q:1", "q:2"}, set(), set()) == {"q:1", "q:2"}
 
 
+def conversion_cases():
+    old, new = "m:old", "m:new"
+    swap = ir.Rewriter({old, new}, lambda tag: (), ["result"], ["ingredients"], roots=[os.devnull])
+    swap.swaps = {old: new}
+    recipe = {"type": "minecraft:crafting_shapeless", "ingredients": [{"item": old}], "result": {"id": new}}
+    assert swap.recipe("m:exchange", recipe) == (recipe, [])
+    for patch in ({"result": {"id": "m:other"}}, {"result": {"id": new, "count": 2}},
+                  {"result": {"id": new, "components": {"m:mark": True}}},
+                  {"ingredients": [{"item": old}, {"item": "m:second"}]}):
+        after, hits = swap.recipe("m:ordinary", recipe | patch)
+        assert after["ingredients"][0]["item"] == new and len(hits) == 1
+    assert not ir.converts(recipe, "#m:new")
+    assert not ir.converts(recipe | {"type": "m:custom"}, new)
+
+
 if __name__ == "__main__":
     n = shared_cases()
     collapse_cases()
-    print(f"ok: {n} shared cases, collapse")
+    conversion_cases()
+    print(f"ok: {n} shared cases, collapse, conversions")
