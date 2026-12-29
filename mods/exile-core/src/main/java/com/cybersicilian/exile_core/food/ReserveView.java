@@ -1,7 +1,9 @@
 package com.cybersicilian.exile_core.food;
 
 import com.cybersicilian.exile.rules.FoodConfig;
+import com.cybersicilian.exile.rules.RulesConfig;
 import com.cybersicilian.exile.rules.sense.Fidelity;
+import com.cybersicilian.exile.rules.sense.Figures;
 
 /** Shared reserve display rules. The server still owns spending, penalties and skill XP. */
 public final class ReserveView {
@@ -15,11 +17,31 @@ public final class ReserveView {
         return fraction < CRITICAL ? 0xFFB03A2E : fraction < LOW ? 0xFFD08A2E : 0xFFD9B44A;
     }
 
-    /** Skip sub-pixel changes unless the status or a Self Awareness step changed. */
+    /** The HUD receives a fraction. Undo division noise before flooring whole calories. */
+    private static int whole(double fraction) {
+        double calories = fraction * RulesConfig.DEFAULTS.maxCalories();
+        return (int) Math.floor(Math.nextUp(calories));
+    }
+
+    /** A sliver can still earn XP. Never round it down to the empty state. */
+    public static String amount(double calories, int precision) {
+        if (calories <= 0) return "0";
+        if (calories < 1) return "<1";
+        return Figures.read(Math.floor(calories), 0, true, precision);
+    }
+
+    /** Leave off the grouping comma on rough counts so the unit fits a 58-pixel label. */
+    public static String hudAmount(double fraction, int precision) {
+        if (fraction <= 0) return "0";
+        int count = whole(fraction);
+        return count == 0 ? "<1" : Figures.read(count, 0, Figures.exact(precision), precision);
+    }
+
+    /** The whole-calorie readout can change even when no pixel moves. */
     public static boolean same(double a, double b) {
         if (a == b) return true;
         if (a <= 0 || b <= 0 || colour(a) != colour(b)) return false;
-        return Math.abs(a - b) < 1.0 / 128
+        return whole(a) == whole(b)
                 && Fidelity.felt((float) a, Fidelity.CLOSE) == Fidelity.felt((float) b, Fidelity.CLOSE);
     }
 

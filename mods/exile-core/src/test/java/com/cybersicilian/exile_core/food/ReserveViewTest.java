@@ -6,7 +6,9 @@ import com.cybersicilian.exile.rules.CalorieReserve;
 import com.cybersicilian.exile.rules.Cuisine;
 import com.cybersicilian.exile.rules.FoodConfig;
 import com.cybersicilian.exile.rules.Prose;
+import com.cybersicilian.exile.rules.RulesConfig;
 import com.cybersicilian.exile.rules.sense.Fidelity;
+import com.cybersicilian.exile.rules.sense.Figures;
 import com.cybersicilian.exile_core.ledger.Ledger;
 import com.cybersicilian.exile_core.ledger.LedgerView;
 import com.google.gson.JsonParser;
@@ -45,7 +47,8 @@ class ReserveViewTest {
     }
 
     @Test void syncKeepsWarningAndFeltBoundaries() {
-        assertTrue(ReserveView.same(.60, .599));
+        assertTrue(ReserveView.same(.6001, .6002));
+        assertFalse(ReserveView.same(.60, .599));
         assertFalse(ReserveView.same(.5, .501));
         for (double boundary : new double[] {.25, .10}) {
             assertFalse(ReserveView.same(boundary, boundary - .0001));
@@ -55,6 +58,25 @@ class ReserveViewTest {
         }
         assertFalse(ReserveView.same(.0001, 0));
         assertFalse(ReserveView.same(ReserveView.OFF, 0));
+    }
+
+    @Test void calorieTextTracksPrecisionAndEveryWholeCalorie() {
+        assertEquals("1,000ish", ReserveView.amount(1234.9, 0));
+        assertEquals("1,200ish", ReserveView.amount(1234.9, Figures.BALLPARK));
+        assertEquals("1,234", ReserveView.amount(1234.9, Figures.DEAD_ON));
+        for (int level : new int[] {0, 20, 45}) {
+            assertEquals("0", ReserveView.amount(0, level));
+            assertEquals("<1", ReserveView.amount(.5, level));
+        }
+        double max = RulesConfig.DEFAULTS.maxCalories();
+        assertEquals("1000ish", ReserveView.hudAmount(1234 / max, 0));
+        assertEquals("1200ish", ReserveView.hudAmount(1234 / max, Figures.BALLPARK));
+        assertEquals("<1", ReserveView.hudAmount(.5 / max, 0));
+        assertEquals("0", ReserveView.hudAmount(0, 0));
+        for (int n = 1; n <= max; n++) {
+            assertEquals(ReserveView.amount(n, Figures.DEAD_ON), ReserveView.hudAmount(n / max, Figures.DEAD_ON));
+            assertFalse(ReserveView.same(n / max, (n - .01) / max));
+        }
     }
 
     @Test void ratesIncludeBodyModifierExactlyOnce() {

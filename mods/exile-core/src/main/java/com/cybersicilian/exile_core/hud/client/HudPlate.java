@@ -59,8 +59,8 @@ import net.neoforged.neoforge.common.NeoForge;
  * shows only while it matters: thin rows ({@link #gauge}), the limb figure and sickness drops, worn gear that is nearly
  * spent ({@link HudStrip}). Readings ease toward their values. How finely the vitals read is Self Awareness's
  * ({@link Fidelity}, docs/progression/skills-niche-12.md): quarters untrained, exact from 70, and at 99 a faint mark
- * where each is heading. No words or numbers: exact values are the Ledger's. The
- * skills you're training are the exception, at the right edge ({@link SkillRows}).
+ * where each is heading. Precision governs the calorie count beside the food band. The
+ * skills you are training appear at the right edge ({@link SkillRows}).
  *
  * <p>Nothing shows in creative or spectator. {@link CrownLayout} holds the places.
  */
@@ -267,8 +267,21 @@ public final class HudPlate {
             List<Row> rows = left ? leftRows : rightRows;
             var labels = CrownLayout.labels(w, h, rows.size());
             List<Row> vitals = vitals(p, now, side);
-            for (int i = 0; i < vitals.size() && i < 2; i++) vital(g, vitals.get(i), i == 0, left, w, h, dt, now, labels);
-            for (int i = 0; i < rows.size(); i++) row(g, rows.get(i), i, left, w, h, dt, now, labels);
+            // The reserve has its own line directly under Food, including when the names fade out.
+            var names = labels;
+            for (int i = 0; i < vitals.size() && i < 2; i++) {
+                Row row = vitals.get(i);
+                if (!row.id.equals(FoodClient.CALORIES) || row.reading == null) continue;
+                double reserve = LedgerHud.state().reserve();
+                if (reserve >= 0) {
+                    int line = i == 0 ? CrownLayout.BAND_BIG : CrownLayout.BAND_THIN;
+                    int x = w / 2 + (left ? -labels.offset() : labels.offset());
+                    HudWing.tag(g, FoodClient.readout(reserve), x, labels.y(line), left ? -1 : 1, row.reading.colour(), 255);
+                    names = labels.aboveReadout();
+                }
+            }
+            for (int i = 0; i < vitals.size() && i < 2; i++) vital(g, vitals.get(i), i == 0, left, w, h, dt, now, names);
+            for (int i = 0; i < rows.size(); i++) row(g, rows.get(i), i, left, w, h, dt, now, names);
         }
         middle(g, w, h, dt, now);
         HudWing.ornaments(g, w, h, leftRows.size(), rightRows.size());

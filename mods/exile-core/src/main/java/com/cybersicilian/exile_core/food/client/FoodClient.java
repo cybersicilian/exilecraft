@@ -19,6 +19,7 @@ import com.cybersicilian.exile_core.hud.client.HudGauge;
 import com.cybersicilian.exile_core.hud.client.HudGlyph;
 import com.cybersicilian.exile_core.hud.client.HudPlate;
 import com.cybersicilian.exile_core.hud.client.InnerEar;
+import com.cybersicilian.exile_core.skills.Senses;
 import com.cybersicilian.exile_core.ui.client.IconLine;
 import java.util.List;
 import java.util.Locale;
@@ -190,6 +191,21 @@ public final class FoodClient {
         HudGauge.Signal signal = now < CueRenderer.shudderUntil ? HudGauge.Signal.SHUDDER
                 : fraction <= 0 || gut ? HudGauge.Signal.LOW : HudGauge.Signal.NONE;
         return new HudGauge.Reading(fraction, colour, HudGlyph.CALORIES, signal);
+    }
+
+    private static double lastReserve = Double.NaN;
+    private static int lastPrecision = -1;
+    private static Component readout;
+
+    /** Reformat only on a new reading or skill change, not on every frame. */
+    public static Component readout(double fraction) {
+        int precision = Senses.precision();
+        if (fraction != lastReserve || precision != lastPrecision) {
+            readout = Component.literal(ReserveView.hudAmount(fraction, precision) + " Cal");
+            lastReserve = fraction;
+            lastPrecision = precision;
+        }
+        return readout;
     }
 
     public static Component label() {

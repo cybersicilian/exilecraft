@@ -75,7 +75,10 @@ final class CrownLayout {
     /** Names need a full line each even though bands are only six pixels apart. On small
      * screens lift the whole column above the wing and quill, clear of the centre captions. */
     record Labels(int offset, int bottomY, int width) {
-        int y(int band) { return bottomY - 11 * band; }
+        int y(int line) { return bottomY - 11 * line; }
+
+        /** Leave one fixed line for a numeric readout below this wing's names. */
+        Labels aboveReadout() { return new Labels(offset, y(1), width); }
     }
 
     static Labels labels(int guiW, int guiH, int rows) {

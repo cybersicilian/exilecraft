@@ -23,6 +23,9 @@ class CrownLayoutTest {
                 assertTrue(tags.offset() >= 100, "clear the centre names");
                 assertTrue(tags.y(0) + 9 < H - CrownLayout.FIG_H - 2);
                 assertTrue(tags.offset() - 2 > CrownLayout.plateHalf(H, top) || tags.y(0) + 9 < top - 9);
+                var names = tags.aboveReadout();
+                assertTrue(names.y(0) + 9 < tags.y(0) - 1);
+                assertTrue(names.y(CrownLayout.BAND_ROWS + rows - 1) >= 1);
                 for (int i = 1; i < CrownLayout.BAND_ROWS + rows; i++) {
                     assertTrue(tags.y(i) + 9 < tags.y(i - 1) - 1);
                 }
