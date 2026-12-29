@@ -62,14 +62,15 @@ final class CountingHouse {
                 action(p,"⚒ Charter an Expedition","found venture 2",false);
                 action(p,"⇄ Place a Bid","buy c2 1 2",false);
                 action(p,"↑ Offer Shares","sell c2 1 3",false);
+                action(p,"⚒ Fund Public Works","subscribe 10",false);
                 action(p,"✎ Take a Deed","take ",false);
                 action(p,"§ Terms and Instructions","help",true);
                 return 1;
             }
             if(input.equals("help")) {
                 for(String s:List.of("found shop 2","buy c2 1 2","sell p2 1 3","cancel 3","elect 2","dividend 2",
-                        "retain 2","expand 2","merge 2 3","relief 10","rumour 9","stock grain 1","deliver grain 1","offer call c2 1 4 1 7",
-                        "forward 2 ore 1 4 1 7","take 5","close 5","exercise 5","margin 5 2","return 5","assign 5 2","manage 2 offer bond beads 1 8 1 6","will "))
+                        "retain 2","expand 2","merge 2 3","relief 10","subscribe 10","unsubscribe now","rumour 9","stock grain 1","deliver grain 1","offer call c2 1 4 1 7",
+                        "list 5 8","unlist 5","purchase 5","forward 2 ore 1 4 1 7","take 5","close 5","exercise 5","margin 5 2","return 5","assign 5 2","manage 2 offer bond beads 1 8 1 6","will "))
                     action(p,s,s,false);
                 p.sendSystemMessage(Component.literal("Charters "+Arrays.toString(Exchange.Trade.values())+
                     " · 2 founder shares plus 1 bead fee. c votes, p has dividend priority.\n"+
@@ -171,6 +172,7 @@ final class CountingHouse {
                 }
                 MarketDay m=new MarketDay(b);
                 m.local=owned;
+                m.shortage=DailyTick.goods.all().stream().filter(g->g.food()).mapToDouble(g->s.market.stock(g.id())).sum()<s.population();
                 m.treasury=owned?s.market.treasury():0;
                 Map<String,Long> before=new HashMap<>();
                 for(var g:DailyTick.goods.all()) {
@@ -181,6 +183,10 @@ final class CountingHouse {
                 }
                 m.stock.putAll(before);
                 for(var q:s.people) if(!q.isChild(s.day)) {
+                    if(q.employed() || com.cybersicilian.exile_commons.economy.TownWants.wage(s,q)>0 || q.isSpecialist() || s.workedToday(q.id) ||
+                            com.cybersicilian.exile_commons.town.Absences.away(s,q) ||
+                            q.profession!=null && (Settlement.SIMULATED.test(s) || Settlement.REAL_WORK.test(s,q.profession)))
+                        m.onDuty.add("n"+q.id);
                     int regard=q.relationships.values().stream().mapToInt(Integer::intValue).sum();
                     m.people.add(new MarketDay.Resident("n"+q.id,owned?q.purse:0,
                         s.wage(q,DailyTick.professions,DailyTick.goods),(int)q.needs.mood(),
@@ -212,6 +218,7 @@ final class CountingHouse {
                 ExileCommons.LOG.warn("Finance day {} was not settled: {}",day,ex.getMessage());
             }
         }
+        if(changed && owned) PublicWorks.close(data,day);
         return changed;
     }
 }

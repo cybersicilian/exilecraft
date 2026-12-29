@@ -7,7 +7,7 @@ import static com.cybersicilian.exile_commons.finance.Exchange.*;
 final class Gazette {
     record Quote(long issued,long bid,long ask,long depth,List<long[]> tape) {}
     record Filing(int id,Trade kind,long cash,long reserve,long income,long wages,long inputs,long fees,long debt,
-                  long dividends,long newsDay,News news,boolean failed,Quote common,Quote preferred,List<List<Object>> terms,List<long[]> basket,long[] desk) {}
+                  long dividends,long newsDay,News news,boolean failed,Quote common,Quote preferred,List<List<Object>> terms,List<long[]> basket,long[] desk,Projects.Notice project) {}
     static Quote quote(Exchange b,String a) {
         Order bid=b.best(a,true,""),ask=b.best(a,false,"");
         List<long[]> prints=b.tape.reversed().stream().filter(p->p.asset().equals(a)).limit(7)
@@ -34,11 +34,17 @@ final class Gazette {
                 if(!(d.writer().equals(f.key()) || f.id==1 && d.writer().equals(TOWN) ||
                      !d.writer().startsWith("f") && !d.writer().equals(TOWN) && !d.live() &&
                      d.asset().matches("[cp]"+f.id))) continue;
-                terms.add(List.of(d.kind(),d.asset(),d.units(),d.price(),d.fee(),d.end(),d.live()));
+                List<Object> term=new ArrayList<>(List.of(d.kind(),d.asset(),d.units(),d.price(),d.fee(),d.end(),d.live()));
+                if(b.resale.containsKey(d.id()) || b.basis.containsKey(d.id())) {
+                    term.add(b.resale.getOrDefault(d.id(),0L));
+                    term.add(b.basis.getOrDefault(d.id(),0L));
+                    term.add(b.lastSale.getOrDefault(d.id(),0L));
+                }
+                terms.add(term);
             }
             out.add(new Filing(f.id,f.kind,b.cash(f.key()),f.reserve,f.income,f.wages,f.inputs,f.fees,
                     Contracts.due(b,f.key()),f.paid,f.newsDay,f.news,f.failed,quote(b,"c"+f.id),quote(b,"p"+f.id),terms,portfolios.get(f.key()),
-                    Banking.registrar(f)?new long[]{f.missed,Banking.cushion(f),Banking.liquid(b,f)}:null));
+                    Banking.registrar(f)?new long[]{f.missed,Banking.cushion(f),Banking.liquid(b,f)}:null,f.id==1?b.projects.last:null));
         }
         return JSON.toJson(out);
     }
@@ -49,6 +55,8 @@ final class Gazette {
             "Vellum: I outlived six crowns. Their arrears are in excellent health.":
             "Tithe: Vellum counts every bead twice. I prefer to collect it twice.");
         b.dispatches.read(b.day,lines);
+        if(b.projects.last!=null) lines.add(b.projects.text());
+        if(b.projects.mandates.containsKey(who)) lines.add("Public works · one loan up to "+b.projects.mandates.get(who)+" beads");
         lines.add("Free vault · "+b.receipt(who));
         for(Firm f:b.firms.values()) {
             String a="c"+f.id;
@@ -66,11 +74,12 @@ final class Gazette {
             lines.add("Order "+o.id()+" · "+(o.bid()?"Buy ":"Sell ")+o.units()+" "+o.asset()+" @ "+o.price());
         for(var d:b.deals.values()) {
             boolean mine=who.equals(d.writer())||who.equals(d.holder());
-            if((d.live()||b.invited.containsKey(d.id()))&&!mine && b.firms.values().stream().noneMatch(f->who.equals(f.director) &&
+            if((d.live()||b.invited.containsKey(d.id()))&&!mine && !b.resale.containsKey(d.id()) && b.firms.values().stream().noneMatch(f->who.equals(f.director) &&
                     (d.writer().equals(f.key())||d.holder().equals(f.key())||f.key().equals(b.invited.get(d.id()))))) continue;
-            lines.add("Deed "+d.id()+" · "+(d.live()?who.equals(d.writer())?"Written":"Held":"Open")+" "+d.kind()+
+            lines.add("Deed "+d.id()+" · "+(d.live()?who.equals(d.writer())?"Written":who.equals(d.holder())?"Held":"Signed":"Open")+" "+d.kind()+
                 " "+d.units()+" "+d.asset()+" @ "+d.price()+" · fee "+d.fee()+" · day "+d.end()+
                 ((d.kind()==Contracts.Kind.SHORT||d.kind()==Contracts.Kind.FUTURE)&&d.live()?" · margin "+Contracts.margin(b,d):"")+
+                (b.resale.containsKey(d.id())?" · buy for "+b.resale.get(d.id())+" · promised "+(d.face()+d.fee()):"")+
                 (b.calls.containsKey(d.id())?" · cure by day "+(b.calls.get(d.id())+1):"")+
                 (b.invited.containsKey(d.id())?" · private to "+b.invited.get(d.id()):"")+
                 (mine?" · custody "+b.holdings.getOrDefault(lock(d.id()),Map.of()):""));

@@ -39,11 +39,13 @@ public final class Exchange {
     Map<Integer,Order> orders = new TreeMap<>();
     Map<Integer,Contracts.Deal> deals = new TreeMap<>();
     Map<Integer,String> invited=new TreeMap<>();
+    Map<Integer,Long> resale=new TreeMap<>(),basis=new TreeMap<>(),lastSale=new TreeMap<>();
     Map<Integer,Long> calls=new TreeMap<>();
     List<Print> tape = new ArrayList<>();
     public Map<String,String> heirs = new TreeMap<>();
     Map<String,Long> quotes = new TreeMap<>();
     long danger;
+    public Projects projects=new Projects();
     public Dispatches dispatches=new Dispatches();
     public Exchange() {
         Firm h = new Firm();
@@ -67,11 +69,15 @@ public final class Exchange {
         x.deals=new TreeMap<>(x.deals);
         x.invited=new TreeMap<>(x.invited);
         x.calls=new TreeMap<>(x.calls);
+        x.resale=new TreeMap<>(x.resale);
+        x.basis=new TreeMap<>(x.basis);
+        x.lastSale=new TreeMap<>(x.lastSale);
         x.holdings=new TreeMap<>(x.holdings);
         x.holdings.replaceAll((key,assets)->new TreeMap<>(assets));
         x.heirs=new TreeMap<>(x.heirs);
         x.quotes=new TreeMap<>(x.quotes);
         for(Firm f:x.firms.values()) f.votes=new TreeMap<>(f.votes);
+        x.projects.restore();
         x.audit();
         return x;
     }
@@ -113,6 +119,13 @@ public final class Exchange {
         return sum;
     }
     void audit() {
+        if(projects.debt!=0) {
+            var debt=deals.get(projects.debt);
+            require(debt!=null && debt.kind()==Contracts.Kind.SOVEREIGN && debt.live() && debt.writer().equals(TOWN) &&
+                projects.last!=null && projects.last.status()==Projects.Status.FUNDED && projects.last.end()==debt.end() &&
+                projects.last.principal()==debt.face() && projects.last.interest()==debt.fee(),"Unmatched public debt");
+        }
+        require(projects.mandates.size()<=1024 && projects.mandates.values().stream().allMatch(n->n>0&&n<=1_000_000),"Invalid subscription");
         require(firms.size()<=64 && orders.size()<=512 && deals.size()<=256 && holdings.size()<=4096,"Register full");
         for(var h:holdings.values()) for(long v:h.values()) require(v>0,"Bad custody");
         for(var f:firms.values()) {
@@ -120,7 +133,12 @@ public final class Exchange {
         }
         for(var i:invited.entrySet()) {
             var d=deals.get(i.getKey());
-            require(d!=null && !d.live() && d.kind()==Contracts.Kind.FORWARD && i.getValue().startsWith("f"),"Invalid invitation");
+            require(d!=null && d.kind()==Contracts.Kind.FORWARD && i.getValue().startsWith("f") && (!d.live() || d.holder().equals(i.getValue())),"Invalid invitation");
+        }
+        for(var market:List.of(resale,basis,lastSale)) for(var entry:market.entrySet()) {
+            var claim=deals.get(entry.getKey());
+            require(claim!=null && claim.live() && claim.debt() && entry.getValue()>0 && entry.getValue()<=1_000_000,
+                    "Orphaned loan transfer");
         }
         for(var id:calls.keySet()) {
             var d=deals.get(id);
@@ -262,10 +280,16 @@ public final class Exchange {
             f.report(News.DIVIDEND,day);
         }
     }
+    public boolean hasEstate(String who) {
+        return holdings.containsKey(who) || orders.values().stream().anyMatch(o->o.who.equals(who)) ||
+                deals.values().stream().anyMatch(d->d.writer().equals(who)||d.holder().equals(who)) ||
+                firms.values().stream().anyMatch(f->who.equals(f.director)) || projects.mandates.containsKey(who);
+    }
     public void inherit(String dead,String heir) {
         require(!dead.equals(heir),"Self inheritance");
         release(dead,heir);
         orders.replaceAll((i,o)->o.who.equals(dead)?new Order(i,heir,o.asset,o.bid,o.price,o.units,o.day):o);
+        resale.keySet().removeIf(i->deals.get(i).holder().equals(dead));
         deals.replaceAll((i,d)->d.inherit(dead,heir));
         for(var f:firms.values()) {
             if(dead.equals(f.director)) f.director=heir;
@@ -273,7 +297,9 @@ public final class Exchange {
             f.votes.values().removeIf(dead::equals);
         }
         heirs.remove(dead);
-        revision++;
+        projects.mandates.remove(dead);
+        revision=incrementExact(revision);
+        audit();
     }
     /** Spot delivery. Only the authority owning the goods may supply these figures. */
     public long spot(String who,String good,long units,long value,long stores,long treasury,boolean buy) {
@@ -316,9 +342,17 @@ public final class Exchange {
                     "Fee "+d.fee()+" paid on signing by the taker. Collateral stays locked. Rights expire at dawn.");
             }
             case "will" -> "Assets, orders and debts pass together when this sleeper leaves the register.";
+            case "subscribe" -> "One local public works loan up to this limit. Seven days at 5% rounded up. The town may default. Cash stays available. Use unsubscribe now before funding to revoke.";
+            case "unsubscribe" -> "Cancel the standing instruction. Signed debt stays in force.";
             case "rumour" -> "Two beads to print. Misstating the ore fixing risks another six at audit.";
             case "merge" -> "The subsidiary closes permanently. Its assets pass to the parent.";
             case "relief" -> "A permanent gift to the town treasury.";
+            case "purchase" -> {
+                var d=deals.get((int)number(a[1]));
+                yield "Cost "+basis.get(d.id())+" · promised "+(d.face()+d.fee())+" on day "+d.end()+
+                    ". The debt may default. A resale does not pay the borrower twice.";
+            }
+            case "list" -> "A buyer keeps the claim and collateral rights. Your proceeds arrive only on sale.";
             case "assign" -> "The recipient acquires the repayment claim for no consideration.";
             case "dividend" -> "Preferred holders are paid first. Only uncommitted realised gains can leave.";
             default -> "Only the displayed instruction will be signed. It expires in 30 seconds.";
@@ -351,9 +385,9 @@ public final class Exchange {
                 actor=f.key();
                 a=Arrays.copyOfRange(a,2,a.length);
                 op=a[0];
-                require(Set.of("buy","sell","offer","forward","take","exercise","cancel","close","assign","margin","return").contains(op),"Outside the charter");
+                require(Set.of("buy","sell","offer","forward","take","exercise","cancel","close","assign","margin","return","list","unlist","purchase").contains(op),"Outside the charter");
             }
-            if(!Set.of("found","buy","sell","offer","forward","exercise","margin","assign","merge","elect").contains(op))
+            if(!Set.of("found","buy","sell","offer","forward","exercise","margin","list","assign","merge","elect").contains(op))
                 require(a.length==2,"Unexpected terms. Read /finance help");
             switch(op) {
                 case "found" -> { require(a.length==3 || a.length==4,"found type price [registrar]");
@@ -362,6 +396,8 @@ public final class Exchange {
                     require(a.length==4,"buy/sell cN quantity price");
                     order(actor,a[1],op.equals("buy"),number(a[2]),number(a[3]));
                 }
+                case "subscribe" -> projects.authorize(this,actor,number(a[1]));
+                case "unsubscribe" -> { require(a[1].equals("now"),"unsubscribe now"); projects.authorize(this,actor,0); }
                 case "rumour" -> dispatches.rumour(this,actor,number(a[1]));
                 case "relief" -> {
                     long amount=number(a[1]);
@@ -392,7 +428,7 @@ public final class Exchange {
             if(actor.startsWith("f")) {
                 Firm f=firm(Integer.parseInt(actor.substring(1)));
                 require(cash(actor)>=f.reserve,"Operating reserve");
-                if(op.equals("buy")) require(cash(actor)-f.reserve>=Contracts.due(this,actor),"Cash committed to creditors");
+                if(op.equals("buy")||op.equals("purchase")) require(cash(actor)-f.reserve>=Contracts.due(this,actor),"Cash committed to creditors");
             }
         }
         audit();

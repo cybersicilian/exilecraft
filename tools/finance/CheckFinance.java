@@ -181,6 +181,7 @@ public final class CheckFinance {
         assert !b.bulletin().contains("FORWARD") && b.page(B).stream().noneMatch(s->s.contains("FORWARD"));
         reject(()->trade(B,"take "+id));
         trade(D,"manage 2 take "+id);
+        assert !b.bulletin().contains("FORWARD");
         mature(); assert b.get("f2","ore")==1;
         sign("future ore 1 10 1 4");
         int x=b.next-1;
@@ -273,6 +274,119 @@ public final class CheckFinance {
         System.out.println("PASS usable working capital, dividend protection, competing brokers, collateral and deposit screening");
     }
 
+    static void resale() {
+        reset();
+        trade(D,"manage 2 offer bond beads 1 10 1 6");
+        final int id=b.next-1;
+        trade(A,"take "+id);
+        trade(A,"list "+id+" 8");
+        reject(()->trade(B,"unlist "+id));
+        reject(()->trade(D,"manage 2 purchase "+id));
+        trade(A,"unlist "+id);
+        reject(()->trade(B,"purchase "+id));
+        trade(A,"list "+id+" 8");
+        trade(B,"purchase "+id);
+        assert b.cash(A)==98 && b.cash(B)==92 && b.cash("f2")==14;
+        assert b.deals.get(id).holder().equals(B) && b.basis.get(id)==8 && b.resale.isEmpty();
+        reject(()->trade(A,"purchase "+id));
+        b=b.draft(); b.day=7; settle(b);
+        assert b.cash(B)==103 && b.cash("f2")==3 && b.basis.isEmpty() && b.census()==300;
+        b.audit();
+        reset();
+        trade(D,"manage 2 offer bond beads 1 10 1 6");
+        assert id==b.next-1;
+        trade(A,"take "+id);
+        trade(A,"list "+id+" 8");
+        trade(B,"found fund 10");
+        int fund=b.next-3;
+        trade(B,"manage "+fund+" purchase "+id);
+        b.day=7; settle(b);
+        assert b.firm(fund).income==3 && b.census()==300;
+        System.out.println("PASS secondary bonds, withdrawal, investor authority, issuer isolation, cost basis and yield");
+    }
+    static void localStores() {
+        reset(); b.quotes.put("meals",2L);
+        b.firm(2).director="n1";
+        b.change("f2","meals",4);
+        trade(A,"subscribe 8");
+        long cash=b.cash("f2");
+        int arrived=b.projects.procure(b,Projects.Need.FOOD,"meals",3);
+        assert arrived==3 && b.get("f2","meals")==1 && b.cash("f2")==cash+6 && b.census()==300;
+        assert b.projects.procure(b,Projects.Need.FOOD,"meals",1)==0;
+        System.out.println("PASS local public order transfers existing stock once without competing for simulated cargo");
+    }
+
+    static void projects() {
+        Exchange seller=new Exchange();
+        seller.day=1;
+        seller.quotes.put("grain",2L);
+        seller.quotes.put("stone",1L);
+        seller.quotes.put("timber",3L);
+        var meal=new Projects.Quote(Projects.Need.FOOD,"grain",7,3,2,250,.15,"hidden-supplier");
+        Exchange x=new Exchange();
+        x.day=2;
+        x.dispatches.carry("hidden-supplier",seller,2,10,5,false);
+        x.act(A,50,x.revision,"deposit 50");
+        assert x.projects.fund(x,meal)==null;
+        x.act(A,0,x.revision,"subscribe 20");
+        assert x.projects.fund(x,meal)==null;
+        x.day=3;
+        Exchange control=x.draft();
+        control.act(A,0,control.revision,"unsubscribe now");
+        assert control.projects.fund(control,meal)==null && control.cash(A)==50;
+        var first=x.projects.fund(x,meal);
+        assert first.sent()==4 && first.arrived()==3.4 && first.toll()==1 && first.gross()==9;
+        assert x.cash(A)==41 && x.census()+first.gross()==50 && !x.projects.mandates.containsKey(A);
+        assert !x.bulletin().contains("hidden-supplier") && !x.bulletin().contains(A);
+        String funded=x.save();
+        Exchange copy=Exchange.load(funded);
+        assert copy.projects.fund(copy,meal)==null && funded.equals(copy.save());
+        copy.day=10; copy.change(TOWN,CASH,10); settle(copy);
+        assert copy.projects.last.status()==Projects.Status.REPAID && copy.cash(A)==51;
+        x.day=10; x.change(TOWN,CASH,2); settle(x);
+        assert x.projects.last.status()==Projects.Status.DEFAULT && x.cash(A)==43 && !x.projects.eligible(x);
+        assert x.census()+first.gross()==52;
+        x.audit();
+        Exchange bank=new Exchange(); bank.day=2; bank.change(HOARD,CASH,60);
+        seller.change(HOARD,CASH,5);
+        bank.dispatches.carry("hidden-supplier",seller,2,80,10,false);
+        var bridge=new Projects.Quote(Projects.Need.ROAD,"stone",3,20,1,0,.05,"hidden-supplier");
+        assert bank.projects.fund(bank,bridge).sent()==3 && bank.cash(HOARD)==57;
+        assert bank.projects.last.lender()==1;
+        bank.day=9; settle(bank);
+        assert bank.projects.last.repaid()==0 && bank.firm(1).fees==3;
+        System.out.println("PASS unfunded control, timed courier, rapid branch, road credit, real toll and loss, sovereign repayment and default");
+    }
+    static void estates() {
+        reset();
+        trade(A,"buy c2 2 2");
+        trade(A,"sell c2 1 9");
+        trade(A,"offer loan c2 1 4 1 5");
+        trade(B,"take "+(b.next-1));
+        trade(A,"subscribe 5");
+        assert b.hasEstate(A);
+        b.inherit(A,"child"); b=b.draft();
+        assert !b.hasEstate(A) && b.projects.mandates.isEmpty() && b.hasEstate("child");
+        assert due(b,"child")==5 && b.owners("c2").get("child")==2;
+        mature(); assert b.cash("child")==95;
+        System.out.println("PASS family estate transfers pledged and resting shares, debt and cash without inheriting spending consent");
+    }
+    static void shifts() {
+        b=new Exchange();
+        var m=new MarketDay(b);
+        m.local=true; m.treasury=200;
+        m.prices.put("grain",2L); m.prices.put("ore",10L);
+        m.stock.put("grain",10L); m.stock.put("ore",1L);
+        for(String id:List.of("n1","n2","n3")) {
+            m.onDuty.add(id);
+            m.people.add(new MarketDay.Resident(id,200,2,75,true,"miner",10));
+        }
+        m.run(new MarketDay.Conditions(1,95,false,false,2,47));
+        assert b.issued("c2")>2 && b.firm(2).lastRun==-1 && m.stock.get("grain")==10;
+        assert b.census()+m.treasury+m.purses.values().stream().mapToLong(Long::longValue).sum()==800;
+        System.out.println("PASS occupied staff invest without producing twice");
+    }
+
     static void world() {
         b=new Exchange();
         var m=dawn(1,false);
@@ -288,16 +402,27 @@ public final class CheckFinance {
         assert !b.bulletin().contains(A) && !b.bulletin().contains("n1");
         System.out.println("PASS offline NPC, protected needs, venture funding, fees, road closure, deterministic restart");
         String snapshot=b.bulletin();
+        Exchange lender=b.draft();
+        lender.act(A,0,lender.revision,"subscribe 5");
+        Exchange seller=new Exchange(); seller.day=1; seller.quotes.put("grain",1L);
+        lender.dispatches.carry("private-source",seller,2,8,8,false);
+        assert lender.projects.fund(lender,new Projects.Quote(Projects.Need.FOOD,"grain",3,4,1,0,.15,"private-source"))!=null;
+        assert !lender.bulletin().contains("private-source");
+        System.out.println("WORKS "+lender.bulletin());
         assert snapshot.contains("basket");
         b.act(A,0,b.revision,"offer call c2 1 3 1 5");
         b.act(A,0,b.revision,"offer put c2 1 3 1 5");
         offer(b,"f2",Kind.BOND,CASH,1,10,1,4);
+        int bond=b.next-1;
+        b.act("investor",20,b.revision,"deposit 20");
+        b.act("investor",0,b.revision,"take "+bond);
+        b.act("investor",0,b.revision,"list "+bond+" 8");
         offer(b,"f6",Kind.SWAP,"ore",1,2,1,5);
         System.out.println("CONTRACTS "+b.bulletin());
         System.out.println(snapshot);
     }
     public static void main(String[] args) {
         if(!CheckFinance.class.desiredAssertionStatus()) throw new IllegalStateException("Enable assertions");
-        orders(); deeds(); obligations(); reports(); recovery(); margins(); longevity(); banking(); world();
+        orders(); deeds(); obligations(); reports(); recovery(); margins(); longevity(); banking(); resale(); localStores(); projects(); estates(); shifts(); world();
     }
 }

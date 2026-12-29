@@ -105,13 +105,36 @@ def filings(town, day, goods):
                     and price(p[2]) and p[2] <= size and count(p[3], 1) for p in tape))
 
     def term(t):
-        if not isinstance(t, list) or len(t) != 7:
+        if not isinstance(t, list) or len(t) not in (7,10):
             return False
-        kind, asset, units, strike, fee, end, signed = t
+        kind, asset, units, strike, fee, end, signed = t[:7]
+        if len(t)==10:
+            ask, paid, when = t[7:]
+            if not (kind in ('BOND','SOVEREIGN','CONVERTIBLE') and signed is True
+                    and count(ask,10**6) and count(paid,10**6) and count(when,day)
+                    and (ask or paid) and (paid or not when)):
+                return False
         return (isinstance(kind, str) and kind in DEEDS and isinstance(asset, str)
                 and (asset == 'beads' or asset in goods or re.fullmatch('[cp][1-9][0-9]{0,8}', asset))
                 and all(price(n) and n <= 10**6 for n in (units, strike, fee))
                 and count(end, day + 120) and end > day and type(signed) is bool)
+
+    def project_notice(f):
+        if 'project' not in f:
+            return True
+        a = f['project']
+        if f['kind'] != 'HOARD' or not isinstance(a, dict) or set(a) != {
+                'need','good','units','received','day','principal','interest','end','lender','status','repaid'}:
+            return False
+        allowed = {'FOOD': ('grain','produce','meals','fish','meat'), 'REPAIR': ('stone','timber'),
+                   'ROAD': ('ingots','stone','create_parts'), 'TOOLS': ('tools',)}
+        return (isinstance(a['need'], str) and a['good'] in allowed.get(a['need'], ())
+                and count(a['units'],12) and count(a['received'],a['units']*1000) and a['received'] > 0
+                and count(a['day'],day) and count(a['end'],day+7) and a['end']==a['day']+7
+                and count(a['principal'],10**6) and count(a['interest'],a['principal']) and a['interest'] > 0
+                and count(a['lender'],999999999) and count(a['repaid'],a['principal']+a['interest'])
+                and ((a['status']=='FUNDED' and a['repaid']==0 and a['end']>day)
+                     or (a['end']<=day and a['status']==('REPAID' if a['repaid']==a['principal']+a['interest'] else 'DEFAULT'))))
 
     def desk(f):
         if 'desk' not in f:
@@ -142,14 +165,14 @@ def filings(town, day, goods):
         return
     seen = set()
     for f in rows[:64]:
-        if not isinstance(f, dict) or set(f) - {'basket','desk'} != set(FIGURES) | {
+        if not isinstance(f, dict) or set(f) - {'basket','desk','project'} != set(FIGURES) | {
                 'id', 'kind', 'news', 'newsDay', 'failed', 'common', 'preferred', 'terms'}:
             continue
         if (price(f['id']) and f['id'] <= 999999999 and f['id'] not in seen
                 and isinstance(f['kind'], str) and f['kind'] in CHARTERS and (f['id'] == 1) == (f['kind'] == 'HOARD')
                 and isinstance(f['news'], str) and f['news'] in NOTICES and count(f['newsDay'], day)
                 and type(f['failed']) is bool and all(count(f[k]) for k in FIGURES)
-                and desk(f) and basket(f) and quote(f['common'], 10) and quote(f['preferred'], 4)
+                and project_notice(f) and desk(f) and basket(f) and quote(f['common'], 10) and quote(f['preferred'], 4)
                 and isinstance(f['terms'], list) and len(f['terms']) <= 12 and all(map(term, f['terms']))):
             seen.add(f['id'])
             yield f

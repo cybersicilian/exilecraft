@@ -12,6 +12,8 @@ public final class MarketDay {
     public record Conditions(long day,long safety,boolean storm,boolean shut,int roads,long salt) {}
     public final Map<String,Long> stock=new TreeMap<>(), prices=new TreeMap<>(), purses=new TreeMap<>();
     public final List<Resident> people=new ArrayList<>();
+    public final Set<String> onDuty=new HashSet<>();
+    public boolean shortage;
     public long treasury;
     public boolean local;
     private final Exchange b;
@@ -34,10 +36,11 @@ public final class MarketDay {
         }
         for(Order o:List.copyOf(b.orders.values())) if(c.day-o.day()>=7 && !o.who().startsWith("f"))
             b.cancel(o.who(),o.id());
-        if(local && treasury<5 && b.deals.size()<220 && b.deals.values().stream().noneMatch(d->d.writer().equals(TOWN)))
+        if(local && !shortage && b.projects.barredUntil<=b.day && treasury<5 && b.deals.size()<220 && b.deals.values().stream().noneMatch(d->d.writer().equals(TOWN)))
             offer(b,TOWN,Kind.SOVEREIGN,CASH,1,10,1,6);
         int active=0;
         for(Resident p:people) if(p.fed && active++<24) invest(p,c);
+        var candidates=people.stream().filter(p->p.fed&&!onDuty.contains(p.id)).toList();
         int crew=0;
         for(Firm f:List.copyOf(b.firms.values())) {
             if(f.failed) continue;
@@ -49,11 +52,26 @@ public final class MarketDay {
                     }
                 }
                 default -> {
-                    if(crew<people.size()) operate(f,people.get(crew++),c);
+                    if(crew<candidates.size()) operate(f,candidates.get(crew++),c);
                 }
             }
         }
         settle(b);
+        // Return wages and sale proceeds even when the worker is hungry or no longer investing.
+        if(local) for(var p:people) {
+            b.projects.mandates.remove(p.id);
+            long retained=0;
+            if(shortage && p.fed && p.mood>45 && p.regard>=0 && b.projects.eligible(b)
+                    && b.projects.mandates.size()<128 && b.cash(p.id)>1) {
+                retained=min(12,b.cash(p.id)/2);
+                b.projects.authorize(b,p.id,retained);
+            }
+            long back=b.cash(p.id)-retained;
+            if(back>0) {
+                b.change(p.id,CASH,-back);
+                purses.merge(p.id,back,Math::addExact);
+            }
+        }
         for(Firm f:b.firms.values()) if(!f.failed && !f.retain && b.day%5==0) b.dividend(f);
         treasury=local?b.cash(TOWN):0;
         b.change(TOWN,CASH,-treasury);
@@ -98,14 +116,19 @@ public final class MarketDay {
             b.found(p.id,kind,2,Banking.counter(b,p.id).id);
         }
         if(b.orders.size()<=490) place(p,c,risk);
-        if(local && b.cash(p.id)>0) {
-            long back=b.cash(p.id);
-            b.change(p.id,CASH,-back);
-            purses.merge(p.id,back,Math::addExact);
-        }
+
     }
 
     private void place(Resident p,Conditions c,int risk) {
+        for(var entry:List.copyOf(b.resale.entrySet())) {
+            Deal bond=b.deals.get(entry.getKey());
+            long price=entry.getValue();
+            if(bond.end()<=b.day || price>b.cash(p.id)/2 || p.id.equals(bond.holder()) ||
+                    price>=bond.face()+bond.fee() || p.mood<50) continue;
+            boolean solvent=bond.writer().equals(TOWN)?b.cash(TOWN)>=due(b,TOWN):
+                    b.cash(bond.writer())>=due(b,bond.writer());
+            if(solvent || risk>32 && price<=bond.face()/2) { purchase(b,p.id,bond); return; }
+        }
         if(p.mood>60 && risk<20 && b.cash(p.id)>=8) {
             Deal savings=Banking.savings(b,b.cash(p.id));
             if(savings!=null) take(b,p.id,savings);
@@ -142,6 +165,13 @@ public final class MarketDay {
             f.director=stressed || b.day%2==0?"Vellum":"Tithe";
             f.reserve=f.director.equals("Vellum")?6:2;
         }
+        if(isBank(b,who) && Banking.liquid(b,f)<3) {
+            for(Deal held:b.deals.values()) if(held.holder().equals(who) && held.end()>b.day &&
+                    (held.kind()==Kind.BOND || held.kind()==Kind.SOVEREIGN) && !b.resale.containsKey(held.id())) {
+                b.resale.put(held.id(),min(1_000_000L,max(1,held.face()*9/10)));
+                break;
+            }
+        }
         if(Banking.liquid(b,f)<1 || b.deals.size()>=230 || b.orders.size()>=490) return;
         if(f.kind==Trade.INSURER || f.kind==Trade.HOARD) {
             if(Banking.liquid(b,f)>=4 && b.deals.values().stream().noneMatch(d->d.writer().equals(who)&&d.kind()==Kind.POLICY))
@@ -172,7 +202,7 @@ public final class MarketDay {
 
     private void operate(Firm f,Resident worker,Conditions c) {
         String who=f.key();
-        if(c.shut || !worker.fed) return;
+        if(c.shut || !worker.fed || shortage && f.kind==Trade.VENTURE) return;
         String input=switch(f.kind) {
             case VENTURE -> "grain";
             case WORKSHOP -> "timber";

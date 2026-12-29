@@ -33,6 +33,9 @@ public final class Settlement {
     /** A migrant leaves at most every this many days. */
     public static final int MIGRATION_EVERY_DAYS = 3;
 
+    private final Set<UUID> workedToday=new HashSet<>();
+    public boolean workedToday(UUID person) { return workedToday.contains(person); }
+
     public final UUID id;
     public String name;
     public final Market market;
@@ -268,6 +271,7 @@ public final class Settlement {
         // A town the economy's database runs (docs/economy.md § What runs where) makes, eats, buys and pays there:
         // here it only reads how fed its people are, for their needs, and leaves its stores to the simulation.
         boolean simulated = SIMULATED.test(this);
+        workedToday.clear();
         if (!simulated) spoil(goods);
         Map<String, Double> produced = simulated ? Map.of() : produce(goods, professions);
         Map<String, Double> stores = simulated ? Map.copyOf(market.stockView()) : Map.of();
@@ -373,6 +377,7 @@ public final class Settlement {
             for (Map.Entry<String, Double> in : job.inputs().entrySet()) {
                 market.addStock(in.getKey(), -amount * in.getValue());
             }
+            workedToday.add(p.id);
             p.addXp(job.skill(), Math.round(amount * 10));
             amount *= work.getValue(); // the land's yield this month: the work is the same, the harvest is not
             if (amount <= 0) {

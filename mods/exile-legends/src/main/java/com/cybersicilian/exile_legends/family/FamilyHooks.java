@@ -122,6 +122,15 @@ public final class FamilyHooks implements TownEvents.Listener {
     public void died(Settlement town, Townsperson person, String how) {
         Towns.server().ifPresent(server -> {
             FamilyData data = FamilyData.get(server);
+            var tree=data.tree;
+            // Surviving spouse, then oldest living child, parents and siblings. Stable tie on UUID.
+            var heir=java.util.stream.Stream.of(tree.spouse(person.id).stream(), tree.children(person.id).stream(),
+                    tree.parents(person.id).stream(), tree.siblings(person.id).stream())
+                .map(group->group.filter(id->!id.equals(person.id)).map(tree::get).flatMap(Optional::stream)
+                    .filter(FamilyTree.Member::alive)
+                    .min(java.util.Comparator.comparingLong((FamilyTree.Member m)->m.born).thenComparing(m->m.id)))
+                .flatMap(Optional::stream).findFirst();
+            SettlementData.get(server).settleInvestor(person.id,heir.map(m->m.id).orElse(null),heir.map(m->m.player).orElse(false));
             data.tree.died(person.id, Towns.day(server)); // a child on the way is still born
             data.setDirty();
         });

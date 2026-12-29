@@ -37,6 +37,7 @@ final class Receivers {
                     sell(b,f,balance(all));
                     if(b.cash(borrower)<balance(today)) {
                         receiver=true;
+                        b.resale.keySet().removeIf(i->b.deals.get(i).holder().equals(borrower));
                         f.missed=incrementExact(f.missed);
                         f.failed=f.id!=1;
                         f.report(f.failed?News.LIQUIDATED:News.RUN,b.day);
@@ -71,12 +72,14 @@ final class Receivers {
             long paid=target-allocated;
             allocated=target;
             b.pay(borrower,d.holder(),paid);
+            b.projects.clear(b,d,paid);
             long interest=max(0,paid-d.face());
-            income(b,d.holder(),interest);
+            long gain=paid-b.basis.getOrDefault(d.id(),d.face());
+            if(gain>0) income(b,d.holder(),gain);
+            if(gain<0) expense(b,d.holder(),-gain);
             expense(b,borrower,interest);
             if(paid<owed) {
                 b.release(lock(d.id()),d.holder());
-                expense(b,d.holder(),max(0,d.face()-paid));
                 if(d.holder().startsWith("f")) b.firms.get(Integer.parseInt(d.holder().substring(1))).report(News.DEFAULT,b.day);
             }
             finish(b,d);

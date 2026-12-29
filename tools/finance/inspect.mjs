@@ -15,6 +15,19 @@ try {
     await p.goto(site+'/economy',{waitUntil:"domcontentloaded"});
     await p.locator('#capital').click();
     assert.equal(await p.locator('#filings details:visible').count(),3);
+    if(process.env.WORKS){
+      await p.locator('[name=book]').selectOption('Works');
+      const projects=p.locator('#worksList .project[data-market]:visible');
+      assert.equal(await projects.count(),1);
+      assert.match(await projects.innerText(),/Food Relief/);
+      assert.match(await projects.innerText(),/2.55/);
+      assert.match(await projects.innerText(),/Private subscription/);
+      if(out&&width!==320)await p.screenshot({path:out+'/works-'+width+'.png',fullPage:true});
+      assert(await p.evaluate(()=>document.body.scrollWidth<=innerWidth&&document.querySelector('#filings').scrollWidth<=document.querySelector('#filings').clientWidth+1));
+      assert.deepEqual(errors,[]);
+      await p.close();
+      continue;
+    }
     await p.locator('#filings summary').nth(1).click();
     assert.equal(await p.locator('#filings details[open]').count(),1);
     if(out&&width!==320&&!process.env.CHAIN)await p.screenshot({path:out+'/finance-'+width+'.png',fullPage:true});

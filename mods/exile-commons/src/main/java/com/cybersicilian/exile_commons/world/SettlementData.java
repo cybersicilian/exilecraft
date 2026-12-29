@@ -228,6 +228,20 @@ public final class SettlementData extends SavedData {
         return markerShops.get(level.getServer().getTickCount(), town, t -> TownShops.keepers(level, t));
     }
 
+    /** A death notice is authoritative. A resident missing after a migration is not dead. */
+    public void settleInvestor(UUID deceased, UUID heir, boolean player) {
+        String from="n"+deceased, to=heir==null?"treasury":(player?"p":"n")+heir;
+        var staged=new HashMap<Town,com.cybersicilian.exile_commons.finance.Exchange>();
+        for(Town town:towns.values()) if(town.finance.hasEstate(from)) {
+            var draft=town.finance.draft();
+            draft.inherit(from,to);
+            if(draft.census()!=town.finance.census()) throw new IllegalStateException("Unbalanced estate");
+            staged.put(town,draft);
+        }
+        staged.forEach((t,b)->t.finance=b);
+        if(!staged.isEmpty()) setDirty();
+    }
+
     private void rosterChanged() {
         residents = null;
         markerShops.clear();

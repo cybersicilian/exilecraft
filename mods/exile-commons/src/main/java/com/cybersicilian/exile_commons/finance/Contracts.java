@@ -67,11 +67,11 @@ final class Contracts {
                     }
                     default -> throw new IllegalArgumentException("Settles at maturity");
                 }
-                b.release(escrow,who); b.deals.remove(d.id); b.invited.remove(d.id); b.calls.remove(d.id);
+                b.release(escrow,who); remove(b,d);
             }
             case "return" -> {
                 require(d.holder.equals(who)&&d.kind==Kind.SHORT,"Borrower only");
-                b.send(who,d.writer,d.asset,d.units); b.release(escrow,who); b.deals.remove(d.id); b.invited.remove(d.id); b.calls.remove(d.id);
+                b.send(who,d.writer,d.asset,d.units); b.release(escrow,who); remove(b,d);
             }
             case "margin" -> {
                 require(d.holder.equals(who)&&(d.kind==Kind.SHORT || d.kind==Kind.FUTURE) && a.length==3,"margin deed beads");
@@ -80,10 +80,21 @@ final class Contracts {
                 b.pay(who,escrow,topUp);
                 if(margin(b,d)==0) b.calls.remove(d.id);
             }
+            case "list","unlist" -> {
+                require(who.equals(d.holder) && (d.kind==Kind.BOND || d.kind==Kind.SOVEREIGN || d.kind==Kind.CONVERTIBLE),
+                        "Only the holder may list a corporate, convertible or treasury bond");
+                if(a[0].equals("list")) {
+                    require(a.length==3,"list deed total-price");
+                    b.resale.put(d.id,number(a[2]));
+                } else require(b.resale.remove(d.id)!=null,"Not listed");
+            }
+            case "purchase" -> purchase(b,who,d);
             case "assign" -> {
                 require(d.holder.equals(who)&&d.debt() && a.length==3,"Only lenders can assign a debt to a charter");
                 String to=b.firm((int)number(a[2])).key();
                 require(!to.equals(d.writer),"Cannot assign to borrower");
+                require(!to.equals(who),"Choose a different holder");
+                b.resale.remove(d.id);
                 b.deals.put(d.id,d.sign(to,d.opened));
             }
             default -> throw new IllegalArgumentException("Unknown instruction");
@@ -123,7 +134,6 @@ final class Contracts {
         require(!d.live()&&!who.equals(d.writer)&&d.end>b.day,"Unavailable deed");
         String escrow=lock(d.id);
         require(b.invited.getOrDefault(d.id,who).equals(who),"Private forward");
-        b.invited.remove(d.id);
         if(d.debt()) b.pay(who,d.writer,d.face());
         else {
             if(d.kind==Kind.POLICY) require(who.startsWith("f")&&b.firm(Integer.parseInt(who.substring(1))).kind==Trade.VENTURE,"Expedition cover only");
@@ -148,9 +158,26 @@ final class Contracts {
     static void expense(Exchange b,String who,long n) {
         if(who.startsWith("f")) { Firm f=b.firms.get(Integer.parseInt(who.substring(1))); f.fees=addExact(f.fees,n); }
     }
+    static void purchase(Exchange b,String who,Deal d) {
+        Long ask=b.resale.get(d.id);
+        require(ask!=null && d.end>b.day && d.live() && !d.writer.equals(who) && !d.holder.equals(who),
+                "Choose another holder’s live listing");
+        b.pay(who,d.holder,ask);
+        long gain=ask-b.basis.getOrDefault(d.id,d.face());
+        if(gain>0) income(b,d.holder,gain);
+        if(gain<0) expense(b,d.holder,-gain);
+        b.basis.put(d.id,ask);
+        b.lastSale.put(d.id,b.day);
+        b.resale.remove(d.id);
+        b.deals.put(d.id,d.sign(who,d.opened));
+    }
+    static void remove(Exchange b,Deal d) {
+        b.deals.remove(d.id); b.invited.remove(d.id); b.calls.remove(d.id);
+        b.resale.remove(d.id); b.basis.remove(d.id); b.lastSale.remove(d.id);
+    }
     static void finish(Exchange b,Deal d) {
         b.release(lock(d.id),d.writer);
-        b.deals.remove(d.id); b.invited.remove(d.id); b.calls.remove(d.id);
+        remove(b,d);
     }
     static long margin(Exchange b,Deal d) {
         if(d.kind==Kind.FUTURE) {
@@ -164,7 +191,11 @@ final class Contracts {
     static void settle(Exchange b) {
         for(Deal d:List.copyOf(b.deals.values())) {
             String w=d.writer,h=d.holder,e=lock(d.id);
-            if(d.live() && w.equals(h)) { finish(b,d); continue; }
+            if(d.live() && w.equals(h)) {
+                b.projects.clear(b,d,0);
+                finish(b,d);
+                continue;
+            }
             if(d.end>b.day) {
                 if(!d.live() || d.kind!=Kind.SHORT && d.kind!=Kind.FUTURE) continue;
                 if(margin(b,d)==0) { b.calls.remove(d.id); continue; }

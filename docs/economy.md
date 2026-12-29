@@ -465,6 +465,8 @@ Put beads into your character's town account at the desk first. Use the followin
 | `forward 2 ore 1 4 1 7` | Invite only charter 2 to buy one ore at four beads with a one-bead fee in seven days. Its director uses `manage 2 take N` with the deed number. |
 | `take 9`, `exercise 9`, `close 9` | Accept, exercise before dawn on the expiry date or withdraw an unsigned offer. A credit draw takes a beneficiary charter number after the deed. |
 | `return 9`, `margin 9 2`, `assign 9 3` | Return borrowed shares, add margin, or give a loan claim to a charter. |
+| `list 9 8`, `unlist 9`, `purchase 9` | Offer a held bond for eight beads, withdraw the offer or buy an available claim. Payment goes to the current lender. The borrower still owes the original sum at maturity. |
+| `subscribe 10`, `unsubscribe now` | Authorise a single public works loan from the local vault up to ten beads or revoke the instruction before allocation. Cash stays spendable until a loan is made. |
 | `will Ada` | Name another created sleeper on your register. The estate includes debts and outstanding orders. It passes at a finance dawn after the character leaves the register. |
 | `relief 10`, `rumour 20` | Give to the treasury or circulate an ore price. Publication costs two beads. A false circular risks a fine of six more. |
 
@@ -474,6 +476,12 @@ Put beads into your character's town account at the desk first. Use the followin
 
 **Banking.** A desk lists its missed payments, cash available for operations and the share of longer debts it keeps in reserve. The whole of today’s and tomorrow’s payments comes first. Vellum keeps more cash than Tithe. The cooperative offers more interest for a week’s deposit and keeps a larger cushion than a private bank. Depositors can lose money. A bank assessing pledged shares considers the issuer’s available cash and outside bids. A splendid asking price has yet to repay a loan.
 
+**Public Works.** Towns can borrow for food, housing repairs, road supplies and missing tools. Residents can put spare wages to work. The Eternal Hoard and rival lenders compare the request with their reserves. A subscription promises five percent for seven days, rounded up to a whole bead. The town can default. “Our bridge bonds are backed by the full faith and credit of both riverbanks.” — Tithe
+
+The buyer first checks local merchant stock. A courier or a funded branch must bring a price before the lender will send money down a road. Ordinary loads go first. Keep orders, embargoes, tolls and cargo losses apply. Materials reach the town stores, where builders and road gangs can use them. An unpaid public works loan closes new public borrowing for fourteen days.
+
+**Family Estates.** The family register passes a deceased resident’s financial holdings, signed debts, orders and directorships to a surviving spouse, then a living child, parent or sibling. Where nobody qualifies, the town takes the estate. A standing instruction to make new loans ends on death.
+
 **Receivership.** A charter short of cash cancels orders and unsigned offers and sells investments to actual bidders. If it still cannot pay, all its loans fall due. Secured lenders rank ahead of depositors, then bondholders. Claims at the same rank share the available cash proportionally. The spirits call this “everyone getting their fair share of very little.”
 
-**Public Reports.** Economy Explorer → Finance shows only visible markets. The register numbers are local to each market. A missing bid or last price appears as a dash. Market capitalisation requires a recorded trade in every issued class. Choose Option Chains, Bonds and Loans or All Contracts to compare terms across markets. The promised interest covers the whole term. Funds and Indices shows reported positions. The equity basket requires recent trades for all its shares. You keep your personal portfolio in game.
+**Public Reports.** Economy Explorer → Finance shows only visible markets. The register numbers are local to each market. A missing bid or last price appears as a dash. Market capitalisation requires a recorded trade in every issued class. Public Works shows the latest delivery, lender and repayment for a town. Bonds and Loans shows the return at the asking price if the borrower pays in full. Choose Option Chains, Bonds and Loans or All Contracts to compare terms across markets. The promised interest covers the whole term. Funds and Indices shows reported positions. The equity basket requires recent trades for all its shares. You keep your personal portfolio in game.

@@ -24,6 +24,25 @@ class MarketTest(unittest.TestCase):
                          x=-16, z=0, treasury=1234, people=['private'], market=[self.item])
         self.raw = dict(version=1, day=12, towns=[self.town], world='private')
 
+    def test_public_works(self):
+        notice = dict(need="FOOD",good="grain",units=4,received=3400,day=6,principal=9,
+                      interest=1,end=13,lender=0,status="FUNDED",repaid=0)
+        q = dict(issued=0,bid=0,ask=0,depth=0,tape=[])
+        f = dict(id=1,kind="HOARD",cash=1,reserve=2,income=0,wages=0,inputs=0,fees=0,debt=0,
+                 dividends=0,newsDay=1,news="CHARTER",failed=False,common=q,preferred=q,terms=[],project=notice)
+        self.town["filings"]=[f]
+        self.assertEqual(project(self.raw,self.report,{})["finance"][0]["project"],notice)
+        for bad in [dict(good="ore"),dict(origin="secret"),dict(status="REPAID"),dict(lender=True),
+                    dict(need=[]),dict(interest=0),dict(received=4001),dict(day=14),dict(repaid=4)]:
+            self.town["filings"]=[f | dict(project=notice | bad)]
+            self.assertNotIn("finance",project(self.raw,self.report,{}))
+        self.raw["day"]=13
+        for status,amount in [("REPAID",10),("DEFAULT",2)]:
+            self.town["filings"]=[f | dict(project=notice | dict(status=status,repaid=amount))]
+            self.assertEqual(project(self.raw,self.report,{})["finance"][0]["project"]["repaid"],amount)
+        self.town['x']=-15
+        self.assertNotIn("finance",project(self.raw,self.report,{}))
+
     def test_charter_privacy(self):
         q = dict(issued=0, bid=0, ask=0, depth=0, tape=[])
         f = dict(id=1, kind="HOARD", cash=9, reserve=2, income=2, wages=0, inputs=0, fees=0, debt=0,

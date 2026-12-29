@@ -24,7 +24,7 @@ export function validFinance(e,{list,row,integer}){
     integer(q.depth,0,max)&&amount(q.bid)&&amount(q.ask)&&list(q.tape,7,p=>Array.isArray(p)&&p.length===4&&
       integer(p[0],0,e.day)&&integer(p[1],1,1e12)&&integer(p[2],1,max)&&integer(p[3],0,1));
   return list(e.finance,96,f=>{
-    if(!row(f,["market","id","kind","news","newsDay","failed","common","preferred","terms",...(f&&Object.hasOwn(f,"desk")?["desk"]:[]),...(f&&Object.hasOwn(f,"basket")?["basket"]:[]),...figures])||
+    if(!row(f,["market","id","kind","news","newsDay","failed","common","preferred","terms",...(f&&Object.hasOwn(f,"project")?["project"]:[]),...(f&&Object.hasOwn(f,"desk")?["desk"]:[]),...(f&&Object.hasOwn(f,"basket")?["basket"]:[]),...figures])||
        !integer(f.market,0,e.markets.length-1)||!integer(f.id,1,999999999))return false;
     const key=f.market+"-"+f.id;
     if(keys.has(key))return false;
@@ -32,6 +32,15 @@ export function validFinance(e,{list,row,integer}){
     if(Object.hasOwn(f,"desk")&&(!["HOARD","BANK","COOP","BROKER","EXCHANGE"].includes(f.kind)||
        !Array.isArray(f.desk)||f.desk.length!==3||!amount(f.desk[0])||!integer(f.desk[1],0,100)||
        !amount(f.desk[2])||f.desk[2]>f.cash))return false;
+    if(Object.hasOwn(f,"project")){
+      const a=f.project;
+      if(f.kind!=="HOARD"||!row(a,["need","good","units","received","day","principal","interest","end","lender","status","repaid"])||
+          typeof a.need!=="string"||!Object.hasOwn(causes,a.need)||!causes[a.need].goods.includes(a.good)||
+          !integer(a.units,1,12)||!integer(a.received,1,a.units*1000)||!integer(a.day,0,e.day)||a.end!==a.day+7||
+          !integer(a.principal,1,1e6)||!integer(a.interest,1,a.principal)||!integer(a.lender,0,999999999)||
+          !integer(a.repaid,0,a.principal+a.interest))return false;
+      if(a.end>e.day?a.status!=="FUNDED"||a.repaid!==0:a.status!==(a.repaid===a.principal+a.interest?"REPAID":"DEFAULT"))return false;
+    }
     const holdings=new Set();
     if(Object.hasOwn(f,"basket")&&(!["INDEX","FUND"].includes(f.kind)||!list(f.basket,63,lot=>{
       if(!Array.isArray(lot)||lot.length!==3)return false;
@@ -43,8 +52,10 @@ export function validFinance(e,{list,row,integer}){
     return typeof f.kind==="string"&&Object.hasOwn(names,f.kind)&&(f.kind==="HOARD")===(f.id===1)&&
       typeof f.news==="string"&&Object.hasOwn(news,f.news)&&integer(f.newsDay,0,e.day)&&typeof f.failed==="boolean"&&
       figures.every(k=>amount(f[k]))&&quote(f.common,10)&&quote(f.preferred,4)&&list(f.terms,12,t=>{
-        if(!Array.isArray(t)||t.length!==7)return false;
-        const [kind,asset,size,price,fee,end,live]=t;
+        if(!Array.isArray(t)||![7,10].includes(t.length))return false;
+        const [kind,asset,size,price,fee,end,live,ask,paid,when]=t;
+        if(t.length===10&&(!["BOND","SOVEREIGN","CONVERTIBLE"].includes(kind)||!live||
+           !integer(ask,0,1e6)||!integer(paid,0,1e6)||!integer(when,0,e.day)||!(ask||paid)||(!paid&&when)))return false;
         return kinds.includes(kind)&&typeof asset==="string"&&(asset==="beads"||/^[cp][1-9][0-9]{0,8}$/.test(asset)||
           e.markets[f.market].quotes.some(q=>q[0]===asset))&&[size,price,fee].every(n=>integer(n,1,1e6))&&
           integer(end,e.day+1,e.day+120)&&typeof live==="boolean";
@@ -52,10 +63,14 @@ export function validFinance(e,{list,row,integer}){
   });
 }
 const fmt=n=>n.toLocaleString("en-US"),label=s=>s[0]+s.slice(1).toLowerCase();
-function terms([kind,asset,n,price,fee,end,live]){
+function resale(ask,paid,when,due){
+  const listing=ask?"Ask "+fmt(ask)+" · "+(100*(due-ask)/ask).toFixed(2)+"% to maturity if paid":"";
+  return [listing,paid?"Last transfer "+fmt(paid)+" · Day "+fmt(when):""].filter(Boolean).join(" · ");
+}
+function terms([kind,asset,n,price,fee,end,live,ask,paid,when]){
   const debt=["BOND","SOVEREIGN","LOAN","MORTGAGE","SAVINGS","CONVERTIBLE"].includes(kind);
   const rate=debt?" · "+(100*fee/(n*price)).toFixed(1)+"% promised over term":"";
-  return `<li><b>${label(kind)}</b> · ${asset} × ${fmt(n)} @ ${fmt(price)} · ${debt?"interest":"fee"} ${fmt(fee)}${rate} · due day ${end} · ${live?"Signed":"Offered"}</li>`;
+  return `<li><b>${label(kind)}</b> · ${asset} × ${fmt(n)} @ ${fmt(price)} · ${debt?"interest":"fee"} ${fmt(fee)}${rate} · due day ${end} · ${live?"Signed":"Offered"} ${resale(ask,paid,when,n*price+fee)}</li>`;
 }
 function tape(q,day){
   return q.tape.length?q.tape.map(([d,p,n,i])=>`<li>Day ${d} · ${n} × ${fmt(p)} · ${i?"Issue":"Resale"}${day-d>2?" · stale":""}</li>`).join(""):"<li>No recorded trades</li>";
@@ -64,20 +79,20 @@ function tape(q,day){
 function instruments(filings,markets){
   const batches=new Map();
   for(const f of filings)for(const t of f.terms){
-    const [kind,asset,n,price,fee,end,live]=t;
+    const [kind,asset,n,price,fee,end,live,ask,paid,when]=t;
     const group=["CALL","PUT"].includes(kind)?"Options":
       ["BOND","SOVEREIGN","LOAN","CONVERTIBLE","MORTGAGE","SAVINGS"].includes(kind)?"Credit":
       ["FUTURE","FORWARD","SWAP"].includes(kind)?"Commodities":"Other";
     const market=markets.get(f.market);
     const key=[group,f.market,asset,end,price].join("/");
     const batch=batches.get(key)||{group,market,asset,end,price,items:[]};
-    batch.items.push({f,kind,n,fee,live});
+    batch.items.push({f,kind,n,fee,live,ask,paid,when});
     batches.set(key,batch);
   }
   const output=[];
   for(const {group,market,asset,end,price,items} of [...batches.values()].sort((a,b)=>
       a.market.localeCompare(b.market)||a.asset.localeCompare(b.asset)||a.end-b.end||a.price-b.price)){
-    for(const {f,kind,n,fee,live} of items.sort((a,b)=>a.kind.localeCompare(b.kind)||a.fee-b.fee)){
+    for(const {f,kind,n,fee,live,ask,paid,when} of items.sort((a,b)=>a.kind.localeCompare(b.kind)||a.fee-b.fee)){
       const rate=group==="Credit"?`<small>${(100*fee/(n*price)).toFixed(2)}% promised for term</small>`:"";
       const issuer=kind==="SOVEREIGN"?"Town Treasury":names[f.kind]+(f.id===1?"":" №"+f.id);
       const title=/^[cp][0-9]+$/.test(asset)?(asset[0]==="c"?"Common №":"Preferred №")+asset.slice(1):asset.replaceAll("_"," ");
@@ -87,7 +102,7 @@ function instruments(filings,markets){
         <span role="cell"><i>Units </i>${fmt(n)}</span>
         <span role="cell"><i>${group==="Options"?"Strike":"Price"} </i>${fmt(price)}</span>
         <span role="cell"><i>${group==="Credit"?"Interest":"Fee"} </i>${fmt(fee)}${rate}</span>
-        <span role="cell">${live?"◆ Signed":"◇ Offered"}</span></div>`);
+        <span role="cell">${live?"◆ Signed":"◇ Offered"}<small>${resale(ask,paid,when,n*price+fee)}</small></span></div>`);
     }
   }
   return `<div id="contracts" role="table" aria-label="Contract terms in garnet beads" hidden>
@@ -101,7 +116,7 @@ export function filingFilters(){
     <option value="Credit">Bonds and Loans</option><option value="Commodities">Commodity Contracts</option>
     <option value="Other">Insurance, Shorts and Letters</option><option value="All">All Contracts</option>
     <option value="Funds">Funds and Indices</option><option value="Banks">Financial Institutions</option>
-    <option value="News">Latest Notices</option></select>`;
+    <option value="Works">Public Works</option><option value="News">Latest Notices</option></select>`;
 }
 
 function filterFilings(form,term){
@@ -109,13 +124,16 @@ function filterFilings(form,term){
   const contracts=["All","Credit","Commodities","Options","Other"].includes(group);
   const section=document.querySelector("#filings"),news=group==="News";
   section.classList.toggle("notices",news);
+  section.classList.toggle("works",group==="Works");
   section.querySelector("#contracts").hidden=!contracts;
-  section.querySelector(".ruling").hidden=contracts;
+  section.querySelector("#worksList").hidden=group!=="Works";
+  section.querySelector(".ruling").hidden=contracts||group==="Works";
+  section.querySelector(".totals").hidden=group==="Works";
   let count=0;
-  for(const row of section.querySelectorAll("details,.contract[data-market]")){
+  for(const row of section.querySelectorAll("details,.contract[data-market],.project[data-market]")){
     const match=(market===""||market===row.dataset.market)&&row.textContent.toLowerCase().includes(term);
     const sector=row.dataset.sector;
-    const view=contracts?!!row.dataset.group&&(group==="All"||group===row.dataset.group):
+    const view=group==="Works"?row.dataset.project==="1":contracts?!!row.dataset.group&&(group==="All"||group===row.dataset.group):
       !!sector&&(news||!group||group==="Funds"&&["FUND","INDEX"].includes(sector)||
         group==="Banks"&&["HOARD","BANK","COOP","INSURER","BROKER","EXCHANGE"].includes(sector));
     row.hidden=!(match&&view);
@@ -127,6 +145,11 @@ function filterFilings(form,term){
   none.hidden=count>0;
   none.textContent=contracts?"No matching public contracts. Change the view or clear the filters.":none.dataset.message;
   if(contracts)document.querySelector("#hint").textContent="Grouped by market, asset and expiry. Prices are per unit. Fees cover the whole deed. A filing may list a third party’s offer on its shares. Offered terms can expire unsigned.";
+  if(group==="Works"){
+    document.querySelector("#hint").textContent="Latest town borrowing for food, repairs, roads and tools. Quantities show what arrived after losses.";
+    none.textContent="No public works filed for these markets.";
+    document.querySelector("#count").textContent=count+(count===1?" project":" projects");
+  }
   if(news)document.querySelector("#hint").textContent="The latest filed event for each visible charter, newest first.";
   const list=section.querySelector(".charters");
   const details=Array.from(list.children).sort((a,b)=>news?Number(b.dataset.day)-Number(a.dataset.day)||a.dataset.rank-b.dataset.rank:a.dataset.rank-b.dataset.rank);
@@ -138,6 +161,49 @@ function filterFilings(form,term){
 }
 export const filingClient=filterFilings.toString();
 
+
+const causes={
+  FOOD:{title:"Food Relief",goods:["grain","produce","meals","fish","meat"]},
+  ROAD:{title:"Road Materials",goods:["stone","ingots","create_parts"]},
+  REPAIR:{title:"Housing Materials",goods:["stone","timber"]},
+  TOOLS:{title:"Tool Shortage",goods:["tools"]}
+};
+function publicWorks(f,filings,market){
+  const a=f.project;
+  if(!a)return "";
+  const lender=filings.find(x=>x.market===f.market&&x.id===a.lender);
+  const source=!a.lender?"Private subscription":lender?names[lender.kind]+" №"+lender.id:"Local institution";
+  const due=a.principal+a.interest;
+  return `<p><b>${causes[a.need].title} · Day ${fmt(a.day)}</b><br>
+    ${fmt(a.received/1000)} of ${a.units} ${a.good.replaceAll("_"," ")} reached the stores.
+    ${source} advanced ${fmt(a.principal)} beads. ${fmt(due)} due on day ${fmt(a.end)}.
+    ${a.status==="DEFAULT"?`Default · recovered ${fmt(a.repaid)}. “We are assured the mayor’s intentions were excellent.”`:
+      a.status==="REPAID"?"Repaid in full.":"Repayment pending."}
+    <a href="?view=routes&amp;market=${encodeURIComponent(market)}">Local Routes ↗</a></p>`;
+}
+
+
+function worksTable(filings,markets){
+  const rows=filings.filter(f=>f.project).sort((a,b)=>b.project.day-a.project.day);
+  return `<div id="worksList" role="table" aria-label="Public Works" hidden>
+    <div role="row" class="project headers">${["Project / Market","Delivered","Lender","Due","Status"].map(h=>`<b role="columnheader">${h}</b>`).join("")}</div>
+    ${rows.map(f=>{
+      const a=f.project,market=markets.get(f.market);
+      const institution=filings.find(x=>x.market===f.market&&x.id===a.lender);
+      const lender=a.lender?institution?names[institution.kind]+" №"+a.lender:"Local institution":"Private subscription";
+      const result=a.status==="REPAID"?"✓ Repaid":a.status==="DEFAULT"?"! Default":"◷ Open";
+      return `<div role="row" data-project="1" class="project" data-market="${market}">
+        <span role="cell"><b>${causes[a.need].title}</b> · Day ${fmt(a.day)}
+          <small>${market}</small><a href="?view=routes&amp;market=${encodeURIComponent(market)}">Local Routes ↗</a></span>
+        <span role="cell"><i>Delivered</i>${fmt(a.received/1000)} / ${fmt(a.units)}
+          <small>${a.good.replaceAll("_"," ")}</small></span>
+        <span role="cell"><i>Lender</i>${lender}<small>${fmt(a.principal)} advanced</small></span>
+        <span role="cell"><i>Due</i>${fmt(a.principal+a.interest)} beads<small>Day ${fmt(a.end)}</small></span>
+        <span role="cell"><b>${result}</b><small>${fmt(a.repaid)} repaid</small></span>
+      </div>`;
+    }).join("")}
+  </div>`;
+}
 
 function fundReport(f,filings,day){
   if(!f.basket)return "";
@@ -169,7 +235,7 @@ function filing(f,day,market,rank,filings){
     <span>${q.bid||"—"} / ${q.ask||"—"}<small>${q.depth?q.depth+" at first ask":"No offer"}</small></span>
     <span class="earn"><span class="compact">Net </span>${fmt(profit)}<small>${fmt(f.dividends)} paid</small></span>
     <span class="dispatch">${news[f.news]}<small>Day ${f.newsDay}</small></span></summary>
-   <div class="report"><p class="mobileNews">Day ${f.newsDay} · ${news[f.news]}</p>
+   <div class="report">${publicWorks(f,filings,market)}<p class="mobileNews">Day ${f.newsDay} · ${news[f.news]}</p>
    ${f.kind==="VENTURE"?"<p>Your claim survives the death of the expedition. We regret that the collateral may not.</p>":""}
    ${f.kind==="HOARD"?"<p>“A fallen kingdom is simply a debtor with an inconvenient forwarding address.” — Vellum</p>":""}
    <p>Cash ${fmt(f.cash)} · Reserve ${fmt(f.reserve)} · Debt ${fmt(f.debt)} · Revenue ${fmt(f.income)} · Wages ${fmt(f.wages)} · Inputs ${fmt(f.inputs)} · Fees and losses ${fmt(f.fees)}</p>
@@ -189,12 +255,24 @@ export function financePanel(e,rows){
     <div class="ruling"><b>Issuer / Branch</b><b>Common</b><b>Bid / Ask</b><b>Earnings</b><b class="dispatch">Latest Notice</b></div>
     <div class="charters">${filings.map((f,i)=>filing(f,e.day,markets.get(f.market),i,filings)).join("")}</div>
     ${instruments(filings,markets)}
+    ${worksTable(filings,markets)}
     <p id="noFilings" class="blank" hidden data-message="${filings.length?"No matching charters. Clear the filters to see all filings.":"No public filings from explored markets yet."}">${filings.length?"No matching charters. Clear the filters to see all filings.":"No public filings from explored markets yet."}</p>
     <p class="caption">Town Ledger filings · Day ${fmt(e.day)} · Garnet beads · Up to seven recent trades per class and twelve deeds per filing. — means unavailable. Private holdings and orders stay in game. Crouch and use a market board for your account.</p>
   </section>`;
 }
 export const financeStyle=`
 #ledger{flex-wrap:wrap}
+#worksList .project{display:grid;grid-template-columns:2fr 1fr 1.5fr 1fr .9fr;align-items:center;gap:15px;padding:18px;border-top:1px solid var(--rule);font-size:14px;overflow-wrap:anywhere}
+#worksList .headers{color:var(--dim);font-size:12px;padding-block:10px}
+#worksList span b{color:var(--gold)}
+#worksList i{display:none}
+#worksList a{display:inline-block;margin-top:8px}
+@media(max-width:740px){
+ #worksList .project{grid-template-columns:1fr 1fr;gap:14px;padding:14px}
+ #worksList .headers{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0}
+ #worksList span:first-child{grid-column:1/-1}
+ #worksList i{display:block;color:var(--dim);font-style:normal;font-size:12px;margin-bottom:3px}
+}
 #filings{font-variant-numeric:tabular-nums;max-height:max(330px,calc(100svh - 340px));overflow:auto}
 #filings .ruling,#filings summary{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1.9fr;align-items:center;padding:12px 18px;gap:12px;border-top:1px solid var(--rule);font-size:14px}
 #contracts .contract{display:grid;grid-template-columns:2.1fr 1fr .6fr 1fr 1.15fr .85fr;gap:10px;align-items:center;font-size:14px;padding:12px 18px;border-top:1px solid var(--rule);overflow-wrap:anywhere}
