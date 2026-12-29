@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 09:00 MST, by codex-mcp-client: #3798 interaction follow-up 1a916ef498. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 09:05 MST, by codex-mcp-client: Reviewed existing #3780 implementation and reran keybind checks; recorded prior .8 replay and remaining play verification. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2026-12-29 · Controls [#3780](https://github.com/cybersicilian/exilecraft/issues/3780)** · Existing .9 implementation reserves J/H, migrates twelve old shortcuts and supports directional sprinting. The recorded .8 replay covered 512 bindings; current 566-binding plan and Python checks pass. Default Options and Balm remain pinned. Fresh and carried controls, sprint directions, jumps and stop conditions await the next authorized game session.
 
 **2026-12-29 · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Pair company_marks v2 in .9. Check discoveries, shops, party joins and marks in play.
 
@@ -491,17 +493,12 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-29 09:05 MST** · codex-mcp-client · `h-cac03a` — Reviewed existing #3780 implementation and reran keybind checks; recorded prior .8 replay and remaining play verification. **Next:** In the next authorized game session verify fresh and carried controls, J/H gestures and alternatives, and directional sprint gates, jumps and stopping.
+- **2026-12-29 09:04 MST** · codex-mcp-client · `h-f362f9` — #3709 Registrate replay, 2052 sites to 86 callback classes. **Next:** After #3750 check visuals, FPS and footprint.
 - **2026-12-29 09:00 MST** · codex-mcp-client · `h-4392f7` — #3798 interaction follow-up 1a916ef498. **Next:** Pair company_marks v2 and time .9 shops, discoveries and parties.
 - **2026-12-29 08:56 MST** · codex-mcp-client · `h-6c729d` — #3798 five interaction fixes c41fe90fa3. **Next:** Repin .9 per interaction-lag receipt and check paired quote and panel v2.
 - **2026-12-29 08:53 MST** · codex-mcp-client · `h-ba7f2e` — #3737 Prepared Live Player Positions for the next pack. **Next:** For #3798 follow server/README.md Live Player Positions.
-- **2026-12-29 08:47 MST** · codex-mcp-client · `h-be1968` — #3709 Release transition and exit images. **Next:** #3798 Check fades, icons, Iris and RAM.
-- **2026-12-29 08:37 MST** · codex-mcp-client · `h-0c899e` — #3709 Blur reload replay. **Next:** After #3750 verify Veil and Iris, reload, blur pixels, FPS and physical memory.
-- **2026-12-29 08:37 MST** · codex-mcp-client · `h-108c45` — #3812 Town Hall signs for new and existing settlements. **Next:** Run HallSignsGameTest and check both sign faces in paired Survival.
-- **2026-12-29 08:22 MST** · codex-mcp-client · `h-96645e` — #3709 Model references and render lists. **Next:** After #3750 clearance compare both profiles for class loads, state occupancy, pixel parity, shaders, reload, first draw, frame times, FPS and OS physical memory.
-- **2026-12-29 08:19 MST** · codex-mcp-client · `h-9a1fa9` — #3709 One ready cave output, 234 pixel checks. **Next:** #3798 Check Iris and frame times.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-29 07:58 MST** · codex-mcp-client · `h-b42a5f` — #3812 Census Boards by new and existing halls. **Next:** Run CensusFixtureGameTest and paired Survival on old and new towns.
-- **2026-12-29 07:55 MST** · codex-mcp-client · `h-93c630` — #3461 Feats now follow the sky, water, wildlife, tree ages, containers and recorded events. **Next:** #3749 paired world trials and perk_verbs.
 <!-- /composite:deltas -->
 
 ## Updating this document
