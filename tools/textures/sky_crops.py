@@ -36,6 +36,7 @@ import numpy as np
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).parent))
+from sprite_kit import ascii_canvas  # noqa: E402
 from pixel_style import N, Canvas  # noqa: E402
 from designs_wild import blot, stem  # noqa: E402
 from keystone_herbs import png  # noqa: E402
@@ -150,60 +151,32 @@ def herbish(c: Canvas, filled: np.ndarray, x: int, y: int, art: list[str]):
 
 # ---------------------------------------------------------------- starmoss
 
-STRANDS = [(1, 9), (3, 13), (4, 6), (6, 15), (8, 11), (9, 7), (11, 14), (13, 9), (14, 12)]  # (x, length)
-SPECKS = [(3, 11), (6, 9), (9, 5), (11, 12), (14, 8)]
+def highland(rows: str, *, hanging: bool = False) -> Canvas:
+    legend = {str(i): ("foliage", i) for i in range(6)}
+    legend.update({"s": ("salt", 3), "w": ("salt", 5), "g": ("gold", 5),
+                   "b": ("sky_slime", 2), "d": ("sky_slime", 4)})
+    art = [r.ljust(N, ".") for r in rows.split()]
+    space = ["." * N] * (N - len(art))
+    return ascii_canvas(art + space if hanging else space + art, legend)
 
 
 def starmoss() -> Canvas:
-    c = Canvas("salt", 0)
-    filled = np.zeros((N, N), bool)
-    for x, length in STRANDS:
-        for y in range(length):
-            t = y / max(length - 1, 1)
-            sway = 1 if (y > length * 0.6 and x % 3 == 0) else 0
-            xx = min(N - 1, x + sway)
-            if y < 2:  # rooted in the block above
-                c.mat[y, xx], c.idx[y, xx] = "foliage", 2 + (y % 2)
-            elif (y + x) % 3:  # sage: pale green strands with silver ones among them
-                c.mat[y, xx], c.idx[y, xx] = "foliage", 5 - int(t * 2)
-            else:
-                c.mat[y, xx], c.idx[y, xx] = "salt", 4 - int(t * 2)
-            filled[y, xx] = True
-    for x, y in SPECKS:
-        c.mat[y, x], c.idx[y, x] = "gold", 6
-        filled[y, x] = True
-    c.clear(~filled)
-    return c
-
-
-# ---------------------------------------------------------------- starheath
-
-CUSHION = [  # rows from the ground up: (first x, last x)
-    (2, 13), (1, 14), (1, 14), (2, 13), (3, 12), (5, 10)]
-STARS = [(3, 12), (6, 11), (9, 12), (12, 13), (5, 14), (8, 14), (11, 11), (7, 10)]  # (x, y) of each flower
+    return highland("""
+        ..21..22..1.21 ..432.34.23.32 ..s3432.342.23 ..4.32..s.32.43
+        .s4.23.43..3..s .3..s..32..43 .g..4.4s...s4 ....32.g..34
+        ....s4....43 ....43....s ...3..4..43 ...s..3..g4 ...g..s...3 ......4 ......g
+    """, hanging=True)
 
 
 def starheath(open_: bool) -> Canvas:
-    c = Canvas("salt", 0)
-    filled = np.zeros((N, N), bool)
-    for i, (x0, x1) in enumerate(CUSHION):
-        y = N - 1 - i
-        for x in range(x0, x1 + 1):
-            edge = x in (x0, x1) or i == len(CUSHION) - 1
-            c.mat[y, x], c.idx[y, x] = "foliage", (2 if edge else 3) + ((x * 7 + y) % 3 == 0)
-            filled[y, x] = True
-    for x, y in STARS:
-        if open_:
-            for dx, dy in ((0, 0), (-1, 0), (1, 0), (0, -1), (0, 1)):
-                xx, yy = x + dx, y + dy
-                if 0 <= xx < N and 0 <= yy < N:
-                    c.mat[yy, xx], c.idx[yy, xx] = ("gold", 6) if (dx, dy) == (0, 0) else ("salt", 6)
-                    filled[yy, xx] = True
-        else:
-            c.mat[y, x], c.idx[y, x] = "sky_slime", 2
-            filled[y, x] = True
-    c.clear(~filled)
-    return c
+    buds = """
+        .......w ....4.wgw..4 ...w.32s..34 ..wgw.344..w ...s2323.4wgw
+    """ if open_ else """
+        .......b ....4..32..4 ...b.324..34 ...23.344..b ...42323.4323
+    """
+    return highland(buds + """
+        ..43212143232 .3212332211234 ..11121121111
+    """)
 
 
 # ---------------------------------------------------------------- the isles' own plants
@@ -248,20 +221,13 @@ def kitegrass(side: bool) -> Canvas:
 
 
 def mistreed(beaded: bool) -> Canvas:
-    c = Canvas("quartz", 0)
-    filled = np.zeros((N, N), bool)
-    reeds = [(3, 3, 2), (7, 6, 0), (10, 11, 1), (13, 13, 4)]
-    for x0, x1, top in reeds:
-        stem(c, filled, x0, x1, top, [1, 2, 3, 4, 4])
-    for i, (x0, x1, top) in enumerate(reeds):
-        for y in range(top + 3 + i % 2, N - 1, 4):               # nodes down each reed
-            x = round(x0 + (x1 - x0) * (N - 1 - y) / max(N - 1 - top, 1))
-            c.mat[y, x], c.idx[y, x] = ("sky_slime", 5) if beaded else ("foliage", 2)
-            if beaded and x + 1 < N and not filled[y, x + 1]:
-                c.mat[y, x + 1], c.idx[y, x + 1] = "wraith_white", 6  # the bead's glint
-                filled[y, x + 1] = True
-    c.clear(~filled)
-    return c
+    rows = """
+        .....w .....s.....w ..w...s....s ..s...B*..s ...s..s...B*.w
+        ...B*.s...s..s ...s...s..s.s ...s...B*.s.2 ....s..s.B*.s
+        ....B*.s.s.3s ...3s..3.s.3 ....33.2.33.2 ..43.3.32.3.3
+        ...322.212.32 .....1211122 .....11.101
+    """
+    return highland(rows.replace("B*", "bw" if beaded else "2."))
 
 
 #: A plane across the block and one along it, so a leaning plant shows its lean from the side (kitegrass).
