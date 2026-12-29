@@ -1649,32 +1649,7 @@
     {"exile_core:item/blue_signal_wire": ["mana_crystal", "ant_shell", "starfish_blue"]},
     {"exile_core:item/green_signal_wire": ["sulfuric_acid", "ant_shell"]},
     {"exile_core:item/yellow_signal_wire": ["sunwort", "caterpillar_yellow", "ant_shell"]},
-    {"exile_core:block/bloom/cornflower_bud": ["earth_slime", "mana_crystal", "sulfuric_acid"]},
-    {"exile_core:block/bloom/cornflower_seed": ["beeswax", "hedgehog_dark_tips", "elementium", "mole_claw"]},
-    {"exile_core:block/bloom/lily_of_the_valley_bud": ["sulfuric_acid", "flickerroot"]},
-    {"exile_core:block/bloom/lily_of_the_valley_seed": ["banana", "cinderbloom", "sunwort"]}
-  ]},
-  "bloom_01": {"grid": [5, 4], "cells": [
-    {"exile_core:block/bloom/dandelion_bud": ["lizard_coat", "sunwort", "sulfuric_acid"]},
-    {"exile_core:block/bloom/dandelion_seed": ["earth_slime", "nickel"]},
-    {"exile_core:block/bloom/poppy_bud": ["flickerroot", "ruby_lens", "lizard_coat"]},
-    {"exile_core:block/bloom/poppy_seed": ["flickerroot", "brass", "knightmetal"]},
-    {"exile_core:block/bloom/blue_orchid_bud": ["sulfuric_acid", "soul_glow", "earth_slime"]},
-    {"exile_core:block/bloom/blue_orchid_seed": ["flickerroot", "bronze"]},
-    {"exile_core:block/bloom/allium_bud": ["flickerroot", "lizard_coat", "beeswax"]},
-    {"exile_core:block/bloom/allium_seed": ["flickerroot", "sandstone"]},
-    {"exile_core:block/bloom/azure_bluet_bud": ["flickerroot", "bone_white", "lizard_coat"]},
-    {"exile_core:block/bloom/azure_bluet_seed": ["biofuel", "bronze", "flickerroot"]},
-    {"exile_core:block/bloom/red_tulip_bud": ["flickerroot", "firefly_shield", "lizard_coat"]},
-    {"exile_core:block/bloom/red_tulip_seed": ["flickerroot", "electrum"]},
-    {"exile_core:block/bloom/orange_tulip_bud": ["lizard_coat", "amber_lamp", "flickerroot"]},
-    {"exile_core:block/bloom/orange_tulip_seed": ["biofuel", "brass", "flickerroot", "biomass"]},
-    {"exile_core:block/bloom/white_tulip_bud": ["flickerroot", "nickel", "lizard_coat"]},
-    {"exile_core:block/bloom/white_tulip_seed": ["flickerroot", "bronze", "biomass"]},
-    {"exile_core:block/bloom/pink_tulip_bud": ["flickerroot", "rose_gold", "lizard_coat"]},
-    {"exile_core:block/bloom/pink_tulip_seed": ["biofuel", "electrum", "flickerroot", "biomass"]},
-    {"exile_core:block/bloom/oxeye_daisy_bud": ["lizard_coat", "starglass"]},
-    {"exile_core:block/bloom/oxeye_daisy_seed": ["flickerroot", "parchment", "lizard_coat", "bronze"]}
+    {}, {}, {}, {}
   ]},
   "room_glyphs_01": {"grid": [5, 4], "cells": [
     {"exile_core:gui/room_glyph/minecraft/oak_stairs": ["topaz", "bellbronze"]},
