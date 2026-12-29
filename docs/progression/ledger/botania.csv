@@ -69,14 +69,14 @@ botania,botania:managlass,Managlass,block,3,glass in a mana pool,botania:mana_po
 botania,botania:managlass_pane,Managlass Pane,block,3,managlass,,,,keep,datapack,,
 botania,botania:alfglass,Alfglass,block,6,managlass on the apparatus with a terrasteel nugget,ars_nouveau:enchanting_apparatus,arcana,38,recipe,datapack,,
 botania,botania:alfglass_pane,Alfglass Pane,block,6,alfglass,,,,keep,datapack,,
-botania,botania:bifrost,Bifrost block,block,6,alfglass and pixie dust,,,,recipe,datapack,,Was rod of the Bifrost + alfglass; the rod is cut
+botania,botania:bifrost,Bifrost block,block,6,alfglass and Resonant Pixie Dust,,,,recipe,datapack,,Was rod of the Bifrost + alfglass; the rod is cut
 botania,botania:bifrost_pane,Bifrost Pane,block,6,bifrost,,,,keep,datapack,,
 botania,botania:bifrost_bridge,Bifrost Bridge (temporary),block,6,-,,,,hide,datapack,,Made only by the cut rod of the Bifrost
-botania,botania:starfield_creator,Starfield Creator,block,6,"elementium, pixie dust, obsidian",,construction,38,keep,datapack,,
+botania,botania:starfield_creator,Starfield Creator,block,6,"elementium, Resonant Pixie Dust, obsidian",,construction,38,recipe,datapack,,
 botania,botania:tiny_planet,Tiny Planet,item,3,"livingrock, stone, mana pearl",,,,keep,datapack,,
 botania,botania:tiny_planet_block,Tiny Planet block,block,3,a tiny planet,,,,keep,datapack,,
 botania,botania:abstruse_platform,Abstruse Platform,block,3,framed livingwood and a mana pearl,,construction,15,keep,datapack,,
-botania,botania:spectral_platform,Spectral Platform,block,6,framed dreamwood and pixie dust,,construction,38,keep,datapack,,
+botania,botania:spectral_platform,Spectral Platform,block,6,framed dreamwood and Resonant Pixie Dust,,construction,38,recipe,datapack,,
 botania,botania:spectral_rail,Spectral Rail,block,6,a rail and a spectral platform,,,,keep,datapack,,
 botania,botania:water_bowl,Bowl of Water,item,0,a bowl dipped in water,,,,keep,none,,
 botania,botania:infrangible_platform,Infrangible Platform,block,3,-,,,,hide,datapack,,Creative only
@@ -120,7 +120,7 @@ botania,botania:hovering_hourglass,Hovering Hourglass,block,4,"gold, managlass, 
 botania,botania:animated_torch,Animated Torch,block,3,mana powder and a redstone torch,,,,keep,datapack,,
 botania,botania:ender_overseer,Ender Overseer,block,4,"ender eyes, obsidian, redstone",,,,keep,datapack,,
 botania,botania:alchemy_catalyst,Alchemy Catalyst,block,3,"livingrock, gold, mana pearl, cauldron",,arcana,15,recipe,datapack,,Brewing stand (cut in the pack) swapped for a cauldron
-botania,botania:conjuration_catalyst,Conjuration Catalyst,block,7,"alchemy catalyst, elementium, pixie dust, a Nether Star (Act 7)",,arcana,46,recipe,datapack,,Item doubling is an infinite source (rule 7)
+botania,botania:conjuration_catalyst,Conjuration Catalyst,block,7,"alchemy catalyst, elementium, Resonant Pixie Dust, a Nether Star (Act 7)",,arcana,46,recipe,datapack,,Item doubling is an infinite source (rule 7)
 botania,botania:mana_fluxfield,Mana Fluxfield,block,-,removed,,,,cut,datapack,Crafts and Additions generators (Act 3) and Create rotation,Resonance to FE would be a second power system; Resonance converts to other forms only through the Bridge (#382)
 botania,botania:manatide_bellows,Manatide Bellows,block,-,removed,,,,cut,datapack,Mana spreaders (transfer) and the fuel table (furnaces),Faster numbers only
 botania,botania:mana_enchanter,Mana Enchanter,block,-,removed,,,,cut,config,Apothic Enchanting,manaEnchanter = false
@@ -129,7 +129,7 @@ botania,botania:terrestrial_agglomeration_plate,Terrestrial Agglomeration Plate,
 botania,botania:elven_gateway_core,Elven Gateway Core,block,-,removed,,,,cut,datapack,"Ars enchanting apparatus (recipes moved to data/botania/recipe/apparatus/, magic-roots.md Shape)",No Alfheim portal
 botania,botania:natura_pylon,Natura Pylon,block,-,removed,,,,cut,datapack,"Ars enchanting apparatus (recipes moved to data/botania/recipe/apparatus/, magic-roots.md Shape)",Only the Alfheim portal used it
 botania,botania:mana_pylon,Mana Pylon,block,6,"gold, manasteel, mana diamond (Act 6)",,,,keep,datapack,,Kept as the gaia pylon's core
-botania,botania:gaia_pylon,Gaia Pylon,block,8,"mana pylon, elementium, pixie dust, gold (platinum left: catalysts only, C10d, #404)",,arcana,55,recipe,datapack,,Eight make the Gaia ritual
+botania,botania:gaia_pylon,Gaia Pylon,block,8,"mana pylon, elementium, Resonant Pixie Dust, gold (platinum left: catalysts only, C10d, #404)",,arcana,55,recipe,datapack,,Eight make the Gaia ritual
 botania,botania:botanical_brewery,Botanical Brewery,block,-,removed,,,,cut,datapack,exile_core:cauldron (#63),Exile Core owns alchemy
 botania,botania:incense_plate,Incense Plate,block,-,removed,,,,cut,datapack,exile_core:cauldron (#63),Burns brews
 botania,botania:crafty_crate,Crafty Crate,block,-,removed,,,,cut,datapack,create:mechanical_crafter,Autocrafting is Create's and AE2's
@@ -170,9 +170,9 @@ botania,botania:*marimorphosis*,"Marimorphosis (with petite, floating, potted)",
 botania,botania:*bergamute*,"Bergamute (with petite, floating, potted)",block,3,"orange and green petals, redstone root",botania:petal_apothecary,farming,15,keep,datapack,,Mutes sound near it
 botania,botania:*manastar*,"Manastar (with petite, floating, potted)",block,3,"light blue, green, red, cyan petals",botania:petal_apothecary,farming,15,keep,datapack,,Shows whether nearby pools gain or lose mana
 botania,botania:*jiyuulia*,"Jiyuulia (with petite, floating, potted)",block,4,water and air runes (Act 4),botania:petal_apothecary,farming,22,keep,datapack,,Pushes hostile mobs away: a safe garden
-botania,botania:*orechid*,"Orechid (with petite, floating, potted)",block,8,"pride and greed runes, pixie dust, platinum (Act 8)",botania:petal_apothecary,farming,55,recipe,datapack,,Stone to vanilla ore: endless ore at Act 8 (rule 7)
-botania,botania:*orechid_ignem*,"Orechid Ignem (with petite, floating, potted)",block,8,"pride and greed runes, pixie dust, platinum (Act 8)",botania:petal_apothecary,farming,55,recipe,datapack,,Netherrack to Nether ore
-botania,botania:*loonium*,"Loonium (with petite, floating, potted)",block,8,"sloth, gluttony, envy runes, pixie dust, platinum (Act 8)",botania:petal_apothecary,farming,55,recipe,datapack,,A loot engine (rule 7)
+botania,botania:*orechid*,"Orechid (with petite, floating, potted)",block,8,"pride and greed runes, Resonant Pixie Dust, platinum (Act 8)",botania:petal_apothecary,farming,55,recipe,datapack,,Stone to vanilla ore: endless ore at Act 8 (rule 7)
+botania,botania:*orechid_ignem*,"Orechid Ignem (with petite, floating, potted)",block,8,"pride and greed runes, Resonant Pixie Dust, platinum (Act 8)",botania:petal_apothecary,farming,55,recipe,datapack,,Netherrack to Nether ore
+botania,botania:*loonium*,"Loonium (with petite, floating, potted)",block,8,"sloth, gluttony, envy runes, Resonant Pixie Dust, platinum (Act 8)",botania:petal_apothecary,farming,55,recipe,datapack,,A loot engine (rule 7)
 botania,botania:*entropinnyum*,"Entropinnyum (with floating, potted)",block,-,removed,,,,cut,datapack,"The five kept generating flowers (Endoflame, Hydroangeas, Munchdew, Gourmaryllis, Thermalily)",generating flower: TNT; magic-roots.md Draw keeps five
 botania,botania:*kekimurus*,"Kekimurus (with floating, potted)",block,-,removed,,,,cut,datapack,"The five kept generating flowers (Endoflame, Hydroangeas, Munchdew, Gourmaryllis, Thermalily)",generating flower: cake; magic-roots.md Draw keeps five
 botania,botania:*narslimmus*,"Narslimmus (with floating, potted)",block,-,removed,,,,cut,datapack,"The five kept generating flowers (Endoflame, Hydroangeas, Munchdew, Gourmaryllis, Thermalily)",generating flower: slimes; magic-roots.md Draw keeps five
@@ -213,7 +213,7 @@ botania,botania:terrasteel_block,Block of Terrasteel,block,6,"nine ingots; Mecha
 botania,botania:elementium_ingot,Elementium Ingot,item,6,two manasteel and a terrasteel nugget on the apparatus,ars_nouveau:enchanting_apparatus,arcana,38,recipe,datapack,,"Exile Tinkers material exile_tinkers:elementium, trait Pixie Kin: held, raises Botania's pixie chance (#766)"
 botania,botania:elementium_nugget,Elementium Nugget,item,6,elementium,,,,keep,datapack,,
 botania,botania:elementium_block,Block of Elementium,block,6,"nine ingots; Mechanical Press + Basin + lit Blaze Burner (hot, Act 1)",create:mechanical_press,,,keep,datapack,,
-botania,botania:pixie_dust,Pixie Dust,item,6,a mana pearl and a terrasteel nugget on the apparatus,ars_nouveau:enchanting_apparatus,arcana,38,recipe,datapack,,
+botania,botania:pixie_dust,Resonant Pixie Dust,item,6,a Resonance Pearl and a terrasteel nugget on the apparatus with 50 Source,ars_nouveau:enchanting_apparatus,arcana,38,recipe,datapack,,
 botania,botania:dragonstone,Dragonstone,item,6,a mana diamond and a terrasteel nugget on the apparatus,ars_nouveau:enchanting_apparatus,arcana,38,recipe,datapack,,
 botania,botania:dragonstone_block,Block of Dragonstone,block,6,"nine dragonstone; Mechanical Press + Basin + Blaze Cake (superheated, Act 4)",create:mechanical_press,,,keep,datapack,,
 botania,botania:gaia_spirit,Gaia Spirit,item,8,Gaia Guardian drop,,,,keep,datapack,,
@@ -269,7 +269,7 @@ botania,botania:gravity_lens,Lens: Gravity,item,4,a mana lens and winter rune,,,
 botania,botania:magnetizing_lens,Lens: Magnetizing,item,4,a mana lens and iron and gold,,,,keep,datapack,,Changes how a burst carries
 botania,botania:phantom_lens,Lens: Phantom,item,4,a mana lens and abstruse platform,,,,keep,datapack,,Changes how a burst carries
 botania,botania:redirective_lens,Lens: Redirective,item,6,a mana lens and elementium,,,,keep,datapack,,Changes how a burst carries
-botania,botania:warp_lens,Lens: Warp,item,6,a mana lens and pixie dust,,,,keep,datapack,,Changes how a burst carries
+botania,botania:warp_lens,Lens: Warp,item,6,a mana lens and Resonant Pixie Dust,,,,recipe,datapack,,Changes how a burst carries
 botania,botania:tripwire_lens,Lens: Tripwire,item,6,a mana lens and elementium,,,,keep,datapack,,Changes how a burst carries
 botania,botania:flare_lens,Lens: Flare,item,6,a mana lens and alfglass and elementium,,,,keep,datapack,,Changes how a burst carries
 botania,botania:bore_lens,Lens: Bore,item,-,removed,,,,cut,datapack,Create drills mine,A lens that makes the carrier a tool (magic-roots.md: one job per verb)

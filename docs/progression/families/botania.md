@@ -26,7 +26,7 @@ and writes the data pack and config), both run with `python3 -I`; `botania_gen.p
 | 0 | Mystical flowers (worldgen), petals and petal blocks, petal dyes, shimmering mushrooms, floral fertilizer; black lotus in chests; the lexicon |
 | 3 | Petal apothecary (Resonium), Pure Daisy, livingrock and livingwood, mana spreader and pool (Resonium), diluted pool, pulse spreader, turntable, detector; Endoflame, Hydroangeas, Munchdew, Gourmaryllis; Hopperhock, Rannuncarpus, Bergamute, Manastar, motifs; mana powder, string, pearl, managlass, manaweave cloth; alchemy catalyst; mana tablet (hook) |
 | 4 | Manasteel (steel in a pool), runes on the apparatus (fire needs Nether brick), mana quartz and the quartz decor, Thermalily, Agricarnation, Jaded Amaranthus, Clayconia, Marimorphosis and its eight stones, Jiyuulia; mana lens and the carrier lenses; void, splitter, pump, hourglass; cirrus amulet, ring of correction, hand of ender, trinket case, monocle, sextant; band of mana (hook) |
-| 6 | Mana diamond, sin runes, terrasteel (apparatus, 5000 Source), elementium, pixie dust, dragonstone, alfglass, dreamwood, elven quartz (apparatus, terrasteel nugget); elven spreader, fabulous pool, shimmerrock and shimmerwood, bifrost, mana pylon, prism, spectral platform; goddess charm, third eye; mana mirror and greater band (hook) |
+| 6 | Mana diamond, sin runes, terrasteel (apparatus, 5000 Source), elementium, Resonant Pixie Dust, dragonstone, alfglass, dreamwood, elven quartz (apparatus, terrasteel nugget); elven spreader, fabulous pool, shimmerrock and shimmerwood, bifrost, mana pylon, prism, spectral platform; goddess charm, third eye; mana mirror and greater band (hook) |
 | 7 | Conjuration catalyst (a Nether Star): pool item doubling |
 | 8 | Gaia pylons (platinum), the Gaia ritual and Guardian (normal and hard), gaia spirit and ingot, gaia spreader; Orechid, Orechid Ignem, Loonium (platinum); ender essence (Pure Daisy on End stone) |
 | 9 | Flügel Tiara (prometheum) |
@@ -42,16 +42,19 @@ Data pack `datapacks/exile-progression/data/botania/` (429 files):
   red sand, andesite and the stone, Nether stone, crop, sapling, log, fish, berry, fungus and stem cycles, ice, soul
   soil, cactus and slime). Kept transmutations: petite flowers, block deconstruction, vanilla flower and froglight
   cycles, shrubs, vines and lily pads.
-- **34 rewritten, on `#c:` tags.** Mana spreader (adds Resonium), mana pool and diluted pool (Resonium), all 15 petal
+- **Recipe Overrides.** Mana spreader (adds Resonium), mana pool and diluted pool (Resonium), all 15 petal
   apothecaries (Resonium stem); Munchdew, Gourmaryllis, Hopperhock, Rannuncarpus (their runes become Resonium, Act 3);
   Orechid, Orechid Ignem, Loonium and the gaia pylon (add platinum, Act 8); Flügel Tiara (prometheum for elementium,
   Act 9); conjuration catalyst (a Nether Star); alchemy catalyst (a cauldron for the cut brewing stand); manasteel ingot
   and block (steel, not iron); the Spectator (amethyst for emerald); the tools banner pattern (manasteel ingot for a cut
-  tool); the bifrost block (alfglass and pixie dust; its rod is cut).
+  tool). The Bifrost block takes alfglass and Resonant Pixie Dust.
+- **Resonant Pixie Dust** comes from the enchanting apparatus. Bifrost, Conjuration Catalyst, Gaia Pylon,
+  Loonium, Orechid, Orechid Ignem, Spectral Platform, Starfield Creator and Warp Lens require this dust.
+  Village Pixie Dust remains in `#c:dusts/pixie` and works in Ice and Fire’s Ambrosia.
 - **23 apparatus recipes** in `recipe/apparatus/` (`ars_nouveau:enchanting_apparatus`, conditioned on `botania` and
   `ars_nouveau`): the 16 runes (reagent livingrock, the altar's ingredients on pedestals, Source = mana / 100),
   terrasteel (manasteel + mana pearl + mana diamond, 5000 Source), elementium (two manasteel + terrasteel nugget),
-  pixie dust, dragonstone (each + a terrasteel nugget), and alfglass, dreamwood logs and elven quartz (seven + one and a
+  Resonant Pixie Dust, dragonstone (each + a terrasteel nugget), and alfglass, dreamwood logs and elven quartz (seven + one and a
   nugget, makes eight).
 - **Loot.** The dungeon chest injection loses its manasteel ingot (an Act 4 metal in Act 0 loot; its weight goes empty).
   The hard Gaia reward loses the ancient wills and the Dice of Fate. Gaia II's wither skeletons hold a stone sword, not

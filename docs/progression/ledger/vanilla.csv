@@ -169,7 +169,7 @@ minecraft,minecraft:*_carpet,Carpet,block,0,Wool at the loom,exile:loom,tailorin
 minecraft,minecraft:*_bed,Bed,block,0,Matching wool over a woven panel with rawhide straps and a frame between planks on a 3x3 stump,,,,keep,none,,A bed makes a room a bedroom (room scanner) and sets a respawn point; the world spawn is your cryopod (Frontier CryoWake)
 minecraft,minecraft:*_banner,Banner,block,1,"Wool, a stick and an iron nugget for the crossbar fitting; patterns on the vanilla loom",exile:loom,tailoring,1,recipe,datapack,,"Act 0 thinned (docs/progression/vanilla-rework.md s6, #415): the iron nugget is the gate until the exile loom weaves banners from cloth (#20); act0_thinning.py"
 minecraft,minecraft:*_dye,Dye,item,0,From flowers and minerals on the crafting stump,,farming,1,keep,none,,
-minecraft,minecraft:candle,Candle,block,0,String and wax (#c:wax: honeycomb or Complicated Bees' beeswax),exile:workbench,construction,1,recipe,datapack,,
+minecraft,minecraft:candle,Candle,block,0,Cordage and any #c:wax except Amberwax,exile:workbench,construction,1,recipe,datapack,,
 minecraft,minecraft:*_candle,Coloured candle,block,0,A candle and a dye,exile:workbench,construction,1,keep,none,,
 minecraft,minecraft:*candle_cake,Candle cake,block,0,technical block: a candle on a cake,,,,keep,none,,
 minecraft,minecraft:*_shulker_box,Shulker box (coloured),block,8,Shulker shells from End cities (Act 8); dyed,exile:workbench,construction,55,keep,none,,"Holds only items you can't place (chest rule, #16)"
@@ -850,7 +850,7 @@ minecraft,recipe:minecraft:gold_nugget_from_smelting,Gold nuggets from smelting,
 minecraft,recipe:minecraft:gold_nugget_from_blasting,Gold nuggets from blasting,recipe,1,Golden horse armor only,,,,recipe,datapack,,
 minecraft,recipe:minecraft:iron_nugget_from_smelting,Iron nuggets from smelting,recipe,1,Iron horse armor only (vanilla gear is cut),,,,recipe,datapack,,
 minecraft,recipe:minecraft:iron_nugget_from_blasting,Iron nuggets from blasting,recipe,1,Iron horse armor only,,,,recipe,datapack,,
-minecraft,recipe:minecraft:candle,Candle,recipe,0,#c:wax for honeycomb,,,,recipe,datapack,,
+minecraft,recipe:minecraft:candle,Candle,recipe,0,#c:wax except exile_frontier:amberwax,,,,recipe,datapack,,
 minecraft,recipe:minecraft:carrot_on_a_stick,Carrot on a stick,recipe,0,#c:tools/fishing_rod,,,,recipe,datapack,,
 minecraft,recipe:minecraft:warped_fungus_on_a_stick,Warped fungus on a stick,recipe,4,#c:tools/fishing_rod,,,,recipe,datapack,,
 minecraft,recipe:minecraft:pumpkin_pie,Crust-less pumpkin pie,recipe,-,Removed,,,,cut,datapack,farmersdelight:pumpkin_pie_from_pie_crust,

@@ -2,7 +2,7 @@
   "category": "misc",
   "key": {
     "B": {
-      "tag": "c:dusts/pixie"
+      "item": "botania:pixie_dust"
     },
     "G": {
       "tag": "c:ingots/elementium"

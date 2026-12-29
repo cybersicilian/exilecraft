@@ -215,7 +215,7 @@ templates belong to the gear family, so this ledger has no rows for them.
   on_random_loot, tradeable, in_enchanting_table, on_traded_equipment, on_mob_spawn_equipment}` (replace:true copies of
   every jar's members without them). Carrot and warped-fungus sticks take `#c:tools/fishing_rod`.
 - materials: `minecraft:netherite_drill_smithing` disabled.
-- nature: `minecraft:candle` takes `#c:wax`; `minecraft:gyrofuge_panel` disabled; the beehive is the Act 1 skep
+- nature: `minecraft:candle` takes `#c:wax` except Amberwax; `minecraft:gyrofuge_panel` disabled; the beehive is the Act 1 skep
   (row moved to Act 1, matching nature's `mechanic:vanilla_bees`).
 - food: vanilla's crust-less `pumpkin_pie` disabled; FD's crust pie stays. Bread stays (R11).
 - vehicles: `#minecraft:worldgen/world_preset/normal` replaced with vanilla's five, which drops

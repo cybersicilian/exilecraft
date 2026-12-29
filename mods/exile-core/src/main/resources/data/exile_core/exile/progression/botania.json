@@ -6809,7 +6809,7 @@
     {
       "id": "botania:spectral_platform",
       "act": 6,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 38
     },
@@ -6846,7 +6846,7 @@
     {
       "id": "botania:starfield_creator",
       "act": 6,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 38
     },
@@ -7318,7 +7318,7 @@
     {
       "id": "botania:warp_lens",
       "act": 6,
-      "change": "keep"
+      "change": "recipe"
     },
     {
       "id": "botania:water_bowl",

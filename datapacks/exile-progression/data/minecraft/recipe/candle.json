@@ -1,5 +1,5 @@
 {
-  "_comment": "Vanilla family (docs/progression/families/vanilla.md): any wax (#c:wax: honeycomb or Complicated Bees' beeswax), nature family's request.",
+  "_comment": "Use any #c:wax except the Thrummother’s Amberwax for a plain candle. Seals still accept the full tag.",
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
@@ -8,7 +8,13 @@
   ],
   "key": {
     "H": {
-      "tag": "c:wax"
+      "type": "neoforge:difference",
+      "base": {
+        "tag": "c:wax"
+      },
+      "subtracted": {
+        "item": "exile_frontier:amberwax"
+      }
     },
     "S": {
       "tag": "c:strings"
