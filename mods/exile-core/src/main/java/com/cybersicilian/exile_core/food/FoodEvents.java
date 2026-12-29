@@ -53,7 +53,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 /**
  * Calories in place of hunger (Design tab: Calories and cuisine). Living burns calories; eating refills them and
  * fills the stomach at freshness x dish quality; low calories slow you; at zero, starving hurts. The vanilla food
- * level is kept as a coarse calorie gauge the client can read (never 0, so vanilla starvation never fires; ours
+ * level remains a coarse clock for Gut Feeling (never 0, so vanilla starvation never fires; ours
  * does), and the HUD draws calories in place of the hunger bar.
  */
 public final class FoodEvents {
@@ -96,6 +96,7 @@ public final class FoodEvents {
                 ? Tastes.Taste.RELISH
                 : Palates.taste(player.getData(Characters.DATA).species(), eaten, food.tier());
         data.stomach().eat(food, Cuisine.mealQuality(stage, grade, taste, ExileFood.CFG));
+        com.cybersicilian.exile_core.ledger.Ledger.syncHud(player, false);
         if (taste != Tastes.Taste.PLAIN && player.level() instanceof net.minecraft.server.level.ServerLevel sl) {
             // relished: a contented smack; can't stomach it: a sour gulp (the Meals page marks which, with the figure)
             boolean relish = taste == Tastes.Taste.RELISH;
@@ -149,6 +150,12 @@ public final class FoodEvents {
         }
     }
 
+    /** Baseline only. Work spends its own costs on top of this. */
+    public static double burnPerSecond(ServerPlayer player, boolean exerting) {
+        return PaceTable.current().burn(REST_PER_SECOND * (exerting ? EXERTION : 1.0))
+                * com.cybersicilian.exile_core.skills.Overachiever.appetite(player);
+    }
+
     @SubscribeEvent
     public void onTick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer player) || player.isCreative() || player.isSpectator()) return;
@@ -162,8 +169,7 @@ public final class FoodEvents {
             return;
         }
         boolean exerting = player.isSprinting() || player.isSwimming();
-        data.calories().drain(PaceTable.current().burn(REST_PER_SECOND * (exerting ? EXERTION : 1.0))
-                * com.cybersicilian.exile_core.skills.Overachiever.appetite(player));   // No Days Off (#2421)
+        data.calories().drain(burnPerSecond(player, exerting));
 
         // The vanilla food level is a gauge only: 1..20, never 0, so vanilla's own starvation never runs.
         FoodData vanilla = player.getFoodData();
