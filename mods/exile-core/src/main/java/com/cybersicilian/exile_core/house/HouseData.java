@@ -205,10 +205,39 @@ public final class HouseData extends SavedData {
 
     public House of(UUID owner) { return houses.get(owner); }
 
-    House claim(UUID owner) { return houses.computeIfAbsent(owner, House::new); }
+    private HomeChunks<House> chunks;
+
+    House claim(UUID owner) {
+        chunks = null; // a claim can move an existing bed, including to another dimension
+        return houses.computeIfAbsent(owner, House::new);
+    }
+
+    void bounds(House house, int[] next) {
+        if (!java.util.Arrays.equals(house.bounds, next)) chunks = null;
+        house.bounds = next;
+    }
+
+    /** Cover the two-block edit margin, or the eight-block bed fallback of House.near.
+     * Built lazily after load. Never maps rooms to an owner without a live narrow check. */
+    List<House> candidates(String dim, BlockPos p) {
+        if (chunks == null) {
+            var index = new HomeChunks<House>();
+            for (House h : houses.values()) {
+                int[] b = h.bounds;
+                if (b.length >= 6) index.add(h.dimension, b[0], b[2], b[3], b[5], 2, h);
+                else if (h.bed != null) index.add(h.dimension, h.bed.getX(), h.bed.getZ(),
+                        h.bed.getX(), h.bed.getZ(), 8, h);
+            }
+            chunks = index;
+        }
+        return chunks.candidates(dim, p.getX(), p.getZ());
+    }
 
     void forget(UUID owner) {
-        if (houses.remove(owner) != null) setDirty();
+        if (houses.remove(owner) != null) {
+            chunks = null;
+            setDirty();
+        }
     }
 
     Collection<House> all() { return houses.values(); }

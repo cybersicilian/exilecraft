@@ -1,9 +1,9 @@
 package com.cybersicilian.exile_core.mine;
 
 import com.cybersicilian.exile_core.compat.movement.FanUpdrafts;
-import java.util.ArrayDeque;
-import java.util.HashSet;
-import java.util.Set;
+import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
+import java.util.ArrayList;
+import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
@@ -17,27 +17,44 @@ import net.minecraft.world.level.block.state.BlockState;
  * does: that is what the fans are for.
  */
 public final class Ventilation {
+    private static final Direction[] SIDES = Direction.values();
+
     private Ventilation() {}
 
     public static boolean ventilated(Level level, BlockPos face, int reach) {
-        ArrayDeque<BlockPos> open = new ArrayDeque<>();
-        Set<BlockPos> seen = new HashSet<>();
+        return walk(face, reach, level::canSeeSky, (pos, room) -> {
+            if (!level.isLoaded(pos)) return Cell.WALL;
+            BlockState s = level.getBlockState(pos);
+            if (s.is(DeepMine.FANS)) return FanUpdrafts.stilled(level, pos) ? Cell.WALL : Cell.FAN;
+            return room && passable(level, pos, s) ? Cell.AIR : Cell.WALL;
+        });
+    }
+
+    enum Cell { WALL, AIR, FAN }
+
+    /** The position is scratch space. Read it synchronously, without retaining it. */
+    interface Probe { Cell read(BlockPos pos, boolean room); }
+
+    static boolean walk(BlockPos face, int reach, Predicate<BlockPos> sky, Probe probe) {
+        if (sky.test(face)) return true;
+        // Cache probes for this walk only. Doors, moving fans and asynchronous sky light
+        // can change between cuts even when no block was replaced.
+        var tested = new LongOpenHashSet();
+        var open = new ArrayList<BlockPos>();
         open.add(face.immutable());
-        seen.add(face.immutable());
-        while (!open.isEmpty()) {
-            BlockPos at = open.poll();
-            if (level.canSeeSky(at)) return true;
-            for (Direction d : Direction.values()) {
-                BlockPos next = at.relative(d);
-                if (seen.contains(next) || !level.isLoaded(next)) continue;
-                BlockState s = level.getBlockState(next);
-                if (s.is(DeepMine.FANS)) {
-                    if (!FanUpdrafts.stilled(level, next)) return true;
-                    continue;
-                }
-                if (seen.size() >= reach || !passable(level, next, s)) continue;
-                seen.add(next);
-                open.add(next);
+        tested.add(face.asLong());
+        var next = new BlockPos.MutableBlockPos();
+        for (int i = 0; i < open.size(); i++) {
+            BlockPos at = open.get(i);
+            if (i != 0 && sky.test(at)) return true;
+            for (Direction d : SIDES) {
+                next.setWithOffset(at, d);
+                if (!tested.add(next.asLong())) continue;
+                // Only passable cells count toward reach. Fans at the boundary still count.
+                boolean room = open.size() < reach;
+                Cell cell = probe.read(next, room);
+                if (cell == Cell.FAN) return true;
+                if (room && cell == Cell.AIR) open.add(next.immutable());
             }
         }
         return false;

@@ -106,7 +106,29 @@ public final class ExileInventoryScreen extends AbstractContainerScreen<ExileInv
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {}
 
     /** What's blocked now, and why: each blocked place's slot position and its hover text's key. */
+    private record Blocked(int x, int y, String why) {}
+    private final List<Blocked> layout = new ArrayList<>();
+    private InventoryRows layoutRows;
+    private int layoutPack, layoutRing;
+
     private void blocked(Place each) {
+        if (layoutRows != rows || layoutPack != menu.packSize() || layoutRing != menu.handRing()) {
+            layout.clear();
+            layoutRows = rows;
+            layoutPack = menu.packSize();
+            layoutRing = menu.handRing();
+            arrange((x, y, why) -> layout.add(new Blocked(x, y, why)));
+        }
+        for (Blocked b : layout) each.at(b.x, b.y, b.why);
+        // A body change can happen without a layout change. Only armour slots can be bare.
+        for (int i = ExileInventoryMenu.ARMOR; i < ExileInventoryMenu.OFFHAND; i++) {
+            Slot s = menu.getSlot(i);
+            EquipmentSlot bare = BodySlots.bare(s);
+            if (bare != null) each.at(s.x, s.y, BlockedSlot.BARE + bare.getName());
+        }
+    }
+
+    private void arrange(Place each) {
         for (int i = menu.packSize(); i < rows.pack() * 9; i++) each.at(packX(i), rows.packY(i), "exile_core.inventory.pack_more");
         if (menu.handResult().isActive()) {
             for (Slot cell : menu.handCells()) {
@@ -116,10 +138,6 @@ public final class ExileInventoryScreen extends AbstractContainerScreen<ExileInv
         List<AccessorySlots.Place> column = menu.column();
         for (int n = 0; n < column.size(); n++) {
             if (!column.get(n).open()) each.at(rows.columnX(n), rows.columnY(n), "exile_core.inventory.accessory_closed");
-        }
-        for (Slot s : menu.slots) {
-            EquipmentSlot bare = BodySlots.bare(s);
-            if (bare != null) each.at(s.x, s.y, BlockedSlot.BARE + bare.getName());
         }
     }
 

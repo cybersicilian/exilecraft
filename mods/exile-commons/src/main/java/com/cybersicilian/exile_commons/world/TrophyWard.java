@@ -68,6 +68,8 @@ public final class TrophyWard {
     }
 
     private static volatile Map<String, List<Warded>> index = Map.of();
+    // Server thread. Store ids only, so a forgotten town can never be mutated through the index.
+    private static Map<String, Map<BlockPos, List<UUID>>> mounts = Map.of();
 
     private TrophyWard() {}
 
@@ -202,14 +204,20 @@ public final class TrophyWard {
         if (e.getLevel() instanceof ServerLevel level && !index.isEmpty()) takeDown(level, e.getAffectedBlocks());
     }
 
-    private static void takeDown(ServerLevel level, List<BlockPos> positions) {
-        if (positions.isEmpty()) return;
-        SettlementData data = SettlementData.get(level.getServer());
+    static void takeDown(ServerLevel level, List<BlockPos> positions) {
+        if (positions.isEmpty() || mounts.isEmpty()) return;
+        var here = mounts.get(level.dimension().location().toString());
+        if (here == null) return;
+        SettlementData data = null;
         boolean any = false;
-        String dim = level.dimension().location().toString();
-        for (SettlementData.Town t : data.towns()) {
-            if (t.settlement.ward.isEmpty() || !t.dimension.equals(dim)) continue;
-            for (BlockPos p : positions) any |= t.settlement.ward.unmount(pos(p)).isPresent();
+        for (BlockPos p : positions) {
+            var ids = here.get(p);
+            if (ids == null) continue;
+            if (data == null) data = SettlementData.get(level.getServer());
+            for (UUID id : ids) {
+                var town = data.town(id).orElse(null);
+                if (town != null) any |= town.settlement.ward.unmount(pos(p)).isPresent();
+            }
         }
         if (any) changed(data);
     }
@@ -252,11 +260,17 @@ public final class TrophyWard {
 
     static void rebuild(SettlementData data) {
         Map<String, List<Warded>> next = new HashMap<>();
+        Map<String, Map<BlockPos, List<UUID>>> byPosition = new HashMap<>();
         for (SettlementData.Town t : data.towns()) {
+            if (t.settlement.ward.isEmpty()) continue;
+            var here = byPosition.computeIfAbsent(t.dimension, k -> new HashMap<>());
+            for (Pos p : t.settlement.ward.all().keySet())
+                here.computeIfAbsent(new BlockPos(p.x(), p.y(), p.z()), k -> new ArrayList<>()).add(t.settlement.id);
             Warded w = new Warded(t.dimension, t.center);
             for (String species : t.settlement.ward.species()) next.computeIfAbsent(species, k -> new ArrayList<>()).add(w);
         }
         next.replaceAll((k, v) -> List.copyOf(v));
+        mounts = byPosition;
         index = Map.copyOf(next);
     }
 
@@ -268,6 +282,7 @@ public final class TrophyWard {
     @SubscribeEvent
     public static void onServerStopped(ServerStoppedEvent e) {
         index = Map.of();
+        mounts = Map.of();
         usedStands.clear();
     }
 

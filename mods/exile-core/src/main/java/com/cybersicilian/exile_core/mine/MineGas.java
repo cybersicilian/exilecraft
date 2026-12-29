@@ -95,9 +95,16 @@ public final class MineGas {
         GasPockets gas = GasPockets.get(level);
         Pocket before = gas.at(level, face);
         Face kind = mined.is(DeepMine.SEAMS) ? Face.SEAM : Face.ROCK;
-        Pocket after = MineAir.mined(before, kind, face.getY(), Ventilation.ventilated(level, face, r.ventReach()), r);
+        // Ventilation only clears gas. When even still air would be clean the walk cannot
+        // change the result. A pre-existing pocket above the depth line still needs the walk.
+        Pocket still = MineAir.mined(before, kind, face.getY(), false, r);
+        Pocket after = ventilate(still, () -> Ventilation.ventilated(level, face, r.ventReach()));
         gas.set(level, face, after);
         return after;
+    }
+
+    static Pocket ventilate(Pocket still, java.util.function.BooleanSupplier moving) {
+        return still.equals(Pocket.EMPTY) || moving.getAsBoolean() ? Pocket.EMPTY : still;
     }
 
     /** The blast: firedamp burns all at once where the flame met it, and the working's pocket is spent. */

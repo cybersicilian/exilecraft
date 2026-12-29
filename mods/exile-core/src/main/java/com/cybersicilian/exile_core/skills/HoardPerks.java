@@ -76,9 +76,8 @@ public final class HoardPerks {
         Click click = CLICKS.remove(p.getUUID());
         if (click == null || click.tick() != p.level().getGameTime()) return;
         List<UUID> owners = new ArrayList<>();
-        for (ServerPlayer o : p.server.getPlayerList().getPlayers()) {
-            if (o != p && o.level() == p.level() && (ExileSkills.has(o, JEALOUS) || ExileSkills.has(o, GUARD_DOG))
-                    && Houses.inHome(o, click.pos())) owners.add(o.getUUID());
+        for (ServerPlayer o : Houses.ownersAt(p.serverLevel(), click.pos())) {
+            if (o != p && (ExileSkills.has(o, JEALOUS) || ExileSkills.has(o, GUARD_DOG))) owners.add(o.getUUID());
         }
         if (!owners.isEmpty()) WATCHES.put(p.getUUID(), new Watch(click.pos(), owners, count(e.getContainer())));
     }

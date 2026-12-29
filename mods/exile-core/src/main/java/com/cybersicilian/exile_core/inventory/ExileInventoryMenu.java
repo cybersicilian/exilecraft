@@ -36,6 +36,7 @@ public final class ExileInventoryMenu extends AbstractContainerMenu implements H
 
     private final Player player;
     private final HandGrid grid;
+    private final WornPack worn;
     private final List<AccessorySlots.Place> column;
     /** Which column place each accessory slot stands in. */
     private final int[] places;
@@ -50,7 +51,8 @@ public final class ExileInventoryMenu extends AbstractContainerMenu implements H
         this.player = inv.player;
         this.grid = new HandGrid(this, player);
         this.column = List.copyOf(column);
-        IItemHandlerModifiable pack = player.level().isClientSide ? new ItemStackHandler(PackRows.MAX) : new WornPack(player);
+        worn = player.level().isClientSide ? null : new WornPack(player);
+        IItemHandlerModifiable pack = worn == null ? new ItemStackHandler(PackRows.MAX) : worn;
         addSlot(grid.resultSlot(RESULT_X, RESULT_Y));
         for (int r = 0; r < CRAFT_SIZE; r++) {
             for (int c = 0; c < CRAFT_SIZE; c++) addSlot(grid.cell(r, c, CRAFT_X + c * SLOT, CRAFT_Y + r * SLOT, () -> false));
@@ -108,15 +110,18 @@ public final class ExileInventoryMenu extends AbstractContainerMenu implements H
 
     /** Each server tick: the worn pack's slots, your own grid's ring and its work. */
     private void measure() {
-        if (!(player instanceof ServerPlayer sp)) return;
-        packSize.set(PackRows.size(sp));
+        if (worn == null || !(player instanceof ServerPlayer)) return;
+        packSize.set(worn.size());
         grid.tick();
     }
 
     @Override
     public void broadcastChanges() {
-        measure();
-        super.broadcastChanges();
+        if (worn == null) super.broadcastChanges();
+        else worn.broadcast(() -> {
+            measure();
+            super.broadcastChanges();
+        });
     }
 
     @Override

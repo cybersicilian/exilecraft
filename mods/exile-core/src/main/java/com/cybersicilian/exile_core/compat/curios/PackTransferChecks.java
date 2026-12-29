@@ -1,7 +1,9 @@
 package com.cybersicilian.exile_core.compat.curios;
 
 import com.cybersicilian.exile_core.api.MockPlayers;
+import com.cybersicilian.exile_core.inventory.AccessorySlots;
 import com.cybersicilian.exile_core.inventory.BackSlot;
+import com.cybersicilian.exile_core.inventory.ExileInventoryMenu;
 import com.cybersicilian.exile_core.inventory.PackRows;
 import com.cybersicilian.exile_core.storage.Carried;
 import net.minecraft.core.BlockPos;
@@ -53,8 +55,15 @@ final class PackTransferChecks {
                 h.assertTrue(worn.insertItem(i, new ItemStack(Items.COBBLESTONE, 64), false).isEmpty(), "fill " + i);
             }
             h.assertValueEqual(cargo(p), slots * 64, "full pack counted once");
+            var menu = new ExileInventoryMenu(1, p.getInventory(), AccessorySlots.column(p));
+            menu.broadcastChanges();
+            h.assertValueEqual(menu.packSize(), slots, "worn menu capacity");
+            h.assertTrue(menu.getSlot(ExileInventoryMenu.PACK).getItem().is(Items.COBBLESTONE), "first pack row");
             ItemStack stack = BackSlot.get(p).copy();
             back.setStackInSlot(0, ItemStack.EMPTY);
+            menu.broadcastChanges();
+            h.assertValueEqual(menu.packSize(), 0, "removed pack still open");
+            h.assertTrue(menu.getSlot(ExileInventoryMenu.PACK).getItem().isEmpty(), "stale pack contents");
             BlockPos at = h.absolutePos(new BlockPos(1, 1, 1));
             h.getLevel().setBlockAndUpdate(at, block.defaultBlockState());
             if (!(h.getLevel().getBlockEntity(at) instanceof BackpackBlockEntity placed)) {
@@ -75,6 +84,9 @@ final class PackTransferChecks {
             BackpackBlock.playerInteract(new PlayerInteractEvent.RightClickBlock(p, InteractionHand.MAIN_HAND, at, hit));
             h.assertTrue(p.getMainHandItem().is(item) && h.getLevel().isEmptyBlock(at), "pickup failed");
             h.assertTrue(BackSlot.wear(p, p.getMainHandItem()), "could not re-equip pack");
+            menu.broadcastChanges();
+            h.assertValueEqual(menu.packSize(), slots, "re-equipped menu capacity");
+            h.assertTrue(menu.getSlot(ExileInventoryMenu.PACK).getItem().is(Items.PAPER), "stale re-equipped pack");
             IItemHandler lifted = PackRows.of(p);
             if (lifted == null) { h.fail("missing lifted handler"); return; }
             h.assertTrue(lifted.extractItem(0, 1, false).is(Items.PAPER), "lost paper");

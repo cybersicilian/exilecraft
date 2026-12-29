@@ -20,8 +20,6 @@ import java.util.Set;
 import java.util.UUID;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.ListTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.TickTask;
@@ -48,7 +46,10 @@ public final class Fellows {
 
     private Fellows() {}
 
+    private static final HouseFeed HOUSES = new HouseFeed();
+
     public static void init(IEventBus modBus, ModContainer container) {
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent e) -> HOUSES.clear());
         CompanyConfig.register(container);
         CompanyNet.init(modBus);
         PartyTradeNet.init(modBus);
@@ -61,7 +62,10 @@ public final class Fellows {
             if (e.getEntity() instanceof ServerPlayer p) saw(p);
         });
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> {
-            if (e.getEntity() instanceof ServerPlayer p) later(p.server, companions(p));
+            if (e.getEntity() instanceof ServerPlayer p) {
+                HOUSES.forget(p);
+                later(p.server, companions(p));
+            }
         });
         NeoForge.EVENT_BUS.addListener((com.cybersicilian.exile_core.character.SleeperWokeEvent e) -> saw(e.player()));
         NeoForge.EVENT_BUS.addListener(EventPriority.LOW, Fellows::onTabName);
@@ -202,7 +206,7 @@ public final class Fellows {
         FellowEvents.merge(who.server, c);
         if (c.kind() == Kind.PARTY) com.cybersicilian.exile_core.skills.SocialUnlocks.welcome(who, awake(who.server, c));   // Warm Welcome
         before.addAll(c.members().stream().map(Member::character).toList());
-        refresh(who.server, before);
+        refresh(who.server, before, c.kind() == Kind.HOUSE);
     }
 
     // ---- The Ledger's verbs ----------------------------------------------------------------------------------------
@@ -244,7 +248,7 @@ public final class Fellows {
             default -> {}
         }
         CompanyRegister.get(p.server).setDirty();
-        refresh(p.server, touched);
+        refresh(p.server, touched, a.kind() == Kind.HOUSE || a.verb() == CompanyNet.Verb.FOUND);
     }
 
     /** A succession law by name, or null for none (#3110). */
@@ -326,11 +330,15 @@ public final class Fellows {
         if (!others.isEmpty()) CompanyRegister.get(p.server).setDirty();
         if (waking) FellowEvents.catchUp(p);
         others.add(me);
-        refresh(p.server, others);
+        refresh(p.server, others, waking);
     }
 
     /** Sends each awake character among {@code characters} its view, puts it on its party's team, and renames it in the tab list. */
     static void refresh(MinecraftServer server, Set<UUID> characters) {
+        refresh(server, characters, true);
+    }
+
+    private static void refresh(MinecraftServer server, Set<UUID> characters, boolean houses) {
         for (UUID id : characters) {
             ServerPlayer o = Characters.awake(server, id);
             if (o == null) continue;
@@ -338,25 +346,7 @@ public final class Fellows {
             PartyTeams.sync(o);
             o.refreshTabListName();
         }
-        sendHouses(server);
-    }
-
-    /** Tells every client each online player's house (#1848): its banner on a plain cloak, its name on the nameplate. */
-    private static void sendHouses(MinecraftServer server) {
-        ListTag list = new ListTag();
-        for (ServerPlayer o : server.getPlayerList().getPlayers()) {
-            house(o).ifPresent(h -> {
-                CompoundTag t = new CompoundTag();
-                t.putUUID("id", o.getUUID());
-                t.putString("name", h.name());
-                h.banner().ifPresent(b -> t.put("banner", CompanyRegister.banner(b)));
-                list.add(t);
-            });
-        }
-        CompoundTag data = new CompoundTag();
-        data.put("houses", list);
-        CompanyNet.Houses msg = new CompanyNet.Houses(data);
-        for (ServerPlayer o : server.getPlayerList().getPlayers()) ToClient.send(o, msg);
+        if (houses) HOUSES.update(server.getPlayerList().getPlayers());
     }
 
     /** {@link #refresh} on the next tick: after a player has left the list. */

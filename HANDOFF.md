@@ -76,7 +76,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Both profiles. Check [sound buffers](docs/native-pressure.md#sound-buffer-memory), [structure input](docs/world-load-heap.md#block-fields) and [effects](docs/cave-effects.md) in play. Verify audio, generation, reload, fades, icons, WATUT, Lodestone, caves, portals, Iris, RAM and frame times. Keep warmCaves off.
 
-**2026-12-29 · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Pair nearby, Ledger, trade, counter quotes and machine panels v2 per interaction-lag receipt. Verify both grids, batch, NPC moves, barter, crew privacy, party progress, locks, Research, #3801, arena, Catalogue and XP. Pending paired run.
+**2026-12-29 · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Pair nearby, Ledger, trade, quotes, panels and company_houses v2 per interaction-lag receipt. Test gas, pack swaps, builds, trophies, owned chests and affiliations alongside prior #3801 checks.
 
 **2026-12-29 · #3709** · [State and model trials](docs/state-memory.md#model-references-and-render-lists) and [terrain sampling](docs/atlas-rows.md#terrain-correction-after-8) off. Private [callbacks](docs/state-memory.md#registrate-builder-callbacks), paired lists and [blur](docs/state-memory.md#blur-shader-reloads) outside .9. [Bake lists](docs/state-memory.md#directional-face-lists) rejected. Check pixels, reload, RAM and FPS after #3750.
 

@@ -218,7 +218,7 @@ public final class Houses {
         h.dimension = level.dimension().location().toString();
         h.bed = bed;
         h.lodging = lodging;
-        apply(h, s, ConstructionPerks.of(h.owner, player));
+        apply(data, h, s, ConstructionPerks.of(h.owner, player));
         walked(h, s, stamp);
         h.settleAtMs = System.currentTimeMillis() + SETTLE_AFTER_MS;
         data.setDirty();
@@ -240,7 +240,7 @@ public final class Houses {
      * Takes a scan for the home's, its looks as the Realtor assessed them: a room nobody has assessed has none. The
      * owner's Construction perks ({@link ConstructionPerks}: Leaded Lights, Skylights, Heirloom) score their rooms.
      */
-    private static void apply(HouseData.House h, Scanned s, ConstructionPerks.Builder builder) {
+    private static void apply(HouseData data, HouseData.House h, Scanned s, ConstructionPerks.Builder builder) {
         List<HouseData.Room> rooms = new ArrayList<>();
         List<HomeScore.HouseRoom> scored = new ArrayList<>();
         for (int i = 0; i < s.rooms().size(); i++) {
@@ -256,7 +256,7 @@ public final class Houses {
         }
         h.rooms = List.copyOf(rooms);
         h.score = HomeScore.houseScore(scored);
-        h.bounds = s.house().valid() ? s.house().bounds() : new int[0];
+        data.bounds(h, s.house().valid() ? s.house().bounds() : new int[0]);
         h.frontDoors = s.frontDoors();
     }
 
@@ -267,7 +267,7 @@ public final class Houses {
         HouseData data = HouseData.get(level.getServer());
         String dim = level.dimension().location().toString();
         long now = System.currentTimeMillis();
-        for (HouseData.House h : data.all()) {
+        for (HouseData.House h : data.candidates(dim, pos)) {
             if (!h.near(dim, pos, 2)) continue;
             h.lastChangeMs = now;
             h.rescanAtMs = now + RESCAN_AFTER_MS;
@@ -314,7 +314,7 @@ public final class Houses {
         }
         if (lodging) s = s.lodging();
         h.lodging = lodging;
-        apply(h, s, ConstructionPerks.of(h.owner, owner));
+        apply(data, h, s, ConstructionPerks.of(h.owner, owner));
         data.setDirty();
         if (h.rooms.stream().anyMatch(r -> r.source().equals("pending")) && h.pendingChecks < PENDING_CHECKS) {
             h.pendingChecks++;
@@ -424,6 +424,18 @@ public final class Houses {
     public static BlockPos bed(ServerPlayer p, ResourceKey<net.minecraft.world.level.Level> dimension) {
         if (p.getRespawnPosition() != null && p.getRespawnDimension() == dimension) return p.getRespawnPosition();
         return homeBed(p, dimension).orElse(null);
+    }
+
+    /** All awake owners here, including overlapping homes. Resolve character identity at use time. */
+    public static List<ServerPlayer> ownersAt(ServerLevel level, BlockPos at) {
+        var data = HouseData.get(level.getServer());
+        var owners = new ArrayList<ServerPlayer>();
+        for (var house : data.candidates(level.dimension().location().toString(), at)) {
+            if (house.rooms.stream().noneMatch(room -> room.holds(at))) continue;
+            ServerPlayer owner = Characters.awake(level.getServer(), house.owner);
+            if (owner != null && owner.level() == level && homeHere(owner)) owners.add(owner);
+        }
+        return owners;
     }
 
     /** Whether this block is inside a room of the player's own home, in the dimension they stand in. */

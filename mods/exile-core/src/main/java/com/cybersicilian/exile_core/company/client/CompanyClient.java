@@ -12,7 +12,6 @@ import com.cybersicilian.exile_core.ui.client.dusk.DuskBanner;
 import com.cybersicilian.exile_core.vanity.CloakItem;
 import java.util.ArrayDeque;
 import java.util.Deque;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -21,7 +20,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -62,7 +60,7 @@ public final class CompanyClient {
     public static void init(IEventBus modBus) {
         CompanyNet.onView = v -> view = CompanyView.read(v.data());
         CompanyNet.onMarks = m -> marks = m.apply(marks);
-        CompanyNet.onHouses = h -> houses = houses(h.data());
+        CompanyNet.onHouses = h -> houses = h.apply(houses, CompanyClient::readHouse);
         NeoForge.EVENT_BUS.addListener(CompanyClient::onNameTag);
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> {
             houses = Map.of();
@@ -146,16 +144,10 @@ public final class CompanyClient {
         return out;
     }
 
-    private static Map<UUID, House> houses(CompoundTag data) {
-        Map<UUID, House> out = new HashMap<>();
-        for (Tag x : data.getList("houses", Tag.TAG_COMPOUND)) {
-            CompoundTag t = (CompoundTag) x;
-            if (!t.hasUUID("id")) continue;
-            Company.Banner b = t.contains("banner") ? CompanyRegister.banner(t.getCompound("banner")) : null;
-            out.put(t.getUUID("id"), new House(t.getString("name"), b == null ? null : base(b),
-                    b == null ? BannerPatternLayers.EMPTY : patterns(b)));
-        }
-        return Map.copyOf(out);
+    private static House readHouse(CompoundTag t) {
+        Company.Banner b = t.contains("banner") ? CompanyRegister.banner(t.getCompound("banner")) : null;
+        return new House(t.getString("name"), b == null ? null : base(b),
+                b == null ? BannerPatternLayers.EMPTY : patterns(b));
     }
 
     /** The house's name after a member's on their nameplate, in gold as in the tab list. */

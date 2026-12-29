@@ -4,10 +4,14 @@ import com.cybersicilian.exile.rules.company.Company.Kind;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.net.ToClient;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.function.Function;
 import java.util.UUID;
 import java.util.function.Consumer;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -149,12 +153,24 @@ public final class CompanyNet {
 
     /**
      * Server to every client, when anyone's house changes and at each login or wake (#1848): each online player's house
-     * by entity UUID, {@code {id, name, banner?}} in a list under {@code houses}, so cloaks and nameplates can show it.
+     * by entity UUID. A full list replaces the baseline. Later rows replace one name and banner or remove the id.
      */
     public record Houses(CompoundTag data) implements CustomPacketPayload {
         public static final Type<Houses> TYPE = payloadType("company_houses");
         public static final StreamCodec<FriendlyByteBuf, Houses> CODEC = ByteBufCodecs.COMPOUND_TAG.<FriendlyByteBuf>cast()
                 .map(Houses::new, Houses::data);
+
+        public <T> Map<UUID, T> apply(Map<UUID, T> before, Function<CompoundTag, T> read) {
+            Map<UUID, T> rows = data.getBoolean("full") ? new HashMap<>() : new HashMap<>(before);
+            for (var value : data.getList("houses", Tag.TAG_COMPOUND)) {
+                CompoundTag t = (CompoundTag) value;
+                if (!t.hasUUID("id")) continue;
+                var id = t.getUUID("id");
+                if (t.contains("name", Tag.TAG_STRING)) rows.put(id, read.apply(t));
+                else rows.remove(id);
+            }
+            return Map.copyOf(rows);
+        }
 
         @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
@@ -181,7 +197,7 @@ public final class CompanyNet {
                 }))
                 .playToClient(View.TYPE, View.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onView.accept(msg)))
                 .playToClient(Note.TYPE, Note.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onNote.accept(msg)))
-                .playToClient(Houses.TYPE, Houses.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onHouses.accept(msg))));
+                .versioned("2").playToClient(Houses.TYPE, Houses.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onHouses.accept(msg))));
     }
 
     static void note(ServerPlayer to, String key, String... names) { ToClient.send(to, new Note(key, List.of(names))); }

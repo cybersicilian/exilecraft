@@ -41,6 +41,30 @@ public final class TrophyWardGameTest {
 
     private TrophyWardGameTest() {}
 
+    @GameTest(template = "empty")
+    public static void breakingOneTrophyPreservesItsNeighbour(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var data = SettlementData.get(level.getServer());
+        var at = helper.absolutePos(new BlockPos(1, 2, 1));
+        var town = data.found(level, at, "Two Skulls");
+        try {
+            var first = new com.cybersicilian.exile.rules.Pos(at.getX(), at.getY(), at.getZ());
+            var second = new com.cybersicilian.exile.rules.Pos(at.getX() + 1, at.getY(), at.getZ());
+            var ward = town.settlement.ward;
+            ward.mount("minecraft:stray", first);
+            ward.mount("minecraft:zombie", second);
+            TrophyWard.refresh(level.getServer());
+            TrophyWard.takeDown(level, java.util.List.of(at.west(), at, at));
+            helper.assertTrue(ward.at(first).isEmpty() && ward.at(second).isPresent(), "removed the wrong mount");
+            TrophyWard.takeDown(level, java.util.List.of(at.east()));
+            helper.assertTrue(ward.at(second).isEmpty(), "remaining mount lost from index");
+        } finally {
+            data.forget(town.settlement.id);
+            TrophyWard.refresh(level.getServer());
+        }
+        helper.succeed();
+    }
+
     /** #367: a trophy hanging before the town is founded wards it from the founding on. */
     @GameTest(template = "empty")
     public static void aTrophyHungBeforeTheTownWardsItOnceFounded(GameTestHelper helper) {
