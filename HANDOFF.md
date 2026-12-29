@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-29 · [Starfall Wiki #3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · [Getting Started](https://cybersicilian.github.io/exilecraft/guide-getting-started.html) has four steps and links to Landfall. The player edition has 25 guides. [Authoring and offline checks](tools/wiki/README.md#player-copy). Keep the starter under 16 KiB with [Field Guide #3817](https://github.com/cybersicilian/exilecraft/issues/3817) enabled.
+
 **2026-12-29 · Ledger #3793** · Pinned goal HUD. Playtest pending.
 
 **2026-12-29 · [Economic Observatory](libs/exile-sim/observatory/README.md)** · Pair module, viewer and game for [#3798](https://github.com/cybersicilian/exilecraft/issues/3798). Check native and served replay against the same export.
@@ -496,6 +498,8 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+
+- **2026-12-29 13:45 MST** · codex-mcp-client · `main` `18e4f32`→`fe97647` (50 commits) · `h-5e07e4` — Starfall Wiki #3798 published at 562869fa7e and integrated at 3772cd71f7. All 25 guides and #3817 link together. Getting Started is 6,357 bytes with four steps and no table. The 19,062-page check and 58 live browser checks passed. **Next:** Wiki complete. #3798 stays with the release owner for game acceptance. **Decided:** Link to the Landfall catalogue and guard the starter at 16 KiB. Keep the technical reference separate. Only the verified wiki paths went to Pages.
 - **2026-12-29 13:43 MST** · codex-mcp-client · `main` `61f4fb5`→`e8c9b05` (5 commits) · `h-4a0775` — #3793 Pinned HUD e8c9b05297. Offline layout and visibility passed. **Next:** Check direct and routed pins beside quests in .9. **Decided:** Put the actionable item on a ribbon. Separate the goal fraction and queue count.
 - **2026-12-29 13:24 MST** · codex-mcp-client · `main` `80ccd63`→`693596c` (8 commits) · `h-ccc772` — #3709 First Aid buffer replay. **Next:** Verify in play after #3750. **Decided:** Private patch only.
 - **2026-12-29 13:16 MST** · codex-mcp-client · `main` `0c54d6e`→`1fc0dc4` (39 commits) · `h-86908d` — #3461 Screened 1,617 perks and 356 feats. Changed 37 perks and 25 feats across combat, movement, workshops, field work, sleep, towns and trails. See tools/skills/mechanics_review.tsv. **Next:** #1821 #3749 Continue check_mechanics.py --open. 531 candidate gaps, 613 traces, 14 partial changes. Pair Core, Compat and Monster Expansion for #3798 trials. No build or launch. **Decided:** Keep an explicit unresolved queue. Description coverage and Java references cannot verify game behavior.
