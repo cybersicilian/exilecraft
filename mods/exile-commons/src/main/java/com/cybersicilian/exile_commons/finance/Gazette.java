@@ -7,7 +7,7 @@ import static com.cybersicilian.exile_commons.finance.Exchange.*;
 final class Gazette {
     record Quote(long issued,long bid,long ask,long depth,List<long[]> tape) {}
     record Filing(int id,Trade kind,long cash,long reserve,long income,long wages,long inputs,long fees,long debt,
-                  long dividends,long newsDay,News news,boolean failed,Quote common,Quote preferred,List<List<Object>> terms,List<long[]> basket,long[] desk,Projects.Notice project,List<Perils.Entry> incidents,Concessions.Report counter,long[] corporate,Expeditions.Return voyage) {}
+                  long dividends,long newsDay,News news,boolean failed,Quote common,Quote preferred,List<List<Object>> terms,List<long[]> basket,long[] desk,Projects.Notice project,List<Perils.Entry> incidents,Concessions.Report counter,long[] corporate,Expeditions.Return voyage,List<BranchRecord.Entry> events,String steward) {}
     private static long corporate(Exchange b,Firm issuer,String asset) {
         long units=0;
         for(var e:b.owners(asset+issuer.id).entrySet()) {
@@ -54,16 +54,15 @@ final class Gazette {
             out.add(new Filing(f.id,f.kind,b.cash(f.key()),f.reserve,f.income,f.wages,f.inputs,f.fees,
                     Contracts.due(b,f.key()),f.paid,f.newsDay,f.news,f.failed,quote(b,"c"+f.id),quote(b,"p"+f.id),terms,portfolios.get(f.key()),
                     Banking.registrar(f)?new long[]{f.missed,Banking.cushion(f),Banking.liquid(b,f)}:null,f.id==1?b.projects.last:null,
-                    f.id==1&&!incidents.isEmpty()?incidents:null,b.shops.report(f.id),new long[]{corporate(b,f,"c"),corporate(b,f,"p")},b.writs.last(f.key())));
+                    f.id==1&&!incidents.isEmpty()?incidents:null,b.shops.report(f.id),new long[]{corporate(b,f,"c"),corporate(b,f,"p")},b.writs.last(f.key()),
+                    f.events.isEmpty()?null:f.events,f.id==1?("Tithe".equals(f.director)?"TITHE":"VELLUM"):null));
         }
         return JSON.toJson(out);
     }
     static List<String> page(Exchange b,String who) {
         List<String> lines=new ArrayList<>();
         lines.add("◆ "+BANK+" · "+SIGN);
-        lines.add(b.firms.get(1).director.equals("Vellum")?
-            "Vellum: I outlived six crowns. Their arrears are in excellent health.":
-            "Tithe: Vellum counts every bead twice. I prefer to collect it twice.");
+        lines.add(BranchRecord.voice(b.firm(1)));
         for(var e:b.perils.filings(b.day).reversed()) {
             lines.add("Day "+e.day()+" · "+e.cause()+" · "+e.lost()+" units lost · indemnity "+e.paid());
             if(e.cause()==Perils.Cause.SACK) lines.add("Tithe: Arson is covered. Arson with a flag is foreign policy.");
@@ -98,6 +97,7 @@ final class Gazette {
                 (b.resale.containsKey(d.id())?" · buy for "+b.resale.get(d.id())+" · promised "+(d.face()+d.fee()):"")+
                 (b.calls.containsKey(d.id())?" · cure by day "+(b.calls.get(d.id())+1):"")+
                 (b.invited.containsKey(d.id())?" · private to "+b.invited.get(d.id()):"")+
+                (b.counters.containsKey(d.id())?" · counter "+b.counters.get(d.id()).price()+" plus "+b.counters.get(d.id()).fee():"")+
                 (mine?" · custody "+b.holdings.getOrDefault(lock(d.id()),Map.of()):""));
         }
         return lines;

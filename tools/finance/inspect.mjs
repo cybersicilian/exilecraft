@@ -21,6 +21,9 @@ try {
       assert.equal(await expedition.count(),1);
       await expedition.locator('summary').click();
       assert.match(await expedition.innerText(),/8 net/);
+      const events=expedition.getByRole("table",{name:"Recent Settlements"});
+      assert.match(await events.innerText(),/Delivered/);
+      assert(await events.evaluate(el=>el.scrollWidth<=el.parentElement.clientWidth+1));
       if(out&&width!==320)await p.screenshot({path:out+'/venture-'+width+'.png',fullPage:true});
       await p.locator('[name=q]').fill('smelter');
       const store=p.locator('#filings details:visible');

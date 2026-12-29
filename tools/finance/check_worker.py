@@ -48,6 +48,15 @@ def check(path, filings, contracts, works, inspect=False):
         civic=project(dict(day=2,towns=[dict(town, filings=works)]), report, {})['finance']
         assert len(civic)==len(rows)+2 and put(civic)==204
         assert 'n-smith' not in json.dumps(civic) and 'shop-owner' not in json.dumps(civic)
+        assert civic[0]['steward'] in ('TITHE','VELLUM')
+        event=civic[-1]['events'][0]
+        assert event==dict(kind='WRIT',result='DELIVERED',writer=False,day=2)
+        for bad in [dict(writer=1),dict(holder='private'),dict(kind='LOAN'),dict(result='constructor'),dict(day=3)]:
+            assert put([civic[-1] | dict(events=[event | bad])])==400
+        assert put([civic[0] | dict(steward='private')])==400
+        assert put([civic[-1] | dict(steward='TITHE')])==400
+        assert put([civic[-1] | dict(events=[event]*6)])==400
+        print('PASS bounded institutional settlements and named Hoard mandate without counterparties',flush=True)
         voyage=civic[-1]['voyage']
         assert voyage==dict(result="KIN",day=2,award=24,wages=6,restitution=8,fee=2)
         for bad in [dict(result="LAPSED"),dict(wages=8),dict(restitution=7),dict(officer="name"),dict(site=2)]:

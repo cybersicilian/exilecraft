@@ -22,6 +22,7 @@ public final class Exchange {
         String director, clerk;
         long income, wages, inputs, fees, paid, reserve = 2, lastLoss = -1, lastRun = -1;
         boolean failed, retain;
+        List<BranchRecord.Entry> events=new ArrayList<>();
         News news = News.CHARTER;
         long newsDay;
         Map<String,String> votes = new TreeMap<>();
@@ -38,6 +39,7 @@ public final class Exchange {
     Map<String, Map<String,Long>> holdings = new TreeMap<>();
     Map<Integer,Order> orders = new TreeMap<>();
     Map<Integer,Contracts.Deal> deals = new TreeMap<>();
+    Map<Integer,Contracts.Counter> counters=new TreeMap<>();
     Map<Integer,String> invited=new TreeMap<>();
     Map<Integer,Long> resale=new TreeMap<>(),basis=new TreeMap<>(),lastSale=new TreeMap<>();
     Map<Integer,Long> calls=new TreeMap<>();
@@ -80,6 +82,7 @@ public final class Exchange {
         x.flows=new TreeMap<>(x.flows);
         x.orders=new TreeMap<>(x.orders);
         x.deals=new TreeMap<>(x.deals);
+        x.counters=new TreeMap<>(x.counters);
         x.invited=new TreeMap<>(x.invited);
         x.calls=new TreeMap<>(x.calls);
         x.resale=new TreeMap<>(x.resale);
@@ -147,7 +150,15 @@ public final class Exchange {
         require(firms.size()<=64 && orders.size()<=512 && deals.size()<=256 && holdings.size()<=4096,"Register full");
         for(var h:holdings.values()) for(long v:h.values()) require(v>0,"Bad custody");
         for(var f:firms.values()) {
+            require(f.events.size()<=5 && f.events.stream().allMatch(e->e.day()>=0 && e.day()<=day && e.kind()!=null && e.result()!=null),
+                "Invalid public receipts");
             require(total("c"+f.id)==10 && total("p"+f.id)==(f.id==1?0:4),"Broken share register");
+        }
+        for(var entry:counters.entrySet()) {
+            var d=deals.get(entry.getKey());
+            var quote=entry.getValue();
+            require(d!=null && !d.live() && invited.containsKey(d.id()) && quote.price()>0 && quote.price()<=1_000_000
+                && quote.fee()>0 && quote.fee()<=1_000_000 && cash(lock(d.id()))==quote.cost(d),"Unfunded counteroffer");
         }
         for(var i:invited.entrySet()) {
             var d=deals.get(i.getKey());
@@ -392,6 +403,10 @@ public final class Exchange {
                     ". The debt may default. A resale does not pay the borrower twice.";
             }
             case "list" -> "A buyer keeps the claim and collateral rights. Your proceeds arrive only on sale.";
+            case "repay" -> "Settle the outstanding principal and all promised interest early. The pledge returns now.";
+            case "counter" -> "The branch holds the revised price and fee in full until accepted, withdrawn or expired.";
+            case "agree" -> "Accept the funded price. Receive the fee now and the balance on physical delivery.";
+            case "decline","retract" -> "Refund the proposed price and fee. The original offer stays open.";
             case "assign" -> "The recipient acquires the repayment claim for no consideration.";
             case "dividend" -> "Preferred holders are paid first. Only uncommitted realised gains can leave.";
             default -> "Only the displayed instruction will be signed. It expires in 30 seconds.";
@@ -432,9 +447,9 @@ public final class Exchange {
                 actor=f.key();
                 a=Arrays.copyOfRange(a,2,a.length);
                 op=a[0];
-                require(Set.of("buy","sell","offer","forward","take","exercise","cancel","close","assign","margin","return","list","unlist","purchase","sponsor").contains(op),"Outside the charter");
+                require(Set.of("buy","sell","offer","forward","take","exercise","cancel","close","assign","margin","return","list","unlist","purchase","sponsor","counter","agree","retract","decline","repay").contains(op),"Outside the charter");
             }
-            if(!Set.of("found","buy","sell","offer","forward","exercise","margin","list","assign","merge","elect").contains(op))
+            if(!Set.of("found","buy","sell","offer","forward","exercise","margin","list","assign","merge","elect","counter").contains(op))
                 require(a.length==2,"Unexpected terms. Read /finance help");
             switch(op) {
                 case "found" -> { require(a.length==3 || a.length==4,"found type price [registrar]");
@@ -480,7 +495,7 @@ public final class Exchange {
             if(actor.startsWith("f")) {
                 Firm f=firm(Integer.parseInt(actor.substring(1)));
                 require(cash(actor)>=f.reserve,"Operating reserve");
-                if(op.equals("buy")||op.equals("purchase")) require(cash(actor)-f.reserve>=Contracts.due(this,actor),"Cash committed to creditors");
+                if(op.equals("buy")||op.equals("purchase")||op.equals("counter")||op.equals("repay")) require(cash(actor)-f.reserve>=Contracts.due(this,actor),"Cash committed to creditors");
             }
         }
         audit();

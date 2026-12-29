@@ -193,12 +193,7 @@ public final class MarketDay {
 
     private void institution(Firm f) {
         String who=f.key();
-        if(f.kind==Trade.HOARD) {
-            // Vellum hoards liquid fees. Tithe would rather own the expedition.
-            boolean stressed=b.cash(who)<due(b,who)+2 || f.missed>0 && b.day-f.newsDay<3;
-            f.director=stressed || b.day%2==0?"Vellum":"Tithe";
-            f.reserve=f.director.equals("Vellum")?6:2;
-        }
+        if(f.kind==Trade.HOARD) BranchRecord.council(b,f);
         if(isBank(b,who) && Banking.liquid(b,f)<3) {
             for(Deal held:b.deals.values()) if(held.holder().equals(who) && held.end()>b.day &&
                     (held.kind()==Kind.BOND || held.kind()==Kind.SOVEREIGN) && !b.resale.containsKey(held.id())) {

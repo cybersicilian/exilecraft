@@ -74,6 +74,7 @@ public final class Expeditions {
         if(!f.failed) f.report(News.WRIT,b.day);
         returns.put(m.company,new Return(m.proof,b.day,award,wage,prior,d.fee()));
         away.remove(serial);
+        BranchRecord.record(b,d,BranchRecord.Result.DELIVERED);
         finish(b,d);
     }
     void expire(Exchange b,Deal d) {

@@ -26,7 +26,7 @@ export function validFinance(e,{list,row,integer}){
     integer(q.depth,0,max)&&amount(q.bid)&&amount(q.ask)&&list(q.tape,7,p=>Array.isArray(p)&&p.length===4&&
       integer(p[0],0,e.day)&&integer(p[1],1,1e12)&&integer(p[2],1,max)&&integer(p[3],0,1));
   return list(e.finance,96,f=>{
-    if(!row(f,["market","id","kind","news","newsDay","failed","common","preferred","terms",...(f&&Object.hasOwn(f,"project")?["project"]:[]),...(f&&Object.hasOwn(f,"desk")?["desk"]:[]),...(f&&Object.hasOwn(f,"basket")?["basket"]:[]),...(f&&Object.hasOwn(f,"incidents")?["incidents"]:[]),...["corporate","counter","voyage"].filter(k=>f&&Object.hasOwn(f,k)),...figures])||
+    if(!row(f,["market","id","kind","news","newsDay","failed","common","preferred","terms",...(f&&Object.hasOwn(f,"project")?["project"]:[]),...(f&&Object.hasOwn(f,"desk")?["desk"]:[]),...(f&&Object.hasOwn(f,"basket")?["basket"]:[]),...(f&&Object.hasOwn(f,"incidents")?["incidents"]:[]),...["corporate","counter","voyage","steward","events"].filter(k=>f&&Object.hasOwn(f,k)),...figures])||
        !integer(f.market,0,e.markets.length-1)||!integer(f.id,1,999999999))return false;
     const key=f.market+"-"+f.id;
     if(keys.has(key))return false;
@@ -34,6 +34,14 @@ export function validFinance(e,{list,row,integer}){
     if(Object.hasOwn(f,"desk")&&(!["HOARD","BANK","COOP","BROKER","EXCHANGE"].includes(f.kind)||
        !Array.isArray(f.desk)||f.desk.length!==3||!amount(f.desk[0])||!integer(f.desk[1],0,100)||
        !amount(f.desk[2])||f.desk[2]>f.cash))return false;
+    if(Object.hasOwn(f,"steward")&&(f.kind!=="HOARD"||!["VELLUM","TITHE"].includes(f.steward)))return false;
+    let prior=e.day;
+    if(Object.hasOwn(f,"events")&&!list(f.events,5,a=>{
+      if(!row(a,["day","kind","writer","result"])||!integer(a.day,0,prior)||typeof a.writer!=="boolean"||
+         typeof a.result!=="string"||!Object.hasOwn(results,a.result)||!results[a.result].includes(a.kind))return false;
+      prior=a.day;
+      return true;
+    }))return false;
     if(Object.hasOwn(f,"voyage")){
       const a=f.voyage;
       if(f.kind!=="VENTURE"||!row(a,["result","day","award","wages","restitution","fee"])||
@@ -350,6 +358,19 @@ function fundReport(f,filings,day){
     Latest trades up to two days old. Excludes cash and other claims.</p><ul>${labels.map(x=>`<li>${x}</li>`).join("")}</ul>`;
 }
 
+const loans=["BOND","SOVEREIGN","SAVINGS","CONVERTIBLE","LOAN","MORTGAGE"];
+const results={
+  SIGNED:kinds,EXERCISED:["CALL","PUT","CONVERTIBLE","CREDIT"],DELIVERED:["FUTURE","FORWARD","WRIT"],
+  RETURNED:["SHORT"],DEFAULT:[...loans,"FUTURE","SHORT"],REPAID:loans,CLAIM:["POLICY","CALAMITY"],
+  DENIED:["POLICY"],FIXED:["SWAP"],LAPSED:["CALL","PUT","CREDIT","POLICY","CALAMITY","WRIT"]
+};
+function activity(f){
+  const spirit=f.steward==="TITHE"?"Tithe · “Vellum counts the living. I prefer to count the insured.”":
+    f.steward==="VELLUM"?"Vellum · “Six crowns have fallen. Their debts are standing.”":"";
+  const rows=(f.events||[]).map(a=>["Day "+fmt(a.day)+" · "+label(a.kind),a.writer?"Writer":"Holder",label(a.result)]);
+  return (spirit?`<p><b>At the Counter</b><br>${spirit}</p>`:"")+
+    (rows.length?schedule("Recent Settlements",["Side","Result"],rows):"");
+}
 const outcomes={
   REST:"The dead were laid to rest. Their creditors remain active.",
   CLEAR:"Site cleared without a prize. The patron reclaimed the unpaid balance.",
@@ -376,7 +397,7 @@ function filing(f,day,market,rank,filings){
    <div class="report">${publicWorks(f,filings,market)}<p class="mobileNews">Day ${f.newsDay} · ${news[f.news]}</p>
    ${voyage(f.voyage)}
    ${f.kind==="VENTURE"?"<p>Your claim survives the death of the expedition. We regret that the collateral may not.</p>":""}
-   ${f.kind==="HOARD"?"<p>“A fallen kingdom is simply a debtor with an inconvenient forwarding address.” — Vellum</p>":""}
+   ${activity(f)}
    ${accounts(f,profit,day)}
    ${f.desk?`<p><b>Filing Desk №${f.id}</b> · 1 bead per charter · ${fmt(f.desk[0])} missed payments<br>
      ${fmt(f.desk[2])} available for operations · ${f.desk[1]}% held against longer debt. Today’s and tomorrow’s payments take priority.</p>`:""}

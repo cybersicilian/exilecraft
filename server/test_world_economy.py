@@ -24,6 +24,21 @@ class MarketTest(unittest.TestCase):
                          x=-16, z=0, treasury=1234, people=['private'], market=[self.item])
         self.raw = dict(version=1, day=12, towns=[self.town], world='private')
 
+    def test_institutional_receipts(self):
+        q=dict(issued=2,bid=0,ask=0,depth=0,tape=[])
+        row=dict(day=12,kind="SHORT",writer=True,result="RETURNED")
+        f=dict(id=1,kind="HOARD",cash=1,reserve=2,income=0,wages=0,inputs=0,fees=0,debt=0,
+               dividends=0,newsDay=1,news="CHARTER",failed=False,common=q,preferred=q,terms=[],
+               events=[row],steward="TITHE")
+        self.town["filings"]=[f]
+        self.assertEqual(project(self.raw,self.report,{})["finance"][0]["events"],[row])
+        for bad in [dict(writer="name"),dict(holder=2),dict(kind="CALL"),dict(result=[]),dict(day=13),dict(kind=[])]:
+            self.town["filings"]=[f | dict(events=[row | bad])]
+            self.assertNotIn("finance",project(self.raw,self.report,{}))
+        for bad in [dict(events=[row]*6),dict(steward="secret"),dict(events=[row|dict(day=8),row])]:
+            self.town["filings"]=[f | bad]
+            self.assertNotIn("finance",project(self.raw,self.report,{}))
+
     def test_voyage(self):
         q=dict(issued=2,bid=0,ask=0,depth=0,tape=[])
         a=dict(result="KIN",day=12,award=24,wages=6,restitution=8,fee=2)

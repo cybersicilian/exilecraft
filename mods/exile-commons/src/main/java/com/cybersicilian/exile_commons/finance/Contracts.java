@@ -3,6 +3,7 @@ package com.cybersicilian.exile_commons.finance;
 import java.util.*;
 import static com.cybersicilian.exile_commons.finance.Exchange.*;
 import static java.lang.Math.*;
+import static com.cybersicilian.exile_commons.finance.BranchRecord.Result.*;
 
 /** Written terms are immutable. An offer locks the writer's leg before it is advertised. */
 final class Contracts {
@@ -18,6 +19,18 @@ final class Contracts {
             case BOND,SOVEREIGN,CONVERTIBLE,MORTGAGE,LOAN,SAVINGS -> true;
             default -> false;
         }; }
+    }
+    record Counter(long price,long fee) {
+        long cost(Deal d) { return addExact(multiplyExact(d.units,price),fee); }
+    }
+    static void refund(Exchange b,Deal d) {
+        Counter c=b.counters.remove(d.id);
+        if(c!=null) b.pay(lock(d.id),b.invited.get(d.id),c.cost(d));
+    }
+    static void dueNotice(Exchange b,Deal d,String note) {
+        String text="Forward #"+d.id+" · "+note;
+        b.entry(d.writer,text);
+        b.entry(b.invited.get(d.id),text);
     }
     static long due(Exchange b,String who) {
         long sum=0;
@@ -46,6 +59,34 @@ final class Contracts {
         require(d!=null && b.day<d.end,"Expired or absent deed");
         String escrow=lock(d.id);
         switch(a[0]) {
+            case "counter" -> {
+                require(a.length==4 && !d.live() && who.equals(b.invited.get(d.id)) && !b.counters.containsKey(d.id),
+                    "Only the invited buyer can counter once. Withdraw to revise.");
+                Counter proposal=new Counter(number(a[2]),number(a[3]));
+                require(d.price!=proposal.price || d.fee!=proposal.fee,"Take the existing terms instead");
+                b.pay(who,escrow,proposal.cost(d));
+                b.counters.put(d.id,proposal);
+                dueNotice(b,d,"countered at "+proposal.price+" plus "+proposal.fee+" fee");
+            }
+            case "agree","retract","decline" -> {
+                Counter proposal=b.counters.get(d.id);
+                String buyer=b.invited.get(d.id);
+                require(proposal!=null && !d.live() && who.equals(a[0].equals("retract")?buyer:d.writer),
+                    "No counteroffer for this account");
+                refund(b,d);
+                if(a[0].equals("agree")) {
+                    b.firm(Integer.parseInt(buyer.substring(1)));
+                    Deal amended=new Deal(d.id,d.kind,d.writer,"",d.asset,d.units,proposal.price,proposal.fee,d.end,d.opened);
+                    take(b,buyer,amended);
+                    dueNotice(b,d,"accepted at "+proposal.price);
+                } else dueNotice(b,d,"refunded");
+            }
+            case "repay" -> {
+                require(d.live() && d.writer.equals(who) && (d.kind==Kind.LOAN || d.kind==Kind.MORTGAGE),
+                    "Only a secured borrower may repay early");
+                require(b.cash(who)>=addExact(d.face(),d.fee),"Full principal and interest required");
+                Receivers.repay(b,d);
+            }
             case "close" -> {
                 require(!d.live() && d.writer.equals(who),"Only the writer can withdraw an unsigned offer");
                 finish(b,d);
@@ -63,16 +104,19 @@ final class Contracts {
                         Firm payee=b.firm((int)number(a[2]));
                         require(!payee.key().equals(who),"Choose a separate beneficiary");
                         b.pay(escrow,payee.key(),d.face());
+                        BranchRecord.record(b,d,EXERCISED);
                         finish(b,d); return;
                     }
                     default -> throw new IllegalArgumentException("Settles at maturity");
                 }
+                BranchRecord.record(b,d,EXERCISED);
                 if(d.kind==Kind.CALL) TradingDesk.stock(b,who,d.writer,d.face());
                 if(d.kind==Kind.PUT) TradingDesk.stock(b,d.writer,who,d.face());
                 b.release(escrow,who); remove(b,d);
             }
             case "return" -> {
                 require(d.holder.equals(who)&&d.kind==Kind.SHORT,"Borrower only");
+                BranchRecord.record(b,d,RETURNED);
                 b.send(who,d.writer,d.asset,d.units); b.release(escrow,who); remove(b,d);
             }
             case "margin" -> {
@@ -135,7 +179,7 @@ final class Contracts {
         return key.startsWith("f") && Set.of(Trade.HOARD,Trade.BANK,Trade.COOP).contains(b.firm(Integer.parseInt(key.substring(1))).kind);
     }
     static void take(Exchange b,String who,Deal d) {
-        require(!d.live()&&!who.equals(d.writer)&&d.end>b.day,"Unavailable deed");
+        require(!d.live()&&!who.equals(d.writer)&&d.end>b.day && !b.counters.containsKey(d.id),"Unavailable deed");
         String escrow=lock(d.id);
         require(b.invited.getOrDefault(d.id,who).equals(who),"Private forward");
         if(d.debt()) b.pay(who,d.writer,d.face());
@@ -163,6 +207,7 @@ final class Contracts {
             expense(b,who,d.fee);
         }
         b.deals.put(d.id,d.sign(who,b.day));
+        BranchRecord.record(b,b.deals.get(d.id),SIGNED);
     }
     static void income(Exchange b,String who,long n) {
         if(who.startsWith("f")) { Firm f=b.firms.get(Integer.parseInt(who.substring(1))); f.income=addExact(f.income,n); }
@@ -194,6 +239,7 @@ final class Contracts {
         b.resale.remove(d.id); b.basis.remove(d.id); b.lastSale.remove(d.id);
     }
     static void finish(Exchange b,Deal d) {
+        refund(b,d);
         b.release(lock(d.id),d.writer);
         remove(b,d);
     }
@@ -224,22 +270,26 @@ final class Contracts {
             }
             if(!d.live()) { finish(b,d); continue; }
             if(d.debt()) continue;
+            BranchRecord.Result outcome=LAPSED;
             switch(d.kind) {
                 case FUTURE -> {
                     long outstanding=d.face()-b.cash(e);
                     if(d.end>b.day || b.cash(h)<outstanding) {
                         long loss=multiplyExact(max(0,d.price-b.quotes.getOrDefault(d.asset,d.price)),d.units);
+                        outcome=DEFAULT;
                         long recovery=min(loss,b.cash(e));
                         b.pay(e,h,b.cash(e)-recovery);
                         income(b,w,recovery); expense(b,h,recovery);
                         if(h.startsWith("f")) b.firms.get(Integer.parseInt(h.substring(1))).report(News.DEFAULT,b.day);
                         break;
                     }
+                    outcome=DELIVERED;
                     b.pay(h,e,outstanding);
                     b.send(e,h,d.asset,d.units);
                     income(b,w,d.face()); expense(b,h,d.face());
                 }
                 case FORWARD -> {
+                    outcome=DELIVERED;
                     b.send(e,h,d.asset,d.units);
                     income(b,w,d.face()); expense(b,h,d.face());
                 }
@@ -248,6 +298,7 @@ final class Contracts {
                     if(venture.lastLoss>d.opened) {
                         // Toll collectors are civil servants unless the higher rider was paid.
                         boolean disputed=venture.lastLoss%3==0 && d.fee*4<d.face();
+                        outcome=disputed?DENIED:CLAIM;
                         if(!disputed) { b.pay(e,h,d.face()); income(b,h,d.face()); expense(b,w,d.face()); }
                         b.entry(h,disputed?"Claim disputed · toll exclusion":"Claim paid "+d.face());
                         b.entry(w,disputed?"Toll exclusion upheld":"Claim paid "+d.face());
@@ -255,11 +306,13 @@ final class Contracts {
                     }
                 }
                 case SHORT -> {
+                    outcome=b.get(h,d.asset)>=d.units?RETURNED:DEFAULT;
                     if(b.get(h,d.asset)>=d.units) {
                         b.send(h,w,d.asset,d.units); b.release(e,h);
                     } else if(h.startsWith("f")) b.firms.get(Integer.parseInt(h.substring(1))).report(News.DEFAULT,b.day);
                 }
                 case SWAP -> {
+                    outcome=FIXED;
                     long fixing=b.quotes.getOrDefault(d.asset,d.price);
                     long net=clamp(multiplyExact(fixing-d.price,d.units),-d.face(),d.face());
                     b.pay(e,h,d.face()+net);
@@ -268,6 +321,7 @@ final class Contracts {
                 case CREDIT -> b.pay(e,h,d.face());
                 default -> { }
             }
+            BranchRecord.record(b,d,outcome);
             finish(b,d);
         }
         Receivers.clear(b);

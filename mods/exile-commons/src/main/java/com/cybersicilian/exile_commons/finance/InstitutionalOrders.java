@@ -139,10 +139,16 @@ final class InstitutionalOrders {
     private void respond(Firm f) {
         String who=f.key();
         for(Deal d:List.copyOf(b.deals.values())) {
-            if(d.live() || d.end()<=b.day || !independent(f,d.writer()) ||
+            if(d.live() || b.counters.containsKey(d.id()) || d.end()<=b.day || !independent(f,d.writer()) ||
                     !b.invited.getOrDefault(d.id(),who).equals(who) || d.units()!=1 ||
                     b.deals.values().stream().anyMatch(l->l.kind()==d.kind() && who.equals(l.holder()))) continue;
             long funds=limit(f), value=d.face(), cost=addExact(value,d.fee());
+            if(d.kind()==Kind.FORWARD && who.equals(b.invited.get(d.id())) && needsInput(f,d.asset()) &&
+                    spot(d.asset())>0 && cost>spot(d.asset())+1 && funds>=spot(d.asset())+4 &&
+                    b.cash(who)>=f.reserve+due(b,who)+spot(d.asset())+1) {
+                command(b,who,new String[]{"counter",""+d.id(),""+spot(d.asset()),"1"});
+                return;
+            }
             if(funds<cost || d.fee()>max(1,value/4)) continue;
             String a=d.asset();
             switch(d.kind()) {
@@ -191,9 +197,18 @@ final class InstitutionalOrders {
         return null;
     }
     private boolean isSupplier(Firm f,long value) { return supplier(f,value)!=null; }
+    private boolean needsInput(Firm f,String good) {
+        return input(f.kind).equals(good) && b.get(f.key(),good)==0 && b.get(TOWN,good)<f.scale;
+    }
     private void service(Firm f) {
         String who=f.key();
         for(Deal d:List.copyOf(b.deals.values())) {
+            if(d.writer().equals(who) && d.end()>b.day && b.counters.containsKey(d.id())) {
+                var counter=b.counters.get(d.id());
+                if(counter.price()>=spot(d.asset()) && spot(d.asset())>0 && independent(f,b.invited.get(d.id())))
+                    command(b,who,new String[]{"agree",""+d.id()});
+                continue;
+            }
             if(!d.holder().equals(who) || d.end()<=b.day || !independent(f,d.writer())) continue;
             String a=d.asset(),id=""+d.id();
             if(d.kind()==Kind.SHORT || d.kind()==Kind.FUTURE) {

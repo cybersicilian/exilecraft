@@ -13,9 +13,10 @@ public final class TradingDesk {
                         boolean director,boolean closed,List<Level> bids,List<Level> asks,List<Tick> tape) {}
     public record Resting(int id,String asset,boolean bid,long units,long limit,long day) {}
     public record Claim(int id,String asset,String kind,long units,long strike,long premium,long end,
-                        String issuer,boolean writer,boolean holder,boolean live,long ask,long collateral,long margin,long deadline) {
+                        String issuer,boolean writer,boolean holder,boolean live,long ask,long collateral,long margin,long deadline,boolean directed,long counter,long counterFee) {
         public boolean option() { return kind.equals("CALL") || kind.equals("PUT"); }
         public String action() {
+            if(!live && counter>0) return writer?"Agree":"Retract";
             if(!live) return writer?"Close":option()?"Buy":"Take";
             if(!holder && !writer) return "Purchase";
             if(writer) return "";
@@ -33,6 +34,7 @@ public final class TradingDesk {
         }
         public String terms() {
             String terms=kind+" "+units+" × "+asset+" @ "+strike+" · day "+end;
+            if(counter>0) terms+=" · counter "+counter+" each plus "+counterFee;
             if(!option()) return terms+" · "+issuer+" · fee "+premium+" · escrow "+collateral+
                 (ask==0?"":" · listed for "+ask)+
                 (margin==0?"":" · add "+margin+(deadline<0?"":" before day "+deadline));
@@ -57,7 +59,7 @@ public final class TradingDesk {
     public record Statement(String town,long day,long ledger,long vault,Flows flows,List<Stock> stocks,
                             List<Resting> orders,List<Claim> claims,int account,List<Integer> accounts,List<String> counters,
                             Map<String,Long> quotes,Map<String,Long> stores,List<String> history,List<Integer> writs,
-                            long subscription,List<Integer> registrars,List<String> heirs) {
+                            long subscription,List<Integer> registrars,List<String> heirs,String voice) {
         public String encode() {
             String json=JSON.toJson(this);
             require(json.length()<=230_000,"Statement too large. Read the paged register.");
@@ -86,7 +88,9 @@ public final class TradingDesk {
             d.writer().equals(TOWN)?"Town":d.writer().startsWith("f")?"Charter "+d.writer().substring(1):"Private",
             writer,d.holder().equals(who),d.live(),b.resale.getOrDefault(d.id(),0L),
             b.cash(lock(d.id())),liable?Contracts.margin(b,d):0,
-            liable && b.calls.containsKey(d.id())?b.calls.get(d.id())+1:-1);
+            liable && b.calls.containsKey(d.id())?b.calls.get(d.id())+1:-1,b.invited.containsKey(d.id()),
+            b.counters.containsKey(d.id())?b.counters.get(d.id()).price():0,
+            b.counters.containsKey(d.id())?b.counters.get(d.id()).fee():0);
     }
     public static Statement view(Exchange b,String principal,int account,String town,long ledger,List<String> heirs) {
         require(account==0 || b.manages(principal,account),"Director only");
@@ -118,7 +122,7 @@ public final class TradingDesk {
         return new Statement(town,max(0,b.day),ledger,b.cash(who),b.flows.getOrDefault(who,Flows.EMPTY),stocks,orders,claims,account,
             accounts,b.shops.available(b),b.quotes,b.holdings.getOrDefault(who,Map.of()),
             b.statements.getOrDefault(who,List.of()),b.writs.held(principal),b.projects.mandates.getOrDefault(who,0L),
-            b.firms.values().stream().filter(Banking::registrar).map(f->f.id).toList(),heirs);
+            b.firms.values().stream().filter(Banking::registrar).map(f->f.id).toList(),heirs,BranchRecord.voice(b.firm(1)));
     }
 
     /** Run only after successful simulation. Quote actual fills and remaining collateral from that draft. */
@@ -149,6 +153,17 @@ public final class TradingDesk {
                 if(d.debt()) note+=" Due "+(d.face()+d.fee())+" on day "+d.end()+".";
                 if(a[0].equals("exercise") && d.kind()==Contracts.Kind.CREDIT) note+=" Pay charter #"+a[2]+" "+d.face()+" now.";
                 if(a[0].equals("exercise")) note+=" Exercise ends the deed.";
+            }
+            case "repay" -> {
+                var d=before.deals.get((int)number(a[1]));
+                note="Pay "+(d.face()+d.fee())+" now, including "+d.fee()+" interest. Release "+d.units()+" "+d.asset()+" from the pledge.";
+            }
+            case "counter","agree","decline","retract" -> {
+                int id=(int)number(a[1]);
+                var d=before.deals.get(id);
+                var c=(a[0].equals("counter")?after:before).counters.get(id);
+                note=d.units()+" "+d.asset()+" × "+c.price()+" plus "+c.fee()+" fee · "+c.cost(d)+
+                    " total · delivery day "+d.end()+". "+note;
             }
             case "forward" -> {
                 var d=after.deals.get(before.next);

@@ -146,6 +146,16 @@ public final class Products {
         List<Form> out=new ArrayList<>();
         String terms=d.terms();
         if(!d.action().isEmpty()) out.add(form(d.action(),terms,d.instruction()));
+        if(d.directed() && !d.live()) {
+            if(!d.writer() && d.counter()==0)
+                out.add(form("Counter",terms,"counter "+d.id(),amount("Price Each",(int)Math.min(1_000_000,d.strike())),amount("Fee",1)));
+            if(d.writer() && d.counter()>0) {
+                out.add(form("Decline",terms,"decline "+d.id()));
+                out.add(form("Close",terms,"close "+d.id()));
+            }
+        }
+        if(d.live() && d.writer() && (d.kind().equals("LOAN") || d.kind().equals("MORTGAGE")))
+            out.add(form("Repay",terms,"repay "+d.id()));
         if(d.live() && d.holder()) {
             Field firm=select("Recipient #",charters(s));
             switch(Kind.valueOf(d.kind())) {

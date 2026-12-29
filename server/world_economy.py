@@ -123,6 +123,30 @@ def filings(town, day, goods):
                 and all(price(n) and n <= 10**6 for n in (units, strike, fee))
                 and count(end, day + 120) and end > day and type(signed) is bool)
 
+    def activity(f):
+        if 'steward' in f and (f['kind'] != 'HOARD' or f['steward'] not in ('VELLUM','TITHE')):
+            return False
+        rows=f.get('events',[])
+        if not isinstance(rows,list) or len(rows)>5:
+            return False
+        kinds={
+            'SIGNED': DEEDS, 'EXERCISED': ('CALL','PUT','CONVERTIBLE','CREDIT'),
+            'DELIVERED': ('FUTURE','FORWARD','WRIT'), 'RETURNED': ('SHORT',),
+            'DEFAULT': ('BOND','SOVEREIGN','SAVINGS','CONVERTIBLE','LOAN','MORTGAGE','FUTURE','SHORT'),
+            'REPAID': ('BOND','SOVEREIGN','SAVINGS','CONVERTIBLE','LOAN','MORTGAGE'),
+            'CLAIM': ('POLICY','CALAMITY'), 'DENIED': ('POLICY',), 'FIXED': ('SWAP',),
+            'LAPSED': ('CALL','PUT','CREDIT','POLICY','CALAMITY','WRIT')
+        }
+        prior=day
+        for item in rows:
+            if not (isinstance(item,dict) and set(item)=={'day','kind','writer','result'} and
+                    type(item['writer']) is bool and count(item['day'],prior) and
+                    isinstance(item['result'],str) and isinstance(item['kind'],str) and
+                    item['kind'] in kinds.get(item['result'],())):
+                return False
+            prior=item['day']
+        return True
+
     def voyage(f):
         if 'voyage' not in f:
             return True
@@ -217,7 +241,7 @@ def filings(town, day, goods):
         return
     seen = set()
     for f in rows[:64]:
-        if not isinstance(f, dict) or set(f) - {'basket','desk','project','incidents','corporate','counter','voyage'} != set(FIGURES) | {
+        if not isinstance(f, dict) or set(f) - {'basket','desk','project','incidents','corporate','counter','voyage','events','steward'} != set(FIGURES) | {
                 'id', 'kind', 'news', 'newsDay', 'failed', 'common', 'preferred', 'terms'}:
             continue
         if (price(f['id']) and f['id'] <= 999999999 and f['id'] not in seen
@@ -225,7 +249,7 @@ def filings(town, day, goods):
                 and isinstance(f['news'], str) and f['news'] in NOTICES and count(f['newsDay'], day)
                 and type(f['failed']) is bool and all(count(f[k]) for k in FIGURES)
                 and incidents(f) and project_notice(f) and desk(f) and basket(f) and quote(f['common'], 10) and quote(f['preferred'], 4)
-                and ownership(f) and concession(f) and voyage(f)
+                and ownership(f) and concession(f) and voyage(f) and activity(f)
                 and isinstance(f['terms'], list) and len(f['terms']) <= 12 and all(map(term, f['terms']))):
             seen.add(f['id'])
             yield f

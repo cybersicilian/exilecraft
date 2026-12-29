@@ -103,7 +103,7 @@ final class CountingHouse {
             if(input.equals("help")) {
                 for(String s:List.of("found shop 2","buy c2 1 2","sell p2 1 3","cancel 3","elect 2","dividend 2",
                         "retain 2","expand 2","merge 2 3","relief 10","subscribe 10","unsubscribe now","rumour 9","stock grain 1","deliver grain 1","offer call c2 1 4 1 7","offer calamity beads 1 8 1 7","offer writ beads 1 12 1 14","manage 2 take 5","file 5",
-                        "list 5 8","unlist 5","purchase 5","forward 2 ore 1 4 1 7","take 5","close 5","exercise 5","margin 5 2","return 5","assign 5 2","manage 2 offer bond beads 1 8 1 6","manage 2 sponsor smelter","will "))
+                        "list 5 8","unlist 5","purchase 5","forward 2 ore 1 4 1 7","counter 5 3 1","agree 5","retract 5","decline 5","repay 5","take 5","close 5","exercise 5","margin 5 2","return 5","assign 5 2","manage 2 offer bond beads 1 8 1 6","manage 2 sponsor smelter","will "))
                     action(p,s,s,false);
                 p.sendSystemMessage(Component.literal("Charters "+Arrays.toString(Exchange.Trade.values())+
                     " · 2 founder shares plus 1 bead fee. c votes, p has dividend priority.\n"+
@@ -124,7 +124,7 @@ final class CountingHouse {
             if(draft.day<0) draft.day=Math.max(0,p.server.overworld().getDayTime()/24000L);
             String order=input.strip().toLowerCase(Locale.ROOT).replaceAll(" +"," ");
             if(order.startsWith("file ") || order.contains(" take ") || order.startsWith("take ") ||
-                    order.matches("(manage [0-9]+ )?(exercise|return|margin|purchase|close|assign|list|unlist|offer|forward) .*")) Exchange.require(
+                    order.matches("(manage [0-9]+ )?(exercise|return|margin|purchase|close|assign|list|unlist|offer|forward|agree|counter|decline|retract|repay) .*")) Exchange.require(
                     draft.day>=p.server.overworld().getDayTime()/24000L,"Wait for the market to open for the day");
             if(order.contains(" sponsor ")) Exchange.require(local(),"An active local counter is required");
             if(order.startsWith("relief ")) Exchange.require(local(),"The treasury is not local");

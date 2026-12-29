@@ -36,6 +36,7 @@ public final class Perils {
             if(d.kind()!=Kind.CALAMITY || !TOWN.equals(d.holder()) || d.opened()>day || d.end()<=day) continue;
             paid=min(lost,d.face());
             b.pay(lock(d.id()),TOWN,paid);
+            BranchRecord.record(b,d,BranchRecord.Result.CLAIM);
             b.entry(d.writer(),cause+" claim paid "+paid);
             expense(b,d.writer(),paid);
             finish(b,d);

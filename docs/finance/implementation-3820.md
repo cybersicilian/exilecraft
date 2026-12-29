@@ -111,6 +111,12 @@ This table records implemented controls and the strongest local evidence. The pa
 No live input, rendering or controller test has been run for these screens. Verify server and client from the same source. The older chat ledger remains a fallback. Receipts are local and bounded to sixteen entries. Settled cash flows start when accounting is installed and exclude earlier history. There is no inferred historical cost basis. Automatic exercise decisions use local executable bids. Large contracts and sensitive household funds are outside the autonomous mandate. Unfilled contracts may simply expire. Test naturally occurring participation and role distribution over long campaigns separately from endowed rule fixtures.
 
 
+### Funded Negotiation and Spirit Accounts
+
+CheckTerms exercises counters from the invited account, stale and wrong-party denial, refund on decline, withdrawal and expiry, reload, delivery, early repayment and a resident-directed factory bargaining with a trader. Only the revised price and fee enter the buyer’s lien. The writer’s goods stay there throughout. Vellum and Tithe have separate dividend balances and use those balances for risky rival deposits and expedition ownership. The reserve mandate depends on the branch’s actual liquidity and danger.
+
+The bounded institutional feed discloses at most five local outcomes with day, deed type and side. Counterparty, amount, order number and private invitations are absent. Python and Worker both reject a mismatched event, an arbitrary name or a spirit at another bank. The browser check reads the outcome column on mobile where the ordinary price table hides its final column. Keep the shared finance table for this view. Local checks cover 29 Java groups, 47 Python cases and the HTTPS Worker at 1320, 390 and 320 pixels. Live pack checks remain open.
+
 ### Follow-Ups
 
 Keep [#3820](https://github.com/cybersicilian/exilecraft/issues/3820) open. These are implementation and verification gates for the original brief.

@@ -31,8 +31,10 @@ final class Receivers {
                 Firm f=b.firms.get(Integer.parseInt(borrower.substring(1)));
                 for(Order o:List.copyOf(b.orders.values()))
                     if(o.who().equals(borrower)) b.cancel(borrower,o.id());
-                for(Deal d:List.copyOf(b.deals.values()))
+                for(Deal d:List.copyOf(b.deals.values())) {
+                    if(borrower.equals(b.invited.get(d.id()))) refund(b,d);
                     if(!d.live() && d.writer().equals(borrower)) finish(b,d);
+                }
                 if(b.cash(borrower)<balance(today)) {
                     sell(b,f,balance(all));
                     if(b.cash(borrower)<balance(today)) {
@@ -59,6 +61,9 @@ final class Receivers {
         for(Deal d:claims) total=addExact(total,addExact(d.face(),d.fee()));
         return total;
     }
+    static void repay(Exchange b,Deal d) {
+        payRank(b,d.writer(),List.of(d));
+    }
     private static void payRank(Exchange b,String borrower,List<Deal> claims) {
         long total=balance(claims);
         long pool=min(total,b.cash(borrower));
@@ -76,6 +81,7 @@ final class Receivers {
                 (paid<owed && b.get(lock(d.id()),d.asset())>0?" · seized "+d.units()+" "+d.asset():"");
             b.entry(borrower,receipt);
             b.entry(d.holder(),receipt);
+            BranchRecord.record(b,d,paid==owed?BranchRecord.Result.REPAID:BranchRecord.Result.DEFAULT);
             b.projects.clear(b,d,paid);
             long interest=max(0,paid-d.face());
             long gain=paid-b.basis.getOrDefault(d.id(),d.face());
