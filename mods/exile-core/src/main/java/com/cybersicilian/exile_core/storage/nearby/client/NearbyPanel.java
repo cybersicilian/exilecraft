@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.storage.nearby.client;
 
+import com.cybersicilian.exile_core.inventory.CarriedSlots;
 import com.cybersicilian.exile_core.storage.nearby.NearbyStorage;
 import com.mojang.blaze3d.vertex.PoseStack;
 import java.util.ArrayList;
@@ -7,6 +8,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import net.minecraft.ChatFormatting;
+import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
@@ -29,6 +31,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
@@ -53,7 +56,7 @@ public final class NearbyPanel {
     private static ResourceLocation sprite(String name) {
         return ResourceLocation.fromNamespaceAndPath("exile_core", "dusk/" + name);
     }
-    static final long LINGER_MS = 8000, REFRESH_TICKS = 40;
+    static final long LINGER_MS = 8000;
 
     static Map<ResourceLocation, Long> contents = Map.of();
     static List<ItemStack> shown = List.of();
@@ -64,22 +67,36 @@ public final class NearbyPanel {
     /** The reach the server last reported; the stump's Act 0 reach until then. */
     static int reach = 4;
     static int scroll;
-    static long ticks;
+    private static NearbyRequests requests = new NearbyRequests();
 
     private NearbyPanel() {}
 
     /** What the stockpiles and containers within reach held when last asked. */
     public static Map<ResourceLocation, Long> contents() { return contents; }
 
+    /** Send just after Open, without waiting for the server to return the menu. No inventory edits. */
+    public static void prefetch() {
+        PacketDistributor.sendToServer(new NearbyStorage.Look());
+        requests.prefetched(Util.getMillis());
+    }
+
     public static void init() {
+        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> {
+            requests = new NearbyRequests();
+            contents = Map.of();
+            shown = List.of();
+            found = List.of();
+            search = null;
+        });
         NearbyStorage.onContents = c -> {
             contents = c.items();
             reach = c.reach();
             refilter();
         };
         NearbyStorage.onFound = f -> {
+            if (lastQuery.isBlank() || shown.isEmpty()) return;
             found = f.at();
-            foundUntil = Long.MAX_VALUE;
+            foundUntil = search == null ? System.currentTimeMillis() + LINGER_MS : Long.MAX_VALUE;
         };
         NeoForge.EVENT_BUS.addListener(NearbyPanel::onInit);
         NeoForge.EVENT_BUS.addListener(NearbyPanel::onRender);
@@ -121,22 +138,26 @@ public final class NearbyPanel {
             lastQuery = q;
             scroll = 0;
             refilter();
-            find();
+            requests.edited(q.isBlank());
+            if (q.isBlank() || shown.isEmpty()) found = List.of();
         });
         search.visible = fits(s);
         e.addListener(search);
-        PacketDistributor.sendToServer(new NearbyStorage.Look());
+        if (requests.needsLook(Util.getMillis(), s.getMenu() instanceof CarriedSlots)) {
+            PacketDistributor.sendToServer(new NearbyStorage.Look());
+        }
     }
 
     static void onTick(ClientTickEvent.Post e) {
-        if (InventoryViews.of(Minecraft.getInstance().screen) != null && ++ticks % REFRESH_TICKS == 0) {
-            PacketDistributor.sendToServer(new NearbyStorage.Look());
-            if (!lastQuery.isBlank()) find();
-        }
+        if (InventoryViews.of(Minecraft.getInstance().screen) == null) return;
+        boolean refresh = requests.refreshDue();
+        if (refresh) PacketDistributor.sendToServer(new NearbyStorage.Look());
+        if (requests.findDue(refresh) && !lastQuery.isBlank()) find();
     }
 
     static void onClose(ScreenEvent.Closing e) {
         if (InventoryViews.of(e.getScreen()) != null) {
+            if (requests.flush() && Minecraft.getInstance().getConnection() != null) find();
             if (!found.isEmpty()) foundUntil = System.currentTimeMillis() + LINGER_MS;
             search = null;
         }

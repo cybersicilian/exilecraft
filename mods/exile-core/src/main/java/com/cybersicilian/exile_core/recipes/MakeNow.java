@@ -63,6 +63,8 @@ public final class MakeNow {
             if (level != null) reload();
             return List.of();
         }
+        // CataloguePage advances the writers a slice at a time. pages() would finish all of them here.
+        if (!RecipeBook.isWarmed()) return List.of();
         boolean first = level != mc.level;
         if (first) {
             reload();

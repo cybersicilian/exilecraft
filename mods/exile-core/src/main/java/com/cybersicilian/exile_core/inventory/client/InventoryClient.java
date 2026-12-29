@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.inventory.client;
 
 import com.cybersicilian.exile_core.inventory.ExileInventory;
+import com.cybersicilian.exile_core.storage.nearby.client.NearbyPanel;
 import com.cybersicilian.exile_core.ui.client.InventoryViews;
 import com.cybersicilian.exile_core.vanity.VanityLayout;
 import net.minecraft.client.Minecraft;
@@ -35,6 +36,7 @@ public final class InventoryClient {
         LocalPlayer player = Minecraft.getInstance().player;
         if (player == null || player.isCreative() || player.isSpectator() || player.connection == null) return false;
         PacketDistributor.sendToServer(new ExileInventory.Open());
+        NearbyPanel.prefetch();
         return true;
     }
 }
