@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 22:06 MST, by codex-mcp-client: #3709 Combined effects reuse nine private targets on unchanged resizes in both profiles. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 22:15 MST, by codex-mcp-client: #3786 Grid purchases show full price, bound keys and refusal. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-28 · Grid inlay** · [#3786](https://github.com/cybersicilian/exilecraft/issues/3786) · Locked cells take priority over lifting. Price and refusal cues show counts. Targeted javac and isolated payments passed.
+
 **2026-12-28 · [High Seas sails](docs/hardware-rendering.md#high-seas-sails-on-windows) · [#3784](https://github.com/cybersicilian/exilecraft/issues/3784)** · Next Exile Core defaults to flat shader sails on Windows AMD. Fresh and existing profiles passed offline. Physical join pending.
 
 **2026-12-28 · Exile Lantern [#3783](https://github.com/cybersicilian/exilecraft/issues/3783)** · Stable texture detail across parallax seams. M5 Max offscreen check passed. Optional .8 shader pack “ExileLantern - Stable Textures” installed alongside the original. In-game check pending.
@@ -112,30 +114,32 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 
 ## Triage
 
+- Human, S, #3786 — Check 9 vs 10 garnets on a stump with Carry On.
+
 - Human, S, #3784 — Verify first join and reconnect with Iris on Windows AMD in the next combined client.
 
-- Human, S, [#3783](https://github.com/cybersicilian/exilecraft/issues/3783) — Strafe past the Wake Hall stair. Check the orange pillar rings and wall textures with Lantern enabled.
+- Human, S, #3783 — Strafe past the Wake Hall stair. Check the orange pillar rings and wall textures with Lantern enabled.
 
-- Human, S, [#3782](https://github.com/cybersicilian/exilecraft/issues/3782) — Search Cassowary, sketch it and reopen the Ledger on the next combined build.
+- Human, S, #3782 — Search Cassowary, sketch it and reopen the Ledger on the next combined build.
 
-- Human, S, [#3781](https://github.com/cybersicilian/exilecraft/issues/3781) — Inspect found and crafted gear in both profiles without the temporary pack.
+- Human, S, #3781 — Inspect found and crafted gear in both profiles without the temporary pack.
 
-- Human, S, [#3780](https://github.com/cybersicilian/exilecraft/issues/3780) — Check J/H on a mount and with a blueprint, custom keys on update, then sideways and backward sprints and jumps.
+- Human, S, #3780 — Check J/H on a mount and with a blueprint, custom keys on update, then sideways and backward sprints and jumps.
 
-- Human, S, [#3760](https://github.com/cybersicilian/exilecraft/issues/3760) — Form a patterned silo, recover a tuned meter and verify mixed grades at both benches.
+- Human, S, #3760 — Form a patterned silo, recover a tuned meter and verify mixed grades at both benches.
 
-- Human, M, [#3769](https://github.com/cybersicilian/exilecraft/issues/3769) — Verify modular bays, shared supplies and removal in the next authorized game run.
+- Human, M, #3769 — Verify modular bays, shared supplies and removal in the next authorized game run.
 
-- Blocked, M, [#267](https://github.com/cybersicilian/exilecraft/issues/267) — Keep the pack pin. On an approved fork build verify LaserGridGameTest and one receiver driving a 256 RPM motor.
+- Blocked, M, #267 — Keep the pack pin. On an approved fork build verify LaserGridGameTest and one receiver driving a 256 RPM motor.
 
-- Human, M, [#3759](https://github.com/cybersicilian/exilecraft/issues/3759) — Check remaining layouts, motion, reload and independent remote rendering on a dedicated server.
+- Human, M, #3759 — Check remaining layouts, motion, reload and independent remote rendering on a dedicated server.
 
-- Human, S, [#3757](https://github.com/cybersicilian/exilecraft/issues/3757) — Confirm Exo approval and a successful first daily retention receipt, including a safe no-op.
+- Human, S, #3757 — Confirm Exo approval and a successful first daily retention receipt, including a safe no-op.
 
-- Blocked, L, [#3750](https://github.com/cybersicilian/exilecraft/issues/3750) — h-d65612 to verify explicit Mac clearance, finish the source review, then build, test and deploy the paired Nightly. Compare two isolated visits per profile.
+- Blocked, L, #3750 — h-d65612 to verify explicit Mac clearance, finish the source review, then build, test and deploy the paired Nightly. Compare two isolated visits per profile.
 - Agents, L, #3751 — Test individual package cuts, building, species and progression against the review. Keep player saves intact.
 - Blocked, S, #3749 — Playtest traits.
-- Agents, L, [#3709](https://github.com/cybersicilian/exilecraft/issues/3709) — Prioritize .8 Compact and Standard. Compare paired .7 routes, RAM, GC, reload and rejoin. Verify 8 GB Windows headroom with a player.
+- Agents, L, #3709 — Prioritize .8 Compact and Standard. Compare paired .7 routes, RAM, GC, reload and rejoin. Verify 8 GB Windows headroom with a player.
 - Blocked, S, #3737 — Verify .8 event jumps live.
 - Blocked, S, #3733 — Verify open and closed vents in pack.
 - Blocked, S, #3730 — Test steam and fire rates in pack.
@@ -215,6 +219,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3786](https://github.com/cybersicilian/exilecraft/issues/3786) — Run GridInlayGameTest and verify live Survival feedback.
 
 - [#3784](https://github.com/cybersicilian/exilecraft/issues/3784) — Test new and upgraded Windows AMD profiles with shaders enabled. Record driver, build and login results.
 
@@ -355,6 +361,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md) · [17:06–18:01 MST](docs/handoff/deltas-2026-12-28-evening.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-28 22:15 MST** · codex-mcp-client · `main` `c9713f2`→`46bc8ea` (4 commits) · `h-e424c7` — #3786 Grid purchases show full price, bound keys and refusal. Locked cells precede Carry On. Javac and isolated payment checks passed. **Next:** #3786 Run GridInlayGameTest and check 9 vs 10 in Survival. **Decided:** Reserve locked top cells only so the station stays movable. Preserve the 10-garnet stump price. **Issues:** opened #3786.
 - **2026-12-28 22:06 MST** · codex-mcp-client · `main` `6abe9e3`→`c9713f2` (4 commits) · `h-c7d5df` — #3709 Combined effects reuse nine private targets on unchanged resizes in both profiles. **Next:** Keep #3750 release independent. Measure GUI scale, fullscreen, packs, portal interaction, frame times and actual 8 GB Windows process RAM when cleared. **Decided:** Preserve pass updates and fall back on new sizes and masked clears. 171 pixel comparisons. Full effect buffer option saved 42–45 MB at 1080p and 153–156 MB at 3456x2168 on isolated Mac after drawing all five. Versus 6abe9e3aef, reuse reduced matched median resize time from 48.67 to 36.49 ms but yielded no further resident saving.
 - **2026-12-28 22:02 MST** · codex-mcp-client · `main` `6abe9e3`→`11cf34a` (3 commits) · `h-b2a7c4` — #3709 Added opt-in state occupancy sweeps to the existing JFR stream, offline reader and 32-hook Light replay. Verified pilot median 9.936 GB from 115 OS readings in nine interrupted stretches. Pre-release evidence only. **Next:** On an approved diagnostic build verify field access and coverage through travel, reload and rejoin. Remove the flag for paired physical memory and FPS runs. Windows still pending. Local evidence in goal-in-exilecraft-go-through-every/work/occ. **Decided:** No new launch or recorder. Count references via refersTo(null) and share one private row per overlapping state. Reject missing or interrupted evidence. Keep defaults unchanged.
 - **2026-12-28 21:59 MST** · codex-mcp-client · `main` `0eec133`→`7a5fc1d` (1 commit) · `h-74e962` — Grouped website changelogs by topic and highlighted .8 save guidance (#3706). All 62 notes and 16 tag links replayed in order. Chrome filters and history passed on three local routes at 320–1280 px. **Next:** Verify /changelog at the next authorized delivery Worker deployment (#3706). **Decided:** Use release headings as Git links and optional plain-text topics for new notes, preserving published metadata.

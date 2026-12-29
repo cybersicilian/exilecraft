@@ -382,7 +382,7 @@
       "required": false,
       "icon": "exile_commons:garnet_bead",
       "title": "Inlay the Stump",
-      "description": "Hold 10 Garnet Beads from monster drops. Sneak and use a locked stump cell beside an open one to unlock it. Open all five outer cells for a 3×3 grid.",
+      "description": "Save 10 Garnet Beads per cell. Leave them in your purse. Sneak and use a locked stump cell beside an open one to unlock it. Open all five outer cells for a 3×3 grid.",
       "criteria": [
         {
           "kind": "hint",
@@ -2533,7 +2533,7 @@
       "requires": [
         "exile_commons"
       ],
-      "description": "Hold 10 Garnet Beads from monster drops. Sneak and use a locked stump cell beside an open one to unlock it. Open all five outer cells for a 3×3 grid.",
+      "description": "Save 10 Garnet Beads per cell. Leave them in your purse. Sneak and use a locked stump cell beside an open one to unlock it. Open all five outer cells for a 3×3 grid.",
       "criteria": [
         {
           "kind": "advancement",

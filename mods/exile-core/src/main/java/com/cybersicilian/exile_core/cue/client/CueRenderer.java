@@ -13,6 +13,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
@@ -124,7 +125,13 @@ public final class CueRenderer {
      */
     public static void draw(PoseStack pose, MultiBufferSource buffers, Minecraft mc, Cue.Show s, long age, float needle) {
         if (s.reason() != null) WhyMark.draw(pose, buffers, mc, s, age);
-        else if (s.kind() == Cue.WANT || s.kind() == Cue.SHOW) ghost(pose, buffers, mc, s.items(), age);
+        else if (s.kind() == Cue.SNEAK_PRICE) {
+            pose.pushPose();
+            ghost(pose, buffers, mc, s.items(), age);
+            pose.popPose();
+            WhyMark.name(pose, buffers, mc.font, Component.translatable("exile_core.crafting.cell_pay",
+                    mc.options.keyShift.getTranslatedKeyMessage(), mc.options.keyUse.getTranslatedKeyMessage()));
+        } else if (s.kind() == Cue.WANT || s.kind() == Cue.SHOW) ghost(pose, buffers, mc, s.items(), age);
         else dial(pose, buffers, mc, s, age, needle);
     }
 

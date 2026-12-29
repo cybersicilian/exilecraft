@@ -61,6 +61,7 @@ final class CarryOnCompat {
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
         CarryOnData data = CarryOnDataManager.getCarryData(p);
         boolean lift = !data.isCarrying() && PickupHandler.canCarryGeneral(p);
+        if (lift && com.cybersicilian.exile_core.crafting.CraftingEvents.tryInlay(e, p)) return;
         if (lift || data.isCarrying(CarryOnData.CarryType.BLOCK)) Carrying.beginMove(p);
     }
 
