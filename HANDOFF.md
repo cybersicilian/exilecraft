@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 06:43 MST, by codex-mcp-client: #3702 #3798 Illustrated Diary with portraits and grouped conversations. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 06:47 MST, by codex-mcp-client: #3798 Cave, sea and dimension sprites in a1855f67ec. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2026-12-29 · [Nightly .9 #3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Cave, ocean and dimension art landed in `a1855f67ec`. Generator checks and 12 offline tests passed. Check reefs, gem nests and glowing plants in the combined client.
 
 **2026-12-29 · [Nightly .9 production](https://github.com/cybersicilian/exilecraft/issues/3798)** · 213 routes, costs, 13 fortifications, portal access and pack supply together (#3760 #3755). Check formation, ammunition, permissions, output and progression in paired play.
 
@@ -474,6 +476,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md) · [17:06–18:01 MST](docs/handoff/deltas-2026-12-28-evening.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 06:47 MST** · codex-mcp-client · `h-7217e7` — #3798 Cave, sea and dimension sprites in a1855f67ec. **Next:** Review reefs and crystal nests in .9.
 - **2026-12-29 06:44 MST** · codex-mcp-client · `h-9333f2` — #3807 Seven household pairs for lodges, sheepfolds and settler capitals. **Next:** Run HomecraftGameTest and check both tiers in fresh structures during .9 acceptance. **Issues:** opened #3807.
 - **2026-12-29 06:43 MST** · codex-mcp-client · `h-405fa8` — #3702 #3798 Illustrated Diary with portraits and grouped conversations. **Next:** Check portraits and scrolling in paired .9.
 - **2026-12-29 06:40 MST** · codex-mcp-client · `h-59ea1c` — #3793 Ledger chapter tabs and separate notes and checklist 69a2a200e9. **Next:** Check tabs and notes in the combined client.
