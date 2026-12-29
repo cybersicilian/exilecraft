@@ -155,6 +155,9 @@ final class DelveFallen {
             if (body != null && !(body instanceof Player)) body.discard();   // nobody is near, but a body may be loaded
         }
         plunder(s, toll);
+        if (planned.delve().contents().stream().anyMatch(c -> c instanceof Content.Scar scar && scar.wound().name().equals("PLAGUE")))
+            SettlementData.get(server).incident(town, com.cybersicilian.exile_commons.finance.Perils.Cause.PLAGUE,
+                    server.overworld().getDayTime()/24000L,0);
         s.safety = 0;
         s.freeBedrooms = 0;
         s.freeBeds = 0;

@@ -24,6 +24,19 @@ class MarketTest(unittest.TestCase):
                          x=-16, z=0, treasury=1234, people=['private'], market=[self.item])
         self.raw = dict(version=1, day=12, towns=[self.town], world='private')
 
+    def test_incidents(self):
+        q = dict(issued=0,bid=0,ask=0,depth=0,tape=[])
+        f = dict(id=1,kind="HOARD",cash=1,reserve=2,income=0,wages=0,inputs=0,fees=0,debt=0,
+                 dividends=0,newsDay=1,news="CHARTER",failed=False,common=q,preferred=q,terms=[])
+        hit = dict(cause="FLOOD",day=4,lost=12,paid=10)
+        self.town["filings"]=[f | dict(incidents=[hit])]
+        self.assertEqual(project(self.raw,self.report,{})["finance"][0]["incidents"],[hit])
+        for bad in [dict(paid=13),dict(owner="private"),dict(day=13),dict(cause="SACK"),dict(cause=[]),dict(lost=None)]:
+            self.town["filings"]=[f | dict(incidents=[hit | bad])]
+            self.assertNotIn("finance",project(self.raw,self.report,{}))
+        self.town["filings"]=[f | dict(incidents=[hit]*5)]
+        self.assertNotIn("finance",project(self.raw,self.report,{}))
+
     def test_public_works(self):
         notice = dict(need="FOOD",good="grain",units=4,received=3400,day=6,principal=9,
                       interest=1,end=13,lender=0,status="FUNDED",repaid=0)

@@ -50,6 +50,10 @@ final class Banking {
         if(!d.debt() || d.live() || d.end()<=b.day || d.kind()==Kind.SAVINGS ||
            d.writer().equals(bank.key()) || d.writer().equals(bank.director)) return false;
         long available=liquid(b,bank);
+        if(b.perils.unrest(b.day)) {
+            if(d.kind()==Kind.SOVEREIGN) return false;
+            available/=2;
+        }
         if(d.face()>available/2) return false;
         if(d.kind()==Kind.SOVEREIGN) return d.face()<=10;
         if(d.kind()==Kind.BOND) {

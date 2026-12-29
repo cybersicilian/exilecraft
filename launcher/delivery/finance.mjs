@@ -15,7 +15,7 @@ const news={
   DIVIDEND:"Dividend paid from realised profit",ELECTION:"Director elected",EXPANSION:"Expansion financed",
   MERGER:"Merger recorded",RECOVERY:"Insurance paid",AUDIT:"Accounts examined",MARGIN:"Additional short collateral required"
 };
-const kinds="CALL PUT FORWARD FUTURE BOND SOVEREIGN CONVERTIBLE MORTGAGE LOAN SHORT POLICY SWAP CREDIT SAVINGS".split(" ");
+const kinds="CALL PUT FORWARD FUTURE BOND SOVEREIGN CONVERTIBLE MORTGAGE LOAN SHORT POLICY SWAP CREDIT SAVINGS CALAMITY".split(" ");
 const figures="cash reserve income wages inputs fees debt dividends".split(" ");
 export function validFinance(e,{list,row,integer}){
   if(!Object.hasOwn(e,"finance"))return true;
@@ -24,7 +24,7 @@ export function validFinance(e,{list,row,integer}){
     integer(q.depth,0,max)&&amount(q.bid)&&amount(q.ask)&&list(q.tape,7,p=>Array.isArray(p)&&p.length===4&&
       integer(p[0],0,e.day)&&integer(p[1],1,1e12)&&integer(p[2],1,max)&&integer(p[3],0,1));
   return list(e.finance,96,f=>{
-    if(!row(f,["market","id","kind","news","newsDay","failed","common","preferred","terms",...(f&&Object.hasOwn(f,"project")?["project"]:[]),...(f&&Object.hasOwn(f,"desk")?["desk"]:[]),...(f&&Object.hasOwn(f,"basket")?["basket"]:[]),...figures])||
+    if(!row(f,["market","id","kind","news","newsDay","failed","common","preferred","terms",...(f&&Object.hasOwn(f,"project")?["project"]:[]),...(f&&Object.hasOwn(f,"desk")?["desk"]:[]),...(f&&Object.hasOwn(f,"basket")?["basket"]:[]),...(f&&Object.hasOwn(f,"incidents")?["incidents"]:[]),...figures])||
        !integer(f.market,0,e.markets.length-1)||!integer(f.id,1,999999999))return false;
     const key=f.market+"-"+f.id;
     if(keys.has(key))return false;
@@ -32,6 +32,7 @@ export function validFinance(e,{list,row,integer}){
     if(Object.hasOwn(f,"desk")&&(!["HOARD","BANK","COOP","BROKER","EXCHANGE"].includes(f.kind)||
        !Array.isArray(f.desk)||f.desk.length!==3||!amount(f.desk[0])||!integer(f.desk[1],0,100)||
        !amount(f.desk[2])||f.desk[2]>f.cash))return false;
+    if(Object.hasOwn(f,"incidents")&&(f.kind!=="HOARD"||!list(f.incidents,4,a=>validLoss(a,e.day,row,integer))))return false;
     if(Object.hasOwn(f,"project")){
       const a=f.project;
       if(f.kind!=="HOARD"||!row(a,["need","good","units","received","day","principal","interest","end","lender","status","repaid"])||
@@ -56,7 +57,7 @@ export function validFinance(e,{list,row,integer}){
         const [kind,asset,size,price,fee,end,live,ask,paid,when]=t;
         if(t.length===10&&(!["BOND","SOVEREIGN","CONVERTIBLE"].includes(kind)||!live||
            !integer(ask,0,1e6)||!integer(paid,0,1e6)||!integer(when,0,e.day)||!(ask||paid)||(!paid&&when)))return false;
-        return kinds.includes(kind)&&typeof asset==="string"&&(asset==="beads"||/^[cp][1-9][0-9]{0,8}$/.test(asset)||
+        return kinds.includes(kind)&&(kind!=="CALAMITY"||asset==="beads"&&size===1&&integer(fee,1,1e6)&&integer(price,4,1e6)&&fee*4<=price)&&typeof asset==="string"&&(asset==="beads"||/^[cp][1-9][0-9]{0,8}$/.test(asset)||
           e.markets[f.market].quotes.some(q=>q[0]===asset))&&[size,price,fee].every(n=>integer(n,1,1e6))&&
           integer(end,e.day+1,e.day+120)&&typeof live==="boolean";
       });
@@ -93,7 +94,7 @@ function instruments(filings,markets){
   for(const {group,market,asset,end,price,items} of [...batches.values()].sort((a,b)=>
       a.market.localeCompare(b.market)||a.asset.localeCompare(b.asset)||a.end-b.end||a.price-b.price)){
     for(const {f,kind,n,fee,live,ask,paid,when} of items.sort((a,b)=>a.kind.localeCompare(b.kind)||a.fee-b.fee)){
-      const rate=group==="Credit"?`<small>${(100*fee/(n*price)).toFixed(2)}% promised for term</small>`:"";
+      const rate=kind==="CALAMITY"?"<small>Storm and fire cover · town stores</small>":group==="Credit"?`<small>${(100*fee/(n*price)).toFixed(2)}% promised for term</small>`:"";
       const issuer=kind==="SOVEREIGN"?"Town Treasury":names[f.kind]+(f.id===1?"":" №"+f.id);
       const title=/^[cp][0-9]+$/.test(asset)?(asset[0]==="c"?"Common №":"Preferred №")+asset.slice(1):asset.replaceAll("_"," ");
       output.push(`<div role="row" class="contract" data-group="${group}" data-market="${market}">
@@ -116,7 +117,7 @@ export function filingFilters(){
     <option value="Credit">Bonds and Loans</option><option value="Commodities">Commodity Contracts</option>
     <option value="Other">Insurance, Shorts and Letters</option><option value="All">All Contracts</option>
     <option value="Funds">Funds and Indices</option><option value="Banks">Financial Institutions</option>
-    <option value="Works">Public Works</option><option value="News">Latest Notices</option></select>`;
+    <option value="Works">Public Works</option><option value="Claims">Losses and Claims</option><option value="News">Latest Notices</option></select>`;
 }
 
 function filterFilings(form,term){
@@ -126,14 +127,15 @@ function filterFilings(form,term){
   section.classList.toggle("notices",news);
   section.classList.toggle("works",group==="Works");
   section.querySelector("#contracts").hidden=!contracts;
+  section.querySelector("#claimsList").hidden=group!=="Claims";
   section.querySelector("#worksList").hidden=group!=="Works";
-  section.querySelector(".ruling").hidden=contracts||group==="Works";
-  section.querySelector(".totals").hidden=group==="Works";
+  section.querySelector(".ruling").hidden=contracts||group==="Works"||group==="Claims";
+  section.querySelector(".totals").hidden=group==="Works"||group==="Claims";
   let count=0;
   for(const row of section.querySelectorAll("details,.contract[data-market],.project[data-market]")){
     const match=(market===""||market===row.dataset.market)&&row.textContent.toLowerCase().includes(term);
     const sector=row.dataset.sector;
-    const view=group==="Works"?row.dataset.project==="1":contracts?!!row.dataset.group&&(group==="All"||group===row.dataset.group):
+    const view=group==="Claims"?row.dataset.claim==="1":group==="Works"?row.dataset.project==="1":contracts?!!row.dataset.group&&(group==="All"||group===row.dataset.group):
       !!sector&&(news||!group||group==="Funds"&&["FUND","INDEX"].includes(sector)||
         group==="Banks"&&["HOARD","BANK","COOP","INSURER","BROKER","EXCHANGE"].includes(sector));
     row.hidden=!(match&&view);
@@ -149,6 +151,11 @@ function filterFilings(form,term){
     document.querySelector("#hint").textContent="Latest town borrowing for food, repairs, roads and tools. Quantities show what arrived after losses.";
     none.textContent="No public works filed for these markets.";
     document.querySelector("#count").textContent=count+(count===1?" project":" projects");
+  }
+  if(group==="Claims"){
+    document.querySelector("#hint").textContent="Four recent local reports per market. Stores cover pays one bead per lost unit up to the cap. War and plague are excluded.";
+    none.textContent="No local loss reports for these markets.";
+    document.querySelector("#count").textContent=count+(count===1?" report":" reports");
   }
   if(news)document.querySelector("#hint").textContent="The latest filed event for each visible charter, newest first.";
   const list=section.querySelector(".charters");
@@ -182,6 +189,31 @@ function publicWorks(f,filings,market){
     <a href="?view=routes&amp;market=${encodeURIComponent(market)}">Local Routes ↗</a></p>`;
 }
 
+
+const risks={WILDFIRE:"Wildfire",FLOOD:"Flood",TORNADO:"Tornado",SACK:"Sacking",WAR:"War Declared",PLAGUE:"Plague",CONTEST:"Contested Succession"};
+function validLoss(a,day,row,integer){
+  if(!row(a,["cause","day","lost","paid"])||typeof a.cause!=="string"||!Object.hasOwn(risks,a.cause)||
+     !integer(a.day,0,day)||!integer(a.lost,0,1e12)||!integer(a.paid,0,Math.min(1e6,a.lost)))return false;
+  return ["FLOOD","WILDFIRE","TORNADO"].includes(a.cause)||a.paid===0&&(a.cause==="SACK"||a.lost===0);
+}
+function claimsTable(filings,markets){
+  const items=filings.flatMap(f=>(f.incidents||[]).map(a=>({...a,market:markets.get(f.market)})));
+  items.sort((a,b)=>b.day-a.day||a.market.localeCompare(b.market));
+  return `<div id="claimsList" role="table" aria-label="Losses and Claims" hidden>
+    <div role="row" class="project headers">${["Event / Market","Day","Source","Stores Lost","Paid"].map(h=>`<b role="columnheader">${h}</b>`).join("")}</div>
+    ${items.map(({day,market,cause,lost,paid})=>{
+      const realm=cause==="WAR"||cause==="CONTEST", plague=cause==="PLAGUE", excluded=cause==="SACK";
+      const source=realm?"Title register":plague?"Fall of town":"Relief ledger";
+      const status=realm?"Lenders review public credit":plague?"Hazard pay for returning workers":excluded?"“Arson with a flag is foreign policy.”":paid?"Stores indemnity":"No indemnity filed";
+      return `<div class="project" role="row" data-claim="1" data-market="${market}">
+       <span role="cell"><b>${risks[cause]}</b> · ${market}<small>${status}</small><a href="?market=${encodeURIComponent(market)}">Market Prices ↗</a></span>
+       <span role="cell"><i>Day</i>${fmt(day)}</span>
+       <span role="cell"><i>Source</i>${source}</span>
+       <span role="cell"><i>Stores Lost</i>${realm||plague?"—":fmt(lost)+" units"}</span>
+       <span role="cell"><i>Paid</i>${realm||plague?"—":excluded?"Excluded":fmt(paid)+" beads"}</span>
+      </div>`;
+    }).join("")}</div>`;
+}
 
 function worksTable(filings,markets){
   const rows=filings.filter(f=>f.project).sort((a,b)=>b.project.day-a.project.day);
@@ -256,22 +288,23 @@ export function financePanel(e,rows){
     <div class="charters">${filings.map((f,i)=>filing(f,e.day,markets.get(f.market),i,filings)).join("")}</div>
     ${instruments(filings,markets)}
     ${worksTable(filings,markets)}
+    ${claimsTable(filings,markets)}
     <p id="noFilings" class="blank" hidden data-message="${filings.length?"No matching charters. Clear the filters to see all filings.":"No public filings from explored markets yet."}">${filings.length?"No matching charters. Clear the filters to see all filings.":"No public filings from explored markets yet."}</p>
     <p class="caption">Town Ledger filings · Day ${fmt(e.day)} · Garnet beads · Up to seven recent trades per class and twelve deeds per filing. — means unavailable. Private holdings and orders stay in game. Crouch and use a market board for your account.</p>
   </section>`;
 }
 export const financeStyle=`
 #ledger{flex-wrap:wrap}
-#worksList .project{display:grid;grid-template-columns:2fr 1fr 1.5fr 1fr .9fr;align-items:center;gap:15px;padding:18px;border-top:1px solid var(--rule);font-size:14px;overflow-wrap:anywhere}
-#worksList .headers{color:var(--dim);font-size:12px;padding-block:10px}
-#worksList span b{color:var(--gold)}
-#worksList i{display:none}
-#worksList a{display:inline-block;margin-top:8px}
+#filings .project{display:grid;grid-template-columns:2fr 1fr 1.5fr 1fr .9fr;align-items:center;gap:15px;padding:18px;border-top:1px solid var(--rule);font-size:14px;overflow-wrap:anywhere}
+#filings .headers{color:var(--dim);font-size:12px;padding-block:10px}
+#filings .project span b{color:var(--gold)}
+#filings .project i{display:none}
+#filings .project a{display:inline-block;margin-top:8px}
 @media(max-width:740px){
- #worksList .project{grid-template-columns:1fr 1fr;gap:14px;padding:14px}
- #worksList .headers{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0}
- #worksList span:first-child{grid-column:1/-1}
- #worksList i{display:block;color:var(--dim);font-style:normal;font-size:12px;margin-bottom:3px}
+ #filings .project{grid-template-columns:1fr 1fr;gap:14px;padding:14px}
+ #filings .headers{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0}
+ #filings .project span:first-child{grid-column:1/-1}
+ #filings .project i{display:block;color:var(--dim);font-style:normal;font-size:12px;margin-bottom:3px}
 }
 #filings{font-variant-numeric:tabular-nums;max-height:max(330px,calc(100svh - 340px));overflow:auto}
 #filings .ruling,#filings summary{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1.9fr;align-items:center;padding:12px 18px;gap:12px;border-top:1px solid var(--rule);font-size:14px}

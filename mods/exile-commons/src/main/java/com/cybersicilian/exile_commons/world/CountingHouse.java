@@ -69,7 +69,7 @@ final class CountingHouse {
             }
             if(input.equals("help")) {
                 for(String s:List.of("found shop 2","buy c2 1 2","sell p2 1 3","cancel 3","elect 2","dividend 2",
-                        "retain 2","expand 2","merge 2 3","relief 10","subscribe 10","unsubscribe now","rumour 9","stock grain 1","deliver grain 1","offer call c2 1 4 1 7",
+                        "retain 2","expand 2","merge 2 3","relief 10","subscribe 10","unsubscribe now","rumour 9","stock grain 1","deliver grain 1","offer call c2 1 4 1 7","offer calamity beads 1 8 1 7",
                         "list 5 8","unlist 5","purchase 5","forward 2 ore 1 4 1 7","take 5","close 5","exercise 5","margin 5 2","return 5","assign 5 2","manage 2 offer bond beads 1 8 1 6","will "))
                     action(p,s,s,false);
                 p.sendSystemMessage(Component.literal("Charters "+Arrays.toString(Exchange.Trade.values())+

@@ -79,6 +79,8 @@ public final class ReliefHooks implements TownEvents.Listener {
         data.struck().put(key, day);
         ReliefRules.Struck hit = ReliefRules.strike(d, size, s.market.stockView(), s.population());
         hit.lost().forEach((c, n) -> s.market.addStock(c, -n));
+        SettlementData.get(server).incident(town, com.cybersicilian.exile_commons.finance.Perils.Cause.valueOf(d.name()),
+                server.overworld().getDayTime()/24000L,hit.lost().values().stream().mapToLong(Integer::longValue).sum());
         s.safety = Math.max(0, s.safety - hit.safetyHit());
         SettlementData.get(server).setDirty();
         if (d != Disaster.SACK) { // a sack's pace is its invasion's, counted when it ends

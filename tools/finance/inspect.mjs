@@ -25,6 +25,17 @@ try {
       if(out&&width!==320)await p.screenshot({path:out+'/works-'+width+'.png',fullPage:true});
       assert(await p.evaluate(()=>document.body.scrollWidth<=innerWidth&&document.querySelector('#filings').scrollWidth<=document.querySelector('#filings').clientWidth+1));
       assert.deepEqual(errors,[]);
+      await p.locator('[name=book]').selectOption('Claims');
+      const claims=p.locator('#claimsList [data-claim]:visible');
+      assert.equal(await claims.count(),3);
+      assert.match(await claims.first().innerText(),/12 beads/);
+      await p.reload();
+      assert.equal(await p.locator('[name=book]').inputValue(),'Claims');
+      if(out&&width!==320)await p.screenshot({path:out+'/claims-'+width+'.png',fullPage:true});
+      await p.locator('[name=q]').fill('flood');
+      assert.equal(await claims.count(),1);
+      assert(await p.evaluate(()=>document.body.scrollWidth<=innerWidth && document.querySelector('#filings').scrollWidth<=document.querySelector('#filings').clientWidth+1));
+      assert.deepEqual(errors,[]);
       await p.close();
       continue;
     }

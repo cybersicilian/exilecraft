@@ -56,6 +56,10 @@ Check the same town with no lender, a standing subscription and a funded branch.
 
 Commons handles local flows only. The physical route pass appends to the existing TownLinks manifest after scheduled trade. It skips routes serviced by the database. Annal towns may use unsold local enterprise stock without duplicating Annal caravans. The loan notice publishes only the destination’s latest local project and an institutional number or private subscription. A default imposes a fourteen-day pause. A resident with no eligible family leaves the financial account to the treasury. Legends supplies confirmed deaths and living relatives. Migration alone does not trigger a transfer.
 
+### Local Risk and Indemnity
+
+The title's directly held lands hear WarDeclared and Contested through RealmSeasons, once per cause and turn. DelveFallen files an observed plague scar. ReliefHooks files integer stock losses after the ordinary relief calculation. Use one world day per cause to reject repeated strikes. No guessed siege casualties, distant locations or counterparties are published. Credits stay in the treasury's clearing balance until a locally authoritative close. Underwriters post the full cap before advertising. The first qualifying loss settles the deed and returns any unused balance. Keep the paid and expired branches in CheckFinance, and test invalid or identifying incidents through both validators. Registered receivers retain live third-party escrow.
+
 ### Follow-Ups
 
 Keep [#3820](https://github.com/cybersicilian/exilecraft/issues/3820) open. These are implementation and verification gates for the original brief.
@@ -64,5 +68,5 @@ Keep [#3820](https://github.com/cybersicilian/exilecraft/issues/3820) open. Thes
 - Bring hosted custody to parity only with authoritative acknowledged transfers. Test denied access, lost reply, rewind and catch-up. Validate full Annal absence catch-up beyond the Commons daily cap.
 - Extend private charter operations to named existing shops, workshops, actual expeditions, guilds, families, kingdoms and religious orders. Extend competing filing desks to venue-specific order books and execution fees. Extend staffing beyond available local labour. Follow migrant owners across town boundaries, add household budgets and inter-branch credit.
 - Extend private charter forwards to individually addressed counterparties. Add registered land mortgages, instalments, estate trustees, sale of residual illiquid assets and recovery on late incoming obligations. Check cascading failures and squeezes across towns.
-- Broaden observations beyond commodity couriers, shortages and local closures to realm succession, war, labour, disease, harvests, discoveries, technical change, shipping, espionage and prosecutions. Use actual event provenance for each. Resolve monster classification against quest evidence. Verify construction, relief, political and trade feedback.
+- Broaden observations beyond commodity couriers, shortages and local closures to further realm events, labour, disease outbreaks, harvests, discoveries, technical change, shipping, espionage and prosecutions. Use actual event provenance for each. Resolve monster classification against quest evidence. Verify construction, relief, political and trade feedback.
 - Extend option and fund comparisons with longer performance series, aggregate ownership and linked cause reports. Keep all views discovery-filtered. Check controller and keyboard access through large paginated registers.

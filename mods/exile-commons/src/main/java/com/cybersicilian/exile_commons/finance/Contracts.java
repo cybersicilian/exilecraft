@@ -6,7 +6,7 @@ import static java.lang.Math.*;
 
 /** Written terms are immutable. An offer locks the writer's leg before it is advertised. */
 final class Contracts {
-    enum Kind { CALL, PUT, FORWARD, FUTURE, BOND, SOVEREIGN, CONVERTIBLE, MORTGAGE, LOAN, SHORT, POLICY, SWAP, CREDIT, SAVINGS }
+    enum Kind { CALL, PUT, FORWARD, FUTURE, BOND, SOVEREIGN, CONVERTIBLE, MORTGAGE, LOAN, SHORT, POLICY, SWAP, CREDIT, SAVINGS, CALAMITY }
     record Deal(int id,Kind kind,String writer,String holder,String asset,long units,long price,long fee,long end,long opened) {
         boolean live() { return !holder.isEmpty(); }
         long face() { return multiplyExact(units,price); }
@@ -108,10 +108,11 @@ final class Contracts {
         String escrow=lock(id);
         boolean goods=kind==Kind.FUTURE||kind==Kind.FORWARD||kind==Kind.SWAP;
         if(goods) require(b.quotes.containsKey(asset) && !asset.equals(CASH),"No local commodity fixing");
-        else if(kind==Kind.SOVEREIGN||kind==Kind.SAVINGS||kind==Kind.CREDIT||kind==Kind.POLICY||kind==Kind.BOND)
+        else if(kind==Kind.SOVEREIGN||kind==Kind.SAVINGS||kind==Kind.CREDIT||kind==Kind.CALAMITY||kind==Kind.POLICY||kind==Kind.BOND)
             require(asset.equals(CASH),"Use beads");
         else b.security(asset);
         switch(kind) {
+            case CALAMITY -> require(units==1 && days==7 && fee*4<=price,"Offer calamity beads 1 cap premium 7 with premium at most a quarter of cap");
             case SOVEREIGN -> require(who.equals(TOWN),"Town only");
             case BOND -> require(who.startsWith("f"),"Corporate issuer only");
             case SAVINGS -> require(isBank(b,who),"Bank deposits only");
@@ -122,7 +123,7 @@ final class Contracts {
         }
         switch(kind) {
             case CALL,SHORT,CONVERTIBLE,MORTGAGE,LOAN,FUTURE,FORWARD -> b.send(who,escrow,asset,units);
-            case PUT,SWAP,POLICY,CREDIT -> b.pay(who,escrow,face);
+            case PUT,SWAP,POLICY,CREDIT,CALAMITY -> b.pay(who,escrow,face);
             default -> { }
         }
         b.deals.put(id,d);
@@ -136,6 +137,7 @@ final class Contracts {
         require(b.invited.getOrDefault(d.id,who).equals(who),"Private forward");
         if(d.debt()) b.pay(who,d.writer,d.face());
         else {
+            if(d.kind==Kind.CALAMITY) require(who.equals(TOWN),"Only the town owns these stores");
             if(d.kind==Kind.POLICY) require(who.startsWith("f")&&b.firm(Integer.parseInt(who.substring(1))).kind==Trade.VENTURE,"Expedition cover only");
             switch(d.kind) {
                 case FUTURE -> b.pay(who,escrow,ceilDiv(d.face(),4L));

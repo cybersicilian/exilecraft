@@ -45,6 +45,10 @@ public final class Projects {
             };
             if(rate==0 || f.kind==Trade.HOARD && "Vellum".equals(f.director) && b.danger>65) continue;
             long funds=min(100,Banking.liquid(b,f)/(f.kind==Trade.COOP && need==Need.FOOD?2:3));
+            if(b.perils.unrest(b.day) && f.kind!=Trade.COOP) {
+                if(need!=Need.FOOD) continue;
+                funds/=2;
+            }
             if(funds>0) out.add(new Bid(f.key(),f.id,funds,rate));
         }
         out.sort(Comparator.comparingInt(Bid::rate).thenComparing(Comparator.comparingLong(Bid::limit).reversed())

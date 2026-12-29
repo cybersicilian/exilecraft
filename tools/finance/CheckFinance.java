@@ -387,6 +387,47 @@ public final class CheckFinance {
         System.out.println("PASS occupied staff invest without producing twice");
     }
 
+    static void claims() {
+        reset();
+        trade(A,"offer calamity beads 1 12 2 7");
+        int id=b.next-1;
+        reject(()->trade(B,"take "+id));
+        trade(B,"relief 50");
+        b.perils.insure(b,3);
+        assert b.cash(A)==90 && b.cash(TOWN)==48 && b.cash(lock(id))==12;
+        var uncovered=b.draft();
+        uncovered.day=8; settle(uncovered);
+        assert uncovered.cash(A)==102 && uncovered.cash(TOWN)==48 && uncovered.census()==300;
+        assert Perils.record(uncovered,Perils.Cause.FLOOD,8,16) && uncovered.cash(TOWN)==48;
+        assert Perils.record(b,Perils.Cause.SACK,1,60) && b.cash(TOWN)==48;
+        assert Perils.record(b,Perils.Cause.WILDFIRE,1,5);
+        b=b.draft();
+        assert b.cash(TOWN)==53 && b.cash(A)==97 && b.census()==300 && !b.deals.containsKey(id);
+        assert !Perils.record(b,Perils.Cause.WILDFIRE,1,5);
+        assert Perils.record(b,Perils.Cause.FLOOD,1,6) && b.cash(TOWN)==53;
+        MarketDay day=new MarketDay(b); day.local=true;
+        day.run(new MarketDay.Conditions(2,50,false,false,1,0));
+        assert day.treasury==53 && b.census()==247 && b.cash(TOWN)==0;
+        System.out.println("PASS real underwriting custody, exclusion, timed expiry, replay, loss cap and one treasury release");
+        Exchange bank=new Exchange(); bank.day=3; bank.change(HOARD,CASH,60);
+        offer(bank,TOWN,Kind.SOVEREIGN,CASH,1,10,1,7);
+        var bond=bank.deals.get(bank.next-1);
+        assert Banking.accepts(bank,bank.firm(1),bond);
+        assert Perils.record(bank,Perils.Cause.CONTEST,3,0);
+        assert !Banking.accepts(bank,bank.firm(1),bond);
+        var control=bank.draft(); control.perils=new Perils();
+        var road=new Projects.Quote(Projects.Need.ROAD,"stone",3,3,1,0,0,"maker");
+        Exchange source=new Exchange(); source.day=2; source.quotes.put("stone",1L);
+        for(var x:List.of(bank,control)) x.dispatches.carry("maker",source,3,1,1,false);
+        assert bank.projects.fund(bank,road)==null && control.projects.fund(control,road)!=null;
+        bank.day=10;
+        assert !bank.perils.unrest(bank.day);
+        bank.perils.insure(bank,2);
+        assert bank.census()==60;
+        System.out.println("PASS disputed title changes bank decisions for seven days without setting a price");
+    }
+
+
     static void world() {
         b=new Exchange();
         var m=dawn(1,false);
@@ -408,6 +449,14 @@ public final class CheckFinance {
         lender.dispatches.carry("private-source",seller,2,8,8,false);
         assert lender.projects.fund(lender,new Projects.Quote(Projects.Need.FOOD,"grain",3,4,1,0,.15,"private-source"))!=null;
         assert !lender.bulletin().contains("private-source");
+        lender.act("underwriter",20,lender.revision,"deposit 20");
+        lender.act("underwriter",0,lender.revision,"offer calamity beads 1 12 1 7");
+        lender.change(TOWN,CASH,50);
+        lender.perils.insure(lender,3);
+        assert Perils.record(lender,Perils.Cause.FLOOD,2,18) && lender.cash(TOWN)==61;
+        assert Perils.record(lender,Perils.Cause.SACK,2,5);
+        assert Perils.record(lender,Perils.Cause.CONTEST,2,0);
+        assert !lender.bulletin().contains("underwriter");
         System.out.println("WORKS "+lender.bulletin());
         assert snapshot.contains("basket");
         b.act(A,0,b.revision,"offer call c2 1 3 1 5");
@@ -423,6 +472,6 @@ public final class CheckFinance {
     }
     public static void main(String[] args) {
         if(!CheckFinance.class.desiredAssertionStatus()) throw new IllegalStateException("Enable assertions");
-        orders(); deeds(); obligations(); reports(); recovery(); margins(); longevity(); banking(); resale(); localStores(); projects(); estates(); shifts(); world();
+        orders(); deeds(); obligations(); reports(); recovery(); margins(); longevity(); banking(); resale(); localStores(); projects(); estates(); shifts(); claims(); world();
     }
 }

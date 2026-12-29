@@ -86,7 +86,7 @@ def routes(raw, ids, markets):
 
 CHARTERS = set('HOARD VENTURE SHOP WORKSHOP FACTORY TRADER BANK COOP BROKER INSURER FUND INDEX EXCHANGE CORPORATION'.split())
 NOTICES = set('CHARTER WAGES RETURN EATEN SALVAGE DISPUTE RUN DEFAULT LIQUIDATED DIVIDEND ELECTION EXPANSION MERGER RECOVERY AUDIT MARGIN'.split())
-DEEDS = set('CALL PUT FORWARD FUTURE BOND SOVEREIGN CONVERTIBLE MORTGAGE LOAN SHORT POLICY SWAP CREDIT SAVINGS'.split())
+DEEDS = set('CALL PUT FORWARD FUTURE BOND SOVEREIGN CONVERTIBLE MORTGAGE LOAN SHORT POLICY SWAP CREDIT SAVINGS CALAMITY'.split())
 FIGURES = 'cash reserve income wages inputs fees debt dividends'.split()
 
 
@@ -115,9 +115,26 @@ def filings(town, day, goods):
                     and (ask or paid) and (paid or not when)):
                 return False
         return (isinstance(kind, str) and kind in DEEDS and isinstance(asset, str)
+                and (kind != 'CALAMITY' or (asset == 'beads' and units == 1 and price(fee) and price(strike) and fee*4 <= strike))
                 and (asset == 'beads' or asset in goods or re.fullmatch('[cp][1-9][0-9]{0,8}', asset))
                 and all(price(n) and n <= 10**6 for n in (units, strike, fee))
                 and count(end, day + 120) and end > day and type(signed) is bool)
+
+    def incident(a):
+        if not isinstance(a,dict) or set(a) != {'cause','day','lost','paid'}:
+            return False
+        cause, lost, paid = a['cause'], a['lost'], a['paid']
+        if not (count(a['day'],day) and count(lost) and count(paid,min(10**6,lost))):
+            return False
+        if cause in ('FLOOD','TORNADO','WILDFIRE'):
+            return True
+        return paid == 0 and (cause == 'SACK' or (cause in ('CONTEST','WAR','PLAGUE') and lost == 0))
+
+    def incidents(f):
+        if 'incidents' not in f:
+            return True
+        log=f['incidents']
+        return f['kind']=='HOARD' and isinstance(log,list) and len(log)<=4 and all(map(incident,log))
 
     def project_notice(f):
         if 'project' not in f:
@@ -165,14 +182,14 @@ def filings(town, day, goods):
         return
     seen = set()
     for f in rows[:64]:
-        if not isinstance(f, dict) or set(f) - {'basket','desk','project'} != set(FIGURES) | {
+        if not isinstance(f, dict) or set(f) - {'basket','desk','project','incidents'} != set(FIGURES) | {
                 'id', 'kind', 'news', 'newsDay', 'failed', 'common', 'preferred', 'terms'}:
             continue
         if (price(f['id']) and f['id'] <= 999999999 and f['id'] not in seen
                 and isinstance(f['kind'], str) and f['kind'] in CHARTERS and (f['id'] == 1) == (f['kind'] == 'HOARD')
                 and isinstance(f['news'], str) and f['news'] in NOTICES and count(f['newsDay'], day)
                 and type(f['failed']) is bool and all(count(f[k]) for k in FIGURES)
-                and project_notice(f) and desk(f) and basket(f) and quote(f['common'], 10) and quote(f['preferred'], 4)
+                and incidents(f) and project_notice(f) and desk(f) and basket(f) and quote(f['common'], 10) and quote(f['preferred'], 4)
                 and isinstance(f['terms'], list) and len(f['terms']) <= 12 and all(map(term, f['terms']))):
             seen.add(f['id'])
             yield f

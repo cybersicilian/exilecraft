@@ -228,6 +228,16 @@ public final class SettlementData extends SavedData {
         return markerShops.get(level.getServer().getTickCount(), town, t -> TownShops.keepers(level, t));
     }
 
+    /** Only local facts cross the module boundary. Settlement of stores cover
+     * remains in custody until the next authoritative treasury close. */
+    public void incident(Town town, com.cybersicilian.exile_commons.finance.Perils.Cause cause, long day, long lost) {
+        var draft=town.finance.draft();
+        if(com.cybersicilian.exile_commons.finance.Perils.record(draft,cause,day,lost)) {
+            town.finance=draft;
+            setDirty();
+        }
+    }
+
     /** A death notice is authoritative. A resident missing after a migration is not dead. */
     public void settleInvestor(UUID deceased, UUID heir, boolean player) {
         String from="n"+deceased, to=heir==null?"treasury":(player?"p":"n")+heir;

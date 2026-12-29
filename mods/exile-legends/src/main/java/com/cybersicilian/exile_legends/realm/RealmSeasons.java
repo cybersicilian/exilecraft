@@ -164,6 +164,7 @@ final class RealmSeasons {
 
     private static void told(MinecraftServer server, SimService.Season s) {
         // Deliver gameplay events even when the chronicle teller cannot be constructed yet.
+        RealmCredit.file(server, s);
         RealmLetters.onSeason(server, s);   // signed plot warnings & forged-claim letters (#2310)
         for (RealmEvent e : s.events()) {
             if (e instanceof RealmEvent.SiegeRaised r) {

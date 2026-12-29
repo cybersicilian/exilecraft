@@ -57,6 +57,7 @@ public final class MarketDay {
             }
         }
         settle(b);
+        if(local && !shortage && !c.shut) b.perils.insure(b,people.size());
         // Return wages and sale proceeds even when the worker is hungry or no longer investing.
         if(local) for(var p:people) {
             b.projects.mandates.remove(p.id);
@@ -89,6 +90,7 @@ public final class MarketDay {
     private void invest(Resident p,Conditions c) {
         long reserve=max(6,min(1_000_000,p.wage)*3);
         int risk=10+floorMod(p.id.hashCode()+p.trade.hashCode()+p.regard,31);
+        if(b.perils.unrest(b.day)) risk=max(5,risk/2);
         long budget=local?min(1000,max(0,p.purse-reserve))*risk/100:0;
         if(budget>0) {
             purses.put(p.id,p.purse-budget);
@@ -218,6 +220,8 @@ public final class MarketDay {
         if(!b.quotes.containsKey(output)||!b.quotes.containsKey(input)) return;
         long cost=b.quotes.get(input),wage=clamp(worker.wage,1,10);
         long toll=f.kind==Trade.VENTURE?2:1;
+        // A surviving crew bargains for hazard pay. The extra money reaches the worker.
+        if(b.perils.active(b.day,Perils.Cause.PLAGUE) || f.kind==Trade.VENTURE && b.perils.unrest(b.day)) wage+=2;
         if(f.kind==Trade.VENTURE && f.director.startsWith("n") && b.danger>35 &&
                 b.deals.values().stream().noneMatch(d->d.kind()==Kind.POLICY && d.holder().equals(who))) {
             for(Deal d:b.deals.values()) if(d.kind()==Kind.POLICY && !d.live() && d.end()>b.day &&

@@ -47,6 +47,12 @@ def check(path, filings, contracts, works, inspect=False):
         print('PASS real Java filings → exporter → HTTPS Worker. Private fields and hidden markets rejected.', flush=True)
         civic=project(dict(day=2,towns=[dict(town, filings=works)]), report, {})['finance']
         assert len(civic)==len(rows) and put(civic)==204
+        incident=civic[0]['incidents'][0]
+        assert incident==dict(cause='FLOOD',day=2,lost=18,paid=12)
+        assert "underwriter" not in json.dumps(civic)
+        for bad in [dict(beneficiary='private'),dict(cause='SACK'),dict(paid=19),dict(lost=-1),dict(day=3),dict(cause='constructor')]:
+            assert put([civic[0] | dict(incidents=[incident | bad])])==400
+        print('PASS capped loss, hidden writer and invalid incident rejection', flush=True)
         notice=civic[0]['project']
         assert notice['received']==2550 and notice['principal']==3 and notice['lender']==0
         html=session.get(site+'/economy?view=finance&book=Works').text

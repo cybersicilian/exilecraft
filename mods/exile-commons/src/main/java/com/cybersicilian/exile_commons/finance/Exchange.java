@@ -45,6 +45,7 @@ public final class Exchange {
     public Map<String,String> heirs = new TreeMap<>();
     Map<String,Long> quotes = new TreeMap<>();
     long danger;
+    Perils perils=new Perils();
     public Projects projects=new Projects();
     public Dispatches dispatches=new Dispatches();
     public Exchange() {
@@ -78,6 +79,7 @@ public final class Exchange {
         x.quotes=new TreeMap<>(x.quotes);
         for(Firm f:x.firms.values()) f.votes=new TreeMap<>(f.votes);
         x.projects.restore();
+        x.perils.restore();
         x.audit();
         return x;
     }
@@ -147,7 +149,7 @@ public final class Exchange {
         for(var d:deals.values()) {
             String escrow=lock(d.id());
             long pledged=switch(d.kind()) {
-                case PUT,SWAP,CREDIT,POLICY -> d.face();
+                case PUT,SWAP,CREDIT,POLICY,CALAMITY -> d.face();
                 default -> 0L;
             };
             if(d.live()) pledged+=switch(d.kind()) {
@@ -333,6 +335,7 @@ public final class Exchange {
             case "found" -> "Two founder shares cost "+multiplyExact(2,number(a[2]))+" beads. Filing costs 1 at charter "+(a.length==4?a[3]:"1")+". "+DISCLOSURE;
             case "take","offer","forward" -> {
                 Contracts.Deal d=deals.get(a[0].equals("take")?(int)number(a[1]):next-1);
+                if(d.kind()==Contracts.Kind.CALAMITY) yield "Lock "+d.face()+" until day "+d.end()+". If the town buys, earn "+d.fee()+" and pay one bead per unit destroyed in the first flood, wildfire or tornado with losses. War and plague excluded.";
                 if(d.kind()==Contracts.Kind.FUTURE) yield "Face "+d.face()+" · initial margin "+ceilDiv(d.face(),4L)+
                     " · fee "+d.fee()+" · full payment on day "+d.end()+". A missed call closes the lot at the local fixing.";
                 if(d.kind()==Contracts.Kind.SHORT) yield "Loan of "+d.units()+" "+d.asset()+" · fee "+d.fee()+
