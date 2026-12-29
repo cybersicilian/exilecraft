@@ -69,11 +69,11 @@
    "act": 4,
    "tab": "foundry_keeper",
    "title": "The Foundry Keeper",
-   "description": "Make steel, box and post freight, carry power on pylons, build the enchanting apparatus and kill the Foundry Keeper. Its fall opens the Descent to the Undergarden.",
+   "description": "Make steel, route freight, carry power across the works and kill the Foundry Keeper. Its fall opens the Descent to the Undergarden.",
    "signature": {
     "node": "frogport",
     "type": "routing",
-    "challenge": "Things go where they are addressed, not where you carry them: a packager labels a box and a frogport down the chain catches it.",
+    "challenge": "Separate two goods into their own stores or catch an addressed package.",
     "keystones": [
      "create:packager",
      "create:package_frogport"
@@ -85,11 +85,11 @@
    "act": 5,
    "tab": "slag_regent",
    "title": "Heat and Storm",
-   "description": "Go down to the Nether, build a foundry for cobalt and netherite, run trains on a timetable, and kill the Slag Regent and the Gale Orrery.",
+   "description": "Build a foundry, run a railway, explore the Nether and defeat the Slag Regent and the Gale Orrery.",
    "signature": {
     "node": "timetable",
     "type": "coordination",
-    "challenge": "Machines share a line: trains run their own schedules, and signals keep two of them from meeting on one track.",
+    "challenge": "Keep a train running between stops or link two towns by rail.",
     "keystones": [
      "create:track",
      "create:track_station",
@@ -103,11 +103,11 @@
    "act": 6,
    "tab": "warden",
    "title": "The Warden",
-   "description": "Reach the Deep Dark and its ancient cities, go up into the Aether, sink a bucket-wheel excavator, and kill the Warden.",
+   "description": "Find a productive seam, climb into the Aether and descend to face the Warden in the Deep Dark.",
    "signature": {
     "node": "excavator",
     "type": "prospecting",
-    "challenge": "Find what you can't see before you commit: a core sample reads the vein under your feet, then the bucket wheel works it dry.",
+    "challenge": "Choose where to dig. Read the surface, survey the ground or let an excavator prove a deposit.",
     "keystones": [
      "immersiveengineering:sample_drill",
      "immersiveengineering:coresample",
@@ -125,7 +125,7 @@
    "signature": {
     "node": "processor",
     "type": "purity",
-    "challenge": "The process fails unless the room is clean: the inscriber prints processors only inside a sealed, filtered clean room.",
+    "challenge": "Keep a workshop clean while it prints a precision part. Choose the enclosure, filtration and power supply.",
     "keystones": [
      "ae2:inscriber",
      "ae2:silicon"
@@ -137,11 +137,11 @@
    "act": 8,
    "tab": "ender_dragon",
    "title": "The Ender Dragon",
-   "description": "Supercharge a Ritual Cairn, build the ME network, follow the eyes to the Sealed Gate, open the End and kill the Ender Dragon.",
+   "description": "Supercharge a Ritual Cairn, supply a workshop on demand, follow the eyes to the Sealed Gate and defeat the Ender Dragon.",
    "signature": {
     "node": "autocraft",
     "type": "recursion",
-    "challenge": "Teach, don't make: give the system a pattern once and it crafts the thing, and the parts of the thing, whenever it is asked. Two roads: AE2's assembler and pattern provider, or Create's factory gauges and signal requester.",
+    "challenge": "Meet demand without hand delivery. A workshop must replenish the parts it draws while its finished stock grows.",
     "keystones": [
      "ae2:molecular_assembler",
      "ae2:pattern_provider",
@@ -155,11 +155,11 @@
    "act": 9,
    "tab": "above_the_sky",
    "title": "Above the Sky",
-   "description": "Cross to the outer End islands, build a crewed rocket, reach orbit and the Moon, and kill the three war engines.",
+   "description": "Cross the outer End, reach orbit with a working air supply, establish a lunar home and defeat the three war engines.",
    "signature": {
     "node": "rocket",
     "type": "life_support",
-    "challenge": "Go where the world kills you: a rocket must lift you out of the air, and air you carry must keep you breathing on the far side.",
+    "challenge": "Reach deep space with a working air supply. Gear, alchemy and implants can all keep you breathing.",
     "keystones": [
      "rocketnautics:rocket_thruster",
      "celestech:implante_sellado_hermetico_1"
@@ -175,7 +175,7 @@
    "signature": {
     "node": "lens",
     "type": "synthesis",
-    "challenge": "Every earlier discipline in one build: Prismium alloyed at Starfire heat from Pyrrhium coils, ground clean, and carried up the bore to the Cannon's crown.",
+    "challenge": "Bring Starfire metallurgy and clean pressing together at the Cannon. The four Reach expeditions can run in any order.",
     "keystones": [
      "exile_frontier:starlit_lens"
     ]
@@ -572,17 +572,17 @@
    "challenge": true,
    "exists": false,
    "hidden": false,
-   "title": "A crewed rocket",
-   "description": "Build a rocket big enough to sit in, with Rocket Thrusters strong enough to leave the sky.",
+   "title": "Air in the Void",
+   "description": "Reach deep space and breathe in vacuum for a second. An oxygen tank on forged armour, a clearbreath draught or a hermetic seal implant can supply air. Keep a reserve for the journey home.",
    "pillar": "move",
    "criteria": [
-    "Place a rocket thruster"
+    "Breathe in deep space"
    ],
    "parent": "exile_frontier:above_the_sky/titanium_alloy",
    "after": [],
    "stage": "/function exile_stage:above_the_sky/rocket",
    "commands": [
-    "# A crewed rocket (exile_frontier:above_the_sky/rocket), act 9",
+    "# Air in the Void (exile_frontier:above_the_sky/rocket), act 9",
     "gamemode survival @s",
     "exile flag set boss/tolling_ring",
     "exile flag set boss/splinter_matriarch",
@@ -605,7 +605,7 @@
     "exile trial skill all 65",
     "give @s minecraft:dragon_breath 4",
     "give @s rocketnautics:titanium_alloy 1",
-    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"A crewed rocket\"}]"
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Air in the Void\"}]"
    ]
   },
   {
@@ -1170,7 +1170,6 @@
     "exile_frontier:above_the_sky/orbit",
     "exile_frontier:above_the_sky/moon",
     "exile_frontier:above_the_sky/star_radar",
-    "exile_frontier:above_the_sky/spatial",
     "exile_frontier:above_the_sky/factory_building"
    ],
    "stage": "/function exile_stage:above_the_sky/sapper_leviathan",
@@ -1204,7 +1203,6 @@
     "advancement grant @s until exile_frontier:above_the_sky/orbit",
     "advancement grant @s until exile_frontier:above_the_sky/moon",
     "advancement grant @s until exile_frontier:above_the_sky/star_radar",
-    "advancement grant @s until exile_frontier:above_the_sky/spatial",
     "advancement grant @s until exile_frontier:above_the_sky/factory_building",
     "exile trial skill all 65",
     "give @s minecraft:dragon_breath 4",
@@ -1214,10 +1212,7 @@
     "give @s minecraft:shulker_box 1",
     "give @s ars_additions:ender_source_jar 1",
     "give @s rocketnautics:titanium_alloy 1",
-    "give @s rocketnautics:rocket_thruster 1",
     "give @s celestech:star_radar 1",
-    "give @s ae2:spatial_storage_cell_2 1",
-    "give @s ae2:spatial_io_port 1",
     "give @s exile_core:factory_controller 1",
     "exile boss sapper_leviathan trial",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Sapper Leviathan\"}]"
@@ -1252,7 +1247,6 @@
     "exile_frontier:above_the_sky/orbit",
     "exile_frontier:above_the_sky/moon",
     "exile_frontier:above_the_sky/star_radar",
-    "exile_frontier:above_the_sky/spatial",
     "exile_frontier:above_the_sky/factory_building"
    ],
    "stage": "/function exile_stage:above_the_sky/crane_foreman",
@@ -1286,7 +1280,6 @@
     "advancement grant @s until exile_frontier:above_the_sky/orbit",
     "advancement grant @s until exile_frontier:above_the_sky/moon",
     "advancement grant @s until exile_frontier:above_the_sky/star_radar",
-    "advancement grant @s until exile_frontier:above_the_sky/spatial",
     "advancement grant @s until exile_frontier:above_the_sky/factory_building",
     "exile trial skill all 65",
     "give @s minecraft:dragon_breath 4",
@@ -1296,10 +1289,7 @@
     "give @s minecraft:shulker_box 1",
     "give @s ars_additions:ender_source_jar 1",
     "give @s rocketnautics:titanium_alloy 1",
-    "give @s rocketnautics:rocket_thruster 1",
     "give @s celestech:star_radar 1",
-    "give @s ae2:spatial_storage_cell_2 1",
-    "give @s ae2:spatial_io_port 1",
     "give @s exile_core:factory_controller 1",
     "exile boss crane_foreman trial",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Crane Foreman\"}]"
@@ -1334,7 +1324,6 @@
     "exile_frontier:above_the_sky/orbit",
     "exile_frontier:above_the_sky/moon",
     "exile_frontier:above_the_sky/star_radar",
-    "exile_frontier:above_the_sky/spatial",
     "exile_frontier:above_the_sky/factory_building"
    ],
    "stage": "/function exile_stage:above_the_sky/iron_harrier",
@@ -1368,7 +1357,6 @@
     "advancement grant @s until exile_frontier:above_the_sky/orbit",
     "advancement grant @s until exile_frontier:above_the_sky/moon",
     "advancement grant @s until exile_frontier:above_the_sky/star_radar",
-    "advancement grant @s until exile_frontier:above_the_sky/spatial",
     "advancement grant @s until exile_frontier:above_the_sky/factory_building",
     "exile trial skill all 65",
     "give @s minecraft:dragon_breath 4",
@@ -1378,10 +1366,7 @@
     "give @s minecraft:shulker_box 1",
     "give @s ars_additions:ender_source_jar 1",
     "give @s rocketnautics:titanium_alloy 1",
-    "give @s rocketnautics:rocket_thruster 1",
     "give @s celestech:star_radar 1",
-    "give @s ae2:spatial_storage_cell_2 1",
-    "give @s ae2:spatial_io_port 1",
     "give @s exile_core:factory_controller 1",
     "exile boss iron_harrier trial",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Iron Harrier\"}]"
@@ -5737,18 +5722,20 @@
    "challenge": true,
    "exists": false,
    "hidden": false,
-   "title": "Made to order",
-   "description": "Place a Molecular Assembler with patterns and the network crafts what you ask for; or a Factory Gauge, which orders a part's parts on the factory floor.",
+   "title": "Replace What You Use",
+   "description": "Crouch and use paper on a box of parts, then a box of products. Let the parts fall, refill them and grow the product stock automatically. Stay within 48 blocks. Or trigger an automatic Factory Gauge order.",
    "pillar": "store",
    "criteria": [
-    "Place a molecular assembler",
-    "Place a factory gauge"
+    "Restore parts and gain products",
+    "Trigger an automatic gauge order"
    ],
-   "parent": "exile_frontier:ender_dragon/network",
-   "after": [],
+   "parent": "exile_frontier:ender_dragon/nether_star",
+   "after": [
+    "exile_frontier:ender_dragon/nether_star"
+   ],
    "stage": "/function exile_stage:ender_dragon/autocraft",
    "commands": [
-    "# Made to order (exile_frontier:ender_dragon/autocraft), act 8",
+    "# Replace What You Use (exile_frontier:ender_dragon/autocraft), act 8",
     "gamemode survival @s",
     "exile flag set boss/tolling_ring",
     "exile flag set boss/splinter_matriarch",
@@ -5766,12 +5753,12 @@
     "advancement grant @s from exile_frontier:warden/root",
     "advancement grant @s from exile_frontier:wither/root",
     "advancement grant @s only exile_frontier:ender_dragon/root",
-    "advancement grant @s until exile_frontier:ender_dragon/network",
+    "advancement grant @s until exile_frontier:ender_dragon/nether_star",
+    "advancement grant @s until exile_frontier:ender_dragon/nether_star",
     "exile trial skill all 55",
     "give @s minecraft:nether_star 1",
-    "give @s ae2:controller 1",
-    "give @s ae2:drive 1",
-    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Made to order\"}]"
+    "give @s minecraft:nether_star 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Replace What You Use\"}]"
    ]
   },
   {
@@ -5816,8 +5803,6 @@
     "advancement grant @s until exile_frontier:ender_dragon/autocraft",
     "exile trial skill all 55",
     "give @s minecraft:nether_star 1",
-    "give @s ae2:molecular_assembler 1",
-    "give @s create:factory_gauge 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Kept in stock\"}]"
    ]
   },
@@ -6370,12 +6355,7 @@
     "exile_frontier:ender_dragon/geiger",
     "exile_frontier:ender_dragon/lead_lining",
     "exile_frontier:ender_dragon/essence_seeds",
-    "exile_frontier:ender_dragon/network",
-    "exile_frontier:ender_dragon/storage_bus",
     "exile_frontier:ender_dragon/autocraft",
-    "exile_frontier:ender_dragon/requester",
-    "exile_frontier:ender_dragon/bulk_cell",
-    "exile_frontier:ender_dragon/cannon_interface",
     "exile_frontier:ender_dragon/eyes",
     "exile_frontier:ender_dragon/stronghold",
     "exile_frontier:ender_dragon/the_end"
@@ -6406,12 +6386,7 @@
     "advancement grant @s until exile_frontier:ender_dragon/geiger",
     "advancement grant @s until exile_frontier:ender_dragon/lead_lining",
     "advancement grant @s until exile_frontier:ender_dragon/essence_seeds",
-    "advancement grant @s until exile_frontier:ender_dragon/network",
-    "advancement grant @s until exile_frontier:ender_dragon/storage_bus",
     "advancement grant @s until exile_frontier:ender_dragon/autocraft",
-    "advancement grant @s until exile_frontier:ender_dragon/requester",
-    "advancement grant @s until exile_frontier:ender_dragon/bulk_cell",
-    "advancement grant @s until exile_frontier:ender_dragon/cannon_interface",
     "advancement grant @s until exile_frontier:ender_dragon/eyes",
     "advancement grant @s until exile_frontier:ender_dragon/stronghold",
     "advancement grant @s until exile_frontier:ender_dragon/the_end",
@@ -6420,14 +6395,6 @@
     "give @s minecraft:nether_star 1",
     "give @s exile_core:geiger_counter 1",
     "give @s mysticalagriculture:infusion_altar 1",
-    "give @s ae2:controller 1",
-    "give @s ae2:drive 1",
-    "give @s ae2:storage_bus 1",
-    "give @s ae2:molecular_assembler 1",
-    "give @s create:factory_gauge 1",
-    "give @s merequester:requester 1",
-    "give @s ae2:item_storage_cell_4k 1",
-    "give @s schematicenergistics:cannon_interface 1",
     "give @s minecraft:ender_eye 12",
     "execute in minecraft:the_end run tp @s 0 90 0",
     "effect give @s minecraft:slow_falling 30",
@@ -12948,19 +12915,20 @@
    "challenge": true,
    "exists": false,
    "hidden": false,
-   "title": "Parcel post",
-   "description": "Place a Package Frogport on a chain conveyor. Packages sent to its address ride the chain and it catches them.",
+   "title": "The Right Destination",
+   "description": "Catch a parcel at a Frogport. Or put a different sample in each of two boxes. Crouch and use paper on each, then feed both by any route. Each must gain its own item. Stay within 48 blocks and keep them closed.",
    "pillar": "store",
    "criteria": [
-    "Place a frogport"
+    "Catch a parcel with a Frogport",
+    "Feed two marked boxes correctly"
    ],
-   "parent": "exile_frontier:foundry_keeper/packager",
+   "parent": "exile_frontier:foundry_keeper/root",
    "after": [
-    "exile_frontier:foundry_keeper/packager"
+    "exile_frontier:foundry_keeper/gearwork_heart"
    ],
    "stage": "/function exile_stage:foundry_keeper/frogport",
    "commands": [
-    "# Parcel post (exile_frontier:foundry_keeper/frogport), act 4",
+    "# The Right Destination (exile_frontier:foundry_keeper/frogport), act 4",
     "gamemode survival @s",
     "exile flag set boss/tolling_ring",
     "exile flag set boss/splinter_matriarch",
@@ -12970,10 +12938,10 @@
     "advancement grant @s from exile_frontier:shards_and_steam/root",
     "advancement grant @s from exile_frontier:first_spark/root",
     "advancement grant @s only exile_frontier:foundry_keeper/root",
-    "advancement grant @s until exile_frontier:foundry_keeper/packager",
-    "advancement grant @s until exile_frontier:foundry_keeper/packager",
+    "advancement grant @s until exile_frontier:foundry_keeper/gearwork_heart",
     "exile trial skill all 22",
-    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Parcel post\"}]"
+    "give @s exile_frontier:gearwork_heart 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Right Destination\"}]"
    ]
   },
   {
@@ -13308,7 +13276,6 @@
     "advancement grant @s only exile_frontier:foundry_keeper/root",
     "advancement grant @s until exile_frontier:foundry_keeper/frogport",
     "exile trial skill all 22",
-    "give @s create:package_frogport 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"What the base is short of\"}]"
    ]
   },
@@ -13524,14 +13491,12 @@
     "exile_frontier:foundry_keeper/gearwork_heart",
     "exile_frontier:foundry_keeper/sealed_door",
     "exile_frontier:foundry_keeper/steel",
-    "exile_frontier:foundry_keeper/packager",
     "exile_frontier:foundry_keeper/frogport",
-    "exile_frontier:foundry_keeper/pylons",
+    "exile_frontier:foundry_keeper/route_hv",
     "exile_frontier:foundry_keeper/obsidian",
     "exile_frontier:foundry_keeper/blast_proof",
-    "exile_frontier:foundry_keeper/turtle",
-    "exile_frontier:foundry_keeper/hover_pack",
-    "exile_frontier:foundry_keeper/apparatus"
+    "exile_frontier:foundry_keeper/route_fly",
+    "exile_frontier:foundry_keeper/route_apparatus"
    ],
    "stage": "/function exile_stage:foundry_keeper/keeper",
    "commands": [
@@ -13549,25 +13514,17 @@
     "advancement grant @s until exile_frontier:foundry_keeper/gearwork_heart",
     "advancement grant @s until exile_frontier:foundry_keeper/sealed_door",
     "advancement grant @s until exile_frontier:foundry_keeper/steel",
-    "advancement grant @s until exile_frontier:foundry_keeper/packager",
     "advancement grant @s until exile_frontier:foundry_keeper/frogport",
-    "advancement grant @s until exile_frontier:foundry_keeper/pylons",
+    "advancement grant @s until exile_frontier:foundry_keeper/route_hv",
     "advancement grant @s until exile_frontier:foundry_keeper/obsidian",
     "advancement grant @s until exile_frontier:foundry_keeper/blast_proof",
-    "advancement grant @s until exile_frontier:foundry_keeper/turtle",
-    "advancement grant @s until exile_frontier:foundry_keeper/hover_pack",
-    "advancement grant @s until exile_frontier:foundry_keeper/apparatus",
+    "advancement grant @s until exile_frontier:foundry_keeper/route_fly",
+    "advancement grant @s until exile_frontier:foundry_keeper/route_apparatus",
     "exile trial skill all 22",
     "give @s exile_frontier:gearwork_heart 1",
     "give @s alloyed:steel_ingot 1",
-    "give @s create:package_frogport 1",
-    "give @s light_bulb_addon_create_crafts_and__addions:pylon_foot 1",
-    "give @s immersiveengineering:transformer 1",
     "give @s minecraft:obsidian 4",
     "give @s exile_core:hardened_conduit_facade 1",
-    "give @s computercraft:turtle_normal 1",
-    "give @s create_jetpack:jetpack 1",
-    "give @s ars_nouveau:enchanting_apparatus 1",
     "exile boss foundry_keeper trial",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Keeper\"}]"
    ]
@@ -16267,20 +16224,20 @@
    "challenge": true,
    "exists": true,
    "hidden": false,
-   "title": "The Cannon's Lens",
-   "description": "Alloy Prismium from the Long Noon at Starfire heat, then grind it on an inscriber in a clean room between Tensium and Fulgurium dust: the lens the Cannon's crown is missing.",
+   "title": "Bring the Crown to Focus",
+   "description": "Press Prismium between Tensium and Fulgurium dust in a clean Inscriber. Set the Starlit Lens in the frame on the Stellar Cannon’s crown. Stand within 12 blocks as it is fitted or the gun is fired.",
    "pillar": "make",
    "criteria": [
-    "The Starlit Lens"
+    "Witness the lens on the crown"
    ],
    "parent": "exile_frontier:hollow_star/root",
    "after": [
-    "exile_frontier:hollow_star/crucible_wyrm",
-    "exile_frontier:hollow_star/prism_choir"
+    "exile_frontier:hollow_star/cannon_frame",
+    "exile_frontier:hollow_star/prismium"
    ],
    "stage": "/function exile_stage:hollow_star/lens",
    "commands": [
-    "# The Cannon's Lens (exile_frontier:hollow_star/lens), act 10",
+    "# Bring the Crown to Focus (exile_frontier:hollow_star/lens), act 10",
     "gamemode survival @s",
     "exile flag set boss/tolling_ring",
     "exile flag set boss/splinter_matriarch",
@@ -16304,10 +16261,11 @@
     "advancement grant @s from exile_frontier:ender_dragon/root",
     "advancement grant @s from exile_frontier:above_the_sky/root",
     "advancement grant @s only exile_frontier:hollow_star/root",
-    "advancement grant @s until exile_frontier:hollow_star/crucible_wyrm",
-    "advancement grant @s until exile_frontier:hollow_star/prism_choir",
+    "advancement grant @s until exile_frontier:hollow_star/cannon_frame",
+    "advancement grant @s until exile_frontier:hollow_star/prismium",
     "exile trial skill all 75",
-    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Cannon's Lens\"}]"
+    "give @s exile_frontier:prismium_ingot 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Bring the Crown to Focus\"}]"
    ]
   },
   {
@@ -16419,7 +16377,6 @@
     "advancement grant @s until exile_frontier:hollow_star/stellar_cannon",
     "advancement grant @s until exile_frontier:hollow_star/lens",
     "exile trial skill all 75",
-    "give @s exile_frontier:starlit_lens 1",
     "summon exile_frontier:hollow_star ~4 ~ ~",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Hollow Star\"}]"
    ]
@@ -16688,7 +16645,6 @@
     "advancement grant @s until exile_frontier:hollow_star/cannon_charged",
     "advancement grant @s until exile_frontier:hollow_star/lens",
     "exile trial skill all 75",
-    "give @s exile_frontier:starlit_lens 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Stellar Cannon Fires\"}]"
    ]
   },
@@ -27877,20 +27833,20 @@
    "challenge": true,
    "exists": false,
    "hidden": false,
-   "title": "On a timetable",
-   "description": "Give a train a Schedule: it loads at one station, unloads at the next and comes back. Two trains on one line need train signals.",
+   "title": "A Working Line",
+   "description": "Send a scheduled train between different stations. Ride along or stand within 12 blocks of the destination. You can also drive a train between two towns and call at both stations.",
    "pillar": "store",
    "criteria": [
-    "A train schedule",
-    "Place a train signal"
+    "Witness a scheduled arrival",
+    "Ride between two towns"
    ],
-   "parent": "exile_frontier:slag_regent/rails",
+   "parent": "exile_frontier:slag_regent/scorchsteel",
    "after": [
-    "exile_frontier:slag_regent/rails"
+    "exile_frontier:slag_regent/scorchsteel"
    ],
    "stage": "/function exile_stage:slag_regent/timetable",
    "commands": [
-    "# On a timetable (exile_frontier:slag_regent/timetable), act 5",
+    "# A Working Line (exile_frontier:slag_regent/timetable), act 5",
     "gamemode survival @s",
     "exile flag set boss/tolling_ring",
     "exile flag set boss/splinter_matriarch",
@@ -27902,12 +27858,12 @@
     "advancement grant @s from exile_frontier:first_spark/root",
     "advancement grant @s from exile_frontier:foundry_keeper/root",
     "advancement grant @s only exile_frontier:slag_regent/root",
-    "advancement grant @s until exile_frontier:slag_regent/rails",
-    "advancement grant @s until exile_frontier:slag_regent/rails",
+    "advancement grant @s until exile_frontier:slag_regent/scorchsteel",
+    "advancement grant @s until exile_frontier:slag_regent/scorchsteel",
     "exile trial skill all 30",
-    "give @s create:track_station 2",
-    "give @s create:controls 1",
-    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"On a timetable\"}]"
+    "give @s exile_frontier:keepers_crucible 1",
+    "give @s exile_frontier:scorchsteel_ingot 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"A Working Line\"}]"
    ]
   },
   {
@@ -28052,7 +28008,6 @@
     "exile_frontier:slag_regent/scorchsteel",
     "exile_frontier:slag_regent/nether",
     "exile_frontier:slag_regent/foundry",
-    "exile_frontier:slag_regent/rails",
     "exile_frontier:slag_regent/far_cuisine",
     "exile_frontier:slag_regent/blazing",
     "exile_frontier:slag_regent/fireproof",
@@ -28080,7 +28035,6 @@
     "advancement grant @s until exile_frontier:slag_regent/scorchsteel",
     "advancement grant @s until exile_frontier:slag_regent/nether",
     "advancement grant @s until exile_frontier:slag_regent/foundry",
-    "advancement grant @s until exile_frontier:slag_regent/rails",
     "advancement grant @s until exile_frontier:slag_regent/far_cuisine",
     "advancement grant @s until exile_frontier:slag_regent/blazing",
     "advancement grant @s until exile_frontier:slag_regent/fireproof",
@@ -28094,15 +28048,11 @@
     "give @s exile_frontier:keepers_crucible 1",
     "give @s exile_frontier:scorchsteel_ingot 1",
     "give @s tconstruct:foundry_controller 1",
-    "give @s create:track_station 2",
-    "give @s create:controls 1",
     "give @s create:blaze_cake 1",
     "give @s minecraft:crimson_planks 8",
     "give @s ars_nouveau:apprentice_spell_book 1",
     "give @s tconstruct:cobalt_ingot 1",
     "give @s minecraft:netherite_ingot 1",
-    "give @s create:schedule 1",
-    "give @s create:track_signal 1",
     "exile boss slag_regent trial",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Slag Regent\"}]"
    ]
@@ -28169,7 +28119,6 @@
     "exile_frontier:slag_regent/scorchsteel",
     "exile_frontier:slag_regent/nether",
     "exile_frontier:slag_regent/foundry",
-    "exile_frontier:slag_regent/rails",
     "exile_frontier:slag_regent/far_cuisine",
     "exile_frontier:slag_regent/blazing",
     "exile_frontier:slag_regent/fireproof",
@@ -28197,7 +28146,6 @@
     "advancement grant @s until exile_frontier:slag_regent/scorchsteel",
     "advancement grant @s until exile_frontier:slag_regent/nether",
     "advancement grant @s until exile_frontier:slag_regent/foundry",
-    "advancement grant @s until exile_frontier:slag_regent/rails",
     "advancement grant @s until exile_frontier:slag_regent/far_cuisine",
     "advancement grant @s until exile_frontier:slag_regent/blazing",
     "advancement grant @s until exile_frontier:slag_regent/fireproof",
@@ -28211,15 +28159,11 @@
     "give @s exile_frontier:keepers_crucible 1",
     "give @s exile_frontier:scorchsteel_ingot 1",
     "give @s tconstruct:foundry_controller 1",
-    "give @s create:track_station 2",
-    "give @s create:controls 1",
     "give @s create:blaze_cake 1",
     "give @s minecraft:crimson_planks 8",
     "give @s ars_nouveau:apprentice_spell_book 1",
     "give @s tconstruct:cobalt_ingot 1",
     "give @s minecraft:netherite_ingot 1",
-    "give @s create:schedule 1",
-    "give @s create:track_signal 1",
     "exile boss gale_orrery trial",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Gale Orrery\"}]"
    ]
@@ -28377,8 +28321,6 @@
     "advancement grant @s only exile_frontier:slag_regent/root",
     "advancement grant @s until exile_frontier:slag_regent/timetable",
     "exile trial skill all 30",
-    "give @s create:schedule 1",
-    "give @s create:track_signal 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Fuel for the Line\"}]"
    ]
   },
@@ -34048,19 +33990,20 @@
    "challenge": true,
    "exists": false,
    "hidden": false,
-   "title": "The bucket wheel",
-   "description": "Build an Excavator with a Bucket Wheel over the vein a core sample found. It digs until the vein runs dry.",
+   "title": "Strike a Seam",
+   "description": "Mine an ore block touching at least two more of the same ore by their faces. Follow surface signs, use a scanner or dig a test shaft. Or stand within 12 blocks of an excavator as it unloads a bucket.",
    "pillar": "make",
    "criteria": [
-    "A bucket wheel"
+    "Mine the heart of an ore cluster",
+    "See an excavator discharge a bucket"
    ],
-   "parent": "exile_frontier:warden/core_sample",
+   "parent": "exile_frontier:warden/cinderite",
    "after": [
-    "exile_frontier:warden/core_sample"
+    "exile_frontier:warden/cinderite"
    ],
    "stage": "/function exile_stage:warden/excavator",
    "commands": [
-    "# The bucket wheel (exile_frontier:warden/excavator), act 6",
+    "# Strike a Seam (exile_frontier:warden/excavator), act 6",
     "gamemode survival @s",
     "exile flag set boss/tolling_ring",
     "exile flag set boss/splinter_matriarch",
@@ -34075,11 +34018,11 @@
     "advancement grant @s from exile_frontier:foundry_keeper/root",
     "advancement grant @s from exile_frontier:slag_regent/root",
     "advancement grant @s only exile_frontier:warden/root",
-    "advancement grant @s until exile_frontier:warden/core_sample",
-    "advancement grant @s until exile_frontier:warden/core_sample",
+    "advancement grant @s until exile_frontier:warden/cinderite",
+    "advancement grant @s until exile_frontier:warden/cinderite",
     "exile trial skill all 38",
-    "give @s immersiveengineering:coresample 1",
-    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The bucket wheel\"}]"
+    "give @s exile_frontier:cinderite_ingot 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Strike a Seam\"}]"
    ]
   },
   {
@@ -34235,13 +34178,12 @@
     "exile_frontier:warden/tuning_bell",
     "exile_frontier:warden/soundproof",
     "exile_frontier:warden/eldritch",
-    "exile_frontier:warden/echo_shelf",
+    "exile_frontier:warden/route_shelf",
     "exile_frontier:warden/aether",
     "exile_frontier:warden/icestone_room",
     "exile_frontier:warden/ambrosium",
     "exile_frontier:warden/skyroot",
     "exile_frontier:warden/zanite",
-    "exile_frontier:warden/core_sample",
     "exile_frontier:warden/excavator"
    ],
    "stage": "/function exile_stage:warden/warden_falls",
@@ -34269,13 +34211,12 @@
     "advancement grant @s until exile_frontier:warden/tuning_bell",
     "advancement grant @s until exile_frontier:warden/soundproof",
     "advancement grant @s until exile_frontier:warden/eldritch",
-    "advancement grant @s until exile_frontier:warden/echo_shelf",
+    "advancement grant @s until exile_frontier:warden/route_shelf",
     "advancement grant @s until exile_frontier:warden/aether",
     "advancement grant @s until exile_frontier:warden/icestone_room",
     "advancement grant @s until exile_frontier:warden/ambrosium",
     "advancement grant @s until exile_frontier:warden/skyroot",
     "advancement grant @s until exile_frontier:warden/zanite",
-    "advancement grant @s until exile_frontier:warden/core_sample",
     "advancement grant @s until exile_frontier:warden/excavator",
     "exile trial skill all 38",
     "give @s exile_frontier:cinderite_ingot 1",
@@ -34284,13 +34225,10 @@
     "give @s exile_frontier:sculk_tuning_bell 1",
     "give @s deeperdarker:soundproof_glass 1",
     "give @s irons_spellbooks:eldritch_manuscript 1",
-    "give @s apothic_enchanting:echoing_deepshelf 1",
     "give @s aether:icestone 1",
     "give @s aether:ambrosium_torch 1",
     "give @s aether:skyroot_planks 8",
     "give @s aether:zanite_gemstone 1",
-    "give @s immersiveengineering:coresample 1",
-    "give @s immersiveengineering:bucket_wheel 1",
     "execute in minecraft:overworld run locate structure minecraft:ancient_city",
     "summon minecraft:warden ~6 ~ ~",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Warden\"}]"
@@ -35568,17 +35506,17 @@
    "challenge": true,
    "exists": false,
    "hidden": false,
-   "title": "Printed in a clean room",
-   "description": "Press circuits onto silicon in an Inscriber inside a sealed, filtered clean room for a logic, calculation or engineering processor.",
+   "title": "Clean Production",
+   "description": "Finish a logic, engineering or calculation processor in an Inscriber. Keep the room sealed and filtered. Stay within 12 blocks for the final press.",
    "pillar": "make",
    "criteria": [
-    "A processor"
+    "Witness a clean precision run"
    ],
    "parent": "exile_frontier:wither/silicon",
    "after": [],
    "stage": "/function exile_stage:wither/processor",
    "commands": [
-    "# Printed in a clean room (exile_frontier:wither/processor), act 7",
+    "# Clean Production (exile_frontier:wither/processor), act 7",
     "gamemode survival @s",
     "exile flag set boss/tolling_ring",
     "exile flag set boss/splinter_matriarch",
@@ -35598,7 +35536,7 @@
     "advancement grant @s until exile_frontier:wither/silicon",
     "exile trial skill all 46",
     "give @s ae2:silicon 1",
-    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Printed in a clean room\"}]"
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Clean Production\"}]"
    ]
   },
   {
@@ -35621,7 +35559,7 @@
    ],
    "parent": "exile_frontier:wither/current",
    "after": [
-    "exile_frontier:slag_regent/rails"
+    "exile_frontier:slag_regent/timetable"
    ],
    "stage": "/function exile_stage:wither/catenary",
    "commands": [
@@ -35643,11 +35581,9 @@
     "advancement grant @s from exile_frontier:warden/root",
     "advancement grant @s only exile_frontier:wither/root",
     "advancement grant @s until exile_frontier:wither/current",
-    "advancement grant @s until exile_frontier:slag_regent/rails",
+    "advancement grant @s until exile_frontier:slag_regent/timetable",
     "exile trial skill all 46",
     "give @s oritech:powered_furnace_block 1",
-    "give @s create:track_station 2",
-    "give @s create:controls 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Under the wire\"}]"
    ]
   },
@@ -35858,12 +35794,10 @@
     "exile_frontier:wither/fluix",
     "exile_frontier:wither/current",
     "exile_frontier:wither/refinery",
-    "exile_frontier:wither/asphalt",
     "exile_frontier:wither/diesel_engine",
     "exile_frontier:wither/laser",
     "exile_frontier:wither/silicon",
     "exile_frontier:wither/processor",
-    "exile_frontier:wither/catenary",
     "exile_frontier:wither/extruder"
    ],
    "stage": "/function exile_stage:wither/wither_falls",
@@ -35894,12 +35828,10 @@
     "advancement grant @s until exile_frontier:wither/fluix",
     "advancement grant @s until exile_frontier:wither/current",
     "advancement grant @s until exile_frontier:wither/refinery",
-    "advancement grant @s until exile_frontier:wither/asphalt",
     "advancement grant @s until exile_frontier:wither/diesel_engine",
     "advancement grant @s until exile_frontier:wither/laser",
     "advancement grant @s until exile_frontier:wither/silicon",
     "advancement grant @s until exile_frontier:wither/processor",
-    "advancement grant @s until exile_frontier:wither/catenary",
     "advancement grant @s until exile_frontier:wither/extruder",
     "exile trial skill all 46",
     "give @s minecraft:wither_skeleton_skull 3",
@@ -35910,13 +35842,9 @@
     "give @s oritech:powered_furnace_block 1",
     "give @s oritech:still_oil_bucket 1",
     "give @s oritech:refinery_block 1",
-    "give @s createdieselgenerators:asphalt_block 8",
     "give @s createdieselgenerators:diesel_engine 1",
     "give @s oritech:laser_arm_block 1",
     "give @s ae2:silicon 1",
-    "give @s ae2:logic_processor 1",
-    "give @s pantographsandwires:pantograph 1",
-    "give @s pantographsandwires:wire_coil 1",
     "give @s create_mechanical_extruder:mechanical_extruder 1",
     "execute in minecraft:the_nether run locate structure minecraft:fortress",
     "give @s minecraft:wither_skeleton_skull 3",
@@ -36009,7 +35937,6 @@
     "advancement grant @s only exile_frontier:wither/root",
     "advancement grant @s until exile_frontier:wither/processor",
     "exile trial skill all 46",
-    "give @s ae2:logic_processor 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Goods in Cells\"}]"
    ]
   },
@@ -39389,21 +39316,8 @@
     ]
    },
    {
-    "id": "packager",
-    "title": "Packager",
-    "ways": [
-     {
-      "ref": "foundry_keeper/packager"
-     }
-    ],
-    "icon": "create:package_filter",
-    "needs": [
-     "3/vault"
-    ]
-   },
-   {
     "id": "frogport",
-    "title": "Parcel post (signature)",
+    "title": "The Right Destination (signature)",
     "ways": [
      {
       "ref": "foundry_keeper/frogport"
@@ -39411,21 +39325,8 @@
     ],
     "icon": "create:chain_conveyor",
     "needs": [
-     "4/packager"
-    ]
-   },
-   {
-    "id": "ticker",
-    "title": "Stock ticker",
-    "ways": [
-     {
-      "ref": "foundry_keeper/stock_ticker"
-     }
-    ],
-    "icon": "create:redstone_requester",
-    "needs": [
-     "4/frogport",
-     "3/computer"
+     "4/steel",
+     "3/vault"
     ]
    },
    {
@@ -39449,19 +39350,6 @@
      "light_bulb_addon_create_crafts_and__addions:pylon_foot",
      "immersiveengineering:transformer",
      "immersiveengineering:transformer|immersiveengineering:current_transformer"
-    ]
-   },
-   {
-    "id": "turtle",
-    "title": "A program on legs",
-    "ways": [
-     {
-      "ref": "foundry_keeper/turtle"
-     }
-    ],
-    "icon": "computercraft:computer_normal",
-    "needs": [
-     "3/computer"
     ]
    },
    {
@@ -39913,22 +39801,8 @@
     ]
    },
    {
-    "id": "rails",
-    "title": "Running a line",
-    "ways": [
-     {
-      "ref": "slag_regent/rails"
-     }
-    ],
-    "icon": "create:track",
-    "needs": [
-     "4/steel",
-     "4/hv"
-    ]
-   },
-   {
     "id": "timetable",
-    "title": "On a timetable (signature)",
+    "title": "A Working Line (signature)",
     "ways": [
      {
       "ref": "slag_regent/timetable"
@@ -39936,20 +39810,8 @@
     ],
     "icon": "create:railway_casing",
     "needs": [
-     "5/rails"
-    ]
-   },
-   {
-    "id": "rail_town",
-    "title": "Link two towns by rail",
-    "ways": [
-     {
-      "ref": "commons/rail_town"
-     }
-    ],
-    "icon": "create:track_signal",
-    "needs": [
-     "5/timetable"
+     "4/steel",
+     "4/hv"
     ]
    },
    {
@@ -40043,34 +39905,8 @@
     ]
    },
    {
-    "id": "sample",
-    "title": "A core sample",
-    "ways": [
-     {
-      "ref": "warden/core_sample"
-     }
-    ],
-    "icon": "immersiveengineering:sample_drill",
-    "needs": [
-     "6/cinderite"
-    ]
-   },
-   {
-    "id": "richness",
-    "title": "How much is down there",
-    "ways": [
-     {
-      "ref": "warden/rich_ground"
-     }
-    ],
-    "icon": "satiscraftory:miner_mk1",
-    "needs": [
-     "6/sample"
-    ]
-   },
-   {
     "id": "excavator",
-    "title": "The bucket wheel (signature)",
+    "title": "Strike a Seam (signature)",
     "ways": [
      {
       "ref": "warden/excavator"
@@ -40078,7 +39914,7 @@
     ],
     "icon": "immersiveengineering:excavator",
     "needs": [
-     "6/richness",
+     "6/cinderite",
      "5/cobalt_up"
     ]
    },
@@ -40503,32 +40339,6 @@
     ]
    },
    {
-    "id": "asphalt",
-    "title": "A paved road",
-    "ways": [
-     {
-      "ref": "wither/asphalt"
-     }
-    ],
-    "icon": "createdieselgenerators:sheet_metal_panel",
-    "needs": [
-     "7/oil"
-    ]
-   },
-   {
-    "id": "catenary",
-    "title": "Under the wire",
-    "ways": [
-     {
-      "ref": "wither/catenary"
-     }
-    ],
-    "icon": "pantographsandwires:wire_coil",
-    "needs": [
-     "7/current"
-    ]
-   },
-   {
     "id": "laser",
     "title": "Power as light",
     "ways": [
@@ -40572,7 +40382,7 @@
    },
    {
     "id": "processor",
-    "title": "Printed in a clean room (signature)",
+    "title": "Clean Production (signature)",
     "ways": [
      {
       "ref": "wither/processor"
@@ -40799,48 +40609,8 @@
     ]
    },
    {
-    "id": "network",
-    "title": "The ME network",
-    "ways": [
-     {
-      "ref": "ender_dragon/network"
-     }
-    ],
-    "icon": "ae2:controller",
-    "needs": [
-     "8/star",
-     "7/fluix"
-    ]
-   },
-   {
-    "id": "bus",
-    "title": "Every store, one index",
-    "ways": [
-     {
-      "ref": "ender_dragon/storage_bus"
-     }
-    ],
-    "icon": "ae2:terminal",
-    "needs": [
-     "8/network"
-    ]
-   },
-   {
-    "id": "bulk",
-    "title": "Make a storage cell for blocks",
-    "ways": [
-     {
-      "ref": "ender_dragon/bulk_cell"
-     }
-    ],
-    "icon": "ae2:cell_component_4k",
-    "needs": [
-     "8/network"
-    ]
-   },
-   {
     "id": "autocraft",
-    "title": "Made to order (signature)",
+    "title": "Replace What You Use (signature)",
     "ways": [
      {
       "ref": "ender_dragon/autocraft"
@@ -40848,33 +40618,8 @@
     ],
     "icon": "ae2:pattern_provider",
     "needs": [
-     "8/network"
-    ]
-   },
-   {
-    "id": "requester",
-    "title": "Kept in stock",
-    "ways": [
-     {
-      "ref": "ender_dragon/requester"
-     }
-    ],
-    "icon": "merequester:requester_terminal",
-    "needs": [
-     "8/autocraft"
-    ]
-   },
-   {
-    "id": "printer",
-    "title": "Printed from the network",
-    "ways": [
-     {
-      "ref": "ender_dragon/cannon_interface"
-     }
-    ],
-    "icon": "schematicenergistics:display_base",
-    "needs": [
-     "8/network"
+     "8/star",
+     "7/processor"
     ]
    },
    {
@@ -41134,34 +40879,8 @@
     ]
    },
    {
-    "id": "implant",
-    "title": "An implant",
-    "ways": [
-     {
-      "ref": "above_the_sky/implant"
-     }
-    ],
-    "icon": "celestech:advanced_neural_visor",
-    "needs": [
-     "9/titanium"
-    ]
-   },
-   {
-    "id": "seal",
-    "title": "The hermetic seal",
-    "ways": [
-     {
-      "ref": "above_the_sky/hermetic_seal"
-     }
-    ],
-    "icon": "celestech:insulation_chip",
-    "needs": [
-     "9/implant"
-    ]
-   },
-   {
     "id": "rocket",
-    "title": "A crewed rocket (signature)",
+    "title": "Air in the Void (signature)",
     "ways": [
      {
       "ref": "above_the_sky/rocket"
@@ -41169,8 +40888,7 @@
     ],
     "icon": "rocketnautics:titanium_nozzle",
     "needs": [
-     "9/shipyard",
-     "9/seal"
+     "9/shipyard"
     ]
    },
    {
@@ -41200,20 +40918,6 @@
     ],
     "locks": [
      "celestech:star_radar"
-    ]
-   },
-   {
-    "id": "spatial",
-    "title": "A room in a cell",
-    "ways": [
-     {
-      "ref": "above_the_sky/spatial"
-     }
-    ],
-    "icon": "ae2:spatial_io_port",
-    "needs": [
-     "9/orbit",
-     "8/network"
     ]
    },
    {
@@ -41282,7 +40986,7 @@
     ],
     "icon": "exile_core:factory_wall",
     "needs": [
-     "9/spatial"
+     "9/orbit"
     ]
    },
    {
@@ -41619,7 +41323,7 @@
    },
    {
     "id": "lens",
-    "title": "The Starlit Lens (signature)",
+    "title": "Bring the Crown to Focus (signature)",
     "ways": [
      {
       "ref": "hollow_star/lens"

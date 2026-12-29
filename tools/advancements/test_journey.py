@@ -122,6 +122,6 @@ class JourneyTest(unittest.TestCase):
         steps, problems = walk(loaded, self.tabs)
         self.assertEqual(problems, [])
         self.assertEqual(set(steps), set(range(11)))
-        for act, before, after in [(6, "rich_ground", "excavator"), (7, "clean_room", "processor"),
-                                   (8, "bulk_cell", "autocraft"), (9, "hermetic_seal", "rocket")]:
+        for act, before, after in [(6, "cinderite", "excavator"), (7, "clean_room", "processor"),
+                                   (8, "nether_star", "autocraft"), (9, "titanium_alloy", "rocket")]:
             self.assertLess(steps[act].index(before), steps[act].index(after))

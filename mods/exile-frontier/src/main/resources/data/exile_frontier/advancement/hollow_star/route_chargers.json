@@ -5,7 +5,7 @@
       "item": "exile_frontier:key_of_motion"
     }
   ],
-  "parent": "exile_frontier:hollow_star/route_prismium",
+  "parent": "exile_frontier:hollow_star/route_residents",
   "display": {
     "icon": {
       "id": "exile_frontier:lit_resonance_crystal"
@@ -50,6 +50,15 @@
         ],
         "any": false
       }
+    },
+    "after:exile_frontier:hollow_star/route_residents": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:hollow_star/route_residents"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -61,6 +70,9 @@
     ],
     [
       "after:exile_frontier:hollow_star/root"
+    ],
+    [
+      "after:exile_frontier:hollow_star/route_residents"
     ]
   ]
 }

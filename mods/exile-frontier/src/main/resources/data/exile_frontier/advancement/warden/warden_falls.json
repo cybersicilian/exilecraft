@@ -99,11 +99,11 @@
         "any": false
       }
     },
-    "after:exile_frontier:warden/echo_shelf": {
+    "after:exile_frontier:warden/route_shelf": {
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:warden/echo_shelf"
+          "exile_frontier:warden/route_shelf"
         ],
         "any": false
       }
@@ -153,15 +153,6 @@
         "any": false
       }
     },
-    "after:exile_frontier:warden/core_sample": {
-      "trigger": "exile_core:earned",
-      "conditions": {
-        "advancements": [
-          "exile_frontier:warden/core_sample"
-        ],
-        "any": false
-      }
-    },
     "after:exile_frontier:warden/excavator": {
       "trigger": "exile_core:earned",
       "conditions": {
@@ -201,7 +192,7 @@
       "after:exile_frontier:warden/eldritch"
     ],
     [
-      "after:exile_frontier:warden/echo_shelf"
+      "after:exile_frontier:warden/route_shelf"
     ],
     [
       "after:exile_frontier:warden/aether"
@@ -217,9 +208,6 @@
     ],
     [
       "after:exile_frontier:warden/zanite"
-    ],
-    [
-      "after:exile_frontier:warden/core_sample"
     ],
     [
       "after:exile_frontier:warden/excavator"

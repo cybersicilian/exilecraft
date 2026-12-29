@@ -1,4 +1,4 @@
-# A crewed rocket (exile_frontier:above_the_sky/rocket), act 9
+# Air in the Void (exile_frontier:above_the_sky/rocket), act 9
 gamemode survival @s
 exile flag set boss/tolling_ring
 exile flag set boss/splinter_matriarch
@@ -21,4 +21,4 @@ advancement grant @s until exile_frontier:above_the_sky/titanium_alloy
 exile trial skill all 65
 give @s minecraft:dragon_breath 4
 give @s rocketnautics:titanium_alloy 1
-tellraw @s [{"text":"Staged: ","color":"gold"},{"text":"A crewed rocket"}]
+tellraw @s [{"text":"Staged: ","color":"gold"},{"text":"Air in the Void"}]

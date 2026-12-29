@@ -13,7 +13,7 @@
   "signature": {
     "node": "processor",
     "type": "purity",
-    "challenge": "The process fails unless the room is clean: the inscriber prints processors only inside a sealed, filtered clean room.",
+    "challenge": "Keep a workshop clean while it prints a precision part. Choose the enclosure, filtration and power supply.",
     "keystones": [
       "ae2:inscriber",
       "ae2:silicon"
@@ -287,22 +287,29 @@
       "parent": "silicon",
       "frame": "challenge",
       "icon": "ae2:logic_processor",
-      "title": "Printed in a clean room",
-      "description": "Press circuits onto silicon in an Inscriber inside a sealed, filtered clean room for a logic, calculation or engineering processor.",
+      "title": "Clean Production",
+      "description": "Finish a logic, engineering or calculation processor in an Inscriber. Keep the room sealed and filtered. Stay within 12 blocks for the final press.",
       "criteria": [
         {
-          "kind": "have",
-          "match": "ae2:logic_processor|ae2:calculation_processor|ae2:engineering_processor",
-          "say": "A processor"
+          "kind": "hint",
+          "trigger": "exile_core:work",
+          "match": "clean_press",
+          "say": "Witness a clean precision run"
         }
       ],
-      "required": true
+      "required": true,
+      "recipe_items": [
+        "ae2:inscriber",
+        "ae2:logic_processor",
+        "ae2:engineering_processor",
+        "ae2:calculation_processor"
+      ]
     },
     "catenary": {
       "pillar": "move",
       "parent": "current",
       "after": [
-        "exile_frontier:slag_regent/rails"
+        "exile_frontier:slag_regent/timetable"
       ],
       "icon": "pantographsandwires:pantograph",
       "title": "Under the wire",
@@ -425,12 +432,10 @@
         "fluix",
         "current",
         "refinery",
-        "asphalt",
         "diesel_engine",
         "laser",
         "silicon",
         "processor",
-        "catenary",
         "extruder"
       ],
       "required": false
@@ -700,6 +705,178 @@
         }
       ]
     },
+    "frame_relay_stripper": {
+      "pillar": "power",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:contact_comb",
+      "title": "Relay Stripper",
+      "description": "Fit the Contact Comb and strike the frame with a hammer. Recover dust for Fluix crystals from spare timers. Use 2 × 1 Second Timer on the Relay Stripper to get 3 × Cinnabar Dust.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:worked_frame",
+          "match": "exile_core:relay_stripper",
+          "say": "Work the Relay Stripper"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:contact_comb",
+        "exile_core:steel_bricks",
+        "minecraft:copper_block",
+        "exile_core:resonance_coil",
+        "create:mechanical_piston",
+        "oritech:machine_core_1",
+        "create:shaft",
+        "exile_core:timer_1s"
+      ]
+    },
+    "frame_soul_condenser": {
+      "pillar": "fight",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:condensing_coil",
+      "title": "Soul Condenser",
+      "description": "Fit the Condensing Coil and strike the frame with a hammer. Draw a healing reserve just before you summon the Wither. Use 1 × Ghast Tear on the Soul Condenser to gain Regeneration for 45 s.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:worked_frame",
+          "match": "exile_core:soul_condenser",
+          "say": "Work the Soul Condenser"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:condensing_coil",
+        "minecraft:polished_blackstone",
+        "exile_core:lead_glass",
+        "neovitae:bloodstone_brick",
+        "botania:managlass",
+        "ars_nouveau:arcane_core",
+        "neovitae:blood_stained_glass",
+        "ars_nouveau:source_gem_block",
+        "minecraft:ghast_tear"
+      ]
+    },
+    "frame_catalytic_plant": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "route_current"
+      ],
+      "icon": "exile_core:sample_prism",
+      "title": "Catalytic Plant",
+      "description": "Fit the Sample Prism under the hopper. Hammer the frame. Keep the original in its socket and add feed, power and Liquid Resonance for each batch. Some routes also need a catalyst.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:formed",
+          "match": "exile_core:catalytic_plant",
+          "say": "Form the Catalytic Plant"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:sample_prism",
+        "minecraft:copper_block",
+        "minecraft:iron_block",
+        "minecraft:redstone_block",
+        "minecraft:hopper",
+        "minecraft:glass"
+      ]
+    },
+    "frame_deep_bore": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "create:mechanical_drill",
+      "title": "Deep Bore",
+      "description": "Fit a lens to select the resource before powering the drill head. Keep the outlet clear for spoil. Assemble the plan and strike the frame with a hammer.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:formed",
+          "match": "exile_core:deep_bore",
+          "say": "Form the Deep Bore"
+        }
+      ],
+      "recipe_items": [
+        "create:mechanical_drill"
+      ]
+    },
+    "frame_observatory": {
+      "pillar": "magic",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:orrery_mount",
+      "title": "Observatory",
+      "description": "Fit the Orrery Mount between Sourcestone and an Arcane Pedestal. Leave the sky clear, then strike the frame with a hammer. Read the moon phase on the dial.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:formed",
+          "match": "exile_core:observatory",
+          "say": "Form the Observatory"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:orrery_mount",
+        "ars_nouveau:sourcestone",
+        "ars_nouveau:scryers_crystal",
+        "minecraft:daylight_detector",
+        "ars_nouveau:arcane_pedestal",
+        "minecraft:spyglass"
+      ]
+    },
+    "frame_latex_works": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:cauldron",
+      "title": "Latex Works",
+      "description": "Cure plantation latex into plastic to supply electronics when the refinery is busy. Assemble the plan and strike the frame with a hammer.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:formed",
+          "match": "exile_core:latex_works",
+          "say": "Form the Latex Works"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:cauldron"
+      ]
+    },
+    "frame_grand_assembly": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "create:mechanical_press",
+      "title": "Grand Assembly Table",
+      "description": "Mount the press and deployer above the table ends. Keep the centre open to load the assembly grid. Assemble the plan and strike the frame with a hammer.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:formed",
+          "match": "exile_core:grand_assembly",
+          "say": "Form the Grand Assembly Table"
+        }
+      ],
+      "recipe_items": [
+        "create:mechanical_press"
+      ]
+    },
     "route_heart": {
       "pillar": "fight",
       "required": true,
@@ -845,38 +1022,6 @@
       ],
       "parent": "route_oil"
     },
-    "route_asphalt": {
-      "pillar": "build",
-      "required": true,
-      "icon": "createdieselgenerators:sheet_metal_panel",
-      "title": "A paved road",
-      "frame": "task",
-      "description": "Bind gravel with the heavy end of the oil into asphalt. Gather 8 blocks: a road of it doesn't rut.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:wither/asphalt",
-          "say": "A paved road"
-        }
-      ],
-      "parent": "route_oil"
-    },
-    "route_catenary": {
-      "pillar": "move",
-      "required": true,
-      "icon": "pantographsandwires:wire_coil",
-      "title": "Under the wire",
-      "frame": "task",
-      "description": "String overhead wire above the track with wire coils and put a Pantograph on the train's roof. It draws power as it runs.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:wither/catenary",
-          "say": "Under the wire"
-        }
-      ],
-      "parent": "route_current"
-    },
     "route_laser": {
       "pillar": "power",
       "required": true,
@@ -929,14 +1074,14 @@
       "pillar": "make",
       "required": true,
       "icon": "ae2:logic_processor_press",
-      "title": "Printed in a clean room",
+      "title": "Clean Production",
       "frame": "challenge",
-      "description": "Press circuits onto silicon in an Inscriber inside a sealed, filtered clean room for a logic, calculation or engineering processor.",
+      "description": "Finish a logic, engineering or calculation processor in an Inscriber. Keep the room sealed and filtered. Stay within 12 blocks for the final press.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:wither/processor",
-          "say": "Printed in a clean room"
+          "say": "Clean Production"
         }
       ],
       "parent": "route_cleanroom",
@@ -1114,178 +1259,6 @@
         }
       ],
       "parent": "route_skulls"
-    },
-    "frame_relay_stripper": {
-      "pillar": "power",
-      "required": false,
-      "after": [
-        "root"
-      ],
-      "icon": "exile_core:contact_comb",
-      "title": "Relay Stripper",
-      "description": "Fit the Contact Comb and strike the frame with a hammer. Recover dust for Fluix crystals from spare timers. Use 2 × 1 Second Timer on the Relay Stripper to get 3 × Cinnabar Dust.",
-      "criteria": [
-        {
-          "kind": "hint",
-          "trigger": "exile_core:worked_frame",
-          "match": "exile_core:relay_stripper",
-          "say": "Work the Relay Stripper"
-        }
-      ],
-      "recipe_items": [
-        "exile_core:contact_comb",
-        "exile_core:steel_bricks",
-        "minecraft:copper_block",
-        "exile_core:resonance_coil",
-        "create:mechanical_piston",
-        "oritech:machine_core_1",
-        "create:shaft",
-        "exile_core:timer_1s"
-      ]
-    },
-    "frame_soul_condenser": {
-      "pillar": "fight",
-      "required": false,
-      "after": [
-        "root"
-      ],
-      "icon": "exile_core:condensing_coil",
-      "title": "Soul Condenser",
-      "description": "Fit the Condensing Coil and strike the frame with a hammer. Draw a healing reserve just before you summon the Wither. Use 1 × Ghast Tear on the Soul Condenser to gain Regeneration for 45 s.",
-      "criteria": [
-        {
-          "kind": "hint",
-          "trigger": "exile_core:worked_frame",
-          "match": "exile_core:soul_condenser",
-          "say": "Work the Soul Condenser"
-        }
-      ],
-      "recipe_items": [
-        "exile_core:condensing_coil",
-        "minecraft:polished_blackstone",
-        "exile_core:lead_glass",
-        "neovitae:bloodstone_brick",
-        "botania:managlass",
-        "ars_nouveau:arcane_core",
-        "neovitae:blood_stained_glass",
-        "ars_nouveau:source_gem_block",
-        "minecraft:ghast_tear"
-      ]
-    },
-    "frame_catalytic_plant": {
-      "pillar": "make",
-      "required": false,
-      "after": [
-        "route_current"
-      ],
-      "icon": "exile_core:sample_prism",
-      "title": "Catalytic Plant",
-      "description": "Fit the Sample Prism under the hopper. Hammer the frame. Keep the original in its socket and add feed, power and Liquid Resonance for each batch. Some routes also need a catalyst.",
-      "criteria": [
-        {
-          "kind": "hint",
-          "trigger": "exile_core:formed",
-          "match": "exile_core:catalytic_plant",
-          "say": "Form the Catalytic Plant"
-        }
-      ],
-      "recipe_items": [
-        "exile_core:sample_prism",
-        "minecraft:copper_block",
-        "minecraft:iron_block",
-        "minecraft:redstone_block",
-        "minecraft:hopper",
-        "minecraft:glass"
-      ]
-    },
-    "frame_deep_bore": {
-      "pillar": "make",
-      "required": false,
-      "after": [
-        "root"
-      ],
-      "icon": "create:mechanical_drill",
-      "title": "Deep Bore",
-      "description": "Fit a lens to select the resource before powering the drill head. Keep the outlet clear for spoil. Assemble the plan and strike the frame with a hammer.",
-      "criteria": [
-        {
-          "kind": "hint",
-          "trigger": "exile_core:formed",
-          "match": "exile_core:deep_bore",
-          "say": "Form the Deep Bore"
-        }
-      ],
-      "recipe_items": [
-        "create:mechanical_drill"
-      ]
-    },
-    "frame_observatory": {
-      "pillar": "magic",
-      "required": false,
-      "after": [
-        "root"
-      ],
-      "icon": "exile_core:orrery_mount",
-      "title": "Observatory",
-      "description": "Fit the Orrery Mount between Sourcestone and an Arcane Pedestal. Leave the sky clear, then strike the frame with a hammer. Read the moon phase on the dial.",
-      "criteria": [
-        {
-          "kind": "hint",
-          "trigger": "exile_core:formed",
-          "match": "exile_core:observatory",
-          "say": "Form the Observatory"
-        }
-      ],
-      "recipe_items": [
-        "exile_core:orrery_mount",
-        "ars_nouveau:sourcestone",
-        "ars_nouveau:scryers_crystal",
-        "minecraft:daylight_detector",
-        "ars_nouveau:arcane_pedestal",
-        "minecraft:spyglass"
-      ]
-    },
-    "frame_latex_works": {
-      "pillar": "make",
-      "required": false,
-      "after": [
-        "root"
-      ],
-      "icon": "exile_core:cauldron",
-      "title": "Latex Works",
-      "description": "Cure plantation latex into plastic to supply electronics when the refinery is busy. Assemble the plan and strike the frame with a hammer.",
-      "criteria": [
-        {
-          "kind": "hint",
-          "trigger": "exile_core:formed",
-          "match": "exile_core:latex_works",
-          "say": "Form the Latex Works"
-        }
-      ],
-      "recipe_items": [
-        "exile_core:cauldron"
-      ]
-    },
-    "frame_grand_assembly": {
-      "pillar": "make",
-      "required": false,
-      "after": [
-        "root"
-      ],
-      "icon": "create:mechanical_press",
-      "title": "Grand Assembly Table",
-      "description": "Mount the press and deployer above the table ends. Keep the centre open to load the assembly grid. Assemble the plan and strike the frame with a hammer.",
-      "criteria": [
-        {
-          "kind": "hint",
-          "trigger": "exile_core:formed",
-          "match": "exile_core:grand_assembly",
-          "say": "Form the Grand Assembly Table"
-        }
-      ],
-      "recipe_items": [
-        "create:mechanical_press"
-      ]
     }
   }
 }

@@ -3,7 +3,7 @@
   "mod": "exile_frontier",
   "act": 8,
   "title": "The Ender Dragon",
-  "description": "Supercharge a Ritual Cairn, build the ME network, follow the eyes to the Sealed Gate, open the End and kill the Ender Dragon.",
+  "description": "Supercharge a Ritual Cairn, supply a workshop on demand, follow the eyes to the Sealed Gate and defeat the Ender Dragon.",
   "icon": "minecraft:end_rod",
   "background": "exile_core:textures/gui/advancements/backgrounds/ender_dragon.png",
   "gaps": {
@@ -12,7 +12,7 @@
   "signature": {
     "node": "autocraft",
     "type": "recursion",
-    "challenge": "Teach, don't make: give the system a pattern once and it crafts the thing, and the parts of the thing, whenever it is asked. Two roads: AE2's assembler and pattern provider, or Create's factory gauges and signal requester.",
+    "challenge": "Meet demand without hand delivery. A workshop must replenish the parts it draws while its finished stock grows.",
     "keystones": [
       "ae2:molecular_assembler",
       "ae2:pattern_provider",
@@ -149,27 +149,35 @@
     },
     "autocraft": {
       "pillar": "store",
-      "parent": "network",
+      "parent": "nether_star",
       "frame": "challenge",
       "icon": "ae2:molecular_assembler",
-      "title": "Made to order",
-      "description": "Place a Molecular Assembler with patterns and the network crafts what you ask for; or a Factory Gauge, which orders a part's parts on the factory floor.",
+      "title": "Replace What You Use",
+      "description": "Crouch and use paper on a box of parts, then a box of products. Let the parts fall, refill them and grow the product stock automatically. Stay within 48 blocks. Or trigger an automatic Factory Gauge order.",
       "criteria": [
         {
           "kind": "hint",
-          "trigger": "place",
-          "match": "ae2:molecular_assembler",
-          "say": "Place a molecular assembler"
+          "trigger": "exile_core:work",
+          "match": "restocked",
+          "say": "Restore parts and gain products"
         },
         {
-          "kind": "hint",
-          "trigger": "place",
-          "match": "create:factory_gauge",
-          "say": "Place a factory gauge"
+          "kind": "raw",
+          "trigger": "create:factory_gauge_builtin",
+          "say": "Trigger an automatic gauge order"
         }
       ],
       "any": true,
-      "required": true
+      "required": true,
+      "after": [
+        "nether_star"
+      ],
+      "recipe_items": [
+        "minecraft:paper",
+        "ae2:molecular_assembler",
+        "ae2:pattern_provider",
+        "create:factory_gauge"
+      ]
     },
     "requester": {
       "pillar": "store",
@@ -437,12 +445,7 @@
         "geiger",
         "lead_lining",
         "essence_seeds",
-        "network",
-        "storage_bus",
         "autocraft",
-        "requester",
-        "bulk_cell",
-        "cannon_interface",
         "eyes",
         "stronghold",
         "the_end"
@@ -683,6 +686,171 @@
       ],
       "required": false
     },
+    "frame_descent_rig": {
+      "pillar": "survive",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:descent_brake",
+      "title": "Descent Rig",
+      "description": "Fit the Descent Brake and strike the frame with a hammer. Rig a slow descent before the Dragon throws you from a tower. Use 1 × Phantom Membrane on the Descent Rig to gain Slow Falling for 3 min.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:worked_frame",
+          "match": "exile_core:descent_rig",
+          "say": "Work the Descent Rig"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:descent_brake",
+        "exile_core:lead_bricks",
+        "minecraft:iron_bars",
+        "create:metal_girder",
+        "create:gearbox",
+        "create:shaft",
+        "create:flywheel",
+        "exile_core:cut_steel",
+        "minecraft:phantom_membrane"
+      ]
+    },
+    "frame_horizon_scope": {
+      "pillar": "explore",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:sighting_lens",
+      "title": "Horizon Scope",
+      "description": "Fit the Sighting Lens and strike the frame with a hammer. See through the dark while searching the End towers. Use 2 × Golden Carrot on the Horizon Scope to gain Night Vision for 6 min.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:worked_frame",
+          "match": "exile_core:horizon_scope",
+          "say": "Work the Horizon Scope"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:sighting_lens",
+        "exile_core:lead_glass",
+        "minecraft:quartz_block",
+        "ars_nouveau:sourcestone",
+        "ars_nouveau:arcane_core",
+        "ars_nouveau:scryers_crystal",
+        "exile_core:starglass",
+        "botania:managlass",
+        "minecraft:golden_carrot"
+      ]
+    },
+    "frame_pearl_recovery": {
+      "pillar": "move",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:pearl_cradle",
+      "title": "Pearl Recovery",
+      "description": "Fit the Pearl Cradle and strike the frame with a hammer. Recover pearls from spare Eyes after opening the portal. Keep them for jumps between ledges. Use 1 × Ender Eye on the Pearl Recovery to get 1 × Ender Pearl.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:worked_frame",
+          "match": "exile_core:pearl_recovery",
+          "say": "Work the Pearl Recovery"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:pearl_cradle",
+        "minecraft:obsidian",
+        "minecraft:glass",
+        "ars_nouveau:sourcestone",
+        "ars_nouveau:source_gem_block",
+        "botania:managlass",
+        "ars_nouveau:arcane_pedestal",
+        "minecraft:amethyst_block",
+        "minecraft:ender_eye"
+      ]
+    },
+    "frame_charge_retort": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:retort_throat",
+      "title": "Charge Retort",
+      "description": "Fit the Retort Throat and strike the frame with a hammer. Recover blaze powder from surplus fire charges for Eyes of Ender. Use 3 × Fire Charge on the Charge Retort to get 1 × Blaze Powder.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:worked_frame",
+          "match": "exile_core:charge_retort",
+          "say": "Work the Charge Retort"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:retort_throat",
+        "minecraft:obsidian",
+        "exile_core:lead_bricks",
+        "exile_core:steel_grate",
+        "exile_core:resonance_coil",
+        "oritech:machine_core_2",
+        "create:mechanical_pump",
+        "exile_core:steel_pillar",
+        "minecraft:fire_charge"
+      ]
+    },
+    "frame_void_anchor": {
+      "pillar": "fight",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:anchor_yoke",
+      "title": "Void Anchor",
+      "description": "Fit the Anchor Yoke and strike the frame with a hammer. Brace for the Dragon’s blows while tearing down the caged crystals. Use 4 × Obsidian on the Void Anchor to gain Resistance for 2 min.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:worked_frame",
+          "match": "exile_core:void_anchor",
+          "say": "Work the Void Anchor"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:anchor_yoke",
+        "minecraft:obsidian",
+        "minecraft:iron_block",
+        "minecraft:crying_obsidian",
+        "ars_nouveau:arcane_core",
+        "minecraft:purpur_pillar",
+        "neovitae:bloodstone_brick",
+        "ars_nouveau:source_gem_block"
+      ]
+    },
+    "frame_rbmk": {
+      "pillar": "power",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "hbm:rbmk_console",
+      "title": "RBMK Reactor",
+      "description": "Build the column grid around the console. Plan cooling and rod control before loading fuel for steam and isotope production. Assemble the plan and strike the frame with a hammer.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:formed",
+          "match": "hbm:rbmk_*",
+          "say": "Form the RBMK Reactor"
+        }
+      ],
+      "recipe_items": [
+        "hbm:rbmk_console"
+      ]
+    },
     "route_star": {
       "pillar": "fight",
       "required": true,
@@ -783,104 +951,24 @@
       ],
       "parent": "route_geiger"
     },
-    "route_network": {
-      "pillar": "store",
-      "required": true,
-      "icon": "ae2:controller",
-      "title": "The ME network",
-      "frame": "task",
-      "description": "Place an ME Controller (it takes the Nether Star) and an ME Drive with storage cells. The network holds items and knows where each one is.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:ender_dragon/network",
-          "say": "The Network"
-        }
-      ],
-      "parent": "route_star",
-      "after": [
-        "exile_frontier:wither/route_fluix"
-      ]
-    },
-    "route_bus": {
-      "pillar": "store",
-      "required": true,
-      "icon": "ae2:terminal",
-      "title": "Every store, one index",
-      "frame": "task",
-      "description": "Make a Storage Bus and put it on a vault, chest or drawer wall. The network counts what that store holds.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:ender_dragon/storage_bus",
-          "say": "Every store, one index"
-        }
-      ],
-      "parent": "route_network"
-    },
-    "route_bulk": {
-      "pillar": "store",
-      "required": true,
-      "icon": "ae2:cell_component_4k",
-      "title": "Make a storage cell for blocks",
-      "frame": "task",
-      "description": "Build a 4k ME item storage cell at the engineering bench with a resonium component. Slot it into the drive to store building blocks. A bulk item cell also counts if you have one.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:ender_dragon/bulk_cell",
-          "say": "Storage for Blocks"
-        }
-      ],
-      "parent": "route_network"
-    },
     "route_autocraft": {
       "pillar": "store",
       "required": true,
       "icon": "ae2:pattern_provider",
-      "title": "Made to order",
+      "title": "Replace What You Use",
       "frame": "challenge",
-      "description": "Place a Molecular Assembler with patterns and the network crafts what you ask for; or a Factory Gauge, which orders a part's parts on the factory floor.",
+      "description": "Crouch and use paper on a box of parts, then a box of products. Let the parts fall, refill them and grow the product stock automatically. Stay within 48 blocks. Or trigger an automatic Factory Gauge order.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:ender_dragon/autocraft",
-          "say": "Made to order"
+          "say": "Replace What You Use"
         }
       ],
-      "parent": "route_network"
-    },
-    "route_requester": {
-      "pillar": "store",
-      "required": true,
-      "icon": "merequester:requester_terminal",
-      "title": "Kept in stock",
-      "frame": "task",
-      "description": "Place a Requester on the network. It watches an item's count and orders more the moment it runs low.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:ender_dragon/requester",
-          "say": "Kept in stock"
-        }
-      ],
-      "parent": "route_autocraft"
-    },
-    "route_printer": {
-      "pillar": "build",
-      "required": true,
-      "icon": "schematicenergistics:display_base",
-      "title": "Printed from the network",
-      "frame": "task",
-      "description": "Place a Cannon Interface by a schematicannon. Wired to the network, it feeds the cannon and has the network craft what's missing.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:ender_dragon/cannon_interface",
-          "say": "Printed from the network"
-        }
-      ],
-      "parent": "route_network"
+      "parent": "route_star",
+      "after": [
+        "exile_frontier:wither/route_processor"
+      ]
     },
     "route_uranium": {
       "pillar": "make",
@@ -1060,171 +1148,6 @@
         }
       ],
       "parent": "route_dragon"
-    },
-    "frame_descent_rig": {
-      "pillar": "survive",
-      "required": false,
-      "after": [
-        "root"
-      ],
-      "icon": "exile_core:descent_brake",
-      "title": "Descent Rig",
-      "description": "Fit the Descent Brake and strike the frame with a hammer. Rig a slow descent before the Dragon throws you from a tower. Use 1 × Phantom Membrane on the Descent Rig to gain Slow Falling for 3 min.",
-      "criteria": [
-        {
-          "kind": "hint",
-          "trigger": "exile_core:worked_frame",
-          "match": "exile_core:descent_rig",
-          "say": "Work the Descent Rig"
-        }
-      ],
-      "recipe_items": [
-        "exile_core:descent_brake",
-        "exile_core:lead_bricks",
-        "minecraft:iron_bars",
-        "create:metal_girder",
-        "create:gearbox",
-        "create:shaft",
-        "create:flywheel",
-        "exile_core:cut_steel",
-        "minecraft:phantom_membrane"
-      ]
-    },
-    "frame_horizon_scope": {
-      "pillar": "explore",
-      "required": false,
-      "after": [
-        "root"
-      ],
-      "icon": "exile_core:sighting_lens",
-      "title": "Horizon Scope",
-      "description": "Fit the Sighting Lens and strike the frame with a hammer. See through the dark while searching the End towers. Use 2 × Golden Carrot on the Horizon Scope to gain Night Vision for 6 min.",
-      "criteria": [
-        {
-          "kind": "hint",
-          "trigger": "exile_core:worked_frame",
-          "match": "exile_core:horizon_scope",
-          "say": "Work the Horizon Scope"
-        }
-      ],
-      "recipe_items": [
-        "exile_core:sighting_lens",
-        "exile_core:lead_glass",
-        "minecraft:quartz_block",
-        "ars_nouveau:sourcestone",
-        "ars_nouveau:arcane_core",
-        "ars_nouveau:scryers_crystal",
-        "exile_core:starglass",
-        "botania:managlass",
-        "minecraft:golden_carrot"
-      ]
-    },
-    "frame_pearl_recovery": {
-      "pillar": "move",
-      "required": false,
-      "after": [
-        "root"
-      ],
-      "icon": "exile_core:pearl_cradle",
-      "title": "Pearl Recovery",
-      "description": "Fit the Pearl Cradle and strike the frame with a hammer. Recover pearls from spare Eyes after opening the portal. Keep them for jumps between ledges. Use 1 × Ender Eye on the Pearl Recovery to get 1 × Ender Pearl.",
-      "criteria": [
-        {
-          "kind": "hint",
-          "trigger": "exile_core:worked_frame",
-          "match": "exile_core:pearl_recovery",
-          "say": "Work the Pearl Recovery"
-        }
-      ],
-      "recipe_items": [
-        "exile_core:pearl_cradle",
-        "minecraft:obsidian",
-        "minecraft:glass",
-        "ars_nouveau:sourcestone",
-        "ars_nouveau:source_gem_block",
-        "botania:managlass",
-        "ars_nouveau:arcane_pedestal",
-        "minecraft:amethyst_block",
-        "minecraft:ender_eye"
-      ]
-    },
-    "frame_charge_retort": {
-      "pillar": "make",
-      "required": false,
-      "after": [
-        "root"
-      ],
-      "icon": "exile_core:retort_throat",
-      "title": "Charge Retort",
-      "description": "Fit the Retort Throat and strike the frame with a hammer. Recover blaze powder from surplus fire charges for Eyes of Ender. Use 3 × Fire Charge on the Charge Retort to get 1 × Blaze Powder.",
-      "criteria": [
-        {
-          "kind": "hint",
-          "trigger": "exile_core:worked_frame",
-          "match": "exile_core:charge_retort",
-          "say": "Work the Charge Retort"
-        }
-      ],
-      "recipe_items": [
-        "exile_core:retort_throat",
-        "minecraft:obsidian",
-        "exile_core:lead_bricks",
-        "exile_core:steel_grate",
-        "exile_core:resonance_coil",
-        "oritech:machine_core_2",
-        "create:mechanical_pump",
-        "exile_core:steel_pillar",
-        "minecraft:fire_charge"
-      ]
-    },
-    "frame_void_anchor": {
-      "pillar": "fight",
-      "required": false,
-      "after": [
-        "root"
-      ],
-      "icon": "exile_core:anchor_yoke",
-      "title": "Void Anchor",
-      "description": "Fit the Anchor Yoke and strike the frame with a hammer. Brace for the Dragon’s blows while tearing down the caged crystals. Use 4 × Obsidian on the Void Anchor to gain Resistance for 2 min.",
-      "criteria": [
-        {
-          "kind": "hint",
-          "trigger": "exile_core:worked_frame",
-          "match": "exile_core:void_anchor",
-          "say": "Work the Void Anchor"
-        }
-      ],
-      "recipe_items": [
-        "exile_core:anchor_yoke",
-        "minecraft:obsidian",
-        "minecraft:iron_block",
-        "minecraft:crying_obsidian",
-        "ars_nouveau:arcane_core",
-        "minecraft:purpur_pillar",
-        "neovitae:bloodstone_brick",
-        "ars_nouveau:source_gem_block"
-      ]
-    },
-    "frame_rbmk": {
-      "pillar": "power",
-      "required": false,
-      "after": [
-        "root"
-      ],
-      "icon": "hbm:rbmk_console",
-      "title": "RBMK Reactor",
-      "description": "Build the column grid around the console. Plan cooling and rod control before loading fuel for steam and isotope production. Assemble the plan and strike the frame with a hammer.",
-      "criteria": [
-        {
-          "kind": "hint",
-          "trigger": "exile_core:formed",
-          "match": "hbm:rbmk_*",
-          "say": "Form the RBMK Reactor"
-        }
-      ],
-      "recipe_items": [
-        "hbm:rbmk_console"
-      ]
     }
   }
 }

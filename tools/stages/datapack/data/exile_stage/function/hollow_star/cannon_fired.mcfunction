@@ -25,5 +25,4 @@ advancement grant @s only exile_frontier:hollow_star/root
 advancement grant @s until exile_frontier:hollow_star/cannon_charged
 advancement grant @s until exile_frontier:hollow_star/lens
 exile trial skill all 75
-give @s exile_frontier:starlit_lens 1
 tellraw @s [{"text":"Staged: ","color":"gold"},{"text":"The Stellar Cannon Fires"}]

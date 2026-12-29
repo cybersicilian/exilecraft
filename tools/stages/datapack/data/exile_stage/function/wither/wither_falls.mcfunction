@@ -24,12 +24,10 @@ advancement grant @s until exile_frontier:wither/certus
 advancement grant @s until exile_frontier:wither/fluix
 advancement grant @s until exile_frontier:wither/current
 advancement grant @s until exile_frontier:wither/refinery
-advancement grant @s until exile_frontier:wither/asphalt
 advancement grant @s until exile_frontier:wither/diesel_engine
 advancement grant @s until exile_frontier:wither/laser
 advancement grant @s until exile_frontier:wither/silicon
 advancement grant @s until exile_frontier:wither/processor
-advancement grant @s until exile_frontier:wither/catenary
 advancement grant @s until exile_frontier:wither/extruder
 exile trial skill all 46
 give @s minecraft:wither_skeleton_skull 3
@@ -40,13 +38,9 @@ give @s ae2:fluix_crystal 1
 give @s oritech:powered_furnace_block 1
 give @s oritech:still_oil_bucket 1
 give @s oritech:refinery_block 1
-give @s createdieselgenerators:asphalt_block 8
 give @s createdieselgenerators:diesel_engine 1
 give @s oritech:laser_arm_block 1
 give @s ae2:silicon 1
-give @s ae2:logic_processor 1
-give @s pantographsandwires:pantograph 1
-give @s pantographsandwires:wire_coil 1
 give @s create_mechanical_extruder:mechanical_extruder 1
 execute in minecraft:the_nether run locate structure minecraft:fortress
 give @s minecraft:wither_skeleton_skull 3

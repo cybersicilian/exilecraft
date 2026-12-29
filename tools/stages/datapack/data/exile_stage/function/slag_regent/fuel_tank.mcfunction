@@ -12,6 +12,4 @@ advancement grant @s from exile_frontier:foundry_keeper/root
 advancement grant @s only exile_frontier:slag_regent/root
 advancement grant @s until exile_frontier:slag_regent/timetable
 exile trial skill all 30
-give @s create:schedule 1
-give @s create:track_signal 1
 tellraw @s [{"text":"Staged: ","color":"gold"},{"text":"Fuel for the Line"}]

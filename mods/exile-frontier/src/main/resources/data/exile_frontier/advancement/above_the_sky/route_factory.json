@@ -35,7 +35,7 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:above_the_sky/route_spatial",
+          "exile_frontier:above_the_sky/route_orbit",
           "exile_frontier:above_the_sky/route_drill"
         ],
         "any": false

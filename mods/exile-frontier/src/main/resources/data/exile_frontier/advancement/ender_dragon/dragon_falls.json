@@ -68,56 +68,11 @@
         "any": false
       }
     },
-    "after:exile_frontier:ender_dragon/network": {
-      "trigger": "exile_core:earned",
-      "conditions": {
-        "advancements": [
-          "exile_frontier:ender_dragon/network"
-        ],
-        "any": false
-      }
-    },
-    "after:exile_frontier:ender_dragon/storage_bus": {
-      "trigger": "exile_core:earned",
-      "conditions": {
-        "advancements": [
-          "exile_frontier:ender_dragon/storage_bus"
-        ],
-        "any": false
-      }
-    },
     "after:exile_frontier:ender_dragon/autocraft": {
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
           "exile_frontier:ender_dragon/autocraft"
-        ],
-        "any": false
-      }
-    },
-    "after:exile_frontier:ender_dragon/requester": {
-      "trigger": "exile_core:earned",
-      "conditions": {
-        "advancements": [
-          "exile_frontier:ender_dragon/requester"
-        ],
-        "any": false
-      }
-    },
-    "after:exile_frontier:ender_dragon/bulk_cell": {
-      "trigger": "exile_core:earned",
-      "conditions": {
-        "advancements": [
-          "exile_frontier:ender_dragon/bulk_cell"
-        ],
-        "any": false
-      }
-    },
-    "after:exile_frontier:ender_dragon/cannon_interface": {
-      "trigger": "exile_core:earned",
-      "conditions": {
-        "advancements": [
-          "exile_frontier:ender_dragon/cannon_interface"
         ],
         "any": false
       }
@@ -170,22 +125,7 @@
       "after:exile_frontier:ender_dragon/essence_seeds"
     ],
     [
-      "after:exile_frontier:ender_dragon/network"
-    ],
-    [
-      "after:exile_frontier:ender_dragon/storage_bus"
-    ],
-    [
       "after:exile_frontier:ender_dragon/autocraft"
-    ],
-    [
-      "after:exile_frontier:ender_dragon/requester"
-    ],
-    [
-      "after:exile_frontier:ender_dragon/bulk_cell"
-    ],
-    [
-      "after:exile_frontier:ender_dragon/cannon_interface"
     ],
     [
       "after:exile_frontier:ender_dragon/eyes"

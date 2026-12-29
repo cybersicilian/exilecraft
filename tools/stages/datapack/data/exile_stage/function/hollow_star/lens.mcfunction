@@ -1,4 +1,4 @@
-# The Cannon's Lens (exile_frontier:hollow_star/lens), act 10
+# Bring the Crown to Focus (exile_frontier:hollow_star/lens), act 10
 gamemode survival @s
 exile flag set boss/tolling_ring
 exile flag set boss/splinter_matriarch
@@ -22,7 +22,8 @@ advancement grant @s from exile_frontier:wither/root
 advancement grant @s from exile_frontier:ender_dragon/root
 advancement grant @s from exile_frontier:above_the_sky/root
 advancement grant @s only exile_frontier:hollow_star/root
-advancement grant @s until exile_frontier:hollow_star/crucible_wyrm
-advancement grant @s until exile_frontier:hollow_star/prism_choir
+advancement grant @s until exile_frontier:hollow_star/cannon_frame
+advancement grant @s until exile_frontier:hollow_star/prismium
 exile trial skill all 75
-tellraw @s [{"text":"Staged: ","color":"gold"},{"text":"The Cannon's Lens"}]
+give @s exile_frontier:prismium_ingot 1
+tellraw @s [{"text":"Staged: ","color":"gold"},{"text":"Bring the Crown to Focus"}]

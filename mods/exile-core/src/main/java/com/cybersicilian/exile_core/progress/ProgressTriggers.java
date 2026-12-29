@@ -87,6 +87,7 @@ public final class ProgressTriggers {
             if (e.getEntity() instanceof ServerPlayer p && p.tickCount % POLL == 7) read(p);
         });
         bus.addListener(Warehouse::inspect);
+        WorkshopTrial.init(bus);
         bus.addListener(ProgressTriggers::onDeath);
         bus.addListener(ProgressTriggers::onEarned);
     }

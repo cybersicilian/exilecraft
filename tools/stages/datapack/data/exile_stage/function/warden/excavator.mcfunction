@@ -1,4 +1,4 @@
-# The bucket wheel (exile_frontier:warden/excavator), act 6
+# Strike a Seam (exile_frontier:warden/excavator), act 6
 gamemode survival @s
 exile flag set boss/tolling_ring
 exile flag set boss/splinter_matriarch
@@ -13,8 +13,8 @@ advancement grant @s from exile_frontier:first_spark/root
 advancement grant @s from exile_frontier:foundry_keeper/root
 advancement grant @s from exile_frontier:slag_regent/root
 advancement grant @s only exile_frontier:warden/root
-advancement grant @s until exile_frontier:warden/core_sample
-advancement grant @s until exile_frontier:warden/core_sample
+advancement grant @s until exile_frontier:warden/cinderite
+advancement grant @s until exile_frontier:warden/cinderite
 exile trial skill all 38
-give @s immersiveengineering:coresample 1
-tellraw @s [{"text":"Staged: ","color":"gold"},{"text":"The bucket wheel"}]
+give @s exile_frontier:cinderite_ingot 1
+tellraw @s [{"text":"Staged: ","color":"gold"},{"text":"Strike a Seam"}]

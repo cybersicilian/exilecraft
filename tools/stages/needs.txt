@@ -108,11 +108,8 @@ forge: steel
 superheat_press: forge
 obsidian: steel
 hardened: obsidian 3:overhead
-packager: 3:vault
-frogport: packager
-ticker: frogport 3:computer
+frogport: steel 3:vault
 hv: 3:overhead steel
-turtle: 3:computer
 fly: steel hv
 apparatus: 3:mana
 manasteel: apparatus
@@ -145,9 +142,7 @@ lich: naga
 cloggrum: under
 utherium: under
 catacombs: utherium froststeel
-rails: 4:steel 4:hv
-timetable: rails
-rail_town: timetable
+timetable: 4:steel 4:hv
 cobalt_up: cobalt
 kindled: netherite
 regent: kindled
@@ -158,9 +153,7 @@ sift: echo
 siftite: sift
 far_zones: warden 5:lich
 gimbal: 5:orrery
-sample: cinderite
-richness: sample
-excavator: richness 5:cobalt_up
+excavator: cinderite 5:cobalt_up
 aether: gimbal
 ambrosium: aether
 skyroot: aether
@@ -189,8 +182,6 @@ current: 6:excavator
 nickel: current
 oil: current
 engine: oil
-asphalt: oil
-catenary: current
 laser: current
 silicon: current
 cleanroom: silicon
@@ -212,12 +203,7 @@ starsteel: star
 seeds: star
 geiger: 7:processor
 lining: geiger
-network: star 7:fluix
-bus: network
-bulk: network
-autocraft: network
-requester: autocraft
-printer: network
+autocraft: star 7:processor
 uranium: lining
 reactor: uranium
 cell: reactor
@@ -237,17 +223,14 @@ shulker: outer
 jar: outer
 enderite: outer
 shipyard: titanium
-implant: titanium
-seal: implant
-rocket: shipyard seal
+rocket: shipyard
 orbit: rocket
 radar: orbit
-spatial: orbit 8:network
 moon: orbit
 moon_home: moon
 carbide: moon
 drill: carbide 8:reactor
-factory: spatial
+factory: orbit
 ward: moon_home
 leviathan: moon
 foreman: moon

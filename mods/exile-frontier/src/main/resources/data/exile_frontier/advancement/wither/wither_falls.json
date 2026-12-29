@@ -95,15 +95,6 @@
         "any": false
       }
     },
-    "after:exile_frontier:wither/asphalt": {
-      "trigger": "exile_core:earned",
-      "conditions": {
-        "advancements": [
-          "exile_frontier:wither/asphalt"
-        ],
-        "any": false
-      }
-    },
     "after:exile_frontier:wither/diesel_engine": {
       "trigger": "exile_core:earned",
       "conditions": {
@@ -136,15 +127,6 @@
       "conditions": {
         "advancements": [
           "exile_frontier:wither/processor"
-        ],
-        "any": false
-      }
-    },
-    "after:exile_frontier:wither/catenary": {
-      "trigger": "exile_core:earned",
-      "conditions": {
-        "advancements": [
-          "exile_frontier:wither/catenary"
         ],
         "any": false
       }
@@ -188,9 +170,6 @@
       "after:exile_frontier:wither/refinery"
     ],
     [
-      "after:exile_frontier:wither/asphalt"
-    ],
-    [
       "after:exile_frontier:wither/diesel_engine"
     ],
     [
@@ -201,9 +180,6 @@
     ],
     [
       "after:exile_frontier:wither/processor"
-    ],
-    [
-      "after:exile_frontier:wither/catenary"
     ],
     [
       "after:exile_frontier:wither/extruder"

@@ -1,4 +1,4 @@
-# Made to order (exile_frontier:ender_dragon/autocraft), act 8
+# Replace What You Use (exile_frontier:ender_dragon/autocraft), act 8
 gamemode survival @s
 exile flag set boss/tolling_ring
 exile flag set boss/splinter_matriarch
@@ -16,9 +16,9 @@ advancement grant @s from exile_frontier:slag_regent/root
 advancement grant @s from exile_frontier:warden/root
 advancement grant @s from exile_frontier:wither/root
 advancement grant @s only exile_frontier:ender_dragon/root
-advancement grant @s until exile_frontier:ender_dragon/network
+advancement grant @s until exile_frontier:ender_dragon/nether_star
+advancement grant @s until exile_frontier:ender_dragon/nether_star
 exile trial skill all 55
 give @s minecraft:nether_star 1
-give @s ae2:controller 1
-give @s ae2:drive 1
-tellraw @s [{"text":"Staged: ","color":"gold"},{"text":"Made to order"}]
+give @s minecraft:nether_star 1
+tellraw @s [{"text":"Staged: ","color":"gold"},{"text":"Replace What You Use"}]

@@ -229,7 +229,7 @@
   },
   {
    "key": "4/hv",
-   "step": "Act 4, core step 10: High voltage",
+   "step": "Act 4, core step 8: High voltage",
    "needs": [
     [
      "exile_frontier:first_spark/overhead"
@@ -283,7 +283,7 @@
   },
   {
    "key": "7/laser",
-   "step": "Act 7, core step 12: Power as light",
+   "step": "Act 7, core step 10: Power as light",
    "needs": [
     [
      "exile_frontier:wither/current"
@@ -295,7 +295,7 @@
   },
   {
    "key": "7/extruder",
-   "step": "Act 7, core step 16: Stone without end",
+   "step": "Act 7, core step 14: Stone without end",
    "needs": [
     [
      "exile_frontier:wither/processor"
@@ -307,7 +307,7 @@
   },
   {
    "key": "8/reactor",
-   "step": "Act 8, core step 14: Fission",
+   "step": "Act 8, core step 9: Fission",
    "needs": [
     [
      "exile_core:mining/uranium"
@@ -319,7 +319,7 @@
   },
   {
    "key": "9/radar",
-   "step": "Act 9, core step 13: Listen to the stars",
+   "step": "Act 9, core step 11: Listen to the stars",
    "needs": [
     [
      "exile_frontier:above_the_sky/orbit"
@@ -331,7 +331,7 @@
   },
   {
    "key": "9/drill",
-   "step": "Act 9, core step 18: Ore from the bedrock",
+   "step": "Act 9, core step 15: Ore from the bedrock",
    "needs": [
     [
      "exile_frontier:above_the_sky/carbide"

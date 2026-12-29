@@ -50,15 +50,6 @@
         "any": false
       }
     },
-    "after:exile_frontier:foundry_keeper/packager": {
-      "trigger": "exile_core:earned",
-      "conditions": {
-        "advancements": [
-          "exile_frontier:foundry_keeper/packager"
-        ],
-        "any": false
-      }
-    },
     "after:exile_frontier:foundry_keeper/frogport": {
       "trigger": "exile_core:earned",
       "conditions": {
@@ -68,11 +59,11 @@
         "any": false
       }
     },
-    "after:exile_frontier:foundry_keeper/pylons": {
+    "after:exile_frontier:foundry_keeper/route_hv": {
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:foundry_keeper/pylons"
+          "exile_frontier:foundry_keeper/route_hv"
         ],
         "any": false
       }
@@ -95,29 +86,20 @@
         "any": false
       }
     },
-    "after:exile_frontier:foundry_keeper/turtle": {
+    "after:exile_frontier:foundry_keeper/route_fly": {
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:foundry_keeper/turtle"
+          "exile_frontier:foundry_keeper/route_fly"
         ],
         "any": false
       }
     },
-    "after:exile_frontier:foundry_keeper/hover_pack": {
+    "after:exile_frontier:foundry_keeper/route_apparatus": {
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:foundry_keeper/hover_pack"
-        ],
-        "any": false
-      }
-    },
-    "after:exile_frontier:foundry_keeper/apparatus": {
-      "trigger": "exile_core:earned",
-      "conditions": {
-        "advancements": [
-          "exile_frontier:foundry_keeper/apparatus"
+          "exile_frontier:foundry_keeper/route_apparatus"
         ],
         "any": false
       }
@@ -137,13 +119,10 @@
       "after:exile_frontier:foundry_keeper/steel"
     ],
     [
-      "after:exile_frontier:foundry_keeper/packager"
-    ],
-    [
       "after:exile_frontier:foundry_keeper/frogport"
     ],
     [
-      "after:exile_frontier:foundry_keeper/pylons"
+      "after:exile_frontier:foundry_keeper/route_hv"
     ],
     [
       "after:exile_frontier:foundry_keeper/obsidian"
@@ -152,13 +131,10 @@
       "after:exile_frontier:foundry_keeper/blast_proof"
     ],
     [
-      "after:exile_frontier:foundry_keeper/turtle"
+      "after:exile_frontier:foundry_keeper/route_fly"
     ],
     [
-      "after:exile_frontier:foundry_keeper/hover_pack"
-    ],
-    [
-      "after:exile_frontier:foundry_keeper/apparatus"
+      "after:exile_frontier:foundry_keeper/route_apparatus"
     ]
   ]
 }

@@ -5,7 +5,7 @@
       "item": "exile_frontier:cannon_frame"
     }
   ],
-  "parent": "exile_frontier:hollow_star/route_prismium",
+  "parent": "exile_frontier:hollow_star/route_residents",
   "display": {
     "icon": {
       "id": "minecraft:firework_rocket"

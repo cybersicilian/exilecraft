@@ -1,6 +1,10 @@
 {
   "neoforge:conditions": [
     {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_core"
+    },
+    {
       "type": "neoforge:item_exists",
       "item": "exile_frontier:starlit_lens"
     }
@@ -23,9 +27,10 @@
   },
   "criteria": {
     "c0": {
-      "trigger": "exile_core:holding",
+      "trigger": "exile_core:hint",
       "conditions": {
-        "match": "exile_frontier:starlit_lens",
+        "trigger": "exile_core:work",
+        "match": "crown_lens",
         "count": 1
       }
     },
@@ -33,8 +38,8 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:hollow_star/crucible_wyrm",
-          "exile_frontier:hollow_star/prism_choir"
+          "exile_frontier:hollow_star/cannon_frame",
+          "exile_frontier:hollow_star/prismium"
         ],
         "any": false
       }

@@ -3,13 +3,13 @@
   "mod": "exile_frontier",
   "act": 4,
   "title": "The Foundry Keeper",
-  "description": "Make steel, box and post freight, carry power on pylons, build the enchanting apparatus and kill the Foundry Keeper. Its fall opens the Descent to the Undergarden.",
+  "description": "Make steel, route freight, carry power across the works and kill the Foundry Keeper. Its fall opens the Descent to the Undergarden.",
   "icon": "exile_frontier:foundry_stone",
   "background": "exile_core:textures/gui/advancements/backgrounds/foundry_keeper.png",
   "signature": {
     "node": "frogport",
     "type": "routing",
-    "challenge": "Things go where they are addressed, not where you carry them: a packager labels a box and a frogport down the chain catches it.",
+    "challenge": "Separate two goods into their own stores or catch an addressed package.",
     "keystones": [
       "create:packager",
       "create:package_frogport"
@@ -110,22 +110,33 @@
     "frogport": {
       "pillar": "store",
       "icon": "create:package_frogport",
-      "title": "Parcel post",
-      "description": "Place a Package Frogport on a chain conveyor. Packages sent to its address ride the chain and it catches them.",
+      "title": "The Right Destination",
+      "description": "Catch a parcel at a Frogport. Or put a different sample in each of two boxes. Crouch and use paper on each, then feed both by any route. Each must gain its own item. Stay within 48 blocks and keep them closed.",
       "criteria": [
         {
+          "kind": "raw",
+          "trigger": "create:frogport_builtin",
+          "say": "Catch a parcel with a Frogport"
+        },
+        {
           "kind": "hint",
-          "trigger": "place",
-          "match": "create:package_frogport",
-          "say": "Place a frogport"
+          "trigger": "exile_core:work",
+          "match": "sorted",
+          "say": "Feed two marked boxes correctly"
         }
       ],
-      "parent": "packager",
       "frame": "challenge",
       "after": [
-        "packager"
+        "gearwork_heart"
       ],
-      "required": true
+      "required": true,
+      "any": true,
+      "recipe_items": [
+        "create:package_frogport",
+        "create:packager",
+        "create:chain_conveyor",
+        "minecraft:paper"
+      ]
     },
     "pylons": {
       "pillar": "power",
@@ -382,14 +393,12 @@
         "gearwork_heart",
         "sealed_door",
         "steel",
-        "packager",
         "frogport",
-        "pylons",
+        "route_hv",
         "obsidian",
         "blast_proof",
-        "turtle",
-        "hover_pack",
-        "apparatus"
+        "route_fly",
+        "route_apparatus"
       ],
       "required": false
     },
@@ -991,57 +1000,23 @@
         "exile_frontier:first_spark/route_overhead"
       ]
     },
-    "route_packager": {
-      "pillar": "store",
-      "required": true,
-      "icon": "create:package_filter",
-      "title": "Packager",
-      "frame": "task",
-      "description": "Place a Packager on a chest or vault and have it box items from it into a package with an address on the label.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:foundry_keeper/packager",
-          "say": "Boxed and labelled"
-        }
-      ],
-      "after": [
-        "exile_frontier:first_spark/route_vault"
-      ]
-    },
     "route_frogport": {
       "pillar": "store",
       "required": true,
       "icon": "create:chain_conveyor",
-      "title": "Parcel post",
+      "title": "The Right Destination",
       "frame": "challenge",
-      "description": "Place a Package Frogport on a chain conveyor. Packages sent to its address ride the chain and it catches them.",
+      "description": "Catch a parcel at a Frogport. Or put a different sample in each of two boxes. Crouch and use paper on each, then feed both by any route. Each must gain its own item. Stay within 48 blocks and keep them closed.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:foundry_keeper/frogport",
-          "say": "Parcel post"
+          "say": "The Right Destination"
         }
       ],
-      "parent": "route_packager"
-    },
-    "route_ticker": {
-      "pillar": "store",
-      "required": true,
-      "icon": "create:redstone_requester",
-      "title": "Stock ticker",
-      "frame": "task",
-      "description": "Place a Stock Ticker on the package network. It knows what every packager can reach: order from it and the boxes are sent.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:foundry_keeper/stock_ticker",
-          "say": "What the base is short of"
-        }
-      ],
-      "parent": "route_frogport",
+      "parent": "route_steel",
       "after": [
-        "exile_frontier:first_spark/route_computer"
+        "exile_frontier:first_spark/route_vault"
       ]
     },
     "route_hv": {
@@ -1061,24 +1036,6 @@
       "parent": "route_steel",
       "after": [
         "exile_frontier:first_spark/route_overhead"
-      ]
-    },
-    "route_turtle": {
-      "pillar": "build",
-      "required": true,
-      "icon": "computercraft:computer_normal",
-      "title": "A program on legs",
-      "frame": "task",
-      "description": "Make a Turtle (a computer in a steel body with a chest) and place it. Programmed, it walks, digs, carries and sets blocks.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:foundry_keeper/turtle",
-          "say": "A program on legs"
-        }
-      ],
-      "after": [
-        "exile_frontier:first_spark/route_computer"
       ]
     },
     "route_fly": {

@@ -27,7 +27,6 @@ advancement grant @s until exile_frontier:above_the_sky/rocket
 advancement grant @s until exile_frontier:above_the_sky/orbit
 advancement grant @s until exile_frontier:above_the_sky/moon
 advancement grant @s until exile_frontier:above_the_sky/star_radar
-advancement grant @s until exile_frontier:above_the_sky/spatial
 advancement grant @s until exile_frontier:above_the_sky/factory_building
 exile trial skill all 65
 give @s minecraft:dragon_breath 4
@@ -37,10 +36,7 @@ give @s minecraft:ender_chest 1
 give @s minecraft:shulker_box 1
 give @s ars_additions:ender_source_jar 1
 give @s rocketnautics:titanium_alloy 1
-give @s rocketnautics:rocket_thruster 1
 give @s celestech:star_radar 1
-give @s ae2:spatial_storage_cell_2 1
-give @s ae2:spatial_io_port 1
 give @s exile_core:factory_controller 1
 exile boss iron_harrier trial
 tellraw @s [{"text":"Staged: ","color":"gold"},{"text":"The Iron Harrier"}]

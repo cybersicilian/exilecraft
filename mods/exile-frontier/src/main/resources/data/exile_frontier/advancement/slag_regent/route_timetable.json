@@ -5,7 +5,7 @@
       "modid": "create"
     }
   ],
-  "parent": "exile_frontier:slag_regent/route_rails",
+  "parent": "exile_frontier:slag_regent/root",
   "display": {
     "icon": {
       "id": "create:railway_casing"
@@ -35,7 +35,17 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:slag_regent/route_rails"
+          "exile_frontier:foundry_keeper/route_steel",
+          "exile_frontier:foundry_keeper/route_hv"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:slag_regent/root": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:slag_regent/root"
         ],
         "any": false
       }
@@ -47,6 +57,9 @@
     ],
     [
       "after"
+    ],
+    [
+      "after:exile_frontier:slag_regent/root"
     ]
   ]
 }

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile.compat.cosmonautics;
 
+import com.cybersicilian.exile_core.progress.WorkEvidence;
 import com.cybersicilian.exile_core.body.SicknessSources;
 import com.mojang.logging.LogUtils;
 import java.lang.invoke.MethodHandle;
@@ -54,6 +55,9 @@ public final class VacuumAir {
                     ? SicknessSources.shield(sp, SicknessSources.AIR_SUPPLIES)
                     : SicknessSources.shielded(sp, SicknessSources.AIR_SUPPLIES);
             event.setCanBreathe(air);
+            if (air && sp.tickCount % 20 == 0
+                    && sp.level().dimension().location().toString().equals("rocketnautics:deep_space"))
+                WorkEvidence.credit(sp, "orbital_air");
         } else {
             event.setCanBreathe(false);
             event.setConsumeAirAmount(0);

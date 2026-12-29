@@ -10,5 +10,4 @@ advancement grant @s from exile_frontier:first_spark/root
 advancement grant @s only exile_frontier:foundry_keeper/root
 advancement grant @s until exile_frontier:foundry_keeper/frogport
 exile trial skill all 22
-give @s create:package_frogport 1
 tellraw @s [{"text":"Staged: ","color":"gold"},{"text":"What the base is short of"}]

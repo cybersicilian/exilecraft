@@ -22,12 +22,7 @@ advancement grant @s until exile_frontier:ender_dragon/beacon
 advancement grant @s until exile_frontier:ender_dragon/geiger
 advancement grant @s until exile_frontier:ender_dragon/lead_lining
 advancement grant @s until exile_frontier:ender_dragon/essence_seeds
-advancement grant @s until exile_frontier:ender_dragon/network
-advancement grant @s until exile_frontier:ender_dragon/storage_bus
 advancement grant @s until exile_frontier:ender_dragon/autocraft
-advancement grant @s until exile_frontier:ender_dragon/requester
-advancement grant @s until exile_frontier:ender_dragon/bulk_cell
-advancement grant @s until exile_frontier:ender_dragon/cannon_interface
 advancement grant @s until exile_frontier:ender_dragon/eyes
 advancement grant @s until exile_frontier:ender_dragon/stronghold
 advancement grant @s until exile_frontier:ender_dragon/the_end
@@ -36,14 +31,6 @@ give @s minecraft:nether_star 1
 give @s minecraft:nether_star 1
 give @s exile_core:geiger_counter 1
 give @s mysticalagriculture:infusion_altar 1
-give @s ae2:controller 1
-give @s ae2:drive 1
-give @s ae2:storage_bus 1
-give @s ae2:molecular_assembler 1
-give @s create:factory_gauge 1
-give @s merequester:requester 1
-give @s ae2:item_storage_cell_4k 1
-give @s schematicenergistics:cannon_interface 1
 give @s minecraft:ender_eye 12
 execute in minecraft:the_end run tp @s 0 90 0
 effect give @s minecraft:slow_falling 30

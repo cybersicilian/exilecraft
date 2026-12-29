@@ -16,9 +16,7 @@ advancement grant @s from exile_frontier:slag_regent/root
 advancement grant @s from exile_frontier:warden/root
 advancement grant @s only exile_frontier:wither/root
 advancement grant @s until exile_frontier:wither/current
-advancement grant @s until exile_frontier:slag_regent/rails
+advancement grant @s until exile_frontier:slag_regent/timetable
 exile trial skill all 46
 give @s oritech:powered_furnace_block 1
-give @s create:track_station 2
-give @s create:controls 1
 tellraw @s [{"text":"Staged: ","color":"gold"},{"text":"Under the wire"}]

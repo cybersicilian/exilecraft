@@ -19,6 +19,4 @@ advancement grant @s only exile_frontier:ender_dragon/root
 advancement grant @s until exile_frontier:ender_dragon/autocraft
 exile trial skill all 55
 give @s minecraft:nether_star 1
-give @s ae2:molecular_assembler 1
-give @s create:factory_gauge 1
 tellraw @s [{"text":"Staged: ","color":"gold"},{"text":"Kept in stock"}]

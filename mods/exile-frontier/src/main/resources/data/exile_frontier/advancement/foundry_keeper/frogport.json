@@ -3,9 +3,13 @@
     {
       "type": "neoforge:mod_loaded",
       "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_core"
     }
   ],
-  "parent": "exile_frontier:foundry_keeper/packager",
+  "parent": "exile_frontier:foundry_keeper/root",
   "display": {
     "icon": {
       "id": "create:package_frogport"
@@ -23,10 +27,13 @@
   },
   "criteria": {
     "c0": {
+      "trigger": "create:frogport_builtin"
+    },
+    "c1": {
       "trigger": "exile_core:hint",
       "conditions": {
-        "trigger": "place",
-        "match": "create:package_frogport",
+        "trigger": "exile_core:work",
+        "match": "sorted",
         "count": 1
       }
     },
@@ -34,7 +41,7 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:foundry_keeper/packager"
+          "exile_frontier:foundry_keeper/gearwork_heart"
         ],
         "any": false
       }
@@ -42,7 +49,8 @@
   },
   "requirements": [
     [
-      "c0"
+      "c0",
+      "c1"
     ],
     [
       "after"

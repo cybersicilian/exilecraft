@@ -1,5 +1,5 @@
 {
-  "parent": "exile_frontier:hollow_star/route_residents",
+  "parent": "exile_frontier:hollow_star/route_reach_light",
   "display": {
     "icon": {
       "id": "exile_frontier:raw_prismium"
@@ -42,15 +42,6 @@
         ],
         "any": false
       }
-    },
-    "after:exile_frontier:hollow_star/route_residents": {
-      "trigger": "exile_core:earned",
-      "conditions": {
-        "advancements": [
-          "exile_frontier:hollow_star/route_residents"
-        ],
-        "any": false
-      }
     }
   },
   "requirements": [
@@ -62,9 +53,6 @@
     ],
     [
       "after:exile_frontier:hollow_star/route_reach_light"
-    ],
-    [
-      "after:exile_frontier:hollow_star/route_residents"
     ]
   ]
 }

@@ -29,6 +29,5 @@ advancement grant @s until exile_frontier:hollow_star/prism_choir
 advancement grant @s until exile_frontier:hollow_star/stellar_cannon
 advancement grant @s until exile_frontier:hollow_star/lens
 exile trial skill all 75
-give @s exile_frontier:starlit_lens 1
 summon exile_frontier:hollow_star ~4 ~ ~
 tellraw @s [{"text":"Staged: ","color":"gold"},{"text":"The Hollow Star"}]

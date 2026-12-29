@@ -1,5 +1,8 @@
 package com.cybersicilian.exile_core.mixin.compat.ae2;
 
+import com.cybersicilian.exile_core.progress.WorkEvidence;
+import com.cybersicilian.exile_core.world.CleanRooms;
+import net.minecraft.server.level.ServerLevel;
 import appeng.blockentity.misc.InscriberBlockEntity;
 import com.cybersicilian.exile_core.compat.MachineRuns;
 import org.spongepowered.asm.mixin.Mixin;
@@ -19,6 +22,10 @@ abstract class InscriberFirstRunMixin {
             ordinal = 0))
     private void exile$firstRun(CallbackInfoReturnable<?> cir) {
         InscriberBlockEntity self = (InscriberBlockEntity) (Object) this;
-        MachineRuns.ran(self, self.getTask());
+        var task = self.getTask();
+        MachineRuns.ran(self, task);
+        if (task != null && self.getLevel() instanceof ServerLevel level
+                && CleanRooms.needs(task.getResultItem(level.registryAccess())))
+            WorkEvidence.nearby(level, self.getBlockPos(), "clean_press");
     }
 }

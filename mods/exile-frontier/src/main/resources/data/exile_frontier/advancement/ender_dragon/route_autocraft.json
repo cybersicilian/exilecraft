@@ -5,7 +5,7 @@
       "modid": "ae2"
     }
   ],
-  "parent": "exile_frontier:ender_dragon/route_bulk",
+  "parent": "exile_frontier:ender_dragon/route_star",
   "display": {
     "icon": {
       "id": "ae2:pattern_provider"
@@ -35,8 +35,25 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:ender_dragon/route_network",
-          "exile_frontier:ender_dragon/route_bulk"
+          "exile_frontier:wither/route_processor"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:ender_dragon/route_star": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:ender_dragon/route_star"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:ender_dragon/route_beacon": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:ender_dragon/route_beacon"
         ],
         "any": false
       }
@@ -48,6 +65,12 @@
     ],
     [
       "after"
+    ],
+    [
+      "after:exile_frontier:ender_dragon/route_star"
+    ],
+    [
+      "after:exile_frontier:ender_dragon/route_beacon"
     ]
   ]
 }

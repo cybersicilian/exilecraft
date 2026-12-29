@@ -1,5 +1,8 @@
 package com.cybersicilian.exile_core.mixin.compat.create;
 
+import com.cybersicilian.exile_core.progress.WorkEvidence;
+import net.minecraft.core.GlobalPos;
+import org.spongepowered.asm.mixin.Unique;
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_core.progress.RailTowns;
 import com.simibubi.create.content.trains.entity.Carriage;
@@ -43,6 +46,8 @@ abstract class TrainTownRunMixin {
         return speed * (float) (1 + ExileSkills.bonus(author, "logistics.speed_trains_schedules"));
     }
 
+    @Unique private GlobalPos exile$departure;
+
     @Shadow
     public List<Carriage> carriages;
 
@@ -51,15 +56,22 @@ abstract class TrainTownRunMixin {
 
     @Inject(method = "leaveStation", at = @At("HEAD"), require = 0)
     private void exile$leaving(CallbackInfo ci) {
-        exile$call(getCurrentStation());
+        GlobalStation from = getCurrentStation();
+        exile$departure = from != null && runtime != null && runtime.getSchedule() != null && !runtime.paused
+                ? GlobalPos.of(from.getBlockEntityDimension(), from.getBlockEntityPos()) : null;
+        exile$call(from, false);
     }
 
     @Inject(method = "arriveAt", at = @At("TAIL"), require = 0)
     private void exile$arrived(GlobalStation station, CallbackInfo ci) {
-        exile$call(station);
+        boolean scheduled = exile$departure != null && station != null && runtime != null
+                && runtime.getSchedule() != null && !runtime.paused
+                && !exile$departure.equals(GlobalPos.of(station.getBlockEntityDimension(), station.getBlockEntityPos()));
+        exile$departure = null;
+        exile$call(station, scheduled);
     }
 
-    private void exile$call(GlobalStation station) {
+    private void exile$call(GlobalStation station, boolean scheduled) {
         MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
         if (station == null || server == null || !server.isSameThread()) return;
         ServerLevel level = server.getLevel(station.getBlockEntityDimension());
@@ -69,6 +81,10 @@ abstract class TrainTownRunMixin {
             carriage.forEachPresentEntity(entity -> {
                 for (Entity rider : entity.getPassengers()) if (rider instanceof ServerPlayer p) aboard.add(p);
             });
+        }
+        if (scheduled) {
+            WorkEvidence.nearby(level, station.getBlockEntityPos(), "scheduled_train");
+            for (var rider : aboard) WorkEvidence.credit(rider, "scheduled_train");
         }
         if (!aboard.isEmpty()) RailTowns.call(level, station.getBlockEntityPos(), aboard);
     }

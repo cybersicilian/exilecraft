@@ -9,7 +9,7 @@
   "signature": {
     "node": "lens",
     "type": "synthesis",
-    "challenge": "Every earlier discipline in one build: Prismium alloyed at Starfire heat from Pyrrhium coils, ground clean, and carried up the bore to the Cannon's crown.",
+    "challenge": "Bring Starfire metallurgy and clean pressing together at the Cannon. The four Reach expeditions can run in any order.",
     "keystones": [
       "exile_frontier:starlit_lens"
     ]
@@ -192,24 +192,28 @@
     "lens": {
       "pillar": "make",
       "after": [
-        "crucible_wyrm",
-        "prism_choir"
+        "cannon_frame",
+        "prismium"
       ],
       "frame": "challenge",
       "exists": [
         "exile_frontier:starlit_lens"
       ],
       "icon": "exile_frontier:starlit_lens",
-      "title": "The Cannon's Lens",
-      "description": "Alloy Prismium from the Long Noon at Starfire heat, then grind it on an inscriber in a clean room between Tensium and Fulgurium dust: the lens the Cannon's crown is missing.",
+      "title": "Bring the Crown to Focus",
+      "description": "Press Prismium between Tensium and Fulgurium dust in a clean Inscriber. Set the Starlit Lens in the frame on the Stellar Cannon’s crown. Stand within 12 blocks as it is fitted or the gun is fired.",
       "criteria": [
         {
-          "kind": "have",
-          "match": "exile_frontier:starlit_lens",
-          "say": "The Starlit Lens"
+          "kind": "hint",
+          "trigger": "exile_core:work",
+          "match": "crown_lens",
+          "say": "Witness the lens on the crown"
         }
       ],
-      "required": true
+      "required": true,
+      "recipe_items": [
+        "exile_frontier:starlit_lens"
+      ]
     },
     "landing": {
       "pillar": "move",
@@ -679,6 +683,235 @@
         }
       ]
     },
+    "frame_escapement_mill": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:index_wheel",
+      "title": "Escapement Mill Works",
+      "description": "Build the full Escapement Mill Works and hammer the Index Wheel at front centre. Grind 16 Raw Tensium into 8 Tensium Dust for the top layer of the Starlit Lens.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:worked_frame",
+          "match": "exile_core:escapement_mill_works",
+          "say": "Operate the Escapement Mill Works"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:index_wheel",
+        "minecraft:polished_blackstone",
+        "minecraft:waxed_copper_block",
+        "exile_core:steel_tiles",
+        "exile_core:cast_iron_bricks",
+        "create:metal_girder",
+        "exile_core:steel_pillar",
+        "create:brass_casing",
+        "exile_core:steel_grate",
+        "exile_core:bronze_bricks",
+        "create:shaft",
+        "create:gearbox",
+        "create:flywheel",
+        "create:cogwheel",
+        "create:large_cogwheel",
+        "exile_core:gold_bricks",
+        "exile_core:logic_gate_lamp",
+        "create:crushing_wheel",
+        "exile_frontier:raw_tensium"
+      ]
+    },
+    "frame_ember_chimney": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:draught_valve",
+      "title": "Ember Chimney",
+      "description": "Fit the Draught Valve and strike the frame with a hammer. Turn Glassmelt heat into a burst of mining speed for the Prismium dig. Use 1 × Pyrrhium Dust on the Ember Chimney to gain Haste for 5 min.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:worked_frame",
+          "match": "exile_core:ember_chimney",
+          "say": "Work the Ember Chimney"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:draught_valve",
+        "minecraft:polished_basalt",
+        "minecraft:magma_block",
+        "minecraft:red_nether_bricks",
+        "exile_core:pyrrhium_coil",
+        "exile_core:steel_grate",
+        "neovitae:bloodstone",
+        "neovitae:rune_blank",
+        "exile_core:pyrrhium_dust"
+      ]
+    },
+    "frame_storm_ground": {
+      "pillar": "power",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:earth_bus",
+      "title": "Storm Ground Works",
+      "description": "Build the full Storm Ground Works and hammer the Earthing Bar at front centre. Recover 8 Fulgurium Dust from 48 Fulgurium Wire for the lower layer of the Starlit Lens.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:worked_frame",
+          "match": "exile_core:storm_ground_works",
+          "say": "Operate the Storm Ground Works"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:earth_bus",
+        "exile_core:cut_steel",
+        "minecraft:iron_bars",
+        "minecraft:polished_deepslate",
+        "exile_core:steel_tiles",
+        "exile_core:steel_pillar",
+        "minecraft:white_stained_glass",
+        "minecraft:waxed_copper_block",
+        "minecraft:waxed_cut_copper",
+        "minecraft:lightning_rod",
+        "exile_core:resonance_coil",
+        "exile_core:copper_bricks",
+        "exile_core:lead_bricks",
+        "exile_core:steel_grate",
+        "minecraft:redstone_block",
+        "oritech:machine_core_2",
+        "exile_core:sapphire_glass",
+        "exile_core:logic_gate_lamp",
+        "exile_frontier:fulgurium_wire"
+      ]
+    },
+    "frame_prism_veil": {
+      "pillar": "explore",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:veil_prism",
+      "title": "Prism Veil Works",
+      "description": "Build the full Prism Veil Works and hammer the Veil Prism at front centre. Spend 1 Prismium Dust for 8 minutes of Invisibility. Stow visible armour before scouting the Long Noon.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:worked_frame",
+          "match": "exile_core:prism_veil_works",
+          "say": "Operate the Prism Veil Works"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:veil_prism",
+        "minecraft:smooth_quartz",
+        "minecraft:tinted_glass",
+        "ars_nouveau:sourcestone",
+        "minecraft:chiseled_quartz_block",
+        "minecraft:purpur_pillar",
+        "botania:managlass",
+        "ars_nouveau:source_gem_block",
+        "minecraft:amethyst_block",
+        "exile_core:silver_bricks",
+        "botania:alfglass",
+        "exile_core:lumen_lens",
+        "ars_nouveau:arcane_core",
+        "ars_nouveau:arcane_pedestal",
+        "botania:mana_diamond_block",
+        "exile_core:starglass",
+        "ars_nouveau:scryers_crystal",
+        "exile_core:prismium_dust"
+      ]
+    },
+    "frame_starfire_temper": {
+      "pillar": "fight",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:tempering_tuyere",
+      "title": "Starfire Temper Works",
+      "description": "Build the full Starfire Temper Works and hammer the Tempering Tuyere at front centre. Spend 4 Blaze Powder for 5 minutes of Strength before the Hollow Star’s close passes.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:worked_frame",
+          "match": "exile_core:starfire_temper_works",
+          "say": "Operate the Starfire Temper Works"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:tempering_tuyere",
+        "minecraft:obsidian",
+        "minecraft:smooth_quartz",
+        "exile_core:steel_tiles",
+        "minecraft:deepslate_tiles",
+        "minecraft:red_nether_bricks",
+        "minecraft:nether_bricks",
+        "exile_core:steel_grate",
+        "exile_core:steel_pillar",
+        "exile_core:cut_steel",
+        "exile_core:cast_iron_bricks",
+        "minecraft:magma_block",
+        "create:metal_girder",
+        "create:gearbox",
+        "create:mechanical_press",
+        "create:shaft",
+        "exile_core:resonance_coil",
+        "create:mechanical_pump",
+        "minecraft:waxed_cut_copper",
+        "create:depot",
+        "exile_core:pyrrhium_coil",
+        "minecraft:blaze_powder"
+      ]
+    },
+    "frame_cloning_vat": {
+      "pillar": "settle",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "create:content_observer",
+      "title": "Cloning Vat",
+      "description": "Supply a genome sample at the reader and keep the growth chamber clear to raise a creature far from its habitat. Assemble the plan and strike the frame with a hammer.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:formed",
+          "match": "exile_core:cloning_vat",
+          "say": "Form the Cloning Vat"
+        }
+      ],
+      "recipe_items": [
+        "create:content_observer"
+      ]
+    },
+    "frame_rift_stabilizer": {
+      "pillar": "explore",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:obsidian",
+      "title": "Rift Stabilizer",
+      "description": "Anchor a rift on its iron footing. Once the frame stands, use the stabilizer to open a path to the Reaches. Assemble the plan and strike the frame with a hammer.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:formed",
+          "match": "exile_frontier:rift_stabilizer",
+          "say": "Form the Rift Stabilizer"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:crying_obsidian"
+      ]
+    },
     "route_cores": {
       "pillar": "fight",
       "required": true,
@@ -1013,14 +1246,14 @@
       "pillar": "make",
       "required": true,
       "icon": "exile_frontier:tinted_lens",
-      "title": "The Starlit Lens",
+      "title": "Bring the Crown to Focus",
       "frame": "challenge",
-      "description": "Alloy Prismium from the Long Noon at Starfire heat, then grind it on an inscriber in a clean room between Tensium and Fulgurium dust: the lens the Cannon's crown is missing.",
+      "description": "Press Prismium between Tensium and Fulgurium dust in a clean Inscriber. Set the Starlit Lens in the frame on the Stellar Cannon’s crown. Stand within 12 blocks as it is fitted or the gun is fired.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:hollow_star/lens",
-          "say": "The Cannon's Lens"
+          "say": "Bring the Crown to Focus"
         }
       ],
       "exists": [
@@ -1112,235 +1345,6 @@
       ],
       "after": [
         "route_landing"
-      ]
-    },
-    "frame_escapement_mill": {
-      "pillar": "make",
-      "required": false,
-      "after": [
-        "root"
-      ],
-      "icon": "exile_core:index_wheel",
-      "title": "Escapement Mill Works",
-      "description": "Build the full Escapement Mill Works and hammer the Index Wheel at front centre. Grind 16 Raw Tensium into 8 Tensium Dust for the top layer of the Starlit Lens.",
-      "criteria": [
-        {
-          "kind": "hint",
-          "trigger": "exile_core:worked_frame",
-          "match": "exile_core:escapement_mill_works",
-          "say": "Operate the Escapement Mill Works"
-        }
-      ],
-      "recipe_items": [
-        "exile_core:index_wheel",
-        "minecraft:polished_blackstone",
-        "minecraft:waxed_copper_block",
-        "exile_core:steel_tiles",
-        "exile_core:cast_iron_bricks",
-        "create:metal_girder",
-        "exile_core:steel_pillar",
-        "create:brass_casing",
-        "exile_core:steel_grate",
-        "exile_core:bronze_bricks",
-        "create:shaft",
-        "create:gearbox",
-        "create:flywheel",
-        "create:cogwheel",
-        "create:large_cogwheel",
-        "exile_core:gold_bricks",
-        "exile_core:logic_gate_lamp",
-        "create:crushing_wheel",
-        "exile_frontier:raw_tensium"
-      ]
-    },
-    "frame_ember_chimney": {
-      "pillar": "make",
-      "required": false,
-      "after": [
-        "root"
-      ],
-      "icon": "exile_core:draught_valve",
-      "title": "Ember Chimney",
-      "description": "Fit the Draught Valve and strike the frame with a hammer. Turn Glassmelt heat into a burst of mining speed for the Prismium dig. Use 1 × Pyrrhium Dust on the Ember Chimney to gain Haste for 5 min.",
-      "criteria": [
-        {
-          "kind": "hint",
-          "trigger": "exile_core:worked_frame",
-          "match": "exile_core:ember_chimney",
-          "say": "Work the Ember Chimney"
-        }
-      ],
-      "recipe_items": [
-        "exile_core:draught_valve",
-        "minecraft:polished_basalt",
-        "minecraft:magma_block",
-        "minecraft:red_nether_bricks",
-        "exile_core:pyrrhium_coil",
-        "exile_core:steel_grate",
-        "neovitae:bloodstone",
-        "neovitae:rune_blank",
-        "exile_core:pyrrhium_dust"
-      ]
-    },
-    "frame_storm_ground": {
-      "pillar": "power",
-      "required": false,
-      "after": [
-        "root"
-      ],
-      "icon": "exile_core:earth_bus",
-      "title": "Storm Ground Works",
-      "description": "Build the full Storm Ground Works and hammer the Earthing Bar at front centre. Recover 8 Fulgurium Dust from 48 Fulgurium Wire for the lower layer of the Starlit Lens.",
-      "criteria": [
-        {
-          "kind": "hint",
-          "trigger": "exile_core:worked_frame",
-          "match": "exile_core:storm_ground_works",
-          "say": "Operate the Storm Ground Works"
-        }
-      ],
-      "recipe_items": [
-        "exile_core:earth_bus",
-        "exile_core:cut_steel",
-        "minecraft:iron_bars",
-        "minecraft:polished_deepslate",
-        "exile_core:steel_tiles",
-        "exile_core:steel_pillar",
-        "minecraft:white_stained_glass",
-        "minecraft:waxed_copper_block",
-        "minecraft:waxed_cut_copper",
-        "minecraft:lightning_rod",
-        "exile_core:resonance_coil",
-        "exile_core:copper_bricks",
-        "exile_core:lead_bricks",
-        "exile_core:steel_grate",
-        "minecraft:redstone_block",
-        "oritech:machine_core_2",
-        "exile_core:sapphire_glass",
-        "exile_core:logic_gate_lamp",
-        "exile_frontier:fulgurium_wire"
-      ]
-    },
-    "frame_prism_veil": {
-      "pillar": "explore",
-      "required": false,
-      "after": [
-        "root"
-      ],
-      "icon": "exile_core:veil_prism",
-      "title": "Prism Veil Works",
-      "description": "Build the full Prism Veil Works and hammer the Veil Prism at front centre. Spend 1 Prismium Dust for 8 minutes of Invisibility. Stow visible armour before scouting the Long Noon.",
-      "criteria": [
-        {
-          "kind": "hint",
-          "trigger": "exile_core:worked_frame",
-          "match": "exile_core:prism_veil_works",
-          "say": "Operate the Prism Veil Works"
-        }
-      ],
-      "recipe_items": [
-        "exile_core:veil_prism",
-        "minecraft:smooth_quartz",
-        "minecraft:tinted_glass",
-        "ars_nouveau:sourcestone",
-        "minecraft:chiseled_quartz_block",
-        "minecraft:purpur_pillar",
-        "botania:managlass",
-        "ars_nouveau:source_gem_block",
-        "minecraft:amethyst_block",
-        "exile_core:silver_bricks",
-        "botania:alfglass",
-        "exile_core:lumen_lens",
-        "ars_nouveau:arcane_core",
-        "ars_nouveau:arcane_pedestal",
-        "botania:mana_diamond_block",
-        "exile_core:starglass",
-        "ars_nouveau:scryers_crystal",
-        "exile_core:prismium_dust"
-      ]
-    },
-    "frame_starfire_temper": {
-      "pillar": "fight",
-      "required": false,
-      "after": [
-        "root"
-      ],
-      "icon": "exile_core:tempering_tuyere",
-      "title": "Starfire Temper Works",
-      "description": "Build the full Starfire Temper Works and hammer the Tempering Tuyere at front centre. Spend 4 Blaze Powder for 5 minutes of Strength before the Hollow Star’s close passes.",
-      "criteria": [
-        {
-          "kind": "hint",
-          "trigger": "exile_core:worked_frame",
-          "match": "exile_core:starfire_temper_works",
-          "say": "Operate the Starfire Temper Works"
-        }
-      ],
-      "recipe_items": [
-        "exile_core:tempering_tuyere",
-        "minecraft:obsidian",
-        "minecraft:smooth_quartz",
-        "exile_core:steel_tiles",
-        "minecraft:deepslate_tiles",
-        "minecraft:red_nether_bricks",
-        "minecraft:nether_bricks",
-        "exile_core:steel_grate",
-        "exile_core:steel_pillar",
-        "exile_core:cut_steel",
-        "exile_core:cast_iron_bricks",
-        "minecraft:magma_block",
-        "create:metal_girder",
-        "create:gearbox",
-        "create:mechanical_press",
-        "create:shaft",
-        "exile_core:resonance_coil",
-        "create:mechanical_pump",
-        "minecraft:waxed_cut_copper",
-        "create:depot",
-        "exile_core:pyrrhium_coil",
-        "minecraft:blaze_powder"
-      ]
-    },
-    "frame_cloning_vat": {
-      "pillar": "settle",
-      "required": false,
-      "after": [
-        "root"
-      ],
-      "icon": "create:content_observer",
-      "title": "Cloning Vat",
-      "description": "Supply a genome sample at the reader and keep the growth chamber clear to raise a creature far from its habitat. Assemble the plan and strike the frame with a hammer.",
-      "criteria": [
-        {
-          "kind": "hint",
-          "trigger": "exile_core:formed",
-          "match": "exile_core:cloning_vat",
-          "say": "Form the Cloning Vat"
-        }
-      ],
-      "recipe_items": [
-        "create:content_observer"
-      ]
-    },
-    "frame_rift_stabilizer": {
-      "pillar": "explore",
-      "required": false,
-      "after": [
-        "root"
-      ],
-      "icon": "minecraft:obsidian",
-      "title": "Rift Stabilizer",
-      "description": "Anchor a rift on its iron footing. Once the frame stands, use the stabilizer to open a path to the Reaches. Assemble the plan and strike the frame with a hammer.",
-      "criteria": [
-        {
-          "kind": "hint",
-          "trigger": "exile_core:formed",
-          "match": "exile_frontier:rift_stabilizer",
-          "say": "Form the Rift Stabilizer"
-        }
-      ],
-      "recipe_items": [
-        "minecraft:crying_obsidian"
       ]
     }
   }

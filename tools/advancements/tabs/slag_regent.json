@@ -1,18 +1,18 @@
 {
+  "gaps": {
+    "settle": "The Commons tab records a train run between two towns. The same run earns A Working Line here."
+  },
   "tab": "slag_regent",
   "mod": "exile_frontier",
   "act": 5,
   "title": "Heat and Storm",
-  "description": "Go down to the Nether, build a foundry for cobalt and netherite, run trains on a timetable, and kill the Slag Regent and the Gale Orrery.",
+  "description": "Build a foundry, run a railway, explore the Nether and defeat the Slag Regent and the Gale Orrery.",
   "icon": "exile_frontier:forge_pillar",
   "background": "exile_core:textures/gui/advancements/backgrounds/slag_regent.png",
-  "gaps": {
-    "settle": "Rail-linked towns are wired (#29): Commons reports no link to the player, so the only evidence is the two stations `rails` already reads. The Commons tab's rail_town records it."
-  },
   "signature": {
     "node": "timetable",
     "type": "coordination",
-    "challenge": "Machines share a line: trains run their own schedules, and signals keep two of them from meeting on one track.",
+    "challenge": "Keep a train running between stops or link two towns by rail.",
     "keystones": [
       "create:track",
       "create:track_station",
@@ -310,28 +310,36 @@
     },
     "timetable": {
       "pillar": "store",
-      "parent": "rails",
+      "parent": "scorchsteel",
       "icon": "create:schedule",
-      "title": "On a timetable",
-      "description": "Give a train a Schedule: it loads at one station, unloads at the next and comes back. Two trains on one line need train signals.",
+      "title": "A Working Line",
+      "description": "Send a scheduled train between different stations. Ride along or stand within 12 blocks of the destination. You can also drive a train between two towns and call at both stations.",
       "criteria": [
         {
-          "kind": "have",
-          "match": "create:schedule",
-          "say": "A train schedule"
+          "kind": "hint",
+          "trigger": "exile_core:work",
+          "match": "scheduled_train",
+          "say": "Witness a scheduled arrival"
         },
         {
           "kind": "hint",
-          "trigger": "place",
-          "match": "create:track_signal",
-          "say": "Place a train signal"
+          "trigger": "exile_core:rail_between_towns",
+          "say": "Ride between two towns"
         }
       ],
       "frame": "challenge",
       "after": [
-        "rails"
+        "scorchsteel"
       ],
-      "required": true
+      "required": true,
+      "any": true,
+      "recipe_items": [
+        "create:track",
+        "create:track_station",
+        "create:controls",
+        "create:schedule",
+        "create:track_signal"
+      ]
     },
     "servant": {
       "pillar": "magic",
@@ -400,7 +408,6 @@
         "scorchsteel",
         "nether",
         "foundry",
-        "rails",
         "far_cuisine",
         "blazing",
         "fireproof",
@@ -447,7 +454,6 @@
         "scorchsteel",
         "nether",
         "foundry",
-        "rails",
         "far_cuisine",
         "blazing",
         "fireproof",
@@ -1190,56 +1196,24 @@
       ],
       "parent": "route_naga"
     },
-    "route_rails": {
-      "pillar": "move",
+    "route_timetable": {
+      "pillar": "store",
       "required": true,
-      "icon": "create:track",
-      "title": "Running a line",
-      "frame": "task",
-      "description": "Lay track between two Train Stations, build a train round a set of Train Controls, and ride it.",
+      "icon": "create:railway_casing",
+      "title": "A Working Line",
+      "frame": "challenge",
+      "description": "Send a scheduled train between different stations. Ride along or stand within 12 blocks of the destination. You can also drive a train between two towns and call at both stations.",
       "criteria": [
         {
           "kind": "advancement",
-          "match": "exile_frontier:slag_regent/rails",
-          "say": "Running a line"
+          "match": "exile_frontier:slag_regent/timetable",
+          "say": "A Working Line"
         }
       ],
       "after": [
         "exile_frontier:foundry_keeper/route_steel",
         "exile_frontier:foundry_keeper/route_hv"
       ]
-    },
-    "route_timetable": {
-      "pillar": "store",
-      "required": true,
-      "icon": "create:railway_casing",
-      "title": "On a timetable",
-      "frame": "challenge",
-      "description": "Give a train a Schedule: it loads at one station, unloads at the next and comes back. Two trains on one line need train signals.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:slag_regent/timetable",
-          "say": "On a timetable"
-        }
-      ],
-      "parent": "route_rails"
-    },
-    "route_rail_town": {
-      "pillar": "make",
-      "required": true,
-      "icon": "create:track_signal",
-      "title": "Link two towns by rail",
-      "frame": "task",
-      "description": "Place train stations in two towns and ride a train from one town's station to the other's.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_commons:commons/rail_town",
-          "say": "Towns by rail"
-        }
-      ],
-      "parent": "route_timetable"
     },
     "route_cobalt_up": {
       "pillar": "make",

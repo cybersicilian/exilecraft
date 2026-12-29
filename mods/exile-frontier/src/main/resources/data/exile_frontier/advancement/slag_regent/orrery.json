@@ -50,15 +50,6 @@
         "any": false
       }
     },
-    "after:exile_frontier:slag_regent/rails": {
-      "trigger": "exile_core:earned",
-      "conditions": {
-        "advancements": [
-          "exile_frontier:slag_regent/rails"
-        ],
-        "any": false
-      }
-    },
     "after:exile_frontier:slag_regent/far_cuisine": {
       "trigger": "exile_core:earned",
       "conditions": {
@@ -144,9 +135,6 @@
     ],
     [
       "after:exile_frontier:slag_regent/foundry"
-    ],
-    [
-      "after:exile_frontier:slag_regent/rails"
     ],
     [
       "after:exile_frontier:slag_regent/far_cuisine"

@@ -72,7 +72,10 @@ public class CannonFrameBlock extends Block {
             stack.consume(1, player);
             server.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 1.5F, 0.7F);
             Cue.done(server, pos);
-            ExileHints.fire(sp, CannonChargers.HINT, "lens");
+            if (CannonChargers.inCannon(server, pos)) {
+                ExileHints.fire(sp, CannonChargers.HINT, "lens");
+                com.cybersicilian.exile_core.progress.WorkEvidence.nearby(server, pos, "crown_lens");
+            }
         }
         return ItemInteractionResult.sidedSuccess(level.isClientSide);
     }
@@ -80,6 +83,8 @@ public class CannonFrameBlock extends Block {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level instanceof ServerLevel server && player instanceof ServerPlayer sp) {
+            if (state.getValue(LENS) && CannonChargers.inCannon(server, pos))
+                com.cybersicilian.exile_core.progress.WorkEvidence.nearby(server, pos, "crown_lens");
             CannonShot.tryFire(server, pos, state.getValue(LENS), sp);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);

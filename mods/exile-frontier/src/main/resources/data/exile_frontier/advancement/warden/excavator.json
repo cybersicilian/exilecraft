@@ -2,10 +2,14 @@
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",
+      "modid": "exile_core"
+    },
+    {
+      "type": "neoforge:mod_loaded",
       "modid": "immersiveengineering"
     }
   ],
-  "parent": "exile_frontier:warden/core_sample",
+  "parent": "exile_frontier:warden/cinderite",
   "display": {
     "icon": {
       "id": "immersiveengineering:bucket_wheel"
@@ -23,9 +27,18 @@
   },
   "criteria": {
     "c0": {
-      "trigger": "exile_core:holding",
+      "trigger": "exile_core:hint",
       "conditions": {
-        "match": "immersiveengineering:bucket_wheel",
+        "trigger": "exile_core:work",
+        "match": "vein",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "exile_core:work",
+        "match": "excavated",
         "count": 1
       }
     },
@@ -33,7 +46,7 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:warden/core_sample"
+          "exile_frontier:warden/cinderite"
         ],
         "any": false
       }
@@ -41,7 +54,8 @@
   },
   "requirements": [
     [
-      "c0"
+      "c0",
+      "c1"
     ],
     [
       "after"

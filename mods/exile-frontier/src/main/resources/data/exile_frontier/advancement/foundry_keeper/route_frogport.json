@@ -5,7 +5,7 @@
       "modid": "create"
     }
   ],
-  "parent": "exile_frontier:foundry_keeper/route_packager",
+  "parent": "exile_frontier:foundry_keeper/root",
   "display": {
     "icon": {
       "id": "create:chain_conveyor"
@@ -35,7 +35,16 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:foundry_keeper/route_packager"
+          "exile_frontier:first_spark/route_vault"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:foundry_keeper/route_steel": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:foundry_keeper/route_steel"
         ],
         "any": false
       }
@@ -47,6 +56,9 @@
     ],
     [
       "after"
+    ],
+    [
+      "after:exile_frontier:foundry_keeper/route_steel"
     ]
   ]
 }

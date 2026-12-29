@@ -5,7 +5,7 @@
       "modid": "celestech"
     }
   ],
-  "parent": "exile_frontier:above_the_sky/route_seal",
+  "parent": "exile_frontier:above_the_sky/route_shipyard",
   "display": {
     "icon": {
       "id": "celestech:detection_array"

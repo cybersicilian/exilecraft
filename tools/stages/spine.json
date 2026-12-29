@@ -1179,34 +1179,14 @@
     "icon": "exile_core:factory_wall"
    },
    {
-    "id": "packager",
-    "title": "Packager",
-    "ways": [
-     {
-      "ref": "foundry_keeper/packager"
-     }
-    ],
-    "icon": "create:package_filter"
-   },
-   {
     "id": "frogport",
-    "title": "Parcel post (signature)",
+    "title": "The Right Destination (signature)",
     "ways": [
      {
       "ref": "foundry_keeper/frogport"
      }
     ],
     "icon": "create:chain_conveyor"
-   },
-   {
-    "id": "ticker",
-    "title": "Stock ticker",
-    "ways": [
-     {
-      "ref": "foundry_keeper/stock_ticker"
-     }
-    ],
-    "icon": "create:redstone_requester"
    },
    {
     "id": "hv",
@@ -1221,16 +1201,6 @@
     ],
     "description": "Place a transformer to step up voltage before a long wire run. Put a pylon foot under the line to complete the overhead route as well.",
     "icon": "light_bulb_addon_create_crafts_and__addions:transformer_box"
-   },
-   {
-    "id": "turtle",
-    "title": "A program on legs",
-    "ways": [
-     {
-      "ref": "foundry_keeper/turtle"
-     }
-    ],
-    "icon": "computercraft:computer_normal"
    },
    {
     "id": "fly",
@@ -1579,34 +1549,14 @@
     "icon": "twilightforest:lich_banner_pattern"
    },
    {
-    "id": "rails",
-    "title": "Running a line",
-    "ways": [
-     {
-      "ref": "slag_regent/rails"
-     }
-    ],
-    "icon": "create:track"
-   },
-   {
     "id": "timetable",
-    "title": "On a timetable (signature)",
+    "title": "A Working Line (signature)",
     "ways": [
      {
       "ref": "slag_regent/timetable"
      }
     ],
     "icon": "create:railway_casing"
-   },
-   {
-    "id": "rail_town",
-    "title": "Link two towns by rail",
-    "ways": [
-     {
-      "ref": "commons/rail_town"
-     }
-    ],
-    "icon": "create:track_signal"
    },
    {
     "id": "cobalt_up",
@@ -1680,28 +1630,8 @@
     "icon": "minecraft:wind_charge"
    },
    {
-    "id": "sample",
-    "title": "A core sample",
-    "ways": [
-     {
-      "ref": "warden/core_sample"
-     }
-    ],
-    "icon": "immersiveengineering:sample_drill"
-   },
-   {
-    "id": "richness",
-    "title": "How much is down there",
-    "ways": [
-     {
-      "ref": "warden/rich_ground"
-     }
-    ],
-    "icon": "satiscraftory:miner_mk1"
-   },
-   {
     "id": "excavator",
-    "title": "The bucket wheel (signature)",
+    "title": "Strike a Seam (signature)",
     "ways": [
      {
       "ref": "warden/excavator"
@@ -2027,26 +1957,6 @@
     "icon": "createdieselgenerators:engine_piston"
    },
    {
-    "id": "asphalt",
-    "title": "A paved road",
-    "ways": [
-     {
-      "ref": "wither/asphalt"
-     }
-    ],
-    "icon": "createdieselgenerators:sheet_metal_panel"
-   },
-   {
-    "id": "catenary",
-    "title": "Under the wire",
-    "ways": [
-     {
-      "ref": "wither/catenary"
-     }
-    ],
-    "icon": "pantographsandwires:wire_coil"
-   },
-   {
     "id": "laser",
     "title": "Power as light",
     "ways": [
@@ -2078,7 +1988,7 @@
    },
    {
     "id": "processor",
-    "title": "Printed in a clean room (signature)",
+    "title": "Clean Production (signature)",
     "ways": [
      {
       "ref": "wither/processor"
@@ -2249,64 +2159,14 @@
     "icon": "chemlib:lead_metal_block"
    },
    {
-    "id": "network",
-    "title": "The ME network",
-    "ways": [
-     {
-      "ref": "ender_dragon/network"
-     }
-    ],
-    "icon": "ae2:controller"
-   },
-   {
-    "id": "bus",
-    "title": "Every store, one index",
-    "ways": [
-     {
-      "ref": "ender_dragon/storage_bus"
-     }
-    ],
-    "icon": "ae2:terminal"
-   },
-   {
-    "id": "bulk",
-    "title": "Make a storage cell for blocks",
-    "ways": [
-     {
-      "ref": "ender_dragon/bulk_cell"
-     }
-    ],
-    "icon": "ae2:cell_component_4k"
-   },
-   {
     "id": "autocraft",
-    "title": "Made to order (signature)",
+    "title": "Replace What You Use (signature)",
     "ways": [
      {
       "ref": "ender_dragon/autocraft"
      }
     ],
     "icon": "ae2:pattern_provider"
-   },
-   {
-    "id": "requester",
-    "title": "Kept in stock",
-    "ways": [
-     {
-      "ref": "ender_dragon/requester"
-     }
-    ],
-    "icon": "merequester:requester_terminal"
-   },
-   {
-    "id": "printer",
-    "title": "Printed from the network",
-    "ways": [
-     {
-      "ref": "ender_dragon/cannon_interface"
-     }
-    ],
-    "icon": "schematicenergistics:display_base"
    },
    {
     "id": "uranium",
@@ -2506,28 +2366,8 @@
     ]
    },
    {
-    "id": "implant",
-    "title": "An implant",
-    "ways": [
-     {
-      "ref": "above_the_sky/implant"
-     }
-    ],
-    "icon": "celestech:advanced_neural_visor"
-   },
-   {
-    "id": "seal",
-    "title": "The hermetic seal",
-    "ways": [
-     {
-      "ref": "above_the_sky/hermetic_seal"
-     }
-    ],
-    "icon": "celestech:insulation_chip"
-   },
-   {
     "id": "rocket",
-    "title": "A crewed rocket (signature)",
+    "title": "Air in the Void (signature)",
     "ways": [
      {
       "ref": "above_the_sky/rocket"
@@ -2554,16 +2394,6 @@
      }
     ],
     "icon": "celestech:detection_array"
-   },
-   {
-    "id": "spatial",
-    "title": "A room in a cell",
-    "ways": [
-     {
-      "ref": "above_the_sky/spatial"
-     }
-    ],
-    "icon": "ae2:spatial_io_port"
    },
    {
     "id": "moon",
@@ -2870,7 +2700,7 @@
    },
    {
     "id": "lens",
-    "title": "The Starlit Lens (signature)",
+    "title": "Bring the Crown to Focus (signature)",
     "ways": [
      {
       "ref": "hollow_star/lens"

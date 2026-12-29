@@ -49,6 +49,54 @@ class WorkTests(unittest.TestCase):
                             (LAND + 'harvest', 'exile_core:in_season')]:
             self.assertEqual(event, self.advs[step]['criteria']['c0']['conditions']['trigger'])
 
+    def test_late_outcomes_have_independent_witnesses(self):
+        for name, choices in {
+            'foundry_keeper/frogport': {'sorted', 'create:frogport_builtin'},
+            'slag_regent/timetable': {'scheduled_train', 'exile_core:rail_between_towns'},
+            'warden/excavator': {'vein', 'excavated'},
+            'wither/processor': {'clean_press'},
+            'ender_dragon/autocraft': {'restocked', 'create:factory_gauge_builtin'},
+            'above_the_sky/rocket': {'orbital_air'},
+            'hollow_star/lens': {'crown_lens'},
+        }.items():
+            step = self.advs['exile_frontier:' + name]
+            direct = {k: c for k, c in step['criteria'].items() if c['trigger'] != EARNED}
+            self.assertIn(list(direct), step['requirements'], name)
+            def event(c):
+                if c['trigger'] != 'exile_core:hint':
+                    return c['trigger']
+                cond = c['conditions']
+                return cond.get('match', cond['trigger'])
+            self.assertEqual(choices, set(map(event, direct.values())), name)
+
+    def test_no_equipment_backdoors_on_late_routes(self):
+        # A boss, a later act or an automatic parent link must not make an optional build compulsory.
+        from walk import Player
+        removed = {
+            'foundry_keeper': 'packager stock_ticker turtle',
+            'slag_regent': 'rails',
+            'warden': 'core_sample rich_ground',
+            'wither': 'asphalt catenary',
+            'ender_dragon': 'network storage_bus bulk_cell requester cannon_interface',
+            'above_the_sky': 'implant hermetic_seal spatial',
+        }
+        skip = {'exile_frontier:' + t + '/' + n for t, names in removed.items() for n in names.split()}
+        skip.add('exile_commons:commons/rail_town')
+        self.assertTrue(skip <= self.advs.keys())
+        # walk.load reads first-party tabs only. Model Create's real requirement as present
+        # and unearned, because missing third-party advancements are intentionally waived.
+        advs = dict(self.advs)
+        advs['create:packager'] = {'criteria': {'0': {'trigger': 'create:packager_builtin'}}}
+        skip.add('create:packager')
+        player = Player(advs, self.tabs)
+        for key in advs.keys() - skip:
+            player.award_own(key)
+        player.settle()
+        for tab in self.tabs:
+            missing = [k for k in tab['required'] if not player.has(k)]
+            self.assertFalse(missing, (tab['id'], missing))
+        self.assertEqual([], [k for k in skip if player.has(k)])
+
     def test_machine_locks_survive_the_switch_to_work(self):
         root = ROOT / 'mods/exile-core/src/main/resources/data/exile_core/exile/step_locks'
         locks = {lock['key']: lock for path in root.glob('*.json') for lock in json.loads(path.read_text())['locks']}

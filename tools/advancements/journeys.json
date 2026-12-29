@@ -35,7 +35,7 @@
   },
   "foundry_keeper": {
     "route": [
-      ["steel", "packager", "frogport", "ticker", "turtle"],
+      ["steel", "frogport"],
       ["superheat_press", "armour"], ["hardened", "foundry"],
       ["fly", "foundry"], ["gatling", "call"]
     ],
@@ -45,7 +45,7 @@
     "route": [
       ["under_food", "froststeel", "utherium", "catacombs", "nether"],
       ["nether_food", "fireproof", "blaze", "fortress"],
-      ["manyullyn", "cobalt_up", "kindled"], ["rail_town", "regent"],
+      ["manyullyn", "cobalt_up", "kindled"], ["timetable", "regent"],
       ["regent", "lens", "orrery"]
     ],
     "side": [["rails", "handcar", "fuel_tank"], ["tf_lich", "minoshroom", "hydra"]]
@@ -67,7 +67,7 @@
   },
   "ender_dragon": {
     "route": [
-      ["beacon", "network", "bus", "bulk", "autocraft", "requester", "printer"],
+      ["beacon", "autocraft"],
       ["starsteel", "geiger", "lining", "uranium", "reactor", "cell", "airship", "eyes"],
       ["archmage", "gate"]
     ],
@@ -75,7 +75,7 @@
   },
   "above_the_sky": {
     "route": [
-      ["outer", "shulker", "enderite", "titanium", "shipyard", "implant"],
+      ["outer", "shulker", "enderite", "titanium", "shipyard"],
       ["radar", "moon", "moon_home", "carbide", "drill", "factory"],
       ["ward", "leviathan"], ["factory", "foreman"], ["leviathan", "crews"], ["foreman", "crews"], ["crews", "lure"]
     ],
@@ -84,7 +84,7 @@
   "hollow_star": {
     "route": [
       ["cores", "lodestar", "cannon", "frame", "coil", "stabilizer"],
-      ["residents", "prismium", "lens", "fire", "star"]
+      ["prismium", "lens", "fire", "star"], ["residents", "chargers"]
     ],
     "side": [["hollow_star", "archon", "recurrence"]]
   }

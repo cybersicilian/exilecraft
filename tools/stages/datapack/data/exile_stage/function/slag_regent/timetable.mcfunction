@@ -1,4 +1,4 @@
-# On a timetable (exile_frontier:slag_regent/timetable), act 5
+# A Working Line (exile_frontier:slag_regent/timetable), act 5
 gamemode survival @s
 exile flag set boss/tolling_ring
 exile flag set boss/splinter_matriarch
@@ -10,9 +10,9 @@ advancement grant @s from exile_frontier:shards_and_steam/root
 advancement grant @s from exile_frontier:first_spark/root
 advancement grant @s from exile_frontier:foundry_keeper/root
 advancement grant @s only exile_frontier:slag_regent/root
-advancement grant @s until exile_frontier:slag_regent/rails
-advancement grant @s until exile_frontier:slag_regent/rails
+advancement grant @s until exile_frontier:slag_regent/scorchsteel
+advancement grant @s until exile_frontier:slag_regent/scorchsteel
 exile trial skill all 30
-give @s create:track_station 2
-give @s create:controls 1
-tellraw @s [{"text":"Staged: ","color":"gold"},{"text":"On a timetable"}]
+give @s exile_frontier:keepers_crucible 1
+give @s exile_frontier:scorchsteel_ingot 1
+tellraw @s [{"text":"Staged: ","color":"gold"},{"text":"A Working Line"}]

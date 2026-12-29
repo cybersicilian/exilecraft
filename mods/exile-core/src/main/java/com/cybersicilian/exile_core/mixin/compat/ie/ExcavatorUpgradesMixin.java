@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.mixin.compat.ie;
 
+import com.cybersicilian.exile_core.progress.WorkEvidence;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.env.IMultiblockContext;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.registry.MultiblockBlockEntityMaster;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.logic.BucketWheelLogic;
@@ -40,6 +41,13 @@ abstract class ExcavatorUpgradesMixin {
         exile$stats = ctx.getLevel().getRawLevel() instanceof ServerLevel level
                 ? IeUpgrades.read(ctx.getState(), level, ctx.getLevel(), 3, 3, 6, IeUpgrades.EXCAVATOR_ACT)
                 : UpgradeStats.NONE;
+    }
+
+    /** A nonempty bucket has discharged into the output or dropped its load. */
+    @Inject(method = "tickServer", at = @At(value = "INVOKE", shift = At.Shift.AFTER,
+            target = "Lblusunrize/immersiveengineering/common/util/DroppingMultiblockOutput;insertOrDrop(Lnet/minecraft/world/item/ItemStack;Lblusunrize/immersiveengineering/api/multiblocks/blocks/env/IMultiblockLevel;)V"))
+    private void exile$extracted(IMultiblockContext<ExcavatorLogic.State> ctx, CallbackInfo ci) {
+        WorkEvidence.nearby(ctx.getLevel().getRawLevel(), ctx.getLevel().getAbsoluteOrigin(), "excavated");
     }
 
     /** The power a tick draws, under efficiency (both IE's check and its draw). */

@@ -3,9 +3,13 @@
     {
       "type": "neoforge:mod_loaded",
       "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_core"
     }
   ],
-  "parent": "exile_frontier:slag_regent/rails",
+  "parent": "exile_frontier:slag_regent/scorchsteel",
   "display": {
     "icon": {
       "id": "create:schedule"
@@ -23,17 +27,17 @@
   },
   "criteria": {
     "c0": {
-      "trigger": "exile_core:holding",
+      "trigger": "exile_core:hint",
       "conditions": {
-        "match": "create:schedule",
+        "trigger": "exile_core:work",
+        "match": "scheduled_train",
         "count": 1
       }
     },
     "c1": {
       "trigger": "exile_core:hint",
       "conditions": {
-        "trigger": "place",
-        "match": "create:track_signal",
+        "trigger": "exile_core:rail_between_towns",
         "count": 1
       }
     },
@@ -41,7 +45,7 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:slag_regent/rails"
+          "exile_frontier:slag_regent/scorchsteel"
         ],
         "any": false
       }
@@ -49,9 +53,7 @@
   },
   "requirements": [
     [
-      "c0"
-    ],
-    [
+      "c0",
       "c1"
     ],
     [

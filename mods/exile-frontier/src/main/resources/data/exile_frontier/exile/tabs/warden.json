@@ -4,8 +4,6 @@
   "nodes": [
     "exile_frontier:warden/route_cinderite",
     "exile_frontier:warden/route_gimbal",
-    "exile_frontier:warden/route_sample",
-    "exile_frontier:warden/route_richness",
     "exile_frontier:warden/route_excavator",
     "exile_frontier:warden/route_aether",
     "exile_frontier:warden/route_ambrosium",
@@ -73,8 +71,6 @@
     "exile_frontier:warden/excavator",
     "exile_frontier:warden/route_cinderite",
     "exile_frontier:warden/route_gimbal",
-    "exile_frontier:warden/route_sample",
-    "exile_frontier:warden/route_richness",
     "exile_frontier:warden/route_excavator",
     "exile_frontier:warden/route_aether",
     "exile_frontier:warden/route_ambrosium",

@@ -41,7 +41,7 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:slag_regent/rails"
+          "exile_frontier:slag_regent/timetable"
         ],
         "any": false
       }

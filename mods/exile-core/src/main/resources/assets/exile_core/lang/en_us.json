@@ -1,4 +1,12 @@
 {
+  "exile_core.trial.reset": "Test stopped. Mark both stores again with paper.",
+  "exile_core.trial.large": "Choose a smaller store with up to 128 slots.",
+  "exile_core.trial.single": "Leave just one kind of item inside, then mark the store with paper.",
+  "exile_core.trial.first": "First store marked. Mark a second store holding a different item.",
+  "exile_core.trial.different": "Choose a different item for the second store.",
+  "exile_core.trial.sort": "Keep both stores closed. Deliver more of each sample to its own store.",
+  "exile_core.trial.supply": "Draw parts from the first store for half a second, refill it and add goods to the second.",
+  "exile_core.trial.drawn": "Supply fell. Restore it and add goods to the second store.",
   "exile_core.medicine.study": "Study or prepare this plant to learn more.",
   "exile_core.medicine.rot": "Rotten ingredients cannot be used.",
   "exile_core.medicine.specialist": "Toxic · Alchemy 10 to brew · 4 load",

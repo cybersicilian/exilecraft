@@ -3,13 +3,13 @@
   "mod": "exile_frontier",
   "act": 6,
   "title": "The Warden",
-  "description": "Reach the Deep Dark and its ancient cities, go up into the Aether, sink a bucket-wheel excavator, and kill the Warden.",
+  "description": "Find a productive seam, climb into the Aether and descend to face the Warden in the Deep Dark.",
   "icon": "minecraft:silence_armor_trim_smithing_template",
   "background": "exile_core:textures/gui/advancements/backgrounds/warden.png",
   "signature": {
     "node": "excavator",
     "type": "prospecting",
-    "challenge": "Find what you can't see before you commit: a core sample reads the vein under your feet, then the bucket wheel works it dry.",
+    "challenge": "Choose where to dig. Read the surface, survey the ground or let an excavator prove a deposit.",
     "keystones": [
       "immersiveengineering:sample_drill",
       "immersiveengineering:coresample",
@@ -336,22 +336,35 @@
     },
     "excavator": {
       "pillar": "make",
-      "parent": "core_sample",
+      "parent": "cinderite",
       "frame": "challenge",
       "icon": "immersiveengineering:bucket_wheel",
-      "title": "The bucket wheel",
-      "description": "Build an Excavator with a Bucket Wheel over the vein a core sample found. It digs until the vein runs dry.",
+      "title": "Strike a Seam",
+      "description": "Mine an ore block touching at least two more of the same ore by their faces. Follow surface signs, use a scanner or dig a test shaft. Or stand within 12 blocks of an excavator as it unloads a bucket.",
       "criteria": [
         {
-          "kind": "have",
-          "match": "immersiveengineering:bucket_wheel",
-          "say": "A bucket wheel"
+          "kind": "hint",
+          "trigger": "exile_core:work",
+          "match": "vein",
+          "say": "Mine the heart of an ore cluster"
+        },
+        {
+          "kind": "hint",
+          "trigger": "exile_core:work",
+          "match": "excavated",
+          "say": "See an excavator discharge a bucket"
         }
       ],
       "after": [
-        "core_sample"
+        "cinderite"
       ],
-      "required": true
+      "required": true,
+      "any": true,
+      "recipe_items": [
+        "immersiveengineering:sample_drill",
+        "satiscraftory:resource_scanner",
+        "immersiveengineering:bucket_wheel"
+      ]
     },
     "delver_home": {
       "pillar": "settle",
@@ -426,13 +439,12 @@
         "tuning_bell",
         "soundproof",
         "eldritch",
-        "echo_shelf",
+        "route_shelf",
         "aether",
         "icestone_room",
         "ambrosium",
         "skyroot",
         "zanite",
-        "core_sample",
         "excavator"
       ],
       "required": false
@@ -738,53 +750,21 @@
         "exile_frontier:slag_regent/route_orrery"
       ]
     },
-    "route_sample": {
-      "pillar": "make",
-      "required": true,
-      "icon": "immersiveengineering:sample_drill",
-      "title": "A core sample",
-      "frame": "task",
-      "description": "Use a Core Sample Drill to pull up a core sample. It says which mineral vein lies under the chunk before you dig.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:warden/core_sample",
-          "say": "A core of the ground"
-        }
-      ],
-      "parent": "route_cinderite"
-    },
-    "route_richness": {
-      "pillar": "explore",
-      "required": true,
-      "icon": "satiscraftory:miner_mk1",
-      "title": "How much is down there",
-      "frame": "task",
-      "description": "Reach Mining level 45. Obtain a Resource Scanner. Mine ore or prospect for deposits to train Mining. The scanner shows the size and location of a deposit.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:warden/rich_ground",
-          "say": "How much is down there"
-        }
-      ],
-      "parent": "route_sample"
-    },
     "route_excavator": {
       "pillar": "make",
       "required": true,
       "icon": "immersiveengineering:excavator",
-      "title": "The bucket wheel",
+      "title": "Strike a Seam",
       "frame": "challenge",
-      "description": "Build an Excavator with a Bucket Wheel over the vein a core sample found. It digs until the vein runs dry.",
+      "description": "Mine an ore block touching at least two more of the same ore by their faces. Follow surface signs, use a scanner or dig a test shaft. Or stand within 12 blocks of an excavator as it unloads a bucket.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:warden/excavator",
-          "say": "The bucket wheel"
+          "say": "Strike a Seam"
         }
       ],
-      "parent": "route_richness",
+      "parent": "route_cinderite",
       "after": [
         "exile_frontier:slag_regent/route_cobalt_up"
       ]

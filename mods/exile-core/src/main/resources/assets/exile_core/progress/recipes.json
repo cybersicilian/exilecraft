@@ -1528,9 +1528,6 @@
   "exile_frontier:above_the_sky/route_factory": [
     "exile_core:factory_controller"
   ],
-  "exile_frontier:above_the_sky/route_implant": [
-    "celestech:implant_table"
-  ],
   "exile_frontier:above_the_sky/route_jar": [
     "ars_additions:ender_source_jar"
   ],
@@ -1546,11 +1543,6 @@
   "exile_frontier:above_the_sky/route_rocket": [
     "rocketnautics:rocket_thruster"
   ],
-  "exile_frontier:above_the_sky/route_seal": [
-    "celestech:implante_sellado_hermetico_1",
-    "celestech:implante_sellado_hermetico_2",
-    "celestech:implante_sellado_hermetico_3"
-  ],
   "exile_frontier:above_the_sky/route_selenarch": [
     "exile_frontier:lodestar"
   ],
@@ -1560,10 +1552,6 @@
   ],
   "exile_frontier:above_the_sky/route_shulker": [
     "minecraft:shulker_box"
-  ],
-  "exile_frontier:above_the_sky/route_spatial": [
-    "ae2:spatial_storage_cell_2",
-    "ae2:spatial_io_port"
   ],
   "exile_frontier:above_the_sky/route_titanium": [
     "rocketnautics:titanium_alloy"
@@ -1598,7 +1586,9 @@
     "oritech:atomic_forge_block"
   ],
   "exile_frontier:ender_dragon/autocraft": [
+    "minecraft:paper",
     "ae2:molecular_assembler",
+    "ae2:pattern_provider",
     "create:factory_gauge"
   ],
   "exile_frontier:ender_dragon/battery": [
@@ -1727,18 +1717,13 @@
     "irons_spellbooks:netherite_spell_book"
   ],
   "exile_frontier:ender_dragon/route_autocraft": [
+    "minecraft:paper",
     "ae2:molecular_assembler",
+    "ae2:pattern_provider",
     "create:factory_gauge"
   ],
   "exile_frontier:ender_dragon/route_beacon": [
     "exile_core:heartblood_altar"
-  ],
-  "exile_frontier:ender_dragon/route_bulk": [
-    "ae2:item_storage_cell_4k",
-    "megacells:bulk_item_cell"
-  ],
-  "exile_frontier:ender_dragon/route_bus": [
-    "ae2:storage_bus"
   ],
   "exile_frontier:ender_dragon/route_cell": [
     "oritech:advanced_battery"
@@ -1749,18 +1734,8 @@
   "exile_frontier:ender_dragon/route_geiger": [
     "exile_core:geiger_counter"
   ],
-  "exile_frontier:ender_dragon/route_network": [
-    "ae2:controller",
-    "ae2:drive"
-  ],
-  "exile_frontier:ender_dragon/route_printer": [
-    "schematicenergistics:cannon_interface"
-  ],
   "exile_frontier:ender_dragon/route_reactor": [
     "oritech:reactor_controller"
-  ],
-  "exile_frontier:ender_dragon/route_requester": [
-    "merequester:requester"
   ],
   "exile_frontier:ender_dragon/route_seeds": [
     "mysticalagriculture:infusion_altar"
@@ -2217,7 +2192,10 @@
     "create:mechanical_saw"
   ],
   "exile_frontier:foundry_keeper/frogport": [
-    "create:package_frogport"
+    "create:package_frogport",
+    "create:packager",
+    "create:chain_conveyor",
+    "minecraft:paper"
   ],
   "exile_frontier:foundry_keeper/froststeel": [
     "undergarden:froststeel_ingot"
@@ -2260,7 +2238,10 @@
     "tconstruct:foundry_controller"
   ],
   "exile_frontier:foundry_keeper/route_frogport": [
-    "create:package_frogport"
+    "create:package_frogport",
+    "create:packager",
+    "create:chain_conveyor",
+    "minecraft:paper"
   ],
   "exile_frontier:foundry_keeper/route_gatling": [
     "cgs:gatling",
@@ -2290,13 +2271,6 @@
   "exile_frontier:foundry_keeper/route_superheat_press": [
     "minecraft:diamond_block",
     "minecraft:emerald_block"
-  ],
-  "exile_frontier:foundry_keeper/route_ticker": [
-    "create:stock_ticker"
-  ],
-  "exile_frontier:foundry_keeper/route_turtle": [
-    "computercraft:turtle_normal",
-    "computercraft:turtle_advanced"
   ],
   "exile_frontier:foundry_keeper/steel": [
     "alloyed:steel_ingot"
@@ -3059,18 +3033,14 @@
   "exile_frontier:slag_regent/route_netherite": [
     "minecraft:netherite_ingot"
   ],
-  "exile_frontier:slag_regent/route_rail_town": [
-    "create:track_station"
-  ],
-  "exile_frontier:slag_regent/route_rails": [
-    "create:track_station",
-    "create:controls"
-  ],
   "exile_frontier:slag_regent/route_scorch": [
     "exile_frontier:keepers_crucible",
     "exile_frontier:scorchsteel_ingot"
   ],
   "exile_frontier:slag_regent/route_timetable": [
+    "create:track",
+    "create:track_station",
+    "create:controls",
     "create:schedule",
     "create:track_signal"
   ],
@@ -3110,6 +3080,9 @@
     "create:wand_of_symmetry"
   ],
   "exile_frontier:slag_regent/timetable": [
+    "create:track",
+    "create:track_station",
+    "create:controls",
     "create:schedule",
     "create:track_signal"
   ],
@@ -3587,6 +3560,8 @@
     "irons_spellbooks:eldritch_manuscript"
   ],
   "exile_frontier:warden/excavator": [
+    "immersiveengineering:sample_drill",
+    "satiscraftory:resource_scanner",
     "immersiveengineering:bucket_wheel"
   ],
   "exile_frontier:warden/frame_field_gantry": [
@@ -3642,6 +3617,8 @@
     "irons_spellbooks:eldritch_manuscript"
   ],
   "exile_frontier:warden/route_excavator": [
+    "immersiveengineering:sample_drill",
+    "satiscraftory:resource_scanner",
     "immersiveengineering:bucket_wheel"
   ],
   "exile_frontier:warden/route_gimbal": [
@@ -3652,12 +3629,6 @@
   ],
   "exile_frontier:warden/route_radar": [
     "create_things_and_misc:vibration_mechanism"
-  ],
-  "exile_frontier:warden/route_richness": [
-    "satiscraftory:resource_scanner"
-  ],
-  "exile_frontier:warden/route_sample": [
-    "immersiveengineering:coresample"
   ],
   "exile_frontier:warden/route_shelf": [
     "apothic_enchanting:echoing_deepshelf",
@@ -3840,9 +3811,10 @@
     "ae2:me_p2p_tunnel"
   ],
   "exile_frontier:wither/processor": [
+    "ae2:inscriber",
     "ae2:logic_processor",
-    "ae2:calculation_processor",
-    "ae2:engineering_processor"
+    "ae2:engineering_processor",
+    "ae2:calculation_processor"
   ],
   "exile_frontier:wither/radiance": [
     "create:refined_radiance"
@@ -3850,13 +3822,6 @@
   "exile_frontier:wither/refinery": [
     "oritech:still_oil_bucket",
     "oritech:refinery_block"
-  ],
-  "exile_frontier:wither/route_asphalt": [
-    "createdieselgenerators:asphalt_block"
-  ],
-  "exile_frontier:wither/route_catenary": [
-    "pantographsandwires:pantograph",
-    "pantographsandwires:wire_coil"
   ],
   "exile_frontier:wither/route_certus": [
     "ae2:certus_quartz_crystal"
@@ -3903,9 +3868,10 @@
     "deeperdarker:bloom_berries"
   ],
   "exile_frontier:wither/route_processor": [
+    "ae2:inscriber",
     "ae2:logic_processor",
-    "ae2:calculation_processor",
-    "ae2:engineering_processor"
+    "ae2:engineering_processor",
+    "ae2:calculation_processor"
   ],
   "exile_frontier:wither/route_silicon": [
     "ae2:silicon"

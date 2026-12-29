@@ -17,5 +17,4 @@ advancement grant @s from exile_frontier:warden/root
 advancement grant @s only exile_frontier:wither/root
 advancement grant @s until exile_frontier:wither/processor
 exile trial skill all 46
-give @s ae2:logic_processor 1
 tellraw @s [{"text":"Staged: ","color":"gold"},{"text":"Goods in Cells"}]

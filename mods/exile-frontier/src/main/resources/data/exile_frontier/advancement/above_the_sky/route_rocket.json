@@ -35,15 +35,6 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:above_the_sky/route_seal"
-        ],
-        "any": false
-      }
-    },
-    "after:exile_frontier:above_the_sky/route_shipyard": {
-      "trigger": "exile_core:earned",
-      "conditions": {
-        "advancements": [
           "exile_frontier:above_the_sky/route_shipyard"
         ],
         "any": false
@@ -56,9 +47,6 @@
     ],
     [
       "after"
-    ],
-    [
-      "after:exile_frontier:above_the_sky/route_shipyard"
     ]
   ]
 }

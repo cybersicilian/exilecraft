@@ -1,4 +1,4 @@
-# Printed in a clean room (exile_frontier:wither/processor), act 7
+# Clean Production (exile_frontier:wither/processor), act 7
 gamemode survival @s
 exile flag set boss/tolling_ring
 exile flag set boss/splinter_matriarch
@@ -18,4 +18,4 @@ advancement grant @s only exile_frontier:wither/root
 advancement grant @s until exile_frontier:wither/silicon
 exile trial skill all 46
 give @s ae2:silicon 1
-tellraw @s [{"text":"Staged: ","color":"gold"},{"text":"Printed in a clean room"}]
+tellraw @s [{"text":"Staged: ","color":"gold"},{"text":"Clean Production"}]
