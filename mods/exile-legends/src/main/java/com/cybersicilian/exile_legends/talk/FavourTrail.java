@@ -7,6 +7,8 @@ import com.cybersicilian.exile.rules.ask.Ask;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_commons.world.TownspersonEntity;
 import com.cybersicilian.exile_core.ask.Asks;
+import com.cybersicilian.exile_core.ledger.Diary;
+import com.cybersicilian.exile_core.ledger.LedgerNotes;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_legends.talk.FavourBook.Promise;
 import com.cybersicilian.exile_legends.talk.FavourBook.Step;
@@ -32,6 +34,8 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 final class FavourTrail implements Asks.Source {
     static void init() {
         Asks.register(new FavourTrail());
+        Diary.source(FavourTrail::diary);
+        Diary.source(com.cybersicilian.exile_legends.story.DiaryQuests::collect);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, FavourTrail::killed);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, FavourTrail::fished);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, (BlockEvent.BreakEvent event) -> {
@@ -45,6 +49,37 @@ final class FavourTrail implements Asks.Source {
         });
         NeoForge.EVENT_BUS.addListener((PlayerTickEvent.Post event) -> {
             if (event.getEntity() instanceof ServerPlayer p && (p.tickCount + p.getId()) % 20 == 0) observe(p);
+        });
+    }
+
+    private static void diary(ServerPlayer p, java.util.Map<Ask, Diary.Line> tasks, List<Diary.Line> done) {
+        var book = FavourData.get(p.server).book(Characters.id(p));
+        Promise a = book.active();
+        if (a != null) {
+            var current = tasks.get(ask(a));
+            if (current != null) tasks.put(ask(a), new Diary.Line(current.kind(), a.giver(), current.day(),
+                    FavourTalk.text(a.job().key() + ".title"), objective(p, a), current.by(), Component.empty()));
+        }
+        var towns = SettlementData.get(p.server);
+        var people = com.cybersicilian.exile_legends.folk.FolkData.get(p.server);
+        long day = com.cybersicilian.exile_legends.folk.Towns.day(p.server);
+        var who = Characters.id(p);
+        for (var id : Diary.people(p)) {
+            var folk = people.folk.get(id);
+            if (folk == null || folk.town == null || folk.refuses(who, day)) continue;
+            var person = towns.town(folk.town).flatMap(t -> t.settlement.person(id));
+            if (person.isEmpty()) continue;
+            String trade = person.get().profession;
+            if (folk.stories.hasNews(who, trade == null ? "local" : trade, day))
+                done.add(new Diary.Line(Diary.Kind.FOLLOW_UP, id, LedgerNotes.UNDATED, FavourTalk.text("follow"),
+                        FavourTalk.text("follow.where"), Component.literal(folk.name), Component.empty()));
+        }
+        book.history().forEach((key, receipt) -> {
+            Component town = towns.town(key.town()).map(FavourTalk::name).orElseGet(() -> FavourTalk.text("missing"));
+            done.add(new Diary.Line(Diary.Kind.DONE, receipt.giver(), LedgerNotes.UNDATED,
+                    FavourTalk.text(key.job().key() + ".title"),
+                    FavourTalk.text(receipt.donated() ? "receipt.gift" : "receipt.wage", town),
+                    Component.literal(people.name(receipt.giver())), Component.empty()));
         });
     }
 

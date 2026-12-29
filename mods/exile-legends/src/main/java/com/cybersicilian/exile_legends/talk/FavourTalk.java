@@ -32,10 +32,10 @@ import net.minecraft.server.level.ServerPlayer;
 final class FavourTalk {
     enum Action {
         MENU, BACK, BOARD, DETAILS, ACCEPT, STATUS, TESTIFY, PAY, DONATE, LEAVE, CANCEL,
-        ROOTS, MORE, GUEST, PLACE, WEATHER, MEMORY, STANDING
+        ROOTS, MORE, GUEST, PLACE, WEATHER, MEMORY, STANDING, CHAT
     }
 
-    private record Ticket(UUID town, Action action, Job job, int page, Promise expected, UUID seat, long pay) {}
+    private record Ticket(UUID town, Action action, Job job, int page, Promise expected, UUID seat, long pay, SmallTalk.Beat beat) {}
     private static final TalkOffers<Ticket> OFFERS = new TalkOffers<>("favours", 1200);
     private static final Map<ServerPlayer, List<Talk.Option>> NEXT = new WeakHashMap<>();
 
@@ -69,6 +69,18 @@ final class FavourTalk {
             return Optional.ofNullable(NEXT.remove(p));
         }
     };
+
+    /** Keep the ordinary check-in (including conflict and memories) before inviting a longer chat. */
+    static Optional<List<Talk.Option>> afterChat(ServerPlayer player, TownspersonEntity e) {
+        return current(player, e).map(f -> {
+            SmallTalk.start(f);
+            SmallTalk.supper(f);
+            SmallTalk.visit(f);
+            f.add(Action.MENU, text("menu"));
+            f.add(Action.BACK, text("back"));
+            return List.copyOf(f.buttons);
+        });
+    }
 
     private static Optional<FavourTalk> current(ServerPlayer p, TownspersonEntity e) {
         if (e.isSleeping() || p.isSpectator()) return Optional.empty();
@@ -108,11 +120,16 @@ final class FavourTalk {
     }
 
     private void add(Action action, Job job, int page, UUID seat, long pay, Component label) {
-        Ticket t = new Ticket(town, action, job, page, book.active(), seat, pay);
+        Ticket t = new Ticket(town, action, job, page, book.active(), seat, pay, null);
         buttons.add(OFFERS.issue(player, speaker, t, label, List.of()));
     }
 
     void add(Action action, Component label) { add(action, null, 0, null, 0, label); }
+
+    void chat(SmallTalk.Beat beat, Component label) {
+        Ticket ticket = new Ticket(town, Action.CHAT, null, 0, book.active(), null, 0, beat);
+        buttons.add(OFFERS.issue(player, speaker, ticket, label, List.of()));
+    }
 
     boolean friendly() { return ctx.person().relationship(who) >= Relationship.Level.FRIENDLY.from; }
 
@@ -135,6 +152,7 @@ final class FavourTalk {
 
     private Component answer(Ticket t) {
         return switch (t.action) {
+            case CHAT -> SmallTalk.answer(this, t.beat);
             case BACK -> text("bye");
             case MENU -> menu();
             case BOARD -> board(t.page);
@@ -187,6 +205,7 @@ final class FavourTalk {
     private Component menuButtons(Component line) {
         if (book.active() != null) add(Action.STATUS, text("status"));
         else if (here()) add(Action.BOARD, text("jobs"));
+        SmallTalk.start(this);
         FavourLore.options(this);
         add(Action.STANDING, text("standing.ask"));
         add(Action.BACK, text("back"));

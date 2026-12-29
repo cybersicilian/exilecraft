@@ -182,6 +182,7 @@ public final class Ledger {
     private static final Map<UUID, Hud> SENT = new HashMap<>();
 
     public static void init(IEventBus modBus) {
+        modBus.addListener((RegisterPayloadHandlersEvent e) -> DiarySync.register(e.registrar("1")));
         modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1")
                 .playToServer(Open.TYPE, Open.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
                     if (ctx.player() instanceof ServerPlayer p) sendPages(p);

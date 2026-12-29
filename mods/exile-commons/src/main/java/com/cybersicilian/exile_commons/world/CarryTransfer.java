@@ -308,6 +308,8 @@ final class CarryTransfer {
             receiver.purse -= pay;
             receiver.relationships.put(me, Regard.move(receiver.relationship(me), regard, 0, 0));
             Purse.add(player, pay);
+            com.cybersicilian.exile_core.ledger.Diary.delivered(player, a, Component.literal(p.name()),
+                    kind.getHoverName(), pay);
             return new Delivery(Result.RECEIVED, current, moved);
         } finally {
             BUSY.remove(me);

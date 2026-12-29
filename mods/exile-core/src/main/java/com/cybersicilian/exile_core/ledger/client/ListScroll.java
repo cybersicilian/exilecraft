@@ -16,6 +16,8 @@ public final class ListScroll {
     /** Back to the first row. */
     public void home() { offset = 0; }
 
+    void page(int delta) { offset = Math.clamp(offset + delta, 0, most); }
+
     /** Keep a keyboard-selected row visible without moving a list that already shows it. */
     public void reveal(int row, int rows) {
         if (row < offset) offset = row;

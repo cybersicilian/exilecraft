@@ -84,6 +84,9 @@ public final class LedgerClient {
                         LedgerClient::resourcesChanged));
         WorksPage.install();   // the Works page's lists (#2553)
         modBus.addListener((RegisterKeyMappingsEvent e) -> e.register(OPEN));
+        com.cybersicilian.exile_core.ledger.DiarySync.receive = part -> {
+            if (Minecraft.getInstance().screen instanceof LedgerScreen s) s.diaryPage.accept(part);
+        };
         Ledger.onPages = p -> {
             latest = LedgerView.read(p.data());
             FishingPage.latest = FishingPage.read(p.data().getCompound("fishing"));

@@ -30,11 +30,14 @@ public final class TalkBox {
     private final List<Answer> answers;
     private final List<FormattedCharSequence> lines, nameRows;
     @Nullable private final LivingEntity speaker;
-    private final int x, y, w, h, textX, textW, answersY, columns, columnW, perColumn;
+    private final int x, w, h, textX, textW, columns, columnW, perColumn, screenH;
+    private int y, answersY;
+    private final List<FormattedCharSequence> labels;
 
     /** @param line what is said, or empty for a speaker who waits for you to begin */
     public TalkBox(Font font, int screenW, int screenH, @Nullable Entity speaker, Component name, Component line, List<Answer> answers) {
         this.font = font;
+        this.screenH = screenH;
         this.answers = List.copyOf(answers);
         this.speaker = speaker instanceof LivingEntity l ? l : null;
         columns = answers.size() > ONE_COLUMN && screenW >= WIDE + 12 ? 2 : 1;
@@ -52,6 +55,7 @@ public final class TalkBox {
         h = Math.max(text, portrait) + 2 * PAD;
         y = Math.max(4, screenH - BOTTOM - h);
         answersY = y + PAD + said;
+        labels = answers.stream().map(this::fitted).toList();
     }
 
     /** The answer under the pointer, or -1. */
@@ -63,7 +67,27 @@ public final class TalkBox {
         return i < answers.size() ? i : -1;
     }
 
-    public void draw(GuiGraphics g, int mx, int my) {
+    /** Scroll only on a short screen. Keep pointer hit-testing in the same coordinates as the visible labels. */
+    public boolean scroll(int delta) {
+        if (h + 8 <= screenH) return false;
+        int next = Mth.clamp(y + delta, screenH - h - 4, 4);
+        answersY += next - y;
+        y = next;
+        return true;
+    }
+
+    public int navigate(int focus, int vertical, int horizontal) {
+        int next = TalkFocus.move(focus, answers.size(), perColumn, vertical, horizontal);
+        int top = answersY + next % perColumn * ANSWER - 2;
+        if (top < PAD) scroll(PAD - top);
+        else if (top + ANSWER > screenH - PAD) scroll(screenH - PAD - top - ANSWER);
+        return next;
+    }
+
+    public int focusY(int i) { return answersY + i % perColumn * ANSWER; }
+    public int focusX(int i) { return textX + i / perColumn * (columnW + GUTTER); }
+
+    public void draw(GuiGraphics g, int mx, int my, int focus) {
         DuskArt.panel(g, x, y, w, h, 238);
         int ty = y + PAD;
         if (speaker != null) {
@@ -85,7 +109,7 @@ public final class TalkBox {
             ty += ROW;
         }
         if (!lines.isEmpty()) g.fill(textX, ty + 1, textX + textW, ty + 2, DuskArt.opaque(Dusk.LINE));
-        int over = at(mx, my);
+        int over = focus >= 0 ? focus : at(mx, my);
         for (int i = 0; i < answers.size(); i++) answer(g, i, i == over);
     }
 
@@ -98,7 +122,7 @@ public final class TalkBox {
             DuskArt.diamond(g, left + 3, ay + 3, 2, DuskArt.opaque(Dusk.GILT_HI));
         }
         String key = i < 9 ? String.valueOf(i + 1) : "";
-        FormattedCharSequence words = fitted(a);
+        FormattedCharSequence words = labels.get(i);
         g.drawString(font, words, ax, ay, DuskArt.opaque(over ? Dusk.GILT_HI : Dusk.TEXT), true);
         int ix = ax + font.width(words) + 3;
         for (ItemStack icon : a.icons()) {
@@ -135,8 +159,7 @@ public final class TalkBox {
 
     /** The whole words of the answer under the pointer when its row cuts them, for a tooltip; else null. */
     @Nullable
-    public Component clippedAt(double mx, double my) {
-        int i = at(mx, my);
+    public Component clippedAt(int i) {
         return i >= 0 && clipped(answers.get(i)) ? answers.get(i).words() : null;
     }
 

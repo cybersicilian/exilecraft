@@ -2,6 +2,23 @@
 
 [Survival check #3702](https://github.com/cybersicilian/exilecraft/issues/3702) remains open. These are the source rules for the next matching pack. Check a new world and a returning character.
 
+## Diary
+
+Press **J** and open **Diary**. Select a line on the left to read it on the right. Each list keeps its own search while the book is open. Use **Ctrl+F** to search, **Tab** to switch lists, **↑ / ↓** to change selection and **Page Up / Page Down** to read a long entry.
+
+* **Quests** puts work ready to hand in first. Follow the red name to the person who asked. A board job can have a destination without a named contact.
+* **People** shows the most recent meetings first. Search for a name, trade, town or phrase you remember. The book filter shows questgivers. A meeting records where the person was when you spoke. They may have moved since then. Follow a job title to its current step or receipt.
+* **History** holds dated notes, completed favours, errand receipts and places. Select a place to open Places. The feather narrows the list to finished work.
+* **Hints** keeps the hints you’ve seen, even after you clear the small tab on the HUD.
+
+Conversations belong to your character. The Diary keeps your chosen words and what you could understand at the time. Hearing the same exchange again moves it up. Earlier saves retain their existing quests, favour receipts, hints and notes. The Diary starts recording speech when you next talk.
+
+## A longer chat
+
+Ask **How are you keeping?** or choose **Stories & favours** with a willing adult. Try **Have a minute to talk?**, ask about supper or visit etiquette, then respond to a detail in the story. The answers can change after a favour, with the weather or after dark. Asking about childhood food or a custom makes no promise and costs nothing.
+
+Use **↑ / ↓** or **Tab** to move through replies and **← / →** to cross columns. Focusing a short row shows its full text. **Enter** or **Space** chooses it. Number keys still select the first nine directly.
+
 ## Entering the conversation
 
 * Choose [Stories & favours](favours.md) with a willing adult for local customs, advice for your people and tracked work that builds regard and settlement renown.
@@ -71,3 +88,10 @@ The test fixtures use mock players and controlled building demand. A full pack, 
 ## Survival acceptance
 
 Run `WakeSparesGameTest` in Frontier with the next game test pass. In Survival have two players ask the Caretaker about different personal marks, then claim the same donated blade. Check the original item reaches exactly one player. Run a funded order with a staffed building, a visitor and the charter holder. Confirm old and new characters can use ordinary shops, that speech still teaches through the usual cooldown, and that a saved hold, a paid delivery and a second listener’s independent marks survive a restart.
+
+
+## Diary and dialogue checks
+
+Run `python3 -B tools/dialogue/test_diary.py`, `DiaryTest`, `DiaryIndexTest` and `TalkFocusTest`. The per-character archive lives in `exile_core_diary` on the overworld. `Diary.source` lets a provider supply a more precise description of a held ask or a receipt from its own saved data. Send only the information the character has earned.
+
+For [#3702](https://github.com/cybersicilian/exilecraft/issues/3702) and [#3798](https://github.com/cybersicilian/exilecraft/issues/3798), try two characters with two same-name residents. Compare partial speech before and after hiring an interpreter. Check the Chalk witness, return, payment and donation paths, restart and check the links again. Abandon a job and check that it leaves no completion. At a narrow GUI scale reach the final answer by keyboard, check the full label and hold Enter through a page change. Verify one action only. Check the four Diary lists after a resource reload.

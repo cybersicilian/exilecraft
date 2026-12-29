@@ -49,7 +49,7 @@ import net.minecraft.server.level.ServerPlayer;
  * silhouetted and show what level"), but a perk's name and text only once it was taken or dealt.
  */
 public record LedgerView(Self character, List<Card> offer, List<SkillPage> skills, List<FeatLine> feats,
-                         List<BackgroundLine> backgrounds, Meals meals, List<LedgerNotes.Note> notes,
+                         List<BackgroundLine> backgrounds, Meals meals, List<LedgerNotes.Note> notes, int liveNotes, int hintStart,
                          List<TableLine> table, Home home,
                          List<LedgerPlaces.Place> places, BestiaryView bestiary, SpecimenView specimens, List<LibraryPage.Book> library) {
 
@@ -369,7 +369,9 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
         // met, newest first, as translation keys with their day (never shown on screen; the book is where they are written)
         ListTag notes = new ListTag();
         for (LedgerNotes.Note n : LedgerNotes.live(player)) notes.add(n.save());   // outstanding objectives first (#26)
+        t.putInt("liveNotes", notes.size());
         for (LedgerNotes.Note n : LedgerNotes.of(player.server, Characters.id(player))) notes.add(n.save());
+        t.putInt("hintStart", notes.size());
         com.cybersicilian.exile_core.hints.HintsSeen met = player.getData(com.cybersicilian.exile_core.hints.ExileHints.SEEN);
         List<String> seen = new ArrayList<>(met.ids());
         for (int i = seen.size() - 1; i >= 0; i--) {
@@ -577,7 +579,7 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
         List<TableLine> table = new ArrayList<>();
         ListTag tl = t.getList("table", Tag.TAG_COMPOUND);
         for (int i = 0; i < tl.size(); i++) table.add(new TableLine(tl.getCompound(i).getString("effect"), tl.getCompound(i).getInt("min")));
-        return new LedgerView(ch, offer, skills, feats, bgs, meals, notes, table, readHome(t.getCompound("home")),
+        return new LedgerView(ch, offer, skills, feats, bgs, meals, notes, t.getInt("liveNotes"), t.getInt("hintStart"), table, readHome(t.getCompound("home")),
                 LedgerPlaces.read(t.getList("places", Tag.TAG_COMPOUND)),
                 BestiaryView.read(t.getCompound("bestiary")), SpecimenView.read(t.getCompound("specimens")), LibraryPage.read(t.getList("library", Tag.TAG_COMPOUND)));
     }

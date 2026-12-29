@@ -1,11 +1,11 @@
 #farmer|I could use a second opinion before I go back to the rows.
 
-seed|Why the blue seed bag?|My best beans. A new hand wants half.
-  Split them.|Even the speckled ones? All right.|The new hand planted a row for me. What do I owe?
-    +A place at harvest.|I'll make room on my cart.
-    Call it even.|I hate owing kindness.
-  Keep your stock.|I'll teach instead.|We sorted beans together. She kept the shrivelled ones.
-    For soup?|For luck, she says.
+seed|Why the blue seed bag?|That's the last of my good seed beans. The new hand asked if she could have half. Would you risk it?
+  Go halves. She might surprise you.|Even the speckled ones? Oh, all right. I'll count them out.|You were right about her. She planted a whole row for me. How do I thank her?
+    +Bring her along for the harvest.|She can ride up front with me. I'll clear a spot on the cart.
+    You gave her the beans. Call it even.|I suppose. It still feels like it's my turn.
+  Keep enough to sow your own field.|Maybe I could show her how to pick out good seed instead.|We spent the afternoon sorting beans. She took all the shrivelled ones home.
+    Was she making soup?|I thought so too. She says they're lucky.
     +Did she teach you anything?|How to sit still till supper.
 
 crow|Who dressed that scarecrow?|I did. Crows perch on my good coat.
@@ -16,7 +16,7 @@ crow|Who dressed that scarecrow?|I did. Crows perch on my good coat.
     +Very distinguished birds.|I knew you'd see it.
     Try a net.|There goes my shirt money.
 
-furrow|Why does the furrow bend?|There's a stone under it. I broke a tooth there.
+furrow|Why does that furrow bend?|There's a stone under there. Last time I tried to plough straight through it I broke a tooth off the plough.
   Mark the spot.|A painted peg should do.|Someone tied a ribbon to our marker.
     +A memorial for the tooth?|At last, proper respects.
     Is it a warning?|Possibly to other ploughs.
@@ -33,15 +33,15 @@ thaw|Do you trust this soil?|It smells ready. My knees say frost.
     Fence it off.|I'd have to fence the sky too.
 
 *empty|Who gets that last sheaf?|I used to carry it home to someone.
-  Tell me about them.|They could whistle through straw.|I tried their whistle again. Just air.
-    +Air's a start.|Stay awhile. I'll try the low note.
+  Tell me about them.|They could whistle through straw.|I sat out there trying to whistle the way they did. Couldn't get a sound out of it.
+    +Will you show me how?|Here, take this piece. I'll try the low note.
     Keep the straw dry.|They used to say that too.
   Leave it here.|Under the open sky, then.|I sat with the sheaf until dark.
     Were you cold?|A bit around the edges.
     +Want company next time?|Bring a coat big enough for two.
 #fisher|Stay on the bank a moment. I've been thinking.
 
-hook|Why a hook on your hat?|First hook I ever bent. Looks lucky, doesn't it?
+hook|Is that a fishhook in your hat?|First one I ever bent myself. Hasn't caught a fish yet, but it looks lucky, doesn't it?
   Wear it proudly.|I'll turn the point in.|Someone offered good money for my hat.
     +Keep the hook at least.|It'll fit my next hat.
     Sell the lot.|I could use a dry pair of socks.
@@ -49,10 +49,10 @@ hook|Why a hook on your hat?|First hook I ever bent. Looks lucky, doesn't it?
     Move it higher.|There goes the plaster.
     +Give it a cork.|You're better at luck than I am.
 
-fog|What scares you afloat?|Fog. Even my oars sound miles away.
-  Sing through it.|I've one good verse.|A voice answered my verse from the bank.
+fog|Ever get scared out on the water?|Only in fog. I can hear my oars going in and out, but it sounds like somebody else is rowing.
+  Try singing. Helps me when I'm alone.|I know one verse all the way through. Suppose I could sing it twice.|I tried singing in the fog. Nearly dropped an oar when someone on the bank sang the next verse.
     Another fisher?|More likely a tired washerwoman.
-    +Did you sing together?|Badly. We met in the middle.
+    +Did you sing together?|For a while. We were singing two different songs by the end of it.
   Feel for the bank.|With my long pole, yes.|I found mud and lost my pole.
     +Tell me you kept the boat.|Just. Thanks for asking first.
     Buy a longer pole.|And a longer arm?
@@ -90,11 +90,11 @@ spark|Why keep that burnt apron?|My first spark went straight through it.
     +What do we stand for?|Long trousers and sound tongs.
     Take the flag down.|It's nailed up rather well.
 
-hinge|What's wrong with that hinge?|A customer wants their old squeak back.
-  Give it a voice.|One crooked pin coming up.|They knew the squeak from childhood.
+hinge|Didn't you fix that hinge already?|I did. Now the customer wants me to put the squeak back. First time anyone's asked me that.
+  Think you can get the sound right?|If I bend the pin a little. Never thought I'd be doing that on purpose.|You should've seen their face when I opened the door. Said it sounded just like coming home from school.
     Too loud for me.|You'd hate their whole house.
     +Home has a sound.|Mine's the scrape of coal.
-  Ask why first.|Fair. I was going to laugh.|The squeak wakes them when their dog gets out.
+  I'd ask why they want it back.|Good thing you said that. I was about to laugh.|Turns out the dog can open the door. That squeak was the only thing waking them up when he got out.
     +Good thing you asked.|You saved me a very red face.
     Suggest a latch.|They love that dog dearly.
 
@@ -123,18 +123,18 @@ bell|Ever wanted to cast bells?|I want to mend one without changing its note.
     +Begin again on something kind.|A cradle latch. Yes.
 #cook|Pull a stool up where I can see you over the pots.
 
-heel|Who gets the crust?|Two regulars fight over it.
-  Cut it lengthwise.|Two long boats of gravy.|They want me to judge the bigger half.
+heel|Who gets the heel of the loaf?|Depends which of my two regulars gets here first. Yesterday they came in together. That was fun.
+  Can you split it down the middle?|I could. Leave a bit of crust on each side to catch the gravy.|I cut it in two. Now they want me to decide who gets the bigger half.
     +Give the cook first bite.|A judge needs evidence.
     Weigh them.|Scales at supper? Mercy.
   Bake smaller loaves.|More ends to go round.|Everyone wants a tiny loaf now.
     Raise the price.|That would cool the rush.
     +Give them grand names.|The Duke of Crumbs it is.
 
-steam|Why lift the lid so often?|I cook by smell. Lost mine to a cold.
-  Try listening.|A pot does mutter.|The stew turned quiet all at once.
+steam|What are you checking under that lid?|Usually I can smell when it's ready. I've had this cold for days and I can't even smell the onions.
+  Can you tell by the sound?|Hang on. I can hear it bubbling away under there.|I listened like you said. It went quiet all at once.
     Burnt bottom?|Black as a coal cart.
-    +What did silence teach you?|To stir before it whispers.
+    +Did you save any of it?|Most of it. Next time I'm stirring as soon as it starts to go quiet.
   Borrow a nose.|There's a hungry one nearby.|My borrowed nose wants wages.
     +Pay in tastes.|We've settled on three spoonfuls.
     Find another nose.|This one's terribly accurate.
@@ -161,7 +161,7 @@ salt|Why a separate soup pot?|Someone here misses the taste of the sea.
     +Set it out again quietly.|That's just how I'd want it.
   Stand at the door yourself.|No hiding in the steam.|I recognised a face I hadn't seen in years.
     +Glad you were there?|Very. My hands shook all supper.
-    Did they pay?|We didn't speak of coin.
+    Did they pay?|We never discussed payment.
 #brewer|The barrel can mind itself for a bit.
 
 foam|Why chalk the rafters?|Record heights for runaway foam.
@@ -287,12 +287,12 @@ star|Which star guides you home?|I trusted the Wandering Light in old tales.
     Get your stick back.|After their first shearing.
 #guard|Keep an eye on the road with me.
 
-watch|Quietest hour on watch?|Just before the bakers stir. Too quiet.
-  Learn the night sounds.|I'll count them on my fingers.|I know six snores and a loose shutter.
+watch|When's the worst part of a night watch?|Just before the bakers get up. It gets so quiet I start hearing things.
+  Try counting the sounds you recognise.|I can think of three just standing here.|I've got it down to six different snores and a loose shutter.
     +Which one would you miss?|The little whistle at the end of six.
     Wake the snorers.|And lose my bearings?
-  Ask for a different shift.|I'd miss first bread.|I traded for noon. Everything shouts.
-    Trade straight back.|Pride says give it time.
+  Could you trade shifts with someone?|And miss the first loaf out of the oven? I'll have to think about it.|I took the noon watch. By the time the market closed my ears were ringing.
+    Trade straight back.|I'd like to. I made such a fuss about getting it, though.
     +Save some quiet for yourself.|Meet me after the dust settles.
 
 bell|How far does Bellmorn carry?|Three peals to the gate, two beyond. Odd.
@@ -449,7 +449,7 @@ scrap|Who writes in the margins?|I argue with my younger self.
   Ask for another reader.|It's a lonely task.|My reader knew one of the names.
     Did they finish?|We stopped for tea.
     +Let them tell you a story.|We've filled the back of the page.
-#miner|I'd rather hear a human voice than my own echo.
+#miner|Glad you came by. My own echo's getting a bit dull.
 
 knock|Do you answer knocks below?|Three knocks can be timber giving way.
   Call out first.|My voice cracks down there.|I called. My echo sounded terrified.
@@ -1127,7 +1127,7 @@ barter|Would you take salt for wages?|In Salting, certainly. In Thaw I'd want bo
   Ask for one of each.|One boot and a sack?|Someone actually offered me a left boot.
     Check the size.|A perfect fit, maddeningly.
     +I'll watch for a lonely right.|I knew I could rely on you.
-  Stick with coin.|It does keep better in rain.|My first coin went green in my pocket.
+  Stick with beads.|At least they won't dissolve in the rain.|My first copper turned green in my pocket.
     +Too close to the brine again?|You know my pockets well.
     Spend it quickly.|The baker wants a clean one.
 
@@ -1251,7 +1251,7 @@ oath|Do you ask who a blade is for?|Only when I dislike the answer I imagine.
     How thick was the cake?|Apparently a family secret.
     +A happy answer for once.|I grinned through the whole order.
   Trust your unease.|Even when the purse is heavy?|I turned away a customer who wouldn't meet my eye.
-    Lost good coin there.|Quite a bit, actually.
+    That cost you a fair bit.|Quite a bit, actually.
     +How did you sleep afterward?|Straight through to the morning bell.
 
 pommel|What goes inside a hollow pommel?|Someone asked me to seal a tiny letter in one.

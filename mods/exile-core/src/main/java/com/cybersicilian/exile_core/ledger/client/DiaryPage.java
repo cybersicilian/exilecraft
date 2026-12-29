@@ -2,172 +2,266 @@ package com.cybersicilian.exile_core.ledger.client;
 
 import static com.cybersicilian.exile_core.ledger.client.LedgerCtx.tr;
 import static com.cybersicilian.exile_core.ledger.client.LedgerCtx.w;
-import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.FADED;
-import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.INK;
-import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.RED_INK;
-import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.sprite;
+import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.*;
 
 import com.cybersicilian.exile.rules.calendar.CalendarDate;
 import com.cybersicilian.exile.rules.calendar.Reckoning;
+import com.cybersicilian.exile.rules.text.Search;
 import com.cybersicilian.exile_core.calendar.CalendarSync;
 import com.cybersicilian.exile_core.calendar.WorldCalendar;
+import com.cybersicilian.exile_core.ledger.Diary;
+import com.cybersicilian.exile_core.ledger.DiarySync;
 import com.cybersicilian.exile_core.ledger.LedgerNotes;
-import com.cybersicilian.exile_core.ledger.LedgerPlaces;
-import com.cybersicilian.exile_core.ledger.LedgerView;
+import com.cybersicilian.exile_core.ledger.client.DiaryIndex.Entry;
+import com.cybersicilian.exile_core.ledger.client.DiaryIndex.Tab;
 import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.LinkedHashMap;
+import java.util.EnumMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import java.util.OptionalLong;
-import net.minecraft.ChatFormatting;
-import net.minecraft.client.gui.Font;
+import java.util.function.Predicate;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.util.FormattedCharSequence;
+import net.neoforged.neoforge.network.PacketDistributor;
+import org.lwjgl.glfw.GLFW;
 
-/**
- * The Diary: the notes written down for this character (hints, word from elsewhere) and the places found, by day in the
- * Reckoning ({@code docs/calendar.md}), newest first, on ruled paper with a mark in the margin. Each day is headed by its
- * date, underlined in red ("Today" and "Yesterday" said so); the places found on one day are one line ("Found Greywater
- * (lake), Thornfell (fells)."), which opens the Places page. Notes written before they were dated stand under "Earlier".
- */
+/** Left leaf for finding a person or task, right leaf for reading, with independent scroll positions. */
 final class DiaryPage {
-    private static final int LINE = 10, MARGIN = 13, HEAD = 22;
+    private static final int ROW = 24, LINE = 11;
+    private static int nextToken;
+    private int token, capacity, depth;
+    private boolean requested, complete, fresh;
+    private final List<Diary.Line> lines = new ArrayList<>();
+    private DiaryIndex index;
+    private Tab tab = Tab.QUESTS;
+    private final Map<Tab, Directory> directories = new EnumMap<>(Tab.class);
+    private Entry wrapped;
+    private String query;
+    private int width;
+    private final List<Row> detail = new ArrayList<>();
+    private record Row(FormattedCharSequence words, int colour, Entry link) {}
 
-    /** Something written on a day. */
-    private record Entry(long day, String mark, Component text, List<Component> tip) {}
+    private static final class Directory extends ListSearch<Entry> {
+        private List<Entry> last, result;
+        private Predicate<Entry> filter;
+        private String query;
+        private Entry selected;
+        private boolean reveal;
 
-    /** One ruled line: part of an entry, a day's heading (with its year on the right), or blank (no text). */
-    private record Row(FormattedCharSequence text, String mark, String year, List<Component> tip) {
-        static final Row BLANK = new Row(null, null, null, null);
+        Directory() { super(tr("diary.search"), Entry::words, 2); }
 
-        boolean heading() { return year != null; }
-    }
+        private final Map<Filter<Entry>, Long> counts = new java.util.IdentityHashMap<>();
 
-    private LedgerView seen;
-    private int seenRows, seenW, leaf;
-    private List<List<Row>> columns = List.of();
-
-    void draw(LedgerCtx c, Runnable toPlaces) {
-        LedgerClient.notesRead();
-        LedgerClient.placesRead();
-        int y0 = c.top() + HEAD, rows = (c.bottom() - 11 - y0) / LINE;
-        if (seen != c.view() || seenRows != rows || seenW != w()) {
-            seen = c.view();
-            seenRows = rows;
-            seenW = w();
-            columns = columns(rows(c.font(), entries(c.view())), rows);
-            leaf = Math.min(leaf, Math.max(0, (columns.size() - 1) / 2));
+        @Override protected long count(Filter<Entry> filter, List<Entry> all) {
+            return counts.computeIfAbsent(filter, key -> super.count(key, all));
         }
-        c.header(tr("diary"), c.lx());
-        OptionalLong today = CalendarSync.clientToday();
-        if (today.isPresent()) {
-            Component date = Component.empty().append(date(today.getAsLong())).append(", " + year(today.getAsLong()));
-            c.right(date.getString(), c.rx() + w(), c.top() + 3, FADED);
-        }
-        if (columns.isEmpty()) c.wrap(tr("no_notes"), c.lx() + MARGIN, y0 + 1, FADED);
-        column(c, c.lx(), y0, rows, 2 * leaf, toPlaces);
-        column(c, c.rx(), y0, rows, 2 * leaf + 1, toPlaces);
-        int foot = c.bottom() - 9, last = (columns.size() - 1) / 2;
-        if (leaf > 0) link(c, tr("diary.newer"), c.lx(), foot, () -> leaf--);
-        if (leaf < last) link(c, tr("diary.older"), c.rx() + w() - c.font().width(tr("diary.older")), foot, () -> leaf++);
-    }
 
-    private static void link(LedgerCtx c, Component text, int x, int y, Runnable click) {
-        c.text(text, x, y, RED_INK);
-        c.hot().add(x, y - 1, c.font().width(text), 10, click, null);
-    }
-
-    private void column(LedgerCtx c, int x, int y0, int rows, int at, Runnable toPlaces) {
-        LedgerInk.ruled(c.g(), x, y0, w(), rows, LINE, MARGIN);
-        if (at >= columns.size()) return;
-        int y = y0;
-        for (Row r : columns.get(at)) {
-            if (r.text() != null) {
-                if (r.heading()) {
-                    LedgerInk.dated(c.g(), c.font(), r.text(), x + MARGIN, y, LINE);
-                    c.right(r.year(), x + w(), y + 1, FADED);
-                } else c.g().drawString(c.font(), r.text(), x + MARGIN, y + 1, INK, false);
-                if (r.mark() != null) c.g().blitSprite(sprite("mark/" + r.mark()), x + 1, y + 2, 7, 6);
-                if (r.tip() != null) c.hot().add(x + MARGIN, y, w() - MARGIN, LINE, toPlaces, r.tip());
+        @Override protected List<Entry> sift(List<Entry> all, String typed, Predicate<Entry> filters) {
+            if (all != last || filters != filter || !typed.equals(query)) {
+                last = all;
+                query = typed;
+                filter = filters;
+                Search s = Search.of(typed);
+                result = all.stream().filter(filters).filter(e -> s.empty() || s.findsPlain(e.words())).toList();
+                if (selected == null || !result.contains(selected)) selected = result.isEmpty() ? null : result.getFirst();
+                reveal = true;
             }
-            y += LINE;
+            return result;
+        }
+
+        void select(Entry entry) {
+            if (selected != entry) scroll(1).home();
+            selected = entry;
+            reveal = true;
         }
     }
 
-    // ---- What is written ---------------------------------------------------------------------------------------
+    private Directory directory() { return directories.computeIfAbsent(tab, ignored -> new Directory()); }
+    ListSearch<?> search() { return directory(); }
 
-    /** The notes, and one entry a day for the places found that day; newest first, a day's places after its notes. */
-    private static List<Entry> entries(LedgerView v) {
-        List<Entry> out = new ArrayList<>();
-        for (LedgerNotes.Note n : v.notes()) out.add(new Entry(n.day(), "note", n.text(), null));
-        Map<Long, List<LedgerPlaces.Place>> byDay = new LinkedHashMap<>();
-        for (LedgerPlaces.Place p : v.places()) byDay.computeIfAbsent(CalendarSync.clientDated(p.day()), d -> new ArrayList<>()).add(p);
-        byDay.forEach((day, places) -> {
-            MutableComponent found = Component.empty();
-            List<Component> tip = new ArrayList<>();
-            for (LedgerPlaces.Place p : places) {
-                if (!found.getSiblings().isEmpty()) found.append(", ");
-                found.append(tr("diary.found_one", p.name(), PlacesPage.kind(p.kind()).getString().toLowerCase(Locale.ROOT)));
-                tip.add(p.in().isEmpty() ? Component.literal(p.name()) : Component.literal(p.name() + " · ").append(tr("place_in", p.in())));
-            }
-            tip.add(tr("diary.to_places").copy().withStyle(ChatFormatting.GRAY));
-            out.add(new Entry(day, "place", tr("diary.found", found), tip));
-        });
-        out.sort(Comparator.comparingLong(Entry::day).reversed());   // stable: a day's notes stay before its places
-        return out;
+    void refresh() {
+        fresh = true;
+        index = null;
+        lines.clear();
+        requested = complete = false;
+        directories.clear();
+        wrapped = null;
+        detail.clear();
     }
 
-    private static List<Row> rows(Font font, List<Entry> entries) {
-        List<Row> out = new ArrayList<>();
-        Long day = null;
-        String year = "";
-        OptionalLong today = CalendarSync.clientToday();
-        for (Entry e : entries) {
-            if (day == null || day != e.day()) {
-                if (day != null) out.add(Row.BLANK);
-                day = e.day();
-                boolean dated = day != LedgerNotes.UNDATED;
-                String its = dated ? year(day) : "";
-                Component head = !dated ? tr("diary.earlier") : today.isEmpty() ? date(day)
-                        : day == today.getAsLong() ? tr("diary.today", date(day))
-                        : day == today.getAsLong() - 1 ? tr("diary.yesterday", date(day)) : date(day);
-                out.add(new Row(head.getVisualOrderText(), null, its.equals(year) ? "" : its, null));
-                year = its;
-            }
-            String mark = e.mark();
-            for (FormattedCharSequence line : font.split(e.text(), w() - MARGIN)) {
-                out.add(new Row(line, mark, null, e.tip()));
-                mark = null;
-            }
+    void accept(DiarySync.Part part) {
+        if (!requested || token != part.token() || complete) return;
+        var rows = part.data().getList("rows", Tag.TAG_COMPOUND);
+        for (int i = 0; i < rows.size(); i++) {
+            var line = Diary.Line.read(rows.getCompound(i));
+            if (line != null) lines.add(line);
         }
-        return out;
+        complete = !part.more();
+        if (!complete) PacketDistributor.sendToServer(new DiarySync.Read(token, false));
     }
 
-    /** The rows cut into columns: none opens on a blank, and no heading is left at a column's foot. */
-    private static List<List<Row>> columns(List<Row> rows, int height) {
-        List<List<Row>> out = new ArrayList<>();
-        List<Row> column = new ArrayList<>();
-        for (Row r : rows) {
-            if (column.size() >= height || r.heading() && column.size() >= height - 1) {
-                out.add(column);
-                column = new ArrayList<>();
-            }
-            if (r == Row.BLANK && column.isEmpty()) continue;
-            column.add(r);
+    void draw(LedgerCtx c, Runnable places) {
+        if (fresh && !requested) {
+            requested = true;
+            token = ++nextToken;
+            PacketDistributor.sendToServer(new DiarySync.Read(token, true));
         }
-        if (!column.isEmpty()) out.add(column);
-        return out;
+        if (!complete) {
+            c.text(tr("opening"), c.lx(), c.top(), FADED);
+            return;
+        }
+        if (index == null) index = new DiaryIndex(c.view(), lines);
+        if (tab == Tab.HISTORY || tab == Tab.HINTS) LedgerClient.notesRead();
+        if (tab == Tab.HISTORY) LedgerClient.placesRead();
+        tabs(c);
+        Directory d = directory();
+        int x = c.lx(), foot = c.bottom() - 10;
+        int y = d.draw(c.g(), c.font(), x, c.top() + 21, w(), index.rows.get(tab), filters(), c.hot()) + 4;
+        var kept = d.kept();
+        capacity = Math.max(1, (foot - y - 3) / ROW);
+        if (d.reveal && d.selected != null) d.scroll().reveal(kept.indexOf(d.selected), capacity);
+        d.reveal = false;
+        int from = d.scroll().from(kept.size(), capacity, x, y, w(), foot - y);
+        int end = Math.min(kept.size(), from + capacity);
+        if (kept.isEmpty()) {
+            c.wrap(tr(d.active() ? "diary.none" : "diary.empty." + tab.name().toLowerCase(Locale.ROOT)), x, y, FADED);
+            return;
+        }
+        for (int i = from; i < end; i++, y += ROW) {
+            Entry e = kept.get(i);
+            boolean selected = e == d.selected;
+            boolean hover = c.mouseX() >= x && c.mouseX() < x + w() && c.mouseY() >= y && c.mouseY() < y + ROW;
+            if (selected || hover) c.g().fill(x, y, x + w(), y + ROW - 1, selected ? PAPER_SHADE : 0x18744D23);
+            if (selected) c.g().fill(x, y, x + 2, y + ROW - 1, RED_INK);
+            c.text(Component.literal(e.mark), x + 5, y + 3, RED_INK);
+            shortLine(c, e.title, x + 16, y + 2, selected ? RED_INK : INK);
+            shortLine(c, e.subtitle, x + 16, y + 13, FADED);
+            c.g().fill(x, y + ROW - 1, x + w(), y + ROW, LedgerInk.RULE);
+            c.hot().add(x, y, w(), ROW, () -> d.select(e), null);
+        }
+        d.scroll().arrows(c.g(), c.font(), x + 3, foot, capacity, c.hot());
+        c.right(tr("guides.range", from + 1, end, kept.size()).getString(), x + w(), foot, FADED);
+        read(c, d, places);
     }
 
-    /** A day of the Reckoning, "3rd of Thaw". */
+    private static final class Filters {
+        private static final List<ListSearch.Filter<Entry>> PEOPLE = List.of(
+                new ListSearch.Filter<>("who", "giver", net.minecraft.world.item.Items.WRITABLE_BOOK,
+                        tr("diary.givers"), e -> e.mark.equals("!")));
+        private static final List<ListSearch.Filter<Entry>> HISTORY = List.of(
+                new ListSearch.Filter<>("what", "work", net.minecraft.world.item.Items.FEATHER,
+                        tr("diary.done"), e -> e.mark.equals("✓")),
+                new ListSearch.Filter<>("what", "place", net.minecraft.world.item.Items.MAP,
+                        tr("places"), e -> e.mark.equals("⌖")));
+    }
+
+    private List<ListSearch.Filter<Entry>> filters() {
+        return tab == Tab.PEOPLE ? Filters.PEOPLE : tab == Tab.HISTORY ? Filters.HISTORY : List.of();
+    }
+
+    private void tabs(LedgerCtx c) {
+        int x = c.lx(), y = c.top(), cell = w() / Tab.values().length;
+        for (Tab t : Tab.values()) {
+            Component label = t.label();
+            if (tab == t) c.g().fill(x, y, x + cell - 1, y + 14, PAPER_SHADE);
+            c.text(label, x + (cell - c.font().width(label)) / 2, y + 3, tab == t ? RED_INK : INK);
+            c.g().fill(x, y + 14, x + cell - 1, y + 15, tab == t ? RED_INK : PAPER_EDGE);
+            c.hot().add(x, y, cell, 16, () -> tab = t, null);
+            x += cell;
+        }
+    }
+
+    private static void shortLine(LedgerCtx c, Component text, int x, int y, int colour) {
+        c.text(Component.literal(GuidesPage.fit(c, text.getString(), w() - 18)), x, y, colour);
+    }
+
+    private void read(LedgerCtx c, Directory d, Runnable places) {
+        Entry e = d.selected;
+        if (e == null) return;
+        int x = c.rx(), foot = c.bottom() - 10, top = c.top() + 21;
+        c.header(e.tab.label(), x);
+        if (wrapped != e || width != w() || !d.typed().equals(query)) {
+            wrapped = e;
+            width = w();
+            query = d.typed();
+            detail.clear();
+            add(c, e.title, RED_INK, null);
+            if (e.tab != Tab.QUESTS) add(c, e.subtitle, FADED, null);
+            Search s = Search.of(query);
+            int match = -1;
+            for (var part : e.details) {
+                if (match < 0 && !s.empty() && s.finds(e.title.getString() + " " + part.heading().getString()
+                        + " " + part.text().getString())) match = detail.size();
+                detail.add(new Row(FormattedCharSequence.EMPTY, INK, null));
+                add(c, part.heading(), FADED, null);
+                add(c, part.link() == null ? part.text() : Component.literal("› ").append(part.text()),
+                        part.link() == null ? INK : RED_INK, part.link());
+            }
+            d.scroll(1).home();
+            if (match > 0 && !s.finds(e.title.getString())) d.scroll(1).reveal(match + 1, 1);
+        }
+        depth = Math.max(1, (foot - top - 4) / LINE);
+        int from = d.scroll(1).from(detail.size(), depth, x, top, w(), foot - top);
+        for (int i = from, y = top; i < Math.min(detail.size(), from + depth); i++, y += LINE) {
+            Row row = detail.get(i);
+            c.g().drawString(c.font(), row.words, x + 3, y, row.colour, false);
+            if (row.link != null) c.hot().add(x, y - 1, w(), LINE, () -> follow(row.link), null);
+        }
+        d.scroll(1).arrows(c.g(), c.font(), x + 3, foot, depth, c.hot());
+        if (e.mark.equals("⌖")) {
+            c.right(tr("diary.to_places").getString(), x + w(), foot, RED_INK);
+            c.hot().add(x + 50, foot - 1, w() - 50, 11, places, null);
+        } else if (detail.size() > depth) {
+            c.right(tr("guides.range", from + 1, Math.min(detail.size(), from + depth), detail.size()).getString(),
+                    x + w(), foot, FADED);
+        }
+    }
+
+    private void add(LedgerCtx c, Component text, int colour, Entry link) {
+        for (var row : c.font().split(text, w() - 6)) detail.add(new Row(row, colour, link));
+    }
+
+    private void follow(Entry e) {
+        tab = e.tab;
+        var d = directory();
+        if (d.active() && !d.kept().contains(e)) d.find("");
+        d.select(e);
+    }
+
+    boolean key(int key) {
+        if (!complete) return false;
+        var d = directory();
+        if (key == GLFW.GLFW_KEY_TAB) {
+            d.focus(false);
+            int step = net.minecraft.client.gui.screens.Screen.hasShiftDown() ? -1 : 1;
+            tab = Tab.values()[Math.floorMod(tab.ordinal() + step, Tab.values().length)];
+            return true;
+        }
+        if (d.selected == null) return false;
+        if (key == GLFW.GLFW_KEY_DOWN || key == GLFW.GLFW_KEY_UP) {
+            int at = d.kept().indexOf(d.selected) + (key == GLFW.GLFW_KEY_DOWN ? 1 : -1);
+            if (at >= 0 && at < d.kept().size()) d.select(d.kept().get(at));
+            return true;
+        }
+        if (key == GLFW.GLFW_KEY_PAGE_DOWN || key == GLFW.GLFW_KEY_PAGE_UP) {
+            d.scroll(1).page(key == GLFW.GLFW_KEY_PAGE_DOWN ? depth : -depth);
+            return true;
+        }
+        return false;
+    }
+
+    static Component when(long day) {
+        if (day == LedgerNotes.UNDATED) return tr("diary.earlier");
+        var today = CalendarSync.clientToday();
+        if (today.isPresent() && day == today.getAsLong()) return tr("diary.today", date(day));
+        if (today.isPresent() && day == today.getAsLong() - 1) return tr("diary.yesterday", date(day));
+        return date(day).copy().append(", " + WorldCalendar.reckoning().yearName(WorldCalendar.reckoning().date(day).year()));
+    }
+
     static Component date(long day) {
         CalendarDate d = WorldCalendar.reckoning().date(day);
         return Component.translatable("tooltip.exile_core.calendar.date", Reckoning.ordinal(d.day()),
                 WorldCalendar.reckoning().months().get(d.month()).name());
     }
-
-    private static String year(long day) { return WorldCalendar.reckoning().yearName(WorldCalendar.reckoning().date(day).year()); }
 }

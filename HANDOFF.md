@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-29 · [Diary](docs/dialogue/neighbours.md) #3702 #3798** · Quests link to People and heard replies. Cultural chat and keyboard answers. 38 checks passed. Paired Survival pending.
+
 **2026-12-29 · [Veil idle lighting](docs/veil-buffers.md#idle-lighting) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Both profiles skip empty Veil light passes and match Mac depth. Verify first lit frame and Iris.
 
 **2026-12-29 · [Baked face layout](docs/state-memory.md#baked-face-layout) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · faceBytes off. Replay measured 48 → 40 bytes per face. Check shaders, opacity, lighting, reload and matched FPS and memory in both profiles.
@@ -445,6 +447,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md) · [17:06–18:01 MST](docs/handoff/deltas-2026-12-28-evening.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 02:57 MST** · codex-mcp-client · `h-094d47` — #3702 #3798 Diary, cultural chat and keyboard replies. **Next:** Check in paired .9 Survival.
 - **2026-12-29 03:14 MST** · codex-mcp-client · `h-1be35a` — #3793 #3798 A2 Ledger search, chapter keys, queue and HUD f7fe45d03e + 65143963f4. **Next:** Playtest long notes, keyboard, gate and HUD with combined .9.
 - **2026-12-29 02:38 MST** · codex-mcp-client · `h-8f4c24` — #3709 Veil idle lighting and Mac depth match. **Next:** Verify both profiles in combined Nightly with first visible light, Iris, frame times, memory and Windows 8 GB.
 - **2026-12-29 02:38 MST** · codex-mcp-client · `h-f01749` — #3709 Optional faceBytes packs two private baked face fields. **Next:** Verify shader and culling visuals, resource reload, first draws, FPS, frame times and physical memory in both profiles.

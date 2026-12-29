@@ -127,7 +127,7 @@ public final class LedgerScreen extends Screen {
     private Spread spread = lastSpread;
     /** The skill whose page is open, or null for the list of them. */
     private Skill open;
-    private final DiaryPage diaryPage = new DiaryPage();
+    final DiaryPage diaryPage = new DiaryPage();
     private final SelfPage selfPage = new SelfPage();
     private final BestiaryPage bestiaryPage = new BestiaryPage();
     private final SpecimenPage herbarium = new SpecimenPage(Specimen.Book.HERBARIUM), lapidary = new SpecimenPage(Specimen.Book.LAPIDARY);
@@ -174,6 +174,7 @@ public final class LedgerScreen extends Screen {
 
     void update(LedgerView v) {
         this.view = v;
+        diaryPage.refresh();
         natureLinks = null;
     }
 
@@ -208,6 +209,7 @@ public final class LedgerScreen extends Screen {
         sceneIndex = null;
         guides = null;
         if (advancementsPage != null) advancementsPage.reload();
+        diaryPage.refresh();
     }
 
     void watch(LedgerFilm.Request request) {
@@ -636,6 +638,7 @@ public final class LedgerScreen extends Screen {
             case PLACES -> placesPage().search;
             case FISHING -> fishGallery().search;
             case LIBRARY -> libraryPage().search;
+            case DIARY -> diaryPage.search();
             case GUIDES -> guides().activeSearch();
             case TREE -> advancementsPage().search;
             case CATALOGUE -> CataloguePage.search();
@@ -757,6 +760,7 @@ public final class LedgerScreen extends Screen {
             return true;
         }
         if (settings.keyPressed(spread, keyCode, scanCode)) return true;
+        if (spread == Spread.DIARY && diaryPage.key(keyCode)) return true;
         if (spread == Spread.TREE && advancementsPage().key(keyCode)) return true;
         if (spread == Spread.GUIDES && guides().key(keyCode, scanCode, modifiers)) return true;
         ListSearch<?> search = search();
