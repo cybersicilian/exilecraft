@@ -10,12 +10,13 @@ from playbench.mac import MacCounters
 
 DRAW = "--mac-footprint"
 IDLE = "--mac-idle-control"
+SWAP = "--mac-swap"
 EFFECTS = ["irradiated", "hologram", "purple_witch"]
 
 
 def verify(workload, captures, times):
-    stages = ["empty", "idle", "settled"] + (["background"] if workload == DRAW else [])
-    if list(captures) != stages + EFFECTS + ["hot", "released"] or list(times) != (EFFECTS if workload == DRAW else []):
+    stages = ["empty", "idle", "settled"] + (["background"] if workload in (DRAW, SWAP) else [])
+    if list(captures) != stages + EFFECTS + ["hot", "released"] or list(times) != (EFFECTS if workload in (DRAW, SWAP) else []):
         raise SystemExit("Incomplete or out-of-order post effect observations")
 
 
@@ -23,7 +24,10 @@ def measure(classpath, mode, workload):
     times = {}
     captures = {}
     cmd = ["java", "-Xms224m", "-Xmx224m", "-XX:+AlwaysPreTouch", "-XX:ActiveProcessorCount=1",
-           "-ea", "-Djava.awt.headless=true", "-XstartOnFirstThread", "-cp", classpath, "CheckCaveGL", mode, workload]
+           "-ea", "-Djava.awt.headless=true", "-Dfixture.swap=" + str(workload == SWAP).lower(), "-XstartOnFirstThread", "-cp", classpath, "CheckCaveGL", mode, workload]
+    if workload == SWAP:
+        # Keep the offline sampler small and avoid background C2 compilation across anchors.
+        cmd[1:1] = ["-XX:TieredStopAtLevel=1", "-XX:+UseSerialGC"]
     with subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True) as proc:
         counter = MacCounters(proc.pid, "post-effect-fixture")
         for line in proc.stdout:
@@ -69,12 +73,15 @@ def summarize(observations):
 
 
 def main():
-    if sys.platform != "darwin" or len(sys.argv) != 3 or sys.argv[2] not in (DRAW, IDLE):
-        raise SystemExit("Use check-cave-effects.sh with --mac-footprint or --mac-idle-control on macOS")
+    if sys.platform != "darwin" or len(sys.argv) != 3 or sys.argv[2] not in (DRAW, IDLE, SWAP):
+        raise SystemExit("Use check-cave-effects.sh with --mac-footprint, --mac-idle-control or --mac-swap on macOS")
     workload = sys.argv[2]
-    order = ["original", "deferred", "deferred", "original"]
+    candidate = "color" if workload == SWAP else "deferred"
+    order = ["original", candidate, candidate, "original"]
     observations, times = zip(*(measure(sys.argv[1], mode, workload) for mode in order))
     report = summarize(observations)
+    if workload == SWAP:
+        report["adjustedOriginalMinusColor"] = report.pop("adjustedOriginalMinusDeferred")
     print(json.dumps(dict(order=order, workload=workload, requestNanos=times, **report), indent=2))
     if not report["stableAnchors"]:
         raise SystemExit("Unstable empty/released baselines. Keep raw data and repeat the full comparison.")

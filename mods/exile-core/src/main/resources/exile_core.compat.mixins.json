@@ -195,6 +195,7 @@
     "neoforge.StateRegistryMixin",
     "draconicevolution.client.CrystalPonderMixin",
     "alexscaves.CavePostChainMixin",
+    "alexscaves.CaveSwapMixin",
     "alexscaves.CaveTargetMixin",
     "ambientsounds.AirPocketScannerMixin",
     "celestech.SkySpriteKeysMixin",

@@ -1,14 +1,54 @@
-# On-demand cave effects
+# Alex’s Caves render targets
+
+## Color-only intermediate targets
+
+**Cave effect memory** (`caveSwap`) defaults on in Compact and Standard.
+Turn it off in the launcher or set `-Dexilecraft.optimize.caveSwap=false` and restart.
+The separate **Defer cave effects** option stays off by default. The two settings can be combined.
+
+Only the Alex’s Caves Continued 1.1.3 registry on NeoForge 21.1.267 selects this path.
+The bundled irradiation, hologram and purple witch chains each run four passes.
+They read color from `final` and write to `swap`, then reverse the direction and repeat.
+No pass samples the intermediate depth. Minecraft clears the destination before drawing
+with the depth function set to always pass. Keep scene depth on each private output and
+omit the three intermediate depth textures. Stencil, custom post-chain definitions, other
+effects and other owners of the same resource names use the original attachments.
+
+Java 21 and Metal OpenGL 4.1 with .8 ABCD assets passed 108 pixel comparisons across
+both settings, including simultaneous effects, resizing, reload, separate stencil and
+combined depth/stencil. At 1708 × 960 without stencil, the full-size component total fell
+from 78,704,640 to 59,028,480 bytes. With stencil it stayed at 88,542,720 bytes.
+The existing bumpy shader warned about its unused OutSize uniform on both paths.
+
+Run `bash tools/perf/check-cave-effects.sh "$GAME"` with the .8 client directory.
+On macOS append `--mac-swap` for a separate 3456 × 2168 test, using the same guarded
+command described below with a 2 GiB cap. The fixture loads the actual effects, keeps
+the main target live, and samples the hidden process in original, optimized, optimized,
+original order. Both sides warm the same paths and keep eager allocation.
+
+The first two four-process comparisons failed the 12 MiB empty-to-released baseline
+check and were excluded. The final run used a pre-touched 224 MiB heap, Serial GC,
+tier 1 compilation and one JVM processor on both sides. It waited five seconds
+after warmup and two seconds at the settled, hot and released samples. The four
+baseline shifts were within 2.5 MiB. At this size without stencil the two reversed
+pairs measured 91.87 and 91.82 MB less physical memory after settling. Both measured
+91.77 MB less after drawing all three effects. Synchronized target requests took
+0.033–0.072 ms on the original path and 0.034–0.090 ms with color-only swaps.
+This measures the isolated Mac process. Keep the transient allocation sample separate.
+Check in-game shader packs, first draw, frame times and process peak on both profiles.
+Discrete GPU savings may appear in VRAM.
+
+## Deferred allocation
 
 The **Defer cave effects** option is experimental and off in both profiles. It affects only the three Alex’s Caves Continued 1.1.3 post-processing chains. Toggle it in the Exilecraft launcher and restart. The published .7 build has no such option.
 
-## What changes
+### What changes
 
-The mod registers irradiation, hologram and purple witch effects. Each has four passes and two screen-sized targets with color and depth. The launcher property `exilecraft.optimize.caveEffects=true` enables two client mixins on this version alone. Other mods, unknown resources and user-supplied post-chain definitions retain the original behavior.
+The mod registers irradiation, hologram and purple witch effects. These earlier measurements use full depth on both targets with Cave effect memory off. The launcher property `exilecraft.optimize.caveEffects=true` enables two client mixins on this version alone. Other mods, unknown resources and user-supplied post-chain definitions retain the original behavior.
 
-The shaders still compile at resource load. Each chain starts with two 1×1 targets. The first request for the final target expands both to the latest window size before depth copy. A queued effect can reach processing first and expands there as well. The targets retain identity, depth and stencil behavior. The draw restores read and draw framebuffer bindings, texture and pixel unpack bindings, viewport, masks, tests and clear values. Expanded storage stays live while playing. Back at the title screen or server list with the world and connection gone, each unbound pair shrinks to 1×1. Subsequent draws expand the same targets at the latest size. This also works with Return idle memory disabled. [Offline lifecycle checks](native-pressure.md) cover the menu behavior. The GL measurements below predate menu release.
+The shaders still compile at resource load. Each chain starts with two 1×1 targets. The first request for the final target expands both to the latest window size before depth copy. A queued effect can reach processing first and expands there as well. The targets retain their identity and selected attachment layout. The draw restores read and draw framebuffer bindings, texture and pixel unpack bindings, viewport, masks, tests and clear values. Expanded storage stays live while playing. Back at the title screen or server list with the world and connection gone, each unbound pair shrinks to 1×1. Subsequent draws expand the same targets at the latest size. This also works with Return idle memory disabled. [Offline lifecycle checks](native-pressure.md) cover the menu behavior. The GL measurements below predate menu release.
 
-## Hidden OpenGL measurements
+### Hidden OpenGL measurements
 
 On the M5 Max with OpenGL 4.1, both the original registry and the two transformed classes ran the actual three four-pass chains. The test uses an isolated file provider, window dimensions, clock and synthetic inputs. All 27 output readbacks matched byte for byte, including both stencil configurations. Repeated resize, first call through processing, an overridden source pack, a reload before first use and cleanup passed. Both versions warned that the bumpy shader lacks the OutSize uniform. No GL error was observed.
 
@@ -21,7 +61,7 @@ The following are **component bytes** queried at 1708 × 960. Driver allocation 
 
 One-time expansion adds work. Across two local runs the first target request, including a GPU finish, took 1.71–11.61 ms with deferral and 0.003–0.15 ms without. The render check alone cannot predict gameplay frame time.
 
-## Whole-process comparison in the fixture
+### Whole-process comparison in the fixture
 
 Each comparison starts four fresh Java 21 processes in original, deferred, deferred, original order. Each warms both paths and clears them. Tests use a fixed, pre-touched 224 MiB heap and 1708 × 960 targets without stencil. The runner takes three macOS physical footprint samples 50 ms apart per marker and subtracts each process’s own empty reading from the median. The table reports the median of the two paired differences in MiB. Positive values mean the deferred version used less physical memory. The two runs use independent sets of processes.
 
