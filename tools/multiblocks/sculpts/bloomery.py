@@ -24,7 +24,7 @@ def sculpt(p: Pattern) -> Sculpt:
         body.box(c, (c[0] + 1, c[1] + 1, c[2] + 1), brick, skip=("down",))
     for c in p.cells("P"):
         if p.key(c) in p.plate_keys:
-            plaque(body, c, p.plate_face, t("clay_hatch"), t("timber_frame"))
+            plaque(body, c, p.plate_face, t("face_bloomery"), t("timber_frame"))
     boards = Part("bellows")
     y1 = p.cells("B")[0][1]
     for c in replaced(p, "B"):

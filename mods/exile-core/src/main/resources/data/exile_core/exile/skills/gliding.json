@@ -113,7 +113,8 @@
   ],
   "ponder": {
     "components": [
-      "minecraft:elytra"
+      "exile_tinkers:wing_membrane",
+      "tconstruct:travelers_chestplate"
     ],
     "ground": "minecraft:grass_block",
     "show": [
@@ -134,6 +135,6 @@
         ]
       }
     ],
-    "item": "minecraft:elytra"
+    "item": "tconstruct:travelers_chestplate"
   }
 }

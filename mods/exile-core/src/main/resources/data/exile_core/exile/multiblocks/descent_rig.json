@@ -22,7 +22,7 @@
   "keys": {
     "B": "exile_core:lead_bricks",
     "S": "minecraft:iron_bars",
-    "C": "minecraft:end_stone",
+    "C": "exile_core:descent_brake",
     "a": "create:metal_girder",
     "b": "create:gearbox",
     "c": "create:shaft",

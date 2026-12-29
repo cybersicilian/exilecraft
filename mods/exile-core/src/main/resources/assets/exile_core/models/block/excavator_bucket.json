@@ -2,7 +2,7 @@
   "parent": "minecraft:block/orientable",
   "textures": {
     "top": "minecraft:block/cauldron_top",
-    "front": "minecraft:block/anvil_top",
+    "front": "exile_core:block/stations/dig_teeth",
     "side": "minecraft:block/blast_furnace_side"
   }
 }

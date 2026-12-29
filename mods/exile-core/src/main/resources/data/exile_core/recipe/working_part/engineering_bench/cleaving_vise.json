@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " C ",
+    "SVS",
+    " B "
+  ],
+  "key": {
+    "C": {
+      "tag": "c:ingots/cobalt"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "V": {
+      "item": "exile_core:bench_vise"
+    },
+    "B": {
+      "item": "exile_core:steel_bricks"
+    }
+  },
+  "result": {
+    "id": "exile_core:cleaving_vise",
+    "count": 1
+  }
+}

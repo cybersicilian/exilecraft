@@ -1,7 +1,8 @@
 {
   "textures": {
     "clay": "exile_core:block/fired_clay",
-    "particle": "exile_core:block/fired_clay"
+    "particle": "exile_core:block/fired_clay",
+    "cup": "exile_core:block/stations/slag_cup"
   },
   "elements": [
     {
@@ -17,7 +18,13 @@
       ],
       "faces": {
         "north": {
-          "texture": "#clay"
+          "texture": "#cup",
+          "uv": [
+            4,
+            8,
+            12,
+            16
+          ]
         },
         "south": {
           "texture": "#clay"
@@ -52,7 +59,13 @@
           "texture": "#clay"
         },
         "south": {
-          "texture": "#clay"
+          "texture": "#cup",
+          "uv": [
+            4,
+            8,
+            12,
+            16
+          ]
         },
         "east": {
           "texture": "#clay"
@@ -90,7 +103,13 @@
           "texture": "#clay"
         },
         "west": {
-          "texture": "#clay"
+          "texture": "#cup",
+          "uv": [
+            4,
+            8,
+            12,
+            16
+          ]
         },
         "up": {
           "texture": "#clay"
@@ -119,7 +138,13 @@
           "texture": "#clay"
         },
         "east": {
-          "texture": "#clay"
+          "texture": "#cup",
+          "uv": [
+            4,
+            8,
+            12,
+            16
+          ]
         },
         "west": {
           "texture": "#clay"

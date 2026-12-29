@@ -41,14 +41,15 @@ footer{border-top:1px solid #c3cabc;margin-top:14px;padding-top:12px;color:#5261
 <button id="down" aria-label="Previous layer">−</button><input id="height" type="range" aria-label="Top layer" min="1"><button id="up" aria-label="Next layer">+</button><button id="single">Slice</button><button id="all">All</button></div>
 <p id="placement"></p><div id="instructions" class="note"></div></div>
 <div><h2 id="listTitle"></h2><table><thead><tr><th>Material</th><th>Layer</th><th>Total</th></tr></thead><tbody id="bill"></tbody></table>
-<p class="note" id="special"></p><div id="extras"></div></div></div>
-<footer>Quantities describe a valid frame using one choice per symbol. Select a material to isolate it. Gold outlines mark the controller. In Slice view, dots mark required air and blank squares permit other blocks. The in-game ledger resolves tags against the loaded pack.</footer>
+<div class="note" aria-live="polite" id="source"></div><p class="note" id="special"></p><div id="extras"></div></div></div>
+<footer>Quantities describe a valid frame using one choice per symbol. Select a material to isolate it and see how to obtain it. Gold outlines mark the controller. In Slice view, dots mark required air and blank squares permit other blocks. The in-game ledger resolves tags against the loaded pack.</footer>
 </section></main>
 <script>
 const plans=/*PLANS*/[]
+const supplies=/*SOURCES*/{}
 const el=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US')
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-const label=s=>esc(s.split(':').at(-1).replaceAll('_',' ').replace(/\b\w/g,c=>c.toUpperCase()).replace('Rbmk','RBMK'))
+const label=s=>esc(supplies[s]?.name??s.split(':').at(-1).replaceAll('_',' ').replace(/\b\w/g,c=>c.toUpperCase()).replace('Rbmk','RBMK'))
 const button=(t,action,active=false)=>{const b=document.createElement('button');b.innerHTML=t;b.onclick=action;b.setAttribute('aria-pressed',active);return b}
 const colors=['#508b87','#b17950','#78889c','#d7ac57','#986681','#b2aea1','#93a967','#467599','#945443','#5c6952','#695b86','#609697','#999256','#6d7178','#995a75','#714934','#347359','#b9a3c8','#b17b83','#7d8843','#40556e','#db9159']
 // Use a material's characteristic hue first. Reserve a distinct fallback for each remaining row.
@@ -87,7 +88,7 @@ function index(){
  nav.replaceChildren()
  for(const p of plans){
   if(expandable&&!p.bays.length)continue
-  if(![p.id,p.yard?.name,...p.bays.flatMap(b=>[b.effect,...Object.values(b.choices)]),...Object.values(p.choices),...Object.values(p.yard?.choices||{}),...Object.values(p.caps)].join(' ').replaceAll('_',' ').toLowerCase().includes(q.replaceAll('_',' ')))continue
+  if(![p.id,p.yard?.name,...p.bays.flatMap(b=>[b.effect,...Object.values(b.choices)]),...Object.values(p.choices),...Object.values(p.yard?.choices||{}),...Object.values(p.caps),'create:content_observer'].map(t=>t+' '+(supplies[t]?.name||'')).join(' ').replaceAll('_',' ').toLowerCase().includes(q.replaceAll('_',' ')))continue
   if(last!==p.act){last=p.act;nav.insertAdjacentHTML('beforeend','<div class="label">Act '+last+'</div>')}
   const b=button(label(p.id)+'<span>'+fmt(p.total)+'</span>',()=>choose(p,false),base===p)
   nav.append(b)
@@ -116,7 +117,7 @@ function choose(p,extra){
  el('instructions').innerHTML=bay?esc(plan.effect)+'<p>'+(plan.role==='bridge'?
  'Place the next full controller '+shift(plan.step)+', facing the same way. Repeat for up to '+plan.limit+' links in either direction. Shared end blocks count once.':
  'Repeat '+shift(plan.step)+' from the previous start. Up to '+plan.limit+' additions, with no gaps.')+'</p>':
- mode?'Install one observer facing a horizontal machine face, then one machine core behind it. Put <b>'+label(p.caps[plan.assembly])+'</b> on the core. These three blocks are extra. A complete structure boosts this arm within the machine’s limits.':
+ mode?'Place a Smart Observer horizontally with its sensor against the machine, then one machine core behind it. Put <b>'+label(p.caps[plan.assembly])+'</b> on the core. These three blocks are extra. A complete structure boosts this arm within the machine’s limits.':
  'Dimensions are width × depth × height. The front faces down in the slice. '+(job?'One operation uses '+job.cost+' '+label(job.input)+' → '+(job.output?job.count+' '+label(job.output):job.seconds+' s of '+label(job.effect))+'. ':'')+(p.slots!=null?'Base upgrade slots · '+p.slots:'')
  const extras=el('extras');extras.innerHTML=''
  function more(title,content){extras.insertAdjacentHTML('beforeend','<details><summary>'+title+'</summary>'+content+'</details>')}
@@ -128,14 +129,44 @@ function choose(p,extra){
   el('instructions').innerHTML+='<p><b>'+label(plan.assembly)+' · before and after</b></p>'+table+'Values show the cap contribution before machine-specific limits.'
  }else if(!mode){
   if(p.mounts.length)more('Optional fittings',p.mounts.map(m=>'<p><b>'+label(m.role)+'</b> · '+label(m.block)+'<br>'+esc(m.face)+' · '+label(m.part)+'</p>').join(''))
-  more('Service options','<p>One observer facing the machine, one machine core behind it and one of the caps below on top of the core.</p>'+Object.entries(p.caps).map(([k,v])=>'<p>'+label(k)+' · '+label(v)+'</p>').join(''))
+  more('Service options','<p>One Smart Observer facing the machine, one Machine Core behind it and one of the caps below on top of the core.</p>'+Object.entries(p.caps).map(([k,v])=>'<p>'+label(k)+' · '+label(v)+'</p>').join(''))
  }
  index();update()
+}
+// The highlighted cell and the bill use one source. A fitting with no cell still has a recipe.
+function showSource(id){
+ const box=el('source'),s=supplies[id]
+ box.replaceChildren()
+ box.hidden=!s
+ if(!s)return
+ const title=document.createElement('b')
+ title.innerHTML=label(id)
+ box.append(title,document.createElement('br'),s.hint)
+ if(!s.pattern)return
+ const lines=s.pattern.map(row=>row.split('').map(ch=>ch===' '?'·':ch).join(' '))
+ const grid=document.createElement('pre')
+ grid.setAttribute('aria-label','Pattern, top row first. Dots are empty.')
+ grid.textContent=lines.join('\n')
+ box.append(grid)
+ for(const [key,material] of Object.entries(s.key)){
+  const item=material.startsWith('#')?material.slice(1):material
+  const name=label(item)+(material.startsWith('#')?' (tag)':'')
+  const desc=supplies[item]?.hint
+  const row=document.createElement('p')
+  row.innerHTML='<b>'+esc(key)+' · '+name+'</b>'
+  if(desc)row.append(' — '+desc)
+  box.append(row)
+ }
+ const risk=document.createElement('p')
+ risk.innerHTML=label(s.station)+' · '+label(s.skill)+' '+s.level+' rating. Each level short adds 6% failure risk up to 60%.'
+ box.append(risk)
 }
 function update(){
  topLayer=Math.min(plan.size[2],Math.max(1,topLayer));el('height').value=topLayer
  el('single').setAttribute('aria-pressed',slice)
  el('listTitle').textContent=(mode?'Upgrade materials':'Frame materials')+' · layer '+topLayer+'/'+plan.size[2]
+ const working=Object.keys(plan.counts).find(id=>supplies[id]?.pattern)
+ showSource(highlight||working||(mode===true?'create:content_observer':plan.choices[plan.ctrl]))
  let table=el('bill');table.replaceChildren()
  for(const [id,n] of rows){
   let tr=table.insertRow(),k=0
@@ -148,9 +179,9 @@ function update(){
   b.title=id;tr.insertCell().append(b);tr.insertCell().textContent=k||'–';tr.insertCell().textContent=fmt(n)
  }
  if(mode===true){
-  for(const item of ['minecraft:observer',Object.keys(plan.cores)[0],base.caps[plan.assembly]]){
+  for(const item of ['create:content_observer',Object.keys(plan.cores)[0],base.caps[plan.assembly]]){
    const tr=table.insertRow()
-   tr.insertCell().innerHTML='＋ '+label(item)+'<small>Connection · '+label(item.split(':')[0])+'</small>'
+   tr.insertCell().append(button('＋ '+label(item)+'<small>Connection</small>',()=>showSource(item)))
    tr.insertCell().textContent='–';tr.insertCell().textContent='1'
   }
  }

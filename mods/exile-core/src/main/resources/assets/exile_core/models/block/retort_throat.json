@@ -1,0 +1,9 @@
+{
+  "parent": "exile_core:block/working_part",
+  "textures": {
+    "top": "exile_core:formed/star/gilt_corner",
+    "bottom": "exile_core:formed/star/dark_ceramic",
+    "side": "exile_core:formed/star/retort_throat",
+    "casing": "exile_core:block/cut_steel"
+  }
+}

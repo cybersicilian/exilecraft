@@ -1067,9 +1067,9 @@
       "after": [
         "root"
       ],
-      "icon": "minecraft:phantom_membrane",
+      "icon": "exile_core:descent_brake",
       "title": "Descent Rig",
-      "description": "Hammer the frame shown in the plan. Rig a slow descent before the Dragon throws you from a tower. Use 1 × Phantom Membrane on the Descent Rig to gain Slow Falling for 3 min.",
+      "description": "Fit the Descent Brake and strike the frame with a hammer. Rig a slow descent before the Dragon throws you from a tower. Use 1 × Phantom Membrane on the Descent Rig to gain Slow Falling for 3 min.",
       "criteria": [
         {
           "kind": "hint",
@@ -1079,9 +1079,14 @@
         }
       ],
       "recipe_items": [
-        "minecraft:end_stone",
-        "minecraft:iron_bars",
+        "exile_core:descent_brake",
         "exile_core:lead_bricks",
+        "minecraft:iron_bars",
+        "create:metal_girder",
+        "create:gearbox",
+        "create:shaft",
+        "create:flywheel",
+        "exile_core:cut_steel",
         "minecraft:phantom_membrane"
       ]
     },
@@ -1091,9 +1096,9 @@
       "after": [
         "root"
       ],
-      "icon": "minecraft:golden_carrot",
+      "icon": "exile_core:sighting_lens",
       "title": "Horizon Scope",
-      "description": "Hammer the frame shown in the plan. See through the dark while searching the End towers. Use 2 × Golden Carrot on the Horizon Scope to gain Night Vision for 6 min.",
+      "description": "Fit the Sighting Lens and strike the frame with a hammer. See through the dark while searching the End towers. Use 2 × Golden Carrot on the Horizon Scope to gain Night Vision for 6 min.",
       "criteria": [
         {
           "kind": "hint",
@@ -1103,9 +1108,14 @@
         }
       ],
       "recipe_items": [
-        "minecraft:end_stone",
-        "minecraft:quartz_block",
+        "exile_core:sighting_lens",
         "exile_core:lead_glass",
+        "minecraft:quartz_block",
+        "ars_nouveau:sourcestone",
+        "ars_nouveau:arcane_core",
+        "ars_nouveau:scryers_crystal",
+        "exile_core:starglass",
+        "botania:managlass",
         "minecraft:golden_carrot"
       ]
     },
@@ -1115,9 +1125,9 @@
       "after": [
         "root"
       ],
-      "icon": "minecraft:ender_pearl",
+      "icon": "exile_core:pearl_cradle",
       "title": "Pearl Recovery",
-      "description": "Hammer the frame shown in the plan. Recover pearls from spare Eyes after opening the portal. Keep them for jumps between ledges. Use 1 × Ender Eye on the Pearl Recovery to get 1 × Ender Pearl.",
+      "description": "Fit the Pearl Cradle and strike the frame with a hammer. Recover pearls from spare Eyes after opening the portal. Keep them for jumps between ledges. Use 1 × Ender Eye on the Pearl Recovery to get 1 × Ender Pearl.",
       "criteria": [
         {
           "kind": "hint",
@@ -1127,9 +1137,14 @@
         }
       ],
       "recipe_items": [
-        "minecraft:end_stone",
-        "minecraft:glass",
+        "exile_core:pearl_cradle",
         "minecraft:obsidian",
+        "minecraft:glass",
+        "ars_nouveau:sourcestone",
+        "ars_nouveau:source_gem_block",
+        "botania:managlass",
+        "ars_nouveau:arcane_pedestal",
+        "minecraft:amethyst_block",
         "minecraft:ender_eye"
       ]
     },
@@ -1139,9 +1154,9 @@
       "after": [
         "root"
       ],
-      "icon": "minecraft:fire_charge",
+      "icon": "exile_core:retort_throat",
       "title": "Charge Retort",
-      "description": "Hammer the frame shown in the plan. Recover blaze powder from surplus fire charges for Eyes of Ender. Use 3 × Fire Charge on the Charge Retort to get 1 × Blaze Powder.",
+      "description": "Fit the Retort Throat and strike the frame with a hammer. Recover blaze powder from surplus fire charges for Eyes of Ender. Use 3 × Fire Charge on the Charge Retort to get 1 × Blaze Powder.",
       "criteria": [
         {
           "kind": "hint",
@@ -1151,9 +1166,14 @@
         }
       ],
       "recipe_items": [
-        "exile_core:lead_glass",
-        "exile_core:lead_bricks",
+        "exile_core:retort_throat",
         "minecraft:obsidian",
+        "exile_core:lead_bricks",
+        "exile_core:steel_grate",
+        "exile_core:resonance_coil",
+        "oritech:machine_core_2",
+        "create:mechanical_pump",
+        "exile_core:steel_pillar",
         "minecraft:fire_charge"
       ]
     },
@@ -1163,9 +1183,9 @@
       "after": [
         "root"
       ],
-      "icon": "minecraft:obsidian",
+      "icon": "exile_core:anchor_yoke",
       "title": "Void Anchor",
-      "description": "Hammer the frame shown in the plan. Brace for the Dragon’s blows while tearing down the caged crystals. Use 4 × Obsidian on the Void Anchor to gain Resistance for 2 min.",
+      "description": "Fit the Anchor Yoke and strike the frame with a hammer. Brace for the Dragon’s blows while tearing down the caged crystals. Use 4 × Obsidian on the Void Anchor to gain Resistance for 2 min.",
       "criteria": [
         {
           "kind": "hint",
@@ -1175,9 +1195,14 @@
         }
       ],
       "recipe_items": [
-        "minecraft:end_stone",
+        "exile_core:anchor_yoke",
+        "minecraft:obsidian",
         "minecraft:iron_block",
-        "minecraft:obsidian"
+        "minecraft:crying_obsidian",
+        "ars_nouveau:arcane_core",
+        "minecraft:purpur_pillar",
+        "neovitae:bloodstone_brick",
+        "ars_nouveau:source_gem_block"
       ]
     },
     "frame_rbmk": {

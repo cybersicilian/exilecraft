@@ -2305,9 +2305,9 @@
       "after": [
         "root"
       ],
-      "icon": "minecraft:gravel",
+      "icon": "exile_core:riddle_mesh",
       "title": "Gravel Riddle",
-      "description": "Lay three cobblestones in a row. Put a log above each end and gravel above the centre. Strike with a hammer. Sift flint for knapping. Use 3 × Gravel on the Gravel Riddle to get 1 × Flint.",
+      "description": "Set a stripped oak log between two cobblestones. Stand a log on each stone and fit the Woven Riddle between them. Strike it with a loose stone. Use 3 × Gravel on the Gravel Riddle to get 1 × Flint.",
       "criteria": [
         {
           "kind": "hint",
@@ -2317,9 +2317,11 @@
         }
       ],
       "recipe_items": [
-        "minecraft:gravel",
+        "exile_core:riddle_mesh",
+        "minecraft:cobblestone",
         "minecraft:oak_log",
-        "minecraft:cobblestone"
+        "minecraft:stripped_oak_log",
+        "minecraft:gravel"
       ]
     },
     "route_awake": {

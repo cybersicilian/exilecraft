@@ -8,7 +8,7 @@
   "parent": "exile_frontier:ender_dragon/root",
   "display": {
     "icon": {
-      "id": "minecraft:fire_charge"
+      "id": "exile_core:retort_throat"
     },
     "title": {
       "translate": "exile_frontier.adv.ender_dragon.frame_charge_retort"

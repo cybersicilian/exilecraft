@@ -69,7 +69,7 @@ def sculpt(p: Pattern) -> Sculpt:
         body.box((x - 0.5 * PX, c[1] + 6 * PX, z - 0.5 * PX), (x + 0.5 * PX, roof, z + 0.5 * PX), t("rope_lashing"))
         body.box((x - 2.5 * PX, c[1] + 5 * PX, z - 0.5 * PX), (x + 2.5 * PX, c[1] + 6 * PX, z + 0.5 * PX), timber)
     for c in p.cells("".join(p.plate_keys)):
-        plaque(body, c, p.plate_face, t("clay_hatch"), timber)
+        plaque(body, c, p.plate_face, t("face_curing_chamber"), timber)
     # the smoke cowl on the ridge: a seat on the body, the hood and its vane turning on it
     cx, cz = w / 2, d / 2
     seat = ridge + 5 * PX

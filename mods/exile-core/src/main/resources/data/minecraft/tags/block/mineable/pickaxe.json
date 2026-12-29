@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "#exile_core:frame_parts/pickaxe",
     "exile_core:find_urn",
     "exile_core:heartblood_altar",
     "exile_core:quern",

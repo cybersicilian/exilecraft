@@ -6,5 +6,5 @@ execute if entity @s[y_rotation=45..135] rotated 90 0 run function diegetics:pro
 execute if entity @s[y_rotation=135..-135] rotated 180 0 run function diegetics:process/setup/first_log
 execute if entity @s[y_rotation=-135..-45] rotated -90 0 run function diegetics:process/setup/first_log
 give @s minecraft:oak_log
-give @s tconstruct:small_blade[tconstruct:material="tconstruct:flint"]
+give @s tconstruct:small_blade[custom_data={Material:"tconstruct:flint"}]
 tellraw @s [{"text": "first_log: ", "color": "aqua"}, {"text": "drop the oak log and pick it up for the card; then use the knife on the standing log's top (not sneaking): it becomes a stump and pops a bark strip", "color": "gray"}]

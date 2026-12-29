@@ -34,15 +34,19 @@ after writing, so a regenerated definition keeps its look. `tools/multiblocks/lo
 from __future__ import annotations
 
 import argparse
+from copy import copy
 import json
 import math
 import re
 import sys
 from pathlib import Path
+from typing import NamedTuple
 
 ROOT = Path(__file__).resolve().parents[2]
 CORE = ROOT / "mods/exile-core/src/main/resources"
 HBM = ROOT / "mods/hbm-ntm/src/main/resources"
+WORKING_PARTS = json.loads(Path(__file__).with_name("working_parts.json").read_text())
+PANELS = json.loads(Path(__file__).with_name("working_panels.json").read_text())
 ERAS = (("hearth", range(0, 3)), ("mill", range(3, 6)), ("foundry", range(6, 8)), ("star", range(8, 11)))
 FACES = ("north", "south", "west", "east", "down", "up")
 STEP = {"north": (0, 0, -1), "south": (0, 0, 1), "west": (-1, 0, 0), "east": (1, 0, 0), "down": (0, -1, 0), "up": (0, 1, 0)}
@@ -234,7 +238,16 @@ class Space:
         return round(8 + 16 * (w - self.c[i]) / self.s, 4)
 
 
+class Inlay(NamedTuple):
+    """A stamp and its backing, kept hashable while the mesh is cut into visible rectangles."""
+
+    tile: str
+    backing: str
+
+
 def tex_of(tex, face):
+    if isinstance(tex, Inlay):
+        return tex.tile if face == "south" else tex.backing
     if isinstance(tex, str):
         return tex
     if face in tex:
@@ -290,7 +303,7 @@ def model_json(shape: Shape, space: Space, era: str, comment: str, sheet: str = 
         # Spans shorter than a block can use a shifted UV window. Never split
         # the thin back of an exposed quad, or add a seam to a rotated part.
         def spans(lo, hi):
-            if rot is not None or not shape.tile or hi - lo <= 1 + EPS:
+            if rot is not None or not shape.tile or isinstance(tex, Inlay) or hi - lo <= 1 + EPS:
                 return [(lo,hi)]
             return cuts(lo,hi)
         xs, ys, zs = spans(x0,x1), spans(y0,y1), spans(z0,z1)
@@ -302,7 +315,9 @@ def model_json(shape: Shape, space: Space, era: str, comment: str, sheet: str = 
                     for face in FACES:
                         if not edge[face] or face in skip:
                             continue
-                        faces[face] = {"uv": [round(v, 3) for v in uv(face, (ax, ay, az, bx, by, bz))], "texture": ref(tex_of(tex, face))}
+                        surface = tex_of(tex, face)
+                        coords = [0, 0, 16, 16] if isinstance(tex, Inlay) and face == "south" else uv(face, (ax, ay, az, bx, by, bz))
+                        faces[face] = {"uv": [round(v, 3) for v in coords], "texture": ref(surface)}
                     if not faces:
                         continue
                     el = {"from": [space.m(ax, 0), space.m(ay, 1), space.m(az, 2)], "to": [space.m(bx, 0), space.m(by, 1), space.m(bz, 2)]}
@@ -1040,6 +1055,30 @@ def num(v):
     return int(v) if v == int(v) else v
 
 
+def with_panel(p: Pattern, look: Look):
+    """A square on an exposed south face. Coordinates are pixels from the
+    controller so each size uses the same drawing. Leave moving groups, active
+    overlays, geometry used by the clearance test and the original scale intact.
+    """
+    family = p.form.get("group", p.name)
+    if family not in PANELS:
+        return look.body
+    tile = WORKING_PARTS.get(family, {}).get("id", "face_" + family)
+    x, y, z, width = PANELS[family]
+    cx, cy, cz = p.ctrl
+    # Plates must touch the actual frame. Fail if a redraw leaves one floating.
+    a, b, front = cx + x / 16, cy + y / 16, cz + z / 16
+    if width <= 0 or not any(
+            abs(box[5] - front) < .0001 and box[0] <= a + .0001 and box[1] <= b + .0001
+            and box[3] >= a + width / 16 - .0001 and box[4] >= b + width / 16 - .0001
+            and "south" not in box[8] for box in look.body.all_boxes()):
+        raise ValueError("check front panel support on " + p.name)
+    body = copy(look.body)
+    body.boxes = list(look.body.boxes)
+    body.px(p.ctrl, x, y, z, x + width, y + width, z + .16, Inlay(tile, tile), skip=("north",))
+    return body
+
+
 def build(p: Pattern, look: Look, res: Path):
     """The model files (path -> text) and the form block's look keys for one machine."""
     ns, name = p.namespace, p.name
@@ -1052,7 +1091,7 @@ def build(p: Pattern, look: Look, res: Path):
     scale = max(1.0, math.ceil(max(hi[i] - lo[i] for i in range(3)) / 3 * 10000) / 10000)
     space = Space(centre, scale)
     what = name.replace("_", " ")
-    files[folder / f"{name}.json"] = model_json(look.body, space, look.era,
+    files[folder / f"{name}.json"] = model_json(with_panel(p, look), space, look.era,
         f"The formed {what}'s still body, in the {look.era} sheet. Written by tools/multiblocks/formed_models.py from the definition's "
         f"pattern; authored about its own centre and drawn at scale {num(scale)} (FormLook.Body). Do not edit by hand.")
     cx, cy, cz = p.ctrl

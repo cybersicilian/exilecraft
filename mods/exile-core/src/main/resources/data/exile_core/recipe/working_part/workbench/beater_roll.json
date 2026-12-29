@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " S ",
+    "RGR",
+    "BSB"
+  ],
+  "key": {
+    "B": {
+      "item": "exile_core:bronze_bricks"
+    },
+    "S": {
+      "tag": "c:plates/bronze"
+    },
+    "R": {
+      "item": "exile_core:bronze_rod"
+    },
+    "G": {
+      "item": "exile_core:bronze_gear"
+    }
+  },
+  "result": {
+    "id": "exile_core:beater_roll",
+    "count": 1
+  }
+}

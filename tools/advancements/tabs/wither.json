@@ -1121,9 +1121,9 @@
       "after": [
         "root"
       ],
-      "icon": "exile_core:timer_1s",
+      "icon": "exile_core:contact_comb",
       "title": "Relay Stripper",
-      "description": "Hammer the frame shown in the plan. Recover dust for Fluix crystals from spare timers. Use 2 × 1 Second Timer on the Relay Stripper to get 3 × Cinnabar Dust.",
+      "description": "Fit the Contact Comb and strike the frame with a hammer. Recover dust for Fluix crystals from spare timers. Use 2 × 1 Second Timer on the Relay Stripper to get 3 × Cinnabar Dust.",
       "criteria": [
         {
           "kind": "hint",
@@ -1133,9 +1133,13 @@
         }
       ],
       "recipe_items": [
-        "exile_core:lead_glass",
-        "minecraft:copper_block",
+        "exile_core:contact_comb",
         "exile_core:steel_bricks",
+        "minecraft:copper_block",
+        "exile_core:resonance_coil",
+        "create:mechanical_piston",
+        "oritech:machine_core_1",
+        "create:shaft",
         "exile_core:timer_1s"
       ]
     },
@@ -1145,9 +1149,9 @@
       "after": [
         "root"
       ],
-      "icon": "minecraft:ghast_tear",
+      "icon": "exile_core:condensing_coil",
       "title": "Soul Condenser",
-      "description": "Hammer the frame shown in the plan. Draw a healing reserve just before you summon the Wither. Use 1 × Ghast Tear on the Soul Condenser to gain Regeneration for 45 s.",
+      "description": "Fit the Condensing Coil and strike the frame with a hammer. Draw a healing reserve just before you summon the Wither. Use 1 × Ghast Tear on the Soul Condenser to gain Regeneration for 45 s.",
       "criteria": [
         {
           "kind": "hint",
@@ -1157,9 +1161,14 @@
         }
       ],
       "recipe_items": [
-        "minecraft:soul_sand",
-        "exile_core:lead_glass",
+        "exile_core:condensing_coil",
         "minecraft:polished_blackstone",
+        "exile_core:lead_glass",
+        "neovitae:bloodstone_brick",
+        "botania:managlass",
+        "ars_nouveau:arcane_core",
+        "neovitae:blood_stained_glass",
+        "ars_nouveau:source_gem_block",
         "minecraft:ghast_tear"
       ]
     },
@@ -1169,9 +1178,9 @@
       "after": [
         "route_current"
       ],
-      "icon": "minecraft:amethyst_block",
+      "icon": "exile_core:sample_prism",
       "title": "Catalytic Plant",
-      "description": "Strike the frame with a hammer. Keep a sample in the plant and supply feed, power and Liquid Resonance for each batch.",
+      "description": "Fit the Sample Prism under the hopper. Hammer the frame. Keep the original in its socket and add feed, power and Liquid Resonance for each batch. Some routes also need a catalyst.",
       "criteria": [
         {
           "kind": "hint",
@@ -1181,7 +1190,12 @@
         }
       ],
       "recipe_items": [
-        "minecraft:amethyst_block"
+        "exile_core:sample_prism",
+        "minecraft:copper_block",
+        "minecraft:iron_block",
+        "minecraft:redstone_block",
+        "minecraft:hopper",
+        "minecraft:glass"
       ]
     },
     "frame_deep_bore": {
@@ -1211,9 +1225,9 @@
       "after": [
         "root"
       ],
-      "icon": "minecraft:spyglass",
+      "icon": "exile_core:orrery_mount",
       "title": "Observatory",
-      "description": "Give the telescope open sky. Read the moon phase on the dial before attempting a night working. Assemble the plan and strike the frame with a hammer.",
+      "description": "Fit the Orrery Mount between Sourcestone and an Arcane Pedestal. Leave the sky clear, then strike the frame with a hammer. Read the moon phase on the dial.",
       "criteria": [
         {
           "kind": "hint",
@@ -1223,6 +1237,11 @@
         }
       ],
       "recipe_items": [
+        "exile_core:orrery_mount",
+        "ars_nouveau:sourcestone",
+        "ars_nouveau:scryers_crystal",
+        "minecraft:daylight_detector",
+        "ars_nouveau:arcane_pedestal",
         "minecraft:spyglass"
       ]
     },

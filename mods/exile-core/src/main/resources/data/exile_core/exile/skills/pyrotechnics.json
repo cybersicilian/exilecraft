@@ -114,7 +114,7 @@
     "ground": "minecraft:grass_block",
     "show": [
       {
-        "id": "minecraft:dispenser",
+        "id": "minecraft:oak_log",
         "at": [
           2,
           1,

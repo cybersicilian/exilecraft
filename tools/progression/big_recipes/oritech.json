@@ -34,14 +34,14 @@
     "m": "oritech:motor",
     "T": "create:fluid_tank",
     "c": "#c:ingots/steel",
-    "s": "oritech:processing_unit",
+    "s": "exile_core:timer_1s",
     "L": "#c:plates/plastic",
     "b": "#oritech:plating"
    },
    "remove": [
     "oritech:crafting/centrifugealt"
    ],
-   "why": "Spinning tanks on a steel rotor (5x3); the jar's alternate recipe is removed."
+   "why": "Two timers govern the paired tanks on a steel rotor. The centrifuge spins the carbon fibre needed for the first processing unit (5x3)."
   },
   {
    "item": "oritech:cooler_block",

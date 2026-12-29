@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Writes a Ponder scene for every formed frame (data/exile_core/exile/multiblocks) into ponder/forms.json.
+"""Writes a Ponder scene for every formed frame (data/*/exile/multiblocks) into ponder/forms.json.
 
 A frame is shown the way it is built: its courses go up one beat each, bottom first, with the course's main block in
-the hand and no words, then it is struck with a hammer and forms (the one line it says). Frames that come in sizes
+the hand. A working part gets its own focus and a pointer to its bench. Strike to form. Frames that come in sizes
 (the kiln, bloomery, greenhouse, silo, gantry, evaporation tower) show their smallest; the others form the same way.
 Use the first exact block the pack still offers for each key. Retired vanilla matchers remain in the data for old
 builds and GameTests; "any" and "air" cells stay empty. A frame drawn from a controller block of its own (the
@@ -32,7 +32,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from gen_ponder import all_lang, card_lines, dump_scenes  # noqa: E402
 sys.path.insert(0, str(ROOT / "tools" / "advancements"))
 from ids import Ids  # noqa: E402
-MULTIBLOCKS = ROOT / "mods" / "exile-core" / "src" / "main" / "resources" / "data" / "exile_core" / "exile" / "multiblocks"
+MULTIBLOCKS = ROOT / "mods" / "*" / "src/main/resources/data" / "*" / "exile/multiblocks"
+sys.path.insert(0, str(ROOT / "tools/multiblocks"))
+import working_parts  # noqa: E402
 ASSETS = ROOT / "mods" / "exile-core" / "src" / "main" / "resources" / "assets" / "exile_core"
 OUT = ASSETS / "ponder" / "forms.json"
 LANG = ASSETS / "lang" / "en_us.json"
@@ -51,7 +53,7 @@ ITEM = {"minecraft:water_cauldron": "minecraft:cauldron", "minecraft:water": "mi
         "minecraft:lava": "minecraft:lava_bucket"}
 SIZED = re.compile(r"_(\d+|\d+x\d+)(_mirrored)?$")
 DOC = ["Ponder scenes for the formed frames, WRITTEN by tools/diegetics/gen_form_ponder.py from",
-       "data/exile_core/exile/multiblocks: edit the multiblock or the generator, never this file. Same format as",
+       "data/*/exile/multiblocks: edit the multiblock or the generator, never this file. Same format as",
        "scenes.json, with a title and per-beat say lines in place of a process card (compat/ponder/ProcessScene)."]
 
 
@@ -114,21 +116,33 @@ def scene(name: str, data: dict, lang: dict, sizes: int, card: str | None = None
     ctl = data["controller"]
     keep = set(data.get("form", {}).get("keep") or [])
     beats, ctl_at = [], None
+    part = working_parts.FIT.get(group(name, data))
     for y in range(len(data["layers"])):
         course = [(x + ox, y + 1, z + oz, b) for x, yy, z, b in cs if yy == y]
         if not course:
             continue
         main = Counter(b.split("[")[0] for *_, b in course).most_common(1)[0][0]
         mid = sorted(course)[len(course) // 2]
-        beats.append({"show": [{"id": b, "at": [x, y, z]} for x, y, z, b in course],
-                      "item": ITEM.get(main, main), "focus": list(mid[:3])})
+        beat = {"show": [{"id": b, "at": [x, y, z]} for x, y, z, b in course],
+                "item": ITEM.get(main, main), "focus": list(mid[:3])}
+        if part:
+            item = working_parts.identifier(part["id"])
+            for x, y1, z, b in course:
+                if b == item:
+                    age = data["act"] if "act" in data else data["upgrades"]["act"]
+                    where = working_parts.station(age).replace("_", " ")
+                    label = part["name"]
+                    beat.update(item=item, focus=[x, y1, z], say=f"Make the {label} at the {where}. Fit it here.")
+        beats.append(beat)
     for y, layer in enumerate(data["layers"]):
         for z, row in enumerate(layer):
             if ctl in row:
                 ctl_at = [row.index(ctl) + ox, y + 1, z + oz]
-    act = data.get("upgrades", {}).get("act", 0)
+    act = data.get("act", data.get("upgrades", {}).get("act", 0))
     strike = {"item": "tconstruct:sledge_hammer" if act >= 5 else "minecraft:flint", "smoke": True,
               "focus": ctl_at or beats[-1]["focus"], "say": "Use a hammer to finish the frame."}
+    if name == "gravel_riddle":
+        strike.update(item="exile_tinkers:loose_stone", say="Strike it with a loose stone. Feed three gravel for one flint.")
     if sizes > 1:
         strike["say"] = "Use a hammer to finish the frame. The same step works for larger sizes."
     beats.append(strike)
@@ -140,6 +154,8 @@ def scene(name: str, data: dict, lang: dict, sizes: int, card: str | None = None
     components += [ITEM.get(b, b) for b in dict.fromkeys([*hang, *shown]) if b in STATIONS]
     if not components:   # all vanilla stock: hang it on its controller block alone
         components = [ITEM.get(b, b) for b in hang[-1:] if b]
+    if part:
+        components.insert(0, working_parts.identifier(part["id"]))
     components = list(dict.fromkeys(components))[:3]
     if not components:
         return None
@@ -161,8 +177,8 @@ def cards() -> dict[str, str]:
     return out
 
 
-def card_for(name: str, known: dict[str, str]) -> str | None:
-    return next((t for pat, t in known.items() if fnmatch.fnmatch(f"exile_core:{name}", pat)), None)
+def card_for(name: str, known: dict[str, str], namespace: str = "exile_core") -> str | None:
+    return next((t for pat, t in known.items() if fnmatch.fnmatch(f"{namespace}:{name}", pat)), None)
 
 
 def build() -> dict:
@@ -170,12 +186,17 @@ def build() -> dict:
     known = cards()
     ledger = Ids.load()
     frames: dict[str, list[tuple[str, dict]]] = {}
+    owners = {}
     for path in sorted(glob.glob(str(MULTIBLOCKS / "*.json"))):
         data = json.load(open(path))
         if "form" not in data:   # a controller-block structure (factory hall, storehouse): its own process scene
             continue
         name = Path(path).stem
-        frames.setdefault(group(name, data), []).append((name, data))
+        family = group(name, data)
+        namespace = Path(path).parents[2].name
+        if owners.setdefault(family, namespace) != namespace:
+            raise ValueError(f"ambiguous Ponder frame {family}")
+        frames.setdefault(family, []).append((name, data))
     scenes = {}
     for key, members in sorted(frames.items()):
         name, data = min(members, key=lambda m: size_key(*m))
@@ -184,9 +205,13 @@ def build() -> dict:
             data["keys"] = {k: display_block(v, ledger) for k, v in data["keys"].items()}
         except ValueError as err:
             raise ValueError(f"{name}: {err}") from err
-        s = scene(name, data, lang, len({n for n, _ in members if "_mirrored" not in n}), card_for(name, known))
+        s = scene(name, data, lang, len({n for n, _ in members if "_mirrored" not in n}), card_for(name, known, owners[key]))
         if not s:
             raise ValueError(f"{name}: no frame or item anchor")
+        owner = owners[key]
+        if owner != "exile_core":
+            s["title"] = lang.get(f"{owner}.multiblock.{name}", s["title"])
+            s["requires"] = owner
         for anchor in s["components"]:
             if ledger.no_item(anchor):
                 raise ValueError(f"{name}: missing item model for {anchor}")

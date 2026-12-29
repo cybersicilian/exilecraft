@@ -8,7 +8,7 @@
   "parent": "exile_frontier:wither/root",
   "display": {
     "icon": {
-      "id": "minecraft:amethyst_block"
+      "id": "exile_core:sample_prism"
     },
     "title": {
       "translate": "exile_frontier.adv.wither.frame_catalytic_plant"

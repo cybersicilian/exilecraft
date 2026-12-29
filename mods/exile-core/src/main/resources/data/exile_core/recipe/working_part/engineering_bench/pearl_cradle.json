@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "R R",
+    "WRW",
+    " E "
+  ],
+  "key": {
+    "R": {
+      "item": "exile_core:bronze_rod"
+    },
+    "W": {
+      "item": "exile_core:silver_wire"
+    },
+    "E": {
+      "item": "minecraft:end_stone"
+    }
+  },
+  "result": {
+    "id": "exile_core:pearl_cradle",
+    "count": 1
+  }
+}

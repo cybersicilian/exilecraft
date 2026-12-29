@@ -36,7 +36,7 @@
   "keys": {
     "B": "minecraft:polished_basalt",
     "S": "minecraft:magma_block",
-    "C": "minecraft:tinted_glass",
+    "C": "exile_core:draught_valve",
     "a": "minecraft:red_nether_bricks",
     "b": "exile_core:pyrrhium_coil",
     "c": "exile_core:steel_grate",

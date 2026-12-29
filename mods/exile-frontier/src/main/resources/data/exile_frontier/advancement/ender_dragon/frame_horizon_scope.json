@@ -8,7 +8,7 @@
   "parent": "exile_frontier:ender_dragon/root",
   "display": {
     "icon": {
-      "id": "minecraft:golden_carrot"
+      "id": "exile_core:sighting_lens"
     },
     "title": {
       "translate": "exile_frontier.adv.ender_dragon.frame_horizon_scope"

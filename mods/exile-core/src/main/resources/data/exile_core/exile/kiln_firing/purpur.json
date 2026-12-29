@@ -1,0 +1,11 @@
+{
+  "_comment": "Purpur is a ceramic feedstock in the Vacuum Freezer. Firing one chorus fruit makes one popped fruit at the smelting rate. Other food stays in the kitchen.",
+  "entries": [
+    {
+      "input": "minecraft:chorus_fruit",
+      "result": "minecraft:popped_chorus_fruit",
+      "count": 1,
+      "ticks": 8000
+    }
+  ]
+}

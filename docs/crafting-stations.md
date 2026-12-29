@@ -134,9 +134,11 @@ skylight counts and a stone or wooden one doesn't. The observatory's workings th
 `exile/sky_workings/*.json` (`crafting/SkyWorkings`): by day, or under the wrong moon, the bench refuses them with the
 time mark before a stroke is spent, and a worker waits. Marked so far (agent defaults): the archmage book upgrade at
 night; the end crystal under a full or gibbous moon (phases 0, 1, 7). Tested by `crafting/ObservatoryGameTest`. The
-observatory itself is formed (#2303, `exile/multiblocks/observatory.json`): a stone plinth with a telescope (a lightning
-rod) on it and an orrery (a daylight detector) beside it; the bench against the plinth stands at tier 4 only with it
-(arcana.json's `"formed"`). An empty hand on the orrery reads the moon's phase; on the telescope it says whether the
+observatory itself is formed (#2303, `exile/multiblocks/observatory.json`). At the Engineering Bench, flank
+a Silver Gear with two Bronze Rods, then set Lead Glass above and an Arcane Core below. Place this Orrery Mount
+between Resonance Stone on the left and an Arcane Pedestal on the right. Place a Daylight Detector over the
+stone and a Scry Crystal over the mount. Strike the mount to form the observatory. The bench beside it
+requires the formed structure for tier 4. An empty hand on the orrery reads the moon's phase; on the telescope it says whether the
 night workings can come off now, a time mark by day and a missing mark under a shut sky (`crafting/Observatory`,
 `crafting/ObservatoryFormGameTest`; written, not compiled; formed model from `tools/multiblocks/formed_models.py`, not seen in a client). Not read
 yet: a wand's deck laid along the tray (#1518). Tested by `crafting/ArcanaStudyGameTest`. It is also where enchanting happens (#2416): use the bench with lapis and it opens Apothic Enchanting's screen, reading the bookshelves around the bench as a table would. The vanilla and Apothic enchanting tables are cut.

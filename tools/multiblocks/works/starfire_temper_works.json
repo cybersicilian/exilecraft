@@ -3,7 +3,7 @@
   "size": [27,26,47],
   "desk": 13,
   "upgrades": {"slots": 8, "act": 10},
-  "stock_blocks": {"B": "minecraft:obsidian", "S": "minecraft:smooth_quartz", "C": "exile_core:pyrrhium_coil"},
+  "stock_blocks": {"B": "minecraft:obsidian", "S": "minecraft:smooth_quartz", "C": "exile_core:tempering_tuyere"},
   "process": {"input": "minecraft:blaze_powder", "cost": 4, "recovery": 160, "effect": "minecraft:strength", "seconds": 300},
   "finish": ["813443","ffaf49"],
   "materials": {"B":"242531","G":"373845","F":"585567","C":"d7c8a5","J":"ac6842","T":"ebb555","P":"8f796a","A":"ad4731"},

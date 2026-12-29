@@ -4,6 +4,8 @@ import json
 from collections import Counter
 from pathlib import Path
 
+import frame_stock
+
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / 'mods/exile-core/src/main/resources/data/exile_core/exile'
 TAGS = {'#minecraft:planks':'minecraft:spruce_planks', '#minecraft:logs':'minecraft:spruce_log',
@@ -34,7 +36,7 @@ def pattern(data):
         v = options[key]
         if v == ['minecraft:air']:
             v = ['air']
-        item = 'any' if 'any' in v else 'air' if 'air' in v else TAGS.get(v[0], v[0])
+        item = TAGS.get(v[0], v[0])
         assert not item.startswith('#'), item
         choices[key] = item
     counts = Counter()
@@ -49,6 +51,25 @@ def pattern(data):
         counts[item] += 1
     return dict(layers=layers, keys=options, choices=choices, counts=counts,
                 size=[width,depth,len(layers)], total=sum(counts.values())+doors, ctrl=ctrl)
+
+
+def supplies():
+    """Reuse the field directions and working-part definitions from the in-game Ledger."""
+    parts = frame_stock.parts
+    leads = frame_stock.sources()
+    patterns = {}
+    for _, row, age in parts.records():
+        patterns[parts.identifier(row["id"])] = dict(
+            name=row["name"], skill=parts.skill(age), level=parts.LEVELS[age],
+            station=parts.station(age), pattern=row["pattern"], key=row["key"])
+    known = {**patterns, "create:content_observer":{"name":"Smart Observer"},
+             "minecraft:redstone":{"name":"Cinnabar Dust"}, "minecraft:redstone_block":{"name":"Cinnabar Block"}}
+    for path in sorted(ROOT.glob("mods/*/src/main/resources/assets/*/lang/en_us.json")):
+        for key, name in read(path).items():
+            kind, _, address = key.partition(".")
+            if kind in {"block", "item"} and (item := address.replace(".", ":", 1)) in leads:
+                known.setdefault(item, {"name": name})
+    return {item: dict(hint=row["hint"], **known.get(item, {})) for item, row in leads.items()}
 
 
 def book():
@@ -93,5 +114,7 @@ if __name__=='__main__':
     args=parser.parse_args()
     rows=book()
     html=Path(__file__).with_name('build_book.html').read_text()
-    args.output.write_text(html.replace('/*PLANS*/[]',json.dumps(rows,separators=(',',':')).replace('<',r'\u003c')))
+    def encoded(value):
+        return json.dumps(value, separators=(',', ':')).replace('<', r'\u003c')
+    args.output.write_text(html.replace('/*PLANS*/[]', encoded(rows)).replace('/*SOURCES*/{}', encoded(supplies())))
     print(len(rows),'layouts,',len({r['host'] for r in rows}),'families,',len({r['host'] for r in rows if r['yard']}),'optional structures')

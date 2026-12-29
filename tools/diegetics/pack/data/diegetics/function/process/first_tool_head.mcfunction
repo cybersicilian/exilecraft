@@ -5,8 +5,8 @@ execute if entity @s[y_rotation=-45..45] rotated 0 0 run function diegetics:proc
 execute if entity @s[y_rotation=45..135] rotated 90 0 run function diegetics:process/setup/first_tool_head {toward:"east",away:"west",left:"south",right:"north",rot:90}
 execute if entity @s[y_rotation=135..-135] rotated 180 0 run function diegetics:process/setup/first_tool_head {toward:"south",away:"north",left:"west",right:"east",rot:180}
 execute if entity @s[y_rotation=-135..-45] rotated -90 0 run function diegetics:process/setup/first_tool_head {toward:"west",away:"east",left:"north",right:"south",rot:-90}
-give @s tconstruct:pick_head[tconstruct:material="tconstruct:flint"]
-give @s tconstruct:small_blade[tconstruct:material="tconstruct:flint"]
+give @s tconstruct:pick_head[custom_data={Material:"tconstruct:flint"}]
+give @s tconstruct:small_blade[custom_data={Material:"tconstruct:flint"}]
 give @s minecraft:stick 2
 give @s exile_tinkers:cordage 2
 give @s exile_tinkers:loose_granite

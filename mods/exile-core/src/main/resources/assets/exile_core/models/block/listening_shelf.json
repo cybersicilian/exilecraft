@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:block/cube_bottom_top",
   "textures": {
-    "side": "minecraft:block/chiseled_bookshelf_occupied",
+    "side": "exile_core:block/stations/listening_cone",
     "top": "minecraft:block/sculk_catalyst_top",
     "bottom": "minecraft:block/sculk"
   }

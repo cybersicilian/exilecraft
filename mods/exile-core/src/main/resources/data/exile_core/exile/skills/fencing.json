@@ -107,12 +107,12 @@
   ],
   "ponder": {
     "components": [
-      "minecraft:barrel"
+      "exile_core:oak_barrel"
     ],
     "ground": "minecraft:oak_planks",
     "show": [
       {
-        "id": "minecraft:barrel",
+        "id": "exile_core:oak_barrel",
         "at": [
           2,
           1,

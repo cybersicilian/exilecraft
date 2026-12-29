@@ -130,7 +130,7 @@
   ],
   "ponder": {
     "components": [
-      "minecraft:anvil"
+      "tconstruct:tinkers_anvil"
     ],
     "ground": "minecraft:oak_planks",
     "show": [
@@ -143,7 +143,7 @@
         ]
       },
       {
-        "id": "minecraft:anvil",
+        "id": "tconstruct:tinkers_anvil",
         "at": [
           3,
           1,

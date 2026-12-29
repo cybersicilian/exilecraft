@@ -1,0 +1,11 @@
+{
+  "skill": "engineering",
+  "level": 65,
+  "recipes": [
+    "exile_core:working_part/engineering_bench/acid_impeller",
+    "exile_core:working_part/engineering_bench/injection_lens",
+    "exile_core:working_part/engineering_bench/sintering_die",
+    "exile_core:working_part/engineering_bench/solar_collector",
+    "exile_core:working_part/engineering_bench/vacuum_trap"
+  ]
+}

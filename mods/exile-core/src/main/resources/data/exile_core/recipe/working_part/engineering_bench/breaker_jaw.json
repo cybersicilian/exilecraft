@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "S S",
+    " G ",
+    "BTB"
+  ],
+  "key": {
+    "T": {
+      "item": "exile_core:steel_bricks"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "G": {
+      "item": "exile_core:steel_gear"
+    },
+    "B": {
+      "item": "minecraft:blackstone"
+    }
+  },
+  "result": {
+    "id": "exile_core:breaker_jaw",
+    "count": 1
+  }
+}

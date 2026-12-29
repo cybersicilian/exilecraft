@@ -1,0 +1,7 @@
+{
+  "skill": "construction",
+  "level": 1,
+  "recipes": [
+    "exile_core:working_part/crafting_stump/riddle_mesh"
+  ]
+}

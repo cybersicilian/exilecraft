@@ -1,5 +1,5 @@
 {
-  "_comment": "The gas-wash plant (#2340, rescoped by #2490 M10; docs/multiblocks.md § Mekanism and Industrial Foregoing, formed; docs/progression/processing-ladders.md § Ore): Act 6. In a row: a copper gas manifold (M, its face takes oxygen, and with a mounted pump hydrochloric acid, from pipes and buckets), an iron reaction drum two high (D, the controller, and X; raw ore and ore load there) and a hopper output chute (C, the ingots land there; funnels and hoppers take them), with a redstone power port (E, FE in) over the manifold. Each ore washed with oxygen gives three of its smelted metal; with an Oritech Pump on the outside end of the manifold it takes acid instead for four (properties.gas_wash: the gas, power and yields). Every tier still starts from raw ore. Formed with any hammer. Every key's first matcher is an exact block id, so a GameTest can build it from the file.",
+  "_comment": "The gas-wash plant (#2340, rescoped by #2490 M10; docs/multiblocks.md § Mekanism and Industrial Foregoing, formed; docs/progression/processing-ladders.md § Ore): Act 6. In a row: a fluid pipe manifold (M, its face takes oxygen, and with a mounted pump hydrochloric acid, from pipes and buckets), a Scrubber Drum topped with a mechanical pump (D, the controller, and X; raw ore and ore load there) and a hopper output chute (C, the ingots land there; funnels and hoppers take them), with a redstone power port (E, FE in) over the manifold. Each ore washed with oxygen gives three of its smelted metal; with an Oritech Pump on the outside end of the manifold it takes acid instead for four (properties.gas_wash: the gas, power and yields). Every tier still starts from raw ore. Formed with any hammer. Every key's first matcher is an exact block id, so a GameTest can build it from the file.",
   "controller": "D",
   "layers": [
     [
@@ -15,10 +15,7 @@
       "minecraft:cut_copper",
       "#c:storage_blocks/copper"
     ],
-    "D": [
-      "minecraft:iron_block",
-      "#c:storage_blocks/iron"
-    ],
+    "D": "exile_core:scrubber_drum",
     "X": [
       "create:mechanical_pump",
       "minecraft:iron_block",

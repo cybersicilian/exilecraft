@@ -8,7 +8,7 @@
   "parent": "exile_frontier:slag_regent/root",
   "display": {
     "icon": {
-      "id": "minecraft:quartz_block"
+      "id": "exile_core:cleaving_vise"
     },
     "title": {
       "translate": "exile_frontier.adv.slag_regent.frame_quartz_splitter"

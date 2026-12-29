@@ -115,7 +115,7 @@
         ]
       },
       {
-        "id": "minecraft:barrel",
+        "id": "exile_core:oak_barrel",
         "at": [
           3,
           1,
@@ -123,6 +123,6 @@
         ]
       }
     ],
-    "item": "minecraft:iron_axe"
+    "item": "tconstruct:hand_axe"
   }
 }

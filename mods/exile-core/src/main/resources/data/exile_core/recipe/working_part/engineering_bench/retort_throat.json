@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "L L",
+    "SBS",
+    " E "
+  ],
+  "key": {
+    "L": {
+      "item": "exile_core:lead_glass"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "B": {
+      "item": "minecraft:magma_block"
+    },
+    "E": {
+      "item": "minecraft:end_stone"
+    }
+  },
+  "result": {
+    "id": "exile_core:retort_throat",
+    "count": 1
+  }
+}

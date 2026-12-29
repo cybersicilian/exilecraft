@@ -54,7 +54,10 @@
       "minecraft:deepslate_bricks",
       "#exile_core:factory_shell"
     ],
-    "W": "#exile_core:factory_shell",
+    "W": [
+      "minecraft:bricks",
+      "#exile_core:factory_shell"
+    ],
     "R": [
       "create:industrial_iron_block",
       "#exile_core:factory_shell"

@@ -236,12 +236,12 @@
   ],
   "ponder": {
     "components": [
-      "minecraft:enchanting_table"
+      "exile_core:arcana_bench"
     ],
     "ground": "minecraft:stone_bricks",
     "show": [
       {
-        "id": "minecraft:enchanting_table",
+        "id": "exile_core:arcana_bench",
         "at": [
           2,
           1,

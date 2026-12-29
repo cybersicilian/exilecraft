@@ -1,9 +1,8 @@
 {
-  "_comment": "Stand-in: vanilla stone until the lid's own texture is drawn (#3201). A slab in the pit's mouth, slid 4 px aside.",
   "textures": {
-    "all": "minecraft:block/smooth_stone",
+    "all": "exile_core:block/stations/grave_lid",
     "side": "minecraft:block/smooth_stone_slab_side",
-    "particle": "minecraft:block/smooth_stone"
+    "particle": "exile_core:block/stations/grave_lid"
   },
   "elements": [
     {

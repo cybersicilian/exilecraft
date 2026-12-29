@@ -2,7 +2,7 @@
   "parent": "exile_core:kitchen/larder",
   "display": {
     "icon": {
-      "id": "minecraft:chain"
+      "id": "exile_core:drying_beam"
     },
     "title": {
       "translate": "exile_core.adv.kitchen.curing_chamber"

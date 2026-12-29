@@ -3,7 +3,8 @@
   "textures": {
     "side": "minecraft:block/stripped_oak_log",
     "board": "minecraft:block/oak_planks",
-    "particle": "minecraft:block/oak_planks"
+    "particle": "minecraft:block/oak_planks",
+    "rack": "exile_core:block/stations/bottle_slots"
   },
   "elements": [
     {
@@ -20,10 +21,10 @@
       ],
       "faces": {
         "north": {
-          "texture": "#board"
+          "texture": "#rack"
         },
         "south": {
-          "texture": "#board"
+          "texture": "#rack"
         },
         "east": {
           "texture": "#board"

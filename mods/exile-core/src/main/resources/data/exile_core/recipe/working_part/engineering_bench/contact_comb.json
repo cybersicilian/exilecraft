@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "WWW",
+    " G ",
+    " L "
+  ],
+  "key": {
+    "W": {
+      "item": "exile_core:silver_wire"
+    },
+    "G": {
+      "item": "exile_core:steel_gear"
+    },
+    "L": {
+      "item": "exile_core:lead_glass"
+    }
+  },
+  "result": {
+    "id": "exile_core:contact_comb",
+    "count": 1
+  }
+}

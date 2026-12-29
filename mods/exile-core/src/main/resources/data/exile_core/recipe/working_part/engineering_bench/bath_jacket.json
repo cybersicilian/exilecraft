@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "W W",
+    "WMW",
+    " B "
+  ],
+  "key": {
+    "W": {
+      "item": "exile_core:bronze_wire"
+    },
+    "M": {
+      "item": "minecraft:magma_block"
+    },
+    "B": {
+      "item": "exile_core:bronze_bricks"
+    }
+  },
+  "result": {
+    "id": "exile_core:bath_jacket",
+    "count": 1
+  }
+}

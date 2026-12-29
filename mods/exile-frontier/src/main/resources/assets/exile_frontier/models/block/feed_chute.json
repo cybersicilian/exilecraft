@@ -3,6 +3,6 @@
   "textures": {
     "top": "exile_frontier:block/foundry_bricks",
     "side": "exile_frontier:block/foundry_bricks",
-    "front": "minecraft:block/barrel_top_open"
+    "front": "exile_core:block/stations/chute_lip"
   }
 }

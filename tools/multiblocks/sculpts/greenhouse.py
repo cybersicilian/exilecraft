@@ -66,7 +66,7 @@ def sculpt(p: Pattern) -> Sculpt:
     body.box((sx + PX, sy, sz + 2 * PX), (sx + 15 * PX, sy + 13 * PX, sz + 1),
              {"side": t("riveted_copper_panel"), "north": t("iron_hatch"), "up": t("copper_corner"), "down": None})
     if p.key(p.ctrl) in p.plate_keys:
-        plaque(body, p.ctrl, p.plate_face, t("brass_gauge"), t("brass_fitting"))
+        plaque(body, p.ctrl, p.plate_face, t("face_greenhouse"), t("brass_fitting"))
     top = ridge * 0.5 + eave * 0.5 + 1.25
     fx0, fz0 = sx + 6 * PX, sz + 3 * PX
     body.box((fx0, sy + 13 * PX, fz0), (fx0 + 4 * PX, top, fz0 + 4 * PX), t("copper_pipe"))

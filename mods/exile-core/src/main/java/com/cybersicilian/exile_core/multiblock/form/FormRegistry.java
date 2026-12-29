@@ -47,6 +47,7 @@ public final class FormRegistry {
     }
 
     public static void init(IEventBus modBus) {
+        WorkingParts.init(modBus);
         BLOCKS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(FormTable.INSTANCE));

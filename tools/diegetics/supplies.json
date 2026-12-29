@@ -1,0 +1,1058 @@
+{
+  "apotheosis:gem": {
+    "action": "work",
+    "hint": "Find a rough stone while rockhounding. Cut it on a Lapidary Wheel. Check that the gem fits the item and strike in a socket before setting it."
+  },
+  "apotheosis:sigil_of_socketing": {
+    "recipe": "apotheosis:sigil_of_socketing",
+    "hint": "Combine 4 gem dust, 3 gem-fused slates, gunpowder and an amethyst shard. One batch gives 3 sigils."
+  },
+  "apotheosis:sigil_of_withdrawal": {
+    "recipe": "apotheosis:sigil_of_withdrawal",
+    "hint": "Combine 4 gem-fused slates, a blaze rod, 2 ender pearls, a lava bucket and gem dust for 4 sigils."
+  },
+  "ars_nouveau:dominion_wand": {
+    "recipe": "ars_nouveau:dominion_wand",
+    "hint": "Put a stick in the Enchanting Apparatus. Set 2 Source Gems and 1 gold ingot on separate pedestals."
+  },
+  "avaritia:end_crafting_table": {
+    "recipe": "avaritia:end_crafting_table",
+    "hint": "Use the 5 × 5 Nether table. Upgrade a spare Nether table with End Crystals, obsidian, purpur, an Ender Chest and the other End materials in the plan."
+  },
+  "avaritia:extreme_crafting_table": {
+    "recipe": "avaritia:extreme_crafting_table",
+    "hint": "Use the 7 × 7 End table. Save a second End table for the centre and a dragon egg for the upgrade. Check the plan for matrix ingots and awakened blocks."
+  },
+  "avaritia:nether_crafting_table": {
+    "recipe": "avaritia:nether_crafting_table",
+    "hint": "At the Sculk table, upgrade a Sculk table with 2 wither skeleton skulls, a respawn anchor, 2 netherrack, 2 netherite ingots and a Nether Star."
+  },
+  "avaritia:neutron_collector": {
+    "recipe": "avaritia:neutron_collector",
+    "hint": "Fill the 9 × 9 Extreme table pattern with 21 iron blocks, 10 quartz blocks, 20 redstone blocks and 7 Crystal Matrix Ingots."
+  },
+  "avaritia:neutron_compressor": {
+    "recipe": "exile_core:endgame/neutron_compressor",
+    "hint": "Use Wyvern Fusion on a Wyvern Core with 4 steel plates and 4 draconium ingots."
+  },
+  "avaritia:sculk_crafting_table": {
+    "recipe": "avaritia:sculk_crafting_table",
+    "hint": "Use Draconic Fusion on a sculk catalyst. Supply 4 echo shards, a sculk shrieker, 2 awakened draconium ingots and an Awakened Core."
+  },
+  "brewinandchewin:keg": {
+    "recipe": "brewinandchewin:keg",
+    "hint": "Seal 4 planks and 4 iron ingots with pine pitch or wax. For pitch, boil 2 Pine Resin at the Chemist’s hearth."
+  },
+  "brewinandchewin:tankard": {
+    "recipe": "brewinandchewin:tankard",
+    "hint": "Fit 2 iron nuggets to 5 planks at the stump for 4 tankards."
+  },
+  "butterflies:butterfly_net": {
+    "recipe": "butterflies:butterfly_net",
+    "hint": "Tie 3 string to 3 sticks at the stump. Take the net to flowers."
+  },
+  "celestech:structure_loader": {
+    "recipe": "celestech:mesa/nucleo_cargador_estructuras",
+    "hint": "At the Grand Assembly Table, use 8 steel sheets, 2 superconductors, 2 redstone, 2 motors, a hopper and 2 Containment Crystals."
+  },
+  "create:crushed_raw_iron": {
+    "recipe": "create:crushing/raw_iron",
+    "hint": "Feed raw iron into a pair of turning Crushing Wheels. Catch the crushed ore below them."
+  },
+  "create:dough": {
+    "recipe": "create:splashing/wheat_flour",
+    "hint": "Pass wheat flour through the spray from an Encased Fan blowing through water. Collect the dough on the far side."
+  },
+  "create:wrench": {
+    "recipe": "create:crafting/kinetics/wrench",
+    "hint": "Fit a cogwheel and a stick under 3 copper ingots. Use the wrench to turn a placed part."
+  },
+  "create_enchantment_industry:experience_bucket": {
+    "action": "work",
+    "hint": "At a heated Mixer, combine 1 amethyst shard, 1 lapis and 250 mB water per 100 mB of Liquid Resonance. Ten batches fill a bucket. In Act 7, use Sourceberries instead."
+  },
+  "createaddition:creative_energy": {
+    "action": "demo",
+    "hint": "The demo supplies power here. In Survival, connect a turning shaft to an Alternator and run a wire to the motor."
+  },
+  "createbigcannons:ap_autocannon_round": {
+    "recipe": "createbigcannons:ap_autocannon_round",
+    "hint": "Put a cast iron ingot over an iron ingot for 4 rounds."
+  },
+  "createbigcannons:cannon_mount": {
+    "recipe": "createbigcannons:cannon_mount",
+    "hint": "At the Workbench, use 2 cast iron plates, 4 shafts, 2 large cogwheels, 1 cogwheel, an andesite casing and 2 gunpowder."
+  },
+  "createbigcannons:cast_iron_autocannon_barrel": {
+    "action": "work",
+    "hint": "Use the Autocannon Barrel mould and molten cast iron at the casting station. Finish the blank on the Cannon Drill."
+  },
+  "createbigcannons:cast_iron_autocannon_breech": {
+    "action": "work",
+    "hint": "Cast the Autocannon Breech blank in iron. Run it through the Cannon Drill. Fit a Cast Iron Autocannon Breech Extractor to the incomplete block."
+  },
+  "createbigcannons:cast_iron_autocannon_recoil_spring": {
+    "action": "work",
+    "hint": "Cast the Recoil Spring blank in iron. Run it through the Cannon Drill. Use a Recoil Spring from sequenced assembly to complete the block."
+  },
+  "createbigcannons:powder_charge": {
+    "recipe": "createbigcannons:powder_charge",
+    "hint": "Use Packed Gunpowder, 2 string and a block of white wool in the crafting grid."
+  },
+  "createbigcannons:solid_shot": {
+    "recipe": "createbigcannons:solid_shot",
+    "hint": "Use 2 iron nuggets, 4 iron ingots and a wooden slab in the crafting grid."
+  },
+  "culturaldelights:vinegar": {
+    "recipe": "culturaldelights:aging/fermenting/vinegar",
+    "hint": "Put 250 mB water, 1 sugar, a brown mushroom and a glass bottle in a keg. Let the batch ferment before taking it to the crock."
+  },
+  "draconicevolution:basic_crafting_injector": {
+    "recipe": "draconicevolution:machines/basic_crafting_injector",
+    "hint": "Combine 2 diamonds, a Draconium Core, 5 stone and an iron block. Face the injector toward the Fusion Crafting Core."
+  },
+  "draconicevolution:basic_relay_crystal": {
+    "recipe": "draconicevolution:machines/basic_relay_crystal",
+    "hint": "Set 4 diamonds around a Wyvern Energy Core for 4 crystals. Carry a Crystal Binder to link them."
+  },
+  "draconicevolution:crafting_core": {
+    "recipe": "draconicevolution:machines/crafting_core",
+    "hint": "Combine 4 lapis blocks and 4 diamonds around a Draconium Core. Leave room for injectors on the axes."
+  },
+  "draconicevolution:crystal_binder": {
+    "recipe": "draconicevolution:tools/crystal_binder",
+    "hint": "Combine 2 draconium ingots, a diamond, a blaze rod and a Draconium Core. Carry it to both ends of the link."
+  },
+  "draconicevolution:draconium_block": {
+    "recipe": "draconicevolution:compress/draconium_block",
+    "hint": "Fill a 3 × 3 crafting grid with 9 draconium ingots."
+  },
+  "draconicevolution:energy_core": {
+    "recipe": "draconicevolution:machines/energy_core",
+    "hint": "Use 6 draconium ingots, 2 Wyvern Energy Cores and a Wyvern Core. Allow for the shell before placing it."
+  },
+  "draconicevolution:energy_core_stabilizer": {
+    "recipe": "draconicevolution:machines/energy_core_stabilizer",
+    "hint": "Fit 4 diamonds around a Particle Generator. Make a matched set for the core."
+  },
+  "draconicevolution:energy_pylon": {
+    "recipe": "draconicevolution:machines/energy_pylon",
+    "hint": "Use 4 draconium ingots, an Eye of Ender, 2 emeralds, a Draconium Core and a diamond for 2 pylons."
+  },
+  "draconicevolution:reactor_core": {
+    "recipe": "draconicevolution:machines/reactor_core",
+    "hint": "Use Chaotic Fusion on a Chaos Shard. Load 4 awakened draconium ingots, 3 draconium ingots and 2 large chaos fragments."
+  },
+  "draconicevolution:reactor_injector": {
+    "recipe": "draconicevolution:machines/reactor_injector",
+    "hint": "Use Chaotic Fusion on a Wyvern Core with 4 draconium ingots, 4 inner rotors and 2 iron ingots."
+  },
+  "draconicevolution:reactor_stabilizer": {
+    "recipe": "draconicevolution:machines/reactor_stabilizer",
+    "hint": "Use Chaotic Fusion on a stabilizer frame. Add a Draconic Energy Core, full rotor, focus ring, 3 awakened ingots, a Chaotic Core and a large chaos fragment."
+  },
+  "exile_command:alarm_bell": {
+    "recipe": "exile_command:alarm_bell",
+    "hint": "Fasten a chain and 3 iron ingots to a plank on the stump."
+  },
+  "exile_command:command_post": {
+    "recipe": "exile_command:command_post",
+    "hint": "Fit an empty map between 2 sheets of paper. Complete the post with 5 planks. Choose high ground for the view."
+  },
+  "exile_commons:cellar_counter": {
+    "recipe": "exile_commons:cellar_counter",
+    "hint": "Set 3 planks on 2 barrels at the stump. Fit a garnet bead to finish the counter."
+  },
+  "exile_commons:emporium_counter": {
+    "recipe": "exile_commons:emporium_counter",
+    "hint": "Upgrade a shop counter with 3 red wool, 3 polished diorite and 2 sapphire beads."
+  },
+  "exile_commons:market_board": {
+    "recipe": "exile_commons:market_board",
+    "hint": "Frame a garnet bead with 3 planks, 2 cobbled deepslate and 2 sticks. Carry paper to copy prices."
+  },
+  "exile_commons:market_stall": {
+    "recipe": "exile_commons:market_stall",
+    "hint": "Make a canopy with 3 wool and 2 sticks. Set it over 3 planks and a garnet bead."
+  },
+  "exile_commons:shop_counter": {
+    "recipe": "exile_commons:shop_counter",
+    "hint": "Upgrade a market stall with 3 terracotta, 3 planks and 2 topaz beads."
+  },
+  "exile_commons:town_ledger": {
+    "recipe": "exile_commons:town_ledger",
+    "hint": "Put a book and 5 planks on the stump. Set the finished ledger in your settlement."
+  },
+  "exile_commons:trade_post": {
+    "recipe": "exile_commons:trade_post",
+    "hint": "Build the counter with a sheet of paper, 5 planks and a chest. Leave the front clear."
+  },
+  "exile_compat:blueprint_workbench": {
+    "recipe": "exile_compat:blueprint_workbench",
+    "hint": "With Minetorio installed, make the desk with 2 paper, blue dye, an Electron Tube and 4 planks. The Warden chapter unlocks drawing."
+  },
+  "exile_compat:snuffed/minecraft/soul_torch": {
+    "action": "site",
+    "hint": "Place a lit soul torch in an ultracold Aether biome. Relight the snuffed torch with a bow drill or Flint and Brick."
+  },
+  "exile_core:alchemy_bench": {
+    "recipe": "exile_core:alchemy_bench",
+    "hint": "At a stump, stand 2 glass bottles and a block of glass on 3 planks. Set the bench near your brewing supplies."
+  },
+  "exile_core:ammo_crate": {
+    "recipe": "exile_core:ammo_crate",
+    "hint": "Bind 6 planks with 2 iron nuggets on a stump. Carry a stack of matching rounds to load the crate."
+  },
+  "exile_core:armour_rack": {
+    "recipe": "exile_core:armour_rack",
+    "hint": "Lash 3 sticks with cordage over 3 planks. Leave room in front to change gear."
+  },
+  "exile_core:arrow_rack": {
+    "recipe": "exile_core:arrow_rack",
+    "hint": "Tie 6 sticks together with 2 lengths of cordage. Set the rack beside a turret or use it to refill your own arrows."
+  },
+  "exile_core:arrow_turret": {
+    "recipe": "exile_core:arrow_turret",
+    "hint": "Mount a Tinkers’ longbow on 4 planks with an iron ingot. Put a stocked arrow rack against the turret."
+  },
+  "exile_core:barbed_coping": {
+    "recipe": "exile_core:barbed_coping",
+    "hint": "Top 3 chiseled stone bricks with 3 iron nuggets for 3 sections of coping. Fit them to the lip of the wall."
+  },
+  "exile_core:blue_wire": {
+    "recipe": "exile_core:wiring/blue_wire",
+    "hint": "Wrap 2 copper wires in 5 Conduit Binder with a lead plate and blue dye for 8 blue wires. Use the wrench to direct each strand."
+  },
+  "exile_core:bound_chest": {
+    "recipe": "exile_core:bound_chest",
+    "hint": "Craft a chest from 4 planks and 4 iron ingots. Have its intended owner do the binding."
+  },
+  "exile_core:box_trap": {
+    "recipe": "exile_core:box_trap",
+    "hint": "Put 3 wooden slabs, a stick and a string together on a stump. Set the trap where small animals pass."
+  },
+  "exile_core:breaker": {
+    "recipe": "exile_core:wiring/breaker",
+    "hint": "Fit a lever between 2 copper wires. Add 4 steel sheets and 2 plastic sheets. Use it to interrupt a live line."
+  },
+  "exile_core:brew_shelf": {
+    "recipe": "exile_core:brew_shelf",
+    "hint": "Make a shelf with 6 planks and 2 sticks. Bring a bottled brew before using it."
+  },
+  "exile_core:cinderbloom": {
+    "action": "gather",
+    "hint": "Look beside lava in the Nether. Pick an open bloom during Overworld daylight with lava within two blocks."
+  },
+  "exile_core:clay_cauldron": {
+    "action": "shape",
+    "hint": "Shape 9 clay balls by hand. Fire the blank for 16,000 ticks in a pit kiln. Stand the pot above a campfire and fill it with water."
+  },
+  "exile_core:clay_cooking_pot": {
+    "action": "shape",
+    "hint": "Use 6 clay balls to form the pot. Fire the finished blank in a pit kiln. Save the fired pot to line a cast iron cooking pot later."
+  },
+  "exile_core:coin_turret": {
+    "recipe": "exile_commons:coin_turret",
+    "hint": "Set a Coin Cannon into 4 iron ingots and fit a one-second timer. Keep the ammunition nearby."
+  },
+  "exile_core:cooks_table": {
+    "recipe": "exile_core:cooks_table",
+    "hint": "At a stump, fit a bowl and 2 wooden slabs above 2 logs. Stock the table with fresh ingredients."
+  },
+  "exile_core:crank_sawmill": {
+    "recipe": "exile_core:crank_sawmill",
+    "hint": "At a stump, set a saw between 2 logs. Add 2 cordage, a stick and 3 planks. Leave room to work the crank."
+  },
+  "exile_core:crank_stamp_mill": {
+    "recipe": "exile_core:crank_stamp_mill",
+    "hint": "Build a frame with 2 logs over 3 cobblestones. Add 2 copper ingots, a stick and cordage."
+  },
+  "exile_core:crank_stone_saw": {
+    "recipe": "exile_core:crank_stone_saw",
+    "hint": "Use 2 logs, an iron sheet, 2 cordage, a stick and 3 smooth stone slabs on the stump."
+  },
+  "exile_core:crock": {
+    "action": "shape",
+    "hint": "Crouch and use clay on a solid top. Select the crock. Shape 7 balls and fire the blank in a pit kiln for 16,000 ticks."
+  },
+  "exile_core:cut_bait": {
+    "recipe": "exile_core:cut_bait",
+    "hint": "Cut one fish at the stump for 3 pieces of bait."
+  },
+  "exile_core:draught": {
+    "action": "brew",
+    "hint": "Brew in a cauldron. When the mixture is ready, use a glass bottle on it to take a dose."
+  },
+  "exile_core:drip_line": {
+    "recipe": "exile_core:drip_line",
+    "hint": "Pair a row of 3 bronze sheets with 3 dirt blocks at the stump to make 3 sections of drip line."
+  },
+  "exile_core:dump_bed": {
+    "recipe": "exile_core:dump_bed",
+    "hint": "Fit a wooden chest and a Mechanical Piston to 4 steel sheets and 2 iron sheets."
+  },
+  "exile_core:excavator_bucket": {
+    "recipe": "exile_core:excavator_bucket",
+    "hint": "Shape 5 steel sheets with 2 steel ingots and a Mechanical Piston on the stump."
+  },
+  "exile_core:fire_control": {
+    "recipe": "exile_core:fire_control",
+    "hint": "Set a compass between an Electron Tube and a one-second timer. Frame it with 6 brass sheets."
+  },
+  "exile_core:fish_pot": {
+    "recipe": "exile_core:fish_pot",
+    "hint": "Lash 5 sticks with string. Place the pot in water and bring bait."
+  },
+  "exile_core:flickerroot": {
+    "action": "gather",
+    "hint": "Check moss in lush caves. A plant opens for three minutes at a time, then rests for three. Watch each plant separately."
+  },
+  "exile_core:frostspine": {
+    "action": "gather",
+    "hint": "Search taiga and snowy biomes from 05:00 to 09:00. Pick it in the open air at 4 °C or colder."
+  },
+  "exile_core:garbage": {
+    "action": "recover",
+    "hint": "Finish a stew, bottle or packaged meal. Carry the waste to a landfill. Loose heaps attract rats."
+  },
+  "exile_core:gravebell": {
+    "action": "gather",
+    "hint": "Search dark forests. Pick the open flowers by night under a full moon."
+  },
+  "exile_core:implant_mirror": {
+    "recipe": "exile_core:implant_mirror",
+    "hint": "Frame a crystal glass pane and a silver ingot with 6 sticks. Mount the mirror where you can stand in front."
+  },
+  "exile_core:landfill": {
+    "recipe": "exile_core:landfill",
+    "hint": "Lay 8 coarse dirt around a hollow centre at a stump. Use the result for ordinary waste."
+  },
+  "exile_core:lined_landfill": {
+    "recipe": "exile_core:lined_landfill",
+    "hint": "Seal an ordinary landfill with 4 clay balls. Bring tailings to this lined version."
+  },
+  "exile_core:listening_drum": {
+    "recipe": "exile_core:listening_drum",
+    "hint": "Join a Rumble Sac, 2 planks, a brass nugget and 2 iron nuggets. Leave space to use the drum."
+  },
+  "exile_core:listening_shelf": {
+    "recipe": "exile_core:listening_shelf",
+    "hint": "Frame 2 sculk, a sculk sensor and an Echo Shard with 5 planks on a stump."
+  },
+  "exile_core:loader_bucket": {
+    "recipe": "exile_core:loader_bucket",
+    "hint": "Assemble a Mechanical Piston, 4 steel sheets, a steel ingot and 2 brass sheets."
+  },
+  "exile_core:lockpick": {
+    "recipe": "exile_core:lockpick/lockpick",
+    "hint": "Craft a pick at a stump with 2 iron nuggets and a stick. Bring a spare for a difficult lock."
+  },
+  "exile_core:mortar_and_pestle": {
+    "recipe": "exile_core:mortar_and_pestle",
+    "hint": "Put a bowl, a stone block and a stick together at a stump. Fire a clay bowl first if you have none."
+  },
+  "exile_core:munitions_rack": {
+    "recipe": "exile_core:munitions_rack",
+    "hint": "Fit 4 iron sheets to 4 planks. Bring shells and powder charges separately."
+  },
+  "exile_core:musket_turret": {
+    "recipe": "exile_core:musket_turret",
+    "hint": "Mount a musket on 4 planks with an iron ingot. Set the ammunition store against it."
+  },
+  "exile_core:nightlace": {
+    "action": "gather",
+    "hint": "Find the plant in a swamp or jungle. Pick it between 19:00 and 05:00."
+  },
+  "exile_core:nullium_bin": {
+    "recipe": "exile_core:nullium_bin",
+    "hint": "At the Engineering Bench, reinforce a lined landfill with 4 obsidian and 4 Nullium Dust."
+  },
+  "exile_core:olla": {
+    "recipe": "exile_core:olla",
+    "hint": "Shape 7 terracotta at a stump for a pair of ollas. Bury them beside the crops."
+  },
+  "exile_core:paddle": {
+    "recipe": "exile_core:paddle",
+    "hint": "Combine 2 sticks and a plank on a stump. Keep the paddle with the boat."
+  },
+  "exile_core:pit_kiln": {
+    "action": "site",
+    "hint": "Dig a one-block pit with a nonflammable base and walls. Crouch and use an unfired piece inside it. Add kindling, then fuel, then light it."
+  },
+  "exile_core:quern": {
+    "recipe": "exile_core:quern",
+    "hint": "Set 4 stone blocks on 2 logs and fit a stick on top. Work the handle with the grain in place."
+  },
+  "exile_core:rainleaf": {
+    "action": "gather",
+    "hint": "Search desert and savanna. Pick it while the world has rainy weather, even where the local sky looks clear."
+  },
+  "exile_core:red_wire": {
+    "recipe": "exile_core:wiring/red_wire",
+    "hint": "Make 8 red wires with 2 copper wires, 5 Conduit Binder, a lead plate and red dye. Run the strand between source and receiver."
+  },
+  "exile_core:rock_salt": {
+    "recipe": "exile_core:rock_salt",
+    "hint": "Place 1 calcite on a stump and grind it into 4 Rock Salt. Pair one with each cut of fresh meat."
+  },
+  "exile_core:rocker_box": {
+    "recipe": "exile_core:rocker_box",
+    "hint": "Tie 5 planks and 2 sticks with cordage. Keep water handy when you start washing sediment."
+  },
+  "exile_core:rod_holder": {
+    "recipe": "exile_core:rod_holder",
+    "hint": "Tie 3 sticks with string at a stump. Place the holder where its cast can reach water."
+  },
+  "exile_core:rough_opal": {
+    "action": "mine",
+    "hint": "Find a petrified trunk in the Stonewood Barrens. Mine the heart with a pick. The opal chance is 15%."
+  },
+  "exile_core:salt_pan": {
+    "recipe": "exile_core:salt_pan",
+    "hint": "Shape 5 fired bricks into a pan at the stump."
+  },
+  "exile_core:scrubber": {
+    "recipe": "exile_core:scrubber",
+    "hint": "Fit charcoal between 3 iron bars and 5 iron sheets."
+  },
+  "exile_core:spalling_stone": {
+    "recipe": "exile_core:spalling_stone",
+    "hint": "Set a flint into 5 cobblestones on the stump. Use the stone to break down raw ore."
+  },
+  "exile_core:specimen_case": {
+    "recipe": "exile_core:specimen_case",
+    "hint": "Build the case from 3 glass panes, 2 planks and white wool. Take the empty case to the specimen."
+  },
+  "exile_core:spinning_wheel": {
+    "recipe": "exile_core:spinning_wheel",
+    "hint": "Tie 2 sticks to a wooden slab and 2 planks with cordage. Bring fibre to spin."
+  },
+  "exile_core:stick_post": {
+    "action": "place",
+    "hint": "Crouch and use a stick on the ground to stand it upright."
+  },
+  "exile_core:storage_jar": {
+    "action": "shape",
+    "hint": "Shape a jar from 9 clay balls and fire it for 16,000 ticks. Use wax on a full jar to seal the food inside."
+  },
+  "exile_core:sunwort": {
+    "action": "gather",
+    "hint": "Look in plains and flower meadows between 10:30 and 13:30. Pick under open sky in dry weather."
+  },
+  "exile_core:tailings": {
+    "action": "recover",
+    "hint": "Crush raw ore between powered Crushing Wheels. Each piece has a 1 in 4 chance of leaving tailings. Put them in a lined landfill."
+  },
+  "exile_core:toilet": {
+    "action": "shape",
+    "hint": "Select the toilet while forming clay. Shape 7 balls and fire the blank for 16,000 ticks."
+  },
+  "exile_core:unfired_bowl": {
+    "action": "shape",
+    "hint": "Crouch and use clay on a solid top. Select the bowl empty-handed. Shape 3 balls to the outline. Each ball supplies 16 small cubes."
+  },
+  "exile_core:weapon_rack": {
+    "recipe": "exile_core:weapon_rack",
+    "hint": "Cut 4 sticks and 3 planks. Assemble them at the stump and mount the rack within reach."
+  },
+  "exile_core:wheelbarrow": {
+    "recipe": "exile_core:wheelbarrow/oak",
+    "hint": "Fit 5 oak planks above 2 sticks and a wheel. Set the barrow down, then take hold of the handles."
+  },
+  "exile_core:work_crate": {
+    "recipe": "exile_core:work_crate",
+    "hint": "Lash 2 planks around charcoal with cordage. Bring the crate to the work area."
+  },
+  "exile_frontier:cannon_frame": {
+    "recipe": "exile_frontier:cannon_frame",
+    "hint": "On the Ritual Cairn, cage the Leviathan, Foreman and Harrier cores with 4 tungsten ingots and 2 chiseled deepslate."
+  },
+  "exile_frontier:canopic_heart": {
+    "action": "work",
+    "hint": "Retrieve the fragment from the sarcophagus in the Weighing Hall’s outer tomb. Analyse it and raise the heart in a Culture Vat."
+  },
+  "exile_frontier:cast_key": {
+    "action": "loot",
+    "hint": "Search chests in the Foundry’s upper and lower halls. Carry the key into the labyrinth past the Keeper’s Seal."
+  },
+  "exile_frontier:cast_lock": {
+    "action": "site",
+    "hint": "Look for the vault doors inside the Foundry labyrinth, beyond the Keeper’s Seal. Bring a Cast Key."
+  },
+  "exile_frontier:castellans_signet": {
+    "action": "hunt",
+    "hint": "Defeat the Castellan in the Lockhouse north of the Fortress of Solitude. Take the Signet to the throne."
+  },
+  "exile_frontier:casting_stone": {
+    "action": "site",
+    "hint": "In the Glassmelt, follow the pier south from the hall. The stone stands at the end, on the edge of the Strand."
+  },
+  "exile_frontier:choir_mirror": {
+    "action": "site",
+    "hint": "Find a reflector in the Prism Choir arena. Work the installed mirror from the floor."
+  },
+  "exile_frontier:cryopod": {
+    "action": "site",
+    "hint": "Visit the Foundry’s Wake Hall. Use one of its installed pods."
+  },
+  "exile_frontier:descent_gate": {
+    "action": "site",
+    "hint": "After defeating the Foundry Keeper, follow the labyrinth to the Descent chamber at its far end."
+  },
+  "exile_frontier:dial_keyhole": {
+    "action": "site",
+    "hint": "In the Stillwork, look down at the floor of the hall. Take a Winding Key to the dial."
+  },
+  "exile_frontier:falconers_lure": {
+    "recipe": "exile_frontier:falconers_lure",
+    "hint": "Put 4 brass sheets, a Depleted Resonance Crystal, string and a feather in a basin under a powered Mechanical Press."
+  },
+  "exile_frontier:falconers_post": {
+    "action": "site",
+    "hint": "Descend to the Eyrie under the Tusk Steppe. Carry a Falconer’s Lure to the middle of its deck."
+  },
+  "exile_frontier:feed_chute": {
+    "action": "site",
+    "hint": "Find the Stall under the Stonewood Barrens. Take a Gorging Cask to the chute in the west wall."
+  },
+  "exile_frontier:fulgurium_fuse_plate": {
+    "recipe": "exile_frontier:fulgurium_fuse_plate",
+    "hint": "Lay 2 Fulgurium ingots above 2 copper ingots at the Ritual Cairn. Work the side to bind the plate."
+  },
+  "exile_frontier:gorging_cask": {
+    "recipe": "exile_frontier:gorging_cask",
+    "hint": "Put 16 cuts of raw meat and 2 bronze ingots in a basin under a powered Mechanical Mixer."
+  },
+  "exile_frontier:grave_lid": {
+    "action": "site",
+    "hint": "Find the grave mouths in the Pale Court behind the keep. Close a sliding lid before crossing."
+  },
+  "exile_frontier:hangar_key": {
+    "recipe": "exile_frontier:hangar_key",
+    "hint": "Heat a basin with 2 Chiavellite ingots under a Mechanical Press. Take a second key if you plan to open a second hangar."
+  },
+  "exile_frontier:hangar_lock": {
+    "action": "site",
+    "hint": "Look at the sealed doors of the Act 9 hangars. Opening one spends a Hangar Key."
+  },
+  "exile_frontier:jess_shackle": {
+    "action": "hunt",
+    "hint": "Defeat the Iron Harrier in the Eyrie. Save its shackle for the Muster Dais."
+  },
+  "exile_frontier:keeper_seal": {
+    "action": "site",
+    "hint": "Look on the stair below the Foundry Keeper’s hall. Defeat the Keeper to break the seal."
+  },
+  "exile_frontier:lich_throne": {
+    "action": "site",
+    "hint": "Enter the sanctum of the Fortress of Solitude. Take a lieutenant’s Signet or the Sexton’s Register to the throne."
+  },
+  "exile_frontier:master_switch": {
+    "action": "site",
+    "hint": "In the Strikefields, follow the hall to the throne spire. Look against the plinth at its foot."
+  },
+  "exile_frontier:mossback_plinth": {
+    "action": "site",
+    "hint": "Find a Mossback Shrine. Bring 2 cogwheels, a shaft, a bronze ingot and a hand crank to the central plinth."
+  },
+  "exile_frontier:muster_dais": {
+    "action": "site",
+    "hint": "Find the head of the Muster Yard at its west wall. Bring the Yoke Pin, Slew Ring and Jess Shackle."
+  },
+  "exile_frontier:resonance_panel": {
+    "action": "site",
+    "hint": "Find the panel in the Foundry’s Wake Hall. Work it in place."
+  },
+  "exile_frontier:sculk_tuning_bell": {
+    "recipe": "exile_frontier:sculk_tuning_bell",
+    "hint": "Work 4 Echo Shards, a sculk shrieker and 2 Bellbronze ingots together at the Ritual Cairn."
+  },
+  "exile_frontier:seal_winch": {
+    "action": "site",
+    "hint": "When the Dragon wakes, look around the End portal. Four winches stand around the ring."
+  },
+  "exile_frontier:sextons_lectern": {
+    "action": "legacy",
+    "hint": "An intact Sepulchre holds the lectern and nine grave lids. In new worlds, take the Register to the throne in the Fortress of Solitude."
+  },
+  "exile_frontier:sextons_register": {
+    "action": "loot",
+    "hint": "Search mausoleum chests. Each has a 1 in 4 chance to hold the book. Take it to the throne in the Fortress of Solitude."
+  },
+  "exile_frontier:slew_ring": {
+    "action": "hunt",
+    "hint": "Defeat the Crane Foreman in the Raising Yard. Save its ring for the Muster Dais."
+  },
+  "exile_frontier:starfire_lure": {
+    "recipe": "exile_frontier:starfire_lure",
+    "hint": "Bind 2 Pyrrhium Dust with crystal glass at the Ritual Cairn. After you defeat the Wyrm, watch for another lure among the drops."
+  },
+  "exile_frontier:starlit_lens": {
+    "recipe": "exile_frontier:starlit_lens",
+    "hint": "Use a clean-room Inscriber. Load Tensium Dust above a Prismium ingot and Fulgurium Dust below it. Use the lens to read a collector or fit it to a cannon."
+  },
+  "exile_frontier:tally_board": {
+    "action": "site",
+    "hint": "Follow the rails into the Raising Yard. Carry a Work Order to the foot of the west wall."
+  },
+  "exile_frontier:weighing_altar": {
+    "action": "site",
+    "hint": "Look against the north wall of the Weighing Hall. Put the Canopic Heart in the left pan."
+  },
+  "exile_frontier:winding_key": {
+    "recipe": "exile_frontier:winding_key",
+    "hint": "Drive a connected array of Mechanical Crafters. Load 4 Tensium ingots and 2 Precision Mechanisms in the key pattern."
+  },
+  "exile_frontier:work_order": {
+    "recipe": "exile_frontier:work_order",
+    "hint": "Stamp a titanium alloy ingot under a powered Mechanical Press. Take the order to the Raising Yard."
+  },
+  "exile_frontier:yoke_pin": {
+    "action": "hunt",
+    "hint": "Defeat the Sapper Leviathan in the Stall. Save the pin for the Muster Dais."
+  },
+  "exile_genomics:seed_library": {
+    "recipe": "exile_genomics:seed_library",
+    "hint": "Build shelves from 3 wooden slabs, 4 planks and 2 sheets of paper. Bring seed packets to fill them."
+  },
+  "exile_legends:carving_chisel": {
+    "recipe": "exile_legends:carving_chisel",
+    "hint": "Fit an iron ingot to a stick on a stump. Carry the chisel to a carving surface."
+  },
+  "exile_legends:census_board": {
+    "recipe": "exile_legends:census_board",
+    "hint": "Frame 2 books and an ink sac with 6 planks at a stump."
+  },
+  "exile_legends:display_case": {
+    "recipe": "exile_legends:display_case",
+    "hint": "Set 5 glass panes on a base of 3 planks. Bring the object you want to display."
+  },
+  "exile_legends:haunt_lantern": {
+    "recipe": "exile_legends:haunt_lantern",
+    "hint": "Enclose a soul lantern in 2 silver ingots and 2 glass panes. Take it to the shrine in a cleared delve."
+  },
+  "exile_legends:headstone": {
+    "recipe": "exile_legends:headstone",
+    "hint": "Fit 2 stone bricks onto 3 cobblestones at the stump."
+  },
+  "exile_legends:magma_hearth": {
+    "action": "site",
+    "hint": "Find the damper in the forge hall. Carry 40 copper for a day of heat while the overseers charge a fee."
+  },
+  "exile_legends:memorial_stone": {
+    "recipe": "exile_legends:memorial_stone",
+    "hint": "Shape 5 stone bricks at the stump. Set the finished memorial where visitors can reach it."
+  },
+  "exile_legends:notice_board": {
+    "recipe": "exile_legends:notice_board",
+    "hint": "Mount 3 sheets of paper on 3 planks and 2 sticks at the stump."
+  },
+  "exile_legends:rat": {
+    "action": "site",
+    "hint": "Watch for rats near stores in a settlement. Set your trap across an active route."
+  },
+  "exile_legends:rat_trap": {
+    "recipe": "exile_legends:rat_trap",
+    "hint": "Rig a string between 2 iron nuggets on 3 wooden slabs. Set it near signs of rats."
+  },
+  "exile_legends:toll_post": {
+    "action": "site",
+    "hint": "Find the paired posts at a road or realm crossing. Check the board before approaching with goods."
+  },
+  "exile_scp:glowbulb_plant": {
+    "action": "gather",
+    "hint": "Look for glowbulb patches in the Quiet or around an Overworld breach."
+  },
+  "exile_tinkers:chisel": {
+    "recipe": "exile_tinkers:tools/building/chisel",
+    "hint": "Lay a small blade, tool binding and tool handle on the crafting stump. Cycle the plans with an empty hand until Chisel appears."
+  },
+  "exile_tinkers:file": {
+    "recipe": "exile_tinkers:tools/building/file",
+    "hint": "Set a small blade, a tool binding and a handle on the crafting stump. Cycle to File. Four strokes on a clamped rod cut 4 screws."
+  },
+  "exile_tinkers:gun_barrel": {
+    "action": "shape",
+    "hint": "At the anvil, choose the barrel plan. Use 3 hot ingots of the same metal. Match the outline and finish the bore."
+  },
+  "exile_tinkers:gun_lock": {
+    "action": "shape",
+    "hint": "Work 1 hot ingot to the lock outline at the anvil. Pick the plain lock for the first assembly."
+  },
+  "exile_tinkers:gun_stock": {
+    "action": "shape",
+    "hint": "Carve wood or bone on a Carving Block to the stock outline. Choose the plain form for the first assembly."
+  },
+  "exile_tinkers:gunsmith_vise": {
+    "recipe": "exile_tinkers:gunsmith_vise",
+    "hint": "Set an iron block between 2 iron ingots. Add an ingot above each end and a row of 3 smooth stone slabs below at the stump."
+  },
+  "exile_tinkers:lapidary_wheel": {
+    "recipe": "exile_tinkers:lapidary_wheel",
+    "hint": "Set a kama between 2 smooth stone blocks at the Arcana Bench. Put gem polish below it and frame the lower two rows with 4 planks."
+  },
+  "exile_tinkers:loose_granite": {
+    "action": "gather",
+    "hint": "Look for small pieces of granite lying on the ground. Pick one up by hand to start knapping."
+  },
+  "exile_tinkers:saw": {
+    "recipe": "exile_tinkers:tools/building/saw",
+    "hint": "Use a small blade and tool handle at the crafting stump. Cycle the plans to Saw."
+  },
+  "exile_tinkers:tongs": {
+    "recipe": "exile_tinkers:act0/tongs",
+    "hint": "Join 2 copper ingots and a stick at the stump. Keep the tongs in reach of your heat source."
+  },
+  "exile_wilderness:chanterelle": {
+    "action": "gather",
+    "hint": "Search woodland and taiga after rain in spring or autumn. Look for golden caps."
+  },
+  "exile_wilderness:coppice_stool": {
+    "action": "site",
+    "hint": "Find an established stump in a Hazel Coppice. Bring an axe and leave the stool in place for regrowth."
+  },
+  "exile_wilderness:dart_trap": {
+    "action": "site",
+    "hint": "Inspect the walls of dungeon ruins and reliquaries. Approach the dart dispenser from the side."
+  },
+  "exile_wilderness:death_cap": {
+    "action": "gather",
+    "hint": "Search damp woods after autumn rain. Keep the cap separate from edible fungi."
+  },
+  "exile_wilderness:hold_shell": {
+    "action": "recover",
+    "hint": "Salvage shell in Fathom Hold. To grow more, submerge a growth frame beside wet living shell."
+  },
+  "exile_wilderness:ink_cap": {
+    "action": "gather",
+    "hint": "Visit woods after spring or autumn rain. Take a cap for a spore print."
+  },
+  "exile_wilderness:kelp_line": {
+    "recipe": "exile_wilderness:kelp_line",
+    "hint": "At the Sewing Table, line up 3 flax for rope. Tie 2 giant kelp to 1 rope on the stump. Hang the line in salt water under open sky."
+  },
+  "exile_wilderness:kitegrass": {
+    "action": "gather",
+    "hint": "Cross to the Welkin. Search the grass on the Sky Isles."
+  },
+  "exile_wilderness:lamp_polyp": {
+    "action": "gather",
+    "hint": "Search the lamp gardens in the Fathom or harvest a mature polyp."
+  },
+  "exile_wilderness:mistreed": {
+    "action": "gather",
+    "hint": "Look in the Sky Fens in the Welkin. Search near the water."
+  },
+  "exile_wilderness:oyster": {
+    "action": "gather",
+    "hint": "Look for oyster mushrooms on fallen and standing logs in woods after spring or autumn rain. Use rock oysters for sea farming."
+  },
+  "exile_wilderness:oyster_rope": {
+    "recipe": "exile_wilderness:oyster_rope",
+    "hint": "Tie 2 rock oysters to 1 rope on the stump. Use 3 flax at the Sewing Table for 3 ropes. Suspend the rope from a float, post or deck in salt water."
+  },
+  "exile_wilderness:parasol_bloom": {
+    "action": "gather",
+    "hint": "Reach the Bloom Isles in the Welkin. Pick a wild bloom there."
+  },
+  "exile_wilderness:pen_float": {
+    "recipe": "exile_wilderness:pen_float",
+    "hint": "Use an oak barrel and 1 rope on the stump. For rope, line up 3 flax at the Sewing Table. Wall off a patch of sea water before placing the float."
+  },
+  "exile_wilderness:pitch": {
+    "action": "work",
+    "hint": "Boil 2 Pine Resin at the Chemist’s hearth. Seal a keg or fermentation barrel with the pitch."
+  },
+  "exile_wilderness:puffball": {
+    "action": "gather",
+    "hint": "Search woods and meadows after rain in spring or autumn. Take a cap for printing."
+  },
+  "exile_wilderness:rubber_log": {
+    "action": "gather",
+    "hint": "Find a rubber tree in a jungle. Fell it for timber or leave it standing to tap."
+  },
+  "exile_wilderness:spore_paper": {
+    "action": "work",
+    "hint": "Lay paper and a mushroom cap on a flat top. Leave them overnight and collect the print."
+  },
+  "exile_wilderness:starheath": {
+    "action": "gather",
+    "hint": "Climb above the cloud sea in the Welkin. Look on high summits and Gale Isles from Y 320 up."
+  },
+  "exile_wilderness:tidewater": {
+    "action": "site",
+    "hint": "Wait on the Tidal Flats or at a tide pool rim. Mark the waterline as the tide rises and drains twice a day."
+  },
+  "exile_wilderness:warding_eye": {
+    "action": "site",
+    "hint": "Search the walls of ruins for a watching eye. Check its line of sight before stepping out."
+  },
+  "exile_wilderness:wild_garden": {
+    "action": "gather",
+    "hint": "Check plains, woods, swamps, snowy country, deserts and jungles. Return in the local ripening season for a better harvest."
+  },
+  "farm_and_charm:stove": {
+    "recipe": "farm_and_charm:stove",
+    "hint": "Build the stove from 3 iron ingots, 5 brick blocks and a campfire at the stump. Leave the top clear."
+  },
+  "farmersdelight:cooking_pot": {
+    "recipe": "farmersdelight:cooking_pot",
+    "hint": "Form a pot from 6 clay balls and fire it in the pit kiln. Fit the clay pot with 5 cast iron ingots, 2 bricks and a stick at the stump."
+  },
+  "farmersdelight:onion": {
+    "action": "gather",
+    "hint": "Forage for wild onions and replant some of the harvest on farmland."
+  },
+  "farmersdelight:stove": {
+    "recipe": "farmersdelight:stove",
+    "hint": "Combine 3 cast iron ingots, 4 brick blocks and a campfire at the stump. Place the pot on top."
+  },
+  "farmersdelight:tomato": {
+    "action": "gather",
+    "hint": "Pick wild tomatoes. Sow tomato seeds on farmland for a repeat harvest."
+  },
+  "hbm:depleted_uranium": {
+    "recipe": "hbm:centrifuge/enrich_natural_uranium_hexafluoride",
+    "hint": "Collect the solid byproduct from the Oritech Centrifuge. Check the output slot after the fluid cycle finishes."
+  },
+  "hbm:dt_pellet": {
+    "recipe": "hbm:laser/dt_pellet",
+    "hint": "Follow the pellet recipe in the Ledger with 2 steel ingots and the two filled cell items. Take the 4 pellets to the ICF."
+  },
+  "hbm:icf": {
+    "recipe": "hbm:laser/icf",
+    "hint": "Use 4 lead ingots, glass, 2 platinum ingots, a Nether Star and a steel ingot. Leave the working face clear."
+  },
+  "hbm:nuclear_waste": {
+    "action": "work",
+    "hint": "Collect the waste item from a completed PUREX job. Keep a Waste Drum ready for the output."
+  },
+  "hbm:pile_channel": {
+    "recipe": "hbm:cycle/pile_channel",
+    "hint": "Pair a graphite block with an iron nugget in the crafting grid. Count one block per channel in the plan."
+  },
+  "hbm:pile_control_rod": {
+    "recipe": "hbm:cycle/pile_control_rod",
+    "hint": "Use a steel ingot and 2 Boron Dust in the crafting grid. Return to the pile with the finished item."
+  },
+  "hbm:purex": {
+    "recipe": "hbm:cycle/purex",
+    "hint": "Use 5 steel ingots, glass, 2 copper ingots and a cauldron in the crafting grid."
+  },
+  "hbm:rbmk_control": {
+    "recipe": "hbm:rbmk/column_control",
+    "hint": "Fit a blank column with Boron Dust and a Mechanical Piston. Check its position on the control layer."
+  },
+  "hbm:rbmk_fuel": {
+    "recipe": "hbm:rbmk/column_fuel",
+    "hint": "Use iron bars on the blank column recipe. Keep the finished channel separate from the fuel item."
+  },
+  "hbm:rbmk_fuel_meu": {
+    "recipe": "hbm:rbmk/fuel_meu",
+    "hint": "Use the MEU rod recipe in the Ledger. Bring a zirconium ingot, the reactor-grade item and a steel ingot."
+  },
+  "hbm:rbmk_lever": {
+    "recipe": "hbm:rbmk/lever",
+    "hint": "Fit a lever with 2 steel ingots and redstone. Bring it to the control column."
+  },
+  "hbm:rtg": {
+    "recipe": "hbm:cycle/rtg",
+    "hint": "Use 4 lead ingots, 4 copper ingots and a steel ingot. Keep a pellet ready to load the finished block."
+  },
+  "hbm:rtg_pellet": {
+    "recipe": "hbm:cycle/rtg_pellet",
+    "hint": "Open the RTG Pellet recipe in the Ledger. The plan takes 3 Pu-238 items and a lead ingot."
+  },
+  "hbm:silex": {
+    "recipe": "hbm:laser/silex",
+    "hint": "Combine 5 steel ingots, glass, 2 copper ingots and an amethyst shard in the crafting grid."
+  },
+  "hbm:uranium_hexafluoride_bucket": {
+    "action": "work",
+    "hint": "Take an empty bucket to the Roasting Hearth. Select its Act 8 UF6 job in the Ledger and collect the fluid output."
+  },
+  "hbm:waste_drum": {
+    "recipe": "hbm:cycle/waste_drum",
+    "hint": "Use 6 steel ingots and 2 lead ingots. Place the drum by the waste output before the job starts."
+  },
+  "herbalbrews:dried_green_tea": {
+    "action": "work",
+    "hint": "Arrange 9 green tea leaves in a square. Set the block in the sun and let it dry completely. Break the dried block for 3 dried tea leaves."
+  },
+  "herbalbrews:green_tea_leaf_block": {
+    "recipe": "herbalbrews:green_tea_leaf_block",
+    "hint": "Fill a 3 × 3 grid with 9 picked green tea leaves. Place the block in the sun. Break it when completely dry to collect 3 dried leaves."
+  },
+  "herbalbrews:tea_kettle": {
+    "recipe": "herbalbrews:tea_kettle",
+    "hint": "Make a square of 4 iron ingots. Place 2 sticks up the right side, starting beside the top ingot."
+  },
+  "irons_artifice:bullet": {
+    "recipe": "irons_artifice:bullet_from_copper",
+    "hint": "Combine a copper ingot and gunpowder at the stump for 4 rounds."
+  },
+  "minecraft:air": {
+    "action": "site",
+    "hint": "Leave this space open. Clear grass, snow and torches where the plan needs an empty cell."
+  },
+  "minecraft:apple": {
+    "action": "gather",
+    "hint": "Gather fallen apples under oak trees or harvest an orchard."
+  },
+  "minecraft:armor_stand": {
+    "recipe": "minecraft:armor_stand",
+    "hint": "Set 6 sticks over a smooth stone slab at the stump. Place the stand on a level floor."
+  },
+  "minecraft:beef": {
+    "action": "hunt",
+    "hint": "Harvest raw beef from cattle. Keep a piece uncooked if you intend to cure it."
+  },
+  "minecraft:bread": {
+    "recipe": "minecraft:bread",
+    "hint": "Lay 3 wheat in a row on the Prep Table. Keep the rest as grain for the trough."
+  },
+  "minecraft:brown_mushroom": {
+    "action": "gather",
+    "hint": "Look on shaded ground, in caves or under trees. Save one for vinegar."
+  },
+  "minecraft:cod_bucket": {
+    "action": "gather",
+    "hint": "Use a water bucket on a live cod in a river or sea. Keep the fish in the bucket until the pen is closed."
+  },
+  "minecraft:cow": {
+    "action": "site",
+    "hint": "Find cattle on open grass. Lead a cow with wheat and let it feed before milking."
+  },
+  "minecraft:crimson_planks": {
+    "recipe": "minecraft:crimson_planks",
+    "hint": "Cut a crimson stem in the Nether. Use a stem or crimson hyphae for 4 planks."
+  },
+  "minecraft:end_rod": {
+    "recipe": "minecraft:end_rod",
+    "hint": "Stack a blaze rod on popped chorus fruit for 4 End Rods. A Ritual Cairn also serves as a noon collector."
+  },
+  "minecraft:farmland": {
+    "action": "place",
+    "hint": "Till dirt or grass with a kama. Keep water within four blocks and walk around the bed."
+  },
+  "minecraft:feather": {
+    "action": "gather",
+    "hint": "Gather feathers from chickens. Keep one beside the ink for writing a book."
+  },
+  "minecraft:glowstone": {
+    "recipe": "minecraft:glowstone",
+    "hint": "Break glowstone in the Nether for dust. Press 4 dust into a square on the stump."
+  },
+  "minecraft:grass_block": {
+    "action": "site",
+    "hint": "Use turf already on the site. Let exposed dirt beside it turn green before planting."
+  },
+  "minecraft:ladder": {
+    "recipe": "quark:building/crafting/ladders/oak_ladder",
+    "hint": "Put 1 oak plank in the centre with a column of 3 sticks on each side for 4 ladders."
+  },
+  "minecraft:map": {
+    "recipe": "minecraft:map",
+    "hint": "Surround a compass with 8 paper at the stump. Leave the map blank for the Atlas."
+  },
+  "minecraft:moss_block": {
+    "action": "gather",
+    "hint": "Harvest moss in a lush cave. Spread a patch with bone meal to produce more."
+  },
+  "minecraft:potato": {
+    "action": "gather",
+    "hint": "Harvest mature potato plants in a farm plot. Reserve one to replant."
+  },
+  "minecraft:potion": {
+    "action": "place",
+    "hint": "For a water bottle, use an empty glass bottle on a water source."
+  },
+  "minecraft:rabbit": {
+    "action": "site",
+    "hint": "Find rabbits in open country. Bait a box trap with a carrot and wait out of the way."
+  },
+  "minecraft:short_grass": {
+    "action": "gather",
+    "hint": "Cut short grass with a kama to keep the tufts for kiln packing. Four tufts cover a full load."
+  },
+  "minecraft:spider": {
+    "action": "site",
+    "hint": "Look for spiders after dark. Keep a clear line of sight between the turret and the target."
+  },
+  "minecraft:villager": {
+    "action": "site",
+    "hint": "Look for townsfolk in a settlement. Approach from behind with an empty hand. A witness can report the theft."
+  },
+  "minecraft:water_cauldron": {
+    "action": "place",
+    "hint": "Use a water bucket on an empty cauldron to fill it. Top it back up between loads."
+  },
+  "minecraft:writable_book": {
+    "recipe": "minecraft:writable_book",
+    "hint": "Combine a book, an ink sac and a feather at the stump. Keep it unsigned until the text is ready."
+  },
+  "supplementaries:rope": {
+    "recipe": "supplementaries:rope",
+    "hint": "Set 3 flax in a column at the Sewing Table to make 3 ropes. Save a length each for your kelp line, oyster rope and pen float."
+  },
+  "tconstruct:arrow": {
+    "action": "work",
+    "hint": "Fletch arrows on a crafting stump. Lay down a head, a shaft and fletching, then finish the bundle."
+  },
+  "tconstruct:fishing_rod": {
+    "recipe": "tconstruct:tools/building/fishing_rod",
+    "hint": "Lay a bow limb, bowstring and arrow head on the crafting stump. Select Fishing Rod."
+  },
+  "tconstruct:flint_and_brick": {
+    "recipe": "tconstruct:tools/building/flint_and_brick",
+    "hint": "Combine flint and a seared or scorched brick. For a first firing, light your packed kiln with a bow drill."
+  },
+  "tconstruct:repair_kit": {
+    "action": "shape",
+    "hint": "Match the tool material. For wood, whittle a repair kit at the Carving Block. For a stone head, knap a kit from the same stone."
+  },
+  "tconstruct:sledge_hammer": {
+    "recipe": "tconstruct:tools/building/sledge_hammer",
+    "hint": "Fit a hammer head, 2 large plates and a tool handle on a crafting stump. Select Sledge Hammer for forming frames."
+  },
+  "tconstruct:sword": {
+    "recipe": "tconstruct:tools/building/sword",
+    "hint": "Lay a small blade and 2 tool handles on a crafting stump. Select Sword."
+  },
+  "tconstruct:tinkers_anvil": {
+    "recipe": "tconstruct:tables/tinkers_anvil_material",
+    "hint": "Use 3 blocks of the same forging metal across the top. Set them over 4 blocks of seared brick, one at the centre and three along the base."
+  },
+  "tconstruct:travelers_chestplate": {
+    "recipe": "tconstruct:tools/armor/travelers/chestplate",
+    "hint": "Lay out 6 pieces of leather lining, 2 copper ingots and string at the stump. Use dry leather if you have it."
+  },
+  "tconstruct:travelers_helmet": {
+    "recipe": "tconstruct:tools/armor/travelers/goggles",
+    "hint": "Lay out 3 pieces of leather lining, 2 panes of glass and 2 copper ingots at the stump."
+  },
+  "tide:bait": {
+    "recipe": "tide:bait",
+    "hint": "Combine wheat, rotten flesh, sugar cane and bone meal on the stump. One batch makes 4 bait."
+  },
+  "vinery:fermentation_barrel": {
+    "recipe": "vinery:fermentation_barrel",
+    "hint": "Frame a pine pitch or wax seal with a column of 3 planks on each side and iron ingots above and below. Place the barrel upright."
+  },
+  "vinery:grapevine_pot": {
+    "recipe": "vinery:grapevine_pot",
+    "hint": "Put a wooden slab over each end of a row of 3 planks. Leave headroom to stomp grapes."
+  },
+  "vinery:red_grapejuice": {
+    "action": "work",
+    "hint": "Stomp red grapes in a Grapevine Pot. Use a wine bottle to draw off the red juice."
+  },
+  "vinery:red_wine": {
+    "recipe": "vinery:wine_fermentation/red_wine",
+    "hint": "Pour red grape juice through the top of a Fermentation Barrel. Use sugar on a side. The first batch uses the returned bottle. Take the wine with an empty hand."
+  },
+  "vinery:wine_bottle": {
+    "recipe": "vinery:wine_bottle",
+    "hint": "Stack 2 glass bottles at the stump for 2 wine bottles. Save an empty one for the barrel."
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " L ",
+    "RGR",
+    " S "
+  ],
+  "key": {
+    "L": {
+      "item": "exile_core:lead_glass"
+    },
+    "G": {
+      "item": "exile_core:silver_gear"
+    },
+    "R": {
+      "item": "exile_core:bronze_rod"
+    },
+    "S": {
+      "item": "ars_nouveau:arcane_core"
+    }
+  },
+  "result": {
+    "id": "exile_core:orrery_mount",
+    "count": 1
+  }
+}

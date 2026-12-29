@@ -11,5 +11,5 @@ give @s minecraft:leather 4
 give @s minecraft:string 4
 give @s minecraft:feather 4
 give @s minecraft:crimson_planks 2
-give @s tconstruct:small_blade[tconstruct:material="tconstruct:flint"]
+give @s tconstruct:small_blade[custom_data={Material:"tconstruct:flint"}]
 tellraw @s [{"text": "carving: ", "color": "aqua"}, {"text": "sneak-use a stick, leather or a feather on the log's top to lay it (planks and string with the blade in the other hand), then hold use with the flint blade and sweep off the stock outside the outline", "color": "gray"}]

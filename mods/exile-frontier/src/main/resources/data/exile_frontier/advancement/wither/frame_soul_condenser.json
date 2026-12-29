@@ -8,7 +8,7 @@
   "parent": "exile_frontier:wither/root",
   "display": {
     "icon": {
-      "id": "minecraft:ghast_tear"
+      "id": "exile_core:condensing_coil"
     },
     "title": {
       "translate": "exile_frontier.adv.wither.frame_soul_condenser"

@@ -137,7 +137,7 @@
       "steps": 3,
       "icons": [
         "exile_core:storehouse_rack",
-        "minecraft:chest",
+        "exile_core:oak_chest",
         "exile_core:storehouse_controller"
       ],
       "tests": [
@@ -157,7 +157,7 @@
       "steps": 3,
       "icons": [
         "exile_core:rod_holder",
-        "minecraft:fishing_rod",
+        "tconstruct:fishing_rod",
         "minecraft:cod"
       ],
       "tests": [

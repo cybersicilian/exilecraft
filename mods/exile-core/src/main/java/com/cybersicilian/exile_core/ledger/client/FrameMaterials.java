@@ -4,6 +4,8 @@ import static com.cybersicilian.exile_core.ledger.client.LedgerCtx.tr;
 import static com.cybersicilian.exile_core.ledger.client.LedgerCtx.w;
 import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.*;
 
+import com.cybersicilian.exile_core.recipes.ItemThing;
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -11,9 +13,12 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.properties.SlabType;
 
 /** Count a complete design once. Facing variants share stock. Carried amounts stay live. */
@@ -24,14 +29,37 @@ final class FrameMaterials {
     private int handCells;
     final ListScroll scroll = new ListScroll();
 
-    int add(BlockState state, ItemStack icon, int cells, boolean byHand) {
+    // A plan counts spaces. A shopping list counts items. Authored frames use one key
+    // for both halves of each door. Personal blueprints supply exact states per key.
+    static int itemCount(BlockState state, int cells, boolean exact) {
+        // An authored river is a site requirement. Keep source buckets for personal schematics.
+        if (!exact && state.is(Blocks.WATER)) return 0;
+        if (state.getBlock() instanceof SlabBlock && state.getValue(SlabBlock.TYPE) == SlabType.DOUBLE) return 2 * cells;
+        if (state.getBlock() instanceof DoorBlock) {
+            if (!exact) return (cells + 1) / 2;
+            if (state.getValue(DoorBlock.HALF) == DoubleBlockHalf.UPPER) return 0;
+        }
+        return cells;
+    }
+
+    /** The same source and recipe action are available from the shopping list, key and diagram. */
+    static List<Component> withSource(ItemStack stack, List<Component> facts) {
+        if (stack.isEmpty()) return facts;
+        var tip = new ArrayList<>(facts);
+        var source = ItemThing.source(stack);
+        if (source != null) tip.add(source);
+        tip.add(LedgerRecipes.makingTip());
+        return tip;
+    }
+
+    int add(BlockState state, ItemStack icon, int cells, boolean byHand, boolean exact) {
         if (cells == 0) return 0;
         boolean pair = state.getBlock() instanceof SlabBlock && state.getValue(SlabBlock.TYPE) == SlabType.DOUBLE;
         byHand |= pair || state.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF)
                 || state.hasProperty(BlockStateProperties.BED_PART) || icon.isEmpty() || !state.getFluidState().isEmpty();
         if (byHand) handCells += cells;
-        int required = pair ? 2 * cells : cells;
-        if (!icon.isEmpty()) {
+        int required = itemCount(state, cells, exact);
+        if (!icon.isEmpty() && required > 0) {
             byItem.merge(icon.getItem(), new Row(icon, required, byHand ? required : 0),
                     (a, b) -> new Row(a.stack, a.required + b.required, a.hand + b.hand));
         }
@@ -61,7 +89,8 @@ final class FrameMaterials {
                     x + 20, y + 4, INK, false);
             if (row.hand > 0) c.text(Component.literal("*"), x + 15, y, RED_INK);
             c.right(amount, right, y + 4, have < row.required ? RED_INK : INK);
-            c.hot().add(x, y, w(), 17, null, List.of(name, tr("frames.shortfall", Math.max(0, row.required - have), row.hand)));
+            var shortage = tr("frames.shortfall", Math.max(0, row.required - have), row.hand);
+            c.hot().add(x, y, w(), 17, LedgerRecipes.making(row.stack), withSource(row.stack, List.of(name, shortage)));
         }
         scroll.arrows(c.g(), c.font(), x + 5, bottom - 10, fit, c.hot());
     }

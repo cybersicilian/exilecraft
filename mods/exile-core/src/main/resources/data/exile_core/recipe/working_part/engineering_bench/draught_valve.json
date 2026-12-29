@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " S ",
+    "RGR",
+    " T "
+  ],
+  "key": {
+    "S": {
+      "tag": "c:dusts/pyrrhium"
+    },
+    "R": {
+      "item": "exile_core:lead_rod"
+    },
+    "G": {
+      "item": "exile_core:bronze_gear"
+    },
+    "T": {
+      "item": "minecraft:tinted_glass"
+    }
+  },
+  "result": {
+    "id": "exile_core:draught_valve",
+    "count": 1
+  }
+}

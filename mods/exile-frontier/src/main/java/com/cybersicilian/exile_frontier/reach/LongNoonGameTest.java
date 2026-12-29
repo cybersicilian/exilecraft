@@ -17,6 +17,8 @@ import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import com.cybersicilian.exile_core.crafting.CraftingRegistry;
 import com.cybersicilian.exile_core.crafting.StationKind;
 import net.minecraft.world.level.block.Blocks;
@@ -35,6 +37,10 @@ public final class LongNoonGameTest {
 
     @GameTest(template = "empty", templateNamespace = "exile_core", batch = "noon_follow")
     public static void visitorsReadOneCollectorPulse(GameTestHelper h) {
+        h.assertTrue(NoonWatch.reader(new ItemStack(ReachRegistry.STARLIT_LENS.get())), "Lens should read a pulse");
+        h.assertTrue(NoonWatch.reader(new ItemStack(Items.AMETHYST_SHARD)), "a shard should still work");
+        h.assertFalse(NoonWatch.reader(new ItemStack(Items.GLASS)), "ordinary glass is not a reader");
+        h.assertTrue(LongNoonRule.isMirror(altar().defaultBlockState()), "Ritual Cairn should collect");
         ServerLevel level = h.getLevel();
         var at = new BlockPos(1, 1, 1);
         h.setBlock(at, altar());

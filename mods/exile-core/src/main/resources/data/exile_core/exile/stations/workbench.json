@@ -14,7 +14,7 @@
       "count": 2
     }
   },
-  "recipes": ["fruitsdelight:graft/*", "exile_core:survey/*", "exile_core:lure*",
+  "recipes": ["exile_core:working_part/workbench/*", "fruitsdelight:graft/*", "exile_core:survey/*", "exile_core:lure*",
     "exposure:camera", "exposure:camera_stand", "exposure:lightroom",
     "exposure:black_and_white_film_developing", "exposure:black_and_white_film_developing_hypo",
     "exposure:color_film_developing"],

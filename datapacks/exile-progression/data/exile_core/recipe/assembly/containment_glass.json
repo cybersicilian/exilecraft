@@ -1,0 +1,39 @@
+{
+  "_comment": "The first sealed windows need to precede the first superconductor. A silicon wafer seals two lead glass panes with a platinum lining at Act 8. The Act 9 plasma furnace casts glass in bulk.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "celestech"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_core"
+    }
+  ],
+  "type": "oritech:assembler",
+  "ingredients": [
+    {
+      "item": "exile_core:lead_glass"
+    },
+    {
+      "item": "exile_core:lead_glass"
+    },
+    {
+      "item": "oritech:silicon_wafer"
+    },
+    {
+      "tag": "c:ingots/platinum"
+    }
+  ],
+  "results": [
+    {
+      "count": 2,
+      "id": "celestech:containment_glass"
+    }
+  ],
+  "time": 160
+}

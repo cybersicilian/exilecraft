@@ -8,7 +8,7 @@
   "parent": "exile_frontier:wither/root",
   "display": {
     "icon": {
-      "id": "minecraft:spyglass"
+      "id": "exile_core:orrery_mount"
     },
     "title": {
       "translate": "exile_frontier.adv.wither.frame_observatory"

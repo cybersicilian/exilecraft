@@ -13,7 +13,7 @@
       ]
     },
     "skill_agility": {
-      "family": "skills", "title": "Agility", "components": ["minecraft:leather_boots"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "family": "skills", "title": "Agility", "components": ["tconstruct:travelers_boots"], "plate": 5, "ground": ["minecraft:stone_bricks"],
       "beats": [
         {"show": [{"id": "minecraft:stone_brick_wall", "at": [2, 1, 2]}, {"id": "minecraft:stone_brick_wall", "at": [2, 2, 2]}], "item": "minecraft:feather", "focus": [2, 1, 2], "say": "Earn Agility XP for rolling, climbing, wall running, and rooftop courses in towns."},
         {"focus": [2, 1, 2], "say": "At level 1: rolls and ledge climbs."}
@@ -54,8 +54,8 @@
     "skill_archery": {
       "family": "skills", "title": "Archery", "components": ["exile_core:arrow_rack"], "plate": 5, "ground": ["minecraft:grass_block"],
       "beats": [
-        {"show": [{"id": "exile_core:arrow_rack[facing=south]", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Ammo stores · Refill worn ammo slots or supply an adjacent turret.", "item": "minecraft:arrow"},
-        {"show": [{"id": "exile_core:arrow_rack", "at": [3, 1, 1]}], "focus": [3, 1, 1], "say": "Ammo Stores", "item": "minecraft:arrow"},
+        {"show": [{"id": "exile_core:arrow_rack[facing=south]", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Ammo stores · Refill worn ammo slots or supply an adjacent turret.", "item": "tconstruct:arrow"},
+        {"show": [{"id": "exile_core:arrow_rack", "at": [3, 1, 1]}], "focus": [3, 1, 1], "say": "Ammo Stores", "item": "tconstruct:arrow"},
         {"focus": [2, 1, 2], "say": "Earn Archery XP for fighting with bows and crossbows."}
       ]
     },
@@ -67,16 +67,16 @@
       ]
     },
     "skill_arson": {
-      "family": "skills", "title": "Arson", "components": ["minecraft:flint_and_steel"], "plate": 5, "ground": ["minecraft:oak_planks"],
+      "family": "skills", "title": "Arson", "components": ["tconstruct:flint_and_brick"], "plate": 5, "ground": ["minecraft:oak_planks"],
       "beats": [
-        {"show": [{"id": "minecraft:oak_planks", "at": [2, 1, 2]}, {"id": "minecraft:fire", "at": [2, 2, 2]}], "item": "minecraft:flint_and_steel", "smoke": true, "focus": [2, 1, 2], "say": "Earn Arson XP for setting fire to other people's property or hostile camps."},
+        {"show": [{"id": "minecraft:oak_planks", "at": [2, 1, 2]}, {"id": "minecraft:fire", "at": [2, 2, 2]}], "item": "tconstruct:flint_and_brick", "smoke": true, "focus": [2, 1, 2], "say": "Earn Arson XP for setting fire to other people's property or hostile camps."},
         {"focus": [2, 1, 2], "say": "At level 20: Slow Burn: light a fire while sneaking and it smoulders for half a minute before it flames."}
       ]
     },
     "skill_artisan": {
-      "family": "skills", "title": "Artisan", "components": ["minecraft:anvil"], "plate": 5, "ground": ["minecraft:oak_planks"],
+      "family": "skills", "title": "Artisan", "components": ["tconstruct:tinkers_anvil"], "plate": 5, "ground": ["minecraft:oak_planks"],
       "beats": [
-        {"show": [{"id": "exile_core:oak_crafting_stump", "at": [1, 1, 2]}, {"id": "minecraft:anvil", "at": [3, 1, 2]}], "focus": [2, 1, 2], "say": "Train any skill in this group to earn Artisan XP."},
+        {"show": [{"id": "exile_core:oak_crafting_stump", "at": [1, 1, 2]}, {"id": "tconstruct:tinkers_anvil", "at": [3, 1, 2]}], "focus": [2, 1, 2], "say": "Train any skill in this group to earn Artisan XP."},
         {"focus": [2, 1, 2], "say": "At level 20: an Artisan skill you find starts at level 5."}
       ]
     },
@@ -97,7 +97,7 @@
     "skill_bomb_squad": {
       "family": "skills", "title": "Bomb Squad", "components": ["minecraft:tnt"], "plate": 5, "ground": ["minecraft:stone_bricks"],
       "beats": [
-        {"show": [{"id": "minecraft:tnt", "at": [2, 1, 2]}], "entity": [{"id": "minecraft:creeper", "at": [3, 1, 2]}], "item": "minecraft:shears", "smoke": true, "focus": [2, 1, 2], "say": "Earn Bomb Squad XP for surviving explosions, killing creepers mid-hiss, and snuffing lit charges."},
+        {"show": [{"id": "minecraft:tnt", "at": [2, 1, 2]}], "entity": [{"id": "minecraft:creeper", "at": [3, 1, 2]}], "item": "tconstruct:kama", "smoke": true, "focus": [2, 1, 2], "say": "Earn Bomb Squad XP for surviving explosions, killing creepers mid-hiss, and snuffing lit charges."},
         {"focus": [2, 1, 2], "say": "At level 20: Fuse Sight: a lit fuse shows a ring that closes as it burns."}
       ]
     },
@@ -123,45 +123,45 @@
       ]
     },
     "skill_burglary": {
-      "family": "skills", "title": "Burglary", "components": ["minecraft:chest"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "family": "skills", "title": "Burglary", "components": ["exile_core:oak_chest"], "plate": 5, "ground": ["minecraft:grass_block"],
       "beats": [
-        {"show": [{"id": "minecraft:chest", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Locked Doors and Chests", "item": "exile_core:lockpick"},
+        {"show": [{"id": "exile_core:oak_chest[facing=south]", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Locked Doors and Chests", "item": "exile_core:lockpick"},
         {"focus": [2, 1, 2], "say": "Earn Burglary XP for stealing from someone’s room without being seen."}
       ]
     },
     "skill_bushcraft": {
       "family": "skills", "title": "Bushcraft", "components": ["minecraft:campfire"], "plate": 5, "ground": ["minecraft:grass_block"],
       "beats": [
-        {"show": [{"id": "minecraft:campfire[lit=false]", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Snuffed Flame", "item": "minecraft:flint_and_steel"},
+        {"show": [{"id": "minecraft:campfire[lit=false]", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Snuffed Flame", "item": "tconstruct:flint_and_brick"},
         {"focus": [2, 1, 2], "say": "Earn Bushcraft XP for sleeping in a camp you pitched more than 64 blocks from any home or town."}
       ]
     },
     "skill_caravaneering": {
-      "family": "skills", "title": "Caravaneering", "components": ["minecraft:chest"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "family": "skills", "title": "Caravaneering", "components": ["exile_core:oak_chest"], "plate": 5, "ground": ["minecraft:grass_block"],
       "beats": [
-        {"show": [{"id": "minecraft:chest", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Drawn Vehicles", "item": "minecraft:cobblestone"},
+        {"show": [{"id": "exile_core:oak_chest[facing=south]", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Drawn Vehicles", "item": "minecraft:cobblestone"},
         {"focus": [2, 1, 2], "say": "Earn Caravaneering XP for travelling with a caravan until it arrives."}
       ]
     },
     "skill_carousing": {
-      "family": "skills", "title": "Carousing", "components": ["minecraft:barrel"], "plate": 5, "ground": ["minecraft:oak_planks"],
+      "family": "skills", "title": "Carousing", "components": ["exile_core:oak_barrel"], "plate": 5, "ground": ["minecraft:oak_planks"],
       "beats": [
-        {"show": [{"id": "minecraft:barrel", "at": [2, 1, 1]}, {"id": "minecraft:oak_stairs", "at": [2, 1, 3]}], "entity": [{"id": "minecraft:villager", "at": [1, 1, 2]}], "item": "minecraft:honey_bottle", "focus": [2, 1, 2], "say": "Earn Carousing XP for drinking alcohol, especially in company at a tavern."},
+        {"show": [{"id": "exile_core:oak_barrel", "at": [2, 1, 1]}, {"id": "minecraft:oak_stairs", "at": [2, 1, 3]}], "entity": [{"id": "minecraft:villager", "at": [1, 1, 2]}], "item": "minecraft:honey_bottle", "focus": [2, 1, 2], "say": "Earn Carousing XP for drinking alcohol, especially in company at a tavern."},
         {"focus": [2, 1, 2], "say": "At level 20: Hold Your Drink: one more drink before Tipsy turns to Drunk."}
       ]
     },
     "skill_channeling": {
       "family": "skills", "title": "Channeling", "components": ["minecraft:amethyst_shard"], "plate": 5, "ground": ["minecraft:deepslate_bricks"],
       "beats": [
-        {"show": [{"id": "minecraft:enchanting_table", "at": [2, 1, 2]}], "item": "minecraft:amethyst_shard", "focus": [2, 1, 2], "say": "Earn Channeling XP for casting with staves, wands, tomes and spellcraft circles."},
+        {"show": [{"id": "exile_core:arcana_bench", "at": [2, 1, 2]}], "item": "minecraft:amethyst_shard", "focus": [2, 1, 2], "say": "Earn Channeling XP for casting with staves, wands, tomes and spellcraft circles."},
         {"focus": [2, 1, 2], "say": "At level 20: cast while sprinting."}
       ]
     },
     "skill_chemistry": {
       "family": "skills", "title": "Chemistry", "components": ["exile_core:roasting_hearth", "exile_core:chemists_bench", "exile_core:retort"], "plate": 7, "ground": ["minecraft:grass_block"],
       "beats": [
-        {"show": [{"id": "exile_core:roasting_hearth[facing=south]", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Flame test · Identify an element by its flame colour.", "item": "minecraft:flint_and_steel"},
-        {"show": [{"id": "exile_core:chemists_bench", "at": [3, 1, 1]}], "focus": [3, 1, 1], "say": "Chemist's lab · Make potash, sulphur, silver, saltpetre and ink.", "item": "minecraft:flint_and_steel"},
+        {"show": [{"id": "exile_core:roasting_hearth[facing=south]", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Flame test · Identify an element by its flame colour.", "item": "tconstruct:flint_and_brick"},
+        {"show": [{"id": "exile_core:chemists_bench", "at": [3, 1, 1]}], "focus": [3, 1, 1], "say": "Chemist's lab · Make potash, sulphur, silver, saltpetre and ink.", "item": "tconstruct:flint_and_brick"},
         {"show": [{"id": "exile_core:chemists_bench", "at": [5, 1, 1]}], "focus": [5, 1, 1], "say": "Chemist's Bench"},
         {"show": [{"id": "exile_core:retort", "at": [1, 1, 3]}], "focus": [1, 1, 3], "say": "Lab Appliances", "item": "exile_core:bellows"},
         {"show": [{"id": "hbm:purex", "at": [3, 1, 3]}], "focus": [3, 1, 3], "say": "PUREX Reprocessing", "item": "hbm:rbmk_fuel_meu"},
@@ -199,7 +199,7 @@
     "skill_commanding": {
       "family": "skills", "title": "Commanding", "components": ["exile_command:alarm_bell"], "plate": 5, "ground": ["minecraft:grass_block"],
       "beats": [
-        {"show": [{"id": "exile_command:alarm_bell", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Alarm Bell", "item": "minecraft:arrow"},
+        {"show": [{"id": "exile_command:alarm_bell", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Alarm Bell", "item": "tconstruct:arrow"},
         {"focus": [2, 1, 2], "say": "Earn Commanding XP for foes that fall to units under your orders, blocks your builders raise from plans you drew, and battles you see out at the town's Command Post."}
       ]
     },
@@ -237,7 +237,7 @@
     "skill_criminal": {
       "family": "skills", "title": "Criminal", "components": ["exile_core:lockpick"], "plate": 5, "ground": ["minecraft:oak_planks"],
       "beats": [
-        {"show": [{"id": "minecraft:chest", "at": [2, 1, 2]}], "entity": [{"id": "minecraft:villager", "at": [3, 1, 2]}], "item": "exile_core:lockpick", "focus": [2, 1, 2], "say": "Train any skill in this group to earn Criminal XP."},
+        {"show": [{"id": "exile_core:oak_chest", "at": [2, 1, 2]}], "entity": [{"id": "minecraft:villager", "at": [3, 1, 2]}], "item": "exile_core:lockpick", "focus": [2, 1, 2], "say": "Train any skill in this group to earn Criminal XP."},
         {"focus": [2, 1, 2], "say": "At level 20: a Criminal skill you find starts at level 5."}
       ]
     },
@@ -319,9 +319,9 @@
       ]
     },
     "skill_enchanting": {
-      "family": "skills", "title": "Enchanting", "components": ["minecraft:enchanting_table"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "family": "skills", "title": "Enchanting", "components": ["exile_core:arcana_bench"], "plate": 5, "ground": ["minecraft:stone_bricks"],
       "beats": [
-        {"show": [{"id": "minecraft:enchanting_table", "at": [2, 1, 2]}, {"id": "minecraft:bookshelf", "at": [2, 1, 0]}, {"id": "minecraft:bookshelf", "at": [0, 1, 2]}], "item": "minecraft:lapis_lazuli", "focus": [2, 1, 2], "say": "Earn Enchanting XP for enchanting, turning enchantments into Tinkers modifiers, writing runes and handling curses."},
+        {"show": [{"id": "exile_core:arcana_bench", "at": [2, 1, 2]}, {"id": "minecraft:bookshelf", "at": [2, 1, 0]}, {"id": "minecraft:bookshelf", "at": [0, 1, 2]}], "item": "minecraft:lapis_lazuli", "focus": [2, 1, 2], "say": "Earn Enchanting XP for enchanting, turning enchantments into Tinkers modifiers, writing runes and handling curses."},
         {"focus": [2, 1, 2], "say": "At level 1: enchant at the table."}
       ]
     },
@@ -332,7 +332,7 @@
         {"show": [{"id": "exile_core:factory_controller[facing=south,formed=false]", "at": [3, 1, 1]}], "focus": [3, 1, 1], "say": "Factory building · Operate several machines inside a single 7×7 building.", "item": "minecraft:stone_bricks"},
         {"show": [{"id": "celestech:structure_loader", "at": [5, 1, 1]}], "focus": [5, 1, 1], "say": "Space-age machines · Pack a machine in the Structure Loader and place it with a Structure Assembler.", "item": "celestech:structure_assembler"},
         {"show": [{"id": "exile_core:listening_shelf", "at": [7, 1, 1]}], "focus": [7, 1, 1], "say": "Listening Shelf", "item": "minecraft:iron_ingot"},
-        {"show": [{"id": "exile_core:arrow_turret", "at": [9, 1, 1]}], "focus": [9, 1, 1], "say": "Arrow Turret", "item": "minecraft:arrow"},
+        {"show": [{"id": "exile_core:arrow_turret", "at": [9, 1, 1]}], "focus": [9, 1, 1], "say": "Arrow Turret", "item": "tconstruct:arrow"},
         {"show": [{"id": "exile_core:coin_turret", "at": [1, 1, 3]}], "focus": [1, 1, 3], "say": "Coin Turret", "item": "minecraft:gold_nugget"},
         {"show": [{"id": "create:elevator_pulley", "at": [3, 1, 3]}], "focus": [3, 1, 3], "say": "Hub Lift"},
         {"show": [{"id": "hbm:waste_drum", "at": [5, 1, 3]}], "focus": [5, 1, 3], "say": "Waste Drum", "item": "hbm:nuclear_waste"},
@@ -374,21 +374,21 @@
       "family": "skills", "title": "Farming", "components": ["minecraft:wheat", "exile_core:toilet"], "plate": 5, "ground": ["minecraft:grass_block"],
       "beats": [
         {"show": [{"id": "minecraft:wheat[age=0]", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Seed breeding · Breed crops and bees for specific traits.", "item": "exile_genomics:breeders_loupe"},
-        {"show": [{"id": "exile_core:toilet", "at": [3, 1, 1]}], "focus": [3, 1, 1], "say": "Toilet"},
+        {"show": [{"id": "exile_core:toilet[facing=south]", "at": [3, 1, 1]}], "focus": [3, 1, 1], "say": "Toilet"},
         {"focus": [2, 1, 2], "say": "Earn Farming XP for planting in a crop's climate, harvesting, and breeding crops and trees."}
       ]
     },
     "skill_fasting": {
       "family": "skills", "title": "Fasting", "components": ["minecraft:bowl"], "plate": 5, "ground": ["minecraft:coarse_dirt"],
       "beats": [
-        {"show": [{"id": "minecraft:barrel", "at": [2, 1, 2]}], "item": "minecraft:bowl", "focus": [2, 1, 2], "say": "Earn Fasting XP for going hungry."},
+        {"show": [{"id": "exile_core:oak_barrel", "at": [2, 1, 2]}], "item": "minecraft:bowl", "focus": [2, 1, 2], "say": "Earn Fasting XP for going hungry."},
         {"focus": [2, 1, 2], "say": "At level 20: Hunger Pangs: when you're hungry, you smell the nearest cooked food."}
       ]
     },
     "skill_fencing": {
-      "family": "skills", "title": "Fencing", "components": ["minecraft:barrel"], "plate": 5, "ground": ["minecraft:oak_planks"],
+      "family": "skills", "title": "Fencing", "components": ["exile_core:oak_barrel"], "plate": 5, "ground": ["minecraft:oak_planks"],
       "beats": [
-        {"show": [{"id": "minecraft:barrel", "at": [2, 1, 2]}], "entity": [{"id": "minecraft:wandering_trader", "at": [2, 1, 3]}], "item": "minecraft:gold_ingot", "focus": [2, 1, 2], "say": "Earn Fencing XP for selling stolen goods to a fence."},
+        {"show": [{"id": "exile_core:oak_barrel", "at": [2, 1, 2]}], "entity": [{"id": "minecraft:wandering_trader", "at": [2, 1, 3]}], "item": "minecraft:gold_ingot", "focus": [2, 1, 2], "say": "Earn Fencing XP for selling stolen goods to a fence."},
         {"focus": [2, 1, 2], "say": "At level 20: Regular: a fence's cut drops by half. He still robs you, just less."}
       ]
     },
@@ -396,7 +396,7 @@
       "family": "skills", "title": "Fermentation", "components": ["brewinandchewin:keg", "vinery:fermentation_barrel"], "plate": 5, "ground": ["minecraft:grass_block"],
       "beats": [
         {"show": [{"id": "brewinandchewin:keg[facing=south]", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Keg · Ferment drinks in a keg.", "item": "minecraft:water_bucket"},
-        {"show": [{"id": "vinery:fermentation_barrel", "at": [3, 1, 1]}], "focus": [3, 1, 1], "say": "Fermentation barrel · Ferment juice into wine.", "item": "vinery:apple_juice"},
+        {"show": [{"id": "vinery:fermentation_barrel", "at": [3, 1, 1]}], "focus": [3, 1, 1], "say": "Fermentation barrel · Ferment juice into wine.", "item": "vinery:red_grapejuice"},
         {"focus": [2, 1, 2], "say": "Earn Fermentation XP for finishing batches in kegs and wine barrels."}
       ]
     },
@@ -410,7 +410,7 @@
     "skill_fishing": {
       "family": "skills", "title": "Fishing", "components": ["exile_core:rod_holder"], "plate": 5, "ground": ["minecraft:grass_block"],
       "beats": [
-        {"show": [{"id": "exile_core:rod_holder[facing=south,has_rod=false]", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Night lines · Catch fish overnight.", "item": "minecraft:fishing_rod"},
+        {"show": [{"id": "exile_core:rod_holder[facing=south,has_rod=false]", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Night lines · Catch fish overnight.", "item": "tconstruct:fishing_rod"},
         {"focus": [2, 1, 2], "say": "Earn Fishing XP for catching fish and crates, and the Netmender's quest fish."}
       ]
     },
@@ -473,9 +473,9 @@
       ]
     },
     "skill_gliding": {
-      "family": "skills", "title": "Gliding", "components": ["minecraft:elytra"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "family": "skills", "title": "Gliding", "components": ["exile_tinkers:wing_membrane", "tconstruct:travelers_chestplate"], "plate": 5, "ground": ["minecraft:grass_block"],
       "beats": [
-        {"show": [{"id": "minecraft:stone_bricks", "at": [2, 1, 2]}, {"id": "minecraft:stone_bricks", "at": [2, 2, 2]}], "item": "minecraft:elytra", "focus": [2, 1, 2], "say": "Earn Gliding XP for distance glided."},
+        {"show": [{"id": "minecraft:stone_bricks", "at": [2, 1, 2]}, {"id": "minecraft:stone_bricks", "at": [2, 2, 2]}], "item": "tconstruct:travelers_chestplate", "focus": [2, 1, 2], "say": "Earn Gliding XP for distance glided."},
         {"focus": [2, 1, 2], "say": "At level 20: Thermals: rising air over fires, campfires and lava lifts you."}
       ]
     },
@@ -489,7 +489,7 @@
     "skill_grave_robbing": {
       "family": "skills", "title": "Grave Robbing", "components": ["exile_legends:coffin"], "plate": 5, "ground": ["minecraft:coarse_dirt"],
       "beats": [
-        {"show": [{"id": "exile_legends:coffin", "at": [2, 1, 2]}, {"id": "exile_legends:headstone", "at": [2, 1, 1]}], "item": "minecraft:iron_shovel", "focus": [2, 1, 2], "say": "Earn Grave Robbing XP for taking goods from coffins, tombs and graves."},
+        {"show": [{"id": "exile_legends:coffin", "at": [2, 1, 2]}, {"id": "exile_legends:headstone", "at": [2, 1, 1]}], "item": "tconstruct:mattock", "focus": [2, 1, 2], "say": "Earn Grave Robbing XP for taking goods from coffins, tombs and graves."},
         {"focus": [2, 1, 2], "say": "At level 20: Fresh Earth: opening a grave marks others nearby that still hold goods."}
       ]
     },
@@ -510,7 +510,7 @@
     "skill_gunsmithing": {
       "family": "skills", "title": "Gunsmithing", "components": ["exile_tinkers:gunsmith_vise", "exile_core:musket_turret"], "plate": 5, "ground": ["minecraft:grass_block"],
       "beats": [
-        {"show": [{"id": "exile_tinkers:gunsmith_vise[facing=south]", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Gunsmith's vise · Repair gear, swap parts, fit gems and gun parts, or change modifiers and names.", "item": "exile_tinkers:throwing_knife"},
+        {"show": [{"id": "exile_tinkers:gunsmith_vise[facing=south]", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Gunsmith's vise · Repair gear, swap parts, fit gems and gun parts, or change modifiers and names.", "item": "tconstruct:sword"},
         {"show": [{"id": "exile_core:musket_turret", "at": [3, 1, 1]}], "focus": [3, 1, 1], "say": "Musket Turret", "item": "minecraft:iron_nugget"},
         {"focus": [2, 1, 2], "say": "Earn Gunsmithing XP for drawing gun plans, fitting parts, casting barrels, making rounds and repairing guns."}
       ]
@@ -532,7 +532,7 @@
     "skill_highway_robbery": {
       "family": "skills", "title": "Highway Robbery", "components": ["minecraft:emerald"], "plate": 5, "ground": ["minecraft:coarse_dirt"],
       "beats": [
-        {"show": [{"id": "minecraft:oak_fence", "at": [1, 1, 2]}], "entity": [{"id": "minecraft:wandering_trader", "at": [2, 1, 2]}], "item": "minecraft:iron_sword", "focus": [2, 1, 2], "say": "Earn Highway Robbery XP for holding up travellers on the road with a drawn weapon."},
+        {"show": [{"id": "minecraft:oak_fence", "at": [1, 1, 2]}], "entity": [{"id": "minecraft:wandering_trader", "at": [2, 1, 2]}], "item": "tconstruct:sword", "focus": [2, 1, 2], "say": "Earn Highway Robbery XP for holding up travellers on the road with a drawn weapon."},
         {"focus": [2, 1, 2], "say": "At level 20: Size Them Up: see what a caravan carries and how many ride as its escort."}
       ]
     },
@@ -551,9 +551,9 @@
       ]
     },
     "skill_hoarding": {
-      "family": "skills", "title": "Hoarding", "components": ["minecraft:chest"], "plate": 5, "ground": ["minecraft:oak_planks"],
+      "family": "skills", "title": "Hoarding", "components": ["exile_core:oak_chest"], "plate": 5, "ground": ["minecraft:oak_planks"],
       "beats": [
-        {"show": [{"id": "minecraft:chest", "at": [1, 1, 2]}, {"id": "minecraft:chest", "at": [2, 1, 2]}, {"id": "minecraft:chest", "at": [3, 1, 2]}], "item": "minecraft:cobblestone", "focus": [2, 1, 2], "say": "Earn Hoarding XP for stockpiling more of one item than ever before."},
+        {"show": [{"id": "exile_core:oak_chest", "at": [1, 1, 2]}, {"id": "exile_core:oak_chest", "at": [2, 1, 2]}, {"id": "exile_core:oak_chest", "at": [3, 1, 2]}], "item": "minecraft:cobblestone", "focus": [2, 1, 2], "say": "Earn Hoarding XP for stockpiling more of one item than ever before."},
         {"focus": [2, 1, 2], "say": "At level 20: Count It: the Ledger shows your biggest pile of each item."}
       ]
     },
@@ -574,7 +574,7 @@
     "skill_hunting": {
       "family": "skills", "title": "Hunting", "components": ["minecraft:campfire"], "plate": 5, "ground": ["minecraft:grass_block"],
       "beats": [
-        {"show": [{"id": "minecraft:campfire", "at": [2, 1, 2]}], "entity": [{"id": "minecraft:fox", "at": [3, 1, 2]}], "item": "minecraft:arrow", "focus": [2, 1, 2], "say": "Earn Hunting XP for tracking and killing game, field-dressing kills and mounting trophies."},
+        {"show": [{"id": "minecraft:campfire", "at": [2, 1, 2]}], "entity": [{"id": "minecraft:fox", "at": [3, 1, 2]}], "item": "tconstruct:arrow", "focus": [2, 1, 2], "say": "Earn Hunting XP for tracking and killing game, field-dressing kills and mounting trophies."},
         {"focus": [2, 1, 2], "say": "At level 1: tracks show in snow, sand and mud."}
       ]
     },
@@ -595,7 +595,7 @@
     "skill_improvised_armour": {
       "family": "skills", "title": "Improvised Armour", "components": ["minecraft:bucket"], "plate": 5, "ground": ["minecraft:coarse_dirt"],
       "beats": [
-        {"show": [{"id": "minecraft:barrel", "at": [2, 1, 2]}], "item": "minecraft:bucket", "focus": [2, 1, 2], "say": "Earn Improvised Armour XP for taking hits while wearing junk as armour."},
+        {"show": [{"id": "exile_core:oak_barrel", "at": [2, 1, 2]}], "item": "minecraft:bucket", "focus": [2, 1, 2], "say": "Earn Improvised Armour XP for taking hits while wearing junk as armour."},
         {"focus": [2, 1, 2], "say": "At level 20: Bucket Head: a bucket on your head stops arrows to the face, and rings like a bell."}
       ]
     },
@@ -609,7 +609,7 @@
     "skill_industrialist": {
       "family": "skills", "title": "Industrialist", "components": ["exile_core:work_crate"], "plate": 5, "ground": ["minecraft:grass_block"],
       "beats": [
-        {"show": [{"id": "exile_core:work_crate", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Work Crate", "item": "minecraft:iron_ingot"},
+        {"show": [{"id": "exile_core:work_crate", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Work Crate", "item": "minecraft:oak_planks"},
         {"focus": [2, 1, 2], "say": "Train any skill in this group to earn Industrialist XP."}
       ]
     },
@@ -663,9 +663,9 @@
       ]
     },
     "skill_lockpicking": {
-      "family": "skills", "title": "Lockpicking", "components": ["minecraft:chest"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "family": "skills", "title": "Lockpicking", "components": ["exile_core:oak_chest"], "plate": 5, "ground": ["minecraft:grass_block"],
       "beats": [
-        {"show": [{"id": "minecraft:chest", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Lockpick", "item": "exile_core:lockpick"},
+        {"show": [{"id": "exile_core:oak_chest[facing=south]", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Lockpick", "item": "exile_core:lockpick"},
         {"focus": [2, 1, 2], "say": "Earn Lockpicking XP for picking townsfolk's locks, more for harder ones."}
       ]
     },
@@ -705,7 +705,7 @@
     "skill_magic": {
       "family": "skills", "title": "Magic", "components": ["minecraft:amethyst_cluster"], "plate": 5, "ground": ["minecraft:deepslate_bricks"],
       "beats": [
-        {"show": [{"id": "minecraft:enchanting_table", "at": [2, 1, 2]}, {"id": "minecraft:amethyst_cluster", "at": [2, 2, 2]}], "item": "minecraft:amethyst_shard", "focus": [2, 1, 2], "say": "Train any skill in this group to earn Magic XP."},
+        {"show": [{"id": "exile_core:arcana_bench", "at": [2, 1, 2]}, {"id": "minecraft:amethyst_cluster", "at": [2, 2, 2]}], "item": "minecraft:amethyst_shard", "focus": [2, 1, 2], "say": "Train any skill in this group to earn Magic XP."},
         {"focus": [2, 1, 2], "say": "At level 20: a Magic skill you find starts at level 5."}
       ]
     },
@@ -819,9 +819,9 @@
       ]
     },
     "skill_plundering": {
-      "family": "skills", "title": "Plundering", "components": ["minecraft:chest"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "family": "skills", "title": "Plundering", "components": ["exile_core:oak_chest"], "plate": 5, "ground": ["minecraft:stone_bricks"],
       "beats": [
-        {"show": [{"id": "minecraft:chest", "at": [2, 1, 2]}, {"id": "minecraft:barrel", "at": [3, 1, 2]}], "item": "minecraft:gold_ingot", "focus": [2, 1, 2], "say": "Earn Plundering XP for taking goods from the stores of hostile factions and towns at war with yours."},
+        {"show": [{"id": "exile_core:oak_chest", "at": [2, 1, 2]}, {"id": "exile_core:oak_barrel", "at": [3, 1, 2]}], "item": "minecraft:gold_ingot", "focus": [2, 1, 2], "say": "Earn Plundering XP for taking goods from the stores of hostile factions and towns at war with yours."},
         {"focus": [2, 1, 2], "say": "At level 20: Weigh the Hoard: rap a camp's store and a dial over it shows its worth in coin before you open it."}
       ]
     },
@@ -851,9 +851,9 @@
       ]
     },
     "skill_programming": {
-      "family": "skills", "title": "Programming", "components": ["minecraft:redstone"], "plate": 5, "ground": ["minecraft:deepslate_bricks"],
+      "family": "skills", "title": "Programming", "components": ["computercraft:computer_normal"], "plate": 5, "ground": ["minecraft:deepslate_bricks"],
       "beats": [
-        {"show": [{"id": "create:stockpile_switch", "at": [2, 1, 2]}, {"id": "minecraft:redstone_lamp", "at": [2, 1, 1]}], "item": "minecraft:redstone", "focus": [2, 1, 2], "say": "Earn Programming XP for running programs you wrote."},
+        {"show": [{"id": "computercraft:computer_normal", "at": [2, 1, 2]}, {"id": "create:stockpile_switch", "at": [2, 1, 1]}], "item": "minecraft:redstone", "focus": [2, 1, 2], "say": "Earn Programming XP for running programs you wrote."},
         {"focus": [2, 1, 2], "say": "At level 20: Plain Error: when your program fails, the computer tells you the line and what went wrong, in plain words."}
       ]
     },
@@ -867,7 +867,7 @@
     "skill_pyrotechnics": {
       "family": "skills", "title": "Pyrotechnics", "components": ["minecraft:firework_rocket"], "plate": 5, "ground": ["minecraft:grass_block"],
       "beats": [
-        {"show": [{"id": "minecraft:dispenser", "at": [2, 1, 2]}], "item": "minecraft:firework_rocket", "smoke": true, "focus": [2, 1, 2], "say": "Earn Pyrotechnics XP for launching fireworks, more for new shapes."},
+        {"show": [{"id": "minecraft:oak_log", "at": [2, 1, 2]}], "item": "minecraft:firework_rocket", "smoke": true, "focus": [2, 1, 2], "say": "Earn Pyrotechnics XP for launching fireworks, more for new shapes."},
         {"focus": [2, 1, 2], "say": "At level 20: Signal Flare: a firework you launch shows on your allies' maps."}
       ]
     },
@@ -888,7 +888,7 @@
     "skill_resilience": {
       "family": "skills", "title": "Resilience", "components": ["minecraft:iron_ingot"], "plate": 5, "ground": ["minecraft:stone_bricks"],
       "beats": [
-        {"show": [{"id": "minecraft:anvil", "at": [2, 1, 2]}], "item": "minecraft:shield", "focus": [2, 1, 2], "say": "Earn Resilience XP for surviving damage."},
+        {"show": [{"id": "tconstruct:tinkers_anvil", "at": [2, 1, 2]}], "item": "tconstruct:travelers_shield", "focus": [2, 1, 2], "say": "Earn Resilience XP for surviving damage."},
         {"focus": [2, 1, 2], "say": "At level 20: Thick Skin: a hit for less than half a heart does nothing."}
       ]
     },
@@ -907,9 +907,9 @@
       ]
     },
     "skill_rummaging": {
-      "family": "skills", "title": "Rummaging", "components": ["minecraft:barrel"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "family": "skills", "title": "Rummaging", "components": ["exile_core:oak_barrel"], "plate": 5, "ground": ["minecraft:stone_bricks"],
       "beats": [
-        {"show": [{"id": "minecraft:chest", "at": [2, 1, 2]}, {"id": "minecraft:decorated_pot", "at": [3, 1, 2]}], "focus": [2, 1, 2], "say": "Earn Rummaging XP for opening loot containers for the first time."},
+        {"show": [{"id": "exile_core:oak_chest", "at": [2, 1, 2]}, {"id": "minecraft:decorated_pot", "at": [3, 1, 2]}], "focus": [2, 1, 2], "say": "Earn Rummaging XP for opening loot containers for the first time."},
         {"focus": [2, 1, 2], "say": "At level 20: Rattle: rattle a container to hear whether it's worth opening."}
       ]
     },
@@ -928,9 +928,9 @@
       ]
     },
     "skill_salvage": {
-      "family": "skills", "title": "Salvage", "components": ["minecraft:grindstone"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "family": "skills", "title": "Salvage", "components": ["exile_core:oak_crafting_stump"], "plate": 5, "ground": ["minecraft:stone_bricks"],
       "beats": [
-        {"show": [{"id": "minecraft:grindstone", "at": [2, 1, 2]}], "drop": [{"id": "minecraft:iron_nugget", "at": [2, 1, 3]}], "item": "minecraft:iron_ingot", "focus": [2, 1, 2], "say": "Earn Salvage XP for breaking down worn gear, broken machines and wrecks."},
+        {"show": [{"id": "exile_core:oak_crafting_stump", "at": [2, 1, 2]}], "drop": [{"id": "tconstruct:pick_head", "at": [2, 1, 3]}, {"id": "tconstruct:tool_handle", "at": [1, 1, 3]}, {"id": "tconstruct:tool_binding", "at": [3, 1, 3]}], "item": "tconstruct:pickaxe", "focus": [2, 1, 2], "say": "Earn Salvage XP for breaking down worn gear, broken machines and wrecks."},
         {"focus": [2, 1, 2], "say": "At level 20: Scrap Value: see what parts a broken thing would give."}
       ]
     },
@@ -958,7 +958,7 @@
     "skill_sentinel": {
       "family": "skills", "title": "Sentinel", "components": ["exile_core:arrow_turret"], "plate": 5, "ground": ["minecraft:grass_block"],
       "beats": [
-        {"show": [{"id": "exile_core:arrow_turret[facing=south]", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Base defence · Defend walls against raiders, climbers and sappers.", "item": "minecraft:arrow"},
+        {"show": [{"id": "exile_core:arrow_turret[facing=south]", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Base defence · Defend walls against raiders, climbers and sappers.", "item": "tconstruct:arrow"},
         {"focus": [2, 1, 2], "say": "Earn Sentinel XP for taking hits in armour, blocking, and holding a foe's attention."}
       ]
     },
@@ -979,20 +979,20 @@
     "skill_skating": {
       "family": "skills", "title": "Skating", "components": ["minecraft:packed_ice"], "plate": 5, "ground": ["minecraft:packed_ice"],
       "beats": [
-        {"show": [{"id": "minecraft:blue_ice", "at": [2, 1, 2]}], "item": "minecraft:leather_boots", "focus": [2, 1, 2], "say": "Earn Skating XP for moving fast on ice."},
+        {"show": [{"id": "minecraft:blue_ice", "at": [2, 1, 2]}], "item": "tconstruct:travelers_boots", "focus": [2, 1, 2], "say": "Earn Skating XP for moving fast on ice."},
         {"focus": [2, 1, 2], "say": "At level 20: Coast: sprinting on ice costs no stamina."}
       ]
     },
     "skill_smithing": {
-      "family": "skills", "title": "Smithing", "components": ["minecraft:campfire", "exile_core:blast_furnace", "exile_tinkers:iron_anvil"], "plate": 9, "ground": ["minecraft:grass_block"],
+      "family": "skills", "title": "Smithing", "components": ["minecraft:campfire", "exile_core:blast_furnace", "tconstruct:tinkers_anvil"], "plate": 9, "ground": ["minecraft:grass_block"],
       "beats": [
         {"show": [{"id": "minecraft:campfire[lit=true]", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Crucible casting · Melt metal to cast tool heads, blades and ingots.", "item": "minecraft:raw_copper"},
         {"show": [{"id": "exile_core:blast_furnace[facing=south,heat=0]", "at": [3, 1, 1]}], "focus": [3, 1, 1], "say": "Blast furnace · Smelt ore into metal using coke.", "item": "minecraft:raw_iron"},
-        {"show": [{"id": "exile_tinkers:iron_anvil[facing=south]", "at": [5, 1, 1]}], "focus": [5, 1, 1], "say": "Forging and quench · Forge metal parts. Copper, silver and bronze can be worked cold. Heat iron first.", "item": "minecraft:iron_ingot"},
-        {"show": [{"id": "tconstruct:tinker_station", "at": [7, 1, 1]}], "focus": [7, 1, 1], "say": "Assembly · Join parts into tools, weapons and guns.", "item": "tconstruct:pick_head"},
-        {"show": [{"id": "tconstruct:tinker_station", "at": [1, 1, 3]}], "focus": [1, 1, 3], "say": "Salvage · Recover parts from a worn tool.", "item": "tconstruct:pickaxe"},
+        {"show": [{"id": "tconstruct:tinkers_anvil", "at": [5, 1, 1]}], "focus": [5, 1, 1], "say": "Forging and quench · Forge metal parts. Copper, silver and bronze can be worked cold. Heat iron first.", "item": "minecraft:iron_ingot"},
+        {"show": [{"id": "exile_core:oak_crafting_stump[facing=south]", "at": [7, 1, 1]}], "focus": [7, 1, 1], "say": "Assembly · Join parts into tools, weapons and guns.", "item": "tconstruct:pick_head"},
+        {"show": [{"id": "exile_core:oak_crafting_stump[facing=south]", "at": [1, 1, 3]}], "focus": [1, 1, 3], "say": "Salvage · Recover parts from a worn tool.", "item": "tconstruct:pickaxe"},
         {"show": [{"id": "exile_tinkers:knapping_surface", "at": [3, 1, 3]}], "focus": [3, 1, 3], "say": "Knapping · Chip stone, crystal or glass into blades, tool heads or focus crystals.", "item": "minecraft:flint"},
-        {"show": [{"id": "exile_tinkers:iron_anvil[facing=south]", "at": [5, 1, 3]}], "focus": [5, 1, 3], "say": "Quenching steel · Quench steel hot for hardness or cooler for toughness. Below 727 °C it stays soft.", "item": "tconstruct:pick_head"},
+        {"show": [{"id": "tconstruct:tinkers_anvil", "at": [5, 1, 3]}], "focus": [5, 1, 3], "say": "Quenching steel · Quench steel hot for hardness or cooler for toughness. Below 727 °C it stays soft.", "item": "tconstruct:pick_head"},
         {"show": [{"id": "exile_core:bench_vise[facing=south]", "at": [7, 1, 3]}], "focus": [7, 1, 3], "say": "Bench Vise", "item": "minecraft:iron_ingot"},
         {"show": [{"id": "exile_core:drawing_bench[facing=south,loaded=false]", "at": [1, 1, 5]}], "focus": [1, 1, 5], "say": "Crank Drawing Bench", "item": "minecraft:iron_ingot"},
         {"show": [{"id": "exile_core:ingot_mould", "at": [3, 1, 5]}], "focus": [3, 1, 5], "say": "Moulds", "item": "exile_core:crucible"},
@@ -1120,16 +1120,16 @@
       ]
     },
     "skill_throwing": {
-      "family": "skills", "title": "Throwing", "components": ["minecraft:trident"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "family": "skills", "title": "Throwing", "components": ["tconstruct:javelin"], "plate": 5, "ground": ["minecraft:grass_block"],
       "beats": [
-        {"show": [{"id": "minecraft:target", "at": [2, 1, 0]}], "item": "minecraft:trident", "focus": [2, 1, 2], "say": "Earn Throwing XP for fighting with thrown weapons."},
+        {"show": [{"id": "minecraft:target", "at": [2, 1, 0]}], "item": "tconstruct:javelin", "focus": [2, 1, 2], "say": "Earn Throwing XP for fighting with thrown weapons."},
         {"focus": [2, 1, 2], "say": "At level 20: throw while sprinting."}
       ]
     },
     "skill_tidying": {
-      "family": "skills", "title": "Tidying", "components": ["minecraft:chest"], "plate": 5, "ground": ["minecraft:oak_planks"],
+      "family": "skills", "title": "Tidying", "components": ["exile_core:oak_chest"], "plate": 5, "ground": ["minecraft:oak_planks"],
       "beats": [
-        {"show": [{"id": "minecraft:chest", "at": [2, 1, 2]}, {"id": "minecraft:barrel", "at": [3, 1, 2]}], "item": "minecraft:oak_planks", "focus": [2, 1, 2], "say": "Earn Tidying XP for sorting containers, and adding items to chests that already hold them."},
+        {"show": [{"id": "exile_core:oak_chest", "at": [2, 1, 2]}, {"id": "exile_core:oak_barrel", "at": [3, 1, 2]}], "item": "minecraft:oak_planks", "focus": [2, 1, 2], "say": "Earn Tidying XP for sorting containers, and adding items to chests that already hold them."},
         {"focus": [2, 1, 2], "say": "At level 20: Label: a chest shows its main item on its face."}
       ]
     },
@@ -1144,7 +1144,7 @@
     "skill_trapfinding": {
       "family": "skills", "title": "Trapfinding", "components": ["minecraft:tripwire_hook"], "plate": 5, "ground": ["minecraft:stone_bricks"],
       "beats": [
-        {"show": [{"id": "minecraft:stone_pressure_plate", "at": [2, 1, 2]}, {"id": "minecraft:dispenser", "at": [2, 1, 0]}], "item": "minecraft:shears", "focus": [2, 1, 2], "say": "Earn Trapfinding XP for setting off or disarming traps in structures."},
+        {"show": [{"id": "minecraft:stone_pressure_plate", "at": [2, 1, 2]}, {"id": "create:deployer", "at": [2, 1, 0]}], "item": "tconstruct:kama", "focus": [2, 1, 2], "say": "Earn Trapfinding XP for setting off or disarming traps in structures."},
         {"focus": [2, 1, 2], "say": "At level 20: Glint: tripwires and pressure plates in structures glint within 6 blocks."}
       ]
     },
@@ -1172,7 +1172,7 @@
     "skill_vandalism": {
       "family": "skills", "title": "Vandalism", "components": ["minecraft:decorated_pot"], "plate": 5, "ground": ["minecraft:oak_planks"],
       "beats": [
-        {"show": [{"id": "minecraft:decorated_pot", "at": [2, 1, 2]}, {"id": "minecraft:barrel", "at": [3, 1, 2]}], "item": "minecraft:iron_axe", "focus": [2, 1, 2], "say": "Earn Vandalism XP for smashing pots, barrels, windows and furniture in structures you didn't build."},
+        {"show": [{"id": "minecraft:decorated_pot", "at": [2, 1, 2]}, {"id": "exile_core:oak_barrel", "at": [3, 1, 2]}], "item": "tconstruct:hand_axe", "focus": [2, 1, 2], "say": "Earn Vandalism XP for smashing pots, barrels, windows and furniture in structures you didn't build."},
         {"focus": [2, 1, 2], "say": "At level 20: Pot Luck: smashed pots in structures can drop coin or a key."}
       ]
     },
@@ -1184,9 +1184,9 @@
       ]
     },
     "skill_warrior": {
-      "family": "skills", "title": "Warrior", "components": ["minecraft:shield"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "family": "skills", "title": "Warrior", "components": ["tconstruct:travelers_shield"], "plate": 5, "ground": ["minecraft:stone_bricks"],
       "beats": [
-        {"entity": [{"id": "minecraft:zombie", "at": [2, 1, 2]}], "item": "minecraft:shield", "focus": [2, 1, 2], "say": "Earn Warrior XP for fighting with melee weapons."},
+        {"entity": [{"id": "minecraft:zombie", "at": [2, 1, 2]}], "item": "tconstruct:travelers_shield", "focus": [2, 1, 2], "say": "Earn Warrior XP for fighting with melee weapons."},
         {"focus": [2, 1, 2], "say": "At level 20: sharp: lunge; blunt: overhead slam; polearm: haft strike."}
       ]
     },

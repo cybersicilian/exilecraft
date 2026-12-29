@@ -7,7 +7,7 @@
       "minecraft:waxed_copper_block",
       "minecraft:copper_block"
     ],
-    "C": "exile_core:steel_bricks",
+    "C": "exile_core:index_wheel",
     "a": "exile_core:steel_tiles",
     "b": "exile_core:cast_iron_bricks",
     "c": "create:metal_girder",

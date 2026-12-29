@@ -1,0 +1,32 @@
+{
+  "values": [
+    "exile_core:acid_impeller",
+    "exile_core:anchor_yoke",
+    "exile_core:annealing_rack",
+    "exile_core:bath_jacket",
+    "exile_core:beater_roll",
+    "exile_core:breaker_jaw",
+    "exile_core:cleaving_vise",
+    "exile_core:condensing_coil",
+    "exile_core:contact_comb",
+    "exile_core:descent_brake",
+    "exile_core:draught_valve",
+    "exile_core:drying_beam",
+    "exile_core:earth_bus",
+    "exile_core:index_wheel",
+    "exile_core:injection_lens",
+    "exile_core:orrery_mount",
+    "exile_core:pearl_cradle",
+    "exile_core:retort_throat",
+    "exile_core:riddle_mesh",
+    "exile_core:sample_prism",
+    "exile_core:scrubber_drum",
+    "exile_core:sighting_lens",
+    "exile_core:sintering_die",
+    "exile_core:solar_collector",
+    "exile_core:tempering_tuyere",
+    "exile_core:vacuum_trap",
+    "exile_core:veil_prism",
+    "exile_core:winnowing_fan"
+  ]
+}

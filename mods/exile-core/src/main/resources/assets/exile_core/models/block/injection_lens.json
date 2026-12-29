@@ -1,0 +1,9 @@
+{
+  "parent": "exile_core:block/working_part",
+  "textures": {
+    "top": "exile_core:formed/star/gilt_corner",
+    "bottom": "exile_core:formed/star/dark_ceramic",
+    "side": "exile_core:formed/star/injection_lens",
+    "casing": "exile_core:block/silver_tiles"
+  }
+}

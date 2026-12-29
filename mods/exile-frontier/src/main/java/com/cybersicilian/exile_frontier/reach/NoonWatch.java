@@ -9,19 +9,22 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.WeakHashMap;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.item.Items;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
-/** Walk a beam with a shard. One site per visitor, scoped to this visit. No tickets or off-screen scan. */
+/** Walk a beam with a shard or a Starlit Lens. One site per visitor, scoped to this visit. No tickets or off-screen scan. */
 @EventBusSubscriber(modid = ExileFrontier.MOD_ID)
 public final class NoonWatch {
     private static final Map<ServerPlayer, NoonWatch> WATCHES = new WeakHashMap<>();
@@ -37,10 +40,16 @@ public final class NoonWatch {
         this.block = block;
     }
 
+    private static final TagKey<Item> READERS = TagKey.create(Registries.ITEM, ExileFrontier.id("noon_readers"));
+
+    static boolean reader(ItemStack item) {
+        return item.is(READERS);
+    }
+
     private static boolean using(PlayerInteractEvent event) {
         var player = event.getEntity();
         return event.getHand() == InteractionHand.MAIN_HAND && player.isAlive() && !player.isRemoved()
-                && !player.isSpectator() && player.getMainHandItem().is(Items.AMETHYST_SHARD)
+                && !player.isSpectator() && reader(player.getMainHandItem())
                 && player.getOffhandItem().isEmpty() && Reach.of(event.getLevel()).orElse(null) == Reach.LONG_NOON;
     }
 

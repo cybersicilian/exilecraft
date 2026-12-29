@@ -262,7 +262,7 @@
   ],
   "ponder": {
     "components": [
-      "minecraft:leather_boots"
+      "tconstruct:travelers_boots"
     ],
     "ground": "minecraft:stone_bricks",
     "show": [

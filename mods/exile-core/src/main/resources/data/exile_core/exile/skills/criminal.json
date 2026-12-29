@@ -150,7 +150,7 @@
     "ground": "minecraft:oak_planks",
     "show": [
       {
-        "id": "minecraft:chest",
+        "id": "exile_core:oak_chest",
         "at": [
           2,
           1,

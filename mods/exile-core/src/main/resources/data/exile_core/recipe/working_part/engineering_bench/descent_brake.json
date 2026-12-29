@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "W W",
+    " P ",
+    "SES"
+  ],
+  "key": {
+    "W": {
+      "item": "exile_core:lead_wire"
+    },
+    "P": {
+      "item": "exile_core:drive_pulley"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "E": {
+      "item": "minecraft:end_stone"
+    }
+  },
+  "result": {
+    "id": "exile_core:descent_brake",
+    "count": 1
+  }
+}

@@ -163,9 +163,9 @@ Goal: Breed crops and bees for specific traits.
 
 Goal: Recover parts from a worn tool.
 
-- [ ] 1. Put the tool on the assembly bench.
-- [ ] 2. Strike the tool to separate the joints.
-- [ ] 3. Collect the parts. They keep their wear.
+- [ ] 1. Crouch and put one finished Tinkers tool on a bare crafting stump.
+- [ ] 2. Use a hammerstone or hammer on the tool to separate its parts.
+- [ ] 3. Collect the parts in their original materials. A broken tool loses its head. Salvaging removes modifiers.
 - [ ] Card stands on first look; steps listed; tooltip goal line; Ledger ticks it met
 
 ## guns
@@ -213,32 +213,32 @@ Goal: Cook soups and stews over a fire or stove.
 
 ### Keg
 
-Goal: Ferment drinks over several days.
+Goal: Ferment drinks in a keg.
 
 - [ ] 1. Pour the base liquid into the keg.
 - [ ] 2. Add the ingredients one at a time.
-- [ ] 3. Close the keg and wait. Warmth speeds fermentation.
+- [ ] 3. Close the keg and wait. Keep the temperature dial in the recipe's range.
 - [ ] 4. Fill a mug or bottle from the keg.
 - [ ] Card stands on first look; steps listed; tooltip goal line; Ledger ticks it met
 
 ### Fermentation barrel
 
-Goal: Ferment juice into wine over several days.
+Goal: Ferment juice into wine.
 
-- [ ] 1. Pour grape or apple juice into the barrel.
-- [ ] 2. Add the other ingredients through the side one at a time.
-- [ ] 3. Add empty wine bottles and wait for fermentation.
-- [ ] 4. Collect the wine with an empty hand.
+- [ ] 1. Pour red grape juice into the top of the barrel.
+- [ ] 2. Use one sugar on a side of the barrel.
+- [ ] 3. Wait while the wine ferments in the returned bottle.
+- [ ] 4. Collect Red Wine with an empty hand. Add sugar and a spare bottle for the next batch.
 - [ ] Card stands on first look; steps listed; tooltip goal line; Ledger ticks it met
 
 ### Tea kettle
 
 Goal: Brew tea or coffee.
 
-- [ ] 1. Set the kettle over a fire or stove.
-- [ ] 2. Fill with water from a bucket or bottle.
-- [ ] 3. Add leaves one at a time and let them steep.
-- [ ] 4. Take the tea with an empty hand.
+- [ ] 1. Set a Tea Kettle over a lit campfire.
+- [ ] 2. Fill the kettle from a water bucket.
+- [ ] 3. Add Dried Green Tea and a glass bottle.
+- [ ] 4. Add Blaze Powder twice. Wait, then take Green Tea with an empty hand.
 - [ ] Card stands on first look; steps listed; tooltip goal line; Ledger ticks it met
 
 ### Stove

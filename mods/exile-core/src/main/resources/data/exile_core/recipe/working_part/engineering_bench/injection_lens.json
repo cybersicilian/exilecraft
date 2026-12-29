@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "WPW",
+    "LBL",
+    "WFW"
+  ],
+  "key": {
+    "F": {
+      "item": "exile_core:beam_face"
+    },
+    "W": {
+      "item": "exile_core:silver_wire"
+    },
+    "P": {
+      "tag": "c:ingots/platinum"
+    },
+    "L": {
+      "item": "exile_core:lead_glass"
+    },
+    "B": {
+      "item": "exile_core:lumen_lens"
+    }
+  },
+  "result": {
+    "id": "exile_core:injection_lens",
+    "count": 1
+  }
+}

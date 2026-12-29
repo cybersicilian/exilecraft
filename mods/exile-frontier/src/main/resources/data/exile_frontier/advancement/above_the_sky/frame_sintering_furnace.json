@@ -8,7 +8,7 @@
   "parent": "exile_frontier:above_the_sky/root",
   "display": {
     "icon": {
-      "id": "minecraft:magma_block"
+      "id": "exile_core:sintering_die"
     },
     "title": {
       "translate": "exile_frontier.adv.above_the_sky.frame_sintering_furnace"

@@ -2,7 +2,7 @@
   "parent": "minecraft:block/orientable",
   "textures": {
     "top": "minecraft:block/hopper_inside",
-    "front": "minecraft:block/iron_block",
+    "front": "exile_core:block/stations/hauler_gate",
     "side": "minecraft:block/blast_furnace_side"
   }
 }

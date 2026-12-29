@@ -1120,9 +1120,9 @@
       "after": [
         "root"
       ],
-      "icon": "exile_frontier:raw_tensium",
+      "icon": "exile_core:index_wheel",
       "title": "Escapement Mill Works",
-      "description": "Build the full Escapement Mill Works and hammer the front centre controller. Grind 16 Raw Tensium into 8 Tensium Dust for the top layer of the Starlit Lens.",
+      "description": "Build the full Escapement Mill Works and hammer the Index Wheel at front centre. Grind 16 Raw Tensium into 8 Tensium Dust for the top layer of the Starlit Lens.",
       "criteria": [
         {
           "kind": "hint",
@@ -1132,9 +1132,24 @@
         }
       ],
       "recipe_items": [
-        "exile_core:steel_bricks",
-        "minecraft:copper_block",
+        "exile_core:index_wheel",
         "minecraft:polished_blackstone",
+        "minecraft:waxed_copper_block",
+        "exile_core:steel_tiles",
+        "exile_core:cast_iron_bricks",
+        "create:metal_girder",
+        "exile_core:steel_pillar",
+        "create:brass_casing",
+        "exile_core:steel_grate",
+        "exile_core:bronze_bricks",
+        "create:shaft",
+        "create:gearbox",
+        "create:flywheel",
+        "create:cogwheel",
+        "create:large_cogwheel",
+        "exile_core:gold_bricks",
+        "exile_core:logic_gate_lamp",
+        "create:crushing_wheel",
         "exile_frontier:raw_tensium"
       ]
     },
@@ -1144,9 +1159,9 @@
       "after": [
         "root"
       ],
-      "icon": "exile_core:pyrrhium_dust",
+      "icon": "exile_core:draught_valve",
       "title": "Ember Chimney",
-      "description": "Hammer the frame shown in the plan. Turn Glassmelt heat into a burst of mining speed for the Prismium dig. Use 1 × Pyrrhium Dust on the Ember Chimney to gain Haste for 5 min.",
+      "description": "Fit the Draught Valve and strike the frame with a hammer. Turn Glassmelt heat into a burst of mining speed for the Prismium dig. Use 1 × Pyrrhium Dust on the Ember Chimney to gain Haste for 5 min.",
       "criteria": [
         {
           "kind": "hint",
@@ -1156,9 +1171,14 @@
         }
       ],
       "recipe_items": [
-        "minecraft:tinted_glass",
-        "minecraft:magma_block",
+        "exile_core:draught_valve",
         "minecraft:polished_basalt",
+        "minecraft:magma_block",
+        "minecraft:red_nether_bricks",
+        "exile_core:pyrrhium_coil",
+        "exile_core:steel_grate",
+        "neovitae:bloodstone",
+        "neovitae:rune_blank",
         "exile_core:pyrrhium_dust"
       ]
     },
@@ -1168,9 +1188,9 @@
       "after": [
         "root"
       ],
-      "icon": "exile_frontier:fulgurium_wire",
+      "icon": "exile_core:earth_bus",
       "title": "Storm Ground Works",
-      "description": "Build the full Storm Ground Works and hammer the front centre controller. Recover 8 Fulgurium Dust from 48 Fulgurium Wire for the lower layer of the Starlit Lens.",
+      "description": "Build the full Storm Ground Works and hammer the Earthing Bar at front centre. Recover 8 Fulgurium Dust from 48 Fulgurium Wire for the lower layer of the Starlit Lens.",
       "criteria": [
         {
           "kind": "hint",
@@ -1180,9 +1200,24 @@
         }
       ],
       "recipe_items": [
-        "exile_core:lead_glass",
+        "exile_core:earth_bus",
+        "exile_core:cut_steel",
         "minecraft:iron_bars",
-        "minecraft:cut_copper",
+        "minecraft:polished_deepslate",
+        "exile_core:steel_tiles",
+        "exile_core:steel_pillar",
+        "minecraft:white_stained_glass",
+        "minecraft:waxed_copper_block",
+        "minecraft:waxed_cut_copper",
+        "minecraft:lightning_rod",
+        "exile_core:resonance_coil",
+        "exile_core:copper_bricks",
+        "exile_core:lead_bricks",
+        "exile_core:steel_grate",
+        "minecraft:redstone_block",
+        "oritech:machine_core_2",
+        "exile_core:sapphire_glass",
+        "exile_core:logic_gate_lamp",
         "exile_frontier:fulgurium_wire"
       ]
     },
@@ -1192,9 +1227,9 @@
       "after": [
         "root"
       ],
-      "icon": "exile_core:prismium_dust",
+      "icon": "exile_core:veil_prism",
       "title": "Prism Veil Works",
-      "description": "Build the full Prism Veil Works and hammer the front centre controller. Spend 1 Prismium Dust for 8 minutes of Invisibility. Stow visible armour before scouting the Long Noon.",
+      "description": "Build the full Prism Veil Works and hammer the Veil Prism at front centre. Spend 1 Prismium Dust for 8 minutes of Invisibility. Stow visible armour before scouting the Long Noon.",
       "criteria": [
         {
           "kind": "hint",
@@ -1204,9 +1239,23 @@
         }
       ],
       "recipe_items": [
-        "minecraft:calcite",
-        "minecraft:tinted_glass",
+        "exile_core:veil_prism",
         "minecraft:smooth_quartz",
+        "minecraft:tinted_glass",
+        "ars_nouveau:sourcestone",
+        "minecraft:chiseled_quartz_block",
+        "minecraft:purpur_pillar",
+        "botania:managlass",
+        "ars_nouveau:source_gem_block",
+        "minecraft:amethyst_block",
+        "exile_core:silver_bricks",
+        "botania:alfglass",
+        "exile_core:lumen_lens",
+        "ars_nouveau:arcane_core",
+        "ars_nouveau:arcane_pedestal",
+        "botania:mana_diamond_block",
+        "exile_core:starglass",
+        "ars_nouveau:scryers_crystal",
         "exile_core:prismium_dust"
       ]
     },
@@ -1216,9 +1265,9 @@
       "after": [
         "root"
       ],
-      "icon": "minecraft:blaze_powder",
+      "icon": "exile_core:tempering_tuyere",
       "title": "Starfire Temper Works",
-      "description": "Build the full Starfire Temper Works and hammer the front centre controller. Spend 4 Blaze Powder for 5 minutes of Strength before the Hollow Star’s close passes.",
+      "description": "Build the full Starfire Temper Works and hammer the Tempering Tuyere at front centre. Spend 4 Blaze Powder for 5 minutes of Strength before the Hollow Star’s close passes.",
       "criteria": [
         {
           "kind": "hint",
@@ -1228,9 +1277,27 @@
         }
       ],
       "recipe_items": [
-        "exile_core:pyrrhium_coil",
-        "minecraft:smooth_quartz",
+        "exile_core:tempering_tuyere",
         "minecraft:obsidian",
+        "minecraft:smooth_quartz",
+        "exile_core:steel_tiles",
+        "minecraft:deepslate_tiles",
+        "minecraft:red_nether_bricks",
+        "minecraft:nether_bricks",
+        "exile_core:steel_grate",
+        "exile_core:steel_pillar",
+        "exile_core:cut_steel",
+        "exile_core:cast_iron_bricks",
+        "minecraft:magma_block",
+        "create:metal_girder",
+        "create:gearbox",
+        "create:mechanical_press",
+        "create:shaft",
+        "exile_core:resonance_coil",
+        "create:mechanical_pump",
+        "minecraft:waxed_cut_copper",
+        "create:depot",
+        "exile_core:pyrrhium_coil",
         "minecraft:blaze_powder"
       ]
     },

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "WSW",
+    " C ",
+    " Q "
+  ],
+  "key": {
+    "W": {
+      "item": "exile_core:bronze_wire"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "C": {
+      "item": "exile_core:pyrrhium_coil"
+    },
+    "Q": {
+      "item": "minecraft:smooth_quartz"
+    }
+  },
+  "result": {
+    "id": "exile_core:tempering_tuyere",
+    "count": 1
+  }
+}

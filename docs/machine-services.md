@@ -2,12 +2,15 @@
 
 ## Build a service port
 
-Place an observer horizontally with its **eyes against a machine**. Put a brass, bronze or cobalt Machine Core on the red dot side. Point a pipe, cable or funnel at the outer face of the core. The core passes the same item, fluid and energy operations as that machine face. Use the machine's normal port role and direction. A closed face stays closed.
+Make a **Smart Observer** by placing an Electron Tube over a Brass Casing with Cinnabar Dust below.
+Set it on a vertical machine wall at port height, with the sensor looking horizontally into the machine.
+Put a brass, bronze or cobalt Machine Core on the opposite side of the sensor. A floor or ceiling target
+cannot serve this connection. Existing horizontal Observers also work. Point a pipe, cable or funnel at the outer face of the core. The core passes the same item, fluid and energy operations as that machine face. Use the machine's normal port role and direction. A closed face stays closed.
 
 ```
                             optional cap
                                  ↓
-machine face ← observer eyes — machine core ← pipe or funnel
+machine face ← Smart Observer — machine core ← pipe or funnel
 ```
 
 Use the core with an empty hand to highlight each watched face and preview matching caps. The preview shows compatible parts. Check the machine's upgrade slots for remaining space. A comparator beside the core reads the highest connected signal. It copies the machine's comparator value when available, otherwise the energy fill on that port, otherwise 1 for a recognized connection. With no connection it reads 0.
@@ -65,7 +68,7 @@ The exchanger can at most halve water and beam costs on these specialist machine
 
 ## Building a service upgrade
 
-Start with one horizontal observer, one core and its cap. Inspect the core with an empty hand to see the
+Start with a wall-mounted Smart Observer, one core and its cap. Inspect the core with an empty hand to see the
 matching structure and its next missing block. Stand at the core facing away from the machine. Place the
 middle of the first row against the core at the same height. Build outward, then up. The open spaces are
 free. A completed top course carries a moving particle when the entire structure is present and loaded.

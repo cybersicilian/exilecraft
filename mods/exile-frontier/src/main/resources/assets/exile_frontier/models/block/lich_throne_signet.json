@@ -2,7 +2,7 @@
   "parent": "minecraft:block/stairs",
   "textures": {
     "bottom": "minecraft:block/polished_blackstone_bricks",
-    "top": "minecraft:block/gilded_blackstone",
-    "side": "minecraft:block/polished_blackstone_bricks"
+    "top": "exile_core:block/stations/throne_on",
+    "side": "exile_core:block/stations/throne_on"
   }
 }

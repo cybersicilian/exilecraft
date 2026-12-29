@@ -137,7 +137,7 @@ public final class ServiceCore extends Block {
             }
         }
         if (!found) {
-            Cue.want(who, pos.relative(hit.getDirection().getOpposite()), Blocks.OBSERVER);
+            Cue.want(who, pos.relative(hit.getDirection().getOpposite()), ServiceEye.ingredient());
             return InteractionResult.PASS;
         }
         who.displayClientMessage(text, true);
@@ -164,7 +164,7 @@ public final class ServiceCore extends Block {
         boolean shared = false;
         for (var side : ServiceLink.SIDES) {
             var eye = pos.relative(side.getOpposite());
-            if (!level.isLoaded(eye) || !level.getBlockState(eye).is(Blocks.OBSERVER)) continue;
+            if (!level.isLoaded(eye) || !ServiceEye.isEye(level.getBlockState(eye))) continue;
             connected = true;
             var link = ServiceLink.from(level, pos, side);
             if (link == null) continue;

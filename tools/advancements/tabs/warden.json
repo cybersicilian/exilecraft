@@ -686,9 +686,9 @@
       "after": [
         "root"
       ],
-      "icon": "minecraft:hopper",
+      "icon": "exile_core:scrubber_drum",
       "title": "Gas Wash Plant",
-      "description": "Supply oxygen to the manifold, power the port and load ore into the drum to recover more metal. Assemble the plan and strike the frame with a hammer.",
+      "description": "Set the Mechanical Pump on the Scrubber Drum and strike the frame with a hammer. Supply oxygen at the manifold, power the port and load ore into the drum.",
       "criteria": [
         {
           "kind": "hint",
@@ -698,7 +698,11 @@
         }
       ],
       "recipe_items": [
-        "minecraft:hopper"
+        "exile_core:scrubber_drum",
+        "create:fluid_pipe",
+        "create:mechanical_pump",
+        "minecraft:hopper",
+        "minecraft:redstone_block"
       ]
     },
     "route_cinderite": {

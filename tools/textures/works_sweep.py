@@ -31,6 +31,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from work_surfaces import apply_surface  # noqa: E402
 from working_blocks import written  # noqa: E402
 from works_kit import Element, box, turn_half  # noqa: E402
 
@@ -199,11 +200,11 @@ def files() -> dict[Path, bytes]:
     out: dict[Path, bytes] = {}
     for block in BLOCKS:
         base = assets(block)
-        out[base / f"models/block/{block}.json"] = written(model(block, still(block))).encode()
+        out[base / f"models/block/{block}.json"] = written(apply_surface(block, model(block, still(block)))).encode()
         for part, elements in moving(block).items():
             out[base / f"models/block/works/{block}_{part}.json"] = written(model(block, elements)).encode()
         if block in ITEMS:
-            out[base / f"models/item/{block}.json"] = written(model(block, boxes(block))).encode()
+            out[base / f"models/item/{block}.json"] = written(apply_surface(block, model(block, boxes(block)))).encode()
     for name, data in states().items():
         out[CORE / f"blockstates/{name}.json"] = written(data).encode()
     return out

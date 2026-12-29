@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " WL",
+    "WSW",
+    "LW "
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:soul_sand"
+    },
+    "W": {
+      "item": "exile_core:silver_wire"
+    },
+    "L": {
+      "item": "exile_core:lead_glass"
+    }
+  },
+  "result": {
+    "id": "exile_core:condensing_coil",
+    "count": 1
+  }
+}

@@ -81,9 +81,20 @@ def geometry(p, spec, palette, era):
     # The front bezel stays anchored on the real control block across irregular footprints.
     if spec.get('bezel', True):
         x,y,z = (v*16 for v in p.ctrl)
-        look.body.px((0,0,0), x+1,y+2,z+14, x+15,y+14,z+16, palette['B'])
+        family = p.form.get('group', p.name)
+        backing = palette['B']
+        if family in fm.WORKING_PARTS:
+            tile = fm.WORKING_PARTS[family]['id']
+            backing = fm.Inlay(tile, backing)
+            # The moving dial covers the middle of the bezel. Stamp the upper lug too.
+            top = min(15.875, max(15, look.body.bounds()[1][1] * 16 - y))
+            look.body.px((0,0,0), x+1,y+12.625,z+15.5, x+1+top-12.625,y+top,z+16,
+                         fm.Inlay(tile, palette['J']))
+        look.body.px((0,0,0), x+1,y+2,z+14, x+15,y+14,z+16, backing)
         for i in (1,13):
             look.body.px((0,0,0), x+i,y+1,z+13, x+i+2,y+15,z+15.5, palette['J'])
+    for tile, metal, *rect in spec.get('inlays', []):
+        look.body.px((0,0,0), *rect, fm.Inlay(tile, palette[metal]))
     for opening in spec.get('bores', []):
         mortise(look.body, opening)
     name,axis,motion,travel,*pin = spec['drive']

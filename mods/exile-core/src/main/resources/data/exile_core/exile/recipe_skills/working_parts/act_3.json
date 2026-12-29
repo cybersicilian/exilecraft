@@ -1,0 +1,8 @@
+{
+  "skill": "engineering",
+  "level": 15,
+  "recipes": [
+    "exile_core:working_part/workbench/annealing_rack",
+    "exile_core:working_part/workbench/beater_roll"
+  ]
+}

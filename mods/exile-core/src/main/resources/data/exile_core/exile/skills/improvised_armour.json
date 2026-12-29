@@ -109,7 +109,7 @@
     "ground": "minecraft:coarse_dirt",
     "show": [
       {
-        "id": "minecraft:barrel",
+        "id": "exile_core:oak_barrel",
         "at": [
           2,
           1,

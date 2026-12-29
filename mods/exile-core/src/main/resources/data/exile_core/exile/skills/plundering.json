@@ -107,12 +107,12 @@
   ],
   "ponder": {
     "components": [
-      "minecraft:chest"
+      "exile_core:oak_chest"
     ],
     "ground": "minecraft:stone_bricks",
     "show": [
       {
-        "id": "minecraft:chest",
+        "id": "exile_core:oak_chest",
         "at": [
           2,
           1,
@@ -120,7 +120,7 @@
         ]
       },
       {
-        "id": "minecraft:barrel",
+        "id": "exile_core:oak_barrel",
         "at": [
           3,
           1,

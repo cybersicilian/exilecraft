@@ -131,7 +131,7 @@
         ]
       }
     ],
-    "item": "minecraft:shears",
+    "item": "tconstruct:kama",
     "smoke": true
   }
 }

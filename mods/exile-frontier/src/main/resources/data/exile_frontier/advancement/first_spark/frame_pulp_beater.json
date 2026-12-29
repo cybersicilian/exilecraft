@@ -8,7 +8,7 @@
   "parent": "exile_frontier:first_spark/root",
   "display": {
     "icon": {
-      "id": "minecraft:bamboo"
+      "id": "exile_core:beater_roll"
     },
     "title": {
       "translate": "exile_frontier.adv.first_spark.frame_pulp_beater"

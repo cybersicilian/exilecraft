@@ -53,9 +53,9 @@ WORK = {"_drying_rack": "twilightforest:oak_drying_rack", "_mould": "exile_core:
         "factory_controller": "exile_core:factory_controller", "fermentation_barrel": "vinery:fermentation_barrel",
         "jukebox": "minecraft:jukebox", "keg": "brewinandchewin:keg", "kiln": "exile_core:kiln_hatch",
         "mason_table": "chipped:mason_table", "millstone": "create:millstone", "note_block": "minecraft:note_block",
-        "notice_board": "supplementaries:notice_board", "pickling_crock": "exile_core:crock",
+        "notice_board": "exile_legends:notice_board", "pickling_crock": "exile_core:crock",
         "rod_holder": "exile_core:rod_holder", "salt_pan": "exile_core:salt_pan", "sawhorse": "exile_core:sawhorse",
-        "smoker": "minecraft:smoker", "smoking_station": "exile_core:smoking_station",
+        "smoker": "smoker:smoking_station", "smoking_station": "exile_core:smoking_station",
         "supplementaries:cage": "supplementaries:cage", "toll_post": "exile_legends:toll_post",
         "munitions_rack": "exile_core:munitions_rack", "storage_jar": "exile_core:storage_jar",
         "steam_engine": "create:steam_engine", "schematic_table": "create:schematic_table",
@@ -70,8 +70,8 @@ WORK = {"_drying_rack": "twilightforest:oak_drying_rack", "_mould": "exile_core:
         "enchanting_apparatus": "ars_nouveau:enchanting_apparatus", "imbuement_chamber": "ars_nouveau:imbuement_chamber",
         "minecraft:bell": "minecraft:bell", "minecraft:lectern": "minecraft:lectern", "ars_nouveau:scribes_table": "ars_nouveau:scribes_table",
         "apple_press": "vinery:apple_press", "crab_trap": "crabbersdelight:crab_trap",
-        "pulley": "supplementaries:pulley_block"}
-TRAITS = {"workroom/arcana": "exile_core:arcana_bench", "workroom/smithy": "exile_tinkers:iron_anvil",
+        "pulley": "create:rope_pulley"}
+TRAITS = {"workroom/arcana": "exile_core:arcana_bench", "workroom/smithy": "tconstruct:tinkers_anvil",
           "workroom/joinery": "exile_core:workbench", "workroom/apothecary": "exile_core:alchemy_bench",
           "workroom/lab": "exile_core:chemists_bench", "workroom/textile": "chipped:loom_table",
           "kept": "supplementaries:jar", "sauna_stove": "exile_core:salt_pan"}
@@ -87,7 +87,7 @@ ENUM_ROOMS = {
     "guardhouse": [("weapon_rack", "weapon_rack", 1), ("armor_stand", "armor_stand", 1)],
     "town_hall": [("town_ledger", "@exile_commons:town_ledger", 1), ("meeting_table", "meeting_table", 1)],
     "grave": [("coffin", "coffin", 1), ("headstone", "headstone", 1)],
-    "smithy": [("smithy_station", "@exile_tinkers:iron_anvil", 1)],
+    "smithy": [("smithy_station", "@tconstruct:tinkers_anvil", 1)],
     "joinery": [("joinery_station", "@exile_core:workbench", 1)],
     "apothecary": [("apothecary_station", "@exile_core:alchemy_bench", 1)],
     "laboratory": [("lab_station", "@exile_core:chemists_bench", 1)],

@@ -6,6 +6,7 @@ import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.GOLD;
 import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.INK;
 
 import com.cybersicilian.exile_core.hints.client.HowToKey;
+import com.cybersicilian.exile_core.recipes.ItemThing;
 import com.cybersicilian.exile_core.recipes.Jotter;
 import com.cybersicilian.exile_core.recipes.Leaf;
 import com.cybersicilian.exile_core.recipes.PageKind;
@@ -106,7 +107,9 @@ final class RecipesPage extends ThingPage {
         kinds(c);
         makers(c);
         if (view.empty()) {
-            c.wrap(tr(view.look == Look.USING ? "none.using" : "none.making"), c.lx(), c.top() + HEAD + KINDS + 4, FADED);
+            Component note = view.look == Look.MAKING && view.thing != null ? ItemThing.source(view.thing.stack()) : null;
+            if (note == null) note = tr(view.look == Look.USING ? "none.using" : "none.making");
+            c.wrap(note, c.lx(), c.top() + HEAD + KINDS + 4, FADED);
             return;
         }
         lay(c);

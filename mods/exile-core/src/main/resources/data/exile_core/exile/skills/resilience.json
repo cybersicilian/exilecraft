@@ -106,7 +106,7 @@
     "ground": "minecraft:stone_bricks",
     "show": [
       {
-        "id": "minecraft:anvil",
+        "id": "tconstruct:tinkers_anvil",
         "at": [
           2,
           1,
@@ -114,6 +114,6 @@
         ]
       }
     ],
-    "item": "minecraft:shield"
+    "item": "tconstruct:travelers_shield"
   }
 }

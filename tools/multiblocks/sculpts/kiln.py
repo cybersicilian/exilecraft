@@ -57,7 +57,7 @@ def sculpt(p: Pattern) -> Sculpt:
             continue
         firemouth(body, glow, t, side, out, mid, (fx0, fy, fz0, fx1, fz1))
     for c in plate_cells:
-        plaque(body, c, p.plate_face, t("clay_hatch"), t("timber_frame"))
+        plaque(body, c, p.plate_face, t("face_kiln"), t("timber_frame"))
     for c in p.cells("H"):                              # a timber lintel over the hatch
         body.box((c[0] - PX, c[1] + 1, c[2] + 1 - PX), (c[0] + 1 + PX, c[1] + 1 + 2 * PX, c[2] + 1 + PX), t("timber_frame"))
     # spy holes: the chamber's glow through the drum, one on each side, mid-height

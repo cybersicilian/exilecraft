@@ -165,9 +165,10 @@ shelf and the safe raw food), `FoodClient` (the tooltip line), `compat/jade/Curi
 
 The larder's formed upper tier, **Act 2** (the form step's hammer is any hammer, Act 0-1; the chains' iron is Act 2's).
 Verb: **cure, at scale.** `exile/multiblocks/curing_chamber.json`: a walled room 5x5 and 4 high (mud or stone bricks,
-bricks, cobblestone, packed mud, planks or logs), a plank or slab roof whose centre log is the ridge beam (the
-controller), a kept door or doorway in the front, and a ceiling of nine chains over the 3x3 floor. Strike it with any
-hammer and it forms; no model, so the frame's own blocks are drawn.
+bricks, cobblestone, packed mud, planks or logs). Set nine chains over the 3×3 floor and leave a doorway
+at the front or fit one door. Cover the room with planks or wooden slabs. At the Workbench, place a Larder
+between two Cordage with a log below the Larder. Put the resulting **Drying Beam** in the centre of the roof
+and strike it with a forming hammer. The working room has a turning cowl and a plate left of the doorway.
 
 - **Point at a chain:** a salted cut or a wheel hangs on it (four to a chain, 36 in all, draft); an empty hand takes
   down its most-cured cut; a full chain knocks. The cuts hang round the chain, drawn as the larder's.

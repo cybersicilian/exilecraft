@@ -8,7 +8,7 @@
   "parent": "exile_frontier:ender_dragon/root",
   "display": {
     "icon": {
-      "id": "minecraft:obsidian"
+      "id": "exile_core:anchor_yoke"
     },
     "title": {
       "translate": "exile_frontier.adv.ender_dragon.frame_void_anchor"

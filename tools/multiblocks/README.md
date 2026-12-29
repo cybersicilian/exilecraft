@@ -1,0 +1,186 @@
+# Materials and working faces
+
+A working part is a placed block in the machine plan. Make it before building the frame.
+The mark on the lid identifies the same part seen on the side, in the inventory, and on
+the formed machine. The other blocks give a machine its structure, material and size.
+An [external fitting](../../docs/multiblock-fittings.md) or [service arm](../../docs/machine-services.md)
+adds a function once the machine is standing.
+
+## Build from the plan
+
+1. Open the journal and choose Multiblocks. From Act 6 choose Blueprint. Pick a size
+   and a direction before counting the blocks. Read from the floor up with the front
+   toward you. Hover an item for its source, then select it to open matching recipes.
+2. Find the working part in the list below. Make it at the crafting stump in Act 0,
+   the Workbench for Acts 1–4 or the Engineering Bench from Act 5. Use the act of
+   the recipe. A soft rating risks six percentage points of failure for every
+   effective level short, up to 60%. Leave spare ingredients when training.
+3. Reserve the controller cell. Fill one layer at a time. Count one door for its
+   upper and lower halves. An opening in a Fish Weir needs water on site. Keep
+   marked air channels clear and leave room in front of fittings.
+4. Strike a complete frame with a forming hammer. A Loose Stone works from the start.
+   At the four industrial Works, strike the controller itself. The Storehouse and
+   Factory Hall check the room around the controller as you build.
+5. Inspect the plate and pay for a single run. Check the output, the remaining stack
+   and the recovery time before adding a supply line. A service arm starts with a
+   Smart Observer on a wall facing the machine, a Machine Core behind it and a cap
+   above the core.
+
+## Landfall trial
+
+From [the first hour](../../docs/act0-first-hour.md), reserve two flints, three Loose Stones,
+five oak logs, twelve Plant Fibre and three gravel. These counts assume clean cuts,
+successful crafts and no extra output. The two pieces need 50 and 48 knapping strikes.
+Each Loose Stone lasts 48 such strikes. A crack marks the second nick and a third ruins
+the piece. The player chooses the chips to remove. Finishing heads trains Smithing
+below level 10. Construction 1 rates the screen.
+
+- Knap the Knife Blade and Pick Head. Keep the blade loose. Use it on the top of one
+  log for the stump. Make four planks from another log and turn two planks into four sticks.
+- Whittle one stick into a Tool Handle. Twist the fibre into four Cordage. Use two to
+  make a Tool Binding. Seat the head, handle and binding on the stump to make a Pickaxe.
+- Mine two cobblestones and put an oak log between them. Stand upright and use an empty
+  hand to strip that log. Lay two sticks over the other two Cordage in the free 2×2
+  square to make a Woven Riddle. Set it between the remaining two logs on the upper row.
+- Strike the frame with the stone. Offer two gravel first. Both should stay in hand.
+  Offer three. Check for one flint and a two-second wait before the next stroke.
+
+For the first metalwork, start with pit-fired bricks. A short Bloomery uses seven brick
+blocks plus a copper ingot in the hearth, with twelve more brick blocks around the open shaft.
+The small Kiln uses five brick blocks and six individual bricks plus two iron rods in its
+hatch. The Bloomery can supply the iron before the Kiln is built.
+
+## Stock for one working part
+
+The material groups below accept the alternatives in the recipe. See the Ledger or the
+[portable construction viewer](#portable-construction-viewer) for the exact layout.
+Other machines use specialist stations, an altar, a hatch or a controller already in the plan.
+
+| Act | Machine | Part | Recipe rating | Ingredients |
+| ---: | --- | --- | --- | --- |
+| 0 | Gravel Riddle | Woven Riddle | Construction 1 | 2 × rods / wooden, 2 × cordage |
+| 2 | Curing Chamber | Drying Beam | Construction 10 | 2 × cordage, 1 × Larder, 1 × logs |
+| 3 | Glazing Lehr | Annealing Rack | Engineering 15 | 4 × Bronze Rod, 1 × Glass, 1 × Bronze Bricks |
+| 3 | Pulp Beater | Beater Roll | Engineering 15 | 2 × plates / bronze, 2 × Bronze Rod, 1 × Bronze Gear, 2 × Bronze Bricks |
+| 5 | Ballast Breaker | Crusher Jaw | Engineering 30 | 2 × plates / steel, 1 × Steel Gear, 2 × Blackstone, 1 × Steel Bricks |
+| 5 | Cinder Bath | Bath Jacket | Engineering 30 | 4 × Bronze Wire, 1 × Magma Block, 1 × Bronze Bricks |
+| 5 | Quartz Splitter | Cleaving Vise | Engineering 30 | 1 × ingots / cobalt, 2 × plates / steel, 1 × Bench Vise, 1 × Steel Bricks |
+| 5 | Soul Winnower | Winnowing Fan | Engineering 30 | 2 × Nether Brick, 3 × Paper, 1 × Bronze Gear, 2 × Steel Bricks, 1 × Brass Wire |
+| 6 | Gas Wash Plant | Scrubber Drum | Engineering 38 | 4 × plates / steel, 2 × Bronze Wire, 1 × Steel Gear |
+| 7 | Catalytic Plant | Sample Prism | Engineering 46 | 1 × plates / silver, 2 × Brass Wire, 1 × Block of Amethyst, 1 × Lead Glass |
+| 7 | Observatory | Orrery Mount | Engineering 46 | 1 × Lead Glass, 2 × Bronze Rod, 1 × Silver Gear, 1 × Arcane Core |
+| 7 | Relay Stripper | Contact Comb | Engineering 46 | 3 × Silver Wire, 1 × Steel Gear, 1 × Lead Glass |
+| 7 | Soul Condenser | Condensing Coil | Engineering 46 | 4 × Silver Wire, 2 × Lead Glass, 1 × Soul Sand |
+| 8 | Charge Retort | Retort Throat | Engineering 55 | 2 × Lead Glass, 2 × plates / steel, 1 × Magma Block, 1 × End Stone |
+| 8 | Descent Rig | Descent Brake | Engineering 55 | 2 × Lead Wire, 1 × Drive Pulley, 2 × plates / steel, 1 × End Stone |
+| 8 | Horizon Scope | Sighting Lens | Engineering 55 | 1 × Silver Wire, 2 × Nether Quartz, 1 × Lead Glass, 1 × End Stone |
+| 8 | Pearl Recovery | Pearl Cradle | Engineering 55 | 3 × Bronze Rod, 2 × Silver Wire, 1 × End Stone |
+| 8 | Void Anchor | Anchor Yoke | Engineering 55 | 2 × Steel Bricks, 2 × plates / steel, 1 × End Stone, 1 × Obsidian |
+| 9 | Daylight Breeder | Solar Collector | Engineering 65 | 3 × Lead Glass, 1 × Daylight Detector, 2 × Silver Wire, 1 × ingots / platinum |
+| 9 | Dissolving Plant | Acid Impeller | Engineering 65 | 1 × Lead Gear, 2 × Lead Bricks, 1 × Lead Rod, 2 × Lead Glass, 1 × ingots / platinum |
+| 9 | Fusion Reactor | Injection Lens | Engineering 65 | 4 × Silver Wire, 1 × ingots / platinum, 2 × Lead Glass, 1 × Lumen Lens, 1 × Beam Face |
+| 9 | Sintering Furnace | Sintering Die | Engineering 65 | 4 × plates / steel, 2 × Steel Tiles, 1 × ingots / platinum, 1 × Steel Gear |
+| 9 | Vacuum Freezer | Vacuum Trap | Engineering 65 | 2 × Lead Wire, 1 × Lead Glass, 1 × ingots / platinum, 1 × End Stone Bricks |
+| 10 | Ember Chimney | Draught Valve | Engineering 75 | 1 × dusts / pyrrhium, 2 × Lead Rod, 1 × Bronze Gear, 1 × Tinted Glass |
+| 10 | Escapement Mill Works | Index Wheel | Engineering 75 | 1 × raw materials / tensium, 2 × ingots / platinum, 1 × Steel Gear, 1 × Steel Bricks |
+| 10 | Prism Veil Works | Veil Prism | Engineering 75 | 1 × raw materials / prismium, 2 × Silver Wire, 1 × Calcite, 1 × Lead Glass |
+| 10 | Starfire Temper Works | Tempering Tuyere | Engineering 75 | 2 × Bronze Wire, 1 × plates / steel, 1 × Pyrrhium Coil, 1 × Smooth Quartz Block |
+| 10 | Storm Ground Works | Earthing Bar | Engineering 75 | 2 × Silver Wire, 1 × ingots / fulgurium, 2 × Lead Rod, 1 × Lead Glass, 1 × Cut Copper |
+
+## Portable construction viewer
+
+From the repository root, run the command below with a new output path and open
+the resulting file. It has no server dependency. Search by machine, part or
+material, switch layers, and select an item for its source. Choose a service
+structure or a repeatable expansion separately from the base bill.
+
+```sh
+python3 -B tools/multiblocks/build_book.py /tmp/exilecraft-construction.html
+```
+
+## Maintaining the routes
+
+- `working_parts.json` owns stable part IDs, ingredients, shapes and roles. Set the
+  controller key to the new block in the pattern or in its Works drawing. Include
+  the ID in `WorkingParts.NAMES`. Run `working_parts.py` to generate the recipes,
+  models, drops, tags, skill entries and progression ledger. Regenerate the
+  [progression data](../../docs/progression/README.md) with its current index.
+- `frame_sources.json` identifies one viable source per default material. For a
+  recipe, `choose` resolves a tag to specific reachable material. An action lists
+  its prerequisites in `requires`. `frame_equipment.json` adds the station, tools,
+  heat, power and process dependencies. `../diegetics/supplies.json` covers remaining
+  setup materials. Keep actions independent of operator equipment. Run `frame_stock.py`
+  to write the English hints, then regenerate the advancement tabs and Ponder scenes.
+- `../textures/machine_faces.txt` and `../textures/station_tiles.txt` hold the
+  16-pixel drawings. Match the casing to an ingredient. The first side quad
+  exposes its material to the construction renderer. Subsequent quads show the mark.
+  Keep the front inlay supported and clear of moving parts. `working_panels.json`
+  locates panels in pixels relative to the controller. Use the hand drawings or
+  sculpt where geometry is specific to one family.
+- Frame matching still uses the ordinary pattern. A formed master saves the actual
+  blocks. Dismantling restores them. An older build may return a previous controller
+  material, so make the working part before forming that frame again.
+
+## What to test at the first transfer
+
+A hopper remains useful in the Gas Wash Plant, Catalytic Plant and Sintering Furnace.
+Crouch to place the part. After formation, the machine owns its port. Use a chute or
+funnel for moving stock between containers.
+
+| Trial | First working condition | Expected observation |
+| --- | --- | --- |
+| Factory hall | Leave the low right port on Items In. Put a stick in the outside Oak Chest. Attach an extracting funnel to the matching port in the other room. | One stick leaves the outside chest and drops inside. A gap behind the chest breaks the path. |
+| Neutron Collector | Use the collector while crouched. Choose Configure Input and Output and set the bottom to Active Output. Keep the chest directly beneath it. | The next pile goes into the chest. With that face off, the collector keeps the pile. |
+| Salvage | Place a finished tool alone on a crafting stump while crouched. Use a hammerstone on the tool. Repeat with a broken tool. | An intact pick gives head, handle and binding. A broken pick keeps only handle and binding. |
+| Tea kettle | Fill the kettle, add Dried Green Tea and a glass bottle, then use Blaze Powder twice over the campfire. | The recipe needs 40 heat. One powder adds only 35. |
+| Catalytic Plant | Form the wall, install lapis, add 250 mB Liquid Resonance, supply 12,000 FE and put 8 cobblestone in the formed feed. | The plant makes 8 lapis in 5 seconds. Remove the original separately. |
+
+The preparation commands are operator fixtures. The checks compare visible inputs to
+the progression ledger, each demonstration to its card and drawing, and each kit to its
+materials and layout. Verify transfer, sight lines and interaction timing in the complete pack.
+
+## Checks
+
+Run from the repository root. Use Python with Pillow and NumPy for art checks, Java 21
+and a cached Gson for the matcher, and a matching complete pack index for the recipe
+and station tests. The optional report argument takes a path for JSON results.
+
+```sh
+python3 -B tools/multiblocks/working_parts.py --check
+python3 -B tools/multiblocks/frame_stock.py --check
+python3 -B tools/multiblocks/check_frame_layouts.py
+python3 -B tools/multiblocks/check_frame_sources.py
+python3 -B tools/multiblocks/check_build_book.py
+python3 -B tools/diegetics/check.py
+python3 -B tools/diegetics/check_supplies.py
+python3 -B tools/diegetics/check_surfaces.py
+python3 -B tools/diegetics/gen_processes.py --check
+python3 -B tools/diegetics/gen_form_ponder.py --check
+python3 -B tools/diegetics/gen_room_ponder.py --check
+python3 -B tools/diegetics/gen_skill_ponder.py --check
+python3 -B tools/diegetics/gen_ponder.py --check
+python3 -B tools/diegetics/audit.py --check
+python3 -B tools/textures/machine_faces.py --check
+python3 -B tools/textures/station_tiles.py --check
+python3 -B tools/textures/working_blocks.py --check
+python3 -B tools/textures/works_sweep.py --check
+python3 -B tools/textures/toll_post.py --check
+python3 -B tools/multiblocks/formed_models.py --check
+python3 -B tools/multiblocks/hand_models.py --check
+python3 -B tools/multiblocks/sculpts/run.py --check
+python3 -B tools/advancements/test_act_multiblocks.py
+python3 -B tools/progression/build.py --check
+```
+
+Use `check_frame_sources.py --report PATH` to inspect the selected dependencies,
+recipe quantities and earliest acts. The route check treats gathering and confirmed
+world actions as starting points. It checks dependencies and timing of access.
+Drop luck, a player's skill, transport and real machine operation need a playtest.
+
+Use `check_supplies.py --report PATH` for the setup inventory and its encounters.
+Supply a matching Minecraft jar via `check_surfaces.py --client PATH` to check vanilla
+parents and textures as well. See [#3755](https://github.com/cybersicilian/exilecraft/issues/3755)
+for live acceptance. In a complete pack, run `WorkingPartsGameTest`, `ServiceGameTest`
+and the hand process tests. Repeat the Landfall trial in Survival. Check the held icon,
+placed lid and formed panel in a client, then break a frame member, inspect the returned
+part and reload an older formed machine. Confirm each item is returned exactly once.

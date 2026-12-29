@@ -1,6 +1,6 @@
 {
   "item.avaritia.infinity_catalyst": "Starseed",
-  "avaritia.hint.process.compressor": "Load 4,096 units of one metal. Feed them by hand or through a hopper or pipe on the side to make a singularity. Mixing materials spoils the batch. Check progress with an empty hand. Sneak and use the compressor to configure input and output sides. You can also open the panel by pressing the brass plate empty-handed.",
-  "avaritia.hint.process.collector": "Collectors produce neutron piles over time. Denser collectors work faster. Use an empty hand to check progress. Pipe piles out through a side. Open the panel by sneaking and using the collector or pressing the brass plate empty-handed.",
+  "avaritia.hint.process.compressor": "Load 4,096 units of one metal. Open the input slot to load by hand, or set the top to Passive Input for a chute. Keep the same metal for the whole batch. Check progress with an empty hand. Sneak and use the compressor to configure input and output sides. You can also open the panel by pressing the brass plate empty-handed.",
+  "avaritia.hint.process.collector": "Collectors produce neutron piles over time. Denser collectors work faster. Use an empty hand to check progress. Put a chest underneath and sneak-use the collector. In Configure Input and Output, set the bottom to Active Output to send piles into the chest.",
   "avaritia.hint.process.tables": "Use the table to open a larger crafting grid. Fuse the Sculk table at an awakened core. Craft each larger table on the previous one, in order from Nether to End to Extreme."
 }

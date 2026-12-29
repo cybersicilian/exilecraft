@@ -103,12 +103,12 @@
   ],
   "ponder": {
     "components": [
-      "minecraft:redstone"
+      "computercraft:computer_normal"
     ],
     "ground": "minecraft:deepslate_bricks",
     "show": [
       {
-        "id": "create:stockpile_switch",
+        "id": "computercraft:computer_normal",
         "at": [
           2,
           1,
@@ -116,7 +116,7 @@
         ]
       },
       {
-        "id": "minecraft:redstone_lamp",
+        "id": "create:stockpile_switch",
         "at": [
           2,
           1,

@@ -1,7 +1,7 @@
 {
   "textures": {
     "particle": "#all",
-    "all": "minecraft:block/gravel"
+    "all": "exile_core:block/stations/slag_heap"
   },
   "elements": [
     {

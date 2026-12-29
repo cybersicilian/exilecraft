@@ -23,7 +23,7 @@ The specialist blocks act as physical tools. Their presence changes the machine�
 not transfer their own power or multiply the machine’s upgrades. A treatment uses its existing duration and
 refuses a redundant dose. The Ritual Cairn keeps its own foundations, wells and animated rites.
 
-For a configurable connection to another machine, see [Machine services](machine-services.md). An observer
+For a configurable connection to another machine, see [Machine services](machine-services.md). A Smart Observer
 reads the target face and an adjacent core repeats its capabilities. The service cap passes through the same
 upgrade search as a local modifier. Hand processes accept a speed cap. A chute on the service core transfers
 between opposed faces, while a chute directly on a marked fitting collects from that machine.
@@ -51,12 +51,13 @@ structure. Complete one operation to earn its advancement.
 
 | Machine | Width × depth × height | Placed blocks | Controller | One stroke | Recovery |
 | --- | --- | ---: | --- | --- | ---: |
-| Storm Ground Works | 43 × 23 × 39 | 1,952 | Lead glass | 48 Fulgurium Wire → 8 Fulgurium Dust | 9 s |
-| Starfire Temper Works | 27 × 47 × 26 | 4,319 | Pyrrhium coil | 4 Blaze Powder → 5 minutes of Strength | 8 s |
-| Prism Veil Works | 35 × 35 × 34 | 1,406 | Calcite | 1 Prismium Dust → 8 minutes of Invisibility | 9 s |
-| Escapement Mill Works | 49 × 19 × 32 | 2,540 | Steel bricks | 16 Raw Tensium → 8 Tensium Dust | 8 s |
+| Storm Ground Works | 43 × 23 × 39 | 1,952 | Earthing Bar | 48 Fulgurium Wire → 8 Fulgurium Dust | 9 s |
+| Starfire Temper Works | 27 × 47 × 26 | 4,319 | Tempering Tuyere | 4 Blaze Powder → 5 minutes of Strength | 8 s |
+| Prism Veil Works | 35 × 35 × 34 | 1,406 | Veil Prism | 1 Prismium Dust → 8 minutes of Invisibility | 9 s |
+| Escapement Mill Works | 49 × 19 × 32 | 2,540 | Index Wheel | 16 Raw Tensium → 8 Tensium Dust | 8 s |
 
-Each works has eight base slots. Speed shortens recovery. The numbers above include the controller and
+The controller is part of the structure. Make each controller at the Engineering Bench and match the
+symbol on its lid to the one on the formed desk. Each works has eight base slots. Speed shortens recovery. The numbers above include the controller and
 exclude empty cells and upgrades. The frame defines block collision. Ladders and railings on the formed
 model are visual details. The controller and physical attachments handle interaction.
 
@@ -103,6 +104,11 @@ A formed machine keeps the block states used to build it. The grain silo takes i
 texture from each wall block, its footing from the foundation and its roof from the roof
 course. Changing spruce to birch, logs or bricks changes the corresponding surface. Two
 controller buildings already show the placed blocks directly.
+
+A working part has a material edge around a stamped face. The first culled side quad
+supplies its structural material so the machine can carry that material across a rail
+without repeating the stamp. The separate working face and the raised control retain
+the stamp. See [materials and working faces](../tools/multiblocks/README.md).
 
 In `tools/multiblocks/construction.json`, each family maps a surface to one or more
 pattern letters. A capital letter names a stock texture channel. A full tile name

@@ -2,7 +2,7 @@
 gamemode creative @s
 give @s minecraft:oak_log 16
 give @s minecraft:oak_planks 64
-give @s tconstruct:small_blade 2
+give @s tconstruct:small_blade[custom_data={Material:"tconstruct:flint"}] 2
 give @s exile_core:oak_crafting_stump
 give @s exile_core:workbench
 give @s exile_core:recipe_card 4

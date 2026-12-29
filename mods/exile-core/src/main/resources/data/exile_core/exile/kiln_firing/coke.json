@@ -1,0 +1,11 @@
+{
+  "_comment": "Coal is both fuel and a charge. Crouch-use to load it before kindling. The firing table is checked before blasting recipes, so the first coke can be made without a hot shaft. One 200-tick smelt at the pit multiplier of 40.",
+  "entries": [
+    {
+      "input": "minecraft:coal",
+      "result": "tfmg:coal_coke",
+      "count": 1,
+      "ticks": 8000
+    }
+  ]
+}

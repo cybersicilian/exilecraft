@@ -2,7 +2,7 @@
   "parent": "exile_core:landfall/root",
   "display": {
     "icon": {
-      "id": "minecraft:gravel"
+      "id": "exile_core:riddle_mesh"
     },
     "title": {
       "translate": "exile_core.adv.landfall.frame_gravel_riddle"

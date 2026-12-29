@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "NPN",
+    "PGP",
+    "TWT"
+  ],
+  "key": {
+    "T": {
+      "item": "exile_core:steel_bricks"
+    },
+    "N": {
+      "item": "minecraft:nether_brick"
+    },
+    "P": {
+      "item": "minecraft:paper"
+    },
+    "G": {
+      "item": "exile_core:bronze_gear"
+    },
+    "W": {
+      "item": "exile_core:brass_wire"
+    }
+  },
+  "result": {
+    "id": "exile_core:winnowing_fan",
+    "count": 1
+  }
+}

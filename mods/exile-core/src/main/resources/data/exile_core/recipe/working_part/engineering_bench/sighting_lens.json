@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " W ",
+    "QLQ",
+    " E "
+  ],
+  "key": {
+    "W": {
+      "item": "exile_core:silver_wire"
+    },
+    "Q": {
+      "item": "minecraft:quartz"
+    },
+    "L": {
+      "item": "exile_core:lead_glass"
+    },
+    "E": {
+      "item": "minecraft:end_stone"
+    }
+  },
+  "result": {
+    "id": "exile_core:sighting_lens",
+    "count": 1
+  }
+}

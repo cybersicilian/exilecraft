@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "exile_core:block/stations/magma_grate_on",
+    "side": "exile_core:block/stations/magma_grate_on",
+    "bottom": "minecraft:block/polished_blackstone"
+  }
+}

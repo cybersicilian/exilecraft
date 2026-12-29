@@ -1,10 +1,9 @@
 {
-  "_comment": "Placeholder look (#2967): spruce frame round an iron plate for the glass, which faces north. Real art per docs/sprite-style.md and tools/textures/README.md is #2071's.",
   "parent": "minecraft:block/block",
   "textures": {
     "particle": "minecraft:block/spruce_planks",
     "frame": "minecraft:block/spruce_planks",
-    "glass": "minecraft:block/iron_block"
+    "glass": "exile_core:block/stations/implant_glass"
   },
   "elements": [
     {

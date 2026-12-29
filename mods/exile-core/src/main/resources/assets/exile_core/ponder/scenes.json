@@ -18,7 +18,7 @@
         {"dig": [[2, 1, 2]], "focus": [2, 1, 2], "click": "left"},
         {"set": [{"id": "exile_core:pit_kiln[stage=0,lit=false]", "at": [2, 1, 2]}], "focus": [2, 1, 2], "item": "exile_core:unfired_bricks", "sneak": true},
         {"set": [{"id": "exile_core:pit_kiln[stage=3,lit=false]", "at": [2, 1, 2]}], "focus": [2, 1, 2], "item": "minecraft:stick"},
-        {"set": [{"id": "exile_core:pit_kiln[stage=4,lit=true]", "at": [2, 1, 2]}], "focus": [2, 1, 2], "item": "minecraft:flint_and_steel", "smoke": true},
+        {"set": [{"id": "exile_core:pit_kiln[stage=4,lit=true]", "at": [2, 1, 2]}], "focus": [2, 1, 2], "item": "tconstruct:flint_and_brick", "smoke": true},
         {"set": [{"id": "exile_core:pit_kiln[stage=5,lit=false]", "at": [2, 1, 2]}], "focus": [2, 1, 2]}
       ]
     },
@@ -27,7 +27,7 @@
       "beats": [
         {"show": [{"id": "minecraft:oak_log[axis=y]", "from": [1, 1, 1], "to": [3, 2, 3]}, {"id": "minecraft:oak_log[axis=y]", "at": [2, 3, 2]}], "focus": [2, 3, 2], "item": "minecraft:oak_log"},
         {"show": [{"id": "minecraft:dirt", "from": [0, 1, 0], "to": [4, 3, 4]}], "focus": [2, 3, 2], "item": "minecraft:dirt"},
-        {"show": [{"id": "exile_core:charcoal_pit", "at": [2, 4, 2]}], "focus": [2, 4, 2], "item": "minecraft:flint_and_steel", "smoke": true},
+        {"show": [{"id": "exile_core:charcoal_pit", "at": [2, 4, 2]}], "focus": [2, 4, 2], "item": "tconstruct:flint_and_brick", "smoke": true},
         {"hide": [2, 3], "set": [{"id": "exile_core:charcoal_pile", "from": [1, 1, 1], "to": [3, 2, 3]}, {"id": "exile_core:charcoal_pile", "at": [2, 3, 2]}], "focus": [2, 3, 2], "click": "left"}
       ]
     },
@@ -64,43 +64,43 @@
       "beats": [
         {"show": [{"id": "minecraft:air", "at": [2, 2, 2]}, {"id": "exile_core:kiln_hatch[facing=south,lit=false]", "at": [2, 2, 3]}, {"id": "minecraft:bricks", "from": [1, 1, 1], "to": [3, 3, 3]}], "item": "minecraft:bricks", "focus": [2, 2, 3]},
         {"item": "exile_core:unfired_bricks", "focus": [2, 2, 3]},
-        {"set": [{"id": "exile_core:kiln_hatch[facing=south,lit=true]", "at": [2, 2, 3]}], "item": "minecraft:flint_and_steel", "smoke": true, "why": {"mark": "place", "at": [2, 3, 2], "say": "a gap in the chamber lets the heat out."}, "focus": [2, 2, 3]},
+        {"set": [{"id": "exile_core:kiln_hatch[facing=south,lit=true]", "at": [2, 2, 3]}], "item": "tconstruct:flint_and_brick", "smoke": true, "why": {"mark": "place", "at": [2, 3, 2], "say": "a gap in the chamber lets the heat out."}, "focus": [2, 2, 3]},
         {"set": [{"id": "exile_core:kiln_hatch[facing=south,lit=false]", "at": [2, 2, 3]}], "sneak": true, "focus": [2, 2, 3]}
       ]
     },
     "forge": {
-      "family": "metal", "components": ["exile_tinkers:iron_anvil", "exile_tinkers:steel_anvil"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "family": "metal", "components": ["tconstruct:tinkers_anvil", "exile_tinkers:tongs"], "plate": 5, "ground": ["minecraft:stone_bricks"],
       "beats": [
-        {"show": [{"id": "exile_tinkers:iron_anvil[facing=south]", "at": [2, 1, 2]}, {"id": "exile_tinkers:workpiece", "at": [2, 2, 2]}, {"id": "minecraft:campfire[lit=true]", "at": [0, 1, 2]}], "item": "minecraft:iron_ingot", "focus": [2, 2, 2]},
+        {"show": [{"id": "tconstruct:tinkers_anvil", "at": [2, 1, 2]}, {"id": "exile_tinkers:workpiece", "at": [2, 2, 2]}, {"id": "minecraft:campfire[lit=true]", "at": [0, 1, 2]}], "item": "minecraft:iron_ingot", "focus": [2, 2, 2]},
         {"set": [{"id": "minecraft:air", "at": [2, 2, 2]}], "sneak": true, "smoke": true, "focus": [0, 1, 2]},
-        {"set": [{"id": "exile_tinkers:workpiece", "at": [2, 2, 2]}], "item": "minecraft:flint", "why": {"mark": "heat", "at": [2, 2, 2], "say": "reheat the metal before it cracks."}, "focus": [2, 2, 2]},
+        {"set": [{"id": "exile_tinkers:workpiece", "at": [2, 2, 2]}], "item": "exile_tinkers:loose_granite", "why": {"mark": "heat", "at": [2, 2, 2], "say": "reheat the metal before it cracks."}, "focus": [2, 2, 2]},
         {"show": [{"id": "minecraft:water_cauldron[level=3]", "at": [4, 1, 2]}], "set": [{"id": "minecraft:air", "at": [2, 2, 2]}], "smoke": true, "focus": [4, 1, 2]}
       ]
     },
     "vise": {
       "family": "metal", "components": ["exile_tinkers:gunsmith_vise"], "plate": 5, "ground": ["minecraft:stone_bricks"],
       "beats": [
-        {"show": [{"id": "exile_tinkers:gunsmith_vise[facing=south]", "at": [2, 1, 2]}], "item": "exile_tinkers:throwing_knife", "focus": [2, 1, 2]},
-        {"item": "minecraft:lapis_lazuli", "focus": [2, 1, 2]},
-        {"item": "minecraft:flint", "focus": [2, 1, 2]},
+        {"show": [{"id": "exile_tinkers:gunsmith_vise[facing=south]", "at": [2, 1, 2]}], "item": "tconstruct:sword", "focus": [2, 1, 2]},
+        {"item": "apotheosis:sigil_of_socketing", "focus": [2, 1, 2]},
+        {"item": "exile_tinkers:loose_granite", "focus": [2, 1, 2]},
         {"why": {"mark": "unskilled", "at": [2, 1, 2], "say": "below Gemcutting level 20, confirming destroys the gem."}, "focus": [2, 1, 2]}
       ]
     },
     "assembly": {
-      "family": "metal", "requires": "tconstruct", "components": ["tconstruct:tinker_station"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "family": "metal", "requires": "tconstruct", "components": ["exile_core:oak_crafting_stump"], "plate": 5, "ground": ["minecraft:stone_bricks"],
       "beats": [
-        {"show": [{"id": "tconstruct:tinker_station", "at": [2, 1, 2]}], "sneak": true, "item": "tconstruct:pick_head", "focus": [2, 1, 2]},
+        {"show": [{"id": "exile_core:oak_crafting_stump[facing=south]", "at": [2, 1, 2]}], "sneak": true, "item": "tconstruct:pick_head", "focus": [2, 1, 2]},
         {"item": "tconstruct:tool_handle", "focus": [2, 1, 2]},
         {"focus": [2, 1, 2]},
-        {"item": "minecraft:flint", "focus": [2, 1, 2]},
-        {"item": "minecraft:flint", "why": {"mark": "wrong_tool", "at": [2, 1, 2], "say": "press Use with the hammer. Attack breaks the block."}, "focus": [2, 1, 2]}
+        {"item": "exile_tinkers:loose_granite", "focus": [2, 1, 2]},
+        {"item": "exile_tinkers:loose_granite", "why": {"mark": "wrong_tool", "at": [2, 1, 2], "say": "press Use with the hammer. Attack breaks the block."}, "focus": [2, 1, 2]}
       ]
     },
     "salvage": {
-      "family": "metal", "requires": "tconstruct", "components": ["tconstruct:tinker_station"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "family": "metal", "requires": "tconstruct", "components": ["exile_core:oak_crafting_stump"], "plate": 5, "ground": ["minecraft:stone_bricks"],
       "beats": [
-        {"show": [{"id": "tconstruct:tinker_station", "at": [2, 1, 2]}], "sneak": true, "item": "tconstruct:pickaxe", "focus": [2, 1, 2]},
-        {"item": "minecraft:flint", "focus": [2, 1, 2]},
+        {"show": [{"id": "exile_core:oak_crafting_stump[facing=south]", "at": [2, 1, 2]}], "sneak": true, "item": "tconstruct:pickaxe", "focus": [2, 1, 2]},
+        {"item": "exile_tinkers:loose_granite", "focus": [2, 1, 2]},
         {"focus": [2, 1, 2]}
       ]
     },
@@ -109,7 +109,7 @@
       "beats": [
         {"show": [{"id": "exile_tinkers:knapping_surface", "at": [2, 1, 2]}], "sneak": true, "item": "minecraft:flint", "focus": [2, 1, 2]},
         {"sneak": true, "focus": [2, 1, 2]},
-        {"item": "minecraft:flint", "why": {"mark": "done", "at": [2, 1, 2], "say": "a third strike inside the outline breaks the stone."}, "focus": [2, 1, 2]},
+        {"item": "exile_tinkers:loose_granite", "why": {"mark": "done", "at": [2, 1, 2], "say": "a third strike inside the outline breaks the stone."}, "focus": [2, 1, 2]},
         {"set": [{"id": "minecraft:air", "at": [2, 1, 2]}], "focus": [2, 1, 2]}
       ]
     },
@@ -117,7 +117,7 @@
       "family": "hand", "components": ["minecraft:stick", "minecraft:bone"], "plate": 5, "ground": ["minecraft:oak_planks"],
       "beats": [
         {"show": [{"id": "exile_tinkers:carving", "at": [2, 1, 2]}], "sneak": true, "item": "minecraft:stick", "focus": [2, 1, 2]},
-        {"item": "farmersdelight:flint_knife", "focus": [2, 1, 2]},
+        {"item": "tconstruct:small_blade", "focus": [2, 1, 2]},
         {"sneak": true, "item": "minecraft:stick", "set": [{"id": "minecraft:air", "at": [2, 1, 2]}], "focus": [2, 1, 2]}
       ]
     },
@@ -157,7 +157,7 @@
     "stump": {
       "family": "hand", "components": ["exile_core:oak_crafting_stump"], "plate": 5, "ground": ["minecraft:grass_block"],
       "beats": [
-        {"show": [{"id": "minecraft:oak_log[axis=y]", "at": [2, 1, 2]}], "item": "farmersdelight:flint_knife", "focus": [2, 1, 2]},
+        {"show": [{"id": "minecraft:oak_log[axis=y]", "at": [2, 1, 2]}], "item": "tconstruct:small_blade", "focus": [2, 1, 2]},
         {"set": [{"id": "exile_core:oak_crafting_stump[facing=south]", "at": [2, 1, 2]}], "item": "minecraft:stick", "focus": [2, 1, 2]},
         {"sneak": true, "focus": [2, 1, 2]},
         {"item": "exile_commons:garnet_bead", "focus": [2, 1, 2]}
@@ -201,7 +201,7 @@
     "fermentation_barrel": {
       "family": "food", "requires": "vinery", "components": ["vinery:fermentation_barrel"], "plate": 5, "ground": ["minecraft:stone_bricks"],
       "beats": [
-        {"show": [{"id": "vinery:fermentation_barrel", "at": [2, 1, 2]}], "item": "vinery:apple_juice", "focus": [2, 1, 2]},
+        {"show": [{"id": "vinery:fermentation_barrel", "at": [2, 1, 2]}], "item": "vinery:red_grapejuice", "focus": [2, 1, 2]},
         {"item": "minecraft:sugar", "focus": [2, 1, 2]},
         {"item": "vinery:wine_bottle", "focus": [2, 1, 2]},
         {"focus": [2, 1, 2]}
@@ -212,8 +212,8 @@
       "beats": [
         {"show": [{"id": "minecraft:campfire[lit=true]", "at": [2, 1, 2]}, {"id": "herbalbrews:tea_kettle", "at": [2, 2, 2]}], "item": "herbalbrews:tea_kettle", "smoke": true, "focus": [2, 2, 2]},
         {"item": "minecraft:water_bucket", "focus": [2, 2, 2]},
-        {"item": "herbalbrews:green_tea_leaf", "focus": [2, 2, 2]},
-        {"focus": [2, 2, 2]}
+        {"item": "herbalbrews:dried_green_tea", "focus": [2, 2, 2]},
+        {"item": "minecraft:blaze_powder", "focus": [2, 2, 2]}
       ]
     },
     "stove": {
@@ -238,7 +238,7 @@
     "flame_test": {
       "family": "science", "components": ["exile_core:roasting_hearth", "exile_core:cupel_hearth"], "plate": 5, "ground": ["minecraft:stone_bricks"],
       "beats": [
-        {"show": [{"id": "exile_core:roasting_hearth[facing=south]", "at": [2, 1, 2]}, {"id": "minecraft:campfire[lit=true]", "at": [1, 1, 2]}], "item": "minecraft:flint_and_steel", "smoke": true, "focus": [1, 1, 2]},
+        {"show": [{"id": "exile_core:roasting_hearth[facing=south]", "at": [2, 1, 2]}, {"id": "minecraft:campfire[lit=true]", "at": [1, 1, 2]}], "item": "tconstruct:flint_and_brick", "smoke": true, "focus": [1, 1, 2]},
         {"item": "minecraft:glowstone_dust", "focus": [2, 1, 2]},
         {"smoke": true, "focus": [2, 1, 2]}
       ]
@@ -246,7 +246,7 @@
     "lab": {
       "family": "science", "components": ["exile_core:chemists_bench"], "plate": 5, "ground": ["minecraft:stone_bricks"],
       "beats": [
-        {"show": [{"id": "exile_core:chemists_bench", "at": [2, 1, 2]}, {"id": "exile_core:roasting_hearth[facing=south]", "at": [3, 1, 2]}, {"id": "minecraft:campfire[lit=true]", "at": [3, 1, 3]}], "item": "minecraft:flint_and_steel", "smoke": true, "focus": [2, 1, 2]},
+        {"show": [{"id": "exile_core:chemists_bench", "at": [2, 1, 2]}, {"id": "exile_core:roasting_hearth[facing=south]", "at": [3, 1, 2]}, {"id": "minecraft:campfire[lit=true]", "at": [3, 1, 3]}], "item": "tconstruct:flint_and_brick", "smoke": true, "focus": [2, 1, 2]},
         {"sneak": true, "focus": [2, 1, 2]},
         {"item": "exile_core:bellows", "focus": [3, 1, 2]},
         {"focus": [3, 1, 2]}
@@ -255,7 +255,7 @@
     "apothecary": {
       "family": "science", "components": ["exile_core:alchemy_bench"], "plate": 5, "ground": ["minecraft:stone_bricks"],
       "beats": [
-        {"show": [{"id": "exile_core:alchemy_bench", "at": [2, 1, 2]}, {"id": "minecraft:campfire[lit=true]", "at": [3, 1, 2]}, {"id": "exile_core:cauldron", "at": [3, 2, 2]}, {"id": "minecraft:chest[facing=south]", "at": [1, 1, 2]}], "smoke": true, "focus": [2, 1, 2]},
+        {"show": [{"id": "exile_core:alchemy_bench", "at": [2, 1, 2]}, {"id": "minecraft:campfire[lit=true]", "at": [3, 1, 2]}, {"id": "exile_core:cauldron", "at": [3, 2, 2]}, {"id": "exile_core:oak_chest[facing=south]", "at": [1, 1, 2]}], "smoke": true, "focus": [2, 1, 2]},
         {"focus": [2, 1, 2]},
         {"focus": [2, 1, 2]},
         {"item": "minecraft:potion", "focus": [2, 1, 2]},
@@ -298,7 +298,7 @@
     "ammo_stores": {
       "family": "storage", "components": ["exile_core:arrow_rack", "exile_core:munitions_rack"], "plate": 5, "ground": ["minecraft:stone_bricks"],
       "beats": [
-        {"show": [{"id": "exile_core:arrow_rack[facing=south]", "at": [2, 1, 2]}], "item": "minecraft:arrow", "focus": [2, 1, 2]},
+        {"show": [{"id": "exile_core:arrow_rack[facing=south]", "at": [2, 1, 2]}], "item": "tconstruct:arrow", "focus": [2, 1, 2]},
         {"why": {"mark": "empty", "at": [2, 1, 2], "say": "restock the rack first."}, "focus": [2, 1, 2]},
         {"show": [{"id": "exile_core:arrow_turret[facing=south]", "at": [3, 1, 2]}], "focus": [3, 1, 2]}
       ]
@@ -316,7 +316,7 @@
       "family": "storage", "components": ["exile_core:rod_holder"], "plate": 5, "ground": ["minecraft:sand"],
       "beats": [
         {"show": [{"id": "exile_core:rod_holder[facing=south,has_rod=false]", "at": [2, 1, 2]}, {"id": "minecraft:water", "from": [0, 1, 3], "to": [4, 1, 4]}], "focus": [2, 1, 2]},
-        {"set": [{"id": "exile_core:rod_holder[facing=south,has_rod=true]", "at": [2, 1, 2]}], "item": "minecraft:fishing_rod", "focus": [2, 1, 2]},
+        {"set": [{"id": "exile_core:rod_holder[facing=south,has_rod=true]", "at": [2, 1, 2]}], "item": "tconstruct:fishing_rod", "focus": [2, 1, 2]},
         {"why": {"mark": "time", "at": [2, 1, 2], "say": "the catch comes overnight."}, "focus": [2, 1, 2]}
       ]
     },
@@ -363,7 +363,7 @@
     "defence": {
       "family": "power", "components": ["exile_core:arrow_turret", "exile_core:barbed_coping", "exile_core:listening_drum"], "plate": 5, "ground": ["minecraft:stone_bricks"],
       "beats": [
-        {"show": [{"id": "exile_core:arrow_turret[facing=south]", "at": [1, 1, 1]}, {"id": "exile_core:arrow_rack[facing=south]", "at": [2, 1, 1]}], "item": "minecraft:arrow", "focus": [1, 1, 1]},
+        {"show": [{"id": "exile_core:arrow_turret[facing=south]", "at": [1, 1, 1]}, {"id": "exile_core:arrow_rack[facing=south]", "at": [2, 1, 1]}], "item": "tconstruct:arrow", "focus": [1, 1, 1]},
         {"show": [{"id": "minecraft:stone_bricks", "from": [0, 1, 4], "to": [4, 2, 4]}, {"id": "exile_core:barbed_coping[facing=south]", "from": [0, 3, 4], "to": [4, 3, 4]}], "item": "exile_core:barbed_coping", "focus": [2, 3, 4]},
         {"show": [{"id": "exile_core:listening_drum", "at": [2, 1, 3]}], "item": "exile_core:listening_drum", "focus": [2, 1, 3]}
       ]
@@ -380,10 +380,10 @@
     "cooks_table": {
       "family": "food", "requires": "farmersdelight", "components": ["exile_core:cooks_table"], "plate": 5, "ground": ["minecraft:stone_bricks"],
       "beats": [
-        {"show": [{"id": "exile_core:cooks_table[facing=south]", "at": [2, 1, 2]}, {"id": "farmersdelight:stove[facing=south,lit=true]", "at": [1, 1, 2]}, {"id": "farmersdelight:cooking_pot[facing=south]", "at": [1, 2, 2]}, {"id": "minecraft:furnace[facing=south,lit=false]", "at": [3, 1, 2]}, {"id": "farmersdelight:cutting_board[facing=south]", "at": [3, 1, 1]}, {"id": "minecraft:chest[facing=south]", "at": [1, 1, 1]}, {"id": "minecraft:chest[facing=south]", "at": [2, 1, 1]}], "focus": [2, 1, 2], "item": "farmersdelight:cooking_pot"},
+        {"show": [{"id": "exile_core:cooks_table[facing=south]", "at": [2, 1, 2]}, {"id": "farmersdelight:stove[facing=south,lit=true]", "at": [1, 1, 2]}, {"id": "farmersdelight:cooking_pot[facing=south]", "at": [1, 2, 2]}, {"id": "minecraft:campfire[facing=south,lit=false]", "at": [3, 1, 2]}, {"id": "farmersdelight:cutting_board[facing=south]", "at": [3, 1, 1]}, {"id": "exile_core:oak_chest[facing=south]", "at": [1, 1, 1]}, {"id": "exile_core:oak_chest[facing=south]", "at": [2, 1, 1]}], "focus": [2, 1, 2], "item": "farmersdelight:cooking_pot"},
         {"focus": [2, 1, 2]},
-        {"set": [{"id": "minecraft:furnace[facing=south,lit=true]", "at": [3, 1, 2]}], "focus": [2, 1, 2], "smoke": true},
-        {"focus": [3, 1, 1], "item": "farmersdelight:flint_knife"}
+        {"set": [{"id": "minecraft:campfire[facing=south,lit=true]", "at": [3, 1, 2]}], "focus": [2, 1, 2], "smoke": true},
+        {"focus": [3, 1, 1], "item": "tconstruct:dagger"}
       ]
     },
     "tanning": {
@@ -423,7 +423,7 @@
     "textile": {
       "family": "looks", "requires": "chipped", "components": ["chipped:loom_table", "amendments:dye_cauldron"], "plate": 5, "ground": ["minecraft:stone_bricks"],
       "beats": [
-        {"show": [{"id": "chipped:loom_table", "at": [2, 1, 2]}, {"id": "minecraft:barrel[facing=up]", "at": [3, 1, 2]}, {"id": "minecraft:chest[facing=south]", "at": [3, 1, 1]}], "focus": [2, 1, 2], "item": "minecraft:string"},
+        {"show": [{"id": "chipped:loom_table", "at": [2, 1, 2]}, {"id": "exile_core:oak_barrel", "at": [3, 1, 2]}, {"id": "exile_core:oak_chest[facing=south]", "at": [3, 1, 1]}], "focus": [2, 1, 2], "item": "minecraft:string"},
         {"focus": [2, 1, 2]},
         {"show": [{"id": "amendments:dye_cauldron", "at": [1, 1, 2]}], "focus": [1, 1, 2], "item": "minecraft:white_wool"}
       ]
@@ -469,9 +469,9 @@
       ]
     },
     "quench": {
-      "family": "metal", "components": ["tconstruct:pick_head", "exile_tinkers:iron_anvil"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "family": "metal", "components": ["tconstruct:pick_head", "tconstruct:tinkers_anvil"], "plate": 5, "ground": ["minecraft:stone_bricks"],
       "beats": [
-        {"show": [{"id": "exile_tinkers:iron_anvil[facing=south]", "at": [2, 1, 2]}, {"id": "exile_tinkers:workpiece", "at": [2, 2, 2]}], "sneak": true, "focus": [2, 2, 2]},
+        {"show": [{"id": "tconstruct:tinkers_anvil", "at": [2, 1, 2]}, {"id": "exile_tinkers:workpiece", "at": [2, 2, 2]}], "sneak": true, "focus": [2, 2, 2]},
         {"show": [{"id": "minecraft:campfire[lit=true]", "at": [0, 1, 2]}], "set": [{"id": "minecraft:air", "at": [2, 2, 2]}], "item": "tconstruct:pick_head", "smoke": true, "focus": [0, 1, 2]},
         {"show": [{"id": "minecraft:water_cauldron[level=3]", "at": [4, 1, 2]}], "item": "tconstruct:pick_head", "smoke": true, "why": {"mark": "heat", "at": [4, 1, 2], "say": "reheat the steel above 727 °C before quenching."}, "focus": [4, 1, 2]}
       ]
@@ -481,7 +481,7 @@
       "beats": [
         {"show": [{"id": "exile_tinkers:gunsmith_vise[facing=south]", "at": [2, 1, 2]}], "item": "exile_tinkers:throwing_knife", "focus": [2, 1, 2]},
         {"item": "apotheosis:gem", "focus": [2, 1, 2]},
-        {"item": "minecraft:flint", "left": true, "focus": [2, 1, 2]},
+        {"item": "exile_tinkers:loose_granite", "left": true, "focus": [2, 1, 2]},
         {"item": "apotheosis:sigil_of_socketing", "focus": [2, 1, 2]}
       ]
     },
@@ -508,7 +508,7 @@
         {"show": [{"id": "exile_core:workbench[facing=south]", "at": [2, 1, 1]}], "item": "minecraft:oak_planks", "focus": [2, 1, 1]},
         {"show": [{"id": "chipped:carpenters_table", "at": [0, 1, 1]}], "item": "chipped:carpenters_table", "focus": [0, 1, 1]},
         {"set": [{"id": "exile_core:engineering_bench[facing=south]", "at": [2, 1, 1]}], "item": "exile_core:engineering_bench", "focus": [2, 1, 1]},
-        {"show": [{"id": "minecraft:iron_block", "at": [1, 1, 3]}, {"id": "exile_core:grand_assembly_table", "at": [2, 1, 3]}, {"id": "minecraft:iron_block", "at": [3, 1, 3]}, {"id": "create:mechanical_press", "at": [1, 2, 3]}, {"id": "create:deployer", "at": [3, 2, 3]}], "item": "minecraft:flint", "smoke": true, "focus": [2, 1, 3]}
+        {"show": [{"id": "minecraft:iron_block", "at": [1, 1, 3]}, {"id": "exile_core:grand_assembly_table", "at": [2, 1, 3]}, {"id": "minecraft:iron_block", "at": [3, 1, 3]}, {"id": "create:mechanical_press", "at": [1, 2, 3]}, {"id": "create:deployer", "at": [3, 2, 3]}], "item": "exile_tinkers:loose_granite", "smoke": true, "focus": [2, 1, 3]}
       ]
     },
     "mortar": {
@@ -557,7 +557,7 @@
       "family": "metal", "skill": "mining", "title": "Spalling Stone", "card": "exile_core.hint.process.spalling_stone", "components": ["exile_core:spalling_stone"], "plate": 5, "ground": ["minecraft:stone_bricks"],
       "beats": [
         {"show": [{"id": "exile_core:spalling_stone[facing=south]", "at": [2, 1, 2]}], "item": "minecraft:raw_iron", "focus": [2, 1, 2], "say": "Place raw ore on the stone."},
-        {"item": "minecraft:flint", "focus": [2, 1, 2], "say": "Use a hammer four times to get crushed ore and gravel."},
+        {"item": "exile_tinkers:loose_granite", "focus": [2, 1, 2], "say": "Use a hammer four times to get crushed ore and gravel."},
         {"focus": [2, 1, 2], "say": "Pick up unworked ore with an empty hand."}
       ]
     },
@@ -641,7 +641,7 @@
     "listening_shelf": {
       "family": "storage", "skill": "engineering", "title": "Listening Shelf", "card": "exile_core.hint.process.listening_shelf", "components": ["exile_core:listening_shelf"], "plate": 5, "ground": ["minecraft:oak_planks"],
       "beats": [
-        {"show": [{"id": "exile_core:listening_shelf", "at": [2, 1, 2]}, {"id": "minecraft:chest", "at": [0, 1, 2]}, {"id": "minecraft:barrel", "at": [4, 1, 2]}], "item": "minecraft:iron_ingot", "focus": [2, 1, 2], "say": "Hold the item you're looking for and use the shelf."},
+        {"show": [{"id": "exile_core:listening_shelf", "at": [2, 1, 2]}, {"id": "exile_core:oak_chest[facing=south]", "at": [0, 1, 2]}, {"id": "exile_core:oak_barrel", "at": [4, 1, 2]}], "item": "minecraft:iron_ingot", "focus": [2, 1, 2], "say": "Hold the item you're looking for and use the shelf."},
         {"focus": [0, 1, 2], "say": "Matching chests, crates, stockpiles and pack animals within 32 blocks click and emit sculk particles."},
         {"focus": [2, 1, 2], "say": "A low click means no matches."}
       ]
@@ -649,14 +649,14 @@
     "ammo_crate": {
       "family": "storage", "skill": "archery", "title": "Ammo Stores", "card": "exile_core.hint.process.ammo_store", "components": ["exile_core:arrow_rack", "exile_core:ammo_crate", "exile_core:munitions_rack"], "plate": 5, "ground": ["minecraft:oak_planks"],
       "beats": [
-        {"show": [{"id": "exile_core:arrow_rack", "at": [1, 1, 2]}, {"id": "exile_core:ammo_crate", "at": [2, 1, 2]}, {"id": "exile_core:munitions_rack", "at": [3, 1, 2]}], "item": "minecraft:arrow", "focus": [2, 1, 2], "say": "Place arrows where you aim on the rack, or load bullets and rounds into a crate."},
+        {"show": [{"id": "exile_core:arrow_rack", "at": [1, 1, 2]}, {"id": "exile_core:ammo_crate", "at": [2, 1, 2]}, {"id": "exile_core:munitions_rack", "at": [3, 1, 2]}], "item": "tconstruct:arrow", "focus": [2, 1, 2], "say": "Place arrows where you aim on the rack, or load bullets and rounds into a crate."},
         {"focus": [2, 1, 2], "say": "Use an empty hand to refill your worn ammo slots, then take the stack you point at once they're full."}
       ]
     },
     "arrow_turret": {
       "family": "power", "skill": "engineering", "title": "Arrow Turret", "card": "exile_core.hint.process.arrow_turret", "components": ["exile_core:arrow_turret"], "plate": 5, "ground": ["minecraft:stone_bricks"],
       "beats": [
-        {"show": [{"id": "exile_core:arrow_turret", "at": [2, 1, 2]}, {"id": "exile_core:arrow_rack", "at": [3, 1, 2]}], "item": "minecraft:arrow", "focus": [2, 1, 2], "say": "Place a container of arrows against the turret."},
+        {"show": [{"id": "exile_core:arrow_turret", "at": [2, 1, 2]}, {"id": "exile_core:arrow_rack", "at": [3, 1, 2]}], "item": "tconstruct:arrow", "focus": [2, 1, 2], "say": "Place a container of arrows against the turret."},
         {"focus": [2, 1, 2], "say": "It shoots hostiles within 16 blocks, and you can check its ammo by using the turret."}
       ]
     },
@@ -670,7 +670,7 @@
     "coin_turret": {
       "family": "power", "skill": "engineering", "title": "Coin Turret", "card": "exile_core.hint.process.coin_turret", "components": ["exile_core:coin_turret"], "plate": 5, "ground": ["minecraft:stone_bricks"],
       "beats": [
-        {"show": [{"id": "exile_core:coin_turret", "at": [2, 1, 2]}, {"id": "minecraft:chest", "at": [3, 1, 2]}], "item": "minecraft:gold_nugget", "focus": [2, 1, 2], "say": "Place a container of beads against the turret."},
+        {"show": [{"id": "exile_core:coin_turret", "at": [2, 1, 2]}, {"id": "exile_core:oak_chest[facing=south]", "at": [3, 1, 2]}], "item": "minecraft:gold_nugget", "focus": [2, 1, 2], "say": "Place a container of beads against the turret."},
         {"focus": [2, 1, 2], "say": "Each shot at a hostile within 16 blocks costs one bead, and you can check the balance at the turret."}
       ]
     },
@@ -700,14 +700,14 @@
     "bound_chest": {
       "family": "storage", "skill": "property", "title": "Bound Chest", "card": "exile_core.hint.process.bound_chest", "components": ["exile_core:bound_chest"], "plate": 5, "ground": ["minecraft:oak_planks"],
       "beats": [
-        {"show": [{"id": "exile_core:bound_chest", "at": [2, 1, 2]}, {"id": "minecraft:chest", "at": [0, 1, 2]}], "entity": [{"id": "minecraft:pillager", "at": [0, 1, 3]}], "focus": [2, 1, 2], "say": "Store valuables in these nine slots to protect them from raiders."},
+        {"show": [{"id": "exile_core:bound_chest", "at": [2, 1, 2]}, {"id": "exile_core:oak_chest[facing=south]", "at": [0, 1, 2]}], "entity": [{"id": "minecraft:pillager", "at": [0, 1, 3]}], "focus": [2, 1, 2], "say": "Store valuables in these nine slots to protect them from raiders."},
         {"item": "minecraft:diamond", "focus": [2, 1, 2], "say": "Thieves take the largest stack from other chests or crates, and drop it when killed."}
       ]
     },
     "alarm_bell": {
       "family": "town", "skill": "commanding", "title": "Alarm Bell", "card": "exile_command.hint.process.alarm_bell", "components": ["exile_command:alarm_bell"], "plate": 5, "ground": ["minecraft:grass_block"],
       "beats": [
-        {"show": [{"id": "exile_command:alarm_bell", "at": [2, 2, 2]}, {"id": "minecraft:oak_fence", "at": [2, 1, 2]}], "item": "minecraft:arrow", "focus": [2, 2, 2], "say": "Ring the bell by hand, shoot it with an arrow or send a pulse of power."},
+        {"show": [{"id": "exile_command:alarm_bell", "at": [2, 2, 2]}, {"id": "minecraft:oak_fence", "at": [2, 1, 2]}], "item": "tconstruct:arrow", "focus": [2, 2, 2], "say": "Ring the bell by hand, shoot it with an arrow or send a pulse of power."},
         {"entity": [{"id": "minecraft:villager", "at": [1, 1, 3]}, {"id": "minecraft:pillager", "at": [4, 1, 3]}], "focus": [2, 2, 2], "say": "Guards gather at the bell, residents take shelter and invaders within 48 blocks glow."}
       ]
     },
@@ -744,7 +744,7 @@
     "rat_trap": {
       "family": "town", "skill": "pest_control", "title": "Rat Trap", "card": "exile_legends.hint.process.rat_trap", "components": ["exile_legends:rat_trap"], "plate": 5, "ground": ["minecraft:oak_planks"],
       "beats": [
-        {"show": [{"id": "exile_legends:rat_trap", "at": [2, 1, 2]}, {"id": "minecraft:barrel", "at": [2, 1, 1]}], "focus": [2, 1, 2], "say": "Set the trap on the floor near your stores to catch a passing rat."},
+        {"show": [{"id": "exile_legends:rat_trap", "at": [2, 1, 2]}, {"id": "exile_core:oak_barrel", "at": [2, 1, 1]}], "focus": [2, 1, 2], "say": "Set the trap on the floor near your stores to catch a passing rat."},
         {"focus": [2, 1, 2], "say": "Use the trap again to reset it."}
       ]
     },
@@ -760,9 +760,9 @@
     "toilet": {
       "family": "town", "skill": "farming", "title": "Toilet", "card": "exile_core.hint.process.toilet", "components": ["exile_core:toilet"], "plate": 5, "ground": ["minecraft:oak_planks"],
       "beats": [
-        {"show": [{"id": "exile_core:toilet", "at": [2, 1, 2]}], "focus": [2, 1, 2], "say": "Use the toilet to relieve yourself."},
-        {"focus": [2, 1, 2], "say": "It holds eight portions of Night Soil before it overflows."},
-        {"show": [{"id": "minecraft:hopper", "at": [2, 1, 3]}], "focus": [2, 1, 2], "say": "Empty the base of the bowl by hand or put a hopper underneath."}
+        {"show": [{"id": "exile_core:toilet[facing=south]", "at": [2, 2, 2]}], "focus": [2, 2, 2], "say": "Use the toilet to relieve yourself."},
+        {"focus": [2, 2, 2], "say": "It holds eight portions of Night Soil before it overflows."},
+        {"show": [{"id": "create:chute", "at": [2, 1, 2]}], "focus": [2, 1, 2], "say": "Empty the bowl by hand or fit a chute underneath."}
       ]
     },
     "command_post": {
@@ -778,10 +778,10 @@
       "family": "storage", "skill": "industrialist", "title": "Work Crate", "card": "exile_core.hint.first_work_crate", "components": ["exile_core:work_crate"], "plate": 5, "ground": ["minecraft:stone_bricks"],
       "beats": [
         {"show": [{"id": "exile_core:work_crate", "at": [2, 1, 2]}], "focus": [2, 1, 2], "say": "Place the crate against a station so it can accept items."},
-        {"show": [{"id": "minecraft:furnace", "at": [3, 1, 2]}], "focus": [2, 1, 2], "say": "Turn the side arrow down for input or up for output."},
+        {"show": [{"id": "exile_core:workbench[facing=south]", "at": [3, 1, 2]}], "focus": [2, 1, 2], "say": "Turn the side arrow down for input or up for output."},
         {"focus": [2, 1, 2], "say": "Use an item on the lid to set a sample."},
-        {"item": "minecraft:iron_ingot", "focus": [2, 1, 2], "say": "Haulers stock the input sample, while the output sample tells a crafting station what to make."},
-        {"show": [{"id": "minecraft:hopper", "at": [2, 2, 2]}], "focus": [2, 2, 2], "say": "Hoppers and conveyors can fill input crates and empty output crates."}
+        {"item": "minecraft:oak_planks", "focus": [2, 1, 2], "say": "Haulers stock the input sample, while the output sample tells a crafting station what to make."},
+        {"show": [{"id": "create:chute", "at": [2, 2, 2]}], "focus": [2, 2, 2], "say": "Use chutes or belt funnels to fill input crates and empty output crates."}
       ]
     },
     "descent_gate": {
@@ -904,13 +904,13 @@
         {"entity": [{"id": "minecraft:horse", "at": [2, 1, 3]}], "focus": [2, 1, 2], "say": "Use it from horseback to hitch the horse."},
         {"focus": [2, 1, 2], "say": "Sneak and use a cart to open its hold."},
         {"item": "minecraft:cobblestone", "focus": [2, 1, 2], "say": "Heavy loads slow you down, and stone or metal can hit the weight limit before all slots fill."},
-        {"show": [{"id": "minecraft:chest", "at": [4, 1, 2]}], "focus": [4, 1, 2], "say": "At a stockpile or chest, sneak and use the wheelbarrow you're pushing to unload it."}
+        {"show": [{"id": "exile_core:oak_chest[facing=south]", "at": [4, 1, 2]}], "focus": [4, 1, 2], "say": "At a stockpile or chest, sneak and use the wheelbarrow you're pushing to unload it."}
       ]
     },
     "snuffed_flame": {
       "family": "hand", "skill": "bushcraft", "title": "Snuffed Flame", "card": "exile_compat.hint.process.snuffed", "components": ["minecraft:campfire"], "plate": 5, "ground": ["minecraft:grass_block"],
       "beats": [
-        {"show": [{"id": "minecraft:campfire[lit=false]", "at": [2, 1, 2]}], "set": [{"id": "minecraft:campfire[lit=true]", "at": [2, 1, 2]}], "item": "minecraft:flint_and_steel", "focus": [2, 1, 2], "say": "Relight it with flint and steel, a fire charge or a bow drill."},
+        {"show": [{"id": "minecraft:campfire[lit=false]", "at": [2, 1, 2]}], "set": [{"id": "minecraft:campfire[lit=true]", "at": [2, 1, 2]}], "item": "tconstruct:flint_and_brick", "focus": [2, 1, 2], "say": "Relight it with flint and steel, a fire charge or a bow drill."},
         {"set": [{"id": "minecraft:campfire[lit=false]", "at": [2, 1, 2]}], "focus": [2, 1, 2], "say": "If flames keep going out here, move it elsewhere."}
       ]
     },
@@ -1030,9 +1030,9 @@
     "energy_pylon": {
       "family": "power", "skill": "engineering", "title": "Energy Pylon", "card": "draconicevolution.hint.process.energy_pylon", "components": ["draconicevolution:energy_pylon"], "plate": 5, "ground": ["minecraft:deepslate_bricks"],
       "beats": [
-        {"show": [{"id": "draconicevolution:energy_pylon", "at": [2, 1, 2]}], "focus": [2, 1, 2], "say": "Place a pylon near an Energy Core."},
-        {"show": [{"id": "minecraft:glass", "at": [2, 2, 2]}], "focus": [2, 2, 2], "say": "Put glass above or below the pylon to form a sphere that transfers power to or from the core."},
-        {"show": [{"id": "minecraft:comparator", "at": [3, 1, 2]}], "focus": [3, 1, 2], "say": "A comparator beside the pylon reads the core's charge."}
+        {"show": [{"id": "draconicevolution:energy_pylon", "at": [2, 1, 2]}, {"id": "draconicevolution:energy_core", "at": [0, 1, 2]}], "focus": [2, 1, 2], "say": "Place a pylon near an active Energy Core."},
+        {"show": [{"id": "minecraft:glass", "at": [2, 2, 2]}], "focus": [2, 2, 2], "say": "Put glass above or below the pylon to form a sphere."},
+        {"focus": [2, 1, 2], "say": "Use the pylon empty-handed to trace the link, or crouch and use it to select the next core."}
       ]
     },
     "draconic_crystals": {
@@ -1057,8 +1057,8 @@
       "family": "power", "skill": "engineering", "title": "Neutronium Compressor", "card": "avaritia.hint.process.compressor", "components": ["avaritia:neutron_compressor"], "plate": 5, "ground": ["minecraft:deepslate_bricks"],
       "beats": [
         {"show": [{"id": "avaritia:neutron_compressor", "at": [2, 1, 2]}], "focus": [2, 1, 2], "say": "Load 4,096 units of one metal."},
-        {"item": "minecraft:iron_ingot", "focus": [2, 1, 2], "say": "Feed them by hand or through a hopper or pipe on the side to make a singularity."},
-        {"focus": [2, 1, 2], "say": "Mixing materials spoils the batch."},
+        {"item": "minecraft:iron_ingot", "focus": [2, 2, 2], "say": "Open the input slot to load by hand, or set the top to Passive Input for a chute.", "show": [{"id": "create:chute", "at": [2, 2, 2]}]},
+        {"focus": [2, 1, 2], "say": "Keep the same metal for the whole batch."},
         {"focus": [2, 1, 2], "say": "Check progress with an empty hand."},
         {"focus": [2, 1, 2], "say": "Sneak and use the compressor to configure input and output sides."},
         {"focus": [2, 1, 2], "say": "You can also open the panel by pressing the brass plate empty-handed."}
@@ -1067,11 +1067,11 @@
     "neutron_collector": {
       "family": "power", "skill": "engineering", "title": "Neutron Collector", "card": "avaritia.hint.process.collector", "components": ["avaritia:neutron_collector"], "plate": 5, "ground": ["minecraft:deepslate_bricks"],
       "beats": [
-        {"show": [{"id": "avaritia:neutron_collector", "at": [2, 1, 2]}], "focus": [2, 1, 2], "say": "Collectors produce neutron piles over time."},
-        {"set": [{"id": "avaritia:dense_neutron_collector", "at": [2, 1, 2]}], "focus": [2, 1, 2], "say": "Denser collectors work faster."},
-        {"focus": [2, 1, 2], "say": "Use an empty hand to check progress."},
-        {"show": [{"id": "minecraft:hopper", "at": [3, 1, 2]}], "focus": [3, 1, 2], "say": "Pipe piles out through a side."},
-        {"focus": [2, 1, 2], "say": "Open the panel by sneaking and using the collector or pressing the brass plate empty-handed."}
+        {"show": [{"id": "avaritia:neutron_collector", "at": [2, 2, 2]}], "focus": [2, 2, 2], "say": "Collectors produce neutron piles over time."},
+        {"set": [{"id": "avaritia:dense_neutron_collector", "at": [2, 2, 2]}], "focus": [2, 2, 2], "say": "Denser collectors work faster."},
+        {"focus": [2, 2, 2], "say": "Use an empty hand to check progress."},
+        {"show": [{"id": "exile_core:oak_chest[facing=south]", "at": [2, 1, 2]}], "focus": [2, 1, 2], "say": "Put a chest underneath and sneak-use the collector.", "sneak": true},
+        {"focus": [2, 2, 2], "say": "In Configure Input and Output, set the bottom to Active Output to send piles into the chest."}
       ]
     },
     "avaritia_tables": {
@@ -1085,16 +1085,16 @@
     "lockpick": {
       "family": "town", "skill": "lockpicking", "title": "Lockpick", "card": "exile_core.hint.thief_lockpick", "components": ["exile_core:lockpick"], "plate": 5, "ground": ["minecraft:oak_planks"],
       "beats": [
-        {"show": [{"id": "minecraft:chest", "at": [2, 1, 2]}], "item": "exile_core:lockpick", "focus": [2, 1, 2], "say": "Use the lockpick on a locked door or container."},
+        {"show": [{"id": "exile_core:oak_chest[facing=south]", "at": [2, 1, 2]}], "item": "exile_core:lockpick", "focus": [2, 1, 2], "say": "Use the lockpick on a locked door or container."},
         {"item": "exile_core:lockpick", "focus": [2, 1, 2], "say": "Click a pin or select it with the arrow keys and press Space to lift it."},
         {"focus": [2, 1, 2], "say": "Feel for the pin that binds."},
         {"focus": [2, 1, 2], "say": "When tension runs out, the pins drop and the pick wears down."}
       ]
     },
     "locked_door": {
-      "family": "town", "skill": "burglary", "title": "Locked Doors and Chests", "card": "exile_core.hint.thief_locked", "components": ["minecraft:oak_door", "minecraft:chest"], "plate": 5, "ground": ["minecraft:oak_planks"],
+      "family": "town", "skill": "burglary", "title": "Locked Doors and Chests", "card": "exile_core.hint.thief_locked", "components": ["minecraft:oak_door", "exile_core:oak_chest"], "plate": 5, "ground": ["minecraft:oak_planks"],
       "beats": [
-        {"show": [{"id": "minecraft:chest", "at": [2, 1, 2]}], "focus": [2, 1, 2], "say": "Craft a lockpick at a workbench."},
+        {"show": [{"id": "exile_core:oak_chest[facing=south]", "at": [2, 1, 2]}], "focus": [2, 1, 2], "say": "Craft a lockpick at a workbench."},
         {"item": "exile_core:lockpick", "focus": [2, 1, 2], "say": "Use two iron nuggets and a stick."},
         {"focus": [2, 1, 2], "say": "Town locks reopen at dawn."},
         {"entity": [{"id": "minecraft:villager", "at": [4, 1, 2]}], "focus": [4, 1, 2], "say": "Witnesses can report you for picking an owned lock."}

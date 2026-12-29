@@ -18,7 +18,7 @@
   "keys": {
     "B": "minecraft:bricks",
     "S": "minecraft:glass",
-    "C": "exile_core:bronze_bricks",
+    "C": "exile_core:annealing_rack",
     "a": "minecraft:terracotta",
     "b": "minecraft:magma_block",
     "c": "minecraft:copper_grate"
