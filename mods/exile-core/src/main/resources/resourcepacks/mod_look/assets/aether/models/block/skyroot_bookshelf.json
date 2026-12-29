@@ -2,6 +2,6 @@
   "parent": "exile_core:block/bookcase/frame",
   "textures": {
     "wood": "aether:block/construction/skyroot_planks",
-    "trim": "aether:block/construction/skyroot_bookshelf"
+    "trim": "aether:block/construction/skyroot_planks"
   }
 }

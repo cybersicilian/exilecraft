@@ -3,12 +3,16 @@
 ## Bookcase Storage (#3824)
 
 Use a book on an open spot to shelve it. Use an empty hand on a spine to take that volume back.
-Each horizontal face of a plain bookcase holds two rows of three. The six spaces on a chiseled
-case stay on the front, with the same hopper and comparator behavior. Sneak to set a book down as a pile.
+Each side of an ordinary bookcase has two rows of eight books, up to 64 in a freestanding case.
+A chiseled case has two rows of nine on the front. The middle book in each group of three uses
+the original hopper and comparator slot. The twelve other spaces are filled and emptied by hand.
+Sneak to set a book down as a pile.
 
-Ordinary cases keep their original blocks, recipes, room values and Arcana power. The chunk saves
-the books and sends only occupied positions to clients. Removing or moving a case drops the books
-where it stood. The brass stops mark the places. A spine shows occupancy, with its color set by slot.
+Wooden oak posts frame the openings. The spines vary in height, color and binding by position.
+Ordinary cases keep their block identity, recipes, room values and Arcana power. Older saves load
+each book on the same side and row. The chunk saves all hand-only slots and sends only occupied
+positions to clients. Use matching client and server builds for the 64-bit occupancy masks.
+Breaking a case releases its books. Moving an ordinary case leaves its books where it stood.
 Regenerate the case models and tags with `python3 tools/guides/gen_bookcases.py`. Check the assets
 with `python3 tools/guides/test_bookcases.py` and exercise the storage path with `BookcaseGameTest`.
 

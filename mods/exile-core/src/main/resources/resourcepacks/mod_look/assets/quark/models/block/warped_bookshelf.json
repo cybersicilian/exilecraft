@@ -2,6 +2,6 @@
   "parent": "exile_core:block/bookcase/frame",
   "textures": {
     "wood": "minecraft:block/warped_planks",
-    "trim": "quark:block/warped_bookshelf"
+    "trim": "minecraft:block/warped_planks"
   }
 }

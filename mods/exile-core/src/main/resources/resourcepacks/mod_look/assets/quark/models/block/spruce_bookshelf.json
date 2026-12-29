@@ -2,6 +2,6 @@
   "parent": "exile_core:block/bookcase/frame",
   "textures": {
     "wood": "minecraft:block/spruce_planks",
-    "trim": "quark:block/spruce_bookshelf"
+    "trim": "minecraft:block/spruce_planks"
   }
 }

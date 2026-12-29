@@ -2,6 +2,6 @@
   "parent": "exile_core:block/bookcase/frame",
   "textures": {
     "wood": "minecraft:block/oak_planks",
-    "trim": "chipped:block/bookshelf/oak_bookshelf"
+    "trim": "minecraft:block/oak_planks"
   }
 }

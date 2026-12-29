@@ -1,0 +1,21 @@
+{
+  "textures": {
+    "band": "exile_core:block/cut_brass",
+    "paper": "minecraft:block/birch_planks",
+    "particle": "#cover",
+    "cover": "minecraft:block/yellow_terracotta",
+    "cover1": "minecraft:block/yellow_terracotta",
+    "cover2": "minecraft:block/yellow_terracotta",
+    "cover3": "minecraft:block/yellow_terracotta"
+  },
+  "elements": [
+    {"from": [1.375, 1, 0.625], "to": [2.625, 5, 6], "faces": {"north": {"texture": "#cover", "cullface": "north"}, "east": {"texture": "#cover", "cullface": "north"}, "west": {"texture": "#cover", "cullface": "north"}, "up": {"texture": "#cover", "cullface": "north"}}},
+    {"from": [1.5, 5, 0.8125], "to": [2.5, 5.0625, 6], "faces": {"up": {"texture": "#paper", "cullface": "north"}}},
+    {"from": [10, 1, 1.375], "to": [15.375, 5, 2.625], "faces": {"east": {"texture": "#cover1", "cullface": "east"}, "south": {"texture": "#cover1", "cullface": "east"}, "north": {"texture": "#cover1", "cullface": "east"}, "up": {"texture": "#cover1", "cullface": "east"}}},
+    {"from": [10, 5, 1.5], "to": [15.1875, 5.0625, 2.5], "faces": {"up": {"texture": "#paper", "cullface": "east"}}},
+    {"from": [13.375, 1, 10], "to": [14.625, 5, 15.375], "faces": {"south": {"texture": "#cover2", "cullface": "south"}, "west": {"texture": "#cover2", "cullface": "south"}, "east": {"texture": "#cover2", "cullface": "south"}, "up": {"texture": "#cover2", "cullface": "south"}}},
+    {"from": [13.5, 5, 10], "to": [14.5, 5.0625, 15.1875], "faces": {"up": {"texture": "#paper", "cullface": "south"}}},
+    {"from": [0.625, 1, 13.375], "to": [6, 5, 14.625], "faces": {"west": {"texture": "#cover3", "cullface": "west"}, "north": {"texture": "#cover3", "cullface": "west"}, "south": {"texture": "#cover3", "cullface": "west"}, "up": {"texture": "#cover3", "cullface": "west"}}},
+    {"from": [0.8125, 5, 13.5], "to": [6, 5.0625, 14.5], "faces": {"up": {"texture": "#paper", "cullface": "west"}}}
+  ]
+}

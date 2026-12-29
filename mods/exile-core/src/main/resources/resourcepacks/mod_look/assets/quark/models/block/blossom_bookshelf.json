@@ -2,6 +2,6 @@
   "parent": "exile_core:block/bookcase/frame",
   "textures": {
     "wood": "quark:block/blossom_planks",
-    "trim": "quark:block/blossom_bookshelf"
+    "trim": "quark:block/blossom_planks"
   }
 }

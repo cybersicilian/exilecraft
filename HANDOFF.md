@@ -66,7 +66,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · Living Finance [#3820](https://github.com/cybersicilian/exilecraft/issues/3820)** · [Local charter books, Ledger and Explorer](docs/finance/implementation-3820.md). Focused Java and local Worker checks only. Hosted mirror cannot fund town or NPC transfers. Paired game pending #3798.
 
-**2026-12-29 · [Bookcase Storage #3824](https://github.com/cybersicilian/exilecraft/issues/3824)** · Recessed shelves, six books per exposed side. Models checked offline. Java and play checks pending.
+**2026-12-29 · [Bookcase Storage #3824](https://github.com/cybersicilian/exilecraft/issues/3824)** · Slim spines, wood corners, 16 per ordinary face and 18 per chiseled front. Six model tests passed. Java and play checks pending.
 
 **2026-12-29 · House of Boul #3823** · Crouch with a clock to call the arch. Modded interiors and revised cases. 23 offline tests pass. Combined play pending.
 
@@ -166,7 +166,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 - Agents, L, #3820 — Prove migrated custody and character succession, then extend institutional and world-event coverage.
 
-- Human, S, #3824 — Check shelf interaction, restart and drops on the next combined build.
+- Human, S, #3824 — Check old saves, 64 and 18 slots, native automation and drops on the next combined build.
 
 - Human, M, #3823 — Verify clock summoning, old arches, revised cases and the private function.
 

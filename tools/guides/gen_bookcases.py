@@ -9,7 +9,16 @@ FURNITURE = RES / "data/exile_core/exile/furniture"
 BLOCK = "exile_core:block/bookcase/"
 SIDES = ("north", "east", "south", "west")
 FACES = SIDES + ("up", "down")
-COVERS = ("red", "cyan", "brown", "green", "purple", "blue")
+# Screen order. A hand-bound row mixes short folios, narrow notebooks and taller ledgers.
+PLAIN, CHISELED = 8, 9
+COVERS = ("red_wool", "brown_terracotta", "yellow_terracotta", "cyan_wool", "blue_terracotta",
+          "green_wool", "red_terracotta", "light_gray_terracotta", "blue_wool",
+          "green_terracotta", "orange_terracotta", "purple_terracotta", "brown_wool",
+          "warped_planks", "yellow_wool", "red_wool", "cyan_terracotta", "blue_terracotta")
+HEIGHTS = (5.875, 5.125, 4, 5.625, 6.125, 4.375, 4.875, 5.75, 4.5,
+           4.125, 5.625, 5.25, 3.875, 5.875, 4.75, 6, 5.375, 4.25)
+# Eighths of a texel of clear space inside each place, before scaling to its pitch.
+GAPS = (1, 2, 1, .5, 1.5, 1, 2.5, 1, 1.5, .5, 1, 2, 1, 1.5, 1, 2, .5, 1)
 BRASS = "exile_core:block/cut_brass"
 
 
@@ -53,8 +62,8 @@ def turn(element, turns):
 
 
 def frame(chiseled):
-    # Corner posts meet the recessed back. Variant inlay at the edges retains the local carving and patina.
-    depth, inset = (7, 1.5) if chiseled else (3, 3)
+    # Plain wood at the corners. Keep decorative inlay only on carved Chipped variants.
+    depth, inset = (7, 1.25) if chiseled else (3, 3)
     textures = {"particle": "#wood", "back": "minecraft:block/dark_oak_planks", "brass": BRASS}
     if chiseled:
         textures.update(wood="minecraft:block/chiseled_bookshelf_top", trim="minecraft:block/chiseled_bookshelf_side")
@@ -83,36 +92,47 @@ def frame(chiseled):
                 outer = "west" if inner == "east" else "east"
                 post["faces"][outer] = {"texture": "#trim", "cullface": outer}
             front.append(post)
-        # Two small brass stops divide the empty places without a painted book silhouette.
-        for x in (5, 10) if chiseled else (6, 10):
-            front.append(box((x-.25, lo, .25, x+.25, lo+.625, depth), "#brass",
-                             ("north", "up", "west", "east"), cull="north"))
+        # Low indexing marks on the board never intrude into the book openings.
+        columns = CHISELED if chiseled else PLAIN
+        for cut in range(1, columns):
+            x = inset + cut * (16 - 2 * inset) / columns
+            front.append(box((x-.0625, lo, .1875, x+.0625, lo+.0625, .875), "#brass",
+                             ("north", "up"), cull="north"))
         for i in range(1 if chiseled else 4):
             parts.extend(turn(element, i) for element in front)
     return {"parent": "minecraft:block/block", "textures": textures, "elements": parts}
 
 
 def volume(slot, chiseled):
-    row, column = divmod(slot, 3)
-    # The north face is viewed from negative Z. Screen left is positive X.
-    x = ((12.75, 7.5, 3.25) if chiseled else (11.5, 8, 4.5))[column]
+    columns = CHISELED if chiseled else PLAIN
+    row, column = divmod(slot, columns)
+    # North is viewed from negative Z. The other three openings use the same local coordinates.
+    pitch = 1.5 if chiseled else 1.25
+    x = 8 + ((columns - 1) / 2 - column) * pitch
     y = 1 if row else 8.5
-    z = (.625, .375, .75, .375, .875, .5)[slot]
-    width = (1.25, 1.375, 1, 1, 1.375, 1.25)[slot]
-    top = y + (5.75, 6.125, 5, 5.375, 5.75, 6.125)[slot]
     back = 6 if chiseled else 2.875
-    a, b = x-width, x+width
-    # Binding, light page block between the raised covers, and two bands on the spine.
-    parts = [box((a, y, z, b, top, back), "#cover", ("north", "east", "west", "up"), cull="north"),
-             box((a+.25, top, z+.375, b-.25, top+.0625, back), "#paper", ("up",), cull="north")]
-    if slot in (0, 2, 4):
-        parts.append(box((a+.375, top-2.625, z-.0625, b-.375, top-1.75, z), "#paper", ("north",), cull="north"))
-    for at in (y+.625, top-1.125):
-        parts.append(box((a, at, z-.125, b, at+.375, z), "#band",
-                         ("north", "up", "down", "west", "east"), cull="north"))
-    textures = {"cover": f"minecraft:block/{COVERS[slot]}_wool", "band": BRASS,
-                "paper": "minecraft:block/birch_planks", "particle": "#cover"}
-    return {"textures": textures, "elements": [turn(part, i) for i in range(1 if chiseled else 4) for part in parts]}
+    textures = {"band": BRASS, "paper": "minecraft:block/birch_planks", "particle": "#cover"}
+    elements = []
+    # Chiseled centre books rotate with the native multipart blockstate. Added places
+    # and plain shelves use per-side meshes, indexed by their opening's cull direction.
+    native = chiseled and slot % 3 == 1
+    for side in range(1 if native else 4):
+        style = (row * CHISELED + column + (3 if chiseled else 0) + (0 if chiseled else side * 5)) % len(COVERS)
+        cover = "cover" if not side else f"cover{side}"
+        textures[cover] = "minecraft:block/" + COVERS[style]
+        half = (pitch - GAPS[style] / 8 - (.125 if chiseled else 0)) / 2
+        a, b = x-half, x+half
+        z = (.3125, .5, .625, .25, .4375)[style % 5]
+        top = y + HEIGHTS[style]
+        parts = [box((a, y, z, b, top, back), "#"+cover, ("north", "east", "west", "up"), cull="north"),
+                 box((a+.125, top, z+.1875, b-.125, top+.0625, back), "#paper", ("up",), cull="north")]
+        if style % 3 == 0:
+            parts.append(box((a+.125, top-1.75, z-.0625, b-.125, top-1, z), "#paper", ("north",), cull="north"))
+        bands = ((y+.5, top-.625), (top-.75,), (), (y+.625,), (top-.5, top-1))[style % 5]
+        for at in bands:
+            parts.append(box((a, at, z-.0625, b, at+.1875, z), "#band", ("north",), cull="north"))
+        elements.extend(turn(part, side) for part in parts)
+    return {"textures": textures, "elements": elements}
 
 
 def outputs():
@@ -124,9 +144,10 @@ def outputs():
     for key, wood, trim in variants:
         mod, name = key.split(":")
         layer = assets if mod == "minecraft" else RES / "resourcepacks/mod_look/assets"
+        carved = mod == "chipped" and name not in ("oak_bookshelf", "oak_empty_bookshelf")
         for suffix in ("", "_1", "_2", "_3") if mod == "twilightforest" else ("",):
             yield layer / mod / f"models/block/{name}{suffix}.json", {
-                "parent": BLOCK+"frame", "textures": {"wood": wood, "trim": trim+suffix}}
+                "parent": BLOCK+"frame", "textures": {"wood": wood, "trim": trim+suffix if carved else wood}}
     yield RES / "data/exile_core/tags/block/bookcases.json", {"values": [
         key if key.startswith("minecraft:") else {"id": key, "required": False} for key, _, _ in variants]}
     yield RES / "data/minecraft/tags/item/bookshelf_books.json", {"replace": False, "values": ["#exile_core:sneak_to_place_books"]}
@@ -136,8 +157,12 @@ def outputs():
     for slot in range(6):
         suffix = ("top" if slot < 3 else "bottom") + "_" + ("left", "mid", "right")[slot % 3]
         yield vanilla / f"chiseled_bookshelf_empty_slot_{suffix}.json", {"textures": {"particle": "minecraft:block/oak_planks"}, "elements": []}
-        yield vanilla / f"chiseled_bookshelf_occupied_slot_{suffix}.json", volume(slot, True)
+        yield vanilla / f"chiseled_bookshelf_occupied_slot_{suffix}.json", volume(3*slot + 1, True)
+    for slot in range(2 * PLAIN):
         yield models / f"slot_{slot}.json", volume(slot, False)
+    for slot in range(2 * CHISELED):
+        if slot % 3 != 1:
+            yield models / f"chiseled_{slot}.json", volume(slot, True)
 
 
 def main():
@@ -159,7 +184,7 @@ def main():
             path.write_text(text)
     if stale:
         raise SystemExit("Stale bookcase resources\n" + "\n".join(stale))
-    print(f"{len(list(cases()))} full-cube bookcases and six chiseled slots")
+    print(f"{len(list(cases()))} full-cube bookcases with {2 * PLAIN} slots per side and {2 * CHISELED} chiseled slots")
 
 
 if __name__ == "__main__":

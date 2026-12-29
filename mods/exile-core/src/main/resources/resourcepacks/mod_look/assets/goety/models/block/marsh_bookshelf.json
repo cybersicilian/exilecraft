@@ -2,6 +2,6 @@
   "parent": "exile_core:block/bookcase/frame",
   "textures": {
     "wood": "goety:block/marsh_planks",
-    "trim": "goety:block/marsh_bookshelf"
+    "trim": "goety:block/marsh_planks"
   }
 }

@@ -2,6 +2,6 @@
   "parent": "exile_core:block/bookcase/frame",
   "textures": {
     "wood": "twilightforest:block/wood/planks_canopy_0",
-    "trim": "twilightforest:block/wood/bookshelf_canopy"
+    "trim": "twilightforest:block/wood/planks_canopy_0"
   }
 }
