@@ -41,6 +41,7 @@ enum Optimization {
     MENU_HEAP("menuHeap", "Return idle memory", "Let G1 return unused heap pages while on the title or server list. Keeps the heap limit.", Rule.COMPACT),
     TERRAIN_START("terrainStart", "Smaller terrain allocations", "Experimental. Grow GPU buffers as terrain fills each region.", Rule.EXPERIMENTAL),
     SOUND_SIZES("soundSizes", "Sound Buffer Memory", "Decode large bundled sounds directly into a single buffer.", Rule.SHARED),
+    SOUND_CACHE("soundCache", "Release Unused Sounds", "Free large sounds after a full visit without playback. They may start later next time.", Rule.SHARED),
     STREAM_LONG("streamLongSounds", "Stream long sounds", "Experimental. Decode selected boss and disc tracks during playback.", Rule.EXPERIMENTAL),
     SPARE_BUFFERS("spareBuffers", "Limit spare terrain buffers", "Keep up to 12 MiB of spare terrain buffers between uploads and release them on renderer shutdown.", Rule.COMPACT),
     VEIL_BUFFERS("veilBuffers", "Veil textures", "Grow Veil textures on first use and release old lighting and effect buffers on reload.", Rule.SHARED),

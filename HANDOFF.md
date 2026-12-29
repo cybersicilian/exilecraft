@@ -80,7 +80,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [#3813](https://github.com/cybersicilian/exilecraft/issues/3813)** · Pair Rules and Core (creation_view v4) in #3798. Ten choices per side from 356 boons and 356 flaws. 81 exclusions and eight study traits. Focused Java 21, 44 tests, codec and 56,416 offline draws passed. Live trials pending.
 
-**2026-12-29 · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Both profiles. Check [sound buffers](docs/native-pressure.md#sound-buffer-memory), [structure input](docs/world-load-heap.md#block-fields) and [effects](docs/cave-effects.md) in play. Verify audio, generation, reload, fades, icons, WATUT, Lodestone, caves, portals, Iris, RAM and frame times. Keep warmCaves off.
+**2026-12-29 · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Both profiles. Check [sound buffers](docs/native-pressure.md#sound-buffer-memory), [structure input](docs/world-load-heap.md#block-fields) and [effects](docs/cave-effects.md) in play. Verify cold replay after a skipped visit, generation, reload, fades, icons, WATUT, Lodestone, caves, portals, Iris, RAM and frame times. Keep warmCaves off.
 
 **2026-12-29 · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Pair nearby, Ledger, trade, quotes, panels and company_houses v2 per interaction-lag receipt. Test gas, pack swaps, builds, trophies, owned chests and affiliations alongside prior #3801 checks.
 
@@ -498,6 +498,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - **2026-12-29 10:10 MST** · codex-mcp-client · `h-ff6ac9` — #3815 Tile Blending landed in Core 113c6c7b8d for #3798. **Next:** On the combined .9 client compare both profiles with tileBlending on and off, including corners, cover, tint, shader lighting, frame time and chunk updates. **Issues:** opened #3815.
+- **2026-12-29 10:06 MST** · codex-mcp-client · `h-99d5f6` — #3709 Release unused sounds. **Next:** #3798 Check cold playback.
 - **2026-12-29 09:59 MST** · codex-mcp-client · `h-951f24` — #3793 Inline checklist and higher-contrast chapter tabs bf255d7ff1. **Next:** Check filters, links, icons and pinned routes in the combined client.
 - **2026-12-29 09:55 MST** · codex-mcp-client · `h-d94586` — #3798 515bbef041. **Next:** Pair company_houses v2 and test the five interactions per receipt.
 - **2026-12-29 09:51 MST** · codex-mcp-client · `h-a5a505` — #3798 aecef21ada. **Next:** Check .9 towns, Ledger, holding, workers and looting in play.

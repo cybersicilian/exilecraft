@@ -308,6 +308,11 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
             return optimize("terrainStart", false) && loaded("sodium", "0.8.13+mc1.21.1");
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.SizeAudioMixin"))
             return optimize("soundSizes", true) && loaded("neoforge", "21.1.267");
+        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.AudioCacheMixin")
+                || mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.AudioBufferMixin")
+                || mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.AudioTeardownMixin")
+                || mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.AudioExitMixin"))
+            return optimize("soundCache", true) && loaded("neoforge", "21.1.267");
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.StreamLongSoundsMixin"))
             return optimize("streamLongSounds", false) && loaded("neoforge", "21.1.267");
         if (mixinClassName.equals(SODIUM + "SpareArenaAccess") || mixinClassName.equals(SODIUM + "SpareArenaMixin"))

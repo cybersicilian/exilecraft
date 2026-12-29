@@ -38,7 +38,8 @@ The offline check uses the NeoForge union archive reader and the transformed
 game cache. Mono and stereo output and format matched byte for byte on both
 profiles. The mill returned 768 fewer bytes than its hint. The checks include
 a simultaneous pair of requests, cache clear and reload, user override, corrupt
-input, stream routing and stale sizes. They open no audio device.
+input, stream routing and stale sizes. The decoder checks use no audio device.
+Session checks use a silent OpenAL Soft loopback context.
 
 | Across Five Complete Decodes | Off | On |
 | --- | ---: | ---: |
@@ -69,3 +70,50 @@ to print a candidate index. Compare it with
 release mod set. Reduced clients can omit eligible files. Verify that the index
 is packaged, then test first playback, overlapping effects, loops, resource
 reload, frame times and actual RAM on both clients under [#3709](https://github.com/cybersicilian/exilecraft/issues/3709).
+
+## Release Unused Sounds
+
+Compact and Normal enable **Release Unused Sounds** (`soundCache`) on
+NeoForge 21.1.267. The client keeps recently used effects ready for immediate
+rejoin. After a whole subsequent world visit without a given effect, the
+client can discard its OpenAL upload. Its next use requires another decode.
+Turn this option off to keep uploads until reload or shutdown. The decoder
+size hints and long sound streaming have separate switches.
+
+The client marks successful buffer access and checks the library once per
+departing level, after the sound worker flushes and channels close. Ordinary
+stops and dimension changes leave the cache alone. Only complete, uploaded
+vanilla buffers from the indexed mod resources qualify. Preloads, pack
+overrides, pending or failed decodes and streams stay on their existing
+paths. If OpenAL refuses deletion, the library keeps ownership for retry.
+
+### Offline Measurements
+
+Four effects from Immersive Engineering, Species and The Aether released
+32,549,448 OpenAL bytes after a skipped visit in each profile. Replaying
+them produced identical sample hashes and lengths. A reused effect stayed
+uploaded. Mac process footprint was unchanged immediately after release.
+
+For a reuse stress test, each of six successive visits loaded a different
+Alex’s Caves ambient set, covering 113 clips and 138,484,968 uploaded bytes
+in total. Growth below starts with the four original effects loaded and
+ends after the sixth set. Both arms used the same optimized decoder.
+
+| Physical Footprint Growth | Cache Cleanup Off | Auto | Difference |
+| --- | ---: | ---: | ---: |
+| Normal | 157.76 MB | 101.58 MB | 56.18 MB |
+| Compact | 160.79 MB | 105.23 MB | 55.56 MB |
+
+These are isolated Java 21 processes on a busy Mac, one pair per profile
+in opposite orders. The fixture waits for collection, then uses the median
+of the last five of nine samples at 50 ms intervals. The four-effect cleanup
+took under 0.35 ms in each Auto run. The longest blocking wait for a returning
+effect’s asynchronous decode was 0.76 s in Normal and 6.45 s in Compact.
+Host scheduling affects these times. Check actual playback delay, overlapping
+effects and frame times after a missed visit in both clients. This deliberately
+dense traversal cannot establish whole-game savings or 8 GB compatibility.
+
+Use `bash tools/perf/check-sound-storage.sh "$GAME" --mac-session` to repeat
+the footprint comparison. The default check includes a disposal failure
+fixture that deliberately holds a source open, so one OpenAL invalid operation
+per enabled profile is expected. The fixture verifies that a later retry works.

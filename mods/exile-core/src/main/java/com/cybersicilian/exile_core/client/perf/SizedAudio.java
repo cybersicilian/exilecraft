@@ -54,9 +54,14 @@ public final class SizedAudio extends JOrbisAudioStream {
         } catch (IOException ignored) {
             return 0;
         }
+        return bundled(id, provider) ? size.decoded : 0;
+    }
+
+    static boolean bundled(ResourceLocation id, ResourceProvider provider) {
+        if (!SIZES.containsKey(id)) return false;
         var resource = provider.getResource(id).orElse(null);
-        return resource != null && resource.source() != null && ("mod/" + id.getNamespace()).equals(resource.sourcePackId())
-                ? size.decoded : 0;
+        return resource != null && resource.source() != null
+                && ("mod/" + id.getNamespace()).equals(resource.sourcePackId());
     }
 
     @Override public ByteBuffer readAll() throws IOException {

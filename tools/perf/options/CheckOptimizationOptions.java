@@ -14,6 +14,10 @@ public final class CheckOptimizationOptions {
 
     private static final List<Option> OPTIONS = List.of(
             new Option("soundSizes", "neoforge", "SizeAudioMixin", "21.1.267", false),
+            new Option("soundCache", "neoforge", "AudioCacheMixin", "21.1.267", false),
+            new Option("soundCache", "neoforge", "AudioBufferMixin", "21.1.267", false),
+            new Option("soundCache", "neoforge", "AudioTeardownMixin", "21.1.267", false),
+            new Option("soundCache", "neoforge", "AudioExitMixin", "21.1.267", false),
             new Option("sableProperties", "sable", "SharedPhysicsMixin", "2.0.6", false),
             new Option("entryRules", "everycomp", "RegistrationRulesMixin", "1.21-2.11.62", false),
             new Option("entryRules", "everycomp", "PendingRulesMixin", "1.21-2.11.62", false),
