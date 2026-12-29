@@ -354,11 +354,11 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-28 18:42 MST** · codex-mcp-client · `h-eda0dd` — Added the reactions-only stateTraits comparison for #3709. **Next:** After #3750 compare original, true and reactions in both profiles for live heap, physical footprint, FPS, piston overrides, lava, reload and reconnect.
 - **2026-12-28 18:29 MST** · codex-mcp-client · `h-7ffe27` — Added the disabled blockSuppliers trial for #3709. **Next:** After #3750 clearance compare matched alive .7 and .8 visits, NBT, first machine chunks, reload, reconnect, FPS, frame pacing and physical memory.
 - **2026-12-28 18:24 MST** · codex-mcp-client · `h-e23248` — Removed per-neighbour Sable Flywheel lighting streams in both profiles (#3709). **Next:** Keep #3750 paused.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-28 18:20 MST** · codex-mcp-client · `h-58015b` — Added 50 machine internals for 41 families, plain stock and optional finishes (#3760). **Next:** Check both benches, mixed tuning, dismantling and pattern rendering in game when clear (#3759).
 - **2026-12-28 18:19 MST** · codex-mcp-client · `h-822116` — Added installation stock and hologram costs (#3760). **Next:** Live test #3759.
 - **2026-12-28 18:15 MST** · me · `h-3380ff` — Starheath records per-plant harvest night; checks eligibility on use and updates drill (#3768). **Next:** Keep #3768 open: compile and run GameTest, then verify unload/reload, newly placed plants and multiplayer in game.
 - **2026-12-28 18:15 MST** · me · `h-ee51d1` — Corrected kitegrass guidance and added generated-heading updraft regression (#3767). **Next:** Keep #3767 open for an isolated Sky Isle client trial: texture, visible air and glider lift at a marked open column, and opposite rim.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-28 18:12 MST** · codex-mcp-client · `h-0594ae` — Streamed Create Deep Seas hull settings and reused identical synced rules in both clients (#3709). **Next:** Keep #3750 paused.
 <!-- /composite:deltas -->
 
