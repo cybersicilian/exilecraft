@@ -488,11 +488,8 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-29 06:42 MST** · codex-mcp-client · `h-c45dae` — #3804 #3798 Food UI 681bb15796 separates labels and shows Cal on hover. **Next:** Check paired .9 HUD, full and half servings and Meals.
 - **2026-12-29 06:40 MST** · codex-mcp-client · `h-59ea1c` — #3793 Ledger chapter tabs and separate notes and checklist 69a2a200e9. **Next:** Check tabs and notes in the combined client.
 - **2026-12-29 06:40 MST** · codex-mcp-client · `h-84a16c` — #3798 0801508d01 adds a clickable × to spatial cards. **Next:** Check crosshair, chat and two players in paired .9.
-- **2026-12-29 06:31 MST** · codex-mcp-client · `h-870406` — #3798 Added wordless make-way, work demonstration and bandaging in 057fadbaf9. **Next:** Combined Nightly .9 owner to run town_gestures and check unknown-language gestures, hint and crowded doorways in game under #3798.
-- **2026-12-29 06:29 MST** · codex-mcp-client · `h-f9ed7e` — #3709 stateCodecs trial reduces retained wrappers after use. **Next:** #3798 include landed main in .9, retain opt-ins.
-- **2026-12-29 06:22 MST** · codex-mcp-client · `h-defe91` — #3709 Compact and Normal share transient color across three Alex’s Caves effects, blur and outlines. **Next:** #3798 check in-game effects, reload, portals, Iris and frame times on both profiles with the release owner.
 <!-- /composite:deltas -->
 
-Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
+Earlier 29 December entries are in [the dated archive](docs/handoff/deltas-2026-12-29-early.md). Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
 
 ## Updating this document
