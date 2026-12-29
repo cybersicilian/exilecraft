@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.shop.client;
 
+import static com.cybersicilian.exile_core.shop.client.OfferGrid.*;
+
 import com.cybersicilian.exile_core.purse.Purse;
 import com.cybersicilian.exile_core.shop.CounterTrade;
 import com.cybersicilian.exile_core.shop.Haggling;
@@ -54,15 +56,19 @@ import net.neoforged.neoforge.network.PacketDistributor;
  * left edge as on every container screen.
  */
 public final class ShopScreen extends AbstractContainerScreen<MerchantMenu> {
-    static final int W = 176, PAD = 7, TOP = 18, TILE_W = 30, TILE_H = 30, COLS = 5, LABEL_H = 12;
+    static final int W = 176, TOP = 18;
     static final int GRID_W = COLS * TILE_W, BAR_X = W - PAD - 4, BAR_W = 4, XP_W = 52;
     static final int INV_SLOTS = 36, FIRST_INV = 3, GRAY = 0xFFAAAAAA, RED = 0xFFFF5555;
 
-    record Tile(int offer, int x, int y) {}
-
-    record Label(Component text, int y) {}
-
-    record Layout(List<Tile> tiles, List<Label> labels, int height) {}
+    // An offer's costs are immutable, apart from demand and special price. Haggling replaces the offer.
+    // Avoid allocating getCostA() stacks for every hidden or unchanged slot on each frame.
+    private record Measure(MerchantOffer offer, int demand, int special, int width) {
+        boolean matches(MerchantOffer current) {
+            return offer == current && demand == current.getDemand() && special == current.getSpecialPriceDiff();
+        }
+    }
+    private Measure[] measures = new Measure[0];
+    private final OfferGrid allOffers = new OfferGrid(), filteredOffers = new OfferGrid();
 
     private final Slot[] originals;
     private final CounterView counter;
@@ -100,7 +106,7 @@ public final class ShopScreen extends AbstractContainerScreen<MerchantMenu> {
     }
 
     int needRows() {
-        return Math.max(2, (layout(false).height - LABEL_H + TILE_H - 1) / TILE_H);
+        return Math.max(2, (layout(false).height() - LABEL_H + TILE_H - 1) / TILE_H);
     }
 
     /** The search line shows while the stock scrolls, and stays while it holds a search. */
@@ -130,20 +136,25 @@ public final class ShopScreen extends AbstractContainerScreen<MerchantMenu> {
         if (searchWanted() != searching || rowsWanted() != rows) rebuildWidgets();
     }
 
-    /** The trader's answer to a haggle, once: their yes or no aloud, and a counter becomes the next ask. */
+    /** Keep the counteroffer ready for the next click. Answer marks stay visible after the sound. */
     private void hear() {
         Haggling.Answered a = Haggling.ClientState.answered(menu.containerId);
         if (a == null || a == heard) return;
         heard = a;
-        switch (a.said()) {
-            case TAKEN -> minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.VILLAGER_YES, 1F));
+        float pitch = switch (a.said()) {
+            case TAKEN -> 1.25F;
             case COUNTERED -> {
                 ask = Mth.clamp(a.percent(), 1, Haggling.MOST);
-                minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.VILLAGER_TRADE, 1F));
+                yield 1F;
             }
-            case REFUSED -> minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.VILLAGER_NO, 1F));
-            case OFFENDED -> minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.VILLAGER_HURT, 1F));
-        }
+            case REFUSED -> 0.8F;
+            case OFFENDED -> 0.55F;
+        };
+        click(pitch);
+    }
+
+    private void click(float pitch) {
+        minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, pitch));
     }
 
     /** Whether the offer at {@code offer} can be haggled over right now. */
@@ -194,29 +205,20 @@ public final class ShopScreen extends AbstractContainerScreen<MerchantMenu> {
 
     Layout layout(boolean searched) {
         MerchantOffers offers = menu.getOffers();
-        List<Integer> sale = new ArrayList<>(), wanted = new ArrayList<>();
-        for (int i = 0; i < offers.size(); i++) {
-            if (searched && !search.keeps(offers.get(i))) continue;
-            (ShopPrice.buysFromPlayer(offers.get(i)) ? wanted : sale).add(i);
-        }
-        List<Tile> tiles = new ArrayList<>();
-        List<Label> labels = new ArrayList<>();
-        int y = section(Component.translatable("exile_core.shop.for_sale"), sale, 0, tiles, labels);
-        y = section(Component.translatable("exile_core.shop.will_buy"), wanted, y, tiles, labels);
-        return new Layout(tiles, labels, y);
+        if (measures.length != offers.size()) measures = new Measure[offers.size()];
+        boolean filter = searched && search.active();
+        return (filter ? filteredOffers : allOffers).layout(offers.size(), i -> {
+            MerchantOffer o = offers.get(i);
+            if (filter && !search.keeps(o)) return 0;
+            Measure previous = measures[i];
+            if (previous != null && previous.matches(o)) return previous.width();
+            int width = ShopPrice.buysFromPlayer(o) ? -span(ShopPrice.payout(o)) : span(ShopPrice.coins(o));
+            measures[i] = new Measure(o, o.getDemand(), o.getSpecialPriceDiff(), width);
+            return width;
+        });
     }
 
-    private static int section(Component name, List<Integer> offers, int y, List<Tile> tiles, List<Label> labels) {
-        if (offers.isEmpty()) return y;
-        labels.add(new Label(name, y));
-        y += LABEL_H;
-        for (int k = 0; k < offers.size(); k++) {
-            tiles.add(new Tile(offers.get(k), PAD + (k % COLS) * TILE_W, y + (k / COLS) * TILE_H));
-        }
-        return y + ((offers.size() + COLS - 1) / COLS) * TILE_H;
-    }
-
-    int maxScroll(Layout l) { return Math.max(0, l.height - viewH); }
+    int maxScroll(Layout l) { return Math.max(0, l.height() - viewH); }
 
     boolean inGrid(double mx, double my) {
         return mx >= leftPos + PAD && mx < leftPos + PAD + GRID_W && my >= topPos + top && my < topPos + top + viewH;
@@ -227,12 +229,11 @@ public final class ShopScreen extends AbstractContainerScreen<MerchantMenu> {
     }
 
     int tileAt(double mx, double my) {
-        if (!inGrid(mx, my)) return -1;
-        for (Tile t : layout().tiles) {
-            int x = leftPos + t.x, y = topPos + top + t.y - scroll;
-            if (mx >= x && mx < x + TILE_W - 1 && my >= y && my < y + TILE_H - 1) return t.offer;
-        }
-        return -1;
+        return inGrid(mx, my) ? tileAt(layout(), mx, my) : -1;
+    }
+
+    private int tileAt(Layout layout, double mx, double my) {
+        return layout.at(mx - leftPos, my - topPos - top + scroll);
     }
 
     // ---- Drawing -------------------------------------------------------------------------------------------
@@ -264,15 +265,19 @@ public final class ShopScreen extends AbstractContainerScreen<MerchantMenu> {
         ShopDraw.slot(g, x + PAD - 1, y + top - 1, GRID_W + 1, viewH + 2, 0xFF130E0A);
         Layout l = layout();
         scroll = Mth.clamp(scroll, 0, maxScroll(l));
-        hovered = tileAt(mouseX, mouseY);
+        hovered = inGrid(mouseX, mouseY) ? tileAt(l, mouseX, mouseY) : -1;
         g.enableScissor(x + PAD, y + top, x + PAD + GRID_W, y + top + viewH);
-        for (Label lb : l.labels) g.drawString(font, lb.text, x + PAD + 2, y + top + lb.y - scroll + 3, ShopDraw.TEXT, false);
-        for (Tile t : l.tiles) {
-            int ty = y + top + t.y - scroll;
-            if (ty + TILE_H < y + top || ty > y + top + viewH) continue;
-            tile(g, menu.getOffers().get(t.offer), x + t.x, ty, t.offer == hovered, inv, purse);
+        for (Label lb : l.labels()) {
+            Component text = Component.translatable(lb.buys() ? "exile_core.shop.will_buy" : "exile_core.shop.for_sale");
+            g.drawString(font, text, x + PAD + 2, y + top + lb.y() - scroll + 3, ShopDraw.TEXT, false);
         }
-        if (l.tiles.isEmpty()) emptyLine(g, x, y);
+        Haggling.Terms terms = Haggling.ClientState.terms(menu.containerId);
+        for (Tile t : l.tiles()) {
+            int ty = y + top + t.y() - scroll;
+            if (ty + TILE_H < y + top || ty > y + top + viewH) continue;
+            tile(g, t, x + t.x(), ty, t.offer() == hovered, inv, purse, terms);
+        }
+        if (l.tiles().isEmpty()) emptyLine(g, x, y);
         g.disableScissor();
         scrollbar(g, l);
         for (int i = FIRST_INV; i < ShopCounter.FIRST + ShopCounter.SIZE; i++) {
@@ -300,31 +305,35 @@ public final class ShopScreen extends AbstractContainerScreen<MerchantMenu> {
 
     boolean overCounterLabel(double mx, double my) {
         int lx = leftPos + 8, ly = topPos + counterY();
-        return mx >= lx && mx < lx + font.width(Component.translatable("exile_core.shop.counter")) && my >= ly && my < ly + CounterView.HEADER;
+        return mx >= lx && mx < CounterView.giveX(lx, W - 16) && my >= ly && my < ly + CounterView.HEADER;
     }
 
-    private void tile(GuiGraphics g, MerchantOffer o, int x, int y, boolean hover, Inventory inv, long purse) {
+    private void tile(GuiGraphics g, Tile tile, int x, int y, boolean hover, Inventory inv, long purse,
+                      Haggling.Terms terms) {
+        MerchantOffer o = menu.getOffers().get(tile.offer());
+        int itemX = x + tile.width() / 2 - 9;
         boolean out = o.isOutOfStock();
         boolean can = !out && ShopPrice.affordable(o, inv, purse);
-        ShopDraw.slot(g, x, y, TILE_W - 1, TILE_H - 1, out ? ShopDraw.SOLD_OUT : hover ? ShopDraw.HOVER : ShopDraw.SLOT);
+        ShopDraw.slot(g, x, y, tile.width() - 1, TILE_H - 1, out ? ShopDraw.SOLD_OUT : hover ? ShopDraw.HOVER : ShopDraw.SLOT);
         ItemStack shown = ShopPrice.shown(o);
-        g.renderItem(shown, x + 5, y + 3);
-        g.renderItemDecorations(font, shown, x + 5, y + 3);
-        ShopDraw.pieces(g, font, label(o, out), x + TILE_W / 2, y + 20, TILE_W - 3);
+        g.renderItem(shown, itemX, y + 3);
+        g.renderItemDecorations(font, shown, itemX, y + 3);
+        ShopDraw.pieces(g, font, label(o, out), x + tile.width() / 2, y + 20, tile.width() - 3);
         if (!can) {
             g.pose().pushPose();
             g.pose().translate(0, 0, 300);
-            g.fill(x + 1, y + 1, x + TILE_W - 2, y + TILE_H - 2, 0x90120D0A);
+            g.fill(x + 1, y + 1, x + tile.width() - 2, y + TILE_H - 2, 0x90120D0A);
             g.pose().popPose();
         }
+        if (!out) ShopDraw.haggle(g, x + tile.width() - 8, y + 2, tile.offer(), terms, heard);
     }
 
-    /** A tile's label: its coins (two largest units), then barter goods as small icons. */
+    /** A tile's label: the entire price, then barter goods as small icons. */
     private static List<Piece> label(MerchantOffer o, boolean out) {
         if (out) return List.of(Piece.text("sold", 0xFFE06060));
         boolean buys = ShopPrice.buysFromPlayer(o);
         long coins = buys ? ShopPrice.payout(o) : ShopPrice.coins(o);
-        List<Piece> ps = new ArrayList<>(coins > 0 ? ShopDraw.coins(coins, 2) : List.of());
+        List<Piece> ps = new ArrayList<>(coins > 0 ? ShopDraw.coins(coins) : List.of());
         List<ShopPrice.Good> goods = ShopPrice.goods(o);
         for (int i = buys ? 1 : 0; i < goods.size(); i++) {
             ItemStack g = goods.get(i).shown();
@@ -339,7 +348,7 @@ public final class ShopScreen extends AbstractContainerScreen<MerchantMenu> {
         int bx = leftPos + BAR_X, by = topPos + top;
         g.fill(bx, by, bx + BAR_W, by + viewH, 0xFF0E0A08);
         if (max == 0) return;
-        int th = Math.max(10, viewH * viewH / l.height);
+        int th = Math.max(10, viewH * viewH / l.height());
         int ty = by + (viewH - th) * scroll / max;
         g.fill(bx, ty, bx + BAR_W, ty + th, 0xFFC9A45A);
         g.fill(bx + 1, ty + 1, bx + BAR_W, ty + th, 0xFF7D6334);
@@ -440,11 +449,11 @@ public final class ShopScreen extends AbstractContainerScreen<MerchantMenu> {
 
     // ---- Input ---------------------------------------------------------------------------------------------
 
-    /** Sends the trade, or plays the merchant's "no" when it can't be made. */
+    /** Sends the trade, or gives a low click when it can't be made. */
     void trade(int offer, boolean batch) {
         MerchantOffer o = menu.getOffers().get(offer);
         if (o.isOutOfStock() || !ShopPrice.affordable(o, minecraft.player.getInventory(), budget())) {
-            minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.VILLAGER_NO, 1F));
+            click(0.6F);
             return;
         }
         PacketDistributor.sendToServer(new Shop.Trade(offer, batch));
@@ -464,7 +473,7 @@ public final class ShopScreen extends AbstractContainerScreen<MerchantMenu> {
                 if (!counter.empty()) {
                     if (b == CounterView.Button.GIVE) PacketDistributor.sendToServer(new CounterTrade.Donate());
                     else PacketDistributor.sendToServer(new CounterTrade.Settle(b == CounterView.Button.SELL));
-                    minecraft.getSoundManager().play(SimpleSoundInstance.forUI(net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK, 1F));
+                    click(1F);
                 }
                 return true;
             }
@@ -512,7 +521,7 @@ public final class ShopScreen extends AbstractContainerScreen<MerchantMenu> {
     private void scrollTo(double my) {
         Layout l = layout();
         int max = maxScroll(l);
-        int th = Math.max(10, viewH * viewH / Math.max(1, l.height));
+        int th = Math.max(10, viewH * viewH / Math.max(1, l.height()));
         double f = (my - (topPos + top) - th / 2.0) / Math.max(1, viewH - th);
         scroll = Mth.clamp((int) Math.round(f * max), 0, max);
     }
@@ -543,7 +552,7 @@ public final class ShopScreen extends AbstractContainerScreen<MerchantMenu> {
                     && menu.getCarried().isEmpty()) {
                 byte kind = counter.quotes().kindAt(slot.index);
                 if (kind == CounterTrade.NONE || kind == CounterTrade.MARKED) {
-                    minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.VILLAGER_NO, 1F));
+                    click(0.6F);
                 }
                 // Marked goods go too, so the server notes the refusal in the Diary.
                 if (kind != CounterTrade.NONE) PacketDistributor.sendToServer(new CounterTrade.SellNow(slot.index));

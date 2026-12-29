@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.shop.client;
 
 import com.cybersicilian.exile.rules.Coins;
 import com.cybersicilian.exile_core.purse.Purse;
+import com.cybersicilian.exile_core.shop.Haggling;
 import com.cybersicilian.exile_core.ui.client.IconLine;
 import com.cybersicilian.exile_core.ui.client.IconLine.Piece;
 import com.cybersicilian.exile_core.ui.client.dusk.Dusk;
@@ -33,15 +34,12 @@ final class ShopDraw {
         g.fill(x + 1, y + 1, x + w - 1, y + h - 1, fill);
     }
 
-    /**
-     * An amount as coin icons with counts, largest coin first: a sapphire bead then "1", a topaz bead then "50". At
-     * most {@code parts} coins (the tile shows two; the tooltip shows all four).
-     */
-    static List<Piece> coins(long copper, int parts) {
+    /** Every nonzero denomination, in the same order on tiles, counter and tooltip. */
+    static List<Piece> coins(long copper) {
         List<Piece> out = new ArrayList<>();
         long[] n = units(copper);
         int shown = 0;
-        for (int i = 0; i < 4 && shown < parts; i++) {
+        for (int i = 0; i < 4; i++) {
             if (n[i] == 0 && !(i == 3 && shown == 0)) continue;
             if (shown > 0) out.add(Piece.gap(2));
             ItemStack coin = Purse.coin(Purse.Kind.values()[3 - i], 1);
@@ -57,7 +55,7 @@ final class ShopDraw {
         List<Piece> ps = new ArrayList<>();
         ps.add(Piece.text(label, color));
         ps.add(Piece.gap(2));
-        ps.addAll(coins(copper, 4));
+        ps.addAll(coins(copper));
         return new IconLine(ps);
     }
 
@@ -70,6 +68,33 @@ final class ShopDraw {
         g.pose().translate(cx - w * scale / 2F, y + (1 - scale) * 4F, 0);
         g.pose().scale(scale, scale, 1F);
         IconLine.draw(g, f, ps, 0, 0);
+        g.pose().popPose();
+    }
+
+    /** Top corner of the tile. The full answer and percentage remain on its tooltip. */
+    private static final int[] DEAL = {0, 16, 8, 5, 2};
+    private static final int[] COUNTER = {2, 31, 10, 31, 8};
+    private static final int[] REFUSED = {17, 10, 4, 10, 17};
+    private static final int[] OFFENDED = {4, 4, 4, 0, 4};
+
+    static void haggle(GuiGraphics g, int x, int y, int index, Haggling.Terms terms, Haggling.Answered last) {
+        if (terms.at(index) > 0) {
+            badge(g, x, y, DEAL, 0xFFB7EE94);
+        } else if (last != null && last.offer() == index) {
+            switch (last.said()) {
+                case TAKEN -> badge(g, x, y, DEAL, 0xFFB7EE94);
+                case COUNTERED -> badge(g, x, y, COUNTER, 0xFFFFD75E);
+                case REFUSED -> badge(g, x, y, REFUSED, 0xFFFFAB92);
+                case OFFENDED -> badge(g, x, y, OFFENDED, 0xFFFF735B);
+            }
+        }
+    }
+
+    private static void badge(GuiGraphics g, int x, int y, int[] shape, int color) {
+        g.pose().pushPose();
+        g.pose().translate(0, 0, 310);
+        g.fill(x - 1, y - 1, x + 6, y + 6, 0xFF231B17);
+        DuskArt.bitmap(g, x, y, shape, 5, 5, color);
         g.pose().popPose();
     }
 

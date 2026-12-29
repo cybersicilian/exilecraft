@@ -70,6 +70,7 @@ final class RealmHamlets {
         String name = history.map(s -> RealmHomes.name(seed, s)).filter(n -> !n.isEmpty())
                 .orElseGet(() -> PlaceNamer.name(level, ground, taken));
         SettlementData.Town town = towns.found(level, ground, name);
+        com.cybersicilian.exile_commons.world.TownShops.provision(level, town);
         history.ifPresent(s -> town.settlement.folk.addAll(RealmHomes.folk(seed, s)));
         for (int i = 0; i < SETTLERS; i++) {
             Townsperson settler = new Townsperson(UUID.randomUUID(), null);

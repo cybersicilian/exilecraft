@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-29 · Trade #3798** · Local counters, gestures and shop fixes. Java 21 and 57 tests passed. .9 play pending.
+
 **2026-12-29 · [Nightly .9 review fixes](https://github.com/cybersicilian/exilecraft/issues/3798)** · Inventory, picker, hints, guide focus, cellar, apothecary and station cues. Targeted javac and five tests passed. Check paired play and latest owner revisions before release.
 
 **2026-12-28 · Towns #3800** · .9 Ledger → World → Towns, desk and law links. Java 21 and offline checks passed. Paired play pending.

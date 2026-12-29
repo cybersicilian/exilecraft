@@ -6,6 +6,8 @@ import com.cybersicilian.exile.rules.names.Tongue;
 import com.cybersicilian.exile_commons.economy.Commodity;
 import com.cybersicilian.exile_commons.economy.ShopLots;
 import com.cybersicilian.exile_commons.economy.TownWants;
+import com.cybersicilian.exile_commons.economy.Tier;
+import com.cybersicilian.exile_commons.economy.trade.LocalMarket;
 import com.cybersicilian.exile_commons.economy.trade.RegionalStaples;
 import com.cybersicilian.exile_commons.economy.trade.ShopRoster;
 import com.cybersicilian.exile_commons.town.DayPlan;
@@ -70,6 +72,16 @@ public final class TownShops {
         return LAND.of(new RegionalStaples.Land(s.biomes, Set.of()), DailyTick.goods);
     }
 
+    /** Called once by world founders, never by a visit, a load, or a player charter. */
+    public static void provision(ServerLevel level, SettlementData.Town town) {
+        Set<String> terrain = new HashSet<>();
+        if (level.hasChunkAt(town.center)) {
+            level.getBiome(town.center).tags().forEach(tag -> terrain.add(tag.location().toString()));
+        }
+        var land = LAND.of(new RegionalStaples.Land(terrain, Set.of()), DailyTick.goods);
+        LocalMarket.provision(town.settlement, land, DailyTick.goods, id -> TownShop.goods(id).isPresent());
+    }
+
     private static long townSeed(ServerLevel level, SettlementData.Town town) {
         UUID id = town.settlement.id;
         return level.getServer().overworld().getSeed() ^ id.getMostSignificantBits() ^ Long.rotateLeft(id.getLeastSignificantBits(), 31);
@@ -94,6 +106,7 @@ public final class TownShops {
      */
     public static Map<UUID, ShopRoster.Kind> keepers(ServerLevel level, SettlementData.Town town) {
         Settlement s = town.settlement;
+        if (s.tier == Tier.HAMLET) return Map.of();
         List<Townsperson> free = new ArrayList<>();
         for (Townsperson p : s.people) {
             if (!p.isSpecialist() && p.profession != null && !Duties.is(p.profession) && !p.isChild(s.day)) free.add(p);
@@ -148,10 +161,8 @@ public final class TownShops {
      * Adds a keeper's roster shop to their stall: its line (imports marked and priced as imports), an importer's
      * every other import, then the day's odd lots. Goods their own trade already offers are left to it.
      */
-    static void stock(ServerLevel level, SettlementData.Town town, Townsperson p, TownShop.Stall stall, double markup,
+    static void stock(ServerLevel level, SettlementData.Town town, ShopRoster.Kind kind, TownShop.Stall stall, double markup,
                       boolean exact) {
-        ShopRoster.Kind kind = shopOf(level, town, p.id).orElse(null);
-        if (kind == null) return;
         Settlement s = town.settlement;
         Set<String> offered = new HashSet<>();
         stall.lots().values().forEach(l -> offered.add(l.commodity()));

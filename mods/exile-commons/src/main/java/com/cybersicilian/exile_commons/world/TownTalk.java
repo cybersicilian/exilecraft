@@ -2,6 +2,7 @@ package com.cybersicilian.exile_commons.world;
 
 import com.cybersicilian.exile_commons.commission.Commissions;
 import com.cybersicilian.exile_commons.economy.ShortWord;
+import com.cybersicilian.exile_commons.law.talk.LawTalk;
 import com.cybersicilian.exile_commons.economy.TownWants;
 import com.cybersicilian.exile_commons.resident.ResidentDefinition;
 import com.cybersicilian.exile_commons.resident.ResidentDefinitions;
@@ -11,6 +12,7 @@ import com.cybersicilian.exile_commons.town.Mood;
 import com.cybersicilian.exile_commons.town.Townsperson;
 import com.cybersicilian.exile_core.calendar.WorldCalendar;
 import com.cybersicilian.exile_core.cue.Talk;
+import com.cybersicilian.exile_core.purse.Purse;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -113,7 +115,8 @@ final class TownTalk {
     private static List<Talk.Option> everyday(ServerPlayer player, TownspersonEntity e) {
         List<Talk.Option> options = new ArrayList<>();
         if (TownShop.keeps(player.serverLevel(), e.getUUID())) {
-            options.add(new Talk.Option(SHOP, Component.translatable("exile_commons.talk.shop")));
+            options.add(new Talk.Option(SHOP, Component.translatable("exile_commons.talk.shop"),
+                    List.of(Purse.coin(Purse.Kind.TOPAZ, 1))));
         }
         verb(player, e).ifPresent(v -> options.add(v.verb().button(v.context())));
         if (e.residentId().filter(id -> !Commissions.by(id).isEmpty()).isPresent()) {
@@ -142,6 +145,14 @@ final class TownTalk {
             return;
         }
         Optional<TownTopics.Held> held = TownTopics.held(player, e);
+        if (held.isEmpty()) {
+            Optional<Component> gesture = LawTalk.gesture(player, e, option);
+            if (gesture.isPresent()) {
+                e.listenTo(player);
+                Talk.open(player, e, gesture.get(), everyday(player, e), net.minecraft.sounds.SoundEvents.BOOK_PAGE_TURN);
+                return;
+            }
+        }
         if (held.isPresent() && !held.get().provider().handles(option)) {
             say(player, e, held.get().line());   // a button from before the box was held
             return;

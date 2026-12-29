@@ -17,7 +17,7 @@ Nothing is said in chat or the action bar. Close is always the last button; numb
 | `law/talk/Ask` | One moment of talk: player, character id, townsperson, their town; regard, skill reads, bead icons. |
 | `law/talk/Witness` | A witness's held box: the accusation, Bribe, Threaten, "You saw nothing", a favour, Give it back. |
 | `law/talk/LawHere` | "The law here": the town's charter and your standing as a posted page (`Cue.read`). |
-| `law/talk/Trades` | "Who trades in this?": names and marks who buys and sells what you hold; the fence for marked goods. |
+| `law/talk/Trades` | Shop directions, item quotes, supply gestures and the fence for marked goods. |
 | `law/talk/Amends` | "Give it back" (stolen goods to their owner) and "Make amends" (pay back regard you cost them). |
 | `law/talk/TalkLines` | Every lang key the talk builds (`exile_commons.law_talk.*`), for `TalkLinesTest`. |
 | `world/TownTopics` | `Provider.holds`: a provider may hold the box (open on its line, show only its buttons). `speaker` finds a townsperson's town and ledger entry. |
@@ -93,18 +93,18 @@ friend (25+) is the one who points you at the fence and who vouches for you (Lyi
 
 ## 4. Who trades in this?
 
-1. Hold an item and open anyone's box: **Who trades in this?** shows with the item's icon (`Trades.option`).
-2. Press it (`Trades.ask`):
-   - **Honest goods.** Everyone in their town who is in the world and keeps a shop is read (`TownShop.keeps`, then
-     `TownShop.open` priced for you; read only). Up to three buyers and three sellers each wear a "?" for a minute
-     (`Trades.mark`, a `Marks` source) and get a ghost of the item over their head (`Cue.show`). The line names the
-     first of each: "Mara buys that, and Hale sells it." If only the speaker deals in it: "I deal in that myself."
-     Nobody: "Nobody here deals in that."
+1. With an empty hand, **Find a trader** points to a stocked shop nearby or a counter where you can sell.
+   **Show needs** gives a gauge for the town's most depleted daily necessity, with the amount missing.
+2. Hold a sample and choose **Show item**. The sample stays in your hand.
+   - **Honest goods.** `TownShop.visit` reads storage once, then prices open shops for your character.
+     Up to three buyers and three sellers wear a “?” for a minute with a ghost of the item over their heads.
+     Your action bar shows the nearest matches and their lot prices. A counter can take market goods even
+     when nobody has posted a buying lot.
    - **Marked goods** (`Law.stolen`). A guard: "Marked goods? Hand those in." No fence in town
      (`Fences.fenceIn`): "Nobody here buys marked goods." The speaker is the fence: "Let's see it, then." A friend
      (regard 25+) names the fence and marks them; anyone else: "Nobody honest will buy it." A fence not in the world
      now: "Not about just now."
-3. Walk to the marked person and use them; their Shop is in their box (stores lane).
+3. Walk to the marked person and select **Trade**.
 
 ## 5. Give it back
 

@@ -17,7 +17,7 @@ import net.neoforged.bus.api.IEventBus;
  * <ul>
  *   <li>a witness who holds a report against you holds the box on what they saw ({@link Witness}): Bribe, Threaten,
  *       "You saw nothing", a trusted friend's favour, Give it back;</li>
- *   <li>everyone else offers The law here ({@link LawHere}), Who trades in this? while you hold something
+ *   <li>everyone else offers The law here ({@link LawHere}), directions to shops, requests for supplies
  *       ({@link Trades}), Give it back and Make amends where they fit ({@link Amends}), and Fencing's asks of a
  *       tavern keeper and a fence ({@link Underworld}), Tall Tale and Bankruptcy ({@link WaysOut}), and settling an
  *       IOU, a bought guard's patrols and a friend's Good Cop ({@link Leverage}).</li>
@@ -32,6 +32,12 @@ public final class LawTalk {
     public static void init(IEventBus modBus) {
         TownTopics.register(PROVIDER);
         Marks.register(Trades::mark);
+    }
+
+    /** A gesture neither earns the talk-before-business bonus nor calls for a spoken reply. */
+    public static Optional<Component> gesture(ServerPlayer player, TownspersonEntity e, String option) {
+        if (!Trades.TRADES.equals(option) && !Trades.NEEDS.equals(option)) return Optional.empty();
+        return Ask.of(player, e).map(a -> Trades.NEEDS.equals(option) ? Trades.needs(a) : Trades.ask(a));
     }
 
     private static final TownTopics.Provider PROVIDER = new TownTopics.Provider() {
@@ -49,7 +55,9 @@ public final class LawTalk {
             if (held.isPresent()) return Witness.options(a, held.get());
             List<Talk.Option> out = new ArrayList<>();
             out.add(LawHere.option());
-            Trades.option(a).ifPresent(out::add);
+            out.add(Trades.option(a));
+            out.add(new Talk.Option(Trades.NEEDS, Ask.line(TalkLines.NEEDS),
+                    List.of(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.BOWL))));
             Amends.returnOption(a).ifPresent(out::add);
             Amends.amendsOption(a).ifPresent(out::add);
             Underworld.options(a, out);
@@ -82,7 +90,6 @@ public final class LawTalk {
                 LawHere.read(a);
                 yield Optional.empty();
             }
-            case Trades.TRADES -> Optional.of(Trades.ask(a));
             case Amends.RETURN -> Optional.of(Amends.giveBack(a, false));
             case Amends.AMENDS -> Optional.of(Amends.makeAmends(a));
             default -> Underworld.answer(a, option).or(() -> WaysOut.answer(a, option)).or(() -> Leverage.answer(a, option))
