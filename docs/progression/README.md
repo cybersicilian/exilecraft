@@ -220,6 +220,11 @@ physical station (a Create press, a Tinkers smeltery) is its own station: use it
     the pack. A machine can replace hand fittings, raise yield, handle a batch, or do several at once.
     Compare the whole production chain at the point the machine becomes usable. Check equivalent materials
     together, preserve their identity, and check for cheap paths through decoration and reverse crafting.
+14. **Use the space players earn.** Keep simple crafts compact. For a family's later assemblies, use
+    [larger grids](design-calls-big-grids.md#designing-later-assemblies) up to 6×6 to show how familiar
+    parts fit together. Give each extra row or column a job, such as making room for a moving arm or a
+    second drive. Check the player's act, station, skill and inlaid cells. Build each new bench on the
+    previous tier.
 
 ## Principles
 

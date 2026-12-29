@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 13:43 MST, by codex-mcp-client: #3793 Pinned HUD e8c9b05297. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 13:45 MST, by codex-mcp-client: Crafting Grid Progression (#700). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2026-12-29 · [Crafting Grid Progression](docs/progression/design-calls-big-grids.md#designing-later-assemblies)** · Use earned space through 6×6 for later assemblies. The 110 hand and powered recipe pairs match their specs. All 110 shapes and three bench upgrades passed the offline grid check.
 
 **2026-12-29 · [Starfall Wiki #3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · [Getting Started](https://cybersicilian.github.io/exilecraft/guide-getting-started.html) has four steps and links to Landfall. The player edition has 25 guides. [Authoring and offline checks](tools/wiki/README.md#player-copy). Keep the starter under 16 KiB with [Field Guide #3817](https://github.com/cybersicilian/exilecraft/issues/3817) enabled.
 
@@ -498,6 +500,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 13:45 MST** · codex-mcp-client · `main` `693596c`→`fe97647` (8 commits) · `h-a0a864` — Crafting Grid Progression (#700). Future assemblies use earned space through 6×6. Synced two crystal glass specs and five ledger notes with existing recipes. Indexed check passed with five advisory warnings. CraftGrid accepted 110 patterns and three upgrades at their intended size and rejected each a tier below. **Next:** Follow docs/progression/design-calls-big-grids.md when adding advanced assemblies. Shared map generation is unchanged by this work. **Decided:** Use the shape to show how parts fit together. The table is Act 7, generated six-wide or six-tall recipes start in Act 8. No change to game data.
 
 - **2026-12-29 13:45 MST** · codex-mcp-client · `main` `18e4f32`→`fe97647` (50 commits) · `h-5e07e4` — Starfall Wiki #3798 published at 562869fa7e and integrated at 3772cd71f7. All 25 guides and #3817 link together. Getting Started is 6,357 bytes with four steps and no table. The 19,062-page check and 58 live browser checks passed. **Next:** Wiki complete. #3798 stays with the release owner for game acceptance. **Decided:** Link to the Landfall catalogue and guard the starter at 16 KiB. Keep the technical reference separate. Only the verified wiki paths went to Pages.
 - **2026-12-29 13:43 MST** · codex-mcp-client · `main` `61f4fb5`→`e8c9b05` (5 commits) · `h-4a0775` — #3793 Pinned HUD e8c9b05297. Offline layout and visibility passed. **Next:** Check direct and routed pins beside quests in .9. **Decided:** Put the actionable item on a ribbon. Separate the goal fraction and queue count.

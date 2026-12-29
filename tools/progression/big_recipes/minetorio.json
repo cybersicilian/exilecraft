@@ -153,12 +153,12 @@
    ],
    "key": {
     "I": "#c:plates/iron",
-    "G": "#c:glass_blocks/colorless",
+    "G": "#c:glass_blocks/crystal",
     "W": "#c:wires/copper",
     "C": "createaddition:capacitor"
    },
    "category": "combat",
-   "why": "A glass lens (glass's role: lenses) over three capacitors that hold a shot's charge, fed by copper (copper's role: carries power), in an iron housing (5x3)."
+   "why": "Copper leads feed three capacitors beneath a crystal glass lens. Iron plates form the housing and base (5×3)."
   },
   {
    "item": "minetorio:roboport",

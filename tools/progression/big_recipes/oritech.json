@@ -317,10 +317,10 @@
    "key": {
     "s": "#c:ingots/steel",
     "L": "#c:plates/silver",
-    "g": "#c:glass_blocks/colorless"
+    "g": "#c:glass_blocks/crystal"
    },
    "count": 2,
-   "why": "A silver pane behind clear glass in a steel frame (silver's role: optics) (5x3, laser grid #1104)."
+   "why": "Steel corners hold silver plates around three blocks of crystal glass (5×3, laser grid #1104)."
   },
   {
    "item": "oritech:laser_receiver",
