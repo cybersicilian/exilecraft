@@ -492,7 +492,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - **2026-12-29 08:56 MST** · codex-mcp-client · `h-6c729d` — #3798 five interaction fixes c41fe90fa3. **Next:** Repin .9 per interaction-lag receipt and check paired quote and panel v2.
-
 - **2026-12-29 08:53 MST** · codex-mcp-client · `h-ba7f2e` — #3737 Prepared Live Player Positions for the next pack. **Next:** For #3798 follow server/README.md Live Player Positions.
 - **2026-12-29 08:47 MST** · codex-mcp-client · `h-be1968` — #3709 Release transition and exit images. **Next:** #3798 Check fades, icons, Iris and RAM.
 - **2026-12-29 08:37 MST** · codex-mcp-client · `h-0c899e` — #3709 Blur reload replay. **Next:** After #3750 verify Veil and Iris, reload, blur pixels, FPS and physical memory.
@@ -502,11 +501,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-29 07:58 MST** · codex-mcp-client · `h-b42a5f` — #3812 Census Boards by new and existing halls. **Next:** Run CensusFixtureGameTest and paired Survival on old and new towns.
 - **2026-12-29 07:55 MST** · codex-mcp-client · `h-93c630` — #3461 Feats now follow the sky, water, wildlife, tree ages, containers and recorded events. **Next:** #3749 paired world trials and perk_verbs.
-- **2026-12-29 07:52 MST** · codex-mcp-client · `h-2a95dd` — #3798 five interaction fixes e4b37fc6b0. **Next:** Reconcile latest interaction-lag receipt and test paired nearby v2.
-- **2026-12-29 07:52 MST** · codex-mcp-client · `h-8107ea` — #3709 #3798 WATUT previews defer the full input and reuse clean same-size targets on both profiles. **Next:** Include the next memory receipt revision in #3798.
-- **2026-12-29 07:51 MST** · codex-mcp-client · `h-b8bc46` — #3709 Cold cache replay. **Next:** Check eligible live faces after #3750.
-- **2026-12-29 07:46 MST** · codex-mcp-client · `h-27b819` — Published Exilecraft favicons on the wiki and player site (910088ae8, Pages 52542871879, Worker 41c9d112-f139-4294-a4c7-80880f9ac935). **Next:** Complete.
-- **2026-12-29 07:43 MST** · codex-mcp-client · `h-043a5f` — #3812 Settlement roll, vacancies and growth advice at the charter, hall ledger and boards. **Next:** Run GrowthReportTest, TownsfolkArrivalTest and TownLedgerGameTest in the next paired build. **Issues:** opened #3812.
 <!-- /composite:deltas -->
 
 ## Updating this document
