@@ -11,13 +11,14 @@ The bundled irradiation, hologram and purple witch chains each run four passes.
 They read color from `final` and write to `swap`, then reverse the direction and repeat.
 No pass samples the intermediate depth. Minecraft clears the destination before drawing
 with the depth function set to always pass. Keep scene depth on each private output and
-omit the three intermediate depth textures. Stencil, custom post-chain definitions, other
-effects and other owners of the same resource names use the original attachments.
+omit the three intermediate depth textures. Each intermediate retains its own stencil
+mask when enabled. Custom post-chain definitions, other effects and other owners of
+the same resource names use the original attachments.
 
 Java 21 and Metal OpenGL 4.1 with .8 ABCD assets passed 108 pixel comparisons across
 both settings, including simultaneous effects, resizing, reload, separate stencil and
 combined depth/stencil. At 1708 × 960 without stencil, the full-size component total fell
-from 78,704,640 to 59,028,480 bytes. With stencil it stayed at 88,542,720 bytes.
+from 78,704,640 to 59,028,480 bytes. See the stencil results below.
 The existing bumpy shader warned about its unused OutSize uniform on both paths.
 
 Run `bash tools/perf/check-cave-effects.sh "$GAME"` with the .8 client directory.
@@ -37,6 +38,40 @@ pairs measured 91.87 and 91.82 MB less physical memory after settling. Both meas
 This measures the isolated Mac process. Keep the transient allocation sample separate.
 Check in-game shader packs, first draw, frame times and process peak on both profiles.
 Discrete GPU savings may appear in VRAM.
+
+## Private stencil masks
+
+In the .8 ABCD client log, Exile Portals enabled stencil on the main target before
+Alex’s Caves loaded the bumpy shader. The earlier optimization skipped this case.
+The three private `swap` targets now use 8-bit stencil renderbuffers. No pass samples
+these masks. A driver that rejects the attachment gets a packed 24-bit depth and
+8-bit stencil renderbuffer instead. Resizing recreates the mask and closing frees it.
+The portal target, main framebuffer and three `final` textures stay unchanged.
+
+The hidden GL test writes different patterns to the intermediate and output masks,
+draws with stencil testing active and checks pixels and stencil readback. All 108
+comparisons passed, including reload, resize and both NeoForge attachment modes.
+A separate test forced the packed fallback and passed the same checks.
+
+| Three chains at 1708 × 960 with stencil | Attachment components in bytes |
+| --- | ---: |
+| Original | 88,542,720 |
+| Private masks | 68,866,560 |
+| Forced packed fallback | 83,623,680 |
+
+These totals count components. To measure the Mac process with stencil enabled, run
+
+```sh
+~/.local/bin/agent-check --gib 2 -- bash tools/perf/check-cave-effects.sh "$GAME" --mac-stencil
+```
+
+At 3456 × 2168 the same four-process protocol measured 116.13 and 116.05 MB less
+physical memory at rest, then **92.03 and 91.88 MB less after all three effects**.
+All four baselines returned within 2.5 MiB. The immediate allocation sample varied
+in sign. No peak reduction is established. These results describe an alternative
+to the no-stencil case above and cannot be added to it. A combined build still
+needs portal crossings with shaders, simultaneous effects and a resource reload in
+Compact and Standard. Measure actual Windows process memory and frame times there.
 
 ## Deferred allocation
 
