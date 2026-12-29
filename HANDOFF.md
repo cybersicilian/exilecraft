@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 10:43 MST, by codex-mcp-client: #3461 Field gear, summons, sentries, artillery, Performance and collectors. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 10:48 MST, by codex-mcp-client: #3798 Mob skins 9a958d8fa8, 28 sheets and 25 tests passed. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -112,7 +112,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · Recipe hover [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · PageSheet supplies hover colors. KitchenPages prints world conditions without block tag lookup. Recheck first Ledger recipe hover, Starfire and hidden items in paired .9.
 
-**2026-12-29 · #3798** · Depths `a1855f67ec`, structures `081827b533`, terrain `5e8f4760fd`. 22 tests passed. Check canopies, ores, reefs and traps in .9.
+**2026-12-29 · #3798** · Terrain `5e8f4760fd`, 28 mob skins `9a958d8fa8`. 25 tests passed. Check foliage, ores, reefs, traps and boss phase lighting in .9.
 
 **2026-12-29 · [Nightly .9 production](https://github.com/cybersicilian/exilecraft/issues/3798)** · 213 routes, costs, 13 fortifications, portal access and pack supply together (#3760 #3755). The Q3 core guide follows the Steel Rod recipe, yielding two rods per ingot. Check formation, ammunition, permissions, output and progression in paired play.
 
@@ -496,6 +496,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 10:48 MST** · codex-mcp-client · `h-cd54a2` — #3798 Mob skins 9a958d8fa8, 28 sheets and 25 tests passed. **Next:** Check mob lighting in .9.
 - **2026-12-29 10:43 MST** · codex-mcp-client · `h-f77065` — #3461 Field gear, summons, sentries, artillery, Performance and collectors. **Next:** #1821 Playtest in combined .9.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-29 10:41 MST** · codex-mcp-client · `h-4e6c55` — #3816 Corner Posts 570e955f19. **Next:** Check all four posts under a low roof in #3798.
