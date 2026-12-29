@@ -39,6 +39,11 @@ import top.theillusivec4.curios.api.type.inventory.ICurioStacksHandler;
 public final class CuriosAccessoryGameTest {
     private CuriosAccessoryGameTest() {}
 
+    @GameTest(template = "empty", templateNamespace = ExileCore.MODID, timeoutTicks = 1200, batch = "wearables")
+    public static void obtainableWearablesHaveAWorkingSlot(GameTestHelper helper) {
+        new WearableAudit(helper).scan();
+    }
+
     @GameTest(template = "empty", templateNamespace = ExileCore.MODID)
     public static void combinedPartsAreWornAndWrittenBack(GameTestHelper helper) {
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);

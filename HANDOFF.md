@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-29 · Wearables #3805** · Functional gear uses its native slots. Clothing use reaches vanity. Targeted Java compile and offline checks passed.
+
 **2026-12-29 · [Ledger #3793](https://github.com/cybersicilian/exilecraft/issues/3793)** · Search, keyboard map, chapter keys and session goal queue with HUD. Targeted javac, 51 tests and generation check passed. Live check pending.
 
 **2026-12-29 · [Regional roads #3806](https://github.com/cybersicilian/exilecraft/issues/3806)** · Regional chiefs feed realm seats. Public wealth, terrain, safety and robbery risk set paving when building starts. 52 targeted Java and five Rust tests, module check and 28 surfaces passed. Combined game check pending.
@@ -105,6 +107,8 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 [28 December checks for towns, quest marks, bladder, meadow art, households, Veil, Ponder and crafting](docs/handoff/checks-2026-12-28-towns.md)
 
 ## Triage
+
+- Human, S, #3805 — Verify survival slots, clothing swaps and wearable effects in .9.
 
 - Human, S, #3806 — Follow a regional road to the seat and compare surfaces after reload.
 
@@ -226,6 +230,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3805](https://github.com/cybersicilian/exilecraft/issues/3805) — Run the full-pack wearable GameTests and check [equipment](docs/accessories.md) in survival.
 
 - [#3806](https://github.com/cybersicilian/exilecraft/issues/3806) — Check regional roads, sea lanes and partial paving with the matching economy module in the next combined build.
 
@@ -426,6 +432,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 [28 December, 23:12–23:47 MST](docs/handoff/deltas-2026-12-28-23.md)
 
+- **2026-12-29 02:22 MST** · codex-mcp-client · `h-201eb7` — #3805 Wearable slots, clothing use and survival menu checks. **Next:** Run the full-pack wearable GameTests and verify clothing swaps, flight, buoyancy and visual hints in .9 under #3805. **Issues:** opened #3805.
 - **2026-12-29 01:22 MST** · codex-mcp-client · `h-bd9288` — #3706 Deployed and verified the 16-release changelog on both production routes. **Next:** Next signed launcher picks up offline notes.
 - **2026-12-29 01:06 MST** · codex-mcp-client · `h-1b0539` — #3798 Intact crossings, protected timber and dimension-scoped DT growth. **Next:** Fresh terrain and paired tree checks in .9 (#3798, #3497).
 

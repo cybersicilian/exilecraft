@@ -1,15 +1,22 @@
 package com.cybersicilian.exile_core.accessory;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.inventory.ExileInventoryMenu;
+import com.cybersicilian.exile_core.vanity.ClothesItem;
+import com.cybersicilian.exile_core.vanity.Vanity;
 import java.util.List;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.level.GameType;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -24,6 +31,48 @@ public final class AccessoryGameTest {
     private static final ResourceLocation SECOND = AccessoryRegistry.id("combo/test_second");
 
     private AccessoryGameTest() {}
+
+    /** Every native exception must move to the equipment its own mod reads, even when the pool is unavailable. */
+    @GameTest(template = "empty")
+    public static void nativeWearablesShiftClickIntoTheirOwnEquipment(GameTestHelper helper) {
+        var player = helper.makeMockPlayer(GameType.SURVIVAL);
+        var inv = player.getInventory();
+        var menu = new ExileInventoryMenu(0, inv, List.of());
+        helper.assertFalse(ArmorSlots.accepts(new ItemStack(Items.STONE)), "ordinary blocks stay out of equipment");
+        var helmet = menu.slots.get(ExileInventoryMenu.ARMOR);
+        helper.assertTrue(helmet.mayPlace(new ItemStack(Items.ZOMBIE_HEAD)), "disguise heads fit the helmet slot");
+        helper.assertFalse(helmet.mayPlace(new ItemStack(Items.STONE)), "ordinary blocks stay out of the helmet slot");
+        var gear = BuiltInRegistries.ITEM.getTag(ArmorSlots.WORN_AS_ARMOR).orElseThrow();
+        for (var entry : gear) {
+            ItemStack stack = new ItemStack(entry);
+            var slot = player.getEquipmentSlotForItem(stack);
+            helper.assertTrue(slot.isArmor(), "no native equipment slot for " + entry);
+            inv.setItem(0, stack.copy());
+            menu.quickMoveStack(player, ExileInventoryMenu.HOTBAR);
+            helper.assertTrue(inv.getItem(0).isEmpty() && ItemStack.matches(player.getItemBySlot(slot), stack),
+                    "wear in " + slot + ": " + entry);
+            player.setItemSlot(slot, ItemStack.EMPTY);
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void usingClothesReachesTheirOwnWearAction(GameTestHelper helper) {
+        var player = helper.makeMockPlayer(GameType.SURVIVAL);
+        int checked = 0;
+        for (var entry : BuiltInRegistries.ITEM.getTag(Vanity.VANITY_ONLY).orElseThrow()) {
+            if (!(entry.value() instanceof ClothesItem garment)) continue;
+            ItemStack stack = new ItemStack(entry);
+            player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+            var event = new PlayerInteractEvent.RightClickItem(player, InteractionHand.MAIN_HAND);
+            ArmorSlots.use(event);
+            helper.assertTrue(!event.isCanceled() && Vanity.fits(garment.piece().place(), stack, player),
+                    "use must reach the garment's vanity place: " + entry);
+            checked++;
+        }
+        helper.assertTrue(checked > 0, "no clothes checked");
+        helper.succeed();
+    }
 
     private static CraftingInput grid(ItemStack... stacks) {
         return CraftingInput.of(2, 2, List.of(stacks));
