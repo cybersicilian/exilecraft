@@ -131,7 +131,7 @@ on sales and remembers when the shelves are bare. Dialogue keys live under `mess
 
 The first visit plays `exile/scenes/rhev_boul_intro.json` through `Scenes.playWhenSafe` once per player.
 The camera glides down the aisle. On beat three Rhev springs up behind the counter. The boss card freezes
-on **Rhev Boul, Aggressively Neutral**. A trader’s chirp breaks the silence and the camera pulls back to
+on **Rhev Boul, Purveyor of Odds and Untimely Ends**. A trader’s chirp breaks the silence and the camera pulls back to
 the shop. He goes straight into his sales pitch. No boss bar, combat phase or locked door.
 
 ## The Room

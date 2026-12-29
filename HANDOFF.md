@@ -68,7 +68,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [Emporium #3822](https://github.com/cybersicilian/exilecraft/issues/3822)** · Rhev runs the glass cases and Meatboy runs the Meat Lab. See docs/emporium.md for personal terms, the 112-page waiver, The Fine Print and flaw removal. Systema and account checks passed. Isolated screenshots use sample offers. Full-pack settlement awaits the release owner.
 
-**2026-12-29 · [Rhev’s Snap #2274](https://github.com/cybersicilian/exilecraft/issues/2274)** · `dd145d142f` adds the first-visit reveal and attacker-only death. Scoped javac and 24 offline tests passed. GameTest and play pending.
+**2026-12-29 · [Rhev’s Snap #2274](https://github.com/cybersicilian/exilecraft/issues/2274)** · `08a9e11ba8` fixes the reveal and adds the death burst. “Purveyor of Odds and Untimely Ends” fits the card. Scoped javac, 24 tests and an isolated 1080p game recording passed. The attacker was a stand-in.
 
 **2026-12-29 · [World Almanac #3737](https://github.com/cybersicilian/exilecraft/issues/3737)** · Map menus support right-click, long-press and Shift+F10. Only browser stars offer Rename Marker and Remove Marker with Undo. Run launcher/delivery/test_map_menu.mjs with Playwright and Chrome. Local Worker tests passed. Publication belongs to the website release.
 
@@ -318,7 +318,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 - [#3822](https://github.com/cybersicilian/exilecraft/issues/3822) — Verify Emporium exchanges, literacy, The Fine Print, lab payments and multiplayer with the full pack.
 
-- [#2274](https://github.com/cybersicilian/exilecraft/issues/2274) — Run `RhevSnapGameTest` on the next requested build. Check the counter pop, attacker-only death, grave outside the door and continued trade for witnesses.
+- [#2274](https://github.com/cybersicilian/exilecraft/issues/2274) — Run `RhevSnapGameTest` in the next requested build. Confirm the victim and witnesses see the burst, the grave stays accessible and witnesses can still trade.
 
 - [#3825](https://github.com/cybersicilian/exilecraft/issues/3825) — Check hand and powered counts, modded inputs, Ledger hints and remelting with workshopProfiles. See [Workshop Fabrication](docs/progression/DESIGN-CALLS.md#workshop-fabrication-3825).
 
@@ -519,6 +519,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 14:27 MST** · codex-mcp-client · `h-7a12dd` — Rhev Boul #2274. **Next:** On the next requested build run RhevSnapGameTest and verify both sides of a real multiplayer snap, grave and witness trade (#2274).
 - **2026-12-29 14:22 MST** · codex-mcp-client · `h-b45404` — Dusk item tooltips on local main f95e3c0128 (#3831). **Next:** Check actual gear, Alt links, mod components and narrow screens in the next authorized client build under #3831. **Issues:** opened #3831.
 - **2026-12-29 14:17 MST** · codex-mcp-client · `main` `3772cd7`→`082022a` (20 commits) · `h-b73031` — #3709 Verified subscriber census. **Next:** Resume private work/bus trial after queue clears. **Decided:** No loader change.
 - **2026-12-29 13:58 MST** · codex-mcp-client · `h-2a61b1` — Map Layers bc4586b27d (#3737). **Next:** Verify on #3798.

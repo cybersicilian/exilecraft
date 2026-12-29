@@ -8123,7 +8123,7 @@ randomly on occasion." Built in Exile Legends `emporium/`; [docs/emporium.md](..
 3. **Curios kept** (by card): Lawn Flamingo (draws his door), Disco Ball (townsfolk dance; their town's mood +5 next
    day), Kazoo (farm animals follow you for 30 s). The other thirteen proposed were declined.
 4. **An intro cutscene** (Ian: "rhev boul needs an intro cutscene"): once per player, first visit, boss-intro bars
-   and a name card, "Rhev Boul, Aggressively Neutral" (default: a Borderlands character card played for laughs).
+   and a name card, "Rhev Boul, Purveyor of Odds and Untimely Ends" (default: a Borderlands character card played for laughs).
 5. **Defaults where Ian skipped the cards:** coins only (no odd bargains); a blow gets you banned for 90
    days, he can't be hurt in his shop; first act 1; a 2% chance a door, ×4 within 32 blocks of a flamingo; markup ×3.
 6. **Aggressively Neutral** (2026-12-29). The boss reveal ends in a sale. Only an attacker gets the snap.
