@@ -1,0 +1,10 @@
+{
+ "title": "Prop Timing",
+ "section": "Measurements",
+ "edition": "BC27",
+ "slug": "field-log-prop-timing",
+ "intro": "",
+ "guide": 0,
+ "head": ["Walkthrough","Before the fall","Last clear tick","Due tick","Centre only","Whole patch","Test input"],
+ "rows": [["G263","No post",59,60,1,25,"Each number counts calls to drop gravel. Both outer-block choices were forced to their extremes."],["G263","Touches roof",59,60,0,0,"Each number counts calls to drop gravel. Both outer-block choices were forced to their extremes."],["G263","One block short",59,60,1,25,"Each number counts calls to drop gravel. Both outer-block choices were forced to their extremes."],["G263","Four blocks away",59,60,1,25,"Each number counts calls to drop gravel. Both outer-block choices were forced to their extremes."],["G263","Roof unloaded",59,60,0,0,"Each number counts calls to drop gravel. Both outer-block choices were forced to their extremes."]]
+}

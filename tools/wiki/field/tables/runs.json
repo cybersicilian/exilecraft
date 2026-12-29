@@ -1,0 +1,10 @@
+{
+ "title": "Runs",
+ "section": "Test Results",
+ "edition": "BC27",
+ "slug": "field-log-runs",
+ "intro": "Counts include repeated attempts across runs. For one result per case, see Cases.",
+ "guide": null,
+ "head": ["ID","Run state","Scope","Registered","Raw pass","Failed","No verdict","Outstanding","Load errors"],
+ "rows": [["10","✓ Finished","Alpha controls, initial 189 kits, mortar, CelesTech, kitchens, formed kiln, wire, sight and night lines.",13,13,0,0,0,0],["11","✓ Finished","Registry-linked suite and two extra controls. Dedicated test batteries enabled.",312,294,18,0,0,0],["14","✓ Finished","Isolated repeats, weather, pit kiln, shoreline and 191 revised kits. Dedicated test batteries enabled.",30,13,17,0,0,0],["7","△ Partial","First set of field actions. An oversized error overflowed the in-world test report after 90 results. All six recorded failures are retained.",151,84,6,61,61,0],["7B","× Startup","An async tick and Sable sublevel iteration failed in Deep Space before the first case. See. The checksum refers to the crash report.",0,0,0,0,0,0],["15","✓ Finished","Recipe selection, storage, traps, lock keys, settlement interactions and device controls.",54,47,7,0,0,0],["16","✓ Finished","Repeat failed boss, perk and crop checks. Crop failures retain their full list in the log and use a shorter in-world book to avoid its page limit.",6,2,4,0,0,0],["19","✓ Finished","Single-case controls for stew XP, campfire state, ammo storage and pelts. Extra comparisons cover wet salt, an invalid stump recipe, dye and the vise. Compare twelve five-tap rhythms at a loaded quern.",33,23,10,0,0,0]]
+}

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="42 154 876 556" width="876" height="556" role="img" aria-labelledby="map desc">
+<title id="map">Share Power and Liquid Resonance • Layout</title>
+<desc id="desc">BEHIND THE HOPPERS / VIEWED FROM THE FRONT · Pipe · Cu = Copper Block. A and B mark the hopper positions one block in front of the pipe ends. · Start with two separate, formed walls.</desc>
+<rect x="42" y="154" width="876" height="556" fill="#101721"/>
+<g font-family="Arial,Helvetica,sans-serif">
+<text x="58" y="193.6" font-size="25" font-weight="bold" fill="#F0C486">BEHIND THE HOPPERS    /    VIEWED FROM THE FRONT</text>
+<rect x="58" y="224" width="132" height="77" rx="2" fill="#344659"/>
+<text x="101" y="275" font-size="35" font-weight="bold" fill="#EDF1F7">Cu</text>
+<rect x="200" y="224" width="132" height="77" rx="2" fill="#344659"/>
+<text x="243" y="275" font-size="35" font-weight="bold" fill="#EDF1F7">Cu</text>
+<rect x="342" y="224" width="132" height="77" rx="2" fill="#344659"/>
+<text x="385" y="275" font-size="35" font-weight="bold" fill="#EDF1F7">Cu</text>
+<rect x="484" y="224" width="132" height="77" rx="2" fill="#344659"/>
+<text x="527" y="275" font-size="35" font-weight="bold" fill="#EDF1F7">Cu</text>
+<rect x="626" y="224" width="132" height="77" rx="2" fill="#344659"/>
+<text x="669" y="275" font-size="35" font-weight="bold" fill="#EDF1F7">Cu</text>
+<rect x="768" y="224" width="132" height="77" rx="2" fill="#344659"/>
+<text x="811" y="275" font-size="35" font-weight="bold" fill="#EDF1F7">Cu</text>
+<rect x="58" y="311" width="132" height="77" rx="2" fill="#344659"/>
+<text x="87" y="361" font-size="35" font-weight="bold" fill="#EDF1F7">Pipe</text>
+<rect x="200" y="311" width="132" height="77" rx="2" fill="#344659"/>
+<text x="229" y="361" font-size="35" font-weight="bold" fill="#EDF1F7">Pipe</text>
+<rect x="342" y="311" width="132" height="77" rx="2" fill="#344659"/>
+<text x="371" y="361" font-size="35" font-weight="bold" fill="#EDF1F7">Pipe</text>
+<rect x="484" y="311" width="132" height="77" rx="2" fill="#344659"/>
+<text x="513" y="361" font-size="35" font-weight="bold" fill="#EDF1F7">Pipe</text>
+<rect x="626" y="311" width="132" height="77" rx="2" fill="#344659"/>
+<text x="655" y="361" font-size="35" font-weight="bold" fill="#EDF1F7">Pipe</text>
+<rect x="768" y="311" width="132" height="77" rx="2" fill="#344659"/>
+<text x="797" y="361" font-size="35" font-weight="bold" fill="#EDF1F7">Pipe</text>
+<rect x="58" y="398" width="132" height="77" rx="2" fill="#F0C486"/>
+<text x="111" y="449" font-size="35" font-weight="bold" fill="#11161F">A</text>
+<rect x="768" y="398" width="132" height="77" rx="2" fill="#F0C486"/>
+<text x="821" y="449" font-size="35" font-weight="bold" fill="#11161F">B</text>
+<text x="58" y="547.2" font-size="31" fill="#EDF1F7">Cu = Copper Block. A and B mark the hopper positions one</text>
+<text x="58" y="584.4" font-size="31" fill="#EDF1F7">block in front of the pipe ends.</text>
+<text x="58" y="686.4" font-size="28" font-weight="bold" fill="#80D7DE">Start with two separate, formed walls.</text>
+</g></svg>

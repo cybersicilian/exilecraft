@@ -1,0 +1,10 @@
+{
+ "title": "Lens Signals",
+ "section": "Measurements",
+ "edition": "BC27",
+ "slug": "field-log-lens-signals",
+ "intro": "",
+ "guide": 0,
+ "head": ["Walkthrough","Check","Observation","Count","Inputs in group"],
+ "rows": [["G275","Lens COMMON","0",8,16],["G275","Lens COMMON","3",8,16],["G275","Lens EPIC","0",8,16],["G275","Lens EPIC","12",8,16],["G275","Lens RARE","0",8,16],["G275","Lens RARE","9",8,16],["G275","Lens UNCOMMON","0",8,16],["G275","Lens UNCOMMON","6",8,16],["G275","Lens dark wisps","0",32,514],["G275","Lens dark wisps","1",32,514],["G275","Lens dark wisps","10",32,514],["G275","Lens dark wisps","11",32,514],["G275","Lens dark wisps","12",130,514],["G275","Lens dark wisps","2",32,514],["G275","Lens dark wisps","3",32,514],["G275","Lens dark wisps","4",32,514],["G275","Lens dark wisps","5",32,514],["G275","Lens dark wisps","6",32,514],["G275","Lens dark wisps","7",32,514],["G275","Lens dark wisps","8",32,514],["G275","Lens dark wisps","9",32,514]]
+}

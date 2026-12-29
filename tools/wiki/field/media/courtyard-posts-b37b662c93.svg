@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="1094 195 788 443" width="788" height="443" role="img" aria-labelledby="map desc">
+<title id="map">Courtyard Posts</title>
+<desc id="desc">Spruce log · Glass · 4 spruce logs · 3 glass · 7 blocks · Dots stay empty.</desc>
+<rect x="1094" y="195" width="788" height="443" fill="#101721"/>
+<defs>
+<symbol id="ib153bde175" viewBox="0 0 100 100"><image width="100" height="100" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQBAMAAADt3eJSAAAAGFBMVEWIZTmCYTp6WjRwUi5hSy5aRCRVOh9EMyEXc0ARAAAAfklEQVR42iWOsQ7CMAwFDQMzTqOwgmXSOW1+ADfsLIg5lXDmIsH346o3Pel00oP2bvrSn8KCzu0veIL6LHkcywHqY4cOfYD5RkYXYUk8ZfE9zHIlEjaVmGXo4jbER/gkJhq4t4rv06bI8GvuEI+W15yLEaAiuTNhgKbrja/+AYvgGsIjV9AXAAAAAElFTkSuQmCC"/></symbol>
+<symbol id="icb89c706dc" viewBox="0 0 100 100"><image width="100" height="100" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAWklEQVQ4y2O48Orlf3Lxigs3/zOAGA0NDQzkYKwGkGJg9brtqAaQ6hoUA0DOIdULGC4gFXcfPEuZAQPvguFiADnxD7OULBcgqyfbBSiZCUSAMMg0GE0MhukDAIj/+eJKhLbdAAAAAElFTkSuQmCC"/></symbol>
+</defs>
+<g font-family="Arial,Helvetica,sans-serif">
+<rect x="1110" y="211" width="78" height="78" rx="2" fill="#344659"/>
+<use x="1117" y="218" width="64" height="64" href="#ib153bde175"/>
+<rect x="1193" y="211" width="78" height="78" rx="2" fill="#344659"/>
+<use x="1200" y="218" width="64" height="64" href="#icb89c706dc"/>
+<rect x="1276" y="211" width="78" height="78" rx="2" fill="#344659"/>
+<use x="1283" y="218" width="64" height="64" href="#icb89c706dc"/>
+<rect x="1359" y="211" width="78" height="78" rx="2" fill="#344659"/>
+<use x="1366" y="218" width="64" height="64" href="#icb89c706dc"/>
+<rect x="1442" y="211" width="78" height="78" rx="2" fill="#344659"/>
+<use x="1449" y="218" width="64" height="64" href="#ib153bde175"/>
+<rect x="1110" y="294" width="78" height="78" rx="2" fill="#344659"/>
+<ellipse cx="1150" cy="334" rx="6" ry="6" fill="#EDF1F7"/>
+<rect x="1193" y="294" width="78" height="78" rx="2" fill="#344659"/>
+<ellipse cx="1233" cy="334" rx="6" ry="6" fill="#EDF1F7"/>
+<rect x="1276" y="294" width="78" height="78" rx="2" fill="#344659"/>
+<ellipse cx="1316" cy="334" rx="6" ry="6" fill="#EDF1F7"/>
+<rect x="1359" y="294" width="78" height="78" rx="2" fill="#344659"/>
+<ellipse cx="1399" cy="334" rx="6" ry="6" fill="#EDF1F7"/>
+<rect x="1442" y="294" width="78" height="78" rx="2" fill="#344659"/>
+<ellipse cx="1482" cy="334" rx="6" ry="6" fill="#EDF1F7"/>
+<rect x="1110" y="377" width="78" height="78" rx="2" fill="#344659"/>
+<ellipse cx="1150" cy="417" rx="6" ry="6" fill="#EDF1F7"/>
+<rect x="1193" y="377" width="78" height="78" rx="2" fill="#344659"/>
+<ellipse cx="1233" cy="417" rx="6" ry="6" fill="#EDF1F7"/>
+<rect x="1276" y="377" width="78" height="78" rx="2" fill="#344659"/>
+<ellipse cx="1316" cy="417" rx="6" ry="6" fill="#EDF1F7"/>
+<rect x="1359" y="377" width="78" height="78" rx="2" fill="#344659"/>
+<ellipse cx="1399" cy="417" rx="6" ry="6" fill="#EDF1F7"/>
+<rect x="1442" y="377" width="78" height="78" rx="2" fill="#344659"/>
+<ellipse cx="1482" cy="417" rx="6" ry="6" fill="#EDF1F7"/>
+<rect x="1110" y="460" width="78" height="78" rx="2" fill="#344659"/>
+<ellipse cx="1150" cy="500" rx="6" ry="6" fill="#EDF1F7"/>
+<rect x="1193" y="460" width="78" height="78" rx="2" fill="#344659"/>
+<ellipse cx="1233" cy="500" rx="6" ry="6" fill="#EDF1F7"/>
+<rect x="1276" y="460" width="78" height="78" rx="2" fill="#344659"/>
+<ellipse cx="1316" cy="500" rx="6" ry="6" fill="#EDF1F7"/>
+<rect x="1359" y="460" width="78" height="78" rx="2" fill="#344659"/>
+<ellipse cx="1399" cy="500" rx="6" ry="6" fill="#EDF1F7"/>
+<rect x="1442" y="460" width="78" height="78" rx="2" fill="#344659"/>
+<ellipse cx="1482" cy="500" rx="6" ry="6" fill="#EDF1F7"/>
+<rect x="1110" y="543" width="78" height="78" rx="2" fill="#344659"/>
+<use x="1117" y="550" width="64" height="64" href="#ib153bde175"/>
+<rect x="1193" y="543" width="78" height="78" rx="2" fill="#344659"/>
+<ellipse cx="1233" cy="583" rx="6" ry="6" fill="#EDF1F7"/>
+<rect x="1276" y="543" width="78" height="78" rx="2" fill="#344659"/>
+<ellipse cx="1316" cy="583" rx="6" ry="6" fill="#EDF1F7"/>
+<rect x="1359" y="543" width="78" height="78" rx="2" fill="#344659"/>
+<ellipse cx="1399" cy="583" rx="6" ry="6" fill="#EDF1F7"/>
+<rect x="1442" y="543" width="78" height="78" rx="2" fill="#344659"/>
+<use x="1449" y="550" width="64" height="64" href="#ib153bde175"/>
+<use x="1552" y="265" width="65" height="65" href="#ib153bde175"/>
+<text x="1636" y="305.3" font-size="30" font-weight="bold" fill="#EDF1F7">4 spruce logs</text>
+<use x="1552" y="373" width="65" height="65" href="#icb89c706dc"/>
+<text x="1636" y="413.3" font-size="30" font-weight="bold" fill="#EDF1F7">3 glass</text>
+<text x="1552" y="535.9" font-size="37" font-weight="bold" fill="#F0C486">7 blocks</text>
+<text x="1552" y="585.4" font-size="28" fill="#EDF1F7">Dots stay empty.</text>
+</g></svg>

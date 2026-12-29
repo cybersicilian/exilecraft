@@ -1,0 +1,10 @@
+{
+ "title": "Gilded Animals",
+ "section": "Measurements",
+ "edition": "BC27",
+ "slug": "field-log-gilded-animals",
+ "intro": "",
+ "guide": 0,
+ "head": ["Walkthrough","Check","Observation","Count","Inputs in group"],
+ "rows": [["G267","Brush ineligible","nothing",192,192],["G267","Brush other animal","one gilt",32,32],["G267","Brush other player","nothing",10,16],["G267","Brush other player","one gilt",6,16],["G267","Brush same pair","nothing",10,16],["G267","Brush same pair","one gilt",6,16]]
+}

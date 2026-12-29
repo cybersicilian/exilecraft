@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="42 154 876 574" width="876" height="574" role="img" aria-labelledby="map desc">
+<title id="map">Fit a Service Cap • Layout</title>
+<desc id="desc">BRASS CORE / ACCEPTED EFFECTS · Top block · Effect · Encased Fan · +20% work rate · Brass Casing · +1 job · Copper Grate · +15% work per unit · Millstone · +10 recovery points · Fluid Tank · +20% wet work rate · Item Vault · +25% capacity</desc>
+<rect x="42" y="154" width="876" height="574" fill="#101721"/>
+<g font-family="Arial,Helvetica,sans-serif">
+<text x="58" y="193.6" font-size="25" font-weight="bold" fill="#F0C486">BRASS CORE    /    ACCEPTED EFFECTS</text>
+<rect x="58" y="225" width="416" height="61" rx="2" fill="#344659"/>
+<text x="198" y="265.3" font-size="29" font-weight="bold" fill="#80D7DE">Top block</text>
+<rect x="484" y="225" width="416" height="61" rx="2" fill="#344659"/>
+<text x="652" y="265.3" font-size="29" font-weight="bold" fill="#80D7DE">Effect</text>
+<rect x="58" y="296" width="416" height="61" rx="2" fill="#344659"/>
+<text x="177" y="336.3" font-size="29" font-weight="bold" fill="#EDF1F7">Encased Fan</text>
+<rect x="484" y="296" width="416" height="61" rx="2" fill="#344659"/>
+<text x="586" y="336.3" font-size="29" font-weight="bold" fill="#EDF1F7">+20% work rate</text>
+<rect x="58" y="367" width="416" height="61" rx="2" fill="#344659"/>
+<text x="173" y="407.3" font-size="29" font-weight="bold" fill="#EDF1F7">Brass Casing</text>
+<rect x="484" y="367" width="416" height="61" rx="2" fill="#344659"/>
+<text x="650" y="407.3" font-size="29" font-weight="bold" fill="#EDF1F7">+1 job</text>
+<rect x="58" y="438" width="416" height="61" rx="2" fill="#344659"/>
+<text x="173" y="478.3" font-size="29" font-weight="bold" fill="#EDF1F7">Copper Grate</text>
+<rect x="484" y="438" width="416" height="61" rx="2" fill="#344659"/>
+<text x="559" y="478.3" font-size="29" font-weight="bold" fill="#EDF1F7">+15% work per unit</text>
+<rect x="58" y="508" width="416" height="61" rx="2" fill="#344659"/>
+<text x="203" y="548.3" font-size="29" font-weight="bold" fill="#EDF1F7">Millstone</text>
+<rect x="484" y="508" width="416" height="61" rx="2" fill="#344659"/>
+<text x="555" y="548.3" font-size="29" font-weight="bold" fill="#EDF1F7">+10 recovery points</text>
+<rect x="58" y="579" width="416" height="61" rx="2" fill="#344659"/>
+<text x="194" y="619.3" font-size="29" font-weight="bold" fill="#EDF1F7">Fluid Tank</text>
+<rect x="484" y="579" width="416" height="61" rx="2" fill="#344659"/>
+<text x="558" y="619.3" font-size="29" font-weight="bold" fill="#EDF1F7">+20% wet work rate</text>
+<rect x="58" y="650" width="416" height="61" rx="2" fill="#344659"/>
+<text x="197" y="690.3" font-size="29" font-weight="bold" fill="#EDF1F7">Item Vault</text>
+<rect x="484" y="650" width="416" height="61" rx="2" fill="#344659"/>
+<text x="592" y="690.3" font-size="29" font-weight="bold" fill="#EDF1F7">+25% capacity</text>
+</g></svg>

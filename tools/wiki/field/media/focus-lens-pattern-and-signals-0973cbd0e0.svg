@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="64 250 828 628" width="828" height="628" role="img" aria-labelledby="map desc">
+<title id="map">Focus Lens • Pattern and Signals</title>
+<desc id="desc">Use a colourless glass pane. Leave all four corners open. RECIPE / VIEW FROM ABOVE G G / Clear pane →</desc>
+<rect x="64" y="250" width="828" height="628" fill="#101721"/>
+<defs>
+<symbol id="iaa27417662" viewBox="0 0 100 100"><image width="100" height="100" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQBAMAAADt3eJSAAAAHlBMVEUAAAD//vX/+cf/65T7zGjToVW1eEmZWj12Ri1gLyQUxjy7AAAAAXRSTlMAQObYZgAAAFdJREFUeNpjwAHKIRR7uUsDmFvibOIBol2MjY2BQuzKxsZGym4TGNgdjZVUysuADBch94oOECPErKMDzAg1B9IzGRg4S93bM2eCjJlePnMC2FzOmTjsBQARsxcnxDikvwAAAABJRU5ErkJggg=="/></symbol>
+<symbol id="i2b5a6b7202" viewBox="0 0 100 100"><image width="100" height="100" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAT0lEQVQ4y2NgGAjg4uICxmRr9jQT/a8hx/2fbM2d6eqkG0AVzRl+cqM2EwvIthmmGWbztGnTGExNTcmzGaSZJAPQnQ3SSJLtII1k+ZlSAAChYkrlEehYfgAAAABJRU5ErkJggg=="/></symbol>
+<symbol id="iddf0ff4015" viewBox="0 0 100 100"><image width="100" height="100" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABeElEQVR4nGNkwAO8tDj+o4ttu/aDEZ8eFM2frleB8e/3O/4/2uEKxuiGMuHSvGJtEUPNdhWG4yw5DCmzXzPUXopjOLbjOsOMPlsUlzFh0wxSlLtZk8HayoLBUEaUoTs3Aiy3XaqdoXinFQNBFxTvtGLQVpRgcNRXZbj/+iMYw4CplQ1DfZYK3BUsDATAtBXbUfhX779gOP08mIGBoZMBrwFX779gKJ28AkUsKtCZ4cPbDwxHj/1muIPPC73uxxj4WX6jiIHCQYCdjeHh46cMJVrL4eIs6JrXHD7C8OZ0JcPzxw/B/JDwcDANCoelazaBxQ/sPAxPDyzImkEBw8r0hkFA3hTsChDoOSYPpo+CXJYoxfD85HKGjJ0MuF1wbmkJw/07H8DsRbveMMS5XYfL+Vu/wUiNLMi2g6IHpBmkEaHwzX+CydhLi+P/ySk6/6u8BDCSKiHABNIACjiYs0kF4Gjc1BzAoKgiwHDhwQ/icxsyALmCVKfDAABToaYx6NOzCwAAAABJRU5ErkJggg=="/></symbol>
+</defs>
+<g font-family="Arial,Helvetica,sans-serif">
+<text x="80" y="295.2" font-size="31" font-weight="bold" fill="#F0C486">RECIPE    /    VIEW FROM ABOVE</text>
+<rect x="84" y="333" width="146" height="146" rx="2" fill="#344659"/>
+<rect x="238" y="333" width="146" height="146" rx="2" fill="#F0C486"/>
+<use x="247" y="342" width="128" height="128" href="#iaa27417662"/>
+<rect x="392" y="333" width="146" height="146" rx="2" fill="#344659"/>
+<rect x="84" y="487" width="146" height="146" rx="2" fill="#F0C486"/>
+<use x="93" y="496" width="128" height="128" href="#iaa27417662"/>
+<rect x="238" y="487" width="146" height="146" rx="2" fill="#EDF1F7"/>
+<text x="291" y="577.1" font-size="51" font-weight="bold" fill="#11161F">G</text>
+<rect x="392" y="487" width="146" height="146" rx="2" fill="#F0C486"/>
+<use x="401" y="496" width="128" height="128" href="#iaa27417662"/>
+<rect x="84" y="641" width="146" height="146" rx="2" fill="#344659"/>
+<rect x="238" y="641" width="146" height="146" rx="2" fill="#F0C486"/>
+<use x="247" y="650" width="128" height="128" href="#i2b5a6b7202"/>
+<rect x="392" y="641" width="146" height="146" rx="2" fill="#344659"/>
+<text x="94" y="853.2" font-size="32" font-weight="bold" fill="#80D7DE">G   /   Clear pane</text>
+<text x="582" y="561.1" font-size="68" font-weight="bold" fill="#80D7DE">→</text>
+<use x="711" y="466" width="164" height="164" href="#iddf0ff4015"/>
+</g></svg>

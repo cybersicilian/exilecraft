@@ -64,9 +64,18 @@ function start(host) {
 function library() {
   return `<section id="wiki"><h2>${icon("wiki")}Starfall Wiki</h2>
     <form role="search" method="get" action="${wiki}search.html">
-      <input type="search" name="q" aria-label="Search the Starfall Wiki" placeholder="Search items, recipes, mobs…" required>
+      <input type="search" name="q" aria-label="Search the Starfall Wiki" placeholder="Search the wiki…" required>
       <button aria-label="Search wiki">${icon("search")}</button>
     </form>
+    <a class="map" href="${wiki}field-guide.html">${icon("wiki")}Exilecraft Field Guide ${icon("arrow")}</a>
+    <div class="field-sections">
+      <a href="${wiki}field-controls.html">Controls</a>
+      <a href="${wiki}field-section-camp.html">First Tools</a>
+      <a href="${wiki}field-section-kitchen.html">Cooking</a>
+      <a href="${wiki}field-section-machines.html">Hand Machines</a>
+      <a href="${wiki}field-section-rites.html">Rites</a>
+      <a href="${wiki}field-trials.html">Trial Notes</a>
+    </div>
     <a class="map" href="${wiki}advancements.html">${icon("steps")}Advancement map ${icon("arrow")}</a>
     <div class="guides">${guides.map(([slug,title,mark])=>
       `<a href="${wiki}guide-${slug}.html">${icon(mark)}${title}</a>`).join("")}</div>
@@ -236,6 +245,9 @@ dt:last-of-type,dd:last-child{border:0;padding-bottom:0}
 .map{display:flex;align-items:center;gap:11px;padding:13px;margin-bottom:10px;color:var(--gold);
   background:linear-gradient(115deg,#312b23,#1b2532);border:1px solid #715b3d;border-radius:7px;font-weight:650}
 .map:hover{border-color:var(--gold)}
+.field-sections{display:flex;gap:4px 18px;flex-wrap:wrap;margin:0 0 14px;padding:0 3px}
+.field-sections a{font-size:15px;min-height:34px;color:var(--sky);font-weight:600}
+.field-sections a:hover{text-decoration:underline;text-underline-offset:4px}
 .map svg:last-child{margin-left:auto;width:17px}
 form{margin:24px 0 16px;background:#091522;border:1px solid #405b72;border-radius:7px;gap:0}
 form:focus-within{outline:2px solid var(--sky)}

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="63 253 934 616" width="934" height="616" role="img" aria-labelledby="map desc">
+<title id="map">Charcoal • Seal the Mound</title>
+<desc id="desc">Here is a cut through a row of three logs. The firepit sits above the middle log. CUTAWAY / AFTER LIGHTING ↓</desc>
+<rect x="63" y="253" width="934" height="616" fill="#101721"/>
+<defs>
+<symbol id="i1f0f0e619e" viewBox="0 0 100 100"><image width="100" height="100" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQBAMAAADt3eJSAAAAFVBMVEW5hVyHh4eWbEpsbGx0WER5VTpZPSnqDkA3AAAAbklEQVR42hXLwQnDQAwEwOVA7uDyNgq6AtJD/mLD6m0Muv5LCJ7/YES6OhNsvjLGhpXJtA1vW+nMQJy31o+Ncu4uJUwzDSQE13I5giyGGuxqCQTTxnX4RPDkJ+5ChZskgPp6HemIqwp8+ojp8voDZ2EdYwBe7AYAAAAASUVORK5CYII="/></symbol>
+<symbol id="i9283c0e731" viewBox="0 0 100 100"><image width="100" height="100" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAM1BMVEUAAAD+/vv566vvzVbfohvCnWK4lF+fhE2YeEnJbAOWdEGRcUJ0WjaxPwBfSitMPSY2Kxv8xuXJAAAAAXRSTlMAQObYZgAAAGJJREFUeNp1j0sOgDAIBe1XsbzS+5/WQjSRGtlMZvI2bL+H1bEUIvh99gWUM8F5Su+iHmd5XEA5hkSQ20stFAJNDHMpe0WImBhapNd6duamsMBdhFszWDgO5qldVxqGu+/XF9Q9BR3Tq8mHAAAAAElFTkSuQmCC"/></symbol>
+<symbol id="i62f38b25ae" viewBox="0 0 100 100"><image width="100" height="100" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQBAMAAADt3eJSAAAAG1BMVEXCnWK4lF+vj1WfhE2WdEF+Yjd0WjZfSitMPSYsJcj4AAAAf0lEQVR42hXJsQ3CMBAF0H/OFxGNfZHoI8gqzMIMjMFCVGwAdQCxgO8EHZKP8NrHY0vhRY3rk8BG62n7aoHpQnzPKtEpxbcAXFksjZ6vQh8+D2StRA0pVjfEQvECFYinqtD0PbX6L2szIGCBBYJLdTsFcCPm4Z5TXbE/SHgp/gPG/zIQFSN2ggAAAABJRU5ErkJggg=="/></symbol>
+</defs>
+<g font-family="Arial,Helvetica,sans-serif">
+<text x="79" y="297.3" font-size="30" font-weight="bold" fill="#80D7DE">CUTAWAY    /    AFTER LIGHTING</text>
+<rect x="245" y="366" width="158" height="158" rx="2" fill="#344659"/>
+<use x="254" y="375" width="140" height="140" href="#i1f0f0e619e"/>
+<rect x="409" y="366" width="158" height="158" rx="2" fill="#F0C486"/>
+<use x="418" y="375" width="140" height="140" href="#i9283c0e731"/>
+<rect x="573" y="366" width="158" height="158" rx="2" fill="#344659"/>
+<use x="582" y="375" width="140" height="140" href="#i1f0f0e619e"/>
+<rect x="81" y="530" width="158" height="158" rx="2" fill="#344659"/>
+<use x="90" y="539" width="140" height="140" href="#i1f0f0e619e"/>
+<rect x="245" y="530" width="158" height="158" rx="2" fill="#344659"/>
+<use x="254" y="539" width="140" height="140" href="#i62f38b25ae"/>
+<rect x="409" y="530" width="158" height="158" rx="2" fill="#344659"/>
+<use x="418" y="539" width="140" height="140" href="#i62f38b25ae"/>
+<rect x="573" y="530" width="158" height="158" rx="2" fill="#344659"/>
+<use x="582" y="539" width="140" height="140" href="#i62f38b25ae"/>
+<rect x="737" y="530" width="158" height="158" rx="2" fill="#344659"/>
+<use x="746" y="539" width="140" height="140" href="#i1f0f0e619e"/>
+<rect x="81" y="694" width="158" height="158" rx="2" fill="#344659"/>
+<use x="90" y="703" width="140" height="140" href="#i1f0f0e619e"/>
+<rect x="245" y="694" width="158" height="158" rx="2" fill="#344659"/>
+<use x="254" y="703" width="140" height="140" href="#i1f0f0e619e"/>
+<rect x="409" y="694" width="158" height="158" rx="2" fill="#344659"/>
+<use x="418" y="703" width="140" height="140" href="#i1f0f0e619e"/>
+<rect x="573" y="694" width="158" height="158" rx="2" fill="#344659"/>
+<use x="582" y="703" width="140" height="140" href="#i1f0f0e619e"/>
+<rect x="737" y="694" width="158" height="158" rx="2" fill="#344659"/>
+<use x="746" y="703" width="140" height="140" href="#i1f0f0e619e"/>
+<text x="455" y="348.3" font-size="65" font-weight="bold" fill="#F0C486">↓</text>
+</g></svg>

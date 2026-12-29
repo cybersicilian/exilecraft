@@ -1,0 +1,10 @@
+{
+ "title": "Reach Travel",
+ "section": "Measurements",
+ "edition": "BC27",
+ "slug": "field-log-reach-travel",
+ "intro": "",
+ "guide": 0,
+ "head": ["Walkthrough","Check","Observation","Count","Inputs in group"],
+ "rows": [["G192","Crossing","ignored",550,600],["G192","Crossing","kept charge",12,600],["G192","Crossing","low power",10,600],["G192","Crossing","missing rift",25,600],["G192","Crossing","spent one",3,600],["G192","Five sample cells","no",3120,3125],["G192","Five sample cells","yes",5,3125],["G193","Marker uses","ignored",320,336],["G193","Marker uses","recovery hint",3,336],["G193","Marker uses","retained",8,336],["G193","Marker uses","returned",5,336],["G193","Return crouched","returned",75,245],["G193","Return crouched","target saved",170,245],["G193","Return upright","returned",1,245],["G193","Return upright","target saved",244,245],["G193","Unsafe footing","refused",45,45]]
+}

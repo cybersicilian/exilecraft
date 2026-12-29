@@ -1,0 +1,10 @@
+{
+ "title": "Catalytic Plant",
+ "section": "Workshop Reference",
+ "edition": "Nightly .8",
+ "slug": "field-log-catalytic-plant",
+ "intro": "",
+ "guide": 0,
+ "head": ["Walkthrough","Unlock","Feed","Units","Companion","Energy (FE)","Liquid (mB)","Cycle (s)","Output","Output unit"],
+ "rows": [["E139","Act 7 and Wither","Charcoal",16,"Empty",1200000,8000,60.0,1,"items"],["E140","Act 7 and Wither","Steel Ingot",8,"Nether Star",64000,1000,10.0,8,"items"],["E141","Act 7 and Warden","Starglass Shard",4,"Empty",24000,500,6.0,4,"items"],["E142","Act 7","Glass",4,"Empty",16000,500,5.0,4,"items"],["E143","Act 7 and Foundry Keeper","Steel Ingot",4,"Empty",48000,500,8.0,4,"items"],["E144","Act 7 and Slag Regent","Cobalt Ingot",4,"Regent's Ember",48000,500,8.0,4,"items"],["E145","Act 7 and Hundredcar","Steel Ingot",4,"Empty",48000,500,8.0,4,"items"],["E146","Act 7 and Tolling Ring","Glass",2,"Empty",24000,500,6.0,2,"items"],["E147","Act 7","Raw Cobalt",1,"Empty",80000,1000,10.0,4,"items"],["E148","Act 7","Nickel Concentrate",1,"Empty",40000,500,8.0,4,"items"],["E149","Act 7","Netherite Scrap",2,"Empty",480000,4000,30.0,1,"items"],["E150","Act 7","Cobblestone",8,"Empty",12000,250,5.0,8,"items"],["E151","Act 7","Nickel Ingot",1,"Empty",16000,250,5.0,2,"items"],["E152","Act 7","Glass",4,"Empty",32000,500,8.0,2,"items"],["E153","Act 7","Charcoal",8,"Empty",40000,250,10.0,1000,"mB"]]
+}

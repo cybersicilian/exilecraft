@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="72 263 1791 518" width="1791" height="518" role="img" aria-labelledby="map desc">
+<title id="map">Irrigation • Soil Level</title>
+<desc id="desc">Set the vessel in the ground. Compare the top view with a slice through the soil. TOP VIEW / OLLA SIDE VIEW / OLLA ← Soil SIDE VIEW / DRIP LINE ← Soil</desc>
+<rect x="72" y="263" width="1791" height="518" fill="#101721"/>
+<defs>
+<symbol id="i3239486bef" viewBox="0 0 100 100"><image width="100" height="100" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAVUlEQVR42mNgGAXYwSOB/ySJo4PMDRb/STYcGeg58/zHZzheC9BtACl2KVL5j2w4PgvgBqyB2kJYAw7biNaE7ncMjUheArkqH8k7JLmIZO+QpWFoAgAY9DgM7ldwswAAAABJRU5ErkJggg=="/></symbol>
+<symbol id="ib11440e0cc" viewBox="0 0 100 100"><image width="100" height="100" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACY0lEQVR4nFVTXUiTYRR+PhuDaejUfWvZ2DJsuZGp1UWFEC3qpsSbEOrGfm7sly7XTRLYRdRdP4oXUheFDGH9QNDFsoKmFCmZuFhpOtb+vv2GbSDB4pz5vtMDH+953/c8z3nO+52j9Lk7SlizOyOX4H36DK98EXGEmr8FnO07AHuXFZHwb4w/XuC4z4E37CtEYLds5uDl+Ar2HTbCtqkB0/NJ3kczK2hqKN+TT5YoZmDfVotOi7VMQBf9/ecxPDyK9UZAukvkCthirOazgy4L9rrM8L1d5L0y8+5ayTcyLbNxhlwB9+8NQFVVaJomCUcfDUlFpJowilBARiqczlb2jfUmXn+EghuIhD84eLes4FhHS4kyjj15IDNRQCqVhsnUKEGCMJdNyfuXXi+q6PDihdN8SJ8IFGChhoD0kb/T4WTwzGKyomDAc4WDqYT12YQv9u8/fEQ0lsSL13507jBDRw8SjJTl2FrbODCppXk1q41yTyCyqcCkJKS3U8Qjdqt6hLMFjC3lZcC53pO8hr9/g392mf399Qa01Onx9Z+O/4ZCJYiOc2834khPuyRILSUqDxstE9/2L8C8tVKWTjQLgdvaLQgGQohrRRlAqn7mV/HrTwHNteVmSsZSuHXVzd2qIzB1F7SMzGJRDXAecrACSzQPm1ZEOKtnIrKeo7sRKzXjeWAKVZdP7eHD3qHrmIMBepcdalMdKyFCUkMqyGioCMyPOeHn9q56OD4L0y4djp/wcGuSrInoKpN9CqUZ3O25gWqHFV+iNZicj2+YFeXmmS45zmJIRL+L8ohY/DYud21yaf0PXnhDb7iPdiMAAAAASUVORK5CYII="/></symbol>
+<symbol id="i9ed5d3338d" viewBox="0 0 100 100"><image width="100" height="100" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQBAMAAADt3eJSAAAAFVBMVEUAAADcu2XNsVmmlVONdz1/ajNWUTi//tJYAAAAAXRSTlMAQObYZgAAAGZJREFUeNpjAAMHBghINYCwEoJdGVjAAk7OwWChEBUTE7CUiYiKihuIYSTs5JIApFkNjZyMw4AMZkVhlTCQSJigCZhmTU0OSwlgYGALMktLYEsDCiirJTCAAItpGAOEkQZlsDFAZABzGQ//xG79GgAAAABJRU5ErkJggg=="/></symbol>
+<symbol id="i324fa08c75" viewBox="0 0 100 100"><image width="100" height="100" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQBAMAAADt3eJSAAAAElBMVEW5hVyWbEpvb295VTpVVVVZPSkCnTJpAAAAY0lEQVR42hWNywlDQQwDJV4DEsYFpIMYZytIBYvTfy3Bt2HQBz5tnwKYIccVlGXEJXBajAb4mUKM4BnrrIlbrxNaUGQ9QJaf3VG2uMAesq/gbwBbX834ecNStqH9ySLUY543/yKGDoz2kIOvAAAAAElFTkSuQmCC"/></symbol>
+<symbol id="i1f0f0e619e" viewBox="0 0 100 100"><image width="100" height="100" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQBAMAAADt3eJSAAAAFVBMVEW5hVyHh4eWbEpsbGx0WER5VTpZPSnqDkA3AAAAbklEQVR42hXLwQnDQAwEwOVA7uDyNgq6AtJD/mLD6m0Muv5LCJ7/YES6OhNsvjLGhpXJtA1vW+nMQJy31o+Ncu4uJUwzDSQE13I5giyGGuxqCQTTxnX4RPDkJ+5ChZskgPp6HemIqwp8+ojp8voDZ2EdYwBe7AYAAAAASUVORK5CYII="/></symbol>
+<symbol id="i2d2a02d836" viewBox="0 0 100 100"><image width="100" height="100" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACFUlEQVR4nF1TTUhUURT+3mtMjBfKNM4MIhpPIXTxHAUhIRFHBAkCJ2blxhbhxk17YRZSm3AhUTvxZy/kLgkVbKGCqCVom5xwSJkZbZjBIUPLF9+p83j2wXvn3HO/83PPPddYeP7YxT+8md/FaNIRfXs/j8NsGYm4jbcraTRGLbGH7gXw5WsRpQzEZtKJ5NTUBl5OPvScF9bSnvNxoYzESAc6ByLo7nHEeecoIxyjP9bsMuuNBkOcNxdzXmYGJdrtsMjkkyaMpdZlvZPOizRSQw/cjtawZF3fzwqxLmhhefcQQasKkZpbsiZo63MaRdcjmerMckhkNSy5pf6OOCuYkQHpyOqYjJ8xHI+53FTy52/fRTKAIlf8IdLPYSX0C/DnJ9JRS2YlJE8kHLw7KMnav1con8N4NdjmXSMRrq1B/qQoevb0TGQ0dBuf0qdos0P4H4YdtNwLswKx6oAYPpZ+XdNZUeVZCZnfFZLx9bNe6dn0+z3cvLqE4dytc/V8PAJJbJZK2v19UQ7B/YDesUIDaS+uGu4DWLrG0atk/0xV+LXELJlG7TYbZWb+DpPOBxPyKnWQTJJQ+RNzs0n0x5swM/sBjxL1yJ0XvCysqKs16gXlzIw/ZWWASfKLsV5ZcEzjzTa2VouIVAW9h0XolOpo8w0xmLwFRmdXtTF+kMzJI/iwdMRp9wKwy2rUsrWhPLcc0zeBfs4f0WYb1pwXwOoAAAAASUVORK5CYII="/></symbol>
+</defs>
+<g font-family="Arial,Helvetica,sans-serif">
+<text x="88" y="306.3" font-size="29" font-weight="bold" fill="#F0C486">TOP VIEW   /   OLLA</text>
+<rect x="89" y="346" width="136" height="136" rx="2" fill="#344659"/>
+<use x="98" y="355" width="118" height="118" href="#i3239486bef"/>
+<rect x="230" y="346" width="136" height="136" rx="2" fill="#344659"/>
+<use x="239" y="355" width="118" height="118" href="#i3239486bef"/>
+<rect x="371" y="346" width="136" height="136" rx="2" fill="#344659"/>
+<use x="380" y="355" width="118" height="118" href="#i3239486bef"/>
+<rect x="89" y="487" width="136" height="136" rx="2" fill="#344659"/>
+<use x="98" y="496" width="118" height="118" href="#i3239486bef"/>
+<rect x="230" y="487" width="136" height="136" rx="2" fill="#F0C486"/>
+<use x="239" y="496" width="118" height="118" href="#ib11440e0cc"/>
+<rect x="371" y="487" width="136" height="136" rx="2" fill="#344659"/>
+<use x="380" y="496" width="118" height="118" href="#i3239486bef"/>
+<rect x="89" y="628" width="136" height="136" rx="2" fill="#344659"/>
+<rect x="230" y="628" width="136" height="136" rx="2" fill="#344659"/>
+<rect x="371" y="628" width="136" height="136" rx="2" fill="#344659"/>
+<text x="675" y="306.3" font-size="29" font-weight="bold" fill="#F0C486">SIDE VIEW   /   OLLA</text>
+<rect x="675" y="351" width="114" height="114" rx="2" fill="#344659"/>
+<use x="684" y="360" width="96" height="96" href="#i9ed5d3338d"/>
+<rect x="913" y="351" width="114" height="114" rx="2" fill="#344659"/>
+<use x="922" y="360" width="96" height="96" href="#i9ed5d3338d"/>
+<rect x="675" y="470" width="114" height="114" rx="2" fill="#344659"/>
+<use x="684" y="479" width="96" height="96" href="#i324fa08c75"/>
+<rect x="794" y="470" width="114" height="114" rx="2" fill="#F0C486"/>
+<use x="803" y="479" width="96" height="96" href="#ib11440e0cc"/>
+<rect x="913" y="470" width="114" height="114" rx="2" fill="#344659"/>
+<use x="922" y="479" width="96" height="96" href="#i324fa08c75"/>
+<rect x="675" y="589" width="114" height="114" rx="2" fill="#344659"/>
+<use x="684" y="598" width="96" height="96" href="#i1f0f0e619e"/>
+<rect x="794" y="589" width="114" height="114" rx="2" fill="#344659"/>
+<use x="803" y="598" width="96" height="96" href="#i1f0f0e619e"/>
+<rect x="913" y="589" width="114" height="114" rx="2" fill="#344659"/>
+<use x="922" y="598" width="96" height="96" href="#i1f0f0e619e"/>
+<text x="1051" y="537.1" font-size="33" font-weight="bold" fill="#80D7DE">←  Soil</text>
+<text x="1298" y="306.3" font-size="29" font-weight="bold" fill="#F0C486">SIDE VIEW   /   DRIP LINE</text>
+<rect x="1298" y="351" width="114" height="114" rx="2" fill="#344659"/>
+<use x="1307" y="360" width="96" height="96" href="#i9ed5d3338d"/>
+<rect x="1536" y="351" width="114" height="114" rx="2" fill="#344659"/>
+<use x="1545" y="360" width="96" height="96" href="#i9ed5d3338d"/>
+<rect x="1298" y="470" width="114" height="114" rx="2" fill="#344659"/>
+<use x="1307" y="479" width="96" height="96" href="#i324fa08c75"/>
+<rect x="1417" y="470" width="114" height="114" rx="2" fill="#F0C486"/>
+<use x="1426" y="479" width="96" height="96" href="#i2d2a02d836"/>
+<rect x="1536" y="470" width="114" height="114" rx="2" fill="#344659"/>
+<use x="1545" y="479" width="96" height="96" href="#i324fa08c75"/>
+<rect x="1298" y="589" width="114" height="114" rx="2" fill="#344659"/>
+<use x="1307" y="598" width="96" height="96" href="#i1f0f0e619e"/>
+<rect x="1417" y="589" width="114" height="114" rx="2" fill="#344659"/>
+<use x="1426" y="598" width="96" height="96" href="#i1f0f0e619e"/>
+<rect x="1536" y="589" width="114" height="114" rx="2" fill="#344659"/>
+<use x="1545" y="598" width="96" height="96" href="#i1f0f0e619e"/>
+<text x="1674" y="537.1" font-size="33" font-weight="bold" fill="#80D7DE">←  Soil</text>
+</g></svg>

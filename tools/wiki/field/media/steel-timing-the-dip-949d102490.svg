@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="47 270 1821 367" width="1821" height="367" role="img" aria-labelledby="map desc">
+<title id="map">Steel • Timing the Dip</title>
+<desc id="desc">Only steel takes a temper. The hottest third gives a hard edge. The coolest third gives a springier part. WORKING HEAT COOLING → 727 °C Straw Dip straight away Bronze Wait a little Blue Dip late Soft Reheat</desc>
+<rect x="47" y="270" width="1821" height="367" fill="#101721"/>
+<g font-family="Arial,Helvetica,sans-serif">
+<text x="63" y="315.2" font-size="31" font-weight="bold" fill="#80D7DE">WORKING HEAT</text>
+<text x="784" y="315.2" font-size="31" font-weight="bold" fill="#80D7DE">COOLING     →</text>
+<text x="1348" y="315.2" font-size="31" font-weight="bold" fill="#80D7DE">727 °C</text>
+<rect x="63" y="371" width="441" height="132" rx="2" fill="#F0C486"/>
+<text x="108" y="452.3" font-size="48" font-weight="bold" fill="#11161F">Straw</text>
+<text x="63" y="611" font-size="35" font-weight="bold" fill="#F0C486">Dip straight away</text>
+<rect x="512" y="371" width="441" height="132" rx="2" fill="#EDF1F7"/>
+<text x="557" y="452.3" font-size="48" font-weight="bold" fill="#11161F">Bronze</text>
+<text x="512" y="611" font-size="35" font-weight="bold" fill="#F0C486">Wait a little</text>
+<rect x="961" y="371" width="441" height="132" rx="2" fill="#344659"/>
+<text x="1006" y="452.3" font-size="48" font-weight="bold" fill="#EDF1F7">Blue</text>
+<text x="961" y="611" font-size="35" font-weight="bold" fill="#F0C486">Dip late</text>
+<rect x="1410" y="371" width="441" height="132" rx="2" fill="#344659"/>
+<text x="1455" y="452.3" font-size="48" font-weight="bold" fill="#EDF1F7">Soft</text>
+<text x="1410" y="611" font-size="35" font-weight="bold" fill="#F0C486">Reheat</text>
+<rect x="1402" y="335" width="9" height="204" rx="2" fill="#F0C486"/>
+</g></svg>

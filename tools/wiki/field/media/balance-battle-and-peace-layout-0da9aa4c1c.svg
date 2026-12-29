@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="42 154 876 519" width="876" height="519" role="img" aria-labelledby="map desc">
+<title id="map">Balance Battle and Peace • Layout</title>
+<desc id="desc">PER ELIGIBLE CHUNK / EFFECTIVE STACKS · Stacks · Battle tries · Peace passes · Up to 4 · 1 in 4 · Up to 8 · 1 in 8 · Up to 12 · 1 in 12 · Battle stops retrying after a pack succeeds.</desc>
+<rect x="42" y="154" width="876" height="519" fill="#101721"/>
+<g font-family="Arial,Helvetica,sans-serif">
+<text x="58" y="193.6" font-size="25" font-weight="bold" fill="#F0C486">PER ELIGIBLE CHUNK    /    EFFECTIVE STACKS</text>
+<rect x="58" y="236" width="274" height="74" rx="2" fill="#344659"/>
+<text x="139" y="285" font-size="35" font-weight="bold" fill="#80D7DE">Stacks</text>
+<rect x="342" y="236" width="274" height="74" rx="2" fill="#344659"/>
+<text x="389" y="285" font-size="35" font-weight="bold" fill="#80D7DE">Battle tries</text>
+<rect x="626" y="236" width="274" height="74" rx="2" fill="#344659"/>
+<text x="648" y="285" font-size="35" font-weight="bold" fill="#80D7DE">Peace passes</text>
+<rect x="58" y="320" width="274" height="74" rx="2" fill="#344659"/>
+<text x="185" y="369" font-size="35" font-weight="bold" fill="#EDF1F7">1</text>
+<rect x="342" y="320" width="274" height="74" rx="2" fill="#344659"/>
+<text x="420" y="369" font-size="35" font-weight="bold" fill="#EDF1F7">Up to 4</text>
+<rect x="626" y="320" width="274" height="74" rx="2" fill="#344659"/>
+<text x="718" y="369" font-size="35" font-weight="bold" fill="#EDF1F7">1 in 4</text>
+<rect x="58" y="404" width="274" height="74" rx="2" fill="#344659"/>
+<text x="185" y="454" font-size="35" font-weight="bold" fill="#EDF1F7">2</text>
+<rect x="342" y="404" width="274" height="74" rx="2" fill="#344659"/>
+<text x="420" y="454" font-size="35" font-weight="bold" fill="#EDF1F7">Up to 8</text>
+<rect x="626" y="404" width="274" height="74" rx="2" fill="#344659"/>
+<text x="718" y="454" font-size="35" font-weight="bold" fill="#EDF1F7">1 in 8</text>
+<rect x="58" y="489" width="274" height="74" rx="2" fill="#344659"/>
+<text x="185" y="538" font-size="35" font-weight="bold" fill="#EDF1F7">3</text>
+<rect x="342" y="489" width="274" height="74" rx="2" fill="#344659"/>
+<text x="410" y="538" font-size="35" font-weight="bold" fill="#EDF1F7">Up to 12</text>
+<rect x="626" y="489" width="274" height="74" rx="2" fill="#344659"/>
+<text x="709" y="538" font-size="35" font-weight="bold" fill="#EDF1F7">1 in 12</text>
+<text x="58" y="649.4" font-size="28" font-weight="bold" fill="#80D7DE">Battle stops retrying after a pack succeeds.</text>
+</g></svg>

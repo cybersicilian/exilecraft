@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="146 244 1705 353" width="1705" height="353" role="img" aria-labelledby="map desc">
+<title id="map">Closing Ring</title>
+<desc id="desc">Wait while the rings are apart. Tap when they meet.</desc>
+<rect x="146" y="244" width="1705" height="353" fill="#101721"/>
+<g font-family="Arial,Helvetica,sans-serif">
+<ellipse cx="347" cy="359" rx="99" ry="99" fill="#F0C486"/>
+<ellipse cx="347" cy="359" rx="91" ry="91" fill="#101721"/>
+<ellipse cx="346.5" cy="358.5" rx="48.5" ry="48.5" fill="#EDF1F7"/>
+<ellipse cx="347.5" cy="359.5" rx="41.5" ry="41.5" fill="#101721"/>
+<ellipse cx="347" cy="359" rx="13" ry="13" fill="#F0C486"/>
+<text x="228" y="519.9" font-size="36" font-weight="bold" fill="#F0C486">Wait</text>
+<text x="162" y="572.2" font-size="31" fill="#EDF1F7">The gap is still wide.</text>
+<text x="589" y="372.5" font-size="61" font-weight="bold" fill="#80D7DE">→</text>
+<ellipse cx="957" cy="359" rx="74" ry="74" fill="#F0C486"/>
+<ellipse cx="957" cy="359" rx="66" ry="66" fill="#101721"/>
+<ellipse cx="956.5" cy="358.5" rx="48.5" ry="48.5" fill="#EDF1F7"/>
+<ellipse cx="957.5" cy="359.5" rx="41.5" ry="41.5" fill="#101721"/>
+<ellipse cx="957" cy="359" rx="13" ry="13" fill="#F0C486"/>
+<text x="838" y="519.9" font-size="36" font-weight="bold" fill="#F0C486">Get ready</text>
+<text x="772" y="572.2" font-size="31" fill="#EDF1F7">Keep your aim steady.</text>
+<text x="1199" y="372.5" font-size="61" font-weight="bold" fill="#80D7DE">→</text>
+<ellipse cx="1567" cy="359" rx="56" ry="56" fill="#F0C486"/>
+<ellipse cx="1567" cy="359" rx="48" ry="48" fill="#101721"/>
+<ellipse cx="1566.5" cy="358.5" rx="48.5" ry="48.5" fill="#EDF1F7"/>
+<ellipse cx="1567.5" cy="359.5" rx="41.5" ry="41.5" fill="#101721"/>
+<ellipse cx="1567" cy="359" rx="13" ry="13" fill="#F0C486"/>
+<text x="1448" y="519.9" font-size="36" font-weight="bold" fill="#F0C486">Tap now</text>
+<text x="1382" y="572.2" font-size="31" fill="#EDF1F7">The two rings meet.</text>
+</g></svg>

@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="44 248 1830 361" width="1830" height="361" role="img" aria-labelledby="map desc">
+<title id="map">Joinery • Bench Footprints</title>
+<desc id="desc">Each map shows capacity. You start with a 2 × 2 square and pay for each extra cell. 3 × 3 Workbench No level needed 4 × 4 Workbench Construction 20 5 × 5 Engineering bench Engineering 45 6 × 6 Grand table Engineering 70</desc>
+<rect x="44" y="248" width="1830" height="361" fill="#101721"/>
+<g font-family="Arial,Helvetica,sans-serif">
+<rect x="60" y="372" width="32" height="32" rx="2" fill="#F0C486"/>
+<rect x="96" y="372" width="32" height="32" rx="2" fill="#F0C486"/>
+<rect x="132" y="372" width="32" height="32" rx="2" fill="#F0C486"/>
+<rect x="60" y="408" width="32" height="32" rx="2" fill="#F0C486"/>
+<rect x="96" y="408" width="32" height="32" rx="2" fill="#F0C486"/>
+<rect x="132" y="408" width="32" height="32" rx="2" fill="#F0C486"/>
+<rect x="60" y="444" width="32" height="32" rx="2" fill="#F0C486"/>
+<rect x="96" y="444" width="32" height="32" rx="2" fill="#F0C486"/>
+<rect x="132" y="444" width="32" height="32" rx="2" fill="#F0C486"/>
+<text x="285" y="446.3" font-size="48" font-weight="bold" fill="#80D7DE">3 × 3</text>
+<text x="60" y="538" font-size="35" font-weight="bold" fill="#EDF1F7">Workbench</text>
+<text x="60" y="584.3" font-size="30" font-weight="bold" fill="#F0C486">No level needed</text>
+<rect x="518" y="336" width="32" height="32" rx="2" fill="#344659"/>
+<rect x="554" y="336" width="32" height="32" rx="2" fill="#344659"/>
+<rect x="590" y="336" width="32" height="32" rx="2" fill="#344659"/>
+<rect x="626" y="336" width="32" height="32" rx="2" fill="#F0C486"/>
+<rect x="518" y="372" width="32" height="32" rx="2" fill="#344659"/>
+<rect x="554" y="372" width="32" height="32" rx="2" fill="#344659"/>
+<rect x="590" y="372" width="32" height="32" rx="2" fill="#344659"/>
+<rect x="626" y="372" width="32" height="32" rx="2" fill="#F0C486"/>
+<rect x="518" y="408" width="32" height="32" rx="2" fill="#344659"/>
+<rect x="554" y="408" width="32" height="32" rx="2" fill="#344659"/>
+<rect x="590" y="408" width="32" height="32" rx="2" fill="#344659"/>
+<rect x="626" y="408" width="32" height="32" rx="2" fill="#F0C486"/>
+<rect x="518" y="444" width="32" height="32" rx="2" fill="#F0C486"/>
+<rect x="554" y="444" width="32" height="32" rx="2" fill="#F0C486"/>
+<rect x="590" y="444" width="32" height="32" rx="2" fill="#F0C486"/>
+<rect x="626" y="444" width="32" height="32" rx="2" fill="#F0C486"/>
+<text x="743" y="446.3" font-size="48" font-weight="bold" fill="#80D7DE">4 × 4</text>
+<text x="518" y="538" font-size="35" font-weight="bold" fill="#EDF1F7">Workbench</text>
+<text x="518" y="584.3" font-size="30" font-weight="bold" fill="#F0C486">Construction 20</text>
+<rect x="976" y="300" width="32" height="32" rx="2" fill="#344659"/>
+<rect x="1012" y="300" width="32" height="32" rx="2" fill="#344659"/>
+<rect x="1048" y="300" width="32" height="32" rx="2" fill="#344659"/>
+<rect x="1084" y="300" width="32" height="32" rx="2" fill="#344659"/>
+<rect x="1120" y="300" width="32" height="32" rx="2" fill="#F0C486"/>
+<rect x="976" y="336" width="32" height="32" rx="2" fill="#344659"/>
+<rect x="1012" y="336" width="32" height="32" rx="2" fill="#344659"/>
+<rect x="1048" y="336" width="32" height="32" rx="2" fill="#344659"/>
+<rect x="1084" y="336" width="32" height="32" rx="2" fill="#344659"/>
+<rect x="1120" y="336" width="32" height="32" rx="2" fill="#F0C486"/>
+<rect x="976" y="372" width="32" height="32" rx="2" fill="#344659"/>
+<rect x="1012" y="372" width="32" height="32" rx="2" fill="#344659"/>
+<rect x="1048" y="372" width="32" height="32" rx="2" fill="#344659"/>
+<rect x="1084" y="372" width="32" height="32" rx="2" fill="#344659"/>
+<rect x="1120" y="372" width="32" height="32" rx="2" fill="#F0C486"/>
+<rect x="976" y="408" width="32" height="32" rx="2" fill="#344659"/>
+<rect x="1012" y="408" width="32" height="32" rx="2" fill="#344659"/>
+<rect x="1048" y="408" width="32" height="32" rx="2" fill="#344659"/>
+<rect x="1084" y="408" width="32" height="32" rx="2" fill="#344659"/>
+<rect x="1120" y="408" width="32" height="32" rx="2" fill="#F0C486"/>
+<rect x="976" y="444" width="32" height="32" rx="2" fill="#F0C486"/>
+<rect x="1012" y="444" width="32" height="32" rx="2" fill="#F0C486"/>
+<rect x="1048" y="444" width="32" height="32" rx="2" fill="#F0C486"/>
+<rect x="1084" y="444" width="32" height="32" rx="2" fill="#F0C486"/>
+<rect x="1120" y="444" width="32" height="32" rx="2" fill="#F0C486"/>
+<text x="1201" y="446.3" font-size="48" font-weight="bold" fill="#80D7DE">5 × 5</text>
+<text x="976" y="538" font-size="35" font-weight="bold" fill="#EDF1F7">Engineering bench</text>
+<text x="976" y="584.3" font-size="30" font-weight="bold" fill="#F0C486">Engineering 45</text>
+<rect x="1434" y="264" width="32" height="32" rx="2" fill="#344659"/>
+<rect x="1470" y="264" width="32" height="32" rx="2" fill="#344659"/>
+<rect x="1506" y="264" width="32" height="32" rx="2" fill="#344659"/>
+<rect x="1542" y="264" width="32" height="32" rx="2" fill="#344659"/>
+<rect x="1578" y="264" width="32" height="32" rx="2" fill="#344659"/>
+<rect x="1614" y="264" width="32" height="32" rx="2" fill="#F0C486"/>
+<rect x="1434" y="300" width="32" height="32" rx="2" fill="#344659"/>
+<rect x="1470" y="300" width="32" height="32" rx="2" fill="#344659"/>
+<rect x="1506" y="300" width="32" height="32" rx="2" fill="#344659"/>
+<rect x="1542" y="300" width="32" height="32" rx="2" fill="#344659"/>
+<rect x="1578" y="300" width="32" height="32" rx="2" fill="#344659"/>
+<rect x="1614" y="300" width="32" height="32" rx="2" fill="#F0C486"/>
+<rect x="1434" y="336" width="32" height="32" rx="2" fill="#344659"/>
+<rect x="1470" y="336" width="32" height="32" rx="2" fill="#344659"/>
+<rect x="1506" y="336" width="32" height="32" rx="2" fill="#344659"/>
+<rect x="1542" y="336" width="32" height="32" rx="2" fill="#344659"/>
+<rect x="1578" y="336" width="32" height="32" rx="2" fill="#344659"/>
+<rect x="1614" y="336" width="32" height="32" rx="2" fill="#F0C486"/>
+<rect x="1434" y="372" width="32" height="32" rx="2" fill="#344659"/>
+<rect x="1470" y="372" width="32" height="32" rx="2" fill="#344659"/>
+<rect x="1506" y="372" width="32" height="32" rx="2" fill="#344659"/>
+<rect x="1542" y="372" width="32" height="32" rx="2" fill="#344659"/>
+<rect x="1578" y="372" width="32" height="32" rx="2" fill="#344659"/>
+<rect x="1614" y="372" width="32" height="32" rx="2" fill="#F0C486"/>
+<rect x="1434" y="408" width="32" height="32" rx="2" fill="#344659"/>
+<rect x="1470" y="408" width="32" height="32" rx="2" fill="#344659"/>
+<rect x="1506" y="408" width="32" height="32" rx="2" fill="#344659"/>
+<rect x="1542" y="408" width="32" height="32" rx="2" fill="#344659"/>
+<rect x="1578" y="408" width="32" height="32" rx="2" fill="#344659"/>
+<rect x="1614" y="408" width="32" height="32" rx="2" fill="#F0C486"/>
+<rect x="1434" y="444" width="32" height="32" rx="2" fill="#F0C486"/>
+<rect x="1470" y="444" width="32" height="32" rx="2" fill="#F0C486"/>
+<rect x="1506" y="444" width="32" height="32" rx="2" fill="#F0C486"/>
+<rect x="1542" y="444" width="32" height="32" rx="2" fill="#F0C486"/>
+<rect x="1578" y="444" width="32" height="32" rx="2" fill="#F0C486"/>
+<rect x="1614" y="444" width="32" height="32" rx="2" fill="#F0C486"/>
+<text x="1659" y="446.3" font-size="48" font-weight="bold" fill="#80D7DE">6 × 6</text>
+<text x="1434" y="538" font-size="35" font-weight="bold" fill="#EDF1F7">Grand table</text>
+<text x="1434" y="584.3" font-size="30" font-weight="bold" fill="#F0C486">Engineering 70</text>
+</g></svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="45 329 1855 238" width="1855" height="238" role="img" aria-labelledby="map desc">
+<title id="map">Power • Trace a Fault</title>
+<desc id="desc">Read one colour from the source to the load before you cover anything. Source Can give power → Extract Draw from source → Red line Join red to red → Insert Deliver to load → Machine Can take power</desc>
+<rect x="45" y="329" width="1855" height="238" fill="#101721"/>
+<g font-family="Arial,Helvetica,sans-serif">
+<rect x="61" y="345" width="289" height="140" rx="2" fill="#344659"/>
+<text x="81" y="426.8" font-size="39" font-weight="bold" fill="#EDF1F7">Source</text>
+<text x="61" y="543.3" font-size="29" font-weight="bold" fill="#80D7DE">Can give power</text>
+<text x="359" y="427.8" font-size="57" font-weight="bold" fill="#F0C486">→</text>
+<rect x="434" y="345" width="289" height="140" rx="2" fill="#F0C486"/>
+<text x="454" y="426.8" font-size="39" font-weight="bold" fill="#11161F">Extract</text>
+<text x="434" y="543.3" font-size="29" font-weight="bold" fill="#80D7DE">Draw from source</text>
+<text x="732" y="427.8" font-size="57" font-weight="bold" fill="#F0C486">→</text>
+<rect x="807" y="345" width="289" height="140" rx="2" fill="#344659"/>
+<text x="827" y="426.8" font-size="39" font-weight="bold" fill="#EDF1F7">Red line</text>
+<text x="807" y="543.3" font-size="29" font-weight="bold" fill="#80D7DE">Join red to red</text>
+<text x="1105" y="427.8" font-size="57" font-weight="bold" fill="#F0C486">→</text>
+<rect x="1180" y="345" width="289" height="140" rx="2" fill="#F0C486"/>
+<text x="1200" y="426.8" font-size="39" font-weight="bold" fill="#11161F">Insert</text>
+<text x="1180" y="543.3" font-size="29" font-weight="bold" fill="#80D7DE">Deliver to load</text>
+<text x="1478" y="427.8" font-size="57" font-weight="bold" fill="#F0C486">→</text>
+<rect x="1553" y="345" width="289" height="140" rx="2" fill="#344659"/>
+<text x="1573" y="426.8" font-size="39" font-weight="bold" fill="#EDF1F7">Machine</text>
+<text x="1553" y="543.3" font-size="29" font-weight="bold" fill="#80D7DE">Can take power</text>
+</g></svg>

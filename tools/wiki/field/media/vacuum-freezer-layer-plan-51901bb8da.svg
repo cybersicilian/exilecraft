@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="875 151 993 699" width="993" height="699" role="img" aria-labelledby="map desc">
+<title id="map">Vacuum Freezer • Layer Plan</title>
+<desc id="desc">Build upwards from layer 1 · Top view / Back row at the top / Dots stay empty · LAYER 1 · LAYER 2 · LAYER 3 · LAYER 4 · ↑ FRONT / Stand here and look toward the back</desc>
+<rect x="875" y="151" width="993" height="699" fill="#101721"/>
+<g font-family="Arial,Helvetica,sans-serif">
+<text x="891" y="201.9" font-size="37" font-weight="bold" fill="#80D7DE">Build upwards from layer 1</text>
+<text x="891" y="257.3" font-size="30" fill="#B6C6D5">Top view     /     Back row at the top     /     Dots stay empty</text>
+<text x="895" y="328.6" font-size="25" font-weight="bold" fill="#80D7DE">LAYER 1</text>
+<rect x="895" y="348" width="227" height="43" rx="2" fill="#344659"/>
+<text x="906" y="377.5" font-size="27" font-weight="bold" fill="#EDF1F7">B</text>
+<text x="952" y="377.5" font-size="27" font-weight="bold" fill="#EDF1F7">B</text>
+<text x="998" y="377.5" font-size="27" font-weight="bold" fill="#EDF1F7">B</text>
+<text x="1044" y="377.5" font-size="27" font-weight="bold" fill="#EDF1F7">B</text>
+<text x="1090" y="377.5" font-size="27" font-weight="bold" fill="#EDF1F7">B</text>
+<rect x="895" y="394" width="227" height="43" rx="2" fill="#344659"/>
+<text x="906" y="423.5" font-size="27" font-weight="bold" fill="#EDF1F7">B</text>
+<text x="952" y="423.5" font-size="27" font-weight="bold" fill="#EDF1F7">B</text>
+<text x="998" y="423.5" font-size="27" font-weight="bold" fill="#EDF1F7">B</text>
+<text x="1044" y="423.5" font-size="27" font-weight="bold" fill="#EDF1F7">B</text>
+<text x="1090" y="423.5" font-size="27" font-weight="bold" fill="#EDF1F7">B</text>
+<rect x="895" y="440" width="227" height="43" rx="2" fill="#344659"/>
+<text x="906" y="469.5" font-size="27" font-weight="bold" fill="#EDF1F7">B</text>
+<text x="952" y="469.5" font-size="27" font-weight="bold" fill="#EDF1F7">B</text>
+<text x="998" y="469.5" font-size="27" font-weight="bold" fill="#EDF1F7">B</text>
+<text x="1044" y="469.5" font-size="27" font-weight="bold" fill="#EDF1F7">B</text>
+<text x="1090" y="469.5" font-size="27" font-weight="bold" fill="#EDF1F7">B</text>
+<rect x="895" y="486" width="227" height="43" rx="2" fill="#344659"/>
+<text x="906" y="515.5" font-size="27" font-weight="bold" fill="#EDF1F7">B</text>
+<text x="952" y="515.5" font-size="27" font-weight="bold" fill="#EDF1F7">B</text>
+<text x="998" y="515.5" font-size="27" font-weight="bold" fill="#F0C486">C</text>
+<text x="1044" y="515.5" font-size="27" font-weight="bold" fill="#EDF1F7">B</text>
+<text x="1090" y="515.5" font-size="27" font-weight="bold" fill="#EDF1F7">B</text>
+<text x="1378" y="328.6" font-size="25" font-weight="bold" fill="#80D7DE">LAYER 2</text>
+<rect x="1378" y="348" width="227" height="43" rx="2" fill="#344659"/>
+<text x="1389" y="377.5" font-size="27" font-weight="bold" fill="#80D7DE">S</text>
+<text x="1435" y="377.5" font-size="27" font-weight="bold" fill="#80D7DE">S</text>
+<text x="1481" y="377.5" font-size="27" font-weight="bold" fill="#80D7DE">S</text>
+<text x="1527" y="377.5" font-size="27" font-weight="bold" fill="#80D7DE">S</text>
+<text x="1573" y="377.5" font-size="27" font-weight="bold" fill="#80D7DE">S</text>
+<rect x="1378" y="394" width="43" height="43" rx="2" fill="#344659"/>
+<rect x="1562" y="394" width="43" height="43" rx="2" fill="#344659"/>
+<text x="1389" y="423.5" font-size="27" font-weight="bold" fill="#80D7DE">S</text>
+<ellipse cx="1447" cy="417" rx="4" ry="4" fill="#344659"/>
+<ellipse cx="1493" cy="417" rx="4" ry="4" fill="#344659"/>
+<ellipse cx="1539" cy="417" rx="4" ry="4" fill="#344659"/>
+<text x="1573" y="423.5" font-size="27" font-weight="bold" fill="#80D7DE">S</text>
+<rect x="1378" y="440" width="43" height="43" rx="2" fill="#344659"/>
+<rect x="1562" y="440" width="43" height="43" rx="2" fill="#344659"/>
+<text x="1389" y="469.5" font-size="27" font-weight="bold" fill="#80D7DE">S</text>
+<ellipse cx="1447" cy="463" rx="4" ry="4" fill="#344659"/>
+<ellipse cx="1493" cy="463" rx="4" ry="4" fill="#344659"/>
+<ellipse cx="1539" cy="463" rx="4" ry="4" fill="#344659"/>
+<text x="1573" y="469.5" font-size="27" font-weight="bold" fill="#80D7DE">S</text>
+<ellipse cx="1401" cy="509" rx="4" ry="4" fill="#344659"/>
+<ellipse cx="1447" cy="509" rx="4" ry="4" fill="#344659"/>
+<ellipse cx="1493" cy="509" rx="4" ry="4" fill="#344659"/>
+<ellipse cx="1539" cy="509" rx="4" ry="4" fill="#344659"/>
+<ellipse cx="1585" cy="509" rx="4" ry="4" fill="#344659"/>
+<text x="895" y="579.6" font-size="25" font-weight="bold" fill="#80D7DE">LAYER 3</text>
+<rect x="895" y="599" width="43" height="43" rx="2" fill="#344659"/>
+<rect x="1079" y="599" width="43" height="43" rx="2" fill="#344659"/>
+<text x="906" y="628.5" font-size="27" font-weight="bold" fill="#80D7DE">S</text>
+<ellipse cx="964" cy="622" rx="4" ry="4" fill="#344659"/>
+<ellipse cx="1010" cy="622" rx="4" ry="4" fill="#344659"/>
+<ellipse cx="1056" cy="622" rx="4" ry="4" fill="#344659"/>
+<text x="1090" y="628.5" font-size="27" font-weight="bold" fill="#80D7DE">S</text>
+<rect x="895" y="645" width="43" height="43" rx="2" fill="#344659"/>
+<rect x="1079" y="645" width="43" height="43" rx="2" fill="#344659"/>
+<text x="906" y="674.5" font-size="27" font-weight="bold" fill="#80D7DE">S</text>
+<ellipse cx="964" cy="668" rx="4" ry="4" fill="#344659"/>
+<ellipse cx="1010" cy="668" rx="4" ry="4" fill="#344659"/>
+<ellipse cx="1056" cy="668" rx="4" ry="4" fill="#344659"/>
+<text x="1090" y="674.5" font-size="27" font-weight="bold" fill="#80D7DE">S</text>
+<rect x="895" y="691" width="43" height="43" rx="2" fill="#344659"/>
+<rect x="1079" y="691" width="43" height="43" rx="2" fill="#344659"/>
+<text x="906" y="720.5" font-size="27" font-weight="bold" fill="#80D7DE">S</text>
+<ellipse cx="964" cy="714" rx="4" ry="4" fill="#344659"/>
+<ellipse cx="1010" cy="714" rx="4" ry="4" fill="#344659"/>
+<ellipse cx="1056" cy="714" rx="4" ry="4" fill="#344659"/>
+<text x="1090" y="720.5" font-size="27" font-weight="bold" fill="#80D7DE">S</text>
+<ellipse cx="918" cy="760" rx="4" ry="4" fill="#344659"/>
+<ellipse cx="964" cy="760" rx="4" ry="4" fill="#344659"/>
+<ellipse cx="1010" cy="760" rx="4" ry="4" fill="#344659"/>
+<ellipse cx="1056" cy="760" rx="4" ry="4" fill="#344659"/>
+<ellipse cx="1102" cy="760" rx="4" ry="4" fill="#344659"/>
+<text x="1378" y="579.6" font-size="25" font-weight="bold" fill="#80D7DE">LAYER 4</text>
+<rect x="1378" y="599" width="227" height="43" rx="2" fill="#344659"/>
+<text x="1389" y="628.5" font-size="27" font-weight="bold" fill="#EDF1F7">B</text>
+<text x="1435" y="628.5" font-size="27" font-weight="bold" fill="#EDF1F7">B</text>
+<text x="1481" y="628.5" font-size="27" font-weight="bold" fill="#EDF1F7">B</text>
+<text x="1527" y="628.5" font-size="27" font-weight="bold" fill="#EDF1F7">B</text>
+<text x="1573" y="628.5" font-size="27" font-weight="bold" fill="#EDF1F7">B</text>
+<rect x="1424" y="645" width="135" height="43" rx="2" fill="#344659"/>
+<ellipse cx="1401" cy="668" rx="4" ry="4" fill="#344659"/>
+<text x="1435" y="674.5" font-size="27" font-weight="bold" fill="#EDF1F7">B</text>
+<text x="1481" y="674.5" font-size="27" font-weight="bold" fill="#EDF1F7">B</text>
+<text x="1527" y="674.5" font-size="27" font-weight="bold" fill="#EDF1F7">B</text>
+<ellipse cx="1585" cy="668" rx="4" ry="4" fill="#344659"/>
+<ellipse cx="1401" cy="714" rx="4" ry="4" fill="#344659"/>
+<ellipse cx="1447" cy="714" rx="4" ry="4" fill="#344659"/>
+<ellipse cx="1493" cy="714" rx="4" ry="4" fill="#344659"/>
+<ellipse cx="1539" cy="714" rx="4" ry="4" fill="#344659"/>
+<ellipse cx="1585" cy="714" rx="4" ry="4" fill="#344659"/>
+<ellipse cx="1401" cy="760" rx="4" ry="4" fill="#344659"/>
+<ellipse cx="1447" cy="760" rx="4" ry="4" fill="#344659"/>
+<ellipse cx="1493" cy="760" rx="4" ry="4" fill="#344659"/>
+<ellipse cx="1539" cy="760" rx="4" ry="4" fill="#344659"/>
+<ellipse cx="1585" cy="760" rx="4" ry="4" fill="#344659"/>
+<rect x="891" y="783" width="954" height="2" rx="2" fill="#344659"/>
+<text x="891" y="826.4" font-size="28" font-weight="bold" fill="#F0C486">↑   FRONT     /     Stand here and look toward the back</text>
+</g></svg>

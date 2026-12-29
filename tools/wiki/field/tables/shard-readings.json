@@ -1,0 +1,10 @@
+{
+ "title": "Shard Readings",
+ "section": "Measurements",
+ "edition": "BC27",
+ "slug": "field-log-shard-readings",
+ "intro": "",
+ "guide": 0,
+ "head": ["Walkthrough","Blocks from source","Ticks since pulse","Reading","End marked","Situation"],
+ "rows": [["G191",0,39,"Sent","Yes","A previously selected end rod with a receiver 16 blocks east."],["G191",2,-1,"Waiting","No","Clock moved backwards."],["G191",2,0,"Sent","Yes","A previously selected end rod with a receiver 16 blocks east."],["G191",2,1,"Sent","Yes","A previously selected end rod with a receiver 16 blocks east."],["G191",2,38,"Sent","Yes","A previously selected end rod with a receiver 16 blocks east."],["G191",2,39,"Sent","Yes","A previously selected end rod with a receiver 16 blocks east."],["G191",2,40,"Waiting","No","A previously selected end rod with a receiver 16 blocks east."],["G191",2,41,"Waiting","No","A previously selected end rod with a receiver 16 blocks east."],["G191",2,80,"Waiting","No","A previously selected end rod with a receiver 16 blocks east."],["G191",147,39,"Sent","Yes","A previously selected end rod with a receiver 16 blocks east."],["G191",148,39,"Sent","Yes","A previously selected end rod with a receiver 16 blocks east."],["G191",149,39,"Away","No","A previously selected end rod with a receiver 16 blocks east."]]
+}

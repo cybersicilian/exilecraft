@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="113 277 1747 604" width="1747" height="604" role="img" aria-labelledby="map desc">
+<title id="map">Casting • Measure the Pour</title>
+<desc id="desc">A millibucket, written mB, measures liquid metal. Choose the shape before you lift the crucible. 2 raw copper ↓ 180 mB → A pick head 180 mB One pour. Leave it to fill and cool. Two ingots 90 mB 90 mB Use a fresh mould for each ingot. OR</desc>
+<rect x="113" y="277" width="1747" height="604" fill="#101721"/>
+<defs>
+<symbol id="i2cdb294f66" viewBox="0 0 100 100"><image width="100" height="100" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAM1BMVEUAAADJ+uz+w7aE4sX8mYLpelJPupjJXjVNjXmUbT06dGOlSSZjW0CIPyYqVEdtNCEkOzQBm5mMAAAAAXRSTlMAQObYZgAAAH5JREFUeNqNz7ESAyEIRVGzCyLgU/7/awNrkyLFWujcM+iM7dVaa9UOAKeHWZoykaC699FtZF/Eu+D+3L2rirAgAaZ9mKkDLjUA4qGn3Q8Qi0oB9k7ZTMJP5+n+iGQ76Eqf0VrMSuQk+bSCYbNu15wlpETU61uAiPazIuLfT79BMAanuk8eeQAAAABJRU5ErkJggg=="/></symbol>
+<symbol id="i3d9eb06dc3" viewBox="0 0 100 100"><image width="100" height="100" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA1ElEQVR4nGNkQAN6ihL/GfCAS/dfMCLzGdE1LQo3gkvK6RowPLp8AUzDgEPNPBTDGEGaD7QkYUjCgAzzPxT+ksYUMA0yOG7lOQYmbCYTA2CuYoEJgFyBzZAnf5ngrgDZ3jN9BYo8I8gLVabiDBpK0ih+xQaQNW95+g0SBgzQQAQZgg9cevYZQzOIzUTIr+ia0QETMYqQAbLtRLsAH2BC5mBzBSGXMYEV3X/BCHIaqc7HcAEDibZjNYDYwIQBeEqEOE3iv480F0mGoPgHBPBlZ3T/g8QAaRli+H4DMCUAAAAASUVORK5CYII="/></symbol>
+<symbol id="i2929e7d31b" viewBox="0 0 100 100"><image width="100" height="100" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA0ElEQVR4nGNkQAJ6ihL/GUgAl+6/YGRE1nygJQnMfnT5AlEGxK08x8CELkisZhhggtm+KNyIZM1wA/A5EYSxgRv3noJpFlwaQUCG+R+YrlpzhuHJXyYGkCth4NKzz9hdELfyHFgjTDMMgPjYXMOETXNbiAkYw8CSxhQwBsmBXIMMWJA5VabiDBpK0hi2wAIX2VCsLtDAopkQYMEnic1GDBfoQdMAuYAJRMjpGpCkadWRG3A2I8gFPtJcJNu85ek3cGbCmxKJAWAXkKMRZDuIBgDMmEy5f1+I8wAAAABJRU5ErkJggg=="/></symbol>
+<symbol id="icfa59978fa" viewBox="0 0 100 100"><image width="100" height="100" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAArklEQVR4nGNkQAJ6ihL/GUgAl+6/YGRE1nygJQnMfnT5AlEGxK08x8CELkisZhhggtm+KNyIZM1wA8gBq47cANMsuPyGDYBcSdAFcSvPMcgw/8OKq9acwW9AHFQzTcOgCs0VTCiSpuIEDYgzkkThsyBzNJSkGdqUpElyERMsDZALmECEnK4BSZpgaQAEwF7YtXEryTZvefoNnJnABlx69plkA2CAkdQsDAMg20E0AOb8PaMFD9GLAAAAAElFTkSuQmCC"/></symbol>
+</defs>
+<g font-family="Arial,Helvetica,sans-serif">
+<use x="129" y="306" width="119" height="119" href="#i2cdb294f66"/>
+<use x="265" y="306" width="119" height="119" href="#i2cdb294f66"/>
+<text x="137" y="495.9" font-size="36" font-weight="bold" fill="#EDF1F7">2 raw copper</text>
+<text x="226" y="599.6" font-size="77" font-weight="bold" fill="#80D7DE">↓</text>
+<use x="197" y="652" width="137" height="137" href="#i3d9eb06dc3"/>
+<text x="184" y="853.7" font-size="41" font-weight="bold" fill="#F0C486">180 mB</text>
+<text x="496" y="609.4" font-size="81" font-weight="bold" fill="#80D7DE">→</text>
+<text x="708" y="332.6" font-size="42" font-weight="bold" fill="#EDF1F7">A pick head</text>
+<rect x="708" y="367" width="858" height="78" rx="2" fill="#F0C486"/>
+<text x="1083" y="416.1" font-size="34" font-weight="bold" fill="#11161F">180 mB</text>
+<use x="1593" y="332" width="119" height="119" href="#i2929e7d31b"/>
+<text x="708" y="499.1" font-size="33" fill="#EDF1F7">One pour. Leave it to fill and cool.</text>
+<text x="708" y="684.6" font-size="42" font-weight="bold" fill="#EDF1F7">Two ingots</text>
+<rect x="708" y="719" width="425" height="78" rx="2" fill="#F0C486"/>
+<text x="866" y="768.1" font-size="34" font-weight="bold" fill="#11161F">90 mB</text>
+<use x="1593" y="684" width="119" height="119" href="#icfa59978fa"/>
+<rect x="1141" y="719" width="425" height="78" rx="2" fill="#F0C486"/>
+<text x="1299" y="768.1" font-size="34" font-weight="bold" fill="#11161F">90 mB</text>
+<use x="1724" y="684" width="119" height="119" href="#icfa59978fa"/>
+<text x="708" y="851.1" font-size="33" fill="#EDF1F7">Use a fresh mould for each ingot.</text>
+<text x="706" y="582.2" font-size="31" font-weight="bold" fill="#F0C486">OR</text>
+<rect x="800" y="577" width="1026" height="2" rx="2" fill="#344659"/>
+</g></svg>

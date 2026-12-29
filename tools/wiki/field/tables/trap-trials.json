@@ -1,0 +1,10 @@
+{
+ "title": "Trap Trials",
+ "section": "Measurements",
+ "edition": "BC27",
+ "slug": "field-log-trap-trials",
+ "intro": "",
+ "guide": 0,
+ "head": ["Walkthrough","Check","Observation","Count","Inputs in group"],
+ "rows": [["G161","Pot lift current","0",224,224],["G161","Pot lift dry","0",448,448],["G161","Pot lift no stock","0",32,32],["G161","Pot lift still","0",24,192],["G161","Pot lift still","1",48,192],["G161","Pot lift still","2",40,192],["G161","Pot lift still","3",32,192],["G161","Pot lift still","4",24,192],["G161","Pot lift still","5",24,192],["G161","Pot places occupied","5",24,30],["G161","Pot places occupied","6",6,30],["G161","Pot take","bait alone",280,896],["G161","Pot take","catch then bait",168,896],["G161","Pot take","empty",448,896],["G162","Box eligibility","no",11,14],["G162","Box eligibility","yes",3,14],["G162","Box favoured ground","approach",104,123],["G162","Box favoured ground","far",2,123],["G162","Box favoured ground","held",17,123],["G162","Box favoured jumping","approach",121,123],["G162","Box favoured jumping","far",2,123],["G162","Box ordinary ground","approach",44,123],["G162","Box ordinary ground","far",62,123],["G162","Box ordinary ground","held",17,123],["G162","Box ordinary jumping","approach",61,123],["G162","Box ordinary jumping","far",62,123],["G162","Edge samples","catch",2,12],["G162","Edge samples","moves",6,12],["G162","Edge samples","no call",4,12],["G162","Favoured before nearer","free",40,120],["G162","Favoured before nearer","net in hand",40,120],["G162","Favoured before nearer","net in pack",40,120]]
+}

@@ -17,6 +17,26 @@ Use `--reference` to read the original design sections, draft pages, ledger note
 The public item lookup links only to equivalents with a page in the pack.
 Run `python3 tools/wiki/test_player.py` to check the boundary between the two editions.
 
+## Exilecraft Field Guide
+
+The [Field Guide](https://cybersicilian.github.io/exilecraft/field-guide.html) is part of the static site.
+Edit the section list in `field/sections.json` and the corresponding walkthroughs in `field/sections/`.
+These files and `field/media/` are the publication sources. The site needs no access to the printed books,
+players' saves or a game server. Use player-facing text only. Each figure identifies its edition and whether
+it is a screenshot, model or diagram. Include a text description and keep the aspect ratio.
+
+Keep a walkthrough’s ID and slug stable. Other entries refer to its ID, and bookmarks and local trial notes
+use its slug. When steps differ by edition, give the new procedure a separate URL, link both directions with
+`versions` and set `newer` on the earlier entry. Preserve warnings and distinguish direct checks from rule
+tests. Use `targets` for registry IDs and `articles` for specific existing wiki slugs. The generator links
+them in both directions and skips missing articles. The guide’s skill comparisons are opt-in on each
+walkthrough. They do not re-enable the internal skill, perk and feat pages in the public search.
+
+`python3 tools/wiki/test_fieldguide.py` checks routes, fragments, media, comparisons and editions.
+`node --test tools/wiki/test_field_timing.mjs` replays the recorded hand timing and quern trials.
+After adding entries, update the coverage totals in the tests and run the regular build and link checks.
+Keep player trial notes out of the source data. The browser stores them locally and can export a JSON backup.
+
 ## Sources
 
 | Source | Gives |

@@ -1,0 +1,6 @@
+{
+ "heading": "How a Foundation Changes XP",
+ "intro": "Cooking builds on Farming. When Farming is ahead, the same cooking work can teach you more.",
+ "table": [["Cooking","Farming","Cooking XP from this factor"],["10","60","125%"],["30","50","110%"],["30","30","100%"],["50","30","100%"],["70","30","50%"],["80","30","25%"]],
+ "facts": [["When the foundation leads","Farming 50 and Cooking 30 give 110% of the usual XP from this factor. A lead of 50 levels gives the full 25% boost."],["When Cooking pulls ahead","The first 20 levels of lead carry no penalty. At 40 levels ahead, learning slows to half speed. At 50 ahead, it reaches a quarter."],["Try it with another pair","Look for the foundation in the skill list. Smithing supports Gunsmithing, and Mining supports Gemcutting. Keep food, party and perks the same."]]
+}

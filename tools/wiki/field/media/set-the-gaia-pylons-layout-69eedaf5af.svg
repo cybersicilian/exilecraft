@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="42 154 879 528" width="879" height="528" role="img" aria-labelledby="map desc">
+<title id="map">Set the Gaia Pylons • Layout</title>
+<desc id="desc">TOP VIEW / OFFSETS FROM THE ALTAR CENTRE · −4, −4 · +4, −4 · Altar · −4, +4 · +4, +4 · Every corner sits one block above the altar.</desc>
+<rect x="42" y="154" width="879" height="528" fill="#101721"/>
+<g font-family="Arial,Helvetica,sans-serif">
+<text x="58" y="193.6" font-size="25" font-weight="bold" fill="#F0C486">TOP VIEW    /    OFFSETS FROM THE ALTAR CENTRE</text>
+<rect x="58" y="235" width="274" height="101" rx="2" fill="#344659"/>
+<text x="145" y="297" font-size="35" font-weight="bold" fill="#EDF1F7">−4, −4</text>
+<rect x="626" y="235" width="274" height="101" rx="2" fill="#344659"/>
+<text x="713" y="297" font-size="35" font-weight="bold" fill="#EDF1F7">+4, −4</text>
+<rect x="342" y="346" width="274" height="101" rx="2" fill="#F0C486"/>
+<text x="439" y="408" font-size="35" font-weight="bold" fill="#11161F">Altar</text>
+<rect x="58" y="456" width="274" height="101" rx="2" fill="#344659"/>
+<text x="145" y="519" font-size="35" font-weight="bold" fill="#EDF1F7">−4, +4</text>
+<rect x="626" y="456" width="274" height="101" rx="2" fill="#344659"/>
+<text x="713" y="519" font-size="35" font-weight="bold" fill="#EDF1F7">+4, +4</text>
+<text x="58" y="658.4" font-size="28" font-weight="bold" fill="#80D7DE">Every corner sits one block above the altar.</text>
+</g></svg>

@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="49 258 1836 571" width="1836" height="571" role="img" aria-labelledby="map desc">
+<title id="map">Storehouse • Wall Pattern</title>
+<desc id="desc">Lay a full 7 × 5 plank floor, then add the lower and upper walls shown here. Face the door from outside. LOWER WALL B D UPPER WALL D B Desk D Doorway Cap with planks or wooden slabs. CLEAR FLOOR / 15 CELLS No rack 16 per cell / 240 total One rack 18 per cell / 270 total Eight racks 32 per cell / 480 total</desc>
+<rect x="49" y="258" width="1836" height="571" fill="#101721"/>
+<g font-family="Arial,Helvetica,sans-serif">
+<text x="65" y="301.3" font-size="29" font-weight="bold" fill="#80D7DE">LOWER WALL</text>
+<rect x="65" y="345" width="72" height="72" rx="2" fill="#344659"/>
+<rect x="142" y="345" width="72" height="72" rx="2" fill="#344659"/>
+<rect x="219" y="345" width="72" height="72" rx="2" fill="#344659"/>
+<rect x="296" y="345" width="72" height="72" rx="2" fill="#344659"/>
+<rect x="373" y="345" width="72" height="72" rx="2" fill="#344659"/>
+<rect x="450" y="345" width="72" height="72" rx="2" fill="#344659"/>
+<rect x="527" y="345" width="72" height="72" rx="2" fill="#344659"/>
+<rect x="65" y="422" width="72" height="72" rx="2" fill="#344659"/>
+<rect x="142" y="422" width="72" height="72" rx="2" fill="#101721"/>
+<rect x="219" y="422" width="72" height="72" rx="2" fill="#101721"/>
+<rect x="296" y="422" width="72" height="72" rx="2" fill="#101721"/>
+<rect x="373" y="422" width="72" height="72" rx="2" fill="#101721"/>
+<rect x="450" y="422" width="72" height="72" rx="2" fill="#101721"/>
+<rect x="527" y="422" width="72" height="72" rx="2" fill="#344659"/>
+<rect x="65" y="499" width="72" height="72" rx="2" fill="#344659"/>
+<rect x="142" y="499" width="72" height="72" rx="2" fill="#101721"/>
+<rect x="219" y="499" width="72" height="72" rx="2" fill="#101721"/>
+<rect x="296" y="499" width="72" height="72" rx="2" fill="#101721"/>
+<rect x="373" y="499" width="72" height="72" rx="2" fill="#101721"/>
+<rect x="450" y="499" width="72" height="72" rx="2" fill="#101721"/>
+<rect x="527" y="499" width="72" height="72" rx="2" fill="#344659"/>
+<rect x="65" y="576" width="72" height="72" rx="2" fill="#344659"/>
+<rect x="142" y="576" width="72" height="72" rx="2" fill="#101721"/>
+<rect x="219" y="576" width="72" height="72" rx="2" fill="#101721"/>
+<rect x="296" y="576" width="72" height="72" rx="2" fill="#101721"/>
+<rect x="373" y="576" width="72" height="72" rx="2" fill="#101721"/>
+<rect x="450" y="576" width="72" height="72" rx="2" fill="#101721"/>
+<rect x="527" y="576" width="72" height="72" rx="2" fill="#344659"/>
+<rect x="65" y="653" width="72" height="72" rx="2" fill="#344659"/>
+<rect x="142" y="653" width="72" height="72" rx="2" fill="#344659"/>
+<rect x="219" y="653" width="72" height="72" rx="2" fill="#F0C486"/>
+<text x="241" y="701.8" font-size="38" font-weight="bold" fill="#11161F">B</text>
+<rect x="296" y="653" width="72" height="72" rx="2" fill="#EDF1F7"/>
+<text x="318" y="701.8" font-size="38" font-weight="bold" fill="#11161F">D</text>
+<rect x="373" y="653" width="72" height="72" rx="2" fill="#344659"/>
+<rect x="450" y="653" width="72" height="72" rx="2" fill="#344659"/>
+<rect x="527" y="653" width="72" height="72" rx="2" fill="#344659"/>
+<text x="672" y="301.3" font-size="29" font-weight="bold" fill="#80D7DE">UPPER WALL</text>
+<rect x="672" y="345" width="72" height="72" rx="2" fill="#344659"/>
+<rect x="749" y="345" width="72" height="72" rx="2" fill="#344659"/>
+<rect x="826" y="345" width="72" height="72" rx="2" fill="#344659"/>
+<rect x="903" y="345" width="72" height="72" rx="2" fill="#344659"/>
+<rect x="980" y="345" width="72" height="72" rx="2" fill="#344659"/>
+<rect x="1057" y="345" width="72" height="72" rx="2" fill="#344659"/>
+<rect x="1134" y="345" width="72" height="72" rx="2" fill="#344659"/>
+<rect x="672" y="422" width="72" height="72" rx="2" fill="#344659"/>
+<rect x="749" y="422" width="72" height="72" rx="2" fill="#101721"/>
+<rect x="826" y="422" width="72" height="72" rx="2" fill="#101721"/>
+<rect x="903" y="422" width="72" height="72" rx="2" fill="#101721"/>
+<rect x="980" y="422" width="72" height="72" rx="2" fill="#101721"/>
+<rect x="1057" y="422" width="72" height="72" rx="2" fill="#101721"/>
+<rect x="1134" y="422" width="72" height="72" rx="2" fill="#344659"/>
+<rect x="672" y="499" width="72" height="72" rx="2" fill="#344659"/>
+<rect x="749" y="499" width="72" height="72" rx="2" fill="#101721"/>
+<rect x="826" y="499" width="72" height="72" rx="2" fill="#101721"/>
+<rect x="903" y="499" width="72" height="72" rx="2" fill="#101721"/>
+<rect x="980" y="499" width="72" height="72" rx="2" fill="#101721"/>
+<rect x="1057" y="499" width="72" height="72" rx="2" fill="#101721"/>
+<rect x="1134" y="499" width="72" height="72" rx="2" fill="#344659"/>
+<rect x="672" y="576" width="72" height="72" rx="2" fill="#344659"/>
+<rect x="749" y="576" width="72" height="72" rx="2" fill="#101721"/>
+<rect x="826" y="576" width="72" height="72" rx="2" fill="#101721"/>
+<rect x="903" y="576" width="72" height="72" rx="2" fill="#101721"/>
+<rect x="980" y="576" width="72" height="72" rx="2" fill="#101721"/>
+<rect x="1057" y="576" width="72" height="72" rx="2" fill="#101721"/>
+<rect x="1134" y="576" width="72" height="72" rx="2" fill="#344659"/>
+<rect x="672" y="653" width="72" height="72" rx="2" fill="#344659"/>
+<rect x="749" y="653" width="72" height="72" rx="2" fill="#344659"/>
+<rect x="826" y="653" width="72" height="72" rx="2" fill="#344659"/>
+<rect x="903" y="653" width="72" height="72" rx="2" fill="#EDF1F7"/>
+<text x="925" y="701.8" font-size="38" font-weight="bold" fill="#11161F">D</text>
+<rect x="980" y="653" width="72" height="72" rx="2" fill="#344659"/>
+<rect x="1057" y="653" width="72" height="72" rx="2" fill="#344659"/>
+<rect x="1134" y="653" width="72" height="72" rx="2" fill="#344659"/>
+<text x="66" y="804.2" font-size="31" font-weight="bold" fill="#F0C486">B    Desk      D    Doorway</text>
+<text x="671" y="804.2" font-size="31" font-weight="bold" fill="#EDF1F7">Cap with planks or wooden slabs.</text>
+<text x="1275" y="301.3" font-size="29" font-weight="bold" fill="#80D7DE">CLEAR FLOOR    /    15 CELLS</text>
+<text x="1275" y="378" font-size="35" font-weight="bold" fill="#EDF1F7">No rack</text>
+<text x="1275" y="429.2" font-size="31" font-weight="bold" fill="#F0C486">16 per cell    /    240 total</text>
+<rect x="1275" y="466" width="535" height="2" rx="2" fill="#344659"/>
+<text x="1275" y="531" font-size="35" font-weight="bold" fill="#EDF1F7">One rack</text>
+<text x="1275" y="582.2" font-size="31" font-weight="bold" fill="#F0C486">18 per cell    /    270 total</text>
+<rect x="1275" y="619" width="535" height="2" rx="2" fill="#344659"/>
+<text x="1275" y="684" font-size="35" font-weight="bold" fill="#EDF1F7">Eight racks</text>
+<text x="1275" y="735.2" font-size="31" font-weight="bold" fill="#F0C486">32 per cell    /    480 total</text>
+</g></svg>

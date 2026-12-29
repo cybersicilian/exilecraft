@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="42 154 876 541" width="876" height="541" role="img" aria-labelledby="map desc">
+<title id="map">Fill Cups from a Pipe • Layout</title>
+<desc id="desc">PIPED RESERVE / FOUR SHARED CUPS · Cup 1 · Cup 2 · Cup 3 · Cup 4 · 250 mB · 125 mB · +125 mB · 1 cup · Four cups can hold 1,000 mB together.</desc>
+<rect x="42" y="154" width="876" height="541" fill="#101721"/>
+<g font-family="Arial,Helvetica,sans-serif">
+<text x="58" y="193.6" font-size="25" font-weight="bold" fill="#F0C486">PIPED RESERVE    /    FOUR SHARED CUPS</text>
+<rect x="58" y="234" width="203" height="92" rx="2" fill="#344659"/>
+<text x="111" y="292" font-size="35" font-weight="bold" fill="#80D7DE">Cup 1</text>
+<rect x="271" y="234" width="203" height="92" rx="2" fill="#344659"/>
+<text x="324" y="292" font-size="35" font-weight="bold" fill="#80D7DE">Cup 2</text>
+<rect x="484" y="234" width="203" height="92" rx="2" fill="#344659"/>
+<text x="537" y="292" font-size="35" font-weight="bold" fill="#80D7DE">Cup 3</text>
+<rect x="697" y="234" width="203" height="92" rx="2" fill="#344659"/>
+<text x="750" y="292" font-size="35" font-weight="bold" fill="#80D7DE">Cup 4</text>
+<rect x="58" y="336" width="203" height="92" rx="2" fill="#344659"/>
+<text x="97" y="395" font-size="35" font-weight="bold" fill="#EDF1F7">250 mB</text>
+<rect x="271" y="336" width="203" height="92" rx="2" fill="#344659"/>
+<text x="310" y="395" font-size="35" font-weight="bold" fill="#EDF1F7">250 mB</text>
+<rect x="484" y="336" width="203" height="92" rx="2" fill="#344659"/>
+<text x="523" y="395" font-size="35" font-weight="bold" fill="#EDF1F7">250 mB</text>
+<rect x="697" y="336" width="203" height="92" rx="2" fill="#344659"/>
+<text x="736" y="395" font-size="35" font-weight="bold" fill="#EDF1F7">250 mB</text>
+<rect x="58" y="490" width="239" height="80" rx="2" fill="#344659"/>
+<text x="69" y="537.4" font-size="28" font-weight="bold" fill="#EDF1F7">125 mB</text>
+<text x="303" y="540.9" font-size="37" font-weight="bold" fill="#F0C486">→</text>
+<rect x="353" y="490" width="239" height="80" rx="2" fill="#344659"/>
+<text x="364" y="537.4" font-size="28" font-weight="bold" fill="#EDF1F7">+125 mB</text>
+<text x="599" y="540.9" font-size="37" font-weight="bold" fill="#F0C486">→</text>
+<rect x="649" y="490" width="239" height="80" rx="2" fill="#344659"/>
+<text x="660" y="537.4" font-size="28" font-weight="bold" fill="#80D7DE">1 cup</text>
+<text x="58" y="671.3" font-size="29" font-weight="bold" fill="#80D7DE">Four cups can hold 1,000 mB together.</text>
+</g></svg>

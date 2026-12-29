@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="875 151 993 699" width="993" height="699" role="img" aria-labelledby="map desc">
+<title id="map">Soul Winnower • Layer Plan</title>
+<desc id="desc">Build upwards from layer 1 · Top view / Back row at the top / Dots stay empty · LAYER 1 · LAYER 2 · LAYER 3 · ↑ FRONT / Stand here and look toward the back</desc>
+<rect x="875" y="151" width="993" height="699" fill="#101721"/>
+<g font-family="Arial,Helvetica,sans-serif">
+<text x="891" y="201.9" font-size="37" font-weight="bold" fill="#80D7DE">Build upwards from layer 1</text>
+<text x="891" y="257.3" font-size="30" fill="#B6C6D5">Top view     /     Back row at the top     /     Dots stay empty</text>
+<text x="895" y="328.6" font-size="25" font-weight="bold" fill="#80D7DE">LAYER 1</text>
+<rect x="895" y="348" width="288" height="94" rx="2" fill="#344659"/>
+<text x="927" y="406.8" font-size="38" font-weight="bold" fill="#EDF1F7">B</text>
+<text x="1024" y="406.8" font-size="38" font-weight="bold" fill="#EDF1F7">B</text>
+<text x="1121" y="406.8" font-size="38" font-weight="bold" fill="#EDF1F7">B</text>
+<rect x="895" y="445" width="288" height="94" rx="2" fill="#344659"/>
+<text x="927" y="503.8" font-size="38" font-weight="bold" fill="#EDF1F7">B</text>
+<text x="1024" y="503.8" font-size="38" font-weight="bold" fill="#EDF1F7">B</text>
+<text x="1121" y="503.8" font-size="38" font-weight="bold" fill="#EDF1F7">B</text>
+<rect x="895" y="542" width="288" height="94" rx="2" fill="#344659"/>
+<text x="927" y="600.8" font-size="38" font-weight="bold" fill="#EDF1F7">B</text>
+<text x="1024" y="600.8" font-size="38" font-weight="bold" fill="#F0C486">C</text>
+<text x="1121" y="600.8" font-size="38" font-weight="bold" fill="#EDF1F7">B</text>
+<text x="1217" y="328.6" font-size="25" font-weight="bold" fill="#80D7DE">LAYER 2</text>
+<rect x="1217" y="348" width="94" height="94" rx="2" fill="#344659"/>
+<rect x="1411" y="348" width="94" height="94" rx="2" fill="#344659"/>
+<text x="1250" y="406.8" font-size="38" font-weight="bold" fill="#80D7DE">S</text>
+<ellipse cx="1362" cy="396" rx="4" ry="4" fill="#344659"/>
+<text x="1444" y="406.8" font-size="38" font-weight="bold" fill="#80D7DE">S</text>
+<ellipse cx="1266" cy="494" rx="4" ry="4" fill="#344659"/>
+<ellipse cx="1362" cy="494" rx="4" ry="4" fill="#344659"/>
+<ellipse cx="1460" cy="494" rx="4" ry="4" fill="#344659"/>
+<rect x="1217" y="542" width="94" height="94" rx="2" fill="#344659"/>
+<rect x="1411" y="542" width="94" height="94" rx="2" fill="#344659"/>
+<text x="1250" y="600.8" font-size="38" font-weight="bold" fill="#80D7DE">S</text>
+<ellipse cx="1362" cy="590" rx="4" ry="4" fill="#344659"/>
+<text x="1444" y="600.8" font-size="38" font-weight="bold" fill="#80D7DE">S</text>
+<text x="1539" y="328.6" font-size="25" font-weight="bold" fill="#80D7DE">LAYER 3</text>
+<rect x="1539" y="348" width="288" height="94" rx="2" fill="#344659"/>
+<text x="1572" y="406.8" font-size="38" font-weight="bold" fill="#80D7DE">S</text>
+<text x="1669" y="406.8" font-size="38" font-weight="bold" fill="#80D7DE">S</text>
+<text x="1766" y="406.8" font-size="38" font-weight="bold" fill="#80D7DE">S</text>
+<ellipse cx="1588" cy="494" rx="4" ry="4" fill="#344659"/>
+<ellipse cx="1684" cy="494" rx="4" ry="4" fill="#344659"/>
+<ellipse cx="1782" cy="494" rx="4" ry="4" fill="#344659"/>
+<ellipse cx="1588" cy="590" rx="4" ry="4" fill="#344659"/>
+<ellipse cx="1684" cy="590" rx="4" ry="4" fill="#344659"/>
+<ellipse cx="1782" cy="590" rx="4" ry="4" fill="#344659"/>
+<rect x="891" y="783" width="954" height="2" rx="2" fill="#344659"/>
+<text x="891" y="826.4" font-size="28" font-weight="bold" fill="#F0C486">↑   FRONT     /     Stand here and look toward the back</text>
+</g></svg>

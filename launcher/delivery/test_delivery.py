@@ -107,6 +107,10 @@ def worker(path,mode,server="",world="",issuer=""):
                                 tag=f'href="{root}/{name}"'
                                 assert tag in html and tag in single.text
                             assert single.text.count("<section ")==1 and f'id="{target}"' in single.text
+                            if target=="wiki":
+                                for slug in ("guide","controls","section-camp","section-kitchen","section-machines","section-rites","trials"):
+                                    field_link=f'href="https://cybersicilian.github.io/exilecraft/field-{slug}.html"'
+                                    assert html.count(field_link)==single.text.count(field_link)==1
                             if target=="requirements":
                                 for text in ("16 GB or more recommended","Experimental for multiplayer only",
                                              "8 GB PC · Experimental","4 GiB","8 GiB","additional RAM"):

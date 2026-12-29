@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="42 154 876 527" width="876" height="527" role="img" aria-labelledby="map desc">
+<title id="map">Extend a Service Upgrade • Layout</title>
+<desc id="desc">LAYER 1 / CORE IS BELOW THE LOWER ROW ON THIS PLAN · Oak Planks · Fluid Pipe · LAYER 2 / ABOVE THE FIRST · Copper Casing · Exile Cauldron · Glass</desc>
+<rect x="42" y="154" width="876" height="527" fill="#101721"/>
+<g font-family="Arial,Helvetica,sans-serif">
+<text x="58" y="193.6" font-size="25" font-weight="bold" fill="#F0C486">LAYER 1    /    CORE IS BELOW THE LOWER ROW ON THIS PLAN</text>
+<rect x="58" y="214" width="274" height="80" rx="2" fill="#344659"/>
+<text x="101" y="266" font-size="35" font-weight="bold" fill="#EDF1F7">Oak Planks</text>
+<rect x="342" y="214" width="274" height="80" rx="2" fill="#344659"/>
+<text x="385" y="266" font-size="35" font-weight="bold" fill="#EDF1F7">Oak Planks</text>
+<rect x="626" y="214" width="274" height="80" rx="2" fill="#344659"/>
+<text x="669" y="266" font-size="35" font-weight="bold" fill="#EDF1F7">Oak Planks</text>
+<rect x="58" y="304" width="274" height="80" rx="2" fill="#344659"/>
+<text x="101" y="357" font-size="35" font-weight="bold" fill="#EDF1F7">Oak Planks</text>
+<rect x="342" y="304" width="274" height="80" rx="2" fill="#F0C486"/>
+<text x="395" y="357" font-size="35" font-weight="bold" fill="#11161F">Fluid Pipe</text>
+<rect x="626" y="304" width="274" height="80" rx="2" fill="#344659"/>
+<text x="669" y="357" font-size="35" font-weight="bold" fill="#EDF1F7">Oak Planks</text>
+<text x="58" y="462.6" font-size="25" font-weight="bold" fill="#F0C486">LAYER 2    /    ABOVE THE FIRST</text>
+<rect x="58" y="493" width="274" height="80" rx="2" fill="#344659"/>
+<text x="74" y="545.1" font-size="34" font-weight="bold" fill="#EDF1F7">Copper Casing</text>
+<rect x="342" y="493" width="274" height="80" rx="2" fill="#344659"/>
+<text x="360" y="545.1" font-size="34" font-weight="bold" fill="#EDF1F7">Exile Cauldron</text>
+<rect x="626" y="493" width="274" height="80" rx="2" fill="#344659"/>
+<text x="642" y="545.1" font-size="34" font-weight="bold" fill="#EDF1F7">Copper Casing</text>
+<rect x="58" y="584" width="274" height="80" rx="2" fill="#344659"/>
+<text x="147" y="636" font-size="35" font-weight="bold" fill="#EDF1F7">Glass</text>
+<rect x="342" y="584" width="274" height="80" rx="2" fill="#344659"/>
+<text x="358" y="635.1" font-size="34" font-weight="bold" fill="#EDF1F7">Copper Casing</text>
+<rect x="626" y="584" width="274" height="80" rx="2" fill="#344659"/>
+<text x="715" y="636" font-size="35" font-weight="bold" fill="#EDF1F7">Glass</text>
+</g></svg>

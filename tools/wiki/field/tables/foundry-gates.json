@@ -1,0 +1,10 @@
+{
+ "title": "Foundry Gates",
+ "section": "Measurements",
+ "edition": "BC27",
+ "slug": "field-log-foundry-gates",
+ "intro": "",
+ "guide": 0,
+ "head": ["Walkthrough","Check","Observation","Count","Inputs in group"],
+ "rows": [["G120","Descent","direct",4,24],["G120","Descent","no destination",6,24],["G120","Descent","portal",2,24],["G120","Descent","sealed",12,24],["G121","Ascent","refused",10,12],["G121","Ascent","returned",2,12],["G123","Barrier CAST_LOCK","opened",8,32],["G123","Barrier CAST_LOCK","refused",24,32],["G123","Barrier HANGAR_LOCK","opened",8,32],["G123","Barrier HANGAR_LOCK","refused",24,32],["G123","Single row 1","left 0",1,1],["G123","Single row 100","left 37",1,1],["G123","Single row 12","left 0",1,1],["G123","Single row 2","left 0",1,1],["G123","Single row 32","left 0",1,1],["G123","Single row 6","left 0",1,1],["G123","Single row 60","left 0",1,1],["G123","Single row 63","left 0",1,1],["G123","Single row 64","left 1",1,1],["G123","Single row 65","left 2",1,1],["G124","Barrier KEEPER_SEAL","opened",16,32],["G124","Barrier KEEPER_SEAL","refused",16,32],["G125","Pod LOWER","busy",8,48],["G125","Pod LOWER","fitted",4,48],["G125","Pod LOWER","register",8,48],["G125","Pod LOWER","unavailable",4,48],["G125","Pod LOWER","unrelated",16,48],["G125","Pod LOWER","waiting",8,48],["G125","Pod UPPER","busy",8,48],["G125","Pod UPPER","fitted",4,48],["G125","Pod UPPER","register",8,48],["G125","Pod UPPER","unavailable",4,48],["G125","Pod UPPER","unrelated",16,48],["G125","Pod UPPER","waiting",8,48],["G186","Nine slots","keepsake",45,117],["G186","Nine slots","other or empty",45,117],["G186","Nine slots","over nine",27,117],["G186","Private shares","second player still had it",72,72]]
+}

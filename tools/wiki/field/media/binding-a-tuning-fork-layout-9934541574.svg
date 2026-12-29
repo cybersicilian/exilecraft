@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="886 152 993 352" width="993" height="352" role="img" aria-labelledby="map desc">
+<title id="map">Binding a Tuning Fork • Layout</title>
+<desc id="desc">Altar recipe · Copper Ingot · Red Dye · B/Stone Bricks · Amethyst Shard · Three separate wells · 4 copper ingots together · Brass Ingot · 1 brass ingot · 1 amethyst shard</desc>
+<rect x="886" y="152" width="993" height="352" fill="#101721"/>
+<defs>
+<symbol id="iebccaba00d" viewBox="0 0 100 100"><image width="100" height="100" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQBAMAAADt3eJSAAAAG1BMVEUAAAD7w7b8mYLnfFbBWjacTjGcRSmKQSltNCFALkIDAAAAAXRSTlMAQObYZgAAAF9JREFUeNpjwAHSIBRbmksBmJvsGmIO4jqbhDqbFDAkORu7hhgrmTMkK5u4GCm5RjAkOxkrKbuEAxkhQq4hruUeDMmhKqFAgQYGNlfVENeOBgYGhlRTjw6IuRkN2O0FAIf/FK7CRf/vAAAAAElFTkSuQmCC"/></symbol>
+<symbol id="ib35a1e3297" viewBox="0 0 100 100"><image width="100" height="100" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQBAMAAADt3eJSAAAAFVBMVEUAAADvbWLSRD+oLEeOJjyBKTV5HCfUIrZ6AAAAAXRSTlMAQObYZgAAAFFJREFUeNpjwA9YEyBUaJAbG4gRqCKokgQSCzJyMhFUA0k5Kjs6ioGkhFQEFc1ADCUTIScQI8jYRcnZDchgc1FyMgGblKzsnMYAAmxpaVgtBAABiQvTjKCZ5gAAAABJRU5ErkJggg=="/></symbol>
+<symbol id="i33da66239c" viewBox="0 0 100 100"><image width="100" height="100" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQBAMAAADt3eJSAAAAFVBMVEWcmZyLiYt/f394dnhqbWpjY2NaWVo/4AZ+AAAAbUlEQVR42hWJsREDIRDEuC3A7F7gmKMDXK5bIHFLXwHwDWBeo0AzAtOD3rhd8qqEnSUOEqZh29cTMZA1wb0iXy+iIeQNhKpqSBn923/9gCbnOhcXSWMh8jLavTaMeR4dCk97lQlZ4ic8IKlUSX8TNSDr6TM/jQAAAABJRU5ErkJggg=="/></symbol>
+<symbol id="i24fa75f6b7" viewBox="0 0 100 100"><image width="100" height="100" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQBAMAAADt3eJSAAAAGFBMVEUAAAD//dX+y+bPoPOzjvONasxvT6tUOYoaPFOGAAAAAXRSTlMAQObYZgAAAE5JREFUeNpjwA7Y0tIgjCQldYiAk6I5RMBFOBwsYOScCmakGJmmFoAEXAxT00ECqaEqYAGGspAQsABDeVlIAYSRHs4ABuylCQwQkIZqMQDBkg6s9kncBgAAAABJRU5ErkJggg=="/></symbol>
+<symbol id="iaa27417662" viewBox="0 0 100 100"><image width="100" height="100" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQBAMAAADt3eJSAAAAHlBMVEUAAAD//vX/+cf/65T7zGjToVW1eEmZWj12Ri1gLyQUxjy7AAAAAXRSTlMAQObYZgAAAFdJREFUeNpjwAHKIRR7uUsDmFvibOIBol2MjY2BQuzKxsZGym4TGNgdjZVUysuADBch94oOECPErKMDzAg1B9IzGRg4S93bM2eCjJlePnMC2FzOmTjsBQARsxcnxDikvwAAAABJRU5ErkJggg=="/></symbol>
+</defs>
+<g font-family="Arial,Helvetica,sans-serif">
+<text x="902" y="201" font-size="35" font-weight="bold" fill="#80D7DE">Altar recipe</text>
+<rect x="902" y="234" width="81" height="81" rx="2" fill="#344659"/>
+<use x="910" y="242" width="65" height="65" href="#iebccaba00d"/>
+<rect x="988" y="234" width="81" height="81" rx="2" fill="#344659"/>
+<use x="996" y="242" width="65" height="65" href="#ib35a1e3297"/>
+<rect x="1074" y="234" width="81" height="81" rx="2" fill="#344659"/>
+<use x="1082" y="242" width="65" height="65" href="#iebccaba00d"/>
+<rect x="902" y="320" width="81" height="81" rx="2" fill="#344659"/>
+<use x="910" y="328" width="65" height="65" href="#i33da66239c"/>
+<rect x="988" y="320" width="81" height="81" rx="2" fill="#344659"/>
+<use x="996" y="328" width="65" height="65" href="#i24fa75f6b7"/>
+<rect x="1074" y="320" width="81" height="81" rx="2" fill="#344659"/>
+<use x="1082" y="328" width="65" height="65" href="#i33da66239c"/>
+<rect x="902" y="406" width="81" height="81" rx="2" fill="#344659"/>
+<use x="910" y="414" width="65" height="65" href="#i33da66239c"/>
+<rect x="988" y="406" width="81" height="81" rx="2" fill="#344659"/>
+<use x="996" y="414" width="65" height="65" href="#i33da66239c"/>
+<rect x="1074" y="406" width="81" height="81" rx="2" fill="#344659"/>
+<use x="1082" y="414" width="65" height="65" href="#i33da66239c"/>
+<text x="1228" y="201" font-size="35" font-weight="bold" fill="#80D7DE">Three separate wells</text>
+<use x="1230" y="232" width="64" height="64" href="#iebccaba00d"/>
+<text x="1315" y="277.2" font-size="31" font-weight="bold" fill="#EDF1F7">4 copper ingots together</text>
+<use x="1230" y="317" width="64" height="64" href="#iaa27417662"/>
+<text x="1315" y="362.2" font-size="31" font-weight="bold" fill="#EDF1F7">1 brass ingot</text>
+<use x="1230" y="402" width="64" height="64" href="#i24fa75f6b7"/>
+<text x="1315" y="447.2" font-size="31" font-weight="bold" fill="#EDF1F7">1 amethyst shard</text>
+</g></svg>

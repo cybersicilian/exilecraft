@@ -61,6 +61,11 @@ h1, h2, h3, h4 { text-wrap: balance; }
 .menu-btn { display: none; background: none; border: 1px solid var(--brass-lo); color: var(--bar-ink); border-radius: 4px; height: 36px; width: 40px; cursor: pointer; font-size: 18px; }
 .theme-btn { background: none; border: 1px solid var(--brass-lo); color: var(--bar-ink); border-radius: 4px; height: 36px; padding: 0 10px; cursor: pointer; font: 500 var(--step--1) var(--f-body); }
 
+/* Cross-links shared by regular wiki articles, guides and the field guide. */
+.fg-links { display: flex; flex-wrap: wrap; gap: 5px 16px; margin: 6px 0 12px; }
+.fg-links a { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; min-height: 28px; }
+.fg-links a::before { content: ""; display: inline-block; flex: none; width: 6px; height: 6px; background: var(--brass); transform: rotate(45deg); }
+
 /* ---- shell */
 .shell { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 212px minmax(0, 1fr); gap: 22px;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 48px; }

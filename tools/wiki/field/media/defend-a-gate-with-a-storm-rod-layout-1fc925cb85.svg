@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="42 154 876 528" width="876" height="528" role="img" aria-labelledby="map desc">
+<title id="map">Defend a Gate with a Storm Rod • Layout</title>
+<desc id="desc">TIER II / TOP VIEW • ONE VALID POSITION · Gold · Stone · Rod · Basin · Place the rod above polished deepslate.</desc>
+<rect x="42" y="154" width="876" height="528" fill="#101721"/>
+<g font-family="Arial,Helvetica,sans-serif">
+<text x="58" y="193.6" font-size="25" font-weight="bold" fill="#F0C486">TIER II    /    TOP VIEW    •    ONE VALID POSITION</text>
+<rect x="58" y="222" width="160" height="65" rx="2" fill="#344659"/>
+<text x="103" y="265.2" font-size="31" font-weight="bold" fill="#EDF1F7">Gold</text>
+<rect x="228" y="222" width="160" height="65" rx="2" fill="#344659"/>
+<text x="266" y="265.2" font-size="31" font-weight="bold" fill="#EDF1F7">Stone</text>
+<rect x="399" y="222" width="160" height="65" rx="2" fill="#F0C486"/>
+<text x="449" y="265.2" font-size="31" font-weight="bold" fill="#11161F">Rod</text>
+<rect x="569" y="222" width="160" height="65" rx="2" fill="#344659"/>
+<text x="606" y="265.2" font-size="31" font-weight="bold" fill="#EDF1F7">Stone</text>
+<rect x="740" y="222" width="160" height="65" rx="2" fill="#344659"/>
+<text x="785" y="265.2" font-size="31" font-weight="bold" fill="#EDF1F7">Gold</text>
+<rect x="58" y="297" width="160" height="65" rx="2" fill="#344659"/>
+<text x="95" y="339.2" font-size="31" font-weight="bold" fill="#EDF1F7">Stone</text>
+<rect x="740" y="297" width="160" height="65" rx="2" fill="#344659"/>
+<text x="777" y="339.2" font-size="31" font-weight="bold" fill="#EDF1F7">Stone</text>
+<rect x="58" y="371" width="160" height="65" rx="2" fill="#344659"/>
+<text x="95" y="414.2" font-size="31" font-weight="bold" fill="#EDF1F7">Stone</text>
+<rect x="399" y="371" width="160" height="65" rx="2" fill="#344659"/>
+<text x="437" y="414.2" font-size="31" font-weight="bold" fill="#EDF1F7">Basin</text>
+<rect x="740" y="371" width="160" height="65" rx="2" fill="#344659"/>
+<text x="777" y="414.2" font-size="31" font-weight="bold" fill="#EDF1F7">Stone</text>
+<rect x="58" y="446" width="160" height="65" rx="2" fill="#344659"/>
+<text x="95" y="488.2" font-size="31" font-weight="bold" fill="#EDF1F7">Stone</text>
+<rect x="740" y="446" width="160" height="65" rx="2" fill="#344659"/>
+<text x="777" y="488.2" font-size="31" font-weight="bold" fill="#EDF1F7">Stone</text>
+<rect x="58" y="520" width="160" height="65" rx="2" fill="#344659"/>
+<text x="103" y="563.2" font-size="31" font-weight="bold" fill="#EDF1F7">Gold</text>
+<rect x="228" y="520" width="160" height="65" rx="2" fill="#344659"/>
+<text x="266" y="563.2" font-size="31" font-weight="bold" fill="#EDF1F7">Stone</text>
+<rect x="399" y="520" width="160" height="65" rx="2" fill="#344659"/>
+<text x="436" y="563.2" font-size="31" font-weight="bold" fill="#EDF1F7">Stone</text>
+<rect x="569" y="520" width="160" height="65" rx="2" fill="#344659"/>
+<text x="606" y="563.2" font-size="31" font-weight="bold" fill="#EDF1F7">Stone</text>
+<rect x="740" y="520" width="160" height="65" rx="2" fill="#344659"/>
+<text x="785" y="563.2" font-size="31" font-weight="bold" fill="#EDF1F7">Gold</text>
+<text x="58" y="658.5" font-size="27" font-weight="bold" fill="#80D7DE">Place the rod above polished deepslate.</text>
+</g></svg>

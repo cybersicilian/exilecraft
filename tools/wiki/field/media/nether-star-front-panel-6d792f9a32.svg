@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="42 154 883 428" width="883" height="428" role="img" aria-labelledby="map desc">
+<title id="map">Nether Star • Front Panel</title>
+<desc id="desc">FRONT PANEL / GOLD MARKS THE REUSABLE SAMPLE · 1,200,000 FE · 16 × Charcoal · Empty · 8,000 mB · Nether Star · 1 × Nether Star · Top row / Power • Feed • Companion · Base / Liquid Resonance • Sample • Output</desc>
+<rect x="42" y="154" width="883" height="428" fill="#101721"/>
+<g font-family="Arial,Helvetica,sans-serif">
+<text x="58" y="193.6" font-size="25" font-weight="bold" fill="#F0C486">FRONT PANEL    /    GOLD MARKS THE REUSABLE SAMPLE</text>
+<rect x="58" y="228" width="274" height="114" rx="2" fill="#344659"/>
+<text x="90" y="297" font-size="35" font-weight="bold" fill="#EDF1F7">1,200,000 FE</text>
+<rect x="342" y="228" width="274" height="114" rx="2" fill="#344659"/>
+<text x="365" y="297" font-size="35" font-weight="bold" fill="#EDF1F7">16 × Charcoal</text>
+<rect x="627" y="228" width="274" height="114" rx="2" fill="#344659"/>
+<text x="710" y="297" font-size="35" font-weight="bold" fill="#EDF1F7">Empty</text>
+<rect x="58" y="352" width="274" height="114" rx="2" fill="#344659"/>
+<text x="118" y="420" font-size="35" font-weight="bold" fill="#EDF1F7">8,000 mB</text>
+<rect x="342" y="352" width="274" height="114" rx="2" fill="#F0C486"/>
+<text x="385" y="420" font-size="35" font-weight="bold" fill="#11161F">Nether Star</text>
+<rect x="627" y="352" width="274" height="114" rx="2" fill="#344659"/>
+<text x="643" y="420.1" font-size="34" font-weight="bold" fill="#EDF1F7">1 × Nether Star</text>
+<text x="58" y="516.5" font-size="27" font-weight="bold" fill="#80D7DE">Top row    /    Power    •    Feed    •    Companion</text>
+<text x="58" y="558.5" font-size="27" font-weight="bold" fill="#80D7DE">Base    /    Liquid Resonance    •    Sample    •    Output</text>
+</g></svg>
