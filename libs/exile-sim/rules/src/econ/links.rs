@@ -174,7 +174,17 @@ impl Link {
         self.trunk || self.length <= k.spec().range
     }
 
+    /// Commons TownLinks: the inward town supplies a feeder. An old link can have its hamlet first.
+    pub fn built_from_b(&self, ends: &Ends) -> bool {
+        self.trunk && tier(&ends.tier_a) == 0 && tier(&ends.tier_b) > 0
+    }
+
     fn allows(&self, ends: &Ends, k: Kind) -> bool {
+        // A village can pave or run a ferry all the way to a hamlet. Stations still need both actual towns.
+        if self.trunk && k == (if self.sea { Kind::River } else { Kind::Road }) {
+            let builder = if self.built_from_b(ends) { &ends.tier_b } else { &ends.tier_a };
+            return tier(builder) >= k.spec().min_tier && ends.act >= k.spec().min_act;
+        }
         if !self.sea {
             return ends.allows(k);
         }
@@ -342,6 +352,21 @@ mod tests {
         assert_eq!(builders(0, 0), 0);
         assert!(Kind::ALL.iter().all(|&k| Kind::at(k.rank()) == Some(k) && Kind::of(k.name()) == Some(k)));
         assert_eq!((Kind::at(-1), Kind::of("rail")), (None, Some(Kind::Road)), "no kind under way; rails are roads");
+    }
+
+    #[test]
+    fn a_village_builds_to_a_hamlet_in_either_saved_order() {
+        let mut road = Link::realm_road(1500.0);
+        let outward = ends("village", &[], "hamlet", &[], 0);
+        let inward = ends("hamlet", &[], "village", &[], 0);
+        assert!(!road.built_from_b(&outward));
+        assert!(road.built_from_b(&inward));
+        assert_eq!(road.best(&outward), Kind::Road);
+        assert_eq!(road.best(&inward), Kind::Road);
+        assert_eq!(road.best(&ends("hamlet", &[], "hamlet", &[], 0)), Kind::Trail);
+        assert_eq!(link(200.0, Kind::Trail).best(&outward), Kind::Trail);
+        road.sea = true;
+        assert_eq!(road.best(&inward), Kind::River);
     }
 
     #[test]

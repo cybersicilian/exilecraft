@@ -78,4 +78,5 @@ In all, **5,995 Jev calls, 15,191,698 input tokens, $0.638** (Jev 1.14 at $0.042
   tomb on the same land. The plan itself is unchanged, so a world without a history lays the same city as before.
 - #1686 The Settler and Starwatch capitals as living Commons towns. Since 2026-12-05 each is founded as one town at
   its middle (`#exile_commons:one_town`, docs/townsfolk-and-merchants.md), and its rooms are typed by their plan
-  (above). The hub role (the capital heading its region's settlement road tree) and the in-world look remain.
+  (above). A founded capital now heads its region’s roads even when a neighbouring town has more people.
+  The in-world check remains under [#3806](https://github.com/cybersicilian/exilecraft/issues/3806).

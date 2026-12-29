@@ -1,7 +1,11 @@
 {
-  "_doc": "Road surfaces (#1465): the material you carry -> the road it makes, one item a tile. Read by the road tamper and by town roads (RoadWorks paves with the town material's road). bare = the road with nothing carried. A carried road block lays itself. Every road here must be a Via Romana path block (pack/config/via_romana.json); tools/progression/check_road_surfaces.py checks it.",
+  "_doc": "Road surfaces (#1465): the material you carry -> the road it makes, one item a tile. Read by the road tamper and by town roads (grades override the default town material by road quality). bare = the road with nothing carried. A carried road block lays itself. Every road here must be a Via Romana path block (pack/config/via_romana.json); tools/progression/check_road_surfaces.py checks it.",
   "bare": "minecraft:dirt_path",
   "town": "minecraft:cobblestone",
+  "grades": {
+    "gravel": "minecraft:gravel",
+    "flagstone": "minecraft:stone"
+  },
   "surfaces": {
     "_loose": "Loose ground tamped into a path",
     "minecraft:gravel": "mcwpaths:gravel_path_block",

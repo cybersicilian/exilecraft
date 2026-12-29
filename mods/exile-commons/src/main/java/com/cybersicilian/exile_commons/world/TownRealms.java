@@ -9,8 +9,7 @@ import java.util.UUID;
  * generally connected to each other, feeding in to the capital of the parent"). Each realm is a {@link FeederTree.Group}
  * of town ids: a barony's towns under its capital town, a duchy's baronies under the duchy's capital, up to the
  * independent holding. {@link TownLinks} opens a realm road along every feed. Legends' {@code realm/RealmRoads}
- * installs the live one while a world with a history is open; without it no town is in a realm, and links open only
- * between towns within reach, as before.
+ * installs the live one while a world with a history is open; without it Commons still joins towns by mapped region.
  */
 @FunctionalInterface
 public interface TownRealms {

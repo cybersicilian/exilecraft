@@ -196,11 +196,14 @@ duchy's, the duchies' under the crown's. In each group every town feeds one near
 reach counting half of how far that one still is from the capital (`libs/exile-rules` `world/FeederTree`), so
 neighbours join each other and their road runs on toward the capital, and a town out on its own goes straight there.
 Commons opens a **realm road** along every feed (`world/TownLinks`, `Transport.Link.trunk`): it opens whatever its
-length, the town nearer the capital builds it as it builds any road (a hamlet's stays a trail until it is a village),
+length, the town nearer the capital builds it as it builds any road (a village can also build outward from the other end),
 and once it is a road it carries trade and travellers the whole way. Legends `realm/RealmRoads` reads the groups from the
-records (a town is in the barony whose land it stands on; a holding's capital is its most-peopled town on its seat's
-land, else its seat-holding vassal's capital), so the roads follow each season's lieges. Towns on unheld land, and
-roads between towns of two realms, still open by reach, and toll posts stand where those cross (Ian's card,
+records, so the roads follow each season's lieges. Each settled land sends only its chief to the next tier.
+A founded faction capital heads its region, otherwise the largest population wins, breaking ties by town ID.
+The chief on the recorded seat's land, or the vassal holding it, heads the holding. With no settled seat, the
+same capital and population rule applies among its chiefs. Towns on unheld land share local roads within
+each known region, even before a generated hub appears. Roads between realms still open by reach,
+and toll posts stand where those cross (Ian's card,
 2026-12-05: "By reach only", over a network joining every realm's capital). A town with no builder lays its roads with
 a gang of one hand per 8 townsfolk (Ian's card, 2026-12-05), so realm roads get paved in fresh villages too. The history lays the
 same roads as sites (step 14, `Places`, Java and Rust, [#1949](https://github.com/cybersicilian/exilecraft/issues/1949)):

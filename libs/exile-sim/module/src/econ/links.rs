@@ -66,9 +66,10 @@ pub fn grow(ctx: &ReducerContext, w: u64, dawns: usize) {
             tier_a: a.tier.clone(), features_a: features(a), tier_b: b.tier.clone(), features_b: features(b), act: ACT,
             river_connects: false,
         };
-        let builders = links::builders(hands.get(&a.town).copied().unwrap_or(0), a.population);
+        let sponsor = if link.built_from_b(&ends) { b } else { a };
+        let builders = links::builders(hands.get(&sponsor.town).copied().unwrap_or(0), sponsor.population);
         let markets: Vec<EconMarket> = ctx.db.econ_market().world().filter(w)
-            .filter(|m| m.town == a.town && materials.contains(m.good.as_str())).collect();
+            .filter(|m| m.town == sponsor.town && materials.contains(m.good.as_str())).collect();
         let mut stock: BTreeMap<String, f64> = markets.iter().map(|m| (m.good.clone(), m.stock)).collect();
         for _ in 0..dawns {
             link.day(&ends, builders, &mut stock);

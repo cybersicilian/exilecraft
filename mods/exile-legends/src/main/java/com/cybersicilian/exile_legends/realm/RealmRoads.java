@@ -5,12 +5,12 @@ import com.cybersicilian.exile.rules.realm.model.Holding;
 import com.cybersicilian.exile.rules.realm.model.Ids.LandId;
 import com.cybersicilian.exile.rules.sim.SimService;
 import com.cybersicilian.exile.rules.world.FeederTree;
+import com.cybersicilian.exile_commons.world.RegionalRoads;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_commons.world.TownLinks;
 import com.cybersicilian.exile_commons.world.TownRealms;
 import com.cybersicilian.exile_core.sim.SimEvents;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -28,16 +28,11 @@ import net.neoforged.neoforge.event.server.ServerStoppedEvent;
  * towns from here ({@link TownRealms}) and joins each realm's towns by roads that run to the capital above them: a
  * barony's towns to its capital, the baronies' capitals to their duchy's, the duchies' to the crown's. A town stands in
  * the barony whose land it is on, read from the records the simulation last sent (as {@link RealmTrade} reads them),
- * so the roads follow each season's wars, revolts and new lieges. A holding's capital is its most-peopled town on its
- * seat's land, else the capital of the vassal that holds its seat, else its most-peopled town or vassal capital. Towns
- * on land no realm holds are in none and keep the links their reach gives them.
+ * so the roads follow each season's wars, revolts and new lieges. Each land first gathers its own
+ * settlements under a founded capital or its largest town. Its chief connects to the holding's seat, directly or
+ * through another chief. Unheld lands use Commons' local roads.
  */
 final class RealmRoads {
-    /** Most people first; between equals, the lower id. */
-    private static final Comparator<SettlementData.Town> PEOPLED = Comparator
-            .comparingInt((SettlementData.Town t) -> t.settlement.people.size())
-            .thenComparing(t -> t.settlement.id, Comparator.reverseOrder());
-
     private RealmRoads() {}
 
     static void init() {
@@ -64,45 +59,26 @@ final class RealmRoads {
         return out;
     }
 
-    /** A holding's towns as a group under its capital, with its capital's people; empty when it holds no town. */
-    private record Realm(Holding holding, FeederTree.Group<UUID> group, int people) {}
-
-    private static Optional<Realm> realm(Index ix, Holding h, Map<LandId, List<SettlementData.Town>> byLand,
-                                         Set<UUID> placed) {
-        List<SettlementData.Town> own = new ArrayList<>();
-        for (LandId l : h.lands()) {
-            for (SettlementData.Town t : byLand.getOrDefault(l, List.of())) if (placed.add(t.settlement.id)) own.add(t);
-        }
-        List<Realm> parts = new ArrayList<>();
-        for (Holding v : ix.vassals(h)) realm(ix, v, byLand, placed).ifPresent(parts::add);
-        if (own.isEmpty() && parts.isEmpty()) return Optional.empty();
-
+    private static Optional<RegionalRoads> realm(Index ix, Holding h, Map<LandId, List<SettlementData.Town>> byLand,
+                                                  Set<UUID> placed) {
         LandId seat = ix.seat(h);
-        Optional<SettlementData.Town> atSeat = byLand.getOrDefault(seat, List.of()).stream().filter(own::contains)
-                .max(PEOPLED);
-        UUID capital;
-        int people;
-        if (atSeat.isPresent()) {
-            capital = atSeat.get().settlement.id;
-            people = atSeat.get().settlement.people.size();
-        } else {
-            Optional<Realm> seatPart = parts.stream().filter(p -> ix.lands(p.holding()).contains(seat)).findFirst();
-            Optional<SettlementData.Town> bigTown = own.stream().max(PEOPLED);
-            Optional<Realm> bigPart = parts.stream().max(Comparator.comparingInt(Realm::people));
-            if (seatPart.isPresent()) {
-                capital = seatPart.get().group().capital();
-                people = seatPart.get().people();
-            } else if (bigTown.isPresent() && (bigPart.isEmpty()
-                    || bigTown.get().settlement.people.size() >= bigPart.get().people())) {
-                capital = bigTown.get().settlement.id;
-                people = bigTown.get().settlement.people.size();
-            } else {
-                capital = bigPart.get().group().capital();
-                people = bigPart.get().people();
+        Optional<RegionalRoads> atSeat = Optional.empty();
+        List<RegionalRoads> parts = new ArrayList<>();
+        for (LandId land : h.lands()) {
+            List<SettlementData.Town> towns = new ArrayList<>();
+            for (SettlementData.Town t : byLand.getOrDefault(land, List.of())) {
+                if (placed.add(t.settlement.id)) towns.add(t);
             }
+            if (towns.isEmpty()) continue;
+            RegionalRoads part = RegionalRoads.local(towns);
+            parts.add(part);
+            if (seat.equals(land)) atSeat = Optional.of(part);
         }
-        List<UUID> places = own.stream().map(t -> t.settlement.id).toList();
-        List<FeederTree.Group<UUID>> groups = parts.stream().map(Realm::group).toList();
-        return Optional.of(new Realm(h, new FeederTree.Group<>(capital, places, groups), people));
+        for (Holding v : ix.vassals(h)) {
+            Optional<RegionalRoads> part = realm(ix, v, byLand, placed);
+            part.ifPresent(parts::add);
+            if (atSeat.isEmpty() && part.isPresent() && ix.lands(v).contains(seat)) atSeat = part;
+        }
+        return parts.isEmpty() ? Optional.empty() : Optional.of(RegionalRoads.join(parts, atSeat));
     }
 }

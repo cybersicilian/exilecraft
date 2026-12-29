@@ -801,15 +801,14 @@ Ian, 2026-12-08: "let's also get rid of vanilla villages as well"); the settleme
 instead. A vanilla villager met anywhere else (a Trek castle, an outpost cage) founds no town: it joins the nearest
 town's books (#2744). The boot check is #2697.
 
-**Paths (#2699).** A generated settlement is an ordinary Commons town, so `TownLinks` joins it as any town:
-inside a realm, by the realm's roads to its capital whatever the distance (Legends `realm/RealmRoads` reads the town's
-land); outside one, along the generated settlements' tree (`TownLinks.hubs`, built by Exile Command's
-`compat/SettlementHubs`): each hamlet and steading feeds its nearest hub, and each hub feeds the next hub toward the
-Foundry, whatever the distance, as realm roads do. A town no tree or realm holds is joined by reach only (Ian's card,
-2026-12-05): a trail within 320 blocks for a hamlet-sized town and a road within 640 once both ends are villages. On
-a feed the town fed toward builds the road and its tier stands for both ends (`TownLinks.ends`; Ian, 2026-12-11,
-#2745: "pave the roads now"), so a hub paves the road to its hamlets and steadings from the start; off a feed a link
-is a road only when both ends are villages. A fresh hub's gang is 2 hands at 24 blocks a day and paving costs 0.5
+**Paths (#2699, [#3806](https://github.com/cybersicilian/exilecraft/issues/3806)).** All Commons towns in a
+mapped region feed its founded capital or most populous town. The local chiefs link up toward the seat of
+their holding, through its lieges to the crown. Outside recorded realms the regional roads still form.
+Generated settlements there also keep their hub network (`TownLinks.hubs`, Exile Command `compat/SettlementHubs`).
+Other links open within reach, 320 blocks for a trail or 640 for a road between villages. On a feeder a village
+can pave all the way to a hamlet. Two hamlets start with a footpath. Wealth, terrain and danger determine
+the surface when paving starts (see [Roads between towns](townsfolk-and-merchants.md#roads-between-towns)).
+A fresh hub's gang is 2 hands at 24 blocks a day and paving costs 0.5
 stone a block, so a hub-to-hub road still takes weeks (speed untuned; raise `TownLinks.GANG_PER` or
 `Kind.ROAD.blocksPerBuilderDay` to change it). Every trail now wears a dirt footpath one block wide along its planned
 route (Commons `world/RoadWorks.wear`, `Transport.Link.worn`), so a steading near a town has a path you can see

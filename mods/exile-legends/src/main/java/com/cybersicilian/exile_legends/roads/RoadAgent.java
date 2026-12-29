@@ -120,6 +120,13 @@ final class RoadAgent {
     private RoadAgent() {}
 
     static void init() {
+        com.cybersicilian.exile_commons.world.RoadWorks.feared = (level, route) -> {
+            if (NAMED.isEmpty()) return false;
+            for (int i = 0; i < route.size(); i++) {
+                if (feared(level, route.x(i), route.z(i))) return true;
+            }
+            return false;
+        };
         NeoForge.EVENT_BUS.addListener(RoadAgent::onTick);
         NeoForge.EVENT_BUS.addListener(RoadAgent::onImpact);
         NeoForge.EVENT_BUS.addListener(RoadAgent::onUseBlock);
