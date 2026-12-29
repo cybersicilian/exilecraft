@@ -566,7 +566,7 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
                 }
             }
             if (init != null)
-                allocation.desc = init.owner = "com/cybersicilian/exile_core/client/perf/AppendOnlySet";
+                allocation.desc = init.owner = "com/cybersicilian/exile_core/client/perf/ModelKeySet";
         }
     }
 

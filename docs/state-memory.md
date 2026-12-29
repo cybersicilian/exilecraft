@@ -762,42 +762,91 @@ The .7 Compact debug log records the Alex's Caves visibility restriction in both
 
 With `bakeKeys` the client plugin changes only the allocation of the private final
 `topLevelModelLocations` set. It checks the owner, field, constructor and assignment
-before substituting AppendOnlySet. The keys, insertion order, namespace filter and
+before substituting ModelKeySet. The keys, insertion order, namespace filter and
 on-demand model supplier stay with ModernFix. FerriteCore already shares variant strings.
 No extra string pool, model bake, frame callback or cross-reload cache is involved.
 
-AppendOnlySet keeps original objects in insertion order in 4,096-entry pages. Its
-power-of-two hash table stores one integer per slot. The low bits hold the one-based
-position and the spare high bits reject most unrelated keys before reading a page.
-A load limit below capacity keeps every position representable. More locations than
-expected can grow the table. This collection requires a single writer, stable key hashes,
-no removal and safe publication before concurrent reads. Recheck the event wrappers on
-any upgrade, particularly their mutation paths and assumptions about specific set types.
+AppendOnlySet keeps the original objects in insertion order in 4,096-entry pages.
+Its general hash table stores one-based positions. The table can index just a subset
+of the pages' keys, so growth rehashes only occupied slots and positions use the full
+integer. The old hash tags depended on the table being larger than the entire set.
+The collection requires a single writer, stable keys, no removals and safe publication
+before concurrent reads. Check all four assumptions and the wrappers on upgrades.
 
-Run `~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-bake-keys.sh "$GAME"`
-with Java 21, the .7 client census and generated Every Compat resources. The check
-verifies the installed ModernFix hash and the transformed constructor with the real
-plugin and a mock mod list. It tests the pinned lazy entry iterator with a stand-in
-registry, including key-only scans with zero value reads, explicit access and writes.
-The registry size tracks registered models even when the iterator sees more keys.
+ModelKeySet indexes the first contiguous run per resource ID. It budgets one
+ID per 16 expected keys, clamped between 1,024 and 131,072.
+The first variant is tested directly. Another 3,072 fit in a local table of
+16-bit offsets at 75% load. A later inventory key for the same ID, an oversized
+tail, an unrelated object or null goes through the general table after checking
+for duplicates. Each insertion still appends the exact object to the same pages.
+An equal ID and variant must imply model key equality in this pinned release.
 
-The offline replay used 2,405,090 states plus 65,442 items from the census. It used
-404,440 actual generated Handcrafted variant keys and filled the remaining slots with
-synthetic model IDs. Other event-specific additions and overlaps were not reconstructed.
-A Java agent sized the set and all backing arrays, excluding the identical key objects.
-The two passes reversed measurement order. Timings are thread CPU with tier 1 compilation.
+While a grid exactly matches the previous grid's prefix, it can read that
+grid's table. Linear probing inserts offsets in order. A bucket belonging to
+a later key was empty during prefix construction, so it terminates a search.
+A divergence builds a private table from the prefix before inserting anything.
+A completed private table can also share an earlier array of the same length
+after comparing every slot. Offsets always address the current ID's keys.
+Only unshared arrays go back into the builder's scratch space. A lookup never
+constructs a key or touches the model value. A retained registry view can still
+keep the entire index alive. Scattered IDs and unique layouts can cost extra
+memory and resizing compared with the earlier flat experiment.
 
-| Per set, 2,470,532 locations | Original | Trial |
-|---|---:|---:|
-| Index storage | 48.00 MiB | 25.45 MiB |
-| Insert all | 473–480 ms | 191–192 ms |
-| Iterate all in order | 295–299 ms | 15–19 ms |
-| Look up all existing keys | 626–639 ms | 186–202 ms |
+Use Java 21 with the .7 Compact census and optionally the .8 Light pilot.
 
-An earlier version without hash tags cost about 125 ms more than stock to populate.
-Timing varied across runs. The current version saved **22.55 MiB per event set** in
-the fixture. The two lifetimes may be disjoint. Do not double this number or count it
-as retained play memory. No FPS or process delta has been measured.
+```sh
+~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-bake-keys.sh "$GAME" "$LIGHT"
+```
+
+The offline check verifies the installed ModernFix pin and the transformed constructor
+with the real plugin and a mock mod list. It exercises the pinned lazy entry iterator
+with a stand-in registry, including key-only scans with zero value reads, explicit
+access and writes. It tests collisions, reordered keys, repeated grids, late additions,
+growth, object identity, filters and unsupported removal. The optional second path
+adds an isolated copy of the two hash-checked pilot index classes to both comparisons.
+
+The census sample used 2,405,090 states plus 65,442 items. It includes 404,440
+actual generated Handcrafted variant keys with synthetic groups of 64 to fill
+the count. The Light sample uses 583,593 Every Compat JSON variant entries in
+sorted file order without filler. Neither reconstructs all game keys, registry
+order, visibility, overrides or overlaps. The pilot column is its opt-in code
+replayed offline. The pilot was a pre-release build.
+
+The ModernFix archive and both earlier index classes also matched the published
+.8 client (manifest SHA-256 prefix 69531844ea99). Check the ModernFix SHA-512
+in modrinth.index.json and compare AppendOnlySet and AppendOnlySet$1 from
+overrides/mods/exile_core.jar with the two class digests in inputs.py.
+
+The Java agent measures the set, auxiliary records and distinct backing arrays,
+excluding the same model keys in all arms. Construction allocation uses the
+current thread's counter. Timings are thread CPU under Java 21 C1. Ranges
+cover four measurements with the outer arms reversed and pilot in the middle.
+
+| Sample | Index | Storage MiB | Allocated MiB | Add ms | Scan ms | Find ms |
+|---|---|---:|---:|---:|---:|---:|
+| Census | stock | 48.00 | 48.00 | 535.3–923.8 | 338.3–566.7 | 754.4–1209.2 |
+| Census | pilot | 25.45 | 25.45–25.49 | 270.6–368.5 | 19.8–28.8 | 284.4–355.1 |
+| Census | grouped | 12.87 | 12.88 | 81.0–95.9 | 16.4–22.4 | 136.8–165.1 |
+| Light | stock | 12.00 | 12.00 | 92.4–138.8 | 44.6–83.0 | 122.6–154.4 |
+| Light | pilot | 6.24 | 6.24 | 35.9–48.2 | 5.2–7.8 | 33.7–51.0 |
+| Light | grouped | 4.40 | 4.41 | 50.5–70.9 | 5.6–6.7 | 37.4–45.8 |
+
+On census inputs this saves **35.13 MiB** against stock, **12.58 MiB** over
+the earlier trial. The all-generated sample saves **7.60 MiB** against stock
+and **1.83 MiB** over the earlier trial. These are alternate fixtures. The
+synthetic grids share unusually regular layouts. Construction on the generated
+sample could take longer than the earlier trial. Check cold reloads directly.
+
+An adverse control inserts 135,000 unique IDs, then revisits all of them in order
+with a second variant. Before limiting group count by expected size the trial
+used 7.03 MiB, exceeding stock's 6.00 MiB. The bounded version used 3.67 MiB
+and preserved identity, lookups and encounter order. Very small sets and ID
+distributions different from these samples can still lose memory.
+
+Each figure covers one event set. The two lifetimes may be disjoint. Do not
+double the savings or deduct them from sustained process memory. The Light log
+shows 21.04 s in ModifyBakingResult delivery to mods. That includes other work
+outside this replay. No end-to-end time, FPS or process delta has been measured.
 
 After #3750 clearance, confirm both transformations and compare cold start, resource
 reload, peak footprint, GC, world entry, alive play, reconnect and frame times.
