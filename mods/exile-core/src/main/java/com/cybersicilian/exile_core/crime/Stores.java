@@ -10,6 +10,7 @@ import com.cybersicilian.exile_core.skills.ExileSkills;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -161,23 +162,31 @@ public final class Stores {
 
     /** What {@code after} holds beyond {@code before}, item by item (counts may run past a stack). */
     public static List<ItemStack> gained(List<ItemStack> before, List<ItemStack> after) {
-        List<ItemStack> had = merged(before), out = new ArrayList<>();
-        for (ItemStack a : merged(after)) {
-            int was = had.stream().filter(h -> ItemStack.isSameItemSameComponents(a, h)).mapToInt(ItemStack::getCount).sum();
-            if (a.getCount() > was) out.add(a.copyWithCount(a.getCount() - was));
-        }
-        return out;
+        return difference(before, after).gained();
     }
 
-    private static List<ItemStack> merged(List<ItemStack> stacks) {
-        List<ItemStack> out = new ArrayList<>();
-        for (ItemStack s : stacks) {
-            if (s.isEmpty()) continue;
-            ItemStack same = out.stream().filter(o -> ItemStack.isSameItemSameComponents(o, s)).findFirst().orElse(null);
-            if (same == null) out.add(s.copy());
-            else same.setCount(same.getCount() + s.getCount());
+    /** Positive changes in after-slot order, plus whether anything moved the other way. */
+    public record Difference(List<ItemStack> gained, boolean lost) {}
+
+    // Both lists are snapshots. Keys never escape the comparison and counts never enter equality.
+    private record Kind(ItemStack stack) {
+        @Override public int hashCode() { return ItemStack.hashItemAndComponents(stack); }
+        @Override public boolean equals(Object other) {
+            return other instanceof Kind k && ItemStack.isSameItemSameComponents(stack, k.stack);
         }
-        return out;
+    }
+
+    public static Difference difference(List<ItemStack> before, List<ItemStack> after) {
+        Map<Kind, Integer> net = new LinkedHashMap<>();
+        for (ItemStack s : after) if (!s.isEmpty()) net.merge(new Kind(s), s.getCount(), Integer::sum);
+        for (ItemStack s : before) if (!s.isEmpty()) net.merge(new Kind(s), -s.getCount(), Integer::sum);
+        List<ItemStack> gained = new ArrayList<>();
+        boolean lost = false;
+        for (var e : net.entrySet()) {
+            if (e.getValue() > 0) gained.add(e.getKey().stack().copyWithCount(e.getValue()));
+            else if (e.getValue() < 0) lost = true;
+        }
+        return new Difference(gained, lost);
     }
 
     /** Takes up to {@code n} of {@code like} out of the player's inventory; returns how many. */

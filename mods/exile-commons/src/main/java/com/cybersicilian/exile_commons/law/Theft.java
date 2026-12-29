@@ -157,7 +157,9 @@ final class Theft {
         Session s = SESSIONS.remove(p.getUUID());
         if (s == null || !p.serverLevel().dimension().equals(s.dim())) return;
         List<ItemStack> now = contents(e.getContainer(), p);
-        taken(p, p.serverLevel(), s, Stores.gained(now, s.held()), !Stores.gained(s.held(), now).isEmpty());
+        // Compare backwards so positive counts are goods taken, negatives are decoys left behind.
+        var change = Stores.difference(now, s.held());
+        taken(p, p.serverLevel(), s, change.gained(), change.lost());
     }
 
     /**

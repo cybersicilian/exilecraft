@@ -72,6 +72,7 @@ public final class RecipeRack {
     static void clearIndex() {
         INDEX.clear();
         HAND_GRIDS.clear();
+        StumpWork.clearOrders();
     }
 
     /** Only layout and assignment are shared. Quantities, matches, actors and picks stay live. */

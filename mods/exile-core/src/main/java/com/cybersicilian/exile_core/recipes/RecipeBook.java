@@ -104,9 +104,17 @@ public final class RecipeBook {
         /** Leaves out the page with this id, which another page says better. */
         public void without(ResourceLocation id) { without.add(id); }
 
-        private void finish() {
-            later.forEach(p -> page(p.get()));
-            if (!without.isEmpty()) pages.values().forEach(l -> l.removeIf(p -> p.id() != null && without.contains(p.id())));
+        private int deferred;
+        private PageIndex index;
+
+        /** Resume on the client thread. Never publish a partially populated index. */
+        boolean finish(java.util.function.BooleanSupplier expired) {
+            while (deferred < later.size()) {
+                if (expired.getAsBoolean()) return false;
+                page(later.get(deferred++).get());
+            }
+            if (index == null) index = new PageIndex(pages, makers, without);
+            return index.finish(expired);
         }
 
         public void maker(PageKind kind, Things at) { maker(kind.id(), at); }
@@ -177,11 +185,12 @@ public final class RecipeBook {
     public static boolean isWarmed() { return written != null; }
 
     /**
-     * Runs pending pack recipe writers one at a time until {@code until} nanoseconds elapse (#3074).
+     * Runs writers, deferred pages and indexing until the client deadline in nanoseconds (#3074).
      * Returns true once {@link #written()} is ready without blocking.
      */
     public static boolean warmStep(long until) {
         if (written != null) return true;
+        if (net.minecraft.Util.getNanos() >= until) return false;
         if (pendingWriter == null) {
             pendingWriter = new Writer();
             writerCursor = 0;
@@ -193,9 +202,9 @@ public final class RecipeBook {
             } catch (RuntimeException e) {
                 ExileCore.LOGGER.error("The Ledger could not write some recipe pages", e);
             }
-            if (writerCursor < WRITERS.size() && net.minecraft.Util.getNanos() >= until) return false;
+            if (net.minecraft.Util.getNanos() >= until) return false;
         }
-        pendingWriter.finish();
+        if (!pendingWriter.finish(() -> net.minecraft.Util.getNanos() >= until)) return false;
         written = new Written(pendingWriter);
         pendingWriter = null;
         writerCursor = 0;
@@ -360,43 +369,14 @@ public final class RecipeBook {
         private final Map<PageKind, List<Page>> pages;
         private final Map<ResourceLocation, List<Things>> makers;
         private final List<Predicate<Leaf>> drops;
-        private final Map<String, Map<PageKind, Collection<Leaf>>> making = new LinkedHashMap<>(), using = new LinkedHashMap<>();
+        private final Map<String, Map<PageKind, Collection<Leaf>>> making, using;
 
         Written(Writer w) {
-            pages = w.pages;
+            pages = w.index.pages;
             makers = w.makers;
             drops = w.drops;
-            for (var list : pages.values()) for (Page p : list) {
-                for (Things o : p.outputs()) index(making, o, p);
-                for (Things i : p.inputs()) index(using, i, p);
-                for (Things c : p.catalysts()) index(using, c, p);
-            }
-            // Stations follow ingredients in the original encounter order.
-            for (var group : pages.entrySet()) {
-                for (Things maker : makers.getOrDefault(group.getKey().id(), List.of()))
-                    for (Page p : group.getValue()) index(using, maker, p);
-            }
-            freeze(making);
-            freeze(using);
-        }
-
-        // Sets are useful only during construction. Replace each in place to limit peak heap.
-        private static void freeze(Map<String, Map<PageKind, Collection<Leaf>>> index) {
-            for (var group : index.entrySet()) {
-                var kinds = group.getValue();
-                if (kinds.size() == 1) {
-                    var only = kinds.entrySet().iterator().next();
-                    group.setValue(Map.of(only.getKey(), List.copyOf(only.getValue())));
-                } else {
-                    for (var kind : kinds.entrySet()) kind.setValue(List.copyOf(kind.getValue()));
-                }
-            }
-        }
-
-        private static void index(Map<String, Map<PageKind, Collection<Leaf>>> to, Things what, Page p) {
-            for (Thing t : what.options()) {
-                to.computeIfAbsent(t.key(), k -> new LinkedHashMap<>()).computeIfAbsent(p.kind(), k -> new LinkedHashSet<>()).add(p);
-            }
+            making = w.index.making;
+            using = w.index.using;
         }
 
         private Map<PageKind, Collection<Leaf>> found(Thing t, Look look) {

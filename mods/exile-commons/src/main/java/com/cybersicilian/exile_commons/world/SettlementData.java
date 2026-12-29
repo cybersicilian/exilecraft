@@ -3,6 +3,7 @@ package com.cybersicilian.exile_commons.world;
 import com.cybersicilian.exile.rules.Pos;
 import com.cybersicilian.exile_commons.ExileCommons;
 import com.cybersicilian.exile_commons.economy.Tier;
+import com.cybersicilian.exile_commons.economy.trade.ShopRoster;
 import com.cybersicilian.exile_commons.keeping.ChunkKeeping;
 import com.cybersicilian.exile_commons.room.RoomType;
 import com.cybersicilian.exile_commons.town.TownGround;
@@ -218,11 +219,22 @@ public final class SettlementData extends SavedData {
 
     record Resident(Town town, Townsperson person) {}
     private Map<UUID, Resident> residents;
+    private final TickRoster<Town, Map<UUID, ShopRoster.Kind>> markerShops = new TickRoster<>();
+
+    /** Only for visual hints. Sleep, closures, quests and each viewer's relationship remain live. */
+    Map<UUID, ShopRoster.Kind> markerKeepers(ServerLevel level, Town town) {
+        return markerShops.get(level.getServer().getTickCount(), town, t -> TownShops.keepers(level, t));
+    }
+
+    private void rosterChanged() {
+        residents = null;
+        markerShops.clear();
+    }
 
     private void registerTown(Town town) {
         towns.put(town.settlement.id, town);
-        town.settlement.onRosterChange(() -> residents = null);
-        residents = null;
+        town.settlement.onRosterChange(this::rosterChanged);
+        rosterChanged();
     }
 
     /** Live objects only. Membership changes discard the index immediately, including mid-tick moves.
@@ -294,7 +306,7 @@ public final class SettlementData extends SavedData {
         Town removed = towns.remove(town);
         if (removed == null) return;
         removed.settlement.onRosterChange(() -> {});
-        residents = null;
+        rosterChanged();
         setDirty();
     }
 

@@ -40,6 +40,8 @@ public final class TownMarks {
         ServerLevel level = player.serverLevel();
         if (!(who instanceof TownspersonEntity e) || e.isSleeping() || e.refusesTalk(level, player)) return Mark.NONE;
         Mark verb = TownTalk.verb(player, e).map(v -> v.verb().mark(v.context())).orElse(Mark.NONE);
-        return Marks.strongest(List.of(verb, TownShop.keeps(level, e.getUUID()) ? Mark.SHOP : Mark.NONE));
+        boolean shop = TownShop.keeps(level, e.getUUID(), town ->
+                SettlementData.get(player.server).markerKeepers(level, town));
+        return Marks.strongest(List.of(verb, shop ? Mark.SHOP : Mark.NONE));
     }
 }

@@ -29,12 +29,14 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.ShapedRecipe;
+import net.minecraft.world.item.crafting.ShapelessRecipe;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
@@ -52,6 +54,22 @@ final class StumpWork {
     /** The worktop slot a worker's finished craft lies in. */
     static final String MADE = "made";
     private static final Vector3f MADE_AT = new Vector3f(0.3F, 0F, 0.3F);
+
+    private static final RackIndex<Item, RecipeHolder<CraftingRecipe>> ORDERS = new RackIndex<>();
+
+    static void clearOrders() { ORDERS.clear(); }
+
+    /** Only exact vanilla recipes have a fixed result here. Keep custom recipes in their original
+     * positions and check the actual output, grid, ownership and supplies at each worker step. */
+    private static List<RecipeHolder<CraftingRecipe>> orders(ServerLevel level, Item wanted) {
+        var manager = level.getRecipeManager();
+        return ORDERS.get(manager.getRecipes(), wanted, () -> manager.getAllRecipesFor(RecipeType.CRAFTING)
+                .stream().filter(h -> {
+                    var type = h.value().getClass();
+                    return (type != ShapedRecipe.class && type != ShapelessRecipe.class)
+                            || h.value().getResultItem(level.registryAccess()).is(wanted);
+                }).toList());
+    }
 
     private final CraftingStumpBlockEntity stump;
 
@@ -80,7 +98,7 @@ final class StumpWork {
         if (want.isEmpty()) return Optional.empty();
         RecipeHolder<CraftingRecipe> best = null;
         int bestRank = -1;
-        for (RecipeHolder<CraftingRecipe> h : level.getRecipeManager().getAllRecipesFor(RecipeType.CRAFTING)) {
+        for (RecipeHolder<CraftingRecipe> h : orders(level, want.getItem())) {
             if (!ItemStack.isSameItem(h.value().getResultItem(level.registryAccess()), want)) continue;
             if (!StationAssignments.INSTANCE.allows(stump.station(), h, level.registryAccess())) continue;
             if (RecipeRack.layout(h.value(), stump) == null) continue;
@@ -119,7 +137,7 @@ final class StumpWork {
         if (order.isEmpty() || stump.kind().tray()) return g.bits();
         CraftingRecipe best = null;
         int bestRank = -1;
-        for (RecipeHolder<CraftingRecipe> h : level.getRecipeManager().getAllRecipesFor(RecipeType.CRAFTING)) {
+        for (RecipeHolder<CraftingRecipe> h : orders(level, order.getItem())) {
             if (!ItemStack.isSameItem(h.value().getResultItem(level.registryAccess()), order)) continue;
             if (!StationAssignments.INSTANCE.allows(stump.station(), h, level.registryAccess())) continue;
             boolean fromSample = !from.isEmpty() && RecipeRack.ingredients(h.value()).stream().allMatch(i -> i.test(from));

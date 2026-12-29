@@ -26,6 +26,20 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class CrimeItemsGameTest {
     private CrimeItemsGameTest() {}
 
+    @GameTest(template = "empty")
+    public static void containerDiffKeepsOrderAndComponents(GameTestHelper h) {
+        ItemStack renamed = new ItemStack(Items.APPLE, 3);
+        renamed.set(DataComponents.CUSTOM_NAME, net.minecraft.network.chat.Component.literal("Orchard"));
+        var before = List.of(new ItemStack(Items.APPLE, 8), new ItemStack(Items.STICK, 1));
+        var after = List.of(renamed, new ItemStack(Items.STICK, 4), new ItemStack(Items.APPLE, 2), renamed.copy());
+        var change = Stores.difference(before, after);
+        h.assertTrue(change.lost() && change.gained().size() == 2, "missed swapped goods");
+        h.assertTrue(ItemStack.matches(change.gained().get(0), renamed.copyWithCount(6)), "lost name or count");
+        h.assertTrue(ItemStack.matches(change.gained().get(1), new ItemStack(Items.STICK, 3)), "wrong order");
+        h.assertTrue(renamed.getCount() == 3 && !Stores.difference(after, after).lost(), "changed snapshot");
+        h.succeed();
+    }
+
     private static void floor(GameTestHelper h, int x0, int z0, int x1, int z1) {
         for (int x = x0; x <= x1; x++) {
             for (int z = z0; z <= z1; z++) {

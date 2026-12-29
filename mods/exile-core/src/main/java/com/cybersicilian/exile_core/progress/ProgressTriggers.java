@@ -8,27 +8,23 @@ import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.hints.ExileHints;
 import com.cybersicilian.exile_core.hints.HintsSeen;
 import com.cybersicilian.exile_core.ledger.Ledger;
-import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
-import java.util.function.ToIntFunction;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.CriterionTrigger;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.ServerAdvancementManager;
 import net.minecraft.server.TickTask;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
+import net.neoforged.neoforge.event.TagsUpdatedEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.player.AdvancementEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
@@ -70,6 +66,7 @@ public final class ProgressTriggers {
 
     public static void init(IEventBus modBus) {
         NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> {
+            HeldItems.clear();
             indexed = null;
             hintsInUse = Set.of();
         });
@@ -85,6 +82,9 @@ public final class ProgressTriggers {
         bus.addListener((PlayerEvent.PlayerChangedDimensionEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) read(p); });
         bus.addListener((PlayerTickEvent.Post e) -> {
             if (e.getEntity() instanceof ServerPlayer p && p.tickCount % POLL == 7) read(p);
+        });
+        bus.addListener((TagsUpdatedEvent e) -> {
+            if (e.getUpdateCause() == TagsUpdatedEvent.UpdateCause.SERVER_DATA_LOAD) HeldItems.clear();
         });
         bus.addListener(Warehouse::inspect);
         WorkshopTrial.init(bus);
@@ -128,43 +128,6 @@ public final class ProgressTriggers {
         });
         ProgressGroups.sync(player);
         EARNED.get().check(player);
-    }
-
-    /** Count literal ids once per trigger pass. Skip the index when no literal listener remains. */
-    private static final class HeldItems implements ToIntFunction<MatchTrigger.Instance> {
-        private final ServerPlayer player;
-        private Map<String, Integer> counts;
-
-        HeldItems(ServerPlayer player) { this.player = player; }
-
-        @Override
-        public int applyAsInt(MatchTrigger.Instance inst) {
-            String match = inst.match().trim();
-            // Alternatives can overlap. Let the original matcher count each stack just once.
-            if (match.isEmpty() || match.startsWith("#") || match.indexOf('*') >= 0 || match.indexOf('|') >= 0)
-                return held(player, inst.match());
-            if (counts == null) {
-                counts = new HashMap<>();
-                var inv = player.getInventory();
-                for (int i = 0; i < inv.getContainerSize(); i++) {
-                    ItemStack stack = inv.getItem(i);
-                    if (!stack.isEmpty())
-                        counts.merge(BuiltInRegistries.ITEM.getKey(stack.getItem()).toString(), stack.getCount(), Integer::sum);
-                }
-            }
-            return counts.getOrDefault(match, 0);
-        }
-    }
-
-    /** How many items matching a pattern the player carries. */
-    static int held(ServerPlayer player, String match) {
-        int n = 0;
-        var inv = player.getInventory();
-        for (int i = 0; i < inv.getContainerSize(); i++) {
-            ItemStack st = inv.getItem(i);
-            if (!st.isEmpty() && Match.any(match, Match.item(st))) n += st.getCount();
-        }
-        return n;
     }
 
     private static void onDeath(LivingDeathEvent event) {

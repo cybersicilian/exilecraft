@@ -285,6 +285,11 @@ public final class TownShop {
      * town has none to spare. Their talk offers the shop, and speaks of their prices, only then.
      */
     public static boolean keeps(ServerLevel level, UUID person) {
+        return keeps(level, person, town -> TownShops.keepers(level, town));
+    }
+
+    static boolean keeps(ServerLevel level, UUID person,
+                         java.util.function.Function<SettlementData.Town, Map<UUID, ShopRoster.Kind>> roster) {
         var resident = SettlementData.get(level.getServer()).resident(person).orElse(null);
         SettlementData.Town town = resident == null ? null : resident.town();
         Townsperson p = resident == null ? null : resident.person();
@@ -294,7 +299,7 @@ public final class TownShop {
         if (job != null && (deals(s, job.product(), true) || job.inputs().keySet().stream().anyMatch(c -> deals(s, c)))) return true;
         if (ProfessionWares.of(p.profession).isPresent()) return true;   // a trade with its own stock (#549)
         if (p == LocalMarket.keeper(s)) return true;   // the sell and barter counter stays even if the shelves are bare
-        if (TownShops.shopOf(level, town, person).isPresent()) return true;   // one of the town's roster shops (#2281)
+        if (roster.apply(town).containsKey(person)) return true;   // one of the town's roster shops (#2281)
         if (hawks(s, p)) {   // no trade: they keep a basket while there is something in it or something to ask for
             Stall basket = Stall.empty(level.getGameTime());
             basket(basket, s, p, 1.0, false, false);
