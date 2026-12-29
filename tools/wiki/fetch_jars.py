@@ -11,6 +11,8 @@ import hashlib, json, sys, tomllib, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+from jardata import JAR_LIST
+
 ROOT = Path(__file__).resolve().parents[2]
 ARGS = [x for x in sys.argv[1:] if x != "--bedrock"]
 DEST = Path(ARGS[0]) if ARGS else Path(__file__).resolve().parent / ".jars"
@@ -74,6 +76,9 @@ def main():
     js = ([] if "--bedrock" in sys.argv else list(jobs())) + list(bedrock_jobs())
     with ThreadPoolExecutor(8) as ex:
         res = list(ex.map(lambda j: (j[0], fetch(*j)), js))
+    if "--bedrock" not in sys.argv:
+        names = [n for n, r in res if r in ("ok", "cached") and n.endswith((".jar", ".zip"))]
+        (DEST / JAR_LIST).write_text("\n".join(names) + "\n", encoding="utf-8")
     bad = [(n, r) for n, r in res if r not in ("ok", "cached")]
     print(f"{len(js) - len(bad)}/{len(js)} jars in {DEST}")
     for n, r in bad:

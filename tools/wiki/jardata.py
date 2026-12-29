@@ -5,6 +5,21 @@ compat recipes and loot for mods that are not installed stay out, as they do in 
 from __future__ import annotations
 
 import re
+from pathlib import Path
+
+# Actions can restore a cache from an older pack. Keep that cache reusable while
+# making this fetch's verified inputs explicit to the reader.
+JAR_LIST = "wiki-jars.txt"
+
+
+def jar_files(folder: Path) -> list[Path]:
+    manifest = folder / JAR_LIST
+    if manifest.is_file():
+        names = manifest.read_text(encoding="utf-8").splitlines()
+        return sorted(folder / n for n in names if n == Path(n).name and n.endswith((".jar", ".zip")))
+    # Local authors may point --jars at an existing installation instead.
+    return sorted(f for f in folder.rglob("*") if f.suffix in (".jar", ".zip"))
+
 
 MOD = re.compile(r'modId\s*=\s*"([^"]+)"(?:(?!\[\[mods\]\]).)*?displayName\s*=\s*"([^"]+)"', re.S)
 MODID = re.compile(r'modId\s*=\s*"([^"]+)"')

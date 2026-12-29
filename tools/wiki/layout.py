@@ -11,6 +11,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lang"))
 from power_terms import display  # noqa: E402
 from views import BROWSE, ONE, TYPE, Page, Site, cat_slug, esc, slugify
 
+from catalogues import PAGE_SIZE, Catalogues
+
+
 def rail(site: Site) -> str:
     """The left rail, identical on every page except the current link (marked by shell())."""
     w, cnt = site.w, site.count
@@ -31,8 +34,10 @@ def rail(site: Site) -> str:
 
 
 def shell(title: str, body: str, rail_html: str, here: str, rev: str, desc: str = "", main_cls: str = "") -> str:
-    field = (f'<link rel="stylesheet" href="field.css?v={rev}"><script src="field.js?v={rev}" defer></script>'
-             if main_cls == "field" else "")
+    extra = (f'<link rel="stylesheet" href="{main_cls}.css?v={rev}"><script src="{main_cls}.js?v={rev}" defer></script>'
+             if main_cls in ("field", "skills") else "")
+    has_lists = main_cls == "directory" or 'class="lookup"' in body
+    catalogue = f'<script src="catalogue.js?v={rev}" defer></script>' if has_lists else ""
     cur = f'href="{here}"'
     rail_html = rail_html.replace(cur + ">", cur + ' class="on" aria-current="page">', 1)
     meta = f'<meta name="description" content="{esc(desc[:180])}">' if desc else ""
@@ -44,7 +49,7 @@ def shell(title: str, body: str, rail_html: str, here: str, rev: str, desc: str 
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="wiki.css?v={rev}"><script src="wiki.js?v={rev}" defer></script>{field}
+<link rel="stylesheet" href="wiki.css?v={rev}"><script src="wiki.js?v={rev}" defer></script>{extra}{catalogue}
 <script>try{{var t=localStorage.getItem("wiki-theme");if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
 </head><body>
 <header class="top"><div class="top-in">
@@ -64,18 +69,27 @@ def first_text(h: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", h or "")).strip()
 
 
-def view_page(site: Site, p: Page, art: Callable[[str], str | None]) -> str:
+def view_page(site: Site, p: Page, art: Callable[[str], str | None], book: Catalogues | None = None) -> str:
     w = site.w
     crumbs = [site.link(cat_slug(TYPE.get(p["k"], p["k"])), site.category_label(TYPE.get(p["k"], p["k"])))]
     if p.get("m") and p["k"] != "mod" and (p["m"] in w["mods"] or p["m"] in site.mod_page):
         crumbs.append(site.mod_link(p["m"]))
-    h = [site.crumbs(*crumbs), f'<h1>{esc(p["t"])}</h1><div class="body">']
+    skill = p["k"] == "skill" and not w["meta"].get("reference")
+    if skill:
+        from player_skills import heading
+        title = heading(site, p)
+    else:
+        title = f'<h1>{esc(p["t"])}</h1>'
+    h = [site.crumbs(*crumbs), title, '<div class="body">']
     if p.get("cut"):
         rb = (p.get("led") or {}).get("replaced_by")
         use = f"; use {site.item_link(rb) if re.match(r'^[a-z0-9_]+:', rb) else esc(rb)} instead" if rb else ""
         h.append(f'<p class="cutnote">This is cut from the pack by the progression ledger{use}.</p>')
-    h.append(site.infobox(p, art))
+    if not skill:
+        h.append(site.infobox(p, art))
     h.append(site.fix_links(p.get("d") or ""))
+    if book:
+        h.append(book.recipes.shortcuts(p))
     guides = site.guide_links.get(p["s"], [])[:3]
     if guides:
         links = " · ".join(site.link(key, site.by_slug[key]["t"]) for key in guides)
@@ -85,29 +99,50 @@ def view_page(site: Site, p: Page, art: Callable[[str], str | None]) -> str:
     for hd, b in site.extra.get(p["s"], []):
         h.append(f"<h2>{esc(hd)}</h2>{site.fix_links(b)}")
     if p["k"] == "act":
-        h.append(act_contents(site, p))
+        h.append(act_contents(site, p, book))
     if p["k"] == "mod" and p.get("m"):
-        h.append(site.by_kind([q for q in site.pages if q.get("m") == p["m"] and q["k"] != "mod"], lambda k: site.category_label(TYPE[k])))
+        members = [q for q in site.pages if q.get("m") == p["m"] and q["k"] != "mod"]
+        if book and len(members) > PAGE_SIZE:
+            h.append(book.overview(p, members, site.w["mods"].get(p["m"], p["t"])))
+        else:
+            h.append(site.by_kind(members, lambda k: site.category_label(TYPE[k])))
+
+    def relations(key: str, heading: str) -> str:
+        entries = [site.by_slug[s] for s in p.get(key) or [] if s in site.by_slug]
+        if not entries:
+            return ""
+        if book and len(entries) > PAGE_SIZE:
+            return f"<h2>{heading}</h2><p>{book.related(p, key, heading, entries)}</p>"
+        return f"<h2>{heading}</h2>{site.listing(entries)}"
+
     if p["k"] in ("biome", "boss"):
-        mobs = [site.by_slug[s] for s in p.get("mobs") or [] if s in site.by_slug]
-        if mobs:
-            h.append(f"<h2>Inhabitants</h2>{site.listing(mobs)}")
-    hab = [site.by_slug[s] for s in p.get("hab") or [] if s in site.by_slug]
-    if hab:
-        h.append(f"<h2>Found In</h2>{site.listing(hab)}")
+        h.append(relations("mobs", "Inhabitants"))
+    h.append(relations("hab", "Found In"))
     h.append(site.drops_table(p.get("dr"), "Contents" if p["k"] == "chest" else "Drops When Mined" if p["k"] == "block" else "Drops"))
     if p.get("fr"):
         groups: dict[str, list[str]] = {}
         for how, s in p["fr"]:
             groups.setdefault(how, []).append(s)
-        lis = "".join(f'<li><b>{esc(how)}</b>: {", ".join(site.link(s, site.by_slug[s]["t"]) if s in site.by_slug else esc(s) for s in ss)}</li>'
-                      for how, ss in groups.items())
-        h.append(f"<h2>Obtained From</h2><ul>{lis}</ul>")
-    h.append(site.recipe_table(p.get("rc"), "Crafting"))
-    h.append(site.recipe_table(p.get("ru"), "Used In"))
-    used = [site.by_slug[s] for s in p.get("usedby") or [] if s in site.by_slug]
-    if used:
-        h.append(f"<h2>Used in Brews</h2>{site.listing(used)}")
+        sources = []
+        for i, (how, slugs) in enumerate(groups.items()):
+            # Several variants may lead to the very same source article.
+            slugs = list(dict.fromkeys(slugs))
+            if book and len(slugs) > PAGE_SIZE and all(s in site.by_slug for s in slugs):
+                text = book.related(p, f"source-{i}", how.title(), [site.by_slug[s] for s in slugs])
+            else:
+                links = [site.link(s, site.by_slug[s]["t"]) if s in site.by_slug else esc(s) for s in slugs]
+                text = ", ".join(links)
+                if len(links) > 12:
+                    text = (", ".join(links[:4]) + f'<details><summary>{len(links) - 4} More Sources</summary>'
+                            + ", ".join(links[4:]) + "</details>")
+            sources.append(f'<li><b>{esc(how)}</b> · {text}</li>')
+        h.append(f'<h2>Obtained From</h2><ul>{"".join(sources)}</ul>')
+    if book:
+        h.append(book.recipes.render(p))
+    else:
+        h.append(site.recipe_table(p.get("rc"), "Crafting"))
+        h.append(site.recipe_table(p.get("ru"), "Used In"))
+    h.append(relations("usedby", "Used in Brews"))
     if p.get("path"):
         h.append(site.path_diagram(p["path"]))
     if p.get("var"):
@@ -125,7 +160,8 @@ def view_page(site: Site, p: Page, art: Callable[[str], str | None]) -> str:
             inf = site.info(i)
             name = site.link(inf["s"], inf["t"]) if inf["s"] in site.by_slug else esc(inf["t"])
             rows.append(f'<tr><td><span class="il">{site.slot(inf["sp"], inf["t"], inf["k"])}{name}</span></td><td><code>{esc(i)}</code></td></tr>')
-        h.append(f'<h2>Members</h2><p class="meta">{n} entr{"y" if n == 1 else "ies"} belong to this group{shown}.</p>'
+        h.append(f'<h2>Members</h2><p class="meta">{n:,} entr{"y" if n == 1 else "ies"} belong to this group{shown}.</p>')
+        h.append(book.members(p, rows) if book else
                  f'<div class="tw"><table class="wt"><thead><tr><th>Member</th><th>ID</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
     h.append("</div>")
     h.append(site.navs_for(p))
@@ -133,19 +169,22 @@ def view_page(site: Site, p: Page, art: Callable[[str], str | None]) -> str:
     return f'<article class="page">{"".join(h)}</article>'
 
 
-def act_contents(site: Site, p: Page) -> str:
+def act_contents(site: Site, p: Page, book: Catalogues | None = None) -> str:
     i = site.acts.index(p)
     prev = f'← {site.link(site.acts[i - 1]["s"], site.acts[i - 1]["t"])}' if i > 0 else ""
     nxt = f'{site.link(site.acts[i + 1]["s"], site.acts[i + 1]["t"])} →' if i < len(site.acts) - 1 else ""
     pages = [q for q in site.pages if q.get("a") == p["a"] and q["k"] not in ("act", "perk")]
-    return f'<p class="meta">{prev}{" · " if prev and nxt else ""}{nxt}</p>' + site.by_kind(pages, lambda k: f"{site.category_label(TYPE[k])} in This Act")
+    nav = f'<p class="meta">{prev}{" · " if prev and nxt else ""}{nxt}</p>'
+    if book and len(pages) > PAGE_SIZE:
+        return nav + book.overview(p, pages, f"Act {p['a']}")
+    return nav + site.by_kind(pages, lambda k: f"{site.category_label(TYPE[k])} in This Act")
 
 
-def view_category(site: Site, c: str) -> str:
+def view_category(site: Site, c: str, book: Catalogues | None = None) -> str:
     lst = site.cats.get(c) or []
     acts = sorted({p["a"] for p in lst if p.get("a") is not None})
     chips = ""
-    if len(acts) > 1 and len(lst) > 12:
+    if len(acts) > 1 and 12 < len(lst) <= PAGE_SIZE:
         chips = ('<div class="filters" id="actf" role="group" aria-label="Filter by act"><button class="chip on" data-a="">All Acts</button>'
                  + "".join(f'<button class="chip" data-a="{a}">Act {a}</button>' for a in acts) + "</div>")
     helpful = {"Backgrounds": "character", "Food": "cooking", "Town folk": "towns", "Bosses": "boss-ladder",
@@ -153,8 +192,12 @@ def view_category(site: Site, c: str) -> str:
                "Materials": "materials", "Crafting stations": "crafting", "Rooms": "shelter"}
     guide = site.by_slug.get("guide-" + helpful.get(c, ""))
     intro = f'<p>{site.link(guide["s"], guide["t"])} · {esc(guide.get("blurb"))}</p>' if guide else ""
-    return (f'<article class="page">{site.crumbs(site.link("all", "Categories"))}<h1>Category: {esc(site.category_label(c))}</h1>'
-            f'{intro}<p class="meta">{len(lst)} page{"" if len(lst) == 1 else "s"}.</p>{chips}{site.listing(lst, letters=len(lst) > 40)}</article>')
+    heading = site.category_label(c)
+    prefix = f'{site.crumbs(site.link("all", "Categories"))}<h1>{esc(heading)}</h1>{intro}'
+    if book and len(lst) > PAGE_SIZE:
+        return book.pages(cat_slug(c), heading, prefix, lst)
+    return (f'<article class="page">{prefix}<p class="meta">{len(lst)} page{"" if len(lst) == 1 else "s"}.</p>'
+            f'{chips}{site.listing(lst, letters=len(lst) > 40)}</article>')
 
 
 def view_all(site: Site) -> str:
@@ -219,8 +262,11 @@ def view_guide(site: Site, g: dict) -> str:
     if g.get("gen") == "progression":
         h.append(progression_table(site))
     if g.get("gen") == "start" and site.acts:
-        # The thousands of Act 0 entries belong on the act page alone.
-        h.append(f'<p class="related">Full Catalogue · {site.act_link(0)}</p>')
+        # The short guide links straight to the full directory.
+        catalogue = site.act_link(0)
+        if not reference and site.cats.get("Act 0"):
+            catalogue = site.link(cat_slug("Act 0"), f"Act 0: {site.w['acts'].get('0', 'Landfall')}")
+        h.append(f'<p class="related">Full Catalogue · {catalogue}</p>')
     if g.get("gen") == "elements":
         from chart import chart
         h.append(chart(site.w.get("elements") or [], site.href))

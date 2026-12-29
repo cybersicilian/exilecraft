@@ -32,6 +32,7 @@ import sys
 import zlib
 
 sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
+import wiki_symbols as symbols  # noqa: E402
 from player_text import gameplay_text, player_line, player_title  # noqa: E402
 import models as M  # noqa: E402
 import elements as E  # noqa: E402
@@ -591,10 +592,10 @@ def look_sprite(rid: str):
 
 
 def read_jars(path: str | None) -> int:
-    """Every jar under a folder (the pack's mods, as tools/wiki/fetch_jars.py downloads them)."""
+    """Load the current fetch or a local installation supplied with --jars."""
     if not path:
         return 0
-    jars = sorted(f for f in Path(path).expanduser().rglob("*") if f.suffix in (".jar", ".zip"))
+    jars = JD.jar_files(Path(path).expanduser())
     for j in jars:
         read_jar(j)
     return len(jars)
@@ -1317,21 +1318,23 @@ def read_skills():
             above = over.get(sid)
             sub = pretty(above) if above else ("Superskill" if j.get("groups") else "Bonus skill")
             p = W.page(f"skill:{sid}", t=name, k="skill", m="exile_core", sub=sub)
+            p["s"] = symbols.gui(f"ledger/skill/{sid}")
             p["skill_data"] = j
             p["cat"].add(f"{sub} skills" if above else f"{sub}s")
             if above:
-                W.add_ib(p, "Superskill", W.link(f"skill:{above}", sub))
+                W.add_ib(p, "Superskill", symbols.mark(f"ledger/skill/{above}") + W.link(f"skill:{above}", sub))
             W.add_ib(p, "Trained by", esc(j.get("trained_by", "")))
             W.add_ib(p, "Stations", esc(j.get("stations", "")))
             W.add_ib(p, "Levels", "1–99")
             blurb = W.lang.get(f"exile_core.skill_blurb.{sid}", j.get("trained_by", ""))
             p["d"] = f"<p>{esc(blurb)}</p>"
             if j.get("groups"):
-                rows = "".join(f"<tr><th>{esc(g['name'])}</th><td>{', '.join(W.link(f'skill:{s}', pretty(s)) for s in g['skills'])}</td></tr>" for g in j["groups"])
+                rows = "".join(f"<tr><th>{esc(g['name'])}</th><td>{', '.join(symbols.mark('ledger/skill/' + s) + W.link(f'skill:{s}', pretty(s)) for s in g['skills'])}</td></tr>" for g in j["groups"])
                 W.add_sec(p, "Skills under it", f"<p>Your XP here is the average XP of all skills in this group. A Legendary skill counts as level 99.</p><div class='tw'><table class='wt'><tbody>{rows}</tbody></table></div>")
             active = [b for b in j.get("bonuses", []) if "pending" not in b]
             if active:
-                rows = "".join(f"<tr><td>{esc(b['text'])}</td><td class='num'>{skill_amount(b['at99'])}</td></tr>" for b in active)
+                rows = "".join(f"<tr><td>{symbols.mark('bonus/' + sid + '/' + b['stat'].split('.')[-1])}"
+                               f"{esc(b['text'])}</td><td class='num'>{skill_amount(b['at99'])}</td></tr>" for b in active)
                 W.add_sec(p, "Flat bonuses", f"<p>These bonuses grow automatically from zero at level 1. Gear can raise them beyond the values shown at level 99.</p><div class='tw'><table class='wt'><thead><tr><th>Bonus</th><th>At 99</th></tr></thead><tbody>{rows}</tbody></table></div>")
             if j.get("unlocks"):
                 rows = "".join(f"<tr><td class='num'>{u.get('level')}</td><td>{esc(u.get('text'))}</td></tr>" for u in j["unlocks"])
@@ -1351,6 +1354,7 @@ def read_skills():
                 for b in branches:
                     for n in b.get("nodes", []):
                         pk = W.page(f"perk:{sid}:{n['id']}", t=n["name"], k="perk", m="exile_core", sub=b["name"])
+                        pk["s"] = symbols.gui("perk/" + sid + "/" + n["id"])
                         pk["skill"] = f"skill:{sid}"
                         W.add_ib(pk, "Skill", W.link(f"skill:{sid}", name))
                         W.add_ib(pk, "Branch", esc(b["name"]))
@@ -1373,15 +1377,21 @@ def read_skills():
         for f in d.glob("*.json"):
             for ft in (jload(f) or {}).get("feats", []):
                 p = W.page(f"feat:{ft['id']}", t=ft["name"], k="feat", m="exile_core")
+                p["s"] = symbols.gui(f"perk/{ft['id']}")
                 p["d"] = f"<p><b>{esc(ft['name'])}</b> is a feat, picked at every tenth character level. {esc(ft['text'])}.</p>"
                 W.add_ib(p, "Gained", "Every 10th character level")
     for d in exile_dirs("backgrounds"):
         for f in d.glob("*.json"):
             for b in (jload(f) or {}).get("backgrounds", []):
                 p = W.page(f"background:{b['id']}", t=b["name"], k="background", m="exile_core")
-                W.add_ib(p, "Head start", ", ".join(W.link(f"skill:{s}", pretty(s)) for s in b.get("head_start", [])))
-                W.add_ib(p, "Trait", esc(b.get("trait_text", "")))
-                W.add_ib(p, "Flaw", esc(b.get("flaw_text", "")))
+                p["s"] = symbols.gui(f"background/{b['id']}")
+                skills = [symbols.mark(f"ledger/skill/{s}") + W.link(f"skill:{s}", pretty(s)) for s in b.get("head_start", [])]
+                W.add_ib(p, "Head Start", ", ".join(skills))
+                for label, field, directory in (("Trait", "boon", "perk"), ("Flaw", "flaw", "flaw")):
+                    text = b.get("trait_text" if field == "boon" else "flaw_text", "")
+                    if text:
+                        art = symbols.mark(f"{directory}/{b[field]}") if b.get(field) else ""
+                        W.add_ib(p, label, art + esc(text))
                 if kit := b.get("kit_text"):
                     p["d"] = f"<p>As a {esc(b['name'])}, you start with {esc(kit.rstrip('.'))}.</p>"
 
@@ -1786,6 +1796,19 @@ def ledger_station(st: str) -> str:
     return st
 
 
+# Keep established lookup names even when no installed jar supplies its display name.
+# The destination is a current article or guide, matching the progression ledger.
+EQUIVALENTS = {
+    "betterdeserttemples": ("YUNG's Better Desert Temples", "structure:exile_wilderness:reliquary", "Reliquary"),
+    "betterstrongholds": ("YUNG's Better Strongholds", "structure:exile_wilderness:sealed_gate", "Sealed Gate"),
+    "betterwitchhuts": ("YUNG's Better Witch Huts", "exile_wilderness:hedge_hut", "Hedge Hut"),
+    "create_mixed_casing": ("Create: Mixed Casing", "mod:createcasing", "Create Encased"),
+    "create_sa": ("Create Stuff & Additions", "guide-gear", "Gear and Forging"),
+    "create_stats": ("Create: Stats & Power", "create:display_board", "Display Board"),
+    "create_wooden_sails": ("Create Wooden Sails", "create:white_sail", "Windmill Sail"),
+}
+
+
 def mod_name(ns: str) -> str:
     return MODS.get(ns, {}).get("name") or W.jar_mods.get(ns) or LEDGER_MODS.get(ns) or pretty(ns)
 
@@ -1911,7 +1934,7 @@ def read_ledger():
     HAVE_LEDGER = used > 0
     for ns, name in LEDGER_MODS.items():
         if ns not in MODS:
-            name = W.jar_mods.get(ns, name)  # a catch-all row's name ("… not listed below") is not the mod's
+            name = W.jar_mods.get(ns) or (EQUIVALENTS[ns][0] if ns in EQUIVALENTS else name)
             MODS[ns] = {"name": name, "short": name}
     return used
 
@@ -1946,12 +1969,21 @@ def read_pack():
 
 def ledger_mod_pages(reference: bool):
     for ns in sorted(set(LEDGER_MODS) | set(LEDGER_CHANGES)):
-        name = mod_name(ns)
+        equivalent = EQUIVALENTS.get(ns) if ns not in W.jar_mods else None
+        name = equivalent[0] if equivalent else mod_name(ns)
         p = W.pages.get(f"mod:{ns}") or W.find(name)
         if p is None or p["k"] != "mod":
             p = W.page(f"mod:{ns}", t=name, k="mod")
             p["d"] = f"<p><b>{esc(name)}</b> is a mod in the pack.</p>"
         p["m"] = ns
+        if not reference and "sub" not in p and (equivalent or
+                W.jar_ns and ns not in W.jar_mods and ns not in W.jar_ns and ns not in JD.ALWAYS):
+            p["sub"] = "Equivalents"
+            current = W.link("removed-content", "Item Equivalents")
+            if equivalent:
+                _, key, label = equivalent
+                current = W.link(key, label) + " · " + current
+            p["d"] = f"<p>{current}</p>"
         p.setdefault("sub", "In the pack")
         if reference:
             W.add_ib(p, "Namespace", f"<code>{esc(ns)}</code>")
@@ -2451,7 +2483,7 @@ DISCOVERY = ("perk", "feat")  # Skill pages include their own perk lists.
 
 
 def player_build() -> int:
-    """Keep skill pages and their level tables, but omit standalone perk and feat articles."""
+    """Keep perks in their skill trees and omit standalone perk and feat articles."""
     from player_skills import player_skill
     for page in W.pages.values():
         if page["k"] == "skill":
@@ -2572,7 +2604,7 @@ def finalize(doc: Doc, vanilla_ok: bool, reference: bool):
     if not reference:
         # Leave bookmarks and in-game ID lookups stable when improving display names.
         for p in W.pages.values():
-            p["t"] = player_title(p["t"])
+            p["t"] = player_title(re.sub(r"§[0-9a-fk-orx]", "", p["t"], flags=re.I))
             if p.get("tip"):
                 p["tip"] = player_line(p["tip"])
             if p.get("var"):
@@ -2715,12 +2747,18 @@ def export(reference: bool = False) -> dict:
             if v.startswith("\u0007"):
                 v = autolink(v[1:], title_re, p["key"], linked, player=not reference)
             ib.append([lab, resolve_tokens(v)])
-        sec = [[h, autolink(resolve_tokens(b), title_re, p["key"], linked, player=not reference)] for h, b in p["sec"]]
+        # Perk labels and prerequisite links come from SkillTable. A perk with
+        # an item or place name must still lead to its own node.
+        sec = [[h, resolve_tokens(b) if p["k"] == "skill" and not reference
+                else autolink(resolve_tokens(b), title_re, p["key"], linked, player=not reference)]
+               for h, b in p["sec"]]
         rec = {"s": p["slug"], "t": p["t"], "k": p["k"], "d": d}
         for k in ("id", "m", "a", "sub", "s", "led", "cut", "food", "ore", "biome", "art", "path", "order", "mxp"):
             v = p.get(k)
             if v is not None and k != "s":
                 rec[k] = v
+        if p.get("perk_art"):
+            rec["perk_art"] = p["perk_art"]
         if p.get("s"):
             rec["sp"] = p["s"]
             W.used_tex.update(sprite_texes(p["s"]))
@@ -2752,7 +2790,7 @@ def export(reference: bool = False) -> dict:
         if p.get("quotes"):
             rec["q"] = p["quotes"]
         if p.get("members"):
-            rec["mem"] = p["members"][:400]
+            rec["mem"] = p["members"]
             rec["memn"] = len(p["members"])
         if p.get("pattern"):
             rec["pat"] = p["pattern"]
@@ -2781,14 +2819,21 @@ def export(reference: bool = False) -> dict:
             need(station)
         for e in p.get("drops", []):
             need(e["id"])
-        for m in p.get("members", [])[:400]:
+        for m in p.get("members", []):
             need(m)
         for v in p.get("var", []):
             need(v[0])
         if p.get("id"):
             need(p["id"])
+    inline_icons: set[str] = set()
+    if not reference:
+        # The character guide is assembled after the icon cache, outside the class articles.
+        from player_tables import backgrounds, species
+        inline_icons.update(symbols.TOKEN.findall(species(None) + backgrounds(None)))
     for rec in out_pages:
         for blob in [rec.get("d", "")] + [v for _, v in rec.get("ib", [])] + [b for _, b in rec.get("sec", [])]:
+            if "data-symbol=" in blob:
+                inline_icons.update(symbols.TOKEN.findall(blob))
             for m in re.finditer(r"data-i='([^']+)'", blob):
                 v = html.unescape(m.group(1))
                 if v.startswith("#"):
@@ -2815,7 +2860,8 @@ def export(reference: bool = False) -> dict:
     # Every other id a page holds (variants, material forms), for the game's look-up key: #id/<id> lands on its page.
     ids = {rid: W.pages[key]["slug"] for rid, key in W.by_id.items()
            if key in W.pages and rid not in items and W.pages[key].get("id") != rid}
-    return {"pages": out_pages, "recipes": W.recipes, "items": items, "ids": ids, "tags": tags, "fluids": fluids,
+    W.used_tex.update(inline_icons)
+    return {"inline_icons": sorted(inline_icons), "pages": out_pages, "recipes": W.recipes, "items": items, "ids": ids, "tags": tags, "fluids": fluids,
             "acts": {str(k): v for k, v in sorted(ACT_NAMES.items())}, "navs": navs,
             "mods": {k: v["name"] for k, v in MODS.items()}}
 

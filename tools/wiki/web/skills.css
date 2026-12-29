@@ -1,0 +1,143 @@
+/* Ledger sprites are drawn at whole multiples of their native 16 pixels. */
+main.skills { container: skill / inline-size; }
+.skill-title {
+  display: flex; align-items: center; gap: 14px; margin: 5px 0 14px;
+  border-bottom: 2px solid var(--rule); padding-bottom: 12px;
+}
+.skill-title .slot { width: 60px; height: 60px; flex: none; }
+.skill-title .slot img { width: 48px; height: 48px; }
+.skill-title > div { min-width: 0; }
+.skill-title h1 { overflow-wrap: anywhere; margin: 0; padding: 0; border: 0; }
+.skill-facts, .perk-meta { color: var(--ink-soft); font-size: var(--step--1); }
+.skills .body > p { max-width: 80ch; }
+.skills .perk-intro { color: var(--ink-soft); margin-block: 0 12px; font-size: var(--step--1); }
+.skills .wt td { vertical-align: middle; }
+.skills .wt td:has(> .symbol + a) { line-height: 2.5; }
+.skills .wt .num { font-family: var(--f-mono); }
+.perk-tree { --step-height: 98px; --node: 44px; scroll-margin-top: 5rem; margin: 8px 0 22px; }
+.perk-graph {
+  display: grid; grid-template-columns: minmax(6rem, 1fr) 7fr;
+  grid-template-areas: "corner levels" "lanes plot";
+  border-block: 1px solid var(--rule); padding: 0 0 12px;
+  background: color-mix(in srgb, var(--panel-2) 42%, var(--panel));
+}
+.perk-corner, .perk-levels, .perk-lanes {
+  display: grid; align-items: center; text-align: center; font-weight: 600;
+  font-size: var(--step--1); color: var(--ink-soft);
+}
+.perk-levels, .perk-corner { background: var(--panel-2); border-bottom: 1px solid var(--rule); }
+.perk-corner { grid-area: corner; padding: 8px 3px; }
+.perk-levels {
+  grid-area: levels; grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  font: 500 .8125rem/1.4 var(--f-mono);
+}
+.perk-levels .level-word { display: none; }
+.perk-lanes { grid-area: lanes; grid-template-rows: repeat(var(--lanes), var(--step-height)); color: var(--ink); }
+.perk-lanes > span { padding: 0 3px; overflow-wrap: anywhere; text-wrap: balance; }
+.perk-plot {
+  grid-area: plot; position: relative; display: grid; isolation: isolate;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--lanes), var(--step-height));
+}
+.perk-wires { width: 100%; height: 100%; position: absolute; inset: 0; pointer-events: none; z-index: -1; }
+.perk-wires path { fill: none; stroke: var(--brass); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.perk-wires path.on-path { stroke: var(--res); stroke-width: 3; }
+.perk-wires.down { display: none; }
+.perk-node {
+  grid-area: var(--lane) / var(--col); position: relative; display: grid; place-items: center;
+  align-self: center; height: var(--node); min-width: 0; color: var(--ink);
+}
+.perk-node:hover, .perk-node:visited { color: var(--ink); text-decoration: none; }
+.perk-node:focus-visible, .perk-close:focus-visible { outline: 2px solid var(--res); outline-offset: 3px; }
+.perk-art {
+  display: grid; place-items: center; width: var(--node); height: var(--node);
+  background: var(--slot); border: 2px solid var(--slot-edge); border-radius: 6px;
+  box-shadow: inset 0 0 0 2px var(--slot-in);
+}
+.perk-node.cap .perk-art { border-radius: 50%; border-color: var(--brass-lo); box-shadow: inset 0 0 0 2px var(--brass-hi); }
+.perk-node .symbol { width: 32px; height: 32px; margin: 0; }
+.perk-node.on-path .perk-art { border-color: var(--res); }
+.perk-node:is([aria-current], :hover, :focus-visible) .perk-art {
+  outline: 3px solid var(--res); outline-offset: 2px;
+}
+.perk-name {
+  position: absolute; top: calc(100% + 7px); text-align: center; font-size: .8125rem;
+  line-height: 1.15; text-wrap: balance; overflow-wrap: anywhere; width: 100%; padding: 0 2px;
+}
+.perk-node[aria-current] .perk-name { color: var(--link); font-weight: 600; text-decoration: underline; text-underline-offset: .18em; }
+.perk-tree [hidden] { display: none !important; }
+.perk-reader { position: relative; }
+.perk-info { border-bottom: 1px solid var(--rule); padding: 14px 10px; scroll-margin-top: 5rem; }
+.perk-heading { display: flex; align-items: center; gap: 12px; }
+.perk-heading .symbol { width: 32px; height: 32px; margin: 0; }
+.perk-heading [id] { scroll-margin-top: 5rem; }
+.page .perk-tree.enhanced [id^="perk-"]:target { outline: none; }
+.perk-heading strong { display: block; margin: 0 0 3px; font-size: var(--step-1); }
+.perk-meta { display: flex; flex-wrap: wrap; gap: 2px 0; }
+.perk-meta > span + span::before { content: "·"; padding-inline: 7px; }
+.perk-info p { margin: 6px 0 0; max-width: 82ch; font-size: var(--step--1); }
+.perk-info p.perk-effect { font-size: var(--step-0); }
+.perk-info p.perk-effect::first-letter { text-transform: uppercase; }
+.perk-tree.enhanced .perk-back { display: none; }
+.perk-tree.enhanced .perk-reader { min-height: 9.5rem; }
+.perk-tree.enhanced .perk-info { padding-left: 0; }
+.perk-tree.enhanced .perk-info p { margin-left: 44px; }
+.perk-close { display: none; }
+@container skill (max-width: 815px) {
+  .perk-corner, .perk-lanes {
+    position: sticky; top: calc(59px + env(safe-area-inset-top, 0px)); z-index: 2;
+  }
+  .perk-node { scroll-margin-top: 4rem; }
+  .perk-graph {
+    grid-template-columns: 3rem minmax(0, 1fr); grid-template-areas: "corner lanes" "levels plot";
+    grid-template-rows: auto 1fr; --step-height: 96px;
+  }
+  .perk-levels { grid-template-columns: auto; grid-template-rows: repeat(var(--cols), var(--step-height)); border-bottom: 0; }
+  .perk-lanes {
+    grid-template-columns: repeat(var(--lanes), minmax(0, 1fr)); grid-template-rows: auto;
+    border-bottom: 1px solid var(--rule); padding: 8px 0; background: var(--panel-2);
+  }
+  .perk-plot {
+    grid-template-columns: repeat(var(--lanes), minmax(0, 1fr));
+    grid-template-rows: repeat(var(--cols), var(--step-height));
+  }
+  .perk-wires.across { display: none; }
+  .perk-wires.down { display: block; }
+  .perk-node { grid-area: var(--col) / var(--lane); }
+  .perk-name {
+    width: max-content; max-width: 100%; padding: 1px 3px; font-size: .775rem;
+    background: color-mix(in srgb, var(--panel-2) 42%, var(--panel));
+  }
+  .single .perk-graph { --step-height: 64px; padding-bottom: 0; }
+  .single .perk-lanes { text-align: left; padding-left: 12px; }
+  .single .perk-wires.down { width: 72px; }
+  .single .perk-node { display: flex; align-items: center; gap: 14px; padding-left: 14px; }
+  .single .perk-art { flex: none; }
+  .single .perk-name { position: static; font-size: var(--step-0); text-align: left; }
+  .perk-tree.enhanced:not(.chosen) .perk-reader { display: none; }
+  .perk-tree.enhanced .perk-reader {
+    position: sticky; bottom: 0; z-index: 4; background: var(--panel);
+    border-top: 2px solid var(--res); min-height: 0; box-shadow: 0 -4px 10px #0001;
+    max-height: 40svh; overflow-y: auto; overscroll-behavior: contain;
+  }
+  .perk-tree.enhanced .perk-info { padding: 10px 8px; }
+  .perk-tree.enhanced .perk-info p { margin-left: 0; }
+  .perk-heading { padding-right: 35px; }
+  .perk-meta .perk-required { flex-basis: 100%; }
+  .perk-meta .perk-required::before { display: none; }
+  .perk-close {
+    display: block; position: absolute; top: 5px; right: 3px; font-size: 1.5rem; width: 40px; height: 40px;
+    border: 0; background: transparent; color: var(--ink); cursor: pointer;
+  }
+}
+@container skill (max-width: 370px) {
+  .skill-title h1 { font-size: clamp(1.25rem, 8cqi, var(--step-3)); }
+  .perk-graph:not(.single .perk-graph) { --step-height: 108px; grid-template-columns: 2.5rem 1fr; }
+  .perk-corner, .perk-lanes, .perk-name { font-size: .75rem; }
+}
+@media print {
+  .perk-tree.enhanced:not(.chosen) .perk-reader { display: block; }
+  .perk-tree.enhanced .perk-reader { position: static; max-height: none; overflow: visible; }
+  .perk-tree .perk-info[hidden] { display: block !important; }
+  .perk-close { display: none; }
+}

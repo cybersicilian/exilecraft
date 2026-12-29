@@ -168,7 +168,13 @@ class Atlas:
         edges, nodes, previews = [], [], []
         for rid in [root, *self.tabs[root]["nodes"]]:
             x, y = points[rid]
-            previews.append(self.recipes.preview(rid, slug(rid)))
+            # Keep the first small diagram available offline. Other steps already
+            # have a complete recipe at the node's destination.
+            deferred = ""
+            if not previews and (preview := self.recipes.preview(rid, slug(rid))) and len(preview) < 4096:
+                previews.append(preview)
+            elif next(self.recipes.choices(rid), None):
+                deferred = " data-preview"
             display = self.nodes[rid]["display"]
             frame = display["frame"]
             role = self.roles.get(rid, "side")
@@ -180,7 +186,7 @@ class Atlas:
             slot = self.site.slot(self.icon(rid), title, "item")
             nodes.append(f'<a class="adv-node {esc(frame)} {role}" href="{slug(rid)}.html" id="node-{slug(rid)}" '
                          f'style="left:{x}px;top:{y}px" aria-label="{esc(title)} · {kind}" '
-                         f'data-about="{esc(self.about(rid))}">{slot}<i aria-hidden="true">{symbol}</i></a>')
+                         f'data-about="{esc(self.about(rid))}"{deferred}>{slot}<i aria-hidden="true">{symbol}</i></a>')
 
         # Main paths paint last on coincident sections. The node and its incoming
         # branch always use the same role, independent of its challenge frame.
@@ -241,11 +247,10 @@ class Atlas:
 
         def branch(rid):
             title = self.text(rid)
-            slot = self.site.slot(self.icon(rid), title, "item")
             status = mark(self.roles.get(rid, "side"))
             kids = self.branches.get(rid, [])
             children = '<ul>' + "".join(map(branch, kids)) + '</ul>' if kids else ""
-            return (f'<li id="{slug(rid)}"><a href="{slug(rid)}.html">{slot}<strong>{esc(title)}</strong>'
+            return (f'<li id="{slug(rid)}"><a href="{slug(rid)}.html"><strong>{esc(title)}</strong>'
                     f'<small>{status}</small></a>{children}</li>')
 
         return ('<h2 id="branches">Text Tree</h2><p>The lines match the Ledger. A parent step isn’t always required.</p>'

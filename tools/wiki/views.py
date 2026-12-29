@@ -13,6 +13,8 @@ import re
 from collections import defaultdict
 from typing import Any, Callable
 
+import wiki_symbols
+
 Page = dict[str, Any]
 
 TYPE = {"item": "Items", "block": "Blocks", "mob": "Mobs", "boss": "Bosses", "biome": "Biomes", "npc": "Town folk", "potion": "Potions",
@@ -48,6 +50,15 @@ def cap(s: Any) -> str:
 def tag_name(tag: str) -> str:
     p = tag.split(":")[-1].split("/")
     return (" ".join(p[1:]) + " " + p[0] if len(p) > 1 else p[0]).replace("_", " ")
+
+
+def order_key(p: Page) -> str:
+    return p["t"].casefold().removeprefix("the ")
+
+
+def initial(p: Page) -> str:
+    letter = order_key(p)[:1]
+    return letter.upper() if "a" <= letter <= "z" else "other"
 
 
 class Site:
@@ -100,6 +111,8 @@ class Site:
 
     def fix_links(self, h: str) -> str:
         """Prebuilt HTML from build.py links as href='#slug' and leaves <span class='il' data-i=...> placeholders."""
+        h = wiki_symbols.resolve(h or "", self.icon)
+
         def a(m: re.Match) -> str:
             s = m.group(2)
             return f"href={m.group(1)}{self.href(s)}{m.group(1)}" if s in self.by_slug or s.startswith(("cat-", "adv-")) or s == "advancements" else m.group(0)
@@ -204,21 +217,22 @@ class Site:
         shapeless = '<div class="sub">Shapeless: any arrangement</div>' if "crafting_shapeless" in (r.get("ty") or "") else ""
         return f'<div class="cui"><div class="cins">{ins}</div>{arrow}<div class="couts">{outs}</div></div>{shapeless}'
 
-    def recipe_table(self, ids: list[int] | None, title: str) -> str:
+    def recipe_table(self, ids: list[int] | None, title: str, anchors: dict[int, str] | None = None) -> str:
         if not ids:
             return ""
         rows = []
-        for i in ids[:120]:
+        for i in ids:
+            anchor = f' id="{anchors[i]}"' if anchors else ""
             r = self.w["recipes"][i]
             outs = "<br>".join(self.slot_for(o) for o in r["out"])
             names = "".join(self.slot_for(s) for s in r["in"])
             t = r.get("time")
             time = f'<div class="sub">{esc(t)}{"" if str(t).endswith("s") else " ticks"}</div>' if t else ""
-            rows.append(f'<tr><td>{outs}</td><td>{self.craft_ui(r)}<details class="rg"><summary>Ingredients</summary><div class="ings">{names}</div></details></td>'
+            rows.append(f'<tr{anchor}><td>{outs}</td><td>{self.craft_ui(r)}<details class="rg"><summary>Ingredients</summary><div class="ings">{names}</div></details></td>'
                         f'<td class="st">{self.station_link(r.get("st") or "")}{time}</td></tr>')
-        more = f'<p class="note">Showing 120 of {len(ids)} recipes.</p>' if len(ids) > 120 else ""
-        return (f'<h2>{esc(title)}</h2><div class="tw"><table class="wt recipes"><thead><tr><th>Result</th><th>Recipe</th><th>Station</th></tr></thead>'
-                f'<tbody>{"".join(rows)}</tbody></table></div>{more}')
+        heading = f"<h2>{esc(title)}</h2>" if title else ""
+        return (f'{heading}<div class="tw"><table class="wt recipes"><thead><tr><th>Result</th><th>Recipe</th><th>Station</th></tr></thead>'
+                f'<tbody>{"".join(rows)}</tbody></table></div>')
 
     def drops_table(self, dr: list | None, title: str = "Drops") -> str:
         if not dr:
@@ -321,19 +335,22 @@ class Site:
     def sub(self, p: Page) -> str:
         return " · ".join(x for x in (self.kind(p), p.get("sub") if p.get("sub") and p["k"] != "item" else None) if x)
 
+    def list_labels(self, p: Page) -> tuple[str, str, str]:
+        mod = self.w["mods"].get(p.get("m"), "") if p.get("m") else ""
+        return p["t"], self.sub(p), mod
+
     def listing(self, pages: list[Page], letters: bool = False, cols: tuple[str, ...] = ("type", "act", "mod")) -> str:
         """A scannable table of pages: icon and name, then type, act and mod. data-a lets wiki.js filter by act."""
-        pages = sorted(pages, key=lambda p: p["t"].lower().removeprefix("the "))
+        pages = sorted(pages, key=order_key)
         head = "".join(f'<th{" class=num" if c == "act" else ""}>{c.capitalize()}</th>' for c in cols)
-        out, last = [], None
+        out, seen = [], set()
         for p in pages:
-            if letters:
-                first = (p["t"].removeprefix("The ").removeprefix("the ")[:1] or "#").upper()
-                if first != last:
-                    out.append(f'<tr class="letter"><td colspan="{1 + len(cols)}">{esc(first)}</td></tr>')
-                    last = first
-            cells = {"type": esc(self.sub(p)), "act": esc(p["a"]) if p.get("a") is not None else "",
-                     "mod": esc(self.w["mods"].get(p.get("m"), "")) if p.get("m") else ""}
+            if letters and (first := initial(p)) not in seen:
+                label = "#" if first == "other" else first
+                out.append(f'<tr class="letter" id="letter-{first}"><td colspan="{1 + len(cols)}">{label}</td></tr>')
+                seen.add(first)
+            _, kind, mod = self.list_labels(p)
+            cells = {"type": esc(kind), "act": esc(p.get("a")), "mod": esc(mod)}
             a = f' data-a="{esc(p["a"])}"' if p.get("a") is not None else ""
             tds = "".join(f'<td{" class=num" if c == "act" else ""}>{cells[c]}</td>' for c in cols)
             out.append(f'<tr{a}><td><a class="il" href="{self.href(p["s"])}">{self.slot(p.get("sp"), p["t"], p["k"])}<span>{esc(p["t"])}</span></a></td>{tds}</tr>')

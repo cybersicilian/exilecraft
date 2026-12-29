@@ -18,6 +18,28 @@ Write about what players can do in the game today. Keep history, proposals and i
 
 Run the offline checks with `python3 -B -m unittest discover -s tools/wiki -p 'test_*.py'`. After rendering, run `python3 tools/wiki/check_links.py tools/wiki/dist` and try the first-night, campfire, illness and crafting searches on a phone and desktop.
 
+## Skill Pages
+
+Skill pages use the game’s Ledger artwork. The class and character tables share the same sprite cache.
+Every perk keeps a permanent link on its skill page. Use the branch order from the skill data and honor
+explicit prerequisites. Keep each effect, equipment requirement and action available without JavaScript.
+Check the horizontal and vertical graphs with the keyboard and a direct link to a perk. Run the skill
+tests whenever the game adds icons or changes a branch.
+
+## Large Lists
+
+The public renderer flags pages over 192 KiB. Keep the first page at its original address. Put counts on the overview and link to the complete catalogue.
+A directory has 60 entries per page. Its letter links and page arrows work without JavaScript. Filtering loads
+only that directory’s index. Test Act 0 separately because zero is a real value.
+
+Each result owns a recipe grid. Long **Used In** lists link to the exact grid, including recipes beyond the
+first page. Preserve each recipe ID when changing its presentation. The Field Guide uses the same page turns.
+Trial totals, backup and restore always cover every walkthrough, including the ones outside the visible slice.
+
+A full `fetch_jars.py` run records the verified filenames in `wiki-jars.txt`. This keeps earlier versions in
+the shared cache out of the published recipes. For a manual selection, pass `--jars` a separate directory
+without that manifest. A Bedrock-only fetch leaves the existing selection alone.
+
 ## Exilecraft Field Guide
 
 The [Field Guide](https://cybersicilian.github.io/exilecraft/field-guide.html) is part of the static site.

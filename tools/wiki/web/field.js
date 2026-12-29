@@ -7,6 +7,15 @@
   const all = (selector, node = root) => Array.from(node.querySelectorAll(selector));
   const fold = text => text.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f'’]/g, "")
     .replace(/[-_•]/g, " ").replace(/\s+/g, " ").trim();
+  // Field Guide headings share the icons on their linked skill pages.
+  for (const label of all("[data-pic]")) {
+    const img = new Image(24, 24);
+    img.alt = "";
+    img.className = "symbol";
+    img.loading = "lazy";
+    img.src = "icons/" + label.dataset.pic + ".png";
+    label.prepend(img);
+  }
   const record = find("[data-log]");
   const journal = find("[data-journal]");
   const names = ["setup", "a", "b", "c", "result"];
@@ -14,7 +23,10 @@
   const storageKey = slug => version + ":" + slug;
   const tools = find("[data-tools]");
   const notice = find("[data-saved]");
-  const rows = all("[data-match], [data-grid] tbody tr");
+  const grid = find("[data-grid-src]");
+  const initial = all("[data-match], [data-grid] tbody tr");
+  const trialCodes = grid?.dataset.codes?.split(" ") || initial.map(row => row.dataset.code);
+  let rows = initial, full, loading;
   const message = text => { if (notice) notice.textContent = text; };
   const openAnchor = () => {
     const slug = location.hash.slice(1);
@@ -94,27 +106,29 @@
 
   function progress() {
     let complete = 0, started = 0;
-    for (const row of rows) {
+    const visible = new Map(rows.map(row => [row.dataset.code, row]));
+    for (const code of trialCodes) {
+      const row = visible.get(code);
       let n;
-      try { n = count(read(row.dataset.code)); }
+      try { n = count(read(code)); }
       catch {
         message("Some notes could not be read. Keep your backup.");
-        find("[data-progress]", row).textContent = "Check";
+        if (row) find("[data-progress]", row).textContent = "Check";
         continue;
       }
-      row.dataset.note = n === 5 ? "complete" : n ? "partial" : "none";
       if (n === 5) complete++;
       else if (n) started++;
+      if (!row) continue;
+      row.dataset.note = n === 5 ? "complete" : n ? "partial" : "none";
       find("[data-progress]", row).textContent = (n === 5 ? "✓ " : "") + n + "/5";
     }
-    find("[data-total]").textContent = complete + " complete · " + started + " started · " + rows.length + " trials";
+    find("[data-total]").textContent = complete + " complete · " + started + " started · " + trialCodes.length + " trials";
   }
   function download() {
     try {
       const trials = {};
       if (record) trials[record.dataset.log] = entered();
-      else for (const row of rows) {
-        const slug = row.dataset.code;
+      else for (const slug of trialCodes) {
         const data = read(slug);
         if (data && count(data)) trials[slug] = data;
       }
@@ -136,7 +150,7 @@
       if (file.size > 64 * 1024 * 1024) badFormat();
       const doc = JSON.parse(await file.text());
       if (doc?.format !== version || !doc.trials || typeof doc.trials !== "object" || Array.isArray(doc.trials)) badFormat();
-      const allowed = new Set(rows.map(row => row.dataset.code));
+      const allowed = new Set(trialCodes);
       const entries = Object.entries(doc.trials).map(([key, value]) => {
         if (!allowed.has(key)) badFormat();
         return [key, validate(value)];
@@ -160,8 +174,32 @@
   const query = find("[data-query]"), edition = find("[data-edition]"), state = find("[data-state]");
   const overview = find("[data-overview]"), directory = find("[data-directory]");
   const clusters = all("[data-cluster]");
-  let indexed;
-  function filter(change = true) {
+  const more = grid && document.createElement("button");
+  if (more) {
+    more.type = "button";
+    more.hidden = true;
+    more.textContent = "Show More";
+    more.addEventListener("click", showSlice);
+    grid.append(more);
+  }
+  const batch = Number(grid?.dataset.size);
+  let indexed, sequence = 0, matches = [], limit = 0;
+  function showSlice() {
+    limit += batch;
+    find("tbody", grid).replaceChildren(...matches.slice(0, limit));
+    more.hidden = limit >= matches.length;
+  }
+  // Only a filter needs the other slices. Trial counts and backups always cover
+  // the complete set of keys, even before any additional rows are loaded.
+  async function allRows() {
+    const response = await fetch(grid.dataset.gridSrc, {mode: "same-origin"});
+    if (!response.ok) throw new Error("Unavailable directory");
+    const table = document.createElement("template");
+    table.innerHTML = "<table><tbody>" + (await response.json()).join("") + "</tbody></table>";
+    return Array.from(table.content.querySelector("tbody").rows);
+  }
+  async function filter(change = true) {
+    const request = ++sequence;
     const q = fold(query.value);
     const terms = q ? q.split(" ") : [];
     const build = edition?.value || "", status = state?.value || "";
@@ -171,6 +209,29 @@
       if (active) directory.open = true;
       else if (change) directory.open = false;
     }
+    if (grid) {
+      if (active && !full) {
+        find("[data-count]").textContent = "Searching all pages…";
+        try {
+          loading ??= allRows();
+          full = await loading;
+        } catch {
+          if (request !== sequence) return;
+          loading = null;
+          find("[data-count]").textContent = "Showing this page only. Use the arrows to browse.";
+          return;
+        }
+        if (request !== sequence) return;
+      }
+      const current = active ? full : initial;
+      if (rows !== current) {
+        rows = current;
+        indexed = null;
+        if (!active) find("tbody", grid).replaceChildren(...rows);
+        if (journal) progress();
+      }
+      all(".pager", grid).forEach(nav => { nav.hidden = active; });
+    }
     if (terms.length && !indexed) indexed = rows.map(row => fold(row.textContent + " " + (row.dataset.also || "")));
     let shown = 0;
     rows.forEach((row, i) => {
@@ -178,6 +239,11 @@
         || !terms.every(word => indexed[i].includes(word)));
       if (!row.hidden) shown++;
     });
+    if (grid && active) {
+      matches = rows.filter(row => !row.hidden);
+      limit = 0;
+      showSlice();
+    } else if (more) more.hidden = true;
     for (const section of clusters) section.hidden = !find("[data-match]:not([hidden])", section);
     find("[data-count]").textContent = active ? shown.toLocaleString() + " of " + rows.length.toLocaleString() : "";
     find("[data-empty]").hidden = shown > 0;
@@ -191,6 +257,7 @@
     }
   }
   function setupFilters() {
+    if (grid && location.protocol === "file:") return;
     tools.hidden = false;
     const params = new URLSearchParams(location.search);
     query.value = params.get("find") || "";
