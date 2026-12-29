@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 21:55 MST, by codex-mcp-client: Field guides cover 1,236 creature pages, 625 plants and 207 minerals. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 21:59 MST, by codex-mcp-client: Grouped website changelogs by topic and highlighted .8 save guidance (#3706). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2026-12-28 · [Web changelog](launcher/delivery/README.md#automatic-website-releases) · [#3706](https://github.com/cybersicilian/exilecraft/issues/3706)** · Nightlies .5–.8 have topics and .8 highlights save instructions. Verified 62 notes and 16 tag links locally. Check /changelog on the next authorized Worker deployment.
 
 **2026-12-28 · [Field guides](docs/bestiary.md) · [#3782](https://github.com/cybersicilian/exilecraft/issues/3782)** · 1,236 creatures, 625 plants and 207 minerals passed the Java readers. Exact searches can identify locked pages. Targeted javac and offline sync passed. Combined client pending.
 
@@ -337,6 +339,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md) · [17:06–18:01 MST](docs/handoff/deltas-2026-12-28-evening.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-28 21:59 MST** · codex-mcp-client · `main` `0eec133`→`7a5fc1d` (1 commit) · `h-74e962` — Grouped website changelogs by topic and highlighted .8 save guidance (#3706). All 62 notes and 16 tag links replayed in order. Chrome filters and history passed on three local routes at 320–1280 px. **Next:** Verify /changelog at the next authorized delivery Worker deployment (#3706). **Decided:** Use release headings as Git links and optional plain-text topics for new notes, preserving published metadata.
 - **2026-12-28 21:55 MST** · codex-mcp-client · `main` `b9727c5`→`0eec133` (9 commits) · `h-2fbf4f` — Field guides cover 1,236 creature pages, 625 plants and 207 minerals. Cassowary and locked-name lookup checked offline. **Next:** Check discovery on the next combined build with #3782 and #3572. **Decided:** Keep study gates. Resolve shared forms consistently and index eligible locked ids for exact searches. **Issues:** opened #3782.
 - **2026-12-28 21:50 MST** · codex-mcp-client · `main` `773e9fb`→`6abe9e3` (5 commits) · `h-0f35d1` — Restored named layers for 102 Tinkers models and the generator. .8 replay went from 262 missing to 262 resolved. Added a 182-model check and installed an optional .8 pack. **Next:** Verify #3781 on both profiles without the temporary pack in the next combined client. **Decided:** Use neoforge:item/default-tool to retain named textures and handheld transforms. Left the running client untouched. **Issues:** opened #3781.
 - **2026-12-28 21:47 MST** · codex-mcp-client · `h-5558c6` — #3709 Screen effects use shared cave buffer logic on both profiles. **Next:** Verify actual game blur, glowing entities, shaders, portal rendering and frame pacing on both profiles including 8 GB Windows when #3750 clears.
