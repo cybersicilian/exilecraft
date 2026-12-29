@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 21:02 MST, by codex-mcp-client: #3709 Generated furniture face reuse and small-set memory checks. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 21:05 MST, by me: #3779 exact cart admission in fixed weight units; standalone boundary regression passes Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2026-12-28 · Hand cart [#3779](https://github.com/cybersicilian/exilecraft/issues/3779)** · Admission uses exact 1/320 weight units; standalone partition and mixed-load boundary regression passes. Isolated player placement, quick move and reopen conservation remain unverified: game-slot cannot inspect processes in this sandbox.
 
 **2026-12-28 · Kitegrass [#3767](https://github.com/cybersicilian/exilecraft/issues/3767)** · Guidance now points natural grass toward the windward rim and tells players to search along it; planted grass is not a compass. A 408-shape isolated Java regression passed with a cardinal-direction stand-in. Live isolated Sky Isle texture, particles, glider lift and opposite rim remain unverified: the sandbox denies game-slot process inspection.
 
@@ -350,24 +352,10 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md) · [17:06–18:01 MST](docs/handoff/deltas-2026-12-28-evening.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-28 21:05 MST** · me · `h-bc0e46` — #3779 exact cart admission in fixed weight units; standalone boundary regression passes **Next:** Run isolated player normal placement and quick move, 960/961 and reopen conservation; game-slot process inspection denied in sandbox.
 - **2026-12-28 21:02 MST** · codex-mcp-client · `h-2f0676` — #3709 Generated furniture face reuse and small-set memory checks. **Next:** Coordinate with #3750 operator on a matched .8 mixed furniture route comparing faceOrder alone and combined, with eviction, rejoin, frame tails, FPS and physical memory.
 - **2026-12-28 20:48 MST** · codex-mcp-client · `h-b92eb3` — #3760 Local service-core production routes, 213 jobs covering 57 native families and the installation catalogue. **Next:** Run RouteGameTest in service_fittings in the next authorized combined pack.
-- **2026-12-28 20:43 MST** · codex-mcp-client · `h-a27d1a` — #3709 JEI recipe lookups in Compact and Standard. **Next:** Respect #3750 stability hold.
-- **2026-12-28 20:37 MST** · codex-mcp-client · `h-1a56f1` — #3709 Disabled elementFaces trial for Handcrafted. **Next:** After #3750 clearance check actual cache hits, first draws, GC retention, reload, p95/p99 frames and process footprint on matched furniture routes.
-- **2026-12-28 20:28 MST** · codex-mcp-client · `h-dfe38f` — #3709 Tinkers inlay reloads release native bases inside palette tasks. **Next:** Respect #3750 pause.
-- **2026-12-28 20:11 MST** · codex-mcp-client · `h-31c05f` — Paced Ledger catalogue work and deferred undiscovered JEI items in both profiles (#3709). **Next:** Maintain #3750 hold.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-28 20:09 MST** · codex-mcp-client · `h-9ff14b` — #3709 Optional structure loaders deferred 115 classes across three mods in both registration replays. **Next:** After #3750 clearance check saved pieces in a copied local world and remote class logs through reload, travel and rejoin.
-- **2026-12-28 20:00 MST** · codex-mcp-client · `h-4d92f5` — #3709 Opt-in lighting layout passed the 30-mixin check, 80 B or 72 with slots plus 24 B per row. **Next:** After #3750 clearance, test stateTraits=true first on matched Compact routes.
-- **2026-12-28 19:57 MST** · codex-mcp-client · `h-77ee60` — Reduced data pack JSON heap and recipe allocation in both profiles (#3709). **Next:** Keep #3750 on hold.
-- **2026-12-28 19:47 MST** · codex-mcp-client · `h-31d7f6` — Shared untagged template blocks across structure mods on both clients (#3709). **Next:** Keep #3750 on hold.
-- **2026-12-28 19:42 MST** · codex-mcp-client · `h-e3c703` — Deferred selected nonliving entity factories in a disabled trial for #3709. **Next:** Keep #3750 paused.
-- **2026-12-28 19:36 MST** · codex-mcp-client · `h-ad8065` — Reduced nested archive staging allocation and retained heap in both profiles (#3709). **Next:** Keep #3750 paused.
-- **2026-12-28 19:25 MST** · codex-mcp-client · `h-ee7a55` — Added matched face bake and retention checks for #3709. **Next:** Keep #3750 paused.
-- **2026-12-28 19:15 MST** · codex-mcp-client · `h-f4c531` — Sampled queued GeckoLib points directly in both profiles (#3709). **Next:** Keep #3750 paused.
-- **2026-12-28 18:55 MST** · codex-mcp-client · `h-4a6795` — Added the disabled faceOrder trial and four-way baked model replay for #3709. **Next:** Keep separate from quadFaces until combined CPU is understood.
-- **2026-12-28 18:45 MST** · codex-mcp-client · `h-b8df30` — Reduced GeckoLib animation heap before playback in both profiles (#3709). **Next:** Keep #3750 paused.
-- **2026-12-28 18:42 MST** · codex-mcp-client · `h-eda0dd` — Added the reactions-only stateTraits comparison for #3709. **Next:** After #3750 compare original, true and reactions in both profiles for live heap, physical footprint, FPS, piston overrides, lava, reload and reconnect.
 <!-- /composite:deltas -->
 
 Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
