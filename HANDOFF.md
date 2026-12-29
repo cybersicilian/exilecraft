@@ -495,9 +495,9 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-29 08:37 MST** · codex-mcp-client · `h-108c45` — #3812 Town Hall signs for new and existing settlements. **Next:** Run HallSignsGameTest and check both sign faces in paired Survival.
 - **2026-12-29 08:22 MST** · codex-mcp-client · `h-96645e` — #3709 Model references and render lists. **Next:** After #3750 clearance compare both profiles for class loads, state occupancy, pixel parity, shaders, reload, first draw, frame times, FPS and OS physical memory.
 - **2026-12-29 08:19 MST** · codex-mcp-client · `h-9a1fa9` — #3709 One ready cave output, 234 pixel checks. **Next:** #3798 Check Iris and frame times.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-29 07:58 MST** · codex-mcp-client · `h-b42a5f` — #3812 Census Boards by new and existing halls. **Next:** Run CensusFixtureGameTest and paired Survival on old and new towns.
 - **2026-12-29 07:55 MST** · codex-mcp-client · `h-93c630` — #3461 Feats now follow the sky, water, wildlife, tree ages, containers and recorded events. **Next:** #3749 paired world trials and perk_verbs.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-29 07:52 MST** · codex-mcp-client · `h-2a95dd` — #3798 five interaction fixes e4b37fc6b0. **Next:** Reconcile latest interaction-lag receipt and test paired nearby v2.
 - **2026-12-29 07:52 MST** · codex-mcp-client · `h-8107ea` — #3709 #3798 WATUT previews defer the full input and reuse clean same-size targets on both profiles. **Next:** Include the next memory receipt revision in #3798.
 - **2026-12-29 07:51 MST** · codex-mcp-client · `h-b8bc46` — #3709 Cold cache replay. **Next:** Check eligible live faces after #3750.
