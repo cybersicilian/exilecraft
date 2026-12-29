@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 23:00 MST, by codex-mcp-client: Joinery inventory hint (#388). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 23:03 MST, by codex-mcp-client: #3793 Ledger chart cf38ecc903. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -393,6 +393,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md) · [17:06–18:01 MST](docs/handoff/deltas-2026-12-28-evening.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-28 23:03 MST** · codex-mcp-client · `main` `eb13962`→`cf38ecc` (9 commits) · `h-0d3f67` — #3793 Ledger chart cf38ecc903. Scroll the index and field notes separately, zoom out to find a step, or follow the compass. Targeted javac, 41 tests and offline layout passed. **Next:** Check the next combined build in game per #3793. No Gradle, launch or deployment. **Decided:** Keep vanilla disclosure, Wayfinder order and real recipes. Allocate markers only for the open chapter. **Issues:** opened #3793.
 - **2026-12-28 23:00 MST** · codex-mcp-client · `main` `2a08c16`→`91c1761` (5 commits) · `h-bb2148` — Joinery inventory hint (#388). Replaced unavailable grid controls with a lock and perk name on both screens. Aligned Ledger, Survivalist’s Guide and wiki. Java parse, layout, font, guide generation, five wiki tests and tip checks passed. **Next:** Unbuilt per project instructions. In the next combined client check both inventories before Joinery, after Joinery and after Fine Work. **Decided:** Use the synced result slot to follow perk changes. Keep the existing grants. Reserve Fine Work for expansion.
 - **2026-12-28 22:53 MST** · codex-mcp-client · `main` `9d07429`→`21c4707` (6 commits) · `h-825acc` — #3709 Veil textures on both profiles. Fixed Veil/Sable and Create Aeronautics shadow framebuffer leaks. After two reloads the GL fixture saved 98–101 MB at 1080p and 318–319 MB at 3456×2168. See docs/veil-buffers.md. **Next:** #3709 After #3750 clearance check reload, Iris, End Sea, dynamic light activation, FPS and total RAM on 8 GB Windows. No game, package or release. **Decided:** Manager-created targets alone participate in release. Five dynamic images expand by mask. No physical Mac saving from unused images alone. Shared veilBuffers with opt-out and version checks.
 - **2026-12-28 22:51 MST** · codex-mcp-client · `main` `666af9d`→`eb13962` (1 commit) · `h-50e5e1` — #3787 Required inventory fixes in Nightly .9. Export, local feed and paired manifest reject stale Exile Core on either side. All 22 offline tests and the Java 21 fixture passed. **Next:** Use the night9 inventory-3787.json requirement. Check the final .9 archive and paired gameplay under #3787. **Decided:** Rebuild from eb7a9d2c82 or later. Old .8 and dist classes each failed all ten substitutions. Preserve rollback and stage the pack label before layering.
@@ -403,13 +404,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-28 22:32 MST** · codex-mcp-client · `h-47d6d9` — #3788 Stockpiles hold a quarter stack per oak crate. **Next:** Run StockpileGameTest and check crate visuals and variant retrieval on matching builds. **Issues:** opened #3788.
 - **2026-12-28 22:32 MST** · codex-mcp-client · `h-ce6767` — #3787 Inventory moves and crafting. **Next:** Run hand_work and paired chest, backpack and crafting checks in #3787. **Issues:** opened #3787.
 - **2026-12-28 22:27 MST** · codex-mcp-client · `h-7592ab` — #3709 Opt-in model index shares variant offsets, saving 12.58 MiB over .8 trial on census and 1.83 MiB on Light keys. **Next:** Check both events, item overrides, first draw, reload CPU, process footprint and frame times on approved matched runs.
-- **2026-12-28 22:27 MST** · codex-mcp-client · `h-5bfd04` — #3781 .9 requires all 102 tool models and 43 PNGs. **Next:** Check the actual .9 client with its temporary .8 resource pack off.
-- **2026-12-28 22:26 MST** · codex-mcp-client · `h-95b1b3` — #3709 Structure reads in both profiles. **Next:** Check structure generation, reloads and peak process memory after #3750 clearance.
-- **2026-12-28 22:17 MST** · codex-mcp-client · `h-6ec40b` — #3785 Crafting grids show counts and preview drag splits. **Next:** Run hand_work and verify labels, wheel, cancel and inlay in a matching combined build. **Issues:** opened #3785.
-- **2026-12-28 22:16 MST** · codex-mcp-client · `h-86825e` — #3461 All 356 deferred perks have hooks and guides. **Next:** Run perk_verbs and play checks on next approved build (#1818 #1819 #1821).
-- **2026-12-28 22:15 MST** · codex-mcp-client · `h-e424c7` — #3786 Grid purchases show full price, bound keys and refusal. **Next:** #3786 Run GridInlayGameTest and check 9 vs 10 in Survival. **Issues:** opened #3786.
-- **2026-12-28 22:06 MST** · codex-mcp-client · `h-c7d5df` — #3709 Combined effects reuse nine private targets on unchanged resizes in both profiles. **Next:** Keep #3750 release independent.
-- **2026-12-28 22:02 MST** · codex-mcp-client · `h-b2a7c4` — #3709 Added opt-in state occupancy sweeps to the existing JFR stream, offline reader and 32-hook Light replay. **Next:** On an approved diagnostic build verify field access and coverage through travel, reload and rejoin.
 <!-- /composite:deltas -->
 
 Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
