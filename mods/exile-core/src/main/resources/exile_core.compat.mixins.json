@@ -171,6 +171,8 @@
     "neoforge.LocalDistanceMixin",
     "neoforge.TemplatePositionMixin",
     "neoforge.RecipeTextMixin",
+    "create_submarine.HullConfigMixin",
+    "create_submarine.HullSyncMixin",
     "neoforge.TagBindingsMixin",
     "neoforge.TagSnapshotMixin",
     "registry.MenuScreensMixin",

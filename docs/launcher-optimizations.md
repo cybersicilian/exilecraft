@@ -85,6 +85,7 @@ Read `.exilecraft-optimizations.json` beside `.minecraft`. Schema 1 includes `ma
 | Shared | [Machine shapes](memory-budget.md#combining-shapes) | `voltaicTurns` |
 | Experimental, requires Machine shapes. Simplify eligible collision shapes once per quarter turn. | Batch machine boxes | `voltaicBatches` |
 | Shared | [Shape unions](memory-budget.md#combining-shapes) | `voxelJoins` |
+| Shared | [Submarine hulls](client-allocations.md#submarine-hulls) | `hullSettings` |
 | Shared | [Recipe book checks](world-load-heap.md) | `ingredientChecks` |
 | Shared | [Structure coordinates](world-load-heap.md) | `templatePositions` |
 | Shared | [Recipe text](world-load-heap.md) | `recipeText` |

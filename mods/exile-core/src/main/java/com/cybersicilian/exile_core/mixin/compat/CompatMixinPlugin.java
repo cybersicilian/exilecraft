@@ -107,6 +107,9 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.macaw.ChairRotationsMixin"))
             return optimize("chairRotations", false) && loaded("mcwfurnitures", "3.4.1")
                     && loaded("neoforge", "21.1.267");
+        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.create_submarine.HullConfigMixin")
+                || mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.create_submarine.HullSyncMixin"))
+            return optimize("hullSettings", true) && loaded("create_submarine", "3.4.8");
         if (mixinClassName.equals(MOONLIGHT + "SwapInputMixin"))
             return optimize("ingredientChecks", true) && loaded("moonlight", "1.21.1-3.8.5")
                     && loaded("neoforge", "21.1.267");

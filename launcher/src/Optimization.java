@@ -54,6 +54,7 @@ enum Optimization {
     VOLTAIC_TURNS("voltaicTurns", "Machine shapes", "Reuse quarter turns when loading machine collision shapes.", Rule.SHARED),
     VOLTAIC_BATCHES("voltaicBatches", "Batch machine boxes", "Experimental. Simplify eligible machine shapes once per quarter turn. Requires Machine shapes.", Rule.EXPERIMENTAL),
     VOXEL_JOINS("voxelJoins", "Shape unions", "Reduce temporary objects when combining block shapes.", Rule.SHARED),
+    HULL_SETTINGS("hullSettings", "Submarine hulls", "Read hull rules one block at a time and share matching strength settings.", Rule.SHARED),
     INGREDIENT_CHECKS("ingredientChecks", "Recipe book checks", "Check simple ingredients without expanding entire item tags during login.", Rule.SHARED),
     TEMPLATE_POSITIONS("templatePositions", "Structure coordinates", "Reuse identical local positions across structure templates.", Rule.SHARED),
     RECIPE_TEXT("recipeText", "Recipe text", "Share repeated names while loading local recipes.", Rule.SHARED),
