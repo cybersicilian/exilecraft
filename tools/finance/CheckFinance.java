@@ -226,6 +226,53 @@ public final class CheckFinance {
         System.out.println("PASS 90 market days with treasury and purses carried forward and a reload every day");
     }
 
+    static void banking() {
+        reset();
+        trade(D,"manage 2 offer bond beads 1 10 1 6");
+        trade(A,"take "+(b.next-1));
+        Firm venture=b.firm(2);
+        assert b.free(venture)==1 && Banking.liquid(b,venture)==9;
+        long before=b.cash(D);
+        trade(D,"dividend 2");
+        assert b.cash(D)==before;
+        b.day=6;
+        assert Banking.liquid(b,venture)==b.free(venture);
+
+        reset();
+        trade(D,"found broker 2");
+        Set<Integer> desks=new HashSet<>();
+        for(int i=0;i<32;i++) desks.add(Banking.counter(b,"npc"+i).id);
+        assert desks.equals(Set.of(1,5));
+        long fee=b.cash("f5");
+        reject(()->trade(A,"found shop 2 2"));
+        reject(()->trade(D,"found shop 2 5"));
+        trade(A,"found shop 2 5");
+        assert b.cash("f5")==fee+1 && b.firm(5).income==1 && b.cash(HOARD)==2;
+        trade(A,"found bank 11");
+        Firm bank=b.firm(11);
+        trade(D,"buy c2 1 2");
+        trade(D,"offer loan c2 1 10 1 3");
+        Deal loan=b.deals.get(b.next-1);
+        assert !Banking.accepts(b,bank,loan);
+        trade(D,"manage 2 cancel 3");
+        trade(B,"buy c2 1 20");
+        assert !Banking.accepts(b,bank,loan);
+        b.pay(B,"f2",60);
+        // A sound pledge still cannot override the single-borrower concentration limit.
+        b.pay(bank.key(),A,2);
+        assert !Banking.accepts(b,bank,loan);
+        b.pay(A,bank.key(),2);
+        assert Banking.accepts(b,bank,loan);
+        take(b,bank.key(),loan);
+        assert b.cash(bank.key())==12;
+        trade(A,"manage 11 offer savings beads 1 8 1 4");
+        assert Banking.savings(b,8)!=null;
+        bank=b.firm(11); bank.missed++;
+        assert Banking.savings(b,8)==null && Banking.cushion(bank)==50;
+        b.audit(); assert b.census()==300;
+        System.out.println("PASS usable working capital, dividend protection, competing brokers, collateral and deposit screening");
+    }
+
     static void world() {
         b=new Exchange();
         var m=dawn(1,false);
@@ -251,6 +298,6 @@ public final class CheckFinance {
     }
     public static void main(String[] args) {
         if(!CheckFinance.class.desiredAssertionStatus()) throw new IllegalStateException("Enable assertions");
-        orders(); deeds(); obligations(); reports(); recovery(); margins(); longevity(); world();
+        orders(); deeds(); obligations(); reports(); recovery(); margins(); longevity(); banking(); world();
     }
 }

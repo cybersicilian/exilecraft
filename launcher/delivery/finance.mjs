@@ -24,11 +24,14 @@ export function validFinance(e,{list,row,integer}){
     integer(q.depth,0,max)&&amount(q.bid)&&amount(q.ask)&&list(q.tape,7,p=>Array.isArray(p)&&p.length===4&&
       integer(p[0],0,e.day)&&integer(p[1],1,1e12)&&integer(p[2],1,max)&&integer(p[3],0,1));
   return list(e.finance,96,f=>{
-    if(!row(f,["market","id","kind","news","newsDay","failed","common","preferred","terms",...(f&&Object.hasOwn(f,"basket")?["basket"]:[]),...figures])||
+    if(!row(f,["market","id","kind","news","newsDay","failed","common","preferred","terms",...(f&&Object.hasOwn(f,"desk")?["desk"]:[]),...(f&&Object.hasOwn(f,"basket")?["basket"]:[]),...figures])||
        !integer(f.market,0,e.markets.length-1)||!integer(f.id,1,999999999))return false;
     const key=f.market+"-"+f.id;
     if(keys.has(key))return false;
     keys.add(key);
+    if(Object.hasOwn(f,"desk")&&(!["HOARD","BANK","COOP","BROKER","EXCHANGE"].includes(f.kind)||
+       !Array.isArray(f.desk)||f.desk.length!==3||!amount(f.desk[0])||!integer(f.desk[1],0,100)||
+       !amount(f.desk[2])||f.desk[2]>f.cash))return false;
     const holdings=new Set();
     if(Object.hasOwn(f,"basket")&&(!["INDEX","FUND"].includes(f.kind)||!list(f.basket,63,lot=>{
       if(!Array.isArray(lot)||lot.length!==3)return false;
@@ -171,6 +174,8 @@ function filing(f,day,market,rank,filings){
    ${f.kind==="HOARD"?"<p>“A fallen kingdom is simply a debtor with an inconvenient forwarding address.” — Vellum</p>":""}
    <p>Cash ${fmt(f.cash)} · Reserve ${fmt(f.reserve)} · Debt ${fmt(f.debt)} · Revenue ${fmt(f.income)} · Wages ${fmt(f.wages)} · Inputs ${fmt(f.inputs)} · Fees and losses ${fmt(f.fees)}</p>
    <p>Outside shareholders hold ${q.issued}/10 common${f.kind!=="HOARD"?" and "+f.preferred.issued+"/4 preferred":""}. Market cap at last trades ${cap}.</p>
+   ${f.desk?`<p><b>Filing Desk №${f.id}</b> · 1 bead per charter · ${fmt(f.desk[0])} missed payments<br>
+     ${fmt(f.desk[2])} available for operations · ${f.desk[1]}% held against longer debt. Today’s and tomorrow’s payments take priority.</p>`:""}
    ${fundReport(f,filings,day)}
    <div class="columns"><div><b>Common · Last Trades</b><ul>${tape(q,day)}</ul></div>
    <div><b>Preferred · Bid ${f.preferred.bid||"—"} / Ask ${f.preferred.ask||"—"}</b><ul>${tape(f.preferred,day)}</ul></div>

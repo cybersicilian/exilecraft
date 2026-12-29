@@ -46,13 +46,17 @@ The Java 21 probe covers 90 days of changing conditions, conserved treasury and 
 
 The last two lines from the probe carry two Java-generated states, one with option, bond and swap terms and one without outstanding deeds. To exercise desktop and phone controls, pass `tools/finance/inspect.mjs` after FILE in the Worker check above. Use an approved isolated Chrome test outside the restricted Mac sandbox. Install Playwright in the test environment or set FINANCE_PLAYWRIGHT to its module path. FINANCE_SHOTS optionally selects a directory for screenshots. The probe uses a fixture town and discovered tile. No player identity or private invitation is published.
 
+### Working Capital
+
+Operations may spend longer-term proceeds after the institutional reserve, near maturities and future purchase commitments. Dividends, expansion and directed share purchases still protect every contracted payment. An automated loan cannot exceed half the lender’s available operating cash. Secured loans need an outside bid and underlying cash backing. A paid registration can use another independent desk, with NPC selection based on missed payments and a stable counter preference. The public desk disclosure is limited to failures, reserve percentage and cash available for operations.
+
 ### Follow-Ups
 
 Keep [#3820](https://github.com/cybersicilian/exilecraft/issues/3820) open. These are implementation and verification gates for the original brief.
 
 - Exercise the paired release under [#3798](https://github.com/cybersicilian/exilecraft/issues/3798) when authorised. Prove NPC and player funding with a fresh and a migrated save, interrupted Annal round, replayed signature, character retirement, market-board and Ledger gestures, real daily export, hidden town and restart. Compare census, inventories and positions before and after. Preserve the release owner's queue.
 - Bring hosted custody to parity only with authoritative acknowledged transfers. Test denied access, lost reply, rewind and catch-up. Validate full Annal absence catch-up beyond the Commons daily cap.
-- Extend private charter operations to named existing shops, workshops, actual expeditions, guilds, families, kingdoms and religious orders. Distinguish exchange venues and broker fees. Separate employee work allocation from existing jobs. Carry director succession, NPC estates, full household needs and the branch network across settlements.
+- Extend private charter operations to named existing shops, workshops, actual expeditions, guilds, families, kingdoms and religious orders. Extend competing filing desks to venue-specific order books and execution fees. Separate employee work allocation from existing jobs. Carry director succession, NPC estates, full household needs and the branch network across settlements.
 - Extend private charter forwards to individually addressed counterparties. Add registered land mortgages, instalments, discounted bond trading, estate trustees, sale of residual illiquid assets and recovery on late incoming obligations. Check cascading failures and squeezes across towns.
 - Broaden observations beyond ore and local closures to realm succession, war, labour, disease, harvests, discoveries, technical change, shipping, espionage and prosecutions. Use actual event provenance for each. Resolve monster classification against quest evidence. Verify construction, relief, political and trade feedback.
 - Extend option and fund comparisons with longer performance series, secondary yields, aggregate ownership and linked cause reports. Keep all views discovery-filtered. Check controller and keyboard access through large paginated registers.

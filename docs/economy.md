@@ -431,6 +431,7 @@ Put beads into your character's town account at the desk first. Use the followin
 | --- | --- |
 | `deposit 30`, `withdraw 10` | Move between this character's local Ledger and free vault. The vault earns nothing. |
 | `found venture 2` | Buy two common shares at two beads each, pay one filing bead, and offer eight more common shares and four preferred. Other charter types include shop, workshop, factory, trader, corporation, bank, coop, insurer, broker, exchange, fund and index. |
+| `found shop 2 5` | File through desk 5. An independent bank, cooperative, broker or exchange earns the filing bead. Without a number, The Eternal Hoard handles the papers. |
 | `buy c2 2 3`, `sell p2 1 5`, `cancel 8` | Place a limit order against the local charter number. Common uses c, preferred uses p. Cash or stock stays locked until filled or cancelled. Personal orders expire after seven days. |
 | `elect 2`, `elect 2 incumbent` | Vote common shares for yourself or the director. A majority controls the charter. |
 | `retain 2`, `dividend 2`, `expand 2` | Keep profit for operations, pay available earnings with preferred holders first, or spend ten free beads on capacity. |
@@ -446,6 +447,8 @@ Put beads into your character's town account at the desk first. Use the followin
 **Deeds.** Calls lock shares and puts lock the strike. A short borrows real shares, with margin measured at the last local trade. Forwards lock goods and the full purchase price. Futures lock goods and a quarter of the price, rounded up. Pay the balance from your free vault at expiry. Falling local prices can require more margin. An unmet call at the next dawn closes the future against its collateral or recalls a short. A commodity swap caps each side's loss at face. Use a local good for these contracts. A loan pledges shares and a mortgage pledges a shop or factory stake. Convertible debt can deliver pledged issuer shares. Use `beads` for bond, sovereign, savings, policy or credit. Only the town offers sovereign debt. A policy covers a venture loss after signing. Some supposed monsters are licensed toll collectors, so a premium below a quarter of cover can leave a claim unpaid.
 
 **Salvage.** The company buys grain, hires a resident and pays clearing expenses. Crews may return with ore or lose the expedition. The miners' guild can recover a fifth before any sale. A town has to afford the recovered goods before the firm can count a sale as income.
+
+**Banking.** A desk lists its missed payments, cash available for operations and the share of longer debts it keeps in reserve. The whole of today’s and tomorrow’s payments comes first. Vellum keeps more cash than Tithe. The cooperative offers more interest for a week’s deposit and keeps a larger cushion than a private bank. Depositors can lose money. A bank assessing pledged shares considers the issuer’s available cash and outside bids. A splendid asking price has yet to repay a loan.
 
 **Receivership.** A charter short of cash cancels orders and unsigned offers and sells investments to actual bidders. If it still cannot pay, all its loans fall due. Secured lenders rank ahead of depositors, then bondholders. Claims at the same rank share the available cash proportionally. The spirits call this “everyone getting their fair share of very little.”
 

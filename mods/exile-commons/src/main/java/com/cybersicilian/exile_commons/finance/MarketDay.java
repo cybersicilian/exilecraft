@@ -88,9 +88,14 @@ public final class MarketDay {
                     case 4 -> Trade.INDEX;
                     case 5 -> Trade.TRADER;
                     case 6 -> Trade.COOP;
-                    default -> Trade.SHOP;
+                    default -> switch(floorMod(p.id.hashCode(),5)) {
+                        case 0 -> Trade.BROKER;
+                        case 1 -> Trade.EXCHANGE;
+                        case 2 -> Trade.FACTORY;
+                        default -> Trade.SHOP;
+                    };
                 };
-            b.found(p.id,kind,2);
+            b.found(p.id,kind,2,Banking.counter(b,p.id).id);
         }
         if(b.orders.size()<=490) place(p,c,risk);
         if(local && b.cash(p.id)>0) {
@@ -102,10 +107,8 @@ public final class MarketDay {
 
     private void place(Resident p,Conditions c,int risk) {
         if(p.mood>60 && risk<20 && b.cash(p.id)>=8) {
-            for(Deal d:b.deals.values()) if(!d.live() && d.kind()==Kind.SAVINGS && d.end()>b.day &&
-                    d.face()<=b.cash(p.id) && b.cash(d.writer())>=due(b,d.writer())+d.face()) {
-                take(b,p.id,d); break;
-            }
+            Deal savings=Banking.savings(b,b.cash(p.id));
+            if(savings!=null) take(b,p.id,savings);
         }
         for(Firm f:b.firms.values()) {
             if(f.failed || f.id==1) continue;
@@ -135,20 +138,19 @@ public final class MarketDay {
         String who=f.key();
         if(f.kind==Trade.HOARD) {
             // Vellum hoards liquid fees. Tithe would rather own the expedition.
-            f.director=b.day%2==0?"Vellum":"Tithe";
+            boolean stressed=b.cash(who)<due(b,who)+2 || f.missed>0 && b.day-f.newsDay<3;
+            f.director=stressed || b.day%2==0?"Vellum":"Tithe";
             f.reserve=f.director.equals("Vellum")?6:2;
         }
-        if(b.free(f)<1 || b.deals.size()>=230 || b.orders.size()>=490) return;
+        if(Banking.liquid(b,f)<1 || b.deals.size()>=230 || b.orders.size()>=490) return;
         if(f.kind==Trade.INSURER || f.kind==Trade.HOARD) {
-            if(b.free(f)>=4 && b.deals.values().stream().noneMatch(d->d.writer().equals(who)&&d.kind()==Kind.POLICY))
+            if(Banking.liquid(b,f)>=4 && b.deals.values().stream().noneMatch(d->d.writer().equals(who)&&d.kind()==Kind.POLICY))
                 offer(b,who,Kind.POLICY,CASH,1,4,1,4);
         }
         if(isBank(b,who)) {
-            if(b.deals.values().stream().noneMatch(d->d.writer().equals(who)&&d.kind()==Kind.SAVINGS))
-                offer(b,who,Kind.SAVINGS,CASH,1,8,1,7);
-            for(Deal d:List.copyOf(b.deals.values())) if(d.debt() && !d.live() && d.end()>b.day &&
-                    d.kind()!=Kind.SAVINGS && !who.equals(d.writer()) && d.face()<=b.free(f)/2 &&
-                    (f.kind==Trade.COOP || d.kind()==Kind.SOVEREIGN || b.get(lock(d.id()),d.asset())>0)) {
+            if(b.deals.values().stream().noneMatch(d->d.writer().equals(who)&&!d.live()&&d.kind()==Kind.SAVINGS) && due(b,who)<=b.cash(who))
+                offer(b,who,Kind.SAVINGS,CASH,1,8,f.kind==Trade.COOP?2:1,7);
+            for(Deal d:List.copyOf(b.deals.values())) if(Banking.accepts(b,f,d)) {
                 take(b,who,d); break;
             }
         }
@@ -157,7 +159,7 @@ public final class MarketDay {
                 if(target.failed || target==f || target.id==1 || target.kind==Trade.INDEX || target.kind==Trade.FUND) continue;
                 String a="c"+target.id;
                 Order ask=b.best(a,false,who);
-                if(ask==null || ask.price()>b.free(f) || b.get(who,a)>0) continue;
+                if(ask==null || ask.price()>Banking.liquid(b,f) || b.get(who,a)>0) continue;
                 if(f.kind==Trade.FUND && target.earnings()<=0) continue;
                 if(f.kind==Trade.HOARD && target.kind==Trade.VENTURE &&
                         b.dispatches.estimate(b.day,b.quotes.getOrDefault("ore",0L),true,false)<ask.price()*2) continue;
@@ -189,11 +191,11 @@ public final class MarketDay {
         if(f.kind==Trade.VENTURE && f.director.startsWith("n") && b.danger>35 &&
                 b.deals.values().stream().noneMatch(d->d.kind()==Kind.POLICY && d.holder().equals(who))) {
             for(Deal d:b.deals.values()) if(d.kind()==Kind.POLICY && !d.live() && d.end()>b.day &&
-                    !d.writer().equals(who) && d.fee()+wage+toll+cost<=b.free(f) && d.fee()<=d.face()/3) {
+                    !d.writer().equals(who) && d.fee()+wage+toll+cost<=Banking.liquid(b,f) && d.fee()<=d.face()/3) {
                 take(b,who,d); break;
             }
         }
-        long count=min(f.scale,b.free(f)/(cost+wage+toll));
+        long count=min(f.scale,Banking.liquid(b,f)/(cost+wage+toll));
         count=min(count,b.get(TOWN,input));
         if(f.kind==Trade.TRADER && c.roads==0) count=0;
         if(local && count>0) {
@@ -224,7 +226,7 @@ public final class MarketDay {
             b.pay(TOWN,who,sell*price);
             f.income+=sell*price;
         }
-        if(local && f.director.startsWith("n") && b.free(f)<cost+wage+toll && b.deals.size()<220 &&
+        if(local && f.director.startsWith("n") && Banking.liquid(b,f)<cost+wage+toll && b.deals.size()<220 &&
                 b.deals.values().stream().noneMatch(d->d.writer().equals(who)))
             offer(b,who,Kind.BOND,CASH,1,8,1,6);
     }

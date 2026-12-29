@@ -17,7 +17,7 @@ public final class Exchange {
     public enum Trade { HOARD, VENTURE, SHOP, WORKSHOP, FACTORY, TRADER, BANK, COOP, BROKER, INSURER, FUND, INDEX, EXCHANGE, CORPORATION }
     enum News { CHARTER, WAGES, RETURN, EATEN, SALVAGE, DISPUTE, RUN, DEFAULT, LIQUIDATED, DIVIDEND, ELECTION, EXPANSION, MERGER, RECOVERY, AUDIT, MARGIN }
     static final class Firm {
-        int id, scale = 1;
+        int id, scale = 1, missed;
         Trade kind;
         String director, clerk;
         long income, wages, inputs, fees, paid, reserve = 2, lastLoss = -1, lastRun = -1;
@@ -162,9 +162,14 @@ public final class Exchange {
         return max(0,cash(f.key())-f.reserve-debt);
     }
     int found(String who,Trade kind,long price) {
+        return found(who,kind,price,1);
+    }
+    int found(String who,Trade kind,long price,int counter) {
         require(kind!=Trade.HOARD && firms.size()<64,"Charter unavailable");
-        pay(who,HOARD,1);
-        firms.get(1).income++;
+        Firm broker=firm(counter);
+        require(Banking.registrar(broker) && !who.equals(broker.director),"Use an independent bank, exchange or broker");
+        pay(who,broker.key(),1);
+        Contracts.income(this,broker.key(),1);
         Firm f=new Firm();
         f.kind=kind; f.id=serial(); f.director=who; f.newsDay=day;
         firms.put(f.id,f);
@@ -299,7 +304,7 @@ public final class Exchange {
         return switch(a[0]) {
             case "buy" -> "Up to "+multiplyExact(number(a[2]),number(a[3]))+" beads committed. Unfilled bids lock cash. Shares can lose all value.";
             case "sell" -> "Up to "+a[2]+" shares leave your free register. Unfilled lots stay locked until cancelled or expired.";
-            case "found" -> "Two founder shares cost "+multiplyExact(2,number(a[2]))+" beads. Filing costs 1. "+DISCLOSURE;
+            case "found" -> "Two founder shares cost "+multiplyExact(2,number(a[2]))+" beads. Filing costs 1 at charter "+(a.length==4?a[3]:"1")+". "+DISCLOSURE;
             case "take","offer","forward" -> {
                 Contracts.Deal d=deals.get(a[0].equals("take")?(int)number(a[1]):next-1);
                 if(d.kind()==Contracts.Kind.FUTURE) yield "Face "+d.face()+" · initial margin "+ceilDiv(d.face(),4L)+
@@ -351,7 +356,8 @@ public final class Exchange {
             if(!Set.of("found","buy","sell","offer","forward","exercise","margin","assign","merge","elect").contains(op))
                 require(a.length==2,"Unexpected terms. Read /finance help");
             switch(op) {
-                case "found" -> { require(a.length==3,"found type price"); found(actor,Trade.valueOf(a[1].toUpperCase(Locale.ROOT)),number(a[2])); }
+                case "found" -> { require(a.length==3 || a.length==4,"found type price [registrar]");
+                    found(actor,Trade.valueOf(a[1].toUpperCase(Locale.ROOT)),number(a[2]),a.length==4?(int)number(a[3]):1); }
                 case "buy","sell" -> {
                     require(a.length==4,"buy/sell cN quantity price");
                     order(actor,a[1],op.equals("buy"),number(a[2]),number(a[3]));

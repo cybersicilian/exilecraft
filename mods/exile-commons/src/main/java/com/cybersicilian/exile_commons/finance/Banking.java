@@ -1,0 +1,90 @@
+package com.cybersicilian.exile_commons.finance;
+
+import java.util.*;
+import static java.lang.Math.*;
+import static com.cybersicilian.exile_commons.finance.Contracts.*;
+import static com.cybersicilian.exile_commons.finance.Exchange.*;
+
+/** Reserve requirements for operations. Distributions always use the full-debt test. */
+final class Banking {
+    private Banking() {}
+
+    static int cushion(Firm f) {
+        int base=switch(f.kind) {
+            case COOP -> 60;
+            case HOARD -> "Vellum".equals(f.director)?65:30;
+            case BANK -> 40;
+            case BROKER,EXCHANGE,INSURER,INDEX,FUND -> 50;
+            default -> 20;
+        };
+        return min(100,base+min(4,f.missed)*10);
+    }
+    static long liquid(Exchange b,Firm f) {
+        long keep=f.reserve;
+        for(Deal d:b.deals.values()) if(d.live()) {
+            if(d.kind()==Kind.FUTURE && d.holder().equals(f.key()))
+                keep=addExact(keep,d.face()-b.cash(lock(d.id())));
+            if(!d.debt() || !d.writer().equals(f.key())) continue;
+            long due=addExact(d.face(),d.fee());
+            // Today's and tomorrow's creditors have first call. More distant maturities
+            // can fund wages and supplies but never dividends or director withdrawals.
+            keep=addExact(keep,d.end()<=b.day+1?due:ceilDiv(multiplyExact(due,cushion(f)),100));
+        }
+        return max(0,b.cash(f.key())-keep);
+    }
+    static boolean registrar(Firm f) {
+        return !f.failed && switch(f.kind) {
+            case HOARD,EXCHANGE,BANK,COOP,BROKER -> true;
+            default -> false;
+        };
+    }
+    static Firm counter(Exchange b,String who) {
+        // Familiar counters get repeat business. A default costs a bank its local custom.
+        return b.firms.values().stream().filter(Banking::registrar)
+            .filter(f->!f.key().equals(who) && !who.equals(f.director))
+            .min(Comparator.comparingInt((Firm f)->f.missed)
+                .thenComparingInt(f->new SplittableRandom(((long)who.hashCode()<<32)^f.id).nextInt()))
+            .orElse(b.firms.get(1));
+    }
+    static boolean accepts(Exchange b,Firm bank,Deal d) {
+        if(!d.debt() || d.live() || d.end()<=b.day || d.kind()==Kind.SAVINGS ||
+           d.writer().equals(bank.key()) || d.writer().equals(bank.director)) return false;
+        long available=liquid(b,bank);
+        if(d.face()>available/2) return false;
+        if(d.kind()==Kind.SOVEREIGN) return d.face()<=10;
+        if(d.kind()==Kind.BOND) {
+            Firm firm=b.firms.get(Integer.parseInt(d.writer().substring(1)));
+            if(firm.failed || firm.missed>0 || bank.director.equals(firm.director) || firm.lastRun<0) return false;
+            long capital=max(0,b.cash(firm.key())+firm.earnings()-due(b,firm.key()));
+            return d.face()<=capital*(100-cushion(bank))/100;
+        }
+        // Pledged paper needs an actual outside exit. An issuer's own asking
+        // price or an old speculative print cannot support a bank loan.
+        Firm underlying=b.firms.get(Integer.parseInt(d.asset().substring(1)));
+        if(underlying.failed || underlying.missed>0) return false;
+        long gross=0,remaining=d.units();
+        for(Order o:b.orders.values().stream().filter(o->o.bid() && o.asset().equals(d.asset()))
+                .filter(o->!o.who().equals(d.writer())&&!o.who().equals(bank.key()))
+                .sorted(Comparator.comparingLong(Order::price).reversed()).toList()) {
+            long n=min(remaining,o.units());
+            gross=addExact(gross,multiplyExact(n,o.price()));
+            remaining-=n;
+            if(remaining==0) break;
+        }
+        long equity=max(0,b.cash(underlying.key())-due(b,underlying.key()));
+        long book=multiplyExact(equity,d.units())/max(1,b.issued(d.asset()));
+        return d.face()<=multiplyExact(min(book,gross),100-cushion(bank))/100;
+    }
+    static Deal savings(Exchange b,long cash) {
+        Deal best=null;
+        long high=Long.MIN_VALUE;
+        for(Deal d:b.deals.values()) {
+            if(d.kind()!=Kind.SAVINGS || d.live() || d.end()<=b.day || d.face()>cash) continue;
+            Firm bank=b.firms.get(Integer.parseInt(d.writer().substring(1)));
+            if(bank.failed || bank.missed>0 || b.cash(d.writer())<bank.reserve+due(b,d.writer())+d.face()/2) continue;
+            long score=min(25,d.fee()*100/d.face())+cushion(bank)-min(30,d.end()-b.day);
+            if(score>high) { high=score; best=d; }
+        }
+        return best;
+    }
+}

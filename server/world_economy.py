@@ -113,6 +113,13 @@ def filings(town, day, goods):
                 and all(price(n) and n <= 10**6 for n in (units, strike, fee))
                 and count(end, day + 120) and end > day and type(signed) is bool)
 
+    def desk(f):
+        if 'desk' not in f:
+            return True
+        d = f['desk']
+        return (f['kind'] in ('BANK', 'COOP', 'HOARD', 'BROKER', 'EXCHANGE') and isinstance(d, list)
+                and len(d) == 3 and count(d[0]) and count(d[1], 100) and count(d[2], f['cash']))
+
     def basket(f):
         if 'basket' not in f:
             return True
@@ -135,14 +142,14 @@ def filings(town, day, goods):
         return
     seen = set()
     for f in rows[:64]:
-        if not isinstance(f, dict) or set(f) - {'basket'} != set(FIGURES) | {
+        if not isinstance(f, dict) or set(f) - {'basket','desk'} != set(FIGURES) | {
                 'id', 'kind', 'news', 'newsDay', 'failed', 'common', 'preferred', 'terms'}:
             continue
         if (price(f['id']) and f['id'] <= 999999999 and f['id'] not in seen
                 and isinstance(f['kind'], str) and f['kind'] in CHARTERS and (f['id'] == 1) == (f['kind'] == 'HOARD')
                 and isinstance(f['news'], str) and f['news'] in NOTICES and count(f['newsDay'], day)
                 and type(f['failed']) is bool and all(count(f[k]) for k in FIGURES)
-                and basket(f) and quote(f['common'], 10) and quote(f['preferred'], 4)
+                and desk(f) and basket(f) and quote(f['common'], 10) and quote(f['preferred'], 4)
                 and isinstance(f['terms'], list) and len(f['terms']) <= 12 and all(map(term, f['terms']))):
             seen.add(f['id'])
             yield f

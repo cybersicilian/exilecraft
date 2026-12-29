@@ -38,11 +38,11 @@ def check(path, filings, contracts, inspect=False):
                                headers={'Authorization':'Bearer '+world}).status_code
 
         rows = e['finance']
-        for bad in [dict(market=1), dict(kind='constructor'), dict(basket=[[3,1,0]]), dict(owner='private'), dict(terms=[['CALL','secret',1,1,1,3,False]])]:
+        for bad in [dict(market=1), dict(kind='constructor'), dict(desk=[1, 25, "name"]), dict(basket=[[3,1,0]]), dict(owner='private'), dict(terms=[['CALL','secret',1,1,1,3,False]])]:
             assert put([rows[0] | bad]) == 400
         assert put(rows*2)==400 and put(rows)==204
         html = session.get(site+'/economy?view=finance').text
-        assert 'The Eternal Hoard' in html and "Formerly Lehman Brother's" in html and 'Widows’ Walk' in html
+        assert 'Filing Desk №1' in html and 'The Eternal Hoard' in html and "Formerly Lehman Brother's" in html and 'Widows’ Walk' in html
         assert session.get(site+'/world/snapshot.json').json()['economy']['finance']==rows
         print('PASS real Java filings → exporter → HTTPS Worker. Private fields and hidden markets rejected.', flush=True)
         extra = project(dict(day=2, towns=[dict(town, filings=contracts)]), report, {})['finance']

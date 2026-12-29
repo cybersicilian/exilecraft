@@ -37,6 +37,7 @@ final class Receivers {
                     sell(b,f,balance(all));
                     if(b.cash(borrower)<balance(today)) {
                         receiver=true;
+                        f.missed=incrementExact(f.missed);
                         f.failed=f.id!=1;
                         f.report(f.failed?News.LIQUIDATED:News.RUN,b.day);
                         for(Order o:List.copyOf(b.orders.values()))
