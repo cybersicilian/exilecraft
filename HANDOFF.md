@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 10:19 MST, by codex-mcp-client: #3816 Rope release and X/Z limits 2b5b7b4d7d. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 10:22 MST, by codex-mcp-client: #3793 Goal buttons 15c52ff7be. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -498,9 +498,9 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 10:22 MST** · codex-mcp-client · `h-3a39c2` — #3793 Goal buttons 15c52ff7be. **Next:** Playtest pins and queue in .9.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-29 10:19 MST** · codex-mcp-client · `h-f917ae` — #3816 Rope release and X/Z limits 2b5b7b4d7d. **Next:** Pair Core in #3798. **Issues:** opened #3816.
-- **2026-12-29 10:18 MST** · codex-mcp-client · `h-d0155d` — #3798 open. **Next:** Resolve nine source holds and recheck owners before repinning.
 <!-- /composite:deltas -->
 
 ## Updating this document
