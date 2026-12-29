@@ -49,7 +49,7 @@ public class StarheathBlock extends BaseEntityBlock {
     }
 
     @Override
-    protected MapCodec<? extends Block> codec() {
+    protected MapCodec<StarheathBlock> codec() {
         return CODEC;
     }
 
