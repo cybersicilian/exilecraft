@@ -1,10 +1,12 @@
+[[cat-skills|Browse All Skills]] to find training methods, automatic bonuses and perks by level.
+
 Press **J** after doing something new. Fell a tree, reel in a fish or cook a meal. A skill appears in the Ledger when you first earn experience in it.
 
 ## See What Changed
 
 Hover over a discovered skill for two clues. The first explains how to train it. The second tells you what improves with practice. Open the skill page to see the bonus you have now. It applies automatically.
 
-For example, to improve Construction, build and furnish rooms. A [[guide-shelter|bedroom]] gives you a place to return to and a chance to improve your home score. If you want a portable crafting grid, look for Joinery in the Carpenter branch.
+For example, to improve [[skill:construction|Construction]], build and furnish rooms. A [[guide-shelter|bedroom]] gives you a place to return to and a chance to improve your home score. If you want a portable crafting grid, look for Joinery in the Carpenter branch.
 
 ## Get More from Practice
 

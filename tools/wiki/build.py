@@ -1305,7 +1305,7 @@ def read_skills():
             sk = j.get("skill")
             for k, v in (j.get("entries") or {}).items():
                 if isinstance(v, dict) and sk:
-                    xp_by_skill[sk].append((k, v, f.stem))
+                    xp_by_skill[v.get("skill", sk)].append((k, v, f.stem))
             if not sk:
                 for k, v in j.items():
                     if isinstance(v, dict) and v.get("skill"):
@@ -1317,6 +1317,7 @@ def read_skills():
             above = over.get(sid)
             sub = pretty(above) if above else ("Superskill" if j.get("groups") else "Bonus skill")
             p = W.page(f"skill:{sid}", t=name, k="skill", m="exile_core", sub=sub)
+            p["skill_data"] = j
             p["cat"].add(f"{sub} skills" if above else f"{sub}s")
             if above:
                 W.add_ib(p, "Superskill", W.link(f"skill:{above}", sub))
@@ -1362,6 +1363,7 @@ def read_skills():
                         pk["nav"] = f"skill:{sid}"
             xp = xp_by_skill.get(sid)
             if xp:
+                p["xp_examples"] = xp[:8]
                 rows = ""
                 for k, v, src in xp[:80]:
                     what = (W.link_tag(k) if k.startswith("#") else W.ilink(k))
@@ -2445,15 +2447,16 @@ def merge_drops(drops: list) -> list:
     return out
 
 
-DISCOVERY = ("skill", "perk", "feat")  # discovery-first (#741): only the reference build shows them
+DISCOVERY = ("perk", "feat")  # Skill pages include their own perk lists.
 
 
 def player_build() -> int:
-    """The player build, the default and the one CI publishes: skills are discovery-first (DESIGN-CALLS, #741), so it
-    has no skill, perk or feat page, names no skill with a level in a ledger gate or note (item pages and the ledger
-    tables), shows no Skill row in an infobox, and drops per-skill machine XP; main() also leaves out the ledger notes
-    and design calls guides. --reference keeps them all. Returns how
-    many pages left."""
+    """Keep skill pages and their level tables, but omit standalone perk and feat articles."""
+    from player_skills import player_skill
+    for page in W.pages.values():
+        if page["k"] == "skill":
+            player_skill(page, W.link("guide-skills", "Growth"))
+
     names = sorted({p["t"] for p in W.pages.values() if p["k"] == "skill"}, key=len, reverse=True)
     gone = [k for k, p in W.pages.items() if p["k"] in DISCOVERY]
     for k in gone:
@@ -2565,7 +2568,7 @@ def finalize(doc: Doc, vanilla_ok: bool, reference: bool):
             p["cat"].add("Pages without a sprite")
         if reference and p.get("placeholder"):
             p["cat"].add("Placeholder art")
-    assign_slugs()
+    assign_slugs(reference)
     if not reference:
         # Leave bookmarks and in-game ID lookups stable when improving display names.
         for p in W.pages.values():
@@ -2595,13 +2598,13 @@ def data_uri(path: Path | bytes) -> str:
 RESERVED = {"settings", "sidebar", "customize", "upgrade", "downloads"}
 
 
-def assign_slugs():
+def assign_slugs(reference: bool = False):
     used = set(RESERVED) | {g["slug"] for g in CONF["guides"]} | {"main", "search", "all"}
     order = sorted(W.pages.values(), key=lambda p: (0 if p.get("m", "").startswith("exile") else 1, p["k"] == "item", p["key"]))
     for p in order:
         base = slugify(p["t"])
-        if p["k"] == "perk":
-            base = slugify(p["t"])
+        if p["k"] == "skill" and not reference:
+            base = "skill-" + slugify(p["key"].split(":", 1)[1])
         s = base
         if s in used or s.startswith("comment-") or s.startswith("cat-"):
             suffix = MODS.get(p.get("m", ""), {}).get("short") or p["k"]
@@ -2624,7 +2627,7 @@ def resolve_tokens(s: str) -> str:
         p = W.pages.get(key) or (W.pages.get(W.by_id.get(key, "")) if key else None)
         if key.startswith("act:") and p is None:
             return text or esc(key)
-        if p is None and (key.startswith(("guide-", "adv-")) or key in ("advancements", "periodic-table", "removed-content")):
+        if p is None and (key.startswith(("guide-", "adv-")) or key in ("advancements", "periodic-table", "removed-content", "cat-skills")):
             return f"<a href='#{key}'>{text or esc(key)}</a>"
         if p is None:
             return text or esc(key)
@@ -2867,7 +2870,7 @@ def player_link(match: re.Match) -> str:
     if target.startswith("adv:"):
         from advancements import slug
         return W.link(slug(target[4:]), label)
-    if target.startswith("guide-") or target in ("advancements", "periodic-table", "removed-content"):
+    if target.startswith("guide-") or target in ("advancements", "periodic-table", "removed-content", "cat-skills"):
         return W.link(target, label)
     if ":" in target:
         page = W.pages.get(W.by_id.get(target, target))
@@ -3078,7 +3081,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--reference", action="store_true",
-                    help="the reference build: keep the skill, perk and feat pages and skill names (the default player build drops them, #741)")
+                    help="the reference build: include standalone perks, feats and internal skill gates")
     ap.add_argument("--out", default=str(HERE / "dist"), help="where the static site goes (cleared first)")
     ap.add_argument("--vanilla", default=CONF.get("vanilla_assets"))
     ap.add_argument("--jars", help="a folder of mod jars (tools/wiki/fetch_jars.py) for third-party names, models and textures")
@@ -3156,7 +3159,7 @@ def main() -> int:
         counts[p["k"]] += 1
     report = (f"{len(data['pages'])} pages ({', '.join(f'{k} {v}' for k, v in sorted(counts.items()))}), "
               f"{len(data['recipes'])} recipes, {len(data['guides'])} guides, {len(tex)} textures, {len(quads)} models, ledger rows {n_ledger}; "
-              f"{'reference build' if a.reference else f'player build ({hidden_skill_pages} skill, perk and feat pages left out)'}; "
+              f"{'reference build' if a.reference else f'player build ({hidden_skill_pages} perk and feat pages left out)'}; "
               f"makeups for {sum(1 for p in data['pages'] if p.get('mk'))} of {sum(1 for p in data['pages'] if p.get('id') and is_thing(p))} item pages, {len(mk_file['items'])} ids in all")
     no_mk = sorted(p["id"] for p in data["pages"] if p.get("id") and is_thing(p) and not p.get("mk"))
     if no_mk:  # what #373 still has to cover, by mod

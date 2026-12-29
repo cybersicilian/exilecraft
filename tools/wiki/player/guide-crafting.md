@@ -14,7 +14,7 @@ For your first recipe, use a bare knife blade on top of a log while standing upr
 
 To expand the **stump**, earn Garnet Beads by trading or fighting hostile mobs. Sneak and use a locked cell beside an open one. Each costs **10 beads**. The stump takes them from your purse first, then from your pack. Buy just the cells your recipe needs, or spend 50 for all five and a full 3×3 grid. Break the stump to move it with the cells you bought.
 
-To craft in your **inventory**, train Construction and choose **Joinery** in the Carpenter branch at level 5. It gives you a 2×2 grid. **Fine Work** at level 65 expands that grid to 3×3.
+To craft in your **inventory**, train [[skill:construction|Construction]] to level 5 and pick **Joinery** when it appears on Growth. It gives you a 2×2 grid. Follow the Carpenter branch through **Heirloom**. At level 65, **Fine Work** can appear and expand the grid to 3×3.
 
 For a [[workbench]], lash three planks to four logs with one cordage at the stump. Keep the bench inside a joinery. Use the side to check recipes there too.
 
