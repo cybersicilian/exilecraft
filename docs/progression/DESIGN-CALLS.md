@@ -1,5 +1,13 @@
 # Design calls from the progression ledger
 
+## Construction and Joinery (#3819)
+
+Hand builders assemble treads, pegs, frames and hinges in batches. Stonework uses a chisel, caps and
+clay for bonded walls. Dry rubble walls need no binder. Keep the provider's material, finish and conditions.
+The powered Mechanical Saw can profile a plank directly into one stair or two slabs. This removes fittings
+and repeated hand work. Four stairs by hand take three planks and the fittings. Compare each machine on
+its actual savings under the [family rules](README.md#rules-every-family-follows).
+
 ## Focus Recipes and Casting Roles (#3751)
 
 The 3.2.3 jar registers 126 focus items including the blank. Bouldering has a model alone. Remove its offer

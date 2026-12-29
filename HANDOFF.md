@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 11:02 MST, by codex-mcp-client: World map routes and live caravan cargo 856826de58. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 11:24 MST, by codex-mcp-client: #3709 Neighbor scan verified 435 .8 jars. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-29 · [Construction and Joinery #3819](https://github.com/cybersicilian/exilecraft/issues/3819)** · Fitted hand recipes and powered wood profiles at recipe load. Offline replay only.
+
 **2026-12-29 · [Skill Perks #1821](https://github.com/cybersicilian/exilecraft/issues/1821)** · [Field gear, sentries, summons, artillery and collectors](docs/progression/DESIGN-CALLS.md#perk-controls-and-verification-2026-12-28-3461). Combined play checks pending.
 
 **2026-12-29 · Corner Posts #3816** · Aim at any finished corner for a slate with footprint and live height (↕). Check all four with a low roof in #3798.
@@ -94,7 +96,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Pair nearby, Ledger, trade, quotes, panels and company_houses v2 per interaction-lag receipt. Check Monster Lore, party hitbox counts, tell_refresh with mixed permissions, outfit changes and Bestiary tracking on paired Core. Run PartyMobsGameTest and compare matched frame and tick times. Test gas, pack swaps, builds, trophies, owned chests and affiliations alongside prior #3801 checks.
 
-**2026-12-29 · #3709** · [State and model trials](docs/state-memory.md#model-references-and-render-lists) and [terrain sampling](docs/atlas-rows.md#terrain-correction-after-8) off. Private [callbacks](docs/state-memory.md#registrate-builder-callbacks), paired lists and [blur](docs/state-memory.md#blur-shader-reloads) outside .9. [Neighbor rows](docs/state-memory.md#neighbor-table-references) private. [Bake lists](docs/state-memory.md#directional-face-lists) rejected. Check pixels, reload, RAM and FPS after #3750.
+**2026-12-29 · #3709** · [State, model and class trials](docs/state-memory.md), [terrain](docs/atlas-rows.md#terrain-correction-after-8) off. Private .8 trials outside .9. [Neighbor rows](docs/state-memory.md#neighbor-table-references) scanned, weave pending. Check pixels, reload, RAM and FPS after #3750.
 
 **2026-12-29 · Favicons** · [Player site](https://mc.iancaltabiano.com/) and [Starfall Wiki](https://cybersicilian.github.io/exilecraft/) use `launcher/icons` for browser and touch icons. Published `910088ae8` and verified both live.
 
@@ -155,6 +157,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 [28 December checks for towns, quest marks, bladder, meadow art, households, Veil, Ponder and crafting](docs/handoff/checks-2026-12-28-towns.md)
 
 ## Triage
+
+- Human, M, #3819 — Check hand joinery, saw filters and masonry on the next combined build.
 
 - Human, M, #3818 — Check improvised routes in Survival.
 
@@ -298,6 +302,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3819](https://github.com/cybersicilian/exilecraft/issues/3819) — Run ConstructionRecipesTest and ConstructionGameTest, then check the Ledger, stump, Create, Chipped and Every Compat in Survival. [Patterns](docs/act0-first-hour.md#construction-and-joinery).
 
 - [#3818](https://github.com/cybersicilian/exilecraft/issues/3818) — Check saves, shared credit, cost and Crown firing.
 
@@ -496,6 +502,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 11:24 MST** · codex-mcp-client · `h-db8c9f` — #3709 Neighbor scan verified 435 .8 jars. **Next:** Replay work/neighborcheck after queue clears.
 - **2026-12-29 11:02 MST** · codex-mcp-client · `h-546fdd` — World map routes and live caravan cargo 856826de58. **Next:** #3737 #3798 Verify fog, loads and arrival in paired .9.
 - **2026-12-29 11:01 MST** · codex-mcp-client · `h-0cf39c` — #3709 Inline template positions. **Next:** #3798 Check terrain and RAM.
 - **2026-12-29 10:48 MST** · codex-mcp-client · `h-cd54a2` — #3798 Mob skins 9a958d8fa8, 28 sheets and 25 tests passed. **Next:** Check mob lighting in .9.

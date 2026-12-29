@@ -59,6 +59,25 @@ enough for the latch and both mattress straps. You can leave the first-night fur
 Match all four door planks. Framed doors take framed cubes in the same places. A metal door takes
 a lever between two copper ingots beside two columns of its metal. Each recipe makes one piece.
 
+### Construction and Joinery
+
+Whittle one stick into four pegs. Use two for the stairs and two for a length of fence.
+Lay these patterns on a 3×3 stump. A dash marks an empty space. Match the wood within a batch.
+
+| Row | Stairs ×4 | Fence ×4 | Fence Gate ×1 | Trapdoor ×1 |
+|---|---|---|---|---|
+| Top | – · – · plank | stick · plank · stick | hinge · plank · peg | hinge · plank |
+| Middle | – · plank · peg | peg · – · peg | hinge · frame · plank | frame · plank |
+| Bottom | plank · peg · frame | stick · plank · stick | – | hinge · – |
+
+Use a hand saw with two matching planks for four slabs. With power, filter the Mechanical Saw for
+stairs or slabs. Each plank makes one stair or two slabs. The saw cuts the profile without loose fittings.
+
+Cut slabs at the side of the Mason Table, or use a chisel on a block. For four stone stairs, put a chisel
+with two blocks and two matching slabs. For six wall sections use four blocks, two matching slabs and the
+chisel. Cobblestone, mossy cobblestone, cobbled deepslate and blackstone stack dry. For brickwork, add
+a clay ball to bind the courses. To change the profile of a stone stair, cut the finished stair at the table.
+
 ### Furnishing your first home
 
 Use a fresh 2×2 stump for the left column. Dry plant fibre for stuffing. A bowl from the pit kiln also fits the washstand.

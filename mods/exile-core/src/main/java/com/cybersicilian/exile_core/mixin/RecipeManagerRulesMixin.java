@@ -45,6 +45,11 @@ abstract class RecipeManagerRulesMixin {
             if (!rules.removesById(e.getKey().toString())) kept.put(e.getKey(), shelter.apply(e.getValue()));
         }
         RecipeRuleFiles.removedById(recipes.size() - kept.size());
+        var mods = net.neoforged.fml.ModList.get();
+        if (mods.isLoaded("exile_tinkers") && mods.isLoaded("exile_wilderness")) {
+            com.cybersicilian.exile_core.crafting.rules.ConstructionRecipes.apply(kept, ResourceLocation::parse,
+                    item -> BuiltInRegistries.ITEM.containsKey(ResourceLocation.parse(item)), mods.isLoaded("create"));
+        }
         com.cybersicilian.exile_core.multiblock.installation.Installation.apply(kept);
         return kept;
     }
