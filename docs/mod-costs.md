@@ -7,7 +7,9 @@
 The installed Nightly .7 Compact run used 444 client JARs. One more, Distant Horizons, was parked.
 Together with three server-only files this covers the 426 packwiz pins and 22 additional bundled JARs.
 The audit verified the manifest digest, each applicable release hash and each pin. It inspected
-223 nested archives inside their parent JARs. Libraries can occur in several archives or have several IDs.
+223 nested archives under `META-INF/jarjar/`. These historical counts and sample assignments
+predate the [expanded client scan](#published-8-coverage). Multiple providers can make a
+previously unique class ambiguous. Libraries can occur in several archives or have several IDs.
 Keep the loader's selection and dependency order. No fork or content removal is required for these changes.
 
 The sheet gives one decision per top-level file. Candidate rows include the mods exercised by a shared
@@ -56,10 +58,33 @@ server file map (b6d3eb72a060) separately. Of 435 client and 385 server files,
 | decor-audit, native-audit | Verify replacement block and item variants on reload. Together they contain 323 model files and 218 blockstate files. |
 | Command, Commons, Early Window, HBM, Satiscraftory | Record class loading through title and first use. Keep registration order and early initialization intact. |
 
-Across all client files the inventory counts 181,912 class entries, 138,753 model
-files, 31,524 blockstate files and 117,454 texture PNGs. These are archive counts.
-They exclude generated assets and do not establish live classes, state instances,
-model retention, visual parity or memory savings.
+The expanded scan checks all 435 client pins and 282 embedded archives.
+It follows each path in `META-INF/jarjar/metadata.json` recursively and
+includes conventional `META-INF/jarjar/*.jar` entries once. A missing
+declared file fails the audit. The additional 60 archives across 38
+top-level files contribute 7,558 class entries and 45 model descriptions.
+For example, Chalk declares Mortaar under `META-INF/jars/`. Keep separate
+copies in the inventory even when they have the same class names. Loader
+selection determines which definition runs.
+
+Across the full client set there are 189,470 class entries outside
+`META-INF/`, 138,798 model files and 31,524 blockstate files. Add 294 PNGs
+to the earlier 117,454 texture count for a revised 117,748. The additional
+45 model files come from three copies of Foundation. No additional
+blockstate files were found. Within the 60 extra archives, 5,276 distinct
+class names account for 5,441 distinct name and byte combinations.
+Exclude generated assets from these totals. Archive entries cannot
+establish loaded classes, retained models, visual parity or process RAM.
+
+For the [state and model trials](state-memory.md), all 12 new class
+entries mentioning BakedQuad are in Foundation. The three copies use
+identical MimicQuads bytecode. Its only `getVertices` call immediately
+clones the array. No new class names both BakedQuad and `flags` or uses
+`moreculling$hasTranslucency`. None names the three sparse state fields.
+The three FruitLeavesBlock hits for StateHolder and `values` call
+`Direction.values()`. Expandability mixes into BlockStateBase for fluid
+collision. Check mimicked blocks, leaves and fluid collision during live
+validation. These byte searches cannot exclude reflection or later mixins.
 
 Chipped 4.0.2 has 6,981 blockstate and 16,832 model files. Only 39 model files
 define elements. Match a single unnamed variant specifying only a model, no

@@ -63,8 +63,22 @@ def inputs(game, pack, server):
         yield name, side, blob, pin['option_key'] if pin else ''
 
 
+def nested_jars(jar):
+    """Follow declared JarJar paths and retain the conventional directory inventory."""
+    paths = {p for p in jar.NameToInfo if p.startswith('META-INF/jarjar/') and p.endswith('.jar')}
+    metadata = 'META-INF/jarjar/metadata.json'
+    if metadata in jar.NameToInfo:
+        for entry in json.loads(jar.read(metadata))['jars']:
+            path = entry['path']
+            if path not in jar.NameToInfo:
+                raise ValueError(f'Missing declared JarJar entry {path}')
+            paths.add(path)
+    return paths
+
+
 def scan(blob, name, row, owners, depth=0):
     with ZipFile(BytesIO(blob)) as jar:
+        nested = nested_jars(jar)
         meta = 'META-INF/neoforge.mods.toml'
         if meta in jar.NameToInfo:
             mods = tomllib.loads(jar.read(meta).decode('utf-8-sig'))['mods']
@@ -78,7 +92,7 @@ def scan(blob, name, row, owners, depth=0):
                 owners[p[:-6].replace('/', '.')].add(name)
                 if 'render' in p.lower():
                     row['render'] += 1
-            elif p.startswith('META-INF/jarjar/') and p.endswith('.jar'):
+            elif p in nested:
                 row['nested'] += 1
                 scan(jar.read(entry), name, row, owners, depth + 1)
             elif p.startswith('assets/'):

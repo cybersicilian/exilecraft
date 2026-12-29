@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 15:12 MST, by codex-mcp-client: Almanac walking routes 861d6a83b7 (#3737). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 15:17 MST, by codex-mcp-client: #3709 Checked 282 embedded archives. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -130,7 +130,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Pair nearby, Ledger, trade, quotes, panels and company_houses v2 per interaction-lag receipt. Check Monster Lore, party hitbox counts, tell_refresh with mixed permissions, outfit changes and Bestiary tracking on paired Core. Run PartyMobsGameTest and compare matched frame and tick times. Test gas, pack swaps, builds, trophies, owned chests and affiliations alongside prior #3801 checks.
 
-**2026-12-29 · #3709** · [State and model trials](docs/state-memory.md) off. [Subscriber classes](docs/state-memory.md#event-subscriber-classes) private. Verify RAM and FPS after #3750.
+**2026-12-29 · #3709** · [Listener trial](docs/state-memory.md) off.
 
 **2026-12-29 · Favicons** · [Player site](https://mc.iancaltabiano.com/) and [Starfall Wiki](https://cybersicilian.github.io/exilecraft/) use `launcher/icons` for browser and touch icons. Published `910088ae8` and verified both live.
 
@@ -523,6 +523,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 15:17 MST** · codex-mcp-client · `h-1aa161` — #3709 Checked 282 embedded archives. **Next:** Verify play after #3750.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-29 15:12 MST** · codex-mcp-client · `h-afdbaf` — Almanac walking routes 861d6a83b7 (#3737). **Next:** At #3798 deploy Worker before exporter and verify a road detour.
 - **2026-12-29 15:06 MST** · codex-mcp-client · `h-6e6e3b` — Reduced repeated Accessories sorting allocations on both profiles (#3709 #3798). **Next:** Check Create goggles, backtank depletion, restricted slot changes and frame times in play.

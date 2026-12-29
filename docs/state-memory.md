@@ -30,6 +30,11 @@ changes. Omit the property and relaunch to disable each trial.
 | `-Dexilecraft.experiment.bakeKeys=true` | ModernFix 5.28.0, insertion-ordered model keys during reload | Index growth and event compatibility |
 | `-Dexilecraft.experiment.bakeVariants=true` | ModernFix 5.28.0, reuse repeated model variant strings | Grid order, cost for unique grids |
 
+The older .8 scans reporting 222 embedded archives used the conventional
+JarJar directory. The [expanded survey](mod-costs.md#published-8-coverage)
+also follows declarations in nested libraries. Use its counts when reviewing
+the scope of compatibility checks below.
+
 ## Where deferral can help
 
 The sealed .7 Compact multiplayer control on Dec 27 used a 4 GiB heap on
@@ -1064,27 +1069,58 @@ factory caches constructors by reflected method. It defines a hidden class
 on a cache miss. An extra subscription does not imply another hidden class,
 and a class can declare several subscribed methods.
 
-The published .8 scan checked 435 pinned client archives and 222 embedded
-archives against those owners. It found 1,592 owners with an unchanged
-provider and unambiguous class bytes. Of these, 942 used the game bus,
-603 used a mod bus and 47 had individually routed handlers. Seven changed
-Exilecraft archives account for 285 more owners. Exclude four conflicting
-definitions and 15 owners absent from this archive set. The latter includes
-platform classes. The survey omits manual registration and consumer lambdas.
+The [expanded .8 scan](mod-costs.md#published-8-coverage) matched 1,592
+owners on unchanged providers. It recovered two Mortaar classes in Chalk
+but excluded two previously matched MidnightLib classes with differing
+bytes. Of the 1,592 owners, 941 used the game bus, 603 used a mod bus
+and 48 routed individual handlers. Comparing each class in seven changed
+Exilecraft archives recovered another 282 byte-identical owners. Exclude
+three changed definitions, six conflicts and 13 missing owners, including
+platform code. This comparison omits manual registrations and consumer
+lambdas.
 
-Each of the 1,592 matched entries was read back and checked against its
-class digest. The largest matching providers by owner count were Minetorio
-(98), CelesTech (69), Create (56) and Monster Expansion (52). These numbers
-cannot establish listener cost or how many classes a change would avoid.
+The private replay in `work/buscheck/evidence.zip` uses Java 21, Serial GC
+and bus 8.0.5. It recreates the signatures, routing, access and priority
+of 4,257 static handlers on 1,874 owners for 344 event types. It skips one
+ineligible signature. A shared listener stores a typed method handle per
+registration. A disposable classpath redirect changes one factory call.
+The mod-only arm shares 1,500 handlers. The combined arm also shares 2,757
+game handlers. Stand-in classes and events isolate dispatch from gameplay.
 
-The private #3709 replay in `work/bus/evidence.zip` compares the stock
-factory with a shared adapter for static mod-bus handlers and, separately,
-for both buses. Use `bash resume.sh` with the local verified class cache or
-`bash replay.sh` for a fresh scan. The archive survey and factory inspection
-ran. The benchmark jobs expired in the shared queue before compilation.
-Leave the loader unchanged. Require verified handler counts, cancellation,
-exceptions, access under the module loader, Metaspace and warm dispatch
-CPU before pursuing a bus change. There is no .9 runtime dependency.
+Each fresh process constructs both sets of listeners, runs a first pass
+and 15 further passes, then repeats each bus in batches of 32, with six
+warmup and 15 timed batches. The table reports the median increase from
+before registration across two processes per arm in forward and reverse
+order. Heap readings follow two explicit collections. The last columns
+give the range across the two process medians of caller CPU microseconds
+per full pass. These passes call the underlying callbacks directly and
+give equal weight to every handler. Real event frequencies differ.
+
+| JVM | Shared listeners | Classes loaded at setup | Setup metadata MiB | Setup heap MiB | Final metadata MiB | Final heap MiB | Game µs | Mod µs |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Tiered | None | 4,259 | 6.41 | 3.66 | 23.47 | 4.81 | 2,223–3,435 | 858–1,649 |
+| Tiered | Mod | 2,758 | 4.19 | 2.93 | 20.59 | 4.08 | 2,380–3,577 | 921–1,790 |
+| Tiered | Both | 1 | 0.10 | 1.59 | 15.22 | 2.89 | 2,768–2,891 | 1,002–1,209 |
+| C1 | None | 4,258 | 6.21 | 3.66 | 15.04 | 4.96 | 119–146 | 63–66 |
+| C1 | Mod | 2,758 | 4.02 | 2.93 | 12.76 | 4.24 | 131–170 | 192–199 |
+| C1 | Both | 1 | 0.00 | 1.59 | 8.55 | 2.89 | 379–458 | 148–208 |
+
+With tiered compilation, sharing both buses saved **8.25 MiB of Metaspace
+and 1.92 MiB of heap** after warmup. The game dispatch ranges overlap.
+Limiting compilation to C1 increased game dispatch CPU to 3.15 times stock
+with both buses shared. Even the mod-only arm took 3.04 times stock CPU
+on the mod events in C1. These ratios compare the two-process medians.
+
+Checks cover event and target identity, access flags, priority, duplicate
+registration, wrong event types and thrown exception identity. A separate
+cancellable event and instance listener exercise the original wrapper.
+The fixture supplies the mod-event marker from log routing. It does not
+test module access, class initialization, all loader paths or real bodies.
+
+**Leave the factory unchanged.** A hidden adapter can be avoided here, but
+the savings are small against the process gap. CPU varied on this shared
+Mac. The classpath redirect is not a deployable loader patch. Do not
+extrapolate these timings to FPS or add these figures to the state replay.
 
 ## Deferred block entity factories
 
