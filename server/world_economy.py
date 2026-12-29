@@ -113,19 +113,36 @@ def filings(town, day, goods):
                 and all(price(n) and n <= 10**6 for n in (units, strike, fee))
                 and count(end, day + 120) and end > day and type(signed) is bool)
 
+    def basket(f):
+        if 'basket' not in f:
+            return True
+        items = f['basket']
+        if f['kind'] not in ('FUND', 'INDEX') or not isinstance(items, list) or len(items) > 63:
+            return False
+        ids = set()
+        for lot in items:
+            if not isinstance(lot, list) or len(lot) != 3:
+                return False
+            issuer, common, preferred = lot
+            if not (count(issuer, 999999999) and issuer and issuer != f['id'] and issuer not in ids
+                    and count(common, 10) and count(preferred, 4) and common + preferred):
+                return False
+            ids.add(issuer)
+        return True
+
     rows = town.get('filings')
     if not isinstance(rows, list):
         return
     seen = set()
     for f in rows[:64]:
-        if not isinstance(f, dict) or set(f) != set(FIGURES) | {
+        if not isinstance(f, dict) or set(f) - {'basket'} != set(FIGURES) | {
                 'id', 'kind', 'news', 'newsDay', 'failed', 'common', 'preferred', 'terms'}:
             continue
         if (price(f['id']) and f['id'] <= 999999999 and f['id'] not in seen
                 and isinstance(f['kind'], str) and f['kind'] in CHARTERS and (f['id'] == 1) == (f['kind'] == 'HOARD')
                 and isinstance(f['news'], str) and f['news'] in NOTICES and count(f['newsDay'], day)
                 and type(f['failed']) is bool and all(count(f[k]) for k in FIGURES)
-                and quote(f['common'], 10) and quote(f['preferred'], 4)
+                and basket(f) and quote(f['common'], 10) and quote(f['preferred'], 4)
                 and isinstance(f['terms'], list) and len(f['terms']) <= 12 and all(map(term, f['terms']))):
             seen.add(f['id'])
             yield f

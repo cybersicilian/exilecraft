@@ -30,7 +30,13 @@ class MarketTest(unittest.TestCase):
                  dividends=0, newsDay=1, news="CHARTER", failed=False, common=q, preferred=q, terms=[])
         self.town["filings"] = [f]
         self.assertEqual(project(self.raw, self.report, {})["finance"], [dict(f, market=0)])
-        for bad in [dict(holder="private"), dict(id=True), dict(news="private"), dict(cash=-1),
+        fund = f | dict(id=2, kind="INDEX", basket=[[1, 1, 0]])
+        self.town["filings"] = [f, fund]
+        self.assertEqual(project(self.raw, self.report, {})["finance"][1], dict(fund, market=0))
+        for malformed in [[[1, 1, 0, "name"]], [[2, 1, 0]], [[1, True, 0]], [[1, 1, 0]]*2, [[1, 12, 0]]]:
+            self.town["filings"] = [fund | dict(basket=malformed)]
+            self.assertNotIn("finance", project(self.raw, self.report, {}))
+        for bad in [dict(basket=[]), dict(holder="private"), dict(id=True), dict(news="private"), dict(cash=-1),
                     dict(common=q | dict(tape=[[13, 2, 2, 1]])), dict(terms=[["CALL","private",2,2,1,14,True]])]:
             self.town["filings"] = [f | bad]
             self.assertNotIn("finance", project(self.raw, self.report, {}))

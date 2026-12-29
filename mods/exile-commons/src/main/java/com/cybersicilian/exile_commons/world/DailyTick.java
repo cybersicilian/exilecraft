@@ -99,7 +99,9 @@ public final class DailyTick {
         }
         long days = Math.min(MAX_CATCH_UP_DAYS, day - data.lastDay());
         if (days <= 0) {
-            if (day == data.lastDay()) CountingHouse.dawn(server, data, day);
+            if (day == data.lastDay() && CountingHouse.dawn(server, data, day)) {
+                EconomyExport.refresh(server, data, day);
+            }
             return;
         }
         for (long i = 0; i < days; i++) {

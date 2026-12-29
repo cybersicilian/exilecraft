@@ -24,11 +24,19 @@ export function validFinance(e,{list,row,integer}){
     integer(q.depth,0,max)&&amount(q.bid)&&amount(q.ask)&&list(q.tape,7,p=>Array.isArray(p)&&p.length===4&&
       integer(p[0],0,e.day)&&integer(p[1],1,1e12)&&integer(p[2],1,max)&&integer(p[3],0,1));
   return list(e.finance,96,f=>{
-    if(!row(f,["market","id","kind","news","newsDay","failed","common","preferred","terms",...figures])||
+    if(!row(f,["market","id","kind","news","newsDay","failed","common","preferred","terms",...(f&&Object.hasOwn(f,"basket")?["basket"]:[]),...figures])||
        !integer(f.market,0,e.markets.length-1)||!integer(f.id,1,999999999))return false;
     const key=f.market+"-"+f.id;
     if(keys.has(key))return false;
     keys.add(key);
+    const holdings=new Set();
+    if(Object.hasOwn(f,"basket")&&(!["INDEX","FUND"].includes(f.kind)||!list(f.basket,63,lot=>{
+      if(!Array.isArray(lot)||lot.length!==3)return false;
+      const [id,c,p]=lot;
+      if(!integer(id,1,999999999)||holdings.has(id)||id===f.id)return false;
+      holdings.add(id);
+      return integer(c,0,10)&&integer(p,0,4)&&c+p>0;
+    })))return false;
     return typeof f.kind==="string"&&Object.hasOwn(names,f.kind)&&(f.kind==="HOARD")===(f.id===1)&&
       typeof f.news==="string"&&Object.hasOwn(news,f.news)&&integer(f.newsDay,0,e.day)&&typeof f.failed==="boolean"&&
       figures.every(k=>amount(f[k]))&&quote(f.common,10)&&quote(f.preferred,4)&&list(f.terms,12,t=>{
@@ -49,11 +57,109 @@ function terms([kind,asset,n,price,fee,end,live]){
 function tape(q,day){
   return q.tape.length?q.tape.map(([d,p,n,i])=>`<li>Day ${d} · ${n} × ${fmt(p)} · ${i?"Issue":"Resale"}${day-d>2?" · stale":""}</li>`).join(""):"<li>No recorded trades</li>";
 }
-function filing(f,day,market){
+// Each entry is already public. Never derive a trader's identity or a price from an unfilled offer.
+function instruments(filings,markets){
+  const batches=new Map();
+  for(const f of filings)for(const t of f.terms){
+    const [kind,asset,n,price,fee,end,live]=t;
+    const group=["CALL","PUT"].includes(kind)?"Options":
+      ["BOND","SOVEREIGN","LOAN","CONVERTIBLE","MORTGAGE","SAVINGS"].includes(kind)?"Credit":
+      ["FUTURE","FORWARD","SWAP"].includes(kind)?"Commodities":"Other";
+    const market=markets.get(f.market);
+    const key=[group,f.market,asset,end,price].join("/");
+    const batch=batches.get(key)||{group,market,asset,end,price,items:[]};
+    batch.items.push({f,kind,n,fee,live});
+    batches.set(key,batch);
+  }
+  const output=[];
+  for(const {group,market,asset,end,price,items} of [...batches.values()].sort((a,b)=>
+      a.market.localeCompare(b.market)||a.asset.localeCompare(b.asset)||a.end-b.end||a.price-b.price)){
+    for(const {f,kind,n,fee,live} of items.sort((a,b)=>a.kind.localeCompare(b.kind)||a.fee-b.fee)){
+      const rate=group==="Credit"?`<small>${(100*fee/(n*price)).toFixed(2)}% promised for term</small>`:"";
+      const issuer=kind==="SOVEREIGN"?"Town Treasury":names[f.kind]+(f.id===1?"":" №"+f.id);
+      const title=/^[cp][0-9]+$/.test(asset)?(asset[0]==="c"?"Common №":"Preferred №")+asset.slice(1):asset.replaceAll("_"," ");
+      output.push(`<div role="row" class="contract" data-group="${group}" data-market="${market}">
+        <span role="cell"><b>${label(kind)}</b> · ${title}<small>${market} · Filing ${issuer}</small></span>
+        <span role="cell"><i>Expires </i>Day ${fmt(end)}</span>
+        <span role="cell"><i>Units </i>${fmt(n)}</span>
+        <span role="cell"><i>${group==="Options"?"Strike":"Price"} </i>${fmt(price)}</span>
+        <span role="cell"><i>${group==="Credit"?"Interest":"Fee"} </i>${fmt(fee)}${rate}</span>
+        <span role="cell">${live?"◆ Signed":"◇ Offered"}</span></div>`);
+    }
+  }
+  return `<div id="contracts" role="table" aria-label="Contract terms in garnet beads" hidden>
+    <div role="row" class="contract headings">${["Instrument / Market","Expiry","Units","Price / Strike","Fee / Interest","Status"].map(h=>`<b role="columnheader">${h}</b>`).join("")}</div>
+    ${output.join("")}</div>`;
+}
+
+export function filingFilters(){
+  return `<select hidden name="book" aria-label="Finance view">
+    <option value="">All Charters</option><option value="Options">Option Chains</option>
+    <option value="Credit">Bonds and Loans</option><option value="Commodities">Commodity Contracts</option>
+    <option value="Other">Insurance, Shorts and Letters</option><option value="All">All Contracts</option>
+    <option value="Funds">Funds and Indices</option><option value="Banks">Financial Institutions</option>
+    <option value="News">Latest Notices</option></select>`;
+}
+
+function filterFilings(form,term){
+  const group=form.elements.book.value,market=form.elements.market.value;
+  const contracts=["All","Credit","Commodities","Options","Other"].includes(group);
+  const section=document.querySelector("#filings"),news=group==="News";
+  section.classList.toggle("notices",news);
+  section.querySelector("#contracts").hidden=!contracts;
+  section.querySelector(".ruling").hidden=contracts;
+  let count=0;
+  for(const row of section.querySelectorAll("details,.contract[data-market]")){
+    const match=(market===""||market===row.dataset.market)&&row.textContent.toLowerCase().includes(term);
+    const sector=row.dataset.sector;
+    const view=contracts?!!row.dataset.group&&(group==="All"||group===row.dataset.group):
+      !!sector&&(news||!group||group==="Funds"&&["FUND","INDEX"].includes(sector)||
+        group==="Banks"&&["HOARD","BANK","COOP","INSURER","BROKER","EXCHANGE"].includes(sector));
+    row.hidden=!(match&&view);
+    if(!row.hidden)count++;
+  }
+  const noun=contracts?"contract":"charter";
+  document.querySelector("#count").textContent=count+" "+noun+(count===1?"":"s");
+  const none=section.querySelector("#noFilings");
+  none.hidden=count>0;
+  none.textContent=contracts?"No matching public contracts. Change the view or clear the filters.":none.dataset.message;
+  if(contracts)document.querySelector("#hint").textContent="Grouped by market, asset and expiry. Prices are per unit. Fees cover the whole deed. A filing may list a third party’s offer on its shares. Offered terms can expire unsigned.";
+  if(news)document.querySelector("#hint").textContent="The latest filed event for each visible charter, newest first.";
+  const list=section.querySelector(".charters");
+  const details=Array.from(list.children).sort((a,b)=>news?Number(b.dataset.day)-Number(a.dataset.day)||a.dataset.rank-b.dataset.rank:a.dataset.rank-b.dataset.rank);
+  if(list.firstElementChild!==details[0]||list.dataset.sorted!==String(news)){
+    list.append(...details);
+    list.dataset.sorted=String(news);
+  }
+  section.scrollTop=0;
+}
+export const filingClient=filterFilings.toString();
+
+
+function fundReport(f,filings,day){
+  if(!f.basket)return "";
+  if(!f.basket.length)return "<p>No equity positions reported.</p>";
+  const labels=[];
+  let value=0,complete=true;
+  for(const [id,c,p] of f.basket){
+    const issuer=filings.find(x=>x.market===f.market&&x.id===id);
+    labels.push((issuer?names[issuer.kind]:"Charter")+" №"+id+" · "+[c&&c+" common",p&&p+" preferred"].filter(Boolean).join(", "));
+    for(const [units,q] of [[c,issuer?.common],[p,issuer?.preferred]]){
+      if(!units)continue;
+      const last=q?.tape[0];
+      if(!last||day-last[0]>2||issuer.failed)complete=false;
+      else value+=units*last[1];
+    }
+  }
+  return `<p><b>Equity Basket · ${complete?fmt(value)+" beads":"Unpriced"}</b><br>
+    Latest trades up to two days old. Excludes cash and other claims.</p><ul>${labels.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+}
+
+function filing(f,day,market,rank,filings){
   const q=f.common,last=q.tape[0],profit=f.income-f.wages-f.inputs-f.fees;
   const cap=last&&(!f.preferred.issued||f.preferred.tape.length)&&!f.failed?
     fmt(last[1]*q.issued+(f.preferred.tape[0]?.[1]||0)*f.preferred.issued):"—";
-  return `<details data-market="${market}" data-sector="${f.kind}">
+  return `<details data-market="${market}" data-sector="${f.kind}" data-rank="${rank}" data-day="${f.newsDay}">
    <summary><span><strong>${names[f.kind]}${f.id===1?"":" №"+f.id}</strong>${f.kind==="HOARD"?"<em>Formerly Lehman Brother's</em>":""}
      <small>${label(f.kind)} · ${market}</small></span>
     <span>${f.failed?"Closed":last?fmt(last[1]):"—"}<small>${last?"Day "+last[0]+(day-last[0]>2?" · stale":""):"No trades"}</small></span>
@@ -65,6 +171,7 @@ function filing(f,day,market){
    ${f.kind==="HOARD"?"<p>“A fallen kingdom is simply a debtor with an inconvenient forwarding address.” — Vellum</p>":""}
    <p>Cash ${fmt(f.cash)} · Reserve ${fmt(f.reserve)} · Debt ${fmt(f.debt)} · Revenue ${fmt(f.income)} · Wages ${fmt(f.wages)} · Inputs ${fmt(f.inputs)} · Fees and losses ${fmt(f.fees)}</p>
    <p>Outside shareholders hold ${q.issued}/10 common${f.kind!=="HOARD"?" and "+f.preferred.issued+"/4 preferred":""}. Market cap at last trades ${cap}.</p>
+   ${fundReport(f,filings,day)}
    <div class="columns"><div><b>Common · Last Trades</b><ul>${tape(q,day)}</ul></div>
    <div><b>Preferred · Bid ${f.preferred.bid||"—"} / Ask ${f.preferred.ask||"—"}</b><ul>${tape(f.preferred,day)}</ul></div>
    <div><b>Contracts</b><ul>${f.terms.map(terms).join("")||"<li>No public deeds</li>"}</ul></div></div>
@@ -75,15 +182,20 @@ export function financePanel(e,rows){
   return `<section id="filings" hidden aria-label="Finance">
     <div class="totals"><b>Day ${fmt(e.day)}</b> · ${filings.filter(f=>!f.failed).length} active · ${filings.filter(f=>f.failed).length} closed · ${fmt(filings.reduce((n,f)=>n+f.dividends,0))} paid out in reported markets</div>
     <div class="ruling"><b>Issuer / Branch</b><b>Common</b><b>Bid / Ask</b><b>Earnings</b><b class="dispatch">Latest Notice</b></div>
-    ${filings.map(f=>filing(f,e.day,markets.get(f.market))).join("")}
-    <p id="noFilings" class="blank" hidden>${filings.length?"No matching charters. Clear the filters to see all filings.":"No public filings from explored markets yet."}</p>
-    <p class="caption">Town Ledger filings · Day ${fmt(e.day)} · Garnet beads · Up to seven recent trades per class. — means unavailable. Private holdings and orders stay in game. Crouch and use a market board for your account.</p>
+    <div class="charters">${filings.map((f,i)=>filing(f,e.day,markets.get(f.market),i,filings)).join("")}</div>
+    ${instruments(filings,markets)}
+    <p id="noFilings" class="blank" hidden data-message="${filings.length?"No matching charters. Clear the filters to see all filings.":"No public filings from explored markets yet."}">${filings.length?"No matching charters. Clear the filters to see all filings.":"No public filings from explored markets yet."}</p>
+    <p class="caption">Town Ledger filings · Day ${fmt(e.day)} · Garnet beads · Up to seven recent trades per class and twelve deeds per filing. — means unavailable. Private holdings and orders stay in game. Crouch and use a market board for your account.</p>
   </section>`;
 }
 export const financeStyle=`
 #ledger{flex-wrap:wrap}
 #filings{font-variant-numeric:tabular-nums;max-height:max(330px,calc(100svh - 340px));overflow:auto}
 #filings .ruling,#filings summary{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1.9fr;align-items:center;padding:12px 18px;gap:12px;border-top:1px solid var(--rule);font-size:14px}
+#contracts .contract{display:grid;grid-template-columns:2.1fr 1fr .6fr 1fr 1.15fr .85fr;gap:10px;align-items:center;font-size:14px;padding:12px 18px;border-top:1px solid var(--rule);overflow-wrap:anywhere}
+#contracts .headings{font-size:12px;color:var(--dim)}
+#contracts .contract b:not([role]){color:var(--gold)}
+#contracts i{display:none}
 #filings .totals{padding:0 18px 12px;color:var(--dim);font-size:13px}
 #filings .ruling{color:var(--dim);font-size:12px}
 #filings summary{cursor:pointer;overflow-wrap:anywhere}
@@ -98,10 +210,17 @@ export const financeStyle=`
 #filings .columns{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:12px}
 #filings ul{list-style:none;padding:0;margin:4px 0 12px;color:var(--dim)}
 #filings .mobileNews,#filings .compact{display:none}
-#filters:has([name=good][hidden]){grid-template-columns:1.5fr 1fr auto}
+#filters:has([name=good][hidden]){grid-template-columns:1.5fr 1fr 1fr auto}
 @media(max-width:800px){
  #filings .ruling,#filings summary{grid-template-columns:2fr 1fr 1fr 1fr;gap:6px;padding:10px;font-size:12px}
  #filings .dispatch{display:none}
+ #filings.notices .dispatch{display:block;grid-column:1/-1}
+ #filings.notices .mobileNews{display:none}
+ #contracts .contract{grid-template-columns:1fr 1fr 1fr;gap:10px;padding:12px 10px}
+ #contracts .headings{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0}
+ #contracts .contract span:first-child{grid-column:span 2}
+ #contracts i{display:block;color:var(--dim);font-size:12px;font-style:normal}
+ #filters [name=book]{grid-column:1/-1}
  #filings .mobileNews{display:block}
  #filings .columns{grid-template-columns:1fr}
  #filings .report{padding:0 10px 10px}

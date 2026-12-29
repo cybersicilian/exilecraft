@@ -405,7 +405,7 @@ Recorded in `docs/progression/DESIGN-CALLS.md` § The economy's needs and wants.
 
 Crouch and use the top of a Town Ledger or a market board. You can also crouch and show paper to an available adult resident, select **The Eternal Hoard** on the local Ledger town page, or use `/finance` in town. The drawer still handles withdrawals. An old line under the bank's name reads *Formerly Lehman Brother's*. Vellum prefers a liquid reserve. Tithe will underwrite a venture while the ink is still wet.
 
-Put beads into your character's town account at the desk first. Use the following instructions after `/finance`. Each instruction previews the result. The signature expires after 30 seconds or when the account or register changes. Crouch-use refers to the usual default controls.
+Put beads into your character's town account at the desk first. Use the following instructions after `/finance`. Use the page arrows or `page 2` to move through the register. Financial instructions preview the result. The signature expires after 30 seconds or when the account or register changes. Crouch-use refers to the usual default controls.
 
 | Instruction | What Happens |
 | --- | --- |
@@ -417,13 +417,16 @@ Put beads into your character's town account at the desk first. Use the followin
 | `manage 2 buy c5 2 3`, `merge 2 5` | Trade as director. A corporation can absorb a firm after owning all outside shares and clearing its deeds. |
 | `stock ore 3`, `deliver ore 3` | Buy actual stores into custody or sell them back at successive town prices. |
 | `offer call c2 1 5 1 4` | Write one covered call at five beads, one bead total premium, four days. Every offer specifies kind, asset, quantity, unit price, total fee or interest, and days. |
+| `forward 2 ore 1 4 1 7` | Invite only charter 2 to buy one ore at four beads with a one-bead fee in seven days. Its director uses `manage 2 take N` with the deed number. |
 | `take 9`, `exercise 9`, `close 9` | Accept, exercise before dawn on the expiry date or withdraw an unsigned offer. A credit draw takes a beneficiary charter number after the deed. |
 | `return 9`, `margin 9 2`, `assign 9 3` | Return borrowed shares, add margin, or give a loan claim to a charter. |
 | `will Ada` | Name another created sleeper on your register. The estate includes debts and outstanding orders. It passes at a finance dawn after the character leaves the register. |
 | `relief 10`, `rumour 20` | Give to the treasury or circulate an ore price. Publication costs two beads. A false circular risks a fine of six more. |
 
-**Deeds.** Calls lock shares and puts lock the strike. A short borrows real shares, with margin measured at the last local trade. Forward and future contracts lock goods and the entire purchase price for delivery. A commodity swap caps each side's loss at face. Use a local good for these contracts. A loan pledges shares and a mortgage pledges a shop or factory stake. Convertible debt can deliver pledged issuer shares. Use `beads` for bond, sovereign, savings, policy or credit. Only the town offers sovereign debt. A policy covers a venture loss after signing. Some supposed monsters are licensed toll collectors, so a premium below a quarter of cover can leave a claim unpaid.
+**Deeds.** Calls lock shares and puts lock the strike. A short borrows real shares, with margin measured at the last local trade. Forwards lock goods and the full purchase price. Futures lock goods and a quarter of the price, rounded up. Pay the balance from your free vault at expiry. Falling local prices can require more margin. An unmet call at the next dawn closes the future against its collateral or recalls a short. A commodity swap caps each side's loss at face. Use a local good for these contracts. A loan pledges shares and a mortgage pledges a shop or factory stake. Convertible debt can deliver pledged issuer shares. Use `beads` for bond, sovereign, savings, policy or credit. Only the town offers sovereign debt. A policy covers a venture loss after signing. Some supposed monsters are licensed toll collectors, so a premium below a quarter of cover can leave a claim unpaid.
 
 **Salvage.** The company buys grain, hires a resident and pays clearing expenses. Crews may return with ore or lose the expedition. The miners' guild can recover a fifth before any sale. A town has to afford the recovered goods before the firm can count a sale as income.
 
-**Public Reports.** Economy Explorer → Finance shows only visible markets. The register numbers are local to each market. A missing bid or last price appears as a dash. Market capitalisation requires a recorded trade in every issued class. You keep your personal portfolio in game.
+**Receivership.** A charter short of cash cancels orders and unsigned offers and sells investments to actual bidders. If it still cannot pay, all its loans fall due. Secured lenders rank ahead of depositors, then bondholders. Claims at the same rank share the available cash proportionally. The spirits call this “everyone getting their fair share of very little.”
+
+**Public Reports.** Economy Explorer → Finance shows only visible markets. The register numbers are local to each market. A missing bid or last price appears as a dash. Market capitalisation requires a recorded trade in every issued class. Choose Option Chains, Bonds and Loans or All Contracts to compare terms across markets. The promised interest covers the whole term. Funds and Indices shows reported positions. The equity basket requires recent trades for all its shares. You keep your personal portfolio in game.

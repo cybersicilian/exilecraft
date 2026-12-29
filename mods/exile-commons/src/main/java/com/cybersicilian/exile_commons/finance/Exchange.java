@@ -38,6 +38,8 @@ public final class Exchange {
     Map<String, Map<String,Long>> holdings = new TreeMap<>();
     Map<Integer,Order> orders = new TreeMap<>();
     Map<Integer,Contracts.Deal> deals = new TreeMap<>();
+    Map<Integer,String> invited=new TreeMap<>();
+    Map<Integer,Long> calls=new TreeMap<>();
     List<Print> tape = new ArrayList<>();
     public Map<String,String> heirs = new TreeMap<>();
     Map<String,Long> quotes = new TreeMap<>();
@@ -63,6 +65,8 @@ public final class Exchange {
         x.firms=new TreeMap<>(x.firms);
         x.orders=new TreeMap<>(x.orders);
         x.deals=new TreeMap<>(x.deals);
+        x.invited=new TreeMap<>(x.invited);
+        x.calls=new TreeMap<>(x.calls);
         x.holdings=new TreeMap<>(x.holdings);
         x.holdings.replaceAll((key,assets)->new TreeMap<>(assets));
         x.heirs=new TreeMap<>(x.heirs);
@@ -114,6 +118,14 @@ public final class Exchange {
         for(var f:firms.values()) {
             require(total("c"+f.id)==10 && total("p"+f.id)==(f.id==1?0:4),"Broken share register");
         }
+        for(var i:invited.entrySet()) {
+            var d=deals.get(i.getKey());
+            require(d!=null && !d.live() && d.kind()==Contracts.Kind.FORWARD && i.getValue().startsWith("f"),"Invalid invitation");
+        }
+        for(var id:calls.keySet()) {
+            var d=deals.get(id);
+            require(d!=null && d.live() && (d.kind()==Contracts.Kind.FUTURE || d.kind()==Contracts.Kind.SHORT),"Invalid margin call");
+        }
         for(var d:deals.values()) {
             String escrow=lock(d.id());
             long pledged=switch(d.kind()) {
@@ -121,7 +133,8 @@ public final class Exchange {
                 default -> 0L;
             };
             if(d.live()) pledged+=switch(d.kind()) {
-                case SWAP,SHORT,CREDIT,FORWARD,FUTURE -> d.face();
+                case FUTURE -> ceilDiv(d.face(),4L);
+                case SWAP,SHORT,CREDIT,FORWARD -> d.face();
                 default -> 0L;
             };
             require(cash(escrow)>=pledged,"Missing margin");
@@ -287,8 +300,12 @@ public final class Exchange {
             case "buy" -> "Up to "+multiplyExact(number(a[2]),number(a[3]))+" beads committed. Unfilled bids lock cash. Shares can lose all value.";
             case "sell" -> "Up to "+a[2]+" shares leave your free register. Unfilled lots stay locked until cancelled or expired.";
             case "found" -> "Two founder shares cost "+multiplyExact(2,number(a[2]))+" beads. Filing costs 1. "+DISCLOSURE;
-            case "take","offer" -> {
+            case "take","offer","forward" -> {
                 Contracts.Deal d=deals.get(a[0].equals("take")?(int)number(a[1]):next-1);
+                if(d.kind()==Contracts.Kind.FUTURE) yield "Face "+d.face()+" · initial margin "+ceilDiv(d.face(),4L)+
+                    " · fee "+d.fee()+" · full payment on day "+d.end()+". A missed call closes the lot at the local fixing.";
+                if(d.kind()==Contracts.Kind.SHORT) yield "Loan of "+d.units()+" "+d.asset()+" · fee "+d.fee()+
+                    " · collateral "+d.face()+". Meet margin by next dawn or face recall. Return shares by day "+d.end()+".";
                 yield "Face "+d.face()+" · due day "+d.end()+" · "+(d.debt()?
                     "Repayment "+addExact(d.face(),d.fee())+" subject to default. Pledged assets can be seized.":
                     "Fee "+d.fee()+" paid on signing by the taker. Collateral stays locked. Rights expire at dawn.");
@@ -329,9 +346,9 @@ public final class Exchange {
                 actor=f.key();
                 a=Arrays.copyOfRange(a,2,a.length);
                 op=a[0];
-                require(Set.of("buy","sell","offer","take","exercise","cancel","close","assign").contains(op),"Outside the charter");
+                require(Set.of("buy","sell","offer","forward","take","exercise","cancel","close","assign","margin","return").contains(op),"Outside the charter");
             }
-            if(!Set.of("found","buy","sell","offer","exercise","margin","assign","merge","elect").contains(op))
+            if(!Set.of("found","buy","sell","offer","forward","exercise","margin","assign","merge","elect").contains(op))
                 require(a.length==2,"Unexpected terms. Read /finance help");
             switch(op) {
                 case "found" -> { require(a.length==3,"found type price"); found(actor,Trade.valueOf(a[1].toUpperCase(Locale.ROOT)),number(a[2])); }

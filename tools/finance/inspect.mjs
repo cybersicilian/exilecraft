@@ -1,0 +1,60 @@
+// Optional. Run from check_worker.py with a local Playwright installation and Chrome.
+const {chromium}=await import(process.env.FINANCE_PLAYWRIGHT||"playwright");
+import assert from 'node:assert/strict';
+import {mkdirSync} from 'node:fs';
+const browser=await chromium.launch({channel:'chrome',headless:true});
+try {
+  const site=process.argv[2];
+  const out=process.env.FINANCE_SHOTS;
+  if(out)mkdirSync(out,{recursive:true});
+  for(const width of [1320,390,320]) {
+    const p=await browser.newPage({viewport:{width,height:width>600?900:844},ignoreHTTPSErrors:true});
+    const errors=[];
+    p.on('pageerror',e=>errors.push(e.message));
+    p.setDefaultTimeout(60000);
+    await p.goto(site+'/economy',{waitUntil:"domcontentloaded"});
+    await p.locator('#capital').click();
+    assert.equal(await p.locator('#filings details:visible').count(),3);
+    await p.locator('#filings summary').nth(1).click();
+    assert.equal(await p.locator('#filings details[open]').count(),1);
+    if(out&&width!==320&&!process.env.CHAIN)await p.screenshot({path:out+'/finance-'+width+'.png',fullPage:true});
+    const sizes=await p.evaluate(()=>[document.body.scrollWidth,document.querySelector('#filings').scrollWidth,document.querySelector('#filings').clientWidth]);
+    console.log(width,sizes,errors);assert(sizes[0]<=width && sizes[1]<=sizes[2]+1);
+    await p.locator('[name=q]').fill('hoard');
+    assert.equal(await p.locator('#filings details:visible').count(),1);
+    await p.locator('[name=q]').fill('notfound');
+    assert(await p.locator('#noFilings').isVisible());
+    await p.locator('#filters button').click();
+    await p.reload();
+    assert(await p.locator('#filings').isVisible());
+    const book=p.locator('[name=book]');
+    for(const [kind,n] of Object.entries({Funds:1,Banks:1,News:3})){
+      await book.selectOption(kind);
+      assert.equal(await p.locator('#filings details:visible').count(),n);
+    }
+    assert(await p.locator('#filings').getByText("Formerly Lehman Brother's").count());
+    await book.selectOption('Funds');
+    assert.match(await p.locator('#filings details:visible').textContent(),/Equity Basket|No equity positions/);
+    await book.selectOption('Options');
+    if(process.env.CHAIN){
+      assert.equal(await p.locator('#contracts .contract[data-market]:visible').count(),2);
+      await p.reload();
+      assert.equal(await book.inputValue(),'Options');
+      await p.locator('[name=q]').fill('put');
+      assert.equal(await p.locator('#contracts .contract[data-market]:visible').count(),1);
+      await p.locator('[name=q]').fill('');
+      await book.selectOption('All');
+      assert.equal(await p.locator('#contracts .contract[data-market]:visible').count(),4);
+      if(out&&width!==320)await p.screenshot({path:out+'/terms-'+width+'.png',fullPage:true});
+      await book.selectOption('Credit');
+      assert.equal(await p.locator('#contracts .contract[data-market]:visible').count(),1);
+      await book.selectOption('Commodities');
+      assert.equal(await p.locator('#contracts .contract[data-market]:visible').count(),1);
+      assert(await p.evaluate(()=>document.querySelector('#filings').scrollWidth<=document.querySelector('#filings').clientWidth+1));
+    }else assert(await p.locator('#noFilings').isVisible());
+    await p.locator('#connections').click();assert(await p.locator('#routes').isVisible());
+    await p.locator('#prices').click();assert(await p.locator('#quotes').isVisible());
+    assert.deepEqual(errors,[]);
+    await p.close();
+  }
+} finally {await browser.close()}

@@ -150,6 +150,82 @@ public final class CheckFinance {
         assert b.firm(1).news==News.AUDIT && b.census()==300;
         System.out.println("PASS observation delay, branch priority, rumours and investigation");
     }
+    static void recovery() {
+        reset();
+        // 4 beads of capital and two 8-bead subscriptions shared against two 20-bead claims.
+        for(String lender:List.of(A,B)) {
+            trade(D,"manage 2 offer bond beads 1 8 12 4");
+            trade(lender,"take "+(b.next-1));
+        }
+        mature();
+        assert b.cash(A)==102 && b.cash(B)==102 && b.firms.get(2).failed && b.cash("f2")==0;
+        reset();
+        trade(D,"manage 2 offer bond beads 1 8 20 4"); trade(B,"take "+(b.next-1));
+        trade(D,"manage 2 cancel 3");
+        trade(D,"manage 2 offer convertible c2 2 4 1 7"); trade(A,"take "+(b.next-1));
+        mature();
+        assert b.cash(A)==101 && b.cash(B)==103 && b.deals.isEmpty();
+        reset();
+        trade(D,"found shop 2");
+        trade(D,"manage 2 buy c5 1 2");
+        trade(A,"buy c5 1 1");
+        trade(D,"manage 2 offer bond beads 1 5 12 4"); trade(B,"take "+(b.next-1));
+        mature();
+        assert b.get(A,"c5")==1 && b.cash(B)==103 && b.firms.get(2).failed;
+        System.out.println("PASS pro rata recovery, priority on acceleration, estate sale to a real bid");
+    }
+    static void margins() {
+        reset(); b.quotes.put("ore",10L); b.change(A,"ore",3);
+        trade(A,"forward 2 ore 1 1 1 4");
+        int id=b.next-1;
+        assert !b.bulletin().contains("FORWARD") && b.page(B).stream().noneMatch(s->s.contains("FORWARD"));
+        reject(()->trade(B,"take "+id));
+        trade(D,"manage 2 take "+id);
+        mature(); assert b.get("f2","ore")==1;
+        sign("future ore 1 10 1 4");
+        int x=b.next-1;
+        assert b.cash(lock(x))==3;
+        b.quotes.put("ore",2L); b.day++; settle(b);
+        assert b.calls.containsKey(x) && margin(b,b.deals.get(x))==5;
+        trade(B,"margin "+x+" 5");
+        assert b.calls.isEmpty();
+        mature(); assert b.get(B,"ore")==1 && b.cash(B)==89;
+        sign("future ore 1 10 1 4");
+        b.day++; settle(b); b=b.draft(); b.day++; settle(b);
+        assert b.deals.isEmpty() && b.get(A,"ore")==1 && b.cash(B)==85;
+        trade(A,"buy c2 1 2"); sign("short c2 1 2 1 5");
+        b.print("c2",7,1,false);
+        b.day++; settle(b); assert b.calls.size()==1;
+        b.day++; settle(b);
+        assert b.deals.isEmpty() && b.get(A,"c2")==1 && b.census()==300;
+        System.out.println("PASS private forward, initial margin, cure, default, recall and restart");
+    }
+    static void longevity() {
+        b=new Exchange();
+        long town=2400;
+        long[] purses={300,300,300,300,300,300};
+        String[] jobs={"smith","miner","cook","weaver","farmer","fisher"};
+        Map<String,Long> stores=new TreeMap<>();
+        for(String good:List.of("grain","ore","timber","produce","ingots","furniture","meals")) stores.put(good,90L);
+        for(int i=1;i<=90;i++) {
+            MarketDay m=new MarketDay(b);
+            m.treasury=town; m.local=true;
+            m.stock.putAll(stores);
+            int day=i;
+            stores.forEach((k,v)->m.prices.put(k,k.equals("ore")?2L+day%13:2L));
+            for(int j=0;j<6;j++) m.people.add(new MarketDay.Resident("n"+j,purses[j],2,day%4==0?40:88,j!=5,jobs[j],j));
+            m.run(new MarketDay.Conditions(i,i%7==0?0:80,i%3==0,i%11==0,2,47));
+            stores=m.stock;
+            town=m.treasury;
+            for(int j=0;j<6;j++) purses[j]=m.purses.get("n"+j);
+            assert b.census()+town+Arrays.stream(purses).sum()==4200 && purses[5]==300;
+            String save=b.save();
+            b=Exchange.load(save);
+            assert b.save().equals(save);
+        }
+        System.out.println("PASS 90 market days with treasury and purses carried forward and a reload every day");
+    }
+
     static void world() {
         b=new Exchange();
         var m=dawn(1,false);
@@ -164,10 +240,17 @@ public final class CheckFinance {
         b=Exchange.load(save); dawn(2,true); assert b.save().equals(next);
         assert !b.bulletin().contains(A) && !b.bulletin().contains("n1");
         System.out.println("PASS offline NPC, protected needs, venture funding, fees, road closure, deterministic restart");
-        System.out.println(b.bulletin());
+        String snapshot=b.bulletin();
+        assert snapshot.contains("basket");
+        b.act(A,0,b.revision,"offer call c2 1 3 1 5");
+        b.act(A,0,b.revision,"offer put c2 1 3 1 5");
+        offer(b,"f2",Kind.BOND,CASH,1,10,1,4);
+        offer(b,"f6",Kind.SWAP,"ore",1,2,1,5);
+        System.out.println("CONTRACTS "+b.bulletin());
+        System.out.println(snapshot);
     }
     public static void main(String[] args) {
         if(!CheckFinance.class.desiredAssertionStatus()) throw new IllegalStateException("Enable assertions");
-        orders(); deeds(); obligations(); reports(); world();
+        orders(); deeds(); obligations(); reports(); recovery(); margins(); longevity(); world();
     }
 }

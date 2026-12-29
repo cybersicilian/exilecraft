@@ -48,9 +48,15 @@ final class CountingHouse {
             String who=key(id);
             long balance=data.balance(t,id);
             Exchange book=t.finance;
-            if(input.isBlank()) {
+            if(input.isBlank() || input.startsWith("page ")) {
+                int page=input.isBlank()?1:Integer.parseInt(input.substring(5));
+                var rows=book.page(who);
+                int pages=Math.ceilDiv(rows.size(),9);
+                Exchange.require(page>0 && page<=pages,"Choose a page between 1 and "+pages);
                 p.sendSystemMessage(Component.literal("Town Ledger "+balance+" · day "+Math.max(0,book.day)));
-                book.page(who).forEach(line->p.sendSystemMessage(Component.literal(line)));
+                rows.stream().skip((page-1)*9L).limit(9).forEach(line->p.sendSystemMessage(Component.literal(line)));
+                if(page>1) action(p,"← Previous Page","page "+(page-1),true);
+                if(page<pages) action(p,"Next Page → "+(page+1)+" / "+pages,"page "+(page+1),true);
                 action(p,"↓ Deposit","deposit 10",false);
                 action(p,"↑ Withdraw","withdraw 10",false);
                 action(p,"⚒ Charter an Expedition","found venture 2",false);
@@ -63,12 +69,12 @@ final class CountingHouse {
             if(input.equals("help")) {
                 for(String s:List.of("found shop 2","buy c2 1 2","sell p2 1 3","cancel 3","elect 2","dividend 2",
                         "retain 2","expand 2","merge 2 3","relief 10","rumour 9","stock grain 1","deliver grain 1","offer call c2 1 4 1 7",
-                        "take 5","close 5","exercise 5","margin 5 2","return 5","assign 5 2","manage 2 offer bond beads 1 8 1 6","will "))
+                        "forward 2 ore 1 4 1 7","take 5","close 5","exercise 5","margin 5 2","return 5","assign 5 2","manage 2 offer bond beads 1 8 1 6","will "))
                     action(p,s,s,false);
                 p.sendSystemMessage(Component.literal("Charters "+Arrays.toString(Exchange.Trade.values())+
                     " · 2 founder shares plus 1 bead fee. c votes, p has dividend priority.\n"+
                     "Deeds · kind, asset, units, unit price, total fee, days. Calls lock shares, puts lock strike. "+
-                    "Future / forward deliver stores. Swap caps both sides at face. Loan / mortgage pledge shares. "+
+                    "Forwards lock full price. Private forwards name a charter first. Futures lock a quarter and call for more by next dawn. Swap caps both sides at face. Loan / mortgage pledge shares. "+
                     "Short requires margin. Bond / convertible pay face plus fee. Savings can default. "+
                     "Policy covers expeditions, except disputed toll claims below a quarter premium. Credit names a beneficiary on exercise."));
                 return 1;
@@ -143,9 +149,12 @@ final class CountingHouse {
         return TownTrade.law().terms(TownTrade.stall(from),TownTrade.stall(to)).open();
     }
 
-    static void dawn(MinecraftServer server,SettlementData data,long day) {
-        if(EconomyLink.financeBusy()) return; // retry after the in-flight Annal checkpoint
-        boolean owned=local();
+    static boolean dawn(MinecraftServer server,SettlementData data,long day) {
+        if(EconomyLink.financeBusy()) return false; // retry after the in-flight Annal checkpoint
+        boolean pendingDay=false;
+        for(var town:data.towns()) if(town.finance.day<day) { pendingDay=true; break; }
+        if(!pendingDay) return false;
+        boolean owned=local(),changed=false;
         // Freeze all origins at the previous close so iteration order cannot create instant news.
         Map<UUID,Exchange> prior=new HashMap<>();
         data.towns().forEach(t->prior.put(t.settlement.id,t.finance));
@@ -197,10 +206,12 @@ final class CountingHouse {
                     for(var q:s.people) q.purse=m.purses.getOrDefault("n"+q.id,q.purse);
                 }
                 t.finance=b;
+                changed=true;
                 data.setDirty();
             } catch(IllegalArgumentException|ArithmeticException ex) {
                 ExileCommons.LOG.warn("Finance day {} was not settled: {}",day,ex.getMessage());
             }
         }
+        return changed;
     }
 }

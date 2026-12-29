@@ -92,7 +92,15 @@ public final class MarketDay {
                 };
             b.found(p.id,kind,2);
         }
-        if(b.orders.size()>490) return;
+        if(b.orders.size()<=490) place(p,c,risk);
+        if(local && b.cash(p.id)>0) {
+            long back=b.cash(p.id);
+            b.change(p.id,CASH,-back);
+            purses.merge(p.id,back,Math::addExact);
+        }
+    }
+
+    private void place(Resident p,Conditions c,int risk) {
         if(p.mood>60 && risk<20 && b.cash(p.id)>=8) {
             for(Deal d:b.deals.values()) if(!d.live() && d.kind()==Kind.SAVINGS && d.end()>b.day &&
                     d.face()<=b.cash(p.id) && b.cash(d.writer())>=due(b,d.writer())+d.face()) {
@@ -120,11 +128,6 @@ public final class MarketDay {
             if(held<3 && ask!=null && ask.price()<=min(b.cash(p.id),ceiling)) {
                 b.order(p.id,a,true,1,ask.price()); break;
             }
-        }
-        if(local && b.cash(p.id)>0) {
-            long back=b.cash(p.id);
-            b.change(p.id,CASH,-back);
-            purses.merge(p.id,back,Math::addExact);
         }
     }
 
@@ -186,7 +189,7 @@ public final class MarketDay {
         if(f.kind==Trade.VENTURE && f.director.startsWith("n") && b.danger>35 &&
                 b.deals.values().stream().noneMatch(d->d.kind()==Kind.POLICY && d.holder().equals(who))) {
             for(Deal d:b.deals.values()) if(d.kind()==Kind.POLICY && !d.live() && d.end()>b.day &&
-                    d.fee()+wage+toll+cost<=b.free(f) && d.fee()<=d.face()/3) {
+                    !d.writer().equals(who) && d.fee()+wage+toll+cost<=b.free(f) && d.fee()<=d.face()/3) {
                 take(b,who,d); break;
             }
         }

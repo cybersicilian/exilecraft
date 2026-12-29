@@ -1,4 +1,4 @@
-import {validFinance,financePanel,financeStyle} from "./finance.mjs";
+import {validFinance,financePanel,financeStyle,filingFilters,filingClient} from "./finance.mjs";
 import {validRoutes,routePanel,routeClient,routeStyle} from "./trade_routes.mjs";
 import {globe,surface} from "./atlas.mjs";
 import {icon,navigation,relative,style} from "./almanac.mjs";
@@ -132,6 +132,7 @@ function board(s){
       <select name="good" aria-label="Good"><option value="">All Goods</option>${goods.map(g=>`<option value="${g}">${title(g)}</option>`).join("")}</select>
       <select name="state" aria-label="Supply"><option value="">All Supply</option><option value="Short">▽ Short</option><option value="Even">◇ Even</option><option value="Surplus">△ Surplus</option></select>
       <select hidden name="travel" aria-label="Route status"><option value="">All Routes</option><option value="open">In Range</option><option value="closed">Out of Range</option></select>
+      ${filingFilters()}
       <button type="reset">Clear</button>
     </form>
     <div id="range" hidden role="status"></div>
@@ -163,6 +164,7 @@ export const explorer=`(function(){
   const split=${split.toString()};
   const q=selector=>document.querySelector(selector);
   ${routeClient}
+  ${filingClient}
   let sort,desc;
   const mobile=matchMedia("(max-width:600px)");
   function wire(){
@@ -174,6 +176,7 @@ export const explorer=`(function(){
       f.value=params.get(f.name)||"";
       if(f.selectedIndex===-1)f.selectedIndex=0;
     }
+    if(!Array.from(form.elements.book.options).some(o=>o.value===form.elements.book.value))form.elements.book.value="";
     function charts(){
       for(const row of q("tbody").rows){
         const chart=row.querySelector(".trend");
@@ -212,6 +215,7 @@ export const explorer=`(function(){
       q("#capital").setAttribute("aria-pressed",String(finance));
       q("#filings").hidden=!finance;
       form.elements.good.hidden=finance;
+      form.elements.book.hidden=!finance;
       form.elements.q.placeholder=finance?"Find an issuer, market or deed":"Find a good or market";
       form.elements.q.setAttribute("aria-label",form.elements.q.placeholder);
       q("#routes").hidden=form.elements.travel.hidden=!routes;
@@ -230,19 +234,10 @@ export const explorer=`(function(){
       if(routes){trade.draw();return}
       const term=form.elements.q.value.toLowerCase().trim();
       let count=0;
-      if(finance){
-        for(const detail of q("#filings").querySelectorAll("details")){
-          detail.hidden=!detail.textContent.toLowerCase().includes(term)||
-            !!form.elements.market.value&&form.elements.market.value!==detail.dataset.market;
-          if(!detail.hidden)count++;
-        }
-        q("#count").textContent=count+(count===1?" charter":" charters");
-        q("#noFilings").hidden=count>0;
-        return;
-      }
+      if(finance){filterFilings(form,term);return}
       for(const row of rows){
         row.hidden=!(row.dataset.good.replaceAll("_"," ")+" "+row.dataset.market).toLowerCase().includes(term)||
-          fields.some(f=>f.name!=="q"&&f.name!=="travel"&&f.value&&row.dataset[f.name]!==f.value);
+          fields.some(f=>f.name!=="q"&&f.name!=="travel"&&f.name!=="book"&&f.value&&row.dataset[f.name]!==f.value);
         if(!row.hidden)count++;
       }
       q("#count").textContent=count.toLocaleString("en-US")+(count===1?" listing":" listings");

@@ -21,16 +21,27 @@ final class Contracts {
     }
     static long due(Exchange b,String who) {
         long sum=0;
-        for(Deal d:b.deals.values()) if(d.live() && d.debt() && d.writer.equals(who))
+        for(Deal d:b.deals.values()) if(d.live() && d.kind==Kind.FUTURE && d.holder.equals(who))
+            sum=addExact(sum,d.face()-b.cash(lock(d.id)));
+        else if(d.live() && d.debt() && d.writer.equals(who))
             sum=addExact(sum,d.face()+d.fee);
         return sum;
     }
     static void command(Exchange b,String who,String[] a) {
+        if(a[0].equals("forward")) {
+            require(a.length==7,"forward buyer-charter good units price fee days");
+            String buyer=b.firm((int)number(a[1])).key();
+            require(!buyer.equals(who),"Choose a different charter");
+            offer(b,who,Kind.FORWARD,a[2],number(a[3]),number(a[4]),number(a[5]),number(a[6]));
+            b.invited.put(b.next-1,buyer);
+            return;
+        }
         if(a[0].equals("offer")) {
             require(a.length==7,"offer kind asset units strike fee days");
             offer(b,who,Kind.valueOf(a[1].toUpperCase(Locale.ROOT)),a[2],number(a[3]),number(a[4]),number(a[5]),number(a[6]));
             return;
         }
+        require(a.length>=2,"Choose a deed");
         Deal d=b.deals.get((int)number(a[1]));
         require(d!=null && b.day<d.end,"Expired or absent deed");
         String escrow=lock(d.id);
@@ -56,15 +67,18 @@ final class Contracts {
                     }
                     default -> throw new IllegalArgumentException("Settles at maturity");
                 }
-                b.release(escrow,who); b.deals.remove(d.id);
+                b.release(escrow,who); b.deals.remove(d.id); b.invited.remove(d.id); b.calls.remove(d.id);
             }
             case "return" -> {
                 require(d.holder.equals(who)&&d.kind==Kind.SHORT,"Borrower only");
-                b.send(who,d.writer,d.asset,d.units); b.release(escrow,who); b.deals.remove(d.id);
+                b.send(who,d.writer,d.asset,d.units); b.release(escrow,who); b.deals.remove(d.id); b.invited.remove(d.id); b.calls.remove(d.id);
             }
             case "margin" -> {
-                require(d.holder.equals(who)&&d.kind==Kind.SHORT && a.length==3,"margin deed beads");
-                b.pay(who,escrow,number(a[2]));
+                require(d.holder.equals(who)&&(d.kind==Kind.SHORT || d.kind==Kind.FUTURE) && a.length==3,"margin deed beads");
+                long topUp=number(a[2]);
+                require(d.kind!=Kind.FUTURE || topUp<=d.face()-b.cash(escrow),"Above purchase price");
+                b.pay(who,escrow,topUp);
+                if(margin(b,d)==0) b.calls.remove(d.id);
             }
             case "assign" -> {
                 require(d.holder.equals(who)&&d.debt() && a.length==3,"Only lenders can assign a debt to a charter");
@@ -108,11 +122,14 @@ final class Contracts {
     static void take(Exchange b,String who,Deal d) {
         require(!d.live()&&!who.equals(d.writer)&&d.end>b.day,"Unavailable deed");
         String escrow=lock(d.id);
+        require(b.invited.getOrDefault(d.id,who).equals(who),"Private forward");
+        b.invited.remove(d.id);
         if(d.debt()) b.pay(who,d.writer,d.face());
         else {
             if(d.kind==Kind.POLICY) require(who.startsWith("f")&&b.firm(Integer.parseInt(who.substring(1))).kind==Trade.VENTURE,"Expedition cover only");
             switch(d.kind) {
-                case FORWARD,FUTURE,SWAP,CREDIT -> b.pay(who,escrow,d.face());
+                case FUTURE -> b.pay(who,escrow,ceilDiv(d.face(),4L));
+                case FORWARD,SWAP,CREDIT -> b.pay(who,escrow,d.face());
                 case SHORT -> {
                     b.pay(who,escrow,d.face());
                     b.send(escrow,who,d.asset,d.units);
@@ -126,50 +143,54 @@ final class Contracts {
         b.deals.put(d.id,d.sign(who,b.day));
     }
     static void income(Exchange b,String who,long n) {
-        if(who.startsWith("f")) b.firms.get(Integer.parseInt(who.substring(1))).income+=n;
+        if(who.startsWith("f")) { Firm f=b.firms.get(Integer.parseInt(who.substring(1))); f.income=addExact(f.income,n); }
     }
     static void expense(Exchange b,String who,long n) {
-        if(who.startsWith("f")) b.firms.get(Integer.parseInt(who.substring(1))).fees+=n;
+        if(who.startsWith("f")) { Firm f=b.firms.get(Integer.parseInt(who.substring(1))); f.fees=addExact(f.fees,n); }
     }
     static void finish(Exchange b,Deal d) {
         b.release(lock(d.id),d.writer);
-        b.deals.remove(d.id);
+        b.deals.remove(d.id); b.invited.remove(d.id); b.calls.remove(d.id);
     }
     static long margin(Exchange b,Deal d) {
+        if(d.kind==Kind.FUTURE) {
+            long spot=b.quotes.getOrDefault(d.asset,d.price);
+            long required=max(ceilDiv(d.face(),4L),multiplyExact(max(0,d.price-spot),d.units));
+            return max(0,required-b.cash(lock(d.id)));
+        }
         long last=b.tape.reversed().stream().filter(t->t.asset().equals(d.asset)).findFirst().map(Print::price).orElse(d.price);
         return max(0,multiplyExact(last,d.units)-b.cash(lock(d.id)));
     }
     static void settle(Exchange b) {
-        List<Deal> due=new ArrayList<>(b.deals.values());
-        // Secured claims and depositors precede general bondholders, then equity.
-        due.sort(Comparator.comparingInt(d->switch(d.kind) {
-            case MORTGAGE,LOAN,CONVERTIBLE -> 0;
-            case SAVINGS -> 1;
-            case BOND,SOVEREIGN -> 3;
-            default -> 2;
-        }));
-        for(Deal d:due) {
-            if(!b.deals.containsKey(d.id)) continue;
+        for(Deal d:List.copyOf(b.deals.values())) {
             String w=d.writer,h=d.holder,e=lock(d.id);
+            if(d.live() && w.equals(h)) { finish(b,d); continue; }
             if(d.end>b.day) {
-                if(d.kind==Kind.SHORT && d.live() && margin(b,d)>0 && h.startsWith("f"))
-                    b.firms.get(Integer.parseInt(h.substring(1))).report(News.MARGIN,b.day);
-                continue;
+                if(!d.live() || d.kind!=Kind.SHORT && d.kind!=Kind.FUTURE) continue;
+                if(margin(b,d)==0) { b.calls.remove(d.id); continue; }
+                long first=b.calls.computeIfAbsent(d.id,k->b.day);
+                if(h.startsWith("f")) b.firms.get(Integer.parseInt(h.substring(1))).report(News.MARGIN,b.day);
+                if(first==b.day) continue;
+                // One full dawn to cure. An uncured short is recalled, a future closes out.
             }
-            if(!d.live()||w.equals(h)) { finish(b,d); continue; }
-            if(d.debt()) {
-                long owed=d.face()+d.fee;
-                long paid=min(owed,b.cash(w));
-                b.pay(w,h,paid);
-                long interest=max(0,paid-d.face());
-                income(b,h,interest); expense(b,w,interest);
-                if(paid<owed) {
-                    b.release(e,h);
-                    expense(b,h,max(0,d.face()-paid));
-                    if(w.startsWith("f")) liquidate(b,b.firms.get(Integer.parseInt(w.substring(1))),h,owed-paid);
+            if(!d.live()) { finish(b,d); continue; }
+            if(d.debt()) continue;
+            switch(d.kind) {
+                case FUTURE -> {
+                    long outstanding=d.face()-b.cash(e);
+                    if(d.end>b.day || b.cash(h)<outstanding) {
+                        long loss=multiplyExact(max(0,d.price-b.quotes.getOrDefault(d.asset,d.price)),d.units);
+                        long recovery=min(loss,b.cash(e));
+                        b.pay(e,h,b.cash(e)-recovery);
+                        income(b,w,recovery); expense(b,h,recovery);
+                        if(h.startsWith("f")) b.firms.get(Integer.parseInt(h.substring(1))).report(News.DEFAULT,b.day);
+                        break;
+                    }
+                    b.pay(h,e,outstanding);
+                    b.send(e,h,d.asset,d.units);
+                    income(b,w,d.face()); expense(b,h,d.face());
                 }
-            } else switch(d.kind) {
-                case FORWARD,FUTURE -> {
+                case FORWARD -> {
                     b.send(e,h,d.asset,d.units);
                     income(b,w,d.face()); expense(b,h,d.face());
                 }
@@ -198,26 +219,12 @@ final class Contracts {
             }
             finish(b,d);
         }
-    }
-    static void liquidate(Exchange b,Firm f,String creditor,long deficiency) {
-        f.report(f.id==1?News.RUN:News.LIQUIDATED,b.day);
-        for(Order o:List.copyOf(b.orders.values()))
-            if(o.who().equals(f.key()) || f.id!=1 && o.asset().substring(1).equals(""+f.id)) b.cancel(o.who(),o.id());
-        f.failed=f.id!=1;
-        for(Deal pending:List.copyOf(b.deals.values())) if(!pending.live() && pending.writer.equals(f.key())) finish(b,pending);
-        // Released bid cash pays only the unpaid balance. Remaining cash stays for junior creditors.
-        long recovery=min(b.cash(f.key()),deficiency);
-        b.pay(f.key(),creditor,recovery);
-        if(recovery==deficiency) return;
-        for(String asset:List.copyOf(b.holdings.getOrDefault(f.key(),Map.of()).keySet())) {
-            if(asset.equals(CASH)||asset.equals("c"+f.id)||asset.equals("p"+f.id)) continue;
-            b.send(f.key(),creditor,asset,b.get(f.key(),asset));
-        }
+        Receivers.clear(b);
     }
     static void merge(Exchange b,Firm parent,Firm sub) {
         require(parent!=sub && sub.id!=1 && parent.kind==Trade.CORPORATION,"Choose a corporate parent and another firm");
         for(String asset:List.of("c"+sub.id,"p"+sub.id)) require(b.get(parent.key(),asset)==b.issued(asset),"All outside shares required");
-        require(b.deals.values().stream().noneMatch(d->d.writer.equals(sub.key())||d.holder.equals(sub.key())||
+        require(!b.invited.containsValue(sub.key()) && b.deals.values().stream().noneMatch(d->d.writer.equals(sub.key())||d.holder.equals(sub.key())||
                 d.asset.equals("c"+sub.id)||d.asset.equals("p"+sub.id)),"Settle outstanding deeds first");
         for(Order o:List.copyOf(b.orders.values())) if(o.who().equals(sub.key()) || o.asset().substring(1).equals(""+sub.id))
             b.cancel(o.who(),o.id());

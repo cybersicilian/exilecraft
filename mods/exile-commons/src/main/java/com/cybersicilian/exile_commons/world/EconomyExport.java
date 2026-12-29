@@ -80,11 +80,22 @@ final class EconomyExport {
         return o;
     }
 
+    private static CompletableFuture<Void> writes = CompletableFuture.completedFuture(null);
+
     static void write(MinecraftServer server, SettlementData data, long day) {
-        JsonObject snapshot = snapshot(server, data, day);
-        EconomyLink.push(server, snapshot);   // the live page on Maincloud (#2127)
-        // Never attach even the public filings to the object already handed to the link thread.
-        JsonObject daily = snapshot.deepCopy();
+        JsonObject daily = snapshot(server, data, day);
+        // The link thread may mutate its payload. Keep the close and its history isolated.
+        EconomyLink.push(server, daily.deepCopy());
+        publish(server, data, day, daily, true);
+    }
+
+    /** An in-flight checkpoint deferred the books. Replace today's report without
+     * sending a second sync or adding a second line to the price series. */
+    static void refresh(MinecraftServer server, SettlementData data, long day) {
+        publish(server, data, day, snapshot(server, data, day), false);
+    }
+
+    private static void publish(MinecraftServer server, SettlementData data, long day, JsonObject daily, boolean close) {
         for (var item : daily.getAsJsonArray("towns")) {
             JsonObject row = item.getAsJsonObject();
             data.town(java.util.UUID.fromString(row.get("id").getAsString())).ifPresent(t -> {
@@ -92,17 +103,19 @@ final class EconomyExport {
             });
         }
         String today = PRETTY.toJson(daily);
-        String line = LINE.toJson(history(snapshot)) + "\n";
+        String line = close ? LINE.toJson(history(daily)) + "\n" : "";
         Path dir = server.getWorldPath(LevelResource.ROOT).resolve("exile");
-        CompletableFuture.runAsync(() -> {
+        writes = writes.handle((v, failure) -> null).thenRunAsync(() -> {
             try {
                 Files.createDirectories(dir);
                 Path tmp = dir.resolve("economy.json.tmp");
                 Files.writeString(tmp, today, StandardCharsets.UTF_8);
                 Files.move(tmp, dir.resolve("economy.json"), StandardCopyOption.REPLACE_EXISTING,
                         StandardCopyOption.ATOMIC_MOVE);
-                Files.writeString(dir.resolve("economy-history.jsonl"), line, StandardCharsets.UTF_8,
-                        StandardOpenOption.CREATE, StandardOpenOption.APPEND);
+                if (close) {
+                    Files.writeString(dir.resolve("economy-history.jsonl"), line, StandardCharsets.UTF_8,
+                            StandardOpenOption.CREATE, StandardOpenOption.APPEND);
+                }
             } catch (IOException | RuntimeException e) {
                 ExileCommons.LOG.warn("Could not write the economy snapshot: {}", e.getMessage());
             }

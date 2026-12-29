@@ -7,7 +7,7 @@ import static com.cybersicilian.exile_commons.finance.Exchange.*;
 final class Gazette {
     record Quote(long issued,long bid,long ask,long depth,List<long[]> tape) {}
     record Filing(int id,Trade kind,long cash,long reserve,long income,long wages,long inputs,long fees,long debt,
-                  long dividends,long newsDay,News news,boolean failed,Quote common,Quote preferred,List<List<Object>> terms) {}
+                  long dividends,long newsDay,News news,boolean failed,Quote common,Quote preferred,List<List<Object>> terms,List<long[]> basket) {}
     static Quote quote(Exchange b,String a) {
         Order bid=b.best(a,true,""),ask=b.best(a,false,"");
         List<long[]> prints=b.tape.reversed().stream().filter(p->p.asset().equals(a)).limit(7)
@@ -16,17 +16,28 @@ final class Gazette {
     }
     static String publish(Exchange b) {
         List<Filing> out=new ArrayList<>();
+        Map<String,List<long[]>> portfolios=new TreeMap<>();
+        for(Firm f:b.firms.values()) if(f.kind==Trade.FUND || f.kind==Trade.INDEX) portfolios.put(f.key(),new ArrayList<>());
+        if(!portfolios.isEmpty()) for(Firm target:b.firms.values()) {
+            var common=b.owners("c"+target.id);
+            var preferred=b.owners("p"+target.id);
+            portfolios.forEach((fund,positions)->{
+                long c=common.getOrDefault(fund,0L),p=preferred.getOrDefault(fund,0L);
+                if(!fund.equals(target.key()) && c+p>0) positions.add(new long[]{target.id,c,p});
+            });
+        }
         for(Firm f:b.firms.values()) {
             List<List<Object>> terms=new ArrayList<>();
             for(var d:b.deals.values()) {
                 if(terms.size()>=12) break;
+                if(b.invited.containsKey(d.id())) continue;
                 if(!(d.writer().equals(f.key()) || f.id==1 && d.writer().equals(TOWN) ||
                      !d.writer().startsWith("f") && !d.writer().equals(TOWN) && !d.live() &&
                      d.asset().matches("[cp]"+f.id))) continue;
                 terms.add(List.of(d.kind(),d.asset(),d.units(),d.price(),d.fee(),d.end(),d.live()));
             }
             out.add(new Filing(f.id,f.kind,b.cash(f.key()),f.reserve,f.income,f.wages,f.inputs,f.fees,
-                    Contracts.due(b,f.key()),f.paid,f.newsDay,f.news,f.failed,quote(b,"c"+f.id),quote(b,"p"+f.id),terms));
+                    Contracts.due(b,f.key()),f.paid,f.newsDay,f.news,f.failed,quote(b,"c"+f.id),quote(b,"p"+f.id),terms,portfolios.get(f.key())));
         }
         return JSON.toJson(out);
     }
@@ -53,11 +64,13 @@ final class Gazette {
             lines.add("Order "+o.id()+" · "+(o.bid()?"Buy ":"Sell ")+o.units()+" "+o.asset()+" @ "+o.price());
         for(var d:b.deals.values()) {
             boolean mine=who.equals(d.writer())||who.equals(d.holder());
-            if(d.live()&&!mine && b.firms.values().stream().noneMatch(f->who.equals(f.director) &&
-                    (d.writer().equals(f.key())||d.holder().equals(f.key())))) continue;
+            if((d.live()||b.invited.containsKey(d.id()))&&!mine && b.firms.values().stream().noneMatch(f->who.equals(f.director) &&
+                    (d.writer().equals(f.key())||d.holder().equals(f.key())||f.key().equals(b.invited.get(d.id()))))) continue;
             lines.add("Deed "+d.id()+" · "+(d.live()?who.equals(d.writer())?"Written":"Held":"Open")+" "+d.kind()+
                 " "+d.units()+" "+d.asset()+" @ "+d.price()+" · fee "+d.fee()+" · day "+d.end()+
-                (d.kind()==Contracts.Kind.SHORT&&d.live()?" · margin "+Contracts.margin(b,d):"")+
+                ((d.kind()==Contracts.Kind.SHORT||d.kind()==Contracts.Kind.FUTURE)&&d.live()?" · margin "+Contracts.margin(b,d):"")+
+                (b.calls.containsKey(d.id())?" · cure by day "+(b.calls.get(d.id())+1):"")+
+                (b.invited.containsKey(d.id())?" · private to "+b.invited.get(d.id()):"")+
                 (mine?" · custody "+b.holdings.getOrDefault(lock(d.id()),Map.of()):""));
         }
         return lines;
