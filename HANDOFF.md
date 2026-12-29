@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 12:26 MST, by codex-mcp-client: #3823 House of Boul clock summons, modded masonry and fixtures, revised cases. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 12:53 MST, by codex-mcp-client: Location screenshots ed80f3da4b (#3737). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -508,6 +508,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 12:53 MST** · codex-mcp-client · `h-1cbadc` — Location screenshots ed80f3da4b (#3737). **Next:** At #3798 pair Core, Wilderness and Worker.
 - **2026-12-29 12:49 MST** · codex-mcp-client · `h-c7643a` — #3755 Field Guide, workshop supplies, herbal art, pot exchange and raid trials. **Next:** Test Survival supply and live raids after clearance. **Issues:** opened #3755.
 - **2026-12-29 12:26 MST** · codex-mcp-client · `main` `de3565b`→`181f15d` (3 commits) · `h-78e4ad` — #3823 House of Boul clock summons, modded masonry and fixtures, revised cases. 23 offline tests pass. **Next:** Combined playtest including clock, migration, warrants and gallery. **Decided:** One saved site. Only refit matching old stones.
 - **2026-12-29 12:15 MST** · codex-mcp-client · `main` `49dd8e1`→`f4d2732` (9 commits) · `h-df79da` — #3709 Two neighbor layouts rejected. Census fixture saved 129.53 MiB heap with three opt-ins. **Next:** Recheck work/rowcost/full at fixed heap when admitted. Live occupancy and FPS after #3750. **Decided:** Keep original lookups and .9 defaults.
