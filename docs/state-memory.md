@@ -2,7 +2,7 @@
 
 [Memory #3709](https://github.com/cybersicilian/exilecraft/issues/3709) · [Release checks](play-measurements.md) · [Class and texture diagnostics](compact-residency.md)
 
-These sixteen independent client trials are off by default. Compact accepts the individual
+These seventeen independent client trials are off by default. Compact accepts the individual
 flags below. Standard additionally needs `-Dexilecraft.experiment.shared=true`
 ([shared trials](content-consolidation.md)). They use Exile Core
 and the stock pack pins. No launcher setting, registry entry, asset, mod or heap limit
@@ -22,6 +22,7 @@ changes. Omit the property and relaunch to disable each trial.
 | `-Dexilecraft.experiment.entitySuppliers=true` | NeoForge 21.1.267, [defer selected nonliving entities](#deferred-nonliving-entity-factories) | First spawn or projectile latency |
 | `-Dexilecraft.experiment.pieceSuppliers=true` | NeoForge 21.1.267, [defer structure piece loaders](#deferred-structure-piece-loaders) in three mods | First local structure load |
 | `-Dexilecraft.experiment.blockSuppliers=true` | NeoForge 21.1.267, defer block entity classes across 18 mods | First chunk latency |
+| `-Dexilecraft.experiment.elementFaces=true` | [Reuse Handcrafted faces before baking](#reusing-model-faces-before-baking) | Cache misses, mutable faces and first draw |
 | `-Dexilecraft.experiment.quadFaces=true` | FerriteCore 7.0.3, share identical baked faces | Extra bake CPU, object identity and cache mutations |
 | `-Dexilecraft.experiment.faceOrder=true` | NeoForge 21.1.267, [skip redundant face sorting](#avoiding-redundant-face-sorting) | Corner order and UV compatibility |
 | `-Dexilecraft.experiment.bakeKeys=true` | ModernFix 5.28.0, insertion-ordered model keys during reload | Index growth and event compatibility |
@@ -941,6 +942,102 @@ With both options, the first set avoided about 17.1 MiB of face objects
 before table costs. The repeat avoided another 17.2 MiB while the first
 set stayed live. Both passes took about 45% more thread CPU than stock.
 These percentages describe the fixture only. No player setting changed.
+
+## Reusing model faces before baking
+
+`elementFaces` tests the Handcrafted 4.0.3 block catalog under NeoForge
+21.1.267. The earlier `quadFaces` trial looks for matches after geometry
+creation. This one looks up a face before calling BlockModel.bakeFace in
+ElementsModel.addQuads. A hit still goes through the original culled or
+unculled builder call, including FerriteCore. The trial adds no draw hook.
+
+Only model names beginning with `handcrafted:block/` and the stock block
+context, simple builder, sprite, element, UV class, default face data and
+identity block rotation qualify. Ordinary element rotations are part of the
+key. A non-null quaternion from The Sift bypasses the cache even for an
+element with a zero angle. Other model states, including root transforms,
+take the original path. This experiment also pins The Sift 2.0.6, Sodium
+0.8.13, FerriteCore 7.0.3 and More Culling 1.0.11. Different face or rotation
+field layouts or a failed private lookup leave caching disabled.
+
+The index checks all six coordinates and four UV words by raw float bits,
+UV rotation, element rotation origin, axis, angle and rescale, input side,
+sprite identity, tint and shading. An eligible miss bakes on a copy of the
+four UV values because the stock baker temporarily shrinks them in place.
+A hit checks the final direction, ambient occlusion, 32 vertex words and
+four mod cache fields against the saved result. A replaced but equal vertex
+array is valid. A changed result forces a miss. A collision can only lose
+reuse. A second miss with the same hash can displace a live entry.
+The hint holds no objects and never establishes equality. The entries hold weak references to the faces and never store sprite
+or model references directly.
+
+### Offline catalog replay
+
+Run `~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-quad-pool.sh "$GAME" --elements`
+on the same .7 Compact fixture. This uses the [matched bake protocol](#matched-face-bakes)
+with four combinations of element reuse and winding. The weave check runs
+both lists through ElementsModel.addQuads with the actual BlockModel.bakeFace,
+stubbed model construction and material lookup. It verifies collection,
+namespace and item exclusions with the trial enabled and disabled.
+The timed loop calls the
+same cache implementation directly with the real transformed FaceBakery,
+quad and builder. It supplies eligible models and synthetic sprite tiles.
+It excludes the redirect's caller checks, model resolution and rendering.
+Tests also exercise changed provider versions, unsupported layouts, signed
+zero, mutated UVs, Euler overrides, changed vertex and mod fields, weak
+collection and three concurrent callers.
+
+The first 4,096-slot attempt replaced the entry on every miss. Shuffling
+made it allocate 276.57 MiB against 230.19 MiB stock and it lost all four
+CPU pairs. Requiring a second miss reduced replacement work. With 8,192
+slots the private shuffled replay allocated 163–164 MiB and still lost
+all four pairs. The version below uses 16,384 slots and static field handles.
+
+| File order | Options | CPU ms | Allocated MiB | Additional faces | Faster than stock |
+|---|---|---:|---:|---:|---:|
+| fresh | stock | 114.828 | 230.191 | 471,450 | — |
+| fresh | order | 107.201 | 198.234 | 471,450 | 7/8 |
+| fresh | elements | 76.473 | 61.112 | 71,603–71,608 | 8/8 |
+| fresh | combined | 76.835 | 56.688 | 71,603–71,608 | 8/8 |
+| repeat | stock | 108.617 | 229.690 | 471,450 | — |
+| repeat | order | 98.957 | 197.734 | 471,450 | 7/8 |
+| repeat | elements | 77.833 | 55.069 | 66,768 | 8/8 |
+| repeat | combined | 73.628 | 51.057 | 66,768 | 8/8 |
+
+A second check shuffles whole models with seed 3709. It keeps face order
+within each model and checks the corresponding reference spans. The medians
+below cover eight rounds using the same balanced four-mode schedule.
+
+| Shuffled | CPU ms | Allocated MiB | New faces | Faster than stock |
+|---|---:|---:|---:|---:|
+| stock | 106.002 | 230.191 | 471,450 | — |
+| order | 99.725 | 198.234 | 471,450 | 7/8 |
+| elements | 99.864 | 119.681 | 161,284 | 7/8 |
+| combined | 96.145 | 109.370 | 161,284 | 8/8 |
+
+The 16,384 slots use about 4.38 MiB when full. Each uses a 128-byte
+entry, a 144-byte copy of the vertex words, a four-byte slot and a
+four-byte replacement hint.
+Cleared weak entries still occupy space until replaced. Face storage below
+uses the measured 48-byte face size. Thread allocation includes short-lived
+objects and cannot be subtracted from process memory.
+
+With all models held and the full index cost charged once, the first set
+saved about **13.93 MiB** of face storage in catalog order and **9.82 MiB**
+shuffled. Compute this as 48 times the reduction in face count less 16,384
+times 280 bytes. A full index needs more than 95,573 avoided faces to pay
+for itself. Smaller live sets, reload and eviction can erase the benefit.
+
+Test `elementFaces` with `faceOrder` first after #3750 clearance. In this
+run that combination beat stock in all eight fresh, repeat and shuffled
+rounds. The shuffled median CPU fell 9% and allocation fell 52%. The cache
+alone was less consistent. In an earlier four-pair shuffle with the final
+cache it won only two pairs, taking 120.07 ms against 113.39 ms stock.
+Keep both options off by default. Check actual model names and eligible
+hits, live faces after GC, textures, lighting, culling and resource reload.
+Compare first draws, p95/p99 frame times, FPS and physical footprint on
+the same furniture route. This test covers no generated Every Compat models
+and does not measure gameplay or establish a process-level saving.
 
 ## Deferring NeoForge menu screens
 

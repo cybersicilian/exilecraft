@@ -11,8 +11,9 @@ out=$(mktemp -d)
 trap 'rm -rf -- "$out"' EXIT
 case ${2:-} in
     "") modes=(stock faces); placed=false ;;
+    --elements) modes=(stock order elements combined); placed=true ;;
     --winding|--paired) modes=(stock order faces both); placed=true ;;
-    *) echo "Expected GAME [--winding | --paired]" >&2; exit 1 ;;
+    *) echo "Expected GAME [--winding | --paired | --elements]" >&2; exit 1 ;;
 esac
 python3 -B tools/perf/quad-pool/inputs.py "$root" "$game" "$out" "$placed"
 cp="$(cat "$out/extra"):$(paste -sd: "$dev/gameTestServerLegacyClasspath.txt")"
@@ -26,7 +27,7 @@ echo OfflineMixin > "$out/META-INF/services/org.spongepowered.asm.service.IMixin
 echo 'OfflineMixin$Properties' > "$out/META-INF/services/org.spongepowered.asm.service.IGlobalPropertyService"
 compiler=(javac -J-Xmx168m -J-XX:ActiveProcessorCount=1 -J-XX:TieredStopAtLevel=1 -proc:none --release 21 -sourcepath '')
 "${compiler[@]}" -cp "$cp" -d "$out" "$root/$core"/compat/{DeferredScreens,RegistrySuppliers,StateTraitLayout,StateViews}.java \
-    "$core"/client/perf/{SharedFaces,FaceOrder}.java "$core"/mixin/compat/{CompatMixinPlugin,ferritecore/QuadFacesMixin,neoforge/FaceOrderMixin}.java \
+    "$core"/client/perf/{SharedFaces,FaceOrder,ElementFaces}.java "$core"/mixin/compat/{CompatMixinPlugin,ferritecore/QuadFacesMixin,neoforge/FaceOrderMixin,neoforge/ElementFacesMixin}.java \
     "$root"/tools/perf/{frames/OfflineMixin,state-memory/Sizes}.java
 "${compiler[@]}" -cp "$out:$cp" -d "$out" "$root"/tools/perf/options/{ModFileInfo,LoadingModList}.java \
     tools/perf/options/CheckOptimizationOptions.java tools/perf/quad-pool/*.java
@@ -42,9 +43,17 @@ jvm=(java -XX:+UseSerialGC -XX:ActiveProcessorCount=1 -XX:CICompilerCount=2 -Xba
 jvm+=("-Dtest.placed=$placed")
 for mode in "${modes[@]}"; do
     "${jvm[@]}" -cp "$out:$cp" -XX:TieredStopAtLevel=1 -Xmx128m WeavePool "$mode"
-    if [[ ${2:-} == --paired ]]; then continue; fi
+    if [[ ${2:-} == --paired || ${2:-} == --elements ]]; then continue; fi
     "${jvm[@]}" -cp "$out/$mode:$out:$cp" -Xmx224m -javaagent:probe.jar CheckPool "$mode" "$(cat models)"
 done
+if [[ ${2:-} == --elements ]]; then
+    "${jvm[@]}" -cp "$out/site:$out/stock:$out:$cp" -Xmx96m CheckElements site false
+    "${jvm[@]}" -cp "$out/site:$out/combined:$out:$cp" -Xmx96m CheckElements site true
+    "${jvm[@]}" -cp "$out/unknown:$out/stock:$out:$cp" -Xmx96m CheckElements extra
+    "${jvm[@]}" -cp "$out/stock:$out:$cp" -Xmx128m -javaagent:probe.jar CheckElements
+    "${jvm[@]}" -Dtest.elements=true -cp "$out/stock:$out:$cp" -Xmx224m CompareBakes "$(cat models)"
+    exit
+fi
 if [[ ${2:-} == --paired ]]; then
     "${jvm[@]}" -cp "$out/stock:$out:$cp" -Xmx224m CompareBakes "$(cat models)"
     exit

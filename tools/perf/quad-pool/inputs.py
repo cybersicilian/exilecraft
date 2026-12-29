@@ -49,7 +49,7 @@ if sys.argv[4] == "true":
     extra.append(sift)
 (out / "extra").write_text(":".join(map(str, extra)))
 config = json.loads(Path("mods/exile-core/src/main/resources/exile_core.compat.mixins.json").read_text())
-hooks = ["ferritecore.QuadFacesMixin", "neoforge.FaceOrderMixin"]
+hooks = ["ferritecore.QuadFacesMixin", "neoforge.FaceOrderMixin", "neoforge.ElementFacesMixin"]
 for hook in hooks:
     assert config["client"].count(hook) == 1 and hook not in config["mixins"]
 selected = {k: config[k] for k in ("required", "minVersion", "package", "plugin", "compatibilityLevel")}

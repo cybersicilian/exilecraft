@@ -1,3 +1,4 @@
+import com.cybersicilian.exile_core.client.perf.ElementFaces;
 import com.sun.management.ThreadMXBean;
 import java.lang.management.ManagementFactory;
 import java.lang.ref.Reference;
@@ -11,7 +12,9 @@ import net.minecraft.core.Direction;
 /** Same pre-parsed inputs, parent quad class and thread for four independently woven bakery/builder pairs. */
 public final class CompareBakes {
     private static final ThreadMXBean CLOCK = (ThreadMXBean) ManagementFactory.getThreadMXBean();
-    private static final String[] MODES = {"stock", "order", "faces", "both"};
+    private static final boolean ELEMENTS = Boolean.getBoolean("test.elements");
+    private static final String[] MODES = ELEMENTS ? new String[]{"stock", "order", "elements", "combined"}
+            : new String[]{"stock", "order", "faces", "both"};
     private static final int COUNT = 471450;
 
     public record Face(BlockElement part, BlockElementFace face, Direction side, TextureAtlasSprite sprite) {}
@@ -24,7 +27,11 @@ public final class CompareBakes {
     public static final class Runner implements Pass {
         private final FaceBakery bakery = new FaceBakery();
         private final java.lang.reflect.Field unculled;
-        public Runner() throws Exception {
+        private final ElementFaces lookup;
+        private final ElementFaces.Bake bake = (p, f, s, d, state) ->
+                bakery.bakeQuad(p.from, p.to, f, s, d, state, p.rotation, p.shade);
+        public Runner(boolean elements) throws Exception {
+            lookup = elements ? Objects.requireNonNull(ElementFaces.bind()) : null;
             if (getClass().getClassLoader() != FaceBakery.class.getClassLoader()
                     || getClass().getClassLoader() != Builder.class.getClassLoader()) throw new AssertionError();
             unculled = Builder.class.getDeclaredField("unculledFaces");
@@ -37,8 +44,11 @@ public final class CompareBakes {
                 var builder = new Builder(true, true, true, null, null);
                 for (var face : models[i]) {
                     var part = face.part();
-                    builder.addUnculledFace(bakery.bakeQuad(part.from, part.to, face.face(), face.sprite(), face.side(),
-                            BlockModelRotation.X0_Y0, part.rotation, part.shade));
+                    var q = lookup == null
+                            ? bakery.bakeQuad(part.from, part.to, face.face(), face.sprite(), face.side(),
+                                    BlockModelRotation.X0_Y0, part.rotation, part.shade)
+                            : lookup.bake(part, face.face(), face.sprite(), face.side(), BlockModelRotation.X0_Y0, bake);
+                    builder.addUnculledFace(q);
                 }
                 result[i] = builder;
             }
@@ -109,12 +119,47 @@ public final class CompareBakes {
             long ns = CLOCK.getCurrentThreadCpuTime() - start;
             long bytes = CLOCK.getCurrentThreadAllocatedBytes() - before;
             int count = check(builder, data, result, expected, false, first, step == 0 ? 0 : samples[0].faces);
-            assert share ? count >= 0 && count < 120000 : count == COUNT : count;
+            assert share ? count >= 0 && count < (ELEMENTS ? 190000 : 120000) : count == COUNT : count;
             samples[step] = new Sample(ns, bytes, count);
             if (step == 0) first = result;
         }
         Reference.reachabilityFence(first);
         return samples;
+    }
+
+    // Shuffle whole models and the checked reference spans together. A fixed order exposes
+    // cache churn when related pieces no longer arrive in contiguous groups.
+    private static void shuffled(Pass[] pass, Face[][] data, BakedQuad[] expected, int[][] schedule) throws Exception {
+        int[] offsets = new int[data.length];
+        var order = new ArrayList<Integer>();
+        for (int i = 0, n = 0; i < data.length; i++) {
+            order.add(i);
+            offsets[i] = n;
+            n += data[i].length;
+        }
+        Collections.shuffle(order, new Random(3709));
+        var mixed = new Face[data.length][];
+        var reference = new BakedQuad[COUNT];
+        int offset = 0;
+        for (int i = 0; i < data.length; i++) {
+            int id = order.get(i);
+            mixed[i] = data[id];
+            System.arraycopy(expected, offsets[id], reference, offset, mixed[i].length);
+            offset += mixed[i].length;
+        }
+        for (int round = 0; round < 8; round++) for (int mode : schedule[round & 3]) {
+            var runner = pass[mode];
+            CheckPool.reset();
+            System.gc();
+            long before = CLOCK.getCurrentThreadAllocatedBytes(), start = CLOCK.getCurrentThreadCpuTime();
+            var output = runner.run(mixed);
+            long elapsed = CLOCK.getCurrentThreadCpuTime() - start;
+            long allocated = CLOCK.getCurrentThreadAllocatedBytes() - before;
+            int count = check(runner, mixed, output, reference, false, null, 0);
+            assert mode < 2 ? count == COUNT : count < COUNT;
+            System.out.printf(Locale.ROOT, "SHUFFLE %d %s cpuMs=%.3f allocMiB=%.3f addedFaces=%d%n",
+                    round, MODES[mode], elapsed / 1e6, allocated / 1048576d, count);
+        }
     }
 
     public static void main(String[] args) throws Exception {
@@ -126,7 +171,7 @@ public final class CompareBakes {
         var pass = new Pass[4];
         for (int i = 0; i < 4; ++i) {
             var loader = new CheckWinding(MODES[i]);
-            pass[i] = (Pass) loader.loadClass("CompareBakes$Runner").getConstructor().newInstance();
+            pass[i] = (Pass) loader.loadClass("CompareBakes$Runner").getConstructor(boolean.class).newInstance(ELEMENTS && i >= 2);
         }
         var expected = new BakedQuad[COUNT];
         assert check(pass[0], data, pass[0].run(data), expected, true, null, 0) == COUNT;
@@ -161,5 +206,6 @@ public final class CompareBakes {
                     step == 0 ? "fresh" : "repeat", MODES[mode], (cpu[3] + cpu[4]) / 2e6,
                     (bytes[3] + bytes[4]) / 2097152d, faces[0], faces[7], wins);
         }
+        if (ELEMENTS) shuffled(pass, data, expected, order);
     }
 }

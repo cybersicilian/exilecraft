@@ -186,6 +186,7 @@
     "neoforge.StateSlotsMixin",
     "neoforge.StateTraitsMixin",
     "neoforge.FaceOrderMixin",
+    "neoforge.ElementFacesMixin",
     "neoforge.SelectorCapacityMixin",
     "neoforge.StateIdMixin",
     "sable.SharedPhysicsMixin",

@@ -1,9 +1,6 @@
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
-import java.util.Map;
-import net.neoforged.fml.loading.LoadingModList;
-import net.neoforged.fml.loading.moddiscovery.ModFileInfo;
 import org.objectweb.asm.*;
 import org.objectweb.asm.tree.*;
 
@@ -20,14 +17,52 @@ public final class WeavePool {
         Files.write(path, bytes);
     }
 
+    // Keep the actual bakeFace implementation. Stub only BlockModel construction
+    // and material lookup to avoid bootstrapping game registries or a texture atlas.
+    private static void modelStub() throws Exception {
+        String model = "net/minecraft/client/renderer/block/model/BlockModel";
+        String bakery = "net/minecraft/client/renderer/block/model/FaceBakery";
+        var node = new ClassNode();
+        new ClassReader(read(model)).accept(node, 0);
+        var out = new ClassWriter(ClassWriter.COMPUTE_MAXS);
+        out.visit(Opcodes.V21, Opcodes.ACC_PUBLIC, model, null, "java/lang/Object", null);
+        for (var field : node.fields)
+            if (List.of("name", "parent", "FACE_BAKERY").contains(field.name)) field.accept(out);
+        var init = out.visitMethod(Opcodes.ACC_PUBLIC, "<init>", "()V", null, null);
+        init.visitCode();
+        init.visitVarInsn(Opcodes.ALOAD, 0);
+        init.visitMethodInsn(Opcodes.INVOKESPECIAL, "java/lang/Object", "<init>", "()V", false);
+        init.visitInsn(Opcodes.RETURN);
+        init.visitMaxs(0,0);
+        init.visitEnd();
+        var start = out.visitMethod(Opcodes.ACC_STATIC, "<clinit>", "()V", null, null);
+        start.visitCode();
+        start.visitTypeInsn(Opcodes.NEW,bakery);
+        start.visitInsn(Opcodes.DUP);
+        start.visitMethodInsn(Opcodes.INVOKESPECIAL,bakery,"<init>","()V",false);
+        start.visitFieldInsn(Opcodes.PUTSTATIC,model,"FACE_BAKERY","L"+bakery+";");
+        start.visitInsn(Opcodes.RETURN);
+        start.visitMaxs(0,0);
+        start.visitEnd();
+        var material = out.visitMethod(Opcodes.ACC_PUBLIC,"getMaterial",
+                "(Ljava/lang/String;)Lnet/minecraft/client/resources/model/Material;",null,null);
+        material.visitCode();
+        material.visitInsn(Opcodes.ACONST_NULL);
+        material.visitInsn(Opcodes.ARETURN);
+        material.visitMaxs(0,0);
+        material.visitEnd();
+        node.methods.stream().filter(m -> m.name.equals("bakeFace")).findFirst().orElseThrow().accept(out);
+        out.visitEnd();
+        write("site",model,out.toByteArray());
+    }
+
     public static void main(String[] args) throws Exception {
         boolean faces = args[0].equals("faces") || args[0].equals("both");
-        boolean order = args[0].equals("order") || args[0].equals("both");
+        boolean elements = args[0].equals("elements") || args[0].equals("combined");
+        boolean order = args[0].equals("order") || args[0].equals("both") || args[0].equals("combined");
+        CheckElements.pins(elements);
         System.setProperty("exilecraft.experiment.faceOrder", Boolean.toString(order));
         System.setProperty("exilecraft.experiment.quadFaces", Boolean.toString(faces));
-        LoadingModList.installed = Map.of("ferritecore", new ModFileInfo(List.of(
-                CheckOptimizationOptions.mod("ferritecore", "7.0.3"))),
-                "neoforge", new ModFileInfo(List.of(CheckOptimizationOptions.mod("neoforge", "21.1.267"))));
         System.setProperty("exilecraft.compact", "true");
         boolean placed = Boolean.getBoolean("test.placed");
         var configs = new java.util.ArrayList<>(List.of("sodium.json", "access.json", "more.json",
@@ -36,6 +71,24 @@ public final class WeavePool {
         configs.add("pool.json");
         var t = OfflineMixin.start(configs.toArray(String[]::new));
         if (placed) {
+            String model = "net.neoforged.neoforge.client.model.ElementsModel";
+            var bakedModel = t.transformClassBytes(model, model, read(model));
+            if (elements || args[0].equals("stock")) {
+                modelStub();
+                write(args[0],model,bakedModel);
+            }
+            var elementsNode = new ClassNode();
+            new ClassReader(bakedModel).accept(elementsNode, 0);
+            int redirects = 0, original = 0;
+            for (var m : elementsNode.methods) if (m.name.equals("addQuads")) {
+                new org.objectweb.asm.tree.analysis.Analyzer<>(new org.objectweb.asm.tree.analysis.BasicVerifier())
+                        .analyze(elementsNode.name, m);
+                for (var op : m.instructions) if (op instanceof MethodInsnNode call) {
+                    if (call.name.contains("elementFace")) redirects++;
+                    if (call.name.equals("bakeFace")) original++;
+                }
+            }
+            assert redirects == (elements ? 1 : 0) && original == (elements ? 0 : 1);
             String rotation = "net.minecraft.client.renderer.block.model.BlockElementRotation";
             write(args[0], rotation, t.transformClassBytes(rotation, rotation, read(rotation)));
             String bakery = "net.minecraft.client.renderer.block.model.FaceBakery";
@@ -62,7 +115,7 @@ public final class WeavePool {
         assert shape.methods.stream().anyMatch(m -> m.name.equals("setVertices"));
         assert shape.fields.size() == 10 : shape.fields;
         write(args[0], quad, result);
-        if (faces) {
+        if (faces || elements) {
             shape.fields.add(new FieldNode(Opcodes.ACC_PRIVATE, "extra", "I", null, null));
             var extra = new ClassWriter(0);
             shape.accept(extra);
