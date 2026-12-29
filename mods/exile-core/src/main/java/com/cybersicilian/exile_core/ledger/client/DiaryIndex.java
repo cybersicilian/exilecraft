@@ -13,6 +13,8 @@ import java.util.Comparator;
 import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -28,16 +30,44 @@ final class DiaryIndex {
     }
     record Detail(Component heading, Component text, Entry link) {}
 
+    record Exchange(Component question, Component reply, String tongue) {
+        // The language is disclosed by the TONGUE stage only when the listener recognizes it.
+        // Keep the actual heard spans, including partial translations and their styling.
+        static Exchange of(Line line) {
+            var parts = line.body().getSiblings();
+            int n = parts.size();
+            if (n >= 2 && parts.getLast().getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents t
+                    && t.getKey().equals("exile_core.tongue.named") && t.getArgs().length == 1
+                    && parts.get(n - 2).getString().equals("\n")) {
+                var heard = line.body().plainCopy();
+                parts.subList(0, n - 2).forEach(heard::append);
+                heard.setStyle(line.body().getStyle());
+                Object name = t.getArgs()[0];
+                return new Exchange(line.title(), heard, name instanceof Component c ? c.getString() : String.valueOf(name));
+            }
+            return new Exchange(line.title(), line.body(), "");
+        }
+    }
+
     static final class Entry {
         final Tab tab;
         final long day;
         final String mark;
         final Component title, subtitle;
         final List<Detail> details = new ArrayList<>();
+        final Map<Long, List<Exchange>> days;
+        final Set<String> tongues;
+        net.minecraft.nbt.CompoundTag face;
+        boolean decoded;
+        java.util.function.Supplier<net.minecraft.resources.ResourceLocation> skin;
+        Entry contact;
+        Exchange context;
         private String words;
 
         Entry(Tab tab, long day, String mark, Component title, Component subtitle) {
             this.tab = tab;
+            days = tab == Tab.PEOPLE ? new LinkedHashMap<>() : Map.of();
+            tongues = tab == Tab.PEOPLE ? new LinkedHashSet<>() : Set.of();
             this.day = day;
             this.mark = mark;
             this.title = title;
@@ -48,6 +78,13 @@ final class DiaryIndex {
             if (words == null) {
                 StringBuilder all = new StringBuilder(title.getString()).append(' ').append(subtitle.getString());
                 for (var d : details) all.append(' ').append(d.heading.getString()).append(' ').append(d.text.getString());
+                if (contact != null) all.append(' ').append(contact.subtitle.getString());
+                if (context != null) all.append(' ').append(context.reply.getString());
+                for (var day : days.entrySet()) {
+                    all.append(' ').append(DiaryPage.when(day.getKey()).getString());
+                    for (var e : day.getValue())
+                        all.append(' ').append(e.question.getString()).append(' ').append(e.reply.getString()).append(' ').append(e.tongue);
+                }
                 words = Search.plain(all.toString());
             }
             return words;
@@ -67,7 +104,8 @@ final class DiaryIndex {
             if (line.kind() != Kind.PERSON) continue;
             Entry person = add(Tab.PEOPLE, line.day(), givers.contains(line.person()) ? "!" : "•", line.title(),
                     line.body().getString().isBlank() ? line.by() : line.body());
-            person.details.add(new Detail(tr("diary.seen", DiaryPage.when(line.day())), line.by(), null));
+            person.details.add(new Detail(DiaryPage.lastSeen(line.day()), line.by(), null));
+            person.face = line.portrait();
             people.put(line.person(), person);
         }
         Set<Component> objectives = new HashSet<>();
@@ -85,6 +123,7 @@ final class DiaryIndex {
                 job.details.add(new Detail(DiaryPage.when(line.day()), Component.empty(), null));
             if (!line.extra().getString().isBlank()) job.details.add(new Detail(tr("diary.where"), line.extra(), null));
             if (person != null) {
+                job.contact = person;
                 job.details.add(new Detail(tr(follow ? "diary.people" : "diary.giver"), by, person));
                 job.details.add(person.details.getFirst());
                 person.details.add(new Detail(state, line.title(), job));
@@ -95,9 +134,23 @@ final class DiaryIndex {
             if (line.kind() != Kind.SAID) continue;
             Entry person = people.get(line.person());
             if (person == null) continue;
-            Component heading = DiaryPage.when(line.day());
-            if (!line.title().getString().isBlank()) heading = heading.copy().append(" · ").append(line.title());
-            person.details.add(new Detail(heading, line.body(), null));
+            var exchange = Exchange.of(line);
+            person.days.computeIfAbsent(line.day(), ignored -> new ArrayList<>()).add(exchange);
+            if (!exchange.tongue.isBlank()) person.tongues.add(exchange.tongue);
+        }
+        // Archive arrives newest first. Keep recent days first but read each conversation in speaking order.
+        for (Entry person : people.values()) {
+            Map<Component, Exchange> latest = new HashMap<>();
+            for (var day : person.days.values()) {
+                for (var exchange : day) latest.putIfAbsent(exchange.question, exchange);
+                java.util.Collections.reverse(day);
+            }
+            for (var part : person.details) {
+                if (part.link == null || part.link.tab != Tab.QUESTS) continue;
+                // A selected favour title is the actual button that elicited its terms.
+                if (part.link.title.getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents)
+                    part.link.context = latest.get(part.link.title);
+            }
         }
         for (int i = 0; i < view.notes().size(); i++) {
             var note = view.notes().get(i);

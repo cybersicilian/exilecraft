@@ -22,13 +22,12 @@ import java.util.Map;
 import java.util.function.Predicate;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.FormattedCharSequence;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.lwjgl.glfw.GLFW;
 
 /** Left leaf for finding a person or task, right leaf for reading, with independent scroll positions. */
 final class DiaryPage {
-    private static final int ROW = 24, LINE = 11;
+    private static final int ROW = 24;
     private static int nextToken;
     private int token, capacity, depth;
     private boolean requested, complete, fresh;
@@ -36,11 +35,7 @@ final class DiaryPage {
     private DiaryIndex index;
     private Tab tab = Tab.QUESTS;
     private final Map<Tab, Directory> directories = new EnumMap<>(Tab.class);
-    private Entry wrapped;
-    private String query;
-    private int width;
-    private final List<Row> detail = new ArrayList<>();
-    private record Row(FormattedCharSequence words, int colour, Entry link) {}
+    private DiaryInk leaf;
 
     private static final class Directory extends ListSearch<Entry> {
         private List<Entry> last, result;
@@ -86,8 +81,7 @@ final class DiaryPage {
         lines.clear();
         requested = complete = false;
         directories.clear();
-        wrapped = null;
-        detail.clear();
+        leaf = null;
     }
 
     void accept(DiarySync.Part part) {
@@ -134,12 +128,22 @@ final class DiaryPage {
             boolean hover = c.mouseX() >= x && c.mouseX() < x + w() && c.mouseY() >= y && c.mouseY() < y + ROW;
             if (selected || hover) c.g().fill(x, y, x + w(), y + ROW - 1, selected ? PAPER_SHADE : 0x18744D23);
             if (selected) c.g().fill(x, y, x + 2, y + ROW - 1, RED_INK);
-            c.text(Component.literal(e.mark), x + 5, y + 3, RED_INK);
-            shortLine(c, e.title, x + 16, y + 2, selected ? RED_INK : INK);
-            shortLine(c, e.subtitle, x + 16, y + 13, FADED);
+            if (tab == Tab.PEOPLE) {
+                DiaryInk.face(c, e, x + 5, y + 3, 16);
+                if (e.mark.equals("!")) DiaryInk.icon(c, "next", x + 17, y + 10, 12);
+            } else DiaryInk.icon(c, DiaryInk.mark(e), x + 6, y + 4, 16);
+            int indent = tab == Tab.PEOPLE ? 31 : 27;
+            if (!e.tongues.isEmpty()) {
+                DiaryInk.icon(c, "language", x + w() - 16, y + 5, 13);
+                if (hover) c.hot().add(x + w() - 18, y, 18, ROW, () -> d.select(e),
+                        List.of(tr("diary.tongues"), Component.literal(String.join(" · ", e.tongues))));
+            }
+            shortLine(c, e.title, x, indent, e.tongues.isEmpty() ? 2 : 19, y + 2, selected ? RED_INK : INK);
+            shortLine(c, e.subtitle, x, indent, e.tongues.isEmpty() ? 2 : 19, y + 13, DiaryInk.MUTED);
             c.g().fill(x, y + ROW - 1, x + w(), y + ROW, LedgerInk.RULE);
             c.hot().add(x, y, w(), ROW, () -> d.select(e), null);
         }
+        DiaryInk.sketch(c, x, y, foot, false);
         d.scroll().arrows(c.g(), c.font(), x + 3, foot, capacity, c.hot());
         c.right(tr("guides.range", from + 1, end, kept.size()).getString(), x + w(), foot, FADED);
         read(c, d, places);
@@ -165,61 +169,46 @@ final class DiaryPage {
         for (Tab t : Tab.values()) {
             Component label = t.label();
             if (tab == t) c.g().fill(x, y, x + cell - 1, y + 14, PAPER_SHADE);
-            c.text(label, x + (cell - c.font().width(label)) / 2, y + 3, tab == t ? RED_INK : INK);
+            int space = cell - c.font().width(label);
+            int pad = space >= 18 ? 14 : 0;
+            int left = x + (space - pad) / 2;
+            if (pad > 0) DiaryInk.icon(c, switch (t) {
+                case QUESTS -> "next";
+                case PEOPLE -> "person";
+                case HISTORY -> "book";
+                case HINTS -> "hint";
+            }, left, y + 1, 12);
+            c.text(label, left + pad, y + 3, tab == t ? RED_INK : INK);
             c.g().fill(x, y + 14, x + cell - 1, y + 15, tab == t ? RED_INK : PAPER_EDGE);
             c.hot().add(x, y, cell, 16, () -> tab = t, null);
             x += cell;
         }
     }
 
-    private static void shortLine(LedgerCtx c, Component text, int x, int y, int colour) {
-        c.text(Component.literal(GuidesPage.fit(c, text.getString(), w() - 18)), x, y, colour);
+    private static void shortLine(LedgerCtx c, Component text, int x, int indent, int room, int y, int colour) {
+        c.text(Component.literal(GuidesPage.fit(c, text.getString(), w() - indent - room)), x + indent, y, colour);
     }
 
     private void read(LedgerCtx c, Directory d, Runnable places) {
         Entry e = d.selected;
         if (e == null) return;
-        int x = c.rx(), foot = c.bottom() - 10, top = c.top() + 21;
-        c.header(e.tab.label(), x);
-        if (wrapped != e || width != w() || !d.typed().equals(query)) {
-            wrapped = e;
-            width = w();
-            query = d.typed();
-            detail.clear();
-            add(c, e.title, RED_INK, null);
-            if (e.tab != Tab.QUESTS) add(c, e.subtitle, FADED, null);
-            Search s = Search.of(query);
-            int match = -1;
-            for (var part : e.details) {
-                if (match < 0 && !s.empty() && s.finds(e.title.getString() + " " + part.heading().getString()
-                        + " " + part.text().getString())) match = detail.size();
-                detail.add(new Row(FormattedCharSequence.EMPTY, INK, null));
-                add(c, part.heading(), FADED, null);
-                add(c, part.link() == null ? part.text() : Component.literal("› ").append(part.text()),
-                        part.link() == null ? INK : RED_INK, part.link());
-            }
+        int x = c.rx(), foot = c.bottom() - 10, top = c.top();
+        depth = Math.max(1, (foot - top - 2) / DiaryInk.LINE);
+        if (leaf == null || !leaf.matches(e, d.typed())) {
+            leaf = new DiaryInk(c, e, d.typed());
             d.scroll(1).home();
-            if (match > 0 && !s.finds(e.title.getString())) d.scroll(1).reveal(match + 1, 1);
+            if (leaf.match() >= depth) d.scroll(1).reveal(Math.max(0, leaf.match() - 2), 1);
         }
-        depth = Math.max(1, (foot - top - 4) / LINE);
-        int from = d.scroll(1).from(detail.size(), depth, x, top, w(), foot - top);
-        for (int i = from, y = top; i < Math.min(detail.size(), from + depth); i++, y += LINE) {
-            Row row = detail.get(i);
-            c.g().drawString(c.font(), row.words, x + 3, y, row.colour, false);
-            if (row.link != null) c.hot().add(x, y - 1, w(), LINE, () -> follow(row.link), null);
-        }
+        int from = d.scroll(1).from(leaf.size(), depth, x, top, w(), foot - top);
+        leaf.draw(c, from, depth, foot, this::follow);
         d.scroll(1).arrows(c.g(), c.font(), x + 3, foot, depth, c.hot());
         if (e.mark.equals("⌖")) {
             c.right(tr("diary.to_places").getString(), x + w(), foot, RED_INK);
             c.hot().add(x + 50, foot - 1, w() - 50, 11, places, null);
-        } else if (detail.size() > depth) {
-            c.right(tr("guides.range", from + 1, Math.min(detail.size(), from + depth), detail.size()).getString(),
+        } else if (leaf.size() > depth) {
+            c.right(tr("guides.range", from + 1, Math.min(leaf.size(), from + depth), leaf.size()).getString(),
                     x + w(), foot, FADED);
         }
-    }
-
-    private void add(LedgerCtx c, Component text, int colour, Entry link) {
-        for (var row : c.font().split(text, w() - 6)) detail.add(new Row(row, colour, link));
     }
 
     private void follow(Entry e) {
@@ -251,12 +240,21 @@ final class DiaryPage {
         return false;
     }
 
+    static Component lastSeen(long day) {
+        var today = CalendarSync.clientToday();
+        if (today.isPresent() && day == today.getAsLong()) return tr("diary.seen_today");
+        if (today.isPresent() && day == today.getAsLong() - 1) return tr("diary.seen_yesterday");
+        return tr("diary.seen", when(day));
+    }
+
     static Component when(long day) {
         if (day == LedgerNotes.UNDATED) return tr("diary.earlier");
         var today = CalendarSync.clientToday();
-        if (today.isPresent() && day == today.getAsLong()) return tr("diary.today", date(day));
-        if (today.isPresent() && day == today.getAsLong() - 1) return tr("diary.yesterday", date(day));
-        return date(day).copy().append(", " + WorldCalendar.reckoning().yearName(WorldCalendar.reckoning().date(day).year()));
+        var d = WorldCalendar.reckoning().date(day);
+        var shortDate = tr("diary.date", Reckoning.ordinal(d.day()), WorldCalendar.reckoning().months().get(d.month()).name());
+        if (today.isPresent() && day == today.getAsLong()) return tr("diary.today", shortDate);
+        if (today.isPresent() && day == today.getAsLong() - 1) return tr("diary.yesterday", shortDate);
+        return shortDate.copy().append(", " + WorldCalendar.reckoning().yearName(WorldCalendar.reckoning().date(day).year()));
     }
 
     static Component date(long day) {

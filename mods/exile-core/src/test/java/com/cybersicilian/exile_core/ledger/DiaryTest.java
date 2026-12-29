@@ -81,4 +81,15 @@ class DiaryTest {
         assertEquals(400, received.size());
         assertEquals(original, received);
     }
+
+    @Test void portraitIsOptionalAndOnlyStoredOnProfiles() {
+        var id = UUID.randomUUID();
+        var face = new CompoundTag();
+        face.putUUID("seed", id);
+        var blank = Component.empty();
+        var profile = new Line(Kind.PERSON, id, 2, blank, blank, blank, blank, face);
+        assertEquals(face, Line.read(profile.save()).portrait());
+        assertNull(Line.read(line(Kind.PERSON, id, 1, "A", "B").save()).portrait());
+        assertNull(Line.read(new Line(Kind.SAID, id, 2, blank, blank, blank, blank, face).save()).portrait());
+    }
 }

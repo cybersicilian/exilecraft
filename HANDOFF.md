@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 06:42 MST, by codex-mcp-client: #3804 #3798 Food UI 681bb15796 separates labels and shows Cal on hover. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 06:43 MST, by codex-mcp-client: #3702 #3798 Illustrated Diary with portraits and grouped conversations. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2026-12-29 · [Diary #3702](docs/dialogue/neighbours.md) #3798** · Saved portraits, recognized languages, day groups and ink sketches. Check scrolling and reload on paired .9.
 
 **2026-12-29 · Interaction lag [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Nearby contents requested with inventory open, search highlights coalesced, Make Now waits for recipe writers. Java 21 targeted compile and three tests passed. Check both inventory hosts, immediate close and cold Catalogue in paired .9.
 
@@ -460,6 +462,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md) · [17:06–18:01 MST](docs/handoff/deltas-2026-12-28-evening.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 06:43 MST** · codex-mcp-client · `h-405fa8` — #3702 #3798 Illustrated Diary with portraits and grouped conversations. **Next:** Check portraits and scrolling in paired .9.
 - **2026-12-29 06:40 MST** · codex-mcp-client · `h-59ea1c` — #3793 Ledger chapter tabs and separate notes and checklist 69a2a200e9. **Next:** Check tabs and notes in the combined client.
 - **2026-12-29 06:40 MST** · codex-mcp-client · `h-84a16c` — #3798 0801508d01 adds a clickable × to spatial cards. **Next:** Check crosshair, chat and two players in paired .9.
 - **2026-12-29 06:29 MST** · codex-mcp-client · `h-f9ed7e` — #3709 stateCodecs trial reduces retained wrappers after use. **Next:** #3798 include landed main in .9, retain opt-ins.

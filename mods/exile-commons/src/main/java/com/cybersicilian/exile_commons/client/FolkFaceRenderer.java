@@ -28,7 +28,9 @@ import net.minecraft.world.level.block.SkullBlock;
  * baked from the look kit as {@link FolkRenderer} bakes the whole body. A look not baked yet shows the plain skin for a
  * frame or two ({@link LookBaker#ready}), so a board of thirty faces bakes over a few frames, not in one stall.
  */
-final class FolkFaceRenderer extends BlockEntityWithoutLevelRenderer {
+@net.neoforged.fml.common.EventBusSubscriber(modid = com.cybersicilian.exile_commons.ExileCommons.MOD_ID,
+        value = net.neoforged.api.distmarker.Dist.CLIENT)
+public final class FolkFaceRenderer extends BlockEntityWithoutLevelRenderer {
     private static final ResourceLocation FALLBACK = ResourceLocation.withDefaultNamespace("textures/entity/player/wide/steve.png");
     /** Faces kept between frames: picking a look is not free, and a board asks for every face every frame. */
     private static final int KEPT = 256;
@@ -36,6 +38,16 @@ final class FolkFaceRenderer extends BlockEntityWithoutLevelRenderer {
     @Nullable private static LookKit keptKit;
     @Nullable private static Looks keptLooks;
     @Nullable private Map<SkullBlock.Type, SkullModelBase> models;
+
+    @net.neoforged.bus.api.SubscribeEvent
+    public static void diary(net.neoforged.fml.event.lifecycle.FMLClientSetupEvent event) {
+        event.enqueueWork(() -> com.cybersicilian.exile_core.ledger.client.DiaryPortrait.register(tag ->
+                FolkFace.CODEC.parse(net.minecraft.nbt.NbtOps.INSTANCE, tag).result()
+                        .<java.util.function.Supplier<ResourceLocation>>map(face -> () -> {
+                            var skin = texture(face);
+                            return FALLBACK.equals(skin) ? null : skin;
+                        }).orElse(null)));
+    }
 
     FolkFaceRenderer() {
         super(Minecraft.getInstance().getBlockEntityRenderDispatcher(), Minecraft.getInstance().getEntityModels());

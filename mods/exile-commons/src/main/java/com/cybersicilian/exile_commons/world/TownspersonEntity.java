@@ -305,6 +305,13 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
         listenUntil = level().getGameTime() + 600;
     }
 
+    @Override public net.minecraft.nbt.CompoundTag diaryPortrait() {
+        var face = com.cybersicilian.exile_commons.look.FolkFace.of(this, isBaby());
+        return com.cybersicilian.exile_commons.look.FolkFace.CODEC.encodeStart(net.minecraft.nbt.NbtOps.INSTANCE, face)
+                .result().filter(net.minecraft.nbt.CompoundTag.class::isInstance)
+                .map(net.minecraft.nbt.CompoundTag.class::cast).orElse(null);
+    }
+
     @Override public Component diaryDescription(net.minecraft.server.level.ServerPlayer player) {
         var description = Component.empty();
         var kin = com.cybersicilian.exile_core.character.CharacterTable.species().get(species());

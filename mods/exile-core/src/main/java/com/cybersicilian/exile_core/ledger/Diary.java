@@ -27,10 +27,16 @@ public final class Diary extends SavedData {
 
     /** Person: name, public description, meeting place. Speech: chosen reply, heard answer.
      * Work: title, objective or receipt, giver, destination or terms. Null person means no known individual. */
-    public record Line(Kind kind, UUID person, long day, Component title, Component body, Component by, Component extra) {
+    public record Line(Kind kind, UUID person, long day, Component title, Component body, Component by, Component extra,
+                       CompoundTag portrait) {
+        public Line(Kind kind, UUID person, long day, Component title, Component body, Component by, Component extra) {
+            this(kind, person, day, title, body, by, extra, null);
+        }
+
         public CompoundTag save() {
             CompoundTag row = new LedgerNotes.Note(kind.name(), day, List.of(title, body, by, extra)).save();
             if (person != null) row.putUUID("who", person);
+            if (kind == Kind.PERSON && portrait != null) row.put("face", portrait);
             return row;
         }
 
@@ -40,7 +46,8 @@ public final class Diary extends SavedData {
             if (a.size() != 4) return null;
             try {
                 return new Line(Kind.valueOf(n.key()), row.hasUUID("who") ? row.getUUID("who") : null,
-                        n.day(), a.get(0), a.get(1), a.get(2), a.get(3));
+                        n.day(), a.get(0), a.get(1), a.get(2), a.get(3),
+                        row.contains("face", Tag.TAG_COMPOUND) ? row.getCompound("face") : null);
             } catch (IllegalArgumentException unknown) {
                 return null;
             }
@@ -84,7 +91,8 @@ public final class Diary extends SavedData {
         Component description = speaker instanceof Talker t ? t.diaryDescription(p) : Component.empty();
         Diary book = get(p);
         UUID reader = Characters.id(p);
-        book.write(reader, new Line(Kind.PERSON, speaker.getUUID(), day, speaker.getName().copy(), description, where, Component.empty()));
+        book.write(reader, new Line(Kind.PERSON, speaker.getUUID(), day, speaker.getName().copy(), description, where, Component.empty(),
+                speaker instanceof Talker t ? t.diaryPortrait() : null));
         book.write(reader, new Line(Kind.SAID, speaker.getUUID(), day, question.copy(), answer.copy(), Component.empty(), Component.empty()));
     }
 

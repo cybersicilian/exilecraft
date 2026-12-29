@@ -1,4 +1,9 @@
 {
+  "exile_core.ledger.diary.seen_today": "Last seen today",
+  "exile_core.ledger.diary.seen_yesterday": "Last seen yesterday",
+  "exile_core.ledger.diary.date": "%1$s of %2$s",
+  "exile_core.ledger.diary.heard": "What I heard",
+  "exile_core.ledger.diary.tongues": "Languages heard",
   "exile_core.ledger.diary.quests": "Quests",
   "exile_core.ledger.diary.people": "People",
   "exile_core.ledger.diary.history": "History",

@@ -44,4 +44,32 @@ class DiaryIndexTest {
         assertSame(quests.getFirst(), people.getLast().details.get(1).link());
         assertSame(index.rows.get(Tab.HISTORY).getFirst(), people.getFirst().details.get(1).link());
     }
+
+    @Test void newestDayFirstButQuestionsBeforeFollowUpsAndOnlyNamedTongues() {
+        var id = UUID.randomUUID();
+        var blank = Component.empty();
+        var title = Component.translatable("job.chalk");
+        var answer = Component.empty().append("A partly heard …").append("\n")
+                .append(Component.translatable("exile_core.tongue.named", "Hedgespeech"));
+        var view = new LedgerView(null, List.of(), List.of(), List.of(), List.of(), null, List.of(), 0, 0, List.of(),
+                null, List.of(), null, null, List.of());
+        var index = new DiaryIndex(view, List.of(
+                new Line(Kind.READY, id, 6, title, Component.literal("Return"), blank, blank),
+                row(Kind.PERSON, id, "Pip", "Fisher"),
+                new Line(Kind.SAID, id, 6, Component.literal("And why?"), Component.literal("Rain."), blank, blank),
+                new Line(Kind.SAID, id, 6, title, answer, blank, blank),
+                new Line(Kind.SAID, id, 4, blank, Component.literal("Hello (not a label)"), blank, blank)));
+        var person = index.rows.get(Tab.PEOPLE).getFirst();
+        var job = index.rows.get(Tab.QUESTS).getFirst();
+        assertEquals(List.of(6L, 4L), List.copyOf(person.days.keySet()));
+        assertEquals(title, person.days.get(6L).getFirst().question());
+        assertEquals("And why?", person.days.get(6L).getLast().question().getString());
+        assertEquals("Hello (not a label)", person.days.get(4L).getFirst().reply().getString());
+        assertEquals(List.of("Hedgespeech"), List.copyOf(person.tongues));
+        assertTrue(person.words().contains("hedgespeech"));
+        assertSame(person, job.contact);
+        assertEquals("A partly heard …", job.context.reply().getString());
+        assertTrue(job.words().contains("partly heard"));
+        assertEquals(3, answer.getSiblings().size());
+    }
 }
