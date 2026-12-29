@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.storage.nearby;
 
+import com.cybersicilian.exile.rules.SkillGains;
+import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile.rules.Pos;
 import com.cybersicilian.exile.rules.Stockpiles;
 import com.cybersicilian.exile_core.ExileCore;
@@ -190,7 +192,8 @@ public final class NearbyStorage {
 
     /** Stacks each loose main-inventory stack whose item nearby storage already holds; returns the items moved. */
     static int deposit(ServerPlayer p) {
-        int reach = reach(p);
+        int base = reach(p);
+        int reach = SkillGains.raised(base, base * ExileSkills.bonus(p, "tidying.quick_stack_range"), 2 * NearbyReach.MAX);
         BlockPos center = p.blockPosition();
         var deposit = ExileServices.stockpiles().depositNear(p.level(), center, reach);
         Map<ResourceLocation, Long> near = deposit.contents();

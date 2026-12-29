@@ -14,8 +14,7 @@
       "stat": "hoarding.coin_sell_hoard",
       "at99": 0.2,
       "text": "coin when you sell from a hoard",
-      "kind": "custom",
-      "pending": "#2421"
+      "kind": "custom"
     }
   ],
   "unlocks": [

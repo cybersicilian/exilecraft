@@ -1,7 +1,9 @@
 package com.cybersicilian.exile_core.skills.passive;
 
+import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.event.NicheActs;
+import com.cybersicilian.exile_core.skills.SkillStats;
 import com.cybersicilian.exile_core.skills.passive.Passive.Kind;
 import com.cybersicilian.exile_core.skills.passive.Passive.Scope;
 import java.util.Map;
@@ -42,6 +44,12 @@ public final class PassiveAttributes {
     }
 
     @SubscribeEvent
+    public static void grave(net.neoforged.neoforge.event.entity.player.PlayerEvent.BreakSpeed e) {
+        if (e.getState().is(com.cybersicilian.exile_core.event.NicheMods.GRAVES))
+            e.setNewSpeed((float) (e.getNewSpeed() * (1 + SkillStats.predicted(e.getEntity(), "undertaking.speed_opening_graves"))));
+    }
+
+    @SubscribeEvent
     public static void onHeld(LivingEquipmentChangeEvent e) {
         if (NicheActs.real(e.getEntity())) refresh((ServerPlayer) e.getEntity());
     }
@@ -58,6 +66,8 @@ public final class PassiveAttributes {
 
     /** Sets every attribute passive on the player (or the mount they ride) to what their levels and state give now. */
     public static void refresh(ServerPlayer p) {
+        SkillStats.PREDICTED.forEach((stat, attr) -> set(p.getAttribute(attr), attr.getId(),
+                ExileSkills.bonus(p, stat), AttributeModifier.Operation.ADD_VALUE));
         for (Passive pv : Passives.of(Kind.ATTRIBUTE)) {
             LivingEntity on = pv.scope() != Scope.MOUNT ? p : p.getVehicle() instanceof LivingEntity m ? m : null;
             Holder<Attribute> a = attribute(pv.attribute());

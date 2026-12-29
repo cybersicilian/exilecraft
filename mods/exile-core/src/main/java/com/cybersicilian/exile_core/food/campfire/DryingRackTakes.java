@@ -72,6 +72,7 @@ public final class DryingRackTakes {
         if (stack.has(ExileFood.STAMP.get()) || FoodTable.INSTANCE.entry(stack.getItem()) == null || !dried(level, stack)) return;
         NicheActs.credit(t.player(), NicheMakes.PRESERVE, BuiltInRegistries.ITEM.getKey(stack.getItem()), 0);
         Cooking.dishCooked(t.player(), stack, level, null);
+        com.cybersicilian.exile_core.food.FoodStacks.preserved(t.player(), stack);
     }
 
     /** Leather fresh off a rack ({@code #exile_core:tanned}) pays its taker Tailoring; returns whether it was leather. */

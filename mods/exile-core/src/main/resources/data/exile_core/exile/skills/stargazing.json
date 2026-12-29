@@ -14,8 +14,7 @@
       "stat": "stargazing.falling_star_chance",
       "at99": 0.5,
       "text": "falling star chance",
-      "kind": "custom",
-      "pending": "#2421"
+      "kind": "custom"
     }
   ],
   "unlocks": [

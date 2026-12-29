@@ -14,8 +14,7 @@
       "stat": "logistics.speed_trains_schedules",
       "at99": 0.2,
       "text": "speed for trains on schedules you wrote",
-      "kind": "custom",
-      "pending": "#2421"
+      "kind": "custom"
     }
   ],
   "unlocks": [

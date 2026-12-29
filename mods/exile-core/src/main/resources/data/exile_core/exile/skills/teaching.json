@@ -14,8 +14,7 @@
       "stat": "teaching.teaching_range",
       "at99": 0.3,
       "text": "teaching range",
-      "kind": "custom",
-      "pending": "#2421"
+      "kind": "custom"
     }
   ],
   "unlocks": [

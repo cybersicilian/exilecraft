@@ -123,8 +123,13 @@ public final class Townsperson {
 
     /** A deed of a player's toward this person: their regard moves, and the {@link Relationship#witness} hears of it. */
     public void feel(UUID player, Relationship.Event event) {
+        feel(player, event, 0);
+    }
+
+    /** Only the actual gift action supplies extra warmth. Other deeds can share its event. */
+    public void feel(UUID player, Relationship.Event event, double extra) {
         relationships.put(player, Relationship.apply(relationship(player), event,
-                Relationship.warmth.applyAsDouble(player), java.util.concurrent.ThreadLocalRandom.current().nextDouble()));
+                Relationship.warmth.applyAsDouble(player) + extra, java.util.concurrent.ThreadLocalRandom.current().nextDouble()));
         Relationship.witness.felt(this, player, event);
     }
 }

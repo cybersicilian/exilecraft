@@ -81,6 +81,26 @@ public final class SkillStats {
     private static final Map<String, DeferredHolder<Attribute, Attribute>> BY_STAT = new LinkedHashMap<>();
     private static final Map<String, DeferredHolder<Attribute, Attribute>> BY_HOOK = new LinkedHashMap<>();
 
+    // Only the player needs these server-computed values for local movement, mining and menu prediction.
+    // They are separate from gear stats so refreshing them can never feed a previous value back in.
+    public static final Map<String, DeferredHolder<Attribute, Attribute>> PREDICTED = Map.of(
+            "helm.boat_ship_speed", predicted("helm"),
+            "undertaking.speed_opening_graves", predicted("undertaking"),
+            "enchanting.shelf_power", predicted("enchanting"),
+            "siegecraft.reload", predicted("siegecraft"));
+
+    private static DeferredHolder<Attribute, Attribute> predicted(String skill) {
+        return ATTRIBUTES.register("skill_effect." + skill, () ->
+                new RangedAttribute("attribute.exile_core.skill_effect." + skill, 0, 0, MOST_STAT).setSyncable(true));
+    }
+
+    public static double predicted(LivingEntity player, String stat) {
+        if (player == null) return 0;
+        if (player instanceof net.minecraft.server.level.ServerPlayer p) return ExileSkills.bonus(p, stat);
+        AttributeInstance a = player.getAttribute(PREDICTED.get(stat));
+        return a == null ? 0 : a.getValue();
+    }
+
     private SkillStats() {}
 
     public static void init(IEventBus modBus) {
@@ -92,6 +112,7 @@ public final class SkillStats {
         }
         ATTRIBUTES.register(modBus);
         modBus.addListener((EntityAttributeModificationEvent e) -> {
+            for (var attr : PREDICTED.values()) e.add(EntityType.PLAYER, attr);
             for (EntityType<? extends LivingEntity> type : e.getTypes()) {
                 for (DeferredHolder<Attribute, Attribute> h : BY_STAT.values()) {
                     if (!e.has(type, h)) e.add(type, h);

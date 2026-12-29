@@ -14,9 +14,8 @@
     {
       "stat": "masonry.stonecutter_output",
       "at99": 0.3,
-      "text": "stonecutter output",
-      "kind": "custom",
-      "pending": "#2421"
+      "text": "extra stairs, slabs or walls from stonecutting",
+      "kind": "custom"
     }
   ],
   "unlocks": [

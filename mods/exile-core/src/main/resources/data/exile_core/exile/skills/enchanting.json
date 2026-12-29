@@ -20,8 +20,7 @@
       "stat": "enchanting.shelf_power",
       "at99": 0.3,
       "text": "shelf power",
-      "kind": "custom",
-      "pending": "#2421"
+      "kind": "custom"
     }
   ],
   "unlocks": [

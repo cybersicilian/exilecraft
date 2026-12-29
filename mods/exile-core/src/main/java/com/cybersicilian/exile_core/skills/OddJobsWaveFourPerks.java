@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.skills;
 
+import com.cybersicilian.exile.rules.SkillGains;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
@@ -146,6 +147,7 @@ public final class OddJobsWaveFourPerks {
             e.setCancellationResult(InteractionResult.SUCCESS);
             int take = Math.min(16, held.getCount());
             if (!p.getAbilities().instabuild) held.shrink(take);
+            garbagePay(p, take);
             ItemStack pay = new ItemStack(take >= 8 ? Items.IRON_NUGGET : Items.GOLD_NUGGET, Math.max(1, take / 4));
             if (!p.getInventory().add(pay)) p.drop(pay, false);
             level.playSound(null, pos, SoundEvents.COMPOSTER_FILL_SUCCESS, SoundSource.BLOCKS, 0.9F, 1.1F);
@@ -410,6 +412,7 @@ public final class OddJobsWaveFourPerks {
                 List<AbstractVillager> nearFolk = level.getEntitiesOfClass(AbstractVillager.class, p.getBoundingBox().inflate(16));
                 if (!nearFolk.isEmpty() && hasComposterNear(level, p.blockPosition())) {
                     data.putLong(GARBAGE_WEEK_KEY, week);
+                    garbagePay(p, 16);
                     ItemStack tip = new ItemStack(Items.GOLD_NUGGET, 4);
                     if (!p.getInventory().add(tip)) p.drop(tip, false);
                     level.playSound(null, p.blockPosition(), SoundEvents.VILLAGER_TRADE, SoundSource.NEUTRAL, 0.8F, 1.0F);
@@ -417,6 +420,12 @@ public final class OddJobsWaveFourPerks {
                 }
             }
         }
+    }
+
+    private static void garbagePay(ServerPlayer p, int pieces) {
+        double bonus = ExileSkills.bonus(p, "waste_management.coin_garbage_requests");
+        if (bonus > 0 && !p.getAbilities().instabuild)
+            com.cybersicilian.exile_core.purse.Purse.add(p, SkillGains.whole(pieces * bonus, p.getRandom().nextDouble()));
     }
 
     /** Triggers the Vision Quest epiphany: Night Vision + golden bearing sparks pointing outward. */

@@ -207,8 +207,8 @@ public class CarvingBlockEntity extends BlockEntity implements ScenePose, WorkPr
             return;
         }
         if (chosen.plainCount() == 0) {
-            stamp(player, part);
             GunForms.stamp(part, "carving", chosen.id());
+            stamp(player, part);
         }
         if (!player.getInventory().add(part)) {
             player.drop(part, false);

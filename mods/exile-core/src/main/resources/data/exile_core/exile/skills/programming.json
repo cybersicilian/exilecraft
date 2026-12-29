@@ -14,9 +14,8 @@
     {
       "stat": "programming.fuel_item_turtles",
       "at99": 0.3,
-      "text": "fuel per item for your turtles",
-      "kind": "custom",
-      "pending": "#2421"
+      "text": "fuel per item for turtles running your programs",
+      "kind": "custom"
     }
   ],
   "unlocks": [

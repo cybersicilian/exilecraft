@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.event;
 
+import com.cybersicilian.exile.rules.SkillGains;
+import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_core.ExileCore;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -50,11 +52,34 @@ public final class NicheMakes {
 
     private static ResourceLocation item(ItemStack s) { return BuiltInRegistries.ITEM.getKey(s.getItem()); }
 
+    public static boolean smoking(Player player) {
+        return player.containerMenu instanceof SmokerMenu || SMOKERS.contains(player.containerMenu.getClass().getName());
+    }
+
     /** From {@code mixin.CraftedByActMixin}: a result taken from a stonecutter (Masonry), a loom (Dyeing) or a smoker (Preserving). */
     public static void craftedBy(ItemStack made, Player player, int amount) {
-        if (player.containerMenu instanceof StonecutterMenu) NicheActs.credit(player, MASONRY, item(made), amount);
+        if (player.containerMenu instanceof StonecutterMenu menu) {
+            // A shift-click has already emptied the slot. Price the selected recipe once per input.
+            int index = menu.getSelectedRecipeIndex();
+            if (player instanceof net.minecraft.server.level.ServerPlayer p && index >= 0 && index < menu.getNumRecipes()) {
+                ItemStack result = menu.getRecipes().get(index).value().getResultItem(p.registryAccess());
+                double yield = ExileSkills.bonus(p, "masonry.stonecutter_output");
+                // Only finished shapes, never interchangeable full blocks that can be cycled for profit.
+                if (yield > 0 && (result.is(net.minecraft.tags.ItemTags.STAIRS) || result.is(net.minecraft.tags.ItemTags.SLABS)
+                        || result.is(net.minecraft.tags.ItemTags.WALLS))) {
+                    int count = SkillGains.whole(result.getCount() * yield, p.getRandom().nextDouble());
+                    if (count > 0) {
+                        ItemStack extra = result.copyWithCount(Math.min(count, result.getMaxStackSize()));
+                        if (!p.getInventory().add(extra)) p.drop(extra, false);
+                    }
+                }
+            }
+            NicheActs.credit(player, MASONRY, item(made), amount);
+        }
         else if (player.containerMenu instanceof LoomMenu) NicheActs.credit(player, DYE, item(made), 0);
-        else if (player.containerMenu instanceof SmokerMenu || SMOKERS.contains(player.containerMenu.getClass().getName())) {
+        else if (smoking(player) && amount > 0) {
+            if (player instanceof net.minecraft.server.level.ServerPlayer p)
+                com.cybersicilian.exile_core.food.FoodStacks.preserved(p, made);
             NicheActs.credit(player, PRESERVE, item(made), amount);
         }
     }

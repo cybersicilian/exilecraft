@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_tinkers.gunsmith;
 
+import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile.rules.gunsmithing.GunForm;
 import com.cybersicilian.exile.rules.gunsmithing.GunForm.Effect;
 import com.cybersicilian.exile_tinkers.ExileTinkers;
@@ -91,6 +92,11 @@ public final class GunForms extends SimpleJsonResourceReloadListener {
     public static Optional<Spec> of(ItemStack part) {
         ResourceLocation id = part.get(Gunsmith.GUN_FORM.get());
         return id == null ? Optional.empty() : byId(id);
+    }
+
+    /** Bonus grades for hand-made gun parts only. The maker still faces the ordinary quality caps. */
+    public static double grades(net.minecraft.server.level.ServerPlayer maker, ItemStack part) {
+        return of(part).isEmpty() ? 0 : ExileSkills.bonus(maker, "gunsmithing.quality");
     }
 
     /** Marks a part just made by a row ({@code "forging"} or {@code "carving"}) with that row's form, if it has one. */

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_commons.world;
 
+import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_commons.ExileCommons;
 import com.cybersicilian.exile_core.event.NicheActs;
 import java.util.List;
@@ -36,7 +37,7 @@ public final class Overhearing {
     public static boolean overhear(ServerPlayer p) {
         if (p.isSleeping() || p.isSpectator()) return false;
         List<TownspersonEntity> near = p.serverLevel().getEntitiesOfClass(TownspersonEntity.class,
-                p.getBoundingBox().inflate(REACH), Overhearing::chatting);
+                p.getBoundingBox().inflate(REACH * (1 + ExileSkills.bonus(p, "gossip.rumour_range"))), Overhearing::chatting);
         for (int i = 0; i < near.size(); i++) {
             for (int j = i + 1; j < near.size(); j++) {
                 TownspersonEntity a = near.get(i), b = near.get(j);

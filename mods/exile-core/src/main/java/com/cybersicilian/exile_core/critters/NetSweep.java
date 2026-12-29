@@ -23,7 +23,13 @@ public final class NetSweep {
 
     /** After {@code first} was netted: the rest of the arc, into spare nets. */
     static void sweep(Player player, LivingEntity first) {
-        if (!(player instanceof ServerPlayer p) || !ExileSkills.has(p, PERK) || !NicheActs.real(p)) return;
+        if (!(player instanceof ServerPlayer p) || !NicheActs.real(p)) return;
+        boolean sweep = ExileSkills.has(p, PERK);
+        // A normal catch already succeeds. Roll once for another real critter, never a copy.
+        if (!sweep) {
+            double chance = ExileSkills.bonus(p, "foraging.net_catch");
+            if (chance <= 0 || p.getRandom().nextDouble() >= chance) return;
+        }
         Vec3 eye = p.getEyePosition(), ahead = p.getLookAngle().multiply(1, 0, 1).normalize();
         for (LivingEntity c : p.level().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(ARC_REACH),
                 c -> c != first && CritterNet.catchable(p, c))) {
@@ -37,6 +43,7 @@ public final class NetSweep {
             if (full.isEmpty()) continue;
             nets.shrink(1);
             if (!p.getInventory().add(full)) p.drop(full, false);
+            if (!sweep) return;
         }
     }
 

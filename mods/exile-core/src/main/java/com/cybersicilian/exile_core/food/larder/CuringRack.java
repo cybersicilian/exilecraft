@@ -217,6 +217,7 @@ public final class CuringRack {
             int flavoured = Cooking.withFlavor(Cooking.rollGrade(cook), java.util.List.of(cut));   // a savoury or spiced cut (#3032)
             int grade = Math.min(ExileFood.CFG.maxGrade(), flavoured + aged);
             Cooking.dishCooked(cook, cut, level, null, grade, Cooking.baseLevel(cook));
+            com.cybersicilian.exile_core.food.FoodStacks.preserved(cook, cut);
             NicheActs.credit(cook, NicheMakes.PRESERVE, BuiltInRegistries.ITEM.getKey(cut.getItem()), 0);
             com.cybersicilian.exile_core.hints.ExileHints.fire(cook, "exile_core:cured", cut);   // Kitchen's The larder
         }
@@ -235,6 +236,7 @@ public final class CuringRack {
         int grade = Math.min(ExileFood.CFG.maxGrade(), (s == null ? 0 : s.grade()) + aged);
         if (s == null) FoodStacks.stampCooked(wheel, level, grade, 0);
         else wheel.set(ExileFood.STAMP.get(), new FoodStamp(s.batchDay(), grade, s.cookLevel(), s.freshDays(), s.rotDays(), s.rots()));
+        com.cybersicilian.exile_core.food.FoodStacks.preserved(cook, wheel);
         NicheActs.credit(cook, NicheMakes.PRESERVE, BuiltInRegistries.ITEM.getKey(wheel.getItem()), 0);
         return wheel;
     }

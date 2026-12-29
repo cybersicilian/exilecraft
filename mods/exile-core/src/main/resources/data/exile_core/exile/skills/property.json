@@ -13,9 +13,8 @@
     {
       "stat": "property.rent",
       "at99": 0.3,
-      "text": "rent",
-      "kind": "custom",
-      "pending": "#2421"
+      "text": "rent on a new tenancy",
+      "kind": "custom"
     }
   ],
   "unlocks": [

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_commons.world;
 
+import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.hints.ExileHints;
 import com.cybersicilian.exile_core.alchemy.SenseVerbs;
@@ -197,8 +198,31 @@ public final class TownShop {
         if (stall.offers().isEmpty() && (p == keeper || hawks(s, p))) {
             basket(stall, s, p, markup, exact, p == keeper);
         }
+        if (customer instanceof ServerPlayer seller) priceHoard(stall, seller, s.market.treasury(), exact);
         check(level, town, stall);
         return stall;
+    }
+
+    /** Requote the displayed offer and its matching debit together, within the town's means. */
+    private static void priceHoard(Stall stall, ServerPlayer seller, long funds, boolean exact) {
+        double extra = ExileSkills.bonus(seller, "hoarding.coin_sell_hoard");
+        if (extra <= 0) return;
+        for (int i = 0; i < stall.offers().size(); i++) {
+            MerchantOffer offer = stall.offers().get(i);
+            ShopLots.Lot lot = stall.lots().get(offer);
+            if (lot == null || lot.side() != ShopLots.Side.BUYS) continue;
+            Item item = offer.getBaseCostA().getItem();
+            if (!com.cybersicilian.exile_core.house.HomeCollections.stockpiled(seller,
+                    net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item))) continue;
+            long pay = ShopLots.payout(Math.round(lot.copper() * (1 + extra)), exact).value();
+            if (pay <= lot.copper() || pay > funds) continue;
+            var priced = new ShopLots.Lot(lot.side(), lot.commodity(), lot.units(), pay,
+                    (int) Math.min(lot.uses(), funds / pay));
+            MerchantOffer replacement = offerFor(priced, item);
+            stall.offers().set(i, replacement);
+            stall.lots().remove(offer);
+            stall.lots().put(replacement, priced);
+        }
     }
 
     /** Units of one good a basket holds, and the kinds of goods in it. */
@@ -529,9 +553,13 @@ public final class TownShop {
      * by their warmth like any good deed, and word of it goes round as a trade ({@link Relationship#witness}).
      */
     public static void credit(Townsperson p, UUID who, long copper, boolean donated) {
+        credit(p, who, copper, donated, 0);
+    }
+
+    private static void credit(Townsperson p, UUID who, long copper, boolean donated, double gift) {
         int delta = Math.max(Relationship.Event.TRADE.delta,
                 Regard.traded(copper, donated, java.util.concurrent.ThreadLocalRandom.current().nextDouble()));
-        p.relationships.put(who, Regard.move(p.relationship(who), delta, Relationship.warmth.applyAsDouble(who),
+        p.relationships.put(who, Regard.move(p.relationship(who), delta, Relationship.warmth.applyAsDouble(who) + gift,
                 java.util.concurrent.ThreadLocalRandom.current().nextDouble()));
         Relationship.witness.felt(p, who, Relationship.Event.TRADE);
     }
@@ -569,7 +597,8 @@ public final class TownShop {
                 ItemStack left = TownStock.put(p.serverLevel(), e.getKey(), stack.copy(), false);
                 stack.setCount(left.getCount());
                 if (left.getCount() < before) {
-                    credit(e.getValue(), Characters.id(p), worth * (before - left.getCount()) / before, true);
+                    credit(e.getValue(), Characters.id(p), worth * (before - left.getCount()) / before, true,
+                            ExileSkills.bonus(p, "gift_giving.liking_gifts"));
                     SettlementData.get(p.server).setDirty();
                 }
             });

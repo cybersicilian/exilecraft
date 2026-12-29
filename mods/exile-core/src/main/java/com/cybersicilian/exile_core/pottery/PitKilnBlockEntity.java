@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.pottery;
 
+import com.cybersicilian.exile.rules.SkillGains;
+import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_core.part.Waits;
 import com.cybersicilian.exile_core.anim.Beats;
 import com.cybersicilian.exile_core.anim.WorkBeat;
@@ -266,7 +268,8 @@ public class PitKilnBlockEntity extends BlockEntity implements Workable.Station,
             PotteryTables.Firing f = KilnRecipes.firing(level, s, false);
             if (f != null) ticks = Math.max(ticks, f.ticks());
         }
-        burnTotal = ticks > 0 ? ticks : DEFAULT_TICKS;
+        burnTotal = SkillGains.faster(ticks > 0 ? ticks : DEFAULT_TICKS,
+                ExileSkills.bonus(who.asPlayer().orElse(null), "pottery.kiln_speed"));
         burnLeft = burnTotal;
         level.playSound(null, worldPosition, SoundEvents.FLINTANDSTEEL_USE, SoundSource.BLOCKS, 1f, 1f);
         setStage(BURNING, true);

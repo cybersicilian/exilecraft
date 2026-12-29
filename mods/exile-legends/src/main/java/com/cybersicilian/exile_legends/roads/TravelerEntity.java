@@ -60,6 +60,7 @@ public class TravelerEntity extends AbstractVillager implements Wearer {
             SynchedEntityData.defineId(TravelerEntity.class, EntityDataSerializers.STRING);
 
     @Nullable
+    double escortSpeed; // refreshed only while a real escort walks alongside
     private UUID travelerId;
     /** The story's key for someone cast ({@code figure:<person>}, a scene's actor); null for a traveler. */
     @Nullable private String actor;
@@ -383,7 +384,7 @@ public class TravelerEntity extends AbstractVillager implements Wearer {
         public void start() {
             double[] p = ahead(16);
             int y = level().getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (int) Math.floor(p[0]), (int) Math.floor(p[1]));
-            getNavigation().moveTo(p[0], y, p[1], 0.6);
+            getNavigation().moveTo(p[0], y, p[1], 0.6 * (1 + escortSpeed));
         }
     }
 }

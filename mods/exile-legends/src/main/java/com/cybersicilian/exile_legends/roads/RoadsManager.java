@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_legends.roads;
 
+import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_commons.economy.Coins;
@@ -304,9 +305,13 @@ public final class RoadsManager {
             Entity walker = walkerId == null ? null : level.getEntity(walkerId);
             if (walker instanceof TravelerEntity w && w.isAlive()) {
                 t.syncTo(t.fractionAt(w.getX(), w.getZ()), now);
+                double pace = 0;
                 for (Player p : level.players()) {
-                    if (!p.isSpectator() && p.distanceToSqr(w) <= COMPANY_RANGE * COMPANY_RANGE) t.walkedWith(Characters.id(p), CHECK_SECONDS);
+                    if (p.isSpectator() || p.distanceToSqr(w) > COMPANY_RANGE * COMPANY_RANGE) continue;
+                    t.walkedWith(Characters.id(p), CHECK_SECONDS);
+                    pace = Math.max(pace, ExileSkills.bonus(p, "caravaneering.caravan_speed_travel"));
                 }
+                w.escortSpeed = pace;
                 dirty = true;
                 if (t.progress(now) >= 0.98 || !t.isStay() && Math.hypot(w.getX() - t.toX, w.getZ() - t.toZ) < 6) {
                     takeAway(level, t.id, w);

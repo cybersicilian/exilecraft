@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.pottery;
 
+import com.cybersicilian.exile.rules.SkillGains;
+import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_core.anim.Beats;
 import com.cybersicilian.exile_core.anim.WorkBeat;
 import static com.cybersicilian.exile_core.pottery.KilnHatchBlock.FACING;
@@ -278,7 +280,8 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
             status(who);
             return false;
         }
-        burnTotal = firingTicks(pieces);
+        burnTotal = SkillGains.faster(firingTicks(pieces),
+                ExileSkills.bonus(who.asPlayer().orElse(null), "pottery.kiln_speed"));
         burnLeft = burnTotal;
         setLit(true);
         if (level != null) level.playSound(null, worldPosition, SoundEvents.FLINTANDSTEEL_USE, SoundSource.BLOCKS, 1f, 1f);

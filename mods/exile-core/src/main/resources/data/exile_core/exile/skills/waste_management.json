@@ -13,9 +13,8 @@
     {
       "stat": "waste_management.coin_garbage_requests",
       "at99": 0.5,
-      "text": "coin from garbage requests",
-      "kind": "custom",
-      "pending": "#2421"
+      "text": "extra pay for Landlord and Garbage Day",
+      "kind": "custom"
     }
   ],
   "unlocks": [

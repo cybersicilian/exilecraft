@@ -14,8 +14,7 @@
       "stat": "photography.shots_film_roll",
       "at99": 0.3,
       "text": "shots per film roll",
-      "kind": "custom",
-      "pending": "#2421"
+      "kind": "custom"
     }
   ],
   "unlocks": [

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.food;
 
+import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile.rules.Cuisine;
 import com.cybersicilian.exile.rules.Food;
@@ -89,7 +90,10 @@ public final class FoodEvents {
         int grade = stamp == null ? 0 : stamp.grade();
 
         PlayerData data = ExileXp.of(player);
-        data.calories().eat(food.calories());
+        var host = com.cybersicilian.exile_core.event.NicheActs.homeOwnerAt(player.level(), player.blockPosition())
+                .filter(id -> !Characters.account(player.server, id).equals(player.getUUID()))
+                .map(id -> Characters.awake(player.server, id)).orElse(null);
+        data.calories().eat(food.calories() * (1 + ExileSkills.bonus(host, "hosting.calories_guests_eating")));
         com.cybersicilian.exile_core.skills.SocialUnlocks.sharedPlate(player, food.calories());   // Social 45 (#2104)
         // tastes by species (#1791): a relished food counts for a little more in the stomach, a disliked one for less
         Tastes.Taste taste = CookingPerks.seasoned(eaten)

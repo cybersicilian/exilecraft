@@ -107,7 +107,9 @@ public final class Houses {
      * ({@code construction.furniture_value}, up to +20% at 99), so a builder's furniture counts for more.
      */
     static void setScore(ServerPlayer owner, double score) {
-        ExileXp.of(owner).setHouseScore(score * (1.0 + ExileSkills.bonus(owner, "construction.furniture_value")));
+        int displays = com.cybersicilian.exile_core.event.NicheActs.memo(owner).getInt("displayKinds");
+        double exhibitBonus = Math.min(score, displays) * ExileSkills.bonus(owner, "curating.home_score_displays");
+        ExileXp.of(owner).setHouseScore(score * (1.0 + ExileSkills.bonus(owner, "construction.furniture_value")) + exhibitBonus);
     }
 
     // ---- Scanning ----------------------------------------------------------------------------------------------
@@ -221,6 +223,9 @@ public final class Houses {
         h.settleAtMs = System.currentTimeMillis() + SETTLE_AFTER_MS;
         data.setDirty();
         LAST_SCAN.put(Characters.id(player), System.currentTimeMillis());
+        var state = com.cybersicilian.exile_core.event.NicheActs.memo(player);
+        state.remove("displayKinds");
+        state.remove("hoardGoods");
         setScore(player, h.score);
         Ledger.syncHud(player, false);
         if (s.house().valid()) {
@@ -316,6 +321,7 @@ public final class Houses {
             h.settleAtMs = Math.max(h.settleAtMs, now + PENDING_RECHECK_MS);
         }
         if (owner == null) return;
+        if (h.found()) HomeCollections.review(owner, level, h);
         setScore(owner, h.score);
         for (HouseData.Room r : h.rooms) {   // a typed room, every scan (state, not an event: never count it)
             if (!r.source().equals("pending")) ExileHints.fire(owner, "exile_core:room", r.type());
@@ -323,7 +329,6 @@ public final class Houses {
         // a home, by its dimension: above_the_sky/moon_home matches rocketnautics:moon (#3228, #1075)
         if (h.found()) ExileHints.fire(owner, "exile_core:home", h.dimension);
         Ledger.syncHud(owner, false);
-        if (h.found()) HomeCollections.review(owner, level, h);   // Hoarding, Curating
         if (!byChange || h.changedAt == null) return;
         BlockPos at = h.changedAt;
         h.changedAt = null;

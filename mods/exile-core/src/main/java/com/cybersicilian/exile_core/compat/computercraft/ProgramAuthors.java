@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.compat.computercraft;
 
+import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.event.NicheMods;
@@ -28,6 +29,14 @@ public final class ProgramAuthors extends SavedData {
 
     /** {@code author} is a character id ({@link Characters#id}); data from before characters holds the account's. */
     record Entry(UUID author, long paidDay) {}
+
+    // Runtime attribution only. A new server session needs a new run of an authored program.
+    private final Map<Integer, UUID> lastRun = new HashMap<>();
+
+    public static double fuelBonus(MinecraftServer server, int computer) {
+        UUID writer = get(server).lastRun.get(computer);
+        return writer == null ? 0 : ExileSkills.bonus(Characters.awake(server, writer), "programming.fuel_item_turtles");
+    }
 
     private final Map<Integer, LinkedHashMap<String, Entry>> computers = new HashMap<>();
 
@@ -73,7 +82,9 @@ public final class ProgramAuthors extends SavedData {
         Map<String, Entry> files = data.computers.get(computer);
         Entry e = files == null ? null : files.get(norm(path));
         long day = server.overworld().getDayTime() / 24000L;
-        if (e == null || e.paidDay() == day) return;
+        if (e == null) { data.lastRun.remove(computer); return; }
+        data.lastRun.put(computer, e.author());
+        if (e.paidDay() == day) return;
         var author = Characters.awake(server, e.author());
         if (author == null) return;
         files.put(norm(path), new Entry(e.author(), day));

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.food;
 
+import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile.rules.Food;
 import com.cybersicilian.exile.rules.Spoilage;
 import com.cybersicilian.exile.rules.world.Contamination;
@@ -67,6 +68,26 @@ public final class FoodStacks {
 
     /** Each batch uses one treatment. Curing and pickling take precedence over smoke and salt. */
     public static Spoilage.Shelf shelf(ItemStack stack, Food f) {
+        Spoilage.Shelf base = baseShelf(stack, f);
+        CustomData data = stack.get(DataComponents.CUSTOM_DATA);
+        if (data == null || !data.contains("exile_preserved")) return base;
+        double reduction = Math.clamp(data.copyTag().getDouble("exile_preserved"), 0, 0.95);
+        return base.times(1 / (1 - reduction));
+    }
+
+    /** Preserve the age already spent, and keep the bonus through storage and table reloads. */
+    public static void preserved(net.minecraft.server.level.ServerPlayer maker, ItemStack stack) {
+        if (maker == null || stack.isEmpty()) return;
+        double reduction = ExileSkills.bonus(maker, "preserving.spoilage_food_preserved");
+        Food food = food(stack);
+        if (reduction <= 0 || food == null || shelf(stack, food).neverSpoils()) return;
+        CustomData.update(DataComponents.CUSTOM_DATA, stack, t ->
+                t.putDouble("exile_preserved", Math.max(t.getDouble("exile_preserved"), reduction)));
+        FoodStamp old = stack.get(ExileFood.STAMP.get());
+        if (old != null) stack.set(ExileFood.STAMP.get(), old.afterSmoking(shelf(stack, food), today(maker.level())));
+    }
+
+    private static Spoilage.Shelf baseShelf(ItemStack stack, Food f) {
         if (com.cybersicilian.exile_core.skills.FieldCraft.sealed(stack)) return Spoilage.Shelf.NEVER;
         Spoilage.Shelf s = shelf(f);
         if (s.rots() && stack.has(ExileFood.CURED.get()))
@@ -81,7 +102,8 @@ public final class FoodStacks {
     /** Stamps a dish just made: today's batch day, the cook's grade and Cooking level. */
     public static ItemStack stampCooked(ItemStack stack, Level level, int grade, int cookLevel) {
         Food f = food(stack);
-        Spoilage.Shelf shelf = shelf(f);
+        CustomData data = stack.get(DataComponents.CUSTOM_DATA);
+        Spoilage.Shelf shelf = data != null && data.contains("exile_preserved") ? shelf(stack, f) : shelf(f);
         stack.set(ExileFood.STAMP.get(), FoodStamp.of(today(level), grade, cookLevel, shelf));
         return stack;
     }

@@ -13,9 +13,8 @@
     {
       "stat": "helm.boat_ship_speed",
       "at99": 0.2,
-      "text": "boat and ship speed",
-      "kind": "custom",
-      "pending": "#2421"
+      "text": "forward rowing speed",
+      "kind": "custom"
     }
   ],
   "unlocks": [

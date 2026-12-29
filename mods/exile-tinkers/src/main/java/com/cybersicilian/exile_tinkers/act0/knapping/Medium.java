@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_tinkers.act0.knapping;
 
+import com.cybersicilian.exile.rules.SkillGains;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.forging.ForgeQuality;
 import com.cybersicilian.exile.rules.knapping.CarveGrid;
@@ -74,6 +75,9 @@ public enum Medium {
         boolean masterwork = clean && nicks == 0 && ExileSkills.level(player, skill) >= Smith.MASTERWORK_LEVEL
                 && player.getRandom().nextDouble() < Smith.MASTERWORK_CHANCE;
         ForgeQuality grade = CarveGrid.grade(nicks, clean, masterwork);
+        double bonus = com.cybersicilian.exile_tinkers.gunsmith.GunForms.grades(player, part);
+        if (bonus >= 1 && !masterwork) grade = ForgeQuality.values()[SkillGains.raised(
+                grade.ordinal(), Math.floor(bonus), ForgeQuality.SUPERIOR.ordinal())];
         int hash = material.indexOf('#');
         ResourceLocation base = ResourceLocation.parse(hash < 0 ? material : material.substring(0, hash));
         part.set(Forge.FORGED.get(), Forged.byHand(grade, Characters.name(player), base, craft));

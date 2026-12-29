@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.event;
 
+import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_core.skills.passive.OddJobs;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.ExileCore;
@@ -478,13 +479,14 @@ public final class NicheActs {
 
     /**
      * Teaching: called by {@link ExileXp#award} when {@code learner} gains XP in {@code skill}. Every other player within
-     * 8 blocks at least ten levels higher in it trains Teaching (once per 30 seconds each). The learner gets nothing.
+     * 8 blocks (plus their Teaching range) at least ten levels higher in it trains Teaching (once per 30 seconds each). The learner gets nothing.
      */
     public static void taught(ServerPlayer learner, Skill skill) {
         if ("teaching".equals(skill.id()) || learner.level().players().size() < 2) return;
         int theirs = ExileXp.of(learner).level(skill);
         for (Player other : learner.level().players()) {
-            if (other == learner || !real(other) || other.distanceTo(learner) > TEACH_RANGE) continue;
+            if (other == learner || !real(other) || other.distanceTo(learner) > TEACH_RANGE
+                    * (1 + ExileSkills.bonus(other, "teaching.teaching_range"))) continue;
             if (ExileXp.of((ServerPlayer) other).level(skill) >= theirs + TEACH_GAP && rationed(other, "teach", TEACH_GAP_TICKS)) {
                 pay(other, TEACH, null, 0);
             }

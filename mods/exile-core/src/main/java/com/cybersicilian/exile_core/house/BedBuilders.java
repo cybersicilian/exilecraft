@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.house;
 
+import com.cybersicilian.exile.rules.SkillGains;
+import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.event.NicheActs;
 import java.util.HashMap;
@@ -91,8 +93,13 @@ public final class BedBuilders extends SavedData {
     public static void movedIn(ServerLevel level, BlockPos bed, Entity tenant) {
         if (tenant instanceof Player) return;
         builder(level, bed).ifPresent(by -> {
-            Player builder = Characters.awake(level.getServer(), by);
+            var builder = Characters.awake(level.getServer(), by);
             if (builder != null && NicheActs.rationed(tenant, "moved_in", TENANT_GAP)) {
+                // The tenant's move-in is worth ten copper for calculating the premium.
+                // Only the earned share is paid, once per tenant per day, without touching the town treasury.
+                double rent = ExileSkills.bonus(builder, "property.rent");
+                if (rent > 0) com.cybersicilian.exile_core.purse.Purse.add(builder,
+                        SkillGains.whole(10 * rent, builder.getRandom().nextDouble()));
                 NicheActs.credit(builder, NicheActs.PROPERTY, null, 0);
             }
         });

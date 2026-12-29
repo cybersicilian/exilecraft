@@ -14,8 +14,7 @@
       "stat": "pottery.kiln_speed",
       "at99": 0.3,
       "text": "kiln speed",
-      "kind": "custom",
-      "pending": "#2421"
+      "kind": "custom"
     }
   ],
   "unlocks": [

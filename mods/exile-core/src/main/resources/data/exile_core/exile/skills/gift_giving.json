@@ -13,9 +13,8 @@
     {
       "stat": "gift_giving.liking_gifts",
       "at99": 0.5,
-      "text": "liking from gifts",
-      "kind": "custom",
-      "pending": "#2421"
+      "text": "friendship from gifts to townsfolk",
+      "kind": "custom"
     }
   ],
   "unlocks": [

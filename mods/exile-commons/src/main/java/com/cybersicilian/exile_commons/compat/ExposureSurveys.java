@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_commons.compat;
 
+import com.cybersicilian.exile.rules.SkillGains;
+import com.cybersicilian.exile_core.skills.ExileSkills;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.core.registries.BuiltInRegistries;
 import java.util.Set;
@@ -72,6 +74,19 @@ public final class ExposureSurveys {
     /** Photography (#1000): each mob kind, biome and structure in a frame, paid the first time it's shot. */
     private static void subjects(FrameAddedEvent e) {
         if (!(e.getCameraHolderEntity() instanceof ServerPlayer p) || p instanceof FakePlayer) return;
+        // Exposure has committed the first frame. Size this roll once, so swapping cameras cannot compound it.
+        var slot = io.github.mortuusars.exposure.world.item.camera.Attachment.FILM;
+        ItemStack film = slot.get(e.getCamera()).getCopy();
+        if (film.getItem() instanceof io.github.mortuusars.exposure.world.item.FilmItem roll
+                && roll.getStoredFramesCount(film) == 1) {
+            int base = roll.getMaxFrameCount(film);
+            double extra = ExileSkills.bonus(p, "photography.shots_film_roll");
+            int frames = SkillGains.raised(base, base * extra, 256);
+            if (frames > base) {
+                film.set(Exposure.DataComponents.FILM_FRAME_COUNT, frames);
+                slot.set(e.getCamera(), film);
+            }
+        }
         ServerLevel level = p.serverLevel();
         BlockPos at = p.blockPosition();
         Set<String> seen = new LinkedHashSet<>();

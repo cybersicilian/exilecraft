@@ -19,9 +19,8 @@
     {
       "stat": "foraging.net_catch",
       "at99": 0.3,
-      "text": "net catch chance",
-      "kind": "custom",
-      "pending": "#2421"
+      "text": "chance to catch a second creature with a spare net",
+      "kind": "custom"
     }
   ],
   "unlocks": [

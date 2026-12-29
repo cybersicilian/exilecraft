@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.world.capture;
 
+import com.cybersicilian.exile.rules.SkillGains;
 import com.cybersicilian.exile.rules.RoomClimate;
 import com.cybersicilian.exile.rules.WaterCapture;
 import com.cybersicilian.exile_core.keep.KeepsState;
@@ -37,6 +38,13 @@ public final class CaptureBlockEntity extends BlockEntity {
     private final CaptureKind kind;
     private final FluidTank tank;
     private double rainRemainder;
+    private int pumpMb = PUMP_MB;
+
+    /** Size the pump once when built. The aquifer still pays for every mB. */
+    void pumpRate(double bonus) {
+        pumpMb = SkillGains.raised(PUMP_MB, PUMP_MB * bonus, tank.getCapacity());
+        setChanged();
+    }
     private long lastDay = -1;
 
     public CaptureBlockEntity(BlockPos pos, BlockState state) {
@@ -128,7 +136,7 @@ public final class CaptureBlockEntity extends BlockEntity {
         if (room <= 0) return;
         int recharge = Catch.recharge(level, worldPosition);
         add(AquiferData.get(level).draw(AquiferData.region(new ChunkPos(worldPosition)), Catch.today(level), recharge,
-                Math.min(room, PUMP_MB)));
+                Math.min(room, pumpMb)));
     }
 
     /** What the aquifer under a well holds now, mB. */
@@ -142,6 +150,7 @@ public final class CaptureBlockEntity extends BlockEntity {
         super.saveAdditional(tag, registries);
         tag.putInt("mb", tank.getFluidAmount());
         tag.putDouble("rain", rainRemainder);
+        if (pumpMb != PUMP_MB) tag.putInt("PumpMb", pumpMb);
         tag.putLong("day", lastDay);
     }
 
@@ -151,6 +160,7 @@ public final class CaptureBlockEntity extends BlockEntity {
         int mb = tag.getInt("mb");
         tank.setFluid(mb > 0 ? new FluidStack(Fluids.WATER, Math.min(mb, tank.getCapacity())) : FluidStack.EMPTY);
         rainRemainder = tag.getDouble("rain");
+        pumpMb = Math.clamp(tag.getInt("PumpMb"), PUMP_MB, tank.getCapacity());
         lastDay = tag.contains("day") ? tag.getLong("day") : -1;
     }
 }

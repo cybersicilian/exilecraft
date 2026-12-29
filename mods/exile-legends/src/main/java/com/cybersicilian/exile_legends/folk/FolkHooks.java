@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_legends.folk;
 
+import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile.rules.realm.calc.SiteNames;
 import com.cybersicilian.exile.rules.realm.model.Ids.LandId;
 import com.cybersicilian.exile.rules.realm.model.Site;
@@ -326,7 +327,9 @@ public final class FolkHooks implements TownEvents.Listener {
         if (!stack.isEmpty() && (likes(f, stack) || com.cybersicilian.exile_legends.calendar.HarvestHome.giftable(server, found.get().town(), stack))) {
             Component what = stack.getHoverName();
             if (FolkRules.gift(f, me, what.getString(), day)) {
-                p.feel(me, Relationship.Event.LIKED_GIFT);
+                p.feel(me, Relationship.Event.LIKED_GIFT, ExileSkills.bonus(player, "gift_giving.liking_gifts"));
+                com.cybersicilian.exile_core.event.NicheActs.credit(player,
+                        com.cybersicilian.exile_core.event.NicheActs.GIFT, null, 0);
                 if (!player.getAbilities().instabuild) stack.shrink(1);
                 if (!BreakHooks.headOff(server, found.get().town(), f, Breaks.How.GIFT, player, target, day)) {
                     Cue.say(target, Component.translatable("exile_legends.folk.gift_thanks", what));

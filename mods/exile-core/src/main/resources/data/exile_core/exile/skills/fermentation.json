@@ -15,8 +15,7 @@
       "stat": "fermentation.keg_speed",
       "at99": 0.3,
       "text": "keg speed",
-      "kind": "custom",
-      "pending": "#2421"
+      "kind": "custom"
     }
   ],
   "unlocks": [

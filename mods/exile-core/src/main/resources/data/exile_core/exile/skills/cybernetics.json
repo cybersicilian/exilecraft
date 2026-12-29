@@ -15,8 +15,7 @@
       "stat": "cybernetics.implant_strength_floor",
       "at99": 0.2,
       "text": "implant strength at the floor",
-      "kind": "custom",
-      "pending": "#2421"
+      "kind": "custom"
     }
   ],
   "unlocks": [

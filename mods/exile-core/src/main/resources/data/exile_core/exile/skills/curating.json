@@ -14,8 +14,7 @@
       "stat": "curating.home_score_displays",
       "at99": 0.3,
       "text": "home score from displays",
-      "kind": "custom",
-      "pending": "#2421"
+      "kind": "custom"
     }
   ],
   "unlocks": [

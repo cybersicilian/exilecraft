@@ -57,6 +57,11 @@ public final class HomeCollections {
 
     /** Hoarding: the biggest single stock, as a doubling step past 64; pays a step never reached before. */
     public static void hoard(ServerPlayer owner, Map<ResourceLocation, Long> contents) {
+        var hoards = new CompoundTag();
+        contents.forEach((item, count) -> {
+            if (count >= HOARD_FROM) hoards.putBoolean(item.toString(), true);
+        });
+        NicheActs.memo(owner).put("hoardGoods", hoards);
         long most = contents.values().stream().mapToLong(Long::longValue).max().orElse(0);
         if (most < HOARD_FROM) return;
         int step = 63 - Long.numberOfLeadingZeros(most / HOARD_FROM);   // 64 -> 0, 128 -> 1, 256 -> 2, ...
@@ -65,6 +70,12 @@ public final class HomeCollections {
         if (step <= best) return;
         memo.putInt(BEST, step);
         NicheActs.credit(owner, NicheActs.HOARD, null, step);
+    }
+
+    /** A shop can price the owner's stock without loading or scanning their home. */
+    public static boolean stockpiled(ServerPlayer p, ResourceLocation item) {
+        var home = HouseData.get(p.server).of(com.cybersicilian.exile_core.character.Characters.id(p));
+        return home != null && home.found() && NicheActs.memo(p).getCompound("hoardGoods").getBoolean(item.toString());
     }
 
     /** Curating: each kind of thing on show inside the home, the first time it appears there. */
@@ -77,7 +88,9 @@ public final class HomeCollections {
         CompoundTag memo = NicheActs.memo(owner);
         ListTag seen = memo.getList(CURATED, Tag.TAG_STRING);
         int fresh = 0;
-        for (Exhibit e : exhibits(level, home, displays)) {
+        List<Exhibit> current = exhibits(level, home, displays);
+        memo.putInt("displayKinds", (int) current.stream().map(Exhibit::key).distinct().count());
+        for (Exhibit e : current) {
             if (fresh >= MAX_NEW_PER_SCAN || seen.size() >= MAX_CURATED) break;
             if (seen.contains(StringTag.valueOf(e.key()))) continue;
             seen.add(StringTag.valueOf(e.key()));

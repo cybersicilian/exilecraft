@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.skills;
 
+import com.cybersicilian.exile.rules.SkillGains;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.company.Fellows;
 import com.cybersicilian.exile_core.cue.Cue;
@@ -71,7 +72,7 @@ public final class FieldSongs {
             c.data.putInt("count",n%4); start(c.p,"counting",100); sound(c.p,SoundEvents.WOODEN_BUTTON_CLICK_ON,1);
             if(n<4) return c.say(Integer.toString(n));
             for(ServerPlayer q:near(c.p,ServerPlayer.class,10))
-                if(q.isShiftKeyDown() && OddJobsWaveEightPerks.isInstrument(q.getMainHandItem())) join(q);
+                if(q.isShiftKeyDown() && OddJobsWaveEightPerks.isInstrument(q.getMainHandItem())) join(c.p,q);
             return play(c);
         });
         add("performance.hum_along", "an instrument near a crouching ally", "Lead a chorus. Nearby allies can hum along.",
@@ -110,8 +111,11 @@ public final class FieldSongs {
         sites.sites.get(c.b.asLong()).put("hat",hat.save(c.l.registryAccess()));
         c.data.putLong("hat",c.b.asLong()); return true;
     }
-    static void join(ServerPlayer p) {
-        fx(p,MobEffects.DIG_SPEED,140); start(p,"singing",140);
+    static void join(ServerPlayer p) { join(p, p); }
+
+    static void join(ServerPlayer performer, ServerPlayer p) {
+        int ticks = SkillGains.raised(140, 140 * ExileSkills.bonus(performer, "performance.song_duration"), 1200);
+        fx(p,MobEffects.DIG_SPEED,ticks); start(p,"singing",ticks);
         p.serverLevel().sendParticles(ParticleTypes.NOTE,p.getX(),p.getEyeY()+.4,p.getZ(),1,0,0,0,0);
     }
     private static String title(ItemStack stack) {
@@ -125,7 +129,7 @@ public final class FieldSongs {
         if(!ready(p,"beat",4) && melody==null) return;
         for(ServerPlayer q:near(p,ServerPlayer.class,12)) if(q.isShiftKeyDown()) {
             if(has(q,"musicianship.hum_a_few_bars")) remember(q,song);
-            if(has(p,"performance.hum_along") && Fellows.sameParty(p,q) && !OddJobsWaveEightPerks.isInstrument(q.getMainHandItem())) join(q);
+            if(has(p,"performance.hum_along") && Fellows.sameParty(p,q) && !OddJobsWaveEightPerks.isInstrument(q.getMainHandItem())) join(p,q);
         }
         if(has(p,"performance.play_a_request") && d.hasUUID("audience") && p.serverLevel().getEntity(d.getUUID("audience")) instanceof Mob m
                 && m.isAlive() && m.distanceTo(p)<10 && song.equals(d.getString("request")) && ready(m,"tip",12000)) {
@@ -136,7 +140,9 @@ public final class FieldSongs {
             var site=FieldMarks.get(p.serverLevel()).sites.get(b.asLong());
             if(site!=null && site.contains("hat") && Characters.is(p,site.getUUID("owner")) && p.blockPosition().closerThan(b,5))
                 for(Mob m:near(p,Mob.class,7)) if(town(m) && ready(m,"tip",12000)) {
-                    Purse.add(p,1); Cue.mark(p,b); sound(m,SoundEvents.EXPERIENCE_ORB_PICKUP,1);
+                    double tip = ExileSkills.bonus(p, "musicianship.coin_busking");
+                    Purse.add(p, tip > 0 ? 1 + SkillGains.whole(tip, p.getRandom().nextDouble()) : 1);
+                    Cue.mark(p,b); sound(m,SoundEvents.EXPERIENCE_ORB_PICKUP,1);
                 }
         }
         if(has(p,"performance.tune_up") || has(p,"performance.count_in") || has(p,"performance.hum_along")

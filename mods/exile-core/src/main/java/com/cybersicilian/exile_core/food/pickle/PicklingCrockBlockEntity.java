@@ -153,12 +153,13 @@ public class PicklingCrockBlockEntity extends BlockEntity implements KeepsState,
         out.set(PickleRegistry.PICKLED.get(), Unit.INSTANCE);
         Cooking.dishCooked(cook, out, level, null);
         if (cook != null) {
+            com.cybersicilian.exile_core.food.FoodStacks.preserved(cook, out);
             NicheActs.credit(cook, NicheMakes.PRESERVE, BuiltInRegistries.ITEM.getKey(out.getItem()), 0);
             com.cybersicilian.exile_core.hints.ExileHints.fire(cook, "exile_core:pickled", out);   // Kitchen's Pickling
         }
         Food f = FoodStacks.food(out);
         FoodStamp s = out.get(ExileFood.STAMP.get());
-        if (s != null && f != null) out.set(ExileFood.STAMP.get(), s.withShelf(Pickling.pickledShelf(FoodStacks.shelf(f))));
+        if (s != null && f != null) out.set(ExileFood.STAMP.get(), s.withShelf(FoodStacks.shelf(out, f)));
         return out;
     }
 

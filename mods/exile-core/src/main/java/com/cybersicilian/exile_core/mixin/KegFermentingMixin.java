@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.mixin;
 
+import com.cybersicilian.exile.rules.SkillGains;
+import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_core.event.NicheMakes;
 import com.cybersicilian.exile_core.food.Vessels;
 import com.cybersicilian.exile_core.food.larder.LastFerment;
@@ -36,6 +38,13 @@ abstract class KegFermentingMixin extends BlockEntity implements LastFerment {
     @Override
     public ResourceLocation exile$lastFerment() {
         return lastRecipeID;
+    }
+
+    /** The keg reads the recipe duration on each productive tick. Never advance a stalled batch. */
+    @com.llamalad7.mixinextras.injector.ModifyExpressionValue(method = "processFermenting", at = @At(value = "INVOKE",
+            target = "Lumpaz/brewinandchewin/common/crafting/KegFermentingRecipe;getFermentTime()I"), require = 1)
+    private int exile$duration(int ticks) {
+        return SkillGains.faster(ticks, ExileSkills.bonus(Vessels.cookOf(this), "fermentation.keg_speed"));
     }
 
     @Inject(method = "processFermenting", at = @At("RETURN"), require = 0)

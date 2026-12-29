@@ -1,7 +1,12 @@
 package com.cybersicilian.exile_core.mixin.compat.create;
 
+import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_core.progress.RailTowns;
 import com.simibubi.create.content.trains.entity.Carriage;
+import com.cybersicilian.exile_core.character.Characters;
+import com.cybersicilian.exile_core.compat.create.ScheduleAuthor;
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import com.simibubi.create.content.trains.schedule.ScheduleRuntime;
 import com.simibubi.create.content.trains.entity.Train;
 import com.simibubi.create.content.trains.station.GlobalStation;
 import java.util.ArrayList;
@@ -25,6 +30,19 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  */
 @Mixin(value = Train.class, remap = false)
 abstract class TrainTownRunMixin {
+    @Shadow
+    public ScheduleRuntime runtime;
+
+    @ModifyReturnValue(method = "maxSpeed", at = @At("RETURN"), require = 1)
+    private float exile$routeSpeed(float speed) {
+        if (runtime == null || runtime.paused || runtime.completed
+                || !(runtime.schedule instanceof ScheduleAuthor route) || route.exile$writer() == null) return speed;
+        MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
+        if (server == null || !server.isSameThread()) return speed;
+        ServerPlayer author = Characters.awake(server, route.exile$writer());
+        return speed * (float) (1 + ExileSkills.bonus(author, "logistics.speed_trains_schedules"));
+    }
+
     @Shadow
     public List<Carriage> carriages;
 

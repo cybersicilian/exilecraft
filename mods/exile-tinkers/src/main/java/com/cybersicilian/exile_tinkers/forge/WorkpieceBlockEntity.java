@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_tinkers.forge;
 
+import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_core.api.WorkPreview;
 import com.cybersicilian.exile_core.hints.ScenePose;
 import com.cybersicilian.exile_core.anim.Beats;
@@ -395,18 +396,18 @@ public class WorkpieceBlockEntity extends BlockEntity implements Tell, ScenePose
                         ForgeTable.Anvil anvil) {
         // the anvil's cap, and the smithy tier's (#2132): a finer room and anvil let a finer part off it
         // slag left in the part caps its grade, a step below Superior per flaw (#304)
-        ForgeQuality grade = work.flaws().grade(work.draw(), Smith.qualityGrades(player),
-                SmithyTier.cap(level, worldPosition.below(), anvil, player), Smith.masterworkRoll(player));
         ItemStack made = TinkersParts.part(part.result(), metal.material());
         if (made.isEmpty()) {
             return;
         }
+        GunForms.stamp(made, "forging", part.id());
+        ForgeQuality grade = work.flaws().grade(work.draw(), Smith.qualityGrades(player) + GunForms.grades(player, made),
+                SmithyTier.cap(level, worldPosition.below(), anvil, player), Smith.masterworkRoll(player));
         Optional<Temper> temper = metal.treatment() == ForgeTable.Treatment.QUENCH ? Optional.of(Temper.SOFT)
                 : Optional.empty();
         made.set(Forge.FORGED.get(), new Forged(grade, temper, Characters.name(player), metal.id())
                 .withFold(work.fold().filter(f -> Smith.damascus(player)))   // the fold's trait, with Damascus (#302)
                 .withProfile(part.profile()));   // the outline it was drawn out to (#2912)
-        GunForms.stamp(made, "forging", part.id());
         Carved marks = work.marks();
         if (marks.marked()) {
             made.set(Forge.CARVED.get(), marks);

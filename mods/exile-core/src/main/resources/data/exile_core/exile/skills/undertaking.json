@@ -14,8 +14,7 @@
       "stat": "undertaking.speed_opening_graves",
       "at99": 0.5,
       "text": "speed opening graves",
-      "kind": "custom",
-      "pending": "#2421"
+      "kind": "custom"
     }
   ],
   "unlocks": [

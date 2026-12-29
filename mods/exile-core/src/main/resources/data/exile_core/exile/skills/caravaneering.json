@@ -14,8 +14,7 @@
       "stat": "caravaneering.caravan_speed_travel",
       "at99": 0.2,
       "text": "caravan speed while you travel with it",
-      "kind": "custom",
-      "pending": "#2421"
+      "kind": "custom"
     }
   ],
   "unlocks": [

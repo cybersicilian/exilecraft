@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_tinkers.lapidary;
 
+import com.cybersicilian.exile.rules.SkillGains;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.forging.ForgeQuality;
 import com.cybersicilian.exile.rules.gemcutting.LapGrid;
@@ -348,14 +349,26 @@ public class LapidaryWheelBlockEntity extends BlockEntity {
         LapGrid.Cut cut = f.get().dropped() ? LapGrid.Cut.of(f.get().purity(), LapTable.style(id)) : done.cut();
         ItemStack gem = Lapidary.atPurity(stone, f.get().purity());
         gem.remove(Lapidary.WORK.get());
-        gem.set(Lapidary.CUT.get(), new GemCut(cut, f.get().grade(), done.lost(), Characters.name(player)));
+        ForgeQuality grade = f.get().grade();
+        if (!masterwork) grade = ForgeQuality.values()[SkillGains.raised(grade.ordinal(),
+                Math.floor(ExileSkills.bonus(player, "gemcutting.quality")), ForgeQuality.SUPERIOR.ordinal())];
+        gem.set(Lapidary.CUT.get(), new GemCut(cut, grade, done.lost(), Characters.name(player)));
+        // Refund only dust actually laid for a successful raise, never on lift or shatter.
+        if (dust > 0) {
+            double saved = ExileSkills.bonus(player, "gemcutting.dust");
+            int back = saved <= 0 ? 0 : Math.min(dust, SkillGains.whole(dust * saved, player.getRandom().nextDouble()));
+            if (back > 0) {
+                ItemStack refund = Lapidary.dust(back);
+                if (!player.getInventory().add(refund)) player.drop(refund, false);
+            }
+        }
         clear();
         play(SoundEvents.AMETHYST_CLUSTER_BREAK, 0.9F, 1.3F);
         Cue.made(server, worldPosition, List.of(gem.copy()));
         if (!player.getInventory().add(gem)) {
             player.drop(gem, false);
         }
-        double xp = XP_PER_CUT * (1 + f.get().purity().ordinal()) * (1.0 + 0.25 * f.get().grade().ordinal());
+        double xp = XP_PER_CUT * (1 + f.get().purity().ordinal()) * (1.0 + 0.25 * grade.ordinal());
         ExileXp.awardFirst(player, Skill.GEMCUTTING, xp, "lapidary:" + id + ":" + f.get().purity().id());
     }
 

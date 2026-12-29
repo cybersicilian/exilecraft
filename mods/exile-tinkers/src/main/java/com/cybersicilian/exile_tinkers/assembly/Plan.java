@@ -32,6 +32,9 @@ public interface Plan {
      */
     default List<ItemStack> byproducts() { return List.of(); }
 
+    /** Only at completion. A plan can recover waste without rolling for previews. */
+    default List<ItemStack> byproducts(net.minecraft.server.level.ServerPlayer maker) { return byproducts(); }
+
     /** The skill assembling it trains: Smithing for tools, Gunsmithing for guns (#548). */
     default com.cybersicilian.exile.rules.Skill skill() { return com.cybersicilian.exile.rules.Skill.SMITHING; }
 

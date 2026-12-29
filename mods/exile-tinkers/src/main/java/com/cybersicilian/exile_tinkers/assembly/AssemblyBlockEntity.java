@@ -189,7 +189,7 @@ public class AssemblyBlockEntity extends BlockEntity {
         ForgeQuality grade = ForgedTools.grade(chosen.ordered(), Optional.of(fit));
         ExileXp.awardFirst(player, chosen.skill(), XP_PER_TOOL * parts.size() * (1.0 + 0.25 * grade.ordinal()),
                 "assemble:" + BuiltInRegistries.ITEM.getKey(tool.getItem()));
-        List<ItemStack> byproducts = chosen.byproducts();
+        List<ItemStack> byproducts = chosen.byproducts(player);
         chosen.act().ifPresent(act -> NicheActs.credit(player, act,
                 BuiltInRegistries.ITEM.getKey(chosen.ordered().getFirst().getItem()), 1 + byproducts.size()));
         // A new piece was made by this hand (the vanilla call): Legends signs a skilled maker's work (#3049). A trim or

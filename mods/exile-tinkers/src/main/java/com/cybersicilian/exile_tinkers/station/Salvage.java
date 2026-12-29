@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_tinkers.station;
 
+import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile.rules.forging.ForgeQuality;
 import com.cybersicilian.exile_tinkers.ExileTinkers;
 import com.cybersicilian.exile_tinkers.assembly.Plan;
@@ -101,6 +102,22 @@ public final class Salvage implements PlanSource {
         public List<ItemStack> byproducts() {
             List<ItemStack> parts = parts(piece);
             return parts.size() <= 1 ? List.of() : parts.subList(1, parts.size());
+        }
+
+        /** Broken tools normally lose the first part. Intact tools already give everything back. */
+        @Override
+        public List<ItemStack> byproducts(net.minecraft.server.level.ServerPlayer maker) {
+            List<ItemStack> extra = new ArrayList<>(byproducts());
+            ToolStack tool = ToolStack.from(piece);
+            if (!tool.isBroken()) return extra;
+            double chance = ExileSkills.bonus(maker, "salvage.parts_salvage");
+            if (chance > 0 && maker.getRandom().nextDouble() < chance) {
+                var parts = ToolPartsHook.parts(tool.getDefinition());
+                var materials = tool.getMaterials();
+                if (!parts.isEmpty() && materials.size() > 0)
+                    extra.add(parts.getFirst().withMaterial(materials.get(0).getVariant()));
+            }
+            return extra;
         }
 
         /** Salvage trains the Salvage skill as well as Smithing (#1008): act {@code exile_tinkers:salvage}. */

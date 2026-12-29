@@ -14,8 +14,7 @@
       "stat": "tidying.quick_stack_range",
       "at99": 0.5,
       "text": "Quick Stack range",
-      "kind": "custom",
-      "pending": "#2421"
+      "kind": "custom"
     }
   ],
   "unlocks": [

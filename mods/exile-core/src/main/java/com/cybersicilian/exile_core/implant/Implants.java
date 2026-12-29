@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.implant;
 
+import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile.rules.body.BodyHealth;
 import com.cybersicilian.exile.rules.body.BodyPart;
 import com.cybersicilian.exile.rules.implant.ImplantConfig;
@@ -132,6 +133,8 @@ public final class Implants {
         ImplantData d = data(player);
         if (d.loadout.isEmpty() && d.applied.isEmpty()) return;
         ImplantConfig cfg = ImplantSettings.rules();
+        double floor = ExileSkills.bonus(player, "cybernetics.implant_strength_floor");
+        if (floor > 0) cfg = new ImplantConfig(cfg.strengthFloor() + floor, cfg.baseSlots(), cfg.frameSlots());
         Map<ResourceLocation, Wanted> wanted = new HashMap<>();
         boolean hardened = CyberneticsPerks.isHardenedShielded(player);
         for (BodyPart part : BodyPart.values()) {

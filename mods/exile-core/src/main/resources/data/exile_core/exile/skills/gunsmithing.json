@@ -14,8 +14,7 @@
       "stat": "gunsmithing.quality",
       "at99": 2,
       "text": "quality grades on gun parts",
-      "kind": "custom",
-      "pending": "#2421"
+      "kind": "custom"
     }
   ],
   "unlocks": [

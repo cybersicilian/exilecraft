@@ -13,15 +13,13 @@
       "stat": "performance.song_duration",
       "at99": 0.5,
       "text": "song duration",
-      "kind": "custom",
-      "pending": "#2421"
+      "kind": "custom"
     },
     {
       "stat": "performance.inspiration",
       "at99": 0.3,
       "text": "Inspiration gain",
-      "kind": "custom",
-      "pending": "#2421"
+      "kind": "custom"
     }
   ],
   "unlocks": [

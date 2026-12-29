@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.spellcraft;
 
+import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_core.event.EntityTicks;
 import com.cybersicilian.exile.rules.spellcraft.Casting;
 import com.cybersicilian.exile_core.ExileCore;
@@ -99,7 +100,8 @@ public final class FallenStars {
         boolean night = level.isNight() && level.dimensionType().hasSkyLight();
         boolean open = level.canSeeSky(p.blockPosition());
         RandomSource r = p.getRandom();
-        if (r.nextDouble() >= Casting.starChancePerMinute(clear, night, open)) return;
+        if (r.nextDouble() >= Casting.starChancePerMinute(clear, night, open)
+                * (1 + ExileSkills.bonus(p, "stargazing.falling_star_chance"))) return;
         double a = r.nextDouble() * Math.PI * 2, d = 8 + r.nextDouble() * 16;
         BlockPos column = BlockPos.containing(p.getX() + Math.cos(a) * d, p.getY(), p.getZ() + Math.sin(a) * d);
         if (!level.isLoaded(column)) return;

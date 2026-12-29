@@ -13,9 +13,8 @@
     {
       "stat": "siegecraft.reload",
       "at99": 0.3,
-      "text": "crewed-weapon reload",
-      "kind": "custom",
-      "pending": "#2421"
+      "text": "faster cannon ramrod and worm use",
+      "kind": "custom"
     },
     {
       "stat": "siegecraft.charge_strength",

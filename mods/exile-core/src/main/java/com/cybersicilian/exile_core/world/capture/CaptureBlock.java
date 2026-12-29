@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.world.capture;
 
+import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile.rules.WaterCapture;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.mojang.serialization.MapCodec;
@@ -65,6 +66,9 @@ public final class CaptureBlock extends BaseEntityBlock {
     @Override
     public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity by, ItemStack stack) {
         if (by instanceof ServerPlayer p) {
+            if (kind == CaptureKind.WELL && level.getBlockEntity(pos) instanceof CaptureBlockEntity be) {
+                be.pumpRate(ExileSkills.bonus(p, "hydrology.well_yield"));
+            }
             Cue.glance(p, pos, Cue.Gauge.FILL, Math.min(1.0, (double) Catch.rate(kind, level, pos) / WaterCapture.TANK_MB),
                     new ItemStack(Items.WATER_BUCKET));
         }

@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_commons.world;
 
+import com.cybersicilian.exile.rules.SkillGains;
+import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile.rules.work.DayHire;
 import com.cybersicilian.exile.rules.work.Wages;
 import com.cybersicilian.exile_commons.economy.Coins;
@@ -99,6 +101,8 @@ public final class Payroll {
         BlockPos station = BlockPos.of(job.station);
         boolean due = !job.account.paidOn(day);
         long wage = b.town.settlement.wage(b.person, DailyTick.professions, DailyTick.goods);
+        if (due) wage = SkillGains.wage(wage, ExileSkills.bonus(Characters.awake(level.getServer(), job.employer),
+                "middle_management.wages"));
         boolean paying = due && take(level, WorkCrates.supply(level, station), station, wage);
         Wages.Settled s = job.account.settle(day, paying);
         job.account = s.account();
@@ -268,6 +272,7 @@ public final class Payroll {
             long wage = DayHire.wage(b.town.settlement.wage(b.person, DailyTick.professions, DailyTick.goods),
                     b.town.settlement.market.level(), guard);
             boolean member = b.town.member(player);
+            wage = SkillGains.wage(wage, ExileSkills.bonus(player, "middle_management.wages"));
             return new DayWage(wage, DayHire.playerShare(wage, member), guard);
         });
     }
