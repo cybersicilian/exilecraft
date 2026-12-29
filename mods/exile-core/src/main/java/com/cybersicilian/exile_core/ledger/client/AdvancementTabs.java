@@ -10,17 +10,21 @@ import java.util.function.Consumer;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 
-/** A second fore-edge for advancement chapters. Share the index's rows even when a search replaces it. */
+/** A second fore-edge for advancement chapters. Always reachable alongside search and the queue. */
 final class AdvancementTabs {
     private static final int WIDTH = 24, HEIGHT = 24, PITCH = 26, ARROW = 14;
     private final ListScroll scroll = new ListScroll();
     private final Consumer<Tab> open;
+    private final AdvancementKeys keys;
     private List<Tab> tabs = List.of();
     private int current = -1, capacity;
     private boolean reveal, planning;
     private int x, top, bottom;
 
-    AdvancementTabs(Consumer<Tab> open) { this.open = open; }
+    AdvancementTabs(Consumer<Tab> open, AdvancementKeys keys) {
+        this.open = open;
+        this.keys = keys;
+    }
 
     void frame(List<Tab> tabs, Tab selected, boolean planning) {
         int index = selected == null ? -1 : tabs.indexOf(selected);
@@ -49,12 +53,14 @@ final class AdvancementTabs {
         if (reveal || capacity != rows) scroll.reveal(current, rows);
         reveal = false;
         capacity = rows;
+        int cursor = keys.cursor(scroll, rows);
         int first = scroll.from(tabs.size(), rows, x, top, WIDTH + 3, bottom - top);
         if (first > 0) arrow(c, top, -rows);
         if (first + rows < tabs.size()) arrow(c, bottom - ARROW, rows);
         int y = top + (overflow ? ARROW : 0);
         for (int i = first; i < first + rows; i++, y += PITCH) {
             tab(c, tabs.get(i), i == current, y);
+            if (i == cursor) LedgerInk.outline(c.g(), x - 1, y - 1, WIDTH + 5, HEIGHT + 2, INK);
         }
     }
 

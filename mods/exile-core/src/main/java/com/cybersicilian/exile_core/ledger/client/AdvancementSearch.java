@@ -58,10 +58,23 @@ final class AdvancementSearch extends ListSearch<AdvancementSearch.Hit> {
     private final Map<Filter<Hit>, Long> totals = new HashMap<>();
     private int cursor, seen;
     private boolean modified = true;
-    private boolean queue;
+    private boolean queue, folded;
     private int revision;
 
     boolean queued() { return queue; }
+    boolean showing() { return active() && !folded; }
+
+    /** Picking a hit gives the full leaf back to the entry. Refocus to resume at the same hit. */
+    void fold() {
+        if (queue) queue(false);
+        folded = true;
+        focus(false);
+    }
+
+    @Override public void focus(boolean here) {
+        super.focus(here);
+        if (here) folded = false;
+    }
     @Override public boolean active() { return queue || super.active(); }
 
     void queue(boolean on) {
@@ -134,7 +147,7 @@ final class AdvancementSearch extends ListSearch<AdvancementSearch.Hit> {
 
     @Override protected void changed() {
         super.changed();
-        queue = false;
+        queue = folded = false;
         dirty = reveal = true;
         cursor = 0;
     }
@@ -162,12 +175,13 @@ final class AdvancementSearch extends ListSearch<AdvancementSearch.Hit> {
     }
 
     int line(LedgerCtx c) {
-        return draw(c.g(), c.font(), c.lx(), c.top() + 21, w(), rows, filters, c.hot()) + 1;
+        return draw(c.g(), c.font(), c.lx(), c.top() + 2, w(), rows, filters, c.hot()) + 1;
     }
 
-    /** Draw the hits in place of the chapter list. Leave the chart and the current entry readable. */
-    int results(LedgerCtx c, int y, int slots, AdvancementNode reading) {
-        int x = c.lx(), end = y + 17 * slots + 3;
+    /** Keep room below the hits for the current entry and its controls. */
+    int results(LedgerCtx c, int y, AdvancementNode reading) {
+        int slots = Math.clamp((c.bottom() - y - 184) / 17, 3, 6);
+        int x = c.lx();
         List<Hit> matches = kept();
         if (matches.isEmpty()) {
             scroll().from(0, 1, x, y, w(), 17);
@@ -178,9 +192,16 @@ final class AdvancementSearch extends ListSearch<AdvancementSearch.Hit> {
         cursor = Math.min(cursor, matches.size() - 1);
         if (reveal) scroll().reveal(cursor, capacity);
         reveal = false;
+        boolean overflow = capacity < matches.size();
+        int end = y + 17 * capacity + (overflow ? 13 : 0);
         int first = scroll().from(matches.size(), capacity, x, c.top(), w(), end - c.top());
         cursor = Math.clamp(cursor, first, first + capacity - 1);
-        range(c, scroll(), first, capacity, matches.size());
+        if (overflow) {
+            int right = x + w();
+            c.right((first + 1) + "–" + (first + capacity) + " / " + matches.size(), right - 50, y, BRASS_DARK);
+            scroll().arrows(c.g(), c.font(), right - 39, y, capacity, c.hot());
+            y += 13;
+        }
         for (int i = first; i < first + capacity; i++, y += 17) {
             Hit hit = matches.get(i);
             int row = i;
@@ -201,14 +222,8 @@ final class AdvancementSearch extends ListSearch<AdvancementSearch.Hit> {
         return y + 3;
     }
 
-    static void range(LedgerCtx c, ListScroll list, int first, int rows, int total) {
-        int right = c.lx() + w();
-        c.right((first + 1) + "–" + (first + rows) + " / " + total, right - 50, c.top() + 2, BRASS_DARK);
-        list.arrows(c.g(), c.font(), right - 39, c.top() + 2, rows, c.hot());
-    }
-
     @Override public boolean keyPressed(int key, int scan, int modifiers) {
-        if (active() || focused()) {
+        if (showing() || focused() || (active() && key == GLFW.GLFW_KEY_ESCAPE)) {
             if (key == GLFW.GLFW_KEY_ESCAPE) {
                 find("");
                 focus(false);

@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-29 · Ledger #3793** · Full-page notes, edge tab focus and resumable search. Live check pending.
+
 **2026-12-29 · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Include the post-cut interaction-lag receipt on both .9 sides. Ledger and trade v2 require a matched pair. Check stump, locks, deposit, Research and rapid offers (#3801). 19 offline tests passed.
 
 **2026-12-29 · [Lodestone depth](docs/cave-effects.md#lodestone-scene-depth) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Both profiles defer scene depth for Lodestone particles. Check first use, Iris and frame times.
@@ -107,8 +109,6 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 **2026-12-29 · [Nightly .9 server source](https://github.com/cybersicilian/exilecraft/issues/3798)** · Eight .8 ticket and generated-sign sources carried into main with Chunky backpressure. Compile paired jars from current source. Check busy settlements and fresh terrain before release.
 
 **2026-12-29 · [Village shelter #3790](https://github.com/cybersicilian/exilecraft/issues/3790)** · Humble settlements use wattle doors and straw beds. Straw bed heads count as homes. Furniture remains recoverable. 12 locality tests and 187 layouts across 15 regions passed. Check resident claims and theft in Survival.
-
-**2026-12-29 · Ledger #3793** · Left chapter tabs and separate Notes / Checklist. Live check pending.
 
 **2026-12-29 · [Bench recipes #3802](https://github.com/cybersicilian/exilecraft/issues/3802)** · The world Ledger uses the active cells of general benches up to 6×6. Bare wood marks locked cells. Targeted Java 21, 16 tests and an offline Ledger fixture passed. Combined client pending.
 
@@ -183,7 +183,7 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 
 - Human, S, #3790 — Check steading and hub furnishings, resident sleep, theft, both shelter crafts, claim and independent fitted versions.
 
-- Human, S, #3793 — Check edge tabs during search, notes, keyboard, chapter gates and queued HUD.
+- Human, S, #3793 — Check full-page notes, tab focus, search, gates and goal HUD.
 
 - Human, S, #3792 — Check the dial during treatment, early release and Splint Self in the next paired build.
 
@@ -488,11 +488,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-29 07:12 MST** · codex-mcp-client · `main` `056f2f0`→`a47bed1` (4 commits) · `h-60171d` — #3809 Landfall storage at the crafting stump. Verified 48 advancement tests, 3 wiki tests, generator parity, IDs and Acts 0–10 offline. **Next:** Next combined Survival run under #3809: place a basket, a non-oak crate or a sack before fire, move a full sack and check stockpile credit after night. **Decided:** Three independent placements. The stockpile can register before fire while route_keep still requires fire and night. Stand upright to plant posts.
 - **2026-12-29 07:11 MST** · codex-mcp-client · `main` `79f6640`→`a47bed1` (5 commits) · `h-26eb6f` — #3702 Personal Diary sketches after .9 cut. 14 tests passed. **Next:** Check margins in paired Survival. **Decided:** Match heard replies, public trades and task keys. Never cover text.
 - **2026-12-29 07:10 MST** · codex-mcp-client · `main` `79f6640`→`70dbd8e` (4 commits) · `h-fdac27` — #3804 #3798 Precision and meal columns 96e0474695, 53 tests passed. **Next:** Reconcile .9 cut and verify both profiles. **Decided:** Keep fill on Self Awareness, digits on Precision.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-29 07:20 MST** · codex-mcp-client · `h-78ea7d` — #3798 .9 interaction fixes landed in 5e63735c4a. **Next:** Rebuild both sides with 5e63735c4a and check all five paths including #3801 consent.
-- **2026-12-29 07:09 MST** · codex-mcp-client · `h-56b860` — #3709 Private post-cut faceOrder patch, 32 B less allocation per face after warmup. **Next:** Review for next source window after #3798.
-- **2026-12-29 06:59 MST** · codex-mcp-client · `h-0be51f` — #3798 .9 local source pin 79f66405c365e73075686b8a23f14608e6c030cf. **Next:** #3798 package and live verification.
-- **2026-12-29 06:51 MST** · codex-mcp-client · `h-0d1032` — #3810 Herbalism across 35 plants. **Next:** Paired .9 herbal_medicine and rejoin. **Issues:** opened #3810.
 <!-- /composite:deltas -->
 
 Earlier 29 December entries are in [the dated archive](docs/handoff/deltas-2026-12-29-early.md). Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

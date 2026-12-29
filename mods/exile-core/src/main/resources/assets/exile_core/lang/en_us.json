@@ -5881,7 +5881,7 @@
   "exile_core.ledger.advancements.earned": "Earned",
   "exile_core.ledger.advancements.todo": "Unfinished",
   "exile_core.ledger.advancements.journal": "Journal",
-  "exile_core.ledger.advancements.journal_tip": "Show discoveries. Tab moves between the list, map and search.",
+  "exile_core.ledger.advancements.journal_tip": "Show discoveries. Tab moves between the chapter tabs, map and search.",
   "exile_core.ledger.advancements.ahead": "Plan ahead",
   "exile_core.ledger.advancements.ahead_tip": "Browse public steps in later chapters. Secrets stay hidden.",
   "exile_core.ledger.advancements.queue": "Queue (%s)",

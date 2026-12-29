@@ -52,15 +52,16 @@ library's `leads` package, `tools/leads`), and every advancement of vanilla and 
   Secrets stay hidden. A brass key marks each step needed to open the next act. The key below the map names
   that act and counts the requirements you have met. Click it for the full list. Trade chapters show their
   opening action instead.
-- **Read an entry.** The note gives the instructions. Choose **Checklist** to see individual requirements
+- **Read an entry.** The left page holds the selected advancement and its instructions. Choose **Checklist** to see individual requirements
   and the route to a pinned goal. **Notes** returns to the instructions. On the checklist, click a partial
   progress count to hide completed steps. Follow an arrow to a linked step and the back arrow to return.
 
 - **Find a step.** Search titles, chapter names, instructions and checklist lines. Title matches come first.
   The two books filter unfinished and earned steps. The compass, shears and feather filter main paths, choices
   and side quests. Combine a state with a route type. Ctrl/Cmd+F focuses search. Up and Down move through
-  results and Enter opens one. Escape clears the search. Tab and Shift+Tab move between the list, chart and
-  search. In the chapter list, use Up and Down then Enter. On the chart, Left follows the parent, Right follows
+  results and Enter opens one. Select a result to read the entry on the full page. Focus the search bar to
+  return to the same results. Escape clears the search. Tab and Shift+Tab move between the edge tabs, chart
+  and search. On the edge tabs, use Up and Down then Enter. On the chart, Left follows the parent, Right follows
   a child and Up and Down move between marks in a column. Page Up and Page Down scroll notes.
 - **Follow a goal.** Pin now puts it first and keeps the other goals in order. + Queue adds it at the end.
   Open Queue to inspect, promote or remove a goal. The pinned entry lists the current path. Follow its arrow
@@ -68,8 +69,7 @@ library's `leads` package, `tools/leads`), and every advancement of vanilla and 
   The route updates as you earn steps, including alternative solutions. Completed goals leave the queue
   automatically. The queue lasts until you leave the world.
 
-  The red ribbon marks the open act or trade. Scroll the index and the ruled notes independently or use
-  their arrows. A long checklist continues below the last visible line.
+  Scroll long notes and checklists with the wheel or the arrows at the foot of the page.
 - **The grounds**: every tab sits on a quiet tile of our own, one family at one value and low chroma (acts a dark
   speckled stone, trades a lighter grained hide), the hue its only character, so the node frames stay the loudest thing
   on screen. Not vanilla block textures: honeycomb beside redstone beside purpur was a hideous pairing (Ian,

@@ -30,7 +30,7 @@ import org.lwjgl.glfw.GLFW;
 
 /** The Diary's field notes and facing chart. Plan ahead uses a separate, public chart. */
 final class AdvancementsPage {
-    private static final int TAB_ROW = 17, LINE = 12;
+    private static final int LINE = 12;
     private static final String CRITERION = "betteradvancements.criterion.";
 
     record Step(AdvancementNode node, DisplayInfo display, boolean earned, Role role) {
@@ -42,16 +42,16 @@ final class AdvancementsPage {
     private final AdvancementChart chart = new AdvancementChart(camera);
     private final AdvancementRecipes recipes = new AdvancementRecipes();
     final AdvancementSearch search = new AdvancementSearch(this::visit);
-    final AdvancementTabs edge = new AdvancementTabs(this::open);
     private final AdvancementKeys keys = new AdvancementKeys();
+    final AdvancementTabs edge = new AdvancementTabs(this::open, keys);
     private final AdvancementDesk desk = new AdvancementDesk(id -> {
         Hit hit = search.lookup(id);
         if (hit != null) visit(hit);
     });
     private boolean planning;
     private final ArrayDeque<ResourceLocation> trail = new ArrayDeque<>();
-    private boolean checklist, missingOnly, returnToIndex;
-    private final ListScroll index = new ListScroll(), notes = new ListScroll();
+    private boolean checklist, missingOnly;
+    private final ListScroll notes = new ListScroll();
     @Nullable private String openRoot;
     @Nullable private AdvancementNode picked, reading, chapter;
     private boolean focus;
@@ -81,6 +81,7 @@ final class AdvancementsPage {
     }
 
     private void open(Tab tab) {
+        search.fold();
         openRoot = tab.root().holder().id().toString();
         follow();
     }
@@ -88,7 +89,6 @@ final class AdvancementsPage {
     private void plan(boolean ahead) {
         planning = ahead;
         if (search.queued()) search.queue(false);
-        returnToIndex = true;
         locate();
     }
 
@@ -101,6 +101,7 @@ final class AdvancementsPage {
     }
 
     private void show(Hit hit) {
+        search.fold();
         planning = AdvancementGuide.get().node(hit.id()) == hit.node();
         chapter = hit.root();
         openRoot = chapter.holder().id().toString();
@@ -118,8 +119,8 @@ final class AdvancementsPage {
         Tab open = tabs.stream().filter(t -> t.root().holder().id().toString().equals(openRoot)).findFirst()
                 .orElseGet(() -> latestAct(tabs));
         edge.frame(tabs, open, planning);
-        c.header(tr("tab.tree"), c.lx());
         if (open == null) {
+            c.header(tr("tab.tree"), c.lx());
             c.wrap(tr("advancements.none"), c.lx(), c.top() + 22, INK);
             camera.cancel();
             chapter = reading = picked = null;
@@ -147,11 +148,7 @@ final class AdvancementsPage {
         top = c.top();
         bottom = c.bottom();
         keys.frame(tabs, steps, selected, open);
-        int start = desk.tabs(c, search.line(c) + 1, search, planning, this::plan);
-        int slots = Math.clamp((bottom - start - 170) / TAB_ROW, 3, 6);
-        if (search.active()) returnToIndex = true;
-        split = search.active() ? search.results(c, start, slots, reading) : contents(c, tabs, open, start, slots);
-        if (keys.list() || search.focused()) LedgerInk.outline(c.g(), left - 4, start - 2, w() + 8, split - start, BRASS_DARK);
+        split = tools(c);
         detail(c, selected);
         int foot = camera.overview() ? c.bottom() : recipes.draw(c, selected.node().holder().id());
         foot = desk.unlock(c, open, selected, foot, chart, keys.map());
@@ -165,6 +162,15 @@ final class AdvancementsPage {
         if (!route.isEmpty()) for (Step step : steps)
             if (step.node().holder().id().equals(route.getLast().id())) return step;
         return suggested(open, steps);
+    }
+
+    /** Only an open search or queue takes space away from the entry. */
+    private int tools(LedgerCtx c) {
+        int start = desk.tabs(c, search.line(c) + 3, search, planning, this::plan);
+        if (!search.showing()) return start;
+        int end = search.results(c, start, reading);
+        if (search.focused()) LedgerInk.outline(c.g(), left - 4, start - 2, w() + 8, end - start, BRASS_DARK);
+        return end;
     }
 
     private void locate() {
@@ -195,39 +201,8 @@ final class AdvancementsPage {
         }
         if (x < left || x >= left + w() || y < top || y >= bottom) return false;
         if (y >= split) notes.scrolled(x, y, dy);
-        else if (search.active()) search.scrolled(x, y, dy);
-        else index.scrolled(x, y, dy);
+        else if (search.showing()) search.scrolled(x, y, dy);
         return true;
-    }
-
-    /** Keep room for the entry even after all 32 roots have been found. */
-    private int contents(LedgerCtx c, List<Tab> tabs, Tab open, int start, int slots) {
-        int rows = Math.min(tabs.size(), slots);
-        int end = start + 3 + rows * TAB_ROW;
-        if (focus || returnToIndex) index.reveal(tabs.indexOf(open), rows);
-        returnToIndex = false;
-        int cursor = keys.cursor(index, rows);
-        int first = index.from(tabs.size(), rows, left, top, w(), end - top);
-        if (tabs.size() > rows) AdvancementSearch.range(c, index, first, rows, tabs.size());
-        for (int i = 0; i < rows; i++) {
-            Tab t = tabs.get(first + i);
-            int y = start + i * TAB_ROW;
-            boolean on = t == open;
-            if (cursor == first + i) LedgerInk.outline(c.g(), left - 2, y - 1, w() + 4, TAB_ROW + 1, INK);
-            if (on) AdvancementChart.ribbon(c.g(), left, y, w(), TAB_ROW - 1);
-            LedgerInk.smallItem(c.g(), t.display().getIcon(), left + 5, y + 4);
-            Component name = t.display().getTitle();
-            c.text(fit(c, name, w() - 118), left + 18, y + 4, on ? LedgerScreen.PAPER : INK);
-            int right = left + w() - 10;
-            if (planning && !AdvancementGuide.get().done(t.root().holder().id())) {
-                c.right(tr("advancements.locked").getString(), right, y + 4, on ? LedgerScreen.PAPER : BRASS_DARK);
-            } else if (t.total() > 0) {
-                LedgerInk.bar(c.g(), right - 84, y + 5, 40, 6, t.earned() / (float) t.total(), on ? INK : RED_INK);
-                c.right(t.earned() + "/" + t.total(), right, y + 4, on ? LedgerScreen.PAPER : BRASS_DARK);
-            }
-            c.hot().add(left, y, w(), TAB_ROW, () -> open(t), List.of(name, t.display().getDescription()));
-        }
-        return end;
     }
 
     static Component fit(LedgerCtx c, Component text, int space) {
@@ -260,9 +235,20 @@ final class AdvancementsPage {
         AdvancementChart.seal(g, left + 13, y + 11, s.earned());
         g.renderItem(s.display().getIcon(), left + 5, y + 3);
         back(c, y);
-        c.text(fit(c, s.display().getTitle(), w() - 54), left + 33, y, INK);
-        c.hot().add(left, y - 2, w() - 18, 13, this::locate, List.of(s.display().getTitle(),
+        var entryTitle = s.display().getTitle();
+        int width = w() - 54;
+        // Use the book's heading scale. Let long names wrap before resorting to an ellipsis.
+        var heading = c.font().split(entryTitle, width * 4 / 5);
+        if (heading.size() > 2) heading = c.font().split(fit(c, entryTitle, width * 4 / 5), width * 4 / 5);
+        g.pose().pushPose();
+        g.pose().translate(left + 33, y, 0);
+        g.pose().scale(1.25f, 1.25f, 1f);
+        for (int i = 0; i < heading.size(); i++) g.drawString(c.font(), heading.get(i), 0, i * 11, INK, false);
+        g.pose().popPose();
+        int extra = heading.size() > 1 ? 14 : 0;
+        c.hot().add(left, y - 2, w() - 18, 13 + extra, this::locate, List.of(entryTitle,
                 AdvancementChart.label(s.role()).copy().append(" · ").append(s.state()), tr("advancements.return")));
+        y += extra + 3;
 
         List<Line> lines = new ArrayList<>();
         int indent = 17;

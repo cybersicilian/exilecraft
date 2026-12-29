@@ -9,7 +9,7 @@ import org.lwjgl.glfw.GLFW;
 
 /** Keyboard focus stays inside the chosen part of the spread until Escape or a pointer press. */
 final class AdvancementKeys {
-    private enum Area { BOOK, LIST, MAP, SEARCH }
+    private enum Area { BOOK, TABS, MAP, SEARCH }
     private Area area = Area.BOOK;
     private List<Tab> tabs = List.of();
     private List<Step> steps = List.of();
@@ -21,18 +21,18 @@ final class AdvancementKeys {
         this.tabs = tabs;
         this.steps = steps;
         this.selected = selected;
-        if (!list()) row = tabs.indexOf(open);
+        if (!onTabs()) row = tabs.indexOf(open);
         row = Math.clamp(row, 0, tabs.size() - 1);
     }
 
-    boolean list() { return area == Area.LIST; }
+    boolean onTabs() { return area == Area.TABS; }
     boolean map() { return area == Area.MAP; }
     void reset() { area = Area.BOOK; }
 
     int cursor(ListScroll scroll, int rows) {
-        if (reveal) scroll.reveal(row, rows);
+        if (reveal && onTabs()) scroll.reveal(row, rows);
         reveal = false;
-        return list() ? row : -1;
+        return onTabs() ? row : -1;
     }
 
     boolean press(int key, AdvancementSearch search, Consumer<Tab> open, Consumer<Step> pick, Runnable locate) {
@@ -46,9 +46,9 @@ final class AdvancementKeys {
             if (search.focused()) area = Area.SEARCH;
             boolean reverse = Screen.hasShiftDown();
             area = switch (area) {
-                case SEARCH, BOOK -> reverse ? Area.MAP : Area.LIST;
-                case LIST -> reverse ? Area.SEARCH : Area.MAP;
-                case MAP -> reverse ? Area.LIST : Area.SEARCH;
+                case SEARCH, BOOK -> reverse ? Area.MAP : Area.TABS;
+                case TABS -> reverse ? Area.SEARCH : Area.MAP;
+                case MAP -> reverse ? Area.TABS : Area.SEARCH;
             };
             search.focus(area == Area.SEARCH);
             reveal = true;
@@ -62,7 +62,7 @@ final class AdvancementKeys {
         }
         boolean enter = key == GLFW.GLFW_KEY_ENTER || key == GLFW.GLFW_KEY_KP_ENTER;
         int dy = key == GLFW.GLFW_KEY_UP ? -1 : key == GLFW.GLFW_KEY_DOWN ? 1 : 0;
-        if (list() && !search.active()) {
+        if (onTabs()) {
             if (enter) open.accept(tabs.get(row));
             else if (dy == 0) return false;
             else row = Math.clamp(row + dy, 0, tabs.size() - 1);
