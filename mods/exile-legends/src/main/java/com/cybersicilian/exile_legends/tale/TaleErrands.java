@@ -99,8 +99,13 @@ final class TaleErrands {
         Optional<TaleAsks.Want> want = TaleAsks.want(t, s, DailyTick.professions, Towns.day(player.server))
                 .filter(w -> EconomyData.tag(w.good()).isPresent());
         return want.flatMap(w -> s.person(w.asker()))
-                .filter(p -> p.relationship(me) >= Relationship.Level.NEUTRAL.from)
+                .filter(p -> eligible(t, p.relationship(me)))
                 .map(p -> new Job(t, town.get(), p, want.get()));
+    }
+
+    /** Peace gifts require the same trust as a spoken pledge; other errands remain available at Neutral. */
+    static boolean eligible(Tale t, int regard) {
+        return regard >= (t.kind == Tale.Kind.FEUD ? TaleRules.trusts(t) : Relationship.Level.NEUTRAL.from);
     }
 
     private static String id(Job j) {
@@ -143,7 +148,8 @@ final class TaleErrands {
     static Optional<Long> give(ServerPlayer player, Job j) {
         Tale t = j.tale();
         TagKey<Item> tag = EconomyData.tag(j.want().good()).orElse(null);
-        if (tag == null || !ready(player, j)) return Optional.empty();
+        if (tag == null || !ready(player, j)
+                || job(player, j.asker().id).filter(current -> id(current).equals(id(j))).isEmpty()) return Optional.empty();
         long pay = 0;
         if (t.kind != Tale.Kind.FEUD) {
             Stars.Table stars = AskStars.table(player.server);

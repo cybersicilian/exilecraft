@@ -356,6 +356,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-28 17:49 MST** · codex-mcp-client · `h-7fee86` — Reused model variant strings within each ModernFix builder in an opt-in trial (#3709). **Next:** Keep off.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-28 17:35 MST** · codex-mcp-client · `h-6ba598` — Deferred owo-lib's private item component delegate on both clients (#3709). **Next:** Keep #3750 on hold.
+- **2026-12-28 17:34 MST** · codex-mcp-client · `h-24584a` — Mapped faces split on the block grid. **Next:** Check a patterned silo in game once authorized.
 <!-- /composite:deltas -->
 
 Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
