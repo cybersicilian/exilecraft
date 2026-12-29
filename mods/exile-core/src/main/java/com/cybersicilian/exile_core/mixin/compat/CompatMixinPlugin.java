@@ -7,8 +7,13 @@ import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.ClassNode;
 import org.objectweb.asm.tree.FieldInsnNode;
 import org.objectweb.asm.tree.InsnList;
+import org.objectweb.asm.tree.InsnNode;
+import org.objectweb.asm.tree.JumpInsnNode;
+import org.objectweb.asm.tree.LabelNode;
 import org.objectweb.asm.tree.MethodInsnNode;
+import org.objectweb.asm.tree.MethodNode;
 import org.objectweb.asm.tree.TypeInsnNode;
+import org.objectweb.asm.tree.VarInsnNode;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
 import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 
@@ -232,7 +237,7 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.startsWith(PERCEPTION)) return loaded("perception");
         if (mixinClassName.startsWith(MONSTER_EXPANSION)) return loaded("monsterexpansion");
         if (mixinClassName.equals(QUARK + "CompactTooltipMixin"))
-            return compactOption("tooltips") && loaded("quark", "4.1-489");
+            return optimize("tooltips", true) && loaded("quark", "4.1-489");
         if (mixinClassName.startsWith(QUARK)) return loaded("quark");
         if (mixinClassName.startsWith(APOTHIC)) return loaded("apothic_enchanting");
         if (mixinClassName.startsWith(APOTHEOSIS)) return loaded("apotheosis");
@@ -341,6 +346,87 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
     @Override public List<String> getMixins() { return null; }
     @Override public void preApply(String targetClassName, ClassNode targetClass, String mixinClassName, IMixinInfo mixinInfo) {}
 
+    // Quark's field doesn't exist yet when Mixin resolves shadows. Validate every access
+    // before moving initialization from both constructors and the reset to the getter.
+    private static void deferTooltipMaps(ClassNode owner) {
+        String field = "capturedAttributes", map = "Ljava/util/Map;";
+        if (!owner.name.equals("net/minecraft/world/item/ItemStack") || (owner.access & Opcodes.ACC_FINAL) == 0
+                || owner.fields.stream().noneMatch(f -> f.name.equals(field) && f.desc.equals(map)
+                    && f.access == Opcodes.ACC_PRIVATE)) return;
+        var constructors = new java.util.HashSet<>(Set.of("(Ljava/lang/Void;)V",
+                "(Lnet/minecraft/world/level/ItemLike;ILnet/minecraft/core/component/PatchedDataComponentMap;)V"));
+        MethodNode getter = null, reset = null, capture = null;
+        FieldInsnNode read = null, potion = null;
+        var writes = new java.util.HashMap<MethodNode, FieldInsnNode>();
+        for (var method : owner.methods) {
+            for (var op : method.instructions) {
+                if (!(op instanceof FieldInsnNode f) || !owner.name.equals(f.owner) || !field.equals(f.name)) continue;
+                if (!map.equals(f.desc)) return;
+                if (f.getOpcode() == Opcodes.GETFIELD) {
+                    if (method.access != Opcodes.ACC_PUBLIC || !(f.getPrevious() instanceof VarInsnNode receiver)
+                            || receiver.getOpcode() != Opcodes.ALOAD || receiver.var != 0) return;
+                    if (method.name.equals("quark$getCapturedAttributes") && method.desc.equals("()" + map)
+                            && getter == null && straightLine(method, Opcodes.ALOAD, Opcodes.GETFIELD, Opcodes.ARETURN)) {
+                        getter = method;
+                        read = f;
+                    } else if (method.name.equals("quark$capturePotionAttributes")
+                            && method.desc.equals("(Ljava/util/List;)V") && capture == null) {
+                        capture = method;
+                        potion = f;
+                    } else return;
+                    continue;
+                }
+                if (f.getOpcode() != Opcodes.PUTFIELD || writes.put(method, f) != null
+                        || !(f.getPrevious() instanceof MethodInsnNode call) || call.getOpcode() != Opcodes.INVOKESPECIAL
+                        || !call.owner.equals("java/util/HashMap") || !call.name.equals("<init>") || !call.desc.equals("()V")
+                        || call.getPrevious() == null || call.getPrevious().getOpcode() != Opcodes.DUP
+                        || !(call.getPrevious().getPrevious() instanceof TypeInsnNode alloc)
+                        || alloc.getOpcode() != Opcodes.NEW || !alloc.desc.equals(call.owner)
+                        || !(alloc.getPrevious() instanceof VarInsnNode self) || self.getOpcode() != Opcodes.ALOAD || self.var != 0) return;
+                if (method.name.equals("<init>") && constructors.remove(method.desc)) continue;
+                if (reset != null || method.access != Opcodes.ACC_PRIVATE || !method.name.endsWith("$clearCapturedTooltip")
+                        || !straightLine(method, Opcodes.ALOAD, Opcodes.NEW, Opcodes.DUP, Opcodes.INVOKESPECIAL,
+                                Opcodes.PUTFIELD, Opcodes.RETURN)) return;
+                reset = method;
+            }
+        }
+        if (!constructors.isEmpty() || getter == null || reset == null || capture == null) return;
+
+        // Synchronize only the two tiny field operations. Never hold a lock during potion collection
+        // or a caller's map edits. Reset detaches any previously published views, as in Quark.
+        getter.access |= Opcodes.ACC_SYNCHRONIZED;
+        reset.access |= Opcodes.ACC_SYNCHRONIZED;
+        var init = new InsnList();
+        var ready = new LabelNode();
+        init.add(new VarInsnNode(Opcodes.ALOAD, 0));
+        init.add(read.clone(null));
+        init.add(new JumpInsnNode(Opcodes.IFNONNULL, ready));
+        for (var op : reset.instructions) {
+            if (op.getOpcode() >= 0 && op.getOpcode() != Opcodes.RETURN) init.add(op.clone(null));
+        }
+        init.add(ready);
+        getter.instructions.insert(init);
+        getter.maxStack = Math.max(getter.maxStack, reset.maxStack);
+        capture.instructions.set(potion, new MethodInsnNode(Opcodes.INVOKEVIRTUAL, owner.name, getter.name, getter.desc));
+        writes.forEach((method, write) -> {
+            var code = method.instructions;
+            code.remove(write.getPrevious()); // <init>
+            code.remove(write.getPrevious()); // DUP
+            code.set(write.getPrevious(), new InsnNode(Opcodes.ACONST_NULL));
+        });
+    }
+
+    private static boolean straightLine(MethodNode method, int... opcodes) {
+        if (!method.tryCatchBlocks.isEmpty()) return false;
+        int i = 0;
+        for (var op : method.instructions) {
+            if (op.getOpcode() < 0) continue;
+            if (i == opcodes.length || op.getOpcode() != opcodes[i++]) return false;
+            if (op instanceof VarInsnNode local && local.var != 0) return false;
+        }
+        return i == opcodes.length;
+    }
+
     private static final String BAKE_KEYS = "com.cybersicilian.exile_core.mixin.compat.modernfix.BakeKeysMixin";
 
     // ModernFix writes an insertion-ordered Set, then publishes read-only views of it.
@@ -408,6 +494,7 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
             com.cybersicilian.exile_core.compat.StateViews.apply(targetClass);
         if (mixinClassName.equals(FERRITECORE + "ViewFactoryMixin"))
             com.cybersicilian.exile_core.compat.StateViews.factory(targetClass);
+        if (mixinClassName.equals(QUARK + "CompactTooltipMixin")) deferTooltipMaps(targetClass);
         if (BAKE_KEYS.equals(mixinClassName)) indexBakeKeys(targetClass);
         if (MENU_SCREENS.equals(mixinClassName))
             com.cybersicilian.exile_core.compat.DeferredScreens.NeoForge.apply(targetClass);

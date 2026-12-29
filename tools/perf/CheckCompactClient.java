@@ -1,4 +1,3 @@
-import com.cybersicilian.exile_core.client.perf.DeferredHashMap;
 import com.cybersicilian.exile_core.client.perf.PackedLocations;
 import com.cybersicilian.exile_core.client.perf.SkySample;
 import it.unimi.dsi.fastutil.objects.Reference2ObjectArrayMap;
@@ -6,7 +5,6 @@ import it.unimi.dsi.fastutil.objects.Reference2ObjectMaps;
 import java.util.Arrays;
 import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.Map;
 import java.util.Random;
 import java.util.Spliterator;
 import java.util.concurrent.Callable;
@@ -69,28 +67,6 @@ public final class CheckCompactClient {
         readOnly(() -> snapshot.add(expected.getFirst()));
     }
 
-    private static void attributes() {
-        var a = new DeferredHashMap<String, Integer>();
-        var b = new DeferredHashMap<String, Integer>();
-        assert a.size() == 0 && a.isEmpty() && !a.containsKey("a") && !a.containsValue(42);
-        assert a.get("a") == null && a.getOrDefault("a", 42) == 42;
-        var keys = a.keySet();
-        var entries = a.entrySet();
-        var values = a.values();
-        a.put("a", 40);
-        a.merge("a", 2, Integer::sum);
-        assert keys.contains("a") && values.contains(42);
-        entries.iterator().next().setValue(19);
-        assert a.equals(Map.of("a", 19)) && b.isEmpty();
-        a.clear();
-        a.put(null, null);
-        assert keys.contains(null) && values.contains(null) && a.getOrDefault(null, 3) == null;
-        keys.remove(null);
-        assert a.isEmpty() && entries.isEmpty();
-        a.computeIfAbsent("b", key -> 7);
-        assert entries.contains(Map.entry("b", 7));
-    }
-
     private static void patches() {
         var empty = Reference2ObjectMaps.<String, Integer>emptyMap();
         var a = new Reference2ObjectArrayMap<>(empty);
@@ -138,13 +114,12 @@ public final class CheckCompactClient {
     public static void main(String[] args) throws Exception {
         if (!CheckCompactClient.class.desiredAssertionStatus()) throw new IllegalStateException("Pass -ea");
         locations();
-        attributes();
         patches();
         sky(Vec3.ZERO);
         sky(new Vec3(-0.0, 1, -1));
         var random = new Random(3709);
         for (int i = 0; i < 512; i++)
             sky(new Vec3(random.nextDouble(-3e7, 3e7), random.nextDouble(-256, 384), random.nextDouble(-3e7, 3e7)));
-        System.out.println("PASS ordered immutable snapshot, live map views, patch ownership and 514 exact sky paths");
+        System.out.println("PASS ordered immutable snapshot, patch ownership and 514 exact sky paths");
     }
 }

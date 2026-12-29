@@ -41,7 +41,7 @@ public final class CheckOptimizationOptions {
             new Option("shapeCaches", "ferritecore", "ShapeRowMixin", "7.0.3", false),
             new Option("emptyPatch", "owo", "DerivedComponentsMixin", "0.12.15.6-beta.1+1.21", false),
             new Option("emptyPatch", "ferritecore", "CompactEmptyPatchMixin", "7.0.3", false),
-            new Option("tooltips", "quark", "CompactTooltipMixin", "4.1-489", true),
+            new Option("tooltips", "quark", "CompactTooltipMixin", "4.1-489", false),
             new Option("sky", "iris", "CompactSkyMixin", "1.8.14-beta.1+mc1.21.1", true),
             new Option("animationKeys", "geckolib", "CompactAnimationMixin", "4.9.5", false),
             new Option("animationKeys", "geckolib", "IndexedPlaybackMixin", "4.9.5", false),
