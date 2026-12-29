@@ -69,13 +69,16 @@ A chiseled case has two rows of nine on the front. The middle book in each group
 the original hopper and comparator slot. The twelve other spaces are filled and emptied by hand.
 Sneak to set a book down as a pile.
 
-Look at a book to see its title in the look-at panel. Signed books use their written title.
+Look at a book to see its title just above its spine. Signed books use their written title.
 Other books use their item name, including custom names. The same edition keeps its cover,
 height and trim in any position. The 18 bindings can repeat across different books.
 Ordinary cases keep their block identity, recipes, room values and Arcana power. Older saves load
 each book on the same side and row. The chunk saves the hand-only slots and the chiseled block
 entity keeps its six native slots. Both send binding numbers for rendering. The title provider
 answers for the targeted slot. Use matching client and server builds for these updates.
+Covering a whole side with a solid block pops out the books on that side. Glass and partial
+covers leave the books in place. Covering the front of a chiseled case releases all 18 places,
+including the hopper slots. Its back and sides hold no books.
 Breaking a case releases its books. Moving an ordinary case leaves its books where it stood.
 Regenerate the case models and tags with `python3 tools/guides/gen_bookcases.py`. Check the assets
 with `python3 tools/guides/test_bookcases.py` and exercise the storage path with `BookcaseGameTest`.

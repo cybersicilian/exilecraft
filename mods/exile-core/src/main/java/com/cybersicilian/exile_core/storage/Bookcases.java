@@ -10,6 +10,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
@@ -33,12 +34,12 @@ import net.minecraft.world.level.block.entity.ChiseledBookShelfBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.phys.BlockHitResult;
-import net.neoforged.neoforge.client.model.data.ModelProperty;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.attachment.AttachmentSyncHandler;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.attachment.IAttachmentHolder;
+import net.neoforged.neoforge.client.model.data.ModelProperty;
 import net.neoforged.neoforge.event.entity.player.UseItemOnBlockEvent;
 import org.jetbrains.annotations.Nullable;
 
@@ -52,7 +53,7 @@ public final class Bookcases {
     public static final int CHISELED_COLUMNS = 9;
     public static final int PER_FACE = 2 * PLAIN_COLUMNS;
     public static final ModelProperty<byte[]> NATIVE_BINDINGS = new ModelProperty<>();
-    private static final TagKey<Block> CASES = TagKey.create(Registries.BLOCK,
+    static final TagKey<Block> CASES = TagKey.create(Registries.BLOCK,
             ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "bookcases"));
     private record Place(long pos, int slot) {}
     private record Volume(Place place, ItemStack book) {
@@ -116,7 +117,7 @@ public final class Bookcases {
         return start + (local.y >= .5 ? 0 : columns) + Math.clamp(column, 0, columns - 1);
     }
 
-    /** The look-at panel and interaction use the same face, row and column. */
+    /** The title and interaction use the same face, row and column. */
     public static int target(BlockState state, Direction face, Vec3 at) {
         if (!face.getAxis().isHorizontal()) return -1;
         boolean chiseled = state.is(Blocks.CHISELED_BOOKSHELF);
@@ -189,6 +190,10 @@ public final class Bookcases {
         Vec3 at = event.getUseOnContext().getClickLocation().subtract(Vec3.atLowerCornerOf(pos));
         int index = target(state, event.getFace(), at);
         if (index < 0) return;
+        if (!Block.shouldRenderFace(state, level, pos, event.getFace(), pos.relative(event.getFace()))) {
+            event.cancelWithResult(ItemInteractionResult.CONSUME);
+            return;
+        }
         if (chiseled && nativeSlot(index)) {
             // The native block normally ejects a book even when another book is held.
             if (!held.isEmpty() && held.is(ItemTags.BOOKSHELF_BOOKS)
@@ -234,13 +239,24 @@ public final class Bookcases {
         level.gameEvent(player, GameEvent.BLOCK_CHANGE, pos);
     }
 
+    /** Snapshot positions because checking the last occupied face can remove the entry. */
+    void forEachOccupied(Consumer<BlockPos> check) {
+        for (long pos : List.copyOf(masks.keySet())) check.accept(BlockPos.of(pos));
+    }
+
     /** Called when a different block takes this position, including a piston move or explosion. */
     public static void release(LevelChunk chunk, BlockPos pos) {
+        release(chunk, pos, -1L, book -> Block.popResource(chunk.getLevel(), pos, book));
+    }
+
+    static void release(LevelChunk chunk, BlockPos pos, long selection, Consumer<ItemStack> drop) {
         Bookcases cases = chunk.getExistingDataOrNull(ExileAttachments.BOOKCASES.get());
-        if (cases == null || cases.mask(pos) == 0) return;
-        for (long bits = cases.mask(pos); bits != 0; bits &= bits - 1) {
+        if (cases == null) return;
+        long selected = cases.mask(pos) & selection;
+        if (selected == 0) return;
+        for (long bits = selected; bits != 0; bits &= bits - 1) {
             ItemStack book = cases.take(new Place(pos.asLong(), Long.numberOfTrailingZeros(bits)));
-            if (book != null) Block.popResource(chunk.getLevel(), pos, book);
+            if (book != null) drop.accept(book);
         }
         changed(chunk);
     }

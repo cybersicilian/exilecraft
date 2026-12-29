@@ -75,7 +75,8 @@ public final class BookcaseJade implements IWailaPlugin {
             int index = target(a);
             if (index < 0) return;
             decodeFromData(a).filter(t -> t.pos.equals(a.getPosition()) && t.slot == index)
-                    .ifPresent(t -> tooltip.add(t.name));
+                    .ifPresent(t -> com.cybersicilian.exile_core.storage.client.BookTitle.show(
+                            t.pos, a.getHitResult().getDirection(), t.slot, t.name));
         }
 
         @Override public IElement getIcon(BlockAccessor a, IPluginConfig config, IElement current) {

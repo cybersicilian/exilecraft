@@ -19,12 +19,14 @@ import net.minecraft.server.network.Filterable;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.WrittenBookContent;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.entity.ChiseledBookShelfBlockEntity;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -179,6 +181,72 @@ public final class BookcaseGameTest {
                     .getString().equals("Salt Roads"), "A different title replaces the old one");
             h.assertTrue(shelf.getUpdateTag(level.registryAccess()).getByteArray("ExileBindings")[0] == BookBinding.style(other),
                     "Occupied-to-occupied change");
+            return null;
+        });
+    }
+
+    @GameTest(template = "empty", templateNamespace = "exile_core", batch = "content_trials")
+    public static void coveredBooksPopOutOnce(GameTestHelper h) {
+        var player = MockPlayers.join(h, "covered");
+        MockPlayers.check(h, List.of(player), () -> {
+            var level = h.getLevel();
+            var pos = h.absolutePos(new BlockPos(2, 1, 2));
+            var chunk = level.getChunkAt(pos);
+            var type = ExileAttachments.BOOKCASES.get();
+            var original = new ItemStack(Items.BOOK);
+            original.set(DataComponents.CUSTOM_NAME, Component.literal("Tides"));
+            java.util.function.IntSupplier drops = () -> level.getEntitiesOfClass(ItemEntity.class,
+                    new AABB(pos).inflate(1.5)).stream().map(ItemEntity::getItem)
+                    .filter(stack -> ItemStack.isSameItemSameComponents(stack, original)).mapToInt(ItemStack::getCount).sum();
+            level.setBlockAndUpdate(pos, Blocks.BOOKSHELF.defaultBlockState());
+            player.setItemInHand(InteractionHand.MAIN_HAND, original.copyWithCount(64));
+            for (Direction face : Direction.Plane.HORIZONTAL) {
+                for (int i = 0; i < 16; i++) click(player, pos, face, i);
+            }
+            var cases = chunk.getData(type);
+            h.assertTrue(cases.mask(pos) == -1L, "Full on all sides");
+            level.setBlockAndUpdate(pos.north(), Blocks.GLASS.defaultBlockState());
+            level.setBlockAndUpdate(pos.west(), Blocks.OAK_SLAB.defaultBlockState());
+            level.setBlockAndUpdate(pos.above(), Blocks.STONE.defaultBlockState());
+            h.assertTrue(cases.mask(pos) == -1L && drops.getAsInt() == 0, "Glass, partial and top leave every face");
+            level.setBlockAndUpdate(pos.above(), Blocks.AIR.defaultBlockState());
+            long remaining = -1L;
+            int count = 0;
+            for (Direction face : Direction.Plane.HORIZONTAL) {
+                level.setBlock(pos.relative(face), Blocks.STONE.defaultBlockState(), 2);
+                remaining &= ~(0xFFFFL << (16 * face.get2DDataValue()));
+                count += 16;
+                h.assertTrue(cases.mask(pos) == remaining && drops.getAsInt() == count, "Only " + face + " drops");
+                level.setBlockAndUpdate(pos.relative(face), Blocks.DIRT.defaultBlockState());
+                h.assertTrue(drops.getAsInt() == count, "Cover replacement cannot duplicate books");
+                level.setBlockAndUpdate(pos.relative(face), Blocks.AIR.defaultBlockState());
+            }
+            // Simulate loading data written before covered faces emptied themselves.
+            player.setItemInHand(InteractionHand.MAIN_HAND, original.copy());
+            click(player, pos, Direction.NORTH, 0);
+            var saved = Bookcases.CODEC.encodeStart(level.registryAccess().createSerializationContext(NbtOps.INSTANCE),
+                    cases).getOrThrow();
+            level.setBlockAndUpdate(pos.north(), Blocks.STONE.defaultBlockState());
+            h.assertTrue(drops.getAsInt() == 65, "Single covered book released");
+            cases = Bookcases.CODEC.parse(level.registryAccess().createSerializationContext(NbtOps.INSTANCE),
+                    saved).getOrThrow();
+            chunk.setData(type, cases);
+            BookcaseOcclusion.loaded(chunk);
+            BookcaseOcclusion.loaded(chunk);
+            h.assertTrue(cases.mask(pos) == 0 && drops.getAsInt() == 66, "Saved hidden book released just once");
+            level.setBlockAndUpdate(pos, Blocks.CHISELED_BOOKSHELF.defaultBlockState()
+                    .setValue(HorizontalDirectionalBlock.FACING, Direction.EAST));
+            var shelf = (ChiseledBookShelfBlockEntity) level.getBlockEntity(pos);
+            player.setItemInHand(InteractionHand.MAIN_HAND, original.copyWithCount(18));
+            for (int i = 0; i < 18; i++) click(player, pos, Direction.EAST, i);
+            level.setBlockAndUpdate(pos.west(), Blocks.STONE.defaultBlockState());
+            h.assertTrue(shelf.count() == 6 && Long.bitCount(cases.mask(pos)) == 12, "Closed back keeps all 18");
+            level.setBlockAndUpdate(pos.east(), Blocks.STONE.defaultBlockState());
+            h.assertTrue(shelf.isEmpty() && cases.mask(pos) == 0 && drops.getAsInt() == 84, "Both inventories empty");
+            shelf.setItem(2, original.copy());
+            h.assertTrue(shelf.isEmpty() && drops.getAsInt() == 85, "No hidden automation insert");
+            level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
+            h.assertTrue(drops.getAsInt() == 85, "No second drop on break");
             return null;
         });
     }

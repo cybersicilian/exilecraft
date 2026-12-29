@@ -23,6 +23,7 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.model.BakedModelWrapper;
@@ -43,11 +44,13 @@ public final class BookcaseModel extends BakedModelWrapper<BakedModel> {
                     ExileCore.MODID, "block/bookcase/binding_" + i))).toList();
 
     private record Placement(boolean chiseled, Direction side, int slot, int style) {}
-    private static final Map<Placement, List<BakedQuad>> PLACED = new ConcurrentHashMap<>();
+    private static final Map<Placement, Mesh> PLACED = new ConcurrentHashMap<>();
 
     private BookcaseModel(BakedModel original) { super(original); }
 
     public static void init(IEventBus modBus) {
+        NeoForge.EVENT_BUS.addListener(BookTitle::project);
+        NeoForge.EVENT_BUS.addListener(BookTitle::draw);
         modBus.addListener((ModelEvent.RegisterAdditional e) -> BINDINGS.forEach(e::register));
         modBus.addListener((ModelEvent.BakingCompleted e) -> PLACED.clear());
         modBus.addListener((ModelEvent.ModifyBakingResult e) -> {
@@ -66,7 +69,10 @@ public final class BookcaseModel extends BakedModelWrapper<BakedModel> {
             if (e.getLevel().isClientSide()) VISIBLE.remove(e.getChunk().getPos().toLong());
         });
         NeoForge.EVENT_BUS.addListener((LevelEvent.Unload e) -> {
-            if (e.getLevel().isClientSide()) VISIBLE.clear();
+            if (e.getLevel().isClientSide()) {
+                VISIBLE.clear();
+                BookTitle.clear();
+            }
         });
     }
 
@@ -126,20 +132,54 @@ public final class BookcaseModel extends BakedModelWrapper<BakedModel> {
             int style = source[index];
             if (style <= 0 || style > BookBinding.COUNT) continue;
             if (result == null) result = new ArrayList<>(base);
-            result.addAll(PLACED.computeIfAbsent(new Placement(chiseled, side, i, style), BookcaseModel::place));
+            result.addAll(PLACED.computeIfAbsent(new Placement(chiseled, side, i, style), BookcaseModel::place).quads);
         }
         return result == null ? base : result;
     }
 
+    private record Mesh(List<BakedQuad> quads, @Nullable Vec3 top) {}
+
+    /** Read exactly the binding used by the mesh, including native chiseled slots. */
+    @Nullable static Vec3 spineTop(BlockPos pos, Direction side, int index, boolean chiseled) {
+        byte[] source;
+        int slot;
+        if (chiseled && Bookcases.nativeSlot(index)) {
+            var entity = Minecraft.getInstance().level.getBlockEntity(pos);
+            source = entity == null ? null : entity.getModelData().get(Bookcases.NATIVE_BINDINGS);
+            slot = index / 3;
+        } else {
+            var chunk = VISIBLE.get(ChunkPos.asLong(pos));
+            source = chunk == null ? null : chunk.get(pos.asLong());
+            slot = index;
+        }
+        if (source == null || slot >= source.length || source[slot] <= 0 || source[slot] > BookBinding.COUNT) return null;
+        var key = new Placement(chiseled, side, chiseled ? index : index % Bookcases.PER_FACE, source[slot]);
+        return PLACED.computeIfAbsent(key, BookcaseModel::place).top;
+    }
+
     /** The mesh stands at the centre of the bottom board. Translate only, including its page edges and foil. */
-    private static List<BakedQuad> place(Placement p) {
+    private static Mesh place(Placement p) {
         int columns = p.chiseled ? Bookcases.CHISELED_COLUMNS : Bookcases.PLAIN_COLUMNS;
         float across = ((columns - 1) * .5f - p.slot % columns) * (p.chiseled ? 1.5f : 1.25f) / 16;
         float up = p.slot < columns ? 7.5f / 16 : 0;
         Direction left = p.side.getClockWise();
         var model = Minecraft.getInstance().getModelManager().getModel(BINDINGS.get(p.style - 1));
         var faces = model.getQuads(null, p.side, RandomSource.create(0L), ModelData.EMPTY, null);
-        return faces.stream().map(q -> shift(q, across * left.getStepX(), up, across * left.getStepZ())).toList();
+        var quads = faces.stream().map(q -> shift(q, across * left.getStepX(), up, across * left.getStepZ())).toList();
+        // The highest outward-facing quad is the spine. Anchor the label to its upper edge.
+        Vec3 top = null;
+        for (var quad : quads) {
+            if (quad.getDirection() != p.side) continue;
+            int[] v = quad.getVertices();
+            double x = 0, y = 0, z = 0;
+            for (int i = IQuadTransformer.POSITION; i < v.length; i += IQuadTransformer.STRIDE) {
+                x += Float.intBitsToFloat(v[i]);
+                y = Math.max(y, Float.intBitsToFloat(v[i + 1]));
+                z += Float.intBitsToFloat(v[i + 2]);
+            }
+            if (top == null || y > top.y) top = new Vec3(x / 4, y, z / 4);
+        }
+        return new Mesh(quads, top);
     }
 
     private static BakedQuad shift(BakedQuad quad, float dx, float dy, float dz) {
