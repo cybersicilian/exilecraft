@@ -33,6 +33,7 @@ pub fn reconcile(ctx: &ReducerContext, w: u64, s: &snap::Snapshot) {
         let mut accounts = old_towns.get(&t.id).and_then(|o| o.accounts.as_deref())
             .and_then(|a| serde_json::from_str::<exile_sim_rules::econ::life::Tally>(a).ok()).unwrap_or_default();
         accounts.policy = s.policy.clone();
+        accounts.ring_factor = s.ring_factor(t);
         let row = EconTown {
             accounts: serde_json::to_string(&accounts).ok(),
             id: 0, world: w, town: t.id.clone(), name: t.name.clone(), tier: t.tier.clone(),

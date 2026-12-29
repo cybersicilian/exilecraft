@@ -61,7 +61,7 @@ export async function mount(root,options) {
   </div></header><p id="stamp"></p><p id="state" role="status">Loading economic rules…</p>
   <div class="grid" id="lab" hidden><aside><h2>Scenario</h2>
   <label>Market<select id="town"></select></label><label>Good<select id="good"></select></label>
-  <label>Stock (%)<input id="stock" type="number" min="0" max="500" value="100"></label>
+  <label><span id="stockLabel">Stock (%)</span><input id="stock" type="number" min="0" max="500" value="100"></label>
   <div class="row actions"><button id="run">▷ Compare</button><button id="reset">Reset</button></div>
   <div id="advanced"><label>Days<input id="days" type="number" min="1" max="60" value="7"></label>
   ${fields.slice(1).map(([id,name,v,max])=>'<label>'+name+'<input type="number" id="'+id+'" min="0" max="'+max+'" value="'+(v??'')+'" placeholder="Inherit"></label>').join("")}
@@ -76,9 +76,20 @@ export async function mount(root,options) {
     clearTimeout(watch);worker?.terminate();worker=null;
     $("run").textContent="▷ Compare";
   }
+  function stockInput(){
+    const input=$("stock");
+    $("stockLabel").textContent=boards?"Stock (Units)":"Stock (%)";
+    input.step=boards?"any":"1";
+    input.max=boards?"1000000000000":"500";
+    input.required=boards;
+    input.value=boards?quote()[1]:100;
+  }
+  function quote(){
+    return frame.markets[+$("town").value].quotes.find(q=>q[0]===$("good").value);
+  }
   function reset(){
     for(const [id,,v] of fields) $(id).value=v??"";
-    $("road").value="";$("close").checked=false;
+    $("road").value="";$("close").checked=false;stockInput();
   }
   function invalidate(){
     stop();$("out").replaceChildren();status("Ready to compare against the frozen snapshot.");
@@ -102,7 +113,7 @@ export async function mount(root,options) {
     $("advanced").hidden=$("help").hidden=boards;
     $("stamp").textContent=(s.sample?"Sample · ":"")+source+" · Day "+s.day+" · Frozen until recaptured";
     choices("town",(s.markets??s.towns).map((t,i)=>[i,t.name||"Market "+(i+1)]));
-    reset();goods();invalidate();
+    goods();reset();invalidate();
     if(boards)publicMarket();
     else {
       status("Local simulation only. The game and live database stay unchanged.");
@@ -125,8 +136,8 @@ export async function mount(root,options) {
       '<text x="86" y="232">'+fmt(xmin)+'</text><text x="346" y="232" text-anchor="middle">'+esc(xlabel)+'</text><text x="606" y="232" text-anchor="end">'+fmt(xmax)+'</text></g>'+lines+'</svg>';
   }
   function publicMarket(){
-    const [id,stock,target,...prices]=frame.markets[+$("town").value].quotes.find(q=>q[0]===$("good").value);
-    const price=prices.at(-1),next=stock*Number($("stock").value)/100;
+    const [,stock,target,...prices]=quote();
+    const price=prices.at(-1),next=Number($("stock").value);
     const ratio=wasm.price_ratio(stock,target),modified=wasm.price_ratio(next,target);
     const n=Array.from({length:65},(_,i)=>i*Math.max(1,stock,next,target*2)/64);
     const a=Array.from({length:61},(_,i)=>(i+4)/16);
@@ -188,7 +199,9 @@ export async function mount(root,options) {
       '<label><span id="label"></span><input id="day" type="range" min="1" max="'+data.scenario.length+'" value="'+data.scenario.length+'"></label></section><div id="report"></div>';
     choices("metric",Object.entries(metrics));$("metric").onchange=timeline;$("day").oninput=draw;
     timeline();draw();
-    status("Simulated · Day 1 ends at the next dawn. Weather, migration, new construction and player activity are held fixed."+
+    const audit=data.opening;
+    const warning=audit?.mismatches?"Opening prices differ for "+audit.mismatches+" of "+audit.quotes+" quotes. ":"";
+    status(warning+"Simulated · Day 1 ends at the next dawn. Weather, migration, new construction and player activity are held fixed."+
       (frame.inflation?"":" No inflation census supplied. The price level stays fixed."));
   }
   function compare(){
@@ -234,6 +247,7 @@ export async function mount(root,options) {
   };
   panel.querySelector("aside").oninput=e=>{
     if(e.target.id==="town")goods();
+    if(boards&&["town","good"].includes(e.target.id))stockInput();
     invalidate();
     if(boards&&$("stock").checkValidity())publicMarket();
   };

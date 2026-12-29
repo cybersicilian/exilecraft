@@ -42,6 +42,7 @@ pub fn world(s: &Snapshot) -> Result<World, &'static str> {
             policy: s.policy.clone(),
             ..Default::default()
         });
+        tally.ring_factor = s.ring_factor(t);
         if !tally.policy.valid() {
             return Err("Invalid policy.");
         }

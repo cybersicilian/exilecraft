@@ -59,7 +59,7 @@ pub fn day(w: &World, r: &Request, ships: &[Caravan]) -> Value {
         }
         for (id, u) in &p.tally.output {
             if let Some(g) = w.good(id) {
-                let value = *u * w.price(&p.town, g) as f64;
+                let value = *u * w.price(p, g) as f64;
                 nominal += value;
                 real += *u * g.base as f64;
                 *industries.entry(id).or_insert(0.) += value;
@@ -100,12 +100,12 @@ pub fn day(w: &World, r: &Request, ships: &[Caravan]) -> Value {
                     let inputs = rc
                         .inputs
                         .iter()
-                        .filter_map(|(id, n)| Some(*n * w.price(&p.town, w.good(id)?) as f64))
+                        .filter_map(|(id, n)| Some(*n * w.price(p, w.good(id)?) as f64))
                         .sum::<f64>();
                     (
                         inputs,
                         w.good(&rc.product)
-                            .map_or(0., |x| w.price(&p.town, x) as f64)
+                            .map_or(0., |x| w.price(p, x) as f64)
                             - inputs,
                     )
                 })
@@ -128,7 +128,7 @@ pub fn day(w: &World, r: &Request, ships: &[Caravan]) -> Value {
         .iter()
         .map(|t| {
             let stock = t.town.stock(&g.id);
-            let px = w.price(&t.town, g);
+            let px = w.price(t, g);
             let spare = (stock - t.town.kept(g)).floor().max(0.);
             let bid = (t.town.target(g) - stock)
                 .ceil()
@@ -140,7 +140,7 @@ pub fn day(w: &World, r: &Request, ships: &[Caravan]) -> Value {
     let curves: Vec<_> = (1..=64)
         .map(|i| {
             let ratio = i as f64 / 16.;
-            let limit = g.base as f64 * w.price_level * ratio;
+            let limit = g.base as f64 * w.local_level(p) * ratio;
             let mut bids = 0.;
             let mut asks = 0.;
             let mut personal = 0.;
@@ -153,7 +153,7 @@ pub fn day(w: &World, r: &Request, ships: &[Caravan]) -> Value {
                 let mut hi = aim * 12. + hand + 1.;
                 for _ in 0..32 {
                     let mid = (lo + hi) / 2.;
-                    if price_multiplier(mid, aim) > ratio {
+                    if price_multiplier(mid, aim) * w.local_level(t) > ratio * w.local_level(p) {
                         lo = mid;
                     } else {
                         hi = mid;

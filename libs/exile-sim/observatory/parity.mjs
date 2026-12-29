@@ -16,9 +16,13 @@ const module=await WebAssembly.compile(bytes);
 let result;
 globalThis.self={postMessage:r=>{result=r}};
 replayWorker();
-const town=snapshot.towns.findIndex(t=>t.market.some(q=>q.stock>0));
-assert.ok(town>=0,"No positive stock to shock");
-const good=snapshot.towns[town].market.find(q=>q.stock>0).good;
+// A real world can have empty stores in every market. Perturb demand there.
+const stocked=snapshot.towns.some(t=>t.market.some(q=>q.stock>0));
+const usable=q=>stocked?q.stock>0:q.target>0;
+const town=snapshot.towns.findIndex(t=>t.market.some(usable));
+assert.ok(town>=0,"No market with stock or demand to shock");
+const good=snapshot.towns[town].market.find(usable).good;
+const shock=stocked?{stock:50,money:150,dividend:1,tax:10}:{demand:150,money:150};
 let numbers=0,maxError=0,leaves=0;
 function check(a,b){
   if(typeof a==="number"){
@@ -39,7 +43,7 @@ function check(a,b){
   }else assert.ok(a===b,"Value mismatch");
   leaves++;
 }
-for(const change of [{},{stock:50,money:150,dividend:1,tax:10}]){
+for(const change of [{},shock]){
   const request={snapshot,town,good,days:3,change};
   const input=JSON.stringify(request);
   const proc=spawnSync(native,[],{input,maxBuffer:128*1024*1024});
@@ -48,9 +52,11 @@ for(const change of [{},{stock:50,money:150,dividend:1,tax:10}]){
   await self.onmessage({data:{module,request}});
   assert.ok(result&&!result.error,"Worker replay failed");
   check(JSON.parse(proc.stdout),result);
+  console.log("Opening prices",result.opening);
+  if(!snapshot.sample)assert.equal(result.opening.mismatches,0,"Opening game prices differ");
   assert.equal(result.baseline.length,3);
   assert.equal(result.scenario.length,3);
   const same=JSON.stringify(result.baseline)===JSON.stringify(result.scenario);
-  assert.equal(same,!change.stock,"Unexpected scenario response");
+  assert.equal(same,change!==shock,"Unexpected scenario response");
 }
-console.log({day:snapshot.day,sample:!!snapshot.sample,towns:snapshot.towns.length,leaves,numbers,maxError});
+console.log({day:snapshot.day,sample:!!snapshot.sample,shock,towns:snapshot.towns.length,leaves,numbers,maxError});

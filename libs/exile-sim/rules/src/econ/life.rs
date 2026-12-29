@@ -289,6 +289,8 @@ pub struct Place {
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct Tally {
     #[serde(default)]
+    pub ring_factor: Option<f64>,
+    #[serde(default)]
     pub policy: Policy,
     #[serde(default)]
     pub arrears: i64,
@@ -412,14 +414,24 @@ pub struct Report {
     pub tolls: i64,
 }
 
+/// Match Commons PriceRule.unitPrice followed by PriceLevel.apply. Both round to copper.
+pub fn unit_price(base: i64, stock: f64, target: f64, level: f64) -> i64 {
+    let local = (base as f64 * price_multiplier(stock, target)).round().max(1.);
+    (local * level).round().max(1.) as i64
+}
+
 impl World {
     pub fn good(&self, id: &str) -> Option<&Good> {
         self.goods.iter().find(|g| g.id == id)
     }
 
+    pub fn local_level(&self, place: &Place) -> f64 {
+        self.price_level * place.tally.ring_factor.unwrap_or(1.)
+    }
+
     /// Today's price of a good at a town, in copper, never below one.
-    pub fn price(&self, town: &Town, g: &Good) -> i64 {
-        (g.base as f64 * price_multiplier(town.stock(&g.id), town.target(g)) * self.price_level).round().max(1.0) as i64
+    pub fn price(&self, place: &Place, g: &Good) -> i64 {
+        unit_price(g.base, place.town.stock(&g.id), place.town.target(g), self.local_level(place))
     }
 
     /// The work a trade does at a town this month and the yield on its product: a trade from the land makes its
@@ -662,7 +674,7 @@ fn pay(w: &mut World, pi: usize, i: usize) {
     let p = &w.places[pi].people[i];
     let Some((recipe, _)) = w.today(&w.places[pi].town, &p.trade) else { return };
     let town = &w.places[pi].town;
-    let value = |id: &str| w.good(id).map_or(0, |g| w.price(town, g)) as f64;
+    let value = |id: &str| w.good(id).map_or(0, |g| w.price(&w.places[pi], g)) as f64;
     let inputs: f64 = recipe.inputs.iter().map(|(g, u)| value(g) * u).sum();
     let owed = ((p.made * (value(&recipe.product) - inputs)).max(0.0) * WAGE_SHARE).round() as i64;
     let gross = owed.min(town.treasury.max(0));
@@ -694,10 +706,10 @@ fn eat(w: &mut World, pi: usize, i: usize) {
 }
 
 pub fn household_price(w: &World, place: &Place, g: &Good) -> (i64, f64) {
-    let price = w.price(&place.town, g);
+    let price = w.price(place, g);
     let charged = place.tally.policy.price(&g.id, price);
     let ratio = price_multiplier(place.town.stock(&g.id), place.town.target(g));
-    (charged, if charged == price { ratio } else { charged as f64 / (w.price_level * g.base.max(1) as f64) })
+    (charged, if charged == price { ratio } else { charged as f64 / (w.local_level(place) * g.base.max(1) as f64) })
 }
 
 /// Their own buying at the market hour: needs first, then wants, each along the demand curve at today's price.

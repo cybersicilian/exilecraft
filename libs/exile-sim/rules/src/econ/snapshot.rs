@@ -62,6 +62,7 @@ pub struct Town {
     pub tier: String,
     pub population: i32,
     pub accounts: Option<crate::econ::life::Tally>,
+    pub ring_factor: Option<f64>,
     pub treasury: i64,
     pub mood: f64,
     pub dimension: String,
@@ -206,5 +207,23 @@ impl Snapshot {
         let tier = r.tier.max(1);
         let Some(p) = self.processes.iter().filter(made).filter(|p| p.tier <= tier).max_by_key(|p| p.tier) else { return None };
         Some(p.acts(tier, &self.items))
+    }
+}
+
+impl Snapshot {
+    /// Commons sends ringFactor from the market. Earlier v1 exports only carry rounded
+    /// prices. Use a historical RingPrices step only if the entire board identifies it.
+    pub fn ring_factor(&self, town: &Town) -> Option<f64> {
+        if let Some(k) = town.ring_factor.or_else(|| town.accounts.as_ref()?.ring_factor) {
+            return (k.is_finite() && k > 0. && k <= 20.).then_some(k);
+        }
+        let mut fits = [1., 1.5, 3., 8., 20.].into_iter().filter(|k| {
+            town.market.iter().all(|q| {
+                let Some(g) = self.goods.iter().find(|g| g.id == q.good) else { return false };
+                super::life::unit_price(g.base, q.stock, q.target, self.price_level * k) == q.price
+            })
+        });
+        let k = fits.next()?;
+        fits.next().is_none().then_some(k)
     }
 }

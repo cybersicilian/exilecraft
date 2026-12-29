@@ -8,7 +8,11 @@ The web worker instantiates the Rust rules compiled to WebAssembly without host 
 
 Both branches run the game clock's `econ::life::advance`, station work, food, markets and trade in 100-tick slices. They use the same inflation census and dawn adjustment when supplied. Day one ends at the next dawn and may cover a partial day. Live frames carry work in progress, outstanding dividends and caravans. Daily game exports lack these database-only fields and restart them at defaults. The forecast holds external events, weather, calendar month, autonomous migration, town upkeep, construction, factories outside the town economy, private financial positions and player actions fixed. It is a conditional economic projection. A replay of the entire server would also need those systems, the original tick batches and player inputs.
 
-The public board shows approximate price effects from rounded quotes and the game demand functions only. It receives no private town books. To compare the whole economy from live data use the database viewer with the paired module. A scenario never changes server configuration.
+On the public board, enter stock in units to test a delivery even when the market is empty. Price effects use the rounded starting quote and are approximate. Demand follows the game rules. It receives no private town books. To compare the whole economy from live data use the database viewer with the paired module. A scenario never changes server configuration.
+
+## Verifying Opening Prices
+
+Town prices round to copper before applying the local price level and again afterward, as Commons does. New exports include the town’s ring factor. For earlier exports the loader uses a historical ring multiplier only when it uniquely fits all the town’s quotes. An ambiguous or inconsistent board defaults to the global level. The comparison counts opening mismatches before either replay advances. Check those counts before interpreting a forecast. A match based on inferred factors checks consistency. To verify independently, hold those factors fixed against a later save.
 
 ## Reading the Results
 

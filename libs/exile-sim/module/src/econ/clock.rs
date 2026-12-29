@@ -188,7 +188,7 @@ pub fn store(ctx: &ReducerContext, w: &EconWorld, l: Loaded, r: &Report) {
         let [asked, got] = p.tally.today.get(&m.good).copied().unwrap_or([0.0, 0.0]);
         let row = EconMarket {
             stock: round(stock), target: round(p.town.target(g)), makes: made,
-            ratio: (price_multiplier(stock, p.town.target(g)) * 1000.0).round() / 1000.0, price: world.price(&p.town, g),
+            ratio: (price_multiplier(stock, p.town.target(g)) * 1000.0).round() / 1000.0, price: world.price(p, g),
             met: p.tally.met.get(&m.good).map_or(m.met, |s| (s * 1000.0).round() / 1000.0), asked, got,
             ..m.clone()
         };
@@ -235,7 +235,7 @@ fn prices(ctx: &ReducerContext, w: u64, day: i64, l: &Loaded, names: &[&String])
                 continue;
             }
             ctx.db.econ_price().insert(EconPrice {
-                id: 0, world: w, day, town: names[i].clone(), good: g.id.clone(), price: world.price(&p.town, g),
+                id: 0, world: w, day, town: names[i].clone(), good: g.id.clone(), price: world.price(p, g),
             });
         }
     }

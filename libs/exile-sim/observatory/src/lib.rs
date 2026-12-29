@@ -210,9 +210,20 @@ pub fn compare(bytes: &[u8]) -> Result<Value, &'static str> {
     if !(1..=60).contains(&r.days) || r.town >= w.places.len() || w.good(&r.good).is_none() {
         return Err("Pick a market, a good and 1–60 days.");
     }
+    // Compare the loaded economy to the game's quotes before advancing either branch.
+    let mut quotes = 0;
+    let mut mismatches = 0;
+    for (place, town) in w.places.iter().zip(&r.snapshot.towns) {
+        for q in &town.market {
+            quotes += 1;
+            if w.good(&q.good).map(|g| w.price(place, g)) != Some(q.price) {
+                mismatches += 1;
+            }
+        }
+    }
     let mut changed = w.clone();
     apply(&mut changed, &r)?;
-    Ok(json!({"baseline":run(w,&r),"scenario":run(changed,&r)}))
+    Ok(json!({"opening":{"quotes":quotes,"mismatches":mismatches},"baseline":run(w,&r),"scenario":run(changed,&r)}))
 }
 
 // One worker owns one instance. Expose a single bounded buffer without raw-pointer dereferences.

@@ -406,3 +406,34 @@ fn withholding_does_not_issue_coin_or_change_gross_output() {
     assert_eq!(p.town.treasury+p.people[0].purse,100);
     assert!(p.wages>=p.tally.taxes);
 }
+
+#[test]
+fn regional_prices_round_twice_like_commons() {
+    // At 5 units against a target of 10, 3 * 1.5157 rounds to 5 before the 1.5 ring step.
+    assert_eq!(unit_price(3, 5., 10., 1.5), 8);
+    assert_eq!(unit_price(1, 100., 1., 3.), 3);
+    let mut p = place(town(12, 0, &[]), vec![]);
+    p.town.uses.insert("grain".into(), 1.);
+    p.tally.ring_factor = Some(1.5);
+    let mut w = world(vec![p]);
+    w.price_level = 0.8;
+    assert_eq!(w.price(&w.places[0], &w.goods[0]), 10);
+}
+
+#[test]
+fn legacy_boards_require_a_unique_consistent_ring() {
+    use crate::econ::snapshot::Snapshot;
+    let mut frame: Snapshot = serde_json::from_str(r#"{
+      "priceLevel":0.8, "goods":[{"id":"a","base":3},{"id":"b","base":5}],
+      "towns":[{"market":[{"good":"a","stock":0,"target":1,"price":14},
+                          {"good":"b","stock":0,"target":1,"price":24}]}]
+    }"#).unwrap();
+    assert_eq!(frame.ring_factor(&frame.towns[0]), Some(1.5));
+    frame.towns[0].market[1].price = 16;
+    assert_eq!(frame.ring_factor(&frame.towns[0]), None);
+    frame.towns[0].ring_factor = Some(3.);
+    assert_eq!(frame.ring_factor(&frame.towns[0]), Some(3.));
+    frame.towns[0].ring_factor = None;
+    frame.towns[0].market.clear();
+    assert_eq!(frame.ring_factor(&frame.towns[0]), None);
+}

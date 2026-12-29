@@ -114,6 +114,7 @@ public final class EconomyView {
         o.addProperty("tier", lower(s.tier.name()));
         o.addProperty("population", s.population());
         o.addProperty("treasury", s.market.treasury());
+        o.addProperty("ringFactor", s.market.ringFactor());
         o.addProperty("mood", round(s.averageMood(), 1));
         o.addProperty("dimension", place.dimension());
         o.addProperty("x", place.x());
