@@ -115,6 +115,14 @@ public final class StationPanel extends BlockEntityHost<CraftingStumpBlockEntity
                 return MachinePanel.State.of(MachinePanel.Kind.STARVED,
                         Component.translatable(KEY + "why.parts", next.rank(), names(ladder, missing))).pointing(at, stack(ladder, first));
             }
+        } else {
+            var upgrade = ladder.upgrade(standing.tier().station());
+            if (upgrade.isPresent()) {
+                Item item = BuiltInRegistries.ITEM.get(ResourceLocation.parse(upgrade.get().station()));
+                if (item != net.minecraft.world.item.Items.AIR)
+                    return MachinePanel.State.of(MachinePanel.Kind.IDLE, Component.translatableWithFallback(
+                            KEY + "why.upgrade", "Upgrade to %s", item.getDescription())).pointing(at, new ItemStack(item));
+            }
         }
         return MachinePanel.State.of(MachinePanel.Kind.IDLE, Component.translatable(KEY + "why.idle", standing.built(), ladder.top()));
     }

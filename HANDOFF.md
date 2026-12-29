@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-29 · [Nightly .9 review fixes](https://github.com/cybersicilian/exilecraft/issues/3798)** · Inventory, picker, hints, guide focus, cellar, apothecary and station cues. Targeted javac and five tests passed. Check paired play and latest owner revisions before release.
+
 **2026-12-28 · Towns #3800** · .9 Ledger → World → Towns, desk and law links. Java 21 and offline checks passed. Paired play pending.
 
 **2026-12-28 · [Player changelog](launcher/delivery/README.md#automatic-website-releases) · [#3706](https://github.com/cybersicilian/exilecraft/issues/3706)** · All 16 releases through Nightly .8 and launcher 1.1.5 revised. Local Worker and R2 replay passed, 70 bullets, 16 tag links, filters at 320/390/1280 px. Pending Worker deployment and next signed launcher.

@@ -42,10 +42,10 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 /** A deliberate action, separate from ordinary Use. The client supplies only an id.
  * Rebuild the target from server sight lines and check the hands, permission and perk again on selection. */
 final class PerkAction {
-    record Action(String needs, String how, Predicate<PerkAction> matches, Predicate<PerkAction> run) {}
+    record Action(int order, String needs, String how, Predicate<PerkAction> matches, Predicate<PerkAction> run) {}
     static final Map<String, Action> actions = new LinkedHashMap<>();
     static void add(String id, String needs, String how, Predicate<PerkAction> matches, Predicate<PerkAction> run) {
-        if (actions.putIfAbsent(id, new Action(needs, how, matches, run)) != null)
+        if (actions.putIfAbsent(id, new Action(actions.size(), needs, how, matches, run)) != null)
             throw new IllegalArgumentException(id);
     }
 
@@ -97,6 +97,18 @@ final class PerkAction {
     }
     static final Map<ServerPlayer,Offer> offers=new WeakHashMap<>();
 
+    /** Read only owned keys, retaining the authored action order for the picker. */
+    static List<String> candidates(Set<String> perks, Set<String> verbs) {
+        List<String> result = new ArrayList<>();
+        for (String key : perks) if (!key.startsWith("feat.") && actions.containsKey(key)) result.add(key);
+        for (String verb : verbs) {
+            String key = "feat." + verb;
+            if (actions.containsKey(key)) result.add(key);
+        }
+        result.sort(Comparator.comparingInt(key -> actions.get(key).order()));
+        return result;
+    }
+
     static void use(ServerPlayer p, String id) {
         if (!p.isAlive() || p.isSpectator() || p.isSleeping() || !p.mayBuild()) return;
         if (!ready(p, id.isEmpty() ? "picker" : "action", 4)) return;
@@ -106,10 +118,11 @@ final class PerkAction {
             offers.remove(p);
             Set<String> ids=new HashSet<>();
             List<String> rows = new ArrayList<>();
-            for (var entry : actions.entrySet()) {
-                Action a = entry.getValue();
-                if (has(p,entry.getKey()) && a.matches.test(c) && ids.add(entry.getKey()))
-                    rows.add(entry.getKey()+"\n"+a.needs+"\n"+a.how);
+            var verbs = Characters.verbs(p);
+            for (String key : candidates(ExileSkills.progress(p).perks(), verbs)) {
+                Action a = actions.get(key);
+                if (has(p,key) && a.matches.test(c) && ids.add(key))
+                    rows.add(key+"\n"+a.needs+"\n"+a.how);
             }
             if (rows.isEmpty()) Cue.no(p);
             else {

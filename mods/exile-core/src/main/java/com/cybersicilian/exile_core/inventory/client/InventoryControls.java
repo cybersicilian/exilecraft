@@ -86,7 +86,13 @@ public final class InventoryControls {
         if (host.handResult().isActive()) return false;
         Slot result = host.handResult();
         int right = result.x - 1, top = result.y - 1 - InventoryLayout.SLOT;
-        return x >= right - HINT_WIDTH && x < right && y >= top && y < top + GRID_HEIGHT;
+        return lockedHit(x, y, right, top);
+    }
+
+    static boolean lockedHit(int x, int y, int right, int top) {
+        int slot = InventoryLayout.SLOT;
+        return x >= right - HINT_WIDTH && x < right && y >= top && y < top + GRID_HEIGHT
+                || x >= right && x < right + slot && y >= top + slot && y < top + 2 * slot;
     }
 
     public static List<Component> gridHint() {

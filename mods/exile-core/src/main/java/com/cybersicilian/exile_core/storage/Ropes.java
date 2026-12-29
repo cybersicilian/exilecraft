@@ -272,14 +272,19 @@ public final class Ropes {
     private static void close(ServerPlayer player, ServerLevel level, List<BlockPos> loop, Stockpiles.Size size) {
         Corners c = rectangle(loop);
         if (c == null || !c.fits(size.maxSide())) {
-            refuse(player, loop);
+            if (c == null) refuse(player, loop, Why.PLACE, Component.translatableWithFallback(
+                    "exile_core.stockpile.shape", "Set four corner posts around a rectangle of clear ground."));
+            else refuse(player, loop, Why.UNSKILLED, Component.translatableWithFallback(
+                    "exile_core.stockpile.size", "Inside %s × %s. Construction allows up to %s × %s.",
+                    c.width(), c.depth(), size.maxSide(), size.maxSide()));
             return;
         }
         int x0 = c.x0(), x1 = c.x1(), z0 = c.z0(), z1 = c.z1(), y = c.y();
         StockpileData data = StockpileData.get(level);
         Stockpiles.Area area = Stockpiles.Area.inside(new Pos(x0, y, z0), new Pos(x1, y, z1), size.maxHeight());
         if (!data.touching(new BlockPos(area.minX(), y, area.minZ()), new BlockPos(area.maxX(), area.topY(), area.maxZ())).isEmpty()) {
-            refuse(player, loop);
+            refuse(player, loop, Why.BUSY, Component.translatableWithFallback(
+                    "exile_core.stockpile.overlap", "Move the posts clear of the other stockpile."));
             return;
         }
         data.add(area, size.maxHeight());
@@ -384,8 +389,9 @@ public final class Ropes {
     }
 
     /** A loop that won't make a stockpile: dust puffs at each of its posts, and the knock. */
-    private static void refuse(ServerPlayer player, List<BlockPos> loop) {
+    private static void refuse(ServerPlayer player, List<BlockPos> loop, Why why, Component reason) {
         for (BlockPos p : loop) Cue.mark(player, p);
-        if (!loop.isEmpty()) Cue.no(player, loop.get(loop.size() - 1), Why.PLACE);
+        if (!loop.isEmpty()) Cue.no(player, loop.get(loop.size() - 1), why);
+        Cue.read(player, List.of(reason));
     }
 }

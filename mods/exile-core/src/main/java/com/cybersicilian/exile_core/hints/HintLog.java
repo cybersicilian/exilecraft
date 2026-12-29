@@ -39,8 +39,7 @@ public record HintLog(List<String> texts) implements CustomPacketPayload {
     static void tick(ServerPlayer player) {
         if (player.tickCount % EVERY != 0) return;
         HintsSeen seen = player.getData(ExileHints.SEEN);
-        List<String> now = !ExileHints.enabled() ? List.of() : RecentHints.of(seen.ids(), HintTable.INSTANCE.book())
-                .stream().filter(text -> !seen.cleared().contains(text)).toList();
+        List<String> now = !ExileHints.enabled() ? List.of() : seen.visible(HintTable.INSTANCE.book());
         if (now.equals(SENT.get(player.getUUID()))) return;
         if (ToClient.send(player, new HintLog(now))) SENT.put(player.getUUID(), now);
     }

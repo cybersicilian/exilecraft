@@ -25,6 +25,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FormattedText;
 import net.minecraft.network.chat.Style;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
+import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Mth;
@@ -83,6 +85,20 @@ public final class HintJournal {
     private static List<String> texts = List.of();
     /** Built from {@link #texts} when first drawn, once the process registry has loaded. */
     @Nullable private static List<Entry> entries;
+    // Bounded by the current server list. Widths are fixed in GUI pixels.
+    private static final java.util.Map<Entry, List<FormattedCharSequence>> headlines = new java.util.IdentityHashMap<>();
+    private static Entry bodyEntry;
+    private static int bodyStep;
+    private static List<FormattedCharSequence> bodyLines = List.of();
+
+    private static void invalidateLayout() {
+        entries = null;
+        front = step = 0;
+        headlines.clear();
+        bodyEntry = null;
+        bodyLines = List.of();
+    }
+
     private static boolean joined, wasOpen;
     /** Milliseconds still to stay open, counted only with no screen up; when it last opened or folded; the last frame. */
     private static long left, turnedAt, lastFrame;
@@ -95,6 +111,8 @@ public final class HintJournal {
 
     public static void init(IEventBus modBus) {
         HintJournalConfig.register();
+        modBus.addListener((RegisterClientReloadListenersEvent e) ->
+                e.registerReloadListener((ResourceManagerReloadListener) rm -> invalidateLayout()));
         HintLog.onLog = HintJournal::accept;
         modBus.addListener((RegisterGuiLayersEvent e) -> e.registerAboveAll(LAYER, (g, delta) -> render(g)));
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> {
@@ -116,9 +134,7 @@ public final class HintJournal {
         boolean fresh = joined && !log.texts().isEmpty() && !texts.contains(log.texts().get(0));
         joined = true;
         texts = log.texts();
-        entries = null;
-        front = 0;
-        step = 0;
+        invalidateLayout();
         left = fresh ? Math.max(NEW_MS, Hint.readingMillis(Hint.words(Component.translatable(texts.get(0)).getString()))) : 0;
     }
 
@@ -257,6 +273,8 @@ public final class HintJournal {
 
     /** A hint's headline, wrapped beside its icon; past {@link #HEAD_LINES} it is cut with an ellipsis. */
     private static List<FormattedCharSequence> headline(Font font, Entry e) {
+        var cached = headlines.get(e);
+        if (cached != null) return cached;
         List<FormattedText> rows = font.getSplitter().splitLines(e.head(), HEAD_W, Style.EMPTY);
         List<FormattedCharSequence> out = new ArrayList<>();
         for (int i = 0; i < rows.size() && i < HEAD_LINES; i++) {
@@ -265,6 +283,7 @@ public final class HintJournal {
                 row = FormattedText.composite(font.substrByWidth(row, HEAD_W - font.width("…")), FormattedText.of("…"));
             out.add(Language.getInstance().getVisualOrder(row));
         }
+        headlines.put(e, out);
         return out;
     }
 
@@ -282,6 +301,15 @@ public final class HintJournal {
      * what it is for and its first step, or every step where no block can tell which you are on.
      */
     private static List<FormattedCharSequence> body(Font font, Entry e) {
+        if (bodyEntry != e || bodyStep != step) {
+            bodyLines = wrapBody(font, e);
+            bodyEntry = e;
+            bodyStep = step;
+        }
+        return bodyLines;
+    }
+
+    private static List<FormattedCharSequence> wrapBody(Font font, Entry e) {
         int wide = W - 2 * PAD;
         Process p = e.process();
         if (p == null) return font.split(Component.translatable(e.text()), wide);
