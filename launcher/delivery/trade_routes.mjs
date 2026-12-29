@@ -20,8 +20,10 @@ export function validRoutes(e,{list,row,integer}){
   });
 }
 
-export function routePanel(routes){
-  return `<div id="routes" hidden data-links='${JSON.stringify(routes)}'>
+export function routePanel(routes,runs){
+  const mapped=new Set(runs.map(([index])=>index));
+  const links=routes.map((r,i)=>({...r,mapped:mapped.has(i)}));
+  return `<div id="routes" hidden data-links='${JSON.stringify(links)}'>
     <p class="caption">Lines connect market chunks. Dashed links are out of range. Price gaps exclude tolls, losses and shop adjustments.</p>
     <div class="network"></div>
     <p class="blank" id="no-links" hidden></p>
@@ -37,7 +39,7 @@ function tradeView(form,rows,amount,selectGood){
   const markets=new Map();
   for(const row of rows){
     const {index,market,good,price,stock,x,z,layer}=row.dataset;
-    if(!markets.has(+index))markets.set(+index,{name:market,x:+x,z:+z,layer,quotes:new Map()});
+    if(!markets.has(+index))markets.set(+index,{name:market,x:+x,z:+z,layer,id:row.dataset.layerId,quotes:new Map()});
     markets.get(+index).quotes.set(good,{price:+price,stock:+stock});
   }
   const links=JSON.parse(root.dataset.links);
@@ -148,8 +150,14 @@ function tradeView(form,rows,amount,selectGood){
     head.onpointerenter=head.onfocus=()=>r.line.classList.add("active");
     head.onpointerleave=head.onblur=()=>r.line.classList.remove("active");
     block.ontoggle=()=>{
-      if(!block.open||block.children.length>1)return;
+      if(!block.open||block.querySelector(".breakdown"))return;
       const body=node("div",undefined,"breakdown");
+      if(r.mapped){
+        const m=markets.get(r.a),n=markets.get(r.b);
+        const jump=node("a","View on World Map ↗");
+        jump.href="/world?route="+encodeURIComponent([m.id,m.x,m.z,n.x,n.z].join(","))+"#atlas";
+        body.append(jump);
+      }
       if(r.loads.length){
         body.append(node("h3","Recorded Cargo"));
         for(const [from,good,sent,received] of r.loads){
@@ -238,6 +246,7 @@ export const routeStyle=`
 .difference{align-items:flex-end;text-align:right}
 .transfers small,.breakdown p{color:var(--dim)}
 .breakdown{padding:0 5% 12px}
+.breakdown a{display:inline-block;padding:8px 0;color:var(--sky)}
 .breakdown h3{font-size:14px;margin:10px 0;color:var(--gold)}
 .breakdown div{display:grid;grid-template-columns:2fr 1fr 1fr auto 1fr 1fr;border-top:1px solid var(--rule);padding:5px 0}
 .breakdown button{color:var(--sky);text-align:left;overflow-wrap:anywhere;padding:0}

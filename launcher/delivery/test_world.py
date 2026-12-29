@@ -95,6 +95,33 @@ def check(path):
         assert markets(network)==204
         assert anon.get(snapshot).json()['economy']==network
         assert 'Trade Routes' in anon.get(economy).text
+        token='1'*24
+        trade_map=dict(survey=token,runs=[[0,[16,0,18,0,18,4,20,4]]])
+        payload=report|village|dict(economy=network,trade=trade_map)
+        for invalid in [dict(uuid='private'),dict(runs=[[1,[16,0,17,0]]]),
+                        dict(runs=[[0,[-16,0,16,0]]]),dict(runs=[[0,[16,0,17]]]),dict(survey='<script>')]:
+            assert anon.put(put,json=payload|dict(trade=trade_map|invalid),headers=auth).status_code==400
+        assert anon.put(put,json=payload,headers=auth).status_code==204
+        assert 'data-filter="Trade"' in anon.get(site+'/world').text
+        assert 'mapTrade' in anon.get(site+'/world/atlas.js').text
+        assert '"mapped":true' in anon.get(economy).text
+        carts=site+'/v1/world/caravans'
+        lookup=site+'/world/caravans?survey='+token
+        item=['a'*16,0,.2,True,'iron_ore',6.5]
+        frame=dict(survey=token,observed=int(time.time()),linked=True,carts=[item])
+        assert anon.put(carts,json=frame).status_code==403
+        assert anon.post(lookup).status_code==405
+        for invalid in [dict(id=5),dict(observed=1),dict(linked=False),dict(carts=[item,item]),
+                        dict(carts=[item[:2]+[1.1]+item[3:]]),dict(carts=[item[:4]+['<x>',1]]),
+                        dict(carts=[item+[1]]),dict(carts=[item[:-1]+[-1]])]:
+            assert anon.put(carts,json=frame|invalid,headers=auth).status_code==400
+        assert anon.put(carts,json=frame,headers=auth).status_code==204
+        assert anon.get(lookup+'2').status_code==204
+        assert anon.get(lookup).json()['carts']==[item]
+        assert 'carts' not in anon.get(snapshot).json()
+        assert anon.put(carts,json=frame|dict(carts=[]),headers=auth).status_code==204
+        assert not anon.get(lookup).json()['carts']
+        print('PASS saved path visibility, clock frame, cargo, survey and publisher isolation')
         print('PASS route endpoint, cargo and account isolation')
         print('PASS economy, visible markets, price history, gem denominations and game sprites')
         pins=[[0,12,-5]]

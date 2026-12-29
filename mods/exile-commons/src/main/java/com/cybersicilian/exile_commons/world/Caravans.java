@@ -36,6 +36,7 @@ public final class Caravans {
         }
     }
 
+    private static volatile long observed;
     private static volatile List<Caravan> moving = List.of();
     /** Units lost on the road since the last round, by caravan id (server thread in, the link's thread out). */
     private static final Map<Long, Double> LOST = new ConcurrentHashMap<>();
@@ -86,6 +87,12 @@ public final class Caravans {
             }
         }
         moving = List.copyOf(out);
+        observed = System.currentTimeMillis() / 1000;
+    }
+
+    /** A failed or disabled economy link must not keep old cargo moving on the public map. */
+    static long lastRead() {
+        return observed;
     }
 
     /** Sends what was lost since the last round (the link's thread); a loss not sent stays for the next. */
@@ -106,6 +113,7 @@ public final class Caravans {
 
     /** The server stopped: nothing on the move, nothing owed. */
     static void clear() {
+        observed = 0;
         moving = List.of();
         LOST.clear();
     }

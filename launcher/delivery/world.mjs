@@ -5,6 +5,7 @@ import {secret} from "./friends.mjs";
 import {atlasClient,globe,surface,symbols,icon} from "./atlas.mjs";
 import {accountClient} from "./account_ui.mjs";
 import {beadPaths,beadImage,economy,explorer,validEconomy} from "./economy.mjs";
+import {validTrade,validCarts} from "./map_trade.mjs";
 import {almanac,live} from "./almanac.mjs";
 
 const key="world/current.json";
@@ -179,7 +180,8 @@ export function valid(s) {
   const extra=Object.hasOwn(s,"atlas")?["atlas"]:[];
   const players=Object.hasOwn(s,"players")?["players"]:[];
   const markets=Object.hasOwn(s,"economy")?["economy"]:[];
-  return row(s,[...extra,...players,...markets,"online","day","date","minute","distance","weather","sites","events","items","totals","saved"]) &&
+  const trade=Object.hasOwn(s,"trade")?["trade"]:[];
+  return row(s,[...extra,...players,...markets,...trade,"online","day","date","minute","distance","weather","sites","events","items","totals","saved"]) &&
     list(s.online,2,n=>integer(n,0,10000)) && s.online.length===2 && s.online[1]>0 &&
     (!players.length||validPlayers(s.players,s.online[0],globe,name)) &&
     integer(s.day) && (s.date===null||date(s.date)) && integer(s.minute,0,1439) && integer(s.distance) &&
@@ -195,10 +197,11 @@ export function valid(s) {
     list(s.totals,3,n=>integer(n)) && s.totals.length===3 &&
     [s.sites,s.events,s.items].every((rows,i)=>s.totals[i]>=rows.length) &&
     (!extra.length||validAtlas(s.atlas,s.sites)) &&
-    (!markets.length||validEconomy(s,{row,list,integer}));
+    (!markets.length||validEconomy(s,{row,list,integer}))&&
+    (!trade.length||validTrade(s,surface,{row,list,integer}));
 }
 
-const liveKey="world/players.json";
+const liveKey="world/players.json",cartKey="world/caravans.json";
 
 async function latest(bucket){
   const file=await bucket.get(liveKey);
@@ -210,6 +213,18 @@ async function latest(bucket){
 }
 
 export async function world(req,env,path) {
+  if(path==="/v1/world/caravans"){
+    if(req.method!=="PUT")return empty(405);
+    if(!secret(req.headers.get("Authorization"),env.WORLD_WRITE))return empty(403);
+    if(!integer(Number(req.headers.get("Content-Length")),2,32768))return empty(413);
+    let frame;
+    try{
+      frame=await req.json();
+      if(!validCarts(frame,{row,list,integer}))return empty(400);
+    }catch{return empty(400)}
+    await env.PACK.put(cartKey,JSON.stringify(frame));
+    return empty(204);
+  }
   if(path==="/v1/world/players"){
     if(req.method!=="PUT")return empty(405);
     if(!secret(req.headers.get("Authorization"),env.WORLD_WRITE))return empty(403);
@@ -248,6 +263,13 @@ export async function world(req,env,path) {
     const id=new URL(req.url).searchParams.get("id");
     const frame=await readMap(env.PACK,key,id);
     return frame?reply(frame,"application/json"):empty(404);
+  }
+  if(path==="/world/caravans"){
+    const file=await env.PACK.get(cartKey);
+    if(!file)return empty(204);
+    const frame=await file.json(),age=Date.now()/1000-frame.observed;
+    if(age>12||age< -2||frame.survey!==new URL(req.url).searchParams.get("survey"))return empty(204);
+    return reply(JSON.stringify({...frame,age}),"application/json");
   }
   if(path==="/world/players"){
     const frame=await latest(env.PACK);

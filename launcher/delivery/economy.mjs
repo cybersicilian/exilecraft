@@ -89,16 +89,16 @@ function listings({economy:e,atlas,sites}){
     const market=name?name+" · "+area:area;
     return m.quotes.map(([good,stock,target,...prices])=>{
       const price=prices[6],change=prices[5]===null?null:price-prices[5];
-      return {index,x,z,layer:globe[m.layer].name,good,market,stock,target,prices,price,change,state:supply(stock,target)};
+      return {index,x,z,layer:globe[m.layer].name,layerId:m.layer,good,market,stock,target,prices,price,change,state:supply(stock,target)};
     });
   }).sort((a,b)=>a.good.localeCompare(b.good)||a.price-b.price||a.market.localeCompare(b.market));
 }
 
-function listing({index,x,z,layer,good,market,stock,target,prices,price,change,state},day){
+function listing({index,x,z,layer,layerId,good,market,stock,target,prices,price,change,state},day){
   const delta=change===null?"—":change===0?"→":(change>0?"↑ ":"↓ ")+money(Math.abs(change));
   const movement=change===null?"No previous price":change===0?"Unchanged":(change>0?"Up ":"Down ")+fmt(Math.abs(change))+" garnet beads";
   const fill=target?Math.min(100,stock/target*70):0;
-  return `<tr data-index="${index}" data-x="${x}" data-z="${z}" data-layer="${layer}" data-good="${good}" data-market="${market}" data-price="${price}" data-stock="${stock}" data-state="${state}">
+  return `<tr data-index="${index}" data-x="${x}" data-z="${z}" data-layer="${layer}" data-layer-id="${layerId}" data-good="${good}" data-market="${market}" data-price="${price}" data-stock="${stock}" data-state="${state}">
     <td><button class="good" title="Compare ${title(good)} across markets">${title(good)}</button><small>${market}</small></td>
     <td class="price" title="${fmt(price)} garnet beads">${money(price)}<small title="${movement}" aria-label="${movement}">${delta}</small></td>
     <td><span class="signal">${state==="Short"?"▽":state==="Surplus"?"△":"◇"} ${state}</span>
@@ -138,7 +138,7 @@ function board(s){
     <table aria-label="Market prices"><thead><tr>${heading("good","Good")}${heading("price","Price")}${heading("stock","Stock / Target")}<th scope="col">Last 7 Days</th></tr></thead>
     <tbody>${rows.map(r=>listing(r,e.day)).join("")}</tbody></table>
     <p id="none" class="blank" hidden>No matching listings. Clear the filters to see all markets.</p></div>
-    ${routePanel(e.routes??[])}
+    ${routePanel(e.routes??[],s.trade?.runs??[])}
     </section>
     <dialog aria-labelledby="detail" data-day="${e.day}">
       <form method="dialog" class="heading"><h2 id="detail">Price History</h2><button aria-label="Close" autofocus>×</button></form>

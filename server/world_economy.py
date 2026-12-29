@@ -84,12 +84,14 @@ def routes(raw, ids, markets):
     return list(links.values()), False
 
 
-def project(raw, report, history):
+def project(raw, report, history, ids=None):
     # A hall can differ from the village's discovery marker (e.g. an underground gate).
     # Use only the already public name of a nearby village on the same layer.
     atlas = report['atlas']
     tiles = dict(visible(atlas))
-    markets, used, ids = [], set(), {}
+    markets, used = [], set()
+    if ids is None:
+        ids = {}
     remaining = MAX_QUOTES
     limited = False
     day = raw['day']
@@ -136,7 +138,7 @@ def project(raw, report, history):
     return dict(day=day, markets=markets, routes=connections, limited=limited or truncated)
 
 
-def add_economy(world, report, read):
+def add_economy(world, report, read, ids=None):
     folder = world/'exile'
     path = folder/'economy.json'
     try:
@@ -149,7 +151,7 @@ def add_economy(world, report, read):
             history = recent(folder/'economy-history.jsonl', raw['day'])
         except OSError:
             history = {}
-        economy = project(raw, report, history)
+        economy = project(raw, report, history, ids)
         # Leave room for the map under the Worker's existing 3.6 MB request limit.
         if len(json.dumps(report, separators=(',', ':')).encode()) + len(json.dumps(economy)) < 3570000:
             report['economy'] = economy

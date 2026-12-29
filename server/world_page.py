@@ -23,6 +23,7 @@ if not Path(__file__).with_name('templates.py').exists():
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools/structures'))
 from templates import read_nbt
 from world_economy import add_economy
+from world_traffic import Traffic, publish_traffic
 from world_atlas import ROOTS, Exploration, minimum_view, overlays, borders, label
 
 LIMIT = 32 * 1024 * 1024
@@ -220,10 +221,17 @@ def skin(uid):
     return result
 
 
-def snapshot(world, online, names=None):
+def snapshot(world, online, names=None, traffic=None, previous=None):
+    settlements = None
     def saved(name):
+        nonlocal settlements
+        if name=='exile_commons_settlements' and settlements is not None:
+            return settlements
         path = world / 'data' / (name+'.dat')
-        return read(path)['data'] if path.exists() else {}
+        data = read(path)['data'] if path.exists() else {}
+        if name=='exile_commons_settlements':
+            settlements=data
+        return data
 
     level = read(world/'level.dat')['Data']
     known, places = set(), {}
@@ -274,7 +282,12 @@ def snapshot(world, online, names=None):
                 weather='Thunder' if level.get('thundering') else 'Rain' if level.get('raining') else 'Clear',
                 sites=[row for _,row in sites[:250]], atlas=geography, events=events[:250], items=items[:500],
                 totals=[len(sites),len(events),len(items)], saved=level['LastPlayed']//1000)
-    add_economy(world, report, read)
+    add_economy(world, report, read, traffic.ids if traffic else None)
+    if traffic:
+        try:
+            traffic.attach(report, saved('exile_commons_settlements').get('links', []),previous)
+        except (KeyError,TypeError,ValueError,AttributeError,struct.error):
+            print('Trade overlay skipped: invalid road data',flush=True)
     return report
 
 
@@ -346,13 +359,18 @@ def active_world(root):
     return root/folder/'game/world'
 
 
+current_traffic = None
+
+
 def publish(root, url, credential):
+    global current_traffic
     if not re.fullmatch(r'https://[a-z0-9.-]+/v1/world/snapshot',url):
         raise ValueError('expected HTTPS world endpoint')
     world=active_world(root)
     online = status()
     names = roster(world, online[0])
-    report=snapshot(world,online,names)
+    traffic=Traffic(world)
+    report=snapshot(world,online,names,traffic,current_traffic)
     if world!=active_world(root):
         return
     by_name = {name: uid for uid, name in names.items()}
@@ -363,6 +381,7 @@ def publish(root, url, credential):
     series=map_series(root,world) if 'atlas' in report else None
     if world == active_world(root):
         upload(url,credential,report,series)
+        current_traffic=traffic
         print('World refreshed. Places, events, finds:', *report['totals'],flush=True)
 
 
@@ -427,16 +446,19 @@ def publish_positions(root, url, credential, last):
     return signature
 
 
-def watch_positions(root, url, credential):
+def watch_positions(root, url, credential, caravans=False):
     # Independent of slow chunk rendering. At most one request in flight, no backlog on failure.
     last = None
     warn_after = 0
     while True:
         try:
-            last=publish_positions(root,url,credential,last)
+            if caravans:
+                last=publish_traffic(current_traffic,root,url,credential,last,active_world,read,upload)
+            else:
+                last=publish_positions(root,url,credential,last)
         except Exception as error:
             if time.monotonic()>=warn_after:
-                print('Player update skipped:',type(error).__name__,flush=True)
+                print('Caravan update skipped:' if caravans else 'Player update skipped:',type(error).__name__,flush=True)
                 warn_after=time.monotonic()+60
             time.sleep(1)
         time.sleep(0.25)
@@ -444,7 +466,8 @@ def watch_positions(root, url, credential):
 
 if __name__=='__main__':
     root,url,key=sys.argv[1:]
-    threading.Thread(target=watch_positions,args=(Path(root),url,Path(key)),daemon=True).start()
+    for caravans in (True,False):
+        threading.Thread(target=watch_positions,args=(Path(root),url,Path(key),caravans),daemon=True).start()
     while True:
         try:
             publish(Path(root),url,Path(key))

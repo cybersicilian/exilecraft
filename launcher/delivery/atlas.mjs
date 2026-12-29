@@ -1,3 +1,4 @@
+import {tradeBar,tradeClient,tradeData,tradeStyle} from "./map_trade.mjs";
 import {profilePanel,playerBar,playerClient,playerStyle} from "./map_players.mjs";
 import {chartStyle} from "./atlas_style.mjs";
 import {timeBar,timeClient,timeStyle,stops} from "./map_history.mjs";
@@ -25,6 +26,7 @@ export const symbols={
   Herald:{group:"Invasions",label:"Invasion heralded",icon:"horn"}
 };
 const groups={
+  Trade:["cart","Trade routes, moving caravans and cargo"],
   Players:["player","Online players and their positions"],
   Realms:["crown","Realm colours and borders, capitals, seat banners, boundary stones and toll posts"],
   Regions:["region","Region borders and recommended levels"],
@@ -38,6 +40,7 @@ export function overlayGroup(kind){
   return ({Region:"Regions",Village:"Villages",Landmark:"Landmarks"})[kind]??"Geography";
 }
 const glyphs={
+  cart:"M3 14V8a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v6H3Zm0-4h16M9 3a5 5 0 0 1 5 5v6m5 0 4-2M10 17a3 3 0 1 1-6 0 3 3 0 1 1 6 0m9 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0",
   player:"M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21v-2a8 6 0 0 1 16 0v2Z",
   crown:"M3 6l5 5 4-8 4 8 5-5-2 11H5ZM5 21h14",
   region:"m3 7 6-4 7 2 5 5-3 9-8 2-7-6ZM9 3l1 8 8 8m-8-8-7 4",
@@ -87,7 +90,7 @@ export function atlas(s,directory,calendar){
     })).join("");
   return `<section class="world-map" aria-labelledby="map-title" id="atlas">
     <explorer-map>
-      <template>${JSON.stringify({maps,borders:s.atlas?.borders??[],territory:s.atlas?.territory,dates:stops(s,calendar)})}</template>
+      <template>${JSON.stringify({maps,trade:tradeData(s,surface),borders:s.atlas?.borders??[],territory:s.atlas?.territory,dates:stops(s,calendar)})}</template>
       <div class="chart">
       <div class="layer-bar">
         <h2 id="map-title"><label>${icon("layers")}<select aria-label="Map Layers">${options}</select></label></h2>
@@ -95,9 +98,9 @@ export function atlas(s,directory,calendar){
         ${control("mark","Mark map centre in this browser")}
         <span class="readout" aria-live="polite"></span>
       </div>
-      <div hidden>${extras}<i data-star>${icon("star")}</i></div>
+      <div hidden>${extras}<i data-cart>${icon("cart")}</i><i data-star>${icon("star")}</i></div>
       <div class="overlays" role="group" aria-label="Map overlays">${switches}</div>
-      ${playerBar(s,globe,icon)}
+      ${tradeBar}${playerBar(s,globe,icon)}
       <div class="edit-mark" hidden>
         <input maxlength="48" aria-label="Private marker name" placeholder="Marked location">
         <span>Only in this browser</span>${control("remove","Remove this mark")}
@@ -109,7 +112,7 @@ export function atlas(s,directory,calendar){
             <feColorMatrix type="matrix" values="0 0 0 0 .48 0 0 0 0 .67 0 0 0 0 .76 1.5 0 0 0 -.54"/>
           </filter><rect width="100%" height="100%" filter="url(#clouds)"/>
         </svg>
-        <canvas aria-hidden="true"></canvas><div class="pins"></div>${profilePanel}${territoryMarkup}
+        <canvas aria-hidden="true"></canvas><div class="pins"></div><div class="wagons"></div>${profilePanel}${territoryMarkup}
         <div class="north" aria-hidden="true">N<svg viewBox="0 0 44 52"><path fill="#ffcf88" d="M22 2 9 42 22 34Z"/><path fill="#aa793e" d="M22 2 35 42 22 34Z"/><circle cx="22" cy="26" r="19" fill="none" stroke="#f6cb83" stroke-opacity=".55"/></svg></div>
         <div class="tools">${control("zoomIn","Zoom in")}${control("zoomOut","Zoom out")}${control("fit","Show all discoveries")}${control("expand","Expand map")}</div>
         <div class="ruler"><span></span><i></i></div>
@@ -125,9 +128,9 @@ export function atlas(s,directory,calendar){
   </section>`;
 }
 
-export const atlasStyle=timeStyle+territoryStyle+chartStyle+playerStyle;
+export const atlasStyle=timeStyle+territoryStyle+chartStyle+playerStyle+tradeStyle;
 
-export const atlasClient=timeClient+territoryClient+playerClient+String.raw`
+export const atlasClient=tradeClient+timeClient+territoryClient+playerClient+String.raw`
 const palette=['','#aebe68','#568b57','#dfc18c','#ac8159','#a19d92','#996242','#e2f0ec','#449bb2','#ec9042'];
 const shade=[.84,1,1.15,.66];
 const clamp=(x,min,max)=>Math.max(min,Math.min(x,max));
@@ -152,7 +155,7 @@ class ExplorerMap extends HTMLElement{
   connectedCallback(){
     if(!this.querySelector('canvas')) return;
     const q=s=>this.querySelector(s), view=q('.viewport'),canvas=q('canvas'),ctx=canvas.getContext('2d');
-    const {maps,borders,territory,dates}=JSON.parse(q('template').content.textContent);
+    const {maps,borders,territory,dates,trade}=JSON.parse(q('template').content.textContent);
     const surface='minecraft:overworld';
     let political,internal,areas;
     const keyRealm=q('.line-key span'),keyRegion=q('.line-key span+span');
@@ -163,7 +166,7 @@ class ExplorerMap extends HTMLElement{
     const editor=q('.edit-mark'),name=q('.edit-mark input'),saveKey='almanac.localMarks.v1';
     const dyes=['#eee','#e87a26','#c959c9','#79caff','#ffd74c','#86ca46','#ff9eba','#555','#aaa','#30a7af','#8758d7','#5071e5','#9e6740','#719341','#dd4845','#252525'];
     let W,H,ratio,chosen=null,frame=0;
-    const state={layer:picker.value,x:0,z:0,scale:1,auto:true,wide:false,off:[]};
+    const state={layer:picker.value,x:0,z:0,scale:1,auto:true,wide:false,off:[],tradeRoute:null};
     const time=mapTime(q('.map-years'),dates,state,surface,swap,draw);
     function survey(rows,edges,data){
       areas?.dispose();
@@ -235,6 +238,7 @@ class ExplorerMap extends HTMLElement{
       }
     }catch{}
     const project=(x,z)=>[(x-state.x)*state.scale+W/2,(z-state.z)*state.scale+H/2];
+    const traffic=mapTrade(q,trade,state,project,bounds=>{select(null);fit(bounds)},draw,view);
     let tiles,places,boxes,all,summary;
     function loadLayer(id){
       state.layer=picker.value=id;
@@ -249,13 +253,14 @@ class ExplorerMap extends HTMLElement{
     function updateFilters(){
       time.update(areas.targets);
       players.update(state);
+      const routeCount=traffic.update();
       q('[data-cmd=mark]').disabled=!!state.era;
       keyRealm.hidden=state.layer!==surface||!political||state.off.includes('Realms');
       keyRegion.hidden=state.layer!==surface||!(internal||(political&&keyRealm.hidden))||state.off.includes('Regions');
       const here=state.era?[]:destinations.filter(p=>p.layer===state.layer);
       for(const button of filters){
         const group=button.dataset.filter;
-        const count=here.filter(p=>p.group===group).length;
+        const count=group==='Trade'?routeCount:here.filter(p=>p.group===group).length;
         button.setAttribute('aria-pressed',String(!state.off.includes(group)));
         const bordersOn=(group==='Realms'&&!keyRealm.hidden)||(group==='Regions'&&!keyRegion.hidden);
         const filled=state.layer===surface&&((group==='Realms'&&areas.shaded)||(group==='Regions'&&areas.available));
@@ -321,7 +326,8 @@ class ExplorerMap extends HTMLElement{
       const x1=Math.min(...bounds.map(b=>b[0])),z1=Math.min(...bounds.map(b=>b[1]));
       const x2=Math.max(...bounds.map(b=>b[2])),z2=Math.max(...bounds.map(b=>b[3]));
       state.x=(x1+x2)/2;state.z=(z1+z2)/2;
-      state.scale=clamp(Math.min((W-124)/Math.max(16,x2-x1),(H-126)/Math.max(16,z2-z1)),.000001,24);
+      const compact=W<500&&!q('.trade-bar').hidden;
+      state.scale=clamp(Math.min((W-(compact?72:124))/Math.max(16,x2-x1),(H-(compact?76:126))/Math.max(16,z2-z1)),.000001,24);
     }
     function overview(){
       fit(all);
@@ -357,6 +363,7 @@ class ExplorerMap extends HTMLElement{
         if(!keyRealm.hidden||!keyRegion.hidden)stroke(political,!keyRealm.hidden);
         ctx.restore();
       }
+      traffic.paint(ctx,ox,oz);
       const busy=[],onscreen=[];
       ctx.font='600 13px system-ui';
       for(const p of places){
@@ -540,8 +547,20 @@ class ExplorerMap extends HTMLElement{
       resize();
     };
     loadLayer(state.layer);select(null);resize();
+    if(trade){
+      const target=new URLSearchParams(location.search).get('route');
+      const index=trade.routes.findIndex(({a,b})=>{
+        const m=trade.markets[a],n=trade.markets[b];
+        return target===[m.layer,m.x,m.z,n.x,n.z].join(',');
+      });
+      if(index>=0&&trade.runs.some(([id])=>id===index)){
+        loadLayer(trade.markets[trade.routes[index].a].layer);
+        const route=q('.trade-bar select');
+        route.value=String(index);route.onchange();
+      }
+    }
     const observer=new ResizeObserver(resize);observer.observe(view);
-    this.dispose=()=>{players.dispose();time.cancel();areas.dispose();observer.disconnect();cancelAnimationFrame(frame)};
+    this.dispose=()=>{traffic.dispose();players.dispose();time.cancel();areas.dispose();observer.disconnect();cancelAnimationFrame(frame)};
   }
   disconnectedCallback(){this.dispose?.()}
 }

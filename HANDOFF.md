@@ -74,7 +74,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · Ledger #3793** · Goal buttons. Playtest pending.
 
-**2026-12-29 · [Economy Explorer](server/README.md#economy-explorer) · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Local exporter, Worker, game sprites and browser checks passed. Release Worker before exporter with world_economy.py. Check /economy gem prices, comparisons, route links and cargo after dawn.
+**2026-12-29 · [Economy Explorer](server/README.md#trade-routes-and-caravans) · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Pair Worker, exporter (world_economy.py + world_traffic.py), Commons and Live Map. Check gem prices, visible routes, cart motion, cargo and arrival after dawn.
 
 **2026-12-29 · Stockpiles #3816** · Sneak + Use releases rope. X/Z cues and private tally tiers. Pair Core v2 for #3798.
 
