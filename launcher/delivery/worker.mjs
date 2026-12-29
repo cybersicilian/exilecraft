@@ -1,3 +1,4 @@
+import {beadPaths} from "./economy.mjs";
 import {launcherMetadata,packRelease} from "./releases.mjs";
 import {startup} from "./startup.mjs";
 import {world} from "./world.mjs";
@@ -120,7 +121,7 @@ export default {
       return Response.redirect(url.href,308);
     }
     if (publicHost && env.IDENTITY_MODE==="launcher" &&
-        ["/world","/world/","/world/live.js","/world/atlas.js","/world/snapshot.json","/world/map.json","/world/players","/v1/world/players","/v1/world/snapshot"].includes(url.pathname)) {
+        [...beadPaths,"/economy","/economy/","/economy/explorer.js","/world","/world/","/world/live.js","/world/atlas.js","/world/snapshot.json","/world/map.json","/world/players","/v1/world/players","/v1/world/snapshot"].includes(url.pathname)) {
       try { return await world(request,env,url.pathname); }
       catch { return response(503); }
     }

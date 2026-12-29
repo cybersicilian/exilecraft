@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-29 · [Economy Explorer](server/README.md#economy-explorer) · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Local exporter, Worker, game sprites and browser checks passed. Release Worker before exporter with world_economy.py. Check /economy gem prices, comparisons, route links and cargo after dawn.
+
 **2026-12-29 · [#3815](https://github.com/cybersicilian/exilecraft/issues/3815)** · Tile Blending defaults on for 18 natural surfaces in Core. Offline checks passed. Verify in #3798.
 
 **2026-12-29 · Ledger #3793** · Inline requirements, routes and higher-contrast chapter tabs. Live check pending.

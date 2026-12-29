@@ -22,6 +22,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 if not Path(__file__).with_name('templates.py').exists():
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools/structures'))
 from templates import read_nbt
+from world_economy import add_economy
 from world_atlas import ROOTS, Exploration, minimum_view, overlays, borders, label
 
 LIMIT = 32 * 1024 * 1024
@@ -267,12 +268,14 @@ def snapshot(world, online, names=None):
     events = timeline(saved('exile_legends_chronicle').get('entries', []), known)
     items, distance = finds(read(p, nbt=False)['stats'] for p in sorted(world.glob('stats/*.json')))
     ticks = level['DayTime']
-    return dict(online=online, players=sorted(players, key=lambda p: p['name'].lower()),
+    report = dict(online=online, players=sorted(players, key=lambda p: p['name'].lower()),
                 day=ticks//24000, date=saved('exile_core_calendar').get('day'),
                 minute=(ticks%24000*60//1000 + 360)%1440, distance=distance,
                 weather='Thunder' if level.get('thundering') else 'Rain' if level.get('raining') else 'Clear',
                 sites=[row for _,row in sites[:250]], atlas=geography, events=events[:250], items=items[:500],
                 totals=[len(sites),len(events),len(items)], saved=level['LastPlayed']//1000)
+    add_economy(world, report, read)
+    return report
 
 
 def status():

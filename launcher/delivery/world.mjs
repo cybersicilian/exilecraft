@@ -2,6 +2,7 @@ import {currentPlayers,validPlayers,playerBar,liveLifetime} from "./map_players.
 import {publishMap,readMap} from "./map_history.mjs";
 import {secret} from "./friends.mjs";
 import {atlasClient,globe,surface,symbols,icon} from "./atlas.mjs";
+import {beadPaths,beadImage,economy,explorer,validEconomy} from "./economy.mjs";
 import {almanac,live} from "./almanac.mjs";
 
 const key="world/current.json";
@@ -175,7 +176,8 @@ function validAtlas(a,sites) {
 export function valid(s) {
   const extra=Object.hasOwn(s,"atlas")?["atlas"]:[];
   const players=Object.hasOwn(s,"players")?["players"]:[];
-  return row(s,[...extra,...players,"online","day","date","minute","distance","weather","sites","events","items","totals","saved"]) &&
+  const markets=Object.hasOwn(s,"economy")?["economy"]:[];
+  return row(s,[...extra,...players,...markets,"online","day","date","minute","distance","weather","sites","events","items","totals","saved"]) &&
     list(s.online,2,n=>integer(n,0,10000)) && s.online.length===2 && s.online[1]>0 &&
     (!players.length||validPlayers(s.players,s.online[0],globe,name)) &&
     integer(s.day) && (s.date===null||date(s.date)) && integer(s.minute,0,1439) && integer(s.distance) &&
@@ -190,7 +192,8 @@ export function valid(s) {
       ["Blocks","Creatures","Crafts"].includes(r.kind)) &&
     list(s.totals,3,n=>integer(n)) && s.totals.length===3 &&
     [s.sites,s.events,s.items].every((rows,i)=>s.totals[i]>=rows.length) &&
-    (!extra.length||validAtlas(s.atlas,s.sites));
+    (!extra.length||validAtlas(s.atlas,s.sites)) &&
+    (!markets.length||validEconomy(s,{row,list,integer}));
 }
 
 const liveKey="world/players.json";
@@ -234,6 +237,9 @@ export async function world(req,env,path) {
   }
   if (!["GET","HEAD"].includes(req.method)) return empty(405);
   const reply=(body,type)=>new Response(req.method==="HEAD"?null:body,{headers:{...headers,"Content-Type":type+"; charset=utf-8"}});
+  if(beadPaths.includes(path))return new Response(req.method==="HEAD"?null:beadImage(path),
+    {headers:{...headers,"Content-Type":"image/png","Cache-Control":"public, max-age=86400"}});
+  if (path==="/economy/explorer.js") return reply(explorer,"text/javascript");
   if (path==="/world/atlas.js") return reply(atlasClient,"text/javascript");
   if (path==="/world/live.js") return reply(live,"text/javascript");
   if(path==="/world/map.json"){
@@ -247,6 +253,7 @@ export async function world(req,env,path) {
   }
   const file=await env.PACK.get(key);
   const snapshot=file?await file.json():null;
+  if(path==="/economy"||path==="/economy/") return reply(economy(snapshot),"text/html");
   currentPlayers(snapshot);
   if(snapshot){
     const frame=await latest(env.PACK);

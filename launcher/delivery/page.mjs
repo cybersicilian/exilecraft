@@ -22,6 +22,7 @@ const paths={
   terminal:"M2 4h20v16H2zm4 5 3 3-3 3m6 0h5",
   search:"M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0zm-2 5 6 6",
   arrow:"M5 19 19 5M6 5h13v13",up:"M12 21V3M4 11l8-8 8 8",
+  economy:"M3 20h18M5 16v-5m7 5V8m7 8V3M3 7l6-4",
   world:"M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20M2 12h20M12 2q-9 10 0 20 9-10 0-20",
   compass:"M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0zm-6-4-6 2-2 6 6-2Z",
   steps:"M2 20h6v-5h6v-5h7V4m-6 0h6",
@@ -122,7 +123,7 @@ export function page(base,host,releases,view) {
   const home=prefix || "/";
   const title=pages.get(view) ?? "Download &amp; play";
   const menu=[...pages];
-  if (host) menu.splice(1,0,["world","World"]);
+  if (host) menu.splice(1,0,["world","World"],["economy","Economy"]);
   const links=menu.map(([key,label])=>{
     const current=view===key?' aria-current="page"':"";
     return `<a href="${prefix}/${key}"${current}>${icon(key==="downloads"?"download":key)}${label}</a>`;
@@ -169,7 +170,7 @@ h1 a{display:block}
 img{display:block;width:100%;height:auto;filter:drop-shadow(0 5px 10px #030813)}
 header p{font-weight:700;font-size:12px;letter-spacing:.13em;color:#ffe5b5;text-transform:uppercase;text-shadow:0 2px 5px black}
 header span:before{content:"◆";font-size:9px;margin:0 10px;vertical-align:2px}
-nav{display:flex;justify-content:center;gap:clamp(10px,4vw,72px);background:#09131f;border-block:1px solid var(--line)}
+nav{display:flex;justify-content:center;gap:clamp(10px,3vw,64px);background:#09131f;border-block:1px solid var(--line)}
 nav a,.get,.build,h2,.server small,.more,.guides a,.trust,form,.history,footer a,.compat{display:flex;align-items:center;gap:10px}
 nav a{min-height:56px;font-weight:650;font-size:15px;color:#d4e2ef;padding:0 8px}
 nav svg{width:19px}
@@ -287,6 +288,8 @@ footer{display:flex;justify-content:center;padding:28px 0;font-size:14px}
 }
 @media(max-width:620px){
   body{font-size:15px}
+  nav{display:grid;grid-template-columns:repeat(3,1fr)}
+  nav:not(:has([href="/economy"])){display:flex}
   nav a{flex-direction:column;gap:3px;justify-content:center;font-size:clamp(11px,3vw,13px);padding:0 2px;min-height:62px}
   header{min-height:154px}
   header p{letter-spacing:.08em;font-size:11px}

@@ -22,13 +22,13 @@ const paths={
   Rain:"M7 15a4 4 0 1 1-1-8 6 6 0 0 1 12 1 4 4 0 0 1 0 8M9 14l-2 6m7-6-2 6m5-2-1 4",
   Thunder:"M7 15a4 4 0 1 1-1-8 6 6 0 0 1 12 1 4 4 0 0 1 0 8M13 9l-4 7h6l-4 6"
 };
-function icon(k){
+export function icon(k){
   return '<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="'+paths[k]+'"/></svg>';
 }
 const fmt=n=>n.toLocaleString("en-US");
 const esc=s=>s.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
 const clock=m=>String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
-function relative(seconds){
+export function relative(seconds){
   const mins=Math.max(0,Math.floor((Date.now()/1000-seconds)/60));
   if (!mins) return "just now";
   return mins<60?mins+" min ago":mins<1440?Math.floor(mins/60)+" h ago":Math.floor(mins/1440)+" d ago";
@@ -95,11 +95,16 @@ function chronicle(s){
     ${s.totals[1]>s.events.length?'<p class="caption">Latest 250 entries.</p>':""}</section>`;
 }
 
+export function navigation(page){
+  const current=id=>page===id?'aria-current="page"':"";
+  return `<header><nav><a href="/" aria-label="Exilecraft home"><img src="/download/exilecraft_logo.png" alt="Exilecraft"></a>
+  <a href="/world" ${current("world")}>World</a><a href="/economy" ${current("economy")}>Economy</a><a href="/wiki">Wiki</a><a href="/changelog">Changelog</a><a class="play" href="/downloads">Play ↗</a></nav></header>`;
+}
+
 export function almanac(s){
   return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>World Almanac · Exilecraft</title>${faviconLinks()}<style>${style}${atlasStyle}</style>
-  <body><header><nav><a href="/" aria-label="Exilecraft home"><img src="/download/exilecraft_logo.png" alt="Exilecraft"></a>
-  <a href="/world" aria-current="page">World</a><a href="/wiki">Wiki</a><a href="/changelog">Changelog</a><a class="play" href="/downloads">Play ↗</a></nav></header>
+  <body>${navigation("world")}
   <main data-update="${s?.updated??0}">${banner(s)}${s?atlas(s,registry(s)+chronicle(s),calendar):""}
   ${s?`<footer><span>Saved ${relative(s.saved)} · Checked ${relative(s.updated)}</span>
     <span><a href="/world">Refresh</a><a href="/downloads">Join server ↗</a></span></footer>`:""}
@@ -185,7 +190,7 @@ export const live=`(function client(){
   },120000);
 })();`;
 
-const style=`
+export const style=`
 *{box-sizing:border-box}
 :root{color-scheme:dark;--fg:#f3eee2;--dim:#c3baaa;--gold:#f1c982;--sky:#bdeaff;--rule:#544733;--night:#121311;--paper:#221f19}
 body{margin:0;background:radial-gradient(ellipse at 42% 0,#302b21,transparent 78%),var(--night);min-height:100svh;color:var(--fg);font:14px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
@@ -274,7 +279,7 @@ footer a{color:var(--gold);margin-left:12px}
  nav{gap:16px}
 }
 @media(max-width:660px){
- nav{height:49px;font-size:13px;gap:14px}
+ nav{height:49px;font-size:13px;gap:10px}
  nav img{width:112px}
  nav .play{height:29px;padding:0 9px}
  nav a[href="/changelog"]{display:none}
@@ -289,8 +294,9 @@ footer a{color:var(--gold);margin-left:12px}
  .choices button{min-height:36px;gap:5px}
 }
 @media(max-width:370px){
- nav{gap:9px}
- nav img{width:96px}
+ nav{gap:8px}
+ nav img{width:80px}
+ nav .play{padding-inline:6px}
  .conditions{font-size:11px;flex-wrap:wrap}
  .conditions span{gap:3px}
  h2 small{display:none}

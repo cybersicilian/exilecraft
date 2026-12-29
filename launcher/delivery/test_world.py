@@ -49,6 +49,54 @@ def check(path):
         assert anon.head(site+'/world').status_code==200
         assert 'Waiting for the first map report' in html
         assert 'customElements.define' in anon.get(site+'/world/atlas.js').text
+        economy=site+'/economy'
+        assert 'href="/economy"' in html and 'href="/economy"' in anon.get(site+'/').text
+        assert 'Waiting for the server' in anon.get(economy).text
+        assert anon.head(economy+'/').status_code==200
+        assert anon.post(economy).status_code==405
+        assert anon.get(economy,headers={'Host':'unrelated.example'}).status_code==404
+        script=anon.get(economy+'/explorer.js').text
+        assert 'replaceState' in script
+        subprocess.run(['node','--check'],input=script,text=True,check=True)
+        sprites=root/'mods/exile-commons/src/main/resources/assets/exile_commons/textures/item'
+        for gem in ['diamond','sapphire','topaz','garnet']:
+            image=anon.get(economy+'/'+gem+'.png')
+            assert image.headers['Content-Type']=='image/png'
+            assert image.content==(sprites/(gem+'_bead.png')).read_bytes()
+        quote=['iron_ore',3.75,7,None,36,None,None,None,28,21]
+        board=dict(layer='minecraft:overworld',tile=0,site=0,quotes=[quote])
+        trade=dict(day=12,limited=False,markets=[board])
+        village=dict(sites=[dict(name='Salt Bay',kind='Village',day=1)],
+                     atlas=dict(tiles=[[-16,0,1,'E'+'.'*255]],pins=[[0,-15,0]],limited=False))
+        def markets(payload):
+            return anon.put(put,json=report|village|dict(economy=payload),headers=auth).status_code
+        for change in [dict(id='secret'),dict(tile=1),dict(layer='secret:world'),dict(site=1),
+                       dict(quotes=[quote,quote]),dict(quotes=[quote+[5]]),dict(quotes=[['<b>',*quote[1:]]]),
+                       dict(quotes=[quote[:-1]+[None]]),dict(quotes=[quote[:-1]+[-1]])]:
+            assert markets(trade|dict(markets=[board|change]))==400
+        assert markets(trade|dict(treasury=1))==400
+        assert markets(trade)==204
+        assert anon.get(snapshot).json()['economy']==trade
+        page=anon.get(economy).text
+        for text in ['Economy Explorer','Iron Ore','Salt Bay','Short','Down 7 garnet beads','Day 7: 36','Day 12: 21']:
+            assert text in page
+        assert markets(trade|dict(markets=[board|dict(quotes=[quote[:-1]+[1020304]])]))==204
+        page=anon.get(economy).text.split('<tbody>')[1].split('<small title=')[0]
+        for n,gem in enumerate(['diamond','sapphire','topaz','garnet'],1):
+            assert f'<span>{n}<img class="bead" src="/economy/{gem}.png"' in page
+        village['atlas']['tiles'].append([16,0,1,'E'*256])
+        second=board|dict(tile=1,site=None,quotes=[quote[:-1]+[91]])
+        road=dict(a=0,b=1,kind='road',length=60,capacity=32,open=True,sea=False,loads=[[1,'iron_ore',2,1.9]])
+        network=trade|dict(markets=[board,second],routes=[road])
+        for change in [dict(a=2),dict(a=1),dict(kind='secret'),dict(open=1),dict(owed=123),
+                       dict(loads=[[1,'<b>',2,1]]),dict(loads=[[2,'grain',2,2]]),dict(loads=[[1,'grain',2,3]])]:
+            assert markets(network|dict(routes=[road|change]))==400
+        assert markets(network|dict(routes=[road,road|dict(a=1,b=0)]))==400
+        assert markets(network)==204
+        assert anon.get(snapshot).json()['economy']==network
+        assert 'Trade Routes' in anon.get(economy).text
+        print('PASS route endpoint, cargo and account isolation')
+        print('PASS economy, visible markets, price history, gem denominations and game sprites')
         pins=[[0,12,-5]]
         tiles=[[-16,0,1,'F'+'.'*255]]
         atlas=dict(pins=pins,tiles=tiles,limited=False)

@@ -1,0 +1,81 @@
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+
+import world_page as web
+from world_economy import add_economy, project, MAX_QUOTES
+
+
+class MarketTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.world = Path(self.tmp.name)
+        folder = self.world/'exile'
+        folder.mkdir()
+        self.path = folder/'economy.json'
+        self.history = folder/'economy-history.jsonl'
+        self.atlas = dict(tiles=[[-16, 0, 1, 'E'+'.'*255]], pins=[[0,-15,0]], limited=False)
+        self.report = dict(atlas=self.atlas, sites=[dict(kind='Village', name='Salt Bay')])
+        self.item = dict(good='iron_ore', stock=3.75, target=7, price=21, reserve=40)
+        self.town = dict(id='private', name='Salt Bay', dimension='minecraft:overworld',
+                         x=-16, z=0, treasury=1234, people=['private'], market=[self.item])
+        self.raw = dict(version=1, day=12, towns=[self.town], world='private')
+
+    def test_snapshot(self):
+        self.path.write_text(json.dumps(self.raw))
+        self.history.write_text(''.join(json.dumps(dict(day=d,towns={'private':{'iron_ore':p}}))+'\n'
+                                        for d,p in [(5,10),(7,36),(11,28),(12,33)])+'{invalid}\n{"day":')
+        with patch.object(web,'read',side_effect=lambda p,**kw: json.loads(p.read_bytes()) if p==self.path
+                          else dict(Data=dict(DayTime=288000,LastPlayed=1000))), \
+             patch.object(web.Exploration,'render',return_value=self.atlas), \
+             patch.object(web,'locations',return_value=[('village@1',self.report['sites'][0])]):
+            report = web.snapshot(self.world, [0, 6])
+        self.assertEqual(report['economy'],dict(day=12,limited=False,routes=[],markets=[
+            dict(site=0,tile=0,layer='minecraft:overworld',quotes=[
+                ['iron_ore',3.75,7,None,36,None,None,None,28,21]])]))
+        self.assertNotIn('private', json.dumps(report))
+
+    def test_ink_and_public_names_only(self):
+        self.raw['towns'] = [self.town|change for change in (
+            dict(x=-15),dict(z=16),dict(dimension='secret:world'),dict(name='Not Discovered'))]
+        result = project(self.raw, self.report, {})
+        self.assertEqual(len(result['markets']),1)
+        self.assertIsNone(result['markets'][0]['site'])
+        self.assertNotIn('Not Discovered',json.dumps(result))
+        self.atlas['tiles'][0][3] = 'E'*16384
+        self.assertFalse(project(self.raw, self.report, {})['markets'])
+
+    def test_only_public_routes_and_recorded_loads(self):
+        self.atlas['tiles'].append([16,0,1,'E'*256])
+        self.raw['towns'].extend([self.town|dict(id='other',x=16),self.town|dict(id='hidden',x=32)])
+        road=dict(a='private',b='other',kind='road',length=60,cargoPerDay=32,carries=True,owed=123)
+        self.raw['links']=[road,road|dict(b='hidden'),road|dict(a='other',b='private')]
+        load={'from':'other','to':'private','good':'grain','units':2,'received':1.9,'paid':200}
+        self.raw['shipments']=[load,load|dict(to='hidden'),load|dict(received=200)]
+        result=project(self.raw,self.report,{})
+        self.assertEqual(result['routes'],[dict(a=0,b=1,kind='road',length=60,capacity=32,
+                         open=True,sea=False,loads=[[1,'grain',2,1.9]])])
+        for private in ['private','hidden','owed','paid']:
+            self.assertNotIn(private,json.dumps(result))
+
+    def test_bad_exports_are_optional(self):
+        for value in ['{', 'null',json.dumps(self.raw|dict(sample=True)),json.dumps(self.raw|dict(version=2))]:
+            self.path.write_text(value)
+            add_economy(self.world,self.report,web.read)
+            self.assertNotIn('economy',self.report)
+        self.path.unlink()
+        self.history.write_text(json.dumps(self.raw))
+        self.path.symlink_to(self.history)
+        add_economy(self.world,self.report,web.read)
+        self.assertNotIn('economy',self.report)
+
+    def test_quote_limit_and_types(self):
+        self.town['market'] = [self.item|change for change in (
+            dict(good='<x>'),dict(price=True),dict(stock=float('nan')),dict(target=-1))]
+        self.town['market'].extend(self.item|dict(good='item_'+str(i)) for i in range(MAX_QUOTES+1))
+        result = project(self.raw,self.report,{})
+        self.assertTrue(result['limited'])
+        self.assertEqual(len(result['markets'][0]['quotes']),MAX_QUOTES)
