@@ -51,8 +51,13 @@ public record TagGate(List<Set<String>> need, Set<String> never) {
     }
 
     public boolean test(Set<String> tags) {
-        for (String t : never) if (tags.contains(t)) return false;
-        for (Set<String> any : need) if (any.stream().noneMatch(tags::contains)) return false;
+        return matches(tags::contains);
+    }
+
+    /** Lazy evaluation for facts that need a world or inventory query. */
+    public boolean matches(java.util.function.Predicate<String> present) {
+        for (Set<String> any : need) if (any.stream().noneMatch(present)) return false;
+        for (String t : never) if (present.test(t)) return false;
         return true;
     }
 

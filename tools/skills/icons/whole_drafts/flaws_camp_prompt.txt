@@ -1,0 +1,7 @@
+Generate a square sprite atlas for an original fantasy game. EXACT 6 columns across and 6 rows down, 36 unique original pixel-art item silhouettes evenly spaced and centered in invisible grid on pure solid #FF00FF magenta. Magenta only for background. No writing, numbers, people, borders, shadows or grid lines. One isolated item per cell 70% width or height. Lots of margin between each; do not touch. Very readable 16x16 pixel art enlarged to chunky square pixels. One dark brown outline pixel. Four flat shades per material, light top left. Earthy bronze, linen, iron, blue, green, warm highlights. Small legible original RPG inventory icons. Draw these 6 rows of 6 items in exact order:
+Row 1: red apple,carrot soup,roast meat,fish fillet,bread loaf,honey jar
+Row 2: red berry pie,brown mushroom,raw porkchop,boiled egg,grilled potato,watermelon
+Row 3: milk pail,glass water bottle,green tea cup,blue potion,splashed vial,flask with cork
+Row 4: fork and knife,crumbs,half cheese,stew bowl,red pepper,salt shaker
+Row 5: pillow,bed with moon,wool blanket,bunk bed,open sleeping bag,alarm clock
+Row 6: smoking campfire,sunrise cloud,warm socks,brew kettle,wax seal,small stool

@@ -74,7 +74,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · Feats** · [#3749](https://github.com/cybersicilian/exilecraft/issues/3749) needs paired [world trials](docs/creation-playtests.md#boons) for weather, wildlife, water, histories and container exits.
 
-**2026-12-29 · [#3813](https://github.com/cybersicilian/exilecraft/issues/3813)** · Creation draws 10 boons and 10 flaws. Twelve new flaws. Pair Rules and Core (creation_view v3) in #3798. Focused Java 21, 40 tests and 21,156 offline rolls passed.
+**2026-12-29 · [#3813](https://github.com/cybersicilian/exilecraft/issues/3813)** · Pair Rules and Core (creation_view v4) in #3798. Ten choices per side from 356 boons and 356 flaws. 81 exclusions and eight study traits. Focused Java 21, 44 tests, codec and 56,416 offline draws passed. Live trials pending.
 
 **2026-12-29 · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Both profiles. Check [sound buffers](docs/native-pressure.md#sound-buffer-memory), [structure input](docs/world-load-heap.md#block-fields) and [effects](docs/cave-effects.md) in play. Verify audio, generation, reload, fades, icons, WATUT, Lodestone, caves, portals, Iris, RAM and frame times. Keep warmCaves off.
 
@@ -160,7 +160,7 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 
 ## Triage
 
-- Human, S, #3813 — Verify draws on reconnect, class changes and Roll All, then test vision filters with Iris.
+- Human, L, #3813 — Verify 10 + 10 draws, exclusions, learning supports and flaw trials on paired profiles.
 
 - Human, S, #3812 — Follow signs to old and new halls. Check Census Boards, the roll and growth.
 - Human, S, #3811 — Run both paper tests on an improvised line, then check train, air, inscriber and crown credit in Survival.
@@ -296,7 +296,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Open work
 
-- [#3813](https://github.com/cybersicilian/exilecraft/issues/3813) — Run [creation trials](docs/creation-playtests.md#flaws) including paired rejection of unoffered traits, character switches, resize and reload.
+- [#3813](https://github.com/cybersicilian/exilecraft/issues/3813) — Record [creation trials](docs/creation-playtests.md#flaws) on v4 including earlier saves, reconnect, refused pairs, turnings, study credit and Iris.
 
 - [#3812](https://github.com/cybersicilian/exilecraft/issues/3812) — Run HallSignsGameTest, CensusFixtureGameTest and TownLedgerGameTest. Check both sign faces, board adoption, blocked space, reload, removal, the roll beyond 60, both shortcuts, first farmer, food, mood and tiers.
 - [#3811](https://github.com/cybersicilian/exilecraft/issues/3811) — Check late-act events and trial feedback in the combined game. Cover legacy saves, multiplayer, interrupted deliveries and ending gates.
@@ -476,7 +476,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 ## Decisions
 
-- #3813 · Keep the draw seed through reconnects until successful creation. Exclude class grants and species immunities. Limit color vision variants to one per draw. Preserve level-up and point costs.
+- #3813 · Keep seeds until successful creation. Filter fixed grants before the limit and explain optional conflicts. Keep existing holdings and Silver Tongue with Notorious. Reading supports defer first lessons without altering text or spending credit.
 
 - [Earlier decisions](docs/handoff/decisions-and-deltas-2026-12-29-am.md).
 
@@ -489,6 +489,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 09:42 MST** · codex-mcp-client · `h-b4d363` — #3813 Match 356 boons with 356 flaws, keep 10 per side and enforce 81 exclusions. **Next:** Pair Rules and Core creation_view v4 in #3798 and record in-world trials under #3813.
 - **2026-12-29 09:55 MST** · codex-mcp-client · `h-d94586` — #3798 515bbef041. **Next:** Pair company_houses v2 and test the five interactions per receipt.
 - **2026-12-29 09:51 MST** · codex-mcp-client · `h-a5a505` — #3798 aecef21ada. **Next:** Check .9 towns, Ledger, holding, workers and looting in play.
 - **2026-12-29 09:37 MST** · codex-mcp-client · `h-e11412` — #3709 Reject lazy directional face lists. **Next:** Focus on retained memory.

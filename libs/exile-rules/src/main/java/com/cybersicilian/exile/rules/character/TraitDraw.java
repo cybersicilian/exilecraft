@@ -30,10 +30,20 @@ public record TraitDraw(List<String> boons, List<String> flaws) {
             return !family.isEmpty() && !families.add(family);
         });
         Collections.shuffle(flaws, random); // Give each family the same odds as a single flaw.
-        // One reserve covers the class boon. Keep the other class names and descriptions for the summary.
-        var classBoons = new java.util.HashSet<String>();
-        for (Background b : catalog.backgrounds().values()) classBoons.add(b.boon());
-        if (boons.size() > CHOICES + 1) boons.subList(CHOICES + 1, boons.size()).removeIf(id -> !classBoons.contains(id));
+        // A prefix covers even the most restrictive class and species. Retain summary lines past it.
+        var fixed = new java.util.HashSet<String>(catalog.traits().substitutes().values());
+        for (Background b : catalog.backgrounds().values()) {
+            fixed.add(b.boon());
+            fixed.add(b.flaw());
+        }
+        int most = fixed.stream().mapToInt(id -> catalog.traits().exclusions().getOrDefault(id, java.util.Set.of()).size())
+                .max().orElse(0);
+        int reserve = CHOICES + 1 + 2 * most;
+        var spared = new java.util.HashMap<String, Integer>();
+        for (String id : flaws) for (String species : catalog.flaws().get(id).spares()) spared.merge(species, 1, Integer::sum);
+        int end = reserve + spared.values().stream().mapToInt(Integer::intValue).max().orElse(0);
+        if (boons.size() > reserve) boons.subList(reserve, boons.size()).removeIf(id -> !fixed.contains(id));
+        if (flaws.size() > end) flaws.subList(end, flaws.size()).removeIf(id -> !fixed.contains(id));
         return new TraitDraw(List.copyOf(boons), List.copyOf(flaws));
     }
 
@@ -45,9 +55,10 @@ public record TraitDraw(List<String> boons, List<String> flaws) {
         var problem = Creation.problem(sheet, catalog);
         if (problem.isPresent()) return problem;
         Background b = catalog.backgrounds().get(sheet.background());
-        if (!choices(boons, Function.identity(), b.boon(), id -> false).containsAll(sheet.boons())) return Optional.of("boon");
         String own = catalog.classFlaw(b, sheet.species());
-        if (!choices(flaws, Function.identity(), own, id -> !catalog.flaws().get(id).pickable(sheet.species()))
+        Predicate<String> barred = id -> catalog.traits().barred(id, b.boon(), own);
+        if (!choices(boons, Function.identity(), b.boon(), barred).containsAll(sheet.boons())) return Optional.of("boon");
+        if (!choices(flaws, Function.identity(), own, barred.or(id -> !catalog.flaws().get(id).pickable(sheet.species())))
                 .containsAll(sheet.flaws())) return Optional.of("flaw");
         return Optional.empty();
     }

@@ -115,6 +115,8 @@ public final class CharacterNet {
             list(b, v.tags, CharacterNet::writeTag);
             b.writeMap(v.traits.points(), FriendlyByteBuf::writeUtf, FriendlyByteBuf::writeVarInt);
             b.writeMap(v.traits.substitutes(), FriendlyByteBuf::writeUtf, (o, id) -> o.writeUtf(id));
+            b.writeMap(v.traits.exclusions(), FriendlyByteBuf::writeUtf,
+                    (o, ids) -> o.writeCollection(ids, (buf, id) -> buf.writeUtf(id)));
         }, b -> new CreationView(b.readBoolean(),
                 list(b, i -> new SpeciesLine(s(i), s(i), s(i), s(i), s(i), s(i), s(i), s(i), i.readVarInt(), i.readFloat(),
                         list(i, CharacterNet::s), list(i, CharacterNet::s), list(i, CharacterNet::s))),
@@ -126,7 +128,8 @@ public final class CharacterNet {
                 list(b, i -> new OriginLine(s(i), s(i), s(i), s(i), s(i))),
                 list(b, CharacterNet::readTag),
                 new TraitRules(b.readMap(CharacterNet::s, FriendlyByteBuf::readVarInt),
-                        b.readMap(CharacterNet::s, CharacterNet::s))));
+                        b.readMap(CharacterNet::s, CharacterNet::s),
+                        b.readMap(CharacterNet::s, buf -> Set.copyOf(buf.readList(CharacterNet::s))))));
 
         @Override
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
@@ -302,7 +305,7 @@ public final class CharacterNet {
                         (msg, ctx) -> ctx.enqueueWork(() -> com.cybersicilian.exile_core.character.client.CharacterClient.open(msg)));
                 r.playToClient(Slots.TYPE, Slots.CODEC,
                         (msg, ctx) -> ctx.enqueueWork(() -> com.cybersicilian.exile_core.character.client.DoorSlots.remember(msg.roster())));
-                e.registrar("3").playToClient(CreationView.TYPE, CreationView.CODEC,
+                e.registrar("4").playToClient(CreationView.TYPE, CreationView.CODEC,
                         (msg, ctx) -> ctx.enqueueWork(() -> com.cybersicilian.exile_core.character.client.CharacterClient.open(msg)));
                 r.playToClient(RegisterView.TYPE, RegisterView.CODEC,
                         (msg, ctx) -> ctx.enqueueWork(() -> com.cybersicilian.exile_core.character.client.CharacterClient.open(msg)));
@@ -316,7 +319,7 @@ public final class CharacterNet {
                 r.playToClient(Slots.TYPE, Slots.CODEC, (msg, ctx) -> {});
                 r.playToClient(Faces.TYPE, Faces.CODEC, (msg, ctx) -> {});
                 r.playToClient(Rules.TYPE, Rules.CODEC, (msg, ctx) -> {});
-                e.registrar("3").playToClient(CreationView.TYPE, CreationView.CODEC, (msg, ctx) -> {});
+                e.registrar("4").playToClient(CreationView.TYPE, CreationView.CODEC, (msg, ctx) -> {});
                 r.playToClient(RegisterView.TYPE, RegisterView.CODEC, (msg, ctx) -> {});
             }
             r.configurationToServer(Arrival.TYPE, Arrival.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {

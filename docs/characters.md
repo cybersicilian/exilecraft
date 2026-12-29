@@ -653,7 +653,31 @@ Ian, 2 Dec 2026: "more unique and interesting boons and penalties … that are m
 The class already supplies its own traits. Changing class or species replaces ineligible options from the
 same shuffled order, dropping a pick if it leaves the offer. Roll All picks from the current combination’s draw.
 Reopening, reconnecting and reloading the same data preserve the draw. Completing the sleeper consumes it.
-Custom packs with fewer eligible entries show all they have. Level-up drafts are independent.
+Custom packs with fewer eligible entries show all they have. Level-up drafts exclude traits incompatible with your current picks. A bought-off class flaw no
+longer restricts those drafts. Each roster has 356 entries.
+
+**Incompatible Traits.** Class grants and their substitutes remove conflicting choices before the ten
+are counted. Optional conflicts stay visible. A cross marks a conflict and the tooltip names the pick to drop. Roll All,
+Unremembered and turnings also respect these pairs. Characters already holding a pair keep both.
+Silver Tongue and Notorious still cancel.
+
+**Studying a Passage.** One study trait at most appears in a draw. Each describes what helps this
+character. For example, with Dyslexia, carry a plain book as a reference or reopen the same passage.
+An unsupported attempt retains known words, phrasebooks and interpreters. Guesses, reading bonuses
+and first-study credit wait until you have that support. Already studied passages, mastered tongues,
+plain directions, speech, signs and menus are unaffected. The reminder names the support.
+
+**Situational Flaws.** Each active condition has its own eight-second recovery, except study.
+Travel checks movement once per second. Nearby blocks are within two blocks horizontally and from one
+below to two above. Nearby creatures are within six blocks. Dim means light 6 or less and bright means
+12 or more. Dawn starts the day and lasts 2,000 ticks. Noon and midnight extend 1,500 ticks to either
+side and dusk extends 1,200. A mark reveals you, while an alarm draws idle monsters with a clear view.
+A roll of stamina is the same cost as a dodge. The action bar names the flaw when it triggers.
+
+Add a situational flaw with its ID as its only verb and a `trigger` in `characters/flaws.json`.
+`on` selects the server action, `when` uses dialogue gate syntax (space for AND, | for OR,
+! for absence), and `cost` selects a consequence. Add any immune species under `spares`.
+Enter each incompatible pair once in `trait_groups.json`. The server mirrors it for both directions.
 
 The server saves a pending seed per account in the world register. TraitDraw reconstructs the same order
 to check submitted sheets. A flaw family supplies at most one variant. The three color vision variants
@@ -687,11 +711,11 @@ choose a route, ration, weapon or moment to rest.
 - A warded Kristari takes 37.5% of a hit covered by both defenses. A ward cannot discount Blood-fire.
   A grazer with Iron Stomach still pays half the usual sickness duration for meat and fish.
 
-Run `python3 -B tools/skills/check_combinations.py` alongside `check_traits.py`. It groups legal sheets
-by race, charged flaws and sickness immunities, including class substitutes and distinct random pairs.
+Run `python3 -B tools/skills/check_combinations.py` alongside `check_traits.py`. It checks each eligible price
+against the union of all boon immunities, verifies distinct verbs and bounds random class choices.
 Use the [matched trials](creation-playtests.md#combinations) for timing, equipment and group interactions.
 
-The server sends prices and class substitutes from `characters/trait_groups.json` with creation view v2.
+The server sends prices, class substitutes and exclusions from `characters/trait_groups.json` with creation view v4.
 A spared class flaw becomes its listed equal-value substitute, shown before creation. The chosen class flaw
 is saved as `class_flaw`. Older saves retain their original class prices via `legacy_class_flaws`. Buying off
 the class flaw works as before. Random class boons and Infernari turnings use the one-point pool.

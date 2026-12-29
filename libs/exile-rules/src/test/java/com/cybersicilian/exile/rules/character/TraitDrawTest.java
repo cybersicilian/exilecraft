@@ -48,7 +48,8 @@ class TraitDrawTest {
             for (int n = 0; n < 10; n++) assertTrue(draw.problem(sheet(boons.get(n), flaws.get(n)), c).isEmpty());
             String other = c.feats().stream().filter(b -> !b.equals("b0") && !boons.contains(b)).findFirst().orElseThrow();
             assertEquals(Optional.of("boon"), draw.problem(sheet(other, flaws.getFirst()), c));
-            String spare = draw.flaws().stream().filter(f -> !flaws.contains(f) && !Set.of("f0", "f1").contains(f)).findFirst().orElseThrow();
+            String spare = c.flaws().keySet().stream().filter(f -> c.flaws().get(f).pickable("human")
+                    && !flaws.contains(f) && !"f0".equals(f)).findFirst().orElseThrow();
             assertEquals(Optional.of("flaw"), draw.problem(sheet(boons.getFirst(), spare), c));
             assertEquals(Optional.of("points"), draw.problem(new Sheet("Mara", "human", "fisher", List.of(boons.getFirst()), List.of()), c));
         }
@@ -64,5 +65,38 @@ class TraitDrawTest {
         var tiny = TraitDraw.deal(catalog(2), 7);
         assertEquals(List.of("b1"), TraitDraw.choices(tiny.boons(), Function.identity(), "b0", id -> false));
         assertTrue(TraitDraw.choices(tiny.flaws(), Function.identity(), "f0", "f1"::equals).isEmpty());
+    }
+
+    @Test void excludesBothWaysAndSearchesForCompatiblePayments() {
+        var rules = new TraitRules(Map.of(), Map.of(), Map.of("b1", Set.of("b2", "f2"), "f3", Set.of("f4")));
+        assertTrue(rules.conflicts("f2", "b1"));
+        assertTrue(rules.conflicts("b1", "f2"));
+        var roll = rules.roll(0, List.of("b1", "b2", "b3"), 2, List.of("f2", "f3", "f4", "f5"), 2);
+        assertEquals(List.of("b1", "b3"), roll.boons());
+        assertEquals(List.of("f3", "f5"), roll.flaws());
+        assertEquals(List.of("b2"), rules.roll(0, List.of("b1", "b2"), 1, List.of("f2"), 1).boons());
+        assertTrue(rules.roll(0, List.of("b1"), 1, List.of("f2"), 1).boons().isEmpty());
+        assertThrows(IllegalArgumentException.class, () -> new TraitRules(Map.of(), Map.of(), Map.of("x", Set.of("x"))));
+    }
+
+    @Test void filtersClassConflictsBeforeCutoffAndRefusesForgedPairs() {
+        var original = catalog(60);
+        var rules = new TraitRules(Map.of(), Map.of(), Map.of("b0", Set.of("f5", "f6", "b3"),
+                "f0", Set.of("b4", "f7"), "b1", Set.of("f9")));
+        var c = new Creation.Catalog(original.species(), original.backgrounds(), original.feats(), original.flaws(),
+                Map.of(), rules);
+        assertTrue(Creation.problem(sheet("b1", "f9"), c).isPresent());
+        assertTrue(Creation.problem(sheet("b4", "f9"), c).isPresent());
+        assertTrue(Creation.problem(sheet("b2", "f5"), c).isPresent());
+        for (int seed = 0; seed < 64; seed++) {
+            var draw = TraitDraw.deal(c, seed);
+            var boons = TraitDraw.choices(draw.boons(), Function.identity(), "b0", id -> rules.barred(id, "b0", "f0"));
+            var flaws = TraitDraw.choices(draw.flaws(), Function.identity(), "f0",
+                    id -> rules.barred(id, "b0", "f0") || !c.flaws().get(id).pickable("human"));
+            assertEquals(10, boons.size());
+            assertEquals(10, flaws.size());
+            var roll = rules.roll(0, boons, 2, flaws, 2);
+            assertTrue(draw.problem(new Sheet("Mara", "human", "fisher", roll.boons(), roll.flaws()), c).isEmpty());
+        }
     }
 }

@@ -9,6 +9,7 @@ import com.cybersicilian.exile.rules.names.Tongue;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.character.BoonVerbs;
 import com.cybersicilian.exile_core.character.Characters;
+import com.cybersicilian.exile_core.character.FlawEvents;
 import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.event.NicheMakes;
 import com.cybersicilian.exile_core.skills.ExileSkills;
@@ -119,8 +120,15 @@ public final class Hearing {
         Tongue t = Tongues.get(tongue).orElse(null);
         if (t == null) return Heard.PLAIN;
         double known = withHelp(p, t);
-        if (known(p, t) < 1 && NicheMakes.firstTime(p, "deciphered", what)) {
-            learn(p, t, Fluency.PAGE * (ExileSkills.has(p, "linguistics.marginalia") ? MARGINALIA : 1), DECIPHER);
+        if (known(p, t) < 1) {
+            var learned = NicheActs.memo(p).getList("deciphered", net.minecraft.nbt.Tag.TAG_STRING);
+            if (!learned.contains(net.minecraft.nbt.StringTag.valueOf(what)) && FlawEvents.needsReview(p, what)) {
+                // Keep familiar words and interpreters. Only a supported reading consumes the first lesson.
+                return new Heard(t.id(), (float) known, 0, false);
+            }
+            if (NicheMakes.firstTime(p, "deciphered", what)) {
+                learn(p, t, Fluency.PAGE * (ExileSkills.has(p, "linguistics.marginalia") ? MARGINALIA : 1), DECIPHER);
+            }
         }
         return new Heard(t.id(), (float) Fluency.reading(level(p), known), (float) Fluency.guess(level(p)), false);
     }

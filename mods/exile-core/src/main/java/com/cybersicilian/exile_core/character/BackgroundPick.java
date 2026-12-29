@@ -22,9 +22,12 @@ public final class BackgroundPick {
         RandomGenerator rng = ThreadLocalRandom.current();
         Progress progress = ExileXp.of(p).progress();
         List<Skill> pool = Arrays.stream(Skill.values()).filter(s -> !s.isSuper()).toList();
+        var current = p.getData(Characters.DATA);
+        String price = CharacterTable.classFlaw(b, current.species());
+        if (CharacterTable.traits().conflicts(b.boon(), price)
+                || blocked(p, b.boon()) || blocked(p, price)) return false;
         if (!progress.chooseBackground(b, b.draw(pool, rng))) return false;
-        CharacterData d = p.getData(Characters.DATA);
-        d.classFlaw = CharacterTable.classFlaw(b, d.species());
+        current.classFlaw = price;
         SkillTable.tree().open(progress);   // the superskills over its head start, which began there
         Background kit = b;
         if (b.draws()) {   // what an unremembered life left in its hands was some other one's
@@ -44,10 +47,26 @@ public final class BackgroundPick {
         if (b != null && SkillTable.feats().containsKey(b.boon())) progress.takeBoon(b.boon());
     }
 
+    /** Existing characters keep their holdings. Only prospective grants use this check. */
+    public static boolean blocked(ServerPlayer p, String candidate) {
+        var rules = CharacterTable.traits();
+        if (!rules.exclusions().containsKey(candidate)) return false;
+        Progress progress = ExileXp.of(p).progress();
+        CharacterData data = p.getData(Characters.DATA);
+        Background bg = progress.background() == null ? null : SkillTable.backgrounds().get(progress.background());
+        return rules.conflicts(candidate, progress.boons()) || rules.conflicts(candidate, progress.feats())
+                || rules.conflicts(candidate, data.flaws)
+                || (bg != null && !progress.flawBoughtOff() && rules.conflicts(candidate, data.classFlaw(bg)));
+    }
+
     private static void drawBoons(ServerPlayer p, RandomGenerator rng) {
         Progress progress = ExileXp.of(p).progress();
         List<String> pool = new ArrayList<>(SkillTable.feats().keySet());
         pool.removeIf(id -> progress.hasFeat(id) || CharacterTable.traits().value(id) != 1);
-        for (int i = 0; i < Background.RANDOM_BOONS && !pool.isEmpty(); i++) progress.takeBoon(pool.remove(rng.nextInt(pool.size())));
+        for (int i = 0; i < Background.RANDOM_BOONS; i++) {
+            pool.removeIf(id -> blocked(p, id));
+            if (pool.isEmpty()) break;
+            progress.takeBoon(pool.remove(rng.nextInt(pool.size())));
+        }
     }
 }

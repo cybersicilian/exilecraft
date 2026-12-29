@@ -1,0 +1,7 @@
+Generate a square sprite atlas for an original fantasy game. EXACT 6 columns across and 6 rows down, 36 unique original pixel-art item silhouettes evenly spaced and centered in invisible grid on pure solid #FF00FF magenta. Magenta only for background. No writing, numbers, people, borders, shadows or grid lines. One isolated item per cell 70% width or height. Lots of margin between each; do not touch. Very readable 16x16 pixel art enlarged to chunky square pixels. One dark brown outline pixel. Four flat shades per material, light top left. Earthy bronze, linen, iron, blue, green, warm highlights. Small legible original RPG inventory icons. Draw these 6 rows of 6 items in exact order:
+Row 1: bent sword,chipped battleaxe,blunt mace,short pike,giant hammer,fist
+Row 2: small dagger,left gauntlet,one eyed mask,two crossed swords,wrapped hilt,iron claw
+Row 3: wooden bow,crossbow,silver arrow,flying trident,snowball,red fire charge
+Row 4: leaping wolf,creeper beast face,undead skull,spider,bat,guardian fish
+Row 5: heart pierced by nail,tattered red banner,spinning blade,bent knee,war horn,chess knight
+Row 6: target,red splash,raised fist in flame,flanking spear,cracked hourglass,rusted helmet

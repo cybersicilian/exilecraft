@@ -133,6 +133,15 @@ final class TraitTable {
                 g.fill(right - 3, bottomEdge - 3, right - 1, bottomEdge - 1, INK);
             }
             if (why != null) g.fill(c.x() + 1, cy + 1, c.x() + CELL - 1, cy + CELL - 1, 0x99EADCB8);
+            if ("conflict".equals(why)) {
+                // Distinguish incompatible choices from full slots, clear of the price pips.
+                int left = c.x() + 1;
+                g.fill(left, cy + 1, left + 7, cy + 8, PAPER);
+                for (int i = 0; i < 5; i++) {
+                    g.fill(left + 1 + i, cy + 2 + i, left + 2 + i, cy + 3 + i, INK);
+                    g.fill(left + 5 - i, cy + 2 + i, left + 6 - i, cy + 3 + i, INK);
+                }
+            }
         }
         g.disableScissor();
         if (maxScroll() > 0) {   // a thin rule shows where in the table the page is

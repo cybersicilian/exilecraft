@@ -18,6 +18,14 @@ window resize, resource reload, Iris on and off, switching characters and discon
 
 ## Combinations
 
+Test an incompatible class grant, an optional pair in both orders, a random class, a turning and
+a pending level-up. Check for a cross and a tooltip naming the other choice. Removing it restores the option.
+On an old save keep existing holdings. Compare Silver Tongue plus Notorious with neither.
+For study use a partially known tongue. Check missing supports preserve familiar words and leave the
+first lesson available. Repeat with a phrasebook and interpreter. Plain directions, mastered text,
+signs, dialogue, menus and the Ledger controls should not change. For Dyslexia test both reopening
+the last passage and carrying a reference on the first attempt.
+
 Use the same world and repeat each test with just one effect removed. Measure damage before armour
 or other gear modifiers. Recreate the combination with the class grant and the optional pick
 where both routes exist. Include a save and reload halfway through the recovery trials.
@@ -435,6 +443,330 @@ where both routes exist. Include a save and reload halfway through the recovery 
 | Waterlogged grip | `waterlogged_grip` | Mine a submerged block from shore and again underwater. |
 | Storm nerves | `storm_nerves` | Compare recovery under a roof, outside during thunder and in ordinary rain. |
 | Thin air | `thin_air` | Compare stamina recovery at heights 128 and 129. |
+| Bedroll Oath | `bedroll_oath` | Travelling after dark without a bed costs a roll of stamina. Repeat outside the trigger after 8s. |
+| Dry Kit | `dry_kit` | Sprinting without a water bucket or bottle slows you for 4s. Repeat outside the trigger after 8s. |
+| Night Study | `night_study` | Open an unread foreign passage. Study unfamiliar scripts at night or carry a clock to pace sessions. Retry and verify one lesson, then reopen for no extra credit. |
+| Bowl Ritual | `bowl_ritual` | Eating without a spare bowl causes 5s of weakness. Repeat outside the trigger after 8s. |
+| No Lifeline | `no_lifeline` | Climbing without string or a lead costs a roll of stamina. Repeat outside the trigger after 8s. |
+| Written Reminders | `written_reminders` | Open an unread foreign passage. Keep paper for notes when studying unfamiliar scripts. Retry and verify one lesson, then reopen for no extra credit. |
+| Loose Threads | `loose_threads` | Striking with an occupied off hand unless you carry shears causes 5s of weakness. Repeat outside the trigger after 8s. |
+| Needle Drift | `needle_drift` | Night travel under open sky without a compass makes you glow and doubles detection range for 6s. Repeat outside the trigger after 8s. |
+| Low Contrast | `low_contrast` | Open an unread foreign passage. Hold a light or sit by a fire or furnace to study unfamiliar scripts. Retry and verify one lesson, then reopen for no extra credit. |
+| Reading Guide | `reading_guide` | Open an unread foreign passage. Carry a feather to track lines while studying unfamiliar scripts. Retry and verify one lesson, then reopen for no extra credit. |
+| Cold Tinder | `cold_tinder` | Travelling in rain without flint or a fire striker causes 5s of weakness. Repeat outside the trigger after 8s. |
+| Last Cup | `last_cup` | Drinking outside shelter slows you for 4s. Repeat outside the trigger after 8s. |
+| Shield Habit | `shield_habit` | Taking damage without a shield in hand costs a roll of stamina. Repeat outside the trigger after 8s. |
+| Sound Sensitivity | `sound_sensitivity` | Jumping in a helmet costs a roll of stamina. Repeat outside the trigger after 8s. |
+| Tight Laces | `tight_laces` | Sprinting in chest armour costs a roll of stamina. Repeat outside the trigger after 8s. |
+| Locked Knees | `locked_knees` | Jumping in leggings slows you for 4s. Repeat outside the trigger after 8s. |
+| Barefoot Vow | `barefoot_vow` | Crossing grass in boots makes you glow and doubles detection range for 6s. Repeat outside the trigger after 8s. |
+| Free Hand | `free_hand` | Breaking blocks with your off hand full slows mining for 5s. Repeat outside the trigger after 8s. |
+| Split Seams | `split_seams` | Jumping with 18 or more occupied slots costs a roll of stamina. Repeat outside the trigger after 8s. |
+| Belt Check | `belt_check` | Attacking with 18 or more occupied slots resets your swing and slows mining for 3s. Repeat outside the trigger after 8s. |
+| Uncharted | `uncharted` | High travel above Y 100 without a map causes 5s of weakness. Repeat outside the trigger after 8s. |
+| Lamplighter | `lamplighter` | Moving in dim light without a light in hand slows you for 4s. Repeat outside the trigger after 8s. |
+| Glare Sensitivity | `glare_sensitivity` | Open an unread foreign passage. Study unfamiliar scripts in shade or after dark. Retry and verify one lesson, then reopen for no extra credit. |
+| Wrist Strain | `wrist_strain` | Digging soil without a shovel costs a roll of stamina. Repeat outside the trigger after 8s. |
+| Dull Bit | `dull_bit` | Cutting logs without an axe slows mining for 5s. Repeat outside the trigger after 8s. |
+| Bank Fisher | `bank_fisher` | Moving in water or rain without a fishing rod causes 5s of weakness. Repeat outside the trigger after 8s. |
+| Repair Pledge | `repair_pledge` | Attacking with a tool below half durability costs a roll of stamina. Repeat outside the trigger after 8s. |
+| Distance Judgement | `distance_judgement` | Sprinting under open sky without a spyglass dims your vision for 6s. Repeat outside the trigger after 8s. |
+| Briar Snag | `briar_snag` | Cutting leaves or plants without shears in hand slows you for 4s. Repeat outside the trigger after 8s. |
+| Dusting Duty | `dusting_duty` | Mining stone without carrying a brush makes you glow and doubles detection range for 6s. Repeat outside the trigger after 8s. |
+| Bailer’s Oath | `bailers_oath` | Wet travel without an empty bucket costs a roll of stamina. Repeat outside the trigger after 8s. |
+| Lock Anxiety | `lock_anxiety` | Placing storage without crouching rings out and alerts idle monsters in sight within 16 blocks. Repeat outside the trigger after 8s. |
+| Rattling Shafts | `rattling_shafts` | Sprinting with arrows in your pack rings out and alerts idle monsters in sight within 16 blocks. Repeat outside the trigger after 8s. |
+| Live Ember | `live_ember` | Attacking with a light in hand makes you glow and doubles detection range for 6s. Repeat outside the trigger after 8s. |
+| Emergency Ration | `emergency_ration` | Sprinting without bread in reserve causes 5s of weakness. Repeat outside the trigger after 8s. |
+| Grave Offering | `grave_offering` | Killing without carrying a flower dims your vision for 6s. Repeat outside the trigger after 8s. |
+| Leaky Eaves | `leaky_eaves` | Walking bareheaded in rain slows mining for 5s. Repeat outside the trigger after 8s. |
+| Chimney Draft | `chimney_draft` | Setting a fire or furnace under cover dims your vision for 6s. Repeat outside the trigger after 8s. |
+| Shut In | `shut_in` | Day travel under cover without glass nearby causes 5s of weakness. Repeat outside the trigger after 8s. |
+| Narrow Exit | `narrow_exit` | Passing a door without crouching slows you for 4s. Repeat outside the trigger after 8s. |
+| House Proud | `house_proud` | Building outdoors at night rings out and alerts idle monsters in sight within 16 blocks. Repeat outside the trigger after 8s. |
+| Tent Pegs | `tent_pegs` | Waking without a roof slows mining for 5s. Repeat outside the trigger after 8s. |
+| Moon Through Branches | `moon_through_branches` | Night travel near leaves dims your vision for 6s. Repeat outside the trigger after 8s. |
+| Moth to Flame | `moth_to_flame` | Travelling at night in bright light makes you glow and doubles detection range for 6s. Repeat outside the trigger after 8s. |
+| Duck Your Head | `duck_your_head` | Walking under a two-block ceiling without crouching costs a roll of stamina. Repeat outside the trigger after 8s. |
+| Caged In | `caged_in` | Moving near iron bars or chains causes 5s of weakness. Repeat outside the trigger after 8s. |
+| Fence Shy | `fence_shy` | Jumping beside a fence slows you for 4s. Repeat outside the trigger after 8s. |
+| Glass Jaw | `glass_jaw` | Fighting near glass costs a roll of stamina. Repeat outside the trigger after 8s. |
+| Frostbite | `frostbite` | Travelling bareheaded in freezing biomes causes 5s of weakness. Repeat outside the trigger after 8s. |
+| Snow Glare | `snow_glare` | Breaking snow or ice dims your vision for 6s. Repeat outside the trigger after 8s. |
+| High Noon | `high_noon` | Walking outdoors at noon in a helmet costs a roll of stamina. Repeat outside the trigger after 8s. |
+| Kiln Fever | `kiln_fever` | Moving near fire or a furnace without crouching causes 5s of weakness. Repeat outside the trigger after 8s. |
+| Frozen Hinges | `frozen_hinges` | Attacking with both hands occupied in freezing country resets your swing and slows mining for 3s. Repeat outside the trigger after 8s. |
+| Dew Chills | `dew_chills` | Wet travel at dawn slows mining for 5s. Repeat outside the trigger after 8s. |
+| Storm Magnet | `storm_magnet` | Walking outside during thunder makes you glow and doubles detection range for 6s. Repeat outside the trigger after 8s. |
+| Inside Out | `inside_out` | Attacking with a shield in the rain costs a roll of stamina. Repeat outside the trigger after 8s. |
+| Rain Debt | `rain_debt` | Building in rain slows mining for 5s. Repeat outside the trigger after 8s. |
+| Soaked Sleeves | `soaked_sleeves` | Working in water or rain in chest armour causes 5s of weakness. Repeat outside the trigger after 8s. |
+| Gale Snaps | `gale_snaps` | Felling trees in rain rings out and alerts idle monsters in sight within 16 blocks. Repeat outside the trigger after 8s. |
+| Wind Shear | `wind_shear` | Jumping above Y 100 lifts you off the ground for 1¼s. Repeat outside the trigger after 8s. |
+| Crow at Dawn | `crow_at_dawn` | Moving at dawn without crouching rings out and alerts idle monsters in sight within 16 blocks. Repeat outside the trigger after 8s. |
+| Fading Light | `fading_light` | Working at dusk slows mining for 5s. Repeat outside the trigger after 8s. |
+| Moon Debt | `moon_debt` | Attacking outdoors after dark causes 5s of weakness. Repeat outside the trigger after 8s. |
+| Starless | `starless` | Walking under cover at night without a light in hand dims your vision for 6s. Repeat outside the trigger after 8s. |
+| Sun Worship | `sun_worship` | Fighting under cover by day makes you glow and doubles detection range for 6s. Repeat outside the trigger after 8s. |
+| Witching Hour | `witching_hour` | Walking around midnight costs a roll of stamina. Repeat outside the trigger after 8s. |
+| Spore Cough | `spore_cough` | Digging soil below Y 48 rings out and alerts idle monsters in sight within 16 blocks. Repeat outside the trigger after 8s. |
+| Falling Roof | `falling_roof` | Mining overhead without crouching slows you for 4s. Repeat outside the trigger after 8s. |
+| False Day | `false_day` | Brightly lit travel below Y 48 slows mining for 5s. Repeat outside the trigger after 8s. |
+| Tomb Silence | `tomb_silence` | Killing below Y 48 rings out and alerts idle monsters in sight within 16 blocks. Repeat outside the trigger after 8s. |
+| Pale Roots | `pale_roots` | Eating below Y 48 dims your vision for 6s. Repeat outside the trigger after 8s. |
+| Magma Dread | `magma_dread` | Moving near lava or magma costs a roll of stamina. Repeat outside the trigger after 8s. |
+| Loose Boards | `loose_boards` | Crossing planks without crouching rings out and alerts idle monsters in sight within 16 blocks. Repeat outside the trigger after 8s. |
+| Knee Pain | `knee_pain` | Running on stairs slows you for 4s. Repeat outside the trigger after 8s. |
+| Rung Count | `rung_count` | Climbing with your off hand full slows mining for 5s. Repeat outside the trigger after 8s. |
+| Scaffold Sway | `scaffold_sway` | Climbing scaffolding without crouching dims your vision for 6s. Repeat outside the trigger after 8s. |
+| Snared Ankles | `snared_ankles` | Moving through vines costs a roll of stamina. Repeat outside the trigger after 8s. |
+| Balancing Act | `balancing_act` | Jumping off a slab lifts you off the ground for 1¼s. Repeat outside the trigger after 8s. |
+| Ice Balance | `ice_balance` | Crossing ice without crouching lifts you off the ground for 1¼s. Repeat outside the trigger after 8s. |
+| Clay Feet | `clay_feet` | Walking over mud or clay slows you for 4s. Repeat outside the trigger after 8s. |
+| Sand in Boots | `sand_in_boots` | Crossing sand in boots costs a roll of stamina. Repeat outside the trigger after 8s. |
+| Lost in White | `lost_in_white` | Crossing snow without a compass dims your vision for 6s. Repeat outside the trigger after 8s. |
+| Spring Shock | `spring_shock` | Jumping off beds, slime or hay causes 5s of weakness. Repeat outside the trigger after 8s. |
+| Desert Thorns | `desert_thorns` | Walking barefoot on sand slows you for 4s. Repeat outside the trigger after 8s. |
+| Rail Sickness | `rail_sickness` | Moving by minecart causes 5s of weakness. Repeat outside the trigger after 8s. |
+| Seasick | `seasick` | Sailing without string or a lead costs a roll of stamina. Repeat outside the trigger after 8s. |
+| Saddle Sores | `saddle_sores` | Travelling mounted in leggings slows you for 4s. Repeat outside the trigger after 8s. |
+| Rabbit Heart | `rabbit_heart` | Jumping within six seconds of taking damage makes you glow and doubles detection range for 6s. Repeat outside the trigger after 8s. |
+| Heavy Landing | `heavy_landing` | Taking fall damage costs a roll of stamina. Repeat outside the trigger after 8s. |
+| Grounded | `grounded` | Gliding with wings makes you glow and doubles detection range for 6s. Repeat outside the trigger after 8s. |
+| Rock Slide | `rock_slide` | Sprinting over gravel lifts you off the ground for 1¼s. Repeat outside the trigger after 8s. |
+| Timber Echo | `timber_echo` | Jumping from a log rings out and alerts idle monsters in sight within 16 blocks. Repeat outside the trigger after 8s. |
+| Slick Moss | `slick_moss` | Crossing moss or mossy stone lifts you off the ground for 1¼s. Repeat outside the trigger after 8s. |
+| Canopy Rustle | `canopy_rustle` | Crossing the canopy on leaves makes you glow and doubles detection range for 6s. Repeat outside the trigger after 8s. |
+| Gossamer | `gossamer` | Walking near cobwebs or leaves without crouching slows mining for 5s. Repeat outside the trigger after 8s. |
+| Hedge Maze | `hedge_maze` | Sprinting near leaves slows you for 4s. Repeat outside the trigger after 8s. |
+| Last Breath | `last_breath` | Diving with an empty off hand causes 5s of weakness. Repeat outside the trigger after 8s. |
+| Tangled Kelp | `tangled_kelp` | Swimming underwater in boots slows mining for 5s. Repeat outside the trigger after 8s. |
+| River Chill | `river_chill` | Moving through water at night slows you for 4s. Repeat outside the trigger after 8s. |
+| Unsteady Ford | `unsteady_ford` | Jumping near water costs a roll of stamina. Repeat outside the trigger after 8s. |
+| Pond Skater | `pond_skater` | Running beside water makes you glow and doubles detection range for 6s. Repeat outside the trigger after 8s. |
+| Shore Leave | `shore_leave` | Walking on sand beside water causes 5s of weakness. Repeat outside the trigger after 8s. |
+| Live Rails | `live_rails` | Walking on rails rings out and alerts idle monsters in sight within 16 blocks. Repeat outside the trigger after 8s. |
+| Cobble Ache | `cobble_ache` | Crossing cobblestone with 18 or more occupied slots costs a roll of stamina. Repeat outside the trigger after 8s. |
+| Muddy Prints | `muddy_prints` | Crossing tilled soil makes you glow and doubles detection range for 6s. Repeat outside the trigger after 8s. |
+| Hard Edges | `hard_edges` | Walking on brickwork slows you for 4s. Repeat outside the trigger after 8s. |
+| Off Course | `off_course` | Jumping while carrying a compass dims your vision for 6s. Repeat outside the trigger after 8s. |
+| Sign Reader | `sign_reader` | Walking on dirt paths without crouching causes 5s of weakness. Repeat outside the trigger after 8s. |
+| Bent Edge | `bent_edge` | Landing a sword blow with an empty off hand resets your swing and slows mining for 3s. Repeat outside the trigger after 8s. |
+| Overcommit | `overcommit` | Landing an axe blow without crouching slows you for 4s. Repeat outside the trigger after 8s. |
+| Dead Weight | `dead_weight` | Dealing at least three hearts in one blow costs a roll of stamina. Repeat outside the trigger after 8s. |
+| Inside Reach | `inside_reach` | Hitting from less than two blocks away causes 5s of weakness. Repeat outside the trigger after 8s. |
+| Hammer Echo | `hammer_echo` | Using a pick or shovel as a weapon rings out and alerts idle monsters in sight within 16 blocks. Repeat outside the trigger after 8s. |
+| Split Knuckles | `split_knuckles` | Punching barehanded costs a roll of stamina. Repeat outside the trigger after 8s. |
+| Duelist’s Code | `duelists_code` | Hitting a foe left below half health without a sword drawn makes you glow and doubles detection range for 6s. Repeat outside the trigger after 8s. |
+| Crossed Guard | `crossed_guard` | Attacking with a full off hand and no shield in hand resets your swing and slows mining for 3s. Repeat outside the trigger after 8s. |
+| Tunnel Vision | `tunnel_vision` | Fighting in a helmet dims your vision for 6s. Repeat outside the trigger after 8s. |
+| Blood Rush | `blood_rush` | Landing two hits within two seconds costs a roll of stamina. Repeat outside the trigger after 8s. |
+| Sweaty Grip | `sweaty_grip` | Striking while wet resets your swing and slows mining for 3s. Repeat outside the trigger after 8s. |
+| Beast Blood | `beast_blood` | Hitting an animal rings out and alerts idle monsters in sight within 16 blocks. Repeat outside the trigger after 8s. |
+| Bad Draw | `bad_draw` | Shooting a target without crouching at impact makes you glow and doubles detection range for 6s. Repeat outside the trigger after 8s. |
+| Slow Reload | `slow_reload` | Scoring a ranged hit with your off hand full resets your swing and slows mining for 3s. Repeat outside the trigger after 8s. |
+| Long Shot | `long_shot` | Hitting a foe more than ten blocks away dims your vision for 6s. Repeat outside the trigger after 8s. |
+| Harpoon Cramp | `harpoon_cramp` | Scoring a ranged hit while wet costs a roll of stamina. Repeat outside the trigger after 8s. |
+| Cold Snap | `cold_snap` | Scoring a ranged hit in a freezing biome slows you for 4s. Repeat outside the trigger after 8s. |
+| Backdraft | `backdraft` | Striking a burning foe limits your sight for 2s. Repeat outside the trigger after 8s. |
+| Pack Panic | `pack_panic` | Striking within six blocks of multiple monsters causes 5s of weakness. Repeat outside the trigger after 8s. |
+| Short Fuse | `short_fuse` | Hitting a creeper slows you for 4s. Repeat outside the trigger after 8s. |
+| Grave Dread | `grave_dread` | Fighting undead without a light in hand dims your vision for 6s. Repeat outside the trigger after 8s. |
+| Silk Shock | `silk_shock` | Hitting spiders costs a roll of stamina. Repeat outside the trigger after 8s. |
+| Night Cry | `night_cry` | Attacking in dim light rings out and alerts idle monsters in sight within 16 blocks. Repeat outside the trigger after 8s. |
+| Deep Fear | `deep_fear` | Attacking in water slows you for 4s. Repeat outside the trigger after 8s. |
+| Mercy Stroke | `mercy_stroke` | Killing below half health causes 5s of weakness. Repeat outside the trigger after 8s. |
+| No Quarter | `no_quarter` | Killing without crouching makes you glow and doubles detection range for 6s. Repeat outside the trigger after 8s. |
+| Whirlwind | `whirlwind` | Landing a sprinting attack lifts you off the ground for 1¼s. Repeat outside the trigger after 8s. |
+| Kneeling Strain | `kneeling_strain` | Fighting from a crouch slows you for 4s. Repeat outside the trigger after 8s. |
+| Victory Cry | `victory_cry` | Killing at night rings out and alerts idle monsters in sight within 16 blocks. Repeat outside the trigger after 8s. |
+| Knight’s Oath | `knights_oath` | Fighting without chest armour costs a roll of stamina. Repeat outside the trigger after 8s. |
+| Target Fixation | `target_fixation` | Shooting a foe within five blocks causes 5s of weakness. Repeat outside the trigger after 8s. |
+| Blood Mist | `blood_mist` | Killing within five blocks dims your vision for 6s. Repeat outside the trigger after 8s. |
+| Hot Temper | `hot_temper` | Retaliating within six seconds of taking damage resets your swing and slows mining for 3s. Repeat outside the trigger after 8s. |
+| Lone Spear | `lone_spear` | Fighting without a shield or another player within eight blocks slows you for 4s. Repeat outside the trigger after 8s. |
+| Hesitation | `hesitation` | Opening a fight or pausing over two seconds between hits slows mining for 5s. Repeat outside the trigger after 8s. |
+| Iron Echo | `iron_echo` | Attacking in four pieces of armour rings out and alerts idle monsters in sight within 16 blocks. Repeat outside the trigger after 8s. |
+| Deep Barb | `deep_barb` | Taking a projectile hit in chest armour slows you for 4s. Repeat outside the trigger after 8s. |
+| Snagged Guard | `snagged_guard` | Taking damage while holding a shield lowers your shield for 4s. Repeat outside the trigger after 8s. |
+| Crown of Thorns | `crown_of_thorns` | Taking damage in a helmet causes 5s of weakness. Repeat outside the trigger after 8s. |
+| Open Palm | `open_palm` | Taking damage with an empty main hand costs a roll of stamina. Repeat outside the trigger after 8s. |
+| Cold Sweat | `cold_sweat` | Taking damage while wet slows you for 4s. Repeat outside the trigger after 8s. |
+| Stinging Cuts | `stinging_cuts` | Taking less than three hearts in one hit resets your swing and slows mining for 3s. Repeat outside the trigger after 8s. |
+| Rubble Shock | `rubble_shock` | Taking explosion damage limits your sight for 2s. Repeat outside the trigger after 8s. |
+| Flash Fire | `flash_fire` | Taking fire damage rings out and alerts idle monsters in sight within 16 blocks. Repeat outside the trigger after 8s. |
+| Bitter Medicine | `bitter_medicine` | Taking magic, poison or wither damage costs a roll of stamina. Repeat outside the trigger after 8s. |
+| Crushing Blow | `crushing_blow` | Taking at least three hearts in one hit slows mining for 5s. Repeat outside the trigger after 8s. |
+| Tender Ribs | `tender_ribs` | Taking damage without chest armour causes 5s of weakness. Repeat outside the trigger after 8s. |
+| Drop Fright | `drop_fright` | Taking fall damage without crouching dims your vision for 6s. Repeat outside the trigger after 8s. |
+| Death Knell | `death_knell` | Surviving damage below half health rings out and alerts idle monsters in sight within 16 blocks. Repeat outside the trigger after 8s. |
+| Chattering Teeth | `chattering_teeth` | Taking damage in a freezing biome makes you glow and doubles detection range for 6s. Repeat outside the trigger after 8s. |
+| Guard Recovery | `guard_recovery` | Taking damage within two seconds of attacking with a shield in hand costs a roll of stamina. Repeat outside the trigger after 8s. |
+| Unbound Wound | `unbound_wound` | Taking damage without carrying wool slows you for 4s. Repeat outside the trigger after 8s. |
+| Arrow Panic | `arrow_panic` | Taking damage from skeletons costs a roll of stamina. Repeat outside the trigger after 8s. |
+| Splintershock | `splintershock` | Taking a projectile hit bareheaded dims your vision for 6s. Repeat outside the trigger after 8s. |
+| Cornered | `cornered` | Taking damage near multiple monsters makes you glow and doubles detection range for 6s. Repeat outside the trigger after 8s. |
+| Venom Dread | `venom_dread` | Taking a spider bite causes 5s of weakness. Repeat outside the trigger after 8s. |
+| Bone Chill | `bone_chill` | Taking an undead hit without a sword drawn slows you for 4s. Repeat outside the trigger after 8s. |
+| Grave Rot | `grave_rot` | Taking a zombie hit slows mining for 5s. Repeat outside the trigger after 8s. |
+| Unblinking | `unblinking` | Taking damage in dim light without a light in hand limits your sight for 2s. Repeat outside the trigger after 8s. |
+| Night Terrors | `night_terrors` | Taking damage outside at night costs a roll of stamina. Repeat outside the trigger after 8s. |
+| Sink or Swim | `sink_or_swim` | Taking damage underwater dims your vision for 6s. Repeat outside the trigger after 8s. |
+| Storm Shock | `storm_shock` | Taking damage in storms or rain with a shield in hand resets your swing and slows mining for 3s. Repeat outside the trigger after 8s. |
+| Ash Cough | `ash_cough` | Taking damage below Y 48 rings out and alerts idle monsters in sight within 16 blocks. Repeat outside the trigger after 8s. |
+| Salt Wound | `salt_wound` | Taking damage in the rain causes 5s of weakness. Repeat outside the trigger after 8s. |
+| Frozen Heart | `frozen_heart` | Taking damage on snow or ice resets your swing and slows mining for 3s. Repeat outside the trigger after 8s. |
+| Flame Panic | `flame_panic` | Taking damage while alight causes 5s of weakness. Repeat outside the trigger after 8s. |
+| Shield Balance | `shield_balance` | Taking a projectile hit without crouching with a shield in hand interrupts item use and costs a roll of stamina. Repeat outside the trigger after 8s. |
+| Turned Ankle | `turned_ankle` | Taking damage barefoot slows you for 4s. Repeat outside the trigger after 8s. |
+| Head Sensitivity | `head_sensitivity` | Taking damage bareheaded makes you glow and doubles detection range for 6s. Repeat outside the trigger after 8s. |
+| Dented Plate | `dented_plate` | Taking damage in four pieces of armour costs a roll of stamina. Repeat outside the trigger after 8s. |
+| No Reserves | `no_reserves` | Taking damage without carrying food causes 5s of weakness. Repeat outside the trigger after 8s. |
+| Broken Rhythm | `broken_rhythm` | Taking two hits within six seconds interrupts item use and costs a roll of stamina. Repeat outside the trigger after 8s. |
+| Prospector’s Tax | `prospectors_tax` | Mining ore without a light in hand rings out and alerts idle monsters in sight within 16 blocks. Repeat outside the trigger after 8s. |
+| Quarry Thirst | `quarry_thirst` | Mining coal or stone without a water bucket or bottle causes 5s of weakness. Repeat outside the trigger after 8s. |
+| Iron Shivers | `iron_shivers` | Mining iron or ore without crouching slows you for 4s. Repeat outside the trigger after 8s. |
+| Gold Fever | `gold_fever` | Mining ore while carrying gold makes you glow and doubles detection range for 6s. Repeat outside the trigger after 8s. |
+| Copper Twitch | `copper_twitch` | Mining ore while wet costs a roll of stamina. Repeat outside the trigger after 8s. |
+| Gem Daze | `gem_daze` | Mining ore below zero dims your vision for 6s. Repeat outside the trigger after 8s. |
+| Red Dust | `red_dust` | Breaking wiring or powered blocks resets your swing and slows mining for 3s. Repeat outside the trigger after 8s. |
+| Vein Chaser | `vein_chaser` | Mining ore within two seconds of breaking another block slows mining for 5s. Repeat outside the trigger after 8s. |
+| Stone Ring | `stone_ring` | Mining stone under cover without crouching rings out and alerts idle monsters in sight within 16 blocks. Repeat outside the trigger after 8s. |
+| Slate Splinters | `slate_splinters` | Breaking deepslate bareheaded causes 5s of weakness. Repeat outside the trigger after 8s. |
+| Loose Scree | `loose_scree` | Digging gravel or sand overhead dims your vision for 6s. Repeat outside the trigger after 8s. |
+| Clay Strain | `clay_strain` | Digging soil while wet slows you for 4s. Repeat outside the trigger after 8s. |
+| Tree Pact | `tree_pact` | Logging without a spare sapling makes you glow and doubles detection range for 6s. Repeat outside the trigger after 8s. |
+| Resin Grip | `resin_grip` | Cutting logs with your off hand full resets your swing and slows mining for 3s. Repeat outside the trigger after 8s. |
+| Faller’s Fright | `fallers_fright` | Cutting logs overhead costs a roll of stamina. Repeat outside the trigger after 8s. |
+| Nail Snag | `nail_snag` | Breaking planks without an axe slows you for 4s. Repeat outside the trigger after 8s. |
+| Sawdust | `sawdust` | Cutting a log within two seconds of breaking a block dims your vision for 6s. Repeat outside the trigger after 8s. |
+| Brittle Handle | `brittle_handle` | Breaking blocks with a tool below half durability slows mining for 5s. Repeat outside the trigger after 8s. |
+| Harvest Tithe | `harvest_tithe` | Harvesting without seeds in reserve causes 5s of weakness. Repeat outside the trigger after 8s. |
+| Root Bound | `root_bound` | Working crops or soil without a hoe costs a roll of stamina. Repeat outside the trigger after 8s. |
+| Rot Fear | `rot_fear` | Harvesting crops at night rings out and alerts idle monsters in sight within 16 blocks. Repeat outside the trigger after 8s. |
+| Cane Cuts | `cane_cuts` | Clearing plants near water slows you for 4s. Repeat outside the trigger after 8s. |
+| Pod Pollen | `pod_pollen` | Cutting plants or crops in rain dims your vision for 6s. Repeat outside the trigger after 8s. |
+| Spore Fever | `spore_fever` | Clearing plants below Y 48 causes 5s of weakness. Repeat outside the trigger after 8s. |
+| Wool Snags | `wool_snags` | Breaking wool or beds without shears drawn slows mining for 5s. Repeat outside the trigger after 8s. |
+| Hay Fever | `hay_fever` | Clearing plants without crouching rings out and alerts idle monsters in sight within 16 blocks. Repeat outside the trigger after 8s. |
+| Garden Vow | `garden_vow` | Cutting plants without a spare flower makes you glow and doubles detection range for 6s. Repeat outside the trigger after 8s. |
+| Seeds of Doubt | `seeds_of_doubt` | Harvesting crops, melons or pumpkins without crouching slows you for 4s. Repeat outside the trigger after 8s. |
+| Hollow Knock | `hollow_knock` | Cutting pumpkins, melons or logs at night rings out and alerts idle monsters in sight within 16 blocks. Repeat outside the trigger after 8s. |
+| Bruised Petals | `bruised_petals` | Clearing plants within two seconds of breaking a block costs a roll of stamina. Repeat outside the trigger after 8s. |
+| Clanging Metal | `clanging_metal` | Dismantling metalwork or rails rings out and alerts idle monsters in sight within 16 blocks. Repeat outside the trigger after 8s. |
+| Flying Shards | `flying_shards` | Breaking glass or ice limits your sight for 2s. Repeat outside the trigger after 8s. |
+| Library Curse | `library_curse` | Dismantling storage or bookshelves makes you glow and doubles detection range for 6s. Repeat outside the trigger after 8s. |
+| Soot Throat | `soot_throat` | Working near fire or a furnace causes 5s of weakness. Repeat outside the trigger after 8s. |
+| Web Catch | `web_catch` | Cutting foliage or webs with a sword resets your swing and slows mining for 3s. Repeat outside the trigger after 8s. |
+| Sidetrack | `sidetrack` | Working near rails without crouching costs a roll of stamina. Repeat outside the trigger after 8s. |
+| Shaky Mortar | `shaky_mortar` | Placing two blocks in two seconds without crouching slows mining for 5s. Repeat outside the trigger after 8s. |
+| Hammer Thumb | `hammer_thumb` | Building with your off hand full without crouching costs a roll of stamina. Repeat outside the trigger after 8s. |
+| Measure Twice | `measure_twice` | Building without a spare stick causes 5s of weakness. Repeat outside the trigger after 8s. |
+| Crooked Line | `crooked_line` | Placing blocks overhead dims your vision for 6s. Repeat outside the trigger after 8s. |
+| Unmarked Ground | `unmarked_ground` | Building without spare torches makes you glow and doubles detection range for 6s. Repeat outside the trigger after 8s. |
+| Stone Chips | `stone_chips` | Placing stone bareheaded slows you for 4s. Repeat outside the trigger after 8s. |
+| Dry Mortar | `dry_mortar` | Placing stone without a water bucket or bottle slows mining for 5s. Repeat outside the trigger after 8s. |
+| Brick Dust | `brick_dust` | Placing brickwork rings out and alerts idle monsters in sight within 16 blocks. Repeat outside the trigger after 8s. |
+| Crooked Wall | `crooked_wall` | Placing walls or fences without crouching slows you for 4s. Repeat outside the trigger after 8s. |
+| Heavy Beams | `heavy_beams` | Placing logs costs a roll of stamina. Repeat outside the trigger after 8s. |
+| Half Measures | `half_measures` | Placing slabs causes 5s of weakness. Repeat outside the trigger after 8s. |
+| Soft Foundations | `soft_foundations` | Placing soil while wet makes you glow and doubles detection range for 6s. Repeat outside the trigger after 8s. |
+| Light Beacon | `light_beacon` | Setting down lights without crouching rings out and alerts idle monsters in sight within 16 blocks. Repeat outside the trigger after 8s. |
+| Light Lag | `light_lag` | Placing lights below Y 48 dims your vision for 6s. Repeat outside the trigger after 8s. |
+| Ladder Wobble | `ladder_wobble` | Placing ladders, vines or scaffolding lifts you off the ground for 1¼s. Repeat outside the trigger after 8s. |
+| Hoarder’s Toll | `hoarders_toll` | Touching storage with at least 18 occupied slots costs a roll of stamina. Repeat outside the trigger after 8s. |
+| Bad Dreams | `bad_dreams` | Placing wool or beds makes you glow and doubles detection range for 6s. Repeat outside the trigger after 8s. |
+| Bench Anxiety | `bench_anxiety` | Touching a workbench or furnace without crouching rings out and alerts idle monsters in sight within 16 blocks. Repeat outside the trigger after 8s. |
+| Tender Shoots | `tender_shoots` | Planting without a hoe in your pack slows you for 4s. Repeat outside the trigger after 8s. |
+| Straw Dust | `straw_dust` | Placing plants or hay causes 5s of weakness. Repeat outside the trigger after 8s. |
+| Leaking Banks | `leaking_banks` | Building near water slows mining for 5s. Repeat outside the trigger after 8s. |
+| Hedge Cuts | `hedge_cuts` | Placing foliage without carrying shears costs a roll of stamina. Repeat outside the trigger after 8s. |
+| Stair Strain | `stair_strain` | Building stairs slows you for 4s. Repeat outside the trigger after 8s. |
+| Carver’s Mark | `carvers_mark` | Placing pumpkins, melons or logs at night makes you glow and doubles detection range for 6s. Repeat outside the trigger after 8s. |
+| Switch Jitters | `switch_jitters` | Touching levers, buttons or bells makes you glow and doubles detection range for 6s. Repeat outside the trigger after 8s. |
+| Tripwire Nerves | `tripwire_nerves` | Laying wiring or rails rings out and alerts idle monsters in sight within 16 blocks. Repeat outside the trigger after 8s. |
+| Live Current | `live_current` | Building on a powered spot costs a roll of stamina. Repeat outside the trigger after 8s. |
+| Rail Fever | `rail_fever` | Building beside rails causes 5s of weakness. Repeat outside the trigger after 8s. |
+| Dazzled | `dazzled` | Placing a light within two seconds of another block limits your sight for 2s. Repeat outside the trigger after 8s. |
+| Creaky Hinges | `creaky_hinges` | Touching doors or gates without crouching rings out and alerts idle monsters in sight within 16 blocks. Repeat outside the trigger after 8s. |
+| Tower Sway | `tower_sway` | Building above Y 100 without crouching lifts you off the ground for 1¼s. Repeat outside the trigger after 8s. |
+| Keystone | `keystone` | Building under a two-block ceiling costs a roll of stamina. Repeat outside the trigger after 8s. |
+| Cellar Dust | `cellar_dust` | Building below Y 48 without a light in hand causes 5s of weakness. Repeat outside the trigger after 8s. |
+| Bridge Shakes | `bridge_shakes` | Placing blocks below your feet without crouching slows you for 4s. Repeat outside the trigger after 8s. |
+| Water Rot | `water_rot` | Placing planks while wet slows mining for 5s. Repeat outside the trigger after 8s. |
+| Plan Reliance | `plan_reliance` | Building within two seconds of demolition without paper makes you glow and doubles detection range for 6s. Repeat outside the trigger after 8s. |
+| Orchard Oath | `orchard_oath` | Eating fruit or sweets makes you glow and doubles detection range for 6s. Repeat outside the trigger after 8s. |
+| Cold Supper | `cold_supper` | Eating away from fire or a furnace slows you for 4s. Repeat outside the trigger after 8s. |
+| Meat Sweats | `meat_sweats` | Eating meat costs a roll of stamina. Repeat outside the trigger after 8s. |
+| Fish Breath | `fish_breath` | Eating fish or meat rings out and alerts idle monsters in sight within 16 blocks. Repeat outside the trigger after 8s. |
+| Dry Crust | `dry_crust` | Eating without a water bucket or bottle causes 5s of weakness. Repeat outside the trigger after 8s. |
+| Sugar Crash | `sugar_crash` | Eating sweets or fruit within 30 seconds of a meal slows mining for 5s. Repeat outside the trigger after 8s. |
+| Berry Stains | `berry_stains` | Eating outside by day makes you glow and doubles detection range for 6s. Repeat outside the trigger after 8s. |
+| Mushroom Fear | `mushroom_fear` | Eating in dim light dims your vision for 6s. Repeat outside the trigger after 8s. |
+| Raw Nerves | `raw_nerves` | Eating anything but cooked meat, cooked fish, baked potatoes or stew causes 5s of weakness. Repeat outside the trigger after 8s. |
+| Breakfast Habit | `breakfast_habit` | Eating after dark costs a roll of stamina. Repeat outside the trigger after 8s. |
+| Hot Bite | `hot_bite` | Eating cooked meat, cooked fish, baked potatoes or stew resets your swing and slows mining for 3s. Repeat outside the trigger after 8s. |
+| Juice Spill | `juice_spill` | Eating while wet slows you for 4s. Repeat outside the trigger after 8s. |
+| Sour Milk | `sour_milk` | Drinking without crouching causes 5s of weakness. Repeat outside the trigger after 8s. |
+| Gulp | `gulp` | Drinking with your off hand occupied rings out and alerts idle monsters in sight within 16 blocks. Repeat outside the trigger after 8s. |
+| Tea Ceremony | `tea_ceremony` | Drinking away from fire or a furnace slows mining for 5s. Repeat outside the trigger after 8s. |
+| Bitter Draught | `bitter_draught` | Drinking within six seconds of taking damage dims your vision for 6s. Repeat outside the trigger after 8s. |
+| Potion Glow | `potion_glow` | Drinking at night makes you glow and doubles detection range for 6s. Repeat outside the trigger after 8s. |
+| Travel Cup | `travel_cup` | Drinking without a spare bowl costs a roll of stamina. Repeat outside the trigger after 8s. |
+| Table Manners | `table_manners` | Eating without crouching rings out and alerts idle monsters in sight within 16 blocks. Repeat outside the trigger after 8s. |
+| Bread Trail | `bread_trail` | Eating under open sky makes you glow and doubles detection range for 6s. Repeat outside the trigger after 8s. |
+| Small Portions | `small_portions` | Eating twice within 30 seconds slows you for 4s. Repeat outside the trigger after 8s. |
+| Family Supper | `family_supper` | Eating with no other player within eight blocks causes 5s of weakness. Repeat outside the trigger after 8s. |
+| Heartburn | `heartburn` | Eating within six seconds of taking damage limits your sight for 2s. Repeat outside the trigger after 8s. |
+| Salt Thirst | `salt_thirst` | Eating away from water costs a roll of stamina. Repeat outside the trigger after 8s. |
+| Stone Pillow | `stone_pillow` | Waking without spare wool causes 5s of weakness. Repeat outside the trigger after 8s. |
+| Fear of Dawn | `fear_of_dawn` | Waking in bright light dims your vision for 6s. Repeat outside the trigger after 8s. |
+| Night Sweats | `night_sweats` | Waking in chest armour costs a roll of stamina. Repeat outside the trigger after 8s. |
+| Crowded Bunks | `crowded_bunks` | Waking under a low ceiling or within eight blocks of another player makes you glow and doubles detection range for 6s. Repeat outside the trigger after 8s. |
+| Cold Sleeper | `cold_sleeper` | Waking away from fire or a furnace slows you for 4s. Repeat outside the trigger after 8s. |
+| Early Alarm | `early_alarm` | Waking without a clock rings out and alerts idle monsters in sight within 16 blocks. Repeat outside the trigger after 8s. |
+| Smoke Dreams | `smoke_dreams` | Waking near fire or a furnace slows mining for 5s. Repeat outside the trigger after 8s. |
+| Morning Fog | `morning_fog` | Attacking at dawn dims your vision for 6s. Repeat outside the trigger after 8s. |
+| Cold Feet | `cold_feet` | Waking barefoot slows mining for 5s. Repeat outside the trigger after 8s. |
+| Scalded | `scalded` | Drinking near fire or a furnace slows you for 4s. Repeat outside the trigger after 8s. |
+| Interrupted Focus | `interrupted_focus` | Open an unread foreign passage. After taking damage, wait six seconds before studying unfamiliar scripts. Retry and verify one lesson, then reopen for no extra credit. |
+| Picnic Habit | `picnic_habit` | Eating under cover slows mining for 5s. Repeat outside the trigger after 8s. |
+| Cattle Nerves | `cattle_nerves` | Moving near livestock without wheat rings out and alerts idle monsters in sight within 16 blocks. Repeat outside the trigger after 8s. |
+| Sheepish | `sheepish` | Attacking livestock causes 5s of weakness. Repeat outside the trigger after 8s. |
+| Pig Fright | `pig_fright` | Sprinting near livestock costs a roll of stamina. Repeat outside the trigger after 8s. |
+| Henhouse | `henhouse` | Jumping near livestock rings out and alerts idle monsters in sight within 16 blocks. Repeat outside the trigger after 8s. |
+| Horn Shy | `horn_shy` | Taking damage from animals slows you for 4s. Repeat outside the trigger after 8s. |
+| Hare’s Luck | `hares_luck` | Killing animals makes you glow and doubles detection range for 6s. Repeat outside the trigger after 8s. |
+| Dog Whistle | `dog_whistle` | Moving near a tameable animal without crouching rings out and alerts idle monsters in sight within 16 blocks. Repeat outside the trigger after 8s. |
+| Claw Reflex | `claw_reflex` | Hitting a tameable creature or a spider dims your vision for 6s. Repeat outside the trigger after 8s. |
+| Loose Saddle | `loose_saddle` | Riding an animal barefoot costs a roll of stamina. Repeat outside the trigger after 8s. |
+| Unruly Mount | `unruly_mount` | Attacking from a mount causes 5s of weakness. Repeat outside the trigger after 8s. |
+| Hive Fright | `hive_fright` | Sprinting near flowers makes you glow and doubles detection range for 6s. Repeat outside the trigger after 8s. |
+| Angler’s Curse | `anglers_curse` | Travelling with a fishing rod in hand slows you for 4s. Repeat outside the trigger after 8s. |
+| Pack Scent | `pack_scent` | Walking near a tameable animal at night makes you glow and doubles detection range for 6s. Repeat outside the trigger after 8s. |
+| Open Pen | `open_pen` | Touching gates or doors near livestock costs a roll of stamina. Repeat outside the trigger after 8s. |
+| Straw Itch | `straw_itch` | Moving near hay or farmland causes 5s of weakness. Repeat outside the trigger after 8s. |
+| Leash Burn | `leash_burn` | Running with string or a lead slows you for 4s. Repeat outside the trigger after 8s. |
+| Seed Rattle | `seed_rattle` | Jumping with seeds in your pack rings out and alerts idle monsters in sight within 16 blocks. Repeat outside the trigger after 8s. |
+| Flighty | `flighty` | Jumping near animals makes you glow and doubles detection range for 6s. Repeat outside the trigger after 8s. |
+| Green Envy | `green_envy` | Travelling with gold or gems makes you glow and doubles detection range for 6s. Repeat outside the trigger after 8s. |
+| Heavy Purse | `heavy_purse` | Jumping with gold in your pack costs a roll of stamina. Repeat outside the trigger after 8s. |
+| Contraband | `contraband` | Touching storage at night rings out and alerts idle monsters in sight within 16 blocks. Repeat outside the trigger after 8s. |
+| Haggler’s Nerves | `hagglers_nerves` | Moving near townsfolk without paper causes 5s of weakness. Repeat outside the trigger after 8s. |
+| Dyslexia | `dyslexia` | Open an unread foreign passage. For unfamiliar scripts, reopen the same passage or carry a plain book as a reference. Retry and verify one lesson, then reopen for no extra credit. |
+| Water Soluble Notes | `water_soluble_notes` | Open an unread foreign passage. Dry off and shelter from rain to study unfamiliar scripts. Retry and verify one lesson, then reopen for no extra credit. |
+| String Burn | `string_burn` | Firing a bow without crouching costs a roll of stamina. Repeat outside the trigger after 8s. |
+| Black Fletching | `black_fletching` | Firing a bow in dim light makes you glow and doubles detection range for 6s. Repeat outside the trigger after 8s. |
+| Bolt Clatter | `bolt_clatter` | Landing a ranged hit standing with an empty off hand rings out and alerts idle monsters in sight within 16 blocks. Repeat outside the trigger after 8s. |
+| Quiver Panic | `quiver_panic` | Landing a ranged hit with no arrows left slows you for 4s. Repeat outside the trigger after 8s. |
+| Shield Heavy | `shield_heavy` | Sprinting with a shield in hand costs a roll of stamina. Repeat outside the trigger after 8s. |
+| White Flag | `white_flag` | Taking damage without another player within eight blocks causes 5s of weakness. Repeat outside the trigger after 8s. |
+| Night Crawler | `night_crawler` | Sneaking after dark slows you for 4s. Repeat outside the trigger after 8s. |
+| Squeaking Leather | `squeaking_leather` | Sneaking in boots rings out and alerts idle monsters in sight within 16 blocks. Repeat outside the trigger after 8s. |
+| Watched | `watched` | Sneaking under open sky makes you glow and doubles detection range for 6s. Repeat outside the trigger after 8s. |
+| Bell Toll | `bell_toll` | Sprinting near townsfolk rings out and alerts idle monsters in sight within 16 blocks. Repeat outside the trigger after 8s. |
+| Spark Trail | `spark_trail` | Sprinting with a light in hand makes you glow and doubles detection range for 6s. Repeat outside the trigger after 8s. |
+| Black Omen | `black_omen` | Killing near a tameable animal causes 5s of weakness. Repeat outside the trigger after 8s. |
 
 ## Species
 

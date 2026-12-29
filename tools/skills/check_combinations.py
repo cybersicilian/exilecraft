@@ -1,20 +1,13 @@
 #!/usr/bin/env python3
-"""Check paid drawbacks on every creation sheet, including unordered Unremembered draws.
+"""Check paid flaws against every species, class and even the union of all boon immunities.
 
-Group boon sets by the immunities they supply and their price. Every member of such a
-group has the same result for these checks. Timing and damage rules have separate Java
-tests and in-game scenarios in docs/creation-playtests.md. Run alongside check_traits.py.
+The proof factors by flaw. Unique verbs ensure taking another flaw cannot remove this
+one's contribution. Upper bounds include unavailable boons and impossible combinations.
+Timing and gameplay interactions have separate trials in docs/creation-playtests.md.
 """
 from collections import Counter
-from functools import lru_cache
-from itertools import combinations
 
 from check_traits import DATA, DRAWS, active_feats, load, verbs
-
-
-def picks(pool):
-    for slots in range(3):
-        yield from combinations(pool, slots)
 
 
 def immunity(effects):
@@ -49,72 +42,47 @@ def audit():
     boons = {f["id"]: immunity(loadout) for f, loadout in boon_effects()}
     ordinary = {key for key in boons if prices.get(key, 1) == 1}
 
-    def cost(ids):
-        return sum(prices.get(key, 1) for key in ids)
+    blocked = {}
+    for a, others in rules["exclusions"].items():
+        for b in others:
+            blocked.setdefault(a, set()).add(b)
+            blocked.setdefault(b, set()).add(a)
+    repeated = [v for v, n in Counter(v for f in flaws.values() for v in verbs(f)).items() if n > 1]
+    if repeated:
+        raise ValueError(f"shared flaw verbs need pairwise review: {repeated}")
+    worst = frozenset().union(*boons.values())
+    # A drawn class can already hold two paid boons, three flaws and one random boon.
+    # At most six of these exclude other boons, and three are boons already in hand.
+    max_loss = max((len(ids & ordinary) for ids in blocked.values()), default=0)
+    if len(ordinary) - 3 - 6 * max_loss < 1:
+        raise ValueError("cannot guarantee two distinct compatible Unremembered boons")
 
-    @lru_cache(None)
-    def draws(excluded):
-        # Removing a non-immune pick changes only the number of interchangeable draws.
-        immune, plain = excluded
-        available = [(key, boons[key]) for key in ordinary if key not in immune]
-        options = [mask for key, mask in available if mask]
-        options += [frozenset()] * (len(available) - len(options) - plain)
-        if len(options) < 2:
-            raise ValueError("too few distinct one-point draws")
-        return Counter(a | b for a, b in combinations(options, 2))
-
-    @lru_cache(None)
-    def bundles(grant):
-        groups = Counter()
-        for chosen in picks(boons.keys() - {grant}):
-            mask = frozenset().union(*(boons[key] for key in chosen))
-            price = cost(chosen)
-            if grant:
-                groups[price, mask | boons[grant]] += 1
-            else:
-                held = ordinary.intersection(chosen)
-                special = frozenset(key for key in held if boons[key])
-                for other, n in draws((special, len(held - special))).items():
-                    groups[price, mask | other] += n
-        return groups
-
-    @lru_cache(None)
-    def affordable(grant, budget):
-        totals = Counter()
-        for (price, mask), n in bundles(grant).items():
-            if price <= budget:
-                totals[mask] += n
-        return totals
-
-    total = 0
-    checked = set()
+    checked = 0
     for race in species:
         sid, effects = race["id"], race["effects"]
         eligible = {key for key, flaw in flaws.items() if sid not in flaw.get("spares", [])}
+        for key in eligible:
+            check_price(sid, effects, [flaws[key]], worst | immunity(effects))
+            checked += 1
         for bg in classes:
             name, grant, price = bg["id"], bg.get("boon"), bg["flaw"]
             if price not in eligible:
                 price = rules["class_substitutes"][price]
-            if price not in eligible or cost([price]) != (2 if name in DRAWS else cost([grant])):
-                raise ValueError(f"{sid}/{name}: invalid class price {price}")
-            if (name in DRAWS) != (not grant):
+            if (name in DRAWS) != (not grant) or (grant and grant not in boons):
                 raise ValueError(f"{name}: inconsistent class grant")
-            for extra in picks(eligible - {price}):
-                families = [flaws[f]["family"] for f in extra if flaws[f].get("family")]
-                if len(families) != len(set(families)):
-                    continue
-                budget = effects.get("trait_points", 0) + cost(extra)
-                charged = frozenset((price, *extra))
-                for mask, count in affordable(grant, budget).items():
-                    immune = mask | immunity(effects)
-                    key = (sid, charged, immune)
-                    if key not in checked:
-                        check_price(f"{sid}/{name}/{sorted(extra)}", effects,
-                                    [flaws[f] for f in sorted(charged)], immune)
-                        checked.add(key)
-                    total += count
-    print(f"{len(species) * len(classes):,} race/class pairs, {total:,} legal sheets including draw outcomes, "
-          f"{len(checked):,} distinct race/flaw/immunity cases passed")
+            expected = 2 if name in DRAWS else prices.get(grant, 1)
+            if price not in eligible or prices.get(price, 1) != expected or grant in blocked.get(price, ()):
+                raise ValueError(f"{sid}/{name}: invalid class price {price}")
+            removed = {price, grant} | blocked.get(price, set()) | blocked.get(grant, set())
+            # Count one only when every possible representative of a family is available.
+            families = {f.get("family") for f in flaws.values() if f.get("family")}
+            available = sum(not flaws[k].get("family") for k in eligible - removed)
+            available += sum(all(k in eligible - removed for k, f in flaws.items() if f.get("family") == family)
+                             for family in families)
+            if available < 10 or len(boons.keys() - removed) < 10:
+                raise ValueError(f"{sid}/{name}: fewer than ten choices")
+    print(f"{len(species) * len(classes):,} race/class pairs, {checked:,} species/flaw costs "
+          f"against combined immunities, {sum(map(len, blocked.values())) // 2} exclusions passed")
 
 
 def boon_effects():

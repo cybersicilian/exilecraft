@@ -150,6 +150,7 @@ final class StrikeVerbs {
         if (!(e.getEntity() instanceof Player p)) return;
         e.modifyVisibility(TraitBalance.visibility(Characters.has(p, UNNOTICED), Characters.has(p, FlawVerbs.HEAVY_FOOTED),
                 Characters.has(p, BoonVerbs.STOCK_STILL) && concealed(p)));
+        if (!ready(p, "flaw_beacon")) e.modifyVisibility(2.0);
         if (PeopleVerbs.lit(p)) e.modifyVisibility(PeopleVerbs.LIT_SEEN);
     }
 

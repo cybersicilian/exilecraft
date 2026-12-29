@@ -1220,6 +1220,7 @@
   "exile_core.creation.boons_drawn": "Two random 1-point boons",
   "exile_core.creation.why.background": "%s gives it",
   "exile_core.creation.why.spared": "%s can't take it",
+  "exile_core.creation.why.conflict": "Incompatible with %s. Deselect it first.",
   "exile_core.creation.why.full": "No free slot",
   "exile_core.creation.trait_group.body": "Body",
   "exile_core.creation.trait_group.senses": "Senses",

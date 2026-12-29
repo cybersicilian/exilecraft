@@ -55,6 +55,9 @@ public final class CharacterTable extends SimpleJsonResourceReloadListener {
     private volatile DialogueTags dialogueTags = DialogueTags.NONE;
     /** The origins (the sheet's Background page) as loaded, in the table's order; their skills are resolved when asked. */
     private volatile Map<String, JsonObject> origins = Map.of();
+    private volatile Map<String, FlawTrigger> triggers = Map.of();
+    static FlawTrigger trigger(String verb) { return INSTANCE.triggers.get(verb); }
+
     private volatile TraitRules traits = TraitRules.STANDARD;
     private volatile Map<String, String> legacyFlaws = Map.of();
     private volatile Map<String, String> traitGroups = Map.of();
@@ -139,6 +142,8 @@ public final class CharacterTable extends SimpleJsonResourceReloadListener {
         Map<String, Effects> ft = new HashMap<>();
         Map<String, Map<String, Garment>> cl = new HashMap<>();
         Map<String, DialogueTags.Tag> tg = new LinkedHashMap<>();
+        var exclusions = new HashMap<String, java.util.Set<String>>();
+        var triggers = new HashMap<String, FlawTrigger>();
         Map<String, Integer> prices = new HashMap<>();
         Map<String, String> substitutes = new HashMap<>(), legacy = new HashMap<>();
         Map<String, String> gr = new LinkedHashMap<>();
@@ -157,6 +162,12 @@ public final class CharacterTable extends SimpleJsonResourceReloadListener {
                             JsonObject o = j.getAsJsonObject();
                             Flaw f = new Flaw(str(o, "id"), str(o, "name"), str(o, "text"), effects(o.getAsJsonObject("effects")),
                                     new LinkedHashSet<>(strings(o, "spares")), str(o, "family"));
+                            if (o.has("trigger")) {
+                                var rule = FlawTrigger.read(o.getAsJsonObject("trigger"));
+                                if (!f.effects().verbs().equals(java.util.Set.of(f.id())))
+                                    throw new IllegalArgumentException("Trigger requires its own verb: " + f.id());
+                                triggers.put(f.id(), rule);
+                            } else triggers.remove(f.id());
                             fl.put(f.id(), f);
                         }
                         if (root.has("feats")) root.getAsJsonObject("feats").entrySet()
@@ -165,6 +176,10 @@ public final class CharacterTable extends SimpleJsonResourceReloadListener {
                                 .forEach(b -> cl.put(b.getKey(), garments(b.getValue().getAsJsonObject())));
                         if (root.has("trait_points")) root.getAsJsonObject("trait_points").entrySet()
                                 .forEach(v -> prices.put(v.getKey(), v.getValue().getAsBigDecimal().intValueExact()));
+                        if (root.has("exclusions")) {
+                            var pairs = root.getAsJsonObject("exclusions");
+                            for (String id : pairs.keySet()) exclusions.put(id, new LinkedHashSet<>(strings(pairs, id)));
+                        }
                         if (root.has("class_substitutes")) root.getAsJsonObject("class_substitutes").entrySet()
                                 .forEach(v -> substitutes.put(v.getKey(), v.getValue().getAsString()));
                         if (root.has("legacy_class_flaws")) root.getAsJsonObject("legacy_class_flaws").entrySet()
@@ -185,7 +200,8 @@ public final class CharacterTable extends SimpleJsonResourceReloadListener {
                         ExileCore.LOGGER.error("Bad character table {}: {}", e.getKey(), ex.getMessage());
                     }
                 });
-        traits = new TraitRules(prices, substitutes);
+        this.triggers = Map.copyOf(triggers);
+        traits = new TraitRules(prices, substitutes, exclusions);
         legacyFlaws = Map.copyOf(legacy);
         species = java.util.Collections.unmodifiableMap(sp);
         flaws = java.util.Collections.unmodifiableMap(fl);

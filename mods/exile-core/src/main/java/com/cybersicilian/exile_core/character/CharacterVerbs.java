@@ -141,6 +141,7 @@ public final class CharacterVerbs {
         NeoForge.EVENT_BUS.register(new BoonVerbs());
         NeoForge.EVENT_BUS.register(new KnackVerbs());
         NeoForge.EVENT_BUS.register(new FlawVerbs());
+        NeoForge.EVENT_BUS.register(new FlawEvents());
         NeoForge.EVENT_BUS.register(new OddVerbs());
         sight(BoonVerbs::scout);
         WrittenFeatVerbs.init();   // feats written for the pool, brought into play (#3461)
@@ -179,6 +180,7 @@ public final class CharacterVerbs {
         PeopleVerbs.tick(p);
         BoonVerbs.tick(p);
         FlawVerbs.tick(p);
+        FlawEvents.travel(p);
         OddVerbs.tick(p);
         AccessoryPool.open(p, has(p, EIGHT_ARMS));
         BareBody.tick(p);
@@ -275,7 +277,7 @@ public final class CharacterVerbs {
         boolean flawToo = TURN_FLAW[d.turnings++];
         List<String> boons = new ArrayList<>();
         for (Feats.Feat f : SkillTable.feats().values()) {
-            if (!progress.hasFeat(f.id()) && CharacterTable.traits().value(f.id()) == 1) boons.add(f.id());
+            if (!progress.hasFeat(f.id()) && CharacterTable.traits().value(f.id()) == 1 && !BackgroundPick.blocked(p, f.id())) boons.add(f.id());
         }
         if (!boons.isEmpty()) progress.takeBoon(boons.get(p.getRandom().nextInt(boons.size())));
         if (flawToo) {
@@ -283,7 +285,8 @@ public final class CharacterVerbs {
             String own = SkillTable.backgrounds().containsKey(progress.background())
                     ? d.classFlaw(SkillTable.backgrounds().get(progress.background())) : "";
             for (Flaw f : CharacterTable.flaws().values()) {
-                if (f.pickable(d.species) && CharacterTable.traits().value(f.id()) == 1 && !d.flaws.contains(f.id()) && !f.id().equals(own)) flaws.add(f.id());
+                if (f.pickable(d.species) && CharacterTable.traits().value(f.id()) == 1 && !d.flaws.contains(f.id()) && !f.id().equals(own)
+                        && !BackgroundPick.blocked(p, f.id())) flaws.add(f.id());
             }
             if (!flaws.isEmpty()) d.flaws.add(flaws.get(p.getRandom().nextInt(flaws.size())));
         }

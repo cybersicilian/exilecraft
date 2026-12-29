@@ -393,19 +393,20 @@ final class CreationScreen extends Screen implements CoversWorld {
     /** A boon or flaw written out: its name and what it costs or gives, what it does, and why it can't be taken if it can't. */
     private void trait(Line l, boolean boon, List<Component> lines) {
         String closed = draft.closed(boon, l.id());
-        Component note = "background".equals(closed) ? why(closed)
+        Component note = "background".equals(closed) ? why(closed, l.id())
                 : Component.translatable((boon ? "exile_core.creation.boon_cost" : "exile_core.creation.flaw_gain")
                         + (draft.view.traits().value(l.id()) == 2 ? "_two" : ""));
         lines.add(Component.literal(l.name()).withStyle(st -> st.withColor(boon ? TIP_GOLD : TIP_RED))
                 .append(Component.literal("  ").append(note.copy().withStyle(st -> st.withColor(TIP_FADED)))));
         lines.add(Component.literal(l.text()));
-        if (closed != null && !"background".equals(closed)) lines.add(why(closed).copy().withStyle(st -> st.withColor(TIP_FADED)));
+        if (closed != null && !"background".equals(closed)) lines.add(why(closed, l.id()).copy().withStyle(st -> st.withColor(TIP_FADED)));
     }
 
     /** Why a trait can't be taken ({@link Draft#closed}), in words. */
-    private Component why(String closed) {
+    private Component why(String closed, String id) {
         return switch (closed) {
             case "background" -> Component.translatable("exile_core.creation.why.background", draft.background.name());
+            case "conflict" -> Component.translatable("exile_core.creation.why.conflict", draft.conflictName(id));
             case "spared" -> Component.translatable("exile_core.creation.why.spared", draft.species.name());
             default -> Component.translatable("exile_core.creation.why.full");
         };

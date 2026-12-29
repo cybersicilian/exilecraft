@@ -144,6 +144,44 @@ def playtest_coverage(need, tables):
             need(covered.get(key) == choice["name"], f"{group}: missing or outdated trial for {key}")
 
 
+def trigger_rules(need, flaws, feats):
+    """Validate references all the way from a loaded verb to a server action and cost."""
+    base = CORE / "java/com/cybersicilian/exile_core/character"
+    facts = (base / "FlawFacts.java").read_text()
+    events = (base / "FlawEvents.java").read_text()
+    terms = set(re.findall(r'"([a-z_]+)"', " ".join(re.findall(r"case ([^;]*?) ->", facts))))
+    actions = set(re.findall(r"fire\(([A-Z]+),", events)) | {"READ"}
+    costs = set(re.findall(r"case ([A-Z]+) ->", events))
+    seen = set()
+    for key, flaw in flaws.items():
+        if "trigger" not in flaw:
+            continue
+        rule = flaw["trigger"]
+        gate = rule["when"]
+        action, cost = rule["on"].upper(), rule["cost"].upper()
+        need(verbs(flaw) == [key], f"{key}: trigger needs its own verb")
+        need(action in actions and cost in costs, f"{key}: no action or consequence")
+        need((action == "READ") == (cost == "STUDY"), f"{key}: invalid lesson")
+        tags = gate_tags(gate)
+        need(tags and set(tags) <= terms, f"{key}: unknown condition {gate}")
+        signature = (action, tuple(sorted(gate.split())), cost)
+        need(signature not in seen, f"{key}: duplicate trigger")
+        seen.add(signature)
+    ids = set(feats) | set(flaws)
+    pairs = set()
+    for a, others in load("characters/trait_groups.json").get("exclusions", {}).items():
+        for b in others:
+            pair = frozenset((a, b))
+            need(len(pair) == 2 and pair <= ids and pair not in pairs, f"bad exclusion {a}/{b}")
+            pairs.add(pair)
+    need({"silver_tongue", "notorious"} not in pairs, "Silver Tongue and Notorious must cancel")
+    for f in flaws.values():
+        if f.get("family"):
+            for g in flaws.values():
+                if f != g and g.get("family") == f["family"]:
+                    need({f["id"], g["id"]} in pairs, f"missing family exclusion for {f['id']}/{g['id']}")
+
+
 def main():
     wrong = []
 
@@ -171,11 +209,14 @@ def main():
         need(fid in levers or f'"{fid}"' in java, f"boon {fid}: nothing carries it out")
     need(set(levers) <= set(feats), f"levers for no feat in play: {sorted(set(levers) - set(feats))}")
 
+    trigger_rules(need, flaws, feats)
     for fid, f in flaws.items():
         need(f.get("effects"), f"flaw {fid}: does nothing")
         need(set(f.get("spares", [])) <= set(species), f"flaw {fid}: spares an unknown species")
     for kind, table in (("boon", levers), ("flaw", flaws), ("species", species)):
         for eid, e in table.items():
+            if kind == "flaw" and "trigger" in e:
+                continue
             for v in verbs(e):
                 need(f'"{v}"' in java, f"{kind} {eid}: verb {v} has no code")
 

@@ -94,9 +94,12 @@ final class Draft {
     String speciesId() { return species == null ? "" : species.id(); }
 
     private void refreshTraits() {
-        offeredBoons = TraitDraw.choices(view.feats(), Line::id, background == null ? "" : background.boon(), id -> false);
-        offeredFlaws = TraitDraw.choices(view.flaws(), Line::id, classFlaw(background),
-                id -> species != null && species.spared().contains(id));
+        String boon = background == null ? "" : background.boon();
+        String flaw = classFlaw(background);
+        java.util.function.Predicate<String> barred = id -> view.traits().barred(id, boon, flaw);
+        offeredBoons = TraitDraw.choices(view.feats(), Line::id, boon, barred);
+        offeredFlaws = TraitDraw.choices(view.flaws(), Line::id, flaw,
+                barred.or(id -> species != null && species.spared().contains(id)));
         boons.removeIf(id -> !known(offeredBoons, id));
         flaws.removeIf(id -> !known(offeredFlaws, id));
     }
@@ -282,7 +285,14 @@ final class Draft {
         if (background != null && id.equals(boon ? background.boon() : classFlaw(background))) return "background";
         if (!boon && species != null && species.spared().contains(id)) return "spared";
         Set<String> set = boon ? boons : flaws;
+        if (view.traits().conflicts(id, boons) || view.traits().conflicts(id, flaws)) return "conflict";
         return !set.contains(id) && set.size() >= (boon ? view.maxBoons() : view.maxFlaws()) ? "full" : null;
+    }
+
+    String conflictName(String id) {
+        for (String held : boons) if (view.traits().conflicts(id, held)) return feat(held).map(Line::name).orElse(held);
+        for (String held : flaws) if (view.traits().conflicts(id, held)) return flaw(held).map(Line::name).orElse(held);
+        return "";
     }
 
     /** Takes a boon or flaw, or drops it when it is taken. */
@@ -297,6 +307,7 @@ final class Draft {
         if (background == null) return "background";
         if (origin == null && !view.origins().isEmpty()) return "origin";
         if (Naming.clean(name).isEmpty()) return "name";
+        if (!view.traits().compatible(boons, flaws)) return "flaw";
         if (pointsLeft() < 0) return "points";
         if (!look.wellFormed()) return "look";
         // The server's own checks (Creation.problem) that the picks above don't already rule out: a sheet it refuses

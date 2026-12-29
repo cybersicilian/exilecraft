@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.skills;
 
 import com.cybersicilian.exile.rules.Draft;
+import com.cybersicilian.exile_core.character.BackgroundPick;
 import com.cybersicilian.exile.rules.Perks;
 import com.cybersicilian.exile_core.storage.InventoryLock;
 import com.cybersicilian.exile.rules.Progress;
@@ -36,7 +37,8 @@ public final class SkillDraft {
     public static List<String> dealIfNeeded(ServerPlayer player) {
         Progress p = ExileXp.of(player).progress();
         if (p.offer().isEmpty() && !p.needsDeal()) return p.offer();
-        RowOffers rows = new RowOffers(p, ExileSkills.granted(player, InventoryLock.ROWS_GRANT));
+        var rows = new RowOffers(p, ExileSkills.granted(player, InventoryLock.ROWS_GRANT))
+                .and(card -> card.kind() != Draft.Kind.FEAT || !BackgroundPick.blocked(player, card.id()));
         if (!p.offer().isEmpty() && p.offer().stream().anyMatch(k -> describe(k)
                 .map(c -> !rows.test(c.card()) || (c.skill() != null && !Forms.visible(player, c.skill()))).orElse(true))) p.restoreOffer(List.of());
         return p.deal(trees(player), SkillTable.feats().keySet(), SkillTable.knacks().keySet(), PerkCensus.get(player.server).picked(),

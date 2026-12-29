@@ -89,6 +89,11 @@ public final class Creation {
         for (String id : sheet.flaws()) {
             if (!catalog.flaws().get(id).pickable(species.id()) || id.equals(classFlaw)) return Optional.of("flaw");
         }
+        TraitRules rules = catalog.traits();
+        if (rules.conflicts(background.boon(), classFlaw)) return Optional.of("background");
+        for (String id : sheet.boons()) if (rules.barred(id, background.boon(), classFlaw)) return Optional.of("boon");
+        for (String id : sheet.flaws()) if (rules.barred(id, background.boon(), classFlaw)) return Optional.of("flaw");
+        if (!rules.compatible(sheet.boons(), sheet.flaws())) return Optional.of("flaw");
         if (left(sheet, catalog) < 0) return Optional.of("points");
         return Optional.empty();
     }
@@ -102,7 +107,8 @@ public final class Creation {
         Background b = catalog.backgrounds().get(background);
         String own = b == null ? "" : catalog.classFlaw(b, species);
         return catalog.flaws().values().stream()
-                .filter(f -> f.pickable(species) && !f.id().equals(own))
+                .filter(f -> f.pickable(species) && !f.id().equals(own)
+                        && (b == null || !catalog.traits().barred(f.id(), b.boon(), own)))
                 .toList();
     }
 

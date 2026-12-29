@@ -275,6 +275,7 @@ public final class FlawVerbs {
     }
 
     static void rememberBite(ServerPlayer p, ItemStack food) {
+        FlawEvents.meal(p, food);
         if (has(p, PICKY_EATER)) BoonVerbs.kept(p).putString(ATE_TAG, id(food));
     }
 
