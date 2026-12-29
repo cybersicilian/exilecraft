@@ -10,10 +10,14 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.function.Function;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.ai.village.poi.PoiTypes;
+import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -74,6 +78,26 @@ public final class SettlementGameTest {
                 return wet;
             }
         };
+    }
+
+    @GameTest(template = "field", timeoutTicks = 20)
+    public static void humbleFurnitureKeepsBothHalvesAndOneHome(GameTestHelper h) {
+        var wattle = com.cybersicilian.exile_core.lumber.Shelter.DOOR.get();
+        for (var state : Blocks.OAK_DOOR.getStateDefinition().getPossibleStates()) {
+            var door = VillageFurnishings.humble(state);
+            h.assertTrue(door.is(wattle) && door.getValues().equals(state.getValues()), "changed door state " + state);
+        }
+        var iron = Blocks.IRON_DOOR.defaultBlockState();
+        h.assertTrue(VillageFurnishings.humble(iron) == iron, "replaced an iron door");
+        var bed = BuiltInRegistries.BLOCK.getOptional(ResourceLocation.parse("meadow:straw_bed")).orElse(Blocks.RED_BED);
+        for (var state : Blocks.RED_BED.getStateDefinition().getPossibleStates()) {
+            var placed = VillageFurnishings.humble(state);
+            h.assertTrue(placed.is(bed) && placed.getValues().entrySet().containsAll(state.getValues().entrySet()),
+                    "changed bed state " + state);
+            boolean home = PoiTypes.forState(placed).filter(poi -> poi.is(PoiTypes.HOME)).isPresent();
+            h.assertTrue(home == (state.getValue(BedBlock.PART) == BedPart.HEAD), "wrong home count " + placed);
+        }
+        h.succeed();
     }
 
     @GameTest(template = "field", timeoutTicks = 20)

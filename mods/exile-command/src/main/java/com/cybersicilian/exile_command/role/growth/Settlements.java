@@ -7,6 +7,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.levelgen.structure.StructureType;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -48,12 +49,18 @@ public final class Settlements {
     public static final DeferredHolder<StructurePieceType, StructurePieceType> WAYWORKS_TOWN =
             PIECES.register("wayworks_town", () -> (StructurePieceType.StructureTemplateType) WayworksTownPiece::new);
 
+    private static final DeferredRegister<StructureProcessorType<?>> PROCESSORS =
+            DeferredRegister.create(Registries.STRUCTURE_PROCESSOR, ExileCommand.MODID);
+    static final DeferredHolder<StructureProcessorType<?>, StructureProcessorType<VillageFurnishings>> FURNISHINGS =
+            PROCESSORS.register("humble_furnishings", () -> () -> VillageFurnishings.CODEC);
+
     private Settlements() {
     }
 
     public static void register(IEventBus modBus) {
         STRUCTURES.register(modBus);
         PIECES.register(modBus);
+        PROCESSORS.register(modBus);
     }
 
     /**

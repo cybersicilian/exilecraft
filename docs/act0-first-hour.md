@@ -41,6 +41,8 @@ A fresh 2×2 stump fits every step. For a door, a bed and a rack, gather 11 stic
   Set the straw bed inside, light the room and use the bed to claim **A Home**.
 
 The Wake Lodge, trapper lodges and wayside camps use straw beds. Wattle doors hang at the lodge and rustic huts.
+Steadings and hamlets use wattle doors and straw beds. Hubs have wooden doors and wool beds.
+You can reuse furniture you carry away. Taking it from an occupied home can count as a crime.
 Craft and place your own pieces for the two shelter advancements.
 
 ### Fitted joinery

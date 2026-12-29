@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 06:31 MST, by codex-mcp-client: #3798 Added wordless make-way, work demonstration and bandaging in 057fadbaf9. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 06:40 MST, by codex-mcp-client: #3790 Humble villages use wattle doors and straw beds. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2026-12-29 · [Village shelter #3790](https://github.com/cybersicilian/exilecraft/issues/3790)** · Humble settlements use wattle doors and straw beds. Straw bed heads count as homes. Furniture remains recoverable. 12 locality tests and 187 layouts across 15 regions passed. Check resident claims and theft in Survival.
 
 **2026-12-29 · Ledger #3793** · Left chapter tabs and separate Notes / Checklist. Live check pending.
 
@@ -137,7 +139,7 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 
 - Agents, L, #3798 — Verify each .9 owner receipt, reconcile reviewed fixes and .8 overlays, then check both packaged sides when authorized.
 
-- Human, S, #3790 — Check primitive furniture in rustic sites, craft and place both pieces, sleep, claim and make fitted versions independently.
+- Human, S, #3790 — Check steading and hub furnishings, resident sleep, theft, both shelter crafts, claim and independent fitted versions.
 
 - Human, S, #3793 — Check edge tabs during search, notes, keyboard, chapter gates and queued HUD.
 
@@ -438,6 +440,8 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - [December 27 and earlier decisions](docs/handoff/earlier-checks-and-decisions-2026-12-28.md#earlier-decisions).
 
 ## Deltas
+
+- **2026-12-29 06:40 MST** · codex-mcp-client · `h-54d087` — #3790 Humble villages use wattle doors and straw beds. **Next:** Run SettlementGameTest.humbleFurnitureKeepsBothHalvesAndOneHome and check new steading, hamlet, hub, resident sleep and theft with #3790 in the next combined build.
 
 - **2026-12-29 06:28 MST** · codex-mcp-client · `h-63a0ec` — #71 Restore great and elder landmark redwoods. **Next:** Verify grove and square planting in .9 (#3798).
 

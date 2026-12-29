@@ -145,6 +145,7 @@ public final class SettlementPiece extends StructurePiece {
         if (template.isEmpty()) return; // its plan left the data: the ground stays levelled, growth may raise it later
         StructurePlaceSettings settings = StageSteps.settings(rotation).setBoundingBox(chunkBox)
                 .addProcessor(BlockIgnoreProcessor.STRUCTURE_BLOCK);
+        if (settlement != Settlements.Size.HUB) settings.addProcessor(VillageFurnishings.HUMBLE);
         BlockPos at = StageSteps.place(origin, rotation, size, BlockPos.ZERO);
         template.get().placeInWorld(level, at, at, settings, random, Block.UPDATE_CLIENTS);
         fittings(level, chunkBox);

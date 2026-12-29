@@ -19,7 +19,7 @@ import javax.annotation.Nullable;
  * over the template library.
  *
  * <ol>
- *   <li>Only blocks some family names are judged; everything else (glass, terracotta, furniture) stays.</li>
+ *   <li>Fit the tier's furniture first. Only remaining blocks named by a family count toward imports.</li>
  *   <li>A family local to the region, or found anywhere, stays.</li>
  *   <li>A non-local family stays as an accent while the piece's wealth allows: smallest first, together at most the
  *   tier's accent share of the judged blocks, and luxury only for a tier that allows it. The bulk is always local.</li>
@@ -44,20 +44,26 @@ public final class LocalMaterials {
     public static Map<String, String> plan(LocalityTable table, Region region, Wealth wealth, Map<String, Integer> counts,
                                            Predicate<String> available) {
         Map<String, Integer> byFamily = new LinkedHashMap<>();
+        Map<String, String> out = new LinkedHashMap<>();
         int judged = 0;
         for (Map.Entry<String, Integer> e : counts.entrySet()) {
+            String target = wealth.furnishing(e.getKey(), available);
+            if (target != null) {
+                out.put(e.getKey(), target);
+                continue;
+            }
             Member m = table.member(e.getKey());
             if (m == null) continue;
             byFamily.merge(m.family(), e.getValue(), Integer::sum);
             judged += e.getValue();
         }
-        if (judged == 0) return Map.of();
+        if (judged == 0) return out;
         List<Family> imports = new ArrayList<>();
         for (String name : byFamily.keySet()) {
             Family f = table.families().get(name);
             if (!region.local(f)) imports.add(f);
         }
-        if (imports.isEmpty()) return Map.of();
+        if (imports.isEmpty()) return out;
         // Accents: the smallest imports first, while the tier's share lasts.
         imports.sort((a, b) -> byFamily.get(a.name()) - byFamily.get(b.name()) != 0
                 ? byFamily.get(a.name()) - byFamily.get(b.name()) : a.name().compareTo(b.name()));
@@ -75,13 +81,12 @@ public final class LocalMaterials {
         replaced.sort((a, b) -> byFamily.get(b.name()) - byFamily.get(a.name()) != 0
                 ? byFamily.get(b.name()) - byFamily.get(a.name()) : a.name().compareTo(b.name()));
         Map<Kind, Integer> next = new HashMap<>();
-        Map<String, String> out = new LinkedHashMap<>();
         for (Family f : replaced) {
             List<String> choices = choices(region.of(f.becomes()), byFamily, table, available);
             if (choices.isEmpty()) continue;
             int i = next.merge(f.becomes(), 1, Integer::sum) - 1;
             for (Map.Entry<String, String> cut : f.cuts().entrySet()) {
-                if (!counts.containsKey(cut.getValue())) continue;
+                if (!counts.containsKey(cut.getValue()) || out.containsKey(cut.getValue())) continue;
                 String id = localCut(table, choices, i, LocalityTable.base(cut.getKey()), available);
                 if (id != null && !id.equals(cut.getValue())) out.put(cut.getValue(), id);
             }
@@ -95,6 +100,8 @@ public final class LocalMaterials {
      * designed wonder) or it is luxury and the wealth allows luxury. Null when the block stays.
      */
     public static @Nullable String swap(LocalityTable table, Region region, Wealth wealth, String id, Predicate<String> available) {
+        String furnishing = wealth.furnishing(id, available);
+        if (furnishing != null) return furnishing;
         Member m = table.member(id);
         if (m == null) return null;
         Family f = table.families().get(m.family());

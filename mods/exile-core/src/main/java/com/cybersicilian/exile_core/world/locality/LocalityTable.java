@@ -90,8 +90,16 @@ public record LocalityTable(String defaultRegion, String defaultWealth, Map<Stri
         return at < 0 ? key : key.substring(0, at);
     }
 
-    /** A wealth tier: the share of the piece non-local accents may make together, and whether luxury may come. */
-    public record Wealth(String name, double accentShare, boolean luxury) {
+    /** Exact furnishing replacements take precedence over wood species and the budget for imported accents. */
+    public record Wealth(String name, double accentShare, boolean luxury, Map<String, String> furnishings) {
+        public Wealth(String name, double accentShare, boolean luxury) {
+            this(name, accentShare, luxury, Map.of());
+        }
+
+        public @Nullable String furnishing(String source, Predicate<String> available) {
+            String target = furnishings.get(source);
+            return target != null && available.test(target) ? target : null;
+        }
     }
 
     /** Templates whose id starts with {@code prefix} are judged, at {@code wealth} (null: the default). */
@@ -133,8 +141,18 @@ public record LocalityTable(String defaultRegion, String defaultWealth, Map<Stri
             });
             if (o.has("wealth")) o.getAsJsonObject("wealth").entrySet().forEach(e -> {
                 JsonObject w = e.getValue().getAsJsonObject();
+                Map<String, String> furnishings = new HashMap<>();
+                if (w.has("furnishings")) {
+                    JsonObject groups = w.getAsJsonObject("furnishings");
+                    for (String target : groups.keySet()) {
+                        for (String source : strings(groups, target)) {
+                            if (furnishings.put(source, target) != null)
+                                throw new IllegalArgumentException("Duplicate furnishing " + source + " in " + e.getKey());
+                        }
+                    }
+                }
                 wealth.put(e.getKey(), new Wealth(e.getKey(), w.has("accent_share") ? w.get("accent_share").getAsDouble() : 0,
-                        w.has("luxury") && w.get("luxury").getAsBoolean()));
+                        w.has("luxury") && w.get("luxury").getAsBoolean(), Map.copyOf(furnishings)));
             });
             if (o.has("templates")) for (JsonElement t : o.getAsJsonArray("templates")) {
                 JsonObject r = t.getAsJsonObject();

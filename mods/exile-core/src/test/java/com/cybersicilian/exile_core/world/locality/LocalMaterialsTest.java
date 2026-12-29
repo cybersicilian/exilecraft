@@ -31,6 +31,39 @@ class LocalMaterialsTest {
         return LocalMaterials.plan(T, T.regions().get(region), T.wealth().get(wealth), counts, id -> true);
     }
 
+    @Test
+    void humbleHomesFitBothPiecesEvenWhenAllTheTimberIsLocal() {
+        var home = T.regions().get("temperate");
+        var furniture = Map.of("minecraft:oak_door", 2, "minecraft:blue_bed", 2, "minecraft:iron_door", 2,
+                "minecraft:oak_trapdoor", 1, "other:blue_bed", 2);
+        var expected = Map.of("minecraft:oak_door", "exile_core:wattle_door", "minecraft:blue_bed", "meadow:straw_bed");
+        for (String prefix : List.of("wayworks_town/steading/crown", "wayworks_town/hamlet/sun_2",
+                "wayworks_live/steading_crown_12", "wayworks_live/hamlet_sun_34", "wayworks_live/site_camp_any_1")) {
+            var tier = T.wealth(T.rule("exile_command:" + prefix));
+            assertEquals(expected, LocalMaterials.plan(T, home, tier, furniture, id -> true));
+            expected.forEach((from, to) ->
+                    assertEquals(to, LocalMaterials.swap(T, home, tier, from, id -> true)));
+        }
+        for (String path : List.of("wayworks_town/hub/crown", "wayworks_live/hub_sun_34", "wayworks_inn/sun")) {
+            var tier = T.wealth(T.rule("exile_command:" + path));
+            assertTrue(LocalMaterials.plan(T, home, tier, furniture, id -> true).isEmpty());
+        }
+    }
+
+    @Test
+    void furnitureIsIndependentOfImportsAndOptionalBlocks() {
+        var desert = T.regions().get("desert");
+        var tier = T.wealth().get("humble");
+        var bed = Map.of("minecraft:red_bed", 2);
+        assertEquals(Map.of("minecraft:red_bed", "meadow:straw_bed"), plan("deep", "humble", bed));
+        assertTrue(LocalMaterials.plan(T, desert, tier, bed, id -> false).isEmpty());
+        var imports = Map.of("minecraft:birch_door", 2, "minecraft:birch_planks", 100);
+        assertEquals("exile_core:wattle_door", plan("desert", "humble", imports).get("minecraft:birch_door"));
+        assertEquals("minecraft:acacia_door", LocalMaterials.plan(T, desert, tier, imports,
+                id -> id.startsWith("minecraft:")).get("minecraft:birch_door"));
+    }
+
+
     /** The "tide" tradition's hall: calcite walls, birch, oxidized copper roof. */
     private static final Map<String, Integer> TIDE_HALL = Map.of(
             "minecraft:calcite", 400, "minecraft:birch_planks", 300, "minecraft:stripped_birch_log", 120,

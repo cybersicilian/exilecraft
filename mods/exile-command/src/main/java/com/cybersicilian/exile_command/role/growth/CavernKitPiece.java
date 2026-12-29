@@ -45,13 +45,20 @@ public final class CavernKitPiece extends StructurePiece {
     final BlockState wall, paving;
     /** Laid half-collapsed (#2790): no beds, rubble in the doorways. */
     final boolean derelict;
+    private final boolean humble;
 
     CavernKitPiece(CavernKitPlan.Bay bay, String people, BlockState wall, BlockState paving) {
         this(bay, people, wall, paving, false);
     }
 
     CavernKitPiece(CavernKitPlan.Bay bay, String people, BlockState wall, BlockState paving, boolean derelict) {
+        this(bay, people, wall, paving, derelict, false);
+    }
+
+    private CavernKitPiece(CavernKitPlan.Bay bay, String people, BlockState wall, BlockState paving,
+                           boolean derelict, boolean humble) {
         super(Settlements.CAVERN_KIT.get(), 0, bay.box().inflatedBy(1));
+        this.humble = humble;
         this.bay = bay;
         this.people = people;
         this.wall = wall;
@@ -67,11 +74,13 @@ public final class CavernKitPiece extends StructurePiece {
         this.wall = cut.wall();
         this.paving = cut.paving();
         this.derelict = cut.derelict();
+        this.humble = tag.getBoolean("humble");
     }
 
     @Override
     protected void addAdditionalSaveData(StructurePieceSerializationContext ctx, CompoundTag tag) {
         tag.merge(cut().save());
+        if (humble) tag.putBoolean("humble", true);
     }
 
     /** What it cuts, without the piece: a town keeps its kit's cuts as its cut rooms ({@link CavernRooms}, #2784). */
@@ -147,7 +156,8 @@ public final class CavernKitPiece extends StructurePiece {
         Set<Integer> ruins = CavernRooms.ruins(bays, seed);
         List<CavernKitPiece> out = new ArrayList<>();
         for (int i = 0; i < bays.size(); i++) {
-            out.add(new CavernKitPiece(bays.get(i), people, chamber.get().wall, chamber.get().paving, ruins.contains(i)));
+            out.add(new CavernKitPiece(bays.get(i), people, chamber.get().wall, chamber.get().paving,
+                    ruins.contains(i), size != Settlements.Size.HUB));
         }
         return out;
     }
@@ -179,7 +189,7 @@ public final class CavernKitPiece extends StructurePiece {
             if (!chunkBox.isInside(p) || level.getBlockState(p).is(Blocks.BEDROCK)) continue;
             long at = p.asLong();
             BlockState s = beds.contains(at) ? Blocks.AIR.defaultBlockState() : doors.contains(at) ? paving : step.state();
-            level.setBlock(p, s, 2);
+            level.setBlock(p, humble ? VillageFurnishings.humble(s) : s, 2);
         }
         // Seal what it opened: water or lava next to a cell of its own, outside it, becomes the layer's rock.
         List<CavernKitPlan.Cell> cells = bay.cells();

@@ -91,6 +91,7 @@ public final class SeaHoldPiece extends StructurePiece {
         for (int[] room : rooms) {
             int cx = room[0], cz = room[1];
             BlockState bed = Blocks.RED_BED.defaultBlockState().setValue(BedBlock.FACING, Direction.NORTH);
+            if (!capital) bed = VillageFurnishings.humble(bed);
             set(world, clip, cx, 1, cz + 2, bed.setValue(BedBlock.PART, BedPart.FOOT));
             set(world, clip, cx, 1, cz + 1, bed.setValue(BedBlock.PART, BedPart.HEAD));
             set(world, clip, cx + 2, 1, cz, Blocks.BARREL.defaultBlockState());

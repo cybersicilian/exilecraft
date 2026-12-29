@@ -14,10 +14,10 @@ tables judge, it:
    one village agree, at the piece's foot so a cavern piece reads the cave). Regions are matched in file order by biome
    tag or id: nether, end, deep (caves), badlands, desert, savanna, jungle, wetland, cherry, dark forest, frozen,
    alpine, boreal, coast, and temperate as the default.
-2. Counts the piece's blocks by **family**: a wood (`minecraft:spruce`, every cut named from the stem: planks, log,
+2. Fits the tier's furniture, then counts the remaining blocks by **family**: a wood (`minecraft:spruce`, every cut named from the stem: planks, log,
    stripped, stairs, slab, fence, gate, door, trapdoor...) or a stone (its cuts listed by shape key: block, stairs,
    slab, wall, polished, bricks, tiles, cut, smooth, chiseled...). Blocks no family names (glass, terracotta, wool,
-   furniture, soil) are not judged.
+   other furniture, soil) stay as they are.
 3. Keeps families local to the region, or found anywhere (cobblestone, fired brick).
 4. Keeps a non-local family as an **accent** while the piece's **wealth** allows: smallest import first, together at
    most the tier's share of the judged blocks; luxury (quartz, purpur, prismarine, gold, emerald, diamond, lapis,
@@ -35,6 +35,12 @@ tables judge, it:
 | wealthy | 18% | yes | (free for cities, temples) |
 | palatial | 28% | yes | (free for capitals, palaces) |
 | wonder | all | yes | designed places whose palette is the place (Fortress of Solitude) |
+
+**Household furnishings.** Humble steadings, hamlets and camps hang wattle doors and sleep on straw.
+Hubs retain local wooden doors and colored beds. A tier's optional `furnishings` maps each replacement
+block to the exact blocks it can replace. Both halves keep their orientation. If the replacement is missing,
+the ordinary regional rules apply. Iron doors, trapdoors and special beds keep their own designs.
+A recovered piece can be used elsewhere. Landfall still asks you to craft and place your own.
 
 **Styles follow the region too.** A Wayworks town's tradition is still one per 512-block cell from the seed, but drawn
 among the traditions at home in the region there (`traditions` in the table): a sun-grove riad in the desert, a reed
