@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.dressing;
 
+import com.cybersicilian.exile_core.progress.WorkEvidence;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.work.Dressing;
 import com.cybersicilian.exile_core.anim.WorkBeat;
@@ -184,6 +185,7 @@ public class RockerBoxBlock extends HandStationBlock implements Tell.Source {
         Cue.done(level, pos);
         if (player.isPresent()) {
             Block.popResource(level, pos.above(), heavy);
+            if (!heavy.isEmpty()) WorkEvidence.credit(player.get(), "wash_ore");
             ExileXp.award(player.get(), Skill.MINING, XP);
         } else {
             who.receive(heavy);

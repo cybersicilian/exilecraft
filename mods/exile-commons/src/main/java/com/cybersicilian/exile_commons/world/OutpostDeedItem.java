@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_commons.world;
 
+import com.cybersicilian.exile_core.progress.WorkEvidence;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
@@ -55,6 +56,7 @@ public class OutpostDeedItem extends Item {
         data.addClaim(claim, level.dimension().location().toString());
         Keeping.apply(level, claim, true);
         ctx.getItemInHand().shrink(1);
+        if (player instanceof net.minecraft.server.level.ServerPlayer sp) WorkEvidence.credit(sp, "outpost");
         // sealed: wax pressed on the deed (its fee and town show on the claim's tooltip in the town's ledger)
         level.playSound(null, ctx.getClickedPos(), net.minecraft.sounds.SoundEvents.BOOK_PUT, net.minecraft.sounds.SoundSource.PLAYERS, 1f, 0.8f);
         Cue.done(level, ctx.getClickedPos());

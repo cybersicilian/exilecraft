@@ -3,14 +3,14 @@
   "mod": "exile_core",
   "act": 0,
   "title": "Landfall",
-  "description": "Wake, shape tools and make a home. Cast copper and power a millstone with a water wheel. Mill flour or form a windmill to finish.",
+  "description": "Find a home, cast copper and put the landscape to work. Let a stream or a windy hill drive your mill.",
   "icon": "minecraft:grass_block",
   "background": "exile_core:textures/gui/advancements/backgrounds/landfall.png",
   "sequence": true,
   "signature": {
     "node": "turning",
     "type": "siting",
-    "challenge": "Put a water wheel in flowing water and run its shaft to a millstone: for the first time the work is done by the place you chose, not your hands.",
+    "challenge": "Find a site where flowing water or open sky will keep a millstone turning long enough to finish a batch.",
     "keystones": [
       "create:water_wheel",
       "create:millstone"
@@ -1027,26 +1027,21 @@
       "frame": "challenge",
       "required": true,
       "icon": "create:water_wheel",
-      "title": "The Wheel Turns",
-      "description": "Surround a shaft with eight planks for a water wheel. Stack a cogwheel, andesite casing and stone for a millstone. Place the wheel in flowing water and connect the millstone to its shaft.",
+      "title": "Let the Land Work",
+      "description": "Make a millstone do a full batch. A water wheel needs flowing water. A tower mill needs clear sky. Carry rotation to the stone with shafts or gears and stay within 12 blocks of it.",
       "criteria": [
         {
-          "kind": "have",
-          "match": "create:andesite_alloy",
-          "say": "Andesite alloy"
-        },
-        {
           "kind": "hint",
-          "trigger": "place",
-          "match": "create:water_wheel|create:large_water_wheel",
-          "say": "Place a water wheel"
-        },
-        {
-          "kind": "hint",
-          "trigger": "place",
-          "match": "create:millstone",
-          "say": "Place a millstone"
+          "trigger": "exile_core:work",
+          "match": "mill",
+          "say": "Mill a batch by water or wind"
         }
+      ],
+      "recipe_items": [
+        "create:millstone",
+        "create:water_wheel",
+        "create:large_water_wheel",
+        "create:windmill_bearing"
       ]
     },
     "spear": {
@@ -1147,13 +1142,18 @@
       "required": false,
       "icon": "create:wheat_flour",
       "title": "Flour",
-      "description": "Put wheat into the turning millstone and take out the flour.",
+      "description": "Feed wheat into a powered millstone. Stay within 12 blocks while it grinds the grain into flour.",
       "criteria": [
         {
-          "kind": "have",
-          "match": "create:wheat_flour",
-          "say": "Wheat flour"
+          "kind": "hint",
+          "trigger": "exile_core:work",
+          "match": "flour",
+          "say": "Grind wheat in a millstone"
         }
+      ],
+      "recipe_items": [
+        "create:wheat_flour",
+        "create:millstone"
       ]
     },
     "windmill": {
@@ -2354,25 +2354,22 @@
     },
     "quarry_rocker": {
       "pillar": "make",
-      "parent": "quarry_spall",
+      "parent": "awake",
       "required": false,
       "icon": "exile_core:rocker_box",
       "title": "Heavy in the Riffles",
-      "description": "Fit a woven panel between planks and set the box on two wooden pegs. Rock crushed copper beside water with an empty hand. Keep a handful of copper nuggets.",
+      "description": "Set a rocker box beside water. Feed it crushed ore and rock it with an empty hand until the heavy fraction comes out.",
       "frame": "task",
       "criteria": [
         {
           "kind": "hint",
-          "trigger": "place",
-          "say": "Place a rocker box",
-          "match": "exile_core:rocker_box"
-        },
-        {
-          "kind": "have",
-          "match": "create:copper_nugget",
-          "say": "Hold 6 copper nuggets",
-          "count": 6
+          "trigger": "exile_core:work",
+          "match": "wash_ore",
+          "say": "Wash crushed ore in a rocker box"
         }
+      ],
+      "recipe_items": [
+        "exile_core:rocker_box"
       ]
     },
     "quarry_forms": {
@@ -2666,6 +2663,21 @@
         "minecraft:gravel"
       ]
     },
+    "harvest": {
+      "pillar": "settle",
+      "parent": "fire",
+      "required": false,
+      "icon": "minecraft:hay_block",
+      "title": "In Season",
+      "description": "Gather a ripe crop in its season. If the season turns before it ripens, sow a new plot to keep the garden going.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:in_season",
+          "say": "Harvest a crop in season"
+        }
+      ]
+    },
     "route_awake": {
       "pillar": "survive",
       "required": true,
@@ -2908,14 +2920,14 @@
       "pillar": "settle",
       "required": true,
       "icon": "minecraft:beetroot",
-      "title": "Plant crops",
+      "title": "Start a garden or reap a harvest",
       "frame": "task",
-      "description": "Fit a hoe blade to a handle for a kama. Till soil near water and plant four crops. Plant eight to earn the Fields milestone as well.",
+      "description": "Plant four crops in tilled soil near water, or harvest a ripe crop in season. A kama tills the soil.",
       "criteria": [
         {
           "kind": "advancement",
-          "match": "exile_core:landfall/sown|exile_core:fields/sow",
-          "say": "Choose one: Something Growing / Sown"
+          "match": "exile_core:landfall/sown|exile_core:fields/sow|exile_core:landfall/harvest",
+          "say": "Choose one: Something Growing / Sown /…"
         }
       ],
       "parent": "route_first_tool"
@@ -2956,14 +2968,14 @@
       "pillar": "explore",
       "required": true,
       "icon": "minecraft:raw_copper",
-      "title": "Find copper",
+      "title": "Read the ground",
       "frame": "task",
-      "description": "Look for green flecks in loose stones. Pick up a copper sample, or dig into the vein below with a stone pick and collect eight raw copper.",
+      "description": "Follow a loose copper sample, dig up eight raw copper or wash crushed ore in a rocker box beside water. You will need copper for your first casting.",
       "criteria": [
         {
           "kind": "advancement",
-          "match": "exile_core:landfall/samples|exile_core:mining/copper",
-          "say": "Choose one: Ore Samples / Copper"
+          "match": "exile_core:landfall/samples|exile_core:mining/copper|exile_core:landfall/quarry_rocker",
+          "say": "Choose one: Ore Samples / Copper / Heav…"
         }
       ],
       "parent": "route_first_tool"
@@ -3059,14 +3071,14 @@
       "pillar": "power",
       "required": true,
       "icon": "create:shaft",
-      "title": "The Wheel Turns",
+      "title": "Power a mill",
       "frame": "challenge",
-      "description": "Surround a shaft with eight planks for a water wheel. Stack a cogwheel, andesite casing and stone for a millstone. Place the wheel in flowing water and connect the millstone to its shaft.",
+      "description": "Make a millstone do a full batch. A water wheel needs flowing water. A tower mill needs clear sky. Carry rotation to the stone with shafts or gears and stay within 12 blocks of it.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_core:landfall/turning",
-          "say": "The Wheel Turns"
+          "say": "Let the Land Work"
         }
       ],
       "parent": "route_alloy",
@@ -3078,9 +3090,9 @@
       "pillar": "survive",
       "required": true,
       "icon": "create:sail_frame",
-      "title": "Mill flour or form a windmill",
+      "title": "Mill flour or raise a tower mill",
       "frame": "task",
-      "description": "Feed wheat into your spinning millstone and collect the flour. You can also finish Landfall by building a tower mill and striking its timber cap with a hammer.",
+      "description": "Grind wheat in a powered millstone or form a tower mill with a hammer. Either way, the millstone must finish a batch on wind or water power.",
       "criteria": [
         {
           "kind": "advancement",

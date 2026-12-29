@@ -10,5 +10,4 @@ advancement grant @s until exile_frontier:first_spark/vault
 advancement grant @s until exile_frontier:first_spark/vault
 advancement grant @s until exile_frontier:first_spark/root
 exile trial skill all 15
-give @s create:item_vault 1
 tellraw @s [{"text":"Staged: ","color":"gold"},{"text":"Moving Stock"}]

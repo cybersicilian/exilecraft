@@ -39,7 +39,7 @@
   },
   {
    "key": "0/wheel",
-   "step": "Act 0, core step 24: The Wheel Turns (signature)",
+   "step": "Act 0, core step 24: Power a mill (signature)",
    "needs": [
     [
      "exile_core:landfall/alloy"
@@ -117,7 +117,7 @@
   },
   {
    "key": "1/brass",
-   "step": "Act 1, core step 11: Brass (signature)",
+   "step": "Act 1, core step 11: Mix brass (signature)",
    "needs": [
     [
      "exile_core:mining/zinc",
@@ -170,7 +170,7 @@
   },
   {
    "key": "2/steam",
-   "step": "Act 2, core step 7: Steam engine (signature)",
+   "step": "Act 2, core step 7: Drive a machine with steam (signature)",
    "needs": [
     [
      "exile_frontier:shards_and_steam/boiler"
@@ -196,21 +196,6 @@
    ]
   },
   {
-   "key": "3/spark",
-   "step": "Act 3, core step 2: First spark",
-   "needs": [
-    [
-     "exile_frontier:first_spark/splinter_core"
-    ],
-    [
-     "exile_core:smithing/alloys"
-    ]
-   ],
-   "items": [
-    "immersiveengineering:connector_lv"
-   ]
-  },
-  {
    "key": "3/overhead",
    "step": "Act 3, core step 7: Power across the yard (signature)",
    "needs": [
@@ -230,20 +215,8 @@
    ]
   },
   {
-   "key": "3/generator",
-   "step": "Act 3, core step 8: Burn plant oil for power",
-   "needs": [
-    [
-     "exile_frontier:first_spark/wiring"
-    ]
-   ],
-   "items": [
-    "createdieselgenerators:burner"
-   ]
-  },
-  {
    "key": "3/computer",
-   "step": "Act 3, core step 13: A computer",
+   "step": "Act 3, core step 9: A computer",
    "needs": [
     [
      "exile_frontier:first_spark/spark"

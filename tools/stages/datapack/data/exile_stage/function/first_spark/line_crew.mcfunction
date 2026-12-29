@@ -10,7 +10,4 @@ advancement grant @s until exile_frontier:first_spark/overhead
 advancement grant @s until exile_frontier:first_spark/overhead
 advancement grant @s until exile_frontier:first_spark/root
 exile trial skill all 15
-give @s createaddition:alternator 1
-give @s immersiveengineering:wirecoil_copper 8
-give @s immersiveengineering:treated_post 1
 tellraw @s [{"text":"Staged: ","color":"gold"},{"text":"Line Crew"}]

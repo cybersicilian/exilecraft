@@ -27,8 +27,8 @@
   },
   "first_spark": {
     "route": [
-      ["spark", "drawers", "controller", "vault", "computer", "logic"],
-      ["overhead", "generator", "wheels", "cannon", "monument"],
+      ["spark", "vault", "computer", "logic"],
+      ["overhead", "wheels", "cannon", "monument"],
       ["magnet", "shrine"], ["upgrade", "mossback"], ["novice", "mossback"]
     ],
     "side": [["drawers", "compacting", "drawer_upgrades", "drawer_keys"], ["cannon", "carriage", "loading"]]

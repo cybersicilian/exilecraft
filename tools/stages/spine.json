@@ -179,16 +179,19 @@
    },
    {
     "id": "sow",
-    "title": "Plant crops",
+    "title": "Start a garden or reap a harvest",
     "ways": [
      {
       "ref": "landfall/sown"
      },
      {
       "ref": "fields/sow"
+     },
+     {
+      "ref": "landfall/harvest"
      }
     ],
-    "description": "Fit a hoe blade to a handle for a kama. Till soil near water and plant four crops. Plant eight to earn the Fields milestone as well.",
+    "description": "Plant four crops in tilled soil near water, or harvest a ripe crop in season. A kama tills the soil.",
     "icon": "minecraft:beetroot"
    },
    {
@@ -213,16 +216,19 @@
    },
    {
     "id": "find_copper",
-    "title": "Find copper",
+    "title": "Read the ground",
     "ways": [
      {
       "ref": "landfall/samples"
      },
      {
       "ref": "mining/copper"
+     },
+     {
+      "ref": "landfall/quarry_rocker"
      }
     ],
-    "description": "Look for green flecks in loose stones. Pick up a copper sample, or dig into the vein below with a stone pick and collect eight raw copper.",
+    "description": "Follow a loose copper sample, dig up eight raw copper or wash crushed ore in a rocker box beside water. You will need copper for your first casting.",
     "icon": "minecraft:raw_copper"
    },
    {
@@ -280,17 +286,21 @@
    },
    {
     "id": "wheel",
-    "title": "The Wheel Turns (signature)",
+    "title": "Power a mill (signature)",
     "ways": [
      {
       "ref": "landfall/turning"
      }
     ],
-    "icon": "create:shaft"
+    "icon": "create:shaft",
+    "lock_items": [
+     "create:water_wheel|create:large_water_wheel",
+     "create:millstone"
+    ]
    },
    {
     "id": "flour",
-    "title": "Mill flour or form a windmill",
+    "title": "Mill flour or raise a tower mill",
     "ways": [
      {
       "ref": "landfall/flour"
@@ -299,7 +309,7 @@
       "ref": "landfall/windmill"
      }
     ],
-    "description": "Feed wheat into your spinning millstone and collect the flour. You can also finish Landfall by building a tower mill and striking its timber cap with a hammer.",
+    "description": "Grind wheat in a powered millstone or form a tower mill with a hammer. Either way, the millstone must finish a batch on wind or water power.",
     "icon": "create:sail_frame"
    }
   ],
@@ -424,13 +434,17 @@
    },
    {
     "id": "brass",
-    "title": "Brass (signature)",
+    "title": "Mix brass (signature)",
     "ways": [
      {
       "ref": "tolling_ring/brass"
      }
     ],
-    "icon": "create:brass_casing"
+    "icon": "create:brass_casing",
+    "lock_items": [
+     "create:blaze_burner",
+     "create:mechanical_mixer"
+    ]
    },
    {
     "id": "wire",
@@ -464,7 +478,7 @@
    },
    {
     "id": "road",
-    "title": "Build a supply cart or a horse crank",
+    "title": "Move a load or drive a mill",
     "ways": [
      {
       "ref": "tolling_ring/cart"
@@ -474,21 +488,21 @@
      }
     ],
     "lock": false,
-    "description": "Make two wheels by surrounding planks with sticks and build a supply cart, or place a horse crank and leash a horse to it for shaft power.",
+    "description": "Haul goods 16 blocks by barrow or cart. For a fixed workshop, hitch a horse to a crank and let it drive a millstone through a batch.",
     "icon": "astikorcartsredux:wheel"
    },
    {
     "id": "market",
-    "title": "Trade in town",
+    "title": "Meet a town’s needs",
     "ways": [
      {
       "ref": "tolling_ring/market"
      },
      {
-      "ref": "commons/town"
+      "ref": "commons/calling"
      }
     ],
-    "description": "Trade with a shopkeeper in town. A trade with a townsperson also counts if you collect a garnet bead. Save beads for your next purchase.",
+    "description": "Trade with a shopkeeper or fill an ask from the reeve’s board before its deadline.",
     "icon": "exile_commons:shop_counter"
    },
    {
@@ -653,13 +667,16 @@
    },
    {
     "id": "steam",
-    "title": "Steam engine (signature)",
+    "title": "Drive a machine with steam (signature)",
     "ways": [
      {
       "ref": "shards_and_steam/steam"
      }
     ],
-    "icon": "create:flywheel"
+    "icon": "create:flywheel",
+    "lock_items": [
+     "create:steam_engine"
+    ]
    },
    {
     "id": "battery",
@@ -816,7 +833,7 @@
    },
    {
     "id": "feast",
-    "title": "Share a feast or secure an outpost deed",
+    "title": "Feed a gathering or found an outpost",
     "ways": [
      {
       "ref": "shards_and_steam/feast"
@@ -825,7 +842,7 @@
       "ref": "shards_and_steam/deed"
      }
     ],
-    "description": "Set out a feast such as roast chicken or stuffed pumpkin. To found an outpost instead, surround an ink sac with four sheets of paper for a deed.",
+    "description": "Set out a whole feast, such as a stuffed pumpkin. Or earn a town’s trust and bind an outpost deed with a scribe’s backing. The claim carries upkeep.",
     "icon": "farmersdelight:roast_chicken"
    },
    {
@@ -906,7 +923,7 @@
    },
    {
     "id": "wires",
-    "title": "Energy wires",
+    "title": "Choose a line",
     "ways": [
      {
       "ref": "first_spark/wiring"
@@ -942,57 +959,28 @@
       "ref": "first_spark/overhead"
      }
     ],
-    "icon": "immersiveengineering:connector_mv"
-   },
-   {
-    "id": "generator",
-    "title": "Burn plant oil for power",
-    "ways": [
-     {
-      "ref": "first_spark/diesel"
-     }
-    ],
-    "icon": "createdieselgenerators:canister"
-   },
-   {
-    "id": "facade",
-    "title": "Conduit facade",
-    "ways": [
-     {
-      "ref": "first_spark/facade"
-     }
-    ],
-    "icon": "exile_core:conduit_binder"
-   },
-   {
-    "id": "drawers",
-    "title": "Drawers",
-    "ways": [
-     {
-      "ref": "first_spark/drawers"
-     }
-    ],
-    "icon": "storagedrawers:keyring"
-   },
-   {
-    "id": "controller",
-    "title": "Drawer controller",
-    "ways": [
-     {
-      "ref": "first_spark/drawer_controller"
-     }
-    ],
-    "icon": "storagedrawers:balance_fill_upgrade"
+    "icon": "immersiveengineering:connector_mv",
+    "lock_items": [
+     "createaddition:alternator",
+     "immersiveengineering:treated_post"
+    ]
    },
    {
     "id": "vault",
-    "title": "Item vault",
+    "title": "Stock a warehouse",
     "ways": [
      {
+      "ref": "first_spark/drawer_controller"
+     },
+     {
       "ref": "first_spark/vault"
+     },
+     {
+      "ref": "first_spark/storehouse"
      }
     ],
-    "icon": "create:brass_funnel"
+    "icon": "create:brass_funnel",
+    "description": "Put two kinds of goods into one storage system. Use a drawer controller, an item vault or a formed storehouse controller while the goods are inside."
    },
    {
     "id": "computer",

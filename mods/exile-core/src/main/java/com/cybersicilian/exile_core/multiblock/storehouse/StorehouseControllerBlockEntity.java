@@ -94,7 +94,10 @@ public final class StorehouseControllerBlockEntity extends MultiblockControllerB
     }
 
     /** How full its stockpile is ({@code StockpileWatcher} counts it): the beads show it. */
-    public void tally(int used, int capacity) { parts.set(this, FILL, capacity <= 0 ? 0 : used / (float) capacity); }
+    public void tally(int used, int capacity, int kinds) {
+        stockedKinds = kinds;
+        parts.set(this, FILL, capacity <= 0 ? 0 : used / (float) capacity);
+    }
 
     @Override
     protected void onFormed(MultiblockMatch match) { register(); }
@@ -109,6 +112,9 @@ public final class StorehouseControllerBlockEntity extends MultiblockControllerB
     }
 
     private int bays;
+    private int stockedKinds;
+
+    public boolean stocked() { return isFormed() && stockedKinds >= 2; }
 
     private int warehouseBays() {
         return Bays.count(level, worldPosition, facing(), DEFINITION, "loft")

@@ -782,6 +782,111 @@
         }
       ]
     },
+    "frame_abattoir": {
+      "pillar": "survive",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:oak_chest",
+      "title": "Abattoir",
+      "description": "Separate breeding stock from the slaughter pen. Collect meat and hides from the bin. Assemble the plan and strike the frame with a hammer.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:formed",
+          "match": "exile_core:abattoir",
+          "say": "Form the Abattoir"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:oak_chest"
+      ]
+    },
+    "frame_lumber_factory": {
+      "pillar": "build",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "create:mechanical_saw",
+      "title": "Lumber Mill",
+      "description": "Grade timber for building stock and put the offcuts to work. Assemble the plan and strike the frame with a hammer.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:formed",
+          "match": "exile_core:lumber_factory",
+          "say": "Form the Lumber Mill"
+        }
+      ],
+      "recipe_items": [
+        "create:mechanical_saw"
+      ]
+    },
+    "frame_biogas_digester": {
+      "pillar": "power",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:oak_barrel",
+      "title": "Biogas Digester",
+      "description": "Turn organic waste into fuel. Leave room at the outlet for the spent solids. Assemble the plan and strike the frame with a hammer.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:formed",
+          "match": "exile_core:biogas_digester",
+          "say": "Form the Biogas Digester"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:oak_barrel"
+      ]
+    },
+    "frame_machine_shop": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:drawing_bench",
+      "title": "Machine Shop",
+      "description": "Feed metal bars and power to the shop. Set the panel to make a kit of parts for the next machine. Assemble the plan and strike the frame with a hammer.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:formed",
+          "match": "exile_core:machine_shop",
+          "say": "Form the Machine Shop"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:drawing_bench"
+      ]
+    },
+    "frame_stoneworks_yard": {
+      "pillar": "build",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "create:millstone",
+      "title": "Stoneworks Yard",
+      "description": "Drive the saw shaft and dress quarried stone into matching pieces for the factory floor. Assemble the plan and strike the frame with a hammer.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:formed",
+          "match": "exile_core:stoneworks_yard",
+          "say": "Form the Stoneworks Yard"
+        }
+      ],
+      "recipe_items": [
+        "create:mechanical_saw"
+      ]
+    },
     "route_heart": {
       "pillar": "fight",
       "required": true,
@@ -883,7 +988,7 @@
       ],
       "parent": "route_obsidian",
       "after": [
-        "exile_frontier:first_spark/route_facade"
+        "exile_frontier:first_spark/route_overhead"
       ]
     },
     "route_packager": {
@@ -1144,111 +1249,6 @@
       "parent": "route_call",
       "after": [
         "route_gatling"
-      ]
-    },
-    "frame_abattoir": {
-      "pillar": "survive",
-      "required": false,
-      "after": [
-        "root"
-      ],
-      "icon": "exile_core:oak_chest",
-      "title": "Abattoir",
-      "description": "Separate breeding stock from the slaughter pen. Collect meat and hides from the bin. Assemble the plan and strike the frame with a hammer.",
-      "criteria": [
-        {
-          "kind": "hint",
-          "trigger": "exile_core:formed",
-          "match": "exile_core:abattoir",
-          "say": "Form the Abattoir"
-        }
-      ],
-      "recipe_items": [
-        "exile_core:oak_chest"
-      ]
-    },
-    "frame_lumber_factory": {
-      "pillar": "build",
-      "required": false,
-      "after": [
-        "root"
-      ],
-      "icon": "create:mechanical_saw",
-      "title": "Lumber Mill",
-      "description": "Grade timber for building stock and put the offcuts to work. Assemble the plan and strike the frame with a hammer.",
-      "criteria": [
-        {
-          "kind": "hint",
-          "trigger": "exile_core:formed",
-          "match": "exile_core:lumber_factory",
-          "say": "Form the Lumber Mill"
-        }
-      ],
-      "recipe_items": [
-        "create:mechanical_saw"
-      ]
-    },
-    "frame_biogas_digester": {
-      "pillar": "power",
-      "required": false,
-      "after": [
-        "root"
-      ],
-      "icon": "exile_core:oak_barrel",
-      "title": "Biogas Digester",
-      "description": "Turn organic waste into fuel. Leave room at the outlet for the spent solids. Assemble the plan and strike the frame with a hammer.",
-      "criteria": [
-        {
-          "kind": "hint",
-          "trigger": "exile_core:formed",
-          "match": "exile_core:biogas_digester",
-          "say": "Form the Biogas Digester"
-        }
-      ],
-      "recipe_items": [
-        "exile_core:oak_barrel"
-      ]
-    },
-    "frame_machine_shop": {
-      "pillar": "make",
-      "required": false,
-      "after": [
-        "root"
-      ],
-      "icon": "exile_core:drawing_bench",
-      "title": "Machine Shop",
-      "description": "Feed metal bars and power to the shop. Set the panel to make a kit of parts for the next machine. Assemble the plan and strike the frame with a hammer.",
-      "criteria": [
-        {
-          "kind": "hint",
-          "trigger": "exile_core:formed",
-          "match": "exile_core:machine_shop",
-          "say": "Form the Machine Shop"
-        }
-      ],
-      "recipe_items": [
-        "exile_core:drawing_bench"
-      ]
-    },
-    "frame_stoneworks_yard": {
-      "pillar": "build",
-      "required": false,
-      "after": [
-        "root"
-      ],
-      "icon": "create:millstone",
-      "title": "Stoneworks Yard",
-      "description": "Drive the saw shaft and dress quarried stone into matching pieces for the factory floor. Assemble the plan and strike the frame with a hammer.",
-      "criteria": [
-        {
-          "kind": "hint",
-          "trigger": "exile_core:formed",
-          "match": "exile_core:stoneworks_yard",
-          "say": "Form the Stoneworks Yard"
-        }
-      ],
-      "recipe_items": [
-        "create:mechanical_saw"
       ]
     }
   }

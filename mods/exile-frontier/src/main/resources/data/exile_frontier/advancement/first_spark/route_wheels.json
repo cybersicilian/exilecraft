@@ -49,11 +49,11 @@
         "any": false
       }
     },
-    "after:exile_frontier:first_spark/route_generator": {
+    "after:exile_frontier:first_spark/route_overhead": {
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:first_spark/route_generator"
+          "exile_frontier:first_spark/route_overhead"
         ],
         "any": false
       }
@@ -70,7 +70,7 @@
       "after:exile_frontier:first_spark/route_bronze"
     ],
     [
-      "after:exile_frontier:first_spark/route_generator"
+      "after:exile_frontier:first_spark/route_overhead"
     ]
   ]
 }

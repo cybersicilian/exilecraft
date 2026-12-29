@@ -3,6 +3,10 @@
     {
       "type": "neoforge:mod_loaded",
       "modid": "exile_commons"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_core"
     }
   ],
   "parent": "exile_frontier:shards_and_steam/feast",
@@ -23,9 +27,10 @@
   },
   "criteria": {
     "c0": {
-      "trigger": "exile_core:holding",
+      "trigger": "exile_core:hint",
       "conditions": {
-        "match": "exile_commons:outpost_deed",
+        "trigger": "exile_core:work",
+        "match": "outpost",
         "count": 1
       }
     }

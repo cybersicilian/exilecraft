@@ -22,8 +22,5 @@ advancement grant @s until exile_frontier:shards_and_steam/route_ward
 advancement grant @s until exile_frontier:shards_and_steam/route_ranged
 advancement grant @s until exile_frontier:shards_and_steam/route_hearts
 exile trial skill all 10
-give @s create:fluid_tank 1
-give @s create:steam_engine 1
-give @s create:steam_engine 2
 exile boss splinter_matriarch trial
 tellraw @s [{"text":"Staged: ","color":"gold"},{"text":"The Splinter Matriarch"}]

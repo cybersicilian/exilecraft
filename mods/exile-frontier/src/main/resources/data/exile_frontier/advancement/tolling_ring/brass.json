@@ -3,6 +3,10 @@
     {
       "type": "neoforge:mod_loaded",
       "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_core"
     }
   ],
   "parent": "exile_frontier:tolling_ring/press",
@@ -25,23 +29,8 @@
     "c0": {
       "trigger": "exile_core:hint",
       "conditions": {
-        "trigger": "place",
-        "match": "create:blaze_burner",
-        "count": 1
-      }
-    },
-    "c1": {
-      "trigger": "exile_core:hint",
-      "conditions": {
-        "trigger": "place",
-        "match": "create:mechanical_mixer",
-        "count": 1
-      }
-    },
-    "c2": {
-      "trigger": "exile_core:holding",
-      "conditions": {
-        "match": "create:brass_ingot",
+        "trigger": "exile_core:work",
+        "match": "brass",
         "count": 1
       }
     },
@@ -58,12 +47,6 @@
   "requirements": [
     [
       "c0"
-    ],
-    [
-      "c1"
-    ],
-    [
-      "c2"
     ],
     [
       "after"

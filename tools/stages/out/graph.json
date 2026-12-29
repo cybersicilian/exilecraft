@@ -4,11 +4,11 @@
    "act": 0,
    "tab": "landfall",
    "title": "Landfall",
-   "description": "Wake, shape tools and make a home. Cast copper and power a millstone with a water wheel. Mill flour or form a windmill to finish.",
+   "description": "Find a home, cast copper and put the landscape to work. Let a stream or a windy hill drive your mill.",
    "signature": {
     "node": "turning",
     "type": "siting",
-    "challenge": "Put a water wheel in flowing water and run its shaft to a millstone: for the first time the work is done by the place you chose, not your hands.",
+    "challenge": "Find a site where flowing water or open sky will keep a millstone turning long enough to finish a batch.",
     "keystones": [
      "create:water_wheel",
      "create:millstone"
@@ -24,7 +24,7 @@
    "signature": {
     "node": "brass",
     "type": "combining",
-    "challenge": "Brass needs two systems meeting in one machine: rotation turning the mixer and coal heat under the basin, both at once.",
+    "challenge": "Bring heat and rotation together at a basin and draw out your first batch of brass.",
     "keystones": [
      "create:blaze_burner",
      "create:mechanical_mixer",
@@ -37,11 +37,11 @@
    "act": 2,
    "tab": "shards_and_steam",
    "title": "Shards and Steam",
-   "description": "Build a twin-engine boiler, take a cave expedition and defend a settlement. The third natural Discord Heart broken across the world calls the Splinter Matriarch.",
+   "description": "Put steam to work, explore the caves and defend a settlement. Breaking the third natural Discord Heart calls the Splinter Matriarch.",
    "signature": {
     "node": "steam",
     "type": "balancing",
-    "challenge": "A boiler runs at the lowest of its size, its water and its heat: two engines turn only when tanks, pumps and burners are matched.",
+    "challenge": "Balance tank size, heat and water against the load on the shaft. A small boiler can run a light workshop.",
     "keystones": [
      "create:steam_engine"
     ]
@@ -52,11 +52,11 @@
    "act": 3,
    "tab": "first_spark",
    "title": "First Spark",
-   "description": "Make electricity and string it between buildings, store in drawers and vaults, cook by machine, write your own spells, and hunt among the wrecks of the Ice Maze.",
+   "description": "Carry electricity across the yard, stock a warehouse, cook by machine, write spells and hunt among the wrecks of the Ice Maze.",
    "signature": {
     "node": "overhead",
     "type": "transmission",
-    "challenge": "Power leaves the building it is made in: an alternator turns rotation into current, and wire on posts carries it to another building.",
+    "challenge": "Get power to a receiver eight blocks away. Choose a clear span for an overhead line or route insulated wire through the build.",
     "keystones": [
      "createaddition:alternator",
      "immersiveengineering:connector_lv",
@@ -8558,11 +8558,10 @@
    "exists": false,
    "hidden": false,
    "title": "First Spark",
-   "description": "Make a Capacitor (a copper sheet, a zinc sheet, paper and a signal torch) and place an LV Wire Connector (a copper ingot and 4 terracotta, at the Workbench).",
+   "description": "Make a capacitor with a copper sheet, a zinc sheet, paper and a signal torch.",
    "pillar": "power",
    "criteria": [
-    "A capacitor",
-    "Place an LV wire connector"
+    "A capacitor"
    ],
    "parent": "exile_frontier:first_spark/root",
    "after": [
@@ -8595,17 +8594,17 @@
    "challenge": false,
    "exists": false,
    "hidden": false,
-   "title": "Energy Wires",
-   "description": "Collect 16 energy wires. Make two batches of eight. Each batch uses five conduit binder, two copper wires, a dye and a lead plate. Smelt a mixture of clay, gravel and sand to make binder.",
+   "title": "Choose a Line",
+   "description": "Choose LV wire coils for an overhead line or coloured energy wire for a conduit run.",
    "pillar": "power",
    "criteria": [
-    "16 energy wires"
+    "Choose LV coils or energy wire"
    ],
    "parent": "exile_frontier:first_spark/spark",
    "after": [],
    "stage": "/function exile_stage:first_spark/wiring",
    "commands": [
-    "# Energy Wires (exile_frontier:first_spark/wiring), act 3",
+    "# Choose a Line (exile_frontier:first_spark/wiring), act 3",
     "gamemode survival @s",
     "exile flag set boss/tolling_ring",
     "exile flag set boss/splinter_matriarch",
@@ -8616,8 +8615,7 @@
     "advancement grant @s until exile_frontier:first_spark/spark",
     "exile trial skill all 15",
     "give @s createaddition:capacitor 1",
-    "give @s immersiveengineering:connector_lv 1",
-    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Energy Wires\"}]"
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Choose a Line\"}]"
    ]
   },
   {
@@ -8653,7 +8651,6 @@
     "advancement grant @s until exile_frontier:first_spark/spark",
     "exile trial skill all 15",
     "give @s createaddition:capacitor 1",
-    "give @s immersiveengineering:connector_lv 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Plant Oil Burner\"}]"
    ]
   },
@@ -8689,7 +8686,6 @@
     "advancement grant @s until exile_frontier:first_spark/spark",
     "exile trial skill all 15",
     "give @s createaddition:capacitor 1",
-    "give @s immersiveengineering:connector_lv 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Bronze\"}]"
    ]
   },
@@ -8725,7 +8721,6 @@
     "advancement grant @s until exile_frontier:first_spark/spark",
     "exile trial skill all 15",
     "give @s createaddition:capacitor 1",
-    "give @s immersiveengineering:connector_lv 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Conduit Facade\"}]"
    ]
   },
@@ -8762,7 +8757,6 @@
     "advancement grant @s until exile_frontier:first_spark/spark",
     "exile trial skill all 15",
     "give @s createaddition:capacitor 1",
-    "give @s immersiveengineering:connector_lv 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Computer\"}]"
    ]
   },
@@ -8814,17 +8808,17 @@
    "challenge": false,
    "exists": false,
    "hidden": false,
-   "title": "Drawer Controller",
-   "description": "Place a Drawer Controller beside your drawers to sort items into them. Craft it at the Workbench with six stone, two brass ingots, a drawer, a precision mechanism and two resonium dust.",
+   "title": "Sort the Stock",
+   "description": "Connect drawers to a drawer controller. Fill them with two kinds of goods and use the controller.",
    "pillar": "store",
    "criteria": [
-    "Place a drawer controller"
+    "Use a controller with two goods stored"
    ],
-   "parent": "exile_frontier:first_spark/drawers",
+   "parent": "exile_frontier:first_spark/spark",
    "after": [],
    "stage": "/function exile_stage:first_spark/drawer_controller",
    "commands": [
-    "# Drawer Controller (exile_frontier:first_spark/drawer_controller), act 3",
+    "# Sort the Stock (exile_frontier:first_spark/drawer_controller), act 3",
     "gamemode survival @s",
     "exile flag set boss/tolling_ring",
     "exile flag set boss/splinter_matriarch",
@@ -8832,9 +8826,10 @@
     "advancement grant @s from exile_frontier:tolling_ring/root",
     "advancement grant @s from exile_frontier:shards_and_steam/root",
     "advancement grant @s only exile_frontier:first_spark/root",
-    "advancement grant @s until exile_frontier:first_spark/drawers",
+    "advancement grant @s until exile_frontier:first_spark/spark",
     "exile trial skill all 15",
-    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Drawer Controller\"}]"
+    "give @s createaddition:capacitor 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Sort the Stock\"}]"
    ]
   },
   {
@@ -8848,13 +8843,11 @@
    "challenge": true,
    "exists": false,
    "hidden": false,
-   "title": "Power Across the Yard",
-   "description": "Build an alternator with neodymium magnets, copper spools and graphite. Place it on a powered shaft. Set a treated post and run eight LV wire coils across the yard.",
+   "title": "Across the Yard",
+   "description": "Send power to a receiver at least eight blocks away. Use LV connectors and wire coils or set coloured wire to extract and insert. Stand within 12 blocks of either end while power flows.",
    "pillar": "power",
    "criteria": [
-    "Place an alternator",
-    "8 LV wire coils",
-    "Place a wooden post"
+    "Deliver power across eight blocks"
    ],
    "parent": "exile_frontier:first_spark/magnet",
    "after": [
@@ -8863,7 +8856,7 @@
    ],
    "stage": "/function exile_stage:first_spark/overhead",
    "commands": [
-    "# Power Across the Yard (exile_frontier:first_spark/overhead), act 3",
+    "# Across the Yard (exile_frontier:first_spark/overhead), act 3",
     "gamemode survival @s",
     "exile flag set boss/tolling_ring",
     "exile flag set boss/splinter_matriarch",
@@ -8877,8 +8870,7 @@
     "exile trial skill all 15",
     "give @s alexscaves:scarlet_magnet 1",
     "give @s createaddition:capacitor 1",
-    "give @s immersiveengineering:connector_lv 1",
-    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Power Across the Yard\"}]"
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Across the Yard\"}]"
    ]
   },
   {
@@ -8914,7 +8906,6 @@
     "advancement grant @s until exile_frontier:first_spark/spark",
     "exile trial skill all 15",
     "give @s createaddition:capacitor 1",
-    "give @s immersiveengineering:connector_lv 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"On Wheels\"}]"
    ]
   },
@@ -9249,17 +9240,17 @@
    "challenge": false,
    "exists": false,
    "hidden": false,
-   "title": "Item Vault",
-   "description": "An iron sheet, a barrel and an iron ingot make a vault. Vaults set side by side join into one store that a funnel or chute can fill.",
+   "title": "Stock a Vault",
+   "description": "Feed two kinds of goods into an item vault with a funnel or hopper. Use the stocked vault to inspect it.",
    "pillar": "store",
    "criteria": [
-    "Place an item vault"
+    "Use a vault holding two kinds of goods"
    ],
    "parent": "exile_frontier:first_spark/drawers",
    "after": [],
    "stage": "/function exile_stage:first_spark/vault",
    "commands": [
-    "# Item Vault (exile_frontier:first_spark/vault), act 3",
+    "# Stock a Vault (exile_frontier:first_spark/vault), act 3",
     "gamemode survival @s",
     "exile flag set boss/tolling_ring",
     "exile flag set boss/splinter_matriarch",
@@ -9269,7 +9260,7 @@
     "advancement grant @s only exile_frontier:first_spark/root",
     "advancement grant @s until exile_frontier:first_spark/drawers",
     "exile trial skill all 15",
-    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Item Vault\"}]"
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Stock a Vault\"}]"
    ]
   },
   {
@@ -9337,7 +9328,6 @@
     "advancement grant @s until exile_frontier:first_spark/spark",
     "exile trial skill all 15",
     "give @s createaddition:capacitor 1",
-    "give @s immersiveengineering:connector_lv 1",
     "locate biome alexscaves:magnetic_caves",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Magnetic Caves\"}]"
    ]
@@ -9411,6 +9401,7 @@
     "advancement grant @s only exile_frontier:first_spark/root",
     "advancement grant @s until exile_frontier:first_spark/wiring",
     "exile trial skill all 15",
+    "give @s immersiveengineering:wirecoil_copper 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Drive Pulley\"}]"
    ]
   },
@@ -9437,10 +9428,7 @@
     "exile_frontier:first_spark/route_spark",
     "exile_frontier:first_spark/route_wires",
     "exile_frontier:first_spark/route_bronze",
-    "exile_frontier:first_spark/route_facade",
     "exile_frontier:first_spark/route_computer",
-    "exile_frontier:first_spark/route_drawers",
-    "exile_frontier:first_spark/route_controller",
     "exile_frontier:first_spark/route_magnet",
     "exile_frontier:first_spark/route_overhead",
     "exile_frontier:first_spark/route_wheels",
@@ -9463,10 +9451,7 @@
     "advancement grant @s until exile_frontier:first_spark/route_spark",
     "advancement grant @s until exile_frontier:first_spark/route_wires",
     "advancement grant @s until exile_frontier:first_spark/route_bronze",
-    "advancement grant @s until exile_frontier:first_spark/route_facade",
     "advancement grant @s until exile_frontier:first_spark/route_computer",
-    "advancement grant @s until exile_frontier:first_spark/route_drawers",
-    "advancement grant @s until exile_frontier:first_spark/route_controller",
     "advancement grant @s until exile_frontier:first_spark/route_magnet",
     "advancement grant @s until exile_frontier:first_spark/route_overhead",
     "advancement grant @s until exile_frontier:first_spark/route_wheels",
@@ -9613,7 +9598,6 @@
     "advancement grant @s until exile_frontier:first_spark/spark",
     "exile trial skill all 15",
     "give @s createaddition:capacitor 1",
-    "give @s immersiveengineering:connector_lv 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Power Kept\"}]"
    ]
   },
@@ -9649,7 +9633,6 @@
     "advancement grant @s until exile_frontier:first_spark/spark",
     "exile trial skill all 15",
     "give @s createaddition:capacitor 1",
-    "give @s immersiveengineering:connector_lv 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Wire to Shaft\"}]"
    ]
   },
@@ -9685,7 +9668,6 @@
     "advancement grant @s until exile_frontier:first_spark/spark",
     "exile trial skill all 15",
     "give @s createaddition:capacitor 1",
-    "give @s immersiveengineering:connector_lv 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Charged by the Coil\"}]"
    ]
   },
@@ -9794,7 +9776,6 @@
     "advancement grant @s until exile_frontier:first_spark/spark",
     "exile trial skill all 15",
     "give @s createaddition:capacitor 1",
-    "give @s immersiveengineering:connector_lv 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Resonance Caught\"}]"
    ]
   },
@@ -9830,7 +9811,6 @@
     "advancement grant @s until exile_frontier:first_spark/spark",
     "exile trial skill all 15",
     "give @s createaddition:capacitor 1",
-    "give @s immersiveengineering:connector_lv 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Copied Out\"}]"
    ]
   },
@@ -10154,9 +10134,6 @@
     "advancement grant @s until exile_frontier:first_spark/overhead",
     "advancement grant @s until exile_frontier:first_spark/root",
     "exile trial skill all 15",
-    "give @s createaddition:alternator 1",
-    "give @s immersiveengineering:wirecoil_copper 8",
-    "give @s immersiveengineering:treated_post 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Line Crew\"}]"
    ]
   },
@@ -11351,7 +11328,6 @@
     "advancement grant @s until exile_frontier:first_spark/drawer_controller",
     "advancement grant @s until exile_frontier:first_spark/root",
     "exile trial skill all 15",
-    "give @s storagedrawers:controller 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Every Part in Place\"}]"
    ]
   },
@@ -11476,7 +11452,6 @@
     "advancement grant @s until exile_frontier:first_spark/vault",
     "advancement grant @s until exile_frontier:first_spark/root",
     "exile trial skill all 15",
-    "give @s create:item_vault 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Moving Stock\"}]"
    ]
   },
@@ -11668,6 +11643,41 @@
     "advancement grant @s until exile_frontier:first_spark/root",
     "exile trial skill all 15",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Greenhouse\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:first_spark/storehouse",
+   "tab": "first_spark",
+   "tabTitle": "First Spark",
+   "node": "storehouse",
+   "act": 3,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Fill the Storehouse",
+   "description": "Form a storehouse and stack two kinds of goods inside. Use its controller to check the tally.",
+   "pillar": "store",
+   "criteria": [
+    "Use a stocked storehouse controller"
+   ],
+   "parent": "exile_frontier:first_spark/spark",
+   "after": [],
+   "stage": "/function exile_stage:first_spark/storehouse",
+   "commands": [
+    "# Fill the Storehouse (exile_frontier:first_spark/storehouse), act 3",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s only exile_frontier:first_spark/root",
+    "advancement grant @s until exile_frontier:first_spark/spark",
+    "exile trial skill all 15",
+    "give @s createaddition:capacitor 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Fill the Storehouse\"}]"
    ]
   },
   {
@@ -13003,7 +13013,6 @@
     "advancement grant @s until exile_frontier:first_spark/spark",
     "exile trial skill all 22",
     "give @s createaddition:capacitor 1",
-    "give @s immersiveengineering:connector_lv 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"High voltage\"}]"
    ]
   },
@@ -20747,13 +20756,11 @@
    "challenge": true,
    "exists": false,
    "hidden": false,
-   "title": "The Wheel Turns",
-   "description": "Surround a shaft with eight planks for a water wheel. Stack a cogwheel, andesite casing and stone for a millstone. Place the wheel in flowing water and connect the millstone to its shaft.",
+   "title": "Let the Land Work",
+   "description": "Make a millstone do a full batch. A water wheel needs flowing water. A tower mill needs clear sky. Carry rotation to the stone with shafts or gears and stay within 12 blocks of it.",
    "pillar": "power",
    "criteria": [
-    "Andesite alloy",
-    "Place a water wheel",
-    "Place a millstone"
+    "Mill a batch by water or wind"
    ],
    "parent": "exile_core:landfall/alloy",
    "after": [
@@ -20763,7 +20770,7 @@
    ],
    "stage": "/function exile_stage:landfall/turning",
    "commands": [
-    "# The Wheel Turns (exile_core:landfall/turning), act 0",
+    "# Let the Land Work (exile_core:landfall/turning), act 0",
     "gamemode survival @s",
     "advancement grant @s only exile_core:landfall/root",
     "advancement grant @s until exile_core:landfall/alloy",
@@ -20776,7 +20783,7 @@
     "give @s minecraft:clay_ball 4",
     "give @s exile_core:pit_kiln 1",
     "give @s exile_core:crock 1",
-    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Wheel Turns\"}]"
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Let the Land Work\"}]"
    ]
   },
   {
@@ -20980,10 +20987,10 @@
    "exists": false,
    "hidden": false,
    "title": "Flour",
-   "description": "Put wheat into the turning millstone and take out the flour.",
+   "description": "Feed wheat into a powered millstone. Stay within 12 blocks while it grinds the grain into flour.",
    "pillar": "survive",
    "criteria": [
-    "Wheat flour"
+    "Grind wheat in a millstone"
    ],
    "parent": "exile_core:landfall/turning",
    "after": [],
@@ -20994,9 +21001,6 @@
     "advancement grant @s only exile_core:landfall/root",
     "advancement grant @s until exile_core:landfall/turning",
     "exile trial skill all 1",
-    "give @s create:andesite_alloy 1",
-    "give @s create:water_wheel 1",
-    "give @s create:millstone 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Flour\"}]"
    ]
   },
@@ -21026,9 +21030,6 @@
     "advancement grant @s only exile_core:landfall/root",
     "advancement grant @s until exile_core:landfall/turning",
     "exile trial skill all 1",
-    "give @s create:andesite_alloy 1",
-    "give @s create:water_wheel 1",
-    "give @s create:millstone 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Windmill\"}]"
    ]
   },
@@ -21209,9 +21210,6 @@
     "advancement grant @s only exile_core:landfall/root",
     "advancement grant @s until exile_core:landfall/turning",
     "exile trial skill all 1",
-    "give @s create:andesite_alloy 1",
-    "give @s create:water_wheel 1",
-    "give @s create:millstone 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Round the Corner\"}]"
    ]
   },
@@ -21241,9 +21239,6 @@
     "advancement grant @s only exile_core:landfall/root",
     "advancement grant @s until exile_core:landfall/turning",
     "exile trial skill all 1",
-    "give @s create:andesite_alloy 1",
-    "give @s create:water_wheel 1",
-    "give @s create:millstone 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"A Belt Between Shafts\"}]"
    ]
   },
@@ -22624,24 +22619,21 @@
    "exists": false,
    "hidden": false,
    "title": "Heavy in the Riffles",
-   "description": "Fit a woven panel between planks and set the box on two wooden pegs. Rock crushed copper beside water with an empty hand. Keep a handful of copper nuggets.",
+   "description": "Set a rocker box beside water. Feed it crushed ore and rock it with an empty hand until the heavy fraction comes out.",
    "pillar": "make",
    "criteria": [
-    "Place a rocker box",
-    "Hold 6 copper nuggets"
+    "Wash crushed ore in a rocker box"
    ],
-   "parent": "exile_core:landfall/quarry_spall",
+   "parent": "exile_core:landfall/awake",
    "after": [],
    "stage": "/function exile_stage:landfall/quarry_rocker",
    "commands": [
     "# Heavy in the Riffles (exile_core:landfall/quarry_rocker), act 0",
     "gamemode survival @s",
     "advancement grant @s only exile_core:landfall/root",
-    "advancement grant @s until exile_core:landfall/quarry_spall",
+    "advancement grant @s until exile_core:landfall/awake",
     "exile trial skill all 1",
-    "give @s exile_core:spalling_stone 1",
-    "give @s minecraft:raw_copper 4",
-    "give @s minecraft:gravel 1",
+    "give @s minecraft:flint 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Heavy in the Riffles\"}]"
    ]
   },
@@ -22743,8 +22735,6 @@
     "advancement grant @s until exile_core:landfall/quarry_rocker",
     "advancement grant @s until exile_core:landfall/quarry_tub",
     "exile trial skill all 1",
-    "give @s exile_core:rocker_box 1",
-    "give @s create:copper_nugget 6",
     "give @s exile_core:leaching_tub 1",
     "give @s exile_core:chemists_bench 1",
     "give @s exile_core:tannin 1",
@@ -22874,7 +22864,6 @@
     "advancement grant @s only exile_core:landfall/root",
     "advancement grant @s until exile_core:landfall/flour",
     "exile trial skill all 1",
-    "give @s create:wheat_flour 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Baked on the Coals\"}]"
    ]
   },
@@ -23037,6 +23026,36 @@
     "advancement grant @s until exile_core:landfall/root",
     "exile trial skill all 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Gravel Riddle\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:landfall/harvest",
+   "tab": "landfall",
+   "tabTitle": "Landfall",
+   "node": "harvest",
+   "act": 0,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "In Season",
+   "description": "Gather a ripe crop in its season. If the season turns before it ripens, sow a new plot to keep the garden going.",
+   "pillar": "settle",
+   "criteria": [
+    "Harvest a crop in season"
+   ],
+   "parent": "exile_core:landfall/fire",
+   "after": [],
+   "stage": "/function exile_stage:landfall/harvest",
+   "commands": [
+    "# In Season (exile_core:landfall/harvest), act 0",
+    "gamemode survival @s",
+    "advancement grant @s only exile_core:landfall/root",
+    "advancement grant @s until exile_core:landfall/fire",
+    "exile trial skill all 1",
+    "give @s exile_core:bow_drill 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"In Season\"}]"
    ]
   },
   {
@@ -24050,13 +24069,11 @@
    "challenge": true,
    "exists": false,
    "hidden": false,
-   "title": "Steam Engine",
-   "description": "Place a Fluid Tank and two Steam Engines. To run both engines, attach them to one boiler, pump in water and heat it with two Blaze Burners.",
+   "title": "Under Load",
+   "description": "Keep a steam engine driving a machine that draws stress. Stay within 12 blocks of the engine for two seconds. If it stalls, check water and heat or lighten the load.",
    "pillar": "power",
    "criteria": [
-    "Place a fluid tank",
-    "A steam engine",
-    "Place 2 steam engines"
+    "Run a steam engine under load"
    ],
    "parent": "exile_frontier:shards_and_steam/boiler",
    "after": [
@@ -24067,7 +24084,7 @@
    ],
    "stage": "/function exile_stage:shards_and_steam/steam",
    "commands": [
-    "# Steam Engine (exile_frontier:shards_and_steam/steam), act 2",
+    "# Under Load (exile_frontier:shards_and_steam/steam), act 2",
     "gamemode survival @s",
     "exile flag set boss/tolling_ring",
     "advancement grant @s from exile_core:landfall/root",
@@ -24087,7 +24104,7 @@
     "give @s create:precision_mechanism 1",
     "give @s chemlib:lead_ingot 1",
     "give @s chemlib:silver_ingot 1",
-    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Steam Engine\"}]"
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Under Load\"}]"
    ]
   },
   {
@@ -24119,9 +24136,6 @@
     "advancement grant @s only exile_frontier:shards_and_steam/root",
     "advancement grant @s until exile_frontier:shards_and_steam/steam",
     "exile trial skill all 10",
-    "give @s create:fluid_tank 1",
-    "give @s create:steam_engine 1",
-    "give @s create:steam_engine 2",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Mechanical Arm\"}]"
    ]
   },
@@ -24187,9 +24201,6 @@
     "advancement grant @s only exile_frontier:shards_and_steam/root",
     "advancement grant @s until exile_frontier:shards_and_steam/steam",
     "exile trial skill all 10",
-    "give @s create:fluid_tank 1",
-    "give @s create:steam_engine 1",
-    "give @s create:steam_engine 2",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Kinetic Battery\"}]"
    ]
   },
@@ -24655,17 +24666,17 @@
    "challenge": false,
    "exists": false,
    "hidden": false,
-   "title": "Outpost Deed",
-   "description": "4 paper round an ink sac make an Outpost Deed. A town that trusts you will bind it to a far camp and keep the camp standing while you pay its upkeep.",
+   "title": "An Outpost",
+   "description": "Earn a town’s trust and find a scribe. Use an outpost deed on the ground to bind a claim. Check its upkeep in the town ledger.",
    "pillar": "settle",
    "criteria": [
-    "An outpost deed"
+    "Bind an outpost deed"
    ],
    "parent": "exile_frontier:shards_and_steam/feast",
    "after": [],
    "stage": "/function exile_stage:shards_and_steam/deed",
    "commands": [
-    "# Outpost Deed (exile_frontier:shards_and_steam/deed), act 2",
+    "# An Outpost (exile_frontier:shards_and_steam/deed), act 2",
     "gamemode survival @s",
     "exile flag set boss/tolling_ring",
     "advancement grant @s from exile_core:landfall/root",
@@ -24674,7 +24685,7 @@
     "advancement grant @s until exile_frontier:shards_and_steam/feast",
     "exile trial skill all 10",
     "give @s farmersdelight:roast_chicken_block 1",
-    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Outpost Deed\"}]"
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"An Outpost\"}]"
    ]
   },
   {
@@ -25005,9 +25016,6 @@
     "advancement grant @s until exile_frontier:shards_and_steam/route_ranged",
     "advancement grant @s until exile_frontier:shards_and_steam/route_hearts",
     "exile trial skill all 10",
-    "give @s create:fluid_tank 1",
-    "give @s create:steam_engine 1",
-    "give @s create:steam_engine 2",
     "exile boss splinter_matriarch trial",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Splinter Matriarch\"}]"
    ]
@@ -25141,9 +25149,6 @@
     "advancement grant @s only exile_frontier:shards_and_steam/root",
     "advancement grant @s until exile_frontier:shards_and_steam/steam",
     "exile trial skill all 10",
-    "give @s create:fluid_tank 1",
-    "give @s create:steam_engine 1",
-    "give @s create:steam_engine 2",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"A Call Across the Yard\"}]"
    ]
   },
@@ -25383,9 +25388,6 @@
     "advancement grant @s until exile_frontier:shards_and_steam/root",
     "advancement grant @s until exile_frontier:shards_and_steam/steam",
     "exile trial skill all 10",
-    "give @s create:fluid_tank 1",
-    "give @s create:steam_engine 1",
-    "give @s create:steam_engine 2",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Read the Shaft\"}]"
    ]
   },
@@ -29997,9 +29999,6 @@
     "advancement grant @s only exile_frontier:tolling_ring/root",
     "advancement grant @s until exile_core:landfall/turning",
     "exile trial skill all 5",
-    "give @s create:andesite_alloy 1",
-    "give @s create:water_wheel 1",
-    "give @s create:millstone 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Mechanical Press\"}]"
    ]
   },
@@ -30047,13 +30046,11 @@
    "challenge": true,
    "exists": false,
    "hidden": false,
-   "title": "Brass",
-   "description": "Place a Blaze Burner under a basin and a Mechanical Mixer above it. Feed the burner coal. Mix two copper ingots and one zinc ingot to get three brass ingots. Mine zinc between Y −16 and 64.",
+   "title": "Hot Brass",
+   "description": "Mix two copper ingots and one zinc ingot in a heated basin. Keep the mixer turning and stay within 12 blocks of the basin until the brass comes out.",
    "pillar": "make",
    "criteria": [
-    "Place a blaze burner",
-    "Place a mechanical mixer",
-    "A brass ingot"
+    "Mix a batch of brass"
    ],
    "parent": "exile_frontier:tolling_ring/press",
    "after": [
@@ -30061,7 +30058,7 @@
    ],
    "stage": "/function exile_stage:tolling_ring/brass",
    "commands": [
-    "# Brass (exile_frontier:tolling_ring/brass), act 1",
+    "# Hot Brass (exile_frontier:tolling_ring/brass), act 1",
     "gamemode survival @s",
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s only exile_frontier:tolling_ring/root",
@@ -30069,7 +30066,7 @@
     "advancement grant @s until exile_frontier:tolling_ring/route_zinc",
     "exile trial skill all 5",
     "give @s create:mechanical_press 1",
-    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Brass\"}]"
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Hot Brass\"}]"
    ]
   },
   {
@@ -30131,9 +30128,6 @@
     "advancement grant @s only exile_frontier:tolling_ring/root",
     "advancement grant @s until exile_frontier:tolling_ring/brass",
     "exile trial skill all 5",
-    "give @s create:blaze_burner 1",
-    "give @s create:mechanical_mixer 1",
-    "give @s create:brass_ingot 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Copper Wire\"}]"
    ]
   },
@@ -30273,11 +30267,11 @@
    "challenge": false,
    "exists": false,
    "hidden": false,
-   "title": "Supply Cart",
-   "description": "Make 2 wheels (8 sticks round a plank), then put 3 planks, a chest, 2 string, an iron ingot and the wheels together. Hitch it to a horse to haul loads.",
+   "title": "Freight",
+   "description": "Carry goods 16 blocks from where you started. Push a loaded wheelbarrow, pull a cart or ride the animal drawing it. Keep the load aboard until you arrive.",
    "pillar": "move",
    "criteria": [
-    "A supply cart"
+    "Move a loaded cart 16 blocks"
    ],
    "parent": "exile_frontier:tolling_ring/root",
    "after": [
@@ -30285,16 +30279,13 @@
    ],
    "stage": "/function exile_stage:tolling_ring/cart",
    "commands": [
-    "# Supply Cart (exile_frontier:tolling_ring/cart), act 1",
+    "# Freight (exile_frontier:tolling_ring/cart), act 1",
     "gamemode survival @s",
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s only exile_frontier:tolling_ring/root",
     "advancement grant @s until exile_core:landfall/turning",
     "exile trial skill all 5",
-    "give @s create:andesite_alloy 1",
-    "give @s create:water_wheel 1",
-    "give @s create:millstone 1",
-    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Supply Cart\"}]"
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Freight\"}]"
    ]
   },
   {
@@ -30338,11 +30329,11 @@
    "challenge": false,
    "exists": false,
    "hidden": false,
-   "title": "Horsepower",
-   "description": "Place a Horse Crank. Put a fence above a cogwheel, cordage on each side of the cogwheel and an iron ingot between two stone blocks below. Leash a horse to the crank to turn a shaft.",
+   "title": "Horse Power",
+   "description": "Leash a horse to a horse crank. Run a shaft to a millstone and stay within 12 blocks of the stone while the horse grinds a batch.",
    "pillar": "power",
    "criteria": [
-    "Place a horse crank"
+    "Mill a batch with horse power"
    ],
    "parent": "exile_frontier:tolling_ring/press",
    "after": [
@@ -30350,7 +30341,7 @@
    ],
    "stage": "/function exile_stage:tolling_ring/horse_crank",
    "commands": [
-    "# Horsepower (exile_frontier:tolling_ring/horse_crank), act 1",
+    "# Horse Power (exile_frontier:tolling_ring/horse_crank), act 1",
     "gamemode survival @s",
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s only exile_frontier:tolling_ring/root",
@@ -30358,10 +30349,7 @@
     "advancement grant @s until exile_core:landfall/turning",
     "exile trial skill all 5",
     "give @s create:mechanical_press 1",
-    "give @s create:andesite_alloy 1",
-    "give @s create:water_wheel 1",
-    "give @s create:millstone 1",
-    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Horsepower\"}]"
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Horse Power\"}]"
    ]
   },
   {
@@ -30667,9 +30655,6 @@
     "advancement grant @s only exile_frontier:tolling_ring/root",
     "advancement grant @s until exile_core:landfall/turning",
     "exile trial skill all 5",
-    "give @s create:andesite_alloy 1",
-    "give @s create:water_wheel 1",
-    "give @s create:millstone 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Underground\"}]"
    ]
   },
@@ -31462,9 +31447,6 @@
     "advancement grant @s until exile_frontier:tolling_ring/brass",
     "advancement grant @s until exile_frontier:tolling_ring/root",
     "exile trial skill all 5",
-    "give @s create:blaze_burner 1",
-    "give @s create:mechanical_mixer 1",
-    "give @s create:brass_ingot 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Quarry Hoist\"}]"
    ]
   },
@@ -37643,16 +37625,19 @@
    },
    {
     "id": "sow",
-    "title": "Plant crops",
+    "title": "Start a garden or reap a harvest",
     "ways": [
      {
       "ref": "landfall/sown"
      },
      {
       "ref": "fields/sow"
+     },
+     {
+      "ref": "landfall/harvest"
      }
     ],
-    "description": "Fit a hoe blade to a handle for a kama. Till soil near water and plant four crops. Plant eight to earn the Fields milestone as well.",
+    "description": "Plant four crops in tilled soil near water, or harvest a ripe crop in season. A kama tills the soil.",
     "icon": "minecraft:beetroot",
     "needs": [
      "0/first_tool"
@@ -37692,16 +37677,19 @@
    },
    {
     "id": "find_copper",
-    "title": "Find copper",
+    "title": "Read the ground",
     "ways": [
      {
       "ref": "landfall/samples"
      },
      {
       "ref": "mining/copper"
+     },
+     {
+      "ref": "landfall/quarry_rocker"
      }
     ],
-    "description": "Look for green flecks in loose stones. Pick up a copper sample, or dig into the vein below with a stone pick and collect eight raw copper.",
+    "description": "Follow a loose copper sample, dig up eight raw copper or wash crushed ore in a rocker box beside water. You will need copper for your first casting.",
     "icon": "minecraft:raw_copper",
     "needs": [
      "0/first_tool"
@@ -37780,13 +37768,17 @@
    },
    {
     "id": "wheel",
-    "title": "The Wheel Turns (signature)",
+    "title": "Power a mill (signature)",
     "ways": [
      {
       "ref": "landfall/turning"
      }
     ],
     "icon": "create:shaft",
+    "lock_items": [
+     "create:water_wheel|create:large_water_wheel",
+     "create:millstone"
+    ],
     "needs": [
      "0/alloy",
      "0/inlay"
@@ -37798,7 +37790,7 @@
    },
    {
     "id": "flour",
-    "title": "Mill flour or form a windmill",
+    "title": "Mill flour or raise a tower mill",
     "ways": [
      {
       "ref": "landfall/flour"
@@ -37807,7 +37799,7 @@
       "ref": "landfall/windmill"
      }
     ],
-    "description": "Feed wheat into your spinning millstone and collect the flour. You can also finish Landfall by building a tower mill and striking its timber cap with a hammer.",
+    "description": "Grind wheat in a powered millstone or form a tower mill with a hammer. Either way, the millstone must finish a batch on wind or water power.",
     "icon": "create:sail_frame",
     "needs": [
      "0/wheel",
@@ -37985,13 +37977,17 @@
    },
    {
     "id": "brass",
-    "title": "Brass (signature)",
+    "title": "Mix brass (signature)",
     "ways": [
      {
       "ref": "tolling_ring/brass"
      }
     ],
     "icon": "create:brass_casing",
+    "lock_items": [
+     "create:blaze_burner",
+     "create:mechanical_mixer"
+    ],
     "needs": [
      "1/zinc",
      "1/press"
@@ -38049,7 +38045,7 @@
    },
    {
     "id": "road",
-    "title": "Build a supply cart or a horse crank",
+    "title": "Move a load or drive a mill",
     "ways": [
      {
       "ref": "tolling_ring/cart"
@@ -38059,7 +38055,7 @@
      }
     ],
     "lock": false,
-    "description": "Make two wheels by surrounding planks with sticks and build a supply cart, or place a horse crank and leash a horse to it for shaft power.",
+    "description": "Haul goods 16 blocks by barrow or cart. For a fixed workshop, hitch a horse to a crank and let it drive a millstone through a batch.",
     "icon": "astikorcartsredux:wheel",
     "needs": [
      "1/anvil"
@@ -38067,16 +38063,16 @@
    },
    {
     "id": "market",
-    "title": "Trade in town",
+    "title": "Meet a town’s needs",
     "ways": [
      {
       "ref": "tolling_ring/market"
      },
      {
-      "ref": "commons/town"
+      "ref": "commons/calling"
      }
     ],
-    "description": "Trade with a shopkeeper in town. A trade with a townsperson also counts if you collect a garnet bead. Save beads for your next purchase.",
+    "description": "Trade with a shopkeeper or fill an ask from the reeve’s board before its deadline.",
     "icon": "exile_commons:shop_counter",
     "needs": [
      "1/road"
@@ -38297,13 +38293,16 @@
    },
    {
     "id": "steam",
-    "title": "Steam engine (signature)",
+    "title": "Drive a machine with steam (signature)",
     "ways": [
      {
       "ref": "shards_and_steam/steam"
      }
     ],
     "icon": "create:flywheel",
+    "lock_items": [
+     "create:steam_engine"
+    ],
     "needs": [
      "2/boiler",
      "2/precision"
@@ -38516,7 +38515,7 @@
    },
    {
     "id": "feast",
-    "title": "Share a feast or secure an outpost deed",
+    "title": "Feed a gathering or found an outpost",
     "ways": [
      {
       "ref": "shards_and_steam/feast"
@@ -38525,7 +38524,7 @@
       "ref": "shards_and_steam/deed"
      }
     ],
-    "description": "Set out a feast such as roast chicken or stuffed pumpkin. To found an outpost instead, surround an ink sac with four sheets of paper for a deed.",
+    "description": "Set out a whole feast, such as a stuffed pumpkin. Or earn a town’s trust and bind an outpost deed with a scribe’s backing. The claim carries upkeep.",
     "icon": "farmersdelight:roast_chicken",
     "needs": [
      "1/market"
@@ -38609,9 +38608,6 @@
     "needs": [
      "3/core",
      "2/alloys"
-    ],
-    "locks": [
-     "immersiveengineering:connector_lv"
     ]
    },
    {
@@ -38634,7 +38630,7 @@
    },
    {
     "id": "wires",
-    "title": "Energy wires",
+    "title": "Choose a line",
     "ways": [
      {
       "ref": "first_spark/wiring"
@@ -38681,6 +38677,10 @@
      }
     ],
     "icon": "immersiveengineering:connector_mv",
+    "lock_items": [
+     "createaddition:alternator",
+     "immersiveengineering:treated_post"
+    ],
     "needs": [
      "3/wires",
      "3/magnet",
@@ -38692,71 +38692,23 @@
     ]
    },
    {
-    "id": "generator",
-    "title": "Burn plant oil for power",
-    "ways": [
-     {
-      "ref": "first_spark/diesel"
-     }
-    ],
-    "icon": "createdieselgenerators:canister",
-    "needs": [
-     "3/wires"
-    ],
-    "locks": [
-     "createdieselgenerators:burner"
-    ]
-   },
-   {
-    "id": "facade",
-    "title": "Conduit facade",
-    "ways": [
-     {
-      "ref": "first_spark/facade"
-     }
-    ],
-    "icon": "exile_core:conduit_binder",
-    "needs": [
-     "3/wires"
-    ]
-   },
-   {
-    "id": "drawers",
-    "title": "Drawers",
-    "ways": [
-     {
-      "ref": "first_spark/drawers"
-     }
-    ],
-    "icon": "storagedrawers:keyring",
-    "needs": [
-     "2/crafter"
-    ]
-   },
-   {
-    "id": "controller",
-    "title": "Drawer controller",
+    "id": "vault",
+    "title": "Stock a warehouse",
     "ways": [
      {
       "ref": "first_spark/drawer_controller"
-     }
-    ],
-    "icon": "storagedrawers:balance_fill_upgrade",
-    "needs": [
-     "3/drawers"
-    ]
-   },
-   {
-    "id": "vault",
-    "title": "Item vault",
-    "ways": [
+     },
      {
       "ref": "first_spark/vault"
+     },
+     {
+      "ref": "first_spark/storehouse"
      }
     ],
     "icon": "create:brass_funnel",
+    "description": "Put two kinds of goods into one storage system. Use a drawer controller, an item vault or a formed storehouse controller while the goods are inside.",
     "needs": [
-     "3/controller"
+     "2/crafter"
     ]
    },
    {
@@ -39014,7 +38966,7 @@
     "icon": "exile_core:factory_wall",
     "needs": [
      "4/obsidian",
-     "3/facade"
+     "3/overhead"
     ]
    },
    {

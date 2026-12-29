@@ -21,7 +21,8 @@
       "conditions": {
         "advancements": [
           "exile_core:landfall/sown",
-          "exile_core:fields/sow"
+          "exile_core:fields/sow",
+          "exile_core:landfall/harvest"
         ],
         "any": true
       }

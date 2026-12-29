@@ -159,7 +159,11 @@ def main(argv):
     for p in found:
         print("PROBLEM", p)
     text = page(tabs)
-    stale = not os.path.exists(PAGE) or open(PAGE, encoding="utf-8").read() != text
+    # The prospecting reference below the generated tables is maintained by hand.
+    current = open(PAGE, encoding="utf-8").read() if os.path.exists(PAGE) else ""
+    _, marker, notes = current.partition("\n## The ore-cue ladder")
+    text += marker + notes
+    stale = current != text
     if "--check" in argv:
         if stale:
             print(f"stale: {os.path.relpath(PAGE, ROOT)} (run tools/advancements/signatures.py)")

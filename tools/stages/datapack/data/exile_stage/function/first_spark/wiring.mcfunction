@@ -1,4 +1,4 @@
-# Energy Wires (exile_frontier:first_spark/wiring), act 3
+# Choose a Line (exile_frontier:first_spark/wiring), act 3
 gamemode survival @s
 exile flag set boss/tolling_ring
 exile flag set boss/splinter_matriarch
@@ -9,5 +9,4 @@ advancement grant @s only exile_frontier:first_spark/root
 advancement grant @s until exile_frontier:first_spark/spark
 exile trial skill all 15
 give @s createaddition:capacitor 1
-give @s immersiveengineering:connector_lv 1
-tellraw @s [{"text":"Staged: ","color":"gold"},{"text":"Energy Wires"}]
+tellraw @s [{"text":"Staged: ","color":"gold"},{"text":"Choose a Line"}]

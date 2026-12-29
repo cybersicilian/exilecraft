@@ -21,7 +21,8 @@
       "conditions": {
         "advancements": [
           "exile_core:landfall/samples",
-          "exile_core:mining/copper"
+          "exile_core:mining/copper",
+          "exile_core:landfall/quarry_rocker"
         ],
         "any": true
       }

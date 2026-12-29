@@ -86,6 +86,7 @@ public final class ProgressTriggers {
         bus.addListener((PlayerTickEvent.Post e) -> {
             if (e.getEntity() instanceof ServerPlayer p && p.tickCount % POLL == 7) read(p);
         });
+        bus.addListener(Warehouse::inspect);
         bus.addListener(ProgressTriggers::onDeath);
         bus.addListener(ProgressTriggers::onEarned);
     }

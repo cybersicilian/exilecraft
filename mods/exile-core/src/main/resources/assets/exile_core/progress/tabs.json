@@ -87,7 +87,9 @@
       "exile_core:landfall/flour",
       "exile_core:landfall/windmill",
       "exile_core:landfall/dressed",
-      "exile_core:landfall/samples"
+      "exile_core:landfall/samples",
+      "exile_core:landfall/quarry_rocker",
+      "exile_core:landfall/harvest"
     ]
   },
   {
@@ -273,10 +275,6 @@
       "exile_frontier:first_spark/route_magnetic",
       "exile_frontier:first_spark/route_magnet",
       "exile_frontier:first_spark/route_overhead",
-      "exile_frontier:first_spark/route_generator",
-      "exile_frontier:first_spark/route_facade",
-      "exile_frontier:first_spark/route_drawers",
-      "exile_frontier:first_spark/route_controller",
       "exile_frontier:first_spark/route_vault",
       "exile_frontier:first_spark/route_computer",
       "exile_frontier:first_spark/route_logic",
@@ -296,17 +294,12 @@
       "exile_frontier:first_spark/splinter_core",
       "exile_frontier:first_spark/spark",
       "exile_frontier:first_spark/wiring",
-      "exile_frontier:first_spark/diesel",
-      "exile_frontier:first_spark/facade",
       "exile_frontier:first_spark/computer",
-      "exile_frontier:first_spark/drawers",
-      "exile_frontier:first_spark/drawer_controller",
       "exile_frontier:first_spark/overhead",
       "exile_frontier:first_spark/wheels",
       "exile_frontier:first_spark/cannon",
       "exile_frontier:first_spark/magnet",
       "exile_frontier:first_spark/machine_kitchen",
-      "exile_frontier:first_spark/vault",
       "exile_frontier:first_spark/magnetic",
       "exile_frontier:first_spark/mossback",
       "exile_frontier:first_spark/shrine",
@@ -317,10 +310,6 @@
       "exile_frontier:first_spark/route_magnetic",
       "exile_frontier:first_spark/route_magnet",
       "exile_frontier:first_spark/route_overhead",
-      "exile_frontier:first_spark/route_generator",
-      "exile_frontier:first_spark/route_facade",
-      "exile_frontier:first_spark/route_drawers",
-      "exile_frontier:first_spark/route_controller",
       "exile_frontier:first_spark/route_vault",
       "exile_frontier:first_spark/route_computer",
       "exile_frontier:first_spark/route_logic",
@@ -337,9 +326,12 @@
     ],
     "choices": [
       "exile_frontier:first_spark/bronze",
+      "exile_frontier:first_spark/drawer_controller",
       "exile_frontier:first_spark/frozen_sea",
       "exile_frontier:first_spark/novice",
-      "exile_frontier:first_spark/monument"
+      "exile_frontier:first_spark/vault",
+      "exile_frontier:first_spark/monument",
+      "exile_frontier:first_spark/storehouse"
     ]
   },
   {
@@ -961,7 +953,7 @@
       "exile_commons:commons/rail_town"
     ],
     "choices": [
-      "exile_commons:commons/town"
+      "exile_commons:commons/calling"
     ]
   },
   {

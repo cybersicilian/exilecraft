@@ -9,5 +9,4 @@ advancement grant @s only exile_frontier:first_spark/root
 advancement grant @s until exile_frontier:first_spark/spark
 exile trial skill all 15
 give @s createaddition:capacitor 1
-give @s immersiveengineering:connector_lv 1
 tellraw @s [{"text":"Staged: ","color":"gold"},{"text":"Charged by the Coil"}]

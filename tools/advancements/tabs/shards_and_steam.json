@@ -3,13 +3,13 @@
   "mod": "exile_frontier",
   "act": 2,
   "title": "Shards and Steam",
-  "description": "Build a twin-engine boiler, take a cave expedition and defend a settlement. The third natural Discord Heart broken across the world calls the Splinter Matriarch.",
+  "description": "Put steam to work, explore the caves and defend a settlement. Breaking the third natural Discord Heart calls the Splinter Matriarch.",
   "icon": "minecraft:amethyst_cluster",
   "background": "exile_core:textures/gui/advancements/backgrounds/shards_and_steam.png",
   "signature": {
     "node": "steam",
     "type": "balancing",
-    "challenge": "A boiler runs at the lowest of its size, its water and its heat: two engines turn only when tanks, pumps and burners are matched.",
+    "challenge": "Balance tank size, heat and water against the load on the shaft. A small boiler can run a light workshop.",
     "keystones": [
       "create:steam_engine"
     ]
@@ -75,33 +75,26 @@
       ],
       "frame": "challenge",
       "icon": "create:steam_engine",
-      "title": "Steam Engine",
-      "description": "Place a Fluid Tank and two Steam Engines. To run both engines, attach them to one boiler, pump in water and heat it with two Blaze Burners.",
+      "title": "Under Load",
+      "description": "Keep a steam engine driving a machine that draws stress. Stay within 12 blocks of the engine for two seconds. If it stalls, check water and heat or lighten the load.",
       "criteria": [
         {
           "kind": "hint",
-          "trigger": "place",
-          "match": "create:fluid_tank",
-          "say": "Place a fluid tank"
-        },
-        {
-          "kind": "have",
-          "match": "create:steam_engine",
-          "say": "A steam engine"
-        },
-        {
-          "kind": "hint",
-          "trigger": "place",
-          "match": "create:steam_engine",
-          "say": "Place 2 steam engines",
-          "count": 2
+          "trigger": "exile_core:work",
+          "match": "steam",
+          "say": "Run a steam engine under load"
         }
       ],
       "flags": [
         "steam"
       ],
       "parent": "boiler",
-      "required": true
+      "required": true,
+      "recipe_items": [
+        "create:steam_engine",
+        "create:fluid_tank",
+        "create:mechanical_pump"
+      ]
     },
     "arm": {
       "pillar": "store",
@@ -415,14 +408,18 @@
       "parent": "feast",
       "required": false,
       "icon": "exile_commons:outpost_deed",
-      "title": "Outpost Deed",
-      "description": "4 paper round an ink sac make an Outpost Deed. A town that trusts you will bind it to a far camp and keep the camp standing while you pay its upkeep.",
+      "title": "An Outpost",
+      "description": "Earn a town’s trust and find a scribe. Use an outpost deed on the ground to bind a claim. Check its upkeep in the town ledger.",
       "criteria": [
         {
-          "kind": "have",
-          "match": "exile_commons:outpost_deed",
-          "say": "An outpost deed"
+          "kind": "hint",
+          "trigger": "exile_core:work",
+          "match": "outpost",
+          "say": "Bind an outpost deed"
         }
+      ],
+      "recipe_items": [
+        "exile_commons:outpost_deed"
       ]
     },
     "quicksilver": {
@@ -2137,6 +2134,27 @@
         }
       ]
     },
+    "frame_fish_weir": {
+      "pillar": "survive",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:oak_fence",
+      "title": "Fish Weir",
+      "description": "Set a V of stakes in a river with the basket downstream to catch fish for the curing chamber. Assemble the plan and strike the frame with a hammer.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:formed",
+          "match": "exile_core:fish_weir",
+          "say": "Form the Fish Weir"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:oak_fence"
+      ]
+    },
     "route_bellbronze": {
       "pillar": "fight",
       "required": true,
@@ -2253,14 +2271,14 @@
       "pillar": "power",
       "required": true,
       "icon": "create:flywheel",
-      "title": "Steam engine",
+      "title": "Drive a machine with steam",
       "frame": "challenge",
-      "description": "Place a Fluid Tank and two Steam Engines. To run both engines, attach them to one boiler, pump in water and heat it with two Blaze Burners.",
+      "description": "Keep a steam engine driving a machine that draws stress. Stay within 12 blocks of the engine for two seconds. If it stalls, check water and heat or lighten the load.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:shards_and_steam/steam",
-          "say": "Steam Engine"
+          "say": "Under Load"
         }
       ],
       "parent": "route_boiler",
@@ -2512,14 +2530,14 @@
       "pillar": "survive",
       "required": true,
       "icon": "farmersdelight:roast_chicken",
-      "title": "Share a feast or secure an outpost deed",
+      "title": "Feed a gathering or found an outpost",
       "frame": "task",
-      "description": "Set out a feast such as roast chicken or stuffed pumpkin. To found an outpost instead, surround an ink sac with four sheets of paper for a deed.",
+      "description": "Set out a whole feast, such as a stuffed pumpkin. Or earn a town’s trust and bind an outpost deed with a scribe’s backing. The claim carries upkeep.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:shards_and_steam/feast|exile_frontier:shards_and_steam/deed",
-          "say": "Choose one: A Feast / Outpost Deed"
+          "say": "Choose one: A Feast / An Outpost"
         }
       ],
       "after": [
@@ -2604,27 +2622,6 @@
       "after": [
         "route_hearts",
         "route_steam"
-      ]
-    },
-    "frame_fish_weir": {
-      "pillar": "survive",
-      "required": false,
-      "after": [
-        "root"
-      ],
-      "icon": "minecraft:oak_fence",
-      "title": "Fish Weir",
-      "description": "Set a V of stakes in a river with the basket downstream to catch fish for the curing chamber. Assemble the plan and strike the frame with a hammer.",
-      "criteria": [
-        {
-          "kind": "hint",
-          "trigger": "exile_core:formed",
-          "match": "exile_core:fish_weir",
-          "say": "Form the Fish Weir"
-        }
-      ],
-      "recipe_items": [
-        "minecraft:oak_fence"
       ]
     }
   }

@@ -3,13 +3,13 @@
   "mod": "exile_frontier",
   "act": 3,
   "title": "First Spark",
-  "description": "Make electricity and string it between buildings, store in drawers and vaults, cook by machine, write your own spells, and hunt among the wrecks of the Ice Maze.",
+  "description": "Carry electricity across the yard, stock a warehouse, cook by machine, write spells and hunt among the wrecks of the Ice Maze.",
   "icon": "minecraft:lightning_rod",
   "background": "exile_core:textures/gui/advancements/backgrounds/first_spark.png",
   "signature": {
     "node": "overhead",
     "type": "transmission",
-    "challenge": "Power leaves the building it is made in: an alternator turns rotation into current, and wire on posts carries it to another building.",
+    "challenge": "Get power to a receiver eight blocks away. Choose a clear span for an overhead line or route insulated wire through the build.",
     "keystones": [
       "createaddition:alternator",
       "immersiveengineering:connector_lv",
@@ -43,18 +43,12 @@
       "frame": "goal",
       "icon": "createaddition:capacitor",
       "title": "First Spark",
-      "description": "Make a Capacitor (a copper sheet, a zinc sheet, paper and a signal torch) and place an LV Wire Connector (a copper ingot and 4 terracotta, at the Workbench).",
+      "description": "Make a capacitor with a copper sheet, a zinc sheet, paper and a signal torch.",
       "criteria": [
         {
           "kind": "have",
           "match": "createaddition:capacitor",
           "say": "A capacitor"
-        },
-        {
-          "kind": "hint",
-          "trigger": "place",
-          "match": "immersiveengineering:connector_lv",
-          "say": "Place an LV wire connector"
         }
       ],
       "flags": [
@@ -66,17 +60,21 @@
       "pillar": "power",
       "parent": "spark",
       "icon": "exile_core:red_wire",
-      "title": "Energy Wires",
-      "description": "Collect 16 energy wires. Make two batches of eight. Each batch uses five conduit binder, two copper wires, a dye and a lead plate. Smelt a mixture of clay, gravel and sand to make binder.",
+      "title": "Choose a Line",
+      "description": "Choose LV wire coils for an overhead line or coloured energy wire for a conduit run.",
       "criteria": [
         {
           "kind": "have",
-          "match": "#exile_core:energy_wires",
-          "count": 16,
-          "say": "16 energy wires"
+          "match": "immersiveengineering:wirecoil_copper|#exile_core:energy_wires",
+          "say": "Choose LV coils or energy wire"
         }
       ],
-      "required": false
+      "required": false,
+      "recipe_items": [
+        "immersiveengineering:connector_lv",
+        "immersiveengineering:wirecoil_copper",
+        "exile_core:red_wire"
+      ]
     },
     "diesel": {
       "pillar": "power",
@@ -172,45 +170,37 @@
     },
     "drawer_controller": {
       "pillar": "store",
-      "parent": "drawers",
+      "parent": "spark",
       "frame": "goal",
       "icon": "storagedrawers:controller",
-      "title": "Drawer Controller",
-      "description": "Place a Drawer Controller beside your drawers to sort items into them. Craft it at the Workbench with six stone, two brass ingots, a drawer, a precision mechanism and two resonium dust.",
+      "title": "Sort the Stock",
+      "description": "Connect drawers to a drawer controller. Fill them with two kinds of goods and use the controller.",
       "criteria": [
         {
           "kind": "hint",
-          "trigger": "place",
-          "match": "storagedrawers:controller",
-          "say": "Place a drawer controller"
+          "trigger": "exile_core:work",
+          "match": "drawers",
+          "say": "Use a controller with two goods stored"
         }
       ],
-      "required": false
+      "required": false,
+      "recipe_items": [
+        "storagedrawers:controller",
+        "storagedrawers:oak_full_drawers_1"
+      ]
     },
     "overhead": {
       "pillar": "power",
       "parent": "magnet",
       "icon": "immersiveengineering:wirecoil_copper",
-      "title": "Power Across the Yard",
-      "description": "Build an alternator with neodymium magnets, copper spools and graphite. Place it on a powered shaft. Set a treated post and run eight LV wire coils across the yard.",
+      "title": "Across the Yard",
+      "description": "Send power to a receiver at least eight blocks away. Use LV connectors and wire coils or set coloured wire to extract and insert. Stand within 12 blocks of either end while power flows.",
       "criteria": [
         {
           "kind": "hint",
-          "trigger": "place",
-          "match": "createaddition:alternator",
-          "say": "Place an alternator"
-        },
-        {
-          "kind": "have",
-          "match": "immersiveengineering:wirecoil_copper",
-          "count": 8,
-          "say": "8 LV wire coils"
-        },
-        {
-          "kind": "hint",
-          "trigger": "place",
-          "match": "immersiveengineering:treated_post",
-          "say": "Place a wooden post"
+          "trigger": "exile_core:work",
+          "match": "transmit",
+          "say": "Deliver power across eight blocks"
         }
       ],
       "frame": "challenge",
@@ -218,7 +208,13 @@
         "spark",
         "magnet"
       ],
-      "required": true
+      "required": true,
+      "recipe_items": [
+        "createaddition:alternator",
+        "immersiveengineering:connector_lv",
+        "immersiveengineering:wirecoil_copper",
+        "exile_core:red_wire"
+      ]
     },
     "wheels": {
       "pillar": "move",
@@ -409,17 +405,21 @@
       "pillar": "store",
       "parent": "drawers",
       "icon": "create:item_vault",
-      "title": "Item Vault",
-      "description": "An iron sheet, a barrel and an iron ingot make a vault. Vaults set side by side join into one store that a funnel or chute can fill.",
+      "title": "Stock a Vault",
+      "description": "Feed two kinds of goods into an item vault with a funnel or hopper. Use the stocked vault to inspect it.",
       "criteria": [
         {
           "kind": "hint",
-          "trigger": "place",
-          "match": "create:item_vault",
-          "say": "Place an item vault"
+          "trigger": "exile_core:work",
+          "match": "vault",
+          "say": "Use a vault holding two kinds of goods"
         }
       ],
-      "required": false
+      "required": false,
+      "recipe_items": [
+        "create:item_vault",
+        "create:andesite_funnel"
+      ]
     },
     "jungle_temple": {
       "pillar": "explore",
@@ -509,10 +509,7 @@
         "route_spark",
         "route_wires",
         "route_bronze",
-        "route_facade",
         "route_computer",
-        "route_drawers",
-        "route_controller",
         "route_magnet",
         "route_overhead",
         "route_wheels",
@@ -2071,6 +2068,25 @@
         "minecraft:glass"
       ]
     },
+    "storehouse": {
+      "pillar": "store",
+      "parent": "spark",
+      "required": false,
+      "icon": "exile_core:storehouse_rack",
+      "title": "Fill the Storehouse",
+      "description": "Form a storehouse and stack two kinds of goods inside. Use its controller to check the tally.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:work",
+          "match": "storehouse",
+          "say": "Use a stocked storehouse controller"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:storehouse_rack"
+      ]
+    },
     "route_core": {
       "pillar": "fight",
       "required": true,
@@ -2095,7 +2111,7 @@
       "icon": "createaddition:alternator",
       "title": "First spark",
       "frame": "task",
-      "description": "Make a Capacitor (a copper sheet, a zinc sheet, paper and a signal torch) and place an LV Wire Connector (a copper ingot and 4 terracotta, at the Workbench).",
+      "description": "Make a capacitor with a copper sheet, a zinc sheet, paper and a signal torch.",
       "criteria": [
         {
           "kind": "advancement",
@@ -2131,14 +2147,14 @@
       "pillar": "power",
       "required": true,
       "icon": "exile_core:breaker",
-      "title": "Energy wires",
+      "title": "Choose a line",
       "frame": "task",
-      "description": "Collect 16 energy wires. Make two batches of eight. Each batch uses five conduit binder, two copper wires, a dye and a lead plate. Smelt a mixture of clay, gravel and sand to make binder.",
+      "description": "Choose LV wire coils for an overhead line or coloured energy wire for a conduit run.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:first_spark/wiring",
-          "say": "Energy Wires"
+          "say": "Choose a Line"
         }
       ],
       "parent": "route_spark",
@@ -2184,12 +2200,12 @@
       "icon": "immersiveengineering:connector_mv",
       "title": "Power across the yard",
       "frame": "challenge",
-      "description": "Build an alternator with neodymium magnets, copper spools and graphite. Place it on a powered shaft. Set a treated post and run eight LV wire coils across the yard.",
+      "description": "Send power to a receiver at least eight blocks away. Use LV connectors and wire coils or set coloured wire to extract and insert. Stand within 12 blocks of either end while power flows.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:first_spark/overhead",
-          "say": "Power Across the Yard"
+          "say": "Across the Yard"
         }
       ],
       "parent": "route_wires",
@@ -2198,87 +2214,26 @@
         "exile_frontier:shards_and_steam/route_steam"
       ]
     },
-    "route_generator": {
-      "pillar": "power",
-      "required": true,
-      "icon": "createdieselgenerators:canister",
-      "title": "Burn plant oil for power",
-      "frame": "task",
-      "description": "Place a Burner and fill a bucket with plant oil. Press ten seeds in a basin for 100 mB of oil each. Craft the Burner at the Workbench.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:first_spark/diesel",
-          "say": "Plant Oil Burner"
-        }
-      ],
-      "parent": "route_wires"
-    },
-    "route_facade": {
-      "pillar": "build",
-      "required": true,
-      "icon": "exile_core:conduit_binder",
-      "title": "Conduit facade",
-      "frame": "task",
-      "description": "8 conduit binder in a ring make a facade. It hides a wire run in the wall behind the look of a block.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:first_spark/facade",
-          "say": "Conduit Facade"
-        }
-      ],
-      "parent": "route_wires"
-    },
-    "route_drawers": {
+    "route_vault": {
       "pillar": "store",
       "required": true,
-      "icon": "storagedrawers:keyring",
-      "title": "Drawers",
+      "icon": "create:brass_funnel",
+      "title": "Stock a warehouse",
       "frame": "task",
-      "description": "Mill Starglass into resonium dust. Combine the dust with a chest and seven planks for a drawer. Keep more dust for the controller.",
+      "requires": [
+        "storagedrawers"
+      ],
+      "description": "Put two kinds of goods into one storage system. Use a drawer controller, an item vault or a formed storehouse controller while the goods are inside.",
       "criteria": [
         {
           "kind": "advancement",
-          "match": "exile_frontier:first_spark/drawers",
-          "say": "Drawers"
+          "match": "exile_frontier:first_spark/drawer_controller|exile_frontier:first_spark/vault|exile_frontier:first_spark/storehouse",
+          "say": "Choose one: Sort the Stock / Stock a Va…"
         }
       ],
       "after": [
         "exile_frontier:shards_and_steam/route_crafter"
       ]
-    },
-    "route_controller": {
-      "pillar": "store",
-      "required": true,
-      "icon": "storagedrawers:balance_fill_upgrade",
-      "title": "Drawer controller",
-      "frame": "task",
-      "description": "Place a Drawer Controller beside your drawers to sort items into them. Craft it at the Workbench with six stone, two brass ingots, a drawer, a precision mechanism and two resonium dust.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:first_spark/drawer_controller",
-          "say": "Drawer Controller"
-        }
-      ],
-      "parent": "route_drawers"
-    },
-    "route_vault": {
-      "pillar": "store",
-      "required": true,
-      "icon": "create:brass_funnel",
-      "title": "Item vault",
-      "frame": "task",
-      "description": "An iron sheet, a barrel and an iron ingot make a vault. Vaults set side by side join into one store that a funnel or chute can fill.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:first_spark/vault",
-          "say": "Item Vault"
-        }
-      ],
-      "parent": "route_controller"
     },
     "route_computer": {
       "pillar": "make",

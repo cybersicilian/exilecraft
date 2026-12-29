@@ -3,6 +3,10 @@
     {
       "type": "neoforge:mod_loaded",
       "modid": "createhorsepower"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_core"
     }
   ],
   "parent": "exile_frontier:tolling_ring/press",
@@ -25,8 +29,8 @@
     "c0": {
       "trigger": "exile_core:hint",
       "conditions": {
-        "trigger": "place",
-        "match": "createhorsepower:horse_crank",
+        "trigger": "exile_core:work",
+        "match": "horse_mill",
         "count": 1
       }
     },

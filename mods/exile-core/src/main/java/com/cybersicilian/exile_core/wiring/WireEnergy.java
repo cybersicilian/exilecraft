@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.wiring;
 
+import com.cybersicilian.exile_core.progress.WorkEvidence;
 import com.cybersicilian.exile.rules.wiring.WireColour;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -30,6 +31,7 @@ import org.jetbrains.annotations.Nullable;
 final class WireEnergy {
     private final WireBundleBlockEntity be;
     private final int[] used = new int[24];
+    private long lastCredit = -40;
     private long usedTick = Long.MIN_VALUE;
     private final WireGrid.Net[] nets = new WireGrid.Net[4];
     private final int[] turn = new int[4];
@@ -101,7 +103,16 @@ final class WireEnergy {
             WireGrid.End e = ends.get((start + i) % ends.size());
             if (e.side() == from && e.wire().equals(be.getBlockPos())) continue;
             IEnergyStorage to = far(level, e);
-            if (to != null && to.canReceive()) left -= to.receiveEnergy(left, simulate);
+            if (to == null || !to.canReceive()) continue;
+            int accepted = to.receiveEnergy(left, simulate);
+            left -= accepted;
+            if (!simulate && accepted > 0 && WorkEvidence.sample(level.getGameTime(), lastCredit)) {
+                var source = be.getBlockPos().relative(from);
+                if (source.distSqr(e.block()) >= 64) {
+                    lastCredit = level.getGameTime();
+                    WorkEvidence.span(level, source, e.block());
+                }
+            }
         }
         if (!simulate) turn[c.ordinal()]++;
         return amount - left;

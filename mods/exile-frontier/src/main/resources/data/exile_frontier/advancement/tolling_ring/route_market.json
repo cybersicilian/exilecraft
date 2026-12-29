@@ -27,7 +27,7 @@
       "conditions": {
         "advancements": [
           "exile_frontier:tolling_ring/market",
-          "exile_commons:commons/town"
+          "exile_commons:commons/calling"
         ],
         "any": true
       }

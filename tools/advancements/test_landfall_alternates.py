@@ -40,7 +40,7 @@ class OpeningRoutes(unittest.TestCase):
         return p
 
     def test_every_alternative_without_its_siblings(self):
-        self.assertEqual(99, len(self.routes))
+        self.assertEqual(95, len(self.routes))
         for key, ways in self.routes.items():
             if len(ways) < 2:
                 continue

@@ -242,7 +242,8 @@ def core_route_locks(tabs, spine):
         for i, st in enumerate(spine[a]):
             refs = [nodes[w["ref"]] for w in st["ways"] if w.get("ref") in nodes]
             tech = st.get("lock", True) and any(n.get("pillar") in TECH for t, n in refs)
-            placed = []
+            # A working machine can be required without making each witness place its parts.
+            placed = list(st.get("lock_items", [])) if tech else []
             for t, n in refs:
                 for c in n.get("criteria", []):
                     m = c.get("match")

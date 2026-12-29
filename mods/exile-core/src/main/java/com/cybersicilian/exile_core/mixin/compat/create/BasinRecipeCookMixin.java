@@ -1,5 +1,9 @@
 package com.cybersicilian.exile_core.mixin.compat.create;
 
+import com.cybersicilian.exile_core.progress.WorkEvidence;
+import com.simibubi.create.content.kinetics.mixer.MixingRecipe;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.server.level.ServerLevel;
 import com.cybersicilian.exile_core.compat.BasinCooking;
 import com.simibubi.create.content.processing.basin.BasinBlockEntity;
 import com.simibubi.create.content.processing.basin.BasinRecipe;
@@ -22,6 +26,11 @@ abstract class BasinRecipeCookMixin {
 
     @Inject(method = "apply(Lcom/simibubi/create/content/processing/basin/BasinBlockEntity;Lnet/minecraft/world/item/crafting/Recipe;Z)Z", at = @At("RETURN"))
     private static void exile$forgetInputs(BasinBlockEntity basin, Recipe<?> recipe, boolean test, CallbackInfoReturnable<Boolean> cir) {
-        if (!test) BasinCooking.applied();
+        if (test) return;
+        BasinCooking.applied();
+        if (cir.getReturnValueZ() && recipe instanceof MixingRecipe && basin.getLevel() instanceof ServerLevel level
+                && BuiltInRegistries.ITEM.getKey(recipe.getResultItem(level.registryAccess()).getItem())
+                        .toString().equals("create:brass_ingot"))
+            WorkEvidence.nearby(level, basin.getBlockPos(), "brass");
     }
 }

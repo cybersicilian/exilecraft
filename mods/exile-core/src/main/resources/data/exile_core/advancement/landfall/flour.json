@@ -23,9 +23,10 @@
   },
   "criteria": {
     "c0": {
-      "trigger": "exile_core:holding",
+      "trigger": "exile_core:hint",
       "conditions": {
-        "match": "create:wheat_flour",
+        "trigger": "exile_core:work",
+        "match": "flour",
         "count": 1
       }
     },

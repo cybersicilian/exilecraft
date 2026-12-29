@@ -9,7 +9,7 @@
   "signature": {
     "node": "brass",
     "type": "combining",
-    "challenge": "Brass needs two systems meeting in one machine: rotation turning the mixer and coal heat under the basin, both at once.",
+    "challenge": "Bring heat and rotation together at a basin and draw out your first batch of brass.",
     "keystones": [
       "create:blaze_burner",
       "create:mechanical_mixer",
@@ -207,29 +207,24 @@
       "frame": "challenge",
       "required": true,
       "icon": "create:brass_ingot",
-      "title": "Brass",
-      "description": "Place a Blaze Burner under a basin and a Mechanical Mixer above it. Feed the burner coal. Mix two copper ingots and one zinc ingot to get three brass ingots. Mine zinc between Y −16 and 64.",
+      "title": "Hot Brass",
+      "description": "Mix two copper ingots and one zinc ingot in a heated basin. Keep the mixer turning and stay within 12 blocks of the basin until the brass comes out.",
       "criteria": [
         {
           "kind": "hint",
-          "trigger": "place",
-          "match": "create:blaze_burner",
-          "say": "Place a blaze burner"
-        },
-        {
-          "kind": "hint",
-          "trigger": "place",
-          "match": "create:mechanical_mixer",
-          "say": "Place a mechanical mixer"
-        },
-        {
-          "kind": "have",
-          "match": "create:brass_ingot",
-          "say": "A brass ingot"
+          "trigger": "exile_core:work",
+          "match": "brass",
+          "say": "Mix a batch of brass"
         }
       ],
       "after": [
         "route_zinc"
+      ],
+      "recipe_items": [
+        "create:brass_ingot",
+        "create:mechanical_mixer",
+        "create:basin",
+        "create:blaze_burner"
       ]
     },
     "crushing": {
@@ -346,14 +341,20 @@
       "frame": "goal",
       "required": false,
       "icon": "astikorcartsredux:oak_supply_cart",
-      "title": "Supply Cart",
-      "description": "Make 2 wheels (8 sticks round a plank), then put 3 planks, a chest, 2 string, an iron ingot and the wheels together. Hitch it to a horse to haul loads.",
+      "title": "Freight",
+      "description": "Carry goods 16 blocks from where you started. Push a loaded wheelbarrow, pull a cart or ride the animal drawing it. Keep the load aboard until you arrive.",
       "criteria": [
         {
-          "kind": "have",
-          "match": "astikorcartsredux:*_supply_cart",
-          "say": "A supply cart"
+          "kind": "hint",
+          "trigger": "exile_core:work",
+          "match": "haul",
+          "say": "Move a loaded cart 16 blocks"
         }
+      ],
+      "recipe_items": [
+        "exile_core:wheelbarrow",
+        "astikorcartsredux:oak_hand_cart",
+        "astikorcartsredux:oak_supply_cart"
       ]
     },
     "concrete": {
@@ -378,17 +379,21 @@
       ],
       "required": false,
       "icon": "createhorsepower:horse_crank",
-      "title": "Horsepower",
-      "description": "Place a Horse Crank. Put a fence above a cogwheel, cordage on each side of the cogwheel and an iron ingot between two stone blocks below. Leash a horse to the crank to turn a shaft.",
+      "title": "Horse Power",
+      "description": "Leash a horse to a horse crank. Run a shaft to a millstone and stay within 12 blocks of the stone while the horse grinds a batch.",
       "criteria": [
         {
           "kind": "hint",
-          "trigger": "place",
-          "match": "createhorsepower:horse_crank",
-          "say": "Place a horse crank"
+          "trigger": "exile_core:work",
+          "match": "horse_mill",
+          "say": "Mill a batch with horse power"
         }
       ],
-      "parent": "press"
+      "parent": "press",
+      "recipe_items": [
+        "createhorsepower:horse_crank",
+        "create:millstone"
+      ]
     },
     "chisel": {
       "pillar": "build",
@@ -2480,14 +2485,14 @@
       "pillar": "make",
       "required": true,
       "icon": "create:brass_casing",
-      "title": "Brass",
+      "title": "Mix brass",
       "frame": "challenge",
-      "description": "Place a Blaze Burner under a basin and a Mechanical Mixer above it. Feed the burner coal. Mix two copper ingots and one zinc ingot to get three brass ingots. Mine zinc between Y −16 and 64.",
+      "description": "Mix two copper ingots and one zinc ingot in a heated basin. Keep the mixer turning and stay within 12 blocks of the basin until the brass comes out.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:tolling_ring/brass",
-          "say": "Brass"
+          "say": "Hot Brass"
         }
       ],
       "parent": "route_zinc",
@@ -2550,14 +2555,14 @@
       "pillar": "move",
       "required": true,
       "icon": "astikorcartsredux:wheel",
-      "title": "Build a supply cart or a horse crank",
+      "title": "Move a load or drive a mill",
       "frame": "task",
-      "description": "Make two wheels by surrounding planks with sticks and build a supply cart, or place a horse crank and leash a horse to it for shaft power.",
+      "description": "Haul goods 16 blocks by barrow or cart. For a fixed workshop, hitch a horse to a crank and let it drive a millstone through a batch.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:tolling_ring/cart|exile_frontier:tolling_ring/horse_crank",
-          "say": "Choose one: Supply Cart / Horsepower"
+          "say": "Choose one: Freight / Horse Power"
         }
       ],
       "parent": "route_anvil"
@@ -2566,14 +2571,14 @@
       "pillar": "settle",
       "required": true,
       "icon": "exile_commons:shop_counter",
-      "title": "Trade in town",
+      "title": "Meet a town’s needs",
       "frame": "task",
-      "description": "Trade with a shopkeeper in town. A trade with a townsperson also counts if you collect a garnet bead. Save beads for your next purchase.",
+      "description": "Trade with a shopkeeper or fill an ask from the reeve’s board before its deadline.",
       "criteria": [
         {
           "kind": "advancement",
-          "match": "exile_frontier:tolling_ring/market|exile_commons:commons/town",
-          "say": "Choose one: Market Day / Beads"
+          "match": "exile_frontier:tolling_ring/market|exile_commons:commons/calling",
+          "say": "Choose one: Market Day / A calling"
         }
       ],
       "parent": "route_road"

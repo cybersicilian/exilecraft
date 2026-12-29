@@ -3,6 +3,10 @@
     {
       "type": "neoforge:mod_loaded",
       "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "storagedrawers"
     }
   ],
   "parent": "exile_frontier:first_spark/root",
@@ -26,16 +30,36 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:first_spark/vault"
+          "exile_frontier:first_spark/drawer_controller",
+          "exile_frontier:first_spark/vault",
+          "exile_frontier:first_spark/storehouse"
         ],
-        "any": false
+        "any": true
       }
     },
     "after": {
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:first_spark/route_controller"
+          "exile_frontier:shards_and_steam/route_crafter"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:first_spark/root": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:first_spark/root"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:first_spark/route_spark": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:first_spark/route_spark"
         ],
         "any": false
       }
@@ -47,6 +71,12 @@
     ],
     [
       "after"
+    ],
+    [
+      "after:exile_frontier:first_spark/root"
+    ],
+    [
+      "after:exile_frontier:first_spark/route_spark"
     ]
   ]
 }

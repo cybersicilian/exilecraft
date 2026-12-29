@@ -155,7 +155,7 @@ public final class StockpileWatcher {
             be.sync(now, used, capacity, counts.size(), lines);
         } else if (level.isLoaded(owner) && level.getBlockEntity(owner)
                 instanceof com.cybersicilian.exile_core.multiblock.storehouse.StorehouseControllerBlockEntity store) {
-            store.tally(used, capacity);   // a storehouse's stockpile is owned by its controller
+            store.tally(used, capacity, counts.size());   // a storehouse's stockpile is owned by its controller
         }
         return now;
     }

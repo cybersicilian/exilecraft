@@ -832,7 +832,8 @@
     "exile_core:bow_drill"
   ],
   "exile_core:landfall/flour": [
-    "create:wheat_flour"
+    "create:wheat_flour",
+    "create:millstone"
   ],
   "exile_core:landfall/frame": [
     "exile_core:wooden_frame"
@@ -991,8 +992,7 @@
     "minecraft:copper_ingot"
   ],
   "exile_core:landfall/quarry_rocker": [
-    "exile_core:rocker_box",
-    "create:copper_nugget"
+    "exile_core:rocker_box"
   ],
   "exile_core:landfall/quarry_spall": [
     "exile_core:spalling_stone",
@@ -1049,7 +1049,8 @@
   ],
   "exile_core:landfall/route_find_copper": [
     "exile_core:loose_copper",
-    "minecraft:raw_copper"
+    "minecraft:raw_copper",
+    "exile_core:rocker_box"
   ],
   "exile_core:landfall/route_fire": [
     "exile_core:bow_drill"
@@ -1060,7 +1061,8 @@
     "exile_tinkers:spear"
   ],
   "exile_core:landfall/route_flour": [
-    "create:wheat_flour"
+    "create:wheat_flour",
+    "create:millstone"
   ],
   "exile_core:landfall/route_food": [
     "exile_tinkers:rawhide_strip",
@@ -1106,10 +1108,10 @@
     "minecraft:stick"
   ],
   "exile_core:landfall/route_wheel": [
-    "create:andesite_alloy",
+    "create:millstone",
     "create:water_wheel",
     "create:large_water_wheel",
-    "create:millstone"
+    "create:windmill_bearing"
   ],
   "exile_core:landfall/salt": [
     "exile_core:salt_pan"
@@ -1158,10 +1160,10 @@
     "minecraft:cobbled_deepslate"
   ],
   "exile_core:landfall/turning": [
-    "create:andesite_alloy",
+    "create:millstone",
     "create:water_wheel",
     "create:large_water_wheel",
-    "create:millstone"
+    "create:windmill_bearing"
   ],
   "exile_core:landfall/twist": [
     "exile_tinkers:cordage"
@@ -1826,7 +1828,8 @@
     "createaddition:digital_adapter"
   ],
   "exile_frontier:first_spark/drawer_controller": [
-    "storagedrawers:controller"
+    "storagedrawers:controller",
+    "storagedrawers:oak_full_drawers_1"
   ],
   "exile_frontier:first_spark/drawer_keys": [
     "storagedrawers:drawer_key",
@@ -1970,8 +1973,9 @@
   ],
   "exile_frontier:first_spark/overhead": [
     "createaddition:alternator",
+    "immersiveengineering:connector_lv",
     "immersiveengineering:wirecoil_copper",
-    "immersiveengineering:treated_post"
+    "exile_core:red_wire"
   ],
   "exile_frontier:first_spark/parts_wall": [
     "storagedrawers:oak_full_drawers_2",
@@ -2043,21 +2047,8 @@
     "computercraft:computer_normal",
     "computercraft:monitor_normal"
   ],
-  "exile_frontier:first_spark/route_controller": [
-    "storagedrawers:controller"
-  ],
   "exile_frontier:first_spark/route_core": [
     "exile_frontier:splinter_core"
-  ],
-  "exile_frontier:first_spark/route_drawers": [
-    "storagedrawers:oak_full_drawers_1"
-  ],
-  "exile_frontier:first_spark/route_facade": [
-    "exile_core:conduit_facade"
-  ],
-  "exile_frontier:first_spark/route_generator": [
-    "createdieselgenerators:burner",
-    "createdieselgenerators:plant_oil_bucket"
   ],
   "exile_frontier:first_spark/route_kitchen": [
     "create:spout"
@@ -2083,12 +2074,12 @@
   ],
   "exile_frontier:first_spark/route_overhead": [
     "createaddition:alternator",
+    "immersiveengineering:connector_lv",
     "immersiveengineering:wirecoil_copper",
-    "immersiveengineering:treated_post"
+    "exile_core:red_wire"
   ],
   "exile_frontier:first_spark/route_spark": [
-    "createaddition:capacitor",
-    "immersiveengineering:connector_lv"
+    "createaddition:capacitor"
   ],
   "exile_frontier:first_spark/route_upgrade": [
     "exile_core:bronze_speed_upgrade",
@@ -2098,13 +2089,19 @@
     "exile_core:bronze_yield_upgrade"
   ],
   "exile_frontier:first_spark/route_vault": [
-    "create:item_vault"
+    "storagedrawers:controller",
+    "storagedrawers:oak_full_drawers_1",
+    "create:item_vault",
+    "create:andesite_funnel",
+    "exile_core:storehouse_rack"
   ],
   "exile_frontier:first_spark/route_wheels": [
     "simulated:physics_assembler",
     "simulated:steering_wheel"
   ],
   "exile_frontier:first_spark/route_wires": [
+    "immersiveengineering:connector_lv",
+    "immersiveengineering:wirecoil_copper",
     "exile_core:red_wire"
   ],
   "exile_frontier:first_spark/salt_works": [
@@ -2113,11 +2110,13 @@
     "chemlib:chlorine_bucket"
   ],
   "exile_frontier:first_spark/spark": [
-    "createaddition:capacitor",
-    "immersiveengineering:connector_lv"
+    "createaddition:capacitor"
   ],
   "exile_frontier:first_spark/splinter_core": [
     "exile_frontier:splinter_core"
+  ],
+  "exile_frontier:first_spark/storehouse": [
+    "exile_core:storehouse_rack"
   ],
   "exile_frontier:first_spark/suspension": [
     "simulated:swivel_bearing",
@@ -2142,7 +2141,8 @@
     "minecraft:lectern"
   ],
   "exile_frontier:first_spark/vault": [
-    "create:item_vault"
+    "create:item_vault",
+    "create:andesite_funnel"
   ],
   "exile_frontier:first_spark/wheels": [
     "simulated:physics_assembler",
@@ -2154,6 +2154,8 @@
     "create:mechanical_mixer"
   ],
   "exile_frontier:first_spark/wiring": [
+    "immersiveengineering:connector_lv",
+    "immersiveengineering:wirecoil_copper",
     "exile_core:red_wire"
   ],
   "exile_frontier:foundry_keeper/apparatus": [
@@ -2801,8 +2803,9 @@
     "irons_artifice:blunderbuss"
   ],
   "exile_frontier:shards_and_steam/route_steam": [
+    "create:steam_engine",
     "create:fluid_tank",
-    "create:steam_engine"
+    "create:mechanical_pump"
   ],
   "exile_frontier:shards_and_steam/route_tome": [
     "irons_spellbooks:iron_spell_book"
@@ -2821,8 +2824,9 @@
     "create:rotation_speed_controller"
   ],
   "exile_frontier:shards_and_steam/steam": [
+    "create:steam_engine",
     "create:fluid_tank",
-    "create:steam_engine"
+    "create:mechanical_pump"
   ],
   "exile_frontier:shards_and_steam/stores_counter": [
     "expandeddelight:cheese_slice",
@@ -3099,9 +3103,10 @@
     "minecraft:iron_ingot"
   ],
   "exile_frontier:tolling_ring/brass": [
-    "create:blaze_burner",
+    "create:brass_ingot",
     "create:mechanical_mixer",
-    "create:brass_ingot"
+    "create:basin",
+    "create:blaze_burner"
   ],
   "exile_frontier:tolling_ring/broad_tools": [
     "tconstruct:excavator",
@@ -3111,6 +3116,8 @@
     "minecraft:brush"
   ],
   "exile_frontier:tolling_ring/cart": [
+    "exile_core:wheelbarrow",
+    "astikorcartsredux:oak_hand_cart",
     "astikorcartsredux:oak_supply_cart"
   ],
   "exile_frontier:tolling_ring/casting": [
@@ -3190,7 +3197,8 @@
     "tfmg:coal_coke"
   ],
   "exile_frontier:tolling_ring/horse_crank": [
-    "createhorsepower:horse_crank"
+    "createhorsepower:horse_crank",
+    "create:millstone"
   ],
   "exile_frontier:tolling_ring/iron_blade": [
     "tconstruct:sword"
@@ -3441,9 +3449,10 @@
     "minecraft:iron_ingot"
   ],
   "exile_frontier:tolling_ring/route_brass": [
-    "create:blaze_burner",
+    "create:brass_ingot",
     "create:mechanical_mixer",
-    "create:brass_ingot"
+    "create:basin",
+    "create:blaze_burner"
   ],
   "exile_frontier:tolling_ring/route_cast_iron": [
     "tfmg:cast_iron_ingot"
@@ -3475,9 +3484,6 @@
   "exile_frontier:tolling_ring/route_iron_tool": [
     "tconstruct:pickaxe"
   ],
-  "exile_frontier:tolling_ring/route_market": [
-    "exile_commons:garnet_bead"
-  ],
   "exile_frontier:tolling_ring/route_pack_goods": [
     "minecraft:hay_block",
     "minecraft:coal_block",
@@ -3496,8 +3502,11 @@
     "create:mechanical_press"
   ],
   "exile_frontier:tolling_ring/route_road": [
+    "exile_core:wheelbarrow",
+    "astikorcartsredux:oak_hand_cart",
     "astikorcartsredux:oak_supply_cart",
-    "createhorsepower:horse_crank"
+    "createhorsepower:horse_crank",
+    "create:millstone"
   ],
   "exile_frontier:tolling_ring/route_smeltery": [
     "tconstruct:smeltery_controller"

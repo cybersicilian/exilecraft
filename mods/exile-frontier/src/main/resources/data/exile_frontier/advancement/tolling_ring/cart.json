@@ -3,6 +3,10 @@
     {
       "type": "neoforge:mod_loaded",
       "modid": "astikorcartsredux"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_core"
     }
   ],
   "parent": "exile_frontier:tolling_ring/root",
@@ -23,9 +27,10 @@
   },
   "criteria": {
     "c0": {
-      "trigger": "exile_core:holding",
+      "trigger": "exile_core:hint",
       "conditions": {
-        "match": "astikorcartsredux:*_supply_cart",
+        "trigger": "exile_core:work",
+        "match": "haul",
         "count": 1
       }
     },

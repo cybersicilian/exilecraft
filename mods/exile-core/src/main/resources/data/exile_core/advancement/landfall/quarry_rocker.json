@@ -1,11 +1,5 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:mod_loaded",
-      "modid": "create"
-    }
-  ],
-  "parent": "exile_core:landfall/quarry_spall",
+  "parent": "exile_core:landfall/awake",
   "display": {
     "icon": {
       "id": "exile_core:rocker_box"
@@ -25,23 +19,16 @@
     "c0": {
       "trigger": "exile_core:hint",
       "conditions": {
-        "trigger": "place",
-        "match": "exile_core:rocker_box",
+        "trigger": "exile_core:work",
+        "match": "wash_ore",
         "count": 1
-      }
-    },
-    "c1": {
-      "trigger": "exile_core:holding",
-      "conditions": {
-        "match": "create:copper_nugget",
-        "count": 6
       }
     },
     "after": {
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_core:landfall/quarry_spall"
+          "exile_core:landfall/awake"
         ],
         "any": false
       }
@@ -50,9 +37,6 @@
   "requirements": [
     [
       "c0"
-    ],
-    [
-      "c1"
     ],
     [
       "after"

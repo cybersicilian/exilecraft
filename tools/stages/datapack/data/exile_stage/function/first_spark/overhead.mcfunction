@@ -1,4 +1,4 @@
-# Power Across the Yard (exile_frontier:first_spark/overhead), act 3
+# Across the Yard (exile_frontier:first_spark/overhead), act 3
 gamemode survival @s
 exile flag set boss/tolling_ring
 exile flag set boss/splinter_matriarch
@@ -12,5 +12,4 @@ advancement grant @s until exile_frontier:first_spark/magnet
 exile trial skill all 15
 give @s alexscaves:scarlet_magnet 1
 give @s createaddition:capacitor 1
-give @s immersiveengineering:connector_lv 1
-tellraw @s [{"text":"Staged: ","color":"gold"},{"text":"Power Across the Yard"}]
+tellraw @s [{"text":"Staged: ","color":"gold"},{"text":"Across the Yard"}]

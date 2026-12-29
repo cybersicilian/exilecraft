@@ -87,11 +87,7 @@ spark: core 2:alloys
 bronze: spark 1:smeltery
 wires: spark 1:wire
 overhead: wires magnet 2:steam
-generator: wires
-facade: wires
-drawers: 2:crafter
-controller: drawers
-vault: controller
+vault: 2:crafter
 computer: spark
 logic: computer
 wheels: 2:battery bronze
@@ -111,7 +107,7 @@ steel: heart 3:upgrade
 forge: steel
 superheat_press: forge
 obsidian: steel
-hardened: obsidian 3:facade
+hardened: obsidian 3:overhead
 packager: 3:vault
 frogport: packager
 ticker: frogport 3:computer

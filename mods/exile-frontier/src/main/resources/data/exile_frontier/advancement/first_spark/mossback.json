@@ -65,38 +65,11 @@
         "any": false
       }
     },
-    "after:exile_frontier:first_spark/route_facade": {
-      "trigger": "exile_core:earned",
-      "conditions": {
-        "advancements": [
-          "exile_frontier:first_spark/route_facade"
-        ],
-        "any": false
-      }
-    },
     "after:exile_frontier:first_spark/route_computer": {
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
           "exile_frontier:first_spark/route_computer"
-        ],
-        "any": false
-      }
-    },
-    "after:exile_frontier:first_spark/route_drawers": {
-      "trigger": "exile_core:earned",
-      "conditions": {
-        "advancements": [
-          "exile_frontier:first_spark/route_drawers"
-        ],
-        "any": false
-      }
-    },
-    "after:exile_frontier:first_spark/route_controller": {
-      "trigger": "exile_core:earned",
-      "conditions": {
-        "advancements": [
-          "exile_frontier:first_spark/route_controller"
         ],
         "any": false
       }
@@ -182,16 +155,7 @@
       "after:exile_frontier:first_spark/route_bronze"
     ],
     [
-      "after:exile_frontier:first_spark/route_facade"
-    ],
-    [
       "after:exile_frontier:first_spark/route_computer"
-    ],
-    [
-      "after:exile_frontier:first_spark/route_drawers"
-    ],
-    [
-      "after:exile_frontier:first_spark/route_controller"
     ],
     [
       "after:exile_frontier:first_spark/route_magnet"

@@ -1,4 +1,4 @@
-# Steam Engine (exile_frontier:shards_and_steam/steam), act 2
+# Under Load (exile_frontier:shards_and_steam/steam), act 2
 gamemode survival @s
 exile flag set boss/tolling_ring
 advancement grant @s from exile_core:landfall/root
@@ -18,4 +18,4 @@ give @s exile_frontier:tuned_core 1
 give @s create:precision_mechanism 1
 give @s chemlib:lead_ingot 1
 give @s chemlib:silver_ingot 1
-tellraw @s [{"text":"Staged: ","color":"gold"},{"text":"Steam Engine"}]
+tellraw @s [{"text":"Staged: ","color":"gold"},{"text":"Under Load"}]

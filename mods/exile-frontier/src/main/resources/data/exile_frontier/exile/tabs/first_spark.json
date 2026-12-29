@@ -9,10 +9,6 @@
     "exile_frontier:first_spark/route_magnetic",
     "exile_frontier:first_spark/route_magnet",
     "exile_frontier:first_spark/route_overhead",
-    "exile_frontier:first_spark/route_generator",
-    "exile_frontier:first_spark/route_facade",
-    "exile_frontier:first_spark/route_drawers",
-    "exile_frontier:first_spark/route_controller",
     "exile_frontier:first_spark/route_vault",
     "exile_frontier:first_spark/route_computer",
     "exile_frontier:first_spark/route_logic",
@@ -105,7 +101,8 @@
     "exile_frontier:first_spark/frame_pulp_beater",
     "exile_frontier:first_spark/frame_glazing_lehr",
     "exile_frontier:first_spark/frame_milking_parlour",
-    "exile_frontier:first_spark/frame_greenhouse"
+    "exile_frontier:first_spark/frame_greenhouse",
+    "exile_frontier:first_spark/storehouse"
   ],
   "required": [
     "exile_frontier:first_spark/overhead",
@@ -116,10 +113,6 @@
     "exile_frontier:first_spark/route_magnetic",
     "exile_frontier:first_spark/route_magnet",
     "exile_frontier:first_spark/route_overhead",
-    "exile_frontier:first_spark/route_generator",
-    "exile_frontier:first_spark/route_facade",
-    "exile_frontier:first_spark/route_drawers",
-    "exile_frontier:first_spark/route_controller",
     "exile_frontier:first_spark/route_vault",
     "exile_frontier:first_spark/route_computer",
     "exile_frontier:first_spark/route_logic",
