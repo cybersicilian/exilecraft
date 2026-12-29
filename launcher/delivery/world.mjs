@@ -1,7 +1,9 @@
+import {websiteEnabled} from "./account.mjs";
 import {currentPlayers,validPlayers,playerBar,liveLifetime} from "./map_players.mjs";
 import {publishMap,readMap} from "./map_history.mjs";
 import {secret} from "./friends.mjs";
 import {atlasClient,globe,surface,symbols,icon} from "./atlas.mjs";
+import {accountClient} from "./account_ui.mjs";
 import {beadPaths,beadImage,economy,explorer,validEconomy} from "./economy.mjs";
 import {almanac,live} from "./almanac.mjs";
 
@@ -241,7 +243,7 @@ export async function world(req,env,path) {
     {headers:{...headers,"Content-Type":"image/png","Cache-Control":"public, max-age=86400"}});
   if (path==="/economy/explorer.js") return reply(explorer,"text/javascript");
   if (path==="/world/atlas.js") return reply(atlasClient,"text/javascript");
-  if (path==="/world/live.js") return reply(live,"text/javascript");
+  if (path==="/world/live.js") return reply(websiteEnabled(env)?accountClient+live:live,"text/javascript");
   if(path==="/world/map.json"){
     const id=new URL(req.url).searchParams.get("id");
     const frame=await readMap(env.PACK,key,id);
@@ -260,5 +262,5 @@ export async function world(req,env,path) {
     if(frame)Object.assign(snapshot,frame);
   }
   if (path==="/world/snapshot.json") return reply(JSON.stringify(snapshot),"application/json");
-  return reply(almanac(snapshot),"text/html");
+  return reply(almanac(snapshot,websiteEnabled(env)),"text/html");
 }

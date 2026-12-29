@@ -1,3 +1,4 @@
+import {websiteEnabled} from "./account.mjs";
 import {builds,player,page,isPage} from "./page.mjs";
 import {releaseSections} from "./releases.mjs";
 import {secret} from "./friends.mjs";
@@ -34,7 +35,7 @@ export async function download(request,env,link,name,key) {
     {headers:{...headers,"Content-Type":"application/javascript; charset=utf-8"}});
   if (!name || isPage(name)) {
     const releases=head || name==="wiki" || name==="requirements" ? null : await releaseSections(env.PACK,key,name!=="downloads");
-    return new Response(head ? null : page(direct?"/download":"/get/"+link,direct?host:null,releases,name),
+    return new Response(head ? null : page(direct?"/download":"/get/"+link,direct?host:null,releases,name,websiteEnabled(env)),
       {headers:{...headers,
     "Content-Type":"text/html; charset=utf-8",
     "Content-Security-Policy":"default-src 'none'; img-src 'self'; script-src 'self'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action https://cybersicilian.github.io/exilecraft/search.html"}});

@@ -1,3 +1,4 @@
+import {accountButton,accountPanel,accountStyle} from "./account_ui.mjs";
 import {faviconLinks} from "./page.mjs";
 import {atlas,atlasStyle,pinIcon,globe,surface,overlayGroup} from "./atlas.mjs";
 // Standard game calendar from Reckonings.FALL. The event date and overworld day can diverge.
@@ -95,16 +96,17 @@ function chronicle(s){
     ${s.totals[1]>s.events.length?'<p class="caption">Latest 250 entries.</p>':""}</section>`;
 }
 
-export function navigation(page){
+export function navigation(page,accounts=false){
   const current=id=>page===id?'aria-current="page"':"";
   return `<header><nav><a href="/" aria-label="Exilecraft home"><img src="/download/exilecraft_logo.png" alt="Exilecraft"></a>
-  <a href="/world" ${current("world")}>World</a><a href="/economy" ${current("economy")}>Economy</a><a href="/wiki">Wiki</a><a href="/changelog">Changelog</a><a class="play" href="/downloads">Play ↗</a></nav></header>`;
+  <a href="/world" ${current("world")}>World</a><a href="/economy" ${current("economy")}>Economy</a><a href="/wiki">Wiki</a><a href="/changelog">Changelog</a>${accounts?accountButton:""}<a class="play" href="/downloads">Play ↗</a></nav>
+  ${accounts?accountPanel:""}</header>`;
 }
 
-export function almanac(s){
+export function almanac(s,accounts=false){
   return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>World Almanac · Exilecraft</title>${faviconLinks()}<style>${style}${atlasStyle}</style>
-  <body>${navigation("world")}
+  <title>World Almanac · Exilecraft</title>${faviconLinks()}<style>${style}${atlasStyle}${accounts?accountStyle:""}</style>
+  <body>${navigation("world",accounts)}
   <main data-update="${s?.updated??0}">${banner(s)}${s?atlas(s,registry(s)+chronicle(s),calendar):""}
   ${s?`<footer><span>Saved ${relative(s.saved)} · Checked ${relative(s.updated)}</span>
     <span><a href="/world">Refresh</a><a href="/downloads">Join server ↗</a></span></footer>`:""}

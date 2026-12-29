@@ -512,6 +512,13 @@ class ExplorerMap extends HTMLElement{
       e.preventDefault();
     };
     this.camera=()=>({...state,selection:chosen&&[chosen.x,chosen.z,chosen.label,chosen.group]});
+    // The public marker is a navigation aid only. Account verification happens in the Worker.
+    this.findPlayer=name=>{
+      const player=destinations.find(p=>p.group==='Players'&&p.label===name);
+      if(!player)return false;
+      pick(player);view.focus({preventScroll:true});view.scrollIntoView({block:'center'});
+      return true;
+    };
     this.jump=id=>{const p=destinations.find(p=>p.button?.dataset.site===id);if(p){pick(p);view.focus({preventScroll:true});if(view.getBoundingClientRect().bottom<100||view.getBoundingClientRect().top<0)view.scrollIntoView({block:'center'})}};
     this.restore=value=>{
       if(!value)return;

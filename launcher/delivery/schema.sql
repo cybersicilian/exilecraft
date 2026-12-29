@@ -18,3 +18,13 @@ CREATE TABLE IF NOT EXISTS trial_startup (
   PRIMARY KEY(session, seq)
 );
 CREATE INDEX IF NOT EXISTS trial_time ON trial_startup(received);
+
+CREATE TABLE IF NOT EXISTS website_access (
+  digest TEXT PRIMARY KEY,
+  uuid TEXT NOT NULL,
+  name TEXT NOT NULL,
+  kind TEXT NOT NULL CHECK(kind IN ('ticket','session')),
+  expires INTEGER NOT NULL
+);
+CREATE UNIQUE INDEX IF NOT EXISTS website_pending ON website_access(uuid) WHERE kind='ticket';
+CREATE INDEX IF NOT EXISTS website_expiry ON website_access(expires);

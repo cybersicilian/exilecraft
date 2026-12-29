@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 10:22 MST, by codex-mcp-client: #3798 Terrain 5e8f4760fd, 138 faces, 22 tests passed. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 10:21 MST, by codex-mcp-client: #3814 Minecraft Website Sign-In. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2026-12-29 · [Minecraft Website Sign-In](server/README.md#minecraft-website-sign-in) · [#3814](https://github.com/cybersicilian/exilecraft/issues/3814)** · Pause → Website or `/website` links an online Java profile to the Almanac. Focused Java 21 and local HTTPS checks passed. Disabled pending #3798 paired activation.
 
 **2026-12-29 · Ledger #3793** · Goal buttons. Playtest pending.
 
@@ -165,6 +167,8 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 [28 December checks for towns, quest marks, bladder, meadow art, households, Veil, Ponder and crafting](docs/handoff/checks-2026-12-28-towns.md)
 
 ## Triage
+
+- Human, S, #3814 — Pair the Worker, host credential and Core at #3798. Check two players, Find Me and revocation.
 
 - Human, S, #3816 — Release the last string and check X/Z limits in Survival.
 - Human, S, #3815 — Check terrain seams and chunk rebuilds on both .9 profiles.
@@ -304,6 +308,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3814](https://github.com/cybersicilian/exilecraft/issues/3814) — Follow [Paired Activation](server/README.md#paired-activation) for Minecraft Website Sign-In and verify a real online-mode session.
 
 - [#3816](https://github.com/cybersicilian/exilecraft/issues/3816) — Run StockpileGameTest and verify release, observers and oversize closure.
 
@@ -498,6 +504,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 10:21 MST** · codex-mcp-client · `h-4fbeb6` — #3814 Minecraft Website Sign-In. **Next:** For #3798 follow server/README.md Paired Activation. **Issues:** opened #3814.
 - **2026-12-29 10:22 MST** · codex-mcp-client · `h-938e0e` — #3798 Terrain 5e8f4760fd, 138 faces, 22 tests passed. **Next:** Check foliage and ores in .9.
 - **2026-12-29 10:22 MST** · codex-mcp-client · `h-3a39c2` — #3793 Goal buttons 15c52ff7be. **Next:** Playtest pins and queue in .9.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_

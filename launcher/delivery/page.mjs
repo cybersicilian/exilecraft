@@ -12,6 +12,7 @@ const guides=[
   ["alchemy","Alchemy","flask"],["towns","Towns &amp; trade","tent"]
 ];
 const paths={
+  account:"M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21v-2a8 6 0 0 1 16 0v2Z",
   download:"M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5",
   setup:"m13 2-9 12h7l-1 8 10-13h-8l1-7Z",
   requirements:"M3 4h18v13H3zM12 17v4m-5 0h10",
@@ -118,7 +119,7 @@ export function faviconLinks(prefix="") {
 <link rel="apple-touch-icon" sizes="180x180" href="${prefix}/apple-touch-icon.png">`;
 }
 
-export function page(base,host,releases,view) {
+export function page(base,host,releases,view,accounts=false) {
   const prefix=host?"":base;
   const home=prefix || "/";
   const title=pages.get(view) ?? "Download &amp; play";
@@ -141,7 +142,7 @@ ${faviconLinks(prefix)}
 <style>${style}
 header{background-image:linear-gradient(0deg,#060f1feb,transparent 45%),url("${base}/exilecraft_title.jpg")}</style></head>
 <body id="top"><a class="sr" href="#content">Skip to content</a>
-<header><h1><a href="${home}" aria-label="Exilecraft home"><img src="${base}/exilecraft_logo.png" width="1200" height="321" alt="Exilecraft"></a></h1>
+<header>${host&&accounts?`<a class="account" href="/world#account">${icon("account")}Account</a>`:""}<h1><a href="${home}" aria-label="Exilecraft home"><img src="${base}/exilecraft_logo.png" width="1200" height="321" alt="Exilecraft"></a></h1>
 <p>Minecraft Java Edition <span>1.21.1</span></p></header>
 <nav aria-label="Main">${links}</nav>
 <main id="content" class="${view?"focused":"overview"}">
@@ -163,6 +164,10 @@ a:hover,summary:hover{color:white}
 svg{flex:none;vertical-align:middle}
 b,h1,h2,h3,dt{color:var(--text)}
 h1,h2,h3,p,dl,dd,ol,ul{margin:0}
+header{position:relative}
+header .account{position:absolute;top:10px;right:3%;display:flex;align-items:center;gap:6px;background:#091321e8;
+  border:1px solid var(--line);border-radius:5px;min-height:34px;padding:4px 10px;font-size:14px;font-weight:650}
+@media(max-width:620px){header:has(.account){padding-top:44px;padding-bottom:12px}header .account{top:6px}}
 header{display:grid;justify-items:center;align-content:center;gap:12px;text-align:center;
   min-height:clamp(172px,16vw,260px);background-size:cover;background-position:center 44%;background-repeat:no-repeat}
 h1{width:min(77vw,clamp(320px,29vw,480px))}

@@ -230,6 +230,8 @@ owner.json. Only that key can fetch the current full pack from
 Never include it in the player ZIP or a URL. Neither read key can publish. The
 launcher gets only its filtered manifest and files. Keep the operator kit private.
 
+[Minecraft Website Sign-In](../../server/README.md#minecraft-website-sign-in) is a separate opt-in for the paired public Nightly host. Keep `website_sign_in` absent until the corresponding server activation. The Worker uses a separate issuer credential and D1 table. Browser sessions do not change download authorization or the launcher identity mode.
+
 The publisher checks the same server layout as the VPS and stages up to 32
 immutable 16 MiB chunks. Rerun the same command after an interruption. Chunks
 deduplicate by digest and are retained, so monitor private R2 storage growth.

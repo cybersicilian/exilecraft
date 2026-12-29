@@ -41,6 +41,12 @@ class CloudGuard(unittest.TestCase):
         cfg=config(public,"db")
         self.assertEqual(cfg["routes"],[dict(pattern="mc.iancaltabiano.com/*",zone_id="f"*32)])
         self.assertTrue(cfg["workers_dev"])
+        self.assertNotIn("WEBSITE_ENABLED",cfg["vars"])
+        enabled=public|dict(server_channel="nightly",website_sign_in=True)
+        self.assertEqual(config(enabled,"db")["vars"]["WEBSITE_ENABLED"],"1")
+        for bad in (dict(public_host=None),dict(mode="minecraft"),dict(server_channel="beta")):
+            with self.assertRaises(ValueError):
+                config(enabled|bad,"db")
         for change in (dict(zone_id=""),dict(public_host="*.iancaltabiano.com")):
             with self.assertRaises(ValueError):
                 config(public|change,"db")

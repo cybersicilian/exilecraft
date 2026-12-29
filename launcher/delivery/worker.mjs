@@ -1,5 +1,6 @@
 import {beadPaths} from "./economy.mjs";
 import {launcherMetadata,packRelease} from "./releases.mjs";
+import {account} from "./account.mjs";
 import {startup} from "./startup.mjs";
 import {world} from "./world.mjs";
 import {isPage} from "./page.mjs";
@@ -119,6 +120,11 @@ export default {
       if (!publicHost || !["GET","HEAD"].includes(request.method)) return response(400);
       url.protocol="https:";
       return Response.redirect(url.href,308);
+    }
+    if (url.pathname.startsWith("/v1/account/")) {
+      if (!publicHost || env.IDENTITY_MODE!=="launcher") return response(404);
+      try { return await account(request,env,url); }
+      catch { return response(503); }
     }
     if (publicHost && env.IDENTITY_MODE==="launcher" &&
         [...beadPaths,"/economy","/economy/","/economy/explorer.js","/world","/world/","/world/live.js","/world/atlas.js","/world/snapshot.json","/world/map.json","/world/players","/v1/world/players","/v1/world/snapshot"].includes(url.pathname)) {

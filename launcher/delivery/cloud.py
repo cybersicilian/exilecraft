@@ -135,6 +135,10 @@ def config(pin, database):
                 vars=dict(OWNER_ID=pin["account_id"],MS_CLIENT_ID=pin["client"] or "",IDENTITY_MODE=pin["mode"]),
                 d1_databases=[dict(binding="DB",database_name=DATABASE,database_id=database)],
                 r2_buckets=[dict(binding="PACK",bucket_name=BUCKET)])
+    if pin.get("website_sign_in") is True:
+        if pin["mode"]!="launcher" or not pin.get("public_host") or pin.get("server_channel")!="nightly":
+            raise ValueError("Website sign-in requires the paired public Nightly host")
+        result["vars"]["WEBSITE_ENABLED"]="1"
     if pin.get("public_host"):
         host,zone=site(pin)
         result["routes"]=[dict(pattern=host+"/*",zone_id=zone)]
@@ -244,7 +248,7 @@ def deploy(pin,api,keys):
         raise PermissionError("The operator secret file must be private")
     with tempfile.TemporaryDirectory() as tmp:
         folder=Path(tmp)
-        for file in ("worker.mjs","startup.mjs","friends.mjs","host.mjs","downloads.mjs","releases.mjs","release_archive.mjs","page.mjs","world.mjs","economy.mjs","trade_routes.mjs","almanac.mjs","atlas.mjs","atlas_style.mjs","map_players.mjs","territory.mjs","map_history.mjs"):
+        for file in ("worker.mjs","account.mjs","account_ui.mjs","startup.mjs","friends.mjs","host.mjs","downloads.mjs","releases.mjs","release_archive.mjs","page.mjs","world.mjs","economy.mjs","trade_routes.mjs","almanac.mjs","atlas.mjs","atlas_style.mjs","map_players.mjs","territory.mjs","map_history.mjs"):
             shutil.copy(ROOT/file,folder/file)
         (folder/"wrangler.json").write_bytes(encode(config(pin,uuid)))
         bundle=keys.resolve()
@@ -258,6 +262,11 @@ def deploy(pin,api,keys):
                     bindings["WORLD_WRITE"]=server_access(keys,"world-write.key")
                     if bindings["SERVER_READ"]==bindings["WORLD_WRITE"]:
                         raise ValueError("Use a distinct world publisher key")
+                    if pin.get("website_sign_in") is True:
+                        issuer=server_access(keys,"website-issuer.key")
+                        if issuer in bindings.values():
+                            raise ValueError("Use a dedicated Minecraft website issuer key")
+                        bindings["WEBSITE_ISSUER"]=issuer
             trial=server_access(keys,"trial-write.key")
             if trial in bindings.values():
                 raise ValueError("Use a dedicated playtest write key")

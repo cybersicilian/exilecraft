@@ -5,13 +5,13 @@ const modes = {minecraft:"XboxLive.signin", microsoft:"https://graph.microsoft.c
 const headers = {"Cache-Control":"private, no-store","X-Content-Type-Options":"nosniff"};
 const reply = (status, value={}) => Response.json(value,{status,headers});
 const encoder = new TextEncoder();
-function hex(bytes) {
+export function hex(bytes) {
   return [...new Uint8Array(bytes)].map(n=>n.toString(16).padStart(2,"0")).join("");
 }
-async function digest(token) {
+export async function digest(token) {
   return hex(await crypto.subtle.digest("SHA-256",encoder.encode(token)));
 }
-function id(kind,value) {
+export function id(kind,value) {
   if (typeof value !== "string" || !/^(?:[0-9a-f]{16}|[0-9a-f]{32}|[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12})$/i.test(value))
     throw new TypeError();
   const result = value.replaceAll("-","").toLowerCase();
