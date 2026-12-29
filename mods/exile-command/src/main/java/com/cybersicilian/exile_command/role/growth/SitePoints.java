@@ -1,7 +1,9 @@
 package com.cybersicilian.exile_command.role.growth;
 
+import com.cybersicilian.exile_command.compat.CommonsTowns;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
@@ -16,7 +18,7 @@ import net.minecraft.server.level.ServerLevel;
  * among the town's stores wherever the building stands ({@code TownGrowth.stores}); the stations by a work point are
  * worked by the town's tradespeople however far from the centre ({@code TradeStations}); and a stall point is where a
  * shopkeeper of the building's trade stands at the market hour when the town has no Market Hall
- * ({@code CommonsTowns.installStalls}). The other kinds (bed, door, sign, soil...) are read here and wired by nobody yet.
+ * ({@code CommonsTowns.installStalls}). The hall fittings use the ledger and door.
  * Only stages that stand count: a stage going up gives nothing until it is finished.
  */
 public final class SitePoints {
@@ -53,6 +55,15 @@ public final class SitePoints {
             }
         }
         return out;
+    }
+
+    /** Dedicated Town Hall rooms can be down the street from the original hall. Use their rotated points. */
+    static Optional<BlockPos> hall(TownBuilds.Town t, CommonsTowns.View town, String kind) {
+        return t.sites.values().stream().filter(s -> s.complete && TownPlan.townHall(s.blueprint))
+                .flatMap(s -> of(s, t.works.get(s.id)).stream())
+                .filter(p -> p.kind().equals(kind)).map(At::pos)
+                .filter(p -> town.contains(p.getX(), p.getZ()))
+                .min(Comparator.comparingDouble(p -> p.distSqr(town.hall())));
     }
 
     /** Every point of one of {@code kinds} in a town's raised buildings. */

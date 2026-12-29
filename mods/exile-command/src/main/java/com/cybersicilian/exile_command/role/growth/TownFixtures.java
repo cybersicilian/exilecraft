@@ -27,6 +27,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
  *   {@code StoreKeeping}), where its builders take their blocks from, and where a thief can help themselves.</li>
  *   <li><b>A notice board</b> (Exile Legends' {@code notice_board}, three wide and three high) beside the hall, where the town's asks are pinned:
  *   the reeve's, its folk's errands, and the goods its builders are waiting on ({@code BuildAsks}).</li>
+ *   <li><b>Town Hall signs</b> along the streets or on the approaches to the hall.</li>
  *   <li><b>A Census Board</b> by the ledger or on clear ground near the hall, including in older towns.</li>
  * </ul>
  *
@@ -87,7 +88,7 @@ final class TownFixtures {
                 changed = true;
             }
         }
-        return changed;
+        return HallSigns.lay(level, t, town, ground) || changed;
     }
 
     /** The board's notes turned to the hall, so folk coming out of it read them (a board without a facing as it is). */
@@ -99,14 +100,23 @@ final class TownFixtures {
         return s.setValue(BlockStateProperties.HORIZONTAL_FACING, d);
     }
 
+    /** A clear column with solid, dry support for a freestanding fitting. */
+    static boolean floor(ServerLevel level, BlockPos p) {
+        if (!level.getBlockState(p).isAir() || !level.getBlockState(p.above()).isAir()) return false;
+        var base = level.getBlockState(p.below());
+        return !base.hasBlockEntity() && base.getFluidState().isEmpty() && base.isFaceSturdy(level, p.below(), Direction.UP);
+    }
+
     /** The ground the town's fixtures take, as rects for {@link Sites#cut}. */
     static List<Sites.Rect> taken(TownBuilds.Town t) {
         List<Sites.Rect> out = new ArrayList<>();
         if (t.board != null) {   // its foot is the middle of its ground; a small one keeps the room to grow into
             out.add(new Sites.Rect(t.board.getX() - 1, t.board.getZ() - 1, t.board.getX() + 2, t.board.getZ() + 2));
         }
-        if (t.census != null) {
-            int x = t.census.getX(), z = t.census.getZ();
+        List<BlockPos> posts = new ArrayList<>(t.hallSigns);
+        if (t.census != null) posts.add(t.census);
+        for (BlockPos post : posts) {
+            int x = post.getX(), z = post.getZ();
             out.add(new Sites.Rect(x, z, x + 1, z + 1));
         }
         int across = YARD_SIDE + 2;

@@ -1,7 +1,6 @@
 package com.cybersicilian.exile_command.role.growth;
 
 import com.cybersicilian.exile_command.compat.CommonsTowns;
-import java.util.Comparator;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -24,11 +23,7 @@ final class CensusFixture {
 
     /** A dedicated hall can be a separate lot down the street. Use its rotated ledger point. */
     static BlockPos anchor(TownBuilds.Town t, CommonsTowns.View town) {
-        return t.sites.values().stream().filter(s -> s.complete && TownPlan.townHall(s.blueprint))
-                .flatMap(s -> SitePoints.of(s, t.works.get(s.id)).stream())
-                .filter(p -> p.kind().equals("ledger")).map(SitePoints.At::pos)
-                .filter(p -> town.contains(p.getX(), p.getZ()))
-                .min(Comparator.comparingDouble(p -> p.distSqr(town.hall()))).orElse(town.hall());
+        return SitePoints.hall(t, town, "ledger").orElse(town.hall());
     }
 
     static boolean lay(ServerLevel level, TownBuilds.Town t, CommonsTowns.View town) {
@@ -93,24 +88,18 @@ final class CensusFixture {
         return p.getX() >= r.x0() && p.getX() < r.x1() && p.getZ() >= r.z0() && p.getZ() < r.z1();
     }
 
-    private static boolean floor(ServerLevel level, BlockPos p) {
-        if (!level.getBlockState(p).isAir() || !level.getBlockState(p.above()).isAir()) return false;
-        var base = level.getBlockState(p.below());
-        return !base.hasBlockEntity() && base.getFluidState().isEmpty() && base.isFaceSturdy(level, p.below(), Direction.UP);
-    }
-
     private static boolean place(ServerLevel level, TownBuilds.Town t, CommonsTowns.View town, Block board,
                                  List<Sites.Rect> taken, BlockPos hall, BlockPos p) {
         int x = p.getX(), z = p.getZ();
         if (Math.abs(x - hall.getX()) > RANGE || Math.abs(z - hall.getZ()) > RANGE
-                || Math.abs(p.getY() - hall.getY()) > 3 || !town.contains(x, z) || !floor(level, p)) return false;
+                || Math.abs(p.getY() - hall.getY()) > 3 || !town.contains(x, z) || !TownFixtures.floor(level, p)) return false;
         if (TownFixtures.worked(town, x, z, 1) || taken.stream().anyMatch(r -> inside(r, p))) return false;
         // Leave a walkable corner beside the reader. Never plug a door or a one-wide passage.
         boolean ns = false, ew = false;
         for (Direction direction : Direction.Plane.HORIZONTAL) {
             BlockPos side = p.relative(direction);
             if (level.getBlockState(side).getBlock() instanceof DoorBlock) return false;
-            if (!floor(level, side)) continue;
+            if (!TownFixtures.floor(level, side)) continue;
             if (direction.getAxis() == Direction.Axis.X) ew = true;
             else ns = true;
         }

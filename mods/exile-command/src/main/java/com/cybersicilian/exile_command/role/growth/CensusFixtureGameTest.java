@@ -34,7 +34,7 @@ public final class CensusFixtureGameTest {
         return BuiltInRegistries.BLOCK.getOptional(CensusFixture.BOARD).orElse(Blocks.CHISELED_BOOKSHELF);
     }
 
-    private static BlockPos floor(GameTestHelper h) {
+    static BlockPos floor(GameTestHelper h) {
         Arena.forceLoad(h, new BlockPos(-5, 0, -5), new BlockPos(15, 7, 15));
         for (int x = 0; x <= 10; x++) for (int z = 0; z <= 10; z++) {
             h.setBlock(x, 2, z, Blocks.STONE);

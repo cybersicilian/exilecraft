@@ -11,7 +11,12 @@ Code on main, **not compiled yet** (AGENTS.md: no Gradle by default). Compile, G
 Base system: [docs/handoff/town-systems/lanes/settlements.md](handoff/town-systems/lanes/settlements.md) (Millénaire
 layouts, `TownGrowth`, `BuildWork`, menders raise plans from the stores).
 
-## Reading a settlement
+## Reading a Settlement
+
+Look for glowing **Town Hall** signs beside the street. The arrow shows the direction as you face the sign.
+↑ means straight ahead and ↓ means turn around. The compass bearing and distance in blocks are the same
+on both sides. They point straight toward the entrance, so follow the street around buildings. A settlement
+without a separate hall uses its central building or charter.
 
 Use the Town Charter or the open book on the Town Hall Ledger. At the Census Board, crouch and use it with
 empty hands. The same gesture on **bare cork** at the Notice Board opens the register. A pinned notice still
@@ -65,6 +70,9 @@ lands on them:
   nothing back). An ordinary stockpile: anyone sees it fill and anyone can take from it.
 - **A notice board** (`exile_legends:notice_board`) 3 to 9 blocks from the hall, when Legends is installed: three wide
   and three high on a clear 3 by 3 spot, or one block where there is no such spot.
+- **Town Hall signs** on up to four clear approaches, starting near the entrance and spreading out along
+  the streets. Towns without roads use open ground around the hall. Old towns gain signs on the same loaded
+  growth pass. If space is blocked, the town checks again in a minute.
 - **A Census Board** (`exile_legends:census_board`) beside the Town Hall Ledger where possible. A separate
   Town Hall room takes precedence over the settlement centre. In a chartered settlement without a desk, look near
   the charter. Crouch and use the board empty-handed, then select **Residents ▶** to read the full roll.

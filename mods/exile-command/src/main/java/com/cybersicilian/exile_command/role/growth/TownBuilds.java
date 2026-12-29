@@ -134,6 +134,9 @@ public final class TownBuilds extends SavedData {
         @Nullable public BlockPos census;
         /** In-memory backoff when the hall has no free floor. */
         long retryCensus;
+        /** Each successful post keeps its place even if a player later takes it down. */
+        final List<BlockPos> hallSigns = new ArrayList<>();
+        long retryHallSigns;
         /** More yards roped as its stores filled ({@link TownFixtures#MORE_YARDS} at most; #3340), first corners. */
         public final List<BlockPos> yards = new ArrayList<>();
         /** What the town is known for, from its ground ({@link Specialty}); null until read. */
@@ -266,6 +269,7 @@ public final class TownBuilds extends SavedData {
             if (t.yard != null) c.putLong("yard", t.yard.asLong());
             if (t.board != null) c.putLong("board", t.board.asLong());
             if (t.census != null) c.putLong("census", t.census.asLong());
+            if (!t.hallSigns.isEmpty()) c.putLongArray("hall_signs", t.hallSigns.stream().mapToLong(BlockPos::asLong).toArray());
             if (!t.yards.isEmpty()) c.put("yards", new LongArrayTag(t.yards.stream().mapToLong(BlockPos::asLong).toArray()));
             if (t.specialty != null) c.putString("specialty", t.specialty);
             c.put("growth", saveGrowth(t.growth));
@@ -329,6 +333,7 @@ public final class TownBuilds extends SavedData {
             if (c.contains("yard")) t.yard = BlockPos.of(c.getLong("yard"));
             if (c.contains("board")) t.board = BlockPos.of(c.getLong("board"));
             if (c.contains("census", Tag.TAG_LONG)) t.census = BlockPos.of(c.getLong("census"));
+            for (long l : c.getLongArray("hall_signs")) t.hallSigns.add(BlockPos.of(l));
             for (long l : c.getLongArray("yards")) t.yards.add(BlockPos.of(l));
             if (c.contains("specialty")) t.specialty = c.getString("specialty");
             loadGrowth(t.growth, c.getCompound("growth"));
