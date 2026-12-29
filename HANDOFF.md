@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 22:02 MST, by codex-mcp-client: #3709 Added opt-in state occupancy sweeps to the existing JFR stream, offline reader and 32-hook Light replay. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 22:06 MST, by codex-mcp-client: #3709 Combined effects reuse nine private targets on unchanged resizes in both profiles. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2026-12-28 · [Combined effects](docs/cave-effects.md#five-effects-together) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Reuse nine unchanged targets on both profiles. Check GUI scale, portals and Windows RAM in game.
 
 **2026-12-28 · [Web changelog](launcher/delivery/README.md#automatic-website-releases) · [#3706](https://github.com/cybersicilian/exilecraft/issues/3706)** · Nightlies .5–.8 have topics and .8 highlights save instructions. Verified 62 notes and 16 tag links locally. Check /changelog on the next authorized Worker deployment.
 
@@ -339,6 +341,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md) · [17:06–18:01 MST](docs/handoff/deltas-2026-12-28-evening.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-28 22:06 MST** · codex-mcp-client · `main` `6abe9e3`→`c9713f2` (4 commits) · `h-c7d5df` — #3709 Combined effects reuse nine private targets on unchanged resizes in both profiles. **Next:** Keep #3750 release independent. Measure GUI scale, fullscreen, packs, portal interaction, frame times and actual 8 GB Windows process RAM when cleared. **Decided:** Preserve pass updates and fall back on new sizes and masked clears. 171 pixel comparisons. Full effect buffer option saved 42–45 MB at 1080p and 153–156 MB at 3456x2168 on isolated Mac after drawing all five. Versus 6abe9e3aef, reuse reduced matched median resize time from 48.67 to 36.49 ms but yielded no further resident saving.
 - **2026-12-28 22:02 MST** · codex-mcp-client · `main` `6abe9e3`→`11cf34a` (3 commits) · `h-b2a7c4` — #3709 Added opt-in state occupancy sweeps to the existing JFR stream, offline reader and 32-hook Light replay. Verified pilot median 9.936 GB from 115 OS readings in nine interrupted stretches. Pre-release evidence only. **Next:** On an approved diagnostic build verify field access and coverage through travel, reload and rejoin. Remove the flag for paired physical memory and FPS runs. Windows still pending. Local evidence in goal-in-exilecraft-go-through-every/work/occ. **Decided:** No new launch or recorder. Count references via refersTo(null) and share one private row per overlapping state. Reject missing or interrupted evidence. Keep defaults unchanged.
 - **2026-12-28 21:59 MST** · codex-mcp-client · `main` `0eec133`→`7a5fc1d` (1 commit) · `h-74e962` — Grouped website changelogs by topic and highlighted .8 save guidance (#3706). All 62 notes and 16 tag links replayed in order. Chrome filters and history passed on three local routes at 320–1280 px. **Next:** Verify /changelog at the next authorized delivery Worker deployment (#3706). **Decided:** Use release headings as Git links and optional plain-text topics for new notes, preserving published metadata.
 - **2026-12-28 21:55 MST** · codex-mcp-client · `main` `b9727c5`→`0eec133` (9 commits) · `h-2fbf4f` — Field guides cover 1,236 creature pages, 625 plants and 207 minerals. Cassowary and locked-name lookup checked offline. **Next:** Check discovery on the next combined build with #3782 and #3572. **Decided:** Keep study gates. Resolve shared forms consistently and index eligible locked ids for exact searches. **Issues:** opened #3782.

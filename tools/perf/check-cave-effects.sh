@@ -2,10 +2,18 @@
 # Java 21, Python 3.11+, hidden desktop GL context. No launcher or game.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
-if [[ $# -gt 2 || ( $# -eq 2 && "$2" != --mac-footprint && "$2" != --mac-idle-control && "$2" != --mac-swap && "$2" != --mac-stencil && "$2" != --mac-screen ) ]]; then
-    echo "Usage: $0 GAME [--mac-footprint|--mac-idle-control|--mac-swap|--mac-stencil|--mac-screen]" >&2
+usage() {
+    echo "Usage: $0 GAME [--mac-footprint|--mac-idle-control|--mac-swap|--mac-stencil|--mac-screen|--mac-combined|--mac-combined-hd]" >&2
     exit 2
-fi
+}
+[[ $# -eq 1 || $# -eq 2 ]] || usage
+color=false
+case "${2:-}" in
+    --mac-swap|--mac-stencil|--mac-screen|--mac-combined|--mac-combined-hd) color=true ;;
+    --mac-footprint|--mac-idle-control) ;;
+    "") [[ $# -eq 1 ]] || usage ;;
+    *) usage ;;
+esac
 game=$(cd "${1:?Pass the .minecraft directory or a matching mods fixture root}" && pwd)
 core=mods/exile-core/src/main/java/com/cybersicilian/exile_core
 dev="$PWD/mods/exile-core/build/moddev"
@@ -48,7 +56,7 @@ compile=(javac -J-Xmx320m -J-XX:ActiveProcessorCount=1 -proc:none --release 21 -
 "${compile[@]}" -d "$out/test" tools/perf/caves/*.java
 (cd "$out"; java -Xmx164m -XX:ActiveProcessorCount=1 -ea -cp "$out/test:$cp" WeaveSwap)
 if [[ $# -eq 2 ]]; then
-    if [[ "$2" == --mac-swap || "$2" == --mac-stencil || "$2" == --mac-screen ]]; then cp="$out/swap:$cp"; fi
+    if [[ "$color" == true ]]; then cp="$out/swap:$cp"; fi
     perf="$PWD/tools/perf"
     cd "$out"
     python3 -B "$perf/cave_physical.py" "$out/test:$cp" "$2"

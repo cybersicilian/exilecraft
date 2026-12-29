@@ -45,6 +45,74 @@ This measures the isolated Mac process. Keep the transient allocation sample sep
 Check in-game shader packs, first draw, frame times and process peak on both profiles.
 Discrete GPU savings may appear in VRAM.
 
+## Five effects together
+
+The combined Java 21 check keeps Minecraft blur and entity outlines plus
+irradiation, holograms and purple witch effects on one main framebuffer.
+All nine private targets stay live. The existing **Effect buffer memory**
+switch controls all five chains on Compact and Standard.
+
+### Repeated display resize
+
+Minecraft can send a resize while the pixel dimensions stay the same. Keep
+projection and pass matrix updates. When a private target already matches
+both the view and storage size, reset filtering and clear its color, depth
+and stencil in place. Changing pixel size, scissoring, partial write masks
+or an unexpected target type keeps the original allocation path.
+
+The transformed GL check counted nine full-size allocations on an unchanged
+resize without reuse and zero with it. Actual size changes still made nine.
+The test fills prior attachments, checks clears, bindings and filtering,
+and compares five outputs before resize, after an identical resize and after
+a true resize. All 45 pixel comparisons passed across stencil off, separate
+stencil and combined depth/stencil. The other 126 comparisons also passed.
+
+### Combined Mac results
+
+Use the matching .8 client directory and the Java 21 environment described below.
+
+```sh
+~/.local/bin/agent-check --gib 2 -- bash tools/perf/check-cave-effects.sh "$GAME" --mac-combined-hd
+~/.local/bin/agent-check --gib 2 -- bash tools/perf/check-cave-effects.sh "$GAME" --mac-combined
+```
+
+Each resolution used four fresh processes in original, optimized, optimized,
+original order. Both paths warmed up first. Each process used a fixed 224 MiB
+heap and stencil on the main target. The sampler waited five seconds for the
+empty baseline and two seconds at each settled draw. Each difference subtracts
+the process’s own empty reading with the main framebuffer still live. Positive
+values mean the optimized process used less physical memory.
+
+| Memory saved | 1920 × 1080 | Reversed | 3456 × 2168 | Reversed |
+| --- | ---: | ---: | ---: | ---: |
+| After setup settled | 54.08 MB | 54.07 MB | 193.27 MB | 196.44 MB |
+| After drawing all five | 42.42 MB | 45.29 MB | 153.01 MB | 156.29 MB |
+| After three resizes and redraws | 42.55 MB | 45.89 MB | 152.91 MB | 156.29 MB |
+
+All eight processes returned within 2 MiB of the empty baseline after release.
+The combined result includes the earlier private stencil and depth changes.
+Use it in place of adding the separate effect runs below. Immediate samples
+can include driver allocations and are unsuitable for estimating the peak.
+
+### Isolating unchanged-size reuse
+
+A third four-process run at 1080p compared the same five optimized chains
+at `6abe9e3aef` with this change. Both paths requested 126,489,600 attachment
+component bytes. Each process sent three identical resizes and redrew all
+effects between them. The median time to resize through GPU completion fell
+from 48.67 to 36.49 ms across six samples per path. Times varied widely
+(24.32–90.81 ms before and 17.66–64.29 ms after). The main target stayed
+live and was excluded from the resize.
+
+Immediate physical samples were 0.39–3.33 MB higher with reuse. After drawing,
+the differences were within baseline drift. Attribute the resident savings
+above to the combined buffer layout. The resize change removes nine allocation
+calls and showed a lower median time in this small trial.
+
+A synchronized resize in this fixture does not measure gameplay FPS. Check
+GUI scale, fullscreen, portals, glowing entities and packs with the complete
+game in both profiles. Discrete GPUs may show savings in VRAM.
+
 ## Blur and entity outlines
 
 Minecraft loads its menu blur and entity outline chains during renderer setup.

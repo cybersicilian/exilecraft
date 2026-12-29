@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_core.client.perf;
 
+import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.pipeline.TextureTarget;
+import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
 import static org.lwjgl.opengl.GL30C.*;
 
@@ -27,6 +29,32 @@ public final class CaveSwapTarget extends TextureTarget {
     @Override public void createBuffers(int width, int height, boolean clearError) {
         super.createBuffers(width, height, clearError);
         if (stencil) attachMask();
+    }
+
+    /** A full clear can replace reallocation only for these owners' ordinary private targets. */
+    public static boolean resetIfUnchanged(RenderTarget target, int w, int h, boolean clearError) {
+        if (w <= 1 || h <= 1 || target.width != w || target.height != h
+                || target.viewWidth != w || target.viewHeight != h || target.frameBufferId <= 0
+                || (target.getClass() != TextureTarget.class && target.getClass() != CaveSwapTarget.class)
+                || !RenderSystem.isOnRenderThread()) return false;
+
+        // A masked clear could leave previous pixels behind. Preserve the original resize there.
+        if (glIsEnabled(GL_SCISSOR_TEST) || !glGetBoolean(GL_DEPTH_WRITEMASK)
+                || (target.isStencilEnabled() && (glGetInteger(GL_STENCIL_WRITEMASK) & 255) != 255)) return false;
+        int[] channels = new int[4];
+        glGetIntegerv(GL_COLOR_WRITEMASK, channels);
+        for (int enabled : channels) if (enabled == 0) return false;
+
+        // Mirror RenderTarget._resize and createBuffers, including their outgoing bindings.
+        GlStateManager._enableDepthTest();
+        target.setFilterMode(GL_NEAREST);
+        if (target.isStencilEnabled()) {
+            target.bindWrite(false);
+            glClearBufferiv(GL_STENCIL, 0, new int[4]);
+        }
+        target.clear(clearError);
+        target.unbindRead();
+        return true;
     }
 
     private void attachMask() {

@@ -13,11 +13,19 @@ IDLE = "--mac-idle-control"
 SWAP = "--mac-swap"
 STENCIL = "--mac-stencil"
 SCREEN = "--mac-screen"
-COLOR_TESTS = (SWAP, STENCIL, SCREEN)
+COMBINED = "--mac-combined"
+HD = "--mac-combined-hd"
+COLOR_TESTS = (SWAP, STENCIL, SCREEN, COMBINED, HD)
+RESIZES = ["resize0", "resize1", "resize2"]
 EFFECTS = ["irradiated", "hologram", "purple_witch"]
 
 
 def verify(workload, captures, times):
+    if workload in (COMBINED, HD):
+        stages = ["empty", "idle", "settled", "hot", *RESIZES, "redrawn", "released"]
+        if list(captures) != stages or list(times) != RESIZES:
+            raise SystemExit("Incomplete combined draw or resize observations")
+        return
     if workload == SCREEN:
         if list(captures) != ["empty", "idle", "settled", "hot", "released"] or times:
             raise SystemExit("Incomplete screen effect observations")
@@ -32,12 +40,15 @@ def measure(classpath, mode, workload):
     times = {}
     captures = {}
     swap = workload in COLOR_TESTS
+    runner = {STENCIL: SWAP, HD: COMBINED}.get(workload, workload)
     cmd = ["java", "-Xms224m", "-Xmx224m", "-XX:+AlwaysPreTouch", "-XX:ActiveProcessorCount=1",
            "-ea", "-Djava.awt.headless=true", "-Dfixture.swap=" + str(swap).lower(),
-           "-XstartOnFirstThread", "-cp", classpath, "CheckCaveGL", mode, SWAP if workload == STENCIL else workload]
+           "-XstartOnFirstThread", "-cp", classpath, "CheckCaveGL", mode, runner]
     if swap:
         # Keep the offline sampler small and avoid background C2 compilation across anchors.
-        cmd[1:1] = ["-XX:TieredStopAtLevel=1", "-XX:+UseSerialGC", "-Dfixture.stencil=" + str(workload in (STENCIL, SCREEN)).lower()]
+        cmd[1:1] = ["-XX:TieredStopAtLevel=1", "-XX:+UseSerialGC", "-Dfixture.stencil=" + str(workload != SWAP).lower()]
+    if workload == HD:
+        cmd.insert(1, "-Dfixture.hd=true")
     with subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True) as proc:
         counter = MacCounters(proc.pid, "post-effect-fixture")
         for line in proc.stdout:
@@ -84,7 +95,7 @@ def summarize(observations):
 
 def main():
     if sys.platform != "darwin" or len(sys.argv) != 3 or sys.argv[2] not in (DRAW, IDLE, *COLOR_TESTS):
-        raise SystemExit("Use check-cave-effects.sh with --mac-footprint, --mac-idle-control, --mac-swap, --mac-stencil or --mac-screen on macOS")
+        raise SystemExit("Use check-cave-effects.sh with a supported --mac-* workload on macOS")
     workload = sys.argv[2]
     candidate = "color" if workload in COLOR_TESTS else "deferred"
     order = ["original", candidate, candidate, "original"]
@@ -92,7 +103,12 @@ def main():
     report = summarize(observations)
     if workload in COLOR_TESTS:
         report["adjustedOriginalMinusColor"] = report.pop("adjustedOriginalMinusDeferred")
-    print(json.dumps(dict(order=order, workload=workload, requestNanos=times, **report), indent=2))
+    if workload in (COMBINED, HD):
+        report["resizeNanos"] = times
+        report["dimensions"] = [1920, 1080] if workload == HD else [3456, 2168]
+    else:
+        report["requestNanos"] = times
+    print(json.dumps(dict(order=order, workload=workload, **report), indent=2))
     if not report["stableAnchors"]:
         raise SystemExit("Unstable empty/released baselines. Keep raw data and repeat the full comparison.")
 

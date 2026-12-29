@@ -381,6 +381,7 @@ public class CheckCaveGL {
             Minecraft.main.destroyBuffers();
             assert glGetError()==GL_NO_ERROR;
         }
+        if (SWAP) CombinedEffects.compare(off,on);
         System.out.println("PASS swap="+SWAP+" three chains, 54 comparisons, reload, override, resize, masks, scissor, depth and cleanup");
     }
 
@@ -487,6 +488,7 @@ public class CheckCaveGL {
                 check();
                 if (SWAP) CheckScreenGL.screenCheck();
             }
+            else if (args.length==2 && args[1].equals("--mac-combined")) CombinedEffects.measure(args[0]);
             else if (args.length==2 && args[1].equals("--mac-screen")) CheckScreenGL.measure(args[0]);
             else if (args.length==2) sample(args[0],switch (args[1]) {
                 case "--mac-footprint", "--mac-swap" -> true;
