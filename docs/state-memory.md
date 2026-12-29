@@ -951,7 +951,10 @@ creation. This one looks up a face before calling BlockModel.bakeFace in
 ElementsModel.addQuads. A hit still goes through the original culled or
 unculled builder call, including FerriteCore. The trial adds no draw hook.
 
-Only model names beginning with `handcrafted:block/` and the stock block
+The original catalog path accepts `handcrafted:block/`. The
+[generated furniture trial](#generated-furniture-and-small-model-sets)
+also accepts `everycomp:block/hc/` with an ordinary Handcrafted sprite in
+`block/table/sheet/` or `block/fancy_bed/cushion/`. Only the stock block
 context, simple builder, sprite, element, UV class, default face data and
 identity block rotation qualify. Ordinary element rotations are part of the
 key. A non-null quaternion from The Sift bypasses the cache even for an
@@ -1036,8 +1039,91 @@ cache it won only two pairs, taking 120.07 ms against 113.39 ms stock.
 Keep both options off by default. Check actual model names and eligible
 hits, live faces after GC, textures, lighting, culling and resource reload.
 Compare first draws, p95/p99 frame times, FPS and physical footprint on
-the same furniture route. This test covers no generated Every Compat models
+the same furniture route. The Handcrafted catalog test covers no generated Every Compat models
 and does not measure gameplay or establish a process-level saving.
+
+## Generated furniture and small model sets
+
+Run `~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-quad-pool.sh "$GAME" --generated`
+on the completed .7 Compact control above. The replay verifies the Every Compat
+1.21-2.11.62 JAR and a digest of the generated sample. Of 80,561 distinct model
+names used by a variant with only the model field, take the first 4,096 by
+SHA-256 of the name. Sort those by name and omit 78 vanilla cube parents.
+The 4,018 Handcrafted children inherit geometry, resolve their own textures
+and produce 155,130 faces. Stock vertex digest `6bf2c15ab8d44c2c`.
+This samples different woods and furniture. Player request frequencies are unknown.
+
+Use the same four separately woven bake paths as above. Start with a new
+index per fresh or shuffled pass, outside the timed interval. Retain the
+same index and the first pass models for the repeat. In a separate untimed
+pass walk progressively larger prefixes of the seed 3709 shuffle. Charge
+8 bytes for every slot plus 272 for every occupied entry, count each
+avoided face at 48 bytes and omit fixed object headers. This assumes the
+same compressed reference layout as the earlier replay. A negative result
+means the cache costs memory. Model eviction can make that cost larger.
+
+A private attempt waited for a second miss even at an empty slot and tried
+every eligible generated face. It saved 54,667 face objects but filled
+12,165 slots, costing **815,936 bytes net** at 4,018 models. On the original
+Handcrafted shuffle this admission rule with faceOrder lost seven of eight
+CPU comparisons against stock. Discarded. The sample has 653 different
+wood textures, 65 cushion textures, 17 table sheets and 16 bed sheets.
+
+The first fabric filter looked for those words in each face reference.
+It passed artificial names and then got **zero** hits on the sample.
+The real parents use numbered keys, including `#0` for both fabric and
+wood. The corrected test supplies named sprite contents and uses numbered
+keys at the actual mixin site. Of 155,130 face references, 65,021 resolve
+through cushion, sheet or sheets aliases. It checks included and excluded namespaces,
+the two face lists and collector bypass. The timing loop passes a constant
+qualifying model name and the resolved sprite. It omits context and builder
+type checks and uses synthetic atlas positions as in the source test.
+
+Indexing all six fabric families with the original admission policy cost
+0.68, 0.77 and 0.33 MiB at 256, 1,024 and 2,048 models. It saved 0.84 MiB
+at 4,018, with 5,231 occupied slots. The narrower trial below looks at
+the two families with the best observed reuse of identical geometry
+across wood species. It leaves the original Handcrafted path unchanged
+and uses its existing index. The Every Compat version is now also
+required at the mixin gate. Launch options are unchanged.
+
+| Shuffled models held | Faces | Avoided | Entries | Net saving in MiB |
+|---:|---:|---:|---:|---:|
+| 256 | 10,308 | 924 | 791 | -0.29 |
+| 1,024 | 40,920 | 5,746 | 1,357 | -0.21 |
+| 2,048 | 79,806 | 12,027 | 1,492 | +0.04 |
+| 4,018 | 155,130 | 25,221 | 1,549 | +0.63 |
+
+| Shuffle | Median CPU ms | Allocated MiB | Faster than stock |
+|---|---:|---:|---:|
+| stock | 74.519 | 75.938 | — |
+| order | 71.054 | 64.737 | 3/8 |
+| elements | 77.269 | 65.476 | 1/8 |
+| combined | 72.491 | 55.973 | 5/8 |
+
+The narrowed trial with faceOrder saved **0.63 MiB** of face storage
+when all 4,018 models stayed live. At 1,024 models it still cost 0.21 MiB.
+The shuffled median allocation fell 26% against stock. The combination
+beat stock in five CPU pairs and trailed faceOrder alone on median CPU.
+In name order, first-pass medians were 90.517 ms stock and 82.975 ms
+combined, with 75.938 and 55.993 MiB allocated respectively.
+
+The original `--elements` regression matched all 471,450 faces in 11,903
+Handcrafted models. Under the same updated protocol, the first 256, 1,024
+and 2,048 shuffled models cost 1.47, 1.71 and 0.78 MiB respectively.
+Holding the entire set saved **10.69 MiB** with 13,149 occupied entries.
+The previous 9.82 MiB estimate charged a completely full index.
+Combined median CPU in source order fell from 129.878 to 82.251 ms.
+Shuffled CPU rose from 159.601 to 163.118 ms despite winning five of eight
+pairs. The earlier shuffled CPU win did not reproduce consistently.
+
+Keep the trial disabled. Test a mixed furniture route and eviction with
+the release operator. The two catalogs can compete for the same slots,
+so their savings cannot be added together. Confirm the sprites in the
+active packs, check first-draw and p95/p99 frame times and FPS, and
+measure the process after leaving the area and after resource reload.
+A positive offline result on a fully retained sample does not establish
+a live memory reduction.
 
 ## Deferring NeoForge menu screens
 

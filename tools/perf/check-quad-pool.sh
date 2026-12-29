@@ -11,11 +11,16 @@ out=$(mktemp -d)
 trap 'rm -rf -- "$out"' EXIT
 case ${2:-} in
     "") modes=(stock faces); placed=false ;;
-    --elements) modes=(stock order elements combined); placed=true ;;
+    --elements|--generated) modes=(stock order elements combined); placed=true ;;
     --winding|--paired) modes=(stock order faces both); placed=true ;;
-    *) echo "Expected GAME [--winding | --paired | --elements]" >&2; exit 1 ;;
+    *) echo "Expected GAME [--winding | --paired | --elements | --generated]" >&2; exit 1 ;;
 esac
-python3 -B tools/perf/quad-pool/inputs.py "$root" "$game" "$out" "$placed"
+python3 -B tools/perf/quad-pool/inputs.py "$root" "$game" "$out" "$placed" "${2:-}"
+sample=(-Dtest.generated=false)
+if [[ ${2:-} == --generated ]]; then
+    python3 -B tools/perf/quad-pool/generated.py "$game" "$out/subset"
+    sample=(-Dtest.generated=true)
+fi
 cp="$(cat "$out/extra"):$(paste -sd: "$dev/gameTestServerLegacyClasspath.txt")"
 for jar in "$dev"/artifacts/*-merged.jar "$dev"/artifacts/neoforge-21.1.267.jar \
     "$deps"/io.github.llamalad7/mixinextras-neoforge/0.5.5/*/*.jar "$game"/mods/exile_core.jar "$(cat "$out/jar")" "$(cat "$out/models")"; do
@@ -43,15 +48,15 @@ jvm=(java -XX:+UseSerialGC -XX:ActiveProcessorCount=1 -XX:CICompilerCount=2 -Xba
 jvm+=("-Dtest.placed=$placed")
 for mode in "${modes[@]}"; do
     "${jvm[@]}" -cp "$out:$cp" -XX:TieredStopAtLevel=1 -Xmx128m WeavePool "$mode"
-    if [[ ${2:-} == --paired || ${2:-} == --elements ]]; then continue; fi
+    if [[ ${2:-} == --paired || ${2:-} == --elements || ${2:-} == --generated ]]; then continue; fi
     "${jvm[@]}" -cp "$out/$mode:$out:$cp" -Xmx224m -javaagent:probe.jar CheckPool "$mode" "$(cat models)"
 done
-if [[ ${2:-} == --elements ]]; then
+if [[ ${2:-} == --elements || ${2:-} == --generated ]]; then
     "${jvm[@]}" -cp "$out/site:$out/stock:$out:$cp" -Xmx96m CheckElements site false
     "${jvm[@]}" -cp "$out/site:$out/combined:$out:$cp" -Xmx96m CheckElements site true
     "${jvm[@]}" -cp "$out/unknown:$out/stock:$out:$cp" -Xmx96m CheckElements extra
     "${jvm[@]}" -cp "$out/stock:$out:$cp" -Xmx128m -javaagent:probe.jar CheckElements
-    "${jvm[@]}" -Dtest.elements=true -cp "$out/stock:$out:$cp" -Xmx224m CompareBakes "$(cat models)"
+    "${jvm[@]}" "${sample[@]}" -Dtest.elements=true -cp "$out/stock:$out:$cp" -Xmx224m CompareBakes "$(cat models)"
     exit
 fi
 if [[ ${2:-} == --paired ]]; then

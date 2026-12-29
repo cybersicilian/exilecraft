@@ -129,7 +129,7 @@ public final class CheckPool {
         for (int i = 0; name.startsWith("#") && i <= textures.size(); i++)
             name = textures.getOrDefault(name.substring(1), "missing");
         if (name.startsWith("#")) throw new IllegalStateException("texture cycle");
-        return TILES.computeIfAbsent(name, key -> new TextureAtlasSprite(TILES.size()));
+        return TILES.computeIfAbsent(name, key -> new TextureAtlasSprite(TILES.size(), key));
     }
 
     private static List<BlockElement> elements(JsonObject obj) {
@@ -158,7 +158,13 @@ public final class CheckPool {
             }
         }
         var parents = new IdentityHashMap<JsonObject, List<BlockElement>>();
-        for (var source : sources.values()) {
+        Collection<JsonObject> models = sources.values();
+        if (Boolean.getBoolean("test.generated")) {
+            try (var rows = java.nio.file.Files.lines(java.nio.file.Path.of("subset"))) {
+                models = rows.map(line -> JsonParser.parseString(line).getAsJsonObject()).toList();
+            }
+        }
+        for (var source : models) {
             var textures = new HashMap<String,String>();
             List<BlockElement> parts = List.of();
             for (int level = 0; source != null; level++) {
@@ -171,7 +177,7 @@ public final class CheckPool {
             }
             if (!parts.isEmpty()) visitor.visit(parts, textures);
         }
-        return sources.size();
+        return models.size();
     }
 
     private static void bake(String file) throws Exception {

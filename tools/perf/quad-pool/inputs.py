@@ -29,6 +29,8 @@ def subset(jar, file, hook, dest):
 
 if not tomllib.loads((game / "config/ferritecore-mixin.toml").read_text())["bakedQuadDeduplication"]:
     raise ValueError("Replay requires FerriteCore quad sharing")
+if "--generated" in sys.argv:
+    pinned("every-compat")
 models, ferrite = pinned("handcrafted"), pinned("ferrite-core")
 (out / "models").write_text(str(models))
 (out / "jar").write_text(str(ferrite))

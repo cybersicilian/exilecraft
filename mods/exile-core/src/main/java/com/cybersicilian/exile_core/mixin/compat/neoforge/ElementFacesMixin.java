@@ -34,7 +34,7 @@ abstract class ElementFacesMixin {
             ModelBaker baker, Function<Material, TextureAtlasSprite> sprites, ModelState outer) {
         if (exile$elements != null && builder.getClass() == IModelBuilder.Simple.class
                 && context.getClass() == BlockGeometryBakingContext.class
-                && ElementFaces.accepts(context.getModelName()))
+                && ElementFaces.accepts(context.getModelName(), sprite))
             return exile$elements.bake(part, face, sprite, side, state, BlockModel::bakeFace);
         return BlockModel.bakeFace(part, face, sprite, side, state);
     }

@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 20:43 MST, by codex-mcp-client: #3709 JEI recipe lookups in Compact and Standard. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 21:02 MST, by codex-mcp-client: #3709 Generated furniture face reuse and small-set memory checks. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -72,7 +72,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-28 · #3760 [Frames](docs/multiblock-fittings.md) · [50 internals](docs/machine-components.md) · [65 fittings](docs/installation-costs.md)** · 92 builds, 85 recipes, 13 holograms, 19 animated dials. Prior clips ~/Documents/Codex/2026-12-28/let/outputs/showcase/index.html. #3759 #3769 #3773.
 
-**2026-12-28 · [States, models and menus](docs/state-memory.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Seventeen trials off. Test elementFaces with faceOrder after #3750. Combined saved 9.82 MiB modeled and 9% bake CPU in shuffled Handcrafted replay. Check live retention, first draws and reload. Isolated class deferrals covered 115 structure pieces, 149 nonliving entities, 554 block entities and 298 screens. Check saved chunks, first volleys and menu latency. 15,699 registrations across 63 mods saved 21.89 MiB Metaspace. Variants saved 63 MiB allocation. Weak multipart sharing saved 8.32 MiB with higher miss CPU. Unused codecs saved 5.58 MiB. With 30 mixins, stateTraits=true 128 → 88 B plus 48 per row. reactions 120 B without rows. lighting 80 B plus 24 per light row and full snapshots, slower reads. stateSlots saves another 8 B less 24 per active row. After #3750 test saves, pistons, lava, drops, menus, RAM, first draws and FPS. [Decocraft](docs/mesh-memory.md#cold-vertex-layout) saved 15.63 MiB across unopened lists.
+**2026-12-28 · [States, models and menus](docs/state-memory.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Seventeen trials off. After #3750 compare faceOrder alone and with elementFaces on mixed furniture, eviction and reload. Shuffled full Handcrafted saved 10.69 MiB modeled but median CPU rose 2%. Every Compat sample saved 0.63 MiB separately. Small sets lost RAM. Isolated class deferrals covered 115 structure pieces, 149 nonliving entities, 554 block entities and 298 screens. Check saved chunks, first volleys and menu latency. 15,699 registrations across 63 mods saved 21.89 MiB Metaspace. Variants saved 63 MiB allocation. Weak multipart sharing saved 8.32 MiB with higher miss CPU. Unused codecs saved 5.58 MiB. With 30 mixins, stateTraits=true 128 → 88 B plus 48 per row. reactions 120 B without rows. lighting 80 B plus 24 per light row and full snapshots, slower reads. stateSlots saves another 8 B less 24 per active row. After #3750 test saves, pistons, lava, drops, menus, RAM, first draws and FPS. [Decocraft](docs/mesh-memory.md#cold-vertex-layout) saved 15.63 MiB across unopened lists.
 
 **2026-12-28 · [Power conversions](docs/progression/design-calls-laser-power.md) · [#267](https://github.com/cybersicilian/exilecraft/issues/267)** · Fork only for lasers. Stock 160 electrical → 128 beam → 96 electrical. Offline javac, rate sweep and gates passed. Ian kept upstream 1.2.14 pinned.
 
@@ -350,6 +350,8 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md) · [17:06–18:01 MST](docs/handoff/deltas-2026-12-28-evening.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-28 21:02 MST** · codex-mcp-client · `h-2f0676` — #3709 Generated furniture face reuse and small-set memory checks. **Next:** Coordinate with #3750 operator on a matched .8 mixed furniture route comparing faceOrder alone and combined, with eviction, rejoin, frame tails, FPS and physical memory.
+- **2026-12-28 20:48 MST** · codex-mcp-client · `h-b92eb3` — #3760 Local service-core production routes, 213 jobs covering 57 native families and the installation catalogue. **Next:** Run RouteGameTest in service_fittings in the next authorized combined pack.
 - **2026-12-28 20:43 MST** · codex-mcp-client · `h-a27d1a` — #3709 JEI recipe lookups in Compact and Standard. **Next:** Respect #3750 stability hold.
 - **2026-12-28 20:37 MST** · codex-mcp-client · `h-1a56f1` — #3709 Disabled elementFaces trial for Handcrafted. **Next:** After #3750 clearance check actual cache hits, first draws, GC retention, reload, p95/p99 frames and process footprint on matched furniture routes.
 - **2026-12-28 20:28 MST** · codex-mcp-client · `h-dfe38f` — #3709 Tinkers inlay reloads release native bases inside palette tasks. **Next:** Respect #3750 pause.

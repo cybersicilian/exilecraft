@@ -24,7 +24,7 @@ public final class CheckElements {
     static void pins(boolean enabled) {
         String flag = "exilecraft.experiment.elementFaces";
         String hook = "com.cybersicilian.exile_core.mixin.compat.neoforge.ElementFacesMixin";
-        var versions = Map.of("sodium", "0.8.13+mc1.21.1", "moreculling", "1.0.11", "the_sift", "2.0.6",
+        var versions = Map.of("everycomp", "1.21-2.11.62", "sodium", "0.8.13+mc1.21.1", "moreculling", "1.0.11", "the_sift", "2.0.6",
                 "handcrafted", "4.0.3", "neoforge", "21.1.267", "ferritecore", "7.0.3");
         var mods = new HashMap<String, ModFileInfo>();
         versions.forEach((id, v) -> mods.put(id, new ModFileInfo(List.of(CheckOptimizationOptions.mod(id, v)))));
@@ -154,15 +154,26 @@ public final class CheckElements {
     private static void site(boolean enabled) throws Exception {
         var owner = BlockModel.class.getConstructor().newInstance();
         var context = new BlockGeometryBakingContext(owner);
-        var sprite = new TextureAtlasSprite(7);
         var call = ElementsModel.class.getDeclaredMethod("addQuads", IGeometryBakingContext.class,
                 IModelBuilder.class, ModelBaker.class, Function.class, ModelState.class);
         call.setAccessible(true);
-        Function<Material,TextureAtlasSprite> tiles = material -> sprite;
-        for (String name : List.of("handcrafted:block/chair", "other:block/chair", "handcrafted:item/chair")) {
+        record Case(String name, String texture, boolean eligible) {}
+        for (var test : List.of(new Case("handcrafted:block/chair", "everycomp:block/hc/wood", true),
+                new Case("other:block/chair", "handcrafted:block/table/sheet/red", false),
+                new Case("handcrafted:item/chair", "handcrafted:block/table/sheet/red", false),
+                new Case("everycomp:block/hc/bench", "handcrafted:block/bench/cushion/red", false),
+                new Case("everycomp:block/hc/table", "handcrafted:block/table/sheet/red", true),
+                new Case("everycomp:block/hc/bed", "handcrafted:block/fancy_bed/sheets/red", false),
+                new Case("everycomp:block/hc/bed", "handcrafted:block/fancy_bed/cushion/red", true),
+                new Case("everycomp:block/hc/table", "other:block/table/sheet/red", false),
+                new Case("everycomp:block/hc/bench", "everycomp:block/hc/wood", false),
+                new Case("everycomp:block/other/table", "handcrafted:block/table/sheet/red", false))) {
+            var sprite = new TextureAtlasSprite(7, test.texture());
+            Function<Material,TextureAtlasSprite> tiles = material -> sprite;
+            String name = test.name();
             owner.name = name;
             for (boolean culled : new boolean[]{true,false}) {
-                var face = new BlockElementFace(culled ? Direction.NORTH : null, -1, "#test",
+                var face = new BlockElementFace(culled ? Direction.NORTH : null, -1, "#0",
                         new BlockFaceUV(new float[]{1,2,14,15},90));
                 var p = new BlockElement(new Vector3f(0,1,2),new Vector3f(16,14,13),
                         Map.of(Direction.NORTH,face),null,true);
@@ -173,7 +184,7 @@ public final class CheckElements {
                 var faces = culled ? (List<?>) ((Map<?,?>)value(inner,"culledFaces")).get(Direction.NORTH)
                         : (List<?>) value(inner,"unculledFaces");
                 assert faces.size() == 3;
-                assert (faces.get(1) == faces.get(2)) == (enabled && name.equals("handcrafted:block/chair"));
+                assert (faces.get(1) == faces.get(2)) == (enabled && test.eligible());
                 var collector = new ArrayList<BakedQuad>();
                 call.invoke(model,context,IModelBuilder.collecting(collector),null,tiles,BlockModelRotation.X0_Y0);
                 assert collector.size()==3 && collector.get(1)!=collector.get(2);
@@ -194,8 +205,7 @@ public final class CheckElements {
             return;
         }
         assert cache != null;
-        assert ElementFaces.accepts("handcrafted:block/chair") && !ElementFaces.accepts("handcrafted:item/chair")
-                && !ElementFaces.accepts("another:block/chair") && !ElementFaces.accepts(null);
+        assert !ElementFaces.accepts(null, new TextureAtlasSprite(7));
         var checks = new Checks(cache);
         var refs = checks.controls();
         for (int i=0;i<5 && (refs[0].get()!=null || refs[1].get()!=null);i++) System.gc();

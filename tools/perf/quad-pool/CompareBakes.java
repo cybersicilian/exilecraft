@@ -15,11 +15,14 @@ public final class CompareBakes {
     private static final boolean ELEMENTS = Boolean.getBoolean("test.elements");
     private static final String[] MODES = ELEMENTS ? new String[]{"stock", "order", "elements", "combined"}
             : new String[]{"stock", "order", "faces", "both"};
-    private static final int COUNT = 471450;
+    public static final boolean GENERATED = Boolean.getBoolean("test.generated");
+    private static final int COUNT = GENERATED ? 155130 : 471450;
 
     public record Face(BlockElement part, BlockElementFace face, Direction side, TextureAtlasSprite sprite) {}
     public interface Pass {
         Object[] run(Face[][] models);
+        ElementFaces index();
+        void resetIndex();
         List<?> output(Object builder) throws IllegalAccessException;
     }
 
@@ -27,7 +30,7 @@ public final class CompareBakes {
     public static final class Runner implements Pass {
         private final FaceBakery bakery = new FaceBakery();
         private final java.lang.reflect.Field unculled;
-        private final ElementFaces lookup;
+        private ElementFaces lookup;
         private final ElementFaces.Bake bake = (p, f, s, d, state) ->
                 bakery.bakeQuad(p.from, p.to, f, s, d, state, p.rotation, p.shade);
         public Runner(boolean elements) throws Exception {
@@ -38,13 +41,20 @@ public final class CompareBakes {
             unculled.setAccessible(true);
         }
 
+        @Override public void resetIndex() {
+            if (lookup != null) lookup = Objects.requireNonNull(ElementFaces.bind());
+        }
+
+        @Override public ElementFaces index() { return lookup; }
+
         @Override public Object[] run(Face[][] models) {
             var result = new Object[models.length];
             for (int i = 0; i < models.length; ++i) {
                 var builder = new Builder(true, true, true, null, null);
                 for (var face : models[i]) {
                     var part = face.part();
-                    var q = lookup == null
+                    var q = lookup == null || (GENERATED
+                            && !ElementFaces.accepts("everycomp:block/hc/sample", face.sprite()))
                             ? bakery.bakeQuad(part.from, part.to, face.face(), face.sprite(), face.side(),
                                     BlockModelRotation.X0_Y0, part.rotation, part.shade)
                             : lookup.bake(part, face.face(), face.sprite(), face.side(), BlockModelRotation.X0_Y0, bake);
@@ -70,7 +80,8 @@ public final class CompareBakes {
             }
             result.add(faces.toArray(Face[]::new));
         });
-        assert files == 12109 && result.size() == 11903;
+        System.out.println("models=" + result.size() + " faces=" + result.stream().mapToInt(a -> a.length).sum());
+        assert GENERATED ? files == 4018 && result.size() == files : files == 12109 && result.size() == 11903;
         return result.toArray(Face[][]::new);
     }
 
@@ -98,7 +109,8 @@ public final class CompareBakes {
                 i++;
             }
         }
-        assert i == COUNT && (!reference || digest == 0x6d60c50b8cd8ca70L);
+        if (reference) System.out.printf("reference=%d digest=%x%n",i,digest);
+        assert i == COUNT && (!reference || digest == (GENERATED ? 0x6bf2c15ab8d44c2cL : 0x6d60c50b8cd8ca70L));
         // Count only the additional live identities. Keep the sets outside both timed regions.
         if (first != null) {
             for (var b : first) for (var q : builder.output(b)) faces.add((BakedQuad) q);
@@ -108,6 +120,7 @@ public final class CompareBakes {
 
     private record Sample(long ns, long bytes, int faces) {}
     private static Sample[] measure(Pass builder, Face[][] data, BakedQuad[] expected, boolean share) throws Exception {
+        builder.resetIndex();
         CheckPool.reset();
         System.gc();
         var samples = new Sample[2];
@@ -119,7 +132,7 @@ public final class CompareBakes {
             long ns = CLOCK.getCurrentThreadCpuTime() - start;
             long bytes = CLOCK.getCurrentThreadAllocatedBytes() - before;
             int count = check(builder, data, result, expected, false, first, step == 0 ? 0 : samples[0].faces);
-            assert share ? count >= 0 && count < (ELEMENTS ? 190000 : 120000) : count == COUNT : count;
+            assert share ? count >= 0 && count < (GENERATED ? COUNT : ELEMENTS ? 190000 : 120000) : count == COUNT : count;
             samples[step] = new Sample(ns, bytes, count);
             if (step == 0) first = result;
         }
@@ -149,6 +162,7 @@ public final class CompareBakes {
         }
         for (int round = 0; round < 8; round++) for (int mode : schedule[round & 3]) {
             var runner = pass[mode];
+            runner.resetIndex();
             CheckPool.reset();
             System.gc();
             long before = CLOCK.getCurrentThreadAllocatedBytes(), start = CLOCK.getCurrentThreadCpuTime();
@@ -160,6 +174,37 @@ public final class CompareBakes {
             System.out.printf(Locale.ROOT, "SHUFFLE %d %s cpuMs=%.3f allocMiB=%.3f addedFaces=%d%n",
                     round, MODES[mode], elapsed / 1e6, allocated / 1048576d, count);
         }
+    }
+
+    // Separate untimed pass. Charge every occupied slot, including a cleared weak entry,
+    // before the retained models can become unreachable. Count only 48-byte faces saved.
+    private static void windows(Face[][] models) throws Exception {
+        var slotsField = ElementFaces.class.getDeclaredField("slots");
+        slotsField.setAccessible(true);
+        var loader = new CheckWinding("combined");
+        var runner = (Pass) loader.loadClass("CompareBakes$Runner").getConstructor(boolean.class).newInstance(true);
+        var slots = (java.util.concurrent.atomic.AtomicReferenceArray<?>) slotsField.get(runner.index());
+        CheckPool.reset();
+        var live = new IdentityHashMap<BakedQuad, Boolean>();
+        int first = 0, faces = 0;
+        for (int limit : new int[]{256, 1024, 2048, models.length}) {
+            for (var builder : runner.run(Arrays.copyOfRange(models, first, limit))) {
+                for (var face : runner.output(builder)) {
+                    live.put((BakedQuad) face, true);
+                    faces++;
+                }
+            }
+            int occupied = 0;
+            for (int i = 0; i < slots.length(); i++) if (slots.get(i) != null) occupied++;
+            int bytes = 8 * slots.length() + 272 * occupied;
+            if (GENERATED && limit == models.length) {
+                assert faces == COUNT && occupied < 2000 && (faces - live.size()) * 48 > bytes;
+            }
+            System.out.printf("WINDOW models=%d faces=%d avoided=%d occupied=%d chargedBytes=%d savedBytes=%d%n",
+                    limit, faces, faces - live.size(), occupied, bytes, (faces - live.size()) * 48 - bytes);
+            first = limit;
+        }
+        Reference.reachabilityFence(live);
     }
 
     public static void main(String[] args) throws Exception {
@@ -206,6 +251,11 @@ public final class CompareBakes {
                     step == 0 ? "fresh" : "repeat", MODES[mode], (cpu[3] + cpu[4]) / 2e6,
                     (bytes[3] + bytes[4]) / 2097152d, faces[0], faces[7], wins);
         }
-        if (ELEMENTS) shuffled(pass, data, expected, order);
+        if (ELEMENTS) {
+            shuffled(pass, data, expected, order);
+            var dispersed = Arrays.asList(data.clone());
+            Collections.shuffle(dispersed, new Random(3709));
+            windows(dispersed.toArray(Face[][]::new));
+        }
     }
 }

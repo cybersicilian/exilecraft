@@ -48,8 +48,16 @@ public final class ElementFaces {
 
     private ElementFaces() {}
 
-    public static boolean accepts(String name) {
-        return name != null && name.startsWith("handcrafted:block/");
+    public static boolean accepts(String name, TextureAtlasSprite sprite) {
+        if (name == null) return false;
+        if (name.startsWith("handcrafted:block/")) return true;
+        if (!name.startsWith("everycomp:block/hc/") || sprite.getClass() != TextureAtlasSprite.class)
+            return false;
+        // The same numbered face can resolve to wood or fabric depending on the parent.
+        var id = sprite.contents().name();
+        if (!id.getNamespace().equals("handcrafted")) return false;
+        var path = id.getPath();
+        return path.startsWith("block/table/sheet/") || path.startsWith("block/fancy_bed/cushion/");
     }
 
     private static int fields(Class<?> type) {

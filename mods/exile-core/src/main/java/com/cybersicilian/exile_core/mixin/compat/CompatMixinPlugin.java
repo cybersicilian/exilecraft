@@ -205,6 +205,7 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
                     && loaded("neoforge", "21.1.267");
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.ElementFacesMixin"))
             return sharedTrial("elementFaces") && loaded("neoforge", "21.1.267")
+                    && loaded("everycomp", "1.21-2.11.62")
                     && loaded("handcrafted", "4.0.3") && loaded("the_sift", "2.0.6")
                     && loaded("ferritecore", "7.0.3") && loaded("moreculling", "1.0.11")
                     && loaded("sodium", "0.8.13+mc1.21.1");
