@@ -9,7 +9,12 @@ dev="$root/mods/exile-core/build/moddev"
 deps="${GRADLE_USER_HOME:-$HOME/.gradle}/caches/modules-2/files-2.1"
 out=$(mktemp -d)
 trap 'rm -rf -- "$out"' EXIT
-python3 -B tools/perf/quad-pool/inputs.py "$root" "$game" "$out"
+case ${2:-} in
+    "") modes=(stock faces); placed=false ;;
+    --winding) modes=(stock order faces both); placed=true ;;
+    *) echo "Expected GAME [--winding]" >&2; exit 1 ;;
+esac
+python3 -B tools/perf/quad-pool/inputs.py "$root" "$game" "$out" "$placed"
 cp="$(cat "$out/extra"):$(paste -sd: "$dev/gameTestServerLegacyClasspath.txt")"
 for jar in "$dev"/artifacts/*-merged.jar "$dev"/artifacts/neoforge-21.1.267.jar \
     "$deps"/io.github.llamalad7/mixinextras-neoforge/0.5.5/*/*.jar "$game"/mods/exile_core.jar "$(cat "$out/jar")" "$(cat "$out/models")"; do
@@ -21,7 +26,7 @@ echo OfflineMixin > "$out/META-INF/services/org.spongepowered.asm.service.IMixin
 echo 'OfflineMixin$Properties' > "$out/META-INF/services/org.spongepowered.asm.service.IGlobalPropertyService"
 compiler=(javac -J-Xmx168m -J-XX:ActiveProcessorCount=1 -J-XX:TieredStopAtLevel=1 -proc:none --release 21 -sourcepath '')
 "${compiler[@]}" -cp "$cp" -d "$out" "$root/$core"/compat/{DeferredScreens,RegistrySuppliers,StateTraitLayout,StateViews}.java \
-    "$core"/client/perf/SharedFaces.java "$core"/mixin/compat/{CompatMixinPlugin,ferritecore/QuadFacesMixin}.java \
+    "$core"/client/perf/{SharedFaces,FaceOrder}.java "$core"/mixin/compat/{CompatMixinPlugin,ferritecore/QuadFacesMixin,neoforge/FaceOrderMixin}.java \
     "$root"/tools/perf/{frames/OfflineMixin,state-memory/Sizes}.java
 "${compiler[@]}" -cp "$out:$cp" -d "$out" "$root"/tools/perf/options/{ModFileInfo,LoadingModList}.java \
     tools/perf/options/CheckOptimizationOptions.java tools/perf/quad-pool/*.java
@@ -34,8 +39,14 @@ with zipfile.ZipFile("probe.jar","w") as z:
 PY
 jvm=(java -XX:+UseSerialGC -XX:ActiveProcessorCount=1 -XX:CICompilerCount=2 -Xbatch -ea)
 "${jvm[@]}" -cp "$out:$cp" -XX:TieredStopAtLevel=1 -Xmx128m CheckOptimizationOptions
-for mode in stock faces; do
+jvm+=("-Dtest.placed=$placed")
+for mode in "${modes[@]}"; do
     "${jvm[@]}" -cp "$out:$cp" -XX:TieredStopAtLevel=1 -Xmx128m WeavePool "$mode"
     "${jvm[@]}" -cp "$out/$mode:$out:$cp" -Xmx224m -javaagent:probe.jar CheckPool "$mode" "$(cat models)"
 done
 "${jvm[@]}" -cp "$out/unknown:$out/faces:$out:$cp" -XX:TieredStopAtLevel=1 -Xmx96m CheckPool extra
+if [[ "$placed" == true ]]; then
+    for builder in stock faces; do
+        "${jvm[@]}" -cp "$out/$builder:$out:$cp" -Xmx112m CheckWinding "$builder"
+    done
+fi

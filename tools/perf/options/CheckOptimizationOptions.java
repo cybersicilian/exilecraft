@@ -148,6 +148,7 @@ public final class CheckOptimizationOptions {
                     new Option("bakeVariants", "modernfix", "BakeVariantsMixin", "5.28.0+mc1.21.1", true),
                     new Option("quadFaces", "ferritecore", "QuadFacesMixin", "7.0.3", true),
                     new Option("stateViews", "ferritecore", "StateViewsMixin", "7.0.3", true),
+                    new Option("faceOrder", "neoforge", "FaceOrderMixin", "21.1.267", true),
                     new Option("stateCodecs", "neoforge", "StateCodecsMixin", "21.1.267", true),
                     new Option("stateTraits", "neoforge", "StateTraitsMixin", "21.1.267", true),
                     new Option("smallSelectors", "neoforge", "SelectorCapacityMixin", "21.1.267", true));

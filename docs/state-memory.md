@@ -2,7 +2,7 @@
 
 [Memory #3709](https://github.com/cybersicilian/exilecraft/issues/3709) · [Release checks](play-measurements.md) · [Class and texture diagnostics](compact-residency.md)
 
-These thirteen independent client trials are off by default. Compact accepts the individual
+These fourteen independent client trials are off by default. Compact accepts the individual
 flags below. Standard additionally needs `-Dexilecraft.experiment.shared=true`
 ([shared trials](content-consolidation.md)). They use Exile Core
 and the stock pack pins. No launcher setting, registry entry, asset, mod or heap limit
@@ -21,6 +21,7 @@ changes. Omit the property and relaunch to disable each trial.
 | `-Dexilecraft.experiment.registrySuppliers=true` | NeoForge 21.1.267, shared block and item factory classes | Registry compatibility, first invocation |
 | `-Dexilecraft.experiment.blockSuppliers=true` | NeoForge 21.1.267, defer block entity classes across 18 mods | First chunk latency |
 | `-Dexilecraft.experiment.quadFaces=true` | FerriteCore 7.0.3, share identical baked faces | Extra bake CPU, object identity and cache mutations |
+| `-Dexilecraft.experiment.faceOrder=true` | NeoForge 21.1.267, [skip redundant face sorting](#avoiding-redundant-face-sorting) | Corner order and UV compatibility |
 | `-Dexilecraft.experiment.bakeKeys=true` | ModernFix 5.28.0, insertion-ordered model keys during reload | Index growth and event compatibility |
 | `-Dexilecraft.experiment.bakeVariants=true` | ModernFix 5.28.0, reuse repeated model variant strings | Grid order, cost for unique grids |
 
@@ -566,6 +567,78 @@ times, chunk rebuilds and process memory with the option off and on. Include
 shader changes, resource reloads and rejoin. Check for consumers that attach
 data by face identity or modify a face after insertion, especially cache resets.
 Reject a regression in rendering, frame time or first-use latency.
+
+## Avoiding redundant face sorting
+
+`faceOrder` reduces temporary allocations during baking. It has no cache of
+models or vertices. It reuses a private array for two direction counts and
+one read-only scan. It bypasses FaceBakery's winding pass only for rectangles
+already in the corner order required by FaceInfo. Each fixed coordinate and
+pair of endpoints must match bit for bit. Bounds must stay inside the game's
+±999 sentinels and both spans must exceed the matching tolerance or equal
+its boundary. This leaves each UV pair with a single exact source corner.
+Mixed zero signs, coincident corners, NaN, infinities, out-of-range coordinates
+and unexpected layouts fall through. The original face creation, rotation,
+normal packing, lighting and tinting code still runs.
+
+With the same Java 21 .7 control and cached dependencies as the face-sharing
+check, run the two commands sequentially.
+
+```sh
+~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-quad-pool.sh "$GAME"
+~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-quad-pool.sh "$GAME" --winding
+```
+
+The first test still uses a generic ModelState. NeoForge treats it as
+potentially arbitrarily rotated and skips winding. The second uses the
+game's BlockModelRotation.X0_Y0 for the full set of 11,903 models, includes
+both Sift 2.0.6 rotation mixins, and checks the three direction call sites.
+All four cases produced the same vertex stream checksum `6d60c50b8cd8ca70`
+across 471,450 faces. The older control checksum differs because the
+transformation and winding path differ.
+
+| Isolated catalog | Allocated MiB | Face objects held | Heap MiB |
+|---|---:|---:|---:|
+| Original | 558.151 | 471,450 | 48.710 |
+| faceOrder | 525.971 | 471,450 | 48.713 |
+| quadFaces | 559.407 | 97,562 | 31.920 |
+| Both | 527.316 | 97,286 | 31.898 |
+
+The allocation column covers all work on the test thread during the catalog
+pass, including JSON and test copies. The heap column follows collection
+with the entire catalog held. Face sharing accounts for the retained reduction.
+Avoiding redundant sorting reduces allocation pressure. Keep those figures
+separate. Real residency depends on ModernFix and the player's route.
+In this run the four catalog passes used 430.6, 360.0, 350.1 and 504.4 ms of
+thread CPU respectively. With both switches enabled that was slower than
+stock. These single passes also include parsing, checks and class loading.
+
+The checker tested 98,304 inputs against the shortcut. For all 34,069
+accepted inputs it ran the original sort and compared every word. It also
+compared pairs of complete bakes on 4,998 combinations of six directions,
+16 block rotations plus generic identity and 49 bounding boxes, including
+UV restoration, face data and independent vertex arrays.
+
+| Builder | Rotation | CPU ms, original → faceOrder | Bytes per face, original → faceOrder |
+|---|---|---:|---:|
+| Original | Zero degrees | 2.154 → 1.702 | 510 → 286 |
+| Original | All 16 | 2.292 → 2.116 | 510 → 409 |
+| Original | Generic identity | 1.599 → 1.567 | 326 → 286 |
+| quadFaces | Zero degrees | 2.891 → 2.382 | 510 → 286 |
+| quadFaces | All 16 | 3.275 → 2.882 | 510 → 409 |
+| quadFaces | Generic identity | 2.274 → 2.216 | 326 → 286 |
+
+These are median thread CPU times and allocated bytes per face for a baker
+and builder on one thread. Each sample bakes 16,384 faces with one builder
+per 32 faces. The test alternates the two bakeries in one JVM for nine samples
+after five warmups, then repeats with face sharing in another JVM. Compare
+within each pair. Full catalog CPU varied across processes. No GPU, real
+atlas, shader or in-world frame timing is involved.
+
+Keep both options off pending #3750. Check model rotations, texture seams,
+Sift Euler rotations, custom resource packs, first draws, shader changes,
+reload, reconnect, GC, physical memory and frame times. Compare stock, each
+flag alone and both together. Reject any visual or frame pacing regression.
 
 ## Deferring NeoForge menu screens
 

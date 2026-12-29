@@ -22,7 +22,10 @@ public final class CheckPool {
             .registerTypeAdapter(BlockFaceUV.class, new BlockFaceUV.Deserializer()).create();
     private static final String PREFIX = "assets/handcrafted/models/";
     private static final FaceBakery BAKER = new FaceBakery();
-    private static final ModelState IDENTITY = new ModelState() {};
+    private static final boolean PLACED = Boolean.getBoolean("test.placed");
+    // The generic ModelState permits arbitrary rotation, which skips winding even at identity.
+    private static final ModelState IDENTITY = PLACED
+            ? net.minecraft.client.resources.model.BlockModelRotation.X0_Y0 : new ModelState() {};
     private static final Map<String, TextureAtlasSprite> TILES = new HashMap<>();
     private static BakedQuad[][] models;
 
@@ -186,7 +189,8 @@ public final class CheckPool {
         models = result.toArray(BakedQuad[][]::new);
         System.out.printf("files=%d baked=%d tiles=%d faces=%d digest=%x%n",
                 sources.size(), models.length, TILES.size(), total, digest);
-        assert total == 471450 && models.length == 11903 && digest == 0x595469788b72abdcL;
+        assert total == 471450 && models.length == 11903;
+        assert digest == (PLACED ? 0x6d60c50b8cd8ca70L : 0x595469788b72abdcL);
     }
 
     private static int unique() {
@@ -246,7 +250,7 @@ public final class CheckPool {
     }
 
     public static void main(String[] args) throws Exception {
-        boolean trial = args[0].equals("faces");
+        boolean trial = args[0].equals("faces") || args[0].equals("both");
         if (args[0].equals("extra")) {
             var tile = new TextureAtlasSprite(0);
             var first = insert(face(tile, 0), true);
@@ -256,12 +260,14 @@ public final class CheckPool {
             return;
         }
         verify(trial);
-        var clock = java.lang.management.ManagementFactory.getThreadMXBean();
+        var clock = (com.sun.management.ThreadMXBean) java.lang.management.ManagementFactory.getThreadMXBean();
+        long allocation = clock.getCurrentThreadAllocatedBytes();
         long cpu = clock.getCurrentThreadCpuTime();
         long start = System.nanoTime();
         bake(args[1]);
         System.out.printf("bakeMs=%.1f cpuMs=%.1f faceBytes=%d weakBytes=%d%n", (System.nanoTime() - start) / 1e6,
                 (clock.getCurrentThreadCpuTime() - cpu) / 1e6, Sizes.size(models[0][0]), Sizes.size(new WeakReference<>(null)));
+        System.out.printf("allocation=%.3f MiB%n",(clock.getCurrentThreadAllocatedBytes()-allocation)/1048576d);
         for (int keep : new int[]{models.length, 1000, 0}) {
             Arrays.fill(models, keep, models.length, null);
             int vertices = unique(), faces = faces();

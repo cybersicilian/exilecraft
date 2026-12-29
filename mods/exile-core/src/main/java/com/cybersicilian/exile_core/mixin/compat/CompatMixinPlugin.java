@@ -195,6 +195,9 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.StateTraitsMixin"))
             return (sharedTrial("stateTraits") || reactionsOnly())
                     && loaded("neoforge", "21.1.267");
+        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.FaceOrderMixin"))
+            return sharedTrial("faceOrder")
+                    && loaded("neoforge", "21.1.267");
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.SelectorCapacityMixin"))
             return sharedTrial("smallSelectors")
                     && loaded("neoforge", "21.1.267");
