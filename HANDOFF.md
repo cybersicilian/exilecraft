@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 17:32 MST, by codex-mcp-client: Expanded the opt-in registry factory trial to 63 mods (#3709). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 17:34 MST, by codex-mcp-client: Mapped faces split on the block grid. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -68,7 +68,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-28 · Davy lamp [#3758](https://github.com/cybersicilian/exilecraft/issues/3758)** · Prior change makes low reachable and refreshes a held lamp on a sky cut. GameTest and fresh Survival verification remain open: the restricted sandbox denies `ps`, so the game-slot tool refuses to inspect or launch. Run both with normal process access; keep the issue open.
 
-**2026-12-28 · [Frames](docs/multiblock-fittings.md) · [Guide](docs/machine-services.md#construction-data-and-previews) #3760** · 92 layouts, 57 families, 37 upgrades. Full Act 10 Works, seven variable families and [15 modules for 13 full builds](docs/multiblocks.md#modular-expansions). All 90 formed bodies sample construction blocks. Isolated Ultra shader review covered 92 layouts, yards, four rigs and five silo walls with staged motion. Local gallery ~/Documents/Codex/2026-12-28/let/outputs/showcase/index.html. Remote checks #3759, expansion trials #3769, flat-world crash #3773.
+**2026-12-28 · [Frames](docs/multiblock-fittings.md) · [Guide](docs/machine-services.md#construction-data-and-previews) #3760** · 92 layouts, 57 families, 37 upgrades. Full Act 10 Works, seven variable families and [15 modules for 13 full builds](docs/multiblocks.md#modular-expansions). All 90 bodies now split mapped faces at block boundaries. check_face_grid.py passed four rotations. Ultra views (92 layouts, yards, rigs and five walls) predate this change. Local gallery ~/Documents/Codex/2026-12-28/let/outputs/showcase/index.html. Remote checks #3759, expansion trials #3769, flat-world crash #3773.
 
 **2026-12-28 · [States, models and menus](docs/state-memory.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Ten trials off. Weak multipart keys and values saved 8.32 MiB over eight simulated rebuilds with fresh children, with higher CPU on misses. Check model reuse and reload. Replays saved 5.58 MiB on 3,072 unused codecs, 5.75 MiB on 298 screens, 16.78 MiB on Handcrafted faces (extra CPU), 16 B per unopened map, 22.55 MiB per bake. 15,699 registrations across 63 mods used 209 supplier classes, saving 21.89 MiB of Metaspace in isolation. 30 mixins, 128 → 88 B per state plus 48 per row. After #3750 test saves, pistons, lava, drops, menus, RAM, first draws and FPS. [Decocraft](docs/mesh-memory.md#cold-vertex-layout) saved 15.63 MiB across unopened lists.
 
@@ -128,7 +128,7 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 
 ## Triage
 
-- Human, S, [#3760](https://github.com/cybersicilian/exilecraft/issues/3760) — Review standing views and mixed materials in the shader gallery.
+- Human, S, [#3760](https://github.com/cybersicilian/exilecraft/issues/3760) — Check a two-tone silo and a single off-centre plank after forming. Prior gallery predates grid clipping.
 
 - Human, M, [#3769](https://github.com/cybersicilian/exilecraft/issues/3769) — Verify modular bays, shared supplies and removal in the next authorized game run.
 
@@ -348,21 +348,17 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-28 17:34 MST** · codex-mcp-client · `h-24584a` — Mapped faces split on the block grid. **Next:** Check a patterned silo in game once authorized.
 - **2026-12-28 17:32 MST** · codex-mcp-client · `h-11380a` — Expanded the opt-in registry factory trial to 63 mods (#3709). **Next:** Keep off until #3750 clears.
 - **2026-12-28 17:19 MST** · codex-mcp-client · `h-707291` — Enabled Decocraft surface sharing and rotation reuse in both .8 Auto profiles (#3709). **Next:** Under #3750 h-d65612 include matching Core and launcher after clearance.
 - **2026-12-28 17:18 MST** · codex-mcp-client · `h-54f3c0` — Released unused multipart models and child references in an opt-in FerriteCore trial (#3709). **Next:** After #3750 clearance, test re-bakes, first draws, reload during travel, contention, retained models, FPS and process memory in both profiles.
 - **2026-12-28 17:08 MST** · codex-mcp-client · `h-09bf63` — Extended editable animation track sharing to ten more sources in both profiles (#3709). **Next:** After #3750 clearance h-d65612 should include the new EmptyAxis class and verify reloads, transitions, process memory and frame times on both clients.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-28 17:06 MST** · codex-mcp-client · `h-51ec46` — Bound 90 formed bodies to actual construction blocks and updated 16px art and fittings. **Next:** Check rotated mixed walls, reload, remote play and Flywheel yard occlusion (#3759). **Issues:** opened #3773.
 - **2026-12-28 17:03 MST** · codex-mcp-client · `h-bd942d` — Deferred standard block state serialization and shared field codecs in an opt-in client trial (#3709). **Next:** Keep off until #3750 clears.
 - **2026-12-28 16:54 MST** · codex-mcp-client · `h-41dd56` — Packed 99 more Decocraft variants in both profiles (#3709). **Next:** #3750 h-d65612 holds.
 - **2026-12-28 16:47 MST** · codex-mcp-client · `h-5bdc29` — Deferred 298 screen classes in an opt-in client trial across 23 mods (#3709). **Next:** Keep off.
 - **2026-12-28 16:35 MST** · codex-mcp-client · `h-ce0db4` — Reduced temporary allocation during Superb Warfare attachment checks in both profiles (#3709). **Next:** #3750 h-d65612 holds unchanged.
-- **2026-12-28 16:25 MST** · codex-mcp-client · `h-2c3acd` — Kept unused Superb Warfare attachments compressed in both profiles (#3709). **Next:** #3750 h-d65612 holds.
-- **2026-12-28 16:15 MST** · codex-mcp-client · `h-74b165` — Shared matching baked faces in an opt-in client trial. **Next:** Keep off.
-- **2026-12-28 16:12 MST** · codex-mcp-client · `h-d289df` — GeckoLib kept meshes packed during skeleton lookups in both profiles, avoiding 74.45 MiB of expansion across 812 models offline (#3709). **Next:** After #3750 clearance include CompactAnimationKeys and DeferredBoneMixin together.
-- **2026-12-28 16:09 MST** · codex-mcp-client · `h-7fe3c0` — Added 15 repeatable modules across 13 full machines, with an expandable-only build book, ledger hints and two GameTest scenarios. **Next:** Run the new fusion and catalytic GameTests and verify in-world costs, clearance, partial loading and dismantling under #3769 with the next authorized build. **Issues:** opened #3769.
-- **2026-12-28 15:59 MST** · codex-mcp-client · `h-8cc449` — CelesTech allocated 140 MiB less per 53-file machine open and repack cycle in both profiles (#3709). **Next:** After #3750 clearance include PackedMeshes in the combined core.
 <!-- /composite:deltas -->
 
 Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

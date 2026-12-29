@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.multiblock.form.client;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.multiblock.form.FormLook;
 import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
+import com.cybersicilian.exile_core.multiblock.form.client.BlockFaceGrid.Vertex;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
@@ -10,6 +11,7 @@ import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.IdentityHashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
@@ -80,26 +82,33 @@ final class FrameMaterials extends BakedModelWrapper<BakedModel> {
         super(source);
         var surfaces = new HashMap<String, Surface>();
         slots.forEach((name, cells) -> surfaces.put(name, new Surface(master, cells)));
-        var sprites = new IdentityHashMap<BlockState, EnumMap<Direction, TextureAtlasSprite>>();
+        var sprites = new IdentityHashMap<BlockState, EnumMap<Direction, Tile>>();
         var quads = source.getQuads(null, null, RandomSource.create(42), ModelData.EMPTY, null);
         var output = new ArrayList<BakedQuad>(quads.size());
         for (var quad : quads) {
-            String tile = quad.getSprite().contents().name().getPath();
-            String name = tile.substring(tile.lastIndexOf('/') + 1);
+            String path = quad.getSprite().contents().name().getPath();
+            String name = path.substring(path.lastIndexOf('/') + 1);
             if (name.startsWith("stock_") && name.length() > 7 && name.charAt(7) == '_')
                 name = String.valueOf(Character.toUpperCase(name.charAt(6)));
             var surface = surfaces.get(name);
-            var state = surface == null ? null : surface.closest(quad, space);
-            if (state == null) {
+            if (surface == null || surface.first == null) {
                 output.add(quad);
                 continue;
             }
-            Direction face = quad.getDirection();
-            if (face.getAxis().isHorizontal())
-                for (int i = 0; i < master.rotation(); i++) face = face.getClockWise();
-            var byFace = sprites.computeIfAbsent(state, s -> new EnumMap<>(Direction.class));
-            var replacement = byFace.computeIfAbsent(face, f -> sprite(state, f));
-            output.add(replacement == null ? quad : replace(quad, replacement));
+            int turns = master.rotation();
+            Direction normal = quad.getDirection();
+            if (normal.getAxis().isHorizontal())
+                for (int i = 0; i < turns; i++) normal = normal.getClockWise();
+            final Direction face = normal;
+            var points = new ArrayList<Vertex>(4);
+            for (int i = 0; i < 4; i++) points.add(read(quad.getVertices(), i, space).turn(turns));
+            BlockFaceGrid.cut(points, face.getStepX(), face.getStepY(), face.getStepZ(), (x,y,z,a,b,c,d) -> {
+                var cell = new BlockPos(x, y, z);
+                var state = surface.at(cell);
+                var byFace = sprites.computeIfAbsent(state, s -> new EnumMap<>(Direction.class));
+                var tile = byFace.computeIfAbsent(face, side -> Tile.from(state, side));
+                output.add(piece(quad, face, space, turns, cell, tile, a, b, c, d));
+            });
         }
         faces = List.copyOf(output);
     }
@@ -113,34 +122,104 @@ final class FrameMaterials extends BakedModelWrapper<BakedModel> {
         return side == null ? faces : super.getQuads(state, side, random);
     }
 
-    @Nullable
-    private static TextureAtlasSprite sprite(BlockState state, Direction side) {
-        var mc = Minecraft.getInstance();
-        var model = mc.getBlockRenderer().getBlockModel(state);
-        if (model == mc.getModelManager().getMissingModel()) return null;
-        // Logs expose different art on the ends. Multipart fences may have no culled face.
-        var candidates = model.getQuads(state, side, RandomSource.create(42), ModelData.EMPTY, null);
-        var sprite = candidates.isEmpty() ? model.getParticleIcon(ModelData.EMPTY) : candidates.getFirst().getSprite();
-        return sprite.contents().name().equals(MissingTextureAtlasSprite.getLocation()) ? null : sprite;
+    private static Vertex read(int[] data, int i, FormLook.Body b) {
+        int base = i * IQuadTransformer.STRIDE;
+        int pos = base + IQuadTransformer.POSITION;
+        return new Vertex(coord(data[pos], b.px(), b.scale()), coord(data[pos+1], b.py(), b.scale()),
+                coord(data[pos+2], b.pz(), b.scale()), Float.intBitsToFloat(data[base + IQuadTransformer.UV0]),
+                Float.intBitsToFloat(data[base + IQuadTransformer.UV0 + 1]));
     }
 
-    private static BakedQuad replace(BakedQuad quad, TextureAtlasSprite next) {
-        var prev = quad.getSprite();
-        if (prev == next) return quad;
-        int[] data = quad.getVertices().clone();
-        for (int v = IQuadTransformer.UV0; v < data.length; v += IQuadTransformer.STRIDE) {
-            float u = prev.getUOffset(Float.intBitsToFloat(data[v]));
-            float w = prev.getVOffset(Float.intBitsToFloat(data[v+1]));
-            data[v] = Float.floatToRawIntBits(next.getU(u));
-            data[v+1] = Float.floatToRawIntBits(next.getV(w));
+    private static double coord(int bits, float pivot, float scale) {
+        return BlockFaceGrid.snap((Float.intBitsToFloat(bits) - .5) * scale + pivot / 16.0);
+    }
+
+    private static int model(double x, float pivot, float scale) {
+        return Float.floatToRawIntBits((float)((x - pivot / 16.0) / scale + .5));
+    }
+
+    /** Use the source face's UV orientation, including horizontal logs. For partial models
+     * with no full face, use the ordinary block projection on the particle/face sprite. */
+    private record Tile(TextureAtlasSprite sprite, Vertex origin, Vertex right, Vertex bottom) {
+        static Tile from(BlockState state, Direction side) {
+            var mc = Minecraft.getInstance();
+            var model = mc.getBlockRenderer().getBlockModel(state);
+            if (model == mc.getModelManager().getMissingModel()) return null;
+            var quads = model.getQuads(state, side, RandomSource.create(42), ModelData.EMPTY, null);
+            var sprite = quads.isEmpty() ? model.getParticleIcon(ModelData.EMPTY) : quads.getFirst().getSprite();
+            if (sprite.contents().name().equals(MissingTextureAtlasSprite.getLocation())) return null;
+            if (!quads.isEmpty()) {
+                Vertex origin = null, right = null, bottom = null;
+                for (int i = 0; i < 4; i++) {
+                    Vertex p = read(quads.getFirst().getVertices(), i, UNIT);
+                    double a = horizontal(side, p.x(), p.z()), b = vertical(side, p.y(), p.z());
+                    if (a == 0 && b == 0) origin = p;
+                    if (a == 1 && b == 0) right = p;
+                    if (a == 0 && b == 1) bottom = p;
+                }
+                if (origin != null && right != null && bottom != null)
+                    return new Tile(sprite, origin, right, bottom);
+            }
+            return new Tile(sprite, null, null, null);
         }
-        return new BakedQuad(data, quad.getTintIndex(), quad.getDirection(), next, quad.isShade(), quad.hasAmbientOcclusion());
+
+        private static double horizontal(Direction face, double x, double z) {
+            return switch (face) {
+                case WEST -> z;
+                case EAST -> 1-z;
+                case NORTH -> 1-x;
+                default -> x;
+            };
+        }
+
+        private static double vertical(Direction face, double y, double z) {
+            return switch (face) {
+                case UP -> z;
+                case DOWN -> 1-z;
+                default -> 1-y;
+            };
+        }
+
+        void write(int[] data, int uv, Direction face, Vertex p, BlockPos cell) {
+            double z = p.z() - cell.getZ();
+            float a = (float) Math.clamp(horizontal(face, p.x() - cell.getX(), z), 0, 1);
+            float b = (float) Math.clamp(vertical(face, p.y() - cell.getY(), z), 0, 1);
+            float u = origin == null ? sprite.getU(a)
+                    : origin.u() + (right.u()-origin.u())*a + (bottom.u()-origin.u())*b;
+            float v = origin == null ? sprite.getV(b)
+                    : origin.v() + (right.v()-origin.v())*a + (bottom.v()-origin.v())*b;
+            data[uv] = Float.floatToRawIntBits(u);
+            data[uv+1] = Float.floatToRawIntBits(v);
+        }
     }
 
-    private record Sample(int x, int y, int z, BlockState state) {}
+    private static BakedQuad piece(BakedQuad quad, Direction face, FormLook.Body space, int turns,
+                                    BlockPos cell, @Nullable Tile tile, Vertex... corners) {
+        int[] data = quad.getVertices().clone();
+        int base = 0;
+        for (Vertex corner : corners) {
+            Vertex p = corner.turn(-turns);
+            int pos = base + IQuadTransformer.POSITION;
+            data[pos] = model(p.x(), space.px(), space.scale());
+            data[pos+1] = model(p.y(), space.py(), space.scale());
+            data[pos+2] = model(p.z(), space.pz(), space.scale());
+            int uv = base + IQuadTransformer.UV0;
+            if (tile != null) tile.write(data, uv, face, corner, cell);
+            else {
+                data[uv] = Float.floatToRawIntBits(p.u());
+                data[uv+1] = Float.floatToRawIntBits(p.v());
+            }
+            base += IQuadTransformer.STRIDE;
+        }
+        return new BakedQuad(data, quad.getTintIndex(), quad.getDirection(),
+                tile == null ? quad.getSprite() : tile.sprite(), quad.isShade(), quad.hasAmbientOcclusion());
+    }
+
     private static final class Surface {
-        private final List<Sample> samples = new ArrayList<>();
+        private final Map<BlockPos, BlockState> sources = new LinkedHashMap<>();
+        private final Map<BlockPos, BlockState> projected = new HashMap<>();
         private boolean uniform = true;
+        private BlockState first;
 
         Surface(FormedMasterBlockEntity master, int[][] cells) {
             if (cells == null) return;
@@ -152,39 +231,33 @@ final class FrameMaterials extends BakedModelWrapper<BakedModel> {
                     x = -z;
                     z = old;
                 }
-                var state = master.originalAt(new BlockPos(x, cell[1], z));
+                var pos = new BlockPos(x, cell[1], z);
+                var state = master.originalAt(pos);
                 if (state.getRenderShape() != RenderShape.MODEL) continue;
-                if (!samples.isEmpty() && samples.getFirst().state != state) uniform = false;
-                samples.add(new Sample(cell[0], cell[1], cell[2], state));
+                if (first == null) first = state;
+                if (first != state) uniform = false;
+                sources.put(pos, state);
             }
         }
 
-        @Nullable BlockState closest(BakedQuad quad, FormLook.Body body) {
-            if (samples.isEmpty()) return null;
-            if (uniform) return samples.getFirst().state;
-            int[] vertices = quad.getVertices();
-            double x = centre(vertices, 0, body.px(), body.scale());
-            double y = centre(vertices, 1, body.py(), body.scale());
-            double z = centre(vertices, 2, body.pz(), body.scale());
-            double best = Double.POSITIVE_INFINITY;
-            BlockState result = null;
-            for (var p : samples) {
-                double dx = x-p.x, dy = y-p.y, dz = z-p.z;
-                double dist = dx*dx + dy*dy + dz*dz;
-                if (dist < best) {
-                    best = dist;
-                    result = p.state;
+        BlockState at(BlockPos pos) {
+            if (uniform) return first;
+            BlockState exact = sources.get(pos);
+            if (exact != null) return exact;
+            // A sculpted overhang can lie outside the pattern. Resolve only such cells
+            // by distance, once per cell, independent of the number of model fragments.
+            return projected.computeIfAbsent(pos, key -> {
+                double best = Double.POSITIVE_INFINITY;
+                BlockState result = first;
+                for (var entry : sources.entrySet()) {
+                    double d = key.distSqr(entry.getKey());
+                    if (d < best) {
+                        best = d;
+                        result = entry.getValue();
+                    }
                 }
-            }
-            return result;
-        }
-
-        // Both sample and face positions are relative to the controller's centre.
-        private static double centre(int[] vertices, int axis, float pivot, float scale) {
-            double sum = 0;
-            for (int i = IQuadTransformer.POSITION + axis; i < vertices.length; i += IQuadTransformer.STRIDE)
-                sum += Float.intBitsToFloat(vertices[i]);
-            return (sum * .25 - .5) * scale + pivot / 16.0 - .5;
+                return result;
+            });
         }
     }
 }
