@@ -55,6 +55,7 @@ if [[ ${2:-} == --quads ]]; then
     cd "$out"
     jvm=(java -ea -XX:ActiveProcessorCount=1 -XX:+UseSerialGC -Xmx140m -cp "$out/woven:$out:$cp")
     "${jvm[@]}" CheckFurniture weave
+    "${jvm[@]}" -Dexilecraft.optimize.furnitureColumns=false CheckFurniture quads "$game"/mods/decocraft-3.0.11-*.jar
     "${jvm[@]}" CheckFurniture quads "$game"/mods/decocraft-3.0.11-*.jar
     exit 0
 fi
@@ -64,30 +65,44 @@ javac -J-Xmx180m -J-XX:ActiveProcessorCount=1 -J-XX:TieredStopAtLevel=1 -proc:no
 cd "$out"
 java -XX:ActiveProcessorCount=1 -ea -Xmx192m -cp "$out/options:$cp" CheckOptimizationOptions
 heap=640m
-if [[ "${2:-}" == --bounded ]]; then heap=240m; fi
+if [[ "${2:-}" == --bounded || "${2:-}" == --surfaces ]]; then heap=240m; fi
 jvm=(java -ea -XX:ActiveProcessorCount=1 -XX:+UseSerialGC -XX:MarkSweepAlwaysCompactCount=1 "-Xmx$heap" -cp "$out/woven:$out:$cp")
 "${jvm[@]}" CheckFurniture weave
 mv woven standard-hooks
 "${jvm[@]}" CheckFurniture weave rotations
 mv woven rotation-hooks
 if [[ "$heap" == 240m ]]; then
-    # Alternate order and release references only after the retained quarter sample.
-    for pair in "true false false" "true true false" "true true true" \
-                "false true true" "false true false" "false false false"; do
-        read -r compact pages trials <<< "$pair"
-        hooks=standard-hooks
-        if [[ "$trials" == true ]]; then hooks=rotation-hooks; fi
-        mv "$hooks" woven
-        label="$compact-$pages-$trials"
-        echo "compact=$compact pages=$pages trials=$trials"
-        "${jvm[@]}" -Dexilecraft.compact="$compact" -Dexilecraft.optimize.decocraftFaces=true \
-            -Dexilecraft.optimize.decocraftQuads=true -Dexilecraft.optimize.furnitureColumns="$trials" \
-            -Dexilecraft.optimize.furniturePages="$pages" -Dexilecraft.optimize.furnitureIndex="$trials" \
-            CheckFurniture "$game"/mods/decocraft-3.0.11-*.jar true bounded | tee "$label.log"
-        sed -n '/^rotations=/p; s/^index=.* metadata=/metadata=/p; /^sha256=/p' "$label.log" > "$label.sum"
-        test "$(wc -l < "$label.sum")" -eq 3
-        cmp true-false-false.sum "$label.sum"
-        mv woven "$hooks"
+    # Change one factor at a time. Reverse order between profiles.
+    pairs=("false false false false" "true false false false" "true true true true")
+    if [[ $2 == --surfaces ]]; then
+        pairs=("true false false false" "true true false false" "true true true false" "true false true false")
+    fi
+    reference=
+    for compact in true false; do
+        for ((i=0;i<${#pairs[@]};i++)); do
+            k=$i
+            if [[ $compact == false ]]; then k=$((${#pairs[@]}-1-i)); fi
+            read -r pages columns rotations index <<< "${pairs[k]}"
+            hooks=standard-hooks
+            if [[ $rotations == true ]]; then hooks=rotation-hooks; fi
+            mv "$hooks" woven
+            label="$compact-$pages-$columns-$rotations-$index"
+            echo "compact=$compact pages=$pages columns=$columns rotations=$rotations index=$index"
+            # Use absent JVM properties for the two Auto settings.
+            if [[ $2 == --surfaces && $rotations == true && $columns == true ]]; then
+                "${jvm[@]}" -Dexilecraft.compact="$compact" CheckFurniture "$game"/mods/decocraft-3.0.11-*.jar true bounded | tee "$label.log"
+            else
+                "${jvm[@]}" -Dexilecraft.compact="$compact" -Dexilecraft.optimize.decocraftFaces=true \
+                    -Dexilecraft.optimize.decocraftQuads=true -Dexilecraft.optimize.furnitureColumns="$columns" \
+                    -Dexilecraft.optimize.furniturePages="$pages" -Dexilecraft.optimize.furnitureIndex="$index" \
+                    CheckFurniture "$game"/mods/decocraft-3.0.11-*.jar true bounded | tee "$label.log"
+            fi
+            sed -n '/^rotations=/p; s/^index=.* metadata=/metadata=/p; /^sha256=/p' "$label.log" > "$label.sum"
+            test "$(wc -l < "$label.sum")" -eq 3
+            if [[ -z "$reference" ]]; then reference="$label.sum"; fi
+            cmp "$reference" "$label.sum"
+            mv woven "$hooks"
+        done
     done
     exit 0
 fi

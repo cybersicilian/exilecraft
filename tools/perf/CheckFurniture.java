@@ -324,6 +324,18 @@ public final class CheckFurniture {
             other.add(new BakedQuad(words, -1, q.getDirection(), sprite, q.isShade()));
         }
         var second = (PackedQuads) PackedQuads.pack(other);
+        var rectangle = PackedQuads.class.getDeclaredField("rectangular");
+        rectangle.setAccessible(true);
+        assert rectangle.getBoolean(second);
+        // A one-bit change in any repeated corner on the final face must preserve all eight UVs.
+        var last = other.getLast().getVertices();
+        for (int word : new int[]{12, 28, 29, 13}) {
+            last[word] ^= 1;
+            var skewed = (PackedQuads) PackedQuads.pack(other);
+            assert !rectangle.getBoolean(skewed);
+            assert Arrays.equals(skewed.getLast().getVertices(), last);
+            last[word] ^= 1;
+        }
         var geometry = PackedQuads.class.getDeclaredField("geometry");
         geometry.setAccessible(true);
         assert geometry.get(first) != null && geometry.get(first) == geometry.get(second);
@@ -414,7 +426,7 @@ public final class CheckFurniture {
         mixedPages(list);
         var packed = PackedQuads.pack(list);
         assert packed instanceof PackedQuads && !packed.isEmpty() && packed.size() == list.size();
-        if (Boolean.getBoolean("exilecraft.optimize.furnitureColumns"))
+        if (Boolean.parseBoolean(System.getProperty("exilecraft.optimize.furnitureColumns", "true")))
             variants(list, (PackedQuads)packed);
         try (var pool = java.util.concurrent.Executors.newFixedThreadPool(2)) {
             var gate = new java.util.concurrent.CyclicBarrier(2);
@@ -590,6 +602,13 @@ public final class CheckFurniture {
         field.setAccessible(true);
         var pages = PackedQuads.class.getDeclaredField("pages");
         pages.setAccessible(true);
+        var geometry = PackedQuads.class.getDeclaredField("geometry");
+        geometry.setAccessible(true);
+        var body = geometry.getType().getDeclaredField("bytes");
+        body.setAccessible(true);
+        var rectangle = PackedQuads.class.getDeclaredField("rectangular");
+        rectangle.setAccessible(true);
+        int rectangles = 0;
         var entries = catalog(z);
         assert entries.size() == 3527 && models.size() == 635;
         entries.sort(Comparator.comparing(Variant::model));
@@ -629,6 +648,13 @@ public final class CheckFurniture {
                 var parts = (PackedQuads[]) pages.get(actual);
                 if (parts == null) parts = new PackedQuads[]{(PackedQuads) actual};
                 for (var part : parts) {
+                    if (rectangle.getBoolean(part)) rectangles += part.size();
+                    if (geometry.get(part) != null) {
+                        byte[] positions = (byte[]) body.get(geometry.get(part));
+                        // Streaming counts the body once per occurrence, including repeated finishes.
+                        bytes += positions.length;
+                        digest.update(positions);
+                    }
                     byte[] page = (byte[]) field.get(part);
                     bytes += page.length;
                     digest.update(page);
@@ -651,7 +677,10 @@ public final class CheckFurniture {
             }
         }
         assert total == 964046 && groups == (pagesEnabled() ? 3392 : 3293) && eligible == (pagesEnabled() ? 962858 : 749818);
-        System.out.printf("variants=%d quads=%d groups=%d eligible=%d coldBytes=%d%n",
+        assert rectangles == (Boolean.parseBoolean(System.getProperty(
+                "exilecraft.optimize.furnitureColumns", "true")) ? eligible : 0);
+        System.out.printf("rectangularQuads=%d%n", rectangles);
+        System.out.printf("variants=%d quads=%d groups=%d eligible=%d encodedBytes=%d%n",
                 entries.size(), total, groups, eligible, bytes);
         System.out.printf("pageDigest=%s bakeBytes=%d openBytes=%d%n",
                 HexFormat.of().formatHex(digest.digest()), bakeBytes, openBytes);

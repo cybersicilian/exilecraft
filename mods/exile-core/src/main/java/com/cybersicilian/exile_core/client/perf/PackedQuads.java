@@ -39,7 +39,10 @@ public final class PackedQuads extends ForwardingList<BakedQuad> implements Rand
     }
 
     private Geometry geometry;
+    // A rectangular page needs just the two opposite UV corners.
+    private static final int RECT_WORDS = STORED - 4;
     private final boolean columns;
+    private boolean rectangular;
     private PackedQuads[] pages;
     private final TextureAtlasSprite sprite;
     private final int count;
@@ -55,7 +58,7 @@ public final class PackedQuads extends ForwardingList<BakedQuad> implements Rand
     }
 
     public static List<BakedQuad> pack(List<BakedQuad> source) {
-        boolean columns = Boolean.getBoolean("exilecraft.optimize.furnitureColumns");
+        boolean columns = Boolean.parseBoolean(System.getProperty("exilecraft.optimize.furnitureColumns", "true"));
         if (source == null || source.getClass() != ArrayList.class || source.size() < 24
                 || source.size() > 3 * PAGE) return source;
         if (source.size() > PAGE && !Boolean.parseBoolean(
@@ -116,6 +119,7 @@ public final class PackedQuads extends ForwardingList<BakedQuad> implements Rand
         int positionStep = (columns ? 3 : 5) * step;
         int uvStep = (columns ? 2 : 5) * step;
         int uvStart = (columns ? 13 : 4) * step;
+        boolean rectangle = columns;
         for (int i = 0; i < n; i++) {
             var quad = source.get(start + i);
             if (quad == null || quad.getClass() != BakedQuad.class || quad.getSprite() != sprite
@@ -123,6 +127,9 @@ public final class PackedQuads extends ForwardingList<BakedQuad> implements Rand
                 return null;
             int[] vertices = quad.getVertices();
             if (vertices == null || vertices.length != WORDS) return null;
+            // Compare raw words, including NaN payloads and the sign of zero.
+            rectangle = rectangle && vertices[4] == vertices[12] && vertices[20] == vertices[28]
+                    && vertices[5] == vertices[29] && vertices[13] == vertices[21];
             bytes[STORED * step + i] = (byte) (quad.getDirection().ordinal() | (quad.isShade() ? 8 : 0));
             int offset = i * Integer.BYTES;
             int normal = vertices[7];
@@ -155,12 +162,19 @@ public final class PackedQuads extends ForwardingList<BakedQuad> implements Rand
                 System.arraycopy(bytes, 0, scratch, 0, boundary);
                 pair.boundary = boundary;
             }
+            if (rectangle) {
+                // Keep UV pairs 0 and 2 followed by the flags, leaving the shared body alone.
+                System.arraycopy(bytes, uvStart + 4 * step, bytes, uvStart + 2 * step, 2 * step);
+                System.arraycopy(bytes, STORED * step, bytes, RECT_WORDS * step, n);
+                length -= 4 * step;
+            }
             // The finish fits after the raw body in the same max-compressed-length buffer.
             int tail = codec.compress(bytes, boundary, length - boundary, scratch, boundary, scratch.length - boundary);
-            if (body.bytes.length + tail >= length) return null;
+            if (body.bytes.length + tail >= STRIDE * n) return null;
             pair.previous = body;
             var page = new PackedQuads(sprite, n, Arrays.copyOfRange(scratch, boundary, boundary + tail), true, null);
             page.geometry = body;
+            page.rectangular = rectangle;
             return page;
         }
         int size = codec.compress(bytes, 0, length, scratch, 0, scratch.length);
@@ -226,7 +240,7 @@ public final class PackedQuads extends ForwardingList<BakedQuad> implements Rand
     private void appendTo(ArrayList<BakedQuad> result) {
         var codec = LZ4Factory.safeInstance().safeDecompressor();
         int boundary = columns ? BODY * count : 0;
-        int length = STRIDE * count;
+        int length = (rectangular ? RECT_WORDS * Integer.BYTES + 1 : STRIDE) * count;
         var ref = READ.getAndSet(null);
         byte[] bytes = ref == null ? null : ref.get();
         if (bytes == null || bytes.length < length) bytes = new byte[length];
@@ -252,7 +266,7 @@ public final class PackedQuads extends ForwardingList<BakedQuad> implements Rand
         int uvStep = (columns ? 2 : 5) * step;
         int uvStart = (columns ? 13 : 4) * step;
         for (int i = 0; i < count; ++i) {
-            int flags = data.get(STORED * step + i);
+            int flags = data.get((rectangular ? RECT_WORDS : STORED) * step + i);
             var vertices = new int[WORDS];
             int offset = i * Integer.BYTES;
             int normal = data.getInt(offset);
@@ -262,8 +276,15 @@ public final class PackedQuads extends ForwardingList<BakedQuad> implements Rand
                 vertices[j + 1] = data.getInt(offset + 2 * step);
                 vertices[j + 2] = data.getInt(offset + 3 * step);
                 vertices[j + 3] = -1;
-                vertices[j + 4] = data.getInt(uv);
-                vertices[j + 5] = data.getInt(uv + step);
+                if (rectangular) {
+                    // U follows 0,0,2,2 and V follows 0,2,2,0 in either V orientation.
+                    int base = i * Integer.BYTES + uvStart;
+                    vertices[j + 4] = data.getInt(base + (j < 16 ? 0 : 2 * step));
+                    vertices[j + 5] = data.getInt(base + (j == 0 || j == 24 ? step : 3 * step));
+                } else {
+                    vertices[j + 4] = data.getInt(uv);
+                    vertices[j + 5] = data.getInt(uv + step);
+                }
                 vertices[j + 7] = normal;
             }
             result.add(new BakedQuad(vertices, -1, DIRECTIONS[flags & 7], sprite, (flags & 8) != 0));

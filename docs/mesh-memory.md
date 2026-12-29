@@ -523,7 +523,7 @@ to Punchy Moves, resource pack selection or geometry loading are required.
 
 **Furniture pages** (`exilecraft.optimize.furniturePages`) extends **Furniture geometry**
 to Decocraft lists with 1,537–4,608 quads. In both profiles, these lists can use the
-same 85-byte layout as smaller models. The list splits into two or three balanced
+same layout as smaller models. The list splits into two or three balanced
 sections. Each holds at most 1,536 faces. One unsupported face anywhere leaves
 the entire original list intact. Disabling Furniture pages restores the previous
 1,536-face limit. Disabling Furniture geometry bypasses both sizes.
@@ -537,8 +537,8 @@ Unopened sections decode directly into the final list.
 Auto enables Furniture pages in Normal and Compact. Set
 `-Dexilecraft.optimize.furniturePages=false` to bypass it. The
 [bounded comparison](#comparing-the-options) on the managed .7 catalog
-uses one bake per variant with a simulated atlas. With all three experimental
-choices off, the measured heap above the warmed baseline after GC was as follows.
+used one bake per variant with a simulated atlas. With surface sharing, rotations
+and the parts index off, the measured heap above the warmed baseline after GC was as follows.
 
 | Stage | Normal off | Normal on | Compact off | Compact on |
 | --- | ---: | ---: | ---: | ---: |
@@ -563,22 +563,63 @@ do not establish a process RAM reduction or FPS improvement.
 
 ## Large furniture models
 
-**Shared furniture surfaces** (`exilecraft.optimize.furnitureColumns`, previously
-**Large furniture models**) still requires **Furniture geometry**. This separate
-option remains experimental and off on Auto in both profiles. The experiment splits the
-same words into a normal and four XYZ triples, then eight UV words and a flag byte.
-Finishes can share equal compressed geometry through weak references. An exact match
-against the previous raw geometry in the same scratch buffer skips recompression.
-Texture coordinates, sprite and flags stay with each page.
+**Shared furniture surfaces** and **Furniture rotations** now run on Auto in
+Normal and Compact. They can be switched off independently. **Furniture parts**
+still defaults off. The version gate requires Decocraft 3.0.11.
 
-Each bake or read checks out its scratch space exclusively. The collector can reclaim
-idle buffers. First use restores independent editable vertices and releases that page's
-compressed data. Furniture pages controls the maximum supported list size for both layouts.
+**Shared furniture surfaces** (`exilecraft.optimize.furnitureColumns`) requires
+**Furniture geometry**. Finishes with identical positions and normals can reuse
+one compressed surface. The weak pool compares every compressed byte. Within
+a scratch buffer, the encoder can skip recompression after an exact comparison
+of the uncompressed words. Buffers are checked out exclusively. The collector
+can reclaim idle buffers. Each page keeps its own sprite, UVs and flags.
+
+If all faces have rectangular UVs, two opposite corners carry every coordinate.
+The encoder checks all four repeated words of every face by raw bits. A one-bit
+difference keeps all eight UV words for that page. The rectangular layout feeds
+69 bytes per face into compression instead of 85. The scratch limit stays the
+same. First use restores independent editable vertices. Opening one finish
+leaves the others compressed. Switching surface sharing off restores the
+single-stream format. **Furniture pages** controls the size limit in both formats.
+
+### Isolating surface and rotation costs
+
+Run `~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-furniture.sh "$GAME" --surfaces`
+with Java 21, cached ModDev artifacts and the managed .7 directory. Each row
+used a fresh single-processor 240 MiB Serial GC JVM, a simulated atlas, all
+3,527 variants and 881 seeded opens. The order reversed between profiles.
+Furniture pages stayed on and Furniture parts stayed off. The Off/Off row
+for each profile reflects the previous defaults at `bd47b47da1`.
+
+| Profile | Surfaces | Rotations | After bake, MiB | After 881 opens, MiB | Bake allocation, MiB | First read CPU p95, ms |
+|---|---|---|---:|---:|---:|---:|
+| Normal | Off | Off | 61.83 | 95.26 | 1,047.33 | 0.306 |
+| Normal | On | Off | 46.17 | 83.87 | 1,052.10 | 0.302 |
+| Normal | Off | On | 61.83 | 95.26 | 673.36 | 0.374 |
+| Normal | On | On | 46.17 | 83.87 | 661.59 | 0.264 |
+| Compact | Off | Off | 61.83 | 95.26 | 1,040.83 | 0.151 |
+| Compact | On | Off | 46.17 | 83.87 | 1,041.28 | 0.314 |
+| Compact | Off | On | 61.83 | 95.26 | 668.72 | 0.154 |
+| Compact | On | On | 46.17 | 83.87 | 662.21 | 0.209 |
+
+The first two memory columns measure additional retained Java heap after GC.
+Bake allocation sums temporary and retained bytes on the calling thread.
+The two changes together saved 15.66 MiB cold and 11.39 MiB at quarter use.
+Do not add the earlier page comparison to these figures. The benefit shrinks
+as models open. Timing varied across runs. Compact's p95 rose by 0.058 ms
+in this run. Check actual first draws and frame times after #3750 clearance.
+
+All eight runs matched ordered geometry, metadata, all 16 vanilla rotations
+and a changing custom transform. The separate `--quads` check compares each
+layout directly against the original 964,046 faces. All 962,858 packed faces
+qualified for rectangular storage in this fixture. Recheck with the real atlas,
+custom resource packs, animation, seats, reloads and reconnects on both clients
+before revising system requirements.
 
 ## Furniture rotations
 
 **Furniture rotations** (`exilecraft.optimize.furnitureTransforms`) requires **Furniture
-models**. It defaults off in both modes. Decocraft 3.0.11 checks each vertex rotation
+models**. Decocraft 3.0.11 checks each vertex rotation
 against a new identity matrix. The hook uses one private identity for exact JOML Matrix4f
 comparisons. Subclasses still receive a fresh argument. Each model bake can also reuse
 one local matrix for an absent rotation or a fixed vanilla BlockModelRotation. Other model
@@ -597,13 +638,13 @@ Custom map types and resource-manager Reader loads keep their original index.
 
 Run `~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-furniture.sh "$GAME" --bounded`
 with Java 21 and the managed game directory. The 240 MiB test compares the earlier
-size limit, Furniture pages alone and Furniture pages with the three experimental
-options above. Geometry and face optimization stay enabled. It measures after
+size limit, Furniture pages alone and Furniture pages with surfaces, rotations
+and the parts index enabled. Geometry and face optimization stay enabled. It measures after
 collection before opening any furniture and again after 881 seeded opens. It then releases
 the variants as it checks every remaining face. The regular 640 MiB check retains them all.
 Both compare ordered attributes, model metadata, 16 block rotations and a state that
 changes on every face. The atlas is simulated. Test startup, animated seats, placement,
-first draws, reload and reconnect in both profiles before changing defaults.
+first draws, reload and reconnect in both profiles before enabling Furniture parts by default.
 
 Before Furniture pages, the bounded test measured these heap increases in MiB
 over a warmed baseline with the .7 catalog. Both profiles had the same rounded values.
@@ -641,7 +682,7 @@ image exclusion stays on for both sides of the replay.
   [Furniture pages](#furniture-pages) for the current limit.
 
 Run `~/.local/bin/agent-check -- bash tools/perf/check-furniture.sh "$GAME"` under Java 21.
-The harness weaves both installed classes. Each fresh 640 MiB Serial GC JVM uses all 635
+The harness weaves the installed classes. Each fresh 640 MiB Serial GC JVM uses all 635
 registered models, one unrotated bake per catalog entry and a simulated atlas. Each row
 measures retained heap above the same registry setup after full compaction, in MiB.
 The rows are cumulative stages and must not be added together.
@@ -684,12 +725,12 @@ overrides, two reloads and rejoining. Record process bytes and frame stalls on b
 ### Cold vertex layout
 
 This comparison starts from the **already compressed** .8 source at `4b9d2a615`.
-The earlier heap table above predates this layout. The new buffer stores one normal
+The earlier heap table above predates this layout. The original 85-byte layout stores one normal
 per quad and groups corresponding positions and UVs for LZ4. It only omits repeated
 normals, opaque white color and zero packed light after verifying every vertex.
 A single exception keeps the entire original list. The temporary buffer uses native
 byte order and stays inside one JVM. Each face needs 85 bytes of scratch instead of 129.
-The live objects, first-access lock, size thresholds and controls stay the same.
+See [surface sharing](#large-furniture-models) for the current Auto layout.
 
 Run `~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-furniture.sh "$GAME" --quads`
 for the 140 MiB streaming check. It weaves the installed 3.0.11 classes and compares
@@ -741,8 +782,8 @@ side. These are cumulative allocations on the calling thread in MiB.
 
 The compressed pages totaled 19,936,883 bytes with the same SHA-256 in all four runs.
 The `--bounded` comparisons also matched every restored vertex, rotation and metadata
-digest across Compact and Normal with the three trials on and off. Default retained
-heap after baking stayed at 93.56 MiB above baseline. The 157–165 MiB reduction in
+digest across Compact and Normal with the three trials on and off. At the time, retained
+heap with the default settings after baking stayed at 93.56 MiB above baseline. The 157–165 MiB reduction in
 allocation across both stages measures less temporary work. It gives no estimate
 of process RAM or FPS.
 

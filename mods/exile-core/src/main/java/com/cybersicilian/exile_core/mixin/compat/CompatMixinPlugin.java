@@ -261,7 +261,7 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         // Decide before linking client classes. Recheck the pinned bakes and their consumers on upgrades.
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.decocraft.FurnitureIdentityMixin")
                 || mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.decocraft.FurnitureBakeMixin"))
-            return optimize("decocraft", true) && optimize("furnitureTransforms", false) && loaded("decocraft", "3.0.11");
+            return optimize("decocraft", true) && optimize("furnitureTransforms", true) && loaded("decocraft", "3.0.11");
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.decocraft.CompactTextureSourceMixin")
                 || mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.decocraft.CompactFurnitureMixin"))
             return optimize("decocraft", true) && loaded("decocraft", "3.0.11");

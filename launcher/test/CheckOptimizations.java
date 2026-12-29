@@ -67,10 +67,6 @@ final class CheckOptimizations {
             }
             try { stock.benchmark("2048"); throw new AssertionError(); } catch(IllegalArgumentException expected) {}
         }
-        var rotations=auto.with(FURNITURE_TRANSFORMS,Choice.ON);
-        assert !auto.enabled(FURNITURE_TRANSFORMS,COMPACT,small);
-        assert rotations.enabled(FURNITURE_TRANSFORMS,STANDARD,large);
-        assert !rotations.with(DECO,Choice.OFF).enabled(FURNITURE_TRANSFORMS,COMPACT,small);
         var parts=auto.with(FURNITURE_INDEX,Choice.ON);
         assert !auto.enabled(FURNITURE_INDEX,COMPACT,small);
         assert parts.enabled(FURNITURE_INDEX,STANDARD,large);
@@ -86,7 +82,18 @@ final class CheckOptimizations {
             assert !on.with(DECO,Choice.OFF).enabled(FURNITURE_PAGES,profile,large);
         }
         var furniture=auto.with(FURNITURE_COLUMNS,Choice.ON);
-        assert !auto.enabled(FURNITURE_COLUMNS,COMPACT,small);
+        for (var key:List.of(FURNITURE_COLUMNS,FURNITURE_TRANSFORMS)) {
+            for (var mode:List.of(COMPACT,STANDARD,AUTO)) for (var machine:List.of(small,large)) {
+                assert auto.enabled(key,mode,machine);
+                String property="-Dexilecraft.optimize."+key.key;
+                assert !auto.resolve(mode,machine).args().contains(property);
+                var disabled=auto.with(key,Choice.OFF);
+                assert !disabled.enabled(key,mode,machine);
+                assert disabled.resolve(mode,machine).args().contains(property+"=false");
+                assert !auto.with(key,Choice.ON).with(DECO,Choice.OFF).enabled(key,mode,machine);
+            }
+        }
+        assert auto.with(DECO_QUADS,Choice.OFF).enabled(FURNITURE_TRANSFORMS,STANDARD,small);
         assert furniture.enabled(FURNITURE_COLUMNS,STANDARD,large);
         assert !furniture.with(DECO_QUADS,Choice.OFF).enabled(FURNITURE_COLUMNS,COMPACT,small);
         assert !furniture.with(DECO,Choice.OFF).enabled(FURNITURE_COLUMNS,STANDARD,large);
@@ -206,6 +213,8 @@ final class CheckOptimizations {
             } catch(Exception e) { throw new AssertionError(e); }
             assert button(panel,"Weapon attachments · Auto · On").isSelected();
             assert button(panel,"Furniture pages · Auto · On").isSelected();
+            assert button(panel,"Shared furniture surfaces · Auto · On").isSelected();
+            assert button(panel,"Furniture rotations · Auto · On").isSelected();
             var light=button(panel,"Light effects · On");
             assert light.getToolTipText().contains("Applies next launch");
             light.doClick();

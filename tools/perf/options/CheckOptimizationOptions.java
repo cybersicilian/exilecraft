@@ -125,24 +125,19 @@ public final class CheckOptimizationOptions {
             if (value.equals("unset")) System.clearProperty("exilecraft.compact");
             else System.setProperty("exilecraft.compact", value);
             boolean compact = Boolean.parseBoolean(value);
-            var transforms = new Option("furnitureTransforms", "decocraft", "FurnitureIdentityMixin", "3.0.11", false);
-            System.clearProperty(transforms.property());
-            check(transforms, false);
-            System.setProperty(transforms.property(), "true");
-            check(transforms, true);
-            System.setProperty("exilecraft.optimize.decocraft", "false");
-            check(transforms, false);
-            System.clearProperty("exilecraft.optimize.decocraft");
-            System.clearProperty(transforms.property());
-            var bake = new Option("furnitureTransforms", "decocraft", "FurnitureBakeMixin", "3.0.11", false);
-            System.clearProperty(bake.property());
-            check(bake, false);
-            System.setProperty(bake.property(), "true");
-            check(bake, true);
-            System.setProperty("exilecraft.optimize.decocraft", "false");
-            check(bake, false);
-            System.clearProperty("exilecraft.optimize.decocraft");
-            System.clearProperty(bake.property());
+            for (String hook : List.of("FurnitureIdentityMixin", "FurnitureBakeMixin")) {
+                var rotation = new Option("furnitureTransforms", "decocraft", hook, "3.0.11", false);
+                System.clearProperty(rotation.property());
+                check(rotation, true);
+                System.setProperty(rotation.property(), "false");
+                check(rotation, false);
+                System.setProperty(rotation.property(), "true");
+                check(rotation, true);
+                System.setProperty("exilecraft.optimize.decocraft", "false");
+                check(rotation, false);
+                System.clearProperty("exilecraft.optimize.decocraft");
+                System.clearProperty(rotation.property());
+            }
             var experiments = List.of(
                     new Option("deferredScreens", "oritech", "DeferredScreensMixin", "1.2.14", true),
                     new Option("stateMatrix", "ferritecore", "StateMatrixMixin", "7.0.3", true),
