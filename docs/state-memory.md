@@ -248,16 +248,21 @@ object alone cannot establish a process or frame-time win.
 The client trial `stateSlots` collects three private fields in an immutable row.
 ModernFix 5.28.0 still owns the model's soft reference, FramedBlocks 10.6.3 owns
 its cache and More Culling 1.0.11 owns the face array. NeoForge is pinned at
-21.1.267. The transformation checks the three fields, empty-array initializer,
+21.1.267. The transformation checks the three fields, both shared array initializers,
 LazyCullShapes stale flag and the readers and writers after the other mixins run.
 The .7 scan of 667 archives found no outside field references. Generated code,
 access transformers and reflection need review on upgrades.
 
-Cold states share one row containing the original empty face array. A change to
+States with no model reference or frame cache share one of two rows when
+their face array is exactly More Culling's empty or full-block array. A change to
 any reference publishes a replacement with a compare-and-set on the state.
 It never dereferences the model, locks a state, clones an array, or coalesces
-content-equal caches. Clearing the last nondefault reference restores the shared
-row. The original volatile stale flag and synchronized refill guard still protect
+content-equal caches. Clearing the last model or frame reference restores the
+corresponding shared row when the array qualifies. A redundant null write
+to the nonvolatile frame field returns after a volatile read. This skips
+the second compare-and-set in normal state construction. Model writes always
+retain volatile publication, including writes of null.
+The original volatile stale flag and synchronized refill guard still protect
 the contents of a face array during its construction. Before the first assignment
 all three reads retain Java's null defaults.
 
@@ -266,7 +271,7 @@ against the pinned .7 Compact control. The offline Java 21 check weaves 30 insta
 state mixins and the additional client markers, applies the plugin's slot pass and
 checks the field sites with ASM. It executes the injected binding, default creation
 and access sequences under the original class name with an isolated frame type.
-It also checks seven changed layouts, both profile gates, four pins, 512 rounds
+It also checks eleven changed layouts, both profile gates, four pins, 512 rounds
 of three competing writers and soft-reference clearing on a separate fixture.
 It does not bootstrap registries or run a rendering thread.
 
@@ -275,12 +280,12 @@ It does not bootstrap registries or run a rendering thread.
 | BlockState hierarchy | 128 B | 120 B |
 | Hierarchy with stateTraits=reactions | 120 B | 112 B |
 | Hierarchy with stateTraits=true | 88 B | 80 B |
-| New cache row per nondefault state, plus one shared | 0 B | 24 B |
+| New cache row per private state, plus two shared | 0 B | 24 B |
 
 The stateViews mode flag fit in all six layouts above. The additional saving over
-each baseline is approximately (8 × states − 24 × (private rows + 1)) bytes.
+each baseline is approximately (8 × states − 24 × (private rows + 2)) bytes.
 A state holding several caches pays for one row. A cleared soft reference still
-occupies a slot until the field is reset. At 2,405,090 states the theoretical
+occupies a private row until the field is reset. At 2,405,090 states the theoretical
 ceiling is **18.35 MiB** and the break-even count is about **802,000 private rows**,
 excluding static fields, the VarHandle and transient updates.
 
@@ -296,6 +301,37 @@ These scenarios are not estimates of live occupancy. In an isolated hot loop,
 C1 and 2.42 → 2.73 ms with tiered compilation. Clearing 8,192 model references
 while keeping custom faces allocated an extra 192 KiB. An alternative that
 extended SoftReference did not improve the paired read test and was dropped.
+
+### Full-block cache rows
+
+The updated replay checks that full and empty arrays use separate shared
+rows, that a clone of the full array keeps its own identity, and that
+dropping either cache restores sharing only when the other is absent.
+A cleared soft reference stays private. Three concurrent writers alternate
+between active, empty and full states. The read instructions are unchanged
+from the previous typed trial.
+
+For 65,536 states with the same full-block array and no frame cache, the
+previous helper allocated 1,572,864 bytes when clearing model references.
+The new helper allocated **zero bytes** during that operation and all states
+ended on one 24-byte row created at class initialization. One equal but
+separate array supplied to all states retained 65,536 distinct rows. The
+difference in row storage is 1,572,840 bytes. How often all three conditions
+hold on a live client remains unknown.
+
+| Clear 65,536 model references | Median C1 ms | Median tiered ms | Allocated bytes |
+|---|---:|---:|---:|
+| Previous helper, full array | 1.461 | 0.367 | 1,572,864 |
+| Updated helper, equal copy | 1.518 | 0.332 | 1,572,864 |
+| Updated helper, full array | 1.430 | 0.155 | 0 |
+
+The updated cases alternate over ten samples after six warmups. The
+previous helper ran separately with the same inputs. The updated paired
+read test took 2.125 → 3.008 ms under C1 and 1.714 → 1.818 ms under
+tiered compilation for stock and trial. A private alternative storing
+a lone face array or model reference directly avoided more rows, but a
+shuffled mix took 3.285 ms per million tiered read pairs against 2.113
+for the typed trial. That alternative was discarded.
 
 Keep this off. After #3750 verify the transformed class and count live StateSlots
 rows outside timed runs at join, after travel, after reloading packs and on

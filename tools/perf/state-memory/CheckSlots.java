@@ -40,7 +40,7 @@ public class CheckSlots {
             for(var op:m.instructions) {
                 if(op instanceof FieldInsnNode f) assert !List.of(SLOTS).contains(f.name);
                 if(!(op instanceof MethodInsnNode c) || !c.owner.equals(ROW)) continue;
-                if (c.name.equals("bind") || c.name.equals("empty")) {
+                if (c.name.equals("bind") || c.name.equals("shared")) {
                     assert m.name.equals("<clinit>");
                 } else if (c.name.equals("write")) {
                     actual.add("write"+(c.getPrevious().getOpcode()-ICONST_0));
@@ -65,6 +65,17 @@ public class CheckSlots {
         var broken=copy(original);
         broken.fields.removeIf(f->f.name.equals("exile_compat$stale"));
         assert !StateTraitLayout.Slots.apply(broken);
+        for (String suffix:List.of("EMPTY_OCCLUSION_SHAPES","FULL_BLOCK_OCCLUSION_SHAPES")) {
+            for (boolean field:new boolean[]{false,true}) {
+                var missing=copy(original);
+                String source="moreculling$"+suffix;
+                if (field) missing.fields.removeIf(f->f.name.equals(source));
+                else for (var m:missing.methods) for (var op:m.instructions)
+                    if(op instanceof FieldInsnNode f && op.getOpcode()==PUTSTATIC && f.name.equals(source)) f.name="other";
+                assert !StateTraitLayout.Slots.apply(missing);
+                assert missing.fields.stream().noneMatch(f->f.name.startsWith("exile$slot"));
+            }
+        }
         var sparse=copy(original);
         new com.cybersicilian.exile_core.mixin.compat.CompatMixinPlugin().postApply(
                 original.name.replace('/','.'),sparse,
@@ -83,14 +94,15 @@ public class CheckSlots {
         concurrent();
         long active=Sizes.size(EMPTY);
         assert active==24;
-        System.out.printf(Locale.ROOT,"PASS cache sites, 7 bypasses, races, layouts %d/%d, row=%d bytes%n",alone,both,active);
+        System.out.printf(Locale.ROOT,"PASS cache sites, 11 bypasses, races, layouts %d/%d, row=%d bytes%n",alone,both,active);
         for (int count:new int[]{0,74196,250000,500000,1000000})
-            System.out.printf(Locale.ROOT,"extra rows=%d net=%.3f MiB%n",count,(2405090*8-(count+1)*active)/1048576.0);
+            System.out.printf(Locale.ROOT,"extra rows=%d net=%.3f MiB%n",count,(2405090*8-(count+2)*active)/1048576.0);
         time();
     }
 
     private static final VoxelShape[] DEFAULT=new VoxelShape[6];
-    private static final StateSlots EMPTY=StateSlots.empty(DEFAULT);
+    private static final StateSlots EMPTY=StateSlots.shared(DEFAULT);
+    private static final StateSlots FULL=StateSlots.shared(new VoxelShape[6]);
     private static final class Trial {
         private volatile StateSlots exile$slots;
         private static final VarHandle FIELD;
@@ -98,7 +110,7 @@ public class CheckSlots {
             try { FIELD=StateSlots.bind(MethodHandles.lookup()); }
             catch (ReflectiveOperationException e) { throw new ExceptionInInitializerError(e); }
         }
-        void write(int i,Object value) { StateSlots.write(this,value,FIELD,EMPTY,i); }
+        void write(int i,Object value) { StateSlots.write(this,value,FIELD,EMPTY,FULL,i); }
         Object model() {
             var reference=StateSlots.model(exile$slots);
             return reference==null?null:reference.get();
@@ -118,6 +130,7 @@ public class CheckSlots {
         var faces=new VoxelShape[6];
         var values=new Object[]{ref,frame,faces};
         var defaults=new Object[]{null,null,DEFAULT};
+        var solid=new Object[]{null,null,FULL.faces()};
         var barrier=new CyclicBarrier(4);
         var tasks=new ArrayList<FutureTask<Void>>();
         for(int i=0;i<3;i++) {
@@ -125,7 +138,7 @@ public class CheckSlots {
             var task=new FutureTask<Void>(()->{
                 for(int j=0;j<512;j++) {
                     barrier.await(5,java.util.concurrent.TimeUnit.SECONDS);
-                    state.write(slot,(j%2==0?values:defaults)[slot]);
+                    state.write(slot,(j%2==0?values:j%4==1?solid:defaults)[slot]);
                     barrier.await(5,java.util.concurrent.TimeUnit.SECONDS);
                 }
                 return null;
@@ -139,9 +152,18 @@ public class CheckSlots {
             if(j%2==0) {
                 assert state.model()==model && state.faces()==faces && StateSlots.frame(state.exile$slots)==frame;
                 assert StateSlots.model(state.exile$slots)==ref;
-            } else assert state.exile$slots==EMPTY;
+            } else assert state.exile$slots==(j%4==1?FULL:EMPTY);
         }
         for(var task:tasks) task.get();
+        state.write(2,FULL.faces());
+        state.write(0,ref);
+        ref.clear();
+        state.write(1,frame);
+        state.write(1,null);
+        assert state.exile$slots!=FULL && StateSlots.model(state.exile$slots)==ref;
+        state.write(0,null);
+        assert state.exile$slots==FULL;
+        ref=new SoftReference<>(model);
         state.write(0,ref);
         state.write(2,faces);
         ref.clear();
@@ -174,7 +196,56 @@ public class CheckSlots {
         return count;
     }
     public static void main(String[] args) { time(); }
+    // Same writer and same count of references. An equal but distinct array must
+    // force private rows. Time the clear only, including volatile publication.
+    private static void sharedRows() {
+        var states=new Trial[65536];
+        var privateFaces=FULL.faces().clone();
+        Object model=new Object();
+        for(int i=0;i<states.length;i++) states[i]=new Trial();
+        var clock=(com.sun.management.ThreadMXBean)ManagementFactory.getThreadMXBean();
+        if(!clock.isThreadAllocatedMemorySupported() || !clock.isThreadAllocatedMemoryEnabled())
+            throw new IllegalStateException("Thread allocation counters required");
+        int[] counts=new int[2];
+        long[][] elapsed=new long[2][10], allocated=new long[2][10];
+        for(int round=-6;round<10;round++) for(int offset=0;offset<2;offset++) {
+            int mode=(round+offset)&1;
+            var faces=mode==0?privateFaces:FULL.faces();
+            for(var state:states) {
+                state.write(2,faces);
+                state.write(0,new SoftReference<>(model));
+            }
+            long before=clock.getCurrentThreadAllocatedBytes(), start=clock.getCurrentThreadCpuTime();
+            for(var state:states) state.write(0,null);
+            long ns=clock.getCurrentThreadCpuTime()-start, bytes=clock.getCurrentThreadAllocatedBytes()-before;
+            if(round>=0) {
+                elapsed[mode][round]=ns;
+                allocated[mode][round]=bytes;
+            }
+            for(var state:states) {
+                assert (state.exile$slots==FULL)==(mode==1);
+                assert state.faces()==faces && state.model()==null && StateSlots.frame(state.exile$slots)==null;
+            }
+            if(round==9) {
+                var rows=Collections.newSetFromMap(new IdentityHashMap<StateSlots, Boolean>());
+                for(var state:states) rows.add(state.exile$slots);
+                counts[mode]=rows.size();
+            }
+        }
+        assert counts[0]==states.length && counts[1]==1;
+        for(int i=0;i<2;i++) {
+            Arrays.sort(elapsed[i]);
+            Arrays.sort(allocated[i]);
+            assert allocated[i][4]==(i==0?24L*states.length:0L);
+            System.out.printf(Locale.ROOT,"clear %d %s rows=%d medianMs=%.3f alloc=%d%n",
+                    states.length,i==0?"distinct-array":"full-block",counts[i],
+                    (elapsed[i][4]+elapsed[i][5])/2e6,allocated[i][4]);
+        }
+        java.lang.ref.Reference.reachabilityFence(model);
+    }
+
     private static void time() {
+        sharedRows();
         var stock=new Original[8192];
         var patch=new Trial[stock.length];
         Object model=new Object();

@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 21:07 MST, by codex-mcp-client: #3709 Cave swap depth off on three private color passes without stencil. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 21:14 MST, by codex-mcp-client: #3709 Sparse state caches reuse the pinned full-block culling row. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -76,7 +76,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-28 · #3760 [Frames](docs/multiblock-fittings.md) · [50 internals](docs/machine-components.md) · [65 fittings](docs/installation-costs.md)** · 92 builds, 85 recipes, 13 holograms, 19 animated dials. Prior clips ~/Documents/Codex/2026-12-28/let/outputs/showcase/index.html. #3759 #3769 #3773.
 
-**2026-12-28 · [States, models and menus](docs/state-memory.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Seventeen trials off. After #3750 compare faceOrder alone and with elementFaces on mixed furniture, eviction and reload. Shuffled full Handcrafted saved 10.69 MiB modeled but median CPU rose 2%. Every Compat sample saved 0.63 MiB separately. Small sets lost RAM. Isolated class deferrals covered 115 structure pieces, 149 nonliving entities, 554 block entities and 298 screens. Check saved chunks, first volleys and menu latency. 15,699 registrations across 63 mods saved 21.89 MiB Metaspace. Variants saved 63 MiB allocation. Weak multipart sharing saved 8.32 MiB with higher miss CPU. Unused codecs saved 5.58 MiB. With 30 mixins, stateTraits=true 128 → 88 B plus 48 per row. reactions 120 B without rows. lighting 80 B plus 24 per light row and full snapshots, slower reads. stateSlots saves another 8 B less 24 per active row. After #3750 test saves, pistons, lava, drops, menus, RAM, first draws and FPS. [Decocraft](docs/mesh-memory.md#cold-vertex-layout) saved 15.63 MiB across unopened lists.
+**2026-12-28 · [States, models and menus](docs/state-memory.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Seventeen trials off. After #3750 compare faceOrder alone and with elementFaces on mixed furniture, eviction and reload. Shuffled full Handcrafted saved 10.69 MiB modeled but median CPU rose 2%. Every Compat sample saved 0.63 MiB separately. Small sets lost RAM. Isolated class deferrals covered 115 structure pieces, 149 nonliving entities, 554 block entities and 298 screens. Check saved chunks, first volleys and menu latency. 15,699 registrations across 63 mods saved 21.89 MiB Metaspace. Variants saved 63 MiB allocation. Weak multipart sharing saved 8.32 MiB with higher miss CPU. Unused codecs saved 5.58 MiB. With 30 mixins, stateTraits=true 128 → 88 B plus 48 per row. reactions 120 B without rows. lighting 80 B plus 24 per light row and full snapshots, slower reads. stateSlots saves 8 B less 24 per private row. Empty and full arrays can share rows. Read overhead remains. Count occupancy after travel and reload. After #3750 test saves, pistons, lava, drops, menus, RAM, first draws and FPS. [Decocraft](docs/mesh-memory.md#cold-vertex-layout) saved 15.63 MiB across unopened lists.
 
 **2026-12-28 · [Power conversions](docs/progression/design-calls-laser-power.md) · [#267](https://github.com/cybersicilian/exilecraft/issues/267)** · Fork only for lasers. Stock 160 electrical → 128 beam → 96 electrical. Offline javac, rate sweep and gates passed. Ian kept upstream 1.2.14 pinned.
 
@@ -354,6 +354,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md) · [17:06–18:01 MST](docs/handoff/deltas-2026-12-28-evening.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-28 21:14 MST** · codex-mcp-client · `h-979144` — #3709 Sparse state caches reuse the pinned full-block culling row. **Next:** After #3750 compare occupancy after travel, reload and reconnect, threaded culling, FPS, slow frames and physical memory.
 - **2026-12-28 21:07 MST** · codex-mcp-client · `h-157188` — Brass starting tension is 20, covering every perfect layout; added boundary and mistake regressions. **Next:** Verify in game in a future authorized combined build; no Gradle or game launch was run.
 - **2026-12-28 21:07 MST** · codex-mcp-client · `h-9f0e4f` — #3709 Cave swap depth off on three private color passes without stencil. **Next:** Keep #3750 release independent.
 - **2026-12-28 21:05 MST** · me · `h-bc0e46` — #3779 exact cart admission in fixed weight units; standalone boundary regression passes **Next:** Run isolated player normal placement and quick move, 960/961 and reopen conservation; game-slot process inspection denied in sandbox.

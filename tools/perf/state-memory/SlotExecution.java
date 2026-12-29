@@ -9,6 +9,7 @@ public final class SlotExecution extends ClassLoader {
     private static final String CACHE="xfacthd/framedblocks/api/block/cache/StateCache";
     private static final String SHAPE="net/minecraft/world/phys/shapes/VoxelShape";
     private static final String EMPTY="moreculling$EMPTY_OCCLUSION_SHAPES";
+    private static final String FULL="moreculling$FULL_BLOCK_OCCLUSION_SHAPES";
     public interface Probe {
         Object model();
         Object frame();
@@ -39,24 +40,28 @@ public final class SlotExecution extends ClassLoader {
     void check(ClassNode node) throws Exception {
         var frame=define(CACHE,owner(CACHE)).getConstructor().newInstance();
         var writer=owner(node.name,Type.getInternalName(Probe.class));
-        for(var f:node.fields) if(f.name.startsWith("exile$slot") || f.name.equals(EMPTY))
+        for(var f:node.fields) if(f.name.startsWith("exile$slot") || f.name.equals(EMPTY) || f.name.equals(FULL))
             writer.visitField(f.access,f.name,f.desc,null,null).visitEnd();
         var cl=writer.visitMethod(ACC_STATIC,"<clinit>","()V",null,null);
         cl.visitCode();
         var seen=new java.util.HashSet<String>();
         for(var m:node.methods) for(var op:m.instructions) {
             if(op instanceof FieldInsnNode f && f.getOpcode()==PUTSTATIC && f.name.startsWith("exile$slot")) {
-                if(f.name.equals("exile$slotEmpty")) {
+                if(f.name.equals("exile$slotEmpty") || f.name.equals("exile$slotFull")) {
+                    var source=(FieldInsnNode) f.getPrevious().getPrevious();
+                    assert source.name.equals(f.name.equals("exile$slotEmpty") ? EMPTY : FULL);
+                    assert f.getPrevious().getPrevious().getPrevious() instanceof FieldInsnNode assigned
+                            && assigned.getOpcode()==PUTSTATIC && assigned.name.equals(source.name);
                     cl.visitInsn(ICONST_1);
                     cl.visitTypeInsn(ANEWARRAY,SHAPE);
-                    cl.visitFieldInsn(PUTSTATIC,node.name,EMPTY,"[L"+SHAPE+";");
+                    cl.visitFieldInsn(PUTSTATIC,node.name,source.name,"[L"+SHAPE+";");
                 }
                 f.getPrevious().getPrevious().accept(cl);
                 f.getPrevious().accept(cl);
                 f.accept(cl);
             }
             if(!(op instanceof MethodInsnNode c) || !c.owner.endsWith("/StateSlots")
-                    || c.name.equals("empty") || c.name.equals("bind")) continue;
+                    || c.name.equals("shared") || c.name.equals("bind")) continue;
             boolean write=c.name.equals("write");
             var name=write?"write"+(c.getPrevious().getOpcode()-ICONST_0):c.name;
             if(!seen.add(name)) continue;
@@ -65,6 +70,7 @@ public final class SlotExecution extends ClassLoader {
             method.visitVarInsn(ALOAD,0);
             if(write) {
                 method.visitVarInsn(ALOAD,1);
+                c.getPrevious().getPrevious().getPrevious().getPrevious().accept(method);
                 c.getPrevious().getPrevious().getPrevious().accept(method);
                 c.getPrevious().getPrevious().accept(method);
             }
@@ -92,6 +98,25 @@ public final class SlotExecution extends ClassLoader {
         assert blank!=null && a.faces()==blank && slots.get(a)==slots.get(b);
         var reference=new SoftReference<>(frame);
         var faces=new VoxelShape[6];
+        var filled=type.getDeclaredField(FULL);
+        filled.setAccessible(true);
+        var full=(VoxelShape[])filled.get(null);
+        assert full!=null && full!=blank;
+        a.write2(full);
+        b.write2(full);
+        Object shared=slots.get(a);
+        assert shared==slots.get(b) && a.faces()==full;
+        a.write0(reference);
+        assert slots.get(a)!=shared && b.model()==null && a.faces()==full;
+        a.write0(null);
+        assert slots.get(a)==shared;
+        a.write1(frame);
+        assert slots.get(a)!=shared && b.frame()==null;
+        a.write1(null);
+        assert slots.get(a)==shared;
+        b.write2(blank);
+        a.write2(full.clone());
+        assert slots.get(a)!=shared && a.faces()!=full;
         a.write2(faces);
         a.write1(frame);
         a.write0(reference);

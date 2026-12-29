@@ -202,6 +202,7 @@ public final class StateTraitLayout {
         private static final String LOOKUP = "Ljava/lang/invoke/MethodHandles$Lookup;";
         private static final String OBJECT = "Ljava/lang/Object;";
         private static final String EMPTY = "moreculling$EMPTY_OCCLUSION_SHAPES";
+        private static final String FULL = "moreculling$FULL_BLOCK_OCCLUSION_SHAPES";
         private static final String FACES = "[Lnet/minecraft/world/phys/shapes/VoxelShape;";
         private static final String FRAME = "Lxfacthd/framedblocks/api/block/cache/StateCache;";
         private static final String SOFT = "Ljava/lang/ref/SoftReference;";
@@ -234,6 +235,7 @@ public final class StateTraitLayout {
 
         public static boolean apply(ClassNode node) {
             if (!STATE.equals(node.name) || node.fields.stream().anyMatch(f -> f.name.startsWith("exile$slot"))
+                    || !field(node, FULL, FACES, ACC_PRIVATE | ACC_STATIC | ACC_FINAL)
                     || !field(node, EMPTY, FACES, ACC_PRIVATE | ACC_STATIC | ACC_FINAL)
                     || !field(node, "exile_compat$stale", "Z", ACC_PRIVATE | ACC_VOLATILE)) return false;
             for (int i = 0; i < 3; i++)
@@ -241,11 +243,15 @@ public final class StateTraitLayout {
             var sites = new ArrayList<Site>();
             int[] counts = new int[6];
             MethodNode clinit = null;
-            FieldInsnNode ready = null;
+            FieldInsnNode ready = null, full = null;
             for (var m : node.methods) {
                 if (m.name.equals("<clinit>")) clinit = m;
                 for (var op : m.instructions) {
                     if (!(op instanceof FieldInsnNode f) || !STATE.equals(f.owner)) continue;
+                    if (f.name.equals(FULL) && f.getOpcode() == PUTSTATIC) {
+                        if (m != clinit || full != null || !FACES.equals(f.desc)) return false;
+                        full = f;
+                    }
                     if (f.name.equals(EMPTY) && f.getOpcode() == PUTSTATIC) {
                         if (m != clinit || ready != null || !FACES.equals(f.desc)) return false;
                         ready = f;
@@ -258,23 +264,20 @@ public final class StateTraitLayout {
                     }
                 }
             }
-            if (ready == null || !java.util.Arrays.equals(counts, new int[]{1,1,1,2,8,5})) return false;
+            if (ready == null || full == null || !java.util.Arrays.equals(counts, new int[]{1,1,1,2,8,5})) return false;
 
             node.fields.removeIf(f -> java.util.Arrays.asList(NAMES).contains(f.name));
             node.fields.add(new FieldNode(ACC_PRIVATE | ACC_VOLATILE, "exile$slots", SLOT, null, null));
             int shared = ACC_PRIVATE | ACC_STATIC | ACC_FINAL;
             node.fields.add(new FieldNode(shared, "exile$slotHandle", HANDLE, null, null));
-            node.fields.add(new FieldNode(shared, "exile$slotEmpty", SLOT, null, null));
+
             var setup = new InsnList();
             setup.add(new MethodInsnNode(INVOKESTATIC, "java/lang/invoke/MethodHandles", "lookup", "()"+LOOKUP, false));
             setup.add(new MethodInsnNode(INVOKESTATIC, DATA, "bind", "("+LOOKUP+")"+HANDLE, false));
             setup.add(new FieldInsnNode(PUTSTATIC, STATE, "exile$slotHandle", HANDLE));
             clinit.instructions.insert(setup);
-            var defaults = new InsnList();
-            defaults.add(new FieldInsnNode(GETSTATIC, STATE, EMPTY, FACES));
-            defaults.add(new MethodInsnNode(INVOKESTATIC, DATA, "empty", "("+FACES+")"+SLOT, false));
-            defaults.add(new FieldInsnNode(PUTSTATIC, STATE, "exile$slotEmpty", SLOT));
-            clinit.instructions.insert(ready, defaults);
+            install(node, clinit, ready, "exile$slotEmpty");
+            install(node, clinit, full, "exile$slotFull");
             clinit.maxStack++;
             var changed = new java.util.HashSet<MethodNode>();
             for (var site : sites) {
@@ -283,10 +286,11 @@ public final class StateTraitLayout {
                 if (site.write) {
                     code.insertBefore(f, new FieldInsnNode(GETSTATIC, STATE, "exile$slotHandle", HANDLE));
                     code.insertBefore(f, new FieldInsnNode(GETSTATIC, STATE, "exile$slotEmpty", SLOT));
+                    code.insertBefore(f, new FieldInsnNode(GETSTATIC, STATE, "exile$slotFull", SLOT));
                     code.insertBefore(f, new InsnNode(ICONST_0 + site.slot));
                     code.set(f, new MethodInsnNode(INVOKESTATIC, DATA, "write",
-                            "("+OBJECT+OBJECT+HANDLE+SLOT+"I)V", false));
-                    if (changed.add(site.method)) site.method.maxStack += 3;
+                            "("+OBJECT+OBJECT+HANDLE+SLOT+SLOT+"I)V", false));
+                    if (changed.add(site.method)) site.method.maxStack += 4;
                 } else {
                     code.insertBefore(f, new FieldInsnNode(GETFIELD, STATE, "exile$slots", SLOT));
                     code.insertBefore(f, new MethodInsnNode(INVOKESTATIC, DATA, READ[site.slot],
@@ -296,6 +300,15 @@ public final class StateTraitLayout {
                 }
             }
             return true;
+        }
+
+        private static void install(ClassNode node, MethodNode clinit, FieldInsnNode source, String field) {
+            node.fields.add(new FieldNode(ACC_PRIVATE | ACC_STATIC | ACC_FINAL, field, SLOT, null, null));
+            var defaults = new InsnList();
+            defaults.add(new FieldInsnNode(GETSTATIC, STATE, source.name, FACES));
+            defaults.add(new MethodInsnNode(INVOKESTATIC, DATA, "shared", "("+FACES+")"+SLOT, false));
+            defaults.add(new FieldInsnNode(PUTSTATIC, STATE, field, SLOT));
+            clinit.instructions.insert(source, defaults);
         }
     }
 
