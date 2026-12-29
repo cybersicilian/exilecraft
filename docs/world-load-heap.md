@@ -68,9 +68,57 @@ The Java 21 replay above holds the same 256 templates with 671,773 blocks, inclu
 
 Each row uses a fresh VM for each mode. The cleared case simulates shorter bursts without assuming any particular loading speed. Object identity hashes, input order and sweep timing affect reuse. The offline transformer also checks that Copycats 3.0.11 still wraps the lookup with its migration in both mixin orders. Check actual migrations, block entities, placement, template eviction and reload in the combined pack.
 
+### Block fields
+
+With **Structure coordinates** on in Normal or Compact, the pinned Lithium
+reader keeps a template block’s `state`, `pos` and `nbt` directly in its map.
+Each block owns its mutable values. Standard keys iterate in the same order
+as the previous eight-slot table. A custom key or null mapping switches just
+that row to the previous table. Views held across this change remain live.
+Saving the structure iterates the keys without expanding the map.
+
+This runs only on compressed structure input under NeoForge 21.1.267 with
+Lithium 0.15.4+mc1.21.1. Use `-Dexilecraft.optimize.templatePositions=false`
+to bypass this and the other structure coordinate changes. Test large custom
+structures, block entities, terrain generation and reconnect in both profiles.
+
+The .8 input replay below compares this change to the **already optimized**
+eight-slot reader at `3a2d944c7`. It includes one file at a time. The numbers
+show the decoded tree above the pre-read heap after GC, then total allocation
+on the reader thread. Both profiles gave the same figures to the precision
+shown. The columns overlap. Each structure is a separate observation.
+
+| Structure | Blocks | Retained MiB before → after | Allocated MiB before → after |
+|---|---:|---:|---:|
+| Incendium, sanctum top | 815,936 | 212.37 → 106.54 | 293.77 → 187.86 |
+| YUNG’s Better Ocean Monuments, start | 607,824 | 160.80 → 81.96 | 216.48 → 137.64 |
+| Legendary Monsters, station main | 558,742 | 147.51 → 75.04 | 198.67 → 126.21 |
+| Dungeons and Taverns, lower citadel frame 12 | 98,173 | 28.85 → 16.12 | 37.96 → 25.23 |
+| Moog’s Voyager, jungle tower base | 94,548 | 25.14 → 12.88 | 33.81 → 21.54 |
+| Additional Structures, pyramid dungeon | 15,979 | 3.67 → 1.60 | 5.93 → 3.86 |
+| Explorify, badlands pyramid | 8,609 | 2.30 → 1.19 | 3.10 → 1.99 |
+
+Across 76 files and 6,152,235 block rows, the serialized NBT and accounting
+digests matched in both profiles. The tests exercise all subsets and orders
+of the three fields, edits through iterators, custom keys and independent
+copies. The largest structure saved about 136 bytes per block during decoding.
+The saving survived writing the structure back out. Summed over the 16
+timed inputs, reading took 3.36 → 3.11 seconds of thread CPU in Normal and
+3.39 → 2.75 in Compact. Writing took 6.03 → 6.89 seconds in Normal and
+5.78 → 5.68 in Compact. Each profile used one pair with order reversed
+between profiles. Timings varied across files.
+
+A second replay ran the 12 large templates one at a time with a 192 MiB
+heap for the optimized reader in each profile. It checked independent copies
+of sample rows and serialized the complete structures. The heap savings
+are temporary during structure input. Whole-process RAM, terrain generation
+time, FPS and 8 GB readiness still need in-game tests.
+
+The next table measures the earlier change from 32 to eight slots.
+
 ### Reading large structures
 
-The .8 client uses **Structure coordinates** for this step in Normal and Compact.
+The original .8 reader used **Structure coordinates** for this step in Normal and Compact.
 A block in a compressed template has a position, a state and sometimes a block entity.
 On NeoForge 21.1.267 the reader reuses the names of those fields while charging each
 read as before. Inside the root `blocks` list, Lithium 0.15.4+mc1.21.1 can start each

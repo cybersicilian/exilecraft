@@ -21,10 +21,10 @@ public final class CheckTemplateInput {
                 "lithium", new ModFileInfo(List.of(CheckOptimizationOptions.mod("lithium", lithium))));
         Files.writeString(Path.of("lithium-reader.json"), """
                 {"required":true,"package":"net.caffeinemc.mods.lithium.mixin","minVersion":"0.8",
-                "compatibilityLevel":"JAVA_21","mixins":["alloc.nbt.CompoundTagMixin$Type"]}
+                "compatibilityLevel":"JAVA_21","mixins":["alloc.nbt.CompoundTagMixin","alloc.nbt.CompoundTagMixin$Type"]}
                 """);
         var transform = OfflineMixin.start("lithium-reader.json", "template-input.json");
-        for (String name : List.of("net.minecraft.nbt.CompoundTag$1",
+        for (String name : List.of("net.minecraft.nbt.CompoundTag", "net.minecraft.nbt.CompoundTag$1",
                 "net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager")) {
             String resource = name.replace('.', '/') + ".class";
             try (var in = ClassLoader.getSystemResourceAsStream(resource)) {
@@ -35,9 +35,10 @@ public final class CheckTemplateInput {
                 int hits = 0;
                 for (var m : node.methods) for (var i : m.instructions)
                     if (i instanceof MethodInsnNode call && call.owner.endsWith("/TemplateInput")) hits++;
-                boolean active = reader ? arm.equals("shared") : !arm.equals("lithium");
+                boolean compound = name.endsWith(".CompoundTag");
+                boolean active = reader ? arm.equals("shared") : !compound && !arm.equals("lithium");
                 assert hits == (active ? 1 : 0) : name + " " + arm + " " + hits;
-                if (reader) {
+                if (reader || compound) {
                     assert node.methods.stream().anyMatch(m -> m.name.endsWith("$useFasterCollection"));
                     var output = Path.of(arm, resource);
                     Files.createDirectories(output.getParent());
@@ -81,7 +82,10 @@ public final class CheckTemplateInput {
             reader.pushDepth();
             reader.pushDepth();
             var map = TemplateInput.map(null, reader);
-            assert table.getInt(map) == (key.equals("blocks") ? 8 : 32);
+            if (key.equals("blocks")) {
+                assert !table.getDeclaringClass().isInstance(map);
+                rowChecks(reader);
+            } else assert table.getInt(map) == 32;
             for (int i = 0; i < 64; i++) map.put("key"+i, IntTag.valueOf(i));
             for (int i = 0; i < 64; i++) assert map.remove("key"+i).equals(IntTag.valueOf(i));
             reader.pushDepth();
@@ -91,6 +95,62 @@ public final class CheckTemplateInput {
             reader.popDepth();
         }
         assert table.getInt(TemplateInput.map(null, NbtAccounter.unlimitedHeap())) == 32;
+    }
+
+    private static void rowChecks(TemplateInput reader) {
+        var keys = List.of("state", "pos", "nbt");
+        for (int mask = 0; mask < 8; mask++) for (int i = 0; i < 6; i++) {
+            var row = TemplateInput.map(null, reader);
+            Map<String, Tag> expected = new it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap<>(4);
+            var rowKeys = row.keySet();
+            var entries = row.entrySet();
+            var values = row.values();
+            for (int j = 0; j < 3; j++) {
+                int k = (i + (i < 3 ? j : 2*j)) % 3;
+                if ((mask & 1 << k) == 0) continue;
+                var v = IntTag.valueOf(k);
+                assert row.put(new String(keys.get(k)), v) == null;
+                expected.put(keys.get(k), v);
+            }
+            assert row.equals(expected) && expected.equals(row) && row.hashCode() == expected.hashCode();
+            assert new ArrayList<>(rowKeys).equals(new ArrayList<>(expected.keySet()));
+            assert new ArrayList<>(entries).equals(new ArrayList<>(expected.entrySet()));
+            assert new ArrayList<>(values).equals(new ArrayList<>(expected.values()));
+            var it = entries.iterator();
+            if (it.hasNext()) {
+                var entry = it.next();
+                String first = entry.getKey();
+                Tag old = entry.getValue(), replacement = IntTag.valueOf(17);
+                assert entry.setValue(replacement) == old && row.get(first) == replacement;
+                it.remove();
+                assert !row.containsKey(first);
+                try { it.remove(); throw new AssertionError(); } catch (IllegalStateException ok) {}
+                assert row.put(first, old) == null;
+            }
+            assert row.equals(expected);
+            row.put("custom", StringTag.valueOf("extra"));
+            expected.put("custom", StringTag.valueOf("extra"));
+            assert new ArrayList<>(rowKeys).equals(new ArrayList<>(expected.keySet()));
+            assert entries.equals(expected.entrySet());
+            expected.remove("custom");
+            assert rowKeys.remove("custom") && row.equals(expected);
+            values.clear();
+            assert row.isEmpty() && entries.isEmpty();
+        }
+        var row = TemplateInput.map(null, reader);
+        var view = row.keySet();
+        row.put("state", IntTag.valueOf(1));
+        assert row.put("state", IntTag.valueOf(2)).equals(IntTag.valueOf(1));
+        row.put("pos", new ListTag());
+        assert view.remove("pos") && !row.containsKey("pos");
+        assert row.remove("absent") == null;
+        row.replaceAll((k,v) -> IntTag.valueOf(9));
+        assert row.get("state").equals(IntTag.valueOf(9));
+        row.clear();
+        assert view.isEmpty();
+        row.put("nbt", null);
+        row.put(null, IntTag.valueOf(3));
+        assert row.containsKey("nbt") && row.containsKey(null) && view.size() == 2;
     }
 
     private static boolean largeTemplate(String path) {
@@ -134,6 +194,14 @@ public final class CheckTemplateInput {
                     System.out.printf("compact=%s share=%s file=%s blocks=%d retained=%d allocated=%d cpuNs=%d%n",
                             Boolean.getBoolean("exilecraft.compact"), share, e.getName(), blocks.size(), retained, alloc, elapsed);
                     var a = blocks.getCompound(0);
+                    var copy = a.copy();
+                    assert a.equals(copy) && copy.equals(a) && a.hashCode() == copy.hashCode();
+                    assert copy.sizeInBytes() == a.sizeInBytes();
+                    var coords = a.getList("pos", Tag.TAG_INT);
+                    var cloned = copy.getList("pos", Tag.TAG_INT);
+                    assert coords.size() == 3 && cloned.size() == 3 && coords != cloned;
+                    cloned.remove(0);
+                    assert coords.size() == 3 && !copy.equals(a);
                     var b = blocks.getCompound(1);
                     if (share) for (var key : a.getAllKeys()) if (key.equals("pos") || key.equals("state"))
                         assert b.getAllKeys().stream().anyMatch(k -> k == key);

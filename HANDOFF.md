@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-29 · [Structure input](docs/world-load-heap.md#block-fields) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Both profiles keep standard template fields inline. Verify world generation, reload and peak process RAM.
+
 **2026-12-29 · Recipe hover [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · PageSheet supplies hover colors. KitchenPages prints world conditions without block tag lookup. Recheck first Ledger recipe hover, Starfire and hidden items in paired .9.
 
 **2026-12-29 · [Nightly .9 #3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Cave, ocean and dimension art landed in `a1855f67ec`. Generator checks and 12 offline tests passed. Check reefs, gem nests and glowing plants in the combined client.
@@ -478,6 +480,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md) · [17:06–18:01 MST](docs/handoff/deltas-2026-12-28-evening.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 06:47 MST** · codex-mcp-client · `h-3135d6` — #3709 inline fields in template block maps on both profiles. **Next:** #3798 include the main commit with the memory receipt.
 - **2026-12-29 06:47 MST** · codex-mcp-client · `h-7217e7` — #3798 Cave, sea and dimension sprites in a1855f67ec. **Next:** Review reefs and crystal nests in .9.
 - **2026-12-29 06:44 MST** · codex-mcp-client · `h-9333f2` — #3807 Seven household pairs for lodges, sheepfolds and settler capitals. **Next:** Run HomecraftGameTest and check both tiers in fresh structures during .9 acceptance. **Issues:** opened #3807.
 - **2026-12-29 06:43 MST** · codex-mcp-client · `h-405fa8` — #3702 #3798 Illustrated Diary with portraits and grouped conversations. **Next:** Check portraits and scrolling in paired .9.
