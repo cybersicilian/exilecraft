@@ -84,6 +84,45 @@ class PickSessionTest {
     }
 
     @Test
+    void brassWorstLayoutFitsTheStartingBudgetButNotEighteenOrNineteenLifts() {
+        assertEquals(20, LockRules.difficulty(LockTier.BRASS, 0, 0).tension());
+        assertTrue(LockTier.BRASS.tension >= LockTier.BRASS.pins * LockTier.BRASS.maxHeight);
+        for (int budget = 18; budget <= 20; budget++) {
+            LockRules.Difficulty difficulty = new LockRules.Difficulty(LockTier.BRASS, budget, 0.2, false);
+            for (boolean feather : new boolean[] {false, true}) {
+                PickSession s = PickSession.of(35L, feather ? difficulty.withFreeSprings() : difficulty);
+                for (int pin = 0; pin < s.pins(); pin++) assertEquals(4, s.height(pin));
+                Feel last = null;
+                for (int lift = 0; lift < budget; lift++) last = s.lift(s.binding(), NEVER);
+                assertEquals(budget == 20 ? Feel.OPEN : Feel.SLIP, last);
+                assertEquals(budget == 20 ? 0 : 1, s.drops());
+            }
+        }
+    }
+
+    @Test
+    void worstBrassLayoutStillPunishesLoosePinsAndOversets() {
+        PickSession loose = session(LockTier.BRASS, 35L);
+        int other = (loose.binding() + 1) % loose.pins();
+        assertEquals(Feel.SPRING, loose.lift(other, NEVER));
+        Feel last = null;
+        for (int lift = 1; lift < 20; lift++) last = loose.lift(loose.binding(), NEVER);
+        assertEquals(Feel.SLIP, last);
+        assertEquals(1, loose.drops());
+
+        PickSession feather = PickSession.of(35L, LockRules.difficulty(LockTier.BRASS, 0, 0).withFreeSprings());
+        assertEquals(Feel.SPRING, feather.lift((feather.binding() + 1) % feather.pins(), NEVER));
+        for (int lift = 0; lift < 20; lift++) last = feather.lift(feather.binding(), NEVER);
+        assertEquals(Feel.OPEN, last);
+        assertEquals(0, feather.drops());
+
+        PickSession overset = session(LockTier.BRASS, 35L);
+        assertEquals(Feel.OVERSET, liftHome(overset, ALWAYS));
+        assertEquals(1, overset.drops());
+        assertEquals(LockTier.BRASS.wear, LockRules.wear(LockTier.BRASS, Feel.OVERSET));
+    }
+
+    @Test
     void brassOversetsWhenTheOddsSaySo() {
         PickSession s = session(LockTier.BRASS, 9);
         assertEquals(Feel.OVERSET, liftHome(s, ALWAYS));

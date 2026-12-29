@@ -21,8 +21,8 @@ class LockRulesTest {
     void skillGivesTensionAndALighterTouch() {
         var novice = LockRules.difficulty(LockTier.BRASS, 0, 0);
         var master = LockRules.difficulty(LockTier.BRASS, 0.6, 0.8);
-        assertEquals(18, novice.tension());
-        assertEquals(29, master.tension());
+        assertEquals(20, novice.tension());
+        assertEquals(32, master.tension());
         assertEquals(0.2 * 0.2, master.overset(), 1e-9);
     }
 
