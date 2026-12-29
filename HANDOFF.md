@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-29 · [Mechanics Audit #1821](https://github.com/cybersicilian/exilecraft/issues/1821)** · [Review](tools/skills/mechanics_review.tsv) covers 1,617 perks and 356 feats. 62 changed, 14 partial. Continue #3461 and #3749 with `python3 tools/skills/check_mechanics.py --open`. Pair Core, Compat and Monster Expansion for #3798. Run hand_work and perk_verbs before acceptance.
+
 **2026-12-29** — [#3825](https://github.com/cybersicilian/exilecraft/issues/3825) adds hand and powered workshop recipes across 14 families. Pure Java tests and offline recipe replay passed. Combined game checks remain with #3798.
 
 **2026-12-29 · [Known Markets #3826](https://github.com/cybersicilian/exilecraft/issues/3826)** · [Item cards](docs/economy.md#what-the-player-sees) compare shop lots in known towns within Trade range. Focused javac and 42 tests passed. Combined play pending.
@@ -134,33 +136,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [Nightly .9 production](https://github.com/cybersicilian/exilecraft/issues/3798)** · 213 routes, costs, 13 fortifications, portal access and pack supply together (#3760 #3755). The Q3 core guide follows the Steel Rod recipe, yielding two rods per ingot. Check formation, ammunition, permissions, output and progression in paired play.
 
-**2026-12-29 · Amenities #3807** · Seven independent craft pairs in lodges, sheepfolds and settler capitals. Java 21 source probe and pack audit passed. Live verification pending.
-
-**2026-12-29 · [Content Review #3751](https://github.com/cybersicilian/exilecraft/issues/3751)** · .9 source includes kitchens, fishing, gearing, molten metals, Horse Power and spell routes. Keep saves and item IDs. Check casting, stock, fish, food credit, crank clearance and prior [review trials](http://exo/office/o-ccf1884fa338) with #3798. No experimental jar cuts. Do not reapply either patch.
-
-**2026-12-29 · [Skill guides #3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · All 163 Ledger and wiki skill blurbs share the English language file. Check with `python3 -B tools/wiki/test_skill_blurbs.py`. All 33 outstanding bonuses across 31 skills now have gameplay hooks ([#2421](https://github.com/cybersicilian/exilecraft/issues/2421)). Run SkillGainsTest and tools/skills/passives.py --check. Verify the optional mod hooks, menus and synced actions in the combined client and server.
-
-**2026-12-29 · [Diary #3702](docs/dialogue/neighbours.md) #3798** · Saved portraits, recognized languages, day groups and ink sketches. Check scrolling and reload on paired .9.
-
-**2026-12-29 · Food #3804** · Include 96e0474695 (Precision and Meals) in #3798. Paired .9 check pending.
-
-**2026-12-29 · [Nightly .9 server source](https://github.com/cybersicilian/exilecraft/issues/3798)** · Eight .8 ticket and generated-sign sources carried into main with Chunky backpressure. Compile paired jars from current source. Check busy settlements and fresh terrain before release.
-
-**2026-12-29 · [Village shelter #3790](https://github.com/cybersicilian/exilecraft/issues/3790)** · Humble settlements use wattle doors and straw beds. Straw bed heads count as homes. Furniture remains recoverable. 12 locality tests and 187 layouts across 15 regions passed. Check resident claims and theft in Survival.
-
-**2026-12-29 · [Bench recipes #3802](https://github.com/cybersicilian/exilecraft/issues/3802)** · The world Ledger uses the active cells of general benches up to 6×6. Bare wood marks locked cells. Targeted Java 21, 16 tests and an offline Ledger fixture passed. Combined client pending.
-
-**2026-12-29 · [Wordless gestures](docs/townsfolk-talk.md#without-a-shared-language) · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Crouch with a stick to ask a resident to step aside (feet) or demonstrate their trade (upper body). Use a bandage to treat wounds. Check `town_gestures` and cue placement in the combined Nightly run.
-
-**2026-12-29 · [How-to cards](docs/feedback.md) #3798** · 0801508d01 adds a clickable × alongside H. Offline input, projection and reentry passed. Verify aim, chat cursor and two viewers in .9.
-
-**2026-12-29 · [Nightly .9 integration](https://github.com/cybersicilian/exilecraft/issues/3798)** · Reconciled wheel carry, first-week perks and Starheath, profile and feud regressions. 15 tale tests and paired profile fixtures passed. Use night9/check.py and check_reviews.py at cut. Recheck active changes, overlays and paired game tests.
-
-**2026-12-29 · [Player changelogs](launcher/delivery/README.md#player-changelog-style) · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Use the .9 draft in launcher/changes.json and current operator kit including release_notes.py. Review the final build and save guidance before publishing. Date and pin the released entry for offline history. No Worker deploy required. Signed [Launcher 1.1.6 build 107](https://github.com/cybersicilian/exilecraft/tree/launcher-v1.1.6-b107) is live [#3706](https://github.com/cybersicilian/exilecraft/issues/3706). Changelog-only patch on 106 through Nightly .8. Use build 108 or higher for the next update, including any rollback.
-
-**2026-12-29 · Work previews [#3808](https://github.com/cybersicilian/exilecraft/issues/3808)** · Knapping, carving and anvil names moved to the Jade panel to keep cells clear. Eight mock checks passed. No build or client run.
-
-**2026-12-29 · [Worldgen](docs/worldgen.md#bridges) #3798 #3497** · Check fresh bridges and forests. DT redwoods 1/3, landmarks 5/7 (#71).
+[Earlier Checks for Amenities, Diary, Skills, Nightly .9 and Worldgen](docs/handoff/field-checks-2026-12-29.md)
 
 [Earlier checks for rendering, plants, gear, trade, party, Atlas and the changelog](docs/handoff/earlier-checks-2026-12-29-am.md)
 
@@ -291,19 +267,9 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 - Human, M, #3716 — Check machine credit, grid, orbit, zoom, roof cut, filing, migration, M1, offline offers and drones.
 
-- Human, S, #3715 — On Nightly .6 verify owner, OP, denied guest and live key changes.
+- Agents, L, #1821 — Trace open perk and feat descriptions with `tools/skills/check_mechanics.py --open`. Run gameplay trials under #3749.
 
-- Human, M, #3712 — Verify paired v7, horn effects, allied aid, pipes and FE. Check Battle and Peace at each stack, timed → star, restart, neutral, damage and repair.
-
-- Human, S, #3713 — On Nightly .6 follow Lead, Silver and Dissonance with two players and verify private arrows and one gift per player.
-
-- Human, M, #3711 — On Nightly .6 lift a partial melt, pour and forge a blank unaided. Check aim and heat on two clients.
-
-- Agents, M, #3710 — Validate container hover and rejoin on .5 through Exilecraft.
-
-- Agents, M, #3708 — Verify entry and rejoin on the paired release, then check the running SHA and split packet ID.
-
-- Human, M, #3705 — On .6 check cold and rotated landings, wrong-slot gear, 11/12-car splits, two last sellers, a stale character prompt and the .5 board, tracks, freight and fork cases.
+[Earlier trials from #3715 through #3705](docs/handoff/field-checks-2026-12-29.md#earlier-trials)
 
 - Owners, M, #3704 — Reconcile each recovered file with its owner and latest main before applying it.
 
@@ -528,6 +494,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 13:16 MST** · codex-mcp-client · `main` `0c54d6e`→`1fc0dc4` (39 commits) · `h-86908d` — #3461 Screened 1,617 perks and 356 feats. Changed 37 perks and 25 feats across combat, movement, workshops, field work, sleep, towns and trails. See tools/skills/mechanics_review.tsv. **Next:** #1821 #3749 Continue check_mechanics.py --open. 531 candidate gaps, 613 traces, 14 partial changes. Pair Core, Compat and Monster Expansion for #3798 trials. No build or launch. **Decided:** Keep an explicit unresolved queue. Description coverage and Java references cannot verify game behavior.
 - **2026-12-29 13:18 MST** · codex-mcp-client · `main` `c9360b0`→`95408a2` (11 commits) · `h-d8622e` — Shared server album 1fc0dc4b99 (#3737, #3798). Replaces private albums. 22 Java tests and two real screenshots through Minecraft NativeImage, upload, mock Jev and reopen passed. **Next:** #3798 paired build: verify two players, fog and shared sheets, reconnect, server restart and live Jev on/off per docs/location-screenshots.md. Keep public views reviewed. **Decided:** Bind a single PNG to the world and server map decoration. Serialize comparison per site and send previews only for explored labels. Stream native decode to fit real screenshots.
 - **2026-12-29 13:04 MST** · codex-mcp-client · `h-cf8a17` — #3709 Reduced structure placement allocations on both profiles. **Next:** #3798 Verify generation, facing, loot, RAM and frame times.
 - **2026-12-29 13:02 MST** · codex-mcp-client · `h-22c627` — #3709 Fixed heap and model key replay. **Next:** Check live RAM and FPS after #3750.

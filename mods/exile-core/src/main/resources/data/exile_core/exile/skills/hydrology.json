@@ -62,7 +62,7 @@
           "text": "a hoe pulls a one-block channel behind you as you walk",
           "level": 15,
           "needs": "a hoe",
-          "how": "Walk with a hoe in hand to pull a one-block channel behind you."
+          "how": "Sneak and use a hoe on dirt to start. Walk to cut the channel. Sprint, change slots or repeat to stop."
         },
         {
           "id": "sluice",
@@ -70,7 +70,7 @@
           "text": "open and shut a channel by hand at a gate you set",
           "level": 25,
           "needs": "a gate",
-          "how": "Right-click a gate you set to open or shut a channel."
+          "how": "Sneak and use a fence gate above a ditch to control the flow from connected stores."
         },
         {
           "id": "both_banks",
@@ -78,7 +78,7 @@
           "text": "one channel waters the fields on either side of it",
           "level": 40,
           "needs": "a channel",
-          "how": "Works by itself: one channel waters the fields on either side of it."
+          "how": "Cut a ditch connected to a filled water store to moisten the farmland on both sides."
         },
         {
           "id": "dew_trap",
@@ -94,7 +94,7 @@
           "text": "a well you dig in a dry biome dampens the ground around it, so the band there reads moderate",
           "level": 90,
           "needs": "a well",
-          "how": "Dig a well in a dry biome to dampen the ground around it."
+          "how": "Place a well in a dry biome. Keep water in it to bring nearby humidity into the moderate band."
         }
       ]
     }

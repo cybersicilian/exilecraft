@@ -38,12 +38,38 @@ import net.minecraft.world.entity.animal.horse.AbstractHorse;
 import net.minecraft.world.entity.animal.horse.Llama;
 
 final class FieldAnimals {
+    // A direct camera packet keeps the body at the launch point. ServerPlayer.setCamera would move it.
+    private record Flight(Animal bird,long until) {}
+    private static final Map<ServerPlayer,Flight> flights=new WeakHashMap<>();
+    static boolean scout(ServerPlayer p,Animal bird) {
+        var d=state(bird);
+        if(!d.hasUUID("fedBy") || !Characters.is(p,d.getUUID("fedBy")) || bird.isPassenger()
+                || p.getCamera()!=p || flights.containsKey(p) || active(bird,"scout"))return false;
+        var dest=p.position().add(p.getLookAngle().multiply(1,0,1).normalize().scale(14));
+        var next=BlockPos.containing(dest);
+        if(!p.level().hasChunkAt(next) || !p.level().getWorldBorder().isWithinBounds(next))return false;
+        if(!bird.getNavigation().moveTo(dest.x,dest.y+(bird instanceof Parrot?3:0),dest.z,1.6))return false;
+        start(bird,"scout",160);
+        flights.put(p,new Flight(bird,p.level().getGameTime()+80));
+        p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetCameraPacket(bird));
+        return true;
+    }
+    private static void flight(ServerPlayer p){
+        var f=flights.get(p);
+        if(f==null)return;
+        if(p.level()==f.bird.level() && p.level().getGameTime()<f.until && p.isAlive() && f.bird.isAlive()
+                && p.distanceToSqr(f.bird)<1024 && p.getCamera()==p && p.hurtTime==0)return;
+        flights.remove(p);
+        p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetCameraPacket(p.getCamera()));
+    }
+
     static boolean bird(Mob m) { return m instanceof Parrot || m instanceof Chicken || kind(m).matches(".*(bird|crow|owl|hawk|duck|raven).*"); }
     static boolean ours(Mob m,ServerPlayer p) {
         return !(m instanceof OwnableEntity o) || o.getOwnerUUID()==null || p.getUUID().equals(o.getOwnerUUID());
     }
     static boolean stock(PerkAction c) { return c.mob instanceof Animal && ours(c.mob,c.p); }
     static void init() {
+        ServerPerkTicks.add(e -> {if(!flights.isEmpty())flight((ServerPlayer)e.getEntity());});
         ServerPerkTicks.add(e->tick((ServerPlayer)e.getEntity()));
         NeoForge.EVENT_BUS.addListener(FieldAnimals::target);
         NeoForge.EVENT_BUS.addListener(FieldAnimals::eat);

@@ -167,41 +167,6 @@ public final class OddJobsWaveNinePerks {
         BlockState state = level.getBlockState(pos);
         ItemStack held = p.getMainHandItem();
 
-        // Pottery: One Pull, Kintsugi, Cool Pot, Terracotta Guard
-        if (p.isSecondaryUseActive() && (state.is(Blocks.DECORATED_POT) || state.is(Blocks.CLAY)
-                || BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath().contains("pot")
-                || BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath().contains("terracotta"))) {
-            if (held.is(Items.GOLD_NUGGET) && ExileSkills.has(p, KINTSUGI)) {
-                held.shrink(1);
-                ItemStack pot = new ItemStack(Items.DECORATED_POT);
-                markKintsugi(pot);
-                if (!p.getInventory().add(pot)) p.drop(pot, false);
-                Cue.done(level, pos);
-                ExileXp.awardFirst(p, Skill.named("pottery"), 5.0, "kintsugi");
-                event.setCancellationResult(InteractionResult.SUCCESS);
-                event.setCanceled(true);
-                return;
-            }
-            if (ExileSkills.has(p, ONE_PULL) && state.is(Blocks.CLAY)) {
-                level.sendParticles(ParticleTypes.CLOUD, pos.getX() + 0.5, pos.getY() + 0.8, pos.getZ() + 0.5, 6, 0.2, 0.2, 0.2, 0.02);
-                Cue.done(level, pos);
-                ExileXp.awardFirst(p, Skill.named("pottery"), 4.0, "one_pull");
-            }
-            if (ExileSkills.has(p, COOL_POT) && state.is(Blocks.DECORATED_POT)) {
-                p.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 200, 0));
-                Cue.done(level, pos);
-                ExileXp.awardFirst(p, Skill.named("pottery"), 4.0, "cool_pot");
-            }
-            if (ExileSkills.has(p, TERRACOTTA_GUARD)) {
-                for (Mob enemy : level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(16.0), m -> m instanceof Enemy && m.isAlive())) {
-                    enemy.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100, 1));
-                }
-                Cue.done(level, pos);
-                ExileXp.awardFirst(p, Skill.named("pottery"), 7.0, "terracotta_guard");
-            }
-            return;
-        }
-
         // Preserving: Brine (cauldron), Jerky (smoking station), Waxed Rind (honeycomb on food), Siege Stores (barrel/chest)
         if (p.isSecondaryUseActive() && state.is(Blocks.WATER_CAULDRON) && held.is(ItemTags.FISHES) && ExileSkills.has(p, BRINE)) {
             markPreserved(held, BRINED_KEY);
@@ -423,15 +388,6 @@ public final class OddJobsWaveNinePerks {
                 Cue.done(level, p.blockPosition());
                 ExileXp.awardFirst(p, Skill.named("photography"), 5.0, "spirit_photography");
             }
-            return;
-        }
-
-        // Pottery: Sherd Reader — crouch-use pottery sherd to point toward buried clay/pottery
-        String path = BuiltInRegistries.ITEM.getKey(held.getItem()).getPath();
-        if (p.isSecondaryUseActive() && path.contains("sherd") && ExileSkills.has(p, SHERD_READER)) {
-            level.sendParticles(ParticleTypes.END_ROD, p.getX(), p.getY() + 1.5, p.getZ(), 10, 0.5, 0.3, 0.5, 0.04);
-            Cue.done(level, p.blockPosition());
-            ExileXp.awardFirst(p, Skill.named("pottery"), 5.0, "sherd_reader");
             return;
         }
 

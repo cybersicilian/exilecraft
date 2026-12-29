@@ -43,6 +43,7 @@ import static com.cybersicilian.exile_core.skills.FieldLab.item;
 public final class FieldCraft {
     private static final String MEAT="(beef|chicken|rabbit|porkchop|mutton|venison|cod|salmon)";
     static void init() {
+        Workshop.init();
         NeoForge.EVENT_BUS.addListener(FieldCraft::fire);
         ServerPerkTicks.add(e->tick((ServerPlayer)e.getEntity()));
         add("arson.tinder_bundle", "grass or straw and off-hand string", "Tie a dry bundle to light a campfire even in rain.",

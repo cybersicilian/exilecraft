@@ -122,7 +122,9 @@ public final class Words {
         if (!(speaker.level() instanceof ServerLevel level)) return;
         for (ServerPlayer p : level.players()) {
             if (p.distanceToSqr(speaker) <= EARSHOT * EARSHOT) {
-                ToClient.send(p, new Say(speaker.getId(), line, Hearing.speech(p, speaker)));
+                var language = Hearing.speech(p, speaker);
+                com.cybersicilian.exile_core.skills.FeatRest.remember(p, speaker, line, language);
+                ToClient.send(p, new Say(speaker.getId(), line, language));
             }
         }
         level.playSound(null, speaker.getX(), speaker.getEyeY(), speaker.getZ(), voice,

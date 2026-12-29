@@ -38,6 +38,9 @@ public final class OneDodge {
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, OneDodge::gate);
         NeoForge.EVENT_BUS.addListener(OneDodge::start);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, OneDodge::pay);
+        NeoForge.EVENT_BUS.addListener((PlayerRollEvent.Attempt e) -> {
+            if(com.cybersicilian.exile_core.skills.superskill.MomentPerks.unguardable(e.source)) e.setCanceled(true);
+        });
         NeoForge.EVENT_BUS.addListener(OneDodge::evaded);
     }
 
@@ -76,6 +79,8 @@ public final class OneDodge {
     static void evaded(PlayerRollEvent.Evaded e) {
         if (e.source().is(net.minecraft.tags.DamageTypeTags.IS_FALL)) return;
         ResourceLocation subject = e.source().typeHolder().unwrapKey().map(k -> k.location()).orElse(null);
+        if (e.source().getEntity() instanceof net.minecraft.world.entity.LivingEntity)
+            com.cybersicilian.exile_core.skills.superskill.MomentPerks.defended(e.getEntity());
         NicheActs.dodged(e.getEntity(), subject);
     }
 }

@@ -63,10 +63,18 @@ public final class FeatCalls {
         });
         act("bell_voice", "Ring nearby bells.", c -> true, c -> {
             boolean rang = false;
-            for (BlockPos b : BlockSense.near(c.l, c.p.blockPosition(), 10, s -> s.getBlock() instanceof BellBlock, 8))
-                if (allowed(c.p, b))
-                    rang |= ((BellBlock) c.l.getBlockState(b).getBlock())
-                                    .attemptToRing(c.p, c.l, b, c.p.getDirection());
+            for (BlockPos b : BlockSense.near(c.l, c.p.blockPosition(), 10,
+                    s -> s.getBlock() instanceof BellBlock || name(s).contains("wind_chime")
+                            || name(s).contains("windchime"), 32)) {
+                if (!allowed(c.p, b)) continue;
+                if (c.l.getBlockState(b).getBlock() instanceof BellBlock bell)
+                    rang |= bell.attemptToRing(c.p, c.l, b, c.p.getDirection());
+                else {
+                    c.l.playSound(null, b, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 1, 1);
+                    c.l.gameEvent(c.p, net.minecraft.world.level.gameevent.GameEvent.BLOCK_ACTIVATE, b);
+                    rang = true;
+                }
+            }
             return rang;
         });
         act("glass_voice", "Crack a pane or an empty bottle.",

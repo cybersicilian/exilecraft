@@ -73,7 +73,7 @@
           "text": "raise a pan or pot as a shield",
           "level": 25,
           "needs": "a pan or pot",
-          "how": "Raise a pan or pot to block as a shield."
+          "how": "Sneak with a pan or pot in either hand and face the incoming blow."
         },
         {
           "id": "table_flip",
@@ -81,7 +81,7 @@
           "text": "flip a table beside you up as a wall that stops arrows for five seconds",
           "level": 40,
           "needs": "a table",
-          "how": "Flip a table beside you up as a wall that stops arrows for five seconds."
+          "how": "Sneak and use an empty hand on a table or wooden slab. Arrows crossing the raised tabletop stop for five seconds."
         },
         {
           "id": "haymaker",

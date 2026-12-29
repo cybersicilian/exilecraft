@@ -232,14 +232,44 @@ public class ClayFormingBlockEntity extends BlockEntity implements ScenePose {
                 (press ? 1.3f : 1.7f) + server.random.nextFloat() * 0.2f);
     }
 
+    /** Fill the selected pattern in one operation, accounting for all clay already laid or banked. */
+    public boolean pull(ServerPlayer p, ItemStack clay, boolean leave) {
+        if (finished || result == null || pattern == null || level == null || !clay.is(net.minecraft.world.item.Items.CLAY_BALL))
+            return false;
+        if (leave && (form.voxels()==0 || form.voxels()>=pattern.voxels())) return false;
+        for(int y=0;y<ClayPattern.MAX_LAYERS;y++) if(form.extra(pattern,y)!=0)return false;
+        int balls=pattern.balls(ClayForm.VOXELS_PER_BALL);
+        int due=Math.max(0,balls-form.ballsBack());
+        if (clay.getCount()<due) return false;
+        if(!p.getAbilities().instabuild)clay.shrink(due);
+        if(leave){
+            for(int i=0;i<due;i++)form.addBall();
+            changed();
+        }else{
+            if(form.ballsBack()<balls)for(int i=0;i<due;i++)form.addBall();
+            completePaid(p);
+        }
+        return true;
+    }
+
+    public boolean completePaid(ServerPlayer p) {
+        if (finished || level==null || pattern==null || result==null || form.voxels()==0 && form.banked()==0)return false;
+        int paid=form.ballsBack()*ClayForm.VOXELS_PER_BALL;
+        if(paid<pattern.voxels())return false;
+        for(int y=0;y<ClayPattern.MAX_LAYERS;y++)if(form.extra(pattern,y)!=0)return false;
+        form=new ClayForm(pattern.layers(),paid-pattern.voxels());
+        finish(p);
+        return true;
+    }
+
     private void finish(ServerPlayer player) {
         if (level == null) return;
         finished = true;
         ItemStack out = new ItemStack(BuiltInRegistries.ITEM.get(result), Math.max(1, count));
         int left = form.ballsLeftOver();
         // Construction XP, through Core's one award path; a bigger piece is more work
-        ExileXp.award(player, Skill.CONSTRUCTION, 2.0 + pattern.voxels() / 24.0);
-        com.cybersicilian.exile_core.event.NicheActs.credit(player, com.cybersicilian.exile_core.event.NicheActs.FORM_CLAY, result, 0);
+        if(player!=null)ExileXp.award(player, Skill.CONSTRUCTION, 2.0 + pattern.voxels() / 24.0);
+        if(player!=null)com.cybersicilian.exile_core.event.NicheActs.credit(player, com.cybersicilian.exile_core.event.NicheActs.FORM_CLAY, result, 0);
         level.setBlock(worldPosition, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
         Block.popResource(level, worldPosition, out);
         if (left > 0) Block.popResource(level, worldPosition, new ItemStack(Items.CLAY_BALL, left));

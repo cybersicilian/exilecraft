@@ -37,7 +37,7 @@
  },
  "agility.ghost_step": {
   "needs": "",
-  "how": "Dash through enemies."
+  "how": "Sprint into a foe with clear space behind it to dash through."
  },
  "agility.kick_off": {
   "needs": "",
@@ -45,7 +45,7 @@
  },
  "agility.ledge_catch": {
   "needs": "",
-  "how": "Fall past a ledge to grab it."
+  "how": "Face the ledge as you fall against it. Sneak to let go."
  },
  "agility.ledge_hang": {
   "needs": "",
@@ -73,7 +73,7 @@
  },
  "agility.wall_kick": {
   "needs": "",
-  "how": "Kick off a wall toward a foe to stagger it."
+  "how": "Sneak against a wall in midair and kick off into a foe."
  },
  "agility.windrunner": {
   "needs": "",
@@ -368,20 +368,20 @@
   "how": "Make five things in a row at one bench without walking off; you get Haste for a minute."
  },
  "artisan.left_to_set": {
-  "needs": "a station",
-  "how": "Leave a half-done piece at a station; it finishes itself while you're away."
+  "needs": "clay balls and a partly formed piece",
+  "how": "Alt + Use · Leave enough clay to finish the piece. Step away for ten seconds."
  },
  "artisan.mend_in_passing": {
   "needs": "a tool in hand and a station",
   "how": "Finish a piece at a station and the tool in your hand mends a little."
  },
  "artisan.off_the_bench": {
-  "needs": "a station and a nearby townsperson",
-  "how": "Finish a piece while a townsperson watches; they may offer to buy it."
+  "needs": "a buyer and the item they bid on",
+  "how": "Alt + Use · Accept the bid by showing the buyer the finished piece."
  },
  "artisan.offcuts": {
   "needs": "a station",
-  "how": "Works by itself: a piece you make leaves a scrap another Artisan skill can use."
+  "how": "Craft food for Rind or a tool for Slag. Use the scraps as brown or gray dye."
  },
  "bartering.brute_respect": {
   "needs": "",
@@ -417,7 +417,7 @@
  },
  "bird_feeding.scout_bird": {
   "needs": "a fed bird",
-  "how": "Send a fed bird ahead and see through it for a few seconds."
+  "how": "Sneak and use a spyglass or wheat seeds on a bird you fed to see through its eyes for four seconds."
  },
  "bird_feeding.trinket": {
   "needs": "a fed bird",
@@ -433,7 +433,7 @@
  },
  "bomb_squad.hot_potato": {
   "needs": "an empty hand",
-  "how": "Right-click a primed TNT to pick it up and throw it."
+  "how": "Use an empty hand on primed TNT. Sneak to throw it before the fuse burns out."
  },
  "bomb_squad.shaped_charge": {
   "needs": "a snuffed TNT",
@@ -777,7 +777,7 @@
  },
  "combat.reprisal": {
   "needs": "a shield",
-  "how": "Block a blow with your shield, then within five seconds strike with another weapon kind: no shield stops it."
+  "how": "Block, dodge or parry. Switch weapon kinds and strike within five seconds."
  },
  "combat.rout": {
   "needs": "two kinds of weapon",
@@ -789,7 +789,7 @@
  },
  "combat.shake_it_off": {
   "needs": "",
-  "how": "Switch to another hotbar slot while staggered or dazed to throw it off at once."
+  "how": "Switch directly from one weapon to another to end a stagger or daze."
  },
  "commanding.double_time": {
   "needs": "units under your orders",
@@ -2380,11 +2380,11 @@
  },
  "hydrology.both_banks": {
   "needs": "a channel",
-  "how": "Works by itself: one channel waters the fields on either side of it."
+  "how": "Cut a ditch connected to a filled water store to moisten the farmland on both sides."
  },
  "hydrology.cut_a_ditch": {
   "needs": "a hoe",
-  "how": "Walk with a hoe in hand to pull a one-block channel behind you."
+  "how": "Sneak and use a hoe on dirt to start. Walk to cut the channel. Sprint, change slots or repeat to stop."
  },
  "hydrology.dew_trap": {
   "needs": "a cauldron",
@@ -2392,11 +2392,11 @@
  },
  "hydrology.oasis": {
   "needs": "a well",
-  "how": "Dig a well in a dry biome to dampen the ground around it."
+  "how": "Place a well in a dry biome. Keep water in it to bring nearby humidity into the moderate band."
  },
  "hydrology.sluice": {
   "needs": "a gate",
-  "how": "Right-click a gate you set to open or shut a channel."
+  "how": "Sneak and use a fence gate above a ditch to control the flow from connected stores."
  },
  "improvised_armour.clang": {
   "needs": "junk armour",
@@ -2428,11 +2428,11 @@
  },
  "improvised_weapons.pan_block": {
   "needs": "a pan or pot",
-  "how": "Raise a pan or pot to block as a shield."
+  "how": "Sneak with a pan or pot in either hand and face the incoming blow."
  },
  "improvised_weapons.table_flip": {
   "needs": "a table",
-  "how": "Flip a table beside you up as a wall that stops arrows for five seconds."
+  "how": "Sneak and use an empty hand on a table or wooden slab. Arrows crossing the raised tabletop stop for five seconds."
  },
  "improvised_weapons.tavern_legend": {
   "needs": "a tavern",
@@ -2844,15 +2844,15 @@
  },
  "masonry.living_rock": {
   "needs": "",
-  "how": "Works by itself: a wall you built mends one block a night from its own rubble."
+  "how": "Build a stone wall and leave matching rubble near the gap. The wall repairs one block at night."
  },
  "masonry.mortar": {
   "needs": "mortar",
-  "how": "Mortar a wall so pistons can't push it."
+  "how": "Sneak and use clay or sand on each stone block to stop pistons moving it."
  },
  "masonry.seam_read": {
   "needs": "",
-  "how": "Works by itself: you see the size of a stone seam before you quarry it."
+  "how": "Sneak and use an empty hand on the seam. A plus sign marks a lower bound."
  },
  "masonry.slab_split": {
   "needs": "a chisel",
@@ -3164,11 +3164,11 @@
  },
  "pest_control.smoke_out": {
   "needs": "a campfire",
-  "how": "Light a campfire at a tunnel mouth to drive vermin out of it."
+  "how": "Sneak and use a lit campfire to drive silverfish away from the fire."
  },
  "pest_control.squeaky_clean": {
   "needs": "a house you've cleared",
-  "how": "Works by itself: a house you've cleared spawns no vermin."
+  "how": "Clear silverfish from your house, then sneak and use a campfire inside to keep them out."
  },
  "pest_control.swatter": {
   "needs": "a book or paper",
@@ -3255,24 +3255,24 @@
   "how": "Break the banner standing at a raid leader's camp and hang it inside your town; that faction comes half as often."
  },
  "pottery.cool_pot": {
-  "needs": "a clay pot of water",
-  "how": "Set a clay pot of water down to cool the room a little."
+  "needs": "water bucket and a decorated pot",
+  "how": "Alt + Use · Fill the pot to cool the room until the water evaporates."
  },
  "pottery.kintsugi": {
-  "needs": "gold and a broken decorated pot",
-  "how": "Mend a broken decorated pot with gold; it's worth more mended."
+  "needs": "gold nugget and four pottery sherds",
+  "how": "Alt + Use · Mend the sherds with gold. Keep the four designs on the pot."
  },
  "pottery.one_pull": {
-  "needs": "a potter's wheel and clay",
-  "how": "Form a pot on the wheel in a single pass."
+  "needs": "clay balls at a forming board",
+  "how": "Alt + Use · Choose a pot pattern and pull the whole piece at once."
  },
  "pottery.sherd_reader": {
   "needs": "a pottery sherd",
-  "how": "Read a pottery sherd to learn where the rest of its pot lies buried."
+  "how": "Alt + Use · Read its excavation site and look for undisturbed sediment nearby."
  },
  "pottery.terracotta_guard": {
-  "needs": "a life-size fired figure",
-  "how": "Fire a life-size figure; it stands watch and takes a raid's first blow."
+  "needs": "two fired terracotta blocks on solid ground",
+  "how": "Alt + Use · Stand a clay figure on guard. It draws the raiders’ first blow."
  },
  "precision.dead_reckoning": {
   "needs": "an instrument",
@@ -5306,7 +5306,7 @@
  },
  "agility.skid_stop": {
   "needs": "",
-  "how": "Let go of forward as you reach an edge at a sprint."
+  "how": "Sprint toward a ledge to brake automatically. Jump to clear it."
  },
  "agility.handrail": {
   "needs": "",

@@ -123,7 +123,7 @@ public final class FightPerks {
         if (!SuperPerks.has(e.getSource().getEntity(), "combat.rout")) return;
         ServerPlayer p = (ServerPlayer) e.getSource().getEntity();
         Foe foe = FOES.get(e.getEntity());
-        if (foe != null && foe.weapons.getOrDefault(p.getUUID(), List.of()).size() >= 2) Truce.call(p, ROUT);
+        if (foe != null && foe.weapons.getOrDefault(p.getUUID(), List.of()).size() >= 2) Truce.rout(p, ROUT);
     }
 
     // ---- the spyglass -------------------------------------------------------------------------------------------

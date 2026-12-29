@@ -132,7 +132,7 @@ public final class HazardPerks {
             t.remove("forged");
             foe.igniteForSeconds(FORGED_FIRE);
         }
-        if (!boss && p.getMainHandItem().isEmpty() && p.hasEffect(MobEffects.POISON) && ExileSkills.has(p, VENOMOUS)) {
+        if (p.getMainHandItem().isEmpty() && p.hasEffect(MobEffects.POISON) && ExileSkills.has(p, VENOMOUS)) {
             foe.addEffect(new MobEffectInstance(MobEffects.POISON, 100, 0), p);
         }
         var body = ExileBody.data(p).sicknesses();

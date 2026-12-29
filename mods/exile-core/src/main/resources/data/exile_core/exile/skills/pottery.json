@@ -61,24 +61,24 @@
           "name": "One Pull",
           "text": "form a pot on the wheel in a single pass",
           "level": 15,
-          "needs": "a potter's wheel and clay",
-          "how": "Form a pot on the wheel in a single pass."
+          "needs": "clay balls at a forming board",
+          "how": "Alt + Use · Choose a pot pattern and pull the whole piece at once."
         },
         {
           "id": "kintsugi",
           "name": "Kintsugi",
           "text": "mend a broken decorated pot with gold, and it's worth more mended",
           "level": 25,
-          "needs": "gold and a broken decorated pot",
-          "how": "Mend a broken decorated pot with gold; it's worth more mended."
+          "needs": "gold nugget and four pottery sherds",
+          "how": "Alt + Use · Mend the sherds with gold. Keep the four designs on the pot."
         },
         {
           "id": "cool_pot",
           "name": "Cool Pot",
           "text": "a clay pot of water cools the room it stands in a little",
           "level": 40,
-          "needs": "a clay pot of water",
-          "how": "Set a clay pot of water down to cool the room a little."
+          "needs": "water bucket and a decorated pot",
+          "how": "Alt + Use · Fill the pot to cool the room until the water evaporates."
         },
         {
           "id": "sherd_reader",
@@ -86,15 +86,15 @@
           "text": "read a pottery sherd to learn where the rest of its pot lies buried",
           "level": 65,
           "needs": "a pottery sherd",
-          "how": "Read a pottery sherd to learn where the rest of its pot lies buried."
+          "how": "Alt + Use · Read its excavation site and look for undisturbed sediment nearby."
         },
         {
           "id": "terracotta_guard",
           "name": "Terracotta Guard",
           "text": "a life-size figure you fire stands watch and draws a raid's first blow",
           "level": 90,
-          "needs": "a life-size fired figure",
-          "how": "Fire a life-size figure; it stands watch and takes a raid's first blow."
+          "needs": "two fired terracotta blocks on solid ground",
+          "how": "Alt + Use · Stand a clay figure on guard. It draws the raiders’ first blow."
         }
       ]
     }

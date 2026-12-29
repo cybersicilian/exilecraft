@@ -27,6 +27,29 @@ public final class PerkActionsGameTest {
     }
 
     @GameTest(template="empty",templateNamespace="exile_core",batch="perk_verbs")
+    public static void dreamHistorySurvivesNegativeRegionBoundaries(GameTestHelper h) {
+        checkHistory();
+        h.succeed();
+    }
+
+    static void checkHistory() {
+        var face = TableCover.cover(BlockPos.ZERO, true);
+        if (face.clip(new net.minecraft.world.phys.Vec3(.5, 1.5, -1), new net.minecraft.world.phys.Vec3(.5, 1.5, 2)).isEmpty()
+                || face.clip(new net.minecraft.world.phys.Vec3(-1, 1.5, .8), new net.minecraft.world.phys.Vec3(2, 1.5, .8)).isPresent())
+            throw new AssertionError("Only arrows crossing the raised table should stop");
+        var map = new net.minecraft.nbt.CompoundTag();
+        int[] edges = {-65, -64, -33, -32, -31, -2, -1, 0, 1, 2, 31, 32, 33, 63, 64};
+        for (int x : edges) for (int z : edges)
+            if (FeatRest.visited(map, x, z, false) || FeatRest.visited(map, x, z, true))
+                throw new AssertionError("Overlapping points at " + x + ", " + z);
+        var saved = map.copy();
+        for (int x : edges) for (int z : edges)
+            if (!FeatRest.visited(saved, x, z, false)) throw new AssertionError("Lost visit");
+        if (FeatRest.visited(saved, -66, -65, false) || !saved.equals(map))
+            throw new AssertionError("Probing a dream changed the atlas");
+    }
+
+    @GameTest(template="empty",templateNamespace="exile_core",batch="perk_verbs")
     public static void chalkIsSpentOnce(GameTestHelper h) {
         String chalk="agility.chalk_up";
         var plain=player(h,"no_chalk",1);

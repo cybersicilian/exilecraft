@@ -39,9 +39,20 @@ final class FeatAnimals {
         ServerPerkTicks.add(e -> tick((ServerPlayer) e.getEntity()));
         act("hive_ear", "Listen at a tree.",
                 c -> c.block && (c.s.is(BlockTags.LOGS) || c.s.getBlock() instanceof BeehiveBlock), c -> {
-                    for (var b:BlockSense.near(c.l,c.p.blockPosition(),12,s->s.getBlock() instanceof BeehiveBlock,16))
-                        if(c.l.getBlockEntity(b) instanceof net.minecraft.world.level.block.entity.BeehiveBlockEntity hive
-                                && !hive.isEmpty()) return guide(c.p,b);
+                    // Follow this trunk and its branches, never another tree across a gap.
+                    var queue = new ArrayDeque<BlockPos>();
+                    var seen = new HashSet<BlockPos>();
+                    queue.add(c.b);
+                    while (!queue.isEmpty() && seen.size() < 512) {
+                        var b = queue.removeFirst();
+                        if (!seen.add(b) || !b.closerThan(c.b, 16) || !c.l.hasChunkAt(b)) continue;
+                        var block = c.l.getBlockState(b);
+                        if (block.getBlock() instanceof BeehiveBlock
+                                && c.l.getBlockEntity(b) instanceof net.minecraft.world.level.block.entity.BeehiveBlockEntity hive
+                                && !hive.isEmpty()) return guide(c.p, b);
+                        if (block.is(BlockTags.LOGS))
+                            for (Direction side : Direction.values()) queue.add(b.relative(side));
+                    }
                     return c.say("No bees.");
                 });
         act("ant_track", "Follow the ants.", c -> true, c -> food(c));

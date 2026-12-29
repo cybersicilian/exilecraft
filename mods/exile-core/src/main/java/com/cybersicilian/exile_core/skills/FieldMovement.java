@@ -116,8 +116,37 @@ final class FieldMovement {
             push(p,p.getDeltaMovement().add(0,.12,0));
         }
         if(has(p,"jumping.tuck_jump") && p.isShiftKeyDown()) push(p,p.getDeltaMovement().add(0,.13,0));
-        for(ServerPlayer ally:near(p,ServerPlayer.class,2)) if(ally.isShiftKeyDown() && ally.horizontalCollision
-                && Fellows.sameParty(p,ally) && has(ally,"agility.give_a_boost")) push(p,p.getDeltaMovement().add(0,.42,0));
+        if(p.getServer().getPlayerCount()>1)start(p,"boostJump",12);
+    }
+
+    /** A short run-up still needs to cross the crouching ally's shoulders, directly against the wall. */
+    private static void boost(ServerPlayer p){
+        if(p.onGround() || p.getDeltaMovement().y<-.25 || p.isPassenger())return;
+        var level=p.serverLevel();
+        for(var ally:near(p,ServerPlayer.class,2)){
+            if(!ally.isShiftKeyDown() || !Fellows.sameParty(p,ally) || !has(ally,"agility.give_a_boost")
+                    || p.getY()<ally.getY()+.85 || !ally.getBoundingBox().intersects(p.getBoundingBox()))continue;
+            for(var dir:Direction.Plane.HORIZONTAL){
+                var wall=ally.blockPosition().relative(dir);
+                if(!level.getBlockState(wall).isFaceSturdy(level,wall,dir.getOpposite())
+                        || !wall.closerToCenterThan(ally.position(),1.3))continue;
+                for(int h=1;h<=5;h++){
+                    var landing=wall.above(h);
+                    if(!level.getBlockState(landing.below()).isFaceSturdy(level,landing.below(),Direction.UP))break;
+                    if(!level.isEmptyBlock(landing))continue;
+                    var top=landing.getBottomCenter();
+                    var lift=top.y-p.getY();
+                    if(lift<=0 || level.getBlockCollisions(p,p.getBoundingBox().expandTowards(0,lift+.3,0)).iterator().hasNext()
+                            || !level.noCollision(p,p.getBoundingBox().move(top.subtract(p.position()))))break;
+                    // Raise the jumper beside the wall first. Move over the lip only after clearing it.
+                    state(p).remove("boostJump");
+                    state(p).putLong("boostTop",landing.asLong());
+                    start(p,"boostRise",24);
+                    push(p,new Vec3(0,Math.sqrt(.17*(lift+.35)),0));
+                    return;
+                }
+            }
+        }
     }
     private static void fall(LivingFallEvent e) {
         if(!(e.getEntity() instanceof ServerPlayer p)) return;
@@ -146,9 +175,16 @@ final class FieldMovement {
     }
     private static void tick(ServerPlayer p) {
         var d=state(p);
+        if(active(p,"boostJump"))boost(p);
+        if(active(p,"boostRise")){
+            var top=BlockPos.of(d.getLong("boostTop")).getBottomCenter();
+            if(p.getY()>=top.y && p.position().distanceToSqr(top)<6){
+                d.remove("boostRise");
+                push(p,top.subtract(p.position()).multiply(.25,0,.25));
+            }
+        }
         if(active(p,"grip")) {
-            if(p.isInWaterRainOrBubble()) d.remove("grip");
-            else if(p.horizontalCollision && p.getDeltaMovement().y<0) { push(p,p.getDeltaMovement().multiply(1,0,1)); p.fallDistance=0; }
+            if(!p.isShiftKeyDown() && p.horizontalCollision && p.getDeltaMovement().y<0) { push(p,p.getDeltaMovement().multiply(1,0,1)); p.fallDistance=0; }
         }
         if(d.hasUUID("tow")) {
             var q=p.server.getPlayerList().getPlayer(d.getUUID("tow"));

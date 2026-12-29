@@ -53,6 +53,8 @@ public class RollEventsServer {
             Long until = IFRAMES_UNTIL.get(player.getUUID());
             if (until != null && player instanceof ServerPlayer serverPlayer && !event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
                if (serverPlayer.serverLevel().getGameTime() < until) {
+                  var attempt = new PlayerRollEvent.Attempt(serverPlayer, event.getSource());
+                  if (NeoForge.EVENT_BUS.post(attempt).isCanceled()) return;
                   event.setCanceled(true);
                   NeoForge.EVENT_BUS.post(new PlayerRollEvent.Evaded(serverPlayer, event.getSource()));
                } else {

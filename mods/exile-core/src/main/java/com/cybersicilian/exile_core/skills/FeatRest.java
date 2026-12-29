@@ -34,6 +34,7 @@ public final class FeatRest {
     static void init() {
         NeoForge.EVENT_BUS.addListener(FeatRest::wake);
         NeoForge.EVENT_BUS.addListener(FeatRest::bed);
+        // Only replay in-world speech delivered by Words. Player chat keeps its own filtered history.
         ServerPerkTicks.add(e -> tick((ServerPlayer) e.getEntity()));
         act("standing_sleeper", "Lean against a wall at night. Sneak to wake.",
                 c -> c.p.horizontalCollision && night(c.p), c -> rest(c, "wall"));
@@ -108,24 +109,10 @@ public final class FeatRest {
             state(p).putLong("restStart", p.level().getGameTime());
             start(p, "asleep", 13000);
         }
-        if (feat(p, "night_ears") && state(p).contains("heard")) {
-            tellSelf(p, state(p).getString("heard"));
-            state(p).remove("heard");
-        }
+        recall(p);
         if (p.isSleepingLongEnough() || feat(p, "heavy_sleeper"))
             rested(p);
-        if (feat(p, "dream_reader") && once(p, "dream_reader", 1)) {
-            var l = p.serverLevel();
-            for (int i = 0; i < 16; i++) {
-                BlockPos pos = p.blockPosition().offset(
-                        p.getRandom().nextInt(1024) - 512, 0, p.getRandom().nextInt(1024) - 512);
-                if (!l.hasChunkAt(pos)) {
-                    guide(p, pos);
-                    tellSelf(p, "☾ " + pos.getX() + " · " + pos.getZ());
-                    break;
-                }
-            }
-        }
+        if (p.isSleepingLongEnough()) dream(p);
         if (feat(p, "mushroom_ring") && find(p, 8, s -> s.is(BlockTags.LEAVES)) != null && once(p, "mushroom_ring", 1))
             for (int i = 0; i < 8; i++) {
                 var b = p.blockPosition().offset((int) Math.round(3 * Math.cos(i * Math.PI / 4)), 0,
@@ -143,12 +130,90 @@ public final class FeatRest {
     public static void heard(Entity source, Component line) {
         if (!(source.level() instanceof ServerLevel l) || source instanceof Player)
             return;
-        for (ServerPlayer p : l.players())
-            if (p.isSleeping() && p.distanceTo(source) < 12 && feat(p, "night_ears"))
-                state(p).putString("heard", line.getString(160));
         for (Parrot bird : near(source, Parrot.class, 9)) state(bird).putString("heard", line.getString(160));
     }
+    public static void remember(ServerPlayer p, Entity speaker, Component line,
+                                com.cybersicilian.exile_core.tongue.Heard language) {
+        if (p == speaker || !(p.isSleeping() || virtual(p)) || !feat(p, "night_ears"))
+            return;
+        var d = state(p);
+        var lines = d.getList("nightSpeech", 8);
+        if (lines.size() >= 32) lines.remove(0);
+        String said = line.getString(160);
+        if (!language.plain()) {
+            var t = com.cybersicilian.exile_core.tongue.Tongues.get(language.tongue());
+            if (t.isEmpty()) return;
+            var understood = new StringBuilder();
+            for (var span : t.get().hear(said, language.known(), language.guess())) {
+                understood.append(span.text());
+                if (span.sense() == com.cybersicilian.exile.rules.names.Tongue.Sense.GUESS) understood.append('?');
+            }
+            said = understood.toString();
+        }
+        lines.add(net.minecraft.nbt.StringTag.valueOf(said));
+        d.put("nightSpeech", lines);
+    }
+    private static void recall(ServerPlayer p) {
+        var d = state(p);
+        if (feat(p, "night_ears")) {
+            var transcript = new ArrayList<Component>();
+            if (d.contains("heard")) transcript.add(Component.literal(d.getString("heard")));
+            var lines = d.getList("nightSpeech", 8);
+            for (int i = 0; i < lines.size(); i++) transcript.add(Component.literal(lines.getString(i)));
+            if (!transcript.isEmpty()) com.cybersicilian.exile_core.cue.Words.read(p, transcript);
+        }
+        d.remove("nightSpeech");
+        d.remove("heard");
+    }
+    // One bit per chunk, 128 bytes per visited region. Never load terrain to pick a dream.
+    static boolean visited(net.minecraft.nbt.CompoundTag map, int x, int z, boolean record) {
+        String region = (x >> 5) + "," + (z >> 5);
+        long[] bits = map.getLongArray(region);
+        int cell = ((z & 31) << 5) | (x & 31);
+        int word = cell >> 6;
+        long mask = 1L << (cell & 63);
+        if (bits.length == 16 && (bits[word] & mask) != 0) return true;
+        if (record) {
+            if (bits.length != 16) bits = new long[16];
+            bits[word] |= mask;
+            map.putLongArray(region, bits);
+        }
+        return false;
+    }
+    private static String atlas(ServerPlayer p) {
+        return "dream:" + p.level().dimension().location();
+    }
+    private static void dream(ServerPlayer p) {
+        if (!feat(p, "dream_reader") || clock(p) > 3000 && clock(p) < 23000) return;
+        var d = state(p);
+        var map = d.getCompound(atlas(p));
+        int x = p.chunkPosition().x, z = p.chunkPosition().z;
+        int first = p.getRandom().nextInt(8);
+        for (int r = 8; r <= 256; r += 8)
+            for (int i = 0; i < 8; i++) {
+                var dir = Direction8.values()[(first + i) % 8];
+                int cx = x + dir.getStepX() * r, cz = z + dir.getStepZ() * r;
+                var pos = new BlockPos(cx * 16 + 8, p.getBlockY(), cz * 16 + 8);
+                if (!p.level().getWorldBorder().isWithinBounds(pos) || visited(map, cx, cz, false)) continue;
+                if (!once(p, "dream_reader", 1)) return;
+                guide(p, pos);
+                tellSelf(p, "☾ " + pos.getX() + " · " + pos.getZ());
+                return;
+            }
+    }
     static void tick(ServerPlayer p) {
+        if (feat(p, "dream_reader")) {
+            var d = state(p);
+            String key = atlas(p);
+            long chunk = p.chunkPosition().toLong();
+            if (!key.equals(d.getString("lastAtlas")) || d.getLong("lastVisit") != chunk) {
+                var map = d.getCompound(key);
+                visited(map, p.chunkPosition().x, p.chunkPosition().z, true);
+                d.put(key, map);
+                d.putString("lastAtlas", key);
+                d.putLong("lastVisit", chunk);
+            }
+        }
         if (p.tickCount % 10 != 0)
             return;
         var d = state(p);
@@ -163,23 +228,30 @@ public final class FeatRest {
                 BodyTemperature.dry(p);
             if (feat(p, "hot_stone") && active(p, "hotStone"))
                 BodyTemperature.warmFor(p, 60);
-            if (feat(p, "dawn_chorus") && (clock(p) > 21500 || clock(p) < 1500)
-                    && near(p, Mob.class, 16).stream().anyMatch(m -> m instanceof Enemy)) {
-                sound(p, SoundEvents.PARROT_AMBIENT, 1.2f);
-                p.stopSleepInBed(true, true);
-            }
+        }
+        boolean alarm = (p.isSleeping() || virtual(p)) && feat(p, "dawn_chorus")
+                && (clock(p) > 21500 || clock(p) < 1500)
+                && near(p, Mob.class, 16).stream().anyMatch(m -> m instanceof Enemy
+                        && (m.getTarget() == p || m.distanceToSqr(p) < 16
+                        || m.getDeltaMovement().dot(p.position().subtract(m.position())) > .01));
+        if (alarm) {
+            sound(p, SoundEvents.PARROT_AMBIENT, 1.2f);
+            if (p.isSleeping()) p.stopSleepInBed(true, true);
         }
         if (!d.contains("restMode"))
             return;
         var mode = d.getString("restMode");
         boolean free = mode.equals("walk") || mode.equals("watch");
-        if (!night(p) || !virtual(p) || p.hurtTime > 0 || !free && (p.isShiftKeyDown() || switch (mode) {
+        if (alarm || !night(p) || !virtual(p) || p.hurtTime > 0 || !free && (p.isShiftKeyDown() || switch (mode) {
                 case "horse" -> !(p.getVehicle() instanceof AbstractHorse);
                 case "boat" -> !(p.getVehicle() instanceof Boat);
                 default -> !close(p, pin(p, "restOrigin"), 2);
             })) {
-            if (!night(p) && deep(p))
+            if (!night(p) && deep(p)) {
                 rested(p);
+                dream(p);
+            }
+            recall(p);
             d.remove("asleep");
             d.remove("restMode");
             p.serverLevel().updateSleepingPlayerList();

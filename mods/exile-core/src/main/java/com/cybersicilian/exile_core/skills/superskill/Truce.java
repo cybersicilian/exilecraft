@@ -14,7 +14,7 @@ import net.minecraft.world.inventory.ShulkerBoxMenu;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
-import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 
 /** What keeps mobs from choosing you: a truce won by a perk, until it runs out or you strike, and the standing ones. */
@@ -23,6 +23,22 @@ final class Truce {
     static final double OUT_OF_SIGHT = 16, ABSORBED = 4;
 
     private static final Map<UUID, Long> UNTIL = new HashMap<>();
+    private record Rout(long until, java.util.Set<UUID> witnesses) {}
+    private static final Map<UUID, Rout> ROUTED = new HashMap<>();
+
+    // Only hostiles present at the kill lose the player. A later arrival never joined this rout.
+    static void rout(ServerPlayer p,double radius) {
+        long now=p.level().getGameTime();
+        var witnesses=new java.util.HashSet<UUID>();
+        for(var mob:p.serverLevel().getEntitiesOfClass(Mob.class,p.getBoundingBox().inflate(radius),
+                m->m.isAlive() && m.distanceToSqr(p)<=radius*radius
+                        && (m instanceof net.minecraft.world.entity.monster.Enemy || m.getTarget()==p))){
+            witnesses.add(mob.getUUID());
+            if(mob.getTarget()==p || mob.getBrain().hasMemoryValue(MemoryModuleType.ATTACK_TARGET)
+                    && mob.getBrain().getMemory(MemoryModuleType.ATTACK_TARGET).orElse(null)==p)forget(mob);
+        }
+        if(!witnesses.isEmpty())ROUTED.put(p.getUUID(),new Rout(now+TICKS,witnesses));
+    }
 
     /** Every mob within {@code range} but a boss loses {@code p}, and none takes them up again for {@link #TICKS}. */
     static void call(ServerPlayer p, double range) {
@@ -46,8 +62,13 @@ final class Truce {
 
     @SubscribeEvent
     public void onTarget(LivingChangeTargetEvent e) {
-        if (!(e.getNewAboutToBeSetTarget() instanceof ServerPlayer p) || !(e.getEntity() instanceof Mob m)
-                || m.getType().is(Tags.EntityTypes.BOSSES)) return;
+        if (!(e.getNewAboutToBeSetTarget() instanceof ServerPlayer p) || !(e.getEntity() instanceof Mob m)) return;
+        var rout=ROUTED.get(p.getUUID());
+        if(rout!=null) {
+            if(p.level().getGameTime()>=rout.until())ROUTED.remove(p.getUUID());
+            else if(rout.witnesses().contains(m.getUUID())){e.setCanceled(true);return;}
+        }
+        if(m.getType().is(Tags.EntityTypes.BOSSES))return;
         boolean far = !m.closerThan(p, OUT_OF_SIGHT);
         if (holds(p) || far && WildPerks.travels(p) || !m.closerThan(p, ABSORBED) && atStation(p) && SuperPerks.has(p, "artisan.absorbed")) {
             e.setCanceled(true);
@@ -63,10 +84,14 @@ final class Truce {
 
     /** Striking ends it. */
     @SubscribeEvent
-    public void onStrike(LivingIncomingDamageEvent e) {
-        if (e.getSource().getEntity() instanceof ServerPlayer p && e.getEntity() != p) UNTIL.remove(p.getUUID());
+    public void onStrike(LivingDamageEvent.Post e) {
+        if (e.getNewDamage() <= 0) return;
+        if (e.getSource().getEntity() instanceof ServerPlayer p && e.getEntity() != p) {
+            UNTIL.remove(p.getUUID());
+            ROUTED.remove(p.getUUID());
+        }
     }
 
     @SubscribeEvent
-    public void onLogout(PlayerEvent.PlayerLoggedOutEvent e) { UNTIL.remove(e.getEntity().getUUID()); }
+    public void onLogout(PlayerEvent.PlayerLoggedOutEvent e) { ROUTED.remove(e.getEntity().getUUID()); UNTIL.remove(e.getEntity().getUUID()); }
 }

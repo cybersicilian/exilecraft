@@ -28,6 +28,40 @@ import net.minecraft.world.level.material.MapColor;
 
 final class FeatTrails {
     record Print(BlockPos pos, String name, String meal, long time, long hour, boolean web, long ate) {}
+    private static boolean landmark(PerkAction c) {
+        String dim = c.l.dimension().location().toString();
+        var all = c.data.getCompound("landmarks");
+        if (c.data.contains("at:landmark")) {
+            var legacy = new CompoundTag();
+            String world = c.data.getString("dim:landmark");
+            var pos = BlockPos.of(c.data.getLong("at:landmark"));
+            legacy.putString(Long.toString(pos.asLong()), pos.toShortString());
+            all.put(world, legacy);
+            c.data.remove("at:landmark");
+            c.data.remove("dim:landmark");
+            c.data.put("landmarks", all);
+        }
+        var pins = all.getCompound(dim);
+        if (!c.h.isEmpty()) {
+            var name = c.h.get(DataComponents.CUSTOM_NAME);
+            String title = name == null ? c.s.getBlock().getName().getString() : name.getString(80);
+            String key = Long.toString(c.b.asLong());
+            pins.putString(key, title);
+            all.put(dim, pins);
+            c.data.put("landmarks", all);
+            c.data.putString("nextLandmark", key);
+            return c.say(title + " · " + c.b.toShortString());
+        }
+        if (pins.isEmpty()) return false;
+        var keys = new ArrayList<>(pins.getAllKeys());
+        Collections.sort(keys);
+        int at = Math.max(0, keys.indexOf(c.data.getString("nextLandmark")));
+        String key = keys.get(at);
+        c.data.putString("nextLandmark", keys.get((at + 1) % keys.size()));
+        var b = BlockPos.of(Long.parseLong(key));
+        c.say(pins.getString(key) + " · " + b.toShortString());
+        return guide(c.p, b);
+    }
     static void init() {
         NeoForge.EVENT_BUS.addListener(FeatTrails::track);
         ServerPerkTicks.add(e -> tick((ServerPlayer) e.getEntity()));
@@ -37,23 +71,18 @@ final class FeatTrails {
         act("scat_reader", "Look for animal droppings.", c -> c.block, c -> trace(c, 24000, "meal"));
         act("trail_blaze", "Cut a notch with an axe.",
                 c -> c.edit() && c.s.is(BlockTags.LOGS) && c.h.is(ItemTags.AXES), c -> {
-                    for (var q : Fellows.partyAwake(c.p))
-                        if (q.level() == c.l)
-                            pin(q, "blaze", c.b);
-                    pin(c.p, "blaze", c.b);
+                    if (!FieldMarks.place(c, "notch", 0, Long.MAX_VALUE - c.now)) return false;
+                    var mark = FieldMarks.get(c.l).sites.get(c.b.asLong());
+                    Fellows.party(c.p).ifPresent(party -> mark.putUUID("company", party.id()));
                     c.h.hurtAndBreak(1, c.p, EquipmentSlot.MAINHAND);
                     return true;
                 });
         act("thumb_map", "Draw today's trail on paper.",
                 c -> c.edit() && c.h.is(Items.PAPER) && c.face == Direction.UP, c -> map(c));
         act("landmark", "Name a landmark with paper. Recall with an empty hand.",
-                c -> c.h.isEmpty() && c.data.contains("at:landmark") || c.block && c.h.is(Items.PAPER), c -> {
-                    if (c.h.isEmpty())
-                        return guide(c.p, pin(c.p, "landmark"));
-                    pin(c.p, "landmark", c.b);
-                    return c.say(c.b.toShortString());
-                });
-        act("homing", "Follow your trail back.", c -> true, c -> guide(c.p, pin(c.p, "start")));
+                c -> c.h.isEmpty() && (c.data.contains("landmarks") || c.data.contains("at:landmark"))
+                        || c.block && c.h.is(Items.PAPER), FeatTrails::landmark);
+        act("homing", "Follow your trail back.", c -> true, FeatTrails::retrace);
         act("shortcut_nose", "Look along a passage to check your trail.", c -> true, c -> passage(c, true));
         act("dead_end_sense", "Look down a tunnel.", c -> true, c -> passage(c, false));
         act("bridge_sense", "Inspect a bridge or branch.",
@@ -109,6 +138,89 @@ final class FeatTrails {
             }
         return c.say("—");
     }
+    static boolean notch(ServerLevel level, BlockPos b, CompoundTag mark) {
+        if (!level.getBlockState(b).is(BlockTags.LOGS)) return false;
+        if (level.getGameTime() % 20 != 0) return true;
+        for (var p : level.players()) {
+            if (!b.closerToCenterThan(p.position(), 28)) continue;
+            if (com.cybersicilian.exile_core.character.Characters.is(p, mark.getUUID("owner"))
+                    || mark.hasUUID("company") && Fellows.party(p).filter(party ->
+                            party.id().equals(mark.getUUID("company"))).isPresent())
+                point(p, b);
+        }
+        return true;
+    }
+    // A return journey follows the bends in reverse order. Recording it as an outward
+    // journey while following it would send the walker back and forth between two points.
+    private static boolean retrace(PerkAction c) {
+        var d = c.data;
+        if (active(c.p, "returning")) {
+            d.remove("returning");
+            return c.say("×");
+        }
+        var path = d.getList("journey", 4);
+        if (path.isEmpty() || !c.l.dimension().location().toString().equals(d.getString("journeyWorld")))
+            return false;
+        start(c.p, "returning", 1200);
+        return back(c.p, path);
+    }
+    private static boolean back(ServerPlayer p, net.minecraft.nbt.ListTag path) {
+        while (!path.isEmpty()) {
+            var b = BlockPos.of(((net.minecraft.nbt.LongTag) path.get(path.size() - 1)).getAsLong());
+            if (!b.closerToCenterThan(p.position(), 2)) return guide(p, b);
+            path.remove(path.size() - 1);
+        }
+        state(p).remove("returning");
+        return true;
+    }
+    private static void journey(ServerPlayer p, BlockPos b) {
+        var d = state(p);
+        String dim = p.level().dimension().location().toString();
+        if (!dim.equals(d.getString("journeyWorld"))) {
+            d.remove("returning");
+            d.remove("journey");
+            d.putString("journeyWorld", dim);
+        }
+        var path = d.getList("journey", 4);
+        if (active(p, "returning")) {
+            back(p, path);
+            return;
+        }
+        if (!path.isEmpty() && BlockPos.of(((net.minecraft.nbt.LongTag) path.get(path.size() - 1)).getAsLong()).closerThan(b, 2)) return;
+        if (path.size() >= 512) path.remove(0);
+        path.add(net.minecraft.nbt.LongTag.valueOf(b.asLong()));
+        d.put("journey", path);
+    }
+    // Keep the map for today's paper print separate from learned paths.
+    private static void memory(ServerPlayer p, BlockPos b, boolean moved) {
+        var d = state(p);
+        var world = "paths:" + p.level().dimension().location();
+        var cells = d.getCompound(world);
+        int x = b.getX() >> 4, z = b.getZ() >> 4;
+        if (moved) {
+            String cell = x + "," + z;
+            var samples = cells.getCompound(cell);
+            String key = Long.toString(b.asLong());
+            if (!samples.getBoolean(key)) {
+                samples.putBoolean(key, samples.contains(key));
+                cells.put(cell, samples);
+                d.put(world, cells);
+            }
+        }
+        if (!dark(p)) return;
+        int count = 0;
+        for (int i = x-1; i <= x+1; i++) for (int j = z-1; j <= z+1; j++) {
+            var samples = cells.getCompound(i + "," + j);
+            for (String key : samples.getAllKeys()) {
+                if (!samples.getBoolean(key)) continue;
+                var pos = BlockPos.of(Long.parseLong(key));
+                if (pos.closerThan(b, 10)) {
+                    point(p, pos);
+                    if (++count == 8) return;
+                }
+            }
+        }
+    }
     static void tick(ServerPlayer p) {
         if (p.tickCount % 20 != 0)
             return;
@@ -136,12 +248,8 @@ final class FeatTrails {
                 route.putBoolean(key, false);
             pin(p, "last", b);
         }
-        if (feat(p, "path_memory") && dark(p))
-            for (String key : route.getAllKeys()) {
-                var pos = BlockPos.of(Long.parseLong(key));
-                if (route.getBoolean(key) && pos.closerThan(b, 10))
-                    point(p, pos);
-            }
+        if (feat(p, "homing")) journey(p, b);
+        if (feat(p, "path_memory")) memory(p, b, prev == null || !prev.closerThan(b, 2));
     }
     static boolean map(PerkAction c) {
         var route = c.data.getCompound("route");
@@ -203,12 +311,24 @@ final class FeatTrails {
         return guide(c.p, best);
     }
     static boolean camp(PerkAction c) {
-        for (var b : BlockPos.withinManhattan(c.p.blockPosition(), 10, 3, 10))
-            if (c.l.hasChunkAt(b) && c.l.isEmptyBlock(b) && c.l.isEmptyBlock(b.above())
-                    && c.l.getBlockState(b.below()).isSolid() && !c.l.canSeeSky(b)
-                    && c.l.getEntitiesOfClass(net.minecraft.world.entity.monster.Monster.class, new AABB(b).inflate(6))
-                            .isEmpty())
-                return guide(c.p, b.immutable());
+        var foes = near(c.p, Mob.class, 32).stream()
+                .filter(m -> m instanceof net.minecraft.world.entity.monster.Enemy).toList();
+        for (var b : BlockPos.withinManhattan(c.p.blockPosition(), 10, 3, 10)) {
+            if (!c.l.hasChunkAt(b) || !c.l.isEmptyBlock(b) || !c.l.isEmptyBlock(b.above())
+                    || !c.l.getBlockState(b.below()).isFaceSturdy(c.l, b.below(), Direction.UP)
+                    || !c.l.getFluidState(b.below()).isEmpty() || c.l.isRainingAt(b) || c.l.canSeeSky(b)) continue;
+            var eye = b.getCenter().add(0, 1, 0);
+            boolean exposed = false;
+            for (var m : foes) {
+                if (m.distanceToSqr(eye) < 36 || c.l.clip(new net.minecraft.world.level.ClipContext(m.getEyePosition(),
+                        eye, net.minecraft.world.level.ClipContext.Block.COLLIDER,
+                        net.minecraft.world.level.ClipContext.Fluid.NONE, m)).getType() == HitResult.Type.MISS) {
+                    exposed = true;
+                    break;
+                }
+            }
+            if (!exposed) return guide(c.p, b.immutable());
+        }
         return false;
     }
 }

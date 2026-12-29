@@ -71,7 +71,7 @@
           "text": "see the size of a stone seam before you quarry it",
           "level": 25,
           "needs": "",
-          "how": "Works by itself: you see the size of a stone seam before you quarry it."
+          "how": "Sneak and use an empty hand on the seam. A plus sign marks a lower bound."
         },
         {
           "id": "mortar",
@@ -79,7 +79,7 @@
           "text": "pistons can't push a wall you've mortared",
           "level": 40,
           "needs": "mortar",
-          "how": "Mortar a wall so pistons can't push it."
+          "how": "Sneak and use clay or sand on each stone block to stop pistons moving it."
         },
         {
           "id": "hollow_knock",
@@ -95,7 +95,7 @@
           "text": "a wall you built mends one block a night from its own rubble",
           "level": 90,
           "needs": "",
-          "how": "Works by itself: a wall you built mends one block a night from its own rubble."
+          "how": "Build a stone wall and leave matching rubble near the gap. The wall repairs one block at night."
         }
       ]
     }

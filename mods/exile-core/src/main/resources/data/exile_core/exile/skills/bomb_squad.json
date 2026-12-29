@@ -77,7 +77,7 @@
           "text": "pick up a primed TNT and throw it",
           "level": 25,
           "needs": "an empty hand",
-          "how": "Right-click a primed TNT to pick it up and throw it."
+          "how": "Use an empty hand on primed TNT. Sneak to throw it before the fuse burns out."
         },
         {
           "id": "smother",

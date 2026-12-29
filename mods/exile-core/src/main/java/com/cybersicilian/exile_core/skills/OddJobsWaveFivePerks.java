@@ -207,16 +207,11 @@ public final class OddJobsWaveFivePerks {
         ServerLevel level = p.serverLevel();
         ItemStack held = p.getMainHandItem();
 
-        // 1. Scout Bird: sneak-use spyglass or seeds on a bird to scout hostiles within 32 blocks
-        if ((target instanceof Parrot || target instanceof Chicken)
-                && (held.is(Items.SPYGLASS) || held.is(Items.WHEAT_SEEDS))
-                && ExileSkills.has(p, SCOUT_BIRD)) {
+        if (target instanceof net.minecraft.world.entity.animal.Animal bird && FieldAnimals.bird(bird)
+                && FieldAnimals.ours(bird,p) && ExileSkills.has(p,SCOUT_BIRD)
+                && (held.is(Items.SPYGLASS) || held.is(Items.WHEAT_SEEDS)) && FieldAnimals.scout(p,bird)) {
             e.setCanceled(true);
             e.setCancellationResult(InteractionResult.SUCCESS);
-            for (Monster m : level.getEntitiesOfClass(Monster.class, p.getBoundingBox().inflate(32.0), LivingEntity::isAlive)) {
-                m.addEffect(new MobEffectInstance(MobEffects.GLOWING, 200, 0));
-            }
-            Cue.burst(level, target.position().add(0, 0.6, 0), SoundEvents.PARROT_FLY, 0.8F, 1.35F, ParticleTypes.END_ROD, 6);
             ExileXp.awardFirst(p, Skill.named("bird_feeding"), 4.0, "scout_bird");
             return;
         }

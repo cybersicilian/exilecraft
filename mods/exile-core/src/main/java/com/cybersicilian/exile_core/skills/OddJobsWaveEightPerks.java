@@ -104,13 +104,16 @@ public final class OddJobsWaveEightPerks {
             MORTARED_KEY = "exile_masonry_mortared",
             ANTHEM_KEY = "exile_musicianship_anthem";
 
-    private static final String TABLE_FLIP_UNTIL = "exile_table_flip_until",
-            DREAM_WALK_DAY = "exile_dream_walk_day",
+    private static final String DREAM_WALK_DAY = "exile_dream_walk_day",
             CASUAL_WEEK = "exile_casual_friday_week";
 
     private OddJobsWaveEightPerks() {}
 
     public static void init() {
+        FieldSites.init();
+        LivingRock.init();
+        TableCover.init();
+        Hydrology.init();
         NeoForge.EVENT_BUS.addListener(OddJobsWaveEightPerks::onBlockUse);
         NeoForge.EVENT_BUS.addListener(OddJobsWaveEightPerks::onEntityUse);
         NeoForge.EVENT_BUS.addListener(OddJobsWaveEightPerks::onItemUse);
@@ -133,6 +136,10 @@ public final class OddJobsWaveEightPerks {
     /** Improvised Weapons Broken Bottle: turns a smashed bottle into a temporary shiv. */
     public static ItemStack makeBrokenBottleShiv() {
         ItemStack shiv = new ItemStack(Items.FLINT);
+        shiv.set(DataComponents.MAX_STACK_SIZE, 1);
+        shiv.set(DataComponents.CUSTOM_NAME, net.minecraft.network.chat.Component.literal("Broken Bottle"));
+        shiv.set(DataComponents.ATTRIBUTE_MODIFIERS,
+                Items.STONE_SWORD.getDefaultInstance().get(DataComponents.ATTRIBUTE_MODIFIERS));
         CustomData.update(DataComponents.CUSTOM_DATA, shiv, tag -> tag.putInt(BROKEN_SHIV_KEY, 4));
         return shiv;
     }
@@ -146,7 +153,7 @@ public final class OddJobsWaveEightPerks {
         if (stack.isEmpty()) return false;
         String path = BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
         return stack.is(Items.BOWL) || stack.is(Items.FLOWER_POT) || path.contains("skillet")
-                || path.contains("pan") || path.contains("pot");
+                || path.endsWith("_pan") || path.endsWith("_pot") || path.equals("pan") || path.equals("pot");
     }
 
     /** Whether an item is a musical instrument. */
@@ -166,47 +173,13 @@ public final class OddJobsWaveEightPerks {
         BlockState state = level.getBlockState(pos);
         ItemStack held = p.getMainHandItem();
 
-        // Hydrology: Cut a Ditch (hoe digs shallow water channel), Sluice (gate), Both Banks (hydrates farmland), Oasis (well)
-        if (p.isSecondaryUseActive() && held.is(ItemTags.HOES) && ExileSkills.has(p, CUT_A_DITCH)
-                && (state.is(Blocks.DIRT) || state.is(Blocks.GRASS_BLOCK))) {
-            level.setBlock(pos, Blocks.FARMLAND.defaultBlockState().setValue(FarmBlock.MOISTURE, 7), 3);
-            if (ExileSkills.has(p, BOTH_BANKS)) {
-                for (BlockPos near : BlockPos.betweenClosed(pos.offset(-2, 0, -2), pos.offset(2, 0, 2))) {
-                    BlockState ns = level.getBlockState(near);
-                    if (ns.is(Blocks.FARMLAND)) {
-                        level.setBlock(near, ns.setValue(FarmBlock.MOISTURE, 7), 3);
-                    }
-                }
-                ExileXp.awardFirst(p, Skill.named("hydrology"), 5.0, "both_banks");
-            }
-            Cue.done(level, pos);
-            ExileXp.awardFirst(p, Skill.named("hydrology"), 4.0, "cut_a_ditch:" + pos.asLong());
-            event.setCancellationResult(InteractionResult.SUCCESS);
-            event.setCanceled(true);
-            return;
-        }
-        if (p.isSecondaryUseActive() && state.is(BlockTags.FENCE_GATES) && ExileSkills.has(p, SLUICE)) {
-            level.playSound(null, pos, SoundEvents.FENCE_GATE_OPEN, SoundSource.PLAYERS, 0.8f, 0.9f);
-            Cue.done(level, pos);
-            ExileXp.awardFirst(p, Skill.named("hydrology"), 4.0, "sluice");
-            return;
-        }
-        if (p.isSecondaryUseActive() && (state.is(Blocks.WATER) || state.is(Blocks.WATER_CAULDRON)) && ExileSkills.has(p, OASIS)) {
-            for (BlockPos near : BlockPos.betweenClosed(pos.offset(-3, -1, -3), pos.offset(3, 0, 3))) {
-                BlockState ns = level.getBlockState(near);
-                if (ns.is(Blocks.FARMLAND)) level.setBlock(near, ns.setValue(FarmBlock.MOISTURE, 7), 3);
-            }
-            level.sendParticles(ParticleTypes.SPLASH, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 10, 0.4, 0.2, 0.4, 0.05);
-            Cue.done(level, pos);
-            ExileXp.awardFirst(p, Skill.named("hydrology"), 6.0, "oasis:" + pos.asLong());
-            return;
-        }
+        if (p.isSecondaryUseActive() && Hydrology.use(p, pos, event)) return;
 
         // Improvised Weapons: Table Flip — crouch-use wooden table/slab/planks to flip cover that stops arrows for 5s
         if (p.isSecondaryUseActive() && held.isEmpty()
-                && (state.is(BlockTags.WOODEN_SLABS) || state.is(Blocks.CRAFTING_TABLE) || state.is(BlockTags.WOODEN_PRESSURE_PLATES))
+                && (state.is(BlockTags.WOODEN_SLABS) || state.is(Blocks.CRAFTING_TABLE) || PerkAction.name(state).endsWith("_table"))
                 && ExileSkills.has(p, TABLE_FLIP)) {
-            p.getPersistentData().putLong(TABLE_FLIP_UNTIL, level.getGameTime() + 100L);
+            if (!TableCover.raise(p,pos)) return;
             level.playSound(null, pos, SoundEvents.WOOD_BREAK, SoundSource.PLAYERS, 1.0f, 0.8f);
             Cue.done(level, pos);
             ExileXp.awardFirst(p, Skill.named("improvised_weapons"), 5.0, "table_flip");
@@ -229,35 +202,39 @@ public final class OddJobsWaveEightPerks {
         }
 
         // Masonry: Seam Read, Mortar, Living Rock on stone blocks
-        if (p.isSecondaryUseActive() && state.is(BlockTags.BASE_STONE_OVERWORLD)) {
-            if (ExileSkills.has(p, SEAM_READ)) {
+        if (p.isSecondaryUseActive() && (state.is(BlockTags.BASE_STONE_OVERWORLD)
+                || state.is(BlockTags.STONE_BRICKS) || state.is(BlockTags.WALLS) || state.is(Blocks.COBBLESTONE))) {
+            if (ExileSkills.has(p, SEAM_READ) && held.isEmpty()) {
+                FieldSites.seam(p, pos);
                 level.sendParticles(ParticleTypes.ENCHANT, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 8, 0.3, 0.3, 0.3, 0.02);
                 Cue.done(level, pos);
                 ExileXp.awardFirst(p, Skill.named("masonry"), 4.0, "seam_read:" + pos.asLong());
             }
             if (ExileSkills.has(p, MORTAR) && (held.is(Items.CLAY_BALL) || held.is(Items.SAND))) {
-                CustomData.update(DataComponents.CUSTOM_DATA, held, tag -> tag.putBoolean(MORTARED_KEY, true));
+                if (!FieldSites.mark(p, pos, "mortar")) return;
+                if (!p.getAbilities().instabuild) held.shrink(1);
+                event.setCanceled(true);
+                event.setCancellationResult(InteractionResult.SUCCESS);
                 Cue.done(level, pos);
                 ExileXp.awardFirst(p, Skill.named("masonry"), 5.0, "mortar");
-            }
-            if (ExileSkills.has(p, LIVING_ROCK)) {
-                p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 200, 0));
-                ExileXp.awardFirst(p, Skill.named("masonry"), 7.0, "living_rock");
             }
             return;
         }
 
         // Pest Control: Smoke Out (campfire drives out vermin) & Squeaky Clean (cleared house)
         if (p.isSecondaryUseActive() && (state.is(Blocks.CAMPFIRE) || state.is(Blocks.SOUL_CAMPFIRE))) {
-            if (ExileSkills.has(p, SMOKE_OUT)) {
+            if (ExileSkills.has(p, SMOKE_OUT) && state.getValue(net.minecraft.world.level.block.CampfireBlock.LIT)) {
                 for (Silverfish pest : level.getEntitiesOfClass(Silverfish.class, p.getBoundingBox().inflate(12.0), LivingEntity::isAlive)) {
-                    pest.addEffect(new MobEffectInstance(MobEffects.GLOWING, 160, 0));
-                    pest.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 160, 1));
+                    var away = pest.position().subtract(pos.getCenter()).multiply(1, 0, 1).normalize();
+                    var out = pest.position().add(away.scale(10));
+                    pest.setTarget(null);
+                    pest.getNavigation().moveTo(out.x, out.y, out.z, 1.5);
+                    pest.setDeltaMovement(away.scale(.32).add(0, .12, 0));
                 }
                 Cue.done(level, pos);
                 ExileXp.awardFirst(p, Skill.named("pest_control"), 4.0, "smoke_out:" + pos.asLong());
             }
-            if (ExileSkills.has(p, SQUEAKY_CLEAN)) {
+            if (ExileSkills.has(p, SQUEAKY_CLEAN) && FieldSites.clearHouse(p, pos)) {
                 Cue.done(level, pos);
                 ExileXp.awardFirst(p, Skill.named("pest_control"), 6.0, "squeaky_clean:" + pos.asLong());
             }
@@ -366,32 +343,25 @@ public final class OddJobsWaveEightPerks {
             return;
         }
 
-        // Pest Control: Fumigate — throwing/using a splash potion clears nearby pests/vermin
-        if (held.is(Items.SPLASH_POTION) && ExileSkills.has(p, FUMIGATE)) {
-            for (Silverfish pest : level.getEntitiesOfClass(Silverfish.class, p.getBoundingBox().inflate(10.0), LivingEntity::isAlive)) {
-                pest.hurt(level.damageSources().magic(), 10.0f);
-            }
-            Cue.done(level, p.blockPosition());
-            ExileXp.awardFirst(p, Skill.named("pest_control"), 5.0, "fumigate");
-        }
     }
 
     private static void onIncomingDamage(LivingIncomingDamageEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
         ServerLevel level = p.serverLevel();
 
-        // Improvised Weapons: Table Flip blocks arrows/projectiles for 5 seconds
-        if (event.getSource().getDirectEntity() instanceof net.minecraft.world.entity.projectile.Projectile
-                && level.getGameTime() <= p.getPersistentData().getLong(TABLE_FLIP_UNTIL)
-                && ExileSkills.has(p, TABLE_FLIP)) {
+        // Brace the pan facing the blow. Fire, falls and attacks from behind bypass it.
+        var source = event.getSource();
+        var from = source.getSourcePosition();
+        if (p.isShiftKeyDown() && (isPanOrPot(p.getMainHandItem()) || isPanOrPot(p.getOffhandItem()))
+                && from != null && source.getDirectEntity() != null
+                && !source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_SHIELD)
+                && from.subtract(p.position()).multiply(1,0,1).dot(p.getLookAngle()) > 0
+                && ExileSkills.has(p, PAN_BLOCK)) {
             event.setCanceled(true);
-            level.playSound(null, p.blockPosition(), SoundEvents.SHIELD_BLOCK, SoundSource.PLAYERS, 0.9f, 1.0f);
-            return;
-        }
-
-        // Improvised Weapons: Pan Block — holding a pan/pot in offhand/mainhand reduces incoming blow
-        if ((isPanOrPot(p.getMainHandItem()) || isPanOrPot(p.getOffhandItem())) && ExileSkills.has(p, PAN_BLOCK)) {
-            event.setAmount(event.getAmount() * 0.65f);
+            var hand = isPanOrPot(p.getMainHandItem()) ? net.minecraft.world.entity.EquipmentSlot.MAINHAND
+                    : net.minecraft.world.entity.EquipmentSlot.OFFHAND;
+            var pan = p.getItemBySlot(hand);
+            if (pan.isDamageableItem()) pan.hurtAndBreak(1, p, hand);
             level.playSound(null, p.blockPosition(), SoundEvents.ANVIL_PLACE, SoundSource.PLAYERS, 0.5f, 1.5f);
             ExileXp.awardFirst(p, Skill.named("improvised_weapons"), 4.0, "pan_block");
         }
@@ -404,14 +374,14 @@ public final class OddJobsWaveEightPerks {
         ItemStack held = p.getMainHandItem();
 
         // Improvised Weapons: Broken Bottle — hitting a foe with a glass bottle smashes it into a 4-hit shiv
-        if (held.is(Items.GLASS_BOTTLE) && ExileSkills.has(p, BROKEN_BOTTLE)) {
+        if (event.getSource().getDirectEntity() == p && held.is(Items.GLASS_BOTTLE) && ExileSkills.has(p, BROKEN_BOTTLE)) {
             held.shrink(1);
             ItemStack shiv = makeBrokenBottleShiv();
             if (held.isEmpty()) p.setItemInHand(InteractionHand.MAIN_HAND, shiv);
             else if (!p.getInventory().add(shiv)) p.drop(shiv, false);
             level.playSound(null, p.blockPosition(), SoundEvents.GLASS_BREAK, SoundSource.PLAYERS, 0.9f, 1.2f);
             ExileXp.awardFirst(p, Skill.named("improvised_weapons"), 4.0, "broken_bottle");
-        } else if (isBrokenBottleShiv(held)) {
+        } else if (event.getSource().getDirectEntity() == p && isBrokenBottleShiv(held)) {
             int left = held.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getInt(BROKEN_SHIV_KEY) - 1;
             if (left <= 0) held.shrink(1);
             else CustomData.update(DataComponents.CUSTOM_DATA, held, tag -> tag.putInt(BROKEN_SHIV_KEY, left));

@@ -78,7 +78,7 @@
           "text": "a campfire at a tunnel mouth drives vermin out of it",
           "level": 25,
           "needs": "a campfire",
-          "how": "Light a campfire at a tunnel mouth to drive vermin out of it."
+          "how": "Sneak and use a lit campfire to drive silverfish away from the fire."
         },
         {
           "id": "fumigate",
@@ -94,7 +94,7 @@
           "text": "a house you've cleared spawns no vermin",
           "level": 65,
           "needs": "a house you've cleared",
-          "how": "Works by itself: a house you've cleared spawns no vermin."
+          "how": "Clear silverfish from your house, then sneak and use a campfire inside to keep them out."
         },
         {
           "id": "pied_piper",

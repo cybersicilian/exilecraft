@@ -36,9 +36,20 @@ public final class FeatTown {
         act("haggler_s_ear", "Listen to a merchant’s first quote.",
                 c -> c.mob instanceof Merchant, c -> quote(c, false));
         act("name_keeper", "Learn a name, or recall names with an empty hand.", c -> c.town() || c.h.isEmpty(), c -> {
-            if (c.town())
+            if (c.town()) {
                 remember(c.p, c.mob);
-            return c.say(c.data.getString("names"));
+                return c.say(label(c.mob));
+            }
+            var names = names(c.p);
+            if (names.isEmpty()) return false;
+            var sorted = new ArrayList<>(names.getAllKeys());
+            sorted.sort(String.CASE_INSENSITIVE_ORDER);
+            int from = Math.floorMod(c.data.getInt("namePage"), sorted.size());
+            int end = Math.min(from + 60, sorted.size());
+            com.cybersicilian.exile_core.cue.Words.read(c.p, sorted.subList(from, end).stream()
+                    .map(net.minecraft.network.chat.Component::literal).toList());
+            c.data.putInt("namePage", end == sorted.size() ? 0 : end);
+            return true;
         });
         act("rumour_mill", "Tell a townsperson news from a named paper.",
                 c -> speaker(c) && c.h.is(Items.PAPER) && c.h.has(DataComponents.CUSTOM_NAME), c -> {
@@ -178,7 +189,7 @@ public final class FeatTown {
             state(p).putBoolean("seen:" + id, true);
     }
     public static boolean believed(ServerPlayer p) {
-        return feat(p, "blank_face") || feat(p, "scar_teller") && p.getHealth() < p.getMaxHealth();
+        return feat(p, "blank_face") || feat(p, "scar_teller") && scarred(p) && !p.isInvisible();
     }
     public static boolean admitted(ServerPlayer p, Entity guard) {
         return feat(p, "old_soldier") || feat(p, "honest_face") && !state(p).getBoolean("seen:" + guard.getUUID());
@@ -188,10 +199,22 @@ public final class FeatTown {
                 || m != null && feat(p, "forgettable") && !feat(p, "unforgettable")
                 && state(p).getInt("met:" + m.getUUID()) <= 1;
     }
+    private static net.minecraft.nbt.CompoundTag names(ServerPlayer p) {
+        var d = state(p);
+        var names = d.getCompound("introductions");
+        if (d.contains("names")) {
+            for (String old : d.getString("names").split(" · ")) if (!old.isBlank()) names.putBoolean(old, true);
+            d.remove("names");
+        }
+        d.put("introductions", names);
+        return names;
+    }
     static void remember(ServerPlayer p, Mob m) {
-        String old = state(p).getString("names");
-        if (old.length() < 8192 && !Arrays.asList(old.split(" · ")).contains(label(m)))
-            state(p).putString("names", old.isBlank() ? label(m) : old + " · " + label(m));
+        names(p).putBoolean(label(m), true);
+    }
+    private static boolean scarred(ServerPlayer p) {
+        var look = p.getData(com.cybersicilian.exile_core.character.Characters.DATA).look();
+        return !look.own() && !look.pick("scar").isNone();
     }
     static void rumour(Mob m, ServerPlayer p, String text) {
         state(m).putString("heard", text.substring(0, Math.min(120, text.length())));
@@ -210,6 +233,21 @@ public final class FeatTown {
                 return;
             }
     }
+    private static BlockPos findCounter(ServerPlayer p) {
+        var prev = pin(p, "counter");
+        if (prev != null && prev.closerThan(p.blockPosition(), 7) && counter(p, prev)) return prev;
+        for (var b : BlockPos.withinManhattan(p.blockPosition(), 5, 2, 5))
+            if (counter(p, b)) {
+                pin(p, "counter", b);
+                return b.immutable();
+            }
+        return null;
+    }
+    private static boolean counter(ServerPlayer p, BlockPos b) {
+        if (!p.level().hasChunkAt(b)) return false;
+        var id = name(p.level().getBlockState(b));
+        return id.contains("barrel") || id.contains("keg") || id.contains("bar_counter") || id.contains("taproom");
+    }
     static void tick(ServerPlayer p) {
         if (p.tickCount % 100 != 0 || host == null)
             return;
@@ -223,24 +261,32 @@ public final class FeatTown {
             return;
         var d = state(p);
         String town = host.story(p, null, "town");
+        String previous = d.getString("visiting");
+        boolean arrive = !town.equals(previous);
+        if (arrive && !previous.isBlank() && feat(p, "parting_gift") && once(p, "parting_gift:" + previous, 1))
+            give(p, new ItemStack(Items.BREAD));
         if (town.isBlank()) {
-            if (!d.getString("visiting").isBlank() && feat(p, "parting_gift") && once(p, "parting_gift", 1))
-                give(p, new ItemStack(Items.BREAD));
             d.remove("visiting");
             d.remove("inTavern");
             return;
         }
-        boolean arrive = !town.equals(d.getString("visiting"));
         d.putString("visiting", town);
         if (feat(p, "regular")) {
-            if (!tavern(new PerkAction(p)))
+            var anchor = findCounter(p);
+            if (anchor == null) {
                 d.remove("inTavern");
-            else if (!d.getBoolean("inTavern")) {
-                String key = "visits:" + town;
-                d.putBoolean("inTavern", true);
-                d.putInt(key, d.getInt(key) + 1);
-                if (d.getInt(key) >= 3)
-                    pin(p, "seat", p.blockPosition());
+                d.remove("at:seat");
+            } else {
+                String key = town + ":" + p.level().dimension().location() + ":" + anchor.asLong();
+                if (!d.getString("inTavern").equals(key)) {
+                    d.putString("inTavern", key);
+                    String visits = "visits:" + key, seat = "seat:" + key;
+                    d.putInt(visits, Math.min(3, d.getInt(visits) + 1));
+                    if (d.getInt(visits) == 3) {
+                        if (!d.contains(seat)) d.putLong(seat, p.blockPosition().asLong());
+                        pin(p, "seat", BlockPos.of(d.getLong(seat)));
+                    } else d.remove("at:seat");
+                }
             }
         }
         for (var m : near(p, Mob.class, 10))
@@ -250,8 +296,6 @@ public final class FeatTown {
                 if (!ready(p, "greet:" + m.getUUID(), 1200))
                     continue;
                 d.putInt(key, n + 1);
-                if (feat(p, "name_keeper"))
-                    remember(p, m);
                 if (feat(p, "unforgettable") && n > 0)
                     tell(p, m, label(p) + "!");
                 if (feat(p, "good_listener"))
@@ -270,7 +314,7 @@ public final class FeatTown {
                     host.favour(p, m, 2);
                     tell(p, m, "Welcome back, " + label(p));
                 }
-                if (feat(p, "scar_teller") && p.getHealth() < p.getMaxHealth() && once(p, "scars:" + m.getUUID(), 7))
+                if (feat(p, "scar_teller") && scarred(p) && m.hasLineOfSight(p) && !p.isInvisible() && once(p, "scars:" + m.getUUID(), 7))
                     host.favour(p, m, 1);
             }
         d.putLong("away:" + town, day(p));

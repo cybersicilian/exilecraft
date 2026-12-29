@@ -79,7 +79,8 @@ public final class ChannelingPerks {
         if (held == null || !held.staff() || from == null || src.is(DamageTypeTags.BYPASSES_SHIELD)) return;
         Vec3 to = from.subtract(p.position()).multiply(1, 0, 1);
         if (to.lengthSqr() < 1e-4 || to.normalize().dot(p.getLookAngle().multiply(1, 0, 1).normalize()) <= PARRY_DOT) return;
-        if (!ExileSkills.has(p, STAFF_PARRY)) return;
+        if (!ExileSkills.has(p, STAFF_PARRY) || com.cybersicilian.exile_core.skills.superskill.MomentPerks.unguardable(src)) return;
+        com.cybersicilian.exile_core.skills.superskill.MomentPerks.defended(p);
         e.setCanceled(true);
         p.level().playSound(null, p.blockPosition(), SoundEvents.SHIELD_BLOCK, SoundSource.PLAYERS, 0.9F, 1.3F);
         if (src.getDirectEntity() instanceof LivingEntity foe) foe.knockback(PARRY_PUSH, p.getX() - foe.getX(), p.getZ() - foe.getZ());

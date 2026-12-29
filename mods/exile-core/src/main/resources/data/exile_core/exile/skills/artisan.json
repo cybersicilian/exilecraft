@@ -82,8 +82,8 @@
           "name": "Off the Bench",
           "text": "a townsperson who watches you finish a piece may offer to buy it on the spot",
           "level": 10,
-          "needs": "a station and a nearby townsperson",
-          "how": "Finish a piece while a townsperson watches; they may offer to buy it."
+          "needs": "a buyer and the item they bid on",
+          "how": "Alt + Use · Accept the bid by showing the buyer the finished piece."
         },
         {
           "id": "absorbed",
@@ -99,7 +99,7 @@
           "text": "a piece you make leaves a scrap another Artisan skill can use: rind for the dye vat, slag for the potter's glaze",
           "level": 25,
           "needs": "a station",
-          "how": "Works by itself: a piece you make leaves a scrap another Artisan skill can use."
+          "how": "Craft food for Rind or a tool for Slag. Use the scraps as brown or gray dye."
         },
         {
           "id": "in_the_swing",
@@ -114,8 +114,8 @@
           "name": "Left to Set",
           "text": "a piece you leave half-done at a station finishes itself while you're away",
           "level": 65,
-          "needs": "a station",
-          "how": "Leave a half-done piece at a station; it finishes itself while you're away."
+          "needs": "clay balls and a partly formed piece",
+          "how": "Alt + Use · Leave enough clay to finish the piece. Step away for ten seconds."
         },
         {
           "id": "full_workshop",

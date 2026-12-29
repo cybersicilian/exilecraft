@@ -101,15 +101,34 @@ final class PerkPicker extends Screen {
         var v=p.getDeltaMovement();
         if(p.onGround()) {
             var floor=p.level().getBlockState(p.getOnPos());
-            if(FightSync.clientHas("agility.handrail") && (floor.is(net.minecraft.tags.BlockTags.FENCES) || floor.is(net.minecraft.tags.BlockTags.WALLS))) {
-                var center=p.getOnPos().getCenter();
-                if(Math.abs(v.x)>Math.abs(v.z)) p.setDeltaMovement(v.x,v.y,(center.z-p.getZ())*.4);
-                else p.setDeltaMovement((center.x-p.getX())*.4,v.y,v.z);
+            boolean rail=floor.is(net.minecraft.tags.BlockTags.FENCES) || floor.is(net.minecraft.tags.BlockTags.WALLS);
+            if(rail && p.isSprinting() && FightSync.clientHas("agility.handrail")) {
+                var under=p.getOnPos();
+                var center=under.getCenter();
+                // Follow the connected rail, ignoring lateral drift. Do not trap a jumping player on it.
+                if(!input.jumping && v.horizontalDistanceSqr()>.001){
+                    var dir=net.minecraft.core.Direction.getNearest(v.x,0,v.z);
+                    var ahead=p.level().getBlockState(under.relative(dir));
+                    double x=net.minecraft.util.Mth.clamp(center.x-p.getX(),-.16,.16);
+                    double z=net.minecraft.util.Mth.clamp(center.z-p.getZ(),-.16,.16);
+                    boolean connected=ahead.is(net.minecraft.tags.BlockTags.FENCES) || ahead.is(net.minecraft.tags.BlockTags.WALLS);
+                    if(dir.getAxis()==net.minecraft.core.Direction.Axis.X) {
+                        if(!connected && Math.abs(p.getX()+v.x-center.x)>.42)v=new net.minecraft.world.phys.Vec3(x,v.y,z);
+                        else v=new net.minecraft.world.phys.Vec3(v.x,v.y,z);
+                    } else if(!connected && Math.abs(p.getZ()+v.z-center.z)>.42)v=new net.minecraft.world.phys.Vec3(x,v.y,z);
+                    else v=new net.minecraft.world.phys.Vec3(x,v.y,v.z);
+                    p.setDeltaMovement(v);
+                    input.leftImpulse=0;
+                }
             }
-            if(FightSync.clientHas("skating.snowplough") && input.shiftKeyDown && floor.is(net.minecraft.tags.BlockTags.ICE)
-                    || FightSync.clientHas("agility.skid_stop") && input.forwardImpulse<=0 && v.horizontalDistanceSqr()>.02
-                    && p.level().noCollision(p,p.getBoundingBox().move(v.x*2,-.2,v.z*2)))
+            boolean skid=p.isSprinting() && !input.jumping && FightSync.clientHas("agility.skid_stop")
+                    && v.horizontalDistanceSqr()>.02 && p.level().noCollision(p,p.getBoundingBox().move(v.x*2,-.65,v.z*2));
+            if(skid || FightSync.clientHas("skating.snowplough") && input.shiftKeyDown && floor.is(net.minecraft.tags.BlockTags.ICE)) {
                 p.setDeltaMovement(0,v.y,0);
+                input.forwardImpulse=0;
+                input.leftImpulse=0;
+                if(skid)p.setSprinting(false);
+            }
         }
         if(FightSync.clientHas("swimming.tread_water") && p.isInWater() && !p.isUnderWater() && !input.shiftKeyDown && v.y<0)
             p.setDeltaMovement(v.x,0,v.z);

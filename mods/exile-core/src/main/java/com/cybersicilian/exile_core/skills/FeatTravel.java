@@ -47,9 +47,23 @@ public final class FeatTravel {
                     return c.target.startRiding(c.p, true);
                 });
         act("window_hop", "Vault through a clear opening at a run.", c -> c.p.isSprinting() && c.block, c -> {
-            Vec3 dest = Vec3.atBottomCenterOf(c.b.above());
-            return c.p.distanceToSqr(dest) < 6 && c.b.getY() <= c.p.getBlockY() + 1 && c.l.isEmptyBlock(c.b.above())
-                    && step(c.p, dest);
+            BlockPos sill = c.b;
+            var dir = c.p.getDirection();
+            if (sill.getY() < c.p.getBlockY() || sill.getY() > c.p.getBlockY() + 1
+                    || c.p.distanceToSqr(sill.getCenter()) > 6 || !c.s.isFaceSturdy(c.l, sill, Direction.UP)
+                    || sill.getCenter().subtract(c.p.position()).dot(Vec3.atLowerCornerOf(dir.getNormal())) <= 0)
+                return false;
+            var opening = sill.above();
+            var left = opening.relative(dir.getClockWise());
+            var right = opening.relative(dir.getCounterClockWise());
+            if (c.l.getBlockState(left).getCollisionShape(c.l, left).isEmpty()
+                    && c.l.getBlockState(right).getCollisionShape(c.l, right).isEmpty()) return false;
+            Vec3 through = opening.relative(dir).getBottomCenter();
+            var across = through.subtract(c.p.position());
+            var raised = c.p.getBoundingBox().move(0, across.y, 0);
+            if (!c.l.noCollision(c.p, c.p.getBoundingBox().expandTowards(0, across.y, 0))
+                    || !c.l.noCollision(c.p, raised.expandTowards(across.x, 0, across.z))) return false;
+            return step(c.p, through);
         });
         act("latchkey", "Knock on a door you have opened.",
                 c -> c.edit() && c.s.getBlock() instanceof DoorBlock && c.data.getBoolean(doorKey(c.p, c.b)), c -> {
@@ -134,8 +148,6 @@ public final class FeatTravel {
                 if (b.getPaddleState(0) && b.getPaddleState(1))
                     b.setYRot(p.getYRot());
             }
-            if (feat(p, "bailer") && b.isUnderWater())
-                push(b, b.getDeltaMovement().add(0, .15, 0));
         }
         if (feat(p, "reed_breather") && p.isUnderWater() && still(p)
                 && (p.isHolding(Items.SUGAR_CANE) || p.isHolding(Items.BAMBOO)))

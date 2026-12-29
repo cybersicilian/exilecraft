@@ -15,7 +15,10 @@ public abstract class SteadyEdgeMixin {
         if (result.getReturnValue() || p.isPassenger())
             return;
         var s = p.getBlockStateOn();
-        if (Characters.has(p, "cliff_sitter") && p.getDeltaMovement().horizontalDistanceSqr() < .001
+        if (com.cybersicilian.exile_core.skills.FeatLuck.steady(p)
+                || Characters.has(p, "scree_runner") && (s.is(Blocks.GRAVEL)
+                        || net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(s.getBlock()).getPath().contains("scree"))
+                || Characters.has(p, "cliff_sitter") && p.getDeltaMovement().horizontalDistanceSqr() < .001
                 || Characters.has(p, "rope_walker")
                         && (s.is(BlockTags.FENCES) || s.is(Blocks.CHAIN) || s.toString().contains("rope"))
                 || Characters.has(p, "beam_walker")

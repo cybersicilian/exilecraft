@@ -43,6 +43,16 @@ import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.level.ExplosionEvent;
 
 public final class FieldMarks extends SavedData {
+    final Set<BlockPos> wells = new HashSet<>();
+    public static boolean oasis(ServerLevel level, BlockPos pos) {
+        var marks = get(level);
+        for (var b : marks.wells)
+            if (b.closerThan(pos, 6) && level.hasChunkAt(b) && level.getBlockEntity(b)
+                    instanceof com.cybersicilian.exile_core.world.capture.CaptureBlockEntity well
+                    && well.kind() == com.cybersicilian.exile_core.world.capture.CaptureKind.WELL && well.stored() > 0)
+                return true;
+        return false;
+    }
     final Map<Long,CompoundTag> sites=new HashMap<>();
     static FieldMarks get(ServerLevel l) {
         return l.getDataStorage().computeIfAbsent(new Factory<>(FieldMarks::new,FieldMarks::load,null),"exile_perk_sites");
@@ -52,6 +62,7 @@ public final class FieldMarks extends SavedData {
         for(var entry:n.getList("sites",10)) {
             CompoundTag t=(CompoundTag)entry;
             data.sites.put(t.getLong("pos"),t);
+            if (t.getString("kind").equals("oasis")) data.wells.add(BlockPos.of(t.getLong("pos")));
         }
         return data;
     }
@@ -308,6 +319,7 @@ public final class FieldMarks extends SavedData {
         if(!(e.getLevel() instanceof ServerLevel l)) return;
         var m=get(l); var t=m.sites.get(e.getPos().asLong());
         if(t==null) return;
+        m.wells.remove(e.getPos());
         if(t.contains("hat")) Block.popResource(l,e.getPos(),ItemStack.parseOptional(l.registryAccess(),t.getCompound("hat")));
         if(t.getString("kind").equals("snow")) Block.popResource(l,e.getPos(),new ItemStack(Items.SNOWBALL,t.getInt("count")));
         if(!t.getString("kind").equals("line") && !t.contains("spear")) { m.sites.remove(e.getPos().asLong()); m.setDirty(); }
@@ -327,17 +339,21 @@ public final class FieldMarks extends SavedData {
         for(var t:List.copyOf(m.sites.values())) {
             var pos=BlockPos.of(t.getLong("pos"));
             if(!l.hasChunkAt(pos)) {
-                if(l.getGameTime()>=t.getLong("end") && !Set.of("hat","snow","root","resin","glimmer").contains(t.getString("kind"))) {
+                if(l.getGameTime()>=t.getLong("end") && !Set.of("hat","snow","root","resin","glimmer","piece").contains(t.getString("kind"))) {
                     m.sites.remove(pos.asLong()); m.setDirty();
                 }
                 continue;
             }
-            if(!run(l,pos,t)) { m.sites.remove(pos.asLong()); m.setDirty(); }
+            if(!run(l,pos,t)) { m.wells.remove(pos); m.sites.remove(pos.asLong()); m.setDirty(); }
         }
     }
     static boolean run(ServerLevel l,BlockPos b,CompoundTag t) {
         String k=t.getString("kind"); var s=l.getBlockState(b);
         boolean end=l.getGameTime()>=t.getLong("end");
+        if(k.equals("mortar") || k.equals("pestFree") || k.equals("sluice") || k.equals("oasis"))return name(s).equals(t.getString("block"));
+        if(k.equals("wall"))return LivingRock.tick(l,b,t);
+        if(k.equals("notch"))return FeatTrails.notch(l,b,t);
+        if(k.equals("piece") || k.equals("coolPot"))return Workshop.tick(l,b,t);
         if(k.equals("sentry"))return SentryOrders.tickWire(l,b,t);
         if(k.equals("glimmer")) {
             if(!s.is(Blocks.LIGHT))return false;

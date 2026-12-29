@@ -36,8 +36,9 @@ public final class MomentPerks {
     /** Reprisal's opening: the weapon kind you blocked with, until when. */
     private record Opening(String kind, long until) {}
 
-    private final Map<Player, Integer> slot = new WeakHashMap<>();
-    private final Map<Player, Opening> openings = new WeakHashMap<>();
+    private record Weapon(int slot, net.minecraft.world.item.Item item) {}
+    private final Map<Player, Weapon> slot = new WeakHashMap<>();
+    private static final Map<Player, Opening> openings = new WeakHashMap<>();
     private final Map<Player, Long> stillSince = new WeakHashMap<>(), shedReady = new WeakHashMap<>();
 
     /** A weapon's kind: blade, blunt or polearm, or the item itself for anything else. */
@@ -49,10 +50,15 @@ public final class MomentPerks {
     @SubscribeEvent
     public void onTick(PlayerTickEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || !SuperPerks.has(p, SHAKE_IT_OFF) && !SuperPerks.has(p, SHED)) return;
-        Integer was = slot.put(p, p.getInventory().selected);
-        if (was != null && was != p.getInventory().selected && SuperPerks.has(p, SHAKE_IT_OFF)) {
-            for (var effect : STAGGERS) p.removeEffect(effect);
-        }
+        ItemStack held = p.getMainHandItem();
+        if (SuperPerks.has(p, SHAKE_IT_OFF) && (CombatEvents.meleeKind(held) != null || CombatEvents.isGun(held)
+                || held.getItem() instanceof net.minecraft.world.item.ProjectileWeaponItem)) {
+            Weapon was = slot.get(p);
+            if (was == null || was.slot != p.getInventory().selected || was.item != held.getItem()) {
+                slot.put(p, new Weapon(p.getInventory().selected, held.getItem()));
+                if (was != null) for (var effect : STAGGERS) p.removeEffect(effect);
+            }
+        } else slot.remove(p);
         shed(p);
     }
 
@@ -76,18 +82,28 @@ public final class MomentPerks {
         }
     }
 
-    /** Reprisal: a blow you block with your shield opens a strike, with another kind of weapon, that no shield stops. */
-    @SubscribeEvent
+    /** Shield, staff and roll all open the same counter. Resolve it once, after defensive checks. */
+    public static void defended(ServerPlayer p) {
+        if (SuperPerks.has(p,REPRISAL))
+            openings.put(p,new Opening(kind(p.getMainHandItem()),p.level().getGameTime()+REPRISAL_TICKS));
+    }
+
+    public static boolean unguardable(net.minecraft.world.damagesource.DamageSource source) {
+        if (!(source.getEntity() instanceof ServerPlayer p) || source.getDirectEntity()!=p) return false;
+        Opening o=openings.get(p);
+        return o!=null && o.until()>=p.level().getGameTime() && !o.kind().equals(kind(p.getMainHandItem()))
+                && SuperPerks.has(p,REPRISAL);
+    }
+
+    @SubscribeEvent(priority=net.neoforged.bus.api.EventPriority.LOWEST)
     public void onBlock(LivingShieldBlockEvent e) {
-        if (e.getBlocked() && e.getEntity() instanceof ServerPlayer p && SuperPerks.has(p, REPRISAL)) {
-            openings.put(p, new Opening(kind(p.getMainHandItem()), p.level().getGameTime() + REPRISAL_TICKS));
-            return;
-        }
-        if (!(e.getDamageSource().getEntity() instanceof ServerPlayer p) || e.getDamageSource().getDirectEntity() != p) return;
-        Opening o = openings.get(p);
-        if (o == null || o.until() < p.level().getGameTime() || o.kind().equals(kind(p.getMainHandItem()))) return;
-        openings.remove(p);
-        e.setBlocked(false);
+        if(unguardable(e.getDamageSource())) e.setBlocked(false);
+        else if(e.getBlocked() && e.getEntity() instanceof ServerPlayer p)defended(p);
+    }
+
+    @SubscribeEvent
+    public void spent(net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post e) {
+        if(e.getNewDamage()>0 && unguardable(e.getSource()))openings.remove(e.getSource().getEntity());
     }
 
     /** Counterspell: hit an evoker or illusioner while it readies a spell and the spell fizzles. */

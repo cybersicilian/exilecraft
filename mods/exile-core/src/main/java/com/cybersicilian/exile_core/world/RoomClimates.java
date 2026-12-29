@@ -145,6 +145,8 @@ public final class RoomClimates {
     public static RoomClimate.Outdoor outdoor(Level level, BlockPos pos) {
         double humidity = level.getBiome(pos).value().getModifiedClimateSettings().downfall();
         if (Sky.precipitating(level, pos)) humidity += 0.2;
+        if (humidity < .3 && level instanceof ServerLevel server && server.getServer().isSameThread()
+                && com.cybersicilian.exile_core.skills.FieldMarks.oasis(server, pos)) humidity = .45;
         double smog = ExileServices.pollution().pressure(level, pos, SMOG_CHUNKS);
         double celsius = RoomClimate.polluted(thermometer.celsius(level, pos), smog);
         return new RoomClimate.Outdoor(WarmSprings.warm(level, pos, celsius), Math.min(1.0, humidity));

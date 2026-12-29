@@ -39,6 +39,31 @@ public final class ClayFormingGameTest {
     }
 
     @GameTest(template = "empty", batch = "hand_work")
+    public static void leavingAPieceBanksOnlyTheMissingClay(GameTestHelper h) {
+        ServerPlayer p = MockPlayers.join(h, "setter");
+        try {
+            var be = laid(h);
+            var clay = new ItemStack(Items.CLAY_BALL, 64);
+            var pattern = be.pattern();
+            int first = Long.numberOfTrailingZeros(pattern.layer(0));
+            be.add(p, clay, first % 8, first / 8);
+            int placed = be.form().voxels();
+            int due = pattern.balls(16) - be.form().ballsBack();
+            int before = clay.getCount();
+            h.assertTrue(placed > 0 && due >= 0, "Recipe needs a starting voxel");
+            h.assertTrue(!be.pull(p, new ItemStack(Items.STONE), true), "Only clay pays for the work");
+            h.assertTrue(be.pull(p, clay, true), "A partial piece can be left to set");
+            h.assertTrue(be.form().voxels() == placed && clay.getCount() == before - due,
+                    "Leaving the piece should only bank the missing clay");
+            h.assertTrue(be.completePaid(null), "Work can finish with its owner offline");
+            h.assertTrue(!be.completePaid(p), "A completed piece cannot pay twice");
+            h.succeed();
+        } finally {
+            MockPlayers.leave(p);
+        }
+    }
+
+    @GameTest(template = "empty", batch = "hand_work")
     public static void pressingEveryWantedCellFinishesThePiece(GameTestHelper h) {
         ServerPlayer p = MockPlayers.join(h, "potter");
         try {

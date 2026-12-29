@@ -74,10 +74,8 @@ public final class SuperAndFightWaveOnePerks {
             PALM = "channeling.palm";
 
     static final String PALMED_KEY = "exile_palmed_charge", FINE_PRINT_KEY = "exile_fine_print_read";
-    private static final Map<UUID, Long> LAST_OFFCUT = new HashMap<>();
     private static final Map<UUID, Long> SPIN_UP_UNTIL = new HashMap<>();
     private static final Map<UUID, Integer> SPIN_UP_STACKS = new HashMap<>();
-    private static final Map<Long, Long> LEFT_PIECES = new HashMap<>();
     private static final Set<Long> RIGGED_TRIPWIRES = new HashSet<>();
 
     private SuperAndFightWaveOnePerks() {}
@@ -127,24 +125,7 @@ public final class SuperAndFightWaveOnePerks {
         ItemStack crafted = e.getCrafting();
         if (crafted.isEmpty()) return;
 
-        if (ExileSkills.has(p, OFF_THE_BENCH)) {
-            var watchers = level.getEntitiesOfClass(AbstractVillager.class, p.getBoundingBox().inflate(12.0), LivingEntity::isAlive);
-            if (!watchers.isEmpty()) {
-                ItemStack bid = new ItemStack(Items.GOLD_NUGGET, 2);
-                if (!p.getInventory().add(bid)) p.drop(bid, false);
-                Cue.burst(level, watchers.get(0).position().add(0, 1.5, 0), SoundEvents.EXPERIENCE_ORB_PICKUP,
-                        0.6F, 1.3F, ParticleTypes.HAPPY_VILLAGER, 4);
-            }
-        }
-
-        if (ExileSkills.has(p, OFFCUTS)) {
-            long now = level.getGameTime();
-            if (now - LAST_OFFCUT.getOrDefault(p.getUUID(), 0L) >= 60L) {
-                LAST_OFFCUT.put(p.getUUID(), now);
-                ItemStack scrap = crafted.isDamageableItem() ? new ItemStack(Items.IRON_NUGGET) : new ItemStack(Items.STICK);
-                if (!p.getInventory().add(scrap)) p.drop(scrap, false);
-            }
-        }
+        Workshop.crafted(p,crafted);
     }
 
     /** Industrialist Tailings: mining ore, stone, or felling logs leaves trace mineral dust. */
@@ -168,28 +149,6 @@ public final class SuperAndFightWaveOnePerks {
         BlockPos pos = e.getPos();
         BlockState state = level.getBlockState(pos);
         ItemStack held = p.getMainHandItem();
-
-        // 1. Left to Set: leave a damaged/half-done item at a crafting table or anvil; revisit after 200 ticks to finish it
-        if ((state.is(Blocks.CRAFTING_TABLE) || state.is(Blocks.ANVIL)) && ExileSkills.has(p, LEFT_TO_SET)) {
-            long key = pos.asLong();
-            long now = level.getGameTime();
-            Long setAt = LEFT_PIECES.get(key);
-            if (setAt == null && held.isDamageableItem() && held.isDamaged()) {
-                e.setCanceled(true);
-                e.setCancellationResult(InteractionResult.SUCCESS);
-                LEFT_PIECES.put(key, now);
-                held.setDamageValue(Math.max(0, held.getDamageValue() - held.getMaxDamage() / 4));
-                Cue.done(level, pos);
-                return;
-            } else if (setAt != null && now - setAt >= 200L && held.isDamageableItem()) {
-                e.setCanceled(true);
-                e.setCancellationResult(InteractionResult.SUCCESS);
-                LEFT_PIECES.remove(key);
-                held.setDamageValue(0);
-                Cue.done(level, pos);
-                return;
-            }
-        }
 
         // 2. Archery Tripwire: sneak-use string on a tripwire hook to arm a live snare trap
         if (held.is(Items.STRING) && state.is(Blocks.TRIPWIRE_HOOK) && ExileSkills.has(p, TRIPWIRE)) {

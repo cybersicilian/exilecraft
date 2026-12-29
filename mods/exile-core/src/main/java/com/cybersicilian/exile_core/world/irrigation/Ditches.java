@@ -59,6 +59,37 @@ public final class Ditches {
         return level.getCapability(Capabilities.FluidHandler.BLOCK, p, side);
     }
 
+    private static boolean shut(ServerLevel l, BlockPos at) {
+        var gate = at.above();
+        var s = l.getBlockState(gate);
+        return s.is(net.minecraft.tags.BlockTags.FENCE_GATES)
+                && !s.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.OPEN)
+                && com.cybersicilian.exile_core.skills.FieldMarks.markedAt(l, gate, "sluice");
+    }
+
+    public static boolean waterBanks(ServerLevel l, BlockPos at) {
+        if (!fed(l, at)) return false;
+        moisten(l, at);
+        return true;
+    }
+
+    /** Both halves must recalculate when a sluice divides or reconnects the run. */
+    public static void refreshRun(ServerLevel l, BlockPos at) {
+        var queue = new ArrayDeque<BlockPos>();
+        var seen = new HashSet<BlockPos>();
+        queue.add(at);
+        while (!queue.isEmpty() && seen.size() < RUN) {
+            var b = queue.removeFirst();
+            if (!seen.add(b)) continue;
+            l.scheduleTick(b, Irrigators.DITCH.get(), 1);
+            for (Direction d : Irrigators.sides()) {
+                if (!l.hasChunkAt(b.relative(d))) continue;
+                var n = ditchAt(l, b.relative(d));
+                if (n != null) queue.add(n);
+            }
+        }
+    }
+
     /** The stores beside the run that {@code ditch} belongs to. */
     static List<IFluidHandler> heads(ServerLevel level, BlockPos ditch) {
         List<IFluidHandler> heads = new ArrayList<>();
@@ -68,8 +99,10 @@ public final class Ditches {
         seen.add(ditch.immutable());
         while (!open.isEmpty() && seen.size() <= RUN) {
             BlockPos at = open.poll();
+            if (shut(level, at)) continue;
             for (Direction d : Irrigators.sides()) {
                 BlockPos side = at.relative(d);
+                if (!level.hasChunkAt(side)) continue;
                 IFluidHandler h = store(level, side, d.getOpposite());
                 if (h != null && !heads.contains(h)) heads.add(h);
                 BlockPos next = ditchAt(level, side);

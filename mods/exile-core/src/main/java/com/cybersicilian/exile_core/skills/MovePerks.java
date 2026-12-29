@@ -107,6 +107,8 @@ public final class MovePerks {
         if (now.wet() && !was.wet() && p.level().getBiome(p.blockPosition()).is(BiomeTags.IS_RIVER) && ExileSkills.has(p, TRAIL_COLD)) {
             chasers(p).stream().filter(m -> !m.getType().is(Tags.EntityTypes.BOSSES)).forEach(m -> m.setTarget(null));
         }
+        if (PerkAction.active(p, "wallImpact")) impact(p);
+        if (PerkAction.active(p, "caught") && holdLedge(p)) return;
         if (now.sprinting() && ExileSkills.has(p, BARGE)) barge(p);
         if (now.sprinting() && ExileSkills.has(p, GHOST_STEP)) ghostStep(p);
         if (now.sprinting() && p.onGround() && ExileSkills.has(p, CORNER)) corner(p, was.yaw(), now.yaw());
@@ -174,6 +176,11 @@ public final class MovePerks {
         net.minecraft.world.level.block.state.BlockState s = p.level().getBlockState(face);
         if (!s.is(net.minecraft.tags.BlockTags.BASE_STONE_OVERWORLD)
                 && !s.is(net.minecraft.tags.BlockTags.TERRACOTTA)
+                && !s.is(net.minecraft.tags.BlockTags.BASE_STONE_NETHER)
+                && !s.is(net.minecraft.world.level.block.Blocks.RED_SANDSTONE)
+                && !s.is(net.minecraft.world.level.block.Blocks.END_STONE)
+                && !s.is(net.minecraft.world.level.block.Blocks.DRIPSTONE_BLOCK)
+                && !s.is(net.minecraft.world.level.block.Blocks.CALCITE)
                 && !s.is(net.minecraft.world.level.block.Blocks.SANDSTONE)) return false;
         p.setDeltaMovement(p.getDeltaMovement().x * 0.5, 0.22, p.getDeltaMovement().z * 0.5);
         p.resetFallDistance();
@@ -184,28 +191,52 @@ public final class MovePerks {
     /** Agility Wall Kick: kicking off a wall toward a nearby foe lunges and staggers it. */
     static boolean tryAgilityWallKick(ServerPlayer p) {
         if (!tryWallKick(p)) return false;
-        for (LivingEntity foe : p.level().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(5.0),
-                le -> le != p && le instanceof Enemy && le.isAlive())) {
+        PerkAction.start(p, "wallImpact", 10);
+        impact(p);
+        return true;
+    }
+
+    private static void impact(ServerPlayer p) {
+        if (p.onGround() || p.isInWater()) {
+            PerkAction.state(p).remove("wallImpact");
+            return;
+        }
+        for (var foe : p.level().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(.12),
+                le -> le instanceof Enemy && le.isAlive() && p.hasLineOfSight(le))) {
             Vec3 away = foe.position().subtract(p.position()).normalize();
             foe.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 2));
-            foe.knockback(0.9, -away.x, -away.z);
+            foe.knockback(.9, -away.x, -away.z);
+            PerkAction.state(p).remove("wallImpact");
             break;
         }
-        return true;
     }
 
     /** Ghost Step: dashing into an enemy passes right through them on a brief spectral burst. */
     private static void ghostStep(ServerPlayer p) {
         long now = p.level().getGameTime();
         if (now - p.getPersistentData().getLong(GHOST_AT) < 60) return;
-        List<LivingEntity> foes = p.level().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(0.6),
-                le -> le != p && le instanceof Enemy && le.isAlive());
-        if (foes.isEmpty()) return;
-        p.getPersistentData().putLong(GHOST_AT, now);
         Vec3 forward = p.getLookAngle().multiply(1, 0, 1).normalize();
-        p.setDeltaMovement(forward.x * 0.85, 0.12, forward.z * 0.85);
-        p.hurtMarked = true;
-        p.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 20, 0, true, false, false));
+        var box = p.getBoundingBox();
+        boolean crossed = false;
+        // Sweep the body in small increments. Only enemies can be crossed, never closed blocks.
+        for (int i = 1; i <= 16; i++) {
+            var offset = forward.scale(.2 * i);
+            var next = box.move(offset);
+            if (!p.level().getWorldBorder().isWithinBounds(next)
+                    || p.level().getBlockCollisions(p, next).iterator().hasNext()) return;
+            if (!p.level().getEntitiesOfClass(LivingEntity.class, next, m -> m instanceof Enemy && m.isAlive()).isEmpty()) {
+                crossed = true;
+                continue;
+            }
+            if (!crossed) {
+                if (i >= 4) return;
+                continue;
+            }
+            if (!FeatKit.step(p, p.position().add(offset))) return;
+            break;
+        }
+        if (!crossed || box.equals(p.getBoundingBox())) return;
+        p.getPersistentData().putLong(GHOST_AT, now);
         p.serverLevel().sendParticles(ParticleTypes.SMOKE, p.getX(), p.getY() + 0.8, p.getZ(), 6, 0.2, 0.3, 0.2, 0.02);
     }
 
@@ -243,6 +274,19 @@ public final class MovePerks {
         return true;
     }
 
+    private static boolean holdLedge(ServerPlayer p) {
+        var b = FeatKit.pin(p, "caughtEdge");
+        if (b == null || p.isShiftKeyDown() || p.onGround() || !p.horizontalCollision
+                || !b.equals(p.blockPosition().relative(p.getDirection()))
+                || !p.level().getBlockState(b).blocksMotion() || !ExileSkills.has(p, LEDGE_CATCH)) {
+            PerkAction.state(p).remove("caught");
+            return false;
+        }
+        p.resetFallDistance();
+        PerkAction.push(p, Vec3.ZERO);
+        return true;
+    }
+
     /** Ledge Catch: falling past an open ledge grabs it and arrests the fall. */
     static boolean tryLedgeCatch(ServerPlayer p) {
         Vec3 vel = p.getDeltaMovement();
@@ -251,7 +295,10 @@ public final class MovePerks {
         net.minecraft.core.BlockPos ledge = p.blockPosition().relative(facing);
         if (!p.level().getBlockState(ledge).blocksMotion()) return false;
         if (p.level().getBlockState(ledge.above()).blocksMotion() || p.level().getBlockState(ledge.above(2)).blocksMotion()) return false;
-        p.setDeltaMovement(facing.getStepX() * 0.15, 0.36, facing.getStepZ() * 0.15);
+        if (p.isShiftKeyDown() || !p.horizontalCollision) return false;
+        FeatKit.pin(p, "caughtEdge", ledge);
+        PerkAction.start(p, "caught", 60);
+        p.setDeltaMovement(Vec3.ZERO);
         p.resetFallDistance();
         p.hurtMarked = true;
         p.level().playSound(null, p.blockPosition(), SoundEvents.LADDER_STEP, SoundSource.PLAYERS, 0.7F, 0.9F);

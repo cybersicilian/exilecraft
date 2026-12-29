@@ -29,13 +29,16 @@ import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.inventory.ChestMenu;
 
 public final class FeatLuck {
+    public static boolean steady(Player p) {
+        return Characters.has(p, "drunkard_s_luck") && active(p, "drunk");
+    }
     static void init() {
         NeoForge.EVENT_BUS.addListener(FeatLuck::incoming);
         NeoForge.EVENT_BUS.addListener(FeatLuck::open);
         NeoForge.EVENT_BUS.addListener(FeatLuck::bad);
         NeoForge.EVENT_BUS.addListener((LivingEntityUseItemEvent.Finish e) -> {
-            if (e.getEntity() instanceof ServerPlayer p && feat(p, "drunkard_s_luck")
-                    && is(e.getItem(), ".*(beer|ale|wine|mead|whisky|rum)$"))
+            if (e.getEntity() instanceof Player p && Characters.has(p, "drunkard_s_luck")
+                    && is(e.getItem(), "(?:.*_)?(?:beer|ale|wine|mead|whisk[ey]+|rum)(?:_bottle|_mug)?"))
                 start(p, "drunk", 2400);
         });
         ServerPerkTicks.add(e -> tick((ServerPlayer) e.getEntity()));
@@ -126,20 +129,25 @@ public final class FeatLuck {
     }
     static void bad(MobEffectEvent.Applicable e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || !e.getEffectInstance().is(MobEffects.UNLUCK)
-                || !feat(p, "black_cat") || !ready(p, "bad", 10))
+                || !feat(p, "black_cat") || redirecting || e.getResult() == MobEffectEvent.Applicable.Result.DO_NOT_APPLY)
             return;
         near(p, LivingEntity.class, 8)
                 .stream()
-                .filter(m -> m != p && !(m instanceof Player) && wildEnough(m))
+                .filter(m -> !(m instanceof Player other) || p.canHarmPlayer(other))
+                .filter(m -> !(m instanceof net.minecraft.world.entity.decoration.ArmorStand))
                 .min(Comparator.comparingDouble(m -> m.distanceTo(p)))
                 .ifPresent(m -> {
-                    m.addEffect(new MobEffectInstance(e.getEffectInstance()));
-                    e.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
+                    redirecting = true;
+                    try {
+                        if (m.addEffect(new MobEffectInstance(e.getEffectInstance())))
+                            e.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
+                    } finally {
+                        redirecting = false;
+                    }
                 });
     }
-    static boolean wildEnough(LivingEntity m) {
-        return m instanceof Mob mob && wild(mob);
-    }
+    // A recipient with Black Cat cannot reflect the same application back.
+    private static boolean redirecting;
     static void incoming(LivingIncomingDamageEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p))
             return;
@@ -165,15 +173,13 @@ public final class FeatLuck {
         }
     }
     static void tick(ServerPlayer p) {
-        if (feat(p, "drunkard_s_luck") && active(p, "drunk") && p.onGround()) {
-            Vec3 next = p.position().add(p.getDeltaMovement().multiply(2, 0, 2));
-            if (p.level().isEmptyBlock(BlockPos.containing(next).below())
-                    && p.level().isEmptyBlock(BlockPos.containing(next).below(2)))
-                push(p, Vec3.ZERO);
+        if (p.getVehicle() instanceof Boat boat && (feat(p, "bailer")
+                || feat(p, "sailor_s_luck") && p.level().isRaining()) && boat.isInWater()) {
+            var motion = boat.getDeltaMovement();
+            double buoyancy = boat.isUnderWater() ? .25 : 0;
+            if (motion.y < buoyancy)
+                push(boat, new Vec3(motion.x, buoyancy, motion.z));
         }
-        if (p.getVehicle() instanceof Boat boat && feat(p, "sailor_s_luck") && boat.isUnderWater()
-                && p.level().isRaining())
-            push(boat, new Vec3(0, .25, 0));
         if (p.tickCount % 20 != 0)
             return;
         if (state(p).contains("returnCoin") && !active(p, "returnCoin")) {

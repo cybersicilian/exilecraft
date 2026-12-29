@@ -78,7 +78,7 @@
           "text": "send a bird ahead and see what it sees for a few seconds",
           "level": 40,
           "needs": "a fed bird",
-          "how": "Send a fed bird ahead and see through it for a few seconds."
+          "how": "Sneak and use a spyglass or wheat seeds on a bird you fed to see through its eyes for four seconds."
         },
         {
           "id": "trinket",

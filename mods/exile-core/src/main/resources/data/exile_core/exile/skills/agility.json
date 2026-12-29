@@ -83,7 +83,7 @@
           "text": "stop dead from a sprint at a ledge instead of running off it",
           "level": 5,
           "needs": "",
-          "how": "Let go of forward as you reach an edge at a sprint."
+          "how": "Sprint toward a ledge to brake automatically. Jump to clear it."
         },
         {
           "id": "handrail",
@@ -123,7 +123,7 @@
           "text": "grab a ledge as you fall past it",
           "level": 65,
           "needs": "",
-          "how": "Fall past a ledge to grab it."
+          "how": "Face the ledge as you fall against it. Sneak to let go."
         },
         {
           "id": "windrunner",
@@ -231,7 +231,7 @@
           "text": "kick off a wall into a foe to stagger it",
           "level": 25,
           "needs": "",
-          "how": "Kick off a wall toward a foe to stagger it."
+          "how": "Sneak against a wall in midair and kick off into a foe."
         },
         {
           "id": "air_turn",
@@ -255,7 +255,7 @@
           "text": "dash through enemies",
           "level": 90,
           "needs": "",
-          "how": "Dash through enemies."
+          "how": "Sprint into a foe with clear space behind it to dash through."
         }
       ]
     }

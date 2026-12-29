@@ -94,7 +94,9 @@ public final class QuirkPerks {
     /** Honey Cure: whether today's honey keeps this sneeze away. */
     public static boolean honeyed(ServerPlayer p) {
         var d = p.getPersistentData();
-        return d.contains(HONEY_DAY) && day(p) - d.getLong(HONEY_DAY) < 1 && ExileSkills.has(p, HONEY);
+        boolean protectedNow=d.contains("exile_honey_until") ? p.level().getGameTime()<d.getLong("exile_honey_until")
+                : d.contains(HONEY_DAY) && day(p) == d.getLong(HONEY_DAY);
+        return protectedNow && ExileSkills.has(p,HONEY);
     }
 
     /** After a sneeze (OddJobs.sneezed). */
@@ -115,9 +117,9 @@ public final class QuirkPerks {
         }
         if (has(p, DOOM) && today(p, DOOM_DAY)) {
             for (LivingEntity e : p.level().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(DOOM_REACH),
-                    e -> e != p && !e.getType().is(Tags.EntityTypes.BOSSES))) {
+                    e -> e != p && e.distanceToSqr(p)<=DOOM_REACH*DOOM_REACH)) {
                 Vec3 away = e.position().subtract(p.position()).multiply(1, 0, 1);
-                if (away.lengthSqr() < 1e-4) continue;
+                if (away.lengthSqr() < 1e-4) away=look;
                 away = away.normalize();
                 e.knockback(1.5, -away.x, -away.z);
                 e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, BLIND, 3), p);
@@ -129,7 +131,7 @@ public final class QuirkPerks {
     /** Honey Cure: the honey drunk. */
     private static void onDrink(LivingEntityUseItemEvent.Finish e) {
         if (e.getEntity() instanceof ServerPlayer p && e.getItem().is(Items.HONEY_BOTTLE) && has(p, HONEY)) {
-            p.getPersistentData().putLong(HONEY_DAY, day(p));
+            p.getPersistentData().putLong("exile_honey_until",p.level().getGameTime()+24000L);
         }
     }
 

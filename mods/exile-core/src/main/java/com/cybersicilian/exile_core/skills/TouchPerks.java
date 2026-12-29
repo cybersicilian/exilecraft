@@ -30,6 +30,13 @@ public final class TouchPerks {
 
     public static void init() {
         NeoForge.EVENT_BUS.addListener(TouchPerks::onInteract);
+        ServerPerkTicks.add(e -> {
+            if(!(e.getEntity() instanceof ServerPlayer p) || !p.isVehicle())return;
+            for(var passenger:p.getPassengers())if(passenger instanceof PrimedTnt t && t.getPersistentData().getBoolean("exile_held_charge")){
+                if(!p.getMainHandItem().isEmpty() || !ExileSkills.has(p,HOT_POTATO))release(p,t,false);
+                else if(p.isShiftKeyDown()) release(p,t,true);
+            }
+        });
     }
 
     private static void onInteract(PlayerInteractEvent.EntityInteract e) {
@@ -86,12 +93,20 @@ public final class TouchPerks {
         return true;
     }
 
-    /** Hot Potato: the TNT leaves your hands along your look, burning down from where its fuse was. */
+    private static void release(ServerPlayer p,PrimedTnt tnt,boolean toss){
+        tnt.stopRiding();
+        tnt.getPersistentData().remove("exile_held_charge");
+        if(toss){
+            tnt.setPos(p.getX(),p.getEyeY()-.3,p.getZ());
+            tnt.setDeltaMovement(p.getLookAngle().scale(THROW));
+            tnt.hurtMarked=true;
+        }
+    }
+
+    /** The original entity keeps ticking its fuse, including while carried. */
     private static boolean hotPotato(ServerPlayer p, PrimedTnt tnt) {
-        if (!ExileSkills.has(p, HOT_POTATO)) return false;
-        tnt.setPos(p.getX(), p.getEyeY() - 0.3, p.getZ());
-        tnt.setDeltaMovement(p.getLookAngle().scale(THROW));
-        tnt.hurtMarked = true;
+        if (!ExileSkills.has(p, HOT_POTATO) || p.isVehicle() || tnt.isPassenger() || !tnt.startRiding(p,true))return false;
+        tnt.getPersistentData().putBoolean("exile_held_charge",true);
         p.swing(InteractionHand.MAIN_HAND, true);
         return true;
     }

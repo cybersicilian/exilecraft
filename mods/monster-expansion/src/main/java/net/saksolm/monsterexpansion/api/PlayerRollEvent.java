@@ -56,6 +56,15 @@ public abstract class PlayerRollEvent extends PlayerEvent {
         public void setIframeTicks(int iframeTicks) { this.iframeTicks = Math.max(0, iframeTicks); }
     }
 
+    /** Cancel only the attempted evasion. The underlying damage continues through the normal pipeline. */
+    public static final class Attempt extends PlayerRollEvent implements ICancellableEvent {
+        public final DamageSource source;
+        public Attempt(ServerPlayer player, DamageSource source) {
+            super(player);
+            this.source=source;
+        }
+    }
+
     /** Damage that the roll's invulnerability cancelled. */
     public static final class Evaded extends PlayerRollEvent {
         private final DamageSource source;

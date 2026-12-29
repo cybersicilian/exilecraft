@@ -91,7 +91,7 @@
           "text": "switch weapons and a stagger or daze on you ends at once",
           "level": 10,
           "needs": "",
-          "how": "Switch to another hotbar slot while staggered or dazed to throw it off at once."
+          "how": "Switch directly from one weapon to another to end a stagger or daze."
         },
         {
           "id": "change_of_hands",
@@ -123,7 +123,7 @@
           "text": "block, dodge or parry a blow and your next blow with another kind of weapon can't be blocked or dodged",
           "level": 65,
           "needs": "a shield",
-          "how": "Block a blow with your shield, then within five seconds strike with another weapon kind: no shield stops it."
+          "how": "Block, dodge or parry. Switch weapon kinds and strike within five seconds."
         },
         {
           "id": "master_at_arms",

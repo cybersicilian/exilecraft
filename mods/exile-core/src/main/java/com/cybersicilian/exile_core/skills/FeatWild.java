@@ -29,18 +29,20 @@ import net.minecraft.tags.FluidTags;
 import net.neoforged.neoforge.event.level.BlockEvent;
 
 final class FeatWild {
+    private static boolean thorns(PerkAction c, BlockPos b) {
+        return name(c.l.getBlockState(b)).matches(".*(thorn|bramble|berry_bush|cactus).*");
+    }
     static void init() {
         ServerPerkTicks.add(e -> tick((ServerPlayer) e.getEntity()));
         NeoForge.EVENT_BUS.addListener(FeatWild::hit);
         NeoForge.EVENT_BUS.addListener(FeatWild::touch);
         NeoForge.EVENT_BUS.addListener(FeatWild::grow);
         NeoForge.EVENT_BUS.addListener((LivingDropsEvent e) -> {
-            if (!(e.getEntity() instanceof Mob bird) || !FieldAnimals.bird(bird)
-                    || near(bird, ServerPlayer.class, 32).stream().noneMatch(p -> feat(p, "feather_reader")))
+            if (!(e.getEntity() instanceof Mob bird) || !FieldAnimals.bird(bird))
                 return;
             for (ItemEntity d : e.getDrops())
-                if (d.getItem().is(Items.FEATHER) && e.getEntity() instanceof Mob m && FieldAnimals.bird(m))
-                    mark(d.getItem(), "bird", kind(m));
+                if (d.getItem().is(Items.FEATHER))
+                    mark(d.getItem(), "bird", bird.getType().getDescription().getString());
         });
         act("ice_fisher", "Open ice with a tool, then stay beside the hole.",
                 c -> c.edit() && c.s.is(Blocks.ICE) && c.h.isDamageableItem(), c -> {
@@ -147,7 +149,9 @@ final class FeatWild {
                 c -> c.p.gameMode.destroyBlock(c.b));
         act("thorn_reader", "Look for a gap in thorns.", c -> c.at(".*(thorn|bramble|berry_bush|cactus).*"), c -> {
             for (BlockPos b : BlockPos.withinManhattan(c.b, 5, 1, 5))
-                if (c.l.isEmptyBlock(b) && c.l.isEmptyBlock(b.above()) && c.l.getBlockState(b.below()).isSolid())
+                if (c.l.isEmptyBlock(b) && c.l.isEmptyBlock(b.above()) && c.l.getBlockState(b.below()).isSolid()
+                        && (thorns(c, b.north()) && thorns(c, b.south())
+                                || thorns(c, b.east()) && thorns(c, b.west())))
                     return guide(c.p, b.immutable());
             return false;
         });
@@ -165,7 +169,21 @@ final class FeatWild {
         act("root_finder", "Look for roots in the soil.",
                 c
                 -> c.s.is(BlockTags.DIRT) || c.s.is(Blocks.FARMLAND),
-                c -> guide(c.p, find(c.p, 14, s -> name(s).matches(".*(carrot|potato|beetroot|tuber|root).*"))));
+                c -> {
+                    for (var b : BlockPos.withinManhattan(c.b, 8, 4, 8)) {
+                        if (!c.l.hasChunkAt(b)) continue;
+                        var s = c.l.getBlockState(b);
+                        if (s.is(Blocks.ROOTED_DIRT)) return guide(c.p, b.immutable());
+                        if (s.getBlock() instanceof CropBlock crop && crop.isMaxAge(s)
+                                && (s.is(Blocks.CARROTS) || s.is(Blocks.POTATOES) || s.is(Blocks.BEETROOTS))
+                                && c.l.getBlockState(b.below()).is(Blocks.FARMLAND))
+                            return guide(c.p, b.below());
+                        if (c.l.getBlockState(b.above()).is(BlockTags.DIRT)
+                                && name(s).matches(".*(tuber|root|roots|potato|carrot)$"))
+                            return guide(c.p, b.immutable());
+                    }
+                    return false;
+                });
         act("berry_stain", "Stain your fingers with berries.", c -> c.h.is(Items.SWEET_BERRIES), c -> {
             c.h.shrink(1);
             start(c.p, "stain", 2400);

@@ -51,6 +51,9 @@ public final class DitchBlock extends Block {
 
     @Override
     protected BlockState updateShape(BlockState state, Direction dir, BlockState neighbour, LevelAccessor level, BlockPos pos, BlockPos from) {
+        if (dir == Direction.UP && level instanceof ServerLevel server
+                && com.cybersicilian.exile_core.skills.FieldMarks.markedAt(server, pos.above(), "sluice"))
+            Ditches.refreshRun(server, pos);
         if (!level.isClientSide() && dir.getAxis().isHorizontal()) level.scheduleTick(pos, this, SETTLE);
         return state;
     }
