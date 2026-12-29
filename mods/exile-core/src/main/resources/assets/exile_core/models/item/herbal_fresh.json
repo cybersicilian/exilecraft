@@ -1,3 +1,7 @@
 {
-  "parent": "exile_core:item/copperleaf"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "exile_core:item/herbal_fresh",
+    "layer1": "exile_core:item/herbal_fresh_trim"
+  }
 }

@@ -1,3 +1,7 @@
 {
-  "parent": "exile_core:item/herb_tea"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "exile_core:item/herbal_tea",
+    "layer1": "exile_core:item/herbal_tea_trim"
+  }
 }

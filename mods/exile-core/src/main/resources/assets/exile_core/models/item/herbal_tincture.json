@@ -1,3 +1,7 @@
 {
-  "parent": "exile_core:item/steam_toad_oil"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "exile_core:item/herbal_tincture",
+    "layer1": "exile_core:item/herbal_tincture_trim"
+  }
 }

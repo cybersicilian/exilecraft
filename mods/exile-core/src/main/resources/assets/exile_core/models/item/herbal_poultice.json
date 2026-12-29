@@ -1,3 +1,7 @@
 {
-  "parent": "exile_core:item/bandage"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "exile_core:item/herbal_poultice",
+    "layer1": "exile_core:item/herbal_poultice_trim"
+  }
 }

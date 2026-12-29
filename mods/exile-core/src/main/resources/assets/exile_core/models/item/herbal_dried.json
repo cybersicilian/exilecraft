@@ -1,3 +1,7 @@
 {
-  "parent": "exile_core:item/dried_herbs"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "exile_core:item/herbal_dried",
+    "layer1": "exile_core:item/herbal_dried_trim"
+  }
 }
