@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 16:23 MST, by codex-mcp-client: All 67 material decisions approved. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 16:26 MST, by codex-mcp-client: Verified all 250 large recipe pairs and 99 fitting bindings (#700). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,7 +64,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-**2026-12-29 · [Crafting Grid Progression #700](docs/progression/design-calls-big-grids.md#machinery-and-assemblies)** · 140 recipes for 138 items now span 4, 5 or 6 cells. All 250 hand and powered pairs match. The three bench upgrades still fit the preceding grids. The next combined play check belongs to [#3798](https://github.com/cybersicilian/exilecraft/issues/3798).
+**2026-12-29 · [Crafting Grid Progression #700](docs/progression/design-calls-big-grids.md#machinery-and-assemblies)** · 140 recipes for 138 items now use the larger grids. All 250 hand and powered pairs, three bench upgrades and 99 fitting bindings passed. Put specific Ledger rows after defaults so the RBMK Console keeps its station. Combined play is with [#3798](https://github.com/cybersicilian/exilecraft/issues/3798).
 
 **2026-12-29 · Hand Tools and Shared Stock [#3830](https://github.com/cybersicilian/exilecraft/issues/3830)** · A hand saw cuts pegs, a file shapes rods and screws, and cutters make wire. The vise is optional. Casting and machines share stock across mods. The Ledger adds 47 optional steps with unchanged act gates. Source checks only. Combined pack checks remain with #3798.
 
@@ -531,6 +531,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 16:26 MST** · codex-mcp-client · `h-657f00` — Verified all 250 large recipe pairs and 99 fitting bindings (#700). **Next:** Combined in-game play check with #3798.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-29 16:23 MST** · codex-mcp-client · `h-82930e` — All 67 material decisions approved. **Next:** Verify the two labels and ten recipes in paired play under #3798.
 <!-- /composite:deltas -->

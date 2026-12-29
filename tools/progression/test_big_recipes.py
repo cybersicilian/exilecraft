@@ -10,6 +10,7 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "multiblocks"))
 import big_recipes as grids
+import build
 import gtnh
 import installation_stock
 import recipe_rules
@@ -31,6 +32,20 @@ class LargeRecipes(unittest.TestCase):
                 recipe = read(stations / (name + ".json"))
                 self.assertEqual(grids.ring_of(recipe["pattern"]), n)
                 self.assertNotIn("exile_core:station/" + name, self.specs)
+
+    def test_effective_stations_after_ledger_defaults(self):
+        targets = grids.ledger_targets(self.specs.values())
+        rows = grids.offline_rows(build.read_rows()[0], targets)
+        for item, (station, _) in targets.items():
+            with self.subTest(item=item):
+                self.assertEqual(rows[item]["station"], station)
+
+        # An exact row can lose its station even when both rows agree on the act and skill.
+        item = "hbm:rbmk_console"
+        column = {"item": "hbm:rbmk_*", "station": ""}
+        console = {"item": item, "station": grids.STATIONS[6]}
+        self.assertIs(grids.offline_rows([console, column], {item})[item], column)
+        self.assertIs(grids.offline_rows([column, console], {item})[item], console)
 
     def test_paired_costs_after_fitting(self):
         plans = {rid: plan for plan in installation_stock.fittings() for rid in plan.get("recipes", {})}

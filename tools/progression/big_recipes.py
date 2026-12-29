@@ -288,17 +288,23 @@ def alternate_error(r, primary):
     return None
 
 
+def offline_rows(rows, targets):
+    """Apply the Ledger's last-match rule to known outputs, including globs. Tags need the full index."""
+    ids = {}
+    for item in targets:
+        ids.setdefault(item.split(":")[0], set()).add(item)
+    index = {"ids": ids, "tags": {}}
+    return {item: row for row in rows for item in build.expand(row["item"], index) if item in targets}
+
+
 def check(specs, idxdir):
-    """Without a content index (CI) only what needs none is checked: shapes, rings against the ledger's exact rows,
-    the recipe rules, the written files and the ledger rows."""
+    """Without a content index (CI), check shapes, effective Ledger stations, rules and written files."""
     import world
     have = os.path.isdir(idxdir)
     if have:
         w = world.load(idxdir)
     else:
-        last = {}
-        for row in build.read_rows()[0]:
-            last[row["item"]] = row
+        last = offline_rows(build.read_rows()[0], {r["item"] for r in specs if r.get("item")})
         w = world.SimpleNamespace(items=set(), last=last, recipes={})
         print(f"NOTE no content index at {idxdir}: item, ingredient and jar recipe checks skipped")
     rules = recipe_rules.load()
@@ -389,6 +395,9 @@ def check(specs, idxdir):
         n, want = ring_of(pat), ring_for_act(act)
         if n != want:
             errors.append(f"{where}: ring {n}, but Act {act} wants ring {want}")
+        if n in STATIONS and row.get("station") != STATIONS[n]:
+            errors.append(f"{where}: effective Ledger row {row['_family']}.csv:{row['_line']} ({row['item']}) "
+                          f"must use {STATIONS[n]}. Place the exact row after any matching defaults.")
         over = build_override(r)
         if rules.removes(r["id"], over):
             errors.append(f"{where}: the recipe rules remove {r['id']}: write it under a new id")
