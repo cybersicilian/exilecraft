@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 01:37 MST, by codex-mcp-client: #3798 Local trade and gesture cues 76798cafe5. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 01:55 MST, by codex-mcp-client: #3804 Food HUD and Meals 768284f62b accepted by .9 source check. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-29 · Food #3804** · 768284f62b Alt+Ledger opens Meals. HUD v2 needs paired Core in .9. 36 tests passed.
+
 **2026-12-29 · [Worldgen](docs/worldgen.md#bridges) #3798 #3497** · Intact spans, protected frames and living trees. Verify new banks, cave growth and redwoods in .9.
 
 **2026-12-29 · [Party #3801](https://github.com/cybersicilian/exilecraft/issues/3801)** · Company Ledger invites, party trade and nearby charted places. Targeted Java 21 and offline checks passed. Exo h-4c808a retains the source checkout pending reconciliation and paired play.
@@ -119,6 +121,8 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 [28 December checks for towns, quest marks, bladder, meadow art, households, Veil, Ponder and crafting](docs/handoff/checks-2026-12-28-towns.md)
 
 ## Triage
+
+- Human, S, #3804 — Check the last calorie, XP and Alt+J on paired .9.
 
 - Human, S, #3800 — Check the Towns spread and both shortcuts in .9.
 
@@ -236,6 +240,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3804](https://github.com/cybersicilian/exilecraft/issues/3804) · Food HUD, Meals and hover checks for #3798.
 
 - [#3800](https://github.com/cybersicilian/exilecraft/issues/3800) · Two readers, court heat, desk and law in paired .9 play.
 
@@ -440,6 +446,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md) · [17:06–18:01 MST](docs/handoff/deltas-2026-12-28-evening.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 01:55 MST** · codex-mcp-client · `main` `0677e1b`→`91397e4` (25 commits) · `h-5895a4` — #3804 Food HUD and Meals 768284f62b accepted by .9 source check. **Next:** Check Alt+Ledger, low and empty on paired .9. **Decided:** Use reserve for HUD v2 so the last calorie stays visible. **Issues:** opened #3804.
 - **2026-12-29 01:37 MST** · codex-mcp-client · `h-d7b080` — #3798 Local trade and gesture cues 76798cafe5. **Next:** Check bare counter, signals and haggle tiles on .9.
 - **2026-12-29 00:49 MST** · codex-mcp-client · `h-8b1741` — #3799 Party flags, 15s pings, Navigation accuracy. **Next:** Check privacy, expiry and accuracy on paired .9 under #3799.
 <!-- /composite:deltas -->
