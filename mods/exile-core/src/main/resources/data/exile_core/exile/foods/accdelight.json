@@ -73,7 +73,8 @@
     "fat": 1,
     "vitamins": 0,
     "tier": "campfire",
-    "group": "cooked"
+    "group": "cooked",
+    "variety": "forlorn_fire"
   },
   "accdelight:vesper_strips": {
     "calories": 110,
@@ -92,7 +93,8 @@
     "fat": 1,
     "vitamins": 0,
     "tier": "campfire",
-    "group": "cooked"
+    "group": "cooked",
+    "variety": "forlorn_fire"
   },
   "accdelight:radgill_fillet": {
     "calories": 110,
@@ -235,7 +237,8 @@
     "vitamins": 11,
     "tier": "complex",
     "group": "cooked",
-    "table_effect": "stone_brow"
+    "table_effect": "stone_brow",
+    "variety": "primordial_roast"
   },
   "accdelight:tremor_roast": {
     "calories": 280,
@@ -245,7 +248,8 @@
     "vitamins": 9,
     "tier": "complex",
     "group": "cooked",
-    "table_effect": "stone_brow"
+    "table_effect": "stone_brow",
+    "variety": "primordial_roast"
   },
   "accdelight:trilocaris_boil": {
     "calories": 340,

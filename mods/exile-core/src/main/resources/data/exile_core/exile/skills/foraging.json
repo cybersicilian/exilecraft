@@ -148,10 +148,10 @@
         {
           "id": "terrarium",
           "name": "Terrarium",
-          "text": "a planted terrarium keeps several critters alive together, as decor",
+          "text": "study living critters in a terrarium room",
           "level": 40,
-          "needs": "a planted terrarium",
-          "how": "Plant a terrarium and put several critters in it as decor."
+          "needs": "a live critter on display in a terrarium room",
+          "how": "Crouch and use a live display with both hands empty. Each species earns one study and Foraging experience."
         },
         {
           "id": "glowkeeper",
@@ -164,10 +164,10 @@
         {
           "id": "collector",
           "name": "Collector",
-          "text": "a biome's full set of critters on display counts as a museum exhibit",
+          "text": "four insect species in a specimen case make a museum exhibit",
           "level": 90,
-          "needs": "a display",
-          "how": "Display a biome's full set of critters to make a museum exhibit."
+          "needs": "four insect species in one specimen case",
+          "how": "Use a specimen case with an empty hand. Pin four different species to earn exhibit credit. Colours of one species count together."
         }
       ]
     },

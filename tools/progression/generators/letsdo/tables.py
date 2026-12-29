@@ -29,6 +29,9 @@ def known(core, sub):
 
 def food_row(iid, name, cooked, raw):
     n = (iid + " " + name).lower()
+    if iid.startswith("beachparty:") and iid.endswith("_cocktail"):
+        return dict(calories=150, carbs=6, protein=0, fat=0, vitamins=3, tier="cooked", group="preserved",
+                    variety="palm_cocktail")
     if any(w in n for w in DRINK):
         return dict(calories=150, carbs=6, protein=0, fat=0, vitamins=3, tier="cooked", group="preserved")
     if raw:

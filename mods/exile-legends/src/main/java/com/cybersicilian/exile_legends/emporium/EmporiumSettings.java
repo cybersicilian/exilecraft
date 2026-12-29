@@ -56,21 +56,25 @@ public final class EmporiumSettings extends SimpleJsonResourceReloadListener {
         Settings s = Settings.DEFAULT;
         Tables t = Tables.EMPTY;
         List<PoolItem> p = new ArrayList<>();
+        List<String> excluded = new ArrayList<>();
         for (Map.Entry<ResourceLocation, JsonElement> f : files.entrySet()) {
             JsonObject o = f.getValue().getAsJsonObject();
             switch (f.getKey().getPath()) {
                 case "settings" -> s = settings(o);
-                case "oddments" -> t = tables(o);
+                case "oddments" -> {
+                    t = tables(o);
+                    if (o.has("exclude")) excluded.addAll(strings(o.getAsJsonArray("exclude")));
+                }
                 case "pool" -> o.entrySet().forEach(e -> p.add(new PoolItem(e.getKey(), e.getValue().getAsInt())));
                 default -> { }
             }
         }
         settings = s;
         tables = t;
-        pool = List.copyOf(p);
+        pool = Oddments.stock(p, excluded);
         firstActs = p.stream().collect(java.util.stream.Collectors.toUnmodifiableMap(
                 PoolItem::id, PoolItem::act, Math::min));
-        ExileLegends.LOG.info("Emporium: {} oddments in the pool, {} quirk names", p.size(), t.names().size());
+        ExileLegends.LOG.info("Emporium: {} oddments in the pool, {} quirk names", pool.size(), t.names().size());
     }
 
     private static Settings settings(JsonObject o) {

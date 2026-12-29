@@ -27,7 +27,7 @@ final class CropEvents {
     private CropEvents() {}
 
     static void init() {
-        NeoForge.EVENT_BUS.addListener(CropEvents::onPlace);
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, CropEvents::onPlace);
         NeoForge.EVENT_BUS.addListener(CropEvents::onBreak);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOW, CropEvents::onGrowPre);
         NeoForge.EVENT_BUS.addListener(CropEvents::onGrowPost);
@@ -44,7 +44,12 @@ final class CropEvents {
                 return PinnedPackets.draw(level, pos, seed);   // a hired farmhand replants from a pin (#2713)
             }
 
+            @Override public boolean plantPinned(ServerLevel level, BlockPos pos, BlockState young, Item seed) {
+                return PinnedPackets.plantPinned(level, pos, young, seed);
+            }
+
             @Override public void planted(ServerLevel level, BlockPos pos, BlockState state, ItemStack seed) {
+                PinnedPackets.placed(level, pos);
                 CropGenetics.planted(level, pos, state, seed);
             }
         });
@@ -62,6 +67,9 @@ final class CropEvents {
     static void onPlace(BlockEvent.EntityPlaceEvent e) {
         if (!(e.getLevel() instanceof ServerLevel level)) return;
         BlockState state = e.getPlacedBlock();
+        // RightClickHarvest checks permission on the standing crop. The held seed did not plant it.
+        if (e.isCanceled() || e.getBlockSnapshot().getState() == state) return;
+        PinnedPackets.placed(level, e.getPos());
         if (!CropGenetics.bred(level, state)) {
             PlantedGenes.remove(level, e.getPos());
             return;
@@ -81,9 +89,11 @@ final class CropEvents {
     static void onBreak(BlockEvent.BreakEvent e) {
         if (!(e.getLevel() instanceof ServerLevel level) || !CropGenetics.bred(level, e.getState())) return;
         BlockPos pos = e.getPos().immutable();
-        level.getServer().execute(() -> {
+        // execute() runs inline on the server thread, before either the drops or the replant.
+        var server = level.getServer();
+        server.tell(new net.minecraft.server.TickTask(server.getTickCount(), () -> {
             if (!CropGenetics.bred(level, level.getBlockState(pos))) PlantedGenes.remove(level, pos);
-        });
+        }));
     }
 
     /** A slow crop (growth below 1) skips that share of its growth chances. Core's own refusals come first. */
@@ -99,8 +109,10 @@ final class CropEvents {
         BlockState now = e.getState();
         if (!(now.getBlock() instanceof CropBlock crop) || crop.isMaxAge(now)) return;
         double g = growth(level, e.getPos(), now);
-        if (g > 1 && level.random.nextDouble() < g - 1)
-            level.setBlock(e.getPos(), crop.getStateForAge(crop.getAge(now) + 1), Block.UPDATE_CLIENTS);
+        if (g > 1 && level.random.nextDouble() < g - 1 && level.getBlockState(e.getPos()) == now
+                && level.setBlock(e.getPos(), crop.getStateForAge(crop.getAge(now) + 1), Block.UPDATE_CLIENTS)) {
+            com.cybersicilian.exile_core.world.FieldWater.grew(level, e.getPos(), now);
+        }
     }
 
     static double growth(ServerLevel level, BlockPos pos, BlockState state) {

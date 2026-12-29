@@ -68,10 +68,10 @@
         {
           "id": "jerky",
           "name": "Jerky",
-          "text": "meat you smoke weighs almost nothing in your pack",
+          "text": "finish smoked meat as jerky to keep it five times as long",
           "level": 25,
-          "needs": "a smoker",
-          "how": "Smoke meat to make jerky that weighs almost nothing in your pack."
+          "needs": "smoked meat and a smoking station",
+          "how": "Crouch and use smoked meat on a working smoking station to finish it as jerky."
         },
         {
           "id": "waxed_rind",

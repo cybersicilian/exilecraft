@@ -5,7 +5,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
@@ -22,13 +21,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Pseudo
 @Mixin(targets = "com.github.alexmodguy.alexscaves.server.block.DinosaurChopBlock")
 abstract class DinosaurChopBiteMixin {
-    private static final int BITES = 4;   // its BITES property runs 0 to 3, and the fourth bite leaves a bone
-
     @Inject(method = "eat", at = @At("RETURN"), require = 0)
     private void exile$bite(LevelAccessor level, BlockPos pos, BlockState state, Player player,
                             CallbackInfoReturnable<InteractionResult> cir) {
         if (player instanceof ServerPlayer sp && cir.getReturnValue().consumesAction()) {
-            FoodBites.bite(sp, new ItemStack(state.getBlock()), BITES);
+            FoodBites.bite(sp, state);
         }
     }
 }

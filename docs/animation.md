@@ -56,9 +56,12 @@ Blockbench rig export takes the look kit's species bodies.
 - **Third person (Moves)** is a client mod and sends nothing either. Each client poses every player it can see, with
   its own packs, from what the game already shares: the held item, swinging, using an item (eating, drinking, a bow
   drawn), sneaking, swimming, riding. The pack ships Moves and Exile Core to everyone, so all players see each
-  other's held-item clips (our `items` entries: Tinkers mining, flask swigs) and Better Combat attacks mapped in
-  `better_combat.animations`. Moves' own `attack` list and hurt clips play on your own player only; emotes are
-  never sent.
+  other's held-item clips. Better Combat supplies the third-person swing, including the attack's
+  handedness, wind-up and recovery. Punchy! animates the local first-person grip.
+- **Combat takes priority over work.** On player join, `CombatPose` exposes Better Combat's existing attack
+  layer under `bettercombat:attack` when that key is free. playerAnimator still ticks one layer at priority
+  2000. A live attack, an Exile technique, blocking or drawing a ranged weapon cancels that player's station
+  stroke. A new stroke needs a fresh beat. Entity IDs reused after a respawn carry no pose across.
 - **`Moves.moment`, `condition` and `play` are local.** They animate your own first-person hands; other players
   never see them, and Moves (third person) cannot hear them. A beat others must see (a forge strike, a ladle stir)
   has to show as shared state (a swing, item use, a pose) or come from a server packet to watchers.
@@ -157,24 +160,35 @@ most, so every species' rig bends them alike). Moment = one beat; held = a condi
 | `gun_jam` | moment | the misfire click (`block.dispenser.fail`) at you with a gun in hand (GunWear, Percussion Lock) | jam clip + kick | none (local) |
 | `bow_nock`, `bow_draw`, `bow_loose` | moment, held, moment | bow use starts, holds, ends at power ≥ 0.1 (`CombatMoves`) | nock, draw, loose | `useitem` on the bow: `bow_draw` |
 | `crossbow_crank`, `crossbow_latch`, `crossbow_loose` | held, moment, moment | crossbow charging, charged, shot on click | crank, latch, loose | `crossbow`: `crossbow_crank` |
-| `throw_windup`, `throw_release` | held, moment | trident cocked, thrown at ≥ 10 ticks | cock, release | `trident`: `throw_windup` |
+| `throw_windup`, `throw_release` | held, moment | trident at ≥ 10 ticks or javelin at ≥ 11 ticks | cock, release | `trident`: `throw_windup` |
 | `throw_flick` | moment | a throwable used (snowball, egg, pearl, splash potions, wind charge) | flick | `throwable` |
 | `shield_brace`, `shield_raised`, `shield_jolt` | moment, held, moment | shield raised, held, a blocked blow's clang | brace, hold, jolt | `shield_pose`: `shield_raised` |
 | `spell_windup`, `spell_charge`, `spell_channel`, `spell_release` | moment, held, held, moment | Iron's client cast state: start, long cast, continuous cast, end (`IronsCastMoves`); `spell_cast` holds the whole cast | gather, charge, channel, push | Iron's own cast poses |
 | `technique_windup` | moment | an Exile technique starts on you (`TechniqueClient`) | weight shift | the technique's own playerAnimator clip |
 | `werewolf_transform`, `werewolf_form`, `werewolf_revert` | moment, held, moment | Werewolves' form read by name (`AfflictionMoves`) | turn, hunch, turn back | Werewolves' own model |
 | `howl`, `feed_bite`, `feeding` | moment, moment, held | the howl and bite sounds; Vampirism's feed progress read by name | howl, bite, feed | none (local) |
-| Better Combat attacks | Moves `better_combat` | Better Combat's `one_handed_slash_horizontal_right/left`, `one_handed_stab`, `two_handed_slash_vertical_right`, `one_handed_slam` | lane 1's `melee_combo` | `melee_slash_right/left`, `melee_stab`, `melee_overhead`, each with a wind-up |
+| Better Combat attacks | Timed attack | Native animation | Punchy! blade combo | Better Combat through playerAnimator |
 
-Files: `assets/punchy/compat/exile_combat.json` (first-person clips, `triggerable` on `on` and held by `when`),
-`assets/exile/punchy_rules/combat.json` (camera kicks), `assets/punchy_moves/compat/exile_combat.json` (held items) and
-`exile_combat_melee.json` (Better Combat, its own file so a format error drops only it). Code: `combat/client/CombatMoves`
-(vanilla ranged, shields, aim sway; starts the rest), `compat/guns/client/NtglMoves`, `compat/client/IronsCastMoves`,
-`compat/client/AfflictionMoves`, and two helpers any lane can use: `anim/HeldCondition` (a condition sent only on
-change) and `anim/client/SoundMoves` (a sound at the local player fires a moment). Unverified until Ian's build and a
-look in game: the first-person `hold`/`when` keys and camera-kick fields (wiki shows them only in part), Moves' action
-names `pose`, `useitem`, `throwable`, and the Better Combat ids. The "Better Combat pack attacks" setting (Automatic,
-On, Off, F7 Features) has no documented config file, so the pack leaves it at Automatic, which takes our block.
+`assets/punchy/compat/exile_combat.json` binds first-person clips. `assets/exile/punchy_rules/combat.json`
+defines camera kicks. `assets/punchy_moves/compat/exile_combat.json` binds held items.
+`exile_combat_melee.json` declares the format only. The older replacement clips remain available for
+resource packs. The pack leaves the player's F7 choices alone.
+
+For Tinkers, the third-person held clips use the pack's `use_item` action. Keep the war pick's mining
+and crossbow actions together. When adding a launcher, follow the modifiable ranged tags through
+artefacts and spoils and check both compat files. Ordinary bows use native charge for Hold Breath and
+Deadeye and native velocity for the Arc Shot estimate. A full draw starts Barrage's ten-tick clock.
+The bow handles ammunition and wear on every release. Delegated bows and ballistas keep their own release.
+
+Check a slow and a fast longbow with and without Draw. Compare the reticle and sway at full draw, then
+hold for twenty ticks with one arrow. Confirm one paid shot, no second shot and no free shot on release.
+Try a repeater in the offhand, then interrupt a reload by changing slots. Try a war pick on stone and
+on a target. Confirm that Whirling never flashes a throw and that a shield raises once.
+
+Check a cleaver, dagger, spear and empty hand on the acting client and a second client. Start at a workbench,
+switch to an attack mid-stroke, feint, then start a new stroke. Confirm one visible contact per hit, the
+same hand on both clients, no returning work stroke and no lost held tool. Repeat with a technique and after
+respawn. Test with the installed animation pack enabled and disabled.
 
 ## Lane 4: moving and living (written unbuilt, 2026-12-09, #2886)
 

@@ -52,7 +52,7 @@ Configs (only changed keys, each with its reason):
 
 - `pack/config/create-server.toml`: `[logistics] seatHostileMobs = false` (world generation's `[fluids]` key kept).
 - `pack/config/create_power_loader-server.toml`: every mode of both loaders off (`enableStatic`, `enableContraption`, `enableTrain`, `enableStation`), #72.
-- `pack/config/create_mobile_packages-server.toml`: `beeMaxDistance = 256`.
+- `pack/config/create_mobile_packages-server.toml`: `beeMaxDistance = 256` and `beeSpeed = 6`. Keep `portToPort` on and `allowRoboBeeSpawnPackageTransport` off so the sending port checks the range.
 - `pack/config/petrolsparts-server.toml`: `superHeatedMinSpeedDifference = 1024` (belt and braces: the friction heater itself is cut, rule 2, #432).
 - `pack/config/petrolsparts-common.toml`: `pneumaticTube = false`.
 - `pack/config/createcobblestone-common.toml`: basalt, limestone and scoria generators off (cobble and stone stay).
@@ -121,8 +121,9 @@ Building pays for all 20 namespaces now.
   unified nugget (Create's are compat-only for mods not in the pack); confirm `#c:ingots/bronze` and
   `#c:ingots/steel` unify (`oritech:biosteel_ingot` is in `c:ingots/steel`); the brass ratio is now 2:1 here; TFMG's
   limesand lost Ultimate Factory's limestone-crushing recipe; raw rubber for belts.
-- **world generation:** asurine, crimsite, ochrum and veridium have no source with the Overworld striated layers off
-  (see design call 5).
+- **Metal-bearing stone** comes from the superheated Hydraulic Press even with the Overworld striated layers off.
+  Each pair consumes two stone inputs, 500 mB lava and 100 mB milkshake. The four pairings are in the Create ledger.
+  A Mechanical Generator alone can supply neither the lava nor the milkshake.
 - **gear:** Tinkers modifiers to carry Create's ideas: kinetic readout (goggles), Respiration and Depth Strider on
   Tinkers armor (diving gear), Reach (extendo grip); a dagger for the cut knives.
 - **decor:** keep Every Compat's Create module (windows for every wood); Create Wooden Sails and Things and Misc both

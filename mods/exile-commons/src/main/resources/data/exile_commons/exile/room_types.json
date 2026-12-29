@@ -560,21 +560,20 @@
     ]
   },
   "smokehouse": {
-    "act": 0,
+    "act": 1,
     "group": "craft",
     "bonus": 3.0,
     "requires": [
       {
         "need": "smoker",
         "work": [
-          "smoker",
           "smoking_station"
         ]
       }
     ],
     "forbids": {
       "furniture": {
-        "stove": 1,
+        "stove": 2,
         "bed": 1
       },
       "work": [
@@ -584,7 +583,7 @@
     },
     "weights": {
       "work": {
-        "smoker": 5.0
+        "smoking_station": 5.0
       },
       "furniture": {
         "food_storage": 0.5

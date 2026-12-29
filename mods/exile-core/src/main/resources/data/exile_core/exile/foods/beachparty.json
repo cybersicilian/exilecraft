@@ -6,7 +6,8 @@
     "fat": 2,
     "vitamins": 2,
     "tier": "cooked",
-    "group": "preserved"
+    "group": "preserved",
+    "variety": "palm_cocktail"
   },
   "beachparty:coconut_cocktail": {
     "calories": 170,
@@ -15,7 +16,8 @@
     "fat": 3,
     "vitamins": 4,
     "tier": "cooked",
-    "group": "preserved"
+    "group": "preserved",
+    "variety": "palm_cocktail"
   },
   "beachparty:cooked_mussel_meat": {
     "calories": 200,
@@ -33,7 +35,8 @@
     "fat": 0,
     "vitamins": 3,
     "tier": "cooked",
-    "group": "preserved"
+    "group": "preserved",
+    "variety": "palm_cocktail"
   },
   "beachparty:melon_cocktail": {
     "calories": 140,
@@ -42,7 +45,8 @@
     "fat": 0,
     "vitamins": 5,
     "tier": "cooked",
-    "group": "preserved"
+    "group": "preserved",
+    "variety": "palm_cocktail"
   },
   "beachparty:pumpkin_cocktail": {
     "calories": 160,
@@ -51,7 +55,8 @@
     "fat": 1,
     "vitamins": 4,
     "tier": "cooked",
-    "group": "preserved"
+    "group": "preserved",
+    "variety": "palm_cocktail"
   },
   "beachparty:raw_mussel_meat": {
     "calories": 120,
@@ -70,6 +75,7 @@
     "fat": 0,
     "vitamins": 5,
     "tier": "cooked",
-    "group": "preserved"
+    "group": "preserved",
+    "variety": "palm_cocktail"
   }
 }

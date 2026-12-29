@@ -3,7 +3,12 @@ package com.cybersicilian.exile_tinkers.vise;
 import com.cybersicilian.exile_tinkers.ExileTinkers;
 import com.cybersicilian.exile_tinkers.assembly.Plan;
 import com.cybersicilian.exile_tinkers.assembly.ToolPlans;
+import com.cybersicilian.exile_tinkers.look.Looks;
+import com.cybersicilian.exile_tinkers.prefab.LegendaryLoot;
+import com.cybersicilian.exile_tinkers.prefab.LentItem;
+import com.mojang.authlib.GameProfile;
 import java.util.List;
+import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -16,6 +21,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.WritableBookContent;
+import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -111,6 +117,45 @@ public final class StationWorkGameTest {
         helper.assertTrue(plans.stream().anyMatch(p -> p.output() == item("plate_chestplate") && !p.build().isEmpty()),
                 "copper plating and maille make a plate chestplate on a bench: " + plans);
         helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void repairingLegendaryGearKeepsItsGradeAndIdentity(GameTestHelper helper) {
+        var smith = new FakePlayer(helper.getLevel(), new GameProfile(UUID.randomUUID(), "repair_test"));
+        BlockPos at = new BlockPos(1, 1, 1);
+        helper.setBlock(at, Vise.VISE.get());
+        ViseBlockEntity vise = (ViseBlockEntity) helper.getBlockEntity(at);
+        ItemStack helm = mend(helper, smith, vise, "divine_helmet", "aegis", List.of(material("iron"), material("iron")));
+        helper.assertTrue(ResourceLocation.parse("immersive_armors:divine").equals(Looks.of(helm)), "lost divine look");
+        ItemStack sword = mend(helper, smith, vise, "solaris", "celestial_solaris",
+                List.of(material("iron"), material("wood"), material("wood")));
+        helper.assertTrue(sword.getItem() instanceof LentItem, "lost the lent weapon");
+        BuiltInRegistries.ITEM.getOptional(ResourceLocation.parse("celestisynth:solaris")).ifPresent(source ->
+                helper.assertTrue(((LentItem) sword.getItem()).source() == source, "lost Solaris skill source"));
+        mend(helper, smith, vise, "frostbound", "celestial_frostbound",
+                List.of(material("iron"), material("wood"), material("wood"), material("wood")));
+        helper.succeed();
+    }
+
+    private static ItemStack mend(GameTestHelper helper, ServerPlayer smith, ViseBlockEntity vise, String name,
+            String trait, List<MaterialVariant> materials) {
+        Item base = BuiltInRegistries.ITEM.get(ExileTinkers.id(name));
+        ItemStack built = ToolBuildHandler.buildItemFromMaterials((IModifiable) base, new MaterialNBT(materials));
+        ToolStack worn = ToolStack.from(LegendaryLoot.grade(built, helper.getLevel().random));
+        ModifierId grade = worn.getModifiers().getModifiers().stream().map(m -> m.getId())
+                .filter(id -> id.getPath().startsWith("quality_")).findFirst().orElseThrow();
+        worn.setDamage(worn.getCurrentDurability() / 2);
+        int damage = worn.getDamage();
+        helper.assertTrue(vise.clamp(smith, worn.createStack()), "cannot clamp " + name);
+        helper.assertTrue(vise.lay(smith, part("repair_kit", "iron")), "cannot lay repair kit on " + name);
+        helper.assertTrue(vise.strike(smith), "cannot repair " + name);
+        ItemStack result = vise.unclamp(smith);
+        helper.assertTrue(result.is(base), "repair replaced " + name);
+        ToolStack fixed = ToolStack.from(result);
+        helper.assertTrue(fixed.getDamage() < damage, "no repair on " + name);
+        helper.assertTrue(fixed.getModifierLevel(grade) == 1, "lost grade on " + name);
+        helper.assertTrue(fixed.getModifierLevel(new ModifierId(ExileTinkers.id(trait))) == 1, "lost " + trait);
+        return result;
     }
 
     private static Item item(String path) {

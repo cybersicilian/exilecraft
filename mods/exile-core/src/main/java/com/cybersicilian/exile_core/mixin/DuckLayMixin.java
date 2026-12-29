@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.mixin;
 
+import com.cybersicilian.exile_core.food.husbandry.EggClock;
 import com.cybersicilian.exile_core.food.husbandry.Livestock;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.TamableAnimal;
@@ -18,10 +19,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  */
 @Pseudo
 @Mixin(targets = "tech.thatgravyboat.duckling.common.entity.DuckEntity")
-abstract class DuckLayMixin extends TamableAnimal {
+abstract class DuckLayMixin extends TamableAnimal implements EggClock {
     private DuckLayMixin(EntityType<? extends TamableAnimal> type, Level level) { super(type, level); }
 
     @Shadow public int eggLayTime;
+
+    @Override public int exile$ticksToEgg() { return eggLayTime; }
+    @Override public void exile$ticksToEgg(int ticks) { eggLayTime = ticks; }
 
     @Inject(method = "aiStep", cancellable = true, require = 0, at = @At(value = "INVOKE",
             target = "Ltech/thatgravyboat/duckling/common/entity/DuckEntity;playSound(Lnet/minecraft/sounds/SoundEvent;FF)V"))

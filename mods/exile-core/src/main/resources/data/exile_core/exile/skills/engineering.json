@@ -60,18 +60,18 @@
         {
           "id": "shear_pin",
           "name": "Shear Pin",
-          "text": "a machine you fit with a shear pin stops when overloaded instead of breaking",
+          "text": "check how much more load a running line can carry",
           "level": 5,
-          "needs": "a shear pin fitted to the machine",
-          "how": "Fit a shear pin to a machine; it stops when overloaded."
+          "needs": "a placed Shear Pin and two empty hands",
+          "how": "Crouch and use the pin to read the remaining stress capacity. Cut a Shaft on a Mechanical Saw for a spare. The pin breaks under overload."
         },
         {
           "id": "freewheel",
           "name": "Freewheel",
-          "text": "a machine you fit with a freewheel coasts on after its power stops and finishes the piece in hand",
+          "text": "check whether a Freewheel Clutch is passing rotation",
           "level": 10,
-          "needs": "a freewheel fitted to the machine",
-          "how": "Fit a freewheel to a machine; it coasts on after power stops."
+          "needs": "a placed Freewheel Clutch and two empty hands",
+          "how": "Crouch and use the clutch to check its speed or see why it stopped. It transmits rotation in one direction."
         },
         {
           "id": "hand_crank",
@@ -122,10 +122,10 @@
         {
           "id": "test_lamp",
           "name": "Test Lamp",
-          "text": "touch a test lamp to a line and its glow shows whether it's live, and how strongly",
+          "text": "test a power wire with a light bulb",
           "level": 5,
-          "needs": "a test lamp in hand",
-          "how": "Touch a test lamp to a wire to read its glow: how full the batteries feeding that line are, and whether it is live."
+          "needs": "a Light Bulb and a power wire",
+          "how": "Sneak and use the bulb on a power wire. Sparks show stored charge. Smoke means the line is empty or switched off."
         },
         {
           "id": "fuse_box",
@@ -133,7 +133,7 @@
           "text": "a breaker you set down throws itself back 2 seconds after the fault behind it clears",
           "level": 10,
           "needs": "a breaker you set down",
-          "how": "Set a breaker on a line. When it trips, take away what overloads it (or feed the line more); 2 seconds after the load wants less than the line gives, it closes by itself, even while you are away."
+          "how": "Put batteries above the breaker and machines below. After a trip, reduce the load or add power. Once the line can meet demand within 20 MW for 2 seconds, it resets even while you are away. A handle you open stays open."
         },
         {
           "id": "hot_work",

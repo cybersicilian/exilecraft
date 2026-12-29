@@ -17,7 +17,7 @@
       "family": "rooms", "requires": "exile_commons", "title": "Kitchen", "components": ["farmersdelight:stove", "handcrafted:oak_counter"], "plate": 7, "ground": ["minecraft:oak_planks"],
       "beats": [
         {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
-        {"focus": [1, 1, 1], "say": "a stove, smoker or cook's table, or a pot over a fire", "show": [{"id": "farmersdelight:stove", "at": [1, 1, 1]}], "item": "farmersdelight:stove"},
+        {"focus": [1, 1, 1], "say": "a stove, smoking station or cook's table, or a pot over a fire", "show": [{"id": "farmersdelight:stove", "at": [1, 1, 1]}], "item": "farmersdelight:stove"},
         {"focus": [2, 1, 1], "say": "a counter", "show": [{"id": "handcrafted:oak_counter", "at": [2, 1, 1]}], "item": "handcrafted:oak_counter"},
         {"focus": [3, 1, 3], "say": "Kitchen."}
       ]
@@ -268,7 +268,7 @@
       "family": "rooms", "requires": "exile_commons", "title": "Smokehouse", "components": ["smoker:smoking_station"], "plate": 7, "ground": ["minecraft:oak_planks"],
       "beats": [
         {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
-        {"focus": [1, 1, 1], "say": "a smoker or smoking station", "show": [{"id": "smoker:smoking_station", "at": [1, 1, 1]}], "item": "smoker:smoking_station"},
+        {"focus": [1, 1, 2], "say": "a smoking station against a chimney breast", "show": [{"id": "smoker:smoking_station[facing=south]", "at": [1, 1, 2]}, {"id": "minecraft:cobblestone", "at": [1, 1, 1]}, {"id": "minecraft:cobblestone", "at": [1, 2, 1]}, {"id": "minecraft:cobblestone", "at": [1, 3, 1]}], "item": "smoker:smoking_station"},
         {"focus": [3, 1, 3], "say": "Smokehouse. Butcher: Cure Meat."}
       ]
     },

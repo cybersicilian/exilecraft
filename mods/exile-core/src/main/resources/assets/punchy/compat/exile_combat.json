@@ -113,10 +113,12 @@
     "exile:crossbows": {
       "match": {
         "items": [
-          "minecraft:crossbow"
+          "minecraft:crossbow",
+          "tconstruct:crossbow",
+          "exile_tinkers:repeater"
         ],
         "tags": [
-          "c:tools/crossbow"
+          "exile_tinkers:artefacts/crossbow"
         ]
       },
       "customAnimation": [
@@ -160,6 +162,7 @@
       "match": {
         "items": [
           "minecraft:trident",
+          "tconstruct:javelin",
           "minecraft:snowball",
           "minecraft:egg",
           "minecraft:ender_pearl",
@@ -317,6 +320,58 @@
           "id": "exile.combat.feeding",
           "when": "exile:combat/feeding",
           "name": "exile.combat.feeding",
+          "hold": true
+        }
+      ]
+    },
+    "exile:war_pick": {
+      "match": {
+        "items": [
+          "tconstruct:war_pick"
+        ]
+      },
+      "customAnimation": [
+        {
+          "type": "attack",
+          "var_1": "exile.hands.pick_swing_1",
+          "var_2": "exile.hands.pick_swing_2"
+        },
+        {
+          "type": "mining",
+          "name": "exile.hands.pick_mine"
+        },
+        {
+          "type": "triggerable",
+          "id": "exile.combat.crossbow_latch",
+          "on": "exile:combat/crossbow_latch",
+          "name": "exile.combat.crossbow_latch"
+        },
+        {
+          "type": "triggerable",
+          "id": "exile.combat.crossbow_loose",
+          "on": "exile:combat/crossbow_loose",
+          "name": "exile.combat.crossbow_loose",
+          "priority": 2
+        },
+        {
+          "type": "triggerable",
+          "id": "exile.combat.crossbow_crank",
+          "when": "exile:combat/crossbow_crank",
+          "name": "exile.combat.crossbow_crank",
+          "hold": true
+        },
+        {
+          "type": "triggerable",
+          "id": "exile.combat.aim_shaky",
+          "when": "exile:combat/aim_shaky",
+          "name": "exile.combat.aim_shaky",
+          "hold": true
+        },
+        {
+          "type": "triggerable",
+          "id": "exile.combat.aim_unsteady",
+          "when": "exile:combat/aim_unsteady",
+          "name": "exile.combat.aim_unsteady",
           "hold": true
         }
       ]

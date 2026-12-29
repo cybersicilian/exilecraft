@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.ledger.client;
 import com.cybersicilian.exile_core.recipes.FluidThing;
 import com.cybersicilian.exile_core.recipes.ItemThing;
 import com.cybersicilian.exile_core.recipes.Leaf;
+import com.cybersicilian.exile_core.recipes.Known;
 import com.cybersicilian.exile_core.recipes.RecipeBook;
 import com.cybersicilian.exile_core.recipes.Thing;
 import com.cybersicilian.exile_core.recipes.Things;
@@ -120,18 +121,21 @@ final class AdvancementRecipes {
         try {
             c.g().pose().translate(left, top, 0);
             c.g().pose().scale(scale, scale, 1f);
-            leaf.draw(c.g(), c.font(), mx, my);
+            Known.preview(() -> {
+                leaf.draw(c.g(), c.font(), mx, my);
+                return null;
+            });
         } finally {
             c.g().pose().popPose();
         }
         if (c.mouseX() >= x && c.mouseX() < x + w && c.mouseY() >= y && c.mouseY() < y + h) {
             List<Component> tip = new ArrayList<>();
-            Leaf.Spot spot = leaf.at(mx, my);
+            Leaf.Spot spot = Known.preview(() -> leaf.at(mx, my));
             if (spot != null && spot.thing() != null) tip.add(spot.thing().name());
             tip.add(title);
             tip.add(Component.literal(ingredients));
             if (!example.catalysts().isEmpty()) tip.add(Component.literal("+ " + example.catalysts()));
-            boolean known = RecipeBook.shows(leaf);
+            boolean known = Known.visible(example.item()) && RecipeBook.shows(leaf);
             if (known) tip.add(LedgerRecipes.makingTip());
             Runnable click = known ? LedgerRecipes.making(example.item().stack()) : null;
             c.hot().add(x, y, w - controls, 16, click, tip);

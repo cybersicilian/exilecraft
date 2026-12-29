@@ -4,7 +4,8 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.anim.Beats;
 import com.cybersicilian.exile_core.anim.Moves;
 import com.cybersicilian.exile_core.anim.WorkBeat;
-import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
+import java.util.IdentityHashMap;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.Entity;
 import net.neoforged.api.distmarker.Dist;
@@ -20,7 +21,7 @@ import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
  * <ul>
  *   <li>Your own beat becomes the moment {@code exile:work/<verb>} and plays its first-person clip ({@link Moves}), and the family's held condition
  *       {@code exile:work/at_<family>} turns on, off again after {@link #IDLE} ticks with no beat.</li>
- *   <li>Everyone's last beat is kept by entity id with the tick it landed, for {@link WorkPose} to play on townsfolk and other players.</li>
+ *   <li>Everyone's last beat is kept by entity identity with the tick it landed, for {@link WorkPose} to play on townsfolk and other players.</li>
  * </ul>
  */
 @EventBusSubscriber(modid = ExileCore.MODID, value = Dist.CLIENT)
@@ -31,7 +32,7 @@ public final class BeatsClient {
     /** A beat seen: the verb and the entity's {@code tickCount} when it landed. */
     public record Seen(WorkBeat verb, int at) {}
 
-    private static final Int2ObjectOpenHashMap<Seen> SEEN = new Int2ObjectOpenHashMap<>();
+    private static final IdentityHashMap<Entity, Seen> SEEN = new IdentityHashMap<>();
     private static String heldFamily = "";
     private static int heldUntil;
     private static int clock;
@@ -39,8 +40,17 @@ public final class BeatsClient {
     private BeatsClient() {}
 
     /** The last beat {@code entity} worked, or null. Client thread only. */
-    public static Seen recent(int entity) {
-        return SEEN.get(entity);
+    public static Seen recent(Entity entity) {
+        Seen seen = SEEN.get(entity);
+        if (seen != null && interrupted(entity)) {
+            SEEN.remove(entity);
+            return null;
+        }
+        return seen;
+    }
+
+    private static boolean interrupted(Entity entity) {
+        return entity.isRemoved() || !entity.isAlive() || CombatPose.busy(entity);
     }
 
     static void accept(Beats.Beat beat) {
@@ -49,7 +59,11 @@ public final class BeatsClient {
         if (verb == null || mc.level == null) return;
         Entity e = mc.level.getEntity(beat.entity());
         if (e == null) return;
-        SEEN.put(beat.entity(), new Seen(verb, e.tickCount));
+        if (interrupted(e)) {
+            SEEN.remove(e);
+            return;
+        }
+        SEEN.put(e, new Seen(verb, e.tickCount));
         if (e != mc.player) return;
         Moves.moment(verb.moment());   // rules and camera kicks hear it
         Moves.play(verb.moment());   // its first-person clip, exile.work.<verb> (PunchySink.clipName)
@@ -65,18 +79,31 @@ public final class BeatsClient {
     @SubscribeEvent
     public static void tick(ClientTickEvent.Post e) {
         clock++;
-        if (!heldFamily.isEmpty() && clock > heldUntil) {
-            Moves.condition("work/at_" + heldFamily, false);
-            heldFamily = "";
+        Minecraft mc = Minecraft.getInstance();
+        if (!heldFamily.isEmpty() && (clock > heldUntil || mc.player == null || interrupted(mc.player))) {
+            clearFamily();
         }
-        if ((clock & 255) == 0 && !SEEN.isEmpty()) {
-            // drop beats long played out, and those of entities gone
-            Minecraft mc = Minecraft.getInstance();
-            SEEN.int2ObjectEntrySet().removeIf(en -> {
-                Entity ent = mc.level == null ? null : mc.level.getEntity(en.getIntKey());
-                return ent == null || ent.tickCount - en.getValue().at() > 200;
+        // Combat can begin and end while a player is off camera. Never resume the old stroke afterwards.
+        if (!SEEN.isEmpty()) {
+            SEEN.entrySet().removeIf(entry -> {
+                Entity entity = entry.getKey();
+                Seen seen = entry.getValue();
+                Clips.Clip clip = Clips.get(seen.verb().clip());
+                return entity.level() != mc.level || clip == null
+                        || entity.tickCount - seen.at() > clip.length() * 20 || interrupted(entity);
             });
         }
+    }
+
+    private static void clearFamily() {
+        if (!heldFamily.isEmpty()) Moves.condition("work/at_" + heldFamily, false);
+        heldFamily = "";
+    }
+
+    @SubscribeEvent
+    static void logout(ClientPlayerNetworkEvent.LoggingOut event) {
+        SEEN.clear();
+        clearFamily();
     }
 
     /** Mod-bus wiring: the packet's client hook and the clip reader. */

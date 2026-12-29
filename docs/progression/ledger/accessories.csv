@@ -1,7 +1,7 @@
 mod,item,name,kind,act,gate,station,skill,level,change,mechanism,replaced_by,notes
 artifacts,artifacts:*,Artifacts (default),item,1,Artifacts content not placed by a later row: Act 1,,,,keep,none,,catch-all; every accessory is worn in the generic pool
-artifacts,artifacts:running_shoes,Running Shoes,item,1,"Found in Act 0-1 loot (villages, mineshafts, dungeons, campsites, buried treasure)",,,,keep,none,,
-artifacts,artifacts:snowshoes,Snowshoes,item,1,"Found in Act 0-1 loot (villages, mineshafts, dungeons, campsites, buried treasure)",,,,keep,none,,
+artifacts,artifacts:running_shoes,Running Shoes,item,1,"Found in Act 0-1 loot (villages, mineshafts, dungeons, campsites, buried treasure)",,,,keep,none,,Sprint 15% faster and step up half a block higher.
+artifacts,artifacts:snowshoes,Snowshoes,item,1,"Found in Act 0-1 loot (villages, mineshafts, dungeons, campsites, buried treasure)",,,,keep,none,,Walk on powder snow and gain 30% speed on snow.
 artifacts,artifacts:flippers,Flippers,item,1,"Found in Act 0-1 loot (villages, mineshafts, dungeons, campsites, buried treasure)",,,,keep,none,,
 artifacts,artifacts:snorkel,Snorkel,item,1,"Found in Act 0-1 loot (villages, mineshafts, dungeons, campsites, buried treasure)",,,,keep,none,,
 artifacts,artifacts:digging_claws,Digging Claws,item,1,"Found in Act 0-1 loot (villages, mineshafts, dungeons, campsites, buried treasure)",,,,keep,none,,
@@ -17,14 +17,14 @@ artifacts,artifacts:panic_necklace,Panic Necklace,item,1,"Found in Act 0-1 loot 
 artifacts,artifacts:charm_of_sinking,Charm of Sinking,item,1,"Found in Act 0-1 loot (villages, mineshafts, dungeons, campsites, buried treasure)",,,,keep,none,,
 artifacts,artifacts:whoopee_cushion,Whoopee Cushion,item,1,"Found in Act 0-1 loot (villages, mineshafts, dungeons, campsites, buried treasure)",,,,keep,none,,
 artifacts,artifacts:umbrella,Umbrella,item,1,"Found in Act 0-1 loot (villages, mineshafts, dungeons, campsites, buried treasure)",,,,keep,none,,
-artifacts,artifacts:bunny_hoppers,Bunny Hoppers,item,2,"Found in deeper loot (desert and jungle temples, shipwrecks, outposts, mimics) from Act 2",,,,loot,datapack,,act-split loot is #418
-artifacts,artifacts:cloud_in_a_bottle,Cloud in a Bottle,item,2,"Found in deeper loot (desert and jungle temples, shipwrecks, outposts, mimics) from Act 2",,,,loot,datapack,,act-split loot is #418
+artifacts,artifacts:bunny_hoppers,Bunny Hoppers,item,2,"Found in deeper loot (desert and jungle temples, shipwrecks, outposts, mimics) from Act 2",,,,loot,datapack,,Gain 40% jump strength. Act-split loot #418.
+artifacts,artifacts:cloud_in_a_bottle,Bottled Gust,item,2,"Found in deeper loot (desert and jungle temples, shipwrecks, outposts, mimics) from Act 2",,,,loot,datapack,,A second jump adds two safe blocks. Fall damage to that point still applies. Act-split loot #418.
 artifacts,artifacts:helium_flamingo,Helium Flamingo,item,2,"Found in deeper loot (desert and jungle temples, shipwrecks, outposts, mimics) from Act 2",,,,loot,datapack,,act-split loot is #418
 artifacts,artifacts:night_vision_goggles,Night Vision Goggles,item,2,"Found in deeper loot (desert and jungle temples, shipwrecks, outposts, mimics) from Act 2",,,,loot,datapack,,act-split loot is #418
 artifacts,artifacts:power_glove,Power Glove,item,2,"Found in deeper loot (desert and jungle temples, shipwrecks, outposts, mimics) from Act 2",,,,loot,datapack,,act-split loot is #418
 artifacts,artifacts:pocket_piston,Pocket Piston,item,2,"Found in deeper loot (desert and jungle temples, shipwrecks, outposts, mimics) from Act 2",,,,loot,datapack,,act-split loot is #418
 artifacts,artifacts:aqua_dashers,Aqua-Dashers,item,2,"Found in deeper loot (desert and jungle temples, shipwrecks, outposts, mimics) from Act 2",,,,loot,datapack,,act-split loot is #418
-artifacts,artifacts:steadfast_spikes,Steadfast Spikes,item,2,"Found in deeper loot (desert and jungle temples, shipwrecks, outposts, mimics) from Act 2",,,,loot,datapack,,act-split loot is #418
+artifacts,artifacts:steadfast_spikes,Steadfast Spikes,item,2,"Found in deeper loot (desert and jungle temples, shipwrecks, outposts, mimics) from Act 2",,,,loot,datapack,,Resist sliding on ice and knockback. Act-split loot #418.
 artifacts,artifacts:rooted_boots,Rooted Boots,item,2,"Found in deeper loot (desert and jungle temples, shipwrecks, outposts, mimics) from Act 2",,,,loot,datapack,,act-split loot is #418
 artifacts,artifacts:superstitious_hat,Superstitious Hat,item,2,"Found in deeper loot (desert and jungle temples, shipwrecks, outposts, mimics) from Act 2",,,,loot,datapack,,act-split loot is #418
 artifacts,artifacts:lucky_scarf,Lucky Scarf,item,2,"Found in deeper loot (desert and jungle temples, shipwrecks, outposts, mimics) from Act 2",,,,loot,datapack,,act-split loot is #418
@@ -141,7 +141,7 @@ terra_curio,terra_curio:hive_pack,Hive Pack,item,-,Cut: never found or made,,,,c
 terra_curio,terra_curio:holy_water,Holy Water,item,2,Merged: not offered,,,,merge,datapack,artifacts:antidote_vessel,Rule 1: a debuff immunity (wither); Terra Curio's loot gives its owner where the act allows (#1298)
 terra_curio,terra_curio:honey_balloon,Honey Balloon,item,-,Cut: never found or made,,,,cut,datapack,exile_core:combo/skyhopper_boots,"balloon combination: double jump and jump height; recipes removed by output, out of Terra Curio's loot (#1298)"
 terra_curio,terra_curio:honey_comb,Honey Comb,item,1,Mob drop: bees,,,,keep,none,,"verb: worn, being hit releases bees and douses you in honey; worn in the accessory pool"
-terra_curio,terra_curio:ice_skates,Ice Skates,item,1,"Artifacts' running shoes ringed with blue ice, at the workbench (#1298)",exile:workbench,,,keep,none,,"verb: worn, you skate on ice with control; worn in the accessory pool"
+terra_curio,terra_curio:ice_skates,Ice Skates,item,1,"Artifacts' running shoes ringed with blue ice, at the workbench (#1298)",exile:workbench,,,keep,none,,Gain 20% speed on ice. Steadfast Spikes give traction.
 terra_curio,terra_curio:icon,,item,0,Not offered,,,,hide,none,,the mod's tab icon
 terra_curio,terra_curio:inner_tube,Inner Tube,item,1,Mob drop: slimes,,,,keep,none,,"verb: worn, you float on water; worn in the accessory pool"
 terra_curio,terra_curio:jellyfish_diving_gear,Jellyfish Diving Gear,item,-,Cut: never found or made,,,,cut,datapack,exile_core:combo/diving_kit,"diving combination; recipes removed by output, out of Terra Curio's loot (#1298)"
@@ -162,7 +162,7 @@ terra_curio,terra_curio:metal_detector,Metal Detector,item,6,"Mob drop: the Ward
 terra_curio,terra_curio:molten_charm,Molten Charm,item,-,Cut: never found or made,,,,cut,datapack,exile_core:combo/molten_skull,"fire immunity combination; recipes removed by output, out of Terra Curio's loot (#1298)"
 terra_curio,terra_curio:molten_quiver,Molten Quiver,item,-,Cut: never found or made,,,,cut,datapack,Tailoring's Quivers perk (arrow saving),"quiver combination; recipes removed by output, out of Terra Curio's loot (#1298)"
 terra_curio,terra_curio:molten_skull_rose,Molten Skull Rose,item,-,Cut: never found or made,,,,cut,datapack,exile_core:combo/molten_skull,"fire immunity combination; recipes removed by output, out of Terra Curio's loot (#1298)"
-terra_curio,terra_curio:moon_charm,Moon Charm,item,1,Mob drop: a zombie killed by a wolf,,,,keep,none,,"verb: worn, you turn werewolf at night; worn in the accessory pool"
+terra_curio,terra_curio:moon_charm,Wolf-Night Charm,item,1,Mob drop: a zombie killed by a wolf,,,,keep,none,,The Wolf-Night Charm grants a nightly wolf appearance and bonuses. Werewolf progression belongs to the faction.
 terra_curio,terra_curio:moon_shell,Moon Shell,item,-,Cut: never found or made,,,,cut,datapack,exile_core:combo/moon_shell,"Terraria's combination of kept verbs, now the crafting stump's Moon Shell (Act 3): moon charm + Neptune's shell, with a topaz bead and the tier part (data/exile_core/recipe/combo/moon_shell.json, #1298)"
 terra_curio,terra_curio:moon_stone,Moon Stone,item,-,Cut: never found or made,,,,cut,datapack,Exile Core skills (flat bonuses),"night stat bonus; stat-only (rule 2; docs/progression/terraria/player-power.md skips stat accessories); recipes removed by output, out of Terra Curio's loot (#1298)"
 terra_curio,terra_curio:neptunes_shell,Neptune's Shell,item,3,"Mob drop: guardians (ocean monuments, Act 3)",,,,keep,none,,"verb: worn, you turn merfolk in water; worn in the accessory pool"

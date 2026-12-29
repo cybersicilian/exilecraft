@@ -20,6 +20,16 @@ public final class ForeignEdge {
     private final GlobalPos pos;
     private final Map<Flow, RateMeter> meters = new LinkedHashMap<>();
     private Map<Flow, Double> record;
+    // Measured rates can change order. Fractions belong to a specific good and direction at this edge.
+    private final Map<Flow, Double> fractions = new LinkedHashMap<>();
+
+    double remainder(Flow flow) { return fractions.getOrDefault(flow, 0d); }
+
+    void remember(Flow flow, double fraction) {
+        if (fraction > 0 && record.containsKey(flow)) fractions.put(flow, fraction);
+        else fractions.remove(flow);
+    }
+
     private long watchStart;
     private boolean running;
 
@@ -54,6 +64,7 @@ public final class ForeignEdge {
         Map<Flow, Double> seen = measured(now);
         if (seen == null || seen.equals(record)) return false;
         record = seen;
+        fractions.keySet().retainAll(record.keySet());
         return true;
     }
 

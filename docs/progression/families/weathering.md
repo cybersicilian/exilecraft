@@ -1,7 +1,6 @@
 # Weathering family
 
-Immersive Weathering: Renewed (`immersive_weathering`, 1.0.4 beta, needs Moonlight) is the pack's one weathering
-system. Ian (2026-11-29): weave it "through ALL the content". So moss, cracks and rust reach every block family that
+Immersive Weathering: Renewed (`immersive_weathering`, 1.0.4 beta, needs Moonlight) extends native ageing and room exposure. Ian (2026-11-29): weave it "through ALL the content". So moss, cracks and rust reach every block family that
 has a weathered twin, and IW takes from the pack's own systems (bark strips, Garnished mulch, Core fire, body and
 skills) instead of bringing its own.
 
@@ -25,17 +24,15 @@ Data: `datapacks/exile-progression/data/immersive_weathering/`. Core files: `exi
 
 ## The weave
 
-- **Moss, cracks and rust on modded blocks.** `tools/progression/generators/weathering/gen_weave.py` finds every
-  modded block with a `mossy_`, `cracked_`, `rusty_`/`rusted_` (or thatch `weathered_`/`aged_`) twin and writes one
-  growth per pair under `block_growths/weave/`. 499 pairs: 296 moss, 181 crack, 16 rust, 6 thatch. Stoneworks 137,
-  Chipped 97, Blooming Nature 60, Create Deco 56, Macaw's Paths 23, Twilight Forest 19, Macaw's Stairs 16, Goety 11,
-  Quark 11, Dusty Decorations 10, Hearth and Timber 10, Meadow 9, Botania 7, Alpine Whispers 6, Exile Frontier 6,
-  Macaw's Bridges 5, Aether 4, Eternal Nether 4, Terramity 4, Alex's Caves 2, Ascended Quark 1, Spawn 1. Rates sit near IW's own
-  (moss 0.02 beside a moss source, cracks 0.02 beside a crack source, rust 0.03 beside water). The weathered twins
-  join `#mossy` and `#cracked`, so they spread in turn. Rerun the script after adding a mod.
+- **Moss, cracks and rust on modded blocks.** The hand-maintained rules under `block_growths/weave/` cover
+  296 moss pairs, 180 crack pairs, six rust pairs and six thatch pairs. The standalone generator is historical.
+  Each of the four Quark plate shapes and two Alex's Caves scrap shapes has a water rule and a local rain rule.
+  Dusty Decorations supplies eleven corrugated oxidation pairs through NeoForge. Keep both stages waxable.
+  The room pass uses those same native stages. Adding a second water or rain rule would give these blocks extra rolls.
+  Use the weathering check in `tools/progression/regen.sh --check` after a jar change.
 - **Shaped blocks keep their shape** (#648). IW's `target_self` growth places the target's default state; Exile Core's
   `mixin/compat/weathering/GrowthShapeMixin` copies every property the two blocks share (half, facing, stair shape,
-  wall sides, waterlogging). So the generator pairs any two blocks whose blockstate files name the same properties;
+  wall sides, waterlogging). The original generator paired any two blocks whose blockstate files name the same properties;
   doors, beds and tall plants are left out (only one half would turn), and vanilla shaped sources (no blockstate file
   in the mods folder) still wait.
 - **Mortar mends woven cracks** (#648). IW's mortar knows only its own `Crackable` blocks; Core's
@@ -48,7 +45,7 @@ Data: `datapacks/exile-progression/data/immersive_weathering/`. Core files: `exi
 - **Leaf piles** are the one fallen-leaves block, for every leaves type. They should be kindling (request below).
 - **Soot** stays: black dye, and breaking it adds lung-sickness exposure (0.02 a block, a respirator stops 90%).
 - **Weeds** stay as a farm pest; pulling a grown one pays 1 Farming XP.
-- **Iron decor.** Plate iron (4 `#c:storage_blocks/iron` make 8, Act 1) is the one rusting iron decor block. Steel wool
+- **Iron decor.** Plate iron (4 `#c:storage_blocks/iron` make 8, Act 1) takes several stages to rust. Steel wool
   had no recipe: four `#c:nuggets/steel` make one (Act 4). Until then, rust stays unless waxed.
 - **Brick fragments.** IW cut one stone block into sixteen fragments, and four fragments make a brick block: four
   brick blocks from one. Now one block cuts into four.
@@ -127,7 +124,7 @@ Deco sheet metal and hull, Immersive Engineering sheetmetal) is the open alterna
 | Golden and enchanted golden moss clumps (recipe, loot) | golden apples | a second golden food |
 | Candle from tallow | `minecraft:candle` | one candle recipe |
 | Ice sickle | `tconstruct:kama` | rule 6 |
-| Charred log from charcoal | fire chars wood | charred wood comes from fire |
+| Charred log from charcoal | kiln firing of a burnt log | the finish uses a salvaged piece |
 | 13 lava-water stone generators | mining; Create's cobblestone generator | rule 5 |
 | Magma from lava, lightning lava, lightning crying obsidian (config blacklist) | finite Nether mining | rule 5 |
 | Un-strip, wood-from-bark, paper-from-bark recipes | bark strip repair; vanilla paper | one bark |
@@ -174,6 +171,12 @@ IW's blocks are the pack's one of each where another mod had the same block:
   `chipped:cracked_smooth_stone_bricks` now starts from Dusty's block as well.
 
 `gen_weave.py` was not rerun: the three growth files were edited by hand.
+
+## Fire, salvage and the kiln
+
+Burnt owns what survives a fire. Burnt Dynamic Trees scales the drops with the branch. Broken logs yield charcoal. Ordinary salvaged logs cut into four planks. Bamboo keeps its own mosaic and starts with two burnt bamboo slabs stacked vertically.
+
+Immersive Weathering leaves soot and supplies a relightable finish. The pit or built kiln fires each salvaged log, plank, slab, stair, fence or gate into the matching charred piece. The six explicit firings leave fresh logs for the charcoal pit. Harvest returns the piece, including both halves of a double slab. This keeps fire charges behind the Act 4 recipe and prevents charcoal farming by splitting planks into slabs.
 
 ## Gotchas
 

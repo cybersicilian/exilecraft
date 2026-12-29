@@ -4702,7 +4702,8 @@
     {
       "id": "chemlib:tin_dust",
       "act": 1,
-      "change": "hide"
+      "change": "keep",
+      "station": "create:millstone"
     },
     {
       "id": "chemlib:tin_ingot",
@@ -5105,59 +5106,45 @@
     },
     {
       "id": "create_diamond_factory:freeze",
-      "act": 7,
-      "change": "gate",
-      "skill": "alchemy",
-      "level": 46,
-      "station": "create:mechanical_mixer"
+      "act": 1,
+      "change": "keep",
+      "station": "create:item_drain"
     },
     {
       "id": "create_diamond_factory:freeze_bucket",
-      "act": 7,
-      "change": "gate",
-      "skill": "alchemy",
-      "level": 46,
-      "station": "create:mechanical_mixer"
+      "act": 1,
+      "change": "keep",
+      "station": "create:spout"
     },
     {
       "id": "create_diamond_factory:freezeingot",
       "act": 7,
-      "change": "gate",
-      "skill": "alchemy",
-      "level": 46,
-      "station": "create:mechanical_mixer"
+      "change": "keep",
+      "station": "create:spout"
     },
     {
       "id": "create_diamond_factory:freezeingotbase",
       "act": 7,
       "change": "gate",
-      "skill": "alchemy",
-      "level": 46,
-      "station": "create:mechanical_mixer"
+      "station": "exile:workbench"
     },
     {
       "id": "create_diamond_factory:freezequartz",
       "act": 7,
-      "change": "gate",
-      "skill": "alchemy",
-      "level": 46,
-      "station": "create:mechanical_mixer"
+      "change": "keep",
+      "station": "exile_core:blast_furnace"
     },
     {
       "id": "create_diamond_factory:polishedfreezequartz",
       "act": 7,
-      "change": "gate",
-      "skill": "alchemy",
-      "level": 46,
-      "station": "create:mechanical_mixer"
+      "change": "keep",
+      "station": "create:sand_paper"
     },
     {
       "id": "create_diamond_factory:powderedfreeze",
       "act": 7,
-      "change": "gate",
-      "skill": "alchemy",
-      "level": 46,
-      "station": "create:mechanical_mixer"
+      "change": "keep",
+      "station": "create:crushing_wheel"
     },
     {
       "id": "create_mechanical_extruder:mechanical_brass_extruder",
@@ -5971,7 +5958,7 @@
     {
       "id": "exile_core:tin_dust",
       "act": 1,
-      "change": "keep"
+      "change": "merge"
     },
     {
       "id": "exile_core:tin_gear",
@@ -6060,7 +6047,7 @@
     {
       "id": "exile_core:zinc_dust",
       "act": 1,
-      "change": "keep"
+      "change": "merge"
     },
     {
       "id": "exile_core:zinc_gear",

@@ -1,0 +1,13 @@
+{
+  "values": [
+    "exile_core:find_crate",
+    "exile_core:find_sack",
+    "exile_core:find_urn",
+    "exile_core:find_coffer",
+    "exile_core:find_spread",
+    {
+      "id": "#lootr:containers",
+      "required": false
+    }
+  ]
+}

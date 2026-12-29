@@ -13,3 +13,18 @@
 [voltage]
 	# Power Grid is cut, so there is no FE inverter to push into.
 	batteryFePushTargets = []
+
+# Nameplates and the overload warning use the same limits as the circuit.
+[fuse_box]
+	fusesCanBlow = true
+	overloadTicks = 160
+	fuseTolerance = 25
+
+[fuses]
+	fuse16A = 160
+	fuse32A = 320
+	fuse63A = 630
+	fuse125A = 1250
+	fuse250A = 2500
+	fuse500A = 5000
+	fuse10kW = 10000

@@ -1,0 +1,10 @@
+# Exile handles a diver's pressure sickness and breath. Deep Seas handles hull failure.
+[gameplay]
+disableImplosion = false
+
+[hullStrength]
+diverPressure = false
+pressureModel = "HYBRID"
+
+[mechanics]
+steelCableMaxLength = 1000

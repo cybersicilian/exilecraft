@@ -339,11 +339,11 @@
     "table_effect": "strong_gut"
   },
   "brewinandchewin:fiery_fondue_pot": {
-    "calories": 3600,
-    "carbs": 48,
-    "protein": 48,
-    "fat": 48,
-    "vitamins": 24,
+    "calories": 2700,
+    "carbs": 36,
+    "protein": 36,
+    "fat": 36,
+    "vitamins": 18,
     "tier": "complex",
     "group": "cooked",
     "table_effect": "strong_gut"

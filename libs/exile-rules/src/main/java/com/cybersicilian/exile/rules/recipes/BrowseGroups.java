@@ -51,7 +51,13 @@ public final class BrowseGroups<T> {
 
     public boolean expanded(int i) { return open >= 0 && open == i; }
 
-    public void toggle(int i) {
-        if (choices(i) > 1) open = expanded(i) ? -1 : slot(i);
+    public void toggle(int i) { toggleAndLocate(i); }
+
+    /** The clicked cover can move by a full palette when an earlier group closes. */
+    public int toggleAndLocate(int i) {
+        if (choices(i) < 2) return i;
+        int cover = slot(i);
+        open = expanded(i) ? -1 : cover;
+        return cover;
     }
 }

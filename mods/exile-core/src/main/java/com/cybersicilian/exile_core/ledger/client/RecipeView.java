@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.ledger.client;
 
+import com.cybersicilian.exile_core.recipes.Known;
 import com.cybersicilian.exile_core.recipes.Leaf;
 import com.cybersicilian.exile_core.recipes.PageKind;
 import com.cybersicilian.exile_core.recipes.RecipeBook;
@@ -33,7 +34,7 @@ final class RecipeView {
     private List<RecipeBook.Source> pendingSources;
     private int sourceCursor;
     private boolean kindsReady;
-    private int edition = -1, told;
+    private int edition = -1, told, snapshot = Known.snapshot();
     PageKind open;
     int page;
 
@@ -95,7 +96,15 @@ final class RecipeView {
     /** Reads on for this frame within {@value #SLICE_NS} ns. */
     void read() {
         long until = Util.getNanos() + SLICE_NS;
-        if (!RecipeBook.isWarmed() && !RecipeBook.warmStep(until)) return;
+        if (snapshot != Known.snapshot()) {
+            snapshot = Known.snapshot();
+            open = null;
+            page = 0;
+        }
+        if (!RecipeBook.isWarmed() && !RecipeBook.warmStep(until)) {
+            if (edition != RecipeBook.edition()) readings.clear();
+            return;
+        }
         if (edition != RecipeBook.edition() || told != RecipeBook.told()) {
             edition = RecipeBook.edition();
             told = RecipeBook.told();

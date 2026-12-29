@@ -15,7 +15,7 @@ Subsystems per pillar and act.
 | Survive | 33 | 15 | 7 | 5 | 2 | 2 |  |  | 1 | 1 |  |  |
 | Settle | 25 | 11 | 7 | 1 | 1 |  |  |  |  | 1 |  |  |
 | Build | 48 | 15 | 1 | 4 | 2 | 6 | 1 | 1 | 1 | 1 |  |  |
-| Make | 12 | 17 | 2 | 5 | 7 | 1 | 3 | 9 | 5 | 5 |  |  |
+| Make | 12 | 17 | 2 | 5 | 7 | 1 | 3 | 10 | 5 | 4 | 1 |  |
 | Power | 4 | 9 | 1 | 6 | 2 |  | 1 | 6 | 1 | 3 | 1 |  |
 | Store | 6 | 2 |  | 5 | 2 |  | 1 | 3 | 1 | 2 |  |  |
 | Move | 9 | 3 | 1 | 8 | 8 | 9 | 1 |  | 2 | 4 |  |  |
@@ -71,4 +71,4 @@ Declared links between families (row takes from column).
 | **warfare** |  |  |  |  |  |  |  |  | 1 | 1 |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  | 1 |  |  | 2 |  |  |  |  |  |  |  |  | 1 | 1 |  | · |  |
 | **weathering** |  |  |  |  |  |  |  |  |  |  | 3 |  |  | 5 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 3 |  |  |  | 1 |  | 1 |  | 8 |  |  |  | · |
 
-Carriers: gate 427, material 396, part 300, place 182, hook 165, host 163, drop 89, power 74, fluid 24, carry 16, trade 11
+Carriers: gate 427, material 397, part 300, place 182, hook 165, host 163, drop 89, power 74, fluid 24, carry 16, trade 11

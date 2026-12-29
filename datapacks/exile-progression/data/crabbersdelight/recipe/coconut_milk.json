@@ -1,0 +1,25 @@
+{
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:glass_bottle"
+    },
+    {
+      "tag": "c:fruits/coconut"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "modid": "hearthandharvest",
+        "type": "neoforge:mod_loaded"
+      }
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "crabbersdelight:coconut_milk"
+  },
+  "type": "minecraft:crafting_shapeless"
+}

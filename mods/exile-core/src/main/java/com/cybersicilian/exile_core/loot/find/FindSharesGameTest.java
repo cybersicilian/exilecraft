@@ -70,6 +70,24 @@ public final class FindSharesGameTest {
 
         sees(faults, "the first player's second look:", find.shareOf(first), 1);
         sees(faults, "the second player:", find.shareOf(second), 0);
+        if (share.stillValid(first) || !share.isEmpty()) faults.add("a previous menu still owns the share");
+        SimpleContainer current = find.shareOf(first);
+        if (!current.stillValid(first) || current.stillValid(second)) faults.add("wrong share owner");
+        if (current.canPlaceItem(0, new ItemStack(Items.STICK))) faults.add("the share accepted a deposit");
+        current.setItem(1, ItemStack.EMPTY);
+        share.setChanged();
+        var registries = helper.getLevel().registryAccess();
+        var saved = find.saveWithoutMetadata(registries);
+        find.loadWithComponents(saved, registries);
+        sees(faults, "after a stale update and reload:", find.shareOf(first), 2);
+        sees(faults, "the other player after reload:", find.shareOf(second), 0);
+        for (String tag : List.of("carryon:block_blacklist", "create:non_movable")) {
+            var key = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BLOCK,
+                    net.minecraft.resources.ResourceLocation.parse(tag));
+            for (var look : FindBlock.Look.values()) {
+                if (!Finds.block(look).defaultBlockState().is(key)) faults.add(look + " missed " + tag);
+            }
+        }
         for (int i = 0; i < STACKS.length; i++) {
             if (!find.fixed(i).is(STACKS[i])) faults.add("fixed slot " + i + " lost its stack");
         }

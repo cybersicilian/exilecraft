@@ -5,7 +5,7 @@
 
 Reads the shared surface table (`mods/*/src/main/resources/data/*/exile/road_surfaces/*.json`: `bare`, `surfaces`) and
 `pack/config/via_romana.json`. A road is a Via Romana path block when its id is in `path_block_ids` or contains one of
-`path_block_strings` (Via Romana matches by substring). Also checks that each modded road block is a block the pack
+`path_block_strings` unless excluded by `block_string_blacklist`. Both string lists match substrings. Also checks that each modded road block is a block the pack
 knows (Exile Core's makeup table lists every item and block of the pack's jars). Exits 1 on any miss.
 """
 from __future__ import annotations
@@ -39,8 +39,10 @@ def roads(paths: list[str]) -> dict[str, str]:
     return out
 
 
-def charts(block: str, ids: set[str], strings: list[str]) -> bool:
-    return block in ids or any(s in block for s in strings)
+def charts(block: str, ids: set[str], strings: list[str], blacklist=()) -> bool:
+    if any(s and s.lower() in block for s in blacklist):
+        return False
+    return block in ids or any(s and s.lower() in block for s in strings)
 
 
 def main() -> int:
@@ -57,8 +59,25 @@ def main() -> int:
             known = set(json.load(f).get("items", {}))
     found = roads(tables)
     bad = 0
+    blacklist = config.get("block_string_blacklist", [])
+    if config.get("fast_movement_speed") != 0:
+        print("Via Romana node speed must be zero: the ground supplies the movement modifier")
+        bad += 1
+    for block in ("spruce_planks", "dirt_path", "stone_bricks", "cobblestone"):
+        found.setdefault("minecraft:" + block, "bridge or road")
+    for block in ("mcwbridges:oak_log_bridge_middle", "mcwbridges:oak_log_bridge_stair",
+                  "mcwbridges:balustrade_bricks_bridge"):
+        found.setdefault(block, "bridge deck or stair")
+    for block in ("minecraft:white_carpet", "minecraft:oak_log", "minecraft:polished_blackstone_button",
+                  "minecraft:polished_blackstone_pressure_plate", "minecraft:stone_brick_wall", "minecraft:white_wool",
+                  "minecraft:rail", "chipped:button_mud_bricks", "immersiveengineering:wall_concrete",
+                  "amendments:carpet_slab", "mcwbridges:oak_rail_bridge", "mcwbridges:bridge_lantern",
+                  "mcwbridges:brick_bridge_pier"):
+        if charts(block, ids, strings, blacklist):
+            print(f"{block} unexpectedly matches the generated road tag")
+            bad += 1
     for block, source in sorted(found.items()):
-        if not charts(block, ids, strings):
+        if not charts(block, ids, strings, blacklist):
             print(f"{block} ({source}) is not a Via Romana path block: add it to path_block_ids in pack/config/via_romana.json")
             bad += 1
         if known and not block.startswith("minecraft:") and block not in known:

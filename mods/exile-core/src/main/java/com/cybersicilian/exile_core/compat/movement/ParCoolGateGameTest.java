@@ -5,7 +5,10 @@ import com.cybersicilian.exile.rules.XpCurve;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.MockPlayers;
 import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.skills.Landing;
 import net.minecraft.gametest.framework.GameTest;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
@@ -35,6 +38,36 @@ public final class ParCoolGateGameTest {
             helper.assertTrue(!ParCoolGate.allows(p, "vault"), "vaulting waits for the Vault perk, not a level (#98)");
             ExileXp.of(p).progress().restorePerk("agility.vault");
             helper.assertTrue(ParCoolGate.allows(p, "vault"), "the Vault perk opens ParCool's vault");
+        } finally {
+            MockPlayers.leave(p);
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void aLandingTrainsOnce(GameTestHelper helper) {
+        ServerPlayer p = MockPlayers.join(helper, "pc_landing");
+        try {
+            var xp = ExileXp.of(p);
+            xp.progress().restorePerk("agility.breakfall");
+            p.setShiftKeyDown(true);
+            Skill falling = Skill.require("falling");
+            long before = xp.xp(Skill.AGILITY);
+            long fallBefore = xp.xp(falling);
+            helper.assertTrue(ParCoolTraining.started(p, Landing.TIMED) == 0, "no credit for a start packet alone");
+            Landing.timed(p);
+            var timed = new LivingFallEvent(p, 7, 0.2f);
+            timed.setCanceled(true);
+            NeoForge.EVENT_BUS.post(timed);
+            long paid = xp.xp(Skill.AGILITY);
+            helper.assertTrue(paid > before && timed.getDamageMultiplier() == 0.2f, "one timed landing");
+            var roll = NeoForge.EVENT_BUS.post(new LivingFallEvent(p, 7, 1));
+            helper.assertTrue(roll.getDamageMultiplier() == 0.5f, "roll still works inside the XP cooldown");
+            helper.assertTrue(xp.xp(Skill.AGILITY) == paid && xp.xp(falling) == fallBefore, "no extra XP");
+            xp.progress().restorePerk("falling.tuck");
+            var tuck = NeoForge.EVENT_BUS.post(new LivingFallEvent(p, 7, 1));
+            helper.assertTrue(tuck.getDamageMultiplier() == 0.6f, "stationary tuck only");
+            helper.assertTrue(xp.xp(falling) > fallBefore, "tuck trains Falling");
         } finally {
             MockPlayers.leave(p);
         }

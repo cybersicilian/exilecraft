@@ -21,6 +21,11 @@ import net.neoforged.neoforge.event.level.BlockDropsEvent;
 
 /** Event glue for hunt trophies: counting kills, keeping a trophy's species when it is taken down, its tooltip. */
 final class HuntEvents {
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public void onBanner(net.neoforged.neoforge.event.level.BlockEvent.EntityPlaceEvent event) {
+        FlyingBanners.placed(event);
+    }
+
     /** Last, so a death another mod cancels (a totem, a revive) counts as no kill. */
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public void onDeath(LivingDeathEvent e) {

@@ -124,7 +124,7 @@ public final class PageSheet {
         @Override
         public void draw(GuiGraphics g, Font font, int mx, int my) {
             if (back) (large ? Plate.LARGE_SLOT : Plate.SLOT).draw(g, x, y);
-            Thing t = things.shown();
+            Thing t = things.displayed().shown();
             if (t == null) return;
             int in = large ? 5 : 1;
             t.draw(g, x + in, y + in);
@@ -145,13 +145,15 @@ public final class PageSheet {
 
     Leaf.Spot at(double mx, double my) {
         SlotMark s = slot(mx, my);
-        return s == null ? null : new Leaf.Spot(s.things, s.things.shown(), s.x, s.y, s.size(), s.size());
+        if (s == null) return null;
+        Things visible = s.things.displayed();
+        return visible.isEmpty() ? null : new Leaf.Spot(visible, visible.shown(), s.x, s.y, s.size(), s.size());
     }
 
     void tip(GuiGraphics g, Font font, int mx, int my, int x, int y) {
         SlotMark s = slot(mx, my);
         if (s != null) {
-            ThingTips.draw(g, font, s.things, s.catalyst, s.notes, x, y);
+            ThingTips.draw(g, font, s.things.displayed(), s.catalyst, s.notes, x, y);
             return;
         }
         for (int i = notes.size() - 1; i >= 0; i--) {

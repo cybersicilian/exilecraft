@@ -34,6 +34,12 @@ public final class GeoClient {
         return GeoFrames.client(camera.level().dimension().location());
     }
 
+    /** One readout for F3 and optional diagnostic overlays. */
+    public static String position(Geo.Frame frame, Entity camera) {
+        GeoText.Parts p = GeoText.parts(frame, camera.getX(), camera.getY(), camera.getZ(), GeoText.PRECISE, 3);
+        return "Lat/Long/Alt: " + p.joined(" / ");
+    }
+
     private static void debugText(CustomizeGuiOverlayEvent.DebugText e) {
         Entity camera = Minecraft.getInstance().getCameraEntity();
         if (camera == null) {
@@ -50,8 +56,7 @@ public final class GeoClient {
         for (int i = 0; i < lines.size(); i++) {
             String line = lines.get(i);
             if (line.startsWith(XYZ)) {
-                GeoText.Parts p = GeoText.parts(frame, camera.getX(), camera.getY(), camera.getZ(), GeoText.PRECISE, 3);
-                lines.set(i, "Lat/Long/Alt: " + p.joined(" / "));
+                lines.set(i, position(frame, camera));
             } else if (line.startsWith(BLOCK)) {
                 BlockPos b = camera.blockPosition();
                 int chunk = line.indexOf('[');

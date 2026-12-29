@@ -1,0 +1,19 @@
+{
+  "cast": {
+    "tag": "tconstruct:casts/single_use/gear"
+  },
+  "cast_consumed": true,
+  "cooling_time": 120,
+  "fluid": {
+    "amount": 360,
+    "tag": "c:molten_iron"
+  },
+  "neoforge:conditions": [
+    {
+      "tag": "c:gears/iron",
+      "type": "mantle:tag_filled"
+    }
+  ],
+  "result": "exile_core:iron_gear",
+  "type": "tconstruct:casting_table"
+}

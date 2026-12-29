@@ -1,0 +1,18 @@
+{
+  "cast": {
+    "tag": "tconstruct:casts/multi_use/rod"
+  },
+  "cooling_time": 46,
+  "fluid": {
+    "amount": 45,
+    "tag": "c:molten_steel"
+  },
+  "neoforge:conditions": [
+    {
+      "tag": "c:rods/steel",
+      "type": "mantle:tag_filled"
+    }
+  ],
+  "result": "exile_core:steel_rod",
+  "type": "tconstruct:casting_table"
+}

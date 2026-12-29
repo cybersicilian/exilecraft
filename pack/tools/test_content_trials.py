@@ -32,6 +32,22 @@ class ContentTrials(unittest.TestCase):
             trials.compare(pins, "server", "extended-wrenches", extras)
         self.assertEqual(len(pins), 4)
 
+    def test_client_only_trial_keeps_the_server_and_checks_its_dependencies(self):
+        pins = fixture()
+        key = "colorful-hearts"
+        pins[key] = (Path("hearts.jar"), "client", [("hearts.jar", {"colorfulhearts"}, {})])
+        expected = [pin[0] for pin in fixture().values()]
+        for side in trials.SIDES:
+            self.assertEqual(trials.compare(pins, side, key)[0], expected)
+        needs = {"modId": "colorfulhearts", "side": "SERVER", "type": "required"}
+        with self.assertRaisesRegex(ValueError, "requires colorfulhearts"):
+            trials.compare(pins, "server", key, [("addon.jar", {"addon"}, {"addon": [needs]})])
+        with self.assertRaisesRegex(ValueError, "lacks pin"):
+            trials.compare(fixture(), "server", key)
+        pins[key] = (Path("hearts.jar"), "typo", pins[key][2])
+        with self.assertRaisesRegex(ValueError, "unknown side"):
+            trials.compare(pins, "client", key)
+
     def test_nested_provider_cannot_survive_a_cut(self):
         inner, outer = io.BytesIO(), io.BytesIO()
         with ZipFile(inner, "w") as z:

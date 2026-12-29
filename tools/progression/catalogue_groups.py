@@ -1,11 +1,8 @@
 """Build client browsing groups from the pack's Chipped looks, food variety rows and pinned mechanism models."""
 import argparse
 from collections import defaultdict
-import hashlib
 import json
-import tomllib
-from zipfile import ZipFile
-from repo_paths import PACK_RUN
+from catalogue_parts import looks, models, parts
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -26,22 +23,9 @@ def entries(folder):
 
 def mechanisms():
     """Read the pinned model ids. Only strip material, keeping the entire working part and orientation."""
-    pin = tomllib.loads((ROOT / "pack/mods/create-encased.pw.toml").read_text())
     finish = ("andesite", "brass", "copper", "industrial_iron", "railway", "refined_radiance",
               "shadow_steel", "weathered_iron", "zinc")
-    prefix = 'assets/createcasing/models/item/'
-    for side in ('server', 'client'):
-        jar = Path(PACK_RUN) / side / "mods" / pin["filename"]
-        if jar.is_file():
-            with jar.open("rb") as f:
-                digest = hashlib.file_digest(f, pin["download"]["hash-format"]).hexdigest()
-            if digest == pin["download"]["hash"]:
-                break
-    else:
-        raise SystemExit("Need the pinned Create Encased jar in pack-run/server/mods or pack-run/client/mods")
-    with ZipFile(jar) as z:
-        parts = sorted(n[len(prefix):-5] for n in z.namelist() if n.startswith(prefix) and n.endswith('.json'))
-    for part in parts:
+    for part in sorted(models("create-encased", "createcasing")):
         if 'creative' in part or '/' in part or part.endswith('_sheet'):
             continue
         key = 'createcasing:' + part
@@ -63,6 +47,24 @@ def mechanisms():
 def groups():
     rows = dict(entries('furniture'))
     keys = dict(mechanisms())
+    # These three modules combine inside one wearable. The basic handheld stays separate.
+    for item in ('ae2:wireless_crafting_terminal', 'ae2wtlib:wireless_pattern_access_terminal',
+                 'ae2wtlib:wireless_pattern_encoding_terminal', 'ae2wtlib:wireless_universal_terminal'):
+        keys[item] = 'storage/wireless_terminal'
+    for source in (looks(LOOKS), parts()):
+        for key, group in source:
+            existing = keys.setdefault(key, group)
+            if existing != group:
+                raise ValueError(f'{key} belongs to {existing} and {group}')
+    # Bring the basic Create part into the same chooser as its skins.
+    originals = models('create', 'create')
+    for group in set(keys.values()):
+        if group.startswith('kinetics/'):
+            job = group.split('/')[1]
+            part = {'press': 'mechanical_press', 'mixer': 'mechanical_mixer'}.get(job, job)
+            if part in originals:
+                keys['create:' + part] = group
+
     for key, row in entries('foods'):
         if row.get('variety'):
             keys[key] = 'food/' + row['variety']
@@ -78,7 +80,7 @@ def groups():
             keys[key] = 'wall_lamp'
         if key.startswith("furniture:sofa_"):
             keys[key] = 'sofa'
-    for shape in ('bench', 'chair', 'table', 'window', 'lamp', 'curtain', 'awning'):
+    for shape in ('bench', 'chair', 'table', 'lamp', 'curtain', 'awning'):
         for f in sorted(LOOKS.glob('*_' + shape + '.json')):
             for item in json.loads(f.read_text())['values']:
                 key = item['id'] if isinstance(item, dict) else item

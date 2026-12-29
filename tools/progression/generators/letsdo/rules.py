@@ -6,6 +6,26 @@ A call names: change (README change words), act (int, "auto" from the recipe's m
 station, skill, replaced_by and notes. Rulings by Ian (question cards, 2026-11-29) are marked "Ian".
 """
 
+SERVING_NAMES = {"brewery:beer_mug": "Flower Mug", "brewery:beer_wheat": "Hopped Wheat Beer"}
+KEG_DRINKS = {
+    "brewery:beer_barley": (1, "Ferment water with hops, dried barley and yeast in the keg, Cooking 5", "Pour 250 mB into a tankard."),
+    "brewery:beer_haley": (8, "Ferment water with hops, popped chorus fruit and yeast in the keg, Cooking 55", "Pour 250 mB into a tankard."),
+    "brewery:beer_hops": (1, "Ferment water with two portions of hops and yeast in the keg, Cooking 5", "Pour 250 mB into a tankard."),
+    "brewery:beer_nettle": (1, "Ferment water with hops, wild nettle and yeast in the keg, Cooking 5", "Pour 250 mB into a tankard."),
+    "brewery:beer_oat": (1, "Ferment water with hops, dried oat and yeast in the keg, Cooking 5", "Pour 250 mB into a tankard."),
+    "brewery:beer_wheat": (1, "Ferment plain beer with hops and dried wheat in the keg, Cooking 5", "Pour 250 mB into a tankard."),
+    "brewery:dark_brew": (1, "Ferment water with JoJannik, Lilitu and MaggoAllan whiskeys in the keg, Cooking 5", "Pour 250 mB into a glass bottle."),
+    "brewery:whiskey_ak": (1, "Ferment water with dried oat, dried corn and yeast in the keg, Cooking 5", "Pour 250 mB into a glass bottle."),
+    "brewery:whiskey_carrasconlabel": (1, "Ferment water with dried wheat, dried corn and yeast in the keg, Cooking 5", "Pour 250 mB into a glass bottle."),
+    "brewery:whiskey_cristelwalker": (1, "Ferment water with two portions of dried corn and yeast in the keg, Cooking 5", "Pour 250 mB into a glass bottle."),
+    "brewery:whiskey_highland_hearth": (1, "Ferment water with dried wheat, dried oat and yeast in the keg, Cooking 5", "Pour 250 mB into a glass bottle."),
+    "brewery:whiskey_jamesons_malt": (1, "Ferment water with dried barley, dried oat and yeast in the keg, Cooking 5", "Pour 250 mB into a glass bottle."),
+    "brewery:whiskey_jojannik": (1, "Ferment water with two portions of dried barley and yeast in the keg, Cooking 5", "Pour 250 mB into a glass bottle."),
+    "brewery:whiskey_lilitusinglemalt": (1, "Ferment water with dried wheat, dried barley and yeast in the keg, Cooking 5", "Pour 250 mB into a glass bottle."),
+    "brewery:whiskey_maggoallan": (1, "Ferment water with two portions of dried wheat and yeast in the keg, Cooking 5", "Pour 250 mB into a glass bottle."),
+    "brewery:whiskey_smokey_reverie": (1, "Ferment water with two portions of dried oat and yeast in the keg, Cooking 5", "Pour 250 mB into a glass bottle."),
+}
+
 LEVEL = {0: 1, 1: 5, 2: 10, 3: 15, 4: 22, 5: 30, 6: 38, 7: 46, 8: 55, 9: 65, 10: 75}
 
 NAMESPACES = ["farm_and_charm", "bakery", "candlelight", "brewery", "herbalbrews", "smoker", "wok_and_bowl", "meadow",
@@ -122,16 +142,17 @@ RULES = [
                         "farm_and_charm:chicken_*", "farm_and_charm:water_trough", "farm_and_charm:*stable*",
                         "farm_and_charm:cattlegrid", "farm_and_charm:scarecrow"],
      dict(change="keep", act=0, gate="Act 0 farm, Farming 1", **FIELD, notes="Husbandry (#21): feeding, coops, stables")),
+    ("smoker", ["smoker:smoking_station"], dict(change="recipe", act=1, gate="Planks around a campfire with iron bars above and stone bricks below, Cooking 5",
+        station="exile:workbench", skill="cooking", mechanism="datapack", notes="Build a hearth behind the station. The wood affects the batch. Smoking keeps perishable food four times as long.")),
     # ---- Brewery: beers and whiskeys now ferment in the keg (Ian: "Convert to keg recipes") ----
     ("brewery", ["brewery:*brewingstation*", "brewery:*brewing_station*", "brewery:*keg*"], dict(change="cut", act="-", gate="Cut",
         replaced_by="brewinandchewin:keg", notes="Ian: beers convert to keg recipes. The three stations were stat tiers (rule 2)")),
     ("brewery", ["brewery:breathalyzer*"], dict(change="cut", act="-", gate="Cut", replaced_by="none needed",
         notes="A gauge for the drunkenness of the cut brewing events")),
-    ("brewery", ["brewery:beer_mug"], dict(change="keep", act=1, gate="Act 1 kitchen: a wooden mug, crafted",
-        station="exile:kitchen", skill="cooking", level=1, notes="The keg pours beer into it")),
-    ("brewery", ["brewery:beer_*", "brewery:whiskey_*", "brewery:dark_brew"], dict(change="recipe", act=1,
-        gate="Act 1: fermented in the keg from water, dried grain, hops and yeast, Cooking 5", station="brewinandchewin:keg",
-        skill="cooking", mechanism="datapack", notes="Exile Core fluids (Beverages.FLUIDS); the keg pours them into mugs and bottles")),
+    ("brewery", ["brewery:beer_mug"], dict(change="keep", act=1, gate="Craft with seven planks, Cooking 5",
+        station="exile:kitchen", skill="cooking", notes="Place on a table and add a small flower.")),
+    *(("brewery", [drink], dict(change="recipe", act=act, gate=gate, station="brewinandchewin:keg",
+        skill="cooking", mechanism="datapack", notes=note)) for drink, (act, gate, note) in KEG_DRINKS.items()),
     ("brewery", ["brewery:hops", "brewery:wild_hops", "brewery:dried_*"], dict(change="keep", act=0,
         gate="Act 0 fields, Farming 1; drying at the silo", **FIELD, notes="Keg ingredients")),
     # ---- HerbalBrews: steeping, a verb of its own ----

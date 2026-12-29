@@ -1,0 +1,24 @@
+{
+  "_comment": "Act 8 working-parts (#1145): its 5 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [
+    "exile:act7/working_parts"
+  ],
+  "ingredients": [
+    {
+      "item": "exile_core:seal_kit"
+    },
+    {
+      "item": "exile_core:star_kit"
+    }
+  ],
+  "count": 82,
+  "time": 40,
+  "unlocks": [
+    "exile_core:anchor_yoke",
+    "exile_core:descent_brake",
+    "exile_core:pearl_cradle",
+    "exile_core:retort_throat",
+    "exile_core:sighting_lens"
+  ],
+  "order": 831
+}

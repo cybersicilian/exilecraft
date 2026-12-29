@@ -193,9 +193,7 @@ FISH = [
     R(CIF, f"{CIF}:fishing_net", "Fishing Net", "block", 3,
       "Engineering 15; cordage on a bronze frame (bronze faces water, Act 3), two per craft",
       "exile:engineering_bench", "engineering", 15, "recipe", "datapack", "",
-      "The Fishing tab's trawler (#352). With Tide loaded it fishes through Tide (TideFishingNetCatchProvider) as "
-      "FishingNetFakePlayer, a ServerPlayer at Fishing 1, so Core's fish gate should leave it river-and-lake fish "
-      "only and ExileXp pays nothing (check in a dev world). Farmer's Delight's safety net left the recipe (rule 7)"),
+      "Moving and resting nets draw from the same local trap stock. One common catch yields one plain fish slice. No live captures, species, trophies, treasure or training."),
     R(CIF, f"{CIF}:roost", "Roost", "block", 0, "Farming 1; hay, bamboo and wheat (Act 0)", "exile:workbench",
       "farming", 1, "recipe", "datapack", "",
       "A nest box: a leashed chicken lays into an item handler, fed from #minecraft:chicken_food or plant oil (its "

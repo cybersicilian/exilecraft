@@ -27,7 +27,7 @@
       "change": "keep",
       "skill": "cooking",
       "level": 1,
-      "station": "smoker:smoking_station"
+      "station": "minecraft:campfire"
     },
     {
       "id": "burnt:black_flag",
@@ -157,130 +157,115 @@
     {
       "id": "burnt:burnt_azalea",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "change": "keep"
     },
     {
       "id": "burnt:burnt_bamboo_block",
-      "act": 1,
+      "act": 0,
       "change": "keep",
-      "skill": "cooking",
-      "level": 1,
-      "station": "smoker:smoking_station"
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "burnt:burnt_bamboo_button",
-      "act": 1,
+      "act": 0,
       "change": "keep",
-      "skill": "cooking",
-      "level": 1,
-      "station": "smoker:smoking_station"
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "burnt:burnt_bamboo_door",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 1,
-      "station": "smoker:smoking_station"
+      "act": 0,
+      "change": "keep"
     },
     {
       "id": "burnt:burnt_bamboo_fence",
-      "act": 1,
+      "act": 0,
       "change": "keep",
-      "skill": "cooking",
-      "level": 1,
-      "station": "smoker:smoking_station"
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "burnt:burnt_bamboo_fencegate",
-      "act": 1,
+      "act": 0,
       "change": "keep",
-      "skill": "cooking",
-      "level": 1,
-      "station": "smoker:smoking_station"
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "burnt:burnt_bamboo_log",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 1,
-      "station": "smoker:smoking_station"
+      "act": 0,
+      "change": "keep"
     },
     {
       "id": "burnt:burnt_bamboo_mosaic_planks",
-      "act": 1,
+      "act": 0,
       "change": "keep",
-      "skill": "cooking",
-      "level": 1,
-      "station": "smoker:smoking_station"
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "burnt:burnt_bamboo_mosaic_slab",
-      "act": 1,
+      "act": 0,
       "change": "keep",
-      "skill": "cooking",
-      "level": 1,
-      "station": "smoker:smoking_station"
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "burnt:burnt_bamboo_mosaic_stairs",
-      "act": 1,
+      "act": 0,
       "change": "keep",
-      "skill": "cooking",
-      "level": 1,
-      "station": "smoker:smoking_station"
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "burnt:burnt_bamboo_planks",
-      "act": 1,
+      "act": 0,
       "change": "keep",
-      "skill": "cooking",
-      "level": 1,
-      "station": "smoker:smoking_station"
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "burnt:burnt_bamboo_pressure_plate",
-      "act": 1,
+      "act": 0,
       "change": "keep",
-      "skill": "cooking",
-      "level": 1,
-      "station": "smoker:smoking_station"
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "burnt:burnt_bamboo_slab",
-      "act": 1,
+      "act": 0,
       "change": "keep",
-      "skill": "cooking",
-      "level": 1,
-      "station": "smoker:smoking_station"
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "burnt:burnt_bamboo_stairs",
-      "act": 1,
+      "act": 0,
       "change": "keep",
-      "skill": "cooking",
-      "level": 1,
-      "station": "smoker:smoking_station"
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "burnt:burnt_bamboo_stalk",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 1,
-      "station": "smoker:smoking_station"
+      "act": 0,
+      "change": "keep"
     },
     {
       "id": "burnt:burnt_bamboo_trapdoor",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 1,
-      "station": "smoker:smoking_station"
+      "act": 0,
+      "change": "keep"
     },
     {
       "id": "burnt:burnt_barrel",
@@ -288,7 +273,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "burnt:burnt_birch_door",
@@ -303,18 +288,12 @@
     {
       "id": "burnt:burnt_book_shelf",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "change": "keep"
     },
     {
       "id": "burnt:burnt_bookshelf",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "change": "keep"
     },
     {
       "id": "burnt:burnt_button",
@@ -322,23 +301,17 @@
       "change": "keep",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "burnt:burnt_cactus",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "change": "keep"
     },
     {
       "id": "burnt:burnt_campfire",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "change": "keep"
     },
     {
       "id": "burnt:burnt_carpet",
@@ -346,31 +319,22 @@
       "change": "keep",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "burnt:burnt_carved_pumpkin",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "change": "keep"
     },
     {
       "id": "burnt:burnt_cave_vines",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "change": "keep"
     },
     {
       "id": "burnt:burnt_cave_vines_plant",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "change": "keep"
     },
     {
       "id": "burnt:burnt_cherry_door",
@@ -385,18 +349,12 @@
     {
       "id": "burnt:burnt_cobblestone",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "change": "keep"
     },
     {
       "id": "burnt:burnt_crops",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "change": "keep"
     },
     {
       "id": "burnt:burnt_dark_oak_door",
@@ -411,18 +369,12 @@
     {
       "id": "burnt:burnt_dirt",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "change": "keep"
     },
     {
       "id": "burnt:burnt_dirt_slab",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "change": "keep"
     },
     {
       "id": "burnt:burnt_door",
@@ -430,15 +382,12 @@
       "change": "keep",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "burnt:burnt_envelope",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "change": "keep"
     },
     {
       "id": "burnt:burnt_farmland",
@@ -456,15 +405,12 @@
       "change": "keep",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "burnt:burnt_fence_gate",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "change": "keep"
     },
     {
       "id": "burnt:burnt_fencegate",
@@ -472,119 +418,77 @@
       "change": "keep",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "burnt:burnt_fern",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "change": "keep"
     },
     {
       "id": "burnt:burnt_flesh_block",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "change": "keep"
     },
     {
       "id": "burnt:burnt_forest",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "change": "keep"
     },
     {
       "id": "burnt:burnt_forest_block",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "change": "keep"
     },
     {
       "id": "burnt:burnt_grass",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "change": "keep"
     },
     {
       "id": "burnt:burnt_grass_slab",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "change": "keep"
     },
     {
       "id": "burnt:burnt_grassy_earthen_clay",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "change": "keep"
     },
     {
       "id": "burnt:burnt_grassy_sandy_d_irt",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "change": "keep"
     },
     {
       "id": "burnt:burnt_hay",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "change": "keep"
     },
     {
       "id": "burnt:burnt_hay_block",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "change": "keep"
     },
     {
       "id": "burnt:burnt_high_grass",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "change": "keep"
     },
     {
       "id": "burnt:burnt_hollow_log",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "change": "keep"
     },
     {
       "id": "burnt:burnt_ivy",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "change": "keep"
     },
     {
       "id": "burnt:burnt_jack_o_lantern",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "change": "keep"
     },
     {
       "id": "burnt:burnt_jungle_door",
@@ -599,34 +503,22 @@
     {
       "id": "burnt:burnt_ladder",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "change": "keep"
     },
     {
       "id": "burnt:burnt_leaves",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "change": "keep"
     },
     {
       "id": "burnt:burnt_leaves_2",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "change": "keep"
     },
     {
       "id": "burnt:burnt_log",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 1,
-      "station": "smoker:smoking_station"
+      "act": 0,
+      "change": "keep"
     },
     {
       "id": "burnt:burnt_mangrove_door",
@@ -636,10 +528,7 @@
     {
       "id": "burnt:burnt_mangrove_roots",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "change": "keep"
     },
     {
       "id": "burnt:burnt_mangrove_trapdoor",
@@ -649,34 +538,22 @@
     {
       "id": "burnt:burnt_melon",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "change": "keep"
     },
     {
       "id": "burnt:burnt_moss",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "change": "keep"
     },
     {
       "id": "burnt:burnt_moss_carpet",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "change": "keep"
     },
     {
       "id": "burnt:burnt_moss_slab",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "change": "keep"
     },
     {
       "id": "burnt:burnt_oak_door",
@@ -701,18 +578,15 @@
     {
       "id": "burnt:burnt_path",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "change": "keep"
     },
     {
       "id": "burnt:burnt_planks",
-      "act": 1,
+      "act": 0,
       "change": "keep",
-      "skill": "cooking",
-      "level": 1,
-      "station": "smoker:smoking_station"
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "burnt:burnt_pressure_plate",
@@ -720,31 +594,22 @@
       "change": "keep",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "burnt:burnt_pumpkin",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "change": "keep"
     },
     {
       "id": "burnt:burnt_sail",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "change": "keep"
     },
     {
       "id": "burnt:burnt_scaffolding",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "change": "keep"
     },
     {
       "id": "burnt:burnt_slab",
@@ -752,15 +617,12 @@
       "change": "keep",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "burnt:burnt_soul_log_rotated",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "change": "keep"
     },
     {
       "id": "burnt:burnt_spruce_door",
@@ -778,23 +640,17 @@
       "change": "keep",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "burnt:burnt_sugar_cane",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "change": "keep"
     },
     {
       "id": "burnt:burnt_symmetric_sail",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "change": "keep"
     },
     {
       "id": "burnt:burnt_trapdoor",
@@ -802,31 +658,22 @@
       "change": "keep",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "burnt:burnt_vertical_slab",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "change": "keep"
     },
     {
       "id": "burnt:burnt_vine",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "change": "keep"
     },
     {
       "id": "burnt:burnt_wall",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "change": "keep"
     },
     {
       "id": "burnt:burnt_wood",
@@ -834,15 +681,12 @@
       "change": "keep",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "burnt:burnt_wool",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "change": "keep"
     },
     {
       "id": "burnt:charred_mycelium",
@@ -855,7 +699,7 @@
       "change": "keep",
       "skill": "cooking",
       "level": 1,
-      "station": "smoker:smoking_station"
+      "station": "minecraft:campfire"
     },
     {
       "id": "burnt:cooked_mushroom_stem",
@@ -863,7 +707,7 @@
       "change": "keep",
       "skill": "cooking",
       "level": 1,
-      "station": "smoker:smoking_station"
+      "station": "minecraft:campfire"
     },
     {
       "id": "burnt:cooked_red_mushroom_block",
@@ -871,7 +715,7 @@
       "change": "keep",
       "skill": "cooking",
       "level": 1,
-      "station": "smoker:smoking_station"
+      "station": "minecraft:campfire"
     },
     {
       "id": "burnt:copper_fire",
@@ -1369,7 +1213,7 @@
       "change": "recipe",
       "skill": "construction",
       "level": 15,
-      "station": "exile:workbench"
+      "station": "exile_core:workbench"
     },
     {
       "id": "burnt:smoke_sprite",
@@ -2609,12 +2453,15 @@
     {
       "id": "burnt:stripped_burnt_log",
       "act": 0,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "burnt:stripped_burnt_wood",
       "act": 0,
-      "change": "hide"
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "burnt:stripped_ember_log",

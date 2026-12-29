@@ -321,6 +321,8 @@ public final class FoodEvents {
     public void onSmelted(PlayerEvent.ItemSmeltedEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
         ItemStack out = event.getSmelting();
+        // The smoking station preserves an existing batch. It already trains Preserving via NicheMakes.
+        if (FoodStacks.smoked(out)) return;
         Food food = FoodStacks.food(out);
         if (food == null || !food.tier().isDish()) return;
         var furnace = FurnaceFlavor.open(player);

@@ -1,0 +1,10 @@
+{
+  "item.create_submarine.diving_chestplate.tooltip.summary": "Copper plating for a diver.",
+  "item.create_submarine.diving_chestplate.tooltip.condition1": "In deep water",
+  "item.create_submarine.diving_chestplate.tooltip.behaviour1": "A tank replenishes breath. Seek a dry compartment to escape pressure.",
+  "item.create_submarine.diving_leggings.tooltip.summary": "Copper plating for a diver.",
+  "item.create_submarine.diving_leggings.tooltip.condition1": "In deep water",
+  "item.create_submarine.diving_leggings.tooltip.behaviour1": "A tank replenishes breath. Seek a dry compartment to escape pressure.",
+  "item.create_submarine.diving_chestplate.tooltip.condition2": "When planning a dive",
+  "item.create_submarine.diving_chestplate.tooltip.behaviour2": "Check your air supply and keep a route back to the surface."
+}

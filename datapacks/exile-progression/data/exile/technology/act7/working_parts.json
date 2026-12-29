@@ -1,0 +1,23 @@
+{
+  "_comment": "Act 7 working-parts (#1145): its 4 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [
+    "exile:act5/working_parts"
+  ],
+  "ingredients": [
+    {
+      "item": "exile_core:star_kit"
+    },
+    {
+      "item": "exile_core:echo_kit"
+    }
+  ],
+  "count": 71,
+  "time": 35,
+  "unlocks": [
+    "exile_core:condensing_coil",
+    "exile_core:contact_comb",
+    "exile_core:orrery_mount",
+    "exile_core:sample_prism"
+  ],
+  "order": 731
+}

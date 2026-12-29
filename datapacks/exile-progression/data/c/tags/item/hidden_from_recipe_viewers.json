@@ -9426,14 +9426,6 @@
       "required": false
     },
     {
-      "id": "burnt:stripped_burnt_log",
-      "required": false
-    },
-    {
-      "id": "burnt:stripped_burnt_wood",
-      "required": false
-    },
-    {
       "id": "burnt:stripped_ember_log",
       "required": false
     },
@@ -14226,10 +14218,6 @@
       "required": false
     },
     {
-      "id": "chemlib:tin_dust",
-      "required": false
-    },
-    {
       "id": "chemlib:tin_oxide",
       "required": false
     },
@@ -17035,6 +17023,18 @@
     },
     {
       "id": "create_submarine:burning_wood",
+      "required": false
+    },
+    {
+      "id": "create_submarine:creative_oxygenator",
+      "required": false
+    },
+    {
+      "id": "create_submarine:diving_chestplate",
+      "required": false
+    },
+    {
+      "id": "create_submarine:diving_leggings",
       "required": false
     },
     {
@@ -19975,6 +19975,10 @@
     },
     {
       "id": "creategoggles:goggle",
+      "required": false
+    },
+    {
+      "id": "creategoggles:goggle_armor_trim_smithing_template",
       "required": false
     },
     {
@@ -28302,6 +28306,10 @@
       "required": false
     },
     {
+      "id": "exile_core:tin_dust",
+      "required": false
+    },
+    {
       "id": "exile_core:twilight_mangrove_branch",
       "required": false
     },
@@ -28323,6 +28331,10 @@
     },
     {
       "id": "exile_core:windswept_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:zinc_dust",
       "required": false
     },
     {

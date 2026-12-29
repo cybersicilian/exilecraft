@@ -1,12 +1,20 @@
 # Exilecraft (create-power family, docs/progression/families/create-power.md).
-# Only the keys the pack changes; NeoForge fills in the rest.
+# Pin the motor and alternator together. NeoForge fills in the remaining settings.
 # Units (design.md, Units): 1 FE = 100 J, so 1 FE/t = 2 kW; 1 su = 10 W. Every conversion loses something.
 
 [general]
 	# Was 480 FE/t at 256 RPM: an alternator took 16,384 su (164 kW) and gave 360 FE/t (720 kW), free power.
 	# At 96 the alternator gives 96 x 0.75 = 72 FE/t (144 kW, 88%) and the motor draws 96 FE/t (192 kW) for
-	# 164 kW of rotation (85%). A motor driving an alternator loses 25%, so no loop makes power.
+	# 164 kW of rotation (85%). At full speed the loop loses 25%. At lower RPM both rates round down.
 	fe_at_max_rpm = 96
+	max_stress = 16384
+
+[electric_motor]
+	motor_rpm_range = 256
+	motor_min_consumption = 8
+
+[alternator]
+	generator_efficiency = 0.75
 
 [electric_pump]
 	# Was 120 FE/t (240 kW) for one pump; a Create pump at 256 RPM is 1,024 su (10 kW). 6 FE/t is 12 kW,

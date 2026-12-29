@@ -45,11 +45,15 @@ final class ErrandRewards {
         Optional<Townsperson> person = town.flatMap(t -> t.settlement.person(giver.getUUID()));
         if (person.isEmpty()) return Optional.empty();
         UUID who = Characters.id(player);
+        Errands book = Errands.get(player.server);
+        if (book.met(who, e.ask().id())) return Optional.empty();
         if (e.ask().kind() == Ask.Kind.HUNT || e.ask().kind() == Ask.Kind.CLEAR) {
-            if (Errands.get(player.server).progress(who, e.ask().id()) < e.ask().amount()) return Optional.empty();
+            if (book.progress(who, e.ask().id()) < e.ask().amount()) return Optional.empty();
         } else if (!takeGoods(player, level, town.get(), e)) {
             return Optional.empty();
         }
+        // Claim after the goods are accepted, before any reward callback can repeat the hand-in.
+        book.done(who, e);
         Townsperson p = person.get();
         long pay = Math.min(e.pay(), p.purse);   // never money from nowhere: only what they hold now
         p.purse -= pay;
@@ -66,7 +70,6 @@ final class ErrandRewards {
             }
         }
         com.cybersicilian.exile_core.ask.ErrandPrizes.give(player, e.onDone());   // a prize in kind: a fishing errand pays in tackle
-        Errands.get(player.server).done(who, e);
         SettlementData.get(player.server).setDirty();
         com.cybersicilian.exile_core.ledger.Diary.delivered(player, e.ask(), giver.getName(),
                 TownErrands.subject(player, e.ask()), pay);

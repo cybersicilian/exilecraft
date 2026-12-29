@@ -21,9 +21,9 @@ Ledger: `ledger/quark.csv`, 414 rows; coverage 1052/1052 Quark, 392/392 Suppleme
 
 | Act | What arrives |
 | --- | --- |
-| 0 | Wood decor across every wood (posts, ladders, bookshelves, hedges, leaf carpets, hollow logs, vertical planks and slabs), stone variants (bricks, pillars, chiseled, polished, mud, sturdy stone, midori, shingles, thatch), Japanese palette, stools, crop crates, charcoal block, raw copper bricks, azalea and blossom woods; rope, flax, jars, pedestals, notice boards, blackboards, way signs, flags, awnings, buntings, daub and timber frames, lamps, presents; crabs, shibas |
+| 0 | Wood decor across every wood (posts, ladders, bookshelves, hedges, leaf carpets, hollow logs, vertical planks and slabs), stone variants (bricks, pillars, chiseled, polished, mud, sturdy stone, midori, shingles, thatch), Japanese palette, stools, crop crates, charcoal block, raw copper bricks, azalea and blossom woods; rope, flax, jars, pedestals, blackboards, way signs, flags, awnings, buntings, daub and timber frames, lamps, presents; crabs, shibas |
 | 1 | Iron decor (plates, grate, iron gate, candle holders, goblet, wind vane), raw iron bricks, ancient wood, abacus, trowel, the depth meter, quiver, cage; soap (lye); the Glimmering Weald, stonelings, the Forgotten, monster boxes |
-| 2 | Gold decor (Quark gold bars, gold doors, hourglass, clock block), raw gold bricks, lead doors, tinted jar; corundum (hook) |
+| 2 | Gold decor (Quark gold bars, gold doors, hourglass, clock block), raw gold bricks, lead doors; corundum (hook) |
 | 3 | Lapis bricks, prismarine variants (vanilla's act for prismarine) |
 | 4 | Nether stone and wood variants, soul sandstone, blaze lantern, crystal lamps (glowstone), soul lights; foxhounds, wraiths |
 | 5 | Netherite doors |
@@ -59,7 +59,7 @@ Ledger: `ledger/quark.csv`, 414 rows; coverage 1052/1052 Quark, 392/392 Suppleme
 **Exile Core data**: `furniture/quark.json` (bookshelves, stools, lamps, frames, potted plants, tiny potato),
 `furniture/amendments.json` (skull piles and candles, tool hook, hanging pots, ceiling banners), `furniture/supplementaries.json`
 extended (flags, buntings, awnings, presents, lamps, sconces, candle holders, wind vane, fire pit, urn) and corrected
-(clock and hourglass to Act 2 for gold; notice board, blackboard and statue to Act 0; `candelabra_silver` removed, not a
+(clock and hourglass to Act 2 for gold; blackboard and statue to Act 0; `candelabra_silver` removed, not a
 block in 4.1.4); `foods/quark.json` (crab legs, ancient fruit) and `foods/supplementaries.json` (candy, pancake, sugar cube).
 
 ## Cuts (full list in the ledger and cuts.md)
@@ -226,9 +226,9 @@ speedometer and its 9 model ids). Hides: 4 placed-item blocks. Folds: 0.
 
 ## Better in-world surfaces for pack systems
 
-- **Notice board** (Supplementaries): Commons' jobs, deeds and requests board (#28, #38) as is.
-- **Blackboard**: chalk-on-slate surface for Acts 0 to 2; now Act 0 by recipe. Good for station recipe slates and tallies.
-- **Pedestal, glass item frame, jar**: Commons' price displays (#26); the jar shows liquids and cookies in the world.
+- **Town requests** appear on the Legends notice board (#1365). Existing Supplementaries boards retain their furniture value.
+- **Blackboard**. One chalk stick, three wooden slabs and three cobbled deepslate make two boards. Draw with the stick or selected box colour. Black erases. Use an empty hand for connected boards.
+- **Pedestal, glass item frame, jar**: Commons' price displays (#26); the jar shows liquids, items and creatures in the world and in the carried tooltip. The old tinted jar has no item in 4.1.4.
   The shop-counter wall shelf is now Handcrafted's shelf (wave 3 cut Supplementaries' item shelf).
 - **Way sign**: player-placed signposts pointing to a named place: the surface for Commons' road links (#29).
 - **Hourglass, clock block, wind vane, depth meter**: time, wind and depth read in the world; the wind vane could show

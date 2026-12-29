@@ -19,8 +19,8 @@ configs, and Exile Core's furniture table against every kept furniture piece.
 | --- | --- |
 | 0 | Handcrafted furniture, trims, crockery, cushions; Chipped variants of wood, stone, wool, glass, terracotta, plants (carpenter's, mason, loom, botanist benches); FramedBlocks shapes (planks); Create Deco and D&D copper and andesite decor; cog cranks |
 | 1 | Macaw's wardrobes, bookshelves, coffee and glass tables, sink; Create: Interiors chairs; Chipped glassblower and tinkering table (iron, redstone, lanterns); Chisels & Bits (iron chisel); iron, zinc, brass decor (Create Deco, D&D, Bits 'n' Bobs); Copycats+ working copycats (zinc); Create: Framed glass and cardboard; D&D gearboxes, multimeter, stirling engine, sanding sail; milkshakes |
-| 2 | Chipped alchemy bench (amethyst, gold); gold decor and golden pots; D&D golden mixer |
-| 3 | Create Deco shipping containers and D&D containers (vault skins); D&D industrial fan and hydraulic press; lapis variants |
+| 2 | Chipped alchemy bench (amethyst, gold); gold decor and golden pots |
+| 3 | Create Deco shipping containers and D&D containers (vault skins); D&D hydraulic press; lapis variants |
 | 4 | Nether woods and stones in every set (crimson, warped, blackstone, basalt, quartz, glowstone, soul); obsidian; Create: Framed packages |
 | 5 | Netherite, lodestone, ancient debris, prismarine, sponge, sea lantern variants; D&D gatling breaker |
 | 6 | Diamond-block variants |
@@ -465,8 +465,9 @@ Unverified:
 - **create-core:** hide `create:copycat_step` and `create:copycat_panel` (FramedBlocks' panel and slab edge do it);
   test whether Create's wrench rotates framed blocks (then `framedblocks:framed_wrench` can go); Copycats+ and many
   decor recipes use the stonecutter, so whoever owns it decides whether the masonry table absorbs it.
-- **materials:** (done in wave 1: sheet and nugget tags, industrial iron into cast iron.) Confirm D&D's hydraulic
-  compacting is the only recipe for asurine, crimsite, ochrum, veridium, calcite and tuff (kept; they use up lava).
+- **materials:** (done in wave 1: sheet and nugget tags, industrial iron into cast iron.) Hydraulic
+  compacting consumes 500 mB lava per batch of asurine, crimsite, ochrum, veridium or tuff. Calcite takes a bone
+  block and diorite under heat. Keep the press for these distinct transformations.
 - **food:** food-table rows and nutrients for D&D's five milkshakes (kept at Act 1, Create mixer).
 - **create-power:** D&D's stirling engine is kept as an Act 1 small engine burning from the fuel table; cut it if it
   overlaps your power ladder.

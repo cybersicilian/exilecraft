@@ -154,6 +154,14 @@ public final class LevelBlockGrid implements BlockGrid {
     public static boolean hangs(Entity e) { return mayHang(e); }
 
     static FurnitureSpec hungSpec(Entity e) {
+        // A flying banner has two faces but only the front represents an item.
+        if (e instanceof net.minecraft.world.entity.Display.ItemDisplay face && face.getTags().contains("BF_Flag1")) {
+            var flag = face.getSlot(0).get();
+            if (flag.getItem() instanceof net.minecraft.world.item.BannerItem banner) {
+                if (HuntTrophies.species(flag).isPresent()) return FurnitureTable.INSTANCE.forKey(HuntTrophies.FURNITURE_ROW);
+                return FurnitureTable.INSTANCE.forBlock(banner.getBlock().defaultBlockState());
+            }
+        }
         if (e instanceof ItemFrame frame && !frame.getItem().isEmpty()) {
             FurnitureSpec held = FurnitureTable.INSTANCE.forKey(BuiltInRegistries.ITEM.getKey(frame.getItem().getItem()));
             if (held != null) return held;

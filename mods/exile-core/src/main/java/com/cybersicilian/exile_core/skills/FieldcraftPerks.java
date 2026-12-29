@@ -103,7 +103,6 @@ public final class FieldcraftPerks {
     private FieldcraftPerks() {}
 
     public static void init() {
-        NeoForge.EVENT_BUS.addListener(FieldcraftPerks::onFall);
         NeoForge.EVENT_BUS.addListener(FieldcraftPerks::onJoin);
         NeoForge.EVENT_BUS.addListener(FieldcraftPerks::onItemUse);
         NeoForge.EVENT_BUS.addListener(FieldcraftPerks::onBlockUse);
@@ -114,9 +113,7 @@ public final class FieldcraftPerks {
                 WATCH.remove(e.getEntity().getUUID()));
     }
 
-    private static void onFall(LivingFallEvent e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p) || e.getDistance() <= 3.5f || !p.isShiftKeyDown()
-                || !ExileSkills.has(p, BREAKFALL)) return;
+    static void breakfall(ServerPlayer p, LivingFallEvent e) {
         e.setDamageMultiplier(e.getDamageMultiplier() * BREAKFALL_SHARE);
         Vec3 look = p.getLookAngle();
         Vec3 flat = new Vec3(look.x, 0, look.z);
@@ -124,7 +121,8 @@ public final class FieldcraftPerks {
             p.setDeltaMovement(flat.normalize().scale(ROLL).add(0, 0.1, 0));
             p.hurtMarked = true;
         }
-        ExileXp.awardFirst(p, Skill.named("agility"), 4.0, "breakfall");
+        if (NicheActs.rationed(p, Landing.BREAKFALL_KEY, Landing.GAP))
+            ExileXp.awardFirst(p, Skill.AGILITY, 4.0, "breakfall");
     }
 
     /** Quiet Loose: a short-drawn arrow from the holder makes no sound in flight or landing. */

@@ -11,6 +11,7 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -39,6 +40,20 @@ public final class BestiaryBook extends SimpleJsonResourceReloadListener {
     /** The genus table, {@code exile/taxonomy/genera.json}: the ranks above each genus. */
     private static final ResourceLocation GENERA = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "exile/taxonomy/genera.json");
     private static volatile Systema systema = new Systema(Map.of(), Map.of());
+
+    private static volatile Map<ResourceLocation, List<ResourceLocation>> groups = Map.of();
+
+    /** Study and reward identity. Physical displays and released entities keep their actual form. */
+    public static ResourceLocation studyKey(ResourceLocation id) {
+        var group = groups.get(id);
+        return group == null ? id : group.getFirst();
+    }
+
+    /** Includes the old individual page keys for saves made before forms shared field notes. */
+    public static List<ResourceLocation> studyPages(ResourceLocation id) {
+        var group = groups.get(id);
+        return group == null ? List.of(id) : group;
+    }
 
     public static final BestiaryBook INSTANCE = new BestiaryBook();
 
@@ -96,12 +111,14 @@ public final class BestiaryBook extends SimpleJsonResourceReloadListener {
         });
         Systema systema = Systema.parse(genera(manager), files);
         BestiaryBook.systema = systema;
+        groups = StudyGroups.index(loaded, systema.species());
         Set<String> pages = loaded.keySet().stream().map(ResourceLocation::toString).collect(Collectors.toSet());
         Map<ResourceLocation, BestiaryEntry> out = new HashMap<>();
         for (String id : systema.species().keySet()) {
             ResourceLocation entity = ResourceLocation.tryParse(id);
             if (entity == null || loaded.containsKey(entity) || !BuiltInRegistries.ENTITY_TYPE.containsKey(entity)) continue;
-            systema.page(id, pages).ifPresent(page -> out.put(entity, loaded.get(ResourceLocation.parse(page))));
+            if (groups.containsKey(entity)) out.put(entity, loaded.get(studyKey(entity)));
+            else systema.page(id, pages).ifPresent(page -> out.put(entity, loaded.get(ResourceLocation.parse(page))));
         }
         return Map.copyOf(out);
     }

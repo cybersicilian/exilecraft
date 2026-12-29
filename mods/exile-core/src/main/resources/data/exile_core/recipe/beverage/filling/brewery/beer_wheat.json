@@ -6,13 +6,17 @@
     },
     {
       "type": "neoforge:mod_loaded",
+      "modid": "brewinandchewin"
+    },
+    {
+      "type": "neoforge:mod_loaded",
       "modid": "create"
     }
   ],
   "type": "create:filling",
   "ingredients": [
     {
-      "item": "brewery:beer_mug"
+      "item": "brewinandchewin:tankard"
     },
     {
       "type": "neoforge:single",

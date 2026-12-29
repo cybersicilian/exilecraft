@@ -54,11 +54,11 @@ hash = "5f0eb4e39957edd610dcb14f1fc7f001d276f21be2b7c1d9a44886223c700311"
 
 [[files]]
 file = "config/aether-common.toml"
-hash = "485a590d4e49958b833448b7379df1da6919a235ffd441b2b2e3d177eece8742"
+hash = "afbc657ec9941b934119baa8170022af5c566d93cf4b4696aeca7799af27f6fd"
 
 [[files]]
 file = "config/aether-server.toml"
-hash = "95be4e1cbf853032d728c78704d243e3f6aa95b7be1b431b308fd45ba767c941"
+hash = "804ed31732c5f272b74f76d397b3a21e867e9ac9cebf21058329a079343c637f"
 
 [[files]]
 file = "config/aether-startup.toml"
@@ -86,7 +86,7 @@ hash = "4b0e2eb9318e39a40a011adb1c033c394d49a607624eab1d266d3175f800cb80"
 
 [[files]]
 file = "config/almostunified/unification/materials.json"
-hash = "6c229ad14a58fa0d34e9bcfadf473c211d00533faf89fab89f8ced9150141f98"
+hash = "f5ca12c7e4a02aa26eee842b034181623c466ebe7a2f558e7933772dc44b4116"
 
 [[files]]
 file = "config/alpinewhispers-common.toml"
@@ -173,6 +173,10 @@ file = "config/ars_nouveau/glyph_summon_wolves.toml"
 hash = "20c24982df525ccf66ab4a99366f80b0e76b8373ef49bfc558e801768e6150ce"
 
 [[files]]
+file = "config/artifacts/items.toml"
+hash = "198542a1cdf5abb8a199161debe4122284f55f825e2746d0cf6968f80bb49ed0"
+
+[[files]]
 file = "config/ascended_quark-common.toml"
 hash = "5cc3101b9f2ff8c701c8bc34d1ba8acb8d8df6ba7fa69e0df9196e96a9ce15bc"
 
@@ -190,7 +194,7 @@ hash = "2e575b1cd82d87acd8cef382a2d6f8279c0eaa2f37b668fd46a768bc58db5fcc"
 
 [[files]]
 file = "config/betterfishtanks-common.toml"
-hash = "0d042452c1655c8aea9b15560a12ce31bfdeb2d85884eb43e3e1a636b62bb6b3"
+hash = "b3f51da98d36931a33b6b90b13d27eda4293e810268545ca77056047d00607db"
 
 [[files]]
 file = "config/betterfortresses/neoforge-1_21/itemframes.json"
@@ -222,7 +226,7 @@ hash = "781938e97b72075bf5054a13c4e814b97c3b8868f96aa157d6aff55181069cc0"
 
 [[files]]
 file = "config/camping-common.toml"
-hash = "7a2b52ca5533077e66abc58f4f6014561a5ff58ffa310e66593c4dd0d238a1fe"
+hash = "3a9a7f5c28f111d32a81ad3c606a4f0dd0e4b3f5b3cc5851aa137ad80daab477"
 
 [[files]]
 file = "config/carryon-common.toml"
@@ -238,7 +242,7 @@ hash = "8253be32ab97beabe3b058f60c4517b8c4200b8a6a5b865fb63fe10d6dd01d45"
 
 [[files]]
 file = "config/copycats-common.toml"
-hash = "cf6db785660e4af9d1e02845b8d627ad91ad3f1fe80d597cc03aefe6664d0932"
+hash = "42bb72a62a3e42d0a9b87e85352f7e8e8b165f88cbe93b1c9ba7251af2f746a7"
 
 [[files]]
 file = "config/cosycritters.json"
@@ -262,7 +266,7 @@ hash = "834b19288393b575fafd4f8cccf1d26d1b304272cad31fab2473d867e500a6f2"
 
 [[files]]
 file = "config/create_connected-common.toml"
-hash = "fb8edbb272db65f59a24195ce333c761f4919b24d69d1bb8b48a07c88b605b04"
+hash = "9eec1062cc40e32967ce0ece56aa96916492e1f20f6fb35e407152785e774f40"
 
 [[files]]
 file = "config/create_dragons_plus-common.toml"
@@ -270,7 +274,7 @@ hash = "f42161b1d2be2e5bd5e048bacdc9bb44f47a6cb74cead4267a54ccabd29f5e6f"
 
 [[files]]
 file = "config/create_dragons_plus-server.toml"
-hash = "4eeec9c8447192ab519eda97876e4261d02e49ea4ee2caf82ce38f8c3d10cb25"
+hash = "a953a37383a6343ce9ed0feb393d68c29c1f3f9c0414b256ad7ede994b160de0"
 
 [[files]]
 file = "config/create_enchantment_industry-common.toml"
@@ -281,20 +285,28 @@ file = "config/create_enchantment_industry-server.toml"
 hash = "90c3a295e9f5087252ed4972da846cf97fb78ab0f2747d1acae19eb1dee50767"
 
 [[files]]
+file = "config/create_hypertube-server.toml"
+hash = "945669e48f61aac449ee34afc46400cde00f6eda901e693a8bed86fe9b2be2af"
+
+[[files]]
 file = "config/create_jetpack-common.toml"
 hash = "f4fdb32d6621cc0ffc17788bca1b124a9621779208eda06e9a8ba809709b7380"
 
 [[files]]
 file = "config/create_mobile_packages-server.toml"
-hash = "1cc81f57f47cb8db06cd47a2fc069593d4596bf45fb71453121886227f9c72b1"
+hash = "12c9f754631a84fb071e72f6d114b9e32cf0f4f9d21d035945cd220c9ee71e1c"
 
 [[files]]
 file = "config/create_submarine-client.toml"
 hash = "e38558c715f01ec08abda913b77deb52ef8d024f6749127f0f89b67be68749fd"
 
 [[files]]
+file = "config/create_submarine-server.toml"
+hash = "1963e9db3a94bb1aca31a4b16f56e64c1b5898d36c5f8d6e9f61778603ec9177"
+
+[[files]]
 file = "config/createaddition-common.toml"
-hash = "ddf01b6c7223c0d4bb6d54214f8de4b97767908d5dd6b095155937b2de82344b"
+hash = "5c169a5a6cf596b4f08c0169d566726f78aa077033be57db92eb6c6670685430"
 
 [[files]]
 file = "config/createbigcannons-server.toml"
@@ -306,7 +318,7 @@ hash = "2f7c477f7f107749f17d65b18fbaf89866744d24dd1802fa6cb4983781d11508"
 
 [[files]]
 file = "config/createcobblestone-common.toml"
-hash = "7f32d3aae5b99eb58e487061a5cd89bcb35cbc9a7009158a7d17aaa783d677ee"
+hash = "1b971fdd5f1e0e5bdc8b37d8d48effe673fff44ebb36357537e4b05e9d731f45"
 
 [[files]]
 file = "config/createdieselgenerators-server.toml"
@@ -317,8 +329,16 @@ file = "config/createhorsepower-server.toml"
 hash = "5baed6bfb3e96b3b8fe19a03423b177d4befcad2ab535677065154a80202031a"
 
 [[files]]
+file = "config/createrailwaysnavigator-server.toml"
+hash = "94ad358e55a4c6f15ad130fbb7c08419481d5423d82dc363ccf7cf7cf3719ad2"
+
+[[files]]
 file = "config/crittersandcompanions-common.json5"
 hash = "e42497f9c23c999946e629aada530be39fe333a5eb06b168c44ec24bcea6b8ce"
+
+[[files]]
+file = "config/cropsloverain.toml"
+hash = "a7694fc778a041480815a33ef37bbd8e93060442038eecdd78875d39118cbcbb"
 
 [[files]]
 file = "config/curios-client.toml"
@@ -338,7 +358,7 @@ hash = "1673b1e9ca60de26cb0c6c246e7d9a37819469f3e0e56bbc4137b15d0b50dcb7"
 
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
-hash = "8d03b1cc93568f628a1dbce9d58ce4aeba3177751734e7e48d1b271892d92317"
+hash = "5f60f7c9d47a333bb8e3782b6903fd4b96c5f8afeee543f35891608ecbcafd73"
 
 [[files]]
 file = "config/defaultoptions/options.txt"
@@ -510,7 +530,7 @@ hash = "17e819f8dddf4ad1c88a69204042e7417d7f9fdd853b5c54ac5361e5a8c92115"
 
 [[files]]
 file = "config/goety/goety.toml"
-hash = "dd6b314685b62d08839806dbd8fb7b86113a6a386bdcd64c8bdaa1c9da5dde3e"
+hash = "7153c7a34ba638720f57e9d732e6df32da2039b63245c644a3d8811f3734df68"
 
 [[files]]
 file = "config/horseman-server.toml"
@@ -534,7 +554,7 @@ hash = "80507a5abd8ab605ab8e52ffa5d43157facb06902b56f39b3f28e8defec68b42"
 
 [[files]]
 file = "config/immersive_weathering-common.toml"
-hash = "5636d0b9c29534507900435859693e22c78556459a20a7defb7b8d3df1884435"
+hash = "cd2f4d6b9bab366e1bb5ed43f2692b375437833cd363487f96bca293c75a62e7"
 
 [[files]]
 file = "config/immersiveengineering-server.toml"
@@ -558,7 +578,7 @@ hash = "ee05a06e6361dba3a44a547fba0ca084c5a2fcfa6a282c5a5747af00945db303"
 
 [[files]]
 file = "config/light_bulb_addon_create_crafts_and__addions-common.toml"
-hash = "a41f88871a4881b5d08bb900e2a0825d12bce4c764a1f4f58426d1514276ae6a"
+hash = "5ffc4fd6231fc570d8f5b393ba5d0880f42f3ed30a21d9853c1e141bfde51b76"
 
 [[files]]
 file = "config/lootr-common.toml"
@@ -598,7 +618,7 @@ hash = "04a3285ea91da9d38310cbb71ef964a9d00d987f1c98935a42ff594f5f5436d1"
 
 [[files]]
 file = "config/numismatics-common.toml"
-hash = "fd368949efd15a8aa8c73439ace1c498d84a83a4dbb8393714b3e67cb09f8a65"
+hash = "d4687ef300cc1554dfddafc5f970fba38c3b6241332d118f633092d56d95387b"
 
 [[files]]
 file = "config/oritech-common.toml"
@@ -622,7 +642,7 @@ hash = "97793f6d17ca887f4f4a42f99aaa85a3f60fd5f8b7183ba1085aebb1a9d56ebb"
 
 [[files]]
 file = "config/particular-common.toml"
-hash = "fc4f1a9df70cd5c8e4f39a87e614dfe20757aff2e8bb1a00fb2adc1cff1b57e7"
+hash = "00fecf328180fe5eb5c8ccf76c34469c1743bc9e9c10fee2aa7ef0857b9d03c2"
 
 [[files]]
 file = "config/perception.yaml"
@@ -650,7 +670,7 @@ hash = "c57677c5d70c93752c97c4d6297febbbfa5c67c3e174278f70f872453c903d05"
 
 [[files]]
 file = "config/railways-server.toml"
-hash = "9953a29f6aa1a99394af719813652272088ffbff34ed0086693366f14f036e1f"
+hash = "d421509920e5ea981673a143fa2fd3d1bfd2c09fabe8e9a572407e5d11b65829"
 
 [[files]]
 file = "config/railways-untold/config.toml"
@@ -693,6 +713,10 @@ file = "config/serilum/collective.json"
 hash = "7afbd9d2ba98b5f3224fbb7f48ddafb5f4c052ebb7c41bd44b9af2a908c5b7d4"
 
 [[files]]
+file = "config/serilum/doubledoors.json"
+hash = "074103b4f6633bf986212d229777a93e080ab7dd190a546c70e7c8ce47b69d82"
+
+[[files]]
 file = "config/serilum/healingcampfire.json"
 hash = "8b4a7de1c73da391293ebe72f2cf408275a6f69d81d5a5499f0f9a98458147c0"
 
@@ -730,11 +754,11 @@ hash = "c424e3d6c905d58146ba73224434d48f1d4f679b1bc31c5c6dce2ea8df118ac8"
 
 [[files]]
 file = "config/superbwarfare-server.toml"
-hash = "18aee0067b07da098e86e86877501d4c68d6f8704f14ca85cde0f1160be11f66"
+hash = "4104c1ab32211542ada4c59b6e84139dc6a1065a88030c86c6b0e8286176adb4"
 
 [[files]]
 file = "config/supplementaries-common.toml"
-hash = "480eff8494a95152f44c7dbedb0d96301ef82a629f6cdd6f71772321921fbba5"
+hash = "86bd24fb6f6af362fbcdd6698045ff927f6f8115ca0dd2bd044890c77136cd77"
 
 [[files]]
 file = "config/tconstruct-common.toml"
@@ -766,7 +790,7 @@ hash = "d702ec7b8a124a526ed773c9f023c496f0d2740acfc0d5e8718f1c752fb1bf72"
 
 [[files]]
 file = "config/vampirism-balance.toml"
-hash = "4d328df60513a0b673664ab393649a8a9158fb28f0a76d4e70f8eb250c445607"
+hash = "b1804199ee5448c14adddd74a889bd12746e6a2270b90da993b732273247f6ca"
 
 [[files]]
 file = "config/vampirism-client.toml"
@@ -782,7 +806,7 @@ hash = "a8858c6aacebec30ea67769fe0234f9ac9a0f1ba7a7c5e86a6595569c4e88d9c"
 
 [[files]]
 file = "config/via_romana.json"
-hash = "98b23e41922e266a9253846870c031d1dade58b7c2d0c64e69b2839e6d3a78ce"
+hash = "1a4738e353ab12da2be9cffad248153601841e7e652e855acc35d8cdf49aa8f8"
 
 [[files]]
 file = "config/vinery-common.toml"
@@ -2953,4 +2977,4 @@ metafile = true
 
 [[files]]
 file = "shaderpacks/ExileLantern.zip"
-hash = "3b6d01774668bf6dab704f49c846df8b5b24569f9c496b8608eb9c249208c240"
+hash = "96b92bd4814cc40cdfe552c09e7d1672c0063dd5ebcc9677f93051d53c4f7d8d"

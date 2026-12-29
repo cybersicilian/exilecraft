@@ -18,7 +18,7 @@ weapon's own key material (docs/progression/families/celestial.md, act ladder), 
 import csv, glob, io, json, os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from gen_immersive_armors_prefabs import join_tags, parts, read, w  # noqa: E402
+from gen_immersive_armors_prefabs import parts, read, w  # noqa: E402
 import gen_monster_expansion_prefabs as me  # noqa: E402
 
 CS = "celestisynth"
@@ -159,21 +159,30 @@ def main(root, tags=True):
         if os.path.exists(attrs):
             w(root, f"data/exile_tinkers/weapon_attributes/{name}.json", read(attrs))
         if tags:
-            join_tags(root, f"exile_tinkers:{name}", f"exile_tinkers:{template}")
             leave_artefact_tags(root, f"exile_tinkers:{name}")
         w(root, f"data/{CS}/tags/item/wielded_as/{name}.json", {"replace": False, "values": [f"exile_tinkers:{name}"]})
+
+    if tags:
+        for path in glob.glob(os.path.join(root, "data/*/tags/item/**/*.json"), recursive=True):
+            join_file(path)
+
+
+# Shrieker's Scythe joins tool tags through its form. Inherit the uses without minting a unique drop.
+FORM_TAGS = {"shriekers_scythe": "#exile_tinkers:artefacts/scythe"}
 
 
 def join_file(path):
     """Join one tag file as main() would (for land.py --compose on a tag file other lanes also edit)."""
-    if "/artefacts/" in path.replace(os.sep, "/"):
+    normalized = path.replace(os.sep, "/")
+    if "/artefacts/" in normalized or os.path.basename(path) == "artefacts.json":
         return
     d = read(path)
     values = d.get("values", [])
     ids = [v if isinstance(v, str) else v.get("id") for v in values]
     changed = False
     for name, (template, *_rest) in WEAPONS.items():
-        if f"exile_tinkers:{template}" in ids and f"exile_tinkers:{name}" not in values:
+        matches = f"exile_tinkers:{template}" in ids or FORM_TAGS.get(template) in ids
+        if matches and f"exile_tinkers:{name}" not in ids:
             values.append(f"exile_tinkers:{name}")
             changed = True
     if changed:

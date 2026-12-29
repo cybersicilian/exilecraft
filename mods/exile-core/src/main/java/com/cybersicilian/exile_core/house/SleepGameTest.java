@@ -44,6 +44,48 @@ public final class SleepGameTest {
         }
     }
 
+    /** Sleeping beside the claimed bed is a common case when a party makes camp in town. */
+    @GameTest(template = "empty")
+    public static void fieldBedKeepsSpawnAndWarmsOnlyWhileOccupied(GameTestHelper helper) {
+        if (!net.neoforged.fml.ModList.get().isLoaded("camping")) {
+            helper.succeed();
+            return;
+        }
+        ServerPlayer player = MockPlayers.join(helper, "camper");
+        HouseData data = HouseData.get(player.server);
+        var owner = com.cybersicilian.exile_core.character.Characters.id(player);
+        var level = helper.getLevel();
+        BlockPos home = helper.absolutePos(new BlockPos(1, 1, 1));
+        BlockPos field = home.east();
+        var oldBlock = level.getBlockState(field);
+        try {
+            HouseData.House house = data.claim(owner);
+            house.dimension = level.dimension().location().toString();
+            house.bed = home;
+            player.setRespawnPosition(level.dimension(), home, 0, true, false);
+            for (String path : java.util.List.of("sleeping_bag_red", "tent_blue")) {
+                var block = net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(
+                        net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("camping", path));
+                level.setBlock(field, block.defaultBlockState(), 18);
+                player.setRespawnPosition(level.dimension(), field, 0, false, false);
+                helper.assertTrue(home.equals(player.getRespawnPosition()), "camp kept spawn for " + path);
+                player.setSleepingPos(field);
+                helper.assertTrue(Sleep.beddingLayers(player) == 1, "one layer for " + path);
+                helper.assertFalse(Sleep.sleptAtHome(player, field), "camp counted as home for " + path);
+                helper.assertFalse(Houses.isHomeBed(level, field), "camp granted Well Rested for " + path);
+                player.clearSleepingPos();
+                helper.assertTrue(Sleep.beddingLayers(player) == 0, "warmth stopped after leaving " + path);
+            }
+            helper.assertTrue(Sleep.sleptAtHome(player, home), "permanent home still works");
+        } finally {
+            player.clearSleepingPos();
+            level.setBlock(field, oldBlock, 18);
+            data.forget(owner);
+            MockPlayers.leave(player);
+        }
+        helper.succeed();
+    }
+
     /** #2765: a rented bed set as spawn stops being the spawn when the lease lapses; a running lease keeps it. */
     @GameTest(template = "empty")
     public static void aLapsedLeaseEndsItsBedsSpawn(GameTestHelper helper) {

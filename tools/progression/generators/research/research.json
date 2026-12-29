@@ -33,7 +33,8 @@
     "changes": ["keep", "recipe", "gate", "hook"],
     "min_items": 3,
     "small": "workshop",
-    "exclude": ["manifold:lab"],
+    "workshop_families": {"6": ["gear"]},
+    "exclude": ["manifold:lab", "oritech:laser_mirror"],
     "kitchen_unlocks": {
       "1": ["autumnity:cooked_turkey", "autumnity:foul_soup", "autumnity:pumpkin_bread", "minecraft:cake", "minecraft:cookie", "minecraft:pumpkin_pie"],
       "6": ["exile_core:lamplit_chowder", "exile_core:bloom_berry_tart"],

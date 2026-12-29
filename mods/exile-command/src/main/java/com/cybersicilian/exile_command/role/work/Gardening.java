@@ -125,7 +125,7 @@ final class Gardening {
             switch (ripe.get()) {
                 case BED -> {
                     drops.addAll(Block.getDrops(s, level, spot, null));
-                    level.removeBlock(spot, false);
+                    if (!level.removeBlock(spot, false)) return false;
                     resow(level, spot, s.getBlock(), drops);
                 }
                 case BUSH -> {
@@ -161,14 +161,14 @@ final class Gardening {
 
         /** Resows a cut bed from one seed of its own drops, when the crop is in season and can stand there. */
         private static void resow(ServerLevel level, BlockPos spot, Block crop, List<ItemStack> drops) {
-            Item seed = crop.asItem();
             BlockState young = crop.defaultBlockState();
+            Item seed = crop.getCloneItemStack(level, spot, young).getItem();
+            if (CoreWork.plantPinned(level, spot, young, seed)) return;
             if (!CoreWork.inSeason(level, spot, young) || !young.canSurvive(level, spot)) return;
             for (ItemStack d : drops) {
-                if (!d.is(seed)) continue;
-                ItemStack one = d.split(1);
-                level.setBlockAndUpdate(spot, young);
-                CoreWork.planted(level, spot, young, one);
+                if (d.isEmpty() || !d.is(seed)) continue;
+                if (!level.setBlockAndUpdate(spot, young)) return;
+                CoreWork.planted(level, spot, young, d.split(1));
                 return;
             }
         }

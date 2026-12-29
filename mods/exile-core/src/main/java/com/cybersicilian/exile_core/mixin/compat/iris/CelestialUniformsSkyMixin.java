@@ -64,6 +64,11 @@ abstract class CelestialUniformsSkyMixin {
                 // Where the fog must end so chunks load inside it, in blocks; 0 while the view is open (FogCover).
                 .uniform1f(UniformUpdateFrequency.PER_FRAME, "exileFogFar",
                         () -> com.cybersicilian.exile_core.progress.client.FogCover.uniform())
+                .uniform2f(UniformUpdateFrequency.PER_FRAME, "exileActFog", () -> {
+                    float end = com.cybersicilian.exile_core.progress.client.ActFogClient.shaderActEdge();
+                    float view = Minecraft.getInstance().gameRenderer.getRenderDistance();
+                    return new Vector2f(Math.max(view, end * 0.85F), end);
+                })
                 .uniform1f(UniformUpdateFrequency.PER_FRAME, "exileStarsHome",
                         () -> com.cybersicilian.exile_core.sky.StarsHome.amount()); // the Hollow Star fell: a full sky (#3200)
     }

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_portals.far;
 
+import com.cybersicilian.exile_core.compat.portals.PortalGates;
 import com.cybersicilian.exile_portals.net.Payloads;
 import com.cybersicilian.exile_portals.window.Window;
 import com.cybersicilian.exile_portals.window.Windows;
@@ -96,7 +97,7 @@ public final class FarViewers {
                 List<ServerPlayer> want = new ArrayList<>();
                 for (ServerPlayer p : near.players()) {
                     double lim = a != null && a.sent.contains(p.getUUID()) ? KEEP : WATCH;
-                    if (p.distanceToSqr(w.center()) <= lim * lim) want.add(p);
+                    if (p.distanceToSqr(w.center()) <= lim * lim && PortalGates.mayPreview(w.tag(), p)) want.add(p);
                 }
                 if (want.isEmpty() && a == null) continue;
                 if (a == null) {
@@ -256,6 +257,15 @@ public final class FarViewers {
     private static void flush(MinecraftServer server) {
         long now = server.getTickCount();
         for (Active a : ACTIVE.values()) {
+            // A viewer can lose access between refreshes. Close before sending either blocks or light.
+            if (!a.sent.isEmpty() && PortalGates.gated(a.window.tag())) {
+                for (Iterator<UUID> it = a.sent.iterator(); it.hasNext();) {
+                    ServerPlayer viewer = server.getPlayerList().getPlayer(it.next());
+                    if (viewer != null && PortalGates.mayPreview(a.window.tag(), viewer)) continue;
+                    it.remove();
+                    if (viewer != null) PacketDistributor.sendToPlayer(viewer, new Payloads.Close(a.window.id()));
+                }
+            }
             if (!a.pending.isEmpty()) {
                 Payloads.Delta d = new Payloads.Delta(a.window.id(), new ArrayList<>(a.pending.keySet()),
                         new ArrayList<>(a.pending.values()));

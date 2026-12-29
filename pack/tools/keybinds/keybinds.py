@@ -2,7 +2,8 @@
 """The pack's keys: contextual rules first, moved defaults only where a rule can't separate two bindings (#205, #234).
 
     python3 pack/tools/keybinds/keybinds.py            # check, then write pack/config/defaultoptions/keybindings.txt
-    python3 pack/tools/keybinds/keybinds.py --check    # check only
+    python3 pack/tools/keybinds/keybinds.py --check    # check the plan and the shipped file
+    python3 pack/tools/keybinds/keybinds.py --check-live <instance>/logs/exile-keys.tsv   # audit current keys without writing
     python3 pack/tools/keybinds/keybinds.py --report <instance>/logs/exile-keys.tsv   # refresh contexts from a game
     python3 pack/tools/keybinds/keybinds.py --apply <instance>   # give an older instance the plan (#3319)
 
@@ -22,7 +23,7 @@ chat, the hotbar) away from it.
 Default Options applies keybindings.txt as the defaults: a player's own changed keys are kept, and Reset in Controls
 returns to these.
 """
-import json, os, sys
+import argparse, json, os, sys
 from collections import defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -35,6 +36,19 @@ U = "key.keyboard.unknown"
 
 # binding -> (new key[:MODIFIER], why). Only what no rule can fix: two always-live bindings on one key.
 REMAP = {
+    "key.trashslot.delete_all": (U, "bulk discard reaches open containers and only the last stack can be recovered"),
+    "key.punchy.open_main_menu": ("key.keyboard.f8:SHIFT", "F8 toggles shaders"),
+    "key.punchy_moves.camera_editor": ("key.keyboard.f7:SHIFT", "F7 selects shaders"),
+    "key.punchy_moves.camera_toggle_v": ("key.keyboard.f7:CONTROL", "V casts the selected spell"),
+    "key.punchy_moves.free_camera": ("key.keyboard.backslash", "B opens the backpack"),
+    "key.punchy_moves.emote_menu": ("key.keyboard.f10", "C is crawl"),
+    "key.punchy.inspect": ("key.keyboard.i:CONTROL", "I looks up a hovered item"),
+    "key.punchy.triggerable.punchy_sword_inspect_old": (U, "use Inspect, J opens the Ledger"),
+    "key.punchy.triggerable.punchy_sword_inspect_rework": (U, "use Inspect, G opens accessories"),
+    **{"key.aero_cam_sync.devtest." + name: (U, "development controls stay available in Controls")
+       for name in ("collision", "policy", "probe", "snapshot", "suppress", "third_person", "vanilla_eye")},
+    **{"key.electrodynamics." + name: (U, "the pack uses the monazite, not this equipment")
+       for name in ("jetpackascend", "jetpackmode", "servoleggingsmode", "swapbattery", "togglenvgs", "toggleservoleggings")},
     "iris.keybind.toggleShaders": ("key.keyboard.f8", "K is Quark's lock rotation; shaders live on the F keys"),
     "iris.keybind.shaderPackSelection": ("key.keyboard.f7", "O was Apotheosis' radial mining; kept beside the toggle"),
     "iris.keybind.reload": ("key.keyboard.f8:CONTROL", "R is the spell wheel"),
@@ -171,7 +185,6 @@ PAIRS = {
     frozenset(("key.left", "key.superbwarfare.move_left")): "Superb Warfare drives with the walking keys",
     frozenset(("key.right", "key.superbwarfare.move_right")): "Superb Warfare drives with the walking keys",
     frozenset(("key.back", "key.immersiveengineering.magnetEquip")): "IE's magnet glove is a double tap of walking back",
-    frozenset(("key.scholar.remove_page_left", "key.trashslot.delete_all")): "different screens: a Scholar book and an inventory's trash slot",
 }
 # Vanilla keys no rule may take away (NeoForge gives these the IN_GAME context).
 RESERVED = {
@@ -284,16 +297,22 @@ def check(binds, contexts, rules):
             if "*" not in b and b not in binds:
                 errors.append(f"pack.json names an unknown binding: {b}")
     final = {n: (REMAP[n][0] if n in REMAP else k) for n, k in binds.items()}
+    return final, errors + conflicts(final, contexts, rules, apart, defaults=True)
+
+
+def conflicts(final, contexts, rules, apart, defaults=False):
+    errors = []
     groups = defaultdict(list)
     for n, k in final.items():
         key, mod = split(k)
         if key != U:
             when, prio, index = rule_for(n, rules)
             groups[(key, mod)].append((n, context_of(n, contexts, when), index, prio))
-    for key, owner in EXCLUSIVE.items():
-        owners = [(row[0], mod) for (code, mod), rows in groups.items() if code == key for row in rows]
-        if owners != [(owner, "NONE")]:
-            errors.append(f"EXCLUSIVE {key} must belong only to {owner}, found {owners}")
+    if defaults:
+        for key, owner in EXCLUSIVE.items():
+            owners = [(row[0], mod) for (code, mod), rows in groups.items() if code == key for row in rows]
+            if owners != [(owner, "NONE")]:
+                errors.append(f"EXCLUSIVE {key} must belong only to {owner}, found {owners}")
     for (key, mod), members in sorted(groups.items()):
         for i, (a, ca, wa, pa) in enumerate(members):
             for b, cb, wb, pb in members[i + 1:]:
@@ -309,7 +328,34 @@ def check(binds, contexts, rules):
                 if key in SHARED or frozenset((a, b)) in PAIRS or frozenset((wa, wb)) in apart:
                     continue
                 errors.append(f"CLASH {key} {mod}: {a} and {b} (priority {pa}, {ca}/{cb})")
-    return final, errors
+    return errors
+
+
+def check_live(path, rules):
+    """Read current bindings, including player changes and new mods. Never apply REMAP here."""
+    keys, contexts = {}, {}
+    for line in read_lines(path):
+        fields = line.split("\t")
+        if len(fields) != 9 or not all(fields[i] for i in (0, 2, 3, 6)):
+            sys.exit("Expected a nine-column exile-keys.tsv report")
+        name, _, key, modifier, _, _, context, _, _ = fields
+        if name in keys:
+            sys.exit(f"Duplicate binding in report: {name}")
+        keys[name] = f"{key}:{modifier}"
+        contexts[name] = context
+    if not keys:
+        sys.exit("Empty key report")
+    added = sorted(set(keys) - load_defaults().keys())
+    print(f"{len(keys)} current bindings, {len(added)} outside the recorded defaults")
+    for name in added:
+        print(f"NEW {name} {keys[name]}")
+    errors = conflicts(keys, contexts, rules, load_disjoint(len(rules)))
+    if errors:
+        sys.exit("\n".join(errors))
+
+
+def render(final):
+    return "".join(f"key_{n}:{':'.join(split(final[n]))}\n" for n in sorted(final))
 
 
 def refresh_from_report(path):
@@ -372,11 +418,21 @@ def apply_to(instance):
 
 
 def main():
-    if len(sys.argv) == 3 and sys.argv[1] == "--apply":
-        apply_to(sys.argv[2])
+    parser = argparse.ArgumentParser(description="Generate or check the pack's contextual keys.", allow_abbrev=False)
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--check", action="store_true", help="verify the shipped plan without writing")
+    modes.add_argument("--check-live", metavar="TSV", help="audit current assignments without writing")
+    modes.add_argument("--report", metavar="TSV", help="refresh recorded contexts and generate defaults")
+    modes.add_argument("--apply", metavar="INSTANCE", help="back up and migrate an older instance")
+    args = parser.parse_args()
+    if args.check_live is not None:
+        check_live(args.check_live, load_rules())
         return
-    if len(sys.argv) == 3 and sys.argv[1] == "--report":
-        refresh_from_report(sys.argv[2])
+    if args.apply is not None:
+        apply_to(args.apply)
+        return
+    if args.report is not None:
+        refresh_from_report(args.report)
     binds, contexts, rules = load_defaults(), load_contexts(), load_rules()
     final, errors = check(binds, contexts, rules)
     for e in errors:
@@ -385,14 +441,17 @@ def main():
         sys.exit(1)
     ruled = sum(1 for n in binds if rule_for(n, rules)[1] > 0)
     print(f"{len(binds)} bindings: {ruled} contextual, {len(REMAP)} moved, no clashes outside the shared keys")
-    lines = [f"key_{n}:{':'.join(split(final[n]))}" for n in sorted(final)]
-    if "--check" in sys.argv:
-        if read_lines(OUT) != lines:
-            sys.exit("Stale default keybindings. Regenerate with keybinds.py")
+    expected = render(final)
+    if args.check:
+        if not os.path.isfile(OUT):
+            sys.exit("Missing defaultoptions/keybindings.txt")
+        with open(OUT) as f:
+            if f.read() != expected:
+                sys.exit("Stale defaultoptions/keybindings.txt. Regenerate with pack/tools/keybinds/keybinds.py")
         return
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w") as f:
-        print(*lines, sep="\n", file=f)
+        f.write(expected)
     print(f"wrote {os.path.relpath(OUT, ROOT)}")
 
 

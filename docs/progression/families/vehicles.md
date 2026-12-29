@@ -24,8 +24,44 @@ alloy); no structure loot, no gear. Worldgen: Railways Untold's track network, S
 | 7 | Electric trains: pantograph and tensioning device (nickel) on the one FE network | |
 | 8 | Levitite airships (End stone) | |
 
-Pantographs are Act 7 FE, not the Act 3 Crafts and Additions bridge: the catenary is an overhead form of the one FE
-network, only for trains.
+At Act 7 raise a pantograph on an assembled train. Terminate each powered span at a tensioning device.
+Put an FE output directly beside the block where the wire connects. Contact with the lower wire costs
+25 FE per burn tick once prepaid fuel runs down. Two collectors on a train still pay once. An empty
+source, broken wire or unloaded feed leaves normal fuel and speed rules in effect. Handcars stay manual.
+
+## Tubes and train stations
+
+An entrance opens at 16 RPM. It and each accelerator use four stress units per RPM. A second entrance
+or an accelerator helps a slow rider reach the speed limit. Wrench an accelerator to brake before a junction.
+The limit follows Create’s powered curve speed, normally 20 blocks per second. A fueled scheduled train
+can reach 40 on straight track. Without fuel a standard train can still crawl.
+
+At a station, connect an Advanced Display with a Display Link. Wrench the display and choose Departure Board.
+Show the service name, destination and departure time. The display lead is 1,200 ticks. Look up transfers
+in the Navigator and terrain in the Ledger.
+
+Compare a 64-block commute and a 1,024-block line with one and four riders. Count loaded shafts and
+fuel ticks separately. Check actual arrival times, manual and scheduled trains, full and empty tanks,
+rapid re-entry, boosted junctions, switching, braking, client interpolation and unloaded chunks.
+
+## First loaded flight
+
+1. Assemble the hull with the Physics Assembler. Load the cargo you plan to carry before trimming the craft.
+2. Place Ballast Stones low on the light side. The first layer in a space weighs two units. Further layers
+   weigh one each. Move existing ballast before adding more weight.
+3. Check steering and propeller direction at low speed. The Aeroworks Gyroscope can help hold the hull level
+   once powered by rotation. Recheck the balance after unloading.
+4. Test a Solid Fuel Thruster with the hatch shut, a single piece of fuel and a clear flight path.
+   Pulse redstone to ignite it. Removing the signal leaves it burning. An open hatch can draw from storage
+   behind it and light the next item automatically.
+
+### Moving deck checks
+
+Board a banking hull and compare the horizon and player model in both views. Grab a wall, hang clear of
+the deck, climb back on and dismount. Check for a second turn during the transition and a lingering tilt on land.
+Repeat on a train to check its separate camera path. For lift, compare a tower, a stationary deck and the same
+deck moving underfoot. Hold ascent at eight blocks, then cross the edge over deep water. Check for added thrust
+with wings, in a seat and while gliding.
 
 ## What the data pack, configs and Core data change
 
@@ -93,8 +129,8 @@ helmet -> the turret. Creative physics staff.
    manifest's `train_track` (wood) and `train_pilot`, `bogie_steps`, `grab_rails` (metal) members. Done when the family
    test finds no gap (check.py: 0) and TrainPartsGameTest passes in a full-pack run.
 9. **Steam 'n' Rails smoke test.** What: start a server with the unofficial 1.21.1 port (0.2.1; hexcasting and
-   voicechat optional deps), run a train, check CBC casts take Tinkers' molten metal and that pantograph wires move no
-   FE without a tensioning device. Why: an unofficial port is the biggest crash risk. Where: the Mac dev instance.
+   voicechat optional deps), run a train, check CBC casts take Tinkers' molten metal and compare normal fuel
+   with catenary at switches, wire gaps, sloped crossings and dimension boundaries. Meter the FE source. Why: an unofficial port is the biggest crash risk. Where: the Mac dev instance.
    Done when all three pass or the failures have issues.
 
 **Where the hooks stand (2026-12-09, #128):** 1 done (#544). 2 done (#956; Exploration from finds, not distance; the
@@ -128,6 +164,15 @@ cart's calories are #912.
    cut glider"). The paraglider glides from Act 0 and climbs only on updrafts (heat, fans, vents), spending the one
    stamina wheel it shares with ParCool; the jetpack is a builder's hover pack capped at 8 blocks above ground (Act 4, steel);
    wings are true flight. The netherite jetpack is cut.
+
+   The chest pack needs a solid upper face underfoot. It follows a moving deck and loses lift beyond its edge.
+   A nearby wall gives no lift. It gives way to wings and fuelled packs worn on the back, even when their fuel runs
+   out. It cannot accelerate an elytra. Underwater swimming still uses the tank.
+
+   Check both sides with a charged tank. Hold jump beside a tall wall, cross from scaffolding onto a moving deck,
+   then step over its edge above deep air. Height is measured from the surface directly below the player. Repeat
+   during a bank, with the engine off, riding a seat, with each back pack, and while gliding with an elytra.
+   Confirm a single source of movement and fuel use, and no fall reset when the chest pack is inactive.
 2. **Balloons before airships.** Options: hot-air balloons at Act 4 and levitite airships at Act 8; or all lift at
    Act 8 as the design's vehicle table says (and cut envelopes and the burner, since two lift systems at one act is
    one job done twice). Recommend and applied: balloons at Act 4 (fuelled, slow, polluting), levitite at Act 8

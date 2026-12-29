@@ -25,27 +25,45 @@ public final class BestiaryStudies implements INBTSerializable<CompoundTag> {
     private LastIteration lastDeath = LastIteration.EMPTY;
     private final Map<ResourceLocation, LastIteration> deaths = new HashMap<>();
 
-    public int count(ResourceLocation entity) { return counts.getOrDefault(entity, 0); }
+    public int count(ResourceLocation entity) {
+        int total = 0;
+        for (var id : BestiaryBook.studyPages(entity)) total += counts.getOrDefault(id, 0);
+        return total;
+    }
 
     /** Adds studies; returns the new count. */
-    public int add(ResourceLocation entity, int n) { return counts.merge(entity, Math.max(0, n), Integer::sum); }
+    public int add(ResourceLocation entity, int n) {
+        counts.merge(BestiaryBook.studyKey(entity), Math.max(0, n), Integer::sum);
+        return count(entity);
+    }
 
-    public boolean knowsFood(ResourceLocation entity, String item) { return foods.getOrDefault(entity, Set.of()).contains(item); }
+    public boolean knowsFood(ResourceLocation entity, String item) {
+        for (var id : BestiaryBook.studyPages(entity)) if (foods.getOrDefault(id, Set.of()).contains(item)) return true;
+        return false;
+    }
 
     /** Notes a food it likes; false when it was known. */
-    public boolean learnFood(ResourceLocation entity, String item) { return foods.computeIfAbsent(entity, k -> new HashSet<>()).add(item); }
+    public boolean learnFood(ResourceLocation entity, String item) {
+        return !knowsFood(entity, item) && foods.computeIfAbsent(BestiaryBook.studyKey(entity), k -> new HashSet<>()).add(item);
+    }
 
     /** Field Notes: the biome id where it was first seen, or null. */
-    public String seenIn(ResourceLocation entity) { return seen.get(entity); }
+    public String seenIn(ResourceLocation entity) {
+        for (var id : BestiaryBook.studyPages(entity)) if (seen.containsKey(id)) return seen.get(id);
+        return null;
+    }
 
     /** Notes where it was first seen; a later sighting changes nothing. */
-    public void noteSeen(ResourceLocation entity, String biome) { seen.putIfAbsent(entity, biome); }
+    public void noteSeen(ResourceLocation entity, String biome) { if (seenIn(entity) == null) seen.put(BestiaryBook.studyKey(entity), biome); }
 
     /** The level of the last one studied in the flesh (a kill, a sketch), or 0 when none was. */
-    public int level(ResourceLocation entity) { return levels.getOrDefault(entity, 0); }
+    public int level(ResourceLocation entity) {
+        for (var id : BestiaryBook.studyPages(entity)) if (levels.containsKey(id)) return levels.get(id);
+        return 0;
+    }
 
     /** Notes the level of the one just studied; the page shows it over the species' usual level. */
-    public void noteLevel(ResourceLocation entity, int level) { if (level > 0) levels.put(entity, level); }
+    public void noteLevel(ResourceLocation entity, int level) { if (level > 0) levels.put(BestiaryBook.studyKey(entity), level); }
 
     /** What ended the player's last Iteration, or {@link LastIteration#EMPTY} if no creature did (#3243). */
     public LastIteration lastDeath() { return lastDeath; }
@@ -105,7 +123,7 @@ public final class BestiaryStudies implements INBTSerializable<CompoundTag> {
         CompoundTag lv = tag.getCompound(LEVELS);
         for (String key : lv.getAllKeys()) {
             ResourceLocation id = ResourceLocation.tryParse(key);
-            if (id != null) noteLevel(id, lv.getInt(key));
+            if (id != null) levels.put(id, lv.getInt(key));
         }
         CompoundTag where = tag.getCompound(SEEN);
         for (String key : where.getAllKeys()) {
@@ -115,7 +133,7 @@ public final class BestiaryStudies implements INBTSerializable<CompoundTag> {
         CompoundTag eats = tag.getCompound(FOODS);
         for (String key : eats.getAllKeys()) {
             ResourceLocation id = ResourceLocation.tryParse(key);
-            if (id != null) eats.getList(key, Tag.TAG_STRING).forEach(i -> learnFood(id, i.getAsString()));
+            if (id != null) eats.getList(key, Tag.TAG_STRING).forEach(i -> foods.computeIfAbsent(id, k -> new HashSet<>()).add(i.getAsString()));
         }
         for (String key : tag.getAllKeys()) {
             ResourceLocation id = ResourceLocation.tryParse(key);

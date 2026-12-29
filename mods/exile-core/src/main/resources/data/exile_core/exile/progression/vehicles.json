@@ -2188,10 +2188,7 @@
     {
       "id": "create_submarine:creative_oxygenator",
       "act": 6,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 38,
-      "station": "exile:engineering_bench"
+      "change": "hide"
     },
     {
       "id": "create_submarine:decompression_chamber",
@@ -2203,19 +2200,13 @@
     },
     {
       "id": "create_submarine:diving_chestplate",
-      "act": 6,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 38,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_submarine:diving_leggings",
-      "act": 6,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 38,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_submarine:electrolyzer",

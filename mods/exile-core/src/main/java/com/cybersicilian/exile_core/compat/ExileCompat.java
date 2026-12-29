@@ -71,7 +71,8 @@ public final class ExileCompat {
         if (mods.isLoaded("celestech")) com.cybersicilian.exile_core.compat.celestech.HermeticSeal.init();   // worn air (#942)
         if (mods.isLoaded(CURIOS)) com.cybersicilian.exile_core.compat.curios.CuriosAmmo.init();
         if (mods.isLoaded(CURIOS)) com.cybersicilian.exile_core.compat.curios.CuriosKindSlots.init();   // perk slots, #265
-        if (mods.isLoaded(TWILIGHT) && com.cybersicilian.exile_core.compat.portals.SeeThroughPortals.get().isPresent()) {
+        // Core can construct before the portal bridge registers. Saved pools need the gate either way.
+        if (mods.isLoaded(TWILIGHT)) {
             com.cybersicilian.exile_core.compat.twilight.TwilightPools.init();
         }
         if (mods.isLoaded(CURIOS)) {

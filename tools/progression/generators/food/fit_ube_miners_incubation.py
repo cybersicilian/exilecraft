@@ -123,6 +123,8 @@ def fit_recipes(mods, acts, idx):
             if rid == f"{MD}:cutting/wild_cave_carrot":
                 outs = [o for o in outs if o != f"{MD}:gossypium"]  # rewritten below, not switched off
             off = any(o in MERGE or o in CUT for o in outs)
+            # One stew in the pot. Keep portable cooked fillings on the grid.
+            off = off or rid in (f"{MD}:alt_insect_wrap", f"{MD}:cooking/alt_insect_stew")
             off = off or (t == f"{UB}:baking_mat" and not all(o.startswith(UB + ":") for o in outs))
             off = off or t == "minecraft:smithing_transform" or rid.startswith(f"{MD}:create/")
             res_keys = ("result", "results", "output")
@@ -138,6 +140,13 @@ def fit_recipes(mods, acts, idx):
             r2 = {**json.loads(ins), **{k: r[k] for k in res_keys if k in r}}
             if rid == f"{MD}:cutting/wild_cave_carrot":  # gossypium off: the wild carrot gives carrots only
                 r2["result"] = [x for x in r2["result"] if "gossypium" not in json.dumps(x)]
+            if rid == f"{MD}:cutting/vegan_patty":
+                # A patty still qualifies as a full baked carrot in the feast recipe.
+                drop, = r2["result"]
+                r2["result"] = [{**drop, "item": {**drop["item"], "count": 1}}]
+            if rid == f"{MD}:insect_wrap":
+                r2["ingredients"] = [{"tag": "c:foods/bread"}, {"tag": "minersdelight:cooked_insect_meat"},
+                                     {"tag": "c:foods/onion"}]
             if json.dumps(r2, sort_keys=True) != json.dumps(r, sort_keys=True):
                 r = r2
                 fk.write(fk.rpath(rid), r)

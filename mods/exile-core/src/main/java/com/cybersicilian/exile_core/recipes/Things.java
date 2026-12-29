@@ -29,6 +29,17 @@ public record Things(List<Thing> options, long amount) {
 
     public boolean isEmpty() { return options.isEmpty(); }
 
+    /** Project only the drawn choices. Writers, lookups and saved plans retain the original alternatives. */
+    public Things discovered() {
+        if (options.isEmpty()) return this;
+        if (options.size() == 1) return Known.visible(first()) ? this : EMPTY;
+        List<Thing> visible = options.stream().filter(Known::visible).toList();
+        if (visible.size() == options.size()) return this;
+        return visible.isEmpty() ? EMPTY : new Things(visible, amount);
+    }
+
+    public Things displayed() { return Known.previewing() ? this : discovered(); }
+
     /** The option showing now; held still while Shift is down. */
     public Thing shown() {
         if (options.isEmpty()) return null;

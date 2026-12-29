@@ -5,7 +5,7 @@
       "name": "Immersive Engineering",
       "subsystems": {
         "wires": {"name": "Overhead wire", "pillar": "power", "act": 3,
-          "role": "Coils, connectors and transformers carry power between buildings (LV Act 3, MV 4, HV 5) on treated-wood or steel posts; wires inside buildings stay Create's.",
+          "role": "Use coils and connectors between buildings. Match the wire tier at each end and use transformers between tiers. LV opens in Act 3, MV in Act 4 and HV in Act 5. Use Core energy wires indoors.",
           "leaf": "the grid between buildings",
           "takes": [
             {"from": "createaddition:power", "via": "power", "what": "the alternator's charge rides the wire"},

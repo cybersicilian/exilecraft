@@ -1,0 +1,18 @@
+{
+  "cast": {
+    "tag": "tconstruct:casts/multi_use/wire"
+  },
+  "cooling_time": 31,
+  "fluid": {
+    "amount": 45,
+    "tag": "c:molten_lead"
+  },
+  "neoforge:conditions": [
+    {
+      "tag": "c:wires/lead",
+      "type": "mantle:tag_filled"
+    }
+  ],
+  "result": "exile_core:lead_wire",
+  "type": "tconstruct:casting_table"
+}

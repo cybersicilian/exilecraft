@@ -11,7 +11,10 @@ import appeng.blockentity.networking.WirelessAccessPointBlockEntity;
 import appeng.items.tools.powered.WirelessTerminalItem;
 import com.cybersicilian.exile.rules.Ammo;
 import com.cybersicilian.exile.rules.AmmoRefill;
+import com.cybersicilian.exile_core.accessory.AccessoryPool;
 import com.cybersicilian.exile_core.compat.ExileCompat;
+import com.cybersicilian.exile_core.event.NicheActs;
+import com.cybersicilian.exile_core.progress.Acts;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.gear.AmmoSlots;
 import it.unimi.dsi.fastutil.objects.Object2LongMap;
@@ -29,12 +32,11 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
- * Wireless resupply (combat-classes.md, Act 7; #543): with an AE2 wireless terminal carried or worn (ae2wtlib's
- * terminals are AE2's subclasses, and its terminal slot is a Curios slot), linked to a network whose powered wireless
+ * Wireless resupply (combat-classes.md, Act 9, #543). With an AE2 terminal in the accessory pool
+ * (ae2wtlib terminals are AE2 subclasses), linked to a network whose powered wireless
  * access point reaches you, an empty ammo slot refills from that network. Slots still holding ammo are left alone; an
  * empty one takes the ammo of its kind ({@code #curios:<slot>}) the network holds most of, the same pick as a store's
  * refill ({@link AmmoRefill#plan}). Each round costs the terminal's battery {@link #AE_PER_ROUND} and the network its
@@ -54,9 +56,10 @@ public final class WirelessResupply {
 
     private static void onTick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer p) || p.tickCount % EVERY != 0 || p.isSpectator()
-                || !AmmoSlots.installed() || !anyEmpty(p)) return;
+                || !p.isAlive() || !NicheActs.real(p) || !AmmoSlots.installed() || !anyEmpty(p)) return;
         ItemStack terminal = terminal(p);
-        if (!(terminal.getItem() instanceof WirelessTerminalItem item)) return;
+        if (!(terminal.getItem() instanceof WirelessTerminalItem item) || Acts.of(p) < 9
+                || !item.hasPower(p, AE_PER_ROUND, terminal)) return;
         IGrid grid = item.getLinkedGrid(terminal, p.level(), msg -> {});
         if (grid == null || !reaches(grid, p)) return;
         int moved = 0;
@@ -74,14 +77,12 @@ public final class WirelessResupply {
         return false;
     }
 
-    /** The first wireless terminal in the inventory, else one worn in a Curios slot, else empty. */
+    /** The first worn terminal owns refills even when it goes flat. Never drain a spare or switch networks. */
     private static ItemStack terminal(ServerPlayer p) {
-        for (int i = 0; i < p.getInventory().getContainerSize(); i++) {
-            ItemStack s = p.getInventory().getItem(i);
-            if (s.getItem() instanceof WirelessTerminalItem) return s;
+        for (ItemStack stack : AccessoryPool.worn(p)) {
+            if (stack.getItem() instanceof WirelessTerminalItem) return stack;
         }
-        if (!ModList.get().isLoaded(ExileCompat.CURIOS)) return ItemStack.EMPTY;
-        return com.cybersicilian.exile_core.compat.curios.CuriosKit.firstWorn(p, s -> s.getItem() instanceof WirelessTerminalItem);
+        return ItemStack.EMPTY;
     }
 
     /** Whether an active access point on {@code grid}, in the player's level, has them in range (AE2's own test). */

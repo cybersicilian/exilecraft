@@ -9,6 +9,11 @@ package com.cybersicilian.exile.rules;
 public final class Husbandry {
     private Husbandry() {}
 
+    /** The shortest coop stay is 200 ticks. An egg due during that stay belongs in the coop. */
+    public static boolean coopVisit(boolean adult, boolean fed, boolean brooding, int ticksToEgg) {
+        return adult && fed && !brooding && ticksToEgg >= 0 && ticksToEgg <= 200;
+    }
+
     /** The last-fed day of an animal that has never eaten. */
     public static final long NEVER = Long.MIN_VALUE;
 

@@ -15,7 +15,8 @@
 [misc]
 	drop_ammo_box = false
 	# The charging station relays FE from the grid; it burns no fuel (one fuel table, one power system).
-	charging_station_generate_speed = 0
+	# The mod minimum is 1. RelayTickMixin blocks generation and fuel consumption.
+	charging_station_generate_speed = 1
 
 [projectile]
 	allow_projectile_destroy_blocks = false

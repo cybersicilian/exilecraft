@@ -44,9 +44,13 @@ public final class WorkEvents {
             broke(player, level, pos, state);
             return;
         }
+        boolean watered = com.cybersicilian.exile_core.world.FieldWater.wateredHarvest(level, pos, state);
         MinecraftServer server = level.getServer();
         server.tell(new TickTask(server.getTickCount(), () -> {
-            if (!player.isRemoved() && level.getBlockState(pos) != state) broke(player, level, pos, state);
+            if (!player.isRemoved() && level.getBlockState(pos) != state) {
+                broke(player, level, pos, state);
+                if (watered) HandActs.fieldHarvested(player);
+            }
         }));
     }
 

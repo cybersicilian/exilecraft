@@ -48,6 +48,37 @@ public final class JewelGameTest {
     private JewelGameTest() {}
 
     @GameTest(template = "empty")
+    public static void aRejectedStoneStaysInItsSetting(GameTestHelper h) {
+        var level = h.getLevel();
+        var smith = FakePlayerFactory.getMinecraft(level);
+        var band = TinkersParts.part(Jewelry.BAND.get(), "tconstruct:copper");
+        var jade = loadedSetting(h, smith, "core/samurai");
+        var diamond = loadedSetting(h, smith, "core/breach");
+        var garnet = loadedSetting(h, smith, "the_nether/blood_lord");
+        var laid = List.of(band, jade, diamond, jade.copy());
+        var circlet = JewelPlans.INSTANCE.specs().stream().filter(s -> s.output() == Jewelry.CIRCLET.get())
+                .findFirst().orElseThrow();
+        var invalid = new JewelPlans.JewelPlan(circlet, laid);
+        h.assertTrue(JewelPlans.INSTANCE.plans(level, laid).isEmpty(), "no preview for repeated Jade");
+        h.assertTrue(invalid.finish(ForgeQuality.PLAIN).isEmpty(), "no partial output at finish");
+        h.assertTrue(laid.stream().filter(p -> !SetGem.in(p).isEmpty()).count() == 3, "all three gems remain");
+        var plans = JewelPlans.INSTANCE.plans(level, List.of(band, jade, diamond, garnet));
+        h.assertTrue(plans.size() == 1, "three different gems make one circlet");
+        var result = plans.getFirst().finish(ForgeQuality.PLAIN);
+        h.assertTrue(SocketHelper.getGems(result).streamValidGems().count() == 3, "all three gems transfer");
+        h.succeed();
+    }
+
+    private static ItemStack loadedSetting(GameTestHelper h, ServerPlayer smith, String id) {
+        var setting = TinkersParts.part(Jewelry.SETTING.get(), "tconstruct:copper");
+        var gem = GemRegistry.INSTANCE.getValue(ResourceLocation.fromNamespaceAndPath("apotheosis", id));
+        h.assertTrue(gem != null, "missing " + id);
+        var cut = GemCut.stamp(GemRegistry.createGemStack(gem, Purity.NORMAL));
+        h.assertTrue(SettingFitter.INSTANCE.seat(setting, cut, smith), "cannot set " + id);
+        return setting;
+    }
+
+    @GameTest(template = "empty")
     public static void benchSeatsRingWithGemInAccessoryPool(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         ServerPlayer smith = FakePlayerFactory.getMinecraft(level);

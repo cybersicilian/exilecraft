@@ -14,7 +14,7 @@ import net.neoforged.bus.api.IEventBus;
  *
  * <p>Laser power (#1104): the quantum link and spatial IO run only on a beam ({@code compat/ae2/Ae2Beams}).
  *
- * <p>Wireless resupply (#543): a carried or worn wireless terminal in range refills empty ammo slots from its network
+ * <p>Wireless resupply (#543): the first worn terminal from Act 9 in range refills empty ammo slots from its network
  * ({@code compat/ae2/WirelessResupply}).
  *
  * <p>Cyberspace (#2375): the Cyberspace store is a cell whose goods stand as tiny blocks in its owner's Cyberspace

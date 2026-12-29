@@ -4,6 +4,7 @@
     {
       "id": "#exile:sneak_use",
       "required": false
-    }
+    },
+    "#exile_core:finds/anchored"
   ]
 }

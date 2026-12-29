@@ -44,7 +44,7 @@ public final class StorageEvents {
                 .then(Commands.literal("inventory")
                         .executes(ctx -> {
                             ServerPlayer p = ctx.getSource().getPlayerOrException();
-                            int rows = ExileXp.of(p).inventoryRows();
+                            int rows = InventoryLock.shownRows(p);
                             ctx.getSource().sendSuccess(() -> Component.translatable("exile_core.inventory.rows",
                                     rows, Inventory.MAIN_ROWS, Inventory.openSlots(rows)), false);
                             return rows;
@@ -57,8 +57,9 @@ public final class StorageEvents {
                                             ExileXp.of(p).setInventoryRows(rows);
                                             InventoryLock.sync(p);
                                             InventoryLock.evict(p);
+                                            int open = InventoryLock.shownRows(p);
                                             ctx.getSource().sendSuccess(() -> Component.translatable("exile_core.inventory.rows",
-                                                    rows, Inventory.MAIN_ROWS, Inventory.openSlots(rows)), false);
+                                                    open, Inventory.MAIN_ROWS, Inventory.openSlots(open)), false);
                                             return rows;
                                         })))));
     }

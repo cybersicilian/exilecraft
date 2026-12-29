@@ -67,6 +67,7 @@ import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
 import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
+import com.cybersicilian.exile_core.skills.Landing;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.ItemEntityPickupEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
@@ -208,10 +209,12 @@ public final class NicheActs {
     // ---- getting hurt -------------------------------------------------------------------------------------------
 
     /** Falling: a fall long enough to hurt; level is the blocks fallen. */
-    @SubscribeEvent(priority = EventPriority.LOWEST)
+    @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)
     public void onFall(LivingFallEvent e) {
-        if (e.isCanceled() || !real(e.getEntity()) || e.getDistance() <= FALL_HURTS || e.getDamageMultiplier() <= 0) return;
-        pay(e.getEntity(), FALL, null, (int) e.getDistance());
+        if (!real(e.getEntity())) return;
+        ServerPlayer p = (ServerPlayer) e.getEntity();
+        if (Landing.resolve(p, e, FALL_HURTS) || e.isCanceled() || e.getDistance() <= FALL_HURTS || e.getDamageMultiplier() <= 0) return;
+        pay(p, FALL, null, (int) e.getDistance());
     }
 
     /** Running Away: a hostile hunting you, while you're under half health, gives up the chase. */

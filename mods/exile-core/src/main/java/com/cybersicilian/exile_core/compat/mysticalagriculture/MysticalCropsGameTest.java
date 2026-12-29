@@ -26,6 +26,38 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class MysticalCropsGameTest {
     private MysticalCropsGameTest() {}
 
+    @GameTest(template = "empty", templateNamespace = ExileCore.MODID)
+    public static void bossSeedsUseLiveTrophies(GameTestHelper helper) {
+        if (ModList.get().isLoaded("mysticalagradditions")) {
+            checkBoss(helper, "nether_star", "minecraft:nether_star");
+            if (ModList.get().isLoaded("botania")) checkBoss(helper, "gaia_spirit", "botania:gaia_spirit");
+            if (ModList.get().isLoaded("tconstruct")) checkBoss(helper, "dragon_egg", "tconstruct:dragon_scale");
+        }
+        helper.succeed();
+    }
+
+    private static void checkBoss(GameTestHelper helper, String name, String material) {
+        ResourceLocation id = ResourceLocation.fromNamespaceAndPath("mysticalagradditions", name);
+        Crop crop = MysticalAgricultureAPI.getCropRegistry().getCropById(id);
+        Item sample = BuiltInRegistries.ITEM.getOptional(ResourceLocation.parse(material)).orElseThrow();
+        helper.assertTrue(crop != null && crop.isEnabled() && crop.getTier().getValue() == 6, name + " needs Insanium");
+        helper.assertTrue(crop.getCraftingMaterial().test(sample.getDefaultInstance()), name + " needs " + material);
+        ResourceLocation crux = id.withSuffix("_crux");
+        helper.assertTrue(BuiltInRegistries.BLOCK.getOptional(crux).orElseThrow() == crop.getCruxBlock(),
+                name + " needs its own crux");
+        var level = helper.getLevel();
+        var recipes = level.getRecipeManager().getRecipes().stream().map(RecipeHolder::value)
+                .filter(r -> r instanceof IInfusionRecipe && r.getResultItem(level.registryAccess()).is(crop.getSeedsItem()))
+                .toList();
+        helper.assertTrue(recipes.size() == 1, name + " must have exactly one seed infusion");
+        var ingredients = recipes.getFirst().getIngredients();
+        helper.assertTrue(ingredients.stream().filter(i -> i.test(sample.getDefaultInstance())).count() == 4,
+                name + " needs four samples");
+        Item grist = BuiltInRegistries.ITEM.getOptional(ResourceLocation.parse("mysticalagradditions:insanium_essence")).orElseThrow();
+        helper.assertTrue(ingredients.stream().filter(i -> i.test(grist.getDefaultInstance())).count() == 4,
+                name + " needs four Insanium grist");
+    }
+
     private static Item item(String path) {
         return BuiltInRegistries.ITEM.getOptional(ResourceLocation.fromNamespaceAndPath(MysticalAgricultureAPI.MOD_ID, path)).orElse(null);
     }

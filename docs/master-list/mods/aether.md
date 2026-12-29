@@ -75,7 +75,7 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `dimension:aether:the_aether` The Aether | dimension | 5 | The Aether: the glowstone portal lights only in the Welkin, above the clouds (portal_return_dimension_ID), and carries … |  | core-hook; exile_core/exile/dimension_locks/aether.json; advancement aether:exile/orrery_slain; pack/config/aether-server.toml [Modpack] portal_return_dimension_ID = exile_wilderness:welkin (docs/welkin.md) | Cannot be had before The Aether: the glowstone portal lights only in the Welkin, above the clouds (p…. |
+| `dimension:aether:the_aether` The Aether | dimension | 5 | The Aether: the glowstone portal lights only in the Welkin, above the clouds (Sets portal return dimension), and carries … |  | core-hook; exile_core/exile/dimension_locks/aether.json; advancement aether:exile/orrery_slain; pack/config/aether-server.toml [Modpack] Sets portal return dimension = exile_wilderness:welkin (docs/welkin.md) | Cannot be had before The Aether: the glowstone portal lights only in the Welkin, above the clouds (p…. |
 
 ### recipe (6)
 

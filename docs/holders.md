@@ -6,6 +6,12 @@ systems of that kind to build diegetically: "I like all of these suggestions". A
 of thing. It forms by itself, keeps every item exactly as it was, and shows what it holds. All holders share one core
 in Exile Core. Each holder is a data file plus a sprite.
 
+## Refilling a hand
+
+After the last loose seed, Stack Refill looks in open rows for the same line with the same name and properties.
+It can also use the other hotbar slots when enabled. It leaves seeds in packets and on fence posts alone.
+A spare tool can have different wear. Mouse Tweaks skips closed rows and inactive crafting cells.
+
 ## The holders
 
 | Holder | Item | Holds one... | Kind key | Use | Holds |

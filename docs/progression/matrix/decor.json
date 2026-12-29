@@ -18,9 +18,9 @@
       "subsystems": {
         "mannequins": {"name": "Posed mannequins and statues", "pillar": "build", "act": 0,
           "role": "Tinkers armour and held items shown on a posed figure at home or in the museum; struck, it sways like a training dummy and gives nothing back.",
-          "leaf": "a look: a display stand",
+          "leaf": "Each figure fills one armour stand role from its lower half.",
           "takes": [
-            {"from": "minecraft:workshop", "via": "gate", "what": "planks, sticks and smooth stone in the grid"},
+            {"from": "minecraft:workshop", "via": "gate", "what": "planks, sticks and smooth stone at the crafting stump"},
             {"from": "tconstruct:armor", "via": "host", "what": "the armour it wears", "optional": true}
           ]}
       }
@@ -30,7 +30,7 @@
       "subsystems": {
         "flags": {"name": "Banners flown as flags", "pillar": "build", "act": 0,
           "role": "Any banner, hunt banners included, placed on a pole flies as a waving flag.",
-          "leaf": "a look: the banner stays a banner",
+          "leaf": "The front face represents the one banner on the pole. Copying the pattern leaves the deed on the original.",
           "takes": [
             {"from": "minecraft:building", "via": "host", "what": "a banner and a fence, wall or pole to fly it from"}
           ]}
@@ -50,12 +50,12 @@
     "chalk": {
       "name": "Chalk",
       "subsystems": {
-        "marks": {"name": "Chalk marks on any face", "pillar": "explore", "act": 0,
-          "role": "Arrows, symbols and glowing marks drawn on any block face: the way friends mark mines, routes and warnings for each other, made from the soft stone of the first act.",
+        "marks": {"name": "Chalk marks and blackboard drawings", "pillar": "explore", "act": 0,
+          "role": "Use arrows, symbols and glowing marks to share directions. On a blackboard the stick or selected box colour draws a pixel.",
           "leaf": "marks in the world: a verb, not a resource",
           "takes": [
             {"from": "minecraft:terrain", "via": "material", "what": "calcite, or the Wake's chalk stone"},
-            {"from": "minecraft:workshop", "via": "gate", "what": "the stick and the box in the grid"}
+            {"from": "minecraft:workshop", "via": "gate", "what": "the stick and the box at the crafting stump"}
           ]}
       }
     },
@@ -64,9 +64,9 @@
       "subsystems": {
         "bedspreads": {"name": "Banner bedspreads", "pillar": "build", "act": 0,
           "role": "A banner's pattern laid over a bed and taken back off: the one way a bed carries heraldry.",
-          "leaf": "a look: the bed stays a bed",
+          "leaf": "A single bed role. Unpick the cover to recover the original banner and bed.",
           "takes": [
-            {"from": "minecraft:workshop", "via": "gate", "what": "a bed and a banner in the grid"}
+            {"from": "minecraft:workshop", "via": "gate", "what": "one plain bed and one banner at the crafting stump"}
           ]}
       }
     },

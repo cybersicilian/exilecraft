@@ -9511,7 +9511,7 @@
               "item": "create:crushed_raw_tin"
             },
             "dust": {
-              "item": "exile_core:tin_dust",
+              "item": "chemlib:tin_dust",
               "tags": [
                 "c:dusts/tin"
               ]
@@ -9635,7 +9635,7 @@
               "item": "create:crushed_raw_zinc"
             },
             "dust": {
-              "item": "exile_core:zinc_dust",
+              "item": "chemlib:zinc_dust",
               "tags": [
                 "c:dusts/zinc"
               ]

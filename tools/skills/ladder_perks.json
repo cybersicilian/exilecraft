@@ -134,8 +134,8 @@
   },
   "engineering": {
     "mechanic": [
-      {"id": "shear_pin", "name": "Shear Pin", "text": "a machine you fit with a shear pin stops when overloaded instead of breaking"},
-      {"id": "freewheel", "name": "Freewheel", "text": "a machine you fit with a freewheel coasts on after its power stops and finishes the piece in hand"},
+      {"id": "shear_pin", "name": "Shear Pin", "text": "check how much more load a running line can carry"},
+      {"id": "freewheel", "name": "Freewheel", "text": "check whether a Freewheel Clutch is passing rotation"},
       "hand_crank", "field_repair", "overclock", "tolerances", "clockmaker"
     ],
     "electrician": [
@@ -294,7 +294,7 @@
   },
   "enchanting": {
     "enchanter": [
-      {"id": "ring_test", "name": "Ring Test", "text": "tap an item on the enchanting table and it rings once for each enchantment it can still hold"},
+      {"id": "ring_test", "name": "Ring Test", "text": "count compatible enchantments for an item"},
       {"id": "makers_seal", "name": "Maker's Seal", "text": "sign an item as you enchant it; it carries your seal, and no one else can strip what you laid on it"},
       "eterna_sense", "bridgework", "lift", "arcane_mending", "runesmith"
     ],

@@ -90,9 +90,11 @@ public final class CritterNet {
         if (!net.is(NETS) || !catchable(p, target)) return;
         e.setCanceled(true);   // also keeps the vanilla path from calling the net's own catch a second time
         if (!(p instanceof FakePlayer)) CritterCatch.watch(p, target);   // before anything takes it: a catch is a study
-        if (net.getItem().onLeftClickEntity(net, p, target) || take(p, net, target)) {   // Bok's own butterflies first
-            com.cybersicilian.exile_core.event.SkillActs.netted(p, target);   // Foraging
-        }
+        // A lava moth can burn the net. Bok's reports the swing handled even when the moth flies away.
+        boolean handled = net.getItem().onLeftClickEntity(net, p, target) || take(p, net, target);
+        if (handled && target.getRemovalReason() == Entity.RemovalReason.DISCARDED && !target.isDeadOrDying()) {
+            com.cybersicilian.exile_core.event.SkillActs.netted(p, target);
+        } else CritterCatch.forget(target);
     }
 
     /** A critter by the bestiary's word, alive, and nobody else's pet. */

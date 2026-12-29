@@ -1,0 +1,24 @@
+{
+  "_comment": "Act 4 installation-parts (#1145): its 5 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [
+    "exile:act3/installation_parts"
+  ],
+  "ingredients": [
+    {
+      "item": "exile_core:foundry_kit"
+    },
+    {
+      "item": "exile_core:gearwork_kit"
+    }
+  ],
+  "count": 42,
+  "time": 20,
+  "unlocks": [
+    "exile_core:installation_barrel_clamp",
+    "exile_core:installation_coke_flue",
+    "exile_core:installation_source_prism",
+    "exile_core:installation_spell_matrix",
+    "exile_core:installation_tuyere_liner"
+  ],
+  "order": 417
+}

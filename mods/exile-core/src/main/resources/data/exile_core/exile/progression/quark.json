@@ -6278,7 +6278,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 5,
-      "station": "exile:forge"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "quark:rusty_iron_plate_slab",
@@ -6286,7 +6286,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 5,
-      "station": "exile:forge"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "quark:rusty_iron_plate_stairs",
@@ -6294,7 +6294,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 5,
-      "station": "exile:forge"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "quark:rusty_iron_plate_vertical_slab",
@@ -6302,7 +6302,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 5,
-      "station": "exile:forge"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "quark:sandstone_bricks",
@@ -8131,7 +8131,7 @@
       "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "supplementaries:blackstone_lamp",
@@ -9330,7 +9330,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "exile:workbench"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "supplementaries:jar_boat",
@@ -9338,15 +9338,12 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "exile:workbench"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "supplementaries:jar_tinted",
-      "act": 2,
-      "change": "keep",
-      "skill": "construction",
-      "level": 10,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "hide"
     },
     {
       "id": "supplementaries:key",
@@ -9547,7 +9544,7 @@
       "change": "config",
       "skill": "construction",
       "level": 1,
-      "station": "exile:masonry_table"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "supplementaries:pignata",

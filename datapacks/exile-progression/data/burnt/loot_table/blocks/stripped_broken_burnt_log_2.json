@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "burnt:blocks/stripped_broken_burnt_log_2",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:charcoal",
+          "functions": [
+            {
+              "count": 2,
+              "function": "minecraft:set_count"
+            },
+            {
+              "function": "minecraft:explosion_decay"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "burnt:stripped_broken_burnt_log_2"
+    }
+  ]
+}

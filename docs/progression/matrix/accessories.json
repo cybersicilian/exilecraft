@@ -5,7 +5,7 @@
       "name": "Artifacts",
       "subsystems": {
         "trinkets": {"name": "Artifacts", "pillar": "fight", "act": 1,
-          "role": "The accessory pool: about 45 worn trinkets, each with one verb, found in chests and mimics by act and combined at Exile Core's stations.",
+          "role": "Running Shoes help a sprint. Snowshoes support powder crossings. Bunny Hoppers raise takeoff, Bottled Gust adds a second jump and Steadfast Spikes grip ice.",
           "leaf": "Worn: an accessory ends in the player's slots.",
           "takes": [
             {"from": "minecraft:structures", "via": "place", "what": "chests of the act's structures"},
@@ -29,7 +29,7 @@
       "name": "Terra Curio",
       "subsystems": {
         "accessories": {"name": "Terraria's accessories (the 24 with a verb of their own)", "pillar": "fight", "act": 1,
-          "role": "Joins the accessory pool with worn verbs Artifacts lacks (gravity flip, aggro draw and shed, werewolf and merfolk forms, ore and critter readouts); its stat-only and duplicate pieces are cut or merged into Artifacts' (#1298).",
+          "role": "Reverse gravity, draw or shed enemy attention, detect ore and creatures, or wear a night or water charm. Skates speed travel on ice. A horseshoe prevents fall damage.",
           "leaf": "Worn: an accessory ends in the player's slots.",
           "takes": [
             {"from": "minecraft:structures", "via": "place", "what": "chests of the act's structures"},

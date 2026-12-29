@@ -78,6 +78,37 @@ public final class LockpickGameTest {
     }
 
     @GameTest(template = "empty")
+    public static void pairedGateChecksBothKeys(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        ServerPlayer owner = at(helper, "GateOwner", DOOR.south());
+        ServerPlayer visitor = at(helper, "GateVisitor", DOOR.south());
+        BlockPos first = helper.absolutePos(DOOR);
+        BlockPos second = helper.absolutePos(DOOR.east());
+        try {
+            helper.setBlock(DOOR, Blocks.OAK_FENCE_GATE);
+            helper.setBlock(DOOR.east(), Blocks.OAK_FENCE_GATE);
+            Locks.fit(level, second, new LockRecord(Characters.id(owner), LockTier.STEEL, true, false, 3751));
+            helper.assertTrue(PairedOpenings.find(level, first, owner).size() == 2, "owner can open both");
+            helper.assertTrue(PairedOpenings.find(level, first, visitor).size() == 1, "visitor cannot open a locked neighbour");
+            helper.assertTrue(PairedOpenings.find(level, second, visitor).size() == 1, "locked origin cannot pass the click on");
+            helper.assertTrue(PairedOpenings.find(level, first, null).size() == 1, "an unowned signal cannot borrow a key");
+            if (net.neoforged.fml.ModList.get().isLoaded("doubledoors")) {
+                use(visitor, first, ItemStack.EMPTY);
+                helper.assertTrue(level.getBlockState(first).getValue(DoorBlock.OPEN)
+                        && !level.getBlockState(second).getValue(DoorBlock.OPEN), "only the unlocked gate opens");
+                shut(level, first);
+                use(owner, first, ItemStack.EMPTY);
+                helper.assertTrue(level.getBlockState(second).getValue(DoorBlock.OPEN), "Double Doors opens an authorized pair");
+            }
+        } finally {
+            Locks.remove(level, second);
+            MockPlayers.leave(visitor);
+            MockPlayers.leave(owner);
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
     public static void anOwnedDoorLocksAndOnlyItsTeamGetsIn(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         BlockPos abs = door(helper);

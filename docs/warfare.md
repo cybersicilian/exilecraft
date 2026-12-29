@@ -159,7 +159,7 @@ modifier, the perk is that one; the rest are new, made by Exile Tinkers and seat
 
 - Explosions break no blocks (`explosion_destroy` false, `allow_projectile_destroy_blocks` false), and vehicles crush
   only soft blocks: your own mortar, claymores and tanks never breach your wall. Raiders' sappers still dig (Legends).
-- The charging station burns no fuel (`charging_station_generate_speed` 0); projectiles and vehicles load no chunks.
+- The charging station relays grid and battery FE. Exile Core excludes food and fuel from the input and suppresses residual generation (Superb Warfare clamps its config to 1 FE/t); projectiles and vehicles load no chunks.
 - Mines spare friends (`friendly_mines` true).
 - No mobs with guns, no Beast Senpai, no Steel Coil (`spawn_mob_with_guns`, `spawn_senpai`, `spawn_steel_coil`
   false); mobs drop no ammo boxes (`drop_ammo_box` false).

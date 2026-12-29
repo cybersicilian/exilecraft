@@ -42,8 +42,8 @@
   "barbequesdelight:raw_lamb_skewer": {
     "calories": 1100,
     "carbs": 0,
-    "protein": 32,
-    "fat": 24,
+    "protein": 30,
+    "fat": 22,
     "vitamins": 0,
     "tier": "raw",
     "group": "raw_meat",
@@ -61,8 +61,8 @@
   "barbequesdelight:raw_pork_sausage_skewer": {
     "calories": 1200,
     "carbs": 0,
-    "protein": 32,
-    "fat": 32,
+    "protein": 30,
+    "fat": 30,
     "vitamins": 0,
     "tier": "raw",
     "group": "raw_meat",
@@ -136,8 +136,8 @@
   "barbequesdelight:grilled_lamb_skewer": {
     "calories": 1500,
     "carbs": 0,
-    "protein": 44,
-    "fat": 32,
+    "protein": 30,
+    "fat": 22,
     "vitamins": 0,
     "tier": "cooked",
     "group": "cooked"
@@ -154,8 +154,8 @@
   "barbequesdelight:grilled_pork_sausage_skewer": {
     "calories": 1600,
     "carbs": 0,
-    "protein": 44,
-    "fat": 40,
+    "protein": 30,
+    "fat": 27,
     "vitamins": 0,
     "tier": "cooked",
     "group": "cooked"
@@ -208,19 +208,19 @@
   },
   "barbequesdelight:kebab_sandwich": {
     "calories": 2100,
-    "carbs": 20,
-    "protein": 36,
-    "fat": 18,
-    "vitamins": 16,
+    "carbs": 17,
+    "protein": 30,
+    "fat": 15,
+    "vitamins": 13,
     "tier": "cooked",
     "group": "cooked"
   },
   "barbequesdelight:bibimbap": {
     "calories": 2700,
-    "carbs": 20,
-    "protein": 50,
-    "fat": 24,
-    "vitamins": 24,
+    "carbs": 12,
+    "protein": 30,
+    "fat": 14,
+    "vitamins": 14,
     "tier": "complex",
     "group": "cooked",
     "table_effect": "green_thumb"

@@ -47,7 +47,11 @@ The sprint jump follows travel even when strafing or backing up.
 - `contexts.tsv`: each binding's own conflict context. `scan_jars.py <mods dir>` reads it from bytecode (61 of 174
   found; the rest are built at runtime and read as in-game). The game's report is exact: see below.
 - `keybinds.py`: checks every binding against the rules and REMAP, refuses ties and any rule that would take a
-  vanilla movement, chat or hotbar key, then writes `keybindings.txt`. `--check` only checks.
+  vanilla movement, chat or hotbar key, then writes `keybindings.txt`. `--check` also compares the generated text with the shipped file.
+- `--check-live <instance>/logs/exile-keys.tsv` checks the current assignments against the source rules.
+  It lists new names and reports clashes, including changes made in Controls. It leaves the report, pack
+  and instance untouched. Use this first on a fresh profile and then on a profile with custom keys.
+  Resource pack overrides can change priorities. Compare those cases with the game's conflict list.
 - `disjoint.json`: which pairs of rules can never apply at once. `keybinds.py` only reads it; Skald's L10 proves it
   (`tools/skald/src/keys.ts`, docs/quest-script.md). It carries the hash of the rule files, so after editing a rule
   run `bun src/cli.ts keys` in `tools/skald` and commit the table, or `keybinds.py` stops and says so.
@@ -63,6 +67,20 @@ The sprint jump follows travel even when strafing or backing up.
    new bindings to `defaults.txt` (check their default is the mod's own).
 3. Fix each CLASH with a rule if a situation separates the two, else with a REMAP line; after a rule edit run
    `bun src/cli.ts keys` in `tools/skald`; rerun; `cd pack && packwiz refresh`.
+
+## In-game checks
+
+Use Controlling to search for a binding, rebind it, reload resources, restart and confirm it survives.
+Reset that one binding on a disposable profile and compare it with the pack default. F7 selects shaders and F8 toggles them.
+Shift+F7 opens camera settings and Shift+F8 opens Punchy. Control+F7 toggles the camera,
+backslash switches orbit view, F10 opens emotes and Control+I inspects the held item.
+Check both the bare keys and the chords, including with a spell ready and a backpack equipped.
+
+F3 opens the instrument roll in Survival and Adventure. Check it empty and with a GPS. In Creative
+and Spectator check BetterF3's geographic lines and the usual chunk diagnostics. Vanilla key chords
+and the server's reduced debug info setting still apply, including the F3+C location copy shortcut.
+Fast Scrolling uses Kiwi's Control modifier. Check both a long Controls list and small trackpad
+movements on the hotbar while sprinting. The mouse settings screen keeps the saved sensitivity.
 
 ## Shared on purpose
 

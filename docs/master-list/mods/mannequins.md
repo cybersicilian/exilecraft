@@ -17,7 +17,7 @@ Not cited by the ladder or problems.json.
 ## Automated checks
 
 - CI: `build.py --check` (row format, the map), `check_ladder.py --check` (ladder `by` refs), `recipe_rules.py check` (cut and recipe rows), `packwiz_hash.py --check`.
-- GameTests (own tree, or naming `mannequins:`): **none**.
+- GameTests (own tree, or naming `mannequins:`): `HuntTrophyGameTest`.
 - Not in CI: `regen.sh --check` (pacing, holes, bench, duplicate recipes, roles), the boot test.
 
 ## Balance flags
@@ -32,5 +32,5 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `mannequins:mannequin` Mannequin | block | 0 | Planks, sticks and a smooth stone slab, in the grid | exile_core:crafting_stump, construction 1 | none; Try (release candidate). Verb: armour and held items on show in a pose you set, and a training dummy you strike to try a swing. A block entity, not a mob: striking it trains no skill and drops nothing (no XP, rule… | Obtainable from Act 0 at exile_core:crafting_stump with Construction 1; made of pack materials, no vanilla gear. |
-| `mannequins:statue` Statue | block | 0 | Stone and a smooth stone slab, in the grid | exile_core:crafting_stump, construction 1 | none; Try: the mannequin's stone look, posed the same way | Obtainable from Act 0 at exile_core:crafting_stump with Construction 1; made of pack materials, no vanilla gear. |
+| `mannequins:mannequin` Mannequin | block | 0 | Planks, sticks and a smooth stone slab at the crafting stump | exile_core:crafting_stump, construction 1 | none; Try (release candidate). Verb: armour and held items on show in a pose you set, and a training dummy you strike to try a swing. A block entity, not a mob: striking it trains no skill and drops nothing (no XP, rule… | Obtainable from Act 0 at exile_core:crafting_stump with Construction 1; made of pack materials, no vanilla gear. |
+| `mannequins:statue` Statue | block | 0 | Stone and a smooth stone slab at the crafting stump | exile_core:crafting_stump, construction 1 | none; Stone pose. One armour stand role per figure. | Obtainable from Act 0 at exile_core:crafting_stump with Construction 1; made of pack materials, no vanilla gear. |

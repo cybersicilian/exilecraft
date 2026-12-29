@@ -1,5 +1,5 @@
 {
-  "_comment": "Act 3 create-power (#1145): its 26 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "_comment": "Act 3 create-power (#1145): its 25 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
   "prerequisites": [
     "exile:act1/create_power"
   ],
@@ -25,7 +25,6 @@
     "exile_core:electric_heater",
     "exile_core:electrolysis_cell",
     "light_bulb_addon_create_crafts_and__addions:alarm_lamp",
-    "light_bulb_addon_create_crafts_and__addions:burnt_fuse",
     "light_bulb_addon_create_crafts_and__addions:din_rail",
     "light_bulb_addon_create_crafts_and__addions:distribution_box",
     "light_bulb_addon_create_crafts_and__addions:electric_fence",

@@ -55,13 +55,11 @@ public final class ErrandPrizes {
         return prizes;
     }
 
-    /** One roll of the prize table of each of {@code doneTags} that has one, for {@code player}. */
+    /** One roll per distinct prize table named by {@code doneTags}, for {@code player}. */
     public static List<ItemStack> roll(ServerPlayer player, List<String> doneTags) {
         List<ItemStack> out = new ArrayList<>();
         Map<String, ResourceLocation> all = prizes(player.server);
-        for (String tag : doneTags) {
-            ResourceLocation id = all.get(tag);
-            if (id == null) continue;
+        for (ResourceLocation id : doneTags.stream().map(all::get).filter(java.util.Objects::nonNull).distinct().toList()) {
             LootTable table = player.server.reloadableRegistries().getLootTable(ResourceKey.create(Registries.LOOT_TABLE, id));
             out.addAll(table.getRandomItems(new LootParams.Builder(player.serverLevel())
                     .withParameter(LootContextParams.ORIGIN, player.position())

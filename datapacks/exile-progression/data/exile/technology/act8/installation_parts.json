@@ -1,0 +1,34 @@
+{
+  "_comment": "Act 8 installation-parts (#1145): its 15 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [
+    "exile:act7/installation_parts"
+  ],
+  "ingredients": [
+    {
+      "item": "exile_core:seal_kit"
+    },
+    {
+      "item": "exile_core:star_kit"
+    }
+  ],
+  "count": 84,
+  "time": 40,
+  "unlocks": [
+    "exile_core:installation_containment_gyre",
+    "exile_core:installation_ember_throat",
+    "exile_core:installation_field_vane",
+    "exile_core:installation_flux_yoke",
+    "exile_core:installation_frost_throat",
+    "exile_core:installation_fusion_pedestal",
+    "exile_core:installation_guardian_crown",
+    "exile_core:installation_ignition_tower",
+    "exile_core:installation_launch_gantry",
+    "exile_core:installation_neutron_monitor",
+    "exile_core:installation_pattern_bus",
+    "exile_core:installation_phase_clock",
+    "exile_core:installation_splice_die",
+    "exile_core:installation_storm_throat",
+    "exile_core:installation_tracking_inverter"
+  ],
+  "order": 817
+}

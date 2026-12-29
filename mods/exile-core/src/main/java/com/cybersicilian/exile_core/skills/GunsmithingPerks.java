@@ -449,7 +449,7 @@ public final class GunsmithingPerks {
     }
 
     static boolean isResonanceBench(BlockState s) {
-        if (s.is(Blocks.AMETHYST_BLOCK) || s.is(Blocks.ENCHANTING_TABLE) || CraftingStumpBlock.kind(s) == StationKind.HEARTBLOOD_ALTAR) return true;
+        if (s.is(Blocks.AMETHYST_BLOCK) || EnchantingPerks.arcanaBench(s) || CraftingStumpBlock.kind(s) == StationKind.HEARTBLOOD_ALTAR) return true;
         String path = BuiltInRegistries.BLOCK.getKey(s.getBlock()).getPath();
         return path.contains("reson") || path.contains("arcana") || path.contains("harmonizer");
     }

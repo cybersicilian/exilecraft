@@ -1,0 +1,32 @@
+{
+  "_comment": "Act 9 installation-parts (#1145): its 13 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [
+    "exile:act8/installation_parts"
+  ],
+  "ingredients": [
+    {
+      "item": "exile_core:orbit_kit"
+    },
+    {
+      "item": "exile_core:seal_kit"
+    }
+  ],
+  "count": 94,
+  "time": 45,
+  "unlocks": [
+    "exile_core:installation_bedrock_crown",
+    "exile_core:installation_density_ram",
+    "exile_core:installation_dewpoint_tube",
+    "exile_core:installation_entanglement_frame",
+    "exile_core:installation_ergosphere_coupler",
+    "exile_core:installation_parallax_array",
+    "exile_core:installation_plasma_tuyere",
+    "exile_core:installation_shadow_aperture",
+    "exile_core:installation_shock_baffle",
+    "exile_core:installation_sortie_rack",
+    "exile_core:installation_stellar_bottle",
+    "exile_core:installation_stellar_spindle",
+    "exile_core:installation_tidal_lock"
+  ],
+  "order": 917
+}

@@ -6,7 +6,7 @@
 Foods (exile_core/exile/foods/*.json, read by Exile Core's FoodTable): every row has calories and the four nutrients
 (carbs, protein, fat, vitamins), a tier (raw, campfire, cooked, complex) and a group with a shelf life
 (Spoilage.FoodGroup in exile-rules); every kitchen recipe's dish has a row; with --index, every row's item exists in
-the pack. Warnings (not failures): a nutrient above the 0-30 dish scale (whole wheels and pies hold several servings),
+the pack. Warnings (not failures): a nutrient above the 0-30 scale per serving,
 and a row for an item the ledger cuts, hides or merges (dead data).
 
 Intermediates (#3031): a complex dish is built from at least one intermediate (dough, pastry, stock, sauce, cheese...;
@@ -37,6 +37,7 @@ from collections import defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build
+import food_servings
 
 EXILE = os.path.join(build.ROOT, "mods/exile-core/src/main/resources/data/exile_core/exile")
 NUTRIENTS = ("carbs", "protein", "fat", "vitamins")
@@ -66,11 +67,12 @@ def check_foods(foods, kitchen, last, ids):
         where = f"{f} {i}"
         if not isinstance(v.get("calories"), (int, float)) or v["calories"] < 0:
             errs.append(f"{where}: no calories")
+        portions = food_servings.portions(i)
         for n in NUTRIENTS:
             if not isinstance(v.get(n), (int, float)) or v[n] < 0:
                 errs.append(f"{where}: no {n}")
-            elif v[n] > 30:
-                warns.append(f"{where}: {n} {v[n]} above the 0-30 dish scale")
+            elif v[n] > 30 * portions:
+                warns.append(f"{where}: {n} {v[n] / portions:g} per serving above the 0-30 dish scale")
         if v.get("tier") not in TIERS:
             errs.append(f"{where}: tier {v.get('tier')!r} not one of {sorted(TIERS)}")
         if v.get("group") not in G:
@@ -332,6 +334,7 @@ def main(argv):
     errs += check_effect_strips(rows, ids)
     import world as W
     world = W.load(idx_dir) if idx_dir else None
+    errs += food_servings.check(foods, NUTRIENTS, world)
     e2, w2 = check_intermediates(foods, kitchen, ids, world, load_intermediates(), last)
     errs, warns = errs + e2, warns + w2
     for e in errs:

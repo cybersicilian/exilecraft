@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.gear;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.data.FoodTable;
 import com.cybersicilian.exile.rules.GearRepair;
 import net.minecraft.core.component.DataComponents;
 import com.cybersicilian.exile_core.alchemy.AlchemyRegistry;
@@ -25,7 +26,8 @@ public final class BrokenGear {
     public static void init(IEventBus bus) { COMPONENTS.register(bus); }
     public static boolean isBroken(ItemStack stack) { return Boolean.TRUE.equals(stack.get(BROKEN)); }
     public static boolean managed(ItemStack stack) {
-        return !BuiltInRegistries.ITEM.getKey(stack.getItem()).getNamespace().equals("tconstruct");
+        return !FoodTable.INSTANCE.durabilityServings(stack)
+                && !BuiltInRegistries.ITEM.getKey(stack.getItem()).getNamespace().equals("tconstruct");
     }
     /** Repair one unit of material after the caller has validated its station and skill. */
     public static boolean repair(ItemStack gear, ItemStack material, int skillLevel) {

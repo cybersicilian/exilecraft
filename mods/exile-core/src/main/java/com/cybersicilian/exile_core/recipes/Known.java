@@ -20,10 +20,30 @@ public final class Known {
     // Other keys, including fluid:namespace:path and effect:namespace:path, stay intact in met.
     private static Map<String, Set<String>> paths = Map.of();
 
+    private static int snapshot;
+    private static boolean preview;
+
+    /** The advancement tree illustrates future steps. This render scope grants no discovery or actions. */
+    public static boolean previewing() { return preview; }
+
+    public static <T> T preview(java.util.function.Supplier<T> draw) {
+        boolean before = preview;
+        preview = true;
+        try {
+            return draw.get();
+        } finally {
+            preview = before;
+        }
+    }
+
     private Known() {}
+
+    /** A full replacement can forget things. An incremental discovery only adds to them. */
+    public static int snapshot() { return snapshot; }
 
     static void learn(Met.Sync news) {
         if (news.whole()) {
+            snapshot++;
             met = new HashSet<>();
             paths = new HashMap<>();
         }
@@ -35,7 +55,7 @@ public final class Known {
             else changed |= paths.computeIfAbsent(key.substring(0, split), k -> new HashSet<>())
                     .add(key.substring(split + 1));
         }
-        if (changed) Catalogue.reload();
+        if (changed) RecipeBook.discoveryChanged();
     }
 
     private static int separator(String key) {
@@ -54,7 +74,7 @@ public final class Known {
         if (met != null) return;
         met = new HashSet<>();
         paths = new HashMap<>();
-        Catalogue.reload();
+        RecipeBook.discoveryChanged();
     }
 
     public static void forget() {
@@ -80,8 +100,11 @@ public final class Known {
         return split < 0 ? met.contains(key) : hasPath(key.substring(0, split), key.substring(split + 1));
     }
 
+    /** A local bookmark or a saved choice cannot reveal a hidden or undiscovered item. */
+    public static boolean visible(Thing t) { return knows(t) && !RecipeBook.hidden(t); }
+
     /** Whether any of the options has been met; a place that takes nothing asks for nothing. */
     public static boolean knows(Things things) {
-        return met == null || things.isEmpty() || things.options().stream().anyMatch(Known::knows);
+        return met == null || things.isEmpty() || things.options().stream().anyMatch(Known::visible);
     }
 }

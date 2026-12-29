@@ -170,5 +170,8 @@ public final class CraftingEvents {
 
         @Override
         public boolean mayPlace(ItemStack stack) { return false; }
+
+        @Override
+        public boolean mayPickup(Player player) { return false; }
     }
 }

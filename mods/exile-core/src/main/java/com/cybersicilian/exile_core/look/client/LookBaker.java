@@ -306,8 +306,13 @@ public final class LookBaker {
         PARTS.close();
     }
 
+    /** Dynamically painted skins have recyclable texture names. */
+    public static boolean isPainted(ResourceLocation id) {
+        return id.getNamespace().equals(ExileCore.MODID) && id.getPath().startsWith(PREFIX);
+    }
+
     private static void release(Baked baked) {
-        if (baked.id.getNamespace().equals(ExileCore.MODID) && baked.id.getPath().startsWith(PREFIX)) {
+        if (isPainted(baked.id)) {
             Minecraft.getInstance().getTextureManager().release(baked.id);
             FREE.add(baked.id);
         }

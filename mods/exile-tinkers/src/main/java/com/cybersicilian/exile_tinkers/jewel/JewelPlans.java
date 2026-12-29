@@ -10,6 +10,8 @@ import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import dev.shadowsoffire.apotheosis.socket.SocketHelper;
+import dev.shadowsoffire.apotheosis.socket.SocketedGems;
+import dev.shadowsoffire.apotheosis.socket.gem.GemInstance;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -90,7 +92,8 @@ public final class JewelPlans extends SimpleJsonResourceReloadListener implement
                 wanted.add(stack -> stack.is(part) && part instanceof IMaterialItem m
                         && m.canUseMaterial(IMaterialItem.getMaterialFromStack(stack).getId()));
             }
-            ToolPlans.match(wanted, laid).ifPresent(ordered -> out.add(new JewelPlan(spec, ordered)));
+            ToolPlans.match(wanted, laid).map(ordered -> new JewelPlan(spec, ordered))
+                    .filter(plan -> !plan.build().isEmpty()).ifPresent(out::add);
         }
         return out;
     }
@@ -113,26 +116,37 @@ public final class JewelPlans extends SimpleJsonResourceReloadListener implement
 
         @Override
         public ItemStack build() {
-            return new ItemStack(spec.output());
+            // Test the whole combination on a fresh stack. Each insertion sees earlier gems,
+            // including unique ones. A rejected gem must leave its setting on the bench.
+            ItemStack jewel = new ItemStack(spec.output());
+            SocketHelper.setSockets(jewel, spec.settings());
+            for (ItemStack part : ordered) {
+                ItemStack gem = SetGem.in(part);
+                if (gem.isEmpty()) continue;
+                if (!SocketHelper.canSocketGemInItem(jewel, gem)) return ItemStack.EMPTY;
+                // socketGemInItem fires ItemSocketingEvent. A preview must never claim a real insertion.
+                int slot = SocketHelper.getFirstEmptySocket(jewel);
+                if (slot < 0) return ItemStack.EMPTY;
+                var gems = new ArrayList<>(SocketHelper.getGems(jewel).gems());
+                gems.set(slot, GemInstance.socketed(jewel, gem, slot));
+                SocketHelper.setGems(jewel, new SocketedGems(gems));
+            }
+            return jewel;
         }
 
         @Override
         public ItemStack finish(ForgeQuality fit) {
-            ItemStack jewel = build();
+            if (build().isEmpty()) return ItemStack.EMPTY;
+            ItemStack jewel = new ItemStack(spec.output());
+            SocketHelper.setSockets(jewel, spec.settings());
             JewelBuild build = JewelBuild.of(ordered, fit);
             jewel.set(Jewelry.JEWEL_BUILD.get(), build);
-            SocketHelper.setSockets(jewel, spec.settings());
-
             for (ItemStack part : ordered) {
                 ItemStack gem = SetGem.in(part);
-                if (!gem.isEmpty() && SocketHelper.canSocketGemInItem(jewel, gem)) {
-                    ItemStack socketed = SocketHelper.socketGemInItem(jewel, gem);
-                    if (!socketed.isEmpty()) {
-                        jewel = socketed;
-                    }
-                }
+                if (gem.isEmpty()) continue;
+                jewel = SocketHelper.socketGemInItem(jewel, gem);
+                if (jewel.isEmpty()) return ItemStack.EMPTY;
             }
-
             MaterialId primary = build.primaryMaterial();
             if (!primary.equals(MaterialId.UNKNOWN)) {
                 Component matName = Component.translatable("material." + primary.getNamespace() + "." + primary.getPath());

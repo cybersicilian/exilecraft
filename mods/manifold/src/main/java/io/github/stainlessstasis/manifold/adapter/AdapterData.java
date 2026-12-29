@@ -17,16 +17,22 @@ import java.util.List;
 public record AdapterData(List<Edge> edges, List<Energy> energy, List<Tank> tanks) {
     public static final AdapterData EMPTY = new AdapterData(List.of(), List.of(), List.of());
 
-    public record Rate(Flow.Kind kind, ResourceLocation resource, boolean intoEngine, double perTick) {
+    public record Rate(Flow.Kind kind, ResourceLocation resource, boolean intoEngine, double perTick, double remainder) {
+        public Rate(Flow.Kind kind, ResourceLocation resource, boolean intoEngine, double perTick) {
+            this(kind, resource, intoEngine, perTick, 0);
+        }
+
         static final Codec<Rate> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Flow.Kind.CODEC.optionalFieldOf("kind", Flow.Kind.ITEM).forGetter(Rate::kind),
                 ResourceLocation.CODEC.fieldOf("resource").forGetter(Rate::resource),
                 Codec.BOOL.fieldOf("intoEngine").forGetter(Rate::intoEngine),
-                Codec.DOUBLE.fieldOf("perTick").forGetter(Rate::perTick)
+                Codec.DOUBLE.fieldOf("perTick").forGetter(Rate::perTick),
+                Codec.DOUBLE.optionalFieldOf("remainder", 0d).forGetter(Rate::remainder)
         ).apply(i, Rate::new));
 
         public Rate {
             if (Flow.FE.equals(resource)) kind = Flow.Kind.ENERGY; // saved before kinds: FE was told by its id
+            if (!kind.matter() || !(remainder >= 0 && remainder < 1)) remainder = 0;
         }
 
         public Flow flow() {

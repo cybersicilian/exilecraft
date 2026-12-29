@@ -51,4 +51,10 @@ public final class KindSlotGameTest {
         if (!ModList.get().isLoaded(ExileCompat.SOPHISTICATED_BACKPACKS)) helper.succeed();
         else if (!skipped(helper)) PackKindSlotChecks.shiftClickInTheWornPackMovesBetweenTheBagAndAKindSlot(helper);
     }
+
+    @GameTest(template = "empty")
+    public static void fullBackpacksKeepCargoAcrossPlacementAndPickup(GameTestHelper helper) {
+        if (!ModList.get().isLoaded(ExileCompat.SOPHISTICATED_BACKPACKS)) helper.succeed();
+        else if (!skipped(helper)) PackTransferChecks.allTiers(helper);
+    }
 }

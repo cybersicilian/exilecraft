@@ -481,6 +481,10 @@
     {
       "id": "undergarden:gwibling",
       "required": false
+    },
+    {
+      "id": "#fishofthieves:thieves_fish",
+      "required": false
     }
   ]
 }

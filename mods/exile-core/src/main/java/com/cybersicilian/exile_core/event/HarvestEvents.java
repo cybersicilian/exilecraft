@@ -102,14 +102,7 @@ public final class HarvestEvents {
         }
         List<ItemStack> drops = Block.getDrops(ripe, level, pos, null, player, player.getMainHandItem());
         ItemStack seed = crop.getCloneItemStack(level, pos, ripe);
-        boolean replant = false;
-        for (ItemStack d : drops) {
-            if (!seed.isEmpty() && ItemStack.isSameItem(d, seed)) {
-                d.shrink(1);
-                replant = true;
-                break;
-            }
-        }
+        boolean replant = reserveSeed(drops, seed);
         if (replant) {
             level.setBlock(pos, crop.getStateForAge(0), Block.UPDATE_ALL);
             ExileHints.fire(player, "exile_core:replant", BuiltInRegistries.BLOCK.getKey(crop).toString());
@@ -118,6 +111,17 @@ public final class HarvestEvents {
         for (ItemStack d : drops) if (!d.isEmpty()) Block.popResource(level, pos, d);
         level.playSound(null, pos, SoundEvents.CROP_BREAK, SoundSource.BLOCKS, 1f, 1f);
         return true;
+    }
+
+    /** Pay from the first matching stack, the child selected by the crop loot modifier. */
+    public static boolean reserveSeed(List<ItemStack> drops, ItemStack seed) {
+        if (seed.isEmpty()) return false;
+        for (ItemStack d : drops) {
+            if (d.isEmpty() || !ItemStack.isSameItem(d, seed)) continue;
+            d.shrink(1);
+            return true;
+        }
+        return false;
     }
 
     /** A plant with a growth stage ({@code age}): the kind right-click harvest resets in place. */

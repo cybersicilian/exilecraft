@@ -53,8 +53,7 @@ public final class Crossings {
                     if (p.isSpectator()) continue;
                     Vec3 eye = p.getEyePosition(), last = new Vec3(p.xo, p.yo + p.getEyeHeight(), p.zo);
                     if (eye.distanceToSqr(last) > MAX_STEP * MAX_STEP || !w.passes(last, eye, EYE_MARGIN)) continue;
-                    if (PortalGates.allows(w.tag(), p)) cross(server, w, p, eye.subtract(last));
-                    else p.connection.teleport(p.xo, p.yo, p.zo, p.getYRot(), p.getXRot());
+                    cross(server, w, p, eye.subtract(last));
                 }
                 if (!level.isLoaded(net.minecraft.core.BlockPos.containing(w.center()))) continue;
                 AABB zone = new AABB(w.center(), w.center()).inflate(w.width() / 2 + 1, w.height() / 2 + 1, w.width() / 2 + 1)
@@ -71,6 +70,15 @@ public final class Crossings {
 
     /** Moves {@code e} through {@code w} now, running the window's arrival commands for it. */
     public static void cross(MinecraftServer server, Window w, Entity e, Vec3 velocity) {
+        // The Descent's reverse face is only a view, including for direct callers and loose items.
+        if (!w.crosses()) return;
+        if (e instanceof ServerPlayer player) {
+            if (player.isSpectator()) return;
+            if (!PortalGates.allows(w.tag(), player)) {
+                player.connection.teleport(player.xo, player.yo, player.zo, player.getYRot(), player.getXRot());
+                return;
+            }
+        }
         ServerLevel far = server.getLevel(w.farLevel());
         if (far == null) return;
         Arrival to = arrival(w, e.position(), velocity, e.getYRot(), e.getXRot());

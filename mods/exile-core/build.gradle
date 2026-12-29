@@ -476,6 +476,8 @@ dependencies {
     // Supplementaries 1.21.1-4.1.4 (project fFEIiSDQ, version JuYIXjpy), the file pack/mods/supplementaries.pw.toml pins.
     // Soft: only compat/supplementaries/client/FlagCloth and the mixin.compat.supplementaries mixin name its classes.
     compileOnly 'maven.modrinth:fFEIiSDQ:JuYIXjpy'
+    // Chalk 2.0.4 supplies the selected stick and the server's dye palette for blackboards.
+    compileOnly('maven.modrinth:YWGP4Y1d:KaChwzyu') { transitive = false }
     // -PwithMovement=glider loads Paraglider alone: ParCool builds its actions from client config in every Player
     // constructor, so a GameTest mock player crashes the server with it loaded (#970).
     if (project.hasProperty('withMovement')) {

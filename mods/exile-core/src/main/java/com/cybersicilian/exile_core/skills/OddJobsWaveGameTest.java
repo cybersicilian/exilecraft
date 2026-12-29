@@ -21,6 +21,26 @@ public final class OddJobsWaveGameTest {
     private OddJobsWaveGameTest() {}
 
     @GameTest(template = "empty")
+    public static void smokeSlowsSpoilageWithoutRefreshingAMeal(GameTestHelper h) {
+        ItemStack cut = new ItemStack(Items.BEEF);
+        var food = FoodStacks.food(cut);
+        var raw = FoodStacks.shelf(cut, food);
+        h.assertTrue(raw.rots(), "beef should spoil");
+        CustomData.update(DataComponents.CUSTOM_DATA, cut, t -> t.putBoolean("SmokerProcessed", true));
+        var smoked = FoodStacks.shelf(cut, food);
+        h.assertTrue(smoked.equals(raw.times(4)), "a real smoke stamp should quadruple shelf life");
+        var old = com.cybersicilian.exile_core.food.FoodStamp.of(0, 1, 5, raw);
+        long today = (long) Math.ceil(raw.rotDays());
+        h.assertTrue(old.afterSmoking(smoked, today).stage(today) == com.cybersicilian.exile.rules.Spoilage.Stage.ROTTEN,
+                "smoking must never make rotten meat edible");
+        OddJobsWaveNinePerks.markPreserved(cut, OddJobsWaveNinePerks.JERKY_KEY);
+        h.assertTrue(FoodStacks.shelf(cut, food).equals(raw.times(5)), "jerky replaces the smoke factor");
+        ItemStack bread = new ItemStack(Items.BREAD);
+        OddJobsWaveNinePerks.markPreserved(bread, OddJobsWaveNinePerks.JERKY_KEY);
+        h.assertFalse(FoodStacks.jerky(bread), "legacy markers on bread must not grant the meat bonus");
+    }
+
+    @GameTest(template = "empty")
     public static void casualFridayIncludesFirstWeekAndLimitsRepeatVisits(GameTestHelper h) {
         var data = new net.minecraft.nbt.CompoundTag();
         h.assertTrue(OddJobsWaveEightPerks.claimCasualWeek(data, 0), "First visit in week zero must work");

@@ -165,7 +165,12 @@ final class CataloguePage extends ThingPage {
             if (!open) c.g().fill(x + 13, top + 11, x + 15, top + 17, 0xffffedbb);
             c.g().pose().popPose();
             int row = i;
-            c.hot().add(x, top, CELL, CELL, () -> rows.toggle(row),
+            c.hot().add(x, top, CELL, CELL, () -> {
+                int cover = rows.toggleAndLocate(row);
+                int last = Math.min(cover + rows.choices(cover), (cover / cols + lines) * cols - 1);
+                if (rows.expanded(cover)) LINES.scroll().reveal(last / cols, lines);
+                LINES.scroll().reveal(cover / cols, lines);
+            },
                     List.of(t.name(), tr(open ? "fold" : "unfold", rows.choices(i))));
         }
     }

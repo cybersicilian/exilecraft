@@ -6,6 +6,17 @@ import org.junit.jupiter.api.Test;
 
 class HusbandryTest {
     @Test
+    void onlyAFedAdultWithAnEggDueVisitsTheCoop() {
+        assertTrue(Husbandry.coopVisit(true, true, false, 200));
+        assertTrue(Husbandry.coopVisit(true, true, false, 1));
+        assertFalse(Husbandry.coopVisit(true, true, false, 201));
+        assertFalse(Husbandry.coopVisit(true, true, false, -1));
+        assertFalse(Husbandry.coopVisit(false, true, false, 1));
+        assertFalse(Husbandry.coopVisit(true, false, false, 1));
+        assertFalse(Husbandry.coopVisit(true, true, true, 1));
+    }
+
+    @Test
     void anAnimalThatNeverAteIsNotFed() {
         assertFalse(Husbandry.fed(Husbandry.NEVER, 0));
         assertFalse(Husbandry.fed(Husbandry.NEVER, 1_000));

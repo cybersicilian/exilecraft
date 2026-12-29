@@ -21,11 +21,6 @@
         "mining": "exile.hands.pick_mine"
       }
     },
-    "tconstruct:war_pick": {
-      "animations": {
-        "mining": "exile.hands.pick_mine"
-      }
-    },
     "tconstruct:hand_axe": {
       "animations": {
         "mining": "exile.hands.axe_fell"

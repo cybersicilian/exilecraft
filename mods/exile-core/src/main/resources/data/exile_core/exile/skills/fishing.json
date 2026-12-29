@@ -146,10 +146,10 @@
         {
           "id": "cast_net",
           "name": "Cast Net",
-          "text": "throw a net over a school of small fish",
+          "text": "sweep common fish for food with a moving net",
           "level": 15,
           "needs": "a fishing net",
-          "how": "Place a fishing net on the water."
+          "how": "Move a net through water on a contraption. Each common catch lands one fish slice and spends one local fish."
         },
         {
           "id": "mend_nets",
@@ -170,10 +170,10 @@
         {
           "id": "fish_traps",
           "name": "Fish Traps",
-          "text": "passive traps, which slowly thin the local stock",
+          "text": "fish with a stationary net from the same local stock",
           "level": 65,
           "needs": "a fishing net set on a contraption",
-          "how": "Set a net on a contraption and leave it at rest: it fishes alone and thins the local stock."
+          "how": "Place the net yourself and leave its contraption still in water. Each chunk holds eight fish and regains one every quarter day."
         },
         {
           "id": "clean_gut",

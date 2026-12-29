@@ -162,7 +162,7 @@ A second friend's list added AE2 add-ons, FTB Ultimine, Trash Cans and Colorful 
 
 | Mod | 1.21.1 | Verdict | Why |
 | --- | --- | --- | --- |
-| AE2 Wireless Terminals (ae2wtlib) | 19.5.1, MIT | In | Wireless terminals are AE2's deep screens, one of the four allowed menus. The quantum card (anywhere, across dimensions) opens late, at Act 9 |
+| AE2 Wireless Terminals (ae2wtlib) | 19.5.1, MIT | In | Combine crafting, pattern access and encoding in a Universal Terminal in Act 9. Wear it near a powered access point to refill empty ammo slots. A quantum card extends menu access across dimensions. |
 | ExtendedAE | 2.2.x, LGPL-3.0 | In, trimmed | Bigger pattern providers, faster buses, tag filters and the Assembler Matrix (a multiblock, which fits). Cut its infinity cells (infinite water and cobblestone break the finite world) and its void cell (the garbage rule) |
 | MEGA Cells | 4.11, NeoForge | In, late | AE2's high storage tier at Acts 8 to 9, with its own material line (gets rows on the Materials tab) |
 | AdvancedAE | NeoForge | Out | Its multiblock crafting CPU does ExtendedAE's job a second way |
@@ -314,7 +314,7 @@ Both get overhauled, and both feed the gear and tech loops instead of sitting be
 
 | Apotheosis side | Tinkers side | Where it comes from |
 | --- | --- | --- |
-| Enchantment and its level (Apothic Enchanting, including its new enchantments) | A modifier and its level | Enchanting table, Create blaze enchanter, loot books |
+| Enchantment and its level (Apothic Enchanting, including its new enchantments) | A modifier and its level | Lapis on the Arcana bench, Blaze Enchanter and Blaze Forger, loot books |
 | Affix (Apotheosis adventure loot) | A modifier with a rarity color, outside the normal slot budget | Gear that drops as loot |
 | Gem in a socket | A socket modifier holding the gem | Gems from bosses and maps |
 | Enchanting stats (Eterna, Quanta, Arcana) | Modifier tier, bonus slot chance, rarity of the rolled modifier | Bookshelves |
@@ -365,6 +365,134 @@ The gates need an in-world reason, not just recipes (Ian, 28 Nov 2026). This is 
 
 ## Create and every addon
 
+### Grill for a meal or smoke for storage
+
+Cut a log at the side of the mason table for two ingredients basins or four trays. To thread a beef skewer, put two pieces of beef and two cabbages in the basin and use a stick. Take the skewer off the grill before it burns.
+
+Build the smoking station with a campfire in the middle, iron bars above it, three stone bricks along the bottom and planks in the four open spaces. Set it against a masonry wall that rises two blocks above the station. Choose wood for the batch. Spruce smokes faster than oak. Rub spice mix on the station to season the meat inside.
+
+Smoking makes perishable food last four times as long. It keeps the age already spent and leaves raw food raw. With Jerky at Preserving 25, crouch and use smoked meat on the working station for five times the original shelf life.
+
+### Ferment a batch
+
+Start plain beer in the keg with one bucket of water, wheat, wheat seeds and a brown mushroom. Close the keg and keep its dial in the recipe’s range. The batch fills four tankards. For hopped wheat beer, leave the full batch inside and add hops and dried wheat. Other grain beers start with water. Use the same tankards at the tap and spout. Whiskey takes glass bottles. A wooden flower mug holds a small flower on the table.
+
+For red wine, pour red grape juice into the top of a fermentation barrel and add sugar through the side. The empty bottle from the juice holds the first wine. Collect it with an empty hand. Wine ages on display, in a rack or in a wine box.
+
+### Set a trap or cast a line
+
+Bait a crab trap in open water. Salmon draws clawster, tropical fish draw shrimp, and pufferfish draw clams. Cod can draw all three. Each chum bucket targets the shellfish in its name.
+
+With Cast Net at Fishing 15, move a fishing net through water on a contraption. With Fish Traps at Fishing 65, a net you set can fish at rest. Each common catch yields one fish slice. Moving and resting nets share eight fish per chunk with the other freshwater traps. One fish returns every quarter day. Use a rod for named catches, record lengths and crates.
+
+### Keep a favourite piece
+
+A look template changes the appearance of worn Tinkers armour. The slime look works on the slimesuit. For working Steampunk gear, assemble plating and maille with two brass ingots and a fluid pipe. Stand near a working Create boiler to fill the piece with steam.
+
+Repair a worn piece at the vise with a repair kit matching its main material. Use the plating material for a Divine helmet and the blade material for Solaris. The piece keeps its grade and abilities.
+
+### Read machines in armour
+
+At Engineering 10, make a pair of engineer's goggles. Wear them as an accessory or fit them to a Tinkers helmet at the worktable. The fitting takes no modifier slot and leaves room for a trim.
+
+At Smithing 10, lay the helmet, a trim template and a gold ingot on the assembly bench. Hammer in the trim. While you wear it, piglins treat you as wearing gold.
+
+### Display a hunt
+
+A copied banner carries the pattern. The hunt and its score belong to the original. Sneak and place a banner against the side of a fence post to fly it as a flag. Breaking the post returns the banner.
+
+At a crafting stump, combine a bed with a banner to make a bedspread. Craft the decorated bed on its own to separate them before changing the pattern. A decorated bed counts as one bed. A mannequin or statue fills one armour stand place.
+
+### Leave a message
+
+Look for town requests on the notice board. For your own tallies, use the crafting stump to make two blackboards from three wooden slabs, three cobbled deepslate and a stick of chalk.
+
+Use chalk or a loaded chalk box on the front to draw in the selected colour. Mixed shades use the closest board colour. Black chalk erases. Use an empty hand to edit adjoining boards together. On a sturdy wall, sneak and use chalk to choose a trail symbol.
+
+Sneak and use a tool on an unattached tripwire hook to hang it. Set an item on a pedestal to display it. Hover over a carried jar to see what is inside.
+
+### Choose a metal finish
+
+Leave iron plates or scrap beside water or out in the rain for rust. For an even batch, surround a water bucket with eight iron plates. Corrugated metal ages in place. Wax it with honeycomb to keep the finish you like.
+
+### Salvage wood after a fire
+
+After the fire dies, gather burnt logs. Cut each one into four planks at a crafting stump. A broken log gives two charcoal. For a black bamboo mosaic, stack two burnt bamboo slabs vertically.
+
+For a surface you can light again, fire a burnt log, plank, slab, stair, fence or gate in a kiln. Crouch to load a piece that also works as fuel. Rain cools the glowing surface. Mine it to take the piece home.
+
+### Keep a butterfly alive
+
+Swing a net to catch a butterfly. Craft the full net with a glass bottle and place the bottle. A terrarium needs three living displays and a plant. With the Terrarium perk, crouch and use a display with both hands empty to study its occupant. Another colour of the same species shares the page.
+
+Pinning kills the insect. A specimen case with four different species qualifies for Collector. For an apiary, use a scoop on a wild bee to bring home a princess and a drone.
+
+### Feed a pen
+
+Feed adults their breeding food by hand. At Husbandry 10, make a feeding trough at the carpentry bench with a wooden frame, a peg, four slabs, a chute and two iron ingots. Fill it by hand or with a hopper. Keep drinking water in a separate water trough.
+
+A meal lasts until the next day begins. An animal fed in a stable stays fed through that next day too. Check the feed before milking or shearing. A fed hen visits the coop when her egg is due. For chicks, leave eggs in a hay or twig nest and feed the bird nearby.
+
+### Bring a shoal home
+
+At Fishing 10, make a fish bag and tank at the workbench and an aquarist’s table at the carpentry bench. Look for stormfish during thunderstorms, devilfish in deep dripstone caves and wreckers around shipwrecks. Use a water bucket or a fish bag to bring a live fish home.
+
+Feed the fish and take their eggs to the aquarist’s table. Common eggs give string or bone meal. Rarer eggs can give ink, shells or sea pickles. Catch a fish on the line to record its length.
+
+### Shape metal for the job
+
+Mix three copper ingots and one tin ingot over heat for four bronze ingots. Make fresh steel in a blast furnace or foundry. A superheated mixer can remelt steel you already have.
+
+For a gear, arrange four plates around a rod at the workbench or pour four ingots of molten metal into a gear cast. Roll steel into machine rods. The stonecutter makes two lengths of building rebar per steel ingot. Each melts back into half an ingot.
+
+### Choose a landing
+
+Bunny Hoppers raise your first jump. Bottled Gust adds a second jump and two blocks of safe
+falling distance. Use it early. A long fall still hurts when you jump. Combine both at the stump to
+make Skyhopper Boots. For a cliff descent, wear a Lucky Horseshoe.
+
+Wear Running Shoes for a sprint, Snowshoes for powder and Ice Skates to go faster on ice.
+Steadfast Spikes help you stop on ice.
+
+### Eat underground
+
+Roast a cave carrot over a campfire. For insect stew, put an arthropod in the cooking pot with three
+more arthropods or silverfish eggs in any mix. For the trail, put cooked insects and onion in bread.
+A wrap and a sandwich count as one preparation. In the Forlorn Hollows, cook a gloom cut or vesper
+strips for confit. Add fat, pure darkness and moth dust.
+
+### Power an overhead line
+
+Connect one end of each span to a tensioning device. Place an FE output beside the connection.
+Raise the train’s pantograph to touch the lower wire. After onboard fuel runs down, the train draws
+25 FE per fuel tick at its usual powered speed. Carry fuel for gaps and unpowered branches.
+
+### Read the platform
+
+Use a Display Link to connect a station to an Advanced Display. Wrench it and choose Departure Board.
+Look for the service, destination and time. Use the Navigator for transfers and the Ledger for geography.
+For a short ride across a workshop, spin a tube entrance at 16 RPM or more. Accelerators help you reach
+a powered train’s curve speed. A wrench switches an accelerator to braking.
+
+### Sleep on the trail
+
+Lay out a sleeping bag or fit one inside a tent. It adds a layer of warmth while you sleep and leaves your
+respawn point where it was. Camp at least 64 blocks from the nearest home or town to train Bushcraft.
+Sleep at home for the healing benefit of a well-kept house.
+
+### Take a sounding before a dive
+
+At 24 blocks down in the Deep, pressure begins to build. Light reduces the dose. A tank buys breathing time.
+For a longer dive, take a submarine or build a dry compartment. Set ballast after loading, check the hull
+through pressure goggles and keep the oxygen diffuser supplied. A steel cable gives you a tether up to 1,000
+blocks long. Watch the hull gauge as you descend. A tether can reach deeper than a hull can survive.
+
+### Treat a stack with a fan
+
+Use the same Encased Fan for both jobs. Put sand in the airflow to sand items or powder snow to freeze them. To make a movable catalyst, apply sand or a bucket of powder snow to an Empty Fan Catalyst. A second fan or a special sail is unnecessary.
+
+Wash gravel for flint and sand for clay. For iron, start with ore. A Mechanical Generator supplies cobblestone and stone. To make metal-bearing stone, use a superheated Hydraulic Press with lava, the matching stone and a milkshake.
+
 The pack takes every Create addon that has a NeoForge 1.21.1 build (Ian, 28 Nov 2026). Our census is the [Create Mod Addons wiki list](https://createmodminecraft.miraheze.org/wiki/Create_Mod_Addons), plus its [news page](https://createmodaddons.miraheze.org/wiki/Main_Page) for new releases. The packwiz repo pins each addon, and a script re-runs the census so new addons are caught. We only cut or reshape an addon where it breaks a pack rule, and the table below flags those. These addons have 1.21.1 builds as of 28 Nov 2026, grouped by what they're for:
 
 | Role | Addons (1.21.1 NeoForge) | Cohesion note |
@@ -374,7 +502,7 @@ The pack takes every Create addon that has a NeoForge 1.21.1 build (Ian, 28 Nov 
 | Ore and materials | Ore Excavation, Better Material | They undercut map-only exotics, so they're limited to base metals |
 | Kinetics and logistics | Connected, Gears n' Kinetics, Overdrive, Petrol's Parts, Encased, Mixed Casing, Power Loader, Mobile Packages, Frogport Reworked, Pattern Schematics, Schematic Checker, Smart Bounds, Extended Wrenches, Misc & Things | Fine as they are. Contraption Terminals was cut: a contraption's storage counts as nearby storage (#73) |
 | Enchanting and XP | Enchantment Industry | Core of the magic-from-tech bridge |
-| Vehicles and flight | Aeronautics (+ Sable), Ballast, Ornithopter Glider, Jetpack | Gliders and the jetpack fly, which overlaps elytra-as-Tinkers-wings. They stay as vehicles, not gear |
+| Vehicles and flight | Aeronautics, Sable, Ballast, Aeroworks, Create Propulsion, Paragliders, Create Jetpack | A paraglider slows a descent. The builder jetpack lifts you up to eight blocks above a solid surface. For cargo, assemble a hull, trim it under load and test steering before lighting a solid thruster. |
 | Space | Cosmonautics, Creating Space | They overlap CelesTech. Pick one space spine, and the others become routes into it |
 | Trains | Steam 'n' Rails (unofficial 1.21.1 port), Train Parts, Bells and Whistles, Blocks & Bogies, Railways Untold, Track Map fork, Railways Navigator, Pantographs & Wires | Steam 'n' Rails is an unofficial port, so we test it first |
 | Weapons and defense | Big Cannons, Guardian Beam Defense | Contraption weapons, not gear, so they're allowed |

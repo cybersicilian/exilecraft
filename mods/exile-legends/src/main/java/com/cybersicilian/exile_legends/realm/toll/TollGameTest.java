@@ -144,6 +144,48 @@ public final class TollGameTest {
         h.succeed();
     }
 
+    /** Integration case for the full pack. A box in a vanilla slot doesn't exercise Curios or the pack backend. */
+    @GameTest(template = "empty")
+    public static void wornGoodsAndPaperTravelTogether(GameTestHelper h) {
+        var item = net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(
+                net.minecraft.resources.ResourceLocation.parse("sophisticatedbackpacks:backpack"));
+        if (item.isEmpty() || !net.neoforged.fml.ModList.get().isLoaded("curios")) {
+            // A rules-only server has no Sophisticated packs. It still tests the packed wheat case below.
+            h.succeed();
+            return;
+        }
+        ServerPlayer p = MockPlayers.join(h, "pack_toll");
+        try {
+            traveller(h, p, 1000, 0);
+            ItemStack bag = new ItemStack(item.get());
+            var handler = com.cybersicilian.exile_core.inventory.PackRows.open(bag);
+            if (handler == null) { h.fail("no pack handler"); return; }
+            h.assertTrue(handler.insertItem(0, new ItemStack(Items.WHEAT, 20), false).isEmpty(), "wheat rejected");
+            var slip = new com.cybersicilian.exile_core.shop.PriceSlip("Fen", 4, List.of());
+            h.assertTrue(handler.insertItem(1, slip.write(), false).isEmpty(), "paper rejected");
+            p.getInventory().setItem(0, bag);
+            h.assertValueEqual(TollPost.due(TollGate.load(p, java.util.Optional.empty()), 120), due(20, 120),
+                    "loose pack must pay exactly once");
+            h.assertTrue(com.cybersicilian.exile_core.shop.PriceSlip.carried(p).equals(List.of(slip)), "loose slip missing");
+            p.getInventory().setItem(0, ItemStack.EMPTY);
+            h.assertTrue(com.cybersicilian.exile_core.inventory.BackSlot.wear(p, bag), "cannot equip the pack");
+            handler = com.cybersicilian.exile_core.inventory.PackRows.of(p);
+            if (handler == null) { h.fail("no worn pack handler"); return; }
+            h.assertValueEqual(TollPost.due(TollGate.load(p, java.util.Optional.empty()), 120), due(20, 120),
+                    "worn goods must pay exactly once");
+            h.assertTrue(com.cybersicilian.exile_core.shop.PriceSlip.carried(p).equals(List.of(slip)), "worn slip missing");
+            h.assertTrue(handler.getStackInSlot(0).getCount() == 20, "counting changed the cargo");
+            handler.extractItem(0, 20, false);
+            handler.extractItem(1, 1, false);
+            h.assertTrue(com.cybersicilian.exile_core.shop.PriceSlip.carried(p).isEmpty(), "absent slip retained");
+            h.assertValueEqual(TollPost.due(TollGate.load(p, java.util.Optional.empty()), 120), 0L, "empty pack taxed");
+        } finally {
+            MockPlayers.leave(p);
+        }
+        h.succeed();
+    }
+
+
     /** Twenty wheat in a shulker box pay what twenty loose wheat pay (#1940). */
     @GameTest(template = "empty")
     public static void goodsInAPackPayAsLooseGoodsDo(GameTestHelper h) {

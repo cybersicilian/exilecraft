@@ -272,13 +272,9 @@ for rid in sorted(SA["recipes"]):
         remove(rid)
 
 # ---------------------------------------------------------------- Create Goggles
-CG_KEEP = {"creategoggles:goggle_armor_trimming_c", "creategoggles:smithing_template_single"}
+# The worktable takes Create goggles directly. Keep both the template and its smithing use off.
 for rid in sorted(CG["recipes"]):
-    if rid not in CG_KEEP:
-        remove(rid)
-t = json.loads(json.dumps(ALLREC["creategoggles:smithing_template_single"]))
-t["key"] = {"C": {"tag": "c:cobblestones"}, "D": {"tag": "c:plates/brass"}, "G": {"item": "create:goggles"}}
-replace("creategoggles:smithing_template_single", t)
+    remove(rid)
 
 # ---------------------------------------------------------------- Apotheosis
 for rid in sorted(AP["recipes"]):

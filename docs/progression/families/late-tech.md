@@ -55,8 +55,10 @@ titanium plates (materials, please confirm or move both).
 - **39 recipes rewritten** (wave 3 added 6): Oritech's fluxite inputs to `#c:gems/fluix`, fluxite byproducts dropped; recipes that took
   Oritech pipes take a hopper or `#c:plates/copper`; electrum is gold with silver; foundry brass takes `#c:ingots/zinc`.
   Wave 2: the assembler takes a crafting table instead of the crafter (vanilla's request); the hunter addon and tree
-  feller take `#c:ingots/steel` instead of an iron sword and axe; the quarry and silk-touch addons take
-  `#c:gems/diamond` instead of a diamond pickaxe (all three tools are cut). Ten CelesTech entry recipes (structure
+  feller take `#c:ingots/steel` instead of an iron sword and axe; the silk-touch addon uses a diamond. For the Quarry Addon, set a silver plate
+  under lead glass and above the machine plating between two motors. The motors sweep the laser across the quarry.
+  This Act 7 recipe loads when Oritech has the addon and lacks the Laser Mirror. Builds with the mirror keep its recipe.
+  Ten CelesTech entry recipes (structure
   assembler, structure loader, arc furnace, resonant pulverizer, rolling mill, PEM electrolyzer, implant table,
   tracking antenna, chip bank, neural visor) take `#c:ingots/platinum`: they needed only iron and steel, which opened
   the space tier at Act 4.

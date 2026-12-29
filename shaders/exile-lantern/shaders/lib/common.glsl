@@ -104,6 +104,9 @@ uniform vec2 exileMist; // ground mist round the camera: thickness 0..1, height 
 // Where fog has to end so chunks load inside it (Exile Core's FogCover): blocks from the camera, measured level, set
 // while nothing is drawn beyond the loaded chunks there (no Distant Horizons, or no far land made yet); else 0.
 uniform float exileFogFar;
+#ifdef DISTANT_HORIZONS
+uniform vec2 exileActFog; // horizontal start and end in blocks, zero end leaves the horizon open
+#endif
 // Exile Portals (#1601) sets this on the terrain programs only while a window's far mesh draws: 1 + the DIM_* code of
 // the world the window shows (from this pack's dimension.properties), else 0. Packs that don't declare it get the
 // mod's unshaded fallback instead.

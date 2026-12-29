@@ -46,7 +46,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 /**
  * Ars Nouveau in Spellcraft (docs/progression/spellcraft.md; #528 "one book, one scaling", the Ars part of #383).
  * <ul>
- *   <li><b>One bar.</b> Ars' own pool becomes a mirror of the {@link SpellBody}'s bar: each tick what Ars spent since
+ *   <li><b>One bar.</b> Ars' own pool becomes a mirror of the {@link SpellBody}'s bar: at a player cast and each tick what Ars spent since
  *   the last mirror comes off the bar, then Ars' pool is set to the bar. Ars' own regeneration is off and its maximum is
  *   the bar's, so a sentence can cost only what the bar holds.</li>
  *   <li><b>One scaling.</b> Ars spell damage is multiplied by the caster's power in the spell's school (Iron's school

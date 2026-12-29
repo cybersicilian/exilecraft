@@ -26,7 +26,7 @@ public final class CuriosKit implements KitSwap.Slots {
         KitSwap.provide(new CuriosKit());
     }
 
-    /** The first stack {@code test} takes in any of the entity's Curios slots, or empty (wireless resupply's terminal, #543). */
+    /** The first stack {@code test} takes in any of the entity's Curios slots, or empty (for example the neural jack). */
     public static ItemStack firstWorn(LivingEntity entity, Predicate<ItemStack> test) {
         return CuriosApi.getCuriosInventory(entity).flatMap(h -> h.findFirstCurio(test)).map(SlotResult::stack).orElse(ItemStack.EMPTY);
     }

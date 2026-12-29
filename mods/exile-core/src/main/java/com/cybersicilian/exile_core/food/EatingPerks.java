@@ -97,7 +97,8 @@ public final class EatingPerks {
         if (!(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p) || !ExileSkills.has(p, LEFTOVERS)) return;
         ItemStack stack = e.getItem();
         Food food = FoodStacks.food(stack);
-        if (food == null || !food.tier().isDish() || isLeftover(stack)) return;
+        if (food == null || !food.tier().isDish() || isLeftover(stack)
+                || FoodTable.INSTANCE.durabilityServings(stack)) return;
         int max = stack.getUseDuration(p);
         int eaten = max - e.getDuration();
         if (max <= 0 || eaten < (int) Math.ceil(max * 0.35) || eaten >= max) return;

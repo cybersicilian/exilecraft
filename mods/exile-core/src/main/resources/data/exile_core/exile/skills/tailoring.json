@@ -217,13 +217,13 @@
         {
           "id": "pouches",
           "name": "Pouches",
-          "text": "sewn pockets: your second row of your own (+9 slots), and one more ammo slot of each kind",
+          "text": "Gain nine personal slots up to the three-row limit and one more ammo slot of each kind.",
           "level": 40,
           "grants": {
             "inventory.rows": 1
           },
           "needs": "",
-          "how": "Works by itself: it adds a row of nine slots to your pack and an extra ammo slot."
+          "how": "The extra row stays with you when you take off your backpack. Packrat and Pouches together fill all three personal rows."
         },
         {
           "id": "glider",
@@ -236,13 +236,13 @@
         {
           "id": "expedition_kit",
           "name": "Expedition Kit",
-          "text": "deep pockets: your third row of your own (+9 slots)",
+          "text": "Open your third personal row for nine more slots.",
           "level": 90,
           "grants": {
             "inventory.rows": 1
           },
           "needs": "",
-          "how": "Works by itself: it adds a third row of nine slots to your pack."
+          "how": "This row stays open without a backpack. Packrat and Pouches already give you all three rows."
         }
       ]
     }

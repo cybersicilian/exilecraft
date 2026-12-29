@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_tinkers.assembly;
 
 import com.cybersicilian.exile.rules.forging.ForgeQuality;
+import com.cybersicilian.exile_core.progress.CutItems;
 import com.cybersicilian.exile_tinkers.ExileTinkers;
 import com.cybersicilian.exile_tinkers.forge.ForgedTools;
 import java.util.List;
@@ -8,11 +9,13 @@ import java.util.Optional;
 import java.util.function.Predicate;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.armortrim.TrimMaterial;
 import net.minecraft.world.level.Level;
 import slimeknights.tconstruct.common.TinkerTags;
 import slimeknights.tconstruct.library.modifiers.ModifierId;
@@ -48,7 +51,7 @@ public final class TrimPlans implements PlanSource {
     public static final TagKey<Item> INLAY_PALETTES =
             TagKey.create(Registries.ITEM, ExileTinkers.id("inlay_trim_materials"));
 
-    private static final Predicate<ItemStack> TEMPLATE = s -> s.is(ItemTags.TRIM_TEMPLATES);
+    private static final Predicate<ItemStack> TEMPLATE = s -> s.is(ItemTags.TRIM_TEMPLATES) && !CutItems.cut(s);
     private static final Predicate<ItemStack> MATERIAL = s -> s.is(ItemTags.TRIM_MATERIALS);
     private static ArmorTrimRecipe rule;
 
@@ -58,6 +61,18 @@ public final class TrimPlans implements PlanSource {
     /** Whether the stack is a built piece of Tinkers armor that takes a trim. */
     public static boolean isArmor(ItemStack stack) {
         return stack.is(TinkerTags.Items.TRIM) && ToolStack.isInitialized(stack);
+    }
+
+    /** Test the primary inlay against the live material tag. Fit overlays carry no independent effects. */
+    public static boolean hasMaterial(ItemStack stack, RegistryAccess registries, TagKey<TrimMaterial> tag) {
+        if (!isArmor(stack)) return false;
+        ToolStack tool = ToolStack.from(stack);
+        ModifierId trim = TinkerModifiers.trim.getId();
+        if (tool.getModifierLevel(trim) <= 0) return false;
+        ResourceLocation id = ResourceLocation.tryParse(tool.getPersistentData().getString(TrimModule.materialKey(trim)));
+        return id != null && registries.registryOrThrow(Registries.TRIM_MATERIAL)
+                .getHolder(ResourceKey.create(Registries.TRIM_MATERIAL, id))
+                .map(material -> material.is(tag)).orElse(false);
     }
 
     @Override

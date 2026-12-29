@@ -150,6 +150,13 @@ public final class RecipeBook {
     @Nullable
     public static Library library() { return library; }
 
+    /** Revisit visible recipes and plans without rebuilding the writers or re-indexing the plugins. */
+    static void discoveryChanged() {
+        edition++;
+        Catalogue.reload();
+        MakeNow.discoveryChanged();
+    }
+
     /** The tables changed: the pages are written again when next looked at. */
     public static void reload() {
         written = null;
@@ -244,22 +251,24 @@ public final class RecipeBook {
     /** What a kind's recipes are made at, as far as the character has met them. */
     public static List<Things> makers(PageKind kind) {
         Set<String> seen = new LinkedHashSet<>();
-        return allMakers(kind).filter(m -> Known.knows(m) && seen.add(m.first().key())).toList();
+        return allMakers(kind).map(Things::discovered).filter(m -> !m.isEmpty() && seen.add(m.first().key())).toList();
     }
 
     private static Stream<Things> allMakers(PageKind kind) {
-        return sources().flatMap(s -> s.makers(kind).stream()).filter(m -> !m.isEmpty() && !hidden(m.first()));
+        return sources().flatMap(s -> s.makers(kind).stream()).filter(m -> !m.isEmpty() && m.options().stream().anyMatch(t -> !hidden(t)));
     }
 
-    /** The recipe with this id that makes a thing, or null. */
+    /** A saved way is subject to the same discovery and planning checks as an automatic choice. */
     @Nullable
     public static Leaf find(Thing t, ResourceLocation kind, ResourceLocation id) {
+        if (!Known.visible(t)) return null;
         return sources().flatMap(s -> s.kinds(t, Look.MAKING).stream().filter(k -> k.id().equals(kind))
-                .flatMap(k -> s.leaves(k, t, Look.MAKING).stream())).filter(l -> id.equals(l.id())).findFirst().orElse(null);
+                .flatMap(k -> s.leaves(k, t, Look.MAKING).stream())).filter(l -> id.equals(l.id()) && l.plans() && shows(l)).findFirst().orElse(null);
     }
 
     /** The recipes that make a thing and can be counted with. */
     public static List<Leaf> ways(Thing t) {
+        if (!Known.visible(t)) return List.of();
         return kinds(t, Look.MAKING).stream().flatMap(k -> leaves(k, t, Look.MAKING).stream()).filter(l -> l.plans() && shows(l)).toList();
     }
 

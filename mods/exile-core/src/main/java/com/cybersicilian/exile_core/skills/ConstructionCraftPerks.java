@@ -4,8 +4,12 @@ import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.event.NicheActs;
+import com.cybersicilian.exile_core.sky.LocalSky;
+import com.cybersicilian.exile_core.wiring.DuskLamps;
 import java.util.HashSet;
+import java.util.Map;
 import java.util.Set;
+import java.util.WeakHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
@@ -34,6 +38,7 @@ import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RedstoneLampBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.Tags;
@@ -66,7 +71,8 @@ public final class ConstructionCraftPerks {
     static final String MASTERWORK_KEY = "exile_masterwork_piece",
             ONE_WAY_KEY = "exile_one_way_pane",
             BUILT_IN_KEY = "exile_built_ins";
-    private static final Set<Long> DUSK_LAMPS = new HashSet<>();
+    // Old redstone lamps lack a block entity. Never share their coordinates across levels.
+    private static final Map<ServerLevel, Set<Long>> LEGACY_LAMPS = new WeakHashMap<>();
 
     private ConstructionCraftPerks() {}
 
@@ -213,15 +219,27 @@ public final class ConstructionCraftPerks {
             return;
         }
 
-        // 6. Lamplighter: sneak-use a clock or redstone dust on a redstone lamp to wire an automatic dusk timer
+        // 6. A clock sets local dusk control without bypassing the lamp's own FE draw.
+        if (held.is(Items.CLOCK) && DuskLamps.supports(state) && ExileSkills.has(p, LAMPLIGHTER)
+                && p.mayBuild() && level.mayInteract(p, pos)) {
+            BlockEntity lamp = level.getBlockEntity(pos);
+            if (lamp == null) return;
+            e.setCanceled(true);
+            e.setCancellationResult(InteractionResult.SUCCESS);
+            boolean enabled = DuskLamps.toggle(lamp);
+            Cue.glance(p, pos, Cue.Gauge.TIME, enabled ? 1 : 0, held.copyWithCount(1));
+            if (enabled) ExileXp.awardFirst(p, Skill.CONSTRUCTION, 4.0, "lamplighter");
+            return;
+        }
+        // Preserve the previous interaction for found redstone lamps.
         if ((held.is(Items.CLOCK) || held.is(Items.REDSTONE)) && state.is(Blocks.REDSTONE_LAMP)
                 && ExileSkills.has(p, LAMPLIGHTER)) {
             e.setCanceled(true);
             e.setCancellationResult(InteractionResult.SUCCESS);
-            DUSK_LAMPS.add(pos.asLong());
-            if (DUSK_LAMPS.size() > 256) DUSK_LAMPS.clear();
+            Set<Long> legacy = LEGACY_LAMPS.computeIfAbsent(level, ignored -> new HashSet<>());
+            if (legacy.size() >= 256 || !legacy.add(pos.asLong())) return;
             if (!p.getAbilities().instabuild && held.is(Items.REDSTONE)) held.shrink(1);
-            boolean dusk = level.isNight();
+            boolean dusk = LocalSky.isNightAt(level, pos);
             level.setBlockAndUpdate(pos, state.setValue(RedstoneLampBlock.LIT, dusk));
             Cue.done(level, pos);
             ExileXp.awardFirst(p, Skill.CONSTRUCTION, 4.0, "lamplighter");
@@ -335,13 +353,18 @@ public final class ConstructionCraftPerks {
         }
 
         // Lamplighter: toggle wired dusk lamps near player
-        if (ExileSkills.has(p, LAMPLIGHTER) && !DUSK_LAMPS.isEmpty()) {
-            boolean night = level.isNight();
-            for (Long key : DUSK_LAMPS) {
-                BlockPos lp = BlockPos.of(key);
+        Set<Long> legacy = LEGACY_LAMPS.get(level);
+        if (legacy != null && ExileSkills.has(p, LAMPLIGHTER)) {
+            for (var lamps = legacy.iterator(); lamps.hasNext();) {
+                BlockPos lp = BlockPos.of(lamps.next());
                 if (lp.distSqr(origin) > 1024 || !level.isLoaded(lp)) continue;
                 BlockState ls = level.getBlockState(lp);
-                if (ls.is(Blocks.REDSTONE_LAMP) && ls.getValue(RedstoneLampBlock.LIT) != night) {
+                if (!ls.is(Blocks.REDSTONE_LAMP)) {
+                    lamps.remove();
+                    continue;
+                }
+                boolean night = LocalSky.isNightAt(level, lp);
+                if (ls.getValue(RedstoneLampBlock.LIT) != night) {
                     level.setBlockAndUpdate(lp, ls.setValue(RedstoneLampBlock.LIT, night));
                 }
             }

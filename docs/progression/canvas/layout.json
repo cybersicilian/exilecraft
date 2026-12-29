@@ -1467,7 +1467,7 @@
    "column": 8,
    "row": 11,
    "kind": "sticky",
-   "text": "7 new: Constructor, FE processing machines and the ore chain, Crude oil and the refinery, Synthetic diamond, Mechanical and brass extruders, Resource crops, Certus growth and fluix"
+   "text": "8 new: Constructor, FE processing machines and the ore chain, Crude oil and the refinery, Synthetic diamond, Mechanical and brass extruders, Grist paxels, Resource crops, Certus growth and fluix"
   },
   {
    "key": "verb:power:7",
@@ -1803,7 +1803,7 @@
    "column": 10,
    "row": 11,
    "kind": "sticky",
-   "text": "2 new: Titanium alloy and resilient casing, Insanium and the boss seeds"
+   "text": "1 new: Titanium alloy and resilient casing"
   },
   {
    "key": "verb:power:9",
@@ -1971,7 +1971,7 @@
    "column": 11,
    "row": 11,
    "kind": "sticky",
-   "text": "no new parts"
+   "text": "1 new: Insanium and the boss seeds"
   },
   {
    "key": "verb:power:10",

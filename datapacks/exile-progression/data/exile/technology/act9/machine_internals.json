@@ -1,0 +1,33 @@
+{
+  "_comment": "Act 9 machine-internals (#1145): its 14 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [
+    "exile:act8/machine_internals"
+  ],
+  "ingredients": [
+    {
+      "item": "exile_core:orbit_kit"
+    },
+    {
+      "item": "exile_core:seal_kit"
+    }
+  ],
+  "count": 94,
+  "time": 45,
+  "unlocks": [
+    "exile_core:acid_sight_glass",
+    "exile_core:flux_shutter",
+    "exile_core:phase_winding",
+    "exile_core:reclamation_auger",
+    "exile_core:sintering_element",
+    "exile_core:transit_resonator",
+    "exile_core:tuned_acid_sight_glass",
+    "exile_core:tuned_flux_shutter",
+    "exile_core:tuned_phase_winding",
+    "exile_core:tuned_reclamation_auger",
+    "exile_core:tuned_sintering_element",
+    "exile_core:tuned_transit_resonator",
+    "exile_core:tuned_vacuum_header",
+    "exile_core:vacuum_header"
+  ],
+  "order": 920
+}

@@ -49,7 +49,7 @@
       "name": "Create: Hypertubes",
       "subsystems": {
         "tubes": {"name": "Hypertubes: riding powered tubes", "pillar": "move", "act": 3,
-          "role": "Players and mobs ride a powered glass tube between entrances across a base: the short-range people mover; trains stay the long haul.",
+          "role": "Powered tubes carry passengers across a base. The entrance and boosters share a limit set by a powered train's curve speed.",
           "leaf": "travel: nothing is made from it",
           "takes": [
             {"from": "create:kinetics", "via": "power", "what": "rotation drives the entrance and accelerators"},
@@ -120,7 +120,7 @@
       "name": "Create Railways Navigator",
       "subsystems": {
         "navigator": {"name": "Timetables, route search and passenger displays", "pillar": "move", "act": 5,
-          "role": "Timetables, route search and passenger displays for the rail network, read in the world on a navigator and train displays.",
+          "role": "A station's departure board shows the next service. Use the Navigator to find transfers and the Ledger to read the map.",
           "leaf": "A view of the rail network.",
           "takes": [
             {"from": "create:trains", "via": "part", "what": "railway casing, display board, precision mechanism"},
@@ -132,7 +132,7 @@
       "name": "Create: Pantographs & Wires",
       "subsystems": {
         "catenary": {"name": "Pantographs, tensioning devices, wire coils", "pillar": "power", "act": 7,
-          "role": "Electric trains: a pantograph draws FE from wire strung between masts, the train's overhead form of the Act 7 FE network.",
+          "role": "Powered catenary replaces a train fuel tick with 25 FE drawn beside a tensioning device on that span.",
           "leaf": "Power delivered to a moving train.",
           "takes": [
             {"from": "oritech:power", "via": "power", "what": "FE from the Act 7 network"},

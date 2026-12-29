@@ -1,0 +1,7 @@
+{
+  "block.createrailwaysnavigator.advanced_display.tooltip.summary": "At a station, use a _Display Link_ and select _Departure Board_ with a wrench to show the next service. On a train, show its destination or passenger information.",
+  "block.createrailwaysnavigator.advanced_display_block.tooltip.summary": "At a station, use a _Display Link_ and select _Departure Board_ with a wrench to show the next service. On a train, show its destination or passenger information.",
+  "block.createrailwaysnavigator.advanced_display_small.tooltip.summary": "At a station, use a _Display Link_ and select _Departure Board_ with a wrench to show the next service. On a train, show its destination or passenger information.",
+  "block.createrailwaysnavigator.advanced_display_panel.tooltip.summary": "At a station, use a _Display Link_ and select _Departure Board_ with a wrench to show the next service. On a train, show its destination or passenger information.",
+  "block.createrailwaysnavigator.advanced_display_half_panel.tooltip.summary": "At a station, use a _Display Link_ and select _Departure Board_ with a wrench to show the next service. On a train, show its destination or passenger information."
+}

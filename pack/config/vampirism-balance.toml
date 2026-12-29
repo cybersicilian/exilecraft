@@ -384,7 +384,8 @@
 		#Maximum amount of task shown at a taskmaster, except unique tasks
 		# Default: 3
 		# Range: > 1
-		taskMasterMaxTaskAmount = 0
+		# Keep the RNG bound positive. OldTasksMixin blocks new regular and unique offers.
+		taskMasterMaxTaskAmount = 1
 		#The percentage of stored blood used for every hit with a normal vampire sword
 		# Default: 0.5
 		# Range: 0.0 ~ 100.0
@@ -408,11 +409,13 @@
 		#Players receive n skill points for each level-up. Anything except 2 is unbalanced, but to unlock all skills on maxlevel this value should be set to skill-amount/(max-level - 1)
 		# Default: 2.0
 		# Range: 1.0 ~ 20.0
-		skillPointsPerLevel = 0.0
+		# The mod minimum is 1. FormPointsMixin disables the native point providers.
+		skillPointsPerLevel = 1.0
 		#Players receive n skill points for each lord level-up. Anything except 2 is unbalanced, but to unlock all skills on max lord level this value should be set to skill-amount/(max-level - 1)
 		# Default: 2.0
 		# Range: 1.0 ~ 20.0
-		skillPointsPerLordLevel = 0.0
+		# The mod minimum is 1. FormPointsMixin disables the native point providers.
+		skillPointsPerLordLevel = 1.0
 		#Duration a task can be completed in a singleplayer world. In Minutes
 		# Default: 120
 		# Range: > 1

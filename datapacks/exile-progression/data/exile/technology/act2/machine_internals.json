@@ -1,0 +1,21 @@
+{
+  "_comment": "Act 2 machine-internals (#1145): its 4 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [],
+  "ingredients": [
+    {
+      "item": "exile_core:shardglass_kit"
+    },
+    {
+      "item": "exile_core:brass_kit"
+    }
+  ],
+  "count": 21,
+  "time": 10,
+  "unlocks": [
+    "exile_core:silo_meter",
+    "exile_core:tuned_silo_meter",
+    "exile_core:tuned_weir_tripline",
+    "exile_core:weir_tripline"
+  ],
+  "order": 220
+}

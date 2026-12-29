@@ -455,7 +455,7 @@ BFT_CRITTERS = [
 def bft_catchable():
     tide = json.load(open(os.path.join(W.ROOT, TIDE_AQUATIC)))["values"]
     fish = [e for e in tide if isinstance(e, str) and not any(b in e for b in BFT_BIG)]
-    return fish + BFT_CRITTERS
+    return fish + BFT_CRITTERS + ["#fishofthieves:thieves_fish"]
 
 
 @fit(BFT, "betterfishtanks")
@@ -491,9 +491,7 @@ def fit_better_fishtanks(d, idx):
             rows.append(cut_row(BFT, i, name, kind, "the diamond, lapis, redstone and amethyst caves",
                                 "Emerald blocks are not in the pack (rule 8)"))
         elif p.endswith("_fish_egg"):
-            rows.append(row(BFT, i, name, kind, 4, "Laid by fed fish in a tank", notes="Opened at the aquarist table "
-                            "for sea things (betterfishtanks-common.toml [eggLoot]: no diamonds, emeralds, books or "
-                            "hearts of the sea)", change="config", mech="config"))
+            rows.append(row(BFT, i, name, kind, 4, "Laid by fed fish in a tank", notes="Open at the aquarist table for supplies. Wild fish come from their habitat. Prismarine and sponges come from monuments", change="config", mech="config"))
         elif p in ("raw_minishrimp", "cooked_minishrimp"):
             rows.append(row(BFT, i, name, kind, 0, "A Tide catch in any overworld water (Tide makes fish data for it "
                             "from the vanilla fish table it joins)" if p.startswith("raw") else "Raw mini shrimp, "
@@ -518,7 +516,7 @@ def fit_better_fishtanks(d, idx):
         "replace": False, "values": [{"id": e, "required": False} for e in bft_catchable()]})
     W.write_matrix("fishing", BFT, {"name": "Better Fishtanks", "subsystems": {"tanks": sub(
         "Fish tanks", "settle", 4,
-        "A living tank: water or lava, decor, and fish that breed when fed and lay eggs to open for sea things. "
+        "Keep live catches in a decorated tank. Feed the fish and open their eggs at the aquarist table for supplies. "
         "The terrarium's next size after the jar.",
         [take("tide:fishing", "host", "Tide's fish live in a tank; mini shrimp become a Tide catch"),
          take("alexsmobs:creatures", "host", "small sea creatures go in a tank"),

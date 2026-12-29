@@ -1,5 +1,5 @@
 {
-  "_comment": "Act 2 gear (#1145): its 4 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "_comment": "Act 2 gear (#1145): its 3 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
   "prerequisites": [
     "exile:act1/gear"
   ],
@@ -15,7 +15,6 @@
   "time": 10,
   "unlocks": [
     "apotheosis:gem_case",
-    "creategoggles:goggle_armor_trim_smithing_template",
     "tconstruct:cast_chest",
     "tconstruct:gold_platform"
   ],

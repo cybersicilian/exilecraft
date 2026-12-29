@@ -25,7 +25,7 @@ import org.jetbrains.annotations.Nullable;
  * it all and still wants more, the tick is short ({@link Breaker#isShort}); storage below doesn't count as load (it
  * would always want more), so batteries go on the line side. Steady strain crackles, then trips: the handle drops and
  * nothing passes either way until it is thrown back. Engineering's Fuse Box: a breaker its holder set down throws
- * itself back once the fault that tripped it has cleared (never one opened by hand), that is when the load wants less than the line offers (or nothing) for
+ * itself back once the fault that tripped it has cleared (never one opened by hand), that is when the load fits the supply and rating for
  * {@link #CLEARED} ticks running, so they needn't walk back to it.
  */
 @KeepsState.Exempt("It holds one tick of current in passing; whether it is tripped is its block state, reset by placing.")
@@ -64,6 +64,9 @@ public class BreakerBlockEntity extends BlockEntity implements Moves {
 
     public int strain() { return strain; }
 
+    /** A dropped handle can also be an intentional disconnect. Only overloads earn reset XP. */
+    boolean faulted() { return tripped() && getPersistentData().getBoolean(FAULTED); }
+
     static void serverTick(Level level, BlockPos pos, BlockState state, BreakerBlockEntity be) {
         if (level instanceof ServerLevel sl) be.tick(sl);
     }
@@ -75,17 +78,17 @@ public class BreakerBlockEntity extends BlockEntity implements Moves {
             return;
         }
         IEnergyStorage src = neighbour(level, BreakerBlock.LINE);
-        if (src != null && src.canExtract() && held < Breaker.RATED_FE) held += src.extractEnergy(Breaker.RATED_FE - held, false);
+        int room = Breaker.room(held, drawn);
+        if (src != null && src.canExtract() && room > 0) held += src.extractEnergy(room, false);
         IEnergyStorage to = neighbour(level, BreakerBlock.LOAD);
-        int passed = drawn, wanted = 0;
+        int passed = drawn, demand = demand(to);
         drawn = 0;
         if (to != null && to.canReceive()) {
             int pushed = held > 0 ? to.receiveEnergy(held, false) : 0;
             held -= pushed;
             passed += pushed;
-            if (!to.canExtract()) wanted = to.receiveEnergy(Breaker.RATED_FE, true);
         }
-        strain = Breaker.strain(strain, Breaker.isShort(passed, held, wanted));
+        strain = Breaker.strain(strain, Breaker.overloaded(passed, held, demand));
         if (Breaker.trips(strain)) {
             set(level, true);
             getPersistentData().putBoolean(FAULTED, true);
@@ -96,6 +99,12 @@ public class BreakerBlockEntity extends BlockEntity implements Moves {
         }
     }
 
+    // Many receivers cap each call separately. Probing after a real delivery would count a second
+    // full request even when this tick's delivery already met the receiver's entire transfer rate.
+    private static int demand(@Nullable IEnergyStorage to) {
+        return to != null && to.canReceive() && !to.canExtract() ? to.receiveEnergy(Breaker.PROBE_FE, true) : 0;
+    }
+
     /** Fuse Box: while tripped, watch whether the load still wants more than the line offers; once clear long enough, close. */
     private void mend(ServerLevel level) {
         if (!getPersistentData().getBoolean(FAULTED)) return;
@@ -104,8 +113,7 @@ public class BreakerBlockEntity extends BlockEntity implements Moves {
         IEnergyStorage src = neighbour(level, BreakerBlock.LINE);
         if (src != null && src.canExtract()) supply = Math.max(supply, src.extractEnergy(Breaker.RATED_FE, true));
         IEnergyStorage to = neighbour(level, BreakerBlock.LOAD);
-        int demand = to != null && to.canReceive() && !to.canExtract() ? to.receiveEnergy(Breaker.RATED_FE, true) : 0;
-        clearFor = demand == 0 || demand < Math.min(supply, Breaker.RATED_FE) ? clearFor + 1 : 0;
+        clearFor = Breaker.cleared(supply, demand(to)) ? clearFor + 1 : 0;
         if (clearFor < CLEARED) return;
         clearFor = 0;   // asked again only after another clear spell
         if (!com.cybersicilian.exile_core.skills.EngineeringPerks.fuseBox(level, this)) return;
@@ -154,7 +162,7 @@ public class BreakerBlockEntity extends BlockEntity implements Moves {
                 offered = Math.max(offered, amount);   // what the line would give, read by Fuse Box
                 return 0;
             }
-            int took = Math.min(amount, Breaker.RATED_FE - held);
+            int took = Math.min(amount, Breaker.room(held, drawn));
             if (!simulate && took > 0) held += took;
             return Math.max(0, took);
         }
@@ -180,6 +188,10 @@ public class BreakerBlockEntity extends BlockEntity implements Moves {
         public boolean canExtract() { return !in && !tripped(); }
 
         @Override
-        public boolean canReceive() { return in && !tripped(); }
+        public boolean canReceive() {
+            // Push-only wires skip the offer probe unless the face is visible. A tripped
+            // breaker still accepts zero FE. Manual opens stay disconnected.
+            return in && (!tripped() || faulted());
+        }
     }
 }

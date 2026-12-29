@@ -76,6 +76,26 @@ cooldowns are the held shield's (`gear/WornShield`, `compat/curios/CuriosShield`
   uncut default stacks against the empty survival menu. `AccessoryGameTest` covers equipment shift-click
   and the clothing use event. Check component-specific variants and visible effects in play.
 
+## Choosing movement accessories
+
+| Situation | Wear | Effect |
+| --- | --- | --- |
+| Sprint on ordinary ground | Running Shoes | 15% sprint bonus and half a block more step height |
+| Cross snow | Snowshoes | 30% more speed on snow and support on powder |
+| Travel over ice | Ice Skates | 20% more speed on ice |
+| Stop on ice | Steadfast Spikes | Grip on ice and resistance to knockback |
+| Jump higher | Bunny Hoppers | 40% more jump strength |
+| Change course in the air | Bottled Gust | A second jump and two extra blocks of safe fall distance. The drop so far counts at takeoff |
+| Descend a cliff | Lucky Horseshoe | Prevents fall damage |
+
+Skyhopper Boots combine both jumps in one slot. The jumping aids give the same landing allowance
+together as Bottled Gust alone. An Upturn Globe reverses gravity. Taunting Knuckles draw attackers
+and Carrion Musk helps shed their attention. The Wolf-Night Charm grants night bonuses and a wolf
+appearance. Werewolf progression stays with the faction.
+
+Check level and downhill jumps, deliberate late jumps, fusion, removal, login and old combinations.
+Try a single pool slot first. Compare snow and ice while sprinting with and without a road bonus.
+
 ## Affixes
 
 Accessories are an Apotheosis loot category, `exile_tinkers:accessory` (`mods/exile-tinkers/.../bridge/AccessoryCategory`):

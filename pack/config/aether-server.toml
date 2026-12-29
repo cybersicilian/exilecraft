@@ -1,18 +1,18 @@
 # The Aether in the pack (docs/progression/families/aether.md). Only keys the pack changes.
 [Gameplay]
 	# All tools are Tinkers: without this every Tinkers tool would mine Aether blocks slowly.
-	tools_debuff = false
+	"Debuff non-Aether tools" = false
 	# Ambrosium is Alchemy's healing salt, not a snack; gummy swets feed (Core food table) instead of healing.
-	edible_ambrosium = false
-	healing_gummy_swets = false
+	"Ambrosium Shards are edible" = false
+	"Gummy Swets restore health" = false
 
 [Loot]
 	# Accessories are cut: the silver dungeon offers neither.
-	spawn_golden_feather = false
-	spawn_valkyrie_cape = false
+	"Golden Feather in loot" = false
+	"Valkyrie Cape in loot" = false
 
 [Modpack]
 	# The Welkin, the cloud layer between the overworld and the Aether (docs/welkin.md): the Aether lights a portal only
 	# in its return dimension or in the Aether, so portals are built above the clouds, travel runs Welkin <-> Aether,
 	# and falling out of the Aether drops you into the Welkin's sky.
-	portal_return_dimension_ID = "exile_wilderness:welkin"
+	"Sets portal return dimension" = "exile_wilderness:welkin"

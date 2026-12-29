@@ -9,7 +9,7 @@
   "base_fluid": {
     "amount": 1000,
     "ingredient": {
-      "tag": "#c:water"
+      "tag": "#brewinandchewin:beer"
     },
     "unit": "millibuckets"
   },
@@ -21,9 +21,6 @@
     },
     {
       "item": "brewery:dried_wheat"
-    },
-    {
-      "item": "farm_and_charm:yeast"
     }
   ],
   "result": {

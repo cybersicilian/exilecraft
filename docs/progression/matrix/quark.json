@@ -57,13 +57,14 @@
     "supplementaries": {
       "name": "Supplementaries",
       "subsystems": {
-        "surfaces": {"name": "Notice board, blackboard, pedestal, way signs, hourglass, clock, wind vane", "pillar": "settle", "act": 0,
-          "role": "In-world surfaces instead of menus: the notice board for Commons jobs and deeds, pedestals and glass frames for shop displays, way signs for roads, the blackboard for tallies, and the hourglass, clock and wind vane that show time and wind.",
-          "leaf": "A surface the player reads; Commons uses them as is (notice board #28, displays #26, road links #29).",
+        "surfaces": {"name": "Blackboard, pedestal, way signs, hourglass, clock, wind vane", "pillar": "settle", "act": 0,
+          "role": "Read shop displays on pedestals and in glass frames. Follow way signs, keep tallies on a blackboard and read time and wind from instruments.",
+          "leaf": "Legends posts town requests. The blackboard carries the player's own drawings.",
           "takes": [
             {"from": "minecraft:wood", "via": "material", "what": "planks and sticks"},
             {"from": "minecraft:terrain", "via": "material", "what": "stone bricks, cobbled deepslate, iron and gold"},
-            {"from": "exile_core:stations", "via": "gate", "what": "the carpentry bench and the masonry table"}
+            {"from": "exile_core:stations", "via": "gate", "what": "the crafting stump for boards and pedestals"},
+            {"from": "chalk:marks", "via": "material", "what": "the same chalk stick draws on boards and walls"}
           ]},
         "jars": {"name": "Jars and cages", "pillar": "settle", "act": 0,
           "role": "The pack's terrarium: a jar shows what it holds in the world (liquids, cookies, caught butterflies, fireflies, fish and slimes), and the cage carries small or baby animals.",

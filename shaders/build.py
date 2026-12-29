@@ -219,12 +219,15 @@ def validate():
                         open(out, "w").write(src)
                         outs.append(out)
                     # Compile both stages and link them, so a varying that one side lacks is caught too.
-                    r = subprocess.run([glslang, "-l"] + outs, capture_output=True, text=True)
-                    runs += 1
-                    if r.returncode != 0:
-                        failures += 1
-                        msg = "\n".join(l for l in r.stdout.splitlines() if "ERROR" in l)[:2000]
-                        print(f"FAIL {pname} {world or '(root)'}/{prog}\n{msg}\n")
+                    # The composite reads a second pair of depth buffers when Iris enables distant terrain.
+                    variants = [[], ["-DDISTANT_HORIZONS=1"]] if prog == "composite" else [[]]
+                    for flags in variants:
+                        r = subprocess.run([glslang, "-l"] + flags + outs, capture_output=True, text=True)
+                        runs += 1
+                        if r.returncode != 0:
+                            failures += 1
+                            msg = "\n".join(l for l in r.stdout.splitlines() if "ERROR" in l)[:2000]
+                            print(f"FAIL {pname} {world or '(root)'}/{prog} {flags}\n{msg}\n")
     print(f"{runs} linked programs, {failures} failed, {len(profiles)} tiers x {len(WORLDS)} worlds")
     return failures == 0
 

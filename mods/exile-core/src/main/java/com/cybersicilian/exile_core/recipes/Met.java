@@ -20,6 +20,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.level.material.FluidState;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.common.NeoForge;
@@ -60,7 +61,10 @@ public final class Met {
         modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1")
                 .playToClient(Sync.TYPE, Sync.CODEC, (m, ctx) -> ctx.enqueueWork(() -> Known.learn(m))));
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) sendAll(p); });
-        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerRespawnEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) sendAll(p); });
+        // OnePattern registers first at LOWEST and clears the lost sleeper's attachments. Send the new body.
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, (PlayerEvent.PlayerRespawnEvent e) -> {
+            if (e.getEntity() instanceof ServerPlayer p) sendAll(p);
+        });
         NeoForge.EVENT_BUS.addListener((PlayerEvent.ItemCraftedEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) meet(p, e.getCrafting()); });
         NeoForge.EVENT_BUS.addListener((ItemEntityPickupEvent.Post e) -> { if (e.getPlayer() instanceof ServerPlayer p) meet(p, e.getOriginalStack()); });
         NeoForge.EVENT_BUS.addListener((PlayerTickEvent.Post e) -> {

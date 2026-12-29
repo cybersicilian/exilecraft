@@ -1,12 +1,13 @@
 package com.cybersicilian.exile_core.compat.jade;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.character.CharacterData;
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.event.NicheMakes;
 import java.util.BitSet;
 import java.util.Map;
-import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
+import java.util.WeakHashMap;
 import javax.annotation.Nullable;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -43,7 +44,7 @@ public final class LookAtJade implements IWailaPlugin {
     /** The per-character list of kinds already looked at ({@link NicheMakes#firstTime}). */
     static final String LOOKS = "looks";
     /** Each looker's last kind, so a held look does not search the list every request. */
-    private static final Map<UUID, String> LAST = new ConcurrentHashMap<>();
+    private static final Map<CharacterData, String> LAST = java.util.Collections.synchronizedMap(new WeakHashMap<>());
     private static volatile boolean checked;
 
     @Override
@@ -66,7 +67,7 @@ public final class LookAtJade implements IWailaPlugin {
 
     /** Pays Observation the first time this character looks at {@code kind} ("block:minecraft:stone", "mob:..."). */
     static void looked(ServerPlayer p, String kind) {
-        if (kind.equals(LAST.put(p.getUUID(), kind))) return;
+        if (kind.equals(LAST.put(p.getData(Characters.DATA), kind))) return;
         if (NicheMakes.firstTime(p, LOOKS, kind)) NicheActs.credit(p, LOOK, null, 0);
         com.cybersicilian.exile_core.skills.ObservationPerks.looked(p, kind);   // Field Notes
     }

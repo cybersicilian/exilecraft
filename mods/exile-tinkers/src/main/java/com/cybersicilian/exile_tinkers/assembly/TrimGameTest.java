@@ -2,7 +2,19 @@ package com.cybersicilian.exile_tinkers.assembly;
 
 import com.cybersicilian.exile.rules.forging.ForgeQuality;
 import com.cybersicilian.exile_tinkers.ExileTinkers;
+import com.cybersicilian.exile_core.compat.GoggleSight;
+import com.cybersicilian.exile_tinkers.modifier.GoggleLens;
+import com.mojang.authlib.GameProfile;
 import java.util.List;
+import java.util.UUID;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.monster.piglin.PiglinAi;
+import net.minecraft.world.item.armortrim.TrimMaterial;
+import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.common.util.FakePlayer;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -77,6 +89,10 @@ public final class TrimGameTest {
             helper.fail("armor starts a trim; the template and ingot only go beside armor");
             return;
         }
+        ItemStack retired = new ItemStack(item("creategoggles:goggle_armor_trim_smithing_template"));
+        if (!retired.isEmpty() && com.cybersicilian.exile_core.progress.CutItems.cut(retired)) {
+            helper.assertFalse(TrimPlans.INSTANCE.lays(retired, List.of(armor)), "bench accepts a retired template");
+        }
         boolean stationTrims = helper.getLevel().getRecipeManager()
                 .getAllRecipesFor(TinkerRecipeTypes.TINKER_STATION.get()).stream()
                 .map(RecipeHolder::value).anyMatch(r -> r instanceof ArmorTrimRecipe);
@@ -84,6 +100,34 @@ public final class TrimGameTest {
             helper.fail("the Tinker Station still has its armor trim recipe; trims are inlaid by hand");
             return;
         }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void gogglesLeaveTheGoldInlayWorking(GameTestHelper helper) {
+        if (!ModList.get().isLoaded("distractingtrims")) {
+            helper.succeed();
+            return;
+        }
+        TagKey<TrimMaterial> distraction = TagKey.create(Registries.TRIM_MATERIAL,
+                ResourceLocation.parse("distractingtrims:distracts_piglins"));
+        ItemStack iron = trim(helper, "tconstruct:plate_helmet", "eye", "minecraft:iron_ingot", ForgeQuality.PLAIN);
+        ItemStack gold = trim(helper, "tconstruct:plate_helmet", "eye", "minecraft:gold_ingot", ForgeQuality.PLAIN);
+        if (iron == null || gold == null) return;
+        var level = helper.getLevel();
+        helper.assertFalse(TrimPlans.hasMaterial(iron, level.registryAccess(), distraction), "iron counts as gold");
+        ToolStack tool = ToolStack.from(gold);
+        tool.addModifier(GoggleLens.GOGGLES, 1);
+        ItemStack helmet = tool.createStack();
+        helper.assertFalse(helmet.has(DataComponents.TRIM), "duplicate vanilla trim");
+        helper.assertTrue(TrimPlans.hasMaterial(helmet, level.registryAccess(), distraction), "lost gold inlay");
+        var wearer = new FakePlayer(level, new GameProfile(UUID.randomUUID(), "inlay_test"));
+        wearer.setItemSlot(EquipmentSlot.HEAD, helmet);
+        helper.assertTrue(GoggleSight.sees(wearer), "fitted goggles lost machine sight");
+        helper.assertTrue(PiglinAi.isWearingGold(wearer), "piglins missed the worn inlay");
+        wearer.setItemSlot(EquipmentSlot.HEAD, ItemStack.EMPTY);
+        helper.assertFalse(PiglinAi.isWearingGold(wearer), "removed inlay still counts");
+        helper.assertFalse(GoggleSight.sees(wearer), "removed goggles still count");
         helper.succeed();
     }
 

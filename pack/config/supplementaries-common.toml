@@ -1,6 +1,6 @@
 # Supplementaries: only the keys the pack changes (quark family, docs/progression/families/quark.md).
 # Decided cuts (design.md, audit of 2026-11-28): sacks, safes, cannon, slingshot, globe and redstone blocks.
-# Kept: rope (the one rope), jars, pedestals, way signs, notice boards, blackboards, flags and the decor.
+# Kept: rope (the one rope), jars, pedestals, way signs, blackboards, flags and the decor.
 # Every switch has its ledger row in docs/progression/ledger/quark.csv. NeoForge fills in every other key.
 
 [functional]
@@ -114,6 +114,13 @@
 		enabled = false
 
 [building]
+	[building.blackboard]
+		# Chalk draws on the face. An empty hand opens the connected editor.
+		enabled = true
+		colored_blackboard = true
+		interaction_mode = "BOTH"
+		connected_gui = true
+
 	[building.pedestal]
 		# Enchanting power comes from Apothic Enchanting's own blocks, not an end crystal on a pedestal.
 		crystal_enchanting = 0.0

@@ -33,8 +33,14 @@ public final class MakePerksWaveGameTest {
     public static void eternaSenseReadsBookshelfPower(GameTestHelper h) {
         BlockPos table = new BlockPos(3, 2, 3);
         h.setBlock(table, Blocks.ENCHANTING_TABLE);
+        h.assertFalse(EnchantingPerks.arcanaBench(h.getLevel().getBlockState(h.absolutePos(table))),
+                "The retired table must not run bench perks");
+        h.setBlock(table, com.cybersicilian.exile_core.crafting.CraftingRegistry.STATIONS.get(
+                com.cybersicilian.exile_core.crafting.StationKind.ARCANA_BENCH).get());
+        h.assertTrue(EnchantingPerks.arcanaBench(h.getLevel().getBlockState(h.absolutePos(table))),
+                "The bench runs shelf and curse perks");
         h.assertTrue(EnchantingPerks.scanPower(h.getLevel(), h.absolutePos(table), false) == 0f,
-                "Bare enchanting table should read 0 shelf power");
+                "Bare Arcana bench should read 0 shelf power");
         h.setBlock(table.offset(2, 0, 0), Blocks.BOOKSHELF);
         h.setBlock(table.offset(-2, 0, 0), Blocks.BOOKSHELF);
         float power = EnchantingPerks.scanPower(h.getLevel(), h.absolutePos(table), false);

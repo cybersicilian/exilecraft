@@ -1,6 +1,9 @@
 package com.cybersicilian.exile_core.event;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.bestiary.BestiaryBook;
+import net.minecraft.nbt.StringTag;
+import net.minecraft.nbt.Tag;
 import com.cybersicilian.exile_core.data.ActXpTable;
 import javax.annotation.Nullable;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -120,7 +123,10 @@ public final class SkillActs {
     /** A critter caught in a net (Core's or the Butterflies mod's own); the first of its kind pays more. */
     public static void netted(Player player, Entity critter) {
         if (!real(player)) return;
-        boolean fresh = NicheMakes.firstTime(player, "netted", type(critter).toString());
+        var previous = NicheActs.memo(player).getList("netted", Tag.TAG_STRING);
+        var species = BestiaryBook.studyKey(type(critter));
+        boolean fresh = BestiaryBook.studyPages(species).stream().noneMatch(id -> previous.contains(StringTag.valueOf(id.toString())))
+                && NicheMakes.firstTime(player, "netted", species.toString());
         ActXpTable.award((ServerPlayer) player, NET_CRITTER, type(critter), fresh ? 1 : 0);
     }
 

@@ -1,0 +1,18 @@
+{
+  "cast": {
+    "tag": "tconstruct:casts/multi_use/gear"
+  },
+  "cooling_time": 114,
+  "fluid": {
+    "amount": 360,
+    "tag": "c:molten_bronze"
+  },
+  "neoforge:conditions": [
+    {
+      "tag": "c:gears/bronze",
+      "type": "mantle:tag_filled"
+    }
+  ],
+  "result": "exile_core:bronze_gear",
+  "type": "tconstruct:casting_table"
+}

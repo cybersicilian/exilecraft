@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.skills;
 
 import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile_core.compat.DriveReadings;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.event.NicheActs;
@@ -32,6 +33,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.Tags;
@@ -42,7 +44,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
- * Engineering's remaining 14 Make perks (#1819 Wave 7 — finishes Engineering and ALL 183/183 Make perks to 100% live):
+ * Engineering's machine and workshop perks (#1819):
  * Shear Pin, Freewheel, Hand Crank, Tolerances, Clockmaker, Hot Work, Logic, Substations,
  * Stencils, Colour Code, Belt Sense, Dual Patterns, Blueprints, and Factory Mind.
  */
@@ -66,8 +68,6 @@ public final class EngineeringWavePerks {
             BLUEPRINT_KEY = "exile_machine_blueprint",
             TOLERANCE_KEY = "exile_tight_tolerance";
 
-    private static final Set<Long> SHEAR_PINS = new HashSet<>();
-    private static final Set<Long> FREEWHEELS = new HashSet<>();
     private static final Set<Long> DUAL_ASSEMBLERS = new HashSet<>();
     private static final Map<Long, DyeColor> CONDUIT_COLOURS = new HashMap<>();
     private static final Map<Long, String> STENCIL_LABELS = new HashMap<>();
@@ -111,8 +111,6 @@ public final class EngineeringWavePerks {
         return !stack.isEmpty() && stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).contains(BLUEPRINT_KEY);
     }
 
-    public static boolean isShearPinned(BlockPos pos) { return SHEAR_PINS.contains(pos.asLong()); }
-    public static boolean hasFreewheel(BlockPos pos) { return FREEWHEELS.contains(pos.asLong()); }
     public static boolean hasDualPattern(BlockPos pos) { return DUAL_ASSEMBLERS.contains(pos.asLong()); }
     public static DyeColor conduitColour(BlockPos pos) { return CONDUIT_COLOURS.get(pos.asLong()); }
     public static boolean hasFactoryMind(ServerPlayer p) { return NicheActs.real(p) && ExileSkills.has(p, FACTORY_MIND); }
@@ -142,6 +140,31 @@ public final class EngineeringWavePerks {
         return path.contains("transformer") || path.contains("substation") || path.contains("coil") || path.contains("accumulator");
     }
 
+    /** Inspect the installed part. Create Connected alone handles overloads and transmission. */
+    static boolean inspectDrive(ServerPlayer p, ServerLevel level, BlockPos pos, BlockState state) {
+        var id = BuiltInRegistries.BLOCK.getKey(state.getBlock());
+        if (!id.getNamespace().equals("create_connected")) return false;
+        boolean clutch = id.getPath().equals("freewheel_clutch");
+        if (!clutch && !id.getPath().equals("shear_pin")) return false;
+        if (!ExileSkills.has(p, clutch ? FREEWHEEL : SHEAR_PIN)
+                || !(level.getBlockEntity(pos) instanceof DriveReadings drive)) return false;
+        boolean uncoupled = false;
+        if (clutch) {
+            if (!(state.getBlock().getStateDefinition().getProperty("uncoupled") instanceof BooleanProperty setting))
+                return false;
+            uncoupled = state.getValue(setting);
+        }
+        Component message = switch (drive.exile$reading(clutch, uncoupled)) {
+            case IDLE -> Component.translatable("exile_core.drive.idle");
+            case OVERLOADED -> Component.translatable("exile_core.drive.overloaded");
+            case RESERVE -> Component.translatable("exile_core.drive.reserve", drive.exile$spare());
+            case BLOCKED -> Component.translatable("exile_core.drive.blocked");
+            case PASSING -> Component.translatable("exile_core.drive.passing", Math.abs(drive.exile$speed()));
+        };
+        p.displayClientMessage(message, true);
+        return true;
+    }
+
     /** Block interactions for all Mechanic, Electrician, and Architect Engineering perks. */
     private static void onBlockUse(PlayerInteractEvent.RightClickBlock e) {
         if (e.getHand() != InteractionHand.MAIN_HAND || !(e.getEntity() instanceof ServerPlayer p)
@@ -153,6 +176,11 @@ public final class EngineeringWavePerks {
 
         // 1. Hand Crank & Belt Sense (bare-handed crouch)
         if (held.isEmpty()) {
+            if (p.getOffhandItem().isEmpty() && inspectDrive(p, level, pos, state)) {
+                e.setCanceled(true);
+                e.setCancellationResult(InteractionResult.SUCCESS);
+                return;
+            }
             if (isConduit(state) && ExileSkills.has(p, BELT_SENSE)) {
                 e.setCanceled(true);
                 e.setCancellationResult(InteractionResult.SUCCESS);
@@ -216,28 +244,6 @@ public final class EngineeringWavePerks {
             if (!p.getAbilities().instabuild) held.shrink(1);
             Cue.done(level, pos);
             ExileXp.awardFirst(p, Skill.ENGINEERING, 5.0, "dual_patterns:" + pos.asLong());
-            return;
-        }
-
-        // 6. Shear Pin: iron nugget or stick on a machine fits an overload-safe shear pin
-        if ((held.is(Items.IRON_NUGGET) || held.is(Items.STICK)) && isMachine(state) && ExileSkills.has(p, SHEAR_PIN)) {
-            e.setCanceled(true);
-            e.setCancellationResult(InteractionResult.SUCCESS);
-            SHEAR_PINS.add(pos.asLong());
-            if (!p.getAbilities().instabuild) held.shrink(1);
-            level.playSound(null, pos, SoundEvents.ANVIL_PLACE, SoundSource.BLOCKS, 0.5F, 1.4F);
-            ExileXp.awardFirst(p, Skill.ENGINEERING, 3.0, "shear_pin:" + pos.asLong());
-            return;
-        }
-
-        // 7. Freewheel: iron ingot on a machine fits a coasting freewheel
-        if (held.is(Tags.Items.INGOTS_IRON) && isMachine(state) && ExileSkills.has(p, FREEWHEEL)) {
-            e.setCanceled(true);
-            e.setCancellationResult(InteractionResult.SUCCESS);
-            FREEWHEELS.add(pos.asLong());
-            if (!p.getAbilities().instabuild) held.shrink(1);
-            level.playSound(null, pos, SoundEvents.PISTON_CONTRACT, SoundSource.BLOCKS, 0.6F, 1.3F);
-            ExileXp.awardFirst(p, Skill.ENGINEERING, 4.0, "freewheel:" + pos.asLong());
             return;
         }
 
@@ -330,7 +336,7 @@ public final class EngineeringWavePerks {
         }
     }
 
-    /** Factory Mind: grants Haste while working in a factory room with 3+ machines; Freewheel coasts nearby machines. */
+    /** Factory Mind: grants Haste while working in a factory room with 3+ machines. */
     private static void onTick(PlayerTickEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % 100 != 71 || !p.isAlive() || !NicheActs.real(p)) return;
         ServerLevel level = p.serverLevel();

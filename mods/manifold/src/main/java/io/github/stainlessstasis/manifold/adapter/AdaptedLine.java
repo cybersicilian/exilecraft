@@ -20,7 +20,13 @@ import java.util.Map;
  */
 public final class AdaptedLine implements Steppable {
     /** One end of the line: an edge and what crosses it there. */
-    record Tap(GlobalPos edge, Flow.Kind kind, ResourceLocation resource) {}
+    record Tap(ForeignEdge member, Flow flow) {
+        GlobalPos edge() { return member.pos(); }
+        Flow.Kind kind() { return flow.kind(); }
+        ResourceLocation resource() { return flow.resource(); }
+        double remainder() { return member.remainder(flow); }
+        void remember(double fraction) { member.remember(flow, fraction); }
+    }
 
     private final ForeignLines owner;
     private final List<ForeignEdge> members;
@@ -65,13 +71,23 @@ public final class AdaptedLine implements Steppable {
         if (replay != null && replay.step(dt, engine) > 0) owner.saveNeeded();
     }
 
+    /** Only copy partial inputs and products at a save, regroup or measurement change. */
+    void checkpoint() {
+        if (replay == null) return;
+        LineReplay.Remainders state = replay.remainders();
+        double[] stock = state.stock(), credit = state.credit();
+        for (int i = 0; i < stock.length; i++) inputs.get(i).remember(stock[i]);
+        for (int i = 0; i < credit.length; i++) outputs.get(i).remember(credit[i]);
+    }
+
     private void rebuildIfStale() {
         if (builtVersion == owner.version()) return;
+        checkpoint();
         builtVersion = owner.version();
         Map<Tap, Double> takes = new LinkedHashMap<>(), gives = new LinkedHashMap<>();
         for (ForeignEdge member : members) {
             member.record().forEach((flow, rate) -> (flow.intoEngine() ? gives : takes)
-                    .merge(new Tap(member.pos(), flow.kind(), flow.resource()), rate, Double::sum));
+                    .merge(new Tap(member, flow), rate, Double::sum));
         }
         inputs = List.copyOf(takes.keySet());
         outputs = List.copyOf(gives.keySet());
@@ -79,6 +95,9 @@ public final class AdaptedLine implements Steppable {
         boolean[] matterIn = matter(inputs), matterOut = matter(outputs);
         replay = LineReplay.adaptable(takesPerTick, givesPerTick, matterOut)
                 ? new LineReplay(takesPerTick, matterIn, givesPerTick, matterOut) : null;
+        if (replay != null) replay.restore(new LineReplay.Remainders(
+                inputs.stream().mapToDouble(Tap::remainder).toArray(),
+                outputs.stream().mapToDouble(Tap::remainder).toArray()));
     }
 
     private static double[] rates(Map<Tap, Double> flows) {

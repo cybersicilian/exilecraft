@@ -57,7 +57,7 @@
       "test": "the vibrations you make; the Warden's health",
       "roads": [
         {"lens": "stealth", "how": "Sneak, walk on wool, and wall a camp in soundproof glass.", "verb": "move unheard", "by": ["deeperdarker:otherside"], "status": "built"},
-        {"lens": "gear", "how": "An echo shard on tool or armour (Hushed): kills and footsteps send no vibration.", "verb": "wear silence", "by": ["tconstruct:modifiers"], "status": "designed", "issue": "#1073"},
+        {"lens": "gear", "how": "Hushed armour quiets steps and landings. A Hushed weapon suppresses vibrations from its hits and immediate kills.", "verb": "wear silence", "by": ["tconstruct:modifiers"], "status": "wired", "issue": "#1073"},
         {"lens": "gear", "how": "Hear it and take its boom: sculk bone on a helmet (Echolocation) lights what moves through the walls; resonarium plating (Sonic Ward) takes a fifth of the sonic boom per piece.", "verb": "hear it coming and stand in its boom", "by": ["tconstruct:modifiers"], "status": "built"},
         {"lens": "tech", "how": "The radar's pulse lights the Warden through the walls; a brass speaker draws it off.", "verb": "watch and lure it with machines", "by": ["create_things_and_misc:sculk_gadgets"], "status": "built"},
         {"lens": "fight", "how": "Kill it.", "verb": "kill it", "by": ["minecraft:bosses"], "status": "built"}
@@ -66,13 +66,13 @@
     {
       "id": "wither",
       "act": 7,
-      "problem": "Beat the Wither's phased fight at the fortress altar.",
-      "test": "its health through each phase",
+      "problem": "Defeat the Wither in the Tithe Court at the fortress altar.",
+      "test": "Pass the timed brand or bank it at a post. Survive the Collection and strike when the Wither is pinned.",
       "roads": [
         {"lens": "fight", "how": "Melee and ranged, Withering-proof gear.", "verb": "trade blows in warded gear", "by": ["witherreincarnated:wither_fight", "tconstruct:tools"], "status": "built"},
         {"lens": "magic", "how": "Spells and wards.", "verb": "cast and ward", "by": ["irons_spellbooks:spells", "irons_spellbooks:wards"], "status": "built"},
         {"lens": "summon", "how": "A raised host of Goety's servants.", "verb": "command a raised host", "by": ["goety:necromancy"], "status": "built"},
-        {"lens": "tech", "how": "Artillery set up before the summon.", "verb": "emplace artillery first", "by": ["createbigcannons:artillery"], "status": "designed", "issue": "#1130"}
+        {"lens": "tech", "how": "Test a cannon in the court before summoning. Damage attributed to an attacker more than 20 blocks from the centre is refused.", "verb": "emplace artillery first", "by": ["createbigcannons:artillery"], "status": "designed", "issue": "#3751"}
       ]
     },
     {
@@ -96,20 +96,20 @@
         {"lens": "move", "how": "A levitite airship holds its altitude without fuel.", "verb": "fly a ship", "by": ["aeronautics:airships"], "status": "built"},
         {"lens": "magic", "how": "The ender school's blink.", "verb": "blink across", "by": ["irons_spellbooks:spells"], "status": "built"},
         {"lens": "alchemy", "how": "Moonstep draught: lower gravity, longer jumps.", "verb": "leap in low gravity", "by": ["exile_core:alchemy"], "status": "built"},
-        {"lens": "gear", "how": "An Enderite lunge ends behind its target, across a gap.", "verb": "lunge across", "by": ["tconstruct:tools"], "status": "designed", "issue": "#1073"},
+        {"lens": "gear", "how": "A fully charged sprint hit with Displace moves you past a target in reach. Check the landing first. Empty space may have no floor.", "verb": "lunge past a target", "by": ["tconstruct:tools"], "status": "wired", "issue": "#1073"},
         {"lens": "build", "how": "Bridge it.", "verb": "bridge it", "by": ["minecraft:end"], "status": "built"}
       ]
     },
     {
       "id": "dragon",
       "act": 8,
-      "problem": "Beat the Ender Dragon on its perch.",
-      "test": "its crystals and its health",
+      "problem": "Haul the Ender Dragon down with Seal winches and finish it on the ground.",
+      "test": "Two chains can fill the haul. The dragon stays above zero health in the air. Its crystals burst when it wakes.",
       "roads": [
-        {"lens": "fight", "how": "Bows and guns for the crystals, melee on the perch.", "verb": "shoot the crystals, fight the perch", "by": ["minecraft:bosses", "tconstruct:tools"], "status": "built"},
+        {"lens": "fight", "how": "Use bows and guns from inside the arena, then focus the head when the dragon is down.", "verb": "strike the grounded head", "by": ["minecraft:bosses", "tconstruct:tools"], "status": "built"},
         {"lens": "magic", "how": "Spells from range.", "verb": "cast from range", "by": ["irons_spellbooks:spells"], "status": "built"},
-        {"lens": "tech", "how": "The harpoon-and-winch rework, and artillery on the islands.", "verb": "winch it down and shell it", "by": ["createbigcannons:artillery"], "status": "designed", "issue": "#2295"},
-        {"lens": "summon", "how": "A Goety host stands on the perch and takes its dives while you work the crystals.", "verb": "hold the perch with servants", "by": ["goety:necromancy"], "status": "built"}
+        {"lens": "tech", "how": "Latch two winches. A Create shaft turning at 128 RPM or faster at the back of a drum can supply one of its two crankers.", "verb": "drive a winch", "by": ["create:kinetics", "exile_frontier:bosses"], "status": "wired", "issue": "#2295"},
+        {"lens": "summon", "how": "Check whether a Goety host can protect a crank team during a dive.", "verb": "guard the cranks with servants", "by": ["goety:necromancy"], "status": "designed", "issue": "#3751"}
       ]
     },
     {
@@ -189,10 +189,10 @@
       "problem": "Break the Second Starfall's war engines: the Sapper Leviathan, the Crane Foreman and the Iron Harrier.",
       "test": "each engine's lever, as a condition: the Leviathan at full stretch; the Foreman's booms crossed; the Harrier above its stall line",
       "roads": [
-        {"lens": "fight", "how": "Work the lever by hand under fire.", "verb": "work the lever under fire", "by": ["exile_frontier:bosses"], "status": "designed", "issue": "#2999"},
-        {"lens": "summon", "how": "CelesTech's combat drones.", "verb": "send drones", "by": ["celestech:drones"], "status": "designed", "issue": "#3001"},
-        {"lens": "tech", "how": "A deployer plugs the card; a tunnel or a flier gets under the guns.", "verb": "plug it by machine or get under the guns", "by": ["create:contraptions"], "status": "designed", "issue": "#3000"},
-        {"lens": "build", "how": "Dig in: a stone bunker inside the guns' minimum range, and stone laid in the bore's path.", "verb": "dig in and wall it", "by": ["superbwarfare:fortifications", "minecraft:building"], "status": "designed", "issue": "#3000"}
+        {"lens": "fight", "how": "Bait the Leviathan past the end of its chain and strike the exposed seams. Swap sides under the Foreman to cross its booms.", "verb": "draw a lunge or cross the booms", "by": ["exile_frontier:bosses"], "status": "wired", "issue": "#2999"},
+        {"lens": "summon", "how": "Send an owned flying creature above the Harrier’s stall line while the lamps are clear.", "verb": "send a flying lure", "by": ["exile_frontier:bosses"], "status": "wired", "issue": "#3001"},
+        {"lens": "tech", "how": "Launch a firework above the Harrier’s stall line to draw a climb from the ground.", "verb": "fire a rocket above the line", "by": ["exile_frontier:bosses"], "status": "wired", "issue": "#3001"},
+        {"lens": "build", "how": "Use a girder stack or a solid wall to block the Foreman’s torch. Move when the hook lowers the stack.", "verb": "shelter behind a stack", "by": ["exile_frontier:bosses", "minecraft:building"], "status": "wired", "issue": "#3000"}
       ]
     },
     {
@@ -240,10 +240,10 @@
       "test": "stars delivered to the rift: weapons only crack the shell open, and its bar falls by the hoarded stars carried back; each force is a condition (distance from the face, height off the floor, spacing between players, where you look)",
       "notes": "Reaching the Dark Realm is a boss lock (rule 12: the four keys in the Stellar Cannon), so it is not a problem of its own, like the Twilight's zones and the Otherside's portal. Roads from docs/bosses/20-hollow-star.md; the fight is built on #2296 and #3200.",
       "roads": [
-        {"lens": "fight", "how": "Crack the awake face's shell and emblem open by blade, bow or gun so the stars spill, and cover the carriers.", "verb": "crack the shell and cover the carriers", "by": ["exile_frontier:bosses"], "status": "designed", "issue": "#2296"},
-        {"lens": "move", "how": "Take a spilled star and carry it to the rift against the Draw: walk away during an Inhale, throw it to a nearer hand at a Recall.", "verb": "carry the stars out", "by": ["exile_frontier:bosses"], "status": "designed", "issue": "#2296"},
-        {"lens": "build", "how": "Any block stops a Lance and puts out a Lens Burn: raise a wall on the rubble, or stand behind a cooled reef.", "verb": "put a wall in the beam", "by": ["minecraft:building"], "status": "designed", "issue": "#3200"},
-        {"lens": "gear", "how": "The Reaches' answers, worn: Pyrrhium lining halves Glassfall, a Grounding band halves an Arc Chain, a Prismium lens cuts the Glare.", "verb": "wear the four Reaches' answers", "by": ["tconstruct:modifiers"], "status": "designed", "issue": "#3200"}
+        {"lens": "fight", "how": "Crack the awake face's shell and emblem open by blade, bow or gun so the stars spill, and cover the carriers.", "verb": "crack the shell and cover the carriers", "by": ["exile_frontier:bosses"], "status": "wired", "issue": "#2296"},
+        {"lens": "move", "how": "Take a spilled star and carry it to the rift against the Draw: walk away during an Inhale, throw it to a nearer hand at a Recall.", "verb": "carry the stars out", "by": ["exile_frontier:bosses"], "status": "wired", "issue": "#2296"},
+        {"lens": "build", "how": "Put solid cover between you and the beam. A temporary wall or a cooled reef blocks the Lance and shields you from Lens Burn while it stands.", "verb": "put a wall in the beam", "by": ["minecraft:building"], "status": "wired", "issue": "#3753"},
+        {"lens": "gear", "how": "Wear spring soles to halve the Draw or heat lining to halve direct Glassfall damage. Grounding halves Arc Chain damage. A lens shortens Glare.", "verb": "wear the four Reaches' answers", "by": ["tconstruct:modifiers"], "status": "wired", "issue": "#3200"}
       ]
     },
     {
@@ -282,7 +282,7 @@
       "test": "stepping on ground that bites, as Deeper and Darker ships it (no dose, no exposure table)",
       "roads": [
         {"lens": "knowledge", "how": "Read which ground is safe before crossing it: jaws, geysers and tendrils show their tells.", "verb": "read the floor", "by": ["deeperdarker:otherside"], "status": "built", "issue": "#1079"},
-        {"lens": "build", "how": "Lay a path of placed blocks across the bad ground, and leave it for the party.", "verb": "pave a path", "by": ["minecraft:building"], "status": "designed", "issue": "#1079"},
+        {"lens": "build", "how": "Bridge above jaws and geysers to avoid stepping on them. Stay clear of hanging tendrils.", "verb": "bridge above the hazards", "by": ["minecraft:building"], "status": "designed", "issue": "#3751"},
         {"lens": "husbandry", "how": "Eat at the Deep Table (Lamplit Chowder or Bloom Berry Tart, from the Otherside's own fish and berries): for the dish's minutes sculk jaws don't close on you. Geysers and tendrils still act.", "verb": "eat at the Deep Table", "by": ["exile_core:food"], "status": "wired", "issue": "#3500"}
       ]
     },
@@ -293,9 +293,9 @@
       "test": "the toxin load of what you eat (pollution by compound in the chunk it came from)",
       "roads": [
         {"lens": "tech", "how": "Air scrubbers by the roasters and stacks take the mercury and arsenic out of the air.", "verb": "scrub the stack", "status": "wired", "issue": "#981"},
-        {"lens": "husbandry", "how": "Grow, graze and fish in clean chunks, away from the works.", "verb": "farm and fish upwind", "by": ["exile_core:food"], "status": "designed", "issue": "#981"},
-        {"lens": "alchemy", "how": "Activated charcoal clears the toxin load you carry.", "verb": "take charcoal", "by": ["exile_core:alchemy"], "status": "designed", "issue": "#981"},
-        {"lens": "knowledge", "how": "Tainted food shows a tell, and an assay puts a number on it.", "verb": "assay before you eat", "by": ["exile_core:body"], "status": "designed", "issue": "#981"}
+        {"lens": "husbandry", "how": "Grow crops and fish in clean chunks. A sealed, filtered greenhouse protects crops in polluted air.", "verb": "farm and fish in clean air", "by": ["exile_core:food"], "status": "wired", "issue": "#981"},
+        {"lens": "alchemy", "how": "A charcoal draught clears the body’s metal load and blocks uptake while active.", "verb": "take charcoal", "by": ["exile_core:alchemy"], "status": "wired", "issue": "#981"},
+        {"lens": "knowledge", "how": "Look for the taint warning. Hold Shift to read the mercury and arsenic in a serving.", "verb": "inspect a serving", "by": ["exile_core:body"], "status": "wired", "issue": "#981"}
       ]
     },
     {

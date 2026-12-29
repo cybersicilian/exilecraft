@@ -193,11 +193,11 @@
   "minutes": 10
  },
  "oceansdelight:elder_guardian_slab": {
-  "calories": 2000,
+  "calories": 2250,
   "carbs": 0,
-  "protein": 70,
-  "fat": 20,
-  "vitamins": 4,
+  "protein": 81,
+  "fat": 27,
+  "vitamins": 9,
   "tier": "raw",
   "group": "raw_fish",
   "poison": 0.2

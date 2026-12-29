@@ -121,7 +121,13 @@ stack, so a few harvests used to fill the inventory with one kind of seed.
   fold into a second packet.
 - **Pinned on a fence post** (sneak-use the packet on the post's top), it replants every ripe crop of its kind within
   4 blocks from its selected line: a replanting harvester's crop takes the pinned genes, a broken crop is planted
-  again from the packet.
+  again from the packet. A pinned line returns the first seed set aside by the harvester, including a carrot or
+  potato and its traits. Planting by hand before the packet acts leaves that planting in place.
+- **Field gantries** plant the line on the seed they take from the bin. At harvest a nearby matching packet
+  replants first. Otherwise the gantry uses the first matching seed in the harvest, then tries the bin.
+  Farmhands and gardeners also use the pinned line before spending a loose seed.
+- **Right-click harvesting** spends one matching seed from the harvest. If a ripe crop drops none, the plot
+  stays empty unless a pinned packet supplies the seed. Holding another line does not change the standing crop.
 
 - **In a greenhouse's chests** (#2751), a packet's lines are offered on the breeding hub's Recipe band like loose
   seed, and the courier takes one seed of a picked line out of the packet (loose seed first), leaving the packet in

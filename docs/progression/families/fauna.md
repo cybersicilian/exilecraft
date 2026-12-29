@@ -249,7 +249,7 @@ Spawn's ids in `tools/guides/critters.json`, keeping their gilding.
 
 ## Species and Animal Feeding Trough (weave pass, 2026-11-29)
 
-Ian added both on 2026-11-29 (`docs/decisions.md`; #578 for Species' gear). Ledger: 120 Species rows and 2 trough rows,
+Ian added both on 2026-11-29 (`docs/decisions.md`; #578 for Species' gear). Ledger: 120 Species rows and the trough mechanic (the block is in food),
 hand-added to `ledger/fauna.csv` (neither generator knows them yet: `gen_fauna.py` must carry them, as with #484).
 `build.py --coverage fauna`: none of the 133 Species ids or the trough left uncovered. No Species animal duplicates one
 another mod owns (the Mammutilation is an undead remnant, not Naturalist's mammoth), so no spawn is removed.
@@ -262,7 +262,7 @@ another mod owns (the Mammutilation is an undead remnant, not Naturalist's mammo
 | Rockhounding | Limpets keep plain shells: every ore entry is off (finite early, rule 5; #644 ruled the shells stay off, since Act 7's renewable ores are Mystical Agriculture's) | `species/gameplay/limpet_ores/` |
 | Food | Ghoul tongue (never eat, like rotten flesh), cracked wraptor egg, Birtday Cake slice, monster meal. Birt eggs are already `#c:eggs` | `exile_core/exile/foods/species.json` |
 | Furniture | Birt dwelling and potted trooper (decor), hopelight, speclight, chaindelier and wicked candle (lamps), ghoul, bewereager and quake heads (trophies), the four fossil mounts (museum trophies, value 5) | `exile_core/exile/furniture/species.json` |
-| Husbandry | The Feeding Trough is the one trough (Quark's is cut): wooden slabs at the carpentry bench, Farming 5, Act 1. Animals eat from it and breed while a player is near; Core's population caps (#21) are its bound | ledger rows |
+| Husbandry | The Feeding Trough is the one trough (Quark's is cut): a wooden frame, peg, four slabs, chute and two iron ingots at the carpentry bench, Husbandry 10, Act 1. Animals eat from it and breed while a player is near; Core's population caps (#21) are its bound | ledger rows |
 
 The fauna holes `check_holes.py` reported are closed: dropbear-claw flint and steel, barnacle trident, Naturalist's
 duck cooking, cake and pumpkin pie, and snail-slime slime balls are off; the chorus on a stick takes any

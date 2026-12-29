@@ -67,6 +67,12 @@ final class CarryOnCompat {
 
     private static void onLift(BlockEvent.BreakEvent e) {
         if (!(e.getPlayer() instanceof ServerPlayer p) || !Carrying.moving(p) || p.isCreative()) return;
+        // A fixture shares its block id with ordinary furniture. Only the one placed by a structure stays put.
+        if (com.cybersicilian.exile_core.loot.find.Fixtures.is(p.level().getBlockEntity(e.getPos()))) {
+            e.setCanceled(true);
+            refused = true;
+            return;
+        }
         CarryWeight w = Carrying.weigh(p.level(), e.getPos(), e.getState());
         boolean strongbox = p.level() instanceof ServerLevel sl && Stores.liftsWhole(p, sl, e.getPos());
         if (strongbox || w.liftableAt(ExileSkills.level(p, Skill.CONSTRUCTION))) {

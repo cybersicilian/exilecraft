@@ -176,13 +176,14 @@
     "group": "cooked"
   },
   "wok_and_bowl:steamed_rice": {
-    "calories": 150,
-    "carbs": 8,
-    "protein": 1,
+    "calories": 300,
+    "carbs": 12,
+    "protein": 2,
     "fat": 0,
-    "vitamins": 0,
+    "vitamins": 1,
     "tier": "cooked",
-    "group": "cooked"
+    "group": "cooked",
+    "variety": "plain_rice"
   },
   "wok_and_bowl:steamed_sticky_rice": {
     "calories": 150,

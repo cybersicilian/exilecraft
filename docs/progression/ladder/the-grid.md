@@ -34,7 +34,7 @@ Target: at most 5 gear materials per act: a climb of at most one material per ty
 | 2 |  | silver, lead, rose gold | 3 | emerald (socket: its modifier); gold (trim: the piglin trim); corundum (socket: Apotheosis gems) |
 | 3 | bronze (head) | amethyst bronze, verdigris alloy, heavyweight | 4 | amethyst (ingredient: the broadhead's grit); verdigris (ingredient: verdigris alloy's) |
 | 4 | steel (head), ironwood (handle) | scorchsteel, froststeel, utherium, ichor slime | 6 (over) | obsidian (trim: the obsidian-faced shield's facing) |
-| 5 | cobalt (head), hepatizon (plate), skyroot (handle) | manyullyn, knightmetal, forgotten metal, queen's slime, fiery, dragon bone, dragon scale, sea serpent scale, gloamroot | 12 (over) | netherite (upgrade: the Tinkers netherite modifier, never a head or armour (C7)); nethersteel (not gear: cannon barrels); pyrium (not gear: the Echo of Tyros's proof) |
+| 5 | cobalt (head), hepatizon (plate), skyroot (handle) | manyullyn, knightmetal, forgotten metal, queen's slime, fiery, dragon bone, dragon scale, sea serpent scale, gloamroot, Warren chitin | 13 (over) | netherite (upgrade: the Tinkers netherite modifier, never a head or armour (C7)); nethersteel (not gear: cannon barrels); pyrium (not gear: the Echo of Tyros's proof) |
 | 6 | gravitite (head), resonarium (plate) | echo shard, gravewax, dreadvelvet, terrasteel, elementium, shadow silk, corrodent teeth | 9 (over) |  |
 | 7 | starsteel (head) | adamant, tithebone, drawsteel | 4 | diamond (ingredient: adamant's) |
 | 8 | enderite (head) | ender slime, starborn | 3 |  |
@@ -57,7 +57,7 @@ Each live row of the role table and the cells that use it.
 | 0 | Flint | gear | Fight 0 |
 | 0 | Hides and leather | gear | Fight 0 |
 | 0 | Infinity | gear | Fight 10 |
-| 0 | Sand and glass | alchemy | Build 0, Magic 1, Build 6 |
+| 0 | Sand and glass | alchemy, building | Build 0, Magic 1, Build 6 |
 | 0 | Stone (rock) | gear | Fight 0 |
 | 0 | Wood, each species | gear | Build 0, Fight 0 |
 | 1 | Acids and lye | alchemy | Make 1 |
@@ -135,6 +135,7 @@ Each live row of the role table and the cells that use it.
 | 5 | Sea serpent scale (Ice and Fire) | gear | Fight 5 |
 | 5 | Skyroot, holystone (Aether) | gear, world | Build 5, Fight 5 |
 | 5 | Swet ball (Aether) | world | Build 5 |
+| 5 | Warren chitin | gear | Fight 5 |
 | 5 | Zanite (Aether) | gear | Move 5 |
 | 6 | Carminite (Twilight) | machine, gear | Build 6 |
 | 6 | Corrodent teeth (Alex's Caves) | gear | Fight 6 |
@@ -268,7 +269,7 @@ Each live row of the role table and the cells that use it.
 | 5 also | Cut the Foundry's slag: a cinderite head cuts Foundry stone faster than any other (Slagcutter), and the Slag Regent's Ember fires cobalt into more. | cinderite | the Slag Regent | `exile_frontier:bosses`, `tconstruct:tools` | ● built |
 | 6 | Prospect and excavate: a core sample finds a mineral vein underground, and the excavator's steel bucket wheel mines it until it runs dry. _IE design call 3: the one vein system, finite veins (#797). Create: Ore Excavation is being cut for it (#1043)._ | steel | The Warden (Act 6); Engineering 38 at the engineering bench | `immersiveengineering:excavation` | ● built |
 | 6 also | Wash ore with gas: raw ore in the gas-wash plant's drum, washed with oxygen, gives three of its metal; at the plant's Act 7 grade, hydrochloric acid gives four. | oxygen | an Act 6 formed multiblock; oxygen from the electrolysis cell (#2294) | `exile_core:gas_wash_plant` | ○ designed #2340 |
-| 7 | Process electrically: Oritech's FE machines run the third tier of the ore chain (pulverizer, fragment forge, foundry, centrifuge), the assembler winds nickel coils and motors, quartz is reduced to silicon for processors, and the refinery turns crude into plastic. _Diamond for adamant (nickel with diamond); Diamond & Factory makes it renewable._ | nickel, silicon, nether quartz, plastic, diamond | The Wither (Act 7): nickel ore; Engineering 46 | `oritech:machines`, `oritech:oil`, `create_diamond_factory:diamonds` | ● built |
+| 7 | Process electrically: Oritech's FE machines run the third tier of the ore chain (pulverizer, fragment forge, foundry, centrifuge), the assembler winds nickel coils and motors, quartz is reduced to silicon for processors, and the refinery turns crude into plastic. _Use a mined diamond to start the superheated mixer. Return one diamond and both freeze ingots to the line. The extra diamond goes into adamant with nickel._ | nickel, silicon, nether quartz, plastic, diamond | The Wither (Act 7): nickel ore; Engineering 46 | `oritech:machines`, `oritech:oil`, `create_diamond_factory:diamonds` | ● built |
 | 7 also | Grow a gem in the lab: alum spun clean and calcined is alumina, flame fusion grows it into corundum, and a pinch of chromium oxide washed from nickel ore turns it to ruby (and regrown beryl to emerald). | alumina, chromium oxide | Act 7: the centrifuge and a superheated mixer | `oritech:machines`, `create:processing` | ● built |
 | 7 also | Tune the spoil by lens: the Deep Bore, a tower fed by an Enderic Laser's beam, brings up rubble mixed with the ore its lens gem marks (hematite iron, malachite copper, pyrite gold), or water through an opal; less and more mixed than Oritech's deep drill. |  | A 3x3 tower 4 high: girder legs, brass casing, a Create drill, a glass lens and a laser port, struck with any hammer; a beam on the port | `oritech:power` | ◐ wired #2347 |
 | 7 also | Cure plantation latex into plastic: a formed latex works sets tapped latex with water in its coagulation tank, dries the batches on its racks and presses them into plastic sheets, a second road to plastic beside the oil refinery. | rubber | A casing line with a cauldron tank, fence racks, a Create press over a depot, a water tank and two barrels, struck with any hammer; latex from rubber taps | `exile_core:stations`, `oritech:power` | ◐ wired #2351 |

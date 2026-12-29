@@ -69,6 +69,8 @@ public final class Townsperson {
     public Long post;
     /** The station they were hired to work from a Command Post, or null. */
     public Employment employment;
+    /** Paid through this day when between assignments. An active contract carries its own receipt. */
+    public long stationPaidThrough = Long.MIN_VALUE;
 
     public Townsperson(UUID id, String specialist) {
         this.id = Objects.requireNonNull(id);

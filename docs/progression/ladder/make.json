@@ -175,7 +175,7 @@
         "create_diamond_factory:diamonds"
       ],
       "status": "built",
-      "notes": "Diamond for adamant (nickel with diamond); Diamond & Factory makes it renewable.",
+      "notes": "Use a mined diamond to start the superheated mixer. Return one diamond and both freeze ingots to the line. The extra diamond goes into adamant with nickel.",
       "also": [
         {
           "verb": "Grow a gem in the lab: alum spun clean and calcined is alumina, flame fusion grows it into corundum, and a pinch of chromium oxide washed from nickel ore turns it to ruby (and regrown beryl to emerald).",

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.combat.client;
 
+import com.cybersicilian.exile_core.combat.RangedGear;
 import com.cybersicilian.exile.rules.AimSpread;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.combat.AimSync;
@@ -8,10 +9,8 @@ import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.world.item.CrossbowItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ProjectileWeaponItem;
-import net.minecraft.world.item.TridentItem;
 import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.neoforged.neoforge.common.NeoForge;
@@ -44,21 +43,24 @@ public final class AimSway {
         ItemStack main = p.getMainHandItem();
         if (CombatEvents.isGun(main) || CombatEvents.isGun(p.getOffhandItem())) return Skill.GUNNERY;
         ItemStack using = p.isUsingItem() ? p.getUseItem() : ItemStack.EMPTY;
-        if (using.getItem() instanceof TridentItem) return Skill.THROWING;
+        if (RangedGear.throwTicks(using) > 0) return Skill.THROWING;
         if (using.getItem() instanceof ProjectileWeaponItem) return Skill.ARCHERY;
-        if (main.getItem() instanceof CrossbowItem && CrossbowItem.isCharged(main)) return Skill.ARCHERY;
+        if (RangedGear.loaded(main) || RangedGear.loaded(p.getOffhandItem())) return Skill.ARCHERY;
         return null;
+    }
+
+    static double spread(LocalPlayer p, Skill skill) {
+        if (skill == null) return 0;
+        if (skill == Skill.ARCHERY && AimSync.clientHoldsBreath() && p.isUsingItem()
+                && RangedGear.draw(p.getUseItem(), p, p.getTicksUsingItem()).full()) return 0;
+        return AimSpread.degrees(AimSync.clientLevel(skill));
     }
 
     private static void render(GuiGraphics g, DeltaTracker delta) {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer p = mc.player;
         if (p == null || mc.options.hideGui || !mc.options.getCameraType().isFirstPerson()) return;
-        Skill skill = readied(p);
-        if (skill == null) return;
-        if (skill == Skill.ARCHERY && AimSync.clientHoldsBreath() && p.isUsingItem() && p.getUseItem().getItem() instanceof net.minecraft.world.item.BowItem
-                && net.minecraft.world.item.BowItem.getPowerForTime(p.getTicksUsingItem()) >= 1.0F) return;   // a full draw, held
-        double degrees = AimSpread.degrees(AimSync.clientLevel(skill));
+        double degrees = spread(p, readied(p));
         if (degrees <= 0) return;
         double halfFov = Math.toRadians(mc.options.fov().get() / 2.0);
         double radius = Math.tan(Math.toRadians(degrees)) / Math.tan(halfFov) * (g.guiHeight() / 2.0);

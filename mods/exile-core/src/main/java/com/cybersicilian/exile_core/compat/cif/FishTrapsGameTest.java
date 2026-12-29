@@ -6,6 +6,7 @@ import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.mojang.authlib.GameProfile;
 import java.util.Optional;
+import java.util.List;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -62,14 +63,17 @@ public final class FishTrapsGameTest {
         h.succeed();
     }
 
-    /** Fish Traps (Fishing 50): a net is a trap only when its setter has the node, and the trap mark moves with it. */
+    /** Fish Traps (Fishing 65): a net is a trap only when its setter has the node, and the trap mark moves with it. */
     @GameTest(template = "empty", templateNamespace = ExileCore.MODID, batch = "exile_fish_traps")
     public static void aNetIsATrapOnlyForFishTraps(GameTestHelper h) {
         BlockPos at = h.absolutePos(new BlockPos(1, 1, 1));
         if (FishTraps.set(h.getLevel(), at, angler(h, "netter_15", "fishing.cast_net"))) { h.fail("Cast Net alone sets no trap"); return; }
         if (FishTraps.takeSetter(h.getLevel(), at).isPresent()) { h.fail("no trap was set, so none should be remembered"); return; }
-        ServerPlayer trapper = angler(h, "netter_50", "fishing.cast_net", FishTraps.FISH_TRAPS);
+        ServerPlayer trapper = angler(h, "netter_65", "fishing.cast_net", FishTraps.FISH_TRAPS);
         if (!FishTraps.set(h.getLevel(), at, trapper)) { h.fail("Fish Traps should make the net a trap"); return; }
+        FishTraps.set(h.getLevel(), at, angler(h, "net_replaced", "fishing.cast_net"));
+        if (FishTraps.takeSetter(h.getLevel(), at).isPresent()) { h.fail("replacement inherited the trap"); return; }
+        FishTraps.set(h.getLevel(), at, trapper);
         if (!FishTraps.takeSetter(h.getLevel(), at).equals(Optional.of(Characters.id(trapper)))) {
             h.fail("the trap should remember who set it"); return;
         }
@@ -89,9 +93,21 @@ public final class FishTrapsGameTest {
         if (!FishTraps.haul(h.getLevel(), water.above(), net).isEmpty() || FishTraps.stock(h.getLevel(), water) != full) {
             h.fail("a trap out of the water catches nothing and takes no stock"); return;
         }
-        for (int i = 0; i < full; i++) {
-            if (FishTraps.haul(h.getLevel(), water, net).isEmpty()) { h.fail("pull " + (i + 1) + " of a full stock caught nothing"); return; }
+        List<ItemStack> bycatch = List.of(new ItemStack(Items.DIAMOND), new ItemStack(Items.PUFFERFISH),
+                new ItemStack(Items.NAUTILUS_SHELL), new ItemStack(Items.TROPICAL_FISH));
+        if (!FishTraps.provision(h.getLevel(), water, bycatch).isEmpty() || FishTraps.stock(h.getLevel(), water) != full) {
+            h.fail("bycatch landed or depleted the stock"); return;
         }
+        var expected = BuiltInRegistries.ITEM.getOptional(FishTraps.SLICE).orElse(Items.COD);
+        var bulk = List.of(new ItemStack(Items.COD, 16), new ItemStack(Items.SALMON));
+        for (int i = 0; i < full; i++) {
+            var food = FishTraps.provision(h.getLevel(), water, bulk);
+            if (food.size() != 1 || !ItemStack.matches(food.getFirst(), new ItemStack(expected))
+                    || FishTraps.stock(h.getLevel(), water) != full - i - 1) {
+                h.fail("a pull must land one plain portion against one fish"); return;
+            }
+        }
+        if (!FishTraps.provision(h.getLevel(), water, bulk).isEmpty()) { h.fail("stock limit bypassed"); return; }
         if (!FishTraps.haul(h.getLevel(), water, net).isEmpty()) { h.fail("an emptied chunk's trap still caught"); return; }
         h.succeed();
     }

@@ -17,7 +17,7 @@ Not cited by the ladder or problems.json.
 ## Automated checks
 
 - CI: `build.py --check` (row format, the map), `check_ladder.py --check` (ladder `by` refs), `recipe_rules.py check` (cut and recipe rows), `packwiz_hash.py --check`.
-- GameTests (own tree, or naming `bedspreads:`): **none**.
+- GameTests (own tree, or naming `bedspreads:`): `HuntTrophyGameTest`.
 - Not in CI: `regen.sh --check` (pacing, holes, bench, duplicate recipes, roles), the boot test.
 
 ## Balance flags
@@ -32,4 +32,4 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `bedspreads:decorated_bed` Decorated bed | block | 0 | A bed and a banner in the grid; the bed alone gives the banner back | exile_core:crafting_stump, construction 1 | none; Keep. Verb: a banner's pattern laid over a bed. The look is the banner's; Handcrafted's sheets stay the colour of a fancy bed (a different bed). Scores in a room as a bed | Obtainable from Act 0 at exile_core:crafting_stump with Construction 1; made of pack materials, no vanilla gear. |
+| `bedspreads:decorated_bed` Decorated bed | block | 0 | One plain bed and one banner at the crafting stump. Craft the decorated bed alone to separate them. | exile_core:crafting_stump, construction 1 | none; One banner per bed. The original retains its hunt record when removed. The bed scores once. | Obtainable from Act 0 at exile_core:crafting_stump with Construction 1; made of pack materials, no vanilla gear. |

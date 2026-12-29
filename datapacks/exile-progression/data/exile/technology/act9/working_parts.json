@@ -1,0 +1,24 @@
+{
+  "_comment": "Act 9 working-parts (#1145): its 5 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [
+    "exile:act8/working_parts"
+  ],
+  "ingredients": [
+    {
+      "item": "exile_core:orbit_kit"
+    },
+    {
+      "item": "exile_core:seal_kit"
+    }
+  ],
+  "count": 92,
+  "time": 45,
+  "unlocks": [
+    "exile_core:acid_impeller",
+    "exile_core:injection_lens",
+    "exile_core:sintering_die",
+    "exile_core:solar_collector",
+    "exile_core:vacuum_trap"
+  ],
+  "order": 931
+}

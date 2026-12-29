@@ -29,7 +29,7 @@ FD = {
  # cooked: one technique at a kitchen station
  "farmersdelight:tomato_sauce": row(150,4,1,1,8,CK,"cooked"),
  "farmersdelight:bone_broth": row(200,1,6,2,4,CK,"cooked"),
- "farmersdelight:cooked_rice": row(300,12,2,0,1,CK,"cooked"),
+ "farmersdelight:cooked_rice": row(300,12,2,0,1,CK,"cooked",variety="plain_rice"),
  "farmersdelight:apple_cider": row(200,9,0,0,6,CK,"preserved"),
  "farmersdelight:melon_juice": row(150,8,0,0,7,CK,"fruit"),
  "farmersdelight:hot_cocoa": row(250,9,3,4,1,CK,"cooked"),

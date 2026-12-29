@@ -20,5 +20,7 @@
   "item.terra_curio.star_cloak": "Starfall Mantle",
   "jei.tooltip.item.terra_curio.dps_meter.0": "The Strike Tally has a Chance to be dropped from Creeper.",
   "jei.tooltip.item.terra_curio.life_form_analyzer.0": "The Naturalist's Lens has a Chance to be dropped from Glow Squid.",
-  "tooltip.item.terra_curio.lucky_horseshoe.0": "A horseshoe worn at the heel"
+  "tooltip.item.terra_curio.ice_skates.0": "Move 20 percent faster on ice",
+  "tooltip.item.terra_curio.lucky_horseshoe.0": "A horseshoe worn at the heel",
+  "tooltip.item.terra_curio.moon_charm.0": "Take on a wolf’s appearance and gain bonuses at night"
 }

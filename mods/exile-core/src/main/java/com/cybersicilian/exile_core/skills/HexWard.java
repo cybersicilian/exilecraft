@@ -18,7 +18,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
-import net.minecraft.world.level.block.EnchantingTableBlock;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.Tags;
@@ -26,12 +25,12 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
- * Enchanting's <b>Hex Ward</b> (#2421). A holder crouches and uses the enchanting table with an uncursed item in the
+ * Enchanting's <b>Hex Ward</b> (#2421). A holder crouches and uses the Arcana bench with an uncursed item in the
  * main hand and lapis in the off hand: one lapis is spent and the item is warded for good (a lore line says so). A
  * warded item can't be cursed: whatever curse reaches it (a table's offer, an anvil, a cursed book) burns off within
  * {@link #EVERY} ticks of it sitting in anyone's inventory, with a soft chime.
  * <p>
- * Runs ahead of {@link EnchantingPerks}' table uses (lapis in the off hand is none of theirs) and cancels the use it
+ * Yields to a Grand Library inscription. Otherwise cancels the use it
  * takes, so the table never does two things at once.
  */
 public final class HexWard {
@@ -56,10 +55,10 @@ public final class HexWard {
     private static void onTable(PlayerInteractEvent.RightClickBlock e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p) || !p.isSecondaryUseActive()
                 || e.getHand() != InteractionHand.MAIN_HAND || !p.getOffhandItem().is(Tags.Items.GEMS_LAPIS)
-                || !(p.level().getBlockState(e.getPos()).getBlock() instanceof EnchantingTableBlock)
+                || !EnchantingPerks.arcanaBench(p.level().getBlockState(e.getPos()))
                 || !ExileSkills.has(p, HEX_WARD)) return;
         ItemStack held = p.getMainHandItem();
-        if (held.isEmpty()) return;
+        if (held.isEmpty() || EnchantingPerks.libraryOffer(p, held, p.getOffhandItem())) return;
         e.setCanceled(true);
         e.setCancellationResult(InteractionResult.SUCCESS);
         BlockPos at = e.getPos();

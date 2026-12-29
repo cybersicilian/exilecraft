@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.skills;
 
 import com.cybersicilian.exile.rules.Draft;
 import com.cybersicilian.exile.rules.Perks;
+import com.cybersicilian.exile_core.storage.InventoryLock;
 import com.cybersicilian.exile.rules.Progress;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.data.ExileXp;
@@ -34,10 +35,12 @@ public final class SkillDraft {
     /** Deals the next offer if one is pending and none is on the table; withdraws an offer the tables no longer know. */
     public static List<String> dealIfNeeded(ServerPlayer player) {
         Progress p = ExileXp.of(player).progress();
+        if (p.offer().isEmpty() && !p.needsDeal()) return p.offer();
+        RowOffers rows = new RowOffers(p, ExileSkills.granted(player, InventoryLock.ROWS_GRANT));
         if (!p.offer().isEmpty() && p.offer().stream().anyMatch(k -> describe(k)
-                .map(c -> c.skill() != null && !Forms.visible(player, c.skill())).orElse(true))) p.restoreOffer(List.of());
+                .map(c -> !rows.test(c.card()) || (c.skill() != null && !Forms.visible(player, c.skill()))).orElse(true))) p.restoreOffer(List.of());
         return p.deal(trees(player), SkillTable.feats().keySet(), SkillTable.knacks().keySet(), PerkCensus.get(player.server).picked(),
-                new SplittableRandom(player.getRandom().nextLong()));
+                new SplittableRandom(player.getRandom().nextLong()), rows);
     }
 
     /** Keeps {@link Draft#PICKS} cards of the offer on the table; the perks and feats among them join the world's census. */

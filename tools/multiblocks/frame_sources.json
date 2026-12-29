@@ -242,7 +242,7 @@
   },
   "animal_feeding_trough:feeding_trough": {
     "recipe": "animal_feeding_trough:feeding_trough",
-    "hint": "Arrange 5 wooden slabs into a trough. Keep it accessible to the herd."
+    "hint": "At Husbandry 10, set a chute above a wooden frame and a peg below it. Put iron ingots in the top corners and four wooden slabs down the sides."
   },
   "ars_nouveau:arcane_core": {
     "recipe": "ars_nouveau:arcane_core",

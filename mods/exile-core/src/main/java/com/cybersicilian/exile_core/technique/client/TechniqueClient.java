@@ -16,7 +16,7 @@ import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.world.entity.Entity;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.WeakHashMap;
+import com.google.common.collect.MapMaker;
 
 /**
  * Plays techniques on the client: each priority a technique uses gets one playerAnimator {@link ModifierLayer} on the
@@ -24,12 +24,22 @@ import java.util.WeakHashMap;
  */
 public final class TechniqueClient {
     /** Each player's technique layers by priority; weak, so a player entity that unloads takes its layers along. */
-    private static final Map<AbstractClientPlayer, Map<Integer, ModifierLayer<IAnimation>>> LAYERS = new WeakHashMap<>();
+    private static final Map<AbstractClientPlayer, Map<Integer, ModifierLayer<IAnimation>>> LAYERS = new MapMaker().weakKeys().makeMap();
 
     private TechniqueClient() {}
 
     public static void init() {
         Techniques.onPayload = TechniqueClient::handle;
+    }
+
+    /** Read the existing layers only. A pose query for a spectator must never create a layer. */
+    public static boolean playing(Entity entity) {
+        if (!(entity instanceof AbstractClientPlayer player)) return false;
+        var layers = LAYERS.get(player);
+        if (layers != null) {
+            for (var layer : layers.values()) if (layer.isActive()) return true;
+        }
+        return false;
     }
 
     private static void handle(TechniquePayload msg) {

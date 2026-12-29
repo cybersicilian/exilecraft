@@ -141,32 +141,38 @@
     {
       "id": "immersive_weathering:charred_fence",
       "act": 0,
-      "change": "keep"
+      "change": "keep",
+      "station": "exile_core:pit_kiln"
     },
     {
       "id": "immersive_weathering:charred_fence_gate",
       "act": 0,
-      "change": "keep"
+      "change": "keep",
+      "station": "exile_core:pit_kiln"
     },
     {
       "id": "immersive_weathering:charred_log",
       "act": 0,
-      "change": "keep"
+      "change": "keep",
+      "station": "exile_core:pit_kiln"
     },
     {
       "id": "immersive_weathering:charred_planks",
       "act": 0,
-      "change": "keep"
+      "change": "keep",
+      "station": "exile_core:pit_kiln"
     },
     {
       "id": "immersive_weathering:charred_slab",
       "act": 0,
-      "change": "keep"
+      "change": "keep",
+      "station": "exile_core:pit_kiln"
     },
     {
       "id": "immersive_weathering:charred_stairs",
       "act": 0,
-      "change": "keep"
+      "change": "keep",
+      "station": "exile_core:pit_kiln"
     },
     {
       "id": "immersive_weathering:cherry_bark",

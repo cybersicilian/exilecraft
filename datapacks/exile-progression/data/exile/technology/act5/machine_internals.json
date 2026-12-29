@@ -1,0 +1,29 @@
+{
+  "_comment": "Act 5 machine-internals (#1145): its 10 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [
+    "exile:act4/machine_internals"
+  ],
+  "ingredients": [
+    {
+      "item": "exile_core:foundry_kit"
+    },
+    {
+      "item": "exile_core:gearwork_kit"
+    }
+  ],
+  "count": 53,
+  "time": 25,
+  "unlocks": [
+    "exile_core:cleaving_guide",
+    "exile_core:jaw_bearing",
+    "exile_core:quench_nozzle",
+    "exile_core:spirit_baffle",
+    "exile_core:tuned_cleaving_guide",
+    "exile_core:tuned_jaw_bearing",
+    "exile_core:tuned_quench_nozzle",
+    "exile_core:tuned_spirit_baffle",
+    "exile_core:tuned_vapour_riser",
+    "exile_core:vapour_riser"
+  ],
+  "order": 520
+}

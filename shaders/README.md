@@ -59,7 +59,7 @@ of the view (Ian, 2026-11-29: the old always-on haze read as "screen shake... to
 
 `dh_terrain` and `dh_water` (`program/gbuffers_dh.glsl`) draw DH's far land with the shared lighting, no maps or
 shadows. Composite reads `dhDepthTex0/1` where the near world is empty and fogs far land with the same `fogFor()`;
-`fogFar()` pushes the fog's closing edge out to DH's render distance. Everything is behind Iris's `DISTANT_HORIZONS`
+`fogFar()` pushes the fog's closing edge out to DH's render distance. The client supplies the act’s distant fog range in `exileActFog`. Its fade begins at or beyond ordinary render distance. The loaded-chunk cover still works without distant terrain. Everything is behind Iris's `DISTANT_HORIZONS`
 macro, so the pack is unchanged without DH. The pack ships DH again (client only, budgeted, 2026-12-08).
 
 `dh_generic` draws DH's own objects: its clouds, shaded and coded like `gbuffers_clouds`, and far beacon beams

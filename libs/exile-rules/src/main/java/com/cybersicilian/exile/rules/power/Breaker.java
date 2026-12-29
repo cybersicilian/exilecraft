@@ -19,6 +19,23 @@ public final class Breaker {
 
     private Breaker() {}
 
+    /** An offer one above the limit distinguishes a full line from an overloaded one. Never transfer the extra FE. */
+    public static final int PROBE_FE = RATED_FE + 1;
+
+    /** Pulling from the bottom cannot open a fresh input budget before the next breaker tick. */
+    public static int room(int held, int drawn) {
+        return Math.max(0, RATED_FE - held - drawn);
+    }
+
+    /** Compare the first demand reading with what actually passed, including earlier pulls. */
+    public static boolean overloaded(int passed, int left, int demand) {
+        return isShort(passed, left, demand - passed);
+    }
+
+    public static boolean cleared(int supply, int demand) {
+        return demand <= Math.min(supply, RATED_FE);
+    }
+
     /** Whether a tick is short: {@code passed} FE went through, {@code left} stayed in the breaker, the load still wanted {@code wanted}. */
     public static boolean isShort(int passed, int left, int wanted) {
         return passed > 0 && left <= 0 && wanted > 0;

@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "burnt"
+    }
+  ],
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "ingredient": {
+    "item": "minecraft:apple"
+  },
+  "result": {
+    "id": "burnt:baked_apple"
+  },
+  "experience": 0.0,
+  "cookingtime": 600
+}

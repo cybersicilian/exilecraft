@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.skills.client;
 
+import com.cybersicilian.exile_core.combat.RangedGear;
 import com.cybersicilian.exile.rules.Turrets;
 import com.cybersicilian.exile_core.defense.TurretBlock;
 import com.cybersicilian.exile_core.skills.FightSync;
@@ -9,8 +10,6 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.BowItem;
-import net.minecraft.world.item.CrossbowItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.BlockHitResult;
@@ -54,7 +53,7 @@ public final class FightClient {
         if (!(e.getEntity() instanceof LocalPlayer p) || !p.isUsingItem() || !p.isSprinting() || p.isPassenger()
                 || !FightSync.clientHas(FightSync.QUICK_DRAW)) return;
         ItemStack using = p.getUseItem();
-        if (!(using.getItem() instanceof BowItem) && !(using.getItem() instanceof CrossbowItem)) return;
+        if (!RangedGear.launcher(using)) return;
         e.getInput().forwardImpulse /= USE_SLOW;
         e.getInput().leftImpulse /= USE_SLOW;
     }
@@ -63,17 +62,17 @@ public final class FightClient {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer p = mc.player;
         if (p == null || mc.level == null || mc.isPaused()) return;
-        if (p.tickCount % REDRAW == 0 && p.isUsingItem() && p.getUseItem().getItem() instanceof BowItem
+        if (p.tickCount % REDRAW == 0 && p.isUsingItem() && RangedGear.bow(p.getUseItem())
                 && FightSync.clientHas(FightSync.ARC_SHOT)) arc(mc.level, p);
         if (p.tickCount % RING_EVERY == 0 && FightSync.clientHas(FightSync.FIELD_OF_FIRE)) ring(mc, p);
     }
 
     /** Arc Shot: the flight of the arrow a release now would loose. */
     private static void arc(ClientLevel level, LocalPlayer p) {
-        float power = BowItem.getPowerForTime(p.getTicksUsingItem());
-        if (power < 0.1F) return;
+        var draw = RangedGear.draw(p.getUseItem(), p, p.getTicksUsingItem());
+        if (!draw.ready()) return;
         Vec3 at = p.getEyePosition().add(0, -0.1, 0);
-        Vec3 v = p.getLookAngle().scale(power * 3.0);
+        Vec3 v = p.getLookAngle().scale(draw.power() * 3.0);
         for (int t = 1; t <= ARC_TICKS; t++) {
             Vec3 next = at.add(v);
             HitResult hit = level.clip(new ClipContext(at, next, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p));

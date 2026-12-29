@@ -7084,7 +7084,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 5,
-      "station": "exile:workbench"
+      "station": "create:mechanical_saw"
     },
     {
       "id": "create_connected:six_way_gearbox",

@@ -10,6 +10,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.Predicate;
 import java.util.random.RandomGenerator;
 
 /**
@@ -206,9 +207,16 @@ public final class Progress {
      */
     public List<String> deal(Collection<Perks.Constellation> trees, Collection<String> featIds, Set<String> knackIds,
                              Set<String> worldPicked, RandomGenerator rng) {
+        return deal(trees, featIds, knackIds, worldPicked, rng, card -> true);
+    }
+
+    /** Filter rewards before dealing, so an alternative that already granted the benefit leaves room for another card. */
+    public List<String> deal(Collection<Perks.Constellation> trees, Collection<String> featIds, Set<String> knackIds,
+                             Set<String> worldPicked, RandomGenerator rng, Predicate<Draft.Card> useful) {
         if (!needsDeal()) return offer();
         List<Draft.Card> eligible = eligible(trees, featIds, knackIds);
-        List<Draft.Card> filler = eligible.size() < Draft.PERKS ? knacks(knackIds) : List.of();
+        eligible.removeIf(useful.negate());
+        List<Draft.Card> filler = eligible.size() < Draft.PERKS ? knacks(knackIds).stream().filter(useful).toList() : List.of();
         for (Draft.Card c : Draft.deal(List.of(), Draft.STATS, eligible, filler, worldPicked, seen, rng)) {
             offer.add(c.key());
             seen.add(c.key());

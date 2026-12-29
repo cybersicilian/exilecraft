@@ -10,7 +10,6 @@ import com.cybersicilian.exile_core.shop.PriceSlip;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import net.minecraft.client.Minecraft;
@@ -40,10 +39,8 @@ final class PriceNews {
     static List<Line> lines() {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null) return List.of();
-        Map<String, PriceSlip> newest = new LinkedHashMap<>();
-        for (PriceSlip slip : PriceSlip.carried(mc.player)) newest.merge(slip.town(), slip, (a, b) -> a.day() >= b.day() ? a : b);
         Map<Item, Seen[]> best = new HashMap<>();
-        for (PriceSlip slip : newest.values()) {
+        for (PriceSlip slip : PriceSlip.carried(mc.player)) {
             long age = slip.age(mc.player.level());
             for (PriceSlip.Price p : slip.prices()) {
                 Seen s = new Seen(slip.town(), p.copper(), age);

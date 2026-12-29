@@ -209,7 +209,7 @@
       "name": "Create: Mobile Packages",
       "subsystems": {
         "robo_bees": {"name": "Robo bees, bee and drone ports, mobile packager, portable stock ticker", "pillar": "store", "act": 4,
-          "role": "Local delivery: robo bees fly packages up to 256 blocks between ports, and the portable stock ticker orders from the base on the move; trains stay the long haul.",
+          "role": "Order on the move with a portable stock ticker. A Robo Bee Port sends packages to ports or players within 256 blocks at dispatch. Take a train for longer hauls.",
           "takes": [
             {"from": "create:packages", "via": "part", "what": "a packager in the mobile packager", "items": ["create:packager", "create_mobile_packages:mobile_packager"]},
             {"from": "create:vaults", "via": "part", "what": "an item vault in each robo bee", "items": ["create:item_vault", "create_mobile_packages:robo_bee"]}
@@ -334,7 +334,7 @@
     "extendedwrenches": "All content cut: a second wrench; Create's wrench is the one (wave 3).",
     "petrolpark": "Library for Petrol's Parts; its shared items are hidden or internal, and its drying rack is cut for Twilight Forest's.",
     "createschematicchecker": "QoL: compares a placed build with its schematic; no content of its own.",
-    "smart_bounds": "QoL: easier schematic bounds selection; no content of its own.",
+    "smart_bounds": "Adjusts the client render bounds of Create block entities such as arms and belts.",
     "frogport_overhaul": "No items: it reworks how Create's frogports behave (counted under create:packages).",
     "mechanicals": "Library (Mechanicals Lib) for Create Mechanical Extruder; its one item is hidden.",
     "struts": "Library (Strut Your Stuff) for Create: Bits 'n' Bobs; no content of its own.",

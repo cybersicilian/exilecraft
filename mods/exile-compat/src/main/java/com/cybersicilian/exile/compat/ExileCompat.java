@@ -27,6 +27,10 @@ public final class ExileCompat {
         if (CompatPatch.ACCESSORIES_PLAYER_SLOTS.active()) com.cybersicilian.exile.compat.accessories.PoolKinds.install();
         if (CompatPatch.NUMISMATICS.active()) com.cybersicilian.exile.compat.numismatics.TownSalepoints.install();  // #3283
         if (CompatPatch.SABLE_PLACED_ABOARD.active()) NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile.compat.sable.PlacedAboard::onPlace);  // #907
+        if (CompatPatch.BUILDER_HOVER.active()) {
+            modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) ->
+                    e.register(com.cybersicilian.exile.compat.flight.HoverGameTest.class));
+        }
         if (CompatPatch.SABLE_SHIP_CROSSING.active()) {   // #1607
             com.cybersicilian.exile.compat.sable.ShipCrossing.install();
             modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) ->

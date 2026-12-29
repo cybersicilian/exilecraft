@@ -3,6 +3,9 @@ package com.cybersicilian.exile_core.skills;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.food.FoodStacks;
+import com.cybersicilian.exile_core.food.Spicing;
+import com.cybersicilian.exile_core.world.Hearths;
 import com.cybersicilian.exile_core.event.NicheActs;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -199,7 +202,7 @@ public final class OddJobsWaveNinePerks {
             return;
         }
 
-        // Preserving: Brine (cauldron), Jerky (smoker/campfire), Waxed Rind (honeycomb on food), Siege Stores (barrel/chest)
+        // Preserving: Brine (cauldron), Jerky (smoking station), Waxed Rind (honeycomb on food), Siege Stores (barrel/chest)
         if (p.isSecondaryUseActive() && state.is(Blocks.WATER_CAULDRON) && held.is(ItemTags.FISHES) && ExileSkills.has(p, BRINE)) {
             markPreserved(held, BRINED_KEY);
             Cue.done(level, pos);
@@ -208,8 +211,11 @@ public final class OddJobsWaveNinePerks {
             event.setCanceled(true);
             return;
         }
-        if (p.isSecondaryUseActive() && (state.is(Blocks.SMOKER) || state.is(Blocks.CAMPFIRE))
-                && held.has(DataComponents.FOOD) && ExileSkills.has(p, JERKY)) {
+        if (p.isSecondaryUseActive() && state.is(Spicing.STATIONS) && Hearths.formed(level, pos)
+                && held.is(Spicing.SPICEABLE) && FoodStacks.smoked(held) && !FoodStacks.jerky(held)
+                && !held.has(com.cybersicilian.exile_core.food.ExileFood.CURED.get())
+                && !held.has(com.cybersicilian.exile_core.food.pickle.PickleRegistry.PICKLED.get())
+                && ExileSkills.has(p, JERKY)) {
             markPreserved(held, JERKY_KEY);
             Cue.done(level, pos);
             ExileXp.awardFirst(p, Skill.named("preserving"), 4.0, "jerky");

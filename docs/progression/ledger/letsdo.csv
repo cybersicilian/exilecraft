@@ -768,14 +768,14 @@ brewery,brewery:barrel_head_right,Big Barrel,block,0,"Act 0 carpentry bench, Con
 brewery,brewery:barrel_main,Big Barrel,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 brewery,brewery:barrel_main_head,Big Barrel,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 brewery,brewery:barrel_right,Big Barrel,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
-brewery,brewery:beer_barley,Barley Beer,block,1,"Act 1: fermented in the keg from water, dried grain, hops and yeast, Cooking 5",brewinandchewin:keg,cooking,5,recipe,datapack,,Exile Core fluids (Beverages.FLUIDS); the keg pours them into mugs and bottles
+brewery,brewery:beer_barley,Barley Beer,block,1,"Ferment water with hops, dried barley and yeast in the keg, Cooking 5",brewinandchewin:keg,cooking,5,recipe,datapack,,Pour 250 mB into a tankard.
 brewery,brewery:beer_elemental_spawn_egg,Booze Spawn Keg,item,0,Creative only,,,,hide,datapack,,Spawn eggs are not offered
-brewery,brewery:beer_haley,Haley Beer,block,1,"Act 1: fermented in the keg from water, dried grain, hops and yeast, Cooking 5",brewinandchewin:keg,cooking,5,recipe,datapack,,Exile Core fluids (Beverages.FLUIDS); the keg pours them into mugs and bottles
-brewery,brewery:beer_hops,Hops Beer,block,1,"Act 1: fermented in the keg from water, dried grain, hops and yeast, Cooking 5",brewinandchewin:keg,cooking,5,recipe,datapack,,Exile Core fluids (Beverages.FLUIDS); the keg pours them into mugs and bottles
-brewery,brewery:beer_mug,Beer Mug,block,1,"Act 1 kitchen: a wooden mug, crafted",exile:kitchen,cooking,5,keep,none,,The keg pours beer into it
-brewery,brewery:beer_nettle,Nettle Beer,block,1,"Act 1: fermented in the keg from water, dried grain, hops and yeast, Cooking 5",brewinandchewin:keg,cooking,5,recipe,datapack,,Exile Core fluids (Beverages.FLUIDS); the keg pours them into mugs and bottles
-brewery,brewery:beer_oat,Oat Beer,block,1,"Act 1: fermented in the keg from water, dried grain, hops and yeast, Cooking 5",brewinandchewin:keg,cooking,5,recipe,datapack,,Exile Core fluids (Beverages.FLUIDS); the keg pours them into mugs and bottles
-brewery,brewery:beer_wheat,Wheat Beer,block,1,"Act 1: fermented in the keg from water, dried grain, hops and yeast, Cooking 5",brewinandchewin:keg,cooking,5,recipe,datapack,,Exile Core fluids (Beverages.FLUIDS); the keg pours them into mugs and bottles
+brewery,brewery:beer_haley,Haley Beer,block,8,"Ferment water with hops, popped chorus fruit and yeast in the keg, Cooking 55",brewinandchewin:keg,cooking,55,recipe,datapack,,Pour 250 mB into a tankard.
+brewery,brewery:beer_hops,Hops Beer,block,1,"Ferment water with two portions of hops and yeast in the keg, Cooking 5",brewinandchewin:keg,cooking,5,recipe,datapack,,Pour 250 mB into a tankard.
+brewery,brewery:beer_mug,Flower Mug,block,1,"Craft with seven planks, Cooking 5",exile:kitchen,cooking,5,keep,none,,Place on a table and add a small flower.
+brewery,brewery:beer_nettle,Nettle Beer,block,1,"Ferment water with hops, wild nettle and yeast in the keg, Cooking 5",brewinandchewin:keg,cooking,5,recipe,datapack,,Pour 250 mB into a tankard.
+brewery,brewery:beer_oat,Oat Beer,block,1,"Ferment water with hops, dried oat and yeast in the keg, Cooking 5",brewinandchewin:keg,cooking,5,recipe,datapack,,Pour 250 mB into a tankard.
+brewery,brewery:beer_wheat,Hopped Wheat Beer,block,1,"Ferment plain beer with hops and dried wheat in the keg, Cooking 5",brewinandchewin:keg,cooking,5,recipe,datapack,,Pour 250 mB into a tankard.
 brewery,brewery:bench,Bench,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 brewery,brewery:breathalyzer,Breathalyzer,item,-,Cut,,,,cut,datapack,none needed,A gauge for the drunkenness of the cut brewing events
 brewery,brewery:breathalyzer/blowing_breathalyzer_green,Breathalyzer/Blowing Breathalyzer Green,item,-,Cut,,,,cut,datapack,none needed,A gauge for the drunkenness of the cut brewing events
@@ -802,7 +802,7 @@ brewery,brewery:brewfest_shoes,Brewfest Shoes,item,-,Cut,,,,cut,datapack,Tinkers
 brewery,brewery:brewfest_trousers,Brewfest Trousers,item,-,Cut,,,,cut,datapack,Tinkers armor; Simple Hats for looks,Rule 6: no other mod's armor or wear in the armor slots
 brewery,brewery:cabinet,Cabinet,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 brewery,brewery:copper_brewingstation,Copper Brewing Station,block,-,Cut,,,,cut,datapack,brewinandchewin:keg,Ian: beers convert to keg recipes. The three stations were stat tiers (rule 2)
-brewery,brewery:dark_brew,Dark Brew,item,1,"Act 1: fermented in the keg from water, dried grain, hops and yeast, Cooking 5",brewinandchewin:keg,cooking,5,recipe,datapack,,Exile Core fluids (Beverages.FLUIDS); the keg pours them into mugs and bottles
+brewery,brewery:dark_brew,Dark Brew,item,1,"Ferment water with JoJannik, Lilitu and MaggoAllan whiskeys in the keg, Cooking 5",brewinandchewin:keg,cooking,5,recipe,datapack,,Pour 250 mB into a glass bottle.
 brewery,brewery:drawer,Drawer,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 brewery,brewery:dried_barley,Dried Barley,block,1,"Act 1 fields, Farming 5; drying at the silo",,farming,5,keep,none,,Keg ingredients; paced: material-acts
 brewery,brewery:dried_corn,Dried Corn,block,0,"Act 0 fields, Farming 1; drying at the silo",,farming,1,keep,none,,Keg ingredients
@@ -828,15 +828,15 @@ brewery,brewery:sideboard,Sideboard,block,0,"Act 0 carpentry bench, Construction
 brewery,brewery:small_barrel,Small Barrel,item,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 brewery,brewery:table,Table,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 brewery,brewery:wall_cabinet,Wall Cabinet,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
-brewery,brewery:whiskey_ak,§cAK Reserve,block,1,"Act 1: fermented in the keg from water, dried grain, hops and yeast, Cooking 5",brewinandchewin:keg,cooking,5,recipe,datapack,,Exile Core fluids (Beverages.FLUIDS); the keg pours them into mugs and bottles
-brewery,brewery:whiskey_carrasconlabel,Carrasconlabel Heritage,block,1,"Act 1: fermented in the keg from water, dried grain, hops and yeast, Cooking 5",brewinandchewin:keg,cooking,5,recipe,datapack,,Exile Core fluids (Beverages.FLUIDS); the keg pours them into mugs and bottles
-brewery,brewery:whiskey_cristelwalker,CristelWalker Original,block,1,"Act 1: fermented in the keg from water, dried grain, hops and yeast, Cooking 5",brewinandchewin:keg,cooking,5,recipe,datapack,,Exile Core fluids (Beverages.FLUIDS); the keg pours them into mugs and bottles
-brewery,brewery:whiskey_highland_hearth,Highland Hearth Signature,block,1,"Act 1: fermented in the keg from water, dried grain, hops and yeast, Cooking 5",brewinandchewin:keg,cooking,5,recipe,datapack,,Exile Core fluids (Beverages.FLUIDS); the keg pours them into mugs and bottles
-brewery,brewery:whiskey_jamesons_malt,Jameson Malt Whiskey,block,1,"Act 1: fermented in the keg from water, dried grain, hops and yeast, Cooking 5",brewinandchewin:keg,cooking,5,recipe,datapack,,Exile Core fluids (Beverages.FLUIDS); the keg pours them into mugs and bottles
-brewery,brewery:whiskey_jojannik,JoJannik Select,block,1,"Act 1: fermented in the keg from water, dried grain, hops and yeast, Cooking 5",brewinandchewin:keg,cooking,5,recipe,datapack,,Exile Core fluids (Beverages.FLUIDS); the keg pours them into mugs and bottles
-brewery,brewery:whiskey_lilitusinglemalt,Lilitu Single Malt,block,1,"Act 1: fermented in the keg from water, dried grain, hops and yeast, Cooking 5",brewinandchewin:keg,cooking,5,recipe,datapack,,Exile Core fluids (Beverages.FLUIDS); the keg pours them into mugs and bottles
-brewery,brewery:whiskey_maggoallan,"MaggoAllan, Aged",block,1,"Act 1: fermented in the keg from water, dried grain, hops and yeast, Cooking 5",brewinandchewin:keg,cooking,5,recipe,datapack,,Exile Core fluids (Beverages.FLUIDS); the keg pours them into mugs and bottles
-brewery,brewery:whiskey_smokey_reverie,"Smokey Reverie, Barrel-Aged",block,1,"Act 1: fermented in the keg from water, dried grain, hops and yeast, Cooking 5",brewinandchewin:keg,cooking,5,recipe,datapack,,Exile Core fluids (Beverages.FLUIDS); the keg pours them into mugs and bottles
+brewery,brewery:whiskey_ak,§cAK Reserve,block,1,"Ferment water with dried oat, dried corn and yeast in the keg, Cooking 5",brewinandchewin:keg,cooking,5,recipe,datapack,,Pour 250 mB into a glass bottle.
+brewery,brewery:whiskey_carrasconlabel,Carrasconlabel Heritage,block,1,"Ferment water with dried wheat, dried corn and yeast in the keg, Cooking 5",brewinandchewin:keg,cooking,5,recipe,datapack,,Pour 250 mB into a glass bottle.
+brewery,brewery:whiskey_cristelwalker,CristelWalker Original,block,1,"Ferment water with two portions of dried corn and yeast in the keg, Cooking 5",brewinandchewin:keg,cooking,5,recipe,datapack,,Pour 250 mB into a glass bottle.
+brewery,brewery:whiskey_highland_hearth,Highland Hearth Signature,block,1,"Ferment water with dried wheat, dried oat and yeast in the keg, Cooking 5",brewinandchewin:keg,cooking,5,recipe,datapack,,Pour 250 mB into a glass bottle.
+brewery,brewery:whiskey_jamesons_malt,Jameson Malt Whiskey,block,1,"Ferment water with dried barley, dried oat and yeast in the keg, Cooking 5",brewinandchewin:keg,cooking,5,recipe,datapack,,Pour 250 mB into a glass bottle.
+brewery,brewery:whiskey_jojannik,JoJannik Select,block,1,"Ferment water with two portions of dried barley and yeast in the keg, Cooking 5",brewinandchewin:keg,cooking,5,recipe,datapack,,Pour 250 mB into a glass bottle.
+brewery,brewery:whiskey_lilitusinglemalt,Lilitu Single Malt,block,1,"Ferment water with dried wheat, dried barley and yeast in the keg, Cooking 5",brewinandchewin:keg,cooking,5,recipe,datapack,,Pour 250 mB into a glass bottle.
+brewery,brewery:whiskey_maggoallan,"MaggoAllan, Aged",block,1,"Ferment water with two portions of dried wheat and yeast in the keg, Cooking 5",brewinandchewin:keg,cooking,5,recipe,datapack,,Pour 250 mB into a glass bottle.
+brewery,brewery:whiskey_smokey_reverie,"Smokey Reverie, Barrel-Aged",block,1,"Ferment water with two portions of dried oat and yeast in the keg, Cooking 5",brewinandchewin:keg,cooking,5,recipe,datapack,,Pour 250 mB into a glass bottle.
 brewery,brewery:wild_hops,Wild Hops,block,0,"Act 0 fields, Farming 1; drying at the silo",,farming,1,keep,none,,Keg ingredients
 brewery,brewery:wooden_brewingstation,Wooden Brewing Station,block,-,Cut,,,,cut,datapack,brewinandchewin:keg,Ian: beers convert to keg recipes. The three stations were stat tiers (rule 2)
 camping,camping:enderbag,Enderbag,block,-,Cut,,,,cut,datapack,sophisticatedbackpacks:backpack,One backpack (rule 1); the back slot is Curios'
@@ -1064,7 +1064,7 @@ farm_and_charm,farm_and_charm:carrot_bag,Bag of Carrots,block,0,Merged into farm
 farm_and_charm,farm_and_charm:cat_food,Cat Food,item,0,"Act 0 farm, Farming 1",,farming,1,keep,none,,"Husbandry (#21): feeding, coops, stables"
 farm_and_charm,farm_and_charm:cat_food_bag,Cat Food Bag,block,0,"Act 0 fields, Farming 1",,farming,1,keep,none,,"Crops: barley, oat, corn, lettuce, strawberry, emmer, nettle and ribwort are new to the pack"
 farm_and_charm,farm_and_charm:cattlegrid,Cattle Grid,block,1,"Act 1 farm, Farming 5",,farming,5,keep,none,,"Husbandry (#21): feeding, coops, stables; paced: material-acts"
-farm_and_charm,farm_and_charm:chicken_coop,Chicken Coop,block,1,"Act 1 farm, Farming 5",,farming,5,keep,none,,"verb: keep hens fed. Ian, 2026-12-01: husbandry, not a mob farm in a box (rule 5). Husbandry (#21): feeding, coops, stables; paced: material-acts"
+farm_and_charm,farm_and_charm:chicken_coop,Chicken Coop,block,1,"Act 1 farm, Farming 5",,farming,5,keep,none,,"A fed hen visits when her next egg is due. The coop collects that egg. Husbandry (#21): feeding, coops, stables; paced: material-acts"
 farm_and_charm,farm_and_charm:chicken_feed,Chicken Feed,item,0,"Act 0 farm, Farming 1",,farming,1,keep,none,,"Husbandry (#21): feeding, coops, stables"
 farm_and_charm,farm_and_charm:chicken_fence,Chicken Fence,block,1,"Act 1 farm, Farming 5",,farming,5,keep,none,,"Husbandry (#21): feeding, coops, stables; paced: material-acts"
 farm_and_charm,farm_and_charm:chicken_nest,Chicken Nest,block,0,"Act 0 farm, Farming 1",,farming,1,keep,none,,"Husbandry (#21): feeding, coops, stables"
@@ -2132,7 +2132,7 @@ meadow,meadow:wooden_water_cauldron,Wooden Cauldron,block,0,"Act 0 carpentry ben
 meadow,meadow:wooly_cow_spawn_egg,Wooly Cow Spawn Egg,item,0,Creative only,,,,hide,datapack,,Spawn eggs are not offered
 meadow,meadow:yellow_pine_leaves,Yellow Pine Leaves,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 meadow,meadow:yellow_pine_sapling,Yellow Pine Sapling,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
-smoker,smoker:smoking_station,Smoking Station,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,"Verb: smoking with a chosen wood, which flavours the food's effect"
+smoker,smoker:smoking_station,Smoking Station,block,1,"Planks around a campfire with iron bars above and stone bricks below, Cooking 5",exile:workbench,cooking,5,recipe,datapack,,Build a hearth behind the station. The wood affects the batch. Smoking keeps perishable food four times as long.
 wildernature,wildernature:beaver_dam,Beaver Dam,block,0,"Act 0 fields, Exploration 1",,exploration,1,keep,none,,
 wildernature,wildernature:beaver_spawn_egg,Beaver Spawn Egg,item,0,Creative only,,,,hide,datapack,,Spawn eggs are not offered
 wildernature,wildernature:bison_spawn_egg,Bison Spawn Egg,item,0,Creative only,,,,hide,datapack,,Spawn eggs are not offered

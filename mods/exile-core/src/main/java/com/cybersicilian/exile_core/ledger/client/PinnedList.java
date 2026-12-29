@@ -38,7 +38,7 @@ final class PinnedList {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.level == null || mc.options.hideGui || mc.screen instanceof LedgerScreen || !Jotter.pinned()
                 || Jotter.goals().isEmpty()) return;
-        if (Util.getMillis() - worked > WORK_MS) {
+        if (SHEET.stale() || Util.getMillis() - worked > WORK_MS) {
             worked = Util.getMillis();
             SHEET.work(ThingPage.store());
         }

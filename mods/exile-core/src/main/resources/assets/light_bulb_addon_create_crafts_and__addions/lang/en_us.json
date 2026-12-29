@@ -1,0 +1,21 @@
+{
+  "block.light_bulb_addon_create_crafts_and__addions.transformer_box": "Transformer Housing",
+  "gui.light_bulb_addon_create_crafts_and__addions.fuse_box.status.overload": "Overload · reduce demand",
+  "item.light_bulb_addon_create_crafts_and__addions.afdd_16a": "Arc Fault Breaker (320 kW)",
+  "item.light_bulb_addon_create_crafts_and__addions.breaker_125a": "Circuit Breaker (2.5 MW)",
+  "item.light_bulb_addon_create_crafts_and__addions.breaker_16a": "Circuit Breaker (320 kW)",
+  "item.light_bulb_addon_create_crafts_and__addions.breaker_250a": "Circuit Breaker (5 MW)",
+  "item.light_bulb_addon_create_crafts_and__addions.breaker_32a": "Circuit Breaker (640 kW)",
+  "item.light_bulb_addon_create_crafts_and__addions.breaker_500a": "Circuit Breaker (10 MW)",
+  "item.light_bulb_addon_create_crafts_and__addions.breaker_63a": "Circuit Breaker (1.26 MW)",
+  "item.light_bulb_addon_create_crafts_and__addions.fuse_10kw": "Heavy-Duty Fuse (20 MW)",
+  "item.light_bulb_addon_create_crafts_and__addions.fuse_125a": "Heavy-Duty Fuse (2.5 MW)",
+  "item.light_bulb_addon_create_crafts_and__addions.fuse_16a": "Fuse (320 kW)",
+  "item.light_bulb_addon_create_crafts_and__addions.fuse_250a": "Heavy-Duty Fuse (5 MW)",
+  "item.light_bulb_addon_create_crafts_and__addions.fuse_32a": "Fuse (640 kW)",
+  "item.light_bulb_addon_create_crafts_and__addions.fuse_500a": "Heavy-Duty Fuse (10 MW)",
+  "item.light_bulb_addon_create_crafts_and__addions.fuse_63a": "Fuse (1.26 MW)",
+  "tooltip.light_bulb_addon_create_crafts_and__addions.breaker": "Reduce the load, then flip the lever to reset.",
+  "tooltip.light_bulb_addon_create_crafts_and__addions.fuse_rating": "Rated for %s. Trips after 8 seconds above 125%% of the rating.",
+  "tooltip.light_bulb_addon_create_crafts_and__addions.transformer_box": "Decorative housing. Use an Immersive Engineering transformer to change line voltage."
+}

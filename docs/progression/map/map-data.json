@@ -515,7 +515,7 @@
    "act": 7,
    "label": "7 The Wither",
    "Melee (and Sentinel)": "◇ Starsteel spends Resonance; ✚ Flail",
-   "Ranged (and Trapper, Rogue)": "✚ Repeater; ✓ Wireless resupply",
+   "Ranged (and Trapper, Rogue)": "✚ Repeater",
    "Magic (and Healer)": "◇ legendary ink, Starcharm; trophy ✚ Starheart focus (Healer)",
    "Summoning (and Bard)": "◇ Stone warden (it taunts: Summoning's guard); ◇ Storm coil sentry (act set here)"
   },
@@ -531,7 +531,7 @@
    "act": 9,
    "label": "9 Second wave",
    "Melee (and Sentinel)": "trophy ✚ Abbot's bore. Sentinel: trophy ✚ Loomed pavise",
-   "Ranged (and Trapper, Rogue)": "trophy ✚ Walker's breech",
+   "Ranged (and Trapper, Rogue)": "trophy ✚ Walker's breech, ✓ Wireless resupply",
    "Magic (and Healer)": "◇ mana implants (magic-by-act 8)",
    "Summoning (and Bard)": "◇ Starling"
   },
@@ -2364,7 +2364,7 @@
     {
      "from": "minecraft:workshop",
      "via": "gate",
-     "what": "a bed and a banner in the grid",
+     "what": "one plain bed and one banner at the crafting stump",
      "known": true,
      "optional": false
     }
@@ -2531,6 +2531,67 @@
    ]
   },
   {
+   "id": "burnt:salvage",
+   "family": "weathering",
+   "mod": "burnt",
+   "modName": "Burnt",
+   "name": "Wood after a fire",
+   "pillar": "build",
+   "act": 0,
+   "role": "Fire leaves usable wood. Shape the pieces at a stump or refire them in a kiln for a relightable surface.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "exile_core:fire",
+     "via": "hook",
+     "what": "ignition and wildfire",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "burnt_dt:branches",
+     "via": "material",
+     "what": "logs from burnt branches",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": [
+    {
+     "to": "immersive_weathering:fire_marks",
+     "via": "material",
+     "what": "a second firing for a relightable finish"
+    }
+   ]
+  },
+  {
+   "id": "burnt_dt:branches",
+   "family": "weathering",
+   "mod": "burnt_dt",
+   "modName": "Burnt Dynamic Trees",
+   "name": "Fire and forest recovery",
+   "pillar": "survive",
+   "act": 0,
+   "role": "Carry branch thickness into salvage and return burnt ground to the forest.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "exile_core:fire",
+     "via": "hook",
+     "what": "heat on live branches",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": [
+    {
+     "to": "burnt:salvage",
+     "via": "material",
+     "what": "logs from burnt branches"
+    }
+   ]
+  },
+  {
    "id": "butterflies:bugs",
    "family": "nature",
    "mod": "butterflies",
@@ -2558,7 +2619,7 @@
     {
      "from": "exile_core:skills",
      "via": "gate",
-     "what": "Farming",
+     "what": "Foraging",
      "known": true,
      "optional": false
     }
@@ -2619,10 +2680,10 @@
    "family": "decor",
    "mod": "chalk",
    "modName": "Chalk",
-   "name": "Chalk marks on any face",
+   "name": "Chalk marks and blackboard drawings",
    "pillar": "explore",
    "act": 0,
-   "role": "Arrows, symbols and glowing marks drawn on any block face: the way friends mark mines, routes and warnings for each other, made from the soft stone of the first act.",
+   "role": "Use arrows, symbols and glowing marks to share directions. On a blackboard the stick or selected box colour draws a pixel.",
    "gap": "",
    "takes": [
     {
@@ -2635,12 +2696,18 @@
     {
      "from": "minecraft:workshop",
      "via": "gate",
-     "what": "the stick and the box in the grid",
+     "what": "the stick and the box at the crafting stump",
      "known": true,
      "optional": false
     }
    ],
-   "feeds": []
+   "feeds": [
+    {
+     "to": "supplementaries:surfaces",
+     "via": "material",
+     "what": "the same chalk stick draws on boards and walls"
+    }
+   ]
   },
   {
    "id": "chemlib:elements",
@@ -3614,7 +3681,7 @@
     {
      "to": "create_mechanical_extruder:extruder",
      "via": "part",
-     "what": "an andesite casing and shaft (brass casing for the brass extruder)"
+     "what": "an andesite casing and shaft for the basic extruder. The brass upgrade takes the original machine and a brass casing"
     },
     {
      "to": "schematicenergistics:cannon_interface",
@@ -4684,6 +4751,11 @@
      "to": "exile_core:food",
      "via": "material",
      "what": "its bratwurst links, raw, smoked and in a hot dog (the pack's one sausage link)"
+    },
+    {
+     "to": "immersive_weathering:aging",
+     "via": "hook",
+     "what": "native corrugated oxidation and waxing also govern damp-room ageing"
     }
    ]
   },
@@ -5209,7 +5281,7 @@
     {
      "from": "exile_core:alchemy",
      "via": "hook",
-     "what": "draughts and flasks treat sickness and change what the body can do",
+     "what": "field herbs ease infection, food poisoning and lung sickness. Fever tonic cures infection and pauses wound buildup. Other draughts and flasks treat sickness and change what the body can do",
      "known": true,
      "optional": false
     },
@@ -5430,7 +5502,7 @@
     {
      "to": "create_diamond_factory:diamonds",
      "via": "gate",
-     "what": "a renewable diamond waits for Act 7"
+     "what": "an Act 6 diamond and Act 7 nickel start the line"
     },
     {
      "to": "create_mechanical_extruder:extruder",
@@ -5522,7 +5594,7 @@
     {
      "to": "alloyed:alloys",
      "via": "power",
-     "what": "Hot heat for bronze, Blazing for steel, under the mixer"
+     "what": "Heat the mixer for bronze. Superheat remelts refined steel."
     },
     {
      "to": "minecraft:workshop",
@@ -5550,9 +5622,19 @@
      "what": "burns from the one fuel table"
     },
     {
+     "to": "burnt:salvage",
+     "via": "hook",
+     "what": "ignition and wildfire"
+    },
+    {
+     "to": "burnt_dt:branches",
+     "via": "hook",
+     "what": "heat on live branches"
+    },
+    {
      "to": "immersive_weathering:fire_marks",
      "via": "hook",
-     "what": "fires and wildfire char wood and lay soot"
+     "what": "fires lay soot"
     }
    ]
   },
@@ -6590,12 +6672,12 @@
     {
      "to": "animal_feeding_trough:trough",
      "via": "gate",
-     "what": "Farming"
+     "what": "Husbandry 10"
     },
     {
      "to": "betterfishtanks:tanks",
      "via": "gate",
-     "what": "Fishing 22"
+     "what": "Fishing 10"
     },
     {
      "to": "tide:fishing",
@@ -6930,7 +7012,7 @@
     {
      "to": "mysticalagradditions:insanium",
      "via": "gate",
-     "what": "Farming 65"
+     "what": "Farming 75"
     },
     {
      "to": "dynamictrees:trees",
@@ -6950,7 +7032,7 @@
     {
      "to": "butterflies:bugs",
      "via": "gate",
-     "what": "Farming"
+     "what": "Foraging"
     },
     {
      "to": "mysticalagriculture:resource_crops",
@@ -7638,12 +7720,12 @@
     {
      "to": "apothic_enchanting:enchanting",
      "via": "gate",
-     "what": "table at the arcana bench, shelves at the carpentry bench"
+     "what": "lapis on the Arcana bench, shelves at the carpentry bench"
     },
     {
      "to": "creategoggles:goggles",
      "via": "gate",
-     "what": "the engineering bench"
+     "what": "Engineering 10 for the goggles, then the Tinkers worktable"
     },
     {
      "to": "firstaid:limbs",
@@ -7818,7 +7900,7 @@
     {
      "to": "supplementaries:surfaces",
      "via": "gate",
-     "what": "the carpentry bench and the masonry table"
+     "what": "the crafting stump for boards and pedestals"
     },
     {
      "to": "supplementaries:flax_and_rope",
@@ -10176,7 +10258,7 @@
    "pillar": "build",
    "act": 0,
    "role": "Damp rooms grow moss on masonry, rust iron and age thatch. Outdoors, water and moss drive weathering. Heat cracks bricks. Each change uses an existing matching block.",
-   "gap": "issue draft: copy block properties in target_self growths (slabs, stairs, walls, pillars); and #510 for rain-driven rust",
+   "gap": "",
    "takes": [
     {
      "from": "minecraft:terrain",
@@ -10216,7 +10298,14 @@
     {
      "from": "quark:building_blocks",
      "via": "place",
-     "what": "Quark's mossy and rusty blocks",
+     "what": "Quark's mossy blocks and water-aged plates",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "dustydecorations:props",
+     "via": "hook",
+     "what": "native corrugated oxidation and waxing also govern damp-room ageing",
      "known": true,
      "optional": false
     },
@@ -10294,13 +10383,20 @@
    "name": "Charred wood and soot",
    "pillar": "survive",
    "act": 0,
-   "role": "Fire leaves marks: wood it touches chars, chimneys and fires coat nearby walls in soot, and scraping soot off is a lung-sickness exposure.",
+   "role": "Kiln-fired charred wood can smolder. Fires coat nearby walls in soot. Scraping soot exposes the lungs.",
    "gap": "",
    "takes": [
     {
      "from": "exile_core:fire",
      "via": "hook",
-     "what": "fires and wildfire char wood and lay soot",
+     "what": "fires lay soot",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "burnt:salvage",
+     "via": "material",
+     "what": "a second firing for a relightable finish",
      "known": true,
      "optional": false
     }
@@ -10683,7 +10779,7 @@
     {
      "from": "minecraft:workshop",
      "via": "gate",
-     "what": "planks, sticks and smooth stone in the grid",
+     "what": "planks, sticks and smooth stone at the crafting stump",
      "known": true,
      "optional": false
     },
@@ -12190,7 +12286,7 @@
     {
      "to": "create_enchantment_industry:resonance",
      "via": "material",
-     "what": "amethyst and lapis in the interim recipe"
+     "what": "amethyst, lapis and 250 mB water for 100 mB Liquid Resonance"
     },
     {
      "to": "chemlib:elements",
@@ -12627,7 +12723,7 @@
     {
      "to": "mannequins:mannequins",
      "via": "gate",
-     "what": "planks, sticks and smooth stone in the grid"
+     "what": "planks, sticks and smooth stone at the crafting stump"
     },
     {
      "to": "fairylights:strings",
@@ -12637,12 +12733,12 @@
     {
      "to": "chalk:marks",
      "via": "gate",
-     "what": "the stick and the box in the grid"
+     "what": "the stick and the box at the crafting stump"
     },
     {
      "to": "bedspreads:bedspreads",
      "via": "gate",
-     "what": "a bed and a banner in the grid"
+     "what": "one plain bed and one banner at the crafting stump"
     },
     {
      "to": "farmersdelight:kitchen",
@@ -13274,7 +13370,7 @@
     {
      "to": "immersive_weathering:aging",
      "via": "place",
-     "what": "Quark's mossy and rusty blocks"
+     "what": "Quark's mossy blocks and water-aged plates"
     }
    ]
   },
@@ -14010,10 +14106,10 @@
    "family": "quark",
    "mod": "supplementaries",
    "modName": "Supplementaries",
-   "name": "Notice board, blackboard, pedestal, way signs, hourglass, clock, wind vane",
+   "name": "Blackboard, pedestal, way signs, hourglass, clock, wind vane",
    "pillar": "settle",
    "act": 0,
-   "role": "In-world surfaces instead of menus: the notice board for Commons jobs and deeds, pedestals and glass frames for shop displays, way signs for roads, the blackboard for tallies, and the hourglass, clock and wind vane that show time and wind.",
+   "role": "Read shop displays on pedestals and in glass frames. Follow way signs, keep tallies on a blackboard and read time and wind from instruments.",
    "gap": "",
    "takes": [
     {
@@ -14033,7 +14129,14 @@
     {
      "from": "exile_core:stations",
      "via": "gate",
-     "what": "the carpentry bench and the masonry table",
+     "what": "the crafting stump for boards and pedestals",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "chalk:marks",
+     "via": "material",
+     "what": "the same chalk stick draws on boards and walls",
      "known": true,
      "optional": false
     }
@@ -14973,7 +15076,7 @@
     {
      "from": "exile_core:skills",
      "via": "gate",
-     "what": "Farming",
+     "what": "Husbandry 10",
      "known": true,
      "optional": false
     }
@@ -15140,7 +15243,7 @@
    "name": "Artifacts",
    "pillar": "fight",
    "act": 1,
-   "role": "The accessory pool: about 45 worn trinkets, each with one verb, found in chests and mimics by act and combined at Exile Core's stations.",
+   "role": "Running Shoes help a sprint. Snowshoes support powder crossings. Bunny Hoppers raise takeoff, Bottled Gust adds a second jump and Steadfast Spikes grip ice.",
    "gap": "",
    "takes": [
     {
@@ -16230,7 +16333,7 @@
     {
      "to": "creategoggles:goggles",
      "via": "part",
-     "what": "Create's goggles and brass sheets"
+     "what": "one pair of Create goggles"
     },
     {
      "to": "create_sa:recipes",
@@ -16285,7 +16388,7 @@
     {
      "to": "create_enchantment_industry:resonance",
      "via": "gate",
-     "what": "the heated Create mixer recipe (interim source)"
+     "what": "a heated mixer for gems and water or berries"
     },
     {
      "to": "create_enchantment_industry:enchanting",
@@ -16320,12 +16423,12 @@
     {
      "to": "alloyed:alloys",
      "via": "gate",
-     "what": "the heated and superheated mechanical mixer is the station"
+     "what": "Mix bronze at the basin. Make new steel in a blast furnace or foundry."
     },
     {
      "to": "create_diamond_factory:diamonds",
      "via": "gate",
-     "what": "each step is a different Create machine"
+     "what": "drain, spout, crushing wheels, sandpaper and a superheated mixer"
     },
     {
      "to": "complicated_bees:apiary",
@@ -16783,7 +16886,7 @@
     {
      "to": "light_bulb_addon_create_crafts_and__addions:fittings",
      "via": "part",
-     "what": "gold and electrum wire in fuses and breakers"
+     "what": "copper wire and spools in fuses and breakers"
     },
     {
      "to": "exile_core:wiring",
@@ -16968,40 +17071,6 @@
      "to": "create:palette",
      "via": "part",
      "what": "dyed cardboard and stained framed glass wash back to Create's plain ones"
-    }
-   ]
-  },
-  {
-   "id": "creategoggles:goggles",
-   "family": "gear",
-   "mod": "creategoggles",
-   "modName": "Create Goggles",
-   "name": "Goggle trim",
-   "pillar": "make",
-   "act": 1,
-   "role": "Create's goggles go onto any Tinkers helmet as a trim, so the kinetic readout rides on real armour instead of a separate helmet.",
-   "gap": "",
-   "takes": [
-    {
-     "from": "create:processing",
-     "via": "part",
-     "what": "Create's goggles and brass sheets",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "exile_core:stations",
-     "via": "gate",
-     "what": "the engineering bench",
-     "known": true,
-     "optional": false
-    }
-   ],
-   "feeds": [
-    {
-     "to": "tconstruct:modifiers",
-     "via": "material",
-     "what": "the goggle trim template, one of #minecraft:trim_templates for the trim modifier"
     }
    ]
   },
@@ -17818,7 +17887,7 @@
     {
      "to": "exile_core:body",
      "via": "hook",
-     "what": "draughts and flasks treat sickness and change what the body can do"
+     "what": "field herbs ease infection, food poisoning and lung sickness. Fever tonic cures infection and pauses wound buildup. Other draughts and flasks treat sickness and change what the body can do"
     },
     {
      "to": "exile_core:racks",
@@ -18381,7 +18450,7 @@
    "name": "Plate iron, cut iron and rust stages",
    "pillar": "build",
    "act": 1,
-   "role": "The pack's one rusting iron decor: plate iron and cut iron, and vanilla iron doors, bars and trapdoors, rust beside water; tallow or honeycomb waxes them, steel wool scrapes them back.",
+   "role": "Plate iron, cut iron, doors, bars and trapdoors rust beside water. Wax with tallow or honeycomb. Scrub with steel wool.",
    "gap": "",
    "takes": [
     {
@@ -18834,7 +18903,7 @@
    "name": "The cave larder",
    "pillar": "survive",
    "act": 1,
-   "role": "Cooking what caves give: cave carrots (wild from Act 0), arthropods, bat wings, spider legs and silverfish eggs become soups, sandwiches and skewers at the Act 1 kitchen. Its copper pot and cups are cut for Farmer's Delight's pot and bowls.",
+   "role": "Roast wild cave carrots at a fire. Simmer arthropods and eggs in the kitchen pot or pack a cooked insect sandwich or wrap. The two breads share variety credit.",
    "gap": "",
    "takes": [
     {
@@ -19165,7 +19234,7 @@
     {
      "to": "light_bulb_addon_create_crafts_and__addions:fittings",
      "via": "material",
-     "what": "graphite contacts in the 63 to 250 A fuses"
+     "what": "graphite contacts in the 1.26 to 5 MW fuses"
     },
     {
      "to": "oritech:machines",
@@ -19648,8 +19717,8 @@
     },
     {
      "from": "creategoggles:goggles",
-     "via": "material",
-     "what": "the goggle trim template, one of #minecraft:trim_templates for the trim modifier",
+     "via": "hook",
+     "what": "a slotless goggle fitting that leaves the helmet trim free",
      "known": true,
      "optional": false
     },
@@ -19850,7 +19919,7 @@
    "name": "Terraria's accessories (the 24 with a verb of their own)",
    "pillar": "fight",
    "act": 1,
-   "role": "Joins the accessory pool with worn verbs Artifacts lacks (gravity flip, aggro draw and shed, werewolf and merfolk forms, ore and critter readouts); its stat-only and duplicate pieces are cut or merged into Artifacts' (#1298).",
+   "role": "Reverse gravity, draw or shed enemy attention, detect ore and creatures, or wear a night or water charm. Skates speed travel on ice. A horseshoe prevents fall damage.",
    "gap": "",
    "takes": [
     {
@@ -20211,7 +20280,7 @@
    "name": "Cave cuisine from Alex's Caves",
    "pillar": "survive",
    "act": 2,
-   "role": "The underground kitchen: each dish opens with its cave (Primordial 2 to Toxic 8), so a meal tells you how deep you have been.",
+   "role": "From Primordial to Toxic, one pot takes local ingredients. Both Primordial roasts share variety credit. Cooked gloom cuts and vesper strips share the Forlorn confit.",
    "gap": "",
    "takes": [
     {
@@ -20383,7 +20452,7 @@
    "name": "Fish tanks",
    "pillar": "settle",
    "act": 2,
-   "role": "A living tank: water or lava, decor, and fish that breed when fed and lay eggs to open for sea things. The terrarium's next size after the jar.",
+   "role": "Keep live catches in a decorated tank. Feed the fish and open their eggs at the aquarist table for supplies. The terrarium's next size after the jar.",
    "gap": "",
    "takes": [
     {
@@ -20417,7 +20486,7 @@
     {
      "from": "exile_core:skills",
      "via": "gate",
-     "what": "Fishing 22",
+     "what": "Fishing 10",
      "known": true,
      "optional": false
     },
@@ -20635,6 +20704,40 @@
      "to": "create:processing",
      "via": "material",
      "what": "generated cobblestone for crushing into gravel and sand (Act 2; hand-quarried cobble before it)"
+    }
+   ]
+  },
+  {
+   "id": "creategoggles:goggles",
+   "family": "gear",
+   "mod": "creategoggles",
+   "modName": "Create Goggles",
+   "name": "Goggle fitting",
+   "pillar": "make",
+   "act": 2,
+   "role": "Fit a pair of Create goggles to a Tinkers helmet at the worktable. Machine readouts and a gold inlay work together.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "create:processing",
+     "via": "part",
+     "what": "one pair of Create goggles",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:stations",
+     "via": "gate",
+     "what": "Engineering 10 for the goggles, then the Tinkers worktable",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": [
+    {
+     "to": "tconstruct:modifiers",
+     "via": "hook",
+     "what": "a slotless goggle fitting that leaves the helmet trim free"
     }
    ]
   },
@@ -21706,14 +21809,14 @@
     {
      "from": "exile_core:fire",
      "via": "power",
-     "what": "Hot heat for bronze, Blazing for steel, under the mixer",
+     "what": "Heat the mixer for bronze. Superheat remelts refined steel.",
      "known": true,
      "optional": false
     },
     {
      "from": "create:processing",
      "via": "gate",
-     "what": "the heated and superheated mechanical mixer is the station",
+     "what": "Mix bronze at the basin. Make new steel in a blast furnace or foundry.",
      "known": true,
      "optional": false
     },
@@ -21775,7 +21878,7 @@
     {
      "to": "light_bulb_addon_create_crafts_and__addions:high_voltage",
      "via": "material",
-     "what": "steel in pylons and transformers"
+     "what": "steel in pylon arms and feet"
     },
     {
      "to": "createdieselgenerators:burner",
@@ -21899,16 +22002,16 @@
    "family": "gear",
    "mod": "apothic_enchanting",
    "modName": "Apothic Enchanting",
-   "name": "Enchanting table, shelves and library",
+   "name": "Arcana bench, shelves and library",
    "pillar": "magic",
    "act": 3,
-   "role": "The one enchanting table, built from amethyst and bronze; shelves of each act's materials raise its power, and what it enchants becomes a Tinkers modifier.",
+   "role": "Use lapis on the Arcana bench to enchant. Shelves around it raise its power. Spend Resonance and train Enchanting. Take enchanted books to the Tinkers worktable for modifiers.",
    "gap": "",
    "takes": [
     {
      "from": "exile_core:stations",
      "via": "gate",
-     "what": "table at the arcana bench, shelves at the carpentry bench",
+     "what": "lapis on the Arcana bench, shelves at the carpentry bench",
      "known": true,
      "optional": false
     },
@@ -23168,13 +23271,13 @@
    "name": "Liquid Resonance and the mechanical grindstone",
    "pillar": "magic",
    "act": 3,
-   "role": "The one Resonance fluid in the world (CEI's experience fluid, renamed): Create pipes, pumps and spouts move it, and the grindstone disenchants gear back into it; today it comes from an interim amethyst-and-lapis mixer recipe until Resonium refining makes it.",
+   "role": "Heat amethyst, lapis and water or four Resonance Berries in a mixer. Pipe Liquid Resonance to the spout. The grindstone recovers it from gear. Act 7 adds a centrifuge route.",
    "gap": "",
    "takes": [
     {
      "from": "create:processing",
      "via": "gate",
-     "what": "the heated Create mixer recipe (interim source)",
+     "what": "a heated mixer for gems and water or berries",
      "known": true,
      "optional": false
     },
@@ -23188,7 +23291,7 @@
     {
      "from": "minecraft:terrain",
      "via": "material",
-     "what": "amethyst and lapis in the interim recipe",
+     "what": "amethyst, lapis and 250 mB water for 100 mB Liquid Resonance",
      "known": true,
      "optional": false
     }
@@ -23219,7 +23322,7 @@
    "name": "Hypertubes: riding powered tubes",
    "pillar": "move",
    "act": 3,
-   "role": "Players and mobs ride a powered glass tube between entrances across a base: the short-range people mover; trains stay the long haul.",
+   "role": "Powered tubes carry passengers across a base. The entrance and boosters share a limit set by a powered train's curve speed.",
    "gap": "",
    "takes": [
     {
@@ -23251,10 +23354,10 @@
    "family": "create-power",
    "mod": "createaddition",
    "modName": "Create Crafts & Additions",
-   "name": "First electricity: alternator, electric motor, connectors and spools, accumulator, capacitor, tesla coil",
+   "name": "First electricity: alternator, electric motor, machine spools, accumulator, capacitor, tesla coil",
    "pillar": "power",
    "act": 3,
-   "role": "The pack's first FE (Act 3): the alternator turns rotation into FE and the motor turns it back at a 25% round-trip loss, carried on overhead wire, stored in accumulators and spent by the tesla coil charger.",
+   "role": "Use an alternator to power overhead lines, accumulators and the Tesla coil. At 256 RPM a motor draws 192 kW and an alternator returns 144 kW. The motor draws at least 16 kW while turning.",
    "gap": "",
    "takes": [
     {
@@ -24152,7 +24255,7 @@
    "name": "Overhead wire",
    "pillar": "power",
    "act": 3,
-   "role": "Coils, connectors and transformers carry power between buildings (LV Act 3, MV 4, HV 5) on treated-wood or steel posts; wires inside buildings stay Create's.",
+   "role": "Use coils and connectors between buildings. Match the wire tier at each end and use transformers between tiers. LV opens in Act 3, MV in Act 4 and HV in Act 5. Use Core energy wires indoors.",
    "gap": "",
    "takes": [
     {
@@ -24214,7 +24317,7 @@
    "name": "Fuses, breakers, fuse box, switches, sockets, meters, electric lamps, electric fence",
    "pillar": "power",
    "act": 3,
-   "role": "What hangs on the FE line: fuses and breakers that trip when a wire is overloaded, switches, sockets and meters in watts, and the electric lamps and fence that spend the power.",
+   "role": "Read the meter in watts. A Fuse Box protects individual circuits. Reduce demand and replace a blown fuse or reset a circuit breaker. Lamps and fences draw power.",
    "gap": "",
    "takes": [
     {
@@ -24234,7 +24337,7 @@
     {
      "from": "createaddition:rolling",
      "via": "part",
-     "what": "gold and electrum wire in fuses and breakers",
+     "what": "copper wire and spools in fuses and breakers",
      "known": true,
      "optional": false
     },
@@ -24255,7 +24358,7 @@
     {
      "from": "pantographsandwires:graphite",
      "via": "material",
-     "what": "graphite contacts in the 63 to 250 A fuses",
+     "what": "graphite contacts in the 1.26 to 5 MW fuses",
      "known": true,
      "optional": false
     }
@@ -25221,7 +25324,7 @@
    "name": "Blaze Enchanter, Blaze Forger and the Apotheosis machines",
    "pillar": "make",
    "act": 4,
-   "role": "Automates by-hand enchanting and affixing with Create: the Blaze Enchanter runs Apothic Enchanting from a spouted template, the gem cutter and affix augmentor run Apotheosis, the infuser and brass bookshelf top the shelves; a faster machine for the same recipes (rule 1).",
+   "role": "The Blaze Enchanter writes a template with Liquid Resonance. The Blaze Forger applies it. The gem cutter and affix augmentor handle Apotheosis gear. Skill experience stays with the player.",
    "gap": "",
    "takes": [
     {
@@ -25319,7 +25422,7 @@
    "name": "Robo bees, bee and drone ports, mobile packager, portable stock ticker",
    "pillar": "store",
    "act": 4,
-   "role": "Local delivery: robo bees fly packages up to 256 blocks between ports, and the portable stock ticker orders from the base on the move; trains stay the long haul.",
+   "role": "Order on the move with a portable stock ticker. A Robo Bee Port sends packages to ports or players within 256 blocks at dispatch. Take a train for longer hauls.",
    "gap": "",
    "takes": [
     {
@@ -25692,10 +25795,10 @@
    "family": "create-power",
    "mod": "light_bulb_addon_create_crafts_and__addions",
    "modName": "Create: Advanced Electricity",
-   "name": "High voltage: steel pylons, transformers, HV battery",
+   "name": "Steel pylons and medium-voltage connectors",
    "pillar": "power",
    "act": 4,
-   "role": "A new place at Act 4: steel pylons carry 128-block spans through transformers (2% loss), so power reaches a second base.",
+   "role": "Build a steel pylon with an MV connector. Use Immersive Engineering transformers for changes in voltage. The Transformer Housing is decorative.",
    "gap": "",
    "takes": [
     {
@@ -25708,7 +25811,7 @@
     {
      "from": "alloyed:alloys",
      "via": "material",
-     "what": "steel in pylons and transformers",
+     "what": "steel in pylon arms and feet",
      "known": true,
      "optional": false
     },
@@ -27083,7 +27186,7 @@
    "name": "Timetables, route search and passenger displays",
    "pillar": "move",
    "act": 5,
-   "role": "Timetables, route search and passenger displays for the rail network, read in the world on a navigator and train displays.",
+   "role": "A station's departure board shows the next service. Use the Navigator to find transfers and the Ledger to read the map.",
    "gap": "",
    "takes": [
     {
@@ -28793,7 +28896,7 @@
    "name": "Synthetic diamond",
    "pillar": "make",
    "act": 7,
-   "role": "Turns ice into diamond through a chain of Create machines (fill, blast, sand, crush, superheated mix) on a nickel base: the Act 7 renewable diamond.",
+   "role": "Fill nickel blanks with ice fluid. Blast and polish some, crush others. Superheat with a diamond. Reuse one diamond and both freeze ingots.",
    "gap": "",
    "takes": [
     {
@@ -28806,14 +28909,14 @@
     {
      "from": "create:processing",
      "via": "gate",
-     "what": "each step is a different Create machine",
+     "what": "drain, spout, crushing wheels, sandpaper and a superheated mixer",
      "known": true,
      "optional": false
     },
     {
      "from": "exile_core:finite",
      "via": "gate",
-     "what": "a renewable diamond waits for Act 7",
+     "what": "an Act 6 diamond and Act 7 nickel start the line",
      "known": true,
      "optional": false
     }
@@ -28834,13 +28937,13 @@
    "name": "Mechanical and brass extruders",
    "pillar": "make",
    "act": 7,
-   "role": "Endless stone of every kind (Create's ore stones, deepslate, obsidian, later end stone) from fluids meeting in a rotating extruder: the bulk rock source once the world may be infinite.",
+   "role": "The basic extruder makes bulk stone. Upgrade it with brass for larger batches. Both End Stone recipes require the End. Create ore stones stay finite.",
    "gap": "",
    "takes": [
     {
      "from": "create:kinetics",
      "via": "part",
-     "what": "an andesite casing and shaft (brass casing for the brass extruder)",
+     "what": "an andesite casing and shaft for the basic extruder. The brass upgrade takes the original machine and a brass casing",
      "known": true,
      "optional": false
     },
@@ -29444,6 +29547,27 @@
    "feeds": []
   },
   {
+   "id": "mysticalagradditions:paxels",
+   "family": "nature",
+   "mod": "mysticalagradditions",
+   "modName": "Mystical Agradditions",
+   "name": "Grist paxels",
+   "pillar": "make",
+   "act": 7,
+   "role": "Combine a pickaxe, axe and shovel in one slot using three blocks of grist. Repair it with matching grist.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "mysticalagriculture:resource_crops",
+     "via": "material",
+     "what": "three grist blocks of the same grade",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
+  },
+  {
    "id": "mysticalagriculture:resource_crops",
    "family": "nature",
    "mod": "mysticalagriculture",
@@ -29508,6 +29632,11 @@
      "to": "tconstruct:smeltery",
      "via": "part",
      "what": "cobalt, rose gold, amethyst bronze and the Nether alloys grow as resource crops (Acts 7-8)"
+    },
+    {
+     "to": "mysticalagradditions:paxels",
+     "via": "material",
+     "what": "three grist blocks of the same grade"
     },
     {
      "to": "mysticalagradditions:insanium",
@@ -30032,7 +30161,7 @@
    "name": "Pantographs, tensioning devices, wire coils",
    "pillar": "power",
    "act": 7,
-   "role": "Electric trains: a pantograph draws FE from wire strung between masts, the train's overhead form of the Act 7 FE network.",
+   "role": "Powered catenary replaces a train fuel tick with 25 FE drawn beside a tensioning device on that span.",
    "gap": "",
    "takes": [
     {
@@ -31525,41 +31654,6 @@
    "feeds": []
   },
   {
-   "id": "mysticalagradditions:insanium",
-   "family": "nature",
-   "mod": "mysticalagradditions",
-   "modName": "Mystical Agradditions",
-   "name": "Insanium and the boss seeds",
-   "pillar": "make",
-   "act": 9,
-   "role": "A sixth grist above pure grist that grows the boss materials (Nether Stars, Dragon Eggs, Gaia Spirits), plus one paxel per grist.",
-   "gap": "",
-   "takes": [
-    {
-     "from": "mysticalagriculture:resource_crops",
-     "via": "host",
-     "what": "the infusion altar, grist and farmland",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "oritech:machines",
-     "via": "material",
-     "what": "a Prometheum ingot per Insanium",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Farming 65",
-     "known": true,
-     "optional": false
-    }
-   ],
-   "feeds": []
-  },
-  {
    "id": "oritech:deep_drill",
    "family": "late-tech",
    "mod": "oritech",
@@ -31938,6 +32032,41 @@
      "what": "the four Reach keys"
     }
    ]
+  },
+  {
+   "id": "mysticalagradditions:insanium",
+   "family": "nature",
+   "mod": "mysticalagradditions",
+   "modName": "Mystical Agradditions",
+   "name": "Insanium and the boss seeds",
+   "pillar": "make",
+   "act": 10,
+   "role": "Use Insanium to grow titanium, tungsten and Prometheum, or raise Nether Stars, dragon eggs and Gaia spirits on their cruxes.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "mysticalagriculture:resource_crops",
+     "via": "host",
+     "what": "the infusion altar, grist and farmland",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "oritech:machines",
+     "via": "material",
+     "what": "a Prometheum ingot per Insanium",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:skills",
+     "via": "gate",
+     "what": "Farming 75",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
   }
  ],
  "tiers": {
@@ -32322,7 +32451,7 @@
     "also": null
    },
    "5": {
-    "verb": "Pick the metal for the fight: cobalt heads strike light and fast on skyroot handles, manyullyn hits harder with each blow of a fight, knightmetal bites through armour, hepatizon plate hardens after each hit it takes, forgotten metal is at home in the Undergarden, fiery sets its targets alight, queen's slime regrows overslime from durability, dragon bone strikes dragons harder and dragon scale turns fire and magic aside, sea serpent scale plating breathes and swims in the deep, and the Mother's gloamroot pins what it strikes to the ground (Taproot). Netherite is an upgrade, never a tier.",
+    "verb": "Pick the metal for the fight: cobalt heads strike light and fast on skyroot handles, manyullyn hits harder with each blow of a fight, knightmetal bites through armour, hepatizon plate hardens after each hit it takes, forgotten metal is at home in the Undergarden, fiery sets its targets alight, queen's slime regrows overslime from durability, dragon bone strikes dragons harder and dragon scale turns fire and magic aside, sea serpent scale plating breathes and swims in the deep, and the Mother's gloamroot pins what it strikes to the ground (Taproot). A Warren chitin binding adds three melee damage against drowned, guardians, Deep Ones and the Hullbreaker. Netherite is an upgrade, never a tier.",
     "materials": [
      "cobalt",
      "manyullyn",
@@ -32337,7 +32466,8 @@
      "dragon bone",
      "dragon scale",
      "sea serpent scale",
-     "gloamroot"
+     "gloamroot",
+     "Warren chitin"
     ],
     "gate": "the Slag Regent (choke its flues) and the Gale Orrery (find the lee); Mowzie's, Twilight's, Goety's and Iron's bosses beside them; Smithing 30",
     "status": "built",
@@ -33546,7 +33676,7 @@
     "also": null
    },
    "9": {
-    "verb": "Reach your store from anywhere: Prometheum's quantum ring links networks across dimensions, wireless terminals carry the network, and spatial IO stores a room of the world.",
+    "verb": "Reach your store from anywhere: Prometheum's quantum ring links networks across dimensions, wireless terminals carry the network, and spatial IO stores a room of the world. A worn terminal refills empty ammo slots near a powered access point.",
     "materials": [
      "prometheum"
     ],
@@ -34111,31 +34241,31 @@
  },
  "stats": {
   "matrix": {
-   "subsystems": 540,
-   "links": 1847,
-   "mods": 271
+   "subsystems": 543,
+   "links": 1854,
+   "mods": 273
   },
   "ledger": {
-   "rows": 27315,
+   "rows": 27339,
    "byChange": {
-    "keep": 13952,
+    "keep": 13970,
     "loot": 525,
-    "cut": 5633,
-    "hide": 2652,
-    "merge": 1233,
+    "cut": 5636,
+    "hide": 2653,
+    "merge": 1235,
     "retag": 52,
     "recipe": 1956,
     "config": 100,
-    "gate": 923,
-    "hook": 90,
+    "gate": 924,
+    "hook": 89,
     "worldgen": 199
    },
    "byActChange": {
     "1": {
-     "keep": 2821,
-     "merge": 236,
+     "keep": 2816,
+     "merge": 238,
      "recipe": 442,
-     "hide": 460,
+     "hide": 459,
      "loot": 48,
      "cut": 20,
      "worldgen": 33,
@@ -34150,21 +34280,21 @@
      "keep": 1405,
      "hook": 7,
      "worldgen": 25,
-     "recipe": 134,
+     "recipe": 133,
      "cut": 10,
      "retag": 2,
      "config": 14,
      "gate": 67,
-     "hide": 75
+     "hide": 79
     },
     "4": {
      "loot": 140,
      "merge": 101,
-     "keep": 1172,
+     "keep": 1171,
      "recipe": 230,
      "worldgen": 17,
      "cut": 5,
-     "hide": 105,
+     "hide": 109,
      "gate": 122,
      "config": 14,
      "hook": 5,
@@ -34185,8 +34315,8 @@
     },
     "8": {
      "loot": 25,
-     "keep": 733,
-     "recipe": 86,
+     "keep": 715,
+     "recipe": 87,
      "gate": 160,
      "hide": 159,
      "worldgen": 17,
@@ -34197,25 +34327,26 @@
      "retag": 2
     },
     "cut": {
-     "cut": 5542
+     "cut": 5545,
+     "hide": 1
     },
     "0": {
-     "hide": 1166,
-     "keep": 4086,
+     "hide": 1158,
+     "keep": 4105,
      "merge": 477,
      "loot": 53,
      "cut": 26,
      "config": 31,
      "retag": 14,
-     "hook": 3,
      "recipe": 422,
      "gate": 8,
+     "hook": 2,
      "worldgen": 29
     },
     "3": {
-     "keep": 1352,
+     "keep": 1353,
      "merge": 72,
-     "recipe": 194,
+     "recipe": 193,
      "gate": 116,
      "hide": 248,
      "loot": 36,
@@ -34234,27 +34365,27 @@
      "worldgen": 7,
      "cut": 1,
      "hook": 5,
-     "hide": 19,
+     "hide": 20,
      "merge": 2,
      "config": 1
     },
     "7": {
-     "keep": 514,
+     "keep": 518,
      "loot": 36,
      "hide": 137,
-     "recipe": 137,
+     "recipe": 138,
      "worldgen": 5,
      "hook": 3,
-     "gate": 45,
+     "gate": 46,
      "config": 1,
      "cut": 5,
      "merge": 76,
      "retag": 4
     },
     "9": {
-     "keep": 310,
+     "keep": 319,
      "hook": 13,
-     "recipe": 84,
+     "recipe": 85,
      "hide": 78,
      "gate": 169,
      "config": 3,
@@ -34264,9 +34395,9 @@
      "cut": 5
     },
     "10": {
-     "keep": 152,
+     "keep": 161,
      "hook": 18,
-     "recipe": 60,
+     "recipe": 59,
      "hide": 21,
      "loot": 1,
      "gate": 59,
@@ -34353,8 +34484,8 @@
      "0": 8
     },
     "burnt": {
-     "0": 34,
-     "1": 6,
+     "0": 52,
+     "1": 3,
      "3": 1
     },
     "computers": {
@@ -34438,7 +34569,7 @@
     },
     "fauna": {
      "0": 312,
-     "1": 172,
+     "1": 171,
      "4": 24,
      "5": 55,
      "3": 171,
@@ -34483,13 +34614,13 @@
      "5": 6
     },
     "gear": {
-     "1": 324,
-     "0": 361,
-     "4": 167,
+     "1": 323,
+     "0": 353,
+     "4": 171,
      "8": 99,
      "6": 59,
      "5": 109,
-     "2": 107,
+     "2": 111,
      "3": 119,
      "10": 25,
      "7": 52,
@@ -34548,7 +34679,7 @@
      "10": 1
     },
     "late-tech": {
-     "7": 158,
+     "7": 159,
      "8": 234,
      "9": 218,
      "0": 1,
@@ -34558,11 +34689,11 @@
     },
     "letsdo": {
      "0": 1502,
-     "1": 405,
+     "1": 404,
      "4": 10,
      "3": 70,
      "2": 131,
-     "8": 2,
+     "8": 3,
      "6": 1
     },
     "lockpicking": {
@@ -34596,9 +34727,9 @@
      "0": 57,
      "3": 57,
      "9": 54,
-     "7": 65,
+     "7": 70,
      "8": 45,
-     "1": 184,
+     "1": 186,
      "5": 52,
      "2": 86,
      "4": 51,
@@ -34607,16 +34738,16 @@
     },
     "nature": {
      "0": 643,
-     "4": 79,
+     "4": 78,
      "1": 185,
-     "8": 226,
+     "8": 208,
      "2": 87,
      "3": 58,
      "7": 242,
      "5": 26,
      "6": 13,
-     "10": 21,
-     "9": 51
+     "10": 29,
+     "9": 61
     },
     "nether": {
      "4": 19,
@@ -34640,7 +34771,7 @@
      "8": 15,
      "4": 39,
      "3": 4,
-     "2": 10,
+     "2": 9,
      "5": 1
     },
     "seamless-ores": {
@@ -34701,7 +34832,7 @@
      "2": 3,
      "7": 6,
      "9": 4,
-     "6": 5
+     "6": 6
     },
     "vitae": {
      "5": 19,

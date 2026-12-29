@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "supplementaries:blackboard",
+      "required": false
+    },
+    {
+      "id": "exile_legends:notice_board",
+      "required": false
+    },
+    {
+      "id": "amendments:tool_hook",
+      "required": false
+    }
+  ]
+}

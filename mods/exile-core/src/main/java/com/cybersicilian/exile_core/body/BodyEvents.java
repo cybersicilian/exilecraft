@@ -28,6 +28,7 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import com.cybersicilian.exile_core.house.Sleep;
 import net.neoforged.neoforge.event.level.SleepFinishedTimeEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
@@ -74,13 +75,15 @@ public final class BodyEvents {
         if (!(event.getLevel() instanceof ServerLevel level)) return;
         for (ServerPlayer player : level.players()) {
             if (!player.isSleeping()) continue;
-            double home = ExileXp.of(player).homeScore();
+            // Room protection is local. The home score travels with the player and needs a separate bed check.
+            boolean atHome = player.getSleepingPos().filter(pos -> Sleep.sleptAtHome(player, pos)).isPresent();
+            double home = atHome ? ExileXp.of(player).homeScore() : 0;
             BodyHealth body = ExileBody.health(player);
             if (body != null) {
                 double healed = Treatments.bed(body, home, ExileBody.cfg());
                 if (healed > 0) ExileBody.backend.heal(player, BodyPart.TORSO, (float) healed);
             }
-            if (Treatments.goodHome(home, ExileBody.cfg())) ExileBody.cure(player, Sickness.Cure.GOOD_HOME_BED);
+            if (atHome && Treatments.goodHome(home, ExileBody.cfg())) ExileBody.cure(player, Sickness.Cure.GOOD_HOME_BED);
             if (RoomClimates.inRoom(level, player.blockPosition()) != null) {
                 ExileBody.cure(player, Sickness.Cure.SEALED_ROOM_BED);  // the bends sleep off in any sealed room (#1170)
             }

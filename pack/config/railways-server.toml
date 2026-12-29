@@ -5,3 +5,4 @@
 	# train's chests or barrels burns for its furnace time, which Exile Core sets from the fuel table; liquid fuel
 	# in fuel tanks reads railways_liquid_fuel data (hook: derive it from exile/fuels in MJ).
 	realisticTrains = true
+	realisticFuelTanks = true

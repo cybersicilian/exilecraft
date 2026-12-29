@@ -716,6 +716,7 @@ public final class SettlementData extends SavedData {
         });
         if (!haggles.isEmpty()) pt.put("haggles", haggles);
         if (p.employment != null) pt.put("employment", saveEmployment(p.employment));
+        else if (p.stationPaidThrough != Long.MIN_VALUE) pt.putLong("stationPaidThrough", p.stationPaidThrough);
         return pt;
     }
 
@@ -759,6 +760,7 @@ public final class SettlementData extends SavedData {
             p.haggles.put(UUID.fromString(k), m);
         }
         if (pt.contains("employment", Tag.TAG_COMPOUND)) p.employment = loadEmployment(pt.getCompound("employment"));
+        else if (pt.contains("stationPaidThrough", Tag.TAG_LONG)) p.stationPaidThrough = pt.getLong("stationPaidThrough");
         return p;
     }
 

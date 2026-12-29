@@ -3,6 +3,7 @@ package com.cybersicilian.exile.compat.monsterexpansion;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.adrenaline.Adrenaline;
 import com.cybersicilian.exile_core.api.MockPlayers;
+import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.stamina.Stamina;
 import com.cybersicilian.exile_core.skills.SkillsGameTest;
 import net.minecraft.core.BlockPos;
@@ -73,8 +74,12 @@ final class OneDodgeChecks {
                 float spent = before - Stamina.get(p);
                 helper.assertTrue(!paid.isCanceled(), "a rested Agility 1 player can roll");
                 helper.assertTrue(paid.exhaustion() == 0.0F, "the roll costs no food (" + paid.exhaustion() + ")");
-                helper.assertTrue(spent > 0.0F && spent <= Stamina.ROLL_COST + 1e-3F,
-                        "the roll costs up to " + Stamina.ROLL_COST + " stamina (spent " + spent + ")");
+                Stamina.refill(p);
+                float discount = (float) com.cybersicilian.exile_core.skills.ExileSkills.bonus(p, "dodging.stamina_dodge");
+                Stamina.spend(p, Stamina.ROLL_COST * (1 - discount));
+                float reference = before - Stamina.get(p);
+                helper.assertTrue(spent > 0.0F && Math.abs(spent - reference) < 1e-3F,
+                        "a base roll charges exactly one stamina debit (spent " + spent + ", expected " + reference + ")");
 
                 Stamina.spend(p, Stamina.max(p) * 10);
                 helper.assertTrue(Stamina.get(p) == 0.0F, "the bar is drained");
@@ -92,8 +97,17 @@ final class OneDodgeChecks {
         Zombie foe = helper.spawn(EntityType.ZOMBIE, new BlockPos(1, 2, 1));
         foe.setNoAi(true);
         SkillsGameTest.gains(helper, "od_evade", Skill.require("dodging"), 1, p -> {
+            var xp = ExileXp.of(p);
+            var dodging = Skill.require("dodging");
+            long before = xp.xp(dodging);
+            NeoForge.EVENT_BUS.post(new PlayerRollEvent.Evaded(p, helper.getLevel().damageSources().fall()));
+            helper.assertTrue(xp.xp(dodging) == before, "a landing does not train Dodging");
             RollEventsServer.startIframes(p, IFRAMES);
             p.hurt(helper.getLevel().damageSources().mobAttack(foe), 2.0F);
+            long paid = xp.xp(dodging);
+            helper.assertTrue(paid > before, "the first evasion paid");
+            NeoForge.EVENT_BUS.post(new PlayerRollEvent.Evaded(p, helper.getLevel().damageSources().mobAttack(foe)));
+            helper.assertTrue(xp.xp(dodging) == paid, "one dodge pays once");
         });
     }
 }

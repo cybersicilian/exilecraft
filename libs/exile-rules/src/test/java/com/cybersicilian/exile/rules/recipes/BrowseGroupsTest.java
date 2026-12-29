@@ -28,6 +28,18 @@ class BrowseGroupsTest {
         assertEquals(List.of("oak", "cupboard"), visible());
     }
 
+    @Test void switchingAfterALargePaletteReturnsTheRelocatedCover() {
+        for (int i = 0; i < 95; i++) rows.add("stone " + i, "stone", false);
+        rows.add("stairs", null, false);
+        rows.add("tank", "tank", true);
+        rows.add("vessel", "tank", false);
+        assertEquals(0, rows.toggleAndLocate(0));
+        assertEquals(2, rows.toggleAndLocate(97));
+        assertEquals(List.of("stone 0", "stairs", "tank", "tank", "vessel"), visible());
+        assertEquals(2, rows.toggleAndLocate(2));
+        assertEquals(List.of("stone 0", "stairs", "tank"), visible());
+    }
+
     @Test void secondGroupOpensByItsVisiblePosition() {
         for (String key : List.of("bench", "desk")) {
             rows.add("elm " + key, key, false);

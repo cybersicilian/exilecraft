@@ -1,0 +1,7 @@
+# Keep the motor load on both entrances and boosters.
+["Travel Settings"]
+speedMultiplier = 1.0
+
+["Stress Settings"]
+entranceStressImpact = 4.0
+acceleratorStressImpact = 4.0

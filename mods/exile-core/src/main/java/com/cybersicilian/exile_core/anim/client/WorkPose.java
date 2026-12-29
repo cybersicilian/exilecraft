@@ -28,14 +28,14 @@ public final class WorkPose {
      * it steps aside from a working player. Client thread only.
      */
     public static boolean playing(Entity entity) {
-        BeatsClient.Seen seen = BeatsClient.recent(entity.getId());
+        BeatsClient.Seen seen = BeatsClient.recent(entity);
         Clips.Clip clip = seen == null ? null : Clips.get(seen.verb().clip());
         return clip != null && time(clip, seen, entity.tickCount) >= 0;
     }
 
     /** Adds the entity's work clip, if one is playing, to the model's pose. Client render thread only. */
     public static void apply(HumanoidModel<?> model, LivingEntity entity, float ageInTicks) {
-        BeatsClient.Seen seen = BeatsClient.recent(entity.getId());
+        BeatsClient.Seen seen = BeatsClient.recent(entity);
         if (seen == null) return;
         Clips.Clip clip = Clips.get(seen.verb().clip());
         if (clip == null) return;
@@ -59,6 +59,7 @@ public final class WorkPose {
 
     /** Seconds into the clip at {@code ageInTicks}, or -1 when the beat has not landed or has played out. */
     private static float time(Clips.Clip clip, BeatsClient.Seen seen, float ageInTicks) {
+        if (ageInTicks == 0) return -1;  // first-person hand pass, including an entity's first tick
         float t = (ageInTicks - seen.at()) / 20f;
         return t < 0 || t > clip.length() ? -1 : t;
     }

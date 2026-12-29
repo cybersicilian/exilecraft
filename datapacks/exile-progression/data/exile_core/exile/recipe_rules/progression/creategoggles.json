@@ -4,6 +4,7 @@
     "creategoggles:chainmail_backtank",
     "creategoggles:crushing/*",
     "creategoggles:diamond_backtank",
+    "creategoggles:goggle_armor_trimming_c",
     "creategoggles:goggle_cardboard_helmet",
     "creategoggles:goggle_chainmail_helmet",
     "creategoggles:goggle_diamond_helmet",
@@ -20,6 +21,7 @@
     "creategoggles:leather_backtank",
     "creategoggles:modifier_remover",
     "creategoggles:module_goggle_unit",
-    "creategoggles:smithing_template_duplicate"
+    "creategoggles:smithing_template_duplicate",
+    "creategoggles:smithing_template_single"
   ]
 }

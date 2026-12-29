@@ -147,9 +147,10 @@
     "precision": "reading the figures on a card for an item you carry, once a kind a day"
   },
   "stations": {
+    "enchanting": "Arcana bench, Tinkers worktable",
     "cooking": "kitchen stations",
     "farming": "None",
-    "fermentation": "Keg"
+    "fermentation": "Keg and fermentation barrel"
   },
   "unlocks": {
     "agility": {"10": "hop fences and walls"},
@@ -170,7 +171,7 @@
     },
     "cooking": {"20": "ring 4 of the station grid", "45": "ring 5 of the station grid", "70": "ring 6 of the station grid"},
     "enchanting": {
-      "1": "enchant at the table",
+      "1": "use lapis on the Arcana bench to enchant",
       "45": "higher enchanting tiers",
       "60": "read an item's hidden enchantment affinities"
     },
@@ -213,11 +214,28 @@
     "engineering.spare_parts": "chance a craft at an engineering station returns one part"
   },
   "perks": {
+    "engineering.freewheel": "check whether a Freewheel Clutch is passing rotation",
+    "engineering.shear_pin": "check how much more load a running line can carry",
+    "enchanting.runesmith": "fuse a compatible enchantment onto enchanted gear once",
+    "enchanting.lift": "transfer a compatible enchantment one level lower",
+    "enchanting.reroll": "change enchantment offers once per item",
+    "enchanting.curse_forge": "raise an enchantment by one level in exchange for a curse",
+    "enchanting.break_curse": "remove all curses and lose one other enchantment if present",
+    "enchanting.hex_ward": "protect an item from curses",
+    "enchanting.grand_library": "inscribe the first compatible enchantment from your Catalogue",
+    "enchanting.catalogue": "record enchantments for the Grand Library",
+    "enchanting.bridgework": "cycle the trait on an enchanted item",
+    "enchanting.eterna_sense": "see how much enchanting power your shelves provide",
+    "enchanting.ring_test": "count compatible enchantments for an item",
+    "mining.survey_stakes": "mark a box and clear up to 16 blocks per swing",
+    "mining.vein_chaser": "follow the same vein across different kinds of rock",
+    "mining.lodestar": "a compass points toward nearby ore",
+    "mining.vein_map": "count nearby pieces of the same ore across host rocks",
     "forgery.trade_writ": "a forged toll writ passes a toll post in place of coin",
     "cybernetics.interface": "work a terminal or computer by touch, without a keyboard",
     "digging.clay_nose": "clay beds and dig sites glint within 16 blocks",
-    "enchanting.index": "a lectern linked to the enchanting library pulls any stored book by name",
-    "fishing.fish_traps": "passive traps, which slowly thin the local stock",
+    "enchanting.index": "retrieve the first stored enchanted book near a lectern",
+    "fishing.fish_traps": "fish with a stationary net from the same local stock",
     "gemcutting.fossil_hunter": "dig sites show on your vein sense, and brushing never cracks a find",
     "hunting.mount": "dress any game animal for the drop its trophy needs at the carpentry bench",
     "improvised_armour.spare_parts": "hits on junk armour shake loose iron, brick, or planks",

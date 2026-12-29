@@ -1,0 +1,10 @@
+{
+  "_comment": "Press plates. Make gears from four plates and a rod, or cast them. Drop hidden library shortcuts by recipe ID before result substitution.",
+  "remove": [
+    "electrodynamics:gear_steel",
+    "electrodynamics:gear_tin",
+    "electrodynamics:plate_bronze",
+    "electrodynamics:plate_copper",
+    "electrodynamics:plate_lead"
+  ]
+}

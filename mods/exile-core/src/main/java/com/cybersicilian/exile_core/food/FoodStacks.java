@@ -11,6 +11,7 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.Level;
 
 /**
@@ -52,7 +53,19 @@ public final class FoodStacks {
     /** Salt ({@code Pelts.SALTED}, from {@code SaltRecipe}) keeps a food this many times as long. */
     public static final double SALT_KEEPS = 3;
 
-    /** The shelf of this stack: its food's, lengthened when it is cured (the larder) or salted. */
+    /** Let's Do Smoker stamps a copy of the original stack. It does not change its food id. */
+    public static boolean smoked(ItemStack stack) {
+        CustomData data = stack.get(DataComponents.CUSTOM_DATA);
+        return data != null && data.contains("SmokerProcessed") && data.copyTag().getBoolean("SmokerProcessed");
+    }
+
+    public static boolean jerky(ItemStack stack) {
+        return stack.is(Spicing.SPICEABLE)
+                && com.cybersicilian.exile_core.skills.OddJobsWaveNinePerks.isPreserved(stack,
+                        com.cybersicilian.exile_core.skills.OddJobsWaveNinePerks.JERKY_KEY);
+    }
+
+    /** Each batch uses one treatment. Curing and pickling take precedence over smoke and salt. */
     public static Spoilage.Shelf shelf(ItemStack stack, Food f) {
         if (com.cybersicilian.exile_core.skills.FieldCraft.sealed(stack)) return Spoilage.Shelf.NEVER;
         Spoilage.Shelf s = shelf(f);
@@ -60,6 +73,7 @@ public final class FoodStacks {
             return com.cybersicilian.exile.rules.Curing.curedShelf(s, stack.has(com.cybersicilian.exile_core.hunt.pelt.Pelts.NITRE.get()));
         if (s.rots() && stack.has(com.cybersicilian.exile_core.food.pickle.PickleRegistry.PICKLED.get()))
             return com.cybersicilian.exile.rules.Pickling.pickledShelf(s);
+        if (s.rots() && smoked(stack)) return jerky(stack) ? s.times(5) : Spoilage.Preservation.SMOKED.apply(s);
         if (!s.rots() || !stack.has(com.cybersicilian.exile_core.hunt.pelt.Pelts.SALTED.get())) return s;
         return new Spoilage.Shelf(s.freshDays() * SALT_KEEPS, s.rotDays() * SALT_KEEPS, true);
     }
@@ -95,7 +109,7 @@ public final class FoodStacks {
                 continue;
             }
             if (!s.equals(s.withShelf(shelf))) {   // the food table or the pace changed under a reload
-                s = s.withShelf(shelf);
+                s = smoked(stack) ? s.afterSmoking(shelf, today) : s.withShelf(shelf);
                 stack.set(ExileFood.STAMP.get(), s);
             }
             if (s.stage(today) == Spoilage.Stage.ROTTEN) items.set(i, new ItemStack(ExileFood.ROT.get(), stack.getCount()));

@@ -57,4 +57,34 @@ public final class SourceJarChecks {
         expectTrue(face(helper, VESSEL) == null, "The creative Source jar has a fluid face");
         helper.succeed();
     }
+
+    /** Keep this separate from the Ars-only checks. The burner add-on is optional in development. */
+    public static void rejectedOffersCannotKeepABurnerFull(GameTestHelper h) {
+        var id = net.minecraft.resources.ResourceLocation.parse("createarscompact:sorcerer_blaze_burner");
+        var block = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getOptional(id).orElseThrow();
+        h.setBlock(VESSEL, block);
+        var burner = h.getBlockEntity(VESSEL);
+        // Only the installed pack has the implementation. Use its public tube and tank API.
+        try {
+            var add = burner.getClass().getMethod("addSourceTube");
+            for (int i = 0; i < 4; i++) h.assertTrue(Boolean.TRUE.equals(add.invoke(burner)), "tube " + i);
+            var tank = (com.hollingsworth.arsnouveau.api.source.ISourceCap)
+                    burner.getClass().getMethod("getSourceStorage").invoke(burner);
+            h.assertValueEqual(tank.getSourceCapacity(), 10000, "four-tube tank");
+            h.assertValueEqual(tank.receiveSource(9998, false), 9998, "initial charge");
+            h.assertValueEqual(tank.receiveSource(6, true), 2, "simulate top-up");
+            h.assertValueEqual(tank.receiveSource(6, false), 2, "partial top-up");
+            // A real transfer grants 40 ticks. The first six-unit charge follows 20 ticks later.
+            for (int tick = 10; tick <= 50; tick += 10) {
+                h.runAfterDelay(tick, () -> h.assertValueEqual(tank.receiveSource(6, false), 0, "full tank"));
+            }
+            h.runAfterDelay(65, () -> {
+                h.assertValueEqual(tank.getSource(), 9994, "empty offers renewed the grace period");
+                h.assertValueEqual(tank.receiveSource(6, false), 6, "refill after heating");
+                h.succeed();
+            });
+        } catch (ReflectiveOperationException e) {
+            h.fail("Sorcerer burner API changed: " + e);
+        }
+    }
 }

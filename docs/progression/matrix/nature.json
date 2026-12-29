@@ -5,13 +5,14 @@
     "mysticalagradditions": {
       "name": "Mystical Agradditions",
       "subsystems": {
-        "insanium": {"name": "Insanium and the boss seeds", "pillar": "make", "act": 9,
-          "role": "A sixth grist above pure grist that grows the boss materials (Nether Stars, Dragon Eggs, Gaia Spirits), plus one paxel per grist.",
+        "paxels": {"name": "Grist paxels", "pillar": "make", "act": 7, "role": "Combine a pickaxe, axe and shovel in one slot using three blocks of grist. Repair it with matching grist.", "leaf": "one tool for mining, digging and felling", "takes": [{"from": "mysticalagriculture:resource_crops", "via": "material", "what": "three grist blocks of the same grade"}]},
+        "insanium": {"name": "Insanium and the boss seeds", "pillar": "make", "act": 10,
+          "role": "Use Insanium to grow titanium, tungsten and Prometheum, or raise Nether Stars, dragon eggs and Gaia spirits on their cruxes.",
           "leaf": "boss materials without the fight, at the end of the ladder",
           "takes": [
             {"from": "mysticalagriculture:resource_crops", "via": "host", "what": "the infusion altar, grist and farmland"},
             {"from": "oritech:machines", "via": "material", "what": "a Prometheum ingot per Insanium"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Farming 65"}
+            {"from": "exile_core:skills", "via": "gate", "what": "Farming 75"}
           ]}
       }
     },
@@ -111,7 +112,7 @@
           "takes": [
             {"from": "terralith:biomes", "via": "place", "what": "species by biome"},
             {"from": "minecraft:structures", "via": "place", "what": "lepidopterist houses in villages"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Farming"}
+            {"from": "exile_core:skills", "via": "gate", "what": "Foraging"}
           ]}
       }
     },

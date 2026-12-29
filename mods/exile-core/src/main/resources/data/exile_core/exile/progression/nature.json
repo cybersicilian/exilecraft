@@ -1594,42 +1594,42 @@
       "id": "butterflies:butterfly_net",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
       "id": "butterflies:butterfly_net_admiral",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
       "id": "butterflies:butterfly_net_atlas",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
       "id": "butterflies:butterfly_net_bluemoon",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
       "id": "butterflies:butterfly_net_bluemoonmale",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
       "id": "butterflies:butterfly_net_buckeye",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
@@ -1641,448 +1641,441 @@
       "id": "butterflies:butterfly_net_cabbage",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
       "id": "butterflies:butterfly_net_carpet",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
       "id": "butterflies:butterfly_net_case-bearing-clothes",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
       "id": "butterflies:butterfly_net_chalkhill",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
       "id": "butterflies:butterfly_net_christmas",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
       "id": "butterflies:butterfly_net_clearwing-hummingbird",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
       "id": "butterflies:butterfly_net_clipper",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
       "id": "butterflies:butterfly_net_clipperblack",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
       "id": "butterflies:butterfly_net_clipperblue",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
       "id": "butterflies:butterfly_net_clipperbrown",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
       "id": "butterflies:butterfly_net_clippercyan",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
       "id": "butterflies:butterfly_net_clippergray",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
       "id": "butterflies:butterfly_net_clippergreen",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
       "id": "butterflies:butterfly_net_clipperlightgray",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
       "id": "butterflies:butterfly_net_clipperlime",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
       "id": "butterflies:butterfly_net_clippermagenta",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
       "id": "butterflies:butterfly_net_clipperorange",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
       "id": "butterflies:butterfly_net_clipperpink",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
       "id": "butterflies:butterfly_net_clipperpurple",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
       "id": "butterflies:butterfly_net_clipperred",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
       "id": "butterflies:butterfly_net_clipperwhite",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
       "id": "butterflies:butterfly_net_clipperyellow",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
       "id": "butterflies:butterfly_net_clothes",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
       "id": "butterflies:butterfly_net_codling",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
       "id": "butterflies:butterfly_net_commander",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
       "id": "butterflies:butterfly_net_common",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
       "id": "butterflies:butterfly_net_common-crow",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
       "id": "butterflies:butterfly_net_common-mime",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
       "id": "butterflies:butterfly_net_commonbirdwing",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
       "id": "butterflies:butterfly_net_commongrassyellow",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
       "id": "butterflies:butterfly_net_commongrassyellow-dry",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
       "id": "butterflies:butterfly_net_diamondback",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
       "id": "butterflies:butterfly_net_domestic_silk",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
       "id": "butterflies:butterfly_net_emperor",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
-    },
-    {
-      "id": "butterflies:butterfly_net_fireproof",
-      "act": 4,
-      "change": "keep",
-      "skill": "farming",
-      "level": 22
     },
     {
       "id": "butterflies:butterfly_net_forester",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
       "id": "butterflies:butterfly_net_glasswing",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
       "id": "butterflies:butterfly_net_green-skirt-baron",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
       "id": "butterflies:butterfly_net_hairstreak",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
       "id": "butterflies:butterfly_net_heath",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
       "id": "butterflies:butterfly_net_hummingbird",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
       "id": "butterflies:butterfly_net_ice",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
       "id": "butterflies:butterfly_net_indianmeal",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
       "id": "butterflies:butterfly_net_lava",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
       "id": "butterflies:butterfly_net_light",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
       "id": "butterflies:butterfly_net_longwing",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
       "id": "butterflies:butterfly_net_luna",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
       "id": "butterflies:butterfly_net_monarch",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
       "id": "butterflies:butterfly_net_morpho",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
       "id": "butterflies:butterfly_net_oak-silk",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
       "id": "butterflies:butterfly_net_obsidian",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
       "id": "butterflies:butterfly_net_orizaba",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
       "id": "butterflies:butterfly_net_peacemaker",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
       "id": "butterflies:butterfly_net_peacock",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
       "id": "butterflies:butterfly_net_peacock-pansy-aged",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
       "id": "butterflies:butterfly_net_peacock-pansy-dry",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
       "id": "butterflies:butterfly_net_peacock-pansy-wet",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
       "id": "butterflies:butterfly_net_peppered",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
       "id": "butterflies:butterfly_net_rainbow",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
       "id": "butterflies:butterfly_net_smile",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
       "id": "butterflies:butterfly_net_spongy",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
       "id": "butterflies:butterfly_net_spongymale",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
       "id": "butterflies:butterfly_net_swallowtail",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
       "id": "butterflies:butterfly_net_white-lined-sphinx",
       "act": 0,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 1
     },
     {
@@ -3721,483 +3714,483 @@
       "id": "butterflies:fireproof_butterfly_net",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_admiral",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_atlas",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_bluemoon",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_bluemoonmale",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_buckeye",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_cabbage",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_carpet",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_case-bearing-clothes",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_chalkhill",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_christmas",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_clearwing-hummingbird",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_clipper",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_clipperblack",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_clipperblue",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_clipperbrown",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_clippercyan",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_clippergray",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_clippergreen",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_clipperlightgray",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_clipperlime",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_clippermagenta",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_clipperorange",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_clipperpink",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_clipperpurple",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_clipperred",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_clipperwhite",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_clipperyellow",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_clothes",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_codling",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_commander",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_common",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_common-crow",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_common-mime",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_commonbirdwing",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_commongrassyellow",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_commongrassyellow-dry",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_diamondback",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_domestic_silk",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_emperor",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_forester",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_glasswing",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_green-skirt-baron",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_hairstreak",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_heath",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_hummingbird",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_ice",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_indianmeal",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_lava",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_light",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_longwing",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_luna",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_monarch",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_morpho",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_oak-silk",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_obsidian",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_orizaba",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_peacemaker",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_peacock",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_peacock-pansy-aged",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_peacock-pansy-dry",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_peacock-pansy-wet",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_peppered",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_rainbow",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_smile",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_spongy",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_spongymale",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_swallowtail",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
       "id": "butterflies:fireproof_butterfly_net_white-lined-sphinx",
       "act": 4,
       "change": "keep",
-      "skill": "farming",
+      "skill": "foraging",
       "level": 22
     },
     {
@@ -10420,7 +10413,7 @@
       "id": "exile_core:netted_critter",
       "act": 0,
       "change": "keep",
-      "skill": "exploration",
+      "skill": "foraging",
       "level": 1
     },
     {
@@ -16066,10 +16059,10 @@
     },
     {
       "id": "mysticalagradditions:supremium_paxel",
-      "act": 10,
+      "act": 9,
       "change": "recipe",
       "skill": "farming",
-      "level": 75
+      "level": 65
     },
     {
       "id": "mysticalagradditions:tertium_apple",
@@ -16127,10 +16120,10 @@
     },
     {
       "id": "mysticalagriculture:adamant_crop",
-      "act": 8,
+      "act": 9,
       "change": "keep",
       "skill": "farming",
-      "level": 60
+      "level": 65
     },
     {
       "id": "mysticalagriculture:adamant_essence",
@@ -16839,10 +16832,10 @@
     },
     {
       "id": "mysticalagriculture:chromatic_compound_crop",
-      "act": 8,
+      "act": 9,
       "change": "keep",
       "skill": "farming",
-      "level": 60
+      "level": 65
     },
     {
       "id": "mysticalagriculture:chromatic_compound_essence",
@@ -16881,10 +16874,10 @@
     },
     {
       "id": "mysticalagriculture:cinderslime_crop",
-      "act": 8,
+      "act": 9,
       "change": "keep",
       "skill": "farming",
-      "level": 60
+      "level": 65
     },
     {
       "id": "mysticalagriculture:cinderslime_essence",
@@ -17196,10 +17189,10 @@
     },
     {
       "id": "mysticalagriculture:diamond_crop",
-      "act": 8,
+      "act": 9,
       "change": "keep",
       "skill": "farming",
-      "level": 60
+      "level": 65
     },
     {
       "id": "mysticalagriculture:diamond_essence",
@@ -17284,10 +17277,10 @@
     },
     {
       "id": "mysticalagriculture:duratium_crop",
-      "act": 8,
+      "act": 9,
       "change": "keep",
       "skill": "farming",
-      "level": 60
+      "level": 65
     },
     {
       "id": "mysticalagriculture:duratium_essence",
@@ -17361,10 +17354,10 @@
     },
     {
       "id": "mysticalagriculture:echo_shard_crop",
-      "act": 8,
+      "act": 9,
       "change": "keep",
       "skill": "farming",
-      "level": 60
+      "level": 65
     },
     {
       "id": "mysticalagriculture:echo_shard_essence",
@@ -17487,10 +17480,10 @@
     },
     {
       "id": "mysticalagriculture:enderite_crop",
-      "act": 8,
+      "act": 9,
       "change": "keep",
       "skill": "farming",
-      "level": 60
+      "level": 65
     },
     {
       "id": "mysticalagriculture:enderite_essence",
@@ -17553,10 +17546,10 @@
     },
     {
       "id": "mysticalagriculture:energite_crop",
-      "act": 8,
+      "act": 9,
       "change": "keep",
       "skill": "farming",
-      "level": 60
+      "level": 65
     },
     {
       "id": "mysticalagriculture:energite_essence",
@@ -18063,10 +18056,10 @@
     },
     {
       "id": "mysticalagriculture:gravitite_crop",
-      "act": 8,
+      "act": 9,
       "change": "keep",
       "skill": "farming",
-      "level": 60
+      "level": 65
     },
     {
       "id": "mysticalagriculture:gravitite_essence",
@@ -18136,10 +18129,10 @@
     },
     {
       "id": "mysticalagriculture:hepatizon_crop",
-      "act": 8,
+      "act": 9,
       "change": "keep",
       "skill": "farming",
-      "level": 60
+      "level": 65
     },
     {
       "id": "mysticalagriculture:hepatizon_essence",
@@ -18949,10 +18942,10 @@
     },
     {
       "id": "mysticalagriculture:manyullyn_crop",
-      "act": 8,
+      "act": 9,
       "change": "keep",
       "skill": "farming",
-      "level": 60
+      "level": 65
     },
     {
       "id": "mysticalagriculture:manyullyn_essence",
@@ -19220,10 +19213,10 @@
     },
     {
       "id": "mysticalagriculture:netherite_crop",
-      "act": 8,
+      "act": 9,
       "change": "keep",
       "skill": "farming",
-      "level": 60
+      "level": 65
     },
     {
       "id": "mysticalagriculture:netherite_essence",
@@ -19459,10 +19452,10 @@
     },
     {
       "id": "mysticalagriculture:platinum_crop",
-      "act": 8,
+      "act": 9,
       "change": "keep",
       "skill": "farming",
-      "level": 60
+      "level": 65
     },
     {
       "id": "mysticalagriculture:platinum_essence",
@@ -19513,24 +19506,24 @@
     },
     {
       "id": "mysticalagriculture:prometheum_crop",
-      "act": 9,
+      "act": 10,
       "change": "keep",
       "skill": "farming",
-      "level": 65
+      "level": 75
     },
     {
       "id": "mysticalagriculture:prometheum_essence",
-      "act": 9,
+      "act": 10,
       "change": "keep",
       "skill": "farming",
-      "level": 65
+      "level": 75
     },
     {
       "id": "mysticalagriculture:prometheum_seeds",
-      "act": 9,
+      "act": 10,
       "change": "keep",
       "skill": "farming",
-      "level": 65
+      "level": 75
     },
     {
       "id": "mysticalagriculture:prosperity_block",
@@ -19823,10 +19816,10 @@
     },
     {
       "id": "mysticalagriculture:queens_slime_crop",
-      "act": 8,
+      "act": 9,
       "change": "keep",
       "skill": "farming",
-      "level": 60
+      "level": 65
     },
     {
       "id": "mysticalagriculture:queens_slime_essence",
@@ -19925,10 +19918,10 @@
     },
     {
       "id": "mysticalagriculture:refined_radiance_crop",
-      "act": 8,
+      "act": 9,
       "change": "keep",
       "skill": "farming",
-      "level": 60
+      "level": 65
     },
     {
       "id": "mysticalagriculture:refined_radiance_essence",
@@ -20185,10 +20178,10 @@
     },
     {
       "id": "mysticalagriculture:shadow_steel_crop",
-      "act": 8,
+      "act": 9,
       "change": "keep",
       "skill": "farming",
-      "level": 60
+      "level": 65
     },
     {
       "id": "mysticalagriculture:shadow_steel_essence",
@@ -20660,10 +20653,10 @@
     },
     {
       "id": "mysticalagriculture:starsteel_crop",
-      "act": 8,
+      "act": 9,
       "change": "keep",
       "skill": "farming",
-      "level": 60
+      "level": 65
     },
     {
       "id": "mysticalagriculture:starsteel_essence",
@@ -20977,10 +20970,10 @@
     },
     {
       "id": "mysticalagriculture:terrasteel_crop",
-      "act": 8,
+      "act": 9,
       "change": "keep",
       "skill": "farming",
-      "level": 60
+      "level": 65
     },
     {
       "id": "mysticalagriculture:terrasteel_essence",
@@ -21236,45 +21229,45 @@
     },
     {
       "id": "mysticalagriculture:titanium_crop",
-      "act": 9,
+      "act": 10,
       "change": "keep",
       "skill": "farming",
-      "level": 65
+      "level": 75
     },
     {
       "id": "mysticalagriculture:titanium_essence",
-      "act": 9,
+      "act": 10,
       "change": "keep",
       "skill": "farming",
-      "level": 65
+      "level": 75
     },
     {
       "id": "mysticalagriculture:titanium_seeds",
-      "act": 9,
+      "act": 10,
       "change": "keep",
       "skill": "farming",
-      "level": 65
+      "level": 75
     },
     {
       "id": "mysticalagriculture:tungsten_crop",
-      "act": 9,
+      "act": 10,
       "change": "keep",
       "skill": "farming",
-      "level": 65
+      "level": 75
     },
     {
       "id": "mysticalagriculture:tungsten_essence",
-      "act": 9,
+      "act": 10,
       "change": "keep",
       "skill": "farming",
-      "level": 65
+      "level": 75
     },
     {
       "id": "mysticalagriculture:tungsten_seeds",
-      "act": 9,
+      "act": 10,
       "change": "keep",
       "skill": "farming",
-      "level": 65
+      "level": 75
     },
     {
       "id": "mysticalagriculture:turtle_crop",

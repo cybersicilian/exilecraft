@@ -35,6 +35,13 @@ public record FoodStamp(long batchDay, int grade, int cookLevel, float freshDays
 
     public FoodStamp withShelf(Spoilage.Shelf s) { return of(batchDay, grade, cookLevel, s); }
 
+    /** Smoke slows future ageing. Preserve the fraction already spent, including on batches that have gone bad. */
+    public FoodStamp afterSmoking(Spoilage.Shelf next, long today) {
+        if (!rots || rotDays <= 0 || !next.rots() || (float) next.rotDays() <= rotDays || batchDay >= today) return withShelf(next);
+        long elapsed = (long) Math.ceil((today - batchDay) * ((double) (float) next.rotDays() / rotDays));
+        return of(today - elapsed, grade, cookLevel, next);
+    }
+
     /** Two batches stacked: the older day, the lower grade and cook level. */
     public static FoodStamp merge(FoodStamp a, FoodStamp b) {
         return new FoodStamp(Spoilage.merge(a.batchDay, b.batchDay), Math.min(a.grade, b.grade),

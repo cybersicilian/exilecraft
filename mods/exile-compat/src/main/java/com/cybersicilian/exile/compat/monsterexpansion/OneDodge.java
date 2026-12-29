@@ -74,6 +74,7 @@ public final class OneDodge {
     }
 
     static void evaded(PlayerRollEvent.Evaded e) {
+        if (e.source().is(net.minecraft.tags.DamageTypeTags.IS_FALL)) return;
         ResourceLocation subject = e.source().typeHolder().unwrapKey().map(k -> k.location()).orElse(null);
         NicheActs.dodged(e.getEntity(), subject);
     }

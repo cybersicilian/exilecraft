@@ -65,6 +65,9 @@ def own_index_file(name):
 def load_index(index_dir):
     recipes, tags, items, mods = {}, defaultdict(set), set(), {"minecraft", "neoforge", "c"}
 
+    # Resolve optional entries after reading the whole index. A tag can refer to items from a later jar.
+    optional = defaultdict(set)
+
     def walk(d, own):
         for m in d.get("mods") or []:
             if isinstance(m, dict) and m.get("id"):
@@ -78,7 +81,15 @@ def load_index(index_dir):
             ns, path = k.split(":", 1)
             kind, _, rest = path.partition("/")
             if kind in ("item", "items") and isinstance(v, list):
-                tags[f"{ns}:{rest}"].update(x for x in v if isinstance(x, str))
+                tag = f"{ns}:{rest}"
+                for entry in v:
+                    name = entry.get("id") if isinstance(entry, dict) else entry
+                    if not isinstance(name, str):
+                        continue
+                    if isinstance(entry, dict) and not entry.get("required", True) and not name.startswith("#"):
+                        optional[tag].add(name)
+                    else:
+                        tags[tag].add(name)
         for sub in (d.get("jarjar") or {}).values():
             walk(sub, own)
     for path in sorted(glob.glob(os.path.join(index_dir, "*.json"))):
@@ -86,6 +97,8 @@ def load_index(index_dir):
             d = json.load(f)
         if isinstance(d, dict):
             walk(d, own_index_file(os.path.basename(path)))
+    for tag, entries in optional.items():
+        tags[tag].update(i for i in entries if i in items or i.startswith("minecraft:"))
     return recipes, tags, items, mods
 
 

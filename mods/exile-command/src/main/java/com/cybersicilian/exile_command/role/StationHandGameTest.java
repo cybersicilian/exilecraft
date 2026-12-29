@@ -206,7 +206,7 @@ public final class StationHandGameTest {
         crate(h, IN, WorkMark.IN, new ItemStack(CommonsRegistries.coin(Coins.Kind.SAPPHIRE)));
         crate(h, OUT, WorkMark.OUT);
         TownspersonEntity worker = worker(h);
-        town(h, worker, "Wageby");
+        SettlementData.Town town = town(h, worker, "Wageby");
         ServerPlayer boss = MockPlayers.join(h, "foreman");
         try {
             Skill mm = Skill.require("middle_management");
@@ -215,7 +215,18 @@ public final class StationHandGameTest {
             h.assertTrue(Payroll.payday(h.getLevel(), worker) == Payroll.Pay.PAID, "the sapphire bead should pay the day");
             long paid = ExileXp.of(boss).xp(mm);
             h.assertTrue(paid > before, "paying a worker's wage should train the employer's Middle Management");
-            Payroll.payday(h.getLevel(), worker);
+            long treasury = town.settlement.market.treasury();
+            Roles.assign(worker, h.absolutePos(HATCH), Characters.id(boss));
+            h.assertTrue(Payroll.payday(h.getLevel(), worker) == Payroll.Pay.PAID, "repeat WORK lost the shift");
+            Roles.unassign(worker);
+            Townsperson booked = town.settlement.person(worker.getUUID()).orElseThrow();
+            Townsperson restored = SettlementData.loadPerson(SettlementData.savePerson(booked));
+            town.settlement.hire(restored, h.absolutePos(HATCH).asLong(), "minecraft:overworld",
+                    Characters.id(boss), Payroll.today(h.getLevel()));
+            h.assertTrue(restored.employment.account.paidOn(Payroll.today(h.getLevel())), "save lost the paid shift");
+            Roles.assign(worker, h.absolutePos(HATCH), Characters.id(boss));
+            h.assertTrue(Payroll.payday(h.getLevel(), worker) == Payroll.Pay.PAID, "rehire lost the shift");
+            h.assertValueEqual(treasury, town.settlement.market.treasury(), "charged for the same shift twice");
             h.assertValueEqual(paid, ExileXp.of(boss).xp(mm), "a day already paid should train nothing more");
             h.succeed();
         } finally {

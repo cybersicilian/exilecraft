@@ -1,5 +1,6 @@
 {
   "values": [
+    "#exile_core:room/keeps_creatures",
     "minecraft:crafting_table",
     {
       "id": "exile_tinkers:iron_anvil",

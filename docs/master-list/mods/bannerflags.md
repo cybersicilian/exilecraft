@@ -17,7 +17,7 @@ Not cited by the ladder or problems.json.
 ## Automated checks
 
 - CI: `build.py --check` (row format, the map), `check_ladder.py --check` (ladder `by` refs), `recipe_rules.py check` (cut and recipe rows), `packwiz_hash.py --check`.
-- GameTests (own tree, or naming `bannerflags:`): **none**.
+- GameTests (own tree, or naming `bannerflags:`): `HuntTrophyGameTest`.
 - Not in CI: `regen.sh --check` (pacing, holes, bench, duplicate recipes, roles), the boot test.
 
 ## Balance flags
@@ -32,4 +32,4 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `mechanic:bannerflags_flags` Banners flown as flags | mechanic | 0 | A banner placed sneaking on a fence, wall, pane, bar, chain, rod or bamboo |  | none; Keep. Verb: a banner flies as a flag from a pole, and waves; hunt banners fly over a town (#299). Data pack in a jar: functions and item displays, no items. Its Gurkis tip advancements are hidden (rule 4: the Ledg… | Obtainable from Act 0; made of pack materials, no vanilla gear. |
+| `mechanic:bannerflags_flags` Banners flown as flags | mechanic | 0 | A banner placed sneaking on a fence, wall, pane, bar, chain, rod or bamboo |  | none; The placed banner supplies both faces. Only the front scores and returns an item. Hunt copies carry the design while the original retains the deed. | Obtainable from Act 0; made of pack materials, no vanilla gear. |

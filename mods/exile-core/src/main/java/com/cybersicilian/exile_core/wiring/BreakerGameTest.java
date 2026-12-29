@@ -55,11 +55,43 @@ public final class BreakerGameTest {
         IEnergyStorage top = h.getLevel().getCapability(Capabilities.EnergyStorage.BLOCK, h.absolutePos(BREAKER), BreakerBlock.LINE);
         h.assertValueEqual(0, top == null ? -1 : top.receiveEnergy(100, false), "FE pushed into a tripped breaker");
 
+        h.assertTrue(be.faulted(), "resetting an overload earns Engineering credit");
         be.throwHandle(h.getLevel());
+        h.assertFalse(be.faulted(), "reset clears the fault");
         h.assertFalse(be.tripped(), "throwing the handle did not reset it");
         h.assertValueEqual(0, be.strain(), "strain left after the reset");
         run(h, be, 5);
         h.assertTrue(load[0].getEnergyStored() > had, "no FE reached the load after the reset");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void exactSupplyAndManualDisconnectAreNotFaults(GameTestHelper h) {
+        EnergyStorage[] load = new EnergyStorage[1];
+        BreakerBlockEntity be = rig(h, 200, 5_000_000, 200, load);
+        run(h, be, 2 * Breaker.TRIP_STRAIN);
+        h.assertFalse(be.tripped(), "200 FE/t supplied and requested");
+        h.assertValueEqual(0, be.strain(), "full service never strains the breaker");
+        be.throwHandle(h.getLevel());
+        run(h, be, 2 * BreakerBlockEntity.CLEARED);
+        h.assertTrue(be.tripped() && !be.faulted(), "manual open stays open without reset credit");
+        be.throwHandle(h.getLevel());
+        h.assertFalse(be.tripped() || be.faulted(), "manual close restores service");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void pullingDoesNotMultiplyTheRating(GameTestHelper h) {
+        BreakerBlockEntity be = rig(h, 0, 0, 0, new EnergyStorage[1]);
+        var top = be.energyFace(BreakerBlock.LINE);
+        var bottom = be.energyFace(BreakerBlock.LOAD);
+        int limit = Breaker.RATED_FE;
+        h.assertValueEqual(limit, top.receiveEnergy(limit, false), "fill");
+        h.assertValueEqual(limit, bottom.extractEnergy(limit, false), "draw");
+        h.assertValueEqual(0, top.receiveEnergy(limit, true), "no fresh budget in simulation");
+        h.assertValueEqual(0, top.receiveEnergy(limit, false), "no fresh budget in reality");
+        run(h, be, 1);
+        h.assertValueEqual(limit, top.receiveEnergy(limit, false), "next tick");
         h.succeed();
     }
 

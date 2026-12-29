@@ -55,7 +55,7 @@ WORK = {"_drying_rack": "twilightforest:oak_drying_rack", "_mould": "exile_core:
         "mason_table": "chipped:mason_table", "millstone": "create:millstone", "note_block": "minecraft:note_block",
         "notice_board": "exile_legends:notice_board", "pickling_crock": "exile_core:crock",
         "rod_holder": "exile_core:rod_holder", "salt_pan": "exile_core:salt_pan", "sawhorse": "exile_core:sawhorse",
-        "smoker": "smoker:smoking_station", "smoking_station": "exile_core:smoking_station",
+        "smoking_station": "smoker:smoking_station",
         "supplementaries:cage": "supplementaries:cage", "toll_post": "exile_legends:toll_post",
         "munitions_rack": "exile_core:munitions_rack", "storage_jar": "exile_core:storage_jar",
         "steam_engine": "create:steam_engine", "schematic_table": "create:schematic_table",
@@ -200,10 +200,13 @@ def scene(rid: str, needs: list[tuple[str, list[tuple[str, int]], dict]], unlock
             item = item or block
             hang.append(block)
             for _ in range(min(count, 8)):
-                cells = room.take(block.endswith("_bed"))
+                cells = room.take(block.endswith("_bed") or block == "smoker:smoking_station")
                 if not cells:
                     break
-                if len(cells) == 2:
+                if block == "smoker:smoking_station":
+                    show.append({"id": block + "[facing=south]", "at": [cells[1][0], 1, cells[1][1]]})
+                    show.extend({"id": "minecraft:cobblestone", "at": [cells[0][0], y, cells[0][1]]} for y in (1, 2, 3))
+                elif len(cells) == 2:
                     show += [{"id": block + "[part=head,facing=north]", "at": [cells[0][0], 1, cells[0][1]]},
                              {"id": block + "[part=foot,facing=north]", "at": [cells[1][0], 1, cells[1][1]]}]
                 elif need in SUPPORT:

@@ -5,4 +5,5 @@
 	totemUndying = false
 	starterTotem = false
 	starterWitchBook = false
+	starterBook = false
 	soulGuiShow = false

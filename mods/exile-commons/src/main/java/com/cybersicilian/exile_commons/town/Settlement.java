@@ -491,11 +491,23 @@ public final class Settlement {
 
     /** Hires a townsperson to work a station from a Command Post, from {@code day}. */
     public void hire(Townsperson p, long station, String dimension, UUID employer, long day) {
-        p.employment = new Employment(station, dimension, employer, Wages.Account.hired(day));
+        // WORK can be repeated from a command post or a crew panel. The worker sells one shift per day.
+        Employment prior = p.employment;
+        Wages.Account account = Wages.Account.hired(day);
+        if (prior != null && prior.employer.equals(employer)) {
+            account = prior.account; // Moving stations also preserves an unpaid streak.
+        } else {
+            long paid = prior == null ? p.stationPaidThrough : prior.account.paidDay();
+            if (paid >= day) account = new Wages.Account(paid, day - 1, 0);
+        }
+        p.stationPaidThrough = Long.MIN_VALUE;
+        p.employment = new Employment(station, dimension, employer, account);
     }
 
     /** Lets a hired hand go: they are back in the job market from the next day. */
     public void release(Townsperson p) {
+        if (p.employment == null) return;
+        p.stationPaidThrough = p.employment.account.paidDay();
         p.employment = null;
     }
 

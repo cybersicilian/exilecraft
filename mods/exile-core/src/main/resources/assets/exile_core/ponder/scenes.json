@@ -204,7 +204,7 @@
         {"show": [{"id": "vinery:fermentation_barrel", "at": [2, 1, 2]}], "item": "vinery:red_grapejuice", "focus": [2, 1, 2]},
         {"item": "minecraft:sugar", "focus": [2, 1, 2]},
         {"item": "vinery:wine_bottle", "focus": [2, 1, 2]},
-        {"focus": [2, 1, 2]}
+        {"item": "vinery:red_wine", "focus": [2, 1, 2]}
       ]
     },
     "tea_kettle": {

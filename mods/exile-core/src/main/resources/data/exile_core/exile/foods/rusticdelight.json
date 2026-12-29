@@ -107,11 +107,11 @@
     "intermediate": true
   },
   "rusticdelight:pancakes": {
-    "calories": 1120,
-    "carbs": 56,
-    "protein": 12,
-    "fat": 16,
-    "vitamins": 4,
+    "calories": 1680,
+    "carbs": 84,
+    "protein": 18,
+    "fat": 24,
+    "vitamins": 6,
     "tier": "complex",
     "group": "bread",
     "table_effect": "steady_hands"
@@ -127,11 +127,11 @@
     "table_effect": "steady_hands"
   },
   "rusticdelight:honey_pancakes": {
-    "calories": 1200,
-    "carbs": 64,
-    "protein": 12,
-    "fat": 16,
-    "vitamins": 8,
+    "calories": 1800,
+    "carbs": 96,
+    "protein": 18,
+    "fat": 24,
+    "vitamins": 12,
     "tier": "complex",
     "group": "bread",
     "table_effect": "sure_foot"
@@ -147,11 +147,11 @@
     "table_effect": "sure_foot"
   },
   "rusticdelight:chocolate_pancakes": {
-    "calories": 1280,
-    "carbs": 60,
-    "protein": 16,
-    "fat": 24,
-    "vitamins": 4,
+    "calories": 1920,
+    "carbs": 90,
+    "protein": 24,
+    "fat": 36,
+    "vitamins": 6,
     "tier": "complex",
     "group": "bread",
     "table_effect": "keen_nose"
@@ -167,11 +167,11 @@
     "table_effect": "keen_nose"
   },
   "rusticdelight:cherry_blossom_pancakes": {
-    "calories": 1080,
-    "carbs": 56,
-    "protein": 12,
-    "fat": 16,
-    "vitamins": 12,
+    "calories": 1620,
+    "carbs": 84,
+    "protein": 18,
+    "fat": 24,
+    "vitamins": 18,
     "tier": "complex",
     "group": "bread",
     "table_effect": "green_thumb"
@@ -187,11 +187,11 @@
     "table_effect": "green_thumb"
   },
   "rusticdelight:pumpkin_pancakes": {
-    "calories": 1160,
-    "carbs": 56,
-    "protein": 12,
-    "fat": 16,
-    "vitamins": 20,
+    "calories": 1740,
+    "carbs": 84,
+    "protein": 18,
+    "fat": 24,
+    "vitamins": 30,
     "tier": "complex",
     "group": "bread",
     "table_effect": "warm_belly"
@@ -207,11 +207,11 @@
     "table_effect": "warm_belly"
   },
   "rusticdelight:vegetable_pancakes": {
-    "calories": 1000,
-    "carbs": 40,
-    "protein": 12,
-    "fat": 12,
-    "vitamins": 32,
+    "calories": 1500,
+    "carbs": 60,
+    "protein": 18,
+    "fat": 18,
+    "vitamins": 48,
     "tier": "complex",
     "group": "bread",
     "table_effect": "green_thumb"

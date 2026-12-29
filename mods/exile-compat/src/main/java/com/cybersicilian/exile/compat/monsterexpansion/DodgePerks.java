@@ -20,6 +20,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.Tags;
+import net.minecraft.tags.DamageTypeTags;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.saksolm.monsterexpansion.api.PlayerRollEvent;
 
@@ -64,10 +65,10 @@ public final class DodgePerks {
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, DodgePerks::flipped);
     }
 
-    /** Flip: nothing lands in the half second after an evading roll. */
+    /** Flip follows the roll’s damage exceptions and exclusive end tick. */
     static void flipped(LivingIncomingDamageEvent e) {
-        if (e.getEntity() instanceof ServerPlayer p && p.getPersistentData().contains(FLIP_UNTIL)
-                && p.level().getGameTime() <= p.getPersistentData().getLong(FLIP_UNTIL)) {
+        if (!e.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY) && e.getEntity() instanceof ServerPlayer p
+                && p.getPersistentData().contains(FLIP_UNTIL) && p.level().getGameTime() < p.getPersistentData().getLong(FLIP_UNTIL)) {
             e.setCanceled(true);
         }
     }

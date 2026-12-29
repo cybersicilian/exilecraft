@@ -1,0 +1,19 @@
+{
+  "cast": {
+    "tag": "tconstruct:casts/single_use/gear"
+  },
+  "cast_consumed": true,
+  "cooling_time": 78,
+  "fluid": {
+    "amount": 360,
+    "tag": "c:molten_tin"
+  },
+  "neoforge:conditions": [
+    {
+      "tag": "c:gears/tin",
+      "type": "mantle:tag_filled"
+    }
+  ],
+  "result": "exile_core:tin_gear",
+  "type": "tconstruct:casting_table"
+}

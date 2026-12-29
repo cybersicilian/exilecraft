@@ -117,14 +117,20 @@ public final class Bestiary {
     }
 
     private static void record(ServerPlayer player, BestiaryEntry entry, int n) {
-        ResourceLocation entity = ResourceLocation.parse(entry.entity());
+        ResourceLocation entity = BestiaryBook.studyKey(ResourceLocation.parse(entry.entity()));
         double fill = fillSpeed(player);
         boolean one = oneStudy(player);
         int before = entry.stageReached(studies(player).count(entity), fill, one);
         int after = entry.stageReached(studies(player).add(entity, n), fill, one);
         for (int stage = 1; stage <= after; stage++) {
-            String key = BestiaryEntry.firstKey(entry.entity(), stage);
-            if (!ExileXp.of(player).progress().seen(key)) ExileXp.awardFirst(player, Skill.EXPLORATION, BestiaryConfig.studyXp(), key);
+            boolean paid = false;
+            for (var page : BestiaryBook.studyPages(entity)) {
+                if (ExileXp.of(player).progress().seen(BestiaryEntry.firstKey(page.toString(), stage))) {
+                    paid = true;
+                    break;
+                }
+            }
+            if (!paid) ExileXp.awardFirst(player, Skill.EXPLORATION, BestiaryConfig.studyXp(), BestiaryEntry.firstKey(entity.toString(), stage));
         }
         // A new stage is a page written: the quill's sound, no text (the Ledger shows what was learned).
         if (after > before) player.playNotifySound(SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.5f, 1.1f);
@@ -179,6 +185,7 @@ public final class Bestiary {
         Predicate<String> known = id -> studies(p).count(ResourceLocation.parse(id)) > 0;
         Predicate<String> here = id -> BestiaryBook.get(ResourceLocation.parse(id)).filter(e -> range.canSpawn(e.entity(), e.habitat())).isPresent();
         for (Map.Entry<ResourceLocation, BestiaryEntry> e : BestiaryBook.all().entrySet()) {
+            if (!BestiaryBook.studyKey(e.getKey()).equals(e.getKey())) continue;
             int count = studies(p).count(e.getKey());
             BestiaryEntry entry = e.getValue();
             Set<Field> shown = shown(p, e.getKey(), entry, count, fill, one);
@@ -191,7 +198,7 @@ public final class Bestiary {
                 shown = more;
             }
             if (shown.isEmpty()) {   // unstudied and no trophy of it near
-                if (count <= 0 && range.canSpawn(entry.entity(), entry.habitat())) locked.add(entry.entity());
+                if (count <= 0 && BestiaryBook.studyPages(e.getKey()).stream().anyMatch(id -> here.test(id.toString()))) locked.add(entry.entity());
                 continue;
             }
             boolean wk = shown.contains(Field.WEAKNESSES), rs = shown.contains(Field.RESISTANCES);
@@ -206,7 +213,7 @@ public final class Bestiary {
                     BestiaryView.mask(shown), shown.contains(Field.LEVEL) ? level : 0,
                     com.cybersicilian.exile.rules.LevelGap.readForSkill(level, yours).ordinal(),
                     body ? base(e.getKey(), Attributes.MAX_HEALTH) : 0, body ? base(e.getKey(), Attributes.ATTACK_DAMAGE) : 0,
-                    body ? base(e.getKey(), Attributes.ARMOR) : 0, shown.contains(Field.HABITAT) ? (noted ? List.of(seenIn) : entry.habitat()) : List.of(),
+                    body ? base(e.getKey(), Attributes.ARMOR) : 0, shown.contains(Field.HABITAT) ? (noted ? List.of(seenIn) : habitats(e.getKey(), entry)) : List.of(),
                     shown.contains(Field.DROPS) ? BestiaryDrops.of(p.server, entry.drops()) : List.of(),
                     wk ? entry.weaknesses() : List.of(), rs ? entry.resistances() : List.of(),
                     shown.contains(Field.TRAITS) ? BestiaryNature.traits(entry.entity()) : List.of(),
@@ -215,6 +222,13 @@ public final class Bestiary {
                     eats, BestiaryNature.foods(entry.entity()).size() - eats.size(), studies(p).death(e.getKey()), abundance));
         }
         return new BestiaryView(pages, locked.size(), locked);
+    }
+
+    private static List<String> habitats(ResourceLocation id, BestiaryEntry entry) {
+        var pages = BestiaryBook.studyPages(id);
+        if (pages.size() == 1) return entry.habitat();
+        return pages.stream().flatMap(key -> BestiaryBook.get(key).stream())
+                .flatMap(form -> form.habitat().stream()).distinct().toList();
     }
 
     /** A creature's base value of an attribute, rounded up, from its type's defaults (0 when it has none). */

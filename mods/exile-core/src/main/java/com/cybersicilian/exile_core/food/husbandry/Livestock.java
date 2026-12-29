@@ -18,6 +18,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.entity.animal.Chicken;
 import net.minecraft.world.entity.animal.MushroomCow;
 import net.minecraft.world.entity.animal.goat.Goat;
 import net.minecraft.world.entity.player.Player;
@@ -76,6 +77,18 @@ public final class Livestock {
         if (animal.level().isClientSide()) return;
         animal.setData(LAST_FED, Husbandry.ate(FoodStacks.today(animal.level())));
         animal.setData(STABLED, com.cybersicilian.exile_core.house.RoomUses.stabled(animal));
+    }
+
+    private static final TagKey<EntityType<?>> HERD = TagKey.create(Registries.ENTITY_TYPE,
+            ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "livestock"));
+
+    /** Wild birds still nest on their own. Kept poultry use the same feeding record as milk and wool. */
+    public static boolean mayNest(Animal bird) {
+        return !bird.getType().is(HERD) || fed(bird);
+    }
+
+    public static boolean mayVisitCoop(Chicken hen) {
+        return Husbandry.coopVisit(!hen.isBaby() && !hen.isChickenJockey(), fed(hen), hen.isInLove(), hen.eggTime);
     }
 
     /** Whether the animal is still fed today. Never true on the client, which has no copy of the attachment. */

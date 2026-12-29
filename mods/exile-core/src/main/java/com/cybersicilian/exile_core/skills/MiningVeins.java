@@ -1,5 +1,9 @@
 package com.cybersicilian.exile_core.skills;
 
+import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile.rules.UltimineRange;
+import com.cybersicilian.exile_core.compat.SeamlessOres;
+import com.cybersicilian.exile_core.compat.UltimineKey;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.event.NicheActs;
@@ -19,9 +23,11 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.Tags;
@@ -49,13 +55,15 @@ public final class MiningVeins {
     static final int BLAST_WEAR = 4;
     private static final String STAKE_A = "exile_stake_a", STAKE_B = "exile_stake_b", VEIN_MAP_KEY = "exile_vein_map";
 
+    private static final String STAKE_DIMENSION = "exile_stake_dimension";
+
     /** Set while a perk breaks blocks of its own, so those breaks don't start another. */
     private static boolean working;
 
     private MiningVeins() {}
 
     static void init() {
-        NeoForge.EVENT_BUS.addListener(MiningVeins::onBreak);
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, MiningVeins::onBreak);
         NeoForge.EVENT_BUS.addListener(MiningVeins::onStake);
         NeoForge.EVENT_BUS.addListener(MiningVeins::onLodestar);
     }
@@ -66,7 +74,7 @@ public final class MiningVeins {
         return raw.isEmpty() ? List.of() : List.of(raw.split(";"));
     }
 
-    /** Lodestar: sneak-use a compass underground to ping the nearest un-mined ore vein within 20 blocks. */
+    /** Lodestar: sneak-use a compass underground to point toward a nearby ore sample. */
     private static void onLodestar(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickItem e) {
         if (e.getHand() != net.minecraft.world.InteractionHand.MAIN_HAND || !(e.getEntity() instanceof ServerPlayer p)
                 || !p.isSecondaryUseActive() || !NicheActs.real(p)
@@ -98,7 +106,7 @@ public final class MiningVeins {
             for (int dz = -radius; dz <= radius; dz += 2) {
                 for (int dy = -dyRange; dy <= dyRange; dy += 2) {
                     BlockPos probe = origin.offset(dx, dy, dz);
-                    if (!level.isLoaded(probe) || !level.getBlockState(probe).is(Tags.Blocks.ORES)) continue;
+                    if (!level.isLoaded(probe) || !isOre(level.getBlockState(probe))) continue;
                     double d = probe.distSqr(origin);
                     if (d < bestDist) {
                         bestDist = d;
@@ -121,7 +129,7 @@ public final class MiningVeins {
         // Vein Map: sneak-use a map or compass onto an exposed ore to survey and log its vein size
         if ((held.is(net.minecraft.world.item.Items.MAP) || held.is(net.minecraft.world.item.Items.FILLED_MAP)
                 || held.is(net.minecraft.world.item.Items.COMPASS))
-                && level.getBlockState(pos).is(Tags.Blocks.ORES) && ExileSkills.has(p, VEIN_MAP)) {
+                && isOre(level.getBlockState(pos)) && ExileSkills.has(p, VEIN_MAP)) {
             e.setCanceled(true);
             e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
             int size = countVein(level, pos, level.getBlockState(pos).getBlock());
@@ -132,7 +140,9 @@ public final class MiningVeins {
                 if (updated.length() > 1024) updated = updated.substring(updated.indexOf(';') + 1);
                 p.getPersistentData().putString(VEIN_MAP_KEY, updated);
             }
-            Cue.glance(p, pos, Cue.Gauge.PROGRESS, Math.min(1.0, size / (double) MAX_VEIN), new ItemStack(level.getBlockState(pos).getBlock().asItem()));
+            ItemStack sample = new ItemStack(SeamlessOres.base(level.getBlockState(pos).getBlock()).asItem());
+            if (sample.isEmpty()) sample = new ItemStack(Items.MAP);
+            Cue.show(p, pos, sample, size);
             Cue.mark(p, pos);
             level.playSound(null, pos, SoundEvents.UI_CARTOGRAPHY_TABLE_TAKE_RESULT, SoundSource.PLAYERS, 0.8F, 1.1F);
             ExileXp.awardFirst(p, com.cybersicilian.exile.rules.Skill.MINING, 4.0, "vein_map:" + pos.asLong());
@@ -143,7 +153,9 @@ public final class MiningVeins {
         e.setCanceled(true);
         e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
         net.minecraft.nbt.CompoundTag data = p.getPersistentData();
-        if (!data.contains(STAKE_A) || data.contains(STAKE_B)) {
+        String dimension = level.dimension().location().toString();
+        if (!data.contains(STAKE_A) || data.contains(STAKE_B) || !dimension.equals(data.getString(STAKE_DIMENSION))) {
+            data.putString(STAKE_DIMENSION, dimension);
             data.putLong(STAKE_A, pos.asLong());
             data.remove(STAKE_B);
             Cue.mark(p, pos);
@@ -166,43 +178,69 @@ public final class MiningVeins {
     }
 
     static int countVein(ServerLevel level, BlockPos start, Block ore) {
+        return 1 + neighbours(level, start, ore, MAX_VEIN).size();
+    }
+
+    /** Walk the same ore for inspection and extraction. The first block already uses one place in the limit. */
+    static List<BlockPos> neighbours(ServerLevel level, BlockPos start, Block ore, int limit) {
+        String target = kind(ore);
+        List<BlockPos> result = new ArrayList<>();
         Set<BlockPos> seen = new HashSet<>();
         ArrayDeque<BlockPos> queue = new ArrayDeque<>();
         seen.add(start);
         queue.add(start);
-        while (!queue.isEmpty() && seen.size() < MAX_VEIN) {
-            BlockPos cur = queue.poll();
-            for (BlockPos n : BlockPos.betweenClosed(cur.offset(-1, -1, -1), cur.offset(1, 1, 1))) {
-                if (seen.size() >= MAX_VEIN) break;
-                BlockPos imm = n.immutable();
-                if (!seen.contains(imm) && level.getBlockState(imm).is(ore)) {
-                    seen.add(imm);
-                    queue.add(imm);
-                }
+        while (!queue.isEmpty() && result.size() < limit - 1) {
+            BlockPos at = queue.poll();
+            for (BlockPos n : BlockPos.betweenClosed(at.offset(-GAP, -GAP, -GAP), at.offset(GAP, GAP, GAP))) {
+                if (result.size() >= limit - 1) break;
+                if (seen.contains(n) || !level.isLoaded(n)) continue;
+                BlockState state = level.getBlockState(n);
+                if (!isOre(state) || !target.equals(kind(state.getBlock()))) continue;
+                BlockPos pos = n.immutable();
+                seen.add(pos);
+                result.add(pos);
+                queue.add(pos);
             }
         }
-        return seen.size();
+        return result;
+    }
+
+    private static boolean isOre(BlockState state) {
+        if (state.is(Tags.Blocks.ORES)) return true;
+        Block base = SeamlessOres.base(state.getBlock());
+        return base != state.getBlock() && base.defaultBlockState().is(Tags.Blocks.ORES);
     }
 
     private static void onBreak(BlockEvent.BreakEvent e) {
-        if (working || !(e.getPlayer() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
+        if (working || e.isCanceled() || !(e.getPlayer() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
         ItemStack tool = p.getMainHandItem();
         BlockState state = e.getState();
-        if (!tool.canPerformAction(ItemAbilities.PICKAXE_DIG) || !p.hasCorrectToolForDrops(state)) return;
-        if (p.getOffhandItem().getItem() instanceof ChargeItem && state.is(BlockTags.MINEABLE_WITH_PICKAXE)
+        if (!p.hasCorrectToolForDrops(state)) return;
+        boolean pick = tool.canPerformAction(ItemAbilities.PICKAXE_DIG);
+        if ((!pick && !state.is(SettlePerks.SOFT_STONE)) || UltimineKey.held(p)) return;
+        if (pick && p.getOffhandItem().getItem() instanceof ChargeItem && state.is(BlockTags.MINEABLE_WITH_PICKAXE)
                 && ExileSkills.has(p, BLAST_CHARGES)) {
             blast(p, e.getPos());
-        } else if (ExileSkills.has(p, SURVEY_STAKES) && clearStaked(p, e.getPos())) {
+        } else if (pick && ExileSkills.has(p, SURVEY_STAKES) && clearStaked(p, e.getPos())) {
             return;
-        } else if (p.isCrouching() && state.is(Tags.Blocks.ORES) && ExileSkills.has(p, VEIN_CHASER)) {
-            chase(p, e.getPos(), state);
+        } else if (pick && p.isCrouching() && isOre(state) && ExileSkills.has(p, VEIN_CHASER)) {
+            int limit = Math.min(MAX_VEIN, UltimineRange.blocks(ExileSkills.level(p, Skill.MINING)));
+            breakAll(p, neighbours(p.serverLevel(), e.getPos(), state.getBlock(), limit));
+        } else if (state.is(SettlePerks.SOFT_STONE) && ExileSkills.has(p, SettlePerks.TUNNELER)) {
+            BlockPos pos = e.getPos();
+            int feet = p.getBlockY();
+            BlockPos other = pos.getY() == feet ? pos.above() : pos.getY() == feet + 1 ? pos.below() : null;
+            if (other != null && p.serverLevel().getBlockState(other).is(SettlePerks.SOFT_STONE)) {
+                breakAll(p, List.of(other));
+            }
         }
     }
 
     /** Clears up to {@value #STAKE_BATCH} pickaxe-mineable blocks inside {@code p}'s staked box when mining inside it. */
     private static boolean clearStaked(ServerPlayer p, BlockPos broken) {
         net.minecraft.nbt.CompoundTag data = p.getPersistentData();
-        if (!data.contains(STAKE_A) || !data.contains(STAKE_B)) return false;
+        if (!data.contains(STAKE_A) || !data.contains(STAKE_B)
+                || !p.level().dimension().location().toString().equals(data.getString(STAKE_DIMENSION))) return false;
         BlockPos a = BlockPos.of(data.getLong(STAKE_A));
         BlockPos b = BlockPos.of(data.getLong(STAKE_B));
         int minX = Math.min(a.getX(), b.getX()), maxX = Math.max(a.getX(), b.getX());
@@ -214,46 +252,25 @@ public final class MiningVeins {
         List<BlockPos> batch = new ArrayList<>();
         boolean moreLeft = false;
         for (BlockPos pos : BlockPos.betweenClosed(minX, minY, minZ, maxX, maxY, maxZ)) {
-            if (pos.equals(broken)) continue;
+            if (pos.equals(broken) || !level.isLoaded(pos)) continue;
             BlockState s = level.getBlockState(pos);
             if (s.isAir() || s.hasBlockEntity() || s.getDestroySpeed(level, pos) < 0
                     || !s.is(BlockTags.MINEABLE_WITH_PICKAXE) || !p.hasCorrectToolForDrops(s)) continue;
-            if (batch.size() < STAKE_BATCH) batch.add(pos.immutable());
+            if (batch.size() < STAKE_BATCH - 1) batch.add(pos.immutable());
             else { moreLeft = true; break; }
         }
         if (!batch.isEmpty()) breakAll(p, batch);
         if (!moreLeft) {
+            data.remove(STAKE_DIMENSION);
             data.remove(STAKE_A);
             data.remove(STAKE_B);
         }
         return !batch.isEmpty();
     }
 
-    /** Vein Chaser: the rest of the vein, nearest first, broken as the player. */
-    private static void chase(ServerPlayer p, BlockPos start, BlockState ore) {
-        ServerLevel level = p.serverLevel();
-        String kind = kind(ore.getBlock());
-        List<BlockPos> vein = new ArrayList<>();
-        Set<BlockPos> seen = new HashSet<>();
-        seen.add(start);
-        ArrayDeque<BlockPos> open = new ArrayDeque<>();
-        open.add(start);
-        while (!open.isEmpty() && vein.size() < MAX_VEIN) {
-            BlockPos at = open.poll();
-            for (BlockPos n : BlockPos.betweenClosed(at.offset(-GAP, -GAP, -GAP), at.offset(GAP, GAP, GAP))) {
-                if (vein.size() >= MAX_VEIN) break;
-                BlockState s = level.getBlockState(n);
-                if (!s.is(Tags.Blocks.ORES) || !kind.equals(kind(s.getBlock())) || !seen.add(n.immutable())) continue;
-                vein.add(n.immutable());
-                open.add(n.immutable());
-            }
-        }
-        breakAll(p, vein);
-    }
-
     /** An ore's kind, by name: the deepslate (or other rock) variant of an ore counts as the same vein. */
     static String kind(Block ore) {
-        ResourceLocation id = BuiltInRegistries.BLOCK.getKey(ore);
+        ResourceLocation id = BuiltInRegistries.BLOCK.getKey(SeamlessOres.base(ore));
         String path = id.getPath();
         if (path.startsWith("deepslate_")) path = path.substring("deepslate_".length());
         return id.getNamespace() + ":" + path;
@@ -271,7 +288,7 @@ public final class MiningVeins {
         level.sendParticles(ParticleTypes.EXPLOSION, at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 0.5, 3, 0.8, 0.8, 0.8, 0);
         List<BlockPos> rock = new ArrayList<>();
         for (BlockPos n : BlockPos.betweenClosed(at.offset(-1, -1, -1), at.offset(1, 1, 1))) {
-            if (n.equals(at)) continue;
+            if (n.equals(at) || !level.isLoaded(n)) continue;
             BlockState s = level.getBlockState(n);
             if (s.isAir() || s.hasBlockEntity() || s.getDestroySpeed(level, n) < 0 || !s.is(BlockTags.MINEABLE_WITH_PICKAXE)
                     || !p.hasCorrectToolForDrops(s)) continue;
@@ -283,10 +300,15 @@ public final class MiningVeins {
     }
 
     private static void breakAll(ServerPlayer p, List<BlockPos> blocks) {
+        ItemStack tool = p.getMainHandItem();
         working = true;
         try {
             for (BlockPos b : blocks) {
-                if (!p.getMainHandItem().canPerformAction(ItemAbilities.PICKAXE_DIG)) break;   // the pick broke
+                if (tool.isEmpty() || p.getMainHandItem() != tool) break;
+                if (!p.serverLevel().isLoaded(b)) continue;
+                BlockState target = p.serverLevel().getBlockState(b);
+                if (target.isAir() || target.hasBlockEntity() || target.getDestroySpeed(p.serverLevel(), b) < 0
+                        || !p.hasCorrectToolForDrops(target)) continue;
                 p.gameMode.destroyBlock(b);
             }
         } finally {

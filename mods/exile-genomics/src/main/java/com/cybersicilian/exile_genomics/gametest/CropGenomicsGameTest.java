@@ -77,6 +77,26 @@ public final class CropGenomicsGameTest {
     }
 
     @GameTest(template = "empty")
+    public static void aHarvestPermissionCheckDoesNotPlantTheHeldSeed(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        Genome parent = line("minecraft:wheat", "bountiful", "steady", "tender");
+        Genome held = line("minecraft:wheat", "meagre", "steady", "tender");
+        BlockPos pos = ripe(h, new BlockPos(1, 2, 1), Blocks.WHEAT, parent);
+        ServerPlayer p = FakePlayerFactory.get(level, PLANTER);
+        ItemStack before = p.getMainHandItem();
+        try {
+            p.setItemInHand(InteractionHand.MAIN_HAND, CropGenetics.withGenome(new ItemStack(Items.WHEAT_SEEDS), held));
+            var standing = net.neoforged.neoforge.common.util.BlockSnapshot.create(level.dimension(), level, pos);
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(
+                    new net.neoforged.neoforge.event.level.BlockEvent.EntityPlaceEvent(standing, level.getBlockState(pos.below()), p));
+            h.assertTrue(PlantedGenes.get(level, pos).filter(parent::equals).isPresent(), "held seed replaced the parent");
+        } finally {
+            p.setItemInHand(InteractionHand.MAIN_HAND, before);
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
     public static void plantingASeedRecordsItsGenes(GameTestHelper h) {
         Genome gold = line("minecraft:wheat", "bountiful", "steady", "tender");
         h.setBlock(new BlockPos(1, 1, 1), Blocks.FARMLAND);

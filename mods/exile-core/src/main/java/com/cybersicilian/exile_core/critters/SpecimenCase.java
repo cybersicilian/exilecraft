@@ -64,7 +64,7 @@ public final class SpecimenCase {
     public static final ResourceLocation COLLECTION = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "insect_collection");
     static final String INSECTA = "Insecta";
     /** Bok's full nets: {@code butterflies:butterfly_net_<species>} and the fireproof ones, each holding one butterfly. */
-    static final Pattern BOK_NET = Pattern.compile("(fireproof_)?butterfly_net_([a-z0-9_]+)");
+    static final Pattern BOK_NET = Pattern.compile("(fireproof_)?butterfly_net_([a-z0-9_.-]+)");
     static final String BOK = "butterflies";
 
     static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(ExileCore.MODID);
@@ -207,8 +207,8 @@ public final class SpecimenCase {
         player.setItemInHand(hand, held.get().net());
         player.level().playSound(null, pos, SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.BLOCKS, 0.8f, 1.3f);
         Bestiary.study(player, page.get(), 1);   // a pinned insect is looked at closely
-        String first = "specimen_pinned:" + page.get();
-        if (!ExileXp.of(player).progress().seen(first)) {
+        String first = "specimen_pinned:" + BestiaryBook.studyKey(page.get());
+        if (BestiaryBook.studyPages(page.get()).stream().noneMatch(id -> ExileXp.of(player).progress().seen("specimen_pinned:" + id))) {
             ExileXp.of(player).progress().first(first);
             NicheActs.credit(player, NicheActs.CURATE, page.get(), 0);
         }

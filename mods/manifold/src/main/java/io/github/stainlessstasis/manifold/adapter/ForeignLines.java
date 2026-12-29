@@ -202,6 +202,7 @@ public final class ForeignLines {
     /** The adapted lines, regrouped when edges came or went or the radius changed. */
     public Collection<AdaptedLine> lines(int radius) {
         if (regroup || radius != groupedRadius) {
+            lines.values().forEach(AdaptedLine::checkpoint);
             regroup = false;
             groupedRadius = radius;
             List<List<ForeignEdge>> groups = EdgeGrouping.group(new ArrayList<>(edges.values()), (a, b) -> near(radius, a, b));
@@ -277,11 +278,12 @@ public final class ForeignLines {
     // --- saved data ---
 
     public AdapterData save() {
+        lines.values().forEach(AdaptedLine::checkpoint);
         List<AdapterData.Edge> savedEdges = new ArrayList<>(edges.size());
         for (ForeignEdge edge : edges.values()) {
             List<AdapterData.Rate> rates = new ArrayList<>();
             edge.recordForSave(lastTick).forEach((flow, rate) ->
-                    rates.add(new AdapterData.Rate(flow.kind(), flow.resource(), flow.intoEngine(), rate)));
+                    rates.add(new AdapterData.Rate(flow.kind(), flow.resource(), flow.intoEngine(), rate, edge.remainder(flow))));
             savedEdges.add(new AdapterData.Edge(edge.pos(), rates));
         }
         List<AdapterData.Energy> savedEnergy = new ArrayList<>(energy.size());
@@ -298,7 +300,9 @@ public final class ForeignLines {
         for (AdapterData.Edge saved : data.edges()) {
             Map<Flow, Double> record = new HashMap<>();
             for (AdapterData.Rate rate : saved.rates()) record.put(rate.flow(), rate.perTick());
-            edges.put(saved.pos(), new ForeignEdge(saved.pos(), record, false, 0));
+            ForeignEdge edge = new ForeignEdge(saved.pos(), record, false, 0);
+            for (AdapterData.Rate rate : saved.rates()) edge.remember(rate.flow(), rate.remainder());
+            edges.put(saved.pos(), edge);
         }
         for (AdapterData.Energy saved : data.energy()) {
             GridEnergyBuffer buffer = newEnergyBuffer();

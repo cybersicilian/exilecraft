@@ -1,5 +1,9 @@
 package com.cybersicilian.exile_core.progress;
 
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.decoration.ArmorStand;
@@ -17,9 +21,17 @@ import net.minecraft.world.inventory.Slot;
  * chunk loads alike; a frame or stand a player fills afterwards is untouched, since no system hands a player a cut item
  * ({@link CutItems}). A chest a template filled with fixed contents (not a loot table) loses its cut items when a player
  * opens it: every slot of an opened menu that isn't the player's own inventory is cleared of them.
+ * Retired keepsakes survive storage and display in old worlds. Trade, recipes and mob drops still treat them as cut.
  */
 public final class CutGear {
+    private static final TagKey<Item> KEEPSAKES = TagKey.create(Registries.ITEM,
+            ResourceLocation.parse("exile_core:retired_keepsakes"));
+
     private CutGear() {}
+
+    private static boolean clear(ItemStack stack) {
+        return CutItems.cut(stack) && !stack.is(KEEPSAKES);
+    }
 
     public static void init(IEventBus game) {
         game.addListener(CutGear::onJoin);
@@ -29,7 +41,7 @@ public final class CutGear {
     static void onOpen(PlayerContainerEvent.Open event) {
         if (event.getEntity().level().isClientSide()) return;
         for (Slot slot : event.getContainer().slots) {
-            if (slot.container != event.getEntity().getInventory() && CutItems.cut(slot.getItem())) slot.set(ItemStack.EMPTY);
+            if (slot.container != event.getEntity().getInventory() && clear(slot.getItem())) slot.set(ItemStack.EMPTY);
         }
     }
 
@@ -37,11 +49,11 @@ public final class CutGear {
         if (event.getLevel().isClientSide()) return;
         switch (event.getEntity()) {
             case ItemFrame frame -> {
-                if (CutItems.cut(frame.getItem())) frame.setItem(ItemStack.EMPTY, false);
+                if (clear(frame.getItem())) frame.setItem(ItemStack.EMPTY, false);
             }
             case ArmorStand stand -> {
                 for (EquipmentSlot slot : EquipmentSlot.values()) {
-                    if (CutItems.cut(stand.getItemBySlot(slot))) stand.setItemSlot(slot, ItemStack.EMPTY);
+                    if (clear(stand.getItemBySlot(slot))) stand.setItemSlot(slot, ItemStack.EMPTY);
                 }
             }
             case Mob mob -> {

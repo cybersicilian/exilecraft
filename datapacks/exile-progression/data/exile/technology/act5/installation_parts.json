@@ -1,0 +1,24 @@
+{
+  "_comment": "Act 5 installation-parts (#1145): its 5 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [
+    "exile:act4/installation_parts"
+  ],
+  "ingredients": [
+    {
+      "item": "exile_core:foundry_kit"
+    },
+    {
+      "item": "exile_core:gearwork_kit"
+    }
+  ],
+  "count": 52,
+  "time": 25,
+  "unlocks": [
+    "exile_core:installation_hot_blast_winding",
+    "exile_core:installation_injector_bell",
+    "exile_core:installation_nocturne_chalice",
+    "exile_core:installation_shade_reliquary",
+    "exile_core:installation_vitae_siphon"
+  ],
+  "order": 517
+}

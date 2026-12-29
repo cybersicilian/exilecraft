@@ -184,7 +184,16 @@ The existing Deep sources match `#exile_core:exposure/the_deep`, which contains 
 
 **Implementation, 2026-12-27:** Fathom exposure now keeps the Deep's ten-block bands through depth 103, then adds a band each 100 blocks. Separate lit and dark sources preserve breath squeeze and doubled darkness. The sounding uses the same curve. `#exile_core:fathom_hulls_800` rates the Alex's Caves submarine through depth 800 inclusive, with warnings approaching and exceeding that rating; an unrated vehicle offers no exemption. Air at the head still shelters, exposure fades away from a source, and a sealed-room bed cures pressure sickness. No progression flag or save data was added.
 
-This is uncompiled and unplayed. A vehicle's damage or leak state is not exposed by the integration: rating exhaustion removes the vehicle exemption but does not model a damaged hull leaking inside its rating. Verify that submarine passengers' head-fluid state permits exposure beyond the rating, and add a real leak hook only against a verified vehicle contract. Compile and check lit and dark water, breathing, air pockets and flooding, seam crossings in both directions, the rating boundary, boarding and dismount, multiple riders and old saves. Keep #3689 open until these pass.
+An Alex’s Caves submarine protects its passengers through depth 800 at damage levels 0 to 3. Level 4 ends protection.
+A built Deep Seas hull uses its material and shape. Trim it with ballast, check the goggles for weak panels and
+supply the oxygen diffuser. A steel cable reaches 1,000 blocks. A dry compartment shelters everyone whose eyes
+are in air. Flooding restores the usual pressure and breath costs. A breathing tank replaces air and does not
+remove pressure sickness.
+
+For #3689 compare lit and dark water, a submerged dry room, a flooded room, boarding, dismount and repairs.
+Test both sides of the seam, old saves, multiple passengers and depths 799 to 801. Verify the server loads
+the diver setting and the pressure model still damages weak hulls. With diver pressure disabled, check that no
+copper suit meter or crushing thought appears past 108 blocks. Exile exposure and hull alarms still apply.
 
 ## What is down there
 

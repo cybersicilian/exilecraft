@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.compat.jei;
 
+import com.cybersicilian.exile_core.recipes.Catalogue;
+import com.cybersicilian.exile_core.recipes.Known;
 import com.cybersicilian.exile_core.recipes.Leaf;
 import com.cybersicilian.exile_core.recipes.PageKind;
 import com.cybersicilian.exile_core.recipes.Things;
@@ -46,19 +48,35 @@ final class JeiLeaf<R> implements Leaf {
     private IRecipeLayoutDrawable<R> layout;
     private boolean failed;
     private List<Things> inputs, outputs, catalysts;
-    private int ticked = -1;
+    private int ticked = -1, generation = Catalogue.generation();
+    private final boolean enchantments;
 
     JeiLeaf(JeiLibrary library, IRecipeCategory<R> category, R recipe, List<IFocus<?>> focus) {
         this.library = library;
         this.category = category;
+        this.enchantments = EnchantmentExamples.KIND.equals(category.getRecipeType().getUid());
         this.recipe = recipe;
         this.focus = focus;
     }
 
+    private void refresh() {
+        if (generation == Catalogue.generation()) return;
+        generation = Catalogue.generation();
+        layout = null;
+        failed = false;
+        inputs = outputs = catalysts = null;
+        ticked = -1;
+    }
+
+    private IRecipeLayoutDrawable<R> build() {
+        return library.runtime().getRecipeManager().createRecipeLayoutDrawable(category, recipe,
+                library.runtime().getJeiHelpers().getFocusFactory().createFocusGroup(focus), BARE, 0).orElse(null);
+    }
+
     private IRecipeLayoutDrawable<R> layout() {
+        refresh();
         if (layout == null && !failed) {
-            layout = library.runtime().getRecipeManager().createRecipeLayoutDrawable(category, recipe,
-                    library.runtime().getJeiHelpers().getFocusFactory().createFocusGroup(focus), BARE, 0).orElse(null);
+            layout = enchantments ? EnchantmentExamples.layout(this::build) : build();
             failed = layout == null;
         }
         return layout;
@@ -66,6 +84,7 @@ final class JeiLeaf<R> implements Leaf {
 
     /** Reads what the recipe takes and gives, once; the layout itself is let go until the leaf is drawn. */
     private void read() {
+        refresh();
         if (inputs != null) return;
         boolean held = layout != null;
         inputs = new ArrayList<>();
@@ -74,6 +93,8 @@ final class JeiLeaf<R> implements Leaf {
         IRecipeLayoutDrawable<R> l = layout();
         if (l == null) return;
         for (IRecipeSlotView slot : l.getRecipeSlotsView().getSlotViews()) {
+            // UEI advertises applicability as INPUT for lookup. These are examples, never a bill of materials.
+            if (enchantments && slot.getSlotName().filter("applicable_slots"::equals).isPresent()) continue;
             Things t = things(slot);
             if (t.isEmpty()) continue;
             if (slot.getRole() == RecipeIngredientRole.INPUT) inputs.add(t);
@@ -93,6 +114,9 @@ final class JeiLeaf<R> implements Leaf {
 
     @Override
     public ResourceLocation id() { return category.getRegistryName(recipe); }
+
+    @Override
+    public boolean plans() { return !enchantments && Leaf.super.plans(); }
 
     @Override
     public List<Things> inputs() {
@@ -123,10 +147,26 @@ final class JeiLeaf<R> implements Leaf {
         IRecipeLayoutDrawable<R> l = layout();
         if (l == null) return;
         int now = Minecraft.getInstance().gui.getGuiTicks();
-        if (now != ticked) l.tick();
+        if (now != ticked) {
+            l.tick();
+            if (Known.on() && !Known.previewing()) project(l);
+        }
         ticked = now;
         l.setPosition(0, 0);
         l.drawRecipe(g, mx, my);
+    }
+
+    /** JEI refreshes overrides when the cycle advances. Leave the recipe and its transfer data intact. */
+    private void project(IRecipeLayoutDrawable<R> view) {
+        for (IRecipeSlotView slot : view.getRecipeSlotsView().getSlotViews()) {
+            if (!(slot instanceof IRecipeSlotDrawable drawable)) continue;
+            var shown = slot.getDisplayedIngredients().toList();
+            var met = shown.stream().filter(t -> Known.visible(library.thing(t))).toList();
+            if (met.size() == shown.size()) continue;
+            drawable.clearDisplayOverrides();
+            var override = drawable.createDisplayOverrides();
+            if (!met.isEmpty()) override.addTypedIngredients(met);
+        }
     }
 
     @Override
@@ -140,7 +180,9 @@ final class JeiLeaf<R> implements Leaf {
         ITypedIngredient<?> shown = slot.getDisplayedIngredient().orElse(null);
         if (shown == null) return null;
         Rect2i at = slot.getAreaIncludingBackground();
-        return new Spot(things(slot), library.thing(shown), at.getX() + under.offset().x(), at.getY() + under.offset().y(), at.getWidth(), at.getHeight());
+        var thing = library.thing(shown);
+        if (!Known.previewing() && !Known.visible(thing)) return null;
+        return new Spot(things(slot).displayed(), thing, at.getX() + under.offset().x(), at.getY() + under.offset().y(), at.getWidth(), at.getHeight());
     }
 
     @Override

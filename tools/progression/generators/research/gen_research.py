@@ -84,7 +84,9 @@ def ledger_items(spec, reserved=None):
                     found.setdefault((a, "food"), set()).add(item)
     grouped = {}
     for (act, family), items in found.items():
-        key = (act, family if len(items) >= spec["min_items"] else spec["small"])
+        # Keep existing workshop unlocks together when a new recipe crosses the family threshold.
+        shared = family in spec.get("workshop_families", {}).get(str(act), ())
+        key = (act, spec["small"] if shared or len(items) < spec["min_items"] else family)
         grouped.setdefault(key, set()).update(items)
     return {k: sorted(v) for k, v in grouped.items()}, all_by_act
 

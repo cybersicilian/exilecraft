@@ -549,3 +549,25 @@ keys.vampirism.blood_potion_crafting:key.keyboard.unknown
 keys.vampirism.auto:key.keyboard.unknown
 keys.werewolves.bite:key.keyboard.v
 keys.werewolves.leap:key.keyboard.unknown
+# Punchy, Punchy Moves, Aero Cam Sync and Electrodynamics (client report, 2026-12-10).
+key.aero_cam_sync.devtest.collision:key.keyboard.semicolon
+key.aero_cam_sync.devtest.policy:key.keyboard.backspace
+key.aero_cam_sync.devtest.probe:key.keyboard.apostrophe
+key.aero_cam_sync.devtest.snapshot:key.keyboard.right.bracket
+key.aero_cam_sync.devtest.suppress:key.keyboard.left.bracket
+key.aero_cam_sync.devtest.third_person:key.keyboard.period
+key.aero_cam_sync.devtest.vanilla_eye:key.keyboard.backslash
+key.electrodynamics.jetpackascend:key.keyboard.space
+key.electrodynamics.jetpackmode:key.keyboard.m
+key.electrodynamics.servoleggingsmode:key.keyboard.l
+key.electrodynamics.swapbattery:key.keyboard.r
+key.electrodynamics.togglenvgs:key.keyboard.n
+key.electrodynamics.toggleservoleggings:key.keyboard.k
+key.punchy.inspect:key.keyboard.i
+key.punchy.open_main_menu:key.keyboard.f8
+key.punchy.triggerable.punchy_sword_inspect_old:key.keyboard.j
+key.punchy.triggerable.punchy_sword_inspect_rework:key.keyboard.g
+key.punchy_moves.camera_editor:key.keyboard.f7
+key.punchy_moves.camera_toggle_v:key.keyboard.v
+key.punchy_moves.emote_menu:key.keyboard.c
+key.punchy_moves.free_camera:key.keyboard.b

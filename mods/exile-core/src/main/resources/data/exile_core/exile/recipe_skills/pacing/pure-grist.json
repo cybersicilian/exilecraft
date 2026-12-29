@@ -3,6 +3,7 @@
   "skill": "farming",
   "level": 65,
   "recipes": [
+    "mysticalagradditions:paxel/supremium",
     "mysticalagriculture:seed/crafting/diamond",
     "mysticalagriculture:seed/crafting/hepatizon",
     "mysticalagriculture:seed/crafting/manyullyn",

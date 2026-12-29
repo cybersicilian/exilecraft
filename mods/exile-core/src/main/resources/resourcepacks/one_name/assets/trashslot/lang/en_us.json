@@ -1,0 +1,6 @@
+{
+  "key.trashslot.delete": "Discard Stack",
+  "key.trashslot.delete_all": "Discard All Matching Stacks (Only Last Recoverable)",
+  "trashslot.hint.deletionDenied": "You can’t discard this item here.",
+  "tooltip.trashslot.trash_item": "Discard for no reward. Click to recover the last stack."
+}

@@ -15,9 +15,8 @@ jars plus Kaleidoscope Cookery and Crabber's Delight (`tools/progression/index_j
 - **Kaleidoscope's wok is the one wok** (DESIGN-CALLS, food item 3). Wok & Bowl's wok and bamboo steamer are cut.
   Its 9 stir-fries are now Kaleidoscope wok (`pot`) recipes, and its 6 dumplings, buns and rice dishes are
   Kaleidoscope steamer recipes. The dishes stay.
-- **Brewery's beers and whiskeys are keg recipes.** All 16 now ferment in Brewin' and Chewin's keg from water and
-  their grains: beers take 4800 ticks, and the copper and netherite tier drinks 9600 and 12000. Each is an Exile Core
-  fluid (`Beverages.FLUIDS`, `exile/beverages/brewery.json`). The keg pours beer into the wooden mug, and whiskey and
+- **Brewery's beers and whiskeys are keg recipes.** All 16 ferment in Brewin' and Chewin's keg. Hopped wheat finishes plain beer with hops and dried wheat. Dark Brew blends three whiskeys. For timing, beers take 4800 ticks, and the copper and netherite tier drinks 9600 and 12000. Each is an Exile Core
+  fluid (`Beverages.FLUIDS`, `exile/beverages/brewery.json`). The keg pours beer into the same tankard used for plain beer, and whiskey and
   Dark Brew into a glass bottle. The three brewing stations, their brew events, the breathalyzer and the Beer
   Elemental are cut.
 - **Expanded Delight's casks are the one cheese** (food item 4). Meadow's cheese form and rennet are cut, and its
@@ -41,6 +40,10 @@ jars plus Kaleidoscope Cookery and Crabber's Delight (`tools/progression/index_j
 - **WilderNature.** Its new animals: beaver, boar, cassowary, dog, mini sheep, scorpion, squirrel, swift fox,
   termite, water buffalo, and the woolly, umbra and warped cows. Each has a Systema name in `tools/bestiary`.
 - **Beachparty, Camping.** The palm bar and cocktails. The sleeping bags and tents are woven on the loom (Tailoring).
+  A bag on the ground or in a tent gives one layer of insulation while sleeping. Both train Bushcraft at least
+  64 blocks from a home or town. Sleeping at camp keeps your respawn point. A night in your own home or a
+  housemate’s home restores the home bonus and uses home quality for healing. Hardy Traveller can rest anywhere.
+  A sealed room can still relieve pressure sickness away from home.
 - **Furniture, Hearth & Timber, Lili's Pottery.** Furniture. Every block is in `exile/furniture/` with its category,
   value, room and act.
 

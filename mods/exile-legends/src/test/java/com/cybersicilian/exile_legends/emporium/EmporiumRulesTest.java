@@ -15,6 +15,19 @@ import org.junit.jupiter.api.Test;
 
 /** Rhev Boul's door rules (Ian, 2026-12-04) and his junk. */
 class EmporiumRulesTest {
+    @Test
+    void stockExclusionsPreserveOriginalActsAndOtherSeeds() {
+        var wheat = new PoolItem("minecraft:wheat_seeds", 0);
+        var grist = new PoolItem("mysticalagriculture:diamond_seeds", 9);
+        var egg = new PoolItem("minecraft:dragon_egg", 8);
+        var tool = new PoolItem("mysticalagradditions:supremium_paxel", 9);
+        var all = List.of(wheat, grist, egg, tool);
+        assertEquals(List.of(wheat, tool), Oddments.stock(all,
+                List.of("mysticalagriculture:*_seeds", "minecraft:dragon_egg")));
+        assertEquals(all, Oddments.stock(all, List.of()));
+        assertEquals(4, all.size());
+    }
+
     private static final String OVER = "minecraft:overworld";
 
     @Test

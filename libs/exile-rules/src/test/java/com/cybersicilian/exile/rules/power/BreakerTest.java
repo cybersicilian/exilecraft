@@ -6,6 +6,27 @@ import org.junit.jupiter.api.Test;
 
 class BreakerTest {
     @Test
+    void everySupplyUpToTheRatingAgreesWithTheResetThreshold() {
+        for (int supply = 0; supply <= Breaker.RATED_FE; supply++) {
+            for (int demand : new int[]{0, Math.max(0, supply - 1), supply, supply + 1, Breaker.PROBE_FE}) {
+                int passed = Math.min(supply, demand);
+                assertEquals(supply > 0 && demand > supply, Breaker.overloaded(passed, supply - passed, demand));
+                assertEquals(demand <= supply, Breaker.cleared(supply, demand));
+            }
+        }
+        assertFalse(Breaker.cleared(Integer.MAX_VALUE, Breaker.PROBE_FE));
+        assertFalse(Breaker.overloaded(80, 0, 80));
+    }
+
+    @Test
+    void aPullDoesNotRefillTheTickBudget() {
+        for (int taken = 0; taken <= Breaker.RATED_FE; taken++) {
+            assertEquals(0, Breaker.room(Breaker.RATED_FE - taken, taken));
+            assertEquals(Breaker.RATED_FE - taken, Breaker.room(0, taken));
+        }
+    }
+
+    @Test
     void aShortTickIsALoadThatTookEverythingAndWantedMore() {
         assertTrue(Breaker.isShort(50, 0, 150), "took all 50, wanted 150 more");
         assertFalse(Breaker.isShort(50, 10, 150), "current was left over: the line keeps up");

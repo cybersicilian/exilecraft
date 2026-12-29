@@ -148,18 +148,11 @@ final class Farming {
          */
         private void harvest(ServerLevel level, BlockPos spot) {
             BlockState ripe = level.getBlockState(spot);
-            Item seedItem = ripe.getBlock().asItem();
+            Item seedItem = ripe.getBlock().getCloneItemStack(level, spot, ripe).getItem();
             List<ItemStack> drops = new ArrayList<>(Block.getDrops(ripe, level, spot, null));
-            level.removeBlock(spot, false);
+            if (!level.removeBlock(spot, false)) return;
             boolean keeps = pegged(field).map(seedItem::equals).orElse(true);   // a crop peg turns the field over to its crop
-            boolean resown = false;
-            if (keeps) {
-                ItemStack pinned = CoreWork.pinnedSeed(level, spot, seedItem);
-                if (!pinned.isEmpty()) {
-                    resown = plant(level, spot, ripe.getBlock(), pinned);
-                    if (!resown) drops.add(pinned);
-                }
-            }
+            boolean resown = keeps && CoreWork.plantPinned(level, spot, ripe.getBlock().defaultBlockState(), seedItem);
             for (ItemStack d : drops) {
                 if (!resown && keeps && d.is(seedItem) && CoreWork.inSeason(level, spot, ripe.getBlock().defaultBlockState())
                         && plant(level, spot, ripe.getBlock(), d.copyWithCount(1))) {
@@ -180,7 +173,7 @@ final class Farming {
         private static boolean plant(ServerLevel level, BlockPos spot, Block crop, ItemStack seed) {
             BlockState s = crop.defaultBlockState();
             if (!level.getBlockState(spot).isAir() || !s.canSurvive(level, spot)) return false;
-            level.setBlockAndUpdate(spot, s);
+            if (!level.setBlockAndUpdate(spot, s)) return false;
             CoreWork.planted(level, spot, s, seed);
             return true;
         }

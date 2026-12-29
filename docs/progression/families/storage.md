@@ -32,6 +32,9 @@ Data pack (`datapacks/exile-progression/data/{ae2,extendedae,megacells,storagedr
 
 - **AE2 gates.** Inscriber and charger need steel and nickel; the controller needs a Nether Star; the condenser needs
   platinum; the quantum ring, spatial IO port and wireless receiver need prometheum.
+- **Wireless terminals (Act 9).** Make a receiver with prometheum. Combine any two of the wireless crafting,
+  pattern access and pattern encoding terminals into one Universal Terminal. Add the third to use all three modes.
+  Carry a terminal for hand use. Wear one in the accessory pool for [automatic ammunition](../../ammo-and-turrets.md).
 - **Certus grown in Liquid Resonance.** A new transform (`ae2:transform/budding_certus_from_nether_star`): a Nether Star,
   a quartz block and Resonium salts dropped in Liquid Resonance (`#c:experience`) give flawed budding certus. The budding
   steps and certus regrowth now need Liquid Resonance instead of water. Fluix stays charged certus, redstone and quartz in water.
@@ -100,8 +103,8 @@ What is left is compiling and seeing them, tracked in [systems/storage.md](../..
    - Where: Exile Core stockpile code, plus a Storage Drawers compat class.
    - Done when: craft-from-nearby takes from a drawer, and a chest refuses a block.
 3. **The backpack is the inventory growth**
-   - What: Core keeps the player's own inventory at 18 slots. A backpack's upgrades work only from the Curios back slot.
-   - Why: design "Inventory" and #95 and #16. Backpack sizes 9/18/27/36 bring the player to 27/36/45/54.
+   - What: Start with 18 personal slots including the hotbar. Packrat, Pouches and Expedition Kit can open two more nine-slot rows in total. A backpack's upgrades work only from the Curios back slot.
+   - Why: design "Inventory" and #95 and #16. Backpacks add 9/18/27/36 independently. That gives 27/36/45/54 at base capacity and 45/54/63/72 with both extra rows.
    - Where: an Exile Core inventory mixin; Sophisticated Backpacks compat.
    - Done when: a new player has 18 slots, and a worn leather backpack makes 27.
 4. **Crafting grids sized by CraftGrid**

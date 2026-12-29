@@ -22,6 +22,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
+import static com.cybersicilian.exile_core.storage.StorageRules.sameRefill;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.block.Blocks;
@@ -49,6 +50,20 @@ public final class SeedPacketGameTest {
 
     static Genome swift() {
         return CropGenomicsGameTest.line("minecraft:wheat", "fair", "brisk", "frost_hardy");
+    }
+
+    @GameTest(template = "empty")
+    public static void refillKeepsTheSelectedLine(GameTestHelper h) {
+        ItemStack last = CropGenetics.withGenome(new ItemStack(Items.WHEAT_SEEDS), gold());
+        h.assertTrue(sameRefill(last, last.copyWithCount(16)), "stack count should not matter");
+        h.assertTrue(!sameRefill(last, new ItemStack(Items.WHEAT_SEEDS)), "plain wheat has no selected line");
+        h.assertTrue(!sameRefill(last, CropGenetics.withGenome(new ItemStack(Items.WHEAT_SEEDS), swift())),
+                "unnamed wheat lines must not replace each other");
+        ItemStack worn = new ItemStack(Items.IRON_HOE);
+        worn.setDamageValue(7);
+        h.assertTrue(sameRefill(new ItemStack(Items.IRON_HOE), worn) && worn.getDamageValue() == 7,
+                "a used spare hoe should keep its wear");
+        h.succeed();
     }
 
     @GameTest(template = "empty")
@@ -175,11 +190,13 @@ public final class SeedPacketGameTest {
         net.minecraft.world.level.block.Block.getDrops(ripe, level, at, null);
         level.removeBlock(at, false);
         com.cybersicilian.exile_core.api.CropTraits traits = com.cybersicilian.exile_core.api.ExileServices.cropTraits();
-        ItemStack seed = traits.pinnedSeed(level, at, Items.WHEAT_SEEDS);
-        if (seed.isEmpty()) { h.fail("the pin should hand the farmhand a seed of its line"); return; }
-        net.minecraft.world.level.block.state.BlockState sown = Blocks.WHEAT.defaultBlockState();
-        level.setBlockAndUpdate(at, sown);
-        traits.planted(level, at, sown, seed);
+        var sown = Blocks.WHEAT.defaultBlockState();
+        if (traits.plantPinned(level, at, sown, Items.CARROT) || HolderItem.lines(pin.packet()).total() != 3) {
+            h.fail("a mismatched seed should leave the pin alone"); return;
+        }
+        if (!traits.plantPinned(level, at, sown, Items.WHEAT_SEEDS)) {
+            h.fail("the pin should plant a seed of its line"); return;
+        }
         h.runAfterDelay(2, () -> {
             h.assertBlockPresent(Blocks.WHEAT, crop);
             Optional<Genome> g = PlantedGenes.get(level, at);

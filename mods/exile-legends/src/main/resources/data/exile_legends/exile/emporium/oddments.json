@@ -1,5 +1,22 @@
 {
   "_doc": "Rhev Boul's junk (docs/emporium.md): how many lots a visit, how often each quirk comes up, and the tables. {item} is the item's own name; {owner}, {place} and {num} are filled from the lists below. No Mending: the pack has none (vanilla.csv). A knack is +1 to max_knack_levels in one skill while held or worn (Exile Core's skill_level attributes; any skill with one, unless a 'skills' list names them), and carries a skill's flat bonus past 99.",
+  "exclude": [
+    "exile_commons:*_bead", "exile_commons:*_bead_pile",
+    "exile_frontier:*_core", "exile_frontier:key_of_*", "exile_frontier:archon_key",
+    "exile_frontier:hundredcar_crown", "exile_frontier:hundredcar_ruby_lens",
+    "exile_frontier:royal_comb", "exile_frontier:gearwork_heart",
+    "exile_frontier:cold_crucible", "exile_frontier:keepers_crucible", "exile_frontier:regents_ember",
+    "exile_frontier:orrery_gimbal", "exile_frontier:register_shut", "exile_frontier:cracked_seal",
+    "exile_frontier:stilled_canopic_heart", "exile_frontier:consorts_prism", "exile_frontier:lodestar",
+    "exile_frontier:regents_nucleus", "exile_frontier:seal_shard", "exile_frontier:seneschals_crown",
+    "minecraft:nether_star", "minecraft:dragon_egg", "tconstruct:dragon_scale",
+    "botania:gaia_spirit", "botania:gaia_ingot",
+    "mysticalagradditions:*_crux", "mysticalagradditions:withering_soul",
+    "mysticalagradditions:nether_star_shard", "mysticalagradditions:dragon_egg_chunk",
+    "mysticalagriculture:*_seeds", "mysticalagriculture:*_crop", "mysticalagriculture:*_essence",
+    "mysticalagriculture:prosperity_*", "mysticalagriculture:infusion_altar",
+    "mysticalagriculture:infusion_pedestal", "create_diamond_factory:*"
+  ],
   "lots": 12,
   "enchant_chance": 0.45,
   "name_chance": 0.4,

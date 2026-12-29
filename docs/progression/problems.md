@@ -5,7 +5,7 @@ principle (`README.md` § Principles): aim for roads from two lenses from Act 4 
 a distinct thing to do, and the game tests a condition, not a key item. The roads below are known examples,
 not the answers: anything that meets a problem's test solves it.
 
-56 problems, 200 roads: 48 built, 136 wired, 16 designed, 0 hole. 0 errors, 0 notes against the principle.
+56 problems, 200 roads: 47 built, 150 wired, 3 designed, 0 hole. 0 errors, 0 notes against the principle.
 
 ## Summary
 
@@ -55,7 +55,7 @@ not the answers: anything that meets a problem's test solves it.
 | 7 | smog | alchemy, husbandry, knowledge, tech (4/3) | 0 of 4 |  |
 | 7 | wither | fight, magic, summon, tech (4/3) | 3 of 4 |  |
 | 8 | dissonance-front | alchemy, build, husbandry, tech (4/3) | 0 of 4 |  |
-| 8 | dragon | fight, magic, summon, tech (4/3) | 3 of 4 |  |
+| 8 | dragon | fight, magic, summon, tech (4/3) | 2 of 4 |  |
 | 8 | end-void | alchemy, build, gear, magic, move (5/3) | 4 of 5 |  |
 | 8 | land-contamination | alchemy, build, gear, knowledge, tech (5/3) | 2 of 6 |  |
 | 8 | radiation | alchemy, build, gear, knowledge (4/3) | 2 of 4 |  |
@@ -631,7 +631,7 @@ Get through the Deep Dark and past the Warden.
 | Lens | Verb | Road | Delivered by | Status |
 | --- | --- | --- | --- | --- |
 | stealth | move unheard | Sneak, walk on wool, and wall a camp in soundproof glass. | `deeperdarker:otherside` | ● built |
-| gear | wear silence | An echo shard on tool or armour (Hushed): kills and footsteps send no vibration. | `tconstruct:modifiers` | ○ designed #1073 |
+| gear | wear silence | Hushed armour quiets steps and landings. A Hushed weapon suppresses vibrations from its hits and immediate kills. | `tconstruct:modifiers` | ◐ wired #1073 |
 | gear | hear it coming and stand in its boom | Hear it and take its boom: sculk bone on a helmet (Echolocation) lights what moves through the walls; resonarium plating (Sonic Ward) takes a fifth of the sonic boom per piece. | `tconstruct:modifiers` | ● built |
 | tech | watch and lure it with machines | The radar's pulse lights the Warden through the walls; a brass speaker draws it off. | `create_things_and_misc:sculk_gadgets` | ● built |
 | fight | kill it | Kill it. | `minecraft:bosses` | ● built |
@@ -645,7 +645,7 @@ Cross the Otherside's floor: sculk jaws bite from the ground, geysers erupt and 
 | Lens | Verb | Road | Delivered by | Status |
 | --- | --- | --- | --- | --- |
 | knowledge | read the floor | Read which ground is safe before crossing it: jaws, geysers and tendrils show their tells. | `deeperdarker:otherside` | ● built #1079 |
-| build | pave a path | Lay a path of placed blocks across the bad ground, and leave it for the party. | `minecraft:building` | ○ designed #1079 |
+| build | bridge above the hazards | Bridge above jaws and geysers to avoid stepping on them. Stay clear of hanging tendrils. | `minecraft:building` | ○ designed #3751 |
 | husbandry | eat at the Deep Table | Eat at the Deep Table (Lamplit Chowder or Bloom Berry Tart, from the Otherside's own fish and berries): for the dish's minutes sculk jaws don't close on you. Geysers and tendrils still act. | `exile_core:food` | ◐ wired #3500 |
 
 ## Act 7: renewables
@@ -671,22 +671,22 @@ Eat safely beside your own industry: mercury and arsenic from polluted chunks bu
 | Lens | Verb | Road | Delivered by | Status |
 | --- | --- | --- | --- | --- |
 | tech | scrub the stack | Air scrubbers by the roasters and stacks take the mercury and arsenic out of the air. |  | ◐ wired #981 |
-| husbandry | farm and fish upwind | Grow, graze and fish in clean chunks, away from the works. | `exile_core:food` | ○ designed #981 |
-| alchemy | take charcoal | Activated charcoal clears the toxin load you carry. | `exile_core:alchemy` | ○ designed #981 |
-| knowledge | assay before you eat | Tainted food shows a tell, and an assay puts a number on it. | `exile_core:body` | ○ designed #981 |
+| husbandry | farm and fish in clean air | Grow crops and fish in clean chunks. A sealed, filtered greenhouse protects crops in polluted air. | `exile_core:food` | ◐ wired #981 |
+| alchemy | take charcoal | A charcoal draught clears the body’s metal load and blocks uptake while active. | `exile_core:alchemy` | ◐ wired #981 |
+| knowledge | inspect a serving | Look for the taint warning. Hold Shift to read the mercury and arsenic in a serving. | `exile_core:body` | ◐ wired #981 |
 
 ## Act 7: wither
 
-Beat the Wither's phased fight at the fortress altar.
+Defeat the Wither in the Tithe Court at the fortress altar.
 
-**Test:** its health through each phase
+**Test:** Pass the timed brand or bank it at a post. Survive the Collection and strike when the Wither is pinned.
 
 | Lens | Verb | Road | Delivered by | Status |
 | --- | --- | --- | --- | --- |
 | fight | trade blows in warded gear | Melee and ranged, Withering-proof gear. | `witherreincarnated:wither_fight`, `tconstruct:tools` | ● built |
 | magic | cast and ward | Spells and wards. | `irons_spellbooks:spells`, `irons_spellbooks:wards` | ● built |
 | summon | command a raised host | A raised host of Goety's servants. | `goety:necromancy` | ● built |
-| tech | emplace artillery first | Artillery set up before the summon. | `createbigcannons:artillery` | ○ designed #1130 |
+| tech | emplace artillery first | Test a cannon in the court before summoning. Damage attributed to an attacker more than 20 blocks from the centre is refused. | `createbigcannons:artillery` | ○ designed #3751 |
 
 ## Act 8: dissonance-front
 
@@ -703,16 +703,16 @@ Hold back the Dissonance, the sour ground that spreads by contact and spreads fa
 
 ## Act 8: dragon
 
-Beat the Ender Dragon on its perch.
+Haul the Ender Dragon down with Seal winches and finish it on the ground.
 
-**Test:** its crystals and its health
+**Test:** Two chains can fill the haul. The dragon stays above zero health in the air. Its crystals burst when it wakes.
 
 | Lens | Verb | Road | Delivered by | Status |
 | --- | --- | --- | --- | --- |
-| fight | shoot the crystals, fight the perch | Bows and guns for the crystals, melee on the perch. | `minecraft:bosses`, `tconstruct:tools` | ● built |
+| fight | strike the grounded head | Use bows and guns from inside the arena, then focus the head when the dragon is down. | `minecraft:bosses`, `tconstruct:tools` | ● built |
 | magic | cast from range | Spells from range. | `irons_spellbooks:spells` | ● built |
-| tech | winch it down and shell it | The harpoon-and-winch rework, and artillery on the islands. | `createbigcannons:artillery` | ○ designed #2295 |
-| summon | hold the perch with servants | A Goety host stands on the perch and takes its dives while you work the crystals. | `goety:necromancy` | ● built |
+| tech | drive a winch | Latch two winches. A Create shaft turning at 128 RPM or faster at the back of a drum can supply one of its two crankers. | `create:kinetics`, `exile_frontier:bosses` | ◐ wired #2295 |
+| summon | guard the cranks with servants | Check whether a Goety host can protect a crank team during a dive. | `goety:necromancy` | ○ designed #3751 |
 
 ## Act 8: end-void
 
@@ -725,7 +725,7 @@ Cross the End's void between its broken islands.
 | move | fly a ship | A levitite airship holds its altitude without fuel. | `aeronautics:airships` | ● built |
 | magic | blink across | The ender school's blink. | `irons_spellbooks:spells` | ● built |
 | alchemy | leap in low gravity | Moonstep draught: lower gravity, longer jumps. | `exile_core:alchemy` | ● built |
-| gear | lunge across | An Enderite lunge ends behind its target, across a gap. | `tconstruct:tools` | ○ designed #1073 |
+| gear | lunge past a target | A fully charged sprint hit with Displace moves you past a target in reach. Check the landing first. Empty space may have no floor. | `tconstruct:tools` | ◐ wired #1073 |
 | build | bridge it | Bridge it. | `minecraft:end` | ● built |
 
 ## Act 8: land-contamination
@@ -806,10 +806,10 @@ Break the Second Starfall's war engines: the Sapper Leviathan, the Crane Foreman
 
 | Lens | Verb | Road | Delivered by | Status |
 | --- | --- | --- | --- | --- |
-| fight | work the lever under fire | Work the lever by hand under fire. | `exile_frontier:bosses` | ○ designed #2999 |
-| summon | send drones | CelesTech's combat drones. | `celestech:drones` | ○ designed #3001 |
-| tech | plug it by machine or get under the guns | A deployer plugs the card; a tunnel or a flier gets under the guns. | `create:contraptions` | ○ designed #3000 |
-| build | dig in and wall it | Dig in: a stone bunker inside the guns' minimum range, and stone laid in the bore's path. | `superbwarfare:fortifications`, `minecraft:building` | ○ designed #3000 |
+| fight | draw a lunge or cross the booms | Bait the Leviathan past the end of its chain and strike the exposed seams. Swap sides under the Foreman to cross its booms. | `exile_frontier:bosses` | ◐ wired #2999 |
+| summon | send a flying lure | Send an owned flying creature above the Harrier’s stall line while the lamps are clear. | `exile_frontier:bosses` | ◐ wired #3001 |
+| tech | fire a rocket above the line | Launch a firework above the Harrier’s stall line to draw a climb from the ground. | `exile_frontier:bosses` | ◐ wired #3001 |
+| build | shelter behind a stack | Use a girder stack or a solid wall to block the Foreman’s torch. Move when the hook lowers the stack. | `exile_frontier:bosses`, `minecraft:building` | ◐ wired #3000 |
 
 ## Act 10: hollow-star
 
@@ -821,10 +821,10 @@ _Reaching the Dark Realm is a boss lock (rule 12: the four keys in the Stellar C
 
 | Lens | Verb | Road | Delivered by | Status |
 | --- | --- | --- | --- | --- |
-| fight | crack the shell and cover the carriers | Crack the awake face's shell and emblem open by blade, bow or gun so the stars spill, and cover the carriers. | `exile_frontier:bosses` | ○ designed #2296 |
-| move | carry the stars out | Take a spilled star and carry it to the rift against the Draw: walk away during an Inhale, throw it to a nearer hand at a Recall. | `exile_frontier:bosses` | ○ designed #2296 |
-| build | put a wall in the beam | Any block stops a Lance and puts out a Lens Burn: raise a wall on the rubble, or stand behind a cooled reef. | `minecraft:building` | ○ designed #3200 |
-| gear | wear the four Reaches' answers | The Reaches' answers, worn: Pyrrhium lining halves Glassfall, a Grounding band halves an Arc Chain, a Prismium lens cuts the Glare. | `tconstruct:modifiers` | ○ designed #3200 |
+| fight | crack the shell and cover the carriers | Crack the awake face's shell and emblem open by blade, bow or gun so the stars spill, and cover the carriers. | `exile_frontier:bosses` | ◐ wired #2296 |
+| move | carry the stars out | Take a spilled star and carry it to the rift against the Draw: walk away during an Inhale, throw it to a nearer hand at a Recall. | `exile_frontier:bosses` | ◐ wired #2296 |
+| build | put a wall in the beam | Put solid cover between you and the beam. A temporary wall or a cooled reef blocks the Lance and shields you from Lens Burn while it stands. | `minecraft:building` | ◐ wired #3753 |
+| gear | wear the four Reaches' answers | Wear spring soles to halve the Draw or heat lining to halve direct Glassfall damage. Grounding halves Arc Chain damage. A lens shortens Glare. | `tconstruct:modifiers` | ◐ wired #3200 |
 
 ## Act 10: reach-gates
 

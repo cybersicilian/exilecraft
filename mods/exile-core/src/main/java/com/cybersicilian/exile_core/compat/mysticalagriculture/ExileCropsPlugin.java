@@ -61,12 +61,21 @@ public final class ExileCropsPlugin implements IMysticalAgriculturePlugin {
 
     @Override
     public void onPostRegisterCrops(ICropRegistry registry) {
+        // Agradditions resolves these by id before ordinary recipe ingredient swaps can help.
+        bossMaterial(registry, "gaia_spirit", "botania", "gaia_spirit");
+        bossMaterial(registry, "dragon_egg", "tconstruct", "dragon_scale");
         CropTier six = registry.getTiers().stream().filter(t -> t.getValue() == INSANIUM).findFirst().orElse(null);
         for (Crop crop : insanium) {
             if (six != null) crop.setTier(six);
             else crop.setEnabled(false);
         }
         if (six == null && !insanium.isEmpty()) LOG.info("Exile Core: no insanium grade (Mystical Agradditions), {} crops off", insanium.size());
+    }
+
+    private static void bossMaterial(ICropRegistry registry, String cropName, String owner, String itemName) {
+        if (!ModList.get().isLoaded(owner)) return;
+        Crop crop = registry.getCropById(ResourceLocation.fromNamespaceAndPath("mysticalagradditions", cropName));
+        if (crop != null) crop.setCraftingMaterial(LazyIngredient.item(owner + ":" + itemName));
     }
 
     private static CropTier tier(int grade) {

@@ -53,10 +53,10 @@
         {
           "id": "tuck",
           "name": "Tuck",
-          "text": "curl up as you fall and only your legs are hurt",
+          "text": "take 40% less fall damage and limp for five seconds",
           "level": 5,
           "needs": "",
-          "how": "Hold crouch while falling."
+          "how": "Land crouched. If you also know Breakfall, stop moving to tuck."
         },
         {
           "id": "look_out_below",

@@ -9,7 +9,20 @@ import com.cybersicilian.exile_core.data.PlayerData;
 import com.cybersicilian.exile_core.fire.FuelTable;
 import com.cybersicilian.exile_core.food.FoodStacks;
 import com.cybersicilian.exile_core.pottery.PotteryRegistry;
+import io.github.mortuusars.chalk.Chalk;
+import io.github.mortuusars.chalk.Config;
+import io.github.mortuusars.chalk.world.item.component.ChalkBoxContents;
 import java.util.List;
+import net.mehvahdjukaar.supplementaries.common.block.blocks.BlackboardBlock;
+import net.mehvahdjukaar.supplementaries.common.block.tiles.BlackboardBlockTile;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.component.DyedItemColor;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -30,6 +43,78 @@ import net.neoforged.neoforge.items.ItemStackHandler;
 @GameTestHolder(ExileCore.MODID)
 @PrefixGameTestTemplate(false)
 public final class PackRulesGameTest {
+    @GameTest(template = "empty")
+    public static void chalkOnSlate(GameTestHelper h) {
+        var mods = net.neoforged.fml.ModList.get();
+        if (mods.isLoaded("chalk") && mods.isLoaded("supplementaries")) Slate.check(h);
+        h.succeed();
+    }
+
+    // Resolve optional types only after checking both mod ids.
+    private static final class Slate {
+        static ItemStack stick(DyeColor dye) {
+            var stack = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse("chalk:chalk")));
+            stack.set(DataComponents.DYED_COLOR, new DyedItemColor(Config.Server.CHALK_COLORS.get(dye), true));
+            return stack;
+        }
+
+        static void check(GameTestHelper h) {
+            var level = h.getLevel();
+            var at = h.absolutePos(new BlockPos(1, 1, 1));
+            var board = BuiltInRegistries.BLOCK.get(ResourceLocation.parse("supplementaries:blackboard"));
+            var state = board.defaultBlockState();
+            level.setBlockAndUpdate(at, state);
+            var tile = (BlackboardBlockTile) level.getBlockEntity(at);
+            var face = state.getValue(BlackboardBlock.FACING);
+            var hit = new BlockHitResult(Vec3.atCenterOf(at), face, at, false);
+            var pixel = BlackboardBlock.getHitSubPixel(hit);
+            var box = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse("chalk:chalk_box")));
+            box.set(Chalk.DataComponents.CHALK_BOX_CONTENTS,
+                    new ChalkBoxContents(List.of(stick(DyeColor.RED), stick(DyeColor.BLUE)), 0, 1));
+            var player = MockPlayers.join(h, "slate_writer");
+            try {
+                for (DyeColor dye : List.of(DyeColor.RED, DyeColor.BLUE, DyeColor.BLACK)) {
+                    var held = dye == DyeColor.BLUE ? box : stick(dye);
+                    player.setItemInHand(InteractionHand.MAIN_HAND, held);
+                    var result = state.useItemOn(held, level, player, InteractionHand.MAIN_HAND, hit);
+                    h.assertTrue(result.consumesAction() && tile.getPixel(pixel.x, pixel.y) == BlackboardBlock.colorToByte(dye),
+                            "Board did not draw " + dye);
+                }
+            } finally {
+                MockPlayers.leave(player);
+            }
+        }
+    }
+
+    @GameTest(template = "empty")
+    public static void coolTimberKeepsItsShape(GameTestHelper h) {
+        var registry = net.minecraft.core.registries.BuiltInRegistries.BLOCK;
+        if (!net.neoforged.fml.ModList.get().isLoaded("burnt")) {
+            h.succeed();
+            return;
+        }
+        var level = h.getLevel();
+        var pos = h.absolutePos(new net.minecraft.core.BlockPos(1, 1, 1));
+        var player = net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(level);
+        for (String name : List.of("burnt:burnt_slab", "burnt:burnt_planks", "burnt:burnt_log",
+                "burnt:broken_burnt_log", "burnt:stripped_broken_burnt_log", "burnt:stripped_broken_burnt_log_2",
+                "immersive_weathering:charred_slab", "immersive_weathering:charred_log")) {
+            if (name.startsWith("immersive_weathering:") && !net.neoforged.fml.ModList.get().isLoaded("immersive_weathering")) continue;
+            var block = registry.getOptional(net.minecraft.resources.ResourceLocation.parse(name)).orElseThrow();
+            boolean broken = name.contains("broken");
+            for (int i = 0; i < 64; i++) {
+                var state = block.defaultBlockState();
+                boolean both = name.endsWith("_slab") && (i & 1) == 1;
+                if (both) state = state.setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.SLAB_TYPE,
+                        net.minecraft.world.level.block.state.properties.SlabType.DOUBLE);
+                var loot = net.minecraft.world.level.block.Block.getDrops(state, level, pos, null, player, new ItemStack(Items.IRON_AXE));
+                h.assertTrue(loot.size() == 1 && loot.getFirst().is(broken ? Items.CHARCOAL : block.asItem())
+                        && loot.getFirst().getCount() == (broken || both ? 2 : 1), name + " returned " + loot);
+            }
+        }
+        h.succeed();
+    }
+
     private PackRulesGameTest() {}
 
     /** Two campfire meals, beef first: fresh, the pack's order is kept; once beef was eaten, chicken goes first. */

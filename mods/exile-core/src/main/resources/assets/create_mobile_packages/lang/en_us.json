@@ -1,0 +1,5 @@
+{
+  "tooltip.create_mobile_packages.robo_bee.robo_bee": "Load a Robo Bee Port to send packages up to 256 blocks.",
+  "create_mobile_packages.ponder.robo_bee_port.text_1": "Send packages to players or ports within 256 blocks on your network.",
+  "create_mobile_packages.ponder.robo_bee_port.text_4": "The port checks the distance before the bee takes off."
+}

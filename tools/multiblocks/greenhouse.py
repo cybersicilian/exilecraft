@@ -30,7 +30,7 @@ KEYS = {
     "P": ["minecraft:oak_log", "#minecraft:logs"],
     "G": GLASS,
     "R": GLASS,
-    "S": ["exile_core:electric_heater", "minecraft:smoker", "farmersdelight:stove"],
+    "S": ["exile_core:electric_heater", "smoker:smoking_station", "farmersdelight:stove"],
     "D": ["minecraft:oak_door", "#minecraft:doors"],   # a door, never a bare doorway: an opening can never seal (#2632)
     "V": ["minecraft:oak_trapdoor", "#minecraft:trapdoors"],
     "C": ["exile_core:cauldron", "minecraft:water_cauldron", "minecraft:cauldron", "#minecraft:cauldrons"],

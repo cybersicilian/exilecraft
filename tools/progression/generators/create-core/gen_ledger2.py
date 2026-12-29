@@ -82,8 +82,8 @@ R(pl,f'{pl}:*brass_chunk_loader','-','',name='Brass Chunk Loader',kind='block',c
 # ---- create_mobile_packages ----
 mp='create_mobile_packages'
 for i,n in [('robo_bee','Robo Bee'),('bee_port','Bee Port'),('drone_port',''),('mobile_packager','Mobile Packager'),('portable_stock_ticker','Portable Stock Ticker')]:
-    R(mp,f'{mp}:{i}',4,'Engineering 22; needs a packager or stock ticker (Act 4)',name=n,**ENG,change='config' if i=='robo_bee' else 'keep',mech='config' if i=='robo_bee' else 'none',notes='beeMaxDistance = 256: local delivery; long range is trains (design call)' if i=='robo_bee' else '')
-R(mp,'mechanic:robo_bee_delivery',4,'Bee ports and packagers',kind='mechanic',change='config',mech='config',notes='The one drone in the pack (Oritech\'s are cut); range capped')
+    R(mp,f'{mp}:{i}',4,'Engineering 22; needs a packager or stock ticker (Act 4)',name=n,**ENG,change='config' if i=='robo_bee' else 'keep',mech='config' if i=='robo_bee' else 'none',notes='Load a Robo Bee Port with a bee and an addressed package. Hand launches leave the package with you.' if i=='robo_bee' else '')
+R(mp,'mechanic:robo_bee_delivery',4,'Bee ports and packagers',kind='mechanic',change='config',mech='config',notes='Ports check a 256-block radius before sending to another port or a player on the network.')
 # ---- create_pattern_schematics ----
 for i in IDS['create_pattern_schematics']: R('create_pattern_schematics',i,1,'Engineering 5; iron sheet and paper',name=NAMES.get(i,''),**ENG)
 # ---- extendedwrenches ----

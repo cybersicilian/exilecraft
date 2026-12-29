@@ -39,6 +39,10 @@ public final class ArchonKeyGameTest {
 
     @GameTest(template = "empty", timeoutTicks = 100)
     public static void theKeySetsTheHallsPodsOnce(GameTestHelper helper) {
+        var protectedItems = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM,
+                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("trashslot", "cannot_delete"));
+        helper.assertTrue(new ItemStack(ArchonRegistry.ARCHON_KEY.get()).is(protectedItems),
+                "the only key to the Wake Hall pods must be protected from discard");
         ServerLevel level = helper.getLevel();
         MinecraftServer server = level.getServer();
         FoundryData town = FoundryData.get(server);

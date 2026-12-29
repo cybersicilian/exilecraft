@@ -198,7 +198,7 @@
           "takes": [
             {"from": "minecraft:farming", "via": "host", "what": "feeds the farm's animals"},
             {"from": "exile_core:stations", "via": "gate", "what": "exile:carpentry_bench"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Farming"}
+            {"from": "exile_core:skills", "via": "gate", "what": "Husbandry 10"}
           ]}
       }
     },

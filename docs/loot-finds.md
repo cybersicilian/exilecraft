@@ -20,6 +20,9 @@ for loot but not the rest:
 
 **Nothing a structure placed is storage.** What a structure keeps for a player is a **find**: something to search,
 take from and leave. A find is never a container to carry home or to fill.
+Carry On and Create leave the five kinds of find and Lootr's containers in place
+(`#exile_core:finds/anchored`). Carry On also leaves a marked fixture where it stands. The same furniture
+made by a player can still be lifted under the normal rules.
 
 1. **Finds.** Every chest, barrel, shulker box and other loot container a structure places becomes a find, chosen by
    what it was and the building around it:

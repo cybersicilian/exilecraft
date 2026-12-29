@@ -119,18 +119,18 @@
         {
           "id": "vein_map",
           "name": "Vein Map",
-          "text": "veins you've surveyed appear on your map with their size",
+          "text": "count nearby pieces of the same ore across host rocks",
           "level": 65,
-          "needs": "a map",
-          "how": "Works by itself: veins you've surveyed appear on your map with their size."
+          "needs": "a map or compass",
+          "how": "Crouch and use it on exposed ore. The number shows the connected vein up to 32 blocks, including pieces one block apart through rock."
         },
         {
           "id": "lodestar",
           "name": "Lodestar",
-          "text": "your Vein Map marks where the act's next ore is likely to lie in land you haven't surveyed",
+          "text": "a compass points toward nearby ore",
           "level": 90,
-          "needs": "a map",
-          "how": "Works by itself: your vein map marks where the act's next ore is likely in unsurveyed land."
+          "needs": "a compass",
+          "how": "Crouch and use the compass in the air. Follow the sparks toward an ore sample in the surrounding rock."
         }
       ]
     },
@@ -235,10 +235,10 @@
         {
           "id": "vein_chaser",
           "name": "Vein Chaser",
-          "text": "crouch-mine an ore and the vein follows through stone",
+          "text": "follow the same vein across different kinds of rock",
           "level": 40,
           "needs": "a pickaxe",
-          "how": "Crouch and mine an ore with a pickaxe: the rest of the vein comes out too, even with a block of rock between pieces."
+          "how": "Crouch and mine ore without holding the multi-mine key. A swing follows the vein across a one-block gap, up to your mining limit or 32 blocks, whichever is lower."
         },
         {
           "id": "blast_charges",
@@ -251,10 +251,10 @@
         {
           "id": "survey_stakes",
           "name": "Survey Stakes",
-          "text": "stake out an area and Ultimine clears it as one long job while you do other things",
+          "text": "mark a box and clear up to 16 blocks per swing",
           "level": 90,
-          "needs": "survey stakes and a pickaxe",
-          "how": "Stake out an area and let multi-block mining clear it as one long job."
+          "needs": "a stick and a pickaxe",
+          "how": "Crouch and use the stick on two opposite corners up to five blocks across. Mine inside the box with a pickaxe. Keep swinging to clear the rest."
         }
       ]
     }

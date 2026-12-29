@@ -389,6 +389,10 @@ def acc(IX):
     fat = [({"id": "accdelight:cave_tallow"}, {"id": "naturalist:fat"}), ({"item": "accdelight:cave_tallow"}, {"item": "naturalist:fat"})]
     for r in ("cutting/gloom_cut_to_tallow", "cutting/vesper_strips_to_tallow", "cooking/gloom_confit"):
         REWRITE[f"accdelight:{r}"] = fat
+    REWRITE["accdelight:cooking/gloom_confit"] = fat + [
+        ({"item": "accdelight:cooked_vesper_strips"},
+         {"type": "neoforge:compound", "children": [{"item": "accdelight:cooked_vesper_strips"},
+                                                     {"item": "accdelight:cooked_gloom_cut"}]})]
     REWRITE["accdelight:radgill_jerky"] = fat + [({"item": "alexscaves:sulfur_dust"}, {"tag": "c:dusts/sulfur"})]
     REWRITE["accdelight:cooking/irradiated_goulash"] = [({"item": "alexscaves:uranium_shard"}, {"tag": "c:nuggets/uranium"})]
     REWRITE["accdelight:cooking/magnetic_marrow_stew"] = [({"item": "minecraft:iron_nugget"}, {"tag": "c:nuggets/iron"})]
@@ -409,7 +413,7 @@ def acc(IX):
            ("abyssal_chowder", AB, "cooked abyssal fillet, cooked mussel, potato, onion", food(950, 10, 14, 8, 6, "complex", "cooked", table_effect="taut_line")),
            ("deepsight_broth", AB, "cooked abyssal fillet, pearl, glow ink sac, marine snow", food(900, 4, 14, 6, 8, "complex", "cooked", table_effect="keen_nose")),
            ("hullbreaker_platter", AB, "cooked abyssal fillet, sea glass shards, pearl, kelp", food(1100, 4, 18, 10, 6, "complex", "cooked", table_effect="taut_line")),
-           ("gloom_confit", CAVE["forsaken"], "cooked vesper strips, fat (naturalist:fat), pure darkness (the Forsaken), moth dust", food(1200, 2, 20, 16, 4, "complex", "cooked", table_effect="keen_nose")),
+           ("gloom_confit", CAVE["forsaken"], "cooked vesper strips or cooked gloom cut, fat (naturalist:fat), pure darkness (the Forsaken), moth dust", food(1200, 2, 20, 16, 4, "complex", "cooked", table_effect="keen_nose")),
            ("irradiated_goulash", 8, "cooked irradiated cut, uranium (#c:nuggets/uranium, Act 8), toxic paste, onion", food(1000, 6, 16, 8, 8, "complex", "cooked", table_effect="warm_belly", poison=0.3))]
     for d, a, src, f in pot:
         extra = {}

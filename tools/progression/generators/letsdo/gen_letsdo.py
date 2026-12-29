@@ -254,7 +254,7 @@ def main(argv):
                     f", {skill.title()} {R.LEVEL.get(act, 1)}" if skill else "")
         kind = "block" if iid in jars[ns].get("blocks", []) else "item"
         lvl = R.LEVEL.get(act, "") if isinstance(act, int) and c.get("skill") and c["change"] not in HIDDEN else ""
-        rows.append({"mod": ns, "item": iid, "name": names[iid], "kind": kind, "act": act, "gate": gate,
+        rows.append({"mod": ns, "item": iid, "name": R.SERVING_NAMES.get(iid, names[iid]), "kind": kind, "act": act, "gate": gate,
                      "station": c.get("station", "") if c["change"] not in HIDDEN else "",
                      "skill": c.get("skill", "") if c["change"] not in HIDDEN else "", "level": lvl,
                      "change": c["change"], "mechanism": c.get("mechanism", "datapack" if c["change"] in HIDDEN else "none"),
@@ -408,10 +408,14 @@ def convert(kind, r):
         if not res:
             return None
         name = res["id"].split(":")[1]
+        base = "#c:water"
+        if res["id"] == "brewery:beer_wheat":
+            base = "#brewinandchewin:beer"
+            ing = [i for i in ing if i != {"item": "farm_and_charm:yeast"}]
         slow = {"NETHERITE": 12000, "COPPER": 9600}.get(r.get("material"), 4800)
         return {"neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "brewinandchewin"}],
                 "type": "brewinandchewin:fermenting",
-                "base_fluid": {"amount": 1000, "ingredient": {"tag": "#c:water"}, "unit": "millibuckets"},
+                "base_fluid": {"amount": 1000, "ingredient": {"tag": base}, "unit": "millibuckets"},
                 "experience": 0.0, "fermenting_time": slow, "ingredients": ing[:4],
                 "result": {"amount": 1000, "id": "exile_core:" + name}, "unit": "millibuckets"}
     return None

@@ -1,0 +1,24 @@
+{
+  "//": "Open matching pairs. Core checks both locks. Quark pairing is disabled by pack config.",
+  "Enable Double Doors": {
+    "value": true
+  },
+  "enableRecursiveOpening": {
+    "value": false
+  },
+  "recursiveOpeningMaxBlocksDistance": {
+    "value": 1
+  },
+  "enableDoors": {
+    "value": true
+  },
+  "enableFenceGates": {
+    "value": true
+  },
+  "enableTrapdoors": {
+    "value": true
+  },
+  "enableModIncompatibilityCheck": {
+    "value": false
+  }
+}

@@ -21,6 +21,9 @@ from structure_spread import holds
 
 # pin -> (provider id, retired vanilla set, replacement, guarded upstream set)
 TRIALS = {
+    "colorful-hearts": ("colorfulhearts", None, None, None),
+    "gravelminer": ("gravelminer", None, None, None),
+    "create-diamond-factory": ("create_diamond_factory", None, None, None),
     "create-ultimate-factory": ("create_ultimate_factory", None, None, None),
     "extended-wrenches": ("extendedwrenches", None, None, None),
     "create-track-map-unofficial-fork": ("createtrackmap", None, None, None),
@@ -73,9 +76,14 @@ def inputs(caches):
 
 def compare(pins, side, omitted, extra=()):
     active = {k: v for k, v in pins.items() if v[1] in ("both", side)}
-    require(omitted in active, f"{side} lacks {omitted}")
+    require(side in SIDES and omitted in pins, f"{side} lacks pin {omitted}")
     target = TRIALS[omitted][0]
-    require(any(target in ids for _, ids, _ in active.pop(omitted)[2]), f"provider changed for {target}")
+    _, scope, providers = pins[omitted]
+    require(scope in ("both", *SIDES), f"unknown side {scope} for {omitted}")
+    require(any(target in ids for _, ids, _ in providers), f"provider changed for {target}")
+    # A client-only comparison pairs a reduced client with the original server.
+    # Still check both for duplicate providers and broken hard dependencies.
+    active.pop(omitted, None)
     require({"create", "create-railways-navigator", "dungeons-and-taverns"} <= active.keys(), "lost a base mod")
     optional = set()
     for entries in [v[2] for v in active.values()] + [extra]:
@@ -168,7 +176,8 @@ def main():
         for side in SIDES:
             paths, optional = compare(pins, side, name, extra)
             results[name][side] = paths
-            print(f"{name} {side}: {len(paths)} kept, optional or incompatible declarations {optional}")
+            action = "omit" if pins[name][1] in ("both", side) else "unchanged"
+            print(f"{name} {side} ({action}): {len(paths)} kept, optional or incompatible declarations {optional}")
     if args.stage:
         args.out.mkdir(exist_ok=False)
         for side, paths in results[args.stage].items():
@@ -178,6 +187,7 @@ def main():
                 shutil.copyfile(path, dest / path.name)
         (args.out / "trial.json").write_text(json.dumps(
             {"omitted": args.stage, "external_pins_only": True,
+             "changed_sides": [s for s in SIDES if pins[args.stage][1] in ("both", s)],
              "sides": {s: [p.name for p in paths] for s, paths in results[args.stage].items()}}, indent=2) + "\n")
 
 

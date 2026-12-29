@@ -63,9 +63,9 @@ public final class TwilightPools {
     private TwilightPools() {
     }
 
-    /** Called once when Twilight Forest and a portal mod are both present. */
+    /** Called once when Twilight Forest is present, independent of bridge load order. */
     public static void init() {
-        PortalGates.gate(TAG, TwilightPools::worthy);
+        PortalGates.gate(TAG, player -> worthy(player, true), player -> worthy(player, false));
     }
 
     /** Twilight Forest has just lit the pool holding {@code pos}. */
@@ -195,11 +195,13 @@ public final class TwilightPools {
     }
 
     /** Twilight Forest's lock: the advancement its config names (the Foundry Keeper's, in this pack). */
-    private static boolean worthy(ServerPlayer player) {
+    private static boolean worthy(ServerPlayer player, boolean explain) {
         ResourceLocation lock = Reflect.lockFor(player);
-        if (lock == null) return true;
+        if (lock == null) return !Reflect.lockMissing;
         AdvancementHolder needed = player.server.getAdvancements().get(lock);
-        if (needed == null || player.getAdvancements().getOrStartProgress(needed).isDone()) return true;
+        if (needed == null) return false;
+        if (player.getAdvancements().getOrStartProgress(needed).isDone()) return true;
+        if (!explain) return false;
         long now = player.serverLevel().getGameTime();
         Long last = REFUSED.put(player.getUUID(), now);
         if (last == null || now - last >= REFUSE_EVERY) {
@@ -240,7 +242,7 @@ public final class TwilightPools {
                 return (ResourceLocation) lock.invoke(null, player);
             } catch (ReflectiveOperationException | RuntimeException e) {
                 lockMissing = true;
-                ExileCore.LOGGER.warn("Twilight pool lock unavailable, pools let everyone through: {}", e.toString());
+                ExileCore.LOGGER.warn("Twilight pool lock unavailable, gated pools stay closed: {}", e.toString());
                 return null;
             }
         }

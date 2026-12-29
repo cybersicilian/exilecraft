@@ -670,7 +670,7 @@
       "id": "animal_feeding_trough:feeding_trough",
       "act": 1,
       "change": "keep",
-      "skill": "farming",
+      "skill": "husbandry",
       "level": 10,
       "station": "exile:carpentry_bench"
     },
@@ -684,7 +684,8 @@
       "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 5
+      "level": 5,
+      "station": "chipped:mason_table"
     },
     {
       "id": "barbequesdelight:bibimbap",
@@ -914,7 +915,8 @@
     {
       "id": "barbequesdelight:tray",
       "act": 1,
-      "change": "keep"
+      "change": "keep",
+      "station": "chipped:mason_table"
     },
     {
       "id": "crabbersdelight:bisque",

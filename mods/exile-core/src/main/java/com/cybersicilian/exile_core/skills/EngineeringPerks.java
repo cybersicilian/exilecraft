@@ -21,7 +21,7 @@ import net.neoforged.neoforge.event.level.BlockEvent;
  * <ul>
  *   <li><b>Insulation</b>: a shock from a live line (the damage types in {@code exile_core:live_lines}: bare wires,
  *       electric fences) never lands on its holder.</li>
- *   <li><b>Test Lamp</b>: a redstone lamp touched to a wire reads the line ({@link TestLamp}).</li>
+ *   <li><b>Test Lamp</b>: a light bulb touched to a power wire reads the line ({@link TestLamp}).</li>
  *   <li><b>Plumb Line</b>: setting down a block of a formable machine's frame shows ghosts of what the frame still
  *       lacks ({@link FormService#show}), at most once a second.</li>
  *   <li><b>Lightning Tamer</b>: a bolt on a lightning rod near a holder charges what is wired to the rod

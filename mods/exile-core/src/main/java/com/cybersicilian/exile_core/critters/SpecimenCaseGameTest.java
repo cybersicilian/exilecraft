@@ -30,6 +30,33 @@ public final class SpecimenCaseGameTest {
 
     private SpecimenCaseGameTest() {}
 
+    @GameTest(template = "empty")
+    public static void colourFormsShareStudiesButKeepTheirNets(GameTestHelper helper) {
+        var red = ResourceLocation.parse("butterflies:clipperred");
+        var blue = ResourceLocation.parse("butterflies:clipperblue");
+        var wet = ResourceLocation.parse("butterflies:peacock-pansy-wet");
+        var registry = net.minecraft.core.registries.BuiltInRegistries.ITEM;
+        var full = registry.getOptional(ResourceLocation.parse("butterflies:fireproof_butterfly_net_peacock-pansy-wet"));
+        if (full.isPresent()) {
+            var held = SpecimenCase.held(new ItemStack(full.get())).orElseThrow();
+            helper.assertTrue(held.entity().equals(wet), "hyphenated species must keep their form");
+            helper.assertTrue(registry.getKey(held.net().getItem()).getPath().equals("fireproof_butterfly_net"), "wrong net");
+            var old = new CompoundTag();
+            old.putInt(red.toString(), 2);
+            old.putInt(blue.toString(), 3);
+            var notes = new com.cybersicilian.exile_core.bestiary.BestiaryStudies();
+            notes.deserializeNBT(helper.getLevel().registryAccess(), old);
+            helper.assertTrue(notes.add(red, 1) == 6 && notes.count(blue) == 6 && notes.count(wet) == 0, "study grouping");
+            var bottle = ResourceLocation.parse("butterflies:bottled_butterfly_peacock-pansy-wet");
+            var pos = helper.absolutePos(new net.minecraft.core.BlockPos(1, 1, 1));
+            var block = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getOptional(bottle).orElseThrow();
+            helper.getLevel().setBlockAndUpdate(pos, block.defaultBlockState());
+            var kept = KeptCreatures.kept(helper.getLevel(), pos).orElseThrow();
+            helper.assertTrue(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(kept).equals(wet), "wrong occupant");
+        }
+        helper.succeed();
+    }
+
     static ItemStack netted(String entity) {
         CompoundTag saved = new CompoundTag();
         saved.putString("id", entity);

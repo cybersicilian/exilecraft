@@ -7,7 +7,10 @@
     "exile:act5/factory_sim",
     "exile:act5/frameworks",
     "exile:act5/guns",
+    "exile:act5/installation_parts",
+    "exile:act5/machine_internals",
     "exile:act5/vehicles",
+    "exile:act5/working_parts",
     "exile:act5/workshop"
   ],
   "ingredients": [

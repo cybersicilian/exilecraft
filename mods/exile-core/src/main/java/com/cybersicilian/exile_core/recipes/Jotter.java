@@ -51,22 +51,37 @@ public final class Jotter {
 
     public static int edition() { return edition; }
 
+    // Save every choice. Only project the current character's discoveries into the Catalogue and Plan.
+    private static int projected = -1, discoveries = -1;
+    private static List<Thing> visibleMarks = List.of();
+    private static List<Goal> visibleGoals = List.of();
+
+    private static void project() {
+        read();
+        if (projected == edition && discoveries == Catalogue.generation()) return;
+        visibleMarks = marks.stream().filter(Known::visible).toList();
+        visibleGoals = goals.stream().filter(g -> Known.visible(g.thing())).toList();
+        projected = edition;
+        discoveries = Catalogue.generation();
+    }
+
     // ---- marks -------------------------------------------------------------------------------------------------
 
     public static List<Thing> marks() {
-        read();
-        return marks;
+        project();
+        return visibleMarks;
     }
 
     public static boolean marked(Thing t) { return has(marks(), t); }
 
     public static void mark(Thing t) {
-        if (!marks().removeIf(m -> m.key().equals(t.key()))) marks.add(t.times(1));
+        read();
+        if (!marks.removeIf(m -> m.key().equals(t.key()))) marks.add(t.times(1));
         changed();
     }
 
     /** The things last looked up, newest first; forgotten when the game closes. */
-    public static List<Thing> looked() { return looked; }
+    public static List<Thing> looked() { return looked.stream().filter(Known::visible).toList(); }
 
     public static void look(Thing t) {
         looked.removeIf(m -> m.key().equals(t.key()));
@@ -79,13 +94,13 @@ public final class Jotter {
     // ---- the Plan ----------------------------------------------------------------------------------------------
 
     public static List<Goal> goals() {
-        read();
-        return goals;
+        project();
+        return visibleGoals;
     }
 
     /** Sets how many of a thing the Plan is for, adding it as a goal; none takes it off. */
     public static void goal(Thing t, long amount) {
-        goals();
+        read();
         int at = -1;
         for (int i = 0; i < goals.size(); i++) if (goals.get(i).thing.key().equals(t.key())) at = i;
         if (amount <= 0) {
@@ -121,14 +136,14 @@ public final class Jotter {
     }
 
     public static boolean chosen(Leaf leaf) {
-        return leaf.id() != null && leaf.outputs().stream().anyMatch(o -> !o.isEmpty() && Way.of(leaf).equals(way(o.first().key())));
+        return leaf.id() != null && leaf.outputs().stream().map(Things::discovered).anyMatch(o -> !o.isEmpty() && Way.of(leaf).equals(way(o.first().key())));
     }
 
     /** Makes everything the recipe makes this way, or no longer. */
     public static void choose(Leaf leaf) {
         boolean off = chosen(leaf);
         Way way = Way.of(leaf);
-        leaf.outputs().stream().filter(o -> !o.isEmpty()).forEach(o -> {
+        leaf.outputs().stream().map(Things::discovered).filter(o -> !o.isEmpty()).forEach(o -> {
             if (off) ways.remove(o.first().key(), way);
             else ways.put(o.first().key(), way);
         });

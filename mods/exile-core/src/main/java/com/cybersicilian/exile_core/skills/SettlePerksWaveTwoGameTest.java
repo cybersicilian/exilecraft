@@ -152,7 +152,10 @@ public final class SettlePerksWaveTwoGameTest {
         // Settle Wave 4: Farming, Mining, Hunting, Husbandry completion helpers
         h.assertTrue(FarmPerks.isFruitScion(new ItemStack(Items.APPLE)), "Apple counts as a fruit scion for Topworking");
         h.setBlock(new BlockPos(7, 2, 7), Blocks.IRON_ORE);
-        h.setBlock(new BlockPos(7, 2, 8), Blocks.IRON_ORE);
+        h.setBlock(new BlockPos(7, 2, 8), Blocks.DEEPSLATE_IRON_ORE);
+        h.setBlock(new BlockPos(6, 2, 7), Blocks.COPPER_ORE);
+        h.assertTrue(MiningVeins.neighbours(h.getLevel(), h.absolutePos(new BlockPos(7, 2, 7)),
+                Blocks.IRON_ORE, 1).isEmpty(), "The first break already fills a one-block limit");
         h.assertTrue(MiningVeins.countVein(h.getLevel(), h.absolutePos(new BlockPos(7, 2, 7)), Blocks.IRON_ORE) == 2,
                 "Vein Map should count 2 connected iron ore blocks");
         h.assertTrue(HusbandryPerks.isParlourStation(Blocks.CAULDRON.defaultBlockState()),

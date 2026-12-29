@@ -1996,6 +1996,8 @@
     "create_sa:propeller_render_prop",
     "create_sa:vault_component",
     "create_sa:zinc_handle",
+    "create_submarine:diving_chestplate",
+    "create_submarine:diving_leggings",
     "create_things_and_misc:acacia_sail",
     "create_things_and_misc:bamboo_sail",
     "create_things_and_misc:birch_sail",

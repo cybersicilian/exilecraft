@@ -228,7 +228,8 @@
     "fat": 4,
     "vitamins": 6,
     "tier": "cooked",
-    "group": "cooked"
+    "group": "cooked",
+    "variety": "shrimp_fried_rice"
   },
   "crabbersdelight:stuffed_nautilus_shell": {
     "calories": 500,

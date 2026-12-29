@@ -112,40 +112,42 @@
   "group": "cooked"
  },
  "minersdelight:vegan_patty": {
-  "calories": 100,
-  "carbs": 5,
+  "calories": 80,
+  "carbs": 4,
   "protein": 1,
   "fat": 0,
-  "vitamins": 14,
+  "vitamins": 11,
   "tier": "cooked",
   "group": "cooked"
  },
  "minersdelight:crunchy_bar": {
-  "calories": 700,
+  "calories": 600,
   "carbs": 0,
-  "protein": 21,
-  "fat": 14,
+  "protein": 18,
+  "fat": 12,
   "vitamins": 0,
   "tier": "cooked",
   "group": "cooked"
  },
  "minersdelight:nutritional_bar": {
-  "calories": 810,
+  "calories": 710,
   "carbs": 6,
-  "protein": 22,
-  "fat": 14,
+  "protein": 19,
+  "fat": 12,
   "vitamins": 0,
   "tier": "cooked",
-  "group": "cooked"
+  "group": "cooked",
+  "variety": "miners_trail_bar"
  },
  "minersdelight:golden_nutritional_bar": {
-  "calories": 810,
+  "calories": 710,
   "carbs": 6,
-  "protein": 22,
-  "fat": 14,
+  "protein": 19,
+  "fat": 12,
   "vitamins": 0,
   "tier": "cooked",
-  "group": "cooked"
+  "group": "cooked",
+  "variety": "miners_trail_bar"
  },
  "minersdelight:bat_soup": {
   "calories": 740,
@@ -167,10 +169,10 @@
   "table_effect": "stone_brow"
  },
  "minersdelight:insect_stew": {
-  "calories": 1740,
+  "calories": 1200,
   "carbs": 0,
   "protein": 30,
-  "fat": 30,
+  "fat": 24,
   "vitamins": 1,
   "tier": "complex",
   "group": "cooked",
@@ -187,21 +189,21 @@
   "table_effect": "stone_brow"
  },
  "minersdelight:plate_of_fake_meatloaf": {
-  "calories": 1000,
-  "carbs": 10,
-  "protein": 14,
-  "fat": 8,
-  "vitamins": 10,
+  "calories": 70,
+  "carbs": 4,
+  "protein": 1,
+  "fat": 0,
+  "vitamins": 9,
   "tier": "complex",
   "group": "cooked",
   "table_effect": "stone_brow"
  },
  "minersdelight:plate_of_glazed_arachnid_limbs": {
-  "calories": 1000,
-  "carbs": 10,
-  "protein": 14,
+  "calories": 570,
+  "carbs": 9,
+  "protein": 12,
   "fat": 8,
-  "vitamins": 10,
+  "vitamins": 4,
   "tier": "complex",
   "group": "cooked",
   "table_effect": "stone_brow"
@@ -264,31 +266,33 @@
   "group": "cooked"
  },
  "minersdelight:cave_hamburger": {
-  "calories": 1850,
-  "carbs": 18,
-  "protein": 30,
-  "fat": 24,
-  "vitamins": 21,
-  "tier": "cooked",
-  "group": "cooked"
- },
- "minersdelight:insect_sandwich": {
-  "calories": 1330,
-  "carbs": 12,
-  "protein": 30,
-  "fat": 22,
-  "vitamins": 2,
+  "calories": 1000,
+  "carbs": 22,
+  "protein": 19,
+  "fat": 9,
+  "vitamins": 12,
   "tier": "cooked",
   "group": "bread"
  },
- "minersdelight:insect_wrap": {
-  "calories": 1900,
-  "carbs": 14,
-  "protein": 30,
-  "fat": 30,
-  "vitamins": 6,
+ "minersdelight:insect_sandwich": {
+  "calories": 900,
+  "carbs": 16,
+  "protein": 16,
+  "fat": 9,
+  "vitamins": 0,
   "tier": "cooked",
-  "group": "cooked"
+  "group": "bread",
+  "variety": "miners_insect_bread"
+ },
+ "minersdelight:insect_wrap": {
+  "calories": 950,
+  "carbs": 19,
+  "protein": 16,
+  "fat": 9,
+  "vitamins": 5,
+  "tier": "cooked",
+  "group": "bread",
+  "variety": "miners_insect_bread"
  },
  "minersdelight:squid_sandwich": {
   "calories": 350,
@@ -300,28 +304,28 @@
   "group": "bread"
  },
  "minersdelight:seasoned_arthropods": {
-  "calories": 2140,
-  "carbs": 2,
+  "calories": 1300,
+  "carbs": 0,
   "protein": 30,
-  "fat": 30,
-  "vitamins": 4,
+  "fat": 26,
+  "vitamins": 0,
   "tier": "cooked",
   "group": "cooked"
  },
  "minersdelight:weird_caviar": {
-  "calories": 970,
-  "carbs": 1,
-  "protein": 30,
-  "fat": 20,
-  "vitamins": 2,
+  "calories": 900,
+  "carbs": 0,
+  "protein": 27,
+  "fat": 18,
+  "vitamins": 0,
   "tier": "cooked",
   "group": "cooked"
  },
  "minersdelight:bat_cookie": {
-  "calories": 200,
-  "carbs": 3,
-  "protein": 5,
-  "fat": 3,
+  "calories": 75,
+  "carbs": 1,
+  "protein": 2,
+  "fat": 1,
   "vitamins": 0,
   "tier": "complex",
   "group": "bread",

@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create_enchantment_industry"
+    }
+  ],
+  "pattern": [
+    " C ",
+    "STS",
+    " B "
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:bookshelf"
+    },
+    "S": {
+      "item": "minecraft:lapis_block"
+    },
+    "T": {
+      "item": "create_enchantment_industry:enchanting_template"
+    },
+    "B": {
+      "item": "create:blaze_burner"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "create_enchantment_industry:blaze_enchanter"
+  }
+}

@@ -33,7 +33,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  *   <li>The level: the faction level follows our Vampire or Werewolf skill, {@code 1 + 13 * skill / 99} (14 at 99), set
  *   here once a second; any other level change within the faction (their altars) is cancelled. Joining and leaving are
  *   left alone, so their own catching and cures still turn and lift.</li>
- *   <li>Their skills: skill points are 0 by config, so the form table's {@code mod_skills} grants them at our levels.</li>
+ *   <li>Their skills: FormPointsMixin disables the native point grants, so the form table's {@code mod_skills} grants them at our levels.</li>
  *   <li>Hunters: a player can't join Vampirism's hunters; they are an NPC people (#3058).</li>
  *   <li>The verb: crouch and use an empty hand on a creature is Vampirism's bite, and each drink from a creature
  *   trains the Vampire skill ({@link Vampire#drankByBite}).</li>

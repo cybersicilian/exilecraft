@@ -1339,9 +1339,10 @@ applied by config; the boot check is deferred to #632.
 2. **Healing Campfire is the camp's rest verb:** regeneration I within 6 blocks of a *lit* campfire (shipped: 16).
    It heals passive mobs as well. Exile Core's campfires burn their fuel down and go out in rain, so the fuel is
    what the healing costs. Soul campfires work the same way. `pack/config/serilum/healingcampfire.json`.
-3. **Crops Love Rain is kept as shipped:** crops under open rain get extra growth ticks. It is the "wet" side of the
-   planned per-crop rainfall bands (#21). Revisit when those bands land, so that rain growth and irrigation (#475)
-   don't stack past the band.
+3. **Rain and irrigation use the same crop bands** (#21, #475, #3751). Rain raises outdoor humidity and
+   watering helps the ground reach the next wetter band. Crops Love Rain keeps its extra growth roll on
+   saplings, bamboo and sugar cane. Its direct crop, stem, cocoa and berry advances are disabled so they
+   cannot bypass seasonal, water or genetic limits.
 4. **Scholar is kept as shipped.** It adds no items or recipes, only the book screens, book dyeing, and mobs that now
    and then carry or drop a book. Its verb is writing and reading books. The guide books are untouched (the Ledger
    replaces those).
@@ -1591,9 +1592,10 @@ yet built, so nothing in the ledger changes.
 2. **Healing Campfire is the camp's rest verb:** regeneration I within 6 blocks of a *lit* campfire (shipped: 16).
    It heals passive mobs as well. Exile Core's campfires burn their fuel down and go out in rain, so the fuel is
    what the healing costs. Soul campfires work the same way. `pack/config/serilum/healingcampfire.json`.
-3. **Crops Love Rain is kept as shipped:** crops under open rain get extra growth ticks. It is the "wet" side of the
-   planned per-crop rainfall bands (#21). Revisit when those bands land, so that rain growth and irrigation (#475)
-   don't stack past the band.
+3. **Rain and irrigation use the same crop bands** (#21, #475, #3751). Rain raises outdoor humidity and
+   watering helps the ground reach the next wetter band. Crops Love Rain keeps its extra growth roll on
+   saplings, bamboo and sugar cane. Its direct crop, stem, cocoa and berry advances are disabled so they
+   cannot bypass seasonal, water or genetic limits.
 4. **Scholar is kept as shipped.** It adds no items or recipes, only the book screens, book dyeing, and mobs that now
    and then carry or drop a book. Its verb is writing and reading books. The guide books are untouched (the Ledger
    replaces those).
@@ -8160,7 +8162,15 @@ Agent defaults made fitting Pam's HarvestCraft 2; each can be overturned. Data: 
 6. **Nine HC2 utensils kept as grid tools** (bakeware, cutting board, juicer, grinder, mixing bowl, pot, roller, saucepan, skillet). They are tools that stay in the grid while a prep-table recipe is made. They do not make a second kitchen beside Farmer's Delight's, so they don't break rule 1. Three HC2 shortcut recipes are off: bread from grain, string from fibre crops, and flour from any plant.
 7. **Twilight Forest's raspberry and blackberry merge into HC2's** (`twilight.csv`), so there is one of each berry; the Twilight bushes drop the kept berry.
 8. **The wild garden is ours (the leaner way).** `exile_wilderness:wild_garden` is one block whose `kind` (windy, shaded, soggy, frost, arid, tropical) follows the biome tags. It ripens in its kind's local seasons (`LocalSeasons`). You forage it with an empty hand when it is ripe. It rolls that garden's loot table (`gameplay/wild_garden/<kind>`: seeds, a few crops), gives Farming XP (`skill_xp/exile_wilderness.json`), and ripens again later. Gardens placed from the Frontier out are `rich` and roll a second pool of the rarer crops (soft gate, no lock). HC2's six gardens are break-only blocks on fixed climate categories, so they are hidden (merge rows) and HC2 crop worldgen is off through a new reusable biome modifier, `exile_wilderness:remove_namespace_features`. Building ours is leaner than adopting theirs plus a skill hook and a season hook: it's one block instead of six, it reads its data and seasons, and it is one verb: forage a wild garden. The six garden textures are vanilla berry-bush placeholders until they are drawn (#2522).
-9. **No Mystical Agriculture seeds for HC2 crops.** The pack's MA crops are material crops only, so food crops get none.
+9. **Keep the planting source for each species (#3751).** The 46 merged crop conversions and 48 superseded sapling
+   conversions are off. Truffles come from digging. Kiwi grows from a graft. Wild gardens, sniffer seeds, trellis
+   cuttings, cactus and orchard grafts keep their own routes. Old items stay registered.
+10. **Keep one yield for honey.** A honey bottle gives three sugar. A reusable pot cannot turn the same bottle into
+    eight. Coconut, water and flour in bakeware cannot produce charcoal. The open ring still makes bakeware and a clay
+    centre makes thick pots. Salt, pasta and peppers accept the same ingredients as the rest of the kitchen.
+    Run `tools/progression/test_harvestcraft_routes.py --index DIR --suppliers FILE` to see which recipes would lose
+    an ingredient if a supplier disappeared. The report measures direct ingredient choices, including tags.
+11. **No Mystical Agriculture seeds for HC2 crops.** The pack's MA crops are material crops only, so food crops get none.
 
 ## Settlements on the town layouts (2026-12-07, Ian's ask and agent defaults, #131, #2508)
 
@@ -11612,13 +11622,24 @@ Ian: "get rid of all the popups when a character spawns in". Applied:
 3. **Core's slots only.** CelesTech's implants keep CelesTech's surgery and table (#939); the mirror does not reach
    into them.
 
+## Shared kitchen routes (#3751)
+
+Either palm fruit gives a bottle of coconut milk. A press takes two for
+500 mB of the same milk. The Crabber's fruit still splits into halves for pudding and the bar. Its crate takes
+that fruit alone so unpacking cannot turn one species into another. The six palm bar cocktails share one
+variety credit. Seed Delight's jams, jam sandwiches and dried seeds count by preparation. Salt from the
+mill, crushing wheels and salt blocks is ChemLib salt with the original yields.
+
+The steamer gives loose rice for rolls. The cooking pot serves rice in a bowl. Both give the same nutrition
+and dish credit. Sticky rice and a timed stir-fry stay separate.
+
 ## Crabber's and Dusty follow-ups settled (#667, #621, 2026-12-09)
 
 1. **Create Cafe's coconut drinks are back.** Both coconuts (Crabber's from beach palms, Fish of Thieves' from coconut
    palms) are in `c:fruits/coconut` and `c:crops/coconut`, and `neoforge:crops/coconut` holds the latter, so the tea,
    milk tea, syrup and iced coffee are kept like every other fruit the pack grows (consistency). Coconut milk and sea
    pickle juice are beverage rows (spout, drain, keg).
-2. **No cooked-rice or crab-meat tag in the overrides.** Rice is one item (Kaleidoscope's merged into Farmer's Delight's,
+2. **No cooked-rice or crab-meat tag in the overrides.** The bowl here is Farmer's Delight's (Kaleidoscope's merged into it,
    #590) and crab meat is one item (Quark's crab leg, #1364), so naming them is the same as naming a tag of one.
 3. **Shop props stay player furniture.** A town's shop is its shopkeeper (`world/TownShop`), not a dressed room, so
    Dusty's hanging fish, sausages, produce barrels and baskets, lures, buoys, oars and anchor are furniture rows for

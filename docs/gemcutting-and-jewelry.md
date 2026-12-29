@@ -97,6 +97,9 @@ cut gem already in it, and setting the gem is the vise's job. The ghost shows th
 seat it. The grade is the same rule as before: the mean of the part grades (the gem's cut grade is one of them) and
 the fit.
 
+The preview shows the gems the finished jewel will carry. If a stone cannot go in the jewel, or two settings
+contain the same unique stone, the bench keeps every part and offers no partial result.
+
 | Jewel | Parts | Settings | Act |
 | --- | --- | --- | --- |
 | Ring | band, setting | 1 | 1 |

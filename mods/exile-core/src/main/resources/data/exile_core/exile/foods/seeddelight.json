@@ -35,7 +35,8 @@
   "tier": "complex",
   "group": "preserved",
   "table_effect": "green_thumb",
-  "intermediate": true
+  "intermediate": true,
+  "variety": "fruit_jelly"
  },
  "seeddelight:rosehip_jam_jar": {
   "calories": 300,
@@ -46,7 +47,8 @@
   "tier": "complex",
   "group": "preserved",
   "table_effect": "green_thumb",
-  "intermediate": true
+  "intermediate": true,
+  "variety": "fruit_jelly"
  },
  "seeddelight:rose_cookie": {
   "calories": 200,
@@ -128,7 +130,8 @@
   "fat": 1,
   "vitamins": 0,
   "tier": "cooked",
-  "group": "preserved"
+  "group": "preserved",
+  "variety": "dried_seed"
  },
  "seeddelight:dried_watermelon_seed": {
   "calories": 150,
@@ -137,7 +140,8 @@
   "fat": 1,
   "vitamins": 0,
   "tier": "cooked",
-  "group": "preserved"
+  "group": "preserved",
+  "variety": "dried_seed"
  },
  "seeddelight:acorn_bread": {
   "calories": 360,
@@ -154,7 +158,7 @@
   "carbs": 20,
   "protein": 0,
   "fat": 0,
-  "vitamins": 31,
+  "vitamins": 30,
   "tier": "complex",
   "group": "cooked",
   "table_effect": "green_thumb"
@@ -175,7 +179,8 @@
   "fat": 2,
   "vitamins": 7,
   "tier": "cooked",
-  "group": "preserved"
+  "group": "preserved",
+  "variety": "jelly_sandwich"
  },
  "seeddelight:rosehip_jam_sandwich": {
   "calories": 500,
@@ -184,7 +189,8 @@
   "fat": 2,
   "vitamins": 7,
   "tier": "cooked",
-  "group": "preserved"
+  "group": "preserved",
+  "variety": "jelly_sandwich"
  },
  "seeddelight:cherry_pork": {
   "calories": 470,

@@ -43,6 +43,14 @@ public final class MakeNow {
 
     private MakeNow() {}
 
+    /** Recheck already indexed candidates even if the new sleeper has the same inventory. */
+    static void discoveryChanged() {
+        found.clear();
+        shown = List.of();
+        at = 0;
+        held = null;
+    }
+
     static void reload() {
         level = null;
         tries = new ArrayList<>();
@@ -101,7 +109,7 @@ public final class MakeNow {
 
     private static void look(Try t) {
         Thing out = t.out.first();
-        if (found.containsKey(out.key()) || !enough(t.in) || !Known.knows(out) || !t.here.test(over)) return;
+        if (found.containsKey(out.key()) || !enough(t.in) || !Known.visible(out) || !t.here.test(over)) return;
         found.put(out.key(), out.times(1));
     }
 

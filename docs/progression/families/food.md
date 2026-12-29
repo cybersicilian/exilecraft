@@ -87,6 +87,19 @@ Hidden (no source in the pack): 9 Garnished effect nuts, legacy Garnished items 
 ice bucket, base venerable delicacy, nut plant), Cafe teas/milk teas/syrups of 37 absent fruits (their recipes already
 skip on empty tags), Cafe blood orange, mana berries, black coffee, FD debug pie and mug, Confectionery icon and spawn egg.
 
+## Underground meals
+
+Roast a wild cave carrot over a campfire. At the kitchen, simmer one arthropod with three more arthropods
+or silverfish eggs. The same pot takes two bat wings for soup. Use cooked insects on bread. Wraps and
+sandwiches share variety credit, as do plain and gilded nutritional bars.
+
+A baked carrot gives one full patty. Three baked carrots and an onion make four small plates of carrot
+loaf. Glazed arachnid limbs also serve four, with honey, rice and berries alongside the four legs.
+
+The two Primordial roasts count as one preparation. In the Forlorn Hollows either cooked vesper strips
+or a cooked gloom cut works in confit with fat, pure darkness and moth dust. Each cave still has its own
+ingredients. Check both fillings at the pot and eat each plate of both feasts in Survival.
+
 ## Hooks needed (issue-ready)
 
 1. Strip food-sourced mob effects

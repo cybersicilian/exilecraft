@@ -128,6 +128,10 @@ public final class FoodClient {
         boolean nitre = event.getItemStack().has(com.cybersicilian.exile_core.hunt.pelt.Pelts.NITRE.get());
         if (event.getItemStack().has(ExileFood.CURED.get())) {
             event.getToolTip().add(Component.translatable(nitre ? "exile_core.food.cured_nitre" : "exile_core.food.cured").withStyle(ChatFormatting.GRAY));
+        } else if (FoodStacks.smoked(item) && stamp.rots()
+                && !item.has(com.cybersicilian.exile_core.food.pickle.PickleRegistry.PICKLED.get())) {
+            event.getToolTip().add(Component.translatable(FoodStacks.jerky(item)
+                    ? "exile_core.food.jerky" : "exile_core.food.smoked").withStyle(ChatFormatting.GRAY));
         } else if (nitre) {
             event.getToolTip().add(Component.translatable("exile_core.food.nitre").withStyle(ChatFormatting.GRAY));
         } else if (!item.is(Items.ROTTEN_FLESH) && item.has(Pelts.SALTED.get())) {

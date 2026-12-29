@@ -6,6 +6,11 @@
 	# crying obsidian are renewable sources a lightning rod can farm. IW's other growths stay on.
 	block_growth_blacklist = ["magma_block_from_lava", "lightning_lava", "lightning_crying_obsidian"]
 
+[charring]
+	# Burnt owns fire damage. Fire a salvaged piece in a kiln for a relightable finish.
+	fire_chars_wood = 0.0
+	soot_spawn = true
+
 [item_interaction]
 	# Rule 1: stripping a log already sheds a bark strip (Exile Tinkers' BarkStrips, for every log and every axe,
 	# Tinkers tools included). IW's own bark drop would be a second bark item from the same strip.

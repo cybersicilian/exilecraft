@@ -1,0 +1,43 @@
+{
+  "category": "misc",
+  "key": {
+    "b": {
+      "tag": "oritech:plating"
+    },
+    "c": {
+      "tag": "c:plates/silver"
+    },
+    "f": {
+      "tag": "c:plates/plastic"
+    },
+    "s": {
+      "item": "oritech:motor"
+    },
+    "g": {
+      "item": "exile_core:lead_glass"
+    }
+  },
+  "pattern": [
+    "fgf",
+    "fcf",
+    "sbs"
+  ],
+  "result": {
+    "count": 1,
+    "id": "oritech:quarry_addon"
+  },
+  "type": "minecraft:crafting_shaped",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "oritech:quarry_addon"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:item_exists",
+        "item": "oritech:laser_mirror"
+      }
+    }
+  ]
+}

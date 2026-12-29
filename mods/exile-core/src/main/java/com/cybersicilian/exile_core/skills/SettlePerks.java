@@ -25,7 +25,6 @@ import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.animal.Bee;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.common.util.FakePlayer;
@@ -33,7 +32,6 @@ import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
 import net.neoforged.neoforge.event.entity.living.LivingEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
-import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import org.joml.Vector3f;
 
@@ -81,9 +79,6 @@ public final class SettlePerks {
     /** Each hunter's last position and the tick they stopped moving there. */
     private static final Map<UUID, Vec3> LAST_POS = new HashMap<>();
     private static final Map<UUID, Long> STILL_SINCE = new HashMap<>();
-    /** Set while Tunneler breaks its second block, so that break doesn't cut a third. */
-    private static boolean tunnelling;
-
     public SettlePerks() {
         SicknessSources.shielding(DUST_MASKS, p -> ExileSkills.has(p, DUST_MASK));
     }
@@ -132,23 +127,6 @@ public final class SettlePerks {
                 if (trail.size() > TRAIL_POINTS) trail.removeFirst();
             }
             for (Vec3 at : trail) level.sendParticles(p, BLOOD, false, at.x, at.y + 0.05, at.z, 1, 0.15, 0, 0.15, 0);
-        }
-    }
-
-    @SubscribeEvent
-    public void onBreak(BlockEvent.BreakEvent e) {
-        if (tunnelling || !(e.getPlayer() instanceof ServerPlayer p) || p instanceof FakePlayer) return;
-        BlockState state = e.getState();
-        if (!state.is(SOFT_STONE) || !p.hasCorrectToolForDrops(state) || !ExileSkills.has(p, TUNNELER)) return;
-        int feet = p.getBlockY();
-        BlockPos pos = e.getPos();
-        BlockPos other = pos.getY() == feet ? pos.above() : pos.getY() == feet + 1 ? pos.below() : null;
-        if (other == null || !p.serverLevel().getBlockState(other).is(SOFT_STONE)) return;
-        tunnelling = true;
-        try {
-            p.gameMode.destroyBlock(other);
-        } finally {
-            tunnelling = false;
         }
     }
 

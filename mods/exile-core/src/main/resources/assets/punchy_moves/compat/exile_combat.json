@@ -100,6 +100,232 @@
       "animations": {
         "throwable": "exile.combat.throw_flick"
       }
+    },
+    "tconstruct:war_pick": {
+      "animations": {
+        "mining": "exile.hands.pick_mine",
+        "use_item": "exile.combat.crossbow_crank"
+      }
+    },
+    "tconstruct:longbow": {
+      "animations": {
+        "use_item": "exile.combat.bow_draw"
+      }
+    },
+    "exile_tinkers:thornbow": {
+      "animations": {
+        "use_item": "exile.combat.bow_draw"
+      }
+    },
+    "exile_tinkers:dragonbone_bow": {
+      "animations": {
+        "use_item": "exile.combat.bow_draw"
+      }
+    },
+    "exile_tinkers:cliffwind_bow": {
+      "animations": {
+        "use_item": "exile.combat.bow_draw"
+      }
+    },
+    "exile_tinkers:mossback_longbow": {
+      "animations": {
+        "use_item": "exile.combat.bow_draw"
+      }
+    },
+    "exile_tinkers:leeward_bow": {
+      "animations": {
+        "use_item": "exile.combat.bow_draw"
+      }
+    },
+    "exile_tinkers:vibration_bow": {
+      "animations": {
+        "use_item": "exile.combat.bow_draw"
+      }
+    },
+    "exile_tinkers:wyrmbreath_bow": {
+      "animations": {
+        "use_item": "exile.combat.bow_draw"
+      }
+    },
+    "exile_tinkers:hanging_bow": {
+      "animations": {
+        "use_item": "exile.combat.bow_draw"
+      }
+    },
+    "exile_tinkers:mirror_bow": {
+      "animations": {
+        "use_item": "exile.combat.bow_draw"
+      }
+    },
+    "exile_tinkers:bellfounders_bow": {
+      "animations": {
+        "use_item": "exile.combat.bow_draw"
+      }
+    },
+    "exile_tinkers:gelbow": {
+      "animations": {
+        "use_item": "exile.combat.bow_draw"
+      }
+    },
+    "exile_tinkers:casting_bow": {
+      "animations": {
+        "use_item": "exile.combat.bow_draw"
+      }
+    },
+    "exile_tinkers:swellbow": {
+      "animations": {
+        "use_item": "exile.combat.bow_draw"
+      }
+    },
+    "exile_tinkers:skullbow": {
+      "animations": {
+        "use_item": "exile.combat.bow_draw"
+      }
+    },
+    "exile_tinkers:hauling_bow": {
+      "animations": {
+        "use_item": "exile.combat.bow_draw"
+      }
+    },
+    "exile_tinkers:limelight_bow": {
+      "animations": {
+        "use_item": "exile.combat.bow_draw"
+      }
+    },
+    "exile_tinkers:moonbow": {
+      "animations": {
+        "use_item": "exile.combat.bow_draw"
+      }
+    },
+    "exile_tinkers:relay_bow": {
+      "animations": {
+        "use_item": "exile.combat.bow_draw"
+      }
+    },
+    "exile_tinkers:kiln_glass_bow": {
+      "animations": {
+        "use_item": "exile.combat.bow_draw"
+      }
+    },
+    "exile_tinkers:pull_bow": {
+      "animations": {
+        "use_item": "exile.combat.bow_draw"
+      }
+    },
+    "exile_tinkers:first_voice_bow": {
+      "animations": {
+        "use_item": "exile.combat.bow_draw"
+      }
+    },
+    "exile_tinkers:twelfth_bow": {
+      "animations": {
+        "use_item": "exile.combat.bow_draw"
+      }
+    },
+    "exile_tinkers:rainfall_serenity": {
+      "animations": {
+        "use_item": "exile.combat.bow_draw"
+      }
+    },
+    "tconstruct:crossbow": {
+      "animations": {
+        "use_item": "exile.combat.crossbow_crank"
+      }
+    },
+    "exile_tinkers:repeater": {
+      "animations": {
+        "use_item": "exile.combat.crossbow_crank"
+      }
+    },
+    "exile_tinkers:carillon_crossbow": {
+      "animations": {
+        "use_item": "exile.combat.crossbow_crank"
+      }
+    },
+    "exile_tinkers:strand_spinner": {
+      "animations": {
+        "use_item": "exile.combat.crossbow_crank"
+      }
+    },
+    "exile_tinkers:piston_crossbow": {
+      "animations": {
+        "use_item": "exile.combat.crossbow_crank"
+      }
+    },
+    "exile_tinkers:bellows_crossbow": {
+      "animations": {
+        "use_item": "exile.combat.crossbow_crank"
+      }
+    },
+    "exile_tinkers:damper_crossbow": {
+      "animations": {
+        "use_item": "exile.combat.crossbow_crank"
+      }
+    },
+    "exile_tinkers:three_skull_crossbow": {
+      "animations": {
+        "use_item": "exile.combat.crossbow_crank"
+      }
+    },
+    "exile_tinkers:gateway_crossbow": {
+      "animations": {
+        "use_item": "exile.combat.crossbow_crank"
+      }
+    },
+    "exile_tinkers:harriers_repeater": {
+      "animations": {
+        "use_item": "exile.combat.crossbow_crank"
+      }
+    },
+    "exile_tinkers:lightning_rod_crossbow": {
+      "animations": {
+        "use_item": "exile.combat.crossbow_crank"
+      }
+    },
+    "exile_tinkers:web_peg_crossbow": {
+      "animations": {
+        "use_item": "exile.combat.crossbow_crank"
+      }
+    },
+    "exile_tinkers:bloodthorn_crossbow": {
+      "animations": {
+        "use_item": "exile.combat.crossbow_crank"
+      }
+    },
+    "exile_tinkers:standard_bearers_crossbow": {
+      "animations": {
+        "use_item": "exile.combat.crossbow_crank"
+      }
+    },
+    "exile_tinkers:railspike_crossbow": {
+      "animations": {
+        "use_item": "exile.combat.crossbow_crank"
+      }
+    },
+    "exile_tinkers:flak_crossbow": {
+      "animations": {
+        "use_item": "exile.combat.crossbow_crank"
+      }
+    },
+    "tconstruct:javelin": {
+      "animations": {
+        "use_item": "exile.combat.throw_windup"
+      }
+    },
+    "tconstruct:battlesign": {
+      "animations": {
+        "use_item": "exile.combat.shield_raised"
+      }
+    },
+    "tconstruct:travelers_shield": {
+      "animations": {
+        "use_item": "exile.combat.shield_raised"
+      }
+    },
+    "tconstruct:plate_shield": {
+      "animations": {
+        "use_item": "exile.combat.shield_raised"
+      }
     }
   }
 }

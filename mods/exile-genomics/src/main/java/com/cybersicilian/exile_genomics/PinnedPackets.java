@@ -1,6 +1,5 @@
 package com.cybersicilian.exile_genomics;
 
-import com.cybersicilian.exile.rules.genome.Genome;
 import com.cybersicilian.exile_core.holder.HolderItem;
 import com.cybersicilian.exile_core.holder.HolderLines;
 import com.cybersicilian.exile_core.holder.HolderType;
@@ -80,7 +79,7 @@ public final class PinnedPackets {
     /** Crops harvested this tick that a pin covers, checked once the harvester is done. */
     private static final Map<Level, Map<BlockPos, Pending>> PENDING = new ConcurrentHashMap<>();
 
-    record Pending(BlockPos pin, Block crop, Optional<Genome> firstSeed, Item seed) {}
+    record Pending(BlockPos pin, Block crop, ItemStack reserved, Item seed) {}
 
     private PinnedPackets() {}
 
@@ -121,9 +120,20 @@ public final class PinnedPackets {
      * From {@link CropHarvest}: a ripe crop of {@code seed}'s kind at {@code pos} was harvested. If a pin covers it, the
      * crop is replanted from the pin once the harvester is done.
      */
-    static void harvested(ServerLevel level, BlockPos pos, BlockState crop, Item seed, Optional<Genome> firstSeed) {
-        find(level, pos, seed).ifPresent(pin ->
-                PENDING.computeIfAbsent(level, l -> new ConcurrentHashMap<>()).put(pos.immutable(), new Pending(pin, crop.getBlock(), firstSeed, seed)));
+    static void harvested(ServerLevel level, BlockPos pos, BlockState crop, Item seed, java.util.List<ItemStack> drops) {
+        find(level, pos, seed).ifPresent(pin -> {
+            // Keep the actual first seed, including the food components on a clonal crop.
+            ItemStack reserved = drops.stream().filter(s -> !s.isEmpty() && s.is(seed)).findFirst()
+                    .map(s -> s.copyWithCount(1)).orElse(ItemStack.EMPTY);
+            PENDING.computeIfAbsent(level, l -> new ConcurrentHashMap<>())
+                    .put(pos.immutable(), new Pending(pin, crop.getBlock(), reserved, seed));
+        });
+    }
+
+    /** A real planting before the queued replant settles the plot without spending a second seed. */
+    static void placed(ServerLevel level, BlockPos pos) {
+        Map<BlockPos, Pending> due = PENDING.get(level);
+        if (due != null) due.remove(pos);
     }
 
     static void onLevelTick(LevelTickEvent.Post e) {
@@ -137,18 +147,17 @@ public final class PinnedPackets {
         boolean standing = now.is(p.crop()) && now.getBlock() instanceof CropBlock c && c.getAge(now) == 0;
         boolean empty = now.isAir() && level.getBlockState(pos.below()).is(Blocks.FARMLAND);
         if (!standing && !empty) return;
+        if (empty && !(p.seed() instanceof BlockItem)) return;
         ItemStack seed = drawAt(level, p.pin(), p.seed());
         if (seed.isEmpty()) return;
         if (standing) {   // the harvester replanted from the drops: the pin's line grows instead, and its seed comes back
-            p.firstSeed().ifPresent(g -> Block.popResource(level, pos, CropGenetics.withGenome(new ItemStack(p.seed()), g)));
+            if (!p.reserved().isEmpty()) Block.popResource(level, pos, p.reserved());
         } else {
-            if (!(p.seed() instanceof BlockItem bi)) return;
-            BlockState planted = bi.getBlock().defaultBlockState();
-            if (!planted.canSurvive(level, pos)) {
-                Block.popResource(level, pos, seed);
+            BlockState planted = ((BlockItem) p.seed()).getBlock().defaultBlockState();
+            if (!planted.canSurvive(level, pos) || !level.setBlock(pos, planted, Block.UPDATE_ALL)) {
+                if (level.getBlockEntity(p.pin()) instanceof Pin pin && !pin.vaulted) Block.popResource(level, pos, seed);
                 return;
             }
-            level.setBlock(pos, planted, Block.UPDATE_ALL);
             now = planted;
         }
         CropGenetics.planted(level, pos, now, seed);
@@ -176,11 +185,32 @@ public final class PinnedPackets {
      */
     public static ItemStack draw(ServerLevel level, BlockPos crop, Item seed) {
         ItemStack one = find(level, crop, seed).map(pin -> drawAt(level, pin, seed)).orElse(ItemStack.EMPTY);
-        if (!one.isEmpty()) {
-            Map<BlockPos, Pending> due = PENDING.get(level);
-            if (due != null) due.remove(crop);
-        }
+        if (!one.isEmpty()) placed(level, crop);
         return one;
+    }
+
+    /** Harvesters that do their own replanting settle the pin here, before spending a loose seed. */
+    static boolean plantPinned(ServerLevel level, BlockPos pos, BlockState young, Item seed) {
+        BlockState before = level.getBlockState(pos);
+        if ((!before.isAir() && !before.is(young.getBlock())) || !young.canSurvive(level, pos)) return false;
+        if (CropGenetics.seedItem(level, pos, young) != seed) return false;
+        // CropHarvest already searched the 9 x 3 x 9 area for bred crops, including misses.
+        Pending pending = PENDING.getOrDefault(level, Map.of()).get(pos);
+        BlockPos at;
+        if (pending != null && pending.seed() == seed && pending.crop() == young.getBlock()) at = pending.pin();
+        else if (CropGenetics.bred(level, young)) return false;
+        else at = find(level, pos, seed).orElse(null);
+        if (at == null || !(level.getBlockEntity(at) instanceof Pin pin)) return false;
+        ItemStack original = pin.packet;
+        ItemStack one = drawAt(level, at, seed);
+        if (one.isEmpty()) return false;
+        if (!level.setBlockAndUpdate(pos, young)) {
+            if (!pin.vaulted) pin.set(original);
+            return false;
+        }
+        placed(level, pos);
+        CropGenetics.planted(level, pos, young, one);
+        return true;
     }
 
     static ItemStack drawAt(Level level, BlockPos pinPos, Item seed) {

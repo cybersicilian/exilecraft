@@ -1,26 +1,47 @@
 {
   "family": "weathering",
-  "about": "Immersive Weathering is the one weathering system: moss, cracks, rust, fallen leaves, char and soot, frost and icicles, soils, sand layers. The pack weaves it through every block family that has a weathered twin (family notes: families/weathering.md).",
+  "about": "Immersive Weathering extends native ageing and damp-room exposure with moss, cracks, rust, fallen leaves, char and soot, frost and icicles, soils, sand layers. The pack weaves it through every block family that has a weathered twin (family notes: families/weathering.md).",
   "mods": {
+    "burnt": {
+      "name": "Burnt",
+      "subsystems": {
+        "salvage": {"name": "Wood after a fire", "pillar": "build", "act": 0,
+          "role": "Fire leaves usable wood. Shape the pieces at a stump or refire them in a kiln for a relightable surface.",
+          "takes": [
+            {"from": "exile_core:fire", "via": "hook", "what": "ignition and wildfire"},
+            {"from": "burnt_dt:branches", "via": "material", "what": "logs from burnt branches"}
+          ]}
+      }
+    },
+    "burnt_dt": {
+      "name": "Burnt Dynamic Trees",
+      "subsystems": {
+        "branches": {"name": "Fire and forest recovery", "pillar": "survive", "act": 0,
+          "role": "Carry branch thickness into salvage and return burnt ground to the forest.",
+          "takes": [
+            {"from": "exile_core:fire", "via": "hook", "what": "heat on live branches"}
+          ]}
+      }
+    },
     "immersive_weathering": {
       "name": "Immersive Weathering: Renewed",
       "subsystems": {
         "aging": {"name": "Moss, cracks and rust on every block family", "pillar": "build", "act": 0,
           "role": "Damp rooms grow moss on masonry, rust iron and age thatch. Outdoors, water and moss drive weathering. Heat cracks bricks. Each change uses an existing matching block.",
-          "leaf": "A look: blocks age in place and nothing is crafted from the aged forms (they mine as themselves).",
-          "gap": "issue draft: copy block properties in target_self growths (slabs, stairs, walls, pillars); and #510 for rain-driven rust",
+          "leaf": "Blocks age in place. Rusty plates and scrap can be cut into building pieces.",
           "takes": [
             {"from": "minecraft:terrain", "via": "place", "what": "moss, water and lava next to stone drive the spread"},
             {"from": "minecraft:building", "via": "place", "what": "vanilla stone, bricks and iron blocks (IW's own pairs)"},
             {"from": "stoneworks:stone_forms", "via": "place", "what": "59 Stoneworks blocks with mossy or cracked twins"},
             {"from": "chipped:variants", "via": "place", "what": "96 Chipped blocks with mossy or cracked twins"},
             {"from": "createdeco:metal_decor", "via": "place", "what": "Create Deco bricks with mossy and cracked twins"},
-            {"from": "quark:building_blocks", "via": "place", "what": "Quark's mossy and rusty blocks"},
+            {"from": "quark:building_blocks", "via": "place", "what": "Quark's mossy blocks and water-aged plates"},
+            {"from": "dustydecorations:props", "via": "hook", "what": "native corrugated oxidation and waxing also govern damp-room ageing"},
             {"from": "twilightforest:dimension", "via": "place", "what": "Twilight castle and maze bricks crack and moss over"},
             {"from": "exile_frontier:foundry", "via": "place", "what": "Foundry and forge bricks crack and moss over"}
           ]},
         "iron_decor": {"name": "Plate iron, cut iron and rust stages", "pillar": "build", "act": 1,
-          "role": "The pack's one rusting iron decor: plate iron and cut iron, and vanilla iron doors, bars and trapdoors, rust beside water; tallow or honeycomb waxes them, steel wool scrapes them back.",
+          "role": "Plate iron, cut iron, doors, bars and trapdoors rust beside water. Wax with tallow or honeycomb. Scrub with steel wool.",
           "leaf": "Decor: a building material, not an ingredient.",
           "takes": [
             {"from": "minecraft:terrain", "via": "material", "what": "#c:storage_blocks/iron makes plate iron"},
@@ -42,10 +63,11 @@
             {"from": "exile_tinkers:act0_tools", "via": "hook", "what": "stripping any log with any axe sheds exile_tinkers:bark_strip"}
           ]},
         "fire_marks": {"name": "Charred wood and soot", "pillar": "survive", "act": 0,
-          "role": "Fire leaves marks: wood it touches chars, chimneys and fires coat nearby walls in soot, and scraping soot off is a lung-sickness exposure.",
+          "role": "Kiln-fired charred wood can smolder. Fires coat nearby walls in soot. Scraping soot exposes the lungs.",
           "leaf": "Black dye and a sickness source; Core's body reads it through exposure/immersive_weathering.json.",
           "takes": [
-            {"from": "exile_core:fire", "via": "hook", "what": "fires and wildfire char wood and lay soot"}
+            {"from": "exile_core:fire", "via": "hook", "what": "fires lay soot"},
+            {"from": "burnt:salvage", "via": "material", "what": "a second firing for a relightable finish"}
           ]},
         "cold": {"name": "Frost, icicles and thin ice", "pillar": "survive", "act": 0,
           "role": "Cold shows on the world: frost on grass and glass, icicles under eaves, thin ice on still water that breaks underfoot.",

@@ -36,7 +36,7 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 | `mechanic:amendments_bell_chains` Chained bells | mechanic | 0 | Bells |  | none; Kept: bells ring along chains (the Tolling Ring) | Obtainable from Act 0; made of pack materials, no vanilla gear. |
 | `amendments:dye_bottle` Dye bottle | item | 0 | Dyed cauldron water |  | none; verb: a bottle of mixed dye scooped from a dyed cauldron. Crafted with a dyeable item it colours it (the amendments:dye_bottle special recipe); Dyeing in the cauldron stays | Obtainable from Act 0; made of pack materials, no vanilla gear. |
 | `amendments:*` Amendments blocks (wall lanterns, ceili… | block | 0 | Placed from the vanilla item, no recipe of their own |  | none; Tactile vanilla: the world shows what you put down | Obtainable from Act 0; made of pack materials, no vanilla gear. |
-| `amendments:tool_hook` Tool hook | block | 1 | A tripwire hook on a wall |  | none; Tools hang on the wall: a workshop display surface | Obtainable from Act 1; made of pack materials, no vanilla gear. |
+| `amendments:tool_hook` Tool hook | block | 1 | Sneak and use a tool on an unattached tripwire hook |  | none; A powered or connected hook stays part of the tripwire. | Obtainable from Act 1; made of pack materials, no vanilla gear. |
 | `amendments:skull_candle_soul*` Soul skull candles | block | 4 | Soul candles (Nether) |  | none | Obtainable from Act 4; made of pack materials, no vanilla gear. |
 
 ### cut (3)

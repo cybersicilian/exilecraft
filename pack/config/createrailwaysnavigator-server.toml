@@ -1,0 +1,5 @@
+[createrailwaysnavigator_server_config.general]
+# Show the service a minute before departure and announce a stop thirty seconds ahead.
+display_lead_time = 1200
+next_stop_announcement = 600
+show_untagged_stations = true

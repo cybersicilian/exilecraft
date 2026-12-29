@@ -17,6 +17,29 @@ class CuisineTest {
         return new Food(id, cal, new Nutrients(c, p, f, v), Spoilage.FoodGroup.COOKED.shelf(), tier);
     }
 
+    @Test void consecutiveBitesPayOneWholeFoodEvenWithRounding() {
+        for (int kcal : List.of(0, 1, 1500, 1560, Integer.MAX_VALUE)) {
+            Food bar = dish("bar", kcal, 66, 12, 48, 4, FoodTier.COOKED);
+            for (int size : List.of(1, 6, 16, 25)) {
+                long paid = 0;
+                Nutrients total = Nutrients.ZERO;
+                for (int i = 0; i < size; ++i) {
+                    Food bite = bar.bite(i, size);
+                    assertEquals(bar.id(), bite.id());
+                    assertEquals(bar.tier(), bite.tier());
+                    assertEquals(bar.shelf(), bite.shelf());
+                    paid += bite.calories();
+                    assertEquals((long) (i + 1) * kcal / size, paid);
+                    total = total.plus(bite.nutrients());
+                }
+                assertArrayEquals(bar.nutrients().asArray(), total.asArray(), 1e-9);
+            }
+            assertThrows(IllegalArgumentException.class, () -> bar.bite(-1, 16));
+            assertThrows(IllegalArgumentException.class, () -> bar.bite(16, 16));
+            assertThrows(IllegalArgumentException.class, () -> bar.bite(0, 0));
+        }
+    }
+
     @Test void twoPortionsPayExactlyOneDish() {
         for (int calories : List.of(0, 1, 80, 251, Integer.MAX_VALUE)) {
             Food whole = dish("stew", calories, 1, 2, 3, 4, FoodTier.COOKED);

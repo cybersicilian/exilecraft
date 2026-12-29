@@ -1,26 +1,24 @@
 package com.cybersicilian.exile_core.combat.client;
 
+import com.cybersicilian.exile_core.combat.ParryWindow;
+import com.cybersicilian.exile_core.combat.RangedGear;
 import com.cybersicilian.exile.rules.AimSpread;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.anim.HeldCondition;
 import com.cybersicilian.exile_core.anim.Moves;
 import com.cybersicilian.exile_core.anim.client.SoundMoves;
-import com.cybersicilian.exile_core.combat.AimSync;
+import net.minecraft.world.InteractionHand;
 import com.cybersicilian.exile_core.event.CombatEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.ArrowItem;
-import net.minecraft.world.item.BowItem;
-import net.minecraft.world.item.CrossbowItem;
 import net.minecraft.world.item.FireChargeItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ProjectileItem;
-import net.minecraft.world.item.TridentItem;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
@@ -36,16 +34,13 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 public final class CombatMoves {
     /** Aim spread, in degrees, from which the body sways, and from which it wavers. */
     static final double SHAKY = 3.5, UNSTEADY = 1.0;
-    /** The least bow power that looses an arrow (vanilla's), and the trident's least wind-up in ticks. */
-    static final float LOOSE = 0.1F;
-    static final int TRIDENT_THROW = TridentItem.THROW_THRESHOLD_TIME;
-
     private static final HeldCondition BOW = new HeldCondition("combat/bow_draw"),
             CRANK = new HeldCondition("combat/crossbow_crank"), THROW = new HeldCondition("combat/throw_windup"),
             SHIELD = new HeldCondition("combat/shield_raised"), SWAY = new HeldCondition("combat/aim_shaky"),
             WAVER = new HeldCondition("combat/aim_unsteady");
-    /** Ticks the current use has run, read the tick before it ends. */
-    private static int lastUseTicks;
+    private static ItemStack lastUse = ItemStack.EMPTY;
+    private static InteractionHand lastHand;
+    private static boolean readyToLoose, readyToThrow;
     /** Whether a gun is aimed down its sights; set by the gun adapter. */
     private static boolean gunAimed;
 
@@ -77,19 +72,21 @@ public final class CombatMoves {
     private static void onTick(ClientTickEvent.Post e) {
         LocalPlayer p = Minecraft.getInstance().player;
         ItemStack using = p != null && p.isUsingItem() ? p.getUseItem() : ItemStack.EMPTY;
-        Item item = using.getItem();
-        boolean drawing = item instanceof BowItem, cranking = item instanceof CrossbowItem, cocked = item instanceof TridentItem;
+        boolean drawing = RangedGear.bow(using), cranking = RangedGear.crossbow(using);
+        int threshold = RangedGear.throwTicks(using);
+        boolean same = p != null && p.isAlive() && lastHand != null && p.getItemInHand(lastHand) == lastUse;
         if (BOW.set(drawing)) {
             if (drawing) Moves.moment("combat/bow_nock");
-            else if (BowItem.getPowerForTime(lastUseTicks) >= LOOSE && p != null && p.getMainHandItem().getItem() instanceof BowItem) {
-                Moves.moment("combat/bow_loose");
-            }
+            else if (same && readyToLoose) Moves.moment("combat/bow_loose");
         }
-        if (CRANK.set(cranking) && !cranking && p != null && CrossbowItem.isCharged(p.getMainHandItem())) Moves.moment("combat/crossbow_latch");
-        if (THROW.set(cocked) && !cocked && lastUseTicks >= TRIDENT_THROW) Moves.moment("combat/throw_release");
-        boolean guarding = !using.isEmpty() && using.canPerformAction(ItemAbilities.SHIELD_BLOCK);
+        if (CRANK.set(cranking) && !cranking && same && RangedGear.loaded(lastUse)) Moves.moment("combat/crossbow_latch");
+        if (THROW.set(threshold > 0) && threshold == 0 && same && readyToThrow) Moves.moment("combat/throw_release");
+        boolean guarding = !drawing && !cranking && threshold == 0 && ParryWindow.guard(using);
         if (SHIELD.set(guarding) && guarding) Moves.moment("combat/shield_brace");
-        lastUseTicks = p != null && p.isUsingItem() ? p.getTicksUsingItem() : 0;
+        lastUse = using;
+        lastHand = using.isEmpty() ? null : p.getUsedItemHand();
+        readyToLoose = drawing && RangedGear.draw(using, p, p.getTicksUsingItem()).ready();
+        readyToThrow = threshold > 0 && p.getTicksUsingItem() >= threshold;
         double spread = p == null ? 0 : spread(p);
         SWAY.set(spread >= SHAKY);
         WAVER.set(spread >= UNSTEADY && spread < SHAKY);
@@ -98,10 +95,7 @@ public final class CombatMoves {
     /** The readied weapon's aim spread in degrees, as the crosshair ring draws it; 0 when nothing is readied or held true. */
     static double spread(LocalPlayer p) {
         Skill skill = AimSway.readied(p);
-        if (skill == null || skill == Skill.GUNNERY && !gunAimed) return 0;
-        if (skill == Skill.ARCHERY && AimSync.clientHoldsBreath() && p.isUsingItem() && p.getUseItem().getItem() instanceof BowItem
-                && BowItem.getPowerForTime(p.getTicksUsingItem()) >= 1.0F) return 0;   // a full draw, held
-        return AimSpread.degrees(AimSync.clientLevel(skill));
+        return skill == Skill.GUNNERY && !gunAimed ? 0 : AimSway.spread(p, skill);
     }
 
     /** A charged crossbow's shot and a light throwable's flick are instant uses: they fire on the click. */
@@ -109,9 +103,9 @@ public final class CombatMoves {
         if (!e.getLevel().isClientSide() || e.getEntity() != Minecraft.getInstance().player) return;
         ItemStack stack = e.getItemStack();
         Item item = stack.getItem();
-        if (item instanceof CrossbowItem) {
-            if (CrossbowItem.isCharged(stack)) Moves.moment("combat/crossbow_loose");
-        } else if (item instanceof ProjectileItem && !(item instanceof TridentItem) && !(item instanceof ArrowItem)
+        if (RangedGear.crossbow(stack)) {
+            if (RangedGear.loaded(stack)) Moves.moment("combat/crossbow_loose");
+        } else if (item instanceof ProjectileItem && RangedGear.throwTicks(stack) == 0 && !(item instanceof ArrowItem)
                 && !(item instanceof FireChargeItem)) {
             Moves.moment("combat/throw_flick");
         }

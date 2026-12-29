@@ -7,29 +7,34 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
 
 /**
  * Food eaten off a placed block, a bite at a time (#2647, ledger {@code mechanic:alexscaves:edible_terrain}): a
  * block bite never fires the item eating event, so the food table ({@code exile/foods}) would never see it. Each bite
  * feeds {@code 1/bites} of the block's item from the table, calories and stomach both, marks the food eaten for
  * variety, and rolls its share of the food's poison. Taste, table effects and spoilage stay with eating the item,
- * which is the way to get them. Today only Alex's Caves' placed dinosaur chops ({@code mixin/DinosaurChopBiteMixin});
- * another mod's bitten block calls {@link #bite} the same way.
+ * since the placed block does not retain a cook or a signature.
  */
 public final class FoodBites {
     private FoodBites() {}
 
-    /** One of {@code bites} bites of {@code whole}, eaten by {@code player}. Nothing when the table doesn't know it. */
-    public static void bite(ServerPlayer player, ItemStack whole, int bites) {
-        Food food = FoodStacks.food(whole);
-        if (food == null || bites <= 0) return;
-        Food share = new Food(food.id(), Math.max(1, Math.round(food.calories() / (float) bites)),
-                food.nutrients().times(1.0 / bites), food.shelf(), food.tier(), food.poisonChance());
+    /** Pass the state from before eating. All supported blocks count up from zero in their bites property. */
+    public static void bite(ServerPlayer player, BlockState state) {
+        var property = state.getBlock().getStateDefinition().getProperty("bites");
+        if (!(property instanceof IntegerProperty bites)) return;
+        int index = state.getValue(bites);
+        int count = bites.getPossibleValues().size();
+        if (index < 0 || index >= count) return;
+        Food food = FoodStacks.food(new ItemStack(state.getBlock()));
+        if (food == null) return;
+        Food share = food.bite(index, count);
         PlayerData data = ExileXp.of(player);
         data.calories().eat(share.calories());
         data.stomach().eat(share, 1.0);
         player.getData(ExileFood.STATE).recordEaten(food.id(), food.tier());
-        if (food.poisonChance() > 0 && player.getRandom().nextDouble() < food.poisonChance() / bites) {
+        if (share.poisonChance() > 0 && player.getRandom().nextDouble() < share.poisonChance()) {
             player.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 200));
             player.addEffect(new MobEffectInstance(MobEffects.POISON, 100));
         }

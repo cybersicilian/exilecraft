@@ -2,6 +2,8 @@ package com.cybersicilian.exile_core.compat.movement;
 
 import com.alrex.parcool.api.action.ParCoolActionEvent;
 import com.cybersicilian.exile_core.data.ActXpTable;
+import com.cybersicilian.exile_core.skills.Landing;
+import net.neoforged.bus.api.EventPriority;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -20,12 +22,18 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
  */
 public final class ParCoolTraining {
     /** Ticks between two paid starts of one action by one player (5 s). */
-    static final long GAP = 100;
+    static final long GAP = Landing.GAP;
     private static final Map<UUID, Map<ResourceLocation, Long>> LAST = new HashMap<>();
 
     private ParCoolTraining() {}
 
     public static void init(IEventBus game) {
+        // 4.0.2.0: Breakfall.onLand checks TryToStart, then calls startExplicitly on the server.
+        // Its START packet goes to clients. Only the actual fall can train this move.
+        game.addListener(EventPriority.LOWEST, (ParCoolActionEvent.TryToStart e) -> {
+            if (!e.isCanceled() && e.getPlayer() instanceof ServerPlayer p && !(p instanceof FakePlayer)
+                    && Landing.TIMED.equals(e.getAction().getEntry().id())) Landing.timed(p);
+        });
         game.addListener((ParCoolActionEvent.Start.Post e) -> {
             if (e.getPlayer() instanceof ServerPlayer p && !(p instanceof FakePlayer)) started(p, e.getAction().getEntry().id());
         });
@@ -34,7 +42,7 @@ public final class ParCoolTraining {
 
     /** {@code player} started the ParCool action {@code action}: its row pays, outside the cooldown. */
     static long started(ServerPlayer player, ResourceLocation action) {
-        if (ActXpTable.of(action, null) == null) return 0;
+        if (Landing.TIMED.equals(action) || ActXpTable.of(action, null) == null) return 0;
         long now = player.serverLevel().getGameTime();
         Map<ResourceLocation, Long> last = LAST.computeIfAbsent(player.getUUID(), u -> new HashMap<>());
         Long before = last.get(action);

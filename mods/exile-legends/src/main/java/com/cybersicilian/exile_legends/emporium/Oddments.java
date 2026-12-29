@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_legends.emporium;
 
+import com.cybersicilian.exile.rules.recipes.IdPatterns;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -17,6 +18,12 @@ import java.util.Set;
  */
 public final class Oddments {
     private Oddments() {}
+
+    /** Filter before the draw so excluded items never waste a slot or consume the next-act chance. */
+    static List<PoolItem> stock(List<PoolItem> ledger, List<String> exclusions) {
+        IdPatterns skip = new IdPatterns(exclusions);
+        return ledger.stream().filter(item -> !skip.matches(item.id())).toList();
+    }
 
     /** An obtainable item and the act it belongs to. */
     public record PoolItem(String id, int act) {}

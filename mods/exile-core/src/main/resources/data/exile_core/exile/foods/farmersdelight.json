@@ -313,7 +313,8 @@
     "fat": 0,
     "vitamins": 1,
     "tier": "cooked",
-    "group": "cooked"
+    "group": "cooked",
+    "variety": "plain_rice"
   },
   "farmersdelight:apple_cider": {
     "calories": 200,

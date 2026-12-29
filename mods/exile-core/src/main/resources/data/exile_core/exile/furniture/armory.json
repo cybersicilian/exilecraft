@@ -3,6 +3,8 @@
   "exile_core:weapon_rack": {"category": "weapon_rack", "value": 3, "room": "any", "act": 0},
   "exile_core:arrow_rack": {"category": "arrow_rack", "value": 2, "room": "any", "act": 0},
   "exile_core:armour_rack": {"category": "armor_stand", "value": 3, "room": "any", "act": 0},
+  "mannequins:mannequin": {"category": "armor_stand", "value": 2, "room": "any", "act": 0},
+  "mannequins:statue": {"category": "armor_stand", "value": 2, "room": "any", "act": 0},
   "minecraft:armor_stand": {"category": "armor_stand", "value": 2, "room": "any", "act": 0},
   "exile_core:brew_shelf": {"category": "flask_shelf", "value": 3, "room": "any", "act": 0}
 }

@@ -18,6 +18,12 @@ next step.
 | Iris: its pipelines kept across a crossing, the far world's compiled when its window opens (#1611) | `client/IrisPipelines`, `mixin/IrisPipelineManagerMixin` |
 | GameTests | `test/PortalsGameTest` |
 
+**Checking a locked window.** Stand two Survival players beside a converted Twilight pool. Give just one the
+Keeper advancement. Only that player should see the far blocks and light changes. Looking at the pool should
+stay quiet. Crossing while locked should give the usual refusal cue. Withdraw the advancement and check that
+the view closes before the next change. Check an ordinary doorway alongside it. The Descent shows the shaft
+from below, with travel back through the separate ascent door.
+
 **Constraints that keep it cheap.** Windows are static, axis-aligned rectangles up to 8 x 8 with a far end and a Turn
 (NONE, FLIP, YAW_*); no moving portals, no local scaling. The far side is a box of sections (48 blocks deep, 24 wider
 than the window), ticketed only while a player is within 64 blocks, sent once, then deltas. One stencil pass per window,

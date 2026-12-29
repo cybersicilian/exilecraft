@@ -244,10 +244,10 @@
         {
           "id": "lamplighter",
           "name": "Lamplighter",
-          "text": "lamps on a wire timer that light themselves at dusk",
+          "text": "set a powered lamp to light at local dusk",
           "level": 65,
-          "needs": "a lamp and a wire timer",
-          "how": "Wire a lamp to a timer; it lights itself at dusk."
+          "needs": "a clock and a powered Industrial Lamp or Ceiling Lamp",
+          "how": "Sneak and use the clock on the lamp. It draws power for light at local night. Use the clock again to restore normal operation. Needs a day and night cycle."
         },
         {
           "id": "grand_hall",

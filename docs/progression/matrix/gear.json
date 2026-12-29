@@ -49,7 +49,7 @@
           "takes": [
             {"from": "tconstruct:smeltery", "via": "part", "what": "cast reinforcements and the seared worktable"},
             {"from": "tconstruct:armor", "via": "hook", "what": "armour takes modifiers and trims like a tool"},
-            {"from": "creategoggles", "via": "material", "what": "the goggle trim template, one of #minecraft:trim_templates for the trim modifier"},
+            {"from": "creategoggles", "via": "hook", "what": "a slotless goggle fitting that leaves the helmet trim free"},
             {"from": "apothic_enchanting:enchanting", "via": "hook", "what": "enchanted books become modifiers at the worktable"},
             {"from": "apotheosis:dungeons", "via": "drop", "what": "enchanted books from tome towers"},
             {"from": "twilightforest:bosses", "via": "drop", "what": "naga scale, a trim material for the trim modifier"},
@@ -115,10 +115,10 @@
     "apothic_enchanting": {
       "name": "Apothic Enchanting",
       "subsystems": {
-        "enchanting": {"name": "Enchanting table, shelves and library", "pillar": "magic", "act": 3,
-          "role": "The one enchanting table, built from amethyst and bronze; shelves of each act's materials raise its power, and what it enchants becomes a Tinkers modifier.",
+        "enchanting": {"name": "Arcana bench, shelves and library", "pillar": "magic", "act": 3,
+          "role": "Use lapis on the Arcana bench to enchant. Shelves around it raise its power. Spend Resonance and train Enchanting. Take enchanted books to the Tinkers worktable for modifiers.",
           "takes": [
-            {"from": "exile_core:stations", "via": "gate", "what": "table at the arcana bench, shelves at the carpentry bench"},
+            {"from": "exile_core:stations", "via": "gate", "what": "lapis on the Arcana bench, shelves at the carpentry bench"},
             {"from": "exile_core:skills", "via": "gate", "what": "Arcana 15 (Act 3) up to 55 (Act 8)"},
             {"from": "minecraft:terrain", "via": "material", "what": "amethyst, andesite, deepslate"},
             {"from": "chemlib:elements", "via": "material", "what": "silver blocks in the sightshelf II and treasure shelf"},
@@ -130,11 +130,11 @@
     "creategoggles": {
       "name": "Create Goggles",
       "subsystems": {
-        "goggles": {"name": "Goggle trim", "pillar": "make", "act": 1,
-          "role": "Create's goggles go onto any Tinkers helmet as a trim, so the kinetic readout rides on real armour instead of a separate helmet.",
+        "goggles": {"name": "Goggle fitting", "pillar": "make", "act": 2,
+          "role": "Fit a pair of Create goggles to a Tinkers helmet at the worktable. Machine readouts and a gold inlay work together.",
           "takes": [
-            {"from": "create:processing", "via": "part", "what": "Create's goggles and brass sheets"},
-            {"from": "exile_core:stations", "via": "gate", "what": "the engineering bench"}
+            {"from": "create:processing", "via": "part", "what": "one pair of Create goggles"},
+            {"from": "exile_core:stations", "via": "gate", "what": "Engineering 10 for the goggles, then the Tinkers worktable"}
           ]}
       }
     },
@@ -224,6 +224,6 @@
     "mantle": "Neo Mantle: library for Neo Tinkers'; no content.",
     "apothic_attributes": "Attribute library (crit, life steal, armour pierce) that affixes and gems roll on; its potion effects ride on Core's alchemy flasks. No items of its own.",
     "apothic_spawners": "Spawner module cut by config (#49): runes and modifiers removed, spawners stay fixed. Inert; may leave the manifest.",
-    "immersive_armors": "Its ten sets come in as Exile Tinkers prefabs and look templates (rule 6, #1007): its own pieces are hidden and their recipes removed, and the jar stays for the models. Counted under exile_tinkers:assembly."
+    "immersive_armors": "Nine sets have Tinkers prefabs. The tenth supplies a look for the slimesuit. All ten looks use Immersive Armors models, with the original gear hidden. The emerald chestplate has no prefab."
   }
 }

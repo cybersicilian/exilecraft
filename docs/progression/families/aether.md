@@ -17,14 +17,14 @@ INDEX_DIR` (index_jars.py output for the three jars) rewrites the ledger, the Ae
 ## What changes
 
 - **Portal.** Glowstone frame and water, as the Aether has it, and it lights **only in the Welkin**, above the clouds
-  (Ian, 2026-12-01: "you have to build your portal up there"; `[Modpack] portal_return_dimension_ID` in
+  (Ian, 2026-12-01: "you have to build your portal up there"; `[Modpack] Sets portal return dimension` in
   `aether-server.toml`, `docs/welkin.md`, #1610). The Aether's portal goes between the Aether and the Welkin. The gate is on travel: Exile Core's new **dimension
   locks** (`world/DimensionLocks.java`, data `exile/dimension_locks/aether.json`) refuse any player without the
   advancement, showing the Gimbal as a "want" Cue. Why not a frame block: the Aether builds return portals of
   hard-coded glowstone but checks frames against `aether:aether_portal_blocks`, so a swapped tag strands players.
   The lock is general: any later dimension gets one JSON file.
 - **Configs** (`pack/config/aether-{common,server,client}.toml`): no starting portal or startup loot, no ruined
-  portals, Immersive Portals compatibility off (so travel fires NeoForge's event), `tools_debuff` off (Tinkers tools
+  portals, Immersive Portals compatibility off (so travel fires NeoForge's event), `Debuff non-Aether tools` off (Tinkers tools
   mine Aether blocks at full speed), ambrosium not edible, gummy swets feed rather than heal, no golden feather or
   valkyrie cape in loot, accessory and skins buttons hidden.
 - **Recipes** (176 removed, by Exile Core's recipe rules: `data/exile_core/exile/recipe_rules/progression/aether.json`): every gear, glove, trim, dart,

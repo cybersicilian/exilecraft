@@ -249,10 +249,12 @@
     },
     {
       "id": "insanium",
+      "subsystems": ["mysticalagradditions:insanium"],
       "to": 10,
-      "why": "Insanium, Mystical Agradditions' fifth essence and its boss-material cruxes, is the farmer's last tier: it waits for the Reaches, so the final act has a farm to build (Act 10 held 5 rows a level).",
+      "why": "Insanium, Mystical Agradditions' sixth grade and its boss-material cruxes, is the farmer's last tier: it waits for the Reaches, so the final act has a farm to build (Act 10 held 5 rows a level).",
       "rows": [
-        {"family": "nature", "from": [9], "mod": "^mysticalagradditions$"}
+        {"family": "nature", "from": [9], "mod": "^mysticalagradditions$", "not_item": "^mysticalagradditions:supremium_paxel$"},
+        {"family": "nature", "from": [9], "item": "^mysticalagriculture:(titanium|tungsten|prometheum)_(seeds|essence|crop)$"}
       ],
       "keys": {"skill": "farming", "from_rows": true}
     },
@@ -277,11 +279,11 @@
     {
       "id": "pure-grist",
       "to": 9,
-      "why": "Pure grist (MA's supremium) and the fifth-grade seeds it feeds (diamond, netherite, platinum and the boss alloys) are the farm's top tier: the Orbital Age, a step after bolted grist (Act 8), so Act 9 has a farm to grow. The grade's own recipe carries the soft key, so the seeds wait with it.",
+      "why": "Pure grist (MA's supremium) and the fifth-grade seeds it feeds (diamond, netherite, platinum and the boss alloys) belong in the Orbital Age, a step after bolted grist (Act 8), so Act 9 has a farm to grow. The grade's own recipe carries the soft key, so the seeds wait with it.",
       "rows": [
         {"family": "nature", "from": [8], "item": "^mysticalagriculture:supremium_(essence|block|farmland)$"},
-        {"family": "nature", "from": [7, 8], "item": "^mysticalagriculture:(diamond|netherite|platinum|manyullyn|queens_slime|hepatizon|terrasteel|cinderslime|gravitite|echo_shard|adamant|energite|chromatic_compound|refined_radiance|starsteel|shadow_steel|duratium|enderite)_(seeds|essence)$"},
-        {"family": "nature", "from": [8], "item": "^mysticalagradditions:supremium_paxel$"}
+        {"family": "nature", "from": [7, 8], "item": "^mysticalagriculture:(diamond|netherite|platinum|manyullyn|queens_slime|hepatizon|terrasteel|cinderslime|gravitite|echo_shard|adamant|energite|chromatic_compound|refined_radiance|starsteel|shadow_steel|duratium|enderite)_(seeds|essence|crop)$"},
+        {"family": "nature", "from": [8, 10], "item": "^mysticalagradditions:supremium_paxel$"}
       ],
       "keys": {"skill": "farming", "from_rows": true}
     },

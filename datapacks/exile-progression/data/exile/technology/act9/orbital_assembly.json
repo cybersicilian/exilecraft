@@ -2,7 +2,10 @@
   "_comment": "Act 9 capstone (orbital_assembly, #3258): Act 9's Space Elevator batch: orbital industry \u2014 factory halls and wireless ME requesting. Written by gen_research.py from research.json.",
   "prerequisites": [
     "exile:act9/immersive_engineering",
+    "exile:act9/installation_parts",
+    "exile:act9/machine_internals",
     "exile:act9/vehicles",
+    "exile:act9/working_parts",
     "exile:act9/workshop"
   ],
   "ingredients": [

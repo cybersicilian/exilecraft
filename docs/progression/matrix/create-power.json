@@ -1,6 +1,6 @@
 {
   "family": "create-power",
-  "about": "The one power line on top of Create's rotation: Crafts & Additions' first electricity (Act 3), Advanced Electricity's fittings and high voltage, Diesel Generators' fuels and engines and Biomass's solid fuel. Six other electricity addons were cut to one per job.",
+  "about": "The one power line on top of Create's rotation: Crafts & Additions' first electricity (Act 3), Advanced Electricity's fittings and pylons, Diesel Generators' fuels and engines and Biomass's solid fuel. Six other electricity addons were cut to one per job.",
   "mods": {
     "createaddition": {
       "name": "Create Crafts & Additions",
@@ -13,8 +13,8 @@
             {"from": "exile_core:skills", "via": "gate", "what": "Engineering 5"},
             {"from": "exile_core:stations", "via": "gate", "what": "the engineering bench"}
           ]},
-        "power": {"name": "First electricity: alternator, electric motor, connectors and spools, accumulator, capacitor, tesla coil", "pillar": "power", "act": 3,
-          "role": "The pack's first FE (Act 3): the alternator turns rotation into FE and the motor turns it back at a 25% round-trip loss, carried on overhead wire, stored in accumulators and spent by the tesla coil charger.",
+        "power": {"name": "First electricity: alternator, electric motor, machine spools, accumulator, capacitor, tesla coil", "pillar": "power", "act": 3,
+          "role": "Use an alternator to power overhead lines, accumulators and the Tesla coil. At 256 RPM a motor draws 192 kW and an alternator returns 144 kW. The motor draws at least 16 kW while turning.",
           "takes": [
             {"from": "create:kinetics", "via": "part", "what": "andesite alloy in the alternator", "items": ["create:andesite_alloy", "createaddition:alternator"]},
             {"from": "create:steam", "via": "power", "what": "steam engines turn the first alternators"},
@@ -39,21 +39,21 @@
       "name": "Create: Advanced Electricity",
       "subsystems": {
         "fittings": {"name": "Fuses, breakers, fuse box, switches, sockets, meters, electric lamps, electric fence", "pillar": "power", "act": 3,
-          "role": "What hangs on the FE line: fuses and breakers that trip when a wire is overloaded, switches, sockets and meters in watts, and the electric lamps and fence that spend the power.",
-          "leaf": "A power sink: fuses burn out and lamps spend FE; nothing is made from them.",
+          "role": "Read the meter in watts. A Fuse Box protects individual circuits. Reduce demand and replace a blown fuse or reset a circuit breaker. Lamps and fences draw power.",
+          "leaf": "Lamps draw power. A spent fuse can be rewired.",
           "takes": [
             {"from": "createaddition:power", "via": "power", "what": "FE from the Crafts & Additions network"},
             {"from": "createaddition:power", "via": "part", "what": "a capacitor in the fuse box", "items": ["createaddition:capacitor", "light_bulb_addon_create_crafts_and__addions:fuse_box"]},
-            {"from": "createaddition:rolling", "via": "part", "what": "gold and electrum wire in fuses and breakers"},
+            {"from": "createaddition:rolling", "via": "part", "what": "copper wire and spools in fuses and breakers"},
             {"from": "create:processing", "via": "part", "what": "electron tubes in the meters", "items": ["create:electron_tube", "light_bulb_addon_create_crafts_and__addions:power_meter"]},
             {"from": "exile_core:skills", "via": "gate", "what": "Engineering 15"},
-            {"from": "pantographsandwires:graphite", "via": "material", "what": "graphite contacts in the 63 to 250 A fuses"}
+            {"from": "pantographsandwires:graphite", "via": "material", "what": "graphite contacts in the 1.26 to 5 MW fuses"}
           ]},
-        "high_voltage": {"name": "High voltage: steel pylons, transformers, HV battery", "pillar": "power", "act": 4,
-          "role": "A new place at Act 4: steel pylons carry 128-block spans through transformers (2% loss), so power reaches a second base.",
+        "high_voltage": {"name": "Steel pylons and medium-voltage connectors", "pillar": "power", "act": 4,
+          "role": "Build a steel pylon with an MV connector. Use Immersive Engineering transformers for changes in voltage. The Transformer Housing is decorative.",
           "takes": [
             {"from": "immersiveengineering:wires", "via": "part", "what": "an IE MV connector in every pylon arm", "items": ["immersiveengineering:connector_mv", "light_bulb_addon_create_crafts_and__addions:pylon_arm"]},
-            {"from": "alloyed:alloys", "via": "material", "what": "steel in pylons and transformers"},
+            {"from": "alloyed:alloys", "via": "material", "what": "steel in pylon arms and feet"},
             {"from": "exile_core:skills", "via": "gate", "what": "Engineering 22"}
           ]},
         "street": {"name": "Street and site furniture: barriers, bollards, curbs, cones, traffic lights, signs, security doors, vents, raised floor", "pillar": "build", "act": 1,

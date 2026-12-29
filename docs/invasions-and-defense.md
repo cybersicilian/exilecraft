@@ -474,8 +474,9 @@ What a town can field, from the existing docs plus the pieces above (new ones in
 | 4 | **Bound chest** (the strongbox), **harbour boom** | Frost spire, mortar, Type-63 rocket battery | |
 | 5 | Stone roofs | **Pitch arrows**, Grave bell, TOW | |
 | 6 | **Damper** | Lure arrow (Trapper) | |
-| 7 | Scrubbers | Storm coil, wireless resupply, H/PJ-11 CIWS | **The Hollowed defector** |
+| 7 | Scrubbers | Storm coil, H/PJ-11 CIWS | **The Hollowed defector** |
 | 8 | | **Spotter's glass**, Perch crystal | |
+| 9 | | Wireless resupply | |
 
 ### New pieces
 

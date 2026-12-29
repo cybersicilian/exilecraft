@@ -22,6 +22,15 @@
     "createmadlab"
   ],
   "priority_overrides": {
+    "c:dusts/bronze": "exile_core",
+    "c:dusts/steel": "exile_core",
+    "c:dusts/tin": "chemlib",
+    "c:dusts/zinc": "chemlib",
+    "c:gears/bronze": "exile_core",
+    "c:gears/copper": "exile_core",
+    "c:gears/iron": "exile_core",
+    "c:gears/steel": "exile_core",
+    "c:gears/tin": "exile_core",
     "c:gems/fluix": "ae2",
     "c:ingots/cobalt": "tconstruct",
     "c:ingots/knightmetal": "twilightforest",
@@ -40,6 +49,7 @@
     "c:raw_materials/nickel": "oritech",
     "c:raw_materials/platinum": "oritech",
     "c:raw_materials/uranium": "oritech",
+    "c:rods/steel": "exile_core",
     "c:silicon": "ae2",
     "c:storage_blocks/cobalt": "tconstruct",
     "c:storage_blocks/fluix": "ae2",
@@ -50,7 +60,8 @@
     "c:storage_blocks/raw_platinum": "oritech",
     "c:storage_blocks/raw_uranium": "oritech",
     "c:storage_blocks/silicon": "extendedae",
-    "c:storage_blocks/steel": "alloyed"
+    "c:storage_blocks/steel": "alloyed",
+    "c:wires/lead": "exile_core"
   },
   "stone_variants": [
     "stone",

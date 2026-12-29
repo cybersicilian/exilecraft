@@ -20,9 +20,9 @@ import net.minecraft.core.BlockPos;
 public final class CoreRoomTraits {
     private CoreRoomTraits() {}
 
-    /** A cheap first look: only rooms with a jar, a cage or a tank among their work blocks are walked for creatures. */
+    /** A cheap first look: only rooms with a bottle, jar, cage or tank among their work blocks are walked for creatures. */
     private static boolean mayKeep(String block) {
-        return block.contains("jar") || block.contains("cage") || block.contains("tank");
+        return block.startsWith("butterflies:bottled_") || block.contains("jar") || block.contains("cage") || block.contains("tank");
     }
 
     public static void init() {

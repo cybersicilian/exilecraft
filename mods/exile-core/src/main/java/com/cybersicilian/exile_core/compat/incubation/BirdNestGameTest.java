@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.compat.incubation;
 
+import com.cybersicilian.exile_core.food.husbandry.EggClock;
+import com.cybersicilian.exile_core.food.husbandry.Livestock;
 import com.teamabnormals.blueprint.core.api.EggLayer;
 import com.teamabnormals.incubation.common.block.BirdNestBlock;
 import com.teamabnormals.incubation.common.block.EmptyNestBlock;
@@ -43,6 +45,7 @@ public final class BirdNestGameTest {
             if (!(h.spawn(type, BIRD) instanceof Animal bird)) { wrong.add(id + " is not an animal"); continue; }
             NestGoal goal = goal(bird);
             if (goal == null) { wrong.add(id + " got no nest goal"); bird.discard(); continue; }
+            if (!Livestock.mayNest(bird)) Livestock.ate(bird);
             for (String kind : List.of("hay", "twig")) {
                 Block empty = BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath(BirdNests.MODID, kind + "_nest"));
                 h.setBlock(NEST, empty);
@@ -50,7 +53,13 @@ public final class BirdNestGameTest {
                     if (((EmptyNestBlock) empty).getNest(egg.get()) == null) wrong.add(id + " has no " + kind + " nest");
                     continue;
                 }
-                boolean laid = goal.lay(h.absolutePos(NEST)) && goal.lay(h.absolutePos(NEST));
+                if (bird instanceof EggClock clock) clock.exile$ticksToEgg(1);
+                boolean laid = goal.lay(h.absolutePos(NEST));
+                if (bird instanceof EggClock clock) {
+                    if (clock.exile$ticksToEgg() < 6000 || goal.lay(h.absolutePos(NEST))) wrong.add(id + " laid twice");
+                    clock.exile$ticksToEgg(1);
+                }
+                laid &= goal.lay(h.absolutePos(NEST));
                 BlockState nest = h.getBlockState(NEST);
                 if (!laid || !(nest.getBlock() instanceof BirdNestBlock b) || b.getEgg() != egg.get() || nest.getValue(BirdNestBlock.EGGS) != 2) {
                     wrong.add(id + " did not lay two " + egg.get() + " into a " + kind + " nest (got " + nest + ")");
@@ -71,10 +80,16 @@ public final class BirdNestGameTest {
         Block empty = BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath(BirdNests.MODID, "hay_nest"));
         Block filled = ((EmptyNestBlock) empty).getNest(BirdNests.eggOf(EntityType.CHICKEN).orElseThrow());
         h.setBlock(NEST, filled.defaultBlockState());
+        if (Livestock.mayNest(hen) || goal.lay(h.absolutePos(NEST)) || goal.hatch(h.absolutePos(NEST))) {
+            h.fail("a hungry hen changed a nest"); return;
+        }
         hen.setInLove(null);
+        if (!Livestock.mayNest(hen)) { h.fail("feeding did not reach the nest"); return; }
         if (!goal.hatch(h.absolutePos(NEST))) { h.fail("the fed hen hatched nothing"); return; }
         if (h.getBlockState(NEST).getBlock() != empty) { h.fail("hatching the last egg left " + h.getBlockState(NEST)); return; }
         if (hen.isInLove()) { h.fail("hatching did not use up the feeding"); return; }
+        h.setBlock(NEST, filled.defaultBlockState());
+        if (goal.hatch(h.absolutePos(NEST))) { h.fail("one feeding hatched twice"); return; }
         h.assertEntityPresent(EntityType.CHICKEN, NEST);
         h.succeed();
     }

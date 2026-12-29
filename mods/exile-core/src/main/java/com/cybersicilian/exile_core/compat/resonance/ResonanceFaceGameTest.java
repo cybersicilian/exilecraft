@@ -73,4 +73,10 @@ public final class ResonanceFaceGameTest {
     public static void essentiaVitaeStillGoesIn(GameTestHelper helper) {
         if (!skipped(helper, ExileCompat.VITAE)) AltarChecks.essentiaVitaeStillGoesIn(helper);
     }
+
+    @GameTest(template = "empty", timeoutTicks = 120)
+    public static void rejectedOffersCannotKeepABurnerFull(GameTestHelper helper) {
+        if (!ModList.get().isLoaded("createarscompact")) helper.succeed();
+        else SourceJarChecks.rejectedOffersCannotKeepABurnerFull(helper);
+    }
 }

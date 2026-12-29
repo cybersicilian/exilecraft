@@ -63,7 +63,11 @@ final class CatalogueGroups {
         while (cursor < entries.size()) {
             Entry e = entries.get(cursor++);
             String id = e.thing instanceof ItemThing ? e.thing.id().toString() : "";
-            rows.add(e, group(id), id.startsWith("handcrafted:oak_"));
+            String key = group(id);
+            boolean original = id.equals("ae2wtlib:wireless_universal_terminal")
+                    || id.startsWith("handcrafted:oak_") || id.startsWith("minecraft:")
+                    || (id.startsWith("create:") && key != null && key.startsWith("kinetics/"));
+            rows.add(e, key, original);
             if ((cursor & 63) == 0 && Util.getNanos() >= until) break;
         }
         return rows;

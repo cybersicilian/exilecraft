@@ -12,6 +12,7 @@
     "FuelUpgradesMixin",
     "FuelCoilsMixin",
     "HeaterUpgradesMixin",
+    "PiglinInlayMixin",
     "FurLinedFreezeMixin",
     "ImmovablePushMixin",
     "ImmovableHookMixin",

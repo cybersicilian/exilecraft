@@ -66,7 +66,13 @@ public final class ActFogClient {
         double fraction = fraction(mc);
         if (fraction >= 1.0) return -1.0;
         float view = mc.gameRenderer.getRenderDistance();
-        return Math.max(view, fraction * Math.max(view, lodBlocks()));
+        int lod = lodBlocks();
+        return lod > view ? Math.max(view, fraction * lod) : -1.0;
+    }
+
+    /** Exile Lantern draws its own distant terrain. Zero leaves its horizon open. */
+    public static float shaderActEdge() {
+        return (float) Math.max(0, actEdge(Minecraft.getInstance()));
     }
 
     /** The nearer of the act's edge and {@link FogCover}'s, or a negative number while neither is in. */
@@ -106,7 +112,7 @@ public final class ActFogClient {
         FogCover.tick(mc, lod, dh ? DhCoverage.tick(mc, lod) : null);
         if (!dh) return;
         boolean near = mc.level != null && near(mc) >= 0;
-        boolean force = near || fraction(mc) < 1.0 || FogCover.edge() < lod;
+        boolean force = near || lod > mc.gameRenderer.getRenderDistance() && fraction(mc) < 1.0 || FogCover.edge() < lod;
         if ((dhFogForced == null || dhFogForced != force) && ActFogDh.forceFog(force)) dhFogForced = force;
         if ((vanillaFogForced == null || vanillaFogForced != near) && ActFogDh.forceVanillaFog(near)) vanillaFogForced = near;
     }

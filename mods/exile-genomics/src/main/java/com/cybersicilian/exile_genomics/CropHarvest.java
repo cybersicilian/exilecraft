@@ -92,7 +92,7 @@ public final class CropHarvest extends LootModifier {
         if (mature && !CropGenetics.clonal(seed))   // beside another species, a seed of a third (#1013)
             CropMutations.roll(level, pos, set.get(), genome.get(), CropMutations.table(level), CropGenetics.random(level.random))
                     .ifPresent(r.loot()::add);
-        if (mature) PinnedPackets.harvested(level, pos, state, seed, r.firstSeed());   // a pinned packet replants it
+        if (mature) PinnedPackets.harvested(level, pos, state, seed, r.loot());   // a pinned packet replants it
         if (mature && ctx.getParamOrNull(LootContextParams.THIS_ENTITY) instanceof ServerPlayer p && !(p instanceof FakePlayer))
             payTrueLine(p, set.get(), genome.get());
         return r.loot();

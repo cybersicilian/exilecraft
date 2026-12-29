@@ -1,0 +1,41 @@
+{
+  "_comment": "Fire one salvaged piece to give it a relightable surface. The ordinary log refusal and the charcoal pit remain unchanged.",
+  "entries": [
+    {
+      "input": "burnt:burnt_log",
+      "result": "immersive_weathering:charred_log",
+      "count": 1,
+      "ticks": 8000
+    },
+    {
+      "input": "burnt:burnt_planks",
+      "result": "immersive_weathering:charred_planks",
+      "count": 1,
+      "ticks": 8000
+    },
+    {
+      "input": "burnt:burnt_fence",
+      "result": "immersive_weathering:charred_fence",
+      "count": 1,
+      "ticks": 8000
+    },
+    {
+      "input": "burnt:burnt_fencegate",
+      "result": "immersive_weathering:charred_fence_gate",
+      "count": 1,
+      "ticks": 8000
+    },
+    {
+      "input": "burnt:burnt_slab",
+      "result": "immersive_weathering:charred_slab",
+      "count": 1,
+      "ticks": 8000
+    },
+    {
+      "input": "burnt:burnt_stairs",
+      "result": "immersive_weathering:charred_stairs",
+      "count": 1,
+      "ticks": 8000
+    }
+  ]
+}

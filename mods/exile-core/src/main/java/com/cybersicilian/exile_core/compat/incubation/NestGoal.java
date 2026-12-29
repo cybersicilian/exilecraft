@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.compat.incubation;
 
+import com.cybersicilian.exile_core.food.husbandry.EggClock;
+import com.cybersicilian.exile_core.food.husbandry.Livestock;
 import com.teamabnormals.blueprint.core.api.EggLayer;
 import com.teamabnormals.incubation.common.block.BirdNestBlock;
 import com.teamabnormals.incubation.common.block.EmptyNestBlock;
@@ -62,6 +64,7 @@ final class NestGoal extends MoveToBlockGoal {
 
     /** Lays one egg into the nest at {@code at}; returns whether it did. */
     boolean lay(BlockPos at) {
+        if (!Livestock.mayNest(bird) || (bird instanceof EggClock clock && !clock.exile$nestDue())) return false;
         BlockState state = bird.level().getBlockState(at);
         BlockState next = null;
         if (state.getBlock() instanceof EmptyNestBlock empty) {
@@ -71,14 +74,17 @@ final class NestGoal extends MoveToBlockGoal {
             next = state.setValue(BirdNestBlock.EGGS, eggs(state) + 1);
         }
         if (next == null) return false;
-        bird.level().setBlock(at, next, Block.UPDATE_ALL);
+        if (!bird.level().setBlock(at, next, Block.UPDATE_ALL)) return false;
         bird.playSound(SoundEvents.CHICKEN_EGG, 1.0f, (bird.getRandom().nextFloat() - bird.getRandom().nextFloat()) * 0.2f + 1.0f);
-        nextEggAt = bird.level().getGameTime() + MIN_INTERVAL + bird.getRandom().nextInt(MIN_INTERVAL);
+        int interval = MIN_INTERVAL + bird.getRandom().nextInt(MIN_INTERVAL);
+        if (bird instanceof EggClock clock) clock.exile$ticksToEgg(interval);
+        else nextEggAt = bird.level().getGameTime() + interval;
         return true;
     }
 
     /** Hatches one egg of the nest at {@code at} into a chick of this bird's species; returns whether it did. */
     boolean hatch(BlockPos at) {
+        if (!bird.isInLove() || !Livestock.mayNest(bird)) return false;
         BlockState state = bird.level().getBlockState(at);
         if (eggs(state) < 1 || !(bird.level() instanceof ServerLevel level)) return false;
         AgeableMob chick = bird.getBreedOffspring(level, bird);
@@ -94,9 +100,10 @@ final class NestGoal extends MoveToBlockGoal {
     }
 
     private boolean ready() {
-        if (bird.isBaby() || bird.isPassenger()) return false;
+        if (bird.isBaby() || bird.isPassenger() || !Livestock.mayNest(bird)) return false;
         if (bird.isInLove()) return true;
         if (!lays) return false;
+        if (bird instanceof EggClock clock) return clock.exile$nestDue();
         long now = bird.level().getGameTime();
         if (nextEggAt == 0) nextEggAt = now + MIN_INTERVAL / 2 + bird.getRandom().nextInt(MIN_INTERVAL);
         return now >= nextEggAt;

@@ -45,8 +45,10 @@ ones, "nothing strictly overtly useful".
 
 - **The pool** is every obtainable item and block in the progression ledger (rows kept as keep, recipe, gate, hook,
   loot, retag or worldgen, with a numeric act), about 10,500 of them. `tools/emporium/pool.py` writes it to
-  `exile/emporium/pool.json`; run it after ledger changes (`--check` says when it is stale). Coins, spawn eggs and
-  technical blocks stay out, and so does anything tagged cut at run time.
+  `exile/emporium/pool.json`; run it after ledger changes (`--check` says when it is stale). The stock filter in oddments.json
+  keeps beads and piles, boss cores, first-kill keys, resource seeds, crop grist, cruxes and diamond factory
+  parts out of the draw.
+  Heirloom finds still read the full act table. Items marked cut are refused when the offer is built.
 - **A visit's lots** (`Oddments.roll`): twelve distinct items up to the act of the player who brought the shop, with a
   15% chance that one is from the act after theirs (a soft gate, never further).
 - **Quirks**, each by chance (`oddments.json`): an enchantment that has no business there, at level 1 to 7 (Infinity

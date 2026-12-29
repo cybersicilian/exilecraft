@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.skills;
 
+import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.company.Fellows;
 import com.cybersicilian.exile_core.cue.Cue;
@@ -238,6 +239,7 @@ public final class FieldShots {
         if(plant && s.is(Blocks.FARMLAND) && c.l.isEmptyBlock(b.above()) && allowed(c.p,b.above())) {
             var crop=((BlockItem)c.h.getItem()).getBlock().defaultBlockState();
             if(!crop.canSurvive(c.l,b.above()) || !c.l.setBlockAndUpdate(b.above(),crop)) return false;
+            ExileServices.cropTraits().planted(c.l,b.above(),crop,c.h);
         } else if(!plant && s.getBlock() instanceof ButtonBlock button) button.press(s,c.l,b,c.p);
         else if(!plant) {
             var frames=c.l.getEntitiesOfClass(ItemFrame.class,new AABB(b).inflate(.6));

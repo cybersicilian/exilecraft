@@ -1,13 +1,13 @@
 #Cooking food on the grill and roasting marshmallows over the campfire.
 [Grilling]
 	#Food cooked on the grill becomes grilled and fills you up more than normal food.
-	enableGrilling = true
+	enableGrilling = false
 	#Grilled food shimmers like an enchanted item.
-	enableGrilledGlint = true
+	enableGrilledGlint = false
 	#How much more grilled food fills you up. 1.0 = like normal food, 1.25 = 25% more.
 	# Default: 1.25
 	# Range: 1.0 ~ 3.0
-	grilledFoodMultiplier = 1.25
+	grilledFoodMultiplier = 1.0
 	#How long a marshmallow needs over a campfire at least to reach the next roasting stage. 20 ticks = 1 second.
 	# Default: 40
 	# Range: 10 ~ 600
@@ -16,7 +16,7 @@
 #Sleeping bags and tents.
 [Sleeping]
 	#You get Regeneration when you lie down in a sleeping bag.
-	enableSleepingBagRegeneration = true
+	enableSleepingBagRegeneration = false
 	#Sleeping in a sleeping bag sets your spawn point like a bed does.
 	enableSleepingBagSpawn = false
 	#You can sleep in a tent even when monsters are nearby.

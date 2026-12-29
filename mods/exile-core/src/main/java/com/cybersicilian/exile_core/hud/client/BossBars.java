@@ -39,6 +39,8 @@ final class BossBars {
 
     static void init() {
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, BossBars::draw);
+        NeoForge.EVENT_BUS.addListener(BossFocus::tick);
+        NeoForge.EVENT_BUS.addListener(BossFocus::logout);
     }
 
     private static void draw(CustomizeGuiOverlayEvent.BossEventProgress e) {

@@ -57,8 +57,8 @@ Data pack (`datapacks/exile-progression/data/`, 717 files):
   treasure shelf; off: inert trident and trident infusion, bottle o' enchanting, budding amethyst and echo shard infusions.
 - **create_sa**: 82 of 91 recipes removed (all gear, jetpacks, exoskeletons, drones, gadgets, XP, the conversions);
   kept: coral revival, sponges, crying obsidian and name tag by haunting.
-- **creategoggles**: every vanilla-helmet goggle and backtank recipe removed; the goggle trim template is made from goggles,
-  brass sheets and cobblestone (the trim goes on Tinkers helmets, which are `#minecraft:head_armor`).
+- **creategoggles** supplies no new helmets, backtanks or templates. Fit Create goggles at the worktable or wear them.
+  The assembly bench leaves the fitting intact. A gold inlay counts for piglins through Distracting Trims.
 - **firstaid**: bandage and plaster removed (Core's bandage); painkillers, morphine and both injectors removed (Core's
   painkilling draught and stimulant flask, #1796); defibrillator from bronze, electrum and redstone (Act 3).
 - **parcool**: guide recipe and join grant removed. **ftbultimine**: `excluded_blocks` adds `#minecraft:logs` (Logging
@@ -84,7 +84,7 @@ Wave 2 (holes, R3, R12):
 - `c:tools/knife` gains `tconstruct:dagger` (R12). Ledger: 18 trim templates (kept, loot at their structure's act;
   Tinkers armor takes trims through `tconstruct:armor_trim_modifier`), iron, golden and diamond horse armor (kept, mount
   armor), Tinkers lead, bronze and steel material rows, the Withering and Act 8 tier hooks, steeleaf at Act 4,
-  knightmetal shard and cluster at Act 8; the goggles glob narrowed so the trim template is no longer cut.
+  knightmetal shard and cluster at Act 8.
 - `check_holes.py --family gear`: 2 lines left, both false positives: `tools/materials/casting/pig_iron` outputs the
   material id `tconstruct:pig_iron` and `upgrade/lure` the modifier id `tconstruct:lure`; neither is an item.
 
@@ -98,7 +98,7 @@ Wave 2 (holes, R3, R12):
   nahuatl, venombone items; the vein hammer (FTB Ultimine is the one vein-miner).
 - Create SA's gear to Tinkers gear; jetpacks to `create_jetpack`; grapplin' whisk to ParCool's hook; magnet to the
   Tinkers magnetic modifier; drones to Create contraptions; XP heap to Resonance.
-- Create Goggles' helmets and backtanks: Create's goggles worn as an accessory, beside a Tinkers helmet (#918).
+- Create Goggles helmets, backtanks and trim template. Wear Create goggles (#918) or fit them to a helmet (#2503).
 - Apotheosis potion charms (Core flasks), spawner runes and modules (spawners stay fixed), vanilla upgrade templates.
 - First Aid's bandage and plaster (`exile_core:bandage`); its painkillers, morphine and injectors (the painkilling
   draught, grade III numbing like morphine, and the stimulant flask; #1796). Mending and Life-Mending leave the pool.
@@ -150,7 +150,7 @@ Audit 2026-11-29 (#119): hooks 4, 5, 6, 7, 9 and 10 are open with nothing built;
      modifiers (Cursed left with Cursium, #541); magic's foci, whips, mana-capacity trait, school wards, spellbound and autoloading
      modifiers; lead lining (radiation); the forging step.
    - Why: these carry the cut gear's jobs. Where: `mods/exile-tinkers` (#6).
-   - Done when: the vanilla elytra, mace and goggle trim can be cut and each listed modifier applies at the worktable.
+   - Done when: the vanilla elytra and mace can be cut and each listed modifier applies at the worktable.
    - Status (audit 2026-11-29, #119): the hammer is the warhammer with Smash (`modifier/SmashModifier`), and the
      forging step is in (#141). Cursed and the boss-trophy modifiers are void with Cataclysm. The rest is open.
 4. **Withering modifier from a wither skeleton skull (R3, #541)**

@@ -1,0 +1,29 @@
+{
+  "_comment": "Act 7 machine-internals (#1145): its 10 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [
+    "exile:act6/machine_internals"
+  ],
+  "ingredients": [
+    {
+      "item": "exile_core:star_kit"
+    },
+    {
+      "item": "exile_core:echo_kit"
+    }
+  ],
+  "count": 73,
+  "time": 35,
+  "unlocks": [
+    "exile_core:catalyst_window",
+    "exile_core:contact_bank",
+    "exile_core:drill_coupling",
+    "exile_core:press_platen",
+    "exile_core:spirit_trap",
+    "exile_core:tuned_catalyst_window",
+    "exile_core:tuned_contact_bank",
+    "exile_core:tuned_drill_coupling",
+    "exile_core:tuned_press_platen",
+    "exile_core:tuned_spirit_trap"
+  ],
+  "order": 720
+}

@@ -82,6 +82,8 @@ EXPLICIT = {
         "entity.terra_curio.star_cloak": "Falling Star",
         # Terraria's own flavour line; plain words instead (docs/feedback.md § Plain words).
         "tooltip.item.terra_curio.lucky_horseshoe.0": "A horseshoe worn at the heel",
+        "tooltip.item.terra_curio.ice_skates.0": "Move 20 percent faster on ice",
+        "tooltip.item.terra_curio.moon_charm.0": "Take on a wolf’s appearance and gain bonuses at night",
     },
 }
 # Names that must not appear in any value of this repository's lang files: every old name above, Terraria's coined

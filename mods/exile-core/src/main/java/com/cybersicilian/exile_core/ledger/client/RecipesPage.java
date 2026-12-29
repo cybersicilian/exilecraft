@@ -8,6 +8,7 @@ import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.INK;
 import com.cybersicilian.exile_core.hints.client.HowToKey;
 import com.cybersicilian.exile_core.recipes.ItemThing;
 import com.cybersicilian.exile_core.recipes.Jotter;
+import com.cybersicilian.exile_core.recipes.Known;
 import com.cybersicilian.exile_core.recipes.Leaf;
 import com.cybersicilian.exile_core.recipes.PageKind;
 import com.cybersicilian.exile_core.recipes.RecipeBook;
@@ -70,6 +71,7 @@ final class RecipesPage extends ThingPage {
     private LedgerCtx at;
     private final Map<Leaf, Leaf.Fill> fills = new HashMap<>();
     private long fillsRead;
+    private int edition = -1;
 
     RecipesPage(LedgerScreen book) { super(book); }
 
@@ -104,11 +106,24 @@ final class RecipesPage extends ThingPage {
     protected void write(LedgerCtx c) {
         at = c;
         if (view == null) return;
+        if (edition != RecipeBook.edition()) {
+            edition = RecipeBook.edition();
+            fills.clear();
+            kindsFrom = 0;
+        }
+        if (view.thing != null && !Known.visible(view.thing)) {
+            laid = null;
+            pages = 0;
+            backButton(c);
+            c.wrap(tr(view.look == Look.USING ? "none.using" : "none.making"), c.lx(), c.top() + HEAD, FADED);
+            return;
+        }
         view.read();
         head(c);
         kinds(c);
         makers(c);
         if (view.empty()) {
+            laid = null;
             Component note = view.look == Look.MAKING && view.thing != null ? ItemThing.source(view.thing.stack()) : null;
             if (note == null) note = tr(view.look == Look.USING ? "none.using" : "none.making");
             c.wrap(note, c.lx(), c.top() + HEAD + KINDS + 4, FADED);
@@ -124,13 +139,18 @@ final class RecipesPage extends ThingPage {
         if (pages > 1) foot(c);
     }
 
-    private void head(LedgerCtx c) {
+    private int backButton(LedgerCtx c) {
         int x = c.lx();
         if (!BACK.isEmpty()) {
             c.text(Component.literal("◀"), x, c.top() + 4, FADED);
             c.hot().add(x - 2, c.top(), 12, 16, this::back, List.of(tr("back")));
             x += 14;
         }
+        return x;
+    }
+
+    private void head(LedgerCtx c) {
+        int x = backButton(c);
         Component title = view.open == null ? tr("recipes") : view.open.title();
         if (view.thing == null) {
             c.text(title, x, c.top() + 4, INK);
@@ -298,7 +318,7 @@ final class RecipesPage extends ThingPage {
         }
         if (!s.leaf.plans()) return;
         button(c, Jotter.chosen(s.leaf) ? "way_on" : "way", x, y + 10, () -> Jotter.choose(s.leaf), List.of(tr(Jotter.chosen(s.leaf) ? "way.chosen" : "way")));
-        Things out = s.leaf.outputs().stream().filter(o -> !o.isEmpty()).findFirst().orElse(null);
+        Things out = s.leaf.outputs().stream().map(Things::discovered).filter(o -> !o.isEmpty()).findFirst().orElse(null);
         if (out == null) return;
         button(c, "plan", x, y + 20, () -> plan(s.leaf, out), List.of(tr("plan.add")));
         boolean pinned = Jotter.pinned() && Jotter.goalFor(out.first()) > 0;
@@ -343,7 +363,7 @@ final class RecipesPage extends ThingPage {
 
     @Nullable
     private Slip slipAt(double mx, double my) {
-        if (view == null) return null;
+        if (view == null || laid == null || laid != view.leaves()) return null;
         for (int i = pageStart(view.page), end = pageStart(view.page + 1); i < end; i++) {
             Slip s = slips.get(i);
             if (s.in(mx, my) && mx < s.x + s.w - MARGIN) return s;

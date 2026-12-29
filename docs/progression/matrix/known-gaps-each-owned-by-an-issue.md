@@ -190,7 +190,7 @@ Recipe links (3 or more recipes) between two placed mods that the matrix doesn't
 | `railwaysuntold` | vehicles | Not added on purpose (ROSTER): it froze the server 40-140 s per route and broke Dynamic Trees. |
 | `resourcefulconfig` | fauna | Config library. |
 | `sauce` | ars | Sauce Library, bundled in Not Enough Glyphs: test and template ids, all hidden; nothing in the pack makes or drops them. |
-| `smart_bounds` | create-core | QoL: easier schematic bounds selection; no content of its own. |
+| `smart_bounds` | create-core | Adjusts the client render bounds of Create block entities such as arms and belts. |
 | `sophisticatedcore` | storage | Library for Sophisticated Backpacks; its two items are cut. |
 | `starbunclemania` | ars | Not in the pack: only ids named by Create Ars Compat's optional data; all hidden. |
 | `streamsreflowing` | bosses | Left the pack (Ian, 2026-12-01): every body of water joins Exile Wilderness's drainage plan to the Boundary Seas (#1578). |

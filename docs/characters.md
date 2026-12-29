@@ -303,7 +303,10 @@ model's bones, with a texture of their own, in the part's colours:
 `assets/<ns>/exile_shapes/*.json` holds them: `"<path>": {"wide": [{bone, at, size, uv, grow, pivot, turn, sway, stride}],
 "slim": [...]}`, in the model's pixels. `look/client/Shapes` reads it, `look/client/WornMesh` builds one mesh per shape
 and draws it in the wearer's pose. The skin's own overlays are thick in the world by 3D Skin Layers (in the pack) and
-on the creation figure by `WornMesh.overlays`. `tools/skins/preview.py` draws the same mesh for review.
+on the creation figure by `WornMesh.overlays`.
+The client recycles texture names. When a name gets a new painted image, Skin Layers rebuilds the
+wearer's mesh. To check it, switch between two same-width looks with different outer sleeves,
+reload resources and inspect both wrists and the head on a second client. Repeat with account skin. `tools/skins/preview.py` draws the same mesh for review.
 
 **Nothing passes through anything** (Ian, 4 Dec 2026: "work better so it doesn't clip through other parts"). Each
 slot has a firmness (`firm` in the kit; `FIRM` in `tools/skins/sleepers.py`): hair 1, beard 2, worn clothes 3

@@ -6036,10 +6036,10 @@
     },
     {
       "id": "brewery:beer_haley",
-      "act": 1,
+      "act": 8,
       "change": "recipe",
       "skill": "cooking",
-      "level": 5,
+      "level": 55,
       "station": "brewinandchewin:keg"
     },
     {
@@ -16433,10 +16433,10 @@
     {
       "id": "smoker:smoking_station",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "cooking",
       "level": 5,
-      "station": "exile:kitchen"
+      "station": "exile:workbench"
     },
     {
       "id": "wildernature:beaver_dam",

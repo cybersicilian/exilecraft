@@ -29,6 +29,8 @@ import com.cybersicilian.exile_core.food.FoodEvents;
 import com.cybersicilian.exile_core.house.HouseData;
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_core.skills.SkillDraft;
+import com.cybersicilian.exile_core.skills.RowOffers;
+import com.cybersicilian.exile_core.storage.InventoryLock;
 import com.cybersicilian.exile_core.skills.SkillTable;
 import java.util.ArrayList;
 import java.util.List;
@@ -223,6 +225,7 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
         }
         t.put("offer", offer);
 
+        RowOffers rowOffers = new RowOffers(p, ExileSkills.granted(player, InventoryLock.ROWS_GRANT));
         ListTag skills = new ListTag();
         SkillTree tree = SkillTable.tree();
         for (Skill s : tree.ordered(List.of(Skill.values()))) {
@@ -292,7 +295,8 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
                     pt.putBoolean("known", known);
                     pt.putString("branch", n.branch());
                     pt.putInt("level", n.level());
-                    if (!known) pt.putBoolean("open", Perks.eligible(n, lvl, p.perks()));
+                    if (!known) pt.putBoolean("open", Perks.eligible(n, lvl, p.perks())
+                            && rowOffers.test(new Draft.Card(Draft.Kind.PERK, n.id())));
                     perks.add(pt);
                 }
                 k.put("perks", perks);

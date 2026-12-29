@@ -58,10 +58,25 @@ public final class StorageRules {
         return StorageConfig.itemsOnly() && isPlaceable(stack) && isItemsOnly(c);
     }
 
+    /** A replacement can differ in wear, but must keep the selected seed line, name and other properties. */
+    public static boolean sameRefill(ItemStack used, ItemStack next) {
+        if (used.isEmpty() || next.isEmpty() || !ItemStack.isSameItem(used, next)) return false;
+        if (ItemStack.isSameItemSameComponents(used, next)) return true;
+        if (!used.isDamageableItem() || !next.isDamageableItem()) return false;
+        ItemStack copy = next.copy();
+        copy.set(net.minecraft.core.component.DataComponents.DAMAGE, used.getDamageValue());
+        return ItemStack.isSameItemSameComponents(used, copy);
+    }
+
+    /** Inventory slots in other menus may stay active even when the player has not opened the row. */
+    public static boolean lockedRow(Slot slot) {
+        return slot.container instanceof Inventory inv && InventoryLock.isLocked(inv.player, slot.getContainerSlot());
+    }
+
     /** The {@code Slot.mayPlace} hook: locked inventory rows, and blocks offered to an items-only container. */
     public static boolean slotRefuses(Slot slot, ItemStack stack) {
         Container c = slot.container;
-        if (c instanceof Inventory inv) return InventoryLock.isLocked(inv.player, slot.getContainerSlot());
+        if (c instanceof Inventory) return lockedRow(slot);
         if (c instanceof StorageBoxBlockEntity box) return !box.canPlaceItem(slot.getContainerSlot(), stack);
         // A Work Crate takes blocks too, but only while it stands against a station (docs/station-work.md).
         if (c instanceof com.cybersicilian.exile_core.work.WorkCrateBlockEntity crate) return !crate.canPlaceItem(slot.getContainerSlot(), stack);

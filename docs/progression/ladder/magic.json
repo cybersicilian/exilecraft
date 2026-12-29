@@ -85,7 +85,7 @@
         "irons_spellbooks:scribing"
       ],
       "status": "built",
-      "notes": "Lapis is rare ink's ultramarine. Also opens at Act 3: mana pool infusion, functional flowers, the Apothic enchanting table, Ars on contraptions.",
+      "notes": "Lapis is rare ink's ultramarine. Also opens at Act 3: mana pool infusion, functional flowers, enchanting with lapis at the Arcana bench, Ars on contraptions.",
       "also": [
         {
           "verb": "Distil a tincture: ethanol fermented in a Create basin opens the tincture map (most draughts and the flask properties); the still stays cut (#762).",

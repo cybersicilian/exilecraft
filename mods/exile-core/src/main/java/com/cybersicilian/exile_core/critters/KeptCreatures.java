@@ -33,9 +33,27 @@ public final class KeptCreatures {
 
     /** Whether the holder block at {@code pos} keeps a live creature. */
     public static boolean keeps(Level level, BlockPos pos) {
-        if (!level.getBlockState(pos).is(HOLDERS)) return false;
+        return kept(level, pos).isPresent();
+    }
+
+    public static Optional<EntityType<?>> kept(Level level, BlockPos pos) {
+        var state = level.getBlockState(pos);
+        if (!state.is(HOLDERS)) return Optional.empty();
+        var bottle = bottled(BuiltInRegistries.BLOCK.getKey(state.getBlock()));
+        if (bottle.isPresent()) return bottle.flatMap(BuiltInRegistries.ENTITY_TYPE::getOptional);
         BlockEntity be = level.getBlockEntity(pos);
-        return be != null && find(be.saveWithoutMetadata(level.registryAccess()), t -> true).isPresent();
+        return be == null ? Optional.empty() : find(be.saveWithoutMetadata(level.registryAccess()), t -> true);
+    }
+
+    /** Bok's bottles encode the occupant in the block id, without a block entity. */
+    static Optional<ResourceLocation> bottled(ResourceLocation block) {
+        if (!block.getNamespace().equals("butterflies")) return Optional.empty();
+        String path = block.getPath();
+        if (path.startsWith("bottled_butterfly_")) return Optional.of(block.withPath(path.substring("bottled_butterfly_".length())));
+        if (path.startsWith("bottled_caterpillar_")) {
+            return Optional.of(block.withPath(path.substring("bottled_caterpillar_".length()) + "_caterpillar"));
+        }
+        return Optional.empty();
     }
 
     /** The first living creature named anywhere in {@code tag} that {@code which} accepts. */

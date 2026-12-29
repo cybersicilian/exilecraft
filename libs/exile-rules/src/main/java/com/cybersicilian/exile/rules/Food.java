@@ -21,6 +21,15 @@ public record Food(String id, int calories, Nutrients nutrients, Spoilage.Shelf 
         this(id, calories, nutrients, shelf, tier, 0);
     }
 
+    /** One use of a food with a known number of bites. Use the pre-use index so even the last calorie is paid. */
+    public Food bite(int index, int count) {
+        if (index < 0 || index >= count) throw new IllegalArgumentException("bite outside serving");
+        if (count == 1) return this;
+        long before = (long) index * calories / count;
+        long after = (long) (index + 1) * calories / count;
+        return new Food(id, (int) (after - before), nutrients.times(1.0 / count), shelf, tier, poisonChance / count);
+    }
+
     /** Only calories are banked on stopping. The stomach, variety and table effects register once on finishing. */
     public int firstHalfCalories() { return calories / 2; }
 

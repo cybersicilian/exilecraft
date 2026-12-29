@@ -31,6 +31,7 @@ import net.minecraft.world.item.ItemStack;
  *   "tier": "cooked", "group": "bread", "poison": 0, "table_effect": "steady_hands", "minutes": 10 } }</pre>
  * {@code table_effect} names the work verb a dish carries (Skills and perks tab: dishes carry table effects; never a
  * skill boost) for {@code minutes} (10 when absent).
+ * Optional {@code durability_servings} means one point of durability is one bite of the whole row.
  * Optional {@code variety} groups flavours for repeats, variety hearts and first-cook credit.
  * {@code group} gives the food tab's shelf life; {@code fresh_days}/{@code rot_days} override it, and the old
  * {@code spoil_days} means rotten at that day. A food with no row falls back to its vanilla nutrition x
@@ -42,7 +43,7 @@ public final class FoodTable extends SimpleJsonResourceReloadListener {
     public static final int FALLBACK_CALORIES_PER_POINT = 120;
 
     /** A row: the food, its table effect if any, and its Cooking XP if it overrides the tier default. */
-    public record Entry(Food food, Cuisine.TableEffectSpec tableEffect, Double xp) {}
+    public record Entry(Food food, Cuisine.TableEffectSpec tableEffect, Double xp, boolean durabilityServings) {}
 
     private final Map<ResourceLocation, Entry> foods = new HashMap<>();
 
@@ -109,16 +110,27 @@ public final class FoodTable extends SimpleJsonResourceReloadListener {
             effect = new Cuisine.TableEffectSpec(o.get("table_effect").getAsString(), JsonTables.num(o, "minutes", 10));
         }
         Double xp = o.has("xp") ? JsonTables.num(o, "xp", 0) : null;
-        return new Entry(food, effect, xp);
+        return new Entry(food, effect, xp, o.has("durability_servings") && o.get("durability_servings").getAsBoolean());
     }
 
     /** The row for an item, or null when the table has none. */
     public Entry entry(Item item) { return foods.get(BuiltInRegistries.ITEM.getKey(item)); }
 
+    /** These foods already keep their own remainder. Their final use consumes the item. */
+    public boolean durabilityServings(ItemStack stack) {
+        Entry row = entry(stack.getItem());
+        return row != null && row.durabilityServings();
+    }
+
     /** The food profile for an eaten stack, or null when it is not food. */
     public Food forStack(ItemStack stack, FoodProperties vanilla) {
         Entry e = entry(stack.getItem());
-        if (e != null) return e.food();
+        if (e != null) {
+            if (!e.durabilityServings()) return e.food();
+            int count = stack.getMaxDamage();
+            int index = stack.getDamageValue();
+            return index < 0 || index >= count ? null : e.food().bite(index, count);
+        }
         if (vanilla == null) return null;
         ResourceLocation id = BuiltInRegistries.ITEM.getKey(stack.getItem());
         int cal = vanilla.nutrition() * FALLBACK_CALORIES_PER_POINT;

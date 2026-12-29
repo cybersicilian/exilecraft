@@ -30,6 +30,9 @@ public enum CompatPatch {
     SABLE_SUBLEVEL_ATTACHMENTS("SubLevelAttachmentSyncMixin", null, Mods.SABLE),
     /** Exile Core's paint moves with the blocks Sable moves into and out of sub-levels ({@code sable.SablePaintMoveMixin}, #1597). */
     SABLE_PAINT("SablePaintMoveMixin", null, Mods.SABLE, Mods.EXILE_CORE),
+    /** Create's builder pack uses Sable's moving decks and cannot boost a second flight system. */
+    BUILDER_HOVER(Set.of("HoverContextMixin", "BuilderJetpackMixin"), Set.of(),
+            "flightlib", "create_jetpack", Mods.SABLE, Mods.EXILE_CORE),
     /**
      * A block a player places aboard a Sable sub-level (a ship) fires Exile Core's {@code exile_core:placed_aboard}
      * hint ({@code sable.PlacedAboard}; The Ender Dragon's Airship, #907).
@@ -243,6 +246,9 @@ public enum CompatPatch {
      * FPS pass of 1 Dec, #1333).
      */
     RAILWAYS_TEMPLATE_FIX_SKIP("RailwaysTemplateFixSkipMixin", null, Mods.RAILWAYS),
+    RAIL_TRACTION("TrainTractionMixin", null, Mods.RAILWAYS, "create", "pantographsandwires"),
+    DIVER_WARNINGS("DiverWarningsMixin", null, "create_submarine"),
+    LOCAL_TUBES(Set.of("TubeEntranceMixin", "TubeBoosterMixin"), Set.of(), "create_hypertube", "create"),
     BREWIN_TEMPLATE_FIX_SKIP("BrewinTemplateFixSkipMixin", null, Mods.BREWIN_AND_CHEWIN),
     /**
      * Steam 'n' Rails track in every pack wood it lacks (#958; {@code trains.PackTracks}): Create track materials of
@@ -278,6 +284,7 @@ public enum CompatPatch {
      * ({@code parcoolxsable.MethodLookupCacheMixin}, FPS pass of 1 Dec, #1333).
      */
     PARCOOL_X_SABLE_METHOD_CACHE("MethodLookupCacheMixin", null, Mods.PARCOOL_X_SABLE),
+    SINGLE_DECK_POSE("SingleDeckPoseMixin", null, Mods.PARCOOL_X_SABLE, Mods.SABLE, "aero_player_tilt"),
     /**
      * Iron's Spells' curio checks (the invisibility ring, asked per entity per frame) are kept for the entity's tick on
      * the client ({@code ironsspellbooks.CurioEquippedCacheMixin}, FPS pass of 1 Dec, #1333).
@@ -399,6 +406,8 @@ public enum CompatPatch {
      * travel between towns is Exile Commons' coaches ({@code viaromana.SignWarpOffMixin}, {@code ServerWarpOffMixin}).
      */
     VIA_ROMANA_NO_WARP(Set.of("SignWarpOffMixin", "ServerWarpOffMixin"), Set.of(), Mods.VIA_ROMANA),
+    /** Node proximity tracks distance. The surface underfoot sets the walking speed (#3751). */
+    ROAD_PACE("RoadPaceMixin", null, Mods.VIA_ROMANA, Mods.TRMT, "blockrunner"),
     /**
      * Worn ground on a road charted with Via Romana holds its wear instead of growing back (#2887;
      * {@code trmt.ChartedRoadHoldsMixin}, asking Exile Commons' road network).

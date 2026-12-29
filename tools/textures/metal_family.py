@@ -658,12 +658,19 @@ def decor(out: "Out", ramps: dict, lang: dict, rows: list, members: dict) -> int
     return count
 
 
+def output_item(metal: str, form: str) -> str:
+    """Keep registered legacy stacks readable, with one mill output per metal."""
+    if form == "dust" and metal in ("tin", "zinc"):
+        return f"chemlib:{metal}_dust"
+    return item(metal, form)
+
+
 def recipe(metal: str, form: str) -> dict:
     ingot, plate, rods = f"c:ingots/{metal}", f"c:plates/{metal}", f"c:rods/{metal}"
     if form == "dust":
         return {"neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "create"}],
                 "type": "create:milling", "ingredients": [{"tag": ingot}], "processing_time": 100,
-                "results": [{"id": item(metal, form), "count": 1}]}
+                "results": [{"id": output_item(metal, form), "count": 1}]}
     if form in ("rod", "wire"):
         return {"neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "createaddition"}],
                 "type": "createaddition:rolling", "ingredients": [{"tag": ingot if form == "rod" else plate}],
@@ -674,6 +681,9 @@ def recipe(metal: str, form: str) -> dict:
 
 def ledger_row(metal: str, title: str, act: int, form: str) -> list[str]:
     name = f"{title} {FORMS[form][0]}"
+    if output_item(metal, form) != item(metal, form):
+        return [NS, item(metal, form), name, "item", str(act), "Merged", "", "", "", "merge", "datapack",
+                output_item(metal, form), "ChemLib supplies the mill and the metal family."]
     low = title.lower()
     if form == "dust":
         gate, station, skill, level = f"Milled from a {low} ingot", "", "", ""
@@ -781,7 +791,7 @@ def main() -> int:
             roots.setdefault(folder, []).append({"id": f"#c:{folder}/{metal}", "required": False})
             out.json(RECIPES / form / f"{metal}.json", recipe(metal, form))
             rows.append(ledger_row(metal, title, act, form))
-            members[(metal, member)] = {"item": item(metal, form), "tags": [f"c:{folder}/{metal}"]}
+            members[(metal, member)] = {"item": output_item(metal, form), "tags": [f"c:{folder}/{metal}"]}
     for folder, entries in sorted(roots.items()):
         out.tag(TAGS / f"{folder}.json", entries)
     items = len(rows)

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.skills;
 
+import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.event.NicheActs;
 import java.util.List;
@@ -210,7 +211,8 @@ public final class SeedSpitting {
         if (under.is(Blocks.FARMLAND) && level(p) >= PLANTED_AT && level.isEmptyBlock(above)
                 && seed.getItem() instanceof BlockItem crop) {
             BlockState plant = crop.getBlock().defaultBlockState();
-            if (plant.canSurvive(level, above)) level.setBlockAndUpdate(above, plant);
+            if (plant.canSurvive(level, above) && level.setBlockAndUpdate(above, plant))
+                ExileServices.cropTraits().planted(level, above, plant, seed);
         } else if (bare(level, ground) && ExileSkills.has(p, SEED_BOMB)) {
             sprout(level, ground);
         }

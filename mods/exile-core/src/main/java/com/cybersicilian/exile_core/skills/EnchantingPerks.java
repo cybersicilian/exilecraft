@@ -36,14 +36,16 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.EnchantingTableBlock;
 import net.minecraft.world.level.block.entity.ChiseledBookShelfBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 /**
  * Enchanting's table, library, and curse perks (#2421, #1819):
  * <ul>
- *   <li><b>Eterna Sense</b> ({@code enchanting.eterna_sense}): sneak-use an enchanting table bare-handed to read its
+ *   <li><b>Eterna Sense</b> ({@code enchanting.eterna_sense}): sneak-use the Arcana bench bare-handed to read its
  *       surrounding shelf ring (bookshelf count, total enchant power, and active shelf particles).</li>
  *   <li><b>Lift</b>: sneak-use with an enchanted item or book in the off hand to move its first non-curse enchantment
  *       to the main-hand item, one level lower.</li>
@@ -54,7 +56,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  *   <li><b>Reroll</b>: sneak-use with any enchantable item to reroll the table's offers, once per item.</li>
  *   <li><b>Turn Curse</b> ({@code enchanting.turn_curse}): hitting a foe with a cursed weapon turns the curse onto
  *       the target (Weakness + Wither).</li>
- *   <li><b>Curse Forge</b> ({@code enchanting.curse_forge}): sneak-use an enchanting table holding an enchanted item
+ *   <li><b>Curse Forge</b> ({@code enchanting.curse_forge}): sneak-use the Arcana bench holding an enchanted item
  *       with a Wither Rose, Fermented Spider Eye, or Echo Shard in the off hand to boost its first enchantment by +1
  *       in exchange for a curse drawback.</li>
  *   <li><b>Mirror Shelf</b> ({@code enchanting.mirror_shelf}): an empty chiseled bookshelf beside a stronger shelf
@@ -78,7 +80,7 @@ public final class EnchantingPerks {
     private EnchantingPerks() {}
 
     public static void init() {
-        NeoForge.EVENT_BUS.addListener(EnchantingPerks::onTable);
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, EnchantingPerks::onTable);
         NeoForge.EVENT_BUS.addListener(EnchantingPerks::onTurnCurse);
     }
 
@@ -125,7 +127,7 @@ public final class EnchantingPerks {
     }
 
     /**
-     * Grand Library ({@link #GRAND_LIBRARY}): true when the enchanting table has regular bookshelves, at least one
+     * Grand Library ({@link #GRAND_LIBRARY}): true when the Arcana bench has regular bookshelves, at least one
      * chiseled bookshelf, a lectern within 4 blocks, and at least 15 total enchant power.
      */
     public static boolean isGrandLibrary(ServerLevel level, BlockPos table) {
@@ -156,6 +158,17 @@ public final class EnchantingPerks {
                 8, 0.3, 0.4, 0.3, 0.02);
     }
 
+    static boolean arcanaBench(BlockState state) {
+        return com.cybersicilian.exile_core.crafting.CraftingStumpBlock.kind(state)
+                == com.cybersicilian.exile_core.crafting.StationKind.ARCANA_BENCH;
+    }
+
+    /** At a complete library offer three lapis to inscribe. One lapis always means a ward. */
+    static boolean libraryOffer(ServerPlayer player, ItemStack target, ItemStack lapis) {
+        return lapis.getCount() >= 3 && lapis.is(Tags.Items.GEMS_LAPIS)
+                && !target.isEnchanted() && target.isEnchantable() && ExileSkills.has(player, GRAND_LIBRARY);
+    }
+
     private static void onTable(PlayerInteractEvent.RightClickBlock e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p) || !p.isSecondaryUseActive()
                 || e.getHand() != InteractionHand.MAIN_HAND) return;
@@ -171,7 +184,7 @@ public final class EnchantingPerks {
             return;
         }
 
-        if (!(clicked.getBlock() instanceof EnchantingTableBlock)) return;
+        if (!arcanaBench(clicked)) return;
         ItemStack held = p.getMainHandItem(), source = p.getOffhandItem();
 
         // Catalogue: passively record any enchantments seen on main or off hand at the table
@@ -181,7 +194,7 @@ public final class EnchantingPerks {
 
         // Eterna Sense: bare-hand sneak-use on table reads surrounding shelf enchanting power
         if (held.isEmpty()) {
-            if (!ExileSkills.has(p, ETERNA_SENSE)) return;
+            if (!source.isEmpty() || !ExileSkills.has(p, ETERNA_SENSE)) return;
             e.setCanceled(true);
             e.setCancellationResult(InteractionResult.SUCCESS);
             senseEterna(p, at);
@@ -194,9 +207,8 @@ public final class EnchantingPerks {
             if (!p.getAbilities().instabuild) source.shrink(1);
             ExileXp.awardFirst(p, Skill.ENCHANTING, 4.0, "bridgework:" + bridgeTrait(held));
             done = true;
-        } else if (!held.isEnchanted() && held.isEnchantable() && source.is(Items.LAPIS_LAZULI) && source.getCount() >= 3
-                && ExileSkills.has(p, GRAND_LIBRARY) && isGrandLibrary(p.serverLevel(), at)) {
-            done = inscribeFromCatalogue(p, held, source);
+        } else if (libraryOffer(p, held, source)) {
+            done = isGrandLibrary(p.serverLevel(), at) && inscribeFromCatalogue(p, held, source);
         } else if (held.isEnchanted() && isCurseReagent(source) && ExileSkills.has(p, CURSE_FORGE)) {
             done = curseForge(p, held, source);
         } else if (source.isEnchanted() || source.is(Items.ENCHANTED_BOOK)) {
@@ -205,10 +217,10 @@ public final class EnchantingPerks {
             } else if (ExileSkills.has(p, LIFT)) {
                 done = lift(p, source, held);
             } else return;
-        } else if (EnchantmentHelper.hasTag(held, EnchantmentTags.CURSE)) {
+        } else if (source.isEmpty() && EnchantmentHelper.hasTag(held, EnchantmentTags.CURSE)) {
             if (!ExileSkills.has(p, BREAK_CURSE)) return;
             done = breakCurse(p, held);
-        } else if (held.isEnchantable() && ExileSkills.has(p, REROLL)) {
+        } else if (source.isEmpty() && held.isEnchantable() && ExileSkills.has(p, REROLL)) {
             done = reroll(p, held);
         } else return;
 
@@ -245,7 +257,7 @@ public final class EnchantingPerks {
 
     /** Curse Forge: boosts the item's first non-curse enchantment by +1 and binds a curse drawback. */
     static boolean curseForge(ServerPlayer p, ItemStack target, ItemStack reagent) {
-        if (target.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).contains(CURSE_FORGED)) return false;
+        if (HexWard.warded(target) || target.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).contains(CURSE_FORGED)) return false;
         ItemEnchantments current = EnchantmentHelper.getEnchantmentsForCrafting(target);
         Holder<Enchantment> picked = null;
         for (Holder<Enchantment> h : current.keySet()) {

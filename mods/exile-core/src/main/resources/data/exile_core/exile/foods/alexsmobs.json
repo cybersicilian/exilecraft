@@ -152,12 +152,13 @@
   },
   "alexsmobs:shrimp_fried_rice": {
     "calories": 650,
-    "carbs": 40,
+    "carbs": 30,
     "protein": 12,
     "fat": 6,
     "vitamins": 4,
     "tier": "cooked",
-    "group": "cooked"
+    "group": "cooked",
+    "variety": "shrimp_fried_rice"
   },
   "alexsmobs:sopa_de_macaco": {
     "calories": 600,

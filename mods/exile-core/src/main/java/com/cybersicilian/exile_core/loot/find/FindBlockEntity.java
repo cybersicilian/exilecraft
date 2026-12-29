@@ -197,10 +197,7 @@ public class FindBlockEntity extends BlockEntity implements RandomizableContaine
             @Override
             public void setChanged() {
                 super.setChanged();
-                for (int i = 0; i < SLOTS; i++) {
-                    items.set(i, getItem(i));
-                }
-                FindBlockEntity.this.setChanged();
+                if (shares.get(player.getUUID()) == getItems()) FindBlockEntity.this.setChanged();
             }
 
             @Override
@@ -210,14 +207,17 @@ public class FindBlockEntity extends BlockEntity implements RandomizableContaine
 
             @Override
             public boolean stillValid(Player who) {
-                return !isRemoved() && who.distanceToSqr(Vec3.atCenterOf(worldPosition)) < 64;
+                return who == player && who.level() == level && !isRemoved() && shares.get(who.getUUID()) == getItems()
+                        && who.distanceToSqr(Vec3.atCenterOf(worldPosition)) < 64;
             }
         };
-        // Filled through the view's own list, never setItem: setItem calls setChanged, which copies the whole view
-        // back over the share, and a half-filled view would wipe every slot after the first (#3442).
+        // A single live list per player. Transfer ownership, so a late update from an earlier menu cannot
+        // restore a taken stack. Populate directly without firing listeners on a half-filled view (#3442).
         for (int i = 0; i < SLOTS; i++) {
             view.getItems().set(i, items.get(i));
+            items.set(i, ItemStack.EMPTY);
         }
+        shares.put(player.getUUID(), view.getItems());
         return view;
     }
 

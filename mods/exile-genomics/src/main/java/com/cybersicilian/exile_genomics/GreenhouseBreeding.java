@@ -409,7 +409,8 @@ public final class GreenhouseBreeding implements GreenhouseHub {
         if (crop == null || !free(level, at)) return false;
         BlockState state = crop.getStateForAge(0);
         if (!state.canSurvive(level, at)) return false;
-        level.setBlockAndUpdate(at, state);
+        if (!level.setBlockAndUpdate(at, state)) return false;
+        PinnedPackets.placed(level, at);
         CropGenetics.planted(level, at, state, seed);
         level.playSound(null, at, SoundEvents.CROP_PLANTED, SoundSource.BLOCKS, 1f, 1f);
         return true;

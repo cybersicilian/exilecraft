@@ -10,6 +10,7 @@ import com.ordana.immersive_weathering.blocks.rusty.Rustable;
 import com.ordana.immersive_weathering.blocks.sandy.Sandy;
 import com.ordana.immersive_weathering.blocks.snowy.Snowy;
 import com.ordana.immersive_weathering.reg.ModBlocks;
+import com.ordana.immersive_weathering.configs.CommonConfigs;
 import com.ordana.immersive_weathering.reg.ModItems;
 import com.ordana.immersive_weathering.reg.ModTags;
 import com.ordana.immersive_weathering.util.WeatheringHelper;
@@ -73,8 +74,10 @@ public final class WeatheringPages {
             if (!bare.defaultBlockState().isAir()) use("thawing", frosted, bare, FLINT, true, none);
             if (!frosted.defaultBlockState().is(ModBlocks.FROST.get())) use("block_frosting", bare, frosted, frost, false, none);
         });
-        WeatheringHelper.WOOD_TO_CHARRED.get().forEach((wood, charred) -> use(id("block_charring/" + wood.location().getNamespace() + "/" + wood.location().getPath()),
-                Things.blocks(wood), Things.of(ModItems.FIRE.get()), true, Things.of(charred)));
+        if (CommonConfigs.FIRE_CHARS_WOOD_CHANCE.get() > 0) {
+            WeatheringHelper.WOOD_TO_CHARRED.get().forEach((wood, charred) -> use(id("block_charring/" + wood.location().getNamespace() + "/" + wood.location().getPath()),
+                    Things.blocks(wood), Things.of(ModItems.FIRE.get()), true, Things.of(charred)));
+        }
         Crackable.CRACK_LEVEL_INCREASES.get().forEach((whole, cracked) -> {
             if (cracked instanceof Crackable c) use("brick_cracking", whole, cracked, PICKAXES, true, Things.of(c.getRepairItem(cracked.defaultBlockState())));
             if (!(whole instanceof Crackable c)) return;

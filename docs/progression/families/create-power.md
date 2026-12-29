@@ -20,18 +20,19 @@ Five electricity addons became one line. For each job there is one system, and e
 | Act | What arrives | Mod | Verb |
 | --- | --- | --- | --- |
 | 0-2 | Create rotation only. Rolling mill (rods, wires) at Act 1; ethanol and plant oil by fermenting and pressing, mixed into biodiesel; bio-pellets | CA, Diesel, Biomass | — |
-| 3 | First electricity: alternator, electric motor, connectors and copper/gold/electrum spools, accumulator, tesla coil, capacitor. Fuses, breakers, lamps, switches, wooden utility poles, electric fence. Liquid-fuel burner, bulk fermenter | CA (bronze in every machine), Advanced Electricity, Diesel | Rotation to FE and back, wires that overheat past their rating, overload protection |
-| 4 | High voltage: steel pylons (128-block spans), transformers (2% loss), HV battery; steel doors | Advanced Electricity | A new place: long lines between bases |
+| 3 | First electricity: alternator, electric motor, IE connectors and copper/gold/electrum spools, accumulator, tesla coil, capacitor. Fuses, breakers, lamps, switches, wooden utility poles, electric fence. Liquid-fuel burner, bulk fermenter | CA (magnets and graphite in the motor and alternator), Advanced Electricity, Diesel | Rotation to FE and back, wires that overheat past their rating, overload protection |
+| 4 | Steel pylons, MV connectors and steel doors | Advanced Electricity and IE | Carry power between buildings |
 | 7 | Diesel engine and modular engine (steel pistons, plastic) on Oritech's refined diesel or Diesel's biodiesel; Oritech's refinery also takes biodiesel (diesel and naphtha, the renewable feed); asphalt from Oritech heavy oil; the energy wires (Act 3) carry it to Oritech's machines | Diesel | A new fuel (refined oil); free power waits for Act 7 |
 | 8 | Fission is Oritech's uranium reactor (late-tech; Ian 2026-11-29). New Age's thorium reactor, fuel and ore are cut | Oritech | — |
 
 Units: 1 FE = 100 J (1 FE/t = 2 kW), 1 su = 10 W. Crafts & Additions shipped free power (an alternator took 164 kW of
 rotation and gave 720 kW). With `fe_at_max_rpm = 96`, the alternator gives 144 kW from 164 kW (88%) and the motor draws
-192 kW for 164 kW of rotation (85%), so a motor driving an alternator loses 25%. The electric pump now draws 12 kW
-instead of 240 kW.
+192 kW for 164 kW of rotation (85%), so at 256 RPM the alternator returns 72 of the motor’s 96 FE/t.
+The motor draws at least 8 FE/t while spinning. The first turn costs the same as a running turn. Redstone stops the motor without another charge.
+Both rates round down. At 16 RPM that means 8 in and at most 4 out.
+The alternator also needs sufficient speed and space in its buffer. The electric pump draws 12 kW at full speed.
 
-Kept per job: **wire** IE's LV and MV coils and connectors (CA's connectors, festive spool and redstone relay cut 2026-11-30, #1044, IE call 4a; CA's spools stay as the coil part in its machines); **alternator and motor** CA; **battery** CA modular accumulator (Act 3),
-Advanced Electricity HV battery (Act 4, HV only); **charger** CA tesla coil; **lamps and fittings** Advanced
+Kept per job: **wire** IE's LV and MV coils and connectors (CA's connectors, festive spool and redstone relay cut 2026-11-30, #1044, IE call 4a; CA's spools stay as the coil part in its machines); **alternator and motor** CA; **battery** CA modular accumulator (Act 3); **charger** CA tesla coil; **lamps and fittings** Advanced
 Electricity; **solar** Oritech's big solar panel (Act 8, late-tech; New Age left the pack, #1106); **wind** the formed tower mill (docs/windmills.md; Create's windmill bearing kept as its windshaft, turning only in a formed mill) into a CA alternator;
 **liquid-fuel heater** Diesel's burner; **combustion engine** Diesel's engine and modular engine; **fission** Oritech's
 uranium reactor (late-tech); **solid biofuel** Create: Biomass; **ethanol, plant oil, biodiesel** Diesel; **crude oil, refining,
@@ -41,8 +42,8 @@ diesel** Oritech (late-tech, Act 7 finite wells; ruling R1), and the refinery's 
 ## What the data pack, configs and Core data change
 
 - **Data pack** (`datapacks/exile-progression/data/<ns>/`): 622 recipes removed, 106 rewritten, 2 added
-  (`createdieselgenerators:crafting/sheet_metal_panel`, since compression molding is cut; `createaddition:crafting/straw_to_farmersdelight_straw`). Rewrites: bronze (Act 3) in
-  the alternator, motor, connectors and capacitor; steel (Act 4) in engine pistons, pylons, transformers, HV battery, steel
+  (`createdieselgenerators:crafting/sheet_metal_panel`, since compression molding is cut; `createaddition:crafting/straw_to_farmersdelight_straw`). The motor and alternator use
+  iron plates, graphite and magnets. The capacitor uses copper and zinc plates, paper and a redstone torch. Other gates include steel (Act 4) in engine pistons, pylons and steel
   doors; plastic (Act 7) in diesel engines; every kept Advanced
   Electricity recipe moved from item ids to `c:` tags. Wave 2: Diesel's burner and diesel engine and Advanced
   Electricity's flare stack take `minecraft:flint` instead of the cut flint and steel; asphalt (crafting and heated
@@ -192,8 +193,8 @@ Kept, with reasons:
   is a decor light.
 - **Biomass pallet** vs `oritech:biomass_block`: they store different items (Create: Biomass pellets vs Oritech
   biomass). Late-tech merged `oritech:biomass` into Create: Biomass and cut its block for CA's pallet.
-- **Chains**: biomass powder is a fuel (0.5 MJ) as well as a fertilizer input, and crushing is its verb. Breaker 16 A
-  into the arc-fault breaker and fuse 125 A into breaker 125 A: fuses and breakers are working parts of the fuse box
+- **Chains**: biomass powder is a fuel (0.5 MJ) as well as a fertilizer input, and crushing is its verb. A 320 kW breaker
+  into the arc-fault breaker and a 2.5 MW fuse into a 2.5 MW breaker: fuses and breakers are working parts of the fuse box
   (overload protection), not steps.
 - **Beyond the script**: `key` (AE vs Supplementaries): AE's opens only AE's security doors. `iron_rod` (CA vs Quark):
   Quark's is a decor block. Electrum: CA's full set (ingot to spool) is the survivor; Oritech's already merges to the
@@ -263,6 +264,16 @@ The line, all on machines the pack already has:
   cake has no twin and stays.
 - **One hazard concrete, MineTorio's.** Advanced Electricity's block is the same yellow and black striped block
   without the paving floor's verb; it merges and its recipe is removed.
-- **Two transformers, not settled.** IE's steps between its LV and MV wire; Advanced Electricity's joins its high
-  voltage grid (made high voltage by its HV battery) to a low voltage one at 2% loss. Since the pylons carry IE's wire
-  (Ian, 1 Dec), whether the second grid still has a line to stand on needs a look in game.
+- **Changing voltage.** Use Immersive Engineering coils between buildings and its transformer between tiers.
+  The Transformer Housing is decorative. Build a modular accumulator for storage. Core energy wires carry power indoors.
+
+## When power stops
+
+| Device | What happened | What to do |
+| --- | --- | --- |
+| Fuse Box | A connected circuit requested over 125% of its rating for eight consecutive seconds. An arc fault breaker also reacts to hot wiring. | Reduce the load. Replace a blown fuse or reset the circuit breaker. The rating limits a circuit. The supply may be lower. |
+| Core Breaker | Power enters above and exits below. A live line accumulates strain when demand exceeds delivery. Ten seconds of continuous shortage drops the handle. The limit is 20 MW. | Reduce demand or add supply above the breaker. Reset the handle. The Fuse Box perk resets a fault after two seconds of sufficient supply and leaves a manual disconnect open. |
+| IE redstone breaker | A control signal has switched the line. | Check the signal before replacing protection. |
+
+Read power in watts. A 320 kW fuse starts counting overload above 400 kW. A fully supplied line can still exceed a fuse rating.
+A dead line adds no strain to a Core Breaker. Check the source and the wire connections first.

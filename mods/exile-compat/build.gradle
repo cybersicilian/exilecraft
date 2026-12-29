@@ -112,6 +112,11 @@ dependencies {
     // purse and the Exile Commons Town Ledger. Only compiled against; each mixin applies only when all of them load.
     compileOnly project(':exile-core')
     compileOnly project(':exile-commons')
+    // Steam 'n' Rails and Pantographs & Wires. The compatibility plugin requires both.
+    compileOnly 'maven.modrinth:L3Jv0QZI:HOPX5oro'
+    compileOnly 'maven.modrinth:VzdCnMqW:CbRqaEft'
+    // Deep Seas exposes the existing server setting for diver pressure.
+    compileOnly 'maven.modrinth:mva5q4qZ:ZL3n46XL'
     // Accessories 1.1.0-beta.54 (project jtmvUHXj, version dy9BbDEy: the file pack/mods/accessories.pw.toml pins), only
     // compiled against: accessories.PoolKinds asks its slot kinds what an item is made for.
     compileOnly 'maven.modrinth:jtmvUHXj:dy9BbDEy'

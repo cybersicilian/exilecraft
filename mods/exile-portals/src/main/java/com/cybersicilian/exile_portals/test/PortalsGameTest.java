@@ -41,6 +41,34 @@ public final class PortalsGameTest {
     }
 
     @GameTest(template = "empty", timeoutTicks = 40)
+    public static void descentReturnOnlyShowsTheShaft(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        Vec3 top = helper.absoluteVec(new Vec3(2.5, 3, 2.5)), below = top.add(0, -2, 0);
+        PortalsBridge bridge = new PortalsBridge();
+        Link descent = new Link(level, Face.floor(top, 3, 3), level.dimension(), below, Turn.NONE,
+                true, false, "exile_portals:test_descent", List.of(), false);
+        List<UUID> ids = bridge.open(descent);
+        try {
+            Windows windows = Windows.get(level);
+            Window back = windows.get(ids.get(1));
+            if (!windows.get(ids.get(0)).crosses() || back.crosses()) {
+                helper.fail("Only the downward link should carry entities");
+                return;
+            }
+            ItemEntity item = new ItemEntity(level, below.x, below.y, below.z, new ItemStack(Items.STONE));
+            Vec3 velocity = item.getDeltaMovement();
+            Crossings.cross(level.getServer(), back, item, new Vec3(0, 1, 0));
+            if (!item.position().equals(below) || !item.getDeltaMovement().equals(velocity)) {
+                helper.fail("A look back up the shaft moved an item");
+                return;
+            }
+        } finally {
+            bridge.close(level, ids.get(0));
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
     public static void windowsPairAndSurviveSaveLoad(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         PortalsBridge bridge = new PortalsBridge();

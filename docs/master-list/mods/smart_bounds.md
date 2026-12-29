@@ -30,4 +30,4 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `mechanic:smart_bounds` | mechanic | 1 | Better contraption hitboxes |  | none | Obtainable from Act 1; made of pack materials, no vanilla gear. |
+| `mechanic:smart_bounds` | mechanic | 1 | Client render bounds for Create machines |  | none; Only changes which machines the client draws. | Obtainable from Act 1; made of pack materials, no vanilla gear. |

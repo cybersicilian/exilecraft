@@ -86,7 +86,7 @@ The Fishing table on Tide (#353):
 | Wreck Diver (Deepwater 70) | A crate on the line also brings up a roll of the shipwreck tables (`exile_core:gameplay/fishing/wreck_diver`, #820) |
 | Salvage Hook (Netter 30) | A catch also brings up every dropped item lying in the water within 3 blocks of the hook, anyone's, your own included (`skills/FishingPerks`, #1062) |
 | Cast Net (Netter 15) | Placing Create: Integrated Farming's fishing net needs the node (`exile/perk_uses/create_integrated_farming.json`, PerkUses `on: block`, #1062) |
-| Fish Traps (Netter 50) | A net set by an angler with the node is their trap: on a contraption at rest it fishes unattended once per the net's catch delay, and each fish comes out of the chunk's trap stock (8, one back per quarter day; `FishingRules.trapStock`), so traps thin the local water (`compat/cif/FishTraps`, #1062) |
+| Fish Traps (Netter 65) | A net set by an angler with the node is their trap: on a contraption at rest it fishes unattended once per the net's catch delay, and each fish comes out of the chunk's trap stock (8, one back per quarter day; `FishingRules.trapStock`), so traps thin the local water (`compat/cif/FishTraps`, #1062) |
 | Fly Casting, Lure Making, Night Lines, Legend Seeker | Not yet: #1150, #1151 (Tide fork changes; lures wear out, about 64 casts, mended at the bench), #1152 (a baited rod in a rod holder), #1153 (map decorations, #520). Fleetmaster is dropped (Ian, #1154): deeded outposts already keep traps working. Cold Water landed (#1063): the permafrost hook clips on only with the node |
 
 ## What the data pack and configs change
@@ -209,7 +209,7 @@ second trap in the same water thins the catch instead of doubling it.
 | Fish Weir (multiblock) | Running water | None | River fish, every two minutes |
 | Fish Pot (`exile_core:fish_pot`) | Still water, sunk in it | Any bait a hook takes, one piece a fish | The easy waters' fish; no crates. Holds 5 |
 | Crab Trap (Crabber's Delight) | Open water, 3x3 | Fish or chum | Shellfish only |
-| Fishing Net (Create: Integrated Farming) | On a contraption, or set with Fish Traps | None | Fish as it moves |
+| Fishing Net (Create: Integrated Farming) | On a contraption, or set with Fish Traps | None | Moving and resting nets share trap stock. A common catch yields one plain fish slice. Live creatures swim through. |
 | Rod Holder | The bank | The rod's own | One haul a night, with Night Lines |
 | Box Trap (`exile_core:box_trap`) | The ground | One piece of `#exile_core:trap_bait` | One small ground critter, alive |
 

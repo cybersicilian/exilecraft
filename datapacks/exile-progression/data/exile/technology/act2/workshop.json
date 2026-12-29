@@ -1,5 +1,5 @@
 {
-  "_comment": "Act 2 workshop (#1145): its 7 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "_comment": "Act 2 workshop (#1145): its 9 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
   "prerequisites": [
     "exile:act1/workshop"
   ],
@@ -11,16 +11,18 @@
       "item": "exile_core:brass_kit"
     }
   ],
-  "count": 22,
+  "count": 23,
   "time": 10,
   "unlocks": [
     "createdieselgenerators:basin_lid",
+    "exile_core:drying_beam",
     "exile_core:electrum_focus",
     "exile_core:focus_lens",
+    "exile_core:installation_steam_eccentric",
+    "exile_core:installation_transfer_pawl",
     "exposure:camera",
     "exposure:developed_black_and_white_film",
-    "quark:gold_bars",
-    "supplementaries:jar_tinted"
+    "quark:gold_bars"
   ],
-  "order": 229
+  "order": 232
 }

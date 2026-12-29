@@ -38,7 +38,7 @@
 		#Enable water splash and wake particles for Sable sub-levels (ships, boats, vehicles)
 		sableSplashes = true
 		#Enable camera shake for loud nearby sounds such as explosions and Warden roars
-		screenShake = true
+		screenShake = false
 		#Enable snow falling off leaves that have snow on top or while it is snowing
 		leafSnow = true
 		#Enable visible breath from players and mobs in cold places

@@ -26,6 +26,7 @@
     {
       "id": "#exile_tinkers:artefacts/sword",
       "required": false
-    }
+    },
+    "exile_tinkers:frostbound"
   ]
 }

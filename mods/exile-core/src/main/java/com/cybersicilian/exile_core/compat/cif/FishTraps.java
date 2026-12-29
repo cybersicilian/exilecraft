@@ -3,6 +3,8 @@ package com.cybersicilian.exile_core.compat.cif;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.compat.CompatAttachments;
 import com.cybersicilian.exile_core.skills.ExileSkills;
+import com.cybersicilian.exile_core.skills.Fishing;
+import com.cybersicilian.exile.rules.FishingRules;
 import com.simibubi.create.api.behaviour.movement.MovementBehaviour;
 import com.simibubi.create.content.contraptions.behaviour.MovementContext;
 import java.util.List;
@@ -10,10 +12,13 @@ import java.util.Optional;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.neoforged.bus.api.IEventBus;
@@ -22,14 +27,16 @@ import net.neoforged.neoforge.event.RegisterGameTestsEvent;
 import net.neoforged.neoforge.event.entity.player.ItemFishedEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import plus.dragons.createintegratedfarming.common.fishing.net.AbstractFishingNetContext;
+import plus.dragons.createintegratedfarming.common.fishing.net.FishingNetCatchContext;
+import plus.dragons.createintegratedfarming.common.fishing.net.FishingNetMedium;
 import plus.dragons.createintegratedfarming.common.fishing.net.FishingNetCatchProviders;
 
 /**
  * Create: Integrated Farming's fishing net and the Netter branch of Fishing (#1062).
  * <ul>
  *   <li>Cast Net ({@code fishing.cast_net}, Fishing 15): the net is placed only by an angler with the node (data,
- *       {@code exile/perk_uses/create_integrated_farming.json}). On a moving contraption it sweeps as CIF made it.</li>
- *   <li>Fish Traps ({@value #FISH_TRAPS}, Fishing 50): a net set by an angler with the node is their trap. On a
+ *       {@code exile/perk_uses/create_integrated_farming.json}). Both moving and resting nets take one food portion from local stock.</li>
+ *   <li>Fish Traps ({@value #FISH_TRAPS}, Fishing 65): a net set by an angler with the node is their trap. On a
  *       contraption at rest it keeps fishing unattended, once per CIF's catch delay, in fishable water, and each fish
  *       comes out of the chunk's trap stock ({@link TrapWater}, {@code FishingRules.trapStock}): traps thin the local
  *       water, and an empty chunk's traps catch nothing until it refills.</li>
@@ -46,7 +53,11 @@ public final class FishTraps {
     /** In a net's contraption data: its trap setter's character id, or empty when it is no trap. */
     static final String OWNER = "ExileTrapOwner";
     /** Slower than this (blocks per tick, squared) a contraption is at rest. */
-    private static final double AT_REST = 1.0E-6;
+    public static final double AT_REST = 1.0E-6;
+
+    private static final TagKey<Item> NET_FISH = TagKey.create(Registries.ITEM,
+            ResourceLocation.fromNamespaceAndPath("exile_core", "fishing/net_fish"));
+    static final ResourceLocation SLICE = ResourceLocation.fromNamespaceAndPath("tide", "fish_slice");
 
     private FishTraps() {}
 
@@ -62,7 +73,10 @@ public final class FishTraps {
 
     /** {@code p} set a net at {@code pos}: it is their trap when they have Fish Traps. Answers whether it is. */
     public static boolean set(ServerLevel level, BlockPos pos, ServerPlayer p) {
-        if (!ExileSkills.has(p, FISH_TRAPS)) return false;
+        if (!ExileSkills.has(p, FISH_TRAPS)) {
+            takeSetter(level, pos); // A replacement net cannot inherit the last trapper's permission.
+            return false;
+        }
         LevelChunk c = level.getChunkAt(pos);
         c.setData(CompatAttachments.TRAP_WATER, c.getData(CompatAttachments.TRAP_WATER).withNet(pos.asLong(), Characters.id(p)));
         c.setUnsaved(true);
@@ -84,7 +98,9 @@ public final class FishTraps {
     /** After CIF's own tick of a net on a contraption: a trap at rest whose catch delay has run out fishes. */
     public static void tick(MovementBehaviour net, MovementContext mc) {
         if (!(mc.world instanceof ServerLevel level) || !(mc.temporaryData instanceof AbstractFishingNetContext<?> ctx)) return;
-        if (ctx.timeUntilCatch > 0 || mc.motion.lengthSqr() > AT_REST || owner(mc, level).isEmpty()) return;
+        if (mc.position == null || mc.motion == null) return;
+        if (!mc.data.contains(OWNER)) owner(mc, level);
+        if (ctx.timeUntilCatch > 0 || mc.motion.lengthSqr() > AT_REST || mc.data.getString(OWNER).isEmpty()) return;
         List<ItemStack> haul = haul(level, BlockPos.containing(mc.position), ctx);
         if (!haul.isEmpty() && !NeoForge.EVENT_BUS.post(new ItemFishedEvent(haul, 0, ctx.getFishingHook())).isCanceled()) {
             haul.forEach(stack -> net.collectOrDropItem(mc, stack));
@@ -107,8 +123,32 @@ public final class FishTraps {
      * water is not fishable or the stock is out.
      */
     public static List<ItemStack> haul(ServerLevel level, BlockPos pos, AbstractFishingNetContext<?> net) {
-        if (!net.isPosValidForFishing(level, pos) || !takeFish(level, pos)) return List.of();
-        return FishingNetCatchProviders.getCatch(net.buildFishingCatchContext(null, level, pos));
+        if (!net.isPosValidForFishing(level, pos)) return List.of();
+        return roll(net.buildFishingCatchContext(null, level, pos));
+    }
+
+    /** Both CIF's moving sweep and our stationary trap use the original local roll, with no retries. */
+    public static List<ItemStack> roll(FishingNetCatchContext context) {
+        if (context.medium() != FishingNetMedium.WATER || stock(context.level(), context.position()) == 0) {
+            return List.of();
+        }
+        return provision(context.level(), context.position(), FishingNetCatchProviders.getCatch(context));
+    }
+
+    /** A net lands provisions, never the species, length, cargo or other components of the original catch. */
+    static List<ItemStack> provision(ServerLevel level, BlockPos pos, List<ItemStack> catches) {
+        for (ItemStack fish : catches) {
+            if (fish.isEmpty() || !fish.is(NET_FISH) || Fishing.waterOf(fish.getItemHolder()) != FishingRules.Water.RIVER) continue;
+            // A vanilla-only installation has no Tide slices. Keep only plain cod or salmon there.
+            Item portion = BuiltInRegistries.ITEM.getOptional(SLICE).orElse(null);
+            if (portion == null) {
+                if (!fish.is(net.minecraft.world.item.Items.COD) && !fish.is(net.minecraft.world.item.Items.SALMON)) continue;
+                portion = fish.getItem();
+            }
+            if (!takeFish(level, pos)) return List.of();
+            return new java.util.ArrayList<>(List.of(new ItemStack(portion)));
+        }
+        return List.of();
     }
 
     /** Takes one fish from the trap stock of {@code pos}'s chunk ({@link TrapWater#take}). */

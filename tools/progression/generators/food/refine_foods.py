@@ -37,6 +37,23 @@ EXTRAS = ("variety", "minutes", "poison", "intermediate")  # hand marks a recipe
 
 R, CK, CX = "raw", "cooked", "complex"
 FIXED = {  # the listed tier and group errors (#747), where a recipe can't be read
+    # Cave feasts give four plates. Value the platter's ingredients once, then round per plate.
+    "minersdelight:plate_of_fake_meatloaf": row(70, 4, 1, 0, 9, CX, "cooked", table_effect="stone_brow"),
+    "minersdelight:plate_of_glazed_arachnid_limbs": row(570, 9, 12, 8, 4, CX, "cooked", table_effect="stone_brow"),
+    # Use the ordinary filling for flexible recipes. A prepared bar may replace meat but never creates a bonus.
+    "minersdelight:vegan_patty": row(80, 4, 1, 0, 11, CK, "cooked"),
+    "minersdelight:crunchy_bar": row(600, 0, 18, 12, 0, CK, "cooked"),
+    "minersdelight:nutritional_bar": row(710, 6, 19, 12, 0, CK, "cooked"),
+    "minersdelight:golden_nutritional_bar": row(710, 6, 19, 12, 0, CK, "cooked"),
+    "minersdelight:bat_cookie": row(75, 1, 2, 1, 0, CX, "bread", table_effect="stone_brow"),
+    "minersdelight:insect_stew": row(1200, 0, 30, 24, 1, CX, "cooked", table_effect="stone_brow"),
+    "minersdelight:insect_sandwich": row(900, 16, 16, 9, 0, CK, "bread"),
+    "minersdelight:insect_wrap": row(950, 19, 16, 9, 5, CK, "bread"),
+    "minersdelight:weird_caviar": row(900, 0, 27, 18, 0, CK, "cooked"),
+    "minersdelight:seasoned_arthropods": row(1300, 0, 30, 26, 0, CK, "cooked"),
+    "minersdelight:cave_hamburger": row(1000, 22, 19, 9, 12, CK, "bread"),
+    # Same grain and cooked portion as Farmer's Delight. The steamer leaves it loose for rolls.
+    "wok_and_bowl:steamed_rice": row(300, 12, 2, 0, 1, CK, "cooked", variety="plain_rice"),
     "farm_and_charm:butter": row(300, 0, 0, 12, 1, CK, "preserved"),
     "brewinandchewin:unripe_flaxen_cheese_wheel": row(1200, 6, 36, 30, 4, R, "preserved"),
     "brewinandchewin:unripe_scarlet_cheese_wheel": row(1200, 6, 36, 30, 4, R, "preserved"),
@@ -92,6 +109,19 @@ def clusters(rows):
     return [ids for ids in by.values() if len(ids) >= CLUSTER]
 
 
+# Same preparation in one cave band. A different biome or a different process earns its own credit.
+CAVE_VARIETY = {
+    "minersdelight:insect_wrap": "miners_insect_bread",
+    "minersdelight:insect_sandwich": "miners_insect_bread",
+    "minersdelight:nutritional_bar": "miners_trail_bar",
+    "minersdelight:golden_nutritional_bar": "miners_trail_bar",
+    "accdelight:cooked_vesper_strips": "forlorn_fire",
+    "accdelight:cooked_gloom_cut": "forlorn_fire",
+    "accdelight:saurian_roast": "primordial_roast",
+    "accdelight:tremor_roast": "primordial_roast",
+}
+
+
 def refine(mod, kitchen, rows):
     out, read = {}, 0
     for i, old in rows.items():
@@ -106,6 +136,8 @@ def refine(mod, kitchen, rows):
             new.pop("table_effect", None)
         if new["tier"] == "complex" and "table_effect" not in new:
             new["table_effect"] = effect_for(i)
+        if i in CAVE_VARIETY:
+            new["variety"] = CAVE_VARIETY[i]
         out[i] = new
     return out, read
 

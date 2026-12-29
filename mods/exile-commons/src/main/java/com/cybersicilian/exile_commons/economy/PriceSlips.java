@@ -7,6 +7,7 @@ import com.cybersicilian.exile_commons.world.TownShop;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.food.FoodStacks;
 import com.cybersicilian.exile_core.hints.GameplayDiscovery;
+import com.cybersicilian.exile_core.inventory.PackRows;
 import com.cybersicilian.exile_core.shop.PriceSlip;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -19,6 +20,8 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
 
 /**
  * Copying a town's prices onto paper (#2125): with a book and quill in hand at the town's market, a sheet of plain paper
@@ -32,21 +35,41 @@ public final class PriceSlips {
     /** Copies {@code town}'s prices for {@code p} at {@code at}; false, with a paper shown over it, when they carry none. */
     public static boolean copy(ServerLevel level, ServerPlayer p, SettlementData.Town town, BlockPos at) {
         Inventory inv = p.getInventory();
-        int sheet = -1;
-        for (int i = 0; i < inv.getContainerSize() && sheet < 0; i++) {
-            ItemStack s = inv.getItem(i);
-            if (s.is(Items.PAPER) && !s.has(PriceSlip.SLIP.get())) sheet = i;
-        }
-        if (sheet < 0) {
+        IItemHandler pack = PackRows.of(p);
+        if (!takePaper(inv, pack)) {
             Cue.want(p, at, new ItemStack(Items.PAPER));
             return false;
         }
-        inv.getItem(sheet).shrink(1);
         ItemStack slip = slip(level, town).write();
-        if (!inv.add(slip)) p.drop(slip, false);
+        if (!inv.add(slip) && !slip.isEmpty()) {
+            if (pack != null) slip = ItemHandlerHelper.insertItemStacked(pack, slip, false);
+            if (!slip.isEmpty()) p.drop(slip, false);
+        }
         GameplayDiscovery.PRICES.record(p);
         level.playSound(null, at, SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.8F, 1.1F);
         return true;
+    }
+
+    /** Prefer loose paper. Only the handler may withdraw a sheet from the worn pack. */
+    static boolean takePaper(Inventory inv, IItemHandler pack) {
+        for (int i = 0; i < inv.getContainerSize(); i++) {
+            ItemStack stack = inv.getItem(i);
+            if (blank(stack)) {
+                inv.removeItem(i, 1);
+                return true;
+            }
+        }
+        if (pack != null) {
+            for (int i = 0; i < pack.getSlots(); i++) {
+                if (blank(pack.getStackInSlot(i)) && blank(pack.extractItem(i, 1, true))
+                        && !pack.extractItem(i, 1, false).isEmpty()) return true;
+            }
+        }
+        return false;
+    }
+
+    private static boolean blank(ItemStack stack) {
+        return stack.is(Items.PAPER) && !stack.has(PriceSlip.SLIP.get());
     }
 
     /** Today's slip for {@code town}: each good its tier deals in that has an item, at today's price. */

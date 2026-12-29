@@ -1,0 +1,29 @@
+{
+  "_comment": "Act 4 machine-internals (#1145): its 10 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [
+    "exile:act3/machine_internals"
+  ],
+  "ingredients": [
+    {
+      "item": "exile_core:foundry_kit"
+    },
+    {
+      "item": "exile_core:gearwork_kit"
+    }
+  ],
+  "count": 43,
+  "time": 20,
+  "unlocks": [
+    "exile_core:carcass_trolley",
+    "exile_core:digester_valve",
+    "exile_core:lathe_spindle",
+    "exile_core:saw_arbor",
+    "exile_core:stone_feed_bed",
+    "exile_core:tuned_carcass_trolley",
+    "exile_core:tuned_digester_valve",
+    "exile_core:tuned_lathe_spindle",
+    "exile_core:tuned_saw_arbor",
+    "exile_core:tuned_stone_feed_bed"
+  ],
+  "order": 420
+}

@@ -1,12 +1,20 @@
-# Better Fishtanks, pack settings (#873). Only the egg drops are set here; NeoForge fills every other key with
-# Better Fishtanks' default when it loads this file. An empty list means the mod's built-in drops; the four rarer
-# classes are set so no egg gives diamonds, emeralds (not in the pack), enchanted books or hearts of the sea.
-# Format: "modid:item" or "modid:item min-max"; each entry is equally likely.
+# Fed display fish lay eggs for supplies. EggRewardsMixin keeps the registry of wild fish out of these rolls.
+[general]
+requireFood = true
+
+[mob]
+# A legacy random bag can still be opened. New species come from the places where they swim.
+randomBagAllowModdedFish = false
+allowGuardianCapture = false
+allowWhaleCapture = false
+allowDrownedCapture = false
+# The mod also guesses by name and bucket support after testing its capture tag.
+blacklistedEntitiesByName = ["sand_tiger_shark", "great_white_shark", "shadow_shark", "bull_shark", "manta_ray", "darkness_eater", "abyss_angler", "judgment_fish", "vengeance"]
 
 [eggLoot]
-	commonEggLoot = []
-	uncommonEggLoot = []
-	rareEggLoot = ["minecraft:cooked_cod 1-2", "minecraft:cooked_salmon 1-2", "minecraft:nautilus_shell", "minecraft:ink_sac 1-2"]
-	epicEggLoot = ["minecraft:cooked_cod 1-3", "minecraft:cooked_salmon 1-3", "minecraft:nautilus_shell 1-2", "minecraft:glow_ink_sac 1-2"]
-	exoticEggLoot = ["minecraft:nautilus_shell 1-3", "minecraft:prismarine_crystals 1-3", "minecraft:prismarine_shard 1-3", "minecraft:sea_pickle 1-2"]
-	legendaryEggLoot = ["minecraft:nautilus_shell 2-4", "minecraft:prismarine_crystals 2-4", "minecraft:glow_ink_sac 2-3", "minecraft:sponge"]
+commonEggLoot = ["minecraft:bone_meal 1-2", "minecraft:string 1-2"]
+uncommonEggLoot = ["minecraft:dried_kelp 2-3", "minecraft:ink_sac", "minecraft:bone_meal 1-3"]
+rareEggLoot = ["minecraft:cooked_cod 1-2", "minecraft:cooked_salmon 1-2", "minecraft:nautilus_shell", "minecraft:ink_sac 1-2"]
+epicEggLoot = ["minecraft:cooked_cod 1-3", "minecraft:cooked_salmon 1-3", "minecraft:nautilus_shell 1-2", "minecraft:glow_ink_sac 1-2"]
+exoticEggLoot = ["minecraft:nautilus_shell 1-2", "minecraft:sea_pickle 1-2", "minecraft:glow_ink_sac 1-2"]
+legendaryEggLoot = ["minecraft:nautilus_shell 2-3", "minecraft:glow_ink_sac 2-3", "minecraft:sea_pickle 2-3"]

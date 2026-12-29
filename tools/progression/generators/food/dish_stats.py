@@ -76,7 +76,7 @@ TECHNIQUE = {
     "kettle_brewing": "brew", "alchemist_cooking": "simmer",
 }
 SNACK, BAKED = 100, 200
-NOT_EATEN = re.compile(r"^minecraft:stick$|^#c:rods|_seeds?$")  # carriers and reagents a recipe holds
+NOT_EATEN = re.compile(r"^minecraft:(?:stick|bowl)$|^#c:rods|_seeds?$")  # carriers and reagents a recipe holds
 SPOILS_FIRST = ["raw_fish", "raw_meat", "fruit", "cooked", "bread", "root", "preserved", "never"]  # Spoilage.FoodGroup
 PREFER = ["simmer", "fry", "steam", "bake", "roast", "press", "brew", "assemble", "split"]
 
@@ -130,7 +130,9 @@ class Kitchen:
                     self._by_result.setdefault(out, []).append((rid, r, count))
         self._busy = set()
         self.whole = {ref for _, r in world.recipes.items() if isinstance(r, dict)
-                      and TECHNIQUE.get(r.get("type", "").split(":")[-1]) == "split" for ref, _ in self._inputs(r)}
+                      and TECHNIQUE.get(r.get("type", "").split(":")[-1]) == "split"
+                      and any(n > 1 and not NOT_EATEN.search(item) for item, n in self._results(r))
+                      for ref, _ in self._inputs(r)}
 
     @staticmethod
     def _results(r):

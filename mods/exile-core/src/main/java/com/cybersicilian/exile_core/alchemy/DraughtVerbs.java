@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.alchemy;
 
+import com.cybersicilian.exile_core.combat.RangedGear;
 import com.cybersicilian.exile_core.event.EntityTicks;
 import com.cybersicilian.exile.rules.body.Sickness;
 import com.cybersicilian.exile_core.adrenaline.Adrenaline;
@@ -36,8 +37,6 @@ import net.minecraft.world.entity.animal.Bee;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.BowItem;
-import net.minecraft.world.item.CrossbowItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -144,7 +143,7 @@ public final class DraughtVerbs {
     public void onDraw(LivingEntityUseItemEvent.Tick e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || e.getDuration() <= 1) return;
         ItemStack s = e.getItem();
-        if (!(s.getItem() instanceof BowItem || s.getItem() instanceof CrossbowItem)) return;
+        if (!RangedGear.launcher(s)) return;
         if (AlchemyEffects.level(p, DRAW) > 0) e.setDuration(e.getDuration() - 1);
     }
 

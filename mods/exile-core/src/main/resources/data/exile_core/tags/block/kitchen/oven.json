@@ -3,7 +3,6 @@
   "values": [
     "exile_core:pit_kiln",
     "minecraft:furnace",
-    "minecraft:smoker",
     {
       "id": "culturaldelights:oven",
       "required": false

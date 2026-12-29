@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.mixin.compat.create;
 
 import com.cybersicilian.exile_core.boost.MachineBoosts;
 import com.cybersicilian.exile_core.compat.CreateBreaks;
+import com.cybersicilian.exile_core.compat.DriveReadings;
 import com.cybersicilian.exile_core.compat.FlickerSettle;
 import com.simibubi.create.content.kinetics.base.IRotate;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
@@ -29,7 +30,15 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * </ul>
  */
 @Mixin(value = KineticBlockEntity.class, remap = false)
-abstract class KineticStressMixin implements FlickerSettle {
+abstract class KineticStressMixin implements FlickerSettle, DriveReadings {
+    @Shadow protected float capacity;
+    @Shadow protected float stress;
+
+    @Override public float exile$stress() { return stress; }
+    @Override public float exile$capacity() { return capacity; }
+    @Override public float exile$speed() { return ((KineticBlockEntity) (Object) this).getSpeed(); }
+    @Override public boolean exile$overloaded() { return ((KineticBlockEntity) (Object) this).isOverStressed(); }
+
     @Shadow protected float lastStressApplied;
     @Shadow private int flickerTally;
     @Shadow protected boolean overStressed;

@@ -1,0 +1,23 @@
+# Terrain specialists beat the general sprint bonus on their own surface.
+[running_shoes]
+sprintingSpeedBonus = 0.15
+sprintingStepHeightBonus = 0.5
+
+[snowshoes]
+movementSpeedOnSnowBonus = 0.3
+allowWalkingOnPowderedSnow = true
+
+[steadfast_spikes]
+slipperinessReduction = 1.0
+
+# A single high jump lands within normal safe distance.
+[bunny_hoppers]
+jumpStrengthBonus = 0.4
+safeFallDistanceBonus = 0.0
+fallDamageMultiplier = 0.0
+
+# A second jump settles the drop already travelled. The horseshoe protects long falls.
+[cloud_in_a_bottle]
+enabled = true
+safeFallDistanceBonus = 2.0
+fallDamageMultiplier = 1.0

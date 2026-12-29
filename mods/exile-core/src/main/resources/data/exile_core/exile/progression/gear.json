@@ -2031,11 +2031,8 @@
     },
     {
       "id": "creategoggles:goggle_armor_trim_smithing_template",
-      "act": 2,
-      "change": "recipe",
-      "skill": "engineering",
-      "level": 10,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "creategoggles:goggle_cardboard_helmet",
@@ -9081,42 +9078,42 @@
     },
     {
       "id": "immersive_armors:slime_boots",
-      "act": 0,
+      "act": 4,
       "change": "hide"
     },
     {
       "id": "immersive_armors:slime_chestplate",
-      "act": 0,
+      "act": 4,
       "change": "hide"
     },
     {
       "id": "immersive_armors:slime_helmet",
-      "act": 0,
+      "act": 4,
       "change": "hide"
     },
     {
       "id": "immersive_armors:slime_leggings",
-      "act": 0,
+      "act": 4,
       "change": "hide"
     },
     {
       "id": "immersive_armors:steampunk_boots",
-      "act": 0,
+      "act": 2,
       "change": "hide"
     },
     {
       "id": "immersive_armors:steampunk_chestplate",
-      "act": 0,
+      "act": 2,
       "change": "hide"
     },
     {
       "id": "immersive_armors:steampunk_helmet",
-      "act": 0,
+      "act": 2,
       "change": "hide"
     },
     {
       "id": "immersive_armors:steampunk_leggings",
-      "act": 0,
+      "act": 2,
       "change": "hide"
     },
     {

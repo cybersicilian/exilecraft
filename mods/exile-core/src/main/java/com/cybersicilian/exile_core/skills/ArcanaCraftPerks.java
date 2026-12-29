@@ -118,7 +118,7 @@ public final class ArcanaCraftPerks {
     }
 
     static boolean isArcanaBench(BlockState s) {
-        if (s.is(Blocks.ENCHANTING_TABLE) || s.is(Blocks.LECTERN) || s.is(Blocks.GRINDSTONE) || s.is(ArcanaPerks.MACHINES)) return true;
+        if (EnchantingPerks.arcanaBench(s) || s.is(Blocks.LECTERN) || s.is(Blocks.GRINDSTONE) || s.is(ArcanaPerks.MACHINES)) return true;
         String path = BuiltInRegistries.BLOCK.getKey(s.getBlock()).getPath();
         return path.contains("arcana") || path.contains("inscription") || path.contains("scribe") || path.contains("reson");
     }

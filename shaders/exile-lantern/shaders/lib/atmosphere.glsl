@@ -331,8 +331,18 @@ vec4 fogFor(vec3 worldDir, float dist, float worldY, DayState s, Place p) {
     vec4 fog = fogOf(DIMENSION, worldDir, dist, worldY, s, p, foundryWeight(), caveDark, exileMist);
     // The loaded edge: where no far land stands behind new chunks, they arrive inside the fog, never in clear view.
     // A cylinder round the camera, as chunks load, so looking down from a height closes nothing extra.
-    if (exileFogFar > 0.0 && isEyeInWater == 0)
-        fog.a = min(fog.a, 1.0 - smoothstep(exileFogFar * 0.85, exileFogFar, dist * length(worldDir.xz)));
+    if (isEyeInWater == 0) {
+        float horizontal = dist * length(worldDir.xz);
+        if (exileFogFar > 0.0)
+            fog.a = min(fog.a, 1.0 - smoothstep(exileFogFar * 0.85, exileFogFar, horizontal));
+#ifdef DISTANT_HORIZONS
+        // The act trims only distant land. Avoid smoothstep on coincident planes at the loaded edge.
+        if (exileActFog.y > 0.0 && horizontal > exileActFog.x) {
+            if (horizontal >= exileActFog.y) fog.a = 0.0;
+            else fog.a = min(fog.a, 1.0 - smoothstep(exileActFog.x, exileActFog.y, horizontal));
+        }
+#endif
+    }
     return fog;
 }
 

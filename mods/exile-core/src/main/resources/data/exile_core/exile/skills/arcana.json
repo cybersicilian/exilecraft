@@ -175,7 +175,7 @@
           "text": "standing near a Resonance machine restores mana",
           "level": 90,
           "needs": "",
-          "how": "Works by itself: within five blocks of a Resonance machine (an enchanting table, an inscription table, a Resonance Coil and the like) you regain 2% of your mana each second."
+          "how": "Works by itself: within five blocks of a Resonance machine (an Arcana bench, an inscription table, a Resonance Coil and the like) you regain 2% of your mana each second."
         }
       ]
     },

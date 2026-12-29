@@ -138,7 +138,7 @@ quark,quark:dark_prismarine*,Dark prismarine variants,block,3,Dark prismarine fr
 quark,quark:nether_brick_fence_gate,Nether brick fence gate,block,4,Nether bricks,exile:masonry_table,construction,22,keep,none,,
 quark,quark:blaze_lantern,Blaze lantern,block,4,Blaze rods and powder (Nether),exile:workbench,construction,22,keep,none,,Fuel 24000 ticks (Quark): fuel table owner to confirm
 quark,quark:iron_*,"Industrial palette (iron plates, ladder, pillar, chain)",block,1,Iron at the forge,exile:forge,smithing,5,keep,none,,Iron decor family
-quark,quark:rusty_iron_plate*,Rusty iron plates,block,1,Iron plates weathered with water,exile:forge,smithing,5,keep,none,,
+quark,quark:rusty_iron_plate*,Rusty iron plates,block,1,"Weather plates in water or rain, or surround a water bucket with eight plates",exile_core:crafting_stump,smithing,5,keep,none,,The working material is an iron plate. Ingots make fresh plates.
 quark,quark:grate,Grate,block,1,Iron bars at the forge,exile:forge,smithing,5,keep,none,,
 quark,quark:gold_bars,Gold bars,block,2,Gold at the forge,exile:forge,smithing,10,keep,none,,The one gold bars (Supplementaries' are off). Fortress generation off
 quark,quark:raw_copper_bricks*,Raw copper bricks,block,0,Raw copper blocks at the masonry table,exile:masonry_table,construction,1,keep,none,,Smelting the bricks straight to metal is off (Utility Recipes off): the ore chain stays the one way
@@ -306,15 +306,15 @@ supplementaries,supplementaries:flax*,Flax,item,0,Wild flax; planted on farmland
 supplementaries,supplementaries:wild_flax,Wild flax,block,0,Grows wild (worldgen kept),,,,keep,none,,
 supplementaries,supplementaries:potted_flax,Potted flax,block,0,Flax in a pot,,,,keep,none,,
 supplementaries,supplementaries:doormat,Doormat,block,0,Flax at the loom,exile:loom,tailoring,1,keep,none,,
-supplementaries,supplementaries:jar*,Jars,block,0,Glass and a wooden slab at the workbench,exile:workbench,construction,1,keep,none,,"Display and liquid surface: shows its contents in the world (cookies, fluids, caught critters)"
-supplementaries,supplementaries:jar_tinted,Tinted jar,block,2,Tinted glass (amethyst),exile:workbench,construction,10,keep,none,,
+supplementaries,supplementaries:jar*,Jars,block,0,Glass and a wooden slab at the crafting stump,exile_core:crafting_stump,construction,1,keep,none,,"The placed jar and the carried tooltip both show cookies, fluids and caught creatures."
+supplementaries,supplementaries:jar_tinted,Tinted jar,block,-,Legacy block asset,,,,hide,none,,No registered item or recipe in the pinned mod. Keep old room references.
 supplementaries,supplementaries:*_jar,Mob and soul jars,block,0,A jar with a caught critter,,,,keep,none,,
 supplementaries,supplementaries:cage*,Cage,block,1,Iron and iron bars at the forge,exile:forge,smithing,5,keep,none,,Carries small or baby animals (taming required)
-supplementaries,supplementaries:pedestal,Pedestal,block,0,Stone bricks at the masonry table,exile:masonry_table,construction,1,config,config,,Display surface. End-crystal enchanting power off (crystal_enchanting 0)
+supplementaries,supplementaries:pedestal,Pedestal,block,0,Stone bricks at the crafting stump,exile_core:crafting_stump,construction,1,config,config,,Display surface. End-crystal enchanting power off (crystal_enchanting 0)
 supplementaries,supplementaries:item_shelf,Item shelf,block,-,Cut (wave 3): one wall shelf,,,,cut,config,handcrafted:oak_shelf,Handcrafted owns furniture; its shelves hold items for Commons' counters (#26)
 supplementaries,supplementaries:book_pile*,Book piles,block,0,Books placed on the ground,,,,keep,none,,
 supplementaries,supplementaries:notice_board,Notice board,block,-,Cut: see replaced_by,,,,cut,datapack,exile_legends:notice_board,"Rule 1, #1365/#2146: one town notice board, Legends' world board of the town's asks; this one was decor only (no code read it)"
-supplementaries,supplementaries:blackboard,Blackboard,block,0,"Cobbled deepslate, a wooden slab and chalk at the carpentry bench",exile:carpentry_bench,construction,1,recipe,datapack,,"Recipe: cobbled deepslate (#c:cobblestones/deepslate) instead of blackstone, so the chalk-on-slate surface is Act 0 (#38)"
+supplementaries,supplementaries:blackboard,Blackboard,block,0,"Three cobbled deepslate, three wooden slabs and a stick of chalk for two boards",exile_core:crafting_stump,construction,1,recipe,datapack,,"Draw with a stick or the selected chalk in a box. Black erases. An empty hand edits connected boards."
 supplementaries,supplementaries:way_sign*,Way signs,block,0,Planks at the carpentry bench,exile:carpentry_bench,construction,1,keep,none,,Road signs placed by players; the random worldgen signposts are off. Candidate surface for Commons' road links (#29)
 supplementaries,supplementaries:clock_block,Clock block,block,2,A clock (gold) and planks,exile:carpentry_bench,construction,10,keep,none,,Kept as decor though it sits in the redstone section: it shows the time in the world
 supplementaries,supplementaries:wind_vane,Wind vane,block,1,Iron and iron bars,exile:forge,smithing,5,keep,none,,Kept as decor: shows the wind (Core climate could drive it)
@@ -452,7 +452,7 @@ supplementaries,enchantment:supplementaries:carousel,Carousel,enchantment,-,Off,
 supplementaries,effect:supplementaries:overencumbered,Overencumbered,effect,-,Cut with sacks,,,,cut,config,"Exile Core carry weight, if any (#16)",
 amendments,amendments:*,"Amendments blocks (wall lanterns, ceiling banners, hanging pots, skull piles, carpeted stairs, cakes, cauldrons)",block,0,"Placed from the vanilla item, no recipe of their own",,,,keep,none,,Tactile vanilla: the world shows what you put down
 amendments,amendments:skull_candle_soul*,Soul skull candles,block,4,Soul candles (Nether),,,,keep,none,,
-amendments,amendments:tool_hook,Tool hook,block,1,A tripwire hook on a wall,,,,keep,none,,Tools hang on the wall: a workshop display surface
+amendments,amendments:tool_hook,Tool hook,block,1,Sneak and use a tool on an unattached tripwire hook,,,,keep,none,,A powered or connected hook stays part of the tripwire.
 amendments,amendments:dragon_charge,Dragon charge,item,-,Cut,,,,cut,config,irons_spellbooks (ranged spells),
 amendments,amendments:dye_bottle,Dye bottle,item,0,Dyed cauldron water,,,,keep,none,,verb: a bottle of mixed dye scooped from a dyed cauldron. Crafted with a dyeable item it colours it (the amendments:dye_bottle special recipe); Dyeing in the cauldron stays
 amendments,mechanic:amendments_potion_mixing,Cauldron potion mixing,mechanic,-,Off,,,,cut,config,Exile Core alchemy cauldron maps (#63); the brewing stand meanwhile,

@@ -2,6 +2,11 @@
 # One way to give a block another block's look: FramedBlocks' shapes. Copycats+ keeps only the copycats that are
 # working Create parts (cogwheels, shaft, fluid pipe) or walk-through (ghost block), which FramedBlocks can't do.
 [features]
+	copycat_shaft = true
+	copycat_cogwheel = true
+	copycat_large_cogwheel = true
+	copycat_fluid_pipe = true
+	copycat_ghost_block = true
 	copycat_beam = false
 	copycat_block = false
 	copycat_board = false

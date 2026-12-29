@@ -296,7 +296,7 @@
       "name": "Alex's Caves Delight",
       "subsystems": {
         "dishes": {"name": "Cave cuisine from Alex's Caves", "pillar": "survive", "act": 2,
-          "role": "The underground kitchen: each dish opens with its cave (Primordial 2 to Toxic 8), so a meal tells you how deep you have been.",
+          "role": "From Primordial to Toxic, one pot takes local ingredients. Both Primordial roasts share variety credit. Cooked gloom cuts and vesper strips share the Forlorn confit.",
           "leaf": "Ends in the body.",
           "takes": [
             {"from": "alexscaves:creatures", "via": "drop", "what": "dinosaur meat, gossamer worm grubs, cave fish"},
@@ -498,7 +498,7 @@
       "name": "Miner's Delight",
       "subsystems": {
         "cave_larder": {"name": "The cave larder", "pillar": "survive", "act": 1,
-          "role": "Cooking what caves give: cave carrots (wild from Act 0), arthropods, bat wings, spider legs and silverfish eggs become soups, sandwiches and skewers at the Act 1 kitchen. Its copper pot and cups are cut for Farmer's Delight's pot and bowls.",
+          "role": "Roast wild cave carrots at a fire. Simmer arthropods and eggs in the kitchen pot or pack a cooked insect sandwich or wrap. The two breads share variety credit.",
           "leaf": "Ends in the body.",
           "takes": [
             {"from": "minecraft:mobs", "via": "drop", "what": "bat wings, spider legs, arthropods and silverfish eggs"},

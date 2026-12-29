@@ -32,7 +32,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.HitResult;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
@@ -77,7 +76,7 @@ public final class HandlerPerks {
     public static void init() {
         NeoForge.EVENT_BUS.addListener(HandlerPerks::onItemUse);
         NeoForge.EVENT_BUS.addListener(HandlerPerks::onEntityUse);
-        NeoForge.EVENT_BUS.addListener(HandlerPerks::onBlockUse);
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.HIGH, HandlerPerks::onBlockUse);
     }
 
     static boolean knife(ItemStack s) { return !s.isEmpty() && BuiltInRegistries.ITEM.getKey(s.getItem()).getPath().contains("knife"); }
@@ -185,14 +184,16 @@ public final class HandlerPerks {
         return true;
     }
 
-    /** Ring Test: an item crouch-used on an enchanting table shows how many enchantments it can still take. */
+    /** Ring Test: an offhand item at the Arcana bench shows how many enchantments it can still take. */
     private static void onBlockUse(PlayerInteractEvent.RightClickBlock e) {
         if (e.getHand() != InteractionHand.MAIN_HAND || !(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)
                 || !p.isSecondaryUseActive()) return;
-        ItemStack held = p.getMainHandItem();
+        if (!p.getMainHandItem().isEmpty()) return;
+        ItemStack held = p.getOffhandItem();
         ServerLevel level = p.serverLevel();
         BlockPos pos = e.getPos();
-        if (held.isEmpty() || !level.getBlockState(pos).is(Blocks.ENCHANTING_TABLE) || !ExileSkills.has(p, RING_TEST)) return;
+        if (held.isEmpty() || !EnchantingPerks.arcanaBench(level.getBlockState(pos)) || !ExileSkills.has(p, RING_TEST)) return;
+        EnchantingPerks.recordCatalogue(p, held);
         int room = room(level, held);
         level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 0.8f, 1.2f);
         if (room == 0) Cue.no(p, pos, Why.FULL);

@@ -1,0 +1,36 @@
+{
+  "_comment": "Act 7 installation-parts (#1145): its 17 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [
+    "exile:act5/installation_parts"
+  ],
+  "ingredients": [
+    {
+      "item": "exile_core:star_kit"
+    },
+    {
+      "item": "exile_core:echo_kit"
+    }
+  ],
+  "count": 75,
+  "time": 35,
+  "unlocks": [
+    "exile_core:installation_beam_collimator",
+    "exile_core:installation_brine_manifold",
+    "exile_core:installation_channel_backplane",
+    "exile_core:installation_crank_web",
+    "exile_core:installation_essence_cup",
+    "exile_core:installation_germination_focus",
+    "exile_core:installation_governor_rotor",
+    "exile_core:installation_indexing_carriage",
+    "exile_core:installation_induction_cradle",
+    "exile_core:installation_loss_recovery_coil",
+    "exile_core:installation_reflux_head",
+    "exile_core:installation_resistance_bank",
+    "exile_core:installation_scheduler_array",
+    "exile_core:installation_separator_spindle",
+    "exile_core:installation_sorting_optic",
+    "exile_core:installation_split_anvil",
+    "exile_core:installation_virtual_bus"
+  ],
+  "order": 717
+}

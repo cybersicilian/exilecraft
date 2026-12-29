@@ -43,13 +43,21 @@ def joined(words: list[str]) -> str:
 
 def lines(s: dict, keys: list[str]) -> tuple[str, str]:
     kind = {"butterfly": "butterfly", "moth": "moth"}.get(s["type"], "insect")
-    lore = f"A {s['rarity']} {kind} of {joined([PLACES.get(k, k) for k in keys]) or 'many places'}."
+    article = "An" if s["rarity"] == "uncommon" else "A"
+    lore = f"{article} {s['rarity']} {kind} of {joined([PLACES.get(k, k) for k in keys]) or 'many places'}."
     traits = [TRAITS.get(t, t) for t in s["traits"]]
     if traits:
         lore = lore[:-1] + "; " + ", and ".join(traits) + "."
     food = flower(s["food"])
     behaviour = f"Flies {WHEN.get(s['when'], 'by day')}" + (f" and feeds on {food}" if food else "") + \
                 ". Can be caught in a net or a jar."
+    # The displayed study page covers all forms. Keep variant hours and ranges visible.
+    if s["id"] == "peacock-pansy-dry":
+        lore = "A common butterfly of plains. Look for the dry form in savannas and the wet form in wetlands."
+    if s["id"] == "spongy":
+        behaviour = "Females fly at dusk and males fly by night. Both feed on budding orange tulips. Can be caught in a net or a jar."
+    if s["id"] == "spongymale":
+        behaviour = behaviour.replace("bud orange tulip", "budding orange tulips")
     return lore, behaviour
 
 

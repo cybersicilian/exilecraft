@@ -1,6 +1,9 @@
 package io.github.stainlessstasis.manifold.gametest;
 
 import io.github.stainlessstasis.manifold.Manifold;
+import com.mojang.serialization.JsonOps;
+import io.github.stainlessstasis.manifold.adapter.AdapterData;
+import io.github.stainlessstasis.manifold.adapter.Flow;
 import io.github.stainlessstasis.manifold.adapter.ForeignLines;
 import io.github.stainlessstasis.manifold.factory.FactoryNetwork;
 import io.github.stainlessstasis.manifold.factory_component.Payload;
@@ -68,6 +71,29 @@ public final class AdapterGameTests {
     private static final BlockPos INPUT = new BlockPos(3, 2, 2), OUTPUT = new BlockPos(3, 0, 2);
 
     private AdapterGameTests() {}
+
+    /** The raw input is gone after the first step. Only the two saved fractions can finish this item. */
+    @GameTest(template = "empty_5x6x5", batch = "manifold_adapters")
+    public static void partialProductionSurvivesSave(GameTestHelper helper) {
+        GlobalPos pos = GlobalPos.of(helper.getLevel().dimension(), helper.absolutePos(INPUT));
+        Container store = new Container(2);
+        store.put(DIRT, 1);
+        ForeignLines first = new ForeignLines(p -> store, () -> {}, () -> {});
+        first.restore(new AdapterData(List.of(new AdapterData.Edge(pos, List.of(
+                new AdapterData.Rate(Flow.Kind.ITEM, DIRT, false, 1.0 / 16),
+                new AdapterData.Rate(Flow.Kind.ITEM, MUD, true, 1.0 / 16)))), List.of(), List.of()));
+        first.lines(4).iterator().next().step(5, 5);
+        helper.assertTrue(store.isEmpty(), "the first five ticks should consume one input and finish nothing");
+        var json = AdapterData.CODEC.encodeStart(JsonOps.INSTANCE, first.save()).getOrThrow();
+        ForeignLines restored = new ForeignLines(p -> store, () -> {}, () -> {});
+        restored.restore(AdapterData.CODEC.parse(JsonOps.INSTANCE, json).getOrThrow());
+        var line = restored.lines(4).iterator().next();
+        line.step(16, 11);
+        helper.assertTrue(store.countOf(MUD) == 1, "lost partially made item on reload");
+        line.step(32, 16);
+        helper.assertTrue(store.countOf(MUD) == 1, "reused a spent input");
+        helper.succeed();
+    }
 
     // Its own batch, so no other test's edges sit within the line radius while it runs.
     @GameTest(template = "empty_5x6x5", batch = "manifold_adapters", timeoutTicks = 3_000)

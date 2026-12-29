@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.compat.punchy;
 
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.anim.client.WorkPose;
+import com.cybersicilian.exile_core.technique.client.TechniqueClient;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 import java.util.ArrayList;
@@ -41,10 +42,11 @@ final class MovesYield {
                 ExileCore.LOGGER.warn("Punchy! Moves' AnimationIntent has another shape: work beats add to Moves' pose");
                 return;
             }
-            Function<Object, Object> reader = p -> p instanceof Entity e && WorkPose.playing(e) ? special : none;
+            Function<Object, Object> reader = p -> p instanceof Entity e
+                    && (WorkPose.playing(e) || TechniqueClient.playing(e)) ? special : none;
             Object handle = register.invoke(null, reader);
             registration = handle instanceof AutoCloseable c ? c : () -> {};
-            ExileCore.LOGGER.info("Punchy! Moves yields to work beats (AnimationIntent)");
+            ExileCore.LOGGER.info("Punchy! Moves yields to work beats and techniques (AnimationIntent)");
         } catch (ReflectiveOperationException | LinkageError | RuntimeException e) {
             ExileCore.LOGGER.warn("Punchy! Moves' AnimationIntent refused us: work beats add to Moves' pose", e);
         }

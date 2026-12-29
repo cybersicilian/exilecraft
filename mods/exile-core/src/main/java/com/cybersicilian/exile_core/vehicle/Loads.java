@@ -1,5 +1,9 @@
 package com.cybersicilian.exile_core.vehicle;
 
+import com.cybersicilian.exile_core.holder.HolderItem;
+import com.cybersicilian.exile_core.holder.HolderLines;
+import com.cybersicilian.exile_core.storage.PackedContents;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
@@ -7,6 +11,8 @@ import net.minecraft.world.Container;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.BundleContents;
+import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.level.block.SoundType;
 
 /**
@@ -36,6 +42,26 @@ public final class Loads {
     /** The weight of one of this item. */
     public static float each(ItemStack stack) {
         if (stack.isEmpty()) return 0.0F;
+        // Read only synced data. Querying external inventories here can disagree with the client menu.
+        float weight = shell(stack);
+        if (HolderItem.is(stack)) {
+            for (HolderLines.Line line : HolderItem.lines(stack).lines()) {
+                weight += each(line.item()) * line.count();
+            }
+            return weight;
+        }
+        ItemContainerContents contents = PackedContents.parcel(stack);
+        if (contents == null) contents = stack.get(DataComponents.CONTAINER);
+        if (contents != null) {
+            for (ItemStack item : contents.nonEmptyItems()) weight += of(item);
+        } else {
+            BundleContents bundle = stack.get(DataComponents.BUNDLE_CONTENTS);
+            if (bundle != null) for (ItemStack item : bundle.items()) weight += of(item);
+        }
+        return weight;
+    }
+
+    private static float shell(ItemStack stack) {
         if (!(stack.getItem() instanceof BlockItem block)) return stack.is(HEAVY) ? HEAVY_ITEM : ITEM;
         if (stack.is(HEAVY)) return METAL;
         if (stack.is(LIGHT)) return WOOD;

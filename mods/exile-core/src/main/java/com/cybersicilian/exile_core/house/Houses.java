@@ -30,6 +30,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
+import com.cybersicilian.exile_core.event.NicheActs;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
@@ -197,6 +198,7 @@ public final class Houses {
      * else's bed or building ({@link OthersBeds}) makes no home, and leaves the one they have alone.
      */
     public static void claim(ServerPlayer player, ServerLevel level, BlockPos bed) {
+        if (level.getBlockState(bed).is(NicheActs.BEDROLLS)) return;
         HouseData data = HouseData.get(player.server);
         HouseData.House old = data.of(Characters.id(player));
         boolean same = old != null && bed.equals(old.bed) && level.dimension().location().toString().equals(old.dimension);
@@ -357,6 +359,7 @@ public final class Houses {
 
     /** Whether the bed is the one some player's home is claimed by, or rented (townsfolk leave it alone). */
     public static boolean isHomeBed(ServerLevel level, BlockPos bed) {
+        if (level.getBlockState(bed).is(NicheActs.BEDROLLS)) return false;
         if (Leases.rented(level, bed)) return true;
         String dim = level.dimension().location().toString();
         return HouseData.get(level.getServer()).all().stream()

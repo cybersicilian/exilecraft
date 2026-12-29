@@ -57,6 +57,11 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
     private static final String CELESTECH = "com.cybersicilian.exile_core.mixin.compat.celestech.";
     private static final String ARS = "com.cybersicilian.exile_core.mixin.compat.ars.";
     private static final String PARAGLIDER = "com.cybersicilian.exile_core.mixin.compat.paraglider.";
+    private static final String INCUBATION = "com.cybersicilian.exile_core.mixin.compat.incubation.";
+    private static final String FARM_CHARM = "com.cybersicilian.exile_core.mixin.compat.farm_and_charm.";
+    private static final String BURNT = "com.cybersicilian.exile_core.mixin.compat.burnt.";
+    private static final String TANKS = "com.cybersicilian.exile_core.mixin.compat.betterfishtanks.";
+    private static final String BREWERY = "com.cybersicilian.exile_core.mixin.compat.brewery.";
     private static final String CIF = "com.cybersicilian.exile_core.mixin.compat.cif.";
     private static final String CREATE = "com.cybersicilian.exile_core.mixin.compat.create.";
     private static final String IRONS = "com.cybersicilian.exile_core.mixin.compat.irons.";
@@ -100,8 +105,23 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
 
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
+        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.harvest.ReplantMixin"))
+            return loaded("rightclickharvest", "4.7.2+1.21.1");
+        if (mixinClassName.equals(JEI + "EnchantmentExamplesMixin")) return loaded("uei", "1.6.0") && loaded("jei");
+        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.focus.AmbienceMixin"))
+            return loaded("ambientsounds", "6.3.11");
+        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.focus.WeatherMixin"))
+            return loaded("particlerain", "4.0.4");
+        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.focus.OrbTrailMixin"))
+            return loaded("perception", "0.2.1");
+        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.inventory.RefillSlotMixin"))
+            return loaded("stackrefill", "6.2");
+        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.inventory.MouseSlotMixin"))
+            return loaded("mousetweaks", "2.26.1");
         if (LIGHT_SECTIONS.equals(mixinClassName))
             return frameOption("lightSections") && loaded("sable", "2.0.6") && loaded("flywheel", "1.0.6");
+        if (mixinClassName.startsWith("com.cybersicilian.exile_core.mixin.compat.doubledoors."))
+            return loaded("doubledoors");
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.sable.SharedPhysicsMixin"))
             return optimize("sableProperties", true) && loaded("sable", "2.0.6");
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.voltaic.VoltaicTurnsMixin"))
@@ -187,8 +207,17 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.equals(CELESTECH + "CompactVertexMixin"))
             return optimize("vertex", true) && loaded("celestech", "0.601.2");
         if (mixinClassName.startsWith(CELESTECH)) return loaded("celestech");
+        if (mixinClassName.equals(ARS + "BurnerInputMixin"))
+            return loaded("ars_nouveau") && loaded("createarscompact", "1.20.6");
         if (mixinClassName.startsWith(ARS)) return loaded("ars_nouveau");
         if (mixinClassName.startsWith(PARAGLIDER)) return loaded("paraglider");
+        if (mixinClassName.startsWith("com.cybersicilian.exile_core.mixin.compat.hybrid_birds."))
+            return loaded("hybrid_birds", "1.3.4");
+        if (mixinClassName.startsWith(INCUBATION)) return loaded("incubation", "5.0.2");
+        if (mixinClassName.startsWith(FARM_CHARM)) return loaded("farm_and_charm", "1.1.30");
+        if (mixinClassName.startsWith(BURNT)) return loaded("burnt", "1.10.5.4");
+        if (mixinClassName.startsWith(TANKS)) return loaded("betterfishtanks", "1.4.2");
+        if (mixinClassName.startsWith(BREWERY)) return loaded("brewery") && loaded("brewinandchewin");
         if (mixinClassName.startsWith(CIF)) return loaded("create_integrated_farming");
         if (mixinClassName.startsWith(CREATE)) return loaded("create");
         if (mixinClassName.startsWith(IRONS)) return loaded("irons_spellbooks");
@@ -270,6 +299,8 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
             return optimize("streamLongSounds", false) && loaded("neoforge", "21.1.267");
         if (mixinClassName.equals(SODIUM + "SpareArenaAccess") || mixinClassName.equals(SODIUM + "SpareArenaMixin"))
             return compactOption("spareBuffers") && loaded("sodium", "0.8.13+mc1.21.1");
+        if (mixinClassName.equals(SODIUM + "SurveyOverlayMixin"))
+            return loaded("sodium_extra", "0.9.5+mc1.21.1");
         if (mixinClassName.startsWith(SODIUM)) return loaded("sodium");
         if (mixinClassName.startsWith(FLYWHEEL)) return loaded("flywheel");
         if (mixinClassName.equals(SPECIES + "CompactModelPrefixMixin"))
@@ -303,6 +334,8 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.startsWith(APOTHEOSIS)) return loaded("apotheosis");
         if (mixinClassName.startsWith(IE)) return loaded("immersiveengineering");
         if (mixinClassName.startsWith(TFMG)) return loaded("tfmg");
+        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.advanced.DuskLampMixin"))
+            return loaded("light_bulb_addon_create_crafts_and__addions");
         if (mixinClassName.startsWith(SERENE_SEASONS)) return loaded("sereneseasons");
         if (mixinClassName.startsWith(DYNAMIC_TREES)) {   // the season provider needs Serene Seasons too; rooty soil (#2501) only DT
             return loaded("dynamictrees") && (mixinClassName.endsWith(".RootySoilNutrientsMixin") || loaded("sereneseasons"));
@@ -355,10 +388,22 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
             return optimize("fallbackText", true) && loaded("superbwarfare", "0.8.9.2");
         if (mixinClassName.equals(CARRY_ON + "CompactRegistryNamesMixin"))
             return optimize("registryNames", true) && loaded("carryon", "2.2.6");
+        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.skinlayers.PaintedSkinMixin"))
+            return loaded("skinlayers3d", "1.11.4");
         if (mixinClassName.equals(PUNCHY + "CompactTuningMixin"))
             return optimize("punchy", true) && loaded("punchy", "3.2c");
         if (mixinClassName.startsWith(PUNCHY)) return loaded("punchy");
+        if (mixinClassName.endsWith(".bedspreads.BedspreadCountMixin"))
+            return loaded("bedspreads", "7.0.0+1.21.1");
+        if (mixinClassName.equals(SUPPLEMENTARIES + "BlackboardChalkMixin"))
+            return loaded("supplementaries", "1.21.1-4.1.4") && loaded("chalk", "2.0.4");
         if (mixinClassName.startsWith(SUPPLEMENTARIES)) return loaded("supplementaries");
+        if (mixinClassName.startsWith("com.cybersicilian.exile_core.mixin.compat.vampirism."))
+            return loaded("vampirism", "1.10.13");
+        if (mixinClassName.startsWith("com.cybersicilian.exile_core.mixin.compat.createaddition."))
+            return loaded("createaddition", "1.7.2");
+        if (mixinClassName.startsWith("com.cybersicilian.exile_core.mixin.compat.superbwarfare.Relay"))
+            return loaded("superbwarfare", "0.8.9.2");
         if (mixinClassName.startsWith(WEREWOLVES)) return loaded("werewolves");
         return true;
     }

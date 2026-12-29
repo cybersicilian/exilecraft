@@ -1,0 +1,18 @@
+{
+  "cast": {
+    "tag": "tconstruct:casts/multi_use/gear"
+  },
+  "cooling_time": 100,
+  "fluid": {
+    "amount": 360,
+    "tag": "c:molten_copper"
+  },
+  "neoforge:conditions": [
+    {
+      "tag": "c:gears/copper",
+      "type": "mantle:tag_filled"
+    }
+  ],
+  "result": "exile_core:copper_gear",
+  "type": "tconstruct:casting_table"
+}

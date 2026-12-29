@@ -36,14 +36,14 @@
     "oritech:foundry_block",
     "oritech:fragment_forge_block",
     "oritech:laser_arm_block",
-    "oritech:laser_mirror",
     "oritech:machine_core_1",
     "oritech:machine_core_2",
     "oritech:machine_core_3",
     "oritech:powered_furnace_block",
     "oritech:pulverizer_block",
     "oritech:pump_block",
+    "oritech:quarry_addon",
     "oritech:refinery_block"
   ],
-  "order": 717
+  "order": 718
 }

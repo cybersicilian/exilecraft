@@ -1,3 +1,5 @@
-# Exilecraft (create-core): only the keys the pack changes.
-# Robo bees are local delivery (a workshop or a town); long-range delivery is trains (the one-mod audit).
+# Load packages at a port so the range check runs before dispatch.
 beeMaxDistance = 256
+beeSpeed = 6
+portToPort = true
+allowRoboBeeSpawnPackageTransport = false

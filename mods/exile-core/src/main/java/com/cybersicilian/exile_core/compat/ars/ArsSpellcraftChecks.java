@@ -63,13 +63,22 @@ public final class ArsSpellcraftChecks {
         int cost = r.getExpendedCost();
         expectTrue(cost > 0, "a bolt of harm costs something");
         r.expendMana();
+        expect(max - cost, body.mana(p), "another school sees the Ars cost immediately");
         ArsSpellcraft.mirror(p);
         expect(max - cost, body.mana(p), "the bar after Ars spent " + cost);
         expect(max - cost, cap.getCurrentMana(), "Ars' pool after the next mirror");
 
+        PlayerCaster caster = new PlayerCaster(p);
         body.addMana(p, -max);
-        ArsSpellcraft.mirror(p);
+        expectTrue(!caster.enoughMana(1), "Ars reused a balance spent by another school");
         expect(0, cap.getCurrentMana(), "Ars' pool when the bar is empty");
+        body.addMana(p, 1);
+        expectTrue(caster.enoughMana(1), "a real refill was invisible until the next tick");
+        caster.expendMana(1);
+        expect(0, body.mana(p), "the body still had the last point");
+        body.addMana(p, 1);
+        ArsSpellcraft.mirror(p);
+        expect(1, body.mana(p), "the end of the tick charged the same cast twice");
         h.succeed();
     }
 

@@ -1,0 +1,25 @@
+{
+  "_comment": "Act 3 machine-internals (#1145): its 6 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [
+    "exile:act2/machine_internals"
+  ],
+  "ingredients": [
+    {
+      "item": "exile_core:gearwork_kit"
+    },
+    {
+      "item": "exile_core:shardglass_kit"
+    }
+  ],
+  "count": 32,
+  "time": 15,
+  "unlocks": [
+    "exile_core:lehr_damper",
+    "exile_core:milk_manifold",
+    "exile_core:pulp_cam",
+    "exile_core:tuned_lehr_damper",
+    "exile_core:tuned_milk_manifold",
+    "exile_core:tuned_pulp_cam"
+  ],
+  "order": 320
+}

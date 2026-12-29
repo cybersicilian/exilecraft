@@ -6,6 +6,7 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.mojang.authlib.GameProfile;
 import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -18,6 +19,13 @@ import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.item.BannerItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.BannerDuplicateRecipe;
+import net.minecraft.world.item.crafting.CraftingBookCategory;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.WallBannerBlock;
+import net.minecraft.world.level.block.entity.BannerBlockEntity;
 import net.minecraft.world.level.block.entity.BannerPatternLayers;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
@@ -35,6 +43,117 @@ public final class HuntTrophyGameTest {
             new GameProfile(java.util.UUID.fromString("4a7e0000-0000-4000-8000-000000000299"), "hunt_trophy_test");
 
     private HuntTrophyGameTest() {}
+
+    private static ItemStack scored(GameTestHelper helper) {
+        var stack = HuntBanners.banner(helper.getLevel().registryAccess(), EntityType.SPIDER);
+        stack.set(HuntTrophies.TROPHY.get(), SPIDER);
+        stack.set(HuntTrophies.TROPHY_SCORE.get(), 42);
+        return stack;
+    }
+
+    @GameTest(template = "empty")
+    public static void copyOnlyTheDesign(GameTestHelper helper) {
+        var original = scored(helper);
+        var blank = new ItemStack(original.getItem());
+        var input = CraftingInput.of(2, 1, List.of(original, blank));
+        var recipe = new BannerDuplicateRecipe(CraftingBookCategory.MISC);
+        helper.assertTrue(recipe.matches(input, helper.getLevel()), "Hunt pattern cannot be copied");
+        var replica = recipe.assemble(input, helper.getLevel().registryAccess());
+        var kept = recipe.getRemainingItems(input).getFirst();
+        helper.assertTrue(ItemStack.matches(kept, original) && HuntTrophies.score(kept) == 42,
+                "The original lost its score");
+        helper.assertTrue(!replica.isEmpty() && replica.get(DataComponents.BANNER_PATTERNS)
+                .equals(original.get(DataComponents.BANNER_PATTERNS)) && HuntTrophies.species(replica).isEmpty()
+                && HuntTrophies.score(replica) == 0 && !replica.has(DataComponents.ITEM_NAME), "Copied a hunt deed");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void bedspreadSpendsOneBanner(GameTestHelper helper) {
+        if (!net.neoforged.fml.ModList.get().isLoaded("bedspreads")) {
+            helper.succeed();
+            return;
+        }
+        var level = helper.getLevel();
+        var banner = scored(helper);
+        var bed = new ItemStack(Items.RED_BED);
+        var pile = banner.copyWithCount(3);
+        var add = CraftingInput.of(2, 1, List.of(bed, pile));
+        var recipes = level.getRecipeManager();
+        var spread = recipes.getRecipeFor(RecipeType.CRAFTING, add, level).orElseThrow().value()
+                .assemble(add, level.registryAccess());
+        helper.assertTrue(pile.getCount() == 3 && BuiltInRegistries.ITEM.getKey(spread.getItem()).toString()
+                .equals("bedspreads:decorated_bed"), "Expected a decorated bed without mutating the inputs");
+        var nested = CraftingInput.of(2, 1, List.of(spread, banner));
+        helper.assertTrue(recipes.getRecipeFor(RecipeType.CRAFTING, nested, level).isEmpty(),
+                "A second banner buried the first one");
+        var remove = CraftingInput.of(1, 1, List.of(spread));
+        var recipe = recipes.getRecipeFor(RecipeType.CRAFTING, remove, level).orElseThrow().value();
+        helper.assertTrue(ItemStack.matches(banner, recipe.assemble(remove, level.registryAccess()))
+                && ItemStack.matches(bed, recipe.getRemainingItems(remove).getFirst()), "Bedspread return changed");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void twoPartDisplaysCountOnce(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var grid = new com.cybersicilian.exile_core.world.LevelBlockGrid(level);
+        var lower = helper.absolutePos(new BlockPos(1, 1, 1));
+        for (String id : List.of("bedspreads:decorated_bed", "mannequins:mannequin", "mannequins:statue")) {
+            var block = BuiltInRegistries.BLOCK.getOptional(ResourceLocation.parse(id)).orElse(null);
+            if (block == null) continue;
+            var state = block.defaultBlockState();
+            var bedPart = net.minecraft.world.level.block.state.properties.BlockStateProperties.BED_PART;
+            var half = net.minecraft.world.level.block.state.properties.BlockStateProperties.DOUBLE_BLOCK_HALF;
+            boolean bed = id.startsWith("bedspreads:");
+            var other = bed ? lower.relative(state.getValue(net.minecraft.world.level.block.BedBlock.FACING).getOpposite())
+                    : lower.above();
+            var head = bed ? state.setValue(bedPart, net.minecraft.world.level.block.state.properties.BedPart.HEAD)
+                    : state.setValue(half, net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER);
+            var tail = bed ? state.setValue(bedPart, net.minecraft.world.level.block.state.properties.BedPart.FOOT)
+                    : state.setValue(half, net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER);
+            level.setBlock(lower, head, 18);
+            level.setBlock(other, tail, 18);
+            var role = grid.furniture(lower.getX(), lower.getY(), lower.getZ());
+            helper.assertTrue(role != null && role.category().equals(bed ? "bed" : "armor_stand")
+                    && grid.furniture(other.getX(), other.getY(), other.getZ()) == null, "Wrong room score for " + id);
+            level.setBlock(other, Blocks.AIR.defaultBlockState(), 18);
+            level.setBlock(lower, Blocks.AIR.defaultBlockState(), 18);
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void flagLeavesLooseItemsAlone(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var pole = helper.absolutePos(new BlockPos(1, 1, 1));
+        var at = pole.south();
+        var state = Blocks.WHITE_WALL_BANNER.defaultBlockState()
+                .setValue(WallBannerBlock.FACING, net.minecraft.core.Direction.SOUTH);
+        var tag = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BLOCK,
+                ResourceLocation.parse("bannerflags:wall_banners"));
+        if (!state.is(tag)) {
+            helper.succeed();
+            return;
+        }
+        level.setBlockAndUpdate(pole, Blocks.OAK_FENCE.defaultBlockState());
+        level.setBlockAndUpdate(at, state);
+        var source = (BannerBlockEntity) level.getBlockEntity(at);
+        source.applyComponentsFromItemStack(scored(helper));
+        var expected = source.getItem();
+        var neighbour = new ItemEntity(level, at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 0.5,
+                new ItemStack(Items.DIAMOND, 3));
+        level.addFreshEntity(neighbour);
+        helper.assertTrue(FlyingBanners.fly(level, source) && !FlyingBanners.fly(level, source), "Flag conversion count");
+        var faces = level.getEntitiesOfClass(net.minecraft.world.entity.Display.ItemDisplay.class, new AABB(pole));
+        helper.assertTrue(faces.size() == 2 && faces.stream().filter(f -> f.getTags().contains("BF_Flag1")).count() == 1
+                && faces.stream().allMatch(f -> ItemStack.matches(expected, f.getSlot(0).get()))
+                && HuntTrophies.score(expected) == 42 && neighbour.isAlive() && neighbour.getItem().getCount() == 3,
+                "Flag altered the trophy or took a nearby drop");
+        faces.forEach(net.minecraft.world.entity.Entity::discard);
+        neighbour.discard();
+        helper.succeed();
+    }
 
     @GameTest(template = "empty")
     public static void fiftiethKillDropsTheTrophy(GameTestHelper helper) {

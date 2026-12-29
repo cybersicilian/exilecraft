@@ -42,7 +42,7 @@ public final class Seasons {
         com.cybersicilian.exile_core.calendar.WorldCalendar.installSource(Seasons::dayOfYear);
         LocalSky.installDayOfYear(Seasons::yearClock);
         com.cybersicilian.exile_core.calendar.WorldCalendar.installSkip(Seasons::skip);   // the sim database's catch-up (#2364)
-        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(Seasons::onHarvest);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, Seasons::onHarvest);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(Seasons::onWildGrow);
         com.cybersicilian.exile_core.food.WildHarvest.installSeasons(Seasons::seasonTag);   // wild patches' harvest (#2390)
     }
@@ -82,7 +82,14 @@ public final class Seasons {
         if (e.isCanceled() || !(e.getPlayer() instanceof ServerPlayer player) || !(e.getLevel() instanceof Level level)) return;
         BlockState state = e.getState();
         if (!(state.getBlock() instanceof CropBlock crop) || !crop.isMaxAge(state)) return;
-        if (state.is(seasonTag(level, e.getPos()))) ExileHints.fire(player, "exile_core:in_season", BuiltInRegistries.BLOCK.getKey(crop).toString());
+        BlockPos pos = e.getPos().immutable();
+        if (!state.is(seasonTag(level, pos))) return;
+        // RightClickHarvest also posts a break before its place check. Only a changed crop earns the hint.
+        var server = player.server;
+        server.tell(new net.minecraft.server.TickTask(server.getTickCount(), () -> {
+            if (!player.isRemoved() && level.getBlockState(pos) != state)
+                ExileHints.fire(player, "exile_core:in_season", BuiltInRegistries.BLOCK.getKey(crop).toString());
+        }));
     }
 
     private static TagKey<Block> crops(String season) {

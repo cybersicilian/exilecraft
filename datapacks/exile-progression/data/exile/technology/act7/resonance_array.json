@@ -4,8 +4,11 @@
     "exile:act7/create_core",
     "exile:act7/create_power",
     "exile:act7/factory_sim",
+    "exile:act7/installation_parts",
     "exile:act7/late_tech",
+    "exile:act7/machine_internals",
     "exile:act7/storage",
+    "exile:act7/working_parts",
     "exile:act7/workshop"
   ],
   "ingredients": [

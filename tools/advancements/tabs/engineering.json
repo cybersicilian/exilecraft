@@ -52,7 +52,7 @@
       ],
       "icon": "create_connected:shear_pin",
       "title": "Shear pin",
-      "description": "Make a Shear Pin. Fit it to a machine’s shaft to protect the machine if the load gets too high.",
+      "description": "Cut a Shaft on a Mechanical Saw to make a Shear Pin. It breaks under overload to disconnect the line.",
       "criteria": [
         {
           "kind": "have",
@@ -100,7 +100,7 @@
       ],
       "icon": "create_connected:freewheel_clutch",
       "title": "Freewheel",
-      "description": "Make a Freewheel Clutch. It turns a shaft in one direction and lets the machine coast when the drive stops.",
+      "description": "Make a Freewheel Clutch. It transmits rotation in one direction and disconnects when the drive reverses.",
       "criteria": [
         {
           "kind": "have",

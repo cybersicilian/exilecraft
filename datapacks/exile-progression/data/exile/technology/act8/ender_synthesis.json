@@ -3,8 +3,11 @@
   "prerequisites": [
     "exile:act8/depths",
     "exile:act8/endgame",
+    "exile:act8/installation_parts",
     "exile:act8/late_tech",
+    "exile:act8/machine_internals",
     "exile:act8/vehicles",
+    "exile:act8/working_parts",
     "exile:act8/workshop"
   ],
   "ingredients": [

@@ -496,8 +496,8 @@ storage is beeswax's. Options: (a) amber stays as the Aether's wax, a second sou
   - (b) Diamond tips the bits before Act 9 and carbide the ones after: the same part by act, which is the collision.
 - Recommend (a).
 - **Applied (default, 2026-12-01, #1386), in part:** (a) in both tables. The Enderic Laser's quarry addon gave up its
-  diamond for a laser mirror: a laser quarry has no bit, and a motor sweeping a mirror is what aims it (Act 7,
-  unchanged). **Not moved:** Oritech's Bedrock Extractor (`oritech:deep_drill_block`, Act 8) still ends in a diamond.
+  diamond for a motor-driven mirror. In Oritech 1.2.14, aim the beam with silver and lead glass inside the addon.
+  A build with the Laser Mirror uses the assembled part. Both routes open in Act 7. **Not moved:** Oritech's Bedrock Extractor (`oritech:deep_drill_block`, Act 8) still ends in a diamond.
   Tungsten is Act 9 (hangar loot), so a carbide bit takes the extractor and its bedrock nodes from Act 8 to Act 9,
   after Ore Excavation's endless veins. That is a pacing call, left to Ian: a tungsten bit at Act 9, or a diamond
   on the one bit that comes before carbide.

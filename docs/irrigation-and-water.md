@@ -30,9 +30,14 @@ Frontier ring):
   climate band (millet, sorghum, chickpea, grapes, olives, agave, cactus fruit, yucca: `CropBands.droughtHardy`), or
   tagged `#exile_core:crops/dry` (the sky crops), which grow at full speed.
 - A crop on watered farmland grows at full speed, and each growth stage draws its water from whatever waters it.
+  A fast-growing line pays for both stages when it grows twice. Rain that brings the field out of the dry band stops the draw.
   First draft: 25 mB per stage, 1.5 times that when the place is hot.
 - A still water block within 4 (vanilla hydration) waters a field too, but in a dry place it holds one bucket and
   the field drinks it down; then it is gone. Pouring one bucket in a hole no longer waters a field forever.
+
+Rain raises outdoor humidity by 0.2. Watered soil lets a crop use the next wetter band too.
+For example, a damp-band crop on a watered plot can reach its full climate rate without another
+growth roll in rain. Only saplings, sugar cane and bamboo keep the extra rain roll.
 
 In moderate and wet places nothing changes: rain does the watering and nothing is drawn. This is the dry slice of the
 crop rainfall gate (#21). The full per-crop climate table landed 2026-12-11 (`exile/crop_bands/crops.json`): a crop

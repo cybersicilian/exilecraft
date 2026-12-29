@@ -1,8 +1,11 @@
-# Exilecraft (create-core): only the keys the pack changes.
+# Exilecraft (create-core): keep distinct safety parts and one horizontal tank.
 [feature_categories]
-	# Copycats are Create's own panel and step plus Copycats+ (decor family); Create: Connected's set duplicates
-	# them, and its migration options carry any placed ones over to Copycats+.
+	# FramedBlocks supplies cladding. Leave migration of placed copycats enabled.
 	copycats = false
 [features]
+	fluid_vessel = true
+	shear_pin = true
+	overstress_clutch = true
+	freewheel_clutch = true
 	# Create Encased makes the brass gearbox (one per casing); Connected's is the same block.
 	brass_gearbox = false

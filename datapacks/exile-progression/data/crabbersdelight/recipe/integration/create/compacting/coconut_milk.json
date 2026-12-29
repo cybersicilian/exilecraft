@@ -1,0 +1,27 @@
+{
+  "ingredients": [
+    {
+      "tag": "c:fruits/coconut"
+    },
+    {
+      "tag": "c:fruits/coconut"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "modid": "create",
+      "type": "neoforge:mod_loaded"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "crabbersdelight"
+    }
+  ],
+  "results": [
+    {
+      "amount": 500,
+      "id": "crabbersdelight:coconut_milk"
+    }
+  ],
+  "type": "create:compacting"
+}

@@ -2,6 +2,8 @@ package com.cybersicilian.exile_core.house;
 
 import com.cybersicilian.exile.rules.Rest;
 import com.cybersicilian.exile_core.alchemy.AlchemyEffects;
+import com.cybersicilian.exile_core.body.BodyTemperature;
+import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.character.BoonVerbs;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.data.ExileXp;
@@ -27,6 +29,7 @@ public final class Sleep {
     private Sleep() {}
 
     public static void init() {
+        BodyTemperature.layerSource(Sleep::beddingLayers);
         NeoForge.EVENT_BUS.addListener(Sleep::onWake);
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e) -> {
             if (e.getEntity() instanceof ServerPlayer p) {
@@ -62,7 +65,14 @@ public final class Sleep {
         if (ExileXp.of(player).restOn(today(player))) Ledger.syncHud(player, false);
     }
 
-    static boolean sleptAtHome(ServerPlayer player, BlockPos at) {
+    static int beddingLayers(ServerPlayer player) {
+        return player.getSleepingPos().filter(pos -> player.level().getBlockState(pos).is(NicheActs.BEDROLLS))
+                .isPresent() ? 1 : 0;
+    }
+
+    /** Housemates share an ordinary bed. A bedroll beside a claimed bed is still field bedding. */
+    public static boolean sleptAtHome(ServerPlayer player, BlockPos at) {
+        if (player.level().getBlockState(at).is(NicheActs.BEDROLLS)) return false;
         HouseData data = HouseData.get(player.server);
         String dim = player.level().dimension().location().toString();
         HouseData.House h = data.of(Characters.id(player));

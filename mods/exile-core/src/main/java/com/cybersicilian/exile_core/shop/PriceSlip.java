@@ -68,6 +68,7 @@ public record PriceSlip(String town, long day, List<Price> prices) {
 
     public static void init(IEventBus modBus) {
         COMPONENTS.register(modBus);
+        CarriedPrices.init(modBus);
         if (FMLEnvironment.dist == Dist.CLIENT) NeoForge.EVENT_BUS.addListener(PriceSlip::tooltip);
     }
 
@@ -81,12 +82,22 @@ public record PriceSlip(String town, long day, List<Price> prices) {
 
     /** The slips {@code p} has with them, in their pack and the packs and boxes in it. */
     public static List<PriceSlip> carried(Player p) {
+        if (p.level().isClientSide) return CarriedPrices.client(p);
         List<PriceSlip> out = new ArrayList<>();
         for (ItemStack s : Carried.pack(p)) {
             PriceSlip slip = s.get(SLIP.get());
             if (slip != null) out.add(slip);
         }
-        return out;
+        return newest(out);
+    }
+
+    /** One sheet per town, newest first. Sharp Eye and Plan use the same ordering. */
+    static List<PriceSlip> newest(List<PriceSlip> sheets) {
+        java.util.Map<String, PriceSlip> latest = new java.util.LinkedHashMap<>();
+        for (PriceSlip sheet : sheets) {
+            latest.merge(sheet.town(), sheet, (a, b) -> a.day() >= b.day() ? a : b);
+        }
+        return latest.values().stream().sorted(java.util.Comparator.comparingLong(PriceSlip::day).reversed()).toList();
     }
 
     /** How many days old this news is in {@code level}. */

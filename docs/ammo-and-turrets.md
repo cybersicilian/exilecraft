@@ -41,10 +41,11 @@ place you point at, or the nearest that takes it.
 with them full, it hands you the stack you point at. Exile-rules `AmmoRefill` decides
 what moves: a slot holding ammo takes more of the same; an empty slot takes the ammo the rack holds most of.
 
-**Wireless resupply (Act 7, #543).** With an AE2 wireless terminal carried or worn, linked to a network whose
-powered access point reaches you, an empty ammo slot refills from that network every two seconds, by the same pick
-(the ammo of its kind the network holds most of). Slots still holding ammo are left alone. Each round costs the
-terminal 0.5 AE and the network its extraction power (`compat/ae2/WirelessResupply`).
+**Wireless resupply (Act 9, #543).** Wear a linked terminal in the accessory pool. The first terminal in slot order
+checks every two seconds for empty ammo slots. Each takes the ammunition of its kind the network holds most of.
+A partial stack stays as it is. Stay within a powered access point’s range in the same dimension, even with a
+quantum card. The terminal needs 0.5 AE for each round in the planned stack. Only delivered rounds draw that charge.
+The network pays extraction power. A flat or disconnected terminal leaves spares alone (`compat/ae2/WirelessResupply`).
 
 ## Charge cells: ammunition from the grid (#1173)
 

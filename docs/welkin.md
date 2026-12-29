@@ -353,7 +353,7 @@ only the storms already about drift under the sea. Under vanilla weather (no eng
 ## The Aether's portal
 
 The Aether's own code lights a portal only in its *return dimension* or in the Aether itself. The pack sets the return
-dimension to the Welkin (`pack/config/aether-server.toml`, `[Modpack] portal_return_dimension_ID`), so:
+dimension to the Welkin (`pack/config/aether-server.toml`, `[Modpack] Sets portal return dimension`), so:
 
 - An Aether portal lights only above the clouds. Build it on a summit, on a tower, on an airship's deck, anywhere in
   the Welkin.

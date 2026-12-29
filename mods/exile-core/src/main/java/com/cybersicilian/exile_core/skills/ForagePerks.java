@@ -1,5 +1,10 @@
 package com.cybersicilian.exile_core.skills;
 
+import com.cybersicilian.exile.rules.bestiary.BestiaryEntry;
+import com.cybersicilian.exile_core.bestiary.Bestiary;
+import com.cybersicilian.exile_core.bestiary.BestiaryBook;
+import com.cybersicilian.exile_core.critters.KeptCreatures;
+import com.cybersicilian.exile_core.house.RoomUses;
 import com.cybersicilian.exile.rules.Food;
 import com.cybersicilian.exile.rules.FoodTier;
 import com.cybersicilian.exile.rules.Skill;
@@ -82,7 +87,6 @@ public final class ForagePerks {
     static final long CUTTING_COOLDOWN = 6000L, LURE_DURATION = 1200L;
     private static final Map<Long, Long> CUT_TIMES = new HashMap<>();
     private static final Map<Long, Long> LURE_UNTIL = new HashMap<>();
-    private static final Map<Long, Integer> TERRARIUMS = new HashMap<>();
 
     private ForagePerks() {}
 
@@ -114,11 +118,6 @@ public final class ForagePerks {
     /** Forage Patch: how many wild forage patches {@code p} has charted on their map. */
     public static int markedPatches(ServerPlayer p) {
         return p.getPersistentData().getCompound(FORAGE_PATCH_KEY).size();
-    }
-
-    /** Terrarium: how many critters are housed in the planted terrarium at {@code pos}. */
-    public static int terrariumCount(BlockPos pos) {
-        return TERRARIUMS.getOrDefault(pos.asLong(), 0);
     }
 
     /** Glowkeeper: builds a bottled Glow Jar that lights a room with captured firefly/glow critters. */
@@ -164,14 +163,33 @@ public final class ForagePerks {
         BlockPos pos = e.getPos();
         BlockState state = level.getBlockState(pos);
 
+        // Study a real display. Placing, retrieving and releasing creatures remain native interactions.
+        if (held.isEmpty() && p.getOffhandItem().isEmpty() && p.isSecondaryUseActive() && ExileSkills.has(p, TERRARIUM)) {
+            var occupant = KeptCreatures.kept(level, pos).map(BuiltInRegistries.ENTITY_TYPE::getKey)
+                    .flatMap(BestiaryBook::of).filter(entry -> entry.kind() == BestiaryEntry.Kind.CRITTER);
+            if (occupant.isPresent() && "terrarium".equals(RoomUses.typeAt(level, pos))) {
+                e.setCanceled(true);
+                e.setCancellationResult(InteractionResult.SUCCESS);
+                var page = BestiaryBook.studyKey(ResourceLocation.parse(occupant.get().entity()));
+                String key = "terrarium:" + page;
+                if (!ExileXp.of(p).progress().seen(key) && Bestiary.study(p, page, 1)) {
+                    ExileXp.awardFirst(p, Skill.FORAGING, 4.0, key);
+                    Cue.burst(level, pos.getCenter().add(0, 0.35, 0), SoundEvents.EXPERIENCE_ORB_PICKUP, 0.5F, 1.2F,
+                            ParticleTypes.HAPPY_VILLAGER, 6);
+                } else Cue.done(level, pos);
+                return;
+            }
+        }
+
         // 0a. Collector: inspect a full Specimen Case (4+ pinned species) bare-handed to certify it as a museum exhibit
         if (held.isEmpty() && level.getBlockEntity(pos) instanceof com.cybersicilian.exile_core.critters.SpecimenCaseBlockEntity sc
                 && ExileSkills.has(p, COLLECTOR)) {
-            int distinct = sc.pinned().size();
+            long distinct = sc.pinned().stream().map(BestiaryBook::studyKey).distinct().count();
             if (distinct >= 4) {
                 e.setCanceled(true);
                 e.setCancellationResult(InteractionResult.SUCCESS);
-                String exhibitKey = Long.toString(pos.asLong());
+                String exhibitKey = sc.pinned().stream().map(BestiaryBook::studyKey).distinct().sorted()
+                        .map(ResourceLocation::toString).collect(java.util.stream.Collectors.joining(","));
                 CompoundTag exhibits = p.getPersistentData().getCompound(EXHIBITS_KEY);
                 if (!exhibits.getBoolean(exhibitKey)) {
                     exhibits.putBoolean(exhibitKey, true);
@@ -237,18 +255,6 @@ public final class ForagePerks {
             drawCritters(p, level, pos);
             Cue.burst(level, pos.getCenter().add(0, 0.3, 0), SoundEvents.HONEY_DRINK, 0.7F, 1.2F, ParticleTypes.GLOW, 8);
             ExileXp.awardFirst(p, Skill.FORAGING, 4.0, "critter_lure:" + (now / 24000L));
-            return;
-        }
-
-        // 0e. Terrarium: sneak-use a netted critter on glass or a planter to house it in a terrarium as decor
-        if (p.isSecondaryUseActive() && isNettedCritter(held) && isTerrariumBlock(state) && ExileSkills.has(p, TERRARIUM)) {
-            e.setCanceled(true);
-            e.setCancellationResult(InteractionResult.SUCCESS);
-            int count = TERRARIUMS.merge(pos.asLong(), 1, Integer::sum);
-            if (!p.getAbilities().instabuild) held.shrink(1);
-            Cue.burst(level, pos.getCenter().add(0, 0.35, 0), SoundEvents.EXPERIENCE_ORB_PICKUP, 0.5F, 1.1F + 0.1F * Math.min(4, count),
-                    ParticleTypes.HAPPY_VILLAGER, 6);
-            ExileXp.awardFirst(p, Skill.FORAGING, 4.0, "terrarium:" + pos.asLong() + ":" + count);
             return;
         }
 
@@ -321,18 +327,6 @@ public final class ForagePerks {
         if (stack.is(Items.GLASS_BOTTLE)) return true;
         String path = BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
         return path.endsWith("_jar") || path.equals("jar");
-    }
-
-    static boolean isNettedCritter(ItemStack stack) {
-        if (stack.getItem() instanceof com.cybersicilian.exile_core.critters.NettedCritterItem) return true;
-        String path = BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
-        return path.contains("butterfly_net_") || path.contains("netted_");
-    }
-
-    static boolean isTerrariumBlock(BlockState state) {
-        if (state.is(Blocks.GLASS) || state.is(Blocks.TINTED_GLASS) || state.is(Blocks.FLOWER_POT)) return true;
-        String path = BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath();
-        return path.contains("terrarium") || path.contains("planter") || path.endsWith("_glass");
     }
 
     static boolean isGlowSource(BlockState state) {

@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.soil.gantry;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.event.HarvestEvents;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -67,7 +68,7 @@ final class GantryCrops {
         BlockState state = level.getBlockState(p);
         if (state.is(HarvestEvents.ON_USE)) return ripe(state) && pick(level, p, state, bin);   // first: tomatoes are CropBlocks that are picked
         if (state.getBlock() instanceof CropBlock crop)
-            return crop.isMaxAge(state) && replant(level, p, bin, state, crop.asItem(), crop.getStateForAge(0));
+            return crop.isMaxAge(state) && replant(level, p, bin, state, crop.getCloneItemStack(level, p, state).getItem(), crop.getStateForAge(0));
         if (state.getBlock() instanceof AttachedStemBlock) return fruit(level, p.relative(state.getValue(AttachedStemBlock.FACING)), bin);
         if (state.is(AGED) && !(state.getBlock() instanceof StemBlock) && !state.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF)) {
             Optional<IntegerProperty> age = age(state);
@@ -85,8 +86,13 @@ final class GantryCrops {
             if (!(s.getItem() instanceof BlockItem bi) || !sowable(bi.getBlock().defaultBlockState())) continue;
             BlockState plant = bi.getBlock().defaultBlockState();
             if (!plant.canSurvive(level, p)) continue;
-            if (bin.extractItem(i, 1, false).isEmpty()) continue;
-            level.setBlockAndUpdate(p, plant);
+            ItemStack one = bin.extractItem(i, 1, false);
+            if (one.isEmpty()) continue;
+            if (!level.setBlockAndUpdate(p, plant)) {
+                store(level, p, bin, List.of(one));
+                return false;
+            }
+            ExileServices.cropTraits().planted(level, p, plant, one);
             return true;
         }
         return false;
@@ -106,16 +112,24 @@ final class GantryCrops {
     /** Takes the ripe plant's drops, keeps one seed back to replant it (from the bin if the drops held none). */
     private static boolean replant(ServerLevel level, BlockPos p, IItemHandler bin, BlockState ripe, Item seed, BlockState young) {
         List<ItemStack> drops = new ArrayList<>(Block.getDrops(ripe, level, p, null));
-        boolean seeded = false;
-        for (ItemStack d : drops) {
-            if (!d.isEmpty() && d.is(seed)) { d.shrink(1); seeded = true; break; }
-        }
-        if (!seeded) {
-            int slot = find(bin, seed);
-            seeded = slot >= 0 && !bin.extractItem(slot, 1, false).isEmpty();
+        var traits = ExileServices.cropTraits();
+        if (!(ripe.getBlock() instanceof CropBlock && traits.plantPinned(level, p, young, seed))) {
+            ItemStack one = ItemStack.EMPTY;
+            for (ItemStack d : drops) {
+                if (!d.isEmpty() && d.is(seed)) { one = d.split(1); break; }
+            }
+            boolean fromBin = one.isEmpty();
+            if (fromBin) {
+                int slot = find(bin, seed);
+                if (slot >= 0) one = bin.extractItem(slot, 1, false);
+            }
+            if (!level.setBlockAndUpdate(p, one.isEmpty() ? Blocks.AIR.defaultBlockState() : young)) {
+                if (fromBin && !one.isEmpty()) store(level, p, bin, List.of(one));
+                return false;
+            }
+            if (!one.isEmpty()) traits.planted(level, p, young, one);
         }
         level.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, p, Block.getId(ripe));
-        level.setBlockAndUpdate(p, seeded ? young : Blocks.AIR.defaultBlockState());
         store(level, p, bin, drops);
         return true;
     }

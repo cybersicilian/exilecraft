@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.ledger.client;
 
 import com.cybersicilian.exile.rules.recipes.Plan;
 import com.cybersicilian.exile_core.recipes.Jotter;
+import com.cybersicilian.exile_core.recipes.Known;
 import com.cybersicilian.exile_core.recipes.Leaf;
 import com.cybersicilian.exile_core.recipes.RecipeBook;
 import com.cybersicilian.exile_core.recipes.Thing;
@@ -34,8 +35,9 @@ final class PlanSheet {
 
     /** Works the Plan out against {@code have}, unless nothing it rests on has changed. */
     void work(Map<String, Long> have) {
-        if (plan != null && edition == Jotter.edition() && pagesRead == RecipeBook.edition() && have.equals(store)) return;
-        if (pagesRead != RecipeBook.edition() || edition != Jotter.edition()) {
+        if (plan != null && !stale() && have.equals(store)) return;
+        if (stale()) {
+            named.clear();
             ways.clear();
             leaves.clear();
         }
@@ -51,6 +53,10 @@ final class PlanSheet {
         List<Row> out = new ArrayList<>();
         plan.goals().forEach(l -> flatten(out, l, 0));
         written = out;
+    }
+
+    boolean stale() {
+        return pagesRead != RecipeBook.edition() || edition != Jotter.edition();
     }
 
     Plan.Result plan() { return plan; }
@@ -94,21 +100,26 @@ final class PlanSheet {
         return way;
     }
 
+    @Nullable
     private Plan.Way way(Leaf leaf) {
         String id = leaf.kind().id() + " " + leaf.id();
-        leaves.put(id, leaf);
         List<Plan.Part> in = new ArrayList<>();
         for (Things i : leaf.inputs()) {
             if (i.isEmpty()) continue;
-            i.options().forEach(this::name);
-            in.add(new Plan.Part(i.options().stream().map(Thing::key).toList(), i.amount()));
+            List<Thing> options = i.options().stream().filter(Known::visible).toList();
+            if (options.isEmpty()) return null;
+            options.forEach(this::name);
+            in.add(new Plan.Part(options.stream().map(Thing::key).toList(), i.amount()));
         }
         Map<String, Long> out = new LinkedHashMap<>();
         for (Things o : leaf.outputs()) {
-            if (o.isEmpty()) continue;
-            name(o.first());
-            out.merge(o.first().key(), o.amount(), Long::sum);
+            Thing product = o.options().stream().filter(Known::visible).findFirst().orElse(null);
+            if (product == null) continue;
+            name(product);
+            out.merge(product.key(), o.amount(), Long::sum);
         }
+        if (out.isEmpty()) return null;
+        leaves.put(id, leaf);
         return new Plan.Way(id, in, out);
     }
 

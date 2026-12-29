@@ -1,12 +1,12 @@
 {
-  "_comment": "Act 1 create-core (#1145): its 189 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "_comment": "Act 1 create-core (#1145): its 188 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
   "prerequisites": [],
   "ingredients": [
     {
       "item": "exile_core:brass_kit"
     }
   ],
-  "count": 58,
+  "count": 57,
   "time": 5,
   "unlocks": [
     "create:adjustable_chain_gearshift",
@@ -91,7 +91,6 @@
     "create_connected:music_disc_elevator",
     "create_connected:music_disc_interlude",
     "create_connected:parallel_gearbox",
-    "create_connected:shear_pin",
     "create_connected:six_way_gearbox",
     "create_connected:vertical_parallel_gearbox",
     "create_connected:vertical_six_way_gearbox",

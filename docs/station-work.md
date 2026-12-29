@@ -187,6 +187,9 @@ Built in #690 (`libs/exile-rules` `rules/work/Wages`; `exile_commons` `town/Empl
   a day takes the wage. A day counts from sunrise (`dayTime / 24000`). Coins that arrive later the same day still pay
   for it, so stocking a crate late doesn't lose the day. A failed payday counts toward quitting once a day, however
   often it is tried (`Wages.Account.settle`, unit-tested).
+- A paid shift follows the worker through a new WORK order, district reassignment, release or change of employer
+  until sunrise. Only the first payment moves coins and credits the awake employer. A move under the same employer
+  keeps missed paydays too. A released worker's paid day survives a save and reload.
 - Coins are taken smallest first. The change goes back into
   the in crates as the fewest coins. A townsperson no town has on its books works unpaid, since nobody could pay them.
 - While hired they are left out of the job market, the watch and their trade's daily output, and `FolkDay`'s

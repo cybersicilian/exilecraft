@@ -14,12 +14,17 @@ import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.monster.Zombie;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.border.WorldBorder;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -39,6 +44,43 @@ public final class GreatHuntGameTest {
     private static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ExileLegends.MOD_ID, "test_wolf");
 
     private GreatHuntGameTest() {}
+
+    /** An ordinary pickup may wear off. A travelling hunter must still find the same quarry after a chunk reload. */
+    @GameTest(template = "empty")
+    public static void greatHuntMarkSurvivesPickupAndReload(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        BlockPos place = h.absolutePos(new BlockPos(2, 2, 2));
+        GreatHunts.Standing s = new GreatHunts.Standing(ID, UUID.randomUUID(), UUID.randomUUID(),
+                level.dimension().location().toString(), place, 0);
+        GreatHunts.Hunt hunt = new GreatHunts.Hunt(ResourceLocation.withDefaultNamespace("zombie"), 1,
+                "minecraft:plains", List.of(), Optional.empty(), 0);
+        Entity target = GreatHunts.spawn(level, s, hunt).orElseThrow();
+        try {
+            Zombie quarry = (Zombie) target;
+            h.assertTrue(quarry.isPersistenceRequired(), "the hunt should keep its quarry before any pickup");
+            quarry.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
+            pickUpSword(h, quarry);
+            Zombie restored = new Zombie(level);
+            restored.load(quarry.saveWithoutId(new CompoundTag()));
+            h.assertTrue(restored.isPersistenceRequired() && restored.getUUID().equals(quarry.getUUID())
+                    && s.key().equals(restored.getPersistentData().getString(GreatHunts.MARK)),
+                    "the same marked quarry should survive pickup and reload");
+            if (net.neoforged.fml.ModList.get().isLoaded("letmedespawn")) {
+                Zombie stray = new Zombie(level);
+                pickUpSword(h, stray);
+                h.assertTrue(!stray.isPersistenceRequired() && stray.removeWhenFarAway(256.0 * 256.0),
+                        "an ordinary sword pickup should still allow distant despawn");
+            }
+        } finally {
+            target.discard();
+        }
+        h.succeed();
+    }
+
+    private static void pickUpSword(GameTestHelper h, Zombie zombie) {
+        h.assertTrue(!zombie.equipItemIfPossible(new ItemStack(Items.IRON_SWORD)).isEmpty(),
+                "the zombie should accept the test sword");
+    }
 
     @GameTest(template = "empty")
     public static void aTakenHuntSpawnsAFreshQuarryAndPaysByAct(GameTestHelper h) {

@@ -9,9 +9,13 @@ Status page for one system (Ian, 2026-12-11: one lane per system, aimed at 100%)
 
 ## What the system is
 
-How a player powers and automates: Create's kinetics first (Acts 0-2), then wire (Immersive Engineering's coils on the
-HV pylons, the Electric Heater, the drive pulley; Acts 3-6), then the laser grid (the Oritech fork's emitter, mirror,
-switched mirror, receiver, the beam pulley; Act 7-8), and the Lumen, a hard-light conveyor (Act 9). Create's belt is
+Start with Create kinetics in Acts 0–2. In Acts 3–6, use Core wires inside buildings and Immersive Engineering
+coils between them. The pylon cross arm uses an MV connector. Change wire tiers with an IE transformer.
+In Act 7, an Enderic Laser fitted with a Quarry Addon digs at range. The installed Oritech 1.2.14 lacks the fork’s
+mirror and receiver, so general power distribution still uses wire. See [power protection](../progression/families/create-power.md#when-power-stops)
+for the two overload checks.
+
+Create's belt is
 the one item belt at every tier; Oritech, CelesTech and AE2 machines replace Create machines in place and keep Create's
 logistics. Manifold, the factory engine, runs lines unattended (belts, power, pollution) and carries research: labs fed
 by Create-made kits finish MineTorio-format technologies that unlock patterns. Wiring (Terraria-style) is to replace
@@ -27,9 +31,9 @@ research), `mods/exile-compat/.../manifold` (Create belts and labs into the engi
 
 | # | Outcome (checkable) | Status |
 | --- | --- | --- |
-| 1 | The power ladder is built in code and data: Create kinetics, IE wire on the HV pylons, Electric Heater, drive pulley (Mk1), laser grid with mirror, switched mirror and receiver, beam pulley (Mk2), the Lumen (Mk3) | Landed, uncompiled. The Oritech fork is not built or shipped: #267 (Ian's build) |
+| 1 | Kinetics, IE spans, electric heat, drive pulley and the Enderic Laser | Check the Act 7 quarry at Engineering 46. The laser grid, mirror and receiver are conditional on the fork build under #267. |
 | 2 | One belt (#2369): Create's belt is the only item belt; lane belts, splitters and mergers cut; a Lumen goes with a Manifold line and runs unattended | Belt grades and the engine done; the Lumen goes with a line unattended with items, fluids and gases (ad66704f4b, abd773c1, #3178 and #3366 closed, uncompiled). Satiscraftory and Manifold buildings meet Create's funnels, chutes and arms at their ports (Manifold `PortItemHandlers`, uncompiled). MineTorio's robots use Create depots and weighted ejectors as their ends (#3399, uncompiled: `minetorio/DepotEnd*` and two mixins in Exile Compat; an unfiltered depot provides, one with a filtered funnel taking from it requests; `DepotEndsGameTest`); a full robot flight is checked in Ian's build (#2369) |
-| 3 | One role per wire and pylon (#1399): CelesTech machines read Oritech's addons; the HV pylon arm takes IE's HV connector | CelesTech reads Oritech's addons as chips: a0c6e21bf8, uncompiled (#1399 open for the in-game check and the chip-row cut); the pylon arm is IE's frame: CA spools refused on it (#3370, uncompiled; the in-game coil check is under #1399) |
+| 3 | One role per wire and pylon (#1399): CelesTech machines read Oritech's addons; the HV pylon arm recipe takes IE's MV connector | CelesTech reads Oritech's addons as chips: a0c6e21bf8, uncompiled (#1399 open for the in-game check and the chip-row cut); the pylon arm is IE's frame: CA spools refused on it (#3370, uncompiled; the in-game coil check is under #1399) |
 | 4 | Research on the engine (#1145): lab, eight kits, 78 technologies, unlocks as world patterns, a Ledger research page | Landed uncompiled (b3631033, 9d1f7732, 5d9c400e). Open: #3257 unload stop and #3256 page (Antigravity), #3255 sprites (art), #3258 big batch (Ian's call) |
 | 5 | Wiring replaces redstone (#2498): each `hook` row built, cut or merged | Open, epic. Slice 1, the signal layer, landed uncompiled (#3382: signal wires in four colours, `WireSignals`, redstone as carrier, `SignalWireGameTest`); S2, actuators and timers, landed uncompiled (#3388: `Actuators`, `ActuatedBlock`, `TimerBlock`, `ActuatorGameTest`); S3, logic gates and gate lamps, landed uncompiled (#3408: six gates, lamp and faulty lamp, `LogicGateGameTest`); S4, the modded hook rows, settled (#2498: eleven redstone parts cut for timers, gates, the faulty lamp and the stone button; nine kept with verbs; `recipe_rules/wiring_s4.json`, DESIGN-CALLS § Wiring S4); S5 cut vanilla's repeater and comparator (recipes take the 1 second timer and Create's threshold switch) and stopped dust being laid as wire (`wiring/LooseDust`; #3427 closed); signal wire art #3387. The switched mirror (#1346) is built and waits on its GameTest |
 | 6 | The engine's tests pass so jars build with tests: `buildMods` without `-x test` | #3213 (Antigravity row) |

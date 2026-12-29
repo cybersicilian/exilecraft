@@ -1,6 +1,10 @@
 {
-  "_comment": "Bushcraft's bedrolls (#3015): a night slept on one 64+ blocks from any home or town trains it (event/NicheActs.campOut). Let's Do Camping's sleeping bags; a tent that sleeps joins here.",
+  "_comment": "Bushcraft's bedrolls (#3015): a night slept on one 64+ blocks from any home or town trains it (event/NicheActs.campOut). Sleeping bags and occupied tents also count as one insulating layer.",
   "values": [
+    {
+      "id": "#camping:tents",
+      "required": false
+    },
     {
       "id": "camping:sleeping_bag_white",
       "required": false

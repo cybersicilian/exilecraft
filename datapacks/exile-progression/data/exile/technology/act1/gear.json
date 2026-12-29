@@ -1,17 +1,16 @@
 {
-  "_comment": "Act 1 gear (#1145): its 13 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "_comment": "Act 1 gear (#1145): its 12 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
   "prerequisites": [],
   "ingredients": [
     {
       "item": "exile_core:brass_kit"
     }
   ],
-  "count": 14,
+  "count": 13,
   "time": 5,
   "unlocks": [
     "apotheosis:salvaging_table",
     "apotheosis:simple_reforging_table",
-    "exile_compat:multiblock_plan",
     "exile_core:davy_lamp",
     "exile_tinkers:gun_barrel",
     "exile_tinkers:gun_lock",

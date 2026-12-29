@@ -6,7 +6,15 @@
   "experience": 2.0,
   "ingredients": [
     {
-      "item": "accdelight:cooked_vesper_strips"
+      "type": "neoforge:compound",
+      "children": [
+        {
+          "item": "accdelight:cooked_vesper_strips"
+        },
+        {
+          "item": "accdelight:cooked_gloom_cut"
+        }
+      ]
     },
     {
       "item": "naturalist:fat"

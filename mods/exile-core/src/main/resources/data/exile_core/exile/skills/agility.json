@@ -204,10 +204,10 @@
         {
           "id": "breakfall",
           "name": "Breakfall",
-          "text": "land in a crouch and you roll forward out of the fall, still moving",
+          "text": "roll forward on landing to halve fall damage",
           "level": 5,
           "needs": "",
-          "how": "Hold crouch as you land from a fall."
+          "how": "Land crouched. If you also know Tuck, keep moving to roll. A timed breakfall takes priority."
         },
         {
           "id": "kip_up",
@@ -220,10 +220,10 @@
         {
           "id": "combat_roll",
           "name": "Combat Roll",
-          "text": "roll through an attack",
+          "text": "double the time your roll protects you near a pursuing enemy",
           "level": 15,
           "needs": "",
-          "how": "Roll as an attack lands to go through it."
+          "how": "Roll within three blocks of a mob targeting you."
         },
         {
           "id": "wall_kick",
@@ -236,18 +236,18 @@
         {
           "id": "air_turn",
           "name": "Air Turn",
-          "text": "change direction mid-dash",
+          "text": "turn in midair without losing speed",
           "level": 40,
           "needs": "",
-          "how": "Change direction in the middle of a dash."
+          "how": "Turn sharply in the air while moving."
         },
         {
           "id": "flip",
           "name": "Flip",
-          "text": "a dodge with a brief window of no damage",
+          "text": "stay protected for half a second after rolling through a melee hit",
           "level": 65,
           "needs": "",
-          "how": "Dodge to flip with a brief window of no damage."
+          "how": "Dodge a direct attack from a foe other than a boss."
         },
         {
           "id": "ghost_step",

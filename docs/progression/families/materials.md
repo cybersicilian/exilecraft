@@ -7,7 +7,7 @@ Return (`createchromaticreturn`), Better Material (`better_material`), Ore Excav
 Almost Unified 1.4.2 (`almostunified`, config only). This family also owns every shared `#c:` material tag
 (`datapacks/exile-progression/data/c/tags/`) and the Almost Unified config (`pack/config/almostunified/`).
 
-Ledger: `ledger/materials.csv`, 988 rows (wave 2: cut globs that later rows override are expanded to the ids they still win). Coverage: every id of the 11 namespaces is covered (1,986 ids, 0 uncovered).
+Ledger: `ledger/materials.csv`, 1,044 rows. The seven freeze-chain entries describe the individual stations. The final mixer recipe has a separate entry.
 
 ## What was checked
 
@@ -45,7 +45,7 @@ Ledger: `ledger/materials.csv`, 988 rows (wave 2: cut globs that later rows over
 | 3 | **Bronze** (Alloyed: 3 Cu + 1 Sn, heated mixer; Tinkers alloying the same ratio). Bronze decor, casing and bell. H, Li, O, Na, P and Cl; sulfuric acid and lye on the Chart. |
 | 4 | **Steel** (Alloyed: Fe + coke, superheated mixer, Blazing; Tinkers foundry the same). Steel decor and casing, rebar concrete, cinder blocks. Chromatic compound (mixer). |
 | 5 | Cobalt (Tinkers ore, ChemLib ingot), arsenic. |
-| 7 | Nickel (Oritech ore, ChemLib ingot), silicon (AE2). Nickel decor. Refined radiance (Create's item, certus gate). Mechanical Extruder (bulk stone and ore recipes; the brass extruder takes nickel). Diamond & Factory (ice and nickel into diamond). |
+| 7 | Nickel (Oritech ore, ChemLib ingot), silicon (AE2). Nickel decor. Refined radiance (Create's item, certus gate). Mechanical Extruder (bulk stone, upgraded with brass and nickel). Diamond & Factory (ice and nickel grow a second diamond from a sample). |
 | 8 | Platinum and uranium (Oritech ores). Shadow steel (Create's item, chorus gate). **Ore Excavation**: infinite base metal veins (iron, copper, zinc, lead, plus what Oritech and New Age add). The drilling machine and extractor need a platinum block; the drill needs steel. |
 | 9 | Aluminium (ChemLib; aluminium decor), titanium, tungsten, iridium, helium. |
 
@@ -74,8 +74,13 @@ it, in recipes, loot and world generation, and hides the copies in the recipe vi
 | Cobalt | ore, raw, raw block | tconstruct | priority_overrides |
 | Titanium | ore, raw | rocketnautics | priority (before celestech) |
 | Lithium | ingot | chemlib; crushed from CelesTech spodumene (Act 8, exile-ores); brine is #946 | TFMG ore off; CelesTech dust and ingot merged |
-| Steel | ingot, nugget, block, plate, dust | alloyed | priority_overrides; biosteel removed from the tag and ignored |
+| Steel | ingot, nugget, block, plate | alloyed | priority_overrides; biosteel removed from the tag and ignored |
 | Bronze | ingot, nugget, block, sheet | alloyed | priority |
+| Bronze, steel | gear, dust | exile_core | priority_overrides |
+| Tin, zinc | dust | chemlib | shared mill and crusher outputs |
+| Iron, copper, tin | gear | exile_core | stamped plates and a rod, or a cast |
+| Lead | wire | exile_core | rolling or casting |
+| Steel | rod | exile_core | building rebar melts separately at half an ingot |
 | Cast iron | ingot, nugget, block, sheet | tfmg | priority; Create Deco industrial iron folds in (tag substitution) |
 | Electrum | ingot, block | createaddition | priority |
 | Rose gold | ingot | tconstruct | only source |
@@ -129,7 +134,7 @@ files under `c/`.
     - Refined radiance: plus certus quartz.
     - Shadow steel: plus popped chorus.
   - Diamond & Factory: the freeze base takes `c:ingots/nickel`.
-  - Mechanical Extruder: both extruders need nickel.
+  - Mechanical Extruder: fit the original machine into the brass upgrade. Both End Stone recipes require an End biome. The advanced recipe also needs an End Stone catalyst and consumes lava.
   - Ore Excavation:
     - A lead vein and its drilling recipe (`tfmg:raw_lead`).
     - The drilling machine and extractor take `c:storage_blocks/platinum`.
@@ -185,7 +190,6 @@ files under `c/`.
 - `machine_xp/tfmg.json`: coke oven, build 3.
 - `machine_xp/createoreexcavation.json`: drilling machine and extractor 15, sample drill 8.
 - `machine_xp/create_mechanical_extruder.json`: both extruders, 10.
-- `machine_xp/create_diamond_factory.json`: freeze, 10.
 - `skill_xp/tfmg.json`: mining `tfmg:sulfur`, 8 xp. Lead ore is already in `common.json` through `#c:ores/lead`.
 
 ## Cuts and replacements
@@ -545,8 +549,12 @@ cut, folded or kept with a reason. A re-run leaves 19 look-alikes and 6 chains, 
   on AU's ignore list, so AU doesn't fold it a second time.
 - **Name-only look-alikes:** `tfmg:sulfur` is the mined deposit block, while ChemLib's sulfur is the hidden element.
   `minecraft:lead` (the leash) and `chemlib:water` are name clashes only.
-- **Diamond & Factory chain:** every step is a different Create machine (filling, blasting, sandpaper, crushing,
-  superheated mixing). The chain is the mod's verb.
+- **Diamond & Factory.** Drain ice for 100 mB apiece. The drain and bucket can handle the fluid in Act 1,
+  before it has a use. Five nickel ingots make four blanks in Act 7. Fill each with 250 mB at a spout.
+  Split freeze ingots between crushing wheels and the Exile blast furnace. Polish the quartz with sandpaper.
+  Superheat two polished quartz, two powder and one diamond. The mixer returns two freeze ingots and
+  two diamonds. Keep one diamond in circulation and send the other to the workshop. The Act 9 farm
+  instead takes four diamonds and four pure grist at the altar, then nine diamond grist per diamond.
 - **Fireproof brick:** follows vanilla's clay-ball-to-brick-to-bricks pattern.
 - **Slag:** IE's blast furnace's byproduct (hook 4), and its reuse in concrete is a verb (TFMG's concrete mixture
   takes `#c:slag`).
@@ -632,13 +640,12 @@ The look-alike review of this family's lists (`consolidate.py`), checked against
   the recipes came live with IE.
 - **One aluminium wire, TFMG's item.** AU's priority picks `tfmg:aluminum_wire` over IE's, so IE's three wire recipes
   give it and IE's HV wire coil takes it; its row is `keep` (Act 9). The rest of TFMG's electric content stays cut.
-- **Steel and electrum have no dust.** Every steel or electrum dust is a merge row and nothing took one but the smelt
-  back, so the recipes that ground ingots into dust, IE's dust mix and the smelts back are removed.
+- **Dust follows the mill.** Steel and bronze grind to the workshop dusts. Electrum has no active dust.
+  Existing workshop tin and zinc dust stacks still belong to their material tags. Milling gives the ChemLib stacks.
 - **`c:` tags.** TFMG's cut lithium ore and raw lithium leave `c:ores/lithium` and `c:raw_materials/lithium`: AU
   preferred them over CelesTech's spodumene, hid the spodumene, turned its ore's drop into `tfmg:raw_lithium` and
   removed the pack's own `exile_ores:spodumene` feature from world generation. The waxed bronze block leaves
   `c:storage_blocks/bronze`: AU read it as a second bronze block, hid it and made its recipe and its drop a plain
   bronze block (the cost: a waxed block is scraped before it unpacks to ingots).
 - **Left for `pack/config/almostunified`** (not this pass's to edit): `c:silicon` needs a priority override to `ae2`
-  (AU picks `tfmg:silicon_ingot` today and hides AE2's silicon, the opposite of the table above); the `alloyed`
-  override on `c:dusts/steel` names a mod with no steel dust and can go.
+  (AU picks `tfmg:silicon_ingot` today and hides AE2's silicon, the opposite of the table above).

@@ -41,7 +41,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * below sea level, once more for every ten further down, and only with water over the head, so a sealed room or a
  * diving bell holds air; {@code "breath": 2} also squeezes that many air ticks a band each second (Respiration's
  * oxygen bonus cuts it, water breathing makes it moot); {@code "sealed_vehicles"} names an entity-type tag whose riders
- * it never reaches (the Alex's Caves submarine).
+ * it exempts subject to any configured hull rating and damage state.
  *
  * <p>Land contamination (#2524): {@code "min_contamination": 1} doses where the chunk's contamination
  * ({@link LandContamination}) plus what the player carries in scraped soil reaches 1, once more for every further 1
@@ -104,7 +104,7 @@ public final class AreaExposure {
         int depth = level.getSeaLevel() - feet.getY();
         if (w.sealedVehicles() != null && vehicle != null && vehicle.getType().is(w.sealedVehicles())
                 && (!w.pressureCurve() || Pressure.sealed(depth, w.hullRating(), FathomHull.leaking(vehicle)))) return 0;
-        Area.Here here = here(level, feet, BlockPos.containing(player.getEyePosition()), w.area());
+        Area.Here here = here(player, level, feet, BlockPos.containing(player.getEyePosition()), w.area());
         int n = w.area().bands(here);
         if (n > 0 && w.pressureCurve()) n = Pressure.bands(depth);
         if (n == 0) return 0;
@@ -178,7 +178,7 @@ public final class AreaExposure {
     }
 
     /** What {@code area} asks of the spot; what it doesn't ask is left at a value it never looks at. */
-    static Area.Here here(ServerLevel level, BlockPos feet, BlockPos head, Area area) {
+    private static Area.Here here(ServerPlayer player, ServerLevel level, BlockPos feet, BlockPos head, Area area) {
         boolean lit = area.minLight() > 0 || area.maxLight() < 15;
         int light = lit ? level.getMaxLocalRawBrightness(head) : 0;
         double air = area.minPollution() > 0 ? ExileServices.pollution().pressure(level, feet, 0) : 0;
@@ -186,7 +186,9 @@ public final class AreaExposure {
         // keeps a storm off; sky light would pass glass and lags the block change by a tick
         boolean open = area.storm() && level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, head).getY() <= head.getY();
         boolean storming = open && Sky.thunderingAt(level, feet);
-        boolean wet = area.underwater() && level.getFluidState(head).is(FluidTags.WATER);
+        // A Sable cabin displaces water at the eyes without changing the surrounding world's blocks.
+        // Use the same eye sample as drowning. Water breathing still affects only the breath drain.
+        boolean wet = area.underwater() && player.isEyeInFluid(FluidTags.WATER);
         return new Area.Here(feet.getY(), light, air, open, storming, roof(level, head, area.shelter()),
                 level.getSeaLevel() - feet.getY(), wet);
     }

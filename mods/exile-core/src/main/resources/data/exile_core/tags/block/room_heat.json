@@ -3,7 +3,7 @@
   "values": [
     "#exile_core:alchemy_heat_sources",
     "minecraft:furnace",
-    "minecraft:smoker",
+    {"id": "smoker:smoking_station", "required": false},
     "minecraft:blast_furnace",
     {"id": "create:blaze_burner", "required": false}
   ]

@@ -72,7 +72,6 @@ public final class StancePerks {
     private StancePerks() {}
 
     public static void init() {
-        NeoForge.EVENT_BUS.addListener(StancePerks::onFall);
         NeoForge.EVENT_BUS.addListener(StancePerks::onImpact);
         NeoForge.EVENT_BUS.addListener(StancePerks::onKnockBack);
         NeoForge.EVENT_BUS.addListener(StancePerks::onDamage);
@@ -80,18 +79,22 @@ public final class StancePerks {
         NeoForge.EVENT_BUS.addListener(StancePerks::onTick);
     }
 
-    private static void onFall(LivingFallEvent e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p) || e.getDistance() <= 3.5f) return;
-        if (p.isShiftKeyDown() && ExileSkills.has(p, TUCK)) {
-            e.setDamageMultiplier(e.getDamageMultiplier() * TUCK_SHARE);
-            p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, TUCK_LIMP, 0, false, false, true));
+    static boolean canFlare(ServerPlayer p) {
+        return p.getXRot() <= FLARE_PITCH && wasGliding(p) && ExileSkills.has(p, FLARE_OUT);
+    }
+
+    static void tuck(ServerPlayer p, LivingFallEvent e) {
+        e.setDamageMultiplier(e.getDamageMultiplier() * TUCK_SHARE);
+        p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, TUCK_LIMP, 0, false, false, true));
+        if (NicheActs.rationed(p, "tuck", Landing.GAP))
             ExileXp.awardFirst(p, Skill.named("falling"), 4.0, "tuck");
-        }
-        if (p.getXRot() <= FLARE_PITCH && wasGliding(p) && ExileSkills.has(p, FLARE_OUT)) {
-            e.setDamageMultiplier(0f);
-            Cue.motes(p.serverLevel(), p.position(), ParticleTypes.CLOUD, 6, 0.4);
+    }
+
+    static void flare(ServerPlayer p, LivingFallEvent e) {
+        e.setDamageMultiplier(0f);
+        Cue.motes(p.serverLevel(), p.position(), ParticleTypes.CLOUD, 6, 0.4);
+        if (NicheActs.rationed(p, "flare_out", Landing.GAP))
             ExileXp.awardFirst(p, Skill.named("gliding"), 4.0, "flare_out");
-        }
     }
 
     /** Flare Out also takes the sting out of flying into a wall nose-up. */

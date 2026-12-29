@@ -557,10 +557,10 @@
     "group": "bread"
   },
   "culturaldelights:rustic_loaf": {
-    "calories": 1300,
-    "carbs": 56,
-    "protein": 8,
-    "fat": 2,
+    "calories": 640,
+    "carbs": 28,
+    "protein": 4,
+    "fat": 0,
     "vitamins": 0,
     "tier": "cooked",
     "group": "bread"

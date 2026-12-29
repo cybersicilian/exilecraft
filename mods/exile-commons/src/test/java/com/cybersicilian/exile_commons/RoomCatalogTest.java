@@ -82,7 +82,10 @@ class RoomCatalogTest {
 
     @Test
     void stationsNameTheirRooms() {
-        assertEquals(RoomType.SMOKEHOUSE, best(room(Map.of(), Set.of("minecraft:smoker"))));
+        assertEquals(RoomType.SMOKEHOUSE, best(room(Map.of("stove", 1), Set.of("smoker:smoking_station"))));
+        assertEquals(0, RoomCatalog.get(RoomType.SMOKEHOUSE).score(room(Map.of(), Set.of("minecraft:smoker"))));
+        assertEquals(0, RoomCatalog.get(RoomType.SMOKEHOUSE).score(room(Map.of(), Set.of("twilightforest:smoker"))));
+        assertEquals(0, RoomCatalog.get(RoomType.SMOKEHOUSE).score(room(Map.of("stove", 2), Set.of("smoker:smoking_station"))));
         assertEquals(RoomType.KILN_HOUSE, best(room(Map.of(), Set.of("exile_core:kiln_hatch", "exile_core:clay_forming"))));
         assertEquals(RoomType.SMELTERY, best(room(Map.of(), Set.of("exile_core:crucible", "exile_core:ingot_mould"))));
         assertEquals(RoomType.BREWHOUSE, best(room(Map.of("barrel", 2), Set.of("brewinandchewin:keg"))));

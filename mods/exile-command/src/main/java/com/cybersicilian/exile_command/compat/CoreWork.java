@@ -212,6 +212,11 @@ public final class CoreWork {
         return loaded() ? com.cybersicilian.exile_core.api.ExileServices.cropTraits().pinnedSeed(level, pos, seed) : ItemStack.EMPTY;
     }
 
+    /** The pin pays only when the plot takes its crop. */
+    public static boolean plantPinned(ServerLevel level, BlockPos pos, BlockState young, net.minecraft.world.item.Item seed) {
+        return loaded() && com.cybersicilian.exile_core.api.ExileServices.cropTraits().plantPinned(level, pos, young, seed);
+    }
+
     /** Records a crop a hand just planted from {@code seed}, so it grows on the seed's genes (#2713); nothing without Core. */
     public static void planted(ServerLevel level, BlockPos pos, BlockState crop, ItemStack seed) {
         if (loaded()) com.cybersicilian.exile_core.api.ExileServices.cropTraits().planted(level, pos, crop, seed);

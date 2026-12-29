@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-29 · [Content review #3751](https://github.com/cybersicilian/exilecraft/issues/3751)** · Nightly .9 includes the combined source pass through regional kitchens. Keep the existing item IDs for saves. Use the [register](http://exo/office/o-ccf1884fa338) for remaining groups and trials. Recheck merged recipes, personal loot, agriculture, travel, catalogue, assets and upgrades in the packaged build with #3798. Do not reapply the candidate.
+
 **2026-12-29 · [Skill guides #3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · All 163 Ledger and wiki skill blurbs share the English language file. Check with `python3 -B tools/wiki/test_skill_blurbs.py`. The 33 stats marked pending stay out of earned figures. Combined client check pending.
 
 **2026-12-29 · [Diary #3702](docs/dialogue/neighbours.md) #3798** · Saved portraits, recognized languages, day groups and ink sketches. Check scrolling and reload on paired .9.

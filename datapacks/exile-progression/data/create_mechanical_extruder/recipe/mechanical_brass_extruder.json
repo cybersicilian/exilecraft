@@ -13,11 +13,14 @@
     },
     "T": {
       "item": "create:framed_glass_trapdoor"
+    },
+    "M": {
+      "item": "create_mechanical_extruder:mechanical_extruder"
     }
   },
   "pattern": [
     " G ",
-    "PGP",
+    "PMP",
     "TCT",
     "PTP"
   ],
