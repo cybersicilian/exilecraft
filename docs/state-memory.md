@@ -756,6 +756,49 @@ tabs, world generation, particles, spawns, server joins, startup, GC, frame time
 and physical footprint on the release JDK. These checks establish neither FPS nor
 whole-process memory savings.
 
+### Registrate Builder Callbacks
+
+Private #3709 experiment in `work/registrate/builder-callbacks.patch`, outside .9.
+The published .8 manifest scan covered 435 pinned client jars and 222 embedded
+jar entries, including duplicates. All eight Registrate copies matched
+`MC1.21-1.3.0+67` byte for byte. Its normal registration path can skip storing
+data generators after Java has already linked the callbacks. Add-ons can override
+those methods, so the patch preserves the calls and all their arguments.
+
+Across 44 initializers in 24 mods, 2,052 capture-free callbacks share 86 generated
+classes. Each callback keeps its own instance and invokes its original static
+method via a typed switch. These include 344 blockstate and 169 model callbacks.
+This avoids creating classes at registration without moving model baking into
+gameplay. It does not reduce the number of block states, models or renderers.
+The 271 renderer suppliers target client setup in the stock library. Five sites
+inside loops stay unchanged to preserve reuse across iterations.
+
+The isolated Java 21 replay used the original bootstrap signatures and generated
+factories with reporting stubs for the target bodies. Each row covers two
+pairs in opposite order. Both arms started with parsed class trees. The trial
+includes the transformer, dispatch methods and factory linkage. Neither arm
+includes the full loader, game data or Mixin pipeline.
+
+| JVM | Less Metaspace at registration | Less after 32 calls per site | Setup CPU, stock → trial | Warm CPU per 2,052 calls, stock → trial |
+|---|---:|---:|---:|---:|
+| Tiered | 2.78 MiB | 2.14 MiB | 97–153 → 71–96 ms | 0.248–0.364 → 0.371–0.591 ms |
+| C1 | 2.68 MiB | 2.77 MiB | 72–75 → 54–57 ms | 0.220–0.227 → 0.287–0.300 ms |
+
+Every arm checked target order, identity, arguments, results, exceptions and
+2,139 invalid argument casts. Separate offline weaves verified original
+instructions after restoring the sites, 352 rejection cases and the three
+pilot mixins from Azimuth, Railways and Sable on two Create classes. MixinExtras
+renumbered bridges. The comparison matched definitions and references by
+ordinal and checked their bodies. A changed callback class or stack trace can
+still affect custom code, and repeated dispatch took more CPU in this fixture.
+
+Before integration, recheck the library bytes separately because Registrate
+is a game library. The client gate checks NeoForge 21.1.267, Create 6.0.10,
+owner versions, site layouts and the private `builderCallbacks` switch. After
+#3750, compare both profiles with identical settings, registrations, scene,
+resource reloads, block and item visuals, first use, frame times and physical
+footprint. These figures give no whole-process or FPS credit.
+
 ## Deferred block entity factories
 
 The client trial `blockSuppliers` keeps 554 of 580 concrete block entity classes
