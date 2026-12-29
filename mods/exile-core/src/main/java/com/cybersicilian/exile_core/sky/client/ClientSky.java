@@ -29,6 +29,8 @@ import org.joml.Quaternionf;
  * only ({@link Sky#held}); the server's day goes on. In a world off the globe the sky is vanilla's, held the same way.
  */
 public final class ClientSky {
+    /** Optional client-side occultation. Defaults to the ordinary sky without a story provider. */
+    public static java.util.function.BooleanSupplier moonHidden = () -> false;
     /** A place that holds the sun at one height while the camera is in it. */
     public interface Hold {
         /** How far (0 to 1, already eased) the sky is held this frame; 0 leaves it. */

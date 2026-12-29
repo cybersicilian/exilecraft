@@ -23,6 +23,7 @@ final class HouseCases {
             var data = HouseData.get(p.server);
             var file = data.files.get(Characters.id(p));
             if (file == null) return;
+            if (file.step == Step.FILED) HouseAssignments.diary(p,data,file.docket,lines);
             int chapter = file.step.chapter;
             if (file.step != Step.FILED) {
                 BlockPos a = data.arch;
@@ -45,8 +46,14 @@ final class HouseCases {
     static void arrive(ServerPlayer p, HouseData data) {
         var file = data.files.computeIfAbsent(Characters.id(p), id -> new HouseData.File());
         data.setDirty();
-        Cue.read(p, List.of(Component.literal("The House of Boul"), Component.literal(file.step.objective),
+        Cue.read(p, List.of(Component.literal("The House of Boul"), Component.literal(objective(file)),
                 Component.literal("Staff register in the middle of the hall. The arch takes you back.")));
+    }
+
+    private static String objective(HouseData.File file) {
+        if (file.step != Step.FILED || file.docket.done()) return file.step.objective;
+        if (file.docket.farm()) return "Take the arch outside. " + file.docket.objective();
+        return "Use the staff register for " + file.docket.task().title() + ". Crouch to read the names.";
     }
 
     static void inspect(ServerPlayer p, HouseData data, BlockPos pos) {
@@ -92,7 +99,7 @@ final class HouseCases {
         var page = new java.util.ArrayList<Component>();
         page.add(Component.literal(heading));
         before.text(file.town).lines().map(Component::literal).forEach(page::add);
-        page.add(Component.literal(file.step.objective));
+        page.add(Component.literal(objective(file)));
         Cue.read(p, page);
     }
 }

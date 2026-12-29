@@ -37,6 +37,20 @@ public final class HouseGameTest {
         } finally {
             house.setBlockAndUpdate(entry, old);
         }
+        var docket = new Docket();
+        for (int i=0;i<=Motions.CASES.size();i++) {
+            docket.q = Math.min(i,10);
+            docket.step = i==11 ? 6 : 0;
+            HouseStages.build(house,docket);
+            var base = HouseStages.base(docket);
+            assertFittings(h,house,base,11,16);
+            h.assertTrue(house.isEmptyBlock(base.offset(0,1,12)), "Clear landing " + i);
+            h.assertTrue(house.getBlockState(HouseStages.desk(base)).is(HouseFitting.DIRECTORY.block()), "Exit " + i);
+            if (!docket.deep()) for (var stop : docket.task().stops()) {
+                if (i==4 && stop.z()==0 || i==10 && stop.z()==6) continue;
+                h.assertFalse(house.isEmptyBlock(HouseStages.at(base,stop)), "Missing " + stop.cue());
+            }
+        }
         HouseRooms.chamber(house);
         assertFittings(h, house, HouseRooms.ARCHIVE, 13, 13);
         assertFittings(h, house, HouseRooms.CHAMBER, 9, 16);

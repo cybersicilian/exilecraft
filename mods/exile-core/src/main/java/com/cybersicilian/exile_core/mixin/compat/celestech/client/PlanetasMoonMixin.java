@@ -26,6 +26,7 @@ abstract class PlanetasMoonMixin {
     @WrapOperation(method = "dibujarLuna",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/world/phys/Vec3;scale(D)Lnet/minecraft/world/phys/Vec3;", ordinal = 0))
     private static Vec3 exile$moonDrawn(Vec3 sun, double k, Operation<Vec3> scale) {
+        if (com.cybersicilian.exile_core.sky.client.ClientSky.moonHidden.getAsBoolean()) return new Vec3(0,-100,0);
         Sky.View v = LocalSky.here();
         return v == null ? scale.call(sun, k) : vec(v.moon());
     }

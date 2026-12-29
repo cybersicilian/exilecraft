@@ -63,6 +63,7 @@ public abstract class LevelRendererSkyMixin {
             slice = @Slice(from = @At(value = "FIELD", target = "Lnet/minecraft/client/renderer/LevelRenderer;MOON_LOCATION:Lnet/minecraft/resources/ResourceLocation;"),
                     to = @At(value = "INVOKE", target = "Lnet/minecraft/client/multiplayer/ClientLevel;getStarBrightness(F)F")))
     private VertexConsumer exile$moonPlace(BufferBuilder buffer, Matrix4f pose, float x, float y, float z, Operation<VertexConsumer> add) {
+        if (ClientSky.moonHidden.getAsBoolean()) return add.call(buffer,pose,0F,0F,0F);
         return add.call(buffer, exile$moon == null ? pose : new Matrix4f(pose).mul(exile$moon), x, y, z);
     }
 

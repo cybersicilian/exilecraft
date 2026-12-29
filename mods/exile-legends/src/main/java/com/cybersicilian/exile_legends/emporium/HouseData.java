@@ -16,6 +16,7 @@ import net.minecraft.world.level.saveddata.SavedData;
 final class HouseData extends SavedData {
     record Journey(String dimension, BlockPos from, float yaw, BlockPos door) {}
     static final class File {
+        Docket docket = new Docket();
         Step step = Step.BLANK;
         String town = "";
         final long[] days = new long[HouseRules.CASES.size()];
@@ -73,6 +74,7 @@ final class HouseData extends SavedData {
             CompoundTag row = new CompoundTag();
             row.putUUID("character", id);
             row.putString("step", file.step.name());
+            row.put("motions",file.docket.save());
             row.putString("town", file.town);
             row.putLongArray("days", file.days);
             cases.add(row);
@@ -101,6 +103,7 @@ final class HouseData extends SavedData {
             File file = new File();
             try { file.step = Step.valueOf(row.getString("step")); }
             catch (IllegalArgumentException unknown) { continue; }
+            file.docket = Docket.read(row.getCompound("motions"));
             file.town = row.getString("town");
             long[] days = row.getLongArray("days");
             System.arraycopy(days, 0, file.days, 0, Math.min(days.length, file.days.length));

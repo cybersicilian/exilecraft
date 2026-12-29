@@ -43,6 +43,7 @@ public final class HouseOfBoul {
 
     public static void init(IEventBus bus) {
         HouseFitting.register();
+        HouseView.init(bus);
         bus.addListener((EntityAttributeCreationEvent e) ->
                 e.put(DELEGATE.get(), RhevBoulEntity.createAttributes().build()));
         if (FMLEnvironment.dist == Dist.CLIENT) HouseClient.init(bus);
@@ -85,7 +86,7 @@ public final class HouseOfBoul {
             e.setCancellationResult(InteractionResult.SUCCESS);
             e.setCanceled(true);
             if (TwistedArch.touches(HouseRooms.EXIT, pos)) leave(p, data);
-            else HouseCases.inspect(p, data, pos);
+            else if (!HouseAssignments.use(p,data,pos)) HouseCases.inspect(p, data, pos);
         } else if (here == p.server.overworld()) {
             var data = HouseData.get(p.server);
             if (TwistedArch.touches(data.arch, pos)) {
@@ -94,7 +95,7 @@ public final class HouseOfBoul {
                 HouseRooms.furnish(house, data);
                 var trip = new HouseData.Journey(here.dimension().location().toString(), p.blockPosition(), p.getYRot(), null);
                 if (travel(p, house, HouseRooms.EXIT.north(2), trip, 0)) HouseCases.arrive(p, data);
-            } else if (!HouseCases.deliver(p, data, pos)) return;
+            } else if (!HouseView.bargain(p,data,pos) && !HouseCases.deliver(p, data, pos)) return;
             e.setCancellationResult(InteractionResult.SUCCESS);
             e.setCanceled(true);
         }
@@ -103,6 +104,7 @@ public final class HouseOfBoul {
     private static void tick(MinecraftServer server) {
         HouseData data = HouseData.get(server);
         if (data.performance != null) data.performance.tick(server, data);
+        HouseAssignments.tick(server,data);
         if (server.overworld().getGameTime() % 10 != 0) return;
         ServerLevel house = server.getLevel(LEVEL);
         if (house == null) return;
@@ -112,7 +114,7 @@ public final class HouseOfBoul {
         if (house.isLoaded(HouseRooms.EXIT)) TwistedArch.breathe(house, HouseRooms.EXIT);
         for (var p : List.copyOf(house.players())) {
             // A disconnected witness never comes back to an empty stage. Rescue falls and orphaned arrivals too.
-            if (p.isAlive() && data.rescue(p.getUUID(), p.blockPosition())) leave(p, data);
+            if (p.isAlive() && !HouseAssignments.present(p,data) && data.rescue(p.getUUID(), p.blockPosition())) leave(p, data);
         }
     }
 

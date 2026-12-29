@@ -65,7 +65,7 @@ final class HouseRooms {
         data.setDirty();
     }
 
-    private static void hall(ServerLevel level, BlockPos base, int width, int length) {
+    static void hall(ServerLevel level, BlockPos base, int width, int length) {
         Block trim = FrontierRegistries.BELLBRONZE_BLOCK.get();
         Block runner = FrontierRegistries.FORGE_TILES.get();
         Block paving = FrontierRegistries.FOUNDRY_TILES.get();

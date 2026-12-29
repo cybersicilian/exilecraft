@@ -8130,6 +8130,28 @@ Legends keeps the House in its own void dimension. The Emporium room, merchandis
 - A natural visit has one chance in 512, sampled from the odd visit seed. Only a first entrant who has seen the introduction can witness the private function, once per world. Its actors have no persistence, trades or bans. Captions leave no transcript. No quest reads the roll or mentions the incident.
 - On a disposable combined build run HouseGameTest, then check an ordinary shop, two simultaneous crossings, removal of the outside door, obstructed returns and a disconnect mid-caption. For deterministic scene QA in a debugger set the newly constructed natural Visit seed to 1 before the invitation. Keep the live odds and the admin command unchanged.
 
+### The Eleven Assignments
+
+After the recall, use the staff register to open the next assignment. Crouch to read the staff list. Each room has a register behind the landing. It returns you to the archive and keeps your place. The outside journey still belongs to the same body. The Diary, vote, heirloom catalogue and moon follow the character.
+
+`Motions` owns the script and interactable positions. `Docket` saves the current stop and one-time results. `HouseStages` builds the rooms with the archive’s modded materials. `HouseAssignments` checks position and progress on the server. `HouseView` sends each observer only their own stage, plus the shared change in the sky. `HouseCast` and `HouseScenes` draw the actors and props without spawning traders or writing to the shop’s list of flamingos. The private function keeps its own roll, seats, lifecycle and captions.
+
+Combined acceptance for [#3823](https://github.com/cybersicilian/exilecraft/issues/3823) follows the register order. Restart between actions and try two characters at different stops.
+
+1. **The Chosen One** — Take the lever and pull during any of five turns. Ring the bell, watch the crown descend, then check Veyr’s entry in the Chronicle and the nearby rumour pool. Only Turnip gets Nev’s line about his reflection. Veyr is the kingdom in the story. Its ruler never displaces a simulation dynasty.
+2. **A Death in the Family** — Take Kev to the obituary, undertaker, bill, pew and invitation. Check he moves to the next seat before the invitation arrives.
+3. **A Matter of National Security** — Cross three moving lights. Get caught, then retry, open the packet, compare Gran’s copy and ring the bell. Check the truce in the Chronicle.
+4. **The Man Behind the Man Behind the Man** — Follow the chambers past the king, adviser, council, Order, demon, Dev and Lev. Read the plaque and check the unassisted vote.
+5. **An Unexpected Item in the Bagging Area** — Read the receipt and take the door. Approach an open shore in the Overworld. Use the bank under Ned twice. Pay 100 garnets empty-handed, trade a clock or crouch empty-handed. Check insufficient funds, removed banks, a second observer’s sky and recovery on logout. The moon comes back. Its miniature orbits and grants night vision at night. Check both sky renderers.
+6. **The Tall Delegation** — Walk the robe to the steps, duck under the lintel, offer a bare hand, steer to the chair and find the lavatory. Ring for the roll and watch the robes come off before Bev speaks.
+7. **The Greater Good** — Move the pot, set the noon latch, dress the smith, lift a wheel, ring twice and leave the sock. The market runs on its own clock. Watch the chicken, crowd, runaway carriage, stall and strike bring the pair together. The lightning has no world damage.
+8. **The Truth Is Out There** — Read the board for the warrant and monarch. Alternate five scraps with five reports. Sev asks about the mushrooms on the third.
+9. **The Annual General Meeting** — Verify each of seventeen seals, then issue the ballot. Weigh, search and declare. Check 3, 2, 4, 1, 2, 0 and 487,391 in that order, then Kev’s recount.
+10. **Provenance** — Enter three historical rooms and plant the sword, crown and ring. Compare each appraisal, its title and history. These are Rhev’s gallery impressions using the heirloom art system. They never duplicate a live character’s stock.
+11. **The Last Person You'd Suspect** — Use the winning candidate’s ordinal, then 3, 2, 4, 1, 2, 6. Ring, reverse eight random flashes, then cross four moving beams in 130 ticks. Verify resets. Descend, wait, look at the throne up close, wait again, turn and walk away. Check that only the parting caption appears.
+
+Check a historical room and the palace portrait, a sample of delve plots and occasional cutscenes for the silent background bird. Only a placed purchase should change Rhev’s door odds. Run `DocketTest`, `HouseRulesTest`, `EmporiumRulesTest` and the expanded `HouseGameTest` before live acceptance.
+
 ## Rhev Boul's Emporium (2026-12-04, Ian's calls)
 
 Ian: "Rhev Boul's Emporium of Mystical Supplies and Sundries is a magical store that can appear through any door
