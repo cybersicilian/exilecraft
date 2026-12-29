@@ -3,13 +3,13 @@
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 usage() {
-    echo "Usage: $0 GAME [--mac-footprint|--mac-idle-control|--mac-swap|--mac-stencil|--mac-screen|--mac-combined|--mac-combined-hd]" >&2
+    echo "Usage: $0 GAME [--mac-footprint|--mac-idle-control|--mac-swap|--mac-stencil|--mac-screen|--mac-combined|--mac-combined-hd|--mac-warm]" >&2
     exit 2
 }
 [[ $# -eq 1 || $# -eq 2 ]] || usage
 color=false
 case "${2:-}" in
-    --mac-swap|--mac-stencil|--mac-screen|--mac-combined|--mac-combined-hd) color=true ;;
+    --mac-swap|--mac-stencil|--mac-screen|--mac-combined|--mac-combined-hd|--mac-warm) color=true ;;
     --mac-footprint|--mac-idle-control) ;;
     "") [[ $# -eq 1 ]] || usage ;;
     *) usage ;;
@@ -51,14 +51,21 @@ for entry in "$dev"/artifacts/neoforge-21.1.267{,-merged,-client-extra-aka-minec
     cp="$cp:$entry"
 done
 compile=(javac -J-Xmx320m -J-XX:ActiveProcessorCount=1 -proc:none --release 21 -sourcepath '' -cp "$cp")
-"${compile[@]}" -d "$out" "$core"/client/perf/{CavePostChain,CaveSwapTarget,TargetBindings}.java \
+"${compile[@]}" -d "$out" "$core"/client/perf/{CavePostChain,CaveSwapTarget,TargetBindings,CaveOutput}.java \
     "$core"/mixin/compat/alexscaves/{CavePostChainMixin,CaveTargetMixin,CaveSwapMixin}.java "$core"/mixin/compat/neoforge/ScreenEffectsMixin.java tools/perf/frames/OfflineMixin.java
-"${compile[@]}" -d "$out/test" tools/perf/caves/*.java
+"${compile[@]}" -d "$out/test" tools/perf/caves/*.java \
+    "$core"/mixin/compat/CompatMixinPlugin.java "$core"/compat/{DeferredScreens,MixinAudit,MixinAuditExtension,RegistrySuppliers,StateTraitLayout,StateViews}.java \
+    tools/perf/options/{CheckOptimizationOptions,LoadingModList,ModFileInfo}.java
+(cd "$out"; java -Xmx164m -XX:ActiveProcessorCount=1 -ea -cp "$out/test:$cp" CheckCaveGates)
 (cd "$out"; java -Xmx164m -XX:ActiveProcessorCount=1 -ea -cp "$out/test:$cp" WeaveSwap)
 if [[ $# -eq 2 ]]; then
     if [[ "$color" == true ]]; then cp="$out/swap:$cp"; fi
     perf="$PWD/tools/perf"
     cd "$out"
+    if [[ $2 == --mac-warm ]]; then
+        python3 -B "$perf/measure_warm_caves.py" "$out/test:$cp"
+        exit
+    fi
     python3 -B "$perf/cave_physical.py" "$out/test:$cp" "$2"
     exit
 fi
@@ -68,3 +75,6 @@ args=(-Xmx320m -XX:ActiveProcessorCount=1 -ea -Djava.awt.headless=true)
 if [[ $(uname -s) == Darwin ]]; then args+=(-XstartOnFirstThread); fi
 java "${args[@]}" -cp "$out/test:$cp" CheckCaveGL
 java "${args[@]}" -Dfixture.swap=true -cp "$out/test:$out/swap:$cp" CheckCaveGL
+for compact in false true; do
+    java "${args[@]}" -Dexilecraft.compact="$compact" -Dfixture.swap=true -cp "$out/test:$out/swap:$cp" CheckCaveGL check
+done

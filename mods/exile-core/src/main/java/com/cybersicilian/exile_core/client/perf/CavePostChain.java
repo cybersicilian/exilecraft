@@ -34,13 +34,21 @@ public final class CavePostChain extends PostChain {
         return chain.getTempTarget("swap") instanceof Scratch scratch ? scratch.beginPasses() : null;
     }
 
+    /** An optional reserve only handles the registry's final target. */
+    public interface Output {
+        void activate();
+        void leave();
+    }
+
     /** Marker for chains whose owners immediately resize all targets before drawing. */
     public static final class Eager extends PostChain {
         private final boolean loaded;
+        private final Output output;
 
         private Eager(TextureManager textures, ResourceProvider provider, RenderTarget screen,
                       ResourceLocation id) throws IOException {
             super(textures, provider, screen, id);
+            output = getTempTarget("final") instanceof Output target ? target : null;
             loaded = true;
         }
 
@@ -57,7 +65,13 @@ public final class CavePostChain extends PostChain {
             return new Eager(textures, provider, screen, id);
         }
 
+        @Override public void close() {
+            if (output != null) output.leave();
+            super.close();
+        }
+
         @Override public void process(float time) {
+            if (output != null) output.activate();
             try (var pass = begin(this)) {
                 super.process(time);
             }

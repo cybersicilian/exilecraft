@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 07:59 MST, by codex-mcp-client: #3737 Deployed eight map layers and Players on Seattle. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 08:19 MST, by codex-mcp-client: #3709 One ready cave output, 234 pixel checks. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -70,7 +70,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [#3813](https://github.com/cybersicilian/exilecraft/issues/3813)** · Creation draws 10 boons and 10 flaws. Twelve new flaws. Pair Rules and Core (creation_view v3) in #3798. Focused Java 21, 40 tests and 21,156 offline rolls passed.
 
-**2026-12-29 · [WATUT previews](docs/cave-effects.md#watut-screen-previews) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Both profiles avoid repeated screen capture allocations. Verify first use, reopen and rejoin in game.
+**2026-12-29 · [Cave reserve](docs/cave-effects.md#one-ready-output) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Trial off. Check WATUT reopen and all three cave effects on both profiles.
 
 **2026-12-29 · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Pair nearby, Ledger and trade v2 from the latest interaction-lag receipt. Run batchCandidatesPreserveOrdinaryMatches. Check both inventories, stump, locks, Research, rapid offers (#3801), arena protections, Catalogue and XP.
 
@@ -491,6 +491,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 08:19 MST** · codex-mcp-client · `h-9a1fa9` — #3709 One ready cave output, 234 pixel checks. **Next:** #3798 Check Iris and frame times.
 - **2026-12-29 07:58 MST** · codex-mcp-client · `h-b42a5f` — #3812 Census Boards by new and existing halls. **Next:** Run CensusFixtureGameTest and paired Survival on old and new towns.
 - **2026-12-29 07:55 MST** · codex-mcp-client · `h-93c630` — #3461 Feats now follow the sky, water, wildlife, tree ages, containers and recorded events. **Next:** #3749 paired world trials and perk_verbs.
 - **2026-12-29 07:52 MST** · codex-mcp-client · `h-2a95dd` — #3798 five interaction fixes e4b37fc6b0. **Next:** Reconcile latest interaction-lag receipt and test paired nearby v2.

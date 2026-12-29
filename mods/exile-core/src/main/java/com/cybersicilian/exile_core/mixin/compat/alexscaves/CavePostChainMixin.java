@@ -1,6 +1,9 @@
 package com.cybersicilian.exile_core.mixin.compat.alexscaves;
 
 import com.cybersicilian.exile_core.client.perf.CavePostChain;
+import com.cybersicilian.exile_core.client.perf.CaveOutput;
+import com.llamalad7.mixinextras.sugar.Share;
+import com.llamalad7.mixinextras.sugar.ref.LocalRef;
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import java.io.IOException;
 import net.minecraft.client.renderer.PostChain;
@@ -18,7 +21,13 @@ abstract class CavePostChainMixin {
     @Redirect(method = "onInitializeOutline", require = 1, allow = 1,
             at = @At(value = "NEW", target = "net/minecraft/client/renderer/PostChain"))
     private static PostChain exile$buffers(TextureManager textures, ResourceProvider resources,
-                                            RenderTarget main, ResourceLocation id) throws IOException {
-        return CavePostChain.create(textures, resources, main, id, Boolean.getBoolean("exilecraft.optimize.caveEffects"));
+                                            RenderTarget main, ResourceLocation id,
+            @Share("exile$reserve") LocalRef<CaveOutput.Batch> reserve) throws IOException {
+        var chain = CavePostChain.create(textures, resources, main, id, Boolean.getBoolean("exilecraft.optimize.caveEffects"));
+        if (chain instanceof CavePostChain.Eager && chain.getTempTarget("final") instanceof CaveOutput output) {
+            if (reserve.get() == null) reserve.set(new CaveOutput.Batch());
+            output.join(reserve.get());
+        }
+        return chain;
     }
 }

@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.mixin.compat.alexscaves;
 
 import com.cybersicilian.exile_core.client.perf.CavePostChain;
+import com.cybersicilian.exile_core.client.perf.CaveOutput;
 import com.cybersicilian.exile_core.client.perf.CaveSwapTarget;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -18,6 +19,9 @@ abstract class CaveSwapMixin {
     @WrapOperation(method = "resize", at = @At(value = "INVOKE",
             target = "Lcom/mojang/blaze3d/pipeline/RenderTarget;resize(IIZ)V"), require = 1, allow = 1)
     private void exile$resize(RenderTarget target, int w, int h, boolean clear, Operation<Void> original) {
+        if (target instanceof CaveOutput output) {
+            if (output.hold(w, h) || output.reset(w, h, clear)) return;
+        }
         if ((Object)this instanceof CavePostChain.Eager chain
                 && (target == chain.getTempTarget("swap") || target == chain.getTempTarget("final"))
                 && CaveSwapTarget.resetIfUnchanged(target, w, h, clear)) return;
@@ -33,6 +37,8 @@ abstract class CaveSwapMixin {
         // resize and updates every pass before the registry exposes the final target.
         if (depth && (Object)this instanceof CavePostChain.Eager chain && chain.loadingTargets()) {
             if ("swap".equals(name)) return new CaveSwapTarget(1, 1, clear);
+            if ("final".equals(name) && chain.getName().startsWith("alexscaves:")
+                    && CaveOutput.enabled()) return new CaveOutput();
             if ("final".equals(name)) return original.call(1, 1, true, clear);
         }
         if (depth && "swap".equals(name) && (Object)this instanceof CavePostChain)

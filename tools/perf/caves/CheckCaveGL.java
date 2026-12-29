@@ -489,7 +489,8 @@ public class CheckCaveGL {
             RenderSystem.initRenderThread();
             Tesselator.init();
             System.out.println("GL "+glGetString(GL_VERSION));
-            if (args.length==0) {
+            if (args.length==1) WarmCaves.run(args[0]);
+            else if (args.length==0) {
                 check();
                 if (SWAP) CheckScreenGL.screenCheck();
             }

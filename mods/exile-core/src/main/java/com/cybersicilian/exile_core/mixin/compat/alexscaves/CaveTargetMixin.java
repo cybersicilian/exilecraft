@@ -16,8 +16,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 abstract class CaveTargetMixin {
     @Shadow @Final private PostChain postChain;
 
-    @Inject(method = "getRenderTarget", at = @At("HEAD"), require = 1, allow = 1)
+    @Inject(method = "getRenderTarget", at = @At("RETURN"), require = 1, allow = 1)
     private void exile$beforeDepthCopy(CallbackInfoReturnable<RenderTarget> cir) {
         if (postChain instanceof CavePostChain deferred) deferred.prepareForDraw();
+        else if (cir.getReturnValue() instanceof CavePostChain.Output output)
+            output.activate();
     }
 }

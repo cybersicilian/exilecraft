@@ -419,6 +419,55 @@ resident savings. Resolution, driver and other work during a resource reload
 will affect the game result. Check first load, reload and fullscreen changes
 in both profiles on Windows before revising system requirements.
 
+## One ready output
+
+This client trial is off in both profiles. With **Effect buffer memory** on
+and **Defer cave effects** off, use `-Dexilecraft.experiment.warmCaves=true`.
+Normal (Standard) also needs `-Dexilecraft.experiment.shared=true`.
+Remove the trial flag and restart to restore the usual three ready outputs.
+Defer cave effects takes precedence. The existing version and resource checks
+still apply.
+
+At registry reload the three bundled effects get one full-size reserve
+between them. The first request takes that unused framebuffer, including
+color, depth and stencil. A queued effect can take it during processing.
+Each remaining effect grows its own output on demand. No drawn image is
+handed to another effect. Outputs stay large once requested, even when
+the effect disappears. Closing the registry releases an unused reserve.
+The shared scratch texture, menu blur and entity outlines are unchanged.
+
+### Mac fixture results
+
+One serial run with eight fresh JVMs compared the existing shared-scratch
+path to the trial on Java 21 and Metal OpenGL 4.1 with stencil enabled.
+The table gives the difference in process growth from the warmed empty
+registry, in decimal MB. Each reading uses the median of the last five
+samples over two seconds. Requests were purple witch, hologram, irradiation.
+These are target lookups with a GPU wait. No world or game frame was timed.
+
+| Profile | Window | Before requests | After one | After two | First / second / third lookup in ms |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Compact | 1920 × 1080 | 38.14 | 38.08 | 18.91 | 0.19 / 6.04 / 5.59 |
+| Normal | 1920 × 1080 | 38.11 | 38.19 | 19.02 | 0.27 / 7.21 / 6.08 |
+| Compact | 3456 × 2168 | 137.30 | 137.30 | 68.50 | 0.17 / 6.75 / 6.62 |
+| Normal | 3456 × 2168 | 137.27 | 137.30 | 68.57 | 0.18 / 11.77 / 7.75 |
+
+After all three requests the difference was under 0.1 MB. After release
+the two baselines drifted by up to 8.46 MB, so the last digits describe
+the samples only. An earlier prototype measured 38.08–38.13 MB and
+137.23–137.36 MB after one request. Avoid adding these numbers to the
+deferred trial below. The two trials cover the same outputs.
+
+Run `~/.local/bin/agent-check --gib 1.5 -- bash tools/perf/check-cave-effects.sh "$GAME"`
+for the gate matrix, pixel and lifetime tests. Append `--mac-warm` for
+process samples. In that report `off` is the existing shared-scratch path
+and `auto` is the explicitly enabled trial. The table uses `adjustedSavings`.
+The first lookup requires no new full-size allocation in any of six orders.
+Secondary allocations can still stall a frame. Before considering a default,
+check all effects, portals, actual shader packs with Iris, reloads and
+rejoin in both profiles. Check any mod that caches framebuffer IDs before
+the registry hands out its targets. Track real frame times and RAM in [#3709](https://github.com/cybersicilian/exilecraft/issues/3709).
+
 ## Deferred allocation
 
 The **Defer cave effects** option is experimental and off in both profiles. It affects only the three Alex’s Caves Continued 1.1.3 post-processing chains. Toggle it in the Exilecraft launcher and restart. The published .7 build has no such option.
