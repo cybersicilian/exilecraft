@@ -4,6 +4,8 @@ from threading import local
 from dataclasses import dataclass
 from hashlib import sha256
 from itertools import islice
+from pathlib import Path
+import sys
 import json
 import re
 import struct
@@ -81,6 +83,14 @@ def bundle(z, label):
             upstream.pop(path,None)
     if "mods/exile_core.jar" not in layers:
         raise ValueError("Missing Exile Core")
+    # A combined Nightly can reuse a previous archive without running export.sh.
+    if version == "0.1.0-alpha.20261227.9":
+        root = Path(__file__).resolve().parents[2]
+        tools = str(root / "pack/tools")
+        if tools not in sys.path:
+            sys.path.insert(0, tools)
+        from verify_sprites import tool_resources, verify
+        verify(z, tool_resources(root, version))
     records = []
     for path,info in sorted(layers.items()):
         digest = sha256(z.read(info)).hexdigest()

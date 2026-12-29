@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 22:17 MST, by codex-mcp-client: #3785 Crafting grids show counts and preview drag splits. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 22:27 MST, by codex-mcp-client: #3781 .9 requires all 102 tool models and 43 PNGs. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -80,7 +80,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-28 · [Field guides](docs/bestiary.md) · [#3782](https://github.com/cybersicilian/exilecraft/issues/3782)** · 1,236 creatures, 625 plants and 207 minerals passed the Java readers. Exact searches can identify locked pages. Targeted javac and offline sync passed. Combined client pending.
 
-**2026-12-28 · Tool textures [#3781](https://github.com/cybersicilian/exilecraft/issues/3781)** · All 102 striped models now use NeoForge’s tool parent. Offline .8 replay resolved 262/262 layers. Optional local .8 pack “Exilecraft - Tool Models” installed, left unselected during play.
+**2026-12-28 · Tool textures [#3781](https://github.com/cybersicilian/exilecraft/issues/3781)** · .9 requires `0eec133e16`. Export and delivery check 102 models and 43 PNGs in the effective client JAR. Rebuild Exile Tinkers. Verify without the temporary .8 pack. Scope in `night9/tool-models-3781.json`.
 
 **2026-12-28 · Controls [#3780](https://github.com/cybersicilian/exilecraft/issues/3780)** · J opens the Ledger and H recalls How-to. Twelve former shortcuts move on fresh and carried defaults. On foot the sprint key accepts eight directions and sprint jumps track travel. Pinned Java 21 compile, four unit checks, 545 defaults and a 512-key .8 replay passed. Ian selected .9. Pending in-game verification. Published .8 unchanged.
 
@@ -373,6 +373,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md) · [17:06–18:01 MST](docs/handoff/deltas-2026-12-28-evening.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-28 22:27 MST** · codex-mcp-client · `main` `0d7cfc1`→`e27d079` (1 commit) · `h-5bfd04` — #3781 .9 requires all 102 tool models and 43 PNGs. Manifest rehearsal rejected both stale JARs and accepted repaired .8 inputs. **Next:** Check the actual .9 client with its temporary .8 resource pack off. **Decided:** Validate export and delivery because combined packs may reuse old archives.
 - **2026-12-28 22:17 MST** · codex-mcp-client · `main` `85543b1`→`46bc8ea` (3 commits) · `h-6ec40b` — #3785 Crafting grids show counts and preview drag splits. Targeted javac and all 14 grid tests passed. **Next:** Run hand_work and verify labels, wheel, cancel and inlay in a matching combined build. **Decided:** Keep surplus in hand and recheck the whole sweep on the server. Only general grids take sweeps so tray actions stay intact. **Issues:** opened #3785.
 - **2026-12-28 22:16 MST** · codex-mcp-client · `main` `b9727c5`→`46bc8ea` (16 commits) · `h-86825e` — #3461 All 356 deferred perks have hooks and guides. Standalone javac, 289 action codecs and the 1,617-perk audit passed. **Next:** Run perk_verbs and play checks on next approved build (#1818 #1819 #1821). Feats remain separate. **Decided:** Alt + Use keeps ordinary interactions available. Server checks the target and stacks again.
 - **2026-12-28 22:15 MST** · codex-mcp-client · `main` `c9713f2`→`46bc8ea` (4 commits) · `h-e424c7` — #3786 Grid purchases show full price, bound keys and refusal. Locked cells precede Carry On. Javac and isolated payment checks passed. **Next:** #3786 Run GridInlayGameTest and check 9 vs 10 in Survival. **Decided:** Reserve locked top cells only so the station stays movable. Preserve the 10-garnet stump price. **Issues:** opened #3786.
