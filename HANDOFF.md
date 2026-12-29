@@ -505,9 +505,9 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-29 12:02 MST** · codex-mcp-client · `main` `dac0969`→`de3565b` (10 commits) · `h-b1880b` — #3709 Reuse overlapping template palettes. **Next:** #3798 Check placement and RAM. **Decided:** Bound reuse at 96.
 - **2026-12-29 11:39 MST** · codex-mcp-client · `h-eeb77b` — Desktop Changelog #3706 groups notes by topic and highlights player actions. **Next:** Include in the next authorized signed launcher update.
 - **2026-12-29 11:32 MST** · codex-mcp-client · `h-a0c867` — #3823 House of Boul. **Next:** Combined arch, town and council playtest. **Issues:** opened #3823.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-29 11:24 MST** · codex-mcp-client · `h-db8c9f` — #3709 Neighbor scan verified 435 .8 jars. **Next:** Replay work/neighborcheck after queue clears.
 - **2026-12-29 11:02 MST** · codex-mcp-client · `h-546fdd` — World map routes and live caravan cargo 856826de58. **Next:** #3737 #3798 Verify fog, loads and arrival in paired .9.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-29 11:01 MST** · codex-mcp-client · `h-0cf39c` — #3709 Inline template positions. **Next:** #3798 Check terrain and RAM.
 - **2026-12-29 10:48 MST** · codex-mcp-client · `h-cd54a2` — #3798 Mob skins 9a958d8fa8, 28 sheets and 25 tests passed. **Next:** Check mob lighting in .9.
 - **2026-12-29 10:43 MST** · codex-mcp-client · `h-f77065` — #3461 Field gear, summons, sentries, artillery, Performance and collectors. **Next:** #1821 Playtest in combined .9.
