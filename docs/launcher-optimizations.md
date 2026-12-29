@@ -99,7 +99,7 @@ Read `.exilecraft-optimizations.json` beside `.minecraft`. Schema 1 includes `ma
 | Compact | Skin layer cache | `layers` |
 | Cold | Defer meshes | `meshes` |
 | Cold | Resource lists | `locations` |
-| Cold | Item tooltips | `tooltips` |
+| Shared | Item tooltips | `tooltips` |
 | Cold | Sky rendering | `sky` |
 | Shared | [Accessory checks](mod-costs.md) | `slotNames` |
 | Shared | [Weapon attachments](mesh-memory.md#attachment-name-checks) | `attachmentNames` |
