@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.recipes.page;
 
 import static com.cybersicilian.exile_core.recipes.page.Paper.*;
 
+import com.cybersicilian.exile.rules.Workshop;
 import com.cybersicilian.exile_core.food.ExileFood;
 import com.cybersicilian.exile_core.recipes.PageKind;
 import com.cybersicilian.exile_core.recipes.Things;
@@ -24,7 +25,8 @@ final class KitchenPages {
     static final class Dish extends Page {
         private final WorkshopRecipes.Recipe recipe;
         private final List<Things> ings = new ArrayList<>();
-        private final List<Things> appliances = new ArrayList<>();
+        private record Appliance(String kind, Things blocks) {}
+        private final List<Appliance> appliances = new ArrayList<>();
         private final List<Things> byproducts = new ArrayList<>();
         private final Things output;
         /** The appliance tags' prefix: {@code kitchen/} for the Cook's Table, {@code workshop/<domain>/} for the others. */
@@ -46,21 +48,32 @@ final class KitchenPages {
                 if (!e.isEmpty()) ings.add(e);
             }
             for (String kind : recipe.needs()) {
+                // World conditions such as @heat/starfire describe the room, never a block tag.
+                if (kind.startsWith(Workshop.CONDITION)) continue;
                 Things blocks = blocks(TagKey.create(Registries.BLOCK, Paper.id(kindPrefix + kind)));
-                if (!blocks.isEmpty()) appliances.add(blocks);
+                if (!blocks.isEmpty()) appliances.add(new Appliance(kind, blocks));
             }
             this.output = Things.of(recipe.result());
             for (WorkshopRecipes.Out b : recipe.byproducts()) byproducts.add(Things.of(b.stack()));
             inputs.addAll(ings);
             catalysts.add(Things.of(table));
-            catalysts.addAll(appliances);
+            for (Appliance appliance : appliances) catalysts.add(appliance.blocks());
             outputs.add(output);
             outputs.addAll(byproducts);
             this.height = 66 + textHeight(line(), 142) + 2;
         }
 
         private Component line() {
-            return tr(kindPrefix.equals("kitchen/") ? "kitchen.line" : "workshop.line", recipe.ring(), recipe.ring(), recipe.ring(), time((int) Math.round(recipe.seconds() * 20)));
+            var line = Component.translatable("exile_core.recipes." + (kindPrefix.equals("kitchen/") ? "kitchen.line" : "workshop.line"),
+                    recipe.ring(), recipe.ring(), recipe.ring(), time((int) Math.round(recipe.seconds() * 20)));
+            for (String kind : recipe.needs()) {
+                if (!kind.startsWith(Workshop.CONDITION)) continue;
+                String id = kind.substring(Workshop.CONDITION.length());
+                String label = id.startsWith("heat/") ? id.substring(5) + " heat" : id;
+                line.append(" · ").append(Component.translatableWithFallback("exile_core.recipes.condition."
+                        + id.replace('/', '.'), label.replace('_', ' ').replace('/', ' ')));
+            }
+            return line;
         }
 
         @Override
@@ -70,10 +83,9 @@ final class KitchenPages {
             w.addSlot(output, 92, 9).large(true);
             for (int i = 0; i < Math.min(byproducts.size(), 2); i++) w.addSlot(byproducts.get(i), 124, 4 + i * 18);
             int x = 4;
-            for (int i = 0; i < recipe.needs().size() && i < appliances.size(); i++) {
-                String kind = recipe.needs().get(i);
-                w.addSlot(appliances.get(i), x, 44).catalyst(true)
-                        .appendTooltip(Component.translatable("exile_core.recipes." + kindPrefix.replace('/', '.') + "kind." + kind));
+            for (Appliance appliance : appliances) {
+                w.addSlot(appliance.blocks(), x, 44).catalyst(true)
+                        .appendTooltip(Component.translatable("exile_core.recipes." + kindPrefix.replace('/', '.') + "kind." + appliance.kind()));
                 x += 18;
             }
             inkWrapped(w, line(), 4, 66, 142, FADED);

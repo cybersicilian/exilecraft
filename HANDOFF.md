@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-29 · Recipe hover [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · PageSheet supplies hover colors. KitchenPages prints world conditions without block tag lookup. Recheck first Ledger recipe hover, Starfire and hidden items in paired .9.
+
 **2026-12-29 · [Nightly .9 #3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Cave, ocean and dimension art landed in `a1855f67ec`. Generator checks and 12 offline tests passed. Check reefs, gem nests and glowing plants in the combined client.
 
 **2026-12-29 · [Nightly .9 production](https://github.com/cybersicilian/exilecraft/issues/3798)** · 213 routes, costs, 13 fortifications, portal access and pack supply together (#3760 #3755). Check formation, ammunition, permissions, output and progression in paired play.

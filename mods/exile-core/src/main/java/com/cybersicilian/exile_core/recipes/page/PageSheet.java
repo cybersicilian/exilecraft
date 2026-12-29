@@ -130,7 +130,7 @@ public final class PageSheet {
             t.draw(g, x + in, y + in);
             t.drawAmount(g, font, x + in, y + in);
             if (catalyst) Plate.catalyst(g, x + in, y + in);
-            if (in(mx, my)) g.fillRenderType(net.minecraft.client.renderer.RenderType.guiOverlay(), x + in, y + in, x + in + 16, y + in + 16, 0x50FFF4D0);
+            if (in(mx, my)) g.fill(net.minecraft.client.renderer.RenderType.guiOverlay(), x + in, y + in, x + in + 16, y + in + 16, 0x50FFF4D0);
         }
     }
 
