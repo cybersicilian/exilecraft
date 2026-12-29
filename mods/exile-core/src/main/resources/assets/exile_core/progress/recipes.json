@@ -3559,6 +3559,12 @@
     "createaddition:rolling_mill",
     "createaddition:copper_wire"
   ],
+  "exile_frontier:tolling_ring/wooden_barrel": [
+    "exile_core:spruce_barrel"
+  ],
+  "exile_frontier:tolling_ring/wooden_chest": [
+    "exile_core:oak_chest"
+  ],
   "exile_frontier:warden/ambrosium": [
     "aether:ambrosium_torch"
   ],

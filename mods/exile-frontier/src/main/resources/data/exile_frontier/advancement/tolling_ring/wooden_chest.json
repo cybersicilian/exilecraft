@@ -1,0 +1,52 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_core"
+    }
+  ],
+  "parent": "exile_frontier:tolling_ring/root",
+  "display": {
+    "icon": {
+      "id": "exile_core:oak_chest"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.tolling_ring.wooden_chest"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.tolling_ring.wooden_chest.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "#exile_core:pack_chests",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/keep",
+          "exile_core:landfall/copper"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

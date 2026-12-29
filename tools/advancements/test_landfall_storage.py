@@ -1,4 +1,4 @@
-"""The initial 2×2 stump supports independent loose-item stores before the first fire."""
+"""Independent storage choices from the first stump to copper joinery."""
 from fnmatch import fnmatchcase
 import json
 import unittest
@@ -9,6 +9,8 @@ from walk import Player, load
 RES = Path(__file__).resolve().parents[2] / "mods/exile-core/src/main/resources"
 CORE = RES / "data/exile_core"
 LAND = "exile_core:landfall/"
+RING = "exile_frontier:tolling_ring/"
+COPPER_STORES = {"chest": ["PIP", "P P", "PPP"], "barrel": ["PIP", "P P", "PIP"]}
 STORES = {
     "basket": ("exile_core:basket", "basket", ["SC", "CS"]),
     "wooden_crate": ("#exile_core:wooden_crates", "oak_crate", ["PP", "PC"]),
@@ -88,3 +90,56 @@ class FirstStorage(unittest.TestCase):
                 player.award_own(LAND + "first_night")
                 player.settle()
                 self.assertTrue(player.has(LAND + "route_keep"))
+
+    def test_copper_store_tags_cover_exactly_the_matching_recipes(self):
+        skills = read(CORE / "exile/recipe_skills/pack_storage.json")
+        self.assertEqual((skills["skill"], skills["level"], skills.get("hard", False)), ("construction", 5, False))
+        for kind, pattern in COPPER_STORES.items():
+            with self.subTest(kind=kind):
+                key = RING + "wooden_" + kind
+                adv = self.advs[key]
+                tag = "pack_" + kind + "s"
+                self.assertEqual(adv["criteria"]["c0"], {
+                    "trigger": "exile_core:hint", "conditions": dict(trigger="place", match="#exile_core:" + tag, count=1)})
+                variants = set(blocks(tag))
+                recipes = [read(p) for p in (CORE / "recipe").glob("*_" + kind + ".json")]
+                matching = {r["result"]["id"]: r for r in recipes if r.get("group") == "exile_core:" + kind}
+                self.assertEqual(variants, set(matching))
+                self.assertTrue(variants <= set(skills["recipes"]))
+                self.assertTrue({"exile_core:oak_" + kind, "exile_core:maple_" + kind} <= variants)
+                self.assertEqual(self.recipes[key], [adv["display"]["icon"]["id"]])
+                self.assertIn(self.recipes[key][0], variants)
+                for item, recipe in matching.items():
+                    self.assertEqual(recipe["pattern"], pattern, item)
+                    self.assertEqual(recipe["key"]["I"], {"tag": "c:ingots/copper"}, item)
+                    wood = item.split(":")[1].removesuffix(kind)
+                    crate = read(CORE / "recipe" / (wood + "crate.json"))
+                    self.assertEqual(recipe["key"]["P"], crate["key"]["P"], item)
+
+    def test_copper_stores_accept_early_placement_in_either_order(self):
+        ring = next(t for t in self.tabs if t["act"] == 1)
+        keys = {RING + "wooden_" + kind for kind in COPPER_STORES}
+        self.assertTrue(keys <= set(ring["nodes"]))
+        self.assertTrue(keys.isdisjoint(ring["required"]))
+        for key in keys:
+            with self.subTest(first=key):
+                player = Player(self.advs, self.tabs)
+                player.award_own(key)
+                player.award_own(self.land["root"])
+                player.settle()
+                # Follow the normal route, including steps on trade tabs.
+                for _ in range(len(self.land["nodes"])):
+                    if player.has(ring["root"]):
+                        break
+                    step = player.next()
+                    self.assertIsNotNone(step)
+                    self.assertNotIn(step, keys)
+                    player.award_own(step)
+                    player.settle()
+                    ready = player.has(LAND + "keep") and player.has(LAND + "copper")
+                    self.assertEqual(player.has(key), ready, step)
+                self.assertTrue(player.has(ring["root"]))
+                self.assertEqual({k for k in keys if player.has(k)}, {key})
+                player.award_own(next(iter(keys - {key})))
+                player.settle()
+                self.assertTrue(all(player.has(k) for k in keys))

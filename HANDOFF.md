@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 07:20 MST, by codex-mcp-client: #3798 .9 interaction fixes landed in 5e63735c4a. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 07:26 MST, by codex-mcp-client: #3809 Copper storage goals for all 82 woods. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -68,7 +68,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [Lodestone depth](docs/cave-effects.md#lodestone-scene-depth) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Both profiles defer scene depth for Lodestone particles. Check first use, Iris and frame times.
 
-**2026-12-29 · [Landfall storage #3809](https://github.com/cybersicilian/exilecraft/issues/3809)** · Basket, wooden crate and hide sack are independent stump goals. A stockpile counts early. The route still waits for fire and night. 48 advancement and 3 wiki tests passed. Check placement and full sack pickup in the next combined client.
+**2026-12-29 · [Landfall storage #3809](https://github.com/cybersicilian/exilecraft/issues/3809)** · Stump stores and early stockpile credit lead to optional Act 1 chests and barrels after stockpile and copper. Fire and night still gate the route. See tools/advancements/test_landfall_storage.py.
 
 **2026-12-29 · #3801** · Party trade and nearby discovery sharing are integrated in `352ff644a` and `449e983bb`. The standalone trade staging check passed 10,000 randomized cases; paired acceptance remains open. This request prohibited Gradle and game boots.
 
@@ -153,7 +153,7 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 ## Triage
 - Human, S, #3810 — Check remedies and rejoin.
 
-- Human, S, #3809 — Check pre-fire containers, stockpile credit after night, solo and shared work, old saves and both power networks.
+- Human, S, #3809 — Check early stores, sack pickup, stockpile credit after night, chest/barrel placement, shared work, saves and both power networks.
 
 - Human, S, #3807 — Try both tiers in a fresh lodge, sheepfold and settler capital after .9 integration.
 
@@ -482,6 +482,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md) · [17:06–18:01 MST](docs/handoff/deltas-2026-12-28-evening.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 07:26 MST** · codex-mcp-client · `h-66b03d` — #3809 Copper storage goals for all 82 woods. **Next:** Check chest and barrel placement, mixed and single-item storage in the next paired Survival run under #3809.
 - **2026-12-29 07:14 MST** · codex-mcp-client · `h-09b4d8` — #3709 #3798 Lodestone 1.8.2 scene depth on Compact and Normal. **Next:** Reconcile the memory receipt with the next #3798 source pin after 79f66405c.
 - **2026-12-29 07:12 MST** · codex-mcp-client · `ej/20261229-071009-858712` at `70dbd8e`, no commits · `h-4b56a0` — Audited integrated #3801 trade and discovery sharing; standalone staging check passed 10,000 randomized cases. **Next:** Paired play remains for consent, cancellation, disconnect, full inventories, discovery XP and private marks; no Gradle or boot permitted in this request. **Decided:** Keep the already-integrated implementation and atlas changes; do not reapply prior work.
 - **2026-12-29 07:12 MST** · codex-mcp-client · `main` `056f2f0`→`a47bed1` (4 commits) · `h-60171d` — #3809 Landfall storage at the crafting stump. Verified 48 advancement tests, 3 wiki tests, generator parity, IDs and Acts 0–10 offline. **Next:** Next combined Survival run under #3809: place a basket, a non-oak crate or a sack before fire, move a full sack and check stockpile credit after night. **Decided:** Three independent placements. The stockpile can register before fire while route_keep still requires fire and night. Stand upright to plant posts.

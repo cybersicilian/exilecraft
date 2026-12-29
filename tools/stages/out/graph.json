@@ -21017,7 +21017,7 @@
    "exists": false,
    "hidden": false,
    "title": "Copper",
-   "description": "Fit a pick head, handle and binding on the stump. Mine copper, melt it in a crucible over a campfire, then take it by a raised grip with an empty hand and pour it into a fired mould.",
+   "description": "Fit a pick head, handle and binding on the stump. Mine copper and melt it in a crucible over a campfire. Lift a raised grip empty-handed and pour into a fired mould. Save one ingot for a chest or two for a barrel.",
    "pillar": "make",
    "criteria": [
     "2 raw copper",
@@ -30014,6 +30014,80 @@
     "give @s minecraft:nether_star 1",
     "give @s irons_spellbooks:diamond_spell_book 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The netherite tome\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:tolling_ring/wooden_chest",
+   "tab": "tolling_ring",
+   "tabTitle": "The Tolling Ring",
+   "node": "wooden_chest",
+   "act": 1,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "A Chest for Odds and Ends",
+   "description": "Place a chest for mixed supplies. On a 3×3 workbench grid, leave the centre empty. Put a copper ingot at the top middle and seven matching planks around it. Below Construction level 5 the craft can fail.",
+   "pillar": "store",
+   "criteria": [
+    "Place any wooden chest"
+   ],
+   "parent": "exile_frontier:tolling_ring/root",
+   "after": [
+    "exile_core:landfall/keep",
+    "exile_core:landfall/copper"
+   ],
+   "stage": "/function exile_stage:tolling_ring/wooden_chest",
+   "commands": [
+    "# A Chest for Odds and Ends (exile_frontier:tolling_ring/wooden_chest), act 1",
+    "gamemode survival @s",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s only exile_frontier:tolling_ring/root",
+    "advancement grant @s until exile_core:landfall/keep",
+    "advancement grant @s until exile_core:landfall/copper",
+    "exile trial skill all 5",
+    "give @s exile_core:basket 1",
+    "give @s exile_core:crucible 1",
+    "give @s minecraft:copper_ingot 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"A Chest for Odds and Ends\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:tolling_ring/wooden_barrel",
+   "tab": "tolling_ring",
+   "tabTitle": "The Tolling Ring",
+   "node": "wooden_barrel",
+   "act": 1,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "A Barrel for Bulk Goods",
+   "description": "Place a barrel for one kind of item. It holds more than a chest of the same grade. On a 3×3 workbench grid, put three matching planks down each side and a copper ingot above and below the empty centre.",
+   "pillar": "store",
+   "criteria": [
+    "Place any wooden barrel"
+   ],
+   "parent": "exile_frontier:tolling_ring/root",
+   "after": [
+    "exile_core:landfall/keep",
+    "exile_core:landfall/copper"
+   ],
+   "stage": "/function exile_stage:tolling_ring/wooden_barrel",
+   "commands": [
+    "# A Barrel for Bulk Goods (exile_frontier:tolling_ring/wooden_barrel), act 1",
+    "gamemode survival @s",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s only exile_frontier:tolling_ring/root",
+    "advancement grant @s until exile_core:landfall/keep",
+    "advancement grant @s until exile_core:landfall/copper",
+    "exile trial skill all 5",
+    "give @s exile_core:basket 1",
+    "give @s exile_core:crucible 1",
+    "give @s minecraft:copper_ingot 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"A Barrel for Bulk Goods\"}]"
    ]
   },
   {

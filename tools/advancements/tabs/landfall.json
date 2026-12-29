@@ -1051,7 +1051,7 @@
       "frame": "goal",
       "icon": "exile_core:crucible",
       "title": "Copper",
-      "description": "Fit a pick head, handle and binding on the stump. Mine copper, melt it in a crucible over a campfire, then take it by a raised grip with an empty hand and pour it into a fired mould.",
+      "description": "Fit a pick head, handle and binding on the stump. Mine copper and melt it in a crucible over a campfire. Lift a raised grip empty-handed and pour into a fired mould. Save one ingot for a chest or two for a barrel.",
       "criteria": [
         {
           "kind": "have",
@@ -3053,7 +3053,7 @@
       "icon": "minecraft:copper_ingot",
       "title": "Smelt copper in a crucible",
       "frame": "task",
-      "description": "Fit a pick head, handle and binding on the stump. Mine copper, melt it in a crucible over a campfire, then take it by a raised grip with an empty hand and pour it into a fired mould.",
+      "description": "Fit a pick head, handle and binding on the stump. Mine copper and melt it in a crucible over a campfire. Lift a raised grip empty-handed and pour into a fired mould. Save one ingot for a chest or two for a barrel.",
       "criteria": [
         {
           "kind": "advancement",

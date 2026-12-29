@@ -17,6 +17,44 @@
     ]
   },
   "nodes": {
+    "wooden_chest": {
+      "pillar": "store",
+      "after": [
+        "exile_core:landfall/keep",
+        "exile_core:landfall/copper"
+      ],
+      "required": false,
+      "icon": "exile_core:oak_chest",
+      "title": "A Chest for Odds and Ends",
+      "description": "Place a chest for mixed supplies. On a 3×3 workbench grid, leave the centre empty. Put a copper ingot at the top middle and seven matching planks around it. Below Construction level 5 the craft can fail.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "#exile_core:pack_chests",
+          "say": "Place any wooden chest"
+        }
+      ]
+    },
+    "wooden_barrel": {
+      "pillar": "store",
+      "after": [
+        "exile_core:landfall/keep",
+        "exile_core:landfall/copper"
+      ],
+      "required": false,
+      "icon": "exile_core:spruce_barrel",
+      "title": "A Barrel for Bulk Goods",
+      "description": "Place a barrel for one kind of item. It holds more than a chest of the same grade. On a 3×3 workbench grid, put three matching planks down each side and a copper ingot above and below the empty centre.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "#exile_core:pack_barrels",
+          "say": "Place any wooden barrel"
+        }
+      ]
+    },
     "heat": {
       "pillar": "power",
       "after": [
