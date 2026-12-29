@@ -178,6 +178,7 @@
     "neoforge.TagSnapshotMixin",
     "registry.MenuScreensMixin",
     "registry.RegistrySuppliersMixin",
+    "registry.BlockSuppliersMixin",
     "oritech.DeferredScreensMixin",
     "neoforge.StateCodecsMixin",
     "neoforge.StateSlotsMixin",

@@ -2,7 +2,7 @@
 
 [Memory #3709](https://github.com/cybersicilian/exilecraft/issues/3709) · [Release checks](play-measurements.md) · [Class and texture diagnostics](compact-residency.md)
 
-These twelve independent client trials are off by default. Compact accepts the individual
+These thirteen independent client trials are off by default. Compact accepts the individual
 flags below. Standard additionally needs `-Dexilecraft.experiment.shared=true`
 ([shared trials](content-consolidation.md)). They use Exile Core
 and the stock pack pins. No launcher setting, registry entry, asset, mod or heap limit
@@ -19,6 +19,7 @@ changes. Omit the property and relaunch to disable each trial.
 | `-Dexilecraft.experiment.menuScreens=true` | NeoForge 21.1.267, defer 298 screens from 23 mods | First menu latency |
 | `-Dexilecraft.experiment.deferredScreens=true` | Oritech 1.2.14, link typed factories on first use | First menu latency and extra wrappers after all menus open |
 | `-Dexilecraft.experiment.registrySuppliers=true` | NeoForge 21.1.267, shared block and item factory classes | Registry compatibility, first invocation |
+| `-Dexilecraft.experiment.blockSuppliers=true` | NeoForge 21.1.267, defer block entity classes across 18 mods | First chunk latency |
 | `-Dexilecraft.experiment.quadFaces=true` | FerriteCore 7.0.3, share identical baked faces | Extra bake CPU, object identity and cache mutations |
 | `-Dexilecraft.experiment.bakeKeys=true` | ModernFix 5.28.0, insertion-ordered model keys during reload | Index growth and event compatibility |
 | `-Dexilecraft.experiment.bakeVariants=true` | ModernFix 5.28.0, reuse repeated model variant strings | Grid order, cost for unique grids |
@@ -206,6 +207,82 @@ exclude Mixin transformation and real constructors. Neither establishes the
 process footprint or FPS. After #3750 compare registry and sync IDs, recipes, tabs,
 block and item construction, server joins, startup, GC, frame times and physical
 footprint in both profiles on the release JDK.
+
+## Deferred block entity factories
+
+The client trial `blockSuppliers` keeps 554 of 580 concrete block entity classes
+unloaded at the end of an isolated registration replay. It saves **11.30–11.36 MiB**
+of Metaspace at that point. After resolving every constructor the difference
+shrinks to **0.85–0.88 MiB**. These are increments in used JVM class metadata.
+Other game code can load the same classes early. The replay cannot predict total
+process memory, world coverage or FPS.
+
+Across 19 registration methods in 18 pinned mods, 609 supplier expressions
+include 24 custom targets and five intermediate return types. Those 29 stay
+unchanged. Five of the remaining 580 keep their original eager factories.
+In preliminary tests, deferring everything in a smaller set of 520 led to
+13.44 ms of thread CPU for one lookup. Keeping the boss spawner, crafting
+machine, crystal assembler, pulverizer and enchanting Wixie cauldron eager
+also links 20 Minetorio peers and one Ars Nouveau base class.
+
+The other 575 factories use 20 shared lambda classes. Each site captures a
+slot in its own instance. Groups of up to 96 use a direct switch to call the
+original constructor with the supplied position and state. A cast to the
+common BlockEntity type lets the verifier check the return without looking
+up the concrete classes. The patch leaves the registry writes in place and
+does no reflective lookup on the creation path. It checks the owner, version,
+method, bootstrap, signatures, count and any required eager target before
+rewriting. The flag is independent of `registrySuppliers`.
+
+### Offline checks
+
+Use Java 21, Python 3.11+, cached ModDev dependencies and the private .7
+Compact installation as `$GAME`. Run sequentially from the checkout.
+
+```sh
+~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-block-suppliers.sh "$GAME"
+~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-block-suppliers.sh "$GAME" --cold
+~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-registry-suppliers.sh "$GAME"
+```
+
+Each mode checks archive hashes and applies the pinned Ars Nouveau access
+rule for Entity.setRemoved to a temporary copy. A mock mod list exercises
+the actual Mixin plugin, including disabled profiles and changed inputs.
+The test verifies the transformed instructions, restores only the selected
+expressions and compares the original registration traces. It then isolates
+factory creation from mod setup. Class logs check which real classes load.
+A separate probe resolves each real constructor handle twice without invoking it.
+Finally, instrumented stand-ins exercise the extracted factories with 32 passes
+and a throwing pass. All 19,140 calls per case check the argument identities,
+constructor selection on successful calls and propagation of the same exception.
+
+| One CPU, C1, stock → trial | Preloaded, forward | Cold, reverse |
+|---|---:|---:|
+| Concrete classes at registration | 580 → 26 | 580 → 26 |
+| Factory classes | 580 → 25 | 580 → 25 |
+| Registration Metaspace, MiB | 13.19 → 1.89 | 13.60 → 2.24 |
+| After all lookups, MiB | 13.20 → 12.35 | 13.60 → 12.72 |
+| Registration CPU, ms | 430.45 → 53.97 | 457.73 → 61.45 |
+| Total first lookup CPU, ms | 0.98 → 350.26 | 1.11 → 324.11 |
+| First lookup p95, ms | 0.002 → 1.673 | 0.002 → 1.693 |
+| Slowest first lookup, ms | 0.320 → 5.827 | 0.371 → 4.772 |
+| All repeat lookups, ms | 0.84 → 2.11 | 1.01 → 1.74 |
+| First pass of 580 stand-ins, ms | 2.176 → 3.584 | 2.426 → 3.393 |
+| Passes 3–32 median, ms | 0.163 → 0.172 | 0.166 → 0.166 |
+| Passes 3–32 maximum, ms | 0.283 → 1.855 | 0.264 → 1.020 |
+
+The forward run uses Compact gating and inspects the constructors of BlockPos,
+BlockState and BlockEntity first. The reverse run uses Standard shared gating
+and omits that preload. The modes test sensitivity to ordering. They cannot
+isolate a profile effect. Registration omits transformation time. Class
+logging adds overhead and the lookup probe differs from the direct game call.
+
+Keep this off. First-use work may cluster when entering a machine-heavy chunk.
+After #3750, compare with and without this flag on the same release and route.
+Check registry IDs, saved NBT, placement, rendering, ticking, unloading, reload
+and reconnect. Measure physical footprint and frame times on matched live
+visits in both profiles. Collect class logs separately. Reject regressions in
+first-chunk latency, FPS or frame pacing even if startup improves.
 
 ## Model keys during baking
 

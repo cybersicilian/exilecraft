@@ -265,4 +265,132 @@ public final class RegistrySuppliers {
         method.visitLabel(label);
         method.visitFrame(F_NEW, 1, new Object[]{INTEGER}, 0, null);
     }
+
+    /** NeoForge BlockEntitySupplier has the same two reference parameters as the selected constructors. */
+    public static final class BlockEntities {
+        private BlockEntities() {}
+        private static final String PREFIX = "exile$blockFactory$";
+        private static final String POS = "net/minecraft/core/BlockPos";
+        private static final String STATE = "net/minecraft/world/level/block/state/BlockState";
+        private static final String ENTITY = "net/minecraft/world/level/block/entity/BlockEntity";
+        private static final String INTERFACE = "L" + ENTITY + "Type$BlockEntitySupplier;";
+        private static final String ARGS = "(L" + POS + ";L" + STATE + ";)";
+        private static final String SAM = ARGS + "L" + ENTITY + ";";
+
+        private record Pin(String mod, String version, int count, String method, String desc, String eager) {
+            Pin(String mod, String version, int count) { this(mod, version, count, null); }
+            Pin(String mod, String version, int count, String eager) {
+                this(mod, version, count, "<clinit>", "()V", eager);
+            }
+        }
+        private static final Map<String, Pin> PINS = Map.ofEntries(
+                Map.entry("dev/shadowsoffire/apotheosis/Apoth$Tiles", new Pin("apotheosis", "8.9.0", 4,
+                        "dev/shadowsoffire/apotheosis/mobs/BossSpawnerBlock$BossSpawnerTile")),
+                Map.entry("com/glodblock/github/extendedae/common/EAESingletons", new Pin("extendedae", "1.21-2.2.43-neoforge", 22, "init", "(Lcom/glodblock/github/extendedae/common/EAERegistryHandler;)V",
+                        "com/glodblock/github/extendedae/common/tileentities/TileCrystalAssembler")),
+                Map.entry("xfacthd/framedblocks/common/FBContent", new Pin("framedblocks", "10.6.3", 48)),
+                Map.entry("blusunrize/immersiveengineering/common/register/IEBlockEntities", new Pin("immersiveengineering", "12.4.2-194", 50)),
+                Map.entry("com/blakebr0/mysticalagriculture/init/ModTileEntities", new Pin("mysticalagriculture", "8.0.29", 12)),
+                Map.entry("slimeknights/tconstruct/smeltery/TinkerSmeltery", new Pin("tconstruct", "1.21.1-3.12.1-v1.33-dev", 16)),
+                Map.entry("slimeknights/tconstruct/tables/TinkerTables", new Pin("tconstruct", "1.21.1-3.12.1-v1.33-dev", 7)),
+                Map.entry("committee/nova/mods/avaritia/init/registry/ModTileEntities", new Pin("avaritia", "1.4.5", 6)),
+                Map.entry("com/github/jarva/arsadditions/setup/registry/AddonBlockRegistry", new Pin("ars_additions", "1.21.1-21.3.0", 5,
+                        "com/github/jarva/arsadditions/common/block/tile/EnchantingWixieCauldronTile")),
+                Map.entry("com/hollingsworth/arsnouveau/setup/registry/BlockRegistry", new Pin("ars_nouveau", "5.13.5", 55)),
+                Map.entry("com/teamabnormals/blueprint/core/registry/BlueprintBlockEntityTypes", new Pin("blueprint", "8.2.0", 6)),
+                Map.entry("vazkii/botania/common/block/block_entity/BotaniaBlockEntities", new Pin("botania", "457-SNAPSHOT", 101)),
+                Map.entry("dan200/computercraft/shared/ModRegistry$BlockEntities", new Pin("computercraft", "1.122.0", 2)),
+                Map.entry("net/mcreator/createatam/init/CreateThingsAndMiscModBlockEntities", new Pin("create_things_and_misc", "4.1.1", 6)),
+                Map.entry("electrodynamics/common/block/subtype/SubtypeMachine", new Pin("electrodynamics", "1.1.1", 71)),
+                Map.entry("com/projectreddog/minetorio/registry/ModBlockEntities", new Pin("minetorio", "1.21.1-0.1.0-beta.112", 35,
+                        "com/projectreddog/minetorio/machine/CraftingMachineBlockEntity")),
+                Map.entry("com/breakinblocks/neovitae/common/blockentity/NVTiles", new Pin("neovitae", "1.1.54", 41)),
+                Map.entry("nuclearscience/common/block/subtype/SubtypeNuclearMachine", new Pin("nuclearscience", "0.9.4", 32)),
+                Map.entry("rearth/oritech/init/BlockEntitiesContent", new Pin("oritech", "1.2.14", 61,
+                        "rearth/oritech/block/entity/processing/PulverizerBlockEntity"))
+        );
+
+        public static boolean supported(String name, java.util.function.BiPredicate<String, String> installed) {
+            var pin = PINS.get(name.replace('.', '/'));
+            return pin != null && installed.test(pin.mod, pin.version);
+        }
+
+        public static boolean apply(ClassNode node) {
+            var pin = PINS.get(node.name);
+            if (pin == null || (node.access & ACC_INTERFACE) != 0) return false;
+            MethodNode init = null;
+            for (var m : node.methods) {
+                if (m.name.startsWith(PREFIX)) return false;
+                if (m.name.equals(pin.method) && m.desc.equals(pin.desc)) init = m;
+            }
+            if (init == null) return false;
+            var sites = new ArrayList<InvokeDynamicInsnNode>();
+            for (var op : init.instructions) {
+                if (!(op instanceof InvokeDynamicInsnNode s) || !s.desc.equals("()" + INTERFACE)
+                        || s.bsmArgs.length != 3 || !(s.bsmArgs[1] instanceof Handle ctor)
+                        || ctor.getTag() != H_NEWINVOKESPECIAL) continue;
+                if (!s.name.equals("create") || !META.equals(s.bsm) || !Type.getMethodType(SAM).equals(s.bsmArgs[0])
+                        || ctor.isInterface() || !ctor.getName().equals("<init>") || !ctor.getDesc().equals(ARGS + "V"))
+                    return false;
+                // Leave factories with an intermediate return type to the original metafactory.
+                if (Type.getMethodType(SAM).equals(s.bsmArgs[2])
+                        || Type.getMethodType(ARGS + "L" + ctor.getOwner() + ";").equals(s.bsmArgs[2])) sites.add(s);
+            }
+            if (sites.size() != pin.count) return false;
+            // Preserve the original eager lambda for expensive first links and their shared dependencies.
+            if (pin.eager != null) {
+                sites.removeIf(site -> ((Handle) site.bsmArgs[1]).getOwner().equals(pin.eager));
+                if (sites.size() != pin.count - 1) return false;
+            }
+            for (int start = 0; start < sites.size(); start += WIDTH)
+                emit(node, init, sites.subList(start, Math.min(start + WIDTH, sites.size())), start / WIDTH);
+            return true;
+        }
+
+        private static void emit(ClassNode node, MethodNode init, java.util.List<InvokeDynamicInsnNode> sites, int group) {
+            int access = ACC_PRIVATE | ACC_STATIC | ACC_SYNTHETIC;
+            var select = new MethodNode(access, PREFIX + "select" + group, "(I)" + INTERFACE, null, null);
+            var create = new MethodNode(access, PREFIX + "create" + group, "(I" + SAM.substring(1), null, null);
+            var sam = Type.getMethodType(SAM);
+            select.visitVarInsn(ILOAD, 0);
+            select.visitInvokeDynamicInsn("create", select.desc, META, sam,
+                    new Handle(H_INVOKESTATIC, node.name, create.name, create.desc, false), sam);
+            select.visitInsn(ARETURN);
+            select.visitMaxs(1, 1);
+
+            var labels = new Label[sites.size()];
+            for (int i = 0; i < labels.length; i++) labels[i] = new Label();
+            var bad = new Label();
+            create.visitVarInsn(ILOAD, 0);
+            create.visitTableSwitchInsn(0, labels.length - 1, bad, labels);
+            for (int i = 0; i < labels.length; i++) {
+                var site = sites.get(i);
+                var ctor = (Handle) site.bsmArgs[1];
+                jump(create, labels[i]);
+                create.visitTypeInsn(NEW, ctor.getOwner());
+                create.visitInsn(DUP);
+                create.visitVarInsn(ALOAD, 1);
+                create.visitVarInsn(ALOAD, 2);
+                create.visitMethodInsn(INVOKESPECIAL, ctor.getOwner(), "<init>", ctor.getDesc(), false);
+                // The verifier can check the erased return without resolving every concrete class.
+                create.visitTypeInsn(CHECKCAST, ENTITY);
+                create.visitInsn(ARETURN);
+                init.instructions.insertBefore(site, new IntInsnNode(SIPUSH, i));
+                init.instructions.set(site, new MethodInsnNode(INVOKESTATIC, node.name, select.name, select.desc, false));
+            }
+            jump(create, bad);
+            create.visitTypeInsn(NEW, "java/lang/AssertionError");
+            create.visitInsn(DUP);
+            create.visitMethodInsn(INVOKESPECIAL, "java/lang/AssertionError", "<init>", "()V", false);
+            create.visitInsn(ATHROW);
+            create.visitMaxs(4, 3);
+            node.methods.add(select);
+            node.methods.add(create);
+        }
+
+        private static void jump(MethodNode m, Label label) {
+            m.visitLabel(label);
+            m.visitFrame(F_NEW, 3, new Object[]{INTEGER, POS, STATE}, 0, null);
+        }
+    }
 }
