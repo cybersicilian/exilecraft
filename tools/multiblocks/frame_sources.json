@@ -2927,7 +2927,7 @@
   },
   "minecraft:glass_pane": {
     "recipe": "minecraft:glass_pane",
-    "hint": "Score 6 glass blocks with a chisel for 16 panes. Mechanical Crafters cut two rows of 3 without a chisel."
+    "hint": "Score 6 glass blocks with a chisel for 16 panes. In Mechanical Crafters, lay the same 6 blocks in two rows of 3 for 20 panes. No chisel is needed."
   },
   "minecraft:glowstone_dust": {
     "action": "mine",
@@ -2988,7 +2988,7 @@
   },
   "minecraft:iron_bars": {
     "recipe": "minecraft:iron_bars",
-    "hint": "Put 4 iron rods in the corners and 4 ingots between them. Leave the centre empty for 16 bars."
+    "hint": "Put 4 iron rods in the corners and 4 ingots between them for 16 bars. Mechanical Crafters make 18 from 6 ingots. Fill the top row, the centre and both bottom corners."
   },
   "minecraft:iron_block": {
     "recipe": "exile_core:pressing/minecraft/iron_block",

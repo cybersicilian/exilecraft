@@ -69,7 +69,8 @@ class WorkshopRecipesTest {
         assertTrue(powered("hopper").has("minecraft:chest"));
         for (String key : new String[]{"bars", "copper"}) {
             assertEquals(16, hand(key).count);
-            assertEquals(16, powered(key).count);
+            assertEquals(18, powered(key).count);
+            assertEquals(6 * 90, powered(key).count * 30);
             assertEquals(6, powered(key).parts.size());
             assertFalse(hand(key).stone);
         }
@@ -150,6 +151,38 @@ class WorkshopRecipesTest {
             }
         }
         assertEquals(4, powered("lantern").parts.stream().filter(i -> id(i).equals("#c:nuggets/iron")).count());
+    }
+
+    @Test void poweredYieldUsesThePaidStockAndPreservesVariants() {
+        var glass = add("pane", "mod:blue_glass_pane", 16, "000/000", "mod:blue_glass");
+        glass.getAsJsonObject("result").add("components", new JsonObject());
+        add("carpet", "mod:blue_carpet", 3, "00", "mod:blue_wool");
+        add("ordinary", "minecraft:rail", 16, "0 0/010/0 0", "minecraft:iron_ingot", "minecraft:stick");
+        add("framed", "framedblocks:framed_fancy_rail", 16, "0 0/010/0 0", "#c:ingots/iron", "mod:frame");
+        apply(true);
+        assertEquals(16, hand("pane").count);
+        assertEquals(16, glass.getAsJsonObject("result").get("count").getAsInt());
+        assertEquals(20, powered("pane").count);
+        assertTrue(powered("pane").source.getAsJsonObject("result").has("components"));
+        assertTrue(powered("pane").has("mod:blue_glass"));
+        assertTrue(powered("pane").count * 250 < 6 * 1000);
+        assertEquals(3, hand("carpet").count);
+        assertEquals(4, powered("carpet").count);
+        for (String key : new String[]{"ordinary", "framed"}) {
+            assertEquals(16, hand(key).count);
+            assertEquals(18, powered(key).count);
+        }
+    }
+
+    @Test void noBonusForRecutsNonstandardBatchesOrSpecialRails() {
+        add("window", "mod:oak_window_pane", 16, "000/000", "mod:oak_window");
+        add("size", "mod:mirror_pane", 12, "000/000", "mod:mirror_glass");
+        add("grate", "mod:rusty_bars", 16, "000/000", "mod:rusty_grate");
+        add("signal", "minecraft:powered_rail", 6, "0 0/010/020", "minecraft:gold_ingot", "minecraft:stick", "minecraft:redstone");
+        add("reduced", "minecraft:rail", 16, "0 0/010/010", "minecraft:iron_ingot", "minecraft:stick");
+        apply(true);
+        for (String key : new String[]{"window", "size", "grate", "signal", "reduced"})
+            assertEquals(hand(key).count, powered(key).count, key);
     }
 
     @Test void noCreateMeansNoSyntheticMachineAndUnknownShapesSurvive() {

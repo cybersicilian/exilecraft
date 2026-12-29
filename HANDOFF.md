@@ -78,7 +78,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [Mechanics Audit #1821](https://github.com/cybersicilian/exilecraft/issues/1821)** · [Review](tools/skills/mechanics_review.tsv) covers 1,617 perks and 356 feats. 62 changed, 14 partial. Continue #3461 and #3749 with `python3 tools/skills/check_mechanics.py --open`. Pair Core, Compat and Monster Expansion for #3798. Run hand_work and perk_verbs before acceptance.
 
-**2026-12-29** — [#3825](https://github.com/cybersicilian/exilecraft/issues/3825) adds hand and powered workshop recipes across 14 families. Pure Java tests and offline recipe replay passed. Combined game checks remain with #3798.
+**2026-12-29** — [#3825](https://github.com/cybersicilian/exilecraft/issues/3825) adds workshop recipes across 14 families. Mechanical Crafters produce larger batches of bars, ordinary rails, glass panes and carpets. Pure Java tests and offline recipe replay passed. Combined game checks remain with #3798.
 
 **2026-12-29 · [Known Markets #3826](https://github.com/cybersicilian/exilecraft/issues/3826)** · [Item cards](docs/economy.md#what-the-player-sees) compare shop lots in known towns within Trade range. Focused javac and 42 tests passed. Combined play pending.
 
@@ -308,7 +308,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Open work
 
-- [#3825](https://github.com/cybersicilian/exilecraft/issues/3825) — Verify loaded recipe and tag results, Ledger hints, machine outputs and remelting. See [Workshop Fabrication](docs/progression/DESIGN-CALLS.md#workshop-fabrication-3825).
+- [#3825](https://github.com/cybersicilian/exilecraft/issues/3825) — Check hand and powered counts, modded inputs, Ledger hints and remelting with workshopProfiles. See [Workshop Fabrication](docs/progression/DESIGN-CALLS.md#workshop-fabrication-3825).
 
 - [#3829](https://github.com/cybersicilian/exilecraft/issues/3829) — Run stall_cargo and town_shop_news, then verify Alt prices, confirmation, shelf debits, board volume and dawn reset in the combined client.
 

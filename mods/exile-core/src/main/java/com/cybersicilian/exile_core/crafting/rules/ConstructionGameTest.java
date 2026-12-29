@@ -60,13 +60,24 @@ public final class ConstructionGameTest {
             h.assertTrue(!out.is(item("create:copper_bars").getItem()) && !out.is(item("create:copper_ladder").getItem()),
                     "unpowered shortcut " + holder.id());
         }
-        for (String path : new String[]{"minecraft/bucket", "minecraft/rail", "minecraft/oak_boat",
+        for (String path : new String[]{"minecraft/bucket", "minecraft/rail", "minecraft/iron_bars",
+                "minecraft/oak_boat",
                 "minecraft/glass_pane", "minecraft/book", "minecraft/oak_sign", "minecraft/white_carpet",
                 "minecraft/candle", "minecraft/flower_pot", "minecraft/composter", "minecraft/note_block",
                 "minecraft/lever", "minecraft/ladder", "create/crafting/kinetics/windmill_bearing"}) {
             var recipe = manager.byKey(ResourceLocation.parse("exile_core:workshop/" + path)).orElseThrow().value();
             var serializer = BuiltInRegistries.RECIPE_SERIALIZER.getKey(recipe.getSerializer());
             h.assertTrue(ResourceLocation.parse("create:mechanical_crafting").equals(serializer), "wrong crafter " + path);
+            int expected = switch (path) {
+                case "minecraft/rail", "minecraft/iron_bars" -> 18;
+                case "minecraft/glass_pane" -> 20;
+                case "minecraft/white_carpet" -> 4;
+                default -> 0;
+            };
+            if (expected > 0) {
+                int actual = recipe.getResultItem(h.getLevel().registryAccess()).getCount();
+                h.assertTrue(actual == expected, path + " expected " + expected + " powered, got " + actual);
+            }
             if (path.endsWith("windmill_bearing"))
                 h.assertTrue(recipe.getIngredients().stream().anyMatch(i -> i.test(item("exile_core:installation_sail_boss"))),
                         "missing Sail Boss");

@@ -216,10 +216,12 @@ physical station (a Create press, a Tinkers smeltery) is its own station: use it
     and later content sits further out in the rings, rarer early, or needs a material that is easier later. A
     `recipe_skills` rule is `"hard": true` where a lock is the point. Content is spread over the acts by the pacing
     overlay (`pacing.json`, below), which also moves rows the ledger placed before their own materials.
-13. **Automation can save steps, materials, time, or any combination of the three.** Apply this across
-    the pack. A machine can replace hand fittings, raise yield, handle a batch, or do several at once.
-    Compare the whole production chain at the point the machine becomes usable. Check equivalent materials
-    together, preserve their identity, and check for cheap paths through decoration and reverse crafting.
+13. **Automation can increase output, save materials, cut steps or save time.** Apply this across
+    the pack. A machine can turn the same stock into more finished goods, process larger batches,
+    run faster, replace fittings or combine these benefits. Compare both output per unit of stock
+    and output per minute across the whole production chain when the machine becomes usable.
+    Keep equivalent materials consistent and preserve their identities. Check decoration, reverse
+    crafting and salvage against the most productive route before increasing a yield.
 14. **Use the space players earn.** Keep simple crafts compact. For a family's later assemblies, use
     [larger grids](design-calls-big-grids.md#designing-later-assemblies) up to 6×6 to show how familiar
     parts fit together. Give each extra row or column a job, such as making room for a moving arm or a

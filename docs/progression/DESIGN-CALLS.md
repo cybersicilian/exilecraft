@@ -6,17 +6,17 @@ Work from the product and the material a recipe actually consumes. Apply the wor
 after joinery and installation parts, while the recipe manager still has the provider's conditions,
 tag alternatives and result components. Keep the original ID at the bench. Create Mechanical
 Crafters get separate patterns under `exile_core:workshop/<namespace>/<path>`. A powered operation
-can save material, a fitting, tool wear or a whole assembly step. A passive sawmill or stonecutter
+can raise output per batch or per minute, save material or tool wear, or skip an assembly step. A passive sawmill or stonecutter
 cannot claim that saving. Preserve paid changes of colour, casing, cargo and orientation.
 
 | Family | Handwork | Powered Route |
 | --- | --- | --- |
-| Metal Goods | Draw rods for handles and links. Beat sheets for hopper walls and pots. | Fold a bucket from 3 ingots or form 16 bars from 6. |
+| Metal Goods | Draw rods for handles and links. Beat sheets for hopper walls and pots. | Fold a bucket from 3 ingots or form 18 bars from 6 ingots. |
 | Watercraft | Lash oars and a wooden frame to 5 matching planks. Load a finished hull. | Form a hull directly from the planks. |
-| Railways | Seat rails on sleepers. Fit a rod axle and nugget hubs to a sheeted cart. | Form the body and wheels from 5 ingots. |
-| Glazing | Score a batch with a chisel. Set window glass in clay. | Cut panes without tool wear and glaze windows with less framing. |
+| Railways | Seat rails on sleepers. Fit a rod axle and nugget hubs to a sheeted cart. | Form 18 ordinary rails from 6 ingots and a stick, or a cart from 5 ingots. |
+| Glazing | Score a batch with a chisel. Set window glass in clay. | Cut 20 panes from 6 glass blocks without wearing a chisel. |
 | Rigging | Tie ladder rungs, peg scaffolds and splice rope. | Weave or assemble directly from the provider’s stock. |
-| Textiles | Bind carpet edges, hang banners and stretch paintings on frames. | Cut or mount a batch without separate ties. |
+| Textiles | Bind carpet edges, hang banners and stretch paintings on frames. | Cut 4 carpets from 2 matching wool blocks without separate ties. |
 | Stationery | Form paper on a screen, bind books and fit cases. | Press cane, beat pulp or bind pages directly into covers. |
 | Lighting | Wind wicks and build decorative cages around glazed lamps. | Stamp caps with fewer nuggets or cast a lantern around the torch. |
 | Tableware | Set fired bricks in clay, shape bottles and peg wooden bowls. | Form the batch without separate mould material. |
@@ -25,6 +25,12 @@ cannot claim that saving. Preserve paid changes of colour, casing, cargo and ori
 | Drives | Fit shafts, gears, belts, bearings, pulleys and wheels with pegs, ties or frames. | Saw shafts, deploy cogs and assemble drives without loose fittings. Retain the Sail Boss. |
 | Agriculture | Fasten baskets, brace troughs and frame composters. | Weave or fit the original batch directly. |
 | Instruments | String sound boxes, bind pipes and fit brass rods to metal instruments. | Assemble the original parts in a driven jig. |
+
+Check the driven bill before awarding extra pieces. Six ingots supply 540 mB, the exact
+return from 18 ordinary rails or iron bars at 30 mB each. Six glass blocks supply 6,000 mB,
+more than the 5,000 mB recoverable from 20 panes. Restrict the gain to standard batches.
+Keep special rails, recut windows, colours applied to finished pieces and custom sizes at
+their existing counts. Count the extra pieces once, even when the input came from a mill.
 
 Keep the first shaft, crank, cog and wheel reachable without a press. The stone anvil and
 Bench Vise share the press and rolling mill's stock definitions. Check remelting against the

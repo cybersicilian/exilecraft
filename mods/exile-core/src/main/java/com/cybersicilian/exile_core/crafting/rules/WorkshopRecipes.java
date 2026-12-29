@@ -6,6 +6,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -48,11 +49,37 @@ public final class WorkshopRecipes {
             if (b.hand == null) it.remove();
             else entry.setValue(b.hand);
             if (create && b.machine != null) {
+                applyPoweredYield(out, b.machine);
                 String path = entry.getKey().toString().replace(':', '/');
                 machines.put(key.apply("exile_core:workshop/" + path), b.machine);
             }
         }
         machines.forEach(recipes::putIfAbsent);
+    }
+
+    /** Price extra output against the actual powered inputs. This includes the full grid
+     * compiled from a stonecutter recipe. Leave custom batch sizes and recuts alone. */
+    private static void applyPoweredYield(String out, JsonObject machine) {
+        if (!(machine.get("result") instanceof JsonObject result)) return;
+        if (!out.endsWith("_bars") && !out.endsWith("_pane") && !out.endsWith("_carpet")
+                && !out.equals("minecraft:rail") && !out.equals("framedblocks:framed_fancy_rail")) return;
+        Batch bill = new Batch(machine, out, GRID);
+        String stock = bill.material(0);
+        if (bill.count == 16 && out.endsWith("_bars") && bill.shape(1, 6)
+                && (stock.startsWith("#c:ingots/") || stock.endsWith("_ingot") || stock.equals("create:andesite_alloy"))) {
+            // Six ingots give 540 mB. Each iron bar or ordinary rail can return 30 mB.
+            result.addProperty("count", 18);
+        } else if (bill.count == 16 && (out.equals("minecraft:rail") || out.equals("framedblocks:framed_fancy_rail"))
+                && bill.shape(2, 7) && (stock.equals("minecraft:iron_ingot") || stock.equals("#c:ingots/iron"))
+                && Collections.frequency(bill.parts, bill.stock.getFirst()) == 6) {
+            result.addProperty("count", 18);
+        } else if (bill.count == 16 && out.endsWith("_pane") && bill.shape(1, 6) && stock.endsWith("glass")) {
+            // Twenty panes recover 5,000 mB from 6,000 mB of glass. A window is already a composite.
+            result.addProperty("count", 20);
+        } else if (bill.count == 3 && out.endsWith("_carpet") && bill.shape(1, 2)
+                && (stock.endsWith("_wool") || stock.endsWith(":linen") || stock.endsWith("_fur_block"))) {
+            result.addProperty("count", 4);
+        }
     }
 
     /** Digits in templates select the source materials by frequency, ties in reading order.
@@ -153,8 +180,7 @@ public final class WorkshopRecipes {
             return r;
         }
 
-        // Preserve the original economic floor on a driven crafter. A new hand recipe
-        // never unlocks its cheaper counterpart in a regular crafting grid.
+        // Generate the driven recipe separately so the bench cannot claim the machine's savings.
         boolean fit(String plan) { return pair(plan, null); }
 
         boolean pair(String plan, String powered) {
