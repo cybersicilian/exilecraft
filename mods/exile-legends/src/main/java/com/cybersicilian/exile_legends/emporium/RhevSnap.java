@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_legends.emporium;
 
+import java.util.ArrayDeque;
 import java.util.HashMap;
 import java.util.Map;
 import net.minecraft.core.particles.ParticleTypes;
@@ -24,12 +25,20 @@ final class RhevSnap {
     private record Gesture(RhevBoulEntity rhev, int deadline) {}
     private static final Map<ServerPlayer, Gesture> pending = new HashMap<>();
 
+    private record Echo(SnapBurst burst, int deadline) {}
+    private static final ArrayDeque<Echo> echoes = new ArrayDeque<>();
+
     private RhevSnap() {}
 
     static void install(IEventBus game) {
         game.addListener((ServerTickEvent.Post e) -> {
-            if (pending.isEmpty()) return;
             int now = e.getServer().getTickCount();
+            while (!echoes.isEmpty() && now >= echoes.getFirst().deadline()) {
+                SnapBurst burst = echoes.removeFirst().burst();
+                ServerPlayer viewer = burst.viewer();
+                if (viewer == null || (!viewer.isRemoved() && viewer.level() == burst.level())) burst.squeak();
+            }
+            if (pending.isEmpty()) return;
             for (var entry : Map.copyOf(pending).entrySet()) {
                 if (now >= entry.getValue().deadline()) finish(entry.getKey());
             }
@@ -37,7 +46,10 @@ final class RhevSnap {
         game.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> {
             if (e.getEntity() instanceof ServerPlayer player) finish(player);
         });
-        game.addListener((ServerStoppedEvent e) -> pending.clear());
+        game.addListener((ServerStoppedEvent e) -> {
+            pending.clear();
+            echoes.clear();
+        });
     }
 
     static void attempt(RhevBoulEntity rhev, ServerPlayer player) {
@@ -56,6 +68,8 @@ final class RhevSnap {
         var hand = rhev.position().add(-0.4, 0.83, 0.3);
         shop.sendParticles(ParticleTypes.CRIT, hand.x, hand.y, hand.z, 6, .03, .03, .03, .08);
         shop.playSound(player, hand.x, hand.y, hand.z, SoundEvents.TRIPWIRE_CLICK_ON, SoundSource.NEUTRAL, 1F, 1.25F);
+        // Keep the point the witnesses saw, before the victim crosses the door.
+        var origin = new SnapBurst(player.serverLevel(), player.getBoundingBox().getCenter(), null);
         EmporiumVisits.struck(player);
         player.playNotifySound(SoundEvents.TRIPWIRE_CLICK_ON, SoundSource.NEUTRAL, 1F, 1.25F);
 
@@ -70,5 +84,17 @@ final class RhevSnap {
         player.getCombatTracker().recordDamage(source, player.getHealth());
         player.setHealth(0);
         player.die(source);
+        if (player.isAlive()) return; // A death hook saved them.
+        explode(origin);
+        if (player.level() != origin.level()) {
+            // Only the victim gets a second view. Leave passers-by outside the shop in peace.
+            var inView = player.getEyePosition().add(player.getLookAngle().scale(1.25));
+            explode(new SnapBurst(player.serverLevel(), inView, player));
+        }
+    }
+
+    private static void explode(SnapBurst burst) {
+        burst.burst();
+        echoes.addLast(new Echo(burst, burst.level().getServer().getTickCount() + 9));
     }
 }

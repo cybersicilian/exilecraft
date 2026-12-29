@@ -29,8 +29,16 @@ class RhevIntroTest {
             for (int tick = 0; tick < scene.length(); tick++) {
                 var pose = scene.track().at(tick).orElseThrow();
                 assertTrue(pose.pos().y() > 0, "Camera below the counter at " + tick);
-                if (pose.pos().z() <= 1.6) assertTrue(Math.abs(pose.pos().x()) < 0.5, "Camera in a case");
-                if (tick >= 60 && tick < 90) assertTrue(pose.look().y() > 0.5 && pose.look().y() < 1);
+                if (pose.pos().z() <= 1.8) assertTrue(Math.abs(pose.pos().x()) < 0.5, "Camera in a case");
+                if (tick >= card.tick() && tick < card.tick() + card.length()) {
+                    // The model's head extends above its one-block hitbox. At standard FOV
+                    // the forehead must clear the 12% top bar throughout the title hold.
+                    var aim = pose.look().sub(pose.pos());
+                    double pitch = Math.atan2(aim.y(), Math.hypot(aim.x(), aim.z()));
+                    double top = Math.atan2(1.25 - pose.pos().y(), pose.pos().z() - 0.25);
+                    double limit = Math.atan(0.76 * Math.tan(Math.toRadians(35 * pose.fov())));
+                    assertTrue(top - pitch < limit, "Forehead clipped by the title bars at " + tick);
+                }
             }
             assertTrue(scene.track().at(scene.length()).isEmpty());
         }

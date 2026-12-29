@@ -119,7 +119,9 @@ Rhev stands on a crate behind his counter. He greets returning shoppers, pitches
 on sales and remembers when the shelves are bare. Dialogue keys live under `message.exile_legends.rhev.*`.
 
 - **Nothing hurts him in his shop.** Rhev never starts a fight. Swing at him or hit him with a projectile
-  and he snaps his fingers. Only the attacker dies, just outside the door so their gear stays accessible.
+  and he snaps his fingers. The attacker explodes in a cloud of red spray, bone chips, melon and feathers.
+  Half a second later there’s a chicken squawk. Only the attacker dies. Their gear stays outside the door.
+  The burst is cosmetic and leaves the shop, bystanders and stock untouched.
   The seasonal ban still applies (90 days by default). Creative players and spectators are exempt.
 - **Banned players** don't roll his door at all, and are turned away at a door someone else brought.
 - **His look** uses a sage and mulberry skin, brass fittings, twitching ears, a sniffing nose and restless hands.
