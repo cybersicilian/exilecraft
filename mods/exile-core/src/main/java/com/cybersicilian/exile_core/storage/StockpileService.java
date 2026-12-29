@@ -13,6 +13,8 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.function.ObjLongConsumer;
 import java.util.function.Predicate;
+import java.util.function.Supplier;
+import com.cybersicilian.exile_core.storage.pouch.Pouches;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -247,6 +249,12 @@ public final class StockpileService implements StockpileAccess {
 
     private static List<IItemHandler> containers(Level level, BlockPos min, BlockPos max, boolean fixedOnly,
                                                   Predicate<BlockPos> known) {
+        var hosts = hosts(level, min, max, fixedOnly, known);
+        return fixedOnly ? hosts : Pouches.withPouches(hosts);
+    }
+
+    private static List<IItemHandler> hosts(Level level, BlockPos min, BlockPos max, boolean fixedOnly,
+                                            Predicate<BlockPos> known) {
         List<IItemHandler> out = new ArrayList<>();
         // Item containers all have block entities, so look only at the block entities of the loaded chunks the box
         // touches: a town-sized box is hundreds of thousands of blocks but a few dozen block entities.
@@ -255,10 +263,8 @@ public final class StockpileService implements StockpileAccess {
             IItemHandler h = container(level, p);
             if (h != null) out.add(h);
         }
-        if (fixedOnly) return out;
-        out.addAll(PackAnimals.handlers(level, min, max));
-        // Parts pouches lying in them are stores too, so crafting draws the screws out of a pouch in a chest.
-        return com.cybersicilian.exile_core.storage.pouch.Pouches.withPouches(out);
+        if (!fixedOnly) out.addAll(PackAnimals.handlers(level, min, max));
+        return out;
     }
 
     /** The store a block entity at {@code p} is, or null: an items-only container, or a remote store's far storage. */
@@ -311,6 +317,11 @@ public final class StockpileService implements StockpileAccess {
     private void visitContents(Level level, BlockPos min, BlockPos max, boolean fixedOnly,
                                Predicate<BlockPos> known, ObjLongConsumer<ItemStack> visit) {
         BlockPos a = lo(min, max), b = hi(min, max);
+        visitContents(level, a, b, fixedOnly, known, visit, () -> containers(level, a, b, fixedOnly, known));
+    }
+
+    private void visitContents(Level level, BlockPos a, BlockPos b, boolean fixedOnly, Predicate<BlockPos> known,
+                               ObjLongConsumer<ItemStack> visit, Supplier<List<IItemHandler>> targets) {
         for (Stockpiles.Area area : areas(level, a, b)) {
             if (fixedOnly && StockpileData.get((ServerLevel) level).owner(area) != null) continue;
             for (Pos p : area.cellsIn(StockpileData.pos(a), StockpileData.pos(b))) {
@@ -320,7 +331,7 @@ public final class StockpileService implements StockpileAccess {
                 if (h != null) visit.accept(h.stack(1), h.count());
             }
         }
-        for (IItemHandler h : containers(level, a, b, fixedOnly, known)) {
+        for (IItemHandler h : targets.get()) {
             for (int i = 0; i < h.getSlots(); i++) {
                 ItemStack st = h.getStackInSlot(i);
                 if (!st.isEmpty()) visit.accept(fixedOnly ? st.copyWithCount(1) : st, st.getCount());
@@ -547,16 +558,49 @@ public final class StockpileService implements StockpileAccess {
         return put(level, min, max, stack, simulate, true);
     }
 
+    @Override
+    public Deposit depositNear(Level level, BlockPos center, int radius) {
+        if (!(level instanceof ServerLevel server) || radius < 0) return StockpileAccess.super.depositNear(level, center, radius);
+        BlockPos a = center.offset(-radius, -radius, -radius), b = center.offset(radius, radius, radius);
+        // Discover once per button press. Read capacity on every insert. A placed block or pile
+        // may change a neighbour's capabilities, so reacquire after a structural change.
+        java.util.function.LongSupplier version = () -> com.cybersicilian.exile_core.house.ChunkStamps.version(server);
+        var stores = new DepositTargets<>(() -> hosts(level, a, b, false, p -> false), version);
+        var batch = new DepositTargets<>(() -> Pouches.withPouches(stores.get()), version);
+        return new Deposit() {
+            public Map<ResourceLocation, Long> contents() {
+                // A pouch view snapshots the kinds it held. Reopen those views for the final count.
+                batch.invalidate();
+                Map<ResourceLocation, Long> out = new LinkedHashMap<>();
+                visitContents(level, a, b, false, p -> false,
+                        (sample, units) -> out.merge(BuiltInRegistries.ITEM.getKey(sample.getItem()), units, Long::sum), batch);
+                return out;
+            }
+
+            public ItemStack put(ItemStack stack) {
+                var left = StockpileService.this.put(level, a, b, stack, false, false, batch);
+                if (left.getCount() < stack.getCount() && stack.getItem() instanceof com.cybersicilian.exile_core.storage.pouch.PartsPouchItem)
+                    batch.invalidate();
+                return left;
+            }
+        };
+    }
+
     private ItemStack put(Level level, BlockPos min, BlockPos max, ItemStack stack, boolean simulate, boolean fixedOnly) {
-        if (level.isClientSide() || stack.isEmpty()) return stack;
         BlockPos a = lo(min, max), b = hi(min, max);
+        return put(level, a, b, stack, simulate, fixedOnly, () -> containers(level, a, b, fixedOnly));
+    }
+
+    private ItemStack put(Level level, BlockPos a, BlockPos b, ItemStack stack, boolean simulate, boolean fixedOnly,
+                          Supplier<List<IItemHandler>> targets) {
+        if (level.isClientSide() || stack.isEmpty()) return stack;
         ItemStack left = stack.copy();
 
         Item item = left.getItem();
         boolean crate = !StorageRules.isPlaceable(left);
         // Keep existing destinations for automatic item deliveries. Overflow can use the yard.
         if (crate) {
-            left = putInContainers(level, a, b, left, simulate, fixedOnly);
+            left = putInContainers(targets.get(), left, simulate);
             if (left.isEmpty()) return left;
         }
         Block block = item instanceof BlockItem bi ? bi.getBlock() : null;
@@ -618,12 +662,11 @@ public final class StockpileService implements StockpileAccess {
 
         // Do not turn the last few planks into chest inventory when every physical yard is full.
         if (crate || left.isEmpty() || fixedOnly && StorageRules.refusedInItemStorage(left)) return left;
-        return putInContainers(level, a, b, left, simulate, fixedOnly);
+        return putInContainers(targets.get(), left, simulate);
     }
 
-    private static ItemStack putInContainers(Level level, BlockPos a, BlockPos b, ItemStack left,
-                                             boolean simulate, boolean fixedOnly) {
-        for (IItemHandler h : containers(level, a, b, fixedOnly)) {
+    private static ItemStack putInContainers(List<IItemHandler> targets, ItemStack left, boolean simulate) {
+        for (IItemHandler h : targets) {
             if (left.isEmpty()) break;
             left = ItemHandlerHelper.insertItemStacked(h, left, simulate);
         }

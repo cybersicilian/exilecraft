@@ -44,7 +44,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 
 /**
- * Everything the Ledger's pages show, read on the server and sent whole when the book opens (and again after each
+ * Everything the Ledger's pages show, read on the server and sent by changed section when the book opens (and again after each
  * choice made in it). Plain records so the client screen never touches server tables. Discovery first (Ian,
  * 2026-11-29): only skills the player has trained are written, only the feats they took or were dealt, and only the
  * unlocks already reached. A trained skill's perks are all written (Ian, 2026-12-04: "Locked perks should be
@@ -75,6 +75,39 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
 
     /** How many of a recipe unlock's items travel, for its icon and the names on hover. */
     private static final int ITEMS_SHOWN = 8;
+
+    // Server-owned recipe descriptions only. Never reuse a player's levels, visibility or perks.
+    private record Unlocks(SkillTable.Def definition, List<RecipeSkills.Shown> recipes, ListTag rows) {}
+    private static final java.util.Map<Skill, Unlocks> UNLOCKS = new java.util.HashMap<>();
+
+    static void clearUnlocks() { UNLOCKS.clear(); }
+
+    private static ListTag unlocks(SkillTable.Def def, List<RecipeSkills.Shown> recipes) {
+        Unlocks cached = UNLOCKS.get(def.skill());
+        if (cached != null && cached.definition == def && cached.recipes == recipes) return cached.rows;
+        List<CompoundTag> unlocks = new ArrayList<>();
+        for (SkillTable.Unlock u : def.unlocks()) {
+            CompoundTag ut = new CompoundTag();
+            ut.putInt("level", u.level());
+            ut.putString("text", u.text());
+            unlocks.add(ut);
+        }
+        for (RecipeSkills.Shown r : recipes) {
+            CompoundTag ut = new CompoundTag();
+            ut.putInt("level", r.level());
+            ListTag items = new ListTag();
+            r.items().stream().limit(ITEMS_SHOWN).forEach(i -> items.add(StringTag.valueOf(i.toString())));
+            ut.put("items", items);
+            ut.putInt("count", r.items().size());
+            ut.putBoolean("hard", r.hard());
+            unlocks.add(ut);
+        }
+        unlocks.sort((a, b) -> Integer.compare(a.getInt("level"), b.getInt("level")));
+        ListTag ul = new ListTag();
+        ul.addAll(unlocks);
+        UNLOCKS.put(def.skill(), new Unlocks(def, recipes, ul));
+        return ul;
+    }
 
     /**
      * One card of the level-up offer. kind is a {@link com.cybersicilian.exile.rules.Draft.Kind} id; an attribute
@@ -263,28 +296,10 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
                 });
                 k.put("bonuses", bonuses);
                 // Every unlock, reached or not (passives always shown), then the recipes that steady at a level.
-                List<CompoundTag> unlocks = new ArrayList<>();
                 for (SkillTable.Unlock u : def.unlocks()) {
-                    if (u.level() > lvl && !k.contains("next_unlock")) k.putInt("next_unlock", u.level());
-                    CompoundTag ut = new CompoundTag();
-                    ut.putInt("level", u.level());
-                    ut.putString("text", u.text());
-                    unlocks.add(ut);
+                    if (u.level() > lvl) { k.putInt("next_unlock", u.level()); break; }
                 }
-                for (RecipeSkills.Shown r : RecipeSkills.INSTANCE.shown(s, player.server.getRecipeManager(), player.registryAccess())) {
-                    CompoundTag ut = new CompoundTag();
-                    ut.putInt("level", r.level());
-                    ListTag items = new ListTag();
-                    r.items().stream().limit(ITEMS_SHOWN).forEach(i -> items.add(StringTag.valueOf(i.toString())));
-                    ut.put("items", items);
-                    ut.putInt("count", r.items().size());
-                    ut.putBoolean("hard", r.hard());
-                    unlocks.add(ut);
-                }
-                unlocks.sort((a, b) -> Integer.compare(a.getInt("level"), b.getInt("level")));
-                ListTag ul = new ListTag();
-                ul.addAll(unlocks);
-                k.put("unlocks", ul);
+                k.put("unlocks", unlocks(def, RecipeSkills.INSTANCE.shown(s, player.server.getRecipeManager(), player.registryAccess())));
                 ListTag perks = new ListTag();
                 for (Perks.Node n : def.constellation().nodes()) {
                     if (n.isRoot()) continue;   // the skill itself, never dealt
@@ -486,7 +501,9 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
 
     // ---- Client: read ---------------------------------------------------------------------------------------
 
-    public static LedgerView read(CompoundTag t) {
+    public static LedgerView read(CompoundTag t) { return read(t, null); }
+
+    public static LedgerView read(CompoundTag t, @Nullable List<SkillPage> unchangedSkills) {
         CompoundTag c = t.getCompound("character");
         int[] attrs = c.getIntArray("attrs");
         if (attrs.length < Attribute.values().length) attrs = new int[Attribute.values().length];
@@ -497,49 +514,7 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
                 c.getList("tags", Tag.TAG_COMPOUND).stream().map(e -> (CompoundTag) e).map(e -> new CharacterTags.Shown(
                         e.getString("id"), e.getString("name"), e.getString("from"), e.getString("icon"))).toList());
 
-        List<SkillPage> skills = new ArrayList<>();
-        ListTag sl = t.getList("skills", Tag.TAG_COMPOUND);
-        for (int i = 0; i < sl.size(); i++) {
-            CompoundTag k = sl.getCompound(i);
-            Skill s, over;
-            try {
-                s = k.contains("levelled") ? Skill.of(k.getString("id"), Skill.Area.byId(k.getString("area")), k.getBoolean("levelled"))
-                        : Skill.of(k.getString("id"), Skill.Area.byId(k.getString("area")));
-                if (k.contains("importance")) s.importance(Math.max(1, Math.min(5, k.getInt("importance"))));
-                over = k.contains("over") ? Skill.of(k.getString("over"), Skill.Area.SUPER) : null;
-            } catch (IllegalArgumentException bad) {
-                continue;
-            }
-            List<Bonus> bonuses = new ArrayList<>();
-            ListTag bl = k.getList("bonuses", Tag.TAG_COMPOUND);
-            for (int j = 0; j < bl.size(); j++) {
-                CompoundTag b = bl.getCompound(j);
-                bonuses.add(new Bonus(b.getString("stat"), b.getString("text"), b.getString("value")));
-            }
-            List<Unlock> unlocks = new ArrayList<>();
-            ListTag ul = k.getList("unlocks", Tag.TAG_COMPOUND);
-            for (int j = 0; j < ul.size(); j++) {
-                CompoundTag ut = ul.getCompound(j);
-                List<ResourceLocation> items = new ArrayList<>();
-                ListTag il = ut.getList("items", Tag.TAG_STRING);
-                for (int m = 0; m < il.size(); m++) {
-                    ResourceLocation id = ResourceLocation.tryParse(il.getString(m));
-                    if (id != null) items.add(id);
-                }
-                unlocks.add(new Unlock(ut.getInt("level"), ut.getString("text"), List.copyOf(items), ut.getInt("count"), ut.getBoolean("hard")));
-            }
-            List<PerkLine> perks = new ArrayList<>();
-            ListTag pl = k.getList("perks", Tag.TAG_COMPOUND);
-            for (int j = 0; j < pl.size(); j++) {
-                CompoundTag pt = pl.getCompound(j);
-                perks.add(new PerkLine(pt.getString("id"), pt.getString("name"), pt.getString("text"), pt.getBoolean("taken"),
-                        pt.getBoolean("known"), pt.getString("branch"), pt.getInt("level"), pt.getBoolean("open"),
-                        com.cybersicilian.exile_core.skills.PerkGuide.read(pt)));
-            }
-            skills.add(new SkillPage(s, over, k.getString("group"), k.getInt("level"), k.getLong("xp"), k.getLong("from"), k.getLong("to"),
-                    k.getInt("legendary"), k.getBoolean("can_legendary"), k.getString("trained_by"),
-                    k.getString("stations"), bonuses, unlocks, k.getInt("next_unlock"), perks, k.getBoolean("form")));
-        }
+        List<SkillPage> skills = unchangedSkills == null ? readSkills(t) : unchangedSkills;
 
         List<Card> offer = new ArrayList<>();
         ListTag ol = t.getList("offer", Tag.TAG_COMPOUND);
@@ -603,6 +578,53 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
         return new Home(true, h.getBoolean("found"), h.getInt("w"), h.getInt("d"), h.contains("bed") ? h.getInt("bed") : -1,
                 h.getIntArray("front"), rooms, h.getDouble("score"), h.getDouble("mult"),
                 !h.getBoolean("unrested"), readHere(h.getCompound("here")));
+    }
+
+    private static List<SkillPage> readSkills(CompoundTag t) {
+        List<SkillPage> skills = new ArrayList<>();
+        ListTag sl = t.getList("skills", Tag.TAG_COMPOUND);
+        for (int i = 0; i < sl.size(); i++) {
+            CompoundTag k = sl.getCompound(i);
+            Skill s, over;
+            try {
+                s = k.contains("levelled") ? Skill.of(k.getString("id"), Skill.Area.byId(k.getString("area")), k.getBoolean("levelled"))
+                        : Skill.of(k.getString("id"), Skill.Area.byId(k.getString("area")));
+                if (k.contains("importance")) s.importance(Math.max(1, Math.min(5, k.getInt("importance"))));
+                over = k.contains("over") ? Skill.of(k.getString("over"), Skill.Area.SUPER) : null;
+            } catch (IllegalArgumentException bad) {
+                continue;
+            }
+            List<Bonus> bonuses = new ArrayList<>();
+            ListTag bl = k.getList("bonuses", Tag.TAG_COMPOUND);
+            for (int j = 0; j < bl.size(); j++) {
+                CompoundTag b = bl.getCompound(j);
+                bonuses.add(new Bonus(b.getString("stat"), b.getString("text"), b.getString("value")));
+            }
+            List<Unlock> unlocks = new ArrayList<>();
+            ListTag ul = k.getList("unlocks", Tag.TAG_COMPOUND);
+            for (int j = 0; j < ul.size(); j++) {
+                CompoundTag ut = ul.getCompound(j);
+                List<ResourceLocation> items = new ArrayList<>();
+                ListTag il = ut.getList("items", Tag.TAG_STRING);
+                for (int m = 0; m < il.size(); m++) {
+                    ResourceLocation id = ResourceLocation.tryParse(il.getString(m));
+                    if (id != null) items.add(id);
+                }
+                unlocks.add(new Unlock(ut.getInt("level"), ut.getString("text"), List.copyOf(items), ut.getInt("count"), ut.getBoolean("hard")));
+            }
+            List<PerkLine> perks = new ArrayList<>();
+            ListTag pl = k.getList("perks", Tag.TAG_COMPOUND);
+            for (int j = 0; j < pl.size(); j++) {
+                CompoundTag pt = pl.getCompound(j);
+                perks.add(new PerkLine(pt.getString("id"), pt.getString("name"), pt.getString("text"), pt.getBoolean("taken"),
+                        pt.getBoolean("known"), pt.getString("branch"), pt.getInt("level"), pt.getBoolean("open"),
+                        com.cybersicilian.exile_core.skills.PerkGuide.read(pt)));
+            }
+            skills.add(new SkillPage(s, over, k.getString("group"), k.getInt("level"), k.getLong("xp"), k.getLong("from"), k.getLong("to"),
+                    k.getInt("legendary"), k.getBoolean("can_legendary"), k.getString("trained_by"),
+                    k.getString("stations"), bonuses, unlocks, k.getInt("next_unlock"), perks, k.getBoolean("form")));
+        }
+        return skills;
     }
 
     public SkillPage skill(Skill s) {

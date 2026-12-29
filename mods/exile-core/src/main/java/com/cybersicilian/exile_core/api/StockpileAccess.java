@@ -93,6 +93,19 @@ public interface StockpileAccess {
         return ItemStack.EMPTY;
     }
 
+    /** For one synchronous quick-stack action only. Callers must not retain this beyond the action. */
+    interface Deposit {
+        Map<ResourceLocation, Long> contents();
+        ItemStack put(ItemStack stack);
+    }
+
+    default Deposit depositNear(Level level, BlockPos center, int radius) {
+        return new Deposit() {
+            public Map<ResourceLocation, Long> contents() { return contentsNear(level, center, radius); }
+            public ItemStack put(ItemStack stack) { return putNear(level, center, radius, stack, false); }
+        };
+    }
+
     default ItemStack putNear(Level level, BlockPos center, int radius, ItemStack stack, boolean simulate) {
         return put(level, center.offset(-radius, -radius, -radius), center.offset(radius, radius, radius), stack, simulate);
     }

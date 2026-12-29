@@ -12,6 +12,7 @@ import com.cybersicilian.exile_core.ledger.TonguesPage;
 import com.cybersicilian.exile_core.ledger.WantedPage;
 import com.cybersicilian.exile_core.ledger.Ledger;
 import com.cybersicilian.exile_core.ledger.LedgerView;
+import com.cybersicilian.exile_core.ledger.LedgerSections;
 import com.cybersicilian.exile_core.storage.nearby.client.NearbyPanel;
 import com.cybersicilian.exile_core.recipes.RecipeBook;
 import com.cybersicilian.exile_core.recipes.page.CorePages;
@@ -45,6 +46,8 @@ public final class LedgerClient {
         open();
     }
 
+    private static LedgerSections pages = new LedgerSections();
+
     private LedgerClient() {}
 
     private static void resourcesChanged(net.minecraft.server.packs.resources.ResourceManager manager) {
@@ -56,6 +59,7 @@ public final class LedgerClient {
     }
 
     static void disconnected() {
+        pages = new LedgerSections();
         AdvancementTracker.clear();
         LedgerHud.hud = Ledger.Hud.EMPTY;
         HomeLevels.clear();
@@ -88,15 +92,24 @@ public final class LedgerClient {
             if (Minecraft.getInstance().screen instanceof LedgerScreen s) s.diaryPage.accept(part);
         };
         Ledger.onPages = p -> {
-            latest = LedgerView.read(p.data());
-            FishingPage.latest = FishingPage.read(p.data().getCompound("fishing"));
-            ChartPage.latest = ChartPage.read(p.data().getCompound("chart"));
-            HistoryPage.latest = HistoryPage.read(p.data().getCompound("history"));
-            TonguesPage.latest = TonguesPage.read(p.data());
-            RealmPage.latest = RealmPage.read(p.data().getCompound(RealmPage.KEY));
-            WantedPage.latest = WantedPage.read(p.data().getCompound(WantedPage.KEY));
-            ResearchPage.accept(ResearchPage.read(p.data().getCompound(ResearchPage.KEY)));
-            LastPage.latest = LastPage.read(p.data().getCompound(LastPage.KEY));
+            var data = pages.apply(p.base(), p.revision(), p.data());
+            if (data == null) {
+                pages = new LedgerSections();
+                requestPages();
+                return;
+            }
+            boolean full = p.base() == 0 || latest == null;
+            if (full || p.data().getAllKeys().stream().anyMatch(k -> !k.equals(ResearchPage.KEY))) {
+                latest = LedgerView.read(data, full || p.data().contains("skills") ? null : latest.skills());
+            }
+            if (full || p.data().contains("fishing")) FishingPage.latest = FishingPage.read(data.getCompound("fishing"));
+            if (full || p.data().contains(ChartPage.KEY)) ChartPage.latest = ChartPage.read(data.getCompound("chart"));
+            if (full || p.data().contains(HistoryPage.KEY)) HistoryPage.latest = HistoryPage.read(data.getCompound("history"));
+            if (full || p.data().contains(TonguesPage.KEY)) TonguesPage.latest = TonguesPage.read(data);
+            if (full || p.data().contains(RealmPage.KEY)) RealmPage.latest = RealmPage.read(data.getCompound(RealmPage.KEY));
+            if (full || p.data().contains(WantedPage.KEY)) WantedPage.latest = WantedPage.read(data.getCompound(WantedPage.KEY));
+            if (full || p.data().contains(ResearchPage.KEY)) ResearchPage.accept(ResearchPage.read(data.getCompound(ResearchPage.KEY)));
+            if (full || p.data().contains(LastPage.KEY)) LastPage.latest = LastPage.read(data.getCompound(LastPage.KEY));
             if (Minecraft.getInstance().screen instanceof LedgerScreen s) s.update(latest);
         };
         BestiaryInit.openBook = LedgerClient::openBestiary;
@@ -146,7 +159,7 @@ public final class LedgerClient {
         LedgerScreen.lastSpread = LedgerScreen.Spread.TREE;
         Screen from = e.getCurrentScreen();
         e.setNewScreen(LedgerScreen.over(from instanceof LedgerScreen l ? l.parent() : from));
-        PacketDistributor.sendToServer(new Ledger.Open());
+        requestPages();
     }
 
     /**
@@ -163,14 +176,14 @@ public final class LedgerClient {
 
     public static void open() {
         Minecraft.getInstance().setScreen(new LedgerScreen(latest));
-        PacketDistributor.sendToServer(new Ledger.Open());
+        requestPages();
     }
 
     /** The Ledger open over another screen, which it goes back to when it closes. */
     static LedgerScreen over(Screen parent) {
         LedgerScreen s = LedgerScreen.over(parent);
         Minecraft.getInstance().setScreen(s);
-        PacketDistributor.sendToServer(new Ledger.Open());
+        requestPages();
         return s;
     }
 
@@ -191,7 +204,11 @@ public final class LedgerClient {
 
     /** Asks the server for the Ledger's pages without opening the book, for in-world devices that show them. */
     public static void requestPages() {
-        PacketDistributor.sendToServer(new Ledger.Open());
+        PacketDistributor.sendToServer(new Ledger.Open(pages.revision(), false));
+    }
+
+    static void requestResearch() {
+        if (pages.revision() != 0) PacketDistributor.sendToServer(new Ledger.Open(pages.revision(), true));
     }
 
     /** Called when the Ledger shows its Places page. */

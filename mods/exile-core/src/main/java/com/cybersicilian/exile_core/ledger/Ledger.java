@@ -55,9 +55,10 @@ public final class Ledger {
     private static ResourceLocation id(String path) { return ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, path); }
 
     /** Client to server: the book was opened; send the pages. */
-    public record Open() implements CustomPacketPayload {
+    public record Open(int revision, boolean researchOnly) implements CustomPacketPayload {
         public static final Type<Open> TYPE = new Type<>(id("ledger_open"));
-        public static final StreamCodec<FriendlyByteBuf, Open> CODEC = StreamCodec.unit(new Open());
+        public static final StreamCodec<FriendlyByteBuf, Open> CODEC =
+                StreamCodec.composite(ByteBufCodecs.VAR_INT, Open::revision, ByteBufCodecs.BOOL, Open::researchOnly, Open::new);
 
         @Override
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
@@ -85,10 +86,11 @@ public final class Ledger {
     }
 
     /** Server to client: the book's pages ({@link LedgerView}). */
-    public record Pages(CompoundTag data) implements CustomPacketPayload {
+    public record Pages(int base, int revision, CompoundTag data) implements CustomPacketPayload {
         public static final Type<Pages> TYPE = new Type<>(id("ledger_pages"));
         public static final StreamCodec<FriendlyByteBuf, Pages> CODEC =
-                ByteBufCodecs.COMPOUND_TAG.map(Pages::new, Pages::data).cast();
+                StreamCodec.composite(ByteBufCodecs.VAR_INT, Pages::base, ByteBufCodecs.VAR_INT, Pages::revision,
+                        ByteBufCodecs.COMPOUND_TAG, Pages::data, Pages::new);
 
         @Override
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
@@ -183,14 +185,15 @@ public final class Ledger {
 
     public static void init(IEventBus modBus) {
         modBus.addListener((RegisterPayloadHandlersEvent e) -> DiarySync.register(e.registrar("1")));
-        modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1")
+        modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("2")
                 .playToServer(Open.TYPE, Open.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
-                    if (ctx.player() instanceof ServerPlayer p) sendPages(p);
+                    if (ctx.player() instanceof ServerPlayer p) sendPages(p, msg.revision(), msg.researchOnly());
                 }))
+                .playToClient(Pages.TYPE, Pages.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onPages.accept(msg))));
+        modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1")
                 .playToServer(Act.TYPE, Act.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
                     if (ctx.player() instanceof ServerPlayer p) act(p, msg);
                 }))
-                .playToClient(Pages.TYPE, Pages.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onPages.accept(msg)))
                 .playToClient(Gain.TYPE, Gain.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onGain.accept(msg)))
                 .playToClient(Noted.TYPE, Noted.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onNoted.accept(msg))));
         modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("2")
@@ -199,11 +202,20 @@ public final class Ledger {
             if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % 40 != 0) return;
             syncHud(p, false);
             LedgerPlaces.watch(p);
+            Book last = BOOKS.get(p);
+            if (last != null && p.tickCount - last.tick() >= 20 * 120) BOOKS.remove(p);
         });
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e) -> {
             if (e.getEntity() instanceof ServerPlayer p) syncHud(p, true);
         });
-        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> SENT.remove(e.getEntity().getUUID()));
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent e) -> {
+            BOOKS.clear();
+            LedgerView.clearUnlocks();
+        });
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> {
+            SENT.remove(e.getEntity().getUUID());
+            BOOKS.remove(e.getEntity());
+        });
     }
 
     /** A note was written in the book: a quiet scratch of the quill, and the HUD's quill mark. */
@@ -217,8 +229,34 @@ public final class Ledger {
         ToClient.send(player, new Noted(true));
     }
 
+    private record Book(UUID character, LedgerSections pages, int tick) {}
+    private static final Map<ServerPlayer, Book> BOOKS = new java.util.WeakHashMap<>();
+
     public static void sendPages(ServerPlayer player) {
-        ToClient.send(player, new Pages(LedgerView.write(player)));
+        var last = BOOKS.get(player);
+        sendPages(player, last == null ? 0 : last.pages().revision(), false);
+    }
+
+    private static void sendPages(ServerPlayer player, int requested, boolean researchOnly) {
+        UUID character = com.cybersicilian.exile_core.character.Characters.id(player);
+        Book book = BOOKS.get(player);
+        var pages = book != null && character.equals(book.character()) ? book.pages() : new LedgerSections();
+        // The two-second lab poll needs only one page. A cold or mismatched reader gets a complete book.
+        boolean poll = researchOnly && requested != 0 && requested == pages.revision();
+        CompoundTag current;
+        if (poll) {
+            current = new CompoundTag();
+            current.put(ResearchPage.KEY, ResearchPage.write(player));
+        } else {
+            current = LedgerView.write(player);
+        }
+        int base = poll || pages.canPatch(requested, current) ? requested : 0;
+        int next = pages.revision() == Integer.MAX_VALUE ? 1 : pages.revision() + 1;
+        CompoundTag data = base == 0 ? current : pages.changes(current);
+        if (ToClient.send(player, new Pages(base, next, data))) {
+            pages.apply(base, next, data);
+            BOOKS.put(player, new Book(character, pages, player.tickCount));
+        }
     }
 
     static Hud hud(ServerPlayer player) {

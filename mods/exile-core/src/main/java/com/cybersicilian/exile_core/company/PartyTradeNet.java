@@ -33,6 +33,8 @@ public final class PartyTradeNet {
     public record View(UUID id, String other, int revision, int slot, ItemStack mine, ItemStack theirs,
                        boolean accepted, boolean otherAccepted, int status) implements CustomPacketPayload {
         public static final int OPEN = 0, FINISHED = 1, CANCELLED = 2, FULL = 3, START = 4, INVITE = 5, EMPTY = 6;
+        // Sent only to the editing side. A peer update must not acknowledge an outstanding click.
+        public static final int OFFERED = 7, RETRY = 8, REFUSED = 9;
         public static final Type<View> TYPE = PartyTradeNet.type("party_trade_view");
         public static final StreamCodec<RegistryFriendlyByteBuf, View> CODEC = StreamCodec.of((b, v) -> {
             b.writeUUID(v.id); b.writeUtf(v.other, 64); b.writeVarInt(v.revision); b.writeVarInt(v.slot);
@@ -45,7 +47,7 @@ public final class PartyTradeNet {
     }
     public static volatile Consumer<View> onView = v -> {};
     static void init(IEventBus bus) {
-        bus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1")
+        bus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("2")
                 .playToServer(Action.TYPE, Action.CODEC, (m, c) -> c.enqueueWork(() -> {
                     if (c.player() instanceof ServerPlayer p) PartyTrade.action(p, m);
                 }))

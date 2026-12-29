@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-29 · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Include the post-cut interaction-lag receipt on both .9 sides. Ledger and trade v2 require a matched pair. Check stump, locks, deposit, Research and rapid offers (#3801). 19 offline tests passed.
+
 **2026-12-29 · [Lodestone depth](docs/cave-effects.md#lodestone-scene-depth) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Both profiles defer scene depth for Lodestone particles. Check first use, Iris and frame times.
 
 **2026-12-29 · [Landfall storage #3809](https://github.com/cybersicilian/exilecraft/issues/3809)** · Basket, wooden crate and hide sack are independent stump goals. A stockpile counts early. The route still waits for fire and night. 48 advancement and 3 wiki tests passed. Check placement and full sack pickup in the next combined client.

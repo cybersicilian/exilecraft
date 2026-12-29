@@ -63,6 +63,24 @@ public final class RecipeRack {
     /** Whole sets planned against the pool: how many, the kind each ingredient takes, and how many from each slot. */
     private record Plan(int sets, ItemStack[] kinds, Map<Long, Integer> take) {}
 
+    private record LayoutKey(ResourceLocation station, net.minecraft.world.level.block.Block block,
+                             int size, long cells, int trayPlaces) {}
+    private static final RackIndex<LayoutKey, RecipeHolder<CraftingRecipe>> INDEX = new RackIndex<>();
+
+    static void clearIndex() { INDEX.clear(); }
+
+    /** Only layout and assignment are shared. Quantities, matches, actors and picks stay live. */
+    private static List<RecipeHolder<CraftingRecipe>> candidates(Level level, CraftingStumpBlockEntity stump,
+                                                                  CraftGrid grid, boolean tray) {
+        var key = new LayoutKey(stump.station(), stump.getBlockState().getBlock(), grid.ringCap(),
+                grid.bits(), tray ? stump.places() : -1);
+        var manager = level.getRecipeManager();
+        // The immutable byName values view changes on both apply and replaceRecipes.
+        return INDEX.get(manager.getRecipes(), key, () -> manager.getAllRecipesFor(RecipeType.CRAFTING).stream()
+                .filter(h -> (tray ? TrayWork.layout(h.value(), stump) : layout(h.value(), grid)) != null)
+                .filter(h -> StationAssignments.INSTANCE.allows(stump.station(), h, level.registryAccess())).toList());
+    }
+
     /** Sends the player the cards this stump can show now. */
     static void open(ServerPlayer player, CraftingStumpBlockEntity stump) {
         Level level = stump.getLevel();
@@ -76,10 +94,11 @@ public final class RecipeRack {
         CraftGrid grid = usableGrid(stump);
         boolean tray = stump.kind().tray();
         List<RackPayloads.Card> ready = new ArrayList<>(), shortOne = new ArrayList<>();
-        for (RecipeHolder<CraftingRecipe> h : level.getRecipeManager().getAllRecipesFor(RecipeType.CRAFTING)) {
+        for (RecipeHolder<CraftingRecipe> h : candidates(level, stump, grid, tray)) {
+            if (ready.size() >= MAX_CARDS) break;
             CraftingRecipe r = h.value();
             List<int[]> cells = tray ? TrayWork.layout(r, stump) : layout(r, grid);
-            if (cells == null || !StationAssignments.INSTANCE.allows(stump.station(), h, reg)) continue;
+            if (cells == null) continue;
             List<Ingredient> ings = ingredients(r);
             if (checked(r)) {
                 for (Item kind : kinds(pool, ings.get(0))) {
@@ -389,8 +408,14 @@ public final class RecipeRack {
         IItemHandler own = level.getCapability(Capabilities.ItemHandler.BLOCK, pos, null);   // a bench's shelf
         if (own != null) out.add(own);
         Set<BlockPos> places = new LinkedHashSet<>();
-        for (BlockPos q : BlockPos.betweenClosed(pos.offset(-reach, -reach, -reach), pos.offset(reach, reach, reach))) {
-            if (!q.equals(pos) && level.getBlockEntity(q) != null) places.add(q.immutable());
+        BlockPos min = pos.offset(-reach, -reach, -reach), max = pos.offset(reach, reach, reach);
+        if (level instanceof net.minecraft.server.level.ServerLevel server) {
+            places.addAll(com.cybersicilian.exile_core.storage.LoadedStorage.positions(server, min, max));
+            places.remove(pos);
+        } else {
+            for (BlockPos q : BlockPos.betweenClosed(min, max)) {
+                if (!q.equals(pos) && level.getBlockEntity(q) != null) places.add(q.immutable());
+            }
         }
         if (station.equals(StationKind.GRAND_ASSEMBLY_TABLE.id()) && level instanceof net.minecraft.server.level.ServerLevel server)
             ServiceWork.shelves(server, pos, reach, places);
@@ -405,7 +430,6 @@ public final class RecipeRack {
             IItemHandler h = level.getCapability(Capabilities.ItemHandler.BLOCK, at, null);
             if (h != null) out.add(h);
         }
-        BlockPos min = pos.offset(-reach, -reach, -reach), max = pos.offset(reach, reach, reach);
         out.addAll(PackAnimals.handlers(level, min, max));
         out.add(StockpileCells.in(level, min, max));
         // Parts pouches, carried or lying in any of these, give their screws and gems up too (Ian, 2026-12-06).

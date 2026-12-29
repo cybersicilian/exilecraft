@@ -52,7 +52,7 @@ final class ResearchSpread {
         long now = System.currentTimeMillis();
         if (now - asked < ASK_MS || Minecraft.getInstance().getConnection() == null) return;
         asked = now;
-        LedgerClient.requestPages();
+        LedgerClient.requestResearch();
     }
 
     void draw(LedgerCtx c) {

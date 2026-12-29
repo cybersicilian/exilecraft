@@ -93,6 +93,7 @@ public final class StationAssignments extends SimpleJsonResourceReloadListener {
         byFoodTier.clear();
         byMod.clear();
         also.clear();
+        RecipeRack.clearIndex();
         specificity.clear(); // tags and recipes reload with the stations
         fallback = STUMP;
         files.forEach((file, json) -> {

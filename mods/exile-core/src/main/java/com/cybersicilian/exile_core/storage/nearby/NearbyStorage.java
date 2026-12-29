@@ -191,13 +191,15 @@ public final class NearbyStorage {
     /** Stacks each loose main-inventory stack whose item nearby storage already holds; returns the items moved. */
     static int deposit(ServerPlayer p) {
         int reach = reach(p);
-        Map<ResourceLocation, Long> near = contents(p, reach);
+        BlockPos center = p.blockPosition();
+        var deposit = ExileServices.stockpiles().depositNear(p.level(), center, reach);
+        Map<ResourceLocation, Long> near = deposit.contents();
         Inventory inv = p.getInventory();
         int moved = 0;
         for (int i = FIRST_MAIN; i <= LAST_MAIN && i < inv.items.size(); i++) {
             ItemStack st = inv.items.get(i);
             if (st.isEmpty() || !near.containsKey(BuiltInRegistries.ITEM.getKey(st.getItem()))) continue;
-            ItemStack left = ExileServices.stockpiles().putNear(p.level(), p.blockPosition(), reach, st, false);
+            ItemStack left = deposit.put(st);
             moved += st.getCount() - left.getCount();
             inv.items.set(i, left);
         }
@@ -209,7 +211,9 @@ public final class NearbyStorage {
             p.level().playSound(null, p.blockPosition(), SoundEvents.BUNDLE_INSERT, SoundSource.PLAYERS, 0.7f, 1f);
         }
         if (moved == 0) p.playNotifySound(SoundEvents.DECORATED_POT_INSERT_FAIL, SoundSource.PLAYERS, 0.6f, 1f);   // nothing to stack
-        sendContents(p);
+        int now = reach(p);
+        ToClient.send(p, new Contents(now, now == reach && center.equals(p.blockPosition())
+                ? deposit.contents() : contents(p, now)));
         return moved;
     }
 

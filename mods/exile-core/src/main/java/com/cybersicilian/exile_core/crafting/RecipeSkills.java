@@ -69,9 +69,9 @@ public final class RecipeSkills extends SimpleJsonResourceReloadListener {
      */
     public record Shown(Skill skill, int level, boolean hard, List<ResourceLocation> items) {}
 
-    private List<Shown> shown = List.of();
+    private Map<Skill, List<Shown>> shown = Map.of();
     @Nullable
-    private RecipeManager shownFor;
+    private java.util.Collection<RecipeHolder<?>> shownFor;
 
     private RecipeSkills() { super(new Gson(), "exile/recipe_skills"); }
 
@@ -105,11 +105,13 @@ public final class RecipeSkills extends SimpleJsonResourceReloadListener {
 
     /** The skill's levelled rules that make something, in level order; worked out once per recipe set. */
     public List<Shown> shown(Skill skill, RecipeManager recipes, HolderLookup.Provider registries) {
-        if (shownFor != recipes) {
-            shown = resolve(recipes, registries);
-            shownFor = recipes;
+        var edition = recipes.getRecipes();
+        if (shownFor != edition) {
+            shown = resolve(recipes, registries).stream().collect(java.util.stream.Collectors.groupingBy(
+                    Shown::skill, java.util.stream.Collectors.toUnmodifiableList()));
+            shownFor = edition;
         }
-        return shown.stream().filter(s -> s.skill().equals(skill)).toList();
+        return shown.getOrDefault(skill, List.of());
     }
 
     /** Each recipe goes to the first rule naming it (as {@link #rule} does); a rule with no level or no items is left out. */

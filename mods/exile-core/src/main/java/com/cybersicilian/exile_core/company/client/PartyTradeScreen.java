@@ -15,6 +15,7 @@ public final class PartyTradeScreen extends Screen {
     private static final int W = 202, H = 176;
     private static Screen requestingScreen;
     private PartyTradeNet.View view;
+    private final OfferQueue<ItemStack> edits = new OfferQueue<>();
     private boolean serverClosed;
     private boolean full;
     private boolean empty;
@@ -42,6 +43,13 @@ public final class PartyTradeScreen extends Screen {
                 s.view = v;
                 s.full = v.status() == PartyTradeNet.View.FULL;
                 s.empty = v.status() == PartyTradeNet.View.EMPTY;
+                if (v.status() == PartyTradeNet.View.OFFERED || v.status() == PartyTradeNet.View.RETRY
+                        || v.status() == PartyTradeNet.View.REFUSED) {
+                    var next = s.edits.reply(v.slot(), v.status() == PartyTradeNet.View.RETRY,
+                            edit -> edit.slot() < 0 || (!InventoryLock.isLocked(mc.player, edit.slot())
+                                    && ItemStack.matches(edit.snapshot(), mc.player.getInventory().getItem(edit.slot()))));
+                    if (next != null) s.action(PartyTradeNet.Action.OFFER, next.slot());
+                }
             }
         } else if (v.status() == PartyTradeNet.View.START || v.status() == PartyTradeNet.View.INVITE) {
             boolean permitted = v.status() == PartyTradeNet.View.START
@@ -76,11 +84,11 @@ public final class PartyTradeScreen extends Screen {
         if (player != null) for (int i = 0; i < 36; i++) {
             int sx = x + 20 + (i % 9) * 18, sy = y + 80 + (i / 9) * 18;
             slot(g, sx, sy, player.getInventory().getItem(i), InventoryLock.isLocked(player, i));
-            if (i == view.slot()) g.renderOutline(sx - 1, sy - 1, 18, 18, 0xffb08636);
+            if (i == edits.selected(view.slot())) g.renderOutline(sx - 1, sy - 1, 18, 18, 0xffb08636);
         }
         g.fill(x + 20, y + 154, x + 92, y + 170, 0xff6d5137);
         g.fill(x + 110, y + 154, x + 182, y + 170, 0xff6d5137);
-        g.drawCenteredString(font, Component.translatable("exile_core.company.trade.accept"), x + 56, y + 158, 0xffffffff);
+        g.drawCenteredString(font, edits.pending() ? Component.literal("…") : Component.translatable("exile_core.company.trade.accept"), x + 56, y + 158, 0xffffffff);
         g.drawCenteredString(font, Component.translatable("gui.cancel"), x + 146, y + 158, 0xffffffff);
         if (full) g.drawCenteredString(font, Component.translatable("exile_core.company.trade.full"), width / 2, y - 12, 0xffffb0a0);
         if (empty) g.drawCenteredString(font, Component.translatable("exile_core.company.trade.empty"), width / 2, y - 12, 0xffffb0a0);
@@ -105,11 +113,15 @@ public final class PartyTradeScreen extends Screen {
             int col = (int)(mx - x - 20) / 18, row = (int)(my - y - 80) / 18;
             int slot = row * 9 + col;
             var player = Minecraft.getInstance().player;
-            if (player != null && !InventoryLock.isLocked(player, slot)) action(PartyTradeNet.Action.OFFER, slot == view.slot() ? -1 : slot);
+            if (player != null && !InventoryLock.isLocked(player, slot)) {
+                int target = slot == edits.selected(view.slot()) ? -1 : slot;
+                ItemStack stack = target < 0 ? ItemStack.EMPTY : player.getInventory().getItem(target).copy();
+                if (edits.select(target, stack)) action(PartyTradeNet.Action.OFFER, target);
+            }
             return true;
         }
         if (my >= y + 154 && my < y + 170) {
-            if (mx >= x + 20 && mx < x + 92) action(PartyTradeNet.Action.ACCEPT, -1);
+            if (!edits.pending() && mx >= x + 20 && mx < x + 92) action(PartyTradeNet.Action.ACCEPT, -1);
             else if (mx >= x + 110 && mx < x + 182) onClose();
             return true;
         }

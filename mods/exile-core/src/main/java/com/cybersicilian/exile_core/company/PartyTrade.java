@@ -72,15 +72,28 @@ final class PartyTrade {
         if (side == null) return;
         if (action.operation() == PartyTradeNet.Action.CANCEL) { finish(s, PartyTradeNet.View.CANCELLED); return; }
         if (!valid(s)) { finish(s, PartyTradeNet.View.CANCELLED); return; }
-        if (!offersValid(s)) { invalidate(s); send(s, PartyTradeNet.View.OPEN); return; }
-        if (action.revision() != s.revision) { send(s, PartyTradeNet.View.OPEN); return; }
-        if (action.operation() == PartyTradeNet.Action.OFFER) {
+        boolean editing = action.operation() == PartyTradeNet.Action.OFFER;
+        if (!offersValid(s)) {
+            invalidate(s);
+            send(s, s.other(side), PartyTradeNet.View.OPEN);
+            send(s, side, editing ? PartyTradeNet.View.RETRY : PartyTradeNet.View.OPEN);
+            return;
+        }
+        if (action.revision() != s.revision) {
+            send(s, side, editing ? PartyTradeNet.View.RETRY : PartyTradeNet.View.OPEN);
+            return;
+        }
+        if (editing) {
             int slot = action.slot();
-            if (slot < -1 || slot >= SLOTS || (slot >= 0 && InventoryLock.isLocked(p, slot))) return;
+            if (slot < -1 || slot >= SLOTS || (slot >= 0 && InventoryLock.isLocked(p, slot))) {
+                send(s, side, PartyTradeNet.View.REFUSED);
+                return;
+            }
             side.slot = slot;
             side.offer = slot < 0 ? ItemStack.EMPTY : p.getInventory().getItem(slot).copy();
             invalidate(s);
-            send(s, PartyTradeNet.View.OPEN);
+            send(s, side, PartyTradeNet.View.OFFERED);
+            send(s, s.other(side), PartyTradeNet.View.OPEN);
         } else if (action.operation() == PartyTradeNet.Action.ACCEPT) {
             if (s.a.offer.isEmpty() && s.b.offer.isEmpty()) {
                 invalidate(s); send(s, PartyTradeNet.View.EMPTY); return;
