@@ -2,7 +2,7 @@
 
 [Memory #3709](https://github.com/cybersicilian/exilecraft/issues/3709) · [Release checks](play-measurements.md) · [Class and texture diagnostics](compact-residency.md)
 
-These nine independent client trials are off by default. Compact accepts the individual
+These ten independent client trials are off by default. Compact accepts the individual
 flags below. Standard additionally needs `-Dexilecraft.experiment.shared=true`
 ([shared trials](content-consolidation.md)). They use Exile Core
 and the stock pack pins. No launcher setting, registry entry, asset, mod or heap limit
@@ -13,6 +13,7 @@ changes. Omit the property and relaunch to disable each trial.
 | `-Dexilecraft.experiment.stateTraits=true` | NeoForge 21.1.267, share eleven values and pack two flags in BlockStateBase | Additional read, private field compatibility |
 | `-Dexilecraft.experiment.stateCodecs=true` | NeoForge 21.1.267, defer standard block state serializers | First use, custom saves and retention after use |
 | `-Dexilecraft.experiment.stateViews=true` | FerriteCore 7.0.3, defer full property maps | Private field access, concurrent first use and warmed lookup cost |
+| `-Dexilecraft.experiment.multipartIndex=true` | FerriteCore 7.0.3 and ModernFix 5.28.0, release unused multipart parents and children | Extra baking after collection, contention |
 | `-Dexilecraft.experiment.smallSelectors=true` | NeoForge 21.1.267, start multipart selector maps at capacity for four entries | Extra resizing on complex models |
 | `-Dexilecraft.experiment.menuScreens=true` | NeoForge 21.1.267, defer 298 screens from 23 mods | First menu latency |
 | `-Dexilecraft.experiment.deferredScreens=true` | Oritech 1.2.14, link typed factories on first use | First menu latency and extra wrappers after all menus open |
@@ -495,3 +496,80 @@ world copies, default and non-default blocks, chunks saved in both directions,
 datapack reload, registry sync, integrated and remote joins and rejoin. Measure
 which definitions actually build serializers, live heap, physical process memory,
 save latency and p95/p99 frame times. Reject any load, save or frame regression.
+
+## Multipart model lifetime
+
+The client experiment `multipartIndex` requires FerriteCore 7.0.3 and ModernFix
+5.28.0+mc1.21.1. Leave it off until measured in play. FerriteCore normally holds
+a strong map from lists of selector and model pairs to their multipart parents
+until reload. A key alone can keep every child alive. An on-demand model loader
+can evict its own entries while that second map still holds the entire tree.
+
+The redirect in `Deduplicator.makeMultipartModel` keeps the same factory, list
+equality and ordering. NeoForge 21.1.267 parents retain their exact selector lists.
+Both references in each index entry are weak, so the index alone cannot keep
+either side alive. There are 32 independently locked groups of 128 direct slots.
+A hit in a direct slot needs no lock. Live collisions use a weak-key map with
+weak values under the group's construction lock. The lock covers construction
+to keep simultaneous requests for an equal list from making different models.
+FerriteCore's reload listener starts a fresh index at the point where it clears
+the multipart map. A bake already in progress can finish only in its old index.
+The patch has no hook in a draw, culling test, block state read or frame loop.
+It does not alter FerriteCore's separate vertex, predicate or variant pools.
+
+### Reproduce the lifetime check
+
+Use Java 21, Python 3.11+, the cached ModDev dependencies and the private
+.7 Compact directory in `$GAME`. From the root run
+
+```sh
+~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-multipart.sh "$GAME"
+```
+
+The isolated Mixin check uses a mock mod list and tests both profile gates,
+independent pins and both opt-ins. It verifies the installed JAR hashes and
+the ordered application grouping. It transforms the real FerriteCore builder
+and multipart hooks on NeoForge as well as the deduplicator and reload listener.
+Tests cover equivalent and reordered lists, different predicates, forced hash
+collisions, equal lists surviving a previous parent, four concurrent builders,
+reload during a construction and reuse after collection. There is no game,
+renderer, ModernFix eviction policy, pack precedence or full mixin stack here.
+
+The replay uses 407 multipart blockstate files. Minecraft contributes 70,
+Amendments 1, Chipped 119, Create 83, FramedBlocks 5, Macaw's Fences and Walls
+113 and Supplementaries 16. The fixture groups identical JSON `apply` values
+into 3,305 child descriptions. Each receives a synthetic six-face model.
+Vertex arrays stay strongly held in both runs. A common predicate stands in
+for actual matching. The counts below are tracked references, including equal
+selectors that share a parent. They are not counts of distinct live game models.
+
+| Retained by caller | Stock parent / child references | Trial parent / child references | Net heap saved |
+|---|---:|---:|---:|
+| One pass, all models | 407 / 3,305 | 407 / 3,305 | −0.024 MiB |
+| One pass, every fourth model | 407 / 3,305 | 105 / 901 | 0.855 MiB |
+| One pass, no models | 407 / 3,305 | 0 / 0 | Counts only |
+| Eight passes, newest only | 3,256 / 26,440 | 407 / 3,305 | 8.324 MiB |
+
+The last case deliberately supplies fresh child identities each pass without a
+resource reload. The original cache kept all eight sets until reload. The trial
+released all seven obsolete sets. Java heap growth after collection was 10.758
+versus 2.434 MiB, including weak observation probes. A private repeat reproduced
+the counts and heap deltas. This is a stress case. A session with stable child
+identities or many live soft references can retain everything and pay the extra
+index cost. The measurements give no whole-process memory credit.
+
+| Thread CPU per batch, median of seven after three warmups | Stock ms | Trial ms | Private stock ms | Private trial ms |
+|---|---:|---:|---:|---:|
+| 8,192 identical requests | 2.189 | 1.866 | 1.915 | 1.948 |
+| 8,192 requests rotating over 512 live keys | 2.170 | 1.981 | 1.732 | 2.063 |
+| 2,048 new keys | 0.808 | 1.039 | 0.596 | 1.178 |
+
+Timing varied with the run. New keys were slower in both. Rebuilding a collected
+model on a return visit could also cause a hitch. Before enabling, compare alive
+visits in both profiles with the same packs, settings and route after #3750 clears.
+Include fences, walls, pipes, connected textures and overlapping selectors.
+Travel away and return, reload a resource override, restore it and reconnect.
+Compare bake counts, retained models, first draws, physical footprint, p95/p99
+frame times, FPS and chunk rebuilds. Reject a rendering error, contention issue
+or frame regression. Check the selector-list ownership and reload hook again on
+every loader or provider upgrade.
