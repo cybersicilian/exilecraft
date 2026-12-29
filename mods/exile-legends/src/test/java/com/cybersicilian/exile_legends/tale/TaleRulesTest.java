@@ -168,6 +168,26 @@ class TaleRulesTest {
     }
 
     @Test
+    void peaceGiftUsesTheSameTrustBoundaryAsPleading() {
+        Folk a = add("Wren"), b = add("Tobin");
+        UUID me = UUID.randomUUID(), other = UUID.randomUUID();
+        body(a).profession = "mason";
+        TaleRules.atOdds(tales, on(1), a.id, b.id, "blows", "", TaleRules.SIDES_AT);
+        Tale t = tales.get(0);
+        assertEquals(TaleRules.Word.AGREED, TaleRules.plead(t, on(1), a.id, me, 25, g -> true));
+        for (int regard : new int[] {-1, 0, 24}) {
+            assertFalse(TaleErrands.eligible(t, regard));
+            assertEquals(TaleRules.Word.REFUSED, TaleRules.plead(t, on(1), b.id, me, regard, g -> true));
+        }
+        assertTrue(TaleErrands.eligible(t, 25));
+        assertEquals(TaleRules.Word.AGREED, TaleRules.plead(t, on(1), b.id, other, 25, g -> true));
+        assertEquals(other, t.broker);
+        t.heat = TaleRules.SIDES_AT - 1;
+        assertFalse(TaleErrands.eligible(t, -1));
+        assertTrue(TaleErrands.eligible(t, 0));
+    }
+
+    @Test
     void aHotFeudWantsAGiftAndTheGiftEndsIt() {
         Folk a = add("Wren"), b = add("Tobin");
         body(a).profession = "mason";
