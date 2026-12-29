@@ -507,9 +507,9 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-29 11:01 MST** · codex-mcp-client · `h-0cf39c` — #3709 Inline template positions. **Next:** #3798 Check terrain and RAM.
 - **2026-12-29 10:48 MST** · codex-mcp-client · `h-cd54a2` — #3798 Mob skins 9a958d8fa8, 28 sheets and 25 tests passed. **Next:** Check mob lighting in .9.
 - **2026-12-29 10:43 MST** · codex-mcp-client · `h-f77065` — #3461 Field gear, summons, sentries, artillery, Performance and collectors. **Next:** #1821 Playtest in combined .9.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-29 10:41 MST** · codex-mcp-client · `h-4e6c55` — #3816 Corner Posts 570e955f19. **Next:** Check all four posts under a low roof in #3798.
 - **2026-12-29 10:37 MST** · codex-mcp-client · `h-b40293` — #3814 One-click Website sign-in. **Next:** At #3798 follow server/README.md Paired Activation.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-29 10:36 MST** · codex-mcp-client · `h-043012` — #3709 Neighbor layout measured, private draft uncompiled after queue timeout. **Next:** Run work/neighbours/evidence.zip replay.sh when capacity permits.
 - **2026-12-29 10:32 MST** · codex-mcp-client · `h-f8c8f6` — #3816 Private tally tiers. **Next:** Pair Core for #3798.
 <!-- /composite:deltas -->
