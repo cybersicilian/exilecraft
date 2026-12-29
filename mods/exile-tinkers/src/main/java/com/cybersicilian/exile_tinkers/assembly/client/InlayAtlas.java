@@ -5,7 +5,12 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.CompletionStage;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Function;
 import net.minecraft.client.renderer.texture.SpriteContents;
+import net.minecraft.client.renderer.texture.atlas.SpriteResourceLoader;
+import net.minecraft.client.renderer.texture.atlas.sources.PalettedPermutations.PalettedSpriteSupplier;
 import net.minecraft.client.resources.metadata.animation.FrameSize;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceMetadata;
@@ -20,11 +25,12 @@ import slimeknights.tconstruct.library.client.armor.texture.ArmorTextureSupplier
 public final class InlayAtlas extends SpriteContents {
     private static final ResourceLocation SHEET = ResourceLocation.withDefaultNamespace("textures/atlas/armor_trims.png");
     public static final ResourceLocation KEY = ResourceLocation.fromNamespaceAndPath("exile_tinkers", "deferred_inlays");
-    private final Map<ResourceLocation, Pixels> images = new HashMap<>();
+    private final Map<ResourceLocation, Pixels> images;
     private final Map<ResourceLocation, WornInlay> used = new HashMap<>();
 
-    private InlayAtlas() {
+    private InlayAtlas(Map<ResourceLocation, Pixels> images) {
         super(KEY, new FrameSize(16, 16), new NativeImage(16, 16, true), ResourceMetadata.EMPTY);
+        this.images = images;
     }
 
     public static boolean owned(ResourceLocation id) {
@@ -32,31 +38,43 @@ public final class InlayAtlas extends SpriteContents {
                 || id.getPath().startsWith("trims/models/armor/inlay_askew/"));
     }
 
-    public static List<SpriteContents> prepare(ResourceLocation sheet, List<SpriteContents> sprites) {
-        if (!SHEET.equals(sheet) || !Boolean.parseBoolean(System.getProperty("exilecraft.optimize.inlays", "true"))) return sprites;
+    public static boolean enabled(ResourceLocation sheet) {
+        if (!SHEET.equals(sheet) || !Boolean.parseBoolean(System.getProperty("exilecraft.optimize.inlays", "true"))) return false;
         var file = LoadingModList.get().getModFileById("tconstruct");
-        if (file == null || file.getMods().stream().noneMatch(m -> "tconstruct".equals(m.getModId())
-                && "1.21.1-3.12.1-v1.33-dev".equals(m.getVersion().toString()))) return sprites;
-        return pack(sprites);
+        return file != null && file.getMods().stream().anyMatch(m -> "tconstruct".equals(m.getModId())
+                && "1.21.1-3.12.1-v1.33-dev".equals(m.getVersion().toString()));
     }
 
-    static List<SpriteContents> pack(List<SpriteContents> sprites) {
-        for (var sprite : sprites) if (KEY.equals(sprite.name())) return sprites;
-        var kept = new ArrayList<SpriteContents>(sprites.size());
-        InlayAtlas bank = null;
-        for (var sprite : sprites) {
-            Pixels pixels = Pixels.read(sprite);
-            if (pixels == null) {
-                kept.add(sprite);
-                continue;
-            }
-            if (bank == null) bank = new InlayAtlas();
-            bank.images.put(sprite.name(), pixels);
-            sprite.close();
+    // The loader schedules each palette independently, waits for all tasks and filters nulls.
+    // Close our private copies before those futures can retain an entire atlas of native images.
+    public static CompletionStage<List<SpriteContents>> load(
+            List<Function<SpriteResourceLoader, SpriteContents>> factories,
+            Function<List<Function<SpriteResourceLoader, SpriteContents>>, CompletionStage<List<SpriteContents>>> run) {
+        var images = new ConcurrentHashMap<ResourceLocation, Pixels>();
+        var tasks = new ArrayList<>(factories);
+        for (int i = 0; i < tasks.size(); i++) {
+            if (!(tasks.get(i) instanceof PalettedSpriteSupplier source) || !owned(source.permutationLocation())) continue;
+            tasks.set(i, loader -> {
+                var sprite = source.apply(loader);
+                if (sprite == null || !source.permutationLocation().equals(sprite.name())) return sprite;
+                Pixels pixels = Pixels.read(sprite);
+                if (pixels == null) return sprite;
+                sprite.close();
+                images.put(source.permutationLocation(), pixels);
+                return null;
+            });
         }
-        if (bank == null) return sprites;
-        kept.add(bank);
-        return kept;
+        // Allocate the native marker only on success. A pack using its ID needs ordinary sprites.
+        return run.apply(tasks).thenApply(loaded -> {
+            if (images.isEmpty()) return loaded;
+            var sprites = new ArrayList<>(loaded);
+            if (loaded.stream().anyMatch(sprite -> KEY.equals(sprite.name()))) {
+                images.forEach((id, pixels) -> sprites.add(pixels.expand(id)));
+            } else {
+                sprites.add(new InlayAtlas(images));
+            }
+            return sprites;
+        });
     }
 
     public ArmorTexture resolve(ResourceLocation id) {
@@ -81,16 +99,17 @@ public final class InlayAtlas extends SpriteContents {
             NativeImage image = sprite.getOriginalImage();
             if (image.getWidth() != 64 || image.getHeight() != 32 || image.format() != NativeImage.Format.RGBA
                     || sprite.byMipLevel[0] != image) return null;
-            int[] rgba = image.getPixelsRGBA();
+            // Two direct passes avoid a temporary 8 KiB heap array per variant.
             int count = 0;
-            for (int pixel : rgba) if (pixel != 0) count++;
-            if (count > 512) return null;
+            for (int i = 0; i < 2048; i++)
+                if (image.getPixelRGBA(i & 63, i >> 6) != 0 && ++count > 512) return null;
             short[] offsets = new short[count];
             int[] colors = new int[count];
-            for (int i = 0, j = 0; i < rgba.length; i++) {
-                if (rgba[i] == 0) continue;
+            for (int i = 0, j = 0; i < 2048 && j < count; i++) {
+                int pixel = image.getPixelRGBA(i & 63, i >> 6);
+                if (pixel == 0) continue;
                 offsets[j] = (short)i;
-                colors[j++] = rgba[i];
+                colors[j++] = pixel;
             }
             return new Pixels(offsets, colors);
         }

@@ -31,8 +31,8 @@ public final class WeaveNative {
                 if (stream == null) throw new AssertionError("Missing " + name);
                 byte[] bytes = transformer.transformClassBytes(name, name, stream.readAllBytes());
                 if (name.endsWith("SpriteLoader")) {
-                    check(bytes, "loadAndStitch", "compactSprites");
-                    check(bytes, "stitch", "firstMipLimit", "deferWornInlays");
+                    check(bytes, "loadAndStitch", "compactSprites", "deferWornInlays");
+                    check(bytes, "stitch", "firstMipLimit");
                 } else if (name.endsWith("ChunkBuildBuffers")) {
                     check(bytes, "<init>", "initialScratch");
                 } else check(bytes, "create", "wornInlay");

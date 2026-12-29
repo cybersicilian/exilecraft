@@ -17,6 +17,22 @@ See [Compact mip limits](atlas-rows.md#compact-after-hardware-detection) for the
 | `panoramaCopies` | Exclude only the six bundled menu faces each from Quark and Ascended Quark collected by Re-Avaritia’s misc directory. Menu CubeMaps load directly. Keep overrides, custom constructors, other paths and other namespaces. | A separate replay of the original .8 loader on these 12 PNGs removed 6.18 / 47.21 MiB of decoded base images. No guaranteed change in block atlas dimensions. |
 | `inlays` | After normal palette mapping, keep sparse RGBA data for Exile Tinkers loose and askew overlays in the current armor atlas generation. Upload independent full-UV textures on first draw using the same non-decal armor pass. Retire them with that generation. | 3,024 variants, 590,436 bytes of pixel payload plus Java objects. All 8,249,472 pixels through mip 4 matched the dense reference. Vanilla stitching of 5,282 declared 64 × 32 variants plus missing texture went from 4096² to 4096 × 2048 after deferral, 42.625 MiB less nominal RGBA8 storage. |
 
+### Armor reload memory
+
+Each vanilla palette supplier now closes its private inlay image before its task returns. The loader
+still applies the real palette and releases the shared source. Only the exact armor sheet and owned
+permutation IDs qualify. The 16 × 16 marker is created after the batch succeeds. If a pack uses
+that ID, the loader restores ordinary sprites. Custom suppliers pass through unchanged.
+
+The offline replay used Minecraft’s palette codec, two loader threads and the installed PNGs.
+In Compact and Standard the completed tasks held **0 instead of 24,772,608 native base bytes**
+for 3,024 inlays, leaving 590,436 bytes of sparse data plus map and object overhead.
+Direct pixel reads also avoid 23.625 MiB of cumulative temporary Java array payload per reload.
+The comparison includes every mip pixel, transparent RGB, a marker collision and an aborted load.
+These figures describe retention at the join and allocation traffic. Actual simultaneous memory
+depends on active workers, allocator reuse and other reloads. Measure process peak and reload time
+in both profiles with `inlays` on and off.
+
 Inlays still incur base decoding at reload. Their old CPU mip chains totaled 31.47 MiB. Each distinct worn
 variant can add a small texture and render type. The normal atlas path remains for nonstandard dimensions,
 custom constructors, dense overlays and other trims. Only the pinned NeoTinkers 1.21.1-3.12.1-v1.33-dev
