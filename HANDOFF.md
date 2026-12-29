@@ -77,7 +77,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · Favicons** · [Player site](https://mc.iancaltabiano.com/) and [Starfall Wiki](https://cybersicilian.github.io/exilecraft/) use `launcher/icons` for browser and touch icons. Published `910088ae8` and verified both live.
 
-**2026-12-29 · [Settlement register](docs/town-growth.md#reading-a-settlement) [#3812](https://github.com/cybersicilian/exilecraft/issues/3812)** · Charter, desk and boards show surveyed openings, residents and growth needs. 11 isolated JUnit checks passed. Paired play pending.
+**2026-12-29 · [Settlement register](docs/town-growth.md#reading-a-settlement) [#3812](https://github.com/cybersicilian/exilecraft/issues/3812)** · New and old towns add a Census Board by the hall. Register shows vacancies, people and growth. 11 isolated tests, 28 layouts and save checks passed. Paired play pending.
 
 **2026-12-29 · Late acts #3811** · Acts 4–10 judge delivered goods, rail service, extraction, precision work, replenishment, breathable flight and the installed Cannon lens. Paper marks two stores for a live trial.
 
@@ -163,7 +163,7 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 
 - Human, S, #3813 — Verify draws on reconnect, class changes and Roll All, then test vision filters with Iris.
 
-- Human, S, #3812 — Confirm the full resident roll, vacancies and growth hints at a charter and a generated settlement.
+- Human, S, #3812 — Check Census Board placement, roll and growth at old and new halls.
 - Human, S, #3811 — Run both paper tests on an improvised line, then check train, air, inscriber and crown credit in Survival.
 
 - Human, S, #3810 — Check remedies and rejoin.
@@ -299,7 +299,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 - [#3813](https://github.com/cybersicilian/exilecraft/issues/3813) — Run [creation trials](docs/creation-playtests.md#flaws) including paired rejection of unoffered traits, character switches, resize and reload.
 
-- [#3812](https://github.com/cybersicilian/exilecraft/issues/3812) — Run GrowthReportTest, TownsfolkArrivalTest and TownLedgerGameTest. Check the roll beyond 60 residents, bare cork and Census Board shortcuts, a first farmer, food, mood and tier changes.
+- [#3812](https://github.com/cybersicilian/exilecraft/issues/3812) — Run CensusFixtureGameTest and TownLedgerGameTest. Check board adoption, blocked space, reload, removal, the roll beyond 60, both shortcuts, first farmer, food, mood and tiers.
 - [#3811](https://github.com/cybersicilian/exilecraft/issues/3811) — Check late-act events and trial feedback in the combined game. Cover legacy saves, multiplayer, interrupted deliveries and ending gates.
 
 - [#3810](https://github.com/cybersicilian/exilecraft/issues/3810) · Check herbal_medicine and paired rescue.
@@ -488,6 +488,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 07:58 MST** · codex-mcp-client · `h-b42a5f` — #3812 Census Boards by new and existing halls. **Next:** Run CensusFixtureGameTest and paired Survival on old and new towns.
 - **2026-12-29 07:55 MST** · codex-mcp-client · `h-93c630` — #3461 Feats now follow the sky, water, wildlife, tree ages, containers and recorded events. **Next:** #3749 paired world trials and perk_verbs.
 - **2026-12-29 07:52 MST** · codex-mcp-client · `h-2a95dd` — #3798 five interaction fixes e4b37fc6b0. **Next:** Reconcile latest interaction-lag receipt and test paired nearby v2.
 - **2026-12-29 07:52 MST** · codex-mcp-client · `h-8107ea` — #3709 #3798 WATUT previews defer the full input and reuse clean same-size targets on both profiles. **Next:** Include the next memory receipt revision in #3798.

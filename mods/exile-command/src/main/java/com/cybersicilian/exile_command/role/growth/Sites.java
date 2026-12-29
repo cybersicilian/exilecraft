@@ -112,7 +112,7 @@ public final class Sites {
     /**
      * What a cavern town's kit keeps clear of new buildings (#2826): each cut room bay, and its walls' mouth and lift
      * (not the chamber itself, which a hub's room digging keeps clear and its buildings stand in); and on any ground the
-     * town's stockpile yard and notice board ({@link TownFixtures}).
+     * town's stockpile yards, notice board and Census Board ({@link TownFixtures}).
      */
     static List<Rect> cut(TownBuilds.Town t) {
         List<Rect> out = new ArrayList<>(TownFixtures.taken(t));

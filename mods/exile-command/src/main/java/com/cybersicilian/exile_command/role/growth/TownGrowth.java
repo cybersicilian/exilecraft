@@ -33,7 +33,7 @@ import net.neoforged.neoforge.event.tick.LevelTickEvent;
  *
  * <p>Since 2026-12-11 (Ian: "structures should develop over time, even if the player isn't around") a town also grows
  * while unloaded, on its books ({@link AwayGrowth}), and its works are set in the world when it loads; each work stands
- * in scaffolding ({@link Scaffolds}); every town ropes a stockpile yard and stands a notice board by its hall
+ * in scaffolding ({@link Scaffolds}); every town ropes a stockpile yard and stands notice and census boards by its hall
  * ({@link TownFixtures}); and its ground gives it a specialty its growth leans to ({@link Specialty}).
  */
 @EventBusSubscriber(modid = ExileCommand.MODID)

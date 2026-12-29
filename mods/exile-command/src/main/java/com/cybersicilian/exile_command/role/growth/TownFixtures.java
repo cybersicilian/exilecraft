@@ -17,7 +17,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 /**
- * The two things every town has by its hall, whatever its culture (Ian 2026-12-11: "shouldn't settlements have
+ * The fittings every town has by its hall, whatever its culture (Ian 2026-12-11: "shouldn't settlements have
  * physical stockpiles?" and "we probably will want noticeboards of course too"):
  *
  * <ul>
@@ -27,11 +27,11 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
  *   {@code StoreKeeping}), where its builders take their blocks from, and where a thief can help themselves.</li>
  *   <li><b>A notice board</b> (Exile Legends' {@code notice_board}, three wide and three high) beside the hall, where the town's asks are pinned:
  *   the reeve's, its folk's errands, and the goods its builders are waiting on ({@code BuildAsks}).</li>
+ *   <li><b>A Census Board</b> by the ledger or on clear ground near the hall, including in older towns.</li>
  * </ul>
  *
  * Each is laid once, on the first growth pass the hall is loaded with room for it, and remembered; one a player takes
- * away is not put back (the town's own rebuilding is the Rebuilding lane's). Neither is laid where a building stands or
- * will: they are kept off by {@link Sites#cut}. Neither is laid on ground the town works ({@link #WORKED}: a field, a
+ * away is not put back. Their footprints are reserved by {@link Sites#cut}. They avoid working ground ({@link #WORKED}: a field, a
  * pit, a woodlot, a pasture, a road): a yard roped over a pit's cells put its posts on blocks the miners then left.
  */
 final class TownFixtures {
@@ -54,7 +54,7 @@ final class TownFixtures {
 
     /** Lays what the town still lacks; true when anything was laid. */
     static boolean lay(ServerLevel level, TownBuilds.Town t, CommonsTowns.View town, TownPlan.Ground ground) {
-        boolean changed = false;
+        boolean changed = CensusFixture.lay(level, t, town);
         if (t.board == null) {
             Optional<Block> board = BuiltInRegistries.BLOCK.getOptional(BOARD);
             if (board.isPresent()) {
@@ -105,6 +105,10 @@ final class TownFixtures {
         if (t.board != null) {   // its foot is the middle of its ground; a small one keeps the room to grow into
             out.add(new Sites.Rect(t.board.getX() - 1, t.board.getZ() - 1, t.board.getX() + 2, t.board.getZ() + 2));
         }
+        if (t.census != null) {
+            int x = t.census.getX(), z = t.census.getZ();
+            out.add(new Sites.Rect(x, z, x + 1, z + 1));
+        }
         int across = YARD_SIDE + 2;
         List<BlockPos> yards = new ArrayList<>(t.yards);
         if (t.yard != null) yards.add(t.yard);
@@ -140,7 +144,7 @@ final class TownFixtures {
     }
 
     /** Whether any column of the square is ground one of the town's {@link #WORKED} districts covers. */
-    private static boolean worked(CommonsTowns.View town, int x0, int z0, int across) {
+    static boolean worked(CommonsTowns.View town, int x0, int z0, int across) {
         for (int x = x0; x < x0 + across; x++) {
             for (int z = z0; z < z0 + across; z++) {
                 for (com.cybersicilian.exile.rules.district.Districts.District d : town.districts().at(x, z)) {

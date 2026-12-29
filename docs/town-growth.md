@@ -55,7 +55,7 @@ highest course laid, at most 24 high. Poles are the style's wood (Norman and Inu
 jungle, Indian acacia, Seljuk oak, Byzantine dark oak). They go only into air, and only the work's own poles are struck
 when it stands.
 
-## Every town's yard and notice board (`TownFixtures`)
+## Every town's yard and boards (`TownFixtures`)
 
 Laid once, on the first growth pass the hall is loaded with room for them, and kept off by `Sites.cut` so no building
 lands on them:
@@ -65,7 +65,14 @@ lands on them:
   nothing back). An ordinary stockpile: anyone sees it fill and anyone can take from it.
 - **A notice board** (`exile_legends:notice_board`) 3 to 9 blocks from the hall, when Legends is installed: three wide
   and three high on a clear 3 by 3 spot, or one block where there is no such spot.
+- **A Census Board** (`exile_legends:census_board`) beside the Town Hall Ledger where possible. A separate
+  Town Hall room takes precedence over the settlement centre. In a chartered settlement without a desk, look near
+  the charter. Crouch and use the board empty-handed, then select **Residents ▶** to read the full roll.
 
+Existing towns get the same check as new towns when the hall and the nearby chunks load. The check runs every
+ten seconds until the town records its board. It adopts an existing board within nine blocks along either axis
+and three blocks vertically, or looks for a supported, empty spot with room to stand. If there is no safe spot,
+clear some floor near the ledger. A blocked town retries after a minute. No new world or command is needed.
 A fixture a player takes away is not put back.
 
 ## Books and stores in step (`StoreKeeping`, Commons)

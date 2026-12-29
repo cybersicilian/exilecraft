@@ -130,6 +130,10 @@ public final class TownBuilds extends SavedData {
          * set once; null until laid. The yard's side is {@link TownFixtures#YARD_SIDE}.
          */
         @Nullable public BlockPos yard, board;
+        /** Null in older saves until the first loaded census survey finds or sets a board. */
+        @Nullable public BlockPos census;
+        /** In-memory backoff when the hall has no free floor. */
+        long retryCensus;
         /** More yards roped as its stores filled ({@link TownFixtures#MORE_YARDS} at most; #3340), first corners. */
         public final List<BlockPos> yards = new ArrayList<>();
         /** What the town is known for, from its ground ({@link Specialty}); null until read. */
@@ -261,6 +265,7 @@ public final class TownBuilds extends SavedData {
             }
             if (t.yard != null) c.putLong("yard", t.yard.asLong());
             if (t.board != null) c.putLong("board", t.board.asLong());
+            if (t.census != null) c.putLong("census", t.census.asLong());
             if (!t.yards.isEmpty()) c.put("yards", new LongArrayTag(t.yards.stream().mapToLong(BlockPos::asLong).toArray()));
             if (t.specialty != null) c.putString("specialty", t.specialty);
             c.put("growth", saveGrowth(t.growth));
@@ -290,7 +295,7 @@ public final class TownBuilds extends SavedData {
         return tag;
     }
 
-    private static TownBuilds load(CompoundTag tag, HolderLookup.Provider registries) {
+    static TownBuilds load(CompoundTag tag, HolderLookup.Provider registries) {
         TownBuilds b = new TownBuilds();
         for (long f : tag.getLongArray("founded")) b.founded.add(f);
         b.annalCheckpoint = tag.getLong("annal_checkpoint");
@@ -323,6 +328,7 @@ public final class TownBuilds extends SavedData {
             }
             if (c.contains("yard")) t.yard = BlockPos.of(c.getLong("yard"));
             if (c.contains("board")) t.board = BlockPos.of(c.getLong("board"));
+            if (c.contains("census", Tag.TAG_LONG)) t.census = BlockPos.of(c.getLong("census"));
             for (long l : c.getLongArray("yards")) t.yards.add(BlockPos.of(l));
             if (c.contains("specialty")) t.specialty = c.getString("specialty");
             loadGrowth(t.growth, c.getCompound("growth"));
