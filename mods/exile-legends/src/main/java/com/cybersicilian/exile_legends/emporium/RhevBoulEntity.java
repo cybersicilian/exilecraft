@@ -1,6 +1,10 @@
 package com.cybersicilian.exile_legends.emporium;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.artefact.Artefacts;
+import com.cybersicilian.exile_core.cue.Talker;
+import java.util.List;
+import net.minecraft.world.item.ItemStack;
 import javax.annotation.Nullable;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -32,7 +36,7 @@ import net.minecraft.world.level.Level;
  * ({@link RhevStock}) through the pack's shop window. He never picks a fight. A player who tries to hurt him
  * gets one snap of his fingers ({@link RhevSnap}).
  */
-public class RhevBoulEntity extends AbstractVillager {
+public class RhevBoulEntity extends AbstractVillager implements Talker {
     public RhevBoulEntity(EntityType<? extends AbstractVillager> type, Level level) {
         super(type, level);
         setPersistenceRequired();
@@ -50,6 +54,40 @@ public class RhevBoulEntity extends AbstractVillager {
 
     /** The seed of the visit his shelves were stocked for; 0 before any. */
     long stockSeed;
+    private List<ItemStack> gallery = List.of();
+    private long nextPitch;
+    private int nextLot;
+
+    List<ItemStack> gallery() { return gallery; }
+
+    void showStock(ServerLevel level) {
+        if (gallery.isEmpty()) gallery = HeirloomGallery.collect(level.getServer(), stockSeed);
+        for (MerchantOffer offer : getOffers()) {
+            if (!offer.isOutOfStock() && Artefacts.refuses(level.getServer(), offer.getResult())) {
+                offer.setToOutOfStock();
+            }
+        }
+        EmporiumDisplays.sync(level, getOffers(), gallery);
+    }
+
+    void welcome() {
+        Cue.say(this, line("again", 4));
+        nextPitch = level().getGameTime() + 300;
+    }
+
+    void patter(long now) {
+        if (nextPitch == 0) nextPitch = now + 400;
+        if (isTrading() || now < nextPitch) return;
+        nextPitch = now + 480 + getRandom().nextInt(241);
+        var offers = getOffers();
+        for (int i = 0; i < offers.size(); i++) {
+            var offer = offers.get(Math.floorMod(nextLot++, offers.size()));
+            if (!offer.isOutOfStock()) {
+                Cue.say(this, RhevTalk.pitch(this, offer.getResult()));
+                return;
+            }
+        }
+    }
 
     /** Replaces the stock with a new visit's. */
     void restock(MerchantOffers stock, long seed) {
@@ -57,6 +95,9 @@ public class RhevBoulEntity extends AbstractVillager {
         offers.clear();
         offers.addAll(stock);
         stockSeed = seed;
+        gallery = List.of();
+        nextPitch = 0;
+        nextLot = 0;
     }
 
     @Override
@@ -74,15 +115,30 @@ public class RhevBoulEntity extends AbstractVillager {
     @Override
     public InteractionResult mobInteract(Player player, InteractionHand hand) {
         if (hand != InteractionHand.MAIN_HAND || !isAlive() || isTrading()) return super.mobInteract(player, hand);
-        if (!level().isClientSide && player instanceof ServerPlayer sp) {
-            boolean any = getOffers().stream().anyMatch(o -> !o.isOutOfStock());
-            Cue.say(this, line(any ? "greet" : "sold_out", 8));
-            if (any) {
-                setTradingPlayer(sp);
-                openTradingScreen(sp, getDisplayName(), 1);
-            }
+        if (player instanceof ServerPlayer sp && RhevTalk.current(this, sp)) {
+            if (sp.isSecondaryUseActive()) RhevTalk.open(this, sp, line("greet", 8));
+            else trade(sp);
         }
         return InteractionResult.sidedSuccess(level().isClientSide);
+    }
+
+    void trade(ServerPlayer player) {
+        if (isTrading()) {
+            Cue.say(this, line("busy", 2));
+            return;
+        }
+        if (getOffers().stream().allMatch(MerchantOffer::isOutOfStock)) {
+            RhevTalk.open(this, player, line("sold_out", 8));
+            return;
+        }
+        nextPitch = level().getGameTime() + 300;
+        Cue.say(this, line("greet", 8));
+        BoulMarket.send(this, player, -1, "");
+    }
+
+    @Override
+    public void choose(ServerPlayer player, String option) {
+        if (RhevTalk.current(this, player)) RhevTalk.answer(this, player, option);
     }
 
     /** One of a kind of Rhev's lines, at random: {@code message.exile_legends.rhev.<kind>.<n>}. */
@@ -98,12 +154,14 @@ public class RhevBoulEntity extends AbstractVillager {
     @Override
     protected void rewardTradeXp(MerchantOffer offer) {
         // No vanilla XP in this pack. He has something to say about it, though.
-        if (getRandom().nextInt(3) == 0) Cue.say(this, line("sold", 6));
+        if (level() instanceof ServerLevel shop) showStock(shop);
+        nextPitch = level().getGameTime() + 380;
+        Cue.say(this, line("sold", 6));
     }
 
     @Override
     public boolean isInvulnerableTo(DamageSource source) {
-        return !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY);
+        return EmporiumRoom.inside(level()) || !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY);
     }
 
     private int snapStart = -100;

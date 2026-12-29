@@ -1,27 +1,51 @@
 # Rhev Boul's Emporium of Mystical Supplies and Sundries
 
-Ian, 2026-12-04: "a magical store that can appear through any door randomly on occasion. Rhev Boul is a foul little
-gremlin who is a quick talking, quick dealing store keeper with all sorts of anachronistic and bizarre knickknacks
-with peculiar and occasionally useful properties."
+The Emporium moves from door to door. Its code lives in Exile Legends under `emporium/`, with stock and scene
+data in `data/exile_legends/exile/emporium/` and `exile/scenes/rhev_boul_intro.json`.
 
-Status (2026-12-04): **built, compiled and unit-tested, not yet seen in a client.** Code in Exile Legends,
-`emporium/`; data in `data/exile_legends/exile/emporium/` and `exile/scenes/rhev_boul_intro.json`.
-
-## How it plays
+## How It Plays
 
 1. **A door may be his.** Opening any closed door you can open by hand (any wood, any mod's) may, by chance (2%, four
    times that within 32 blocks of a lawn flamingo), open it on the Emporium instead. A shop bell rings behind it, light
    leaks round its edges, and Rhev calls through it.
-2. **Walk through** while it stands open and you're inside: one cramped room, walled in shelves and junk, a counter
-   across the back with Rhev standing on a crate behind it. Anyone can follow you in while the door is his.
-3. **The first time** each player comes in, Rhev's intro plays (§ The intro).
-4. **Use Rhev** to open the shop window: a dozen lots of random junk, one of his curios, all one of a kind, priced in
-   the pack's coins.
+2. **Walk through** to enter. Anyone can follow while the door belongs to Rhev.
+3. **Watch the introduction** on your first visit. Crouch and use Rhev or use the open centre of the counter
+   to chat about the door, the heirlooms and recent gossip.
+4. **Use a glass case** to pick up its tag and look closely without paying. Use Rhev to browse
+   the whole selection. Review the release on your first purchase, then choose **Sign & Buy** or leave.
+   The tags and parchment use the Order’s Cant. Reading, Linguistics and Precision affect the writing,
+   including the terms at signature. The receipt always explains the price paid and any defect in plain
+   language. A private copy goes into chat.
+   Later purchases still require **Accept & Buy**. You can reread the contract at any time in the shop window.
 5. **Open the shop's own door** to leave: you come back out in front of the door you came through, facing away.
 6. **The door stays his until everyone has left.** Then it's an ordinary door for good. If nobody goes in, it closes
    after a day.
 
-## The door rules (Ian's)
+## Reading the Fine Print
+
+The release contains 112 numbered articles. Turn leaves with the arrows, wheel or Page Up and Page Down.
+The mark under the page number fills after a second on the last part of a leaf. You can read out of order.
+The shop saves each character’s place, reopens at the first unread article and gives **The Fine Print**
+once for finishing all of them. No purchase is required. If your pack is full, make space and reopen the contract.
+Wear the gilt lens in an accessory slot to read every tag and term and pay 25% fewer beads at either counter
+(minimum one bead). The lens does nothing to the price of a boon, flaw or treasure.
+
+## The Meat Lab
+
+Crouch and use Rhev or use the centre of his counter, then choose **Meat Lab**. Rhev remains in the shop.
+Behind the counter, use Meatboy or the operating slab and pick a flaw. He can remove a character flaw,
+a background flaw or the loss of color sight. A surrendered boon stays gone. Each procedure offers a bead
+price based on the flaw, character and visit. To pay in kind, hold one heirloom, relic or genuine unique Artefact
+in your main hand before requesting a price, then select its icon. Impressions in the gallery have no value.
+Review the terms and confirm. The server checks the character, visit, technician, flaw and exact payment
+again before removing anything. The receipt names the flaw removed and the payment consumed.
+Use the brass-trimmed door or **Back to Shop** to return to the counter.
+
+Rhev and the House delegates share *Gobelinus nundinarius*. Meatboy is a four-handed meat golem,
+*Golemus carneus*. The Systema tables live in `tools/bestiary/`. Regenerate the skin with
+`python3 tools/emporium/meatboy_skin.py` and the specimen art with `python3 tools/emporium/finery.py`.
+
+## Door Rules
 
 Ian, 2026-12-04: "he can never appear behind the same door twice, nor twice in a row within 4 chunks of each other,
 nor twice at the same time, nor twice within an in-game week, and when he appears for one player, his door remains
@@ -37,7 +61,7 @@ open until everyone leaves his store."
 
 The rules are in code, not data: they're Ian's, not tuning. Tested in `EmporiumRulesTest`.
 
-## His stock: random junk
+## His Stock
 
 Ian, 2026-12-04, asked which curios to stock: "a vast variety of random crap a la Terraria's Traveling Merchant, or
 other randomly generated loot (imagine a dirt block with Infinity on it, as a comedic example)", and of the useful
@@ -60,15 +84,22 @@ ones, "nothing strictly overtly useful".
   the skill's flat bonus and carry it past 99 ([progression/skill-levels.md](progression/skill-levels.md)). Rhev is
   where the odd skills' bonus levels come from; the affixes cover the 30 core skills. A knack costs half again, plus a
   tenth per level. `knack_chance`, `max_knack_levels` and an optional `skills` list in `oddments.json`.
-- **Prices**: what a town would pay for it (`ShopValues.appraise`) times Rhev's markup (3), plus half again for each
-  enchantment and for a name; what no town buys costs 8 copper × 3^act before the markup; never under 5 copper. Paid
-  in garnet, topaz and sapphire beads, the change in the next bead down.
+- **Personal prices** come from `BoulBargains`. Roughly two in three lots ask for a permanent flaw or
+  the permanent surrender of a held boon. Each trait can price one lot at a time. If eligible traits run out,
+  Rhev takes money. The character can never receive a surrendered boon again, including from their background,
+  a draft, or a random grant. Giving up color sight turns the world gray while keeping menus in color.
+- **Bead prices** use the town appraisal, markup and quirk adjustments, then a personal valuation of
+  80–120% for this visit. Prices use bead icons. An unaffordable tag says “You can't afford me”.
+- **Defects** stay with the item. Each ordinary lot has a 60% chance of one of five drawbacks while held or worn.
+  Unique Artefacts are exempt. The receipt and the purchased item’s lore describe the effect.
+- **Settlement** runs on the server. A quote binds a specific visit, character, seller, item and cost. It checks
+  availability, character eligibility and pack space before settlement. A signed release belongs to the character.
 - Every lot is one sale. A new visit brings a new heap.
 
 An enchantment does work where vanilla lets it (Sharpness V on a stick hits harder), so now and then a lot is useful.
 That's the "occasionally useful" in Ian's brief; nothing is designed to be.
 
-## His curios
+## His Curios
 
 Sold only by Rhev, one a visit, 450 copper (4 topaz 50 garnet). Ian kept three of the first list:
 
@@ -84,30 +115,35 @@ curios go in `settings.json`'s `curios` list; each needs one verb and nothing ov
 
 ## Rhev Boul
 
-A foul little gremlin, a block tall, on a crate behind his counter. Quick talker: a line when you come in, when you
-open the shop, when you buy (one time in three), when he's sold out (`message.exile_legends.rhev.*`). He never moves
-from behind his counter.
+Rhev stands on a crate behind his counter. He greets returning shoppers, pitches available lots, comments
+on sales and remembers when the shelves are bare. Dialogue keys live under `message.exile_legends.rhev.*`.
 
 - **Nothing hurts him in his shop.** Rhev never starts a fight. Swing at him or hit him with a projectile
   and he snaps his fingers. Only the attacker dies, just outside the door so their gear stays accessible.
   The seasonal ban still applies (90 days by default). Creative players and spectators are exempt.
 - **Banned players** don't roll his door at all, and are turned away at a door someone else brought.
-- **His look**: his own model (`RhevModel`, vanilla `LayerDefinition`, about a block tall: big head, huge ears, long nose, pocketed waistcoat) and a code-painted skin (`tools/emporium/rhev_skin.py`), with an idle fidget (ears twitch, nose sniffs, arms shift). Not yet booted; open: a ChatGPT concept-drawn skin, a GeckoLib rebuild, and a real beat-3 pop-up animation (#2274).
+- **His look** uses a sage and mulberry skin, brass fittings, twitching ears, a sniffing nose and restless hands.
+  Regenerate his skin with `python3 tools/emporium/rhev_skin.py`.
 
-## The intro
+## The Intro
 
 The first visit plays `exile/scenes/rhev_boul_intro.json` through `Scenes.playWhenSafe` once per player.
 The camera glides down the aisle. On beat three Rhev springs up behind the counter. The boss card freezes
 on **Rhev Boul, Aggressively Neutral**. A trader’s chirp breaks the silence and the camera pulls back to
 the shop. He goes straight into his sales pitch. No boss bar, combat phase or locked door.
 
-## The room
+## The Room
 
-`exile_legends:emporium`, a void dimension of its own (fixed night, low light). One room for every visit, built once
-in code (`EmporiumRoom`) at the origin: 11 by 9, 4 high; walls of bookshelves, chiseled bookshelves and barrels; a
-checkered floor and a red runner; a counter of barrels across the back; hanging lanterns, candles, a skull, cobwebs
-in the corners, a cauldron, a lectern, a bell, a jukebox, a decorated pot. Nobody but a creative player breaks or
-places anything in it.
+The shared shop in `exile_legends:emporium` has an 11 × 9 hall, an eight-block vault, a western conservatory
+and an eastern clock room. A herringbone parquet inlay runs beneath the woven runner and into both wings.
+`EmporiumRoom` adds the galleries to existing rooms once. `EmporiumInterior` draws the fittings and price cards.
+Regenerate the window, textiles, parchment, tags, ceiling and parquet with `python3 tools/emporium/finery.py`.
+
+Six cases flank the till. Each wing holds four more. The standard visit has one curio, twelve oddments and up to one
+unclaimed Artefact. Each display mirrors a live offer and clears on sale. The five pieces above Rhev are
+exhibition impressions of Chronicle heirlooms, using local designs when the realm lacks a matching form.
+They carry no claim or powers. `ShopWards` protects the room even in creative mode. Trying to break a fixture
+reveals a piece of local lore. Use the south door to leave.
 
 ## Testing
 
@@ -115,25 +151,20 @@ places anything in it.
   flamingos, bans.
 - `/legends emporium open` (ops): opens the shop behind the door you're looking at, past the week and the dice (it
   still won't open a second one at once). The door counts as used.
-- Unit tests: `mods/exile-legends/src/test/.../emporium/EmporiumRulesTest.java`.
+- Tests cover door rules, stock, case selection, bargain distribution, lens discounts, saved reading progress, waivers and the permanent
+  exclusion of surrendered boons. The latter lives in Core's `BoonForfeitTest`.
+- In a pack test, compare the same case with two characters. Cancel at signature, try a full pack, complete
+  one exchange, reconnect and check the character sheet, empty case and subsequent purchase flow.
 
 ## Settings (`exile/emporium/settings.json`)
 
 `chance_per_door` 0.02, `flamingo_factor` 4, `flamingo_range` 32, `first_act` 1, `ban_days` 90, `markup` 3,
-`floor_copper` 5, `curios_per_visit` 1, `curio_copper` 450, `curios`. Quirk tables in `oddments.json`.
+`floor_copper` 5, `curios_per_visit` 1, `curio_copper` 450, `curios`. Quirk tables live in `oddments.json` and trait tag lines in `prices.json`.
 
-## Defaults taken (Ian skipped these cards)
+## Open Work
 
-- **Payment: coins only**, at stiff prices. Odd bargains (a week of a skill's XP, a tooth, your shadow) were offered
-  and skipped.
-- **Robbing him: thrown out and banned for a season.** He can't be hurt or pickpocketed in his shop.
-- **First act: 1.** Not in the first hour.
-
-## Open work
-
-- Rhev's own model and skin (GeckoLib, by the 3D-model rules): issue in HANDOFF.
-- Seen in a client: the room, the door glow, the intro's framing, the shop window's prices.
-- A block texture for the disco ball's mirror tiles (it wears its icon's cut-out for now).
+- [Full pack verification of the Emporium](https://github.com/cybersicilian/exilecraft/issues/3822)
+- [Rhev’s model and intro animation](https://github.com/cybersicilian/exilecraft/issues/2274)
 
 ## Reuse
 

@@ -83,6 +83,7 @@ public final class EmporiumVisits {
         if (shop != null && !data.built) {
             EmporiumRoom.build(shop);
             data.built = true;
+            data.furnished = true;
         }
         BlockPos at = new BlockPos(door.x(), door.y(), door.z());
         level.playSound(null, at, SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.BLOCKS, 1.0F, 1.6F);
@@ -119,13 +120,26 @@ public final class EmporiumVisits {
 
     private static void keepShop(MinecraftServer server, ServerLevel shop, EmporiumData data, Visit v, long now) {
         if (!shop.players().isEmpty()) {
+            if (!data.furnished) {
+                EmporiumRoom.furnish(shop);
+                data.furnished = true;
+                data.setDirty();
+            }
             RhevBoulEntity rhev = EmporiumRoom.rhev(shop);
             if (rhev != null && rhev.stockSeed != v.seed) {
                 ServerPlayer shopper = server.getPlayerList().getPlayer(v.opener);
                 if (shopper == null) shopper = shop.players().get(0);
                 rhev.restock(RhevStock.stock(shop, shopper, v.act, v.seed), v.seed);
             }
-            if (rhev != null && !ARRIVING.isEmpty()) introduce(server, shop, rhev);
+            if (rhev != null) {
+                rhev.showStock(shop);
+                for (var customer : shop.players()) {
+                    if (MeatLabRoom.LAB.contains(customer.position())) MeatLabRoom.technician(shop);
+                    else BoulMarket.refresh(rhev, customer);
+                }
+                if (!ARRIVING.isEmpty()) introduce(server, shop, rhev);
+                else rhev.patter(now);
+            }
             return;
         }
         if (v.entered || now - v.openedAt > UNVISITED_TICKS) close(data);
@@ -136,7 +150,11 @@ public final class EmporiumVisits {
         for (UUID id : Set.copyOf(ARRIVING)) {
             ARRIVING.remove(id);
             ServerPlayer p = server.getPlayerList().getPlayer(id);
-            if (p == null || p.level() != shop || !Scenes.exists(INTRO) || Scenes.seen(p, INTRO)) continue;
+            if (p == null || p.level() != shop) continue;
+            if (!Scenes.exists(INTRO) || Scenes.seen(p, INTRO)) {
+                rhev.welcome();
+                continue;
+            }
             Scenes.Anchor anchor = Scenes.Anchor.at(new Vec3(EmporiumRoom.COUNTER_SPOT.getX() + 0.5,
                     EmporiumRoom.COUNTER_SPOT.getY(), EmporiumRoom.COUNTER_SPOT.getZ() + 0.5), 0F);
             Scenes.playWhenSafe(p, INTRO, x -> anchor, (x, started) -> { },
@@ -185,6 +203,7 @@ public final class EmporiumVisits {
         MinecraftServer server = player.getServer();
         if (server == null) return;
         EmporiumData data = EmporiumData.get(server);
+        BoulMarket.forget(player);
         Return r = data.returns.remove(player.getUUID());
         data.setDirty();
         ServerLevel to = r == null ? null : level(server, r.dimension());

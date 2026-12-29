@@ -1,0 +1,11 @@
+{
+  "entity": "exile_legends:meatboy",
+  "kind": "townsfolk",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "exile_legends:emporium"
+  ],
+  "lore": "exile_bestiary.account.exile_legends.meatboy",
+  "behaviour": "exile_legends.bestiary.meatboy.behaviour"
+}

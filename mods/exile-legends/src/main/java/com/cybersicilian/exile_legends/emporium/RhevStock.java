@@ -58,6 +58,8 @@ final class RhevStock {
             long copper = Oddments.price(appraised, lot, s.markup(), s.floorCopper());
             offers.add(new MerchantOffer(cost(copper), more(copper), st, 1, 0, 0F));
         }
+        Random defects = new Random(seed ^ 0x5E110FFL);
+        for (MerchantOffer offer : offers) BoulSnags.stamp(offer.getResult(), defects);
         artefact(level, act, r).ifPresent(offers::add);
         return offers;
     }

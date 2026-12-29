@@ -16,7 +16,27 @@ final class EmporiumClient {
     private static final ResourceLocation SKIN =
             ResourceLocation.fromNamespaceAndPath("exile_legends", "textures/entity/rhev_boul.png");
 
+    private static final ModelLayerLocation GOLEM =
+            new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath("exile_legends", "meatboy"), "main");
+
+    private static final class MeatboyRenderer extends MobRenderer<Meatboy, MeatboyModel> {
+        private static final ResourceLocation APRON =
+                ResourceLocation.fromNamespaceAndPath("exile_legends","textures/entity/meatboy.png");
+        MeatboyRenderer(EntityRendererProvider.Context ctx) {
+            super(ctx, new MeatboyModel(ctx.bakeLayer(GOLEM)), .55F);
+        }
+        @Override public ResourceLocation getTextureLocation(Meatboy tech) { return APRON; }
+    }
+
     static void init(IEventBus modBus) {
+        modBus.addListener((EntityRenderersEvent.RegisterLayerDefinitions e) ->
+                e.registerLayerDefinition(GOLEM, MeatboyModel::layer));
+        modBus.addListener((EntityRenderersEvent.RegisterRenderers e) ->
+                e.registerEntityRenderer(EmporiumInit.MEATBOY.get(), MeatboyRenderer::new));
+        BoulMarket.receive = BoulScreen::receive;
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
+                (net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingOut e) -> BoulScreen.clear());
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(EmporiumInterior::render);
         modBus.addListener((EntityRenderersEvent.RegisterLayerDefinitions e) ->
                 e.registerLayerDefinition(LAYER, RhevModel::layer));
         modBus.addListener((EntityRenderersEvent.RegisterRenderers e) ->

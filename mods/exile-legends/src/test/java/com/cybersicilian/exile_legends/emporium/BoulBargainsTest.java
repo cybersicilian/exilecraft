@@ -1,0 +1,112 @@
+package com.cybersicilian.exile_legends.emporium;
+
+import com.cybersicilian.exile.rules.character.TraitPrice;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Objects;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class BoulBargainsTest {
+    @Test void personalValuationsAreStableAndBounded() {
+        var amounts = new HashSet<Long>();
+        for (long visitor=0; visitor<256; visitor++) {
+            long price = BoulBargains.beads(100,visitor,4);
+            assertEquals(price,BoulBargains.beads(100,visitor,4));
+            assertTrue(price >= 80 && price <= 120);
+            amounts.add(price);
+        }
+        assertTrue(amounts.size()>20);
+        assertEquals(1,BoulBargains.beads(1,1,1));
+    }
+
+    @Test void lensDiscountAppliesToBothCountersWithoutRoundingToZero() {
+        var fees = new HashSet<Long>();
+        for (int i=0;i<100;i++) {
+            String flaw = "flaw"+i;
+            long fee = BoulBargains.fee(flaw,73,false);
+            assertTrue(fee>=4000 && fee<=30000);
+            assertEquals(fee*3/4,BoulBargains.fee(flaw,73,true));
+            assertEquals(BoulBargains.beads(400,i,0)*3/4,BoulBargains.beads(400,i,0,true));
+            fees.add(fee);
+        }
+        assertTrue(fees.size()>6);
+        assertEquals(1,BoulBargains.beads(1,1,1,true));
+    }
+
+    @Test void everyDistinctLeafIsRequiredEvenAfterReload() {
+        var pages = BoulContract.PAGES;
+        assertTrue(pages.size()>100);
+        assertEquals(pages.size(), new HashSet<>(pages).size());
+        var save = new EmporiumData();
+        var id = java.util.UUID.randomUUID();
+        var read = new java.util.BitSet();
+        assertFalse(BoulContract.record(read,-1));
+        assertFalse(BoulContract.record(read,pages.size()));
+        for (int i=pages.size()-1;i>0;i--) assertTrue(BoulContract.record(read,i));
+        save.pages.put(id,read);
+        var load = EmporiumData.load(save.save(new net.minecraft.nbt.CompoundTag(),null),null);
+        assertTrue(load.bookmark(java.util.UUID.randomUUID()).isEmpty());
+        var copy = load.bookmark(id);
+        assertFalse(BoulContract.complete(copy));
+        assertTrue(BoulContract.record(copy,0));
+        assertFalse(BoulContract.complete(load.bookmark(id)));
+        assertTrue(BoulContract.complete(copy));
+        assertFalse(BoulContract.record(copy,0));
+    }
+
+    @Test void unavailableTagsNeverQuoteAnUnpayablePrice() {
+        var card = new BoulMarket.Card(null,"123","...","...","",false,false);
+        assertEquals("You can't afford me",card.tag());
+        assertFalse(card.available());
+        assertEquals("Sold",new BoulMarket.Card(null,"123","...","...","",true,false).tag());
+    }
+
+    @Test void waiverBelongsToOneCharacterAndSurvivesReload() {
+        var d = new EmporiumData();
+        var id = java.util.UUID.randomUUID();
+        d.signatories.add(id);
+        d.furnished = true;
+        var copy = EmporiumData.load(d.save(new net.minecraft.nbt.CompoundTag(),null),null);
+        assertEquals(java.util.Set.of(id), copy.signatories);
+        assertTrue(copy.furnished);
+        var legacy = EmporiumData.load(new net.minecraft.nbt.CompoundTag(),null);
+        assertFalse(legacy.furnished);
+        assertTrue(legacy.signatories.isEmpty());
+    }
+    @Test void noTwoLotsInitiallyAskForTheSameTrait() {
+        var eligible = new ArrayList<TraitPrice>();
+        for (int i=0; i<20; i++) eligible.add(new TraitPrice(i%2==0,"t"+i,"Trait "+i,"Effect "+i,"body"));
+        for (int seed=0; seed<200; seed++) {
+            var prices = BoulBargains.prices(seed, eligible, 14);
+            assertEquals(prices, BoulBargains.prices(seed, eligible, 14));
+            var traits = prices.stream().filter(Objects::nonNull).toList();
+            assertTrue(traits.size() == 9 || traits.size() == 10);
+            assertEquals(traits.size(),new HashSet<>(traits).size());
+            assertTrue(traits.stream().anyMatch(TraitPrice::forfeit));
+            assertTrue(traits.stream().anyMatch(t -> !t.forfeit()));
+        }
+    }
+
+    @Test void fallsBackToMoneyWhenNoTraitsRemain() {
+        assertTrue(BoulBargains.prices(44L,List.of(),13).stream().allMatch(Objects::isNull));
+        var sight = new TraitPrice(false,"achromatopsia","Color Sight","The world turns gray.","senses");
+        var prices = BoulBargains.prices(44L,List.of(sight),13);
+        assertEquals(1,prices.stream().filter(Objects::nonNull).count());
+        assertTrue(BoulBargains.pitch(sight).contains("colors"));
+        assertTrue(BoulBargains.consequence(sight).contains("Permanent"));
+    }
+
+    @Test void customTraitsReceiveNamesMechanicalEffectsAndTerms() {
+        var boon = new TraitPrice(true,"custom","Soft Shoe","Silences falls.","stealth");
+        var flaw = new TraitPrice(false,"other","Leaden Feet","You sink.","moving");
+        for (var t : List.of(boon,flaw)) {
+            assertTrue(BoulBargains.pitch(t).contains(t.name()));
+            assertTrue(BoulBargains.consequence(t).contains(t.effect()));
+        }
+        assertTrue(BoulBargains.consequence(boon).contains("never regain"));
+        assertTrue(BoulBargains.consequence(flaw).contains("Permanent flaw"));
+    }
+}

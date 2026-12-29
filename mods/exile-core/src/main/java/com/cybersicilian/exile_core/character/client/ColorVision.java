@@ -21,7 +21,9 @@ import org.joml.Matrix4f;
 final class ColorVision {
     // Machado et al. (2009), severity 1.0, approximated in the game's display space.
     private record Filter(String verb, float[] red, float[] green, float[] blue) {}
+    private static final float[] LUMA = {.213f, .715f, .072f};
     private static final Filter[] FILTERS = {
+        new Filter("achromatopsia", LUMA, LUMA, LUMA),
         new Filter("protanopia", new float[]{.152f, 1.053f, -.205f}, new float[]{.115f, .786f, .099f}, new float[]{-.004f, -.048f, 1.052f}),
         new Filter("deuteranopia", new float[]{.367f, .861f, -.228f}, new float[]{.280f, .673f, .047f}, new float[]{-.012f, .043f, .969f}),
         new Filter("tritanopia", new float[]{1.256f, -.077f, -.179f}, new float[]{-.078f, .931f, .147f}, new float[]{.005f, .691f, .304f})

@@ -33,6 +33,10 @@ public final class EmporiumSettings extends SimpleJsonResourceReloadListener {
                 List.of("exile_legends:lawn_flamingo", "exile_legends:disco_ball", "exile_legends:kazoo"));
     }
 
+    private volatile Map<String, String> prices = Map.of();
+
+    static String price(String id, String fallback) { return INSTANCE.prices.getOrDefault(id, fallback); }
+
     private volatile Settings settings = Settings.DEFAULT;
     private volatile Tables tables = Tables.EMPTY;
     private volatile List<PoolItem> pool = List.of();
@@ -53,6 +57,7 @@ public final class EmporiumSettings extends SimpleJsonResourceReloadListener {
 
     @Override
     protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager rm, ProfilerFiller profiler) {
+        Map<String, String> cards = new java.util.HashMap<>();
         Settings s = Settings.DEFAULT;
         Tables t = Tables.EMPTY;
         List<PoolItem> p = new ArrayList<>();
@@ -60,6 +65,7 @@ public final class EmporiumSettings extends SimpleJsonResourceReloadListener {
         for (Map.Entry<ResourceLocation, JsonElement> f : files.entrySet()) {
             JsonObject o = f.getValue().getAsJsonObject();
             switch (f.getKey().getPath()) {
+                case "prices" -> o.entrySet().forEach(e -> cards.put(e.getKey(), e.getValue().getAsString()));
                 case "settings" -> s = settings(o);
                 case "oddments" -> {
                     t = tables(o);
@@ -69,6 +75,7 @@ public final class EmporiumSettings extends SimpleJsonResourceReloadListener {
                 default -> { }
             }
         }
+        prices = Map.copyOf(cards);
         settings = s;
         tables = t;
         pool = Oddments.stock(p, excluded);

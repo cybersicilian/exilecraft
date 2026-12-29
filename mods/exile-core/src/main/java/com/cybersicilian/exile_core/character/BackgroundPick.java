@@ -50,10 +50,15 @@ public final class BackgroundPick {
     /** Existing characters keep their holdings. Only prospective grants use this check. */
     public static boolean blocked(ServerPlayer p, String candidate) {
         var rules = CharacterTable.traits();
-        if (!rules.exclusions().containsKey(candidate)) return false;
         Progress progress = ExileXp.of(p).progress();
         CharacterData data = p.getData(Characters.DATA);
         Background bg = progress.background() == null ? null : SkillTable.backgrounds().get(progress.background());
+        if (progress.forfeited().contains(candidate)) return true;
+        if (data.flaws.contains("achromatopsia")) {
+            var flaw = CharacterTable.flaws().get(candidate);
+            if (flaw != null && flaw.family().equals("color_vision")) return true;
+        }
+        if (!rules.exclusions().containsKey(candidate)) return false;
         return rules.conflicts(candidate, progress.boons()) || rules.conflicts(candidate, progress.feats())
                 || rules.conflicts(candidate, data.flaws)
                 || (bg != null && !progress.flawBoughtOff() && rules.conflicts(candidate, data.classFlaw(bg)));

@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "exile_legends:heirloom"
+    "exile_legends:heirloom",
+    "exile_legends:fine_print"
   ]
 }

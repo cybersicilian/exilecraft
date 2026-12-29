@@ -47,6 +47,14 @@ public final class EmporiumData extends SavedData {
     long lastDay;
     Visit visit;
     boolean built;
+    boolean furnished;
+    final Map<UUID,java.util.BitSet> pages = new HashMap<>();
+
+    java.util.BitSet bookmark(UUID id) {
+        return (java.util.BitSet) pages.getOrDefault(id,new java.util.BitSet()).clone();
+    }
+
+    final Set<UUID> signatories = new LinkedHashSet<>();
     final Map<UUID, Return> returns = new HashMap<>();
     final Map<UUID, Long> bans = new HashMap<>();
     final Set<Door> flamingos = new LinkedHashSet<>();
@@ -67,6 +75,18 @@ public final class EmporiumData extends SavedData {
         if (last != null) tag.put("last", door(last));
         tag.putLong("last_day", lastDay);
         tag.putBoolean("built", built);
+        tag.putBoolean("furnished", furnished);
+        ListTag signed = new ListTag();
+        signatories.forEach(id -> signed.add(net.minecraft.nbt.NbtUtils.createUUID(id)));
+        tag.put("waivers", signed);
+        ListTag bookmarks = new ListTag();
+        pages.forEach((id,read) -> {
+            CompoundTag mark = new CompoundTag();
+            mark.putUUID("reader",id);
+            mark.putLongArray("pages",read.toLongArray());
+            bookmarks.add(mark);
+        });
+        tag.put("bookmarks",bookmarks);
         if (visit != null) {
             CompoundTag v = door(visit.door);
             v.putUUID("opener", visit.opener);
@@ -102,6 +122,13 @@ public final class EmporiumData extends SavedData {
         if (tag.contains("last")) d.last = door(tag.getCompound("last"));
         d.lastDay = tag.getLong("last_day");
         d.built = tag.getBoolean("built");
+        d.furnished = tag.getBoolean("furnished");
+        for (Tag signed : tag.getList("waivers", Tag.TAG_INT_ARRAY))
+            d.signatories.add(net.minecraft.nbt.NbtUtils.loadUUID(signed));
+        for (Tag entry : tag.getList("bookmarks", Tag.TAG_COMPOUND)) {
+            CompoundTag mark = (CompoundTag) entry;
+            if (mark.hasUUID("reader")) d.pages.put(mark.getUUID("reader"),java.util.BitSet.valueOf(mark.getLongArray("pages")));
+        }
         if (tag.contains("visit")) {
             CompoundTag v = tag.getCompound("visit");
             d.visit = new Visit(door(v), v.getUUID("opener"), v.getLong("opened_at"), v.getLong("seed"), v.getInt("act"));

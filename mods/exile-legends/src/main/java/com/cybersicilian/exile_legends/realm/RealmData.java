@@ -169,6 +169,12 @@ public final class RealmData extends SavedData {
         return Optional.ofNullable(d.cards.get(artifact)).map(c -> c.titled(d.titles.get(artifact)));
     }
 
+    /** Read-only catalogue in stable artifact order, with the Chronicle's current titles. */
+    public static List<ArtifactCard> heirloomCards(MinecraftServer server) {
+        RealmData data = get(server);
+        return data.cards.keySet().stream().sorted().map(id -> data.cards.get(id).titled(data.titles.get(id))).toList();
+    }
+
     /** An heirloom's generated runtime stats profile (#3287), by its artifact id; empty if untold. */
     public static Optional<ArtifactProfile> heirloomProfile(MinecraftServer server, int artifact) {
         return Optional.ofNullable(get(server).profiles.get(artifact));

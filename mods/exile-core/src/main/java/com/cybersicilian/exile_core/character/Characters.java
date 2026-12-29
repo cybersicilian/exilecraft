@@ -252,6 +252,10 @@ public final class Characters {
         Effects fx = effects(p);
         Set<String> verbs = PeopleVerbs.grown(p, fx.verbs());
         CharacterData d = p.getData(DATA);
+        if (d.flaws.contains("achromatopsia")) {
+            verbs = new java.util.HashSet<>(verbs);
+            verbs.add("achromatopsia");
+        }
         if (!verbs.equals(d.verbs)) {
             d.verbs = verbs;
             p.syncData(DATA);

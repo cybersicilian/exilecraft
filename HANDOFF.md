@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-29 · [Emporium #3822](https://github.com/cybersicilian/exilecraft/issues/3822)** · Rhev runs the glass cases and Meatboy runs the Meat Lab. See docs/emporium.md for personal terms, the 112-page waiver, The Fine Print and flaw removal. Systema and account checks passed. Isolated screenshots use sample offers. Full-pack settlement awaits the release owner.
+
 **2026-12-29 · [Rhev’s Snap #2274](https://github.com/cybersicilian/exilecraft/issues/2274)** · `dd145d142f` adds the first-visit reveal and attacker-only death. Scoped javac and 24 offline tests passed. GameTest and play pending.
 
 **2026-12-29 · [World Almanac #3737](https://github.com/cybersicilian/exilecraft/issues/3737)** · Map menus support right-click, long-press and Shift+F10. Only browser stars offer Rename Marker and Remove Marker with Undo. Run launcher/delivery/test_map_menu.mjs with Playwright and Chrome. Local Worker tests passed. Publication belongs to the website release.
@@ -308,6 +310,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Open work
 
+- [#3822](https://github.com/cybersicilian/exilecraft/issues/3822) — Verify Emporium exchanges, literacy, The Fine Print, lab payments and multiplayer with the full pack.
+
 - [#2274](https://github.com/cybersicilian/exilecraft/issues/2274) — Run `RhevSnapGameTest` on the next requested build. Check the counter pop, attacker-only death, grave outside the door and continued trade for witnesses.
 
 - [#3825](https://github.com/cybersicilian/exilecraft/issues/3825) — Check hand and powered counts, modded inputs, Ledger hints and remelting with workshopProfiles. See [Workshop Fabrication](docs/progression/DESIGN-CALLS.md#workshop-fabrication-3825).
@@ -497,6 +501,8 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [Current gotchas and operational cautions](docs/handoff/gotchas-2026-12-29.md).
 
 ## Decisions
+
+- 2026-12-29 · Emporium prices belong to a character and visit. Review uses the same script as the tag. Always issue a plain receipt after settlement. Meatboy can excise flaws but never restore forfeited boons. The House shares Rhev’s existing species.
 
 - #3813 · Keep seeds until successful creation. Filter fixed grants before the limit and explain optional conflicts. Keep existing holdings and Silver Tongue with Notorious. Reading supports defer first lessons without altering text or spending credit.
 

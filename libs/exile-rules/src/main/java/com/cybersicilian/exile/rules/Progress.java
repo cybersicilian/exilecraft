@@ -38,6 +38,7 @@ public final class Progress {
     private final Set<String> feats = new LinkedHashSet<>();
     /** Feats taken at character creation (boons, docs/characters.md): they count as held but not as draft picks. */
     private final Set<String> boons = new LinkedHashSet<>();
+    private final Set<String> forfeited = new LinkedHashSet<>();
     private final Set<String> firsts = new HashSet<>();
     private final Set<String> seen = new LinkedHashSet<>();
     private final List<String> offer = new ArrayList<>();
@@ -179,7 +180,7 @@ public final class Progress {
             for (Perks.Node n : c.nodes()) if (Perks.eligible(n, lvl, perks)) out.add(new Draft.Card(Draft.Kind.PERK, n.id()));
         }
         if (Feats.open(characterLevel(), Feats.counted(feats, knackIds))) {
-            for (String f : featIds) if (!knackIds.contains(f) && !hasFeat(f)) out.add(new Draft.Card(Draft.Kind.FEAT, f));
+            for (String f : featIds) if (!knackIds.contains(f) && canGainFeat(f)) out.add(new Draft.Card(Draft.Kind.FEAT, f));
         }
         return out;
     }
@@ -187,7 +188,7 @@ public final class Progress {
     /** The knacks of {@code knackIds} this character hasn't taken, as feat cards ({@link Feats}). */
     public List<Draft.Card> knacks(Set<String> knackIds) {
         List<Draft.Card> out = new ArrayList<>();
-        for (String k : knackIds) if (!hasFeat(k)) out.add(new Draft.Card(Draft.Kind.FEAT, k));
+        for (String k : knackIds) if (canGainFeat(k)) out.add(new Draft.Card(Draft.Kind.FEAT, k));
         out.sort(java.util.Comparator.comparing(Draft.Card::id));
         return out;
     }
@@ -258,7 +259,25 @@ public final class Progress {
     public Set<String> boons() { return Collections.unmodifiableSet(boons); }
 
     /** Takes a feat as a creation boon; false when it is already held. */
-    public boolean takeBoon(String id) { return !hasFeat(id) && boons.add(id); }
+    public boolean takeBoon(String id) { return canGainFeat(id) && boons.add(id); }
+
+    public boolean canGainFeat(String id) { return !hasFeat(id) && !forfeited.contains(id); }
+    public Set<String> forfeited() { return Collections.unmodifiableSet(forfeited); }
+
+    /** A permanent surrender is possible only for a creation boon the character still holds. */
+    public boolean forfeitBoon(String id) {
+        if (!boons.contains(id)) return false;
+        restoreForfeit(id);
+        return true;
+    }
+
+    public void restoreForfeit(String id) {
+        if (id.isBlank()) return;
+        forfeited.add(id);
+        boons.remove(id);
+        feats.remove(id);
+        offer.remove(new Draft.Card(Draft.Kind.FEAT, id).key());
+    }
 
     public Set<String> feats() { return Collections.unmodifiableSet(feats); }
 
@@ -401,8 +420,8 @@ public final class Progress {
     public void restoreAttribute(Attribute a, int v) { if (v > 0) attributes.put(a, v); }
     /** Restores a taken perk node (older saves stored ranks; any rank above zero counts as taken). Roots are dropped. */
     public void restorePerk(String id) { if (!Perks.isRootId(id)) perks.add(id); }
-    public void restoreFeat(String id) { feats.add(id); }
-    public void restoreBoon(String id) { boons.add(id); }
+    public void restoreFeat(String id) { if (!forfeited.contains(id)) feats.add(id); }
+    public void restoreBoon(String id) { if (!forfeited.contains(id)) boons.add(id); }
     public void restoreFirst(String key) { firsts.add(key); }
     /** For tests of the drafts: holds the character XP at {@code v} until a skill next changes. */
     void pinCharacterXp(double v) { characterXp = Math.max(0, v); }
@@ -410,7 +429,8 @@ public final class Progress {
     public void restoreSeen(String key) { seen.add(key); }
     public void restoreOffer(List<String> keys) {
         offer.clear();
-        for (String k : keys) if (Draft.Card.parse(k).isPresent() && !Draft.isStat(k) && !offer.contains(k)) offer.add(k);
+        for (String k : keys) if (Draft.Card.parse(k).filter(card -> card.kind() != Draft.Kind.FEAT
+                || !forfeited.contains(card.id())).isPresent() && !Draft.isStat(k) && !offer.contains(k)) offer.add(k);
     }
 
     /**

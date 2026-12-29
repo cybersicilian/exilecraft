@@ -57,6 +57,10 @@ public final class EmporiumInit {
             () -> EntityType.Builder.<RhevBoulEntity>of(RhevBoulEntity::new, MobCategory.MISC)
                     .sized(0.5F, 1.0F).clientTrackingRange(8).build(ExileLegends.MOD_ID + ":rhev_boul"));
 
+    static final DeferredHolder<EntityType<?>, EntityType<Meatboy>> MEATBOY = ENTITIES.register("meatboy",
+            () -> EntityType.Builder.of(Meatboy::new, MobCategory.MISC)
+                    .sized(1.24F, 1.55F).clientTrackingRange(8).build(ExileLegends.MOD_ID + ":meatboy"));
+
     public static final DeferredBlock<Curios.LawnFlamingoBlock> LAWN_FLAMINGO = BLOCKS.registerBlock("lawn_flamingo",
             Curios.LawnFlamingoBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PINK)
                     .strength(0.3F).sound(SoundType.BAMBOO_WOOD).noOcclusion().noCollission());
@@ -68,14 +72,17 @@ public final class EmporiumInit {
                     .lightLevel(st -> st.getValue(Curios.DiscoBallBlock.LIT) ? 12 : 0));
     public static final DeferredItem<BlockItem> DISCO_BALL_ITEM = ITEMS.registerSimpleBlockItem(DISCO_BALL);
 
+    static final DeferredItem<FinePrint> FINE_PRINT = ITEMS.register("fine_print",FinePrint::new);
     public static final DeferredItem<Curios.KazooItem> KAZOO = ITEMS.register("kazoo",
             () -> new Curios.KazooItem(new Item.Properties().stacksTo(1)));
 
     public static void init(IEventBus modBus) {
+        modBus.addListener(BoulMarket::register);
         ENTITIES.register(modBus);
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
         modBus.addListener((EntityAttributeCreationEvent e) -> e.put(RHEV_BOUL.get(), RhevBoulEntity.createAttributes().build()));
+        modBus.addListener((EntityAttributeCreationEvent e) -> e.put(MEATBOY.get(), Meatboy.attributes().build()));
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
                 e.accept(LAWN_FLAMINGO_ITEM.get());
@@ -91,20 +98,13 @@ public final class EmporiumInit {
             EmporiumVisits.tick(e.getServer());
             Curios.KazooItem.tick(e.getServer());
         });
-        game.addListener(EmporiumInit::useBlock);
+        game.addListener(net.neoforged.bus.api.EventPriority.HIGHEST, EmporiumInit::useBlock);
         game.addListener((PlayerEvent.PlayerLoggedInEvent e) -> {
             if (e.getEntity() instanceof ServerPlayer p) EmporiumVisits.loggedIn(p);
         });
-        game.addListener((BlockEvent.BreakEvent e) -> {
-            if (e.getLevel() instanceof ServerLevel l && EmporiumVisits.isLevel(l) && !e.getPlayer().getAbilities().instabuild) {
-                e.setCanceled(true);
-            }
-        });
-        game.addListener((BlockEvent.EntityPlaceEvent e) -> {
-            if (e.getLevel() instanceof ServerLevel l && EmporiumVisits.isLevel(l)
-                    && !(e.getEntity() instanceof Player p && p.getAbilities().instabuild)) {
-                e.setCanceled(true);
-            }
+        ShopWards.install(game);
+        game.addListener((net.neoforged.neoforge.event.tick.PlayerTickEvent.Post e) -> {
+            if (e.getEntity() instanceof ServerPlayer p) BoulSnags.tick(p);
         });
         game.addListener((RegisterCommandsEvent e) -> commands(e.getDispatcher()));
         MoodModifiers.register(Curios.DiscoBallBlock::mood);
@@ -113,17 +113,20 @@ public final class EmporiumInit {
 
     /** Doors: the shop's own lets you out; any other closed door you open may be the shop's this time. */
     private static void useBlock(PlayerInteractEvent.RightClickBlock e) {
+        if (EmporiumVisits.isLevel(e.getLevel())) {
+            e.setCanceled(true);
+            e.setCancellationResult(net.minecraft.world.InteractionResult.sidedSuccess(e.getLevel().isClientSide));
+            if (e.getHand() != InteractionHand.MAIN_HAND || !(e.getEntity() instanceof ServerPlayer p)) return;
+            if (EmporiumRoom.isExit(e.getPos())) EmporiumVisits.leave(p);
+            else if (MeatLabRoom.LAB.contains(p.position())) MeatLab.use(p, e.getPos());
+            else if (RhevTalk.counter(e.getPos())) RhevTalk.browse(p, e.getHitVec().getLocation());
+            else ShopWards.story(p, e.getPos());
+            return;
+        }
         if (e.getHand() != InteractionHand.MAIN_HAND || !(e.getEntity() instanceof ServerPlayer player)
                 || !(e.getLevel() instanceof ServerLevel level)) return;
         BlockState st = level.getBlockState(e.getPos());
         if (!(st.getBlock() instanceof DoorBlock door) || !door.type().canOpenByHand()) return;
-        if (EmporiumVisits.isLevel(level)) {
-            if (EmporiumRoom.isExit(e.getPos())) {
-                e.setCanceled(true);
-                EmporiumVisits.leave(player);
-            }
-            return;
-        }
         if (!st.getValue(DoorBlock.OPEN) && !player.isSecondaryUseActive()) EmporiumVisits.opening(player, level, e.getPos(), st);
     }
 

@@ -48,6 +48,7 @@ public final class ProgressNbt {
         ListTag feats = new ListTag();
         for (String f : p.feats()) feats.add(StringTag.valueOf(f));
         t.put("feats", feats);
+        if (!p.forfeited().isEmpty()) t.put("forfeited_boons", strings(p.forfeited()));
         if (!p.boons().isEmpty()) {
             ListTag boons = new ListTag();
             for (String b : p.boons()) boons.add(StringTag.valueOf(b));
@@ -94,6 +95,8 @@ public final class ProgressNbt {
             if (id != null) p.restorePerk(id);
             else if (Skill.retired(prefix(k))) refunded++;   // a retired skill's node with no new home
         }
+        ListTag lost = t.getList("forfeited_boons", Tag.TAG_STRING);
+        for (int i = 0; i < lost.size(); i++) p.restoreForfeit(lost.getString(i));
         ListTag feats = t.getList("feats", Tag.TAG_STRING);
         for (int i = 0; i < feats.size(); i++) p.restoreFeat(feats.getString(i));
         ListTag boons = t.getList("boons", Tag.TAG_STRING);
