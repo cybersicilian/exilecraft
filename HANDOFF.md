@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 09:37 MST, by codex-mcp-client: #3709 Reject lazy directional face lists. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 09:51 MST, by codex-mcp-client: #3798 aecef21ada. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -492,6 +492,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 09:51 MST** · codex-mcp-client · `h-a5a505` — #3798 aecef21ada. **Next:** Check .9 towns, Ledger, holding, workers and looting in play.
 - **2026-12-29 09:37 MST** · codex-mcp-client · `h-e11412` — #3709 Reject lazy directional face lists. **Next:** Focus on retained memory.
 - **2026-12-29 09:11 MST** · codex-mcp-client · `h-183158` — #3709 Size sound buffers. **Next:** #3798 Verify playback and RAM.
 - **2026-12-29 09:05 MST** · codex-mcp-client · `h-cac03a` — Reviewed existing #3780 implementation and reran keybind checks; recorded prior .8 replay and remaining play verification. **Next:** In the next authorized game session verify fresh and carried controls, J/H gestures and alternatives, and directional sprint gates, jumps and stopping.
