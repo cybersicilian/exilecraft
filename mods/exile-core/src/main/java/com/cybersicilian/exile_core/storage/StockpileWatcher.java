@@ -134,14 +134,13 @@ public final class StockpileWatcher {
             if (!data.replace(area, now)) return area;
         }
 
-        Map<ResourceLocation, Long> counts;
         if (Math.min(highestStored, area.height()) > h) {
             creak(level, now);
-            // Playing the sound posts a synchronous NeoForge event. Keep the tally fresh after its listeners.
-            counts = StockpileService.INSTANCE.stockpileContents(level, now);
-        } else {
-            counts = sampledContents(level, now, sampled, cap, w);
+            // Playing the sound posts a synchronous NeoForge event. Re-read blocks after its listeners.
+            sampled = null;
         }
+        Map<ResourceLocation, Long> counts = new HashMap<>();
+        int capacity = sampledContents(level, now, sampled, cap, w, counts, data.perCell(now));
         int used = 0;
         List<StickPostBlockEntity.TallyLine> lines = new ArrayList<>();
         for (Map.Entry<ResourceLocation, Long> c : counts.entrySet()) {
@@ -153,30 +152,35 @@ public final class StockpileWatcher {
                 : BuiltInRegistries.ITEM.getKey(a.item()).compareTo(BuiltInRegistries.ITEM.getKey(b.item())));
         BlockPos owner = StockpileData.block(now.stakeA());
         if (level.isLoaded(owner) && level.getBlockEntity(owner) instanceof StickPostBlockEntity be) {
-            be.sync(now, used, now.capacity() * data.perCell(now), counts.size(), lines);
+            be.sync(now, used, capacity, counts.size(), lines);
         } else if (level.isLoaded(owner) && level.getBlockEntity(owner)
                 instanceof com.cybersicilian.exile_core.multiblock.storehouse.StorehouseControllerBlockEntity store) {
-            store.tally(used, now.capacity() * data.perCell(now));   // a storehouse's stockpile is owned by its controller
+            store.tally(used, capacity);   // a storehouse's stockpile is owned by its controller
         }
         return now;
     }
 
     /** Counts only the live layers. Pile entities are read when their sampled block is tallied. */
-    private static Map<ResourceLocation, Long> sampledContents(ServerLevel level, Stockpiles.Area area,
-                                                               BlockState[] sampled, int cap, int width) {
-        Map<ResourceLocation, Long> counts = new HashMap<>();
+    private static int sampledContents(ServerLevel level, Stockpiles.Area area, BlockState[] sampled, int cap,
+                                       int width, Map<ResourceLocation, Long> counts, int perCell) {
+        int capacity = area.capacity() * perCell;
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         for (int y = area.y(); y <= area.topY(); y++) {
             for (int z = area.minZ(); z <= area.maxZ(); z++) {
                 for (int x = area.minX(); x <= area.maxX(); x++) {
                     if (area.isStake(x, y, z)) continue;
                     int column = (z - area.minZ()) * width + x - area.minX();
-                    StockpileService.countHeld(counts, level, pos.set(x, y, z),
-                            sampled[column * cap + y - area.y()]);
+                    pos.set(x, y, z);
+                    if (sampled == null && !level.isLoaded(pos)) continue;
+                    BlockState state = sampled == null ? level.getBlockState(pos) : sampled[column * cap + y - area.y()];
+                    StockpileService.Held held = StockpileService.held(level, pos, state);
+                    if (held == null) continue;
+                    counts.merge(BuiltInRegistries.ITEM.getKey(held.item()), (long) held.count(), Long::sum);
+                    capacity += held.capacityChange(perCell);
                 }
             }
         }
-        return counts;
+        return capacity;
     }
 
     private static void creak(ServerLevel level, Stockpiles.Area a) {

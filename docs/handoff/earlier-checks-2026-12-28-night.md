@@ -39,3 +39,25 @@
 **2026-12-28 · [Creation balance](../../docs/characters.md#boons-and-flaws) · [#3749](https://github.com/cybersicilian/exilecraft/issues/3749)** · Silver Tongue and Notorious cancel for standing. Run [paired trials](../../docs/creation-playtests.md) and three GameTests on matching builds.
 
 **2026-12-28 · [World Almanac](https://mc.iancaltabiano.com/world) · [#3737](https://github.com/cybersicilian/exilecraft/issues/3737)** · .8 [timeline events](../../server/README.md#world-almanac-layers) through d7a67e5cf verified offline. #3750 owns rollout. Check after a change.
+
+## Controls, machines and teaching
+
+**2026-12-28 · Controls [#3780](https://github.com/cybersicilian/exilecraft/issues/3780)** · J opens the Ledger and H recalls How-to. Twelve former shortcuts move on fresh and carried defaults. On foot the sprint key accepts eight directions and sprint jumps track travel. Pinned Java 21 compile, four unit checks, 545 defaults and a 512-key .8 replay passed. Ian selected .9. Pending in-game verification. Published .8 unchanged.
+
+**2026-12-28 · Brass locks [#3776](https://github.com/cybersicilian/exilecraft/issues/3776)** · Entry tension is 20, enough for any perfect brass layout; oversets and loose pins still cost attempts. Isolated lock rules JUnit tests pass; in-game verification and Gradle build were not run.
+
+**2026-12-28 · Hand cart [#3779](https://github.com/cybersicilian/exilecraft/issues/3779)** · Admission uses exact 1/320 weight units; standalone partition and mixed-load boundary regression passes. Isolated player placement, quick move and reopen conservation remain unverified: game-slot cannot inspect processes in this sandbox.
+
+**2026-12-28 · Kitegrass [#3767](https://github.com/cybersicilian/exilecraft/issues/3767)** · Guidance now points natural grass toward the windward rim and tells players to search along it; planted grass is not a compass. A 408-shape isolated Java regression passed with a cardinal-direction stand-in. Live isolated Sky Isle texture, particles, glider lift and opposite rim remain unverified: the sandbox denies game-slot process inspection.
+
+**2026-12-28 · Fermentation teaching [#3766](https://github.com/cybersicilian/exilecraft/issues/3766)** · Keg guidance uses the recipe temperature range; the barrel kit teaches red wine and the returned bottle. Generated kits are current. Isolated Survival hand input, dial, tankards, wine, repeat batch and XP at low and trained Fermentation remain unverified: game-slot cannot inspect processes in this sandbox.
+
+**2026-12-28 · Davy lamp [#3758](https://github.com/cybersicilian/exilecraft/issues/3758)** · Prior change makes low reachable and refreshes a held lamp on a sky cut. GameTest and fresh Survival verification remain open: the restricted sandbox denies `ps`, so the game-slot tool refuses to inspect or launch. Run both with normal process access; keep the issue open.
+
+**2026-12-28 · #3760 [Frames](../../docs/multiblock-fittings.md) · [50 internals](../../docs/machine-components.md) · [65 fittings](../../docs/installation-costs.md)** · 92 builds, 85 recipes, 13 holograms, 19 animated dials. Prior clips ~/Documents/Codex/2026-12-28/let/outputs/showcase/index.html. #3759 #3769 #3773.
+
+**2026-12-28 · [States, models and menus](../../docs/state-memory.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Seventeen trials off. [Light pilot](../../docs/state-memory.md#what-the-8-light-pilot-adds) 9.936 GB median across interrupted stretches, pre-release. [Bake keys](../../docs/state-memory.md#model-keys-during-baking) 12.87 vs 25.45 MiB on census and 4.40 vs 6.24 MiB on generated Light variants relative to earlier trial. Check reload CPU, retained models and frames. [State occupancy](../../docs/state-memory.md#measuring-state-cache-occupancy) off, verify cache and trait rows after travel and reload separately from timing. Light and .7 orders replayed 128 → 88 B plus 48 per snapshot. Check saves, pistons, culling, menus, first draws, FPS and RAM. Mixed furniture pending, small sets lose RAM. .8 registrySuppliers replay vs published opt-in, 2,114 → 252 classes, 2.61 MiB less Metaspace and 0.95 MiB less heap after GC. [441 archives](../../docs/mod-costs.md#published-8-coverage). [Decocraft](../../docs/mesh-memory.md#cold-vertex-layout) applies to earlier controls only.
+
+**2026-12-28 · [Power conversions](../../docs/progression/design-calls-laser-power.md) · [#267](https://github.com/cybersicilian/exilecraft/issues/267)** · Fork only for lasers. Stock 160 electrical → 128 beam → 96 electrical. Offline javac, rate sweep and gates passed. Ian kept upstream 1.2.14 pinned.
+
+**2026-12-28 · [Act 7](../../docs/catalytic-plant.md) · #3761–63, #3765** · 15 routes. Per minute at base speed, 15 L Resonance, 54 steel, 15 target items on average per bore. Offline checks passed. Next pack tests fluid addons, foundry, bore and plant.

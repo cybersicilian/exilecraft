@@ -29,6 +29,11 @@ public final class Stockpiles {
             new Size(15, 9, 3),
             new Size(30, 11, 4));
 
+    /** One crate per cell. Keep only whole items, with room for a single unstackable item. */
+    public static int crateCapacity(int maxStackSize) {
+        return Math.max(1, maxStackSize / 4);
+    }
+
     /** Craft-from-nearby reach by act (design bible: Storage). Acts between rows keep the last one. */
     private static final int[][] CRAFT_RADIUS = {{0, 4}, {1, 6}, {3, 10}};
 

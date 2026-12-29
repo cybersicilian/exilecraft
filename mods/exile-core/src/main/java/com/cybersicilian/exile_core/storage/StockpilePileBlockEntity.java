@@ -11,42 +11,58 @@ import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** A pile in a stockpile cell: one kind of block and how many (2 to {@code per_cell}). */
-@KeepsState.Exempt("A pile has no item of its own: breaking it spills the blocks it holds (StockpilePileBlock.onRemove), never an item carrying them.")
+/** One stockpile cell. Block piles retain their original save format. Crates carry an exact item variant. */
+@KeepsState.Exempt("A pile has no item of its own: breaking it spills the goods it holds (StockpilePileBlock.onRemove), never an item carrying them.")
 public final class StockpilePileBlockEntity extends BlockEntity {
-    private Item item = Items.AIR;
+    private ItemStack sample = ItemStack.EMPTY;
+    private boolean crate;
     private int count;
 
     public StockpilePileBlockEntity(BlockPos pos, BlockState state) {
         super(StockpileRegistry.PILE_BE.get(), pos, state);
     }
 
-    public Item item() { return item; }
+    public Item item() { return sample.getItem(); }
 
-    public int count() { return item == Items.AIR ? 0 : count; }
+    public int count() { return sample.isEmpty() ? 0 : count; }
+
+    public boolean isCrate() { return crate; }
+
+    boolean matches(ItemStack stack) { return ItemStack.isSameItemSameComponents(sample, stack); }
 
     void set(Item item, int count) {
-        this.item = item;
+        this.sample = new ItemStack(item);
+        this.crate = false;
         this.count = Math.max(0, count);
         changed();
     }
 
-    void add(int n) { set(item, count + n); }
+    void pack(ItemStack stack, int amount) {
+        this.sample = stack.copyWithCount(1);
+        this.crate = true;
+        this.count = amount;
+        changed();
+    }
 
-    /** Takes up to {@code n}; returns how many were taken. The caller removes the block when it reaches zero. */
+    void add(int n) {
+        count += n;
+        changed();
+    }
+
+    /** The caller removes the block when the last item leaves. */
     int take(int n) {
         int t = Math.min(n, count());
-        if (t > 0) set(item, count - t);
+        if (t > 0) add(-t);
         return t;
     }
 
-    /** The blocks as items, for spilling. */
-    ItemStack contents() { return count() == 0 ? ItemStack.EMPTY : new ItemStack(item, count); }
+    ItemStack one() { return sample.copy(); }
+
+    ItemStack contents() { return sample.copyWithCount(count()); }
 
     private void changed() {
         setChanged();
@@ -64,7 +80,8 @@ public final class StockpilePileBlockEntity extends BlockEntity {
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         if (count() > 0) {
-            tag.putString("item", BuiltInRegistries.ITEM.getKey(item).toString());
+            if (crate) tag.put("crate", sample.save(registries));
+            else tag.putString("item", BuiltInRegistries.ITEM.getKey(item()).toString());
             tag.putInt("count", count);
         }
     }
@@ -72,9 +89,14 @@ public final class StockpilePileBlockEntity extends BlockEntity {
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
-        ResourceLocation id = ResourceLocation.tryParse(tag.getString("item"));
-        item = id == null ? Items.AIR : BuiltInRegistries.ITEM.get(id);
-        count = tag.getInt("count");
+        crate = tag.contains("crate");
+        if (crate) {
+            sample = ItemStack.parseOptional(registries, tag.getCompound("crate"));
+        } else {
+            ResourceLocation id = ResourceLocation.tryParse(tag.getString("item"));
+            sample = id == null ? ItemStack.EMPTY : new ItemStack(BuiltInRegistries.ITEM.get(id));
+        }
+        count = Math.max(0, tag.getInt("count"));
     }
 
     @Override

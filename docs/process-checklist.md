@@ -613,12 +613,12 @@ Goal: Crush raw ore or flatten ingots into plates.
 
 ### Stockpile
 
-Goal: Store and count blocks inside a rope boundary.
+Goal: Store and count blocks and loose items inside a rope boundary.
 
 - [ ] 1. Stand upright and use a stick on the ground at each corner of a level rectangle.
 - [ ] 2. Use cordage on each post in order, then on the first again to close the loop.
-- [ ] 3. Place blocks inside. Stack up to eight matching blocks per spot.
-- [ ] 4. Check the tally at a corner post empty-handed. Select a picture to take one block or sneak to take a stack.
+- [ ] 3. Stack up to eight matching blocks per spot. Use loose items on the floor to fill a crate with up to a quarter stack.
+- [ ] 4. Check the tally empty-handed at a corner post. Select a picture to take one or sneak to take a stack.
 - [ ] Card stands on first look; steps listed; tooltip goal line; Ledger ticks it met
 
 ### Racks and shelves

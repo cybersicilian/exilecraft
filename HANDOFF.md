@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 22:32 MST, by codex-mcp-client: #3787 Inventory moves and crafting. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 22:32 MST, by codex-mcp-client: #3788 Stockpiles hold a quarter stack per oak crate. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-28 · [Stockpile crates](https://github.com/cybersicilian/exilecraft/issues/3788)** · One quarter stack per square, minimum one. Both ends need take v2. Targeted javac and 10 rules tests passed.
+
 **2026-12-28 · Inventory [#3787](https://github.com/cybersicilian/exilecraft/issues/3787)** · Exile Core predicts chest bead removal and batches hand-grid updates. Targeted javac and isolated comparisons passed. Paired play pending.
 
 **2026-12-28 · [Structure reads](docs/world-load-heap.md#reading-large-structures) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Both profiles reduce temporary heap for large structures. Check generation and RAM on 8 GB Windows.
@@ -86,27 +88,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-28 · Tool textures [#3781](https://github.com/cybersicilian/exilecraft/issues/3781)** · .9 requires `0eec133e16`. Export and delivery check 102 models and 43 PNGs in the effective client JAR. Rebuild Exile Tinkers. Verify without the temporary .8 pack. Scope in `night9/tool-models-3781.json`.
 
-**2026-12-28 · Controls [#3780](https://github.com/cybersicilian/exilecraft/issues/3780)** · J opens the Ledger and H recalls How-to. Twelve former shortcuts move on fresh and carried defaults. On foot the sprint key accepts eight directions and sprint jumps track travel. Pinned Java 21 compile, four unit checks, 545 defaults and a 512-key .8 replay passed. Ian selected .9. Pending in-game verification. Published .8 unchanged.
-
-**2026-12-28 · Brass locks [#3776](https://github.com/cybersicilian/exilecraft/issues/3776)** · Entry tension is 20, enough for any perfect brass layout; oversets and loose pins still cost attempts. Isolated lock rules JUnit tests pass; in-game verification and Gradle build were not run.
-
-**2026-12-28 · Hand cart [#3779](https://github.com/cybersicilian/exilecraft/issues/3779)** · Admission uses exact 1/320 weight units; standalone partition and mixed-load boundary regression passes. Isolated player placement, quick move and reopen conservation remain unverified: game-slot cannot inspect processes in this sandbox.
-
-**2026-12-28 · Kitegrass [#3767](https://github.com/cybersicilian/exilecraft/issues/3767)** · Guidance now points natural grass toward the windward rim and tells players to search along it; planted grass is not a compass. A 408-shape isolated Java regression passed with a cardinal-direction stand-in. Live isolated Sky Isle texture, particles, glider lift and opposite rim remain unverified: the sandbox denies game-slot process inspection.
-
-**2026-12-28 · Fermentation teaching [#3766](https://github.com/cybersicilian/exilecraft/issues/3766)** · Keg guidance uses the recipe temperature range; the barrel kit teaches red wine and the returned bottle. Generated kits are current. Isolated Survival hand input, dial, tankards, wine, repeat batch and XP at low and trained Fermentation remain unverified: game-slot cannot inspect processes in this sandbox.
-
-**2026-12-28 · Davy lamp [#3758](https://github.com/cybersicilian/exilecraft/issues/3758)** · Prior change makes low reachable and refreshes a held lamp on a sky cut. GameTest and fresh Survival verification remain open: the restricted sandbox denies `ps`, so the game-slot tool refuses to inspect or launch. Run both with normal process access; keep the issue open.
-
-**2026-12-28 · #3760 [Frames](docs/multiblock-fittings.md) · [50 internals](docs/machine-components.md) · [65 fittings](docs/installation-costs.md)** · 92 builds, 85 recipes, 13 holograms, 19 animated dials. Prior clips ~/Documents/Codex/2026-12-28/let/outputs/showcase/index.html. #3759 #3769 #3773.
-
-**2026-12-28 · [States, models and menus](docs/state-memory.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Seventeen trials off. [Light pilot](docs/state-memory.md#what-the-8-light-pilot-adds) 9.936 GB median across interrupted stretches, pre-release. [Bake keys](docs/state-memory.md#model-keys-during-baking) 12.87 vs 25.45 MiB on census and 4.40 vs 6.24 MiB on generated Light variants relative to earlier trial. Check reload CPU, retained models and frames. [State occupancy](docs/state-memory.md#measuring-state-cache-occupancy) off, verify cache and trait rows after travel and reload separately from timing. Light and .7 orders replayed 128 → 88 B plus 48 per snapshot. Check saves, pistons, culling, menus, first draws, FPS and RAM. Mixed furniture pending, small sets lose RAM. .8 registrySuppliers replay vs published opt-in, 2,114 → 252 classes, 2.61 MiB less Metaspace and 0.95 MiB less heap after GC. [441 archives](docs/mod-costs.md#published-8-coverage). [Decocraft](docs/mesh-memory.md#cold-vertex-layout) applies to earlier controls only.
-
-**2026-12-28 · [Power conversions](docs/progression/design-calls-laser-power.md) · [#267](https://github.com/cybersicilian/exilecraft/issues/267)** · Fork only for lasers. Stock 160 electrical → 128 beam → 96 electrical. Offline javac, rate sweep and gates passed. Ian kept upstream 1.2.14 pinned.
-
-**2026-12-28 · [Act 7](docs/catalytic-plant.md) · #3761–63, #3765** · 15 routes. Per minute at base speed, 15 L Resonance, 54 steel, 15 target items on average per bore. Offline checks passed. Next pack tests fluid addons, foundry, bore and plant.
-
-[.8 art, guides, services, retention and client checks](docs/handoff/earlier-checks-2026-12-28-night.md)
+[Earlier checks for controls, machines, teaching, .8 art, guides and retention](docs/handoff/earlier-checks-2026-12-28-night.md)
 
 **2026-12-28 · [Nightly .8](https://github.com/cybersicilian/exilecraft/issues/3750)** · h-d65612 owns build, delivery and isolated Tester. Mac hold by Ian after two freezes. No package. Required scope and receipts in ~/Documents/Codex/2026-12-27/so/work/night8/readiness.json. Consolidation 7b906c47f included. Await models, Survival and overlap. Keep Garric untouched. [#3709](docs/native-pressure.md) keeps .7 Compact 4 GiB failures separate from 6 GiB.
 
@@ -121,6 +103,8 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 [Earlier checks, Landfall, Fathom pressure and December 20–27 archives](docs/handoff/earlier-checks-and-decisions-2026-12-28.md#earlier-checks).
 
 ## Triage
+
+- Human, S, #3788 — Check crate rendering and retrieval after reload in Survival.
 
 - Human, S, #3787 — Verify rapid chest transfers and grid splits on the next matching client and server.
 
@@ -233,6 +217,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3788](https://github.com/cybersicilian/exilecraft/issues/3788) · Run StockpileGameTest and verify mixed piles in the combined client.
 
 - [#3787](https://github.com/cybersicilian/exilecraft/issues/3787) — Run hand_work and recheck chest bead credit, split counts, remainders, timers and resyncs in both inventory hosts.
 
@@ -381,6 +367,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md) · [17:06–18:01 MST](docs/handoff/deltas-2026-12-28-evening.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-28 22:32 MST** · codex-mcp-client · `main` `0d7cfc1`→`9d07429` (5 commits) · `h-47d6d9` — #3788 Stockpiles hold a quarter stack per oak crate. Targeted javac and 10 rules tests passed. **Next:** Run StockpileGameTest and check crate visuals and variant retrieval on matching builds. **Decided:** Use the live stack limit, minimum one. Retain components and existing block saves. Automatic item transfers try containers first. **Issues:** opened #3788.
 - **2026-12-28 22:32 MST** · codex-mcp-client · `main` `0d7cfc1`→`9d07429` (5 commits) · `h-ce6767` — #3787 Inventory moves and crafting. Chest bead pickups predict the source clear. Hand crafting batches splits and takes. Targeted javac and isolated checks passed. **Next:** Run hand_work and paired chest, backpack and crafting checks in #3787. **Decided:** Preserve server credit, slot correction, recipe ranking and work times. The original client saw ten clicks with a median 141 ms to updates and two full resyncs. No build or deploy. **Issues:** opened #3787.
 - **2026-12-28 22:27 MST** · codex-mcp-client · `main` `85543b1`→`e27d079` (7 commits) · `h-7592ab` — #3709 Opt-in model index shares variant offsets, saving 12.58 MiB over .8 trial on census and 1.83 MiB on Light keys. **Next:** Check both events, item overrides, first draw, reload CPU, process footprint and frame times on approved matched runs. **Decided:** Keep disabled. Generated keys took longer to insert than the prior trial. Event storage cannot be credited to gameplay.
 - **2026-12-28 22:27 MST** · codex-mcp-client · `main` `0d7cfc1`→`e27d079` (1 commit) · `h-5bfd04` — #3781 .9 requires all 102 tool models and 43 PNGs. Manifest rehearsal rejected both stale JARs and accepted repaired .8 inputs. **Next:** Check the actual .9 client with its temporary .8 resource pack off. **Decided:** Validate export and delivery because combined packs may reuse old archives.

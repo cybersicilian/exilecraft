@@ -15,10 +15,10 @@ import net.minecraft.world.item.ItemStack;
 public final class StockpilePayloads {
     private StockpilePayloads() {}
 
-    /** One kind in the view: the block, how many are stored, and whether one sits on top (so it can be lifted). */
+    /** One kind in the view: the variant, how many are stored, and whether one sits on top (so it can be lifted). */
     public record Entry(ItemStack item, int count, boolean onTop) {}
 
-    /** Server to client: open (or refresh) the view of the stockpile cornered by the post at {@code pos}; capacity is cells x per_cell. */
+    /** Server to client: open (or refresh) the view of the stockpile cornered by the post at {@code pos}; capacity includes crate allowances. */
     public record View(BlockPos pos, int used, int capacity, int height, int cap, List<Entry> entries) implements CustomPacketPayload {
         public static final Type<View> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "stockpile_view"));
         public static final StreamCodec<RegistryFriendlyByteBuf, View> CODEC = StreamCodec.of(
@@ -75,15 +75,15 @@ public final class StockpilePayloads {
     }
 
     /** Client to server: lift one {@code item} (or a stack of it) off the top of the stockpile cornered by the post at {@code pos}. */
-    public record Take(BlockPos pos, ResourceLocation item, boolean stack) implements CustomPacketPayload {
+    public record Take(BlockPos pos, ItemStack item, boolean stack) implements CustomPacketPayload {
         public static final Type<Take> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "stockpile_take"));
         public static final StreamCodec<RegistryFriendlyByteBuf, Take> CODEC = StreamCodec.of(
                 (buf, m) -> {
                     buf.writeBlockPos(m.pos);
-                    buf.writeResourceLocation(m.item);
+                    ItemStack.STREAM_CODEC.encode(buf, m.item);
                     buf.writeBoolean(m.stack);
                 },
-                buf -> new Take(buf.readBlockPos(), buf.readResourceLocation(), buf.readBoolean()));
+                buf -> new Take(buf.readBlockPos(), ItemStack.STREAM_CODEC.decode(buf), buf.readBoolean()));
 
         @Override
         public Type<? extends CustomPacketPayload> type() { return TYPE; }

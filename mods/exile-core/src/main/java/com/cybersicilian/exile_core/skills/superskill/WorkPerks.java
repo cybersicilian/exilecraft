@@ -7,7 +7,6 @@ import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.house.HouseData;
 import com.cybersicilian.exile_core.storage.StockpileData;
 import com.cybersicilian.exile_core.storage.StockpileService;
-import com.cybersicilian.exile_core.storage.StorageRules;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -132,8 +131,7 @@ public final class WorkPerks {
 
     /**
      * Straight in the Bin: what you break goes into the store you stand on; what doesn't fit drops. Chests are
-     * items-only (StorageRules), so the container under your feet takes the items and the stockpile you stand in takes
-     * the blocks, piled as a stockpile piles them (#2538, option a: blocks bank where blocks are kept).
+     * items-only, so the container under your feet takes items first. The yard can pile blocks or crate loose goods.
      */
     @SubscribeEvent(priority = EventPriority.LOW)
     public void onBroken(BlockDropsEvent e) {
@@ -146,7 +144,7 @@ public final class WorkPerks {
         for (ItemEntity d : List.copyOf(e.getDrops())) {
             ItemStack left = d.getItem();
             if (bin != null) left = ItemHandlerHelper.insertItemStacked(bin, left, false);
-            if (pile != null && StorageRules.isPlaceable(left)) {
+            if (pile != null && !left.isEmpty()) {
                 int top = pile.y() + Math.max(piles.cap(pile), pile.height()) - 1;
                 left = StockpileService.INSTANCE.put(level, new BlockPos(pile.minX(), pile.y(), pile.minZ()),
                         new BlockPos(pile.maxX(), top, pile.maxZ()), left, false);

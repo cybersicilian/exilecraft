@@ -682,7 +682,7 @@
     "skill_logistics": {
       "family": "skills", "title": "Logistics", "components": ["exile_core:stick_post", "exile_core:prep_table", "exile_core:storehouse_controller"], "plate": 5, "ground": ["minecraft:grass_block"],
       "beats": [
-        {"show": [{"id": "exile_core:stick_post", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Stockpile · Store and count blocks inside a rope boundary.", "item": "exile_core:stick_post"},
+        {"show": [{"id": "exile_core:stick_post", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Stockpile · Store and count blocks and loose items inside a rope boundary.", "item": "exile_core:stick_post"},
         {"show": [{"id": "exile_core:prep_table[facing=south]", "at": [3, 1, 1]}], "focus": [3, 1, 1], "say": "Work crates · Supply a worker with materials and collect finished goods.", "item": "exile_core:work_crate"},
         {"show": [{"id": "exile_core:storehouse_controller[facing=south,formed=false]", "at": [1, 1, 3]}], "focus": [1, 1, 3], "say": "Storehouse · Count stock across several racks.", "item": "exile_core:storehouse_rack"},
         {"focus": [2, 1, 2], "say": "Earn Logistics XP for your trains reaching their scheduled stops."}

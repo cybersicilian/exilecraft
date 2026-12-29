@@ -45,7 +45,7 @@ public final class StockpileMirror {
     static boolean piles(Level level, BlockPos pos, ItemStack stack, Block block, int per) {
         BlockState here = level.getBlockState(pos);
         if (here.is(StockpileRegistry.PILE.get())) {
-            return level.getBlockEntity(pos) instanceof StockpilePileBlockEntity pile && pile.item() == stack.getItem() && pile.count() < per;
+            return level.getBlockEntity(pos) instanceof StockpilePileBlockEntity pile && !pile.isCrate() && pile.item() == stack.getItem() && pile.count() < per;
         }
         return per >= 2 && here.is(block) && !here.hasBlockEntity() && StockpileService.units(here) == 1;
     }
