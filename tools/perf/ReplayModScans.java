@@ -21,6 +21,7 @@ public class ReplayModScans {
         System.out.println(args[0]);
         slots();
         ordering();
+        validatingSlots();
         scopes();
         lights();
         seasons();
@@ -95,6 +96,66 @@ public class ReplayModScans {
             for (var value : view.values()) sum = sum * 31 + value;
             sink = sum;
         });
+    }
+
+    // Exercise both live map views supplied by AccessoriesHolderImpl.
+    private static void validatingSlots() {
+        var slots = new LinkedHashMap<String, Integer>();
+        for (int i = 0; i < 21; i++) slots.put("slot" + i, i);
+        var comparator = new MapComparator<String,Integer>(Comparator.reverseOrder(), Integer::compare,
+                Comparator.comparingInt(e -> e.getValue() % 3));
+        int[] mapped = {0};
+        var view = new ImmutableDelegatingMap<>("test", String.class, Integer.class, Collections.unmodifiableMap(slots),
+                UnaryOperator.identity(), UnaryOperator.identity(), v -> { mapped[0]++; return v; },
+                Function.identity(), comparator);
+        var first = view.values().iterator();
+        slots.put("added", 4);
+        assert first.hasNext() && first.hasNext() && mapped[0] == 0;
+        var ordered = slots.entrySet().stream().sorted(comparator.entryComparator()).toList();
+        slots.remove("added");
+        for (var entry : ordered) assert first.next().equals(entry.getValue());
+        assert !first.hasNext() && mapped[0] == ordered.size();
+        measure("21 live slot keys", 100_000, () -> {
+            int sum = 0;
+            for (var key : view.keySet()) sum = sum * 31 + key.hashCode();
+            sink = sum;
+        });
+        measure("21 live slot values", 100_000, () -> {
+            int sum = 0;
+            for (var value : view.values()) sum = sum * 31 + value;
+            sink = sum;
+        });
+
+        var live = new io.wispforest.accessories.utils.ValidatingForwardingMap<>(
+                slots, String.class, Integer.class, k -> !k.equals("slot4"), i -> "slot" + i);
+        var filtered = new ImmutableDelegatingMap<>("test", String.class, Integer.class, live,
+                UnaryOperator.identity(), UnaryOperator.identity(), Function.identity(), Function.identity(), comparator);
+        // In beta.54 the reported size can exceed the number actually yielded. Follow the iterator.
+        var expected = new ArrayList<String>();
+        live.keySet().iterator().forEachRemaining(expected::add);
+        expected.sort(comparator.keyComparator());
+        var keys = new ArrayList<String>();
+        System.out.printf("filtered size=%d traversed=%d%n", live.size(), expected.size());
+        filtered.keySet().iterator().forEachRemaining(keys::add);
+        assert keys.equals(expected);
+        var entries = new ArrayList<Map.Entry<String, Integer>>();
+        filtered.entrySet().iterator().forEachRemaining(entries::add);
+        var values = new ArrayList<Integer>();
+        filtered.values().iterator().forEachRemaining(values::add);
+        assert values.equals(entries.stream().map(Map.Entry::getValue).toList());
+        result.append(keys).append(entries).append(values);
+        var unsized = new LinkedHashMap<String, Integer>(slots) {
+            @Override public Set<String> keySet() {
+                return new LinkedHashSet<>(super.keySet()) {
+                    @Override public Spliterator<String> spliterator() {
+                        return Spliterators.spliteratorUnknownSize(iterator(), Spliterator.ORDERED);
+                    }
+                };
+            }
+        };
+        var unknown = new ImmutableDelegatingMap<>("test", String.class, Integer.class, unsized,
+                UnaryOperator.identity(), UnaryOperator.identity(), Function.identity(), Function.identity(), comparator);
+        assert new ArrayList<>(unknown.keySet()).equals(new ArrayList<>(view.keySet()));
     }
 
     private static void scopes() throws Exception {

@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 14:49 MST, by codex-mcp-client: Material names and apple press #3751. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 15:06 MST, by codex-mcp-client: Reduced repeated Accessories sorting allocations on both profiles (#3709 #3798). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -126,7 +126,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [#3813](https://github.com/cybersicilian/exilecraft/issues/3813)** · Pair Rules and Core (creation_view v4) in #3798. Ten choices per side from 356 boons and 356 flaws. 81 exclusions and eight study traits. Focused Java 21, 44 tests, codec and 56,416 offline draws passed. Live trials pending.
 
-**2026-12-29 · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Both profiles. Check [sound buffers](docs/native-pressure.md#sound-buffer-memory), [template memory](docs/world-load-heap.md#shared-template-blocks), [placement](docs/world-load-heap.md#structure-placement), [biome colors](docs/client-allocations.md#biome-colors), [armor inlays](docs/native-rendering.md#armor-reload-memory) and [effects](docs/cave-effects.md) in play. Verify cold replay after a skipped visit, generation, reload, fades, icons, WATUT, Lodestone, caves, portals, Iris, RAM and frame times. Keep warmCaves off.
+**2026-12-29 · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Both profiles. Check [sound buffers](docs/native-pressure.md#sound-buffer-memory), [template memory](docs/world-load-heap.md#shared-template-blocks), [placement](docs/world-load-heap.md#structure-placement), [biome colors](docs/client-allocations.md#biome-colors), [armor inlays](docs/native-rendering.md#armor-reload-memory), [equipment scans](docs/mod-costs.md#equipment-scans) and [effects](docs/cave-effects.md) in play. Verify cold replay after a skipped visit, generation, reload, fades, icons, WATUT, Lodestone, caves, portals, Iris, RAM and frame times. Keep warmCaves off.
 
 **2026-12-29 · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Pair nearby, Ledger, trade, quotes, panels and company_houses v2 per interaction-lag receipt. Check Monster Lore, party hitbox counts, tell_refresh with mixed permissions, outfit changes and Bestiary tracking on paired Core. Run PartyMobsGameTest and compare matched frame and tick times. Test gas, pack swaps, builds, trophies, owned chests and affiliations alongside prior #3801 checks.
 
@@ -521,6 +521,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 15:06 MST** · codex-mcp-client · `h-6e6e3b` — Reduced repeated Accessories sorting allocations on both profiles (#3709 #3798). **Next:** Check Create goggles, backtank depletion, restricted slot changes and frame times in play.
 - **2026-12-29 14:49 MST** · codex-mcp-client · `h-57982b` — Material names and apple press #3751. **Next:** Hold 67 decisions for Ian.
 - **2026-12-29 14:47 MST** · codex-mcp-client · `h-3f71b2` — Seattle public boards live. **Next:** Pair game, DB and viewer under #3798.
 - **2026-12-29 14:42 MST** · codex-mcp-client · `h-4651e2` — World Map tools 6ff0c2705d (#3737). **Next:** Verify on paired Worker #3798.

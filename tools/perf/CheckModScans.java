@@ -18,9 +18,27 @@ public class CheckModScans {
                 var bytes = transformer.transformClassBytes(name, name, raw);
                 var node = new ClassNode();
                 new ClassReader(bytes).accept(node, 0);
+                if (name.equals(ORDER)) {
+                    var plugin = new com.cybersicilian.exile_core.mixin.compat.CompatMixinPlugin();
+                    String hook = "com.cybersicilian.exile_core.mixin.compat.accessories_compat_layer.SlotOrderMixin";
+                    // Drift in an accessor must leave that factory untouched.
+                    var drift = new ClassNode();
+                    new ClassReader(bytes).accept(drift, 0);
+                    for (var method : drift.methods) for (var inst : method.instructions)
+                        if (inst instanceof MethodInsnNode call && call.name.endsWith("Comparator"))
+                            call.name = "unknownComparator";
+                    plugin.postApply(name, drift, hook, null);
+                    for (var method : drift.methods) for (var inst : method.instructions)
+                        if (inst instanceof MethodInsnNode call) assert !call.owner.endsWith("/SortedIterator");
+                    plugin.postApply(name, node, hook, null);
+                    var writer = new org.objectweb.asm.ClassWriter(0);
+                    node.accept(writer);
+                    bytes = writer.toByteArray();
+                }
                 int calls = 0;
                 for (var method : node.methods) for (var inst : method.instructions)
-                    if (inst instanceof MethodInsnNode call && call.name.contains("exile$")) calls++;
+                    if (inst instanceof MethodInsnNode call && (call.name.contains("exile$")
+                            || call.owner.endsWith("/SortedIterator") && call.name.equals("sorted"))) calls++;
                 System.out.println(name + " calls " + calls);
                 assert calls == (name.equals(FL) ? 2 : name.equals(ORDER) ? 3 : 1);
                 write("original", name, raw);

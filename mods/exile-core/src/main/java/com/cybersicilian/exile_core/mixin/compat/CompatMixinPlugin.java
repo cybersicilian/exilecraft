@@ -379,7 +379,7 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.startsWith(CHISELS_AND_BITS)) return loaded("chiselsandbits");
         if (mixinClassName.equals(ACCESSORIES + "SlotNameMixin"))
             return frameOption("slotNames") && loaded("accessories", "1.1.0-beta.54+1.21.1");
-        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.accessories_compat_layer.SlotOrderMixin"))
+        if (SLOT_ORDER.equals(mixinClassName))
             return frameOption("slotOrder") && loaded("accessories_compat_layer", "0.1.13");
         if (mixinClassName.startsWith(ACCESSORIES)) return loaded("accessories");
         if (mixinClassName.equals(DRACONIC + "client.CrystalPonderMixin")) return loaded("draconicevolution") && loaded("ponder");
@@ -716,6 +716,44 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         }
     }
 
+    private static final String SLOT_ORDER = "com.cybersicilian.exile_core.mixin.compat.accessories_compat_layer.SlotOrderMixin";
+
+    // Preserve the bridge's comparator and all mapping callbacks. Only fuse the exact
+    // Set.stream().sorted(mapComparator.*Comparator()).iterator() factories in 0.1.13.
+    private static void sortSlots(ClassNode owner) {
+        String bridge = "io/wispforest/accessories_compat/utils/";
+        if (!owner.name.equals(bridge + "ImmutableDelegatingMap")) return;
+        String stream = "java/util/stream/Stream";
+        for (var method : owner.methods) {
+            String key = switch (method.name) {
+                case "lambda$keySet$0" -> "keyComparator";
+                case "lambda$entrySet$0", "lambda$values$0" -> "entryComparator";
+                default -> null;
+            };
+            if (key == null || !method.desc.equals("(Ljava/util/Set;)Ljava/util/Iterator;")
+                    || !method.tryCatchBlocks.isEmpty()) continue;
+            var ops = new java.util.ArrayList<AbstractInsnNode>();
+            for (var op : method.instructions) if (op.getOpcode() >= 0) ops.add(op);
+            if (ops.size() != 8 || ops.get(0).getOpcode() != Opcodes.ALOAD || ((VarInsnNode) ops.get(0)).var != 1
+                    || !interfaceCall(ops.get(1), "java/util/Set", "stream", "()Ljava/util/stream/Stream;")
+                    || ops.get(2).getOpcode() != Opcodes.ALOAD || ((VarInsnNode) ops.get(2)).var != 0
+                    || !(ops.get(3) instanceof FieldInsnNode field) || field.getOpcode() != Opcodes.GETFIELD
+                    || !field.owner.equals(owner.name) || !field.name.equals("mapComparator")
+                    || !field.desc.equals("L" + bridge + "MapComparator;")
+                    || !(ops.get(4) instanceof MethodInsnNode call) || call.getOpcode() != Opcodes.INVOKEVIRTUAL
+                    || !call.owner.equals(bridge + "MapComparator") || !call.name.equals(key)
+                    || !call.desc.equals("()Ljava/util/Comparator;")
+                    || !interfaceCall(ops.get(5), stream, "sorted", "(Ljava/util/Comparator;)Ljava/util/stream/Stream;")
+                    || !interfaceCall(ops.get(6), stream, "iterator", "()Ljava/util/Iterator;")
+                    || ops.get(7).getOpcode() != Opcodes.ARETURN) continue;
+            method.instructions.remove(ops.get(1));
+            method.instructions.remove(ops.get(5));
+            method.instructions.set(ops.get(6), new MethodInsnNode(Opcodes.INVOKESTATIC,
+                    "com/cybersicilian/exile_core/client/perf/SortedIterator", "sorted",
+                    "(Ljava/util/Set;Ljava/util/Comparator;)Ljava/util/Iterator;", false));
+        }
+    }
+
     private static boolean interfaceCall(AbstractInsnNode op, String owner, String name, String desc) {
         return op instanceof MethodInsnNode call && call.getOpcode() == Opcodes.INVOKEINTERFACE
                 && owner.equals(call.owner) && name.equals(call.name) && desc.equals(call.desc);
@@ -872,6 +910,7 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.equals(QUARK + "CompactTooltipMixin")) deferTooltipMaps(targetClass);
         if (FACE_BYTES.equals(mixinClassName)) compactFace(targetClass);
         if (LIGHT_SECTIONS.equals(mixinClassName)) directSectionCheck(targetClass);
+        if (SLOT_ORDER.equals(mixinClassName)) sortSlots(targetClass);
         if (BAKE_KEYS.equals(mixinClassName)) indexBakeKeys(targetClass);
         if (MENU_SCREENS.equals(mixinClassName))
             com.cybersicilian.exile_core.compat.DeferredScreens.NeoForge.apply(targetClass);

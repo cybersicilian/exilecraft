@@ -35,22 +35,24 @@ data = dict(required=True,minVersion=config['minVersion'],package=config['packag
 
 PY
 cp="$cp:$root/mods/exile-core/build/classes/java/main"
-javac -J-Xmx512m -J-XX:ActiveProcessorCount=2 -proc:none -sourcepath '' --release 21 -cp "$cp" -d "$out" \
+javac -J-XX:TieredStopAtLevel=1 -J-Xmx512m -J-XX:ActiveProcessorCount=2 -proc:none -sourcepath '' --release 21 -cp "$cp" -d "$out" \
     "$core"/client/perf/SortedIterator.java "$core"/mixin/compat/{accessories/SlotName,accessories_compat_layer/SlotOrder}Mixin.java \
     "$core"/compat/{DeferredScreens,RegistrySuppliers,StateTraitLayout,StateViews}.java \
     "$core"/survey/Survey.java "$core"/mixin/compat/CompatMixinPlugin.java \
     "$core"/mixin/compat/{sereneseasons/DimensionName,fairylights/FastenerScan,fancymenu/ScopeProbe}Mixin.java \
     "$root"/tools/perf/frames/OfflineMixin.java tools/perf/CheckModScans.java
-javac -J-Xmx256m -J-XX:ActiveProcessorCount=2 -proc:none --release 21 -sourcepath '' -cp "$out:$cp" -d "$out/options" \
+javac -J-XX:TieredStopAtLevel=1 -J-Xmx256m -J-XX:ActiveProcessorCount=2 -proc:none --release 21 -sourcepath '' -cp "$out:$cp" -d "$out/options" \
     "$root"/tools/perf/options/{LoadingModList,ModFileInfo}.java tools/perf/options/CheckOptimizationOptions.java
 java -Xmx256m -XX:ActiveProcessorCount=2 -ea -cp "$out/options:$out:$cp" CheckOptimizationOptions
 mkdir "$out/fixtures"
 python3 tools/perf/scan_fixtures.py "$out/fixtures" "$core/survey/Survey.java"
-javac -J-Xmx384m -J-XX:ActiveProcessorCount=2 -proc:none --release 21 -cp "$cp:$out" -d "$out/fixtures" \
+javac -J-XX:TieredStopAtLevel=1 -J-Xmx384m -J-XX:ActiveProcessorCount=2 -proc:none --release 21 -cp "$cp:$out" -d "$out/fixtures" \
     "$out"/fixtures/*.java tools/perf/ReplayModScans.java
 cd "$out"
 java -Xmx512m -XX:+UseSerialGC -XX:ActiveProcessorCount=2 -ea -cp "$out:$cp" CheckModScans
-for mode in original patched patched original; do
-    java -ea -Xmx384m -XX:+UseSerialGC -XX:ActiveProcessorCount=2 -cp "$out/$mode:$out/fixtures:$out:$cp" ReplayModScans "$mode"
+for trial in "false original" "false patched" "true patched" "true original"; do
+    read -r compact mode <<< "$trial"
+    echo "compact=$compact"
+    java -ea -Dexilecraft.compact="$compact" -Xmx384m -XX:+UseSerialGC -XX:ActiveProcessorCount=2 -cp "$out/$mode:$out/fixtures:$out:$cp" ReplayModScans "$mode"
     if [[ -f patched.results ]]; then cmp original.results patched.results; fi
 done
