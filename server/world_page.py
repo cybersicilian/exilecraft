@@ -1,7 +1,9 @@
 """Read completed Minecraft saves, projecting only public fields. See server/README.md."""
+import base64
 import collections
 import gzip
 import json
+import math
 import os
 import secrets
 import tempfile
@@ -11,6 +13,7 @@ import socket
 import struct
 import sys
 import time
+from http.client import HTTPException
 from urllib.error import HTTPError
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
@@ -18,7 +21,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 if not Path(__file__).with_name('templates.py').exists():
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools/structures'))
 from templates import read_nbt
-from world_atlas import Exploration, minimum_view, overlays, borders, label
+from world_atlas import ROOTS, Exploration, minimum_view, overlays, borders, label
 
 LIMIT = 32 * 1024 * 1024
 # Only fixed descriptions. Never publish raw notes, personal names, coordinates or arbitrary arguments.
@@ -119,7 +122,103 @@ def finds(stats):
     return [dict(kind=k, name=n, count=c) for (k,n),c in counts.most_common()], distance // 100
 
 
-def snapshot(world, online):
+# NeoForge latest.log. Require the actual server logger and event, never chat,
+# display names, text from the client or the parameters of a failed login.
+_AUTH = re.compile(r"\[[^\]]+\] \[User Authenticator #\d+/INFO\] "
+                   r"\[net\.minecraft\.server\.network\.ServerLoginPacketListenerImpl/\]: "
+                   r"UUID of player ([A-Za-z0-9_]{1,16}) is ([a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12})$")
+_SERVER = r"\[[^\]]+\] \[Server thread/INFO\] \[net\.minecraft\.server\."
+_JOIN = re.compile(_SERVER + r"players\.PlayerList/\]: ([A-Za-z0-9_]{1,16})\[[^\r\n]+\] logged in with entity id \d+ ")
+_LEAVE = re.compile(_SERVER + r"network\.ServerGamePacketListenerImpl/\]: ([A-Za-z0-9_]{1,16}) lost connection:")
+
+
+def roster(world, online):
+    """Reconcile authenticated joins with the count even when the ping sample is hidden."""
+    if not 0 < online <= 12:
+        return {}
+    path = world.parent/'logs/latest.log'
+    verified, connected = {}, {}
+    try:
+        if path.is_symlink() or path.parent.is_symlink() or path.stat().st_size > LIMIT:
+            return {}
+        with path.open(encoding='utf-8', errors='replace') as lines:
+            for line in lines:
+                if match := _AUTH.match(line):
+                    verified[match[1]] = match[2]
+                elif match := _JOIN.match(line):
+                    connected[match[1]] = verified.pop(match[1], None)
+                elif match := _LEAVE.match(line):
+                    connected.pop(match[1], None)
+    except OSError:
+        return {}
+    if None in connected.values() or len(connected) != online or len(set(connected.values())) != online:
+        return {}
+    return {uid: name for name, uid in connected.items()}
+
+
+def location(name, body, saved):
+    dim, pos = body.get('Dimension'), body.get('Pos')
+    if (not isinstance(dim, str) or dim not in ROOTS or body.get('playerGameType') not in (0, 1, 2)
+            or not isinstance(pos, list) or len(pos) != 3
+            or not all(type(n) in (int, float) and abs(n) <= 30000000 for n in pos)
+            or not 0 <= time.time() - saved <= 600):
+        return None
+    return dict(name=name, layer=dim, x=math.floor(pos[0]), z=math.floor(pos[2]), saved=saved)
+
+
+def active_character(body, register):
+    """Join both account and awake character IDs. Never borrow a different sleeper's details."""
+    account = body.get('UUID')
+    character = body.get('neoforge:attachments', {}).get('exile_core:character', {})
+    awake = character.get('id')
+    if not (account and awake and character.get('created')):
+        return None
+    for roster in register.get('rosters', []):
+        if roster.get('account') != account or roster.get('awake') != awake:
+            continue
+        for line in roster.get('sleepers', []):
+            if line.get('id') != awake or not line.get('created'):
+                continue
+            level = line.get('level')
+            return dict(character=label(character.get('name')), species=label(line.get('species_name')),
+                        role=label(line.get('background_name')),
+                        level=level if type(level) is int and 0 <= level <= 100000 else None)
+    return None
+
+
+_skins = {}
+
+
+def skin(uid):
+    """Resolve the account skin with Mojang alone. Expose only its texture hash."""
+    compact = uid.replace('-', '')
+    if not re.fullmatch('[a-f0-9]{32}', compact):
+        return None
+    now = time.monotonic()
+    if uid in _skins and _skins[uid][0] > now:
+        return _skins[uid][1]
+    result = None
+    try:
+        url = 'https://sessionserver.mojang.com/session/minecraft/profile/' + compact
+        with build_opener(Direct).open(url, timeout=2) as reply:
+            data = json.loads(reply.read(65536))
+        if data.get('id') == compact:
+            for prop in data.get('properties', []):
+                if prop.get('name') == 'textures':
+                    texture = json.loads(base64.b64decode(prop['value'], validate=True))
+                    url = texture['textures']['SKIN']['url']
+                    match = re.fullmatch(r'https?://textures[.]minecraft[.]net/texture/([0-9a-f]{32,64})', url)
+                    if match:
+                        result = match[1]
+    except (OSError, HTTPException, ValueError, KeyError, TypeError, AttributeError):
+        pass
+    if len(_skins) >= 128:
+        _skins.clear()
+    _skins[uid] = (now + (3600 if result else 600), result)
+    return result
+
+
+def snapshot(world, online, names=None):
     def saved(name):
         path = world / 'data' / (name+'.dat')
         return read(path)['data'] if path.exists() else {}
@@ -127,9 +226,21 @@ def snapshot(world, online):
     level = read(world/'level.dat')['Data']
     known, places = set(), {}
     atlas=Exploration()
+    players=[]
+    names=names or {}
+    register=saved("exile_core_sleepers") if names else {}
     for pattern in ('playerdata/*.dat','exile_sleepers/*/*.dat'):
         for path in world.glob(pattern):
-            knowledge(read(path), known, places, atlas)
+            mtime = int(path.stat().st_mtime) if path.stem in names and path.parent == world/'playerdata' else None
+            body = read(path)
+            knowledge(body, known, places, atlas)
+            if mtime:
+                player = location(names[path.stem], body, mtime)
+                if player:
+                    profile = active_character(body, register)
+                    if profile:
+                        player['profile'] = profile
+                    players.append(player)
     discoveries=saved('exile_wilderness_discoveries')
     sites=locations(discoveries.get('firsts', {}), places)
     if 'visited' not in discoveries:
@@ -155,7 +266,8 @@ def snapshot(world, online):
     events = timeline(saved('exile_legends_chronicle').get('entries', []), known)
     items, distance = finds(read(p, nbt=False)['stats'] for p in sorted(world.glob('stats/*.json')))
     ticks = level['DayTime']
-    return dict(online=online, day=ticks//24000, date=saved('exile_core_calendar').get('day'),
+    return dict(online=online, players=sorted(players, key=lambda p: p['name'].lower()),
+                day=ticks//24000, date=saved('exile_core_calendar').get('day'),
                 minute=(ticks%24000*60//1000 + 360)%1440, distance=distance,
                 weather='Thunder' if level.get('thundering') else 'Rain' if level.get('raining') else 'Clear',
                 sites=[row for _,row in sites[:250]], atlas=geography, events=events[:250], items=items[:500],
@@ -233,9 +345,16 @@ def publish(root, url, credential):
     if not re.fullmatch(r'https://[a-z0-9.-]+/v1/world/snapshot',url):
         raise ValueError('expected HTTPS world endpoint')
     world=active()
-    report=snapshot(world,status())
+    online = status()
+    names = roster(world, online[0])
+    report=snapshot(world,online,names)
     if world!=active():
         return
+    by_name = {name: uid for uid, name in names.items()}
+    for player in report.get('players', []):
+        texture = skin(by_name[player['name']])
+        if texture:
+            player['skin'] = texture
     token=credential.read_text().strip()
     req=Request(url, data=json.dumps(report,ensure_ascii=False,separators=(',',':')).encode(),method='PUT',
                 headers={'Content-Type':'application/json','User-Agent':'Exilecraft-World/1',

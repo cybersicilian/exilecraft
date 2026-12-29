@@ -1,3 +1,4 @@
+import {currentPlayers,validPlayers} from "./map_players.mjs";
 import {publishMap,readMap} from "./map_history.mjs";
 import {secret} from "./friends.mjs";
 import {atlasClient,globe,surface,symbols} from "./atlas.mjs";
@@ -5,7 +6,7 @@ import {almanac,live} from "./almanac.mjs";
 
 const key="world/current.json";
 const headers={"Cache-Control":"no-store","X-Content-Type-Options":"nosniff","Referrer-Policy":"no-referrer",
-  "X-Robots-Tag":"noindex, nofollow","Content-Security-Policy":"default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'"};
+  "X-Robots-Tag":"noindex, nofollow","Content-Security-Policy":"default-src 'none'; img-src 'self' https://textures.minecraft.net; style-src 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'"};
 const empty=status=>new Response(null,{status,headers});
 const integer=(n,min=0,max=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(n)&&n>=min&&n<=max;
 const name=s=>typeof s==="string" && /^[\p{L}][\p{L} .’'–-]{0,71}$/u.test(s);
@@ -173,8 +174,10 @@ function validAtlas(a,sites) {
 // Reject unknown fields at every level. The public route cannot select arbitrary bucket keys.
 export function valid(s) {
   const extra=Object.hasOwn(s,"atlas")?["atlas"]:[];
-  return row(s,[...extra,"online","day","date","minute","distance","weather","sites","events","items","totals","saved"]) &&
+  const players=Object.hasOwn(s,"players")?["players"]:[];
+  return row(s,[...extra,...players,"online","day","date","minute","distance","weather","sites","events","items","totals","saved"]) &&
     list(s.online,2,n=>integer(n,0,10000)) && s.online.length===2 && s.online[1]>0 &&
+    (!players.length||validPlayers(s.players,s.online[0],globe,name)) &&
     integer(s.day) && (s.date===null||date(s.date)) && integer(s.minute,0,1439) && integer(s.distance) &&
     ["Clear","Rain","Thunder"].includes(s.weather) && integer(s.saved) &&
     list(s.sites,250,r=>(row(r,["name","kind","day"]) ||
@@ -213,6 +216,7 @@ export async function world(req,env,path) {
   }
   const file=await env.PACK.get(key);
   const snapshot=file?await file.json():null;
+  currentPlayers(snapshot);
   if (path==="/world/snapshot.json") return reply(JSON.stringify(snapshot),"application/json");
   return reply(almanac(snapshot),"text/html");
 }

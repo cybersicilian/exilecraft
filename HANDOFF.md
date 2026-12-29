@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 07:55 MST, by codex-mcp-client: #3461 Feats now follow the sky, water, wildlife, tree ages, containers and recorded events. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 07:59 MST, by codex-mcp-client: #3737 Deployed eight map layers and Players on Seattle. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2026-12-29 · [World map](https://mc.iancaltabiano.com/world#atlas) · [#3737](https://github.com/cybersicilian/exilecraft/issues/3737)** · Eight layers and Players live on Seattle. Select a name or pin for the active character and last saved X/Z. Game stayed up. Verify the next online session and cross-layer travel.
 
 **2026-12-29 · Feats** · [#3749](https://github.com/cybersicilian/exilecraft/issues/3749) needs paired [world trials](docs/creation-playtests.md#boons) for weather, wildlife, water, histories and container exits.
 
@@ -239,7 +241,7 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 - Agents, L, #3751 — Test individual package cuts, building, species and progression against the review. Keep player saves intact.
 - Blocked, L, #3749 — Run the 356 boon trials on a paired build.
 - Agents, L, #3709 — Prioritize .8 Compact and Standard. Compare paired .7 routes, RAM, GC, reload and rejoin. Verify 8 GB Windows headroom with a player.
-- Blocked, S, #3737 — Verify .8 event jumps live.
+- Human, S, #3737 — Verify a live profile, dimension change, logout and survey jumps.
 - Blocked, S, #3733 — Verify open and closed vents in pack.
 - Blocked, S, #3730 — Test steam and fire rates in pack.
 - Agents, S, #3728 — Restore the installer fixture so all nine backup tests pass.
@@ -382,7 +384,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - [#3738](https://github.com/cybersicilian/exilecraft/issues/3738) · Next requested client only. Run the shop_counter kit and check the stock, then try the kitchen and apothecary.
 - [#3739](https://github.com/cybersicilian/exilecraft/issues/3739) · Next requested client only. Play Ballast Breaker, Lumber Mill, Sintering Furnace and Sauna. Check the item links and client log.
 
-- [#3737](https://github.com/cybersicilian/exilecraft/issues/3737) — Verify Worker and exilecraft-world rollout, saved layer visits and fog. Check event jumps, playback and Live after succession, land transfers and peace. Verify invasion alerts and private marks.
+- [#3737](https://github.com/cybersicilian/exilecraft/issues/3737) — Check live player profiles, skin, save lag, dimension travel, logout, saved layer visits and fog. Check event jumps, playback and Live after succession, land transfers and peace. Verify invasion alerts and private marks.
 - [#3733](https://github.com/cybersicilian/exilecraft/issues/3733) — VentilationGameTest and survival checks.
 - [#3730](https://github.com/cybersicilian/exilecraft/issues/3730) — CombinedClimateGameTest and survival checks.
 - [#3729](https://github.com/cybersicilian/exilecraft/issues/3729) — ThermalRoomsGameTest and survival checks.
@@ -482,6 +484,8 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - [Earlier decisions](docs/handoff/decisions-and-deltas-2026-12-29-am.md).
 
 ## Deltas
+
+- **2026-12-29 07:59 MST** · codex-mcp-client · `h-ca20cd` — #3737 Deployed eight map layers and Players on Seattle. **Next:** Under #3737 verify a connected account’s skin, character, position updates, layer travel and logout.
 
 - **2026-12-29 07:53 MST** · codex-mcp-client · `h-ed6180` — Character creation draws ten eligible boons and ten flaws from 356 and 32. **Next:** Pair Rules and Core in .9. **Issues:** opened #3813.
 

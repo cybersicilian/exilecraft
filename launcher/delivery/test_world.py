@@ -4,6 +4,7 @@ import json
 import subprocess
 import requests
 import secrets
+import time
 from test_delivery import worker
 
 
@@ -77,6 +78,23 @@ def check(path):
         html=anon.get(site+'/world').text
         assert 'data-layer="minecraft:the_nether"' in html and 'Region · Nether' in html
         assert 'aria-label="Map layer"' in html and 'value="exile_wilderness:core"' in html
+        profile=dict(character='Salt Wind',species='Human',role='Cook',level=8)
+        traveller=dict(name='Avery_7',layer=dim,x=-29,z=12,saved=int(time.time()),profile=profile,skin='c'*64)
+        def locate(players):
+            return anon.put(put,json=report|dict(atlas=layered,players=players),headers=auth).status_code
+        for bad in [dict(uuid='private'),dict(name='<b>'),dict(x=2.5),dict(z=30000001),dict(layer='secret:cave'),
+                    dict(saved=traveller['saved']+300),dict(y=15),dict(skin='http://bad'),dict(profile=profile|dict(level=-1)),
+                    dict(profile=profile|dict(character='<script>')),dict(profile=profile|dict(uuid='private'))]:
+            assert locate([traveller|bad])==400
+        assert locate([traveller,traveller])==400
+        assert locate([traveller])==204
+        assert anon.get(snapshot).json()['players']==[traveller]
+        html=anon.get(site+'/world').text
+        assert 'data-filter="Players"' in html and 'Avery_7' in html and 'Nether · X -29 · Z 12' in html
+        assert 'Salt Wind' in html and 'Human · Cook · Level 8' in html and 'textures.minecraft.net/texture/'+'c'*64 in html
+        assert locate([traveller|dict(saved=1)])==204
+        assert anon.get(snapshot).json()['players']==[] and 'Avery_7' not in anon.get(site+'/world').text
+        assert locate([])==204
         for marks in [[['Invasion',-7,8]],[['Toll',-15,0]],[['Seat',-16,0,256]],
                       [['Private',-16,0]],[['Capital',-16,0,'secret']],[['Boundary',16,0]]]:
             assert send(layered|dict(marks=marks))==400
@@ -133,7 +151,7 @@ def check(path):
         assert 'class="line-key"' in anon.get(site+'/world').text
         series='a'*32
         def survey(day,record,key=series):
-            body=report|dict(atlas=record,saved=day+1,day=day,date=day)
+            body=report|dict(atlas=record,saved=day+1,day=day,date=day,players=[traveller])
             assert anon.put(put,json=body,headers=auth|{'X-Atlas-Series':key}).status_code==204
             response=anon.get(snapshot)
             assert key not in response.text

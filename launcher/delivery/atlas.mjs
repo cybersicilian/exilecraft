@@ -1,3 +1,5 @@
+import {profilePanel,playerBar,playerClient,playerStyle} from "./map_players.mjs";
+import {chartStyle} from "./atlas_style.mjs";
 import {timeBar,timeClient,timeStyle,stops} from "./map_history.mjs";
 import {realmMarkup,territoryStyle,territoryMarkup,territoryClient} from "./territory.mjs";
 // The browser receives sparse, already masked tiles. '.' never paints a pixel.
@@ -23,6 +25,7 @@ export const symbols={
   Herald:{group:"Invasions",label:"Invasion heralded",icon:"horn"}
 };
 const groups={
+  Players:["player","Online players at their last saved block"],
   Realms:["crown","Realm colours and borders, capitals, seat banners, boundary stones and toll posts"],
   Regions:["region","Region borders and recommended levels"],
   Marked:["star","Locations marked in this browser"],
@@ -35,6 +38,7 @@ export function overlayGroup(kind){
   return ({Region:"Regions",Village:"Villages",Landmark:"Landmarks"})[kind]??"Geography";
 }
 const glyphs={
+  player:"M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21v-2a8 6 0 0 1 16 0v2Z",
   crown:"M3 6l5 5 4-8 4 8 5-5-2 11H5ZM5 21h14",
   region:"m3 7 6-4 7 2 5 5-3 9-8 2-7-6ZM9 3l1 8 8 8m-8-8-7 4",
   shield:"M12 2 3 5v6q0 7 9 11 9-4 9-11V5ZM12 3v18",
@@ -93,6 +97,7 @@ export function atlas(s,directory,calendar){
       </div>
       <div hidden>${extras}<i data-star>${icon("star")}</i></div>
       <div class="overlays" role="group" aria-label="Map overlays">${switches}</div>
+      ${playerBar(s,globe,icon)}
       <div class="edit-mark" hidden>
         <input maxlength="48" aria-label="Private marker name" placeholder="Marked location">
         <span>Only in this browser</span>${control("remove","Remove this mark")}
@@ -104,7 +109,7 @@ export function atlas(s,directory,calendar){
             <feColorMatrix type="matrix" values="0 0 0 0 .48 0 0 0 0 .67 0 0 0 0 .76 1.5 0 0 0 -.54"/>
           </filter><rect width="100%" height="100%" filter="url(#clouds)"/>
         </svg>
-        <canvas aria-hidden="true"></canvas><div class="pins"></div>${territoryMarkup}
+        <canvas aria-hidden="true"></canvas><div class="pins"></div>${profilePanel}${territoryMarkup}
         <div class="north" aria-hidden="true">N<svg viewBox="0 0 44 52"><path fill="#ffcf88" d="M22 2 9 42 22 34Z"/><path fill="#aa793e" d="M22 2 35 42 22 34Z"/><circle cx="22" cy="26" r="19" fill="none" stroke="#f6cb83" stroke-opacity=".55"/></svg></div>
         <div class="tools">${control("zoomIn","Zoom in")}${control("zoomOut","Zoom out")}${control("fit","Show all discoveries")}${control("expand","Expand map")}</div>
         <div class="ruler"><span></span><i></i></div>
@@ -120,96 +125,9 @@ export function atlas(s,directory,calendar){
   </section>`;
 }
 
-export const atlasStyle=timeStyle+territoryStyle+`
-explorer-map{display:grid;grid-template-columns:minmax(0,1fr) minmax(366px,35%);gap:18px;--height:clamp(474px,calc(100svh - 262px),760px)}
-.chart{display:flex;flex-direction:column;min-width:0;min-height:var(--height)}
-.layer-bar,.layer-bar label{display:flex;align-items:center;gap:6px}
-.layer-bar{padding:5px 12px;min-height:46px;flex-wrap:wrap}
-.layer-bar select{max-width:none;color:var(--fg);font-size:15px}
-.layer-bar button{color:var(--gold);border:1px solid var(--rule);min-width:34px;justify-content:center}
-.layer-bar button:disabled{opacity:.32;cursor:default}
-.layer-bar option,.layer-bar optgroup{background:var(--night)}
-.overlays,.edit-mark{display:flex;gap:3px;align-items:center;padding:0 8px 6px;flex-wrap:wrap}
-.overlays button{flex:1;gap:4px;padding:0 4px;justify-content:center;font-size:12px}
-.overlays button[aria-pressed=true]{color:var(--sky);background:#263942;box-shadow:inset 0 -2px var(--sky)}
-.overlays button[aria-pressed=false]{text-decoration:line-through;opacity:.75}
-.overlays button[data-filter=Invasions]:not(.empty){color:#ffaf91}
-.overlays button.empty{color:#aaa699}
-.overlays svg{width:16px;height:16px}
-.overlays small{font-size:11px}
-.edit-mark{font-size:12px;color:var(--dim);gap:6px}
-.edit-mark input{border:1px solid var(--rule);padding:0 5px;flex:1;color:white}
-.edit-mark button{color:#ffc291}
-.chart{container-type:inline-size}
-@container(max-width:795px){.overlays button{flex-direction:column;gap:1px;padding:4px 1px;font-size:11px}.overlays small{display:none}}
-@container(max-width:495px){.overlays button{flex:1 1 21%;flex-direction:row}.overlays{padding:0 4px 4px}.overlays svg{width:14px}.layer-bar{padding:4px;gap:3px}.layer-bar label>svg{display:none}}
-@container(max-width:350px){.overlays button{font-size:10px}.overlays button svg{display:none}}
-.map-pin[data-overlay=Invasions]{z-index:2}
-.map-pin[data-overlay=Invasions] svg{background:#ff9e7e;border-radius:7px}
-.map-pin[data-overlay=Marked] svg{background:#e6b4ff}
-.map-pin[data-overlay=Realms] svg{border-radius:5px}
-.map-pin[data-overlay=Regions] svg{background:#a6dbbf}
-.readout{margin-left:auto;color:var(--dim);font-weight:500;font-size:12px;letter-spacing:0;overflow-wrap:anywhere}
-.readout b{color:var(--sky);margin-right:10px}
-.directory{display:flex;min-width:0;flex-direction:column;gap:14px;height:var(--height)}
-.viewport{flex:1;position:relative;isolation:isolate;overflow:hidden;touch-action:none;cursor:grab;user-select:none;background:radial-gradient(ellipse at 57% 34%,#234051,#102332 78%);border-top:1px solid var(--rule);color:var(--gold)}
-.viewport:focus-visible{outline-offset:-3px}
-.viewport:active{cursor:grabbing}
-.viewport canvas,.mist,.pins{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.mist{opacity:.46}
-.map-pin,.map-pin:hover{line-height:1.35}
-.north,.tools,.fogkey,.ruler{position:absolute;z-index:4}
-.north{top:14px;left:16px;width:42px;text-align:center;font:bold 13px Georgia,serif;pointer-events:none}
-.north svg{width:42px;display:block}
-.tools{top:15px;right:14px;display:grid;gap:3px}
-.tools button{display:grid;place-items:center;color:#f4dbac;background:#201f1bf2;border:1px solid #867152;min-width:40px;min-height:40px;padding:0}
-.tools button:hover{background:#213c4e;color:var(--gold)}
-.tools button:last-child{margin-top:6px}
-.ruler,.fogkey{bottom:14px;font:600 12px/1.5 system-ui;color:#e6edf0;background:#0c1c28df;border-radius:4px;padding:5px 9px;pointer-events:none}
-.ruler{left:14px;text-align:center}
-.ruler i{display:block;border:1px solid;border-top:none;height:5px;opacity:1;background:none}
-.fogkey{right:14px;display:flex;align-items:center;gap:7px}
-.line-key{position:absolute;left:12px;top:92px;pointer-events:none;display:grid;gap:3px}
-.line-key span{background:#081621dc;color:#fff;padding:3px 6px;border-radius:3px;font-size:11px}
-.line-key span:before{content:"";display:inline-block;width:22px;vertical-align:middle;margin-right:5px;border-top:3px solid #ffca65}
-.line-key span+span:before{border-top:2px dashed #9cf4ff}
-.fogkey i{width:12px;height:12px;border:1px solid #b6d3db;background:repeating-linear-gradient(135deg,#496778 0 2px,#163342 2px 4px);opacity:.9}
-.map-pin{position:absolute;display:flex;align-items:center;pointer-events:auto;gap:6px;color:#fff;transform:translate(-16px,-33px);padding:0;z-index:1}
-.map-pin svg{width:32px;height:32px;padding:5px;color:#142535;background:#ffce85;border:2px solid #ffeaac;border-radius:50%;box-shadow:0 2px 9px #000a}
-.map-pin:before{content:"";position:absolute;top:30px;left:11px;border:5px solid transparent;border-top:7px solid #ffda97}
-.map-pin span{background:#071824ed;border-radius:4px;padding:4px 8px;font-size:13px;white-space:nowrap;max-width:210px;overflow:hidden;text-overflow:ellipsis}
-.map-pin.flip{flex-direction:row-reverse;transform:translate(calc(-100% + 16px),-33px)}
-.map-pin.flip:before{right:11px;left:auto}
-.map-pin.active,.map-pin:hover,.map-pin:focus-visible{z-index:3}
-.map-pin.active svg,.map-pin:hover svg{background:#9af4ff;border-color:white;box-shadow:0 0 0 5px #9af4ff49,0 3px 12px #0009}
-.map-pin.distant svg{border-style:dashed;background:#182f40;color:#ffe8af}
-.map-pin.distant:before{display:none}
-.map-pin.active span{color:#acf6ff}
-.map-pin[hidden],.map-pin.small:not(:hover):not(:focus-visible):not(.active) span{display:none}
-.unknown{position:absolute;top:45%;width:100%;text-align:center;color:#dee7ed;padding:0 65px;pointer-events:none}
-explorer-map.expanded{position:fixed;inset:8px;z-index:99;margin:0;background:var(--night);box-shadow:0 0 0 12px var(--night);grid-template-columns:1fr}
-.expanded .directory{display:none}
-.expanded .chart{min-height:0}
-body:has(.expanded){overflow:hidden}
-@media(max-width:830px){
-  explorer-map{grid-template-columns:minmax(0,1fr);gap:12px}
-  .chart{min-height:0;height:clamp(340px,47svh,492px)}
-  .layer-bar{padding:4px 8px;gap:4px}
-  .layer-bar select{font-size:14px}
-  .expanded .chart{height:100%}
-  .directory{height:auto;gap:12px}
-  .readout{font-size:11px}
-  .north{top:10px;left:8px;transform:scale(.85)}
-  .tools{right:8px;top:8px}
-  .map-pin span{max-width:min(156px,42vw)}
-  .fogkey,.ruler{bottom:8px;font-size:11px}
-}
-@media(max-width:500px){
- .readout b{display:none}
-}
-`;
+export const atlasStyle=timeStyle+territoryStyle+chartStyle+playerStyle;
 
-export const atlasClient=timeClient+territoryClient+String.raw`
+export const atlasClient=timeClient+territoryClient+playerClient+String.raw`
 const palette=['','#aebe68','#568b57','#dfc18c','#ac8159','#a19d92','#996242','#e2f0ec','#449bb2','#ec9042'];
 const shade=[.84,1,1.15,.66];
 const clamp=(x,min,max)=>Math.max(min,Math.min(x,max));
@@ -288,6 +206,13 @@ class ExplorerMap extends HTMLElement{
       const d=b.dataset;
       add(b,d.layer,+d.x,+d.z,b.querySelector('b').textContent+(d.range||''),d.overlay);
     }
+    const players=mapPlayers(q,add,pick,item=>{
+      destinations.splice(destinations.indexOf(item),1);
+      item.pin.remove();
+      updateFilters();
+      if(chosen===item)select(null);
+      draw();
+    },()=>{select(null);view.focus();draw()});
     const marks=()=>destinations.filter(p=>p.local);
     const store=()=>{
       try{localStorage.setItem(saveKey,JSON.stringify(marks().map(p=>[p.layer,p.x,p.z,p.label])))}
@@ -314,6 +239,7 @@ class ExplorerMap extends HTMLElement{
     }
     function updateFilters(){
       time.update(areas.targets);
+      players.update(state);
       q('[data-cmd=mark]').disabled=!!state.era;
       keyRealm.hidden=state.layer!==surface||!political||state.off.includes('Realms');
       keyRegion.hidden=state.layer!==surface||!(internal||(political&&keyRealm.hidden))||state.off.includes('Regions');
@@ -427,7 +353,7 @@ class ExplorerMap extends HTMLElement{
       for(const p of places){
         let [x,y]=project(p.x,p.z);
         const outside=x<0||y<0||x>W||y>H;
-        const nearEdge=outside && state.auto && places.length<=8;
+        const nearEdge=outside && state.auto && (places.length<=8||p.group==='Players');
         p.pin.hidden=outside&&!nearEdge;
         if(p.pin.hidden) continue;
         p.pin.classList.toggle('distant',nearEdge);
@@ -464,6 +390,7 @@ class ExplorerMap extends HTMLElement{
     function draw(){areas.hide();if(!frame)frame=requestAnimationFrame(paint)}
     function select(p){
       chosen=p;
+      players.profile(p);
       editor.hidden=!p?.local;
       if(p?.local) name.value=p.label;
       const info=q('.readout');info.replaceChildren();
@@ -475,7 +402,7 @@ class ExplorerMap extends HTMLElement{
       if(p){
         const b=document.createElement('b');b.textContent=p.label;
         info.append(b,'X '+p.x+' · Z '+p.z);
-        if(!p.button)return;
+        if(!p.button||p.group==='Players')return;
         const box=p.button.closest('.scroll');
         const delta=p.button.getBoundingClientRect().top-box.getBoundingClientRect().top;
         if(!p.button.closest('tr').hidden && (delta<32||delta+p.button.offsetHeight>box.clientHeight)) box.scrollTop+=delta-32;
@@ -512,6 +439,7 @@ class ExplorerMap extends HTMLElement{
       canvas.width=Math.round(W*ratio);canvas.height=Math.round(H*ratio);
       if(state.auto) overview();draw();
     }
+    q('.player-profile').onpointerdown=e=>e.stopPropagation();
     const pointers=new Map();
     const point=e=>{const r=view.getBoundingClientRect();return [e.clientX-r.left-view.clientLeft,e.clientY-r.top-view.clientTop]};
     function gesture(){
@@ -521,7 +449,7 @@ class ExplorerMap extends HTMLElement{
     }
     let origin,dragged,touch;
     view.addEventListener('click',e=>{
-      if(!dragged&&!e.target.closest('button'))areas.open(...point(e));
+      if(!dragged&&!e.target.closest('button,.player-profile'))areas.open(...point(e));
       if(dragged&&e.detail&&e.target.closest('.map-pin')){e.stopPropagation();e.preventDefault()}
     },true);
     view.onpointerdown=e=>{
@@ -559,7 +487,7 @@ class ExplorerMap extends HTMLElement{
     this.onkeydown=e=>{
       if(e.key==='Escape'&&(areas.back()||areas.close()))return;
       if(e.key==='Escape'&&!q('.territory').hidden){areas.hide();return}
-      if(e.key==='Escape'&&chosen?.local){select(null);view.focus();draw();return}
+      if(e.key==='Escape'&&(chosen?.local||chosen?.group==='Players')){select(null);view.focus();draw();return}
       if(e.key==='Escape'&&state.wide){toggle(false);q('[data-cmd=expand]').focus();return}
       if(e.target!==view)return;
       const dirs={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
@@ -573,7 +501,7 @@ class ExplorerMap extends HTMLElement{
       e.preventDefault();
     };
     this.camera=()=>({...state,selection:chosen&&[chosen.x,chosen.z,chosen.label,chosen.group]});
-    this.jump=id=>{const p=destinations.find(p=>p.button.dataset.site===id);if(p){pick(p);view.focus({preventScroll:true});if(view.getBoundingClientRect().bottom<100||view.getBoundingClientRect().top<0)view.scrollIntoView({block:'center'})}};
+    this.jump=id=>{const p=destinations.find(p=>p.button?.dataset.site===id);if(p){pick(p);view.focus({preventScroll:true});if(view.getBoundingClientRect().bottom<100||view.getBoundingClientRect().top<0)view.scrollIntoView({block:'center'})}};
     this.restore=value=>{
       if(!value)return;
       Object.assign(state,value);
@@ -581,12 +509,21 @@ class ExplorerMap extends HTMLElement{
       time.restore();
       if(state.wide)toggle(true);
       const saved=value.selection;
+      // Follow a selected player across reports only while the view is still centred on them.
+      if(saved?.[3]==='Players'&&state.x===saved[0]&&state.z===saved[1]&&!state.era){
+        const moved=destinations.find(p=>p.group==='Players'&&p.label===saved[2]);
+        if(moved){
+          if(state.layer!==moved.layer)loadLayer(moved.layer);
+          state.x=moved.x;state.z=moved.z;
+          select(moved);resize();return;
+        }
+      }
       select(saved&&places.find(p=>p.x===saved[0]&&p.z===saved[1]&&p.label===saved[2]&&p.group===saved[3]));
       resize();
     };
     loadLayer(state.layer);select(null);resize();
     const observer=new ResizeObserver(resize);observer.observe(view);
-    this.dispose=()=>{time.cancel();areas.dispose();observer.disconnect();cancelAnimationFrame(frame)};
+    this.dispose=()=>{players.dispose();time.cancel();areas.dispose();observer.disconnect();cancelAnimationFrame(frame)};
   }
   disconnectedCallback(){this.dispose?.()}
 }
