@@ -1,0 +1,7 @@
+{
+  "_comment": "Jukeboxes can use amethyst or gravitite. Remelt a lantern at its lowest iron cost in workshop/lantern_salvage.",
+  "remove": [
+    "tconstruct:smeltery/melting/diamond/jukebox",
+    "tconstruct:smeltery/melting/metal/iron/lantern"
+  ]
+}

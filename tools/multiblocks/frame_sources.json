@@ -1317,7 +1317,7 @@
   },
   "create:cogwheel": {
     "recipe": "create:crafting/kinetics/cogwheel",
-    "hint": "Fit one plank to one shaft. Save 5 wheels for each attempt at a Precision Mechanism."
+    "hint": "Peg a plank to a shaft. A Deployer fits the plank directly. Save 5 wheels for each attempt at a Precision Mechanism."
   },
   "create:content_observer": {
     "recipe": "create:crafting/logistics/content_observer",
@@ -1395,7 +1395,7 @@
   },
   "create:gearbox": {
     "recipe": "create:crafting/kinetics/gearbox",
-    "hint": "Set 4 cogwheels around an andesite casing. Run the shaft into one side of the finished gearbox."
+    "hint": "Set 4 cogwheels around an Andesite Casing. Put a wooden peg in each top corner. Run a shaft into one side."
   },
   "create:golden_sheet": {
     "recipe": "create:pressing/gold_ingot",
@@ -1403,7 +1403,7 @@
   },
   "create:hand_crank": {
     "recipe": "create:crafting/kinetics/hand_crank",
-    "hint": "Join 3 planks and one Andesite Alloy. Use the handle on a shaft to drive a light load by hand.",
+    "hint": "Lay 3 planks in a row. Put a wooden peg under one end and Andesite Alloy under the other. Turn the handle to drive a light load.",
     "requires": [
       "create:shaft"
     ]
@@ -1422,11 +1422,11 @@
   },
   "create:large_cogwheel": {
     "recipe": "create:crafting/kinetics/large_cogwheel",
-    "hint": "Fit 2 planks to a shaft. Keep 5 large wheels beside the 5 small ones for a Precision Mechanism."
+    "hint": "Peg 2 planks to a shaft, or peg 1 plank to a small cogwheel. A Deployer can enlarge a small wheel without a peg."
   },
   "create:mechanical_bearing": {
     "recipe": "create:crafting/kinetics/mechanical_bearing",
-    "hint": "Stack a wood slab above an Andesite Casing and a shaft below. Couple the bearing to a rotating drive. Leave the sweep clear."
+    "hint": "Set a wooden slab over an Andesite Casing and a shaft below. Fit a wooden peg on either side of the casing. Leave the sweep clear."
   },
   "create:mechanical_crafter": {
     "recipe": "create:crafting/kinetics/mechanical_crafter",
@@ -1518,7 +1518,7 @@
   },
   "create:shaft": {
     "recipe": "create:crafting/kinetics/shaft",
-    "hint": "Stack 2 andesite alloy vertically for 8 shafts. Save one for the bearing."
+    "hint": "Put a wooden peg between 2 pieces of Andesite Alloy in a column for 8 shafts. A running Mechanical Saw cuts 6 from a single alloy."
   },
   "create:spout": {
     "recipe": "create:crafting/kinetics/spout",
@@ -1543,7 +1543,7 @@
   },
   "create:water_wheel": {
     "recipe": "create:crafting/kinetics/water_wheel",
-    "hint": "Ring a shaft with 8 planks. Run water against one side. Add wheels on the same axle to carry heavier loads.",
+    "hint": "Put a shaft in the centre, a wooden frame above and below, and 3 planks down each side. Run water against one side.",
     "requires": [
       "minecraft:water"
     ]
@@ -1554,14 +1554,14 @@
   },
   "create:white_sail": {
     "recipe": "create:crafting/kinetics/white_sail",
-    "hint": "Set wool opposite Andesite Alloy in a square with sticks in the two remaining corners. One batch makes two white sails.",
+    "hint": "Lash wool and 2 sticks to Andesite Alloy with cordage for 2 white sails.",
     "choose": [
       "minecraft:white_wool"
     ]
   },
   "create:windmill_bearing": {
     "recipe": "create:crafting/kinetics/windmill_bearing",
-    "hint": "Stack a wooden slab above mined andesite and a Sail Boss. Face the bearing out of the front of the cap.",
+    "hint": "Stack a wooden slab, stone and a Sail Boss. Fit a wooden peg on either side of the stone. Face the bearing out of the front of the cap.",
     "choose": [
       "minecraft:andesite"
     ]
@@ -1881,7 +1881,7 @@
   },
   "exile_core:cauldron": {
     "recipe": "exile_core:cauldron",
-    "hint": "Bend 7 iron plates into a U. The pack cauldron leaves the top open."
+    "hint": "Bend 7 iron plates into a U and bridge the top with an iron rod."
   },
   "exile_core:chemists_bench": {
     "recipe": "exile_core:chemists_bench",
@@ -2681,18 +2681,18 @@
   },
   "minecraft:book": {
     "recipe": "minecraft:book",
-    "hint": "Bind 3 sheets of paper with leather at the stump. Keep an extra book for the Atlas."
+    "hint": "Lay 3 sheets of paper in a row. Bind them with leather and cordage underneath. Canvas also makes a cover. Keep an extra book for the Atlas."
   },
   "minecraft:bookshelf": {
     "recipe": "minecraft:bookshelf",
-    "hint": "Place 3 books side by side, then lay a row of 3 planks above and below them. Save shelves for the Storehouse loft or wing.",
+    "hint": "Line up 3 books across the middle. Put a wooden frame at top left, a wooden peg at bottom right and planks in the 4 remaining spaces.",
     "choose": [
       "minecraft:oak_planks"
     ]
   },
   "minecraft:bowl": {
     "recipe": "minecraft:bowl",
-    "hint": "Set 3 planks in a V for 4 bowls. Carry an empty set when tapping rubber."
+    "hint": "Set 3 planks in a V with a wooden peg between the arms for 4 bowls. Carry an empty set when tapping rubber."
   },
   "minecraft:brick": {
     "action": "fire",
@@ -2712,7 +2712,7 @@
   },
   "minecraft:bucket": {
     "recipe": "minecraft:bucket",
-    "hint": "Arrange 3 iron ingots in a V. Collect water for mixing and a separate bucket of lava for Sturdy Sheets."
+    "hint": "Arrange 3 iron ingots in a V. Centre an iron rod above the rim. Draw 2 rods from an ingot at the Bench Vise. Mechanical Crafters can fold the handle directly."
   },
   "minecraft:cactus": {
     "action": "gather",
@@ -2728,7 +2728,7 @@
   },
   "minecraft:candle": {
     "recipe": "minecraft:candle",
-    "hint": "Pair string with honeycomb on the stump. Save one candle for the Arcana Bench.",
+    "hint": "Stand a string wick above wax with cordage on either side of the wax. Save a candle for the Arcana Bench.",
     "choose": [
       "minecraft:honeycomb"
     ]
@@ -2739,7 +2739,7 @@
   },
   "minecraft:chain": {
     "recipe": "minecraft:chain",
-    "hint": "Set an iron nugget above and below an iron ingot. Nine chains carry the chamber’s 36 hooks."
+    "hint": "Cross 2 iron rods and 2 iron nuggets on opposite diagonals of a square. Nine chains carry the chamber’s 36 hooks."
   },
   "minecraft:charcoal": {
     "action": "burn",
@@ -2802,7 +2802,7 @@
   },
   "minecraft:composter": {
     "recipe": "minecraft:composter",
-    "hint": "Make a U with 7 wooden slabs. The Reclaimer uses the whole drum."
+    "hint": "Make a U with 7 wooden slabs. Fit a wooden frame in the centre and a wooden peg above it."
   },
   "minecraft:copper_block": {
     "recipe": "exile_core:pressing/minecraft/copper_block",
@@ -2839,7 +2839,7 @@
   },
   "minecraft:daylight_detector": {
     "recipe": "tconstruct:common/glass/vanilla/daylight_detector",
-    "hint": "Layer 3 clear glass over 3 quartz and 3 wooden slabs. Leave a clear view of the sky when placing it."
+    "hint": "Layer 3 clear glass over 3 quartz. Put an iron nugget between 2 wooden slabs underneath. Leave a clear view of the sky."
   },
   "minecraft:deepslate": {
     "recipe": "minecraft:deepslate",
@@ -2911,7 +2911,7 @@
   },
   "minecraft:flower_pot": {
     "recipe": "minecraft:flower_pot",
-    "hint": "Arrange 3 fired bricks in a V for an empty pot. The four cups of the Cairn use 12 bricks."
+    "hint": "Set 3 fired bricks in a V with clay between the sides. The four cups of the Cairn take 12 bricks and 4 clay balls."
   },
   "minecraft:ghast_tear": {
     "action": "hunt",
@@ -2923,11 +2923,11 @@
   },
   "minecraft:glass_bottle": {
     "recipe": "tconstruct:common/glass/vanilla/glass_bottle",
-    "hint": "Set 3 clear glass in a V to make 3 bottles. Two batches cover the centrifuge."
+    "hint": "Set 3 clear glass in a V with clay between the sides for 3 bottles. Two batches cover the centrifuge."
   },
   "minecraft:glass_pane": {
     "recipe": "minecraft:glass_pane",
-    "hint": "Lay 6 glass blocks in two rows for 16 panes. Keep the panes whole for the Glazing Lehr."
+    "hint": "Score 6 glass blocks with a chisel for 16 panes. Mechanical Crafters cut two rows of 3 without a chisel."
   },
   "minecraft:glowstone_dust": {
     "action": "mine",
@@ -2980,7 +2980,7 @@
   },
   "minecraft:hopper": {
     "recipe": "minecraft:hopper",
-    "hint": "Fold 5 iron ingots around an oak chest. Crouch to place the hopper in a frame. Use a chute or funnel to move items."
+    "hint": "Put a chest between 2 iron ingots. Fit iron plates in both top corners and under the chest. Beat ingots flat on the stone anvil or use a Mechanical Press."
   },
   "minecraft:ice": {
     "action": "mine",
@@ -2988,7 +2988,7 @@
   },
   "minecraft:iron_bars": {
     "recipe": "minecraft:iron_bars",
-    "hint": "Lay out 2 rows of 3 iron ingots for 16 bars."
+    "hint": "Put 4 iron rods in the corners and 4 ingots between them. Leave the centre empty for 16 bars."
   },
   "minecraft:iron_block": {
     "recipe": "exile_core:pressing/minecraft/iron_block",
@@ -3046,7 +3046,7 @@
   },
   "minecraft:lever": {
     "recipe": "minecraft:lever",
-    "hint": "Stand a stick on cobblestone at the stump. On top of a Machine Core, an active lever cuts all connections."
+    "hint": "Stand a stick on cobblestone and fit a wooden peg beside the stick. On top of a Machine Core, an active lever cuts all connections."
   },
   "minecraft:light_blue_dye": {
     "recipe": "minecraft:light_blue_dye_from_blue_orchid",
@@ -3127,7 +3127,7 @@
   },
   "minecraft:note_block": {
     "recipe": "minecraft:note_block",
-    "hint": "Surround Cinnabar Dust with 8 planks at the stump. Seat the Note Block against the marked face for the chime.",
+    "hint": "Put Cinnabar Dust between 2 wooden frames. Stretch cordage above it and fill the 5 remaining spaces with planks.",
     "choose": [
       "minecraft:oak_planks"
     ]
@@ -3185,7 +3185,7 @@
   },
   "minecraft:paper": {
     "recipe": "minecraft:paper",
-    "hint": "Line up 3 sugar canes for 3 sheets. The Pulp Beater also makes paper from bamboo."
+    "hint": "Lay 3 reeds in a row with a wooden frame beneath the middle for 3 sheets. A Mechanical Press takes sugar cane directly. The Pulp Beater takes bamboo."
   },
   "minecraft:phantom_membrane": {
     "action": "hunt",
@@ -3310,7 +3310,7 @@
   },
   "minecraft:redstone_torch": {
     "recipe": "minecraft:redstone_torch",
-    "hint": "Set Cinnabar Dust on a stick to make a signal torch."
+    "hint": "Stack Cinnabar Dust, an iron nugget and a stick to make a signal torch."
   },
   "minecraft:sand": {
     "action": "dig",
@@ -3406,7 +3406,7 @@
   },
   "minecraft:stone_pressure_plate": {
     "recipe": "minecraft:stone_pressure_plate",
-    "hint": "Lay 2 fired stones side by side to make a Stone Pressure Plate."
+    "hint": "Lay 2 fired stones over a wooden peg and an iron nugget to make a Stone Pressure Plate."
   },
   "minecraft:string": {
     "action": "hunt",

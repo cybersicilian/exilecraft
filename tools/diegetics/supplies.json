@@ -933,7 +933,7 @@
   },
   "minecraft:ladder": {
     "recipe": "quark:building/crafting/ladders/oak_ladder",
-    "hint": "Put 1 oak plank in the centre with a column of 3 sticks on each side for 4 ladders."
+    "hint": "Set a column of 3 sticks on each side of an oak plank. Lash above and below the plank with cordage for 4 ladders."
   },
   "minecraft:lantern": {
     "recipe": "minecraft:lantern",
@@ -985,7 +985,7 @@
   },
   "supplementaries:rope": {
     "recipe": "supplementaries:rope",
-    "hint": "Set 3 flax in a column at the Sewing Table to make 3 ropes. Save a length each for your kelp line, oyster rope and pen float."
+    "hint": "Put plant cordage between 2 flax or 2 strings in a column for 3 ropes. Save a length each for your kelp line, oyster rope and pen float."
   },
   "tconstruct:arrow": {
     "action": "work",

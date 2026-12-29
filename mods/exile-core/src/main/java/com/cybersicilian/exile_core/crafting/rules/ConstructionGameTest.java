@@ -35,6 +35,46 @@ public final class ConstructionGameTest {
     }
 
     @GameTest(template = "empty")
+    public static void workshopProfiles(GameTestHelper h) {
+        var mods = ModList.get();
+        if (!mods.isLoaded("exile_tinkers") || !mods.isLoaded("exile_wilderness")
+                || !mods.isLoaded("createaddition") || !mods.isLoaded("create")) {
+            h.succeed();
+            return;
+        }
+        String iron = "minecraft:iron_ingot", rod = "createaddition:iron_rod", log = "minecraft:oak_log";
+        grid(h, "minecraft:bucket", 0, iron, "", iron, "", iron, "");
+        grid(h, "minecraft:bucket", 1, "", rod, "", iron, "", iron, "", iron, "");
+        grid(h, "minecraft:hopper", 0, iron, log, iron, iron, log, iron, "", iron, "");
+        grid(h, "minecraft:chest_minecart", 0, iron, "minecraft:chest", iron, iron, iron, iron);
+        String glass = "minecraft:glass", paper = "minecraft:paper", plank = "minecraft:oak_planks";
+        grid(h, "minecraft:glass_pane", 0, glass, glass, glass, glass, glass, glass);
+        grid(h, "minecraft:glass_pane", 16, glass, glass, glass, glass, glass, glass, "exile_tinkers:chisel", "", "");
+        grid(h, "minecraft:book", 0, paper, paper, paper, "minecraft:leather", "", "");
+        grid(h, "minecraft:oak_boat", 0, plank, "", plank, plank, plank, plank);
+        grid(h, "minecraft:oak_chest_boat", 0, plank, "minecraft:chest", plank, plank, plank, plank);
+        var manager = h.getLevel().getRecipeManager();
+        for (var holder : manager.getRecipesFor(RecipeType.STONECUTTING,
+                new SingleRecipeInput(item("minecraft:copper_ingot")), h.getLevel())) {
+            var out = holder.value().getResultItem(h.getLevel().registryAccess());
+            h.assertTrue(!out.is(item("create:copper_bars").getItem()) && !out.is(item("create:copper_ladder").getItem()),
+                    "unpowered shortcut " + holder.id());
+        }
+        for (String path : new String[]{"minecraft/bucket", "minecraft/rail", "minecraft/oak_boat",
+                "minecraft/glass_pane", "minecraft/book", "minecraft/oak_sign", "minecraft/white_carpet",
+                "minecraft/candle", "minecraft/flower_pot", "minecraft/composter", "minecraft/note_block",
+                "minecraft/lever", "minecraft/ladder", "create/crafting/kinetics/windmill_bearing"}) {
+            var recipe = manager.byKey(ResourceLocation.parse("exile_core:workshop/" + path)).orElseThrow().value();
+            var serializer = BuiltInRegistries.RECIPE_SERIALIZER.getKey(recipe.getSerializer());
+            h.assertTrue(ResourceLocation.parse("create:mechanical_crafting").equals(serializer), "wrong crafter " + path);
+            if (path.endsWith("windmill_bearing"))
+                h.assertTrue(recipe.getIngredients().stream().anyMatch(i -> i.test(item("exile_core:installation_sail_boss"))),
+                        "missing Sail Boss");
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
     public static void handAndPoweredProfiles(GameTestHelper h) {
         var mods = ModList.get();
         if (!mods.isLoaded("exile_tinkers") || !mods.isLoaded("exile_wilderness")) {

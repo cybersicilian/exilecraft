@@ -1,5 +1,39 @@
 # Design calls from the progression ledger
 
+## Workshop Fabrication (#3825)
+
+Work from the product and the material a recipe actually consumes. Apply the workshop rules
+after joinery and installation parts, while the recipe manager still has the provider's conditions,
+tag alternatives and result components. Keep the original ID at the bench. Create Mechanical
+Crafters get separate patterns under `exile_core:workshop/<namespace>/<path>`. A powered operation
+can save material, a fitting, tool wear or a whole assembly step. A passive sawmill or stonecutter
+cannot claim that saving. Preserve paid changes of colour, casing, cargo and orientation.
+
+| Family | Handwork | Powered Route |
+| --- | --- | --- |
+| Metal Goods | Draw rods for handles and links. Beat sheets for hopper walls and pots. | Fold a bucket from 3 ingots or form 16 bars from 6. |
+| Watercraft | Lash oars and a wooden frame to 5 matching planks. Load a finished hull. | Form a hull directly from the planks. |
+| Railways | Seat rails on sleepers. Fit a rod axle and nugget hubs to a sheeted cart. | Form the body and wheels from 5 ingots. |
+| Glazing | Score a batch with a chisel. Set window glass in clay. | Cut panes without tool wear and glaze windows with less framing. |
+| Rigging | Tie ladder rungs, peg scaffolds and splice rope. | Weave or assemble directly from the provider’s stock. |
+| Textiles | Bind carpet edges, hang banners and stretch paintings on frames. | Cut or mount a batch without separate ties. |
+| Stationery | Form paper on a screen, bind books and fit cases. | Press cane, beat pulp or bind pages directly into covers. |
+| Lighting | Wind wicks and build decorative cages around glazed lamps. | Stamp caps with fewer nuggets or cast a lantern around the torch. |
+| Tableware | Set fired bricks in clay, shape bottles and peg wooden bowls. | Form the batch without separate mould material. |
+| Signs | Peg posts and hanging mounts across wood and canvas sets. | Fix the board to its post or chains directly. |
+| Controls | Add a pivot to levers and a contact to pressure plates and signal torches. | Form contacts in place. |
+| Drives | Fit shafts, gears, belts, bearings, pulleys and wheels with pegs, ties or frames. | Saw shafts, deploy cogs and assemble drives without loose fittings. Retain the Sail Boss. |
+| Agriculture | Fasten baskets, brace troughs and frame composters. | Weave or fit the original batch directly. |
+| Instruments | String sound boxes, bind pipes and fit brass rods to metal instruments. | Assemble the original parts in a driven jig. |
+
+Keep the first shaft, crank, cog and wheel reachable without a press. The stone anvil and
+Bench Vise share the press and rolling mill's stock definitions. Check remelting against the
+cheapest route. Lanterns return 40 mB of iron, and an amethyst or gravitite jukebox cannot
+supply diamond. Keep a full glass block per bottle or washable window before cutting panes.
+
+Run `WorkshopRecipesTest` for the templates and `workshopProfiles` against the combined
+recipe manager to catch conditional recipes, generated wood sets and serializer changes.
+
 ## Known Markets (#3826)
 
 Trade already grows through buying, selling and haggling. Use its trained level for the reach of

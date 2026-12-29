@@ -51,6 +51,14 @@ abstract class RecipeManagerRulesMixin {
                     item -> BuiltInRegistries.ITEM.containsKey(ResourceLocation.parse(item)), mods.isLoaded("create"));
         }
         com.cybersicilian.exile_core.multiblock.installation.Installation.apply(kept);
+        // Fit after installation parts so the Sail Boss stays in both versions of the bearing.
+        if (mods.isLoaded("exile_tinkers") && mods.isLoaded("exile_wilderness") && mods.isLoaded("createaddition")) {
+            com.cybersicilian.exile_core.crafting.rules.WorkshopRecipes.apply(kept, ResourceLocation::parse,
+                    item -> {
+                        ResourceLocation id = ResourceLocation.tryParse(item);
+                        return id != null && BuiltInRegistries.ITEM.containsKey(id);
+                    }, mods.isLoaded("create"));
+        }
         return kept;
     }
 
