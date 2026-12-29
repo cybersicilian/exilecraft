@@ -1,0 +1,163 @@
+package com.cybersicilian.exile_core.skills;
+
+import com.cybersicilian.exile_core.character.Characters;
+import com.cybersicilian.exile_core.company.Fellows;
+import com.cybersicilian.exile_core.cue.Cue;
+import java.util.*;
+import net.minecraft.core.*;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.*;
+import net.minecraft.tags.*;
+import net.minecraft.world.Container;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.effect.*;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.animal.*;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.*;
+import net.minecraft.world.item.*;
+import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.*;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.living.*;
+import net.neoforged.neoforge.event.entity.player.*;
+import static com.cybersicilian.exile_core.skills.PerkAction.*;
+import com.cybersicilian.exile_core.alchemy.*;
+import com.cybersicilian.exile_core.food.larder.KegWork;
+import com.cybersicilian.exile_core.workshop.ApplianceBlockEntity;
+import com.cybersicilian.exile.rules.alchemy.BrewKind;
+
+public final class FieldLab {
+    private static AlchemistCauldronBlockEntity pot(PerkAction c) {
+        return c.edit() && c.l.getBlockEntity(c.b) instanceof AlchemistCauldronBlockEntity be?be:null;
+    }
+    private static boolean draught(PerkAction c) {
+        var brew=BrewItem.brew(c.h);
+        return brew!=null && brew.brewKind()==BrewKind.DRAUGHT && !brew.sludge() && !brew.effects().isEmpty();
+    }
+    /** A dry priming charge goes into the pan only on a wet pull. */
+    public static boolean dryPrime(ServerPlayer p) {
+        if(!marked(p.getOffhandItem(),"corned")) return false;
+        p.getOffhandItem().shrink(1); return true;
+    }
+    static void init() {
+        NeoForge.EVENT_BUS.addListener(FieldLab::puddle);
+        add("alchemy.taste_the_spoon", "a spoon or stick", "Taste the nearest node. Look for the gold dot in the pot.",
+                c -> c.hand(".*spoon|stick") && pot(c)!=null, c -> pot(c).chart(true));
+        add("alchemy.chalk_mark", "chalk or white dye", "Mark the current position in the pot.",
+                c -> c.hand(".*chalk|white_dye") && pot(c)!=null, c -> { if(!pot(c).chart(false)) return false; c.h.shrink(1); return true; });
+        add("alchemy.skim_the_scum", "a glass bottle", "Skim the weakest effect before bottling a blend.",
+                c -> c.h.is(Items.GLASS_BOTTLE) && pot(c)!=null, c -> pot(c).skim());
+        add("alchemy.decant", "a timed draught and off-hand glass bottle", "Split it into two half-duration doses.",
+                c -> draught(c) && c.o.is(Items.GLASS_BOTTLE), c -> split(c));
+        add("alchemy.spill", "a draught", "Pour a single-use puddle on the ground.",
+                c -> draught(c) && c.edit() && c.face==Direction.UP, c -> {
+            AreaEffectCloud pool=new AreaEffectCloud(c.l,c.b.getX()+.5,c.b.getY()+1,c.b.getZ()+.5);
+            pool.setWaitTime(0); pool.setDuration(400); pool.setRadius(.85f); pool.setParticle(ParticleTypes.SPLASH);
+            state(pool).put("puddle",c.h.copyWithCount(1).save(c.l.registryAccess()));
+            if(!c.l.addFreshEntity(pool)) return false;
+            return c.make(new ItemStack(Items.GLASS_BOTTLE));
+        });
+        add("chemistry.second_wash", "spent ash from a leaching tub", "Wash in a second tub.",
+                c -> c.edit() && c.at("leaching_tub") && marked(c.h,"ash") && !read(c.h,"ash").equals(c.b.toShortString()), c -> c.make(new ItemStack(Items.BONE_MEAL)));
+        add("chemistry.skim_the_dross", "a rod", "Skim a working hearth for slag.",
+                c -> c.edit() && c.hand("stick|.*rod") && c.at("roasting_hearth|cupel_hearth"), c -> prepare(c,"dross",false));
+        add("chemistry.seed_crystal", "an amethyst shard", "Seed a cooling tub after the halfway point.",
+                c -> c.edit() && c.at("leaching_tub") && c.h.is(Items.AMETHYST_SHARD), c -> prepare(c,"seed",true));
+        add("chemistry.banked_fire", "ash or charcoal", "Bank a running retort to finish the batch.",
+                c -> c.edit() && c.at("retort") && c.hand(".*ash|charcoal"), c -> prepare(c,"banked",true));
+        add("chemistry.reclaim_the_lead", "a spent cupel and off-hand water bucket", "Wash the cupel to reclaim lead.",
+                c -> marked(c.h,"cupel") && c.o.is(Items.WATER_BUCKET), c -> {
+            ItemStack lead=item("create_dd:lead_nugget","immersiveengineering:nugget_lead","exile_core:lead_wire");
+            if(lead.isEmpty()) return false;
+            c.o.shrink(1); give(c.p,new ItemStack(Items.BUCKET)); return c.make(lead);
+        });
+        add("chemistry.slow_match", "string and off-hand saltpetre", "Make a slow match. Use the match to light a fire.",
+                c -> c.h.is(Items.STRING) && c.off(".*(nitre|niter|saltpeter|saltpetre).*"), c -> {
+            c.o.shrink(1); var match=named(Items.FLINT_AND_STEEL,"Slow match"); match.setDamageValue(match.getMaxDamage()-8);
+            return c.make(match);
+        });
+        add("chemistry.coloured_flame", "metal salt or metal nugget", "Colour the fire for a minute.",
+                c -> c.hand(".*(salt|nugget).*") && c.at(".*fire") && c.edit(), c -> {
+            String metal=name(c.h); c.h.shrink(1);
+            c.data.putInt("flame",metal.contains("copper")?0x14ffbb:metal.contains("iron")?0xff7022:0xfad436);
+            c.data.putLong("fire",c.b.asLong()); return c.buff("colour",1200);
+        });
+        add("chemistry.corned_powder", "gunpowder and off-hand sieve or mesh", "Press wet powder through the mesh.",
+                c -> c.h.is(Items.GUNPOWDER) && !marked(c.h,"corned") && c.off(".*(sieve|mesh|net|bars)") && c.p.isInWater(), c -> {
+            ItemStack grains=c.h.copyWithCount(1); sign(grains,"Corned powder");
+            mark(grains,"corned","1"); return c.make(grains);
+        });
+        add("fermentation.sniff_the_bung", "a working keg", "Smell the batch to read days remaining.",
+                c -> c.block && KegWork.remaining(c.l,c.b)>0, c -> c.say(String.format(Locale.ROOT,"%.2f d",KegWork.remaining(c.l,c.b)/24000.0)));
+        add("fermentation.top_up", "matching fresh must", "Top up the running keg.",
+                c -> c.edit() && !c.h.isEmpty() && KegWork.remaining(c.l,c.b)>0, c -> KegWork.topUp(c.l,c.b,c.h,c.p));
+        ServerPerkTicks.add(e->{
+            ServerPlayer p=(ServerPlayer)e.getEntity();
+            if(p.tickCount%8!=0 || !active(p,"colour")) return;
+            BlockPos pos=BlockPos.of(state(p).getLong("fire"));
+            if(!p.blockPosition().closerThan(pos,32) || !name(p.level().getBlockState(pos)).endsWith("fire")) return;
+            var color=net.minecraft.world.phys.Vec3.fromRGB24(state(p).getInt("flame")).toVector3f();
+            Cue.motes(p.serverLevel(),pos.getCenter().add(0,.45,0),new net.minecraft.core.particles.DustParticleOptions(color,1.4f),9,.2);
+        });
+    }
+
+    static ItemStack item(String... ids) {
+        for(String id:ids) {
+            var i=BuiltInRegistries.ITEM.getOptional(net.minecraft.resources.ResourceLocation.parse(id));
+            if(i.isPresent()) return new ItemStack(i.get());
+        }
+        return ItemStack.EMPTY;
+    }
+    static boolean split(PerkAction c) {
+        var brew=BrewItem.brew(c.h);
+        if(brew.finishes().contains("decanted")) return false;
+        for(var e:brew.effects()) {
+            var spec=AlchemyTables.effect(e.id());
+            if(spec==null || spec.instant()!=null || spec.seconds()<=0 || spec.heal()>0 || spec.mana()>0) return false;
+        }
+        var fs=new ArrayList<>(brew.finishes());
+        fs.add("decanted");
+        var dose=c.h.copyWithCount(1);
+        dose.set(AlchemyRegistry.BREW.get(),new AlchemyComponents.Brew(brew.kind(),brew.map(),brew.effects(),false,
+                brew.masterwork(),fs,0,0,brew.seed(),brew.lasting(),brew.keepsStrength()));
+        c.o.shrink(1); c.h.shrink(1); give(c.p,dose.copy()); give(c.p,dose); return true;
+    }
+    static void puddle(net.neoforged.neoforge.event.tick.EntityTickEvent.Post e) {
+        if(!(e.getEntity() instanceof AreaEffectCloud i) || !(i.level() instanceof ServerLevel level) || i.tickCount%4!=0
+                || !i.getPersistentData().getCompound("exile_actions").contains("puddle")) return;
+        var brew=BrewItem.brew(ItemStack.parseOptional(level.registryAccess(),state(i).getCompound("puddle")));
+        if(brew==null || i.tickCount>400) { i.discard(); return; }
+        Cue.motes(level,i.position(),ParticleTypes.SPLASH,5,.45);
+        for(var t:near(i,LivingEntity.class,.85)) { i.discard(); AlchemyEffects.apply(t,brew,true); break; }
+    }
+    static boolean prepare(PerkAction c,String key,boolean consume) {
+        if(!(c.l.getBlockEntity(c.b) instanceof ApplianceBlockEntity be) || be.batch()==null || be.batch().carrying()
+                || be.getPersistentData().getBoolean("exile_"+key) || key.equals("seed") && be.batch().progress()<.5) return false;
+        be.getPersistentData().putBoolean("exile_"+key,true); be.setChanged();
+        if(consume) c.h.shrink(1);
+        return true;
+    }
+    public static void finish(ApplianceBlockEntity be,List<ItemStack> made) {
+        var data=be.getPersistentData();
+        if(data.getBoolean("exile_seed")) made.add(new ItemStack(Items.AMETHYST_SHARD,2));
+        if(data.getBoolean("exile_dross")) made.add(named(Items.FLINT,"Slag"));
+        data.remove("exile_seed"); data.remove("exile_dross"); data.remove("exile_banked");
+        String type=name(be.getBlockState());
+        if(!(be.getLevel() instanceof ServerLevel level) || !type.matches("leaching_tub|cupel_hearth")) return;
+        boolean wash=type.equals("leaching_tub");
+        for(ServerPlayer p:level.players()) if(p.blockPosition().closerThan(be.getBlockPos(),6) && has(p,wash?"chemistry.second_wash":"chemistry.reclaim_the_lead")) {
+            var residue=named(wash?Items.GRAY_DYE:Items.BRICK,wash?"Spent ash":"Spent cupel");
+            mark(residue,wash?"ash":"cupel",be.getBlockPos().toShortString()); made.add(residue); break;
+        }
+    }
+}

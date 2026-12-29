@@ -121,16 +121,16 @@
           "name": "Bee Line",
           "text": "watch a bee leave a flower and its flight home shows to you, all the way to its hive",
           "level": 5,
-          "needs": "",
-          "how": "Look at a bee that has just fed on a flower."
+          "needs": "a bee",
+          "how": "Alt + Use · Watch its route home."
         },
         {
           "id": "bait_hive",
           "name": "Bait Hive",
           "text": "rub an empty hive with wax and set it out, and a wild swarm moves into it in spring",
           "level": 10,
-          "needs": "an empty hive and wax",
-          "how": "Use wax on an empty hive you have placed."
+          "needs": "honeycomb and empty hive",
+          "how": "Alt + Use · Prepare a bait hive for spring."
         },
         {
           "id": "smoker",
@@ -192,7 +192,7 @@
           "text": "notch the ear of your stock: a notched animal shows its line and its owner to anyone who looks",
           "level": 10,
           "needs": "shears",
-          "how": "Crouch and use shears on your own animal."
+          "how": "Alt + Use · Notch stock with your name and its line."
         },
         {
           "id": "pedigree",

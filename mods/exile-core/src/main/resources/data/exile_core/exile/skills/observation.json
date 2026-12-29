@@ -45,7 +45,7 @@
           "text": "look twice at a thing and the panel says what is odd about it",
           "level": 5,
           "needs": "",
-          "how": "Look away from a thing and back within a second."
+          "how": "Alt + Use · Inspect the same creature twice."
         },
         {
           "id": "count_heads",
@@ -53,7 +53,7 @@
           "text": "look over a crowd and the panel says how many",
           "level": 10,
           "needs": "",
-          "how": "Look at a group of creatures."
+          "how": "Alt + Use · Count everyone in sight."
         },
         {
           "id": "field_notes",

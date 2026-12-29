@@ -49,7 +49,7 @@
           "text": "glance behind you without turning",
           "level": 5,
           "needs": "",
-          "how": "Tap the look-back key."
+          "how": "Hold Alt + Pick Block to look back."
         },
         {
           "id": "one_eye_open",

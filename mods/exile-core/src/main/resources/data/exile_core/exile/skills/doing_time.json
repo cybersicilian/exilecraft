@@ -54,16 +54,16 @@
           "name": "Tally Marks",
           "text": "scratch the days on a cell wall and you know when you will be out",
           "level": 5,
-          "needs": "",
-          "how": "Use an empty hand on your cell wall."
+          "needs": "a cell wall",
+          "how": "Alt + Use · Count the time remaining."
         },
         {
           "id": "tin_cup",
           "name": "Tin Cup",
           "text": "rattle a cup on the bars and the jailer comes",
           "level": 10,
-          "needs": "a cup",
-          "how": "Use a cup on the cell bars."
+          "needs": "a bowl or cup",
+          "how": "Alt + Use · Rattle the bars."
         },
         {
           "id": "commissary",

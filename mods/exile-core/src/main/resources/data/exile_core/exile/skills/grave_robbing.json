@@ -51,16 +51,16 @@
           "name": "Read the Stone",
           "text": "a headstone tells you how rich its grave was dug",
           "level": 5,
-          "needs": "",
-          "how": "Look at a headstone."
+          "needs": "a headstone or grave",
+          "how": "Alt + Use · Read the grave goods."
         },
         {
           "id": "sound_the_lid",
           "name": "Sound the Lid",
           "text": "tap a coffin and hear whether it is empty",
           "level": 10,
-          "needs": "",
-          "how": "Use an empty hand on a coffin."
+          "needs": "a coffin or chest",
+          "how": "Alt + Use · Listen for contents."
         },
         {
           "id": "quiet_spade",

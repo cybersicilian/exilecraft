@@ -51,16 +51,16 @@
           "name": "All Clear",
           "text": "light a fire when a camp is clear and groupmates see where to come",
           "level": 5,
-          "needs": "a fire",
-          "how": "Light a fire in a cleared camp."
+          "needs": "a clear campfire",
+          "how": "Alt + Use · Signal that camp is clear."
         },
         {
           "id": "kick_in",
           "name": "Kick In",
           "text": "kick a camp's gate or door open instead of breaking it",
           "level": 10,
-          "needs": "",
-          "how": "Sprint into a camp's door or gate."
+          "needs": "a door or gate in a camp",
+          "how": "Alt + Use · Kick open an unlocked entrance."
         },
         {
           "id": "grab_and_go",

@@ -47,7 +47,7 @@
           "text": "an arrow you stick in the ground shows how far it stands from you whenever you draw",
           "level": 5,
           "needs": "an arrow",
-          "how": "Crouch and use an arrow on the ground to plant it; draw a bow and its distance shows above it."
+          "how": "Alt + Use · Plant the range stake and draw your bow."
         },
         {
           "id": "quiet_loose",
@@ -116,8 +116,8 @@
           "name": "Pull Arrows",
           "text": "pull your arrows back out of what you have killed, every one at once",
           "level": 10,
-          "needs": "",
-          "how": "Use an empty hand on a creature your arrows killed, or on one of your arrows stuck in a block."
+          "needs": "empty hand",
+          "how": "Alt + Use · Gather your spent arrows here."
         },
         {
           "id": "quick_draw",
@@ -170,16 +170,16 @@
           "name": "Whistler",
           "text": "an arrow with a reed tied on shrieks as it flies, and every hostile that hears it goes to where it lands",
           "level": 5,
-          "needs": "an arrow and a reed",
-          "how": "Craft a reed onto an arrow, then loose it."
+          "needs": "arrow and off-hand sugar cane",
+          "how": "Alt + Use · Tie a reed to one arrow."
         },
         {
           "id": "line_arrow",
           "name": "Line Arrow",
           "text": "an arrow tied to string trails a line, and pulling it drags back the item or small creature it struck",
           "level": 10,
-          "needs": "an arrow and string",
-          "how": "Craft string onto an arrow; after it strikes, use the bow again to haul the line in."
+          "needs": "arrow and off-hand string, then bow",
+          "how": "Alt + Use · Tie the arrow or pull a struck creature or item."
         },
         {
           "id": "snare_arrows",

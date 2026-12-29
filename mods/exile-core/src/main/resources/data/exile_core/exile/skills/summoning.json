@@ -55,16 +55,16 @@
           "name": "Roll Call",
           "text": "clap, and each of your constructs answers: for a moment you see where every one stands, through walls",
           "level": 5,
-          "needs": "",
-          "how": "Crouch and use both empty hands."
+          "needs": "both hands empty",
+          "how": "Alt + Use · Clap to locate your nearby constructs."
         },
         {
           "id": "heel",
           "name": "Heel",
           "text": "a construct told to heel walks in your own footsteps, through your doors and over your bridges",
           "level": 10,
-          "needs": "",
-          "how": "Crouch and use an empty hand on a construct."
+          "needs": "your construct",
+          "how": "Alt + Use · Toggle following your footsteps."
         },
         {
           "id": "whistle",
@@ -117,16 +117,16 @@
           "name": "Wind the Key",
           "text": "wind a construct by hand to give it more time before it runs down",
           "level": 5,
-          "needs": "",
-          "how": "Hold use on your construct with an empty hand."
+          "needs": "your construct, empty hand",
+          "how": "Alt + Use · Wind it for another minute or mend a permanent unit."
         },
         {
           "id": "on_loan",
           "name": "On Loan",
           "text": "hand a construct to an ally and it takes their orders for one fight, then comes back to you",
           "level": 10,
-          "needs": "an ally beside you",
-          "how": "Crouch and use an ally while your construct is at your side."
+          "needs": "an ally beside your construct",
+          "how": "Alt + Use · Lend the closest unit for one fight."
         },
         {
           "id": "rewind",
@@ -179,16 +179,16 @@
           "name": "Face About",
           "text": "turn a placed sentry to face where you look without picking it up",
           "level": 5,
-          "needs": "",
-          "how": "Crouch and use an empty hand on the sentry."
+          "needs": "empty hand on a sentry",
+          "how": "Alt + Use · Point it in the direction you face."
         },
         {
           "id": "hold_fire",
           "name": "Hold Fire",
           "text": "tap a sentry and it holds its fire until you tap it again",
           "level": 10,
-          "needs": "",
-          "how": "Use an empty hand on the sentry."
+          "needs": "empty hand on a sentry",
+          "how": "Alt + Use · Toggle hold fire."
         },
         {
           "id": "pack_up",

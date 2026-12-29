@@ -74,8 +74,8 @@
           "name": "Swap Doubles",
           "text": "offer a spare to another collector for one you lack",
           "level": 10,
-          "needs": "a spare item",
-          "how": "Use a spare on another player."
+          "needs": "a duplicate and a fellow collector",
+          "how": "Alt + Use · Exchange held duplicates when both agree."
         },
         {
           "id": "eye_for_it",
@@ -90,8 +90,8 @@
           "name": "Shelf Space",
           "text": "set an item on any flat block as a display",
           "level": 25,
-          "needs": "any item",
-          "how": "Crouch and use an item on the top of a block."
+          "needs": "an item, an off-hand item frame and a flat surface",
+          "how": "Alt + Use · Place one item in a display frame."
         },
         {
           "id": "clear_the_shelves",
@@ -106,8 +106,8 @@
           "name": "Missing Piece",
           "text": "the Ledger shows which piece of a set you still lack, and where its kind is found",
           "level": 65,
-          "needs": "",
-          "how": "Open a set in the Ledger."
+          "needs": "one piece of a tagged set",
+          "how": "Alt + Use · Find a missing piece and its source."
         },
         {
           "id": "handle_with_care",

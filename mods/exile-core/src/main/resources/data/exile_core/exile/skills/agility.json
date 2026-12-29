@@ -152,8 +152,8 @@
           "name": "Chalk Up",
           "text": "chalk your hands and wet or icy stone no longer shakes you off",
           "level": 10,
-          "needs": "chalk",
-          "how": "Use chalk on yourself before a climb; rain or a swim washes it off."
+          "needs": "chalk or white dye",
+          "how": "Alt + Use · Chalk your grip before climbing."
         },
         {
           "id": "rope_climb",

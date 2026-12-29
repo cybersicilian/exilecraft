@@ -55,7 +55,7 @@
           "text": "pack clay into a channel's bank and it stops seeping into the ground beside it",
           "level": 10,
           "needs": "clay",
-          "how": "Use clay on the bank of a channel."
+          "how": "Alt + Use · Line a water channel bank."
         },
         {
           "id": "cut_a_ditch",

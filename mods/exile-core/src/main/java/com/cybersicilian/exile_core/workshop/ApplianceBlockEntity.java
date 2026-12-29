@@ -205,6 +205,7 @@ public final class ApplianceBlockEntity extends BlockEntity implements Tell, Mov
         if (be.batch.ticksLeft() % 20 == 0) {
             sl.sendParticles(be.look().working(), pos.getX() + 0.5, pos.getY() + 0.9, pos.getZ() + 0.5, 2, 0.15, 0.05, 0.15, 0.01);
         }
+        if (be.getPersistentData().getBoolean("exile_banked")) be.batch.stroke(.04);
         if (!be.batch.tick()) {
             if (be.batch.ticksLeft() % 20 == 0) {
                 be.showWork();
@@ -215,7 +216,8 @@ public final class ApplianceBlockEntity extends BlockEntity implements Tell, Mov
         Batch b = be.batch;
         be.batch = null;
         be.working = ItemStack.EMPTY;
-        List<ItemStack> made = b.finish(sl);
+        List<ItemStack> made = new ArrayList<>(b.finish(sl));
+        com.cybersicilian.exile_core.skills.FieldLab.finish(be, made);
         Cue.made(sl, pos, made);   // what the batch made pops up over the appliance
         for (ItemStack product : made) {
             // an electric appliance's gases pour into a tank beside it, the buckets coming back empty (#2294)

@@ -60,8 +60,8 @@
           "name": "Flag It",
           "text": "stick a red flag by a charge and allies see it through walls",
           "level": 10,
-          "needs": "a red flag",
-          "how": "Place a flag beside a charge."
+          "needs": "red banner",
+          "how": "Alt + Use · Flag the charge for your party."
         },
         {
           "id": "hit_the_deck",

@@ -46,16 +46,16 @@
           "name": "Wedge the Clay",
           "text": "knead clay on a board to drive the air out, and it never bursts in the kiln",
           "level": 5,
-          "needs": "clay and a board",
-          "how": "Use clay on a cutting board or table."
+          "needs": "three clay balls on a board",
+          "how": "Alt + Use · Wedge the clay into a kiln-ready blank."
         },
         {
           "id": "slip",
           "name": "Slip",
           "text": "join two unfired pots with slip into one shape",
           "level": 10,
-          "needs": "two unfired pots and a bowl of slip",
-          "how": "Use slip on an unfired pot while holding another."
+          "needs": "an unfired flowerpot in each hand",
+          "how": "Alt + Use · Join both with slip."
         },
         {
           "id": "one_pull",

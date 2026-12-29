@@ -58,8 +58,8 @@
           "name": "Mirror Check",
           "text": "look in a mirror or still water to see how well your disguise sits",
           "level": 5,
-          "needs": "",
-          "how": "Look at a mirror or still water while disguised."
+          "needs": "water or mirror",
+          "how": "Alt + Use · Check the current disguise."
         },
         {
           "id": "walk_the_walk",

@@ -45,16 +45,16 @@
           "name": "Group Hug",
           "text": "hug two friends at once",
           "level": 5,
-          "needs": "",
-          "how": "Hug with two friends within reach."
+          "needs": "two friends",
+          "how": "Alt + Use · Embrace two nearby party members."
         },
         {
           "id": "open_arms",
           "name": "Open Arms",
           "text": "hold your arms out and a friend can run into the hug",
           "level": 10,
-          "needs": "",
-          "how": "Hold the hug key."
+          "needs": "empty arms",
+          "how": "Alt + Use · Invite a running friend to hug."
         },
         {
           "id": "bear_hug",

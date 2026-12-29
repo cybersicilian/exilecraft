@@ -73,6 +73,7 @@ final class CauldronFog {
     static CompoundTag wrap(AlchemistCauldronBlockEntity be, Viewer viewer) {
         CompoundTag tag = new CompoundTag();
         tag.put("view", view(be, viewer));
+        tag.put("chalk", be.chalk().copy());
         return tag;
     }
 

@@ -44,7 +44,7 @@ public final class LichSouls {
 
     public static int souls(Player p) { return p.getPersistentData().getInt(SOULS); }
 
-    private static void set(ServerPlayer p, int n) { p.getPersistentData().putInt(SOULS, Math.max(0, Math.min(MOST, n))); }
+    static void set(ServerPlayer p, int n) { p.getPersistentData().putInt(SOULS, Math.max(0, Math.min(MOST, n))); }
 
     private static void onKill(LivingDeathEvent e) {
         if (!(e.getSource().getEntity() instanceof ServerPlayer p) || e.getEntity() == p || Servants.isServant(e.getEntity())

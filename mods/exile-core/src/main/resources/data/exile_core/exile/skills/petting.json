@@ -46,16 +46,16 @@
           "name": "Offer a Hand",
           "text": "let an animal sniff your hand and it will not shy from you",
           "level": 5,
-          "needs": "",
-          "how": "Hold out an empty hand near a wild animal."
+          "needs": "an empty hand",
+          "how": "Alt + Use · Let the animal sniff your hand."
         },
         {
           "id": "belly_rub",
           "name": "Belly Rub",
           "text": "a tamed animal rolls over and stays put",
           "level": 10,
-          "needs": "",
-          "how": "Crouch and pet a tamed animal."
+          "needs": "a tamed pet",
+          "how": "Alt + Use · Rub its belly and have it stay."
         },
         {
           "id": "scritches",

@@ -109,9 +109,22 @@ public final class Payroll {
         }
         if (paying || s.newMiss()) b.data.setDirty();
         return switch (s.outcome()) {
-            case PAID -> Pay.PAID;
+            case PAID -> {
+                var be = level.getBlockEntity(station);
+                boolean held = be != null && be.getPersistentData().hasUUID("exile_hold")
+                        && job.employer.equals(be.getPersistentData().getUUID("exile_hold"));
+                yield held ? Pay.UNPAID : Pay.PAID;
+            }
             case UNPAID -> {
-                if (s.newMiss() || level.getGameTime() % REMIND_EVERY < 20) remind(level, station, person);
+                if (s.newMiss() || level.getGameTime() % REMIND_EVERY < 20) {
+                    remind(level, station, person);
+                    var employer = Characters.awake(level.getServer(), job.employer);
+                    if (employer != null && employer.level() == level && person instanceof net.minecraft.world.entity.Mob worker
+                            && com.cybersicilian.exile_core.skills.ExileSkills.has(employer, "middle_management.open_door")) {
+                        worker.getNavigation().moveTo(employer, 1.15);
+                        Cue.show(employer, station, new ItemStack(net.minecraft.world.item.Items.GOLD_NUGGET), (int)Math.min(999, wage));
+                    }
+                }
                 yield Pay.UNPAID;
             }
             case QUIT -> {

@@ -59,8 +59,8 @@
           "name": "Feint",
           "text": "start a dodge one way and a foe already swinging swings that way",
           "level": 10,
-          "needs": "",
-          "how": "Tap a dodge direction and at once the other."
+          "needs": "a foe winding up",
+          "how": "Alt + Use · Step aside and send the swing past you."
         },
         {
           "id": "taunt",

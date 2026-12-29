@@ -46,16 +46,16 @@
           "name": "Weed Mat",
           "text": "lay old sacking round a plant and no weeds come up beside it",
           "level": 5,
-          "needs": "sacking or cloth",
-          "how": "Use cloth on the soil by a plant."
+          "needs": "sacking or wool",
+          "how": "Alt + Use · Suppress weeds at a plant."
         },
         {
           "id": "stake",
           "name": "Stake",
           "text": "tie a tall flower to a stick and neither wind nor feet can flatten it",
           "level": 10,
-          "needs": "a stick and string",
-          "how": "Use a stick on a tall flower."
+          "needs": "stick",
+          "how": "Alt + Use · Stake a flower upright."
         },
         {
           "id": "deadhead",

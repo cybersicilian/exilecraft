@@ -84,16 +84,16 @@
           "name": "Wave",
           "text": "wave at someone and they wave back, and know your face next time",
           "level": 5,
-          "needs": "",
-          "how": "Use the wave key while looking at a person."
+          "needs": "a townsperson",
+          "how": "Alt + Use · Wave and introduce yourself."
         },
         {
           "id": "introduce",
           "name": "Introduce",
           "text": "bring two people face to face and they know each other's names from then on",
           "level": 10,
-          "needs": "",
-          "how": "Stand between two people and wave at each."
+          "needs": "two townsfolk",
+          "how": "Alt + Use · Introduce the two neighbours."
         },
         {
           "id": "catch",
@@ -108,8 +108,8 @@
           "name": "Vouch",
           "text": "stand beside a friend when they meet a stranger, and the stranger takes them as they take you",
           "level": 25,
-          "needs": "",
-          "how": "Stand within two blocks of a friend who greets a townsperson."
+          "needs": "an ally and a resident",
+          "how": "Alt + Use · Vouch for a friend."
         },
         {
           "id": "make_peace",
@@ -124,8 +124,8 @@
           "name": "Buy a Round",
           "text": "buy a round and everyone in the tavern hears one piece of your news",
           "level": 65,
-          "needs": "coin",
-          "how": "Pay the tavern keeper for a round."
+          "needs": "a tavern",
+          "how": "Alt + Use · Share news over a round."
         },
         {
           "id": "ceasefire",

@@ -61,8 +61,8 @@
           "name": "Duck In",
           "text": "duck into a barrel, a haystack or tall grass",
           "level": 5,
-          "needs": "",
-          "how": "Crouch into a haystack or tall grass, or use a barrel."
+          "needs": "hay, tall grass or a barrel",
+          "how": "Alt + Use · Duck into cover."
         },
         {
           "id": "slam_the_door",

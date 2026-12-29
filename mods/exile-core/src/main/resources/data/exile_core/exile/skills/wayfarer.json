@@ -89,8 +89,8 @@
           "name": "Milestone",
           "text": "scratch a mark on a stone you pass, and it tells the next traveller how far the last town lies",
           "level": 5,
-          "needs": "",
-          "how": "Crouch and use an empty hand on a stone block beside a road."
+          "needs": "flint or a chisel",
+          "how": "Alt + Use · Mark the distance from the last town."
         },
         {
           "id": "beaten_path",
@@ -114,7 +114,7 @@
           "text": "sing as you travel and beasts of burden keep pace with you",
           "level": 25,
           "needs": "",
-          "how": "Hold the song key while you walk with pack animals."
+          "how": "Alt + Use · Sing to keep pack animals moving."
         },
         {
           "id": "safe_passage",
@@ -130,7 +130,7 @@
           "text": "drop your pack to run, and it stays marked on your map until you come back for it",
           "level": 65,
           "needs": "a worn pack",
-          "how": "Crouch and use the pack key."
+          "how": "Drop your pack to mark its position on your map."
         },
         {
           "id": "fellow_travellers",

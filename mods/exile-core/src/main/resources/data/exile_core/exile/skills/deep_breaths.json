@@ -45,8 +45,8 @@
           "name": "Test the Air",
           "text": "hold a candle out ahead to see if the air there is bad",
           "level": 5,
-          "needs": "a lit candle",
-          "how": "Hold a lit candle in a tunnel."
+          "needs": "a candle",
+          "how": "Alt + Use · Test the air ahead."
         },
         {
           "id": "cough_it_up",
@@ -54,7 +54,7 @@
           "text": "cough hard and your throat is clear of dust at once",
           "level": 10,
           "needs": "",
-          "how": "Crouch twice in dusty air."
+          "how": "Alt + Use · Cough to clear inhaled dust."
         },
         {
           "id": "wet_rag",

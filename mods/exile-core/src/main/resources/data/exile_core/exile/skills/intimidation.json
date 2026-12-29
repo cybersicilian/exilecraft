@@ -51,8 +51,8 @@
           "name": "Loom",
           "text": "stand over a seated townsperson and they stop talking to anyone else",
           "level": 5,
-          "needs": "",
-          "how": "Stand beside someone seated."
+          "needs": "a seated resident",
+          "how": "Alt + Use · Command their attention."
         },
         {
           "id": "break_something",

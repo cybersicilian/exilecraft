@@ -53,16 +53,16 @@
           "name": "Sparkler",
           "text": "a hand sparkler lights your way and writes in the air",
           "level": 5,
-          "needs": "a sparkler",
-          "how": "Hold a lit sparkler and swing it."
+          "needs": "a torch and off-hand gunpowder",
+          "how": "Alt + Use · Light a sparkler for 30 seconds. Swing to draw."
         },
         {
           "id": "smoke_pot",
           "name": "Smoke Pot",
           "text": "a pot of coloured smoke marks a spot by day",
           "level": 10,
-          "needs": "a pot, powder and dye",
-          "how": "Place and light a smoke pot."
+          "needs": "a flower pot, off-hand dye and gunpowder",
+          "how": "Alt + Use · Set a coloured smoke beacon for a minute."
         },
         {
           "id": "crowd_pleaser",

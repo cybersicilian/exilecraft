@@ -101,8 +101,8 @@
           "name": "Make Do",
           "text": "use a stick, a bone or a stone in place of a missing tool, once",
           "level": 5,
-          "needs": "a stick, bone or stone",
-          "how": "Use it where a recipe or a job wants a tool you lack."
+          "needs": "a stick, bone or flint",
+          "how": "Alt + Use · Spend it to make one tool stroke."
         },
         {
           "id": "sleep_rough",
@@ -141,8 +141,8 @@
           "name": "Last Match",
           "text": "your last piece of tinder always lights",
           "level": 65,
-          "needs": "one tinder left",
-          "how": "Strike a spark with your last tinder."
+          "needs": "a single stick, straw or tinder",
+          "how": "Use your last stick or tinder on an unlit campfire."
         },
         {
           "id": "left_for_dead",

@@ -46,16 +46,16 @@
           "name": "Label",
           "text": "write a card for a display, and visitors read where the piece came from",
           "level": 5,
-          "needs": "paper",
-          "how": "Use paper on a display."
+          "needs": "paper and a display",
+          "how": "Alt + Use · Label the piece with its origin."
         },
         {
           "id": "dust",
           "name": "Dust",
           "text": "wipe a display clean and its piece shows its true colours again",
           "level": 10,
-          "needs": "a cloth",
-          "how": "Use a cloth on a dusty display."
+          "needs": "a cloth or brush",
+          "how": "Alt + Use · Dust the display."
         },
         {
           "id": "pinned",

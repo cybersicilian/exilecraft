@@ -53,8 +53,8 @@
           "name": "Hand Signs",
           "text": "sign to allies underwater and they see what you mean",
           "level": 10,
-          "needs": "",
-          "how": "Use the ping key underwater."
+          "needs": "underwater",
+          "how": "Alt + Use · Signal the direction you are looking."
         },
         {
           "id": "equalise",

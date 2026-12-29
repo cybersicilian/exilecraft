@@ -86,6 +86,7 @@ public final class Graves {
 
     /** The grave's dead wake: after {@code p}, or beside them (Restless Help at night), or not at all (Hush Now). */
     public static @Nullable Mob wake(ServerPlayer p, ServerLevel level, BlockPos pos) {
+        if (com.cybersicilian.exile_core.skills.FieldMarks.markedAt(level,pos,"flowers")) return null;
         boolean helps = LocalSky.isNightAt(level, pos) && ExileSkills.has(p, RESTLESS_HELP);
         if (!helps && level(p) >= HUSH_NOW) return null;
         Mob dead = rise(level, pos);

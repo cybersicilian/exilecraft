@@ -95,8 +95,8 @@
           "name": "Swap Out",
           "text": "use a block on one already set in your home and the two change places, the old one going to your pack",
           "level": 25,
-          "needs": "a block in your hand, inside your home",
-          "how": "Crouch and use a block on a block already set in your home."
+          "needs": "a building block in your home",
+          "how": "Alt + Use · Swap ordinary solid blocks."
         },
         {
           "id": "taken_down_whole",

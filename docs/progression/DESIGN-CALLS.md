@@ -1,5 +1,14 @@
 # Design calls from the progression ledger
 
+## Perk controls and verification (2026-12-28, #3461)
+
+Use **Alt + Use** with the specified hands and target. One shared menu keeps ordinary Use available even when several perks work on the same block. A selection expires after a minute. The server checks the held stacks, dimension, target, ownership and action conditions again. Camera perks use **Alt + Pick Block**. A drawn bow uses the wheel to choose a shaft.
+
+- `skills/PerkAction` owns targeting and the request and choice payloads. The `Field*` groups register actions and event hooks. Commons supplies town services. Legends supplies the tithe and toll hooks.
+- Keep the registered instructions and `tools/skills/perk_guides.json` together. Apply the guides with `tools/skills/perk_guides.py`. Refresh the tally with `tools/skills/check_perks.py --write`. Static coverage counts references. Record play verification separately.
+- The pack represents whole kills as bundled drops, a sentry order as a change to its existing settings, a collector visit as an unpaid court tithe and a planted spear as a lead post that returns the spear when broken. Corned powder held off hand saves a wet flintlock pull that would misfire.
+- On the next approved combined build run the `perk_verbs` batch, including `PerkActionsGameTest`. Check the menu on a dedicated server, hand changes before selection, locked containers, a death and respawn with a cache, logout and reload with a placed mark, and character changes. Check both ends of lending a construct, a keepsake death, party map pins and an unopened gift.
+
 ## Extraction and refining (2026-12-28, #3763)
 
 Act 7 operators can tune the Deep Bore with six retained samples. The original

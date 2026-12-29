@@ -46,16 +46,16 @@
           "name": "Lay Out",
           "text": "close a fallen friend's eyes and their things stay with the body until they return",
           "level": 5,
-          "needs": "",
-          "how": "Use an empty hand on a friend's body."
+          "needs": "empty hand near a fallen party member",
+          "how": "Alt + Use · Keep their drops together for their return."
         },
         {
           "id": "flowers",
           "name": "Flowers",
           "text": "lay flowers on a grave and nothing rises from it",
           "level": 10,
-          "needs": "flowers",
-          "how": "Use a flower on a grave."
+          "needs": "a flower",
+          "how": "Alt + Use · Protect the grave."
         },
         {
           "id": "headstone",

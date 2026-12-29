@@ -59,8 +59,8 @@
           "name": "Rake",
           "text": "rake a plain wooden lock open in one pass, and loudly",
           "level": 10,
-          "needs": "a pick",
-          "how": "Crouch and use a pick on a plain wooden lock."
+          "needs": "lockpick on a wooden door",
+          "how": "Alt + Use · Rake the simplest town lock in one loud pass."
         },
         {
           "id": "quiet_pick",

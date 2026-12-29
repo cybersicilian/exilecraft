@@ -65,7 +65,7 @@
           "text": "lay straw or leaves over planted soil and it holds its water through a dry spell",
           "level": 10,
           "needs": "straw or leaves",
-          "how": "Use straw or leaves on planted farmland."
+          "how": "Alt + Use · Mulch farmland."
         },
         {
           "id": "companion_planting",
@@ -118,16 +118,16 @@
           "name": "Line Tag",
           "text": "tie a tag on a plant to name its line, and the seeds it gives carry that name",
           "level": 5,
-          "needs": "a name tag or paper and string",
-          "how": "Use a tag on a growing crop."
+          "needs": "a named tag",
+          "how": "Alt + Use · Label a crop and its seed drops."
         },
         {
           "id": "sprout_test",
           "name": "Sprout Test",
           "text": "wet a seed on cloth and watch it sprout to read its traits before you plant the rest",
           "level": 10,
-          "needs": "a seed, cloth and water",
-          "how": "Use a seed on wet cloth and come back in a minute."
+          "needs": "a seed and off-hand cloth by water",
+          "how": "Alt + Use · Read the sprouting crop and its traits."
         },
         {
           "id": "backcross",
@@ -180,16 +180,16 @@
           "name": "Winter Pruning",
           "text": "cut back a fruit tree while it sleeps in winter and it sets more fruit when its season comes",
           "level": 5,
-          "needs": "shears, in winter",
-          "how": "Use shears on a fruit tree's branches in winter."
+          "needs": "shears in winter",
+          "how": "Alt + Use · Prune dormant fruiting leaves."
         },
         {
           "id": "picking_ladder",
           "name": "Picking Ladder",
           "text": "from a ladder set against a trunk you pick the whole crown without climbing into it",
           "level": 10,
-          "needs": "a ladder against a fruit tree",
-          "how": "Stand on a ladder set against the trunk and pick."
+          "needs": "a ladder",
+          "how": "Alt + Use · Reach the ripe crown from a ladder."
         },
         {
           "id": "tree_sense",

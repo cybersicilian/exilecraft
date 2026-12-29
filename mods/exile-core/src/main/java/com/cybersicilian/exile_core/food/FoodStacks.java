@@ -54,6 +54,7 @@ public final class FoodStacks {
 
     /** The shelf of this stack: its food's, lengthened when it is cured (the larder) or salted. */
     public static Spoilage.Shelf shelf(ItemStack stack, Food f) {
+        if (com.cybersicilian.exile_core.skills.FieldCraft.sealed(stack)) return Spoilage.Shelf.NEVER;
         Spoilage.Shelf s = shelf(f);
         if (s.rots() && stack.has(ExileFood.CURED.get()))
             return com.cybersicilian.exile.rules.Curing.curedShelf(s, stack.has(com.cybersicilian.exile_core.hunt.pelt.Pelts.NITRE.get()));

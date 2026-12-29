@@ -70,9 +70,41 @@ final class RealmTithes {
         NicheActs.credit(p, SHORT_TITHE, null, TaxRules.level(shortBy));
         if (ExileSkills.has(p, COOKED_BOOKS) || court.isEmpty()) return false;   // the books never show it
         UUID at = court.get(), who = Characters.id(p);
+        var root=p.getPersistentData();
+        String saved=net.minecraft.world.entity.player.Player.PERSISTED_NBT_TAG;
+        if(!root.contains(saved)) root.put(saved,new net.minecraft.nbt.CompoundTag());
+        var data=root.getCompound(saved);
+        String key="exile_collector_"+who;
+        if(ExileSkills.has(p,"tax_evasion.not_in") && !data.contains(key)
+                && com.cybersicilian.exile_core.skills.StillnessPerks.stillTicks(p)>=40
+                && !p.level().canSeeSky(p.blockPosition())) {
+            var due=new net.minecraft.nbt.CompoundTag();
+            due.putLong("amount",shortBy);
+            due.putUUID("court",at);
+            due.putLong("day",com.cybersicilian.exile_core.sky.LocalSky.localDayAt(level,p.blockPosition()));
+            data.put(key,due);
+            return false;
+        }
+        recordDebt(level,who,at,shortBy);
+        return true;
+    }
+
+    static void collect(ServerPlayer p) {
+        var data=p.getPersistentData().getCompound(net.minecraft.world.entity.player.Player.PERSISTED_NBT_TAG);
+        UUID who=Characters.id(p);
+        String key="exile_collector_"+who;
+        if(!data.contains(key)) return;
+        var due=data.getCompound(key);
+        var level=p.getServer().overworld();
+        if(com.cybersicilian.exile_core.sky.LocalSky.localDayAt(level,p.blockPosition())<=due.getLong("day")) return;
+        data.remove(key);
+        long amount=due.getLong("amount");
+        recordDebt(level,who,due.getUUID("court"),amount);
+    }
+
+    private static void recordDebt(ServerLevel level,UUID who,UUID at,long shortBy) {
         Crime crime = Crime.of(CrimeKind.FRAUD, who, at, shortBy);
         Law.addHeat(level, at, who, Heat.of(crime, Law.charter(level, at)), Optional.of(crime));
-        return true;
     }
 
     private static ServerPlayer player(MinecraftServer server, String character) {

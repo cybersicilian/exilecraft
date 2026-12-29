@@ -45,8 +45,8 @@
           "name": "Case the Joint",
           "text": "watch a house for a while and learn when it stands empty",
           "level": 5,
-          "needs": "",
-          "how": "Watch a house from outside for a minute."
+          "needs": "a house door",
+          "how": "Alt + Use · Watch the doorway for occupancy."
         },
         {
           "id": "shoes_off",

@@ -48,8 +48,8 @@
           "name": "Pot Lid",
           "text": "hold a pot lid up as a buckler",
           "level": 5,
-          "needs": "a pot lid",
-          "how": "Block with a pot lid in hand."
+          "needs": "a lid or bowl",
+          "how": "Crouch holding a pot lid or bowl."
         },
         {
           "id": "straw_stuffing",

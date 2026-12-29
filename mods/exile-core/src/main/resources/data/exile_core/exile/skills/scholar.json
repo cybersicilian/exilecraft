@@ -66,16 +66,16 @@
           "name": "Margin Notes",
           "text": "write down what you see through the spyglass and it is kept in the Ledger",
           "level": 5,
-          "needs": "a spyglass and paper",
-          "how": "Use paper while looking through the spyglass."
+          "needs": "spyglass",
+          "how": "Alt + Use · Save an observation in your Ledger."
         },
         {
           "id": "cite",
           "name": "Cite",
           "text": "show a book to a townsperson and they believe what it says",
           "level": 10,
-          "needs": "a book",
-          "how": "Use a book on a townsperson."
+          "needs": "a written book",
+          "how": "Alt + Use · Use a citation to win trust."
         },
         {
           "id": "known_quantity",
@@ -90,8 +90,8 @@
           "name": "Compare",
           "text": "hold two things and see how they differ",
           "level": 25,
-          "needs": "two items of a kind",
-          "how": "Hold one in each hand."
+          "needs": "an item in each hand",
+          "how": "Alt + Use · Compare condition and worth."
         },
         {
           "id": "weak_point",
@@ -106,8 +106,8 @@
           "name": "Footnote",
           "text": "leave a note on a place that only readers of your Ledger see",
           "level": 65,
-          "needs": "paper",
-          "how": "Crouch and use paper on a block."
+          "needs": "named paper",
+          "how": "Alt + Use · Add a private place note."
         },
         {
           "id": "word_of_warning",

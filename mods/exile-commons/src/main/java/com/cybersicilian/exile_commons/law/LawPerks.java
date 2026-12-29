@@ -84,6 +84,7 @@ public final class LawPerks {
 
     /** Called once from {@code LawInit}. */
     static void init() {
+        TownActions.init();
         NeoForge.EVENT_BUS.addListener(LawPerks::onTick);
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> HIDDEN.remove(e.getEntity().getUUID()));
     }
@@ -107,6 +108,7 @@ public final class LawPerks {
      */
     static boolean wrongGuy(@Nullable Entity seen, @Nullable ServerPlayer offender) {
         if (seen == null || offender == null) return false;
+        if (com.cybersicilian.exile_core.skills.FieldSociety.unrecognised(offender,seen)) return true;
         int lying = com.cybersicilian.exile.rules.Skill.byId("lying").map(s -> ExileSkills.level(offender, s)).orElse(0);
         int light = offender.level().getMaxLocalRawBrightness(BlockPos.containing(offender.getEyePosition()));
         if (!CrimeUnlocks.stranger(lying, seen.distanceTo(offender), light)) return false;

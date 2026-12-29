@@ -66,7 +66,7 @@
           "text": "downed, drag yourself along the ground",
           "level": 10,
           "needs": "",
-          "how": "Move while downed."
+          "how": "Alt + Use · Drag yourself forward while injured."
         },
         {
           "id": "grit_teeth",

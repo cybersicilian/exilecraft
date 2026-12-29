@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-28 · [Skill perks](docs/skills/perk-tally.md) · [#3461](https://github.com/cybersicilian/exilecraft/issues/3461)** · All 1,617 have hooks and guides. Alt + Use offers learned actions for the current target. Standalone Java and 289 packet checks passed. No Gradle, boot or play pass.
+
 **2026-12-28 · [Crafting grids](docs/crafting-stations.md#placing-stacks-on-a-grid) · [#3785](https://github.com/cybersicilian/exilecraft/issues/3785)** · Counts, one-per-cell drag, even sneak split and wheel adjustment. Targeted javac and 14 tests passed. Combined client pending.
 
 **2026-12-28 · Grid inlay** · [#3786](https://github.com/cybersicilian/exilecraft/issues/3786) · Locked cells take priority over lifting. Price and refusal cues show counts. Targeted javac and isolated payments passed.
@@ -115,6 +117,8 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 [Earlier checks, Landfall, Fathom pressure and December 20–27 archives](docs/handoff/earlier-checks-and-decisions-2026-12-28.md#earlier-checks).
 
 ## Triage
+
+- Human, L, [#1821](https://github.com/cybersicilian/exilecraft/issues/1821) — Check Alt + Use in the combined build. Try a missed target, a party command and a returned parcel.
 
 - Human, S, #3785 — Check counts, split preview and release on 3×3 and 6×6 grids.
 
@@ -223,6 +227,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#1818](https://github.com/cybersicilian/exilecraft/issues/1818) · [#1819](https://github.com/cybersicilian/exilecraft/issues/1819) · [#1821](https://github.com/cybersicilian/exilecraft/issues/1821) — Run `perk_verbs` and existing wave GameTests on the next approved build. Verify controls with trained and untrained players, including two-player actions. Record only observed perks in `verified.json`. [#3461](https://github.com/cybersicilian/exilecraft/issues/3461) also tracks feats.
 
 - [#3785](https://github.com/cybersicilian/exilecraft/issues/3785) — Run hand_work and verify drag placement, cancellation and inlay on the matching client and server.
 
@@ -367,6 +373,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md) · [17:06–18:01 MST](docs/handoff/deltas-2026-12-28-evening.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-28 22:16 MST** · codex-mcp-client · `main` `b9727c5`→`46bc8ea` (16 commits) · `h-86825e` — #3461 All 356 deferred perks have hooks and guides. Standalone javac, 289 action codecs and the 1,617-perk audit passed. **Next:** Run perk_verbs and play checks on next approved build (#1818 #1819 #1821). Feats remain separate. **Decided:** Alt + Use keeps ordinary interactions available. Server checks the target and stacks again.
 - **2026-12-28 22:17 MST** · codex-mcp-client · `main` `85543b1`→`46bc8ea` (3 commits) · `h-6ec40b` — #3785 Crafting grids show counts and preview drag splits. Targeted javac and all 14 grid tests passed. **Next:** Run hand_work and verify labels, wheel, cancel and inlay in a matching combined build. **Decided:** Keep surplus in hand and recheck the whole sweep on the server. Only general grids take sweeps so tray actions stay intact. **Issues:** opened #3785.
 - **2026-12-28 22:15 MST** · codex-mcp-client · `main` `c9713f2`→`46bc8ea` (4 commits) · `h-e424c7` — #3786 Grid purchases show full price, bound keys and refusal. Locked cells precede Carry On. Javac and isolated payment checks passed. **Next:** #3786 Run GridInlayGameTest and check 9 vs 10 in Survival. **Decided:** Reserve locked top cells only so the station stays movable. Preserve the 10-garnet stump price. **Issues:** opened #3786.
 - **2026-12-28 22:06 MST** · codex-mcp-client · `main` `6abe9e3`→`c9713f2` (4 commits) · `h-c7d5df` — #3709 Combined effects reuse nine private targets on unchanged resizes in both profiles. **Next:** Keep #3750 release independent. Measure GUI scale, fullscreen, packs, portal interaction, frame times and actual 8 GB Windows process RAM when cleared. **Decided:** Preserve pass updates and fall back on new sizes and masked clears. 171 pixel comparisons. Full effect buffer option saved 42–45 MB at 1080p and 153–156 MB at 3456x2168 on isolated Mac after drawing all five. Versus 6abe9e3aef, reuse reduced matched median resize time from 48.67 to 36.49 ms but yielded no further resident saving.

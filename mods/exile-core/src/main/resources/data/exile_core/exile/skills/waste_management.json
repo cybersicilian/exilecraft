@@ -46,8 +46,8 @@
           "name": "Sort the Bins",
           "text": "split a pile of garbage into what burns, what rots and what is metal",
           "level": 5,
-          "needs": "a pile of garbage",
-          "how": "Use a pile of garbage on a table."
+          "needs": "a loose pile",
+          "how": "Alt + Use · Sort metal, fuel and compost into piles."
         },
         {
           "id": "compost",

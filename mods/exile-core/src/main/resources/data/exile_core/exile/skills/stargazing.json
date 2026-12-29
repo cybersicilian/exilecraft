@@ -46,16 +46,16 @@
           "name": "Name a Star",
           "text": "name a star and find it again on any clear night",
           "level": 5,
-          "needs": "",
-          "how": "Look at a star and use the name key."
+          "needs": "named paper at night",
+          "how": "Alt + Use · Name the star you face."
         },
         {
           "id": "constellation",
           "name": "Constellation",
           "text": "join stars in a line and your friends see it too",
           "level": 10,
-          "needs": "",
-          "how": "Look from star to star while holding use."
+          "needs": "a named star at night",
+          "how": "Alt + Use · Join your star to the one you face."
         },
         {
           "id": "north_star",

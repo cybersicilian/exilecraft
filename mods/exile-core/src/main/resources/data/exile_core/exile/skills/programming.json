@@ -47,16 +47,16 @@
           "name": "Comment",
           "text": "leave a note on a line and anyone who opens the program sees what it is for",
           "level": 5,
-          "needs": "",
-          "how": "Write a line that starts with a note mark."
+          "needs": "named paper",
+          "how": "Alt + Use · Attach a comment to this program."
         },
         {
           "id": "step_through",
           "name": "Step Through",
           "text": "run a program one line at a time, at a key press",
           "level": 10,
-          "needs": "",
-          "how": "Hold crouch while starting a program."
+          "needs": "a program with an adjacent button",
+          "how": "Alt + Use · Pulse the clock by one step."
         },
         {
           "id": "rubber_duck",

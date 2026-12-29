@@ -59,8 +59,8 @@
           "name": "Knock on Wood",
           "text": "knock on wood after bad luck, and the same mishap cannot strike twice running",
           "level": 5,
-          "needs": "a wooden block",
-          "how": "Use an empty hand on wood after a mishap."
+          "needs": "bare hand on wood after an accident",
+          "how": "Alt + Use · Ward off a repeat of that accident."
         },
         {
           "id": "salt_line",
@@ -68,7 +68,7 @@
           "text": "pour salt across a doorway and no cursed thing can be carried over it",
           "level": 10,
           "needs": "salt",
-          "how": "Use salt on a threshold."
+          "how": "Alt + Use · Ward a threshold against cursed items."
         },
         {
           "id": "bad_luck_charm",

@@ -54,8 +54,8 @@
           "name": "Clean Plate",
           "text": "wipe the bowl with bread and get the bowl back clean",
           "level": 10,
-          "needs": "bread",
-          "how": "Eat a bowl dish with bread in the off hand."
+          "needs": "bread and off-hand bowl",
+          "how": "Alt + Use · Wipe the bowl and eat the last crumbs."
         },
         {
           "id": "sniff",

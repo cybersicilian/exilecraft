@@ -1,0 +1,157 @@
+package com.cybersicilian.exile_core.skills;
+
+import com.cybersicilian.exile_core.character.Characters;
+import com.cybersicilian.exile_core.company.Fellows;
+import com.cybersicilian.exile_core.cue.Cue;
+import java.util.*;
+import net.minecraft.core.*;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.*;
+import net.minecraft.tags.*;
+import net.minecraft.world.Container;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.effect.*;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.animal.*;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.*;
+import net.minecraft.world.item.*;
+import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.*;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.living.*;
+import net.neoforged.neoforge.event.entity.player.*;
+import static com.cybersicilian.exile_core.skills.PerkAction.*;
+import com.cybersicilian.exile_core.defense.TurretBlockEntity;
+import com.cybersicilian.exile_core.event.SkillActs;
+import com.cybersicilian.exile_core.lockpick.Locks;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+
+final class FieldOrders {
+    private static final Map<ServerPlayer,Deque<BlockPos>> trails=new WeakHashMap<>();
+    static void init() {
+        ServerPerkTicks.add(e -> tick((ServerPlayer)e.getEntity()));
+        add("commanding.at_ease", "empty hand, out of combat", "Call your units to rest or wake them. Carry food to mend them.",
+                c -> c.h.isEmpty() && c.target==null && !fighting(c.p), c -> {
+            c.data.putBoolean("rest",!c.data.getBoolean("rest"));
+            sound(c.p,SoundEvents.BELL_BLOCK,1); return true;
+        });
+        add("commanding.colour_party", "a banner and a unit", "Give the banner to your standard bearer.",
+                c -> c.h.is(ItemTags.BANNERS) && mine(c.mob,c.p) && c.mob.getOffhandItem().isEmpty(), c -> {
+            c.mob.setItemSlot(EquipmentSlot.OFFHAND,c.h.split(1)); c.mob.setGuaranteedDrop(EquipmentSlot.OFFHAND);
+            c.data.putUUID("standard",c.mob.getUUID()); return true;
+        });
+        add("summoning.roll_call", "both hands empty", "Clap to locate your nearby constructs.",
+                c -> c.h.isEmpty() && c.o.isEmpty(), c -> {
+            sound(c.p,SoundEvents.WOODEN_TRAPDOOR_CLOSE,2);
+            for(Mob m:near(c.p,Mob.class,48)) if(mine(m,c.p)) {
+                fx(m,MobEffects.GLOWING,100); sound(m,SoundEvents.IRON_GOLEM_STEP,1);
+            }
+            return true;
+        });
+        add("summoning.heel", "your construct", "Toggle following your footsteps.",
+                c -> mine(c.mob,c.p) && c.h.isEmpty(), c -> {
+            var d=state(c.mob); d.putBoolean("heel",!d.getBoolean("heel"));
+            d.remove("borrower"); return true;
+        });
+        add("summoning.wind_the_key", "your construct, empty hand", "Wind it for another minute or mend a permanent unit.",
+                c -> mine(c.mob,c.p) && c.h.isEmpty(), c -> {
+            if(!ready(c.mob,"winding",600)) return false;
+            Servants.wind(c.mob); sound(c.mob,SoundEvents.IRON_GOLEM_REPAIR,1); return true;
+        });
+        add("summoning.on_loan", "an ally beside your construct", "Lend the closest unit for one fight.",
+                c -> c.ally(), c -> {
+            var unit=near(c.p,Mob.class,5).stream().filter(m->mine(m,c.p) && !active(m,"loan"))
+                    .min(Comparator.comparingDouble(c.p::distanceToSqr)).orElse(null);
+            if(unit==null) return false;
+            state(unit).putUUID("borrower",c.target.getUUID()); start(unit,"loan",2400);
+            state(unit).remove("combat"); glance(c.p,unit); return true;
+        });
+        add("summoning.face_about", "empty hand on a sentry", "Point it in the direction you face.",
+                c -> sentry(c) && c.s.hasProperty(BlockStateProperties.HORIZONTAL_FACING), c -> c.l.setBlockAndUpdate(c.b,c.s.setValue(BlockStateProperties.HORIZONTAL_FACING,c.p.getDirection())));
+        add("summoning.hold_fire", "empty hand on a sentry", "Toggle hold fire.",
+                c -> sentry(c), c -> {
+            var be=(TurretBlockEntity)c.l.getBlockEntity(c.b);
+            var old=be.settings();
+            be.configure(new TurretBlockEntity.Settings(old.priority(),!old.stoodDown(),old.fed()));
+            sound(c.p,SoundEvents.LEVER_CLICK,old.stoodDown()?1:.6f); return true;
+        });
+    }
+    static boolean sentry(PerkAction c) {
+        return c.edit() && c.h.isEmpty() && !Locks.keepsOut(c.l,c.b,c.p) && c.l.getBlockEntity(c.b) instanceof TurretBlockEntity;
+    }
+    static boolean mine(Mob m,ServerPlayer p) {
+        return m!=null && (Servants.servantOf(m,p) || m.getType().is(SkillActs.MINIONS)
+                && m instanceof OwnableEntity owner && p.getUUID().equals(owner.getOwnerUUID()));
+    }
+    static boolean fighting(ServerPlayer p) {
+        return p.getLastHurtByMob()!=null && p.tickCount-p.getLastHurtByMobTimestamp()<120
+                || p.getLastHurtMob()!=null && p.tickCount-p.getLastHurtMobTimestamp()<120;
+    }
+    static void tick(ServerPlayer p) {
+        if(p.tickCount%10!=0) return;
+        var d=state(p);
+        boolean rest=d.getBoolean("rest") && has(p,"commanding.at_ease");
+        if(rest && fighting(p)) { rest=false; d.remove("rest"); }
+        var standard=d.hasUUID("standard") && has(p,"commanding.colour_party") && p.serverLevel().getEntity(d.getUUID("standard")) instanceof Mob m
+                && mine(m,p) && m.getOffhandItem().is(ItemTags.BANNERS)?m:null;
+        boolean heel=has(p,"summoning.heel");
+        if(!rest && standard==null && !heel && !has(p,"summoning.on_loan") && !has(p,"commanding.at_ease")) return;
+        var trail=trails.computeIfAbsent(p,k->new ArrayDeque<>());
+        if(!p.blockPosition().equals(trail.peekLast())) {
+            if(trail.size()>=32) trail.removeFirst();
+            trail.add(p.blockPosition());
+        }
+        int i=0;
+        for(var unit:near(p,Mob.class,48)) if(mine(unit,p)) {
+            var u=state(unit);
+            if(u.hasUUID("borrower")) {
+                if(active(unit,"loan") && has(p,"summoning.on_loan") && p.serverLevel().getEntity(u.getUUID("borrower")) instanceof ServerPlayer q
+                        && Fellows.sameParty(p,q) && q.isAlive() && (!u.contains("combat") || active(unit,"combat"))) {
+                    if(fighting(q)) {
+                        start(unit,"combat",140);
+                        LivingEntity foe=q.getLastHurtMobTimestamp()>q.getLastHurtByMobTimestamp()?q.getLastHurtMob():q.getLastHurtByMob();
+                        if(foe instanceof Mob enemy && !mine(enemy,p) && !mine(enemy,q) && unit.canAttack(enemy)) unit.setTarget(enemy);
+                    } else unit.getNavigation().moveTo(q,1.2);
+                    continue;
+                }
+                u.remove("borrower"); u.remove("loan"); unit.setTarget(null); unit.getNavigation().moveTo(p,1.2);
+            }
+            if(rest) {
+                unit.getNavigation().stop(); unit.setTarget(null);
+                if(unit instanceof TamableAnimal pet) pet.setInSittingPose(true);
+                start(unit,"resting",15);
+                if(unit.getHealth()<unit.getMaxHealth() && p.tickCount%100==0)
+                    for(var food:p.getInventory().items) if(food.has(DataComponents.FOOD)) {
+                        food.shrink(1); unit.heal(4); sound(unit,SoundEvents.GENERIC_EAT,1); break;
+                    }
+                continue;
+            }
+            if(u.contains("resting") && unit instanceof TamableAnimal pet) { pet.setInSittingPose(pet.isOrderedToSit()); u.remove("resting"); }
+            if(unit.getTarget()!=null) continue;
+            if(heel && u.getBoolean("heel")) {
+                var steps=new ArrayList<>(trail);
+                int best=0;
+                for(int j=1;j<steps.size();j++) if(unit.distanceToSqr(steps.get(j).getCenter())<=unit.distanceToSqr(steps.get(best).getCenter())) best=j;
+                var next=steps.get(Math.min(steps.size()-1,best+1));
+                var door=p.level().getBlockState(next);
+                if(door.getBlock() instanceof DoorBlock doorBlock && door.is(BlockTags.WOODEN_DOORS) && allowed(p,next)
+                        && unit.distanceToSqr(next.getCenter())<5 && !Locks.keepsOut(p.serverLevel(),next,p))
+                    doorBlock.setOpen(p,p.level(),door,next,true);
+                unit.getNavigation().moveTo(next.getX()+.5,next.getY(),next.getZ()+.5,1.25);
+            } else if(standard!=null && standard!=unit) {
+                double angle=(i++%8)*Math.PI/4;
+                unit.getNavigation().moveTo(standard.getX()+3*Math.cos(angle),standard.getY(),standard.getZ()+3*Math.sin(angle),1);
+            }
+        }
+    }
+}

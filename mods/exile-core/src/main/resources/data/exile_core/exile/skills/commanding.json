@@ -51,16 +51,16 @@
           "name": "At Ease",
           "text": "give the word and the units under your orders sit, eat and mend until you call them up",
           "level": 5,
-          "needs": "",
-          "how": "Use the command key with no target, out of a fight."
+          "needs": "empty hand, out of combat",
+          "how": "Alt + Use · Call your units to rest or wake them. Carry food to mend them."
         },
         {
           "id": "colour_party",
           "name": "Colour Party",
           "text": "give a unit your banner and the rest form up on it",
           "level": 10,
-          "needs": "a banner",
-          "how": "Use a banner on a unit under your orders."
+          "needs": "a banner and a unit",
+          "how": "Alt + Use · Give the banner to your standard bearer."
         },
         {
           "id": "double_time",

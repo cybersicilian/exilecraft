@@ -90,8 +90,8 @@
           "name": "Second Wash",
           "text": "pour a leaching tub's spent ash into a second tub and leach it again for what the first pass left",
           "level": 65,
-          "needs": "two leaching tubs",
-          "how": "Take the spent ash from a finished tub and use it on another tub."
+          "needs": "spent ash from a leaching tub",
+          "how": "Alt + Use · Wash in a second tub."
         },
         {
           "id": "nose_for_it",
@@ -112,16 +112,16 @@
           "name": "Skim the Dross",
           "text": "draw a rod across a melt to take its slag off the top before you pour",
           "level": 5,
-          "needs": "an iron rod and a crucible with a melt",
-          "how": "Use an iron rod on a crucible holding molten metal."
+          "needs": "a rod",
+          "how": "Alt + Use · Skim a working hearth for slag."
         },
         {
           "id": "seed_crystal",
           "name": "Seed Crystal",
           "text": "drop a crystal into a cooling solution and a larger one grows on it",
           "level": 10,
-          "needs": "a crystal and a tub of its solution",
-          "how": "Use a crystal on a tub of the solution it came from and leave it to cool."
+          "needs": "an amethyst shard",
+          "how": "Alt + Use · Seed a cooling tub after the halfway point."
         },
         {
           "id": "clean_cupel",
@@ -136,8 +136,8 @@
           "name": "Banked Fire",
           "text": "bank a retort's fire with ash and it holds its heat long enough to finish the batch after the fuel is gone",
           "level": 25,
-          "needs": "wood ash",
-          "how": "Use wood ash on the fire under a working retort."
+          "needs": "ash or charcoal",
+          "how": "Alt + Use · Bank a running retort to finish the batch."
         },
         {
           "id": "double_distil",
@@ -152,8 +152,8 @@
           "name": "Reclaim the Lead",
           "text": "break up a spent cupel and wash it to get back the lead it drank",
           "level": 65,
-          "needs": "a spent cupel and a leaching tub",
-          "how": "Use a spent cupel on a leaching tub."
+          "needs": "a spent cupel and off-hand water bucket",
+          "how": "Alt + Use · Wash the cupel to reclaim lead."
         },
         {
           "id": "assay_grade",
@@ -174,16 +174,16 @@
           "name": "Slow Match",
           "text": "soak cord in saltpetre for a match that smoulders in your hand and lights fuses, fires and guns without flint",
           "level": 5,
-          "needs": "cord and saltpetre",
-          "how": "Craft cord with saltpetre; hold the match and use it on what you want lit."
+          "needs": "string and off-hand saltpetre",
+          "how": "Alt + Use · Make a slow match. Use the match to light a fire."
         },
         {
           "id": "coloured_flame",
           "name": "Coloured Flame",
           "text": "throw a pinch of a metal salt on any fire and it burns in that metal's colour for a while",
           "level": 10,
-          "needs": "a metal dust or salt",
-          "how": "Use a metal dust on a campfire, torch or brazier."
+          "needs": "metal salt or metal nugget",
+          "how": "Alt + Use · Colour the fire for a minute."
         },
         {
           "id": "draught_hood",
@@ -198,8 +198,8 @@
           "name": "Corned Powder",
           "text": "wet your powder and press it through a sieve into grains, and it no longer spoils when it gets damp",
           "level": 25,
-          "needs": "black powder, water and a sieve",
-          "how": "Work wet powder through a sieve at the bench."
+          "needs": "gunpowder and off-hand sieve or mesh",
+          "how": "Alt + Use · Press wet powder through the mesh."
         },
         {
           "id": "true_ratio",

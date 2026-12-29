@@ -46,8 +46,8 @@
           "name": "Pull Nails",
           "text": "draw the nails from old planks with a hammer's claw to use again",
           "level": 5,
-          "needs": "a hammer",
-          "how": "Use a hammer on a plank block of a ruin or wreck."
+          "needs": "four planks and an off-hand hammer",
+          "how": "Alt + Use · Salvage nails from planks."
         },
         {
           "id": "strip_wire",
@@ -55,7 +55,7 @@
           "text": "pull the copper wire out of a broken machine by hand",
           "level": 10,
           "needs": "a broken machine",
-          "how": "Crouch and use an empty hand on a broken machine."
+          "how": "Alt + Use · Salvage one length of wire."
         },
         {
           "id": "pick_clean",

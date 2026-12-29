@@ -53,8 +53,8 @@
           "name": "Know the Bite",
           "text": "look at a bite and tell which creature gave it",
           "level": 10,
-          "needs": "",
-          "how": "Crouch and look at your own or an ally's wound."
+          "needs": "a recent wound",
+          "how": "Alt + Use · Inspect yourself or a party member."
         },
         {
           "id": "strong_stomach",

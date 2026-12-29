@@ -54,7 +54,7 @@
           "text": "set cheese down and vermin come to it",
           "level": 5,
           "needs": "cheese",
-          "how": "Place cheese on the ground."
+          "how": "Drop cheese on the ground."
         },
         {
           "id": "find_the_hole",
@@ -62,7 +62,7 @@
           "text": "follow the droppings to a nest's way in",
           "level": 10,
           "needs": "",
-          "how": "Look at the floor in an infested room."
+          "how": "Alt + Use · Trace pests to a nearby burrow."
         },
         {
           "id": "swatter",

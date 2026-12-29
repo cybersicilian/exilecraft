@@ -1,0 +1,297 @@
+package com.cybersicilian.exile_core.skills;
+
+import com.cybersicilian.exile_core.character.Characters;
+import com.cybersicilian.exile_core.company.Fellows;
+import com.cybersicilian.exile_core.cue.Cue;
+import java.util.*;
+import net.minecraft.core.*;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.*;
+import net.minecraft.tags.*;
+import net.minecraft.world.Container;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.effect.*;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.animal.*;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.*;
+import net.minecraft.world.item.*;
+import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.*;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.living.*;
+import net.neoforged.neoforge.event.entity.player.*;
+import static com.cybersicilian.exile_core.skills.PerkAction.*;
+import com.cybersicilian.exile_core.event.NicheActs;
+import com.cybersicilian.exile_core.critters.CritterNet;
+import com.cybersicilian.exile_core.sky.LocalSky;
+import net.minecraft.world.entity.animal.horse.AbstractHorse;
+import net.minecraft.world.entity.animal.horse.Llama;
+
+final class FieldAnimals {
+    static boolean bird(Mob m) { return m instanceof Parrot || m instanceof Chicken || kind(m).matches(".*(bird|crow|owl|hawk|duck|raven).*"); }
+    static boolean ours(Mob m,ServerPlayer p) {
+        return !(m instanceof OwnableEntity o) || o.getOwnerUUID()==null || p.getUUID().equals(o.getOwnerUUID());
+    }
+    static boolean stock(PerkAction c) { return c.mob instanceof Animal && ours(c.mob,c.p); }
+    static void init() {
+        ServerPerkTicks.add(e->tick((ServerPlayer)e.getEntity()));
+        NeoForge.EVENT_BUS.addListener(FieldAnimals::target);
+        NeoForge.EVENT_BUS.addListener(FieldAnimals::eat);
+        NeoForge.EVENT_BUS.addListener(FieldAnimals::track);
+        NeoForge.EVENT_BUS.addListener(FieldAnimals::lure);
+        NeoForge.EVENT_BUS.addListener(FieldAnimals::mobTick);
+        NeoForge.EVENT_BUS.addListener(FieldAnimals::catchFish);
+        add("bird_feeding.perch", "seed", "Feed a bird to bring it onto your shoulder.",
+                c -> stock(c) && bird(c.mob) && c.hand(".*seeds") && !c.mob.isPassenger(), c -> {
+            if(!c.mob.startRiding(c.p,true)) return false;
+            c.h.shrink(1); start(c.mob,"perch",200); return true;
+        });
+        add("caravaneering.hitch_on", "lead", "Hitch a llama to a nearby caravan.",
+                c -> stock(c) && c.mob instanceof Llama && c.h.is(Items.LEAD), c -> {
+            for(Llama tail:near(c.mob,Llama.class,8)) if(!tail.hasCaravanTail() && (tail.inCaravan() || tail.isLeashed())) {
+                var llama=(Llama)c.mob;
+                if(llama.inCaravan() || llama.isLeashed() || llama.hasCaravanTail()) return false;
+                llama.joinCaravan(tail); return true;
+            } return false;
+        });
+        add("fishing.read_the_rise", "fishing rod", "Watch the surface above feeding fish.",
+                c -> c.h.getItem() instanceof FishingRodItem, c -> {
+            for(AbstractFish f:near(c.p,AbstractFish.class,18)) {
+                BlockPos b=f.blockPosition();
+                for(int i=0;i<8 && c.l.getFluidState(b).is(FluidTags.WATER);i++) b=b.above();
+                Cue.motes(c.l,b.getBottomCenter(),ParticleTypes.FISHING,12,.45);
+            } return true;
+        });
+        add("fishing.unhook", "cast line", "Release your catch before reeling in.",
+                c -> c.p.fishing!=null, c -> { c.p.fishing.discard(); return true; });
+        add("fishing.dip_net", "net", "Scoop a fish in shallow water.",
+                c -> c.hand(".*net") && c.mob instanceof AbstractFish && c.l.getFluidState(c.mob.blockPosition().above(2)).isEmpty(), c -> {
+            if(!c.mob.hurt(c.p.damageSources().playerAttack(c.p),c.mob.getMaxHealth())) return false;
+            c.h.hurtAndBreak(1,c.p,EquipmentSlot.MAINHAND); return true;
+        });
+        add("fishing.bait_bucket", "fish bucket and off-hand rod", "Bait the next cast with a live fish.",
+                c -> c.hand("(cod|salmon|tropical_fish)_bucket") && c.o.getItem() instanceof FishingRodItem, c -> {
+            if(marked(c.o,"bait")) return false;
+            mark(c.o,"bait",name(c.h)); return c.make(new ItemStack(Items.WATER_BUCKET));
+        });
+        add("fishing.mend_nets", "damaged net and off-hand string", "Mend your net.",
+                c -> c.hand(".*net") && c.h.isDamaged() && c.o.is(Items.STRING), c -> repair(c));
+        add("foraging.cupped_hands", "empty hands", "Cup a small creature for up to a minute.",
+                c -> c.h.isEmpty() && c.o.isEmpty() && c.mob!=null && CritterNet.catchable(c.p,c.mob), c -> {
+            if(!c.mob.startRiding(c.p,true)) return false;
+            start(c.mob,"perch",1200); return true;
+        });
+        add("hunting.read_the_scat", "animal tracks", "Read nearby droppings.",
+                c -> c.block, c -> trail(c,true));
+        add("hunting.mud_up", "mud", "Mask your scent until rain or a swim.",
+                c -> c.at("mud|muddy_mangrove_roots"), c -> c.buff("mud",24000));
+        add("husbandry.bee_line", "a bee", "Watch its route home.",
+                c -> c.mob instanceof Bee bee && bee.getHivePos()!=null, c -> {
+            var home=((Bee)c.mob).getHivePos(); line(c.p,c.mob.position(),home.getCenter());
+            NavigationPerks.lead(c.p,home,600); return true;
+        });
+        add("husbandry.ear_notch", "shears", "Notch stock with your name and its line.",
+                c -> stock(c) && c.h.is(Items.SHEARS) && !state(c.mob).contains("brand"), c -> brand(c));
+        add("naturalist.open_hand", "food", "Offer food to nearby animals.",
+                c -> !c.h.isEmpty(), c -> c.buff("feed",200));
+        add("naturalist.foster", "a baby animal", "Find an adult of its kind to foster it.",
+                c -> stock(c) && c.mob.isBaby(), c -> {
+            for(Animal mother:near(c.mob,Animal.class,10)) if(!mother.isBaby() && mother.getType()==c.mob.getType() && ours(mother,c.p)) {
+                state(c.mob).putUUID("mother",mother.getUUID()); glance(c.p,mother); return true;
+            } return false;
+        });
+        add("naturalist.messenger_bird", "a tamed bird and one item", "Send one item to your nearest party member.",
+                c -> !c.h.isEmpty() && c.mob instanceof TamableAnimal t && t.isOwnedBy(c.p) && bird(t), c -> {
+            for(var friend:Fellows.partyNear(c.p,c.p.position(),96)) if(friend!=c.p) {
+                if(c.mob.isPassenger()) c.mob.stopRiding();
+                ((TamableAnimal)c.mob).setOrderedToSit(false);
+                var parcel=c.p.drop(c.h.copyWithCount(1),false);
+                if(parcel==null) return false;
+                c.h.shrink(1); parcel.setTarget(friend.getUUID()); parcel.startRiding(c.mob,true);
+                state(c.mob).putUUID("deliver",friend.getUUID()); start(c.mob,"flight",600); return true;
+            } return false;
+        });
+        add("pest_control.find_the_hole", "", "Trace pests to a nearby burrow.",
+                c -> c.block, c -> {
+            for(Mob m:near(c.p,Mob.class,16)) if(m.getType().is(NicheActs.VERMIN)) {
+                BlockPos hole=m.getRestrictCenter();
+                if(!m.hasRestriction()) hole=state(m).contains("den")?BlockPos.of(state(m).getLong("den")):m.blockPosition();
+                line(c.p,c.b.getCenter(),hole.getCenter()); NavigationPerks.lead(c.p,hole,300); return true;
+            } return false;
+        });
+        add("petting.offer_a_hand", "an empty hand", "Let the animal sniff your hand.",
+                c -> stock(c) && c.h.isEmpty(), c -> calm(c));
+        add("petting.belly_rub", "a tamed pet", "Rub its belly and have it stay.",
+                c -> c.mob instanceof TamableAnimal t && t.isOwnedBy(c.p), c -> {
+            ((TamableAnimal)c.mob).setOrderedToSit(true);
+            Cue.motes(c.l,c.mob.position(),ParticleTypes.HEART,6,.3); return calm(c);
+        });
+        add("riding.whistle_up", "", "Call your last mount.",
+                c -> c.data.hasUUID("mount"), c -> {
+            sound(c.p,SoundEvents.NOTE_BLOCK_FLUTE.value(),1.6f);
+            return c.l.getEntity(c.data.getUUID("mount")) instanceof Mob m && !m.isVehicle() && ours(m,c.p)
+                    && m.getNavigation().moveTo(c.p,1.4);
+        });
+        add("rustling.rebrand", "shears", "Replace a stock notch. This does not transfer tame ownership.",
+                c -> stock(c) && c.h.is(Items.SHEARS) && state(c.mob).contains("brand"), c -> brand(c));
+        add("vampire.lull", "a frightened animal", "Hum to calm it.",
+                c -> stock(c), c -> calm(c));
+        add("vampire.taste", "a wounded animal", "Taste its blood to learn its last meal and range.",
+                c -> stock(c) && c.mob.getHealth()<c.mob.getMaxHealth(), c -> history(c,c.mob));
+        add("werewolf.nose_down", "", "Sniff for recent tracks.",
+                c -> c.block, c -> trail(c,false));
+        add("werewolf.howl", "", "Howl for nearby wolves.",
+                c -> true, c -> {
+            sound(c.p,SoundEvents.WOLF_HOWL,1);
+            for(Wolf w:near(c.p,Wolf.class,40)) { sound(w,SoundEvents.WOLF_HOWL,1.3f); glance(c.p,w); }
+            return true;
+        });
+        add("werewolf.play_bow", "a wild wolf", "Bow and play.",
+                c -> c.mob instanceof Wolf w && !w.isTame(), c -> {
+            calm(c); c.mob.getNavigation().moveTo(c.p,1.2); push(c.mob,new Vec3(0,.36,0)); return true;
+        });
+    }
+
+    static boolean repair(PerkAction c) {
+        c.h.setDamageValue(Math.max(0,c.h.getDamageValue()-Math.max(1,c.h.getMaxDamage()/4)));
+        c.o.shrink(1); return true;
+    }
+    static boolean calm(PerkAction c) {
+        c.mob.setTarget(null); c.mob.getNavigation().stop(); c.mob.setLastHurtByMob(null);
+        state(c.mob).putUUID("friend",c.p.getUUID()); start(c.mob,"calm",200); return true;
+    }
+    static boolean brand(PerkAction c) {
+        var d=state(c.mob);
+        String line=d.hasUUID("mother")?d.getUUID("mother").toString().substring(0,6):kind(c.mob);
+        d.putString("brand",label(c.p)); c.mob.setCustomName(Component.literal(label(c.p)+" · "+line));
+        c.mob.setCustomNameVisible(true); c.h.hurtAndBreak(1,c.p,EquipmentSlot.MAINHAND); return true;
+    }
+    static boolean history(PerkAction c,Mob m) {
+        var d=state(m);
+        return c.say((d.contains("meal")?d.getString("meal"):"—")+" · "+BlockPos.of(d.getLong("den")).toShortString());
+    }
+    static boolean trail(PerkAction c,boolean meal) {
+        for(Animal m:near(c.p,Animal.class,32)) {
+            var d=state(m);
+            if(!d.contains("track")) continue;
+            BlockPos at=BlockPos.of(d.getLong("track"));
+            if(!at.closerThan(c.b,8)) continue;
+            line(c.p,c.b.getCenter(),at.getCenter());
+            return c.say(label(m)+" · "+(c.now-d.getLong("passed"))/20+"s"+(meal?" · "+d.getString("meal"):""));
+        } return false;
+    }
+    private static void eat(LivingEntityUseItemEvent.Finish e) {
+        if(e.getEntity() instanceof Mob m && e.getItem().has(DataComponents.FOOD)) state(m).putString("meal",label(e.getItem()));
+    }
+    private static void track(PlayerInteractEvent.EntityInteract e) {
+        if(e.getEntity() instanceof ServerPlayer && e.getTarget() instanceof Animal a && a.isFood(e.getItemStack()))
+            state(a).putString("meal",label(e.getItemStack()));
+    }
+    private static void target(LivingChangeTargetEvent e) {
+        if(!(e.getNewAboutToBeSetTarget() instanceof ServerPlayer p) || !(e.getEntity() instanceof Mob m)) return;
+        if(m instanceof Animal && (active(p,"mud") || active(m,"calm") || state(m).hasUUID("friend") && p.getUUID().equals(state(m).getUUID("friend")))
+            || has(p,"insomnia.night_owl") && kind(m).matches(".*(bat|owl).*") && LocalSky.nightAt(p.serverLevel(),p.blockPosition()))
+            e.setNewAboutToBeSetTarget(null);
+    }
+    private static void catchFish(ItemFishedEvent e) {
+        if(!(e.getEntity() instanceof ServerPlayer p) || !has(p,"fishing.bait_bucket")) return;
+        for(ItemStack s:p.getHandSlots()) if(marked(s,"bait")) {
+            mark(s,"bait",""); e.damageRodBy(0); fx(p,MobEffects.LUCK,600); break;
+        }
+    }
+    private static void lure(net.neoforged.neoforge.event.entity.item.ItemTossEvent e) {
+        if(!(e.getPlayer() instanceof ServerPlayer p)) return;
+        var drop=e.getEntity(); var s=drop.getItem();
+        if(is(s,".*seeds") && has(p,"bird_feeding.scatter_seed")) state(drop).putString("lure","birds");
+        else if(is(s,".*(cod|salmon|fish|scraps)") && has(p,"fishing.chum")) state(drop).putString("lure","fish");
+        else if(is(s,".*cheese.*") && has(p,"pest_control.bait")) state(drop).putString("lure","pest");
+        else if(is(s,"(cooked_)?(beef|mutton|chicken|rabbit|porkchop)") && has(p,"werewolf.share_the_kill")) state(drop).putString("lure","wolves");
+        else if(s.has(DataComponents.FOOD) && has(p,"hunting.bait_pile")) state(drop).putString("lure","game");
+        else return;
+        state(drop).putUUID("host",p.getUUID());
+    }
+    static void attract(ItemEntity drop) {
+        var d=state(drop);
+        String lure=d.getString("lure");
+        if(lure.isEmpty()) return;
+        for(Mob m:near(drop,Mob.class,16)) {
+            if(!switch(lure) {
+                case "birds" -> bird(m);
+                case "fish" -> m instanceof AbstractFish && drop.isInWater();
+                case "pest" -> m.getType().is(NicheActs.VERMIN);
+                case "wolves" -> m instanceof Wolf;
+                default -> m instanceof Animal && Math.abs(LocalSky.solarTickOfDayAt(drop.level(),drop.blockPosition())-12000)<1800;
+            }) continue;
+            m.getNavigation().moveTo(drop,1.15);
+            if(m.distanceTo(drop)<1.5 && !drop.getItem().isEmpty()) {
+                state(m).putString("meal",label(drop.getItem()));
+                if(m instanceof Wolf) state(m).putUUID("friend",d.getUUID("host"));
+                drop.getItem().shrink(1); break;
+            }
+        }
+    }
+    static void mobTick(net.neoforged.neoforge.event.tick.EntityTickEvent.Post e) {
+        if(!(e.getEntity().level() instanceof ServerLevel l) || e.getEntity().tickCount%20!=0) return;
+        if(e.getEntity() instanceof ItemEntity i && i.getPersistentData().contains("exile_actions")) { attract(i); return; }
+        if(!(e.getEntity() instanceof Mob m)) return;
+        if(m instanceof Animal || m.getType().is(NicheActs.VERMIN)) {
+            var d=state(m);
+            if(!d.contains("den")) d.putLong("den",m.blockPosition().asLong());
+            if(m.tickCount%200==0) { d.putLong("track",m.blockPosition().asLong()); d.putLong("passed",l.getGameTime()); }
+        }
+        if(!m.getPersistentData().contains("exile_actions")) return;
+        var d=state(m);
+        if(d.contains("seated") && !active(m,"seated")) {
+            if(m.getPose()==Pose.SITTING) m.setPose(Pose.STANDING);
+            d.remove("seated");
+        }
+        if(active(m,"listening")) m.getNavigation().stop();
+        if(d.contains("perch") && !active(m,"perch")) { if(m.getVehicle() instanceof Player) m.stopRiding(); d.remove("perch"); }
+        if(d.hasUUID("mother") && m.isBaby() && l.getEntity(d.getUUID("mother")) instanceof Animal mother) {
+            if(m.distanceTo(mother)>3) m.getNavigation().moveTo(mother,1);
+            else m.heal(.25f);
+        }
+        if(d.hasUUID("deliver")) {
+            var t=l.getPlayerByUUID(d.getUUID("deliver"));
+            if(t==null || m.distanceTo(t)<2 || !active(m,"flight")) {
+                for(Entity parcel:m.getPassengers()) if(parcel instanceof ItemEntity) parcel.stopRiding();
+                d.remove("deliver");
+            } else m.getNavigation().moveTo(t,1.4);
+        }
+    }
+    static void tick(ServerPlayer p) {
+        if(p.tickCount%20!=0) return;
+        if(active(p,"mud") && p.isInWaterRainOrBubble()) state(p).remove("mud");
+        if(p.getVehicle() instanceof Mob m && has(p,"riding.whistle_up")) state(p).putUUID("mount",m.getUUID());
+        boolean feed=active(p,"feed"), sugar=has(p,"rustling.sugar_lump") && p.getMainHandItem().is(Items.SUGAR);
+        boolean perch=has(p,"standing_still.statue") && p.getDeltaMovement().horizontalDistanceSqr()<.0001;
+        boolean flush=has(p,"hunting.flushed_birds");
+        if(!feed && !sugar && !perch && !flush) return;
+        for(Animal a:near(p,Animal.class,9)) {
+            if(!ours(a,p) || a.isPassenger() || a.isVehicle()) continue;
+            if(bird(a)) {
+                if(flush) for(Animal big:near(a,Animal.class,4)) if(big.getBbWidth()>.85) {
+                    push(a,a.position().subtract(big.position()).normalize().scale(.45).add(0,.4,0)); break;
+                }
+                if(perch && a.distanceTo(p)<2 && !p.isVehicle() && a.startRiding(p,true)) start(a,"perch",100);
+            }
+            var h=p.getMainHandItem();
+            if(sugar || feed && a.isFood(h)) {
+                a.getNavigation().moveTo(p,1);
+                if(feed && a.isFood(h) && a.distanceTo(p)<2) {
+                    state(a).putString("meal",label(h)); h.shrink(1); a.heal(3); state(p).remove("feed"); break;
+                }
+            }
+        }
+    }
+}

@@ -50,16 +50,16 @@
           "name": "Sight the Bore",
           "text": "look down a barrel against the light to see how worn it is before it fails",
           "level": 5,
-          "needs": "a gun or a barrel",
-          "how": "Crouch and use a gun while looking at the sky or a light."
+          "needs": "a gun",
+          "how": "Alt + Use · Read barrel wear and check for fouling."
         },
         {
           "id": "lap_the_bore",
           "name": "Lap the Bore",
           "text": "work sand and oil through a fouled barrel at the vise to clear it without spending a part",
           "level": 10,
-          "needs": "sand, oil and a vise",
-          "how": "Set the gun in the vise and use sand, then oil, on it."
+          "needs": "gun, sand in the off hand and oil in pack",
+          "how": "Alt + Use · Clean at a gun bench."
         },
         {
           "id": "choke_bore",
@@ -112,8 +112,8 @@
           "name": "Dry Fire",
           "text": "cock and click an empty gun to test its lock; a lock that will misfire shows itself before you load",
           "level": 5,
-          "needs": "an unloaded gun",
-          "how": "Use an unloaded gun."
+          "needs": "an empty gun",
+          "how": "Alt + Use · Test the lock before loading."
         },
         {
           "id": "half_cock",
@@ -121,7 +121,7 @@
           "text": "set a gun's lock to half cock and it cannot go off when you fall or are struck",
           "level": 10,
           "needs": "a gun",
-          "how": "Crouch and use a loaded gun to set or lift the half cock."
+          "how": "Alt + Use · Toggle half cock to prevent a shot during a fall or hit."
         },
         {
           "id": "percussion_lock",
@@ -174,16 +174,16 @@
           "name": "Pull the Ball",
           "text": "unload a loaded gun and get its round and powder back whole",
           "level": 5,
-          "needs": "a loaded gun and a ramrod",
-          "how": "Use a ramrod on a loaded gun."
+          "needs": "a loaded gun",
+          "how": "Alt + Use · Recover a complete round, including its charge."
         },
         {
           "id": "wadding",
           "name": "Wadding",
           "text": "ram cloth down on a load, and the ball stays put when the muzzle points at the ground",
           "level": 10,
-          "needs": "a scrap of cloth",
-          "how": "Use cloth on a freshly loaded muzzle-loader."
+          "needs": "loaded gun and off-hand cloth",
+          "how": "Alt + Use · Seat the charge against damp or a downward shot."
         },
         {
           "id": "paper_cartridges",

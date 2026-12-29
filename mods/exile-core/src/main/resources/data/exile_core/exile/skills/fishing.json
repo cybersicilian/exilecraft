@@ -70,16 +70,16 @@
           "name": "Read the Rise",
           "text": "rings on the water show where a fish is feeding before you cast",
           "level": 5,
-          "needs": "a rod in hand",
-          "how": "Hold a rod and watch the water."
+          "needs": "fishing rod",
+          "how": "Alt + Use · Watch the surface above feeding fish."
         },
         {
           "id": "unhook",
           "name": "Unhook",
           "text": "let a hooked fish go before you land it, and the bait stays on your hook",
           "level": 10,
-          "needs": "a baited rod",
-          "how": "Crouch as the fish comes in."
+          "needs": "cast line",
+          "how": "Alt + Use · Release your catch before reeling in."
         },
         {
           "id": "fly_casting",
@@ -132,16 +132,16 @@
           "name": "Dip Net",
           "text": "scoop a single fish out of shallow water with a hand net",
           "level": 5,
-          "needs": "a hand net",
-          "how": "Use a hand net on a fish in water one block deep."
+          "needs": "net",
+          "how": "Alt + Use · Scoop a fish in shallow water."
         },
         {
           "id": "bait_bucket",
           "name": "Bait Bucket",
           "text": "keep small fish alive in a bucket and hook one on as live bait",
           "level": 10,
-          "needs": "a bucket of small fish",
-          "how": "Use a rod on a bucket of fish you hold in the other hand."
+          "needs": "fish bucket and off-hand rod",
+          "how": "Alt + Use · Bait the next cast with a live fish."
         },
         {
           "id": "cast_net",
@@ -156,8 +156,8 @@
           "name": "Mend Nets",
           "text": "mend a torn net with string instead of making a new one",
           "level": 25,
-          "needs": "string",
-          "how": "Use string on a torn net."
+          "needs": "damaged net and off-hand string",
+          "how": "Alt + Use · Mend your net."
         },
         {
           "id": "salvage_hook",

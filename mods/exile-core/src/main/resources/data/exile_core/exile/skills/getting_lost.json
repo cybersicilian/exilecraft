@@ -58,8 +58,8 @@
           "name": "Climb for a Look",
           "text": "from a treetop, the nearest smoke or light shows",
           "level": 10,
-          "needs": "",
-          "how": "Climb to the top of a tree."
+          "needs": "a treetop",
+          "how": "Alt + Use · Find the nearest light or smoke."
         },
         {
           "id": "bushwhack",

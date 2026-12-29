@@ -64,8 +64,8 @@
           "name": "Maker's Seal",
           "text": "sign an item as you enchant it; it carries your seal, and no one else can strip what you laid on it",
           "level": 10,
-          "needs": "a book and quill",
-          "how": "Hold a book and quill in your other hand while you enchant."
+          "needs": "an enchanted item you sealed",
+          "how": "Alt + Use · Release your seal at a table."
         },
         {
           "id": "eterna_sense",
@@ -118,16 +118,16 @@
           "name": "Salt Ring",
           "text": "pour salt round a cursed item lying on the ground and nothing picks it up by accident: not you, a hopper or a mob",
           "level": 5,
-          "needs": "salt",
-          "how": "Use salt on the ground beside a dropped cursed item."
+          "needs": "salt and a cursed item in your off hand",
+          "how": "Alt + Use · Place it in a salt ring. Return empty-handed to lift it."
         },
         {
           "id": "bury_the_curse",
           "name": "Bury the Curse",
           "text": "bury a cursed item under earth and leave it; after a full turn of the moon the curse has gone into the ground",
           "level": 10,
-          "needs": "a cursed item and a shovel",
-          "how": "Crouch and use the cursed item on dirt to bury it; dig it up after eight days."
+          "needs": "a cursed item and soil",
+          "how": "Alt + Use · Bury it. Dig it up empty-handed after eight days."
         },
         {
           "id": "read_curse",
@@ -180,16 +180,16 @@
           "name": "Read the Spines",
           "text": "look at a shelf and see which enchanted books it holds without opening it",
           "level": 5,
-          "needs": "",
-          "how": "Works by itself: look closely at a shelf of books."
+          "needs": "a bookshelf",
+          "how": "Alt + Use · Read the spines."
         },
         {
           "id": "dog_ear",
           "name": "Dog-Ear",
           "text": "fold a page in an enchanted book, and the next table you use offers that book's enchantment first",
           "level": 10,
-          "needs": "an enchanted book",
-          "how": "Crouch and use an enchanted book in your hand."
+          "needs": "enchanted book or marked page and an off-hand tool at the table",
+          "how": "Alt + Use · Fold the page, then use the marked book at a table to apply its enchantment."
         },
         {
           "id": "catalogue",

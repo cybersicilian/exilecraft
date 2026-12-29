@@ -56,8 +56,8 @@
           "name": "Read the Scat",
           "text": "droppings tell you what an animal ate and how long ago it passed",
           "level": 5,
-          "needs": "",
-          "how": "Crouch and use an empty hand on droppings."
+          "needs": "animal tracks",
+          "how": "Alt + Use · Read nearby droppings."
         },
         {
           "id": "flushed_birds",
@@ -119,7 +119,7 @@
           "text": "smear mud on yourself and game cannot smell you until you swim or it rains on you",
           "level": 5,
           "needs": "mud",
-          "how": "Use mud on yourself."
+          "how": "Alt + Use · Mask your scent until rain or a swim."
         },
         {
           "id": "bait_pile",
@@ -127,7 +127,7 @@
           "text": "leave food on the ground and game comes to it at dusk",
           "level": 10,
           "needs": "food an animal eats",
-          "how": "Crouch and use food on the ground where you want the game to come."
+          "how": "Drop food on the ground to draw game."
         },
         {
           "id": "wind_sense",
@@ -180,8 +180,8 @@
           "name": "Carry Pole",
           "text": "sling a kill on a pole and carry it home whole, to dress it there",
           "level": 5,
-          "needs": "a pole or a long stick",
-          "how": "Use a pole on a fresh kill; walk it home and set it down."
+          "needs": "stick beside your fresh kill",
+          "how": "Alt + Use · Sling the drops together. Use again on the ground to dress it."
         },
         {
           "id": "sheds",

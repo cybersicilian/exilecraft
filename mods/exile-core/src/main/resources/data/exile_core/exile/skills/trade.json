@@ -62,16 +62,16 @@
           "name": "Walk Away",
           "text": "turn your back on a deal and the merchant calls one better price after you",
           "level": 5,
-          "needs": "",
-          "how": "Close a haggle and take three steps away."
+          "needs": "a merchant",
+          "how": "Alt + Use · Walk away to get one better price."
         },
         {
           "id": "job_lot",
           "name": "Job Lot",
           "text": "offer several goods together as one lot, for one price and one haggle",
           "level": 10,
-          "needs": "more than one kind of goods",
-          "how": "Put the goods in the offer together."
+          "needs": "market goods in both hands",
+          "how": "Alt + Use · Sell both stacks as one lot."
         },
         {
           "id": "sharp_eye",
@@ -124,16 +124,16 @@
           "name": "Ask After",
           "text": "ask one townsperson about another and learn what that one likes",
           "level": 5,
-          "needs": "",
-          "how": "Talk to a townsperson and choose who to ask about."
+          "needs": "two townsfolk",
+          "how": "Alt + Use · Learn a neighbour’s tastes."
         },
         {
           "id": "stand_a_round",
           "name": "Stand a Round",
           "text": "buy a drink for a whole tavern, and everyone in it warms to you for the day",
           "level": 10,
-          "needs": "coin, in a tavern",
-          "how": "Pay the keeper for the room."
+          "needs": "a tavern",
+          "how": "Alt + Use · Buy drinks for everyone nearby."
         },
         {
           "id": "warm_greeting",
@@ -186,16 +186,16 @@
           "name": "Pitch a Stall",
           "text": "lay your goods out on a table and townsfolk buy from it while you stand by",
           "level": 5,
-          "needs": "a table and goods",
-          "how": "Set goods on a table in a town and stay near."
+          "needs": "a table and market goods",
+          "how": "Alt + Use · Sell from this stack while you stay beside the table."
         },
         {
           "id": "tally_stick",
           "name": "Tally Stick",
           "text": "split a tally stick with a merchant to buy now and pay when you next come",
           "level": 10,
-          "needs": "a stick",
-          "how": "Offer a stick in place of coin."
+          "needs": "a stick and a merchant",
+          "how": "Alt + Use · Buy the first available coin offer on credit."
         },
         {
           "id": "ledger_keeping",

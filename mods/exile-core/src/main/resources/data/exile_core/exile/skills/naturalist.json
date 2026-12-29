@@ -81,8 +81,8 @@
           "name": "Open Hand",
           "text": "hold out food it likes and a wild animal walks up and eats from your hand",
           "level": 5,
-          "needs": "food the animal eats",
-          "how": "Stand still holding the food and wait."
+          "needs": "food",
+          "how": "Alt + Use · Offer food to nearby animals."
         },
         {
           "id": "weather_sign",
@@ -105,8 +105,8 @@
           "name": "Foster",
           "text": "give an orphaned young to a grown animal of its kind and she raises it as her own",
           "level": 25,
-          "needs": "",
-          "how": "Lead or carry the young to the adult and use an empty hand on the adult."
+          "needs": "a baby animal",
+          "how": "Alt + Use · Find an adult of its kind to foster it."
         },
         {
           "id": "mend_beast",
@@ -121,8 +121,8 @@
           "name": "Messenger Bird",
           "text": "send a bird you have tamed to anyone in your group with one item tied to its leg",
           "level": 65,
-          "needs": "a tamed bird and the item to send",
-          "how": "Use the item on your tamed bird, then choose who it flies to."
+          "needs": "a tamed bird and one item",
+          "how": "Alt + Use · Send one item to your nearest party member."
         },
         {
           "id": "rise_up",

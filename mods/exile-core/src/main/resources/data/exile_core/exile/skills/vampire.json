@@ -45,16 +45,16 @@
           "name": "Invitation",
           "text": "knock and a townsperson asks you in; once asked, their door opens to you at night",
           "level": 5,
-          "needs": "",
-          "how": "Use an empty hand on a townsperson's door at dusk."
+          "needs": "a resident",
+          "how": "Alt + Use · Ask for an invitation after dark."
         },
         {
           "id": "lull",
           "name": "Lull",
           "text": "hum to a frightened creature and it stops fleeing from you",
           "level": 10,
-          "needs": "",
-          "how": "Crouch near a fleeing animal."
+          "needs": "a frightened animal",
+          "how": "Alt + Use · Hum to calm it."
         },
         {
           "id": "mesmerize",
@@ -107,16 +107,16 @@
           "name": "Taste",
           "text": "a drop of blood tells you what a creature last ate and where it has been",
           "level": 5,
-          "needs": "a drop of blood",
-          "how": "Use an empty hand on a bloodstain or a fresh wound."
+          "needs": "a wounded animal",
+          "how": "Alt + Use · Taste its blood to learn its last meal and range."
         },
         {
           "id": "clot",
           "name": "Clot",
           "text": "close your own bleeding wound at a touch",
           "level": 10,
-          "needs": "",
-          "how": "Use an empty hand on yourself while bleeding."
+          "needs": "an empty hand",
+          "how": "Alt + Use · Close a bleeding wound."
         },
         {
           "id": "blood_sense",

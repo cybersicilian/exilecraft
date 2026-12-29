@@ -184,7 +184,7 @@ public final class Stealth {
     }
 
     /** Whether {@code e} sneaks quieter (the Rogue's Stealth perk). */
-    static boolean quiet(LivingEntity e) { return e instanceof ServerPlayer sp && ExileSkills.has(sp, PERK); }
+    static boolean quiet(LivingEntity e) { return e instanceof ServerPlayer sp && (ExileSkills.has(sp, PERK) || com.cybersicilian.exile_core.skills.FieldSociety.quiet(sp)); }
 
     /** Whether a Vanish hides {@code e} from everyone right now. */
     public static boolean vanished(LivingEntity e) {

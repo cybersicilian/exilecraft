@@ -46,7 +46,7 @@
           "text": "sniff the ground to tell what kind of creature passed, and how long ago",
           "level": 5,
           "needs": "",
-          "how": "Crouch and look at the ground."
+          "how": "Alt + Use · Sniff for recent tracks."
         },
         {
           "id": "howl",
@@ -54,7 +54,7 @@
           "text": "howl and every wolf in earshot answers, showing where they are",
           "level": 10,
           "needs": "",
-          "how": "Use the howl key."
+          "how": "Alt + Use · Howl for nearby wolves."
         },
         {
           "id": "scent_trail",
@@ -107,8 +107,8 @@
           "name": "Play Bow",
           "text": "bow to a wild wolf and it plays with you instead of attacking",
           "level": 5,
-          "needs": "",
-          "how": "Crouch twice facing a wild wolf."
+          "needs": "a wild wolf",
+          "how": "Alt + Use · Bow and play."
         },
         {
           "id": "share_the_kill",

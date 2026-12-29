@@ -46,16 +46,16 @@
           "name": "Swatch",
           "text": "dab dye on a scrap to see the colour before you commit",
           "level": 5,
-          "needs": "a scrap of cloth",
-          "how": "Use dye on a scrap."
+          "needs": "dye and off-hand paper",
+          "how": "Alt + Use · Preview a swatch without spending dye."
         },
         {
           "id": "tie_dye",
           "name": "Tie-Dye",
           "text": "knot cloth before you dip it for a pattern nobody else has",
           "level": 10,
-          "needs": "string",
-          "how": "Use string on cloth, then dye it."
+          "needs": "leather armour and off-hand dye",
+          "how": "Alt + Use · Knot and dye a unique shade."
         },
         {
           "id": "wash_out",
