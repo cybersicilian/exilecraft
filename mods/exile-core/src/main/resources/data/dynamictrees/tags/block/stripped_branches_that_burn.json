@@ -178,6 +178,10 @@
       "required": false
     },
     {
+      "id": "exile_core:stripped_pewen_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:stripped_purple_archwood_branch",
       "required": false
     },
@@ -219,6 +223,10 @@
     },
     {
       "id": "exile_core:stripped_swamp_oak_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_thornwood_branch",
       "required": false
     },
     {

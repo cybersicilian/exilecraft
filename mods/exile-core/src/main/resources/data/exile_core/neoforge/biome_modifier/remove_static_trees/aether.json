@@ -1,5 +1,5 @@
 {
-  "_comment": "The Aether's skyroot and golden oak, removed so they grow as Exile Core's Dynamic Trees (#812; trees/exile_core/world_gen/default.json). Kept: the holiday tree (seasonal, in #dynamictrees:feature_canceller_exclusions), the crystal island's tree and the gold dungeon island's golden oaks.",
+  "_comment": "The Aether's skyroot and golden oak, removed so they grow as Exile Core's Dynamic Trees (#812; trees/exile_core/world_gen/default.json). Island and holiday features use named dynamic species.",
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",

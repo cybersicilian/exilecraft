@@ -1,0 +1,12 @@
+{
+  "only_if_loaded": "aether",
+  "family": "exile_core:skyroot",
+  "leaves_properties": "exile_core:crystal_skyroot",
+  "generate_seed": false,
+  "generate_sapling": false,
+  "lang_overrides": {
+    "species": "Crystal Skyroot",
+    "seed": "Crystal Skyroot Seed"
+  },
+  "climate_tolerance": 1.0
+}

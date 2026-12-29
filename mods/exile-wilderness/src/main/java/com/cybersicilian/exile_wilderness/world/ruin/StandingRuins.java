@@ -6,23 +6,15 @@ import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.WorldGenLevel;
-import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.DoorBlock;
-import net.minecraft.world.level.block.LanternBlock;
-import net.minecraft.world.level.block.TorchBlock;
 import net.minecraft.world.level.block.VineBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructurePiece;
-import net.neoforged.neoforge.common.Tags;
 
 /**
  * Structures that stand as ruins (Ian, 2026-12-13, #2531: Fossils and Archaeology's seven structures are kept as
@@ -30,11 +22,7 @@ import net.neoforged.neoforge.common.Tags;
  * after its own pieces are placed ({@code StandingRuinMixin}), so a mod's standing building reads as a place left for
  * generations without its templates or its code being touched:
  *
- * <ul>
- *   <li>doors, shutters, glass, beds, cloth and lights are mostly gone;</li>
- *   <li>worked timber has rotted through in places;</li>
- *   <li>masonry is cracked and mossed, with a stone missing here and there, and vines hang on its open faces.</li>
- * </ul>
+ * age the surface with moss, cracks and vines. Leave all load-bearing blocks and fittings in place.
  *
  * Only what stands inside a piece's own box is touched, and only inside the chunk being laid. Anything that holds
  * something (a chest, a machine, a spawner, a sign) is left exactly as the structure set it, as are the ground, logs
@@ -45,8 +33,6 @@ public final class StandingRuins {
     public static final TagKey<Structure> STANDS_AS_RUIN =
             TagKey.create(Registries.STRUCTURE, ExileWilderness.id("stands_as_ruin"));
 
-    /** The share of fragile things gone, of worked timber rotted away, and of masonry fallen out. */
-    private static final double FRAGILE = 0.75, ROT = 0.22, FALLEN = 0.05;
     /** The share of masonry that is cracked, and that is mossed; and of its open faces that carry a vine. */
     private static final double CRACKED = 0.2, MOSSED = 0.25, VINES = 0.05;
 
@@ -108,30 +94,12 @@ public final class StandingRuins {
     }
 
     private static void wear(WorldGenLevel level, BoundingBox box, BlockPos p, BlockState state, long seed) {
-        if (state.hasBlockEntity() && !(state.getBlock() instanceof BedBlock)) {
-            return;   // what holds something or bears words stays as it was set
-        }
-        double u = roll(seed, p, 1), v = roll(seed, p, 2);
-        if (fragile(state)) {
-            if (pairRoll(seed, p, state) < FRAGILE) {
-                level.setBlock(p, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
-            }
-            return;
-        }
-        if (timber(state)) {
-            if (u < ROT) {
-                level.setBlock(p, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
-            }
-            return;
-        }
+        if (state.hasBlockEntity()) return;
         Block[] to = WEATHERS.get(state.getBlock());
         if (to == null) {
             return;
         }
-        if (u < FALLEN) {
-            level.setBlock(p, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
-            return;
-        }
+        double v = roll(seed, p, 2);
         Block next = v < CRACKED ? to[0] : v < CRACKED + MOSSED ? to[1] : state.getBlock();
         if (next != state.getBlock()) {
             level.setBlock(p, next.withPropertiesOf(state), Block.UPDATE_CLIENTS);
@@ -146,35 +114,6 @@ public final class StandingRuins {
                         Block.UPDATE_CLIENTS);
             }
         }
-    }
-
-    /** What stands open or goes out when a place is left. */
-    private static boolean fragile(BlockState s) {
-        return s.is(BlockTags.DOORS) || s.is(BlockTags.TRAPDOORS) || s.is(Tags.Blocks.GLASS_BLOCKS)
-                || s.is(Tags.Blocks.GLASS_PANES) || s.is(BlockTags.BEDS) || s.is(BlockTags.WOOL)
-                || s.is(BlockTags.WOOL_CARPETS) || s.is(BlockTags.CANDLES) || s.is(BlockTags.FLOWER_POTS)
-                || s.is(BlockTags.FENCE_GATES) || s.getBlock() instanceof TorchBlock || s.getBlock() instanceof LanternBlock;
-    }
-
-    /** Worked timber: planks and what is cut from them. Logs and leaves are the wood's own and are left. */
-    private static boolean timber(BlockState s) {
-        return s.is(BlockTags.PLANKS) || s.is(BlockTags.WOODEN_STAIRS) || s.is(BlockTags.WOODEN_SLABS)
-                || s.is(BlockTags.WOODEN_FENCES);
-    }
-
-    /**
-     * The roll for a fragile block. A door's two halves and a bed's two ends share one roll (the lower half's, the
-     * foot's), so neither is left standing alone.
-     */
-    private static double pairRoll(long seed, BlockPos p, BlockState state) {
-        BlockPos key = p;
-        if (state.getBlock() instanceof DoorBlock && state.getValue(DoorBlock.HALF) == DoubleBlockHalf.UPPER) {
-            key = p.below();
-        } else if (state.getBlock() instanceof BedBlock
-                && state.getValue(BedBlock.PART) == net.minecraft.world.level.block.state.properties.BedPart.HEAD) {
-            key = p.relative(state.getValue(BlockStateProperties.HORIZONTAL_FACING).getOpposite());
-        }
-        return roll(seed, key, 1);
     }
 
     /** A number in [0, 1) that is the same for the same seed, block and {@code salt}. */

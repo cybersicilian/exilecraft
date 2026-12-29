@@ -1,0 +1,7 @@
+{
+  "loader": "dynamictrees:branch",
+  "textures": {
+    "bark": "alexscaves:block/licoroot/licoroot",
+    "rings": "alexscaves:block/licoroot/licoroot_top"
+  }
+}

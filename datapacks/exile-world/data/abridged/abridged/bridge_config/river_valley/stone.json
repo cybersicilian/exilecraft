@@ -27,7 +27,7 @@
     82,
     320
   ],
-  "max_height_difference": 10,
+  "max_height_difference": 1,
   "segments": [
     3,
     9
@@ -112,5 +112,6 @@
         }
       }
     }
-  ]
+  ],
+  "width": 9
 }

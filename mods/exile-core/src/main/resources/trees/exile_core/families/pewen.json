@@ -1,0 +1,11 @@
+{
+  "only_if_loaded": "alexscaves",
+  "common_species": "exile_core:pewen",
+  "common_leaves": "exile_core:pewen",
+  "primitive_log": "alexscaves:pewen_log",
+  "max_branch_radius": 8,
+  "lang_overrides": {
+    "branch": "Pewen"
+  },
+  "primitive_stripped_log": "alexscaves:stripped_pewen_log"
+}

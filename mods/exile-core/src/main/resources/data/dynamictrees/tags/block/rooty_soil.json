@@ -14,6 +14,14 @@
       "required": false
     },
     {
+      "id": "exile_core:rooty_block_of_chocolate",
+      "required": false
+    },
+    {
+      "id": "exile_core:rooty_block_of_frosted_chocolate",
+      "required": false
+    },
+    {
       "id": "exile_core:rooty_blood_earth_slime_grass",
       "required": false
     },
@@ -34,7 +42,15 @@
       "required": false
     },
     {
+      "id": "exile_core:rooty_cake_layer",
+      "required": false
+    },
+    {
       "id": "exile_core:rooty_coarse_deepsoil",
+      "required": false
+    },
+    {
+      "id": "exile_core:rooty_coprolith",
       "required": false
     },
     {
@@ -110,6 +126,10 @@
       "required": false
     },
     {
+      "id": "exile_core:rooty_guanostone",
+      "required": false
+    },
+    {
       "id": "exile_core:rooty_healthy_sculk",
       "required": false
     },
@@ -135,6 +155,10 @@
     },
     {
       "id": "exile_core:rooty_ichor_vanilla_slime_grass",
+      "required": false
+    },
+    {
+      "id": "exile_core:rooty_packed_mud",
       "required": false
     },
     {

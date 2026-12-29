@@ -565,20 +565,20 @@ segments it has; we replace the segment templates, the processor lists and the c
   brick that turns mossy at the waterline (the configs' `extensions`);
 - a 5-wide cobble road between brick kerbs, wall parapets over a projecting drip course, and a lantern post over
   every pier and at each bank;
-- the ends ramp down to the bank in three steps over a small land arch and a solid abutment;
-- the worn bases keep Abridged's idea: one with its crown fallen in, one neglected (parapet gaps, crumbling kerbs,
-  vines, no lanterns). Weathering is per block in the processor list: cracked and mossy bricks, mossy cobble, mossy
-  walls and stairs; the old cobble-to-gravel rule is gone (gravel over an arch falls).
+- the ends meet the first free bank block with a stair. The final piece reverses along the road. Wayworks
+  also reverses across the road, so it centers each piece using its template width. The approach survey allows
+  one block of bank height difference.
+- both weathered bases keep the full road, lamps and parapets. Moss, vines and cracked blocks show age.
+  Tuff uses the stone templates through the processor swap. Standing ruins keep their fittings and the river
+  cut treats structural logs as timber when Dynamic Trees owns living wood.
 
-Tuff bridges use the stone templates through `abridged:tuff`'s block swap. The deck sits two blocks higher than
-Abridged's, which the edge's ramp takes up. The wooden bridges (oak, spruce, birch, jungle) and the pillager and
-badlands spans keep their own templates; their trapdoor rails already become railings through the motifs below.
-Not yet seen in game: the look was checked on a voxel preview only (#3434).
+Run tools/structures/test_bridges.py for assembled spans and tools/structures/bridges.py --check for
+regeneration. Check both banks in fresh terrain (#3434).
 
 The creek bridges in oak, spruce, birch and jungle are timber trestles from the same script: bents of log posts
 with knee braces and a cap beam, a plank deck framed by log edge beams, fence rails between log posts, staggered
-lanterns, and a gateway with a hung lantern at each bank. The pillager and badlands spans keep Abridged's own,
-which already have character.
+lanterns, and a gateway with a hung lantern at each bank. The high oak, pillager and badlands bridges keep their
+original middle spans with matching stair approaches and continuous mine rails on the badlands deck.
 
 ### Weathering other mods' masonry
 

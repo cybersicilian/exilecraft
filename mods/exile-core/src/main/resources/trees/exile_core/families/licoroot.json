@@ -1,0 +1,11 @@
+{
+  "only_if_loaded": "alexscaves",
+  "common_species": "exile_core:licoroot",
+  "common_leaves": "exile_core:licoroot",
+  "primitive_log": "alexscaves:licoroot",
+  "max_branch_radius": 8,
+  "lang_overrides": {
+    "branch": "Licoroot"
+  },
+  "generate_stripped_branch": false
+}

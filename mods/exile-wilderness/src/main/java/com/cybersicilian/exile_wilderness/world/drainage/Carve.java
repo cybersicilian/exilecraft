@@ -246,8 +246,17 @@ final class Carve {
      */
     static final TagKey<Block> BUILT = TagKey.create(Registries.BLOCK, ExileWilderness.id("built"));
 
+    private static final TagKey<Block> BRANCHES = TagKey.create(Registries.BLOCK,
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("dynamictrees", "branches"));
+    private static final boolean LIVING_TREES = net.neoforged.fml.ModList.get().isLoaded("dynamictrees");
+
+    // Following ordinary logs out of a river cut can fell a bridge or a house frame.
+    private static boolean timber(BlockState s) {
+        return LIVING_TREES && s.is(BlockTags.LOGS) && !s.is(BRANCHES) && !treeMod(s);
+    }
+
     static boolean built(BlockState s) {
-        return s.is(BUILT);
+        return s.is(BUILT) || timber(s);
     }
 
     /**
@@ -274,7 +283,7 @@ final class Carve {
      * structure and its whole column stood uncut.
      */
     static boolean growth(BlockState s) {
-        return s.is(BlockTags.LOGS) || s.is(BlockTags.LEAVES) || plant(s) || s.is(DRESSING) || treeMod(s) && !rooty(s)
+        return trunk(s) || s.is(BlockTags.LEAVES) || plant(s) || s.is(DRESSING)
                 || lying(s);
     }
 
@@ -294,7 +303,7 @@ final class Carve {
 
     /** A tree's trunk or branch (a log, or Dynamic Trees' wood): never its leaves or its rooty soil. */
     static boolean trunk(BlockState s) {
-        return !s.is(BlockTags.LEAVES) && (s.is(BlockTags.LOGS) || treeMod(s) && !rooty(s));
+        return !s.is(BlockTags.LEAVES) && (s.is(BlockTags.LOGS) ? !timber(s) : treeMod(s) && !rooty(s));
     }
 
     /**

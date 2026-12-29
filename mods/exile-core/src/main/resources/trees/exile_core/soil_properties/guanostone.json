@@ -1,0 +1,7 @@
+{
+  "only_if_loaded": "alexscaves",
+  "primitive_soil": "alexscaves:guanostone",
+  "acceptable_soils": [
+    "dirt_like"
+  ]
+}

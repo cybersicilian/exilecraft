@@ -176,24 +176,36 @@ final class SitePieces {
         var start=center(ctx);
         int sea=ctx.chunkGenerator().getSeaLevel();
         if (Math.abs(start.getY()-sea)>3) return Optional.empty();
+        var tm=ctx.structureTemplateManager();
+        var edgeSize=tm.getOrCreate(ResourceLocation.parse("abridged:oak/basic/edge")).getSize();
+        var spanSize=tm.getOrCreate(ResourceLocation.parse("abridged:oak/basic/base")).getSize();
+        if (edgeSize.getX()==0 || spanSize.getX()==0 || edgeSize.getZ()!=spanSize.getZ()) return Optional.empty();
+        int half=edgeSize.getZ()/2;
+        int left=-(spanSize.getX()/2), right=left+spanSize.getX()-1;
+        int first=left-edgeSize.getX(), last=right+edgeSize.getX();
         for (var dir : List.of(Direction.EAST,Direction.SOUTH)) {
-            int banks=0;
-            for (int side : new int[]{-1,1}) {
-                var edge=start.relative(dir,side*24);
+            int low=Integer.MAX_VALUE, high=Integer.MIN_VALUE;
+            for (int end : new int[]{first-1,last+1}) {
+                var edge=start.relative(dir,end);
                 int y=surface(ctx,edge.getX(),edge.getZ(),Heightmap.Types.OCEAN_FLOOR_WG);
-                if (y>=sea && y<=sea+4) banks++;
+                low=Math.min(low,y);
+                high=Math.max(high,y);
             }
-            if (banks<2 || surface(ctx,start.getX(),start.getZ(),Heightmap.Types.OCEAN_FLOOR_WG)>=sea) continue;
-            var tm=ctx.structureTemplateManager();
+            if (low<sea || high>sea+4 || high-low>1 || surface(ctx,start.getX(),start.getZ(),Heightmap.Types.OCEAN_FLOOR_WG)>=sea) continue;
+            var deck=start.atY(low);
             var processors=ctx.registryAccess().registryOrThrow(Registries.PROCESSOR_LIST).getHolderOrThrow(
                     ResourceKey.create(Registries.PROCESSOR_LIST,ResourceLocation.parse("abridged:oak")));
             var turn=dir==Direction.EAST ? Rotation.NONE : Rotation.CLOCKWISE_90;
-            return Optional.of(new GenerationStub(start,b->{
+            return Optional.of(new GenerationStub(deck,b->{
                 for (int i=-1;i<=1;i++) {
                     var element=StructurePoolElement.single("abridged:oak/basic/"+(i==0 ? "base" : "edge"),processors)
                             .apply(Projection.RIGID);
                     var rotation=i>0 ? turn.getRotated(Rotation.CLOCKWISE_180) : turn;
-                    var origin=start.relative(dir,i*16+(i>0 ? 7 : -8)).relative(dir.getClockWise(),i>0 ? 2 : -2);
+                    // Turning the last piece reverses both axes. Keep its middle
+                    // on the same line, including for a replacement template.
+                    int along=i<0 ? first : i>0 ? last : left;
+                    int across=i>0 ? edgeSize.getZ()-1-half : -half;
+                    var origin=deck.relative(dir,along).relative(dir.getClockWise(),across);
                     var box=element.getBoundingBox(tm,origin,rotation);
                     b.addPiece(new PoolElementStructurePiece(tm,element,origin,element.getGroundLevelDelta(),rotation,
                             box,LiquidSettings.IGNORE_WATERLOGGING));

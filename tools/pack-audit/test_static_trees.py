@@ -121,6 +121,12 @@ class StaticTreeTests(unittest.TestCase):
         p.f[("worldgen/placed_feature", "mod:mix")] = {"feature": "mod:mix"}
         self.assertEqual(p.tree_type("mod:mix"), "minecraft:tree")
 
+    def test_nonstandard_tree_names_cannot_bypass_the_audit(self):
+        p = pack([])
+        for kind in ("exile_wilderness:redwood", "the_sift:cave_willow"):
+            p.f[("worldgen/configured_feature", "mod:giant")] = {"type": kind, "config": {}}
+            self.assertEqual(p.tree_type("mod:giant"), kind)
+
     def test_giant_trees_have_trunk_providers(self):
         p = pack([])
         p.f[("worldgen/placed_feature", "mod:giant")] = {"feature": {"type": "mod:mega_oak", "config": {"trunk_provider": {}}}}

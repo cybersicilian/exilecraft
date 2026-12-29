@@ -1,0 +1,14 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "incendium"
+    }
+  ],
+  "type": "exile_core:species",
+  "config": {
+    "species": "dynamictrees:warped",
+    "radius": 4,
+    "spacing": 2
+  }
+}

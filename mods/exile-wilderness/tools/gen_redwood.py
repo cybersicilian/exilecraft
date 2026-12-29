@@ -436,7 +436,8 @@ w(f"assets/{NS}/lang/en_us.json", {
 for name, (width, lo, hi, hollow, placement) in TREES.items():
     w(f"data/{NS}/worldgen/configured_feature/redwood_{name}.json", {"type": f"{NS}:redwood", "config": {
         "width": width, "min_height": lo, "max_height": hi, "hollow_chance": hollow}})
-    w(f"data/{NS}/worldgen/placed_feature/redwood_{name}.json", {"feature": f"{NS}:redwood_{name}", "placement": placement + [
+    feature = f"exile_core:species/{name}_redwood" if name in ("great", "elder") else f"{NS}:redwood_{name}"
+    w(f"data/{NS}/worldgen/placed_feature/redwood_{name}.json", {"feature": feature, "placement": placement + [
         {"type": "minecraft:in_square"},
         {"type": "minecraft:surface_water_depth_filter", "max_water_depth": 0},
         {"type": "minecraft:heightmap", "heightmap": "OCEAN_FLOOR"},

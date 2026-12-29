@@ -27,7 +27,7 @@
     64,
     68
   ],
-  "max_height_difference": 3,
+  "max_height_difference": 1,
   "segments": [
     2,
     3
@@ -48,5 +48,6 @@
         }
       }
     }
-  ]
+  ],
+  "width": 7
 }

@@ -164,6 +164,7 @@
     "world.BaseHeightCacheMixin",
     "world.ParallelStepsMixin",
     "world.LevelRandomMixin",
+    "world.LivingTreeMixin",
     "world.StructureRewriteMixin",
     "world.TemplateAccess", "world.PaletteAccess",
     "world.TemplateIdMixin",

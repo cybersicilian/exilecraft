@@ -1,0 +1,5 @@
+{
+  "only_if_loaded": "alexscaves",
+  "primitive_leaves": "alexscaves:licoroot_sprout",
+  "light_requirement": 0
+}

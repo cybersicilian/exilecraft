@@ -2,6 +2,10 @@ package com.cybersicilian.exile_core.compat;
 
 import com.cybersicilian.exile_core.ExileCore;
 import java.util.ArrayList;
+import java.util.HashMap;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.GlobalPos;
+import net.minecraft.world.level.Level;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Stream;
@@ -41,11 +45,27 @@ public final class StaticTreesGameTest {
             ResourceLocation.fromNamespaceAndPath(ExileCompat.DYNAMIC_TREES, "feature_canceller_exclusions"));
     /** The other dimensions whose biomes grow Exile Core's species (#812) or Dynamic Trees' (the sky isles), by biome namespace. */
     private static final Set<String> DIMENSIONS =
-            Set.of("twilightforest", "aether", "undergarden", "deeperdarker", "exile_wilderness");
-    /** Its Nether biomes keep trees of basalt and trees that hang from the ceiling (DESIGN-CALLS.md, the #812 audit). */
+            Set.of("twilightforest", "aether", "undergarden", "deeperdarker", "exile_wilderness", "alexscaves", "the_sift", "fossilslegacy");
+    /** Its Nether biomes keep trees of basalt (DESIGN-CALLS.md, the #812 audit). */
     private static final String INCENDIUM = "incendium";
 
     private StaticTreesGameTest() {}
+
+    @GameTest(template = "empty", templateNamespace = ExileCore.MODID, batch = "exile_trees", timeoutTicks = 20)
+    public static void plantedTreesKeepTheirDimension(GameTestHelper h) {
+        var queue = new HashMap<GlobalPos, int[]>();
+        BlockPos pos = new BlockPos(17, 69, -32);
+        var cursor = pos.mutable();
+        StructureTrees.enqueue(queue, Level.OVERWORLD, cursor);
+        StructureTrees.enqueue(queue, Level.NETHER, cursor);
+        StructureTrees.enqueue(queue, Level.OVERWORLD, cursor);
+        cursor.move(1, 0, 0);
+        int[] surface = queue.remove(GlobalPos.of(Level.OVERWORLD, pos));
+        int[] nether = queue.get(GlobalPos.of(Level.NETHER, pos));
+        if (queue.size() != 1 || surface == null || nether == null || surface == nether)
+            h.fail("Same coordinates in two dimensions must tick and expire independently");
+        else h.succeed();
+    }
 
     @GameTest(template = "empty", templateNamespace = ExileCore.MODID, batch = "exile_trees", timeoutTicks = 20)
     public static void noBiomePlacesAStaticTree(GameTestHelper h) {
@@ -95,7 +115,13 @@ public final class StaticTreesGameTest {
     /** The feature type of the first static tree a placed feature places, or null (none, or a kept one). */
     private static String staticTreeType(Holder<PlacedFeature> f) {
         if (f.is(KEPT)) return null;
-        return shown(f.value()).filter(c -> c.config() instanceof TreeConfiguration || c.config() instanceof HugeFungusConfiguration)
+        return shown(f.value()).filter(c -> {
+                    if (c.config() instanceof TreeConfiguration || c.config() instanceof HugeFungusConfiguration) return true;
+                    var type = BuiltInRegistries.FEATURE.getKey(c.feature());
+                    return type != null && (type.toString().equals("exile_wilderness:redwood")
+                            || type.toString().equals("the_sift:cave_willow")
+                            || type.getNamespace().equals("alexscaves") && type.getPath().contains("_tree"));
+                })
                 .map(c -> String.valueOf(BuiltInRegistries.FEATURE.getKey(c.feature())))
                 .findFirst().orElse(null);
     }

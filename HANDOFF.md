@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 00:49 MST, by codex-mcp-client: #3799 Party flags, 15s pings, Navigation accuracy. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 01:06 MST, by codex-mcp-client: #3798 Intact crossings, protected timber and dimension-scoped DT growth. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2026-12-29 · [Worldgen](docs/worldgen.md#bridges) #3798 #3497** · Intact spans, protected frames and living trees. Verify new banks, cave growth and redwoods in .9.
 
 **2026-12-29 · Trade #3798** · Local counters, gestures and shop fixes. Java 21 and 57 tests passed. .9 play pending.
 
@@ -435,6 +437,8 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - [December 27 and earlier decisions](docs/handoff/earlier-checks-and-decisions-2026-12-28.md#earlier-decisions).
 
 ## Deltas
+
+- **2026-12-29 01:06 MST** · codex-mcp-client · `h-1b0539` — #3798 Intact crossings, protected timber and dimension-scoped DT growth. **Next:** Fresh terrain and paired tree checks in .9 (#3798, #3497).
 
 - **2026-12-28 23:47 MST** · codex-mcp-client · `h-9a33a2` — #3790 Fitted door, bed and sleeping bag recipes use parts directly. **Next:** Run ShelterGameTest, WhittleGameTest and Survival checks in the combined .9 build.
 - **2026-12-28 23:31 MST** · codex-mcp-client · `h-a82977` — #3798 Added since-8.json to the shared .9 check. **Next:** Run night9/check.py in main.
