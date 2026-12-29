@@ -110,7 +110,7 @@
           "text": "stick a spear upright in the ground to mark a spot or tie a lead to",
           "level": 5,
           "needs": "a spear or trident",
-          "how": "Alt + Use · Plant a lead post."
+          "how": "Alt + Use · Plant the spear upright. Tie a lead to it or break it to recover it."
         },
         {
           "id": "walking_staff",

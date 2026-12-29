@@ -106,8 +106,8 @@ public final class NtglGunsmithing {
                 || !FLINTLOCK.equals(BuiltInRegistries.ITEM.getKey(e.getStack().getItem()))) return;
         if (shooter instanceof ServerPlayer p && NicheActs.real(p) && ExileSkills.has(p, PERCUSSION_LOCK)) return;
         if (com.cybersicilian.exile_core.skills.FieldShots.primed(e.getStack())) return;
+        if (shooter instanceof ServerPlayer p && com.cybersicilian.exile_core.skills.FeatKit.feat(p,"oilskin")) return;
         if (shooter.getRandom().nextDouble() >= WET_MISFIRE) return;
-        if (shooter instanceof ServerPlayer p && com.cybersicilian.exile_core.skills.FieldLab.dryPrime(p)) return;
         com.cybersicilian.exile_core.skills.FieldShots.jam(e.getStack());
         e.setCanceled(true);
         level.playSound(null, shooter.getX(), shooter.getY(), shooter.getZ(), SoundEvents.DISPENSER_FAIL, SoundSource.PLAYERS, 0.8F, 1.6F);

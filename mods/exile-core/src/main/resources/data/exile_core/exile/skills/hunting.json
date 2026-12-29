@@ -180,8 +180,8 @@
           "name": "Carry Pole",
           "text": "sling a kill on a pole and carry it home whole, to dress it there",
           "level": 5,
-          "needs": "stick beside your fresh kill",
-          "how": "Alt + Use · Sling the drops together. Use again on the ground to dress it."
+          "needs": "a stick near whole game or with game in your off hand",
+          "how": "Alt + Use · Sling the carcass. Dress it on the ground with an off-hand knife."
         },
         {
           "id": "sheds",

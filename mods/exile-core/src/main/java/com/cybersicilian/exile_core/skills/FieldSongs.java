@@ -91,7 +91,7 @@ public final class FieldSongs {
         d.putString("tune",tune.substring(Math.max(0,tune.length()-96))); start(p,"music",80);
     }
     static void use(PlayerInteractEvent.RightClickItem e) {
-        if(e.getEntity() instanceof ServerPlayer p && OddJobsWaveEightPerks.isInstrument(e.getItemStack())
+        if(e.getEntity() instanceof ServerPlayer p && FightWaveTwoPerks.isInstrument(e.getItemStack())
                 && !p.getCooldowns().isOnCooldown(e.getItemStack().getItem())) heard(p,null);
     }
     static boolean play(PerkAction c) {
@@ -115,7 +115,7 @@ public final class FieldSongs {
 
     static void join(ServerPlayer performer, ServerPlayer p) {
         int ticks = SkillGains.raised(140, 140 * ExileSkills.bonus(performer, "performance.song_duration"), 1200);
-        fx(p,MobEffects.DIG_SPEED,ticks); start(p,"singing",ticks);
+        Ensemble.join(performer,p); start(p,"singing",ticks);
         p.serverLevel().sendParticles(ParticleTypes.NOTE,p.getX(),p.getEyeY()+.4,p.getZ(),1,0,0,0,0);
     }
     private static String title(ItemStack stack) {
@@ -127,6 +127,7 @@ public final class FieldSongs {
         String song=melody==null?title(p.getMainHandItem()):melody.getPath().replace('_',' ');
         if(melody!=null) d.putString("lastSong",song);
         if(!ready(p,"beat",4) && melody==null) return;
+        Ensemble.startSong(p,song);
         for(ServerPlayer q:near(p,ServerPlayer.class,12)) if(q.isShiftKeyDown()) {
             if(has(q,"musicianship.hum_a_few_bars")) remember(q,song);
             if(has(p,"performance.hum_along") && Fellows.sameParty(p,q) && !OddJobsWaveEightPerks.isInstrument(q.getMainHandItem())) join(p,q);
@@ -149,10 +150,7 @@ public final class FieldSongs {
                 || has(p,"carousing.bar_song") || has(p,"musicianship.busk")) join(p);
     }
     static void tick(ServerPlayer p) {
-        if(p.tickCount%20!=0 || !active(p,"singing")) return;
-        if(active(p,"tuned") && has(p,"performance.tune_up") && state(p).getLong("singing")-p.level().getGameTime()<=20) {
-            state(p).remove("tuned"); join(p);
-        }
+        Ensemble.tick(p);
     }
     static boolean twilight(PerkAction c) {
         long t=LocalSky.solarTickOfDayAt(c.l,c.b);

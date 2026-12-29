@@ -103,8 +103,8 @@
           "name": "Orchestra",
           "text": "your constructs fuse into one large construct for a while",
           "level": 90,
-          "needs": "your constructs",
-          "how": "Fuse your constructs into one large construct for a while."
+          "needs": "redstone block and two or more of your constructs",
+          "how": "Alt + Use · Fuse nearby units into the chosen leader for 30 seconds."
         }
       ]
     },
@@ -141,8 +141,8 @@
           "name": "Custom Chassis",
           "text": "choose a construct's head (scout, brawler or carrier)",
           "level": 25,
-          "needs": "a construct",
-          "how": "Choose a construct's head: scout, brawler or carrier."
+          "needs": "spyglass, sword or axe, chest or barrel",
+          "how": "Alt + Use · Fit a scout, brawler or carrier head to your construct."
         },
         {
           "id": "spotter",
@@ -165,8 +165,8 @@
           "name": "Familiar",
           "text": "one construct stays out between fights and learns one trick you teach it",
           "level": 90,
-          "needs": "a construct",
-          "how": "Keep one construct out between fights and teach it one trick."
+          "needs": "name tag or amethyst shard on your construct",
+          "how": "Alt + Use · Teach one lasting companion to fetch with a tag or scout with a shard."
         }
       ]
     },
@@ -195,40 +195,40 @@
           "name": "Pack Up",
           "text": "pick a placed sentry up whole, deck and all",
           "level": 15,
-          "needs": "a placed sentry",
-          "how": "Pick a placed sentry up whole, deck and all."
+          "needs": "empty hand on a spell sentry",
+          "how": "Alt + Use · Pack up the sentry with its spell deck."
         },
         {
           "id": "tripline",
           "name": "Tripline",
           "text": "wire a sentry to a tripwire so it fires only when the wire is crossed",
           "level": 25,
-          "needs": "a sentry and a tripwire",
-          "how": "Wire a sentry to a tripwire; it fires only when the wire is crossed."
+          "needs": "string on a spell sentry beside a tripwire",
+          "how": "Alt + Use · Connect the nearest wire, or tap again to unwire."
         },
         {
           "id": "relay",
           "name": "Relay",
           "text": "two sentries in sight of each other share targets",
           "level": 40,
-          "needs": "two sentries",
-          "how": "Works by itself: two sentries in sight of each other share targets."
+          "needs": "two spell sentries",
+          "how": "Place your sentries in sight of each other to share a target."
         },
         {
           "id": "carried_post",
           "name": "Carried Post",
           "text": "mount a sentry on a construct, which carries it",
           "level": 65,
-          "needs": "a sentry and a construct",
-          "how": "Mount a sentry on a construct; the construct carries it."
+          "needs": "your construct and a packed spell sentry",
+          "how": "Alt + Use · Mount its deck or use an empty hand to retrieve it."
         },
         {
           "id": "standing_guard",
           "name": "Standing Guard",
           "text": "your sentries stay out when you leave and hold the spot until you return",
           "level": 90,
-          "needs": "your sentries",
-          "how": "Works by itself: your sentries stay out when you leave and hold the spot until you return."
+          "needs": "a spell sentry with a deck",
+          "how": "Leave the post and your sentry watches for enemies while the area stays loaded."
         }
       ]
     }

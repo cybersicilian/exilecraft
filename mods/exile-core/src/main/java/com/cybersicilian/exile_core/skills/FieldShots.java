@@ -43,7 +43,7 @@ public final class FieldShots {
     static boolean gun(ItemStack s) { return GunsmithingPerks.isFirearm(s) && s.isDamageableItem() || ntgl() && NtglPerks.weapon(s); }
     static boolean loaded(ServerPlayer p,ItemStack s) { return CrossbowItem.isCharged(s) || ntgl() && NtglPerks.loaded(s,p); }
     public static void jam(ItemStack gun) { mark(gun,"jam","1"); }
-    public static boolean primed(ItemStack gun) { return marked(gun,"clean") || marked(gun,"wadding"); }
+    public static boolean primed(ItemStack gun) { return marked(gun,"grains") || marked(gun,"clean") || marked(gun,"wadding"); }
     public static boolean safety(ServerPlayer p,ItemStack gun) {
         return marked(gun,"half") && (p.fallDistance>1 || p.hurtTime>0);
     }
@@ -102,7 +102,7 @@ public final class FieldShots {
                 c -> c.hand("flint|.*pebble"), c -> flick(c,false));
         add("throwing.skip_a_stone", "flint or pebble", "Skip across water.",
                 c -> c.hand("flint|.*pebble"), c -> skip(c));
-        add("throwing.plant", "a spear or trident", "Plant a lead post.",
+        add("throwing.plant", "a spear or trident", "Plant the spear upright. Tie a lead to it or break it to recover it.",
                 c -> c.edit() && c.hand(".*(spear|trident)") && c.face==Direction.UP && c.l.isEmptyBlock(c.b.above()), c -> {
             return FieldMarks.plant(c);
         });
@@ -112,7 +112,16 @@ public final class FieldShots {
         mark(c.h,"jam",""); mark(c.h,"clean","1"); sound(c.p,SoundEvents.LEVER_CLICK,1); return true;
     }
     static boolean unload(PerkAction c) {
-        if(!CrossbowItem.isCharged(c.h)) return ntgl() && NtglPerks.unload(c.h,c.p);
+        if(!CrossbowItem.isCharged(c.h)) {
+            if(!ntgl() || !NtglPerks.unload(c.h,c.p))return false;
+            if(marked(c.h,"grains")){
+                var powder=named(Items.GUNPOWDER,"Corned powder");
+                mark(powder,"corned","1");
+                mark(c.h,"grains","");
+                give(c.p,powder);
+            }
+            return true;
+        }
         var load=c.h.get(DataComponents.CHARGED_PROJECTILES);
         if(load==null || load.getItems().isEmpty()) return false;
         ItemStack round=load.getItems().getFirst().copyWithCount(1);
@@ -183,6 +192,7 @@ public final class FieldShots {
     }
     public static void round(ServerPlayer p,Entity shot,ItemStack gun) {
         var d=state(p);
+        if(marked(gun,"grains")) mark(gun,"grains","");
         if(marked(gun,"clean")) mark(gun,"clean","");
         if(marked(gun,"wadding")) mark(gun,"wadding","");
         if(has(p,"gunnery.tracers")) {

@@ -39,6 +39,9 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 final class FieldOrders {
     private static final Map<ServerPlayer,Deque<BlockPos>> trails=new WeakHashMap<>();
     static void init() {
+        SentryOrders.init();
+        ConstructOrders.init();
+        Artillery.init();
         ServerPerkTicks.add(e -> tick((ServerPlayer)e.getEntity()));
         add("commanding.at_ease", "empty hand, out of combat", "Call your units to rest or wake them. Carry food to mend them.",
                 c -> c.h.isEmpty() && c.target==null && !fighting(c.p), c -> {
@@ -76,18 +79,6 @@ final class FieldOrders {
             state(unit).putUUID("borrower",c.target.getUUID()); start(unit,"loan",2400);
             state(unit).remove("combat"); glance(c.p,unit); return true;
         });
-        add("summoning.face_about", "empty hand on a sentry", "Point it in the direction you face.",
-                c -> sentry(c) && c.s.hasProperty(BlockStateProperties.HORIZONTAL_FACING), c -> c.l.setBlockAndUpdate(c.b,c.s.setValue(BlockStateProperties.HORIZONTAL_FACING,c.p.getDirection())));
-        add("summoning.hold_fire", "empty hand on a sentry", "Toggle hold fire.",
-                c -> sentry(c), c -> {
-            var be=(TurretBlockEntity)c.l.getBlockEntity(c.b);
-            var old=be.settings();
-            be.configure(new TurretBlockEntity.Settings(old.priority(),!old.stoodDown(),old.fed()));
-            sound(c.p,SoundEvents.LEVER_CLICK,old.stoodDown()?1:.6f); return true;
-        });
-    }
-    static boolean sentry(PerkAction c) {
-        return c.edit() && c.h.isEmpty() && !Locks.keepsOut(c.l,c.b,c.p) && c.l.getBlockEntity(c.b) instanceof TurretBlockEntity;
     }
     static boolean mine(Mob m,ServerPlayer p) {
         return m!=null && (Servants.servantOf(m,p) || m.getType().is(SkillActs.MINIONS)
@@ -105,7 +96,8 @@ final class FieldOrders {
         var standard=d.hasUUID("standard") && has(p,"commanding.colour_party") && p.serverLevel().getEntity(d.getUUID("standard")) instanceof Mob m
                 && mine(m,p) && m.getOffhandItem().is(ItemTags.BANNERS)?m:null;
         boolean heel=has(p,"summoning.heel");
-        if(!rest && standard==null && !heel && !has(p,"summoning.on_loan") && !has(p,"commanding.at_ease")) return;
+        boolean trained=has(p,"summoning.custom_chassis") || has(p,"summoning.familiar");
+        if(!trained && !rest && standard==null && !heel && !has(p,"summoning.on_loan") && !has(p,"commanding.at_ease")) return;
         var trail=trails.computeIfAbsent(p,k->new ArrayDeque<>());
         if(!p.blockPosition().equals(trail.peekLast())) {
             if(trail.size()>=32) trail.removeFirst();
@@ -137,6 +129,7 @@ final class FieldOrders {
                 continue;
             }
             if(u.contains("resting") && unit instanceof TamableAnimal pet) { pet.setInSittingPose(pet.isOrderedToSit()); u.remove("resting"); }
+            if(trained)ConstructOrders.command(p,unit);
             if(unit.getTarget()!=null) continue;
             if(heel && u.getBoolean("heel")) {
                 var steps=new ArrayList<>(trail);

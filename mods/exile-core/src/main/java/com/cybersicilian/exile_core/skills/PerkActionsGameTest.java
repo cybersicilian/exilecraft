@@ -86,6 +86,19 @@ public final class PerkActionsGameTest {
     }
 
     @GameTest(template="empty",templateNamespace="exile_core",batch="perk_verbs")
+    public static void sentryAndRangingControls(GameTestHelper h) {
+        h.assertTrue(Ensemble.onBeat(10) && Ensemble.onBeat(22) && !Ensemble.onBeat(15),"Wrong beat window");
+        h.assertTrue(Ensemble.drain(6,true)==4 && Ensemble.drain(6,false)==5 && Ensemble.drain(1,true)==0,"Wrong Inspiration cost");
+        for(boolean held:new boolean[]{true,false})for(boolean wired:new boolean[]{true,false}){
+            h.assertTrue(SentryOrders.accepts(held,wired,true)==(wired && !held),"Wrong tripwire gate");
+            h.assertTrue(SentryOrders.accepts(held,wired,false)==(!wired && !held),"Wrong redstone gate");
+        }
+        h.assertTrue(Artillery.rangeLift(40,40)==0 && Artillery.rangeLift(40,20)>0
+                && Artillery.rangeLift(40,60)<0,"Wrong elevation correction");
+        h.succeed();
+    }
+
+    @GameTest(template="empty",templateNamespace="exile_core",batch="perk_verbs")
     public static void everyActionHasAGuide(GameTestHelper h) {
         if(PerkAction.actions.isEmpty()) { h.fail("Empty action registry"); return; }
         for(var entry:PerkAction.actions.entrySet()) {

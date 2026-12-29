@@ -41,7 +41,7 @@ import net.minecraft.tags.DamageTypeTags;
 final class FieldAftermath {
     static void init() {
         NeoForge.EVENT_BUS.addListener(FieldAftermath::death);
-        NeoForge.EVENT_BUS.addListener(FieldAftermath::drops);
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, FieldAftermath::drops);
         NeoForge.EVENT_BUS.addListener(FieldAftermath::incoming);
         NeoForge.EVENT_BUS.addListener(FieldAftermath::dig);
         ServerPerkTicks.add(e->tick((ServerPlayer)e.getEntity()));
@@ -49,8 +49,8 @@ final class FieldAftermath {
                 c -> c.edit() && c.h.isEmpty() && (c.s.is(BlockTags.LOGS) || c.s.is(BlockTags.PLANKS)) && active(c.p,"mishap"), c -> {
             c.data.remove("mishap"); sound(c.p,SoundEvents.WOOD_HIT,1); return c.buff("knocked",1200);
         });
-        add("hunting.carry_pole", "stick beside your fresh kill", "Sling the drops together. Use again on the ground to dress it.",
-                c -> marked(c.h,"kill")?c.edit():c.hand("stick|.*_pole") && active(c.p,"killed"), c -> carry(c));
+        add("hunting.carry_pole", "a stick near whole game or with game in your off hand", "Sling the carcass. Dress it on the ground with an off-hand knife.",
+                FieldGear::match, FieldGear::carry);
         add("lich.bone_pile", "three bones on the ground", "Heap the bones. Return empty-handed to raise a servant.",
                 c -> LichPerks.lich(c.p) && c.edit() && (c.h.is(Items.BONE) || c.h.isEmpty() && FieldMarks.markedAt(c.l,c.b,"bones")), c -> bones(c));
         add("lich.bottle_a_soul", "a glass bottle near your recent kill", "Catch the soul, or release a bottled soul into your reserve.",
@@ -86,8 +86,7 @@ final class FieldAftermath {
                 state(q).putUUID("friend",p.getUUID()); start(q,"fallen",6000);
             }
         } else if(e.getEntity() instanceof Animal animal && e.getSource().getEntity() instanceof ServerPlayer p && has(p,"hunting.carry_pole")) {
-            for(var item:e.getDrops()) state(item).putUUID("kill",animal.getUUID());
-            state(p).putUUID("quarry",animal.getUUID()); state(p).putString("game",label(animal)); start(p,"killed",300);
+            FieldGear.kill(e,animal,p);
         }
     }
     static boolean guard(PerkAction c) {
@@ -97,22 +96,6 @@ final class FieldAftermath {
             item.setTarget(friend); item.setUnlimitedLifetime(); item.setDeltaMovement(Vec3.ZERO); found=true;
         }
         return found;
-    }
-    static boolean carry(PerkAction c) {
-        if(marked(c.h,"kill")) {
-            if(!allowed(c.p,c.b.above())) return false;
-            var cargo=c.h.get(DataComponents.CONTAINER);
-            if(cargo==null) return false;
-            c.h.shrink(1);
-            cargo.stream().forEach(s->Block.popResource(c.l,c.b.above(),s)); return true;
-        }
-        var items=near(c.p,ItemEntity.class,4).stream().filter(i->state(i).hasUUID("kill")
-                && state(i).getUUID("kill").equals(c.data.getUUID("quarry")) && FieldObjects.packable(i.getItem())).limit(27).toList();
-        if(items.isEmpty()) return false;
-        var pole=named(Items.STICK,c.data.getString("game"));
-        mark(pole,"kill","1"); pole.set(DataComponents.MAX_STACK_SIZE,1);
-        pole.set(DataComponents.CONTAINER,ItemContainerContents.fromItems(items.stream().map(i->i.getItem().copy()).toList()));
-        items.forEach(Entity::discard); return c.make(pole);
     }
     static boolean bones(PerkAction c) {
         if(c.h.is(Items.BONE)) return FieldMarks.place(c,"bones",3,24000);

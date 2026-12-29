@@ -45,8 +45,8 @@
           "name": "Not In",
           "text": "when the collector knocks, stay still and they go away until tomorrow",
           "level": 5,
-          "needs": "",
-          "how": "Stand still indoors when a tithe falls short. The court hears of it tomorrow."
+          "needs": "shelter and a closed door",
+          "how": "When the collector knocks for an unpaid tithe, stay still and leave the door shut through both knocks. The collector returns tomorrow."
         },
         {
           "id": "receipt",

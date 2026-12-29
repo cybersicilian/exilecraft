@@ -55,7 +55,7 @@
           "name": "Lay the Gun",
           "text": "sight along a cannon's barrel and the line of its shot shows before you fire",
           "level": 10,
-          "needs": "a cannon",
+          "needs": "an assembled cannon mount",
           "how": "Alt + Use · Sight along the barrel."
         },
         {
@@ -64,23 +64,23 @@
           "text": "the first shell's landing corrects the next shot's aim",
           "level": 15,
           "needs": "a cannon",
-          "how": "Fire a cannon: the first shell's landing corrects the next shot's aim."
+          "how": "Take the seat or sneak and use the mount empty-handed. Sight your target when firing. Fire again within ten seconds of impact to use the correction."
         },
         {
           "id": "crew_call",
           "name": "Crew Call",
           "text": "another player at your cannon loads while you aim",
           "level": 25,
-          "needs": "a cannon",
-          "how": "Aim a cannon while another player loads it."
+          "needs": "assembled cannon and party member",
+          "how": "Sneak and use the mount empty-handed. Aim while a nearby ally sneaks and uses ammunition on the mount."
         },
         {
           "id": "clear_squib",
           "name": "Clear Squib",
           "text": "knock a stuck shell out of a barrel without taking the cannon apart",
           "level": 40,
-          "needs": "a cannon",
-          "how": "Use on a cannon with a stuck shell to knock it out."
+          "needs": "stick and stuck shell",
+          "how": "Sneak and use the stick to knock the shell free at the cannon mount."
         },
         {
           "id": "counter_battery",
@@ -95,8 +95,8 @@
           "name": "Broadside",
           "text": "every cannon you crew fires in one volley",
           "level": 90,
-          "needs": "cannons you crew",
-          "how": "Fire once to loose every cannon you crew in one volley."
+          "needs": "torch or flint and steel",
+          "how": "Sneak and use each mount empty-handed to crew it for two minutes. Repeat with a torch to fire your nearby battery."
         }
       ]
     },
@@ -211,16 +211,16 @@
           "name": "Patch",
           "text": "repair a turret mid-raid with scrap of the metal its frame was built from",
           "level": 65,
-          "needs": "scrap of the turret's metal",
-          "how": "Use scrap on a turret mid-raid to repair it."
+          "needs": "matching frame material",
+          "how": "During a raid, sneak and use the missing frame part on the turret to fit it."
         },
         {
           "id": "killzone",
           "name": "Killzone",
           "text": "mark an area, and every turret and sentry you own fires only into it until the raid ends",
           "level": 90,
-          "needs": "",
-          "how": "Mark an area and every turret and sentry you own fires only into it until the raid ends."
+          "needs": "spyglass or banner",
+          "how": "During a raid, sneak and use the ground to focus nearby guns and sentries on that spot until the raid ends."
         }
       ]
     }

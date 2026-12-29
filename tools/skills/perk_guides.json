@@ -3099,8 +3099,8 @@
   "how": "Play a song and it holds for a whole boss fight."
  },
  "performance.call_and_response": {
-  "needs": "an instrument",
-  "how": "Have an ally hit a foe on the beat of your song to fill your Inspiration."
+  "needs": "an ally in earshot",
+  "how": "Have an ally strike a foe on your half-second beat to refill Inspiration."
  },
  "performance.charge_call": {
   "needs": "an instrument",
@@ -3119,32 +3119,32 @@
   "how": "Play a different song beside another bard to join a chorus."
  },
  "performance.grand_chorus": {
-  "needs": "an instrument",
-  "how": "Play in one song with three players so everyone gets every song's effect."
+  "needs": "three participants",
+  "how": "Play together or lead a count-in. Three voices share the group’s ongoing song effects."
  },
  "performance.harmony": {
-  "needs": "an instrument",
-  "how": "Play with other players in earshot to fill each other's Inspiration."
+  "needs": "another player making music",
+  "how": "Play together within 16 blocks to fill each other’s Inspiration."
  },
  "performance.lullaby": {
   "needs": "an instrument",
   "how": "Play a song to put animals and unalert mobs to sleep."
  },
  "performance.medley": {
-  "needs": "an instrument",
-  "how": "Play a second song while another holds, at twice the Inspiration."
+  "needs": "two different songs",
+  "how": "Play the second song on the beat. Holding both costs two Inspiration each second."
  },
  "performance.shatter_note": {
-  "needs": "an instrument",
-  "how": "Play a high call to break the guard of glass and crystal foes."
+  "needs": "Seek horn or a high note block",
+  "how": "Sound the horn or strike a high note to break the guard of nearby glass and crystal foes."
  },
  "performance.stand_fast": {
   "needs": "an instrument",
   "how": "Play a call: allies cannot be staggered for a few seconds."
  },
  "performance.townsong": {
-  "needs": "an instrument",
-  "how": "Play near townsfolk and they work faster and warm to you."
+  "needs": "an instrument near townsfolk",
+  "how": "Play for townsfolk to earn favour. Working villagers replenish their trades."
  },
  "performance.warning_note": {
   "needs": "an instrument",
@@ -3726,20 +3726,20 @@
   "how": "A charge of yours that goes off against a door or wall opens it without hurting what's inside."
  },
  "siegecraft.broadside": {
-  "needs": "cannons you crew",
-  "how": "Fire once to loose every cannon you crew in one volley."
+  "needs": "torch or flint and steel",
+  "how": "Sneak and use each mount empty-handed to crew it for two minutes. Repeat with a torch to fire your nearby battery."
  },
  "siegecraft.clear_squib": {
-  "needs": "a cannon",
-  "how": "Use on a cannon with a stuck shell to knock it out."
+  "needs": "stick and stuck shell",
+  "how": "Sneak and use the stick to knock the shell free at the cannon mount."
  },
  "siegecraft.counter_battery": {
   "needs": "",
   "how": "Works by itself: an enemy shell that lands near you marks where it came from."
  },
  "siegecraft.crew_call": {
-  "needs": "a cannon",
-  "how": "Aim a cannon while another player loads it."
+  "needs": "assembled cannon and party member",
+  "how": "Sneak and use the mount empty-handed. Aim while a nearby ally sneaks and uses ammunition on the mount."
  },
  "siegecraft.defuse": {
   "needs": "",
@@ -3754,16 +3754,16 @@
   "how": "Crouch and throw a charge to give it a half-length fuse."
  },
  "siegecraft.killzone": {
-  "needs": "",
-  "how": "Mark an area and every turret and sentry you own fires only into it until the raid ends."
+  "needs": "spyglass or banner",
+  "how": "During a raid, sneak and use the ground to focus nearby guns and sentries on that spot until the raid ends."
  },
  "siegecraft.mines": {
   "needs": "a charge",
   "how": "Crouch and use a charge on the top of a block to bury it."
  },
  "siegecraft.patch": {
-  "needs": "scrap of the turret's metal",
-  "how": "Use scrap on a turret mid-raid to repair it."
+  "needs": "matching frame material",
+  "how": "During a raid, sneak and use the missing frame part on the turret to fit it."
  },
  "siegecraft.priority": {
   "needs": "a turret",
@@ -3771,7 +3771,7 @@
  },
  "siegecraft.ranging_shot": {
   "needs": "a cannon",
-  "how": "Fire a cannon: the first shell's landing corrects the next shot's aim."
+  "how": "Take the seat or sneak and use the mount empty-handed. Sight your target when firing. Fire again within ten seconds of impact to use the correction."
  },
  "siegecraft.undermine": {
   "needs": "a charge",
@@ -4098,32 +4098,32 @@
   "how": "Tag a target with your whip to turn every construct on it."
  },
  "summoning.carried_post": {
-  "needs": "a sentry and a construct",
-  "how": "Mount a sentry on a construct; the construct carries it."
+  "needs": "your construct and a packed spell sentry",
+  "how": "Alt + Use · Mount its deck or use an empty hand to retrieve it."
  },
  "summoning.custom_chassis": {
-  "needs": "a construct",
-  "how": "Choose a construct's head: scout, brawler or carrier."
+  "needs": "spyglass, sword or axe, chest or barrel",
+  "how": "Alt + Use · Fit a scout, brawler or carrier head to your construct."
  },
  "summoning.familiar": {
-  "needs": "a construct",
-  "how": "Keep one construct out between fights and teach it one trick."
+  "needs": "name tag or amethyst shard on your construct",
+  "how": "Alt + Use · Teach one lasting companion to fetch with a tag or scout with a shard."
  },
  "summoning.formation": {
   "needs": "a whip",
   "how": "Sneak and use a whip on a block; your constructs go and guard that spot."
  },
  "summoning.orchestra": {
-  "needs": "your constructs",
-  "how": "Fuse your constructs into one large construct for a while."
+  "needs": "redstone block and two or more of your constructs",
+  "how": "Alt + Use · Fuse nearby units into the chosen leader for 30 seconds."
  },
  "summoning.pack_up": {
-  "needs": "a placed sentry",
-  "how": "Pick a placed sentry up whole, deck and all."
+  "needs": "empty hand on a spell sentry",
+  "how": "Alt + Use · Pack up the sentry with its spell deck."
  },
  "summoning.relay": {
-  "needs": "two sentries",
-  "how": "Works by itself: two sentries in sight of each other share targets."
+  "needs": "two spell sentries",
+  "how": "Place your sentries in sight of each other to share a target."
  },
  "summoning.rewind": {
   "needs": "a construct",
@@ -4138,16 +4138,16 @@
   "how": "Works by itself: foes your constructs can see glow through walls."
  },
  "summoning.standing_guard": {
-  "needs": "your sentries",
-  "how": "Works by itself: your sentries stay out when you leave and hold the spot until you return."
+  "needs": "a spell sentry with a deck",
+  "how": "Leave the post and your sentry watches for enemies while the area stays loaded."
  },
  "summoning.swap": {
   "needs": "a construct",
   "how": "Trade places with one of your constructs."
  },
  "summoning.tripline": {
-  "needs": "a sentry and a tripwire",
-  "how": "Wire a sentry to a tripwire; it fires only when the wire is crossed."
+  "needs": "string on a spell sentry beside a tripwire",
+  "how": "Alt + Use · Connect the nearest wire, or tap again to unwire."
  },
  "summoning.whistle": {
   "needs": "a goat horn",
@@ -4946,7 +4946,7 @@
  },
  "chemistry.corned_powder": {
   "needs": "gunpowder and off-hand sieve or mesh",
-  "how": "Alt + Use · Press wet powder through the mesh."
+  "how": "Alt + Use · Press wet powder through the mesh. Right-click a loaded flintlock with the grains to prime it."
  },
  "chemistry.sand_bucket": {
   "needs": "sand",
@@ -5137,8 +5137,8 @@
   "how": "Drop food on the ground to draw game."
  },
  "hunting.carry_pole": {
-  "needs": "stick beside your fresh kill",
-  "how": "Alt + Use · Sling the drops together. Use again on the ground to dress it."
+  "needs": "a stick near whole game or with game in your off hand",
+  "how": "Alt + Use · Sling the carcass. Dress it on the ground with an off-hand knife."
  },
  "hunting.sheds": {
   "needs": "",
@@ -5189,7 +5189,7 @@
   "how": "Alt + Use · Swab a cannon for its next charge."
  },
  "siegecraft.lay_the_gun": {
-  "needs": "a cannon",
+  "needs": "an assembled cannon mount",
   "how": "Alt + Use · Sight along the barrel."
  },
  "siegecraft.tamping": {
@@ -5614,7 +5614,7 @@
  },
  "throwing.plant": {
   "needs": "a spear or trident",
-  "how": "Alt + Use · Plant a lead post."
+  "how": "Alt + Use · Plant the spear upright. Tie a lead to it or break it to recover it."
  },
  "throwing.walking_staff": {
   "needs": "a spear",
@@ -6209,8 +6209,8 @@
   "how": "Throw seed at the ground."
  },
  "bird_feeding.perch": {
-  "needs": "seed",
-  "how": "Alt + Use · Feed a bird to bring it onto your shoulder."
+  "needs": "empty hand and a fed bird",
+  "how": "Alt + Use · Hold out your arm to a bird you have fed."
  },
  "carousing.run_a_tab": {
   "needs": "a tavern and a bartender",
@@ -6485,8 +6485,8 @@
   "how": "Watch a strike."
  },
  "tax_evasion.not_in": {
-  "needs": "",
-  "how": "Stand still indoors when a tithe falls short. The court hears of it tomorrow."
+  "needs": "shelter and a closed door",
+  "how": "When the collector knocks for an unpaid tithe, stay still and leave the door shut through both knocks. The collector returns tomorrow."
  },
  "tax_evasion.receipt": {
   "needs": "paper",

@@ -41,6 +41,7 @@
     "LoadingToolMixin",
     "BoatStrokeMixin",
     "CannonLoadMixin",
+    "CannonSwabMixin",
     "CannonHandLoadMixin",
     "CreateTrainStopMixin",
     "CampfireColdMixin",

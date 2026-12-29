@@ -1,6 +1,10 @@
 package com.cybersicilian.exile_core.compat.cbc;
 
 import com.cybersicilian.exile_core.ExileCore;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
 import java.lang.invoke.MethodHandle;
 import java.lang.invoke.MethodHandles;
 import java.lang.invoke.MethodType;
@@ -80,6 +84,82 @@ public final class CbcMounts {
             fail(t);
             return false;
         }
+    }
+
+    /** Send a rising and falling fire signal without changing assembly or creating ammunition. */
+    public static boolean volley(Level l,BlockPos pos) {
+        var be=mount(l,pos);
+        if(be==null || !running(l,pos))return false;
+        try {
+            var method=be.getClass().getMethod("onRedstoneUpdate",boolean.class,boolean.class,boolean.class,boolean.class,int.class);
+            method.invoke(be,true,true,true,false,15);
+            method.invoke(be,true,true,false,true,0);
+            return true;
+        } catch(ReflectiveOperationException | LinkageError e){return false;}
+    }
+
+    public static net.minecraft.world.entity.Entity gun(Level l,BlockPos pos){
+        var be=mount(l,pos);
+        if(be==null || !running(l,pos))return null;
+        try {
+            return be.getClass().getMethod("getContraption").invoke(be) instanceof net.minecraft.world.entity.Entity gun ? gun:null;
+        } catch(ReflectiveOperationException | LinkageError e){return null;}
+    }
+
+    public record Bore(Vec3 muzzle,Vec3 direction) {}
+
+    /** Project the assembled barrel's centreline using the same transformation as the shot. */
+    public static Bore bore(Entity gun) {
+        try {
+            var cannon=gun.getClass().getMethod("getContraption").invoke(gun);
+            var axis=(Direction)cannon.getClass().getMethod("initialOrientation").invoke(cannon);
+            var blocks=(java.util.Map<?,?>)cannon.getClass().getMethod("getBlocks").invoke(cannon);
+            var end=(BlockPos)cannon.getClass().getMethod("getStartPos").invoke(cannon);
+            while(blocks.containsKey(end))end=end.relative(axis);
+            var transform=gun.getClass().getMethod("toGlobalVector",Vec3.class,float.class);
+            var start=(Vec3)transform.invoke(gun,BlockPos.ZERO.getCenter(),0f);
+            var mouth=(Vec3)transform.invoke(gun,end.relative(axis).getCenter(),0f);
+            return new Bore(mouth,mouth.subtract(start).normalize());
+        } catch(ReflectiveOperationException | LinkageError e){return null;}
+    }
+
+    /** CBC keeps both a live bore and a snapshot for disassembly. Clear only a recorded squib, updating both. */
+    public static ItemStack clear(Entity gun){
+        var d=gun.getPersistentData();
+        if(!d.contains("exile_squib") || d.getInt("exile_stuck")<=0)return ItemStack.EMPTY;
+        var pos=BlockPos.of(d.getLong("exile_squib"));
+        try {
+            var cannon=gun.getClass().getMethod("getContraption").invoke(gun);
+            var axis=(Direction)cannon.getClass().getMethod("initialOrientation").invoke(cannon);
+            var live=(java.util.Map<?,?>)cannon.getClass().getField("presentBlockEntities").get(cannon);
+            var blocks=(java.util.Map<?,?>)cannon.getClass().getMethod("getBlocks").invoke(cannon);
+            if(!(live.get(pos) instanceof BlockEntity be) || !(blocks.get(pos) instanceof StructureBlockInfo segment)
+                    || segment.nbt()==null)return ItemStack.EMPTY;
+            var bore=be.getClass().getMethod("cannonBehavior").invoke(be);
+            if(!(bore.getClass().getMethod("block").invoke(bore) instanceof StructureBlockInfo info))return ItemStack.EMPTY;
+            var block=info.state().getBlock();
+            var item=new ItemStack(block.asItem());
+            if(item.isEmpty())return ItemStack.EMPTY;
+            var provider=gun.level().registryAccess();
+            if(info.nbt()!=null && !info.nbt().isEmpty()){
+                if(!(block instanceof net.minecraft.world.level.block.EntityBlock source))return ItemStack.EMPTY;
+                var shell=source.newBlockEntity(pos,info.state());
+                if(shell==null)return ItemStack.EMPTY;
+                shell.loadWithComponents(info.nbt().copy(),provider);
+                shell.saveToItem(item,provider);
+            }
+            bore.getClass().getMethod("removeBlock").invoke(bore);
+            var snapshot=segment.nbt();
+            var updated=be.saveWithFullMetadata(provider);
+            updated.remove("x"); updated.remove("y"); updated.remove("z");
+            for(String key:java.util.Set.copyOf(snapshot.getAllKeys()))snapshot.remove(key);
+            snapshot.merge(updated);
+            int left=d.getInt("exile_stuck")-1;
+            d.putInt("exile_stuck",left);
+            if(left==0)d.remove("exile_squib");
+            else d.putLong("exile_squib",pos.relative(axis).asLong());
+            return item;
+        } catch(ReflectiveOperationException | LinkageError e){return ItemStack.EMPTY;}
     }
 
     private static BlockEntity mount(Level level, BlockPos pos) {

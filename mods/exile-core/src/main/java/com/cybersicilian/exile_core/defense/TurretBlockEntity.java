@@ -220,7 +220,10 @@ public final class TurretBlockEntity extends BlockEntity implements Moves, Keeps
         }
         if (called != null && (now >= calledUntil || fort.online() &&
                 called.distanceToSqr(muzzle) > fort.radius()*fort.radius())) called = null;
-        LivingEntity target = called != null ? null : fort.online() ? fort.target(level,muzzle,this)
+        var zone=com.cybersicilian.exile_core.skills.SentryOrders.zone(level,this);
+        if(zone!=null && called!=null && !zone.closerToCenterThan(called,8))called=null;
+        LivingEntity target = called != null ? null : fort.online() ? fort.target(level,muzzle,this) : zone!=null ? target(level,muzzle,p.range(),settings.priority(),
+                m->m.blockPosition().closerThan(zone,8))
                 : target(level, muzzle, p.range(), settings.priority());
         Turrets.Aim aim = called != null ? aimAt(muzzle, called, p) : target == null ? null : aimAt(muzzle, target, p);
         if (aim == null) {

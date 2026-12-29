@@ -232,28 +232,38 @@ public final class Sentries {
      * the deck took the pulse, whether a cast went off, the sentry is still between casts, or it could not pay.
      */
     public static boolean fire(ServerLevel level, BlockPos pos) {
+        return pulse(level,pos,false);
+    }
+
+    public static boolean pulse(ServerLevel level,BlockPos pos,boolean wire) {
         BlockEntity be = level.getBlockEntity(pos);
-        if (be == null || !be.hasData(HELD.get())) return false;
-        Held held = be.getData(HELD.get());
-        ItemStack deck = held.deck();
-        if (DeckRuntime.cards(deck).isEmpty()) return false;
-        long now = level.getGameTime();
-        if (now < held.ready()) return true;
-        Bank b = bank;
-        int debt = held.debt();
-        if (debt > 0 && (b == null || !b.pay(level, pos, debt))) {
-            level.playSound(null, pos, SoundEvents.DISPENSER_FAIL, SoundSource.BLOCKS, 1f, 1.2f);
+        if (be == null) return false;
+        if (!com.cybersicilian.exile_core.skills.SentryOrders.permits(level,pos,be,wire))return true;
+        BlockState state=level.getBlockState(pos);
+        Direction facing=state.hasProperty(BlockStateProperties.FACING) ? state.getValue(BlockStateProperties.FACING) : Direction.UP;
+        Vec3 mouth=pos.getCenter().add(Vec3.atLowerCornerOf(facing.getNormal()).scale(.7));
+        Vec3 aim=com.cybersicilian.exile_core.skills.SentryOrders.aim(level,pos,be,mouth,facing);
+        return aim==null || fireDeck(level,pos,be,mouth,aim);
+    }
+
+    /** The same payment, circle, deck cursor and cooldown follow a sentry onto a carrier. */
+    public static boolean fireDeck(ServerLevel level,BlockPos pos,BlockEntity be,Vec3 mouth,Vec3 aim) {
+        if (!be.hasData(HELD.get())) return false;
+        Held held=be.getData(HELD.get());
+        ItemStack deck=held.deck();
+        if(DeckRuntime.cards(deck).isEmpty())return false;
+        long now=level.getGameTime();
+        if(now<held.ready())return true;
+        Bank b=bank;
+        if(held.debt()>0 && (b==null || !b.pay(level,pos,held.debt()))) {
+            level.playSound(null,pos,SoundEvents.DISPENSER_FAIL,SoundSource.BLOCKS,1f,1.2f);
             return true;
         }
-        debt = 0;
-
-        BlockState state = level.getBlockState(pos);
-        Direction facing = state.hasProperty(BlockStateProperties.FACING) ? state.getValue(BlockStateProperties.FACING) : Direction.UP;
-        ServerPlayer p = caster(level);
+        int debt=0;
+        ServerPlayer p=caster(level);
         p.gameMode.changeGameModeForPlayer(GameType.SURVIVAL);
-        Vec3 mouth = Vec3.atCenterOf(pos).add(Vec3.atLowerCornerOf(facing.getNormal()).scale(0.7));
-        p.moveTo(mouth.x, mouth.y - p.getEyeHeight(), mouth.z, facing.getAxis().isVertical() ? 0 : facing.toYRot(),
-                facing == Direction.UP ? -90 : facing == Direction.DOWN ? 90 : 0);
+        p.moveTo(mouth.x,mouth.y-p.getEyeHeight(),mouth.z,
+                (float)Math.toDegrees(Math.atan2(-aim.x,aim.z)),(float)-Math.toDegrees(Math.atan2(aim.y,aim.horizontalDistance())));
         p.setYHeadRot(p.getYRot());
 
         SpellBody body = Spellcraft.body();

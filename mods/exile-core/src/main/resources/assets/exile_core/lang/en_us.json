@@ -1,4 +1,7 @@
 {
+  "block.exile_core.planted_spear": "Planted Spear",
+  "item.exile_core.whole_game": "Whole Game",
+  "item.exile_core.carry_pole": "Carry Pole",
   "exile_core.trial.reset": "Test stopped. Mark the stores again with paper.",
   "exile_core.trial.dispatch": "Mark a second store of the same goods at least eight blocks away.",
   "exile_core.trial.target": "Mark this store again to set its current stock as the target.",

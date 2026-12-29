@@ -90,8 +90,8 @@
           "name": "Shatter Note",
           "text": "a high call breaks the guard of glass and crystal foes",
           "level": 65,
-          "needs": "an instrument",
-          "how": "Play a high call to break the guard of glass and crystal foes."
+          "needs": "Seek horn or a high note block",
+          "how": "Sound the horn or strike a high note to break the guard of nearby glass and crystal foes."
         },
         {
           "id": "dawn_horn",
@@ -152,8 +152,8 @@
           "name": "Medley",
           "text": "hold two songs at once, at twice the Inspiration",
           "level": 65,
-          "needs": "an instrument",
-          "how": "Play a second song while another holds, at twice the Inspiration."
+          "needs": "two different songs",
+          "how": "Play the second song on the beat. Holding both costs two Inspiration each second."
         },
         {
           "id": "anthem",
@@ -190,8 +190,8 @@
           "name": "Harmony",
           "text": "players in earshot fill each other's Inspiration",
           "level": 15,
-          "needs": "an instrument",
-          "how": "Play with other players in earshot to fill each other's Inspiration."
+          "needs": "another player making music",
+          "how": "Play together within 16 blocks to fill each other’s Inspiration."
         },
         {
           "id": "duet",
@@ -206,24 +206,24 @@
           "name": "Call and Response",
           "text": "an ally's hit on the beat fills your Inspiration",
           "level": 40,
-          "needs": "an instrument",
-          "how": "Have an ally hit a foe on the beat of your song to fill your Inspiration."
+          "needs": "an ally in earshot",
+          "how": "Have an ally strike a foe on your half-second beat to refill Inspiration."
         },
         {
           "id": "townsong",
           "name": "Townsong",
           "text": "townsfolk who hear you play work faster and warm to you",
           "level": 65,
-          "needs": "an instrument",
-          "how": "Play near townsfolk and they work faster and warm to you."
+          "needs": "an instrument near townsfolk",
+          "how": "Play for townsfolk to earn favour. Working villagers replenish their trades."
         },
         {
           "id": "grand_chorus",
           "name": "Grand Chorus",
           "text": "with three players in one song, everyone gets every song's effect",
           "level": 90,
-          "needs": "an instrument",
-          "how": "Play in one song with three players so everyone gets every song's effect."
+          "needs": "three participants",
+          "how": "Play together or lead a count-in. Three voices share the group’s ongoing song effects."
         }
       ]
     }

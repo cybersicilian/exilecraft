@@ -62,6 +62,7 @@ final class PerkAction {
     }
     static void init(IEventBus modBus) {
         TreeRings.init(modBus);
+        FieldGear.init(modBus);
         CampWildlife.init(modBus);
         register();
         modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1")

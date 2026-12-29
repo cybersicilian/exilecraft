@@ -51,10 +51,11 @@ final class FieldAnimals {
         NeoForge.EVENT_BUS.addListener(FieldAnimals::lure);
         NeoForge.EVENT_BUS.addListener(FieldAnimals::mobTick);
         NeoForge.EVENT_BUS.addListener(FieldAnimals::catchFish);
-        add("bird_feeding.perch", "seed", "Feed a bird to bring it onto your shoulder.",
-                c -> stock(c) && bird(c.mob) && c.hand(".*seeds") && !c.mob.isPassenger(), c -> {
+        add("bird_feeding.perch", "empty hand and a fed bird", "Hold out your arm to a bird you have fed.",
+                c -> stock(c) && bird(c.mob) && c.h.isEmpty() && !c.p.isVehicle() && !c.mob.isPassenger()
+                        && state(c.mob).hasUUID("fedBy") && com.cybersicilian.exile_core.character.Characters.is(c.p,state(c.mob).getUUID("fedBy")), c -> {
             if(!c.mob.startRiding(c.p,true)) return false;
-            c.h.shrink(1); start(c.mob,"perch",200); return true;
+            c.p.swing(net.minecraft.world.InteractionHand.MAIN_HAND,true); start(c.mob,"perch",200); return true;
         });
         add("caravaneering.hitch_on", "lead", "Hitch a llama to a nearby caravan.",
                 c -> stock(c) && c.mob instanceof Llama && c.h.is(Items.LEAD), c -> {
@@ -190,6 +191,10 @@ final class FieldAnimals {
             return c.say(label(m)+" · "+(c.now-d.getLong("passed"))/20+"s"+(meal?" · "+d.getString("meal"):""));
         } return false;
     }
+    private static void fed(ServerPlayer p,Animal a,ItemStack item) {
+        meal(a,item);
+        if(bird(a))state(a).putUUID("fedBy",com.cybersicilian.exile_core.character.Characters.id(p));
+    }
     static void meal(Mob m, ItemStack item) {
         var d=state(m);
         d.putString("meal",label(item));
@@ -208,7 +213,7 @@ final class FieldAnimals {
             boolean love=a.isInLove();
             p.server.tell(new net.minecraft.server.TickTask(p.server.getTickCount()+1,()->{
                 if(a.isAlive() && (stack.getCount()<before.getCount() || !love && a.isInLove()
-                        || age<0 && a.getAge()>age+2))meal(a,before);
+                        || age<0 && a.getAge()>age+2))fed(p,a,before);
             }));
         }
     }
@@ -304,7 +309,7 @@ final class FieldAnimals {
             if(sugar || feed && a.isFood(h)) {
                 a.getNavigation().moveTo(p,1);
                 if(feed && a.isFood(h) && a.distanceTo(p)<2) {
-                    meal(a,h); h.shrink(1); a.heal(3); state(p).remove("feed"); break;
+                    fed(p,a,h); h.shrink(1); a.heal(3); state(p).remove("feed"); break;
                 }
             }
         }

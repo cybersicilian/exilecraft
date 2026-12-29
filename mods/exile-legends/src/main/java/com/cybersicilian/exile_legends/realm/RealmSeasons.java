@@ -55,9 +55,10 @@ final class RealmSeasons {
 
     static void init() {
         CalendarEvents.register(RealmSeasons::dayTurned);
+        CollectorVisit.init();
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
                 (net.neoforged.neoforge.event.tick.PlayerTickEvent.Post e) -> {
-                    if(e.getEntity() instanceof net.minecraft.server.level.ServerPlayer p && p.tickCount%200==0)
+                    if(e.getEntity() instanceof net.minecraft.server.level.ServerPlayer p && p.tickCount%5==0)
                         RealmTithes.collect(p);
                 });
         SimEvents.register(new SimEvents.Listener() {

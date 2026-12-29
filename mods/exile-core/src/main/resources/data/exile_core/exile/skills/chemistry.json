@@ -199,7 +199,7 @@
           "text": "wet your powder and press it through a sieve into grains, and it no longer spoils when it gets damp",
           "level": 25,
           "needs": "gunpowder and off-hand sieve or mesh",
-          "how": "Alt + Use · Press wet powder through the mesh."
+          "how": "Alt + Use · Press wet powder through the mesh. Right-click a loaded flintlock with the grains to prime it."
         },
         {
           "id": "true_ratio",

@@ -144,9 +144,9 @@ public final class FieldMarks extends SavedData {
         add("property.to_let", "a sign", "Offer a vacant home for inspection.",
                 c -> c.edit() && c.hand(".*sign") && Houses.inHome(c.p,c.b), c -> place(c,"vacant",1,24000));
         add("siegecraft.sponge_the_bore", "wet sponge", "Swab a cannon for its next charge.",
-                c -> c.edit() && c.at(".*(cannon|mortar).*") && c.h.is(Items.WET_SPONGE), c -> place(c,"sponge",0,1200));
-        add("siegecraft.lay_the_gun", "a cannon", "Sight along the barrel.",
-                c -> c.at(".*(cannon|mortar).*"), c -> { line(c.p,c.b.getCenter(),c.b.getCenter().add(c.p.getLookAngle().scale(32))); return true; });
+                c -> c.edit() && com.cybersicilian.exile_core.compat.cbc.CbcMounts.isMount(c.s) && c.h.is(Items.WET_SPONGE), Artillery::sponge);
+        add("siegecraft.lay_the_gun", "an assembled cannon mount", "Sight along the barrel.",
+                c -> c.block && com.cybersicilian.exile_core.compat.cbc.CbcMounts.isMount(c.s), Artillery::sight);
         add("siegecraft.tamping", "earth", "Tamp the exposed side of a charge.",
                 c -> c.edit() && c.at(".*(tnt|charge|bomb).*") && c.h.is(ItemTags.DIRT), c -> tamp(c));
         add("siegecraft.gabions", "dirt and off-hand basket or bowl", "Build a blast shield.",
@@ -267,7 +267,6 @@ public final class FieldMarks extends SavedData {
             if(!pos.closerToCenterThan(at,16)) continue;
             switch(t.getString("kind")) {
                 case "gabion" -> blocks.removeIf(b->b.closerThan(pos,3));
-                case "sponge" -> { if(pos.closerToCenterThan(at,2)) { blocks.clear(); e.getAffectedEntities().clear(); t.putLong("end",0); } }
                 case "tamp" -> {
                     if(!pos.closerToCenterThan(at,2)) continue;
                     var normal=Vec3.atLowerCornerOf(Direction.from3DDataValue(t.getInt("face")).getNormal());
@@ -278,15 +277,15 @@ public final class FieldMarks extends SavedData {
             }
         }
     }
-    // A fence is the lead attachment. Replace its drop with the exact planted spear, including wear.
+    // The shaft accepts vanilla leash knots. Replace its drop with the exact planted spear, including wear.
     static boolean plant(PerkAction c) {
         var map=get(c.l);
         BlockPos pos=c.b.above();
         if(!allowed(c.p,pos) || map.sites.size()>=4096 || map.sites.containsKey(pos.asLong())) return false;
         var tag=new CompoundTag();
-        tag.putString("kind","spear"); tag.putString("block","oak_fence"); tag.putLong("pos",pos.asLong());
+        tag.putString("kind","spear"); tag.putString("block","planted_spear"); tag.putLong("pos",pos.asLong());
         tag.putLong("end",Long.MAX_VALUE); tag.put("spear",c.h.copyWithCount(1).save(c.l.registryAccess()));
-        if(!c.l.setBlockAndUpdate(pos,Blocks.OAK_FENCE.defaultBlockState())) return false;
+        if(!FieldGear.SPEAR.get().defaultBlockState().canSurvive(c.l,pos) || !c.l.setBlockAndUpdate(pos,FieldGear.SPEAR.get().defaultBlockState())) return false;
         map.sites.put(pos.asLong(),tag); map.setDirty(); c.h.shrink(1); return true;
     }
     static void drops(net.neoforged.neoforge.event.level.BlockDropsEvent e) {
@@ -339,6 +338,7 @@ public final class FieldMarks extends SavedData {
     static boolean run(ServerLevel l,BlockPos b,CompoundTag t) {
         String k=t.getString("kind"); var s=l.getBlockState(b);
         boolean end=l.getGameTime()>=t.getLong("end");
+        if(k.equals("sentry"))return SentryOrders.tickWire(l,b,t);
         if(k.equals("glimmer")) {
             if(!s.is(Blocks.LIGHT))return false;
             if(end)l.removeBlock(b,false);
@@ -352,7 +352,10 @@ public final class FieldMarks extends SavedData {
             }
             return !end;
         }
-        if(k.equals("spear") && !s.is(Blocks.OAK_FENCE)) {
+        if(k.equals("spear") && s.is(FieldGear.SPEAR.get()) && !s.canSurvive(l,b)) {
+            l.removeBlock(b,false); s=l.getBlockState(b);
+        }
+        if(k.equals("spear") && !name(s).equals(t.getString("block"))) {
             Block.popResource(l,b,ItemStack.parseOptional(l.registryAccess(),t.getCompound("spear"))); return false;
         }
         if(k.equals("hat") && (end || !name(s).equals(t.getString("block")))) {

@@ -44,14 +44,22 @@ public final class FieldLab {
         var brew=BrewItem.brew(c.h);
         return brew!=null && brew.brewKind()==BrewKind.DRAUGHT && !brew.sludge() && !brew.effects().isEmpty();
     }
-    /** A dry priming charge goes into the pan only on a wet pull. */
-    public static boolean dryPrime(ServerPlayer p) {
-        if(FeatKit.feat(p,"oilskin")) return true;
-        if(!marked(p.getOffhandItem(),"corned")) return false;
-        p.getOffhandItem().shrink(1); return true;
+    /** Prime the chamber, not the shooter. The charge travels with the gun until firing or unloading. */
+    static void prime(net.neoforged.neoforge.event.ItemStackedOnOtherEvent e) {
+        if (!(e.getPlayer() instanceof ServerPlayer p) || e.getClickAction()!=net.minecraft.world.inventory.ClickAction.SECONDARY
+                || !e.getSlot().allowModification(p) || !marked(e.getCarriedItem(),"corned")) return;
+        ItemStack gun=e.getStackedOnItem();
+        if(!is(gun,".*flintlock") || !FieldShots.loaded(p,gun) || marked(gun,"grains"))return;
+        e.setCanceled(true);
+        mark(gun,"grains","1");
+        mark(gun,"jam","");
+        e.getCarriedItem().shrink(1);
+        e.getSlot().setChanged();
+        sound(p,SoundEvents.LEVER_CLICK,1.25f);
     }
     static void init() {
         NeoForge.EVENT_BUS.addListener(FieldLab::puddle);
+        NeoForge.EVENT_BUS.addListener(FieldLab::prime);
         add("alchemy.taste_the_spoon", "a spoon or stick", "Taste the nearest node. Look for the gold dot in the pot.",
                 c -> c.hand(".*spoon|stick") && pot(c)!=null, c -> pot(c).chart(true));
         add("alchemy.chalk_mark", "chalk or white dye", "Mark the current position in the pot.",
@@ -93,8 +101,8 @@ public final class FieldLab {
             c.data.putInt("flame",metal.contains("copper")?0x14ffbb:metal.contains("iron")?0xff7022:0xfad436);
             c.data.putLong("fire",c.b.asLong()); return c.buff("colour",1200);
         });
-        add("chemistry.corned_powder", "gunpowder and off-hand sieve or mesh", "Press wet powder through the mesh.",
-                c -> c.h.is(Items.GUNPOWDER) && !marked(c.h,"corned") && c.off(".*(sieve|mesh|net|bars)") && c.p.isInWater(), c -> {
+        add("chemistry.corned_powder", "gunpowder and off-hand sieve or mesh", "Press wet powder through the mesh. Right-click a loaded flintlock with the grains to prime it.",
+                c -> c.h.is(Items.GUNPOWDER) && !marked(c.h,"corned") && c.off(".*(sieve|mesh).*") && c.p.isInWater(), c -> {
             ItemStack grains=c.h.copyWithCount(1); sign(grains,"Corned powder");
             mark(grains,"corned","1"); return c.make(grains);
         });

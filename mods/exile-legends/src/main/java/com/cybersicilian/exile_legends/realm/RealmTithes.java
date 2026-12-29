@@ -18,6 +18,7 @@ import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_legends.ExileLegends;
 import java.util.Optional;
 import java.util.UUID;
+import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -75,15 +76,14 @@ final class RealmTithes {
         if(!root.contains(saved)) root.put(saved,new net.minecraft.nbt.CompoundTag());
         var data=root.getCompound(saved);
         String key="exile_collector_"+who;
-        if(ExileSkills.has(p,"tax_evasion.not_in") && !data.contains(key)
-                && com.cybersicilian.exile_core.skills.StillnessPerks.stillTicks(p)>=40
-                && !p.level().canSeeSky(p.blockPosition())) {
+        if(ExileSkills.has(p,"tax_evasion.not_in") && !data.contains(key)){
             var due=new net.minecraft.nbt.CompoundTag();
             due.putLong("amount",shortBy);
             due.putUUID("court",at);
-            due.putLong("day",com.cybersicilian.exile_core.sky.LocalSky.localDayAt(level,p.blockPosition()));
-            data.put(key,due);
-            return false;
+            if(CollectorVisit.begin(p,due,false)){
+                data.put(key,due);
+                return false;
+            }
         }
         recordDebt(level,who,at,shortBy);
         return true;
@@ -96,7 +96,22 @@ final class RealmTithes {
         if(!data.contains(key)) return;
         var due=data.getCompound(key);
         var level=p.getServer().overworld();
-        if(com.cybersicilian.exile_core.sky.LocalSky.localDayAt(level,p.blockPosition())<=due.getLong("day")) return;
+        if(due.hasUUID("visitor")){
+            switch(CollectorVisit.check(p,due)){
+                case WAITING -> {return;}
+                case DEFER -> {
+                    due.remove("visitor");
+                    due.remove("again");
+                    due.putLong("day",com.cybersicilian.exile_core.sky.LocalSky.localDayAt(level,BlockPos.of(due.getLong("door"))));
+                    return;
+                }
+                case REPORT -> {}
+            }
+        } else {
+            var at=due.contains("door") ? BlockPos.of(due.getLong("door")) : p.blockPosition();
+            if(com.cybersicilian.exile_core.sky.LocalSky.localDayAt(level,at)<=due.getLong("day"))return;
+            if(CollectorVisit.begin(p,due,true))return;
+        }
         data.remove(key);
         long amount=due.getLong("amount");
         recordDebt(level,who,due.getUUID("court"),amount);

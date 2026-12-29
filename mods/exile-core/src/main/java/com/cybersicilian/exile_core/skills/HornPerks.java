@@ -69,7 +69,7 @@ public final class HornPerks {
         return out;
     }
 
-    private static List<Mob> foes(ServerPlayer p, double reach) {
+    static List<Mob> foes(ServerPlayer p, double reach) {
         return p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(reach),
                 m -> m instanceof Enemy && m.isAlive() && !m.getType().is(Tags.EntityTypes.BOSSES));
     }
@@ -101,6 +101,28 @@ public final class HornPerks {
             }
         } else if ((call.startsWith("admire") || call.startsWith("feel")) && ExileSkills.has(p, WORK)) {
             for (ServerPlayer a : allies(p)) a.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, WORK_TICKS, 0), p);
+        }
+    }
+
+    /** Refresh ongoing song effects without replaying one-shot calls, XP or the instrument. */
+    static void sustain(ServerPlayer p,String voice,List<ServerPlayer> choir) {
+        String call=voice.replace(' ','_');
+        long end=p.level().getGameTime()+30;
+        if(call.startsWith("yearn") && ExileSkills.has(p,DIRGE)) {
+            for(var m:foes(p,EARSHOT))m.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,30,1),p);
+            return;
+        }
+        boolean charge=call.startsWith("call") && ExileSkills.has(p,CHARGE);
+        boolean guard=call.startsWith("ponder") && ExileSkills.has(p,STAND_FAST);
+        boolean work=(call.startsWith("admire") || call.startsWith("feel")) && ExileSkills.has(p,WORK);
+        if(!charge && !guard && !work)return;
+        for(var a:choir==null?allies(p):choir){
+            if(work)a.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED,30,0),p);
+            else {
+                String key=charge?FREE_SPRINT:STEADY;
+                var d=a.getPersistentData();
+                d.putLong(key,Math.max(d.getLong(key),end));
+            }
         }
     }
 

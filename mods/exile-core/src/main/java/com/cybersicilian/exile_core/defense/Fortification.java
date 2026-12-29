@@ -145,6 +145,32 @@ public final class Fortification {
         return true;
     }
 
+    /** A patch replaces a missing frame cell using the same material contract as the survey. */
+    public boolean patch(TurretBlockEntity controller,ServerPlayer p,net.minecraft.world.item.ItemStack material){
+        if(!p.mayBuild() || id==null || !(material.getItem() instanceof net.minecraft.world.item.BlockItem part))return false;
+        var level=p.serverLevel();
+        var origin=controller.getBlockPos();
+        if(!level.isRaided(origin))return false;
+        survey(controller,level);
+        if(survey==null || survey.missing()==0)return false;
+        var keys=plan.definition().pattern().keys();
+        var patch=part.getBlock().defaultBlockState();
+        var actual=com.cybersicilian.exile_core.multiblock.MultiblockService.info(patch);
+        for(var cell:plan.rotations().get(turn)){
+            var at=origin.offset(cell.dx(),cell.dy(),cell.dz());
+            if(!keys.containsKey(cell.key()) || !level.isEmptyBlock(at) || at.distSqr(origin)>256 || !level.mayInteract(p,at)
+                    || !p.mayUseItemAt(at,net.minecraft.core.Direction.UP,material)
+                    || !BlockMatcher.anyMatches(keys.get(cell.key()),actual)
+                    || com.cybersicilian.exile_core.lockpick.Locks.keepsOut(level,at,p))continue;
+            var hit=new net.minecraft.world.phys.BlockHitResult(at.getCenter(),net.minecraft.core.Direction.UP,at,false);
+            var use=new net.minecraft.world.item.context.UseOnContext(p,net.minecraft.world.InteractionHand.MAIN_HAND,hit);
+            if(!part.place(new net.minecraft.world.item.context.BlockPlaceContext(use)).consumesAction())return false;
+            survey(controller,level);
+            return true;
+        }
+        return false;
+    }
+
     private void survey(TurretBlockEntity be, ServerLevel level) {
         plan=FortPlan.get(id);
         survey=plan!=null && plan.accepts(be.getBlockState()) ? plan.scan(level,be.getBlockPos(),turn) : null;
@@ -192,11 +218,14 @@ public final class Fortification {
     Mob target(ServerLevel level, Vec3 muzzle, TurretBlockEntity be) {
         var priority=be.settings().priority();
         boolean flak=plan.job()==FLAK;
+        var zone=com.cybersicilian.exile_core.skills.SentryOrders.zone(level,be);
+        java.util.function.Predicate<Mob> eligible=m -> (!flak || TurretBlockEntity.flier(m))
+                && (zone==null || m.blockPosition().closerThan(zone,8));
         if (has(LINK)) {
             var marked=TurretBlockEntity.target(level,muzzle,radius(),priority,
-                    m -> (!flak || TurretBlockEntity.flier(m)) && FortActions.marked(m,level));
+                    eligible.and(m -> FortActions.marked(m,level)));
             if (marked!=null) return marked;
         }
-        return TurretBlockEntity.target(level,muzzle,radius(),priority,m -> !flak || TurretBlockEntity.flier(m));
+        return TurretBlockEntity.target(level,muzzle,radius(),priority,eligible);
     }
 }
