@@ -9,7 +9,7 @@ dev="$root/mods/exile-core/build/moddev"
 deps="${GRADLE_USER_HOME:-$HOME/.gradle}/caches/modules-2/files-2.1"
 out=$(mktemp -d)
 trap 'rm -rf -- "$out"' EXIT
-python3 -B tools/perf/registry/inputs.py "$PWD" "$game" "$out"
+python3 -B tools/perf/registry/inputs.py "$root" "$game" "$out"
 cp="$(paste -sd: "$dev/gameTestServerLegacyClasspath.txt")"
 for jar in "$dev"/artifacts/*-merged.jar "$dev"/artifacts/neoforge-21.1.267.jar \
     "$deps"/io.github.llamalad7/mixinextras-neoforge/0.5.5/*/*.jar "$game"/mods/exile_core.jar; do

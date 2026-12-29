@@ -8,6 +8,8 @@ import java.util.*;
 import java.util.function.Supplier;
 import org.objectweb.asm.*;
 import org.objectweb.asm.tree.*;
+import org.objectweb.asm.util.Textifier;
+import org.objectweb.asm.util.TraceMethodVisitor;
 import org.objectweb.asm.tree.analysis.Analyzer;
 import org.objectweb.asm.tree.analysis.BasicVerifier;
 import static org.objectweb.asm.Opcodes.*;
@@ -15,6 +17,7 @@ import static org.objectweb.asm.Opcodes.*;
 /** Java 21. Keep the actual linkage, registration order and typed targets.
  * Replace registry writes and game constructors with observable callbacks in an isolated loader. */
 public final class CheckRegistrySuppliers extends ClassLoader {
+    private static final int WIDTH = 96;
     private static final List<Supplier<?>> registered = new ArrayList<>();
     private static final List<String> keys = new ArrayList<>(), bodies = new ArrayList<>();
     private static final IllegalStateException ERROR = new IllegalStateException("fixture");
@@ -28,12 +31,67 @@ public final class CheckRegistrySuppliers extends ClassLoader {
         bodies.add(name);
     }
 
-    private static boolean registration(AbstractInsnNode op) {
-        return op instanceof MethodInsnNode call && call.name.equals("register")
-                && call.owner.startsWith("net/neoforged/neoforge/registries/DeferredRegister$");
+    // Independent selection from the installed class. Pick the largest homogeneous group
+    // of literal item or block registrations, regardless of the production target table.
+    private record Group(int opcode, String receiver, String method, String contract, String result) {}
+    private static Group group(String owner, AbstractInsnNode op) {
+        if (!(op instanceof MethodInsnNode call) || !call.name.toLowerCase(Locale.ROOT).contains("register")
+                || !call.desc.startsWith("(Ljava/lang/String;Ljava/util/function/Supplier;)")
+                || !(op.getPrevious() instanceof InvokeDynamicInsnNode site)
+                || !site.desc.equals("()Ljava/util/function/Supplier;")
+                || !(site.getPrevious() instanceof LdcInsnNode key) || !(key.cst instanceof String)
+                || site.bsmArgs.length != 3 || !(site.bsmArgs[1] instanceof Handle body)
+                || !body.getOwner().equals(owner) || body.getTag() != H_INVOKESTATIC
+                || !body.getName().startsWith("lambda$static$")
+                || !body.getDesc().equals(site.bsmArgs[2].toString())
+                || !(body.getDesc().equals("()Lnet/minecraft/world/item/Item;")
+                || body.getDesc().equals("()Lnet/minecraft/world/level/block/Block;"))) return null;
+        return new Group(call.getOpcode(), call.owner, call.name, call.desc, body.getDesc());
     }
 
-    private static byte[] isolate(ClassNode node) {
+    private static MethodNode init(ClassNode node) {
+        return node.methods.stream().filter(m -> m.name.equals("<clinit>")).findFirst().orElseThrow();
+    }
+
+    private static Group largest(ClassNode node) {
+        var sizes = new LinkedHashMap<Group, Integer>();
+        for (var op : init(node).instructions) {
+            var selected = group(node.name, op);
+            if (selected != null) sizes.merge(selected, 1, Integer::sum);
+        }
+        return Collections.max(sizes.entrySet(), Map.Entry.comparingByValue()).getKey();
+    }
+
+    private static boolean dispatch(AbstractInsnNode op) {
+        return op instanceof MethodInsnNode call && call.name.startsWith("exile$registryFactory");
+    }
+
+    private static String trace(MethodNode method) {
+        var text = new Textifier();
+        method.instructions.accept(new TraceMethodVisitor(text));
+        return text.getText().toString();
+    }
+
+    // Restore only the supplier expressions in the test copy. Everything else, including
+    // skipped constructor references, mixed overloads and all keys, must be identical.
+    private static void compare(ClassNode original, ClassNode woven, Group target, boolean patch) {
+        var replacements = new ArrayList<InvokeDynamicInsnNode>();
+        for (var op : init(original).instructions) if (target.equals(group(original.name, op)))
+            replacements.add((InvokeDynamicInsnNode) op.getPrevious());
+        var code = init(woven).instructions;
+        int restored = 0;
+        for (var op : code.toArray()) if (dispatch(op)) {
+            var index = (IntInsnNode) op.getPrevious();
+            assert index.operand == restored % WIDTH;
+            assert ((MethodInsnNode) op).name.equals("exile$registryFactory" + (restored / WIDTH));
+            code.remove(index);
+            code.set(op, replacements.get(restored++).clone(new HashMap<>()));
+        }
+        assert restored == (patch ? replacements.size() : 0) : original.name;
+        assert trace(init(original)).equals(trace(init(woven))) : original.name;
+    }
+
+    private static byte[] isolate(ClassNode node, Group selected, boolean patch) {
         // Copy the original key, supplier creation and target for every typed register call.
         var writer = new ClassWriter(0);
         writer.visit(V21,ACC_PUBLIC,node.name,null,"java/lang/Object",null);
@@ -41,7 +99,7 @@ public final class CheckRegistrySuppliers extends ClassLoader {
         start.visitCode();
         for (var m : node.methods) {
             if (m.name.equals("<clinit>")) {
-                for (var op : m.instructions) if (registration(op)) {
+                for (var op : m.instructions) if (patch ? dispatch(op.getPrevious()) : selected.equals(group(node.name, op))) {
                     var make = op.getPrevious();
                     var key = make.getPrevious();
                     if (make instanceof MethodInsnNode) key = key.getPrevious();
@@ -109,18 +167,24 @@ public final class CheckRegistrySuppliers extends ClassLoader {
         if (patch) System.setProperty(FLAG,"true");
     }
 
-    private static void bypass(ClassReader reader) {
-        for(int i=0;i<4;i++) {
+    private static void bypass(ClassReader reader, Group selected) {
+        for(int i=0;i<7;i++) {
             var copy = new ClassNode();
             reader.accept(copy,0);
             var init = copy.methods.stream().filter(m->m.name.equals("<clinit>")).findFirst().orElseThrow();
-            for(var op:init.instructions) if(registration(op)){
+            for(var op:init.instructions) if(selected.equals(group(copy.name, op))){
                 var site=(InvokeDynamicInsnNode)op.getPrevious();
                 switch(i){
                     case 0 -> site.name="different";
                     case 1 -> site.desc="(I)Ljava/util/function/Supplier;";
                     case 2 -> ((MethodInsnNode)op).desc="()V";
                     case 3 -> site.bsmArgs[2]=Type.getMethodType("()Ljava/lang/Object;");
+                    case 4 -> init.instructions.set(site.getPrevious(), new InsnNode(ACONST_NULL));
+                    case 5 -> ((MethodInsnNode)op).owner="changed/Other";
+                    case 6 -> {
+                        var body=(Handle)site.bsmArgs[1];
+                        site.bsmArgs[1]=new Handle(body.getTag(), "changed/Other", body.getName(), body.getDesc(), false);
+                    }
                 }
                 break;
             }
@@ -140,31 +204,37 @@ public final class CheckRegistrySuppliers extends ClassLoader {
         var entries=Files.readAllLines(Path.of("targets"));
         gates(entries,patch);
         var transformer=OfflineMixin.start("registry.json");
+        int groups = 0;
         for (String row : entries) {
+            int beforeKeys = expectedKeys.size();
             var target=row.split("\t")[0];
             byte[] original;
             try(var in=ClassLoader.getSystemResourceAsStream(target+".class")){original=in.readAllBytes();}
             var reader=new ClassReader(original);
             var node = new ClassNode();
             reader.accept(node,ClassReader.EXPAND_FRAMES);
-            bypass(reader);
+            var selected = largest(node);
+            if (patch) bypass(reader, selected);
             for (var m : node.methods) if (m.name.equals("<clinit>")) {
-                for (var op : m.instructions) if (registration(op)) {
+                for (var op : m.instructions) if (selected.equals(group(node.name, op))) {
                     var make=(InvokeDynamicInsnNode)op.getPrevious();
                     expectedKeys.add((String)((LdcInsnNode)make.getPrevious()).cst);
                     expectedCalls.add(node.name+"/"+((Handle)make.bsmArgs[1]).getName());
                 }
             }
+            int groupCount = Math.ceilDiv(expectedKeys.size() - beforeKeys, WIDTH);
+            groups += groupCount;
             String owner = target.replace('/','.');
             var woven = new ClassNode();
             var bytes = transformer.transformClassBytes(owner,owner,original);
             new ClassReader(bytes).accept(woven,ClassReader.EXPAND_FRAMES);
-            assert woven.methods.stream().filter(m->m.name.startsWith("exile$registry")).count()==(patch?2:0) : owner;
+            assert woven.methods.stream().filter(m->m.name.startsWith("exile$registry")).count()==(patch?2*groupCount:0) : owner;
             for (var m : woven.methods)
                 if (m.name.equals("<clinit>") || m.name.startsWith("exile$registry"))
                     new Analyzer<>(new BasicVerifier()).analyze(woven.name,m);
             if (patch) assert !RegistrySuppliers.apply(woven);
-            files.put(owner,isolate(woven));
+            files.put(owner,isolate(woven, selected, patch));
+            compare(node, woven, selected, patch);
         }
         var meta = ManagementFactory.getMemoryPoolMXBeans().stream()
                 .filter(p->p.getName().equals("Metaspace")).findFirst().orElseThrow();
@@ -182,11 +252,11 @@ public final class CheckRegistrySuppliers extends ClassLoader {
         long linked=thread.getCurrentThreadCpuTime(), bytes=thread.getCurrentThreadAllocatedBytes()-alloc;
         long loaded=classes.getTotalLoadedClassCount()-k, used=meta.getUsage().getUsed()-before;
         assert keys.equals(expectedKeys) && bodies.isEmpty();
-        assert registered.size()==8244 && files.size()==27;
+        assert registered.size()==15699 && files.size()==92;
         var identities=Collections.newSetFromMap(new IdentityHashMap<Supplier<?>,Boolean>());
         var implementations=new HashSet<Class<?>>();
         for(var f:registered){assert identities.add(f);implementations.add(f.getClass());}
-        assert implementations.size()==(patch?27:8244);
+        assert implementations.size()==(patch?groups:15699);
         long calls=0, first=0;
         for(int pass=0;pass<2;pass++) {
             bodies.clear();
@@ -197,6 +267,18 @@ public final class CheckRegistrySuppliers extends ClassLoader {
             assert bodies.equals(expectedCalls);
         }
         long afterCalls=meta.getUsage().getUsed()-before;
+        long[] later = new long[30];
+        for (int pass=0; pass<later.length; pass++) {
+            bodies.clear();
+            long mark=thread.getCurrentThreadCpuTime();
+            for (var f:registered) assert f.get()==null;
+            later[pass]=thread.getCurrentThreadCpuTime()-mark;
+            assert bodies.equals(expectedCalls);
+        }
+        long endMeta=meta.getUsage().getUsed()-before;
+        Arrays.sort(later);
+        System.out.printf(Locale.ROOT,"%s passes=3-32 medianMs=%.3f maxMs=%.3f meta=%d%n",
+                args[0], (later[14]+later[15])/2e6, later[29]/1e6, endMeta);
         fail=true;
         try {registered.getLast().get();throw new AssertionError();}catch(IllegalStateException ex){assert ex==ERROR;}
         System.out.printf("%s entries=%d owners=%d supplierClasses=%d classes=%d meta=%d afterCalls=%d alloc=%d linkCpuMs=%.2f firstCpuMs=%.2f repeatCpuMs=%.2f%n",

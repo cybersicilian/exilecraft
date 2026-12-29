@@ -97,48 +97,54 @@ footprint for the 6,000,000,000-byte Mac target. Windows still needs direct vali
 
 ## Sharing registration factory classes
 
-The fourth experiment addresses generated classes at startup. It targets 4,815 item
-and 3,429 block registrations in 27 classes from 11 Macaw’s and four Pam’s HarvestCraft 2
-mods. Each still registers a distinct supplier under the original key. Each owner now
-uses a single lambda call site. A supplier captures its index and invokes the same private
-method on every request. The choice is made in the registry class, without reflection,
-a global lookup or a cache of game objects. The item's or block's code is unchanged.
+The opt-in client patch covers 8,288 item and 7,411 block registrations in 92
+classes across 63 pinned mods. Each registration keeps its key, order and distinct
+supplier instance. Instead of linking a new supplier class at every site, a group of
+up to 96 sites links one class. Each supplier captures its index. A local switch
+invokes the same private method on every request, with no reflection, global lookup
+or cache of game objects. Registration and construction retain their original timing
+relative to the caller. No tick or render code changes.
 
-The client marker checks the mod version and NeoForge pin. The rewrite requires the
-expected count, uncaptured local synthetic bodies, exact types, constant keys and
-adjacent typed registration calls. Changed or missing sites cause that owner to skip
-the transformation. The creative tab in Food Core uses another overload and stays
-unchanged. Keep this experiment off for the dedicated server and release defaults.
+The marker checks the mod version and NeoForge pin. Each group of eligible calls
+must match the expected count for its owner, an exact registration overload,
+constant keys and adjacent uncaptured lambdas with unique local synthetic bodies
+returning Item or Block. This includes some mods' own registration helpers.
+Computed keys in Ice and Fire, constructor references, creative tabs and unrelated
+overloads stay untouched. A count mismatch or failed body check skips the owner
+before any edits. Keep this off for dedicated servers and release defaults.
 
 Run `~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-registry-suppliers.sh "$GAME"`.
 The Java 21 check verifies the installed JARs against the pack, uses a mock mod list
-and runs the actual plugin with Mixin. It verifies the full initializers and new
-methods with ASM. A separate class loader then executes just the supplier linkage
-and dispatch with observable callbacks in place of registry writes and constructors.
-It checks key and body order, unique supplier identities, deferred invocation, repeat
-calls, exception propagation, changed shapes, version mismatches and profile gates.
+and runs the actual plugin with Mixin. ASM verifies the initializers and new methods.
+The test restores just the rewritten expressions and compares instruction traces.
+A separate loader executes the linkage and dispatch with observable callbacks in
+place of registry writes and constructors. It checks key and body order, supplier
+identity, deferred invocation, repeat calls, exception propagation, seven changes
+to the target shapes, version mismatches and profile gates.
 
-| Isolated fixture, fresh JVMs | Original | Shared |
+| Isolated Java 21 replay, fresh JVMs, one active processor, C1 | Original | Shared |
 |---|---:|---:|
-| Supplier classes | 8,244 | 27 |
-| Metaspace growth through two passes | 14.47 MiB | 2.79 MiB |
-| Allocation on the linking thread | 62.66 MiB | 1.42 MiB |
-| Link CPU, Compact / Standard | 351 / 312 ms | 36 / 28 ms |
-| First calls CPU, Compact / Standard | 15.4 / 16.5 ms | 11.7 / 9.8 ms |
-| Repeat calls CPU, Compact / Standard | 0.9 / 1.5 ms | 1.6 / 0.9 ms |
+| Supplier classes | 15,699 | 209 |
+| Metaspace growth through 32 passes | 27.91 MiB | 6.02 MiB |
+| Allocation on the linking thread | 119.51 MiB | 3.75 MiB |
+| Link CPU, Compact / Standard | 641 / 965 ms | 77 / 156 ms |
+| First calls CPU, Compact / Standard | 28.2 / 33.3 ms | 18.1 / 37.5 ms |
+| Second calls CPU, Compact / Standard | 3.50 / 3.41 ms | 1.68 / 3.07 ms |
+| Passes 3–32 median CPU, Compact / Standard | 3.20 / 2.85 ms | 1.81 / 2.09 ms |
+| Passes 3–32 maximum CPU, Compact / Standard | 3.83 / 4.57 ms | 2.06 / 3.92 ms |
 
-The table uses the split-timer replay. A previous Standard trial took 304 ms for both
-passes together. That outlier did not recur in the split run and remains unexplained.
-A second split replay in the shared checkout measured 8.7 ms versus 11.0–11.5 ms for
-first calls. Repeating all 8,244 callbacks took 7.1–7.7 ms versus 1.1–1.3 ms in
-the control. NeoForge's DeferredRegister passes these factories to the registry
-event during startup. No render or tick method was changed.
+A single switch per owner cost 199–202 ms on the second pass in the expanded
+fixture. Bounding the groups cost about 0.24 MiB of metadata and avoided this stall
+in two 32-pass replays. First-call results varied. The shared-checkout run above
+was slower on Standard while the earlier replay took 21.0 ms versus 25.6 ms stock.
+Keep first use in the release checks.
 
-The **11.68 MiB** difference excludes transformation work. The allocation delta includes
-temporary objects. Neither is a measured process saving. Recheck on the target JDK.
-Before enabling, compare registration and sync IDs, all recipes, creative tabs, Macaw’s
-furniture and roofs, Pam’s crops and foods, server joins, full startup, GC and frame
-times in the same profiles. Measure the total footprint on the live client separately.
+The **21.89 MiB** Metaspace difference includes the earlier 8,244-site trial
+(11.68 MiB). The allocation delta includes transient objects. Both measurements
+exclude Mixin transformation and real constructors. Neither establishes the
+process footprint or FPS. After #3750 compare registry and sync IDs, recipes, tabs,
+block and item construction, server joins, startup, GC, frame times and physical
+footprint in both profiles on the release JDK.
 
 ## Model keys during baking
 

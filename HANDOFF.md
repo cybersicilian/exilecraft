@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 17:19 MST, by codex-mcp-client: Enabled Decocraft surface sharing and rotation reuse in both .8 Auto profiles (#3709). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 17:32 MST, by codex-mcp-client: Expanded the opt-in registry factory trial to 63 mods (#3709). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -70,7 +70,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-28 · [Frames](docs/multiblock-fittings.md) · [Guide](docs/machine-services.md#construction-data-and-previews) #3760** · 92 layouts, 57 families, 37 upgrades. Full Act 10 Works, seven variable families and [15 modules for 13 full builds](docs/multiblocks.md#modular-expansions). All 90 formed bodies sample construction blocks. Isolated Ultra shader review covered 92 layouts, yards, four rigs and five silo walls with staged motion. Local gallery ~/Documents/Codex/2026-12-28/let/outputs/showcase/index.html. Remote checks #3759, expansion trials #3769, flat-world crash #3773.
 
-**2026-12-28 · [States, models and menus](docs/state-memory.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Ten trials off. Weak multipart keys and values saved 8.32 MiB over eight simulated rebuilds with fresh children, with higher CPU on misses. Check model reuse and reload. Replays saved 5.58 MiB on 3,072 unused codecs, 5.75 MiB on 298 screens, 16.78 MiB on Handcrafted faces (extra CPU), 16 B per unopened map, 22.55 MiB per bake. 8,244 registrations, 27 supplier classes. 30 mixins, 128 → 88 B per state plus 48 per row. After #3750 test saves, pistons, lava, drops, menus, RAM, first draws and FPS. [Decocraft](docs/mesh-memory.md#cold-vertex-layout) saved 15.63 MiB across unopened lists.
+**2026-12-28 · [States, models and menus](docs/state-memory.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Ten trials off. Weak multipart keys and values saved 8.32 MiB over eight simulated rebuilds with fresh children, with higher CPU on misses. Check model reuse and reload. Replays saved 5.58 MiB on 3,072 unused codecs, 5.75 MiB on 298 screens, 16.78 MiB on Handcrafted faces (extra CPU), 16 B per unopened map, 22.55 MiB per bake. 15,699 registrations across 63 mods used 209 supplier classes, saving 21.89 MiB of Metaspace in isolation. 30 mixins, 128 → 88 B per state plus 48 per row. After #3750 test saves, pistons, lava, drops, menus, RAM, first draws and FPS. [Decocraft](docs/mesh-memory.md#cold-vertex-layout) saved 15.63 MiB across unopened lists.
 
 **2026-12-28 · [Power conversions](docs/progression/design-calls-laser-power.md) · [#267](https://github.com/cybersicilian/exilecraft/issues/267)** · Fork only for lasers. Stock 160 electrical → 128 beam → 96 electrical. Offline javac, rate sweep and gates passed. Ian kept upstream 1.2.14 pinned.
 
@@ -348,6 +348,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-28 17:32 MST** · codex-mcp-client · `h-11380a` — Expanded the opt-in registry factory trial to 63 mods (#3709). **Next:** Keep off until #3750 clears.
 - **2026-12-28 17:19 MST** · codex-mcp-client · `h-707291` — Enabled Decocraft surface sharing and rotation reuse in both .8 Auto profiles (#3709). **Next:** Under #3750 h-d65612 include matching Core and launcher after clearance.
 - **2026-12-28 17:18 MST** · codex-mcp-client · `h-54f3c0` — Released unused multipart models and child references in an opt-in FerriteCore trial (#3709). **Next:** After #3750 clearance, test re-bakes, first draws, reload during travel, contention, retained models, FPS and process memory in both profiles.
 - **2026-12-28 17:08 MST** · codex-mcp-client · `h-09bf63` — Extended editable animation track sharing to ten more sources in both profiles (#3709). **Next:** After #3750 clearance h-d65612 should include the new EmptyAxis class and verify reloads, transitions, process memory and frame times on both clients.
