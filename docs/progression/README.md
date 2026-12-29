@@ -216,6 +216,10 @@ physical station (a Create press, a Tinkers smeltery) is its own station: use it
     and later content sits further out in the rings, rarer early, or needs a material that is easier later. A
     `recipe_skills` rule is `"hard": true` where a lock is the point. Content is spread over the acts by the pacing
     overlay (`pacing.json`, below), which also moves rows the ledger placed before their own materials.
+13. **Automation can save steps, materials, time, or any combination of the three.** Apply this across
+    the pack. A machine can replace hand fittings, raise yield, handle a batch, or do several at once.
+    Compare the whole production chain at the point the machine becomes usable. Check equivalent materials
+    together, preserve their identity, and check for cheap paths through decoration and reverse crafting.
 
 ## Principles
 
