@@ -61,7 +61,12 @@ public final class PieceView {
     private final Mirror mirror;
     private final Rotation rotation;
     private final Rotation undo;
-    private final Long2IntOpenHashMap index;
+    private static final boolean INDEX_CELLS = Boolean.parseBoolean(
+            System.getProperty("exilecraft.optimize.templatePositions", "true"));
+    // Most stages walk the list. Allocate a lookup table only when a stage asks for a position.
+    // Sparse pieces use the map alone. A grid uses it only for additions outside the original box.
+    private Grid grid;
+    private Long2IntOpenHashMap sparse;
     private final int[] box = {Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE,
             Integer.MIN_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE};
     /** The piece as the stages so far left it, template facing. */
@@ -83,12 +88,14 @@ public final class PieceView {
             case COUNTERCLOCKWISE_90 -> Rotation.CLOCKWISE_90;
             default -> rotation;
         };
-        this.index = new Long2IntOpenHashMap(infos.size() * 2);
-        this.index.defaultReturnValue(-1);
+        boolean snapshot = false;
         for (int i = 0; i < infos.size(); i++) {
-            enter(infos.get(i).pos(), i);
+            BlockPos p = infos.get(i).pos();
+            extend(p);
+            // An upstream processor can hand us a mutable position. Preserve its current key.
+            if (p.getClass() != BlockPos.class) snapshot = true;
         }
-        this.world = new BlockState[infos.size()];
+        if (!INDEX_CELLS || snapshot) indexSparse();
     }
 
     // ---- The piece's blocks, by index ----
@@ -108,7 +115,20 @@ public final class PieceView {
 
     /** The index of the block the piece places at {@code pos}, or -1 (structure void or outside the piece). */
     public int index(BlockPos pos) {
-        return index.get(pos.asLong());
+        if (grid == null && sparse == null) {
+            grid = Grid.create(box, base.size());
+            if (grid == null) {
+                indexSparse();
+            } else {
+                for (int i = 0; i < base.size(); i++) grid.put(pos(i), i);
+            }
+        }
+        long key = pos.asLong();
+        if (grid != null) {
+            int i = grid.get(key);
+            if (i >= 0 || sparse == null) return i;
+        }
+        return sparse.get(key);
     }
 
     /** Whether {@code pos} lies inside the box the piece's blocks span. */
@@ -293,23 +313,32 @@ public final class PieceView {
             discard();
             return base;
         }
-        List<StructureBlockInfo> out = new ArrayList<>(base.size() + added.size());
-        out.addAll(base);
+        List<StructureBlockInfo> out;
+        if (added.isEmpty()) out = new ArrayList<>(base);
+        else {
+            out = new ArrayList<>(base.size() + added.size());
+            out.addAll(base);
+        }
         for (Int2ObjectMap.Entry<Write> e : writes.int2ObjectEntrySet()) {
             StructureBlockInfo old = base.get(e.getIntKey());
             BlockState template = e.getValue().world().rotate(undo).mirror(mirror);
             out.set(e.getIntKey(), new StructureBlockInfo(old.pos(), template, e.getValue().nbt(old, template)));
         }
         added.forEach((pos, w) -> out.add(new StructureBlockInfo(pos, w.rotate(undo).mirror(mirror), null)));
-        BlockState[] grown = Arrays.copyOf(world, out.size());
-        for (int i : writes.keySet()) {
-            grown[i] = null; // read again from the template state, as the next stage's own list would be
+        if (world != null) {
+            if (out.size() != world.length) world = Arrays.copyOf(world, out.size());
+            for (int i : writes.keySet()) world[i] = null;
         }
         for (int i = base.size(); i < out.size(); i++) {
-            enter(out.get(i).pos(), i);
+            // fill() already queried the index. Only new positions can extend the box.
+            BlockPos p = out.get(i).pos();
+            extend(p);
+            if (grid == null || !grid.put(p, i)) {
+                if (sparse == null) sparse = sparseIndex(added.size());
+                sparse.put(p.asLong(), i);
+            }
         }
         base = out;
-        world = grown;
         discard();
         return out;
     }
@@ -323,6 +352,7 @@ public final class PieceView {
     }
 
     private BlockState found(int i) {
+        if (world == null) world = new BlockState[base.size()];
         BlockState state = world[i];
         if (state == null) {
             state = base.get(i).state().mirror(mirror).rotate(rotation);
@@ -331,10 +361,57 @@ public final class PieceView {
         return state;
     }
 
-    private void enter(BlockPos p, int i) {
-        index.put(p.asLong(), i);
+    private void extend(BlockPos p) {
         box[0] = Math.min(box[0], p.getX()); box[1] = Math.min(box[1], p.getY()); box[2] = Math.min(box[2], p.getZ());
         box[3] = Math.max(box[3], p.getX()); box[4] = Math.max(box[4], p.getY()); box[5] = Math.max(box[5], p.getZ());
+    }
+
+    private static Long2IntOpenHashMap sparseIndex(int size) {
+        var map = new Long2IntOpenHashMap(size);
+        map.defaultReturnValue(-1);
+        return map;
+    }
+
+    private void indexSparse() {
+        sparse = sparseIndex(size());
+        for (int i = 0; i < size(); i++) sparse.put(pos(i).asLong(), i);
+    }
+
+    /** A dense piece needs only one row number per cell. Zero marks a hole. */
+    private record Grid(int x, int y, int z, int width, int height, int depth, int[] rows) {
+        static Grid create(int[] box, int count) {
+            if (count == 0 || !packable(box, 0) || !packable(box, 3)) return null;
+            int w = box[3] - box[0] + 1, h = box[4] - box[1] + 1, d = box[5] - box[2] + 1;
+            // Multiply in stages. Even the full packed world must fall back without overflowing.
+            long limit = Math.min(2L * count, Integer.MAX_VALUE - 8);
+            long layer = (long) w * d;
+            if (layer > limit || layer * h > limit) return null;
+            return new Grid(box[0], box[1], box[2], w, h, d, new int[(int) (layer * h)]);
+        }
+
+        private static boolean packable(int[] box, int i) {
+            long key = BlockPos.asLong(box[i], box[i + 1], box[i + 2]);
+            return BlockPos.getX(key) == box[i] && BlockPos.getY(key) == box[i + 1] && BlockPos.getZ(key) == box[i + 2];
+        }
+
+        // Decode the packed key on both paths so aliases behave exactly as in the sparse map.
+        private int slot(long key) {
+            int dx = BlockPos.getX(key) - x, dy = BlockPos.getY(key) - y, dz = BlockPos.getZ(key) - z;
+            if ((dx | dy | dz) < 0 || dx >= width || dy >= height || dz >= depth) return -1;
+            return (dy * depth + dz) * width + dx;
+        }
+
+        int get(long key) {
+            int slot = slot(key);
+            return slot < 0 ? -1 : rows[slot] - 1;
+        }
+
+        boolean put(BlockPos p, int i) {
+            int slot = slot(p.asLong());
+            if (slot < 0) return false;
+            rows[slot] = i + 1;
+            return true;
+        }
     }
 
     // ---- State helpers ----

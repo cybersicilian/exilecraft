@@ -36,6 +36,7 @@ PYTHON
 javac -J-Xmx192m -J-XX:ActiveProcessorCount=1 -J-XX:TieredStopAtLevel=1 -proc:none --release 21 -sourcepath '' -cp "$cp" -d "$out" \
     "$core"/mixin/compat/moonlight/SwapInputMixin.java "$core"/mixin/compat/neoforge/{IngredientCheck,TemplatePosition,TemplateInput,TemplateMap,RecipeText,LocalDistance}Mixin.java \
     "$core"/compat/{DeferredScreens,RegistrySuppliers,StateTraitLayout,StateViews}.java \
+    "$core"/world/structure/PieceView.java \
     "$core"/budget/{TemplatePositions,TemplateInput,TemplateExpiry,RecipeText,SwapInput}.java "$core"/mixin/compat/CompatMixinPlugin.java \
     "$root"/tools/perf/{frames/OfflineMixin,InstalledAssets}.java tools/perf/{CheckIngredients,CheckWorldHeap}.java
 # Shadow the two FML lookup types only for the pinned plugin and version controls.
@@ -43,9 +44,17 @@ javac -J-Xmx128m -J-XX:ActiveProcessorCount=1 -J-XX:TieredStopAtLevel=1 -proc:no
     -cp "$out:$cp" -d "$out/loader" "$root"/tools/perf/options/{LoadingModList,ModFileInfo,CheckOptimizationOptions}.java \
     tools/perf/CheckTemplateInput.java
 # Only the replay uses a state token in place of the game registry. Compile all hooks against real classes.
-echo 'package net.minecraft.world.level.block.state; public final class BlockState {}' > "$out/BlockState.java"
+cat > "$out/BlockState.java" <<'STATE'
+package net.minecraft.world.level.block.state;
+import net.minecraft.world.level.block.*;
+public final class BlockState {
+    public Block getBlock() { return null; }
+    public BlockState mirror(Mirror mirror) { return this; }
+    public BlockState rotate(Rotation rotation) { return this; }
+}
+STATE
 javac -J-Xmx128m -J-XX:ActiveProcessorCount=1 -J-XX:TieredStopAtLevel=1 -proc:none --release 21 -sourcepath '' \
-    -cp "$out:$cp" -d "$out/tokens" "$out/BlockState.java" tools/perf/CheckTemplateBlocks.java
+    -cp "$out:$cp" -d "$out/tokens" "$out/BlockState.java" tools/perf/{CheckTemplateBlocks,CheckPieceView}.java
 cat > "$out/cats.json" <<'EOF'
 {"required":true,"package":"com.copycatsplus.copycats.mixin","minVersion":"0.8","compatibilityLevel":"JAVA_21","mixins":["foundation.copycat.migration.StructureTemplateMixin"]}
 EOF
@@ -58,6 +67,13 @@ javac -J-Xmx192m -J-XX:ActiveProcessorCount=1 --release 21 -proc:none -sourcepat
     "$root/mods/exile-earlywindow/src/main/java/com/cybersicilian/exile_earlywindow/GameStart.java"
 cd "$out"
 jvm=(java -XX:ActiveProcessorCount=1 -XX:TieredStopAtLevel=1 -XX:+UseSerialGC -Xmx160m -ea)
+for compact in false true; do
+    for positions in true false; do
+        "${jvm[@]}" -Dexilecraft.compact="$compact" -Dexilecraft.optimize.templatePositions="$positions" \
+            -cp "$out/tokens:$out:$cp" com.cybersicilian.exile_core.world.structure.CheckPieceView
+    done
+done
+[[ ${2:-} != --pieces ]] || exit 0
 "${jvm[@]}" -cp "$out:$cp" CheckWorldHeap weave
 lithium="$game/mods/lithium-neoforge-0.15.4+mc1.21.1.jar"
 [[ -f "$lithium" ]] || { echo "Missing dependency $lithium" >&2; exit 1; }

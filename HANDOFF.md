@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 13:02 MST, by codex-mcp-client: #3709 Fixed heap and model key replay. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 13:04 MST, by codex-mcp-client: #3709 Reduced structure placement allocations on both profiles. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -104,7 +104,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [#3813](https://github.com/cybersicilian/exilecraft/issues/3813)** · Pair Rules and Core (creation_view v4) in #3798. Ten choices per side from 356 boons and 356 flaws. 81 exclusions and eight study traits. Focused Java 21, 44 tests, codec and 56,416 offline draws passed. Live trials pending.
 
-**2026-12-29 · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Both profiles. Check [sound buffers](docs/native-pressure.md#sound-buffer-memory), [template memory](docs/world-load-heap.md#shared-template-blocks) and [effects](docs/cave-effects.md) in play. Verify cold replay after a skipped visit, generation, reload, fades, icons, WATUT, Lodestone, caves, portals, Iris, RAM and frame times. Keep warmCaves off.
+**2026-12-29 · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Both profiles. Check [sound buffers](docs/native-pressure.md#sound-buffer-memory), [template memory](docs/world-load-heap.md#shared-template-blocks), [placement](docs/world-load-heap.md#structure-placement) and [effects](docs/cave-effects.md) in play. Verify cold replay after a skipped visit, generation, reload, fades, icons, WATUT, Lodestone, caves, portals, Iris, RAM and frame times. Keep warmCaves off.
 
 **2026-12-29 · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Pair nearby, Ledger, trade, quotes, panels and company_houses v2 per interaction-lag receipt. Check Monster Lore, party hitbox counts, tell_refresh with mixed permissions, outfit changes and Bestiary tracking on paired Core. Run PartyMobsGameTest and compare matched frame and tick times. Test gas, pack swaps, builds, trophies, owned chests and affiliations alongside prior #3801 checks.
 
@@ -514,6 +514,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 13:04 MST** · codex-mcp-client · `h-cf8a17` — #3709 Reduced structure placement allocations on both profiles. **Next:** #3798 Verify generation, facing, loot, RAM and frame times.
 - **2026-12-29 13:02 MST** · codex-mcp-client · `h-22c627` — #3709 Fixed heap and model key replay. **Next:** Check live RAM and FPS after #3750.
 - **2026-12-29 13:00 MST** · codex-mcp-client · `h-43e7e2` — Published #3817, the native Exilecraft Field Guide. **Next:** #3774 and #3789 cover in-game acceptance. **Issues:** opened #3817; closed #3817.
 - **2026-12-29 12:53 MST** · codex-mcp-client · `h-1cbadc` — Location screenshots ed80f3da4b (#3737). **Next:** At #3798 pair Core, Wilderness and Worker.

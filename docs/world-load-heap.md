@@ -52,6 +52,54 @@ The sample includes Create, Create Deco, Decocraft, Design n' Decor, Quark, Bota
 
 Append `--all` for a separate parser comparison against every matching entry in the installed top-level mod JARs, before pack precedence. All 54,103 recipes, 25,803 advancements and 32,146 loot tables matched. That comparison excludes generated packs, vanilla data and nested dependencies. The scanner test also covers malformed input, fallback beyond 64 levels, duplicate keys, independent edits, reload and unrelated directories. Check the combined pack's dynamic recipes, Almost Unified edits, advancement criteria and loot after a reload and a second join.
 
+### Structure Placement
+
+After a mod processes a structure piece, Exile Core shares one `PieceView`
+across the stages that change blocks, add footings or decorate rooms. Previously
+it allocated a position map sized for twice the block count on every such piece.
+The view now waits for the first lookup by position. If the bounding box
+has at most two cells per input block, one integer per cell points to the
+last row at that position. Zero marks a hole. Sparse pieces, positions outside
+the packed range and mutable inputs use a map sized for the actual row count.
+Mutable inputs are indexed immediately. Additional blocks beyond a grid go
+into a side map. No index survives its view.
+
+The existing **Structure coordinates** switch controls the grid and deferred
+index. Use `-Dexilecraft.optimize.templatePositions=false` for the eager map.
+Both paths allocate the array of rotated states on first read and invalidate
+edited rows in place. Only additions require growing the array.
+
+#### Placement Measurements
+
+Java 21 G1 replay of 310 .8 files against `82e58f9f4`. Each process warmed
+up on the small group, then ran two passes. Normal ran the original first,
+Compact ran the new code first. The fixture rotates and translates the saved
+coordinates, queries every block and checks the neighbor above every eighth
+block. The edited case also reads each state, writes every 97th row and
+settles those writes. It uses state tokens with identity transforms.
+
+| Workload | Files | Normal MiB | Compact MiB |
+| --- | ---: | ---: | ---: |
+| Small, lookups | 256 | 33.51 → 3.53 | 33.51 → 3.52 |
+| Medium, lookups | 42 | 138.28 → 12.99 | 138.28 → 12.99 |
+| Large, lookups | 12 | 272.50 → 21.95 | 272.50 → 21.95 |
+| Large, lookups and edits | 12 | 339.48 → 68.53 | 339.48 → 68.72 |
+
+Large lookups took 306 → 108 ms of thread CPU in Normal and 328 → 118 ms
+in Compact. A separate run also favored the grid. CPU times varied under
+host load. The test does not measure FPS.
+
+These are cumulative allocations on the replay thread after the input list
+already exists. They measure temporary placement work separately from retained
+template memory. The largest single lookup workload allocated 51.11 → 3.54 MiB.
+Real processors may filter blocks or skip stages entirely. Check generation
+time, block facing, loot, footings and decor in both clients and on a paired
+server before drawing gameplay conclusions.
+
+Run `bash tools/perf/check-world-heap.sh "$GAME" --pieces` for the focused
+Java 21 checks. Both switch values are tested against packed-key lookups
+including duplicate keys, extreme bounds, holes, edits and discarded writes.
+
 ### Shared Template Blocks
 
 Both clients use **Structure Coordinates** to share immutable block records
