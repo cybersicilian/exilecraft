@@ -106,9 +106,25 @@ async function random() {
 function cyclers() {
   const els = [...document.querySelectorAll("[data-cyc]")];
   if (!els.length || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const state = els.map(el => ({ el, mem: JSON.parse(el.dataset.cyc), i: 0 }));
+  const members = [], active = new Map();
+  const watch = "IntersectionObserver" in window && new IntersectionObserver(entries => {
+    for (const item of entries) {
+      if (item.isIntersecting) active.set(item.target, state.get(item.target));
+      else active.delete(item.target);
+    }
+  });
+  const state = new Map();
+  for (const el of els) {
+    const value = JSON.parse(el.dataset.cyc);
+    if (Array.isArray(value)) members.push(value);
+    const mem = Array.isArray(value) ? value : members[value];
+    state.set(el, { el, mem, i: 0 });
+    if (watch) watch.observe(el);
+    else active.set(el, state.get(el));
+  }
   setInterval(() => {
-    for (const c of state) {
+    if (document.hidden) return;
+    for (const c of active.values()) {
       if (!c.el.isConnected) continue;
       c.i = (c.i + 1) % c.mem.length;
       const [icon, name] = c.mem[c.i], s = c.el.querySelector(".slot");
@@ -229,13 +245,32 @@ function advancementTree() {
     view.scrollLeft = plane.offsetLeft - view.offsetLeft + node.offsetLeft - view.clientWidth * (node === root ? .18 : .5);
     view.scrollTop = node.offsetTop - view.clientHeight / 2;
   };
-  let recipePreview = null;
+  const extra = document.createElement("div");
+  info.append(extra);
+  let recipePreview, timer, pending;
   const explain = node => {
+    clearTimeout(timer);
+    pending?.abort();
+    extra.replaceChildren();
     if (recipePreview) recipePreview.hidden = true;
     recipePreview = document.getElementById(node.id.replace(/^node-/, "make-"));
     if (recipePreview) recipePreview.hidden = false;
     $("b", info).textContent = node.getAttribute("aria-label");
     $("span", info).textContent = node.dataset.about || "See your Ledger for the skill requirement.";
+    if (!node.hasAttribute("data-preview") || location.protocol === "file:") return;
+    // Passing across a whole branch shouldn't load each recipe along the way.
+    timer = setTimeout(async () => {
+      pending = new AbortController();
+      const {signal} = pending;
+      try {
+        const response = await fetch(node.href, {signal, mode: "same-origin"});
+        if (!response.ok) return;
+        const source = document.createElement("template");
+        source.innerHTML = await response.text();
+        const diagram = source.content.querySelector("#making + .step-recipe");
+        if (diagram && !signal.aborted) extra.replaceChildren(diagram);
+      } catch { /* The node always links to the complete step, even offline. */ }
+    }, 140);
   };
   for (const node of view.querySelectorAll("a")) {
     node.addEventListener("mouseenter", () => explain(node));

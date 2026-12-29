@@ -393,3 +393,66 @@ svg.path { max-width: 260px; width: 100%; background: var(--panel-2); border: 1p
   .adv-tabs:last-child a { padding: 1px; }
   .adv-tabs:last-child .slot { width: 31px; height: 31px; }
 }
+
+/* Catalogue controls and the small type breakdown on act and mod pages. */
+.breakdown { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); column-gap: 24px; }
+.breakdown a { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 38px; padding: 5px;
+  border-bottom: 1px solid var(--rule); font-weight: 600; }
+.breakdown a:hover, .alphabet a:hover, .pager a[href]:hover { background: var(--panel-2); }
+.breakdown span, .range { color: var(--ink-soft); font-size: var(--step--1); font-variant-numeric: tabular-nums; }
+.catalogue [hidden], .lookup [hidden], .slices [hidden] { display: none !important; }
+.scope { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 14px; }
+.scope input, .scope select, .scope .reset { color: var(--ink); background: var(--panel-2); border: 1px solid var(--rule);
+  font: inherit; min-height: 38px; border-radius: 4px; padding: 6px 10px; }
+.scope input { background: var(--panel); flex: 1 1 15rem; min-width: 0; }
+.scope select:focus-visible { outline: 2px solid var(--res); outline-offset: 2px; }
+.scope button, .scope select { cursor: pointer; }
+.scope .filters { width: 100%; margin: 0; }
+.scope .chip { min-height: 31px; }
+.scope .chip.on { font-weight: 700; box-shadow: inset 0 -2px var(--brass-lo); }
+.list-nav { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.alphabet, .pager { display: flex; gap: 2px; align-items: center; }
+.alphabet { flex-wrap: wrap; }
+.alphabet a, .pager a { display: inline-grid; place-items: center; font-weight: 600; min-width: 25px; min-height: 32px; border-radius: 3px; }
+.pager { justify-content: flex-end; gap: 10px; }
+.pager a { min-width: 36px; border: 1px solid var(--rule); font: 600 1.15rem/1 var(--f-body); }
+.pager a[aria-disabled] { color: var(--ink-faint); opacity: .55; }
+.list-message:empty { margin: 0; }
+.sr-only { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; }
+.catalogue .wt.list { overflow-wrap: anywhere; }
+.catalogue thead th { white-space: nowrap; }
+.catalogue .wt.list td.num { white-space: nowrap; }
+.catalogue .il { max-width: 100%; }
+.catalogue .il .slot { flex-shrink: 0; }
+@media (max-width: 640px) {
+  .scope input { flex-basis: 100%; font-size: 16px; }
+  .scope select { flex-grow: 1; min-width: 0; }
+  .alphabet a { min-width: 29px; min-height: 34px; }
+  .list-nav .pager { flex: 1 0 100%; justify-content: space-between; }
+  .pager { justify-content: space-between; gap: 3px; }
+  .pager a { min-height: 38px; min-width: 36px; }
+  .catalogue .wt.list td, .catalogue .wt.list th { padding: 6px 5px; }
+  .catalogue .list tr:not(.letter) > :first-child { width: 45%; }
+  .catalogue[data-cols="type"] .list tr:not(.letter) > :first-child { width: 60%; }
+  .catalogue .list .il { gap: 5px; }
+}
+
+.lookup, .catalogue .letter, .recipes tr[id], .list-nav, .slices { scroll-margin-top: 5rem; }
+.lookup .pager, .slices .pager { margin: 8px 0; }
+.lookup .wt, .matches .wt { width: 100%; }
+.lookup td { overflow-wrap: anywhere; }
+.matches .more { cursor: pointer; background: var(--panel-2); color: var(--link); padding: 8px 12px;
+  font: inherit; border: 1px solid var(--rule); border-radius: 4px; }
+.recipes tr:target { outline: 2px solid var(--res); outline-offset: -2px; background: var(--panel-2); }
+@media (max-width: 620px) {
+  .lookup .wt td, .lookup .wt th { padding: 6px; }
+  .lookup .wt:not(.recipes) { font-size: .86rem; }
+  .recipes { display: block; }
+  .recipes :is(tbody, tr, td) { display: block; }
+  .recipes thead { position: absolute; clip-path: inset(100%); width: 1px; height: 1px; overflow: hidden; }
+  .recipes tr { margin: 0 0 12px; }
+  .recipes td + td { border-top: 0; }
+  .recipes .st { white-space: normal; }
+  .recipes .cui { gap: 6px; }
+}
+.symbol { flex: none; image-rendering: pixelated; width: 24px; height: 24px; margin-right: 6px; vertical-align: middle; }

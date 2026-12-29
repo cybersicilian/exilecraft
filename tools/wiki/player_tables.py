@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Iterable
 
 from views import Site, esc
+from wiki_symbols import mark
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -129,16 +130,22 @@ def ore_bands(site: Site) -> str:
     return table(("Deposit", "Y Range", "Surface Clue", "Mining Tier"), rows)
 
 
-def species(site: Site) -> str:
+def species(site: Site | None) -> str:
     data = read(CORE / "characters/species.json")["species"]
-    return table(("Species", "Advantage", "Trade-Off"),
-                 ((esc(s["name"]), esc(s["verb_text"]), esc(s["price_text"] or "—")) for s in data))
+    rows = []
+    for s in data:
+        base = f'species/{s["id"]}/'
+        advantage = mark(base + "verb") + esc(s["verb_text"])
+        cost = mark(base + "price") + esc(s["price_text"]) if s["price_text"] else "—"
+        rows.append((esc(s["name"]), advantage, cost))
+    return table(("Species", "Advantage", "Trade-Off"), rows)
 
 
-def backgrounds(site: Site) -> str:
+def backgrounds(site: Site | None) -> str:
     origins = read(CORE / "characters/origins.json")["origins"]
     return table(("Background", "Before the Pod", "Keepsake"),
-                 ((esc(s["name"]), esc(s["text"]), esc(s["keepsake_text"])) for s in origins))
+                 ((mark(f'origin/{s["id"]}') + esc(s["name"]), esc(s["text"]), esc(s["keepsake_text"]))
+                  for s in origins))
 
 
 def classes(site: Site) -> str:
@@ -148,7 +155,9 @@ def classes(site: Site) -> str:
     for s in sources:
         name = s["name"]
         label = site.link(pages[name], name) if name in pages else esc(name)
-        rows.append((label, esc(s["kit_text"]), esc(s["flaw_text"].split(".")[0])))
+        badge = mark(f'background/{s["id"]}')
+        flaw = mark(f'flaw/{s["flaw"]}') if s.get("flaw") and s["flaw_text"] else ""
+        rows.append((badge + label, esc(s["kit_text"]), flaw + esc(s["flaw_text"].split(".")[0])))
     return table(("Class", "Starting Kit", "Usual Flaw"), rows)
 
 

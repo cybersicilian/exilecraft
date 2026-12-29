@@ -28,7 +28,10 @@ from power_terms import display  # noqa: E402
 from advancements import Atlas  # noqa: E402
 import icons  # noqa: E402
 import layout  # noqa: E402
+from field_html import SKILLS  # noqa: E402
 from fieldguide import FieldGuide  # noqa: E402
+from paging import PAGE_SIZE, page_url, table_pages  # noqa: E402
+from catalogues import Catalogues  # noqa: E402
 from views import RESERVED, Site, cat_slug  # noqa: E402
 
 CACHE = HERE / ".cache"
@@ -147,14 +150,30 @@ def player_page(page: str) -> str:
     return _SPAN.sub(span, page)
 
 
+def compact_cycles(page: str) -> str:
+    """Keep each set of interchangeable ingredients just once per page."""
+    seen: dict[str, int] = {}
+
+    def compact(m):
+        pairs = m[1]
+        if pairs in seen:
+            return f" data-cyc='{seen[pairs]}'"
+        seen[pairs] = len(seen)
+        # The attribute is single-quoted. Apostrophes and markup stay escaped.
+        return m[0].replace("&quot;", '"')
+
+    return re.sub(r" data-cyc='([^']+)'", compact, page) if "data-cyc=" in page else page
+
+
 def legacy_categories(out: Path) -> None:
-    """Send old diagnostic category bookmarks to the closest player index."""
-    for category, target, label in (
-        ("In the progression ledger", "guide-progression.html", "Progression"),
-        ("Pages without a sprite", "all.html", "All Categories"),
-        ("Placeholder art", "all.html", "All Categories"),
+    """Preserve older category and article links without indexing a second copy."""
+    for slug, target, label in (
+        (cat_slug("In the progression ledger"), "guide-progression.html", "Progression"),
+        (cat_slug("Pages without a sprite"), "all.html", "All Categories"),
+        (cat_slug("Placeholder art"), "all.html", "All Categories"),
+        ("pixie-dust", "resonant-pixie-dust.html", "Resonant Pixie Dust"),
     ):
-        dest = out / (cat_slug(category) + ".html")
+        dest = out / (slug + ".html")
         if not dest.exists() and (out / target).is_file():
             dest.write_text(f'<!doctype html><html lang="en"><meta charset="utf-8"><title>{label}</title>'
                             f'<meta http-equiv="refresh" content="0; url={target}">'
@@ -168,6 +187,14 @@ def check_starter(page: str) -> None:
         raise ValueError(f"Getting Started is {size:,} bytes. Link to large tables from the short guide.")
 
 
+def check_size(name: str, page: str) -> None:
+    """Catch accidentally embedded catalogues in the public edition."""
+    if name == "guide-getting-started.html":
+        check_starter(page)
+    elif len(page.encode("utf-8")) > 192 * 1024:
+        raise ValueError(f"{name} exceeds 192 KiB. Move large lists onto linked pages.")
+
+
 def write_site(data: dict, tex: dict[str, bytes], quads: dict[str, list], art: dict[str, str], out: Path,
                extra: dict[str, list[tuple[str, str]]] | None = None) -> dict:
     """Render everything into out/ (cleared first). Returns counts for the build report."""
@@ -179,6 +206,9 @@ def write_site(data: dict, tex: dict[str, bytes], quads: dict[str, list], art: d
             p["s"] += "-page"
     specs = {icons.key(x["sp"]): x["sp"] for x in data["pages"] + list(data["items"].values()) if x.get("sp")}
     specs.update((icons.key(sp), sp) for sp in data.get("adv_icons", {}).values())
+    for texture in data.get("inline_icons", []):
+        spec = {"i": texture}
+        specs[icons.key(spec)] = spec
     names = render_icons(list(specs.values()), tex, quads, out)
     site = Site(data, lambda sp: names.get(icons.key(sp)) if sp else None, extra)
     atlas = Atlas(site)
@@ -189,10 +219,12 @@ def write_site(data: dict, tex: dict[str, bytes], quads: dict[str, list], art: d
 
     css, js = (HERE / "web" / "wiki.css").read_bytes(), (HERE / "web" / "wiki.js").read_bytes()
     field = FieldGuide(site)
-    field_assets = [(HERE / "web" / f"field.{ext}") for ext in ("css", "js")]
-    for asset in field_assets:
+    extras = [HERE / "web" / f"{name}.{ext}" for name in ("field", "skills") for ext in ("css", "js")]
+    for asset in extras:
         shutil.copyfile(asset, out / asset.name)
-    rev = hashlib.sha1(css + js + b"".join(p.read_bytes() for p in field_assets)).hexdigest()[:8]
+    catalogue_js = (HERE / "web" / "catalogue.js").read_bytes()
+    (out / "catalogue.js").write_bytes(catalogue_js)
+    rev = hashlib.sha1(css + js + catalogue_js + b"".join(p.read_bytes() for p in extras)).hexdigest()[:8]
     (out / "wiki.css").write_bytes(css)
     (out / "wiki.js").write_bytes(js)
     branding = HERE.parents[1] / "launcher" / "icons"
@@ -205,21 +237,38 @@ def write_site(data: dict, tex: dict[str, bytes], quads: dict[str, list], art: d
     written = set()
 
     def write(name: str, page_title: str, body: str, desc: str = "", cls: str = "") -> None:
+        if name == SKILLS + ".html":
+            from wiki_symbols import heading_icons
+            body = heading_icons(site, body)
         if name.casefold() in written:
             raise ValueError(f"Duplicate wiki URL: {name}")
         written.add(name.casefold())
-        page = player_page(layout.shell(page_title, body, rail, name, rev, desc, cls))
-        if name == "guide-getting-started.html" and not data["meta"].get("reference"):
-            check_starter(page)
+        page = compact_cycles(player_page(layout.shell(page_title, body, rail, name, rev, desc, cls)))
+        if not data["meta"].get("reference"):
+            check_size(name, page)
         (out / name).write_text(page, encoding="utf-8")
 
     t0 = time.time()
+    def write_table(name: str, label: str, body: str, desc: str = "", cls: str = "") -> None:
+        base = name.removesuffix(".html")
+        for n, part in enumerate(table_pages(out, base, body, cls == "field"), 1):
+            page_title = label if n == 1 else f"{label} · Page {n}"
+            write(page_url(base, n), page_title, part, desc, cls)
+
+    def write_part(name: str, label: str, body: str) -> None:
+        write(name, label, body, cls="directory" if 'class="page catalogue"' in body else "")
+
+    book = Catalogues(site, write_part, out)
     for p in data["pages"]:
-        write(site.href(p["s"]), f'{p["t"]} · {title}', layout.view_page(site, p, get_art), layout.describe(p))
+        cls = "skills" if p["k"] == "skill" and not data["meta"].get("reference") else ""
+        write(site.href(p["s"]), f'{p["t"]} · {title}', layout.view_page(site, p, get_art, book), layout.describe(p), cls)
     for g in data["guides"]:
-        write(site.href(g["s"]), f'{g["t"]} · {title}', layout.view_guide(site, g), g.get("blurb") or "")
+        emit = write_table if g["s"] == "removed-content" else write
+        emit(site.href(g["s"]), f'{g["t"]} · {title}', layout.view_guide(site, g), g.get("blurb") or "")
     for c in site.cats:
-        write(site.href(cat_slug(c)), f"{site.category_label(c)} · {title}", layout.view_category(site, c), f"Browse {site.category_label(c)}.")
+        cls = "directory" if len(site.cats[c]) > PAGE_SIZE else ""
+        write(site.href(cat_slug(c)), f"{site.category_label(c)} · {title}",
+              layout.view_category(site, c, book), f"Browse {site.category_label(c)}.", cls)
     write("all.html", f"All Categories · {title}", layout.view_all(site))
     if not data["meta"].get("reference"):
         legacy_categories(out)
@@ -235,7 +284,7 @@ def write_site(data: dict, tex: dict[str, bytes], quads: dict[str, list], art: d
     # Topic words are separate from registry IDs used by the in-game lookup.
     idx += [[g["t"], g["s"], "Guide", "", "", g.get("topics", "")] for g in data["guides"]]
     idx += atlas.write(write, title)
-    idx += field.write(write, title, out)
+    idx += field.write(write_table, title, out)
     idx = [[display(name), slug, display(kind), *rest] for name, slug, kind, *rest in idx]
     (out / "search.json").write_text(json.dumps(idx, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     n_html = sum(1 for _ in out.glob("*.html"))
