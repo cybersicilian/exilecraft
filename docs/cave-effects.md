@@ -11,6 +11,69 @@ It covers the registry’s three private chains plus [Minecraft blur and entity
 outlines](#blur-and-entity-outlines). The property keeps its original name so a
 saved opt-out still disables the whole change.
 
+## Shared color storage
+
+On Compact and Normal, the three Alex’s Caves effects, menu blur and entity
+outline share one full-size RGBA8 scratch texture per OpenGL context and
+resolution. Each pass sequence writes `swap` before reading it and finishes
+before the next effect starts. Only that intermediate color is temporary.
+The nine framebuffer objects, all four final images, final depth and
+individual stencil masks stay separate. Main framebuffer allocation is unchanged.
+
+A chain restores its own texture filter before drawing. A scissored or
+channel-masked clear resets the entire scratch image, then restores the
+caller’s masks for the draw. A nested effect gets a temporary texture for
+the duration of its passes. Resizing or closing one chain releases its claim
+on the old image. Minecraft deletes the texture when the last user leaves.
+One-pixel placeholders, replacement post-chain definitions and other effects
+keep private storage. A mod reading a bundled `swap` after its chain returns
+could see a later effect’s intermediate pixels. Use the final image instead.
+
+The hidden GL checks compare all five outputs after drawing, repeated resize
+and a real size change. They also verify independent stencil masks, rendering
+inside another chain, recursive attachment restoration, clipped clears,
+changing size on one chain and closing the original owner first. A real size
+change now creates five full-size color images. At the same size it creates
+none on the unmasked path. The cave registry alone creates four full-size
+color images for its six targets. Test portals, Iris and shader packs,
+outlines, menu blur, all three effects together, reload and rejoin in both
+profiles before changing system requirements.
+
+### Incremental Mac results
+
+The baseline uses the previous optimized `CavePostChain` and `CaveSwapTarget`
+at `8d8a4de`, including color-only swaps, private stencil masks and unchanged-size
+reuse. Both arms run the same five bundled effects with stencil. Each resolution
+uses four fresh Java 21 processes in previous, shared, shared, previous order.
+The table reports reductions in decimal MB of process physical footprint.
+Each cell shows both run orders. Each number subtracts the process’s own empty reading with the main target
+live. The final column follows three same-size resizes and redraws.
+
+| Resolution | Settled MB | Five effects drawn MB | Three resizes and redraws MB |
+| --- | ---: | ---: | ---: |
+| 1920 × 1080 | 33.31 / 36.52 | 36.45 / 33.29 | 33.28 / 33.28 |
+| 3456 × 2168 | 120.24 / 120.32 | 117.10 / 123.52 | 120.26 / 120.44 |
+
+The requested attachment total fell from 126,489,600 to 93,312,000 bytes
+at 1080p and from 457,049,088 to 337,167,360 bytes at 3456 × 2168. The
+difference is four RGBA8 images, or 16 bytes per pixel. All eight processes
+returned within 1.4 MiB of their empty readings after cleanup.
+
+The memory trial includes idle waits between samples. One resize in an
+early trial took 4.2 seconds. The cause is unknown. Separate active redraw tests
+alternated two otherwise identical sets of five chains in one context,
+with sharing disabled on one set at allocation. Each profile ran 12 warmup
+pairs and 64 timed pairs at 1080p. Each operation waited for GPU completion.
+Median paired draw differences were −0.012 ms in Normal and +0.009 ms in
+Compact. The corresponding resize differences were −0.028 ms for both.
+These short fixture runs do not establish an FPS change, a game-session
+memory saving or a minimum RAM requirement. Dedicated graphics cards may
+show the savings in video memory.
+
+The earlier tests below isolate other changes with separate scratch images.
+Do not sum their measurements. The current `--mac-combined` commands compare
+the original unoptimized effects against all enabled changes together.
+
 ## Alex’s Caves
 
 The bundled irradiation, hologram and purple witch chains each run four passes.
@@ -60,7 +123,7 @@ both the view and storage size, reset filtering and clear its color, depth
 and stencil in place. Changing pixel size, scissoring, partial write masks
 or an unexpected target type keeps the original allocation path.
 
-The transformed GL check counted nine full-size allocations on an unchanged
+Before sharing color, the GL check counted nine full-size allocations on an unchanged
 resize without reuse and zero with it. Actual size changes still made nine.
 The test fills prior attachments, checks clears, bindings and filtering,
 and compares five outputs before resize, after an identical resize and after

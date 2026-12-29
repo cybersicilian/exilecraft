@@ -31,12 +31,17 @@ final class CheckScreenGL extends CheckCaveGL {
     }
 
     static long bytes(PostChain chain, boolean optimize) {
+        return bytes(chain,optimize,new java.util.HashSet<>());
+    }
+
+    static long bytes(PostChain chain, boolean optimize, java.util.Set<Integer> swaps) {
         var swap=chain.getTempTarget("swap");
         var main=Minecraft.main;
         int w=main.width, h=main.height;
         assert swap.width==w && swap.height==h && swap.isStencilEnabled()==main.isStencilEnabled();
         assert swap.useDepth!=optimize && (swap.getDepthTextureId()==-1)==optimize;
         long total=imageBytes(swap.getColorTextureId(),w,h);
+        if (!swaps.add(swap.getColorTextureId())) total=0;
         if (!optimize) total+=imageBytes(swap.getDepthTextureId(),w,h);
         else if (swap.isStencilEnabled()) total+=maskBytes(swap);
         var out=output(chain);
@@ -104,8 +109,26 @@ final class CheckScreenGL extends CheckCaveGL {
         Minecraft.main.destroyBuffers();
     }
 
+    // Sharing is valid only for complete write/read pairs with no extra inputs.
+    private static void checkPasses(String name) throws Exception {
+        try (var reader=Minecraft.resources.getResourceOrThrow(id(name)).openAsReader()) {
+            var root=com.google.gson.JsonParser.parseReader(reader).getAsJsonObject();
+            var passes=root.getAsJsonArray("passes");
+            boolean blur=name.equals("blur");
+            String output=blur ? "minecraft:main" : "final";
+            assert passes.size()==(blur ? 6 : 4);
+            for (int i=0;i<passes.size();i++) {
+                var pass=passes.get(i).getAsJsonObject();
+                assert !pass.has("auxtargets");
+                assert pass.get("intarget").getAsString().equals(i%2==0 ? output : "swap");
+                assert pass.get("outtarget").getAsString().equals(i%2==0 ? "swap" : output);
+            }
+        }
+    }
+
     static void screenCheck() throws Exception {
         Minecraft.resources=files("vanilla");
+        for (var name:NAMES) checkPasses(name);
         int comparisons=0;
         for (int mode=0;mode<3;mode++) {
             Minecraft.main=new TextureTarget(103,87,true,true);

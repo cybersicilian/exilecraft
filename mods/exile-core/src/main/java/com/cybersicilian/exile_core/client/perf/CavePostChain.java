@@ -22,6 +22,18 @@ public final class CavePostChain extends PostChain {
         return create(textures, provider, screen, id, true);
     }
 
+    /** Only color-only swap targets participate. Ordinary RenderTargets stay independent. */
+    public interface Scratch {
+        interface Pass extends AutoCloseable {
+            @Override void close();
+        }
+        Pass beginPasses();
+    }
+
+    private static Scratch.Pass begin(PostChain chain) {
+        return chain.getTempTarget("swap") instanceof Scratch scratch ? scratch.beginPasses() : null;
+    }
+
     /** Marker for chains whose owners immediately resize all targets before drawing. */
     public static final class Eager extends PostChain {
         private final boolean loaded;
@@ -43,6 +55,12 @@ public final class CavePostChain extends PostChain {
             if (resource == null || resource.source() == null || !"vanilla".equals(resource.sourcePackId()))
                 return null;
             return new Eager(textures, provider, screen, id);
+        }
+
+        @Override public void process(float time) {
+            try (var pass = begin(this)) {
+                super.process(time);
+            }
         }
 
         /** PostChain adds the bundled targets inside its constructor. */
@@ -129,6 +147,8 @@ public final class CavePostChain extends PostChain {
 
     @Override public void process(float time) {
         prepareForDraw(); // A queued effect can run without an earlier getRenderTargetFor.
-        super.process(time);
+        try (var pass = begin(this)) {
+            super.process(time);
+        }
     }
 }

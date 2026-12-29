@@ -116,6 +116,10 @@ public class CheckCaveGL {
     }
 
     static long bytes(CaveRegistry c, Set<String> hot) throws Exception {
+        return bytes(c,hot,new HashSet<>());
+    }
+
+    static long bytes(CaveRegistry c, Set<String> hot, Set<Integer> swaps) throws Exception {
         long result=0;
         for (var name : EFFECTS) {
             var chain=c.chain(name);
@@ -127,7 +131,8 @@ public class CheckCaveGL {
                 boolean slim=SWAP && chain.getClass()!=PostChain.class && key.equals("swap");
                 assert t.useDepth != slim && t.isStencilEnabled()==Minecraft.main.isStencilEnabled();
                 assert glIsFramebuffer(t.frameBufferId);
-                result+=imageBytes(t.getColorTextureId(),w,h);
+                long color=imageBytes(t.getColorTextureId(),w,h);
+                if (!slim || swaps.add(t.getColorTextureId())) result+=color;
                 if (slim) {
                     assert t.getDepthTextureId()==-1;
                     if (t.isStencilEnabled()) result+=maskBytes(t);
@@ -287,7 +292,7 @@ public class CheckCaveGL {
         c.reload();
         boolean optimized=SWAP && c.chain(EFFECTS[0]).getClass()!=PostChain.class;
         int setup=Minecraft.main.isStencilEnabled() ? (optimized ? 9 : 12) : 6;
-        int expected=deferred ? 0 : optimized ? 6 : setup+6;
+        int expected=deferred ? 0 : optimized ? 4 : setup+6;
         assert fullSize==expected : fullSize+" full-size allocations, expected "+expected;
         assert tiny==(deferred || optimized ? setup : 0) : tiny;
         System.out.println("registry load full-size="+fullSize+" tiny="+tiny);
@@ -305,7 +310,7 @@ public class CheckCaveGL {
             hot.add(name);
             retained.add(bytes(c,hot));
         }
-        assert fullSize==(deferred ? 6 : expected) : "unexpected first-use allocation";
+        assert fullSize==(deferred ? (SWAP ? 4 : 6) : expected) : "unexpected first-use allocation";
         boolean eager=c.chain(EFFECTS[0]).getClass()!=PostChain.class;
         c.clear();
         System.out.println((deferred?"deferred":eager?"eager":"original")+" attachment bytes "+retained+" first-use us "+firstUse);

@@ -35,8 +35,9 @@ final class CombinedEffects extends CheckCaveGL implements AutoCloseable {
     }
 
     private long storage() throws Exception {
-        return CheckScreenGL.bytes(blur,optimized)+CheckScreenGL.bytes(outline,optimized)
-                +bytes(caves,Set.of(EFFECTS));
+        var swaps = new java.util.HashSet<Integer>();
+        return CheckScreenGL.bytes(blur,optimized,swaps)+CheckScreenGL.bytes(outline,optimized,swaps)
+                +bytes(caves,Set.of(EFFECTS),swaps);
     }
 
     private void resize() throws Exception {
@@ -61,6 +62,84 @@ final class CombinedEffects extends CheckCaveGL implements AutoCloseable {
         }
         caves.process();
         if (result!=null) for (var name:EFFECTS) result.add(read(caves.before(name)));
+        assert glGetError()==GL_NO_ERROR;
+    }
+
+    private void checkLayout() {
+        var colors=new java.util.HashSet<Integer>();
+        var masks=new java.util.HashSet<Integer>();
+        for (var target : targets) {
+            int id=target.getColorTextureId();
+            assert glIsTexture(id);
+            if (target.useDepth) assert colors.add(id);
+            else {
+                assert id==targets.get(0).getColorTextureId();
+                colors.add(id);
+                if (target.isStencilEnabled()) assert masks.add(mask(target));
+            }
+        }
+        assert colors.size()==(optimized ? 5 : 9) : colors;
+    }
+
+    private void isolation() {
+        var first = targets.get(0);
+        var second = targets.get(1);
+        int w = first.width, h = first.height, id = first.getColorTextureId();
+        var a = (com.cybersicilian.exile_core.client.perf.CavePostChain.Scratch)first;
+        var b = (com.cybersicilian.exile_core.client.perf.CavePostChain.Scratch)second;
+        first.bindWrite(false);
+        glClearBufferfv(GL_COLOR,0,new float[]{1,0,1,1});
+        first.unbindWrite();
+        byte[] marker = read(first);
+        try (var outer = a.beginPasses()) {
+            // A full nested invocation has its own color. A second explicit
+            // borrow lets us check the temporary texture and stencil lifetime.
+            CheckScreenGL.draw(outline,2,false);
+            assert Arrays.equals(marker,read(first));
+            int privateMask = second.isStencilEnabled() ? mask(second) : 0;
+            int scratch;
+            try (var inner = b.beginPasses()) {
+                scratch = second.getColorTextureId();
+                assert scratch != id && glIsTexture(scratch);
+                assert privateMask==0 || mask(second)==privateMask;
+                second.clear(true);
+                int sub;
+                try (var recursive = b.beginPasses()) {
+                    sub = second.getColorTextureId();
+                    assert sub!=scratch && sub!=id && glIsTexture(sub);
+                }
+                assert !glIsTexture(sub) && second.getColorTextureId()==scratch;
+            }
+            assert !glIsTexture(scratch) && second.getColorTextureId()==id;
+            assert Arrays.equals(marker,read(first));
+        }
+
+        // Partial clears must never expose another chain's colors. Both
+        // masks must be restored for the actual draw.
+        GlStateManager._enableScissorTest();
+        glScissor(1,2,5,6);
+        GlStateManager._colorMask(true,false,false,true);
+        second.clear(true);
+        int[] channels = new int[4];
+        glGetIntegerv(GL_COLOR_WRITEMASK, channels);
+        assert glIsEnabled(GL_SCISSOR_TEST) && Arrays.equals(channels,new int[]{1,0,0,1});
+        GlStateManager._disableScissorTest();
+        GlStateManager._colorMask(true,true,true,true);
+        assert Arrays.equals(read(second),new byte[w*h*4]);
+
+        // A holder can leave and rejoin without disturbing remaining users.
+        first.setFilterMode(GL_LINEAR);
+        try (var pass = b.beginPasses()) {
+            GlStateManager._bindTexture(id);
+            assert glGetTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MIN_FILTER)==GL_NEAREST;
+            GlStateManager._bindTexture(0);
+        }
+        blur.resize(w+3,h+5);
+        int moved = first.getColorTextureId();
+        assert moved!=id && glIsTexture(id);
+        blur.resize(w,h);
+        assert !glIsTexture(moved) && first.getColorTextureId()==id;
+        checkLayout();
         assert glGetError()==GL_NO_ERROR;
     }
 
@@ -110,7 +189,7 @@ final class CombinedEffects extends CheckCaveGL implements AutoCloseable {
             }
             fullSize=0;
             resize();
-            assert fullSize==9 : "partial clear "+i;
+            assert fullSize==(optimized ? 4 : 9) : "partial clear "+i+" count "+fullSize;
             GlStateManager._disableScissorTest();
             GlStateManager._colorMask(true,true,true,true);
             GlStateManager._depthMask(true);
@@ -119,10 +198,15 @@ final class CombinedEffects extends CheckCaveGL implements AutoCloseable {
     }
 
     @Override public void close() {
+        int first = targets.get(0).getColorTextureId();
+        boolean shared = first==targets.get(1).getColorTextureId();
         blur.close();
+        assert glIsTexture(first)==shared;
         outline.close();
+        assert glIsTexture(first)==shared;
         try { caves.clear(); }
         catch (Exception e) { throw new IllegalStateException(e); }
+        assert !glIsTexture(first);
         for (var t:targets) assert t.frameBufferId==-1;
     }
 
@@ -136,14 +220,17 @@ final class CombinedEffects extends CheckCaveGL implements AutoCloseable {
                 if (mode>0) stencil(mode==2);
                 var pixels=optimize ? new ArrayList<byte[]>() : reference;
                 try (var all=new CombinedEffects(optimize ? on : off,optimize)) {
+                    all.checkLayout();
                     all.draw(pixels);
+                    if (optimize) all.isolation();
                     all.checkReset();
                     all.draw(pixels);
                     all.fallbacks();
                     Minecraft.main.resize(143,111,true);
                     fullSize=0;
                     all.resize();
-                    assert fullSize==9;
+                    assert fullSize==(optimize ? 5 : 9) : fullSize;
+                    all.checkLayout();
                     all.storage();
                     all.draw(pixels);
                 }
@@ -157,7 +244,7 @@ final class CombinedEffects extends CheckCaveGL implements AutoCloseable {
                 }
             }
         }
-        System.out.println("PASS combined "+matches+" comparisons, same size 9 -> 0, changed size 9, masked fallback 9");
+        System.out.println("PASS combined "+matches+" comparisons, same size 9 -> 0, changed size 9 -> 5, masked fallback 9 -> 4, nested and clipped swaps, last owner release");
     }
 
     static void measure(String mode) throws Exception {
@@ -196,8 +283,10 @@ final class CombinedEffects extends CheckCaveGL implements AutoCloseable {
                 glFinish();
                 System.out.println("REQUEST resize"+n+" "+(System.nanoTime()-start));
                 mark("resize"+n);
+                start=System.nanoTime();
                 all.draw(null);
                 glFinish();
+                System.out.println("combined draw ns "+(System.nanoTime()-start));
                 Thread.sleep(2000);
             }
             mark("redrawn");
