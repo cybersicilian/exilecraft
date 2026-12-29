@@ -187,6 +187,7 @@
     "registry.BlockSuppliersMixin",
     "registry.EntitySuppliersMixin",
     "registry.PieceSuppliersMixin",
+    "registry.SceneSuppliersMixin",
     "oritech.DeferredScreensMixin",
     "neoforge.StateCodecsMixin",
     "neoforge.StateSlotsMixin",

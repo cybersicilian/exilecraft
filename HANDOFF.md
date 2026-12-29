@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 23:08 MST, by codex-mcp-client: #3802 Ledger grid previews. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 23:12 MST, by codex-mcp-client: #3709 Defer 117 of 129 Ponder scene classes in both profile replays. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2026-12-28 · [Ponder scenes](docs/state-memory.md#deferred-ponder-scenes) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · sceneSuppliers off. The .8 replay deferred 117 of 129 scene classes and preserved 395 callback destinations. Check first guide, reload, frame times and process memory in both profiles.
 
 **2026-12-28 · Disguises [#3796](https://github.com/cybersicilian/exilecraft/issues/3796)** · Simple Hats use head vanity. The Wicked Mask uses the actual helmet slot. Targeted Java 21 compilation passed. Survival check pending.
 
@@ -405,6 +407,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md) · [17:06–18:01 MST](docs/handoff/deltas-2026-12-28-evening.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-28 23:12 MST** · codex-mcp-client · `main` `ae52109`→`976cd63` (15 commits) · `h-fcd73b` — #3709 Defer 117 of 129 Ponder scene classes in both profile replays. Verified 395 callback destinations and all three constructor suites. **Next:** Compare real guide ordering, text, animation and cold opens, reload and matched RAM and frame times when cleared. **Decided:** Opt-in only. Keep one reference for each of 12 slow classes eager. The benefit dropped to 0.49 MiB after all links.
 - **2026-12-28 23:08 MST** · codex-mcp-client · `main` `2a08c16`→`f7b3384` (10 commits) · `h-6267b7` — #3796 Simple Hats use head vanity and Wicked Mask uses helmet equipment. Java 21 and catalog checks passed. **Next:** Check #3796 in the combined game with both mods loaded. **Decided:** Use the upstream hat tag for cosmetic placement and a narrow equipment exception for Species, which reads the actual head slot. **Issues:** opened #3796.
 - **2026-12-28 23:08 MST** · codex-mcp-client · `main` `0d7cfc1`→`f7b3384` (22 commits) · `h-be8f3b` — #3461 Enabled the remaining 284 feats. All 356 pass ownership and creation packet checks. Picker and SAVE craft pass for #3798. **Next:** Run perk_verbs and creation trials on the next approved paired build (#3749, #1821). **Decided:** Reuse the server action picker and trait verbs. Require reciprocal sharing. Keep world approximations and test scope in DESIGN-CALLS.
 - **2026-12-28 23:08 MST** · codex-mcp-client · `main` `2a08c16`→`f7b3384` (10 commits) · `h-5fa973` — #3802 Ledger previews now use autofill’s slot order. Three plant fibres form an L. Focused Java 21 compilation and two JUnit tests passed. **Next:** Check Joinery and Fine Work in the combined client under #3802. **Decided:** Use the smallest square for shapeless inputs so one cached diagram fits every eligible hand grid. Preserve shaped gaps and input order. **Issues:** opened #3802.
