@@ -1,3 +1,5 @@
+import {viewPaths} from "./map_photos.mjs";
+import {observatory} from "./observatory.mjs";
 import {beadPaths} from "./economy.mjs";
 import {launcherMetadata,packRelease} from "./releases.mjs";
 import {account} from "./account.mjs";
@@ -121,13 +123,16 @@ export default {
       url.protocol="https:";
       return Response.redirect(url.href,308);
     }
+    if (publicHost && env.IDENTITY_MODE==="launcher" && url.pathname.startsWith("/economy/observatory")) {
+      return observatory(request,url.pathname) ?? response(404);
+    }
     if (url.pathname.startsWith("/v1/account/")) {
       if (!publicHost || env.IDENTITY_MODE!=="launcher") return response(404);
       try { return await account(request,env,url); }
       catch { return response(503); }
     }
     if (publicHost && env.IDENTITY_MODE==="launcher" &&
-        [...beadPaths,"/economy","/economy/","/economy/explorer.js","/world","/world/","/world/live.js","/world/atlas.js","/world/snapshot.json","/world/map.json","/world/caravans","/v1/world/caravans","/world/players","/v1/world/players","/v1/world/snapshot"].includes(url.pathname)) {
+        [...viewPaths,...beadPaths,"/economy","/economy/","/economy/explorer.js","/world","/world/","/world/live.js","/world/atlas.js","/world/snapshot.json","/world/map.json","/world/caravans","/v1/world/caravans","/world/players","/v1/world/players","/v1/world/snapshot"].includes(url.pathname)) {
       try { return await world(request,env,url.pathname); }
       catch { return response(503); }
     }

@@ -1,5 +1,6 @@
 import {tradeBar,tradeClient,tradeData,tradeStyle} from "./map_trade.mjs";
 import {profilePanel,playerBar,playerClient,playerStyle} from "./map_players.mjs";
+import {photoPanel,photoStyle,photoClient} from "./map_photos.mjs";
 import {chartStyle} from "./atlas_style.mjs";
 import {timeBar,timeClient,timeStyle,stops} from "./map_history.mjs";
 import {realmMarkup,territoryStyle,territoryMarkup,territoryClient} from "./territory.mjs";
@@ -112,7 +113,7 @@ export function atlas(s,directory,calendar){
             <feColorMatrix type="matrix" values="0 0 0 0 .48 0 0 0 0 .67 0 0 0 0 .76 1.5 0 0 0 -.54"/>
           </filter><rect width="100%" height="100%" filter="url(#clouds)"/>
         </svg>
-        <canvas aria-hidden="true"></canvas><div class="pins"></div><div class="wagons"></div>${profilePanel}${territoryMarkup}
+        <canvas aria-hidden="true"></canvas><div class="pins"></div><div class="wagons"></div>${profilePanel}${territoryMarkup}${photoPanel(icon)}
         <div class="north" aria-hidden="true">N<svg viewBox="0 0 44 52"><path fill="#ffcf88" d="M22 2 9 42 22 34Z"/><path fill="#aa793e" d="M22 2 35 42 22 34Z"/><circle cx="22" cy="26" r="19" fill="none" stroke="#f6cb83" stroke-opacity=".55"/></svg></div>
         <div class="tools">${control("zoomIn","Zoom in")}${control("zoomOut","Zoom out")}${control("fit","Show all discoveries")}${control("expand","Expand map")}</div>
         <div class="ruler"><span></span><i></i></div>
@@ -128,9 +129,9 @@ export function atlas(s,directory,calendar){
   </section>`;
 }
 
-export const atlasStyle=timeStyle+territoryStyle+chartStyle+playerStyle+tradeStyle;
+export const atlasStyle=photoStyle+timeStyle+territoryStyle+chartStyle+playerStyle+tradeStyle;
 
-export const atlasClient=tradeClient+timeClient+territoryClient+playerClient+String.raw`
+export const atlasClient=photoClient+tradeClient+timeClient+territoryClient+playerClient+String.raw`
 const palette=['','#aebe68','#568b57','#dfc18c','#ac8159','#a19d92','#996242','#e2f0ec','#449bb2','#ec9042'];
 const shade=[.84,1,1.15,.66];
 const clamp=(x,min,max)=>Math.max(min,Math.min(x,max));
@@ -188,6 +189,7 @@ class ExplorerMap extends HTMLElement{
       for(const p of destinations)p.pin.hidden=true;
       updateFilters();select(null);draw();
     }
+    const showPhoto=sitePhotos(q);
     const destinations=[];
     function add(button,layer,x,z,label,group,local=false){
       const pin=document.createElement('button'),span=document.createElement('span');
@@ -408,6 +410,7 @@ class ExplorerMap extends HTMLElement{
       chosen=p;
       following=p?.group==='Players'&&state.x===p.x&&state.z===p.z;
       players.profile(p);
+      showPhoto(p);
       editor.hidden=!p?.local;
       if(p?.local) name.value=p.label;
       const info=q('.readout');info.replaceChildren();
@@ -453,6 +456,7 @@ class ExplorerMap extends HTMLElement{
     q('[data-cmd=expand]').onclick=()=>toggle(!state.wide);
     function resize(){
       W=view.clientWidth;H=view.clientHeight;
+      view.style.setProperty('--view-width',Math.max(0,H*.76)+'px');
       ratio=Math.min(devicePixelRatio||1,2);
       canvas.width=Math.round(W*ratio);canvas.height=Math.round(H*ratio);
       if(state.auto) overview();draw();
@@ -480,7 +484,7 @@ class ExplorerMap extends HTMLElement{
     };
     view.onpointermove=e=>{
       if(!pointers.has(e.pointerId)){
-        if(!pointers.size&&e.pointerType!=='touch'&&!e.target.closest('.tools'))areas.show(...point(e));
+        if(!pointers.size&&e.pointerType!=='touch'&&!e.target.closest('.tools,.place-photo'))areas.show(...point(e));
         else areas.hide();
         return;
       }
@@ -505,7 +509,7 @@ class ExplorerMap extends HTMLElement{
     this.onkeydown=e=>{
       if(e.key==='Escape'&&(areas.back()||areas.close()))return;
       if(e.key==='Escape'&&!q('.territory').hidden){areas.hide();return}
-      if(e.key==='Escape'&&(chosen?.local||chosen?.group==='Players')){select(null);view.focus();draw();return}
+      if(e.key==='Escape'&&(chosen?.local||chosen?.group==='Players'||!q('.place-photo').hidden)){select(null);view.focus();draw();return}
       if(e.key==='Escape'&&state.wide){toggle(false);q('[data-cmd=expand]').focus();return}
       if(e.target!==view)return;
       const dirs={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};

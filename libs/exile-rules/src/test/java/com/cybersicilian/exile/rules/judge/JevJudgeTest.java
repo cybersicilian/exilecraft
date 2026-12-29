@@ -103,6 +103,38 @@ class JevJudgeTest {
     }
 
     @Test
+    void thumbnailsRequireBothImagesEvenWhenTheProviderRejectsThem() throws Exception {
+        var schema = Map.of("winner", Set.of("A", "B", "tie"));
+        var a = new JudgeService.View("A", PNG_A);
+        var b = new JudgeService.View("B", PNG_B);
+        String q = JudgeService.MAP_THUMBNAIL;
+        assertFalse(judge(config(), "").canCompareImages());
+        assertFalse(judge(config(0, 0, 5000), KEY).canCompareImages());
+        var off = new JevConfig(config().baseUrl(), "jev-latest", 5000, 2000, 5, 0, 0, 0, false);
+        assertFalse(judge(off, KEY).canCompareImages());
+        assertTrue(get(judge(off, KEY).ask(q, SUMMARY, schema, List.of(a,b))).isEmpty());
+        try (var j = judge(config(4, .6, 5000), KEY)) {
+            assertTrue(j.canCompareImages());
+            for (var pics : List.of(List.<JudgeService.View>of(), List.of(a), List.of(a,a)))
+                assertTrue(get(j.ask(q, SUMMARY, schema, pics)).isEmpty());
+            assertTrue(seen.isEmpty());
+            rejectImagesWith = 422;
+            assertTrue(get(j.ask(q, SUMMARY, schema, List.of(a,b))).isEmpty());
+            assertEquals(1, seen.size());
+            assertTrue(seen.getFirst().text().contains("summary.location_name"));
+            assertTrue(seen.getFirst().text().contains("asset-1"));
+            rejectImagesWith = 0;
+            reply = "{\"answers\":{\"winner\":{\"choice\":\"B\",\"confidence\":0.83}}}";
+            assertEquals("B", get(j.ask(q, SUMMARY, schema, List.of(a,b))).orElseThrow().get("winner"));
+            assertEquals("B", get(j.ask(q, SUMMARY, schema, List.of(a,b))).orElseThrow().get("winner"));
+            assertEquals(2, seen.size());
+            reply = reply.replace("0.83", "0.15");
+            assertTrue(get(j.ask(q, SUMMARY, schema, List.of(b,a))).isEmpty());
+            assertEquals(3, seen.size());
+        }
+    }
+
+    @Test
     void textOnlyCallSendsJsonWithoutImages() throws Exception {
         Optional<Map<String, String>> a = get(judge(config(), KEY).ask("room_type", SUMMARY, SCHEMA));
         assertEquals(Optional.of(Map.of("type", "workshop", "second", "kitchen")), a);

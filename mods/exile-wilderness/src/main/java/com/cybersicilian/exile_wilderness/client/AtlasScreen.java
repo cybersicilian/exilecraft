@@ -205,7 +205,7 @@ public final class AtlasScreen extends Screen {
         g.enableScissor(p[0], p[1], p[2], p[3]);
         AtlasGraticule.draw(g, font, minecraft.level.dimension().location(), p, cx, cz, ppb()); // the sextant's lines (#1790)
         MapLayers.Mark mark = AtlasLayers.plate(g, view(p), p, cx, cz, ppb(), mouseX, mouseY); // air, nests, tags (#2105)
-        AtlasNames.draw(g, minecraft.level, p, sheets, cx, cz, ppb()); // fixed size, none over another
+        var photo = AtlasNames.draw(g, minecraft.level, p, sheets, cx, cz, ppb(), mouseX, mouseY); // fixed size, none over another
         List<Component> tips = AtlasSymbols.draw(g, new AtlasView(p, cx, cz, ppb()), minecraft.player,
                 atlas, mouseX, mouseY, false, partialTick);
         if (listing()) {
@@ -238,6 +238,8 @@ public final class AtlasScreen extends Screen {
         Component hint = notice != null && System.currentTimeMillis() < noticeUntil ? notice
                 : AtlasSymbols.text(AtlasPinScreen.unlocked() ? "controls" : "controls_locked");
         g.drawCenteredString(font, hint, width / 2, b[3] + 6, 0xFFFFE6A8);
+        if (listing() && photo == null) photo = landmarks.photoTarget();
+        AtlasPhotos.draw(g, p, photo, mouseX);
         if (listing()) landmarks.tooltip(g, mouseX, mouseY);
         if (!loose.isEmpty()) {
             g.renderTooltip(font, loose, mouseX, mouseY);

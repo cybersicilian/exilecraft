@@ -92,6 +92,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Pair company_marks v2. Test .9 Core and Commons shops, parties, Ledger, holding, workers and loot.
 
+**2026-12-29 · [Location Screenshots](docs/location-screenshots.md) · [#3737](https://github.com/cybersicilian/exilecraft/issues/3737)** · Atlas and Ledger album with optional Jev comparisons. Two reviewed Almanac views. Java 21, mock Jev and local Worker/browser passed. Pair Core, Wilderness and Worker at #3798. Real play and live Jev pending.
+
 **2026-12-29 · [World Map](https://mc.iancaltabiano.com/world#atlas) · [#3737](https://github.com/cybersicilian/exilecraft/issues/3737)** · Seattle still shows eight layers, profiles and saved X/Z. [Live Player Positions](server/README.md#live-player-positions) passed local Java, exporter, Worker and desktop/mobile checks. At #3798 only, pair Wilderness, Worker and exporter with EXILECRAFT_LIVE_MAP=1 at the planned service restart.
 
 **2026-12-29 · Feats** · [#3749](https://github.com/cybersicilian/exilecraft/issues/3749) needs paired [world trials](docs/creation-playtests.md#boons) for weather, wildlife, water, histories and container exits.
@@ -257,7 +259,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - Agents, L, #3751 — Test individual package cuts, building, species and progression against the review. Keep player saves intact.
 - Blocked, L, #3749 — Run the 356 boon trials on a paired build.
 - Agents, L, #3709 — Prioritize .8 Compact and Standard. Compare paired .7 routes, RAM, GC, reload and rejoin. Verify 8 GB Windows headroom with a player.
-- Human, S, #3737 — At #3798 verify movement before save, profile, layer changes, logout and survey jumps.
+- Human, S, #3737 — At #3798 verify movement before save, profile, layer changes, logout, survey jumps and [location screenshots](docs/location-screenshots.md#verification).
 - Blocked, S, #3733 — Verify open and closed vents in pack.
 - Blocked, S, #3730 — Test steam and fire rates in pack.
 - Agents, S, #3728 — Restore the installer fixture so all nine backup tests pass.
@@ -416,7 +418,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - [#3738](https://github.com/cybersicilian/exilecraft/issues/3738) · Next requested client only. Run the shop_counter kit and check the stock, then try the kitchen and apothecary.
 - [#3739](https://github.com/cybersicilian/exilecraft/issues/3739) · Next requested client only. Play Ballast Breaker, Lumber Mill, Sintering Furnace and Sauna. Check the item links and client log.
 
-- [#3737](https://github.com/cybersicilian/exilecraft/issues/3737) — Activate [Live Player Positions](server/README.md#live-player-positions) with #3798. Check profiles, skin, movement before save, dimension travel, logout, expiry, saved layer visits and fog. Check event jumps, playback and Live after succession, land transfers and peace. Verify invasion alerts and private marks.
+- [#3737](https://github.com/cybersicilian/exilecraft/issues/3737) — Activate [Live Player Positions](server/README.md#live-player-positions) with #3798. Check profiles, skin, movement before save, dimension travel, logout, expiry, saved layer visits and fog. Check event jumps, playback and Live after succession, land transfers and peace. Verify invasion alerts and private marks. Check [location screenshots](docs/location-screenshots.md#verification) with Jev on and off, then review the remaining public pins.
 - [#3733](https://github.com/cybersicilian/exilecraft/issues/3733) — VentilationGameTest and survival checks.
 - [#3730](https://github.com/cybersicilian/exilecraft/issues/3730) — CombinedClimateGameTest and survival checks.
 - [#3729](https://github.com/cybersicilian/exilecraft/issues/3729) — ThermalRoomsGameTest and survival checks.

@@ -23,7 +23,7 @@ import java.util.function.Supplier;
  * an answer outside the schema) completes with an empty answer, which means "use the rules".
  *
  * <p>Pictures are sent as images ({@link JevProtocol}). If System One turns the images down (HTTP 400, 413, 415 or
- * 422) the same question is asked once more as text only, if the budget allows.
+ * 422) a question supporting text-only state is retried once if the budget allows.
  *
  * <p>The key comes from {@code keySource} on every call; it
  * is only ever put in the Authorization header, never logged or stored.
@@ -161,6 +161,10 @@ public final class JevJudge implements JudgeService, AutoCloseable {
     @Override
     public void close() {
         http.shutdownNow();
+    }
+
+    @Override public boolean canCompareImages() {
+        return config.sendImages() && checksRemaining() > 0;
     }
 
     @Override public int checksRemaining() {

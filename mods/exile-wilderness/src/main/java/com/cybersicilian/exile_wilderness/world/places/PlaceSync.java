@@ -82,6 +82,12 @@ public record PlaceSync(Building building, String place, String region, String w
             });
 
     private static volatile PlaceSync current = EMPTY;
+    private static volatile String dimension = "";
+
+    /** Do not attribute an old HUD name to a new dimension before its first update. */
+    public static PlaceSync currentIn(String layer) {
+        return layer.equals(dimension) ? current : EMPTY;
+    }
     private static volatile long changedAt;
     private static volatile long arrivedAt;
     /** Client side: whether the last arrival was onto water alone (a river or lake, the land round it unchanged). */
@@ -97,6 +103,7 @@ public record PlaceSync(Building building, String place, String region, String w
     }
 
     public static void register(RegisterPayloadHandlersEvent event) {
+        PhotoNetwork.register(event);
         event.registrar("3").optional().playToClient(TYPE, CODEC, PlaceSync::handle);
     }
 
@@ -110,6 +117,7 @@ public record PlaceSync(Building building, String place, String region, String w
             if (arrived(current, sync, now)) {
                 arrivedAt = now;
             }
+            dimension = context.player().level().dimension().location().toString();
             current = sync;
         });
     }
@@ -175,6 +183,7 @@ public record PlaceSync(Building building, String place, String region, String w
 
     /** Client side: forget it on leaving a world. */
     public static void clear() {
+        dimension = "";
         current = EMPTY;
         arrivedAt = 0;
         waterLed = false;

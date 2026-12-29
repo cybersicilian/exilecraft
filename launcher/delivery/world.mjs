@@ -1,3 +1,4 @@
+import {viewImage} from "./map_photos.mjs";
 import {websiteEnabled} from "./account.mjs";
 import {currentPlayers,validPlayers,playerBar,liveLifetime} from "./map_players.mjs";
 import {publishMap,readMap} from "./map_history.mjs";
@@ -277,6 +278,10 @@ export async function world(req,env,path) {
   }
   const file=await env.PACK.get(key);
   const snapshot=file?await file.json():null;
+  if(path.startsWith("/world/views/")){
+    const bytes=viewImage(snapshot,path);
+    return bytes?new Response(req.method==="HEAD"?null:bytes,{headers:{...headers,"Content-Type":"image/webp"}}):empty(404);
+  }
   if(path==="/economy"||path==="/economy/") return reply(economy(snapshot),"text/html");
   currentPlayers(snapshot);
   if(snapshot){

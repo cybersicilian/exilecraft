@@ -70,6 +70,11 @@ public final class PlaceDiscovery {
 
     private static final MusicSource LANDMARK = new MusicSource(MusicLayer.PLACE, "exile_wilderness:landmark");
 
+    static PlaceSync current(ServerPlayer player) {
+        Here here = HERE.get(player.getUUID());
+        return here == null ? PlaceSync.EMPTY : here.sent();
+    }
+
     private static String landmark(ServerPlayer player) {
         String key = LandmarkDiscovery.keyHere(player);
         String kind = key == null ? "" : player.getPersistentData().getCompound(LandmarkDiscovery.KEY)

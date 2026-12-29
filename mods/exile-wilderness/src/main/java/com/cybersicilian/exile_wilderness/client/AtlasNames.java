@@ -42,7 +42,8 @@ final class AtlasNames {
      * Letters the sheets' places over the plate {@code p} (x0, y0, x1, y1), centred on block (cx, cz) at {@code ppb}
      * GUI pixels a block.
      */
-    static void draw(GuiGraphics g, ClientLevel level, int[] p, List<AtlasContents.Sheet> sheets, double cx, double cz, float ppb) {
+    static AtlasPhotos.Target draw(GuiGraphics g, ClientLevel level, int[] p, List<AtlasContents.Sheet> sheets, double cx, double cz, float ppb, int mouseX, int mouseY) {
+        AtlasPhotos.Target hovered = null;
         float midX = (p[0] + p[2]) / 2f;
         float midY = (p[1] + p[3]) / 2f;
         List<Name> names = new ArrayList<>();
@@ -82,10 +83,16 @@ final class AtlasNames {
                 continue;
             }
             taken.add(box);
+            if (mouseX >= p[0] && mouseX < p[2] && mouseY >= p[1] && mouseY < p[3]
+                    && mouseX >= box[0] && mouseX <= box[2] && mouseY >= box[1] && mouseY <= box[3]) {
+                hovered = new AtlasPhotos.Target(n.label(), n.text(),
+                        (int) Math.floor(cx + (n.x() - midX) / ppb), (int) Math.floor(cz + (n.y() - midY) / ppb));
+            }
             MapLabels.icon(g, n.d(), n.x(), n.y(), ICON);
             MapLabels.letter(g, n.d(), n.x(), n.y(), ICON / 2f);
         }
         g.flush();
+        return hovered;
     }
 
     /** The same name already lettered close by: the same place on a neighbouring sheet. */

@@ -160,6 +160,11 @@ final class LandmarkList {
         pose.popPose();
     }
 
+    AtlasPhotos.Target photoTarget() {
+        if (hovered == null || hovered.label() == null) return null;
+        return new AtlasPhotos.Target(hovered.label(), hovered.name(), hovered.x(), hovered.z());
+    }
+
     void tooltip(GuiGraphics g, int mouseX, int mouseY) {
         for (Box b : boxes) {
             if (b.tip() != null && b.holds(mouseX, mouseY)) {

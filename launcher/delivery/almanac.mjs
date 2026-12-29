@@ -1,3 +1,4 @@
+import {siteViews} from "./map_photos.mjs";
 import {accountButton,accountPanel,accountStyle} from "./account_ui.mjs";
 import {faviconLinks} from "./page.mjs";
 import {atlas,atlasStyle,pinIcon,globe,surface,overlayGroup} from "./atlas.mjs";
@@ -51,6 +52,7 @@ function banner(s){
 }
 
 function registry(s) {
+  const views=siteViews(s);
   const categories=["Places","Blocks","Crafts","Creatures"],rows=[...s.sites,...s.items];
   const mapped=new Map();
   for(const [id,map] of Object.entries({[surface]:s.atlas,...s.atlas?.layers})){
@@ -71,11 +73,12 @@ function registry(s) {
     <div class="scroll"><table aria-label="Shared discoveries"><thead><tr><th>Discovery</th><th>Record</th></tr></thead><tbody>
     ${rows.map((r,i)=>{
       const place="day" in r, key=place?"Places":r.kind;
-      const coords=mapped.get(i);
+      const coords=mapped.get(i),view=views.get(i);
+      const photo=view?`<img class="view-thumb" loading="lazy" width="54" height="32" src="${view.path}" alt="${esc(view.alt)}">`:"";
       const symbol=place?pinIcon(r.kind):icon(key);
       const range=r.levels?" · Lv "+r.levels.join("–"):"";
       const title=symbol+`<span><b>${esc(r.name)}</b><small>${place?r.kind+range+(coords?" · "+globe[coords.id].name:""):verbs[key]}</small></span>`;
-      const name=coords?`<button class="destination" data-overlay="${overlayGroup(r.kind)}" data-range="${range}" data-site="${i}" data-jump="${i}" data-layer="${coords.id}" data-x="${coords.x}" data-z="${coords.z}" title="Locate in ${globe[coords.id].name}" aria-label="Locate ${esc(r.name)} in ${globe[coords.id].name}">${title}</button>`:`<div>${title}</div>`;
+      const name=coords?`<button class="destination" data-overlay="${overlayGroup(r.kind)}" data-range="${range}" data-site="${i}" data-jump="${i}" data-layer="${coords.id}" data-x="${coords.x}" data-z="${coords.z}" title="Locate in ${globe[coords.id].name}" aria-label="Locate ${esc(r.name)} in ${globe[coords.id].name}${view?", screenshot available":""}">${title}${photo}</button>`:`<div>${title}</div>`;
       return `<tr data-kind="${key}"><td>${name}</td><td>${place?"Day "+fmt(r.day):"× "+fmt(r.count)}</td></tr>`;
     }).join("")}</tbody></table>
     <p class="blank" id="empty" ${rows.length?"hidden":""}>${rows.length?"No matching discoveries.":"The first find will appear after the world saves."}</p></div>
@@ -150,7 +153,7 @@ export const live=`(function client(){
     filter();year();
   }
   wire();
-  const editing=()=>document.activeElement?.matches("input:not([type=range]),select:not(.map-years select)")||q('explorer-map:active,.event-list:not([hidden]),.map-years[aria-busy="true"]');
+  const editing=()=>document.activeElement?.matches("input:not([type=range]),select:not(.map-years select)")||q('.place-view[open],.place-photo:focus,explorer-map:active,.event-list:not([hidden]),.map-years[aria-busy="true"]');
   setInterval(async()=>{
     if(document.hidden||editing()) return;
     try {

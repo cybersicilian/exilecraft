@@ -67,6 +67,10 @@ public interface JudgeService {
     /** The question type of the writer's fact check: is each claim backed by the fact it cites (#1656). */
     String CLAIM_CHECK = "claim_check";
 
+    /** Visual comparison requires both images. It has no text-only interpretation. */
+    String MAP_THUMBNAIL = "map_thumbnail";
+    default boolean canCompareImages() { return false; }
+
     /** No judge: always empty. Used when Core or the key is missing. */
     JudgeService NONE = (q, s, schema) -> CompletableFuture.completedFuture(Optional.empty());
     /** Upper bound for new checks right now. Other callers may use slots before replies arrive. */
