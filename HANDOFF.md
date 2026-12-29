@@ -273,7 +273,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - Agents, L, #3751 — Test individual package cuts, building, species and progression against the review. Keep player saves intact.
 - Blocked, L, #3749 — Run the 356 boon trials on a paired build.
 - Agents, L, #3709 — Prioritize .8 Compact and Standard. Compare paired .7 routes, RAM, GC, reload and rejoin. Verify 8 GB Windows headroom with a player.
-- Human, S, #3737 — At #3798 verify movement before save, profile, layer changes, logout, survey jumps and [location screenshots](docs/location-screenshots.md#verification).
+- Human, S, #3737 — Verify live map and shared photos at #3798.
 - Blocked, S, #3733 — Verify open and closed vents in pack.
 - Blocked, S, #3730 — Test steam and fire rates in pack.
 - Agents, S, #3728 — Restore the installer fixture so all nine backup tests pass.
@@ -528,6 +528,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 13:18 MST** · codex-mcp-client · `main` `c9360b0`→`95408a2` (11 commits) · `h-d8622e` — Shared server album 1fc0dc4b99 (#3737, #3798). Replaces private albums. 22 Java tests and two real screenshots through Minecraft NativeImage, upload, mock Jev and reopen passed. **Next:** #3798 paired build: verify two players, fog and shared sheets, reconnect, server restart and live Jev on/off per docs/location-screenshots.md. Keep public views reviewed. **Decided:** Bind a single PNG to the world and server map decoration. Serialize comparison per site and send previews only for explored labels. Stream native decode to fit real screenshots.
 - **2026-12-29 13:04 MST** · codex-mcp-client · `h-cf8a17` — #3709 Reduced structure placement allocations on both profiles. **Next:** #3798 Verify generation, facing, loot, RAM and frame times.
 - **2026-12-29 13:02 MST** · codex-mcp-client · `h-22c627` — #3709 Fixed heap and model key replay. **Next:** Check live RAM and FPS after #3750.
 - **2026-12-29 13:00 MST** · codex-mcp-client · `h-43e7e2` — Published #3817, the native Exilecraft Field Guide. **Next:** #3774 and #3789 cover in-game acceptance. **Issues:** opened #3817; closed #3817.
