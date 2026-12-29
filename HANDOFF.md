@@ -66,7 +66,6 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · #3709** · [Resize and heap](docs/state-memory.md#separating-the-window-resize-from-class-and-heap-growth) · Private `work/phase8/blood-vision.patch` beside the bake trial. Outside .9. Verify pixels, FPS and footprint after #3750.
 
-
 **2026-12-29 · Ledger #3793** · Full-page notes, edge tab focus and resumable search. Live check pending.
 
 **2026-12-29 · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Include the post-cut interaction-lag receipt on both .9 sides. Ledger and trade v2 require a matched pair. Check stump, locks, deposit, Research and rapid offers (#3801). 19 offline tests passed.
@@ -471,7 +470,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 ## Deltas
 
-
 - **2026-12-29 06:42 MST** · codex-mcp-client · `h-c45dae` — #3804 #3798 Food UI 681bb15796 separates labels and shows Cal on hover. **Next:** Check paired .9 HUD, full and half servings and Meals.
 
 [29 December through 06:29 MST](docs/handoff/deltas-2026-12-29-through-0629.md)
@@ -490,9 +488,10 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-29 07:29 MST** · codex-mcp-client · `h-6c6e5a` — #3793 Full-page advancement notes and keyboard edge tabs 3c5e18fe11. **Next:** Playtest focus, folding search and notes in the combined client.
 - **2026-12-29 07:26 MST** · codex-mcp-client · `h-66b03d` — #3809 Copper storage goals for all 82 woods. **Next:** Check chest and barrel placement, mixed and single-item storage in the next paired Survival run under #3809.
 - **2026-12-29 07:14 MST** · codex-mcp-client · `h-09b4d8` — #3709 #3798 Lodestone 1.8.2 scene depth on Compact and Normal. **Next:** Reconcile the memory receipt with the next #3798 source pin after 79f66405c.
-- **2026-12-29 07:12 MST** · codex-mcp-client · `ej/20261229-071009-858712` at `70dbd8e`, no commits · `h-4b56a0` — Audited integrated #3801 trade and discovery sharing; standalone staging check passed 10,000 randomized cases. **Next:** Paired play remains for consent, cancellation, disconnect, full inventories, discovery XP and private marks; no Gradle or boot permitted in this request. **Decided:** Keep the already-integrated implementation and atlas changes; do not reapply prior work.
-- **2026-12-29 07:12 MST** · codex-mcp-client · `main` `056f2f0`→`a47bed1` (4 commits) · `h-60171d` — #3809 Landfall storage at the crafting stump. Verified 48 advancement tests, 3 wiki tests, generator parity, IDs and Acts 0–10 offline. **Next:** Next combined Survival run under #3809: place a basket, a non-oak crate or a sack before fire, move a full sack and check stockpile credit after night. **Decided:** Three independent placements. The stockpile can register before fire while route_keep still requires fire and night. Stand upright to plant posts.
-- **2026-12-29 07:11 MST** · codex-mcp-client · `main` `79f6640`→`a47bed1` (5 commits) · `h-26eb6f` — #3702 Personal Diary sketches after .9 cut. 14 tests passed. **Next:** Check margins in paired Survival. **Decided:** Match heard replies, public trades and task keys. Never cover text.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-29 07:12 MST** · codex-mcp-client · `h-4b56a0` — Audited integrated #3801 trade and discovery sharing; standalone staging check passed 10,000 randomized cases. **Next:** Paired play remains for consent, cancellation, disconnect, full inventories, discovery XP and private marks; no Gradle or boot permitted in this request.
+- **2026-12-29 07:12 MST** · codex-mcp-client · `h-60171d` — #3809 Landfall storage at the crafting stump. **Next:** Next combined Survival run under #3809: place a basket, a non-oak crate or a sack before fire, move a full sack and check stockpile credit after night.
+- **2026-12-29 07:11 MST** · codex-mcp-client · `h-26eb6f` — #3702 Personal Diary sketches after .9 cut. **Next:** Check margins in paired Survival.
 <!-- /composite:deltas -->
 
 Earlier 29 December entries are in [the dated archive](docs/handoff/deltas-2026-12-29-early.md). Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
