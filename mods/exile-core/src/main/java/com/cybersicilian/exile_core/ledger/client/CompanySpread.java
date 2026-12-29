@@ -7,10 +7,10 @@ import com.cybersicilian.exile.rules.company.Company.Kind;
 import com.cybersicilian.exile.rules.company.Company.Rank;
 import com.cybersicilian.exile_core.company.CompanyNet.Verb;
 import com.cybersicilian.exile_core.company.CompanyNet;
-import com.cybersicilian.exile_core.company.PartyTradeNet;
 import com.cybersicilian.exile_core.company.CompanyView;
 import com.cybersicilian.exile_core.company.client.CompanyClient;
 import com.cybersicilian.exile_core.company.client.HouseNameScreen;
+import com.cybersicilian.exile_core.company.client.PartyTradeScreen;
 import java.util.List;
 import java.util.UUID;
 import net.minecraft.client.Minecraft;
@@ -139,8 +139,7 @@ final class CompanySpread {
         UUID me = CompanyClient.view().self();
         if (kind == Kind.PARTY) {
             if (target != null && target.awake() && !target.character().equals(me)) {
-                inline(c, x, y, tr("trade.title"), () -> PacketDistributor.sendToServer(
-                        new PartyTradeNet.Action(target.character(), PartyTradeNet.Action.REQUEST, -1, 0)));
+                inline(c, x, y, tr("trade.title"), () -> PartyTradeScreen.request(target.character()));
             }
             y += SLIP_H + 3;
             if (target != null && roll.leads() && !target.character().equals(me)) {

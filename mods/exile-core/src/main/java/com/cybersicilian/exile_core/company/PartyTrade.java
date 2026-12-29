@@ -82,6 +82,9 @@ final class PartyTrade {
             invalidate(s);
             send(s, PartyTradeNet.View.OPEN);
         } else if (action.operation() == PartyTradeNet.Action.ACCEPT) {
+            if (s.a.offer.isEmpty() && s.b.offer.isEmpty()) {
+                invalidate(s); send(s, PartyTradeNet.View.EMPTY); return;
+            }
             side.accepted = true;
             if (s.a.accepted && s.b.accepted) exchange(s);
             else send(s, PartyTradeNet.View.OPEN);
@@ -95,7 +98,8 @@ final class PartyTrade {
         Session s = new Session(p, other);
         if (!valid(s) || p.containerMenu != p.inventoryMenu || other.containerMenu != other.inventoryMenu) return;
         ACTIVE.put(p.getUUID(), s); ACTIVE.put(other.getUUID(), s);
-        send(s, PartyTradeNet.View.OPEN);
+        send(s, s.a, PartyTradeNet.View.START);
+        send(s, s.b, PartyTradeNet.View.INVITE);
     }
 
     private static boolean valid(Session s) {
@@ -130,6 +134,7 @@ final class PartyTrade {
     }
     private static void exchange(Session s) {
         if (!valid(s) || !offersValid(s)) { invalidate(s); send(s, PartyTradeNet.View.OPEN); return; }
+        if (s.a.offer.isEmpty() && s.b.offer.isEmpty()) { invalidate(s); send(s, PartyTradeNet.View.EMPTY); return; }
         ItemStack[] a = snapshot(s.a), b = snapshot(s.b);
         if (!add(a, s.b.offer, i -> !InventoryLock.isLocked(s.a.player, i), s.a.player.getInventory().getMaxStackSize())
                 || !add(b, s.a.offer, i -> !InventoryLock.isLocked(s.b.player, i), s.b.player.getInventory().getMaxStackSize())) {
@@ -144,11 +149,12 @@ final class PartyTrade {
         finish(s, PartyTradeNet.View.FINISHED);
     }
     private static void send(Session s, int status) {
-        for (Side side : List.of(s.a, s.b)) {
-            Side other = s.other(side);
-            ToClient.send(side.player, new PartyTradeNet.View(s.id, Characters.name(other.player), s.revision, side.slot,
-                    side.offer.copy(), other.offer.copy(), side.accepted, other.accepted, status));
-        }
+        for (Side side : List.of(s.a, s.b)) send(s, side, status);
+    }
+    private static void send(Session s, Side side, int status) {
+        Side other = s.other(side);
+        ToClient.send(side.player, new PartyTradeNet.View(s.id, Characters.name(other.player), s.revision, side.slot,
+                side.offer.copy(), other.offer.copy(), side.accepted, other.accepted, status));
     }
     private static void finish(Session s, int status) {
         ACTIVE.remove(s.a.player.getUUID(), s); ACTIVE.remove(s.b.player.getUUID(), s);

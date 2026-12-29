@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 01:55 MST, by codex-mcp-client: #3804 Food HUD and Meals 768284f62b accepted by .9 source check. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 03:25 MST, by codex-mcp-client: Party follow-up protects unrelated screens and closed sessions, and rejects empty trades; original implementation is integrated on main as 352ff644aeeeb2b5dfa91e99abd2b569d8857e2c. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -68,7 +68,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [Worldgen](docs/worldgen.md#bridges) #3798 #3497** · Intact spans, protected frames and living trees. Verify new banks, cave growth and redwoods in .9.
 
-**2026-12-29 · [Party #3801](https://github.com/cybersicilian/exilecraft/issues/3801)** · Company Ledger invites, party trade and nearby charted places. Targeted Java 21 and offline checks passed. Exo h-4c808a retains the source checkout pending reconciliation and paired play.
+**2026-12-29 · [Party #3801](https://github.com/cybersicilian/exilecraft/issues/3801)** · Company Ledger invites, party trade and nearby charted places. The follow-up protects other screens, ignores updates after closing and rejects empty exchanges; source checks passed, paired play remains. Exo h-4c808a retains the follow-up checkout and unused helper until integration.
 
 **2026-12-29 · Trade #3798** · Local counters, gestures and shop fixes. Java 21 and 57 tests passed. .9 play pending.
 
@@ -128,7 +128,7 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 
 - Human, S, #3797 — Check a summons before and after replying, then decline or finish.
 
-- Agents, S, #3801 — Reconcile Exo party follow-up with main, check requests during other screens and verify paired .9 play.
+- Agents, S, #3801 — Integrate the scoped follow-up and verify requests during other screens, cancellation and paired .9 play.
 
 - Human, S, #3794 — Try the free stump traps, kitchen, pouch and bulk production with #3790 on .9.
 
@@ -247,7 +247,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 - [#3797](https://github.com/cybersicilian/exilecraft/issues/3797) · Check private quest marks and Waymark on paired .9 clients.
 
-- [#3801](https://github.com/cybersicilian/exilecraft/issues/3801) · Check trade cancellation, consent and full packs on two clients, then discovery credit and private marks. Retain .claude/worktrees/ej-20261228-230023-f8391a on ej/20261228-230023-f8391a at 24658efe8 with owner h-4c808a until Exo reconciles its party sources, test files and unfinished TradeConsent helper.
+- [#3801](https://github.com/cybersicilian/exilecraft/issues/3801) · Integrate h-4c808a's scoped trade follow-up; check cancellation, consent and full packs on two clients, then discovery credit and private marks. Retain .claude/worktrees/ej-20261228-230023-f8391a on ej/20261228-230023-f8391a with owner h-4c808a for its unused TradeConsent helper and existing logs until reconciled.
 
 - [#3803](https://github.com/cybersicilian/exilecraft/issues/3803) — Run ContinenceGameTest.openGroundWorksAsSoonAsThePotAppears and check the gesture and Diary on the next combined build.
 
@@ -446,9 +446,12 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md) · [17:06–18:01 MST](docs/handoff/deltas-2026-12-28-evening.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- **2026-12-29 01:55 MST** · codex-mcp-client · `main` `0677e1b`→`91397e4` (25 commits) · `h-5895a4` — #3804 Food HUD and Meals 768284f62b accepted by .9 source check. **Next:** Check Alt+Ledger, low and empty on paired .9. **Decided:** Use reserve for HUD v2 so the last calorie stays visible. **Issues:** opened #3804.
-- **2026-12-29 01:37 MST** · codex-mcp-client · `h-d7b080` — #3798 Local trade and gesture cues 76798cafe5. **Next:** Check bare counter, signals and haggle tiles on .9.
-- **2026-12-29 00:49 MST** · codex-mcp-client · `h-8b1741` — #3799 Party flags, 15s pings, Navigation accuracy. **Next:** Check privacy, expiry and accuracy on paired .9 under #3799.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-29 03:25 MST** · codex-mcp-client · `h-4c808a` — Party follow-up protects unrelated screens and closed sessions, and rejects empty trades; original implementation is integrated on main as 352ff644aeeeb2b5dfa91e99abd2b569d8857e2c. **Next:** Integrate the scoped follow-up; test both peers with other screens, cancellation, inventory changes, discovery credit and private pins in paired play.
+- **2026-12-29 03:14 MST** · codex-mcp-client · `h-1be35a` — #3793 #3798 A2 Ledger search, chapter keys, queue and HUD f7fe45d03e + 65143963f4. **Next:** Playtest long notes, keyboard, gate and HUD with combined .9.
+- **2026-12-29 02:57 MST** · codex-mcp-client · `h-ad1569` — #3801 Exo owner source integrated on main 352ff644a and 449e983bb. **Next:** Keep #3801 for paired .9 play.
+- **2026-12-29 02:57 MST** · codex-mcp-client · `h-094d47` — #3702 #3798 Diary, cultural chat and keyboard replies. **Next:** Check in paired .9 Survival.
+- **2026-12-29 02:38 MST** · codex-mcp-client · `h-f01749` — #3709 Optional faceBytes packs two private baked face fields. **Next:** Verify shader and culling visuals, resource reload, first draws, FPS, frame times and physical memory in both profiles.
 <!-- /composite:deltas -->
 
 Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

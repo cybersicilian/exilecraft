@@ -32,7 +32,7 @@ public final class PartyTradeNet {
     /** A view contains only the two offers, never the other player's inventory. */
     public record View(UUID id, String other, int revision, int slot, ItemStack mine, ItemStack theirs,
                        boolean accepted, boolean otherAccepted, int status) implements CustomPacketPayload {
-        public static final int OPEN = 0, FINISHED = 1, CANCELLED = 2, FULL = 3;
+        public static final int OPEN = 0, FINISHED = 1, CANCELLED = 2, FULL = 3, START = 4, INVITE = 5, EMPTY = 6;
         public static final Type<View> TYPE = PartyTradeNet.type("party_trade_view");
         public static final StreamCodec<RegistryFriendlyByteBuf, View> CODEC = StreamCodec.of((b, v) -> {
             b.writeUUID(v.id); b.writeUtf(v.other, 64); b.writeVarInt(v.revision); b.writeVarInt(v.slot);
