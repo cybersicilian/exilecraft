@@ -44,8 +44,10 @@ public final class TreatmentItem extends Item {
 
     @Override
     public int getUseDuration(ItemStack stack, LivingEntity entity) {
-        boolean quick = treatment == Treatment.SPLINT && entity instanceof ServerPlayer p
-                && com.cybersicilian.exile_core.skills.ExileSkills.has(p, SPLINT_SELF);
+        if (treatment != Treatment.SPLINT || !(entity instanceof Player player)) return USE_TICKS;
+        boolean quick = player instanceof ServerPlayer server
+                ? com.cybersicilian.exile_core.skills.ExileSkills.has(server, SPLINT_SELF)
+                : player.isLocalPlayer() && com.cybersicilian.exile_core.skills.FightSync.clientHas(SPLINT_SELF);
         return quick ? USE_TICKS / 2 : USE_TICKS;
     }
 
