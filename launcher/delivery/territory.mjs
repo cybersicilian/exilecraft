@@ -164,7 +164,7 @@ function territories(view,tiles,data,dyes,state,surface,fit,draw){
   function paint(ctx,x,z){
     sync(x,z);
     if(!paths.size||state.layer!==surface||state.off.includes('Realms'))return;
-    ctx.save();ctx.translate(x,z);ctx.scale(state.scale,state.scale);ctx.globalAlpha=.60;
+    ctx.save();ctx.translate(x,z);ctx.scale(state.scale,state.scale);ctx.globalAlpha=.19;
     for(const [dye,path] of paths)if(dye>=0){ctx.fillStyle=dyes[dye];ctx.fill(path)}
     if(highlights.some(group=>group.ids.length))illuminate(ctx,highlights);
     else if(!state.hideWars&&targets.length&&!state.detail?.page)

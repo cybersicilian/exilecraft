@@ -114,7 +114,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [Location Screenshots](docs/location-screenshots.md) · [#3737](https://github.com/cybersicilian/exilecraft/issues/3737)** · Server album per world and explored label. Two reviewed Almanac views. Java 21, mock Jev and local Worker/browser passed. Pair Core, Wilderness and Worker at #3798. Two-player, restart and live Jev checks pending.
 
-**2026-12-29 · [World Map](https://mc.iancaltabiano.com/world#atlas) · [#3737](https://github.com/cybersicilian/exilecraft/issues/3737)** · Seattle still shows eight layers, profiles and saved X/Z. [Live Player Positions](server/README.md#live-player-positions) passed local Java, exporter, Worker and desktop/mobile checks. At #3798 only, pair Wilderness, Worker and exporter with EXILECRAFT_LIVE_MAP=1 at the planned service restart.
+**2026-12-29 · [World Map](https://mc.iancaltabiano.com/world#atlas) · [#3737](https://github.com/cybersicilian/exilecraft/issues/3737)** · Seattle shows eight layers, profiles and saved X/Z. Local Map Key, terrain, overlay and label checks passed at 320–1440 px. Verify paired styling under #3798. [Live Player Positions](server/README.md#live-player-positions) passed local Java, exporter, Worker and desktop/mobile checks. At #3798 only, pair Wilderness, Worker and exporter with EXILECRAFT_LIVE_MAP=1 at the planned service restart.
 
 **2026-12-29 · Feats** · [#3749](https://github.com/cybersicilian/exilecraft/issues/3749) needs paired [world trials](docs/creation-playtests.md#boons) for weather, wildlife, water, histories and container exits.
 

@@ -251,6 +251,7 @@ def check(path):
         assert 'Territorial History' in html and 'aria-label="Play history"' in html
         assert 'aria-label="Playback speed"' in html
         assert 'Major events by survey' in html and 'House Flint → House New' in html
+        subprocess.run(['node','test_map_cartography.mjs'],cwd=Path(__file__).parent,check=True)
         subprocess.run(['node','test_map_events.mjs'],cwd=Path(__file__).parent,check=True)
         subprocess.run(['node','test_map_playback.mjs'],cwd=Path(__file__).parent,check=True)
         subprocess.run(['node','test_map_trade.mjs'],cwd=Path(__file__).parent,check=True)

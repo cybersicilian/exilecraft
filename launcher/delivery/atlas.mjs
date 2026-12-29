@@ -2,7 +2,7 @@ import {menuMarkup,menuStyle,menuClient} from "./map_menu.mjs";
 import {tradeBar,tradeClient,tradeData,tradeStyle} from "./map_trade.mjs";
 import {profilePanel,playerBar,playerClient,playerStyle} from "./map_players.mjs";
 import {photoPanel,photoStyle,photoClient} from "./map_photos.mjs";
-import {chartStyle} from "./atlas_style.mjs";
+import {chartStyle,cartographyClient,mapKey} from "./atlas_style.mjs";
 import {timeBar,timeClient,timeStyle,stops} from "./map_history.mjs";
 import {realmMarkup,territoryStyle,territoryMarkup,territoryClient} from "./territory.mjs";
 // The browser receives sparse, already masked tiles. '.' never paints a pixel.
@@ -65,7 +65,7 @@ const glyphs={
   locate:"M12 2v4m0 12v4M2 12h4m12 0h4M4 12a8 8 0 1 0 16 0 8 8 0 1 0-16 0M11 12h2"
 };
 export function icon(k){
-  return `<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="${glyphs[k]}"/></svg>`;
+  return `<svg ${k==="water"?'data-water ':''}aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="${glyphs[k]}"/></svg>`;
 }
 export function pinIcon(kind){
   if(kind==="Region")return icon("region");
@@ -99,6 +99,7 @@ export function atlas(s,directory,calendar){
         <h2 id="map-title"><label>${icon("layers")}<select aria-label="Map Layers">${options}</select></label></h2>
         ${control("up","Layer above")}${control("down","Layer below")}
         ${control("mark","Mark map centre in this browser")}
+        ${mapKey(groups,icon)}
         <span class="readout" aria-live="polite"></span>
       </div>
       <div hidden>${extras}<i data-cart>${icon("cart")}</i><i data-star>${icon("star")}</i></div>
@@ -109,18 +110,11 @@ export function atlas(s,directory,calendar){
         <span>Only in this browser</span>${control("remove","Remove this mark")}
       </div>
       <div class="viewport" aria-label="Overworld. Arrow keys pan, plus and minus zoom, Home fits the map." tabindex="0">
-        <svg class="mist" aria-hidden="true" width="100%" height="100%">
-          <filter id="clouds" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-            <feTurbulence type="fractalNoise" baseFrequency=".008 .014" numOctaves="4" seed="31"/>
-            <feColorMatrix type="matrix" values="0 0 0 0 .48 0 0 0 0 .67 0 0 0 0 .76 1.5 0 0 0 -.54"/>
-          </filter><rect width="100%" height="100%" filter="url(#clouds)"/>
-        </svg>
         <canvas aria-hidden="true"></canvas><div class="pins"></div><div class="wagons"></div>${profilePanel}${territoryMarkup}${photoPanel(icon)}
         ${menuMarkup(icon)}
         <div class="north" aria-hidden="true">N<svg viewBox="0 0 44 52"><path fill="#ffcf88" d="M22 2 9 42 22 34Z"/><path fill="#aa793e" d="M22 2 35 42 22 34Z"/><circle cx="22" cy="26" r="19" fill="none" stroke="#f6cb83" stroke-opacity=".55"/></svg></div>
         <div class="tools">${control("zoomIn","Zoom in")}${control("zoomOut","Zoom out")}${control("fit","Show all discoveries")}${control("expand","Expand map")}</div>
         <div class="ruler"><span></span><i></i></div>
-        <div class="line-key"><span hidden>Realm</span><span hidden>Region</span></div>
         <div class="fogkey"><i></i>Unexplored</div>
         <p class="unknown" hidden>${s.atlas?"Explore this layer to reveal its terrain.":"Waiting for the first map report from the server."}</p>
       </div>
@@ -134,27 +128,8 @@ export function atlas(s,directory,calendar){
 
 export const atlasStyle=menuStyle+photoStyle+timeStyle+territoryStyle+chartStyle+playerStyle+tradeStyle;
 
-export const atlasClient=menuClient+photoClient+tradeClient+timeClient+territoryClient+playerClient+String.raw`
-const palette=['','#aebe68','#568b57','#dfc18c','#ac8159','#a19d92','#996242','#e2f0ec','#449bb2','#ec9042'];
-const shade=[.84,1,1.15,.66];
+export const atlasClient=menuClient+photoClient+tradeClient+timeClient+territoryClient+playerClient+cartographyClient+String.raw`
 const clamp=(x,min,max)=>Math.max(min,Math.min(x,max));
-function decode([x,z,step,ink]){
-  const n=Math.sqrt(ink.length),image=document.createElement('canvas');
-  image.width=image.height=n;
-  const ctx=image.getContext('2d'),pixels=ctx.createImageData(n,n),out=pixels.data;
-  let l=n,t=n,r=0,b=0;
-  for(let i=0;i<ink.length;i++){
-    if(ink[i]==='.') continue;
-    const code=ink.charCodeAt(i)-65,col=parseInt(palette[code>>2].slice(1),16);
-    const u=i%n,v=Math.floor(i/n);
-    l=Math.min(l,u); t=Math.min(t,v); r=Math.max(r,u+1); b=Math.max(b,v+1);
-    const factor=shade[code&3]*(.95+((Math.imul((x+u*step)|0,73856093)^Math.imul((z+v*step)|0,19349663))&15)/150);
-    for(let k=0;k<3;k++)out[i*4+k]=((col>>>(16-8*k))&255)*factor;
-    out[i*4+3]=255;
-  }
-  ctx.putImageData(pixels,0,0);
-  return {x,z,ink,span:n*step,image,box:[x+l*step,z+t*step,x+r*step,z+b*step]};
-}
 class ExplorerMap extends HTMLElement{
   connectedCallback(){
     if(!this.querySelector('canvas')) return;
@@ -164,6 +139,12 @@ class ExplorerMap extends HTMLElement{
     let political,internal,areas;
     const keyRealm=q('.line-key span'),keyRegion=q('.line-key span+span');
     const picker=q('.layer-bar select'),up=q('[data-cmd=up]'),down=q('[data-cmd=down]');
+    const legend=q('.map-key');
+    this.addEventListener('pointerdown',e=>{if(!legend.contains(e.target))legend.open=false});
+    legend.addEventListener('keydown',e=>{
+      if(e.key==='Escape'){legend.open=false;legend.querySelector('summary').focus();e.stopPropagation()}
+    });
+    legend.addEventListener('focusout',e=>{if(e.relatedTarget&&!legend.contains(e.relatedTarget))legend.open=false});
     const options=new Map(Array.from(picker.options,o=>[o.value,o]));
     const stack=Array.from(options.values()).filter(o=>!o.closest('optgroup'));
     const filters=Array.from(this.querySelectorAll('[data-filter]'));
@@ -331,12 +312,17 @@ class ExplorerMap extends HTMLElement{
       const x1=Math.min(...bounds.map(b=>b[0])),z1=Math.min(...bounds.map(b=>b[1]));
       const x2=Math.max(...bounds.map(b=>b[2])),z2=Math.max(...bounds.map(b=>b[3]));
       state.x=(x1+x2)/2;state.z=(z1+z2)/2;
-      const compact=W<500&&!q('.trade-bar').hidden;
+      const compact=W<500||H<330;
       state.scale=clamp(Math.min((W-(compact?72:124))/Math.max(16,x2-x1),(H-(compact?76:126))/Math.max(16,z2-z1)),.000001,24);
     }
     function overview(){
       fit(all);
-      if(boxes.length && !boxes.some(b=>Math.max(b[2]-b[0],b[3]-b[1])*state.scale>=24)) fit(boxes);
+      // One remote pin can shrink the entire survey. Home still fits every discovery.
+      if(boxes.length && places.length<=16){
+        const scale=state.scale,x=state.x,z=state.z;
+        fit(boxes);
+        if(state.scale<scale*1.45)Object.assign(state,{scale,x,z});
+      }
     }
     function paint(){
       frame=0;
@@ -344,15 +330,19 @@ class ExplorerMap extends HTMLElement{
       ctx.clearRect(0,0,W,H);ctx.imageSmoothingEnabled=false;
       const spacing=2**Math.ceil(Math.log2(68/state.scale));
       const [ox,oz]=project(0,0),grid=spacing*state.scale;
-      ctx.strokeStyle='rgba(174,213,226,.105)';ctx.lineWidth=1;
+      ctx.strokeStyle='rgba(166,196,206,.09)';ctx.lineWidth=1;
       ctx.beginPath();
       for(let x=ox%grid;x<W;x+=grid){ctx.moveTo(x,0);ctx.lineTo(x,H)}
       for(let y=oz%grid;y<H;y+=grid){ctx.moveTo(0,y);ctx.lineTo(W,y)}
       ctx.stroke();
+      const edge=v=>Math.round(v*ratio)/ratio;
       for(const tile of tiles){
         const [x,y]=project(tile.x,tile.z),size=tile.span*state.scale;
         if(x>W||y>H||x+size<0||y+size<0) continue;
-        ctx.drawImage(tile.image,x,y,size,size);
+        // Align both sides to the same device pixel even when adjacent tiles
+        // have different resolutions. Never blend surveyed pixels into fog.
+        const left=edge(x),top=edge(y),width=edge(x+size)-left,height=edge(y+size)-top;
+        if(width>0&&height>0)ctx.drawImage(tile.image,left,top,width,height);
       }
       areas.paint(ctx,ox,oz);
       if(!keyRegion.hidden||!keyRealm.hidden){
@@ -361,51 +351,36 @@ class ExplorerMap extends HTMLElement{
           if(!path)return;
           const unit=1/state.scale;
           ctx.setLineDash(realm?[]:[6*unit,4*unit]);
-          ctx.lineWidth=(realm?5:3.5)*unit;ctx.strokeStyle='#13202b';ctx.stroke(path);
-          ctx.lineWidth=(realm?3:1.8)*unit;ctx.strokeStyle=realm?'#ffca65':'#9cf4ff';ctx.stroke(path);
+          ctx.lineWidth=(realm?4.5:3)*unit;ctx.strokeStyle='#243644d9';ctx.stroke(path);
+          ctx.lineWidth=(realm?2.5:1.5)*unit;ctx.strokeStyle=realm?'#ffcd76':'#dcf5fa';ctx.stroke(path);
         }
         if(!keyRegion.hidden)stroke(internal,false);
         if(!keyRealm.hidden||!keyRegion.hidden)stroke(political,!keyRealm.hidden);
         ctx.restore();
       }
       traffic.paint(ctx,ox,oz);
-      const busy=[],onscreen=[];
-      ctx.font='600 13px system-ui';
+      const onscreen=[];
       for(const p of places){
         let [x,y]=project(p.x,p.z);
         const outside=x<0||y<0||x>W||y>H;
-        const nearEdge=outside && state.auto && (places.length<=8||p.group==='Players');
+        const nearEdge=outside && state.auto && (places.length<=16||p.group==='Players');
         p.pin.hidden=outside&&!nearEdge;
         if(p.pin.hidden) continue;
         p.pin.classList.toggle('distant',nearEdge);
         if(nearEdge){
           const dx=x-W/2,dy=y-H/2;
-          const k=Math.min((W/2-70)/Math.abs(dx),(H/2-58)/Math.abs(dy));
+          const k=Math.min(Math.max(1,W/2-48)/Math.abs(dx),Math.max(1,H/2-20)/Math.abs(dy));
           x=W/2+dx*k;y=H/2+dy*k;
           const arrow='→↘↓↙←↖↑↗'[(Math.round(Math.atan2(dy,dx)*4/Math.PI)+8)%8];
           p.pin.lastChild.textContent=arrow+' '+p.label;
           p.pin.title=p.label+' · '+Math.round(Math.hypot(dx,dy)/state.scale).toLocaleString('en-US')+' blocks away';
         }else{p.pin.lastChild.textContent=p.label;p.pin.title=p.label}
         p.pin.style.left=x+'px';p.pin.style.top=y+'px';
-        busy.push([x-18,x+18,y]);
         onscreen.push({p,x,y});
       }
-      // Reserve every icon first, then try the name on either side.
-      for(const {p,x,y} of onscreen){
-        const w=Math.min(210,Math.ceil(ctx.measureText(p.pin.lastChild.textContent).width)+20);
-        const preferred=x>W/2?-1:1;
-        let side=0;
-        for(const d of [preferred,-preferred]){
-          const l=d>0?x+22:x-22-w,r=l+w;
-          if(l<4||r>W-(y<225?58:4)||(y<120&&l<63))continue;
-          if(busy.some(([a,b,h])=>Math.abs(y-h)<34&&l<b&&r>a))continue;
-          busy.push([l,r,y]);side=d;break;
-        }
-        p.pin.classList.toggle('flip',(side||preferred)<0);
-        p.pin.classList.toggle('small',!side);
-      }
-      const size=spacing/2;
-      q('.ruler i').style.width=grid/2+'px';
+      placeLabels(ctx,onscreen,chosen,W,H);
+      const size=scaleDistance(state.scale,W);
+      q('.ruler i').style.width=(size*state.scale)+'px';
       q('.ruler span').textContent=size.toLocaleString('en-US')+(size===1?' block':' blocks');
     }
     function draw(){areas.hide();if(!frame)frame=requestAnimationFrame(paint)}
