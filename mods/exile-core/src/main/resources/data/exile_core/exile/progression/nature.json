@@ -1876,6 +1876,13 @@
       "level": 1
     },
     {
+      "id": "butterflies:butterfly_net_fireproof",
+      "act": 0,
+      "change": "keep",
+      "skill": "foraging",
+      "level": 1
+    },
+    {
       "id": "butterflies:butterfly_net_forester",
       "act": 0,
       "change": "keep",
@@ -8576,6 +8583,21 @@
       "skill": "farming"
     },
     {
+      "id": "exile_core:ancient_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_core:ancient_leaves",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:ancient_sapling",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:ancient_specimen_case",
       "act": 1,
       "change": "keep",
@@ -9243,6 +9265,16 @@
       "change": "keep",
       "skill": "mining",
       "level": 1
+    },
+    {
+      "id": "exile_core:crystal_skyroot_leaves",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:crystal_skyroot_sapling",
+      "act": 0,
+      "change": "keep"
     },
     {
       "id": "exile_core:crystal_wood_specimen_case",
@@ -10109,6 +10141,21 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:licoroot_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_core:licoroot_leaves",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:licoroot_sapling",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:lime_fruit",
       "act": 0,
       "change": "keep"
@@ -10723,6 +10770,21 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:pewen_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_core:pewen_leaves",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:pewen_sapling",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:pewen_specimen_case",
       "act": 2,
       "change": "keep",
@@ -10967,6 +11029,16 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:rooty_block_of_chocolate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:rooty_block_of_frosted_chocolate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:rooty_blood_earth_slime_grass",
       "act": 0,
       "change": "keep"
@@ -10992,7 +11064,17 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:rooty_cake_layer",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:rooty_coarse_deepsoil",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:rooty_coprolith",
       "act": 0,
       "change": "keep"
     },
@@ -11087,6 +11169,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:rooty_guanostone",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:rooty_healthy_sculk",
       "act": 0,
       "change": "keep"
@@ -11118,6 +11205,11 @@
     },
     {
       "id": "exile_core:rooty_ichor_vanilla_slime_grass",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:rooty_packed_mud",
       "act": 0,
       "change": "keep"
     },
@@ -11698,6 +11790,11 @@
       "change": "hide"
     },
     {
+      "id": "exile_core:stripped_pewen_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "exile_core:stripped_purple_archwood_branch",
       "act": 0,
       "change": "hide"
@@ -11754,6 +11851,11 @@
     },
     {
       "id": "exile_core:stripped_swamp_oak_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_core:stripped_thornwood_branch",
       "act": 0,
       "change": "hide"
     },
@@ -11884,6 +11986,16 @@
       "act": 0,
       "change": "keep",
       "skill": "farming"
+    },
+    {
+      "id": "exile_core:thornwood_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_core:thornwood_sapling",
+      "act": 0,
+      "change": "keep"
     },
     {
       "id": "exile_core:thornwood_specimen_case",

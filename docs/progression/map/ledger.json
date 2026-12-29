@@ -23655,7 +23655,7 @@
 ["quark","supplementaries:potted_flax","Potted flax","block",0,"Flax in a pot","keep","","","",""],
 ["quark","supplementaries:doormat","Doormat","block",0,"Flax at the loom","keep","tailoring","1","exile:loom",""],
 ["quark","supplementaries:jar*","Jars","block",0,"Glass and a wooden slab at the crafting stump","keep","construction","1","exile_core:crafting_stump",""],
-["quark","supplementaries:jar_tinted","Tinted jar","block",null,"Legacy block asset","hide","","","",""],
+["quark","supplementaries:jar_tinted","Tinted jar","block",2,"Legacy block asset","hide","","","",""],
 ["quark","supplementaries:*_jar","Mob and soul jars","block",0,"A jar with a caught critter","keep","","","",""],
 ["quark","supplementaries:cage*","Cage","block",1,"Iron and iron bars at the forge","keep","smithing","5","exile:forge",""],
 ["quark","supplementaries:pedestal","Pedestal","block",0,"Stone bricks at the crafting stump","config","construction","1","exile_core:crafting_stump",""],

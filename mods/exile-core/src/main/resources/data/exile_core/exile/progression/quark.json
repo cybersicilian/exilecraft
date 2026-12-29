@@ -9342,7 +9342,7 @@
     },
     {
       "id": "supplementaries:jar_tinted",
-      "act": -1,
+      "act": 2,
       "change": "hide"
     },
     {

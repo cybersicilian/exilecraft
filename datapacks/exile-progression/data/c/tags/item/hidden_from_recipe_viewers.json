@@ -27686,6 +27686,10 @@
       "required": false
     },
     {
+      "id": "exile_core:ancient_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:arolla_pine_branch",
       "required": false
     },
@@ -27890,6 +27894,10 @@
       "required": false
     },
     {
+      "id": "exile_core:licoroot_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:lychee_branch",
       "required": false
     },
@@ -27971,6 +27979,10 @@
     },
     {
       "id": "exile_core:pelt_rug_tiger",
+      "required": false
+    },
+    {
+      "id": "exile_core:pewen_branch",
       "required": false
     },
     {
@@ -28230,6 +28242,10 @@
       "required": false
     },
     {
+      "id": "exile_core:stripped_pewen_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:stripped_purple_archwood_branch",
       "required": false
     },
@@ -28278,6 +28294,10 @@
       "required": false
     },
     {
+      "id": "exile_core:stripped_thornwood_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:stripped_twilight_mangrove_branch",
       "required": false
     },
@@ -28303,6 +28323,10 @@
     },
     {
       "id": "exile_core:test_wand",
+      "required": false
+    },
+    {
+      "id": "exile_core:thornwood_branch",
       "required": false
     },
     {
@@ -61387,6 +61411,10 @@
     },
     {
       "id": "supplementaries:item_shelf",
+      "required": false
+    },
+    {
+      "id": "supplementaries:jar_tinted",
       "required": false
     },
     {

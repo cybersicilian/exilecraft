@@ -64,6 +64,9 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-29 · [Nightly .9 source cut](https://github.com/cybersicilian/exilecraft/issues/3798)** · 34 contributions. Recheck night9/check.py, check_reviews.py and stitch.py HEAD at cut. Use combined-3798.json overlay order, rebuild both sides with the server fixes, verify gameplay. Ledger regenerated against 470 indexed inputs.
+
+
 **2026-12-29 · #3709** · [Runtime object sizes](docs/state-memory.md#runtime-object-sizes), [codecs](docs/state-memory.md#property-mappings-after-first-use) and [terrain sampling](docs/atlas-rows.md#terrain-correction-after-8) stay opt-in. Check unopened maps, saves, seams, RAM and FPS after #3750.
 
 **2026-12-29 · Acts 0–3 #3809** · Working machinery, freight, commerce and storage choices. 45 route and guidance checks passed. Survival pending in #3798.

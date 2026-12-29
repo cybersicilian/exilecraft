@@ -307,7 +307,7 @@ supplementaries,supplementaries:wild_flax,Wild flax,block,0,Grows wild (worldgen
 supplementaries,supplementaries:potted_flax,Potted flax,block,0,Flax in a pot,,,,keep,none,,
 supplementaries,supplementaries:doormat,Doormat,block,0,Flax at the loom,exile:loom,tailoring,1,keep,none,,
 supplementaries,supplementaries:jar*,Jars,block,0,Glass and a wooden slab at the crafting stump,exile_core:crafting_stump,construction,1,keep,none,,"The placed jar and the carried tooltip both show cookies, fluids and caught creatures."
-supplementaries,supplementaries:jar_tinted,Tinted jar,block,-,Legacy block asset,,,,hide,none,,No registered item or recipe in the pinned mod. Keep old room references.
+supplementaries,supplementaries:jar_tinted,Tinted jar,block,2,Legacy block asset,,,,hide,none,,No registered item or recipe in the pinned mod. Keep old room references.
 supplementaries,supplementaries:*_jar,Mob and soul jars,block,0,A jar with a caught critter,,,,keep,none,,
 supplementaries,supplementaries:cage*,Cage,block,1,Iron and iron bars at the forge,exile:forge,smithing,5,keep,none,,Carries small or baby animals (taming required)
 supplementaries,supplementaries:pedestal,Pedestal,block,0,Stone bricks at the crafting stump,exile_core:crafting_stump,construction,1,config,config,,Display surface. End-crystal enchanting power off (crystal_enchanting 0)

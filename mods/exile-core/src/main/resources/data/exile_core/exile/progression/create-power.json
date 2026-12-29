@@ -1497,10 +1497,7 @@
     {
       "id": "light_bulb_addon_create_crafts_and__addions:burnt_fuse",
       "act": 3,
-      "change": "recipe",
-      "skill": "engineering",
-      "level": 15,
-      "station": "exile:workbench"
+      "change": "keep"
     },
     {
       "id": "light_bulb_addon_create_crafts_and__addions:cable_clip",
