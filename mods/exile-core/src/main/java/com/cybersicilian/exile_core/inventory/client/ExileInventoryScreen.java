@@ -2,7 +2,6 @@ package com.cybersicilian.exile_core.inventory.client;
 
 import static com.cybersicilian.exile_core.inventory.InventoryLayout.*;
 
-import com.cybersicilian.exile.rules.CraftGrid;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.inventory.AccessorySlots;
 import com.cybersicilian.exile_core.inventory.ExileInventoryMenu;
@@ -13,6 +12,7 @@ import com.cybersicilian.exile_core.inventory.BodySlots;
 import com.cybersicilian.exile_core.mixin.SlotPositionAccess;
 import com.cybersicilian.exile_core.storage.InventoryLock;
 import com.cybersicilian.exile_core.ui.client.BlockedSlot;
+import com.cybersicilian.exile_core.ui.client.KitButton;
 import com.cybersicilian.exile_core.vanity.VanityLayout;
 import com.cybersicilian.exile_core.vanity.client.VanityClient;
 import java.util.ArrayList;
@@ -51,6 +51,8 @@ public final class ExileInventoryScreen extends AbstractContainerScreen<ExileInv
     private static final int PACK_V = PACK_Y - 1, HEAD_V = PACK_V + PACK_ROWS * SLOT, OWN_V = OWN_Y - 1, FOOT_V = OWN_V + OWN_ROWS * SLOT;
     private InventoryRows rows = InventoryRows.FULL;
 
+    private KitButton clearGrid;
+
     public ExileInventoryScreen(ExileInventoryMenu menu, Inventory inv, Component title) {
         super(menu, inv, title);
         imageWidth = WIDTH;
@@ -75,7 +77,7 @@ public final class ExileInventoryScreen extends AbstractContainerScreen<ExileInv
         leftPos = (width - imageWidth - extra - VanityLayout.STRIP_WIDTH) / 2 + extra;   // the column, panel and strip, centred together
         addRenderableWidget(InventoryControls.sort(leftPos + LEFT, topPos + rows.headY()));
         addRenderableWidget(new LedgerButton(leftPos + LEDGER_X, topPos + LEDGER_Y));
-        addRenderableWidget(InventoryControls.clearGrid(leftPos + ARROW_X + InventoryControls.UNDER_ARROW,
+        clearGrid = addRenderableWidget(InventoryControls.clearGrid(leftPos + ARROW_X + InventoryControls.UNDER_ARROW,
                 topPos + CRAFT_Y + (CRAFT_SIZE - 1) * SLOT + 3, menu, menu));
     }
 
@@ -106,10 +108,9 @@ public final class ExileInventoryScreen extends AbstractContainerScreen<ExileInv
     /** What's blocked now, and why: each blocked place's slot position and its hover text's key. */
     private void blocked(Place each) {
         for (int i = menu.packSize(); i < rows.pack() * 9; i++) each.at(packX(i), rows.packY(i), "exile_core.inventory.pack_more");
-        if (menu.handRing() == 0) each.at(RESULT_X, RESULT_Y, "exile_core.inventory.hand_grid");
-        for (int r = 0; r < CRAFT_SIZE; r++) {
-            for (int c = 0; c < CRAFT_SIZE; c++) {
-                if (CraftGrid.ringOf(r, c) > menu.handRing()) each.at(CRAFT_X + c * SLOT, CRAFT_Y + r * SLOT, "exile_core.inventory.hand_grid");
+        if (menu.handResult().isActive()) {
+            for (Slot cell : menu.handCells()) {
+                if (!cell.isActive()) each.at(cell.x, cell.y, "exile_core.recipes.fill.ring");
             }
         }
         List<AccessorySlots.Place> column = menu.column();
@@ -142,7 +143,8 @@ public final class ExileInventoryScreen extends AbstractContainerScreen<ExileInv
         InventoryScreen.renderEntityInInventoryFollowsMouse(g, x + 26, y + 8, x + 75, y + 78, 30, 0.0625F, mouseX, mouseY,
                 minecraft.player);
         blocked((bx, by, why) -> BlockedSlot.draw(g, x + bx, y + by));
-        InventoryControls.workArrow(g, x + ARROW_X, y + ARROW_Y, menu);
+        if (menu.handResult().isActive()) InventoryControls.workArrow(g, x + ARROW_X, y + ARROW_Y, menu);
+        else InventoryControls.lockedGrid(g, font, x, y, menu);
     }
 
     /** The panel from the texture's pieces: the body, the open pack rows, the head line, your open rows, the hotbar and foot. */
@@ -175,10 +177,15 @@ public final class ExileInventoryScreen extends AbstractContainerScreen<ExileInv
 
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partial) {
+        clearGrid.visible = menu.handResult().isActive();
         super.render(g, mouseX, mouseY, partial);
         blocked((x, y, why) -> {
             if (BlockedSlot.bare(why)) BlockedSlot.strike(g, leftPos + x, topPos + y);
         });
+        if (menu.getCarried().isEmpty() && InventoryControls.overLockedGrid(menu, mouseX - leftPos, mouseY - topPos)) {
+            g.renderComponentTooltip(font, InventoryControls.gridHint(), mouseX, mouseY);
+            return;
+        }
         List<Component> why = menu.getCarried().isEmpty() ? blockedAt(mouseX - leftPos, mouseY - topPos) : List.of();
         if (!why.isEmpty()) g.renderComponentTooltip(font, why, mouseX, mouseY);
         else renderTooltip(g, mouseX, mouseY);

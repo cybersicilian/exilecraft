@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 22:53 MST, by codex-mcp-client: #3709 Veil textures on both profiles. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 23:00 MST, by codex-mcp-client: Joinery inventory hint (#388). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2026-12-28 · [Inventory crafting](https://github.com/cybersicilian/exilecraft/issues/388)** · Both inventories show a Joinery notice until the perk opens 2×2. Fine Work opens 3×3. Ledger and starter guides agree. Source, layout and copy checked. Unbuilt.
 
 **2026-12-28 · [Ledger chart](https://github.com/cybersicilian/exilecraft/issues/3793)** · Scrollable notes, map overview and compass. Targeted javac, 41 tests and simulated layout passed. In-game check pending.
 
@@ -391,6 +393,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md) · [17:06–18:01 MST](docs/handoff/deltas-2026-12-28-evening.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-28 23:00 MST** · codex-mcp-client · `main` `2a08c16`→`91c1761` (5 commits) · `h-bb2148` — Joinery inventory hint (#388). Replaced unavailable grid controls with a lock and perk name on both screens. Aligned Ledger, Survivalist’s Guide and wiki. Java parse, layout, font, guide generation, five wiki tests and tip checks passed. **Next:** Unbuilt per project instructions. In the next combined client check both inventories before Joinery, after Joinery and after Fine Work. **Decided:** Use the synced result slot to follow perk changes. Keep the existing grants. Reserve Fine Work for expansion.
 - **2026-12-28 22:53 MST** · codex-mcp-client · `main` `9d07429`→`21c4707` (6 commits) · `h-825acc` — #3709 Veil textures on both profiles. Fixed Veil/Sable and Create Aeronautics shadow framebuffer leaks. After two reloads the GL fixture saved 98–101 MB at 1080p and 318–319 MB at 3456×2168. See docs/veil-buffers.md. **Next:** #3709 After #3750 clearance check reload, Iris, End Sea, dynamic light activation, FPS and total RAM on 8 GB Windows. No game, package or release. **Decided:** Manager-created targets alone participate in release. Five dynamic images expand by mask. No physical Mac saving from unused images alone. Shared veilBuffers with opt-out and version checks.
 - **2026-12-28 22:51 MST** · codex-mcp-client · `main` `666af9d`→`eb13962` (1 commit) · `h-50e5e1` — #3787 Required inventory fixes in Nightly .9. Export, local feed and paired manifest reject stale Exile Core on either side. All 22 offline tests and the Java 21 fixture passed. **Next:** Use the night9 inventory-3787.json requirement. Check the final .9 archive and paired gameplay under #3787. **Decided:** Rebuild from eb7a9d2c82 or later. Old .8 and dist classes each failed all ten substitutions. Preserve rollback and stage the pack label before layering.
 - **2026-12-28 22:49 MST** · codex-mcp-client · `main` `22f3b90`→`eb13962` (2 commits) · `h-ec2f1a` — #3792 Added a heart dial for timed treatments and healing drinks. Targeted javac, five geometry checks and 30 simulations passed. **Next:** Verify #3792 in the next paired build. **Decided:** Use active-hand ticks and the synced Splint Self perk so early release clears the dial and instant care has no timer. **Issues:** opened #3792.

@@ -2,6 +2,8 @@ Take food, torches, bandages and flint from the barrels by the south door of the
 
 ## Make a knife and a crafting stump
 
+You start without a crafting grid in your inventory. Use a crafting stump until you reach Construction level 5 and choose **Joinery** in the Carpenter branch. Joinery adds a 2×2 grid. **Fine Work** expands it to 3×3 at Construction level 65.
+
 1. Sneak and use [[flint]], andesite, granite or basalt on top of a solid block. Repeat to select the knife blade, the fourth shape.
 2. Use another stone to chip away everything outside the outline. Three hits inside break the stone.
 3. Stand upright and use the bare blade on top of a log to make a [[crafting stump]]. Place ingredients on top and use the side to craft. Use the side with an empty grid to see recipes.
