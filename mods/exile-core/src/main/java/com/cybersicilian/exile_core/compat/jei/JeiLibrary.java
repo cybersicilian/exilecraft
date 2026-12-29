@@ -1,35 +1,41 @@
 package com.cybersicilian.exile_core.compat.jei;
 
+import com.cybersicilian.exile_core.recipes.Catalogue;
+import com.cybersicilian.exile_core.recipes.Known;
 import com.cybersicilian.exile_core.recipes.Leaf;
 import com.cybersicilian.exile_core.recipes.PageKind;
-import com.cybersicilian.exile_core.recipes.RecipeBook;
 import com.cybersicilian.exile_core.recipes.RecipeBook.Look;
+import com.cybersicilian.exile_core.recipes.RecipeBook;
 import com.cybersicilian.exile_core.recipes.Thing;
 import com.cybersicilian.exile_core.recipes.Things;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Stream;
 import javax.annotation.Nullable;
+import mezz.jei.api.constants.RecipeTypes;
+import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.gui.drawable.IDrawable;
 import mezz.jei.api.gui.handlers.IGhostIngredientHandler;
 import mezz.jei.api.ingredients.IIngredientType;
 import mezz.jei.api.ingredients.ITypedIngredient;
 import mezz.jei.api.recipe.IFocus;
 import mezz.jei.api.recipe.RecipeIngredientRole;
-import mezz.jei.api.constants.RecipeTypes;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
 import mezz.jei.api.runtime.IJeiRuntime;
+import mezz.jei.common.ingredients.itemStacks.TypedItemStack;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.renderer.Rect2i;
+import net.minecraft.core.registries.BuiltInRegistries;
 
 /** What other mods have told JEI, as the Ledger reads it. */
-final class JeiLibrary implements RecipeBook.Library {
+final class JeiLibrary implements RecipeBook.Library, Catalogue.Provider {
     private final IJeiRuntime jei;
     private final Map<RecipeType<?>, PageKind> kinds = new HashMap<>();
     private final Map<PageKind, IRecipeCategory<?>> categories = new HashMap<>();
@@ -117,6 +123,26 @@ final class JeiLibrary implements RecipeBook.Library {
     public java.util.Iterator<Thing> everythingIterator() {
         return jei.getIngredientManager().getRegisteredIngredientTypes().stream()
                 .flatMap(this::visibleThings).iterator();
+    }
+
+    @Override
+    public Iterator<? extends Catalogue.Candidate> candidates() {
+        var manager = jei.getIngredientManager();
+        return Catalogue.grouped(manager.getRegisteredIngredientTypes(),
+                type -> manager.getAllTypedIngredients(type), typed -> new Pending(this, typed));
+    }
+
+    private record Pending(JeiLibrary source, ITypedIngredient<?> typed) implements Catalogue.Candidate {
+        @Override public boolean discovered() {
+            // The pinned JEI item wrappers read the holder without constructing a stack.
+            return !Known.on() || !(typed instanceof TypedItemStack item)
+                    || Known.knowsItem(BuiltInRegistries.ITEM.getKey(item.getBaseIngredient(VanillaTypes.ITEM_STACK)));
+        }
+
+        @Override public Thing visible() {
+            return source.jei.getJeiHelpers().getIngredientVisibility().isIngredientVisible(typed)
+                    ? source.thing(typed) : null;
+        }
     }
 
     private <T> Stream<Thing> visibleThings(IIngredientType<T> type) {

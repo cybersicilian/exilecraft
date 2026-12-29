@@ -89,6 +89,7 @@ Read `.exilecraft-optimizations.json` beside `.minecraft`. Schema 1 includes `ma
 | Shared | [Submarine hulls](client-allocations.md#submarine-hulls) | `hullSettings` |
 | Shared | [Recipe book checks](world-load-heap.md) | `ingredientChecks` |
 | Shared | [Structure coordinates](world-load-heap.md) | `templatePositions` |
+| Shared | [Ledger discovery](shared-client-memory.md#ledger-discovery) | `ledgerItems` |
 | Shared | [Data pack text](world-load-heap.md#data-pack-text) | `recipeText` |
 | Shared | [Registry tags](memory-budget.md#registry-tags) | `tagSets` |
 | Shared | Block state IDs | `stateIds` |

@@ -45,3 +45,22 @@ Record peak and settled process RAM, post-GC heap, metaspace, native and GPU mem
 frame time percentiles, first use, join and reload times. Repeat with shaders off, on where supported,
 and back off. Check logs for failed injections, missing textures, stale resources and closed images.
 Keep experiments disabled if any visual, feature, timing or reload regression remains.
+
+## Ledger discovery
+
+**Ledger discovery** (`ledgerItems`) defaults on in Compact and Standard. Turn it off to compare the earlier JEI catalogue enumeration. Other recipe lookups and the initial JEI plugin startup are unchanged.
+
+The Ledger checks its clock every 64 source candidates. On Java 21 the original stream's first iterator call could buffer a whole ingredient type before the first time check. The new iterator snapshots references to one type at a time and processes individual candidates. Hidden rows count towards the check. The 3 ms slice is a target. Copying a large collection or running an expensive mod visibility check can take longer.
+
+For JEI 19.76.1.484 item wrappers, the Ledger reads the base item from the holder. It keeps an undiscovered variant in place until its family is learned. At that point it checks JEI visibility and pack exclusions and converts only visible ingredients. The relative order of variants stays fixed. Other ingredient implementations retain their usual conversion and discovery tests. Each learned item ID is stored once, grouped by namespace. Replacing the library or disconnecting releases the source references. Check visibility changes between opening and learning an item, creative mode, effects, fluids, a second server and recipe reloads.
+
+Run `bash tools/perf/check-catalogue.sh /path/to/.minecraft` with Java 21 and cached dependencies. It compiles against the real JEI API and checks the pinned base lookup bytecode. The separate fixture runs the production catalogue and discovery code with a controlled clock, synthetic ingredients and lightweight item wrappers. One type has 56,000 rows. Every seventh is hidden by the source and every eleventh by the pack. The sparse case starts with 560 rows learned. Both profiles gave the same counts.
+
+| Fixture | Source visibility checks before first yield | Conversions by end of scan | Retained heap increase |
+|---|---:|---:|---:|
+| Sparse, off | 56,000 | 48,000 | 2.25 MiB |
+| Sparse, on | 1 | 480 | 1.54 MiB |
+| All available, off | 56,000 | 48,000 | 2.44 MiB |
+| All available, on | 64 | 48,000 | 2.43 MiB |
+
+The checks include source mutation between frames, inactive filtering, whole and incremental discoveries during scanning, duplicates, return order, cached entry reuse and disconnect. The numbers describe fixture objects, excluding real stacks, renderers and plugins. Use live frame timings for first opening, scrolling, discovery and search, and measure resident memory on both profiles after #3750 clears.

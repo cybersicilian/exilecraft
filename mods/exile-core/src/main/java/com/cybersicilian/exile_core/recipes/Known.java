@@ -1,8 +1,11 @@
 package com.cybersicilian.exile_core.recipes;
 
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Map;
 import java.util.Set;
 import javax.annotation.Nullable;
+import net.minecraft.resources.ResourceLocation;
 
 /**
  * What the character at this client has met ({@link Met}), so what the Ledger can show them. Off (everything known) on
@@ -13,25 +16,56 @@ public final class Known {
     @Nullable
     private static Set<String> met;
 
+    // Keep each id once. Plain namespace:path pairs can be tested directly from a registry key.
+    // Other keys, including fluid:namespace:path and effect:namespace:path, stay intact in met.
+    private static Map<String, Set<String>> paths = Map.of();
+
     private Known() {}
 
     static void learn(Met.Sync news) {
-        if (news.whole()) met = new HashSet<>();
+        if (news.whole()) {
+            met = new HashSet<>();
+            paths = new HashMap<>();
+        }
         if (met == null) return;
-        if (met.addAll(news.ids()) || news.whole()) Catalogue.reload();
+        boolean changed = news.whole();
+        for (String key : news.ids()) {
+            int split = separator(key);
+            if (split < 0) changed |= met.add(key);
+            else changed |= paths.computeIfAbsent(key.substring(0, split), k -> new HashSet<>())
+                    .add(key.substring(split + 1));
+        }
+        if (changed) Catalogue.reload();
+    }
+
+    private static int separator(String key) {
+        if (!Catalogue.DEFER) return -1;
+        int split = key.indexOf(':');
+        return split > 0 && split == key.lastIndexOf(':') ? split : -1;
+    }
+
+    private static boolean hasPath(String namespace, String path) {
+        var known = paths.get(namespace);
+        return known != null && known.contains(path);
     }
 
     /** Joined a server that keeps what is met: until its first word, nothing that is met is known. */
     public static void await() {
         if (met != null) return;
         met = new HashSet<>();
+        paths = new HashMap<>();
         Catalogue.reload();
     }
 
     public static void forget() {
         met = null;
+        paths = Map.of();
         Catalogue.releaseSources();
         RecipeBook.reload();
+    }
+
+    public static boolean knowsItem(ResourceLocation id) {
+        return met == null || (Catalogue.DEFER ? hasPath(id.getNamespace(), id.getPath()) : met.contains(id.toString()));
     }
 
     public static boolean on() { return met != null; }
@@ -39,8 +73,11 @@ public final class Known {
     /** Items, fluids and effects are met; anything else is known from the start. */
     public static boolean knows(Thing t) {
         if (met == null) return true;
-        boolean kept = t instanceof ItemThing || t instanceof FluidThing || t.key().startsWith("effect:");
-        return !kept || met.contains(t.family());
+        if (t instanceof ItemThing) return knowsItem(t.id());
+        if (!(t instanceof FluidThing) && !t.key().startsWith("effect:")) return true;
+        String key = t.family();
+        int split = separator(key);
+        return split < 0 ? met.contains(key) : hasPath(key.substring(0, split), key.substring(split + 1));
     }
 
     /** Whether any of the options has been met; a place that takes nothing asks for nothing. */
