@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 10:22 MST, by codex-mcp-client: #3793 Goal buttons 15c52ff7be. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 10:22 MST, by codex-mcp-client: #3798 Terrain 5e8f4760fd, 138 faces, 22 tests passed. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -108,7 +108,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · Recipe hover [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · PageSheet supplies hover colors. KitchenPages prints world conditions without block tag lookup. Recheck first Ledger recipe hover, Starfire and hidden items in paired .9.
 
-**2026-12-29 · #3798** · Depths `a1855f67ec`, structures `081827b533`. 17 art tests passed. Check reefs, traps and towns in .9.
+**2026-12-29 · #3798** · Depths `a1855f67ec`, structures `081827b533`, terrain `5e8f4760fd`. 22 tests passed. Check canopies, ores, reefs and traps in .9.
 
 **2026-12-29 · [Nightly .9 production](https://github.com/cybersicilian/exilecraft/issues/3798)** · 213 routes, costs, 13 fortifications, portal access and pack supply together (#3760 #3755). The Q3 core guide follows the Steel Rod recipe, yielding two rods per ingot. Check formation, ammunition, permissions, output and progression in paired play.
 
@@ -498,6 +498,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 10:22 MST** · codex-mcp-client · `h-938e0e` — #3798 Terrain 5e8f4760fd, 138 faces, 22 tests passed. **Next:** Check foliage and ores in .9.
 - **2026-12-29 10:22 MST** · codex-mcp-client · `h-3a39c2` — #3793 Goal buttons 15c52ff7be. **Next:** Playtest pins and queue in .9.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-29 10:19 MST** · codex-mcp-client · `h-f917ae` — #3816 Rope release and X/Z limits 2b5b7b4d7d. **Next:** Pair Core in #3798. **Issues:** opened #3816.
