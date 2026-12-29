@@ -84,6 +84,8 @@ public final class EmporiumInit {
             if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) e.accept(KAZOO.get());
         });
         IEventBus game = NeoForge.EVENT_BUS;
+        RhevSnap.install(game);
+        modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> e.register(RhevSnapGameTest.class));
         game.addListener((AddReloadListenerEvent e) -> e.addListener(EmporiumSettings.INSTANCE));
         game.addListener((ServerTickEvent.Post e) -> {
             EmporiumVisits.tick(e.getServer());

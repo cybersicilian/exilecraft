@@ -13,6 +13,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.AgeableMob;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -28,8 +29,8 @@ import net.minecraft.world.level.Level;
 /**
  * Rhev Boul, a foul little gremlin who keeps the Emporium of Mystical Supplies and Sundries. He stands behind his
  * counter and never leaves it, talks fast, deals faster, and sells what the visit was stocked with
- * ({@link RhevStock}) through the pack's shop window. Nothing hurts him in his own shop: a blow gets the one who
- * struck it thrown out and banned ({@link EmporiumVisits#struck}).
+ * ({@link RhevStock}) through the pack's shop window. He never picks a fight. A player who tries to hurt him
+ * gets one snap of his fingers ({@link RhevSnap}).
  */
 public class RhevBoulEntity extends AbstractVillager {
     public RhevBoulEntity(EntityType<? extends AbstractVillager> type, Level level) {
@@ -105,10 +106,28 @@ public class RhevBoulEntity extends AbstractVillager {
         return !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY);
     }
 
+    private int snapStart = -100;
+
+    @Override
+    public void handleEntityEvent(byte event) {
+        if (event == RhevSnap.RAISE_HAND) snapStart = tickCount;
+        else super.handleEntityEvent(event);
+    }
+
+    float snapAge(float age) { return age - snapStart; }
+
+    // An attack counts before the weapon rolls damage, even if the roll would be zero.
+    @Override
+    public boolean skipAttackInteraction(Entity attacker) {
+        if (attacker instanceof ServerPlayer player) RhevSnap.attempt(this, player);
+        return true;
+    }
+
     @Override
     public boolean hurt(DamageSource source, float amount) {
-        if (!level().isClientSide && source.getEntity() instanceof ServerPlayer p && !p.getAbilities().instabuild) {
-            EmporiumVisits.struck(this, p);
+        // For indirect hits getEntity is the shooter, not the projectile.
+        if (source.getEntity() instanceof ServerPlayer player) {
+            RhevSnap.attempt(this, player);
             return false;
         }
         return !isInvulnerableTo(source) && super.hurt(source, amount);

@@ -88,19 +88,18 @@ A foul little gremlin, a block tall, on a crate behind his counter. Quick talker
 open the shop, when you buy (one time in three), when he's sold out (`message.exile_legends.rhev.*`). He never moves
 from behind his counter.
 
-- **Nothing hurts him in his shop.** Hit him and he throws you out, and his door won't let you in for 90 days (a
-  season); you can still find it, and others can still bring you to it, but he won't have you (`EmporiumVisits.struck`).
+- **Nothing hurts him in his shop.** Rhev never starts a fight. Swing at him or hit him with a projectile
+  and he snaps his fingers. Only the attacker dies, just outside the door so their gear stays accessible.
+  The seasonal ban still applies (90 days by default). Creative players and spectators are exempt.
 - **Banned players** don't roll his door at all, and are turned away at a door someone else brought.
 - **His look**: his own model (`RhevModel`, vanilla `LayerDefinition`, about a block tall: big head, huge ears, long nose, pocketed waistcoat) and a code-painted skin (`tools/emporium/rhev_skin.py`), with an idle fidget (ears twitch, nose sniffs, arms shift). Not yet booted; open: a ChatGPT concept-drawn skin, a GeckoLib rebuild, and a real beat-3 pop-up animation (#2274).
 
 ## The intro
 
-Ian, 2026-12-04: "rhev boul needs an intro cutscene". `exile/scenes/rhev_boul_intro.json`, played through Exile
-Core's scenes (`Scenes.playWhenSafe`), once per player (`"seen": 0`), the first time they walk in and as soon as he
-is behind his counter. Six seconds at 120 bpm: a slow look along the cluttered shelves from the doorway; a hard cut to
-the counter top as he pops up with a slam; a push in on his face as the name card stamps, **Rhev Boul, Purveyor of
-Sundries**, in the boss-intro style (thick bars), a Borderlands character card played for laughs; a wide of the
-shop; back to the player's eyes. Then he says one of his intro lines.
+The first visit plays `exile/scenes/rhev_boul_intro.json` through `Scenes.playWhenSafe` once per player.
+The camera glides down the aisle. On beat three Rhev springs up behind the counter. The boss card freezes
+on **Rhev Boul, Aggressively Neutral**. A trader’s chirp breaks the silence and the camera pulls back to
+the shop. He goes straight into his sales pitch. No boss bar, combat phase or locked door.
 
 ## The room
 

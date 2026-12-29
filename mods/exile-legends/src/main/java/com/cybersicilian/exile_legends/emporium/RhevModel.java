@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_legends.emporium;
 
+import com.cybersicilian.exile_core.scene.client.SceneClient;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.EntityModel;
@@ -25,6 +26,7 @@ final class RhevModel extends EntityModel<RhevBoulEntity> {
     private final ModelPart rightEar;
     private final ModelPart leftArm;
     private final ModelPart rightArm;
+    private final ModelPart finger;
 
     RhevModel(ModelPart root) {
         this.root = root;
@@ -34,6 +36,7 @@ final class RhevModel extends EntityModel<RhevBoulEntity> {
         rightEar = head.getChild("right_ear");
         leftArm = root.getChild("left_arm");
         rightArm = root.getChild("right_arm");
+        finger = rightArm.getChild("finger");
     }
 
     static LayerDefinition layer() {
@@ -53,8 +56,14 @@ final class RhevModel extends EntityModel<RhevBoulEntity> {
                 PartPose.offset(0, 12, 0));
         p.addOrReplaceChild("left_arm",
                 CubeListBuilder.create().texOffs(40, 24).addBox(0, -1, -1, 2, 7, 2), PartPose.offset(3, 13, 0));
-        p.addOrReplaceChild("right_arm",
+        PartDefinition arm = p.addOrReplaceChild("right_arm",
                 CubeListBuilder.create().texOffs(48, 24).addBox(-2, -1, -1, 2, 7, 2), PartPose.offset(-3, 13, 0));
+        arm.addOrReplaceChild("thumb",
+                CubeListBuilder.create().texOffs(48, 24).addBox(0, 0, -0.5F, 1, 2, 1),
+                PartPose.offsetAndRotation(0, 5, 0, 0, 0, 0.32F));
+        arm.addOrReplaceChild("finger",
+                CubeListBuilder.create().texOffs(48, 24).addBox(-0.5F, 0, -0.5F, 1, 2, 1),
+                PartPose.offset(-1.5F, 6, 0));
         p.addOrReplaceChild("left_leg",
                 CubeListBuilder.create().texOffs(0, 40).addBox(-1, 0, -1.5F, 3, 5, 3), PartPose.offset(1, 19, 0));
         p.addOrReplaceChild("right_leg",
@@ -76,6 +85,31 @@ final class RhevModel extends EntityModel<RhevBoulEntity> {
         leftArm.xRot = Mth.sin(age * 0.23F) * 0.25F - 0.3F;
         rightArm.xRot = Mth.cos(age * 0.19F) * 0.25F - 0.3F;
         root.y = seated ? 4.8F : Mth.sin(age * 0.08F) * 0.2F;
+        rightArm.zRot = 0;
+        finger.zRot = -0.25F;
+        finger.xRot = 0;
+        if (seated) return;
+
+        // Only the shopper watching the reveal sees him duck behind the counter.
+        float intro = (float) SceneClient.elapsedTicks(EmporiumVisits.INTRO, age - rhev.tickCount);
+        if (intro >= 0 && intro < 90) {
+            float rise = Mth.clamp((intro - 30) / 5, 0, 1);
+            float settle = Mth.clamp((intro - 35) / 5, 0, 1);
+            root.y = 16 * (1 - rise) - 2 * (rise - settle);
+            head.yRot = 0;
+            head.xRot = 0.12F * (1 - settle);
+            leftArm.xRot = rightArm.xRot = -0.38F - 1.3F * (rise - settle);
+        }
+
+        float t = rhev.snapAge(age);
+        if (t >= 0 && t < 12) {
+            float lift = Mth.clamp(t / 2, 0, 1) * Mth.clamp((12 - t) / 5, 0, 1);
+            float flick = Mth.clamp(t - RhevSnap.SNAP_TICK + 1, 0, 1);
+            rightArm.xRot = Mth.lerp(lift, rightArm.xRot, -2.44F + 0.27F * flick);
+            rightArm.zRot = -0.64F * lift;
+            finger.zRot = -0.25F - 0.5F * lift * (1 - flick);
+            finger.xRot = 1.65F * flick * lift;
+        }
     }
 
     @Override

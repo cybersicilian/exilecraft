@@ -207,15 +207,15 @@ public final class EmporiumVisits {
         }
     }
 
-    /** Someone hit Rhev: out, and his door won't come to them for a season. */
-    static void struck(RhevBoulEntity rhev, ServerPlayer player) {
+    /** Keep the seasonal ban, but leave the grave on the accessible side of the door. */
+    static void struck(ServerPlayer player) {
         MinecraftServer server = player.getServer();
         if (server == null) return;
-        Cue.say(rhev, rhev.line("struck", 3));
+        ARRIVING.remove(player.getUUID());
         EmporiumData data = EmporiumData.get(server);
         data.bans.put(player.getUUID(), WorldCalendar.today(server) + EmporiumSettings.settings().banDays());
         data.setDirty();
-        leave(player);
+        if (EmporiumRoom.inside(player.serverLevel())) leave(player);
     }
 
     private static void close(EmporiumData data) {

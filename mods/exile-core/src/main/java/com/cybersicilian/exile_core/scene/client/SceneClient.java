@@ -132,6 +132,11 @@ public final class SceneClient {
 
     public static boolean active() { return now != null; }
 
+    /** Viewer-local animation clock. Includes terrain waits, skips and late starts just like the camera. */
+    public static double elapsedTicks(ResourceLocation scene, float partialTick) {
+        return now != null && now.id().equals(scene) ? time(partialTick) : -1;
+    }
+
     /**
      * True while a scene with its own music cue plays: the music director steps aside for it. A scene without one (a
      * boss's reveal) plays over whatever the director plays, so the boss's track runs on unbroken into the fight.
