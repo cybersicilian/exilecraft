@@ -133,6 +133,11 @@ final class JeiLibrary implements RecipeBook.Library, Catalogue.Provider {
     }
 
     private record Pending(JeiLibrary source, ITypedIngredient<?> typed) implements Catalogue.Candidate {
+        @Override public net.minecraft.resources.ResourceLocation discoveryItem() {
+            return typed instanceof TypedItemStack item
+                    ? BuiltInRegistries.ITEM.getKey(item.getBaseIngredient(VanillaTypes.ITEM_STACK)) : null;
+        }
+
         @Override public boolean discovered() {
             // The pinned JEI item wrappers read the holder without constructing a stack.
             return !Known.on() || !(typed instanceof TypedItemStack item)

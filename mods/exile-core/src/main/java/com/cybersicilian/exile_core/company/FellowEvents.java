@@ -10,13 +10,11 @@ import com.cybersicilian.exile_core.net.ToClient;
 import com.cybersicilian.exile_core.progress.ProgressTabs;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.Map;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
 import java.util.List;
 import java.util.Optional;
-import java.util.Set;
 import java.util.UUID;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.AdvancementProgress;
@@ -47,7 +45,8 @@ final class FellowEvents {
     /** Set while handing a criterion to a member, so their award doesn't hand it round again. */
     private static boolean spreading;
     /** Players who were last sent party marks, so they hear once when they have none. */
-    private static final Set<UUID> MARKED = new HashSet<>();
+    private record Viewer(ServerPlayer player, MarkFeed feed) {}
+    private static final Map<UUID, Viewer> MARKED = new HashMap<>();
 
     private FellowEvents() {}
 
@@ -56,6 +55,7 @@ final class FellowEvents {
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, FellowEvents::onDeath);
         NeoForge.EVENT_BUS.addListener(FellowEvents::onProgress);
         NeoForge.EVENT_BUS.addListener(FellowEvents::onTick);
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent e) -> MARKED.clear());
     }
 
     /** The player behind a hit: the attacker, a projectile's shooter, or the owner of a minion or a pet. */
@@ -183,10 +183,13 @@ final class FellowEvents {
         if (server.getTickCount() % 20 != 0) return;
         var flares = ReagentBrews.liveFlares(server.overworld().getGameTime());
         Map<UUID, Broadcast> groups = new HashMap<>();
-        Set<UUID> sent = new HashSet<>();
+        Map<UUID, Viewer> sent = new HashMap<>();
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
             Optional<Company> party = Fellows.party(p);
-            if (party.isEmpty() && !MARKED.contains(p.getUUID())) continue;
+            var viewer = MARKED.get(p.getUUID());
+            // A respawn may retain the connection. Replace its baseline, even for an empty roster.
+            MarkFeed feed = viewer == null ? null : viewer.player() == p ? viewer.feed() : new MarkFeed();
+            if (party.isEmpty() && feed == null) continue;
             List<CompanyNet.Mark> marks = new ArrayList<>();
             if (party.isPresent()) {
                 var group = groups.computeIfAbsent(party.get().id(), key -> Broadcast.gather(server, party.get(), flares));
@@ -203,11 +206,13 @@ final class FellowEvents {
                     marks.addAll(signals.subList(0, count));
                 }
             }
-            if (marks.isEmpty() && !MARKED.contains(p.getUUID())) continue;
-            ToClient.send(p, new CompanyNet.Marks(marks));
-            if (!marks.isEmpty()) sent.add(p.getUUID());
+            if (marks.isEmpty() && feed == null) continue;
+            if (feed == null) feed = new MarkFeed();
+            boolean delivered = feed.update(party.map(Company::id).orElse(null), p.level().dimension(), marks,
+                    server.getTickCount(), message -> ToClient.send(p, message));
+            if (!marks.isEmpty() || !delivered) sent.put(p.getUUID(), new Viewer(p, feed));
         }
         MARKED.clear();
-        MARKED.addAll(sent);
+        MARKED.putAll(sent);
     }
 }

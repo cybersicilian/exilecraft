@@ -55,7 +55,8 @@ public final class Known {
             else changed |= paths.computeIfAbsent(key.substring(0, split), k -> new HashSet<>())
                     .add(key.substring(split + 1));
         }
-        if (changed) RecipeBook.discoveryChanged();
+        if (news.whole()) RecipeBook.discoveryChanged();
+        else if (changed) RecipeBook.discovered(news.ids());
     }
 
     private static int separator(String key) {

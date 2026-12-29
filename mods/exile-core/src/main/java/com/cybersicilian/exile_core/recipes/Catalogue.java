@@ -16,6 +16,7 @@ import javax.annotation.Nullable;
 import net.minecraft.Util;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.fml.ModList;
 
@@ -44,6 +45,8 @@ public final class Catalogue {
 
     public interface Candidate extends Slot {
         default boolean discovered() { return true; }
+        /** Absent keys on deferred providers require a conservative replay. */
+        @Nullable default ResourceLocation discoveryItem() { return null; }
         /** Resolve on the client thread. Null means the source hides this candidate. */
         @Nullable Thing visible();
     }
@@ -53,7 +56,8 @@ public final class Catalogue {
         public final Thing thing;
         private String name, mod, tags, tooltip;
 
-        private Entry(Thing thing) { this.thing = thing; }
+        private final int index;
+        private Entry(Thing thing, int index) { this.thing = thing; this.index = index; }
 
         @Override
         public String name() { return name != null ? name : (name = Search.plain(thing.name().getString())); }
@@ -88,11 +92,13 @@ public final class Catalogue {
     }
 
     /** The words any thing is found by, met or not: a stack in an open container ({@code ledger/client/SlotDimmer}). */
-    public static Entry words(Thing thing) { return new Entry(thing); }
+    public static Entry words(Thing thing) { return new Entry(thing, -1); }
 
     private static RecipeBook.Library from;
     private static Iterator<? extends Candidate> raw;
     private static int knownCursor, generation;
+    private static DiscoveryIndex waiting = new DiscoveryIndex();
+    private static boolean unindexed;
     private static List<Slot> everything;
     private static List<Entry> all = new ArrayList<>(), allView = Collections.unmodifiableList(all);
     private static boolean allReady;
@@ -113,10 +119,19 @@ public final class Catalogue {
     /** Discovery alone can reuse the expensive source scan within a connection. */
     static void reload() {
         if (RecipeBook.library() != from) releaseSources();
+        waiting = new DiscoveryIndex();
+        unindexed = false;
         all = new ArrayList<>();
         allView = Collections.unmodifiableList(all);
         knownCursor = 0;
         allReady = false;
+        generation++;
+    }
+
+    static void discovered(List<String> ids) {
+        if (unindexed || RecipeBook.library() != from) { reload(); return; }
+        waiting.release(ids);
+        if (waiting.pending()) allReady = false;
         generation++;
     }
 
@@ -155,8 +170,10 @@ public final class Catalogue {
             all.clear();
         }
         int checked = 0;
+        boolean inserted = false;
         while (true) {
-            if (knownCursor == everything.size()) {
+            int retry = waiting.poll();
+            if (retry < 0 && knownCursor == everything.size()) {
                 if (raw == null || !raw.hasNext()) {
                     raw = null;
                     allReady = true;
@@ -164,15 +181,28 @@ public final class Catalogue {
                 }
                 everything.add(raw.next());
             }
-            int index = knownCursor++;
+            int index = retry >= 0 ? retry : knownCursor++;
             Slot slot = everything.get(index);
             if (slot instanceof Candidate candidate && candidate.discovered()) {
                 Thing thing = candidate.visible();
                 // A null slot remembers an exclusion. Pending candidates survive discovery changes.
-                slot = thing == null || RecipeBook.hidden(thing) ? null : new Entry(thing);
+                slot = thing == null || RecipeBook.hidden(thing) ? null : new Entry(thing, index);
                 everything.set(index, slot);
             }
-            if (slot instanceof Entry entry && Known.knows(entry.thing)) all.add(entry);
+            if (slot instanceof Candidate missing) {
+                ResourceLocation key = missing.discoveryItem();
+                if (key == null) unindexed = true;
+                else waiting.deferItem(key, index);
+            } else if (slot instanceof Entry entry) {
+                if (!Known.knows(entry.thing)) waiting.defer(entry.thing.family(), index);
+                else if (retry < 0) all.add(entry);
+                else {
+                    int at = Collections.binarySearch(all, entry, java.util.Comparator.comparingInt(e -> e.index));
+                    if (at < 0) all.add(-at - 1, entry);
+                    // A filter cursor may already be beyond the insertion, including on a later frame.
+                    if (!inserted) { generation++; inserted = true; }
+                }
+            }
             if ((++checked & (CHECK_STEP - 1)) == 0 && Util.getNanos() >= until) return;
         }
     }

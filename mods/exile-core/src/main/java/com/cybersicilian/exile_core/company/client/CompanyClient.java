@@ -61,7 +61,7 @@ public final class CompanyClient {
 
     public static void init(IEventBus modBus) {
         CompanyNet.onView = v -> view = CompanyView.read(v.data());
-        CompanyNet.onMarks = m -> marks = List.copyOf(m.marks());
+        CompanyNet.onMarks = m -> marks = m.apply(marks);
         CompanyNet.onHouses = h -> houses = houses(h.data());
         NeoForge.EVENT_BUS.addListener(CompanyClient::onNameTag);
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> {

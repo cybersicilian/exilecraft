@@ -7,6 +7,7 @@ import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.TreeMap;
 import java.util.function.Predicate;
 import java.util.stream.Stream;
 import net.minecraft.Util;
@@ -21,14 +22,14 @@ import net.minecraft.world.item.crafting.RecipeType;
 
 /**
  * What can be made at once of what is carried: with bare hands, or on the screen the Ledger was opened over. Worked out a
- * little each frame and begun again whenever what is carried changes. Client side.
+ * little each frame, revisiting recipes affected by inventory changes. Client side.
  */
 public final class MakeNow {
     private static final long SLICE_NS = 2_000_000;
     private static final long HELD_MS = 1000;
 
     /** Something to try: whether what is carried makes it, and what it makes. */
-    private record Try(List<Things> in, Things out, Predicate<Screen> here) {}
+    private record Try(List<Things> in, Things out, Predicate<Screen> here, boolean dynamicFill) {}
 
     private static List<Try> tries = new ArrayList<>();
     private static Iterator<Try> preparing;
@@ -38,14 +39,28 @@ public final class MakeNow {
     private static List<Thing> held;
     private static long heldAt;
     private static Map<String, Integer> carried = Map.of();
-    private static Map<String, Thing> found = new LinkedHashMap<>();
+    private static final Map<Integer, Thing> found = new TreeMap<>();
+    private static RecipeInputs inputs = new RecipeInputs();
+    private static DiscoveryIndex waiting = new DiscoveryIndex();
     private static List<Thing> shown = List.of();
 
     private MakeNow() {}
 
-    /** Recheck already indexed candidates even if the new sleeper has the same inventory. */
-    static void discoveryChanged() {
+    /** Release only candidates waiting for a newly discovered output. */
+    static void discovered(List<String> ids) {
+        waiting.release(ids);
+        held = null;
+    }
+
+    private static void resetMatches() {
         found.clear();
+        inputs = new RecipeInputs();
+        waiting = new DiscoveryIndex();
+    }
+
+    /** Recheck all candidates on a full snapshot, even when the inventory is unchanged. */
+    static void discoveryChanged() {
+        resetMatches();
         shown = List.of();
         at = 0;
         held = null;
@@ -61,7 +76,7 @@ public final class MakeNow {
         crafts = false;
         held = null;
         carried = Map.of();
-        found = new LinkedHashMap<>();
+        resetMatches();
         shown = List.of();
     }
 
@@ -82,18 +97,23 @@ public final class MakeNow {
             level = mc.level;
         }
         Map<String, Integer> now = carried(screen);
-        if (screen != over || !now.equals(carried)) {
-            if (screen != over) shown = List.of();
+        if (screen != over) {
+            shown = List.of();
             over = screen;
-            carried = now;
-            found = new LinkedHashMap<>();
+            resetMatches();
             at = 0;
-        }
-        if (first || at < tries.size() || preparing != null) {
+        } else if (!now.equals(carried)) inputs.changed(carried, now);
+        carried = now;
+        if (first || waiting.pending() || inputs.pending() || at < tries.size() || preparing != null) {
+            boolean changed = false;
             if (first) preparing = candidates(level).iterator();
             while (Util.getNanos() < until) {
-                if (at < tries.size()) {
-                    look(tries.get(at++));
+                if (waiting.pending()) {
+                    changed |= look(waiting.poll(), true);
+                } else if (inputs.pending()) {
+                    changed |= look(inputs.poll(), false);
+                } else if (at < tries.size()) {
+                    changed |= look(at++, true);
                 } else if (preparing != null && preparing.hasNext()) {
                     Try next = preparing.next();
                     if (next != null) tries.add(next);
@@ -102,17 +122,27 @@ public final class MakeNow {
                     break;
                 }
             }
-            if ((preparing == null && at == tries.size()) || found.size() > shown.size()) {
-                shown = List.copyOf(found.values());
+            if (changed) {
+                var unique = new LinkedHashMap<String, Thing>();
+                found.values().forEach(t -> unique.putIfAbsent(t.key(), t));
+                shown = List.copyOf(unique.values());
             }
         }
         return shown;
     }
 
-    private static void look(Try t) {
+    private static boolean look(int index, boolean first) {
+        Try t = tries.get(index);
         Thing out = t.out.first();
-        if (found.containsKey(out.key()) || !enough(t.in) || !Known.visible(out) || !t.here.test(over)) return;
-        found.put(out.key(), out.times(1));
+        if (first) {
+            if (!Known.knows(out)) { waiting.defer(out.family(), index); return false; }
+            if ((t.dynamicFill && over instanceof AbstractContainerScreen<?>) || t.in.stream().mapToInt(i -> i.options().size()).sum() > 32)
+                inputs.broad(index);
+            else for (Things ingredient : t.in)
+                for (Thing option : ingredient.options()) inputs.uses(index, option.key());
+        }
+        if (!enough(t.in) || !Known.visible(out) || !t.here.test(over)) return found.remove(index) != null;
+        return found.putIfAbsent(index, out.times(1)) == null;
     }
 
     private static boolean enough(List<Things> in) {
@@ -160,7 +190,7 @@ public final class MakeNow {
         List<Things> in = page.inputs().stream().filter(i -> !i.isEmpty()).toList();
         Things makes = page.outputs().stream().filter(o -> !o.isEmpty()).findFirst().orElse(null);
         return makes == null ? null : new Try(in, makes,
-                screen -> page.byHand() || screen instanceof AbstractContainerScreen<?> c && page.fill(c) != null);
+                screen -> page.byHand() || screen instanceof AbstractContainerScreen<?> c && page.fill(c) != null, !page.byHand());
     }
 
     private static Try craftingCandidate(ClientLevel from, RecipeHolder<?> holder) {
@@ -168,7 +198,7 @@ public final class MakeNow {
         Things makes = Things.of(recipe.getResultItem(from.registryAccess()));
         if (recipe.isSpecial() || makes.isEmpty() || RecipeBook.hidden(makes.first())) return null;
         List<Things> in = recipe.getIngredients().stream().filter(i -> !i.isEmpty()).map(Things::of).toList();
-        return in.isEmpty() || in.stream().anyMatch(Things::isEmpty) ? null : new Try(in, makes, MakeNow::crafts);
+        return in.isEmpty() || in.stream().anyMatch(Things::isEmpty) ? null : new Try(in, makes, MakeNow::crafts, false);
     }
 
     private static Screen asked;

@@ -81,18 +81,33 @@ public final class CompanyNet {
         public boolean flare() { return name.startsWith(FLARE); }
     }
 
-    /** Server to client, each second: where the viewer's party members are, for the compass bar and the minimap. */
-    public record Marks(List<Mark> marks) implements CustomPacketPayload {
+    /** Zero mask replaces the list. Otherwise bit i replaces row i of the last full list.
+     * The reliable play channel preserves ordering. Party and dimension changes always rebase. */
+    public record Marks(List<Mark> marks, long changed) implements CustomPacketPayload {
+        public Marks(List<Mark> marks) { this(marks, 0); }
         public static final int LIMIT = 64;
 
         public Marks {
             marks = List.copyOf(marks.subList(0, Math.min(LIMIT, marks.size())));
+            if (changed != 0 && Long.bitCount(changed) != marks.size())
+                throw new io.netty.handler.codec.DecoderException("Invalid party mark mask");
+        }
+
+        public List<Mark> apply(List<Mark> previous) {
+            if (changed == 0) return marks;
+            if (Long.SIZE - Long.numberOfLeadingZeros(changed) > previous.size()) return List.of();
+            var result = new ArrayList<>(previous);
+            int at = 0;
+            for (long bits = changed; bits != 0; bits &= bits - 1)
+                result.set(Long.numberOfTrailingZeros(bits), marks.get(at++));
+            return List.copyOf(result);
         }
 
         public static final Type<Marks> TYPE = payloadType("company_marks");
         public static final StreamCodec<FriendlyByteBuf, Marks> CODEC = StreamCodec.of(
                 (b, m) -> {
                     b.writeVarInt(m.marks.size());
+                    b.writeVarLong(m.changed);
                     for (Mark k : m.marks) {
                         b.writeUtf(k.name(), 64);
                         b.writeDouble(k.x());
@@ -103,9 +118,10 @@ public final class CompanyNet {
                 b -> {
                     int n = b.readVarInt();
                     if (n < 0 || n > LIMIT) throw new io.netty.handler.codec.DecoderException("Invalid company mark count");
+                    long changed = b.readVarLong();
                     List<Mark> out = new ArrayList<>(n);
                     for (int i = 0; i < n; i++) out.add(new Mark(b.readUtf(64), b.readDouble(), b.readDouble(), b.readFloat()));
-                    return new Marks(out);
+                    return new Marks(out, changed);
                 });
 
         @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
@@ -149,6 +165,8 @@ public final class CompanyNet {
     public static volatile Consumer<Note> onNote = n -> {};
 
     static void init(IEventBus modBus) {
+        modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("2")
+                .playToClient(Marks.TYPE, Marks.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onMarks.accept(msg))));
         modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1")
                 .playToServer(Reach.TYPE, Reach.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
                     if (ctx.player() instanceof ServerPlayer p
@@ -162,7 +180,6 @@ public final class CompanyNet {
                     if (ctx.player() instanceof ServerPlayer p) Fellows.act(p, msg);
                 }))
                 .playToClient(View.TYPE, View.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onView.accept(msg)))
-                .playToClient(Marks.TYPE, Marks.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onMarks.accept(msg)))
                 .playToClient(Note.TYPE, Note.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onNote.accept(msg)))
                 .playToClient(Houses.TYPE, Houses.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onHouses.accept(msg))));
     }

@@ -44,6 +44,9 @@ public final class Met {
 
     private static final int EVERY = 20, AT_ONCE = 2000;
 
+    private record Pending(IdSet owner, java.util.UUID character, List<String> additions) {}
+    private static final java.util.Map<ServerPlayer, Pending> PENDING = new java.util.IdentityHashMap<>();
+
     private Met() {}
 
     /** Server to client: things met; {@code whole}: the first of all of them, else more of them. */
@@ -58,6 +61,9 @@ public final class Met {
 
     public static void init(IEventBus modBus) {
         ATTACHMENTS.register(modBus);
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.tick.ServerTickEvent.Post e) -> flush());
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> PENDING.remove(e.getEntity()));
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent e) -> PENDING.clear());
         modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1")
                 .playToClient(Sync.TYPE, Sync.CODEC, (m, ctx) -> ctx.enqueueWork(() -> Known.learn(m))));
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) sendAll(p); });
@@ -73,6 +79,7 @@ public final class Met {
     }
 
     private static void sendAll(ServerPlayer p) {
+        PENDING.remove(p);
         List<String> all = List.copyOf(p.getData(THINGS).ids());
         ToClient.send(p, new Sync(true, all.subList(0, Math.min(AT_ONCE, all.size()))));
         for (int i = AT_ONCE; i < all.size(); i += AT_ONCE) ToClient.send(p, new Sync(false, all.subList(i, Math.min(i + AT_ONCE, all.size()))));
@@ -85,7 +92,9 @@ public final class Met {
         Set<String> ids = new LinkedHashSet<>();
         for (int i = 0; i < p.getInventory().getContainerSize(); i++) names(p.getInventory().getItem(i), ids);
         names(p.containerMenu.getCarried(), ids);
-        if (p.containerMenu instanceof CarriedSlots menu) for (Slot s : menu.carriedSlots()) names(s.getItem(), ids);
+        if (p.containerMenu instanceof CarriedSlots menu) {
+            for (Slot s : menu.carriedSlots()) if (s.container != p.getInventory()) names(s.getItem(), ids);
+        }
         FluidState in = p.getInBlockState().getFluidState();
         if (!in.isEmpty()) ids.add(fluid(BuiltInRegistries.FLUID.getKey(in.getType()), in));
         p.getActiveEffects().forEach(e -> e.getEffect().unwrapKey().ifPresent(k -> ids.add("effect:" + k.location())));
@@ -109,6 +118,26 @@ public final class Met {
         List<String> fresh = ids.stream().filter(id -> !met.has(id)).distinct().toList();
         if (fresh.isEmpty()) return;
         fresh.forEach(met::add);
-        ToClient.send(p, new Sync(false, fresh));
+        // Award immediately. Only the notification waits until the end of this tick.
+        var character = com.cybersicilian.exile_core.character.Characters.id(p);
+        Pending pending = PENDING.get(p);
+        if (pending == null || pending.owner() != met || !pending.character().equals(character)) {
+            pending = new Pending(met, character, new ArrayList<>());
+            PENDING.put(p, pending);
+        }
+        pending.additions().addAll(fresh);
+    }
+
+    private static void flush() {
+        if (PENDING.isEmpty()) return;
+        PENDING.forEach((p, pending) -> {
+            if (p.isRemoved() || pending.owner() != p.getData(THINGS)
+                    || !pending.character().equals(com.cybersicilian.exile_core.character.Characters.id(p))) return;
+            var ids = pending.additions();
+            ids.removeIf(key -> !pending.owner().has(key));
+            for (int i = 0; i < ids.size(); i += AT_ONCE)
+                ToClient.send(p, new Sync(false, List.copyOf(ids.subList(i, Math.min(i + AT_ONCE, ids.size())))));
+        });
+        PENDING.clear();
     }
 }

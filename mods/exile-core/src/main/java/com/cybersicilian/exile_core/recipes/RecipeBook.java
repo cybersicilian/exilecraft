@@ -151,6 +151,12 @@ public final class RecipeBook {
     public static Library library() { return library; }
 
     /** Revisit visible recipes and plans without rebuilding the writers or re-indexing the plugins. */
+    static void discovered(List<String> ids) {
+        edition++;
+        Catalogue.discovered(ids);
+        MakeNow.discovered(ids);
+    }
+
     static void discoveryChanged() {
         edition++;
         Catalogue.reload();

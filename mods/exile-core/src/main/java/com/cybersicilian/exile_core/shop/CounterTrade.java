@@ -360,8 +360,9 @@ public final class CounterTrade {
 
     public static void sendQuotes(ServerPlayer p, MerchantMenu m) {
         // Buyers can depend on the market, perks and other inventory slots. Reuse exact stacks only
-        // inside this read-only pricing pass, never across transactions or for settlement.
+        // inside this pass. Only self-contained vanilla bids can survive a refresh, never settlement.
         var priced = new IdentityHashMap<Item, Integer>();
+        var offers = new CounterOffers(m);
         long[] copper = new long[QUOTED];
         byte[] kind = new byte[QUOTED];
         for (int i = 0; i < QUOTED; i++) {
@@ -375,7 +376,7 @@ public final class CounterTrade {
                 kind[i] = kind[previous];
                 continue;
             }
-            Optional<ShopValues.Quote> q = ShopValues.quote(p, m, stack);
+            Optional<ShopValues.Quote> q = ShopValues.quote(p, m, stack, offers, i);
             copper[i] = q.map(ShopValues.Quote::copper).orElse(0L);
             kind[i] = q.isPresent() ? q.get().market() ? MARKET : BUYS : ShopValues.refuses(p, m, stack) ? MARKED : NONE;
         }

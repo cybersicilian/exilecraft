@@ -87,6 +87,10 @@ public final class ShopValues {
 
     /** What the merchant in this menu pays for a stack, or empty when nobody will buy any of it. */
     public static Optional<Quote> quote(ServerPlayer player, MerchantMenu m, ItemStack stack) {
+        return quote(player, m, stack, null, -1);
+    }
+
+    static Optional<Quote> quote(ServerPlayer player, MerchantMenu m, ItemStack stack, CounterOffers display, int slot) {
         if (stack.isEmpty()) return Optional.empty();
         long coin = Purse.value(stack);
         if (coin > 0) return Optional.of(new Quote(coin * stack.getCount(), false));
@@ -98,16 +102,21 @@ public final class ShopValues {
                     : fence.get().quote(player, stack);
         }
         if (ShopPrice.marked(stack)) return Optional.empty();
+        long marketUnit = marketUnit(player, stack);
         long paid = 0;
         int rest = stack.getCount();
-        long marketUnit = marketUnit(player, stack);
-        MerchantOffers offers = m.getOffers();
-        for (MerchantOffer o : offers) {
-            if (!takes(o, stack) || beatenByMarket(o, marketUnit)) continue;
-            int need = o.getCostA().getCount();
-            int trades = Math.min(rest / need, ShopPrice.left(o));
-            paid += trades * ShopPrice.payout(o);
-            rest -= trades * need;
+        if (display != null) {
+            var fill = display.fill(slot, stack, marketUnit);
+            paid = fill.paid();
+            rest = fill.remaining();
+        } else {
+            for (MerchantOffer o : m.getOffers()) {
+                if (!takes(o, stack) || beatenByMarket(o, marketUnit)) continue;
+                int need = o.getCostA().getCount();
+                int trades = Math.min(rest / need, ShopPrice.left(o));
+                paid += trades * ShopPrice.payout(o);
+                rest -= trades * need;
+            }
         }
         boolean market = marketUnit > 0;
         if (rest > 0) {
