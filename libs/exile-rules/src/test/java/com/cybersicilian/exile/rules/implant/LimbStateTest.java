@@ -12,13 +12,19 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class LimbStateTest {
     @Test void allBodiesRoundTripAndAChangeOnlyAffectsTheNamedLimb() {
-        for (int code=0;code<256;code++) {
-            var state = new LimbState(code);
+        int valid = 0;
+        for (int code=0;code<4096;code++) {
+            LimbState state;
+            try { state = new LimbState(code); }
+            catch (IllegalArgumentException invalid) { assertTrue(code>=256); continue; }
+            valid++;
+            if (code<256) for (int i=0;i<4;i++)
+                assertEquals(Kind.values()[(code>>(2*i))&3],state.at(LimbState.LIMBS.get(i)));
             for (var part : LimbState.LIMBS) for (var target : Kind.values()) {
                 var change = new Change(part,state.at(part),target);
                 var charges = new AtomicInteger();
                 var result = change.perform(state,true,() -> charges.incrementAndGet()==1);
-                assertEquals(target!=state.at(part),result.isPresent());
+                assertEquals(target.fits(part) && target!=state.at(part),result.isPresent());
                 assertEquals(result.isPresent() ? 1 : 0,charges.get());
                 if (result.isEmpty()) continue;
                 var restored = new LimbState(result.get().bits());
@@ -27,8 +33,50 @@ public class LimbStateTest {
                 assertTrue(change.perform(restored,true,() -> fail("charged twice")).isEmpty());
             }
         }
-        assertThrows(IllegalArgumentException.class,() -> new LimbState(256));
+        assertEquals(6*6*6*6,valid);
+        assertThrows(IllegalArgumentException.class,() -> new LimbState(LimbState.MAX_BITS+1));
         assertThrows(IllegalArgumentException.class,() -> new LimbState(-1));
+    }
+
+    @Test void variationsSurviveOtherOperationsAndExpireWithTheGraft() {
+        var state = LimbState.WHOLE;
+        for (var part : LimbState.LIMBS) {
+            var kind = part.isArm() ? CARCINI : MERROW;
+            for (var trait : LimbState.Trait.values()) {
+                if (trait==LimbState.Trait.PLAIN) continue;
+                var op = state.change(part,kind,trait);
+                var next = op.perform(state,true,() -> true).orElseThrow();
+                var loaded = new LimbState(next.bits());
+                assertEquals(trait,loaded.trait(part));
+                for (var other : LimbState.LIMBS) if (part!=other) assertEquals(state.trait(other),loaded.trait(other));
+                assertEquals(loaded.effects(part,1).getLast().amount()/2,loaded.effects(part,.5).getLast().amount(),1e-8);
+                var stale = new Change(part,kind,POWER);
+                assertFalse(stale.perform(loaded,true,() -> fail("stale trait")).isPresent());
+                assertEquals(LimbState.Trait.PLAIN,loaded.change(part,POWER,LimbState.Trait.PLAIN)
+                        .perform(loaded,true,() -> true).orElseThrow().trait(part));
+                state=loaded;
+            }
+        }
+        assertThrows(IllegalArgumentException.class,() -> new LimbState(15<<12));
+        assertFalse(state.change(RIGHT_LEG,MISSING,LimbState.Trait.GILLED).allowed(state,true));
+    }
+
+    @Test void tissueFitsItsOwnJointAndNeverCountsAsMachinery() {
+        for (var part : LimbState.LIMBS) for (var k : new Kind[]{KRAKENI,CARCINI,RANARI,MERROW}) {
+            boolean compatible = part.isArm() == (k==KRAKENI || k==CARCINI);
+            var change = new Change(part,FLESH,k);
+            assertEquals(compatible,change.allowed(LimbState.WHOLE,true));
+            assertEquals(compatible && part.isArm(),change.allowed(LimbState.WHOLE,false));
+            if (!compatible) continue;
+            var state = change.perform(LimbState.WHOLE,true,() -> true).orElseThrow();
+            assertEquals(0,state.poweredCount());
+            var full = state.effects(part,1);
+            assertTrue(full.stream().anyMatch(e -> e.amount()>0));
+            for (int i=0;i<full.size();i++) {
+                double value = full.get(i).amount();
+                assertEquals(value>0 ? value*.25 : value,state.effects(part,.25).get(i).amount(),1e-8);
+            }
+        }
     }
 
     @Test void aServoSkipsMissingLimbsAndOldSocketsStayIntact() {

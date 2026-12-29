@@ -70,7 +70,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [Item Tooltips #3831](https://github.com/cybersicilian/exilecraft/issues/3831)** · Dusk item cards place rarity gems and one Alt key below the wrapped name. Focused Java 21 checks and an offline scale-3 preview passed. Client check pending.
 
-**2026-12-29 · [Emporium #3822](https://github.com/cybersicilian/exilecraft/issues/3822)** · See docs/emporium.md for the cases, 112-page waiver, The Fine Print and Meatboy’s lab. Surgical records show bead glyphs. Core saves limb surgery separately from sockets. Focused Java compile and 48 tests passed. Offline captures use sample offers. Full-pack settlement and multiplayer await the release owner.
+**2026-12-29 · [Emporium #3822](https://github.com/cybersicilian/exilecraft/issues/3822)** · See docs/emporium.md for the cases, 112-page waiver, The Fine Print and Meatboy’s lab. Surgical records show bead glyphs. Meatboy rolls two options per joint from 32 combinations and resells amputations through Secondhand Limbs. Focused Java compile and 55 tests passed. Offline captures use sample offers. Full-pack settlement and multiplayer await the release owner.
 
 **2026-12-29 · [Rhev’s Snap #2274](https://github.com/cybersicilian/exilecraft/issues/2274)** · `08a9e11ba8` fixes the reveal and adds the death burst. “Purveyor of Odds and Untimely Ends” fits the card. Scoped javac, 24 tests and an isolated 1080p game recording passed. The attacker was a stand-in.
 
@@ -322,7 +322,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 - [#3831](https://github.com/cybersicilian/exilecraft/issues/3831) — Verify [item tooltips](docs/feedback.md#the-look-of-a-screen-dusk) at GUI scale 3 and narrow widths, including Alt links, gear comparison and custom mod components.
 
-- [#3822](https://github.com/cybersicilian/exilecraft/issues/3822) — Verify Emporium exchanges, literacy, The Fine Print, lab payments, limb surgery and multiplayer with the full pack.
+- [#3822](https://github.com/cybersicilian/exilecraft/issues/3822) — Verify Emporium exchanges, literacy, The Fine Print, lab payments, limb surgery, shared jars and multiplayer with the full pack.
 
 - [#2274](https://github.com/cybersicilian/exilecraft/issues/2274) — Run `RhevSnapGameTest` in the next requested build. Confirm the victim and witnesses see the burst, the grave stays accessible and witnesses can still trade.
 
@@ -508,7 +508,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 - #3821 · Draw ports from the synced frame. Manual and automated jobs share the same stores and costs.
 
-- **Meat Lab (#3822)** · Preserve gear access after amputation so a patient can earn a replacement. Mirror the visible limb independently of private socket data.
+- **Meat Lab (#3822)** · Preserve gear access after amputation so a patient can earn a replacement. Mirror the visible limb independently of private socket data. Keep donor IDs server-side and gate payment on an exact jar match.
 
 - 2026-12-29 · Emporium prices belong to a character and visit. Review uses the same script as the tag. Always issue a plain receipt after settlement. Meatboy can excise flaws but never restore forfeited boons. The House shares Rhev’s existing species.
 

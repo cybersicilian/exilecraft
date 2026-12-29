@@ -42,6 +42,7 @@ public final class EmporiumData extends SavedData {
         }
     }
 
+    final SpecimenShelf specimens = new SpecimenShelf();
     final Set<Door> used = new LinkedHashSet<>();
     Door last;
     long lastDay;
@@ -87,6 +88,7 @@ public final class EmporiumData extends SavedData {
             bookmarks.add(mark);
         });
         tag.put("bookmarks",bookmarks);
+        tag.put("specimens",specimens.save());
         if (visit != null) {
             CompoundTag v = door(visit.door);
             v.putUUID("opener", visit.opener);
@@ -120,6 +122,7 @@ public final class EmporiumData extends SavedData {
         EmporiumData d = new EmporiumData();
         tag.getList("used", Tag.TAG_COMPOUND).forEach(t -> d.used.add(door((CompoundTag) t)));
         if (tag.contains("last")) d.last = door(tag.getCompound("last"));
+        d.specimens.load(tag.getList("specimens",Tag.TAG_COMPOUND));
         d.lastDay = tag.getLong("last_day");
         d.built = tag.getBoolean("built");
         d.furnished = tag.getBoolean("furnished");

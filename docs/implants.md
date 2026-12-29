@@ -32,11 +32,15 @@ mechanism and the body; CelesTech's implants (Acts 8-10) keep their own surgery 
 
 [Meatboy](emporium.md#limbs--cybernetics) changes one limb per signed order. Core checks the quoted
 starting state and anatomy before invoking payment. The public `limbs` attachment survives death
-and syncs appearance separately from the private frame. Its two-bit fields run from low to high
+and syncs appearance separately from the private frame. The low byte retains the original two-bit fields
 in left arm, right arm, left leg, right leg order. Values 0–3 mean flesh, missing, power and
-precision. Old saves default to flesh.
+precision. Bits 8–11 extend the corresponding fields for Krakeni, Carcini, Ranari and Merrow
+(codes 4–7). The first two fit arms and the last two fit legs. Bits 12–27 hold one four-bit quality per joint in the same order. Zero means plain.
+Keep the kind and quality codes stable.
+Characters without saved surgery default to flesh.
 
-A fitted limb counts toward Cybernetics and uses the existing injury curve. Core sockets on a
+Mechanical limbs count toward Cybernetics. Living grafts follow the ordinary injury curve.
+Their penalties stay fixed, and implant perks only affect machinery. Core sockets on a
 missing limb go dormant and reject new implants. Replacing or grafting the limb reactivates
 the saved sockets. CelesTech keeps its own zone rules. The mirror reports the current limb.
 

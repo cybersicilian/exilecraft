@@ -69,14 +69,10 @@ final class ImplantCommand {
         int pct = (int) Math.round(cfg.strength(Implants.healthFraction(body, part)) * 100);
         List<CelestechImplants.Entry> celestech = CelestechImplants.installedIn(p, part);
         List<Component> out = new ArrayList<>(items.size() + celestech.size());
-        var limb = Implants.limbs(p).at(part);
-        if (limb != LimbState.Kind.FLESH) {
-            String state = switch (limb) {
-                case MISSING -> "Missing";
-                case POWER -> part.isArm() ? "Piston Arm" : "Piston Leg";
-                case PRECISION -> part.isArm() ? "Clockwork Hand" : "Shock Absorber";
-                default -> throw new IllegalStateException();
-            };
+        var bodyState = Implants.limbs(p);
+        var limb = bodyState.at(part);
+        if (limb != LimbState.Kind.FLESH || bodyState.trait(part)!=LimbState.Trait.PLAIN) {
+            String state = bodyState.trait(part).describe(limb.label(part));
             out.add(ExileBody.name(part).copy().append(" · " + state));
             if (limb == LimbState.Kind.MISSING) pct = 0;
         }

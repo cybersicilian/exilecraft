@@ -54,10 +54,44 @@ and payment before signing. Meatboy keeps the old part.
 | Piston Leg | +15% movement speed |
 | Shock Absorber | +4 blocks of safe fall distance |
 | Amputate or Remove Prosthesis | A missing arm costs 25% attack speed and 30% mining speed. A missing leg costs 30% movement speed. |
+| Krakeni Tentacle | Reach blocks 1½ blocks farther. Attack speed falls by 10%. |
+| Carcini Pincer | +2 armor and +0.5 attack knockback. Mining speed falls by 15%. |
+| Ranari Hopper | +20% jump strength and +1 block of safe fall distance |
+| Merrow Flipper | +0.4 water movement efficiency. Movement speed falls by 8%. |
 | Graft Flesh | Restores the natural limb. Existing injuries remain. |
 
-Injuries weaken cybernetics. Healing and respawning leave the chosen limb in place. A missing
+Injuries reduce the benefits of mechanical and living limbs. Healing and respawning leave the chosen limb in place. A missing
 limb stays missing until you pay for a replacement or graft. You keep access to your gear.
+
+### Living Grafts
+
+Each visit, Meatboy draws two specimens for each of your joints. Both might come from the same
+species, but their extra qualities always differ. Reopening the menu leaves those choices alone.
+Only the limb changes. You keep your species. Check the mirror for the name of a fitted graft.
+
+| Quality | Extra Effect at Full Health |
+| --- | --- |
+| Velvet | +0.22 sneaking speed |
+| Buoyant | 15% less gravity |
+| Barnacled | +25% knockback resistance |
+| Gilled | +2 oxygen bonus |
+| Dredging | +0.4 underwater mining speed |
+| Stilted | Step up another half block |
+| Bogbred | +0.35 movement efficiency on slow terrain |
+| Lashing | +25% sweeping damage |
+
+### Secondhand Limbs
+
+Choose **Amputate** and Meatboy jars the living limb for sale. He keeps the four newest jars
+for each side and limb across visits. Replacements and removed machinery stay off the shelf.
+**Secondhand Limbs** opens when he has stock that matches your anatomy. A label reading
+**Your Own Left Arm** means exactly what it says. Other shoppers see the jar number and the
+kind of limb. Whoever pays first gets it fitted. An expired offer costs nothing.
+
+A natural limb reveals a hidden quality in a new host. Meatboy cannot reroll the quality by
+putting a new label on the jar. A native Krakeni arm, Carcini arm, Ranari leg or Merrow leg gives another patient the corresponding
+graft. Buying back your own natural limb restores ordinary function. A transplanted appendage
+keeps its type and quality if amputated again. A limb marked **Same Fit** would leave that joint unchanged.
 
 Rhev and the House delegates share *Gobelinus nundinarius*. Meatboy is a four-handed meat golem,
 *Golemus carneus*. The Systema tables live in `tools/bestiary/`. Regenerate the skin with

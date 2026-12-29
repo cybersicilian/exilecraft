@@ -48,13 +48,18 @@ public final class ProsthesisModel {
 
     public static void draw(PoseStack pose, MultiBufferSource buffer, int light, ModelPart bone,
                             BodyPart part, LimbState.Kind kind, boolean slim) {
-        if (!kind.powered() || !bone.visible) return;
+        if (!(kind.powered() || kind.graft()) || !bone.visible) return;
         pose.pushPose();
         bone.translateAndRotate(pose);
         if (part.isArm()) {
             float side = part == BodyPart.LEFT_ARM ? 1F : -1F;
             pose.translate(side * (slim ? .5F : 1F) / 16F, -2F/16F, 0);
             if (slim) pose.scale(.8F,1,1);
+        }
+        if (kind.graft()) {
+            GraftModel.draw(pose,buffer,light,part,kind);
+            pose.popPose();
+            return;
         }
         ModelPart shell = kind == LimbState.Kind.POWER ? PISTON : CLOCKWORK;
         shell.render(pose,buffer.getBuffer(RenderType.entityCutoutNoCull(METAL)),light,OverlayTexture.NO_OVERLAY);

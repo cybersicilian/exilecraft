@@ -47,7 +47,7 @@ public final class ImplantInit {
     // Body shape is visible to observers. Do not expose the private frame or socket data.
     static final Supplier<AttachmentType<LimbState>> LIMBS = ATTACHMENTS.register("limbs",
             () -> AttachmentType.builder(() -> LimbState.WHOLE)
-                    .serialize(Codec.intRange(0,255).xmap(LimbState::new, LimbState::bits))
+                    .serialize(Codec.intRange(0,LimbState.MAX_BITS).xmap(LimbState::new, LimbState::bits))
                     .copyOnDeath().sync((holder, to) -> com.cybersicilian.exile_core.net.ToClient.canSync(to),
                             ByteBufCodecs.VAR_INT.map(LimbState::new,LimbState::bits)).build());
 

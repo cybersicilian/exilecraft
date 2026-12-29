@@ -1,10 +1,12 @@
 package com.cybersicilian.exile_legends.emporium;
 
 import com.cybersicilian.exile_core.artefact.Artefacts;
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.character.TraitExchange;
 import com.cybersicilian.exile_core.character.TraitExchange.Removal;
 import com.cybersicilian.exile_core.cue.Talk;
 import com.cybersicilian.exile.rules.implant.LimbState;
+import com.cybersicilian.exile.rules.body.BodyPart;
 import com.cybersicilian.exile_core.implant.Implants;
 import com.cybersicilian.exile_legends.emporium.MeatTreatment.Surgery;
 import com.cybersicilian.exile_core.purse.Purse;
@@ -63,11 +65,49 @@ final class MeatLab {
         for (var flaw : list.subList(start, Math.min(list.size(),start+PAGE)))
             options.add(new Talk.Option(key(flaw),Component.literal(flaw.name() + (flaw.background() ? " (Background)" : ""))));
         options.add(new Talk.Option("limbs",Component.literal("Limbs & Cybernetics")));
+        var jars = specimens(p);
+        if (!jars.isEmpty()) options.add(new Talk.Option("jars",Component.literal("Secondhand Limbs ("+jars.size()+")")));
         if (start>0) options.add(new Talk.Option("page"+(start-PAGE),Component.literal("Previous")));
         if (start+PAGE<list.size()) options.add(new Talk.Option("page"+(start+PAGE),Component.literal("More Flaws")));
         options.add(new Talk.Option("shop",Component.literal("Back to Shop")));
         String line = list.isEmpty() ? "No flaws today. Would you like to try on an arm? I have one that knows a little piano."
                 : WELCOME.get(doctor.getRandom().nextInt(WELCOME.size()));
+        var buyer = Characters.id(p);
+        if (jars.stream().anyMatch(j -> j.donor().equals(buyer)))
+            line = "Oh, you two know each other! Do have a look at Secondhand Limbs. One of them recognised you.";
+        Talk.open(p,doctor,Component.literal(line),options);
+    }
+
+    private static List<SpecimenShelf.Jar> specimens(ServerPlayer p) {
+        var shelf = EmporiumData.get(p.server).specimens;
+        boolean legs = Implants.hasLegs(p);
+        return LimbState.LIMBS.stream().filter(part -> legs || part.isArm())
+                .flatMap(part -> shelf.forPart(part).stream()).toList();
+    }
+
+    private static void secondhand(Meatboy doctor, ServerPlayer p, String id) {
+        var buyer = Characters.id(p);
+        var body = Implants.limbs(p);
+        var options = new ArrayList<Talk.Option>();
+        String line = id.equals("jars") ? "Everything here is secondhand. Even the feet. Fitting included."
+                : "Oh dear. That jar has gone home with somebody else.";
+        for (var jar : specimens(p)) {
+            var part = jar.part();
+            var op = new Surgery(body.change(part,jar.fitting(buyer),jar.inherited(buyer)),jar,jar.donor().equals(buyer));
+            String key = "jars/" + jar.id();
+            boolean fits = op.change().allowed(body,Implants.hasLegs(p));
+            if (id.equals(key)) {
+                if (fits) {
+                    BoulMarket.operation(doctor,p,op);
+                    return;
+                }
+                line = "You already have one just like it on that side. I charge for fitting, not for introductions.";
+            }
+            String label = jar.label(buyer) + (op.own() || !op.change().after().graft() ? "" :
+                    part.side==BodyPart.Side.LEFT ? " (L)" : " (R)");
+            options.add(new Talk.Option(key,Component.literal(jar.number() + " · " + label + (fits ? "" : " (Same Fit)"))));
+        }
+        options.add(new Talk.Option("page0",Component.literal("Back")));
         Talk.open(p,doctor,Component.literal(line),options);
     }
 
@@ -82,13 +122,14 @@ final class MeatLab {
             if (part.isLeg() && !legs) continue;
             var current = body.at(part);
             String key = "limbs/" + part.id();
-            String label = Surgery.side(part) + " · " + Surgery.name(part,current);
+            String label = Surgery.side(part) + " · " + body.trait(part).describe(Surgery.name(part,current));
             if (id.equals("limbs")) options.add(new Talk.Option(key,Component.literal(label)));
             else if (id.equals(key) || id.startsWith(key+"/")) {
                 line = label + ". I keep what comes off. You keep what stays on.";
-                for (var target : List.of(LimbState.Kind.POWER,LimbState.Kind.PRECISION,
-                        LimbState.Kind.FLESH,LimbState.Kind.MISSING)) {
-                    var change = new LimbState.Change(part,current,target);
+                var menu = new ArrayList<>(GraftTray.roll(doctor.visitSeed(),Characters.id(p),part,body));
+                for (var target : List.of(LimbState.Kind.POWER,LimbState.Kind.PRECISION,LimbState.Kind.FLESH,LimbState.Kind.MISSING))
+                    menu.add(body.change(part,target,LimbState.Trait.PLAIN));
+                for (var change : menu) {
                     if (!change.allowed(body,legs)) continue;
                     var op = new Surgery(change);
                     if (id.equals("limbs/"+op.id())) {
@@ -105,6 +146,7 @@ final class MeatLab {
     }
 
     static void answer(Meatboy doctor, ServerPlayer p, String id) {
+        if (id.equals("jars") || id.startsWith("jars/")) { secondhand(doctor,p,id); return; }
         if ("page0".equals(id)) { open(doctor,p,0); return; }
         if (id.equals("limbs") || id.startsWith("limbs/")) { limbs(doctor,p,id); return; }
         if ("shop".equals(id)) { move(p,.5); return; }

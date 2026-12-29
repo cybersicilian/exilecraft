@@ -156,23 +156,39 @@ public final class Implants {
         var limbs = limbs(player);
         if (limbs.bits()==0 && d.loadout.isEmpty() && d.applied.isEmpty()) return;
         ImplantConfig cfg = ImplantSettings.rules();
+        var tissue = cfg;
         double floor = ExileSkills.bonus(player, "cybernetics.implant_strength_floor");
         if (floor > 0) cfg = new ImplantConfig(cfg.strengthFloor() + floor, cfg.baseSlots(), cfg.frameSlots());
         Map<ResourceLocation, Wanted> wanted = new HashMap<>();
         boolean hardened = CyberneticsPerks.isHardenedShielded(player);
         for (BodyPart part : BodyPart.values()) {
             double strength = hardened ? 1.0 : cfg.strength(healthFraction(body, part));
-            for (var effect : limbs.effects(part,strength)) {
+            // Living tissue responds to injury, never to implant hardening or Cybernetics perks.
+            double output = limbs.at(part).living() ? tissue.strength(healthFraction(body,part)) : strength;
+            for (var effect : limbs.effects(part,output)) {
                 var attribute = switch (effect.stat()) {
                     case ATTACK_SPEED -> Attributes.ATTACK_SPEED;
                     case MINING_SPEED -> Attributes.BLOCK_BREAK_SPEED;
                     case MOVEMENT_SPEED -> Attributes.MOVEMENT_SPEED;
                     case DAMAGE -> Attributes.ATTACK_DAMAGE;
                     case SAFE_FALL -> Attributes.SAFE_FALL_DISTANCE;
+                    case REACH -> Attributes.BLOCK_INTERACTION_RANGE;
+                    case ARMOR -> Attributes.ARMOR;
+                    case KNOCKBACK -> Attributes.ATTACK_KNOCKBACK;
+                    case JUMP -> Attributes.JUMP_STRENGTH;
+                    case WATER -> Attributes.WATER_MOVEMENT_EFFICIENCY;
+                    case SNEAK -> Attributes.SNEAKING_SPEED;
+                    case GRAVITY -> Attributes.GRAVITY;
+                    case BRACE -> Attributes.KNOCKBACK_RESISTANCE;
+                    case OXYGEN -> Attributes.OXYGEN_BONUS;
+                    case DREDGE -> Attributes.SUBMERGED_MINING_SPEED;
+                    case STEP -> Attributes.STEP_HEIGHT;
+                    case TERRAIN -> Attributes.MOVEMENT_EFFICIENCY;
+                    case SWEEP -> Attributes.SWEEPING_DAMAGE_RATIO;
                 };
                 var op = switch (effect.stat()) {
-                    case DAMAGE, SAFE_FALL -> AttributeModifier.Operation.ADD_VALUE;
-                    default -> AttributeModifier.Operation.ADD_MULTIPLIED_BASE;
+                    case MOVEMENT_SPEED, ATTACK_SPEED, MINING_SPEED, JUMP, GRAVITY -> AttributeModifier.Operation.ADD_MULTIPLIED_BASE;
+                    default -> AttributeModifier.Operation.ADD_VALUE;
                 };
                 var id = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID,
                         "limb/" + part.id() + "/" + effect.stat().name().toLowerCase(java.util.Locale.ROOT));

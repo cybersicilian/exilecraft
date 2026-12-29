@@ -2,6 +2,11 @@
 
 ## Meatboy’s Limb Surgery (#3822)
 
+Each visit rolls two grafts per joint and patient, each with a distinct extra quality. They leave the recipient’s species and Cybernetics
+progress alone. Meatboy lists explicit amputations as single-sale procedures, four recent jars
+per side and limb. Only the donor recognises their own label. Revalidate the jar and patient
+before charging so that competing quotes cannot duplicate a specimen.
+
 One operation replaces a limb directly. Patients can also leave it missing or return for
 a flesh graft. Keep equipment usable so patients can earn the fee for another operation.
 Core sockets sleep while their limb is missing. A piston increases force or stride,
