@@ -4,6 +4,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 /** {@code config/exile_core-motion.toml} (client): each player's own switches for the small animations. */
 public final class MotionConfig {
+    private static final ModConfigSpec.BooleanValue TILE_BLENDING;
     private static final ModConfigSpec.BooleanValue SWING;
     private static final ModConfigSpec.IntValue SWING_TICKS;
     private static final ModConfigSpec.IntValue SWING_DISTANCE;
@@ -11,6 +12,8 @@ public final class MotionConfig {
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
+        TILE_BLENDING = b.comment("Blend exposed natural ground edges. Reload chunks with F3+A after changing.")
+                .define("tileBlending", true);
         b.push("swing");
         SWING = b.comment("Doors, trapdoors and fence gates swing open and shut instead of snapping.")
                 .define("enabled", true);
@@ -23,6 +26,8 @@ public final class MotionConfig {
     }
 
     private MotionConfig() {}
+
+    public static boolean tileBlending() { return get(TILE_BLENDING); }
 
     public static boolean swing() { return get(SWING); }
 
