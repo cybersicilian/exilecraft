@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 08:56 MST, by codex-mcp-client: #3798 five interaction fixes c41fe90fa3. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 09:00 MST, by codex-mcp-client: #3798 interaction follow-up 1a916ef498. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -491,6 +491,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 09:00 MST** · codex-mcp-client · `h-4392f7` — #3798 interaction follow-up 1a916ef498. **Next:** Pair company_marks v2 and time .9 shops, discoveries and parties.
 - **2026-12-29 08:56 MST** · codex-mcp-client · `h-6c729d` — #3798 five interaction fixes c41fe90fa3. **Next:** Repin .9 per interaction-lag receipt and check paired quote and panel v2.
 - **2026-12-29 08:53 MST** · codex-mcp-client · `h-ba7f2e` — #3737 Prepared Live Player Positions for the next pack. **Next:** For #3798 follow server/README.md Live Player Positions.
 - **2026-12-29 08:47 MST** · codex-mcp-client · `h-be1968` — #3709 Release transition and exit images. **Next:** #3798 Check fades, icons, Iris and RAM.
