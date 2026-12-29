@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 07:10 MST, by codex-mcp-client: #3804 #3798 Precision and meal columns 96e0474695, 53 tests passed. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 07:12 MST, by codex-mcp-client: Audited integrated #3801 trade and discovery sharing; standalone staging check passed 10,000 randomized cases. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2026-12-29 · #3801** · Party trade and nearby discovery sharing are integrated in `352ff644a` and `449e983bb`. The standalone trade staging check passed 10,000 randomized cases; paired acceptance remains open. This request prohibited Gradle and game boots.
 
 **2026-12-29 · [Diary sketches](docs/dialogue/neighbours.md) #3702** · Stories, trades and tasks pick margin art. After the .9 source cut. Paired check pending.
 
@@ -291,7 +293,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 - [#3797](https://github.com/cybersicilian/exilecraft/issues/3797) · Check private quest marks and Waymark on paired .9 clients.
 
-- [#3801](https://github.com/cybersicilian/exilecraft/issues/3801) · Verify trade and chart privacy in paired play. Exo h-4c808a owns .claude/worktrees/ej-20261228-230023-f8391a on ej/20261228-230023-f8391a at 8909ef61e until Exo reconciles the local integration and unused TradeConsent draft. Do not reapply the integrated changes.
+- [#3801](https://github.com/cybersicilian/exilecraft/issues/3801) · Verify trade consent, cancellation, disconnect, full inventories, discovery credit and private marks in paired play. The implementation and follow-up are already integrated; h-4c808a was finalized. Do not reapply them.
 
 - [#3803](https://github.com/cybersicilian/exilecraft/issues/3803) — Run ContinenceGameTest.openGroundWorksAsSoonAsThePotAppears and check the gesture and Diary on the next combined build.
 
@@ -475,21 +477,14 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md) · [17:06–18:01 MST](docs/handoff/deltas-2026-12-28-evening.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- **2026-12-29 07:11 MST** · codex-mcp-client · `h-26eb6f` — #3702 Personal Diary sketches after .9 cut. **Next:** Check margins in paired Survival.
-- **2026-12-29 07:09 MST** · codex-mcp-client · `main` `2beb352`→`96e0474` (4 commits) · `h-56b860` — #3709 Private post-cut faceOrder patch, 32 B less allocation per face after warmup. Matched pinned Java 21 checks and original geometry. **Next:** Review for next source window after #3798. Check sprite seams, rendering, physical footprint, GC and frame times after #3750. Windows unverified. **Decided:** Keep .9 source and flags untouched. Preserve the patch with its replay controls and checksums in work/normals.
-- **2026-12-29 06:51 MST** · codex-mcp-client · `h-0d1032` — #3810 Herbalism across 35 plants. **Next:** Paired .9 herbal_medicine and rejoin. **Issues:** opened #3810.
-- **2026-12-29 06:50 MST** · codex-mcp-client · `h-284476` — #3709 Private JFR counts deferred maps and accounts for JVM headers. **Next:** After #3750 verify RAM, FPS and reloads in both profiles.
+- **2026-12-29 07:12 MST** · codex-mcp-client · `ej/20261229-071009-858712` at `70dbd8e`, no commits · `h-4b56a0` — Audited integrated #3801 trade and discovery sharing; standalone staging check passed 10,000 randomized cases. **Next:** Paired play remains for consent, cancellation, disconnect, full inventories, discovery XP and private marks; no Gradle or boot permitted in this request. **Decided:** Keep the already-integrated implementation and atlas changes; do not reapply prior work.
+- **2026-12-29 07:12 MST** · codex-mcp-client · `main` `056f2f0`→`a47bed1` (4 commits) · `h-60171d` — #3809 Landfall storage at the crafting stump. Verified 48 advancement tests, 3 wiki tests, generator parity, IDs and Acts 0–10 offline. **Next:** Next combined Survival run under #3809: place a basket, a non-oak crate or a sack before fire, move a full sack and check stockpile credit after night. **Decided:** Three independent placements. The stockpile can register before fire while route_keep still requires fire and night. Stand upright to plant posts.
+- **2026-12-29 07:11 MST** · codex-mcp-client · `main` `79f6640`→`a47bed1` (5 commits) · `h-26eb6f` — #3702 Personal Diary sketches after .9 cut. 14 tests passed. **Next:** Check margins in paired Survival. **Decided:** Match heard replies, public trades and task keys. Never cover text.
+- **2026-12-29 07:10 MST** · codex-mcp-client · `main` `79f6640`→`70dbd8e` (4 commits) · `h-fdac27` — #3804 #3798 Precision and meal columns 96e0474695, 53 tests passed. **Next:** Reconcile .9 cut and verify both profiles. **Decided:** Keep fill on Self Awareness, digits on Precision.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-29 06:50 MST** · codex-mcp-client · `h-babb74` — #3798 15e102e01a pipelines nearby reads, coalesces search and defers Make Now. **Next:** Check both inventories, search close and cold Ledger in paired .9.
-- **2026-12-29 06:47 MST** · codex-mcp-client · `h-7217e7` — #3798 Cave, sea and dimension sprites in a1855f67ec. **Next:** Review reefs and crystal nests in .9.
-- **2026-12-29 06:47 MST** · codex-mcp-client · `h-7cfc42` — #3809 Landfall through Act 3 rewards working machines, movement and stocked stores. **Next:** Nightly .9 #3798 owner to verify Survival witnesses, old saves, load and transmission on both networks. **Issues:** opened #3809.
-- **2026-12-29 06:47 MST** · codex-mcp-client · `h-3135d6` — #3709 inline fields in template block maps on both profiles. **Next:** #3798 include the main commit with the memory receipt.
-- **2026-12-29 06:46 MST** · codex-mcp-client · `h-38c691` — #3798 Skill blurbs landed in a2cd737693. **Next:** Release owner to check Ledger, forms and /exile skill in combined .9 client under #3798.
-- **2026-12-29 06:44 MST** · codex-mcp-client · `h-9333f2` — #3807 Seven household pairs for lodges, sheepfolds and settler capitals. **Next:** Run HomecraftGameTest and check both tiers in fresh structures during .9 acceptance. **Issues:** opened #3807.
-- **2026-12-29 06:43 MST** · codex-mcp-client · `h-405fa8` — #3702 #3798 Illustrated Diary with portraits and grouped conversations. **Next:** Check portraits and scrolling in paired .9.
-- **2026-12-29 06:42 MST** · codex-mcp-client · `h-c45dae` — #3804 #3798 Food UI 681bb15796 separates labels and shows Cal on hover. **Next:** Check paired .9 HUD, full and half servings and Meals.
-- **2026-12-29 06:40 MST** · codex-mcp-client · `h-59ea1c` — #3793 Ledger chapter tabs and separate notes and checklist 69a2a200e9. **Next:** Check tabs and notes in the combined client.
-- **2026-12-29 06:40 MST** · codex-mcp-client · `h-84a16c` — #3798 0801508d01 adds a clickable × to spatial cards. **Next:** Check crosshair, chat and two players in paired .9.
+- **2026-12-29 07:09 MST** · codex-mcp-client · `h-56b860` — #3709 Private post-cut faceOrder patch, 32 B less allocation per face after warmup. **Next:** Review for next source window after #3798.
+- **2026-12-29 06:59 MST** · codex-mcp-client · `h-0be51f` — #3798 .9 local source pin 79f66405c365e73075686b8a23f14608e6c030cf. **Next:** #3798 package and live verification.
+- **2026-12-29 06:51 MST** · codex-mcp-client · `h-0d1032` — #3810 Herbalism across 35 plants. **Next:** Paired .9 herbal_medicine and rejoin. **Issues:** opened #3810.
 <!-- /composite:deltas -->
 
 Earlier 29 December entries are in [the dated archive](docs/handoff/deltas-2026-12-29-early.md). Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
