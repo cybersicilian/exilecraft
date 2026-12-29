@@ -1,0 +1,11 @@
+{
+ "title": "Rite Conditions",
+ "section": "Test Results",
+ "edition": "Nightly .7",
+ "slug": "field-log-rite-conditions",
+ "intro": "Each row tests all 16 cup patterns. Paid means enough blood. Cost gives the required Resonance.",
+ "guide": 0,
+ "head": ["Walkthrough","ACT","PAID","REFUSED","COST","OTHER MATCH"],
+ "rows": [["N056","1","15","1","16","Tempest"],["N057","1","15","1","12","None"],["N058","1","15","1","14","None"],["N059","1","15","1","20","None"],["N060","1","15","1","20","None"],["N061","2","11","5","24","None"],["N062","2","11","5","24","None"],["N063","2","11","5","28","None"],["N064","2","11","5","28","None"],["N065","2","11","5","32","None"],["N066","4","5","11","36","None"],["N067","1","5","11","38","None"],["N068","5","1","15","44","None"],["N069","1","1","15","48","None"],["N070","1","1","15","46","Storm Sight"]],
+ "note": "Of 1,080 single changes, only two gave another rite. Switching the middle focus in the far row changes Storm Sight to Tempest or back. The school, base and offering still have to qualify. Across 30 successful casts, all six foci stayed in place. In 161 interrupted casts, no blood was spent and Resonance returned up to the cap. Try stepping away halfway through."
+}

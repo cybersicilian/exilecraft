@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="917 154 951 308" width="951" height="308" role="img" aria-labelledby="map desc">
+<title id="map">Forming the Plinth • Layout</title>
+<desc id="desc">1 BASE · 2 ALTAR · 4 copper grates · 4 stone bricks · 1 chiseled stone bricks · 4 empty flower pots · 1 altar</desc>
+<rect x="917" y="154" width="951" height="308" fill="#101721"/>
+<g font-family="Arial,Helvetica,sans-serif">
+<text x="933" y="195.5" font-size="27" font-weight="bold" fill="#80D7DE">1    BASE</text>
+<rect x="933" y="223" width="222" height="72" rx="2" fill="#344659"/>
+<text x="953" y="270.8" font-size="38" font-weight="bold" fill="#F0C486">G</text>
+<text x="1030" y="270.8" font-size="38" font-weight="bold" fill="#80D7DE">S</text>
+<text x="1103" y="270.8" font-size="38" font-weight="bold" fill="#F0C486">G</text>
+<rect x="933" y="298" width="222" height="72" rx="2" fill="#344659"/>
+<text x="955" y="345.8" font-size="38" font-weight="bold" fill="#80D7DE">S</text>
+<text x="1029" y="345.8" font-size="38" font-weight="bold" fill="#F0C486">C</text>
+<text x="1105" y="345.8" font-size="38" font-weight="bold" fill="#80D7DE">S</text>
+<rect x="933" y="373" width="222" height="72" rx="2" fill="#344659"/>
+<text x="953" y="420.8" font-size="38" font-weight="bold" fill="#F0C486">G</text>
+<text x="1030" y="420.8" font-size="38" font-weight="bold" fill="#80D7DE">S</text>
+<text x="1103" y="420.8" font-size="38" font-weight="bold" fill="#F0C486">G</text>
+<text x="1210" y="195.5" font-size="27" font-weight="bold" fill="#80D7DE">2    ALTAR</text>
+<rect x="1210" y="223" width="72" height="72" rx="2" fill="#344659"/>
+<rect x="1360" y="223" width="72" height="72" rx="2" fill="#344659"/>
+<text x="1232" y="270.8" font-size="38" font-weight="bold" fill="#80D7DE">P</text>
+<ellipse cx="1322" cy="260" rx="4" ry="4" fill="#344659"/>
+<text x="1382" y="270.8" font-size="38" font-weight="bold" fill="#80D7DE">P</text>
+<rect x="1285" y="298" width="72" height="72" rx="2" fill="#344659"/>
+<ellipse cx="1248" cy="336" rx="4" ry="4" fill="#344659"/>
+<text x="1306" y="345.8" font-size="38" font-weight="bold" fill="#F0C486">A</text>
+<ellipse cx="1398" cy="336" rx="4" ry="4" fill="#344659"/>
+<rect x="1210" y="373" width="72" height="72" rx="2" fill="#344659"/>
+<rect x="1360" y="373" width="72" height="72" rx="2" fill="#344659"/>
+<text x="1232" y="420.8" font-size="38" font-weight="bold" fill="#80D7DE">P</text>
+<ellipse cx="1322" cy="410" rx="4" ry="4" fill="#344659"/>
+<text x="1382" y="420.8" font-size="38" font-weight="bold" fill="#80D7DE">P</text>
+<text x="1476" y="206.3" font-size="30" font-weight="bold" fill="#F0C486">G</text>
+<text x="1523" y="205.4" font-size="28" fill="#EDF1F7">4 copper grates</text>
+<text x="1476" y="261.3" font-size="30" font-weight="bold" fill="#F0C486">S</text>
+<text x="1523" y="260.4" font-size="28" fill="#EDF1F7">4 stone bricks</text>
+<text x="1476" y="316.3" font-size="30" font-weight="bold" fill="#F0C486">C</text>
+<text x="1523" y="315.4" font-size="28" fill="#EDF1F7">1 chiseled stone bricks</text>
+<text x="1476" y="371.3" font-size="30" font-weight="bold" fill="#F0C486">P</text>
+<text x="1523" y="370.4" font-size="28" fill="#EDF1F7">4 empty flower pots</text>
+<text x="1476" y="426.3" font-size="30" font-weight="bold" fill="#F0C486">A</text>
+<text x="1523" y="425.4" font-size="28" fill="#EDF1F7">1 altar</text>
+</g></svg>

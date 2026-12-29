@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="42 154 876 562" width="876" height="562" role="img" aria-labelledby="map desc">
+<title id="map">Build the Five Tiers • Layout</title>
+<desc id="desc">FROM TOP TO BOTTOM / TIER I IS THE 3 × 3 DAIS · II / 5×5 · 21 × Polished Deepslate · 4 × Gold Block on the corners · III / 7×7 · 45 × Blackstone · 4 × Obsidian on the corners · IV / 9×9 · 77 × Deepslate Tiles · 4 × Amethyst Block on the corners · V / 11×11 · 117 × Polished Blackstone Bricks · 4 × Crying Obsidian on the corners</desc>
+<rect x="42" y="154" width="876" height="562" fill="#101721"/>
+<g font-family="Arial,Helvetica,sans-serif">
+<text x="58" y="193.6" font-size="25" font-weight="bold" fill="#F0C486">FROM TOP TO BOTTOM    /    TIER I IS THE 3 × 3 DAIS</text>
+<text x="58" y="248.5" font-size="27" font-weight="bold" fill="#F0C486">II  /  5×5</text>
+<text x="227" y="251.3" font-size="30" font-weight="bold" fill="#EDF1F7">21 × Polished Deepslate</text>
+<text x="227" y="291.5" font-size="27" fill="#80D7DE">4 × Gold Block on the corners</text>
+<rect x="58" y="319" width="825" height="2" rx="2" fill="#344659"/>
+<text x="58" y="374.5" font-size="27" font-weight="bold" fill="#F0C486">III  /  7×7</text>
+<text x="227" y="377.3" font-size="30" font-weight="bold" fill="#EDF1F7">45 × Blackstone</text>
+<text x="227" y="417.5" font-size="27" fill="#80D7DE">4 × Obsidian on the corners</text>
+<rect x="58" y="445" width="825" height="2" rx="2" fill="#344659"/>
+<text x="58" y="500.5" font-size="27" font-weight="bold" fill="#F0C486">IV  /  9×9</text>
+<text x="227" y="503.3" font-size="30" font-weight="bold" fill="#EDF1F7">77 × Deepslate Tiles</text>
+<text x="227" y="543.5" font-size="27" fill="#80D7DE">4 × Amethyst Block on the corners</text>
+<rect x="58" y="571" width="825" height="2" rx="2" fill="#344659"/>
+<text x="58" y="626.5" font-size="27" font-weight="bold" fill="#F0C486">V  /  11×11</text>
+<text x="227" y="629.3" font-size="30" font-weight="bold" fill="#EDF1F7">117 × Polished Blackstone Bricks</text>
+<text x="227" y="669.5" font-size="27" fill="#80D7DE">4 × Crying Obsidian on the corners</text>
+<rect x="58" y="697" width="825" height="2" rx="2" fill="#344659"/>
+</g></svg>

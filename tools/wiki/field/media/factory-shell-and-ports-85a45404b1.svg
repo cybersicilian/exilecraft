@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="49 269 1415 620" width="1415" height="620" role="img" aria-labelledby="map desc">
+<title id="map">Factory • Shell and Ports</title>
+<desc id="desc">Face the wall from outside. Use stone bricks for the shell, including a full floor and roof. LOWER WALL / TOP VIEW C ↓ FRONT / FIVE LAYERS D C D C Controller D Leave both spaces clear</desc>
+<rect x="49" y="269" width="1415" height="620" fill="#101721"/>
+<g font-family="Arial,Helvetica,sans-serif">
+<text x="66" y="312.3" font-size="29" font-weight="bold" fill="#80D7DE">LOWER WALL    /    TOP VIEW</text>
+<rect x="65" y="359" width="69" height="69" rx="2" fill="#344659"/>
+<rect x="139" y="359" width="69" height="69" rx="2" fill="#344659"/>
+<rect x="213" y="359" width="69" height="69" rx="2" fill="#344659"/>
+<rect x="287" y="359" width="69" height="69" rx="2" fill="#344659"/>
+<rect x="361" y="359" width="69" height="69" rx="2" fill="#344659"/>
+<rect x="435" y="359" width="69" height="69" rx="2" fill="#344659"/>
+<rect x="509" y="359" width="69" height="69" rx="2" fill="#344659"/>
+<rect x="65" y="433" width="69" height="69" rx="2" fill="#344659"/>
+<rect x="509" y="433" width="69" height="69" rx="2" fill="#344659"/>
+<rect x="65" y="507" width="69" height="69" rx="2" fill="#344659"/>
+<rect x="509" y="507" width="69" height="69" rx="2" fill="#344659"/>
+<rect x="65" y="581" width="69" height="69" rx="2" fill="#344659"/>
+<rect x="509" y="581" width="69" height="69" rx="2" fill="#344659"/>
+<rect x="65" y="655" width="69" height="69" rx="2" fill="#344659"/>
+<rect x="509" y="655" width="69" height="69" rx="2" fill="#344659"/>
+<rect x="65" y="729" width="69" height="69" rx="2" fill="#344659"/>
+<rect x="509" y="729" width="69" height="69" rx="2" fill="#344659"/>
+<rect x="65" y="803" width="69" height="69" rx="2" fill="#344659"/>
+<rect x="139" y="803" width="69" height="69" rx="2" fill="#344659"/>
+<rect x="213" y="803" width="69" height="69" rx="2" fill="#F0C486"/>
+<text x="235" y="849.1" font-size="34" font-weight="bold" fill="#11161F">C</text>
+<rect x="287" y="803" width="69" height="69" rx="2" fill="#EDF1F7"/>
+<text x="313" y="849.1" font-size="34" font-weight="bold" fill="#11161F">↓</text>
+<rect x="361" y="803" width="69" height="69" rx="2" fill="#344659"/>
+<rect x="435" y="803" width="69" height="69" rx="2" fill="#344659"/>
+<rect x="509" y="803" width="69" height="69" rx="2" fill="#344659"/>
+<text x="732" y="312.3" font-size="29" font-weight="bold" fill="#80D7DE">FRONT    /    FIVE LAYERS</text>
+<rect x="735" y="359" width="69" height="69" rx="2" fill="#344659"/>
+<rect x="809" y="359" width="69" height="69" rx="2" fill="#344659"/>
+<rect x="883" y="359" width="69" height="69" rx="2" fill="#344659"/>
+<rect x="957" y="359" width="69" height="69" rx="2" fill="#344659"/>
+<rect x="1031" y="359" width="69" height="69" rx="2" fill="#344659"/>
+<rect x="1105" y="359" width="69" height="69" rx="2" fill="#344659"/>
+<rect x="1179" y="359" width="69" height="69" rx="2" fill="#344659"/>
+<rect x="735" y="433" width="69" height="69" rx="2" fill="#344659"/>
+<rect x="809" y="433" width="69" height="69" rx="2" fill="#344659"/>
+<rect x="883" y="433" width="69" height="69" rx="2" fill="#344659"/>
+<rect x="957" y="433" width="69" height="69" rx="2" fill="#344659"/>
+<rect x="1031" y="433" width="69" height="69" rx="2" fill="#344659"/>
+<rect x="1105" y="433" width="69" height="69" rx="2" fill="#344659"/>
+<rect x="1179" y="433" width="69" height="69" rx="2" fill="#344659"/>
+<rect x="735" y="507" width="69" height="69" rx="2" fill="#344659"/>
+<rect x="809" y="507" width="69" height="69" rx="2" fill="#344659"/>
+<rect x="883" y="507" width="69" height="69" rx="2" fill="#344659"/>
+<rect x="957" y="507" width="69" height="69" rx="2" fill="#EDF1F7"/>
+<text x="979" y="553.1" font-size="34" font-weight="bold" fill="#11161F">D</text>
+<rect x="1031" y="507" width="69" height="69" rx="2" fill="#344659"/>
+<rect x="1105" y="507" width="69" height="69" rx="2" fill="#344659"/>
+<rect x="1179" y="507" width="69" height="69" rx="2" fill="#344659"/>
+<rect x="735" y="581" width="69" height="69" rx="2" fill="#344659"/>
+<rect x="809" y="581" width="69" height="69" rx="2" fill="#344659"/>
+<rect x="883" y="581" width="69" height="69" rx="2" fill="#F0C486"/>
+<text x="905" y="627.1" font-size="34" font-weight="bold" fill="#11161F">C</text>
+<rect x="957" y="581" width="69" height="69" rx="2" fill="#EDF1F7"/>
+<text x="979" y="627.1" font-size="34" font-weight="bold" fill="#11161F">D</text>
+<rect x="1031" y="581" width="69" height="69" rx="2" fill="#344659"/>
+<rect x="1105" y="581" width="69" height="69" rx="2" fill="#344659"/>
+<rect x="1179" y="581" width="69" height="69" rx="2" fill="#344659"/>
+<rect x="735" y="655" width="69" height="69" rx="2" fill="#344659"/>
+<rect x="809" y="655" width="69" height="69" rx="2" fill="#344659"/>
+<rect x="883" y="655" width="69" height="69" rx="2" fill="#344659"/>
+<rect x="957" y="655" width="69" height="69" rx="2" fill="#344659"/>
+<rect x="1031" y="655" width="69" height="69" rx="2" fill="#344659"/>
+<rect x="1105" y="655" width="69" height="69" rx="2" fill="#344659"/>
+<rect x="1179" y="655" width="69" height="69" rx="2" fill="#344659"/>
+<text x="736" y="787.3" font-size="30" font-weight="bold" fill="#F0C486">C    Controller</text>
+<text x="736" y="838.3" font-size="30" font-weight="bold" fill="#EDF1F7">D    Leave both spaces clear</text>
+</g></svg>

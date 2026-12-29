@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="42 154 883 428" width="883" height="428" role="img" aria-labelledby="map desc">
+<title id="map">Chromium Oxide Dust • Front Panel</title>
+<desc id="desc">FRONT PANEL / GOLD MARKS THE REUSABLE SAMPLE · 16,000 FE · 1 × Nickel Ingot · Empty · 250 mB · Chromium Oxide Dust · 2 × Chromium · Oxide Dust · Top row / Power • Feed • Companion · Base / Liquid Resonance • Sample • Output</desc>
+<rect x="42" y="154" width="883" height="428" fill="#101721"/>
+<g font-family="Arial,Helvetica,sans-serif">
+<text x="58" y="193.6" font-size="25" font-weight="bold" fill="#F0C486">FRONT PANEL    /    GOLD MARKS THE REUSABLE SAMPLE</text>
+<rect x="58" y="228" width="274" height="114" rx="2" fill="#344659"/>
+<text x="114" y="297" font-size="35" font-weight="bold" fill="#EDF1F7">16,000 FE</text>
+<rect x="342" y="228" width="274" height="114" rx="2" fill="#344659"/>
+<text x="358" y="296.1" font-size="33" font-weight="bold" fill="#EDF1F7">1 × Nickel Ingot</text>
+<rect x="627" y="228" width="274" height="114" rx="2" fill="#344659"/>
+<text x="710" y="297" font-size="35" font-weight="bold" fill="#EDF1F7">Empty</text>
+<rect x="58" y="352" width="274" height="114" rx="2" fill="#344659"/>
+<text x="133" y="420" font-size="35" font-weight="bold" fill="#EDF1F7">250 mB</text>
+<rect x="342" y="352" width="274" height="114" rx="2" fill="#F0C486"/>
+<text x="358" y="415.7" font-size="23" font-weight="bold" fill="#11161F">Chromium Oxide Dust</text>
+<rect x="627" y="352" width="274" height="114" rx="2" fill="#344659"/>
+<text x="677" y="401.5" font-size="26" font-weight="bold" fill="#EDF1F7">2 × Chromium</text>
+<text x="695" y="432.5" font-size="26" font-weight="bold" fill="#EDF1F7">Oxide Dust</text>
+<text x="58" y="516.5" font-size="27" font-weight="bold" fill="#80D7DE">Top row    /    Power    •    Feed    •    Companion</text>
+<text x="58" y="558.5" font-size="27" font-weight="bold" fill="#80D7DE">Base    /    Liquid Resonance    •    Sample    •    Output</text>
+</g></svg>

@@ -1,0 +1,10 @@
+{
+ "title": "Cloak and Kit",
+ "section": "Measurements",
+ "edition": "BC27",
+ "slug": "field-log-cloak-and-kit",
+ "intro": "",
+ "guide": 0,
+ "head": ["Walkthrough","Check","Observation","Count","Inputs in group"],
+ "rows": [["G252","Cloak extra","refused",1008,1008],["G252","Cloak missing banner","refused",1008,1008],["G252","Cloak missing cord","refused",1008,1008],["G252","Cloak pair","copied",1008,1008],["G252","Cloak stack of cord","copied",1008,1008],["G252","Cloak two banners","refused",1008,1008],["G252","Cloak two cord slots","refused",1008,1008],["G281","Kit ammo","barred",128,256],["G281","Kit ammo","exchanged",128,256],["G281","Kit armour creative","exchanged",192,256],["G281","Kit armour creative","unchanged",64,256],["G281","Kit armour survival","exchanged",96,256],["G281","Kit armour survival","unchanged",160,256],["G281","Kit back","barred",128,256],["G281","Kit back","exchanged",128,256],["G281","Kit gesture","ignored",30,32],["G281","Kit gesture","off hand",1,32],["G281","Kit gesture","swapped",1,32],["G281","Kit necklace","barred",128,256],["G281","Kit necklace","exchanged",128,256],["G281","Kit shield","barred",128,256],["G281","Kit shield","exchanged",128,256],["G281","Kit stand CHANGED_DIMENSION","0 drops",32,32],["G281","Kit stand DISCARDED","0 drops",32,32],["G281","Kit stand KILLED","26 drops",32,32],["G281","Kit stand UNLOADED_TO_CHUNK","0 drops",32,32],["G281","Kit vanity","barred",1152,2304],["G281","Kit vanity","exchanged",1152,2304]]
+}

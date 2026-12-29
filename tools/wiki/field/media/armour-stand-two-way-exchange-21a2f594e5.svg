@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="53 253 1784 636" width="1784" height="636" role="img" aria-labelledby="map desc">
+<title id="map">Armour Stand • Two-way Exchange</title>
+<desc id="desc">Track two visible pieces first. Repeat the gesture to bring each piece home. WHEN ON YOU ON THE STAND Before Diamond helmet Iron helmet Sneak + use Iron helmet Diamond helmet Sneak + use again Diamond helmet Iron helmet Why a piece can stay behind If the receiving slot is barred, both pieces stay</desc>
+<rect x="53" y="253" width="1784" height="636" fill="#101721"/>
+<defs>
+<symbol id="id95286bd20" viewBox="0 0 100 100"><image width="100" height="100" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQBAMAAADt3eJSAAAAGFBMVEUAAAD///+h++hK7dkgxbUaqqcOPzYIJSASzXVWAAAAAXRSTlMAQObYZgAAADtJREFUeNpjwAvY0tISwIwUY+NwsICTkLFrAYhhpGziAmYYp6WHgBlm5eUlMEYpmOEOZTCkMzCUMxAFAO7pDb5r4fEVAAAAAElFTkSuQmCC"/></symbol>
+<symbol id="idb530074cf" viewBox="0 0 100 100"><image width="100" height="100" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAZElEQVQ4y+2Q0QnAMAhEXcMhnMx9HMkZso3lPg7aNBBp/0oPjkDwPUlEvhkzq1XbcERUZl7q7qWq1YLHGIXgpAD3WwkEGAY4w2xLgJ7fDgjb2wJCc18LWn/ALY8ElKyGKJE/txyvKqD/7THp6gAAAABJRU5ErkJggg=="/></symbol>
+</defs>
+<g font-family="Arial,Helvetica,sans-serif">
+<text x="70" y="295.4" font-size="28" font-weight="bold" fill="#80D7DE">WHEN</text>
+<text x="629" y="295.4" font-size="28" font-weight="bold" fill="#80D7DE">ON YOU</text>
+<text x="1230" y="295.4" font-size="28" font-weight="bold" fill="#80D7DE">ON THE STAND</text>
+<text x="72" y="396.9" font-size="37" font-weight="bold" fill="#F0C486">Before</text>
+<use x="627" y="345" width="90" height="90" href="#id95286bd20"/>
+<text x="749" y="396.9" font-size="36" fill="#EDF1F7">Diamond helmet</text>
+<use x="1229" y="345" width="90" height="90" href="#idb530074cf"/>
+<text x="1351" y="396.9" font-size="36" fill="#EDF1F7">Iron helmet</text>
+<text x="72" y="539.9" font-size="37" font-weight="bold" fill="#F0C486">Sneak + use</text>
+<use x="627" y="488" width="90" height="90" href="#idb530074cf"/>
+<text x="749" y="539.9" font-size="36" fill="#EDF1F7">Iron helmet</text>
+<use x="1229" y="488" width="90" height="90" href="#id95286bd20"/>
+<text x="1351" y="539.9" font-size="36" fill="#EDF1F7">Diamond helmet</text>
+<text x="72" y="682.9" font-size="37" font-weight="bold" fill="#F0C486">Sneak + use again</text>
+<use x="627" y="631" width="90" height="90" href="#id95286bd20"/>
+<text x="749" y="682.9" font-size="36" fill="#EDF1F7">Diamond helmet</text>
+<use x="1229" y="631" width="90" height="90" href="#idb530074cf"/>
+<text x="1351" y="682.9" font-size="36" fill="#EDF1F7">Iron helmet</text>
+<text x="69" y="839.1" font-size="33" font-weight="bold" fill="#80D7DE">Why a piece can stay behind</text>
+<text x="735" y="827.2" font-size="31" fill="#EDF1F7">If the receiving slot is barred, both pieces stay put. Check the shield, back,</text>
+<text x="735" y="864.4" font-size="31" fill="#EDF1F7">ammo and vanity rows after each exchange.</text>
+</g></svg>

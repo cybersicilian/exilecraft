@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="113 257 880 551" width="880" height="551" role="img" aria-labelledby="map desc">
+<title id="map">Laboratory • Contact Rules</title>
+<desc id="desc">For your first batch, give the bench a neighbour on each side. Read this plan from above. Apparatus Chemist’s bench Lit campfire Power a cell here ↓ Touch the faces. Leave no gap.</desc>
+<rect x="113" y="257" width="880" height="551" fill="#101721"/>
+<defs>
+<symbol id="i539940bc29" viewBox="0 0 100 100"><image width="100" height="100" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABdklEQVR42q2Tv0tCURzFP0/EqR9QYBYKEYFL8EBsCcKEIIeGIBAcErJFJxenQAeH/oXCIaOGICgcXIIHIoEgPR4ILZGIUEQOClFTy20QH+/6K6IOXLjf773ncL7ncuGPUIY1VdUvevtaTVd+paiqflGtGuayiv3oQFX9IhyOUC6XAGi13vD5/BiGzihHdis5l8uRTmcIBIKmiGHohMMRK0dYRezDbO0nkyyEYgBk4vtcXV0CMDfn6omZIjYrUdNKnN0UANjyTgKQPcnTcbgBCASC1OtPDB0BMA9vHz/M3un5tUQwDF3KYSDEqY04seiuRGxWimyuuAbIAw5qNV3xOIri1flOyNl1pD28MfP1wvLyuvQaI0Pca2tEG/fdwgbz7XcuZjdZCMXoFO4AWUQK8XBpQiSC07hTB7hTB9LFLe8k2ZM8ntUdMdZBPxLBaShpUrBj/0LPRQ/Hpe4Ii2vbNCtFnu8LylgHR41PBRBS3SgAiH7yv+AbQ+6YlXgcIioAAAAASUVORK5CYII="/></symbol>
+<symbol id="i8046b35b6e" viewBox="0 0 100 100"><image width="100" height="100" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQBAMAAADt3eJSAAAAHlBMVEW8mGKuaTyeWTJzOSBVOCRLKxhBIw4aFQ0ZFAwOCwZHZAmgAAAAcElEQVR42mPonJFsbGxWWcEwgU1RUFAogZNhQqIgEIhxMrSJhLiEhjpmMCSJKDqKCjqqMRiKCAYB2cJAhqtLiCuYIegoIojCEA11hUiJKgaqCgIZQO2BoopA7WVAXS4ujukIKwoglrIztE8HOaNzBgC2mBtLUR0l9wAAAABJRU5ErkJggg=="/></symbol>
+<symbol id="i9283c0e731" viewBox="0 0 100 100"><image width="100" height="100" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAM1BMVEUAAAD+/vv566vvzVbfohvCnWK4lF+fhE2YeEnJbAOWdEGRcUJ0WjaxPwBfSitMPSY2Kxv8xuXJAAAAAXRSTlMAQObYZgAAAGJJREFUeNp1j0sOgDAIBe1XsbzS+5/WQjSRGtlMZvI2bL+H1bEUIvh99gWUM8F5Su+iHmd5XEA5hkSQ20stFAJNDHMpe0WImBhapNd6duamsMBdhFszWDgO5qldVxqGu+/XF9Q9BR3Tq8mHAAAAAElFTkSuQmCC"/></symbol>
+</defs>
+<g font-family="Arial,Helvetica,sans-serif">
+<rect x="153" y="370" width="263" height="233" rx="2" fill="#344659"/>
+<use x="216" y="411" width="142" height="142" href="#i539940bc29"/>
+<text x="162" y="658.3" font-size="30" font-weight="bold" fill="#EDF1F7">Apparatus</text>
+<rect x="420" y="370" width="263" height="233" rx="2" fill="#344659"/>
+<use x="483" y="411" width="142" height="142" href="#i8046b35b6e"/>
+<text x="429" y="658.3" font-size="30" font-weight="bold" fill="#EDF1F7">Chemist’s bench</text>
+<rect x="687" y="370" width="263" height="233" rx="2" fill="#344659"/>
+<use x="750" y="411" width="142" height="142" href="#i9283c0e731"/>
+<text x="696" y="658.3" font-size="30" font-weight="bold" fill="#EDF1F7">Lit campfire</text>
+<text x="129" y="303.2" font-size="32" font-weight="bold" fill="#80D7DE">Power a cell here</text>
+<text x="246" y="352.3" font-size="47" font-weight="bold" fill="#F0C486">↓</text>
+<text x="223" y="781.9" font-size="36" font-weight="bold" fill="#F0C486">Touch the faces. Leave no gap.</text>
+</g></svg>

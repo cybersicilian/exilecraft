@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="42 154 876 561" width="876" height="561" role="img" aria-labelledby="map desc">
+<title id="map">Supply Liquid Resonance • Layout</title>
+<desc id="desc">ONE CENTRIFUGE CYCLE · Sourceberry · Ethanol · 1 berry · 50 mB · Mush · Liquid Resonance · 1 item · 500 mB · Fermenter · Centrifuge · Plant</desc>
+<rect x="42" y="154" width="876" height="561" fill="#101721"/>
+<g font-family="Arial,Helvetica,sans-serif">
+<text x="58" y="193.6" font-size="25" font-weight="bold" fill="#F0C486">ONE CENTRIFUGE CYCLE</text>
+<rect x="58" y="237" width="416" height="67" rx="2" fill="#344659"/>
+<text x="172" y="281.2" font-size="32" font-weight="bold" fill="#80D7DE">Sourceberry</text>
+<rect x="484" y="237" width="416" height="67" rx="2" fill="#344659"/>
+<text x="633" y="281.2" font-size="32" font-weight="bold" fill="#80D7DE">Ethanol</text>
+<rect x="58" y="314" width="416" height="67" rx="2" fill="#344659"/>
+<text x="213" y="359.2" font-size="32" font-weight="bold" fill="#EDF1F7">1 berry</text>
+<rect x="484" y="314" width="416" height="67" rx="2" fill="#344659"/>
+<text x="644" y="359.2" font-size="32" font-weight="bold" fill="#EDF1F7">50 mB</text>
+<rect x="58" y="392" width="416" height="67" rx="2" fill="#344659"/>
+<text x="224" y="436.2" font-size="32" font-weight="bold" fill="#EDF1F7">Mush</text>
+<rect x="484" y="392" width="416" height="67" rx="2" fill="#344659"/>
+<text x="554" y="436.2" font-size="32" font-weight="bold" fill="#EDF1F7">Liquid Resonance</text>
+<rect x="58" y="469" width="416" height="67" rx="2" fill="#344659"/>
+<text x="220" y="513.2" font-size="32" font-weight="bold" fill="#EDF1F7">1 item</text>
+<rect x="484" y="469" width="416" height="67" rx="2" fill="#F0C486"/>
+<text x="635" y="513.2" font-size="32" font-weight="bold" fill="#11161F">500 mB</text>
+<rect x="58" y="618" width="239" height="80" rx="2" fill="#344659"/>
+<text x="69" y="665.4" font-size="28" font-weight="bold" fill="#EDF1F7">Fermenter</text>
+<text x="303" y="668.9" font-size="37" font-weight="bold" fill="#F0C486">→</text>
+<rect x="353" y="618" width="239" height="80" rx="2" fill="#344659"/>
+<text x="364" y="665.4" font-size="28" font-weight="bold" fill="#EDF1F7">Centrifuge</text>
+<text x="599" y="668.9" font-size="37" font-weight="bold" fill="#F0C486">→</text>
+<rect x="649" y="618" width="239" height="80" rx="2" fill="#344659"/>
+<text x="660" y="665.4" font-size="28" font-weight="bold" fill="#80D7DE">Plant</text>
+</g></svg>

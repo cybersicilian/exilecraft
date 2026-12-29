@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="42 154 876 547" width="876" height="547" role="img" aria-labelledby="map desc">
+<title id="map">Shut Off a Service Port • Layout</title>
+<desc id="desc">SWITCH ABOVE THE CORE · Lever · Eye · Core · Receiver · LEVER OFF · Ports open · LEVER ON · Ports closed · The host has its own controls.</desc>
+<rect x="42" y="154" width="876" height="547" fill="#101721"/>
+<g font-family="Arial,Helvetica,sans-serif">
+<text x="58" y="193.6" font-size="25" font-weight="bold" fill="#F0C486">SWITCH ABOVE THE CORE</text>
+<rect x="342" y="241" width="274" height="102" rx="2" fill="#F0C486"/>
+<text x="432" y="304" font-size="35" font-weight="bold" fill="#11161F">Lever</text>
+<rect x="58" y="352" width="274" height="102" rx="2" fill="#344659"/>
+<text x="164" y="415" font-size="35" font-weight="bold" fill="#EDF1F7">Eye</text>
+<rect x="342" y="352" width="274" height="102" rx="2" fill="#344659"/>
+<text x="439" y="415" font-size="35" font-weight="bold" fill="#EDF1F7">Core</text>
+<rect x="626" y="352" width="274" height="102" rx="2" fill="#344659"/>
+<text x="690" y="415" font-size="35" font-weight="bold" fill="#EDF1F7">Receiver</text>
+<text x="58" y="569.6" font-size="24" font-weight="bold" fill="#F0C486">LEVER OFF</text>
+<text x="58" y="620.2" font-size="31" font-weight="bold" fill="#EDF1F7">Ports open</text>
+<text x="478" y="569.6" font-size="24" font-weight="bold" fill="#F0C486">LEVER ON</text>
+<text x="478" y="620.2" font-size="31" font-weight="bold" fill="#EDF1F7">Ports closed</text>
+<text x="58" y="677.6" font-size="25" fill="#B6C6D5">The host has its own controls.</text>
+</g></svg>

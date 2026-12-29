@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="42 165 855 585" width="855" height="585" role="img" aria-labelledby="map desc">
+<title id="map">Channelling a Rite</title>
+<desc id="desc">FEATHERFALL / SIX WELLS · FAR · Feather · Amethyst Shard · NEAR · Copper Ingot · ↑ BASIN / Stand on this side · Put the far row of three in place first.</desc>
+<rect x="42" y="165" width="855" height="585" fill="#101721"/>
+<defs>
+<symbol id="i56513599c7" viewBox="0 0 100 100"><image width="100" height="100" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAX0lEQVQ4jdWRsQ0AMQgDs/8AjMMSDJSXi5MoManeEh1nG3HO71RV99lgbSIwIq60giUM7BakZ6YHkyxQBmOYReoCj+r3RRsmtSeP7yax39w1MgG0awP1yqt/00Jjgxt9z1vednhJVDEAAAAASUVORK5CYII="/></symbol>
+<symbol id="i24fa75f6b7" viewBox="0 0 100 100"><image width="100" height="100" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQBAMAAADt3eJSAAAAGFBMVEUAAAD//dX+y+bPoPOzjvONasxvT6tUOYoaPFOGAAAAAXRSTlMAQObYZgAAAE5JREFUeNpjwA7Y0tIgjCQldYiAk6I5RMBFOBwsYOScCmakGJmmFoAEXAxT00ECqaEqYAGGspAQsABDeVlIAYSRHs4ABuylCQwQkIZqMQDBkg6s9kncBgAAAABJRU5ErkJggg=="/></symbol>
+<symbol id="iebccaba00d" viewBox="0 0 100 100"><image width="100" height="100" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQBAMAAADt3eJSAAAAG1BMVEUAAAD7w7b8mYLnfFbBWjacTjGcRSmKQSltNCFALkIDAAAAAXRSTlMAQObYZgAAAF9JREFUeNpjwAHSIBRbmksBmJvsGmIO4jqbhDqbFDAkORu7hhgrmTMkK5u4GCm5RjAkOxkrKbuEAxkhQq4hruUeDMmhKqFAgQYGNlfVENeOBgYGhlRTjw6IuRkN2O0FAIf/FK7CRf/vAAAAAElFTkSuQmCC"/></symbol>
+</defs>
+<g font-family="Arial,Helvetica,sans-serif">
+<text x="58" y="205.5" font-size="26" font-weight="bold" fill="#F0C486">FEATHERFALL     /     SIX WELLS</text>
+<text x="80" y="318.2" font-size="32" font-weight="bold" fill="#80D7DE">FAR</text>
+<rect x="242" y="254" width="159" height="159" rx="2" fill="#344659"/>
+<use x="250" y="262" width="143" height="143" href="#i56513599c7"/>
+<rect x="406" y="254" width="159" height="159" rx="2" fill="#344659"/>
+<use x="414" y="262" width="143" height="143" href="#i24fa75f6b7"/>
+<rect x="570" y="254" width="159" height="159" rx="2" fill="#344659"/>
+<use x="578" y="262" width="143" height="143" href="#i56513599c7"/>
+<text x="80" y="482.2" font-size="32" font-weight="bold" fill="#80D7DE">NEAR</text>
+<rect x="242" y="418" width="159" height="159" rx="2" fill="#344659"/>
+<use x="250" y="426" width="143" height="143" href="#iebccaba00d"/>
+<rect x="406" y="418" width="159" height="159" rx="2" fill="#344659"/>
+<use x="414" y="426" width="143" height="143" href="#i24fa75f6b7"/>
+<rect x="570" y="418" width="159" height="159" rx="2" fill="#344659"/>
+<use x="578" y="426" width="143" height="143" href="#iebccaba00d"/>
+<text x="238" y="638.2" font-size="32" font-weight="bold" fill="#80D7DE">↑   BASIN     /     Stand on this side</text>
+<text x="58" y="726.5" font-size="26" font-style="italic" fill="#B6C6D5">Put the far row of three in place first.</text>
+</g></svg>

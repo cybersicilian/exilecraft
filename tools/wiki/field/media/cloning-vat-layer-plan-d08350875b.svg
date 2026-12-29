@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="82 248 1744 399" width="1744" height="399" role="img" aria-labelledby="map desc">
+<title id="map">Cloning Vat • Layer Plan</title>
+<desc id="desc">Top views, with the door at the bottom. Build a layer at a time from left to right. 1 / FLOOR F F F R · O F D F ← Front 2 / WINDOW G G G G · G G D G ← Front 3 / ROOF F F F F L F F P F ← Front</desc>
+<rect x="82" y="248" width="1744" height="399" fill="#101721"/>
+<g font-family="Arial,Helvetica,sans-serif">
+<text x="98" y="292.3" font-size="30" font-weight="bold" fill="#F0C486">1   /   FLOOR</text>
+<rect x="98" y="326" width="98" height="98" rx="2" fill="#344659"/>
+<text x="135" y="387.8" font-size="38" font-weight="bold" fill="#EDF1F7">F</text>
+<rect x="201" y="326" width="98" height="98" rx="2" fill="#344659"/>
+<text x="238" y="387.8" font-size="38" font-weight="bold" fill="#EDF1F7">F</text>
+<rect x="304" y="326" width="98" height="98" rx="2" fill="#344659"/>
+<text x="341" y="387.8" font-size="38" font-weight="bold" fill="#EDF1F7">F</text>
+<rect x="98" y="429" width="98" height="98" rx="2" fill="#F0C486"/>
+<text x="133" y="490.8" font-size="38" font-weight="bold" fill="#11161F">R</text>
+<rect x="201" y="429" width="98" height="98" rx="2" fill="#344659"/>
+<text x="244" y="490.8" font-size="38" font-weight="bold" fill="#EDF1F7">·</text>
+<rect x="304" y="429" width="98" height="98" rx="2" fill="#F0C486"/>
+<text x="338" y="490.8" font-size="38" font-weight="bold" fill="#11161F">O</text>
+<rect x="98" y="532" width="98" height="98" rx="2" fill="#344659"/>
+<text x="135" y="593.8" font-size="38" font-weight="bold" fill="#EDF1F7">F</text>
+<rect x="201" y="532" width="98" height="98" rx="2" fill="#F0C486"/>
+<text x="236" y="593.8" font-size="38" font-weight="bold" fill="#11161F">D</text>
+<rect x="304" y="532" width="98" height="98" rx="2" fill="#344659"/>
+<text x="341" y="593.8" font-size="38" font-weight="bold" fill="#EDF1F7">F</text>
+<text x="415" y="583.4" font-size="28" font-weight="bold" fill="#80D7DE">←  Front</text>
+<text x="703" y="292.3" font-size="30" font-weight="bold" fill="#F0C486">2   /   WINDOW</text>
+<rect x="703" y="326" width="98" height="98" rx="2" fill="#EDF1F7"/>
+<text x="737" y="387.8" font-size="38" font-weight="bold" fill="#11161F">G</text>
+<rect x="806" y="326" width="98" height="98" rx="2" fill="#EDF1F7"/>
+<text x="840" y="387.8" font-size="38" font-weight="bold" fill="#11161F">G</text>
+<rect x="909" y="326" width="98" height="98" rx="2" fill="#EDF1F7"/>
+<text x="943" y="387.8" font-size="38" font-weight="bold" fill="#11161F">G</text>
+<rect x="703" y="429" width="98" height="98" rx="2" fill="#EDF1F7"/>
+<text x="737" y="490.8" font-size="38" font-weight="bold" fill="#11161F">G</text>
+<rect x="806" y="429" width="98" height="98" rx="2" fill="#344659"/>
+<text x="849" y="490.8" font-size="38" font-weight="bold" fill="#EDF1F7">·</text>
+<rect x="909" y="429" width="98" height="98" rx="2" fill="#EDF1F7"/>
+<text x="943" y="490.8" font-size="38" font-weight="bold" fill="#11161F">G</text>
+<rect x="703" y="532" width="98" height="98" rx="2" fill="#EDF1F7"/>
+<text x="737" y="593.8" font-size="38" font-weight="bold" fill="#11161F">G</text>
+<rect x="806" y="532" width="98" height="98" rx="2" fill="#F0C486"/>
+<text x="841" y="593.8" font-size="38" font-weight="bold" fill="#11161F">D</text>
+<rect x="909" y="532" width="98" height="98" rx="2" fill="#EDF1F7"/>
+<text x="943" y="593.8" font-size="38" font-weight="bold" fill="#11161F">G</text>
+<text x="1020" y="583.4" font-size="28" font-weight="bold" fill="#80D7DE">←  Front</text>
+<text x="1308" y="292.3" font-size="30" font-weight="bold" fill="#F0C486">3   /   ROOF</text>
+<rect x="1308" y="326" width="98" height="98" rx="2" fill="#344659"/>
+<text x="1345" y="387.8" font-size="38" font-weight="bold" fill="#EDF1F7">F</text>
+<rect x="1411" y="326" width="98" height="98" rx="2" fill="#344659"/>
+<text x="1448" y="387.8" font-size="38" font-weight="bold" fill="#EDF1F7">F</text>
+<rect x="1514" y="326" width="98" height="98" rx="2" fill="#344659"/>
+<text x="1551" y="387.8" font-size="38" font-weight="bold" fill="#EDF1F7">F</text>
+<rect x="1308" y="429" width="98" height="98" rx="2" fill="#344659"/>
+<text x="1345" y="490.8" font-size="38" font-weight="bold" fill="#EDF1F7">F</text>
+<rect x="1411" y="429" width="98" height="98" rx="2" fill="#F0C486"/>
+<text x="1448" y="490.8" font-size="38" font-weight="bold" fill="#11161F">L</text>
+<rect x="1514" y="429" width="98" height="98" rx="2" fill="#344659"/>
+<text x="1551" y="490.8" font-size="38" font-weight="bold" fill="#EDF1F7">F</text>
+<rect x="1308" y="532" width="98" height="98" rx="2" fill="#344659"/>
+<text x="1345" y="593.8" font-size="38" font-weight="bold" fill="#EDF1F7">F</text>
+<rect x="1411" y="532" width="98" height="98" rx="2" fill="#F0C486"/>
+<text x="1447" y="593.8" font-size="38" font-weight="bold" fill="#11161F">P</text>
+<rect x="1514" y="532" width="98" height="98" rx="2" fill="#344659"/>
+<text x="1551" y="593.8" font-size="38" font-weight="bold" fill="#EDF1F7">F</text>
+<text x="1625" y="583.4" font-size="28" font-weight="bold" fill="#80D7DE">←  Front</text>
+</g></svg>

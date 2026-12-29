@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="44 253 1834 626" width="1834" height="626" role="img" aria-labelledby="map desc">
+<title id="map">Hand Tool Rhythms</title>
+<desc id="desc">TOOL · START · WAIT IN TICKS · FEEL / 20 TICKS PER SECOND · Hammer · Strike or tap · Two taps, wind up, strike. · Crank · Quern or crank · Speed up each time. · Saw · Saw, cut, pull or file · Long push, short return. · Stir · Stir or knead · Two long, then short. · Bellows · Pump · Long, then two short. · Even · Rock a box · Keep the gaps even.</desc>
+<rect x="44" y="253" width="1834" height="626" fill="#101721"/>
+<g font-family="Arial,Helvetica,sans-serif">
+<text x="61" y="292.6" font-size="25" font-weight="bold" fill="#B6C6D5">TOOL</text>
+<text x="483" y="292.6" font-size="25" font-weight="bold" fill="#B6C6D5">START</text>
+<text x="811" y="292.6" font-size="25" font-weight="bold" fill="#B6C6D5">WAIT IN TICKS</text>
+<text x="1346" y="292.6" font-size="25" font-weight="bold" fill="#B6C6D5">FEEL    /    20 TICKS PER SECOND</text>
+<text x="60" y="363.1" font-size="34" font-weight="bold" fill="#F0C486">Hammer</text>
+<text x="61" y="395.5" font-size="26" fill="#B6C6D5">Strike or tap</text>
+<ellipse cx="528" cy="362" rx="12" ry="12" fill="#EDF1F7"/>
+<rect x="544" y="362" width="48" height="2" rx="2" fill="#344659"/>
+<text x="604" y="371.2" font-size="31" font-weight="bold" fill="#EDF1F7">12</text>
+<rect x="650" y="362" width="48" height="2" rx="2" fill="#344659"/>
+<ellipse cx="714" cy="362" rx="16" ry="16" fill="#F0C486"/>
+<rect x="730" y="362" width="48" height="2" rx="2" fill="#344659"/>
+<text x="790" y="371.2" font-size="31" font-weight="bold" fill="#EDF1F7">12</text>
+<rect x="836" y="362" width="48" height="2" rx="2" fill="#344659"/>
+<ellipse cx="900" cy="362" rx="16" ry="16" fill="#F0C486"/>
+<rect x="916" y="362" width="79" height="2" rx="2" fill="#344659"/>
+<text x="1007" y="371.2" font-size="31" font-weight="bold" fill="#EDF1F7">16</text>
+<rect x="1053" y="362" width="79" height="2" rx="2" fill="#344659"/>
+<ellipse cx="1148" cy="362" rx="16" ry="16" fill="#F0C486"/>
+<rect x="1164" y="362" width="17" height="2" rx="2" fill="#344659"/>
+<text x="1201" y="371.2" font-size="31" font-weight="bold" fill="#EDF1F7">8</text>
+<rect x="1239" y="362" width="17" height="2" rx="2" fill="#344659"/>
+<ellipse cx="1272" cy="362" rx="16" ry="16" fill="#F0C486"/>
+<text x="1344" y="369.2" font-size="31" fill="#EDF1F7">Two taps, wind up, strike.</text>
+<text x="60" y="455.1" font-size="34" font-weight="bold" fill="#F0C486">Crank</text>
+<text x="61" y="487.5" font-size="26" fill="#B6C6D5">Quern or crank</text>
+<ellipse cx="528" cy="454" rx="12" ry="12" fill="#EDF1F7"/>
+<rect x="544" y="454" width="79" height="2" rx="2" fill="#344659"/>
+<text x="635" y="463.2" font-size="31" font-weight="bold" fill="#EDF1F7">16</text>
+<rect x="681" y="454" width="79" height="2" rx="2" fill="#344659"/>
+<ellipse cx="776" cy="454" rx="16" ry="16" fill="#F0C486"/>
+<rect x="792" y="454" width="56" height="2" rx="2" fill="#344659"/>
+<text x="860" y="463.2" font-size="31" font-weight="bold" fill="#EDF1F7">13</text>
+<rect x="906" y="454" width="56" height="2" rx="2" fill="#344659"/>
+<ellipse cx="978" cy="454" rx="16" ry="16" fill="#F0C486"/>
+<rect x="994" y="454" width="40" height="2" rx="2" fill="#344659"/>
+<text x="1046" y="463.2" font-size="31" font-weight="bold" fill="#EDF1F7">11</text>
+<rect x="1092" y="454" width="40" height="2" rx="2" fill="#344659"/>
+<ellipse cx="1148" cy="454" rx="16" ry="16" fill="#F0C486"/>
+<rect x="1164" y="454" width="17" height="2" rx="2" fill="#344659"/>
+<text x="1201" y="463.2" font-size="31" font-weight="bold" fill="#EDF1F7">8</text>
+<rect x="1239" y="454" width="17" height="2" rx="2" fill="#344659"/>
+<ellipse cx="1272" cy="454" rx="16" ry="16" fill="#F0C486"/>
+<text x="1344" y="461.2" font-size="31" fill="#EDF1F7">Speed up each time.</text>
+<text x="60" y="547.1" font-size="34" font-weight="bold" fill="#F0C486">Saw</text>
+<text x="61" y="579.5" font-size="26" fill="#B6C6D5">Saw, cut, pull or file</text>
+<ellipse cx="528" cy="546" rx="12" ry="12" fill="#EDF1F7"/>
+<rect x="544" y="546" width="79" height="2" rx="2" fill="#344659"/>
+<text x="635" y="555.2" font-size="31" font-weight="bold" fill="#EDF1F7">16</text>
+<rect x="681" y="546" width="79" height="2" rx="2" fill="#344659"/>
+<ellipse cx="776" cy="546" rx="16" ry="16" fill="#F0C486"/>
+<rect x="792" y="546" width="17" height="2" rx="2" fill="#344659"/>
+<text x="829" y="555.2" font-size="31" font-weight="bold" fill="#EDF1F7">8</text>
+<rect x="867" y="546" width="17" height="2" rx="2" fill="#344659"/>
+<ellipse cx="900" cy="546" rx="16" ry="16" fill="#F0C486"/>
+<rect x="916" y="546" width="79" height="2" rx="2" fill="#344659"/>
+<text x="1007" y="555.2" font-size="31" font-weight="bold" fill="#EDF1F7">16</text>
+<rect x="1053" y="546" width="79" height="2" rx="2" fill="#344659"/>
+<ellipse cx="1148" cy="546" rx="16" ry="16" fill="#F0C486"/>
+<rect x="1164" y="546" width="17" height="2" rx="2" fill="#344659"/>
+<text x="1201" y="555.2" font-size="31" font-weight="bold" fill="#EDF1F7">8</text>
+<rect x="1239" y="546" width="17" height="2" rx="2" fill="#344659"/>
+<ellipse cx="1272" cy="546" rx="16" ry="16" fill="#F0C486"/>
+<text x="1344" y="553.2" font-size="31" fill="#EDF1F7">Long push, short return.</text>
+<text x="60" y="639.1" font-size="34" font-weight="bold" fill="#F0C486">Stir</text>
+<text x="61" y="671.5" font-size="26" fill="#B6C6D5">Stir or knead</text>
+<ellipse cx="528" cy="638" rx="12" ry="12" fill="#EDF1F7"/>
+<rect x="544" y="638" width="64" height="2" rx="2" fill="#344659"/>
+<text x="619" y="647.2" font-size="31" font-weight="bold" fill="#EDF1F7">14</text>
+<rect x="666" y="638" width="64" height="2" rx="2" fill="#344659"/>
+<ellipse cx="745" cy="638" rx="16" ry="16" fill="#F0C486"/>
+<rect x="761" y="638" width="64" height="2" rx="2" fill="#344659"/>
+<text x="836" y="647.2" font-size="31" font-weight="bold" fill="#EDF1F7">14</text>
+<rect x="882" y="638" width="64" height="2" rx="2" fill="#344659"/>
+<ellipse cx="962" cy="638" rx="16" ry="16" fill="#F0C486"/>
+<rect x="978" y="638" width="17" height="2" rx="2" fill="#344659"/>
+<text x="1015" y="647.2" font-size="31" font-weight="bold" fill="#EDF1F7">8</text>
+<rect x="1053" y="638" width="17" height="2" rx="2" fill="#344659"/>
+<ellipse cx="1086" cy="638" rx="16" ry="16" fill="#F0C486"/>
+<text x="1344" y="645.2" font-size="31" fill="#EDF1F7">Two long, then short.</text>
+<text x="60" y="731.1" font-size="34" font-weight="bold" fill="#F0C486">Bellows</text>
+<text x="61" y="763.5" font-size="26" fill="#B6C6D5">Pump</text>
+<ellipse cx="528" cy="730" rx="12" ry="12" fill="#EDF1F7"/>
+<rect x="544" y="730" width="94" height="2" rx="2" fill="#344659"/>
+<text x="650" y="739.2" font-size="31" font-weight="bold" fill="#EDF1F7">18</text>
+<rect x="696" y="730" width="94" height="2" rx="2" fill="#344659"/>
+<ellipse cx="807" cy="730" rx="16" ry="16" fill="#F0C486"/>
+<rect x="823" y="730" width="25" height="2" rx="2" fill="#344659"/>
+<text x="868" y="739.2" font-size="31" font-weight="bold" fill="#EDF1F7">9</text>
+<rect x="906" y="730" width="25" height="2" rx="2" fill="#344659"/>
+<ellipse cx="946" cy="730" rx="16" ry="16" fill="#F0C486"/>
+<rect x="962" y="730" width="25" height="2" rx="2" fill="#344659"/>
+<text x="1008" y="739.2" font-size="31" font-weight="bold" fill="#EDF1F7">9</text>
+<rect x="1045" y="730" width="25" height="2" rx="2" fill="#344659"/>
+<ellipse cx="1086" cy="730" rx="16" ry="16" fill="#F0C486"/>
+<text x="1344" y="737.2" font-size="31" fill="#EDF1F7">Long, then two short.</text>
+<text x="60" y="823.1" font-size="34" font-weight="bold" fill="#F0C486">Even</text>
+<text x="61" y="855.5" font-size="26" fill="#B6C6D5">Rock a box</text>
+<ellipse cx="528" cy="822" rx="12" ry="12" fill="#EDF1F7"/>
+<rect x="544" y="822" width="48" height="2" rx="2" fill="#344659"/>
+<text x="604" y="831.2" font-size="31" font-weight="bold" fill="#EDF1F7">12</text>
+<rect x="650" y="822" width="48" height="2" rx="2" fill="#344659"/>
+<ellipse cx="714" cy="822" rx="16" ry="16" fill="#F0C486"/>
+<rect x="730" y="822" width="48" height="2" rx="2" fill="#344659"/>
+<text x="790" y="831.2" font-size="31" font-weight="bold" fill="#EDF1F7">12</text>
+<rect x="836" y="822" width="48" height="2" rx="2" fill="#344659"/>
+<ellipse cx="900" cy="822" rx="16" ry="16" fill="#F0C486"/>
+<rect x="916" y="822" width="48" height="2" rx="2" fill="#344659"/>
+<text x="976" y="831.2" font-size="31" font-weight="bold" fill="#EDF1F7">12</text>
+<rect x="1022" y="822" width="48" height="2" rx="2" fill="#344659"/>
+<ellipse cx="1086" cy="822" rx="16" ry="16" fill="#F0C486"/>
+<rect x="1102" y="822" width="48" height="2" rx="2" fill="#344659"/>
+<text x="1162" y="831.2" font-size="31" font-weight="bold" fill="#EDF1F7">12</text>
+<rect x="1208" y="822" width="48" height="2" rx="2" fill="#344659"/>
+<ellipse cx="1272" cy="822" rx="16" ry="16" fill="#F0C486"/>
+<text x="1344" y="829.2" font-size="31" fill="#EDF1F7">Keep the gaps even.</text>
+</g></svg>

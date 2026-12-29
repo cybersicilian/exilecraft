@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="104 259 1764 385" width="1764" height="385" role="img" aria-labelledby="map desc">
+<title id="map">Bloomery • Shaft Section</title>
+<desc id="desc">The three rings stack directly above the hearth. These views look down, with the front at the bottom. Base H Lowest ring B B B P Middle ring Top ring R R R R</desc>
+<rect x="104" y="259" width="1764" height="385" fill="#101721"/>
+<g font-family="Arial,Helvetica,sans-serif">
+<text x="120" y="305.2" font-size="32" font-weight="bold" fill="#F0C486">Base</text>
+<rect x="216" y="440" width="91" height="91" rx="2" fill="#F0C486"/>
+<text x="248" y="498.8" font-size="38" font-weight="bold" fill="#11161F">H</text>
+<text x="580" y="305.2" font-size="32" font-weight="bold" fill="#F0C486">Lowest ring</text>
+<rect x="676" y="344" width="91" height="91" rx="2" fill="#EDF1F7"/>
+<text x="708" y="402.8" font-size="38" font-weight="bold" fill="#11161F">B</text>
+<rect x="580" y="440" width="91" height="91" rx="2" fill="#EDF1F7"/>
+<text x="612" y="498.8" font-size="38" font-weight="bold" fill="#11161F">B</text>
+<rect x="676" y="440" width="91" height="91" rx="2" fill="#101721"/>
+<rect x="772" y="440" width="91" height="91" rx="2" fill="#EDF1F7"/>
+<text x="804" y="498.8" font-size="38" font-weight="bold" fill="#11161F">B</text>
+<rect x="676" y="536" width="91" height="91" rx="2" fill="#344659"/>
+<text x="709" y="594.8" font-size="38" font-weight="bold" fill="#EDF1F7">P</text>
+<text x="1040" y="305.2" font-size="32" font-weight="bold" fill="#F0C486">Middle ring</text>
+<rect x="1136" y="344" width="91" height="91" rx="2" fill="#344659"/>
+<rect x="1040" y="440" width="91" height="91" rx="2" fill="#344659"/>
+<rect x="1136" y="440" width="91" height="91" rx="2" fill="#101721"/>
+<rect x="1232" y="440" width="91" height="91" rx="2" fill="#344659"/>
+<rect x="1136" y="536" width="91" height="91" rx="2" fill="#344659"/>
+<text x="1500" y="305.2" font-size="32" font-weight="bold" fill="#F0C486">Top ring</text>
+<rect x="1596" y="344" width="91" height="91" rx="2" fill="#F0C486"/>
+<text x="1628" y="402.8" font-size="38" font-weight="bold" fill="#11161F">R</text>
+<rect x="1500" y="440" width="91" height="91" rx="2" fill="#F0C486"/>
+<text x="1532" y="498.8" font-size="38" font-weight="bold" fill="#11161F">R</text>
+<rect x="1596" y="440" width="91" height="91" rx="2" fill="#101721"/>
+<rect x="1692" y="440" width="91" height="91" rx="2" fill="#F0C486"/>
+<text x="1724" y="498.8" font-size="38" font-weight="bold" fill="#11161F">R</text>
+<rect x="1596" y="536" width="91" height="91" rx="2" fill="#F0C486"/>
+<text x="1628" y="594.8" font-size="38" font-weight="bold" fill="#11161F">R</text>
+</g></svg>

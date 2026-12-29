@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="42 154 876 556" width="876" height="556" role="img" aria-labelledby="map desc">
+<title id="map">Craft a Prism and Window • Layout</title>
+<desc id="desc">SAMPLE PRISM · Silver Plate · Brass Wire · Amethyst Block · Lead Glass · CATALYST WINDOW · Nether Quartz · Lead Wire · Glass · Steel Gear</desc>
+<rect x="42" y="154" width="876" height="556" fill="#101721"/>
+<g font-family="Arial,Helvetica,sans-serif">
+<text x="58" y="193.6" font-size="25" font-weight="bold" fill="#F0C486">SAMPLE PRISM</text>
+<rect x="342" y="213" width="274" height="56" rx="2" fill="#344659"/>
+<text x="409" y="249.5" font-size="26" font-weight="bold" fill="#EDF1F7">Silver Plate</text>
+<rect x="58" y="279" width="274" height="56" rx="2" fill="#344659"/>
+<text x="127" y="315.5" font-size="26" font-weight="bold" fill="#EDF1F7">Brass Wire</text>
+<rect x="342" y="279" width="274" height="56" rx="2" fill="#F0C486"/>
+<text x="381" y="315.5" font-size="26" font-weight="bold" fill="#11161F">Amethyst Block</text>
+<rect x="626" y="279" width="274" height="56" rx="2" fill="#344659"/>
+<text x="695" y="315.5" font-size="26" font-weight="bold" fill="#EDF1F7">Brass Wire</text>
+<rect x="342" y="344" width="274" height="56" rx="2" fill="#344659"/>
+<text x="410" y="381.5" font-size="26" font-weight="bold" fill="#EDF1F7">Lead Glass</text>
+<text x="58" y="469.6" font-size="25" font-weight="bold" fill="#F0C486">CATALYST WINDOW</text>
+<rect x="58" y="490" width="274" height="61" rx="2" fill="#344659"/>
+<text x="99" y="530.3" font-size="29" font-weight="bold" fill="#EDF1F7">Nether Quartz</text>
+<rect x="342" y="490" width="274" height="61" rx="2" fill="#344659"/>
+<text x="410" y="530.3" font-size="29" font-weight="bold" fill="#EDF1F7">Lead Wire</text>
+<rect x="626" y="490" width="274" height="61" rx="2" fill="#344659"/>
+<text x="667" y="530.3" font-size="29" font-weight="bold" fill="#EDF1F7">Nether Quartz</text>
+<rect x="58" y="561" width="274" height="61" rx="2" fill="#344659"/>
+<text x="126" y="601.3" font-size="29" font-weight="bold" fill="#EDF1F7">Lead Wire</text>
+<rect x="342" y="561" width="274" height="61" rx="2" fill="#F0C486"/>
+<text x="440" y="601.3" font-size="29" font-weight="bold" fill="#11161F">Glass</text>
+<rect x="626" y="561" width="274" height="61" rx="2" fill="#344659"/>
+<text x="694" y="601.3" font-size="29" font-weight="bold" fill="#EDF1F7">Lead Wire</text>
+<rect x="342" y="632" width="274" height="61" rx="2" fill="#344659"/>
+<text x="407" y="672.3" font-size="29" font-weight="bold" fill="#EDF1F7">Steel Gear</text>
+</g></svg>

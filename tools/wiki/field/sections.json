@@ -1,0 +1,22 @@
+[
+ {"slug":"camp","title":"First Tools and Fire","blurb":"Make a blade, light a fire and turn raw clay into a vessel.","feature":"G027"},
+ {"slug":"kitchen","title":"Cooking and Brewing","blurb":"Prepare a meal, watch the heat and time your pour.","feature":"G010"},
+ {"slug":"workshop","title":"Wood, Stone and Cloth","blurb":"Choose a cutting pattern, join a frame or follow a thread from fibre to cloth.","feature":"G025"},
+ {"slug":"forge","title":"Kilns and Metalwork","blurb":"Follow a charge from the furnace to the anvil, then fit and finish your tools.","feature":"G053"},
+ {"slug":"farm","title":"Crops and Livestock","blurb":"Place irrigation, breed seed, shelter animals and read the soil.","feature":"G213"},
+ {"slug":"wild","title":"Wildlife and Water","blurb":"Set a trap, tend a fish pen or bring a specimen home.","feature":"G231"},
+ {"slug":"shelter","title":"Survival and Exploration","blurb":"Read a map, stay warm, tend injuries and make a safe way underground.","feature":"G263"},
+ {"slug":"storage","title":"Storage and Transport","blurb":"Organize stock, send a load and follow it to its destination.","feature":"G082"},
+ {"slug":"town","title":"Town and Defence","blurb":"Set up public services, command guards and protect doors and stores.","feature":"G110"},
+ {"slug":"people","title":"Trade, Law and Houses","blurb":"Learn the local customs, trade at a fair price and build a household.","feature":"G091"},
+ {"slug":"lab","title":"Alchemy and Research","blurb":"Read a flame, guide a mixture and supply the research line.","feature":"G077"},
+ {"slug":"energy","title":"Power and Industry","blurb":"Connect machines, move energy and manage the waste from a running plant.","feature":"G065"},
+ {"slug":"journeys","title":"Gates and Encounters","blurb":"Open sealed routes, cross the Reaches and prepare for an encounter.","feature":"U011"},
+ {"slug":"relics","title":"Crystals and Relics","blurb":"Cut a gem, focus a lens and use the energy of a fallen star.","feature":"G225"},
+ {"slug":"blueprints","title":"Blueprints","blurb":"Pin a plan, lay out a design and direct a building crew.","feature":"E013"},
+ {"slug":"machines","title":"Hand Machines","blurb":"Read from the front edge, build each layer and strike the controller.","feature":"E037"},
+ {"slug":"fittings","title":"Fittings and Services","blurb":"Fit an outlet, route materials or change how a machine responds.","feature":"E022"},
+ {"slug":"plant","title":"Catalytic Plant","blurb":"Build the plant, balance its supplies and run a batch from a reusable sample.","feature":"E133"},
+ {"slug":"cairn","title":"Ritual Cairn","blurb":"Prepare the altar, fill a cup and add the fittings each tier supports.","feature":"E156"},
+ {"slug":"rites","title":"Seals and Rites","blurb":"Match the six wells, check your offerings and hold the channel.","feature":"E168"}
+]

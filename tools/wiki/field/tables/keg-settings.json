@@ -1,0 +1,10 @@
+{
+ "title": "Keg Settings",
+ "section": "Measurements",
+ "edition": "BC27",
+ "slug": "field-log-keg-settings",
+ "intro": "",
+ "guide": 0,
+ "head": ["Walkthrough","Recipe wants","Cold","Chilly","Neutral","Warm","Hot","Example"],
+ "rows": [["G013","Cold","✓","×","×","×","×","Temperature gate only."],["G013","Chilly","✓","✓","×","×","×","Temperature gate only."],["G013","Neutral","×","✓","✓","✓","×","Beer from water. Each allowed position takes 9,600 ticks."],["G013","Warm","×","×","×","✓","✓","Temperature gate only."],["G013","Hot","×","×","×","×","✓","Temperature gate only."]]
+}

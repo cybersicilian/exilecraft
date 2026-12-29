@@ -1,0 +1,10 @@
+{
+ "title": "Field Treatments",
+ "section": "Measurements",
+ "edition": "BC27",
+ "slug": "field-log-field-treatments",
+ "intro": "",
+ "guide": 0,
+ "head": ["Walkthrough","Check","Observation","Count","Inputs in group"],
+ "rows": [["G213","Pot charge","pass",60,60],["G213","Pot moisture at 0","0 wet",200,200],["G213","Pot moisture at 1","0 wet",198,200],["G213","Pot moisture at 1","8 wet",2,200],["G213","Pot moisture at 1000","0 wet",198,200],["G213","Pot moisture at 1000","8 wet",2,200],["G213","Pot reach","in",8,146],["G213","Pot reach","out",138,146],["G215","Drip charge","FAIL",24,60],["G215","Drip charge","SUCCESS",16,60],["G215","Drip charge","pass",20,60],["G215","Drip feed bone","Full dose on partial water draw",2,144],["G215","Drip feed bone","spent one",126,144],["G215","Drip feed bone","water only",16,144],["G215","Drip feed night","Full dose on partial water draw",2,144],["G215","Drip feed night","spent one",126,144],["G215","Drip feed night","water only",16,144],["G215","Drip moisture at 0","0 wet",200,200],["G215","Drip moisture at 1","0 wet",198,200],["G215","Drip moisture at 1","8 wet",2,200],["G215","Drip moisture at 1000","0 wet",198,200],["G215","Drip moisture at 1000","8 wet",2,200],["G215","Drip reach","in",8,146],["G215","Drip reach","out",138,146],["G216","Night Soil growth accepted","ask",50,404],["G216","Night Soil growth accepted","no claim",303,404],["G216","Night Soil growth accepted","no growth call",51,404],["G216","Night Soil growth refused","ask",50,404],["G216","Night Soil growth refused","no claim",303,404],["G216","Night Soil growth refused","no growth call",51,404]]
+}

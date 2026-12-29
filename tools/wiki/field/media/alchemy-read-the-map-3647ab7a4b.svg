@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="46 253 1835 447" width="1835" height="447" role="img" aria-labelledby="map desc">
+<title id="map">Alchemy • Read the Map</title>
+<desc id="desc">Use the shape of the path to choose the next tool. These arrows show movement on a sample map. Follow the path ↗ Pull inward ← Turn around the centre ←</desc>
+<rect x="46" y="253" width="1835" height="447" fill="#101721"/>
+<defs>
+<symbol id="ic302197e81" viewBox="0 0 100 100"><image width="100" height="100" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAz0lEQVR4nGNgIBHoKYj9B2EYn4mBDDC7IxFsEMka9RTE/m/sSwC7gGQD9BTE/k8r9v5Psc0MaICJWENOnrlFssVgALK1KsoKp9MZsQkiKzZQFmW4cPc1w6UHr7CqZcGm2cdKhcHcRA3sbBlJQbABuAATNs0gTTA/S0uL4tSMYoCegtj/5jwvuKYnLz/CXYEPMCJrBimGaYLRW47dwel/FBecRNIEAk+fvgbzCQG4AciaQewnz98z1E7ahtd2DBcgG0TI6ShhAALoCYUYzSB1AItHbKwLxrUUAAAAAElFTkSuQmCC"/></symbol>
+<symbol id="i16eb833bc2" viewBox="0 0 100 100"><image width="100" height="100" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAzElEQVR4nGNkIBHoKYj9h7EvPXjFyESq5uY8L4aMYFO4GBMDvYCegtj/acXe/0E0sjdI1kycDhI0MxHSDAowaWlRfMpwa97Yl/C/KsoKr9NZkDUgS/hYqYDpLcfugOMblwGMMM2zOxLBAi+evWSQkBIH07WTtuHVDHaBHlRzasV8BnIAEy4JUIojBrCAiLOnrzDAvAACIOcTC8AGPHn+nuHJpsNgAX8/W4Ypi/YTbQA8EEGh/uTlR4YLd1/DJQkFINwAmCHIEsRoBqkDAIq5WI+vBiLqAAAAAElFTkSuQmCC"/></symbol>
+<symbol id="ic78d6ea750" viewBox="0 0 100 100"><image width="100" height="100" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA2UlEQVR4nGNgGNQgOy3hPwiTrfn714//Xzy9T7oh2UiaYRiXIYzoGkF0bX09mM8vIASmb9+8CqZnzpgFpqfOWgDXx4RuYnpGGlgjCH/88A6MYQBmMIYLsqE29/RPRJGEaYYZ9urlc7hLYK5gQTYdpgGkUExcEsMLIDGQHNQl/0GGsIBsBzkbGcAUwmxGB6dPHoMbwoSsAWY7zAUgm0FsVXVtuBqQ803NrRiaGxvB3mCB+gUe+iCF6ADmfyS/g50PD0QGpIDEB0AWgGwGAYxARI5bPIC8ZE1TAAAI9JdfwzVwqwAAAABJRU5ErkJggg=="/></symbol>
+</defs>
+<g font-family="Arial,Helvetica,sans-serif">
+<use x="62" y="269" width="70" height="70" href="#ic302197e81"/>
+<text x="163" y="311.1" font-size="34" font-weight="bold" fill="#F0C486">Follow the path</text>
+<ellipse cx="313" cy="525" rx="158" ry="158" fill="#344659"/>
+<ellipse cx="313" cy="525" rx="149" ry="149" fill="#101721"/>
+<ellipse cx="313" cy="525" rx="12" ry="12" fill="#EDF1F7"/>
+<ellipse cx="241.5" cy="498.5" rx="5.5" ry="5.5" fill="#F0C486"/>
+<ellipse cx="260.5" cy="491.5" rx="5.5" ry="5.5" fill="#F0C486"/>
+<ellipse cx="279.5" cy="484.5" rx="5.5" ry="5.5" fill="#F0C486"/>
+<ellipse cx="298.5" cy="477.5" rx="5.5" ry="5.5" fill="#F0C486"/>
+<ellipse cx="317.5" cy="470.5" rx="5.5" ry="5.5" fill="#F0C486"/>
+<ellipse cx="336.5" cy="463.5" rx="5.5" ry="5.5" fill="#F0C486"/>
+<ellipse cx="355.5" cy="456.5" rx="5.5" ry="5.5" fill="#F0C486"/>
+<ellipse cx="374.5" cy="449.5" rx="5.5" ry="5.5" fill="#F0C486"/>
+<ellipse cx="230.5" cy="498.5" rx="16.5" ry="16.5" fill="#F0C486"/>
+<text x="368" y="447.1" font-size="68" font-weight="bold" fill="#80D7DE">↗</text>
+<use x="674" y="269" width="70" height="70" href="#i16eb833bc2"/>
+<text x="775" y="311.1" font-size="34" font-weight="bold" fill="#F0C486">Pull inward</text>
+<ellipse cx="925" cy="525" rx="158" ry="158" fill="#344659"/>
+<ellipse cx="925" cy="525" rx="149" ry="149" fill="#101721"/>
+<ellipse cx="925" cy="525" rx="12" ry="12" fill="#EDF1F7"/>
+<ellipse cx="1017" cy="526" rx="17" ry="17" fill="#F0C486"/>
+<text x="936" y="540.8" font-size="56" font-weight="bold" fill="#80D7DE">←</text>
+<use x="1286" y="269" width="70" height="70" href="#ic78d6ea750"/>
+<text x="1387" y="311.1" font-size="34" font-weight="bold" fill="#F0C486">Turn around the centre</text>
+<ellipse cx="1537" cy="525" rx="158" ry="158" fill="#344659"/>
+<ellipse cx="1537" cy="525" rx="149" ry="149" fill="#101721"/>
+<ellipse cx="1537" cy="525" rx="12" ry="12" fill="#EDF1F7"/>
+<ellipse cx="1640" cy="525" rx="6" ry="6" fill="#F0C486"/>
+<ellipse cx="1638" cy="505" rx="6" ry="6" fill="#F0C486"/>
+<ellipse cx="1632" cy="486" rx="6" ry="6" fill="#F0C486"/>
+<ellipse cx="1623" cy="469" rx="6" ry="6" fill="#F0C486"/>
+<ellipse cx="1611" cy="453" rx="6" ry="6" fill="#F0C486"/>
+<ellipse cx="1596" cy="440" rx="6" ry="6" fill="#F0C486"/>
+<ellipse cx="1578" cy="431" rx="6" ry="6" fill="#F0C486"/>
+<ellipse cx="1559" cy="424" rx="6" ry="6" fill="#F0C486"/>
+<ellipse cx="1540" cy="422" rx="6" ry="6" fill="#F0C486"/>
+<ellipse cx="1520" cy="423" rx="6" ry="6" fill="#F0C486"/>
+<ellipse cx="1641" cy="526" rx="17" ry="17" fill="#F0C486"/>
+<text x="1458" y="444.6" font-size="60" font-weight="bold" fill="#80D7DE">←</text>
+</g></svg>

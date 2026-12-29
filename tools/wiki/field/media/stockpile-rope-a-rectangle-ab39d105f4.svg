@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="37 255 951 633" width="951" height="633" role="img" aria-labelledby="map desc">
+<title id="map">Stockpile • Rope a Rectangle</title>
+<desc id="desc">Set four posts on level ground. Trace A → B → C → D → A with cordage. A — — — — B │ │ │ │ │ │ D — — — — C 5 gaps / 2 cordage 5 gaps / 2 cordage 4 gaps 1 cord 4 gaps 1 cord</desc>
+<rect x="37" y="255" width="951" height="633" fill="#101721"/>
+<g font-family="Arial,Helvetica,sans-serif">
+<rect x="227" y="361" width="83" height="83" rx="2" fill="#F0C486"/>
+<text x="255" y="414.9" font-size="37" font-weight="bold" fill="#11161F">A</text>
+<rect x="316" y="361" width="83" height="83" rx="2" fill="#101721"/>
+<text x="339" y="414.9" font-size="37" font-weight="bold" fill="#EDF1F7">─</text>
+<rect x="405" y="361" width="83" height="83" rx="2" fill="#101721"/>
+<text x="428" y="414.9" font-size="37" font-weight="bold" fill="#EDF1F7">─</text>
+<rect x="494" y="361" width="83" height="83" rx="2" fill="#101721"/>
+<text x="517" y="414.9" font-size="37" font-weight="bold" fill="#EDF1F7">─</text>
+<rect x="583" y="361" width="83" height="83" rx="2" fill="#101721"/>
+<text x="606" y="414.9" font-size="37" font-weight="bold" fill="#EDF1F7">─</text>
+<rect x="672" y="361" width="83" height="83" rx="2" fill="#F0C486"/>
+<text x="700" y="414.9" font-size="37" font-weight="bold" fill="#11161F">B</text>
+<rect x="227" y="450" width="83" height="83" rx="2" fill="#101721"/>
+<text x="257" y="503.9" font-size="37" font-weight="bold" fill="#EDF1F7">│</text>
+<rect x="316" y="450" width="83" height="83" rx="2" fill="#344659"/>
+<rect x="405" y="450" width="83" height="83" rx="2" fill="#344659"/>
+<rect x="494" y="450" width="83" height="83" rx="2" fill="#344659"/>
+<rect x="583" y="450" width="83" height="83" rx="2" fill="#344659"/>
+<rect x="672" y="450" width="83" height="83" rx="2" fill="#101721"/>
+<text x="702" y="503.9" font-size="37" font-weight="bold" fill="#EDF1F7">│</text>
+<rect x="227" y="539" width="83" height="83" rx="2" fill="#101721"/>
+<text x="257" y="592.9" font-size="37" font-weight="bold" fill="#EDF1F7">│</text>
+<rect x="316" y="539" width="83" height="83" rx="2" fill="#344659"/>
+<rect x="405" y="539" width="83" height="83" rx="2" fill="#344659"/>
+<rect x="494" y="539" width="83" height="83" rx="2" fill="#344659"/>
+<rect x="583" y="539" width="83" height="83" rx="2" fill="#344659"/>
+<rect x="672" y="539" width="83" height="83" rx="2" fill="#101721"/>
+<text x="702" y="592.9" font-size="37" font-weight="bold" fill="#EDF1F7">│</text>
+<rect x="227" y="628" width="83" height="83" rx="2" fill="#101721"/>
+<text x="257" y="681.9" font-size="37" font-weight="bold" fill="#EDF1F7">│</text>
+<rect x="316" y="628" width="83" height="83" rx="2" fill="#344659"/>
+<rect x="405" y="628" width="83" height="83" rx="2" fill="#344659"/>
+<rect x="494" y="628" width="83" height="83" rx="2" fill="#344659"/>
+<rect x="583" y="628" width="83" height="83" rx="2" fill="#344659"/>
+<rect x="672" y="628" width="83" height="83" rx="2" fill="#101721"/>
+<text x="702" y="681.9" font-size="37" font-weight="bold" fill="#EDF1F7">│</text>
+<rect x="227" y="717" width="83" height="83" rx="2" fill="#F0C486"/>
+<text x="255" y="770.9" font-size="37" font-weight="bold" fill="#11161F">D</text>
+<rect x="316" y="717" width="83" height="83" rx="2" fill="#101721"/>
+<text x="339" y="770.9" font-size="37" font-weight="bold" fill="#EDF1F7">─</text>
+<rect x="405" y="717" width="83" height="83" rx="2" fill="#101721"/>
+<text x="428" y="770.9" font-size="37" font-weight="bold" fill="#EDF1F7">─</text>
+<rect x="494" y="717" width="83" height="83" rx="2" fill="#101721"/>
+<text x="517" y="770.9" font-size="37" font-weight="bold" fill="#EDF1F7">─</text>
+<rect x="583" y="717" width="83" height="83" rx="2" fill="#101721"/>
+<text x="606" y="770.9" font-size="37" font-weight="bold" fill="#EDF1F7">─</text>
+<rect x="672" y="717" width="83" height="83" rx="2" fill="#F0C486"/>
+<text x="700" y="770.9" font-size="37" font-weight="bold" fill="#11161F">C</text>
+<text x="327" y="300.2" font-size="31" font-weight="bold" fill="#80D7DE">5 gaps     /     2 cordage</text>
+<text x="327" y="863.2" font-size="31" font-weight="bold" fill="#80D7DE">5 gaps     /     2 cordage</text>
+<text x="53" y="549.3" font-size="30" font-weight="bold" fill="#80D7DE">4 gaps</text>
+<text x="53" y="608.3" font-size="30" font-weight="bold" fill="#EDF1F7">1 cord</text>
+<text x="790" y="549.3" font-size="30" font-weight="bold" fill="#80D7DE">4 gaps</text>
+<text x="790" y="608.3" font-size="30" font-weight="bold" fill="#EDF1F7">1 cord</text>
+</g></svg>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="42 154 876 542" width="876" height="542" role="img" aria-labelledby="map desc">
+<title id="map">Shorten a Channel with Glass Arms • Layout</title>
+<desc id="desc">SIDE ARM / SIX-BLOCK EXAMPLE · Centre · Edge · Glass · Jar · STORM SIGHT / NOMINAL TIMES · No link · 1 type · 2 types · 3 types · 3 s · 2.7 s · 2.4 s · 2.1 s</desc>
+<rect x="42" y="154" width="876" height="542" fill="#101721"/>
+<g font-family="Arial,Helvetica,sans-serif">
+<text x="58" y="193.6" font-size="25" font-weight="bold" fill="#F0C486">SIDE ARM    /    SIX-BLOCK EXAMPLE</text>
+<rect x="58" y="236" width="112" height="68" rx="2" fill="#344659"/>
+<text x="73" y="278.5" font-size="26" font-weight="bold" fill="#EDF1F7">Centre</text>
+<rect x="180" y="236" width="112" height="68" rx="2" fill="#344659"/>
+<text x="196" y="281.2" font-size="32" font-weight="bold" fill="#EDF1F7">Edge</text>
+<rect x="301" y="236" width="112" height="68" rx="2" fill="#344659"/>
+<text x="316" y="280.3" font-size="30" font-weight="bold" fill="#EDF1F7">Glass</text>
+<rect x="423" y="236" width="112" height="68" rx="2" fill="#344659"/>
+<text x="438" y="280.3" font-size="30" font-weight="bold" fill="#EDF1F7">Glass</text>
+<rect x="545" y="236" width="112" height="68" rx="2" fill="#344659"/>
+<text x="560" y="280.3" font-size="30" font-weight="bold" fill="#EDF1F7">Glass</text>
+<rect x="667" y="236" width="112" height="68" rx="2" fill="#344659"/>
+<text x="682" y="280.3" font-size="30" font-weight="bold" fill="#EDF1F7">Glass</text>
+<rect x="788" y="236" width="112" height="68" rx="2" fill="#F0C486"/>
+<text x="820" y="281.2" font-size="32" font-weight="bold" fill="#11161F">Jar</text>
+<rect x="58" y="314" width="112" height="68" rx="2" fill="#344659"/>
+<text x="105" y="359.2" font-size="32" font-weight="bold" fill="#EDF1F7">0</text>
+<rect x="180" y="314" width="112" height="68" rx="2" fill="#344659"/>
+<text x="227" y="359.2" font-size="32" font-weight="bold" fill="#EDF1F7">1</text>
+<rect x="301" y="314" width="112" height="68" rx="2" fill="#344659"/>
+<text x="348" y="359.2" font-size="32" font-weight="bold" fill="#EDF1F7">2</text>
+<rect x="423" y="314" width="112" height="68" rx="2" fill="#344659"/>
+<text x="470" y="359.2" font-size="32" font-weight="bold" fill="#EDF1F7">3</text>
+<rect x="545" y="314" width="112" height="68" rx="2" fill="#344659"/>
+<text x="592" y="359.2" font-size="32" font-weight="bold" fill="#EDF1F7">4</text>
+<rect x="667" y="314" width="112" height="68" rx="2" fill="#344659"/>
+<text x="714" y="359.2" font-size="32" font-weight="bold" fill="#EDF1F7">5</text>
+<rect x="788" y="314" width="112" height="68" rx="2" fill="#344659"/>
+<text x="835" y="359.2" font-size="32" font-weight="bold" fill="#EDF1F7">6</text>
+<text x="58" y="464.6" font-size="25" font-weight="bold" fill="#F0C486">STORM SIGHT    /    NOMINAL TIMES</text>
+<rect x="58" y="499" width="203" height="85" rx="2" fill="#344659"/>
+<text x="101" y="553" font-size="35" font-weight="bold" fill="#80D7DE">No link</text>
+<rect x="271" y="499" width="203" height="85" rx="2" fill="#344659"/>
+<text x="322" y="553" font-size="35" font-weight="bold" fill="#80D7DE">1 type</text>
+<rect x="484" y="499" width="203" height="85" rx="2" fill="#344659"/>
+<text x="525" y="553" font-size="35" font-weight="bold" fill="#80D7DE">2 types</text>
+<rect x="697" y="499" width="203" height="85" rx="2" fill="#344659"/>
+<text x="738" y="553" font-size="35" font-weight="bold" fill="#80D7DE">3 types</text>
+<rect x="58" y="594" width="203" height="85" rx="2" fill="#344659"/>
+<text x="135" y="649" font-size="35" font-weight="bold" fill="#EDF1F7">3 s</text>
+<rect x="271" y="594" width="203" height="85" rx="2" fill="#344659"/>
+<text x="334" y="649" font-size="35" font-weight="bold" fill="#EDF1F7">2.7 s</text>
+<rect x="484" y="594" width="203" height="85" rx="2" fill="#344659"/>
+<text x="547" y="649" font-size="35" font-weight="bold" fill="#EDF1F7">2.4 s</text>
+<rect x="697" y="594" width="203" height="85" rx="2" fill="#344659"/>
+<text x="760" y="649" font-size="35" font-weight="bold" fill="#EDF1F7">2.1 s</text>
+</g></svg>

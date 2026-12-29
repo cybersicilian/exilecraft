@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="48 253 1779 581" width="1779" height="581" role="img" aria-labelledby="map desc">
+<title id="map">The Great Dial • Hold or Release</title>
+<desc id="desc">Keep your aim on the centre. The marks show seconds at normal game speed. PRACTICE / LET GO AFTER THE FIRST CLICK 0 1 2 3 4 5 Release here. The hand unwinds and you keep the key. COMMIT / HOLD THROUGH THE LAST CLICK 0 1 2 3 4 5 Hold Use Key spent. Watch the shaft.</desc>
+<rect x="48" y="253" width="1779" height="581" fill="#101721"/>
+<g font-family="Arial,Helvetica,sans-serif">
+<text x="64" y="296.3" font-size="29" font-weight="bold" fill="#F0C486">PRACTICE    /    LET GO AFTER THE FIRST CLICK</text>
+<ellipse cx="193" cy="372" rx="24" ry="24" fill="#EDF1F7"/>
+<ellipse cx="193" cy="372" rx="13" ry="13" fill="#101721"/>
+<text x="181" y="449.1" font-size="34" font-weight="bold" fill="#EDF1F7">0</text>
+<ellipse cx="495" cy="372" rx="24" ry="24" fill="#F0C486"/>
+<ellipse cx="495" cy="372" rx="13" ry="13" fill="#101721"/>
+<text x="483" y="449.1" font-size="34" font-weight="bold" fill="#EDF1F7">1</text>
+<ellipse cx="797" cy="372" rx="11" ry="11" fill="#344659"/>
+<text x="785" y="449.1" font-size="34" font-weight="bold" fill="#EDF1F7">2</text>
+<ellipse cx="1099" cy="372" rx="11" ry="11" fill="#344659"/>
+<text x="1087" y="449.1" font-size="34" font-weight="bold" fill="#EDF1F7">3</text>
+<ellipse cx="1401" cy="372" rx="11" ry="11" fill="#344659"/>
+<text x="1389" y="449.1" font-size="34" font-weight="bold" fill="#EDF1F7">4</text>
+<ellipse cx="1703" cy="372" rx="11" ry="11" fill="#344659"/>
+<text x="1691" y="449.1" font-size="34" font-weight="bold" fill="#EDF1F7">5</text>
+<text x="446" y="508.1" font-size="33" font-weight="bold" fill="#80D7DE">Release here. The hand unwinds and you keep the key.</text>
+<text x="64" y="585.3" font-size="29" font-weight="bold" fill="#F0C486">COMMIT    /    HOLD THROUGH THE LAST CLICK</text>
+<ellipse cx="193" cy="661" rx="24" ry="24" fill="#EDF1F7"/>
+<ellipse cx="193" cy="661" rx="13" ry="13" fill="#101721"/>
+<text x="181" y="738.1" font-size="34" font-weight="bold" fill="#EDF1F7">0</text>
+<ellipse cx="495" cy="661" rx="24" ry="24" fill="#EDF1F7"/>
+<ellipse cx="495" cy="661" rx="13" ry="13" fill="#101721"/>
+<text x="483" y="738.1" font-size="34" font-weight="bold" fill="#EDF1F7">1</text>
+<ellipse cx="797" cy="661" rx="24" ry="24" fill="#EDF1F7"/>
+<ellipse cx="797" cy="661" rx="13" ry="13" fill="#101721"/>
+<text x="785" y="738.1" font-size="34" font-weight="bold" fill="#EDF1F7">2</text>
+<ellipse cx="1099" cy="661" rx="24" ry="24" fill="#EDF1F7"/>
+<ellipse cx="1099" cy="661" rx="13" ry="13" fill="#101721"/>
+<text x="1087" y="738.1" font-size="34" font-weight="bold" fill="#EDF1F7">3</text>
+<ellipse cx="1401" cy="661" rx="24" ry="24" fill="#EDF1F7"/>
+<ellipse cx="1401" cy="661" rx="13" ry="13" fill="#101721"/>
+<text x="1389" y="738.1" font-size="34" font-weight="bold" fill="#EDF1F7">4</text>
+<ellipse cx="1703" cy="661" rx="24" ry="24" fill="#F0C486"/>
+<ellipse cx="1703" cy="661" rx="13" ry="13" fill="#101721"/>
+<text x="1691" y="738.1" font-size="34" font-weight="bold" fill="#EDF1F7">5</text>
+<text x="94" y="809.1" font-size="34" font-weight="bold" fill="#80D7DE">Hold Use</text>
+<text x="1150" y="809.1" font-size="34" font-weight="bold" fill="#F0C486">Key spent. Watch the shaft.</text>
+</g></svg>

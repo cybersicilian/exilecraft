@@ -1,0 +1,10 @@
+{
+ "title": "Pot Cycle",
+ "section": "Measurements",
+ "edition": "BC27",
+ "slug": "field-log-pot-cycle",
+ "intro": "",
+ "guide": 0,
+ "head": ["Walkthrough","Bait speed","Period in ticks","At 20 TPS","Smallest delay","Largest delay","Starts"],
+ "rows": [["G161",0,2400,"120 seconds","0 ticks","99 ticks",100],["G161",1,1920,"96 seconds","0 ticks","99 ticks",100],["G161",2,1440,"72 seconds","0 ticks","99 ticks",100],["G161",3,1200,"60 seconds","0 ticks","99 ticks",100],["G161",4,1200,"60 seconds","0 ticks","99 ticks",100]]
+}

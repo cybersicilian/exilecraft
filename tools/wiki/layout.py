@@ -17,7 +17,8 @@ def rail(site: Site) -> str:
     a = lambda href, t, n=None: f'<a href="{href}">{esc(t)}{f"<span>{n}</span>" if n is not None else ""}</a>'
     top = w["guides"]
     loose = [g for g in top if not g.get("grp")]
-    out = ['<h4>Wiki</h4>', a("index.html", "Main page"), a("advancements.html", "Advancement map"),
+    out = ['<h4>Wiki</h4>', a("index.html", "Main page"), a("field-guide.html", "Field Guide"),
+           a("advancements.html", "Advancement map"),
            *(a(site.href(g["s"]), g["t"]) for g in loose[:4]),
            '<h4>Browse</h4>', *(a(site.href(cat_slug(TYPE[k])), TYPE[k], cnt[k]) for k in BROWSE if cnt[k])]
     if loose[4:]:
@@ -30,6 +31,8 @@ def rail(site: Site) -> str:
 
 
 def shell(title: str, body: str, rail_html: str, here: str, rev: str, desc: str = "", main_cls: str = "") -> str:
+    field = (f'<link rel="stylesheet" href="field.css?v={rev}"><script src="field.js?v={rev}" defer></script>'
+             if main_cls == "field" else "")
     cur = f'href="{here}"'
     rail_html = rail_html.replace(cur + ">", cur + ' class="on" aria-current="page">', 1)
     meta = f'<meta name="description" content="{esc(desc[:180])}">' if desc else ""
@@ -41,7 +44,7 @@ def shell(title: str, body: str, rail_html: str, here: str, rev: str, desc: str 
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="wiki.css?v={rev}"><script src="wiki.js?v={rev}" defer></script>
+<link rel="stylesheet" href="wiki.css?v={rev}"><script src="wiki.js?v={rev}" defer></script>{field}
 <script>try{{var t=localStorage.getItem("wiki-theme");if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
 </head><body>
 <header class="top"><div class="top-in">
@@ -181,6 +184,8 @@ def progression_table(site: Site, start_only: bool) -> str:
 def view_guide(site: Site, g: dict) -> str:
     h = [site.crumbs("Guides"), f'<h1>{esc(g["t"])}</h1><div class="body">']
     h.append(site.fix_links(g.get("html") or ""))
+    for heading, body in site.extra.get(g["s"], []):
+        h.append(f"<h2>{esc(heading)}</h2>{site.fix_links(body)}")
     if g["s"] == "guide-boss-ladder" and not site.w["meta"].get("reference"):
         bosses = sorted((p for p in site.pages if p.get("order")), key=lambda p: p["order"])
         rows = "".join(f'<tr><td>{site.act_link(p["a"])}</td><td>{site.link(p["s"], p["t"])}</td></tr>' for p in bosses)
@@ -220,6 +225,12 @@ def view_main(site: Site, n_recipes: int) -> str:
 <section class="box"><h2>Browse</h2><div class="in"><div class="tiles">{tiles}</div></div></section>
 <section class="box"><h2>Bosses</h2><div class="in"><table class="wt list"><thead><tr><th>Boss</th><th class="num">Act</th></tr></thead><tbody>{boss_rows}</tbody></table></div></section>
 </div><div class="col">
+<section class="box"><h2>Exilecraft Field Guide</h2><div class="in">
+<p>Find the right tool, follow the steps and see where to aim.</p>
+<p><a href="field-guide.html"><strong>Browse All Sections →</strong></a></p>
+<div class="fg-links"><a href="field-controls.html">Controls</a><a href="field-section-camp.html">First Tools</a>
+<a href="field-section-kitchen.html">Cooking</a><a href="field-section-machines.html">Hand Machines</a>
+<a href="field-section-rites.html">Rites</a></div></div></section>
 <section class="box"><h2>Guides</h2><div class="in guides">{guides}</div></section>{quote_box}
 <section class="box"><h2>Find an entry</h2><div class="in"><p>Search by name or item ID, or browse <a href="all.html">all categories</a>.</p></div></section>
 </div></div>"""

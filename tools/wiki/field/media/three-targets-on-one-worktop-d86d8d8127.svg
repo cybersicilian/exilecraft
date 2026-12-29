@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="49 258 994 594" width="994" height="594" role="img" aria-labelledby="map desc">
+<title id="map">Three Targets on One Worktop</title>
+<desc id="desc">For a first meal, lay both mushrooms and a bowl in separate spaces. A BARE TRAY / SIX AVAILABLE PLACES USE THE SIDE → Stew Any three open cells will do.</desc>
+<rect x="49" y="258" width="994" height="594" fill="#101721"/>
+<defs>
+<symbol id="iabeb8b575f" viewBox="0 0 100 100"><image width="100" height="100" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAW0lEQVQ4y2NgGAWjgJZg1pkL//9pacExSZofCQmhaAbxQZhozcgGwPjT1q4nzhCQwiOyanCNIDYIrxSSAmOSvHL+SP3/lQtS/5MdkG9fnPoPMoQiA65dWIPXAAAfeEzoAyGS7wAAAABJRU5ErkJggg=="/></symbol>
+<symbol id="ia7e9990f39" viewBox="0 0 100 100"><image width="100" height="100" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAUklEQVQ4y2NgGAWjAA84M7PiPwxPzA39T7ZmmAFFYc7EGQJSjKwRGRNlSJafNVwxiA3CIDaMT5JXUkO9/vvYGv8nOyC3Tqn9DzKEopgAGUJTAwC0DFIPHLDd5AAAAABJRU5ErkJggg=="/></symbol>
+<symbol id="i4510b6adbf" viewBox="0 0 100 100"><image width="100" height="100" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAaklEQVQ4y2NgGAW0Afba3P+xYaI1Blty/i/054djEB+E8RoE0+hswA3HMI3I4iC2vCjTf6wGWKmzgTGyIcgYJo/TAJhzYQrRMcw1WA0AAQNFVL+jY7yaYQCkAISRAxKmkaBmbAaRrHHoAQAnaW6jfE4B3QAAAABJRU5ErkJggg=="/></symbol>
+<symbol id="ibd46d7a66c" viewBox="0 0 100 100"><image width="100" height="100" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAdklEQVQ4y2NgGAW0Afba3P+xYaI17quI+3+2Jx+MQWwYxmsQSAKk4czMCgwMMwxmoLwo03+sBrga8YIxsguQNcLkcRpQ6M//P9iSE64QHYPkrNTZsBsAAgaKnGBDsGGCmmEApACEQRqQNcPEiY5KmAaSNQ49AABqBYjdXXuupQAAAABJRU5ErkJggg=="/></symbol>
+</defs>
+<g font-family="Arial,Helvetica,sans-serif">
+<text x="65" y="300.4" font-size="28" font-weight="bold" fill="#F0C486">A BARE TRAY    /    SIX AVAILABLE PLACES</text>
+<rect x="67" y="337" width="162" height="162" rx="2" fill="#344659"/>
+<use x="76" y="346" width="144" height="144" href="#iabeb8b575f"/>
+<rect x="238" y="337" width="162" height="162" rx="2" fill="#344659"/>
+<use x="247" y="346" width="144" height="144" href="#ia7e9990f39"/>
+<rect x="409" y="337" width="162" height="162" rx="2" fill="#344659"/>
+<use x="418" y="346" width="144" height="144" href="#i4510b6adbf"/>
+<rect x="67" y="508" width="162" height="162" rx="2" fill="#344659"/>
+<rect x="238" y="508" width="162" height="162" rx="2" fill="#344659"/>
+<rect x="409" y="508" width="162" height="162" rx="2" fill="#344659"/>
+<rect x="67" y="693" width="504" height="69" rx="2" fill="#F0C486"/>
+<text x="181" y="739" font-size="35" font-weight="bold" fill="#11161F">USE THE SIDE</text>
+<text x="615" y="742.8" font-size="74" font-weight="bold" fill="#80D7DE">→</text>
+<use x="741" y="602" width="171" height="171" href="#ibd46d7a66c"/>
+<text x="781" y="817.9" font-size="36" font-weight="bold" fill="#EDF1F7">Stew</text>
+<text x="68" y="827.2" font-size="31" fill="#B6C6D5">Any three open cells will do.</text>
+</g></svg>

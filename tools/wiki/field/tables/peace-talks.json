@@ -1,0 +1,10 @@
+{
+ "title": "Peace Talks",
+ "section": "Measurements",
+ "edition": "BC27",
+ "slug": "field-log-peace-talks",
+ "intro": "",
+ "guide": 0,
+ "head": ["Walkthrough","Check","Observation","Count","Inputs in group"],
+ "rows": [["G253","Peace neutral gift","asked",243,405],["G253","Peace neutral gift","made peace",162,405],["G253","Peace opening 0","refused",280,280],["G253","Peace opening 25","refused",1680,1680],["G253","Peace second drink","ask",324,630],["G253","Peace second drink","gave three",216,630],["G253","Peace second drink","refused",90,630],["G253","Peace second no fitting gift","refused",180,315],["G253","Peace second no fitting gift","talked",135,315],["G253","Peace second thread","ask",162,315],["G253","Peace second thread","gave three",108,315],["G253","Peace second thread","refused",45,315],["G253","Peace second words","refused",240,1680],["G253","Peace second words","talked",1440,1680],["G253","Peace two characters","held",56,140],["G253","Peace two characters","restarted",84,140]]
+}

@@ -28,6 +28,7 @@ from power_terms import display  # noqa: E402
 from advancements import Atlas  # noqa: E402
 import icons  # noqa: E402
 import layout  # noqa: E402
+from fieldguide import FieldGuide  # noqa: E402
 from views import RESERVED, Site, cat_slug  # noqa: E402
 
 CACHE = HERE / ".cache"
@@ -162,7 +163,11 @@ def write_site(data: dict, tex: dict[str, bytes], quads: dict[str, list], art: d
     get_art = _art(art, out)
 
     css, js = (HERE / "web" / "wiki.css").read_bytes(), (HERE / "web" / "wiki.js").read_bytes()
-    rev = hashlib.sha1(css + js).hexdigest()[:8]
+    field = FieldGuide(site)
+    field_assets = [(HERE / "web" / f"field.{ext}") for ext in ("css", "js")]
+    for asset in field_assets:
+        shutil.copyfile(asset, out / asset.name)
+    rev = hashlib.sha1(css + js + b"".join(p.read_bytes() for p in field_assets)).hexdigest()[:8]
     (out / "wiki.css").write_bytes(css)
     (out / "wiki.js").write_bytes(js)
     branding = HERE.parents[1] / "launcher" / "icons"
@@ -199,6 +204,7 @@ def write_site(data: dict, tex: dict[str, bytes], quads: dict[str, list], art: d
             " ".join(dict.fromkeys([p.get("id") or ""] + [v[0] for v in p.get("var") or []] + held.get(p["s"], [])))] for p in data["pages"]]
     idx += [[g["t"], g["s"], "Guide", "", ""] for g in data["guides"]]
     idx += Atlas(site).write(write, title)
+    idx += field.write(write, title, out)
     idx = [[display(name), slug, display(kind), *rest] for name, slug, kind, *rest in idx]
     (out / "search.json").write_text(json.dumps(idx, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     n_html = sum(1 for _ in out.glob("*.html"))

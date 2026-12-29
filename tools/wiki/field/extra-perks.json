@@ -1,0 +1,6 @@
+[
+ {"name":"Ammo Chain","skill":"Siegecraft","level":25,"branch":"Fortifier","effect":"Works by itself: turrets you set down that touch share their ammo stores.","needs":"turrets you set down","guides":["G104"]},
+ {"name":"Field of Fire","skill":"Siegecraft","level":15,"branch":"Fortifier","effect":"Hold a turret and look where it would go to see its reach.","needs":"a turret","guides":["G103","G106"]},
+ {"name":"Priority","skill":"Siegecraft","level":40,"branch":"Fortifier","effect":"Sneak and use an empty hand on a turret to choose what it shoots first.","needs":"a turret","guides":["G105"]},
+ {"name":"Fan It Out","skill":"Deep Breaths","level":40,"branch":"Lungs","effect":"Swing at smoke or gas to blow it out of the way.","needs":"—","guides":["G264"]}
+]
