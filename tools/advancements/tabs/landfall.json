@@ -2745,6 +2745,22 @@
         }
       ]
     },
+    "supper": {
+      "pillar": "survive",
+      "parent": "fire",
+      "required": false,
+      "icon": "minecraft:rabbit_stew",
+      "title": "Supper Under Cover",
+      "description": "Eat a meal inside a claimed home while the host is present, or eat three meals on the road.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:work",
+          "match": "supper",
+          "say": "Eat at home or with a host"
+        }
+      ]
+    },
     "route_awake": {
       "pillar": "survive",
       "required": true,
@@ -2911,14 +2927,14 @@
       "pillar": "survive",
       "required": true,
       "icon": "minecraft:apple",
-      "title": "Eat well",
+      "title": "Eat Well",
       "frame": "task",
-      "description": "Eat three meals as you get hungry, or place a cutting board. Use a knife on the board to prepare food for the next meal.",
+      "description": "Eat a meal inside a claimed home while the host is present, or eat three meals on the road.",
       "criteria": [
         {
           "kind": "advancement",
-          "match": "exile_core:landfall/table|exile_core:kitchen/board",
-          "say": "Choose one: Eat Well / The cutting board"
+          "match": "exile_core:landfall/supper|exile_core:landfall/table",
+          "say": "Choose one: Supper Under Cover / Eat We…"
         }
       ],
       "parent": "route_food",

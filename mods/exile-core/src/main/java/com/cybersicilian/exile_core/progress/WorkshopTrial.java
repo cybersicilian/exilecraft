@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.progress;
 
+import com.cybersicilian.exile_core.house.Houses;
+import com.cybersicilian.exile_core.world.CleanRooms;
 import java.lang.ref.WeakReference;
 import java.util.HashMap;
 import java.util.Map;
@@ -13,7 +15,10 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.Tags;
@@ -30,15 +35,31 @@ final class WorkshopTrial {
     private final Bin first;
     private Bin second;
     private FlowTrial flow;
+    private StockTrial stock;
 
     private WorkshopTrial(Bin first) { this.first = first; }
 
     static void init(IEventBus bus) {
+        FieldTrial.init(bus);
         bus.addListener(WorkshopTrial::use);
+        bus.addListener(WorkshopTrial::meal);
+        bus.addListener(WorkshopTrial::protection);
         bus.addListener(WorkshopTrial::tick);
         bus.addListener(EventPriority.LOWEST, WorkshopTrial::vein);
         bus.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> ACTIVE.remove(e.getEntity()));
         bus.addListener((ServerStoppedEvent e) -> ACTIVE.clear());
+    }
+
+    private static void meal(LivingEntityUseItemEvent.Finish e) {
+        if (e.getEntity() instanceof ServerPlayer p && !(p instanceof FakePlayer)
+                && e.getItem().getFoodProperties(p) != null && !Progress.knows(p, "exile_core:landfall/supper")
+                && !Houses.ownersAt(p.serverLevel(), p.blockPosition()).isEmpty()) WorkEvidence.credit(p, "supper");
+    }
+
+    private static void protection(LivingDamageEvent.Post e) {
+        if (e.getEntity() instanceof ServerPlayer p && e.getOriginalDamage() >= 6
+                && e.getNewDamage() <= e.getOriginalDamage() / 2 && e.getSource().getEntity() instanceof net.minecraft.world.entity.Mob)
+            WorkEvidence.credit(p, "protected");
     }
 
     private record Bin(BlockPos pos, WeakReference<BlockEntity> ref, Item sample) {
@@ -66,7 +87,7 @@ final class WorkshopTrial {
         }
     }
 
-    private static void say(ServerPlayer p, String key) {
+    static void say(ServerPlayer p, String key) {
         p.displayClientMessage(Component.translatable("exile_core.trial." + key), true);
     }
 
@@ -80,6 +101,7 @@ final class WorkshopTrial {
         // Opening either bin, even by another player, invalidates the observation before any manual transfer.
         ACTIVE.entrySet().removeIf(entry -> {
             var test = entry.getValue();
+            if (mark && entry.getKey() == p && test.second == null && test.first.ref.get() == be) return false;
             if (test.first.ref.get() != be && (test.second == null || test.second.ref.get() != be)) return false;
             say(entry.getKey(), "reset");
             return true;
@@ -90,7 +112,7 @@ final class WorkshopTrial {
             return;
         }
         int act = Acts.of(p);
-        if (act < 4) return;
+        if (act < 2) return;
         event.setCancellationResult(InteractionResult.SUCCESS);
         event.setCanceled(true);
         Bin bin = Bin.mark(be, inventory);
@@ -101,16 +123,37 @@ final class WorkshopTrial {
         WorkshopTrial test = ACTIVE.get(p);
         if (test == null || test.second != null || test.first.count(p) <= 0) {
             ACTIVE.put(p, new WorkshopTrial(bin));
-            say(p, "first");
+            String prompt = switch (act) {
+                case 2 -> "dispatch";
+                case 3 -> "target";
+                case 5 -> p.level().dimension() == Level.NETHER ? "target" : "first";
+                case 7 -> "dispatch";
+                case 8 -> "parts";
+                default -> act > 8 ? "target" : "first";
+            };
+            say(p, prompt);
             return;
         }
-        if (test.first.sample == bin.sample) {
-            say(p, "different");
+        if (act < 4 || test.first.sample == bin.sample) {
+            boolean regulate = test.first.pos.equals(bin.pos);
+            if ((regulate && act < 3) || (!regulate && (test.first.sample != bin.sample
+                    || test.first.pos.distSqr(bin.pos) < 64))) {
+                say(p, act == 3 ? "target" : "dispatch");
+                return;
+            }
+            test.second = bin;
+            test.stock = new StockTrial(test.first.count(p), bin.count(p), regulate);
+            say(p, regulate ? "regulate" : "transfer");
             return;
         }
         test.second = bin;
         test.flow = new FlowTrial(test.first.count(p), bin.count(p), act >= 8);
         say(p, act >= 8 ? "supply" : "sort");
+    }
+
+    static void share(ServerPlayer p, BlockPos pos, String action) {
+        WorkEvidence.nearby(p.level(), pos, action);
+        if (!pos.closerToCenterThan(p.position(), 12)) WorkEvidence.credit(p, action);
     }
 
     private static void tick(PlayerTickEvent.Post event) {
@@ -124,6 +167,36 @@ final class WorkshopTrial {
             return;
         }
         if (test.second == null) return;
+        if (test.stock != null) {
+            boolean regulate = test.first.pos.equals(test.second.pos);
+            switch (test.stock.observe(first, regulate ? first : test.second.count(p))) {
+                case WAIT -> { return; }
+                case DRAWN -> { say(p, regulate ? "recover" : "away"); return; }
+                case INVALID -> say(p, "reset");
+                case OVERFLOW -> say(p, "overflow");
+                case DELIVERED -> {
+                    share(p, test.second.pos, "gap");
+                    if (Acts.of(p) >= 7) {
+                        if (CleanRooms.judge(p.level(), test.second.pos).clean()
+                                && !CleanRooms.judge(p.level(), test.first.pos).clean())
+                            share(p, test.second.pos, "clean_delivery");
+                        else if (Acts.of(p) == 7) say(p, "room");
+                    }
+                }
+                case REGULATED -> {
+                    share(p, test.first.pos, "regulated");
+                    if (p.level().dimension() == Level.NETHER) share(p, test.first.pos, "nether_depot");
+                    if (p.level().dimension().location().toString().equals("rocketnautics:moon")) {
+                        if (test.first.sample.getDefaultInstance().getFoodProperties(p) != null
+                                && !Houses.ownersAt(p.serverLevel(), test.first.pos).isEmpty())
+                            share(p, test.first.pos, "moon_food");
+                        else say(p, "pantry");
+                    }
+                }
+            }
+            ACTIVE.remove(p);
+            return;
+        }
         switch (test.flow.observe(first, test.second.count(p))) {
             case WAIT -> { return; }
             case DRAWN -> { say(p, "drawn"); return; }

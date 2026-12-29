@@ -9,9 +9,7 @@
     "exile_frontier:shards_and_steam/route_alloys",
     "exile_frontier:shards_and_steam/route_boiler",
     "exile_frontier:shards_and_steam/route_steam",
-    "exile_frontier:shards_and_steam/route_battery",
     "exile_frontier:shards_and_steam/route_arm",
-    "exile_frontier:shards_and_steam/route_ejector",
     "exile_frontier:shards_and_steam/route_crafter",
     "exile_frontier:shards_and_steam/route_crush",
     "exile_frontier:shards_and_steam/route_backpack",
@@ -108,7 +106,8 @@
     "exile_frontier:shards_and_steam/ward_perimeter",
     "exile_frontier:shards_and_steam/ward_patrol",
     "exile_frontier:shards_and_steam/ward_return",
-    "exile_frontier:shards_and_steam/frame_fish_weir"
+    "exile_frontier:shards_and_steam/frame_fish_weir",
+    "exile_frontier:shards_and_steam/gap"
   ],
   "required": [
     "exile_frontier:shards_and_steam/steam",
@@ -119,9 +118,7 @@
     "exile_frontier:shards_and_steam/route_alloys",
     "exile_frontier:shards_and_steam/route_boiler",
     "exile_frontier:shards_and_steam/route_steam",
-    "exile_frontier:shards_and_steam/route_battery",
     "exile_frontier:shards_and_steam/route_arm",
-    "exile_frontier:shards_and_steam/route_ejector",
     "exile_frontier:shards_and_steam/route_crafter",
     "exile_frontier:shards_and_steam/route_crush",
     "exile_frontier:shards_and_steam/route_backpack",

@@ -126,16 +126,16 @@
    },
    {
     "id": "eat",
-    "title": "Eat well",
+    "title": "Eat Well",
     "ways": [
      {
-      "ref": "landfall/table"
+      "ref": "landfall/supper"
      },
      {
-      "ref": "kitchen/board"
+      "ref": "landfall/table"
      }
     ],
-    "description": "Eat three meals as you get hungry, or place a cutting board. Use a knife on the board to prepare food for the next meal.",
+    "description": "Eat a meal inside a claimed home while the host is present, or eat three meals on the road.",
     "icon": "minecraft:apple"
    },
    {
@@ -458,10 +458,10 @@
    },
    {
     "id": "fluids",
-    "title": "Pipes and tanks",
+    "title": "Water Where It’s Needed",
     "ways": [
      {
-      "ref": "tolling_ring/pipes"
+      "ref": "tolling_ring/water"
      }
     ],
     "icon": "create:fluid_tank"
@@ -679,34 +679,17 @@
     ]
    },
    {
-    "id": "battery",
-    "title": "Kinetic battery",
-    "ways": [
-     {
-      "ref": "shards_and_steam/battery"
-     }
-    ],
-    "icon": "create_connected:brake"
-   },
-   {
     "id": "arm",
-    "title": "Mechanical arm",
+    "title": "Mind the Gap",
     "ways": [
      {
-      "ref": "shards_and_steam/arm"
+      "ref": "shards_and_steam/gap"
      }
     ],
-    "icon": "create:brass_hand"
-   },
-   {
-    "id": "ejector",
-    "title": "Weighted ejector",
-    "ways": [
-     {
-      "ref": "shards_and_steam/ejector"
-     }
-    ],
-    "icon": "create:weighted_ejector"
+    "icon": "create:brass_hand",
+    "lock_items": [
+     "create_connected:kinetic_battery"
+    ]
    },
    {
     "id": "crafter",
@@ -983,27 +966,18 @@
     "description": "Put two kinds of goods into one storage system. Use a drawer controller, an item vault or a formed storehouse controller while the goods are inside."
    },
    {
-    "id": "computer",
-    "title": "A computer",
-    "ways": [
-     {
-      "ref": "first_spark/computer"
-     }
-    ],
-    "icon": "computercraft:disk"
-   },
-   {
     "id": "logic",
-    "title": "Wire logic gates or make a breaker switch",
+    "icon": "exile_core:and_gate",
+    "title": "Enough Is Enough",
     "ways": [
      {
-      "ref": "engineering/logic"
-     },
-     {
-      "ref": "engineering/breaker"
+      "ref": "first_spark/regulated"
      }
     ],
-    "description": "Make a breaker switch to cut power without breaking the line. Learning to wire logic gates through engineering practice also counts."
+    "lock_items": [
+     "computercraft:computer_normal",
+     "computercraft:monitor_normal"
+    ]
    },
    {
     "id": "wheels",
@@ -1264,13 +1238,17 @@
    },
    {
     "id": "armour",
-    "title": "A full steel armour set",
+    "title": "Ready for a Heavy Hit",
     "ways": [
+     {
+      "ref": "foundry_keeper/protected"
+     },
      {
       "ref": "foundry_keeper/steel_plate"
      }
     ],
-    "icon": "tconstruct:plate_helmet"
+    "icon": "tconstruct:plate_helmet",
+    "description": "Survive a mob hit worth at least three hearts while cutting the damage by half or more. A complete suit of steel plate also counts."
    },
    {
     "id": "foundry",
@@ -1409,13 +1387,17 @@
    },
    {
     "id": "fireproof",
-    "title": "Wood that won't burn",
+    "title": "Supply a Nether Outpost",
     "ways": [
+     {
+      "ref": "slag_regent/nether_depot"
+     },
      {
       "ref": "slag_regent/fireproof"
      }
     ],
-    "icon": "minecraft:crimson_fungus"
+    "icon": "minecraft:crimson_fungus",
+    "description": "Crouch and mark a single-item store in the Nether twice with paper. Draw stock and restore the mark with the store closed, or gather eight crimson or warped planks for a fireproof depot."
    },
    {
     "id": "blaze",
@@ -1760,10 +1742,10 @@
    },
    {
     "id": "soundproof",
-    "title": "Build silent",
+    "title": "Without a Sound",
     "ways": [
      {
-      "ref": "warden/soundproof"
+      "ref": "warden/quiet"
      }
     ],
     "icon": "minecraft:glass"
@@ -1948,13 +1930,17 @@
    },
    {
     "id": "engine",
-    "title": "Combustion",
+    "title": "Supply the Works",
     "ways": [
+     {
+      "ref": "wither/clean_delivery"
+     },
      {
       "ref": "wither/diesel_engine"
      }
     ],
-    "icon": "createdieselgenerators:engine_piston"
+    "icon": "createdieselgenerators:engine_piston",
+    "description": "Move goods from outside into a clean room. Crouch and mark two closed stores of the same goods with paper, source first, eight blocks apart or farther. Or place a diesel engine to power your works."
    },
    {
     "id": "laser",
@@ -2149,16 +2135,6 @@
     "icon": "exile_core:lead_glass"
    },
    {
-    "id": "lining",
-    "title": "Lined with lead",
-    "ways": [
-     {
-      "ref": "ender_dragon/lead_lining"
-     }
-    ],
-    "icon": "chemlib:lead_metal_block"
-   },
-   {
     "id": "autocraft",
     "title": "Replace What You Use (signature)",
     "ways": [
@@ -2186,6 +2162,16 @@
      }
     ],
     "icon": "oritech:reactor_rod"
+   },
+   {
+    "id": "lining",
+    "title": "Behind the Shield",
+    "ways": [
+     {
+      "ref": "ender_dragon/shielded"
+     }
+    ],
+    "icon": "chemlib:lead_metal_block"
    },
    {
     "id": "cell",
@@ -2447,13 +2433,17 @@
    },
    {
     "id": "ward",
-    "title": "A ward over the yard",
+    "title": "Keep the Colony Supplied or Guarded",
     "ways": [
+     {
+      "ref": "above_the_sky/moon_food"
+     },
      {
       "ref": "above_the_sky/ward_torch"
      }
     ],
-    "icon": "magnumtorch:diamond_magnum_torch"
+    "icon": "magnumtorch:diamond_magnum_torch",
+    "description": "Keep a sealed lunar home supplied. With its owner present, crouch and mark a store of one food twice with paper. Draw and restore stock with it closed. Or protect the yard with a Diamond Magnum Torch."
    },
    {
     "id": "leviathan",

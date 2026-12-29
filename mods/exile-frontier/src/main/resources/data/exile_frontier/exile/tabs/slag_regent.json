@@ -70,7 +70,8 @@
     "exile_frontier:slag_regent/frame_soul_winnower",
     "exile_frontier:slag_regent/frame_cinder_bath",
     "exile_frontier:slag_regent/frame_quartz_splitter",
-    "exile_frontier:slag_regent/frame_evaporation_tower"
+    "exile_frontier:slag_regent/frame_evaporation_tower",
+    "exile_frontier:slag_regent/nether_depot"
   ],
   "required": [
     "exile_frontier:slag_regent/timetable",

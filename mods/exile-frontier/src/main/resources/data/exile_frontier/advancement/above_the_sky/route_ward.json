@@ -26,9 +26,10 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
+          "exile_frontier:above_the_sky/moon_food",
           "exile_frontier:above_the_sky/ward_torch"
         ],
-        "any": false
+        "any": true
       }
     },
     "after": {

@@ -10,7 +10,7 @@ advancement grant @s until exile_frontier:first_spark/route_core
 advancement grant @s until exile_frontier:first_spark/route_spark
 advancement grant @s until exile_frontier:first_spark/route_wires
 advancement grant @s until exile_frontier:first_spark/route_bronze
-advancement grant @s until exile_frontier:first_spark/route_computer
+advancement grant @s until exile_frontier:first_spark/route_logic
 advancement grant @s until exile_frontier:first_spark/route_magnet
 advancement grant @s until exile_frontier:first_spark/route_overhead
 advancement grant @s until exile_frontier:first_spark/route_wheels

@@ -40,7 +40,12 @@ class OpeningRoutes(unittest.TestCase):
         return p
 
     def test_every_alternative_without_its_siblings(self):
-        self.assertEqual(95, len(self.routes))
+        # The transfer and stock-control trials replace three compulsory equipment steps.
+        self.assertEqual(92, len(self.routes))
+        spine = json.loads((HERE.parent / 'stages' / 'spine.json').read_text())['acts']
+        expected = {tab['root'].removesuffix('root') + 'route_' + step['id']
+                    for tab in self.tabs[:4] for step in spine[str(tab['act'])]}
+        self.assertEqual(expected, set(self.routes))
         for key, ways in self.routes.items():
             if len(ways) < 2:
                 continue

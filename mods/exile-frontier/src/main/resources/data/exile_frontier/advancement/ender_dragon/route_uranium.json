@@ -39,7 +39,7 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:ender_dragon/route_lining"
+          "exile_frontier:ender_dragon/route_geiger"
         ],
         "any": false
       }

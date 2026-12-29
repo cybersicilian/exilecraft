@@ -3,6 +3,8 @@ package com.cybersicilian.exile_core.body;
 import com.cybersicilian.exile.rules.body.Radiation;
 import com.cybersicilian.exile.rules.world.Contamination;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.progress.Progress;
+import com.cybersicilian.exile_core.progress.WorkEvidence;
 import com.cybersicilian.exile_core.body.ExposureTable.Source;
 import com.cybersicilian.exile_core.body.ExposureTable.Trigger;
 import com.cybersicilian.exile_core.contamination.GrazeDose;
@@ -91,6 +93,19 @@ public final class GeigerCounterItem extends Item {
         return dose;
     }
 
+    private static double survey(ServerPlayer player) {
+        if (!Progress.knows(player, "exile_frontier:ender_dragon/geiger")
+                || Progress.knows(player, "exile_frontier:ender_dragon/shielded")) return dose(player);
+        double[] exposed = {0};
+        double measured = 0;
+        for (Source source : ExposureTable.INSTANCE.sources(Trigger.RADIATING))
+            measured += RadiationDose.measure(player, source, exposed);
+        // Compare like for like. Soil and animals belong on the dial but cannot be shielded by walls.
+        if (Radiation.shielded(exposed[0], measured))
+            WorkEvidence.nearby(player.level(), player.blockPosition(), "shielded");
+        return measured + AreaExposure.contaminationDose(player) + animalDose(player);
+    }
+
     /**
      * Held toward an animal within {@link Contamination#PROBE_REACH}, the counter hears its body load ({@link GrazeDose})
      * as the land it grazed would read ({@link Contamination#bodyUnits}), on top of the ground (#2817).
@@ -159,7 +174,7 @@ public final class GeigerCounterItem extends Item {
             return;
         }
         if (player.tickCount % READ_TICKS == 0) {
-            double dose = dose(player);
+            double dose = survey(player);
             RATE.put(player, Radiation.clicksPerSecond(dose));
             setDial(stack, units(dose));
         }

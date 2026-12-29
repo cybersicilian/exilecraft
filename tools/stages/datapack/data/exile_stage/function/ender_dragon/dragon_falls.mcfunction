@@ -20,7 +20,7 @@ advancement grant @s until exile_frontier:ender_dragon/the_end
 advancement grant @s until exile_frontier:ender_dragon/nether_star
 advancement grant @s until exile_frontier:ender_dragon/beacon
 advancement grant @s until exile_frontier:ender_dragon/geiger
-advancement grant @s until exile_frontier:ender_dragon/lead_lining
+advancement grant @s until exile_frontier:ender_dragon/route_lining
 advancement grant @s until exile_frontier:ender_dragon/essence_seeds
 advancement grant @s until exile_frontier:ender_dragon/autocraft
 advancement grant @s until exile_frontier:ender_dragon/eyes

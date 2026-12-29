@@ -7,10 +7,10 @@
     "exile_frontier:ender_dragon/route_starsteel",
     "exile_frontier:ender_dragon/route_seeds",
     "exile_frontier:ender_dragon/route_geiger",
-    "exile_frontier:ender_dragon/route_lining",
     "exile_frontier:ender_dragon/route_autocraft",
     "exile_frontier:ender_dragon/route_uranium",
     "exile_frontier:ender_dragon/route_reactor",
+    "exile_frontier:ender_dragon/route_lining",
     "exile_frontier:ender_dragon/route_cell",
     "exile_frontier:ender_dragon/route_airship",
     "exile_frontier:ender_dragon/route_archmage",
@@ -60,7 +60,8 @@
     "exile_frontier:ender_dragon/frame_pearl_recovery",
     "exile_frontier:ender_dragon/frame_charge_retort",
     "exile_frontier:ender_dragon/frame_void_anchor",
-    "exile_frontier:ender_dragon/frame_rbmk"
+    "exile_frontier:ender_dragon/frame_rbmk",
+    "exile_frontier:ender_dragon/shielded"
   ],
   "required": [
     "exile_frontier:ender_dragon/autocraft",
@@ -69,10 +70,10 @@
     "exile_frontier:ender_dragon/route_starsteel",
     "exile_frontier:ender_dragon/route_seeds",
     "exile_frontier:ender_dragon/route_geiger",
-    "exile_frontier:ender_dragon/route_lining",
     "exile_frontier:ender_dragon/route_autocraft",
     "exile_frontier:ender_dragon/route_uranium",
     "exile_frontier:ender_dragon/route_reactor",
+    "exile_frontier:ender_dragon/route_lining",
     "exile_frontier:ender_dragon/route_cell",
     "exile_frontier:ender_dragon/route_airship",
     "exile_frontier:ender_dragon/route_archmage",

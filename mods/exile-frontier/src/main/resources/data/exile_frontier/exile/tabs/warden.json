@@ -65,7 +65,8 @@
     "exile_frontier:warden/frame_field_gantry",
     "exile_frontier:warden/frame_power_loom",
     "exile_frontier:warden/frame_great_cauldron",
-    "exile_frontier:warden/frame_gas_wash_plant"
+    "exile_frontier:warden/frame_gas_wash_plant",
+    "exile_frontier:warden/quiet"
   ],
   "required": [
     "exile_frontier:warden/excavator",

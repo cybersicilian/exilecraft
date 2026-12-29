@@ -1,10 +1,4 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:mod_loaded",
-      "modid": "deeperdarker"
-    }
-  ],
   "parent": "exile_frontier:warden/route_echo",
   "display": {
     "icon": {
@@ -26,7 +20,7 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:warden/soundproof"
+          "exile_frontier:warden/quiet"
         ],
         "any": false
       }

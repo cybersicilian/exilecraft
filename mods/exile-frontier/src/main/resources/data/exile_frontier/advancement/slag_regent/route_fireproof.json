@@ -20,9 +20,10 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
+          "exile_frontier:slag_regent/nether_depot",
           "exile_frontier:slag_regent/fireproof"
         ],
-        "any": false
+        "any": true
       }
     },
     "after": {

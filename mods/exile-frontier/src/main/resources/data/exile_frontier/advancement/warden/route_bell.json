@@ -1,5 +1,5 @@
 {
-  "parent": "exile_frontier:warden/route_echo",
+  "parent": "exile_frontier:warden/route_soundproof",
   "display": {
     "icon": {
       "id": "minecraft:amethyst_shard"

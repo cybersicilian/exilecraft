@@ -604,8 +604,6 @@
         "route_precision",
         "route_steam",
         "route_arm",
-        "route_ejector",
-        "route_battery",
         "route_grey",
         "route_cupel",
         "route_cave_map",
@@ -2155,6 +2153,22 @@
         "minecraft:oak_fence"
       ]
     },
+    "gap": {
+      "pillar": "make",
+      "parent": "precision",
+      "required": false,
+      "icon": "minecraft:hopper_minecart",
+      "title": "Mind the Gap",
+      "description": "Crouch and use paper on two single-item stores of the same goods at least eight blocks apart. Keep both closed. Draw from the first and deliver to the second. Stay within 48 blocks of both.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:work",
+          "match": "gap",
+          "say": "Move goods between the marked stores"
+        }
+      ]
+    },
     "route_bellbronze": {
       "pillar": "fight",
       "required": true,
@@ -2286,53 +2300,24 @@
         "route_precision"
       ]
     },
-    "route_battery": {
-      "pillar": "power",
-      "required": true,
-      "icon": "create_connected:brake",
-      "title": "Kinetic battery",
-      "frame": "task",
-      "description": "Place a Kinetic Battery to store spare power from a spinning shaft. A precision mechanism, iron sheets, a brass casing, lead and a large cogwheel make eight batteries.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:shards_and_steam/battery",
-          "say": "Kinetic Battery"
-        }
-      ],
-      "parent": "route_steam"
-    },
     "route_arm": {
-      "pillar": "store",
+      "pillar": "make",
       "required": true,
       "icon": "create:brass_hand",
-      "title": "Mechanical arm",
+      "title": "Mind the Gap",
       "frame": "task",
-      "description": "Place a Mechanical Arm. Craft it at the Workbench with brass sheets, brass casings, an electron tube and a precision mechanism. Select the pickup and delivery points before placing it.",
+      "description": "Crouch and use paper on two single-item stores of the same goods at least eight blocks apart. Keep both closed. Draw from the first and deliver to the second. Stay within 48 blocks of both.",
       "criteria": [
         {
           "kind": "advancement",
-          "match": "exile_frontier:shards_and_steam/arm",
-          "say": "Mechanical Arm"
+          "match": "exile_frontier:shards_and_steam/gap",
+          "say": "Mind the Gap"
         }
       ],
-      "parent": "route_precision"
-    },
-    "route_ejector": {
-      "pillar": "store",
-      "required": true,
-      "icon": "create:weighted_ejector",
-      "title": "Weighted ejector",
-      "frame": "task",
-      "description": "Place a Weighted Ejector. Craft it at the Workbench with brass sheets, lead, depots and cogwheels. Select a landing spot before placing it to aim the items it launches.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:shards_and_steam/ejector",
-          "say": "Weighted Ejector"
-        }
-      ],
-      "parent": "route_arm"
+      "parent": "route_steam",
+      "after": [
+        "route_precision"
+      ]
     },
     "route_crafter": {
       "pillar": "make",

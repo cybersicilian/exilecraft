@@ -432,7 +432,7 @@
         "fluix",
         "current",
         "refinery",
-        "diesel_engine",
+        "route_engine",
         "laser",
         "silicon",
         "processor",
@@ -877,6 +877,22 @@
         "create:mechanical_press"
       ]
     },
+    "clean_delivery": {
+      "pillar": "power",
+      "parent": "clean_room",
+      "required": false,
+      "icon": "minecraft:hopper_minecart",
+      "title": "Clean Delivery",
+      "description": "Move goods from outside into a clean room. Crouch and mark two closed stores of the same goods with paper, source first, eight blocks apart or farther. Or place a diesel engine to power your works.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:work",
+          "match": "clean_delivery",
+          "say": "Deliver into a clean room"
+        }
+      ]
+    },
     "route_heart": {
       "pillar": "fight",
       "required": true,
@@ -1010,14 +1026,14 @@
       "pillar": "power",
       "required": true,
       "icon": "createdieselgenerators:engine_piston",
-      "title": "Combustion",
+      "title": "Supply the Works",
       "frame": "task",
-      "description": "Place a Diesel Engine and run it on the oil's light fuel. A large engine, built longer cylinder by cylinder, turns a shaft hardest.",
+      "description": "Move goods from outside into a clean room. Crouch and mark two closed stores of the same goods with paper, source first, eight blocks apart or farther. Or place a diesel engine to power your works.",
       "criteria": [
         {
           "kind": "advancement",
-          "match": "exile_frontier:wither/diesel_engine",
-          "say": "Combustion"
+          "match": "exile_frontier:wither/clean_delivery|exile_frontier:wither/diesel_engine",
+          "say": "Choose one: Clean Delivery / Combustion"
         }
       ],
       "parent": "route_oil"

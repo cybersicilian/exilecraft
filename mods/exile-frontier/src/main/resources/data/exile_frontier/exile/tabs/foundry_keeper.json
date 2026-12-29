@@ -64,7 +64,8 @@
     "exile_frontier:foundry_keeper/frame_lumber_factory",
     "exile_frontier:foundry_keeper/frame_biogas_digester",
     "exile_frontier:foundry_keeper/frame_machine_shop",
-    "exile_frontier:foundry_keeper/frame_stoneworks_yard"
+    "exile_frontier:foundry_keeper/frame_stoneworks_yard",
+    "exile_frontier:foundry_keeper/protected"
   ],
   "required": [
     "exile_frontier:foundry_keeper/frogport",

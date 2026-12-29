@@ -89,7 +89,8 @@
       "exile_core:landfall/dressed",
       "exile_core:landfall/samples",
       "exile_core:landfall/quarry_rocker",
-      "exile_core:landfall/harvest"
+      "exile_core:landfall/harvest",
+      "exile_core:landfall/supper"
     ]
   },
   {
@@ -132,11 +133,11 @@
       "exile_frontier:tolling_ring/crushing",
       "exile_frontier:tolling_ring/wire",
       "exile_frontier:tolling_ring/fan",
-      "exile_frontier:tolling_ring/pipes",
       "exile_frontier:tolling_ring/survey",
       "exile_frontier:tolling_ring/night_bells",
       "exile_frontier:tolling_ring/ring_falls",
       "exile_frontier:tolling_ring/iron_tool",
+      "exile_frontier:tolling_ring/water",
       "exile_frontier:tolling_ring/route_coke",
       "exile_frontier:tolling_ring/route_fireclay",
       "exile_frontier:tolling_ring/route_bloom",
@@ -188,9 +189,7 @@
       "exile_frontier:shards_and_steam/route_alloys",
       "exile_frontier:shards_and_steam/route_boiler",
       "exile_frontier:shards_and_steam/route_steam",
-      "exile_frontier:shards_and_steam/route_battery",
       "exile_frontier:shards_and_steam/route_arm",
-      "exile_frontier:shards_and_steam/route_ejector",
       "exile_frontier:shards_and_steam/route_crafter",
       "exile_frontier:shards_and_steam/route_crush",
       "exile_frontier:shards_and_steam/route_backpack",
@@ -214,9 +213,6 @@
       "exile_frontier:shards_and_steam/backpack",
       "exile_frontier:shards_and_steam/precision",
       "exile_frontier:shards_and_steam/steam",
-      "exile_frontier:shards_and_steam/arm",
-      "exile_frontier:shards_and_steam/ejector",
-      "exile_frontier:shards_and_steam/battery",
       "exile_frontier:shards_and_steam/grey_metals",
       "exile_frontier:shards_and_steam/cupel",
       "exile_frontier:shards_and_steam/deep_map",
@@ -228,6 +224,7 @@
       "exile_frontier:shards_and_steam/discord_hearts",
       "exile_frontier:shards_and_steam/matriarch",
       "exile_frontier:shards_and_steam/boiler",
+      "exile_frontier:shards_and_steam/gap",
       "exile_frontier:shards_and_steam/route_bellbronze",
       "exile_frontier:shards_and_steam/route_precision",
       "exile_frontier:shards_and_steam/route_cupel",
@@ -235,9 +232,7 @@
       "exile_frontier:shards_and_steam/route_alloys",
       "exile_frontier:shards_and_steam/route_boiler",
       "exile_frontier:shards_and_steam/route_steam",
-      "exile_frontier:shards_and_steam/route_battery",
       "exile_frontier:shards_and_steam/route_arm",
-      "exile_frontier:shards_and_steam/route_ejector",
       "exile_frontier:shards_and_steam/route_crafter",
       "exile_frontier:shards_and_steam/route_crush",
       "exile_frontier:shards_and_steam/route_backpack",
@@ -276,7 +271,6 @@
       "exile_frontier:first_spark/route_magnet",
       "exile_frontier:first_spark/route_overhead",
       "exile_frontier:first_spark/route_vault",
-      "exile_frontier:first_spark/route_computer",
       "exile_frontier:first_spark/route_logic",
       "exile_frontier:first_spark/route_wheels",
       "exile_frontier:first_spark/route_cannon",
@@ -294,7 +288,6 @@
       "exile_frontier:first_spark/splinter_core",
       "exile_frontier:first_spark/spark",
       "exile_frontier:first_spark/wiring",
-      "exile_frontier:first_spark/computer",
       "exile_frontier:first_spark/overhead",
       "exile_frontier:first_spark/wheels",
       "exile_frontier:first_spark/cannon",
@@ -303,6 +296,7 @@
       "exile_frontier:first_spark/magnetic",
       "exile_frontier:first_spark/mossback",
       "exile_frontier:first_spark/shrine",
+      "exile_frontier:first_spark/regulated",
       "exile_frontier:first_spark/route_core",
       "exile_frontier:first_spark/route_spark",
       "exile_frontier:first_spark/route_bronze",
@@ -311,7 +305,6 @@
       "exile_frontier:first_spark/route_magnet",
       "exile_frontier:first_spark/route_overhead",
       "exile_frontier:first_spark/route_vault",
-      "exile_frontier:first_spark/route_computer",
       "exile_frontier:first_spark/route_logic",
       "exile_frontier:first_spark/route_wheels",
       "exile_frontier:first_spark/route_cannon",
@@ -372,7 +365,6 @@
       "exile_frontier:foundry_keeper/keeper",
       "exile_frontier:foundry_keeper/cloggrum",
       "exile_frontier:foundry_keeper/utherium",
-      "exile_frontier:foundry_keeper/steel_plate",
       "exile_frontier:foundry_keeper/foundry",
       "exile_frontier:foundry_keeper/keeper_call",
       "exile_frontier:foundry_keeper/route_heart",
@@ -399,7 +391,9 @@
       "exile_frontier:foundry_keeper/under_table",
       "exile_frontier:foundry_keeper/hover_pack",
       "exile_frontier:foundry_keeper/apparatus",
-      "exile_frontier:foundry_keeper/manasteel"
+      "exile_frontier:foundry_keeper/manasteel",
+      "exile_frontier:foundry_keeper/steel_plate",
+      "exile_frontier:foundry_keeper/protected"
     ]
   },
   {
@@ -445,7 +439,6 @@
       "exile_frontier:slag_regent/naga",
       "exile_frontier:slag_regent/far_cuisine",
       "exile_frontier:slag_regent/blazing",
-      "exile_frontier:slag_regent/fireproof",
       "exile_frontier:slag_regent/apprentice",
       "exile_frontier:slag_regent/cobalt",
       "exile_frontier:slag_regent/manyullyn",
@@ -487,11 +480,13 @@
       "exile_frontier:slag_regent/route_orrery"
     ],
     "choices": [
+      "exile_frontier:slag_regent/fireproof",
       "exile_frontier:slag_regent/servant",
       "exile_frontier:slag_regent/forgotten_guardian",
       "exile_frontier:slag_regent/knightmetal",
       "exile_frontier:slag_regent/fiery",
-      "exile_frontier:slag_regent/forgotten_ingot"
+      "exile_frontier:slag_regent/forgotten_ingot",
+      "exile_frontier:slag_regent/nether_depot"
     ]
   },
   {
@@ -530,7 +525,6 @@
       "exile_frontier:warden/gimbal",
       "exile_frontier:warden/deep_dark",
       "exile_frontier:warden/echo_shards",
-      "exile_frontier:warden/soundproof",
       "exile_frontier:warden/eldritch",
       "exile_frontier:warden/sculk_radar",
       "exile_frontier:warden/aether",
@@ -548,6 +542,7 @@
       "exile_frontier:warden/warden_falls",
       "exile_frontier:warden/sift",
       "exile_frontier:warden/snow_queen",
+      "exile_frontier:warden/quiet",
       "exile_frontier:warden/route_cinderite",
       "exile_frontier:warden/route_gimbal",
       "exile_frontier:warden/route_excavator",
@@ -619,7 +614,6 @@
       "exile_frontier:wither/fluix",
       "exile_frontier:wither/current",
       "exile_frontier:wither/refinery",
-      "exile_frontier:wither/diesel_engine",
       "exile_frontier:wither/laser",
       "exile_frontier:wither/silicon",
       "exile_frontier:wither/processor",
@@ -653,7 +647,9 @@
       "exile_frontier:wither/route_wither"
     ],
     "choices": [
-      "exile_frontier:wither/legendary_ink"
+      "exile_frontier:wither/legendary_ink",
+      "exile_frontier:wither/diesel_engine",
+      "exile_frontier:wither/clean_delivery"
     ]
   },
   {
@@ -665,10 +661,10 @@
       "exile_frontier:ender_dragon/route_starsteel",
       "exile_frontier:ender_dragon/route_seeds",
       "exile_frontier:ender_dragon/route_geiger",
-      "exile_frontier:ender_dragon/route_lining",
       "exile_frontier:ender_dragon/route_autocraft",
       "exile_frontier:ender_dragon/route_uranium",
       "exile_frontier:ender_dragon/route_reactor",
+      "exile_frontier:ender_dragon/route_lining",
       "exile_frontier:ender_dragon/route_cell",
       "exile_frontier:ender_dragon/route_airship",
       "exile_frontier:ender_dragon/route_archmage",
@@ -684,7 +680,6 @@
       "exile_frontier:ender_dragon/nether_star",
       "exile_frontier:ender_dragon/beacon",
       "exile_frontier:ender_dragon/geiger",
-      "exile_frontier:ender_dragon/lead_lining",
       "exile_frontier:ender_dragon/essence_seeds",
       "exile_frontier:ender_dragon/autocraft",
       "exile_frontier:ender_dragon/eyes",
@@ -697,15 +692,16 @@
       "exile_frontier:ender_dragon/battery",
       "exile_frontier:ender_dragon/dragon_falls",
       "exile_frontier:ender_dragon/eclipse",
+      "exile_frontier:ender_dragon/shielded",
       "exile_frontier:ender_dragon/route_star",
       "exile_frontier:ender_dragon/route_beacon",
       "exile_frontier:ender_dragon/route_starsteel",
       "exile_frontier:ender_dragon/route_seeds",
       "exile_frontier:ender_dragon/route_geiger",
-      "exile_frontier:ender_dragon/route_lining",
       "exile_frontier:ender_dragon/route_autocraft",
       "exile_frontier:ender_dragon/route_uranium",
       "exile_frontier:ender_dragon/route_reactor",
+      "exile_frontier:ender_dragon/route_lining",
       "exile_frontier:ender_dragon/route_cell",
       "exile_frontier:ender_dragon/route_airship",
       "exile_frontier:ender_dragon/route_archmage",
@@ -759,7 +755,6 @@
       "exile_frontier:above_the_sky/moon",
       "exile_frontier:above_the_sky/star_radar",
       "exile_frontier:above_the_sky/factory_building",
-      "exile_frontier:above_the_sky/ward_torch",
       "exile_frontier:above_the_sky/sapper_leviathan",
       "exile_frontier:above_the_sky/crane_foreman",
       "exile_frontier:above_the_sky/iron_harrier",
@@ -794,7 +789,9 @@
       "exile_frontier:above_the_sky/route_selenarch"
     ],
     "choices": [
-      "exile_frontier:above_the_sky/enderite"
+      "exile_frontier:above_the_sky/enderite",
+      "exile_frontier:above_the_sky/ward_torch",
+      "exile_frontier:above_the_sky/moon_food"
     ]
   },
   {
@@ -932,8 +929,6 @@
       "exile_core:engineering/grand_assembly"
     ],
     "choices": [
-      "exile_core:engineering/breaker",
-      "exile_core:engineering/logic",
       "exile_core:engineering/transformer"
     ]
   },
@@ -1007,9 +1002,7 @@
   {
     "root": "exile_core:kitchen/root",
     "main": [],
-    "choices": [
-      "exile_core:kitchen/board"
-    ]
+    "choices": []
   },
   {
     "root": "exile_core:library/root",

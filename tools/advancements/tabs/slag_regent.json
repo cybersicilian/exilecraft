@@ -410,7 +410,7 @@
         "foundry",
         "far_cuisine",
         "blazing",
-        "fireproof",
+        "route_fireproof",
         "apprentice",
         "cobalt",
         "netherite",
@@ -456,7 +456,7 @@
         "foundry",
         "far_cuisine",
         "blazing",
-        "fireproof",
+        "route_fireproof",
         "apprentice",
         "cobalt",
         "netherite",
@@ -824,6 +824,22 @@
         "exile_core:electric_heater"
       ]
     },
+    "nether_depot": {
+      "pillar": "store",
+      "parent": "nether",
+      "required": false,
+      "icon": "minecraft:chest_minecart",
+      "title": "Nether Supply Post",
+      "description": "Crouch and mark a single-item store in the Nether twice with paper. Draw stock and restore the mark with the store closed, or gather eight crimson or warped planks for a fireproof depot.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:work",
+          "match": "nether_depot",
+          "say": "Restore a supply in the Nether"
+        }
+      ]
+    },
     "route_scorch": {
       "pillar": "fight",
       "required": true,
@@ -974,17 +990,17 @@
       "parent": "route_nether"
     },
     "route_fireproof": {
-      "pillar": "build",
+      "pillar": "store",
       "required": true,
       "icon": "minecraft:crimson_fungus",
-      "title": "Wood that won't burn",
+      "title": "Supply a Nether Outpost",
       "frame": "task",
-      "description": "Cut crimson or warped stems from the Nether's fungus forests into planks. They don't burn. Gather 8.",
+      "description": "Crouch and mark a single-item store in the Nether twice with paper. Draw stock and restore the mark with the store closed, or gather eight crimson or warped planks for a fireproof depot.",
       "criteria": [
         {
           "kind": "advancement",
-          "match": "exile_frontier:slag_regent/fireproof",
-          "say": "Wood that won't burn"
+          "match": "exile_frontier:slag_regent/nether_depot|exile_frontier:slag_regent/fireproof",
+          "say": "Choose one: Nether Supply Post / Wood t…"
         }
       ],
       "parent": "route_nether"

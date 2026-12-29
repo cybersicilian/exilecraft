@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 10:21 MST, by codex-mcp-client: #3814 Minecraft Website Sign-In. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 10:21 MST, by codex-mcp-client: #3818 Campaign trials, powered chargers and Ledger verified offline. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-29 · [Open Progression #3818](https://github.com/cybersicilian/exilecraft/issues/3818)** · Acts 0–10 check working solutions. Survival pending (#3809, #3811).
+
 **2026-12-29 · [Minecraft Website Sign-In](server/README.md#minecraft-website-sign-in) · [#3814](https://github.com/cybersicilian/exilecraft/issues/3814)** · Pause → Website or `/website` links an online Java profile to the Almanac. Focused Java 21 and local HTTPS checks passed. Disabled pending #3798 paired activation.
 
 **2026-12-29 · Ledger #3793** · Goal buttons. Playtest pending.
@@ -94,8 +96,6 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [Settlement Register](docs/town-growth.md#reading-a-settlement) [#3812](https://github.com/cybersicilian/exilecraft/issues/3812)** · New and existing towns gain Town Hall signs and a Census Board with the roll, vacancies and growth advice. Isolated checks passed for 32 bearings, 28 layouts and reloads. Paired play pending.
 
-**2026-12-29 · Late acts #3811** · Acts 4–10 judge delivered goods, rail service, extraction, precision work, replenishment, breathable flight and the installed Cannon lens. Paper marks two stores for a live trial.
-
 **2026-12-29 · [Landfall storage #3809](https://github.com/cybersicilian/exilecraft/issues/3809)** · Stump stores and early stockpile credit lead to optional Act 1 chests and barrels after stockpile and copper. Fire and night still gate the route. See tools/advancements/test_landfall_storage.py.
 
 **2026-12-29 · #3801** · Party trade and nearby discovery sharing are integrated in `352ff644a` and `449e983bb`. The standalone trade staging check passed 10,000 randomized cases; paired acceptance remains open. This request prohibited Gradle and game boots.
@@ -105,8 +105,6 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 [Herbalism](docs/systems/body.md#herbalism) · 35 plants. Pair Core for #3810.
 
 **2026-12-29 · [Nightly .9 source cut](https://github.com/cybersicilian/exilecraft/issues/3798)** · 34 contributions. Recheck night9/check.py, check_reviews.py and stitch.py HEAD at cut. Use combined-3798.json overlay order, rebuild both sides with the server fixes, verify gameplay. Ledger regenerated against 470 indexed inputs.
-
-**2026-12-29 · Acts 0–3 #3809** · Working machinery, freight, commerce and storage choices. 45 route and guidance checks passed. Survival pending in #3798.
 
 **2026-12-29 · Recipe hover [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · PageSheet supplies hover colors. KitchenPages prints world conditions without block tag lookup. Recheck first Ledger recipe hover, Starfire and hidden items in paired .9.
 
@@ -167,6 +165,8 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 [28 December checks for towns, quest marks, bladder, meadow art, households, Veil, Ponder and crafting](docs/handoff/checks-2026-12-28-towns.md)
 
 ## Triage
+
+- Human, M, #3818 — Check improvised routes in Survival.
 
 - Human, S, #3814 — Pair the Worker, host credential and Core at #3798. Check two players, Find Me and revocation.
 
@@ -308,6 +308,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3818](https://github.com/cybersicilian/exilecraft/issues/3818) — Check saves, shared credit, cost and Crown firing.
 
 - [#3814](https://github.com/cybersicilian/exilecraft/issues/3814) — Follow [Paired Activation](server/README.md#paired-activation) for Minecraft Website Sign-In and verify a real online-mode session.
 
@@ -508,6 +510,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-29 10:22 MST** · codex-mcp-client · `h-938e0e` — #3798 Terrain 5e8f4760fd, 138 faces, 22 tests passed. **Next:** Check foliage and ores in .9.
 - **2026-12-29 10:22 MST** · codex-mcp-client · `h-3a39c2` — #3793 Goal buttons 15c52ff7be. **Next:** Playtest pins and queue in .9.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-29 10:21 MST** · codex-mcp-client · `h-9c9504` — #3818 Campaign trials, powered chargers and Ledger verified offline. **Next:** Combined Survival #3818. **Issues:** opened #3818.
 - **2026-12-29 10:19 MST** · codex-mcp-client · `h-f917ae` — #3816 Rope release and X/Z limits 2b5b7b4d7d. **Next:** Pair Core in #3798. **Issues:** opened #3816.
 <!-- /composite:deltas -->
 

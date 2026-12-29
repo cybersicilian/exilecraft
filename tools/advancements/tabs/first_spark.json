@@ -509,7 +509,7 @@
         "route_spark",
         "route_wires",
         "route_bronze",
-        "route_computer",
+        "route_logic",
         "route_magnet",
         "route_overhead",
         "route_wheels",
@@ -2087,6 +2087,22 @@
         "exile_core:storehouse_rack"
       ]
     },
+    "regulated": {
+      "pillar": "power",
+      "parent": "spark",
+      "required": false,
+      "icon": "minecraft:comparator",
+      "title": "Enough Is Enough",
+      "description": "Crouch and use paper twice on one store holding a single kind of item. Keep it closed. Draw stock for half a second, refill exactly to the mark and hold it for two seconds.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:work",
+          "match": "regulated",
+          "say": "Hold the stock target after a draw"
+        }
+      ]
+    },
     "route_core": {
       "pillar": "fight",
       "required": true,
@@ -2235,37 +2251,21 @@
         "exile_frontier:shards_and_steam/route_crafter"
       ]
     },
-    "route_computer": {
-      "pillar": "make",
+    "route_logic": {
+      "pillar": "power",
       "required": true,
-      "icon": "computercraft:disk",
-      "title": "A computer",
+      "icon": "exile_core:and_gate",
+      "title": "Enough Is Enough",
       "frame": "task",
-      "description": "At the Workbench, make a Computer (iron and tin sheets, glass panes, an electron tube, copper wire, cinnabar) and Monitors (iron sheets, glass panes, a tube). Place both.",
+      "description": "Crouch and use paper twice on one store holding a single kind of item. Keep it closed. Draw stock for half a second, refill exactly to the mark and hold it for two seconds.",
       "criteria": [
         {
           "kind": "advancement",
-          "match": "exile_frontier:first_spark/computer",
-          "say": "Computer"
+          "match": "exile_frontier:first_spark/regulated",
+          "say": "Enough Is Enough"
         }
       ],
       "parent": "route_spark"
-    },
-    "route_logic": {
-      "pillar": "make",
-      "required": true,
-      "icon": "exile_core:and_gate",
-      "title": "Wire logic gates or make a breaker switch",
-      "frame": "task",
-      "description": "Make a breaker switch to cut power without breaking the line. Learning to wire logic gates through engineering practice also counts.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_core:engineering/logic|exile_core:engineering/breaker",
-          "say": "Choose one: Logic / On a breaker"
-        }
-      ],
-      "parent": "route_computer"
     },
     "route_wheels": {
       "pillar": "move",
@@ -2283,7 +2283,7 @@
       ],
       "parent": "route_bronze",
       "after": [
-        "exile_frontier:shards_and_steam/route_battery"
+        "exile_frontier:shards_and_steam/route_steam"
       ]
     },
     "route_cannon": {

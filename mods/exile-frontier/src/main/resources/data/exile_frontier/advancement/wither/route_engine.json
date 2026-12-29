@@ -26,9 +26,10 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
+          "exile_frontier:wither/clean_delivery",
           "exile_frontier:wither/diesel_engine"
         ],
-        "any": false
+        "any": true
       }
     },
     "after": {

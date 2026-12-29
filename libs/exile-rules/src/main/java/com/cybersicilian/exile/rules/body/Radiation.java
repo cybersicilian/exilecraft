@@ -28,6 +28,11 @@ public final class Radiation {
         return Math.pow(0.5, Math.max(0, solid) + DENSE_HALVINGS * Math.max(0, dense));
     }
 
+    /** A survey must see a real source and at least the attenuation of one dense barrier. */
+    public static boolean shielded(double exposed, double measured) {
+        return exposed > 0 && measured >= 0 && measured <= exposed * transmitted(0, 1);
+    }
+
     /** The dose per second from a source of {@code activity} at squared distance {@code distSq}, through the walls. */
     public static double dose(double activity, double distSq, int solid, int dense) {
         if (activity <= 0) return 0;

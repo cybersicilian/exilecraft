@@ -35,7 +35,8 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:ender_dragon/route_reactor"
+          "exile_frontier:ender_dragon/route_reactor",
+          "exile_frontier:ender_dragon/route_lining"
         ],
         "any": false
       }

@@ -65,24 +65,6 @@
         "any": false
       }
     },
-    "after:exile_frontier:shards_and_steam/route_ejector": {
-      "trigger": "exile_core:earned",
-      "conditions": {
-        "advancements": [
-          "exile_frontier:shards_and_steam/route_ejector"
-        ],
-        "any": false
-      }
-    },
-    "after:exile_frontier:shards_and_steam/route_battery": {
-      "trigger": "exile_core:earned",
-      "conditions": {
-        "advancements": [
-          "exile_frontier:shards_and_steam/route_battery"
-        ],
-        "any": false
-      }
-    },
     "after:exile_frontier:shards_and_steam/route_grey": {
       "trigger": "exile_core:earned",
       "conditions": {
@@ -189,12 +171,6 @@
     ],
     [
       "after:exile_frontier:shards_and_steam/route_arm"
-    ],
-    [
-      "after:exile_frontier:shards_and_steam/route_ejector"
-    ],
-    [
-      "after:exile_frontier:shards_and_steam/route_battery"
     ],
     [
       "after:exile_frontier:shards_and_steam/route_grey"

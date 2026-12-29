@@ -33,6 +33,11 @@ public final class RadiationDose {
 
     /** The summed dose per second at {@code player} from source {@code s}'s blocks in range (before worn shielding). */
     public static double at(ServerPlayer player, Source s) {
+        return measure(player, s, null);
+    }
+
+    // Add the unshielded reading at this exact location to the same survey. No second world scan.
+    static double measure(ServerPlayer player, Source s, double[] exposed) {
         ServerLevel level = player.serverLevel();
         Vec3 eye = player.position().add(0, player.getBbHeight() * 0.6, 0);
         double r2 = (double) s.radius() * s.radius();
@@ -42,6 +47,7 @@ public final class RadiationDose {
             Vec3 c = Vec3.atCenterOf(be.getBlockPos());
             double d2 = c.distanceToSqr(eye);
             if (d2 > r2) return;
+            if (exposed != null) exposed[0] += Radiation.dose(s.amount(), d2, 0, 0);
             int[] walls = walls(level, eye, c, be.getBlockPos());
             dose[0] += Radiation.dose(s.amount(), d2, walls[0], walls[1]);
         });

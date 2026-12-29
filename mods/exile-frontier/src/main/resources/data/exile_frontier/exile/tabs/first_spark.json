@@ -10,7 +10,6 @@
     "exile_frontier:first_spark/route_magnet",
     "exile_frontier:first_spark/route_overhead",
     "exile_frontier:first_spark/route_vault",
-    "exile_frontier:first_spark/route_computer",
     "exile_frontier:first_spark/route_logic",
     "exile_frontier:first_spark/route_wheels",
     "exile_frontier:first_spark/route_cannon",
@@ -102,7 +101,8 @@
     "exile_frontier:first_spark/frame_glazing_lehr",
     "exile_frontier:first_spark/frame_milking_parlour",
     "exile_frontier:first_spark/frame_greenhouse",
-    "exile_frontier:first_spark/storehouse"
+    "exile_frontier:first_spark/storehouse",
+    "exile_frontier:first_spark/regulated"
   ],
   "required": [
     "exile_frontier:first_spark/overhead",
@@ -114,7 +114,6 @@
     "exile_frontier:first_spark/route_magnet",
     "exile_frontier:first_spark/route_overhead",
     "exile_frontier:first_spark/route_vault",
-    "exile_frontier:first_spark/route_computer",
     "exile_frontier:first_spark/route_logic",
     "exile_frontier:first_spark/route_wheels",
     "exile_frontier:first_spark/route_cannon",

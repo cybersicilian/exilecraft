@@ -443,7 +443,7 @@
         "nether_star",
         "beacon",
         "geiger",
-        "lead_lining",
+        "route_lining",
         "essence_seeds",
         "autocraft",
         "eyes",
@@ -851,6 +851,22 @@
         "hbm:rbmk_console"
       ]
     },
+    "shielded": {
+      "pillar": "survive",
+      "parent": "geiger",
+      "required": false,
+      "icon": "minecraft:water_bucket",
+      "title": "Behind the Shield",
+      "description": "Hold a Geiger counter within range of a fuel port, waste drum or RTG. Cut the radiation reaching your position to an eighth of the unshielded dose. The counter measures before armour.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:work",
+          "match": "shielded",
+          "say": "Block seven eighths of the dose"
+        }
+      ]
+    },
     "route_star": {
       "pillar": "fight",
       "required": true,
@@ -935,22 +951,6 @@
         "exile_frontier:wither/route_processor"
       ]
     },
-    "route_lining": {
-      "pillar": "survive",
-      "required": true,
-      "icon": "chemlib:lead_metal_block",
-      "title": "Lined with lead",
-      "frame": "task",
-      "description": "Work a lead sheet into your armour's lining at the worktable and wear it. It stops most of the dose.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:ender_dragon/lead_lining",
-          "say": "Lined with lead"
-        }
-      ],
-      "parent": "route_geiger"
-    },
     "route_autocraft": {
       "pillar": "store",
       "required": true,
@@ -984,7 +984,7 @@
           "say": "Hot rock"
         }
       ],
-      "parent": "route_lining"
+      "parent": "route_geiger"
     },
     "route_reactor": {
       "pillar": "power",
@@ -1001,6 +1001,22 @@
         }
       ],
       "parent": "route_uranium"
+    },
+    "route_lining": {
+      "pillar": "survive",
+      "required": true,
+      "icon": "chemlib:lead_metal_block",
+      "title": "Behind the Shield",
+      "frame": "task",
+      "description": "Hold a Geiger counter within range of a fuel port, waste drum or RTG. Cut the radiation reaching your position to an eighth of the unshielded dose. The counter measures before armour.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:ender_dragon/shielded",
+          "say": "Behind the Shield"
+        }
+      ],
+      "parent": "route_reactor"
     },
     "route_cell": {
       "pillar": "power",

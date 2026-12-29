@@ -2335,6 +2335,22 @@
         "exile_core:rain_cistern"
       ]
     },
+    "water": {
+      "pillar": "make",
+      "parent": "press",
+      "required": false,
+      "icon": "minecraft:water_bucket",
+      "title": "Water Where It’s Needed",
+      "description": "Crouch and use paper on the top of a dry block in the open. Bring flowing water over it. Or mark planted, damp farmland with paper.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:work",
+          "match": "water",
+          "say": "Bring water to a mark or irrigate a crop"
+        }
+      ]
+    },
     "route_coke": {
       "pillar": "power",
       "required": true,
@@ -2555,17 +2571,17 @@
       "parent": "route_brass"
     },
     "route_fluids": {
-      "pillar": "store",
+      "pillar": "make",
       "required": true,
       "icon": "create:fluid_tank",
-      "title": "Pipes and tanks",
+      "title": "Water Where It’s Needed",
       "frame": "task",
-      "description": "Place a Mechanical Pump and a Fluid Tank. Fit a cogwheel to a fluid pipe to make the pump. Surround a barrel with copper sheets to make the tank.",
+      "description": "Crouch and use paper on the top of a dry block in the open. Bring flowing water over it. Or mark planted, damp farmland with paper.",
       "criteria": [
         {
           "kind": "advancement",
-          "match": "exile_frontier:tolling_ring/pipes",
-          "say": "Pipes and Tanks"
+          "match": "exile_frontier:tolling_ring/water",
+          "say": "Water Where It’s Needed"
         }
       ],
       "parent": "route_cast_iron",

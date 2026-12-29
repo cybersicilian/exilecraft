@@ -95,11 +95,11 @@
         "any": false
       }
     },
-    "after:exile_frontier:wither/diesel_engine": {
+    "after:exile_frontier:wither/route_engine": {
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:wither/diesel_engine"
+          "exile_frontier:wither/route_engine"
         ],
         "any": false
       }
@@ -170,7 +170,7 @@
       "after:exile_frontier:wither/refinery"
     ],
     [
-      "after:exile_frontier:wither/diesel_engine"
+      "after:exile_frontier:wither/route_engine"
     ],
     [
       "after:exile_frontier:wither/laser"

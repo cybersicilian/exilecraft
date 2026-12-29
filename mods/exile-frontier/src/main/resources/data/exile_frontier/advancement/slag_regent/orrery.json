@@ -68,11 +68,11 @@
         "any": false
       }
     },
-    "after:exile_frontier:slag_regent/fireproof": {
+    "after:exile_frontier:slag_regent/route_fireproof": {
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:slag_regent/fireproof"
+          "exile_frontier:slag_regent/route_fireproof"
         ],
         "any": false
       }
@@ -143,7 +143,7 @@
       "after:exile_frontier:slag_regent/blazing"
     ],
     [
-      "after:exile_frontier:slag_regent/fireproof"
+      "after:exile_frontier:slag_regent/route_fireproof"
     ],
     [
       "after:exile_frontier:slag_regent/apprentice"

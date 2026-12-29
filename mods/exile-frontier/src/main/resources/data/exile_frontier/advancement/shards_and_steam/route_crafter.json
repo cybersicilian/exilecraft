@@ -9,7 +9,7 @@
       "modid": "exile_core"
     }
   ],
-  "parent": "exile_frontier:shards_and_steam/route_ejector",
+  "parent": "exile_frontier:shards_and_steam/route_arm",
   "display": {
     "icon": {
       "id": "create:mechanical_crafter"
@@ -40,7 +40,7 @@
       "conditions": {
         "advancements": [
           "exile_frontier:shards_and_steam/route_precision",
-          "exile_frontier:shards_and_steam/route_ejector"
+          "exile_frontier:shards_and_steam/route_arm"
         ],
         "any": false
       }

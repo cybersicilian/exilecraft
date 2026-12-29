@@ -65,11 +65,11 @@
         "any": false
       }
     },
-    "after:exile_frontier:first_spark/route_computer": {
+    "after:exile_frontier:first_spark/route_logic": {
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:first_spark/route_computer"
+          "exile_frontier:first_spark/route_logic"
         ],
         "any": false
       }
@@ -155,7 +155,7 @@
       "after:exile_frontier:first_spark/route_bronze"
     ],
     [
-      "after:exile_frontier:first_spark/route_computer"
+      "after:exile_frontier:first_spark/route_logic"
     ],
     [
       "after:exile_frontier:first_spark/route_magnet"

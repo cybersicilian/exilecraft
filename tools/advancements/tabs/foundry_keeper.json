@@ -896,6 +896,22 @@
         "create:mechanical_saw"
       ]
     },
+    "protected": {
+      "pillar": "fight",
+      "parent": "steel",
+      "required": false,
+      "icon": "minecraft:shield",
+      "title": "Take the Blow",
+      "description": "Survive a mob hit worth at least three hearts while cutting the damage by half or more. A complete suit of steel plate also counts.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:work",
+          "match": "protected",
+          "say": "Halve the damage from a heavy hit"
+        }
+      ]
+    },
     "route_heart": {
       "pillar": "fight",
       "required": true,
@@ -1129,14 +1145,14 @@
       "pillar": "fight",
       "required": true,
       "icon": "tconstruct:plate_helmet",
-      "title": "A full steel armour set",
+      "title": "Ready for a Heavy Hit",
       "frame": "task",
-      "description": "Cast steel plating and maille and assemble a full set of plate armour on the crafting stump: helmet, chestplate, leggings and boots.",
+      "description": "Survive a mob hit worth at least three hearts while cutting the damage by half or more. A complete suit of steel plate also counts.",
       "criteria": [
         {
           "kind": "advancement",
-          "match": "exile_frontier:foundry_keeper/steel_plate",
-          "say": "Steel Plate"
+          "match": "exile_frontier:foundry_keeper/protected|exile_frontier:foundry_keeper/steel_plate",
+          "say": "Choose one: Take the Blow / Steel Plate"
         }
       ],
       "parent": "route_forge"

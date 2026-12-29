@@ -26,17 +26,17 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_core:engineering/logic",
-          "exile_core:engineering/breaker"
+          "exile_frontier:first_spark/regulated"
         ],
-        "any": true
+        "any": false
       }
     },
     "after": {
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:first_spark/route_computer"
+          "exile_frontier:first_spark/route_spark",
+          "exile_frontier:first_spark/route_vault"
         ],
         "any": false
       }

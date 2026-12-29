@@ -2512,6 +2512,52 @@
    ]
   },
   {
+   "id": "exile_frontier:above_the_sky/moon_food",
+   "tab": "above_the_sky",
+   "tabTitle": "Above the Sky",
+   "node": "moon_food",
+   "act": 9,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "A Lunar Pantry",
+   "description": "Keep a sealed lunar home supplied. With its owner present, crouch and mark a store of one food twice with paper. Draw and restore stock with it closed. Or protect the yard with a Diamond Magnum Torch.",
+   "pillar": "settle",
+   "criteria": [
+    "Replenish a lunar pantry"
+   ],
+   "parent": "exile_frontier:above_the_sky/moon_home",
+   "after": [],
+   "stage": "/function exile_stage:above_the_sky/moon_food",
+   "commands": [
+    "# A Lunar Pantry (exile_frontier:above_the_sky/moon_food), act 9",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s from exile_frontier:ender_dragon/root",
+    "advancement grant @s only exile_frontier:above_the_sky/root",
+    "advancement grant @s until exile_frontier:above_the_sky/moon_home",
+    "exile trial skill all 65",
+    "give @s minecraft:dragon_breath 4",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"A Lunar Pantry\"}]"
+   ]
+  },
+  {
    "id": "exile_core:alchemy/cauldron",
    "tab": "alchemy",
    "tabTitle": "Alchemy",
@@ -6353,7 +6399,7 @@
     "exile_frontier:ender_dragon/nether_star",
     "exile_frontier:ender_dragon/beacon",
     "exile_frontier:ender_dragon/geiger",
-    "exile_frontier:ender_dragon/lead_lining",
+    "exile_frontier:ender_dragon/route_lining",
     "exile_frontier:ender_dragon/essence_seeds",
     "exile_frontier:ender_dragon/autocraft",
     "exile_frontier:ender_dragon/eyes",
@@ -6384,7 +6430,7 @@
     "advancement grant @s until exile_frontier:ender_dragon/nether_star",
     "advancement grant @s until exile_frontier:ender_dragon/beacon",
     "advancement grant @s until exile_frontier:ender_dragon/geiger",
-    "advancement grant @s until exile_frontier:ender_dragon/lead_lining",
+    "advancement grant @s until exile_frontier:ender_dragon/route_lining",
     "advancement grant @s until exile_frontier:ender_dragon/essence_seeds",
     "advancement grant @s until exile_frontier:ender_dragon/autocraft",
     "advancement grant @s until exile_frontier:ender_dragon/eyes",
@@ -7323,6 +7369,52 @@
     "exile trial skill all 55",
     "give @s minecraft:nether_star 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"RBMK Reactor\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:ender_dragon/shielded",
+   "tab": "ender_dragon",
+   "tabTitle": "The Ender Dragon",
+   "node": "shielded",
+   "act": 8,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Behind the Shield",
+   "description": "Hold a Geiger counter within range of a fuel port, waste drum or RTG. Cut the radiation reaching your position to an eighth of the unshielded dose. The counter measures before armour.",
+   "pillar": "survive",
+   "criteria": [
+    "Block seven eighths of the dose"
+   ],
+   "parent": "exile_frontier:ender_dragon/geiger",
+   "after": [],
+   "stage": "/function exile_stage:ender_dragon/shielded",
+   "commands": [
+    "# Behind the Shield (exile_frontier:ender_dragon/shielded), act 8",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s only exile_frontier:ender_dragon/root",
+    "advancement grant @s until exile_frontier:ender_dragon/geiger",
+    "exile trial skill all 55",
+    "give @s minecraft:nether_star 1",
+    "give @s exile_core:geiger_counter 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Behind the Shield\"}]"
    ]
   },
   {
@@ -9395,7 +9487,7 @@
     "exile_frontier:first_spark/route_spark",
     "exile_frontier:first_spark/route_wires",
     "exile_frontier:first_spark/route_bronze",
-    "exile_frontier:first_spark/route_computer",
+    "exile_frontier:first_spark/route_logic",
     "exile_frontier:first_spark/route_magnet",
     "exile_frontier:first_spark/route_overhead",
     "exile_frontier:first_spark/route_wheels",
@@ -9418,7 +9510,7 @@
     "advancement grant @s until exile_frontier:first_spark/route_spark",
     "advancement grant @s until exile_frontier:first_spark/route_wires",
     "advancement grant @s until exile_frontier:first_spark/route_bronze",
-    "advancement grant @s until exile_frontier:first_spark/route_computer",
+    "advancement grant @s until exile_frontier:first_spark/route_logic",
     "advancement grant @s until exile_frontier:first_spark/route_magnet",
     "advancement grant @s until exile_frontier:first_spark/route_overhead",
     "advancement grant @s until exile_frontier:first_spark/route_wheels",
@@ -11645,6 +11737,41 @@
     "exile trial skill all 15",
     "give @s createaddition:capacitor 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Fill the Storehouse\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:first_spark/regulated",
+   "tab": "first_spark",
+   "tabTitle": "First Spark",
+   "node": "regulated",
+   "act": 3,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Enough Is Enough",
+   "description": "Crouch and use paper twice on one store holding a single kind of item. Keep it closed. Draw stock for half a second, refill exactly to the mark and hold it for two seconds.",
+   "pillar": "power",
+   "criteria": [
+    "Hold the stock target after a draw"
+   ],
+   "parent": "exile_frontier:first_spark/spark",
+   "after": [],
+   "stage": "/function exile_stage:first_spark/regulated",
+   "commands": [
+    "# Enough Is Enough (exile_frontier:first_spark/regulated), act 3",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s only exile_frontier:first_spark/root",
+    "advancement grant @s until exile_frontier:first_spark/spark",
+    "exile trial skill all 15",
+    "give @s createaddition:capacitor 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Enough Is Enough\"}]"
    ]
   },
   {
@@ -14418,6 +14545,43 @@
    ]
   },
   {
+   "id": "exile_frontier:foundry_keeper/protected",
+   "tab": "foundry_keeper",
+   "tabTitle": "The Foundry Keeper",
+   "node": "protected",
+   "act": 4,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Take the Blow",
+   "description": "Survive a mob hit worth at least three hearts while cutting the damage by half or more. A complete suit of steel plate also counts.",
+   "pillar": "fight",
+   "criteria": [
+    "Halve the damage from a heavy hit"
+   ],
+   "parent": "exile_frontier:foundry_keeper/steel",
+   "after": [],
+   "stage": "/function exile_stage:foundry_keeper/protected",
+   "commands": [
+    "# Take the Blow (exile_frontier:foundry_keeper/protected), act 4",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s only exile_frontier:foundry_keeper/root",
+    "advancement grant @s until exile_frontier:foundry_keeper/steel",
+    "exile trial skill all 22",
+    "give @s alloyed:steel_ingot 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Take the Blow\"}]"
+   ]
+  },
+  {
    "id": "exile_core:gemcutting/geode",
    "tab": "gemcutting",
    "tabTitle": "Gemcutting",
@@ -16546,7 +16710,7 @@
    "exists": true,
    "hidden": false,
    "title": "Four Keys, Four Chargers",
-   "description": "Wake each of the crown's four chargers with star matter, then set a Reach key in each cradle: Motion, Heat, Current and Light.",
+   "description": "Set all four Reach keys on the crown. Wake each cradle with star matter, or crouch and use its key to draw 1,024 FE in one pulse from an output touching its north or south face.",
    "pillar": "power",
    "criteria": [
     "Set the four keys in the chargers"
@@ -23315,6 +23479,36 @@
    ]
   },
   {
+   "id": "exile_core:landfall/supper",
+   "tab": "landfall",
+   "tabTitle": "Landfall",
+   "node": "supper",
+   "act": 0,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Supper Under Cover",
+   "description": "Eat a meal inside a claimed home while the host is present, or eat three meals on the road.",
+   "pillar": "survive",
+   "criteria": [
+    "Eat at home or with a host"
+   ],
+   "parent": "exile_core:landfall/fire",
+   "after": [],
+   "stage": "/function exile_stage:landfall/supper",
+   "commands": [
+    "# Supper Under Cover (exile_core:landfall/supper), act 0",
+    "gamemode survival @s",
+    "advancement grant @s only exile_core:landfall/root",
+    "advancement grant @s until exile_core:landfall/fire",
+    "exile trial skill all 1",
+    "give @s exile_core:bow_drill 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Supper Under Cover\"}]"
+   ]
+  },
+  {
    "id": "exile_core:library/library",
    "tab": "library",
    "tabTitle": "The Library",
@@ -25233,8 +25427,6 @@
     "exile_frontier:shards_and_steam/route_precision",
     "exile_frontier:shards_and_steam/route_steam",
     "exile_frontier:shards_and_steam/route_arm",
-    "exile_frontier:shards_and_steam/route_ejector",
-    "exile_frontier:shards_and_steam/route_battery",
     "exile_frontier:shards_and_steam/route_grey",
     "exile_frontier:shards_and_steam/route_cupel",
     "exile_frontier:shards_and_steam/route_cave_map",
@@ -25259,8 +25451,6 @@
     "advancement grant @s until exile_frontier:shards_and_steam/route_precision",
     "advancement grant @s until exile_frontier:shards_and_steam/route_steam",
     "advancement grant @s until exile_frontier:shards_and_steam/route_arm",
-    "advancement grant @s until exile_frontier:shards_and_steam/route_ejector",
-    "advancement grant @s until exile_frontier:shards_and_steam/route_battery",
     "advancement grant @s until exile_frontier:shards_and_steam/route_grey",
     "advancement grant @s until exile_frontier:shards_and_steam/route_cupel",
     "advancement grant @s until exile_frontier:shards_and_steam/route_cave_map",
@@ -27236,6 +27426,39 @@
    ]
   },
   {
+   "id": "exile_frontier:shards_and_steam/gap",
+   "tab": "shards_and_steam",
+   "tabTitle": "Shards and Steam",
+   "node": "gap",
+   "act": 2,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Mind the Gap",
+   "description": "Crouch and use paper on two single-item stores of the same goods at least eight blocks apart. Keep both closed. Draw from the first and deliver to the second. Stay within 48 blocks of both.",
+   "pillar": "make",
+   "criteria": [
+    "Move goods between the marked stores"
+   ],
+   "parent": "exile_frontier:shards_and_steam/precision",
+   "after": [],
+   "stage": "/function exile_stage:shards_and_steam/gap",
+   "commands": [
+    "# Mind the Gap (exile_frontier:shards_and_steam/gap), act 2",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s only exile_frontier:shards_and_steam/root",
+    "advancement grant @s until exile_frontier:shards_and_steam/precision",
+    "exile trial skill all 10",
+    "give @s create:precision_mechanism 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Mind the Gap\"}]"
+   ]
+  },
+  {
    "id": "exile_frontier:slag_regent/scorchsteel",
    "tab": "slag_regent",
    "tabTitle": "Heat and Storm",
@@ -28010,7 +28233,7 @@
     "exile_frontier:slag_regent/foundry",
     "exile_frontier:slag_regent/far_cuisine",
     "exile_frontier:slag_regent/blazing",
-    "exile_frontier:slag_regent/fireproof",
+    "exile_frontier:slag_regent/route_fireproof",
     "exile_frontier:slag_regent/apprentice",
     "exile_frontier:slag_regent/cobalt",
     "exile_frontier:slag_regent/netherite",
@@ -28037,7 +28260,7 @@
     "advancement grant @s until exile_frontier:slag_regent/foundry",
     "advancement grant @s until exile_frontier:slag_regent/far_cuisine",
     "advancement grant @s until exile_frontier:slag_regent/blazing",
-    "advancement grant @s until exile_frontier:slag_regent/fireproof",
+    "advancement grant @s until exile_frontier:slag_regent/route_fireproof",
     "advancement grant @s until exile_frontier:slag_regent/apprentice",
     "advancement grant @s until exile_frontier:slag_regent/cobalt",
     "advancement grant @s until exile_frontier:slag_regent/netherite",
@@ -28049,7 +28272,6 @@
     "give @s exile_frontier:scorchsteel_ingot 1",
     "give @s tconstruct:foundry_controller 1",
     "give @s create:blaze_cake 1",
-    "give @s minecraft:crimson_planks 8",
     "give @s ars_nouveau:apprentice_spell_book 1",
     "give @s tconstruct:cobalt_ingot 1",
     "give @s minecraft:netherite_ingot 1",
@@ -28121,7 +28343,7 @@
     "exile_frontier:slag_regent/foundry",
     "exile_frontier:slag_regent/far_cuisine",
     "exile_frontier:slag_regent/blazing",
-    "exile_frontier:slag_regent/fireproof",
+    "exile_frontier:slag_regent/route_fireproof",
     "exile_frontier:slag_regent/apprentice",
     "exile_frontier:slag_regent/cobalt",
     "exile_frontier:slag_regent/netherite",
@@ -28148,7 +28370,7 @@
     "advancement grant @s until exile_frontier:slag_regent/foundry",
     "advancement grant @s until exile_frontier:slag_regent/far_cuisine",
     "advancement grant @s until exile_frontier:slag_regent/blazing",
-    "advancement grant @s until exile_frontier:slag_regent/fireproof",
+    "advancement grant @s until exile_frontier:slag_regent/route_fireproof",
     "advancement grant @s until exile_frontier:slag_regent/apprentice",
     "advancement grant @s until exile_frontier:slag_regent/cobalt",
     "advancement grant @s until exile_frontier:slag_regent/netherite",
@@ -28160,7 +28382,6 @@
     "give @s exile_frontier:scorchsteel_ingot 1",
     "give @s tconstruct:foundry_controller 1",
     "give @s create:blaze_cake 1",
-    "give @s minecraft:crimson_planks 8",
     "give @s ars_nouveau:apprentice_spell_book 1",
     "give @s tconstruct:cobalt_ingot 1",
     "give @s minecraft:netherite_ingot 1",
@@ -28908,6 +29129,44 @@
     "advancement grant @s until exile_frontier:slag_regent/root",
     "exile trial skill all 30",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Evaporation Tower\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:slag_regent/nether_depot",
+   "tab": "slag_regent",
+   "tabTitle": "Heat and Storm",
+   "node": "nether_depot",
+   "act": 5,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Nether Supply Post",
+   "description": "Crouch and mark a single-item store in the Nether twice with paper. Draw stock and restore the mark with the store closed, or gather eight crimson or warped planks for a fireproof depot.",
+   "pillar": "store",
+   "criteria": [
+    "Restore a supply in the Nether"
+   ],
+   "parent": "exile_frontier:slag_regent/nether",
+   "after": [],
+   "stage": "/function exile_stage:slag_regent/nether_depot",
+   "commands": [
+    "# Nether Supply Post (exile_frontier:slag_regent/nether_depot), act 5",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s only exile_frontier:slag_regent/root",
+    "advancement grant @s until exile_frontier:slag_regent/nether",
+    "exile trial skill all 30",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Nether Supply Post\"}]"
    ]
   },
   {
@@ -30646,7 +30905,7 @@
    "exists": false,
    "hidden": false,
    "title": "Horse Power",
-   "description": "Leash a horse to a horse crank. Run a shaft to a millstone and stay within 12 blocks of the stone while the horse grinds a batch.",
+   "description": "Feed an adult cow or horse and leash it to a horse crank on a clear 7 by 7 dirt pad. Run a shaft to a millstone and stay within 12 blocks of the stone while it grinds a batch.",
    "pillar": "power",
    "criteria": [
     "Mill a batch with horse power"
@@ -33184,6 +33443,37 @@
    ]
   },
   {
+   "id": "exile_frontier:tolling_ring/water",
+   "tab": "tolling_ring",
+   "tabTitle": "The Tolling Ring",
+   "node": "water",
+   "act": 1,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Water Where It’s Needed",
+   "description": "Crouch and use paper on the top of a dry block in the open. Bring flowing water over it. Or mark planted, damp farmland with paper.",
+   "pillar": "make",
+   "criteria": [
+    "Bring water to a mark or irrigate a crop"
+   ],
+   "parent": "exile_frontier:tolling_ring/press",
+   "after": [],
+   "stage": "/function exile_stage:tolling_ring/water",
+   "commands": [
+    "# Water Where It’s Needed (exile_frontier:tolling_ring/water), act 1",
+    "gamemode survival @s",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s only exile_frontier:tolling_ring/root",
+    "advancement grant @s until exile_frontier:tolling_ring/press",
+    "exile trial skill all 5",
+    "give @s create:mechanical_press 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Water Where It\\u2019s Needed\"}]"
+   ]
+  },
+  {
    "id": "exile_frontier:warden/cinderite",
    "tab": "warden",
    "tabTitle": "The Warden",
@@ -34176,7 +34466,7 @@
     "exile_frontier:warden/deep_dark",
     "exile_frontier:warden/echo_shards",
     "exile_frontier:warden/tuning_bell",
-    "exile_frontier:warden/soundproof",
+    "exile_frontier:warden/route_soundproof",
     "exile_frontier:warden/eldritch",
     "exile_frontier:warden/route_shelf",
     "exile_frontier:warden/aether",
@@ -34209,7 +34499,7 @@
     "advancement grant @s until exile_frontier:warden/deep_dark",
     "advancement grant @s until exile_frontier:warden/echo_shards",
     "advancement grant @s until exile_frontier:warden/tuning_bell",
-    "advancement grant @s until exile_frontier:warden/soundproof",
+    "advancement grant @s until exile_frontier:warden/route_soundproof",
     "advancement grant @s until exile_frontier:warden/eldritch",
     "advancement grant @s until exile_frontier:warden/route_shelf",
     "advancement grant @s until exile_frontier:warden/aether",
@@ -34223,7 +34513,6 @@
     "give @s exile_frontier:orrery_gimbal 1",
     "give @s minecraft:echo_shard 1",
     "give @s exile_frontier:sculk_tuning_bell 1",
-    "give @s deeperdarker:soundproof_glass 1",
     "give @s irons_spellbooks:eldritch_manuscript 1",
     "give @s aether:icestone 1",
     "give @s aether:ambrosium_torch 1",
@@ -34861,6 +35150,48 @@
     "advancement grant @s until exile_frontier:warden/root",
     "exile trial skill all 38",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Gas Wash Plant\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:warden/quiet",
+   "tab": "warden",
+   "tabTitle": "The Warden",
+   "node": "quiet",
+   "act": 6,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Without a Sound",
+   "description": "Crouch and use paper on a quiet, naturally grown shrieker that can summon a Warden. Mine a block that drops goods within eight blocks of it. Stay nearby until the vibrations pass.",
+   "pillar": "build",
+   "criteria": [
+    "Keep the marked shrieker silent"
+   ],
+   "parent": "exile_frontier:warden/echo_shards",
+   "after": [],
+   "stage": "/function exile_stage:warden/quiet",
+   "commands": [
+    "# Without a Sound (exile_frontier:warden/quiet), act 6",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s only exile_frontier:warden/root",
+    "advancement grant @s until exile_frontier:warden/echo_shards",
+    "exile trial skill all 38",
+    "give @s minecraft:echo_shard 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Without a Sound\"}]"
    ]
   },
   {
@@ -35794,7 +36125,7 @@
     "exile_frontier:wither/fluix",
     "exile_frontier:wither/current",
     "exile_frontier:wither/refinery",
-    "exile_frontier:wither/diesel_engine",
+    "exile_frontier:wither/route_engine",
     "exile_frontier:wither/laser",
     "exile_frontier:wither/silicon",
     "exile_frontier:wither/processor",
@@ -35828,7 +36159,7 @@
     "advancement grant @s until exile_frontier:wither/fluix",
     "advancement grant @s until exile_frontier:wither/current",
     "advancement grant @s until exile_frontier:wither/refinery",
-    "advancement grant @s until exile_frontier:wither/diesel_engine",
+    "advancement grant @s until exile_frontier:wither/route_engine",
     "advancement grant @s until exile_frontier:wither/laser",
     "advancement grant @s until exile_frontier:wither/silicon",
     "advancement grant @s until exile_frontier:wither/processor",
@@ -35842,7 +36173,6 @@
     "give @s oritech:powered_furnace_block 1",
     "give @s oritech:still_oil_bucket 1",
     "give @s oritech:refinery_block 1",
-    "give @s createdieselgenerators:diesel_engine 1",
     "give @s oritech:laser_arm_block 1",
     "give @s ae2:silicon 1",
     "give @s create_mechanical_extruder:mechanical_extruder 1",
@@ -36829,6 +37159,49 @@
     "advancement grant @s until exile_frontier:wither/root",
     "exile trial skill all 46",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Grand Assembly Table\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:wither/clean_delivery",
+   "tab": "wither",
+   "tabTitle": "The Wither",
+   "node": "clean_delivery",
+   "act": 7,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Clean Delivery",
+   "description": "Move goods from outside into a clean room. Crouch and mark two closed stores of the same goods with paper, source first, eight blocks apart or farther. Or place a diesel engine to power your works.",
+   "pillar": "power",
+   "criteria": [
+    "Deliver into a clean room"
+   ],
+   "parent": "exile_frontier:wither/clean_room",
+   "after": [],
+   "stage": "/function exile_stage:wither/clean_delivery",
+   "commands": [
+    "# Clean Delivery (exile_frontier:wither/clean_delivery), act 7",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s only exile_frontier:wither/root",
+    "advancement grant @s until exile_frontier:wither/clean_room",
+    "exile trial skill all 46",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Clean Delivery\"}]"
    ]
   }
  ],
@@ -37903,16 +38276,16 @@
    },
    {
     "id": "eat",
-    "title": "Eat well",
+    "title": "Eat Well",
     "ways": [
      {
-      "ref": "landfall/table"
+      "ref": "landfall/supper"
      },
      {
-      "ref": "kitchen/board"
+      "ref": "landfall/table"
      }
     ],
-    "description": "Eat three meals as you get hungry, or place a cutting board. Use a knife on the board to prepare food for the next meal.",
+    "description": "Eat a meal inside a claimed home while the host is present, or eat three meals on the road.",
     "icon": "minecraft:apple",
     "needs": [
      "0/food",
@@ -38361,10 +38734,10 @@
    },
    {
     "id": "fluids",
-    "title": "Pipes and tanks",
+    "title": "Water Where It’s Needed",
     "ways": [
      {
-      "ref": "tolling_ring/pipes"
+      "ref": "tolling_ring/water"
      }
     ],
     "icon": "create:fluid_tank",
@@ -38658,45 +39031,23 @@
     ]
    },
    {
-    "id": "battery",
-    "title": "Kinetic battery",
-    "ways": [
-     {
-      "ref": "shards_and_steam/battery"
-     }
-    ],
-    "icon": "create_connected:brake",
-    "needs": [
-     "2/steam"
-    ],
-    "locks": [
-     "create_connected:kinetic_battery"
-    ]
-   },
-   {
     "id": "arm",
-    "title": "Mechanical arm",
+    "title": "Mind the Gap",
     "ways": [
      {
-      "ref": "shards_and_steam/arm"
+      "ref": "shards_and_steam/gap"
      }
     ],
     "icon": "create:brass_hand",
-    "needs": [
-     "2/precision"
-    ]
-   },
-   {
-    "id": "ejector",
-    "title": "Weighted ejector",
-    "ways": [
-     {
-      "ref": "shards_and_steam/ejector"
-     }
+    "lock_items": [
+     "create_connected:kinetic_battery"
     ],
-    "icon": "create:weighted_ejector",
     "needs": [
-     "2/arm"
+     "2/steam",
+     "2/precision"
+    ],
+    "locks": [
+     "create_connected:kinetic_battery"
     ]
    },
    {
@@ -39058,36 +39409,24 @@
     ]
    },
    {
-    "id": "computer",
-    "title": "A computer",
+    "id": "logic",
+    "icon": "exile_core:and_gate",
+    "title": "Enough Is Enough",
     "ways": [
      {
-      "ref": "first_spark/computer"
+      "ref": "first_spark/regulated"
      }
     ],
-    "icon": "computercraft:disk",
+    "lock_items": [
+     "computercraft:computer_normal",
+     "computercraft:monitor_normal"
+    ],
     "needs": [
      "3/spark"
     ],
     "locks": [
      "computercraft:computer_normal",
      "computercraft:monitor_normal"
-    ]
-   },
-   {
-    "id": "logic",
-    "title": "Wire logic gates or make a breaker switch",
-    "ways": [
-     {
-      "ref": "engineering/logic"
-     },
-     {
-      "ref": "engineering/breaker"
-     }
-    ],
-    "description": "Make a breaker switch to cut power without breaking the line. Learning to wire logic gates through engineering practice also counts.",
-    "needs": [
-     "3/computer"
     ]
    },
    {
@@ -39100,7 +39439,7 @@
     ],
     "icon": "simulated:velocity_sensor",
     "needs": [
-     "2/battery",
+     "2/steam",
      "3/bronze"
     ]
    },
@@ -39430,13 +39769,17 @@
    },
    {
     "id": "armour",
-    "title": "A full steel armour set",
+    "title": "Ready for a Heavy Hit",
     "ways": [
+     {
+      "ref": "foundry_keeper/protected"
+     },
      {
       "ref": "foundry_keeper/steel_plate"
      }
     ],
     "icon": "tconstruct:plate_helmet",
+    "description": "Survive a mob hit worth at least three hearts while cutting the damage by half or more. A complete suit of steel plate also counts.",
     "needs": [
      "4/forge"
     ]
@@ -39618,13 +39961,17 @@
    },
    {
     "id": "fireproof",
-    "title": "Wood that won't burn",
+    "title": "Supply a Nether Outpost",
     "ways": [
+     {
+      "ref": "slag_regent/nether_depot"
+     },
      {
       "ref": "slag_regent/fireproof"
      }
     ],
     "icon": "minecraft:crimson_fungus",
+    "description": "Crouch and mark a single-item store in the Nether twice with paper. Draw stock and restore the mark with the store closed, or gather eight crimson or warped planks for a fireproof depot.",
     "needs": [
      "5/nether"
     ]
@@ -40075,10 +40422,10 @@
    },
    {
     "id": "soundproof",
-    "title": "Build silent",
+    "title": "Without a Sound",
     "ways": [
      {
-      "ref": "warden/soundproof"
+      "ref": "warden/quiet"
      }
     ],
     "icon": "minecraft:glass",
@@ -40324,13 +40671,17 @@
    },
    {
     "id": "engine",
-    "title": "Combustion",
+    "title": "Supply the Works",
     "ways": [
+     {
+      "ref": "wither/clean_delivery"
+     },
      {
       "ref": "wither/diesel_engine"
      }
     ],
     "icon": "createdieselgenerators:engine_piston",
+    "description": "Move goods from outside into a clean room. Crouch and mark two closed stores of the same goods with paper, source first, eight blocks apart or farther. Or place a diesel engine to power your works.",
     "needs": [
      "7/oil"
     ],
@@ -40596,19 +40947,6 @@
     ]
    },
    {
-    "id": "lining",
-    "title": "Lined with lead",
-    "ways": [
-     {
-      "ref": "ender_dragon/lead_lining"
-     }
-    ],
-    "icon": "chemlib:lead_metal_block",
-    "needs": [
-     "8/geiger"
-    ]
-   },
-   {
     "id": "autocraft",
     "title": "Replace What You Use (signature)",
     "ways": [
@@ -40631,7 +40969,7 @@
      }
     ],
     "needs": [
-     "8/lining"
+     "8/geiger"
     ]
    },
    {
@@ -40648,6 +40986,19 @@
     ],
     "locks": [
      "oritech:reactor_controller"
+    ]
+   },
+   {
+    "id": "lining",
+    "title": "Behind the Shield",
+    "ways": [
+     {
+      "ref": "ender_dragon/shielded"
+     }
+    ],
+    "icon": "chemlib:lead_metal_block",
+    "needs": [
+     "8/reactor"
     ]
    },
    {
@@ -40991,13 +41342,17 @@
    },
    {
     "id": "ward",
-    "title": "A ward over the yard",
+    "title": "Keep the Colony Supplied or Guarded",
     "ways": [
+     {
+      "ref": "above_the_sky/moon_food"
+     },
      {
       "ref": "above_the_sky/ward_torch"
      }
     ],
     "icon": "magnumtorch:diamond_magnum_torch",
+    "description": "Keep a sealed lunar home supplied. With its owner present, crouch and mark a store of one food twice with paper. Draw and restore stock with it closed. Or protect the yard with a Diamond Magnum Torch.",
     "needs": [
      "9/moon_home"
     ]

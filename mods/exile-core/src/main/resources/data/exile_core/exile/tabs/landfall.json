@@ -145,7 +145,8 @@
     "exile_core:landfall/mill_bearing",
     "exile_core:landfall/mill_coop",
     "exile_core:landfall/frame_gravel_riddle",
-    "exile_core:landfall/harvest"
+    "exile_core:landfall/harvest",
+    "exile_core:landfall/supper"
   ],
   "required": [
     "exile_core:landfall/turning",

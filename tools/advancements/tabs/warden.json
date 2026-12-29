@@ -437,7 +437,7 @@
         "deep_dark",
         "echo_shards",
         "tuning_bell",
-        "soundproof",
+        "route_soundproof",
         "eldritch",
         "route_shelf",
         "aether",
@@ -717,6 +717,22 @@
         "minecraft:redstone_block"
       ]
     },
+    "quiet": {
+      "pillar": "build",
+      "parent": "echo_shards",
+      "required": false,
+      "icon": "minecraft:white_wool",
+      "title": "Without a Sound",
+      "description": "Crouch and use paper on a quiet, naturally grown shrieker that can summon a Warden. Mine a block that drops goods within eight blocks of it. Stay nearby until the vibrations pass.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:work",
+          "match": "quiet",
+          "say": "Keep the marked shrieker silent"
+        }
+      ]
+    },
     "route_cinderite": {
       "pillar": "fight",
       "required": true,
@@ -973,17 +989,14 @@
       "pillar": "build",
       "required": true,
       "icon": "minecraft:glass",
-      "title": "Build silent",
+      "title": "Without a Sound",
       "frame": "task",
-      "requires": [
-        "deeperdarker"
-      ],
-      "description": "Fuse sculk into glass for Soundproof Glass. Sculk can't hear through it, so you can work behind it beside a shrieker.",
+      "description": "Crouch and use paper on a quiet, naturally grown shrieker that can summon a Warden. Mine a block that drops goods within eight blocks of it. Stay nearby until the vibrations pass.",
       "criteria": [
         {
           "kind": "advancement",
-          "match": "exile_frontier:warden/soundproof",
-          "say": "Building silent"
+          "match": "exile_frontier:warden/quiet",
+          "say": "Without a Sound"
         }
       ],
       "parent": "route_echo"

@@ -19,7 +19,7 @@
   "shards_and_steam": {
     "route": [
       ["bellbronze", "cupel", "grey", "alloys", "boiler"],
-      ["steam", "arm", "ejector", "crafter", "crush"],
+      ["steam", "arm", "crafter", "crush"],
       ["backpack", "cave_map", "cave", "conduit", "dissonance"],
       ["ward", "dissonance"], ["raid", "matriarch"]
     ],
@@ -27,7 +27,7 @@
   },
   "first_spark": {
     "route": [
-      ["spark", "vault", "computer", "logic"],
+      ["spark", "vault", "logic"],
       ["overhead", "wheels", "cannon", "monument"],
       ["magnet", "shrine"], ["upgrade", "mossback"], ["novice", "mossback"]
     ],
@@ -68,7 +68,7 @@
   "ender_dragon": {
     "route": [
       ["beacon", "autocraft"],
-      ["starsteel", "geiger", "lining", "uranium", "reactor", "cell", "airship", "eyes"],
+      ["starsteel", "geiger", "uranium", "reactor", "lining", "cell", "airship", "eyes"],
       ["archmage", "gate"]
     ],
     "side": [["the_end", "draconium", "fusion", "singularity"], ["reactor", "atomic_forge", "machine_addons"]]

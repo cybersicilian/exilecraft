@@ -26,9 +26,10 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
+          "exile_frontier:foundry_keeper/protected",
           "exile_frontier:foundry_keeper/steel_plate"
         ],
-        "any": false
+        "any": true
       }
     },
     "after": {

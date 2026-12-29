@@ -26,7 +26,7 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:tolling_ring/pipes"
+          "exile_frontier:tolling_ring/water"
         ],
         "any": false
       }

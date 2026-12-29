@@ -26,7 +26,7 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:shards_and_steam/arm"
+          "exile_frontier:shards_and_steam/gap"
         ],
         "any": false
       }
@@ -35,7 +35,15 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:shards_and_steam/route_precision",
+          "exile_frontier:shards_and_steam/route_precision"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:shards_and_steam/route_steam": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
           "exile_frontier:shards_and_steam/route_steam"
         ],
         "any": false
@@ -48,6 +56,9 @@
     ],
     [
       "after"
+    ],
+    [
+      "after:exile_frontier:shards_and_steam/route_steam"
     ]
   ]
 }

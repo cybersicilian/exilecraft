@@ -20,8 +20,8 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_core:landfall/table",
-          "exile_core:kitchen/board"
+          "exile_core:landfall/supper",
+          "exile_core:landfall/table"
         ],
         "any": true
       }

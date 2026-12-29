@@ -24,7 +24,7 @@ advancement grant @s until exile_frontier:wither/certus
 advancement grant @s until exile_frontier:wither/fluix
 advancement grant @s until exile_frontier:wither/current
 advancement grant @s until exile_frontier:wither/refinery
-advancement grant @s until exile_frontier:wither/diesel_engine
+advancement grant @s until exile_frontier:wither/route_engine
 advancement grant @s until exile_frontier:wither/laser
 advancement grant @s until exile_frontier:wither/silicon
 advancement grant @s until exile_frontier:wither/processor
@@ -38,7 +38,6 @@ give @s ae2:fluix_crystal 1
 give @s oritech:powered_furnace_block 1
 give @s oritech:still_oil_bucket 1
 give @s oritech:refinery_block 1
-give @s createdieselgenerators:diesel_engine 1
 give @s oritech:laser_arm_block 1
 give @s ae2:silicon 1
 give @s create_mechanical_extruder:mechanical_extruder 1

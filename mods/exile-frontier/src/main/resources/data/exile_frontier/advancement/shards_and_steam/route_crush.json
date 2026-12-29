@@ -5,7 +5,7 @@
       "modid": "create"
     }
   ],
-  "parent": "exile_frontier:shards_and_steam/route_ejector",
+  "parent": "exile_frontier:shards_and_steam/route_arm",
   "display": {
     "icon": {
       "id": "create:crushed_raw_iron"

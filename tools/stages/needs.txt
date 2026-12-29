@@ -60,9 +60,7 @@ grey: cupel 1:iron_tool
 alloys: cupel 1:smeltery
 boiler: 1:fluids 1:cast_iron
 steam: boiler precision
-battery: steam
-arm: precision
-ejector: arm
+arm: steam precision
 crafter: precision
 # Crushing wheels are built at mechanical crafters (brass casing, electron tube of copper wire), so crushing follows
 # the crafter, in Act 2 (Ian, 2026-12-16, by card). Before, it came ahead of brass and its lock held brass's blaze
@@ -88,9 +86,8 @@ bronze: spark 1:smeltery
 wires: spark 1:wire
 overhead: wires magnet 2:steam
 vault: 2:crafter
-computer: spark
-logic: computer
-wheels: 2:battery bronze
+logic: spark
+wheels: 2:steam bronze
 magnetic: spark
 magnet: magnetic
 cannon: bronze
@@ -202,9 +199,9 @@ beacon: star
 starsteel: star
 seeds: star
 geiger: 7:processor
-lining: geiger
+lining: reactor
 autocraft: star 7:processor
-uranium: lining
+uranium: geiger
 reactor: uranium
 cell: reactor
 airship: starsteel

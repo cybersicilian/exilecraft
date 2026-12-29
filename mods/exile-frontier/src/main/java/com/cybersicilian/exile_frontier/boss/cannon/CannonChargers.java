@@ -24,6 +24,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.EndRodBlock;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 
@@ -32,7 +33,7 @@ import net.neoforged.neoforge.event.level.BlockEvent;
  * and a copper cap with a lodestone cradle in it ({@code CannonBarrel.chargers}); this makes them work, with no block
  * of its own, so worlds generated before it are charged the same way.
  * <ul>
- *   <li><b>Wake:</b> star matter used on the cradle wakes it; a light rises on each of the four grates at its foot.</li>
+ *   <li><b>Wake:</b> star matter or a pulse drawn while seating a key wakes the cradle; a light rises on each of the four grates at its foot.</li>
  *   <li><b>Load:</b> a Reach key used on a woken cradle is set in it; a light stands on the cradle. Sneak with an
  *       empty hand to take it back out. Four different keys in the four chargers charge the gun.</li>
  *   <li><b>The Starseed:</b> once the Archon has fallen, a Starseed used on a woken, empty cradle is taken and the
@@ -85,6 +86,30 @@ public final class CannonChargers {
                 .ifPresent(k -> Block.popResource(level, e.getPos(), keyStack(k)));
     }
 
+    /** Explicit sneak-use only. Leave weak outputs untouched and never load a neighboring chunk. */
+    private static boolean drawPulse(ServerLevel level, ServerPlayer player, BlockPos cradle, CannonData data) {
+        final int pulse = 1024;
+        for (Direction side : Direction.Plane.HORIZONTAL) {
+            BlockPos at = cradle.relative(side);
+            if (!level.isLoaded(at) || !level.mayInteract(player, at)) continue;
+            var supply = level.getCapability(Capabilities.EnergyStorage.BLOCK, at, side.getOpposite());
+            if (supply == null || !supply.canExtract() || supply.extractEnergy(pulse, true) != pulse) continue;
+            if (supply.extractEnergy(pulse, false) != pulse || !data.wake(cradle)) return false;
+            announceWake(level, player, cradle);
+            return true;
+        }
+        return false;
+    }
+
+    private static void announceWake(ServerLevel level, ServerPlayer player, BlockPos cradle) {
+        lightGrates(level, cradle);
+        level.playSound(null, cradle, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 1.0F, 1.4F);
+        level.sendParticles(ParticleTypes.END_ROD, cradle.getX() + 0.5, cradle.getY() + 1.2, cradle.getZ() + 0.5,
+                40, 0.6, 0.6, 0.6, 0.05);
+        Cue.done(level, cradle);
+        ExileHints.fire(player, HINT, "wake");
+    }
+
     /** A player uses a held stack on a cradle that is already known to be a charger. PASS when it means nothing here. */
     public static InteractionResult use(ServerLevel level, ServerPlayer player, BlockPos cradle, ItemStack held) {
         CannonData data = CannonData.get(level.getServer());
@@ -94,12 +119,7 @@ public final class CannonChargers {
                 return InteractionResult.SUCCESS;
             }
             held.consume(1, player);
-            lightGrates(level, cradle);
-            level.playSound(null, cradle, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 1.0F, 1.4F);
-            level.sendParticles(ParticleTypes.END_ROD, cradle.getX() + 0.5, cradle.getY() + 1.2, cradle.getZ() + 0.5,
-                    40, 0.6, 0.6, 0.6, 0.05);
-            Cue.done(level, cradle);
-            ExileHints.fire(player, HINT, "wake");
+            announceWake(level, player, cradle);
             return InteractionResult.SUCCESS;
         }
         if (Recurrence.isStarseed(held)) {
@@ -109,7 +129,7 @@ public final class CannonChargers {
         Optional<CannonKey> key = CannonKey.of(held);
         if (key.isPresent()) {
             CannonData.Charger c = data.charger(cradle);
-            if (!c.awake()) {
+            if (!c.awake() && !(player.isShiftKeyDown() && drawPulse(level, player, cradle, data))) {
                 Cue.want(player, cradle, Cue.of(CannonRegistry.STAR_MATTER));
                 return InteractionResult.SUCCESS;
             }

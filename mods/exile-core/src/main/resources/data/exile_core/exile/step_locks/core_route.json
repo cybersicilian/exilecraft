@@ -184,11 +184,14 @@
    ]
   },
   {
-   "key": "2/battery",
-   "step": "Act 2, core step 8: Kinetic battery",
+   "key": "2/arm",
+   "step": "Act 2, core step 8: Mind the Gap",
    "needs": [
     [
      "exile_frontier:shards_and_steam/steam"
+    ],
+    [
+     "exile_frontier:shards_and_steam/precision"
     ]
    ],
    "items": [
@@ -215,8 +218,8 @@
    ]
   },
   {
-   "key": "3/computer",
-   "step": "Act 3, core step 9: A computer",
+   "key": "3/logic",
+   "step": "Act 3, core step 9: Enough Is Enough",
    "needs": [
     [
      "exile_frontier:first_spark/spark"
@@ -271,7 +274,7 @@
   },
   {
    "key": "7/engine",
-   "step": "Act 7, core step 9: Combustion",
+   "step": "Act 7, core step 9: Supply the Works",
    "needs": [
     [
      "exile_frontier:wither/refinery"
@@ -307,7 +310,7 @@
   },
   {
    "key": "8/reactor",
-   "step": "Act 8, core step 9: Fission",
+   "step": "Act 8, core step 8: Fission",
    "needs": [
     [
      "exile_core:mining/uranium"

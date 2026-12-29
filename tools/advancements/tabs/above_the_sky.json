@@ -935,6 +935,22 @@
         "create:gearbox"
       ]
     },
+    "moon_food": {
+      "pillar": "settle",
+      "parent": "moon_home",
+      "required": false,
+      "icon": "minecraft:baked_potato",
+      "title": "A Lunar Pantry",
+      "description": "Keep a sealed lunar home supplied. With its owner present, crouch and mark a store of one food twice with paper. Draw and restore stock with it closed. Or protect the yard with a Diamond Magnum Torch.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:work",
+          "match": "moon_food",
+          "say": "Replenish a lunar pantry"
+        }
+      ]
+    },
     "route_breath": {
       "pillar": "fight",
       "required": true,
@@ -1199,14 +1215,14 @@
       "pillar": "settle",
       "required": true,
       "icon": "magnumtorch:diamond_magnum_torch",
-      "title": "A ward over the yard",
+      "title": "Keep the Colony Supplied or Guarded",
       "frame": "task",
-      "description": "Make a Diamond Magnum Torch and place it. Nothing spawns in the dark for a wide reach round it.",
+      "description": "Keep a sealed lunar home supplied. With its owner present, crouch and mark a store of one food twice with paper. Draw and restore stock with it closed. Or protect the yard with a Diamond Magnum Torch.",
       "criteria": [
         {
           "kind": "advancement",
-          "match": "exile_frontier:above_the_sky/ward_torch",
-          "say": "A ward over the whole yard"
+          "match": "exile_frontier:above_the_sky/moon_food|exile_frontier:above_the_sky/ward_torch",
+          "say": "Choose one: A Lunar Pantry / A ward ove…"
         }
       ],
       "parent": "route_moon_home"

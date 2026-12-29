@@ -81,11 +81,11 @@
         "any": false
       }
     },
-    "after:exile_frontier:warden/soundproof": {
+    "after:exile_frontier:warden/route_soundproof": {
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:warden/soundproof"
+          "exile_frontier:warden/route_soundproof"
         ],
         "any": false
       }
@@ -186,7 +186,7 @@
       "after:exile_frontier:warden/tuning_bell"
     ],
     [
-      "after:exile_frontier:warden/soundproof"
+      "after:exile_frontier:warden/route_soundproof"
     ],
     [
       "after:exile_frontier:warden/eldritch"

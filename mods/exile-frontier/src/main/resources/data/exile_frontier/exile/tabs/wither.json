@@ -67,7 +67,8 @@
     "exile_frontier:wither/frame_deep_bore",
     "exile_frontier:wither/frame_observatory",
     "exile_frontier:wither/frame_latex_works",
-    "exile_frontier:wither/frame_grand_assembly"
+    "exile_frontier:wither/frame_grand_assembly",
+    "exile_frontier:wither/clean_delivery"
   ],
   "required": [
     "exile_frontier:wither/processor",

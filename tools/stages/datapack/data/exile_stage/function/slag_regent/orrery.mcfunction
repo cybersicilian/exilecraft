@@ -16,7 +16,7 @@ advancement grant @s until exile_frontier:slag_regent/nether
 advancement grant @s until exile_frontier:slag_regent/foundry
 advancement grant @s until exile_frontier:slag_regent/far_cuisine
 advancement grant @s until exile_frontier:slag_regent/blazing
-advancement grant @s until exile_frontier:slag_regent/fireproof
+advancement grant @s until exile_frontier:slag_regent/route_fireproof
 advancement grant @s until exile_frontier:slag_regent/apprentice
 advancement grant @s until exile_frontier:slag_regent/cobalt
 advancement grant @s until exile_frontier:slag_regent/netherite
@@ -28,7 +28,6 @@ give @s exile_frontier:keepers_crucible 1
 give @s exile_frontier:scorchsteel_ingot 1
 give @s tconstruct:foundry_controller 1
 give @s create:blaze_cake 1
-give @s minecraft:crimson_planks 8
 give @s ars_nouveau:apprentice_spell_book 1
 give @s tconstruct:cobalt_ingot 1
 give @s minecraft:netherite_ingot 1

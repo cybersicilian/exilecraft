@@ -9,8 +9,6 @@ advancement grant @s until exile_frontier:shards_and_steam/route_bellbronze
 advancement grant @s until exile_frontier:shards_and_steam/route_precision
 advancement grant @s until exile_frontier:shards_and_steam/route_steam
 advancement grant @s until exile_frontier:shards_and_steam/route_arm
-advancement grant @s until exile_frontier:shards_and_steam/route_ejector
-advancement grant @s until exile_frontier:shards_and_steam/route_battery
 advancement grant @s until exile_frontier:shards_and_steam/route_grey
 advancement grant @s until exile_frontier:shards_and_steam/route_cupel
 advancement grant @s until exile_frontier:shards_and_steam/route_cave_map

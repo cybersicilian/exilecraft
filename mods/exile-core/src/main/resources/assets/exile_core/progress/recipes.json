@@ -1049,8 +1049,7 @@
     "exile_tinkers:cordage"
   ],
   "exile_core:landfall/route_eat": [
-    "exile_core:ash_flatbread",
-    "farmersdelight:cutting_board"
+    "exile_core:ash_flatbread"
   ],
   "exile_core:landfall/route_edge": [
     "tconstruct:small_blade",
@@ -2033,10 +2032,6 @@
     "createbigcannons:cannon_mount",
     "createbigcannons:solid_shot"
   ],
-  "exile_frontier:first_spark/route_computer": [
-    "computercraft:computer_normal",
-    "computercraft:monitor_normal"
-  ],
   "exile_frontier:first_spark/route_core": [
     "exile_frontier:splinter_core"
   ],
@@ -2045,9 +2040,6 @@
   ],
   "exile_frontier:first_spark/route_library": [
     "exile_core:arcana_bench"
-  ],
-  "exile_frontier:first_spark/route_logic": [
-    "immersiveengineering:breaker_switch"
   ],
   "exile_frontier:first_spark/route_magnet": [
     "alexscaves:scarlet_magnet",
@@ -2712,14 +2704,8 @@
     "tconstruct:rose_gold_ingot",
     "tconstruct:slimesteel_ingot"
   ],
-  "exile_frontier:shards_and_steam/route_arm": [
-    "create:mechanical_arm"
-  ],
   "exile_frontier:shards_and_steam/route_backpack": [
     "sophisticatedbackpacks:backpack"
-  ],
-  "exile_frontier:shards_and_steam/route_battery": [
-    "create_connected:kinetic_battery"
   ],
   "exile_frontier:shards_and_steam/route_bellbronze": [
     "exile_frontier:bellbronze_ingot",
@@ -2761,9 +2747,6 @@
   ],
   "exile_frontier:shards_and_steam/route_cupel": [
     "exile_core:cupel_hearth"
-  ],
-  "exile_frontier:shards_and_steam/route_ejector": [
-    "create:weighted_ejector"
   ],
   "exile_frontier:shards_and_steam/route_feast": [
     "farmersdelight:roast_chicken_block",
@@ -3462,10 +3445,6 @@
     "tfmg:fireclay_ball",
     "tfmg:fireclay"
   ],
-  "exile_frontier:tolling_ring/route_fluids": [
-    "create:mechanical_pump",
-    "create:fluid_tank"
-  ],
   "exile_frontier:tolling_ring/route_fork": [
     "exile_frontier:cracked_tuning_fork"
   ],
@@ -3640,9 +3619,6 @@
   ],
   "exile_frontier:warden/route_skyroot": [
     "aether:skyroot_planks"
-  ],
-  "exile_frontier:warden/route_soundproof": [
-    "deeperdarker:soundproof_glass"
   ],
   "exile_frontier:warden/route_terrasteel": [
     "botania:terrasteel_ingot"
