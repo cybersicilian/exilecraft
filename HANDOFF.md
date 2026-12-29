@@ -174,7 +174,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Triage
 
-- Blocked, M, [#3825](https://github.com/cybersicilian/exilecraft/issues/3825) — Run workshopProfiles and verify the first drive and metal goods in the combined pack.
+- Blocked, M, #3825 — Run workshopProfiles on #3798.
 
 - Human, S, #3826 — Compare two characters’ market cards against the town counter in the combined client.
 
