@@ -6,6 +6,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import java.util.List;
 import net.minecraft.client.gui.Font;
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
@@ -84,6 +85,40 @@ public final class PostRenderer implements BlockEntityRenderer<StickPostBlockEnt
 
     // --- the tally slate --------------------------------------------------------------------------------------
 
+    private static void frame(MultiBufferSource buffers, PoseStack.Pose pose, float w, float h, float rim, int light) {
+        rect(buffers.getBuffer(RenderType.entityCutoutNoCull(WOOD)), pose, -w, -h, w, h, 0, light);
+        rect(buffers.getBuffer(RenderType.entityCutoutNoCull(SLATE)), pose, rim - w, rim - h, w - rim, h - rim, 0.5f, light);
+    }
+
+    /** A small version of the tally. The floor reads across, the double arrow measures usable height. */
+    static void dimensions(Font font, PoseStack pose, MultiBufferSource buffers, AABB ground) {
+        String floor = (int) ground.getXsize() + "×" + (int) ground.getZsize();
+        String height = Integer.toString((int) ground.getYsize());
+        int light = LightTexture.FULL_BRIGHT;
+        int floorWidth = font.width(floor), heightWidth = font.width(height);
+        float left = -(floorWidth + 15 + heightWidth) / 2f;
+        PoseStack.Pose face = pose.last();
+        frame(buffers, face, 5 - left, 9, 2, light);
+
+        // Draw the arrow in chalk so its weight and alignment survive a font pack change.
+        VertexConsumer chalk = buffers.getBuffer(RenderType.entityCutoutNoCull(CHALK));
+        float x = left + floorWidth + 10;
+        rect(chalk, face, x - 0.5f, -4.5f, x + 0.5f, 4.5f, 1, light);
+        for (int end = -1; end <= 1; end += 2) {
+            for (int step = 1; step <= 2; step++) {
+                float y = end * (4 - step);
+                rect(chalk, face, x - step - 0.5f, y - 0.5f, x - step + 0.5f, y + 0.5f, 1, light);
+                rect(chalk, face, x + step - 0.5f, y - 0.5f, x + step + 0.5f, y + 0.5f, 1, light);
+            }
+        }
+        pose.pushPose();
+        pose.translate(0, 0, 1.2f);
+        pose.scale(1, -1, 1);
+        font.drawInBatch(floor, left, -3.5f, CHALK_INK, false, pose.last().pose(), buffers, Font.DisplayMode.NORMAL, 0, light);
+        font.drawInBatch(height, x + 5, -3.5f, 0xFFFFDE81, false, pose.last().pose(), buffers, Font.DisplayMode.NORMAL, 0, light);
+        pose.popPose();
+    }
+
     private void slate(StickPostBlockEntity be, PoseStack pose, MultiBufferSource buffers, int light, AABB ground) {
         BlockPos p = be.getBlockPos();
         // Hang it on the side of the post facing away from the stockpile, so it reads from outside the cordon.
@@ -97,8 +132,7 @@ public final class PostRenderer implements BlockEntityRenderer<StickPostBlockEnt
         pose.scale(PX, PX, PX);
         PoseStack.Pose last = pose.last();
 
-        rect(buffers.getBuffer(RenderType.entityCutoutNoCull(WOOD)), last, -30, -24, 30, 24, 0, light);
-        rect(buffers.getBuffer(RenderType.entityCutoutNoCull(SLATE)), last, -27, -21, 27, 21, 0.5f, light);
+        frame(buffers, last, 30, 24, 3, light);
 
         List<StickPostBlockEntity.TallyLine> lines = be.lines();
         VertexConsumer chalk = buffers.getBuffer(RenderType.entityCutoutNoCull(CHALK));

@@ -5,8 +5,10 @@ import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.storage.Ropes;
 import com.cybersicilian.exile_core.storage.RopeSpan;
 import com.cybersicilian.exile_core.storage.StickPostBlockEntity;
+import com.cybersicilian.exile_core.storage.StockpileMirror;
 import com.cybersicilian.exile_core.storage.StockpilePayloads;
 import com.cybersicilian.exile_core.storage.StockpileRegistry;
+import com.cybersicilian.exile_core.ui.client.board.WorldBoards;
 import com.mojang.blaze3d.vertex.PoseStack;
 import java.util.HashMap;
 import java.util.Map;
@@ -31,6 +33,7 @@ import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
@@ -94,20 +97,33 @@ public final class RopeGuide {
         PoseStack pose = e.getPoseStack();
         MultiBufferSource.BufferSource buffers = mc.renderBuffers().bufferSource();
         boolean marks = !mc.options.hideGui;
+        AABB ground = marks && aimed != null ? StockpileMirror.groundAtCorner(level, aimed) : null;
 
         for (Map.Entry<Integer, Held> en : HELD.entrySet()) {
             if (!(level.getEntity(en.getKey()) instanceof Player holder) || holder.isRemoved()) continue;
             Held h = en.getValue();
             if (holder == me && marks) guide(mc, cam, pose, buffers, h, aimed);
             if (!(level.getBlockEntity(h.post()) instanceof StickPostBlockEntity from)) continue;
-            if (holder == me && aimed != null && aimed != from) {
+            if (holder == me && ground == null && aimed != null && aimed != from) {
                 preview(mc, cam, pose, buffers, level, me, h, from, aimed, marks);
             } else {
                 Vec3 hand = hand(holder, holder == me && !cam.isDetached() ? cam : null, pt);
                 span(pose, buffers, level, cam.getPosition(), top(h.post()), hand, PLAIN, 255, false);
             }
         }
-        if (marks && aimed != null && !HELD.containsKey(me.getId()) && aimed.ropes().size() < StickPostBlockEntity.MAX_ROPES) {
+        if (ground != null) {
+            BlockPos at = aimed.getBlockPos();
+            if (WorldBoards.at(at) == null) {
+                Vec3 offset = top(at).subtract(cam.getPosition());
+                pose.pushPose();
+                pose.translate(offset.x, offset.y + 0.34, offset.z);
+                pose.mulPose(cam.rotation());
+                float unit = Mth.clamp((float) offset.length() * 0.007f, 0.011f, 0.021f);
+                pose.scale(unit, unit, unit);
+                PostRenderer.dimensions(mc.font, pose, buffers, ground);
+                pose.popPose();
+            }
+        } else if (marks && aimed != null && !HELD.containsKey(me.getId()) && aimed.ropes().size() < StickPostBlockEntity.MAX_ROPES) {
             badge(mc, cam, pose, buffers, aimed.getBlockPos(), cordage(me), 0, false);
         }
         buffers.endBatch();
