@@ -7,9 +7,17 @@
     "BTB"
   ],
   "key": {
-    "T": {
-      "item": "exile_core:steel_bricks"
-    },
+    "T": [
+      {
+        "item": "alloyed:steel_block"
+      },
+      {
+        "item": "exile_core:steel_bricks"
+      },
+      {
+        "item": "exile_core:steel_tiles"
+      }
+    ],
     "S": {
       "tag": "c:plates/steel"
     },

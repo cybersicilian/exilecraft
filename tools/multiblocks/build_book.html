@@ -254,5 +254,9 @@ if(window.location.hash==='#modules'){
  const first=plans.find(p=>p.id==='windmill')
  choose(first,first.bays[0])
  el('expandable').onclick()
-}else choose(plans.find(p=>p.id==='starfire_temper_works')||plans[0],false)
+}else{
+ const [id,section]=window.location.hash.slice(1).split('/')
+ const target=plans.find(p=>p.id===id)||plans.find(p=>p.id==='starfire_temper_works')||plans[0]
+ choose(target,section==='yard'&&!!target.yard)
+}
 </script></html>

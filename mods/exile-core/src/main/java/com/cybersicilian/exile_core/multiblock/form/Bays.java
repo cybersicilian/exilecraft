@@ -27,7 +27,9 @@ public final class Bays extends SimpleJsonResourceReloadListener {
     private static final Bays INSTANCE = new Bays();
     private static volatile Map<Key, Plan> plans = Map.of();
     private record Key(ResourceLocation host, String role) {}
-    record Cell(BlockPos offset, ResourceLocation block) {}
+    record Cell(BlockPos offset, BlockChoices choices) {
+        ResourceLocation block() { return choices.options().getFirst(); }
+    }
     record Plan(BlockPos step, int limit, List<Cell> cells) {}
 
     private Bays() { super(new Gson(), "exile/bays"); }
@@ -56,7 +58,7 @@ public final class Bays extends SimpleJsonResourceReloadListener {
                 if (text.length() != width || width < 1 || width > 16) throw new IllegalArgumentException("Bay width");
                 for (int x = 0; x < width; x++) {
                     if (text.charAt(x) == ' ') continue;
-                    var id = ResourceLocation.parse(GsonHelper.getAsString(keys, text.substring(x, x + 1)));
+                    var id = BlockChoices.parse(keys.get(text.substring(x, x + 1)));
                     cells.add(new Cell(start.offset(x, y, z), id));
                 }
                 z++;
@@ -105,7 +107,7 @@ public final class Bays extends SimpleJsonResourceReloadListener {
 
     private static boolean matches(Grid grid, BlockPos origin, Direction front, Plan plan) {
         for (var cell : plan.cells()) {
-            if (!cell.block().equals(grid.block(at(origin, front, cell.offset())))) return false;
+            if (!cell.choices().accepts(grid.block(at(origin, front, cell.offset())))) return false;
         }
         return true;
     }

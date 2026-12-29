@@ -13,9 +13,14 @@
     "W": {
       "item": "exile_core:silver_wire"
     },
-    "E": {
-      "item": "minecraft:end_stone"
-    }
+    "E": [
+      {
+        "item": "minecraft:end_stone"
+      },
+      {
+        "item": "minecraft:end_stone_bricks"
+      }
+    ]
   },
   "result": {
     "id": "exile_core:pearl_cradle",

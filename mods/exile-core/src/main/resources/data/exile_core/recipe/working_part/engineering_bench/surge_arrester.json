@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "ABA",
+    "DCD",
+    "ABA"
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:copper_ingot"
+    },
+    "A": {
+      "item": "minecraft:quartz"
+    },
+    "B": {
+      "item": "exile_core:silver_wire"
+    },
+    "D": {
+      "item": "exile_core:resonance_coil"
+    }
+  },
+  "result": {
+    "id": "exile_core:surge_arrester",
+    "count": 1
+  }
+}

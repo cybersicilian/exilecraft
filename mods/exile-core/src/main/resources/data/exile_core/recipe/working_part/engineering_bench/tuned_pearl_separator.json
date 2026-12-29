@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " D ",
+    "DCD",
+    " D "
+  ],
+  "key": {
+    "D": {
+      "item": "exile_core:silver_wire"
+    },
+    "C": {
+      "item": "exile_core:pearl_separator"
+    }
+  },
+  "result": {
+    "id": "exile_core:tuned_pearl_separator",
+    "count": 1
+  }
+}

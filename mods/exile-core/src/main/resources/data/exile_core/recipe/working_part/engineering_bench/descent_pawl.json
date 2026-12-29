@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "ABA",
+    "BCB",
+    "D D"
+  ],
+  "key": {
+    "C": {
+      "item": "create:metal_girder"
+    },
+    "A": {
+      "tag": "c:plates/steel"
+    },
+    "B": {
+      "item": "exile_core:steel_gear"
+    },
+    "D": {
+      "item": "exile_core:lead_gear"
+    }
+  },
+  "result": {
+    "id": "exile_core:descent_pawl",
+    "count": 1
+  }
+}

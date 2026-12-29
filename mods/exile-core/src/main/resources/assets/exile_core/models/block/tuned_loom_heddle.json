@@ -1,0 +1,9 @@
+{
+  "parent": "exile_core:block/assembly/insert",
+  "textures": {
+    "shell": "exile_core:formed/hearth/timber_frame",
+    "face": "exile_core:formed/hearth/rope_lashing",
+    "stripe": "exile_core:formed/star/gilt_corner",
+    "particle": "exile_core:formed/hearth/timber_frame"
+  }
+}

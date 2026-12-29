@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.multiblock.service;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.multiblock.form.BlockChoices;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import java.util.ArrayList;
@@ -30,7 +31,8 @@ public final class ServiceYards extends SimpleJsonResourceReloadListener {
     private ServiceYards() { super(new Gson(), "exile/service_yards"); }
     @SubscribeEvent public static void register(AddReloadListenerEvent event) { event.addListener(INSTANCE); }
 
-    record Cell(int right, int up, int out, ResourceLocation block) {
+    record Cell(int right, int up, int out, BlockChoices choices) {
+        ResourceLocation block() { return choices.options().getFirst(); }
         BlockPos at(ServiceLink link) {
             return link.core().relative(link.side(), out).relative(link.side().getClockWise(), right).above(up);
         }
@@ -52,7 +54,7 @@ public final class ServiceYards extends SimpleJsonResourceReloadListener {
         Cell missing(ServerLevel level, ServiceLink link) {
             for (Cell cell : cells) {
                 var pos = cell.at(link);
-                if (!level.isLoaded(pos) || !ServiceLink.id(level.getBlockState(pos)).equals(cell.block())) return cell;
+                if (!level.isLoaded(pos) || !cell.choices().accepts(ServiceLink.id(level.getBlockState(pos)))) return cell;
             }
             return null;
         }
@@ -82,7 +84,7 @@ public final class ServiceYards extends SimpleJsonResourceReloadListener {
                             throw new IllegalArgumentException("Invalid yard row for " + host);
                         for (int x = 0; x < width; x++) {
                             if (text.charAt(x) == ' ') continue;
-                            var block = ResourceLocation.parse(GsonHelper.getAsString(keys, text.substring(x, x + 1)));
+                            var block = BlockChoices.parse(keys.get(text.substring(x, x + 1)));
                             cells.add(new Cell(x - width / 2, y, z, block));
                         }
                     }

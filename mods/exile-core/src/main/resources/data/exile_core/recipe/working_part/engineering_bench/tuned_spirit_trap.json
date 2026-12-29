@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " D ",
+    "DCD",
+    " D "
+  ],
+  "key": {
+    "D": {
+      "item": "chemlib:silver_ingot"
+    },
+    "C": {
+      "item": "exile_core:spirit_trap"
+    }
+  },
+  "result": {
+    "id": "exile_core:tuned_spirit_trap",
+    "count": 1
+  }
+}

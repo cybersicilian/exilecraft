@@ -1,0 +1,30 @@
+{
+  "exile_core:fortifications/": {
+    "controller": "C",
+    "keys": {
+      "F": [
+        "minecraft:stone_bricks",
+        "minecraft:deepslate_bricks",
+        "minecraft:bricks",
+        "minecraft:polished_andesite",
+        "minecraft:cobblestone",
+        "minecraft:mud_bricks"
+      ],
+      "N": [
+        "minecraft:polished_blackstone_bricks"
+      ],
+      "f": [
+        "minecraft:stone_bricks",
+        "minecraft:obsidian"
+      ],
+      "m": [
+        "minecraft:spruce_planks",
+        "minecraft:barrel"
+      ],
+      "s": [
+        "minecraft:spruce_planks",
+        "minecraft:target"
+      ]
+    }
+  }
+}

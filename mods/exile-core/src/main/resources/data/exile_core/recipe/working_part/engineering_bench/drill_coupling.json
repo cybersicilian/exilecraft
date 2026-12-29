@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "ABA",
+    "BCB",
+    " D "
+  ],
+  "key": {
+    "C": {
+      "item": "create:shaft"
+    },
+    "A": {
+      "item": "exile_core:steel_gear"
+    },
+    "B": {
+      "tag": "c:plates/steel"
+    },
+    "D": {
+      "item": "exile_core:steel_gear"
+    }
+  },
+  "result": {
+    "id": "exile_core:drill_coupling",
+    "count": 1
+  }
+}

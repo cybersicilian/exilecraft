@@ -7,9 +7,14 @@
     "LPL"
   ],
   "key": {
-    "B": {
-      "item": "exile_core:lead_bricks"
-    },
+    "B": [
+      {
+        "item": "chemlib:lead_metal_block"
+      },
+      {
+        "item": "exile_core:lead_bricks"
+      }
+    ],
     "G": {
       "item": "exile_core:lead_gear"
     },

@@ -1,0 +1,9 @@
+{
+  "parent": "exile_core:block/assembly/insert",
+  "textures": {
+    "shell": "exile_core:formed/star/dark_ceramic",
+    "face": "exile_core:formed/star/crystal_inlay",
+    "stripe": "exile_core:formed/mill/iron_strap_grid",
+    "particle": "exile_core:formed/star/dark_ceramic"
+  }
+}

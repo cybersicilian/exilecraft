@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " D ",
+    "DCD",
+    " D "
+  ],
+  "key": {
+    "D": {
+      "item": "exile_core:lumen_lens"
+    },
+    "C": {
+      "item": "exile_core:governor_axle"
+    }
+  },
+  "result": {
+    "id": "exile_core:tuned_governor_axle",
+    "count": 1
+  }
+}

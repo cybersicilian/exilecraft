@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " D ",
+    "DCD",
+    " D "
+  ],
+  "key": {
+    "D": {
+      "item": "exile_core:resonance_coil"
+    },
+    "C": {
+      "item": "exile_core:reclamation_auger"
+    }
+  },
+  "result": {
+    "id": "exile_core:tuned_reclamation_auger",
+    "count": 1
+  }
+}

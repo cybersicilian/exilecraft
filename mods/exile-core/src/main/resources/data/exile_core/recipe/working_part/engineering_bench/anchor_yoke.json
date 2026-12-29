@@ -7,15 +7,28 @@
     " O "
   ],
   "key": {
-    "B": {
-      "item": "exile_core:steel_bricks"
-    },
+    "B": [
+      {
+        "item": "alloyed:steel_block"
+      },
+      {
+        "item": "exile_core:steel_bricks"
+      },
+      {
+        "item": "exile_core:steel_tiles"
+      }
+    ],
     "S": {
       "tag": "c:plates/steel"
     },
-    "E": {
-      "item": "minecraft:end_stone"
-    },
+    "E": [
+      {
+        "item": "minecraft:end_stone"
+      },
+      {
+        "item": "minecraft:end_stone_bricks"
+      }
+    ],
     "O": {
       "item": "minecraft:obsidian"
     }

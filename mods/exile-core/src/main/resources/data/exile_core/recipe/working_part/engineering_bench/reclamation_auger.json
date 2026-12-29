@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "ABA",
+    "BCB",
+    "DAD"
+  ],
+  "key": {
+    "C": {
+      "item": "create:industrial_iron_block"
+    },
+    "A": {
+      "item": "exile_core:steel_gear"
+    },
+    "B": {
+      "tag": "c:plates/steel"
+    },
+    "D": {
+      "item": "exile_core:silver_gear"
+    }
+  },
+  "result": {
+    "id": "exile_core:reclamation_auger",
+    "count": 1
+  }
+}

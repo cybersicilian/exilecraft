@@ -1,0 +1,20 @@
+{
+  "skill": "engineering",
+  "level": 65,
+  "recipes": [
+    "exile_core:working_part/engineering_bench/acid_sight_glass",
+    "exile_core:working_part/engineering_bench/tuned_acid_sight_glass",
+    "exile_core:working_part/engineering_bench/flux_shutter",
+    "exile_core:working_part/engineering_bench/tuned_flux_shutter",
+    "exile_core:working_part/engineering_bench/phase_winding",
+    "exile_core:working_part/engineering_bench/tuned_phase_winding",
+    "exile_core:working_part/engineering_bench/reclamation_auger",
+    "exile_core:working_part/engineering_bench/tuned_reclamation_auger",
+    "exile_core:working_part/engineering_bench/sintering_element",
+    "exile_core:working_part/engineering_bench/tuned_sintering_element",
+    "exile_core:working_part/engineering_bench/transit_resonator",
+    "exile_core:working_part/engineering_bench/tuned_transit_resonator",
+    "exile_core:working_part/engineering_bench/vacuum_header",
+    "exile_core:working_part/engineering_bench/tuned_vacuum_header"
+  ]
+}

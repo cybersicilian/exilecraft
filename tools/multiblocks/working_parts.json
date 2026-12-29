@@ -41,7 +41,7 @@
     "key": {
       "R": "exile_core:bronze_rod",
       "G": "minecraft:glass",
-      "B": "exile_core:bronze_bricks"
+      "B": "alloyed:bronze_block"
     },
     "casing": "exile_core:block/bronze_bricks"
   },
@@ -55,7 +55,7 @@
       "BSB"
     ],
     "key": {
-      "B": "exile_core:bronze_bricks",
+      "B": "alloyed:bronze_block",
       "S": "#c:plates/bronze",
       "R": "exile_core:bronze_rod",
       "G": "exile_core:bronze_gear"
@@ -72,7 +72,7 @@
       "BTB"
     ],
     "key": {
-      "T": "exile_core:steel_bricks",
+      "T": "alloyed:steel_block",
       "S": "#c:plates/steel",
       "G": "exile_core:steel_gear",
       "B": "minecraft:blackstone"
@@ -91,7 +91,7 @@
     "key": {
       "W": "exile_core:bronze_wire",
       "M": "minecraft:magma_block",
-      "B": "exile_core:bronze_bricks"
+      "B": "alloyed:bronze_block"
     },
     "casing": "exile_core:block/bronze_bricks"
   },
@@ -108,7 +108,7 @@
       "C": "#c:ingots/cobalt",
       "S": "#c:plates/steel",
       "V": "exile_core:bench_vise",
-      "B": "exile_core:steel_bricks"
+      "B": "alloyed:steel_block"
     },
     "casing": "exile_core:block/steel_bricks"
   },
@@ -122,7 +122,7 @@
       "TWT"
     ],
     "key": {
-      "T": "exile_core:steel_bricks",
+      "T": "alloyed:steel_block",
       "N": "minecraft:nether_brick",
       "P": "minecraft:paper",
       "G": "exile_core:bronze_gear",
@@ -289,7 +289,7 @@
       " O "
     ],
     "key": {
-      "B": "exile_core:steel_bricks",
+      "B": "alloyed:steel_block",
       "S": "#c:plates/steel",
       "E": "minecraft:end_stone",
       "O": "minecraft:obsidian"
@@ -323,7 +323,7 @@
       "LPL"
     ],
     "key": {
-      "B": "exile_core:lead_bricks",
+      "B": "chemlib:lead_metal_block",
       "G": "exile_core:lead_gear",
       "W": "exile_core:lead_rod",
       "L": "exile_core:lead_glass",
@@ -360,7 +360,7 @@
     ],
     "key": {
       "S": "#c:plates/steel",
-      "B": "exile_core:steel_tiles",
+      "B": "alloyed:steel_block",
       "P": "#c:ingots/platinum",
       "G": "exile_core:steel_gear"
     },
@@ -379,7 +379,7 @@
       "W": "exile_core:lead_wire",
       "L": "exile_core:lead_glass",
       "P": "#c:ingots/platinum",
-      "E": "minecraft:end_stone_bricks"
+      "E": "minecraft:end_stone"
     },
     "casing": "minecraft:block/end_stone_bricks"
   },
@@ -413,7 +413,7 @@
       "R": "#c:raw_materials/tensium",
       "P": "#c:ingots/platinum",
       "G": "exile_core:steel_gear",
-      "B": "exile_core:steel_bricks"
+      "B": "alloyed:steel_block"
     },
     "plan": "escapement_mill_works",
     "casing": "exile_core:block/steel_bricks"

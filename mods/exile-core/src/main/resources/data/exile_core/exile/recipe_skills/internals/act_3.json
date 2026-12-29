@@ -1,0 +1,12 @@
+{
+  "skill": "engineering",
+  "level": 15,
+  "recipes": [
+    "exile_core:working_part/workbench/lehr_damper",
+    "exile_core:working_part/workbench/tuned_lehr_damper",
+    "exile_core:working_part/workbench/milk_manifold",
+    "exile_core:working_part/workbench/tuned_milk_manifold",
+    "exile_core:working_part/workbench/pulp_cam",
+    "exile_core:working_part/workbench/tuned_pulp_cam"
+  ]
+}

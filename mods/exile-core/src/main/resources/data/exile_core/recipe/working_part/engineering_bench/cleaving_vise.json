@@ -16,9 +16,17 @@
     "V": {
       "item": "exile_core:bench_vise"
     },
-    "B": {
-      "item": "exile_core:steel_bricks"
-    }
+    "B": [
+      {
+        "item": "alloyed:steel_block"
+      },
+      {
+        "item": "exile_core:steel_bricks"
+      },
+      {
+        "item": "exile_core:steel_tiles"
+      }
+    ]
   },
   "result": {
     "id": "exile_core:cleaving_vise",

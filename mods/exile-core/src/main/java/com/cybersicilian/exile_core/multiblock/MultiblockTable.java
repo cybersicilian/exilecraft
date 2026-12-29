@@ -28,6 +28,7 @@ public final class MultiblockTable extends SimpleJsonResourceReloadListener {
     @Override
     protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager rm, ProfilerFiller profiler) {
         Map<ResourceLocation, MultiblockDefinition> out = new LinkedHashMap<>();
+        com.cybersicilian.exile_core.multiblock.form.FrameComponentTable.apply(rm, files);
         files.forEach((id, json) -> {
             try {
                 out.put(id, MultiblockDefinition.parse(id, json.getAsJsonObject()));

@@ -13,9 +13,14 @@
     "M": {
       "item": "minecraft:magma_block"
     },
-    "B": {
-      "item": "exile_core:bronze_bricks"
-    }
+    "B": [
+      {
+        "item": "alloyed:bronze_block"
+      },
+      {
+        "item": "exile_core:bronze_bricks"
+      }
+    ]
   },
   "result": {
     "id": "exile_core:bath_jacket",

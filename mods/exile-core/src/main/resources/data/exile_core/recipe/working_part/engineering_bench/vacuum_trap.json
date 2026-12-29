@@ -16,9 +16,14 @@
     "P": {
       "tag": "c:ingots/platinum"
     },
-    "E": {
-      "item": "minecraft:end_stone_bricks"
-    }
+    "E": [
+      {
+        "item": "minecraft:end_stone"
+      },
+      {
+        "item": "minecraft:end_stone_bricks"
+      }
+    ]
   },
   "result": {
     "id": "exile_core:vacuum_trap",

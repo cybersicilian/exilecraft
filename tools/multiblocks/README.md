@@ -52,6 +52,11 @@ hatch. The Bloomery can supply the iron before the Kiln is built.
 
 ## Stock for one working part
 
+[Machine internals](../../docs/machine-components.md) lists the extra parts for each
+frame, the stock per craft and the benefit of tuning. Use plain metal blocks or
+End stone in the controller recipes below. Matching decorative finishes also work.
+The first material shown for a frame, yard or expansion is one build option.
+
 The material groups below accept the alternatives in the recipe. See the Ledger or the
 [portable construction viewer](#portable-construction-viewer) for the exact layout.
 Other machines use specialist stations, an altar, a hatch or a controller already in the plan.
@@ -60,12 +65,12 @@ Other machines use specialist stations, an altar, a hatch or a controller alread
 | ---: | --- | --- | --- | --- |
 | 0 | Gravel Riddle | Woven Riddle | Construction 1 | 2 × rods / wooden, 2 × cordage |
 | 2 | Curing Chamber | Drying Beam | Construction 10 | 2 × cordage, 1 × Larder, 1 × logs |
-| 3 | Glazing Lehr | Annealing Rack | Engineering 15 | 4 × Bronze Rod, 1 × Glass, 1 × Bronze Bricks |
-| 3 | Pulp Beater | Beater Roll | Engineering 15 | 2 × plates / bronze, 2 × Bronze Rod, 1 × Bronze Gear, 2 × Bronze Bricks |
-| 5 | Ballast Breaker | Crusher Jaw | Engineering 30 | 2 × plates / steel, 1 × Steel Gear, 2 × Blackstone, 1 × Steel Bricks |
-| 5 | Cinder Bath | Bath Jacket | Engineering 30 | 4 × Bronze Wire, 1 × Magma Block, 1 × Bronze Bricks |
-| 5 | Quartz Splitter | Cleaving Vise | Engineering 30 | 1 × ingots / cobalt, 2 × plates / steel, 1 × Bench Vise, 1 × Steel Bricks |
-| 5 | Soul Winnower | Winnowing Fan | Engineering 30 | 2 × Nether Brick, 3 × Paper, 1 × Bronze Gear, 2 × Steel Bricks, 1 × Brass Wire |
+| 3 | Glazing Lehr | Annealing Rack | Engineering 15 | 4 × Bronze Rod, 1 × Glass, 1 × Bronze Block |
+| 3 | Pulp Beater | Beater Roll | Engineering 15 | 2 × plates / bronze, 2 × Bronze Rod, 1 × Bronze Gear, 2 × Bronze Block |
+| 5 | Ballast Breaker | Crusher Jaw | Engineering 30 | 2 × plates / steel, 1 × Steel Gear, 2 × Blackstone, 1 × Steel Block |
+| 5 | Cinder Bath | Bath Jacket | Engineering 30 | 4 × Bronze Wire, 1 × Magma Block, 1 × Bronze Block |
+| 5 | Quartz Splitter | Cleaving Vise | Engineering 30 | 1 × ingots / cobalt, 2 × plates / steel, 1 × Bench Vise, 1 × Steel Block |
+| 5 | Soul Winnower | Winnowing Fan | Engineering 30 | 2 × Nether Brick, 3 × Paper, 1 × Bronze Gear, 2 × Steel Block, 1 × Brass Wire |
 | 6 | Gas Wash Plant | Scrubber Drum | Engineering 38 | 4 × plates / steel, 2 × Bronze Wire, 1 × Steel Gear |
 | 7 | Catalytic Plant | Sample Prism | Engineering 46 | 1 × plates / silver, 2 × Brass Wire, 1 × Block of Amethyst, 1 × Lead Glass |
 | 7 | Observatory | Orrery Mount | Engineering 46 | 1 × Lead Glass, 2 × Bronze Rod, 1 × Silver Gear, 1 × Arcane Core |
@@ -75,14 +80,14 @@ Other machines use specialist stations, an altar, a hatch or a controller alread
 | 8 | Descent Rig | Descent Brake | Engineering 55 | 2 × Lead Wire, 1 × Drive Pulley, 2 × plates / steel, 1 × End Stone |
 | 8 | Horizon Scope | Sighting Lens | Engineering 55 | 1 × Silver Wire, 2 × Nether Quartz, 1 × Lead Glass, 1 × End Stone |
 | 8 | Pearl Recovery | Pearl Cradle | Engineering 55 | 3 × Bronze Rod, 2 × Silver Wire, 1 × End Stone |
-| 8 | Void Anchor | Anchor Yoke | Engineering 55 | 2 × Steel Bricks, 2 × plates / steel, 1 × End Stone, 1 × Obsidian |
+| 8 | Void Anchor | Anchor Yoke | Engineering 55 | 2 × Steel Block, 2 × plates / steel, 1 × End Stone, 1 × Obsidian |
 | 9 | Daylight Breeder | Solar Collector | Engineering 65 | 3 × Lead Glass, 1 × Daylight Detector, 2 × Silver Wire, 1 × ingots / platinum |
-| 9 | Dissolving Plant | Acid Impeller | Engineering 65 | 1 × Lead Gear, 2 × Lead Bricks, 1 × Lead Rod, 2 × Lead Glass, 1 × ingots / platinum |
+| 9 | Dissolving Plant | Acid Impeller | Engineering 65 | 1 × Lead Gear, 2 × Lead Block, 1 × Lead Rod, 2 × Lead Glass, 1 × ingots / platinum |
 | 9 | Fusion Reactor | Injection Lens | Engineering 65 | 4 × Silver Wire, 1 × ingots / platinum, 2 × Lead Glass, 1 × Lumen Lens, 1 × Beam Face |
-| 9 | Sintering Furnace | Sintering Die | Engineering 65 | 4 × plates / steel, 2 × Steel Tiles, 1 × ingots / platinum, 1 × Steel Gear |
-| 9 | Vacuum Freezer | Vacuum Trap | Engineering 65 | 2 × Lead Wire, 1 × Lead Glass, 1 × ingots / platinum, 1 × End Stone Bricks |
+| 9 | Sintering Furnace | Sintering Die | Engineering 65 | 4 × plates / steel, 2 × Steel Block, 1 × ingots / platinum, 1 × Steel Gear |
+| 9 | Vacuum Freezer | Vacuum Trap | Engineering 65 | 2 × Lead Wire, 1 × Lead Glass, 1 × ingots / platinum, 1 × End Stone |
 | 10 | Ember Chimney | Draught Valve | Engineering 75 | 1 × dusts / pyrrhium, 2 × Lead Rod, 1 × Bronze Gear, 1 × Tinted Glass |
-| 10 | Escapement Mill Works | Index Wheel | Engineering 75 | 1 × raw materials / tensium, 2 × ingots / platinum, 1 × Steel Gear, 1 × Steel Bricks |
+| 10 | Escapement Mill Works | Index Wheel | Engineering 75 | 1 × raw materials / tensium, 2 × ingots / platinum, 1 × Steel Gear, 1 × Steel Block |
 | 10 | Prism Veil Works | Veil Prism | Engineering 75 | 1 × raw materials / prismium, 2 × Silver Wire, 1 × Calcite, 1 × Lead Glass |
 | 10 | Starfire Temper Works | Tempering Tuyere | Engineering 75 | 2 × Bronze Wire, 1 × plates / steel, 1 × Pyrrhium Coil, 1 × Smooth Quartz Block |
 | 10 | Storm Ground Works | Earthing Bar | Engineering 75 | 2 × Silver Wire, 1 × ingots / fulgurium, 2 × Lead Rod, 1 × Lead Glass, 1 × Cut Copper |
@@ -146,6 +151,7 @@ and a cached Gson for the matcher, and a matching complete pack index for the re
 and station tests. The optional report argument takes a path for JSON results.
 
 ```sh
+python3 -B tools/multiblocks/frame_components.py --check
 python3 -B tools/multiblocks/working_parts.py --check
 python3 -B tools/multiblocks/frame_stock.py --check
 python3 -B tools/multiblocks/check_frame_layouts.py

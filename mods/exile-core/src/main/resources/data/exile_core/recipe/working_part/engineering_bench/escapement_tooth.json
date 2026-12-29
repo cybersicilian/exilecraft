@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "ABA",
+    "DCD",
+    "ABA"
+  ],
+  "key": {
+    "C": {
+      "item": "alloyed:bronze_ingot"
+    },
+    "A": {
+      "item": "exile_core:bronze_gear"
+    },
+    "B": {
+      "tag": "c:plates/steel"
+    },
+    "D": {
+      "item": "exile_core:resonance_coil"
+    }
+  },
+  "result": {
+    "id": "exile_core:escapement_tooth",
+    "count": 1
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "skill": "engineering",
+  "level": 38,
+  "recipes": [
+    "exile_core:working_part/engineering_bench/hammer_trunnion",
+    "exile_core:working_part/engineering_bench/tuned_hammer_trunnion",
+    "exile_core:working_part/engineering_bench/loom_heddle",
+    "exile_core:working_part/engineering_bench/tuned_loom_heddle",
+    "exile_core:working_part/engineering_bench/planter_carriage",
+    "exile_core:working_part/engineering_bench/tuned_planter_carriage",
+    "exile_core:working_part/engineering_bench/scrubber_packing",
+    "exile_core:working_part/engineering_bench/tuned_scrubber_packing"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "ABA",
+    "BCB",
+    " D "
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:glass"
+    },
+    "A": {
+      "item": "minecraft:quartz"
+    },
+    "B": {
+      "item": "exile_core:lead_wire"
+    },
+    "D": {
+      "item": "exile_core:steel_gear"
+    }
+  },
+  "result": {
+    "id": "exile_core:catalyst_window",
+    "count": 1
+  }
+}

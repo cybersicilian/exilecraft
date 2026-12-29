@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "ABA",
+    "BCB",
+    " D "
+  ],
+  "key": {
+    "C": {
+      "item": "neovitae:bloodstone"
+    },
+    "A": {
+      "item": "minecraft:soul_sand"
+    },
+    "B": {
+      "item": "exile_core:lead_wire"
+    },
+    "D": {
+      "item": "exile_core:steel_gear"
+    }
+  },
+  "result": {
+    "id": "exile_core:spirit_trap",
+    "count": 1
+  }
+}

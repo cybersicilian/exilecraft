@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " D ",
+    "DCD",
+    " D "
+  ],
+  "key": {
+    "D": {
+      "item": "chemlib:silver_ingot"
+    },
+    "C": {
+      "item": "exile_core:press_platen"
+    }
+  },
+  "result": {
+    "id": "exile_core:tuned_press_platen",
+    "count": 1
+  }
+}

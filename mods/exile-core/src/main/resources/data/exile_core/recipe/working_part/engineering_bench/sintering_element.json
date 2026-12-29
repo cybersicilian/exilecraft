@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "ABA",
+    "BCB",
+    "DAD"
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:magma_block"
+    },
+    "A": {
+      "tag": "c:plates/steel"
+    },
+    "B": {
+      "item": "exile_core:lead_wire"
+    },
+    "D": {
+      "item": "exile_core:silver_gear"
+    }
+  },
+  "result": {
+    "id": "exile_core:sintering_element",
+    "count": 1
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "ABA",
+    "DCD",
+    "ABA"
+  ],
+  "key": {
+    "C": {
+      "item": "exile_core:steel_grate"
+    },
+    "A": {
+      "item": "exile_core:lead_glass"
+    },
+    "B": {
+      "item": "exile_core:silver_wire"
+    },
+    "D": {
+      "item": "exile_core:resonance_coil"
+    }
+  },
+  "result": {
+    "id": "exile_core:culture_diffuser",
+    "count": 1
+  }
+}

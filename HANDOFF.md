@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 18:15 MST, by me: Starheath records per-plant harvest night; checks eligibility on use and updates drill (#3768). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 18:20 MST, by codex-mcp-client: Added 50 machine internals for 41 families, plain stock and optional finishes (#3760). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -70,7 +70,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-28 · Davy lamp [#3758](https://github.com/cybersicilian/exilecraft/issues/3758)** · Prior change makes low reachable and refreshes a held lamp on a sky cut. GameTest and fresh Survival verification remain open: the restricted sandbox denies `ps`, so the game-slot tool refuses to inspect or launch. Run both with normal process access; keep the issue open.
 
-**2026-12-28 · [Frames](docs/multiblock-fittings.md) · [Guide](docs/machine-services.md#construction-data-and-previews) #3760** · 92 layouts, 57 families, 37 upgrades. Full Act 10 Works, seven variable families and [15 modules for 13 full builds](docs/multiblocks.md#modular-expansions). All 90 bodies now split mapped faces at block boundaries. check_face_grid.py passed four rotations. Ultra views (92 layouts, yards, rigs and five walls) predate this change. Local gallery ~/Documents/Codex/2026-12-28/let/outputs/showcase/index.html. Remote checks #3759, expansion trials #3769, flat-world crash #3773.
+**2026-12-28 · [Frames](docs/multiblock-fittings.md) · [Guide](docs/machine-services.md#construction-data-and-previews) #3760** · 92 layouts, 57 families, 37 upgrades. Full Act 10 Works, seven variable families and [15 modules for 13 full builds](docs/multiblocks.md#modular-expansions). All 90 bodies clip patterns by block. [50 internals](docs/machine-components.md) for 41 families. All 92 bills passed the Act check. Ultra footage predates both changes. Local gallery ~/Documents/Codex/2026-12-28/let/outputs/showcase/index.html. Remote checks #3759, expansion trials #3769, flat-world crash #3773.
 
 **2026-12-28 · [States, models and menus](docs/state-memory.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Twelve trials off. stateSlots saved another 8 B/state less 24 B per private cache row. Check live count and extra read CPU. Reusing variant strings saved 63.39–63.73 MiB of allocation over 580,260 model keys in isolation. Weak multipart keys and values saved 8.32 MiB over eight simulated rebuilds with fresh children, with higher CPU on misses. Check model reuse and reload. Replays saved 5.58 MiB on 3,072 unused codecs, 5.75 MiB on 298 screens, 16.78 MiB on Handcrafted faces (extra CPU), 16 B per unopened map, 22.55 MiB per bake. 15,699 registrations across 63 mods used 209 supplier classes, saving 21.89 MiB of Metaspace in isolation. 30 mixins, 128 → 88 B per state plus 48 per row. After #3750 test saves, pistons, lava, drops, menus, RAM, first draws and FPS. [Decocraft](docs/mesh-memory.md#cold-vertex-layout) saved 15.63 MiB across unopened lists.
 
@@ -130,7 +130,7 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 
 ## Triage
 
-- Human, S, [#3760](https://github.com/cybersicilian/exilecraft/issues/3760) — Check a two-tone silo and a single off-centre plank after forming. Prior gallery predates grid clipping.
+- Human, S, [#3760](https://github.com/cybersicilian/exilecraft/issues/3760) — Form a patterned silo, recover a tuned meter and verify mixed grades at both benches.
 
 - Human, M, [#3769](https://github.com/cybersicilian/exilecraft/issues/3769) — Verify modular bays, shared supplies and removal in the next authorized game run.
 
@@ -231,7 +231,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 - [#3756](https://github.com/cybersicilian/exilecraft/issues/3756) — Prove laser and pump behavior with stock loaded through removal and reload.
 - [#3759](https://github.com/cybersicilian/exilecraft/issues/3759) — Live inspection, chutes, treatment, graphics and structure placement.
-- [#3760](https://github.com/cybersicilian/exilecraft/issues/3760) — Review construction materials, silhouettes and service equipment from player height.
+- [#3760](https://github.com/cybersicilian/exilecraft/issues/3760) — Review placement, new part grades and optional finishes from player height.
 - [#3773](https://github.com/cybersicilian/exilecraft/issues/3773) — Reproduce the isolated flat-world decoration crash near chunk (609, −2).
 
 - [#3757](https://github.com/cybersicilian/exilecraft/issues/3757) — [Source archive retention](tools/release_archives/README.md) runs at 03:40 America/Denver after approval. Confirm the first scheduled pass preserves all local releases.
@@ -350,10 +350,12 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md) · [17:06–18:01 MST](docs/handoff/deltas-2026-12-28-evening.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-28 18:20 MST** · codex-mcp-client · `h-58015b` — Added 50 machine internals for 41 families, plain stock and optional finishes (#3760). **Next:** Check both benches, mixed tuning, dismantling and pattern rendering in game when clear (#3759).
+- **2026-12-28 18:19 MST** · codex-mcp-client · `h-822116` — Added installation stock and hologram costs (#3760). **Next:** Live test #3759.
 - **2026-12-28 18:15 MST** · me · `h-3380ff` — Starheath records per-plant harvest night; checks eligibility on use and updates drill (#3768). **Next:** Keep #3768 open: compile and run GameTest, then verify unload/reload, newly placed plants and multiplayer in game.
 - **2026-12-28 18:15 MST** · me · `h-ee51d1` — Corrected kitegrass guidance and added generated-heading updraft regression (#3767). **Next:** Keep #3767 open for an isolated Sky Isle client trial: texture, visible air and glider lift at a marked open column, and opposite rim.
 - **2026-12-28 18:12 MST** · codex-mcp-client · `h-0594ae` — Streamed Create Deep Seas hull settings and reused identical synced rules in both clients (#3709). **Next:** Keep #3750 paused.
-- **2026-12-28 18:08 MST** · codex-mcp-client · `h-81ecd2` — Shared cold block-state caches across three mods in an opt-in client trial (#3709). **Next:** Keep off.
 <!-- /composite:deltas -->
 
 Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

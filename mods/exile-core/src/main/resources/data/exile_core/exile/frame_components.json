@@ -1,0 +1,2060 @@
+{
+  "exile_core:fortifications/": {
+    "controller": "C",
+    "slots": {
+      "F": {
+        "base": [
+          "minecraft:stone_bricks",
+          "minecraft:deepslate_bricks",
+          "minecraft:bricks",
+          "minecraft:polished_andesite",
+          "minecraft:cobblestone",
+          "minecraft:mud_bricks"
+        ],
+        "choices": [
+          "minecraft:stone",
+          "minecraft:cobblestone",
+          "minecraft:andesite",
+          "minecraft:deepslate",
+          "minecraft:stone_bricks",
+          "minecraft:deepslate_bricks",
+          "minecraft:bricks",
+          "minecraft:polished_andesite",
+          "minecraft:mud_bricks"
+        ]
+      },
+      "N": {
+        "base": [
+          "minecraft:polished_blackstone_bricks"
+        ],
+        "choices": [
+          "minecraft:blackstone",
+          "minecraft:polished_blackstone",
+          "minecraft:polished_blackstone_bricks"
+        ]
+      },
+      "f": {
+        "base": [
+          "minecraft:stone_bricks",
+          "minecraft:obsidian"
+        ],
+        "choices": [
+          "minecraft:stone",
+          "minecraft:cobblestone",
+          "minecraft:andesite",
+          "minecraft:deepslate",
+          "minecraft:stone_bricks",
+          "minecraft:obsidian"
+        ]
+      },
+      "m": {
+        "base": [
+          "minecraft:spruce_planks",
+          "minecraft:barrel"
+        ],
+        "choices": [
+          "minecraft:spruce_planks",
+          "#minecraft:planks",
+          "minecraft:barrel"
+        ]
+      },
+      "s": {
+        "base": [
+          "minecraft:spruce_planks",
+          "minecraft:target"
+        ],
+        "choices": [
+          "minecraft:spruce_planks",
+          "#minecraft:planks",
+          "minecraft:target"
+        ]
+      }
+    }
+  },
+  "exile_core:abattoir": {
+    "controller": "C",
+    "slots": {
+      "H": {
+        "base": "minecraft:chain",
+        "choices": [
+          "exile_core:carcass_trolley",
+          "exile_core:tuned_carcass_trolley"
+        ]
+      }
+    }
+  },
+  "exile_core:ballast_breaker": {
+    "controller": "C",
+    "slots": {
+      "a": {
+        "base": "create:andesite_casing",
+        "choices": [
+          "exile_core:jaw_bearing",
+          "exile_core:tuned_jaw_bearing"
+        ]
+      }
+    }
+  },
+  "exile_core:biogas_digester": {
+    "controller": "V",
+    "slots": {
+      "p": {
+        "base": "create:fluid_pipe",
+        "choices": [
+          "exile_core:digester_valve",
+          "exile_core:tuned_digester_valve"
+        ]
+      }
+    }
+  },
+  "exile_core:bloomery_4": {
+    "controller": "C",
+    "slots": {
+      "B": {
+        "base": [
+          "minecraft:stone_bricks",
+          "minecraft:bricks",
+          "#exile_core:blast_furnace_walls"
+        ],
+        "choices": [
+          "minecraft:bricks",
+          "minecraft:stone_bricks",
+          "#exile_core:blast_furnace_walls"
+        ]
+      },
+      "R": {
+        "base": [
+          "minecraft:deepslate_bricks",
+          "minecraft:bricks",
+          "#exile_core:blast_furnace_walls"
+        ],
+        "choices": [
+          "minecraft:bricks",
+          "minecraft:deepslate_bricks",
+          "#exile_core:blast_furnace_walls"
+        ]
+      },
+      "P": {
+        "base": [
+          "minecraft:stone_bricks",
+          "minecraft:bricks",
+          "#exile_core:blast_furnace_walls"
+        ],
+        "choices": [
+          "minecraft:bricks",
+          "minecraft:stone_bricks",
+          "#exile_core:blast_furnace_walls"
+        ]
+      }
+    }
+  },
+  "exile_core:bloomery_5": {
+    "controller": "C",
+    "slots": {
+      "B": {
+        "base": [
+          "minecraft:stone_bricks",
+          "minecraft:bricks",
+          "#exile_core:blast_furnace_walls"
+        ],
+        "choices": [
+          "minecraft:bricks",
+          "minecraft:stone_bricks",
+          "#exile_core:blast_furnace_walls"
+        ]
+      },
+      "R": {
+        "base": [
+          "minecraft:deepslate_bricks",
+          "minecraft:bricks",
+          "#exile_core:blast_furnace_walls"
+        ],
+        "choices": [
+          "minecraft:bricks",
+          "minecraft:deepslate_bricks",
+          "#exile_core:blast_furnace_walls"
+        ]
+      },
+      "P": {
+        "base": [
+          "minecraft:stone_bricks",
+          "minecraft:bricks",
+          "#exile_core:blast_furnace_walls"
+        ],
+        "choices": [
+          "minecraft:bricks",
+          "minecraft:stone_bricks",
+          "#exile_core:blast_furnace_walls"
+        ]
+      }
+    }
+  },
+  "exile_core:bloomery_6": {
+    "controller": "C",
+    "slots": {
+      "B": {
+        "base": [
+          "minecraft:stone_bricks",
+          "minecraft:bricks",
+          "#exile_core:blast_furnace_walls"
+        ],
+        "choices": [
+          "minecraft:bricks",
+          "minecraft:stone_bricks",
+          "#exile_core:blast_furnace_walls"
+        ]
+      },
+      "R": {
+        "base": [
+          "minecraft:deepslate_bricks",
+          "minecraft:bricks",
+          "#exile_core:blast_furnace_walls"
+        ],
+        "choices": [
+          "minecraft:bricks",
+          "minecraft:deepslate_bricks",
+          "#exile_core:blast_furnace_walls"
+        ]
+      },
+      "P": {
+        "base": [
+          "minecraft:stone_bricks",
+          "minecraft:bricks",
+          "#exile_core:blast_furnace_walls"
+        ],
+        "choices": [
+          "minecraft:bricks",
+          "minecraft:stone_bricks",
+          "#exile_core:blast_furnace_walls"
+        ]
+      }
+    }
+  },
+  "exile_core:bloomery_7": {
+    "controller": "C",
+    "slots": {
+      "B": {
+        "base": [
+          "minecraft:stone_bricks",
+          "minecraft:bricks",
+          "#exile_core:blast_furnace_walls"
+        ],
+        "choices": [
+          "minecraft:bricks",
+          "minecraft:stone_bricks",
+          "#exile_core:blast_furnace_walls"
+        ]
+      },
+      "R": {
+        "base": [
+          "minecraft:deepslate_bricks",
+          "minecraft:bricks",
+          "#exile_core:blast_furnace_walls"
+        ],
+        "choices": [
+          "minecraft:bricks",
+          "minecraft:deepslate_bricks",
+          "#exile_core:blast_furnace_walls"
+        ]
+      },
+      "P": {
+        "base": [
+          "minecraft:stone_bricks",
+          "minecraft:bricks",
+          "#exile_core:blast_furnace_walls"
+        ],
+        "choices": [
+          "minecraft:bricks",
+          "minecraft:stone_bricks",
+          "#exile_core:blast_furnace_walls"
+        ]
+      }
+    }
+  },
+  "exile_core:bloomery_8": {
+    "controller": "C",
+    "slots": {
+      "B": {
+        "base": [
+          "minecraft:stone_bricks",
+          "minecraft:bricks",
+          "#exile_core:blast_furnace_walls"
+        ],
+        "choices": [
+          "minecraft:bricks",
+          "minecraft:stone_bricks",
+          "#exile_core:blast_furnace_walls"
+        ]
+      },
+      "R": {
+        "base": [
+          "minecraft:deepslate_bricks",
+          "minecraft:bricks",
+          "#exile_core:blast_furnace_walls"
+        ],
+        "choices": [
+          "minecraft:bricks",
+          "minecraft:deepslate_bricks",
+          "#exile_core:blast_furnace_walls"
+        ]
+      },
+      "P": {
+        "base": [
+          "minecraft:stone_bricks",
+          "minecraft:bricks",
+          "#exile_core:blast_furnace_walls"
+        ],
+        "choices": [
+          "minecraft:bricks",
+          "minecraft:stone_bricks",
+          "#exile_core:blast_furnace_walls"
+        ]
+      }
+    }
+  },
+  "exile_core:catalytic_plant": {
+    "controller": "S",
+    "slots": {
+      "C": {
+        "base": "minecraft:glass",
+        "choices": [
+          "exile_core:catalyst_window",
+          "exile_core:tuned_catalyst_window"
+        ]
+      }
+    }
+  },
+  "exile_core:charge_retort": {
+    "controller": "C",
+    "slots": {
+      "S": {
+        "base": "exile_core:lead_bricks",
+        "choices": [
+          "chemlib:lead_metal_block",
+          "exile_core:lead_bricks"
+        ]
+      },
+      "a": {
+        "base": "exile_core:steel_grate",
+        "choices": [
+          "exile_core:ion_grid",
+          "exile_core:tuned_ion_grid"
+        ]
+      }
+    }
+  },
+  "exile_core:cinder_bath": {
+    "controller": "C",
+    "slots": {
+      "B": {
+        "base": "minecraft:nether_bricks",
+        "choices": [
+          "minecraft:basalt",
+          "minecraft:blackstone",
+          "minecraft:red_nether_bricks",
+          "minecraft:nether_bricks"
+        ]
+      },
+      "a": {
+        "base": "exile_core:cast_iron_bricks",
+        "choices": [
+          "tfmg:cast_iron_block",
+          "create:industrial_iron_block",
+          "exile_core:cast_iron_bricks"
+        ]
+      },
+      "c": {
+        "base": "create:fluid_pipe",
+        "choices": [
+          "exile_core:quench_nozzle",
+          "exile_core:tuned_quench_nozzle"
+        ]
+      },
+      "d": {
+        "base": "exile_core:copper_bricks",
+        "choices": [
+          "minecraft:copper_block",
+          "minecraft:waxed_copper_block",
+          "minecraft:cut_copper",
+          "exile_core:copper_bricks"
+        ]
+      }
+    }
+  },
+  "exile_core:cloning_vat": {
+    "controller": "L",
+    "slots": {
+      "F": {
+        "base": [
+          "minecraft:smooth_quartz",
+          "minecraft:quartz_block",
+          "minecraft:quartz_bricks"
+        ],
+        "choices": [
+          "minecraft:quartz_block",
+          "minecraft:chiseled_quartz_block",
+          "minecraft:smooth_quartz",
+          "minecraft:quartz_bricks"
+        ]
+      },
+      "b": {
+        "base": "exile_core:steel_grate",
+        "choices": [
+          "exile_core:culture_diffuser",
+          "exile_core:tuned_culture_diffuser"
+        ]
+      }
+    }
+  },
+  "exile_core:curing_chamber": {
+    "controller": "B",
+    "slots": {
+      "W": {
+        "base": [
+          "minecraft:mud_bricks",
+          "minecraft:stone_bricks",
+          "minecraft:bricks",
+          "minecraft:cobblestone",
+          "minecraft:packed_mud",
+          "#minecraft:planks",
+          "#minecraft:logs"
+        ],
+        "choices": [
+          "minecraft:packed_mud",
+          "minecraft:terracotta",
+          "minecraft:clay",
+          "minecraft:mud_bricks",
+          "minecraft:stone_bricks",
+          "minecraft:bricks",
+          "minecraft:cobblestone",
+          "#minecraft:planks",
+          "#minecraft:logs"
+        ]
+      },
+      "P": {
+        "base": [
+          "minecraft:stone_bricks",
+          "minecraft:mud_bricks",
+          "minecraft:bricks",
+          "minecraft:cobblestone",
+          "minecraft:packed_mud",
+          "#minecraft:planks",
+          "#minecraft:logs"
+        ],
+        "choices": [
+          "minecraft:stone",
+          "minecraft:cobblestone",
+          "minecraft:andesite",
+          "minecraft:deepslate",
+          "minecraft:stone_bricks",
+          "minecraft:mud_bricks",
+          "minecraft:bricks",
+          "minecraft:packed_mud",
+          "#minecraft:planks",
+          "#minecraft:logs"
+        ]
+      }
+    }
+  },
+  "exile_core:daylight_breeder": {
+    "controller": "B",
+    "slots": {
+      "F": {
+        "base": [
+          "exile_core:silver_bricks",
+          "minecraft:iron_block",
+          "#c:storage_blocks/iron"
+        ],
+        "choices": [
+          "chemlib:silver_metal_block",
+          "exile_core:silver_bricks",
+          "minecraft:iron_block",
+          "#c:storage_blocks/iron"
+        ]
+      },
+      "h": {
+        "base": "exile_core:lead_bricks",
+        "choices": [
+          "exile_core:flux_shutter",
+          "exile_core:tuned_flux_shutter"
+        ]
+      }
+    }
+  },
+  "exile_core:deep_bore": {
+    "controller": "T",
+    "slots": {
+      "a": {
+        "base": "create:shaft",
+        "choices": [
+          "exile_core:drill_coupling",
+          "exile_core:tuned_drill_coupling"
+        ]
+      }
+    }
+  },
+  "exile_core:descent_rig": {
+    "controller": "C",
+    "slots": {
+      "B": {
+        "base": "exile_core:lead_bricks",
+        "choices": [
+          "chemlib:lead_metal_block",
+          "exile_core:lead_bricks"
+        ]
+      },
+      "a": {
+        "base": "create:metal_girder",
+        "choices": [
+          "exile_core:descent_pawl",
+          "exile_core:tuned_descent_pawl"
+        ]
+      }
+    }
+  },
+  "exile_core:dissolving_plant": {
+    "controller": "W",
+    "slots": {
+      "C": {
+        "base": [
+          "exile_core:sapphire_glass",
+          "minecraft:glass",
+          "#c:glass_blocks"
+        ],
+        "choices": [
+          "exile_core:acid_sight_glass",
+          "exile_core:tuned_acid_sight_glass"
+        ]
+      }
+    }
+  },
+  "exile_core:ember_chimney": {
+    "controller": "C",
+    "slots": {
+      "B": {
+        "base": "minecraft:polished_basalt",
+        "choices": [
+          "minecraft:basalt",
+          "minecraft:smooth_basalt",
+          "minecraft:polished_basalt"
+        ]
+      },
+      "a": {
+        "base": "minecraft:red_nether_bricks",
+        "choices": [
+          "minecraft:basalt",
+          "minecraft:blackstone",
+          "minecraft:nether_bricks",
+          "minecraft:red_nether_bricks"
+        ]
+      },
+      "c": {
+        "base": "exile_core:steel_grate",
+        "choices": [
+          "exile_core:ember_register",
+          "exile_core:tuned_ember_register"
+        ]
+      }
+    }
+  },
+  "exile_core:escapement_mill_works": {
+    "controller": "C",
+    "slots": {
+      "B": {
+        "base": "minecraft:polished_blackstone",
+        "choices": [
+          "minecraft:blackstone",
+          "minecraft:deepslate",
+          "minecraft:polished_deepslate",
+          "minecraft:polished_blackstone"
+        ]
+      },
+      "a": {
+        "base": "exile_core:steel_tiles",
+        "choices": [
+          "alloyed:steel_block",
+          "exile_core:cut_steel",
+          "exile_core:steel_bricks",
+          "exile_core:steel_tiles"
+        ]
+      },
+      "b": {
+        "base": "exile_core:cast_iron_bricks",
+        "choices": [
+          "tfmg:cast_iron_block",
+          "create:industrial_iron_block",
+          "exile_core:cast_iron_bricks"
+        ]
+      },
+      "g": {
+        "base": "exile_core:bronze_bricks",
+        "choices": [
+          "exile_core:escapement_tooth",
+          "exile_core:tuned_escapement_tooth"
+        ]
+      },
+      "h": {
+        "base": "create:shaft",
+        "choices": [
+          "exile_core:governor_axle",
+          "exile_core:tuned_governor_axle"
+        ]
+      },
+      "m": {
+        "base": "exile_core:gold_bricks",
+        "choices": [
+          "exile_core:flywheel_counterweight",
+          "exile_core:tuned_flywheel_counterweight"
+        ]
+      }
+    }
+  },
+  "exile_core:evaporation_tower_4": {
+    "controller": "I",
+    "slots": {
+      "P": {
+        "base": [
+          "create:fluid_pipe",
+          "create:industrial_iron_block",
+          "#c:storage_blocks/steel",
+          "#c:storage_blocks/iron"
+        ],
+        "choices": [
+          "exile_core:vapour_riser",
+          "exile_core:tuned_vapour_riser"
+        ]
+      }
+    }
+  },
+  "exile_core:evaporation_tower_6": {
+    "controller": "I",
+    "slots": {
+      "P": {
+        "base": [
+          "create:fluid_pipe",
+          "create:industrial_iron_block",
+          "#c:storage_blocks/steel",
+          "#c:storage_blocks/iron"
+        ],
+        "choices": [
+          "exile_core:vapour_riser",
+          "exile_core:tuned_vapour_riser"
+        ]
+      }
+    }
+  },
+  "exile_core:evaporation_tower_8": {
+    "controller": "I",
+    "slots": {
+      "P": {
+        "base": [
+          "create:fluid_pipe",
+          "create:industrial_iron_block",
+          "#c:storage_blocks/steel",
+          "#c:storage_blocks/iron"
+        ],
+        "choices": [
+          "exile_core:vapour_riser",
+          "exile_core:tuned_vapour_riser"
+        ]
+      }
+    }
+  },
+  "exile_core:factory_hall": {
+    "controller": "C",
+    "slots": {
+      "F": {
+        "base": [
+          "minecraft:deepslate_bricks",
+          "#exile_core:factory_shell"
+        ],
+        "choices": [
+          "minecraft:deepslate",
+          "minecraft:polished_deepslate",
+          "minecraft:blackstone",
+          "minecraft:deepslate_bricks",
+          "#exile_core:factory_shell"
+        ]
+      },
+      "W": {
+        "base": [
+          "minecraft:bricks",
+          "#exile_core:factory_shell"
+        ],
+        "choices": [
+          "minecraft:terracotta",
+          "minecraft:stone",
+          "minecraft:andesite",
+          "minecraft:bricks",
+          "#exile_core:factory_shell"
+        ]
+      }
+    }
+  },
+  "exile_core:field_gantry_13": {
+    "controller": "C",
+    "slots": {
+      "S": {
+        "base": [
+          "minecraft:stone_bricks",
+          "minecraft:polished_andesite",
+          "create:andesite_casing",
+          "minecraft:cobblestone",
+          "minecraft:smooth_stone"
+        ],
+        "choices": [
+          "minecraft:stone",
+          "minecraft:cobblestone",
+          "minecraft:andesite",
+          "minecraft:deepslate",
+          "minecraft:stone_bricks",
+          "minecraft:polished_andesite",
+          "create:andesite_casing",
+          "minecraft:smooth_stone"
+        ]
+      },
+      "F": {
+        "base": [
+          "minecraft:spruce_fence",
+          "#minecraft:fences"
+        ],
+        "choices": [
+          "exile_core:planter_carriage",
+          "exile_core:tuned_planter_carriage"
+        ]
+      }
+    }
+  },
+  "exile_core:field_gantry_5": {
+    "controller": "C",
+    "slots": {
+      "S": {
+        "base": [
+          "minecraft:stone_bricks",
+          "minecraft:polished_andesite",
+          "create:andesite_casing",
+          "minecraft:cobblestone",
+          "minecraft:smooth_stone"
+        ],
+        "choices": [
+          "minecraft:stone",
+          "minecraft:cobblestone",
+          "minecraft:andesite",
+          "minecraft:deepslate",
+          "minecraft:stone_bricks",
+          "minecraft:polished_andesite",
+          "create:andesite_casing",
+          "minecraft:smooth_stone"
+        ]
+      },
+      "F": {
+        "base": [
+          "minecraft:spruce_fence",
+          "#minecraft:fences"
+        ],
+        "choices": [
+          "exile_core:planter_carriage",
+          "exile_core:tuned_planter_carriage"
+        ]
+      }
+    }
+  },
+  "exile_core:field_gantry_9": {
+    "controller": "C",
+    "slots": {
+      "S": {
+        "base": [
+          "minecraft:stone_bricks",
+          "minecraft:polished_andesite",
+          "create:andesite_casing",
+          "minecraft:cobblestone",
+          "minecraft:smooth_stone"
+        ],
+        "choices": [
+          "minecraft:stone",
+          "minecraft:cobblestone",
+          "minecraft:andesite",
+          "minecraft:deepslate",
+          "minecraft:stone_bricks",
+          "minecraft:polished_andesite",
+          "create:andesite_casing",
+          "minecraft:smooth_stone"
+        ]
+      },
+      "F": {
+        "base": [
+          "minecraft:spruce_fence",
+          "#minecraft:fences"
+        ],
+        "choices": [
+          "exile_core:planter_carriage",
+          "exile_core:tuned_planter_carriage"
+        ]
+      }
+    }
+  },
+  "exile_core:fish_weir": {
+    "controller": "B",
+    "slots": {
+      "P": {
+        "base": [
+          "minecraft:spruce_fence",
+          "minecraft:oak_fence",
+          "#minecraft:fences"
+        ],
+        "choices": [
+          "exile_core:weir_tripline",
+          "exile_core:tuned_weir_tripline"
+        ]
+      }
+    }
+  },
+  "exile_core:gas_wash_plant": {
+    "controller": "D",
+    "slots": {
+      "M": {
+        "base": [
+          "create:fluid_pipe",
+          "minecraft:cut_copper",
+          "#c:storage_blocks/copper"
+        ],
+        "choices": [
+          "exile_core:scrubber_packing",
+          "exile_core:tuned_scrubber_packing"
+        ]
+      }
+    }
+  },
+  "exile_core:glazing_lehr": {
+    "controller": "C",
+    "slots": {
+      "B": {
+        "base": "minecraft:bricks",
+        "choices": [
+          "minecraft:terracotta",
+          "minecraft:stone",
+          "minecraft:andesite",
+          "minecraft:bricks"
+        ]
+      },
+      "c": {
+        "base": "minecraft:copper_grate",
+        "choices": [
+          "exile_core:lehr_damper",
+          "exile_core:tuned_lehr_damper"
+        ]
+      }
+    }
+  },
+  "exile_core:grain_silo_5": {
+    "controller": "C",
+    "slots": {
+      "P": {
+        "base": [
+          "minecraft:stripped_spruce_log",
+          "minecraft:spruce_planks",
+          "#minecraft:planks",
+          "#minecraft:logs",
+          "minecraft:mud_bricks",
+          "minecraft:packed_mud",
+          "minecraft:bricks"
+        ],
+        "choices": [
+          "minecraft:stripped_spruce_log",
+          "#minecraft:logs",
+          "minecraft:spruce_planks",
+          "#minecraft:planks",
+          "minecraft:mud_bricks",
+          "minecraft:packed_mud",
+          "minecraft:bricks"
+        ]
+      },
+      "H": {
+        "base": [
+          "minecraft:spruce_trapdoor",
+          "#minecraft:trapdoors"
+        ],
+        "choices": [
+          "exile_core:silo_meter",
+          "exile_core:tuned_silo_meter"
+        ]
+      }
+    }
+  },
+  "exile_core:grain_silo_7": {
+    "controller": "C",
+    "slots": {
+      "P": {
+        "base": [
+          "minecraft:stripped_spruce_log",
+          "minecraft:spruce_planks",
+          "#minecraft:planks",
+          "#minecraft:logs",
+          "minecraft:mud_bricks",
+          "minecraft:packed_mud",
+          "minecraft:bricks"
+        ],
+        "choices": [
+          "minecraft:stripped_spruce_log",
+          "#minecraft:logs",
+          "minecraft:spruce_planks",
+          "#minecraft:planks",
+          "minecraft:mud_bricks",
+          "minecraft:packed_mud",
+          "minecraft:bricks"
+        ]
+      },
+      "H": {
+        "base": [
+          "minecraft:spruce_trapdoor",
+          "#minecraft:trapdoors"
+        ],
+        "choices": [
+          "exile_core:silo_meter",
+          "exile_core:tuned_silo_meter"
+        ]
+      }
+    }
+  },
+  "exile_core:grain_silo_9": {
+    "controller": "C",
+    "slots": {
+      "P": {
+        "base": [
+          "minecraft:stripped_spruce_log",
+          "minecraft:spruce_planks",
+          "#minecraft:planks",
+          "#minecraft:logs",
+          "minecraft:mud_bricks",
+          "minecraft:packed_mud",
+          "minecraft:bricks"
+        ],
+        "choices": [
+          "minecraft:stripped_spruce_log",
+          "#minecraft:logs",
+          "minecraft:spruce_planks",
+          "#minecraft:planks",
+          "minecraft:mud_bricks",
+          "minecraft:packed_mud",
+          "minecraft:bricks"
+        ]
+      },
+      "H": {
+        "base": [
+          "minecraft:spruce_trapdoor",
+          "#minecraft:trapdoors"
+        ],
+        "choices": [
+          "exile_core:silo_meter",
+          "exile_core:tuned_silo_meter"
+        ]
+      }
+    }
+  },
+  "exile_core:grand_assembly": {
+    "controller": "C",
+    "slots": {
+      "C": {
+        "base": [
+          "exile_core:steel_tiles",
+          "minecraft:iron_block",
+          "#c:storage_blocks/steel",
+          "#c:storage_blocks/iron"
+        ],
+        "choices": [
+          "alloyed:steel_block",
+          "exile_core:cut_steel",
+          "exile_core:steel_bricks",
+          "exile_core:steel_tiles",
+          "minecraft:iron_block",
+          "#c:storage_blocks/steel",
+          "#c:storage_blocks/iron"
+        ]
+      }
+    }
+  },
+  "exile_core:gravel_riddle": {
+    "controller": "C",
+    "slots": {
+      "a": {
+        "base": "minecraft:stripped_oak_log",
+        "choices": [
+          "minecraft:stripped_oak_log",
+          "#minecraft:logs"
+        ]
+      }
+    }
+  },
+  "exile_core:great_cauldron": {
+    "controller": "C",
+    "slots": {
+      "C": {
+        "base": [
+          "minecraft:bricks",
+          "minecraft:mud_bricks",
+          "minecraft:nether_bricks"
+        ],
+        "choices": [
+          "minecraft:terracotta",
+          "minecraft:stone",
+          "minecraft:andesite",
+          "minecraft:bricks",
+          "minecraft:mud_bricks",
+          "minecraft:nether_bricks"
+        ]
+      },
+      "B": {
+        "base": [
+          "minecraft:bricks",
+          "minecraft:mud_bricks",
+          "minecraft:nether_bricks"
+        ],
+        "choices": [
+          "minecraft:terracotta",
+          "minecraft:stone",
+          "minecraft:andesite",
+          "minecraft:bricks",
+          "minecraft:mud_bricks",
+          "minecraft:nether_bricks"
+        ]
+      }
+    }
+  },
+  "exile_core:greenhouse_5x5": {
+    "controller": "S",
+    "slots": {
+      "F": {
+        "base": [
+          "minecraft:bricks",
+          "minecraft:stone_bricks",
+          "minecraft:mud_bricks",
+          "minecraft:cobblestone",
+          "#minecraft:planks"
+        ],
+        "choices": [
+          "minecraft:terracotta",
+          "minecraft:stone",
+          "minecraft:andesite",
+          "minecraft:bricks",
+          "minecraft:stone_bricks",
+          "minecraft:mud_bricks",
+          "minecraft:cobblestone",
+          "#minecraft:planks"
+        ]
+      }
+    }
+  },
+  "exile_core:greenhouse_7x7": {
+    "controller": "S",
+    "slots": {
+      "F": {
+        "base": [
+          "minecraft:bricks",
+          "minecraft:stone_bricks",
+          "minecraft:mud_bricks",
+          "minecraft:cobblestone",
+          "#minecraft:planks"
+        ],
+        "choices": [
+          "minecraft:terracotta",
+          "minecraft:stone",
+          "minecraft:andesite",
+          "minecraft:bricks",
+          "minecraft:stone_bricks",
+          "minecraft:mud_bricks",
+          "minecraft:cobblestone",
+          "#minecraft:planks"
+        ]
+      }
+    }
+  },
+  "exile_core:greenhouse_9x9": {
+    "controller": "S",
+    "slots": {
+      "F": {
+        "base": [
+          "minecraft:bricks",
+          "minecraft:stone_bricks",
+          "minecraft:mud_bricks",
+          "minecraft:cobblestone",
+          "#minecraft:planks"
+        ],
+        "choices": [
+          "minecraft:terracotta",
+          "minecraft:stone",
+          "minecraft:andesite",
+          "minecraft:bricks",
+          "minecraft:stone_bricks",
+          "minecraft:mud_bricks",
+          "minecraft:cobblestone",
+          "#minecraft:planks"
+        ]
+      }
+    }
+  },
+  "exile_core:heartblood_circle": {
+    "controller": "C",
+    "slots": {
+      "C": {
+        "base": "minecraft:chiseled_stone_bricks",
+        "choices": [
+          "minecraft:stone",
+          "minecraft:chiseled_stone_bricks"
+        ]
+      },
+      "S": {
+        "base": "minecraft:stone_bricks",
+        "choices": [
+          "minecraft:stone",
+          "minecraft:cobblestone",
+          "minecraft:andesite",
+          "minecraft:deepslate",
+          "minecraft:stone_bricks"
+        ]
+      }
+    }
+  },
+  "exile_core:horizon_scope": {
+    "controller": "C",
+    "slots": {
+      "S": {
+        "base": "minecraft:quartz_block",
+        "choices": [
+          "exile_core:collimator",
+          "exile_core:tuned_collimator"
+        ]
+      }
+    }
+  },
+  "exile_core:kiln_2": {
+    "controller": "C",
+    "slots": {
+      "C": {
+        "base": [
+          "minecraft:bricks",
+          "#exile_core:kiln_walls"
+        ],
+        "choices": [
+          "minecraft:terracotta",
+          "minecraft:bricks",
+          "#exile_core:kiln_walls"
+        ]
+      },
+      "W": {
+        "base": [
+          "minecraft:bricks",
+          "#exile_core:kiln_walls"
+        ],
+        "choices": [
+          "minecraft:terracotta",
+          "minecraft:bricks",
+          "#exile_core:kiln_walls"
+        ]
+      },
+      "F": {
+        "base": [
+          "minecraft:stone_bricks",
+          "minecraft:bricks",
+          "#exile_core:kiln_walls"
+        ],
+        "choices": [
+          "minecraft:terracotta",
+          "minecraft:stone_bricks",
+          "minecraft:bricks",
+          "#exile_core:kiln_walls"
+        ]
+      },
+      "P": {
+        "base": [
+          "minecraft:mud_bricks",
+          "minecraft:bricks",
+          "#exile_core:kiln_walls"
+        ],
+        "choices": [
+          "minecraft:terracotta",
+          "minecraft:mud_bricks",
+          "minecraft:bricks",
+          "#exile_core:kiln_walls"
+        ]
+      }
+    }
+  },
+  "exile_core:kiln_2_mirrored": {
+    "controller": "C",
+    "slots": {
+      "C": {
+        "base": [
+          "minecraft:bricks",
+          "#exile_core:kiln_walls"
+        ],
+        "choices": [
+          "minecraft:terracotta",
+          "minecraft:bricks",
+          "#exile_core:kiln_walls"
+        ]
+      },
+      "W": {
+        "base": [
+          "minecraft:bricks",
+          "#exile_core:kiln_walls"
+        ],
+        "choices": [
+          "minecraft:terracotta",
+          "minecraft:bricks",
+          "#exile_core:kiln_walls"
+        ]
+      },
+      "F": {
+        "base": [
+          "minecraft:stone_bricks",
+          "minecraft:bricks",
+          "#exile_core:kiln_walls"
+        ],
+        "choices": [
+          "minecraft:terracotta",
+          "minecraft:stone_bricks",
+          "minecraft:bricks",
+          "#exile_core:kiln_walls"
+        ]
+      },
+      "P": {
+        "base": [
+          "minecraft:mud_bricks",
+          "minecraft:bricks",
+          "#exile_core:kiln_walls"
+        ],
+        "choices": [
+          "minecraft:terracotta",
+          "minecraft:mud_bricks",
+          "minecraft:bricks",
+          "#exile_core:kiln_walls"
+        ]
+      }
+    }
+  },
+  "exile_core:kiln_3": {
+    "controller": "C",
+    "slots": {
+      "C": {
+        "base": [
+          "minecraft:bricks",
+          "#exile_core:kiln_walls"
+        ],
+        "choices": [
+          "minecraft:terracotta",
+          "minecraft:bricks",
+          "#exile_core:kiln_walls"
+        ]
+      },
+      "W": {
+        "base": [
+          "minecraft:bricks",
+          "#exile_core:kiln_walls"
+        ],
+        "choices": [
+          "minecraft:terracotta",
+          "minecraft:bricks",
+          "#exile_core:kiln_walls"
+        ]
+      },
+      "F": {
+        "base": [
+          "minecraft:stone_bricks",
+          "minecraft:bricks",
+          "#exile_core:kiln_walls"
+        ],
+        "choices": [
+          "minecraft:terracotta",
+          "minecraft:stone_bricks",
+          "minecraft:bricks",
+          "#exile_core:kiln_walls"
+        ]
+      },
+      "P": {
+        "base": [
+          "minecraft:mud_bricks",
+          "minecraft:bricks",
+          "#exile_core:kiln_walls"
+        ],
+        "choices": [
+          "minecraft:terracotta",
+          "minecraft:mud_bricks",
+          "minecraft:bricks",
+          "#exile_core:kiln_walls"
+        ]
+      }
+    }
+  },
+  "exile_core:kiln_4": {
+    "controller": "C",
+    "slots": {
+      "C": {
+        "base": [
+          "minecraft:bricks",
+          "#exile_core:kiln_walls"
+        ],
+        "choices": [
+          "minecraft:terracotta",
+          "minecraft:bricks",
+          "#exile_core:kiln_walls"
+        ]
+      },
+      "W": {
+        "base": [
+          "minecraft:bricks",
+          "#exile_core:kiln_walls"
+        ],
+        "choices": [
+          "minecraft:terracotta",
+          "minecraft:bricks",
+          "#exile_core:kiln_walls"
+        ]
+      },
+      "F": {
+        "base": [
+          "minecraft:stone_bricks",
+          "minecraft:bricks",
+          "#exile_core:kiln_walls"
+        ],
+        "choices": [
+          "minecraft:terracotta",
+          "minecraft:stone_bricks",
+          "minecraft:bricks",
+          "#exile_core:kiln_walls"
+        ]
+      },
+      "P": {
+        "base": [
+          "minecraft:mud_bricks",
+          "minecraft:bricks",
+          "#exile_core:kiln_walls"
+        ],
+        "choices": [
+          "minecraft:terracotta",
+          "minecraft:mud_bricks",
+          "minecraft:bricks",
+          "#exile_core:kiln_walls"
+        ]
+      }
+    }
+  },
+  "exile_core:kiln_4_mirrored": {
+    "controller": "C",
+    "slots": {
+      "C": {
+        "base": [
+          "minecraft:bricks",
+          "#exile_core:kiln_walls"
+        ],
+        "choices": [
+          "minecraft:terracotta",
+          "minecraft:bricks",
+          "#exile_core:kiln_walls"
+        ]
+      },
+      "W": {
+        "base": [
+          "minecraft:bricks",
+          "#exile_core:kiln_walls"
+        ],
+        "choices": [
+          "minecraft:terracotta",
+          "minecraft:bricks",
+          "#exile_core:kiln_walls"
+        ]
+      },
+      "F": {
+        "base": [
+          "minecraft:stone_bricks",
+          "minecraft:bricks",
+          "#exile_core:kiln_walls"
+        ],
+        "choices": [
+          "minecraft:terracotta",
+          "minecraft:stone_bricks",
+          "minecraft:bricks",
+          "#exile_core:kiln_walls"
+        ]
+      },
+      "P": {
+        "base": [
+          "minecraft:mud_bricks",
+          "minecraft:bricks",
+          "#exile_core:kiln_walls"
+        ],
+        "choices": [
+          "minecraft:terracotta",
+          "minecraft:mud_bricks",
+          "minecraft:bricks",
+          "#exile_core:kiln_walls"
+        ]
+      }
+    }
+  },
+  "exile_core:kiln_5": {
+    "controller": "C",
+    "slots": {
+      "C": {
+        "base": [
+          "minecraft:bricks",
+          "#exile_core:kiln_walls"
+        ],
+        "choices": [
+          "minecraft:terracotta",
+          "minecraft:bricks",
+          "#exile_core:kiln_walls"
+        ]
+      },
+      "W": {
+        "base": [
+          "minecraft:bricks",
+          "#exile_core:kiln_walls"
+        ],
+        "choices": [
+          "minecraft:terracotta",
+          "minecraft:bricks",
+          "#exile_core:kiln_walls"
+        ]
+      },
+      "F": {
+        "base": [
+          "minecraft:stone_bricks",
+          "minecraft:bricks",
+          "#exile_core:kiln_walls"
+        ],
+        "choices": [
+          "minecraft:terracotta",
+          "minecraft:stone_bricks",
+          "minecraft:bricks",
+          "#exile_core:kiln_walls"
+        ]
+      },
+      "P": {
+        "base": [
+          "minecraft:mud_bricks",
+          "minecraft:bricks",
+          "#exile_core:kiln_walls"
+        ],
+        "choices": [
+          "minecraft:terracotta",
+          "minecraft:mud_bricks",
+          "minecraft:bricks",
+          "#exile_core:kiln_walls"
+        ]
+      }
+    }
+  },
+  "exile_core:latex_works": {
+    "controller": "C",
+    "slots": {
+      "E": {
+        "base": [
+          "minecraft:copper_block",
+          "#c:storage_blocks/copper"
+        ],
+        "choices": [
+          "exile_core:press_platen",
+          "exile_core:tuned_press_platen"
+        ]
+      }
+    }
+  },
+  "exile_core:lumber_factory": {
+    "controller": "S",
+    "slots": {
+      "E": {
+        "base": [
+          "minecraft:copper_block",
+          "#c:storage_blocks/copper"
+        ],
+        "choices": [
+          "exile_core:saw_arbor",
+          "exile_core:tuned_saw_arbor"
+        ]
+      }
+    }
+  },
+  "exile_core:machine_shop": {
+    "controller": "S",
+    "slots": {
+      "E": {
+        "base": [
+          "minecraft:copper_block",
+          "#c:storage_blocks/copper"
+        ],
+        "choices": [
+          "exile_core:lathe_spindle",
+          "exile_core:tuned_lathe_spindle"
+        ]
+      },
+      "F": {
+        "base": [
+          "minecraft:polished_andesite",
+          "create:andesite_casing"
+        ],
+        "choices": [
+          "minecraft:andesite",
+          "minecraft:stone",
+          "minecraft:cobblestone",
+          "minecraft:polished_andesite",
+          "create:andesite_casing"
+        ]
+      },
+      "P": {
+        "base": [
+          "minecraft:polished_andesite",
+          "create:andesite_casing"
+        ],
+        "choices": [
+          "minecraft:andesite",
+          "minecraft:stone",
+          "minecraft:cobblestone",
+          "minecraft:polished_andesite",
+          "create:andesite_casing"
+        ]
+      }
+    }
+  },
+  "exile_core:milking_parlour": {
+    "controller": "C",
+    "slots": {
+      "P": {
+        "base": [
+          "minecraft:spruce_log",
+          "#minecraft:logs"
+        ],
+        "choices": [
+          "exile_core:milk_manifold",
+          "exile_core:tuned_milk_manifold"
+        ]
+      }
+    }
+  },
+  "exile_core:pearl_recovery": {
+    "controller": "C",
+    "slots": {
+      "a": {
+        "base": "ars_nouveau:sourcestone",
+        "choices": [
+          "exile_core:pearl_separator",
+          "exile_core:tuned_pearl_separator"
+        ]
+      }
+    }
+  },
+  "exile_core:power_loom": {
+    "controller": "H",
+    "slots": {
+      "F": {
+        "base": [
+          "minecraft:oak_fence",
+          "#minecraft:wooden_fences"
+        ],
+        "choices": [
+          "exile_core:loom_heddle",
+          "exile_core:tuned_loom_heddle"
+        ]
+      }
+    }
+  },
+  "exile_core:prism_veil_works": {
+    "controller": "C",
+    "slots": {
+      "B": {
+        "base": "minecraft:smooth_quartz",
+        "choices": [
+          "minecraft:quartz_block",
+          "minecraft:chiseled_quartz_block",
+          "minecraft:smooth_quartz"
+        ]
+      },
+      "b": {
+        "base": "minecraft:chiseled_quartz_block",
+        "choices": [
+          "exile_core:prism_socket",
+          "exile_core:tuned_prism_socket"
+        ]
+      },
+      "e": {
+        "base": "ars_nouveau:source_gem_block",
+        "choices": [
+          "exile_core:veil_emitter",
+          "exile_core:tuned_veil_emitter"
+        ]
+      },
+      "g": {
+        "base": "exile_core:silver_bricks",
+        "choices": [
+          "chemlib:silver_metal_block",
+          "exile_core:silver_bricks"
+        ]
+      },
+      "h": {
+        "base": "botania:alfglass",
+        "choices": [
+          "exile_core:refraction_cell",
+          "exile_core:tuned_refraction_cell"
+        ]
+      }
+    }
+  },
+  "exile_core:pulp_beater": {
+    "controller": "C",
+    "slots": {
+      "B": {
+        "base": "minecraft:bricks",
+        "choices": [
+          "minecraft:terracotta",
+          "minecraft:stone",
+          "minecraft:andesite",
+          "minecraft:bricks"
+        ]
+      },
+      "S": {
+        "base": "minecraft:oak_log",
+        "choices": [
+          "minecraft:oak_log",
+          "#minecraft:logs"
+        ]
+      },
+      "c": {
+        "base": "create:cogwheel",
+        "choices": [
+          "exile_core:pulp_cam",
+          "exile_core:tuned_pulp_cam"
+        ]
+      }
+    }
+  },
+  "exile_core:quartz_splitter": {
+    "controller": "C",
+    "slots": {
+      "B": {
+        "base": "minecraft:polished_blackstone",
+        "choices": [
+          "minecraft:blackstone",
+          "minecraft:deepslate",
+          "minecraft:polished_deepslate",
+          "minecraft:polished_blackstone"
+        ]
+      },
+      "a": {
+        "base": "exile_core:steel_tiles",
+        "choices": [
+          "alloyed:steel_block",
+          "exile_core:cut_steel",
+          "exile_core:steel_bricks",
+          "exile_core:steel_tiles"
+        ]
+      },
+      "d": {
+        "base": "create:metal_girder",
+        "choices": [
+          "exile_core:cleaving_guide",
+          "exile_core:tuned_cleaving_guide"
+        ]
+      }
+    }
+  },
+  "exile_core:reclaimer": {
+    "controller": "V",
+    "slots": {
+      "F": {
+        "base": [
+          "create:industrial_iron_block",
+          "minecraft:iron_block"
+        ],
+        "choices": [
+          "exile_core:reclamation_auger",
+          "exile_core:tuned_reclamation_auger"
+        ]
+      }
+    }
+  },
+  "exile_core:relay_stripper": {
+    "controller": "C",
+    "slots": {
+      "B": {
+        "base": "exile_core:steel_bricks",
+        "choices": [
+          "alloyed:steel_block",
+          "exile_core:cut_steel",
+          "exile_core:steel_tiles",
+          "exile_core:steel_bricks"
+        ]
+      },
+      "S": {
+        "base": "minecraft:copper_block",
+        "choices": [
+          "exile_core:contact_bank",
+          "exile_core:tuned_contact_bank"
+        ]
+      }
+    }
+  },
+  "exile_core:sintering_furnace": {
+    "controller": "C",
+    "slots": {
+      "B": {
+        "base": [
+          "minecraft:nether_bricks",
+          "minecraft:bricks",
+          "#c:storage_blocks/steel"
+        ],
+        "choices": [
+          "minecraft:basalt",
+          "minecraft:blackstone",
+          "minecraft:red_nether_bricks",
+          "minecraft:nether_bricks",
+          "minecraft:bricks",
+          "#c:storage_blocks/steel"
+        ]
+      },
+      "H": {
+        "base": [
+          "minecraft:magma_block",
+          "minecraft:blast_furnace"
+        ],
+        "choices": [
+          "exile_core:sintering_element",
+          "exile_core:tuned_sintering_element"
+        ]
+      }
+    }
+  },
+  "exile_core:soul_condenser": {
+    "controller": "C",
+    "slots": {
+      "B": {
+        "base": "minecraft:polished_blackstone",
+        "choices": [
+          "minecraft:blackstone",
+          "minecraft:deepslate",
+          "minecraft:polished_deepslate",
+          "minecraft:polished_blackstone"
+        ]
+      },
+      "a": {
+        "base": "neovitae:bloodstone_brick",
+        "choices": [
+          "exile_core:spirit_trap",
+          "exile_core:tuned_spirit_trap"
+        ]
+      }
+    }
+  },
+  "exile_core:soul_winnower": {
+    "controller": "C",
+    "slots": {
+      "S": {
+        "base": "minecraft:nether_bricks",
+        "choices": [
+          "minecraft:basalt",
+          "minecraft:blackstone",
+          "minecraft:red_nether_bricks",
+          "minecraft:nether_bricks"
+        ]
+      },
+      "d": {
+        "base": "neovitae:rune_blank",
+        "choices": [
+          "exile_core:spirit_baffle",
+          "exile_core:tuned_spirit_baffle"
+        ]
+      }
+    }
+  },
+  "exile_core:spring_house": {
+    "controller": "C",
+    "slots": {
+      "W": {
+        "base": [
+          "minecraft:stone_bricks",
+          "minecraft:mossy_stone_bricks",
+          "minecraft:cracked_stone_bricks",
+          "minecraft:cobblestone",
+          "minecraft:mossy_cobblestone",
+          "minecraft:mud_bricks",
+          "minecraft:bricks",
+          "#c:cobblestones"
+        ],
+        "choices": [
+          "minecraft:stone",
+          "minecraft:cobblestone",
+          "minecraft:andesite",
+          "minecraft:deepslate",
+          "minecraft:stone_bricks",
+          "minecraft:mossy_stone_bricks",
+          "minecraft:cracked_stone_bricks",
+          "minecraft:mossy_cobblestone",
+          "minecraft:mud_bricks",
+          "minecraft:bricks",
+          "#c:cobblestones"
+        ]
+      }
+    }
+  },
+  "exile_core:starfire_temper_works": {
+    "controller": "C",
+    "slots": {
+      "S": {
+        "base": "minecraft:smooth_quartz",
+        "choices": [
+          "minecraft:quartz_block",
+          "minecraft:chiseled_quartz_block",
+          "minecraft:smooth_quartz"
+        ]
+      },
+      "a": {
+        "base": "exile_core:steel_tiles",
+        "choices": [
+          "alloyed:steel_block",
+          "exile_core:cut_steel",
+          "exile_core:steel_bricks",
+          "exile_core:steel_tiles"
+        ]
+      },
+      "b": {
+        "base": "minecraft:deepslate_tiles",
+        "choices": [
+          "minecraft:deepslate",
+          "minecraft:polished_deepslate",
+          "minecraft:blackstone",
+          "minecraft:deepslate_tiles"
+        ]
+      },
+      "c": {
+        "base": "minecraft:red_nether_bricks",
+        "choices": [
+          "minecraft:basalt",
+          "minecraft:blackstone",
+          "minecraft:nether_bricks",
+          "minecraft:red_nether_bricks"
+        ]
+      },
+      "d": {
+        "base": "minecraft:nether_bricks",
+        "choices": [
+          "minecraft:basalt",
+          "minecraft:blackstone",
+          "minecraft:red_nether_bricks",
+          "minecraft:nether_bricks"
+        ]
+      },
+      "e": {
+        "base": "exile_core:steel_grate",
+        "choices": [
+          "exile_core:temper_baffle",
+          "exile_core:tuned_temper_baffle"
+        ]
+      },
+      "h": {
+        "base": "exile_core:cast_iron_bricks",
+        "choices": [
+          "tfmg:cast_iron_block",
+          "create:industrial_iron_block",
+          "exile_core:cast_iron_bricks"
+        ]
+      },
+      "i": {
+        "base": "minecraft:magma_block",
+        "choices": [
+          "exile_core:starfire_injector",
+          "exile_core:tuned_starfire_injector"
+        ]
+      },
+      "m": {
+        "base": "create:shaft",
+        "choices": [
+          "exile_core:quench_cam",
+          "exile_core:tuned_quench_cam"
+        ]
+      }
+    }
+  },
+  "exile_core:stoneworks_yard": {
+    "controller": "S",
+    "slots": {
+      "B": {
+        "base": [
+          "minecraft:smooth_stone",
+          "minecraft:polished_andesite",
+          "minecraft:stone_bricks"
+        ],
+        "choices": [
+          "exile_core:stone_feed_bed",
+          "exile_core:tuned_stone_feed_bed"
+        ]
+      }
+    }
+  },
+  "exile_core:storehouse": {
+    "controller": "C",
+    "slots": {
+      "F": {
+        "base": [
+          "minecraft:oak_planks",
+          "minecraft:stone_bricks",
+          "#minecraft:planks",
+          "minecraft:cobblestone"
+        ],
+        "choices": [
+          "minecraft:oak_planks",
+          "#minecraft:planks",
+          "minecraft:stone_bricks",
+          "minecraft:cobblestone"
+        ]
+      },
+      "W": {
+        "base": [
+          "minecraft:oak_log",
+          "minecraft:spruce_log",
+          "#minecraft:logs",
+          "#minecraft:planks"
+        ],
+        "choices": [
+          "minecraft:oak_log",
+          "#minecraft:logs",
+          "minecraft:spruce_log",
+          "#minecraft:planks"
+        ]
+      }
+    }
+  },
+  "exile_core:storm_ground_works": {
+    "controller": "C",
+    "slots": {
+      "a": {
+        "base": "minecraft:polished_deepslate",
+        "choices": [
+          "minecraft:deepslate",
+          "minecraft:blackstone",
+          "minecraft:polished_blackstone",
+          "minecraft:polished_deepslate"
+        ]
+      },
+      "b": {
+        "base": "exile_core:steel_tiles",
+        "choices": [
+          "alloyed:steel_block",
+          "exile_core:cut_steel",
+          "exile_core:steel_bricks",
+          "exile_core:steel_tiles"
+        ]
+      },
+      "f": {
+        "base": "minecraft:waxed_cut_copper",
+        "choices": [
+          "exile_core:surge_arrester",
+          "exile_core:tuned_surge_arrester"
+        ]
+      },
+      "i": {
+        "base": "exile_core:copper_bricks",
+        "choices": [
+          "exile_core:grounding_braid",
+          "exile_core:tuned_grounding_braid"
+        ]
+      },
+      "j": {
+        "base": "exile_core:lead_bricks",
+        "choices": [
+          "chemlib:lead_metal_block",
+          "exile_core:lead_bricks"
+        ]
+      },
+      "k": {
+        "base": "exile_core:steel_grate",
+        "choices": [
+          "exile_core:arc_gap",
+          "exile_core:tuned_arc_gap"
+        ]
+      }
+    }
+  },
+  "exile_core:teleporter_pad": {
+    "controller": "T",
+    "slots": {
+      "P": {
+        "base": [
+          "minecraft:smooth_quartz",
+          "minecraft:quartz_block",
+          "minecraft:quartz_bricks"
+        ],
+        "choices": [
+          "exile_core:transit_resonator",
+          "exile_core:tuned_transit_resonator"
+        ]
+      },
+      "s": {
+        "base": "minecraft:chiseled_quartz_block",
+        "choices": [
+          "exile_core:phase_winding",
+          "exile_core:tuned_phase_winding"
+        ]
+      }
+    }
+  },
+  "exile_core:trip_hammer_forge": {
+    "controller": "S",
+    "slots": {
+      "b": {
+        "base": "create:metal_girder",
+        "choices": [
+          "exile_core:hammer_trunnion",
+          "exile_core:tuned_hammer_trunnion"
+        ]
+      }
+    }
+  },
+  "exile_core:vacuum_freezer": {
+    "controller": "C",
+    "slots": {
+      "f": {
+        "base": "create:fluid_pipe",
+        "choices": [
+          "exile_core:vacuum_header",
+          "exile_core:tuned_vacuum_header"
+        ]
+      }
+    }
+  },
+  "exile_core:void_anchor": {
+    "controller": "C",
+    "slots": {
+      "c": {
+        "base": "minecraft:purpur_pillar",
+        "choices": [
+          "exile_core:phase_insulator",
+          "exile_core:tuned_phase_insulator"
+        ]
+      },
+      "d": {
+        "base": "neovitae:bloodstone_brick",
+        "choices": [
+          "neovitae:bloodstone",
+          "neovitae:bloodstone_brick"
+        ]
+      }
+    }
+  },
+  "exile_core:windmill": {
+    "controller": "K",
+    "slots": {
+      "C": {
+        "base": [
+          "minecraft:oak_planks",
+          "minecraft:spruce_planks",
+          "#minecraft:planks",
+          "#minecraft:logs"
+        ],
+        "choices": [
+          "minecraft:oak_planks",
+          "#minecraft:planks",
+          "minecraft:spruce_planks",
+          "#minecraft:logs"
+        ]
+      }
+    }
+  }
+}

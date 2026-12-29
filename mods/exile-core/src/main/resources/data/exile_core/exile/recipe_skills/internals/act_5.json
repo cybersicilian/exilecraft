@@ -1,0 +1,16 @@
+{
+  "skill": "engineering",
+  "level": 30,
+  "recipes": [
+    "exile_core:working_part/engineering_bench/cleaving_guide",
+    "exile_core:working_part/engineering_bench/tuned_cleaving_guide",
+    "exile_core:working_part/engineering_bench/jaw_bearing",
+    "exile_core:working_part/engineering_bench/tuned_jaw_bearing",
+    "exile_core:working_part/engineering_bench/quench_nozzle",
+    "exile_core:working_part/engineering_bench/tuned_quench_nozzle",
+    "exile_core:working_part/engineering_bench/spirit_baffle",
+    "exile_core:working_part/engineering_bench/tuned_spirit_baffle",
+    "exile_core:working_part/engineering_bench/vapour_riser",
+    "exile_core:working_part/engineering_bench/tuned_vapour_riser"
+  ]
+}

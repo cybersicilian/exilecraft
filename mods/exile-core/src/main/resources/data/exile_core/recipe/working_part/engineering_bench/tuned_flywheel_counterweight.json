@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " D ",
+    "DCD",
+    " D "
+  ],
+  "key": {
+    "D": {
+      "item": "exile_core:lumen_lens"
+    },
+    "C": {
+      "item": "exile_core:flywheel_counterweight"
+    }
+  },
+  "result": {
+    "id": "exile_core:tuned_flywheel_counterweight",
+    "count": 1
+  }
+}

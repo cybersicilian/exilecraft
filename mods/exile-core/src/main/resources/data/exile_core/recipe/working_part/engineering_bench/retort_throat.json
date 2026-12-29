@@ -16,9 +16,14 @@
     "B": {
       "item": "minecraft:magma_block"
     },
-    "E": {
-      "item": "minecraft:end_stone"
-    }
+    "E": [
+      {
+        "item": "minecraft:end_stone"
+      },
+      {
+        "item": "minecraft:end_stone_bricks"
+      }
+    ]
   },
   "result": {
     "id": "exile_core:retort_throat",

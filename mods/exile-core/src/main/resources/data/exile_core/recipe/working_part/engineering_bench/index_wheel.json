@@ -16,9 +16,17 @@
     "G": {
       "item": "exile_core:steel_gear"
     },
-    "B": {
-      "item": "exile_core:steel_bricks"
-    }
+    "B": [
+      {
+        "item": "alloyed:steel_block"
+      },
+      {
+        "item": "exile_core:steel_bricks"
+      },
+      {
+        "item": "exile_core:steel_tiles"
+      }
+    ]
   },
   "result": {
     "id": "exile_core:index_wheel",

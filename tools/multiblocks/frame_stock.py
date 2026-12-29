@@ -11,6 +11,7 @@ from pathlib import Path
 import re
 
 import working_parts as parts
+import frame_components as internals
 
 HERE = Path(__file__).resolve().parent
 LANG = parts.ASSETS / "lang/en_us.json"
@@ -36,10 +37,19 @@ def load(path):
 
 def frames(root=parts.ROOT):
     out = {}
+    tables = load(root / internals.DATA.relative_to(internals.ROOT) / 'exile/frame_components.json')
     for path in sorted((root / "mods").glob("*/src/main/resources/data/*/exile/multiblocks/*.json")):
         if path.stem in out:
             raise ValueError(f"ambiguous plan {path.stem}")
-        out[path.stem] = load(path)
+        frame = load(path)
+        row = tables.get(path.parents[2].name + ':' + path.stem)
+        if row:
+            if row["controller"] != frame["controller"] or any(
+                frame["keys"].get(k) != v["base"] for k, v in row["slots"].items()
+            ):
+                raise ValueError(f"Rebuild frame_components.json for {path.stem}")
+            frame["keys"].update({k:v["choices"] for k,v in row["slots"].items()})
+        out[path.stem] = frame
     return out
 
 
@@ -159,6 +169,18 @@ def part_rows():
         }
 
 
+    for machine, age, part, spec, _, _ in internals.recipes(internals.catalog()[1]):
+        station = parts.station(age)
+        benefit = internals.EFFECT[spec["effect"]]
+        target = internals.title(machine)
+        hint = (f"Each tuned part adds a share of the 25% {benefit} bonus." if part.startswith("tuned_")
+                else f"Fit here or tune it first for more {benefit}.")
+        yield parts.identifier(part), {
+            "recipe": parts.identifier(parts.recipe_path(age, part)),
+            "hint": f"Make this at the {labels[station]} for the {target}. {hint}"
+        }
+
+
 def sources():
     routes = load(HERE / "frame_sources.json")
     for key, record in part_rows():
@@ -186,6 +208,8 @@ def dictionary(routes):
     for m, row, age in parts.records():
         messages["block.exile_core." + row["id"]] = row["name"]
         messages["item_text.exile_core." + row["id"] + ".does"] = row["role"]
+    for _, _, name, _, _, _ in internals.recipes(internals.catalog()[1]):
+        messages["block.exile_core." + name] = internals.title(name)
     for item, route in sorted(all_directions(routes).items()):
         if not re.fullmatch(r"[a-z0-9_.-]+:[a-z0-9_./-]+", item):
             raise ValueError(item)

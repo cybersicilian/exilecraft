@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "ABA",
+    "BCB",
+    "DAD"
+  ],
+  "key": {
+    "C": {
+      "item": "chemlib:lead_ingot"
+    },
+    "A": {
+      "item": "exile_core:lead_wire"
+    },
+    "B": {
+      "item": "minecraft:tinted_glass"
+    },
+    "D": {
+      "item": "exile_core:silver_gear"
+    }
+  },
+  "result": {
+    "id": "exile_core:flux_shutter",
+    "count": 1
+  }
+}

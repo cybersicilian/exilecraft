@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " D ",
+    "DCD",
+    " D "
+  ],
+  "key": {
+    "D": {
+      "item": "chemlib:silver_ingot"
+    },
+    "C": {
+      "item": "exile_core:catalyst_window"
+    }
+  },
+  "result": {
+    "id": "exile_core:tuned_catalyst_window",
+    "count": 1
+  }
+}

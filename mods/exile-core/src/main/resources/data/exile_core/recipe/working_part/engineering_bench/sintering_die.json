@@ -10,9 +10,17 @@
     "S": {
       "tag": "c:plates/steel"
     },
-    "B": {
-      "item": "exile_core:steel_tiles"
-    },
+    "B": [
+      {
+        "item": "alloyed:steel_block"
+      },
+      {
+        "item": "exile_core:steel_bricks"
+      },
+      {
+        "item": "exile_core:steel_tiles"
+      }
+    ],
     "P": {
       "tag": "c:ingots/platinum"
     },

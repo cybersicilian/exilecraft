@@ -1,0 +1,16 @@
+{
+  "skill": "engineering",
+  "level": 46,
+  "recipes": [
+    "exile_core:working_part/engineering_bench/catalyst_window",
+    "exile_core:working_part/engineering_bench/tuned_catalyst_window",
+    "exile_core:working_part/engineering_bench/contact_bank",
+    "exile_core:working_part/engineering_bench/tuned_contact_bank",
+    "exile_core:working_part/engineering_bench/drill_coupling",
+    "exile_core:working_part/engineering_bench/tuned_drill_coupling",
+    "exile_core:working_part/engineering_bench/press_platen",
+    "exile_core:working_part/engineering_bench/tuned_press_platen",
+    "exile_core:working_part/engineering_bench/spirit_trap",
+    "exile_core:working_part/engineering_bench/tuned_spirit_trap"
+  ]
+}

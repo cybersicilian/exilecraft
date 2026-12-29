@@ -16,9 +16,14 @@
     "S": {
       "tag": "c:plates/steel"
     },
-    "E": {
-      "item": "minecraft:end_stone"
-    }
+    "E": [
+      {
+        "item": "minecraft:end_stone"
+      },
+      {
+        "item": "minecraft:end_stone_bricks"
+      }
+    ]
   },
   "result": {
     "id": "exile_core:descent_brake",

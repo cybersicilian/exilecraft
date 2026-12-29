@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "ABA",
+    " C ",
+    "ABA"
+  ],
+  "key": {
+    "C": {
+      "item": "create:metal_girder"
+    },
+    "A": {
+      "tag": "c:plates/steel"
+    },
+    "B": {
+      "item": "minecraft:quartz"
+    }
+  },
+  "result": {
+    "id": "exile_core:cleaving_guide",
+    "count": 1
+  }
+}

@@ -117,13 +117,14 @@ on their own art. Run `python3 -B tools/multiblocks/construction.py` after chang
 geometry, keys or bindings. It writes local cell offsets to
 `assets/exile_core/formed_materials.json`. Resource packs can replace that file.
 
-The client rotates offsets and face directions with the machine. For mixed materials,
-each visible quad samples the nearest bound cell to its centre. A section spanning
-several cells can take a single material if it is one unsplit quad. The source block
-supplies its face sprite, or its particle sprite when the face has no culled quad.
-The shaped surface retains its own UVs, lighting and geometry. Block entities,
-connected textures and biome tints are not replayed. Unavailable sources retain
-the authored surface. No world lookups or extra block state packets are needed.
+The client rotates the pattern with the machine and cuts each mapped face along
+block boundaries. Each piece takes the texture of the corresponding block, including
+its orientation on full cube faces. A partial face uses the corresponding portion
+of the texture. Stripes, checkerboards and individual accents can cross a wide panel.
+For a sculpted overhang outside the mapped cells, the nearest eligible block supplies
+the texture. A block without a culled face supplies its particle sprite. Unavailable
+sources retain the authored surface. The client reuses the synced construction data
+and caches the result. Block entities, connected textures and biome tints are not replayed.
 
 `fittings.json` places reusable small details in block coordinates. Insert dimensions
 are in sixteenths. `material_patterns.json` holds the original 16-pixel relief and grain
@@ -155,6 +156,7 @@ python3 -B tools/multiblocks/hand_models.py --check
 python3 -B tools/multiblocks/check_workshop.py
 python3 -B tools/multiblocks/formed_models.py --check
 python3 -B tools/multiblocks/construction.py --check
+python3 -B tools/multiblocks/check_face_grid.py
 python3 -B tools/multiblocks/heartblood.py --check
 python3 -B tools/multiblocks/look_check.py --check
 python3 -B tools/structures/check_hearth_stamps.py

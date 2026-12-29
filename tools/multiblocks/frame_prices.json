@@ -1,0 +1,11 @@
+{
+  "2":  {"rating": 10, "pattern": ["ABA", " C "], "tune": "minecraft:copper_ingot"},
+  "3":  {"rating": 15, "pattern": [" A ", "BCB", " A "], "tune": "alloyed:bronze_ingot"},
+  "4":  {"rating": 22, "pattern": [" A ", "BCB", "AAA"], "tune": "exile_core:bronze_wire"},
+  "5":  {"rating": 30, "pattern": ["ABA", " C ", "ABA"], "tune": "alloyed:steel_ingot"},
+  "6":  {"rating": 38, "pattern": ["ABA", "BCB", " A "], "tune": "exile_core:steel_gear"},
+  "7":  {"rating": 46, "pattern": ["ABA", "BCB", " D "], "grade": "exile_core:steel_gear", "tune": "chemlib:silver_ingot"},
+  "8":  {"rating": 55, "pattern": ["ABA", "BCB", "D D"], "grade": "exile_core:lead_gear", "tune": "exile_core:silver_wire"},
+  "9":  {"rating": 65, "pattern": ["ABA", "BCB", "DAD"], "grade": "exile_core:silver_gear", "tune": "exile_core:resonance_coil"},
+  "10": {"rating": 75, "pattern": ["ABA", "DCD", "ABA"], "grade": "exile_core:resonance_coil", "tune": "exile_core:lumen_lens"}
+}

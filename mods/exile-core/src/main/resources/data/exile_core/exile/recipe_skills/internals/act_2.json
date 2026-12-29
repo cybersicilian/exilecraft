@@ -1,0 +1,10 @@
+{
+  "skill": "construction",
+  "level": 10,
+  "recipes": [
+    "exile_core:working_part/workbench/silo_meter",
+    "exile_core:working_part/workbench/tuned_silo_meter",
+    "exile_core:working_part/workbench/weir_tripline",
+    "exile_core:working_part/workbench/tuned_weir_tripline"
+  ]
+}

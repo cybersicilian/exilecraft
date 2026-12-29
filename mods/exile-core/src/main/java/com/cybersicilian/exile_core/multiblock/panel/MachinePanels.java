@@ -301,7 +301,8 @@ public final class MachinePanels {
         if (spec.slots() == 0 || !(host.level() instanceof ServerLevel level)) return UpgradeSearch.Result.NONE;
         if (host instanceof FormedHost formed) {
             var profile = com.cybersicilian.exile_core.multiblock.form.Fittings.of(formed.machine());
-            return MachineUpgrades.read(level, host.footprint(), spec.slots(), spec.act(), profile::accepts);
+            var external = MachineUpgrades.read(level, host.footprint(), spec.slots(), spec.act(), profile::accepts);
+            return com.cybersicilian.exile_core.multiblock.form.FrameComponent.apply(formed.machine(), external);
         }
         return MachineUpgrades.read(level, host.footprint(), spec.slots(), spec.act());
     }

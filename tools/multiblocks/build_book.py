@@ -62,6 +62,11 @@ def supplies():
         patterns[parts.identifier(row["id"])] = dict(
             name=row["name"], skill=parts.skill(age), level=parts.LEVELS[age],
             station=parts.station(age), pattern=row["pattern"], key=row["key"])
+    internal = frame_stock.internals
+    for _, age, name, _, pattern, key in internal.recipes(internal.catalog()[1]):
+        patterns[parts.identifier(name)] = dict(
+            name=internal.title(name), skill=parts.skill(age), level=parts.LEVELS[age],
+            station=parts.station(age), pattern=pattern, key=key)
     known = {**patterns, "create:content_observer":{"name":"Smart Observer"},
              "minecraft:redstone":{"name":"Cinnabar Dust"}, "minecraft:redstone_block":{"name":"Cinnabar Block"}}
     for path in sorted(ROOT.glob("mods/*/src/main/resources/assets/*/lang/en_us.json")):
@@ -77,8 +82,9 @@ def book():
     yards = read(DATA/'service_yards/structures.json')
     fittings = read(DATA/'fittings/works.json')
     machines = []
+    frames = frame_stock.frames()
     for path in sorted(ROOT.glob('mods/*/src/main/resources/data/*/exile/multiblocks/*.json')):
-        data = read(path)
+        data = frames[path.stem]
         form = data.get('form', {})
         group = form.get('group', path.stem)
         host = path.parents[2].name + ':' + group

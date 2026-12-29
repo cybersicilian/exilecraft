@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " A ",
+    "BCB",
+    "AAA"
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:copper_block"
+    },
+    "A": {
+      "item": "exile_core:bronze_gear"
+    },
+    "B": {
+      "item": "exile_core:bronze_rod"
+    }
+  },
+  "result": {
+    "id": "exile_core:lathe_spindle",
+    "count": 1
+  }
+}

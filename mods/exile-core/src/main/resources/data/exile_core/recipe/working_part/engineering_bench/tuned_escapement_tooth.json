@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " D ",
+    "DCD",
+    " D "
+  ],
+  "key": {
+    "D": {
+      "item": "exile_core:lumen_lens"
+    },
+    "C": {
+      "item": "exile_core:escapement_tooth"
+    }
+  },
+  "result": {
+    "id": "exile_core:tuned_escapement_tooth",
+    "count": 1
+  }
+}

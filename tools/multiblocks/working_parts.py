@@ -48,8 +48,14 @@ def recipe_path(act, part):
     return f"working_part/{station(act)}/{part}"
 
 
+# Offer the solid block first in recipe viewers. Finished pieces remain valid.
+STOCK = {items[0]: items for items in json.loads((HERE / "frame_stock_roles.json").read_text()).values()}
+
+
 def part_recipe(row):
     def cell(value):
+        if value in STOCK:
+            return [{"item": item} for item in STOCK[value]]
         return {"tag": value[1:]} if value.startswith("#") else {"item": value}
     return {
         "type": "minecraft:crafting_shaped",
