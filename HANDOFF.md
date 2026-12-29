@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 11:39 MST, by codex-mcp-client: Desktop Changelog #3706 groups notes by topic and highlights player actions. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 12:15 MST, by codex-mcp-client: #3709 Two neighbor layouts rejected. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -100,7 +100,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Pair nearby, Ledger, trade, quotes, panels and company_houses v2 per interaction-lag receipt. Check Monster Lore, party hitbox counts, tell_refresh with mixed permissions, outfit changes and Bestiary tracking on paired Core. Run PartyMobsGameTest and compare matched frame and tick times. Test gas, pack swaps, builds, trophies, owned chests and affiliations alongside prior #3801 checks.
 
-**2026-12-29 · #3709** · [State, model and class trials](docs/state-memory.md), [terrain](docs/atlas-rows.md#terrain-correction-after-8) off. Private .8 trials outside .9. [Neighbor rows](docs/state-memory.md#neighbor-table-references) scanned, weave pending. Check pixels, reload, RAM and FPS after #3750.
+**2026-12-29 · #3709** · [State, model and class trials](docs/state-memory.md), [terrain](docs/atlas-rows.md#terrain-correction-after-8) off. Private .8 trials outside .9. [Neighbor rows](docs/state-memory.md#neighbor-table-references) rejected on lookup CPU. [Full replay](docs/state-memory.md#full-census-replay) offline. Check pixels, reload, RAM and FPS after #3750.
 
 **2026-12-29 · Favicons** · [Player site](https://mc.iancaltabiano.com/) and [Starfall Wiki](https://cybersicilian.github.io/exilecraft/) use `launcher/icons` for browser and touch icons. Published `910088ae8` and verified both live.
 
@@ -494,6 +494,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 12:15 MST** · codex-mcp-client · `main` `49dd8e1`→`f4d2732` (9 commits) · `h-df79da` — #3709 Two neighbor layouts rejected. Census fixture saved 129.53 MiB heap with three opt-ins. **Next:** Recheck work/rowcost/full at fixed heap when admitted. Live occupancy and FPS after #3750. **Decided:** Keep original lookups and .9 defaults.
 - **2026-12-29 11:39 MST** · codex-mcp-client · `h-eeb77b` — Desktop Changelog #3706 groups notes by topic and highlights player actions. **Next:** Include in the next authorized signed launcher update.
 - **2026-12-29 11:32 MST** · codex-mcp-client · `h-a0c867` — #3823 House of Boul. **Next:** Combined arch, town and council playtest. **Issues:** opened #3823.
 - **2026-12-29 11:24 MST** · codex-mcp-client · `h-db8c9f` — #3709 Neighbor scan verified 435 .8 jars. **Next:** Replay work/neighborcheck after queue clears.

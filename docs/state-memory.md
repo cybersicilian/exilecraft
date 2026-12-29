@@ -723,20 +723,109 @@ No scanned configuration declared a FerriteCore disabled-options override.
 This check cannot exclude indirect reflection, generated code or a different
 runtime mixin order.
 
-The first Java 21 weave retained the original layout. All seven expected
-accesses were present, but the FastMap field had a visible annotation. The
-first guard rejected any annotation. The revised draft permits only a single
-MixinMerged marker on that field. The failure trace did not identify the
-annotation, so its type and the revised weave still need confirmation.
-The revised overlay applied cleanly offline. The compiler queue expired
-before the retry started.
+**Reject both private neighbor layouts.** The Java 21 weave identified the
+FastMap marker as MixinMerged from FerriteCore's FastMapStateHolderMixin.
+The original table can retain an empty annotation list during transformation.
+The updated guard checks the marker owner and accepts an empty list. An
+unsigned configuration fixture could not share FerriteCore's signed package.
+The isolated replay substitutes only a different configuration class name
+in the helper and supplies the verified options in the builder. Real loader
+configuration access remains unverified.
 
-Keep this outside .9. Use the private replay in `work/neighborcheck/evidence.zip`
-with the same six pinned providers. Check the guard against the real loader,
-replacement and concurrency, startup allocation, model names, point reads
-and transitions with both property view settings. The extra read on the
-property path and synchronization on writes could outweigh the small saving.
-Require live memory and frame-time results before any change to defaults.
+Both versions ran with the three recorded StateHolder hooks, with and
+without deferred views. Checks covered twelve changed layouts, enabled
+or failing configuration queries, repeated application, concurrent map
+opening, replacement and initialization, all transitions on a 4,096-state
+grid and 36,736 model keys per combination. The first version reads both
+references through a pair. It took longer on shuffled lookups in all ten
+tiered pairs with each view setting. The second keeps the FastMap itself
+for a completed ordinary state and reconstructs the sentinel. Only pending,
+singleton and custom cases need a pair. All 4,096 completed states stored
+the same map in the direct replay.
+
+The direct variant still lost the shuffled comparison in **all sixteen
+warmed tiered pairs** in both modes. Positive percentages mean more CPU.
+Each parenthesis gives the number of slower pairs out of sixteen.
+
+| JVM | Deferred views | Transitions | Ordered reads | Shuffled reads |
+|---|---|---:|---:|---:|
+| Tiered | Off | +3.31% (14) | +0.21% (9) | +21.39% (16) |
+| Tiered | On | +2.92% (11) | −0.23% (7) | +7.08% (16) |
+| C1 | Off | +7.31% (13) | +3.22% (14) | +3.50% (15) |
+| C1 | On | +5.64% (12) | +2.18% (12) | +9.47% (16) |
+
+The repeat reversed the initial order and alternated sides in the same
+JVM after 30 warmup pairs. Entries are median paired changes in thread CPU
+time for 262,144 transitions, 1,048,576 ordered iterations and 261,120
+shuffled iterations across 32,640 states. The initial ten-pair direct run
+also lost 9/10 and 10/10 tiered transition pairs. This is a CPU warning.
+No live FPS impact was measured. Keep the original fields and leave both
+private patches in the #3709 replay archive `work/rowcost/evidence.zip`.
+
+### Full Census Replay
+
+How much of the 6 GB gap could the largest state changes cover together?
+The .7 Compact census has 2,405,090 states and 51,697 blocks. Its largest
+200 blocks account for 479,966 states. Use their exact sizes and spread
+the rest as evenly as possible within each of 277 namespace totals.
+This yields 444 singleton definitions, the minimum compatible with those
+counts. Even allowing the other extreme without a top-200 cutoff changes
+the modeled wrapper payload by under 0.78 MiB. Which maps get opened
+matters much more.
+
+The isolated JVMs replay the .8 Light field widths after 32 state mixins
+from 27 verified archives, retaining the three inheritance levels. They
+use plain references and omit game methods. The trial uses the checkout
+snapshot routine with reference types widened to Object. Speed is constant
+within each block and distinct across blocks, so there is one 48-byte
+snapshot per block. For illustration, 250,000 states require private
+24-byte cache rows. All states of nonsingleton blocks have 16-byte
+wrapper objects unless views are deferred. The last case opens every
+fourth eligible index in the registry order, keeping 601,161 wrappers
+instead of 2,404,646. These are controlled inputs. Actual cache, trait
+and map occupancy still require the diagnostic below.
+
+Run the private replay from `work/rowcost/evidence.zip` with
+`cd full && bash recheck.sh`. Eight separate Java 21 G1 processes used
+a 64 MiB initial heap, a 600 MiB maximum, one active processor and C1.
+Run the four rows in order and then in reverse. Each process holds the
+entire population live. Compare against its own warmed empty fixture,
+allowing two forced collections at both measurement points in this offline
+fixture only. For physical memory take the median of five Mac physical
+footprint readings at each point. Compare the two-run medians of the
+increases. All numbers below are MiB.
+
+| Layout | Heap increase | Heap saved | Physical increase, forward | Physical increase, reverse | Physical saved |
+|---|---:|---:|---:|---:|---:|
+| Stock | 340.08 | 0 | 393.50 | 451.70 | 0 |
+| Full traits | 250.68 | 89.40 | 298.64 | 334.53 | 106.02 |
+| Full traits and slots | 238.10 | 101.98 | 292.14 | 311.13 | 120.97 |
+| Full traits, slots and deferred views | 210.54 | 129.53 | 271.56 | 278.59 | 147.52 |
+
+Heap differences use unrounded values. Shallow layout predictions were
+within 0.04 MiB of each observed heap difference. Physical results were
+less stable. Stock physical growth varied by 58.20 MiB even with 570 MiB
+committed in both runs. The two combined runs committed 355 and 459 MiB.
+
+Both attempts to hold the JVM heap at 600 MiB for a second comparison
+expired in the workstation queue before starting. That control remains
+open. Treat the physical differences as fixture observations only.
+
+These assumptions change the result considerably. With a million private
+rows and all eligible maps opened, the modeled saving falls to **84.84 MiB**.
+If each definition then needs up to sixteen snapshots (one per state for
+smaller grids), it falls to **55.73 MiB**. Giving every state its own snapshot
+and private row and opening every map would instead cost **55.05 MiB**.
+The arithmetic here excludes fixed class and shared object costs, including
+the two 24-byte common slot rows accounted for by the live diagnostic.
+
+The combined object saving is 135,818,624 bytes, about **3.45%** of the
+[pre-release pilot gap](#what-the-8-light-pilot-adds) for scale. It includes
+the full trait, slot and deferred wrapper savings once. No neighbor layout
+is included. Do not subtract this from the game measurement. The test omits
+graphics, gameplay, reloads, most classes and the rest of the live heap.
+The 4 GiB game heap can keep pages committed even if objects shrink.
+Keep these options off until the frame, memory and content checks pass.
 
 ### Measuring state cache occupancy
 
