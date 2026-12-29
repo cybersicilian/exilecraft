@@ -1,12 +1,18 @@
-# Alex’s Caves render targets
+# Blur, outlines and Alex’s Caves render targets
 
 ## Color-only intermediate targets
 
-**Cave effect memory** (`caveSwap`) defaults on in Compact and Standard.
+**Effect buffer memory** (`caveSwap`) defaults on in Compact and Standard.
 Turn it off in the launcher or set `-Dexilecraft.optimize.caveSwap=false` and restart.
 The separate **Defer cave effects** option stays off by default. The two settings can be combined.
 
-Only the Alex’s Caves Continued 1.1.3 registry on NeoForge 21.1.267 selects this path.
+The shared hook requires Alex’s Caves Continued 1.1.3 and NeoForge 21.1.267.
+It covers the registry’s three private chains plus [Minecraft blur and entity
+outlines](#blur-and-entity-outlines). The property keeps its original name so a
+saved opt-out still disables the whole change.
+
+## Alex’s Caves
+
 The bundled irradiation, hologram and purple witch chains each run four passes.
 They read color from `final` and write to `swap`, then reverse the direction and repeat.
 No pass samples the intermediate depth. Minecraft clears the destination before drawing
@@ -38,6 +44,49 @@ pairs measured 91.87 and 91.82 MB less physical memory after settling. Both meas
 This measures the isolated Mac process. Keep the transient allocation sample separate.
 Check in-game shader packs, first draw, frame times and process peak on both profiles.
 Discrete GPU savings may appear in VRAM.
+
+## Blur and entity outlines
+
+Minecraft loads its menu blur and entity outline chains during renderer setup.
+Both owners resize immediately. They use the same initialization and private
+stencil masks as the cave chains. The blur writes back to the main framebuffer.
+The outline keeps full depth on its separate `final` target. Only `swap` loses
+the unused depth texture. Both retain full resolution and filtering.
+
+The hook is limited to `GameRenderer.loadBlurEffect` and `LevelRenderer.initOutline`
+and checks for the original `vanilla` resource pack and the two expected paths.
+Replacement post chains, other owners, and screens one pixel wide or high use
+the original constructor. The shader programs and their inputs are unchanged.
+
+Run the hidden test above to check both transformed call sites. The fixture also
+runs the stock and optimized chains with the packaged shaders. All 18 pixel
+comparisons matched, covering resize, stencil off, separate stencil and combined
+depth/stencil. The checks also verify mask readback, depth on the outputs,
+custom pack fallback and cleanup.
+
+For the separate Mac comparison use Java 21 and the matching client directory.
+
+```sh
+~/.local/bin/agent-check --gib 2 -- bash tools/perf/check-cave-effects.sh "$GAME" --mac-screen
+```
+
+At 3456 × 2168 with stencil enabled, attachment components for these two chains
+fell from 202,300,416 to 142,359,552 bytes. Each test used four fresh processes
+in original, optimized, optimized, original order. Both paths warmed up first.
+The main target stayed live. Measurements subtract each process’s empty baseline.
+
+| Mac physical memory saved | First pair | Reversed pair | Repeat | Reversed repeat |
+| --- | ---: | ---: | ---: | ---: |
+| After setup settled | 74.17 MB | 77.28 MB | 77.30 MB | 77.25 MB |
+| After both effects drew | 61.23 MB | 61.16 MB | 61.26 MB | 58.02 MB |
+
+All eight released baselines returned within 2.7 MiB. Samples immediately after
+allocation varied widely and do not establish a peak.
+
+These measurements isolate the two screen effects. Measure all five effects
+together in game before quoting a combined saving. Check menu blur, glowing
+entities, shader packs, resource reload, portal crossings and frame pacing
+under both profiles. A discrete GPU may account for savings in VRAM.
 
 ## Private stencil masks
 
@@ -75,7 +124,7 @@ Compact and Standard. Measure actual Windows process memory and frame times ther
 
 ## Single allocation at reload
 
-With **Cave effect memory** on and **Defer cave effects** off, all six targets
+With **Effect buffer memory** on and **Defer cave effects** off, all six targets
 are full size before the registry returns. Minecraft creates each target, may
 recreate its buffers when enabling stencil, then resizes the chain to the window.
 During construction only, the bundled targets use 1 × 1 storage. Minecraft still
@@ -118,7 +167,7 @@ The **Defer cave effects** option is experimental and off in both profiles. It a
 
 ### What changes
 
-The mod registers irradiation, hologram and purple witch effects. These earlier measurements use full depth on both targets with Cave effect memory off. The launcher property `exilecraft.optimize.caveEffects=true` enables two client mixins on this version alone. Other mods, unknown resources and user-supplied post-chain definitions retain the original behavior.
+The mod registers irradiation, hologram and purple witch effects. These earlier measurements use full depth on both targets with Effect buffer memory off. The launcher property `exilecraft.optimize.caveEffects=true` enables two client mixins on this version alone. Other mods, unknown resources and user-supplied post-chain definitions retain the original behavior.
 
 The shaders still compile at resource load. Each chain starts with two 1×1 targets. The first request for the final target expands both to the latest window size before depth copy. A queued effect can reach processing first and expands there as well. The targets retain their identity and selected attachment layout. The draw restores read and draw framebuffer bindings, texture and pixel unpack bindings, viewport, masks, tests and clear values. Expanded storage stays live while playing. Back at the title screen or server list with the world and connection gone, each unbound pair shrinks to 1×1. Subsequent draws expand the same targets at the latest size. This also works with Return idle memory disabled. [Offline lifecycle checks](native-pressure.md) cover the menu behavior. The GL measurements below predate menu release.
 

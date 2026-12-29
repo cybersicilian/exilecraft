@@ -20,6 +20,23 @@ public final class WeaveSwap {
             Files.createDirectories(path.getParent());
             Files.write(path, bytes);
         }
+        for (var owner : new String[]{"GameRenderer","LevelRenderer"}) {
+            String renderer="net.minecraft.client.renderer."+owner;
+            try (var in=ClassLoader.getSystemResourceAsStream(renderer.replace('.', '/')+".class")) {
+                var node=new ClassNode();
+                new ClassReader(transformer.transformClassBytes(renderer,renderer,in.readAllBytes())).accept(node,0);
+                String method=owner.equals("GameRenderer") ? "loadBlurEffect" : "initOutline";
+                int calls=0;
+                for (var m:node.methods) for (var insn:m.instructions) {
+                    if (insn instanceof MethodInsnNode call && call.name.contains("exile$screenEffect")) {
+                        if (!m.name.equals(method)) throw new AssertionError(m.name);
+                        calls++;
+                    }
+                }
+                if (calls!=1) throw new AssertionError(owner+" hook count "+calls);
+                System.err.println("PASS "+owner+"."+method);
+            }
+        }
         countAllocations();
     }
 

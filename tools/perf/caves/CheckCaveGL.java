@@ -27,8 +27,12 @@ public class CheckCaveGL {
     }
 
     static ResourceManager files(boolean custom) {
+        return files(custom ? "user" : "mod/alexscaves");
+    }
+
+    static ResourceManager files(String packId) {
         var source = stub(PackResources.class, (o, m, args) -> {
-            if ("packId".equals(m.getName())) return custom ? "user" : "mod/alexscaves";
+            if ("packId".equals(m.getName())) return packId;
             throw new UnsupportedOperationException(m.toString());
         });
         return stub(ResourceManager.class, (o, m, args) -> {
@@ -196,7 +200,7 @@ public class CheckCaveGL {
     }
 
     static void verifyPattern(RenderTarget t, int index) {
-        t.copyDepthFrom(Minecraft.main);
+        if (t!=Minecraft.main) t.copyDepthFrom(Minecraft.main);
         t.bindWrite(true);
         GlStateManager._enableScissorTest();
         for (int n=0;n<5;n++) {
@@ -270,7 +274,7 @@ public class CheckCaveGL {
         return results;
     }
 
-    private static int fullSize, tiny;
+    static int fullSize, tiny;
 
     public static void allocation(int w, int h) {
         if (w == 1 && h == 1) tiny++;
@@ -380,7 +384,7 @@ public class CheckCaveGL {
         System.out.println("PASS swap="+SWAP+" three chains, 54 comparisons, reload, override, resize, masks, scissor, depth and cleanup");
     }
 
-    private static void mark(String label) throws Exception {
+    static void mark(String label) throws Exception {
         glFinish();
         assert glGetError()==GL_NO_ERROR;
         System.out.println("SNAP "+label);
@@ -479,7 +483,11 @@ public class CheckCaveGL {
             RenderSystem.initRenderThread();
             Tesselator.init();
             System.out.println("GL "+glGetString(GL_VERSION));
-            if (args.length==0) check();
+            if (args.length==0) {
+                check();
+                if (SWAP) CheckScreenGL.screenCheck();
+            }
+            else if (args.length==2 && args[1].equals("--mac-screen")) CheckScreenGL.measure(args[0]);
             else if (args.length==2) sample(args[0],switch (args[1]) {
                 case "--mac-footprint", "--mac-swap" -> true;
                 case "--mac-idle-control" -> false;

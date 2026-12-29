@@ -2,8 +2,8 @@
 # Java 21, Python 3.11+, hidden desktop GL context. No launcher or game.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
-if [[ $# -gt 2 || ( $# -eq 2 && "$2" != --mac-footprint && "$2" != --mac-idle-control && "$2" != --mac-swap && "$2" != --mac-stencil ) ]]; then
-    echo "Usage: $0 GAME [--mac-footprint|--mac-idle-control|--mac-swap|--mac-stencil]" >&2
+if [[ $# -gt 2 || ( $# -eq 2 && "$2" != --mac-footprint && "$2" != --mac-idle-control && "$2" != --mac-swap && "$2" != --mac-stencil && "$2" != --mac-screen ) ]]; then
+    echo "Usage: $0 GAME [--mac-footprint|--mac-idle-control|--mac-swap|--mac-stencil|--mac-screen]" >&2
     exit 2
 fi
 game=$(cd "${1:?Pass the .minecraft directory or a matching mods fixture root}" && pwd)
@@ -31,11 +31,11 @@ with zipfile.ZipFile(jar) as z:
         assert not any("auxtargets" in p for p in chain["passes"])
 source = json.loads(pathlib.Path("mods/exile-core/src/main/resources/exile_core.compat.mixins.json").read_text())
 hooks = ["alexscaves.CavePostChainMixin", "alexscaves.CaveTargetMixin"]
-for h in hooks + ["alexscaves.CaveSwapMixin"]:
+for h in hooks + ["alexscaves.CaveSwapMixin","neoforge.ScreenEffectsMixin"]:
     assert source["client"].count(h)==1 and h not in source["mixins"]
 cfg = {k:source[k] for k in ("required", "minVersion", "package", "compatibilityLevel")}
 (out/"caves.json").write_text(json.dumps(dict(cfg,mixins=hooks)))
-(out/"swap.json").write_text(json.dumps(dict(cfg,mixins=["alexscaves.CaveSwapMixin"])))
+(out/"swap.json").write_text(json.dumps(dict(cfg,mixins=["alexscaves.CaveSwapMixin","neoforge.ScreenEffectsMixin"])))
 PY
 for entry in "$dev"/artifacts/neoforge-21.1.267{,-merged,-client-extra-aka-minecraft-resources}.jar \
     "$deps"/org.lwjgl/lwjgl*/3.3.3/*/*.jar "$deps"/io.github.llamalad7/mixinextras-neoforge/0.5.5/*/*.jar; do
@@ -44,11 +44,11 @@ for entry in "$dev"/artifacts/neoforge-21.1.267{,-merged,-client-extra-aka-minec
 done
 compile=(javac -J-Xmx320m -J-XX:ActiveProcessorCount=1 -proc:none --release 21 -sourcepath '' -cp "$cp")
 "${compile[@]}" -d "$out" "$core"/client/perf/{CavePostChain,CaveSwapTarget,TargetBindings}.java \
-    "$core"/mixin/compat/alexscaves/{CavePostChainMixin,CaveTargetMixin,CaveSwapMixin}.java tools/perf/frames/OfflineMixin.java
+    "$core"/mixin/compat/alexscaves/{CavePostChainMixin,CaveTargetMixin,CaveSwapMixin}.java "$core"/mixin/compat/neoforge/ScreenEffectsMixin.java tools/perf/frames/OfflineMixin.java
 "${compile[@]}" -d "$out/test" tools/perf/caves/*.java
 (cd "$out"; java -Xmx164m -XX:ActiveProcessorCount=1 -ea -cp "$out/test:$cp" WeaveSwap)
 if [[ $# -eq 2 ]]; then
-    if [[ "$2" == --mac-swap || "$2" == --mac-stencil ]]; then cp="$out/swap:$cp"; fi
+    if [[ "$2" == --mac-swap || "$2" == --mac-stencil || "$2" == --mac-screen ]]; then cp="$out/swap:$cp"; fi
     perf="$PWD/tools/perf"
     cd "$out"
     python3 -B "$perf/cave_physical.py" "$out/test:$cp" "$2"
