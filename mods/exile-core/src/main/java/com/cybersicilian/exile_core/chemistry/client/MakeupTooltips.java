@@ -6,6 +6,7 @@ import com.cybersicilian.exile_core.bestiary.GemStacks;
 import com.cybersicilian.exile_core.itemtext.ItemSubtitles;
 import com.cybersicilian.exile_core.rockhound.Assay;
 import com.cybersicilian.exile_core.ui.client.IconLine;
+import com.cybersicilian.exile_core.ui.client.dusk.CardGlyph;
 import com.cybersicilian.exile_core.ui.client.dusk.CardPages;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -178,7 +179,7 @@ public final class MakeupTooltips {
         if (at < 1) return;
         if (!Screen.hasShiftDown() && !IconLine.words()) drawChips(e, stack, words);
         var line = lines.remove(at);
-        CardPages.add(e, "exile_core.card.chemistry", "Chemistry", 30, () -> line, code -> false);
+        CardPages.add(e, "exile_core.card.chemistry", "Chemistry", CardGlyph.FLASK, 30, () -> line, code -> false);
     }
 
     private static void drawChips(RenderTooltipEvent.GatherComponents e, ItemStack stack, Component words) {

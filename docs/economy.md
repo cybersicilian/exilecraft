@@ -202,9 +202,11 @@ stores, and a rich trade's folk drink better than a poor one's.
 
 **Known Markets**
 
-Use **←** and **→** or hold Shift and scroll over an item to switch views. Only available
-views appear. Food opens on **Nutrition**. **Chemistry** lists an item's elements.
-Hold Alt to expand the current view. In **Trading**, compare nearby towns, nearest first.
+Use **←** and **→** or hold Shift and scroll over an item to switch views. The
+underlined icon names the current view. Hold Alt for all the names and expanded details.
+Food opens on the loaf (**Nutrition**). The flask (**Chemistry**) lists elements.
+The stall opens **Trading** and the bar chart opens **Economics**.
+In **Trading**, compare nearby towns, nearest first.
 Use **↑** and **↓** to page through towns.
 
 Read each row from your side of the trade. **Qty** is the number of items in one lot.
@@ -228,8 +230,7 @@ and a bargain struck at the counter can change what you actually trade.
 
 Choose **Economics** for a quote on the stack under your pointer. Press Space to cycle
 between your stack, 64 and 256 items. Duplicate sizes are skipped. Use **↑** and **↓**
-to change towns. Each row is
-a separate way to trade. **Qty** shows how many items you can trade for the **Total**.
+to change towns. Each row is a separate way to trade. **Qty** shows how many items you can trade for the **Total**.
 **Rate** shows the price for one item or bundle. An arrow connects the first and last
 unit prices. **Limit** explains why a trade would stop short.
 

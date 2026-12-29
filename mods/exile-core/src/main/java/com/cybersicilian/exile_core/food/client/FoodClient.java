@@ -21,6 +21,7 @@ import com.cybersicilian.exile_core.hud.client.HudPlate;
 import com.cybersicilian.exile_core.hud.client.InnerEar;
 import com.cybersicilian.exile_core.skills.Senses;
 import com.cybersicilian.exile_core.ui.client.IconLine;
+import com.cybersicilian.exile_core.ui.client.dusk.CardGlyph;
 import com.cybersicilian.exile_core.ui.client.dusk.CardPages;
 import com.cybersicilian.exile.rules.Food;
 import com.cybersicilian.exile.rules.sense.Figures;
@@ -168,7 +169,7 @@ public final class FoodClient {
         var stack = e.getItemStack();
         Food food = FoodStacks.food(stack);
         if (food == null) return;
-        CardPages.primary(e, "exile_core.card.nutrition", "Nutrition");
+        CardPages.primary(e, "exile_core.card.nutrition", "Nutrition", CardGlyph.LOAF);
         if (IconLine.words()) return;
         var lines = e.getTooltipElements();
         int precision = Senses.precision();

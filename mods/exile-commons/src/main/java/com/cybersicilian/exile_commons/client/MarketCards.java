@@ -7,6 +7,7 @@ import com.cybersicilian.exile_commons.world.MarketNews.View;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.food.ExileFood;
 import com.cybersicilian.exile_core.ui.client.IconLine;
+import com.cybersicilian.exile_core.ui.client.dusk.CardGlyph;
 import com.cybersicilian.exile_core.ui.client.dusk.CardPages;
 import com.mojang.datafixers.util.Either;
 import java.util.List;
@@ -80,7 +81,7 @@ public final class MarketCards {
         int pages = Math.ceilDiv(count, size);
         page %= pages;
         town %= count;
-        CardPages.add(event, "exile_commons.market.trading", "Trading", 10, () -> {
+        CardPages.add(event, "exile_commons.market.trading", "Trading", CardGlyph.STALL, 10, () -> {
             var rows = view.rows().subList(page * size, Math.min(count, (page + 1) * size));
             return Either.right(new IconLine(List.of(
                     new MarketTable(mc.font, rows, view.radius(), 0, 0, page + 1, pages))));
@@ -91,7 +92,7 @@ public final class MarketCards {
             town = page * size;
             return true;
         });
-        CardPages.add(event, "exile_commons.market.economics", "Economics", 20, () -> {
+        CardPages.add(event, "exile_commons.market.economics", "Economics", CardGlyph.BARS, 20, () -> {
             // Ask for fills only when this page is read. Keep the other pages while a new quote travels.
             if (requested != quantity) {
                 requested = quantity;

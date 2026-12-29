@@ -9,6 +9,7 @@ import java.util.Map;
 import java.util.WeakHashMap;
 import java.util.function.IntPredicate;
 import java.util.function.Supplier;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.EditBox;
@@ -26,10 +27,10 @@ import org.lwjgl.glfw.GLFW;
 public final class CardPages {
     private CardPages() {}
 
-    private record Page(String id, String label, int order, Supplier<Either<FormattedText, TooltipComponent>> line,
+    private record Page(String id, String label, CardGlyph icon, int order, Supplier<Either<FormattedText, TooltipComponent>> line,
                         IntPredicate key) {}
     private static final class Sections {
-        Page primary = page("exile_core.card.details", "Details", 0, null, code -> false);
+        Page primary = page("exile_core.card.details", "Details", CardGlyph.DETAILS, 0, null, code -> false);
         final List<Page> extra = new ArrayList<>();
     }
     private static final Map<GatherComponents, Sections> collected = new WeakHashMap<>();
@@ -64,22 +65,33 @@ public final class CardPages {
 
     private static void turn(int delta) {
         index = Math.floorMod(index + delta, visible.size());
-        selected = visible.get(index).id;
+        Page current = visible.get(index);
+        selected = current.id;
+        Minecraft.getInstance().getNarrator().sayNow(Component.literal(current.label));
     }
 
-    private static Page page(String id, String fallback, int order,
+    private static Page page(String id, String fallback, CardGlyph icon, int order,
                              Supplier<Either<FormattedText, TooltipComponent>> line, IntPredicate key) {
-        return new Page(id, Component.translatableWithFallback(id, fallback).getString(), order, line, key);
+        return new Page(id, Component.translatableWithFallback(id, fallback).getString(), icon, order, line, key);
     }
 
     /** Name the ordinary item information. Unclaimed lines stay here, including other mods' descriptions. */
     public static void primary(GatherComponents e, String id, String fallback) {
-        collected.computeIfAbsent(e, ignored -> new Sections()).primary = page(id, fallback, 0, null, code -> false);
+        primary(e, id, fallback, CardGlyph.DETAILS);
+    }
+
+    public static void primary(GatherComponents e, String id, String fallback, CardGlyph icon) {
+        collected.computeIfAbsent(e, ignored -> new Sections()).primary = page(id, fallback, icon, 0, null, code -> false);
     }
 
     public static void add(GatherComponents e, String id, String fallback, int order,
                            Supplier<Either<FormattedText, TooltipComponent>> line, IntPredicate key) {
-        collected.computeIfAbsent(e, ignored -> new Sections()).extra.add(page(id, fallback, order, line, key));
+        add(e, id, fallback, CardGlyph.DETAILS, order, line, key);
+    }
+
+    public static void add(GatherComponents e, String id, String fallback, CardGlyph icon, int order,
+                           Supplier<Either<FormattedText, TooltipComponent>> line, IntPredicate key) {
+        collected.computeIfAbsent(e, ignored -> new Sections()).extra.add(page(id, fallback, icon, order, line, key));
     }
 
     static void arrange(GatherComponents e) {
@@ -107,30 +119,43 @@ public final class CardPages {
             return;
         }
         visible = pages;
-        var tabs = new Tabs(pages.stream().map(Page::label).toList(), index);
+        var tabs = new Tabs(pages, index, IconLine.words());
         lines.add(1, Either.right(new IconLine(List.of(tabs))));
     }
 
-    private record Tabs(List<String> names, int active) implements IconLine.Piece {
-        @Override public int height() { return 16; }
+    /** Reserve the widest caption so moving between pages never moves a symbol. Alt spells out every tab. */
+    private record Tabs(List<Page> pages, int active, boolean words) implements IconLine.Piece {
+        private static final int CELL = CardGlyph.SIZE + 8;
+
+        @Override public int height() { return 20; }
+
         @Override public int width(Font font) {
             int width = font.width("←→") + 8;
-            for (String label : names) width += font.width(label) + 9;
-            return width;
+            int caption = 0;
+            for (Page page : pages) {
+                int text = font.width(page.label);
+                width += words ? text + 9 : CELL;
+                caption = Math.max(caption, text);
+            }
+            return words ? width : width + 7 + caption;
         }
+
         @Override public void draw(GuiGraphics g, Font font, int x, int y) {
-            g.drawString(font, "←", x, y + 1, Dusk.GILT_HI, false);
+            g.drawString(font, "←", x, y + 4, Dusk.GILT_HI, false);
             x += font.width("←") + 4;
-            for (int i = 0; i < names.size(); i++) {
-                int width = font.width(names.get(i)) + 9;
+            for (int i = 0; i < pages.size(); i++) {
+                Page page = pages.get(i);
+                int width = words ? font.width(page.label) + 9 : CELL;
                 if (i == active) {
-                    g.fill(x, y - 1, x + width, y + 11, 0x34C9A45A);
-                    g.fill(x, y + 10, x + width, y + 11, 0xFF000000 | Dusk.GILT_HI);
+                    g.fill(x, y, x + width, y + 16, DuskArt.opaque(Dusk.BUTTON_LIT));
+                    g.fill(x, y + 15, x + width, y + 16, DuskArt.opaque(Dusk.GILT_HI));
                 }
-                g.drawString(font, names.get(i), x + 5, y + 1, i == active ? Dusk.GILT_HI : Dusk.TEXT, false);
+                if (words) g.drawString(font, page.label, x + 5, y + 4, i == active ? Dusk.GILT_HI : Dusk.TEXT, false);
+                else page.icon.draw(g, x + 4, y + 2);
                 x += width;
             }
-            g.drawString(font, "→", x + 4, y + 1, Dusk.GILT_HI, false);
+            g.drawString(font, "→", x + 4, y + 4, Dusk.GILT_HI, false);
+            if (!words) g.drawString(font, pages.get(active).label, x + 11 + font.width("→"), y + 4, Dusk.GILT_HI, false);
         }
     }
 }

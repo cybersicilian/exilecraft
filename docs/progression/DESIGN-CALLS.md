@@ -80,6 +80,10 @@ recipe manager to catch conditional recipes, generated wood sets and serializer 
 
 ## Tooltip Pages (#3826, #3829)
 
+Use a distinct CardGlyph for each topic. Keep the icons in fixed positions and reserve the
+widest caption so changing topics does not shift the controls. Underline the selected icon,
+name it beside the strip and announce it on a deliberate change. Alt spells out every name.
+
 Show one topic at a time. Keep the item's own details on its first page, including food
 warnings. Features can contribute a named page while the card is gathered. A page keeps
 its identity when new prices arrive. Ask for a bulk quote on opening Economics and
