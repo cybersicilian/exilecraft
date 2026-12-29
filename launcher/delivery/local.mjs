@@ -31,7 +31,7 @@ async function provider(req) {
 }
 const mf = new Miniflare({
   host:"127.0.0.1",port:0,https:true,httpsKeyPath:cfg.key,httpsCertPath:cfg.cert,
-  modules:true,scriptPath:new URL("worker.mjs",import.meta.url).pathname,
+  modules:true,modulesRoot:new URL("../../",import.meta.url).pathname,scriptPath:new URL("worker.mjs",import.meta.url).pathname,
   compatibilityDate:"2025-09-01",r2Buckets:["PACK"],d1Databases:["DB"],outboundService:provider,
   bindings:{WEBSITE_ENABLED:cfg.issuer?"1":"",WEBSITE_ISSUER:cfg.issuer || "",PUBLIC_HOST:"127.0.0.1",WORLD_WRITE:cfg.world || "",SERVER_READ:cfg.server || "",DOWNLOAD_ID:"x".repeat(32),LAUNCHER_READ:cfg.read,OWNER_ID:"fixture",MS_CLIENT_ID:cfg.client,IDENTITY_MODE:cfg.mode,ADMIN_TOKEN:cfg.admin,PUBLISH_TOKEN:cfg.write}
 });
