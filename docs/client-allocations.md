@@ -68,6 +68,57 @@ Each row measures its own fixture. Do not add rows or subtract them from the liv
 | Iris 1.8.14-beta.1+mc1.21.1, 4,116 points | 8,640 fewer bytes per blend in the isolated path. All 216 ordered fetches and result bits matched. | A higher-priority Sodium redirect can win. Count no live saving without execution evidence. |
 | HUD, 256 six-gauge examples | Fill calls fell from 75,811 to 56,335, and with injuries from 149,527 to 97,291. All 53,269 cases and 21,614,409 ordered pixel writes agreed on the recording canvas. | Check small scales, short bars, numeric shadows, injuries, bandages and kit buttons in the client. The drawing harness measures no FPS. |
 
+## Derived item components
+
+**Item data** applies to Compact and Normal. With owo-lib
+`0.12.15.6-beta.1+1.21`, each item stack has an outer component map and an
+owo wrapper that can derive more components. The wrapper now reads its base
+directly until the first nonempty derived patch. It then keeps a private
+mutable delegate. The item still runs its callback, including on copied stacks.
+Existing derived values clear before the next callback. No stacks, writable
+maps or callbacks are shared. Use `-Dexilecraft.optimize.emptyPatch=false`
+to disable this and the separate FerriteCore empty-copy optimization.
+
+A bytecode search of 192,153 classes in 731 installed .7 archives including
+nested libraries found `deriveStackComponents` only in owo's default method and
+its caller. That default does nothing. This search cannot exclude runtime
+injections. On an owo upgrade, recheck the constructor, both restore calls,
+the two read methods and all other access to the private delegate together.
+
+Run `~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-derived-components.sh "$GAME"`
+using Java 21 and the .7 managed game directory. It verifies the constructor
+and four derivation sites on the actual NeoForge ItemStack bytecode. The
+replay uses registry-free item and stack fixtures with those call sites.
+It transforms the installed owo wrapper, stack hooks and Minecraft component
+maps, including the Accessories, Lithium, ModernFix and FerriteCore mixins.
+It omits registry codecs. The reference keeps the existing FerriteCore
+optimization enabled to isolate this change.
+
+| 494,325 plain stacks | Normal before | Normal after | Compact before | Compact after |
+|---|---:|---:|---:|---:|
+| Allocation on the creation thread, MiB | 126.34 | 69.77 | 126.34 | 69.77 |
+| Retained after construction, MiB | 62.24 | 43.38 | 62.24 | 43.38 |
+| Retained after seven read passes, MiB | 62.29 | 43.42 | 62.29 | 43.42 |
+| CPU per read pass, ms | 33.21 | 21.31 | 32.55 | 20.86 |
+
+Each case uses a fresh 164 MiB Serial GC JVM, one processor and tier 1
+compilation. Read CPU is the median of the last five passes. Each pass checks
+a present value, a missing value and key count on every stack. All four cases
+also exercised an item with changing derived values, removal, exceptions,
+copy isolation, mutation observers and 32,000 seeded edits and copies.
+
+A second comparison replaced the JVM tier limit with `-Xbatch` for
+synchronous optimizing compilation. Construction retained the same amounts.
+Median CPU per read pass fell from 10.59 to 7.23 ms in Normal and from
+11.21 to 6.99 ms in Compact. These are isolated lookups on a busy machine.
+Frame times depend on the rest of the client.
+
+The stack count comes from a .6b Compact object count. The synthetic workload
+assumes one empty derivation per stack, saving 40 retained bytes per such stack
+in this JVM. It does not establish the live stack mix or the .8 process size.
+After #3750 clearance, verify equipment, component tooltips, accessory edits,
+inventory sync, recipe browsing, disconnect and rejoin on both profiles.
+
 ## Repeat the checks
 
 Use Java 21 with the pinned client libraries and existing ModDev classpath. Set

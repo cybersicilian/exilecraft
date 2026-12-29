@@ -113,7 +113,7 @@ Read `.exilecraft-optimizations.json` beside `.minecraft`. Schema 1 includes `ma
 | Shared | Visibility checks | `culling` |
 | Shared | Sky textures | `skyKeys` |
 | Shared | Vertex data | `vertex` |
-| Shared | Item data | `emptyPatch` |
+| Shared | [Item data](client-allocations.md#derived-item-components) | `emptyPatch` |
 | Shared | Model names | `modelPrefix` |
 | Shared | HUD drawing | `hud` |
 | Shared | Seasonal tints | `tints` |

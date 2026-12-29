@@ -269,6 +269,7 @@
     "ferritecore.PropertyLayoutMixin",
     "ferritecore.ShapeRowMixin",
     "ferritecore.ShapeCacheMixin",
+    "owo.DerivedComponentsMixin",
     "ferritecore.CompactEmptyPatchMixin",
     "quark.CompactTooltipMixin",
     "iris.CompactSkyMixin",

@@ -222,6 +222,8 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.equals(FERRITECORE + "ShapeCacheMixin")
                 || mixinClassName.equals(FERRITECORE + "ShapeRowMixin"))
             return optimize("shapeCaches", true) && loaded("ferritecore", "7.0.3");
+        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.owo.DerivedComponentsMixin"))
+            return optimize("emptyPatch", true) && loaded("owo", "0.12.15.6-beta.1+1.21");
         if (mixinClassName.equals(FERRITECORE + "CompactEmptyPatchMixin"))
             return optimize("emptyPatch", true) && loaded("ferritecore", "7.0.3");
         if (mixinClassName.equals(IRIS + "CompactSkyMixin"))
