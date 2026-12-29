@@ -112,7 +112,7 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 
 ## Triage
 
-- Human, S, [#3784](https://github.com/cybersicilian/exilecraft/issues/3784) — Verify first join and reconnect with Iris on Windows AMD in the next combined client.
+- Human, S, #3784 — Verify first join and reconnect with Iris on Windows AMD in the next combined client.
 
 - Human, S, [#3783](https://github.com/cybersicilian/exilecraft/issues/3783) — Strafe past the Wake Hall stair. Check the orange pillar rings and wall textures with Lantern enabled.
 
@@ -133,26 +133,26 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 - Human, S, [#3757](https://github.com/cybersicilian/exilecraft/issues/3757) — Confirm Exo approval and a successful first daily retention receipt, including a safe no-op.
 
 - Blocked, L, [#3750](https://github.com/cybersicilian/exilecraft/issues/3750) — h-d65612 to verify explicit Mac clearance, finish the source review, then build, test and deploy the paired Nightly. Compare two isolated visits per profile.
-- Agents, L, [#3751](https://github.com/cybersicilian/exilecraft/issues/3751) — Test individual package cuts, building, species and progression against the review. Keep player saves intact.
+- Agents, L, #3751 — Test individual package cuts, building, species and progression against the review. Keep player saves intact.
 - Blocked, S, #3749 — Playtest traits.
 - Agents, L, [#3709](https://github.com/cybersicilian/exilecraft/issues/3709) — Prioritize .8 Compact and Standard. Compare paired .7 routes, RAM, GC, reload and rejoin. Verify 8 GB Windows headroom with a player.
 - Blocked, S, #3737 — Verify .8 event jumps live.
 - Blocked, S, #3733 — Verify open and closed vents in pack.
 - Blocked, S, #3730 — Test steam and fire rates in pack.
-- Agents, S, [#3728](https://github.com/cybersicilian/exilecraft/issues/3728) — Restore the installer fixture so all nine backup tests pass.
-- Human, S, [#3746](https://github.com/cybersicilian/exilecraft/issues/3746) — Verify two accounts on the server list with distinct characters.
+- Agents, S, #3728 — Restore the installer fixture so all nine backup tests pass.
+- Human, S, #3746 — Verify two accounts on the server list with distinct characters.
 
-- Blocked, S, [#3719](https://github.com/cybersicilian/exilecraft/issues/3719) — Verify racks, pans, armor and packs at the next build.
-- Agents, M, [#3724](https://github.com/cybersicilian/exilecraft/issues/3724) — Recheck 40 station clashes on the release index.
+- Blocked, S, #3719 — Verify racks, pans, armor and packs at the next build.
+- Agents, M, #3724 — Recheck 40 station clashes on the release index.
 
-- Human, M, [#3722](https://github.com/cybersicilian/exilecraft/issues/3722) — Check .6 title, join, hover, ordinary play and rejoin (#3708, #3710).
+- Human, M, #3722 — Check .6 title, join, hover, ordinary play and rejoin (#3708, #3710).
 
-- Agents, M, [#3721](https://github.com/cybersicilian/exilecraft/issues/3721) — Audit clean. Exercise choices and verify full Checks on main.
+- Agents, M, #3721 — Audit clean. Exercise choices and verify full Checks on main.
 
-- Agents, M, [#3731](https://github.com/cybersicilian/exilecraft/issues/3731) — Restore NTGL login data.
-- Agents, M, [#3732](https://github.com/cybersicilian/exilecraft/issues/3732) — Check Sable UDP errors.
+- Agents, M, #3731 — Restore NTGL login data.
+- Agents, M, #3732 — Check Sable UDP errors.
 
-- Human, M, [#3716](https://github.com/cybersicilian/exilecraft/issues/3716) — Check machine credit, grid, orbit, zoom, roof cut, filing, migration, M1, offline offers and drones.
+- Human, M, #3716 — Check machine credit, grid, orbit, zoom, roof cut, filing, migration, M1, offline offers and drones.
 
 - Human, S, #3715 — On Nightly .6 verify owner, OP, denied guest and live key changes.
 
