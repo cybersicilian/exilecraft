@@ -34,15 +34,21 @@ public final class StateTraitLayout {
             new Copy("instrument", "Lnet/minecraft/world/level/block/state/properties/NoteBlockInstrument;", "sound"),
             new Copy("replaceable", "Z", "replaceable", "canBeReplaced"));
     private static final List<Copy> COPIES = java.util.stream.Stream.concat(EARLY.stream(), LATE.stream()).toList();
-    private static final List<String> NAMES = COPIES.stream().map(Copy::name).toList();
 
-    public static boolean apply(ClassNode state) {
+    public static boolean apply(ClassNode state) { return apply(state, true); }
+
+    /** Keep all post-callback fields, the air copy and their original reads. No per-state snapshot. */
+    public static boolean reactions(ClassNode state) { return apply(state, false); }
+
+    private static boolean apply(ClassNode state, boolean full) {
         if (!STATE.equals(state.name)) return false;
+        var copies = full ? COPIES : EARLY;
+        var names = copies.stream().map(Copy::name).toList();
         var fields = new ArrayList<FieldNode>();
         for (var f : state.fields) {
             if (FIELD.equals(f.name) || REACTION.equals(f.name)) return false;
-            if (NAMES.contains(f.name)) {
-                if (f.access != (ACC_PRIVATE | ACC_FINAL) || !COPIES.get(NAMES.indexOf(f.name)).desc.equals(f.desc)
+            if (names.contains(f.name)) {
+                if (f.access != (ACC_PRIVATE | ACC_FINAL) || !copies.get(names.indexOf(f.name)).desc.equals(f.desc)
                         || f.invisibleAnnotations != null) return false;
                 if (f.visibleAnnotations != null && !(f.name.equals("offsetFunction")
                         && f.visibleAnnotations.size() == 1
@@ -50,7 +56,7 @@ public final class StateTraitLayout {
                 fields.add(f);
             }
         }
-        if (fields.size() != NAMES.size()) return false;
+        if (fields.size() != names.size()) return false;
         var writes = new ArrayList<FieldInsnNode>();
         var reads = new ArrayList<FieldInsnNode>();
         MethodNode init = null;
@@ -60,21 +66,21 @@ public final class StateTraitLayout {
                 init = method;
             }
             for (var insn : method.instructions) {
-                if (!(insn instanceof FieldInsnNode f) || !STATE.equals(f.owner) || !NAMES.contains(f.name)) continue;
-                if (!COPIES.get(NAMES.indexOf(f.name)).desc.equals(f.desc)) return false;
+                if (!(insn instanceof FieldInsnNode f) || !STATE.equals(f.owner) || !names.contains(f.name)) continue;
+                if (!copies.get(names.indexOf(f.name)).desc.equals(f.desc)) return false;
                 if (f.getOpcode() == PUTFIELD && method.name.equals("<init>")) writes.add(f);
-                else if (f.getOpcode() == GETFIELD && (method.name.equals(COPIES.get(NAMES.indexOf(f.name)).reader)
+                else if (f.getOpcode() == GETFIELD && (method.name.equals(copies.get(names.indexOf(f.name)).reader)
                         || (f.name.equals("offsetFunction") && method.name.equals("hasOffsetFunction")))) reads.add(f);
                 else return false;
             }
         }
-        if (reads.stream().filter(r -> r.name.equals("offsetFunction")).count() != 2) return false;
-        if (init == null || writes.size() != NAMES.size() || reads.size() != NAMES.size() + 1) return false;
+        if (full && reads.stream().filter(r -> r.name.equals("offsetFunction")).count() != 2) return false;
+        if (init == null || writes.size() != names.size() || reads.size() != names.size() + (full ? 1 : 0)) return false;
         int slot = -1;
         var discard = new ArrayList<AbstractInsnNode>();
         for (int i = 0; i < writes.size(); i++) {
             var write = writes.get(i);
-            if (!write.name.equals(NAMES.get(i)) || reads.stream().noneMatch(r -> r.name.equals(write.name))) return false;
+            if (!write.name.equals(names.get(i)) || reads.stream().noneMatch(r -> r.name.equals(write.name))) return false;
             if (!(write.getPrevious() instanceof FieldInsnNode from) || from.getOpcode() != GETFIELD
                     || !from.owner.equals(BLOCK + "$Properties") || !write.desc.equals(from.desc)
                     || !from.name.equals(write.name.equals("destroySpeed") ? "destroyTime" : write.name)) return false;
@@ -109,18 +115,19 @@ public final class StateTraitLayout {
         }
         // NeoForge delegates isAir to Block.isAir(state). The old private boolean is
         // still written once. Preserve the source read but omit the unused copy.
-        removeUnusedAirCopy(state, init);
+        if (full) removeUnusedAirCopy(state, init);
         // Validate both sequences before changing either. No call separates the
         // field reads within one group. Keep each group's first receiver on the stack.
         state.fields.removeAll(fields);
         discard.forEach(init.instructions::remove);
         combine(state, init, writes.subList(0, EARLY.size()), EARLY, REACTION, "B", "packReaction");
-        combine(state, init, writes.subList(EARLY.size(), writes.size()), LATE, FIELD, TYPE, "snapshot");
-        init.maxStack += LATE.size() - 1;
+        if (full) combine(state, init, writes.subList(EARLY.size(), writes.size()), LATE, FIELD, TYPE, "snapshot");
+        // The liquid copy briefly sits above both the receiver and lava flag.
+        init.maxStack += full ? LATE.size() - 1 : 2;
         for (var method : state.methods) {
             for (var insn : method.instructions.toArray()) {
                 if (!(insn instanceof FieldInsnNode f) || !reads.contains(f)) continue;
-                var copy = COPIES.get(NAMES.indexOf(f.name));
+                var copy = copies.get(names.indexOf(f.name));
                 boolean early = EARLY.contains(copy);
                 String desc = early ? "B" : TYPE;
                 method.instructions.insertBefore(f, new FieldInsnNode(GETFIELD, STATE, early ? REACTION : FIELD, desc));

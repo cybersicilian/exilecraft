@@ -10,7 +10,7 @@ changes. Omit the property and relaunch to disable each trial.
 
 | JVM argument for one isolated comparison | Scope | Main risk |
 |---|---|---|
-| `-Dexilecraft.experiment.stateTraits=true` | NeoForge 21.1.267, share eleven values and pack two flags in BlockStateBase | Additional read, private field compatibility |
+| `-Dexilecraft.experiment.stateTraits=true` or `reactions` | NeoForge 21.1.267, [full or reactions only](#block-state-layout-choices) | Additional read, private field compatibility |
 | `-Dexilecraft.experiment.stateSlots=true` | NeoForge, ModernFix, FramedBlocks and More Culling, share empty cache fields | Extra read and write cost, active row count, threaded reload |
 | `-Dexilecraft.experiment.stateCodecs=true` | NeoForge 21.1.267, defer standard block state serializers | First use, custom saves and retention after use |
 | `-Dexilecraft.experiment.stateViews=true` | FerriteCore 7.0.3, defer full property maps | Private field access, concurrent first use and warmed lookup cost |
@@ -98,6 +98,48 @@ machine, including the centrifuge. Reject any content difference, first-use hitc
 worse frame-time tails, reduced FPS or increase in steady process memory. Use physical
 footprint for the 6,000,000,000-byte Mac target. Windows still needs direct validation.
 
+## Block state layout choices
+
+Use one value of `-Dexilecraft.experiment.stateTraits` for each isolated run.
+Omitting the argument keeps the original fields. Both experimental values require
+the pinned NeoForge client. Standard also requires the shared flag above.
+
+| Value | State | With stateSlots | Additional trait storage |
+|---|---:|---:|---|
+| Omitted | 128 B | 120 B | None |
+| `reactions` | 120 B | 112 B | None |
+| `true` | 88 B | 80 B | 48 B per distinct live snapshot object |
+
+These Java 21 sizes use the 30-mixin replay above. The stateViews flag fits in all
+six layouts. The cache costs below apply separately to the stateSlots column.
+The two stateTraits options overlap. At 2,405,090 states, packing only reactions
+would save **18.35 MiB** of shallow heap regardless of how often properties change.
+The full option saves another 32 bytes per state less the snapshot rows. It beats
+the smaller change below 1,603,394 rows. At one row per block the estimated total
+remains 89.38 MiB. Neither layout has a measured in-game memory or FPS result.
+
+Try the full option first for memory. If it causes a regression, isolate the
+piston and lava change with `reactions`. This version leaves the air copy, all
+eleven later fields and all their getters in place. It packs a nullable piston
+reaction and the lava ignition flag in a byte before the map-color callback.
+No per-state snapshot, cache or lookup map is needed. FerriteCore's neighbour
+table remains intact. The pinned builder sets it and checks it on repeat
+population. Dropping that field alone would leave the full layout at 88 bytes.
+
+Run `~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-state-memory.sh "$GAME" --stack`
+with the same .7 control. The checker compares every method's instruction trace.
+Only the constructor, ignitedByLava and getPistonPushReaction change in this
+mode. It executes the constructor segment and both getters with a controlled
+block override, testing all five enum values and null, both lava values and
+all override results. Five changed layouts bypass the rewrite. The option
+checks cover disabled, malformed, Compact and Standard settings and version pins.
+
+With the installed mixins, 1,048,576 pairs of lava and fallback piston reads
+took 7.457 ms stock and 7.707 ms packed in the shared checkout. A private repeat
+took 9.488 and 8.853 ms. These are median thread CPU times over nine alternating
+C1 samples after four warmups. The differences changed direction. Check real
+piston overrides, lava, saves, frame times and process memory after #3750.
+
 ## Sparse block-state caches
 
 The client trial `stateSlots` collects three private fields in an immutable row.
@@ -128,7 +170,8 @@ It does not bootstrap registries or run a rendering thread.
 | Java 21 compressed references | Original | With slots |
 |---|---:|---:|
 | BlockState hierarchy | 128 B | 120 B |
-| Hierarchy with stateTraits | 88 B | 80 B |
+| Hierarchy with stateTraits=reactions | 120 B | 112 B |
+| Hierarchy with stateTraits=true | 88 B | 80 B |
 | New cache row per nondefault state, plus one shared | 0 B | 24 B |
 
 The stateViews mode flag fit in all four layouts. The additional saving over

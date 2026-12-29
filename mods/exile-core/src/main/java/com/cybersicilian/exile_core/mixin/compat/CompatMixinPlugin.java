@@ -193,7 +193,7 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
                     && loaded("modernfix", "5.28.0+mc1.21.1") && loaded("framedblocks", "10.6.3")
                     && loaded("moreculling", "1.0.11");
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.StateTraitsMixin"))
-            return sharedTrial("stateTraits")
+            return (sharedTrial("stateTraits") || reactionsOnly())
                     && loaded("neoforge", "21.1.267");
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.SelectorCapacityMixin"))
             return sharedTrial("smallSelectors")
@@ -326,9 +326,16 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         return optimize(key, true) && !Boolean.getBoolean("exilecraft.originalFrameLoops");
     }
 
+    private static boolean reactionsOnly() {
+        return trialProfile() && "reactions".equals(System.getProperty("exilecraft.experiment.stateTraits"));
+    }
+
+    private static boolean trialProfile() {
+        return Boolean.getBoolean("exilecraft.compact") || Boolean.getBoolean("exilecraft.experiment.shared");
+    }
+
     private static boolean sharedTrial(String feature) {
-        return (Boolean.getBoolean("exilecraft.compact") || Boolean.getBoolean("exilecraft.experiment.shared"))
-                && Boolean.getBoolean("exilecraft.experiment." + feature);
+        return trialProfile() && Boolean.getBoolean("exilecraft.experiment." + feature);
     }
 
     private static boolean compactOption(String key) {
@@ -583,8 +590,10 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
                 && targetClassName.equals("net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase"))
             com.cybersicilian.exile_core.compat.StateTraitLayout.Slots.apply(targetClass);
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.StateTraitsMixin")
-                && targetClassName.equals("net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase"))
-            com.cybersicilian.exile_core.compat.StateTraitLayout.apply(targetClass);
+                && targetClassName.equals("net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase")) {
+            if (reactionsOnly()) com.cybersicilian.exile_core.compat.StateTraitLayout.reactions(targetClass);
+            else if (sharedTrial("stateTraits")) com.cybersicilian.exile_core.compat.StateTraitLayout.apply(targetClass);
+        }
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.modernfix.ModelIndexMixin")
                 && targetClassName.equals("net.minecraft.client.resources.model.ModelManager")) indexStateNames(targetClass);
         try {

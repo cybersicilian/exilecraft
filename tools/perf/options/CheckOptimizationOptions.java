@@ -160,6 +160,15 @@ public final class CheckOptimizationOptions {
                 System.setProperty("exilecraft.experiment.shared", "true");
                 for (var item : experiments) check(item, item == experiment);
                 System.clearProperty("exilecraft.experiment.shared");
+                if (experiment.key().equals("stateTraits")) {
+                    System.setProperty(flag, "reactions");
+                    check(experiment, compact);
+                    System.setProperty("exilecraft.experiment.shared", "true");
+                    check(experiment, true);
+                    System.setProperty(flag, "unknown");
+                    check(experiment, false);
+                    System.clearProperty("exilecraft.experiment.shared");
+                }
                 System.clearProperty(flag);
             }
             for (boolean eager : List.of(false, true)) for (boolean strings : List.of(false, true)) {
