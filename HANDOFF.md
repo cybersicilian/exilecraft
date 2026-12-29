@@ -533,15 +533,15 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - **2026-12-29 16:19 MST** · codex-mcp-client · `h-d9973f` — #3709 Reject 32-byte faces. **Next:** Measure play after #3750.
 - **2026-12-29 16:13 MST** · codex-mcp-client · `h-51c6fc` — Both profiles release idle Ars Nouveau Sky Weave depth once per target under Effect Buffer Memory (#3709 #3798). **Next:** Release owner to verify first view and return with Iris, frame times and 8 GB Windows memory.
-- **2026-12-29 15:42 MST** · codex-mcp-client · `h-2fb4c3` — Expanded 140 small crafting paths for 138 Exilecraft items (#700), with 25 Workbench, 43 Engineering Bench and 72 Grand Assembly Table recipes. **Next:** The full indexed comparison is queued.
 - **2026-12-29 16:03 MST** · codex-mcp-client · `h-829346` — #3823 eleven quests 6428b5b3a. **Next:** Check .10 city art, shop boundary, performance and paired play.
 - **2026-12-29 15:53 MST** · codex-mcp-client · `h-f024e7` — Shared Dusk instruments, Tinkers slots and automation (#3821). **Next:** Check both sides in #3798. **Issues:** opened #3821.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-29 15:53 MST** · codex-mcp-client · `h-31bbdc` — Public market names live. **Next:** Retain labels in the paired game and viewer release under #3798.
+- **2026-12-29 15:42 MST** · codex-mcp-client · `h-2fb4c3` — Expanded 140 small crafting paths for 138 Exilecraft items (#700), with 25 Workbench, 43 Engineering Bench and 72 Grand Assembly Table recipes. **Next:** The full indexed comparison is queued.
 - **2026-12-29 15:17 MST** · codex-mcp-client · `h-1aa161` — #3709 Checked 282 embedded archives. **Next:** Verify play after #3750.
 - **2026-12-29 15:12 MST** · codex-mcp-client · `h-afdbaf` — Almanac walking routes 861d6a83b7 (#3737). **Next:** At #3798 deploy Worker before exporter and verify a road detour.
 - **2026-12-29 15:06 MST** · codex-mcp-client · `h-6e6e3b` — Reduced repeated Accessories sorting allocations on both profiles (#3709 #3798). **Next:** Check Create goggles, backtank depletion, restricted slot changes and frame times in play.
 - **2026-12-29 14:49 MST** · codex-mcp-client · `h-57982b` — Material names and apple press #3751. **Next:** Hold 67 decisions for Ian.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-29 15:53 MST** · codex-mcp-client · `h-31bbdc` — Public market names live. **Next:** Retain labels in the paired game and viewer release under #3798.
 - **2026-12-29 14:47 MST** · codex-mcp-client · `h-3f71b2` — Seattle public boards live. **Next:** Pair game, DB and viewer under #3798.
 - **2026-12-29 14:42 MST** · codex-mcp-client · `h-4651e2` — World Map tools 6ff0c2705d (#3737). **Next:** Verify on paired Worker #3798.
 <!-- /composite:deltas -->
