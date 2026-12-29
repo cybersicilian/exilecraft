@@ -154,6 +154,51 @@ checks leave Werewolves unchanged. Verify pack source identity, stencil,
 shader packs, overlapping effects, reload, first draw and frame tails before
 considering integration. This candidate is outside the .9 cut.
 
+### Blur Shader Reloads
+
+A private #3709 patch releases the full-window color image that owo-lib
+0.12.15.6-beta.1+1.21 replaces on shader setup. This change is outside .9.
+The original BlurProgram owns one input. Resizing releases its old storage.
+Running the setup callback again allocates a fresh TextureTarget and overwrites
+the input without releasing its predecessor. GlProgram retains the same
+program instance through the registered callback.
+
+The trial remembers only the exact TextureTarget installed after successful
+setup. It queues deletion behind earlier render work. Immediate destruction
+failed a test where a pending resize recreated the old buffer. The queued
+version restores unrelated read and draw framebuffer bindings and the active
+2D texture binding. Deletion waits for queue processing, so both images can
+exist briefly. Neither the first allocation nor the draw or resize path changes.
+
+| Extra successful setups at 3456 × 2168 | Stock live images | Trial live images | Excess RGBA8 bytes avoided |
+|---|---:|---:|---:|
+| 0 | 1 | 1 | 0 |
+| 1 | 2 | 1 | 29,970,432 |
+| 5 | 6 | 1 | 149,852,160 |
+| 10 | 11 | 1 | 299,704,320 |
+
+The Java 21 replay used the pinned program, its real setup and resize
+callbacks and NeoForge 21.1.267's TextureTarget and RenderTarget. Simulated
+GL handles tracked texture creation, dimensions, sampler selection and
+deletion. The table excludes the main target and uses settled counts after
+draining the render queue. With failed setup, queued creation, queued resize
+and 440 uses per arm, explicit teardown of the current and main targets left
+17 outstanding handles in the control and zero in both trial profiles.
+The probe checked the nine recorded RenderTarget mixins separately by
+inspection. Veil restores wrapper state when destruction starts. It does
+not initiate cleanup on shader replacement. The replay omits those mixins,
+real shaders, driver storage and GPU scheduling.
+
+The Light log records one ResourceManager reload and two Veil shader
+observations. Those observations do not count setup callbacks. Attribute
+**zero** of the recorded resize jump or physical footprint to this fix.
+After #3750 clearance compare stock and trial after 0, 1, 5 and 10 confirmed
+setups on the same window size. Include menu blur pixels, ordinary resizes,
+shader switching, resource packs, reconnect, slow frames and OS physical
+memory. Verify binding restoration with Veil and Iris before promotion.
+The isolated patch uses the shared trial gate with the individual
+`exilecraft.experiment.blurReload` property. Main has no such option.
+
 ## Offline evidence
 
 With Java 21, Python 3.11+, the cached ModDev dependencies and an installed client,

@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 08:22 MST, by codex-mcp-client: #3709 Model references and render lists. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 08:37 MST, by codex-mcp-client: #3709 Blur reload replay. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -74,7 +74,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Pair nearby, Ledger and trade v2 from the latest interaction-lag receipt. Run batchCandidatesPreserveOrdinaryMatches. Check both inventories, stump, locks, Research, rapid offers (#3801), arena protections, Catalogue and XP.
 
-**2026-12-29 · #3709** · [Class, state and model trials](docs/state-memory.md#model-references-and-render-lists) and [terrain sampling](docs/atlas-rows.md#terrain-correction-after-8) remain off. Private work/modelrefs/paired-lists.patch saves 24 B per matching model in replay. Exclude from .9. Leave ModernFix references alone. Check saves, pixels, memory and FPS after #3750.
+**2026-12-29 · #3709** · [Class, state and model trials](docs/state-memory.md#model-references-and-render-lists) and [terrain sampling](docs/atlas-rows.md#terrain-correction-after-8) remain off. Private work/modelrefs/paired-lists.patch and [blur reload](docs/state-memory.md#blur-shader-reloads) work/targets/blur-reload.patch stay outside .9. Check reload, pixels, memory and FPS after #3750.
 
 **2026-12-29 · Favicons** · [Player site](https://mc.iancaltabiano.com/) and [Starfall Wiki](https://cybersicilian.github.io/exilecraft/) use `launcher/icons` for browser and touch icons. Published `910088ae8` and verified both live.
 
@@ -491,6 +491,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 08:37 MST** · codex-mcp-client · `h-0c899e` — #3709 Blur reload replay. **Next:** After #3750 verify Veil and Iris, reload, blur pixels, FPS and physical memory.
 - **2026-12-29 08:37 MST** · codex-mcp-client · `h-108c45` — #3812 Town Hall signs for new and existing settlements. **Next:** Run HallSignsGameTest and check both sign faces in paired Survival.
 - **2026-12-29 08:22 MST** · codex-mcp-client · `h-96645e` — #3709 Model references and render lists. **Next:** After #3750 clearance compare both profiles for class loads, state occupancy, pixel parity, shaders, reload, first draw, frame times, FPS and OS physical memory.
 - **2026-12-29 08:19 MST** · codex-mcp-client · `h-9a1fa9` — #3709 One ready cave output, 234 pixel checks. **Next:** #3798 Check Iris and frame times.
