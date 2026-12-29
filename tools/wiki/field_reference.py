@@ -94,10 +94,13 @@ class References:
              '<h2>Training, Level Bonuses and Perks</h2><p>These BC27 examples show the effects of one bonus at a time. '
              'The Ledger shows your current bonuses. Perks apply only when you have chosen them.</p>',
              filters("Find a skill, perk or activity")]
+        articles = {p["t"]: p["s"] for p in self.book.site.pages if p["k"] == "skill"}
         for s in skills:
             slug = slugify(s["name"])
             h.append(f'<details id="{slug}" data-match><summary>{esc(s["name"])}</summary>'
                      f'<p><strong>Practice</strong> · {esc(s["how"])}</p>')
+            if s["name"] in articles:
+                h.append(link(articles[s["name"]], f'{s["name"]} Perks by Level →'))
             if s.get("foundation") and s["foundation"] != "—":
                 h.append(f'<p><strong>Foundation</strong> · {esc(s["foundation"])}</p>')
             h.append(self.book.connections(s.get("guides", [])))
