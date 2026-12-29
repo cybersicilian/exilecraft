@@ -1855,6 +1855,63 @@ translucent edges, ambient occlusion, lighting, chunk rebuilds and resource
 reloads. Compare first draw, FPS, frame-time tails and process memory
 through travel and reconnect before considering a default change.
 
+### Sharing Private Face Fields
+
+**Reject the 32-byte layout.** The Handcrafted replay held 471,450
+faces across 11,903 models. Sharing their private fields saved another
+**3.56 MiB of post-collection heap** over the 40-byte faceBytes trial.
+The first pass took more CPU in all four comparisons. Repeated mixed
+reads also slowed in both tiered runs. Leave both profiles unchanged.
+
+The private #3709 fixture in `work/facerows/evidence.zip` uses the
+same .8 Light providers and placement as the faceBytes comparison.
+It leaves vertices, sprite, tint and direction on the face. An immutable
+record holds shade, ambient occlusion, flags, packed normal, normal facing
+and opacity. Cache writes replace the record using compare-and-set.
+The lookup table holds no faces, vertices or sprites. The replay measured
+32 bytes per face and 24 bytes per record with Java 21. With compressed
+references the two lookup arrays use 16,544 bytes in total.
+
+Eight fresh Serial GC processes compared both layouts in forward and
+reverse order for each compiler mode. Vertex, flag and mixed output
+digests matched. All runs passed opacity reset, concurrent cache update
+and 65,536 arbitrary normal cases. This fixture uses synthetic sprites
+and a test-only field. It does not enable the two sharing trials that
+read private fields. The results cannot establish mod compatibility or FPS.
+
+| Caller CPU ms, median of two processes | 40 bytes | 32 bytes |
+|---|---:|---:|
+| Tiered, first pass | 30.039 | 41.331 |
+| C1, first pass | 58.330 | 70.501 |
+| Tiered, warmed mixed reads in order | 0.488 | 0.696 |
+| Tiered, warmed mixed reads at stride 317 | 0.957 | 1.218 |
+| C1, warmed mixed reads in order | 2.492 | 2.355 |
+| C1, warmed mixed reads at stride 317 | 4.866 | 3.454 |
+
+The first pass reads normals, facing, opacity and shading across the
+catalog after the existing flags and opacity tests. The warmed checks
+use the first 65,536 faces and 262,144 reads per pass, taking the median
+of 15 after 12 warmups. C1 mixed reads and isolated flags and opacity
+timings varied. The whole set produced 91 packed normals. Sodium classified
+308,930 faces along an axis and 162,520 as unassigned. After warmup,
+667 distinct records including table-only entries reduced face and record
+storage from 18,858,000 to 15,118,952 bytes including the arrays.
+At 1,000 live faces even the cold table would cost 9,312 extra bytes.
+
+A separate pair checked the apparent 2.37 MiB tiered heap increase on
+dropping the catalog. After the measuring method returned, all 11,903
+weak references in each run cleared and the live histograms contained
+no BakedQuad instances. The difference was then 104,328 bytes, including
+53,400 bytes of records after the arbitrary normal stress test. The
+earlier reading inside that method cannot establish a leak.
+
+Results depend on the diversity and order of the faces. A synthetic check
+reserved slots for 1,248 common combinations, turning a modeled 320,000-byte
+loss into a 462,688-byte saving on 61,440 axis-aligned faces. Cycling 512
+quantized non-axis normals with eight shading and opacity combinations
+three times instead cost 235,232 extra bytes. Checking four adjacent
+slots still cost 234,344 bytes. Neither sequence represents measured play.
+
 ## Sharing baked faces
 
 FerriteCore already shares equal vertex arrays. This experiment checks whether the

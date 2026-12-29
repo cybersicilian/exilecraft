@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 16:13 MST, by codex-mcp-client: Both profiles release idle Ars Nouveau Sky Weave depth once per target under Effect Buffer Memory (#3709 #3798). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 16:19 MST, by codex-mcp-client: #3709 Reject 32-byte faces. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -132,7 +132,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Pair nearby, Ledger, trade, quotes, panels and company_houses v2 per interaction-lag receipt. Check Monster Lore, party hitbox counts, tell_refresh with mixed permissions, outfit changes and Bestiary tracking on paired Core. Run PartyMobsGameTest and compare matched frame and tick times. Test gas, pack swaps, builds, trophies, owned chests and affiliations alongside prior #3801 checks.
 
-**2026-12-29 · #3709** · [Listener trial](docs/state-memory.md) off.
+**2026-12-29 · #3709** · [Face layouts](docs/state-memory.md#sharing-private-face-fields) and listener trials off.
 
 **2026-12-29 · Favicons** · [Player site](https://mc.iancaltabiano.com/) and [Starfall Wiki](https://cybersicilian.github.io/exilecraft/) use `launcher/icons` for browser and touch icons. Published `910088ae8` and verified both live.
 
@@ -533,6 +533,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 16:19 MST** · codex-mcp-client · `h-d9973f` — #3709 Reject 32-byte faces. **Next:** Measure play after #3750.
 - **2026-12-29 16:13 MST** · codex-mcp-client · `h-51c6fc` — Both profiles release idle Ars Nouveau Sky Weave depth once per target under Effect Buffer Memory (#3709 #3798). **Next:** Release owner to verify first view and return with Iris, frame times and 8 GB Windows memory.
 - **2026-12-29 15:42 MST** · codex-mcp-client · `h-2fb4c3` — Expanded 140 small crafting paths for 138 Exilecraft items (#700), with 25 Workbench, 43 Engineering Bench and 72 Grand Assembly Table recipes. **Next:** The full indexed comparison is queued.
 - **2026-12-29 16:03 MST** · codex-mcp-client · `h-829346` — #3823 eleven quests 6428b5b3a. **Next:** Check .10 city art, shop boundary, performance and paired play.
