@@ -32,7 +32,7 @@ public final class CheckReentry extends ClassLoader {
         try (var files = Files.walk(dir)) { compiled = files.toList(); }
         check(LOGOUT, "HudPlate seenFor FIRST_SEEN SHOWN TRENDS lastFrame leftWing");
         check(LOGOUT, "ClientSky level view");
-        check(LOGOUT, "HintCards lastLevel CARDS lastFrame");
+        check(LOGOUT, "HintCards lastLevel CARDS lastFrame focused drawn");
         check(LOGOUT, "SketchCarry on sketch");
         check(LOGOUT, "Ae2Screens$Patterns at WORK wait");
         check(UNLOAD, "AtlasFinder cachedFor cached cachedTick");

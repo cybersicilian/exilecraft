@@ -205,8 +205,9 @@ card, *use* is right-click and *hit* is left-click; a hammer blow on hammered wo
 - **Everyone near sees it** (within 24 blocks of the learner); someone else's floating card stands over their head.
 - **How long**: about three words a second (5 to 22 s, `Hint.readingMillis`), counted only while the thing is in view
   and no screen is open; then it fades. One card per thing at a time.
-- **Close with H**. Tap the How-to key to close the card marked `H close` for yourself. If several are in view,
-  look toward the one you want to close. Other players keep their cards. Your Diary and hint journal keep the hint.
+- **Close a card** by aiming at the × in its upper-right corner and left-clicking. With chat open, click the ×
+  with the cursor. You can also tap the How-to key to close the card marked `H close` nearest the crosshair.
+  Other players keep their cards. Your Diary and hint journal keep the hint.
 - **When it fires**: `look` (the crosshair first rests on the block within reach) for things met in the world, which
   covers ones the player made too; `place` and `pickup` and mods' own triggers otherwise. A trigger fired at a thing
   says where with `ExileHints.fire(player, trigger, state, pos)` or `fire(player, trigger, subject, HintTip.Where.of(...))`.

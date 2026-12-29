@@ -23,6 +23,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.screens.ChatScreen;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -35,11 +36,15 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
+import net.neoforged.neoforge.client.event.InputEvent;
+import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import org.joml.Matrix4f;
 import org.joml.Vector4f;
+import org.lwjgl.glfw.GLFW;
 
 /**
  * The cards a diegetic process is taught on (Ian, 2026-12-02: "show in game tooltips for the first time the player
@@ -70,6 +75,7 @@ public final class HintCards {
 
     /** One card: its words laid out, how long it wants to be read, and how long it has been. */
     static final class Card {
+        final CardHit hit = new CardHit();
         final HintTip.Anchor at;
         final String text;
         final FormattedCharSequence title;
@@ -216,6 +222,7 @@ public final class HintCards {
 
     /** The cards per thing, the first showing and the rest waiting their turn. */
     static final Map<HintTip.Anchor, Deque<Card>> CARDS = new LinkedHashMap<>();
+    private static final Deque<Card> drawn = new ArrayDeque<>();
     private static ClientLevel lastLevel;
     @javax.annotation.Nullable private static Card focused;
     private static long lastFrame;
@@ -229,6 +236,17 @@ public final class HintCards {
         });
         ExileHints.onTip = HintCards::arrive;
         NeoForge.EVENT_BUS.addListener(HintCards::render);
+        // Cancel before vanilla can turn the press into an attack, including a held mining action.
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, (InputEvent.MouseButton.Pre e) -> {
+            if (e.getButton() != GLFW.GLFW_MOUSE_BUTTON_LEFT || e.getAction() != GLFW.GLFW_PRESS) return;
+            Minecraft mc = Minecraft.getInstance();
+            if (mc.screen == null && mc.mouseHandler.isMouseGrabbed() && click(mc, 0, 0)) e.setCanceled(true);
+        });
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOW, (ScreenEvent.MouseButtonPressed.Pre e) -> {
+            if (e.getButton() != GLFW.GLFW_MOUSE_BUTTON_LEFT || !(e.getScreen() instanceof ChatScreen chat)) return;
+            if (click(Minecraft.getInstance(), (float) (2 * e.getMouseX() / chat.width - 1),
+                    (float) (1 - 2 * e.getMouseY() / chat.height))) e.setCanceled(true);
+        });
     }
 
     /** Everything a process's card says, to time its reading. */
@@ -253,6 +271,7 @@ public final class HintCards {
     private static void syncLevel(ClientLevel level) {
         if (lastLevel == level) return;
         focused = null;
+        drawn.clear();
         CARDS.clear();
         lastLevel = level;
     }
@@ -260,12 +279,31 @@ public final class HintCards {
     @javax.annotation.Nullable
     static Card focused() { return focused; }
 
-    /** Close only the card under the prompt when the key went down. A queued successor gets its own turn. */
+    private static boolean click(Minecraft mc, float x, float y) {
+        if (drawn.isEmpty() || mc.level != lastLevel || mc.player == null || mc.getOverlay() != null
+                || mc.options.hideGui || Cinematics.guiHidden()) return false;
+        // A later card covers earlier cards, including their close buttons.
+        for (var it = drawn.descendingIterator(); it.hasNext(); ) {
+            Card card = it.next();
+            switch (card.hit.at(x, y)) {
+                case OUTSIDE -> { }
+                case BODY -> { return false; }
+                case CLOSE -> {
+                    dismiss(card);
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    /** Close only the selected card. A queued successor gets its own turn. */
     static void dismiss(Card card) {
         HintTip.Anchor anchor = card.at.thing();
         Deque<Card> queue = CARDS.get(anchor);
         if (queue == null || queue.peekFirst() != card) return;
         queue.removeFirst();
+        drawn.remove(card);
         if (queue.isEmpty()) CARDS.remove(anchor);
         if (focused == card) focused = null;
     }
@@ -296,13 +334,13 @@ public final class HintCards {
         Minecraft mc = Minecraft.getInstance();
         long now = System.currentTimeMillis(), dt = Mth.clamp(now - lastFrame, 0, 250);
         lastFrame = now;
+        drawn.clear();
         focused = null;
         syncLevel(mc.level);
         if (CARDS.isEmpty() || mc.level == null || mc.player == null || mc.options.hideGui || Cinematics.guiHidden()) return;
         Camera cam = e.getCamera();
         Vec3 eye = cam.getPosition(), look = new Vec3(cam.getLookVector());
         float pt = e.getPartialTick().getGameTimeDeltaPartialTick(false);
-        List<Card> draw = new ArrayList<>();
         float closest = Float.POSITIVE_INFINITY;
         Matrix4f projection = e.getProjectionMatrix();
         for (Iterator<Deque<Card>> it = CARDS.values().iterator(); it.hasNext(); ) {
@@ -334,18 +372,27 @@ public final class HintCards {
                 closest = distance;
                 focused = c;
             }
-            draw.add(c);
+            if (c.alpha(now) > 0) drawn.addLast(c);
         }
-        if (draw.isEmpty()) return;
+        if (drawn.isEmpty()) return;
+        boolean chat = mc.screen instanceof ChatScreen;
+        boolean pointing = chat || (mc.screen == null && mc.mouseHandler.isMouseGrabbed());
+        float x = chat ? (float) (2 * mc.mouseHandler.xpos() / mc.getWindow().getScreenWidth() - 1) : 0;
+        float y = chat ? (float) (1 - 2 * mc.mouseHandler.ypos() / mc.getWindow().getScreenHeight()) : 0;
+        Matrix4f view = new Matrix4f(projection).mul(e.getModelViewMatrix());
+        Matrix4f clip = new Matrix4f();
         PoseStack pose = e.getPoseStack();
         MultiBufferSource.BufferSource buffers = mc.renderBuffers().bufferSource();
-        for (Card c : draw) {
+        for (Card c : drawn) {
             float s = scale(c.pos.distanceTo(eye));
             pose.pushPose();
             pose.translate(c.pos.x - eye.x, c.pos.y - eye.y, c.pos.z - eye.z);
             pose.mulPose(cam.rotation());
             pose.scale(s, -s, s);
-            card(pose.last().pose(), buffers, mc.font, c, centred(c, mc) ? -c.height() / 2f : -c.height(), c.alpha(now));
+            Matrix4f m = pose.last().pose();
+            float top = centred(c, mc) ? -c.height() / 2f : -c.height();
+            c.hit.project(view.mul(m, clip), c.width / 2f + PAD, top - PAD, top + c.height() + PAD - 2);
+            card(m, buffers, mc.font, c, top, c.alpha(now), pointing && c.hit.at(x, y) == CardHit.Part.CLOSE);
             pose.popPose();
         }
     }
@@ -395,7 +442,7 @@ public final class HintCards {
      * rule and the line under it, and at its foot the focused card’s close prompt. Drawn through
      * walls, the ground first and the words on it after.
      */
-    static void card(Matrix4f m, MultiBufferSource.BufferSource buffers, Font font, Card c, float top, float fade) {
+    static void card(Matrix4f m, MultiBufferSource.BufferSource buffers, Font font, Card c, float top, float fade, boolean hover) {
         float half = c.width / 2f + PAD, y0 = top - PAD, y1 = top + c.height() + PAD - 2, left = -c.width / 2f;
         float foot = top + c.height() - ROW;
         int ground = DuskArt.argb(Dusk.PANEL, (int) (fade * 0xF0)), gilt = DuskArt.argb(Dusk.GILT, (int) (fade * 255));
@@ -406,6 +453,7 @@ public final class HintCards {
         quad(back, m, -half, y0, -half + 1, y1, gilt);
         quad(back, m, half - 1, y0, half, y1, gilt);
         for (float cx : new float[]{-half, half}) for (float cy : new float[]{y0, y1}) quad(back, m, cx - 1.5f, cy - 1.5f, cx + 1.5f, cy + 1.5f, gilt);
+        closeButton(back, m, half, y0, fade, hover);
         float y = top;
         if (c.title != null) quad(back, m, -half + PAD, y + ROW + TITLE_GAP / 2f - 1, half - PAD, y + ROW + TITLE_GAP / 2f, DuskArt.argb(Dusk.LINE, (int) (fade * 255)));
         boolean prompt = c == focused && c.key != null;
@@ -451,6 +499,20 @@ public final class HintCards {
                 quad(veil, m, x, stripY, x + STRIP_ICON + 2, stripY + STRIP_ICON + 2, DuskArt.argb(Dusk.PANEL, (int) (fade * 0xA0)));
             }
             buffers.endBatch(RenderType.textBackgroundSeeThrough());
+        }
+    }
+
+    /** The upper-right frame stud doubles as the close button. Invert and enlarge it when aimed at. */
+    private static void closeButton(VertexConsumer back, Matrix4f m, float x, float y, float fade, boolean hover) {
+        int alpha = (int) (fade * 255);
+        int gold = DuskArt.argb(hover ? Dusk.GILT_HI : Dusk.GILT, alpha);
+        int dark = DuskArt.argb(Dusk.SLOT, alpha);
+        int r = CardHit.RADIUS + (hover ? 1 : 0);
+        quad(back, m, x - r, y - r, x + r, y + r, hover ? dark : gold);
+        quad(back, m, x - r + 1, y - r + 1, x + r - 1, y + r - 1, hover ? gold : dark);
+        for (int i = -3; i <= 3; i++) {
+            quad(back, m, x + i - 0.8f, y + i - 0.8f, x + i + 0.8f, y + i + 0.8f, hover ? dark : gold);
+            if (i != 0) quad(back, m, x + i - 0.8f, y - i - 0.8f, x + i + 0.8f, y - i + 0.8f, hover ? dark : gold);
         }
     }
 
