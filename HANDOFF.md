@@ -66,6 +66,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-28 · Brass locks [#3776](https://github.com/cybersicilian/exilecraft/issues/3776)** · Entry tension is 20, enough for any perfect brass layout; oversets and loose pins still cost attempts. Isolated lock rules JUnit tests pass; in-game verification and Gradle build were not run.
 
+**2026-12-28 · Hand cart [#3779](https://github.com/cybersicilian/exilecraft/issues/3779)** · Admission uses exact 1/320 weight units; standalone partition and mixed-load boundary regression passes. Isolated player placement, quick move and reopen conservation remain unverified: game-slot cannot inspect processes in this sandbox.
+
 **2026-12-28 · Kitegrass [#3767](https://github.com/cybersicilian/exilecraft/issues/3767)** · Guidance now points natural grass toward the windward rim and tells players to search along it; planted grass is not a compass. A 408-shape isolated Java regression passed with a cardinal-direction stand-in. Live isolated Sky Isle texture, particles, glider lift and opposite rim remain unverified: the sandbox denies game-slot process inspection.
 
 **2026-12-28 · Fermentation teaching [#3766](https://github.com/cybersicilian/exilecraft/issues/3766)** · Keg guidance uses the recipe temperature range; the barrel kit teaches red wine and the returned bottle. Generated kits are current. Isolated Survival hand input, dial, tankards, wine, repeat batch and XP at low and trained Fermentation remain unverified: game-slot cannot inspect processes in this sandbox.
@@ -354,6 +356,10 @@ One line per piece of work lives in the issues; the full open-work list (every i
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-28 21:07 MST** · codex-mcp-client · `h-157188` — Brass starting tension is 20, covering every perfect layout; added boundary and mistake regressions. **Next:** Verify in game in a future authorized combined build; no Gradle or game launch was run.
+
+- **2026-12-28 21:05 MST** · me · `h-bc0e46` — #3779 exact cart admission in fixed weight units; standalone boundary regression passes **Next:** Run isolated player normal placement and quick move, 960/961 and reopen conservation; game-slot process inspection denied in sandbox.
+- **2026-12-28 21:02 MST** · codex-mcp-client · `h-2f0676` — #3709 Generated furniture face reuse and small-set memory checks. **Next:** Coordinate with #3750 operator on a matched .8 mixed furniture route comparing faceOrder alone and combined, with eviction, rejoin, frame tails, FPS and physical memory.
+- **2026-12-28 20:48 MST** · codex-mcp-client · `h-b92eb3` — #3760 Local service-core production routes, 213 jobs covering 57 native families and the installation catalogue. **Next:** Run RouteGameTest in service_fittings in the next authorized combined pack.
 <!-- /composite:deltas -->
 
 Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
