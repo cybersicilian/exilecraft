@@ -273,6 +273,8 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
             return optimize("streamGeometry", true) && !Boolean.getBoolean("exilecraft.fullGeometryStrings")
                     && loaded("geckolib", "4.9.5");
         if (mixinClassName.startsWith(GECKOLIB)) return loaded("geckolib", "4.9.5");
+        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.modernfix.BakeVariantsMixin"))
+            return sharedTrial("bakeVariants") && loaded("modernfix", "5.28.0+mc1.21.1");
         if (mixinClassName.equals(BAKE_KEYS))
             return sharedTrial("bakeKeys") && loaded("modernfix", "5.28.0+mc1.21.1");
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.modernfix.ModelIndexMixin")

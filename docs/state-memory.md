@@ -2,7 +2,7 @@
 
 [Memory #3709](https://github.com/cybersicilian/exilecraft/issues/3709) · [Release checks](play-measurements.md) · [Class and texture diagnostics](compact-residency.md)
 
-These ten independent client trials are off by default. Compact accepts the individual
+These eleven independent client trials are off by default. Compact accepts the individual
 flags below. Standard additionally needs `-Dexilecraft.experiment.shared=true`
 ([shared trials](content-consolidation.md)). They use Exile Core
 and the stock pack pins. No launcher setting, registry entry, asset, mod or heap limit
@@ -20,6 +20,7 @@ changes. Omit the property and relaunch to disable each trial.
 | `-Dexilecraft.experiment.registrySuppliers=true` | NeoForge 21.1.267, shared block and item factory classes | Registry compatibility, first invocation |
 | `-Dexilecraft.experiment.quadFaces=true` | FerriteCore 7.0.3, share identical baked faces | Extra bake CPU, object identity and cache mutations |
 | `-Dexilecraft.experiment.bakeKeys=true` | ModernFix 5.28.0, insertion-ordered model keys during reload | Index growth and event compatibility |
+| `-Dexilecraft.experiment.bakeVariants=true` | ModernFix 5.28.0, reuse repeated model variant strings | Grid order, cost for unique grids |
 
 ## Offline evidence
 
@@ -196,6 +197,53 @@ After #3750 clearance, confirm both transformations and compare cold start, reso
 reload, peak footprint, GC, world entry, alive play, reconnect and frame times.
 Check mod visibility, item overrides, missing-model warnings, alternate packs and
 rendering with Sodium and Iris. Keep the switch off until these checks pass.
+
+## Repeated model variants
+
+ModernFix 5.28.0 builds one ModelLocationBuilder per event. It resolves each
+block's properties, walks their Cartesian product, joins each row with commas and
+creates a ModelResourceLocation per row. FerriteCore 7.0.3 deduplicates the variant
+strings in that constructor. The `bakeVariants` trial skips repeated products and
+string construction earlier, independently of the `bakeKeys` set allocation.
+
+The client hook runs just before Guava's product. ModernFix still computes each
+block's ordered lists of options. A 1 KiB bit set tracks which hashes have appeared.
+A new hash takes the original path. On a repeat, reuse requires equal strings in
+equal order across all lists. A hash collision can only trigger earlier insertion.
+Every row still gets a new model location with the current block ID, through the
+same constructor and in the same order. This has no per-frame hook.
+
+Each builder keeps at most 512 grids with at most 8,192 variant references in total.
+It evicts least recently used grids so late blocks can benefit. Only immutable
+option lists with 1–16 axes, 2–2,048 combinations and joined length at most 256
+are eligible. No blocks or models are stored. The cache lives with the single-threaded
+builder. Recheck local capture, iteration order, builder lifetime and threading on
+upgrades. An unmatched injection leaves the original generator in place.
+
+Run `~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-bake-variants.sh "$GAME"`.
+The Java 21 replay verifies the two installed JARs, FerriteCore's variant setting
+and client gates. It weaves the actual builder and the FerriteCore constructor hook,
+substituting generated property maps for the default block state's values. It
+reconstructs complete grids in file order from 9,785 Every Compat blockstate files
+and skips 1,678 files without a complete nonempty grid. The order and domains are
+fixture inputs, not a trace of runtime registry order. Checks compare every key in
+order, distinct location identities and pooled string identity. They cover hash
+collisions, reordered values, duplicates, both limits, fallback and fresh builders.
+
+| Current-thread replay, either order, Java 21 C1 | Allocation saved | Stock CPU | Trial CPU |
+|---|---:|---:|---:|
+| 580,260 generated keys, 5,013 cached variants | 63.39–63.73 MiB | 417–421 ms | 237–254 ms |
+| 20,480 synthetic keys first, then the same 580,260 | 63.35 MiB | 398–458 ms | 267–279 ms |
+| 12,288 synthetic keys from 768 unique grids | −0.05 MiB | 7.34–7.98 ms | 7.54–8.81 ms |
+
+The first design stopped admitting grids when full and allocated an extra 0.56 MiB
+in a prefilled replay. Eviction restored the benefit. Waiting for a repeated hash
+cut the extra allocations in the all-unique control from 0.39 to 0.05 MiB with
+the string pool warmed. These are **temporary allocation** measurements. They
+cannot be deducted from steady process memory or added to index storage savings.
+After #3750 verify both event passes, resource pack replacements, visual variants,
+GC, startup and reload peaks, sustained footprint, gameplay FPS and frame-time tails
+on the same release JDK before considering a default change.
 
 ## Deferred property maps
 

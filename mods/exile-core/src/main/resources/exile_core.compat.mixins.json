@@ -241,6 +241,7 @@
     "punchy.SpearChargeMixin",
     "punchy.CompactTuningMixin",
     "modernfix.BakeKeysMixin",
+    "modernfix.BakeVariantsMixin",
     "modernfix.ModelIndexMixin",
     "modernfix.ResourceAccess",
     "superbwarfare.AttachmentNameMixin",
