@@ -924,7 +924,7 @@ return point lookups to the replacement map. No global map tracks the states. Re
 other transformations added after these checks require separate compatibility review.
 
 Run `~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-state-views.sh "$GAME"`
-with Java 21 and the pinned client. The harness checks three JAR hashes and four
+with Java 21 and the pinned client. The harness checks six JAR hashes and four
 FerriteCore settings. It applies the actual Accessories, Create and FerriteCore mixins,
 FerriteCore's post-apply rewrite and the client plugin, using a mock mod list.
 It substitutes the verified configuration constants for game configuration queries
@@ -961,7 +961,7 @@ full use. The retained version follows FerriteCore's interface calls.
 | 100% | 27.81 ms | 29.41 ms |
 
 Each timing covers 1,048,576 iterations of two point reads and a membership check.
-The comparison warms both implementations and alternates order with four samples per side
+The original comparison warmed both implementations and alternated order with four samples per side
 in the same isolated JVM. Cold-map observations overlapped widely. The full-use
 difference was about 1.6 ms per million iterations on this run. Neither this result
 nor smaller retained heap establishes a frame-rate improvement.
@@ -976,6 +976,85 @@ After #3750 clearance, measure the actual fraction of opened maps and both remot
 and integrated play. Compare startup, reload, reconnect, property cycling, fluid
 updates, collisions, rendering, registry synchronization, peak and steady memory,
 frame times and tick times. Reject any regression before considering a default.
+
+### Model names without opening property maps
+
+With `stateViews` enabled, building a model name on an ordinary block state can
+keep the property map closed. On a cache miss ModernFix 5.28.0's
+`ModelLocationCache$1` calls `BlockModelShaper.stateToModelLocation`.
+Previously the two-argument method asked for the full map. That created a
+16-byte FerriteCore wrapper retained by the state, then a temporary entry set
+and entries just to iterate the properties.
+
+The shortcut replaces the adjacent map read and formatter call. It checks the
+call site, formatter length, delimiters and property naming methods. The same
+model ID and constructor still handle the result. The helper uses the same
+property set in its current iteration order and looks up each value through
+the holder. It keeps no cache. Only a concrete BlockState with an installed
+direct-access flag can take this path. Construction, singletons, subclasses,
+explicit map replacements and holders missing the marker use the original
+formatter. Full map requests still return one stable map. Recheck custom
+properties that mutate the state while formatting, later transformers and
+changes to either getter on upgrades. The guards cannot detect all of them.
+
+Use Java 21, the .8 Light pilot or .7 Compact control and the optional
+[published .8 directory](#comparing-the-published-8-client).
+
+```sh
+~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-state-views.sh "$LIGHT" "$NIGHTLY8_DIR"
+```
+
+The second argument adds the previous opt-in alongside the published off
+control and the checkout opt-in. It verifies the manifest, core and six provider
+pins. The replay applies the three holder mixins, FerriteCore's post-processing,
+PropertyLayoutMixin and the ModernFix, Confluence Magic Lib and More Culling
+shaper mixins in the order recorded in Light. It extracts the actual transformed
+static formatting methods and substitutes a synthetic StateHolder subtype for
+BlockState. It bypasses game startup, registry lookup, model caches and rendering.
+The mixed sample shuffles two sets of eight grids. Each grid has 64 integer
+values and between zero and seven Boolean properties. All names are checked
+against the original formatter. Additional cases cover a mutated key set,
+custom maps, missing hooks, six changed instruction sequences and later access.
+
+| Synthetic inputs | .8 off | .8 on | Checkout on |
+|---|---:|---:|---:|
+| Full maps after 4,096 names | 4,096 | 4,096 | 0 |
+| Full maps after 32,640 mixed names | 32,640 | 32,640 | 0 |
+| Thread allocation for mixed names, MiB | 25.24 | 25.73 | 16.44 |
+
+The mixed replay avoided **522,240 retained wrapper bytes** versus both .8
+controls at that checkpoint. The construction counter includes temporary
+allocations and the output array. Its reduction of **9.29 MiB** against
+the .8 opt-in includes the avoided wrappers. These figures overlap each
+other and the deferred-map ceiling above. A later map request still opens
+the view. Live savings require states that reach this path before a full map
+request and keep the view closed afterwards.
+
+Thread CPU below is median milliseconds of six measurements per arm after
+warmup, rotating and reversing order in one Java 21 tiered JVM. The two
+columns within each cell show the isolated replay and a checkout repeat.
+Naming rebuilds 32,768 locations on the small grid. Point reads cover the
+same uniform workload as the earlier table. Mixed reads do 261,120 iterations
+of one integer lookup, a hit and a same-name identity miss on shuffled grids.
+The percentages apply to full maps opened before the point-read measurements.
+The naming sample repeats over warmed states.
+
+| Operation | .8 off | .8 on | Checkout on |
+|---|---:|---:|---:|
+| Model names | 8.68 / 11.02 | 9.19 / 11.58 | 5.98 / 8.84 |
+| Uniform reads, 0% | 15.85 / 41.33 | 19.49 / 48.48 | 19.45 / 50.29 |
+| Uniform reads, 25% | 15.04 / 40.35 | 18.91 / 51.18 | 18.78 / 50.80 |
+| Uniform reads, 100% | 13.56 / 43.71 | 17.09 / 49.31 | 17.16 / 48.62 |
+| Mixed reads, 0% | 42.32 / 96.22 | 15.42 / 48.75 | 19.87 / 49.82 |
+| Mixed reads, 25% | 63.46 / 100.27 | 34.57 / 48.57 | 32.53 / 51.95 |
+| Mixed reads, 100% | 63.18 / 97.13 | 32.48 / 51.56 | 43.02 / 56.11 |
+
+The name shortcut was faster than either .8 arm in these tests. The existing
+deferred map option was slower than off on the uniform reads and faster on the
+mixed ones. The shortcut leaves those point reads unchanged. Timing varied
+between runs. Keep the option off pending live verification of names and
+overrides, first draw, FPS, frame-time tails and total process memory in both
+profiles during travel, resource reload and reconnect.
 
 ## Sharing baked faces
 

@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 22:43 MST, by codex-mcp-client: #3791 Landfall now teaches medicine in order from Awake. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 22:47 MST, by codex-mcp-client: #3709 Opt-in model names keep deferred maps closed. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2026-12-28 · [Property maps and model names](docs/state-memory.md#model-names-without-opening-property-maps) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · stateViews off. In a mixed replay, 32,640 model names opened zero maps vs 32,640 in .8. Check real overrides, saves, first draws, heap and FPS. [Previous state results](docs/handoff/earlier-checks-2026-12-28-night.md).
 
 **2026-12-28 · [Landfall medicine](https://github.com/cybersicilian/exilecraft/issues/3791)** · Awake → Basic Medicine → Patched Up → Make a Splint → Field Medic. Body tips show eligible care. Both Java files compiled separately, 36 advancement and 17 body tests passed. In-game check pending.
 
@@ -373,6 +375,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md) · [17:06–18:01 MST](docs/handoff/deltas-2026-12-28-evening.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-28 22:47 MST** · codex-mcp-client · `main` `9d07429`→`666af9d` (3 commits) · `h-cabe01` — #3709 Opt-in model names keep deferred maps closed. 32,640 mixed keys matched, avoiding 522,240 wrapper bytes. **Next:** Check aliases and model overrides, property access, first draw, frame times and process memory on approved matched routes. **Decided:** Keep stateViews disabled. Point read results vary by grid. Naming preserves identity, public map access still opens the wrapper.
 - **2026-12-28 22:43 MST** · codex-mcp-client · `main` at `22f3b90`, no commits · `h-73b5b0` — #3791 Landfall now teaches medicine in order from Awake. Body hover shows care. Rejected Revenari treatment no longer consumes medicine. Passed targeted javac, 36 advancement tests, Acts 0–10 walk, 17 body tests and two-leg recovery probe. **Next:** Verify on next combined build per #3791. Only medicine steps refreshed in stages to retain unrelated existing differences. **Decided:** Keep the optional chain independent of nightfall. Retain Patched Up and count earlier uses of each treatment. **Issues:** opened #3791.
 - **2026-12-28 22:32 MST** · codex-mcp-client · `main` `0d7cfc1`→`9d07429` (5 commits) · `h-47d6d9` — #3788 Stockpiles hold a quarter stack per oak crate. Targeted javac and 10 rules tests passed. **Next:** Run StockpileGameTest and check crate visuals and variant retrieval on matching builds. **Decided:** Use the live stack limit, minimum one. Retain components and existing block saves. Automatic item transfers try containers first. **Issues:** opened #3788.
 - **2026-12-28 22:32 MST** · codex-mcp-client · `main` `0d7cfc1`→`9d07429` (5 commits) · `h-ce6767` — #3787 Inventory moves and crafting. Chest bead pickups predict the source clear. Hand crafting batches splits and takes. Targeted javac and isolated checks passed. **Next:** Run hand_work and paired chest, backpack and crafting checks in #3787. **Decided:** Preserve server credit, slot correction, recipe ranking and work times. The original client saw ten clicks with a median 141 ms to updates and two full resyncs. No build or deploy. **Issues:** opened #3787.

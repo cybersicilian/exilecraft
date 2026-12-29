@@ -9,7 +9,7 @@ dev="$root/mods/exile-core/build/moddev"
 deps="${GRADLE_USER_HOME:-$HOME/.gradle}/caches/modules-2/files-2.1"
 out=$(mktemp -d)
 trap 'rm -rf -- "$out"' EXIT
-python3 -B tools/perf/state-views/inputs.py "$root" "$game" "$out"
+python3 -B tools/perf/state-views/inputs.py "$root" "$game" "$out" "${@:2}"
 cp="$(cat "$out/jars"):$(paste -sd: "$dev/gameTestServerLegacyClasspath.txt")"
 for jar in "$dev"/artifacts/*-merged.jar "$dev"/artifacts/neoforge-21.1.267.jar \
     "$deps"/io.github.llamalad7/mixinextras-neoforge/0.5.5/*/*.jar "$game"/mods/exile_core.jar; do
@@ -21,7 +21,7 @@ echo OfflineMixin > "$out/META-INF/services/org.spongepowered.asm.service.IMixin
 echo 'OfflineMixin$Properties' > "$out/META-INF/services/org.spongepowered.asm.service.IGlobalPropertyService"
 compiler=(javac -J-Xmx168m -J-XX:ActiveProcessorCount=1 -J-XX:TieredStopAtLevel=1 -proc:none --release 21 -sourcepath '')
 "${compiler[@]}" -cp "$cp" -d "$out" "$root/$core"/compat/{DeferredScreens,RegistrySuppliers,StateTraitLayout}.java \
-    "$core"/client/perf/DeferredPropertyViews.java "$core"/compat/StateViews.java "$core"/mixin/compat/{CompatMixinPlugin,ferritecore/StateViewsMixin,ferritecore/ViewFactoryMixin}.java \
+    "$core"/client/perf/{DeferredPropertyViews,StateVariant}.java "$core"/compat/StateViews.java "$core"/mixin/compat/{CompatMixinPlugin,ferritecore/StateViewsMixin,ferritecore/ViewFactoryMixin,ferritecore/PropertyLayoutMixin}.java \
     "$root"/tools/perf/{frames/OfflineMixin,state-memory/Sizes}.java
 "${compiler[@]}" -cp "$out:$cp" -d "$out" "$root"/tools/perf/options/{ModFileInfo,LoadingModList}.java \
     tools/perf/options/CheckOptimizationOptions.java tools/perf/state-views/*.java
@@ -34,6 +34,12 @@ with zipfile.ZipFile("probe.jar","w") as z:
 PY
 jvm=(java -XX:+UseSerialGC -XX:ActiveProcessorCount=1 -XX:CICompilerCount=2 -Xbatch -ea -cp "$out:$cp")
 "${jvm[@]}" -XX:TieredStopAtLevel=1 -Xmx128m CheckOptimizationOptions
-for mode in stock patch; do
-    "${jvm[@]}" -Xmx160m -javaagent:probe.jar LoadViews "$mode"
-done
+run=(java -XX:+UseSerialGC -XX:ActiveProcessorCount=1 -XX:CICompilerCount=2 -Xbatch -ea -Xmx192m -javaagent:probe.jar)
+if [[ -f exile_core.jar ]]; then
+    for mode in stock published; do
+        "${run[@]}" -Dtest.published=true -cp "$out/exile_core.jar:$out:$cp" LoadViews "$mode"
+    done
+else
+    "${run[@]}" -cp "$out:$cp" LoadViews stock
+fi
+"${run[@]}" -cp "$out:$cp" LoadViews patch

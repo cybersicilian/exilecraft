@@ -25,7 +25,67 @@ public final class StateViews {
     private static final Set<String> LOOKUPS = Set.of("getValue","getOptionalValue","setValue","trySetValue");
     private static final Set<String> VIEWS = Set.of("getValues","getVanillaPropertyMap","makeNeighbourValues");
 
+    private static final String SHAPER = "net/minecraft/client/renderer/block/BlockModelShaper";
+    private static final String BLOCK_STATE = "net/minecraft/world/level/block/state/BlockState";
+
+    // Refuse the shortcut if an earlier transformer has customized the formatter.
+    private static boolean standardNames(ClassNode node) {
+        String property = "net/minecraft/world/level/block/state/properties/Property";
+        String value = "(L" + property + ";Ljava/lang/Comparable;)Ljava/lang/String;";
+        boolean formatter = false, naming = false;
+        for (var method : node.methods) {
+            if (!method.name.equals("getValue") && !method.name.equals("statePropertiesToString")) continue;
+            if ((method.access & ACC_STATIC) == 0) return false;
+            var ops = new java.util.ArrayList<AbstractInsnNode>();
+            for (var op : method.instructions) if (op.getOpcode() >= 0) ops.add(op);
+            if (method.name.equals("getValue")) {
+                naming = method.desc.equals(value) && ops.size() == 4 && load(ops.get(0), 0)
+                        && load(ops.get(1), 1) && ops.get(2) instanceof MethodInsnNode call
+                        && call.owner.equals(property) && call.name.equals("getName")
+                        && call.desc.equals("(Ljava/lang/Comparable;)Ljava/lang/String;");
+            } else {
+                formatter = method.desc.equals("(Ljava/util/Map;)Ljava/lang/String;") && ops.size() == 47
+                        && ops.get(5) instanceof MethodInsnNode entries && entries.name.equals("entrySet")
+                        && ops.get(19) instanceof IntInsnNode comma && comma.operand == ','
+                        && ops.get(28) instanceof MethodInsnNode key && key.owner.equals(property)
+                        && key.name.equals("getName") && key.desc.equals("()Ljava/lang/String;")
+                        && ops.get(32) instanceof IntInsnNode equals && equals.operand == '='
+                        && ops.get(40) instanceof MethodInsnNode prop && prop.owner.equals(SHAPER)
+                        && prop.name.equals("getValue") && prop.desc.equals(value);
+            }
+        }
+        return formatter && naming;
+    }
+
+    // Only replace the adjacent full-map read and vanilla formatting call. Leave the
+    // original ID and ModelResourceLocation construction (including variant pooling) intact.
+    private static boolean shaper(ClassNode node) {
+        String desc = "(Lnet/minecraft/resources/ResourceLocation;L" + BLOCK_STATE
+                + ";)Lnet/minecraft/client/resources/model/ModelResourceLocation;";
+        for (var m : node.methods) {
+            if (!m.name.equals("stateToModelLocation") || !m.desc.equals(desc) || (m.access & ACC_STATIC) == 0)
+                continue;
+            var ops = new java.util.ArrayList<AbstractInsnNode>();
+            for (var op : m.instructions) if (op.getOpcode() >= 0) ops.add(op);
+            if (ops.size() != 8 || !load(ops.get(3), 1)
+                    || !(ops.get(4) instanceof MethodInsnNode map) || map.getOpcode() != INVOKEVIRTUAL
+                    || !map.owner.equals(BLOCK_STATE) || !map.name.equals("getValues")
+                    || !map.desc.equals("()Ljava/util/Map;")
+                    || !(ops.get(5) instanceof MethodInsnNode format) || format.getOpcode() != INVOKESTATIC
+                    || !format.owner.equals(SHAPER) || !format.name.equals("statePropertiesToString")
+                    || !format.desc.equals("(Ljava/util/Map;)Ljava/lang/String;")
+                    || map.getNext() != format) return false;
+            m.instructions.remove(map);
+            m.instructions.set(format, new MethodInsnNode(INVOKESTATIC,
+                    "com/cybersicilian/exile_core/client/perf/StateVariant", "name",
+                    "(L" + BLOCK_STATE + ";)Ljava/lang/String;", false));
+            return true;
+        }
+        return false;
+    }
+
     public static boolean apply(ClassNode node) {
+        if (SHAPER.equals(node.name)) return standardNames(node) && shaper(node);
         if (node.fields.stream().anyMatch(f -> f.name.equals(DIRECT))) return false;
         if (!STATE.equals(node.name) || !node.interfaces.contains(DUCK) || node.interfaces.contains(READY)) return false;
         var field = node.fields.stream().filter(f -> f.name.equals("values")).findFirst().orElse(null);
@@ -184,6 +244,12 @@ public final class StateViews {
     }
 
     private static void methods(ClassNode n) {
+        var direct = method(n, "direct", "()Z");
+        direct.access = ACC_PUBLIC | ACC_SYNTHETIC;
+        direct.visitVarInsn(ALOAD, 0);
+        direct.visitFieldInsn(GETFIELD, STATE, DIRECT, "Z");
+        direct.visitInsn(IRETURN);
+
         var map = method(n, "map", "()" + TYPE);
         var ready = new org.objectweb.asm.Label();
         values(map);
