@@ -67,7 +67,7 @@ on Gale Isles too.
 | **Starheath** | A low cushion on snow, stone or turf, holding only at y 320 and up; wild on the peaks and Gale Isles | gather by night | Shut by day; under the stars in the Welkin it opens and glints. Used open it gives a **starheath flower** and shuts till the next night. The flower is chart ink (`#exile_core:chart_ink`, the star chart) and an alchemy ingredient (roster `starheath`) |
 | **Windspar** | A stunted Dynamic Trees conifer (`exile_core:windspar`) in thin stands on the summit flanks and Gale Isles; no other tree grows up there | rig | The rigging wood (calls dashboard, 2026-12-12): light, springy timber. Four planks round a stripped log make two Aeronautics wooden propellers (`recipe/sky/windspar_propeller`). A whole wood family (`WoodSet`, `tools/wood/gen_woods.py`) and its needles |
 
-Code: `block/sky/StarheathBlock` (`OPEN`, `MIN_Y`), `SkyBlocks.STARHEATH`, `STARHEATH_FLOWER`; worldgen
+Code: `block/sky/StarheathBlock` (`OPEN`, `MIN_Y`) and `StarheathBlockEntity` (per-plant harvest night), `SkyBlocks.STARHEATH`, `STARHEATH_FLOWER`; worldgen
 `configured_feature/starheath`, `placed_feature/starheath{,_isle}` in `welkin.json` and `gale_isle.json`;
 `WildBlocks.WINDSPAR`, `WINDSPAR_LEAVES`, `WildBoats.WINDSPAR`; Exile Core `trees/exile_core/{families,species,leaves_properties}/windspar.json`
 and its `world_gen/default.json` entry. Art: starheath in `tools/textures/sky_crops.py`; the flower's icon fitted from

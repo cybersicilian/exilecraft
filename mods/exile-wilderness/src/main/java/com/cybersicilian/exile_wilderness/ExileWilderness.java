@@ -70,6 +70,7 @@ public final class ExileWilderness {
         WildOres.bootstrap();
         com.cybersicilian.exile_wilderness.block.SeamBlocks.bootstrap(); // the globe's layer seams (#1574)
         com.cybersicilian.exile_wilderness.block.cavern.CavernFurniture.register(modBus);
+        com.cybersicilian.exile_wilderness.block.sky.StarheathBlockEntity.register(modBus);
         WildBlocks.BLOCKS.register(modBus);
         WildBlocks.ITEMS.register(modBus);
         com.cybersicilian.exile_wilderness.block.trap.Traps.register(modBus); // structure traps of pack parts (#1878)

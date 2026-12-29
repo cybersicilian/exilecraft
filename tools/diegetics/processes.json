@@ -1594,7 +1594,7 @@
       {"at": [0, -1, 0], "block": "minecraft:dirt"},
       {"at": [0, 0, 0], "block": "exile_wilderness:starheath"}
     ],
-    "note": "Run in the Welkin at Y 320 or higher under a clear night sky. Pick an open flower empty-handed."
+    "note": "Run in the Welkin at Y 320 or higher under a clear night sky. Pick an open flower empty-handed; it reopens on a later clear night."
   },
   "exile_wilderness:warding_eye": {
     "blocks": [

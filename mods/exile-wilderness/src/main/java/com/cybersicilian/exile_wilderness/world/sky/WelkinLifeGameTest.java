@@ -91,12 +91,33 @@ public final class WelkinLifeGameTest {
                 helper.fail("Gathered open, starheath should give a flower and shut");
                 return;
             }
-            clock(overworld, welkin, NIGHT);
-            welkin.setBlock(at, shut.setValue(StarheathBlock.OPEN, true), 2);
-            clock(overworld, welkin, NOON);
+            // A second player and another random tick cannot harvest the same plant tonight.
+            Player another = helper.makeMockPlayer(GameType.SURVIVAL);
+            welkin.getBlockState(at).randomTick(welkin, at, welkin.random);
+            welkin.getBlockState(at).useWithoutItem(welkin, another,
+                    new BlockHitResult(Vec3.atCenterOf(at), Direction.UP, at, false));
+            if (welkin.getBlockState(at).getValue(StarheathBlock.OPEN)
+                    || !welkin.getEntitiesOfClass(ItemEntity.class, new AABB(at).inflate(2)).isEmpty()) {
+                helper.fail("Starheath must not give another flower that night");
+                return;
+            }
+            clock(overworld, welkin, 24000L + NOON);
             welkin.getBlockState(at).randomTick(welkin, at, welkin.random);
             if (welkin.getBlockState(at).getValue(StarheathBlock.OPEN)) {
                 helper.fail("Starheath should shut by day");
+                return;
+            }
+            clock(overworld, welkin, 24000L + NIGHT);
+            welkin.setBlock(at.above(), Blocks.STONE.defaultBlockState(), 2);
+            welkin.getBlockState(at).randomTick(welkin, at, welkin.random);
+            if (welkin.getBlockState(at).getValue(StarheathBlock.OPEN)) {
+                helper.fail("A covered starheath should stay shut");
+                return;
+            }
+            welkin.removeBlock(at.above(), false);
+            welkin.getBlockState(at).randomTick(welkin, at, welkin.random);
+            if (!welkin.getBlockState(at).getValue(StarheathBlock.OPEN)) {
+                helper.fail("Starheath should reopen the following clear night");
                 return;
             }
         } finally {
