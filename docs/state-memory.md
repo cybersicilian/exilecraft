@@ -705,15 +705,38 @@ save 18.35 MiB before paying for shared objects. One 24-byte row for each of 51,
 definitions would leave 17.17 MiB. At 801,697 live rows the saving disappears.
 These counts model a layout choice. They do not measure .8 retention or FPS.
 
-The private #3709 draft `work/neighbours/neighbor-rows.patch` pairs references
-by identity. Separate weak entries cover pending, initialized and single-state
-definitions. A different pair can cost a new row. The draft adds a read on the
-property path and serializes writes. Leave it out of .9. The layout replay
-passed and the patch applies cleanly, but the Mac compiler queue reached its
-deadline before the runtime candidate could compile. The full .8 caller scan,
-configuration guard, woven method checks, replacement and concurrency tests,
-and matched lookup and transition timings remain open. In particular, avoid
-this design with a separate neighbor table per state.
+The private #3709 follow-up `work/neighborcheck/neighbor-rows.patch` pairs
+references by identity. Separate weak entries cover pending, initialized
+and single-state definitions. Interleaved construction, collection or custom
+tables can require extra rows. One row per state would cost 36.70 MiB over
+stock at that census size. The candidate checks FerriteCore's resolved
+`POPULATE_NEIGHBOR_TABLE` option after the holder transformation. Only a
+confirmed false allows the rewrite. The Light pilot's file sets this to
+false and enables lookup replacement.
+
+The published .8 scan covered 435 pinned archives and 222 embedded JarJar
+entries. Of 181,940 class entries, 48 matched field or API search terms.
+Constant-pool inspection found direct table references in the FerriteCore
+holder mixin and a ModernFix mixin requiring `!ferritecore`. The pilot log
+shows Accessories, FerriteCore and Create mixing into StateHolder.
+No scanned configuration declared a FerriteCore disabled-options override.
+This check cannot exclude indirect reflection, generated code or a different
+runtime mixin order.
+
+The first Java 21 weave retained the original layout. All seven expected
+accesses were present, but the FastMap field had a visible annotation. The
+first guard rejected any annotation. The revised draft permits only a single
+MixinMerged marker on that field. The failure trace did not identify the
+annotation, so its type and the revised weave still need confirmation.
+The revised overlay applied cleanly offline. The compiler queue expired
+before the retry started.
+
+Keep this outside .9. Use the private replay in `work/neighborcheck/evidence.zip`
+with the same six pinned providers. Check the guard against the real loader,
+replacement and concurrency, startup allocation, model names, point reads
+and transitions with both property view settings. The extra read on the
+property path and synchronization on writes could outweigh the small saving.
+Require live memory and frame-time results before any change to defaults.
 
 ### Measuring state cache occupancy
 
