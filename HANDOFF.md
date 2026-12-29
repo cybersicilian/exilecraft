@@ -102,7 +102,6 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · Acts 0–3 #3809** · Working machinery, freight, commerce and storage choices. 45 route and guidance checks passed. Survival pending in #3798.
 
-
 **2026-12-29 · Recipe hover [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · PageSheet supplies hover colors. KitchenPages prints world conditions without block tag lookup. Recheck first Ledger recipe hover, Starfire and hidden items in paired .9.
 
 **2026-12-29 · #3798** · Depths `a1855f67ec`, structures `081827b533`. 17 art tests passed. Check reefs, traps and towns in .9.
@@ -497,9 +496,9 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-29 09:11 MST** · codex-mcp-client · `h-183158` — #3709 Size sound buffers. **Next:** #3798 Verify playback and RAM.
 - **2026-12-29 09:05 MST** · codex-mcp-client · `h-cac03a` — Reviewed existing #3780 implementation and reran keybind checks; recorded prior .8 replay and remaining play verification. **Next:** In the next authorized game session verify fresh and carried controls, J/H gestures and alternatives, and directional sprint gates, jumps and stopping.
 - **2026-12-29 09:04 MST** · codex-mcp-client · `h-f362f9` — #3709 Registrate replay, 2052 sites to 86 callback classes. **Next:** After #3750 check visuals, FPS and footprint.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-29 09:00 MST** · codex-mcp-client · `h-4392f7` — #3798 interaction follow-up 1a916ef498. **Next:** Pair company_marks v2 and time .9 shops, discoveries and parties.
 - **2026-12-29 08:56 MST** · codex-mcp-client · `h-6c729d` — #3798 five interaction fixes c41fe90fa3. **Next:** Repin .9 per interaction-lag receipt and check paired quote and panel v2.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-29 08:53 MST** · codex-mcp-client · `h-ba7f2e` — #3737 Prepared Live Player Positions for the next pack. **Next:** For #3798 follow server/README.md Live Player Positions.
 <!-- /composite:deltas -->
 
