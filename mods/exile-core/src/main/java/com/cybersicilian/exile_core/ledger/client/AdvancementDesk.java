@@ -62,15 +62,18 @@ final class AdvancementDesk {
     }
 
     /** Return the new bottom of the chart. The strip opens the same root whose rules supply the count. */
-    int unlock(LedgerCtx c, Tab tab, int foot, AdvancementChart chart, boolean keyboard) {
+    int unlock(LedgerCtx c, Tab tab, Step selected, int foot, AdvancementChart chart, boolean keyboard) {
         var guide = AdvancementGuide.get();
         ResourceLocation root = tab.root().holder().id();
         ResourceLocation destination = guide.nextChapter(tab.entry());
+        // A trade chapter can open from one step on the act map. Show its key while that step is selected.
+        var opens = guide.opens(selected.node().holder().id());
+        if (!opens.isEmpty() && (destination == null || !opens.contains(destination))) destination = opens.getFirst();
         if (!java.util.Objects.equals(destination, next)) {
             next = destination;
             gates = next == null ? Set.of() : Set.copyOf(guide.links(next, "c0"));
         }
-        chart.marks(gates, keyboard);
+        chart.keyboard(keyboard);
         ResourceLocation id = destination == null ? root : destination;
         if (guide.node(id) == null) return foot;
         int x = c.rx(), y = foot - 16;

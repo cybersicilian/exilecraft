@@ -34,6 +34,7 @@ final class AdvancementGuide implements GoalPath.Graph<ResourceLocation> {
     private static AdvancementGuide current;
     private final Map<ResourceLocation, AdvancementNode> nodes = new LinkedHashMap<>();
     private final Map<ResourceLocation, List<List<Rule<ResourceLocation>>>> rules = new HashMap<>();
+    private final Map<ResourceLocation, List<ResourceLocation>> unlocks = new HashMap<>();
     private final List<ProgressIndex.Root> roots = new ArrayList<>();
     private final java.util.Set<ResourceLocation> building = new java.util.HashSet<>();
 
@@ -104,6 +105,11 @@ final class AdvancementGuide implements GoalPath.Graph<ResourceLocation> {
                 return new Rule<>(key, targets, spec.any() != null && spec.any().contains(key));
             }).toList()).toList());
         }
+        for (var r : roots) {
+            var chapter = r.entry().root();
+            for (var group : groups(chapter)) for (var rule : group) for (var step : rule.targets())
+                unlocks.computeIfAbsent(step, key -> new ArrayList<>()).add(chapter);
+        }
     }
 
     /** Parents can follow their children in the files. Never cross a hidden or unavailable ancestor. */
@@ -156,6 +162,8 @@ final class AdvancementGuide implements GoalPath.Graph<ResourceLocation> {
         var cp = p == null ? null : p.getCriterion(name);
         return cp != null && cp.isDone();
     }
+
+    List<ResourceLocation> opens(ResourceLocation step) { return unlocks.getOrDefault(step, List.of()); }
 
     @Nullable ResourceLocation nextChapter(ProgressIndex.Entry entry) {
         if (entry.act() != null) for (var root : roots) {

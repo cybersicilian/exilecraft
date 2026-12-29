@@ -4,6 +4,7 @@ import static com.cybersicilian.exile_core.ledger.client.LedgerCtx.tr;
 
 import java.util.List;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -58,6 +59,11 @@ final class AdvancementTracker {
                 desc.getString());
     }
 
+    private static String fit(Font font, String text, int width) {
+        if (font.width(text) <= width) return text;
+        return font.plainSubstrByWidth(text, Math.max(0, width - font.width("…"))) + "…";
+    }
+
     private static void render(GuiGraphics g) {
         bottom = 0;
         var mc = Minecraft.getInstance();
@@ -78,7 +84,7 @@ final class AdvancementTracker {
         LedgerInk.slip(g, x, y, w, h, true);
         int right = x + w - 7;
         String count = goal.done() + "/" + goal.total() + (QUEUE.size() > 1 ? " +" + (QUEUE.size() - 1) : "");
-        g.drawString(mc.font, mc.font.plainSubstrByWidth(guide.title(goal.id()).getString(), w - 20 - mc.font.width(count)),
+        g.drawString(mc.font, fit(mc.font, guide.title(goal.id()).getString(), w - 20 - mc.font.width(count)),
                 x + 7, y + 6, LedgerScreen.RED_INK, false);
         LedgerInk.right(g, mc.font, count, right, y + 6, LedgerScreen.BRASS_DARK);
         LedgerInk.bar(g, x + 7, y + 16, w - 14, 4, goal.done() / (float) Math.max(1, goal.total()), LedgerScreen.RED_INK);
@@ -86,7 +92,7 @@ final class AdvancementTracker {
         LedgerInk.smallItem(g, display.getIcon(), x + 7, y + 24);
         String progress = path.size() > 1 ? next.done() + "/" + next.total() : "";
         String title = path.size() > 1 ? display.getTitle().getString() : tr("advancements.todo").getString();
-        g.drawString(mc.font, mc.font.plainSubstrByWidth(title, w - 31 - mc.font.width(progress)),
+        g.drawString(mc.font, fit(mc.font, title, w - 31 - mc.font.width(progress)),
                 x + 19, y + 24, LedgerScreen.INK, false);
         LedgerInk.right(g, mc.font, progress, right, y + 24, LedgerScreen.BRASS_DARK);
         for (int i = 0; i < rows; i++) g.drawString(mc.font, lines.get(i), x + 7, y + 35 + i * 10, LedgerScreen.INK, false);

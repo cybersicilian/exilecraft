@@ -32,9 +32,13 @@ final class AdvancementSearch extends ListSearch<AdvancementSearch.Hit> {
         String words() {
             StringBuilder text = new StringBuilder(chapter().getString()).append(' ').append(display().getDescription().getString());
             var requirements = node.holder().value().requirements();
-            if (requirements.size() >= 2) {
+            if (requirements.size() >= 2 || node.parent() == null) {
                 for (var group : requirements.requirements()) for (String name : group)
                     text.append(' ').append(AdvancementsPage.criterion(node.holder(), name).getString());
+            }
+            if (node.parent() == null) {
+                var guide = AdvancementGuide.get();
+                for (var gate : guide.links(id(), "c0")) text.append(' ').append(guide.title(gate).getString());
             }
             return Search.plain(text.toString());
         }

@@ -150,7 +150,7 @@ final class AdvancementsPage {
         if (keys.list() || search.focused()) LedgerInk.outline(c.g(), left - 4, start - 2, w() + 8, split - start, BRASS_DARK);
         detail(c, selected);
         int foot = camera.overview() ? c.bottom() : recipes.draw(c, selected.node().holder().id());
-        foot = desk.unlock(c, open, foot, chart, keys.map());
+        foot = desk.unlock(c, open, selected, foot, chart, keys.map());
         chart.draw(c, open, steps, selected, suggested, foot, focus, this::follow, this::locate);
         focus = false;
     }

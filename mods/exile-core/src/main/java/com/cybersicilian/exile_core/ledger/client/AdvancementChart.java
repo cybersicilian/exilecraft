@@ -17,8 +17,6 @@ import com.cybersicilian.exile_core.ledger.client.AdvancementsPage.Step;
 import com.cybersicilian.exile_core.ledger.client.AdvancementsPage.Tab;
 import com.cybersicilian.exile_core.ledger.client.ProgressIndex.Role;
 import java.util.List;
-import java.util.Set;
-import net.minecraft.resources.ResourceLocation;
 import javax.annotation.Nullable;
 import net.minecraft.advancements.AdvancementNode;
 import net.minecraft.advancements.AdvancementType;
@@ -37,11 +35,9 @@ final class AdvancementChart {
     private static final String[] LENS = {".####....", "#....#...", "#....#...", "#....#...", "#....#...", ".#####...", ".....##..", "......##.", ".......##"};
     private static final List<Role> ORDER = List.of(Role.SIDE, Role.CHOICE, Role.MAIN);
     private final ChartCamera camera;
-    private Set<ResourceLocation> gates = Set.of();
     private boolean keyboard;
 
-    void marks(Set<ResourceLocation> gates, boolean keyboard) {
-        this.gates = gates;
+    void keyboard(boolean keyboard) {
         this.keyboard = keyboard;
     }
 
@@ -109,7 +105,7 @@ final class AdvancementChart {
                 if (cx < x - 16 || cx > right + 16 || cy < y - 16 || cy > base + 16) continue;
                 if (small) pin(g, s, cx, cy);
                 else marker(g, s, cx, cy, s == selected || s == hover);
-                if (gates.contains(s.node().holder().id())) {
+                if (!AdvancementGuide.get().opens(s.node().holder().id()).isEmpty()) {
                     if (small) g.fill(cx - 2, cy + 3, cx + 3, cy + 4, BRASS_DARK);
                     else key(g, cx + 9, cy + 9);
                 }
@@ -121,8 +117,13 @@ final class AdvancementChart {
             g.disableScissor();
         }
         if (hover != null) {
-            c.hot().add(x + 2, y + 2, w() - 4, base - y - 4, null, List.of(hover.display().getTitle(),
-                    label(hover.role()).copy().append(" · ").append(hover.state()), hover.display().getDescription()));
+            List<Component> tip = new java.util.ArrayList<>();
+            tip.add(hover.display().getTitle());
+            tip.add(label(hover.role()).copy().append(" · ").append(hover.state()));
+            var guide = AdvancementGuide.get();
+            for (var id : guide.opens(hover.node().holder().id())) tip.add(tr("advancements.unlock", guide.title(id)));
+            tip.add(hover.display().getDescription());
+            c.hot().add(x + 2, y + 2, w() - 4, base - y - 4, null, tip);
         }
     }
 
