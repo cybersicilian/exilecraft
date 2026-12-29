@@ -164,7 +164,7 @@ function territories(view,tiles,data,dyes,state,surface,fit,draw){
   function paint(ctx,x,z){
     sync(x,z);
     if(!paths.size||state.layer!==surface||state.off.includes('Realms'))return;
-    ctx.save();ctx.translate(x,z);ctx.scale(state.scale,state.scale);ctx.globalAlpha=.19;
+    ctx.save();ctx.translate(x,z);ctx.scale(state.scale,state.scale);ctx.globalAlpha=(state.opacity?.Realms??1)*(state.mapView==='Control'?.64:.19);
     for(const [dye,path] of paths)if(dye>=0){ctx.fillStyle=dyes[dye];ctx.fill(path)}
     if(highlights.some(group=>group.ids.length))illuminate(ctx,highlights);
     else if(!state.hideWars&&targets.length&&!state.detail?.page)
@@ -403,6 +403,7 @@ function territories(view,tiles,data,dyes,state,surface,fit,draw){
   view.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')hide()},{signal:events.signal});
   view.addEventListener('focusout',hide,{signal:events.signal});
   function dispose(){events.abort();dot.remove();hide()}
-  return {dispose,targets:targets.length,paint,show,hide,open,canOpen,close,back,shaded:paths.size>Number(paths.has(-1)),available:cells.size>0};
+  const bounds=group=>Array.from(regions,([id,r])=>group==='Regions'||data.areas[id]?.[3]!=null?r.box:null).filter(Boolean);
+  return {at,bounds,dispose,targets:targets.length,paint,show,hide,open,canOpen,close,back,shaded:paths.size>Number(paths.has(-1)),available:cells.size>0};
 }
 `;

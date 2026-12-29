@@ -1,3 +1,5 @@
+import {dock,mapPanel,toolsClient} from "./map_tools.mjs";
+import {planClient} from "./map_plan.mjs";
 import {menuMarkup,menuStyle,menuClient} from "./map_menu.mjs";
 import {tradeBar,tradeClient,tradeData,tradeStyle} from "./map_trade.mjs";
 import {profilePanel,playerBar,playerClient,playerStyle} from "./map_players.mjs";
@@ -84,27 +86,16 @@ export function atlas(s,directory,calendar){
     const option=`<option data-scale="${scale}" data-name="${name}" value="${id}" ${id===surface?"selected":""}>${label}</option>`;
     return parallel?`<optgroup label="Parallel world">${option}</optgroup>`:option;
   }).join("");
-  const switches=Object.entries(groups).map(([name,[glyph,details]])=>
-    `<button type="button" aria-pressed="true" data-filter="${name}" aria-label="${name}" title="${details}">${icon(glyph)}<span>${name}</span><small></small></button>`).join("");
   const extras=Object.entries({[surface]:s.atlas,...layers}).flatMap(([id,map])=>
     (map?.marks??[]).map(([kind,x,z,arms])=>{
       const {group,label,icon:glyph}=symbols[kind];
       return `<i data-extra data-overlay="${group}" data-layer="${id}" data-x="${x}" data-z="${z}" data-arms="${arms??""}">${icon(glyph)}<b>${label}</b></i>`;
     })).join("");
-  return `<section class="world-map" aria-labelledby="map-title" id="atlas">
+  return `<section class="world-map" aria-label="World Map" id="atlas">
     <explorer-map>
       <template>${JSON.stringify({maps,trade:tradeData(s,surface),borders:s.atlas?.borders??[],territory:s.atlas?.territory,dates:stops(s,calendar)})}</template>
       <div class="chart">
-      <div class="layer-bar">
-        <h2 id="map-title"><label>${icon("layers")}<select aria-label="Map Layers">${options}</select></label></h2>
-        ${control("up","Layer above")}${control("down","Layer below")}
-        ${control("mark","Mark map centre in this browser")}
-        ${mapKey(groups,icon)}
-        <span class="readout" aria-live="polite"></span>
-      </div>
       <div hidden>${extras}<i data-cart>${icon("cart")}</i><i data-star>${icon("star")}</i></div>
-      <div class="overlays" role="group" aria-label="Map overlays">${switches}</div>
-      ${tradeBar}${playerBar(s,globe,icon)}
       <div class="edit-mark" hidden>
         <input maxlength="48" aria-label="Private marker name" placeholder="Marked location">
         <span>Only in this browser</span>${control("remove","Remove this mark")}
@@ -118,17 +109,19 @@ export function atlas(s,directory,calendar){
         <div class="fogkey"><i></i>Unexplored</div>
         <p class="unknown" hidden>${s.atlas?"Explore this layer to reveal its terrain.":"Waiting for the first map report from the server."}</p>
       </div>
+      ${tradeBar}${playerBar(s,globe,icon)}
+      ${dock(icon,control,mapKey(groups,icon))}
       ${timeBar}
       ${limited?'<p class="caption">Some terrain or marks exceed the map limit.</p>':""}
       </div>
-      ${realmMarkup}<div class="directory">${directory}</div>
+      ${mapPanel(groups,options,icon,control)}${realmMarkup}<div class="directory">${directory}</div>
     </explorer-map>
   </section>`;
 }
 
 export const atlasStyle=menuStyle+photoStyle+timeStyle+territoryStyle+chartStyle+playerStyle+tradeStyle;
 
-export const atlasClient=menuClient+photoClient+tradeClient+timeClient+territoryClient+playerClient+cartographyClient+String.raw`
+export const atlasClient=menuClient+photoClient+tradeClient+timeClient+territoryClient+playerClient+cartographyClient+toolsClient+planClient+String.raw`
 const clamp=(x,min,max)=>Math.max(min,Math.min(x,max));
 class ExplorerMap extends HTMLElement{
   connectedCallback(){
@@ -147,7 +140,6 @@ class ExplorerMap extends HTMLElement{
     legend.addEventListener('focusout',e=>{if(e.relatedTarget&&!legend.contains(e.relatedTarget))legend.open=false});
     const options=new Map(Array.from(picker.options,o=>[o.value,o]));
     const stack=Array.from(options.values()).filter(o=>!o.closest('optgroup'));
-    const filters=Array.from(this.querySelectorAll('[data-filter]'));
     const editor=q('.edit-mark'),name=q('.edit-mark input'),saveKey='almanac.localMarks.v1';
     const dyes=['#eee','#e87a26','#c959c9','#79caff','#ffd74c','#86ca46','#ff9eba','#555','#aaa','#30a7af','#8758d7','#5071e5','#9e6740','#719341','#dd4845','#252525'];
     let W,H,ratio,chosen=null,frame=0;
@@ -179,6 +171,7 @@ class ExplorerMap extends HTMLElement{
       const pin=document.createElement('button'),span=document.createElement('span');
       span.textContent=label;
       pin.className='map-pin';pin.title=label;pin.setAttribute('aria-label','Locate '+label);
+      pin.style.setProperty('--pin-alpha','var(--opacity-'+group+',1)');
       pin.dataset.overlay=group;pin.setAttribute('aria-haspopup','menu');
       const svg=button.querySelector('svg').cloneNode(true);
       if(button.dataset.arms){
@@ -225,34 +218,36 @@ class ExplorerMap extends HTMLElement{
     }catch{}
     const project=(x,z)=>[(x-state.x)*state.scale+W/2,(z-state.z)*state.scale+H/2];
     const traffic=mapTrade(q,trade,state,project,bounds=>{select(null);fit(bounds)},draw,view);
-    let tiles,places,boxes,all,summary;
+    let tiles,places,boxes,all,summary,here;
+    const read=()=>({tiles,places,areas,traffic,here});
+    const go=(x,z)=>{following=state.auto=false;state.x=x;state.z=z;draw()};
+    const plan=mapPlan(q,view,state,{read,project,draw,go,pick,fit:b=>{
+      following=state.auto=false;fit(b);state.scale=Math.min(state.scale,6);
+    }});
+    const tools=mapTools(q,view,state,{refresh:updateFilters,select,fit,draw,closeArea:()=>areas.close(false),read,plan});
+    function openArea(u,v){
+      if(tools.active)tools.show('',false);
+      areas.open(u,v);
+    }
     function loadLayer(id){
       state.layer=picker.value=id;
       const opt=picker.selectedOptions[0],index=stack.indexOf(opt);
       up.disabled=index<=0;down.disabled=index<0||index===stack.length-1;
       view.setAttribute('aria-label',opt.dataset.name+'. Arrow keys pan, plus and minus zoom, Home fits the map. Right-click, hold or press Shift+F10 for map actions.'+(id===surface&&areas.available?' Click or tap for realm details. Enter opens the centre.':''));
       for(const p of destinations) p.pin.hidden=true;
+      tools.load();
       tiles=(maps[id]||[]).map(decode);
       boxes=tiles.map(t=>t.box);
-      updateFilters();
+      updateFilters();plan.update();
     }
     function updateFilters(){
       time.update(areas.targets);
       players.update(state);
-      const routeCount=traffic.update();
+      traffic.update();
       q('[data-cmd=mark]').disabled=!!state.era;
       keyRealm.hidden=state.layer!==surface||!political||state.off.includes('Realms');
       keyRegion.hidden=state.layer!==surface||!(internal||(political&&keyRealm.hidden))||state.off.includes('Regions');
-      const here=state.era?[]:destinations.filter(p=>p.layer===state.layer);
-      for(const button of filters){
-        const group=button.dataset.filter;
-        const count=group==='Trade'?routeCount:here.filter(p=>p.group===group).length;
-        button.setAttribute('aria-pressed',String(!state.off.includes(group)));
-        const bordersOn=(group==='Realms'&&!keyRealm.hidden)||(group==='Regions'&&!keyRegion.hidden);
-        const filled=state.layer===surface&&((group==='Realms'&&areas.shaded)||(group==='Regions'&&areas.available));
-        button.classList.toggle('empty',!count&&!bordersOn&&!filled);
-        button.querySelector('small').textContent=count||'';
-      }
+      here=state.era?[]:destinations.filter(p=>p.layer===state.layer);
       places=here.filter(p=>!state.off.includes(p.group));
       for(const p of here) p.pin.hidden=state.off.includes(p.group);
       all=boxes.concat(places.map(p=>[p.x,p.z,p.x,p.z]));
@@ -262,13 +257,9 @@ class ExplorerMap extends HTMLElement{
       q('.unknown').hidden=all.length>0;
       if(!all.length) summary='Unexplored';
       if(!boxes.length&&here.length){q('.unknown').hidden=true;summary=places.length?'':'Markers hidden'}
+      summary=picker.selectedOptions[0].dataset.name+(summary?' · '+summary:'');
+      tools.update();
     }
-    for(const button of filters) button.onclick=()=>{
-      const group=button.dataset.filter;
-      state.off=state.off.includes(group)?state.off.filter(g=>g!==group):[...state.off,group];
-      updateFilters();
-      select(places.includes(chosen)?chosen:null);draw();
-    };
     q('[data-cmd=mark]').onclick=()=>mark(Math.round(state.x),Math.round(state.z));
     function mark(x,z){
       const existing=marks().find(p=>p.layer===state.layer&&p.x===x&&p.z===z);
@@ -294,13 +285,14 @@ class ExplorerMap extends HTMLElement{
       q('.readout').replaceChildren(undo);
     }
     function changeLayer(id){
-      time.latest();
+      following=false;time.latest();
       const old=options.get(state.layer);
       loadLayer(id);
       // A manually chosen point stays at the same latitude and longitude.
       const factor=Number(picker.selectedOptions[0].dataset.scale)/Number(old.dataset.scale);
       state.x*=factor;state.z*=factor;state.scale=clamp(state.scale/factor,.000001,32);
       if(state.auto) overview();
+      if(tools.active==='inspect'){plan.resetPoint();plan.inspect()}
       select(null);draw();
     }
     picker.onchange=()=>changeLayer(picker.value);
@@ -349,6 +341,7 @@ class ExplorerMap extends HTMLElement{
         ctx.save();ctx.translate(ox,oz);ctx.scale(state.scale,state.scale);ctx.lineJoin='round';
         function stroke(path,realm){
           if(!path)return;
+          ctx.globalAlpha=state.opacity[realm?'Realms':'Regions']??1;
           const unit=1/state.scale;
           ctx.setLineDash(realm?[]:[6*unit,4*unit]);
           ctx.lineWidth=(realm?4.5:3)*unit;ctx.strokeStyle='#243644d9';ctx.stroke(path);
@@ -359,6 +352,7 @@ class ExplorerMap extends HTMLElement{
         ctx.restore();
       }
       traffic.paint(ctx,ox,oz);
+      plan.paint(tools.active,ratio,W,H);
       const onscreen=[];
       for(const p of places){
         let [x,y]=project(p.x,p.z);
@@ -409,7 +403,7 @@ class ExplorerMap extends HTMLElement{
     function pick(p){
       time.latest();
       if(p.layer!==state.layer) loadLayer(p.layer);
-      if(state.off.includes(p.group)){state.off=state.off.filter(g=>g!==p.group);updateFilters()}
+      if(state.off.includes(p.group)){tools.reveal(p.group);updateFilters()}
       state.x=p.x;state.z=p.z;state.auto=false;
       state.scale=Math.max(state.scale,Math.min(6,W/60));select(p);draw();
     }
@@ -449,7 +443,7 @@ class ExplorerMap extends HTMLElement{
       const z=item?.z??Math.floor(state.z+(v-H/2)/state.scale);
       const commands={
         locate:()=>{if(item)return pick(item);following=state.auto=false;state.x=x;state.z=z;draw()},
-        crown:areas.canOpen(x,z)&&(()=>areas.open(...project(x+.5,z+.5))),
+        crown:areas.canOpen(x,z)&&(()=>openArea(...project(x+.5,z+.5))),
         mark:!state.era&&!item?.local&&(()=>mark(x,z)),
         rename:item?.local&&(()=>{pick(item);name.focus();name.select()}),
         remove:item?.local&&(()=>removeMark(item))
@@ -464,7 +458,13 @@ class ExplorerMap extends HTMLElement{
     let origin,dragged,touch;
     view.addEventListener('click',e=>{
       if(e.target.closest('.map-menu'))return;
-      if(!dragged&&!e.target.closest('button,.player-profile'))areas.open(...point(e));
+      const pin=e.target.closest('.map-pin');
+      if((!dragged||!e.detail&&pin)&&(pin||!e.target.closest('button,.player-profile'))){
+        const [u,v]=point(e),p=pin&&places.find(p=>p.pin===pin);
+        const x=p?.x??Math.floor(state.x+(u-W/2)/state.scale),z=p?.z??Math.floor(state.z+(v-H/2)/state.scale);
+        if(tools.act(x,z,p)){e.preventDefault();e.stopPropagation();return}
+        if(!pin)openArea(u,v);
+      }
       if(dragged&&e.detail&&e.target.closest('.map-pin')){e.stopPropagation();e.preventDefault()}
     },true);
     view.onpointerdown=e=>{
@@ -479,7 +479,7 @@ class ExplorerMap extends HTMLElement{
     view.onpointermove=e=>{
       if(menu.visible())return;
       if(!pointers.has(e.pointerId)){
-        if(!pointers.size&&e.pointerType!=='touch'&&!e.target.closest('.tools,.place-photo'))areas.show(...point(e));
+        if(!pointers.size&&!['inspect','route'].includes(tools.active)&&e.pointerType!=='touch'&&!e.target.closest('.tools,.place-photo'))areas.show(...point(e));
         else areas.hide();
         return;
       }
@@ -498,11 +498,12 @@ class ExplorerMap extends HTMLElement{
       menu.close();e.preventDefault();zoom(Math.exp(-clamp(e.deltaY*(e.deltaMode?15:1),-220,220)*.003),...point(e));
     },{passive:false});
     view.ondblclick=e=>{
-      if(touch&&state.layer===surface&&areas.available)return;
+      if(['route','inspect'].includes(tools.active)||touch&&state.layer===surface&&areas.available)return;
       if(!e.target.closest('button'))zoom(2,...point(e));
     };
     this.onkeydown=e=>{
       if(e.defaultPrevented)return;
+      if(e.key==='Escape'&&tools.active){tools.show('');e.preventDefault();return}
       if(e.key==='Escape'&&(areas.back()||areas.close()))return;
       if(e.key==='Escape'&&!q('.territory').hidden){areas.hide();return}
       if(e.key==='Escape'&&(chosen?.local||chosen?.group==='Players'||!q('.place-photo').hidden)){select(null);view.focus();draw();return}
@@ -511,14 +512,14 @@ class ExplorerMap extends HTMLElement{
       const dirs={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
       const d=dirs[e.key];
       if(d){following=false;state.auto=false;state.x+=d[0]*60/state.scale;state.z+=d[1]*60/state.scale;draw()}
-      else if(e.key==='Enter')areas.open(W/2,H/2);
+      else if(e.key==='Enter'){if(!tools.act(Math.floor(state.x),Math.floor(state.z)))openArea(W/2,H/2)}
       else if(e.key==='Home')home();
       else if(e.key==='+'||e.key==='=')zoom(1.6);
       else if(e.key==='-')zoom(1/1.6);
       else return;
       e.preventDefault();
     };
-    this.camera=()=>({...state,selection:chosen&&[chosen.x,chosen.z,chosen.label,chosen.group]});
+    this.camera=()=>({...state,tool:tools.active,inspected:plan.location(),selection:chosen&&[chosen.x,chosen.z,chosen.label,chosen.group]});
     // The public marker is a navigation aid only. Account verification happens in the Worker.
     this.findPlayer=name=>{
       const player=destinations.find(p=>p.group==='Players'&&p.label===name);
@@ -533,6 +534,10 @@ class ExplorerMap extends HTMLElement{
       if(picker.value!==state.layer) loadLayer(state.layer);else updateFilters();
       time.restore();
       if(state.wide)toggle(true);
+      if(value.tool){
+        tools.show(value.tool,false);
+        if(value.tool==='inspect'&&value.inspected)plan.inspect(value.inspected);
+      }
       const saved=value.selection;
       // Follow a selected player across reports only while the view is still centred on them.
       if(saved?.[3]==='Players'&&state.x===saved[0]&&state.z===saved[1]&&!state.era){
@@ -555,6 +560,7 @@ class ExplorerMap extends HTMLElement{
       });
       if(index>=0&&trade.runs.some(([id])=>id===index)){
         loadLayer(trade.markets[trade.routes[index].a].layer);
+        if(state.off.includes('Trade')){tools.reveal('Trade');updateFilters()}
         const route=q('.trade-bar select');
         route.value=String(index);route.onchange();
       }

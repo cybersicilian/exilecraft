@@ -61,7 +61,7 @@ export const playerStyle=`
 .player-list button{flex:none;font-size:12px;gap:6px;border:1px solid #497678;padding:3px 8px;background:#152c2c}
 .player-list button span{display:grid;text-align:left;line-height:1.35}
 .player-list button small{font-size:11px;color:var(--dim)}
-.player-list b,.player-list svg,.overlays button[data-filter=Players][aria-pressed=true]:not(.empty){color:#83f5de}
+.player-list b,.player-list svg{color:#83f5de}
 .player-list button[aria-current=location]{border-color:#83f5de}
 .player-list small{font-size:12px}
 .map-pin[data-overlay=Players]{z-index:3}

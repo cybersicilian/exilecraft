@@ -153,6 +153,9 @@ def check(path):
         html=anon.get(site+'/world').text
         assert 'data-layer="minecraft:the_nether"' in html and 'Region · Nether' in html
         assert 'aria-label="Map Layers"' in html and 'value="exile_wilderness:core"' in html
+        assert 'aria-label="Map Tools"' in html and 'aria-label="World Dimension"' in html
+        for tool in ('layers','inspect','route'):
+            assert f'data-tool="{tool}"' in html
         profile=dict(character='Salt Wind',species='Human',role='Cook',level=8)
         traveller=dict(name='Avery_7',layer=dim,x=-29,z=12,saved=int(time.time()),profile=profile,skin='c'*64)
         def locate(players):

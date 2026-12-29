@@ -138,9 +138,6 @@ export const tradeStyle=`
  .trade-bar select{max-width:none;font-size:12px;padding-inline:4px}
  .trade-bar:has(select:last-of-type:not([hidden])) .freight-state{display:none}
  .viewport:has(.wagons:not([hidden]) button:not([hidden])) .map-pin:not(:hover,:focus-visible,.active) span{display:none}
- .overlays{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
- .overlays button{flex-direction:row;min-height:30px}
- .overlays button svg{display:block}
 }
 @media(max-width:830px){
  explorer-map:not(.expanded) .chart:has(.trade-bar:not([hidden])){height:clamp(450px,58svh,560px)}
@@ -174,7 +171,7 @@ function cartPose({along,xy},t,forward){
 function mapTrade(q,data,state,project,fit,draw,view){
   const bar=q('.trade-bar'),select=bar.querySelector('select'),loads=bar.querySelector('select:last-of-type');
   const status=bar.querySelector('.freight-state'),holder=q('.wagons');
-  if(!data)return {update:()=>0,paint(){},dispose(){}};
+  if(!data)return {update:()=>0,count:()=>0,bounds:()=>[],paint(){},dispose(){}};
   const {markets,routes,survey}=data;
   const key=i=>{
     const {a,b}=routes[i],m=markets[a],n=markets[b];
@@ -353,7 +350,7 @@ function mapTrade(q,data,state,project,fit,draw,view){
     ctx.lineJoin='round';ctx.lineCap='round';
     for(const {path,route,r} of active){
       const unit=1/state.scale,chosen=select.value===String(route);
-      ctx.globalAlpha=select.value===''||chosen?1:.5;
+      ctx.globalAlpha=(state.opacity?.Trade??1)*(select.value===''||chosen?1:.5);
       ctx.setLineDash([]);ctx.strokeStyle='#1c1714';ctx.lineWidth=(chosen?7:5)*unit;ctx.stroke(path);
       ctx.strokeStyle=chosen?'#ffffff':r.sea||r.kind==='river'?'#75e5ff':'#ffbd5c';
       if(r.kind==='trail'||r.sea)ctx.setLineDash([5*unit,5*unit]);
@@ -362,6 +359,15 @@ function mapTrade(q,data,state,project,fit,draw,view){
     ctx.restore();move();
   }
   timer=setTimeout(poll,0);
-  return {update,paint,dispose(){disposed=true;clearTimeout(timer);clearTimeout(expires);cancelAnimationFrame(anim)}};
+  function bounds(){
+    return active.map(({xy})=>{
+      let x=Infinity,z=Infinity,r=-Infinity,b=-Infinity;
+      for(let i=0;i<xy.length;i+=2){
+        x=Math.min(x,xy[i]);z=Math.min(z,xy[i+1]);r=Math.max(r,xy[i]);b=Math.max(b,xy[i+1]);
+      }
+      return [x,z,r,b];
+    });
+  }
+  return {update,paint,bounds,count:()=>new Set(active.map(r=>r.route)).size,dispose(){disposed=true;clearTimeout(timer);clearTimeout(expires);cancelAnimationFrame(anim)}};
 }
 `;
