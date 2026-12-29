@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-29 · Ledger #3793** · Pinned goal HUD. Playtest pending.
+
 **2026-12-29 · [Economic Observatory](libs/exile-sim/observatory/README.md)** · Pair module, viewer and game for [#3798](https://github.com/cybersicilian/exilecraft/issues/3798). Check native and served replay against the same export.
 
 **2026-12-29 · [Mechanics Audit #1821](https://github.com/cybersicilian/exilecraft/issues/1821)** · [Review](tools/skills/mechanics_review.tsv) covers 1,617 perks and 356 feats. 62 changed, 14 partial. Continue #3461 and #3749 with `python3 tools/skills/check_mechanics.py --open`. Pair Core, Compat and Monster Expansion for #3798. Run hand_work and perk_verbs before acceptance.
@@ -91,8 +93,6 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 **2026-12-29 · [Open Progression #3818](https://github.com/cybersicilian/exilecraft/issues/3818)** · Acts 0–10 check working solutions. Survival pending (#3809, #3811).
 
 **2026-12-29 · [Minecraft Website Sign-In](server/README.md#minecraft-website-sign-in) · [#3814](https://github.com/cybersicilian/exilecraft/issues/3814)** · Pause → Website opens the Almanac signed in. `/website` keeps manual confirmation. Java 21, simulated button, HTTPS Worker and Chrome passed. Disabled pending #3798 paired activation.
-
-**2026-12-29 · Ledger #3793** · Goal buttons. Playtest pending.
 
 **2026-12-29 · [Economy Explorer](server/README.md#trade-routes-and-caravans) · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · World Almanac wagons show route arrows and fractional trade units for [#3737](https://github.com/cybersicilian/exilecraft/issues/3737). The menu distinguishes whole items. Rust tests cover 8.5 units through delivery with one whole-bead payment. Local browser and Worker checks passed. Pair Worker, exporter (world_economy.py + world_traffic.py), Commons and Live Map. Check gem prices, visible routes, cart motion, cargo and arrival after dawn.
 
@@ -210,7 +210,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 - Human, S, #3790 — Check steading and hub furnishings, resident sleep, theft, both shelter crafts, claim and independent fitted versions.
 
-- Human, S, #3793 — Test goal buttons and HUD.
+- Human, S, #3793 — Test routed and direct pins beside quest and recipe slips.
 
 - Human, S, #3792 — Check the dial during treatment, early release and Splint Self in the next paired build.
 
@@ -517,8 +517,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-29 10:48 MST** · codex-mcp-client · `h-cd54a2` — #3798 Mob skins 9a958d8fa8, 28 sheets and 25 tests passed. **Next:** Check mob lighting in .9.
 - **2026-12-29 10:43 MST** · codex-mcp-client · `h-f77065` — #3461 Field gear, summons, sentries, artillery, Performance and collectors. **Next:** #1821 Playtest in combined .9.
 - **2026-12-29 10:41 MST** · codex-mcp-client · `h-4e6c55` — #3816 Corner Posts 570e955f19. **Next:** Check all four posts under a low roof in #3798.
-- **2026-12-29 10:37 MST** · codex-mcp-client · `h-b40293` — #3814 One-click Website sign-in. **Next:** At #3798 follow server/README.md Paired Activation.
-- **2026-12-29 10:36 MST** · codex-mcp-client · `h-043012` — #3709 Neighbor layout measured, private draft uncompiled after queue timeout. **Next:** Run work/neighbours/evidence.zip replay.sh when capacity permits.
 <!-- /composite:deltas -->
 
 ## Updating this document

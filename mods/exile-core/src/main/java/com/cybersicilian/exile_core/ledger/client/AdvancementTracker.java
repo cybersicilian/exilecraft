@@ -1,6 +1,9 @@
 package com.cybersicilian.exile_core.ledger.client;
 
-import static com.cybersicilian.exile_core.ledger.client.LedgerCtx.tr;
+import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.BRASS_DARK;
+import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.INK;
+import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.PAPER;
+import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.RED_INK;
 
 import java.util.List;
 import net.minecraft.client.Minecraft;
@@ -77,24 +80,46 @@ final class AdvancementTracker {
         int w = Math.min(196, g.guiWidth() / 2 - 8), x = g.guiWidth() - w - 5;
         int y = Math.max(64, com.cybersicilian.exile_core.ask.client.QuestTracker.bottom() + 4);
         if (w < 100) return;
-        var lines = mc.font.split(action(next), w - 14);
-        int rows = Math.min(3, lines.size()), h = 39 + rows * 10;
+        boolean routed = path.size() > 1;
+        int textWidth = w - 41;
+        var lines = mc.font.split(action(next), textWidth);
+        int rows = Math.min(3, lines.size());
+        int actionY = routed ? 40 : 29;
+        int h = Math.max(45, actionY + rows * 11 + 5);
         if (y + h > g.guiHeight() - 42) { x = 5; y = 64; }
         else bottom = y + h;
         LedgerInk.slip(g, x, y, w, h, true);
-        int right = x + w - 7;
-        String count = goal.done() + "/" + goal.total() + (QUEUE.size() > 1 ? " +" + (QUEUE.size() - 1) : "");
-        g.drawString(mc.font, fit(mc.font, guide.title(goal.id()).getString(), w - 20 - mc.font.width(count)),
-                x + 7, y + 6, LedgerScreen.RED_INK, false);
-        LedgerInk.right(g, mc.font, count, right, y + 6, LedgerScreen.BRASS_DARK);
-        LedgerInk.bar(g, x + 7, y + 16, w - 14, 4, goal.done() / (float) Math.max(1, goal.total()), LedgerScreen.RED_INK);
+
+        // The seal belongs to the step the player can act on, even for a distant goal.
         var display = guide.node(next.id()).holder().value().display().orElseThrow();
-        LedgerInk.smallItem(g, display.getIcon(), x + 7, y + 24);
-        String progress = path.size() > 1 ? next.done() + "/" + next.total() : "";
-        String title = path.size() > 1 ? display.getTitle().getString() : tr("advancements.todo").getString();
-        g.drawString(mc.font, fit(mc.font, title, w - 31 - mc.font.width(progress)),
-                x + 19, y + 24, LedgerScreen.INK, false);
-        LedgerInk.right(g, mc.font, progress, right, y + 24, LedgerScreen.BRASS_DARK);
-        for (int i = 0; i < rows; i++) g.drawString(mc.font, lines.get(i), x + 7, y + 35 + i * 10, LedgerScreen.INK, false);
+        g.blitSprite(LedgerScreen.sprite("ribbon"), x + 13, y + 15, 9, 26);
+        AdvancementChart.seal(g, x + 17, y + 17, false);
+        g.renderItem(display.getIcon(), x + 9, y + 9);
+
+        Font font = mc.font;
+        int left = x + 34, right = left + textWidth;
+        int titleWidth = textWidth;
+        if (QUEUE.size() > 1) {
+            String queued = "+" + (QUEUE.size() - 1);
+            int tab = right - font.width(queued) - 4;
+            g.fill(tab, y + 4, right, y + 15, RED_INK);
+            LedgerInk.right(g, font, queued, right - 2, y + 6, PAPER);
+            titleWidth = tab - left - 4;
+        }
+        String title = fit(font, guide.title(goal.id()).getString(), titleWidth);
+        g.drawString(font, title, left, y + 6, RED_INK, false);
+        String count = goal.done() + "/" + goal.total();
+        int track = textWidth - font.width(count) - 5;
+        LedgerInk.bar(g, left, y + 18, track, 5, goal.done() / (float) Math.max(1, goal.total()), RED_INK);
+        LedgerInk.right(g, font, count, right, y + 17, BRASS_DARK);
+
+        if (routed) {
+            String progress = next.done() + "/" + next.total();
+            String step = fit(font, display.getTitle().getString(), textWidth - font.width(progress) - 5);
+            g.drawString(font, step, left, y + 29, INK, false);
+            LedgerInk.right(g, font, progress, right, y + 29, BRASS_DARK);
+        }
+        LedgerInk.ruled(g, left - 4, y + actionY, textWidth + 4, rows, 11, 4);
+        for (int i = 0; i < rows; i++) g.drawString(font, lines.get(i), left, y + actionY + i * 11, INK, false);
     }
 }
