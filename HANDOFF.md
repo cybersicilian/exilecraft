@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 11:32 MST, by codex-mcp-client: #3823 House of Boul. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 11:39 MST, by codex-mcp-client: Desktop Changelog #3706 groups notes by topic and highlights player actions. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -142,7 +142,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [Nightly .9 integration](https://github.com/cybersicilian/exilecraft/issues/3798)** · Reconciled wheel carry, first-week perks and Starheath, profile and feud regressions. 15 tale tests and paired profile fixtures passed. Use night9/check.py and check_reviews.py at cut. Recheck active changes, overlays and paired game tests.
 
-**2026-12-29 · [Player changelogs](launcher/delivery/README.md#player-changelog-style) · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Use the .9 draft in launcher/changes.json and current operator kit including release_notes.py. Review the final build and save guidance before publishing. Date and pin the released entry for offline history. No Worker deploy required.
+**2026-12-29 · [Player changelogs](launcher/delivery/README.md#player-changelog-style) · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Use the .9 draft in launcher/changes.json and current operator kit including release_notes.py. Review the final build and save guidance before publishing. Date and pin the released entry for offline history. No Worker deploy required. The desktop [Changelog](launcher/README.md#launcher-updates-and-changelog) groups notes and highlights player actions in the next signed launcher [#3706](https://github.com/cybersicilian/exilecraft/issues/3706). Build 106 still ends at .7.
 
 **2026-12-29 · Work previews [#3808](https://github.com/cybersicilian/exilecraft/issues/3808)** · Knapping, carving and anvil names moved to the Jade panel to keep cells clear. Eight mock checks passed. No build or client run.
 
@@ -514,6 +514,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-29 10:48 MST** · codex-mcp-client · `h-cd54a2` — #3798 Mob skins 9a958d8fa8, 28 sheets and 25 tests passed. **Next:** Check mob lighting in .9.
 - **2026-12-29 10:43 MST** · codex-mcp-client · `h-f77065` — #3461 Field gear, summons, sentries, artillery, Performance and collectors. **Next:** #1821 Playtest in combined .9.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-29 11:39 MST** · codex-mcp-client · `h-eeb77b` — Desktop Changelog #3706 groups notes by topic and highlights player actions. **Next:** Include in the next authorized signed launcher update.
 - **2026-12-29 11:32 MST** · codex-mcp-client · `h-a0c867` — #3823 House of Boul. **Next:** Combined arch, town and council playtest. **Issues:** opened #3823.
 - **2026-12-29 10:41 MST** · codex-mcp-client · `h-4e6c55` — #3816 Corner Posts 570e955f19. **Next:** Check all four posts under a low roof in #3798.
 - **2026-12-29 10:37 MST** · codex-mcp-client · `h-b40293` — #3814 One-click Website sign-in. **Next:** At #3798 follow server/README.md Paired Activation.

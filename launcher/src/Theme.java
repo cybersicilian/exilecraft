@@ -147,6 +147,37 @@ final class Theme {
         b.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         return b;
     }
+
+    static void styleScrollBar(JScrollPane scroll,int step) {
+        scroll.getVerticalScrollBar().setUnitIncrement(step);
+        scroll.getVerticalScrollBar().setUI(new BasicScrollBarUI() {
+            protected void configureScrollBarColors() { thumbColor=DIM; trackColor=PANEL; }
+            protected JButton createDecreaseButton(int orientation) { return spacer(); }
+            protected JButton createIncreaseButton(int orientation) { return spacer(); }
+            private JButton spacer() { var b=new JButton(); b.setPreferredSize(new Dimension()); return b; }
+        });
+    }
+
+    static JToggleButton choiceButton(String text) {
+        var toggle=new JToggleButton(text) {
+            protected void paintComponent(Graphics g) {
+                g.setColor(!isEnabled()?PANEL:isSelected()?GOLD:BUTTON);
+                g.fillRoundRect(0,0,getWidth(),getHeight(),7,7);
+                g.setColor(!isEnabled()?QUIET:isSelected()?INK:TEXT);
+                if(isSelected()) g.fillOval(5,getHeight()/2-2,5,5);
+                if(hasFocus()) g.drawRect(3,3,getWidth()-7,getHeight()-7);
+                var fm=g.getFontMetrics();
+                g.drawString(getText(),(getWidth()-fm.stringWidth(getText()))/2+3,
+                        (getHeight()+fm.getAscent()-fm.getDescent())/2);
+            }
+        };
+        toggle.setPreferredSize(new Dimension(92,30));
+        toggle.setBorderPainted(false);
+        toggle.setOpaque(false);
+        toggle.setFont(SMALL);
+        return toggle;
+    }
+
     static JButton symbol(String glyph, String name) {
         JButton b=button(glyph,false);
         b.setPreferredSize(new Dimension(36,36));

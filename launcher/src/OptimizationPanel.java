@@ -69,13 +69,7 @@ final class OptimizationPanel extends JPanel {
         }
         c.weighty=1; rows.add(Box.createGlue(),c);
         JScrollPane scroll=new JScrollPane(rows);
-        scroll.getVerticalScrollBar().setUnitIncrement(48);
-        scroll.getVerticalScrollBar().setUI(new javax.swing.plaf.basic.BasicScrollBarUI() {
-            protected void configureScrollBarColors() { thumbColor=DIM; trackColor=PANEL; }
-            protected JButton createDecreaseButton(int orientation) { return spacer(); }
-            protected JButton createIncreaseButton(int orientation) { return spacer(); }
-            private JButton spacer() { var b=new JButton(); b.setPreferredSize(new Dimension()); return b; }
-        });
+        styleScrollBar(scroll,48);
         scroll.setBorder(BorderFactory.createLineBorder(DIM));
         scroll.getViewport().setBackground(SLOT);
         scroll.setPreferredSize(new Dimension(Math.max(725,rows.getPreferredSize().width+28),420));
@@ -101,26 +95,11 @@ final class OptimizationPanel extends JPanel {
         var buttons=new ButtonGroup();
         var choices=new EnumMap<Choice,JToggleButton>(Choice.class);
         for(Choice choice:Choice.values()) {
-            var toggle=new JToggleButton(switch(choice) {
+            var toggle=choiceButton(switch(choice) {
                 case AUTO -> options.automatic(option,mode,machine)?"Auto · On":"Auto · Off";
                 case ON -> "On";
                 case OFF -> "Off";
-            }) {
-                protected void paintComponent(Graphics g) {
-                    g.setColor(!isEnabled()?PANEL:isSelected()?GOLD:BUTTON);
-                    g.fillRoundRect(0,0,getWidth(),getHeight(),7,7);
-                    g.setColor(!isEnabled()?QUIET:isSelected()?INK:TEXT);
-                    if(isSelected()) g.fillOval(5,getHeight()/2-2,5,5);
-                    if(hasFocus()) g.drawRect(3,3,getWidth()-7,getHeight()-7);
-                    var fm=g.getFontMetrics();
-                    g.drawString(getText(),(getWidth()-fm.stringWidth(getText()))/2+3,
-                            (getHeight()+fm.getAscent()-fm.getDescent())/2);
-                }
-            };
-            toggle.setPreferredSize(new Dimension(92,30));
-            toggle.setBorderPainted(false);
-            toggle.setOpaque(false);
-            toggle.setFont(SMALL);
+            });
             toggle.setToolTipText(option.hint);
             toggle.getAccessibleContext().setAccessibleName(option.title+" · "+toggle.getText());
             toggle.addActionListener(e->save(options.with(option,choice)));

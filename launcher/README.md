@@ -14,7 +14,7 @@ See the [Cloudflare operator guide](delivery/README.md) for publishing and rotat
 
 ## Launcher updates and changelog
 
-Anyone still using the earlier preview needs the new app once. Open the same app each time. The top bar shows the launcher version. **Modpack** shows the version available on the selected channel. **Instance** shows the installed version. **Changelog** shows the launcher version, update status and release history even when offline. The circular arrow checks the selected modpack channel. Install and Update still create separate game instances.
+Anyone still using the earlier preview needs the new app once. Open the same app each time. The top bar shows the launcher version. **Modpack** shows the version available on the selected channel. **Instance** shows the installed version. **Changelog** shows the launcher version, update status and release history even when offline. Choose **All**, **Modpack** or **Launcher** to filter releases. Check **Before you play** for save and setup instructions above each release’s topics. Scroll to **Earlier Releases** for older versions. The circular arrow checks the selected modpack channel. Install and Update still create separate game instances.
 
 At startup the distributed launcher checks for a newer signed build. It verifies both the ZIP and the JAR, stages the JAR under `~/.exilecraft/launcher`, then starts it without overwriting the original download. A verified cached version remains available offline. If the cache fails verification the launcher uses a previous copy or the original. This only updates the launcher JAR. Replacing a Java runtime, changing system start scripts or rotating group access may require a new download. Game licensing and installation are separate.
 
