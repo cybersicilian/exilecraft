@@ -1,0 +1,45 @@
+{
+  "parent": "exile_core:landfall/bandage",
+  "display": {
+    "icon": {
+      "id": "exile_core:splint"
+    },
+    "title": {
+      "translate": "exile_core.adv.landfall.make_splint"
+    },
+    "description": {
+      "translate": "exile_core.adv.landfall.make_splint.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "craft",
+        "match": "exile_core:splint",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/bandage"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

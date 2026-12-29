@@ -212,7 +212,8 @@ public final class ExileBody {
     /** Treats the part that most needs it (a bandage or splint used on yourself or a friend). */
     public static Optional<BodyPart> treatNeediest(ServerPlayer target, Treatment treatment) {
         BodyHealth body = backend.read(target);
-        if (body == null) return Optional.empty();
+        // A rejected treatment must not consume the item or award a treatment advancement.
+        if (body == null || unmendable(target)) return Optional.empty();
         Optional<BodyPart> part = Treatments.target(treatment, body, data(target).wounds);
         part.ifPresent(p -> treat(target, treatment, p, 0));
         return part;

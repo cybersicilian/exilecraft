@@ -716,6 +716,10 @@
   "exile_core:landfall/awake": [
     "minecraft:flint"
   ],
+  "exile_core:landfall/bandage": [
+    "exile_core:bandage",
+    "exile_core:splint"
+  ],
   "exile_core:landfall/bank_box": [
     "exile_core:box_trap",
     "exile_core:netted_critter"
@@ -746,6 +750,10 @@
   ],
   "exile_core:landfall/barrow": [
     "exile_core:wheelbarrow"
+  ],
+  "exile_core:landfall/basic_medicine": [
+    "exile_core:bandage",
+    "exile_core:splint"
   ],
   "exile_core:landfall/bellows": [
     "exile_core:bellows"
@@ -799,6 +807,10 @@
   ],
   "exile_core:landfall/field_lambs": [
     "minecraft:egg"
+  ],
+  "exile_core:landfall/field_medic": [
+    "exile_core:bandage",
+    "exile_core:splint"
   ],
   "exile_core:landfall/field_rows": [
     "minecraft:wheat",
@@ -859,6 +871,9 @@
   ],
   "exile_core:landfall/lore": [
     "exile_core:lore_book"
+  ],
+  "exile_core:landfall/make_splint": [
+    "exile_core:splint"
   ],
   "exile_core:landfall/mattock": [
     "tconstruct:mattock"

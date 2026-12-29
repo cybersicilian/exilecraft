@@ -107,18 +107,80 @@
         }
       ]
     },
+    "basic_medicine": {
+      "pillar": "survive",
+      "parent": "awake",
+      "required": false,
+      "icon": "exile_core:dried_herbs",
+      "title": "Basic Medicine",
+      "description": "Look for bandages in the barrels by the pod. At a crafting stump, combine 2 paper and 1 string for 2 bandages, or 2 sticks and 1 string for a splint. Legs need splints.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_core:bandage|exile_core:splint",
+          "say": "Carry a bandage or a splint"
+        }
+      ]
+    },
     "bandage": {
       "pillar": "survive",
-      "parent": "first_night",
+      "parent": "basic_medicine",
       "required": false,
       "icon": "exile_core:bandage",
       "title": "Patched Up",
-      "description": "Hold Use for two seconds with a Bandage or Splint to treat an injured limb. Find bandages in the barrels or craft a splint with two sticks and string. Treating a friend counts.",
+      "description": "Hold Use for 2 seconds to treat your worst eligible injury. Bandages cover the head, torso and arms. Splints support arms and legs. Aim at a hurt friend to treat them instead.",
+      "recipe_items": [
+        "exile_core:bandage",
+        "exile_core:splint"
+      ],
       "criteria": [
         {
           "kind": "hint",
           "trigger": "exile_core:limb_treated",
-          "say": "Dress a hurt limb"
+          "say": "Apply a bandage or splint"
+        }
+      ]
+    },
+    "make_splint": {
+      "pillar": "survive",
+      "parent": "bandage",
+      "required": false,
+      "icon": "exile_core:splint",
+      "title": "Make a Splint",
+      "description": "Bind 2 sticks with 1 string in any order on the crafting stump. A splint sets one arm or leg. If both legs are at 0%, make two and hold Use once for each leg.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "craft",
+          "match": "exile_core:splint",
+          "say": "Craft a splint"
+        }
+      ]
+    },
+    "field_medic": {
+      "pillar": "survive",
+      "parent": "make_splint",
+      "required": false,
+      "icon": "exile_core:flask",
+      "title": "Field Medic",
+      "frame": "goal",
+      "description": "Use both treatments on yourself or friends. Splints go to broken limbs first. After 30 seconds without damage, the head and legs slowly heal. A leg at 0% needs a splint before it can mend on its own.",
+      "recipe_items": [
+        "exile_core:bandage",
+        "exile_core:splint"
+      ],
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:limb_treated",
+          "match": "exile_core:bandage",
+          "say": "Apply a bandage"
+        },
+        {
+          "kind": "hint",
+          "trigger": "exile_core:limb_treated",
+          "match": "exile_core:splint",
+          "say": "Apply a splint"
         }
       ]
     },

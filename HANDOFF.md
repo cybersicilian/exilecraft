@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 22:32 MST, by codex-mcp-client: #3788 Stockpiles hold a quarter stack per oak crate. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 22:43 MST, by codex-mcp-client: #3791 Landfall now teaches medicine in order from Awake. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-28 · [Landfall medicine](https://github.com/cybersicilian/exilecraft/issues/3791)** · Awake → Basic Medicine → Patched Up → Make a Splint → Field Medic. Body tips show eligible care. Both Java files compiled separately, 36 advancement and 17 body tests passed. In-game check pending.
+
 **2026-12-28 · [Stockpile crates](https://github.com/cybersicilian/exilecraft/issues/3788)** · One quarter stack per square, minimum one. Both ends need take v2. Targeted javac and 10 rules tests passed.
 
 **2026-12-28 · Inventory [#3787](https://github.com/cybersicilian/exilecraft/issues/3787)** · Exile Core predicts chest bead removal and batches hand-grid updates. Targeted javac and isolated comparisons passed. Paired play pending.
@@ -103,6 +105,8 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 [Earlier checks, Landfall, Fathom pressure and December 20–27 archives](docs/handoff/earlier-checks-and-decisions-2026-12-28.md#earlier-checks).
 
 ## Triage
+
+- Human, S, #3791 — Check the medicine sequence, two broken legs and treatment tips on the next combined build.
 
 - Human, S, #3788 — Check crate rendering and retrieval after reload in Survival.
 
@@ -217,6 +221,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3791](https://github.com/cybersicilian/exilecraft/issues/3791) — Verify Landfall first aid in play, including early actions, existing saves and Revenari.
 
 - [#3788](https://github.com/cybersicilian/exilecraft/issues/3788) · Run StockpileGameTest and verify mixed piles in the combined client.
 
@@ -367,6 +373,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md) · [17:06–18:01 MST](docs/handoff/deltas-2026-12-28-evening.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-28 22:43 MST** · codex-mcp-client · `main` at `22f3b90`, no commits · `h-73b5b0` — #3791 Landfall now teaches medicine in order from Awake. Body hover shows care. Rejected Revenari treatment no longer consumes medicine. Passed targeted javac, 36 advancement tests, Acts 0–10 walk, 17 body tests and two-leg recovery probe. **Next:** Verify on next combined build per #3791. Only medicine steps refreshed in stages to retain unrelated existing differences. **Decided:** Keep the optional chain independent of nightfall. Retain Patched Up and count earlier uses of each treatment. **Issues:** opened #3791.
 - **2026-12-28 22:32 MST** · codex-mcp-client · `main` `0d7cfc1`→`9d07429` (5 commits) · `h-47d6d9` — #3788 Stockpiles hold a quarter stack per oak crate. Targeted javac and 10 rules tests passed. **Next:** Run StockpileGameTest and check crate visuals and variant retrieval on matching builds. **Decided:** Use the live stack limit, minimum one. Retain components and existing block saves. Automatic item transfers try containers first. **Issues:** opened #3788.
 - **2026-12-28 22:32 MST** · codex-mcp-client · `main` `0d7cfc1`→`9d07429` (5 commits) · `h-ce6767` — #3787 Inventory moves and crafting. Chest bead pickups predict the source clear. Hand crafting batches splits and takes. Targeted javac and isolated checks passed. **Next:** Run hand_work and paired chest, backpack and crafting checks in #3787. **Decided:** Preserve server credit, slot correction, recipe ranking and work times. The original client saw ten clicks with a median 141 ms to updates and two full resyncs. No build or deploy. **Issues:** opened #3787.
 - **2026-12-28 22:27 MST** · codex-mcp-client · `main` `85543b1`→`e27d079` (7 commits) · `h-7592ab` — #3709 Opt-in model index shares variant offsets, saving 12.58 MiB over .8 trial on census and 1.83 MiB on Light keys. **Next:** Check both events, item overrides, first draw, reload CPU, process footprint and frame times on approved matched runs. **Decided:** Keep disabled. Generated keys took longer to insert than the prior trial. Event storage cannot be credited to gameplay.

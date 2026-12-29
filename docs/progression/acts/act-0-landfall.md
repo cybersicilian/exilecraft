@@ -20,7 +20,7 @@ shafts.
 
 | Beat | Job | Target time | Required | Optional |
 | --- | --- | --- | --- | --- |
-| 1. Waking | out of the pod, bare hands | first 10 minutes | awake, hands, first_night | grave, first_kill, bandage |
+| 1. Waking | out of the pod, bare hands | first 10 minutes | awake, hands, first_night | grave, first_kill, basic_medicine, bandage, make_splint, field_medic |
 | 2. Hand tools | an edge, a station cut with it, cordage, a hafted knife, a bound tool | first hour | edge, stump, twist, hafted, bound | spear |
 | 3. Camp | fire, food, storage, the inlaid stump, a roof, a field, a glider | first day and night | fire, keep, inlay, hunt, table, roof, sown, petals, dry, glide | furnished |
 | 4. Kiln and casting | charcoal heat, fired clay, poured copper | days 2 to 3 | charcoal, clay, copper | bellows, shingles, salt, chemist, mortar, ride, dressed |
@@ -39,10 +39,10 @@ all of them. On the Ledger's Advancements page (key L) the columns read left to 
 | Column | Nodes (optional in italics) |
 | --- | --- |
 | 1 | awake |
-| 2 | hands, first_night, *grave*, *camp* |
+| 2 | hands, first_night, *basic_medicine*, *grave*, *camp* |
 | 3 | edge (head: Hand tools), *first_kill*, *bandage*, *lore*, *hum* |
-| 4 | stump |
-| 5 | twist, hafted, bound, *spear* |
+| 4 | stump, *make_splint* |
+| 5 | twist, hafted, bound, *spear*, *field_medic* |
 | 6 | fire (head: Camp) |
 | 7 | keep, inlay, roof, hunt, table, sown, petals, *furnished* |
 | 8 | charcoal (head: Kiln and casting), dry |
@@ -79,7 +79,10 @@ flowchart LR
   flour_or_windmill ==> act1([Act 1 opens])
 
   first_night -.-> first_kill[It stopped moving]:::side
-  first_night -.-> bandage[Patched up]:::side
+  awake -.-> basic_medicine[Basic Medicine]:::side
+  basic_medicine -.-> bandage[Patched Up]:::side
+  bandage -.-> make_splint[Make a Splint]:::side
+  make_splint -.-> field_medic[Field Medic]:::side
   awake -.-> grave[Back for my things]:::side
   awake -.-> camp[A cold camp]:::side
   awake -.-> ruins[Someone was here first]:::side
@@ -168,7 +171,10 @@ Every node also waits on its parent (the sequence); "after" lists the rest it wa
 | copper | charcoal | clay | goal | yes | copper ore, a crucible, a mould, a cast copper ingot |
 | **turning** | copper | clay, glide | **challenge** | yes | andesite alloy; place a water wheel; place a millstone |
 | first_kill | first_night | | task | no | kill a zombie, husk, skeleton, stray, spider or creeper |
-| bandage | first_night | | task | no | treat a hurt limb |
+| basic_medicine | awake | | task | no | carry a bandage or splint |
+| bandage | basic_medicine | | task | no | apply either treatment to yourself or another player |
+| make_splint | bandage | | task | no | craft a splint from 2 sticks and 1 string |
+| field_medic | make_splint | | goal | no | successfully apply each treatment at least once, including earlier uses |
 | grave | awake | | task, hidden | no | recover your grave |
 | camp | awake | | task, hidden | no | stand in a cold camp |
 | lore | camp | | task, hidden | no | hold an Old Book |
