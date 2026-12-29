@@ -9,7 +9,11 @@ import com.cybersicilian.exile_core.event.SkillActs;
 import com.cybersicilian.exile_core.net.ToClient;
 import com.cybersicilian.exile_core.progress.ProgressTabs;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Map;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.Level;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
@@ -143,33 +147,51 @@ final class FellowEvents {
 
     // ---- Where members are -----------------------------------------------------------------------------------------
 
+    /** Lives for one broadcast only. Visibility and health permissions stay per viewer. */
+    private record Broadcast(List<ServerPlayer> awake, Map<ResourceKey<Level>, List<CompanyNet.Mark>> signals) {
+        static Broadcast gather(MinecraftServer server, Company party, Map<UUID, List<ReagentBrews.Flare>> flares) {
+            var awake = Fellows.awake(server, party);
+            if (flares.isEmpty()) return new Broadcast(awake, Map.of());
+            Map<ResourceKey<Level>, List<CompanyNet.Mark>> signals = new HashMap<>();
+            for (ServerPlayer member : awake) {
+                var owned = flares.get(member.getUUID());
+                if (owned == null) continue;
+                String name = CompanyNet.Mark.FLARE + Characters.name(member);
+                String label = name.substring(0, Math.min(64, name.length()));
+                for (var f : owned) {
+                    var group = signals.computeIfAbsent(f.dimension(), key -> new ArrayList<>());
+                    if (group.size() < CompanyNet.Marks.LIMIT)
+                        group.add(new CompanyNet.Mark(label, f.x(), f.z(), CompanyNet.Mark.NO_HEALTH));
+                }
+            }
+            return new Broadcast(awake, signals);
+        }
+    }
+
     /** Each second, every awake party member hears where the others in its dimension stand. */
     private static void onTick(ServerTickEvent.Post e) {
         MinecraftServer server = e.getServer();
         if (server.getTickCount() % 20 != 0) return;
         var flares = ReagentBrews.liveFlares(server.overworld().getGameTime());
+        Map<UUID, Broadcast> groups = new HashMap<>();
         Set<UUID> sent = new HashSet<>();
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
             Optional<Company> party = Fellows.party(p);
             if (party.isEmpty() && !MARKED.contains(p.getUUID())) continue;
             List<CompanyNet.Mark> marks = new ArrayList<>();
             if (party.isPresent()) {
-                var awake = Fellows.awake(server, party.get());
+                var group = groups.computeIfAbsent(party.get().id(), key -> Broadcast.gather(server, party.get(), flares));
                 boolean headcount = com.cybersicilian.exile_core.skills.Social.headcount(p);
-                for (ServerPlayer o : awake) {
+                for (ServerPlayer o : group.awake()) {
+                    if (marks.size() == CompanyNet.Marks.LIMIT) break;
                     if (o != p && o.level() == p.level() && !o.isSpectator()) marks.add(new CompanyNet.Mark(Characters.name(o), o.getX(), o.getZ(),
                             headcount ? o.getHealth() / Math.max(1, o.getMaxHealth()) : CompanyNet.Mark.NO_HEALTH));
                 }
                 // People always fit first. Spend only remaining slots on live flares, newest first per thrower.
-                if (!flares.isEmpty()) {
-                    outer: for (ServerPlayer o : awake) {
-                        for (var f : flares.getOrDefault(o.getUUID(), List.of())) {
-                            if (marks.size() >= CompanyNet.Marks.LIMIT) break outer;
-                            if (!f.dimension().equals(p.level().dimension())) continue;
-                            String name = CompanyNet.Mark.FLARE + Characters.name(o);
-                            marks.add(new CompanyNet.Mark(name.substring(0, Math.min(64, name.length())), f.x(), f.z(), CompanyNet.Mark.NO_HEALTH));
-                        }
-                    }
+                var signals = group.signals().get(p.level().dimension());
+                if (signals != null) {
+                    int count = Math.min(signals.size(), CompanyNet.Marks.LIMIT - marks.size());
+                    marks.addAll(signals.subList(0, count));
                 }
             }
             if (marks.isEmpty() && !MARKED.contains(p.getUUID())) continue;
