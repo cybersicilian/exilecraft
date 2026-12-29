@@ -64,3 +64,33 @@ Run `bash tools/perf/check-catalogue.sh /path/to/.minecraft` with Java 21 and ca
 | All available, on | 64 | 48,000 | 2.43 MiB |
 
 The checks include source mutation between frames, inactive filtering, whole and incremental discoveries during scanning, duplicates, return order, cached entry reuse and disconnect. The numbers describe fixture objects, excluding real stacks, renderers and plugins. Use live frame timings for first opening, scrolling, discovery and search, and measure resident memory on both profiles after #3750 clears.
+
+## Recipe lookups
+
+**Recipe lookups** (`recipeRows`) defaults on in Compact and Standard for JEI 19.76.1.484 only.
+This affects JEI’s recipe indexes, including plugins used by the Ledger. **Ledger discovery**
+controls the separate catalogue scan. Disable Recipe lookups or pass
+`-Dexilecraft.optimize.recipeRows=false` before startup to restore stock JEI indexing.
+
+JEI creates a temporary ingredient index per recipe and role. A single ID used to allocate two
+33-slot fastutil arrays. The first type, ID and category now fit inside their respective
+collections. A second distinct key promotes each collection to the original kind and capacity
+in insertion order. Recipe lists start with one slot. JEI still computes the UIDs, handles
+grouping, deduplicates input, trims lists and accepts new registrations after compaction.
+Large groups pay for a small wrapper, and large lists may grow more often.
+
+Run `bash tools/perf/check-recipe-rows.sh /path/to/.minecraft` on Java 21 with the installed
+.7 client and existing development caches. The replay runs real stock and transformed JEI code
+in fresh JVMs. It covers all three client mixins, version and setting checks, hash collisions,
+ordered categories, duplicate and missing ingredients, exact results and late additions.
+On 51,696 recipe files with 37,619 distinct ID tokens, both profiles gave the same results.
+
+| Registration and compaction | Stock | Recipe lookups |
+| --- | ---: | ---: |
+| Calling thread allocation | 94.39 MiB | 56.57 MiB |
+| Retained heap increase after collection | 12.32 MiB | 10.38 MiB |
+
+The fixture projects input and output fields from top-level mod JARs before pack overrides.
+It uses file types for categories and one token per tag. Live plugins, registry expansion and
+generated recipes can change group sizes. The two memory measures overlap. Check actual
+join and reload pauses, post-GC heap and Ledger searches in both profiles during matched play.

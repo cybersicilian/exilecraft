@@ -283,6 +283,9 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.startsWith(DIESEL_GENERATORS)) return loaded("createdieselgenerators");
         if (mixinClassName.startsWith(OFFROAD)) return loaded("offroad");
         if (mixinClassName.startsWith(EFFORTLESS)) return loaded("effortlessbuilding");
+        if (mixinClassName.equals(JEI + "IngredientRowsMixin") || mixinClassName.equals(JEI + "RecipeGroupsMixin")
+                || mixinClassName.equals(JEI + "RecipeListsMixin"))
+            return optimize("recipeRows", true) && loaded("jei", "19.76.1.484");
         if (mixinClassName.startsWith(JEI + "farmersdelight.")) return loaded("jei") && loaded("farmersdelight");
         if (mixinClassName.startsWith(JEI)) return loaded("jei");
         if (mixinClassName.startsWith(CHISELS_AND_BITS + "samples."))
