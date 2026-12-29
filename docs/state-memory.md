@@ -583,6 +583,56 @@ soft-reference access timestamps and couples clearing across states. Keep the
 original getter and setter. Use the [occupancy probe](#measuring-state-cache-occupancy)
 to bound the population before further work.
 
+### Directional Face Lists
+
+**Keep the stock builder.** The private #3709 trial is in `work/directions/direction-lists.patch`, outside .9.
+SimpleBakedModel.Builder allocates a list for each of six directions before
+seeing any faces. FerriteCore later freezes those lists and shares the empty
+map. Keep the same EnumMap, create a mutable list on the first insertion per
+direction, and fill missing entries with empty immutable lists at build time.
+The trial requires NeoForge 21.1.267 and FerriteCore 7.0.3 with modelSides on.
+All three builder injections are required together when the option is enabled.
+
+The .8 Light Every Compat cache contained 122,840 descriptions. Following
+parent files through the cache, 15 hash-checked mod jars and cached Minecraft
+assets yielded 111,481 block and 9,624 item face layouts. The remaining 1,735
+items were unresolved. With one construction per resolved description,
+98,213 had no culled faces and 623,841 of 726,630 side lists stayed empty.
+Pack selection, rotations, custom loaders, overrides and actual demand affect
+what gets built in play.
+
+Java 21 executed the transformed builder and model with all five recorded
+model mixins. The replay supplied existing test quads in the counts from
+each description, preserving order within each side. It verified 4,145,724
+returned face references per pass, including with face sharing, plus failures,
+repeated builds, immutable lists, empty map reuse and the disabled path.
+The final model and quad classes matched after normalizing session IDs.
+The platform configuration reader and texture data were stand-ins.
+
+The two-element starting capacity saved 21.77 MiB on the catalog but added
+10.94 MiB across 8,192 models with 20 faces per side. Restoring ArrayList's
+normal growth eliminated that penalty. The final version allocated 134,393,416
+bytes per catalog versus 154,209,800 stock. The 18.90 MiB difference matches
+623,841 lists at 24 bytes and 121,105 Direction arrays at 40 bytes each.
+No model storage is saved after construction.
+
+| Java 21, same JVM | Stock CPU ms | Trial CPU ms | Median paired change | Slower pairs |
+|---|---:|---:|---:|---:|
+| Tiered | 347.894 | 384.164 | +9.30% | 7/8 |
+| C1 | 639.679 | 582.486 | −7.71% | 2/8 |
+
+The same-JVM test alternated order over eight pairs after two warmup pairs.
+Only the builder and harness classes used separate loaders. The CPU columns
+show separate medians. Separate JVMs also showed a tiered slowdown with
+and without the shortcut for empty maps. All measurements cover construction
+with supplied faces, excluding geometry generation, frame time and process RAM.
+
+A scan of 435 pinned .8 client jars and 222 embedded entries found 13 class
+entries mentioning the builder. None also named its private side lists.
+Reflective access could still observe partial maps before build. Revisit only
+if a different design preserves lookup and build costs and shows a material
+in-game benefit. Keep the private flag `directionLists` off.
+
 ### Runtime object sizes
 
 Use Java 21 for the offline transformations. The optional last argument is an

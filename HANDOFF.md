@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 09:11 MST, by codex-mcp-client: #3709 Size sound buffers. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 09:37 MST, by codex-mcp-client: #3709 Reject lazy directional face lists. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -78,7 +78,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Pair nearby, Ledger, trade, counter quotes and machine panels v2 per interaction-lag receipt. Verify both grids, batch, NPC moves, barter, crew privacy, party progress, locks, Research, #3801, arena, Catalogue and XP. Pending paired run.
 
-**2026-12-29 · #3709** · [State and model trials](docs/state-memory.md#model-references-and-render-lists) and [terrain sampling](docs/atlas-rows.md#terrain-correction-after-8) off. Private [callbacks](docs/state-memory.md#registrate-builder-callbacks), paired lists and [blur](docs/state-memory.md#blur-shader-reloads) outside .9. Check pixels, reload, RAM and FPS after #3750.
+**2026-12-29 · #3709** · [State and model trials](docs/state-memory.md#model-references-and-render-lists) and [terrain sampling](docs/atlas-rows.md#terrain-correction-after-8) off. Private [callbacks](docs/state-memory.md#registrate-builder-callbacks), paired lists and [blur](docs/state-memory.md#blur-shader-reloads) outside .9. [Bake lists](docs/state-memory.md#directional-face-lists) rejected. Check pixels, reload, RAM and FPS after #3750.
 
 **2026-12-29 · Favicons** · [Player site](https://mc.iancaltabiano.com/) and [Starfall Wiki](https://cybersicilian.github.io/exilecraft/) use `launcher/icons` for browser and touch icons. Published `910088ae8` and verified both live.
 
@@ -490,6 +490,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 09:37 MST** · codex-mcp-client · `h-e11412` — #3709 Reject lazy directional face lists. **Next:** Focus on retained memory.
 - **2026-12-29 09:11 MST** · codex-mcp-client · `h-183158` — #3709 Size sound buffers. **Next:** #3798 Verify playback and RAM.
 - **2026-12-29 09:05 MST** · codex-mcp-client · `h-cac03a` — Reviewed existing #3780 implementation and reran keybind checks; recorded prior .8 replay and remaining play verification. **Next:** In the next authorized game session verify fresh and carried controls, J/H gestures and alternatives, and directional sprint gates, jumps and stopping.
 - **2026-12-29 09:04 MST** · codex-mcp-client · `h-f362f9` — #3709 Registrate replay, 2052 sites to 86 callback classes. **Next:** After #3750 check visuals, FPS and footprint.
