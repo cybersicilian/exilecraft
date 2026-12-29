@@ -156,9 +156,9 @@ a process gets an animated Ponder scene, the deep explanation behind the four qu
 - **What a scene shows:** the process built in miniature and worked step by step, in the same order and with the same
   step icons as the card's step strip (layer 3), so the card and the scene teach one sequence. Each why-mark the process
   can give shows once in the scene, where it would happen (the crucible knocked with `HEAT` on a cold fire).
-- **How it opens:** on a screen, Ponder's stock "hold W" over the item. In the world W walks, so the How-to key does
-  it: tap H stands the cards again (as now), **hold H** while looking at the block, or while its card stands, opens its
-  scene (the card's foot reads `H again · hold H watch`). The Ledger's Craft chapter lists every scene.
+- **Opening a scene**. Hold W on an item in a screen. In the world, hold H while looking at the block or while
+  its card stands. Cards with a scene show `H close · hold ▶`. Tap H to close the marked card, or to recall a card
+  when none is in view. The Ledger's Craft chapter lists every scene.
 - **Look:** Ponder's screen as it is for now; a Dusk skin is a later pass.
 - **Code:** one client `PonderPlugin` in Exile Core (`compat/ponder/ExilePonderPlugin`), registered only when Ponder is
   loaded; it already compiles against Ponder (the `createPonder` task in `mods/exile-core/build.gradle`). Scenes are

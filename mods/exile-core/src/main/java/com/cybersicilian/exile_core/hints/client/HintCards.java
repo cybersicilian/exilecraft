@@ -39,6 +39,7 @@ import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import org.joml.Matrix4f;
+import org.joml.Vector4f;
 
 /**
  * The cards a diegetic process is taught on (Ian, 2026-12-02: "show in game tooltips for the first time the player
@@ -48,7 +49,7 @@ import org.joml.Matrix4f;
  * stays put in the world (Ian, 2026-12-04: "Tooltips aren't remaining anchored in space"); your own is stood before
  * you again only once you have walked off without it. It turns to face you and keeps one size on screen however far
  * it is, like a tooltip. It counts its reading time only while it is in view and no screen is open, then fades; the
- * Ledger's Diary keeps the line, and its foot names the How-to key that stands it again ({@link HowToKey}). One card
+ * Ledger's Diary keeps the line, and the card nearest the crosshair shows the How-to key to close it ({@link HowToKey}). One card
  * per thing at a time; the next waits.
  */
 public final class HintCards {
@@ -74,7 +75,7 @@ public final class HintCards {
         final FormattedCharSequence title;
         List<FormattedCharSequence> rows;
         /** The foot: the How-to key, and what it does; null when the key is unbound. */
-        final FormattedCharSequence key, again;
+        final FormattedCharSequence key, close;
         int width;
         /** The process the card teaches, if it is one; and the step lit on its strip, 0 for none yet. */
         final Process process;
@@ -105,8 +106,8 @@ public final class HintCards {
             else rows = font.split(line, WRAP);
             boolean bound = !HowToKey.KEY.isUnbound();
             key = bound ? HowToKey.KEY.getTranslatedKeyMessage().getVisualOrderText() : null;
-            again = bound ? Component.translatable(HowToKey.canWatch(this.process)   // hold H plays its scene (#2544)
-                    ? "hint.exile_core.card.again_watch" : "hint.exile_core.card.again").getVisualOrderText() : null;
+            close = bound ? Component.translatable(HowToKey.canWatch(this.process)   // hold H plays its scene (#2544)
+                    ? "hint.exile_core.card.close_watch" : "hint.exile_core.card.close").getVisualOrderText() : null;
             width = measure(font);
             readMs = Hint.readingMillis(Hint.words(process.map(HintCards::allWords).orElse(line.getString())));
             born = now;
@@ -186,7 +187,7 @@ public final class HintCards {
             return row.getVisualOrderText();
         }
 
-        int footWidth(Font font) { return font.width(key) + KEY_PAD * 2 + 4 + font.width(again); }
+        int footWidth(Font font) { return font.width(key) + KEY_PAD * 2 + 4 + font.width(close); }
 
         int height() {
             return rows.size() * ROW + (stripAt >= 0 ? STRIP_EXTRA : 0) + (title == null ? 0 : ROW + TITLE_GAP)
@@ -216,6 +217,7 @@ public final class HintCards {
     /** The cards per thing, the first showing and the rest waiting their turn. */
     static final Map<HintTip.Anchor, Deque<Card>> CARDS = new LinkedHashMap<>();
     private static ClientLevel lastLevel;
+    @javax.annotation.Nullable private static Card focused;
     private static long lastFrame;
 
     private HintCards() {}
@@ -250,8 +252,30 @@ public final class HintCards {
     /** A tip can arrive before the first render of a new level. Retire only the previous level's cards. */
     private static void syncLevel(ClientLevel level) {
         if (lastLevel == level) return;
+        focused = null;
         CARDS.clear();
         lastLevel = level;
+    }
+
+    @javax.annotation.Nullable
+    static Card focused() { return focused; }
+
+    /** Close only the card under the prompt when the key went down. A queued successor gets its own turn. */
+    static void dismiss(Card card) {
+        HintTip.Anchor anchor = card.at.thing();
+        Deque<Card> queue = CARDS.get(anchor);
+        if (queue == null || queue.peekFirst() != card) return;
+        queue.removeFirst();
+        if (queue.isEmpty()) CARDS.remove(anchor);
+        if (focused == card) focused = null;
+    }
+
+    /** Distance to the projected card centre in screen-height units. Offscreen cards must not steal recall. */
+    static float distanceSquared(Vector4f clip, float halfWidth, float halfHeight, float aspect) {
+        if (clip.w <= 0 || Math.abs(clip.x) > clip.w + halfWidth || Math.abs(clip.y) > clip.w + halfHeight)
+            return Float.POSITIVE_INFINITY;
+        float x = clip.x * aspect / clip.w, y = clip.y / clip.w;
+        return x * x + y * y;
     }
 
     static void arrive(HintTip tip) {
@@ -272,12 +296,15 @@ public final class HintCards {
         Minecraft mc = Minecraft.getInstance();
         long now = System.currentTimeMillis(), dt = Mth.clamp(now - lastFrame, 0, 250);
         lastFrame = now;
+        focused = null;
         syncLevel(mc.level);
         if (CARDS.isEmpty() || mc.level == null || mc.player == null || mc.options.hideGui || Cinematics.guiHidden()) return;
         Camera cam = e.getCamera();
         Vec3 eye = cam.getPosition(), look = new Vec3(cam.getLookVector());
         float pt = e.getPartialTick().getGameTimeDeltaPartialTick(false);
         List<Card> draw = new ArrayList<>();
+        float closest = Float.POSITIVE_INFINITY;
+        Matrix4f projection = e.getProjectionMatrix();
         for (Iterator<Deque<Card>> it = CARDS.values().iterator(); it.hasNext(); ) {
             Deque<Card> queue = it.next();
             Card c = queue.peekFirst();
@@ -297,21 +324,38 @@ public final class HintCards {
                 c.shownMs += dt;
                 if (c.shownMs >= c.readMs) c.doneAt = now;
             }
+            // A block card rises from its anchor. A personal card is centred on it.
+            float s = scale(to.length());
+            Vector4f centre = new Vector4f((float) to.x, (float) to.y, (float) to.z, 1).mul(e.getModelViewMatrix());
+            if (!centred(c, mc)) centre.y += s * c.height() / 2f;
+            float distance = distanceSquared(centre.mul(projection), (c.width / 2f + PAD) * s * projection.m00(),
+                    (c.height() / 2f + PAD) * s * projection.m11(), projection.m11() / projection.m00());
+            if (distance < closest) {
+                closest = distance;
+                focused = c;
+            }
             draw.add(c);
         }
         if (draw.isEmpty()) return;
         PoseStack pose = e.getPoseStack();
         MultiBufferSource.BufferSource buffers = mc.renderBuffers().bufferSource();
         for (Card c : draw) {
-            float s = Mth.clamp((float) c.pos.distanceTo(eye) * SCALE_PER_BLOCK, 0.004f, 0.06f);
-            boolean centred = c.at.kind() == HintTip.Kind.ENTITY && c.at.entity() == mc.player.getId();
+            float s = scale(c.pos.distanceTo(eye));
             pose.pushPose();
             pose.translate(c.pos.x - eye.x, c.pos.y - eye.y, c.pos.z - eye.z);
             pose.mulPose(cam.rotation());
             pose.scale(s, -s, s);
-            card(pose.last().pose(), buffers, mc.font, c, centred ? -c.height() / 2f : -c.height(), c.alpha(now));
+            card(pose.last().pose(), buffers, mc.font, c, centred(c, mc) ? -c.height() / 2f : -c.height(), c.alpha(now));
             pose.popPose();
         }
+    }
+
+    private static float scale(double distance) {
+        return Mth.clamp((float) distance * SCALE_PER_BLOCK, 0.004f, 0.06f);
+    }
+
+    private static boolean centred(Card c, Minecraft mc) {
+        return c.at.kind() == HintTip.Kind.ENTITY && c.at.entity() == mc.player.getId();
     }
 
     /**
@@ -348,7 +392,7 @@ public final class HintCards {
 
     /**
      * A tooltip card in the world: the dusk ground, a gilt frame with a diamond at each corner, the thing's name over a
-     * rule and the line under it, and at its foot the How-to key in a key cap with "again" beside it. Drawn through
+     * rule and the line under it, and at its foot the focused card’s close prompt. Drawn through
      * walls, the ground first and the words on it after.
      */
     static void card(Matrix4f m, MultiBufferSource.BufferSource buffers, Font font, Card c, float top, float fade) {
@@ -364,8 +408,9 @@ public final class HintCards {
         for (float cx : new float[]{-half, half}) for (float cy : new float[]{y0, y1}) quad(back, m, cx - 1.5f, cy - 1.5f, cx + 1.5f, cy + 1.5f, gilt);
         float y = top;
         if (c.title != null) quad(back, m, -half + PAD, y + ROW + TITLE_GAP / 2f - 1, half - PAD, y + ROW + TITLE_GAP / 2f, DuskArt.argb(Dusk.LINE, (int) (fade * 255)));
+        boolean prompt = c == focused && c.key != null;
         float capRight = c.key == null ? left : left + font.width(c.key) + KEY_PAD * 2;
-        if (c.key != null) {
+        if (prompt) {
             quad(back, m, left, foot - 2, capRight, foot + 9, DuskArt.argb(Dusk.GILT_DIM, (int) (fade * 255)));
             quad(back, m, left + 1, foot - 1, capRight - 1, foot + 8, DuskArt.argb(Dusk.SLOT, (int) (fade * 255)));
         }
@@ -393,9 +438,9 @@ public final class HintCards {
         if (c.stripAt >= 0) {
             for (int n = 1; n <= c.process.steps(); n++) icon(m, buffers, c.icons.get(n - 1), left + (n - 1) * STRIP_STEP + 1, stripY + 1, STRIP_ICON);
         }
-        if (c.key != null) {
+        if (prompt) {
             text(font, buffers, m, c.key, left + KEY_PAD, foot, DuskArt.argb(Dusk.HEADING, alpha));
-            text(font, buffers, m, c.again, capRight + 4, foot, DuskArt.argb(Dusk.MUTED, alpha));
+            text(font, buffers, m, c.close, capRight + 4, foot, DuskArt.argb(Dusk.MUTED, alpha));
         }
         buffers.endBatch();
         if (c.stripAt >= 0 && c.lit > 1) {

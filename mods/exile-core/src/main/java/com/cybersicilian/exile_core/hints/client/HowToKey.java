@@ -20,10 +20,10 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import org.lwjgl.glfw.GLFW;
 
 /**
- * The How-to key: tap H to stand how-to cards again ({@link HowTo}): the looked-at block's, or else the last card you
+ * Tap H to dismiss the focused card locally, or to stand how-to cards again ({@link HowTo}): the looked-at block's, or else the last card you
  * were shown. Hold it while looking at a block to watch its process's scene (#2544, docs/diegetic-tells.md layer 5),
  * when one is there ({@link Watch}, given by compat/ponder). H because it was free in every situation and reads as
- * "how to" (docs/feedback.md, "How a process is taught"). Every card names the key at its foot, so it can be found.
+ * "how to" (docs/feedback.md, "How a process is taught"). The focused card names the key at its foot, so it can be found.
  * Sneaking, a tap turns the hint journal to its next view and a hold clears it ({@link HintJournal}).
  * A tap acts when the key comes up, so a hold is never also a tap.
  */
@@ -54,6 +54,7 @@ public final class HowToKey {
     @Nullable private static Watch watch;
     private static int held;
     private static boolean opened;
+    @Nullable private static HintCards.Card pressed;
 
     private HowToKey() {}
 
@@ -70,24 +71,28 @@ public final class HowToKey {
     }
 
     private static void tick(Minecraft mc) {
-        while (KEY.consumeClick()) {
-            // presses are read from isDown below: a tap acts on release, a hold opens a scene
-        }
+        boolean clicked = false;
+        while (KEY.consumeClick()) clicked = true;  // a short tap may start and end between ticks
         if (mc.player == null || mc.screen != null) {
             held = 0;
             opened = false;
+            pressed = null;
             return;
         }
-        if (KEY.isDown()) {
+        boolean down = KEY.isDown();
+        if (held == 0 && (clicked || down)) pressed = HintCards.focused();
+        if (down) {
             if (++held == HOLD_TICKS) opened = mc.player.isShiftKeyDown() ? HintJournal.clearAll() : watchLooked(mc);
             return;
         }
-        if (held > 0 && !opened) {
+        if ((held > 0 || clicked) && !opened) {
             if (mc.player.isShiftKeyDown()) HintJournal.turn();   // sneaking, it turns the hint journal
-            else PacketDistributor.sendToServer(new HowTo());
+            else if (pressed == null) PacketDistributor.sendToServer(new HowTo());
+            else if (held < HOLD_TICKS) HintCards.dismiss(pressed);
         }
         held = 0;
         opened = false;
+        pressed = null;
     }
 
     /** The looked-at block's scene; else the scene of the newest card still standing (#2631). */

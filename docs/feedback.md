@@ -201,10 +201,12 @@ card, *use* is right-click and *hit* is left-click; a hammer blow on hammered wo
   world and never follows the view (Ian, 2026-12-04: "Tooltips aren't remaining anchored in space"); the learner's own
   card is stood before them again only once they walk more than 6 blocks off without reading it. It faces the viewer,
   keeps one size on screen like a tooltip, and shows through walls. Name at its head, the line under it, dusk ground,
-  gilt frame, and at its foot the How-to key in a key cap with "again" beside it, so the way back is on the card.
+  gilt frame, and a close prompt on the card nearest the crosshair.
 - **Everyone near sees it** (within 24 blocks of the learner); someone else's floating card stands over their head.
 - **How long**: about three words a second (5 to 22 s, `Hint.readingMillis`), counted only while the thing is in view
-  and no screen is open; then it fades. No click to dismiss. One card per thing at a time.
+  and no screen is open; then it fades. One card per thing at a time.
+- **Close with H**. Tap the How-to key to close the card marked `H close` for yourself. If several are in view,
+  look toward the one you want to close. Other players keep their cards. Your Diary and hint journal keep the hint.
 - **When it fires**: `look` (the crosshair first rests on the block within reach) for things met in the world, which
   covers ones the player made too; `place` and `pickup` and mods' own triggers otherwise. A trigger fired at a thing
   says where with `ExileHints.fire(player, trigger, state, pos)` or `fire(player, trigger, subject, HintTip.Where.of(...))`.
@@ -214,8 +216,8 @@ card, *use* is right-click and *hit* is left-click; a hammer blow on hammered wo
   where the town built it, not every elevator pulley.
 - **Only processes**: news, states and story lines (a form gained, night falling, a law broken) stay Diary-only. The
   line follows "Plain words": what to do, in order, with which hand and key.
-- **Called back with H**: looking at a block, the How-to key (H) stands every card that block has again, by it, for you
-  and everyone near, as the first time did (Ian, 2026-12-03: "we need some way to bring up tooltips of blocks we're
+- **Recall with H**. With no card in view, look at a block and tap H. Its cards appear again for you and everyone
+  nearby, as they did the first time (Ian, 2026-12-03: "we need some way to bring up tooltips of blocks we're
   looking at again"; `hints/HowTo`, `hints/client/HowToKey`). A block's cards are its `look` and `place` hints with a
   match; one not seen yet is seen then and goes into the Diary. Looking at no block, or at one with no card, H stands
   the last card you were shown again, before you, so an item's or a craft's card comes back too (Ian, 2026-12-04: "I
