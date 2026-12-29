@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 13:57 MST, by codex-mcp-client: Rhev Boul #2274 landed in dd145d142f. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 13:58 MST, by codex-mcp-client: Map Layers bc4586b27d (#3737) adds the World Almanac Map Key, aligned terrain, lighter realm colors, distinct points and water labels. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -509,6 +509,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 13:58 MST** · codex-mcp-client · `h-2a61b1` — Map Layers bc4586b27d (#3737) adds the World Almanac Map Key, aligned terrain, lighter realm colors, distinct points and water labels. **Next:** Verify the Worker with the paired #3798 release.
 - **2026-12-29 13:57 MST** · codex-mcp-client · `main` `3772cd7`→`dd145d1` (12 commits) · `h-9d3941` — Rhev Boul #2274 landed in dd145d142f. Per-viewer boss intro, neutral sales, lethal finger snap on direct or player-attributed attacks. Scoped javac passed on main and concurrent shop sources, 24 offline tests plus a synthetic server check passed. **Next:** Next requested combined build: run RhevSnapGameTest and check the reveal, snap and grave outside the door in multiplayer (#2274). **Decided:** Preserve the season ban. Record death at the exit to keep gear accessible through dimension transfer. Use the built-in click for the snap.
 - **2026-12-29 13:49 MST** · codex-mcp-client · `h-65e929` — World Almanac map context menus (#3737). **Next:** Include map_menu.mjs with the next World Almanac website release.
 - **2026-12-29 13:45 MST** · codex-mcp-client · `main` `7f157ed`→`fe97647` (13 commits) · `h-8b28e4` — #3709 Alex’s Caves biome colors share the sky blend. Both profiles passed Java 21 color, pin and launcher checks. **Next:** #3798 Check fog, lighting, water, Iris, RAM and frame times. **Decided:** Keep every lookup and store only immutable RGB results. Shared biomeColors switch.
