@@ -9,7 +9,8 @@ import net.minecraft.network.chat.Component;
 final class InstrumentRow {
     private InstrumentRow() {}
 
-    static void draw(GuiGraphics g, int w, int h, boolean left, int top, String figure, Component name) {
+    static void draw(GuiGraphics g, int w, int h, boolean left, int top, String figure, Component name,
+                     CrownLayout.Labels labels, int band) {
         Minecraft mc = Minecraft.getInstance();
         int middle = top + CrownLayout.BAND_H / 2;
         int outer = CrownLayout.outer(h, middle);
@@ -20,10 +21,11 @@ final class InstrumentRow {
                 && my >= top && my < top + CrownLayout.BAND_H;
         String text = hovered || IconLine.words() ? name.getString() + ": " + figure : figure;
         float scale = 0.6f;
+        if (mc.font.width(text) * scale > labels.width()) text = figure;
         int width = Math.round(mc.font.width(text) * scale);
-        int x = left ? Math.max(1, span[0] - width - 3) : Math.min(w - width - 1, span[1] + 3);
+        int x = w / 2 + (left ? -labels.offset() - width : labels.offset());
         g.pose().pushPose();
-        g.pose().translate(x, top, 0);
+        g.pose().translate(x, labels.y(band) + 2, 0);
         g.pose().scale(scale, scale, 1f);
         g.drawString(mc.font, text, 0, 0, 0xFFE8D9A8, true);
         g.pose().popPose();

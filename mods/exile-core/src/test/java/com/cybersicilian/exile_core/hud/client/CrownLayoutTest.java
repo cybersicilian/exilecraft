@@ -13,6 +13,24 @@ class CrownLayoutTest {
     private static final int H = 360;
 
     @Test
+    void namesClearTheFrameQuillAndEachOtherEvenAtMinimumWidth() {
+        for (int width : new int[]{320, 360, 399, 400, 480, 640}) {
+            for (int rows = 0; rows <= MOST_ROWS; rows++) {
+                int top = CrownLayout.blockTop(H, rows);
+                var tags = CrownLayout.labels(width, H, rows);
+                assertTrue(tags.width() >= 58);
+                assertTrue(tags.offset() + tags.width() <= width / 2 - 2);
+                assertTrue(tags.offset() >= 100, "clear the centre names");
+                assertTrue(tags.y(0) + 9 < H - CrownLayout.FIG_H - 2);
+                assertTrue(tags.offset() - 2 > CrownLayout.plateHalf(H, top) || tags.y(0) + 9 < top - 9);
+                for (int i = 1; i < CrownLayout.BAND_ROWS + rows; i++) {
+                    assertTrue(tags.y(i) + 9 < tags.y(i - 1) - 1);
+                }
+            }
+        }
+    }
+
+    @Test
     void theWingsMirrorAboutTheMiddle() {
         for (int[] win : WINDOWS) {
             int mid = win[0] / 2;

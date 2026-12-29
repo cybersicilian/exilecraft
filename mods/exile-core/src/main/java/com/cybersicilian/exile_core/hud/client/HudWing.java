@@ -70,19 +70,16 @@ final class HudWing {
         }
     }
 
-    static int labelOffset(int h, Band b) {
-        return CrownLayout.outer(h, b.top() + CrownLayout.BAND_H / 2) + CrownLayout.PAD + CrownLayout.FRAME + 3;
-    }
-
-    /** A band's name past its tip, on the outer side, on a dark tag; {@code alpha} fades it. */
-    static void label(GuiGraphics g, int w, int h, boolean left, Band b, net.minecraft.network.chat.Component name, int alpha) {
+    static void label(GuiGraphics g, int w, boolean left, CrownLayout.Labels labels, int band,
+                      Band b, net.minecraft.network.chat.Component name, int alpha) {
         if (alpha <= 8) return;
         Font font = Minecraft.getInstance().font;
-        int mid = b.top() + CrownLayout.BAND_H / 2, tw = font.width(name);
-        int from = labelOffset(h, b);
-        int x = left ? Math.max(2, w / 2 - from - tw) : Math.min(w - 2 - tw, w / 2 + from), y = mid - 3;
-        g.fill(x - 2, y - 1, x + tw + 1, y + 8, DuskArt.argb(Dusk.EDGE, Math.round(alpha * 0.7f)));
-        g.drawString(font, name, x, y, DuskArt.argb(Bezel.mix(b.colour(), Dusk.TEXT, 0.55f), Math.max(alpha, 9)), true);
+        if (font.width(name) > labels.width()) {
+            String shortName = font.plainSubstrByWidth(name.getString(), labels.width() - font.width("…"));
+            name = net.minecraft.network.chat.Component.literal(shortName + "…");
+        }
+        int x = w / 2 + (left ? -labels.offset() : labels.offset());
+        tag(g, name, x, labels.y(band), left ? -1 : 1, b.colour(), alpha);
     }
 
     /**

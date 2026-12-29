@@ -264,10 +264,11 @@ public final class HudPlate {
         HudWing.frame(g, w, h, leftRows.size(), rightRows.size());
         for (HudSide side : HudSide.values()) {
             boolean left = side == HudSide.LEFT;
-            List<Row> vitals = vitals(p, now, side);
-            for (int i = 0; i < vitals.size() && i < 2; i++) vital(g, vitals.get(i), i == 0, left, w, h, dt, now);
             List<Row> rows = left ? leftRows : rightRows;
-            for (int i = 0; i < rows.size(); i++) row(g, rows.get(i), i, left, w, h, dt, now);
+            var labels = CrownLayout.labels(w, h, rows.size());
+            List<Row> vitals = vitals(p, now, side);
+            for (int i = 0; i < vitals.size() && i < 2; i++) vital(g, vitals.get(i), i == 0, left, w, h, dt, now, labels);
+            for (int i = 0; i < rows.size(); i++) row(g, rows.get(i), i, left, w, h, dt, now, labels);
         }
         middle(g, w, h, dt, now);
         HudWing.ornaments(g, w, h, leftRows.size(), rightRows.size());
@@ -288,8 +289,9 @@ public final class HudPlate {
      * "small icons indicating what each bar is"; 2026-12-10: "clearly indicate which bar is which"). A low one is
      * ringed and breathes, so it doesn't rest on its colour.
      */
-    static void vital(GuiGraphics g, Row row, boolean big, boolean left, int w, int h, float dt, long now) {
-        int top = CrownLayout.bandY(h, big ? CrownLayout.BAND_BIG : CrownLayout.BAND_THIN);
+    static void vital(GuiGraphics g, Row row, boolean big, boolean left, int w, int h, float dt, long now, CrownLayout.Labels labels) {
+        int band = big ? CrownLayout.BAND_BIG : CrownLayout.BAND_THIN;
+        int top = CrownLayout.bandY(h, band);
         HudGauge.Reading r = row.reading;
         if (r == null) {
             HudGlyph last = VITAL_GLYPHS.get(row.id);
@@ -297,7 +299,7 @@ public final class HudPlate {
             HudWing.Band b = new HudWing.Band(top, CrownLayout.BAR_W, 0f, colour);
             HudWing.band(g, w, h, left, b, last == null ? HudGlyph.BLANK : last,
                     DuskArt.opaque(Bezel.mix(colour, Dusk.EDGE, 0.5f)), 0);
-            if (last != null) HudWing.label(g, w, h, left, b, name(row.id), labelAlpha(row.id, now));
+            if (last != null) HudWing.label(g, w, left, labels, band, b, name(row.id), labelAlpha(row.id, now));
             return;
         }
         VITAL_GLYPHS.put(row.id, r.glyph());
@@ -315,9 +317,9 @@ public final class HudPlate {
             var label = name(row.id);
             if (food) {
                 var detail = FoodClient.label();
-                if (Minecraft.getInstance().font.width(detail) <= w / 2 - HudWing.labelOffset(h, b) - 2) label = detail;
+                if (Minecraft.getInstance().font.width(detail) <= labels.width()) label = detail;
             }
-            HudWing.label(g, w, h, left, b, label, alpha);
+            HudWing.label(g, w, left, labels, band, b, label, alpha);
         }
         float ahead = Fidelity.ahead(r.fraction(), trend(row.id, r.fraction(), now));
         if (Fidelity.foresees(sense) && !Float.isNaN(ahead)) HudWing.mark(g, w, h, left, b, ahead, dx, DuskArt.argb(Dusk.GILT_HI, 150));
@@ -389,17 +391,18 @@ public final class HudPlate {
     }
 
     /** One secondary band, shorter, its tip on the same slant; a ready one shows a gilt point at its inner end. */
-    static void row(GuiGraphics g, Row row, int i, boolean left, int w, int h, float dt, long now) {
+    static void row(GuiGraphics g, Row row, int i, boolean left, int w, int h, float dt, long now, CrownLayout.Labels labels) {
         HudGauge.Reading r = row.reading;
         int dx = shake(r, now);
         float breath = r.low() ? pulse(now, 900) : 0f;
         HudWing.Band b = new HudWing.Band(CrownLayout.rowY(h, i), CrownLayout.ROW_W, ease(row.id, r.fraction(), dt),
                 Bezel.mix(r.colour(), 0xFFE0C8, breath * 0.45f));
         HudWing.band(g, w, h, left, b, r.glyph(), cell(r, breath), dx);
+        int band = CrownLayout.BAND_ROWS + i;
         if (r.detail() != null && !r.detail().isEmpty()) {
-            InstrumentRow.draw(g, w, h, left, b.top(), r.detail(), name(row.id));
+            InstrumentRow.draw(g, w, h, left, b.top(), r.detail(), name(row.id), labels, band);
         } else {
-            HudWing.label(g, w, h, left, b, name(row.id), labelAlpha(row.id, now));
+            HudWing.label(g, w, left, labels, band, b, name(row.id), labelAlpha(row.id, now));
         }
         if (r.signal() == HudGauge.Signal.READY) {
             int y = b.top() + CrownLayout.BAND_H / 2, inner = CrownLayout.outer(h, y) - CrownLayout.ROW_W - 3;
@@ -436,7 +439,7 @@ public final class HudPlate {
                 Integer.toString(Math.min(9, s.drafts())), DuskArt.opaque(waiting ? Dusk.TEXT : Dusk.MUTED));
         // Their names above the crown, each in its piece's colour (Ian, 2026-12-10: "Yes, add names"): as the bars'
         // names, the first time after you join and while Alt is held.
-        int cx = w / 2, y1 = CrownLayout.plateTop(h) - 16, y2 = y1 - 10;
+        int cx = w / 2, y1 = CrownLayout.plateTop(h) - 18, y2 = y1 - 11;
         HudWing.tag(g, name(SPINE), cx, y1, 0, Dusk.GILT_HI, labelAlpha(SPINE, now));
         HudWing.tag(g, name(CHOICES), cx - CrownLayout.GEM_AT + 3, y1, -1, 0xF06050, labelAlpha(CHOICES, now));
         HudWing.tag(g, name(MEALS), cx + CrownLayout.TRI_UP_AT - 3, y1, 1, Dusk.CALORIES, labelAlpha(MEALS, now));

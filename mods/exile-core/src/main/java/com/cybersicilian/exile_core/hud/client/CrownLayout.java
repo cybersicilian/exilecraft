@@ -72,6 +72,23 @@ final class CrownLayout {
     /** Band {@code k}'s top row; band 0 stands on the spine. */
     static int bandY(int guiH, int k) { return spineY(guiH) - k * BAND_STEP - BAND_H; }
 
+    /** Names need a full line each even though bands are only six pixels apart. On small
+     * screens lift the whole column above the wing and quill, clear of the centre captions. */
+    record Labels(int offset, int bottomY, int width) {
+        int y(int band) { return bottomY - 11 * band; }
+    }
+
+    static Labels labels(int guiW, int guiH, int rows) {
+        int top = blockTop(guiH, rows);
+        int offset = plateHalf(guiH, top) + 5;
+        int bottomY = guiH - FIG_H - 12;
+        if (guiW / 2 - offset - MARGIN < 60) {
+            offset = 100;
+            bottomY = top - 20;
+        }
+        return new Labels(offset, bottomY, guiW / 2 - offset - MARGIN);
+    }
+
     /** A secondary row's band: above the frame's top border. */
     static int rowY(int guiH, int i) { return bandY(guiH, BAND_ROWS + i) - PAD - FRAME; }
 

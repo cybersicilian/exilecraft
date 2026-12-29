@@ -5,15 +5,34 @@ import static org.junit.jupiter.api.Assertions.*;
 import com.cybersicilian.exile.rules.CalorieReserve;
 import com.cybersicilian.exile.rules.Cuisine;
 import com.cybersicilian.exile.rules.FoodConfig;
+import com.cybersicilian.exile.rules.Prose;
 import com.cybersicilian.exile.rules.sense.Fidelity;
 import com.cybersicilian.exile_core.ledger.Ledger;
 import com.cybersicilian.exile_core.ledger.LedgerView;
+import com.google.gson.JsonParser;
 import io.netty.buffer.Unpooled;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import net.minecraft.network.FriendlyByteBuf;
 import org.junit.jupiter.api.Test;
 
 class ReserveViewTest {
+    @Test void aServingAndItsNutrientsSurviveCardFoldWithoutAlt() throws IOException {
+        try (var in = getClass().getResourceAsStream("/assets/exile_core/lang/en_us.json")) {
+            assertNotNull(in);
+            var lang = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
+            for (String key : List.of("serving_calories", "half_calories")) {
+                String line = lang.get("exile_core.food." + key).getAsString().formatted(450, "15%");
+                assertTrue(line.contains("450 Cal") && line.contains("15%"));
+                assertFalse(Prose.is(line, true), line);
+            }
+            String nutrients = lang.get("exile_core.food.base_nutrients").getAsString().formatted(8, 2, 1, 0);
+            assertFalse(Prose.is(nutrients, false), nutrients);
+        }
+    }
+
     @Test void lastBiteIsNeverEmptyEvenForAnExpert() {
         for (int level : new int[] {0, 20, 45, 70, 99}) {
             assertTrue(Math.round(70 * Fidelity.felt(ReserveView.visible(.001 / 3000, 70), level)) >= 1);
