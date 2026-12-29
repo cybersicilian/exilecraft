@@ -80,7 +80,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · Ledger #3793** · Goal buttons. Playtest pending.
 
-**2026-12-29 · [Economy Explorer](server/README.md#trade-routes-and-caravans) · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · World Almanac wagons show route arrows and whole pieces for [#3737](https://github.com/cybersicilian/exilecraft/issues/3737). The caravan menu retains fractional trade balances. Local browser and Worker checks passed. Pair Worker, exporter (world_economy.py + world_traffic.py), Commons and Live Map. Check gem prices, visible routes, cart motion, cargo and arrival after dawn.
+**2026-12-29 · [Economy Explorer](server/README.md#trade-routes-and-caravans) · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · World Almanac wagons show route arrows and fractional trade units for [#3737](https://github.com/cybersicilian/exilecraft/issues/3737). The menu distinguishes whole items. Rust tests cover 8.5 units through delivery with one whole-bead payment. Local browser and Worker checks passed. Pair Worker, exporter (world_economy.py + world_traffic.py), Commons and Live Map. Check gem prices, visible routes, cart motion, cargo and arrival after dawn.
 
 **2026-12-29 · Stockpiles #3816** · Sneak + Use releases rope. X/Z cues and private tally tiers. Pair Core v2 for #3798.
 

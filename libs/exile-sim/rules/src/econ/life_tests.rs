@@ -151,6 +151,34 @@ fn caravans_take_the_road_and_arrive_later() {
 }
 
 #[test]
+fn fractional_cargo_settles_once_in_whole_beads() {
+    let mut seller = town(0, 1_000, &[("grain", 400.0)]);
+    let mut buyer = town(1, 1_000, &[]);
+    for t in [&mut seller, &mut buyer] {
+        t.uses.insert("grain".into(), 10.0);
+    }
+    let mut w = world(vec![place(seller, vec![]), place(buyer, vec![])]);
+    let road = Road { a: 0, b: 1, cargo_per_day: 10.0, loss: 0.15, open: true, toll_permille: 0 };
+    w.routes.push(Route { road, length: 1_500.0, pace: 0.15, owed: [0, 0], terrain: 1.0, way: Default::default(), pass: false });
+
+    let sent = advance(&mut w, SLICE).sent;
+    assert_eq!(sent.len(), 1);
+    assert_eq!(sent[0].cargo, 8.5);
+    assert_eq!(w.places[0].town.stock("grain"), 390.0);
+    assert_eq!(w.places[1].town.stock("grain"), 0.0);
+    let paid = sent[0].paid;
+    assert!(paid > 0);
+    let balances = |w: &World| (w.places[0].town.treasury, w.places[1].town.treasury);
+    assert_eq!(balances(&w), (1_000 + paid, 1_000 - paid));
+
+    let mut resumed: World = serde_json::from_slice(&serde_json::to_vec(&w).unwrap()).unwrap();
+    let arrived = advance(&mut resumed, sent[0].arrives).arrived;
+    assert_eq!(arrived, sent);
+    assert_eq!(resumed.places[1].town.stock("grain"), 8.5);
+    assert_eq!(balances(&resumed), balances(&w), "delivery must not charge the buyer twice");
+}
+
+#[test]
 fn a_caravan_robbed_on_the_road_delivers_what_is_left() {
     let a = place(town(0, 1_000, &[("grain", 400.0)]), vec![]);
     let mut buyer = town(1, 1_000, &[]);

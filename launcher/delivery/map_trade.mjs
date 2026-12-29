@@ -151,12 +151,11 @@ export const tradeClient=String.raw`
 // The economy keeps the remainder after route losses. CaravanRoads.traveler
 // loads only whole pieces, and a sub-unit balance has no physical stack.
 function cargoLabel(count,name){
+  const quantity=count<.001?'<0.001':count.toLocaleString('en-US',{maximumFractionDigits:3,roundingMode:'trunc'});
+  if(Number.isInteger(count))return {quantity,text:quantity+' × '+name};
   const pieces=Math.floor(count);
-  const quantity=pieces?pieces.toLocaleString('en-US'):'<1';
-  const text=pieces?quantity+' × '+name:name+' · no whole items';
-  if(pieces===count)return {quantity,text};
-  const balance=count<.001?'<0.001':count.toLocaleString('en-US',{maximumFractionDigits:3,roundingMode:'trunc'});
-  return {quantity,text:text+' · '+balance+' trade units after losses'};
+  const stack=pieces===0?'no whole items':pieces===1?'1 whole item':pieces.toLocaleString('en-US')+' whole items';
+  return {quantity,text:name+' · '+quantity+' trade units · '+stack};
 }
 
 // At a bend use the outgoing segment. At the very end retain the arrival bearing.
