@@ -5,7 +5,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import static org.lwjgl.opengl.GL32C.*;
 
 /** Scope the state touched by RenderTarget.resize when allocation occurs inside a draw. */
-final class TargetBindings {
+public final class TargetBindings {
     private TargetBindings() {}
 
     static boolean bound(com.mojang.blaze3d.pipeline.RenderTarget target) {
@@ -14,6 +14,16 @@ final class TargetBindings {
         return glGetInteger(GL_READ_FRAMEBUFFER_BINDING) == target.frameBufferId
                 || glGetInteger(GL_DRAW_FRAMEBUFFER_BINDING) == target.frameBufferId
                 || texture == target.getColorTextureId() || texture == target.getDepthTextureId();
+    }
+
+    /** Veil additionally binds a renderbuffer while creating its lighting depth attachment. */
+    public static void initialize(Runnable create) {
+        int renderbuffer = glGetInteger(GL_RENDERBUFFER_BINDING);
+        try {
+            preserving(create);
+        } finally {
+            glBindRenderbuffer(GL_RENDERBUFFER, renderbuffer);
+        }
     }
 
     static void preserving(Runnable resize) {

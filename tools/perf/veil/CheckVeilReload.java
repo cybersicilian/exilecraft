@@ -9,7 +9,7 @@ import net.minecraft.client.Minecraft;
 import static org.lwjgl.opengl.GL32C.*;
 
 final class CheckVeilReload {
-    private static FramebufferDefinition read(net.minecraft.resources.ResourceLocation id) throws Exception {
+    static FramebufferDefinition read(net.minecraft.resources.ResourceLocation id) throws Exception {
         String path = "/assets/" + id.getNamespace() + "/pinwheel/framebuffers/" + id.getPath() + ".json";
         try (var reader = new InputStreamReader(CheckVeilReload.class.getResourceAsStream(path), StandardCharsets.UTF_8)) {
             var def = FramebufferDefinition.CODEC.parse(JsonOps.INSTANCE, JsonParser.parseReader(reader)).getOrThrow();

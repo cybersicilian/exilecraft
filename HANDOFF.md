@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 23:12 MST, by codex-mcp-client: #3709 Defer 117 of 129 Ponder scene classes in both profile replays. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 23:15 MST, by codex-mcp-client: #3709 Veil first load on both profiles. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2026-12-28 · [Veil first load](docs/veil-buffers.md#first-load) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Both profiles defer bundled light and post targets until requested. Check world entry, first effect and frame times.
 
 **2026-12-28 · [Atlas #3799](https://github.com/cybersicilian/exilecraft/issues/3799)** · F frames the party. Waymark enables named pins. Targeted javac and 14 tests passed. Paired .9 play pending.
 
@@ -413,6 +415,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md) · [17:06–18:01 MST](docs/handoff/deltas-2026-12-28-evening.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-28 23:15 MST** · codex-mcp-client · `h-2337f4` — #3709 Veil first load on both profiles. **Next:** Coordinate combined Nightly via memory receipt.
 - **2026-12-28 23:09 MST** · codex-mcp-client · `main` `21c4707`→`f7b3384` (11 commits) · `h-749f98` — #3799 Atlas party view and Waymark pins. Targeted javac, 14 tests passed. **Next:** Check .9 paired clients under #3799. **Decided:** Show position to all, heading with compass. Store pins on the book. Group bearings and reserve packet space for people. **Issues:** opened #3799.
 - **2026-12-28 23:12 MST** · codex-mcp-client · `h-90ba2d` — Show Construction level 5 beneath Joinery on both inventories without hovering (#388). **Next:** Unbuilt per project policy.
 - **2026-12-28 23:12 MST** · codex-mcp-client · `main` `ae52109`→`976cd63` (15 commits) · `h-fcd73b` — #3709 Defer 117 of 129 Ponder scene classes in both profile replays. Verified 395 callback destinations and all three constructor suites. **Next:** Compare real guide ordering, text, animation and cold opens, reload and matched RAM and frame times when cleared. **Decided:** Opt-in only. Keep one reference for each of 12 slow classes eager. The benefit dropped to 0.49 MiB after all links.

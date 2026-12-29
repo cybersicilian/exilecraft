@@ -41,6 +41,47 @@ four textures and one renderbuffer live per set. The fix releases all eight, whi
 detached and borrowed targets stay usable. The effect depends on reloading.
 This does not establish an initial world-entry saving or an FPS change.
 
+## First load
+
+Both profiles defer Veil's bundled light and post targets. The manager keeps
+the latest dimensions through resizes and runs Veil's original builder and
+clear when a caller first requests a target. It restores the caller's texture,
+renderbuffer, pixel upload buffer, separate read and draw bindings, viewport
+and write masks. Depth, resolution, formats and manual clearing stay unchanged.
+
+This applies only to the two definitions from `mod/veil`. End Sea shadows,
+custom packs, manual buffers and editor definitions keep their existing
+allocation paths. Asking for the full framebuffer map opens both targets.
+The view stays live, so future reloads on that manager allocate immediately.
+Moving creation can change iteration order.
+
+The first-load fixture uses the same .8 definitions and reload fix in both
+processes. The eager control labels the resources as a custom pack. The table
+shows the eager process minus the deferred process in decimal MB. Each cell
+uses three physical footprint samples after a two-second wait. Each row
+represents one pair. The final column times the first Java lookup on the
+deferred path in milliseconds, without waiting for GPU completion.
+
+| Profile | Resolution | Before use | Light open | Both open | Light / post ms |
+|---|---|---:|---:|---:|---:|
+| Normal | 1920 × 1080 | 46.4 | 20.2 | 3.4 | 7.98 / 1.46 |
+| Normal | 3456 × 2168 | 174.0 | 74.4 | 17.4 | 12.00 / 0.80 |
+| Compact | 1920 × 1080 | 48.1 | 18.8 | 2.1 | 5.67 / 0.59 |
+| Compact | 3456 × 2168 | 165.6 | 65.8 | 2.5 | 7.07 / 0.46 |
+
+Veil requests lighting during world rendering even with no visible lights.
+The first column of savings applies only until that request. A post pipeline
+or inspector can open both targets. Once both are open there is no storage
+saving from deferral. Treat the remaining difference as run-to-run variation.
+In the deferred process itself the post target added 16.7 MB at 1080p and
+57–60 MB at the larger size. These measurements do not add to the reload
+numbers or establish a whole-game memory minimum.
+
+An earlier trial mixed setup reloads into each process and sampled after
+350 ms. Its fully opened controls differed by up to 186 MB. The table uses
+fresh processes without those reloads. Check first-frame cost in game,
+especially the first light lookup.
+
 ## Dynamic textures
 
 Veil also creates five screen-sized images for albedo, normals, light coordinates,
@@ -64,13 +105,14 @@ images. Recheck dedicated GPU allocation and first activation on Windows.
 ## Reproduction
 
 Use Java 21, the .8 client and existing NeoForge development caches. Run from
-the repository root. Each invocation uses disposable files. The last two need
+the repository root. Each invocation uses disposable files. The last three need
 a desktop OpenGL context and open only hidden windows.
 
 ```sh
 ~/.local/bin/agent-check --gib 1.5 -- bash tools/perf/check-veil-buffers.sh "$GAME"
 ~/.local/bin/agent-check --gib 1.5 -- bash tools/perf/check-veil-buffers.sh "$GAME" --gl
 ~/.local/bin/agent-check --gib 1.5 -- bash tools/perf/check-veil-buffers.sh "$GAME" --mac
+~/.local/bin/agent-check --gib 1.5 -- bash tools/perf/check-veil-buffers.sh "$GAME" --mac-start
 ```
 
 The fixture transforms the pinned managers and private texture record. It checks

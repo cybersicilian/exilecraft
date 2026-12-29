@@ -1,4 +1,4 @@
-"""Offline macOS process measurements of Veil's five dynamic textures."""
+"""Offline macOS process measurements of Veil first load or reloads and dynamic textures."""
 import json
 import statistics
 import subprocess
@@ -7,11 +7,18 @@ import time
 from playbench.mac import MacCounters
 
 
+start = len(sys.argv) > 2 and sys.argv[2] == "--mac-start"
+stages = (["start", "idle", "lighting", "effects", "end"] if start else
+          ["empty", "hd", "high", "one", "all", "released",
+           "beforeReload", "loaded0", "freed0", "loaded1", "freed1", "loaded2", "freed2"])
+
+
 def measure(base, compact, arm, high):
     cmd = ["java", "-XstartOnFirstThread", "-ea", "-Xms192m", "-Xmx192m", "-XX:+AlwaysPreTouch",
            "-XX:+UseSerialGC", "-XX:ActiveProcessorCount=1", "-XX:TieredStopAtLevel=1",
            "-Djava.awt.headless=true", "-Dfixture.measure=true", "-Dexilecraft.compact=" + compact,
-           "-Dfixture.high=" + str(high).lower(), "-Dfixture.deferred=" + str(arm == "auto").lower(), "-cp", arm + ":" + base, "CheckVeilGL"]
+           "-Dfixture.high=" + str(high).lower(), "-Dfixture.deferred=" + str(arm == "auto").lower(),
+           "-Dfixture.start=" + str(start).lower(), "-cp", ("auto" if start else arm) + ":" + base, "CheckVeilGL"]
     result = {}
     verified = False
     with subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True) as proc:
@@ -21,7 +28,7 @@ def measure(base, compact, arm, high):
                 name = line.split()[1]
                 if name in result:
                     raise RuntimeError(name)
-                time.sleep(.35)  # Let the driver settle before sampling each stage.
+                time.sleep(2 if start else .35)  # Let the driver settle before sampling each stage.
                 points = []
                 for _ in range(3):
                     points.append(counter.sample()["physicalBytes"])
@@ -29,13 +36,12 @@ def measure(base, compact, arm, high):
                 result[name] = statistics.median(points)
                 proc.stdin.write("x")
                 proc.stdin.flush()
-            elif line.startswith("Verified Veil framebuffer ownership"):
+            elif line.startswith("PASS start " if start else "Verified Veil framebuffer ownership"):
                 verified = True
                 print(line.strip(), file=sys.stderr)
             elif line.startswith("PASS "):
                 print(line.strip(), file=sys.stderr)
-        if proc.wait() or not verified or list(result) != ["empty", "hd", "high", "one", "all", "released",
-                "beforeReload", "loaded0", "freed0", "loaded1", "freed1", "loaded2", "freed2"]:
+        if proc.wait() or not verified or list(result) != stages:
             raise RuntimeError("Incomplete fixture")
     return result
 
