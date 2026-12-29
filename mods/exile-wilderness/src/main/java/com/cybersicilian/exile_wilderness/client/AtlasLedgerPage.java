@@ -1,13 +1,12 @@
 package com.cybersicilian.exile_wilderness.client;
 
-import com.cybersicilian.exile.rules.survey.Readings.Instrument;
 import com.cybersicilian.exile_core.ledger.client.LedgerCtx;
 import com.cybersicilian.exile_core.ledger.client.LedgerPages;
-import com.cybersicilian.exile_core.survey.Survey;
 import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.cybersicilian.exile_wilderness.world.atlas.AtlasContents;
 import com.cybersicilian.exile_wilderness.world.atlas.AtlasFinder;
 import com.cybersicilian.exile_wilderness.world.atlas.AtlasItem;
+import com.cybersicilian.exile_wilderness.world.atlas.AtlasView;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import java.util.ArrayList;
@@ -26,8 +25,8 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 /**
  * The atlas in the Ledger (#3207): the World chapter's last page, there while you carry an atlas with maps of the land
  * you're in. Its maps are laid across both pages as one plate in the fantasy map's hand ({@link FantasySheets} for the
- * ground, {@link FantasyGlyphs} for its drawings), with the atlas's own names ({@link AtlasNames}), you (once you carry
- * a compass), a compass rose and a scale bar. It opens centred on you; drag to pan and scroll to zoom about the cursor.
+ * ground, {@link FantasyGlyphs} for its drawings), with the atlas's own names ({@link AtlasNames}), you, your party,
+ * your pins, a compass rose and a scale bar. It opens centred on you; drag to pan and scroll to zoom about the cursor.
  */
 @EventBusSubscriber(modid = ExileWilderness.MODID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class AtlasLedgerPage implements LedgerPages.Page {
@@ -75,13 +74,14 @@ public final class AtlasLedgerPage implements LedgerPages.Page {
         float ppb = ZOOMS[zoom];
         GuiGraphics g = c.g();
         com.cybersicilian.exile_wilderness.geo.FantasyPlate.SeatMark hovered = null;
+        List<Component> tips;
         g.enableScissor(p[0], p[1], p[2], p[3]);
         try {
             drawSheets(g, p, sheets, ppb);
             FantasyGlyphs.draw(g, p, sheets, dim(), cx, cz, ppb);
             hovered = FantasyOverlays.draw(g, p, dim(), cx, cz, ppb, c.mouseX(), c.mouseY());
             AtlasNames.draw(g, mc.level, p, sheets, cx, cz, ppb);
-            drawYou(g, p, player, ppb);
+            tips = AtlasSymbols.draw(g, new AtlasView(p, cx, cz, ppb), player, atlas, c.mouseX(), c.mouseY(), false, 1);
         } finally {
             g.disableScissor();
         }
@@ -89,7 +89,10 @@ public final class AtlasLedgerPage implements LedgerPages.Page {
         g.renderOutline(p[0] + 2, p[1] + 2, p[2] - p[0] - 4, p[3] - p[1] - 4, BRASS);
         AtlasFurniture.rose(g, c.font(), p[0] + 16, p[1] + 26);
         AtlasFurniture.scaleBar(g, c.font(), p, ppb);
-        if (hovered != null && in(c.mouseX(), c.mouseY())) {
+        if (!tips.isEmpty()) {
+            if (hovered != null) tips.add(Component.literal(hovered.name()));
+            g.renderComponentTooltip(c.font(), tips, c.mouseX(), c.mouseY());
+        } else if (hovered != null && in(c.mouseX(), c.mouseY())) {
             g.renderTooltip(c.font(), Component.literal(hovered.name()), c.mouseX(), c.mouseY());
         }
     }
@@ -153,13 +156,5 @@ public final class AtlasLedgerPage implements LedgerPages.Page {
             pose.popPose();
         }
         RenderSystem.disableBlend();
-    }
-
-    /** You, once you carry a compass: the atlas's arrow. */
-    private void drawYou(GuiGraphics g, int[] p, LocalPlayer player, float ppb) {
-        if (!Survey.carries(player, Instrument.COMPASS)) return;
-        float x = (p[0] + p[2]) / 2f + (float) ((player.getX() - cx) * ppb);
-        float y = (p[1] + p[3]) / 2f + (float) ((player.getZ() - cz) * ppb);
-        Minimap.arrow(g, x, y, player.getYRot());
     }
 }

@@ -3,9 +3,9 @@ package com.cybersicilian.exile_wilderness.client;
 import com.cybersicilian.exile_core.ledger.client.ListSearch;
 import com.cybersicilian.exile_core.ledger.client.ListSearch.Filter;
 import com.cybersicilian.exile_wilderness.world.atlas.AtlasContents;
+import com.cybersicilian.exile_wilderness.world.atlas.AtlasPin;
 import com.cybersicilian.exile_wilderness.world.atlas.AtlasPlaces;
 import com.cybersicilian.exile_wilderness.world.atlas.AtlasPlaces.Mark;
-import com.cybersicilian.exile_wilderness.world.atlas.AtlasPlaces.Place;
 import com.cybersicilian.exile_wilderness.world.places.PlaceMaps.Label;
 import com.mojang.blaze3d.vertex.PoseStack;
 import java.util.ArrayList;
@@ -43,6 +43,11 @@ final class LandmarkList {
         }
     }
 
+    /** Handwritten entries have no generated map decoration. */
+    record Place(@Nullable Label label, String name, int x, int z) {}
+    private List<AtlasPin> readPins = List.of();
+    private String readDimension = "";
+
     private final Font font;
     private final Consumer<Place> centre;
     private final ListSearch<Place> search = new ListSearch<>(p -> p.name() + " " + kind(p.label()).getString());
@@ -71,11 +76,14 @@ final class LandmarkList {
      * Reads the sheets' lettering; far sheets arrive a moment after the atlas opens. Asked every frame, it reads
      * every {@link #READ_EVERY} ticks or when the sheets change (it used to walk every name of every sheet each frame).
      */
-    void read(ClientLevel level, List<AtlasContents.Sheet> sheets) {
+    void read(ClientLevel level, List<AtlasContents.Sheet> sheets, List<AtlasPin> pins) {
+        String dim = level.dimension().location().toString();
         long now = level.getGameTime();
-        if (sheets.size() == readSheets && now >= readAt && now - readAt < READ_EVERY) {
+        if (readDimension.equals(dim) && pins.equals(readPins) && sheets.size() == readSheets && now >= readAt && now - readAt < READ_EVERY) {
             return;
         }
+        readPins = pins;
+        readDimension = dim;
         readAt = now;
         readSheets = sheets.size();
         List<AtlasPlaces.Seen> seen = new ArrayList<>();
@@ -92,7 +100,13 @@ final class LandmarkList {
                 }
             }
         }
-        List<Place> merged = AtlasPlaces.merge(seen);
+        List<Place> merged = new ArrayList<>();
+        for (AtlasPin pin : pins) {
+            if (pin.dimension().equals(dim)) merged.add(new Place(null, pin.name(), pin.x(), pin.z()));
+        }
+        for (var place : AtlasPlaces.merge(seen)) {
+            merged.add(new Place(place.label(), place.name(), place.x(), place.z()));
+        }
         if (!merged.equals(places)) {
             places = merged;
         }
@@ -200,6 +214,7 @@ final class LandmarkList {
 
     private static List<Filter<Place>> filters() {
         List<Filter<Place>> out = new ArrayList<>();
+        out.add(new Filter<>("kind", "pin", icon(null), kind(null), p -> p.label() == null));
         for (Label l : Label.values()) {
             if (AtlasPlaces.listed(l) && l != Label.CAVERN) { // towns below the ground stay under Villages: one filter for towns
                 out.add(new Filter<>("kind", l.name(), icon(l), kind(l), p -> p.label() == l || l == Label.VILLAGE && p.label() == Label.CAVERN));
@@ -208,11 +223,13 @@ final class LandmarkList {
         return out;
     }
 
-    private static Component kind(Label l) {
+    private static Component kind(@Nullable Label l) {
+        if (l == null) return AtlasSymbols.text("kind.pin");
         return Component.translatable("screen.exile_wilderness.atlas.kind." + l.name().toLowerCase(Locale.ROOT));
     }
 
-    private static ItemLike icon(Label l) {
+    private static ItemLike icon(@Nullable Label l) {
+        if (l == null) return Items.RED_BANNER;
         return switch (l) {
             case PEAK -> Items.STONE;
             case VILLAGE, CAVERN -> Items.BELL;

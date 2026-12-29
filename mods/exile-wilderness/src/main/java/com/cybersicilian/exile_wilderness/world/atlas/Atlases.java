@@ -2,6 +2,7 @@ package com.cybersicilian.exile_wilderness.world.atlas;
 
 import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.cybersicilian.exile_wilderness.block.WildBlocks;
+import java.util.List;
 import java.util.function.Supplier;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
@@ -21,6 +22,9 @@ public final class Atlases {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<AtlasContents>> CONTENTS =
             COMPONENTS.register("atlas", () -> DataComponentType.<AtlasContents>builder()
                     .persistent(AtlasContents.CODEC).networkSynchronized(AtlasContents.STREAM_CODEC).build());
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<List<AtlasPin>>> PINS =
+            COMPONENTS.register("atlas_pins", () -> DataComponentType.<List<AtlasPin>>builder()
+                    .persistent(AtlasPin.CODEC).networkSynchronized(AtlasPin.STREAM).build());
     public static final DeferredItem<AtlasItem> ATLAS = WildBlocks.ITEMS.register("atlas", () -> new AtlasItem(new Item.Properties()));
     public static final DeferredRegister<RecipeSerializer<?>> SERIALIZERS =
             DeferredRegister.create(Registries.RECIPE_SERIALIZER, ExileWilderness.MODID);
@@ -39,6 +43,7 @@ public final class Atlases {
         NeoForge.EVENT_BUS.addListener(AtlasTicker::onClone);
         CompassBearing.init(modBus);
         modBus.addListener(AtlasBind::register);
+        modBus.addListener(AtlasPin.Edit::register);
         modBus.addListener(SurveyReadings::register); // the theodolite's and star chart's layers (#1790)
     }
 }

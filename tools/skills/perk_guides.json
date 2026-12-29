@@ -3031,8 +3031,8 @@
   "how": "Works by itself: at night under open sky, the compass card shows north, east, south and west without a compass."
  },
  "navigation.waymark": {
-  "needs": "a compass",
-  "how": "Sneak and use a compass on a block to pin your own mark there on the card; do it again there to lift it."
+  "needs": "an atlas or a compass",
+  "how": "Shift-click explored ground in the open atlas to name a pin. Shift-click a pin to edit or remove it. Sneak and use a compass on a block to set your one compass mark, then repeat to lift it."
  },
  "observation.appraiser": {
   "needs": "",

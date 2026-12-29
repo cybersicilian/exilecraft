@@ -66,10 +66,10 @@
         {
           "id": "waymark",
           "name": "Waymark",
-          "text": "sneak and use a compass on a block to pin your own pip on the card, one at a time",
+          "text": "name pins on charted ground in an atlas and mark one spot on your compass card",
           "level": 25,
-          "needs": "a compass",
-          "how": "Sneak and use a compass on a block to pin your own mark there on the card; do it again there to lift it."
+          "needs": "an atlas or a compass",
+          "how": "Shift-click explored ground in the open atlas to name a pin. Shift-click a pin to edit or remove it. Sneak and use a compass on a block to set your one compass mark, then repeat to lift it."
         },
         {
           "id": "back_bearing",

@@ -1455,6 +1455,14 @@ filled map is the survey map (#239). The plan and what's left is #520.
     list grows as you explore; the villages, landmarks and landforms wait for the sextant, as on the map. Hovering one
     rings it on the plate, or points to it from the edge; clicking brings it to the middle.
   - M opens the atlas you carry, wherever it is (`client/AtlasKey`, Ian, 2026-12-04); without one M does nothing.
+  - **Find the party.** Your ring becomes a facing arrow when you carry a compass. Blue diamonds mark awake
+    party members in this dimension. Edge pointers show which way to pan. A number groups nearby symbols
+    (a plus on the minimap). Hover for names and distances. Press **F** to frame the party at the nearest
+    practical scale and **Space** to centre on yourself. Distant members beyond the widest view keep their pointers.
+  - **Write on the map.** With Waymark (Navigation 25), **Shift-click** explored ground in the open atlas, type
+    a name and press Enter. Shift-click a red flag to rename or remove it. Search for pins in Landmarks and
+    click a result to centre the map. A book holds 64 pins across dimensions. Anyone who carries the book
+    can read them. Copying it gives the new atlas its own copy of the pins. For a party meeting use Rendezvous.
   - Other systems' layers lie over its maps and the minimap (`client/AtlasLayers`, Exile Core's `map/MapLayers`;
     Ian, 2026-12-04: MineTorio's map screen "Fold into atlas", #2105): air pollution as a sooty wash per chunk,
     the biter nests a radar has charted (`pollution/NestChart`, shared by everyone in the dimension), MineTorio's
@@ -1473,7 +1481,7 @@ filled map is the survey map (#239). The plan and what's left is #520.
   - It sends the maps round you to your client itself (vanilla sends only maps carried loose), as patches of what
     changed.
 - **The minimap** (`client/Minimap`): the atlas's maps laid edge to edge round you, north up, at the bottom right, with
-  your arrow. It shows blank parchment where the atlas has no map, nothing without an atlas, and icons but no names.
+  your position, companions and pins. It shows blank parchment where the atlas has no map, nothing without an atlas, and icons but no names.
   It is the pack's one minimap: MineTorio's is cut (Ian, 2026-12-03; Exile Compat's `minetorio.NoMinimapMixin`), and
   so is the key to its full map screen, M (Ian, 2026-12-04; `minetorio.CutKeysMixin`).
 - **Checking it:** the Lens tour `atlas`.

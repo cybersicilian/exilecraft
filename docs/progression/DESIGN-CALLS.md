@@ -18279,3 +18279,7 @@ Keep Survival acceptance on #3705.
 ## Deep mine: reachable low flame (2026-12-28, #3758)
 
 Deep stone contributes 0.125 firedamp and 0.25 blackdamp per cut, so a fresh still working can show low before blue; seams still add 3 firedamp and blue takes priority. The lamp holds the last cut’s reading until another cut, including one exposed to the sky. BC27 alpha.20261227 shipped 0.5 firedamp per deep cut and cannot reach low through ordinary sampling.
+
+## Party positions and Waymark pins (2026-12-28, #3799)
+
+A traveller can find their party from the first atlas. The compass supplies heading. The existing Navigation 25 Waymark perk lets a traveller write on explored ground. This preserves the survey tools and keeps Rendezvous useful for announcing a meeting point to the whole party. The atlas carries its ink, so a copied book serves as a route guide and later edits stay with each copy.

@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.company;
 
 import com.cybersicilian.exile.rules.company.Company;
 import com.cybersicilian.exile.rules.company.Company.Kind;
+import com.cybersicilian.exile_core.alchemy.ReagentBrews;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.event.CombatEvents;
 import com.cybersicilian.exile_core.event.SkillActs;
@@ -146,21 +147,31 @@ final class FellowEvents {
     private static void onTick(ServerTickEvent.Post e) {
         MinecraftServer server = e.getServer();
         if (server.getTickCount() % 20 != 0) return;
+        var flares = ReagentBrews.liveFlares(server.overworld().getGameTime());
         Set<UUID> sent = new HashSet<>();
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
             Optional<Company> party = Fellows.party(p);
+            if (party.isEmpty() && !MARKED.contains(p.getUUID())) continue;
             List<CompanyNet.Mark> marks = new ArrayList<>();
-            boolean headcount = com.cybersicilian.exile_core.skills.Social.headcount(p);   // Social 20: their health too (#2104)
-            party.ifPresent(c -> {
-                for (ServerPlayer o : Fellows.awake(server, c)) {
+            if (party.isPresent()) {
+                var awake = Fellows.awake(server, party.get());
+                boolean headcount = com.cybersicilian.exile_core.skills.Social.headcount(p);
+                for (ServerPlayer o : awake) {
                     if (o != p && o.level() == p.level() && !o.isSpectator()) marks.add(new CompanyNet.Mark(Characters.name(o), o.getX(), o.getZ(),
                             headcount ? o.getHealth() / Math.max(1, o.getMaxHealth()) : CompanyNet.Mark.NO_HEALTH));
-                    // a member's flare (the alchemy Flare, #2190) stands on everyone's bar for two minutes, the thrower's own too
-                    for (var f : com.cybersicilian.exile_core.alchemy.ReagentBrews.flares(p.serverLevel(), o.getUUID())) {
-                        marks.add(new CompanyNet.Mark("\u2726 " + Characters.name(o), f.x(), f.z(), CompanyNet.Mark.NO_HEALTH));
+                }
+                // People always fit first. Spend only remaining slots on live flares, newest first per thrower.
+                if (!flares.isEmpty()) {
+                    outer: for (ServerPlayer o : awake) {
+                        for (var f : flares.getOrDefault(o.getUUID(), List.of())) {
+                            if (marks.size() >= CompanyNet.Marks.LIMIT) break outer;
+                            if (!f.dimension().equals(p.level().dimension())) continue;
+                            String name = CompanyNet.Mark.FLARE + Characters.name(o);
+                            marks.add(new CompanyNet.Mark(name.substring(0, Math.min(64, name.length())), f.x(), f.z(), CompanyNet.Mark.NO_HEALTH));
+                        }
                     }
                 }
-            });
+            }
             if (marks.isEmpty() && !MARKED.contains(p.getUUID())) continue;
             ToClient.send(p, new CompanyNet.Marks(marks));
             if (!marks.isEmpty()) sent.add(p.getUUID());

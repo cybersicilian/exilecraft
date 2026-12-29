@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-28 · [Atlas #3799](https://github.com/cybersicilian/exilecraft/issues/3799)** · F frames the party. Waymark enables named pins. Targeted javac and 14 tests passed. Paired .9 play pending.
+
 **2026-12-28 · [Ponder scenes](docs/state-memory.md#deferred-ponder-scenes) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · sceneSuppliers off. The .8 replay deferred 117 of 129 scene classes and preserved 395 callback destinations. Check first guide, reload, frame times and process memory in both profiles.
 
 **2026-12-28 · Disguises [#3796](https://github.com/cybersicilian/exilecraft/issues/3796)** · Simple Hats use head vanity. The Wicked Mask uses the actual helmet slot. Targeted Java 21 compilation passed. Survival check pending.
@@ -109,6 +111,8 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 [Earlier checks, Landfall, Fathom pressure and December 20–27 archives](docs/handoff/earlier-checks-and-decisions-2026-12-28.md#earlier-checks).
 
 ## Triage
+
+- Human, S, #3799 — Check bearings, overlapping players and pins on two .9 clients.
 
 - Human, S, #3796 — Try Grandma, Gnome and plain Disguise over a helmet, then an imprinted Wicked Mask in the helmet slot.
 
@@ -237,6 +241,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3799](https://github.com/cybersicilian/exilecraft/issues/3799) — [Party atlas](docs/worldgen.md#maps-and-the-atlas) multiplayer check.
 
 - [#3796](https://github.com/cybersicilian/exilecraft/issues/3796) — Run the two disguise tests in VanityGameTest with Simple Hats and Species loaded. Verify the model, eye toggle, retrieval and imprint in survival.
 
@@ -407,6 +413,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md) · [17:06–18:01 MST](docs/handoff/deltas-2026-12-28-evening.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-28 23:09 MST** · codex-mcp-client · `main` `21c4707`→`f7b3384` (11 commits) · `h-749f98` — #3799 Atlas party view and Waymark pins. Targeted javac, 14 tests passed. **Next:** Check .9 paired clients under #3799. **Decided:** Show position to all, heading with compass. Store pins on the book. Group bearings and reserve packet space for people. **Issues:** opened #3799.
 - **2026-12-28 23:12 MST** · codex-mcp-client · `h-90ba2d` — Show Construction level 5 beneath Joinery on both inventories without hovering (#388). **Next:** Unbuilt per project policy.
 - **2026-12-28 23:12 MST** · codex-mcp-client · `main` `ae52109`→`976cd63` (15 commits) · `h-fcd73b` — #3709 Defer 117 of 129 Ponder scene classes in both profile replays. Verified 395 callback destinations and all three constructor suites. **Next:** Compare real guide ordering, text, animation and cold opens, reload and matched RAM and frame times when cleared. **Decided:** Opt-in only. Keep one reference for each of 12 slow classes eager. The benefit dropped to 0.49 MiB after all links.
 - **2026-12-28 23:08 MST** · codex-mcp-client · `main` `2a08c16`→`f7b3384` (10 commits) · `h-6267b7` — #3796 Simple Hats use head vanity and Wicked Mask uses helmet equipment. Java 21 and catalog checks passed. **Next:** Check #3796 in the combined game with both mods loaded. **Decided:** Use the upstream hat tag for cosmetic placement and a narrow equipment exception for Species, which reads the actual head slot. **Issues:** opened #3796.
@@ -415,15 +422,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-28 23:00 MST** · codex-mcp-client · `h-c53343` — #3790 First shelter: build the Wattle Door and Straw Bed at a fresh stump. **Next:** On the next combined build run ShelterGameTest and WhittleGameTest, then verify both placements, bed ownership, sleep, drops and upgrades in Survival. **Issues:** opened #3790.
 - **2026-12-28 23:03 MST** · codex-mcp-client · `main` `eb13962`→`cf38ecc` (9 commits) · `h-0d3f67` — #3793 Ledger chart cf38ecc903. Scroll the index and field notes separately, zoom out to find a step, or follow the compass. Targeted javac, 41 tests and offline layout passed. **Next:** Check the next combined build in game per #3793. No Gradle, launch or deployment. **Decided:** Keep vanilla disclosure, Wayfinder order and real recipes. Allocate markers only for the open chapter. **Issues:** opened #3793.
 - **2026-12-28 23:00 MST** · codex-mcp-client · `main` `2a08c16`→`91c1761` (5 commits) · `h-bb2148` — Joinery inventory hint (#388). Replaced unavailable grid controls with a lock and perk name on both screens. Aligned Ledger, Survivalist’s Guide and wiki. Java parse, layout, font, guide generation, five wiki tests and tip checks passed. **Next:** Unbuilt per project instructions. In the next combined client check both inventories before Joinery, after Joinery and after Fine Work. **Decided:** Use the synced result slot to follow perk changes. Keep the existing grants. Reserve Fine Work for expansion.
-- **2026-12-28 22:53 MST** · codex-mcp-client · `main` `9d07429`→`21c4707` (6 commits) · `h-825acc` — #3709 Veil textures on both profiles. Fixed Veil/Sable and Create Aeronautics shadow framebuffer leaks. After two reloads the GL fixture saved 98–101 MB at 1080p and 318–319 MB at 3456×2168. See docs/veil-buffers.md. **Next:** #3709 After #3750 clearance check reload, Iris, End Sea, dynamic light activation, FPS and total RAM on 8 GB Windows. No game, package or release. **Decided:** Manager-created targets alone participate in release. Five dynamic images expand by mask. No physical Mac saving from unused images alone. Shared veilBuffers with opt-out and version checks.
-- **2026-12-28 22:51 MST** · codex-mcp-client · `main` `666af9d`→`eb13962` (1 commit) · `h-50e5e1` — #3787 Required inventory fixes in Nightly .9. Export, local feed and paired manifest reject stale Exile Core on either side. All 22 offline tests and the Java 21 fixture passed. **Next:** Use the night9 inventory-3787.json requirement. Check the final .9 archive and paired gameplay under #3787. **Decided:** Rebuild from eb7a9d2c82 or later. Old .8 and dist classes each failed all ten substitutions. Preserve rollback and stage the pack label before layering.
-- **2026-12-28 22:49 MST** · codex-mcp-client · `main` `22f3b90`→`eb13962` (2 commits) · `h-ec2f1a` — #3792 Added a heart dial for timed treatments and healing drinks. Targeted javac, five geometry checks and 30 simulations passed. **Next:** Verify #3792 in the next paired build. **Decided:** Use active-hand ticks and the synced Splint Self perk so early release clears the dial and instant care has no timer. **Issues:** opened #3792.
-- **2026-12-28 22:47 MST** · codex-mcp-client · `main` `9d07429`→`666af9d` (3 commits) · `h-cabe01` — #3709 Opt-in model names keep deferred maps closed. 32,640 mixed keys matched, avoiding 522,240 wrapper bytes. **Next:** Check aliases and model overrides, property access, first draw, frame times and process memory on approved matched routes. **Decided:** Keep stateViews disabled. Point read results vary by grid. Naming preserves identity, public map access still opens the wrapper.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-28 22:43 MST** · codex-mcp-client · `h-73b5b0` — #3791 Landfall now teaches medicine in order from Awake. **Next:** Verify on next combined build per #3791. **Issues:** opened #3791.
-- **2026-12-28 22:32 MST** · codex-mcp-client · `h-47d6d9` — #3788 Stockpiles hold a quarter stack per oak crate. **Next:** Run StockpileGameTest and check crate visuals and variant retrieval on matching builds. **Issues:** opened #3788.
-- **2026-12-28 22:32 MST** · codex-mcp-client · `h-ce6767` — #3787 Inventory moves and crafting. **Next:** Run hand_work and paired chest, backpack and crafting checks in #3787. **Issues:** opened #3787.
-- **2026-12-28 22:27 MST** · codex-mcp-client · `h-7592ab` — #3709 Opt-in model index shares variant offsets, saving 12.58 MiB over .8 trial on census and 1.83 MiB on Light keys. **Next:** Check both events, item overrides, first draw, reload CPU, process footprint and frame times on approved matched runs.
 <!-- /composite:deltas -->
 
 Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

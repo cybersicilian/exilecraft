@@ -1,13 +1,12 @@
 package com.cybersicilian.exile_wilderness.client;
 
-import com.cybersicilian.exile.rules.survey.Readings.Instrument;
-import com.cybersicilian.exile_core.company.CompanyNet;
 import com.cybersicilian.exile_core.company.client.CompanyClient;
 import com.cybersicilian.exile_core.map.MapLayers;
-import com.cybersicilian.exile_core.survey.Survey;
 import com.cybersicilian.exile_wilderness.world.atlas.AtlasContents;
 import com.cybersicilian.exile_wilderness.world.atlas.AtlasFinder;
 import com.cybersicilian.exile_wilderness.world.atlas.AtlasItem;
+import com.cybersicilian.exile_wilderness.world.atlas.AtlasPin;
+import com.cybersicilian.exile_wilderness.world.atlas.AtlasView;
 import com.cybersicilian.exile_wilderness.world.gazetteer.Gazetteer;
 import com.cybersicilian.exile_wilderness.world.gazetteer.RegionReport;
 import com.cybersicilian.exile_wilderness.world.places.PlaceSync;
@@ -67,6 +66,8 @@ public final class AtlasScreen extends Screen {
     /** The hand the atlas was used from, or null for the one carried ({@link AtlasFinder}), opened by {@link AtlasKey}. */
     private final InteractionHand hand;
     private int zoom = START_ZOOM;
+    private Component notice;
+    private long noticeUntil;
     /** The block at the centre of the plate. */
     private double cx;
     private double cz;
@@ -114,7 +115,7 @@ public final class AtlasScreen extends Screen {
     protected void init() {
         page = new GazetteerPage(font);
         binding = new AtlasBinding(font);
-        landmarks = new LandmarkList(font, at -> {
+        if (landmarks == null) landmarks = new LandmarkList(font, at -> {
             cx = at.x() + 0.5;
             cz = at.z() + 0.5;
         });
@@ -188,7 +189,7 @@ public final class AtlasScreen extends Screen {
                 sheets.add(s);
             }
         }
-        landmarks.read(minecraft.level, sheets);
+        landmarks.read(minecraft.level, sheets, AtlasPin.read(atlas));
         int[] p = plate();
         if (listing()) {
             landmarks.draw(g, listBox(), mouseX, mouseY);
@@ -201,8 +202,8 @@ public final class AtlasScreen extends Screen {
         AtlasGraticule.draw(g, font, minecraft.level.dimension().location(), p, cx, cz, ppb()); // the sextant's lines (#1790)
         MapLayers.Mark mark = AtlasLayers.plate(g, view(p), p, cx, cz, ppb(), mouseX, mouseY); // air, nests, tags (#2105)
         AtlasNames.draw(g, minecraft.level, p, sheets, cx, cz, ppb()); // fixed size, none over another
-        drawYou(g, p, partialTick);
-        CompanyNet.Mark ally = drawParty(g, p, mouseX, mouseY);
+        List<Component> tips = AtlasSymbols.draw(g, new AtlasView(p, cx, cz, ppb()), minecraft.player,
+                atlas, mouseX, mouseY, false, partialTick);
         if (listing()) {
             landmarks.highlight(g, p, cx, cz, ppb());
         }
@@ -230,19 +231,19 @@ public final class AtlasScreen extends Screen {
         if (sheets.isEmpty()) {
             centred(g, Component.translatable("screen.exile_wilderness.atlas.empty"), (p[0] + p[2]) / 2, (p[1] + p[3]) / 2 - 4, FADED_INK);
         }
-        if (Math.abs(mouseX - (p[2] - 20)) < 14 && Math.abs(mouseY - (p[1] + 22)) < 14) {   // the keys wait on the rose's hover
-            g.renderTooltip(font, Component.translatable("screen.exile_wilderness.atlas.hint"), mouseX, mouseY);
-        }
-        if (listing()) {
-            landmarks.tooltip(g, mouseX, mouseY);
-        }
+        Component hint = notice != null && System.currentTimeMillis() < noticeUntil ? notice
+                : AtlasSymbols.text(AtlasPinScreen.unlocked() ? "controls" : "controls_locked");
+        g.drawCenteredString(font, hint, width / 2, b[3] + 6, 0xFFFFE6A8);
+        if (listing()) landmarks.tooltip(g, mouseX, mouseY);
         if (!loose.isEmpty()) {
             g.renderTooltip(font, loose, mouseX, mouseY);
-        }
-        if (mark != null) {
+        } else if (!tips.isEmpty()) {
+            if (mark != null) tips.add(mark.label());
+            g.renderComponentTooltip(font, tips, mouseX, mouseY);
+        } else if (mark != null) {
             g.renderTooltip(font, mark.label(), mouseX, mouseY);
-        } else if (ally != null) {
-            g.renderTooltip(font, Component.literal(ally.name()), mouseX, mouseY);
+        } else if (Math.abs(mouseX - (p[2] - 20)) < 14 && Math.abs(mouseY - (p[1] + 22)) < 14) {
+            g.renderTooltip(font, AtlasSymbols.text("hint"), mouseX, mouseY);
         }
     }
 
@@ -284,43 +285,6 @@ public final class AtlasScreen extends Screen {
         } finally {
             MapLabels.bare = false;
         }
-    }
-
-    /** You, once you carry a compass: the arrow, ringed in red ink so it reads over any ground. */
-    private void drawYou(GuiGraphics g, int[] p, float partialTick) {
-        LocalPlayer player = minecraft.player;
-        if (!Survey.carries(player, Instrument.COMPASS)) {
-            return;
-        }
-        double px = Mth.lerp(partialTick, player.xo, player.getX());
-        double pz = Mth.lerp(partialTick, player.zo, player.getZ());
-        float x = (p[0] + p[2]) / 2f + (float) ((px - cx) * ppb());
-        float y = (p[1] + p[3]) / 2f + (float) ((pz - cz) * ppb());
-        PoseStack pose = g.pose();
-        pose.pushPose();
-        pose.translate(x, y, 60);
-        pose.scale(1.5f, 1.5f, 1);
-        g.fill(-5, -5, 6, 6, 0x60A8322A);
-        Minimap.arrow(g, 0.5f, 0.5f, player.getViewYRot(partialTick));
-        pose.popPose();
-    }
-
-    /**
-     * The viewer's party members in this dimension (docs/companies.md, #1848), as the minimap draws them, a size up;
-     * the one under the mouse, if any, is returned for its name.
-     */
-    private CompanyNet.Mark drawParty(GuiGraphics g, int[] p, int mouseX, int mouseY) {
-        CompanyNet.Mark hovered = null;
-        for (CompanyNet.Mark m : CompanyClient.marks()) {
-            int x = Math.round((p[0] + p[2]) / 2f + (float) ((m.x() - cx) * ppb()));
-            int y = Math.round((p[1] + p[3]) / 2f + (float) ((m.z() - cz) * ppb()));
-            g.fill(x - 2, y - 2, x + 3, y + 3, 0xFF1A1008);
-            g.fill(x - 1, y - 1, x + 2, y + 2, CompassBar.ALLY | 0xFF000000);
-            if (Math.abs(mouseX - x) <= 3 && Math.abs(mouseY - y) <= 3) {
-                hovered = m;
-            }
-        }
-        return hovered;
     }
 
     /** A graduated neatline: inked rules with alternate ink and paper between them, one segment per 64 blocks. */
@@ -431,15 +395,19 @@ public final class AtlasScreen extends Screen {
             return true;
         }
         int[] p = plate();
-        if (mouseX < p[0] || mouseX > p[2] || mouseY < p[1] || mouseY > p[3]) {
+        if (mouseX < p[0] || mouseX >= p[2] || mouseY < p[1] || mouseY >= p[3]) {
             return super.mouseReleased(mouseX, mouseY, button);
+        }
+        if (hasShiftDown() && minecraft != null && minecraft.level != null) {
+            editPin(new AtlasView(p, cx, cz, ppb()), mouseX, mouseY);
+            return true;
         }
         if (askedAt != 0 && System.currentTimeMillis() - askedAt < ASK_TIMEOUT) {
             return true; // still surveying the last one
         }
         int bx = Mth.floor(cx + (mouseX - (p[0] + p[2]) / 2.0) / ppb());
         int bz = Mth.floor(cz + (mouseY - (p[1] + p[3]) / 2.0) / ppb());
-        if (charted(bx, bz)) {
+        if (minecraft != null && minecraft.level != null && AtlasPin.charted(minecraft.level, AtlasItem.contents(atlas()), bx, bz)) {
             double keepX = cx + (mouseX - (p[0] + p[2]) / 2.0) / ppb(); // the clicked point stays under the cursor
             entry = true;
             int[] q = plate();
@@ -462,30 +430,39 @@ public final class AtlasScreen extends Screen {
         askedAt = 0;
     }
 
-    /** Whether any map in the atlas has drawn the ground at this block. */
-    private boolean charted(int x, int z) {
-        ItemStack atlas = atlas();
-        if (atlas.isEmpty() || minecraft == null || minecraft.level == null) {
-            return false;
+    private void editPin(AtlasView view, double mx, double my) {
+        var level = minecraft.level;
+        String dim = level.dimension().location().toString();
+        ItemStack book = atlas();
+        List<AtlasPin> pins = AtlasPin.read(book);
+        AtlasPin pin = view.hit(pins, dim, mx, my);
+        int x = view.blockX(mx), z = view.blockZ(my);
+        if (!AtlasPinScreen.unlocked()) {
+            notice = AtlasSymbols.text("locked");
+        } else if (pin == null && pins.size() >= AtlasPin.LIMIT) {
+            notice = AtlasSymbols.text("full", AtlasPin.LIMIT);
+        } else if (pin == null && !AtlasPin.charted(level, AtlasItem.contents(book), x, z)) {
+            notice = AtlasSymbols.text("uncharted");
+        } else {
+            notice = null;
+            minecraft.setScreen(new AtlasPinScreen(this, hand, pin == null ? new AtlasPin(dim, x, z, "") : pin));
+            return;
         }
-        String dim = minecraft.level.dimension().location().toString();
-        for (AtlasContents.Sheet s : AtlasItem.contents(atlas).maps()) {
-            int half = s.half();
-            if (!s.dimension().equals(dim) || Math.abs(x - s.x()) >= half || Math.abs(z - s.z()) >= half) {
-                continue;
-            }
-            MapItemSavedData data = minecraft.level.getMapData(new MapId(s.id()));
-            if (data == null) {
-                continue;
-            }
-            int scale = 1 << s.scale();
-            int px = (x - (s.x() - half)) / scale;
-            int pz = (z - (s.z() - half)) / scale;
-            if (px >= 0 && px < 128 && pz >= 0 && pz < 128 && data.colors[px + pz * 128] != 0) {
-                return true;
-            }
+        noticeUntil = System.currentTimeMillis() + 3000;
+    }
+
+    private void fitParty(LocalPlayer player) {
+        double left = player.getX(), right = left, top = player.getZ(), bottom = top;
+        for (var member : CompanyClient.marks()) {
+            if (member.flare()) continue;
+            left = Math.min(left, member.x());
+            right = Math.max(right, member.x());
+            top = Math.min(top, member.z());
+            bottom = Math.max(bottom, member.z());
         }
-        return false;
+        cx = (left + right) / 2;
+        cz = (top + bottom) / 2;
+        zoom = Math.min(START_ZOOM, AtlasView.fit(plate(), right - left, bottom - top, ZOOMS));
     }
 
     @Override
@@ -524,6 +501,10 @@ public final class AtlasScreen extends Screen {
     @Override
     public boolean keyPressed(int key, int scan, int modifiers) {
         if (listing() && landmarks.keyPressed(key, scan, modifiers)) {
+            return true;
+        }
+        if (key == org.lwjgl.glfw.GLFW.GLFW_KEY_F && minecraft != null && minecraft.player != null) {
+            fitParty(minecraft.player);
             return true;
         }
         if (key == InputConstants.KEY_SPACE && minecraft != null && minecraft.player != null) {
