@@ -532,7 +532,6 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - **2026-12-29 16:26 MST** · codex-mcp-client · `h-657f00` — Verified all 250 large recipe pairs and 99 fitting bindings (#700). **Next:** Combined in-game play check with #3798.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-29 16:23 MST** · codex-mcp-client · `h-82930e` — All 67 material decisions approved. **Next:** Verify the two labels and ten recipes in paired play under #3798.
 <!-- /composite:deltas -->
 
