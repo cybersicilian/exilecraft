@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-28 · Bladder [#3803](https://github.com/cybersicilian/exilecraft/issues/3803)** · At 25% the pot appears and open ground works. Sneak and use the top of dirt, grass or sand with an empty main hand. First-use hint and guide updated. Unbuilt.
+
 **2026-12-28 · [Meadow art](tools/textures/meadow.py) · [#1781](https://github.com/cybersicilian/exilecraft/issues/1781)** · 0677e1b198 replaces 24 flower stages and ten goldenrod and sungrass textures. Offline models and seams checked. Nightly .9 verification under [#3798](https://github.com/cybersicilian/exilecraft/issues/3798).
 
 **2026-12-28 · [Household progression #3794](https://github.com/cybersicilian/exilecraft/issues/3794)** · Shelter parts now serve 15 household recipes. Twelve lanterns take panes. Saw, crafter and loom handle batches. Data checks pass. Survival pending.
@@ -211,20 +213,6 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 - Agents, M, #3341 — Check field notes, species, region edges and salt attraction on expiry.
 - Agents, S, #3699 — Teach plain use for posts and verify against whittling.
 
-- Agents, M, #3573 — Check LocalMobCapMixin applies and mob limits hold across moving players. Compare matched saves and entity counts for tick CPU, scheduling gaps, tag lookups and the late entity spike.
-- Agents, M, #3644 — Rank by the projected shrine start and recheck the installed seed with the original spread, links and biome gates.
-- Agents, S, #1484 — All 21 boss tables loaded. Check painting, disc and comparator on each first kill and the repeat table on refight.
-- Agents, M, #3636 — Resolve the frost and fed-tray checks, then verify natural digs, spell hits and gravity.
-- Agents, M, [#3463][gh3463] — Verify host batch results and recovery against a live provider when authorized.
-- Agents, M, #3638 — Trace the 17 intermittent Create Dragons Plus polishing IDs and continue the remaining pack audit.
-- Blocked, S, #3637 — Verify the older 504/1200 generation on its own next connection or with an authorized owner read.
-
-- Human, S, #3618 and #3613 — One client. Outline a smithy from the post, check its Works bill, bench worker and Jobs (O). File any faults.
-- Agents, S, #3626 — Command volley and builder waiting for materials must pass five runs straight or have the cause named.
-- Agents, S, [#3628][gh3628] — Ian’s Core and Wilderness build. Tick the sea creatures, eggs, traps, icons and worn wings table in one client.
-- Agents, S, [#3630][gh3630] + [#3631][gh3631] — Ian’s Core, Command and Wilderness boot. Verify desert, coast, taiga, swamp towns and hub rails against both issues.
-- Human, S, [#3629][gh3629] — Decide reuse of specialist outfits, job icons and Aviari blocks.
-
 ## Set up/run/test/deploy
 
 **One modded Minecraft at a time**, launched through `tools/game-slot`; rules and setup in [AGENTS.md](AGENTS.md).
@@ -241,6 +229,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3803](https://github.com/cybersicilian/exilecraft/issues/3803) — Run ContinenceGameTest.openGroundWorksAsSoonAsThePotAppears and check the gesture and Diary on the next combined build.
 
 - [#3794](https://github.com/cybersicilian/exilecraft/issues/3794) — Run `python3 -I tools/progression/check_household.py` and play the household routes on the next combined build. Check nearby pouch draws, crude glass and powered batches.
 
@@ -374,6 +364,20 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [gh3631]: https://github.com/cybersicilian/exilecraft/issues/3631
 [gh3629]: https://github.com/cybersicilian/exilecraft/issues/3629
 
+- Agents, M, #3573 — Check LocalMobCapMixin applies and mob limits hold across moving players. Compare matched saves and entity counts for tick CPU, scheduling gaps, tag lookups and the late entity spike.
+- Agents, M, #3644 — Rank by the projected shrine start and recheck the installed seed with the original spread, links and biome gates.
+- Agents, S, #1484 — All 21 boss tables loaded. Check painting, disc and comparator on each first kill and the repeat table on refight.
+- Agents, M, #3636 — Resolve the frost and fed-tray checks, then verify natural digs, spell hits and gravity.
+- Agents, M, [#3463][gh3463] — Verify host batch results and recovery against a live provider when authorized.
+- Agents, M, #3638 — Trace the 17 intermittent Create Dragons Plus polishing IDs and continue the remaining pack audit.
+- Blocked, S, #3637 — Verify the older 504/1200 generation on its own next connection or with an authorized owner read.
+
+- Human, S, #3618 and #3613 — One client. Outline a smithy from the post, check its Works bill, bench worker and Jobs (O). File any faults.
+- Agents, S, #3626 — Command volley and builder waiting for materials must pass five runs straight or have the cause named.
+- Agents, S, [#3628][gh3628] — Ian’s Core and Wilderness build. Tick the sea creatures, eggs, traps, icons and worn wings table in one client.
+- Agents, S, [#3630][gh3630] + [#3631][gh3631] — Ian’s Core, Command and Wilderness boot. Verify desert, coast, taiga, swamp towns and hub rails against both issues.
+- Human, S, [#3629][gh3629] — Decide reuse of specialist outfits, job icons and Aviari blocks.
+
 ## Known issues and gotchas
 
 - **#567 dynamic lights:** Immersive Lanterns is back (unofficial 1.0.7, not booted); the dynamic-light engine is still open. Findings and plan: [docs/handoff/dynamic-lights-567.md](docs/handoff/dynamic-lights-567.md).
@@ -419,6 +423,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md) · [17:06–18:01 MST](docs/handoff/deltas-2026-12-28-evening.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-28 23:15 MST** · codex-mcp-client · `h-67b818` — #3803 Day-one bladder relief. **Next:** Check the new GameTest and Survival controls on the next combined build (#3803). **Issues:** opened #3803.
 - **2026-12-28 23:16 MST** · codex-mcp-client · `main` `eb13962`→`ff75e88` (20 commits) · `h-9a8bce` — #1781 Meadow art 0677e1b198. Verified 34 cutouts and crossed previews offline. Coverage #297 reports 661 unrelated unowned textures. **Next:** Check the clearing in the combined .9 client (#3798). **Decided:** Use native stamps sized to the open blooms and mod_look for tinted grass and goldenrod.
 - **2026-12-28 23:15 MST** · codex-mcp-client · `h-2337f4` — #3709 Veil first load on both profiles. **Next:** Coordinate combined Nightly via memory receipt.
 - **2026-12-28 23:09 MST** · codex-mcp-client · `main` `21c4707`→`f7b3384` (11 commits) · `h-749f98` — #3799 Atlas party view and Waymark pins. Targeted javac, 14 tests passed. **Next:** Check .9 paired clients under #3799. **Decided:** Show position to all, heading with compass. Store pins on the book. Group bearings and reserve packet space for people. **Issues:** opened #3799.

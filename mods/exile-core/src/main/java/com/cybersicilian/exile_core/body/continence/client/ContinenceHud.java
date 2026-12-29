@@ -17,7 +17,6 @@ import net.neoforged.bus.api.IEventBus;
  */
 public final class ContinenceHud {
     static final ResourceLocation GAUGE = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "continence");
-    static final float SHOW_FROM = 0.25f;
     static final int CALM = 0xFFB8A878, NEED = 0xFFD08A2E, URGENT = 0xFFB03A2E;
 
     private ContinenceHud() {}
@@ -28,7 +27,7 @@ public final class ContinenceHud {
 
     static HudGauge.Reading read(LocalPlayer player, long nowMs) {
         float fill = ContinenceSync.clientFill;
-        if (fill < SHOW_FROM) return null;
+        if (fill < ContinenceEvents.CFG.minimumToGo()) return null;
         boolean urgent = fill >= ContinenceEvents.CFG.urgentAt();
         int colour = urgent ? URGENT : fill >= ContinenceEvents.CFG.needAt() ? NEED : CALM;
         return new HudGauge.Reading(fill, colour, HudGlyph.POT, urgent ? HudGauge.Signal.LOW : HudGauge.Signal.NONE);
