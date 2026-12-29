@@ -199,6 +199,46 @@ memory. Verify binding restoration with Veil and Iris before promotion.
 The isolated patch uses the shared trial gate with the individual
 `exilecraft.experiment.blurReload` property. Main has no such option.
 
+### First Aid Screen Effects
+
+The private #3709 trial in `work/postfx/medicine.patch` uses the newer
+[shared color buffer](cave-effects.md). Both the Light pilot and the
+published .8 Core lack that hook. The trial stays outside .9. It requires
+NeoForge 21.1.267, First Aid 1.3.6+neoforge1.21.1, Alex's Caves 1.1.3,
+the existing Effect Buffer Memory option and the individual shared trial
+flag `exilecraft.experiment.medicineTargets` in the patched client.
+
+The controller selects one of six bundled composite tiers. Each writes
+saturation to `swap`, reads it into `swap2` for the pain pulse, then blits
+to main. Neither intermediate needs depth. Only the first may borrow a
+color image because the middle pass needs both at once. Keep separate
+stencil attachments when requested. Preserve main depth, all three passes,
+the existing strength controls and the original path for pack overrides.
+
+| Active Effect at 3456 × 2168 | Additional Image Bytes | Difference in MiB |
+|---|---:|---:|
+| Original | 119,881,728 | 0 |
+| Trial with an empty pool | 59,940,864 | 57.16 |
+| Trial with a matching pooled color | 29,970,432 | 85.75 |
+
+These simulated storage figures assume four bytes per color or depth
+pixel and no stencil. They exclude main, any existing pool allocation,
+driver overhead and nested draws. At 1708 × 960 the corresponding
+differences are 12.51 and 18.76 MiB. The Light log reports First Aid
+setting a uniform 82.87 seconds before the first focused interval.
+Its duration is unknown. Credit zero against the gameplay median.
+
+The private replay in `work/postfx/evidence.zip` checks the pinned
+accessor, three renderer entry points and 256 option combinations.
+The woven PostChain reads the six shipped files. Simulated draw calls
+check distinct input and output images, uniform defaults and ordering
+over 48 loads, 1,440 ordinary calls and 72 nested calls. It checks 31
+fallback cases, repeated resizes, both disposal orders and standalone
+stencil and packed mask handling. No simulated handles remained live.
+After #3750, verify the actual source pack ID, other renderer mixins,
+pixel parity with and without stencil, reloads, effect transitions,
+physical memory and frame times before considering promotion.
+
 ## Offline evidence
 
 With Java 21, Python 3.11+, the cached ModDev dependencies and an installed client,

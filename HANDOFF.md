@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 13:11 MST, by codex-mcp-client: Launcher 1.1.6 build 107 signed and published #3706. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 13:24 MST, by codex-mcp-client: #3709 First Aid buffer replay. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -114,7 +114,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Pair nearby, Ledger, trade, quotes, panels and company_houses v2 per interaction-lag receipt. Check Monster Lore, party hitbox counts, tell_refresh with mixed permissions, outfit changes and Bestiary tracking on paired Core. Run PartyMobsGameTest and compare matched frame and tick times. Test gas, pack swaps, builds, trophies, owned chests and affiliations alongside prior #3801 checks.
 
-**2026-12-29 · #3709** · [Fixed heap](docs/state-memory.md#full-census-replay) and [model keys](docs/state-memory.md#combined-model-key-replay) offline. Trials off. Verify RAM, pixels and FPS after #3750.
+**2026-12-29 · #3709** · [State and model trials](docs/state-memory.md#full-census-replay) off. [First Aid](docs/state-memory.md#first-aid-screen-effects) private. Check RAM, pixels and FPS after #3750.
 
 **2026-12-29 · Favicons** · [Player site](https://mc.iancaltabiano.com/) and [Starfall Wiki](https://cybersicilian.github.io/exilecraft/) use `launcher/icons` for browser and touch icons. Published `910088ae8` and verified both live.
 
@@ -494,6 +494,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 13:24 MST** · codex-mcp-client · `main` `80ccd63`→`693596c` (8 commits) · `h-ccc772` — #3709 First Aid buffer replay. **Next:** Verify in play after #3750. **Decided:** Private patch only.
 - **2026-12-29 13:16 MST** · codex-mcp-client · `main` `0c54d6e`→`1fc0dc4` (39 commits) · `h-86908d` — #3461 Screened 1,617 perks and 356 feats. Changed 37 perks and 25 feats across combat, movement, workshops, field work, sleep, towns and trails. See tools/skills/mechanics_review.tsv. **Next:** #1821 #3749 Continue check_mechanics.py --open. 531 candidate gaps, 613 traces, 14 partial changes. Pair Core, Compat and Monster Expansion for #3798 trials. No build or launch. **Decided:** Keep an explicit unresolved queue. Description coverage and Java references cannot verify game behavior.
 - **2026-12-29 13:18 MST** · codex-mcp-client · `main` `c9360b0`→`95408a2` (11 commits) · `h-d8622e` — Shared server album 1fc0dc4b99 (#3737, #3798). Replaces private albums. 22 Java tests and two real screenshots through Minecraft NativeImage, upload, mock Jev and reopen passed. **Next:** #3798 paired build: verify two players, fog and shared sheets, reconnect, server restart and live Jev on/off per docs/location-screenshots.md. Keep public views reviewed. **Decided:** Bind a single PNG to the world and server map decoration. Serialize comparison per site and send previews only for explored labels. Stream native decode to fit real screenshots.
 - **2026-12-29 13:04 MST** · codex-mcp-client · `h-cf8a17` — #3709 Reduced structure placement allocations on both profiles. **Next:** #3798 Verify generation, facing, loot, RAM and frame times.
