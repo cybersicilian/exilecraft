@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 02:38 MST, by codex-mcp-client: #3709 Optional faceBytes packs two private baked face fields. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 03:14 MST, by codex-mcp-client: #3793 #3798 A2 Ledger search, chapter keys, queue and HUD f7fe45d03e + 65143963f4. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -70,7 +70,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · Wearables #3805** · Functional gear uses its native slots. Clothing use reaches vanity. Targeted Java compile and offline checks passed.
 
-**2026-12-29 · [Ledger #3793](https://github.com/cybersicilian/exilecraft/issues/3793)** · Search, keyboard map, chapter keys and session goal queue with HUD. Targeted javac, 51 tests and generation check passed. Live check pending.
+**2026-12-29 · Ledger #3793** · Search, keyboard, chapter keys and goal HUD. 51 checks passed. Live check pending.
 
 **2026-12-29 · [Regional roads #3806](https://github.com/cybersicilian/exilecraft/issues/3806)** · Regional chiefs feed realm seats. Public wealth, terrain, safety and robbery risk set paving when building starts. 52 targeted Java and five Rust tests, module check and 28 surfaces passed. Combined game check pending.
 
@@ -445,6 +445,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md) · [17:06–18:01 MST](docs/handoff/deltas-2026-12-28-evening.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 03:14 MST** · codex-mcp-client · `h-1be35a` — #3793 #3798 A2 Ledger search, chapter keys, queue and HUD f7fe45d03e + 65143963f4. **Next:** Playtest long notes, keyboard, gate and HUD with combined .9.
 - **2026-12-29 02:38 MST** · codex-mcp-client · `h-8f4c24` — #3709 Veil idle lighting and Mac depth match. **Next:** Verify both profiles in combined Nightly with first visible light, Iris, frame times, memory and Windows 8 GB.
 - **2026-12-29 02:38 MST** · codex-mcp-client · `h-f01749` — #3709 Optional faceBytes packs two private baked face fields. **Next:** Verify shader and culling visuals, resource reload, first draws, FPS, frame times and physical memory in both profiles.
 - **2026-12-29 01:55 MST** · codex-mcp-client · `main` `0677e1b`→`91397e4` (25 commits) · `h-5895a4` — #3804 Food HUD and Meals 768284f62b accepted by .9 source check. **Next:** Check Alt+Ledger, low and empty on paired .9. **Decided:** Use reserve for HUD v2 so the last calorie stays visible. **Issues:** opened #3804.
