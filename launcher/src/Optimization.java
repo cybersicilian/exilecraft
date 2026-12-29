@@ -87,6 +87,7 @@ enum Optimization {
     AIR_SCAN("airScan", "Acoustic scanning", "Reuse search data during AmbientSounds checks.", Rule.SHARED),
     CONTACTS("particleContacts", "Particle collisions", "Use less temporary memory when Sable checks particles near ships.", Rule.SHARED),
     CULLING("culling", "Visibility checks", "Reuse checks for hidden entities.", Rule.SHARED),
+    BIOME_COLORS("biomeColors", "Biome Colors", "Use less temporary memory when Alex’s Caves blends fog, light and sky colors.", Rule.SHARED),
     SKY_KEYS("skyKeys", "Sky textures", "Reuse the names of CelesTech sky textures.", Rule.SHARED),
     VERTEX("vertex", "Vertex data", "Reduce temporary objects when drawing CelesTech models.", Rule.SHARED),
     PATCH("emptyPatch", "Item data", "Reuse empty item data where supported.", Rule.SHARED),

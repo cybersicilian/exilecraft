@@ -115,6 +115,7 @@ Read `.exilecraft-optimizations.json` beside `.minecraft`. Schema 1 includes `ma
 | Shared | Acoustic scanning | `airScan` |
 | Shared | Particle collisions (Sable 2.0.6) | `particleContacts` |
 | Shared | Visibility checks | `culling` |
+| Shared | [Biome Colors](client-allocations.md#biome-colors) | `biomeColors` |
 | Shared | Sky textures | `skyKeys` |
 | Shared | Vertex data | `vertex` |
 | Shared | [Item data](client-allocations.md#derived-item-components) | `emptyPatch` |

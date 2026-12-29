@@ -35,6 +35,9 @@ public final class CheckOptimizationOptions {
             new Option("dimensionName", "sereneseasons", "DimensionNameMixin", "10.1.0.9", false),
             new Option("airScan", "ambientsounds", "AirPocketScannerMixin", "6.3.11", false),
             new Option("culling", "entityculling", "CullingRulesMixin", "1.12.2", false),
+            new Option("biomeColors", "alexscaves", "BiomeColorAccess", "1.1.3", false),
+            new Option("biomeColors", "alexscaves", "BiomeColorMixin", "1.1.3", false),
+            new Option("biomeColors", "alexscaves", "BiomeRgbMixin", "1.1.3", false),
             new Option("skyKeys", "celestech", "SkySpriteKeysMixin", "0.601.2", false),
             new Option("modelPrefix", "species", "CompactModelPrefixMixin", "4.1", false),
             new Option("meshes", "celestech", "CompactMeshMixin", "0.601.2", true),
@@ -114,7 +117,7 @@ public final class CheckOptimizationOptions {
             if (strings && item.key().equals("streamGeometry")) enabled = false;
             if (Boolean.getBoolean("exilecraft.originalFrameLoops") && switch (item.key()) {
                 case "slotNames", "slotOrder", "fastenerScan", "scopeProbe", "dimensionName" -> true;
-                case "airScan", "culling", "skyKeys", "attachmentNames" -> true;
+                case "airScan", "culling", "biomeColors", "skyKeys", "attachmentNames" -> true;
                 default -> false;
             }) enabled = false;
             check(item, enabled);

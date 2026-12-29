@@ -38,7 +38,7 @@ final class CheckOptimizations {
             assert off.resolve(profile, small).args().contains("-Dexilecraft.optimize.attachmentNames=false");
             assert off.with(ATTACHMENT_NAMES, Choice.ON).enabled(ATTACHMENT_NAMES, profile, small);
         }
-        for (var key : List.of(TOOLTIPS, HULL_SETTINGS, LIGHT_SECTIONS)) {
+        for (var key : List.of(TOOLTIPS, HULL_SETTINGS, LIGHT_SECTIONS, BIOME_COLORS)) {
             for (var profile : List.of(COMPACT, STANDARD, AUTO)) for (var machine : List.of(small, large)) {
                 assert auto.enabled(key, profile, machine);
                 String property = "optimize." + key.key;

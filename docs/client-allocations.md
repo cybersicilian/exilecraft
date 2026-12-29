@@ -44,7 +44,7 @@ It cannot force an absent or mismatched mod into the game.
 | Both profiles | `stateIds` | [NeoForge 21.1.267 registry](memory-budget.md#neoforge-block-state-ids). Disable to restore the original reverse map. |
 | Both profiles | `vertex`, `emptyPatch`, `modelPrefix`, `hud` | Original drawing order is preserved. Disabling `hud` restores the old per-pixel fill calls. |
 | Both profiles | `decocraft`, `registryNames`, `punchy`, `streamGeometry` | `punchy` controls tuning exports separately from deferred geometry. `exilecraft.fullGeometryStrings=true` wins over streaming. |
-| Both profiles | `airScan`, `culling`, `skyKeys` | `exilecraft.originalFrameLoops=true` bypasses all three. |
+| Both profiles | `airScan`, `culling`, `skyKeys`, `biomeColors` | `exilecraft.originalFrameLoops=true` bypasses all four. |
 | Both profiles | `hullSettings` | [Create Deep Seas 3.4.8](#submarine-hulls) only. Disable to restore the original config and sync paths. |
 | Both profiles | `tooltips` | Quark 4.1-489 only. Disable to restore the eager map per stack. |
 | Compact | `meshes`, `locations`, `sky` | `exilecraft.eagerClientAssets=true` bypasses meshes and picker locations. |
@@ -69,6 +69,50 @@ Each row measures its own fixture. Do not add rows or subtract them from the liv
 | Species 4.1, model key prefixes | Temporary allocation fell from 127.2 to 29.2 MiB. 470,805 comparisons agreed, including the same nine matches on the inventory. | Check emissive layers on reload. |
 | Iris 1.8.14-beta.1+mc1.21.1, 4,116 points | 8,640 fewer bytes per blend in the isolated path. All 216 ordered fetches and result bits matched. | A higher-priority Sodium redirect can win. Count no live saving without execution evidence. |
 | HUD, 256 six-gauge examples | Fill calls fell from 75,811 to 56,335, and with injuries from 149,527 to 97,291. All 53,269 cases and 21,614,409 ordered pixel writes agreed on the recording canvas. | Check small scales, short bars, numeric shadows, injuries, bandages and kit buttons in the client. The drawing harness measures no FPS. |
+
+## Biome Colors
+
+Alex’s Caves 1.1.3 blends light, sky, fog and underwater fog at the camera.
+Each blend visits 216 biome coordinates. In the .7 Compact recordings the
+allocation samples included vector additions in this loop and RGB conversions
+inside the mod’s color fetchers. The .8 pilot has the same Alex’s Caves jar.
+The recording identifies where objects were created. It cannot tell us how
+much memory they kept alive.
+
+Both profiles now use the same arithmetic as the existing sky blend. The
+mod still chooses the position, calls each color getter in order and applies
+its own brightness and dimension adjustments. Zero-weight samples still
+run. A 4,096-slot table stores one immutable vector and its exact RGB key
+per occupied slot. A collision replaces the entry. The table holds no
+biomes or worlds. Float blends and the unblended fog path are unchanged.
+The launcher’s **Biome Colors** switch controls all three hooks independently
+of Iris. Use `-Dexilecraft.optimize.biomeColors=false` to restore the mod’s
+original code.
+
+Run `bash tools/perf/check-biome-colors.sh "$GAME"` with Java 21. The
+offline check transforms the installed jar, isolates its three color
+callbacks and supplies a test level and biomes. It compares 10,240 results
+byte for byte, checks the sequence of 2,211,840 lookups by digest and covers
+custom vector types and changing RGB values. The measured batch uses the six
+bundled cave biomes, plains and lush caves for sky, fog and water colors.
+Light uses a test vector. Each process performs 16,384 blends per measured
+batch. The order of implementations reverses between profiles.
+
+| Allocation per Batch | Original | Shared Blend | Blend and RGB Reuse |
+| --- | ---: | ---: | ---: |
+| Normal, eight biomes | 371.88 MiB | 102.50 MiB | 1.25 MiB |
+| Compact, eight biomes | 371.88 MiB | 102.50 MiB | 2.00 MiB |
+| Normal, 256 including synthetic colors | 371.88 MiB | 102.50 MiB | 10.36 MiB |
+| Compact, 256 including synthetic colors | 371.88 MiB | 102.50 MiB | 11.11 MiB |
+
+The final eight-biome loop took 58 ms of thread CPU compared with 74 ms
+in Normal and 61 ms compared with 72 ms in Compact. The 256-color stress
+case was mixed (73 → 70 ms and 72 → 78 ms respectively). Smaller tables
+had more collisions. A full table with compressed references costs roughly
+272 KiB including entries and vectors. Allocation figures are cumulative on
+the calling thread. They do not measure process footprint or FPS. Verify
+color transitions in air and underwater, dimension changes and reload
+with and without Iris in the combined client.
 
 ## Submarine hulls
 
