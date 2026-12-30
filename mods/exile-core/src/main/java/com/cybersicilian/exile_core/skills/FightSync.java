@@ -44,7 +44,7 @@ public record FightSync(List<String> perks) implements CustomPacketPayload {
             Senses.GUT_FEELING, Senses.PINS_AND_NEEDLES, Senses.BODY_CLOCK,
             com.cybersicilian.exile_core.stamina.Stamina.LEDGE_HANG,
             "channeling.palm", "channeling.storm_within", "sentinel.shield_up", "sentinel.iron_grip",
-            "agility.skid_stop", "agility.handrail", "agility.kip_up", MovePerks.AGILITY_WALL_KICK, "archery.pick_the_shaft", "getting_ambushed.over_the_shoulder", "photography.frame_up", "photography.self_portrait", "skating.snowplough", "swimming.tread_water",
+            "agility.skid_stop", "agility.handrail", "agility.kip_up", MovePerks.AGILITY_WALL_KICK, "archery.pick_the_shaft", "getting_ambushed.over_the_shoulder", "photography.frame_up", "photography.self_portrait", "photography.spirit_photography", "skating.snowplough", "swimming.tread_water",
             FarmPerks.MUTATION_SENSE, TradePerks.SHARP_EYE, TradePerks.BARTER, HuntingPerks.TROPHY_SCORE, SmithingMakePerks.REMELT,
             com.cybersicilian.exile_core.food.EatingPerks.SNIFF);
 

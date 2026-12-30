@@ -24,6 +24,11 @@ public class FallGhostRenderer extends BossGeoRenderer<FallGhostEntity> {
     public void renderCubesOfBone(PoseStack pose, GeoBone bone, VertexConsumer buffer, int light, int overlay, int colour) {
         FallGhostEntity ghost = getAnimatable();
         int look = ghost == null ? 0 : ghost.look();
-        super.renderCubesOfBone(pose, bone, buffer, light, overlay, look == 1 ? LEAD : look == 2 ? HALF : TINT);
+        int tint = look == 1 ? LEAD : look == 2 ? HALF : TINT;
+        if (ghost != null && com.cybersicilian.exile_core.skills.SpiritLens.exposing(ghost)) {
+            tint |= 0xff000000;
+            light = net.minecraft.client.renderer.LightTexture.FULL_BRIGHT;
+        }
+        super.renderCubesOfBone(pose, bone, buffer, light, overlay, tint);
     }
 }

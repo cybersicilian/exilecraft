@@ -102,7 +102,6 @@ public final class OddJobsWaveNinePerks {
             BRINED_KEY = "exile_preserving_brined",
             JERKY_KEY = "exile_preserving_jerky",
             WAXED_RIND_KEY = "exile_preserving_waxed",
-            POSTCARD_POS_KEY = "exile_photo_postcard_pos",
             SALVAGE_REBUILT_KEY = "exile_salvage_rebuilt";
 
     private static final String REMOTE_HANDS_DAY = "exile_remote_hands_day";
@@ -145,11 +144,17 @@ public final class OddJobsWaveNinePerks {
                 || stack.is(Items.GRAVEL) || stack.is(Items.STICK) || stack.is(Items.POISONOUS_POTATO);
     }
 
-    /** Whether an item is a camera, photograph, or spyglass. */
-    public static boolean isCameraOrPhoto(ItemStack stack) {
-        if (stack.isEmpty()) return false;
-        String path = BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
-        return stack.is(Items.SPYGLASS) || path.contains("camera") || path.contains("photo") || path.contains("film");
+    /** Exposure supplies the active state on both sides, including the off hand. */
+    public interface Camera {
+        boolean isActive(ItemStack stack);
+    }
+
+    public static boolean lensOpen(net.minecraft.world.entity.player.Player p) {
+        return open(p.getMainHandItem()) || open(p.getOffhandItem());
+    }
+
+    private static boolean open(ItemStack stack) {
+        return stack.getItem() instanceof Camera camera && camera.isActive(stack);
     }
 
     /** Whether a block is a computer, turtle, or animatronic/mechanical puppet. */
@@ -306,7 +311,7 @@ public final class OddJobsWaveNinePerks {
             return;
         }
 
-        // Property: Show Round, Rent Holiday, Notice; Rummaging: Pawn; Photography: Photo Finish on villagers
+        // Property: Show Round, Rent Holiday, Notice; Rummaging: Pawn on villagers
         if (p.isSecondaryUseActive() && target instanceof AbstractVillager v) {
             if (ExileSkills.has(p, SHOW_ROUND)) {
                 v.getNavigation().moveTo(p, 1.0);
@@ -330,20 +335,6 @@ public final class OddJobsWaveNinePerks {
                 event.setCanceled(true);
                 return;
             }
-            if (ExileSkills.has(p, PHOTO_FINISH) && isCameraOrPhoto(held)) {
-                ItemStack pay = new ItemStack(Items.GOLD_INGOT, 2);
-                if (!p.getInventory().add(pay)) p.drop(pay, false);
-                Cue.done(level, v.blockPosition());
-                ExileXp.awardFirst(p, Skill.named("photography"), 7.0, "photo_finish");
-                return;
-            }
-        }
-
-        // Photography: Postcard — share photo location with a friend
-        if (p.isSecondaryUseActive() && target instanceof ServerPlayer friend && isCameraOrPhoto(held) && ExileSkills.has(p, POSTCARD)) {
-            CustomData.update(DataComponents.CUSTOM_DATA, held, tag -> tag.putLong(POSTCARD_POS_KEY, p.blockPosition().asLong()));
-            Cue.done(level, friend.blockPosition());
-            ExileXp.awardFirst(p, Skill.named("photography"), 5.0, "postcard");
         }
     }
 
@@ -352,28 +343,6 @@ public final class OddJobsWaveNinePerks {
         if (event.getHand() != InteractionHand.MAIN_HAND) return;
         ServerLevel level = p.serverLevel();
         ItemStack held = p.getMainHandItem();
-
-        // Photography: Candid, Long Lens, Spirit Photography
-        if (isCameraOrPhoto(held)) {
-            if (ExileSkills.has(p, CANDID)) {
-                p.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 60, 0, false, false));
-                ExileXp.awardFirst(p, Skill.named("photography"), 4.0, "candid");
-            }
-            if (ExileSkills.has(p, LONG_LENS)) {
-                ExileXp.awardFirst(p, Skill.named("photography"), 4.0, "long_lens");
-            }
-            if (ExileSkills.has(p, SPIRIT_PHOTOGRAPHY)) {
-                for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(24.0),
-                        m -> m != p && m.isAlive())) {
-                    if (e.isInvisible() || e instanceof Enemy) {
-                        e.addEffect(new MobEffectInstance(MobEffects.GLOWING, 160, 0));
-                    }
-                }
-                Cue.done(level, p.blockPosition());
-                ExileXp.awardFirst(p, Skill.named("photography"), 5.0, "spirit_photography");
-            }
-            return;
-        }
 
         // Preserving: Waxed Rind — crouch-use honeycomb with food in offhand
         if (p.isSecondaryUseActive() && held.is(Items.HONEYCOMB) && p.getOffhandItem().has(DataComponents.FOOD)

@@ -95,7 +95,7 @@ public final class ChartPerks {
     }
 
     /** Whether the map's area (128 pixels of {@code 2^scale} blocks round its centre) holds {@code pos}. */
-    static boolean covers(MapItemSavedData data, ServerLevel level, BlockPos pos) {
+    public static boolean covers(MapItemSavedData data, ServerLevel level, BlockPos pos) {
         int half = 64 << data.scale;
         return data.dimension == level.dimension() && Math.abs(pos.getX() - data.centerX) < half && Math.abs(pos.getZ() - data.centerZ) < half;
     }

@@ -89,7 +89,6 @@ final class PerkPicker extends Screen {
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingOut e)->pins.clear());
         NeoForge.EVENT_BUS.addListener(PerkPicker::movement);
         NeoForge.EVENT_BUS.addListener(PerkPicker::scroll);
-        NeoForge.EVENT_BUS.addListener(PerkPicker::grid);
         NeoForge.EVENT_BUS.addListener(PerkPicker::view);
         NeoForge.EVENT_BUS.addListener((InputEvent.InteractionKeyMappingTriggered e) -> {
             if (e.isUseItem() && hasAltDown()) {
@@ -105,21 +104,11 @@ final class PerkPicker extends Screen {
     private static void view(net.neoforged.neoforge.client.event.ClientTickEvent.Post event) {
         var mc=Minecraft.getInstance();
         boolean show=mc.screen==null && mc.player!=null && hasAltDown() && mc.options.keyPickItem.isDown()
-                && (com.cybersicilian.exile_core.character.Characters.has(mc.player,"owl_neck") || FightSync.clientHas("getting_ambushed.over_the_shoulder") || FightSync.clientHas("photography.self_portrait") && OddJobsWaveNinePerks.isCameraOrPhoto(mc.player.getMainHandItem()));
+                && (com.cybersicilian.exile_core.character.Characters.has(mc.player,"owl_neck") || FightSync.clientHas("getting_ambushed.over_the_shoulder") || FightSync.clientHas("photography.self_portrait") && OddJobsWaveNinePerks.lensOpen(mc.player));
         if(show==front) return;
         front=show;
         if(show) previous=mc.options.getCameraType();
         mc.options.setCameraType(show?net.minecraft.client.CameraType.THIRD_PERSON_FRONT:previous);
-    }
-    private static void grid(net.neoforged.neoforge.client.event.RenderGuiEvent.Post e) {
-        var mc=Minecraft.getInstance();
-        if(mc.player==null || !FightSync.clientHas("photography.frame_up") || !OddJobsWaveNinePerks.isCameraOrPhoto(mc.player.getMainHandItem())) return;
-        var g=e.getGuiGraphics();
-        int w=g.guiWidth(),h=g.guiHeight();
-        for(int i=1;i<=2;i++) {
-            g.hLine(0,w,h*i/3,0x80ffffff);
-            g.vLine(w*i/3,0,h,0x80ffffff);
-        }
     }
     private static void scroll(InputEvent.MouseScrollingEvent e) {
         var p=Minecraft.getInstance().player;
