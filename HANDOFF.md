@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 19:57 MST, by codex-mcp-client: #3709 .9 Compact filled 4 GiB at startup. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 20:13 MST, by codex-mcp-client: Starfall Wiki #3835 is live with recipe graphs and searchable ingredient tags. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -90,7 +90,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [Tooltip Pages #3826](https://github.com/cybersicilian/exilecraft/issues/3826) and [Cargo Quotes #3829](https://github.com/cybersicilian/exilecraft/issues/3829)** · [Item cards](docs/economy.md#what-the-player-sees) add 15 conditional topics, including quantity quotes, whole-lot routes and cart capacity. Counter previews now respect one-stack sales and local-order quotes exclude unsold remainder. Earlier 20 focused tests, offline tab checks and market GameTests passed; these corrections need combined client and trade verification in #3829.
 
-**2026-12-29 · [Starfall Wiki #3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · [Getting Started](https://cybersicilian.github.io/exilecraft/guide-getting-started.html) has four steps and a 16 KiB limit. [163 skill graphs](https://cybersicilian.github.io/exilecraft/cat-skills.html) use game sprites and stable perk links. Long directories show 60 entries per page. Item elements match the game’s built-in tables. [Field Guide #3817](https://github.com/cybersicilian/exilecraft/issues/3817) keeps trial notes across pages. [Checks](tools/wiki/README.md#player-copy).
+**2026-12-29 · [Starfall Wiki #3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Four starter steps, 163 skill graphs and 60 entries per page. [Recipe Chains #3835](https://github.com/cybersicilian/exilecraft/issues/3835) · Live. Hover, focus or tap # to browse tags. [Checks](tools/wiki/README.md#recipe-chains).
 
 **2026-12-29 · Ledger #3793** · Pinned goal HUD. Playtest pending.
 
@@ -517,16 +517,12 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-29 20:13 MST** · codex-mcp-client · `h-dcb37f` — Starfall Wiki #3835 is live with recipe graphs and searchable ingredient tags. **Next:** No release work required. **Issues:** opened #3835; closed #3835.
 - **2026-12-29 19:57 MST** · codex-mcp-client · `h-49d190` — #3709 .9 Compact filled 4 GiB at startup. **Next:** Compare bakeKeys and bakeVariants together against Compact on the same route after clearance.
 - **2026-12-29 19:40 MST** · codex-mcp-client · `h-165af8` — #3709 private model list patch saved 0.16 MiB of arrays for 100 sampled definitions and showed no Mac process saving. **Next:** After #3750 check actual model residency first, then reload, play frames, physical memory and first-use latency.
 - **2026-12-29 19:29 MST** · codex-mcp-client · `h-459720` — #3709 private state patch preserves direct renderer reads and saved 53 MiB of heap in a census fixture. **Next:** Check live trait sharing, redstone, interactions, lighting, frames and process memory after #3750.
 - **2026-12-29 19:24 MST** · me · `h-2fef04` — Audited existing #3827 source checks and added explicit combined settlement verification scenarios. **Next:** Run pinned-provider replay with immersivelanterns-1.0.7.jar, then complete #3827 runtime and Survival checks in #3798.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-29 19:20 MST** · codex-mcp-client · `h-2e6a94` — Nightly .9 and Launcher 1.1.7 build 108 are live. **Next:** No further reset or publish.
-- **2026-12-29 19:20 MST** · codex-mcp-client · `h-95d3f2` — #3798 Nightly .9 shipped on both feeds. **Next:** Keep #3798 for live multiplayer and visual checks, #3814 for real player sign-in and #3836 for the Bathhouse link. **Issues:** opened #3836.
-- **2026-12-29 19:14 MST** · codex-mcp-client · `h-c7cf45` — #3709 isolated class and model reads. **Next:** Check loader integration, GC and frame times after #3750.
-- **2026-12-29 18:58 MST** · codex-mcp-client · `h-b2d8e3` — #3709 Public ZIP replay matched 638,527 files across 418 active jars and reduced retained heap by 65 MiB. **Next:** Check cold mounts, loader integration, physical memory and frame times after #3750.
-- **2026-12-29 18:46 MST** · codex-mcp-client · `h-0e2aed` — #3829: corrected counter stack limits and local-order quote payment; documented physical storage constraint. **Next:** Verify corrected previews against real trades in the combined client, including storage and local orders; keep #3829 open.
 <!-- /composite:deltas -->
 
 ## Updating this document
