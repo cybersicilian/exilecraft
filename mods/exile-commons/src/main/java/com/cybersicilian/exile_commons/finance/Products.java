@@ -183,7 +183,12 @@ public final class Products {
     public static List<Form> actions(Statement s,Claim d) {
         List<Form> out=new ArrayList<>();
         String terms=d.terms();
-        if(!d.action().isEmpty()) out.add(form(d.action(),terms,d.instruction()));
+        boolean shortfall=d.kind().equals("SHORT") && d.live() && d.holder() &&
+                s.stores().getOrDefault(d.asset(),0L)<d.units();
+        if(!d.action().isEmpty() && !(shortfall && d.action().equals("Return")))
+            out.add(form(d.action(),terms,d.instruction()));
+        if(d.kind().equals("SHORT") && !d.live() && !d.writer())
+            out.add(form("Borrow and Sell","Post margin and sell the full loan into a real bid. Buyback costs can rise.","short "+d.id()));
         if(d.directed() && !d.live()) {
             if(!d.writer() && d.counter()==0)
                 out.add(form("Counter",terms,"counter "+d.id(),amount("Price Each",(int)Math.min(1_000_000,d.strike())),amount("Fee",1)));
@@ -203,8 +208,10 @@ public final class Products {
             switch(Kind.valueOf(d.kind())) {
                 case CREDIT -> out.add(form("Pay Charter",terms,"exercise "+d.id(),firm));
                 case SHORT,FUTURE -> {
+                    if(shortfall)
+                        out.add(form("Buy to Cover","Use posted margin and free cash only against a full return.","cover "+d.id()));
                     if(d.margin()==0) out.add(form("Add Margin",terms,"margin "+d.id(),amount("Beads",1)));
-                    if(d.kind().equals("SHORT") && d.margin()>0) out.add(form("Return",terms,"return "+d.id()));
+                    if(!shortfall && d.kind().equals("SHORT") && d.margin()>0) out.add(form("Return",terms,"return "+d.id()));
                 }
                 case LOAN,MORTGAGE,SAVINGS,BOND,SOVEREIGN,CONVERTIBLE -> {
                     if(d.kind().equals("SAVINGS")) out.add(form("Redeem",terms,"redeem "+d.id()));

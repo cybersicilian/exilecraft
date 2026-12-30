@@ -154,7 +154,7 @@ final class InstitutionalOrders {
         String who=f.key();
         for(Deal d:List.copyOf(b.deals.values())) {
             if(d.live() || b.counters.containsKey(d.id()) || d.end()<=b.day || !independent(f,d.writer()) ||
-                    !b.invited.getOrDefault(d.id(),who).equals(who) || d.units()!=1 ||
+                    !b.invited.getOrDefault(d.id(),who).equals(who) || (d.units()!=1 && d.kind()!=Kind.SHORT) ||
                     b.deals.values().stream().anyMatch(l->l.kind()==d.kind() && who.equals(l.holder()))) continue;
             long funds=limit(f), value=d.face(), cost=addExact(value,d.fee());
             if(d.kind()==Kind.FORWARD && who.equals(b.invited.get(d.id())) && needsInput(f,d.asset()) &&
@@ -188,11 +188,10 @@ final class InstitutionalOrders {
                     if(d.kind()==Kind.CALL && (bid==null || bid.price()<=cost || issuer.earnings()<=0)) continue;
                     if(d.kind()==Kind.PUT && (b.get(who,a)==0 || b.danger<45 || bid!=null && bid.price()+d.fee()>=value)) continue;
                     if(d.kind()==Kind.SHORT) {
-                        if(f.kind!=Trade.BROKER || bid==null || bid.price()<value || issuer.earnings()>=0 ||
+                        if(f.kind!=Trade.BROKER || bid==null || bid.units()<d.units() || bid.price()<d.price() || issuer.earnings()>=0 ||
                            funds<cost*3 || b.orders.size()>=490 || b.best(a,true,"")!=bid) continue;
-                        take(b,who,d);
-                        b.order(who,a,false,1,bid.price());
-                        return;
+                        if(ShortCover.open(b,d,who)) return;
+                        continue;
                     }
                 }
                 case CONVERTIBLE -> {
@@ -239,6 +238,13 @@ final class InstitutionalOrders {
             }
             if(!d.holder().equals(who) || d.end()<=b.day || !independent(f,d.writer())) continue;
             String a=d.asset(),id=""+d.id();
+            if(d.kind()==Kind.SHORT) {
+                if(b.get(who,a)>=d.units()) {
+                    command(b,who,new String[]{"return",id});
+                    continue;
+                }
+                if((b.calls.containsKey(d.id()) || d.end()==b.day+1) && ShortCover.execute(b,d)) continue;
+            }
             if(d.kind()==Kind.SHORT || d.kind()==Kind.FUTURE) {
                 long need=margin(b,d);
                 if(need>0 && need<=min(1_000_000L,limit(f))) command(b,who,new String[]{"margin",id,""+need});
@@ -254,16 +260,6 @@ final class InstitutionalOrders {
                     } else if(bid==null || bid.units()<d.units() || bid.price()*d.units()<=d.face()+d.fee() ||
                             d.kind()==Kind.CALL && limit(f)<d.face()) continue;
                     command(b,who,new String[]{"exercise",id});
-                }
-                case SHORT -> {
-                    if(b.get(who,a)<d.units() && d.end()==b.day+1 && b.orders.size()<490) {
-                        var ask=b.best(a,false,"");
-                        if(ask!=null && independent(f,ask.who()) && ask.units()>=d.units() &&
-                            ask.price()*d.units()<=limit(f) && !f.key().equals("f"+a.substring(1)) &&
-                            !b.firms.get(Integer.parseInt(a.substring(1))).failed)
-                            b.order(who,a,true,d.units(),ask.price());
-                    }
-                    if(b.get(who,a)>=d.units()) command(b,who,new String[]{"return",id});
                 }
                 case CREDIT -> {
                     if(f.kind!=Trade.TRADER || conditions.roads()==0) continue;

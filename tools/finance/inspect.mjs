@@ -14,6 +14,21 @@ try {
     p.setDefaultTimeout(60000);
     await p.goto(site+'/economy',{waitUntil:"domcontentloaded"});
     await p.locator('#capital').click();
+    if(process.env.SQUEEZE){
+      const reports=p.getByRole("table",{name:"Recent Settlements",includeHidden:true});
+      const issuer=p.locator("#filings details").filter({has:reports.filter({hasText:"Default"})});
+      const broker=issuer.filter({hasText:"Borrower"}).first();
+      if(!await broker.evaluate(el=>el.open))await broker.locator("summary").click();
+      assert.match(await broker.locator("summary .earn").innerText(),/-5/);
+      const history=broker.getByRole("table",{name:"Recent Settlements"});
+      assert.match(await history.innerText(),/Short[\s\S]*Borrower[\s\S]*Default/);
+      assert(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
+      await history.scrollIntoViewIfNeeded();
+      if(out&&width!==320)await p.screenshot({path:out+'/squeeze-'+width+'.png',fullPage:true});
+      assert.deepEqual(errors,[]);
+      await p.close();
+      continue;
+    }
     if(process.env.CASCADE){
       await p.locator('[name=q]').fill("Receiver Sales");
       const estate=p.locator('#filings details:visible');

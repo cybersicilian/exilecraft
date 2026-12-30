@@ -172,6 +172,11 @@ final class Contracts {
                 if(d.kind==Kind.PUT) TradingDesk.stock(b,d.asset,d.writer,who,d.units,d.face());
                 b.release(escrow,who); remove(b,d);
             }
+            case "short" -> require(ShortCover.open(b,d,who),"Use an open share loan with a full independent bid and funded collateral.");
+            case "cover" -> {
+                require(d.holder.equals(who) && d.kind==Kind.SHORT,"Share borrower only");
+                require(ShortCover.execute(b,d),"Need independent asks for every missing share and sufficient free cash. Return directly if already covered.");
+            }
             case "return" -> {
                 require(d.holder.equals(who)&&d.kind==Kind.SHORT,"Borrower only");
                 BranchRecord.record(b,d,RETURNED);
@@ -310,6 +315,7 @@ final class Contracts {
             b.entry(d.writer,event);
         }
         if(d.kind==Kind.WRIT && (!Salvage.ore(d) || d.end<=b.day)) b.writs.expire(b,d);
+        b.shortSales.remove(d.id);
         b.deals.remove(d.id); b.invited.remove(d.id); b.calls.remove(d.id);
         b.resale.remove(d.id); b.basis.remove(d.id); b.lastSale.remove(d.id);
     }
@@ -371,6 +377,7 @@ final class Contracts {
                 case POLICY -> outcome=Underwriting.adjudicate(b,d);
                 case SHORT -> {
                     outcome=b.get(h,d.asset)>=d.units?RETURNED:DEFAULT;
+                    if(outcome==DEFAULT) ShortCover.realize(b,d,b.cash(e));
                     if(b.get(h,d.asset)>=d.units) {
                         b.send(h,w,d.asset,d.units); b.release(e,h);
                     } else if(h.startsWith("f")) b.firms.get(Integer.parseInt(h.substring(1))).report(News.DEFAULT,b.day);

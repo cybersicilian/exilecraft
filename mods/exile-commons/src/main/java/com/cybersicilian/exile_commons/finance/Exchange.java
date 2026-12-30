@@ -48,6 +48,7 @@ public final class Exchange {
     Map<Integer,Contracts.Counter> counters=new TreeMap<>();
     Map<Integer,String> invited=new TreeMap<>();
     Map<Integer,Long> resale=new TreeMap<>(),basis=new TreeMap<>(),lastSale=new TreeMap<>();
+    Map<Integer,ShortCover.Sale> shortSales=new TreeMap<>();
     Map<Integer,Long> calls=new TreeMap<>();
     Map<String,List<String>> statements=new TreeMap<>();
     void entry(String who,String note) {
@@ -101,6 +102,7 @@ public final class Exchange {
         x.counters=new TreeMap<>(x.counters);
         x.invited=new TreeMap<>(x.invited);
         x.calls=new TreeMap<>(x.calls);
+        x.shortSales=new TreeMap<>(x.shortSales);
         x.resale=new TreeMap<>(x.resale);
         x.basis=new TreeMap<>(x.basis);
         x.lastSale=new TreeMap<>(x.lastSale);
@@ -206,6 +208,12 @@ public final class Exchange {
             require(claim!=null && claim.live() && claim.debt() && entry.getValue()>0 && entry.getValue()<=1_000_000,
                     "Orphaned loan transfer");
         }
+        shortSales.forEach((id,sale)->{
+            var d=deals.get(id);
+            require(d!=null && d.live() && d.kind()==Contracts.Kind.SHORT && sale.gross()>0 &&
+                sale.commission()>=0 && sale.commission()<sale.gross() && sale.gross()<=d.units()*1_000_000,
+                "Orphaned short sale");
+        });
         for(var id:calls.keySet()) {
             var d=deals.get(id);
             require(d!=null && d.live() && (d.kind()==Contracts.Kind.FUTURE || d.kind()==Contracts.Kind.SHORT),"Invalid margin call");
@@ -535,7 +543,7 @@ public final class Exchange {
                 actor=f.key();
                 a=Arrays.copyOfRange(a,2,a.length);
                 op=a[0];
-                require(Set.of("buy","sell","offer","forward","invite","take","exercise","cancel","close","assign","margin","return","list","unlist","purchase","sponsor","counter","agree","retract","decline","refuse","repay","instalment","redeem","claim","branch","recall","dispatch","receiver").contains(op),"Outside the charter");
+                require(Set.of("buy","sell","offer","forward","invite","take","exercise","cancel","close","assign","margin","return","cover","short","list","unlist","purchase","sponsor","counter","agree","retract","decline","refuse","repay","instalment","redeem","claim","branch","recall","dispatch","receiver").contains(op),"Outside the charter");
             }
             if(!Set.of("found","buy","sell","offer","forward","invite","exercise","margin","list","assign","merge","elect","counter","instalment","receiver").contains(op))
                 require(a.length==2,"Unexpected terms. Read /finance help");

@@ -209,6 +209,21 @@ public final class TradingDesk {
             }
             case "assign" -> note="Give the entire claim and its recovery rights to charter #"+a[2]+" for no payment.";
             case "list" -> note="Accept "+a[2]+" beads on sale. The buyer keeps repayment and collateral rights.";
+            case "short" -> {
+                var d=after.deals.get((int)number(a[1]));
+                var sale=after.shortSales.get(d.id());
+                note="Borrow and sell "+d.units()+" "+d.asset()+" for "+sale.gross()+" · commission "+sale.commission()+
+                    " · loan fee "+d.fee()+" · lock "+d.face()+" margin. Return shares by day "+d.end()+
+                    ". A rising price can require more margin. No seller is guaranteed. Default forfeits collateral.";
+            }
+            case "cover" -> {
+                var d=before.deals.get((int)number(a[1]));
+                var plan=ShortCover.quote(before,d);
+                note=plan.terms(d);
+                var sale=before.shortSales.get(d.id());
+                if(sale!=null && plan.units()==d.units()) note+=" Net after fees "+sale.net(d,plan.cost())+".";
+                else note+=" No paired return calculated for this lot.";
+            }
             case "receiver" -> {
                 int id=(int)number(a[1]);
                 long units=number(a[3]);

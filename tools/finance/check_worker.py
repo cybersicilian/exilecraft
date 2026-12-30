@@ -13,7 +13,7 @@ from test_delivery import worker
 from world_economy import project
 
 
-def check(path, filings, contracts, works, inspect=False, credit=None, circles=(), assay=None, cascade=None):
+def check(path, filings, contracts, works, inspect=False, credit=None, circles=(), assay=None, cascade=None, squeeze=None):
     world = secrets.token_urlsafe(48)
     report = dict(day=2, date=0, minute=800, distance=1250, online=[1,8], saved=1, weather='Clear', totals=[1,1,1],
                   sites=[dict(name='Salt Bay', kind='Village', day=1)], events=[], items=[],
@@ -187,6 +187,24 @@ def check(path, filings, contracts, works, inspect=False, credit=None, circles=(
             print("PASS actual receiver proceeds, estate debt, buyer privacy and excessive revenue rejection",flush=True)
             if inspect:
                 subprocess.run(["node",inspect,site],check=True,env=dict(os.environ,CASCADE="1"))
+        if squeeze:
+            report["day"]=5
+            register=dict(town,filings=squeeze)
+            e=project(dict(day=5,towns=[register,dict(register,x=32,id="hidden")]),report,{})
+            entries=e["finance"]
+            assert len(entries)==len(squeeze)==6 and put(entries)==204
+            assert not any(k in json.dumps(e) for k in ("p-corner","n-chief","hidden"))
+            brokers=[f for f in entries if f["kind"]=="BROKER"]
+            assert len(brokers)==2 and all(f["fees"]==5 and f["income"]==0 for f in brokers)
+            sides=[a for f in brokers for a in f["events"] if a["kind"]=="SHORT" and not a["writer"]]
+            assert sorted(a["result"] for a in sides if a["result"]!="SIGNED")==["DEFAULT","RETURNED"]
+            for bad in (dict(buyer="private"),dict(result="REPAID"),dict(day=6)):
+                assert put([brokers[0] | dict(events=[sides[0] | bad])])==400
+            html=session.get(site+'/economy?view=finance').text
+            assert html.count("Day 5 · Short")==2 and html.count("Day 4 · Short")==2
+            print("PASS two competing shorts, one default, one return, anonymous and visible sides only",flush=True)
+            if inspect:
+                subprocess.run(['node',inspect,site],check=True,env=dict(os.environ,SQUEEZE='1'))
         if credit:
             report['day']=17
             visible=dict(town,filings=credit)
@@ -218,4 +236,5 @@ if __name__ == '__main__':
               next((json.loads(line[7:]) for line in lines if line.startswith("CREDIT ")), None),
               [json.loads(line[7:]) for line in lines if line.startswith("CIRCLE ")],
               next((json.loads(line[6:]) for line in lines if line.startswith("ASSAY ")), None),
-              next((json.loads(line[8:]) for line in lines if line.startswith("CASCADE ")), None))
+              next((json.loads(line[8:]) for line in lines if line.startswith("CASCADE ")), None),
+              next((json.loads(line[8:]) for line in lines if line.startswith("SQUEEZE ")), None))

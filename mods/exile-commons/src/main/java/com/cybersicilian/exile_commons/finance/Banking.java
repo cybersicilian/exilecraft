@@ -69,7 +69,7 @@ final class Banking {
             break;
         }
     }
-    private static String control(Exchange b,String who) {
+    static String control(Exchange b,String who) {
         return who.startsWith("f")?b.firms.get(Integer.parseInt(who.substring(1))).director:who;
     }
     static boolean accepts(Exchange b,Firm bank,Deal d) {
