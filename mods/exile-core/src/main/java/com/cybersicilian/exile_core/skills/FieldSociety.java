@@ -51,6 +51,7 @@ public final class FieldSociety {
         boolean deal(ServerPlayer p,Mob m,String kind);
         default boolean stall(ServerPlayer p,Mob customer,ItemStack item) { return false; }
         default boolean dispatch(ServerPlayer p,net.minecraft.world.entity.animal.horse.AbstractChestedHorse animal) { return false; }
+        default boolean callJailer(ServerPlayer p,BlockPos bars) { return false; }
         default boolean cellWall(ServerPlayer p,BlockPos wall) { return false; }
         default boolean guard(Mob entity) { return false; }
         default boolean hasFence(ServerLevel level, BlockPos wall) { return false; }
@@ -114,8 +115,9 @@ public final class FieldSociety {
                 c -> c.block && Disguises.head(c.p.getItemBySlot(EquipmentSlot.HEAD)), Disguises::call);
         add("doing_time.tally_marks", "a cell wall", "Count the time remaining.",
                 c -> c.block && host!=null && host.cellWall(c.p,c.b), c -> talk(c,"sentence"));
-        add("doing_time.tin_cup", "a bowl or cup", "Rattle the bars.",
-                c -> c.at(".*bars") && c.hand("bowl|.*cup|.*mug"), c -> summon(c));
+        add("doing_time.tin_cup", "a bowl or cup and reachable cell bars", "Call a jailer to the outside of your cell bars.",
+                c -> c.at(".*bars") && c.hand("bowl|.*cup|.*mug") && host!=null && host.cellWall(c.p,c.b),
+                FieldSociety::summon);
         add("fencing.hand_sign", "a fence", "Signal for the back shelf.",
                 c -> speaker(c), c -> host.deal(c.p,c.mob,"fence"));
         add("freeloading.hover", "a cook", "Ask for a taste.",
@@ -273,11 +275,9 @@ public final class FieldSociety {
     }
     static boolean guard(Mob m) { return kind(m).contains("guard") || m.getMainHandItem().is(ItemTags.SWORDS); }
     static boolean summon(PerkAction c) {
+        if (host==null || !host.callJailer(c.p,c.b)) return false;
         sound(c.p,SoundEvents.IRON_TRAPDOOR_CLOSE,1.7f);
-        for(Mob m:near(c.p,Mob.class,24)) if(town(m) && guard(m)) {
-            m.getLookControl().setLookAt(c.p); m.getNavigation().moveTo(c.p,1.2); return true;
-        }
-        return false;
+        return true;
     }
     static boolean halt(PerkAction c) { c.mob.getNavigation().stop(); start(c.mob,"listening",100); fx(c.mob,MobEffects.MOVEMENT_SLOWDOWN,100); c.mob.getLookControl().setLookAt(c.p); return true; }
     static boolean toggle(PerkAction c,String key) { c.data.putBoolean(key,!c.data.getBoolean(key)); return true; }

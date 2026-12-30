@@ -46,6 +46,8 @@ public final class FieldMedicine {
     static void init() {
         ServerPerkTicks.add(e -> tick((ServerPlayer)e.getEntity()));
         WitherCare.init();
+        add(HugLickPerks.LICK_WOUNDS,"an empty hand","Lick a bleeding cut to close it.",
+                c -> c.h.isEmpty() && WardBonds.bleeding(c.p), c -> WardBonds.staunch(c.p));
         NeoForge.EVENT_BUS.addListener(FieldMedicine::wound);
         NeoForge.EVENT_BUS.addListener(FieldMedicine::hit);
         NeoForge.EVENT_BUS.addListener(FieldMedicine::drink);

@@ -335,6 +335,22 @@ public final class FieldShots {
     }
     static boolean flick(PerkAction c,boolean plant) {
         var hit=(BlockHitResult)c.p.pick(14,1,false); var b=hit.getBlockPos();
+        if (!plant) {
+            var start = c.p.getEyePosition();
+            var end = hit.getLocation();
+            var item = c.l.getEntitiesOfClass(ItemEntity.class,new AABB(start,end).inflate(.3),
+                    i -> i.isAlive() && i.getItem().getCount()==1 && i.getBoundingBox().inflate(.1).clip(start,end).isPresent()
+                            && allowed(c.p,i.blockPosition()) && (i.getOwner()==null || i.getOwner()==c.p))
+                    .stream().min(java.util.Comparator.comparingDouble(c.p::distanceToSqr)).orElse(null);
+            if (item!=null) {
+                var v = c.p.getLookAngle();
+                item.setDeltaMovement(v.x*.45,-.4,v.z*.45);
+                item.hasImpulse=true;
+                line(c.p,start,item.position());
+                c.h.shrink(1);
+                return true;
+            }
+        }
         if(hit.getType()!=HitResult.Type.BLOCK || !allowed(c.p,b)
                 || com.cybersicilian.exile_core.lockpick.Locks.keepsOut(c.l,b,c.p)) return false;
         var s=c.l.getBlockState(b);

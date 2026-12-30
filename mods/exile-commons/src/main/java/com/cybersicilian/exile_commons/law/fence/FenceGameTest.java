@@ -50,6 +50,28 @@ public final class FenceGameTest {
 
     private FenceGameTest() {}
 
+    @GameTest(template = "empty", batch = "perk_verbs")
+    public static void aFenceCommissionPaysOnce(GameTestHelper h) {
+        var shop = TownShopGameTest.shop(h, "butcher");
+        var town = shop.town().settlement.id;
+        var fence = fence(h,shop);
+        var p = com.cybersicilian.exile_core.api.MockPlayers.join(h,"fence_job");
+        try {
+            com.cybersicilian.exile_core.api.MockPlayers.trained(p,fence.blockPosition(),Skill.named("doing_time"),99,"doing_time.connections");
+            FenceJob.post(p,town);
+            h.assertTrue(!FenceJob.take(p,UUID.randomUUID()),"Other town accepted the commission");
+            h.assertTrue(FenceJob.take(p,town) && !FenceJob.take(p,town),"Accept once");
+            h.assertTrue(FenceJob.price(p,town,fence.getUUID(),0,true)==0,"Clean goods paid a bonus");
+            h.assertTrue(FenceJob.price(p,town,UUID.randomUUID(),5,true)==5,"Wrong fence paid");
+            h.assertTrue(FenceJob.price(p,town,fence.getUUID(),5,false)==9,"Missing quote");
+            h.assertTrue(FenceJob.price(p,town,fence.getUUID(),5,true)==9,"Missing payout");
+            h.assertTrue(FenceJob.price(p,town,fence.getUUID(),5,true)==5,"Duplicate payout");
+        } finally {
+            com.cybersicilian.exile_core.api.MockPlayers.leave(p);
+        }
+        h.succeed();
+    }
+
     @GameTest(template = "empty")
     public static void chalkSignFollowsTheResidentFence(GameTestHelper helper) {
         var shop = TownShopGameTest.shop(helper, "butcher");

@@ -98,7 +98,7 @@ public final class SenseVerbs {
         }
         if (AlchemyEffects.level(p, PROSPECTORS) > 0) prospect(p);
         if (AlchemyEffects.level(p, WARY) > 0) wary(p);
-        if (soulsighted(p) || tracking(p)) sight(p);
+        if (soulsighted(p) || tracking(p) || com.cybersicilian.exile_core.skills.HugLickPerks.vision(p)) sight(p);
         else if (!PrivateGlow.lit(p).isEmpty() && !CharacterVerbs.scenting(p)) PrivateGlow.clear(p);
         if (p.tickCount % (20 * WEATHER_EVERY) == 0 && AlchemyEffects.level(p, WEATHERGLASS) > 0) weatherglass(p);
     }

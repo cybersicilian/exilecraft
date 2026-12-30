@@ -54,6 +54,7 @@ final class WatchTalk implements TownTopics.Provider {
 
     @Override
     public Optional<Component> answer(ServerPlayer player, TownspersonEntity e, String option) {
+        if (!e.isGuard() || !e.isAlive() || e.level()!=player.level()) return Optional.empty();
         Optional<SettlementData.Town> town = TownTopics.speaker(player.serverLevel(), e).map(TownTopics.Speaker::town);
         if (town.isEmpty()) return Optional.empty();
         if (Challenge.line(player, e).isPresent()) return Challenge.press(player, e, town.get(), option);
@@ -79,6 +80,6 @@ final class WatchTalk implements TownTopics.Provider {
 
     /** The sentence {@code player} serves in {@code town}'s cell, if any. */
     private static Optional<WatchData.Sentence> prisoner(ServerPlayer player, SettlementData.Town town) {
-        return WatchData.get(player.getServer()).sentence(Characters.id(player)).filter(s -> s.keeper.equals(town.settlement.id));
+        return WatchData.get(player.getServer()).sentence(Characters.id(player)).filter(s -> s.keeper.equals(town.settlement.id) && s.holds(player));
     }
 }

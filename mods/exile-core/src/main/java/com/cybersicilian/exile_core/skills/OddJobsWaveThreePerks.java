@@ -5,13 +5,10 @@ import com.cybersicilian.exile_core.bestiary.Bestiary;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.event.NicheActs;
-import java.util.List;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -26,14 +23,11 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.monster.Enemy;
-import net.minecraft.world.entity.npc.AbstractVillager;
 import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.component.Fireworks;
 import net.minecraft.world.level.block.BaseFireBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -52,8 +46,7 @@ import org.joml.Vector3f;
 /**
  * Odd-jobs wave 3 perk verbs (#1821), finishing nine niche trees to 100% live:
  * <ul>
- *   <li><b>Firemaking — Firebreak</b> ({@code firemaking.firebreak}): putting out a fire snuffs flames within 3 blocks
- *       and pops charcoal from charred wood beside it.</li>
+ *   <li><b>Firemaking — Firebreak</b> ({@code firemaking.firebreak}): smother nearby flames with a shovel.</li>
  *   <li><b>Spelunking — Glow Smear</b> ({@code spelunking.glow_smear}): sneak-use glow lichen on cave rock to smear a
  *       lasting trail mark without spending the lichen.</li>
  *   <li><b>Hugging — Don't Let Go</b> ({@code hugging.don_t_let_go}): a friend standing safely within 4 blocks catches
@@ -113,7 +106,7 @@ public final class OddJobsWaveThreePerks {
     private OddJobsWaveThreePerks() {}
 
     public static void init() {
-        NeoForge.EVENT_BUS.addListener(OddJobsWaveThreePerks::onBlockBreak);
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, OddJobsWaveThreePerks::onBlockBreak);
         NeoForge.EVENT_BUS.addListener(OddJobsWaveThreePerks::onBlockUse);
         NeoForge.EVENT_BUS.addListener(OddJobsWaveThreePerks::onItemUse);
         NeoForge.EVENT_BUS.addListener(OddJobsWaveThreePerks::onEntityInteract);
@@ -121,29 +114,31 @@ public final class OddJobsWaveThreePerks {
         NeoForge.EVENT_BUS.addListener(OddJobsWaveThreePerks::onTick);
         NeoForge.EVENT_BUS.addListener(OddJobsWaveThreePerks::onDamagePost);
         NeoForge.EVENT_BUS.addListener(OddJobsWaveThreePerks::onIncoming);
+        NeoForge.EVENT_BUS.addListener(OddJobsWaveThreePerks::tasteSource);
     }
 
-    /** Firebreak: extinguishing a fire snuffs flames within 3 blocks and pops charcoal from charred timber. */
+    /** Smother only actual flames in reach. Nearby timber is never a source of free charcoal. */
     private static void onBlockBreak(BlockEvent.BreakEvent e) {
-        if (!(e.getPlayer() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
-        if (!(e.getState().getBlock() instanceof BaseFireBlock) || !ExileSkills.has(p, FIREBREAK)) return;
+        if (e.isCanceled() || !(e.getPlayer() instanceof ServerPlayer p) || !NicheActs.real(p)
+                || !(e.getState().getBlock() instanceof BaseFireBlock) || !ExileSkills.has(p,FIREBREAK)) return;
+        if (smother(p,e.getPos(),true)) e.setCanceled(true);
+    }
+
+    static boolean smother(ServerPlayer p, BlockPos at, boolean includeCentre) {
         ServerLevel level = p.serverLevel();
-        BlockPos at = e.getPos();
+        if (!BuilderPlans.mayEdit(p,at) || !(level.getBlockState(at).getBlock() instanceof BaseFireBlock)) return false;
         int snuffed = 0;
-        boolean droppedCoal = false;
-        for (BlockPos q : BlockPos.betweenClosed(at.offset(-3, -2, -3), at.offset(3, 2, 3))) {
-            BlockState s = level.getBlockState(q);
-            if (!q.equals(at) && s.getBlock() instanceof BaseFireBlock) {
-                level.removeBlock(q, false);
-                snuffed++;
-            } else if (!droppedCoal && (s.is(BlockTags.LOGS_THAT_BURN) || s.is(BlockTags.PLANKS))) {
-                Block.popResource(level, q.above(), new ItemStack(Items.CHARCOAL));
-                droppedCoal = true;
-            }
+        for (BlockPos q : BlockPos.betweenClosed(at.offset(-3,-3,-3),at.offset(3,3,3))) {
+            if ((!includeCentre && q.equals(at)) || at.distSqr(q)>9 || !level.hasChunkAt(q)) continue;
+            if (!(level.getBlockState(q).getBlock() instanceof BaseFireBlock) || !BuilderPlans.mayEdit(p,q)) continue;
+            boolean timber = com.cybersicilian.exile_core.crime.FireSpread.charred(level,q);
+            if (!level.removeBlock(q,false)) continue;
+            snuffed++;
+            if (timber && !p.getAbilities().instabuild)
+                net.minecraft.world.level.block.Block.popResource(level,q,new ItemStack(Items.CHARCOAL));
         }
-        if (snuffed > 0 || droppedCoal) {
-            level.playSound(null, at, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.7F, 1.1F);
-        }
+        if (snuffed>0) level.playSound(null,at,SoundEvents.FIRE_EXTINGUISH,SoundSource.BLOCKS,0.7F,1.1F);
+        return snuffed>0;
     }
 
     /** Glow Smear (glow lichen on rock), Tag (dye mark on wall), and Crowd Pleaser (firework launch near townsfolk). */
@@ -153,6 +148,16 @@ public final class OddJobsWaveThreePerks {
         ItemStack held = p.getMainHandItem();
         ServerLevel level = p.serverLevel();
         BlockPos pos = e.getPos();
+
+        if (held.canPerformAction(net.neoforged.neoforge.common.ItemAbilities.SHOVEL_DIG)
+                && ExileSkills.has(p,FIREBREAK) && e.getFace()!=null) {
+            var flame = level.getBlockState(pos).getBlock() instanceof BaseFireBlock ? pos : pos.relative(e.getFace());
+            if (smother(p,flame,true)) {
+                e.setCancellationResult(InteractionResult.SUCCESS);
+                e.setCanceled(true);
+                return;
+            }
+        }
 
         // 1. Glow Smear: sneak-use glow lichen on rock -> lasting glow trail mark without consuming the lichen
         if (p.isSecondaryUseActive() && held.is(Items.GLOW_LICHEN) && ExileSkills.has(p, GLOW_SMEAR)) {
@@ -206,14 +211,40 @@ public final class OddJobsWaveThreePerks {
         }
 
         // 2. Acquired Taste: lick a mob drop to study its creature in the Bestiary
-        ResourceLocation mob = DROP_BESTIARY.get(held.getItem());
-        if (mob != null && ExileSkills.has(p, ACQUIRED_TASTE)) {
+        if (!ExileSkills.has(p, ACQUIRED_TASTE)) return;
+        ResourceLocation mob = ResourceLocation.tryParse(PerkAction.read(held,"tasteSource"));
+        boolean direct = mob != null && PerkAction.marked(held,"tasteSource");
+        if (!direct) mob = DROP_BESTIARY.get(held.getItem());
+        if (mob != null) {
             e.setCanceled(true);
             e.setCancellationResult(InteractionResult.SUCCESS);
             Bestiary.study(p, mob, 3);
+            var lines = new java.util.ArrayList<net.minecraft.network.chat.Component>();
+            if (!direct) lines.add(net.minecraft.network.chat.Component.literal("Possible Source"));
+            lines.add(Bestiary.name(mob));
+            var entry = com.cybersicilian.exile_core.bestiary.BestiaryBook.of(mob);
+            if (entry.isPresent()) for (String place : entry.get().habitat().stream().limit(5).toList())
+                lines.add(net.minecraft.network.chat.Component.literal(place.replace('_',' ')));
+            if (PerkAction.marked(held,"tastePlace"))
+                lines.add(net.minecraft.network.chat.Component.literal("Found in " + PerkAction.read(held,"tastePlace").replace('_',' ')));
+            Cue.read(p,lines);
             p.level().playSound(null, p.blockPosition(), SoundEvents.GENERIC_EAT, SoundSource.PLAYERS, 0.5F, 1.3F);
             Cue.done(p.serverLevel(), p.blockPosition());
             ExileXp.awardFirst(p, Skill.named("licking"), 4.0, "taste:" + mob);
+        }
+    }
+
+    /** Preserve a specimen’s species and biome without changing ordinary players’ loot. */
+    private static void tasteSource(net.neoforged.neoforge.event.entity.living.LivingDropsEvent e) {
+        if (e.isCanceled() || !(e.getEntity() instanceof net.minecraft.world.entity.Mob mob)
+                || !(e.getSource().getEntity() instanceof ServerPlayer p) || !ExileSkills.has(p,ACQUIRED_TASTE)) return;
+        var id = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType()).toString();
+        String place = mob.level().getBiome(mob.blockPosition()).unwrapKey().map(k -> k.location().getPath()).orElse("");
+        for (var drop : e.getDrops()) {
+            var stack = drop.getItem();
+            if (stack.isEmpty() || PerkAction.marked(stack,"tasteSource")) continue;
+            PerkAction.mark(stack,"tasteSource",id);
+            if (!place.isEmpty()) PerkAction.mark(stack,"tastePlace",place);
         }
     }
 

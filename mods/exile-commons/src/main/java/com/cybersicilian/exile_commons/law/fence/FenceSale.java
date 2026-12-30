@@ -77,6 +77,8 @@ public final class FenceSale implements ShopValues.Fence {
     @Override
     public Optional<ShopValues.Quote> quote(ServerPlayer player, ItemStack stack) {
         long copper = Math.max(price(player, stack), banned(player, stack));
+        Session session = SESSIONS.get(player.getUUID());
+        if (session != null) copper = FenceJob.price(player,session.town(),session.fence(),copper,false);
         return copper > 0 ? Optional.of(new ShopValues.Quote(copper, false)) : Optional.empty();
     }
 
@@ -88,7 +90,10 @@ public final class FenceSale implements ShopValues.Fence {
         if (marked >= banned) NicheActs.credit(player, SALE, null, FenceRules.saleLevel(copper));
         else com.cybersicilian.exile_commons.law.contraband.Smuggling.sold(player, copper);   // banned goods train Smuggling (#2720)
         Session s = SESSIONS.get(player.getUUID());
-        if (s != null) traded(player, s);
+        if (s != null) {
+            traded(player, s);
+            return FenceJob.price(player,s.town(),s.fence(),copper,true);
+        }
         return copper;
     }
 

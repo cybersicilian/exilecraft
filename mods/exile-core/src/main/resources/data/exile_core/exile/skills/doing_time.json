@@ -60,26 +60,26 @@
         {
           "id": "tin_cup",
           "name": "Tin Cup",
-          "text": "rattle a cup on the bars and the jailer comes",
+          "text": "rattle your cell bars with a cup to call an idle guard from the holding town",
           "level": 10,
-          "needs": "a bowl or cup",
-          "how": "Alt + Use · Rattle the bars."
+          "needs": "a bowl or cup and reachable cell bars",
+          "how": "Alt + Use · Call a jailer to the outside of your cell bars."
         },
         {
           "id": "commissary",
           "name": "Commissary",
-          "text": "buy bread from the jailer",
+          "text": "buy a loaf from the jailer for four garnet beads",
           "level": 15,
-          "needs": "beads",
-          "how": "While serving a sentence, talk to the jailer to buy food."
+          "needs": "four garnet beads",
+          "how": "While serving time, talk to a guard of the town holding you."
         },
         {
           "id": "cellmate",
           "name": "Cellmate",
-          "text": "the other prisoner in your cell tells you a rumour",
+          "text": "get one realm rumour per sentence from a cellmate or a note through the wall",
           "level": 25,
           "needs": "",
-          "how": "Works by itself: half a minute into a sentence the other prisoner in your cell passes on a rumour. Talk to them and they tell it sooner."
+          "how": "Talk to your cellmate or wait half a minute. If there is no news, try again later."
         },
         {
           "id": "yard_rules",
@@ -92,10 +92,10 @@
         {
           "id": "file_in_a_cake",
           "name": "File in a Cake",
-          "text": "a groupmate can bake you a way out",
+          "text": "a party member can hide a file in a cake for you to open your cell for one minute",
           "level": 65,
-          "needs": "a groupmate and a kitchen",
-          "how": "Crouch-use a placed cake to bake a file into it; a prisoner who uses that cake in the cell can walk through the door for a minute."
+          "needs": "a party member, a whole cake and an iron nugget",
+          "how": "While you are awake, have a party member crouch-use an iron nugget on a whole placed cake. Use the returned cake in your cell. Leaving counts as an escape."
         },
         {
           "id": "connections",
@@ -103,7 +103,7 @@
           "text": "on release, the underworld has work for you: a fence's job on the board",
           "level": 90,
           "needs": "",
-          "how": "Works by itself: serve your time and your compass leads to the nearest fence for five minutes."
+          "how": "Serve your sentence. Follow the compass to the fence’s town and accept the board job. Sell marked goods or contraband to that fence for four extra garnet beads."
         }
       ]
     }

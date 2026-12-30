@@ -971,7 +971,7 @@
   "emberskin": {
     "kindling": [
       {"id": "blow_on_it", "name": "Blow on It", "text": "blow on embers and they come to flame, with no tinder"},
-      {"id": "singe", "name": "Singe", "text": "pass a hand through flame to burn off the webs, leeches or burrs stuck to you"},
+      {"id": "singe", "name": "Singe", "text": "trade a small burn to clear Slowness, Poison, Weaving, Infested and Oozing"},
       "pat_it_out", "hot_hands", "flare", "trailblazer", "forged"
     ]
   },
@@ -985,7 +985,7 @@
   "firemaking": {
     "hearth": [
       {"id": "feather_stick", "name": "Feather Stick", "text": "shave a stick into curls that light from one spark"},
-      {"id": "read_the_smoke", "name": "Read the Smoke", "text": "the way a fire's smoke leans tells you tomorrow's weather"},
+      {"id": "read_the_smoke", "name": "Read the Smoke", "text": "watch an outdoor campfire to read tomorrow’s weather once a day"},
       "bank_the_fire", "fire_walk", "firebreak", "ember_eyes", "tame_the_blaze"
     ]
   },
@@ -1298,7 +1298,7 @@
   "doing_time": {
     "old_lag": [
       {"id": "tally_marks", "name": "Tally Marks", "text": "scratch the days on a cell wall and you know when you will be out"},
-      {"id": "tin_cup", "name": "Tin Cup", "text": "rattle a cup on the bars and the jailer comes"},
+      {"id": "tin_cup", "name": "Tin Cup", "text": "rattle your cell bars with a cup to call an idle guard from the holding town"},
       "commissary", "cellmate", "yard_rules", "file_in_a_cake", "connections"
     ]
   },

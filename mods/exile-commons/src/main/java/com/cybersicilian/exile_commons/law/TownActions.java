@@ -24,9 +24,12 @@ final class TownActions implements FieldSociety.Town {
     }
     @Override public boolean cellWall(ServerPlayer p, BlockPos wall) {
         var s=WatchData.get(p.server).sentence(Characters.id(p)).orElse(null);
-        return s!=null && p.level().dimension().location().toString().equals(s.dimension)
-                && s.holds(p.blockPosition()) && s.wall(wall)
+        return s!=null && s.holds(p) && s.wall(wall)
                 && wall.getY()>=s.min.getY() && wall.getY()<=s.max.getY();
+    }
+
+    @Override public boolean callJailer(ServerPlayer p, BlockPos bars) {
+        return cellWall(p,bars) && com.cybersicilian.exile_commons.law.watch.Watch.callJailer(p,bars);
     }
 
     @Override public boolean guard(Mob entity) {

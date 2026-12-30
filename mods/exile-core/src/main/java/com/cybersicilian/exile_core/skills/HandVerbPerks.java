@@ -314,8 +314,8 @@ public final class HandVerbPerks {
 
     /** The crouched empty hand: Blow on It, Snuff, Listen at the Door, Shake It, whichever fits the block. */
     private static boolean crouchedHand(ServerPlayer p, ServerLevel level, BlockPos pos, BlockState state) {
-        if (CampfireBlock.canLight(state) && ExileSkills.has(p, BLOW_ON_IT)) {
-            level.setBlock(pos, state.setValue(CampfireBlock.LIT, true), Block.UPDATE_ALL_IMMEDIATE);
+        if (CampfireBlock.canLight(state) && ExileSkills.has(p, BLOW_ON_IT) && BuilderPlans.mayEdit(p,pos)
+                && level.setBlock(pos, state.setValue(CampfireBlock.LIT, true), Block.UPDATE_ALL_IMMEDIATE)) {
             level.playSound(null, pos, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 0.4f, 1.6f);
             level.sendParticles(ParticleTypes.FLAME, pos.getX() + 0.5, pos.getY() + 0.4, pos.getZ() + 0.5, 6, 0.2, 0.1, 0.2, 0.01);
             ExileXp.awardFirst(p, Skill.named("emberskin"), 3.0, "blow_on_it");
@@ -391,7 +391,8 @@ public final class HandVerbPerks {
     /** Singe: a hand passed through fire burns off what clings, for a small burn. Only when something clings. */
     private static boolean singe(ServerPlayer p, ServerLevel level, BlockPos pos, Direction face) {
         BlockPos fire = face == null ? pos : pos.relative(face);
-        if (!level.getBlockState(fire).is(BlockTags.FIRE) && !level.getBlockState(pos.above()).is(BlockTags.FIRE)) return false;
+        if (!level.getBlockState(pos).is(BlockTags.FIRE) && !level.getBlockState(fire).is(BlockTags.FIRE)
+                && !level.getBlockState(pos.above()).is(BlockTags.FIRE)) return false;
         if (!ExileSkills.has(p, SINGE) || STUCK_ON.stream().noneMatch(p::hasEffect)) return false;
         STUCK_ON.forEach(p::removeEffect);
         p.hurt(level.damageSources().inFire(), 1.0f);

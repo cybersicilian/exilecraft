@@ -82,10 +82,27 @@ public final class WeatherAndSensePerks {
     /** Transient per-player state: the last dowsed column, the last powder sniffed and when, seconds of watching. */
     private static final class Senses {
         long dowsed = Long.MIN_VALUE, sniffed = Long.MIN_VALUE, sniffedAt;
+        final UUID owner;
+        final net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> world;
+        BlockPos fire;
         int watching;
+
+        Senses(ServerPlayer p, UUID owner) {
+            this.owner = owner;
+            this.world = p.level().dimension();
+        }
     }
 
     private static final Map<UUID, Senses> SENSES = new ConcurrentHashMap<>();
+
+    private static Senses senses(ServerPlayer p) {
+        UUID id = com.cybersicilian.exile_core.character.Characters.id(p);
+        Senses old = SENSES.get(p.getUUID());
+        if (old != null && old.owner.equals(id) && old.world.equals(p.level().dimension())) return old;
+        var fresh = new Senses(p,id);
+        SENSES.put(p.getUUID(),fresh);
+        return fresh;
+    }
 
     private WeatherAndSensePerks() {}
 
@@ -102,14 +119,14 @@ public final class WeatherAndSensePerks {
         int t = p.tickCount;
         if (t % 10 == 0 && p.isSleeping() && ExileSkills.has(p, ONE_EYE_OPEN)) oneEyeOpen(p, level);
         if (t % 20 == 0) {
-            Senses s = SENSES.computeIfAbsent(p.getUUID(), k -> new Senses());
+            Senses s = senses(p);
             if (ExileSkills.has(p, SOUL_SIGHT)) soulSight(p, level);
             if (ExileSkills.has(p, DOWSE)) dowse(p, level, s);
             if (ExileSkills.has(p, READ_THE_SMOKE)) readTheSmoke(p, level, s);
         }
         if (t % 40 == 0) {
             if (ExileSkills.has(p, DARK_EYES)) darkEyes(p, level);
-            if (ExileSkills.has(p, SNIFF_POWDER)) sniffPowder(p, level, SENSES.computeIfAbsent(p.getUUID(), k -> new Senses()));
+            if (ExileSkills.has(p, SNIFF_POWDER)) sniffPowder(p, level, senses(p));
         }
         if (t % 100 == 0 && ExileSkills.has(p, SMELL_RAIN)) smellRain(p, level);
     }
@@ -120,8 +137,8 @@ public final class WeatherAndSensePerks {
         Forecast.Outlook sky = Sky.outlook(level, p.blockPosition());
         if (sky.raining() || sky.next() == Forecast.Change.NONE || sky.inTicks() > RAIN_AHEAD) return;
         long comes = level.getGameTime() + sky.inTicks();
-        if (Math.abs(p.getPersistentData().getLong(RAIN_SMELLED) - comes) < RAIN_AHEAD) return;
-        p.getPersistentData().putLong(RAIN_SMELLED, comes);
+        if (Math.abs(PerkAction.state(p).getLong(RAIN_SMELLED) - comes) < RAIN_AHEAD) return;
+        PerkAction.state(p).putLong(RAIN_SMELLED, comes);
         p.playNotifySound(SoundEvents.WEATHER_RAIN, SoundSource.WEATHER, 0.12f, 1.4f);
         level.sendParticles(p, ParticleTypes.DRIPPING_WATER, false, p.getX(), p.getY() + 2.5, p.getZ(), 6, 1.2, 0.3, 1.2, 0.0);
         ExileXp.awardFirst(p, Skill.named("storm_chasing"), 3.0, "smell_rain");
@@ -257,9 +274,13 @@ public final class WeatherAndSensePerks {
             return;
         }
         long day = level.getDayTime() / DAY;
-        if (++s.watching < SMOKE_WATCH || p.getPersistentData().getLong(SMOKE_READ_DAY) == day + 1) return;
+        if (!fire.equals(s.fire)) {
+            s.fire = fire.immutable();
+            s.watching = 0;
+        }
+        if (++s.watching < SMOKE_WATCH || PerkAction.state(p).getLong(SMOKE_READ_DAY) == day + 1) return;
         s.watching = 0;
-        p.getPersistentData().putLong(SMOKE_READ_DAY, day + 1);
+        PerkAction.state(p).putLong(SMOKE_READ_DAY, day + 1);
         ItemStack sign = new ItemStack(forecast(level, fire, DAY));
         boolean foul = !sign.is(Items.SUNFLOWER);
         for (int i = 0; i < 6; i++) {

@@ -178,6 +178,34 @@ public final class Watch {
         return out;
     }
 
+    /** Tin Cup calls a guard from the holding town to a reachable spot outside the bars. */
+    public static boolean callJailer(ServerPlayer p, net.minecraft.core.BlockPos bars) {
+        ServerLevel level = p.serverLevel();
+        var s = WatchData.get(p.server).sentence(Characters.id(p)).orElse(null);
+        if (s == null || !s.holds(p) || !s.wall(bars) || bars.getY() < s.min.getY() || bars.getY() > s.max.getY()
+                || !level.getBlockState(bars).is(net.minecraft.world.level.block.Blocks.IRON_BARS)) return false;
+        var town = SettlementData.get(p.server).town(s.keeper).orElse(null);
+        if (town == null) return false;
+        var feet = bars.atY(s.min.getY());
+        for (var guard : guards(level, town, feet.getCenter(), Jail.JAILER_RANGE)) {
+            if (guard.getTarget()!=null || guard.getLastHurtByMob()!=null) continue;
+            for (var side : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+                var outside = feet.relative(side);
+                if (s.holds(outside) || !level.hasChunkAt(outside)) continue;
+                if (guard.blockPosition().equals(outside)) {
+                    guard.getLookControl().setLookAt(p);
+                    return true;
+                }
+                var route = guard.getNavigation().createPath(outside, 0);
+                if (route != null && route.canReach() && guard.getNavigation().moveTo(route, 1.2)) {
+                    guard.getLookControl().setLookAt(p);
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
     /** A niche skill's level by id ({@code bribery}, {@code doing_time}); 0 when the skill isn't loaded. */
     static int level(ServerPlayer p, String skill) {
         return Skill.byId(skill).map(s -> ExileSkills.level(p, s)).orElse(0);

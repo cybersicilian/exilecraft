@@ -1129,19 +1129,19 @@
  },
  "doing_time.cellmate": {
   "needs": "",
-  "how": "Works by itself: half a minute into a sentence the other prisoner in your cell passes on a rumour. Talk to them and they tell it sooner."
+  "how": "Talk to your cellmate or wait half a minute. If there is no news, try again later."
  },
  "doing_time.commissary": {
-  "needs": "beads",
-  "how": "While serving a sentence, talk to the jailer to buy food."
+  "needs": "four garnet beads",
+  "how": "While serving time, talk to a guard of the town holding you."
  },
  "doing_time.connections": {
   "needs": "",
-  "how": "Works by itself: serve your time and your compass leads to the nearest fence for five minutes."
+  "how": "Serve your sentence. Follow the compass to the fence’s town and accept the board job. Sell marked goods or contraband to that fence for four extra garnet beads."
  },
  "doing_time.file_in_a_cake": {
-  "needs": "a groupmate and a kitchen",
-  "how": "Crouch-use a placed cake to bake a file into it; a prisoner who uses that cake in the cell can walk through the door for a minute."
+  "needs": "a party member, a whole cake and an iron nugget",
+  "how": "While you are awake, have a party member crouch-use an iron nugget on a whole placed cake. Use the returned cake in your cell. Leaving counts as an escape."
  },
  "doing_time.yard_rules": {
   "needs": "",
@@ -1189,15 +1189,15 @@
  },
  "emberskin.flare": {
   "needs": "",
-  "how": "Works by itself: a foe that hits you while you burn catches fire."
+  "how": "While burning, take a direct hit. Arrows do not ignite the archer."
  },
  "emberskin.forged": {
   "needs": "",
-  "how": "Come out of a fire alive and your next hit burns."
+  "how": "Catch fire, put it out and land a direct hit. The stored heat is spent once."
  },
  "emberskin.hot_hands": {
-  "needs": "",
-  "how": "Take a lit log or a pot off a fire bare-handed."
+  "needs": "an empty main hand",
+  "how": "Use an empty main hand on a burning log, a pot over heat or an item cooking on a campfire. Keep it empty to cross magma."
  },
  "emberskin.pat_it_out": {
   "needs": "",
@@ -1205,7 +1205,7 @@
  },
  "emberskin.trailblazer": {
   "needs": "",
-  "how": "Works by itself: while you burn, embers fall behind you and burn whoever follows."
+  "how": "Face away from pursuing mobs while burning to ignite those close behind you."
  },
  "enchanting.arcane_mending": {
   "needs": "enchanted gear",
@@ -1576,11 +1576,11 @@
  },
  "firemaking.ember_eyes": {
   "needs": "",
-  "how": "Works by itself: fires, lit furnaces and campfires, and lava glint within 16 blocks, through walls."
+  "how": "Look for the glow of nearby fires, lit furnaces and lava through walls."
  },
  "firemaking.fire_walk": {
   "needs": "",
-  "how": "Works by itself: you cross fire and campfires without burning.",
+  "how": "Walk across the flames. Existing burns and lava still hurt.",
   "effects": [
    {
     "kind": "harm",
@@ -1596,11 +1596,11 @@
  },
  "firemaking.firebreak": {
   "needs": "",
-  "how": "Put a fire out and it spreads no further, and its burnt blocks drop charcoal."
+  "how": "Break a flame or smother it with a shovel. Nearby flames go out and wood they consumed yields charcoal."
  },
  "firemaking.tame_the_blaze": {
-  "needs": "",
-  "how": "Point at a spreading fire and it stops spreading."
+  "needs": "an empty main hand",
+  "how": "Crouch and use an empty hand on open fire or its supporting face. The ground within four blocks resists new fires for a minute."
  },
  "fishing.abyssal": {
   "needs": "a voidproof fishing rod",
@@ -2608,23 +2608,23 @@
  },
  "licking.acquired_taste": {
   "needs": "a mob's drop",
-  "how": "Lick a mob's drop to learn what dropped it and where it lives."
+  "how": "Crouch-use a drop from your kill to identify the creature, its habitat and where it fell."
  },
  "licking.frozen_pole": {
   "needs": "ice",
-  "how": "Lick ice and stick fast; nothing can move you either."
+  "how": "Crouch-use ice empty-handed to stick in place for three seconds."
  },
  "licking.lick_your_wounds": {
-  "needs": "",
-  "how": "Lick a wound to stop a cut bleeding."
+  "needs": "an empty hand",
+  "how": "Alt + Use · Lick a bleeding cut to close it."
  },
  "licking.tastes_like_victory": {
   "needs": "a weapon",
-  "how": "Lick your weapon after a kill; the next hit is a critical."
+  "how": "Crouch-use your weapon in the air within ten seconds of a kill. Your next hit is critical."
  },
  "licking.toad_lick": {
-  "needs": "a frog",
-  "how": "Lick a frog for a short vision in which hostiles glow."
+  "needs": "a Ribbit",
+  "how": "Crouch-use an empty hand on a Ribbit. Nearby hostiles glow for you for ten seconds."
  },
  "linguistics.cognates": {
   "needs": "",
@@ -3579,11 +3579,11 @@
  },
  "seed_spitting.seed_bomb": {
   "needs": "",
-  "how": "Spit a seed onto bare dirt: the dirt round it turns to grass, and a flower or two comes up."
+  "how": "Spit onto bare dirt to grow a flowering patch of grass."
  },
  "seed_spitting.seedstorm": {
   "needs": "",
-  "how": "Spit with a foe in front of you: once a day the spit is a storm of 12 seeds."
+  "how": "After eating fruit, crouch-use an empty hand facing a group of foes. Once per day, each visible foe in the cone gets hit."
  },
  "seed_spitting.sticky_pit": {
   "needs": "",
@@ -5866,7 +5866,7 @@
  },
  "emberskin.singe": {
   "needs": "a flame",
-  "how": "Use an empty hand on fire while webs, leeches or burrs cling to you."
+  "how": "Use an empty hand on a flame or the block supporting it."
  },
  "fencing.chalk_sign": {
   "needs": "chalk or white dye",
@@ -5881,8 +5881,8 @@
   "how": "Alt + Use · Shave instant tinder. Use on a campfire."
  },
  "firemaking.read_the_smoke": {
-  "needs": "a lit fire in the open",
-  "how": "Watch a fire's smoke."
+  "needs": "a lit campfire under open sky",
+  "how": "Watch the same lit campfire under open sky for three seconds. Look for sun, rain, snow or lightning."
  },
  "forgery.trace": {
   "needs": "paper and a signed book in the off hand",
@@ -6249,8 +6249,8 @@
   "how": "Alt + Use · Count the time remaining."
  },
  "doing_time.tin_cup": {
-  "needs": "a bowl or cup",
-  "how": "Alt + Use · Rattle the bars."
+  "needs": "a bowl or cup and reachable cell bars",
+  "how": "Alt + Use · Call a jailer to the outside of your cell bars."
  },
  "falling.tuck": {
   "needs": "",

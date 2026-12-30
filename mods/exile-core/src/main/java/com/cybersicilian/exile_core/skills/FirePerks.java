@@ -5,7 +5,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageTypes;
@@ -16,6 +15,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.CampfireBlock;
+import net.minecraft.world.level.block.entity.CampfireBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
@@ -25,14 +25,12 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
  * Perks for a player on fire (#2421, #1821): Emberskin's Pat It Out (crouch and pat the flames down), Flare (whoever
- * strikes you while you burn catches), and Hot Hands (take a lit log/charcoal off a campfire or touch hot blocks
- * bare-handed without burning); Clumsiness's Stop, Drop and Roll (crawl on the ground and the fire is out at once);
- * and Improvised Armour's Full Bucket (a water bucket worn on the head tips over you). Firemaking's Fire Walk is data
- * only: two harm rows on its node.
+ * strikes you while you burn catches), and Hot Hands (retrieve cooking food or cross magma bare-handed).
+ * Fire Walk prevents contact burns and ignition. Lava, burning arrows and pre-existing fires still matter.
  */
 public final class FirePerks {
     public static final String PAT_IT_OUT = "emberskin.pat_it_out", FLARE = "emberskin.flare",
-            HOT_HANDS = "emberskin.hot_hands",
+            HOT_HANDS = "emberskin.hot_hands", FIRE_WALK = "firemaking.fire_walk",
             STOP_DROP_AND_ROLL = "clumsiness.stop_drop_and_roll", FULL_BUCKET = "improvised_armour.full_bucket";
     /** Pat It Out: each crouched tick takes this many more ticks off the fire (8 s of fire is out in about a second). */
     static final int PAT = 6, PAT_SOUND_EVERY = 8;
@@ -81,22 +79,59 @@ public final class FirePerks {
     /** Hot Hands: touching hot blocks (magma) bare-handed does not burn you. */
     private static void onHotFloor(LivingIncomingDamageEvent e) {
         if (e.isCanceled() || !(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
+        if (e.getSource().is(DamageTypes.CAMPFIRE) && ExileSkills.has(p,FIRE_WALK)) {
+            e.setCanceled(true);
+            return;
+        }
         if (e.getSource().is(DamageTypes.HOT_FLOOR) && p.getMainHandItem().isEmpty() && ExileSkills.has(p, HOT_HANDS)) {
             e.setCanceled(true);
         }
     }
 
-    /** Hot Hands: right-click a lit campfire bare-handed to lift a charred log off cleanly without extinguishing tools. */
+    /** Rescue a real item before it finishes cooking. Leave the remaining food and the fire intact. */
+    static boolean lift(ServerPlayer p, BlockPos pos) {
+        var level = p.serverLevel();
+        if (!p.getMainHandItem().isEmpty() || !ExileSkills.has(p,HOT_HANDS) || !BuilderPlans.mayEdit(p,pos)) return false;
+        BlockState state = level.getBlockState(pos);
+        if (!CampfireBlock.isLitCampfire(state) || !(level.getBlockEntity(pos) instanceof CampfireBlockEntity fire))
+            return liftFuelOrPot(p,pos,state);
+        var items = fire.getItems();
+        for (int i=0; i<items.size(); i++) {
+            if (items.get(i).isEmpty()) continue;
+            var saved = items.set(i,ItemStack.EMPTY);
+            fire.setChanged();
+            level.sendBlockUpdated(pos,state,state,Block.UPDATE_CLIENTS);
+            p.setItemInHand(InteractionHand.MAIN_HAND,saved);
+            level.playSound(null,pos,SoundEvents.ITEM_PICKUP,SoundSource.PLAYERS,0.6F,1.1F);
+            return true;
+        }
+        return false;
+    }
+
+    private static boolean liftFuelOrPot(ServerPlayer p, BlockPos pos, BlockState state) {
+        var l = p.serverLevel();
+        var id = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString();
+        boolean pot = id.equals("farmersdelight:cooking_pot") || id.equals("exile_core:clay_cooking_pot");
+        boolean log = state.is(net.minecraft.tags.BlockTags.LOGS);
+        if (!pot && !log) return false;
+        var below = l.getBlockState(pos.below());
+        boolean hot = CampfireBlock.isLitCampfire(below) || below.is(net.minecraft.tags.BlockTags.FIRE)
+                || below.is(net.minecraft.world.level.block.Blocks.MAGMA_BLOCK);
+        if (!hot && !(log && l.getBlockState(pos.above()).is(net.minecraft.tags.BlockTags.FIRE))) return false;
+        if (com.cybersicilian.exile_core.lockpick.Locks.keepsOut(l,pos,p)
+                || NeoForge.EVENT_BUS.post(new net.neoforged.neoforge.event.level.BlockEvent.BreakEvent(l,pos,state,p)).isCanceled()
+                || l.getBlockState(pos)!=state || !p.getMainHandItem().isEmpty()) return false;
+        // Use the pot's own loot functions for stored meals. Its onRemove releases the other slots.
+        var drops = Block.getDrops(state,l,pos,l.getBlockEntity(pos),p,ItemStack.EMPTY);
+        if (drops.size()!=1 || drops.getFirst().isEmpty() || !l.removeBlock(pos,false)) return false;
+        p.setItemInHand(InteractionHand.MAIN_HAND,drops.getFirst());
+        l.playSound(null,pos,SoundEvents.ITEM_PICKUP,SoundSource.PLAYERS,.6F,1.1F);
+        return true;
+    }
+
     private static void onUseHot(PlayerInteractEvent.RightClickBlock e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || e.getHand() != InteractionHand.MAIN_HAND
-                || !p.getMainHandItem().isEmpty() || !NicheActs.real(p) || !ExileSkills.has(p, HOT_HANDS)) return;
-        BlockPos pos = e.getPos();
-        BlockState state = p.level().getBlockState(pos);
-        if (!state.is(BlockTags.CAMPFIRES) || !state.hasProperty(CampfireBlock.LIT) || !state.getValue(CampfireBlock.LIT)) return;
-        p.level().setBlock(pos, state.setValue(CampfireBlock.LIT, false), Block.UPDATE_ALL);
-        ItemStack ember = new ItemStack(Items.CHARCOAL);
-        if (!p.getInventory().add(ember)) p.drop(ember, false);
-        p.level().playSound(null, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.6F, 1.1F);
+        if (!(e.getEntity() instanceof ServerPlayer p) || e.getHand()!=InteractionHand.MAIN_HAND
+                || !NicheActs.real(p) || p.isSecondaryUseActive() || !lift(p,e.getPos())) return;
         e.setCanceled(true);
         e.setCancellationResult(InteractionResult.SUCCESS);
     }

@@ -9,6 +9,7 @@
     "CreeperFuseMixin",
     "SnuffedTntMixin",
     "FireSpreadMixin",
+    "FireWalkMixin",
     "FireworkHeightMixin",
     "IdentityCrisisMixin",
     "DiscreetPetMixin",

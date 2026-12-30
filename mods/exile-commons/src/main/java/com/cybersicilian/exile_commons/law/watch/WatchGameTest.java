@@ -217,6 +217,36 @@ public final class WatchGameTest {
         else h.succeed();
     }
 
+    @GameTest(template = "empty", batch = "perk_verbs")
+    public static void aSentenceKeepsOnlyDeliveredNews(GameTestHelper h) {
+        var door = cell(h);
+        var scene = scene(h,"News Test");
+        var p = scene.player();
+        var data = WatchData.get(p.server);
+        var old = Watch.cellmate;
+        String error = null;
+        try {
+            if (!Jail.arrest(p,scene.guard(),scene.town())) { h.fail("No cell for news trial"); return; }
+            var sentence = data.sentence(scene.who()).orElseThrow();
+            MockPlayers.trained(p,sentence.inside,Skill.named("doing_time"),65,Jail.CELLMATE);
+            Watch.cellmate = (reader,spot) -> reader==p ? Optional.empty() : old.apply(reader,spot);
+            if (Jail.rumour(p,sentence) || sentence.cellmateTold) error = "An empty feed spent the rumour";
+            Watch.cellmate = (reader,spot) -> reader==p ? Optional.of(net.minecraft.network.chat.Component.literal("Test news"))
+                    : old.apply(reader,spot);
+            if (!Jail.rumour(p,sentence) || Jail.rumour(p,sentence)) error = "News must arrive exactly once";
+            var restored = WatchData.Sentence.load(sentence.save());
+            if (!restored.cellmateTold || Jail.rumour(p,restored)) error = "Rumour repeated after reload";
+            p.moveTo(door.south(3).getCenter());
+            if (restored.holds(p) || Watch.callJailer(p,door.east())) error = "Free player called a jailer";
+        } finally {
+            Watch.cellmate = old;
+            data.free(scene.who());
+            done(scene);
+        }
+        if (error!=null) h.fail(error);
+        else h.succeed();
+    }
+
     /** The other prisoners standing in or about {@code sentence}'s cell. */
     private static List<TownspersonEntity> inmates(ServerLevel level, WatchData.Sentence sentence) {
         return level.getEntitiesOfClass(TownspersonEntity.class, new AABB(sentence.inside).inflate(6),

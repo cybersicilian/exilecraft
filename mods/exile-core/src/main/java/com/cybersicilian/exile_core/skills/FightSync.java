@@ -39,7 +39,7 @@ public record FightSync(List<String> perks) implements CustomPacketPayload {
     static final List<String> CLIENT_PERKS = List.of(ARC_SHOT, QUICK_DRAW, GunneryRest.REST, FIELD_OF_FIRE, SALT_SENSE, CORE_SAMPLES,
             com.cybersicilian.exile_core.reading.ReadingPerks.SQUINT, com.cybersicilian.exile_core.reading.ReadingPerks.BOOKMARK,
             NavigationPerks.STAR_BEARING, NavigationPerks.WAYMARK, NavigationPerks.BACK_BEARING, ObservationPerks.LONG_LOOK,
-            Precision.RULE_OF_THUMB, Precision.DEAD_RECKONING,
+            Precision.RULE_OF_THUMB, Precision.DEAD_RECKONING, NoticePerks.EMBER_EYES,
             com.cybersicilian.exile_core.body.TreatmentItem.SPLINT_SELF,
             Senses.GUT_FEELING, Senses.PINS_AND_NEEDLES, Senses.BODY_CLOCK,
             com.cybersicilian.exile_core.stamina.Stamina.LEDGE_HANG,

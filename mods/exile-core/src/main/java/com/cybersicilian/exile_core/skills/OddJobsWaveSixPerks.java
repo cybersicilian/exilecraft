@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_core.skills;
 
 import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile_core.character.Characters;
+import com.cybersicilian.exile_core.company.Fellows;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.event.NicheActs;
@@ -23,6 +25,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CakeBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
@@ -100,6 +103,7 @@ public final class OddJobsWaveSixPerks {
             CONDITIONED_DAY_KEY = "exile_ferment_bottled_day",
             HOUSE_STYLE_KEY = "exile_ferment_house_style",
             CAKE_FILE_KEY = "exile_cake_file";
+    private static final String BAKER = "exile_cake_baker", PARTY = "exile_cake_party";
 
     private OddJobsWaveSixPerks() {}
 
@@ -155,7 +159,43 @@ public final class OddJobsWaveSixPerks {
     }
 
     public static boolean hasFileInCake(ItemStack stack) {
-        return !stack.isEmpty() && stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).contains(CAKE_FILE_KEY);
+        return stack.is(Items.CAKE) && stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY)
+                .copyTag().getBoolean(CAKE_FILE_KEY);
+    }
+
+    /** Cakes from earlier saves had only the file marker. New ones need the original party and a different eater. */
+    public static boolean bakedFor(ServerPlayer prisoner, ItemStack cake) {
+        if (!hasFileInCake(cake)) return false;
+        var tag = cake.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
+        if (!tag.contains(BAKER) && !tag.contains(PARTY)) return true;
+        if (!tag.hasUUID(BAKER) || !tag.hasUUID(PARTY)) return false;
+        var baker = tag.getUUID(BAKER);
+        return !Characters.is(prisoner,baker) && Fellows.party(prisoner)
+                .filter(party -> party.id().equals(tag.getUUID(PARTY)) && party.has(baker)).isPresent();
+    }
+
+    /** The prisoner knows the trick. A companion outside supplies the cake and the metal. */
+    static boolean bake(ServerPlayer p, BlockPos pos) {
+        var held = p.getMainHandItem();
+        var level = p.serverLevel();
+        var state = level.getBlockState(pos);
+        if (!held.is(Items.IRON_NUGGET) || !state.is(Blocks.CAKE) || state.getValue(CakeBlock.BITES)!=0
+                || !BuilderPlans.mayEdit(p,pos)) return false;
+        var party = Fellows.party(p).orElse(null);
+        if (party==null || party.members().stream().map(m -> Characters.awake(p.server,m.character()))
+                .noneMatch(q -> q!=null && q!=p && ExileSkills.has(q, FILE_IN_A_CAKE))) return false;
+        if (!level.removeBlock(pos,false)) return false;
+        if (!p.getAbilities().instabuild) held.shrink(1);
+        var cake = new ItemStack(Items.CAKE);
+        bakeFileInCake(cake);
+        CustomData.update(DataComponents.CUSTOM_DATA,cake,tag -> {
+            tag.putUUID(BAKER, Characters.id(p));
+            tag.putUUID(PARTY, party.id());
+        });
+        if (!p.getInventory().add(cake)) p.drop(cake, false);
+        Cue.done(level, pos);
+        ExileXp.awardFirst(p, Skill.named("doing_time"), 5.0, "file_in_a_cake");
+        return true;
     }
 
     /** Whether a helmet item counts as a mob head disguise. */
@@ -183,13 +223,7 @@ public final class OddJobsWaveSixPerks {
             return;
         }
 
-        // Doing Time: File in a Cake — crouch-use iron bars/shears on cake or holding cake with iron nugget
-        if (p.isSecondaryUseActive() && state.is(Blocks.CAKE) && ExileSkills.has(p, FILE_IN_A_CAKE)) {
-            ItemStack fileCake = new ItemStack(Items.CAKE);
-            bakeFileInCake(fileCake);
-            if (!p.getInventory().add(fileCake)) p.drop(fileCake, false);
-            Cue.done(level, pos);
-            ExileXp.awardFirst(p, Skill.named("doing_time"), 5.0, "file_in_a_cake");
+        if (p.isSecondaryUseActive() && state.is(Blocks.CAKE) && bake(p,pos)) {
             event.setCancellationResult(InteractionResult.SUCCESS);
             event.setCanceled(true);
             return;
