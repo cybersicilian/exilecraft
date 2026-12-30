@@ -61,6 +61,16 @@ If the page says **Move Amplify after Harm**, click Amplify and Harm in the bott
 
 For a long spell, point at a glyph in the bottom row to read what it does. When glyphs fill both pages, look above **Search** for the order, cost and circle. Search for a single word to free the right page again.
 
+### Forge a Spell
+
+Save **Projectile → Harm** and **Touch → Conjure Magelight** in separate slots. Choose **Forge**. Click the title to choose the bolt. Drag the Magelight seal onto the gold thread, then choose **On Ground**. Use **Preview** to test the spell against a monster and a block. Select **Appraise**, review the cost and choose **Bind Spell**. Cast the original bolt against a wall to light it.
+
+- **Wards** on one strand must all pass. The first matching strand wins. Add a second strand to handle another kind of hit.
+- **Echo** sets a limit of one to three casts. Each extra echo raises the seal’s circle by one. Stay on the same slot until the echoes finish.
+- **Sun Amber** supplies every echo. **Rain Pearl** stores one drop every two seconds while you hold the book in rain. Each echo uses one drop. **Blood Ruby** draws on missing health without taking more.
+- **Resonance** pays for the bolt, then each seal that fires plus its weaving fee. More paths, echoes and powerful spells multiply that fee. The maximum assumes a full vessel before gear and skill modifiers.
+- **Unbind** removes the weave and keeps your spells. If you edit a saved spell, bind the weave again.
+
 ## Try a Spell in a Spare Slot
 
 Start with one **form** to aim the spell. Add an **effect** to say what happens. Place an **augment** directly after the word it changes. A row can include several effects. Try each change in a spare slot so you always have a spell that works.

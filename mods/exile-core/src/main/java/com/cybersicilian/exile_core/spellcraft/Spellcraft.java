@@ -70,6 +70,7 @@ public final class Spellcraft {
         }
         if (mods.isLoaded("ars_nouveau")) {
             com.cybersicilian.exile_core.compat.ars.ArsSpellcraft.init();
+            com.cybersicilian.exile_core.compat.ars.Spellforge.init(modBus);
             com.cybersicilian.exile_core.compat.ars.runes.Runes.init(modBus);
         }
         if (mods.isLoaded("neovitae")) com.cybersicilian.exile_core.compat.vitae.SigilConcentration.init();
