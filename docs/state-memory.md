@@ -886,6 +886,62 @@ soft-reference access timestamps and couples clearing across states. Keep the
 original getter and setter. Use the [occupancy probe](#measuring-state-cache-occupancy)
 to bound the population before further work.
 
+### Cutout Layers in Baked Models
+
+The .9 control with Exile Lens recorded **2,170,563 block states in
+44,162 blocks** across 272 namespaces. Every Compat accounts for 727,125
+states. Applying the [codec row](#sharing-codec-and-neighbor-references)
+formula to this census gives **15.55 MiB** at eight bytes per state less
+24 bytes per block. That replaces the .7 projection for this scenario.
+If alignment absorbs the change it costs 1.01 MiB instead.
+
+The private `work/layer9/layers.patch` combines the earlier paired item
+lists with a single shared cutout layer set. Use `bakedLayers` alone in
+place of `pairedLists`. Both require NeoForge 21.1.267. No .10 default
+changes. SimpleBakedModel now reuses the immutable set only for the exact
+built-in cutout type while its layer ID still matches. Concurrent initial
+calls may build equivalent copies. The static reference holds one set
+between reloads, with no model, sprite or render type attached.
+
+Of 193,578 class entries in 819 pinned .9 mod archives, the direct accessor
+scan found three callers of getBits on the set. Aeronautics and Create
+Submarine modify the separate all-layers set. Sodium's multipart model
+reads child bits into a new BitSet. A new mutating accessor, reflection or
+an identity-sensitive reader could invalidate sharing. Recheck on upgrades.
+
+In the .9 control (manifest `bc98cbc57710`, no mod omitted), 81,918
+block and 4,904 item descriptions pointed to cutout through Every Compat
+and 16 hash-checked parent archives. Another 13,825 parent chains ended
+at unresolved Minecraft assets. ModernFix reported 4,671 permanent
+top-level baked models after initial baking. Neither count measures
+how many matching instances coexist.
+
+The Java 21 replay executes the layer and list assignments extracted
+from both transformed constructors. Both used the five recorded model
+hooks and real NeoForge sets and groups, with stand-in render types.
+The comparison checks membership, iteration, union, intersection,
+concurrent construction, changed IDs and invalid layers. Instance fields
+and existing non-constructor method traces matched after removing Mixin
+session IDs. There is no new draw hook.
+
+| 86,822 assignments | Fewer live bytes | G1 ms | Serial ms | Serial C1 ms |
+|---|---:|---:|---:|---:|
+| Cutout and identical item types | 7,640,272 | 2.625 → 1.396 | 2.211 → 1.073 | 12.396 → 10.145 |
+| Cutout and different item types | 5,556,544 | 1.902 → 1.185 | 1.511 → 1.088 | 13.240 → 10.341 |
+| Custom and different item types | 0 | 1.800 → 1.834 | 1.493 → 1.677 | 9.690 → 9.713 |
+| Mixed | 3,299,184 | 1.749 → 1.232 | 1.198 → 0.960 | 6.923 → 6.176 |
+| Empty | 0 | 0.933 → 0.674 | 0.349 → 0.357 | 5.000 → 5.057 |
+
+Medians use thread CPU over eleven alternating pairs after five warmups.
+Mixed cycles through the first, third, fifth and second cases above.
+Bytes count live identities at 24 per list and 64 per set including
+its BitSet and backing words. The first row's **7.29 MiB** includes
+the paired lists. The layer change contributes **5.30 MiB** by itself.
+At 1,000 matching models the combined saving would be about 86 KiB.
+Custom types saw a small CPU cost. Keep the trial private until #3750
+can check real occupancy, reloads, cutout edges, shaders, both item
+modes, first draw, frame times and physical memory.
+
 ### Directional Face Lists
 
 **Keep the stock builder.** The private #3709 trial is in `work/directions/direction-lists.patch`, outside .9.

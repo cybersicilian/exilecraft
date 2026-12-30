@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-30 00:00 MST, by codex-mcp-client: #3827 Map 674b2119d2 verifies 27,392 rows. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-30 00:16 MST, by codex-mcp-client: #3709 Replayed cutout sharing and checked .9 state counts. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2026-12-30 · #3709** · .8/.9 traits and lighting off. Private [cutout and state estimates](docs/state-memory.md#cutout-layers-in-baked-models). Check occupancy and frames via #3750.
 
 **2026-12-29 · [Atlas #3799](https://github.com/cybersicilian/exilecraft/issues/3799)** · New pin and ping radii after .9 are 32/16/8/4/0 blocks. Saved readings persist.
 
@@ -485,6 +487,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [21:10–21:48 MST](docs/handoff/deltas-2026-12-29-through-2148.md) · [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-30 00:16 MST** · codex-mcp-client · `main` `dca1ca6`→`4eacf65` (8 commits) · `h-1f886d` — #3709 Replayed cutout sharing and checked .9 state counts. **Next:** Measure frames and RAM via #3750. **Decided:** Keep bakedLayers private. Custom CPU cost and unknown live occupancy.
 - **2026-12-30 00:00 MST** · codex-mcp-client · `h-221145` — #3827 Map 674b2119d2 verifies 27,392 rows. **Next:** #3838 combined slot only.
 - **2026-12-30 00:00 MST** · codex-mcp-client · `h-e4dd2e` — #3709 Tested codec rows privately. **Next:** Check real codecs and frames via #3750.
 - **2026-12-29 23:56 MST** · codex-mcp-client · `h-00ca82` — #3838 verified 146 fitting paths at 55b1cd3e5d, generator and 4 metal tests. **Next:** #3838 paired equipment and automation tests.
