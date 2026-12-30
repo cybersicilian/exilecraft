@@ -495,11 +495,11 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [00:00–08:20 MST](docs/handoff/deltas-2026-12-30-through-0820.md) · [23:36–23:52 MST](docs/handoff/deltas-2026-12-29-through-2352.md) · [21:10–21:48 MST](docs/handoff/deltas-2026-12-29-through-2148.md) · [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-30 14:15 MST** · codex-mcp-client · `h-92ff0a` — Pack supplies and progression (#3838) landed on main in 4a3f1a478f, 4b89b705b5, 5afd326738, 43b13ce997, c98cc61409 and 76e74ba978. **Next:** Use the #3838 combined build for the guide’s fresh and migrated gameplay checks.
 - **2026-12-30 14:13 MST** · codex-mcp-client · `h-b3b420` — #3845 Machine Frames. **Next:** Run FrameSocketGameTest and WireGameTest on the next authorized matching candidate behind #3751 / #3838 with the #3774 owner. **Issues:** opened #3845, #3846, #3847, #3848, #3849.
 - **2026-12-30 13:27 MST** · codex-mcp-client · `h-480a56` — Ritual Cairn Tempest uses rising chalices, positional audio, a compact cast display and a cosmetic fork. **Next:** Capture a live Tempest under #3789.
 - **2026-12-30 13:11 MST** · codex-mcp-client · `h-2bef00` — Use the mounted Work dials for passive cabinets, with calibrated pointers at distance. **Next:** In #3821 / #3838 check the front and outer cells, crank, crouch, and walk through the detail and mechanism ranges.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-30 12:36 MST** · codex-mcp-client · `h-587fb8` — Show machine names in Jade on controllers and formed parts. **Next:** Check a controller and a formed part against the panel title in the next #3838 client.
 - **2026-12-30 12:11 MST** · me · `h-ffe168` — #3832: verified the four existing tofu recipe overrides against the pinned jar and added a six-route effective-data test. **Next:** Run the combined #3751/#3798 reload on the coordinated build; inspect logs for malformed Tofabbit recipes and exercise all six cooking routes.
 - **2026-12-30 11:03 MST** · codex-mcp-client · `h-e7633b` — Ritual Cairn chalices #3789. **Next:** Check all four chalices, stem pulse during pipe fill and liquid height after bottle withdrawals on next coordinated #3789 play run.
