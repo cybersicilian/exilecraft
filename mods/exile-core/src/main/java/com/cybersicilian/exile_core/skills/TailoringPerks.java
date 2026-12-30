@@ -22,6 +22,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -160,6 +161,22 @@ public final class TailoringPerks {
         return null;
     }
 
+    /** Follow the facing along one run of cloth. State, permissions and locks belong to each square. */
+    private static boolean cover(ServerPlayer player, BlockPos start, BlockState first, Block target) {
+        int limit = first.is(BlockTags.WOOL) || first.is(BlockTags.WOOL_CARPETS) ? 4 : 1;
+        var level = player.serverLevel();
+        var along = player.getDirection();
+        for (int i = 0; i < limit; i++) {
+            var at = start.relative(along, i);
+            if (!PerkAction.allowed(player, at) || com.cybersicilian.exile_core.lockpick.Locks.keepsOut(level, at, player))
+                return i > 0;
+            var state = level.getBlockState(at);
+            if (!state.is(first.getBlock()) || state.hasBlockEntity() ||
+                    !level.setBlock(at, target.withPropertiesOf(state), Block.UPDATE_ALL)) return i > 0;
+        }
+        return true;
+    }
+
     /** Upholstery (cloth on dyeable block) and Tanning Pits (raw hide + bark in water cauldron). */
     private static void onBlockUse(PlayerInteractEvent.RightClickBlock e) {
         if (e.getHand() != InteractionHand.MAIN_HAND || !(e.getEntity() instanceof ServerPlayer p)
@@ -174,10 +191,9 @@ public final class TailoringPerks {
             DyeColor colour = woolColour(held);
             if (colour != null) {
                 Optional<Block> restyled = DyePerks.recoloured(state.getBlock(), colour);
-                if (restyled.isPresent()) {
+                if (restyled.isPresent() && cover(p, pos, state, restyled.get())) {
                     e.setCanceled(true);
                     e.setCancellationResult(InteractionResult.SUCCESS);
-                    p.level().setBlock(pos, restyled.get().withPropertiesOf(state), Block.UPDATE_ALL);
                     if (!p.getAbilities().instabuild) held.shrink(1);
                     ExileXp.awardFirst(p, Skill.TAILORING, 4.0, "upholstery:" + BuiltInRegistries.BLOCK.getKey(restyled.get()));
                     p.level().playSound(null, pos, SoundEvents.WOOL_PLACE, SoundSource.BLOCKS, 0.8F, 1.1F);

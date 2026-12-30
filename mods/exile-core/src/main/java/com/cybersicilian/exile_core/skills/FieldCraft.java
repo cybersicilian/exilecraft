@@ -82,14 +82,12 @@ public final class FieldCraft {
                         && FarmersPot.heated(c.l,c.b) && FarmersPot.isEmpty(c.l,c.b), FieldCraft::stock);
         add("digging.sift", "gravel and off-hand mesh or net", "Sift for flint.",
                 c -> c.h.is(Items.GRAVEL) && c.off(".*(mesh|net|sieve|bars)"), c -> c.make(new ItemStack(Items.FLINT)));
-        add("dyeing.swatch", "dye and off-hand paper", "Preview a swatch without spending dye.",
-                c -> c.h.getItem() instanceof DyeItem && c.o.is(Items.PAPER), c -> c.show(item("minecraft:"+((DyeItem)c.h.getItem()).getDyeColor().getName()+"_wool")));
-        add("dyeing.tie_dye", "leather armour and off-hand dye", "Knot and dye a unique shade.",
-                c -> c.h.is(ItemTags.DYEABLE) && c.o.getItem() instanceof DyeItem, c -> {
-            int rgb=((DyeItem)c.o.getItem()).getDyeColor().getTextureDiffuseColor();
-            c.h.set(DataComponents.DYED_COLOR,new net.minecraft.world.item.component.DyedItemColor((rgb&0xeeeeee)|c.p.getRandom().nextInt(0x111112),true));
-            c.o.shrink(1); return true;
-        });
+        add("dyeing.swatch", "a dye and off-hand paper or dyeable gear", "Preview the dye on paper or its blend with the gear’s colour. Check whether the shade suits local camouflage.",
+                c -> c.h.getItem() instanceof DyeItem && (c.o.is(Items.PAPER) || c.o.is(ItemTags.DYEABLE)), DyePerks::swatch);
+        add("dyeing.tie_dye", "dyeable gear and off-hand dye", "Apply one dye. If the cloth is already coloured, mix the old and new shades in equal parts.",
+                c -> c.h.is(ItemTags.DYEABLE) && c.h.getCount()==1 && c.o.getItem() instanceof DyeItem, DyePerks::dyeCloth);
+        add("dyeing.colourfast", "gear dyed twice with Tie Dye and an empty off hand", "Turn the garment inside out to switch between the last two shades without spending dye. The active shade survives repairs.",
+                c -> c.h.is(ItemTags.DYEABLE) && c.o.isEmpty() && tag(c.h).contains(DyePerks.LINING_RGB), c -> DyePerks.reverse(c.h));
         add("eating.clean_plate", "bread and off-hand bowl", "Wipe the bowl and eat the last crumbs.",
                 c -> c.h.is(Items.BREAD) && c.o.is(Items.BOWL) && c.p.canEat(false), c -> { c.p.getFoodData().eat(1,.4f); return c.make(new ItemStack(Items.WHEAT_SEEDS)); });
         add("firemaking.feather_stick", "stick and off-hand knife or axe", "Shave instant tinder. Use on a campfire.",

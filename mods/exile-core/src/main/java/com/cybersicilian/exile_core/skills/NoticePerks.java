@@ -111,11 +111,14 @@ public final class NoticePerks {
     private static void onUseBlock(PlayerInteractEvent.RightClickBlock e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || e.getHand() != InteractionHand.MAIN_HAND) return;
         BlockState state = e.getLevel().getBlockState(e.getPos());
-        if (!state.is(Blocks.WATER_CAULDRON)) return;
+        if (!state.is(Blocks.WATER_CAULDRON) || p.isShiftKeyDown() || !PerkAction.allowed(p,e.getPos())
+                || com.cybersicilian.exile_core.lockpick.Locks.keepsOut(p.serverLevel(),e.getPos(),p)) return;
         ItemStack held = p.getMainHandItem();
         Item base = held.isEmpty() ? null : washed(held);
         if (base == null || !ExileSkills.has(p, WASH_OUT) || !NicheActs.real(p)) return;
-        p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(base, held.getCount()));
+        ItemStack plain = held.transmuteCopy(base, held.getCount());
+        DyePerks.clearFinish(plain);
+        p.setItemInHand(InteractionHand.MAIN_HAND, plain);
         LayeredCauldronBlock.lowerFillLevel(state, e.getLevel(), e.getPos());
         e.getLevel().playSound(null, e.getPos(), SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS, 0.6F, 1.2F);
         e.setCanceled(true);

@@ -481,7 +481,7 @@
     ],
     "leatherworker": [
       {"id": "flesh_the_hide", "name": "Flesh the Hide", "text": "scrape a fresh hide clean on a log and it does not rot while it waits for the tanning"},
-      {"id": "cut_thong", "name": "Cut Thong", "text": "cut a scrap of leather round and round into one cord as long as a lead"},
+      {"id": "cut_thong", "name": "Cut Thong", "text": "cut a lead from one piece of leather"},
       "tanning_pits", "tooling", "quivers", "saddler", "hidebound"
     ],
     "outfitter": [
@@ -956,8 +956,8 @@
   },
   "dyeing": {
     "dye_works": [
-      {"id": "swatch", "name": "Swatch", "text": "dab dye on a scrap to see the colour before you commit"},
-      {"id": "tie_dye", "name": "Tie-Dye", "text": "knot cloth before you dip it for a pattern nobody else has"},
+      {"id": "swatch", "name": "Swatch", "text": "preview a dye blend and test it against the local terrain before spending dye"},
+      {"id": "tie_dye", "name": "Tie-Dye", "text": "blend dyes on your gear to make a repeatable camouflage shade"},
       "wash_out", "dip", "banner_mark", "camouflage", "colourfast"
     ]
   },

@@ -108,10 +108,20 @@ public final class TextileWork {
         if (!(out.getItem() instanceof ArmorItem) && !clothing(out)) return;
         for(var material:spent) {
             if(!material.is(Items.LEATHER) || TailoringPerks.tanGrade(material)==0) continue;
+            reinforce(out,TailoringPerks.tanGrade(material));
             var origin=species(material);
             if(origin!=null) out.set(Pelts.SPECIES.get(),origin);
             break;
         }
+    }
+
+    /** Use the same first tanned hide as the species. Never multiply a previous bonus on a refit. */
+    static void reinforce(ItemStack out,int grade) {
+        if (!out.isDamageableItem() || grade < 1 || grade > 3) return;
+        int base = out.getItem().components().getOrDefault(DataComponents.MAX_DAMAGE, 0);
+        if (base <= 0 || base > Integer.MAX_VALUE / 13) return;
+        int rated = base + Math.max(1, base * grade / 10);
+        if (out.getMaxDamage() < rated) out.set(DataComponents.MAX_DAMAGE, rated);
     }
 
     static String trait(ItemStack hide) {

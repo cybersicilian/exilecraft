@@ -85,10 +85,10 @@
         {
           "id": "upholstery",
           "name": "Upholstery",
-          "text": "restyle furniture without rebuilding it",
+          "text": "recolour a run of wool or carpet with one piece of coloured cloth",
           "level": 25,
-          "needs": "furniture and cloth",
-          "how": "Use cloth on furniture to restyle it without rebuilding."
+          "needs": "coloured wool or carpet and a block of another colour",
+          "how": "Face along the row and crouch-use wool or carpet on the first block. Cover up to four matching blocks or recolour one other dyeable block."
         },
         {
           "id": "tapestry",
@@ -103,8 +103,8 @@
           "name": "Dye Vats",
           "text": "dye blocks and cloth in place, in the world",
           "level": 65,
-          "needs": "dye",
-          "how": "Hold a dye and sneak-use a wool, glass, terracotta or other dyeable block: it takes the colour where it stands."
+          "needs": "a dye and a dyeable block such as glass or terracotta",
+          "how": "Crouch and use a dye to recolour one block in place. Beds, banners and storage blocks keep their contents and colour."
         },
         {
           "id": "resonant_weave",
@@ -131,34 +131,34 @@
         {
           "id": "cut_thong",
           "name": "Cut Thong",
-          "text": "cut a scrap of leather round and round into one cord as long as a lead",
+          "text": "cut a lead from one piece of leather",
           "level": 10,
-          "needs": "a knife and a leather scrap",
-          "how": "Hold a knife and use it on a leather scrap in your other hand."
+          "needs": "a knife and one leather",
+          "how": "Use a knife with leather in your other hand. The lead costs one leather and one point of knife wear."
         },
         {
           "id": "tanning_pits",
           "name": "Tanning Pits",
-          "text": "tan hides with bark tannin into leather grades",
+          "text": "tan hides for stronger gear, with a bigger gain from scraped hides",
           "level": 15,
-          "needs": "hide, bark and a water cauldron",
-          "how": "Use a hide on the cauldron with bark in your other hand. Fleshed hides give grade II, then grade III at level 65."
+          "needs": "a hide, tanning bark and a water cauldron",
+          "how": "Use a hide on a water cauldron with bark off hand. Scraping raises grade I to II, or III at level 65. The first tanned hide sewn into gear adds 10% durability per grade."
         },
         {
           "id": "tooling",
           "name": "Tooling",
-          "text": "stamp leather with patterns that count as decor",
+          "text": "tool leather for room decor and help worn leather armour last longer",
           "level": 25,
           "needs": "leather and shears or a knife",
-          "how": "Right-click leather or leather gear with shears or a knife. Hang it in an item frame as decor."
+          "how": "Right-click leather gear or leather with shears or a knife. Hang it in a frame for decor or wear the tooled armour for a one-in-four chance to recover a point of wear after a hit."
         },
         {
           "id": "quivers",
           "name": "Quivers",
-          "text": "one more ammo slot of each kind (arrows, rockets, bullets), up to three",
+          "text": "carry one extra stack of bow ammo and one extra stack of gun ammo",
           "level": 40,
-          "needs": "an ammo slot (always worn)",
-          "how": "Works by itself: it opens one more ammo slot for arrows, rockets and bullets."
+          "needs": "",
+          "how": "Arrows and crossbow rockets share a row. Bullets, gun rockets and cells use the other. Quivers and Pouches together open three slots in each row."
         },
         {
           "id": "saddler",
@@ -217,13 +217,13 @@
         {
           "id": "pouches",
           "name": "Pouches",
-          "text": "Gain nine personal slots up to the three-row limit and one more ammo slot of each kind.",
+          "text": "gain nine personal slots up to the three-row limit and another slot in each ammo row",
           "level": 40,
           "grants": {
             "inventory.rows": 1
           },
           "needs": "",
-          "how": "Works by itself: it adds a row of nine slots to your pack and an extra ammo slot."
+          "how": "Pouches expands your pack by one row if there is room. Each ammo row gains a slot even with a full pack."
         },
         {
           "id": "glider",
@@ -236,13 +236,13 @@
         {
           "id": "expedition_kit",
           "name": "Expedition Kit",
-          "text": "Open your third personal row for nine more slots.",
+          "text": "open a third personal row for nine more slots",
           "level": 90,
           "grants": {
             "inventory.rows": 1
           },
           "needs": "",
-          "how": "Works by itself: it adds a third row of nine slots to your pack."
+          "how": "Pouches opens the second row. Expedition Kit opens the third. A borrowed pack does not count toward the limit."
         }
       ]
     }

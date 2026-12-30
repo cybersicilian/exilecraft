@@ -1148,24 +1148,24 @@
   "how": "Works by itself: struck while you serve your time, the other prisoner in your cell goes for whoever hit you."
  },
  "dyeing.banner_mark": {
-  "needs": "a banner",
-  "how": "Design a banner; it flies as your group's mark and allies see it on their maps."
+  "needs": "a banner and maps covering its position",
+  "how": "Place a banner or crouch-use it again. Its colour and name appear on carried maps covering the spot, including those of online party and household members."
  },
  "dyeing.camouflage": {
-  "needs": "cloth dyed to the biome",
-  "how": "Wear cloth dyed to a biome's colours to be hidden a little there."
+  "needs": "armour dyed to suit the terrain",
+  "how": "Wear two pieces that match the terrain, or crouch in one. Ordinary foes beyond ten blocks cannot pick you as a new target. Try pale blues in the cold, earth tones in heat and greens in between."
  },
  "dyeing.colourfast": {
-  "needs": "dyed gear",
-  "how": "Works by itself: gear you dye keeps its colour through every repair and reforge."
+  "needs": "gear dyed twice with Tie Dye and an empty off hand",
+  "how": "Alt + Use · Turn the garment inside out to switch between the last two shades without spending dye. The active shade survives repairs."
  },
  "dyeing.dip": {
-  "needs": "a water cauldron and dye",
-  "how": "Hold a stack to dye and a dye in your off hand, and sneak-use a water cauldron: the whole stack takes the colour, one dye for every eight."
+  "needs": "a dyeable stack, dye and a water cauldron",
+  "how": "Crouch and use the stack on a water cauldron with dye off hand. Spend one level of water and one dye per eight items, rounded up."
  },
  "dyeing.wash_out": {
-  "needs": "a cauldron",
-  "how": "Use a dyed block or bed on a water cauldron: the stack washes back to its base colour for one level of water."
+  "needs": "coloured wool, carpet, beds, concrete, glass, terracotta or candles and a water cauldron",
+  "how": "Stand upright and use the stack on a water cauldron. One water level washes the whole stack, preserving its name and markings."
  },
  "eating.eating_contest": {
   "needs": "a townsfolk",
@@ -4190,12 +4190,12 @@
   "how": "Lay out a sleeping bag to sleep in the field; it sets no spawn, so you wake where you lay."
  },
  "tailoring.dye_vats": {
-  "needs": "dye",
-  "how": "Hold a dye and sneak-use a wool, glass, terracotta or other dyeable block: it takes the colour where it stands."
+  "needs": "a dye and a dyeable block such as glass or terracotta",
+  "how": "Crouch and use a dye to recolour one block in place. Beds, banners and storage blocks keep their contents and colour."
  },
  "tailoring.expedition_kit": {
   "needs": "",
-  "how": "Works by itself: it adds a third row of nine slots to your pack."
+  "how": "Pouches opens the second row. Expedition Kit opens the third. A borrowed pack does not count toward the limit."
  },
  "tailoring.glider": {
   "needs": "a paraglider",
@@ -4211,11 +4211,11 @@
  },
  "tailoring.pouches": {
   "needs": "",
-  "how": "Works by itself: it adds a row of nine slots to your pack and an extra ammo slot."
+  "how": "Pouches expands your pack by one row if there is room. Each ammo row gains a slot even with a full pack."
  },
  "tailoring.quivers": {
-  "needs": "an ammo slot (always worn)",
-  "how": "Works by itself: it opens one more ammo slot for arrows, rockets and bullets."
+  "needs": "",
+  "how": "Arrows and crossbow rockets share a row. Bullets, gun rockets and cells use the other. Quivers and Pouches together open three slots in each row."
  },
  "tailoring.resonant_weave": {
   "needs": "Resonium dust, string and cloth gear",
@@ -4226,8 +4226,8 @@
   "how": "Crouch at the loom. Pair three hides with iron for a saddle, two with a chest for a pack or seven with a lead for a harness. Lead a pack animal and crouch-use the harnessed horse empty-handed."
  },
  "tailoring.tanning_pits": {
-  "needs": "hide, bark and a water cauldron",
-  "how": "Use a hide on the cauldron with bark in your other hand. Fleshed hides give grade II, then grade III at level 65."
+  "needs": "a hide, tanning bark and a water cauldron",
+  "how": "Use a hide on a water cauldron with bark off hand. Scraping raises grade I to II, or III at level 65. The first tanned hide sewn into gear adds 10% durability per grade."
  },
  "tailoring.tapestry": {
   "needs": "decor in a room",
@@ -4239,11 +4239,11 @@
  },
  "tailoring.tooling": {
   "needs": "leather and shears or a knife",
-  "how": "Right-click leather or leather gear with shears or a knife. Hang it in an item frame as decor."
+  "how": "Right-click leather gear or leather with shears or a knife. Hang it in a frame for decor or wear the tooled armour for a one-in-four chance to recover a point of wear after a hit."
  },
  "tailoring.upholstery": {
-  "needs": "furniture and cloth",
-  "how": "Use cloth on furniture to restyle it without rebuilding."
+  "needs": "coloured wool or carpet and a block of another colour",
+  "how": "Face along the row and crouch-use wool or carpet on the first block. Cover up to four matching blocks or recolour one other dyeable block."
  },
  "tax_evasion.bankruptcy": {
   "needs": "a guard",
@@ -5245,8 +5245,8 @@
   "how": "Alt + Use · Scrape the hide clean to keep until tanning."
  },
  "tailoring.cut_thong": {
-  "needs": "a knife and a leather scrap",
-  "how": "Hold a knife and use it on a leather scrap in your other hand."
+  "needs": "a knife and one leather",
+  "how": "Use a knife with leather in your other hand. The lead costs one leather and one point of knife wear."
  },
  "tailoring.waxed_cloth": {
   "needs": "coat and off-hand honeycomb",
@@ -5845,12 +5845,12 @@
   "how": "Walk, never run, among the head's mobs."
  },
  "dyeing.swatch": {
-  "needs": "dye and off-hand paper",
-  "how": "Alt + Use · Preview a swatch without spending dye."
+  "needs": "a dye and off-hand paper or dyeable gear",
+  "how": "Alt + Use · Preview the dye on paper or its blend with the gear’s colour. Check whether the shade suits local camouflage."
  },
  "dyeing.tie_dye": {
-  "needs": "leather armour and off-hand dye",
-  "how": "Alt + Use · Knot and dye a unique shade."
+  "needs": "dyeable gear and off-hand dye",
+  "how": "Alt + Use · Apply one dye. If the cloth is already coloured, mix the old and new shades in equal parts."
  },
  "eating.savour": {
   "needs": "",
