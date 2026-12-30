@@ -84,9 +84,12 @@ public final class CommonsSkills {
             String friend = p.routine.friend() == null ? "" : town.person(p.routine.friend())
                     .map(other -> name(other, level.getEntity(other.id) instanceof TownspersonEntity e ? e : null))
                     .orElse("");
+            var social = com.cybersicilian.exile_commons.town.WorkerContacts.of(town, p);
+            var tie = social.tie(p.routine.friend()).name().toLowerCase(java.util.Locale.ROOT);
+            var outlook = new SkillNetwork.Outlook(social.message(), social.detail(), social.warning(), tie, p.routine.lesson(town.day));
             var profile = new Profile(TownVoice.forPerson(p.id, p.profession).temperament().key(), friend,
                     p.routine.effort(town.day), skill, java.util.Arrays.stream(WorkPlan.Work.values())
-                    .map(job -> cell(p, job.skill(skill))).toList());
+                    .map(job -> cell(p, job.skill(skill))).toList(), outlook);
             var state = new State(Workforce.held(town, p), p.workPlan.bits(), duty,
                     mob == null ? Task.IDLE : Roles.task(mob), needs, profile);
             var cells = page.skills().stream().map(id -> cell(p, id)).toList();

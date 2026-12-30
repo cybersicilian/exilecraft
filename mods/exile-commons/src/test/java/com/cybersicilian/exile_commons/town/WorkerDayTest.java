@@ -44,6 +44,55 @@ class WorkerDayTest {
         assertEquals(80, bri.needs.community);
     }
 
+    @Test void aRivalNeverCountsAsACompanionAndATrustedFaceComesFirst() {
+        lea.needs.community = 0;
+        var ties = new WorkerContacts(java.util.Map.of(bri.id, WorkerContacts.Tie.RIVAL, lea.id,
+                WorkerContacts.Tie.FRIEND), "", "", false);
+        assertEquals(-1, ties.preference(bri.id, bri.id));
+        assertTrue(ties.preference(lea.id, null) > ties.preference(new UUID(3, 3), new UUID(3, 3)));
+        assertFalse(WorkerDay.finish(lea, 4, Break.COMPANY, bri, ties.tie(bri.id), ""));
+        assertFalse(lea.routine.visited(4));
+        assertEquals(0, lea.needs.community);
+        assertNull(bri.routine.friend());
+    }
+
+    @Test void anApprenticeUsesOneTipForRealWorkOnlyAndItSurvivesAReload() {
+        lea.profession = bri.profession = "miner";
+        bri.skillXp.put("mining", com.cybersicilian.exile.rules.XpCurve.xpForLevel(30));
+        lea.needs.community = 10;
+        assertTrue(WorkerDay.finish(lea, 5, Break.COMPANY, bri, WorkerContacts.Tie.APPRENTICE, "mining"));
+        assertEquals("mining", lea.routine.lesson(5));
+        assertEquals("", bri.routine.lesson(5));
+        assertFalse(lea.skillXp.containsKey("mining"));
+        var back = SettlementData.loadPerson(SettlementData.savePerson(lea));
+        back.addXp("mining", 7);
+        WorkerDay.practice(back, 5, "logging", 6);
+        WorkerDay.practice(back, 5, "mining", 0);
+        assertEquals("mining", back.routine.lesson(5));
+        assertEquals(7L, back.skillXp.get("mining"));
+        WorkerDay.practice(back, 5, "mining", 8);
+        long expected = 7L + 8 * back.skills.learning("mining") + 4;
+        assertEquals(expected, back.skillXp.get("mining"));
+        assertEquals("", back.routine.lesson(5));
+        var again = SettlementData.loadPerson(SettlementData.savePerson(back));
+        WorkerDay.practice(again, 5, "mining", 2);
+        assertEquals(expected + 2 * back.skills.learning("mining"), again.skillXp.get("mining"));
+    }
+
+    @Test void aMentorCanAlsoVisitButCannotTeachAnUnrelatedTradeOrBankLessons() {
+        lea.profession = bri.profession = "farmer";
+        lea.skillXp.put("farming", com.cybersicilian.exile.rules.XpCurve.xpForLevel(25));
+        lea.needs.community = 0;
+        assertTrue(WorkerDay.finish(lea, 7, Break.COMPANY, bri, WorkerContacts.Tie.MENTOR, "farming"));
+        assertEquals("farming", bri.routine.lesson(7));
+        assertEquals("", bri.routine.lesson(8));
+        WorkerDay.practice(bri, 8, "farming", 2);
+        assertEquals(2L * bri.skills.learning("farming"), bri.skillXp.get("farming"));
+        bri.profession = "builder";
+        assertTrue(WorkerDay.finish(lea, 8, Break.COMPANY, bri, WorkerContacts.Tie.MENTOR, "farming"));
+        assertEquals("", bri.routine.lesson(8));
+    }
+
     @Test void workAndRestArePersonalAndBounded() {
         lea.routine.exert(5, -200);
         assertEquals(0, lea.routine.effort(5));

@@ -83,11 +83,11 @@ public final class CommonsCamp {
                     .forEach(l -> bill.add(new CampNetwork.Lack(l.item(), l.count(), l.timber())));
         var locations = TownFixtures.yardCenters(level, s.id);
         var usable = locations.stream().filter(level::hasChunkAt).filter(at -> CoreStores.publicPile(level, at)).toList();
-        var district = t.districts.largest(DistrictKind.STOCKPILE);
-        var marked = usable.stream().filter(pos -> district.filter(d -> d.cells.contains(pos.getX(), pos.getZ())).isPresent()).toList();
+        var lots = t.districts.all().stream().filter(d -> d.kind == DistrictKind.STOCKPILE).toList();
+        var marked = usable.stream().filter(pos -> lots.stream().anyMatch(d -> d.cells.contains(pos.getX(), pos.getZ()))).toList();
         var target = (marked.isEmpty() ? usable : marked).stream().filter(pos -> look.reachesBlock(level, pos)).findFirst();
         var yard = new CampNetwork.Yard(usable.size(), !marked.isEmpty(), locations.size() < TownFixtures.YARD_LIMIT,
-                target.isPresent(), target.map(net.minecraft.core.BlockPos::asLong).orElse(0L));
+                target.isPresent(), target.map(net.minecraft.core.BlockPos::asLong).orElse(0L), !lots.isEmpty());
         int guards = (int) s.people.stream().filter(person ->
                 com.cybersicilian.exile_commons.town.Duties.GUARD.equals(person.profession)).count();
         var watch = new CampNetwork.Watch(guards, s.watchTarget(), crew.reserved(s).size());

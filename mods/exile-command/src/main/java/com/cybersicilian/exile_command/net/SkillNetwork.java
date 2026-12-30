@@ -67,10 +67,17 @@ public final class SkillNetwork {
                 N, Needs::work, N, Needs::safety, N, Needs::community, N, Needs::mood, Needs::new);
     }
 
-    public record Profile(String nature, String friend, int effort, String tradeSkill, List<Cell> work) {
+    /** The Census Board's public line, a visible warning and context for the last visit. No private talks. */
+    public record Outlook(String message, String detail, boolean warning, String tie, String lesson) {
+        private static final StreamCodec<ByteBuf, String> LINE = ByteBufCodecs.stringUtf8(96);
+        static final StreamCodec<ByteBuf, Outlook> CODEC = StreamCodec.composite(LINE, Outlook::message,
+                LINE, Outlook::detail, ByteBufCodecs.BOOL, Outlook::warning, ID, Outlook::tie, ID, Outlook::lesson, Outlook::new);
+    }
+
+    public record Profile(String nature, String friend, int effort, String tradeSkill, List<Cell> work, Outlook outlook) {
         static final StreamCodec<ByteBuf, Profile> CODEC = StreamCodec.composite(ID, Profile::nature,
                 ID, Profile::friend, N, Profile::effort, ID, Profile::tradeSkill,
-                Cell.CODEC.apply(ByteBufCodecs.list(7)), Profile::work, Profile::new);
+                Cell.CODEC.apply(ByteBufCodecs.list(7)), Profile::work, Outlook.CODEC, Profile::outlook, Profile::new);
     }
 
     public record State(String held, int plan, String duty, Task task, Needs needs, Profile profile) {

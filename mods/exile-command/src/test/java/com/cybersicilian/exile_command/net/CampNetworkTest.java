@@ -32,13 +32,13 @@ class CampNetworkTest {
                 new CampNetwork.Lack("exile_core:workbench", 2, false));
         var person = new CampNetwork.Resident(23, "Mara", "", "fell", Task.HAULING, false);
         var roster = Collections.nCopies(4, person);
-        var yard = new CampNetwork.Yard(2, true, true, true, new BlockPos(-63, 71, 42).asLong());
+        var yard = new CampNetwork.Yard(2, true, true, true, new BlockPos(-63, 71, 42).asLong(), true);
         var watch = new CampNetwork.Watch(0, 1, 4);
         var plan = new CampNetwork.Settlement(false, true, true, true, 1, 6, CampNetwork.Next.HAMMER);
         assertThrows(IllegalArgumentException.class, () -> new CampNetwork.Settlement(false, true, true, false, 5, 0, CampNetwork.Next.READY));
         var book = new CampNetwork.Book(UUID.randomUUID(), 135, CampNetwork.Result.SIGNED, offer, state, stock, stock,
                 yard, watch, plan, roster, bill);
-        assertEquals(0, new CampNetwork.Yard(1, true, true, false, yard.at()).at());
+        assertEquals(0, new CampNetwork.Yard(1, true, true, false, yard.at(), false).at());
         roundTrip(CampNetwork.Book.CODEC, book);
         roundTrip(CampNetwork.Book.CODEC, CampNetwork.Book.EMPTY);
         roundTrip(CampNetwork.Order.CODEC, CampNetwork.Order.ask());

@@ -119,8 +119,7 @@ public final class CommonsRoles {
     public static void train(ServerLevel level, PathfinderMob mob, String skill, long xp) {
         SettlementData data = SettlementData.get(level.getServer());
         residentTown(level, mob).ifPresent(t -> t.settlement.person(mob.getUUID()).ifPresent(p -> {
-            p.practice(skill, xp);
-            if (skill != null && !skill.isBlank()) p.routine.exert(t.settlement.day, xp);
+            com.cybersicilian.exile_commons.town.WorkerDay.practice(p, t.settlement.day, skill, xp);
             data.setDirty();
         }));
     }

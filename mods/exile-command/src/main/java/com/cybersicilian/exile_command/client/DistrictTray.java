@@ -212,6 +212,7 @@ final class DistrictTray {
     /** Each district's border, in its tint, standing on the ground; its name at its middle. */
     private void edges(GuiGraphics g, Font font) {
         int w = screen.width, h = screen.height, drawn = 0;
+        var anchors = new ArrayList<Anchor>();
         for (Shown d : book) {
             boolean focus = screen.townPage.zoneSelected(d.view().id());
             int color = focus ? TownInk.GOLD : d.view().priority() == 0 ? TownInk.DIM : 0xFF000000 | d.kind().rgb;
@@ -226,16 +227,44 @@ final class DistrictTray {
             });
             drawn = n[0];
             double[] p = TacticalView.project(top(new BlockPos(d.middle()[0], 0, d.middle()[1])).add(0.5, 1.5, 0.5), w, h);
-            if (p != null) {
-                int x = (int) p[0], y = (int) p[1], rank = d.view().priority();
-                if (screen.townPage.contains(x, y)) continue;
-                String caption = (rank == 0 ? "Ⅱ " : rank > 0 && screen.townPage.zoning() ? rank + " " : "") + d.view().name();
-                int wLabel = font.width(caption) / 2 + 4;
-                g.fill(x - wLabel, y - 2, x + wLabel, y + 10, 0xCE120D0A);
-                g.drawCenteredString(font, caption, x, y, focus ? TownInk.GOLD : TownInk.INK);
+            if (p != null) anchors.add(new Anchor(d, (int) p[0], (int) p[1], focus, color));
+        }
+        var captions = new MapCaptions(w, h);
+        captions.reserve(0, 0, w, TownGrid.TOP);
+        captions.reserve(0, h - (open ? 34 : 23), w, 34);
+        screen.townPage.reserve(captions);
+        if (open) captions.reserve(4, 40, TABLE_W, ROW * (book.size() + 1) + 2);
+        anchors.sort(java.util.Comparator.comparingInt(Anchor::order).thenComparingInt(a -> a.d.view().id()));
+        var placed = new ArrayList<Caption>();
+        for (var a : anchors) {
+            int rank = a.d.view().priority();
+            String before = rank == 0 ? "Ⅱ " : rank > 0 && screen.townPage.zoning() ? rank + " " : "";
+            String text = font.plainSubstrByWidth(before + a.d.view().name(), Math.min(150, w / 3));
+            captions.at(a.x, a.y, font.width(text) + 23, 16).ifPresent(b -> placed.add(new Caption(a, b, text)));
+        }
+        // Draw connectors first, so they can never strike through another name.
+        for (var c : placed) {
+            if (c.b.mid() != c.a.y) {
+                int x = c.a.x, y = c.a.y;
+                g.fill(x, Math.min(y, c.b.mid()), x + 1, Math.max(y, c.b.mid()) + 1, c.a.color);
+                g.fill(x - 1, y - 1, x + 2, y + 2, c.a.color);
             }
         }
+        for (var c : placed) {
+            var b = c.b;
+            int x = b.x(), y = b.y();
+            g.fill(x, y, x + b.w(), y + b.h(), c.a.focus ? TownInk.SELECT : 0xE5120D0A);
+            g.fill(x, y, x + 2, y + b.h(), c.a.color);
+            if (c.a.focus) g.renderOutline(x, y, b.w(), b.h(), TownInk.GOLD);
+            TownInk.icon(g, ZonesTab.iconFor(c.a.d.kind()), x + 10, b.mid());
+            g.drawString(font, c.text, x + 19, b.mid() - 4, c.a.focus ? TownInk.GOLD : TownInk.INK, false);
+        }
     }
+
+    private record Anchor(Shown d, int x, int y, boolean focus, int color) {
+        int order() { return focus ? 0 : d.view().priority() == 0 ? 1 : 2; }
+    }
+    private record Caption(Anchor a, MapCaptions.Bounds b, String text) {}
 
     /** The ground's top at a column, a little above it, as the client sees it. */
     private static Vec3 top(BlockPos column) {

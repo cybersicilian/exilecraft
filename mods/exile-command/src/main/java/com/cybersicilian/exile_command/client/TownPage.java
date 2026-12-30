@@ -394,6 +394,10 @@ final class TownPage {
         return PAD * 2 + HEAD_H + TAB_H + ROW * (bodyRows() + 1) + 4 + extra();
     }
 
+    void reserve(MapCaptions captions) {
+        if (open) captions.reserve(x0(), Y, grid().outer(), height());
+    }
+
     boolean contains(double x, double y) {
         return open && x >= x0() && x < x0() + grid().outer() && y >= Y && y < Y + height();
     }

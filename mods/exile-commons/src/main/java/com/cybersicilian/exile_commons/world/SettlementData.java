@@ -862,6 +862,7 @@ public final class SettlementData extends SavedData {
             pt.putBoolean("rested", routine.rested());
             pt.putBoolean("visited", routine.visited());
             if (routine.friend() != null) pt.putUUID("friend", routine.friend());
+            if (!routine.lesson().isEmpty()) pt.putString("lesson", routine.lesson());
         }
         if (p.workPlan.bits() != 0) pt.putInt("workPlan", p.workPlan.bits());
         p.skillXp.forEach(xp::putLong);
@@ -922,7 +923,7 @@ public final class SettlementData extends SavedData {
         CompoundTag xp = pt.getCompound("xp");
         if (pt.contains("routineDay")) p.routine.load(new com.cybersicilian.exile_commons.town.WorkerDay.State(
                 pt.getLong("routineDay"), pt.getInt("effort"), pt.getBoolean("rested"), pt.getBoolean("visited"),
-                pt.hasUUID("friend") ? pt.getUUID("friend") : null));
+                pt.hasUUID("friend") ? pt.getUUID("friend") : null, pt.getString("lesson")));
         p.workPlan = new com.cybersicilian.exile.rules.work.job.WorkPlan(pt.getInt("workPlan"));
         for (String k : xp.getAllKeys()) p.skillXp.put(k, xp.getLong(k));
         CompoundTag rel = pt.getCompound("rel");
