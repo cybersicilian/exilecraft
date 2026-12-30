@@ -53,7 +53,8 @@ public final class ScentPerks {
             e.modifyVisibility(0);
             return;
         }
-        if (ExileSkills.has(p, WIND_SENSE) && downwindOf(p, game.position())) e.modifyVisibility(SCENTLESS);
+        if (PerkAction.active(p,"mud") && !p.isInWaterRainOrBubble() && ExileSkills.has(p,"hunting.mud_up")
+                || ExileSkills.has(p, WIND_SENSE) && downwindOf(p, game.position())) e.modifyVisibility(SCENTLESS);
     }
 
     /** Whether the wind blows from {@code game} to {@code p}, strong enough to carry scent. */

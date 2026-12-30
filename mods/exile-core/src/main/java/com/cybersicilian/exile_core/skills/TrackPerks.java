@@ -14,7 +14,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.AreaEffectCloud;
-import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.phys.Vec3;
@@ -78,7 +77,7 @@ public final class TrackPerks {
         if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % 20 != 0 || !NicheActs.real(p) || !ExileSkills.has(p, SPOOR)) return;
         boolean step = p.tickCount % STEP_EVERY == 0;
         for (Animal a : p.level().getEntitiesOfClass(Animal.class, p.getBoundingBox().inflate(GAME_REACH),
-                a -> a.isAlive() && !(a instanceof OwnableEntity o && o.getOwnerUUID() != null))) {
+                a -> a.isAlive() && QuarrySigns.game(a))) {
             Deque<Vec3> steps = STEPS_OF.computeIfAbsent(a, k -> new ArrayDeque<>());
             if (step && (steps.isEmpty() || steps.peekLast().distanceToSqr(a.position()) > 1)) {
                 steps.addLast(a.position());

@@ -2,40 +2,27 @@ package com.cybersicilian.exile_core.skills;
 
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.company.Fellows;
-import com.cybersicilian.exile_core.cue.Cue;
 import java.util.*;
 import net.minecraft.core.*;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.*;
 import net.minecraft.tags.*;
-import net.minecraft.world.Container;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.*;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.animal.*;
 import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.*;
 import net.minecraft.world.item.*;
-import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.block.*;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.*;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.*;
 import net.neoforged.neoforge.event.entity.player.*;
 import static com.cybersicilian.exile_core.skills.PerkAction.*;
 import com.cybersicilian.exile_core.forms.Werewolf;
-import com.cybersicilian.exile_core.sky.LocalSeasons;
-import com.cybersicilian.exile.rules.calendar.Season;
 import net.minecraft.world.entity.monster.Enemy;
-import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.tags.DamageTypeTags;
 
 final class FieldAftermath {
@@ -134,12 +121,7 @@ final class FieldAftermath {
     static void tick(ServerPlayer p) {
         if(p.tickCount%40!=0) return;
         ServerLevel l=p.serverLevel();
-        if(has(p,"hunting.sheds") && LocalSeasons.at(l,p.blockPosition()).season()==Season.WINTER)
-            for(Animal a:near(p,Animal.class,20)) if(kind(a).matches(".*(deer|elk|stag|reindeer).*") && !a.isBaby() && ready(a,"shed",240000)) {
-                Item antler=BuiltInRegistries.ITEM.stream().filter(i->BuiltInRegistries.ITEM.getKey(i).getPath().equals("antler"))
-                        .findFirst().orElse(Items.BONE);
-                Block.popResource(l,a.blockPosition(),named(antler,"Shed antler"));
-            }
+        if(has(p,"hunting.sheds") && p.tickCount%200==0) QuarrySigns.sheds(p);
         if(!LichPerks.has(p,"lich.cold_spot")) return;
         for(var b:BlockPos.withinManhattan(p.blockPosition(),4,3,4)) {
             var s=l.getBlockState(b);

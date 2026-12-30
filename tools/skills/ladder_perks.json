@@ -396,18 +396,18 @@
   },
   "hunting": {
     "tracker": [
-      {"id": "read_the_scat", "name": "Read the Scat", "text": "droppings tell you what an animal ate and how long ago it passed"},
-      {"id": "flushed_birds", "name": "Flushed Birds", "text": "birds that take off near you fly away from the large animal that startled them"},
+      {"id": "read_the_scat", "name": "Read the Scat", "text": "read what game ate, when it passed and which way it went"},
+      {"id": "flushed_birds", "name": "Flushed Birds", "text": "a bird startled by moving game flies away from it and gives its position away"},
       "spoor", "blood_trail", "bedding_grounds", "quarry_sign", "legendary_game"
     ],
     "stalker": [
-      {"id": "mud_up", "name": "Mud Up", "text": "smear mud on yourself and game cannot smell you until you swim or it rains on you"},
-      {"id": "bait_pile", "name": "Bait Pile", "text": "leave food on the ground and game comes to it at dusk"},
+      {"id": "mud_up", "name": "Mud Up", "text": "mud masks your scent from any direction for a day or until rain or a swim"},
+      {"id": "bait_pile", "name": "Bait Pile", "text": "lure a chosen species at dusk with the food it eats"},
       "wind_sense", "hide", "still_hunt", "clean_kill", "apex"
     ],
     "trophy_hunter": [
       {"id": "carry_pole", "name": "Carry Pole", "text": "sling a kill on a pole and carry it home whole, to dress it there"},
-      {"id": "sheds", "name": "Sheds", "text": "where a herd has wintered you find the antlers it shed"},
+      {"id": "sheds", "name": "Sheds", "text": "find shed antlers at winter bedding grounds without killing the herd"},
       "field_dressing", "mount", "trophy_score", "hunting_lodge", "bounty"
     ]
   },

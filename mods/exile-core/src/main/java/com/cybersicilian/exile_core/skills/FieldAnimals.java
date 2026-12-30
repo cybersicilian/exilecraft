@@ -105,10 +105,11 @@ final class FieldAnimals {
                 c -> c.h.is(CritterNet.NETS) && c.h.isDamaged() && c.o.is(Items.STRING), c -> repair(c));
         add("foraging.cupped_hands", "empty hands", "Cup a critter. Repeat to release it early.",
                 WildSurvey::canCup, WildSurvey::cup);
-        add("hunting.read_the_scat", "animal tracks", "Read nearby droppings.",
-                c -> c.block, c -> trail(c,true));
-        add("hunting.mud_up", "mud", "Mask your scent until rain or a swim.",
-                c -> c.at("mud|muddy_mangrove_roots"), c -> c.buff("mud",24000));
+        QuarrySigns.register();
+        add("hunting.read_the_scat", "ground near a game trail", "Search the ground for droppings and follow the freshest print.",
+                c -> c.block, QuarrySigns::scat);
+        add("hunting.mud_up", "mud", "Coat yourself in mud to mask your scent.",
+                c -> c.block && c.at("mud|muddy_mangrove_roots"), c -> c.buff("mud",24000));
         add("husbandry.bee_line", "a bee", "Watch its route home.",
                 c -> c.mob instanceof Bee bee && bee.getHivePos()!=null, c -> {
             var home=((Bee)c.mob).getHivePos(); line(c.p,c.mob.position(),home.getCenter());
@@ -174,7 +175,7 @@ final class FieldAnimals {
         add("vampire.taste", "a wounded animal", "Taste its blood to learn its last meal and range.",
                 c -> stock(c) && c.mob.getHealth()<c.mob.getMaxHealth(), c -> history(c,c.mob));
         add("werewolf.nose_down", "", "Sniff for recent tracks.",
-                c -> c.block, c -> trail(c,false));
+                c -> c.block, FieldAnimals::trail);
         add("werewolf.howl", "", "Howl for nearby wolves.",
                 c -> true, c -> {
             sound(c.p,SoundEvents.WOLF_HOWL,1);
@@ -205,14 +206,14 @@ final class FieldAnimals {
         var d=state(m);
         return c.say((d.contains("meal")?d.getString("meal"):"—")+" · "+BlockPos.of(d.getLong("den")).toShortString());
     }
-    static boolean trail(PerkAction c,boolean meal) {
+    static boolean trail(PerkAction c) {
         for(Animal m:near(c.p,Animal.class,32)) {
             var d=state(m);
             if(!d.contains("track")) continue;
             BlockPos at=BlockPos.of(d.getLong("track"));
             if(!at.closerThan(c.b,8)) continue;
             line(c.p,c.b.getCenter(),at.getCenter());
-            return c.say(label(m)+" · "+(c.now-d.getLong("passed"))/20+"s"+(meal?" · "+d.getString("meal"):""));
+            return c.say(label(m)+" · "+(c.now-d.getLong("passed"))/20+"s");
         } return false;
     }
     private static void fed(ServerPlayer p,Animal a,ItemStack item) {
@@ -248,7 +249,7 @@ final class FieldAnimals {
     }
     private static void target(LivingChangeTargetEvent e) {
         if(!(e.getNewAboutToBeSetTarget() instanceof ServerPlayer p) || !(e.getEntity() instanceof Mob m)) return;
-        if(m instanceof Animal && (active(p,"mud") || active(m,"calm") || state(m).hasUUID("friend") && p.getUUID().equals(state(m).getUUID("friend")))
+        if(m instanceof Animal && (active(m,"calm") || state(m).hasUUID("friend") && p.getUUID().equals(state(m).getUUID("friend")))
             || has(p,"insomnia.night_owl") && kind(m).matches(".*(bat|owl).*") && LocalSky.nightAt(p.serverLevel(),p.blockPosition()))
             e.setNewAboutToBeSetTarget(null);
     }
@@ -260,7 +261,7 @@ final class FieldAnimals {
                 || is(s,".*fish_scraps?|cut_bait|.*fish_slice|cod_slice|salmon_slice")) && has(p,"fishing.chum")) state(drop).putString("lure","fish");
         else if(is(s,".*cheese.*") && has(p,"pest_control.bait")) state(drop).putString("lure","pest");
         else if(is(s,"(cooked_)?(beef|mutton|chicken|rabbit|porkchop)") && has(p,"werewolf.share_the_kill")) state(drop).putString("lure","wolves");
-        else if(s.has(DataComponents.FOOD) && has(p,"hunting.bait_pile")) state(drop).putString("lure","game");
+        else if((s.has(DataComponents.FOOD) || s.is(Items.WHEAT) || s.is(ItemTags.CHICKEN_FOOD)) && has(p,"hunting.bait_pile")) state(drop).putString("lure","game");
         else return;
         state(drop).putUUID("host",p.getUUID());
     }
@@ -275,7 +276,9 @@ final class FieldAnimals {
                 case "fish" -> m instanceof AbstractFish && drop.isInWater();
                 case "pest" -> drop.onGround() && m.getType().is(NicheActs.VERMIN) && !active(m,"smoked");
                 case "wolves" -> m instanceof Wolf;
-                default -> m instanceof Animal && Math.abs(LocalSky.solarTickOfDayAt(drop.level(),drop.blockPosition())-12000)<1800;
+                case "game" -> drop.onGround() && m instanceof Animal a && QuarrySigns.game(a) && a.isFood(drop.getItem())
+                        && Math.abs(LocalSky.solarTickOfDayAt(drop.level(),drop.blockPosition())-12000)<1800;
+                default -> false;
             }) continue;
             if ("birds".equals(lure)) {
                 m.getNavigation().moveTo(drop.getX(),drop.getY(),drop.getZ(),1.15);
@@ -313,6 +316,7 @@ final class FieldAnimals {
         if(m instanceof Animal || m.getType().is(NicheActs.VERMIN)) {
             var d=state(m);
             if(!d.contains("den")) d.putLong("den",m.blockPosition().asLong());
+            if(m instanceof Animal a && m.tickCount%200==0) QuarrySigns.rest(l,a,d);
             if(m.tickCount%200==0) { d.putLong("track",m.blockPosition().asLong()); d.putLong("passed",l.getGameTime()); }
         }
         if(!m.getPersistentData().contains("exile_actions")) return;
@@ -359,9 +363,7 @@ final class FieldAnimals {
         for(Animal a:near(p,Animal.class,9)) {
             if(!ours(a,p) || a.isPassenger() || a.isVehicle()) continue;
             if(bird(a)) {
-                if(flush) for(Animal big:near(a,Animal.class,4)) if(big.getBbWidth()>.85) {
-                    push(a,a.position().subtract(big.position()).normalize().scale(.45).add(0,.4,0)); break;
-                }
+                if(flush) QuarrySigns.flush(p,a);
                 if(perch && a.distanceTo(p)<2 && !p.isVehicle() && a.startRiding(p,true)) start(a,"perch",100);
             }
             var h=p.getMainHandItem();

@@ -2263,8 +2263,8 @@
   "how": "Works by itself: predators won't target you until you hurt one."
  },
  "hunting.bedding_grounds": {
-  "needs": "",
-  "how": "Works by itself: you see where a species sleeps, and when."
+  "needs": "empty main hand",
+  "how": "Alt + Use · Scout for bedding grounds and read the local hour the animal rested."
  },
  "hunting.blood_trail": {
   "needs": "",
@@ -2276,7 +2276,7 @@
  },
  "hunting.clean_kill": {
   "needs": "",
-  "how": "Hit an unhurt animal that isn't after you and it dies at once."
+  "how": "Strike healthy wild game before it targets you."
  },
  "hunting.field_dressing": {
   "needs": "a knife",
@@ -2287,32 +2287,32 @@
   "how": "Crouch with leaves on three sides of your head, a blind you place or a thicket, and game can't see you."
  },
  "hunting.hunting_lodge": {
-  "needs": "mounted trophies",
-  "how": "Mount trophies in a room to make it a hunting lodge for the home score."
+  "needs": "a mounted trophy in a hunting lodge",
+  "how": "Alt + Use · Scout from a mounted trophy in a lodge with three trophies and a weapon rack. Keep beds and stoves outside."
  },
  "hunting.legendary_game": {
-  "needs": "",
-  "how": "Works by itself: each biome's legendary animal leaves signs you can follow."
+  "needs": "empty main hand",
+  "how": "Alt + Use · Start a hunt once a day. Follow the lead to the toughest adult in this biome."
  },
  "hunting.mount": {
-  "needs": "a knife and a carpentry bench",
-  "how": "Dress any game animal for the drop its trophy needs at the carpentry bench."
+  "needs": "a hunting knife",
+  "how": "Keep a knife in your main hand as you kill wild adult game. Mount the trophy at home."
  },
  "hunting.quarry_sign": {
-  "needs": "a map",
-  "how": "Find a print of a bestiary creature and its tracks show on your map."
+  "needs": "filled map covering the track",
+  "how": "Alt + Use · Use the map on a print. Hold it to update the trail as the animal moves."
  },
  "hunting.spoor": {
   "needs": "",
-  "how": "Works by itself: game leaves tracks you can follow on any ground."
+  "how": "Look for the last eight prints of wild game within 32 blocks. Owned, branded and tethered stock leave no trail."
  },
  "hunting.still_hunt": {
   "needs": "",
   "how": "Works by itself: after standing still for 2 seconds, animals can't see you."
  },
  "hunting.trophy_score": {
-  "needs": "",
-  "how": "Works by itself: the Ledger scores each trophy, and the mount shows it."
+  "needs": "a living quarry or a mount",
+  "how": "Alt + Use · Appraise live quarry. Use an empty hand on a mount to compare scores."
  },
  "hunting.wind_sense": {
   "needs": "",
@@ -5121,20 +5121,20 @@
   "how": "Alt + Use · Seat the charge against damp or a downward shot."
  },
  "hunting.read_the_scat": {
-  "needs": "animal tracks",
-  "how": "Alt + Use · Read nearby droppings."
+  "needs": "ground near a game trail",
+  "how": "Alt + Use · Search the ground for droppings and follow the freshest print."
  },
  "hunting.flushed_birds": {
   "needs": "",
-  "how": "Works by itself: watch which way the birds go."
+  "how": "Watch for birds rising near moving game. Look back along their flight to find the animal."
  },
  "hunting.mud_up": {
   "needs": "mud",
-  "how": "Alt + Use · Mask your scent until rain or a swim."
+  "how": "Alt + Use · Coat yourself in mud to mask your scent."
  },
  "hunting.bait_pile": {
   "needs": "food an animal eats",
-  "how": "Drop food on the ground to draw game."
+  "how": "Drop an animal’s feed on the ground around dusk. Try wheat for cattle or carrots for rabbits."
  },
  "hunting.carry_pole": {
   "needs": "a stick near whole game or with game in your off hand",
@@ -5142,7 +5142,7 @@
  },
  "hunting.sheds": {
   "needs": "",
-  "how": "Works by itself: look over ground where deer or elk stood through winter."
+  "how": "Search near winter resting places after deer, elk or moose move on."
  },
  "husbandry.feed_bucket": {
   "needs": "an empty bucket and the feed",

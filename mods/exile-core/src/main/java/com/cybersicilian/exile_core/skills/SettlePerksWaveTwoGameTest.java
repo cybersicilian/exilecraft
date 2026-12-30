@@ -59,6 +59,20 @@ public final class SettlePerksWaveTwoGameTest {
     @GameTest(template = "empty")
     public static void huntingTrophyScoreAndCoverCrops(GameTestHelper h) {
         Cow cow = h.spawn(EntityType.COW, new BlockPos(2, 2, 2));
+        FieldHistory history = new FieldHistory();
+        var print = new FeatTrails.Print(cow.blockPosition(),"Cow","Wheat",2100,11000,false,1300,
+                "minecraft:cow",cow.getStringUUID());
+        history.tracks.add(print);
+        var reg = h.getLevel().registryAccess();
+        var data = history.save(new net.minecraft.nbt.CompoundTag(),reg);
+        h.assertTrue(print.equals(FieldHistory.load(data,reg).tracks.getFirst()),
+                "A print must retain its own maker, meal and passing time");
+        var old = data.getList("records",net.minecraft.nbt.Tag.TAG_COMPOUND).getCompound(0);
+        old.remove("animal");
+        old.remove("species");
+        var restored = FieldHistory.load(data,reg).tracks.getFirst();
+        h.assertTrue(restored.animal().isEmpty() && restored.meal().equals("Wheat"),
+                "Legacy tracks stay readable without attributing them to another animal");
         ItemStack trophy = HuntTrophies.trophyFor(cow, 10);
         h.assertTrue(HuntTrophies.score(trophy) > 0, "Dropped hunt trophy should carry a positive Trophy Score");
 

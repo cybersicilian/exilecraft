@@ -27,7 +27,7 @@ import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.minecraft.world.level.material.MapColor;
 
 final class FeatTrails {
-    record Print(BlockPos pos, String name, String meal, long time, long hour, boolean web, long ate) {}
+    record Print(BlockPos pos, String name, String meal, long time, long hour, boolean web, long ate, String species, String animal) {}
     /** A top face need not be a full cube. Test a landing with this character's actual hitbox. */
     private static String bearing(PerkAction c) {
         if (!c.s.canSurvive(c.l, c.b)) return "↓";
@@ -135,9 +135,12 @@ final class FeatTrails {
                 && !l.getBlockState(m.blockPosition()).is(Blocks.COBWEB))return;
         history.setDirty();
         while (q.size() >= 2048) q.removeLast();
+        boolean quarry = m instanceof Animal a && QuarrySigns.game(a);
         q.addFirst(new Print(m.blockPosition(), label(m),
                 scat ? data.getString("meal") : "", l.getGameTime(),
-                LocalSky.solarTickOfDayAt(l, m.blockPosition()), l.getBlockState(m.blockPosition()).is(Blocks.COBWEB),ate));
+                LocalSky.solarTickOfDayAt(l, m.blockPosition()), l.getBlockState(m.blockPosition()).is(Blocks.COBWEB),ate,
+                quarry ? net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(m.getType()).toString() : "",
+                quarry ? m.getStringUUID() : ""));
     }
     static boolean trace(PerkAction c, int age, String mode) {
         var list = FieldHistory.get(c.l).tracks;
@@ -251,7 +254,8 @@ final class FeatTrails {
     static void tick(ServerPlayer p) {
         if (p.tickCount % 20 != 0)
             return;
-        if (any(p, "snake_tongue", "dew_reader", "web_reader", "track_reader", "scat_reader"))
+        if (any(p, "snake_tongue", "dew_reader", "web_reader", "track_reader", "scat_reader")
+                || PerkAction.has(p,"hunting.read_the_scat") || PerkAction.has(p,HuntingPerks.QUARRY_SIGN))
             listening.put(p.serverLevel(), p.level().getGameTime() + 40);
         var blaze = pin(p, "blaze");
         if (close(p, blaze, 28) && p.level().getBlockState(blaze).is(BlockTags.LOGS))
