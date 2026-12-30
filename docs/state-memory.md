@@ -3035,6 +3035,98 @@ before table costs. The repeat avoided another 17.2 MiB while the first
 set stayed live. Both passes took about 45% more thread CPU than stock.
 These percentages describe the fixture only. No player setting changed.
 
+### Vertex Hashing and Small Scenes
+
+**Leave the private hash and weak face patches off.** FerriteCore 7.0.3
+already compares all vertex words under its existing lock. One trial
+changes the hash of the 32 words to use four independent accumulators.
+The equality check, shared vertex arrays, lock and reload listener stay
+in place. The second trial replaces the fixed 8,192-slot quadFaces index.
+It starts at 512 slots and doubles after twice the capacity in successful
+reuses, stopping at 16,384. It drops the previous entries as it grows.
+A match requires the same canonical vertex array, sprite, face values
+and private cache values. No draw method changes.
+
+The full-catalog run of a fixed 2,048-slot prototype missed the earlier
+target of fewer than 120,000 distinct Handcrafted faces. Simulations in
+file order and with shuffle seed 3709 informed the growing version. The
+actual Java 21 replay used seed 10972. Net bytes count 48 per avoided
+face less 32 per occupied weak entry, eight per slot and 104 fixed bytes.
+Cleared entries are charged. These are estimated retained object bytes
+while all listed models stay live. They exclude class metadata. The
+separate pre-bake element cache was off throughout.
+
+| Catalog | Shuffled models | Faces avoided | Index bytes | Net bytes saved |
+|---|---:|---:|---:|---:|
+| Handcrafted | 256 | 549 | 20,584 | 5,768 |
+| Handcrafted | 2,048 | 14,584 | 157,512 | 542,520 |
+| Handcrafted | 11,903 | 262,685 | 534,632 | 12,074,248 |
+| Every Compat | 256 | 459 | 20,584 | 1,448 |
+| Every Compat | 2,048 | 8,617 | 144,616 | 269,000 |
+| Every Compat | 4,018 | 29,227 | 315,112 | 1,087,784 |
+
+The full Handcrafted replay in file order retained 75,761 distinct faces
+and saved 18,452,296 bytes. The smaller samples barely covered their index
+when shuffled. Eviction can reverse the saving. After a larger scene, the
+index retains its capacity. The two catalogs share one index in game.
+
+The growing index with faceOrder and the new hash took **more CPU than
+stock in all 48 pairs** across both catalogs, combining fresh, repeat
+and shuffled bakes. The shuffled median paired penalty was 32.2% in
+Handcrafted and 10.0% in Every Compat. Omit the weak index. Without it,
+adding the hash to faceOrder beat faceOrder alone in 46/48 pairs. A
+distribution check on 26,490 and 48,254 unique vertex arrays found zero
+and one full hash collisions respectively with each implementation.
+The exact equality test still handles collisions.
+
+#### Separating the Hash and Face Layout
+
+A second comparison isolated the baked face class as well as the bakery,
+builder and FerriteCore pool for each version. The first comparison
+shared the baked face class. Both used Java 21, the same assets and
+eight rotations per workload after two warmup rounds. The second used
+shuffle seed 3838. Absolute CPU times shifted substantially on the busy
+Mac. Compare within the same process. The first timed harness failed to
+resolve a method because the expected return class came from the parent
+loader. The corrected test resolves it from the same loader as the bakery
+and verifies each face size before timing.
+
+| Median thread CPU ms | Stock | Hash | Hash and faceOrder | Both and faceBytes |
+|---|---:|---:|---:|---:|
+| Handcrafted fresh | 224.33 | 242.21 | 231.65 | 251.39 |
+| Handcrafted repeat | 190.93 | 224.64 | 195.64 | 209.84 |
+| Handcrafted shuffled | 241.08 | 253.01 | 221.91 | 236.01 |
+| Every Compat fresh | 76.57 | 85.69 | 85.56 | 84.32 |
+| Every Compat repeat | 80.35 | 84.03 | 72.05 | 70.90 |
+| Every Compat shuffled | 93.84 | 98.38 | 89.00 | 88.67 |
+
+Hash alone beat stock in **12 of 48** pairs. With faceOrder it won
+23/48 against stock, down from 45/48 in the first set. With faceBytes
+added it won 18/48. There is no repeatable reason here to replace
+FerriteCore's hash. The second set did not compare against faceOrder
+alone. Keep the original provider.
+
+The three changes together reduced fresh allocation from 230.19 to
+194.64 MiB for Handcrafted and 75.94 to 63.55 MiB for Every Compat.
+Only the faceBytes step shrank the retained faces, by eight bytes each,
+or **3.60 and 1.18 MiB** if every face is live in its respective sample.
+That is the [existing face layout saving](#baked-face-layout). It is
+already inside the allocation difference. Hash alone saved no allocation.
+The packed flag and opacity reader won 57/64 paired samples. These checks
+do not establish a change in frame times or total process memory.
+
+The private #3709 evidence is in `work/weak9/evidence.zip`. Run
+`python3 -B verify.py` after extraction to check both tables. All six
+source mod archives matched the .9 inventory and the package enabled
+FerriteCore vertex sharing. Models came from the .7 Compact snapshot.
+The replay checked 471,450 Handcrafted and 155,130 Every Compat faces
+against the reference, including vertex words, order, sprite identity,
+direction, tint, shading and ambient occlusion. The second comparison
+also checked Sodium flags. Separate tests covered both profile gates,
+opacity reset, changed fields, weak lifetime, concurrency and reload.
+Actual residency, custom models, shaders, first draw, p95 and p99 frame
+times and visual parity in play remain open under #3750.
+
 ## Reusing model faces before baking
 
 `elementFaces` tests the Handcrafted 4.0.3 block catalog under NeoForge

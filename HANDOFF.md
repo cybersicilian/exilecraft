@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 21:36 MST, by codex-mcp-client: #3838 .10 intake checked 117 chats and 47 receipts. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 21:48 MST, by codex-mcp-client: #3709 Measured baked face reuse and hashing on two furniture catalogs. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -136,7 +136,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Pair nearby, Ledger, trade, quotes, panels and company_houses v2 per interaction-lag receipt. Check Monster Lore, party hitbox counts, tell_refresh with mixed permissions, outfit changes and Bestiary tracking on paired Core. Run PartyMobsGameTest and compare matched frame and tick times. Test gas, pack swaps, builds, trophies, owned chests and affiliations alongside prior #3801 checks.
 
-**2026-12-29 · #3709** · [Nightly .9](docs/state-memory.md#nightly-9-startup-and-model-memory) · Leave full traits and lighting off on published .8/.9. [Air fix](docs/state-memory.md#block-state-layout-choices) on main. [Note-only layout](docs/state-memory.md#keeping-tool-and-piston-reads-direct) private, 18.38 MiB less heap in isolation.
+**2026-12-29 · #3709** · [Nightly .9](docs/state-memory.md#nightly-9-startup-and-model-memory) · Leave full traits and lighting off on published .8/.9. [Air fix](docs/state-memory.md#block-state-layout-choices) on main. [Note-only layout](docs/state-memory.md#keeping-tool-and-piston-reads-direct) private, 18.38 MiB less heap in isolation. [Vertex hashing](docs/state-memory.md#vertex-hashing-and-small-scenes) private. Keep weak face reuse off.
 
 [Map, feats, traits, favicons, towns, storage, party trade and diary checks](docs/handoff/earlier-checks-2026-12-29-trade.md)
 
@@ -524,6 +524,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-29 21:48 MST** · codex-mcp-client · `h-9b42e2` — #3709 Measured baked face reuse and hashing on two furniture catalogs. **Next:** Verify actual loader, residency, shaders and frame times on paired routes only after #3750 clearance.
 - **2026-12-29 21:36 MST** · codex-mcp-client · `h-98e4c5` — #3838 .10 intake checked 117 chats and 47 receipts. **Next:** Verify late sources, #3751 trials and #3774 retests before pinning. **Issues:** opened #3838.
 - **2026-12-29 21:20 MST** · codex-mcp-client · `h-eeb7aa` — Manufacturing #3827 passed 424 specialist trials after 135a9a752b fixed tied dawn forecasts and 4e039937fd raised two input limits. **Next:** On the next combined pack verify package contents, both GameTest suites and settlement trades through dawn and reload.
 - **2026-12-29 21:10 MST** · codex-mcp-client · `h-c631a8` — #3709 Compared three private state layouts on the 34-hook .9 replay. **Next:** After #3750 clearance verify loader, note placement, Hollow Knock, joins, FPS, frame time tails and actual process memory.
