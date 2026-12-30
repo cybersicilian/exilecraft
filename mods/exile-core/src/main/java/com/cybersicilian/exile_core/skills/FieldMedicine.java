@@ -79,16 +79,24 @@ public final class FieldMedicine {
             sound(c.p,SoundEvents.LEVER_CLICK,sleep?.5f:1.5f);
             return c.say(sleep ? "Implants asleep" : "Implants awake");
         });
-        add("deep_breaths.test_the_air", "a candle", "Test the air ahead.",
-                c -> c.hand(".*candle"), c -> {
-            var pos=BlockPos.containing(c.p.getEyePosition().add(c.p.getLookAngle().scale(2)));
-            boolean bad=!c.l.getFluidState(pos).isEmpty() || name(c.l.getBlockState(pos)).matches(".*(gas|smoke|fumes|dust).*")
-                    || ExileBody.data(c.p).sicknesses().exposure(Sickness.LUNG_SICKNESS)>0;
-            Cue.motes(c.l,pos.getCenter(),bad?ParticleTypes.SMOKE:ParticleTypes.FLAME,6,0.1); return true;
+        add("deep_breaths.test_the_air", "a candle", "Aim up to four blocks ahead. The flame stays alight in clear air and smokes near hazards or clouds.",
+                c -> c.h.is(ItemTags.CANDLES), c -> {
+            var eye=c.p.getEyePosition();
+            var aim=c.p.pick(4,1,false).getLocation();
+            if (eye.distanceToSqr(aim)<.36) return false;
+            var sample=aim.subtract(c.p.getLookAngle().scale(.15));
+            var pos=BlockPos.containing(sample);
+            if (!c.l.hasChunkAt(pos)) return false;
+            boolean bad=SicknessSources.badAir(c.p,pos) || TrackPerks.smoky(c.l,sample,sample)
+                    || !c.l.getEntitiesOfClass(AreaEffectCloud.class,new AABB(sample,sample).inflate(4),
+                            cloud -> cloud.isAlive() && cloud.distanceToSqr(sample)<=cloud.getRadius()*cloud.getRadius()).isEmpty();
+            Cue.motes(c.l,sample,bad?ParticleTypes.SMOKE:ParticleTypes.FLAME,6,0.1);
+            return c.say(bad ? "× Unsafe air" : "✓ Clear air");
         });
-        add("deep_breaths.cough_it_up", "", "Cough to clear inhaled dust.",
-                c -> ExileBody.data(c.p).sicknesses().exposure(Sickness.LUNG_SICKNESS)>0, c -> {
-            ExileBody.data(c.p).sicknesses().ease(Sickness.LUNG_SICKNESS,Double.MAX_VALUE,0);
+        add("deep_breaths.cough_it_up", "dust in your lungs", "Clear accumulated exposure once every ten seconds. Established lung sickness still needs treatment.",
+                c -> ExileBody.data(c.p).sicknesses().exposure(Sickness.LUNG_SICKNESS)>0 && !active(c.p,"cough"), c -> {
+            if (!ExileBody.data(c.p).sicknesses().ease(Sickness.LUNG_SICKNESS,Double.MAX_VALUE,0)) return false;
+            start(c.p,"cough",200);
             sound(c.p,SoundEvents.PANDA_SNEEZE,0.7f); return true;
         });
         add("fasting.tighten_the_belt", "", "Tighten your belt to quiet hunger for an hour.",

@@ -43,18 +43,18 @@
         {
           "id": "test_the_air",
           "name": "Test the Air",
-          "text": "hold a candle out ahead to see if the air there is bad",
+          "text": "test the air ahead for smoke, fumes and unsafe conditions",
           "level": 5,
           "needs": "a candle",
-          "how": "Alt + Use · Test the air ahead."
+          "how": "Alt + Use · Aim up to four blocks ahead. The flame stays alight in clear air and smokes near hazards or clouds."
         },
         {
           "id": "cough_it_up",
           "name": "Cough It Up",
-          "text": "cough hard and your throat is clear of dust at once",
+          "text": "cough out inhaled dust before lung sickness sets in",
           "level": 10,
-          "needs": "",
-          "how": "Alt + Use · Cough to clear inhaled dust."
+          "needs": "dust in your lungs",
+          "how": "Alt + Use · Clear accumulated exposure once every ten seconds. Established lung sickness still needs treatment."
         },
         {
           "id": "wet_rag",
@@ -62,23 +62,23 @@
           "text": "a cloth held to your mouth keeps dust out",
           "level": 15,
           "needs": "a cloth",
-          "how": "Hold a bandage, wool or a rag in either hand: no lung sickness from dust or smoke while you do."
+          "how": "Carry a bandage, rag, cloth or piece of wool in either hand to keep out smoke and dust. It does not supply air."
         },
         {
           "id": "smoke_sight",
           "name": "Smoke Sight",
-          "text": "you see through smoke",
+          "text": "see enemy outlines through smoke from smoke arrows",
           "level": 25,
           "needs": "",
-          "how": "Works by itself: you see through smoke."
+          "how": "Look through smoke cover. Enemies within 24 blocks stand out unless a solid wall blocks the view. Smoke arrows cannot blind you."
         },
         {
           "id": "fan_it_out",
           "name": "Fan It Out",
-          "text": "swing to blow smoke or gas out of the way",
+          "text": "fan a lingering cloud ahead of you away with a swing",
           "level": 40,
           "needs": "",
-          "how": "Swing at smoke or gas to blow it out of the way."
+          "how": "Face a visible cloud within five blocks and swing. The cloud shrinks and moves up to four blocks, stopping at walls."
         },
         {
           "id": "share_a_breath",
@@ -94,7 +94,7 @@
           "text": "breathe a cloud you stand in at a foe",
           "level": 90,
           "needs": "an empty hand",
-          "how": "Crouch in a cloud, aim at a foe within five blocks and use your empty hand."
+          "how": "Crouch inside a cloud, face a foe within five blocks and use your empty hand. The cloud moves onto that foe, even through its own smoke."
         }
       ]
     }

@@ -51,20 +51,41 @@ public final class TrackPerks {
 
     public static boolean obscured(Entity observer, Entity subject) {
         if (observer.level().isClientSide() || COVER.isEmpty()) return false;
-        Vec3 from = observer.getEyePosition();
-        Vec3 delta = subject.getEyePosition().subtract(from);
-        double length = delta.lengthSqr();
-        if (length == 0) return false;
+        if (observer instanceof ServerPlayer player && ExileSkills.has(player,AffinityPerks.SMOKE_SIGHT)) return false;
+        return smoky(observer.level(),observer.getEyePosition(),subject.getEyePosition());
+    }
+
+    static boolean smoky(net.minecraft.world.level.Level level,Vec3 from,Vec3 to) {
+        Vec3 delta=to.subtract(from);
+        double length=delta.lengthSqr();
         for (var cloud : COVER.keySet()) {
-            if (cloud.level() != observer.level() || cloud.isRemoved()) continue;
+            if (cloud.level() != level || cloud.isRemoved()) continue;
             Vec3 toward = cloud.position().subtract(from);
-            double along = Math.clamp(toward.dot(delta) / length, 0, 1);
+            double along = length==0 ? 0 : Math.clamp(toward.dot(delta) / length, 0, 1);
             if (toward.distanceToSqr(delta.scale(along)) <= cloud.getRadius() * cloud.getRadius()) return true;
         }
         return false;
     }
 
+    /** A swing or a breath may enter smoke itself, but cannot travel through solid terrain. */
+    static boolean clearPath(ServerPlayer p, Entity end) {
+        var ray=new net.minecraft.world.level.ClipContext(p.getEyePosition(),end.getEyePosition(),
+                net.minecraft.world.level.ClipContext.Block.COLLIDER,net.minecraft.world.level.ClipContext.Fluid.NONE,p);
+        return p.level().clip(ray).getType()==net.minecraft.world.phys.HitResult.Type.MISS;
+    }
+
+    public static boolean clearSight(ServerPlayer p,Entity from,MobEffectInstance effect) {
+        return from instanceof AreaEffectCloud cloud && cloud.getTags().contains(COVER_TAG)
+                && effect.getEffect()==MobEffects.BLINDNESS && ExileSkills.has(p,AffinityPerks.SMOKE_SIGHT);
+    }
+
     public static void init() {
+        com.cybersicilian.exile_core.character.CharacterVerbs.sight(p -> {
+            if (COVER.isEmpty() || !ExileSkills.has(p,AffinityPerks.SMOKE_SIGHT)) return java.util.List.of();
+            return PerkAction.near(p,net.minecraft.world.entity.Mob.class,24).stream()
+                    .filter(m -> m instanceof net.minecraft.world.entity.monster.Enemy && !p.isAlliedTo(m)
+                            && smoky(p.level(),p.getEyePosition(),m.getEyePosition()) && p.hasLineOfSight(m)).toList();
+        });
         NeoForge.EVENT_BUS.addListener(TrackPerks::onTick);
         NeoForge.EVENT_BUS.addListener(TrackPerks::onJoin);
         NeoForge.EVENT_BUS.addListener(TrackPerks::onImpact);

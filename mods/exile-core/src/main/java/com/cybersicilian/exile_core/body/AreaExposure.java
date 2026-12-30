@@ -94,17 +94,21 @@ public final class AreaExposure {
 
     /** How many times over {@code s} doses {@code player} now ({@link Area#bands}; 0 when it doesn't). */
     public static int bands(ServerPlayer player, ExposureTable.Source s) {
+        return bandsAt(player,s,player.blockPosition(),BlockPos.containing(player.getEyePosition()),false);
+    }
+
+    /** Ambient sample: a vehicle at the observer's position does not protect an exposed spot ahead. */
+    static int bandsAt(ServerPlayer player, ExposureTable.Source s, BlockPos feet, BlockPos head, boolean sample) {
         Where w = s.where();
         if (w == null) return 0;
         ServerLevel level = player.serverLevel();
         if (w.dimension() != null && !level.dimension().equals(w.dimension())) return 0;
-        BlockPos feet = player.blockPosition();
         if (w.biomes() != null && !level.getBiome(feet).is(w.biomes())) return 0;
-        Entity vehicle = player.getVehicle();
+        Entity vehicle = sample ? null : player.getVehicle();
         int depth = level.getSeaLevel() - feet.getY();
         if (w.sealedVehicles() != null && vehicle != null && vehicle.getType().is(w.sealedVehicles())
                 && (!w.pressureCurve() || Pressure.sealed(depth, w.hullRating(), FathomHull.leaking(vehicle)))) return 0;
-        Area.Here here = here(player, level, feet, BlockPos.containing(player.getEyePosition()), w.area());
+        Area.Here here = here(player, level, feet, head, w.area(), sample);
         int n = w.area().bands(here);
         if (n > 0 && w.pressureCurve()) n = Pressure.bands(depth);
         if (n == 0) return 0;
@@ -178,7 +182,7 @@ public final class AreaExposure {
     }
 
     /** What {@code area} asks of the spot; what it doesn't ask is left at a value it never looks at. */
-    private static Area.Here here(ServerPlayer player, ServerLevel level, BlockPos feet, BlockPos head, Area area) {
+    private static Area.Here here(ServerPlayer player, ServerLevel level, BlockPos feet, BlockPos head, Area area, boolean sample) {
         boolean lit = area.minLight() > 0 || area.maxLight() < 15;
         int light = lit ? level.getMaxLocalRawBrightness(head) : 0;
         double air = area.minPollution() > 0 ? ExileServices.pollution().pressure(level, feet, 0) : 0;
@@ -188,7 +192,7 @@ public final class AreaExposure {
         boolean storming = open && Sky.thunderingAt(level, feet);
         // A Sable cabin displaces water at the eyes without changing the surrounding world's blocks.
         // Use the same eye sample as drowning. Water breathing still affects only the breath drain.
-        boolean wet = area.underwater() && player.isEyeInFluid(FluidTags.WATER);
+        boolean wet = area.underwater() && (sample ? level.getFluidState(head).is(FluidTags.WATER) : player.isEyeInFluid(FluidTags.WATER));
         return new Area.Here(feet.getY(), light, air, open, storming, roof(level, head, area.shelter()),
                 level.getSeaLevel() - feet.getY(), wet);
     }

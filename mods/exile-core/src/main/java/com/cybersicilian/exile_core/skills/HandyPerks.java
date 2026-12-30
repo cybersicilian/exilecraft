@@ -101,7 +101,7 @@ public final class HandyPerks {
         var eye = p.getEyePosition();
         var gaze = p.getLookAngle();
         var target = p.level().getEntitiesOfClass(net.minecraft.world.entity.Mob.class,p.getBoundingBox().inflate(BLOW),
-                foe -> MishapPerks.foe(p,foe) && p.distanceToSqr(foe)<=BLOW*BLOW
+                foe -> MishapPerks.hostile(p,foe) && p.distanceToSqr(foe)<=BLOW*BLOW && TrackPerks.clearPath(p,foe)
                         && foe.getBoundingBox().inflate(.45).clip(eye,eye.add(gaze.scale(BLOW))).isPresent())
                 .stream().min(java.util.Comparator.comparingDouble(p::distanceToSqr)).orElse(null);
         if (target == null) return;

@@ -292,8 +292,12 @@ public final class MishapPerks {
     }
 
     static boolean foe(ServerPlayer p, Mob m) {
+        return hostile(p,m) && p.hasLineOfSight(m);
+    }
+
+    static boolean hostile(ServerPlayer p, Mob m) {
         return m.isAlive() && (m instanceof Enemy || m.getTarget() == p) && !m.isAlliedTo(p)
-                && !m.getType().is(Tags.EntityTypes.BOSSES) && p.hasLineOfSight(m)
+                && !m.getType().is(Tags.EntityTypes.BOSSES)
                 && !(m instanceof net.minecraft.world.entity.OwnableEntity pet && pet.getOwnerUUID() != null);
     }
 

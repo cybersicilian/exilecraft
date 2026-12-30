@@ -21,6 +21,7 @@ abstract class SquidInkMixin {
         if (source instanceof Squid
                 && (effect.getEffect() == MobEffects.BLINDNESS || effect.getEffect() == MobEffects.DARKNESS)
                 && FeatKit.feat(p, "squid_ink")) result.setReturnValue(false);
+        else if (com.cybersicilian.exile_core.skills.TrackPerks.clearSight(p,source,effect)) result.setReturnValue(false);
         else if (com.cybersicilian.exile_core.skills.QuirkPerks.mirror(p,effect,source)) result.setReturnValue(false);
     }
 }

@@ -1049,11 +1049,11 @@
  },
  "deep_breaths.blow_it_back": {
   "needs": "an empty hand",
-  "how": "Crouch in a cloud, aim at a foe within five blocks and use your empty hand."
+  "how": "Crouch inside a cloud, face a foe within five blocks and use your empty hand. The cloud moves onto that foe, even through its own smoke."
  },
  "deep_breaths.fan_it_out": {
   "needs": "",
-  "how": "Swing at smoke or gas to blow it out of the way."
+  "how": "Face a visible cloud within five blocks and swing. The cloud shrinks and moves up to four blocks, stopping at walls."
  },
  "deep_breaths.share_a_breath": {
   "needs": "an empty hand",
@@ -1061,11 +1061,11 @@
  },
  "deep_breaths.smoke_sight": {
   "needs": "",
-  "how": "Works by itself: you see through smoke."
+  "how": "Look through smoke cover. Enemies within 24 blocks stand out unless a solid wall blocks the view. Smoke arrows cannot blind you."
  },
  "deep_breaths.wet_rag": {
   "needs": "a cloth",
-  "how": "Hold a bandage, wool or a rag in either hand: no lung sickness from dust or smoke while you do."
+  "how": "Carry a bandage, rag, cloth or piece of wool in either hand to keep out smoke and dust. It does not supply air."
  },
  "digging.backfill": {
   "needs": "a shovel",
@@ -5822,11 +5822,11 @@
  },
  "deep_breaths.test_the_air": {
   "needs": "a candle",
-  "how": "Alt + Use · Test the air ahead."
+  "how": "Alt + Use · Aim up to four blocks ahead. The flame stays alight in clear air and smokes near hazards or clouds."
  },
  "deep_breaths.cough_it_up": {
-  "needs": "",
-  "how": "Alt + Use · Cough to clear inhaled dust."
+  "needs": "dust in your lungs",
+  "how": "Alt + Use · Clear accumulated exposure once every ten seconds. Established lung sickness still needs treatment."
  },
  "digging.test_pit": {
   "needs": "a shovel",

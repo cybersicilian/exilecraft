@@ -13,7 +13,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.AreaEffectCloud;
 import net.minecraft.world.entity.Entity;
@@ -39,7 +38,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  *   <li><b>Spellshock's Read It</b>: a spell that hits you is named over its caster.</li>
  *   <li><b>Spellshock's Hold the Thought</b>: an incoming spell hit does not knock you back or break an active cast.</li>
  *   <li><b>Spellshock's Return to Sender</b>: a spell projectile grazing past you turns back on its caster.</li>
- *   <li><b>Deep Breaths' Smoke Sight</b>: clears smoke blindness and grants brief night vision in smoky clouds.</li>
+ *   <li><b>Deep Breaths' Smoke Sight</b>: sees through real smoke cover, including an archer’s smoke arrows.</li>
  *   <li><b>Deep Breaths' Fan It Out</b>: swinging blows lingering gas/smoke clouds downwind and shrinks them.</li>
  *   <li><b>Under Pressure's Equalise</b>: while you crouch, decompression / rising pressure harm does not land.</li>
  * </ul>
@@ -114,11 +113,10 @@ public final class AffinityPerks {
         e.setCancellationResult(InteractionResult.SUCCESS);
     }
 
-    /** Return to Sender (grazing spell turnback), Smoke Sight (clear blindness in clouds), Fan It Out (swing blows clouds). */
+    /** Return to Sender (grazing spell turnback), Fan It Out (swing blows clouds). */
     private static void onTick(PlayerTickEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || !p.isAlive() || !NicheActs.real(p)) return;
         if (p.tickCount % 2 == 0 && ExileSkills.has(p, RETURN_TO_SENDER)) returnGrazingSpells(p);
-        if (p.tickCount % 20 == 0 && ExileSkills.has(p, SMOKE_SIGHT)) clearSmokeBlindness(p);
         if (p.swinging && p.swingTime == 1 && ExileSkills.has(p, FAN_IT_OUT)) fanClouds(p);
     }
 
@@ -147,14 +145,6 @@ public final class AffinityPerks {
                 || path.contains("orb") || path.contains("fireball") || path.contains("icicle") || path.contains("shard");
     }
 
-    private static void clearSmokeBlindness(ServerPlayer p) {
-        boolean inCloud = !p.level().getEntitiesOfClass(AreaEffectCloud.class, p.getBoundingBox().inflate(4.0)).isEmpty();
-        if (p.hasEffect(MobEffects.BLINDNESS)) p.removeEffect(MobEffects.BLINDNESS);
-        if (inCloud || p.hasEffect(MobEffects.DARKNESS)) {
-            p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 60, 0, true, false, false));
-        }
-    }
-
     static int fanClouds(ServerPlayer p) {
         long now = p.level().getGameTime();
         var d = p.getPersistentData();
@@ -164,17 +154,26 @@ public final class AffinityPerks {
         var clouds = p.level().getEntitiesOfClass(AreaEffectCloud.class,
                 p.getBoundingBox().move(look.scale(2.5)).inflate(3.5));
         if (clouds.isEmpty()) return 0;
-        d.putLong(FAN_AT, now);
         int fanned = 0;
         for (AreaEffectCloud cloud : clouds) {
+            var to=cloud.position().subtract(p.getEyePosition());
+            if (to.lengthSqr()>25 || to.normalize().dot(look)<.55 || !TrackPerks.clearPath(p,cloud)) continue;
+            var end=cloud.position().add(look.scale(4));
+            var path=new net.minecraft.world.level.ClipContext(cloud.position(),end,
+                    net.minecraft.world.level.ClipContext.Block.COLLIDER,net.minecraft.world.level.ClipContext.Fluid.NONE,p);
+            var stop=p.level().clip(path).getLocation();
+            double travel=Math.max(0,cloud.position().distanceTo(stop)-.1);
+            if (travel<.25) continue;
             float next = cloud.getRadius() * 0.5F;
             if (next < 0.4F) cloud.discard();
             else {
                 cloud.setRadius(next);
-                cloud.setPos(cloud.getX() + look.x * 4.0, cloud.getY(), cloud.getZ() + look.z * 4.0);
+                cloud.setPos(cloud.position().add(look.scale(travel)));
             }
             fanned++;
         }
+        if (fanned==0) return 0;
+        d.putLong(FAN_AT, now);
         p.serverLevel().sendParticles(ParticleTypes.CLOUD, ahead.x, ahead.y, ahead.z, 10, 0.6, 0.3, 0.6, 0.08);
         p.level().playSound(null, p.blockPosition(), SoundEvents.PHANTOM_FLAP, SoundSource.PLAYERS, 0.8F, 1.3F);
         return fanned;

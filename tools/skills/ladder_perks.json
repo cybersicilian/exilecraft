@@ -935,8 +935,8 @@
   },
   "deep_breaths": {
     "lungs": [
-      {"id": "test_the_air", "name": "Test the Air", "text": "hold a candle out ahead to see if the air there is bad"},
-      {"id": "cough_it_up", "name": "Cough It Up", "text": "cough hard and your throat is clear of dust at once"},
+      {"id": "test_the_air", "name": "Test the Air", "text": "test the air ahead for smoke, fumes and unsafe conditions"},
+      {"id": "cough_it_up", "name": "Cough It Up", "text": "cough out inhaled dust before lung sickness sets in"},
       "wet_rag", "smoke_sight", "fan_it_out", "share_a_breath", "blow_it_back"
     ]
   },

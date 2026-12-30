@@ -48,7 +48,7 @@ public final class HungerPerks {
         if (s.isEmpty()) return false;
         if (s.is(BodyInit.BANDAGE) || s.is(ItemTags.WOOL) || s.is(ItemTags.WOOL_CARPETS)) return true;
         String path = BuiltInRegistries.ITEM.getKey(s.getItem()).getPath();
-        return path.contains("cloth") || path.contains("linen") || path.contains("rag");
+        return path.matches("(?:.*_)?(?:cloth|cloths|linen|rag|rags|bandage)(?:_cloth)?");
     }
 
     private static void onTick(PlayerTickEvent.Post e) {
