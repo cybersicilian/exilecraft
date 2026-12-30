@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.bestiary;
 import com.cybersicilian.exile.rules.bestiary.Drops;
 import com.cybersicilian.exile.rules.bestiary.Drops.Drop;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.loot.FieldFinds;
 import com.google.gson.JsonElement;
 import com.mojang.serialization.JsonOps;
 import java.util.HashMap;
@@ -36,7 +37,7 @@ public final class BestiaryDrops {
     public static List<Drop> read(MinecraftServer server, String table) {
         try {
             String json = json(server, table);
-            return json.isEmpty() ? List.of() : Drops.read(json, nested -> json(server, nested));
+            return json.isEmpty() ? List.of() : FieldFinds.describe(table, Drops.read(json, nested -> json(server, nested)));
         } catch (RuntimeException unreadable) {   // an odd table costs its drops line, not the book
             ExileCore.LOGGER.warn("Bestiary: could not read drops table {}: {}", table, unreadable.getMessage());
             return List.of();
