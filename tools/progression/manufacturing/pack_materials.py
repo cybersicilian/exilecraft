@@ -2,12 +2,13 @@
 from __future__ import annotations
 
 from collections import Counter
+import csv
 import json
 from pathlib import Path
 
 import world
 from .checks import alive
-from .inventory import slots
+from .inventory import labels, slots
 
 RESOURCES = Path(world.ROOT) / "mods" / "exile-core" / "src/main/resources/data/exile_core/exile"
 FITTINGS = Path(world.ROOT) / "mods" / "exile-tinkers" / "src/main/resources/data/exile_tinkers/recipe/gun_perk"
@@ -24,15 +25,21 @@ def act(pack, item):
     return int(value) if str(value).isdigit() and active(pack, item) else None
 
 
-def bill(inv, row):
-    """Keep alternatives per slot. A single tag containing a modded item need not require one."""
-    stock = []
+def ingredients(row):
     for value in slots(row):
         # Stack predicates (e.g. a water bottle) restrict variants, not the base item's provider.
         if isinstance(value, dict) and value.get("type") == "neoforge:components":
             value = value.get("items")
-        stock.append({i for i in inv.tags.choices(value) if active(inv.pack, i)})
-    return stock
+        yield value
+
+
+def bill(inv, row):
+    """Keep alternatives per slot. A single tag containing a modded item need not require one."""
+    return [{i for i in inv.tags.choices(value) if active(inv.pack, i)} for value in ingredients(row)]
+
+
+def earliest(pack, stock):
+    return [min((a for i in slot if (a := act(pack, i)) is not None), default=None) for slot in stock]
 
 
 def classify(choices):
@@ -46,7 +53,7 @@ def classify(choices):
     return "pack required"
 
 
-def grids(inv):
+def enabled_grids(inv):
     """Count each enabled recipe once. Skip unknown conditions and non-grid serializers."""
     for rid, row in inv.pack.recipes.items():
         if row.get("type") not in GRIDS or not inv.pack.enabled(row):
@@ -54,27 +61,68 @@ def grids(inv):
         result = row.get("result")
         item = result.get("id", "") if isinstance(result, dict) else result
         if isinstance(item, str) and item.startswith("exile_") and active(inv.pack, item):
-            yield rid, classify(bill(inv, row))
+            yield rid, item, row
 
 
-def fitting(inv, rid):
+def grids(inv):
+    for rid, _, row in enabled_grids(inv):
+        yield rid, classify(bill(inv, row))
+
+
+def write_grids(inv, path):
+    """A recipe-level audit. A blank material act means at least one slot lacks a dated provider."""
+    with path.open("w", newline="", encoding="utf-8") as out:
+        writer = csv.writer(out)
+        kinds = ["vanilla only", "vanilla possible", "pack required", "unresolved"]
+        writer.writerow(["Recipe", "Output", "Listed Act", "First Material Act", "Requirement",
+                         "Vanilla Slots", "Flexible Slots", "Pack Slots", "Unresolved Slots", "Ingredients"])
+        for rid, item, row in sorted(enabled_grids(inv)):
+            stock = bill(inv, row)
+            first = earliest(inv.pack, stock)
+            counts = Counter(classify([slot]) for slot in stock)
+            costs = Counter(" or ".join(sorted(labels(v))) or "?" for v in ingredients(row))
+            writer.writerow([rid, item, act(inv.pack, item), max(first) if first and None not in first else None,
+                             classify(stock), *(counts[k] for k in kinds),
+                             " + ".join(f"{n} × {cost}" for cost, n in costs.items())])
+
+
+def equipment(inv, rid):
+    """Both equipment families use the output id as the last component of the recipe path."""
+    target = rid.partition(":")[0] + ":" + rid.rsplit("/", 1)[-1]
     row = inv.pack.recipes.get(rid)
     if not row or not inv.pack.enabled(row) or row.get("type") not in GRIDS:
-        return [f"{rid} missing or disabled fitting"]
+        return [f"{rid} missing or disabled equipment recipe"]
     stock = bill(inv, row)
     if classify(stock) != "pack required":
         return [f"{rid} needs pack stock and a provider for every slot"]
-    first = [min((a for i in slot if (a := act(inv.pack, i)) is not None), default=None) for slot in stock]
+    first = earliest(inv.pack, stock)
     if None in first:
         return [f"{rid} has no dated source for {sorted(stock[first.index(None)])}"]
     item = row.get("result", {})
-    if not isinstance(item, dict) or item.get("id") != rid.replace(":gun_perk/", ":"):
-        return [f"{rid} does not produce its fitting"]
+    if not isinstance(item, dict) or item.get("id") != target or item.get("count", 1) != 1:
+        return [f"{rid} must produce one {target}"]
     item = item["id"]
     expected = act(inv.pack, item)
     if max(first) != expected:
         return [f"{rid} first complete bill is Act {max(first)}, {item} lists Act {expected}"]
     return []
+
+
+def device(inv, name):
+    rid = f"exile_core:gadget/{name}"
+    issues = equipment(inv, rid)
+    if issues:
+        return issues
+    hand = inv.pack.recipes[rid]
+    if hand["type"] == "exile_core:shaped":
+        powered = f"exile_core:mechanical/gadget/{name}"
+        issues = equipment(inv, powered)
+        if not issues:
+            drive = inv.pack.recipes[powered]
+            if (drive["type"] != "create:mechanical_crafting" or hand.get("pattern") != drive.get("pattern")
+                    or bill(inv, hand) != bill(inv, drive)):
+                issues.append(f"{powered} needs the same layout and stock as {rid}")
+    return issues
 
 
 def inputs(pack, label, limit, items):
@@ -91,13 +139,44 @@ def route(pack, label, row):
     yield from inputs(pack, label, row["act"], stock)
 
 
+WORKSHOP_STOCK = {"#c:rods/wooden": "minecraft:stick", "#c:leathers": "minecraft:leather",
+                  "#exile_core:writing_surfaces": "minecraft:paper"}
+
+
+def paired_roles(inv):
+    """A driven batch may have a different yield. The same stock must work on either route."""
+    prefix = "exile_core:workshop/"
+    for rid, drive in inv.pack.recipes.items():
+        if not rid.startswith(prefix) or not inv.pack.enabled(drive):
+            continue
+        hand = inv.pack.recipes.get(rid.removeprefix(prefix).replace("/", ":", 1))
+        if not hand or not inv.pack.enabled(hand):
+            continue
+        a, b = [{i for part in ingredients(row) for i in labels(part)} for row in (hand, drive)]
+        either, both = a | b, a & b
+        for role in WORKSHOP_STOCK.keys() & either:
+            if role not in both or WORKSHOP_STOCK[role] in either:
+                yield f"{rid} needs {role} on both routes"
+
+
 def audit(inv, data=RESOURCES, fittings=FITTINGS):
     """Report the whole population. Apply gates only to systems with an explicit material contract."""
     totals = Counter(kind for _, kind in grids(inv))
-    errors = []
+    errors = list(paired_roles(inv))
+    for role, original in WORKSHOP_STOCK.items():
+        options = inv.tags.choices({"tag": role[1:]})
+        if original not in options or not any(not i.startswith("minecraft:") and active(inv.pack, i) for i in options):
+            errors.append(f"{role} needs {original} and a live pack alternative")
     for path in sorted(fittings.glob("*.json")):
         totals["fittings"] += 1
-        errors.extend(fitting(inv, "exile_tinkers:gun_perk/" + path.stem))
+        errors.extend(equipment(inv, "exile_tinkers:gun_perk/" + path.stem))
+    for path in sorted((data.parent / "recipe/gadget").glob("*.json")):
+        totals["travel gear"] += 1
+        errors.extend(device(inv, path.stem))
+    fuel = inv.tags.choices({"tag": "exile_core:pack_fuel/kettle_pack"})
+    for item in ("minecraft:coal", "minecraft:charcoal", "createbiomass:bio_pellet"):
+        if item not in fuel or not active(inv.pack, item):
+            errors.append(f"Kettle Pack cannot use {item}")
     for path in sorted((data / "production_routes").glob("*.json")):
         for name, row in json.loads(path.read_text()).items():
             totals["routes"] += 1
@@ -117,7 +196,14 @@ def audit(inv, data=RESOURCES, fittings=FITTINGS):
     for origin in json.loads((data / "characters/origins.json").read_text())["origins"]:
         totals["origins"] += 1
         errors.extend(inputs(inv.pack, origin["id"], 0, [item["id"] for item in origin.get("keepsake", [])]))
-    for family in ("fittings", "routes", "fuelled posts", "origins"):
+    # Some classes start with a specific later tool. Those gifts still need live providers.
+    for background in json.loads((data / "backgrounds/landfall.json").read_text())["backgrounds"]:
+        if background.get("kit"):
+            totals["class kits"] += 1
+        for item in background.get("kit", []):
+            if not active(inv.pack, item["id"]):
+                errors.append(f"{background['id']} grants an unavailable {item['id']}")
+    for family in ("fittings", "travel gear", "routes", "fuelled posts", "origins", "class kits"):
         if not totals[family]:
             errors.append(f"No {family} checked")
     return errors, totals

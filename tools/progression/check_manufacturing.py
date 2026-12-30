@@ -16,7 +16,7 @@ from manufacturing.conflicts import collisions
 from manufacturing.conservation import examine
 from manufacturing.generated import add_generated
 from manufacturing.inventory import Inventory
-from manufacturing.pack_materials import audit as pack_materials
+from manufacturing.pack_materials import audit as pack_materials, write_grids
 from manufacturing.providers import index, read_index
 from manufacturing.sources import market_sources, supplement
 from manufacturing.stock import joinery_routes, stock_routes, work_finishes
@@ -78,8 +78,14 @@ def main(argv=None):
     parser.add_argument("--cache", type=Path, help="Optional dedicated cache of verified external provider indexes.")
     parser.add_argument("--generated", type=Path, help="Also replay an explicit dynamic-data-pack-cache capture.")
     parser.add_argument("--routes", type=Path, help="Write matching output, station, materials and final JSON to CSV.")
+    parser.add_argument("--pack-materials", type=Path, help="Write every enabled Exile grid, its act and material choices to CSV.")
     parser.add_argument("--mixed", action="store_true", help="Check joint material flows with SciPy and exact arithmetic.")
     args = parser.parse_args(argv)
+    if args.pack_materials:
+        if args.economy_only:
+            parser.error("--pack-materials requires a pack replay")
+        if args.routes and args.routes.resolve() == args.pack_materials.resolve():
+            parser.error("--routes and --pack-materials need separate files")
     if args.mixed and args.economy_only:
         parser.error("--mixed requires a pack replay")
     economy = Economy.read()
@@ -99,6 +105,8 @@ def main(argv=None):
         if captured:
             print(f"{len(captured & pack.recipes.keys()):,} capture IDs survive, "
                   f"{len(captured & inv.changed):,} fitted in place.")
+        if args.pack_materials:
+            write_grids(inv, args.pack_materials)
         count += review(inv, economy, prior, args.routes)
         if args.mixed:
             from manufacturing.mixed import check

@@ -40,32 +40,32 @@ heading; climb speed, reach and the like rise with the act as that act's grade, 
 
 | Piece | Act | Its verb | Climb, blocks a second | Stamina a second | Made of | After |
 |---|---|---|---|---|---|---|
-| Waxwing Pinions (`exile_core:waxwing_pinions`) | 2 | The plain pair: climbs and glides, nothing more | 5.2 | 34 | Feathers and honeycomb on a stick frame | Terraria's first wings; Icarus |
-| Duskmoth Wings (`exile_core:duskmoth_wings`) | 3 | In the dark, a climb costs half the stamina | 5.6 | 32 | Phantom membrane strung on a stick frame | Hollow Knight's Mothwing Cloak |
-| Samara Wings (`exile_core:samara_wings`) | 3 | No fall harms you, wings spread or not | 5.6 | 32 | Leaves strung on a stick frame | Terraria's Leaf Wings; the Deku Leaf |
+| Waxwing Pinions (`exile_core:waxwing_pinions`) | 2 | The plain pair: climbs and glides, nothing more | 5.2 | 34 | Feathers sealed with Beeswax or Amberwax on a wooden rod | Terraria's first wings; Icarus |
+| Duskmoth Wings (`exile_core:duskmoth_wings`) | 3 | In the dark, a climb costs half the stamina | 5.6 | 32 | Phantom membranes bound with Magebloom Fiber on a wooden rod | Hollow Knight's Mothwing Cloak |
+| Samara Wings (`exile_core:samara_wings`) | 3 | No fall harms you, wings spread or not | 5.6 | 32 | Leaves tied to a Livingwood Twig with cordage | Terraria's Leaf Wings; the Deku Leaf |
 | Cavebat Wings (`exile_core:cavebat_wings`) | 4 | Sneak in the air to hang in place | 6 | 30 | Leather on bone fingers, with a steel pin | Terraria's hovering wings |
 | Cinder Wings (`exile_core:cinder_wings`) | 5 | Each beat sheds sparks: foes up to 5 blocks under you catch fire | 6.4 | 28 | Blaze rods and feathers around magma cream, on cobalt | Terraria's Flame Wings; Hades' Daedalus boons |
-| Petrel Wings (`exile_core:petrel_wings`) | 6 | In rain or storm, a climb costs no stamina | 6.8 | 26 | Feathers on a nautilus shell and prismarine | Terraria's Fishron Wings |
+| Petrel Wings (`exile_core:petrel_wings`) | 6 | In rain or storm, a climb costs no stamina | 6.8 | 26 | Feathers, prismarine and a nautilus shell on a Dreamwood Twig with Pixie Dust (5×5 engineering bench or mechanical crafters) | Terraria's Fishron Wings |
 | Dragonfly Wings (`exile_core:dragonfly_wings`) | 7 | A climb drives you the way you look, not straight up | 7.6 | 24 | Amethyst panes on a nickel harness | Terraria's dash wings; Celeste's dash |
-| Aurora Wings (`exile_core:aurora_wings`) | 9 | A glide rests you: stamina comes back on the wing | 8.4 | 20 | A wing membrane, amethyst and an echo shard on platinum | Terraria's endgame wings |
+| Aurora Wings (`exile_core:aurora_wings`) | 9 | A glide rests you: stamina comes back on the wing | 8.4 | 20 | A wing membrane and echo shard below platinum spars, with amethyst tips and Stardust (6×6 grand assembly table or mechanical crafters) | Terraria's endgame wings |
 
 ### Jetpacks
 
 | Piece | Act | Its verb | Thrust, blocks a second | One piece of fuel gives | Made of | After |
 |---|---|---|---|---|---|---|
-| Kettle Pack (`exile_core:kettle_pack`) | 3 | Hold jump in the air to rise on steam. It burns coal or charcoal from your bag | 7.2 | 8 s | A copper boiler round a bucket, on leather, with bronze jets | Terraria's Jetpack; Create's backtank |
-| Powder Harness (`exile_core:powder_harness`) | 5 | Jump in the air for one blast upward. Each blast takes one gunpowder from your bag | 25 (one blast) | 1 blast | Two steel tubes on a leather harness, primed with gunpowder | Terraria's Rocket Boots; Team Fortress 2's rocket jump |
+| Kettle Pack (`exile_core:kettle_pack`) | 3 | Hold jump in the air to rise on steam. It burns the first coal, charcoal or Bio-Pellet in your bag | 7.2 | 8 s | A copper boiler round a bucket, on leather, with bronze jets | Terraria's Jetpack; Create's backtank |
+| Powder Harness (`exile_core:powder_harness`) | 5 | Jump in the air for one blast upward. Each blast takes one gunpowder from your bag | 25 (one blast) | 1 blast | A Cinderslime Ingot between Dry Leather straps, with two steel tubes over gunpowder | Terraria's Rocket Boots; Team Fortress 2's rocket jump |
 | Arc Pack (`exile_core:arc_pack`) | 7 | Hold jump in the air to fly the way you look. It draws on the charge cells you carry | 12.4 | 3 s | A charge cell and a redstone block cased in nickel | Tribes' and Titanfall's jump kits |
 
 ### Grappling hooks
 
 | Piece | Act | Its verb | Reach at Agility 50 | Draws at, blocks a second | Made of | After |
 |---|---|---|---|---|---|---|
-| Hemp Grapnel (`exile_core:hemp_grapnel`) | 1 | It draws you to where it holds and hangs you there. Jump lets go | 12 | 11 | Three iron prongs on string | Terraria's Grappling Hook; Zelda's Hookshot |
-| Silk Line (`exile_core:silk_line`) | 3 | The line keeps its length: you swing on it. Jump lets go with your speed | 16 |  | An iron hook on a long coil of string | Worms' Ninja Rope; Spider-Man |
+| Hemp Grapnel (`exile_core:hemp_grapnel`) | 1 | It draws you to where it holds and hangs you there. Jump lets go | 12 | 11 | A Tide Fishing Hook between two iron prongs, tied to plant cordage | Terraria's Grappling Hook; Zelda's Hookshot |
+| Silk Line (`exile_core:silk_line`) | 3 | The line keeps its length: you swing on it. Jump lets go with your speed | 16 |  | An iron hook and a spool wound with six lengths of cordage (4×4 workbench or mechanical crafters) | Worms' Ninja Rope; Spider-Man |
 | Barbed Grapnel (`exile_core:barbed_grapnel`) | 4 | It bites creatures too: small ones are drawn to you, and you to large ones | 16 | 14 | A steel head with flint barbs, on string | Zelda's Hookshot; Just Cause's grapple |
-| Sinew Sling (`exile_core:sinew_sling`) | 5 | It flings you toward where it holds and lets go as you pass | 18 | 30 | An iron hook on a band of leather and slime | Terraria's Slime Hook; Titanfall's grapple |
-| Reel Winch (`exile_core:reel_winch`) | 6 | A winch: jump winds in, sneak pays out, and you hang where you stop. Use lets go | 24 | 6 | A brass drum wound with chain, and an iron hook | Deep Rock Galactic's zipline and grapple; Sekiro |
+| Sinew Sling (`exile_core:sinew_sling`) | 5 | It flings you toward where it holds and lets go as you pass | 18 | 30 | A Queen's Slime hook on a band of leather and slime | Terraria's Slime Hook; Titanfall's grapple |
+| Reel Winch (`exile_core:reel_winch`) | 6 | A winch: jump winds in, sneak pays out, and you hang where you stop. Use lets go | 24 | 6 | An iron hook above a brass drum with Steel Cable at the centre and chain at both ends (5×5 engineering bench or mechanical crafters) | Deep Rock Galactic's zipline and grapple; Sekiro |
 | Void Anchor (`exile_core:void_anchor`) | 8 | It holds in open air at the end of its reach | 24 | 18 | Ender pearls on a platinum anchor, on string | Terraria's Static Hook and Anti-Gravity Hook |
 <!-- gadgets:end -->
 

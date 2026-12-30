@@ -26,6 +26,15 @@
     "exile_core:dedupe/candlelight/note_paper",
     "candlelight:letter_open",
     "sereneseasons:calendar",
-    "tide:lunar_calendar"
+    "tide:lunar_calendar",
+    "exile_core:storehouse_controller",
+    "exile_frontier:starwatch_chart_*",
+    "exile_genomics:seed_library",
+    "*street_sign",
+    "*table_sign",
+    "exile_core:dedupe/kaleidoscope_cookery/recipe_item",
+    "ars_nouveau:ars_stencil",
+    "create_things_and_misc:ticket_craft",
+    "fairylights:letter_bunting"
   ]
 }

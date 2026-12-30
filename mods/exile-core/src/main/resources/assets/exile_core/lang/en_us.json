@@ -14713,7 +14713,7 @@
   "item.exile_core.aurora_wings": "Aurora Wings",
   "item.exile_core.aurora_wings.desc": "A glide rests you: stamina comes back on the wing",
   "item.exile_core.kettle_pack": "Kettle Pack",
-  "item.exile_core.kettle_pack.desc": "Hold jump in the air to rise on steam. It burns coal or charcoal from your bag",
+  "item.exile_core.kettle_pack.desc": "Hold jump in the air to rise on steam. It burns the first coal, charcoal or Bio-Pellet in your bag",
   "item.exile_core.powder_harness": "Powder Harness",
   "item.exile_core.powder_harness.desc": "Jump in the air for one blast upward. Each blast takes one gunpowder from your bag",
   "item.exile_core.arc_pack": "Arc Pack",

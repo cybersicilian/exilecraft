@@ -1,24 +1,33 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "exile_core:shaped",
   "category": "equipment",
-  "pattern": [
-    "IH ",
-    "BBB",
-    " H "
-  ],
   "key": {
-    "I": {
-      "tag": "c:ingots/iron"
+    "B": {
+      "tag": "c:ingots/brass"
+    },
+    "C": {
+      "item": "create_submarine:steel_cable"
     },
     "H": {
       "item": "minecraft:chain"
     },
-    "B": {
-      "tag": "c:ingots/brass"
+    "I": {
+      "tag": "c:ingots/iron"
     }
   },
+  "pattern": [
+    "  I  ",
+    "HBCBH",
+    "  B  "
+  ],
   "result": {
-    "id": "exile_core:reel_winch",
-    "count": 1
-  }
+    "count": 1,
+    "id": "exile_core:reel_winch"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create_submarine"
+    }
+  ]
 }

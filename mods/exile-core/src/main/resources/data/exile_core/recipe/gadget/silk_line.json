@@ -1,21 +1,30 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "exile_core:shaped",
   "category": "equipment",
-  "pattern": [
-    "I  ",
-    " SS",
-    " SS"
-  ],
   "key": {
     "I": {
       "tag": "c:ingots/iron"
+    },
+    "R": {
+      "item": "createaddition:spool"
     },
     "S": {
       "tag": "c:strings"
     }
   },
+  "pattern": [
+    "I SS",
+    " SRS",
+    "  SS"
+  ],
   "result": {
-    "id": "exile_core:silk_line",
-    "count": 1
-  }
+    "count": 1,
+    "id": "exile_core:silk_line"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createaddition"
+    }
+  ]
 }

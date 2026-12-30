@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "complicated_bees:beeswax",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:amberwax",
+      "required": false
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 """Negative controls for pack material choices, act gates and local provider discovery."""
+import csv
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -33,6 +34,26 @@ class PackMaterialsTest(unittest.TestCase):
             with self.subTest(parts=parts):
                 self.assertEqual(dict(materials.grids(self.inventory(*parts))), {self.RID: expected})
 
+    def test_csv_shows_repeated_slots_and_the_first_complete_material_act(self):
+        inv = self.inventory(self.COIL, "#test:sheet", self.WOOD, self.WOOD)
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "report.csv"
+            materials.write_grids(inv, path)
+            with path.open() as data:
+                row, = csv.DictReader(data)
+            self.assertEqual(row["Recipe"], self.RID)
+            self.assertEqual(row["Requirement"], "pack required")
+            self.assertEqual(row["First Material Act"], "1")
+            self.assertEqual([row[k + " Slots"] for k in ("Vanilla", "Flexible", "Pack", "Unresolved")],
+                             ["2", "1", "1", "0"])
+            self.assertIn("2 × minecraft:stick", row["Ingredients"])
+            self.assertIn("#test:sheet", row["Ingredients"])
+            inv.pack.cut[self.COIL] = "retired"
+            materials.write_grids(inv, path)
+            with path.open() as data:
+                row, = csv.DictReader(data)
+            self.assertEqual((row["Requirement"], row["First Material Act"]), ("unresolved", ""))
+
     def test_cut_hidden_and_disabled_providers_do_not_count(self):
         inv = self.inventory("#test:sheet")
         inv.pack.cut[self.PARCHMENT] = "retired"
@@ -41,7 +62,7 @@ class PackMaterialsTest(unittest.TestCase):
         self.assertEqual(dict(materials.grids(inv))[self.RID], "unresolved")
         inv.pack.enabled = lambda row: False
         self.assertFalse(list(materials.grids(inv)))
-        self.assertTrue(materials.fitting(inv, self.RID))
+        self.assertTrue(materials.equipment(inv, self.RID))
 
     def test_component_predicate_keeps_its_base_item(self):
         inv = self.inventory(self.PAPER)
@@ -53,18 +74,55 @@ class PackMaterialsTest(unittest.TestCase):
 
     def test_first_complete_bill_uses_the_earliest_live_alternative_per_slot(self):
         inv = self.inventory("#test:sheet", "#test:metal")
-        self.assertFalse(materials.fitting(inv, self.RID))
+        self.assertFalse(materials.equipment(inv, self.RID))
         inv.pack.last[self.COIL]["change"] = "merge"
-        self.assertIn("Act 3", materials.fitting(inv, self.RID)[0])
+        self.assertIn("Act 3", materials.equipment(inv, self.RID)[0])
         inv.pack.last[self.LENS]["act"] = "0"
-        self.assertIn("Act 0", materials.fitting(inv, self.RID)[0])
+        self.assertIn("Act 0", materials.equipment(inv, self.RID)[0])
         inv.pack.last[self.LENS]["act"] = "?"
-        self.assertIn("no dated source", materials.fitting(inv, self.RID)[0])
+        self.assertIn("no dated source", materials.equipment(inv, self.RID)[0])
 
     def test_a_general_paper_role_cannot_be_the_only_pack_gate(self):
         inv = self.inventory(self.WOOD, "#test:sheet")
-        self.assertIn("pack stock", materials.fitting(inv, self.RID)[0])
-        self.assertTrue(materials.fitting(inv, "exile_tinkers:gun_perk/missing"))
+        self.assertIn("pack stock", materials.equipment(inv, self.RID)[0])
+        self.assertTrue(materials.equipment(inv, "exile_tinkers:gun_perk/missing"))
+
+    def test_workshop_roles_match_even_if_a_powered_batch_changes_size(self):
+        role = "#c:rods/wooden"
+        hand, drive = "mill:ladder", "exile_core:workshop/mill/ladder"
+        inv = self.inventory(self.COIL)
+        inv.pack.recipes[hand] = grid("mill:ladder", 1, role)
+        inv.pack.recipes[drive] = grid("mill:ladder", 2, role, role)
+        self.assertFalse(list(materials.paired_roles(inv)))
+        inv.pack.recipes[drive] = grid("mill:ladder", 2, self.WOOD, role)
+        self.assertIn(role, next(materials.paired_roles(inv)))
+        inv.pack.recipes[drive] = grid("mill:ladder", 2, self.WOOD)
+        self.assertIn(role, next(materials.paired_roles(inv)))
+
+    def test_powered_travel_gear_needs_the_whole_hand_bill(self):
+        inv = self.inventory(self.COIL, self.WOOD)
+        name = "test_glider"
+        target = "exile_core:" + name
+        inv.pack.items.add(target)
+        inv.pack.last[target] = {"act": "1", "change": "keep"}
+        hand = inv.pack.recipes["exile_core:gadget/" + name] = {
+            "type": "exile_core:shaped", "pattern": ["WCCW"], "result": {"id": target},
+            "key": {"C": {"item": self.COIL}, "W": {"item": self.WOOD}}}
+        drive = "exile_core:mechanical/gadget/" + name
+        self.assertIn("missing", materials.device(inv, name)[0])
+        inv.pack.recipes[drive] = dict(hand, type="create:mechanical_crafting")
+        self.assertFalse(materials.device(inv, name))
+        inv.pack.recipes[drive]["pattern"] = ["WC W"]
+        self.assertIn("layout", materials.device(inv, name)[0])
+        inv.pack.recipes[drive]["pattern"] = hand["pattern"]
+        inv.pack.recipes[drive]["key"] = {**hand["key"], "W": {"item": self.PAPER}}
+        self.assertIn("stock", materials.device(inv, name)[0])
+
+    def test_equipment_cannot_multiply_or_misdirect_the_output(self):
+        inv = self.inventory(self.COIL)
+        for result in [{"id": self.WOOD}, {"id": self.FITTING, "count": 2}]:
+            inv.pack.recipes[self.RID]["result"] = result
+            self.assertIn("produce one", materials.equipment(inv, self.RID)[0])
 
     def test_routes_allow_raw_stock_but_need_a_reachable_pack_input(self):
         inv = self.inventory(self.WOOD)

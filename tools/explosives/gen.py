@@ -46,7 +46,7 @@ CHARGES: dict[str, tuple] = {
     "wet_bomb": ("Wet Bomb", 40, 4, 0.9, [GUNPOWDER, SHELL, WATER], 1,
                  "Thrown. After {fuse} s splashes water {size} blocks round: puts out fire and burning things, turns lava "
                  "to obsidian or cobblestone, wets farmland."),
-    "honey_bomb": ("Honey Bomb", 40, 4, 0.9, [GUNPOWDER, {"item": "complicated_bees:beeswax"}, {"item": "minecraft:honey_bottle"}], 1,
+    "honey_bomb": ("Honey Bomb", 40, 4, 0.9, [GUNPOWDER, {"tag": "exile_core:comb_wax"}, {"item": "minecraft:honey_bottle"}], 1,
                    "Thrown. After {fuse} s splashes honey {size} blocks round: hostiles are slowed for 6 s, everyone else "
                    "heals for 5 s."),
     "magma_bomb": ("Magma Bomb", 40, 1.5, 0.9, [GUNPOWDER, {"item": "tfmg:fireproof_brick"}, {"item": "minecraft:magma_cream"},
