@@ -73,11 +73,28 @@ public final class TradingDesk {
                 addExact(dividends,other.dividends),addExact(premiums,other.premiums));
         }
     }
+    public record ShopRight(String counter,int percent,long ready,long accrued) {
+        public String label() { return percent+"% · "+ready+" ready · "+counter; }
+        public String details() {
+            return counter+" · "+percent+"% of gross sales. "+ready+" whole beads available. "+
+                accrued+" hundredths still awaiting payment.\nWith Investor, crouch and use an empty hand at the keeper. "+
+                "A move carries the account. Death ends future payments. No voting or resale.";
+        }
+    }
+    public record Visit(DeskStaff.Greeting speaker,List<ShopRight> rights,long purchase) {
+        public static final Visit NONE=new Visit(null,List.of(),0);
+        public Visit { rights=List.copyOf(rights); }
+        public int initial(List<Stock> stocks) {
+            if(speaker!=null) for(int i=0;i<stocks.size();i++)
+                if(stocks.get(i).asset.equals("c"+speaker.office())) return i;
+            return 0;
+        }
+    }
     public record Statement(String town,long day,long ledger,long vault,Flows flows,List<Stock> stocks,
                             List<Resting> orders,List<Claim> claims,int account,List<Integer> accounts,List<String> counters,
                             Map<String,Long> quotes,Map<String,Long> stores,List<String> history,List<Integer> writs,boolean hearing,
                             long subscription,List<Integer> registrars,List<String> heirs,String voice,List<String> recoveries,List<String> reports,int receiving,List<Performance.Return> returns,List<ReceiverSales.Lot> lots,boolean officer,boolean house,int trustee,List<Integer> trustees,String notice,
-                            List<String> weekReports,MarketGround.View ground,DeskStaff.Pending assignment,List<DeskStaff.Role> roles) {
+                            List<String> weekReports,MarketGround.View ground,DeskStaff.Pending assignment,List<DeskStaff.Role> roles,Visit visit) {
         public String weekDetails(Stock stock) {
             require(stock.week()!=null,"Both closing prices are required");
             String observations=weekReports==null || weekReports.isEmpty()?"No local reports filed.":String.join("\n",weekReports);
@@ -126,6 +143,10 @@ public final class TradingDesk {
     }
     public static Statement view(Exchange b,String principal,int account,String town,long ledger,List<String> heirs,
                                  int receiving,boolean officer,String notice) {
+        return view(b,principal,account,town,ledger,heirs,receiving,officer,notice,Visit.NONE);
+    }
+    public static Statement view(Exchange b,String principal,int account,String town,long ledger,List<String> heirs,
+                                 int receiving,boolean officer,String notice,Visit visit) {
         boolean house=HouseBooks.house(principal);
         require(!house || officer,"House office required");
         require(account==0 || b.manages(principal,account),"Director only");
@@ -155,13 +176,17 @@ public final class TradingDesk {
             .map(d->claim(b,d,who)).sorted(Comparator.comparingLong(Claim::end).thenComparingLong(Claim::strike)
                 .thenComparing(Claim::kind).thenComparingInt(Claim::id)).toList();
         var claimsOwed=b.estates.statement(who);
+        if(account!=0 || house || !principal.startsWith("p")) visit=Visit.NONE;
+        var reports=b.intelligence.reports(b,who);
+        if(visit.speaker()!=null) reports.addFirst(visit.speaker().title()+" · Desk #"+
+            visit.speaker().office()+" · "+visit.speaker().words());
         if(account>0) claimsOwed.addAll(b.branches.statement(account));
         return new Statement(town,max(0,b.day),ledger,b.cash(who),b.flows.getOrDefault(who,Flows.EMPTY),stocks,orders,claims,account,
             accounts,b.shops.available(b),b.quotes,b.holdings.getOrDefault(who,Map.of()),
             b.statements.getOrDefault(who,List.of()),b.writs.held(principal),b.writs.hearing(b,principal),b.projects.mandates.getOrDefault(who,0L),
-            b.firms.values().stream().filter(Banking::registrar).map(f->f.id).toList(),house?List.of():heirs,BranchRecord.voice(b.firm(1)),claimsOwed,b.intelligence.reports(b,who),receiving,b.performance.statement(b,who,stocks),ReceiverSales.list(b),officer,house,b.trustees.selected(who),b.trustees.candidates(b,who),notice,
+            b.firms.values().stream().filter(Banking::registrar).map(f->f.id).toList(),house?List.of():heirs,BranchRecord.voice(b.firm(1)),claimsOwed,reports,receiving,b.performance.statement(b,who,stocks),ReceiverSales.list(b),officer,house,b.trustees.selected(who),b.trustees.candidates(b,who),notice,
             stocks.stream().anyMatch(s->s.week()!=null)?Gazette.observed(b,b.day-7):List.of(),b.ground.view(b,who),account==0?null:DeskStaff.pending(b.firm(account)),
-            account==0?List.of():DeskStaff.roles(b.firm(account)));
+            account==0?List.of():DeskStaff.roles(b.firm(account)),visit);
     }
 
     /** Run only after successful simulation. Quote actual fills and remaining collateral from that draft. */

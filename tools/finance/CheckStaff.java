@@ -8,7 +8,8 @@ import static com.cybersicilian.exile_commons.finance.CheckCredit.start;
 import static com.cybersicilian.exile_commons.finance.DeskStaff.Role.*;
 
 public final class CheckStaff {
-    static final Resident CLERK=new Resident("n-staff",0,1,63,true,"merchant",2);
+    static final UUID EMPLOYEE=new UUID(27,191);
+    static final Resident CLERK=new Resident("n"+EMPLOYEE,0,1,63,true,"merchant",2);
     static final Resident SMITH=new Resident("n-smith",0,2,41,true,"smith",0);
     static Exchange town() { Exchange b=new Exchange(); b.day=10; return b; }
     static Conditions morning(long day) { return new Conditions(day,90,false,false,1,44); }
@@ -60,9 +61,18 @@ public final class CheckStaff {
             assert bank.clerk.equals(CLERK.id()) && issuer.clerk.equals(SMITH.id());
             assert b.statements.get(issuer.key()).stream().anyMatch(x->x.contains("6 paid for 2"));
             assert Gazette.reports(b).stream().anyMatch(x->x.contains("Underwriter"));
+            var greeting=DeskStaff.greeting(b,EMPLOYEE);
+            assert greeting.office()==bank.id && greeting.title().equals("Underwriter");
+            assert DeskStaff.greeting(b,new UUID(0,0))==null;
+            var visit=new TradingDesk.Visit(greeting,List.of(),0);
+            var at=TradingDesk.view(b,"p-customer",0,"Harbour",0,List.of(),0,false,"",visit);
+            assert at.stocks().get(visit.initial(at.stocks())).asset().equals("c"+bank.id);
+            assert at.reports().getFirst().contains("prospectus") && !at.encode().contains(EMPLOYEE.toString());
+            twin.day++;
+            assert DeskStaff.greeting(twin,EMPLOYEE)==null;
         }
         String report=b.bulletin();
-        assert !report.contains("n-chief") && !report.contains("n-staff") && !report.contains("p-issuer");
+        assert !report.contains("n-chief") && !report.contains(EMPLOYEE.toString()) && !report.contains("p-issuer");
         return report;
     }
     static void secondOfficer(boolean busy,boolean fails) {

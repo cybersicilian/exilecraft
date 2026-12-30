@@ -57,6 +57,7 @@ public final class TownEvents {
     }
 
     public static void died(Settlement town, Townsperson person, String how) {
+        town.counterClosed.accept(person);
         for (Listener l : LISTENERS) l.died(town, person, how);
     }
 

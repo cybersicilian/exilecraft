@@ -43,6 +43,7 @@ public final class SettlementData extends SavedData {
         public final BlockPos center;
         final StoreCount shelves = new StoreCount();
         final FinanceNotices notices = new FinanceNotices();
+        final CounterEscrow counterEscrow = new CounterEscrow();
         com.cybersicilian.exile_commons.finance.Exchange finance = new com.cybersicilian.exile_commons.finance.Exchange();
         public final Map<UUID, Long> accounts = new HashMap<>();
         /** Specialist definition to the first settlement day on which it may return. */
@@ -115,6 +116,7 @@ public final class SettlementData extends SavedData {
 
         Town(Settlement settlement, String dimension, BlockPos center) {
             this.settlement = settlement;
+            settlement.counterClosed=counterEscrow::lostKeeper;
             settlement.retailReceipt=(keeper,copper)-> {
                 CountingHouse.retail(this,keeper,copper);
                 settlement.person(keeper).ifPresent(person -> ResidentAccounts.dividend(settlement, person, copper));
@@ -202,9 +204,8 @@ public final class SettlementData extends SavedData {
         long money = 0;
         double demand = 0;
         for (Town t : towns.values()) {
-            money = Math.addExact(money, t.finance.census());
+            money = Math.addExact(money, CounterEscrow.custody(t));
             money = Math.addExact(money, t.settlement.market.treasury());
-            for (long v : t.accounts.values()) money = Math.addExact(money, v);
             for (var p : t.settlement.people) money = Math.addExact(money, p.purse); // townsfolk's own coin
             demand += t.settlement.population()
                     * com.cybersicilian.exile_commons.economy.PriceLevel.dailySpend(goods, t.settlement.tier) * holdDays;
@@ -275,10 +276,17 @@ public final class SettlementData extends SavedData {
         var access=EconomyLink.financeAccess();
         if(!access.writable()) return false;
         var staged=new HashMap<Town,com.cybersicilian.exile_commons.finance.Exchange>();
-        for(Town town:towns.values()) if(town.notices.pending())
-            staged.put(town,town.notices.stage(access,town.finance));
-        if(staged.isEmpty()) return false;
+        var credits=new HashMap<Town,Map<UUID,Long>>();
+        for(Town town:towns.values()) {
+            if(town.notices.pending()) staged.put(town,town.notices.stage(access,town.finance));
+            if(town.counterEscrow.pending()) credits.put(town,town.counterEscrow.credits(access,town));
+        }
+        if(staged.isEmpty() && credits.isEmpty()) return false;
         EconomyLink.financeAccess().requireSettlement();
+        credits.forEach((town,paid)->{
+            town.accounts.putAll(paid);
+            town.counterEscrow.delivered();
+        });
         staged.forEach((t,b)->{
             t.finance=b;
             t.notices.delivered();
@@ -627,6 +635,7 @@ public final class SettlementData extends SavedData {
         CompoundTag accounts = new CompoundTag();
         t.accounts.forEach((k, v) -> accounts.putLong(k.toString(), v));
         tag.put("accounts", accounts);
+        t.counterEscrow.write(tag);
         if (t.notices.pending()) tag.putByteArray("financeNotices", t.notices.save());
         tag.putByteArray("finance", t.finance.save().getBytes(java.nio.charset.StandardCharsets.UTF_8));
         CompoundTag returns = new CompoundTag();
@@ -741,6 +750,7 @@ public final class SettlementData extends SavedData {
         t.specialty = tag.getString("specialty");
         if (tag.hasUUID("charteredBy")) t.charteredBy = tag.getUUID("charteredBy");
         if (tag.contains("tavern")) t.tavern = BlockPos.of(tag.getLong("tavern"));
+        t.counterEscrow.read(tag);
         if (tag.contains("financeNotices")) t.notices.restore(tag.getByteArray("financeNotices"));
         if (tag.contains("finance")) t.finance = com.cybersicilian.exile_commons.finance.Exchange.load(
                 new String(tag.getByteArray("finance"), java.nio.charset.StandardCharsets.UTF_8));
@@ -832,6 +842,7 @@ public final class SettlementData extends SavedData {
                 h.putInt("warmth", m.warmth);
                 h.putInt("shares", m.shares);
                 h.putLong("hundredths", m.hundredths);
+                if (m.unfunded > 0) h.putLong("unfunded", m.unfunded);
             }
             haggles.put(k.toString(), h);
         });
@@ -885,6 +896,8 @@ public final class SettlementData extends SavedData {
                 m.warmth = h.getInt("warmth");
                 m.shares = h.getInt("shares");
                 m.hundredths = h.getLong("hundredths");
+                m.unfunded = h.getLong("unfunded");
+                m.funded();
             }
             p.haggles.put(UUID.fromString(k), m);
         }

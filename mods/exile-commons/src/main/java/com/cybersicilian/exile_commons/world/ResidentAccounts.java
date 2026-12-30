@@ -30,21 +30,12 @@ public final class ResidentAccounts {
         var who = Characters.id(player);
         if (collect) {
             var account = trader.haggles.get(who);
-            if (account == null || account.hundredths < 100) return false;
-            long copper = account.hundredths / 100;
-            account.hundredths %= 100;
+            if (account == null || account.funded() == 0) return false;
+            long copper = account.release();
             Purse.add(player, copper);
             player.displayClientMessage(Component.literal("+" + copper), true);
         } else {
-            ItemStack coin = player.getMainHandItem();
-            long value = Purse.value(coin);
-            if (value <= 0 || !TownShop.keeps(player.serverLevel(), trader.id)
-                    || trader.haggles.values().stream().mapToInt(m -> m.shares).sum() >= 10) return false;
-            var account = TownHaggle.memory(trader, who, town.day);
-            coin.shrink(1);
-            town.market.addTreasury(value);
-            account.shares++;
-            player.displayClientMessage(Component.literal(account.shares + "%"), true);
+            return CountingHouse.propose(player,home,trader);
         }
         SettlementData.get(player.server).setDirty();
         return true;
@@ -55,12 +46,13 @@ public final class ResidentAccounts {
         if (price <= 0 || !CountingHouse.local()) return;
         for (var account : keeper.haggles.values()) {
             if (account.shares <= 0) continue;
-            long previous = account.hundredths;
-            long next = previous + price * account.shares;
-            long reserve = next / 100 - previous / 100;
-            if (next < previous || reserve > town.market.treasury()) continue;
+            if (price > (Long.MAX_VALUE - account.hundredths) / account.shares) continue;
+            long next = account.hundredths + price * account.shares;
+            long reserve = next / 100 - account.funded();
+            if (reserve > town.market.treasury()) continue;
             town.market.addTreasury(-reserve);
             account.hundredths = next;
+            account.unfunded = 0;
         }
     }
 

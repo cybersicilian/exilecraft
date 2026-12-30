@@ -25,6 +25,23 @@ public final class DeskStaff {
                 ". No money held or paid until filled. "+terms;
         }
     }
+    /** A conversation starts at the employing counter for one day. It cannot
+     * reveal a customer, price, pending request or private portfolio. */
+    public record Greeting(int office,String title,String words) {}
+    public static Greeting greeting(Exchange b,UUID resident) {
+        if(resident==null) return null;
+        for(Firm f:b.firms.values()) if(!f.failed && f.shift!=null && f.shift.day==b.day && ("n"+resident).equals(f.clerk)) {
+            Role role=f.shift.role;
+            String line=switch(role) {
+                case BANKER -> "Read the due date under My Deeds. Our ghosts count funerals as banking days.";
+                case UNDERWRITER -> "I paid for a shift today. The prospectus promised me the first copy of the bad news.";
+                case BROKER -> "Read both desks’ fees before you cross the square. The difference was my lunch.";
+                case ANALYST -> "A price is what someone paid. Turn to Returns before you call it a bargain.";
+            };
+            return new Greeting(f.id,role.title,line);
+        }
+        return null;
+    }
     record Instruction(Role role,long limit,long through,String officer) {}
     /** Safe for a managing director's statement. */
     public record Pending(Role role,long limit,long through) {

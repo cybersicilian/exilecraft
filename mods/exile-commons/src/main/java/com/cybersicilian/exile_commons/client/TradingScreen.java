@@ -52,7 +52,19 @@ public final class TradingScreen extends Screen {
         Minecraft mc=Minecraft.getInstance();
         if(mc.player==null) return;
         if(r.open()) {
-            mc.setScreen(new TradingScreen(r.window(),TradingDesk.read(r.statement())));
+            var opened=new TradingScreen(r.window(),TradingDesk.read(r.statement()));
+            var visit=opened.state.visit();
+            if(visit!=null) {
+                opened.selection=visit.initial(opened.state.stocks());
+                if(visit.speaker()!=null) opened.message=visit.speaker().title()+" · Read More in Portfolio → News";
+            }
+            if(!r.receipt().isEmpty()) {
+                opened.tab=Tab.Portfolio;
+                opened.sheet=Sheet.REVIEW;
+                opened.receipt=r.receipt();
+                opened.message=r.message();
+            }
+            mc.setScreen(opened);
         } else if(mc.screen instanceof TradingScreen desk && desk.token.equals(r.window())) {
             desk.waiting=false;
             if(!r.statement().isEmpty()) {
@@ -326,7 +338,10 @@ public final class TradingScreen extends Screen {
                 button(size*2,162,size,state.account()==0?"Stand for Vote":"Seek Control",()->preview("elect "+id));
             else button(size*2,162,size,"Options",()->{ tab=Tab.Options; category=0; show(Sheet.MAIN); });
         }
-        if(s.asset().equals("c1") && h>=251) wrap(state.voice(),206,3);
+        var speaker=state.visit()==null?null:state.visit().speaker();
+        if(speaker!=null && s.asset().equals("c"+speaker.office()) && h>=251)
+            wrap(speaker.title()+" · "+speaker.words(),206,3);
+        else if(s.asset().equals("c1") && h>=251) wrap(state.voice(),206,3);
         else if(h>=237 && (s.scale()>1 || s.work()>0))
             line(1,207,w-2,"Capacity "+s.scale()+(s.work()>0?" · building fund "+s.work():""),INK);
         button(0,184,w/2-1,"New Contract",()->show(Sheet.NEW));
@@ -436,6 +451,9 @@ public final class TradingScreen extends Screen {
                     tab=Tab.Stocks; choose(index);
                 }));
             }
+            if(state.visit()!=null) for(var right:state.visit().rights()) rows.add(new Row(right.label(),"Shop",()->{
+                returnTo=Sheet.MAIN; message=right.details(); reviewPage=0; sheet=Sheet.NOTE; rebuildWidgets();
+            }));
             if(state.ground()!=null && state.ground().owner())
                 rows.add(new Row(state.ground().label(),"View",()->{ tab=Tab.Contracts; category=5; show(Sheet.MAIN); }));
             for(var d:state.claims()) if(d.writer() || d.holder()) rows.add(row(d));
@@ -674,7 +692,9 @@ public final class TradingScreen extends Screen {
             button(0,h-47,65,"‹ Prev",()->{ reviewPage--; rebuildWidgets(); }).active=!waiting && reviewPage>0;
             button(w-65,h-47,65,"Next ›",()->{ reviewPage++; rebuildWidgets(); }).active=!waiting && reviewPage+1<pages;
         }
-        if(sign) button(0,h-23,w,"Sign This Receipt",message+" · Sign This Receipt",()->send("sign "+receipt))
+        long price=state.visit()==null?0:state.visit().purchase();
+        String submit=price>0?"Sign and Pay "+price+(price==1?" Bead":" Beads"):"Sign This Receipt";
+        if(sign) button(0,h-23,w,submit,message+" · "+submit,()->send("sign "+receipt))
             .active=!waiting && reviewPage+1==pages;
         else button(0,h-23,w,"Refresh Account",()->send("view "+state.account()));
     }
