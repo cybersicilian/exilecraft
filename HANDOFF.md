@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-30 10:09 MST, by codex-mcp-client: #3709 FramedBlocks trial saved 14.89 MiB in the .9 census replay but doubled cache read time. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-30 10:34 MST, by codex-mcp-client: #3834 #3823 #3838 .10 House. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2026-12-30 · House of Boul #3834 · .10** · [City pack and sea traffic](docs/progression/DESIGN-CALLS.md#nightly-10-city-3834). Update the dedicated supervisor before staging five packs. Paired play stays with #3838.
 
 **2026-12-30 · [#3751](https://github.com/cybersicilian/exilecraft/issues/3751) · Group 161.** The .9 control reproduced two active copies and free short uses. The .10 source charges the first active tick and allows one sigil. Run the short activation and duplicate GameTests with Neo Vitae 1.1.54 in the next combined check. The .9 omission trials remain private.
 
@@ -152,7 +154,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 - Human, S, #3824 — Check spine labels, covered faces, 64 and 18 slots, old saves, hoppers, restart and drops.
 
-- Agents, L, #3834 — Finish city art and active shop boundary, verify .10 paired play.
+- Agents, L, #3834 — Finish district interiors and shop boundary. Verify .10 arrival, return and sea traffic with #3838.
 - Human, M, #3823 — Check arch, eleven assignments, shared sky, cameos and private function in play.
 
 - Human, M, #3819 — Check hand joinery, saw filters and masonry on the next combined build.
@@ -491,6 +493,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [21:10–21:48 MST](docs/handoff/deltas-2026-12-29-through-2148.md) · [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-30 10:34 MST** · codex-mcp-client · `main` `8ffea6d`→`b79ba44` (4 commits) · `h-da3f81` — #3834 #3823 #3838 .10 House. Fixed the dedicated server’s five-pack rejection and rollback migration. Added Orrery ships for discovered sea crossings. 17 packaging and 41 Java tests passed, plus six offline Minecraft folder/resource cases. **Next:** Intake #3838 must use the updated supervisor before staging five packs. Verify real fresh and existing save selection, reopen, two characters’ sky, ship visibility and returns in the shared paired run. District interiors and Emporium boundary remain under #3834. **Decided:** Keep the four core packs mandatory. Use the town register discovery rule and only timed, surveyed sea freight. No simulated local invoices or shop bypass.
 - **2026-12-30 10:09 MST** · codex-mcp-client · `main` `a77a1ec`→`6004a40` (18 commits) · `h-acccad` — #3709 FramedBlocks trial saved 14.89 MiB in the .9 census replay but doubled cache read time. **Next:** Keep direct reads in the next layout. Check actual occupancy, frame times and physical memory via #3750. **Decided:** Keep frame9/frame.patch private. All 24 read pairs were slower for both the instrument and frame cache.
 - **2026-12-30 09:01 MST** · codex-mcp-client · `main` `be557d4`→`686d1f3` (6 commits) · `h-1352e8` — #3709 Checked the Alex’s Mobs pickaxe handler on 958,911 keys. It avoided 190.15 MiB of temporary strings per scan. **Next:** Verify real keys, pack overrides, rendering, GC, frame times and process memory via #3750. **Decided:** Keep ghost9/ghost.patch private. The grouped index's 16.6–16.7 MiB difference overlaps bakeKeys.
 - **2026-12-30 08:59 MST** · codex-mcp-client · `main` `83b6022`→`3b54819` (1 commit) · `h-989170` — #3838 #3751 3b54819cd moves two conditional Sift overrides to exile-world and corrects one positive recipe assertion. Verified both sealed jar inputs and 240 rule files, 18 tree, two pack route and one landmark test. Stock control-b 136/150. Eight client omission tours completed. **Next:** Retest StaticTreesGameTest and RecipeRulesGameTest with matching packaged data once authorized. Wait for the copied fixture, omissions and field checks under #3751. #3838 remains unpinned, transfers off, no release or build. **Decided:** The provider wins in 11 biomes on the stock control. Preserve both definitions in the higher-priority world pack. The campaign deliberately cuts crafting tables. Paper survives. Preserve all stock outcomes and private trials.

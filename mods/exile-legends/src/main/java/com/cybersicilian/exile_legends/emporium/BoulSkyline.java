@@ -117,6 +117,7 @@ final class BoulSkyline {
             ring(radius,6,tilt,.17,GOLD);
             orb(Math.sin(a)*radius,6+Math.cos(a)*radius*Math.sin(tilt),Math.cos(a)*radius*Math.cos(tilt),.43+i*.14,0xffecbd);
         }
+        for (var entry:map.getList("ships",Tag.TAG_COMPOUND)) ship((CompoundTag)entry,turns);
         ring(8.2,6,Math.PI*.48,.14,0xc78a41);
         for (String key : new String[]{"towns","storms"}) for (var entry:map.getList(key,Tag.TAG_COMPOUND)) {
             CompoundTag pin=(CompoundTag)entry;
@@ -130,6 +131,34 @@ final class BoulSkyline {
                 panel(x,y+.8,z,.72,.4,0xc32542);
             }
         }
+    }
+private void ship(CompoundTag ship,double turns) {
+        double t=OrreryShipping.fraction(ship,time);
+        if (t<0) return;
+        double east=ship.getDouble("east"),north=ship.getDouble("north");
+        double lat=Math.toRadians(ship.getDouble("latitude")+t*north);
+        double lon=turns+Math.toRadians(ship.getDouble("longitude")+t*east);
+        // A folded ivory sail and contrasting hull, tangent to the rotating globe.
+        var up=new Vec3(Math.sin(lon)*Math.cos(lat),Math.sin(lat),Math.cos(lon)*Math.cos(lat));
+        var right=new Vec3(Math.cos(lon),0,-Math.sin(lon));
+        double bearing=Math.atan2(north,east*Math.cos(lat));
+        var bow=right.scale(Math.cos(bearing)).add(up.cross(right).scale(Math.sin(bearing)));
+        var beam=up.cross(bow);
+        var deck=up.scale(7.84).add(0,6,0);
+        var prow=deck.add(bow.scale(.4));
+        var stern=deck.subtract(bow.scale(.34));
+        var tip=deck.add(up.scale(.59));
+        for (int sign:new int[]{-1,1}) {
+            var rail=deck.add(beam.scale(.15*sign));
+            var keel=deck.subtract(up.scale(.16));
+            vertex(stern,0x703625); vertex(rail,GOLD); vertex(prow,GOLD); vertex(keel,0x33152a);
+            int cloth=sign>0?0xfff4cb:0x84c4cb;
+            vertex(tip,cloth); vertex(rail.add(up.scale(.08)),cloth);
+            vertex(deck.add(bow.scale(.34*sign)).add(up.scale(.08)),cloth); vertex(tip,cloth);
+        }
+    }
+    private void vertex(Vec3 p,int colour) {
+        v(p.x,p.y,p.z,colour);
     }
     private void orb(double x,double y,double z,double radius,int col) {
         for (int k=0;k<12;k++) {

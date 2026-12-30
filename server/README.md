@@ -11,8 +11,11 @@ Every 15 minutes the running service checks a trusted `release.json` and stages 
 SHA-256 in a fresh directory. It checks the archive, verifies required Modrinth downloads
 by size and SHA-512, reuses matching local files, and applies shared then server overrides.
 It needs the complete Exilecraft or Exilecraft • Private Alpha export for Minecraft
-1.21.1 and NeoForge 21.1.267, including Exile Core, host-only Writer and the four pack
-data packs. It puts these under `world/datapacks` like the dedicated boot script.
+1.21.1 and NeoForge 21.1.267, including Exile Core, host-only Writer and the four core
+data packs. Nightly .10 also supplies `house-of-boul`. Update the supervisor before staging that
+export. It validates the pack metadata and city marker together and installs the release's packs
+under `world/datapacks`. The previous world's managed packs stay in its backup. Other player
+packs carry forward. Four-pack releases continue to open on the original archive.
 New loaders, pack names or data pack layouts need review. Update the supervisor itself
 separately. Never point this at a client-only Cloudflare channel or a server ZIP.
 

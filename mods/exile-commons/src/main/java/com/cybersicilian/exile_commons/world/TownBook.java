@@ -178,6 +178,14 @@ public final class TownBook {
         return found;
     }
 
+    /** Physical discoveries for a map. Rumours and market mentions never grant a position. */
+    public static java.util.function.Predicate<Town> charted(ServerPlayer p) {
+        var visited = visits(p);
+        var places = villages(p, false);
+        return t -> visited.contains(t.settlement.id.toString())
+                || discovered(t, places.getOrDefault(t.settlement.name, List.of()));
+    }
+
     static java.util.function.Predicate<Town> markets(ServerPlayer p) {
         var visited = visits(p);
         var named = remembered(p, MENTIONS);
@@ -205,15 +213,14 @@ public final class TownBook {
         var pending = Law.pendingAgainst(level, me);
         Map<UUID, Integer> counts = new HashMap<>();
         for (var report : pending) counts.merge(report.town(), 1, Integer::sum);
-        var known = visits(p);
-        var villages = villages(p, false);
+        var charted = charted(p);
         List<Known> towns = new ArrayList<>();
         for (Town t : data.towns()) {
             var s = t.settlement;
             int local = Law.ownHeat(level, s.id, me);
             int coming = counts.getOrDefault(s.id, 0);
-            if (t == here || local > 0 || coming > 0 || known.contains(s.id.toString()) || t.accounts.containsKey(me)
-                    || t.member(p) || discovered(t, villages.getOrDefault(s.name, List.of()))
+            if (t == here || local > 0 || coming > 0 || charted.test(t) || t.accounts.containsKey(me)
+                    || t.member(p)
                     || s.people.stream().anyMatch(person -> person.relationships.containsKey(me))) {
                 towns.add(new Known(t, t == here, local, coming));
             }

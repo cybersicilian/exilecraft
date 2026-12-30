@@ -8,7 +8,7 @@ import shutil
 import stat
 import tempfile
 
-from release import CONFIG, CONTENT, MIB, PACKS, digest
+from release import CONFIG, CONTENT, MIB, MANAGED_PACKS, digest
 
 DEFAULTS = """motd=Exilecraft | BC27 | Private\\nWe kept a lamp lit for you.
 max-players=8
@@ -57,7 +57,7 @@ def files(game):
         if Path(base) == game:
             dirs[:] = [d for d in dirs if d not in MANAGED]
         if Path(base) == game / "world/datapacks":
-            dirs[:] = [d for d in dirs if d not in PACKS]
+            dirs[:] = [d for d in dirs if d not in MANAGED_PACKS]
         for name in dirs + names:
             path = Path(base) / name
             mode = path.lstat().st_mode
