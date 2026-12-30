@@ -2,7 +2,7 @@
 "use strict";
 (() => {
   const plan = document.querySelector("#plan");
-  const {el, btn, icon, link, amount, units, percent, fmt, label, runs, canSwap, status} = RecipeChoices;
+  const {el, btn, icon, link, amount, units, percent, fmt, label, runs, canSwap, outsideTags, status} = RecipeChoices;
   const {makeBook, settings, selectRoot} = RecipePlan;
   const title = document.title;
   const limit = 999999999n;
@@ -25,14 +25,9 @@
     const key = "use." + edge.input.key;
     change(p => p.set(key, item.id), {item, previous: edge.child.item});
   }
-  function make(node, item, method) {
-    change(p => {
-      if (node === graph.top) {
-        p.set("recipe", method.recipe.id);
-        p.set("item", item.id);
-        p.set("qty", String(quantity));
-      } else p.set("make." + item.id, method?.recipe.id || "stock");
-    }, {item, previous: item});
+  function make(node, product, method, pick) {
+    change(p => RecipePlan.setProcess(p, product, method, node === graph.top, quantity, pick),
+      {item: product.item, previous: node.item});
   }
   function setQuantity(value, focus, replace = false) {
     const n = value > limit ? limit : value < 1n ? 1n : value;
@@ -73,8 +68,8 @@
     tag.htmlFor = count.id;
     const batch = el("span", "chain-batch", runs(graph.top.runs), " · ", units(root.item, root.n), " per run");
     const method = root.item.methods.length > 1 ?
-      btn("chain-control chain-method", "Change Method, " + recipe.station,
-        () => picker.methods(graph.top, product, true), recipe.station + " ▾") : el("strong", "", recipe.station);
+      picker.processButton(graph.top, product, true, "chain-control chain-method", "Process · " + recipe.station) :
+      el("strong", "", recipe.station);
     const bars = el("div", "chain-tools", el("div", "qty-group", tag, qty), method, batch);
     if (recipe.grid) bars.append(link(recipe.grid, "Recipe Grid ↗"));
     if (quantity !== initial.n || root !== initial || graph.choices.inputs.size || graph.choices.methods.size) {
@@ -88,7 +83,7 @@
     return [heading, bars];
   }
 
-  function nodeButton(node) {
+  function nodeBlock(node) {
     const tagged = node.consumers.some(e => e.input.slot.tags.length);
     const choices = node.consumers.some(canSwap);
     const top = node === graph.top;
@@ -115,7 +110,15 @@
     if (node.cycle || node.item.missing) control.append(el("small", "", "⚠ " + state));
     if (node.consumers.some(e => e.keep)) control.append(el("small", "", "Reusable"));
     picker.bind(control, node, graph);
-    return control;
+    const block = el("div", "chain-block", control);
+    if (!node.cycle) {
+      for (const product of node.products.values()) {
+        if (product.item.methods.length <= (top || product.method ? 1 : 0)) continue;
+        const text = node.products.size > 1 ? product.item.name : product.method?.recipe.station || "Processes";
+        block.append(picker.processButton(node, product, top, "node-process", text));
+      }
+    }
+    return block;
   }
 
   function svg(tag, attrs) {
@@ -133,13 +136,13 @@
     const container = el("div", "chain-frame", controls, viewport);
     const nodes = new Map();
     for (const node of graph.nodes) {
-      const button = nodeButton(node);
-      nodes.set(node, button);
-      board.append(button);
+      const block = nodeBlock(node);
+      nodes.set(node, block);
+      board.append(block);
     }
     plan.append(container);
     const focusNode = focus?.item && graph.nodes.find(n => n.products.has(focus.item));
-    const active = nodes.get(focusNode || graph.top);
+    const active = nodes.get(focusNode || graph.top).querySelector(".chain-node");
     function getPosition(item) {
       const button = nodes.get([...nodes.keys()].find(n => n.products.has(item)));
       if (!button) return;
@@ -152,7 +155,7 @@
     const plus = btn("", "Zoom In", () => setScale(scale * 1.25), "+");
     const fit = btn("", "Fit Entire Chain", () => setScale(fitScale()), "Fit");
     const legend = el("div", "chain-key", el("span", "legend-tag", "#"), " Ingredient Tags",
-      el("span", "legend-source", "◇"), " Sources");
+      el("span", "legend-source", "◇"), " Sources", el("span", "legend-method", "▾"), " Processes");
     controls.append(legend, link("#materials", fmt(graph.materials.length) + " Materials"),
       link("#steps", fmt(graph.steps.length) + " Steps"), el("div", "zoom", out, zoom, plus, fit));
     const heightLimit = () => parseFloat(getComputedStyle(viewport).maxHeight) || innerHeight * .76;
@@ -203,10 +206,11 @@
         const box = layout.boxes.get(node);
         b.style.left = box.x - box.width / 2 + "px";
         b.style.top = box.y + "px";
-        const emphasize = () => {
-          for (const path of neighbours.get(node)) path.classList.toggle("lit", b.matches(":hover,:focus-visible"));
+        const emphasize = e => {
+          const light = b.matches(":hover") || (e.type !== "focusout" && b.matches(":focus-within"));
+          for (const path of neighbours.get(node)) path.classList.toggle("lit", light);
         };
-        b.onmouseenter = b.onmouseleave = b.onfocus = b.onblur = emphasize;
+        b.onmouseenter = b.onmouseleave = b.onfocusin = b.onfocusout = emphasize;
       }
       const min = narrow ? .82 : .85;
       place(customZoom || Math.min(1, Math.max(min, (viewport.clientWidth - 2) / layout.width)));
@@ -270,15 +274,12 @@
     for (const node of [...graph.materials].sort((a, b) => a.item.name.localeCompare(b.item.name))) {
       const p = methodFor(node);
       const desc = status(node, graph.choices);
-      const source = cell(desc);
+      const source = cell(el("span", "", desc));
       if (!node.cycle) {
         for (const [how, name, slug] of p.item.sources) source.append(el("small", "", how + " ", link(slug + ".html", name)));
       }
       if (p.keep) source.append(el("small", "", " Keep " + units(p.item, p.keep) + " for reuse."));
-      if (p.item.methods.length) {
-        source.append(btn("method-open", "Methods for " + p.item.name,
-          () => picker.methods(node, p, false), "Methods ›"));
-      }
+      if (!node.cycle && p.item.methods.length) source.append(picker.processButton(node, p, false));
       materials.append(el("tr", "", cell(named(p.item)), cell(units(p.item, p.need)), source));
     }
     const steps = tally("Crafting Order", "steps", ["Make", "Runs", "Ingredients"]);
@@ -287,20 +288,24 @@
       const output = cell();
       for (const p of node.products.values()) {
         output.append(named(p.item, p.made));
+        if (p.item.methods.length > (node === graph.top ? 1 : 0)) {
+          output.append(picker.processButton(node, p, node === graph.top, "", r.station));
+        } else output.append(el("small", "", r.station));
         if (p.spare) output.append(el("small", "", units(p.item, p.spare) + " left over"));
         if (p.method.chance < 1) output.append(el("small", "", percent(p.method.chance) + " chance"));
       }
-      const station = r.grid ? link(r.grid, r.station + " ↗") : r.station;
-      output.append(el("small", "", station));
+      if (r.grid) output.append(el("small", "", link(r.grid, "Recipe Grid ↗")));
       const input = cell();
       for (const e of node.inputs) {
         const part = named(e.item, e.qty);
         if (canSwap(e)) {
-          const b = btn("tally-tag", "Ingredient Choices for " + e.item.name,
-            () => picker.alternatives(e, e.input.slot.tags.length === 1 &&
-              e.input.slot.options.every(i => i.missing || e.input.slot.tags[0].members.includes(i)) ? e.input.slot.tags[0] : null),
-            e.input.slot.tags.length ? "#" : "⇄");
-          part.append(b);
+          const slot = e.input.slot;
+          for (const tag of slot.tags) {
+            part.append(picker.tagButton(tag, slot, () => picker.alternatives(e, tag), "tally-tag"));
+          }
+          if (!slot.tags.length || outsideTags(slot)) {
+            part.append(btn("tally-swap", "Ingredient Choices for " + e.item.name, () => picker.alternatives(e), "⇄"));
+          }
         }
         if (e.keep) part.append(el("small", "", "Reusable"));
         input.append(part);

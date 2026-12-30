@@ -46,7 +46,7 @@
   border-bottom: 1px solid var(--rule); gap: 6px 16px; font-variant-numeric: tabular-nums;
 }
 .chain-key { gap: 6px; color: var(--ink-soft); margin-right: auto; }
-.legend-tag, .node-tag, button.tally-tag {
+.legend-tag, .node-tag, button.tally-swap, .tag-symbol {
   display: inline-grid; place-items: center; border-radius: 4px; width: 20px; height: 20px;
   font: 700 14px/1 var(--f-body); background: var(--res); color: var(--panel);
 }
@@ -68,14 +68,16 @@
 .arrow { fill: currentColor; }
 .chain-plane .lit { color: var(--res); }
 .lit .branch { stroke-width: 3; }
+.chain-block { position: absolute; width: 132px; }
+.compact .chain-block { width: 108px; }
 #chain .chain-node {
   display: flex; flex-direction: column; align-items: center; text-align: center;
-  position: absolute; padding: 6px 5px 7px; width: 132px; gap: 3px;
+  position: relative; padding: 6px 5px 7px; width: 100%; gap: 3px;
   font: 600 .85rem/1.15 var(--f-body); color: var(--ink);
   background: var(--panel); border: 1px solid var(--brass); border-radius: 5px;
   box-shadow: 0 2px 0 color-mix(in srgb, var(--ink) 30%, transparent);
 }
-#chain .compact .chain-node { width: 108px; font-size: .8rem; }
+#chain .compact .chain-node { font-size: .8rem; }
 #chain .chain-node.result {
   background: var(--bar); color: var(--bar-ink); border-color: var(--brass-hi);
   box-shadow: 0 0 0 2px var(--brass-lo), 0 4px 0 color-mix(in srgb, var(--ink) 30%, transparent);
@@ -112,9 +114,29 @@
 .tally-name { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px; margin: 2px 12px 2px 0; max-width: 100%; }
 .tally-name .slot { width: 25px; height: 25px; border-width: 1px; }
 .tally-name b { white-space: normal; font-variant-numeric: tabular-nums; }
-.tally-name .tally-tag { width: 24px; height: 24px; }
+.tally-name .tally-swap { width: 28px; height: 28px; }
 button.method-open, .preview-method a, button.pick-more { color: var(--link); font-weight: 600; min-height: 30px; }
-.chain-table .method-open { margin-left: 8px; }
+.chain-table .method-open { margin: 2px 0; }
+.chain-table td > span:not(.tally-name) + .method-open { display: flex; }
+button.method-open {
+  display: inline-flex; align-items: center; justify-content: space-between; gap: 5px;
+  max-width: 100%; text-align: left; line-height: 1.2; overflow-wrap: anywhere;
+}
+.method-count {
+  white-space: nowrap; border-radius: 3px; background: color-mix(in srgb, var(--link) 11%, var(--panel));
+  font-size: .78rem; padding: 2px 4px; font-variant-numeric: tabular-nums;
+}
+.legend-method { color: var(--link); margin-left: 6px; font-size: 1.1rem; }
+#chain button.node-process {
+  display: flex; width: 100%; position: relative; padding: 3px 5px; border: 1px solid var(--brass);
+  border-top: none; border-radius: 0 0 5px 5px; font-size: .76rem; min-height: 28px;
+  background: var(--panel-2); box-shadow: 0 2px 0 color-mix(in srgb, var(--ink) 30%, transparent);
+}
+#chain button.node-process:is(:hover,:focus-visible) { color: var(--ink); background: var(--ground-2); }
+#chain .node-process .method-count { padding: 1px 2px; }
+#chain .chain-node:has(+ .node-process) { border-radius: 5px 5px 0 0; }
+#chain .chain-node:has(.node-tag) .node-product { padding-inline: 10px; }
+#chain .node-process:focus-visible { z-index: 2; }
 button.method-open:hover, button.chain-reset:hover, button.pick-more:hover { text-decoration: underline; }
 .recipe-pop, .recipe-dialog {
   color: var(--ink); font: 400 var(--step--1)/1.35 var(--f-body);
@@ -128,20 +150,46 @@ button.method-open:hover, button.chain-reset:hover, button.pick-more:hover { tex
 .preview-name { gap: 8px; font-size: var(--step-0); }
 .preview-name b { margin-left: auto; }
 .preview-method { gap: 4px 12px; flex-wrap: wrap; border-top: 1px solid var(--rule); margin-top: 9px; padding-top: 6px; }
-.preview-method span { flex: 1 1 115px; color: var(--ink-soft); }
+.preview-method > span { flex: 1 1 115px; color: var(--ink-soft); }
+.preview-method .method-open { white-space: nowrap; }
 .preview-method a { display: inline-flex; align-items: center; }
 .recipe-pop small { display: block; font-size: .8rem; margin: 5px 0; }
 .swap-caption { margin-top: 10px; font-weight: 500; color: var(--ink-soft); }
-button.tag-open {
-  justify-content: space-between; gap: 4px; padding: 7px; width: 100%; min-height: 36px;
-  margin: 6px 0; color: var(--res); border-radius: 4px; background: var(--panel-2);
-  text-align: left; font: 600 .85rem/1.25 var(--f-body);
+/* The same tag control is used in the graph preview, process rows and totals. */
+.tag-name { display: inline-flex; align-items: center; gap: 5px; min-width: 0; color: var(--res); }
+.tag-symbol { flex: none; width: 17px; height: 17px; font-size: 13px; }
+.tag-path { min-width: 0; overflow-wrap: anywhere; }
+.tag-path strong, .tag-size { color: color-mix(in srgb, var(--res) 78%, var(--ink)); }
+.tag-namespace { font-weight: 400; color: var(--ink-soft); }
+.tag-size {
+  flex: none; padding-inline-start: 5px; border-inline-start: 1px solid color-mix(in srgb, var(--res) 45%, transparent);
+  font-variant-numeric: tabular-nums; font-size: .75rem; font-weight: 600; white-space: nowrap;
 }
-.tag-open strong { text-decoration: underline; text-underline-offset: 2px; }
-.tag-open span { white-space: nowrap; }
+button.tag-open {
+  cursor: pointer; display: inline-flex; justify-content: space-between; align-items: center; max-width: 100%;
+  gap: 6px; padding: 3px 6px 3px 4px; min-height: 26px; text-align: left; font: 500 .83rem/1.25 var(--f-body);
+  border: 1px solid color-mix(in srgb, var(--res) 45%, transparent); border-radius: 5px;
+  color: var(--res); background: color-mix(in srgb, var(--res) 7%, var(--panel));
+}
+button.tag-open:is(:hover,:focus-visible) {
+  border-color: var(--res); background: color-mix(in srgb, var(--res) 14%, var(--panel)) !important;
+}
+.swap-group .tag-open { width: 100%; min-height: 34px; margin: 6px 0; padding-inline: 7px; }
+.recipe-hint {
+  position: fixed; z-index: 60; pointer-events: none; display: grid; gap: 4px; padding: 10px 12px;
+  width: max-content; max-width: min(300px, calc(100vw - 16px)); color: var(--ink); background: var(--panel);
+  border: 1px solid var(--brass); border-radius: 5px; box-shadow: 0 3px 0 var(--brass-lo), 0 6px 14px rgba(0,0,0,.22);
+  font: 500 .86rem/1.28 var(--f-body); overflow-wrap: anywhere;
+}
+.hint-note, .hint-examples small { color: var(--ink-soft); font-size: .81rem; }
+.hint-examples:not(:empty) { display: grid; gap: 4px; margin-top: 2px; border-top: 1px solid var(--rule); padding-top: 6px; }
+.hint-examples > div { display: flex; align-items: center; gap: 6px; }
+.hint-examples .slot, .process-part .slot { width: 21px; height: 21px; background: transparent; border: none; }
+.hint-examples .slot img, .process-part .slot img { width: 100%; height: 100%; }
 .swap-examples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
 .swap-examples small { grid-column: 1 / -1; }
-.recipe-pop .swap-item small { margin: 2px 0 0; color: var(--ink-soft); font-size: .73rem; }\nbutton.swap-item { gap: 5px; text-align: left; padding: 2px; font-weight: 500; border-radius: 3px; }
+.recipe-pop .swap-item small { margin: 2px 0 0; color: var(--ink-soft); font-size: .73rem; }
+button.swap-item { gap: 5px; text-align: left; padding: 2px; font-weight: 500; border-radius: 3px; }
 .swap-item .slot { width: 30px; height: 30px; border-width: 1px; }
 .recipe-dialog[open] {
   width: min(600px, calc(100vw - 24px)); max-width: none; padding: 0;
@@ -150,6 +198,8 @@ button.tag-open {
 .recipe-dialog::backdrop { background: rgba(22,17,13,.58); }
 html:has(.recipe-dialog[open]) { overflow: hidden; }
 .pick-head { justify-content: space-between; padding: 12px 16px 0; gap: 8px; }
+button.pick-back { color: var(--link); font-weight: 600; min-height: 36px; white-space: nowrap; }
+.pick-back + h2 { flex: auto; }
 .pick-head h2 { font: 700 var(--step-2)/1.2 var(--f-body); margin: 0; }
 button.pick-close { border-radius: 4px; font-size: 1.6rem; min-width: 38px; min-height: 38px; }
 .pick-hint { color: var(--ink-soft); margin: 4px 16px 8px; }
@@ -169,6 +219,35 @@ button.choice-option[aria-current=true] { background: color-mix(in srgb, var(--g
 .pick-mark { color: var(--link); font-weight: 700; }
 .choice-option:enabled .pick-mark { font-size: 1.1rem; }
 button.pick-more, .pick-empty { display: block; text-align: center; width: 100%; margin: 6px auto; }
+/* The row is one large target. Tag controls are independent siblings above it. */
+.process-row { position: relative; padding: 10px 12px; isolation: isolate; }
+.process-row:has([aria-current=true]) {
+  background: color-mix(in srgb, var(--good) 9%, var(--panel)); box-shadow: inset 3px 0 var(--good);
+}
+.process-row:has(.process-pick:is(:hover,:focus-visible)) { background: var(--panel-2); }
+.process-row button.process-pick {
+  min-height: 0; width: 100%; padding: 0; justify-content: space-between; background: transparent !important;
+}
+.process-pick::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.process-pick:focus-visible::after { outline: 2px solid var(--res); outline-offset: -2px; }
+.process-row .process-pick:focus-visible { outline: none; }
+.process-name, .process-ingredients, .process-part { display: flex; flex-wrap: wrap; align-items: center; min-width: 0; }
+.process-name { line-height: 1.25; gap: 4px 8px; }
+.process-name strong { font-size: var(--step-0); font-weight: 600; }
+.process-yield, .process-amount { font-weight: 600; font-variant-numeric: tabular-nums; }
+.process-yield, .process-keep, .process-id { color: var(--ink-soft); }
+.process-chance { color: var(--warn); font-weight: 500; font-size: .83rem; }
+.process-pick[aria-current] .pick-mark { color: var(--good); }
+.process-ingredients { gap: 6px 15px; padding-top: 5px; font-size: .86rem; line-height: 1.2; }
+.process-part { max-width: 100%; gap: 4px; }
+.process-part .choice-swap { justify-content: flex-start; }
+.choice-swap .swap-name { color: var(--ink); min-width: 0; }
+.process-part .tag-open { position: relative; z-index: 2; }
+.process-id { flex: 1 1 100%; font-size: .75rem; }
+@media (pointer: coarse) {
+  button.tag-open, #chain button.node-process, button.method-open { min-height: 38px; }
+  .process-row { padding-block: 13px; }
+}
 @media (max-width: 640px) {
   .shell:has(.chains) { padding: 10px 6px 25px; }
   #chain { padding: 12px 9px; }
@@ -179,11 +258,21 @@ button.pick-more, .pick-empty { display: block; text-align: center; width: 100%;
   .chain-count { font-size: 1rem; }
   .chain-quantity button, .zoom button { min-height: 36px; min-width: 32px; }
   .graph-bar { gap: 4px 10px; padding: 5px 6px; }
-  .graph-bar .chain-key { flex-basis: 100%; }
+  .graph-bar .chain-key { flex-basis: 100%; flex-wrap: wrap; gap: 4px; font-size: .8rem; }
   #chain .zoom-value, .zoom button:last-child { min-width: 37px; }
   #chain table.chain-table :is(td,th) { padding: 6px 4px; }
   .tally-name { gap: 3px; margin-right: 3px; }
-  .chain-table .method-open { margin-left: 0; display: block; }
+  .chain-table .method-open { font-size: .81rem; }
+  .chain-table .tag-open { gap: 4px; font-size: .78rem; }
+  .process-row { padding-inline: 7px; }
+  .process-ingredients { gap: 6px 10px; }
+  .pick-head { padding: 9px 12px 0; flex-wrap: wrap; gap: 4px 8px; }
+  .pick-head h2 { flex: 1; min-width: 0; }
+  .pick-head .pick-back + h2 { order: 3; flex-basis: 100%; }
+  .pick-hint { margin-inline: 12px; }
+  #chain .chain-tools .chain-control { min-width: 0; }
+  .compact .node-process { flex-wrap: wrap; }
+  #chain .node-process span:first-child { flex: 1 1 min-content; }
   .pick-head h2 { font-size: 1.1rem; }
   .pick-search { gap: 8px; padding-inline: 12px; }
   button.swap-item { min-height: 42px; }

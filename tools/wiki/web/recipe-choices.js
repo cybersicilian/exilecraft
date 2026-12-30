@@ -45,6 +45,7 @@ const RecipeChoices = (() => {
   const id = item => item.id.replace(/^~/, "").replace("|", " · ");
   const label = item => item.page ? link(item.page + ".html", item.name) : item.name;
   const canSwap = edge => edge.input.slot.tags.length || edge.input.slot.options.length > 1;
+  const outsideTags = slot => slot.options.some(i => !i.missing && !slot.tags.some(t => t.members.includes(i)));
   const methodName = m => m.recipe.station + " · " + amount(m.item, m.n) +
     (m.chance < 1 ? " · " + percent(m.chance) + " chance" : "");
   const status = (node, choices) => node.cycle ? "Needs Existing Stock" :
@@ -59,6 +60,8 @@ const RecipeChoices = (() => {
     const dialog = el("dialog", "recipe-dialog");
     dialog.setAttribute("aria-labelledby", "choice-title");
     document.body.append(pop, dialog);
+    const hints = RecipeHints.attach(dialog, {el, btn, icon, fmt});
+    let back;
     let anchor, returnTo, timer, pinned = false, restoring = false;
     function focusBack(target) {
       restoring = true;
@@ -68,6 +71,7 @@ const RecipeChoices = (() => {
     function close(restore = false) {
       clearTimeout(timer);
       if (!anchor) return;
+      hints.hide();
       const target = anchor;
       anchor.setAttribute("aria-expanded", "false");
       anchor = null;
@@ -86,7 +90,8 @@ const RecipeChoices = (() => {
     }
     function position() {
       if (!anchor) return;
-      const r = anchor.getBoundingClientRect(), win = document.documentElement;
+      const r = (anchor.closest(".chain-block") || anchor).getBoundingClientRect();
+      const win = document.documentElement;
       const region = anchor.closest(".chain-scroll")?.getBoundingClientRect();
       const ceiling = Math.max(8, (document.querySelector(".top")?.getBoundingClientRect().bottom || 0) + 5);
       const clamp = (v, a, b) => Math.max(a, Math.min(v, b));
@@ -164,7 +169,7 @@ const RecipeChoices = (() => {
     document.addEventListener("pointerdown", outside, true);
     document.addEventListener("focusin", outside, true);
     document.addEventListener("keydown", e => {
-      if (e.key === "Escape" && anchor) {
+      if (!e.defaultPrevented && e.key === "Escape" && anchor) {
         e.preventDefault();
         close(true);
       }
@@ -175,13 +180,29 @@ const RecipeChoices = (() => {
     window.addEventListener("resize", position);
 
     function picker({title, hint, entries, row, key, prompt, limit = Infinity}) {
-      returnTo = anchor || document.activeElement;
-      close();
+      hints.hide();
+      if (dialog.open) {
+        // Keep the original list, query and scroll position when looking inside a process.
+        const parent = [...dialog.childNodes], trigger = document.activeElement;
+        const previous = dialog.querySelector(".choice-list"), scroll = previous.scrollTop;
+        back = () => {
+          back = null;
+          hints.hide();
+          dialog.replaceChildren(...parent);
+          previous.scrollTop = scroll;
+          focusBack(trigger);
+          hints.hide();
+        };
+      } else {
+        returnTo = anchor || document.activeElement;
+        back = null;
+        close();
+      }
       const heading = el("h2", "", title);
       heading.id = "choice-title";
       const count = el("span", "choice-count");
       count.setAttribute("role", "status");
-      const dismiss = btn("pick-close", "Close", () => dialog.close(), "×");
+      const dismiss = btn("pick-close", "Close", closePicker, "×");
       const filter = el("input", "pick-filter");
       filter.type = "search";
       filter.placeholder = prompt;
@@ -189,7 +210,8 @@ const RecipeChoices = (() => {
       filter.autocomplete = "off";
       const list = el("div", "choice-list");
       list.setAttribute("role", "list");
-      dialog.replaceChildren(el("div", "pick-head", heading, dismiss), el("p", "pick-hint", hint),
+      const goBack = back ? btn("pick-back", "Back to Processes", back, "‹ Processes") : null;
+      dialog.replaceChildren(el("div", "pick-head", goBack, heading, dismiss), el("p", "pick-hint", hint),
         el("div", "pick-search", filter, count), list);
       const indexed = entries.map(value => ({value, key: key(value).toLowerCase()}));
       let matches = indexed, shown;
@@ -211,6 +233,7 @@ const RecipeChoices = (() => {
         list.append(batch);
       }
       function update() {
+        hints.hide();
         const words = filter.value.toLowerCase().trim().split(/\s+/);
         matches = indexed.filter(v => words.every(w => v.key.includes(w)));
         if (filter.value.trim()) {
@@ -234,28 +257,44 @@ const RecipeChoices = (() => {
         }
       });
       update();
-      dialog.showModal();
-      if (!window.matchMedia("(pointer: coarse)").matches) filter.focus({preventScroll: true});
+      const coarse = window.matchMedia("(pointer: coarse)").matches;
+      (goBack || dismiss).autofocus = coarse;
+      if (!dialog.open) dialog.showModal();
+      (coarse ? goBack || dismiss : filter).focus({preventScroll: true});
     }
     dialog.addEventListener("keydown", e => {
-      if (e.key === "Escape") {
+      if (!e.defaultPrevented && e.key === "Escape") {
         e.preventDefault();
-        dialog.close();
+        if (back) back();
+        else closePicker();
       }
     });
-    dialog.addEventListener("close", () => {
-      focusBack(returnTo);
-      dialog.replaceChildren();
+    dialog.addEventListener("cancel", e => {
+      e.preventDefault();
+      if (back) back();
+      else closePicker();
     });
+    // The native close event is queued. Return focus before a fast second
+    // keystroke can reach the page, even when the trigger was inside a preview.
+    function closePicker() {
+      if (dialog.open) dialog.close();
+      if (dialog.open || !dialog.hasChildNodes()) return;
+      hints.hide();
+      back = null;
+      focusBack(returnTo);
+      returnTo = null;
+      dialog.replaceChildren();
+    }
+    dialog.addEventListener("close", () => { if (!dialog.open) closePicker(); });
     dialog.addEventListener("click", e => {
       if (e.target !== dialog) return;
       const b = dialog.getBoundingClientRect();
-      if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) dialog.close();
+      if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) closePicker();
     });
     function choose(callback) {
       return () => {
-        returnTo = null;
-        if (dialog.open) dialog.close();
+        hints.hide();
+        closePicker();
         close();
         callback();
       };
@@ -271,17 +310,21 @@ const RecipeChoices = (() => {
       return b;
     }
     const itemKey = item => item.name + " " + id(item);
-    function alternatives(edge, tag) {
+    function alternatives(edge, tag, process) {
       const slot = edge.input.slot;
       const allowed = new Set(slot.options.filter(item => !item.missing));
       const entries = tag ? tag.members : [...allowed].sort((a, b) => itemKey(a).localeCompare(itemKey(b)));
       const other = entries.some(item => !allowed.has(item));
+      const use = item => process ? actions.make(process.node, process.product, process.method,
+        {input: edge.input, item}) : actions.swap(edge, item);
+      const hint = process ? "Choose an ingredient to use " + process.method.recipe.station +
+        " for " + process.product.item.name + "." :
+        "Choose " + units(edge.item, edge.qty) + " for " + edge.parent.item.name + ".";
       picker({
-        title: tag ? "#" + tag.id : "Ingredient Choices",
-        hint: "Choose " + units(edge.item, edge.qty) + " for " + edge.parent.item.name + "." +
-          (other ? " Greyed entries are in the tag but don’t match this recipe." : ""),
+        title: tag ? hints.tagName(tag) : "Ingredient Choices",
+        hint: hint + (other ? " Greyed entries are in the tag but don’t match this recipe." : ""),
         entries, key: itemKey, prompt: "Filter by name or ID",
-        row: item => itemButton(item, item === edge.item, allowed.has(item), () => actions.swap(edge, item))
+        row: item => itemButton(item, item === edge.item && allowed.has(item), allowed.has(item), () => use(item))
       });
     }
     function items() {
@@ -293,40 +336,84 @@ const RecipeChoices = (() => {
       });
     }
 
+    function ingredient(input, process) {
+      const {slot, n} = input;
+      const part = el("span", "process-part");
+      const active = process.product.method === process.method;
+      const edge = active && process.node.inputs.find(e => e.input === input);
+      const select = tag => alternatives(edge || {input}, tag, process);
+      for (const tag of slot.tags) {
+        if (part.childNodes.length) part.append(slot.all ? " & " : " / ");
+        part.append(hints.tagButton(tag, slot, () => select(tag)));
+      }
+      if (outsideTags(slot)) {
+        if (slot.tags.length) part.append(" / ");
+        const first = slot.options[0];
+        if (slot.options.length > 1) part.append(hints.swapButton(slot, () => select(null)));
+        else part.append(icon(first), first.name);
+      } else if (!slot.tags.length) part.append("Unknown Input");
+      if (n > 1n || slot.options[0].fluid) part.append(el("b", "process-amount", amount(slot.options[0], n)));
+      if (input.keep) part.append(el("small", "process-keep", "Reusable"));
+      return part;
+    }
     function methods(node, product, top) {
       const item = product.item;
       const entries = item.methods.map(m => {
-        const parts = m.recipe.inputs.map(input => {
-          const slot = input.slot;
-          const text = slot.tags.length ? slot.tags.map(t => "#" + t.id).join(slot.all ? " & " : " / ")
+        const parts = m.recipe.inputs.map(({slot, n, keep}) => {
+          const names = slot.tags.length ? slot.tags.map(t => "#" + t.id).join(slot.all ? " & " : " / ")
             : slot.options.slice(0, 2).map(i => i.name).join(" / ") + (slot.options.length > 2 ? "…" : "");
-          return text + (input.n > 1n ? " " + amount(slot.options[0], input.n) : "");
+          return names + (n > 1n || slot.options[0].fluid ? " " + amount(slot.options[0], n) : "") +
+            (keep ? " reusable" : "");
         });
-        return {m, heading: methodName(m), details: parts.join(" · "), name: m.recipe.id};
+        return {m, heading: methodName(m), details: parts.join(", "), name: m.recipe.id};
       });
-      if (!top) entries.unshift({m: null, heading: "Use Stock", details: "Count this as an item you already have.", name: ""});
+      if (!top) entries.unshift({m: null, heading: "Use Stock", details: "Supply this item from your inventory.", name: ""});
       picker({
-        title: item.name, hint: "Choose a method to update the whole chain.", prompt: "Filter methods or ingredients",
-        entries, key: entry => entry.heading + " " + entry.details + " " + entry.name,
+        title: item.name + " · Processes", hint: "Choose a process or open a tag to see its ingredients.",
+        prompt: "Filter processes or ingredients",
+        entries, key: entry => {
+          const names = entry.m?.recipe.inputs.flatMap(i => i.slot.tags.length ? [] : i.slot.options.map(itemKey)) || [];
+          return [entry.heading, entry.details, entry.name, ...names].join(" ");
+        },
         row: ({m, heading, details, name}) => {
           const active = (product.method || null) === m;
-          const button = btn("choice-option", "", choose(() => actions.make(node, item, m)),
-            el("span", "pick-text", el("strong", "", heading), el("span", "", details), el("small", "", name)),
-            el("span", "pick-mark", active ? "✓" : "›"));
-          button.dataset.method = m?.recipe.id || "stock";
+          const head = el("span", "process-name", el("strong", "", m?.recipe.station || heading));
+          if (m) head.append(el("b", "process-yield", amount(item, m.n)));
+          if (m?.chance < 1) head.append(el("span", "process-chance", percent(m.chance) + " chance"));
+          const button = btn("choice-option process-pick", heading + ", " + details,
+            choose(() => actions.make(node, product, m)), head, el("span", "pick-mark", active ? "✓" : "›"));
+          button.dataset.method = name || "stock";
           if (active) button.setAttribute("aria-current", "true");
-          return button;
+          const row = el("div", "process-row", button);
+          const parts = el("div", "process-ingredients");
+          if (m) {
+            for (const input of m.recipe.inputs) parts.append(ingredient(input, {node, product, method: m}));
+            const similar = entries.filter(e => e.heading === heading && e.details === details).length > 1;
+            if (similar) parts.append(el("small", "process-id", name));
+            hints.describe(button, () => [el("strong", "", heading), el("span", "hint-note", name)], 560);
+          } else parts.append(details);
+          row.append(parts);
+          return row;
         }
       });
+    }
+    function processButton(node, product, top, cls = "", text = "Processes") {
+      const item = product.item;
+      const current = product.method ? ", current process " + product.method.recipe.station : ", supplied from stock";
+      const label = "Choose Process for " + item.name + current + ", " + fmt(item.methods.length) +
+        (item.methods.length === 1 ? " process" : " processes");
+      const button = btn("method-open " + cls, label, () => methods(node, product, top),
+        el("span", "", text), el("span", "method-count", fmt(item.methods.length), " ▾"));
+      button.setAttribute("aria-haspopup", "dialog");
+      button.dataset.product = item.id;
+      return button;
     }
     function group(edge, tag) {
       const allowed = edge.input.slot.options;
       const members = tag ? tag.members : allowed;
-      const title = tag ? "#" + tag.id : "All Ingredients";
-      const head = btn("tag-open", "", () => alternatives(edge, tag), el("strong", "", title),
-        el("span", "", fmt(members.length) + " ›"));
+      const head = tag ? hints.tagButton(tag, edge.input.slot, () => alternatives(edge, tag)) :
+        btn("tag-open", "", () => alternatives(edge), "All Ingredients", el("span", "tag-size", fmt(members.length)));
       head.setAttribute("aria-haspopup", "dialog");
-      if (tag) head.dataset.tag = tag.id;
       const options = el("div", "swap-examples");
       const valid = tag ? new Set(members) : null;
       const examples = allowed.filter(i => !i.missing && i !== edge.item && (!valid || valid.has(i)));
@@ -359,7 +446,7 @@ const RecipeChoices = (() => {
           const caption = "For " + edge.parent.item.name + " " + amount(edge.item, edge.qty);
           parts.push(el("div", "swap-caption", caption + (slot.all ? " · Match all tags" : "")));
           for (const tag of slot.tags) parts.push(group(edge, tag));
-          if (!slot.tags.length || slot.options.some(i => !i.missing && !slot.tags.some(t => t.members.includes(i)))) {
+          if (!slot.tags.length || outsideTags(slot)) {
             parts.push(group(edge, null));
           }
         }
@@ -367,8 +454,8 @@ const RecipeChoices = (() => {
         const text = method ? methodName(method) + " · " + runs(node.runs) : status(node, graph.choices);
         const foot = el("div", "preview-method", el("span", "", text));
         const top = node === graph.top;
-        if (p.item.methods.length > (top ? 1 : 0)) {
-          foot.append(btn("method-open", "", () => methods(node, p, top), "Methods ›"));
+        if (!node.cycle && p.item.methods.length > (top ? 1 : 0)) {
+          foot.append(processButton(node, p, top));
         }
         if (method?.recipe.grid) foot.append(link(method.recipe.grid, "Grid ↗"));
         parts.push(foot);
@@ -381,10 +468,11 @@ const RecipeChoices = (() => {
       if (node.cycle) parts.push(el("small", "", "This route loops back. Supply this amount before starting."));
       return parts;
     }
-    return {bind, items, methods, close, alternatives, restore: focusBack, dismiss() {
-      if (dialog.open) dialog.close();
+    return {bind, items, processButton, tagButton: hints.tagButton, close, alternatives, restore: focusBack, dismiss() {
+      hints.hide();
+      closePicker();
       close();
     }};
   }
-  return {attach, el, btn, link, icon, amount, units, percent, fmt, label, runs, canSwap, status};
+  return {attach, el, btn, link, icon, amount, units, percent, fmt, label, runs, canSwap, outsideTags, status};
 })();
