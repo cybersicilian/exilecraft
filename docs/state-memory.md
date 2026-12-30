@@ -1977,6 +1977,63 @@ Private evidence for #3709 is in `work/keydemand/evidence.zip`. The
 patch requires both existing trials to realize savings. Leaving the
 patch out restores the measured control when both trials are on.
 
+### Mutable Variant Lists
+
+The private #3709 patch changes only the initial ArrayList allocation in
+NeoForge 21.1.267's MultiVariant deserializer. Give a single model one
+slot and arrays of 1–256 entries their declared size. Leave larger and
+empty arrays on the original path to bound allocation before validation.
+Each list remains independently mutable. An append can trigger earlier
+growth and an explicit capacity request can invalidate an iterator sooner.
+There is no new draw or model selection code.
+
+The .8 Light Every Compat cache supplied 10,633 variant definitions.
+Skip 725 multipart or other inputs out of 11,358 files. Each of
+583,593 lists contained exactly one variant. On this Java 21 runtime
+each backing array shrank from 56 to 24 bytes. Every row below measures
+the arrays directly, including alignment. Rows are alternative windows.
+
+| Definitions Held | Lists | Array Storage Saved |
+|---|---:|---:|
+| First 100 after a seeded shuffle | 5,385 | 0.16 MiB |
+| 100 with the most keys | 107,648 | 3.29 MiB |
+| Entire generated catalog | 583,593 | 17.81 MiB |
+
+ModernFix [caches up to 100 definitions](everycomp-models.md#measure-residency-before-implementing-a-switch)
+across packs. The largest window bounds this catalog's contribution
+through that cache alone. Other references can survive eviction.
+The seed samples files uniformly, without player access frequencies.
+Already baked quads, model textures and graphics allocations are unchanged.
+
+Eight isolated JVMs used a fixed 520 MiB heap and a single active processor.
+Each configuration ran twice, reversing control and trial order, with
+furniture sharing off and on. Each process warmed on 300 files, ran three
+collections per hold and sampled Mac physical footprint five times. The
+largest window follows the full hold, so its process footprint includes
+pages touched earlier.
+
+With the full catalog held, mean heap use fell by 17.74 MiB with furniture
+sharing off and 17.83 MiB with it on. Mac process memory rose by 0.06 and
+2.26 MiB respectively. Mean parsing CPU fell by 163 ms with sharing off
+and rose by 119 ms with it on. These small samples establish neither a
+process saving nor a speedup. The fixed heap can keep freed pages resident.
+
+The offline Mixin service applied the ModernFix 5.28.0 parent resolver
+and the published .8 furniture hook in both arms. The digest of every key, list
+order, model location, weight, UV lock and rotation matrix matched.
+The same four malformed inputs failed and the same 4,096 seeded weighted
+draws selected the same children (1,007 and 3,089) with stub child models.
+Append, remove, replace, wet and dry independence, the 256-entry boundary
+and 64 option and version cases passed. The actual game loader, other
+weighted renderer hooks and reload timing remain untested.
+
+Keep this trial private. The replay is in the #3709 handoff under
+`work/modellists/evidence.zip` with its patch, source pins, measurements
+and verifier. For another check use the existing [residency probe](everycomp-models.md#measure-residency-before-implementing-a-switch)
+first. A small parser allocation saving alone does not justify a new
+client hook. Check physical memory, reload, first view and frame times
+under the same route before considering either profile.
+
 ## Deferred property maps
 
 FerriteCore 7.0.3 assigns each multi-state holder a shared property table, a row
