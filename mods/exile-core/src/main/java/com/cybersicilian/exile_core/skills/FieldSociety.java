@@ -51,6 +51,7 @@ public final class FieldSociety {
         default boolean guard(Mob entity) { return false; }
         default boolean isFence(ServerPlayer player, Mob person) { return false; }
         default boolean hasFence(ServerLevel level, BlockPos wall) { return false; }
+        default HoardStock.Quote bulk(ServerPlayer p, Mob customer, HoardStock.Quote agreed) { return null; }
         default boolean road(ServerPlayer p) { return false; }
         default boolean guild(ServerPlayer p,BlockPos station) { return false; }
         default Optional<BlockPos> nearestTown(ServerPlayer p, Mob speaker) { return Optional.empty(); }

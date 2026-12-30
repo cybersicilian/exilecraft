@@ -185,8 +185,9 @@ public final class FieldMarks extends SavedData {
                 c -> c.edit() && c.hand(".*candle") && c.at(".*glass.*"), c -> place(c,"window",1,12000));
         add("husbandry.bait_hive", "honeycomb and empty hive", "Bait an empty hive with honeycomb for the local spring.",
                 c -> c.edit() && c.h.is(Items.HONEYCOMB) && c.l.getBlockEntity(c.b) instanceof net.minecraft.world.level.block.entity.BeehiveBlockEntity hive && hive.isEmpty(), c -> place(c,"hive",1,4800000));
-        add("hydrology.puddle_clay", "clay", "Line a water channel bank.",
-                c -> c.edit() && c.h.is(Items.CLAY_BALL) && FieldCraft.byWater(c) && c.s.is(BlockTags.DIRT), c -> { if(!c.l.setBlockAndUpdate(c.b,Blocks.CLAY.defaultBlockState())) return false; c.h.shrink(1); return true; });
+        add("hydrology.puddle_clay", "a clay ball and a bank beside a dug ditch",
+                "Pack one side of the ditch. Water still runs along it and seeps through the open banks.",
+                c -> Hydrology.line(c, false), c -> Hydrology.line(c, true));
         add("licking.lick_and_stick", "paper", "Stick a note to a wall.",
                 c -> c.edit() && c.h.is(Items.PAPER), c -> place(c,"paper",1,240000));
         add("masonry.scribe_a_line", "chisel or flint", "Score a line. Mine its center with a pick to split the matching stone on either side.",

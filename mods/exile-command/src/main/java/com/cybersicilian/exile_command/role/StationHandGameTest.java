@@ -199,6 +199,51 @@ public final class StationHandGameTest {
         h.succeed();
     }
 
+    @GameTest(template = "field", batch = "perk_verbs")
+    public static void aTransferPreservesPaidAndUnpaidShifts(GameTestHelper h) {
+        kiln(h);
+        var level = h.getLevel();
+        var worker = worker(h);
+        var town = town(h, worker, "Shift Yard");
+        var boss = MockPlayers.join(h, "Manager");
+        var rival = MockPlayers.join(h, "Visitor");
+        try {
+            var person = town.settlement.person(worker.getUUID()).orElseThrow();
+            var from = h.absolutePos(HATCH);
+            var second = new BlockPos(7, 2, 3);
+            h.setBlock(second, PotteryRegistry.KILN_HATCH.get());
+            var to = h.absolutePos(second);
+            var crews = com.cybersicilian.exile_core.api.CrewAccess.get();
+            var id = worker.getUUID();
+            var employer = Characters.id(boss);
+            long day = Payroll.today(level);
+            Roles.assign(worker, from, employer);
+            var owing = new Wages.Account(day - 2, day - 1, 1);
+            person.employment.account = owing;
+            h.assertTrue(!crews.assign(boss, to, id), "transfer offered before earning the perk");
+            ExileXp.of(boss).progress().restorePerk("middle_management.restructuring");
+            ExileXp.of(rival).progress().restorePerk("middle_management.restructuring");
+            h.assertTrue(!crews.assign(rival, to, id) && !crews.assign(boss, from, id)
+                    && crews.hands(boss, to).stream().anyMatch(row -> row.id().equals(id) && !row.on()),
+                    "same station, other employer or missing move");
+            h.assertTrue(crews.assign(boss, to, id) && person.employment.account.equals(owing)
+                    && person.employment.employer.equals(employer) && Roles.station(worker).orElseThrow().equals(to)
+                    && Payroll.station(level, worker).orElseThrow().equals(to), "transfer forgot arrears or split the station");
+            person.employment.account = owing.settle(day, true).account();
+            long treasury = town.settlement.market.treasury();
+            h.assertTrue(crews.assign(boss, from, id) && Payroll.payday(level, worker) == Payroll.Pay.PAID
+                    && town.settlement.market.treasury() == treasury
+                    && SettlementData.loadPerson(SettlementData.savePerson(person)).employment.account.paidOn(day),
+                    "transfer repeated or forgot the paid shift");
+        } finally {
+            Roles.unassign(worker);
+            SettlementData.get(level.getServer()).forget(town.settlement.id);
+            MockPlayers.leave(rival);
+            MockPlayers.leave(boss);
+        }
+        h.succeed();
+    }
+
     /** A day's wage paid from the in crate trains the employer's Middle Management, once that day (#1008). */
     @GameTest(template = "field")
     public static void aPaidWageTrainsTheEmployersMiddleManagement(GameTestHelper h) {

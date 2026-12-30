@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.mixin;
 
 import com.cybersicilian.exile_core.purse.Purse;
 import com.cybersicilian.exile_core.skills.ExileSkills;
+import com.cybersicilian.exile_core.skills.HoardPerks;
 import com.cybersicilian.exile_core.skills.OddJobsWaveNinePerks;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.SimpleContainer;
@@ -25,6 +26,17 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  */
 @Mixin(AbstractContainerMenu.class)
 abstract class QuickMovePurseMixin {
+    // Surround the complete operation, including both early returns below.
+    @Inject(method = "clicked", at = @At("HEAD"))
+    private void exile$beforeHoard(int slot, int button, ClickType type, Player player, CallbackInfo ci) {
+        if (player instanceof ServerPlayer p) HoardPerks.before(p, (AbstractContainerMenu)(Object)this);
+    }
+
+    @Inject(method = "clicked", at = @At("RETURN"))
+    private void exile$afterHoard(int slot, int button, ClickType type, Player player, CallbackInfo ci) {
+        if (player instanceof ServerPlayer p) HoardPerks.after(p, (AbstractContainerMenu)(Object)this);
+    }
+
     @Inject(method = "doClick", at = @At("HEAD"), cancellable = true)
     private void exile$beadsToPurse(int slotId, int button, ClickType type, Player player, CallbackInfo ci) {
         if (type != ClickType.QUICK_MOVE) return;
