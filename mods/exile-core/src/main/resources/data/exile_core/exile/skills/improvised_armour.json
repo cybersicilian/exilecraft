@@ -48,8 +48,8 @@
           "name": "Pot Lid",
           "text": "hold a pot lid up as a buckler",
           "level": 5,
-          "needs": "a lid or bowl",
-          "how": "Crouch holding a pot lid or bowl."
+          "needs": "a lid or empty bowl",
+          "how": "Crouch with a lid or empty bowl. Meet a frontal melee blow in the first half second to knock the attacker back."
         },
         {
           "id": "straw_stuffing",
@@ -97,7 +97,7 @@
           "text": "a blow dented into junk armour charges your next strike",
           "level": 90,
           "needs": "junk armour",
-          "how": "Works by itself: taking a blow in junk armour stores the dent and your next melee hit bangs it back out."
+          "how": "Wear junk armour to take a hit, then land a melee blow while still wearing it. A miss or a fully blocked blow saves the charge."
         }
       ]
     }

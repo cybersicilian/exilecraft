@@ -272,6 +272,13 @@ public final class OddJobsWaveThreePerks {
      * your next melee strike (Dented) and can shake loose useful salvage from the worn junk (Spare Parts).
      */
     private static void onDamagePost(LivingDamageEvent.Post e) {
+        if (e.getNewDamage() > 0 && e.getSource().getEntity() instanceof ServerPlayer striker
+                && charged(striker,e.getSource())) {
+            striker.getPersistentData().remove(DENT_CHARGE);
+            striker.level().playSound(null,striker.blockPosition(),SoundEvents.ANVIL_LAND,SoundSource.PLAYERS,0.55F,1.35F);
+            striker.serverLevel().sendParticles(ParticleTypes.CRIT,e.getEntity().getX(),e.getEntity().getEyeY(),
+                    e.getEntity().getZ(),8,0.3,0.3,0.3,0.15);
+        }
         if (!(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p) || e.getNewDamage() <= 0
                 || !NicheActs.wears(p, NicheActs.JUNK)) return;
         if (!(e.getSource().getEntity() instanceof LivingEntity attacker) || attacker == p) return;
@@ -292,17 +299,16 @@ public final class OddJobsWaveThreePerks {
         }
     }
 
+    private static boolean charged(ServerPlayer p, net.minecraft.world.damagesource.DamageSource source) {
+        return source.getDirectEntity()==p && source.is(net.minecraft.world.damagesource.DamageTypes.PLAYER_ATTACK)
+                && NicheActs.real(p) && p.getPersistentData().getFloat(DENT_CHARGE)>0
+                && NicheActs.wears(p,NicheActs.JUNK) && ExileSkills.has(p,DENTED);
+    }
+
     /** Dented: your next melee strike while wearing junk armour discharges the stored dent into the target. */
     private static void onIncoming(LivingIncomingDamageEvent e) {
-        if (e.isCanceled() || !(e.getSource().getEntity() instanceof ServerPlayer p) || e.getSource().getDirectEntity() != p
-                || !NicheActs.real(p) || !NicheActs.wears(p, NicheActs.JUNK) || !ExileSkills.has(p, DENTED)) return;
-        float dent = p.getPersistentData().getFloat(DENT_CHARGE);
-        if (dent <= 0F) return;
-        p.getPersistentData().remove(DENT_CHARGE);
-        e.setAmount(e.getAmount() + dent);
-        p.level().playSound(null, p.blockPosition(), SoundEvents.ANVIL_LAND, SoundSource.PLAYERS, 0.55F, 1.35F);
-        p.serverLevel().sendParticles(ParticleTypes.CRIT, e.getEntity().getX(), e.getEntity().getEyeY(),
-                e.getEntity().getZ(), 8, 0.3, 0.3, 0.3, 0.15);
+        if (!e.isCanceled() && e.getAmount()>0 && e.getSource().getEntity() instanceof ServerPlayer p && charged(p,e.getSource()))
+            e.setAmount(e.getAmount()+p.getPersistentData().getFloat(DENT_CHARGE));
     }
 
     static float dentDamage(float incoming) {

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:firework_rocket",
+    {
+      "id": "cgs:rocket",
+      "required": false
+    },
+    {
+      "id": "cgs:rocket_small",
+      "required": false
+    }
+  ]
+}

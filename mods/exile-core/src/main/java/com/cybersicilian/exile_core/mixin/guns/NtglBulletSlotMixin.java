@@ -25,7 +25,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 abstract class NtglBulletSlotMixin {
     @Inject(method = "findPlayerAmmo", at = @At("HEAD"), cancellable = true, require = 0)
     private static void exile$bulletSlotFirst(Player player, AmmoHolder holder, CallbackInfoReturnable<IAmmoContext> ci) {
-        ItemStack round = AmmoSlots.find(player, Ammo.Kind.BULLETS, s -> InventoryUtil.isAmmo(s, holder));
+        ItemStack round = AmmoSlots.projectile(player, Ammo.Kind.BULLETS, s -> InventoryUtil.isAmmo(s, holder));
         if (!round.isEmpty()) ci.setReturnValue(new AmmoContext(round, player.getInventory()));
     }
 }

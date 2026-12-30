@@ -43,6 +43,7 @@ public final class FieldSociety {
     public interface Town {
         String story(ServerPlayer p,Mob person,String topic);
         default boolean guest(ServerPlayer host, Mob resident, int regard) { return false; }
+        default boolean worker(ServerPlayer manager, Mob resident, boolean apply) { return false; }
         boolean favour(ServerPlayer p,Mob m,int amount);
         default void encourage(ServerPlayer bard, Mob listener) {}
         boolean deal(ServerPlayer p,Mob m,String kind);

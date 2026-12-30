@@ -37,6 +37,39 @@ public final class ManagementGameTest {
     }
 
     @GameTest(template = "empty", batch = "perk_verbs")
+    public static void encouragementWaitsForAWorkerAndAnInjury(GameTestHelper h) {
+        var job=TownShopGameTest.shop(h,"herder");
+        var worker=job.entity();
+        var p=com.cybersicilian.exile_core.api.MockPlayers.join(h,"shift_lead");
+        try {
+            com.cybersicilian.exile_core.api.MockPlayers.trained(p,worker.blockPosition(),
+                    com.cybersicilian.exile.rules.Skill.require("middle_management"),99,
+                    "middle_management.team_building","middle_management.casual_friday");
+            var person=job.person();
+            person.needs.work=45;
+            person.profession=null;
+            com.cybersicilian.exile_core.skills.OddJobsWaveEightPerks.encourage(p,worker);
+            h.assertTrue(person.needs.work==45,"unassigned resident");
+            person.profession="herder";
+            worker.setHealth(worker.getMaxHealth());
+            com.cybersicilian.exile_core.skills.OddJobsWaveEightPerks.encourage(p,worker);
+            var healing=net.minecraft.world.effect.MobEffects.REGENERATION;
+            h.assertTrue(person.needs.work==55 && !worker.hasEffect(healing),"work improved without spending the heal");
+            worker.setHealth(worker.getMaxHealth()-2);
+            com.cybersicilian.exile_core.skills.OddJobsWaveEightPerks.encourage(p,worker);
+            h.assertTrue(person.needs.work==55 && worker.hasEffect(healing),"injured worker receives the weekly heal");
+            worker.removeEffect(healing);
+            com.cybersicilian.exile_core.skills.OddJobsWaveEightPerks.encourage(p,worker);
+            h.assertTrue(!worker.hasEffect(healing),"no repeat in one week");
+        } finally {
+            com.cybersicilian.exile_core.api.MockPlayers.leave(p);
+            worker.discard();
+            SettlementData.get(h.getLevel().getServer()).forget(job.town().settlement.id);
+        }
+        h.succeed();
+    }
+
+    @GameTest(template="empty",batch="perk_verbs")
     public static void aRallyLiftsWorkersOnceWithoutFillingTheirStomachs(GameTestHelper h) {
         var at = h.absolutePos(new BlockPos(2, 1, 2));
         var p = MockPlayers.join(h, "Speaker");

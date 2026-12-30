@@ -2404,7 +2404,7 @@
  },
  "improvised_armour.dented": {
   "needs": "junk armour",
-  "how": "Works by itself: taking a blow in junk armour stores the dent and your next melee hit bangs it back out."
+  "how": "Wear junk armour to take a hit, then land a melee blow while still wearing it. A miss or a fully blocked blow saves the charge."
  },
  "improvised_armour.full_bucket": {
   "needs": "a water bucket worn on your head",
@@ -2420,23 +2420,23 @@
  },
  "improvised_weapons.broken_bottle": {
   "needs": "a glass bottle",
-  "how": "Smash a glass bottle on a foe and it becomes a dagger that lasts a few hits."
+  "how": "Land a melee hit on a foe with an empty glass bottle. The dagger lasts four landed melee hits."
  },
  "improvised_weapons.haymaker": {
   "needs": "a tool",
   "how": "Land a charged tool blow on a foe to knock away one held stack. A shielded or missed blow leaves it in hand."
  },
  "improvised_weapons.pan_block": {
-  "needs": "a pan or pot",
-  "how": "Sneak with a pan or pot in either hand and face the incoming blow."
+  "needs": "a pan, pot, skillet or empty bowl",
+  "how": "Crouch with a pan, pot, skillet or empty bowl in either hand. Face the blow to block it."
  },
  "improvised_weapons.table_flip": {
   "needs": "a table",
   "how": "Sneak and use an empty hand on a table or wooden slab. Arrows crossing the raised tabletop stop for five seconds."
  },
  "improvised_weapons.tavern_legend": {
-  "needs": "a tavern",
-  "how": "Brawl in a tavern; townsfolk cheer and each hit heals you."
+  "needs": "a tavern and an adult patron",
+  "how": "Fight a foe in a tavern where an adult patron can see both of you. Land a melee hit to heal and hear a cheer."
  },
  "industrialist.controlled_blast": {
   "needs": "",
@@ -2860,7 +2860,7 @@
  },
  "middle_management.casual_friday": {
   "needs": "",
-  "how": "Once per player per week, sneak-use a villager with your main hand. The villager gains Regeneration I for 20 seconds."
+  "how": "Crouch and use an injured villager or town worker to give Regeneration I for 20 seconds. Once per character each week."
  },
  "middle_management.hostile_takeover": {
   "needs": "a station employee in a town you belong to",
@@ -2876,7 +2876,7 @@
  },
  "middle_management.team_building": {
   "needs": "a villager",
-  "how": "Sneak-use a villager with your main hand. The villager gains Haste I for 20 seconds."
+  "how": "Crouch and use a villager or a town worker. They get Haste I for 20 seconds. Town workers also gain 10 work satisfaction."
  },
  "mining.assayer": {
   "needs": "",
@@ -4215,7 +4215,7 @@
  },
  "tailoring.quivers": {
   "needs": "",
-  "how": "Arrows and crossbow rockets share a row. Bullets, gun rockets and cells use the other. Quivers and Pouches together open three slots in each row."
+  "how": "Carry an extra stack each of arrows, rockets and bullets. With Pouches, each row holds three stacks."
  },
  "tailoring.resonant_weave": {
   "needs": "Resonium dust, string and cloth gear",
@@ -6333,8 +6333,8 @@
   "how": "Alt + Use · Invite a sprinting friend for ten seconds. Keep both hands empty. Group Hug and Open Arms share a minute of recovery."
  },
  "improvised_armour.pot_lid": {
-  "needs": "a lid or bowl",
-  "how": "Crouch holding a pot lid or bowl."
+  "needs": "a lid or empty bowl",
+  "how": "Crouch with a lid or empty bowl. Meet a frontal melee blow in the first half second to knock the attacker back."
  },
  "improvised_armour.straw_stuffing": {
   "needs": "straw",
@@ -6342,11 +6342,11 @@
  },
  "improvised_weapons.chair_leg": {
   "needs": "a wooden chair",
-  "how": "Alt + Use · Break the chair into a club."
+  "how": "Alt + Use · Break a held chair into a club with extra knockback."
  },
  "improvised_weapons.fling_a_drink": {
-  "needs": "a bottle and a foe",
-  "how": "Alt + Use · Splash your drink in its face."
+  "needs": "a potion or honey bottle and a foe",
+  "how": "Alt + Use · Splash a visible foe to break its pursuit for three seconds. Keep the bottle."
  },
  "insomnia.night_owl": {
   "needs": "",

@@ -252,9 +252,6 @@ final class FieldMovement {
             e.setCanceled(true);
             return;
         }
-        if(has(p,"improvised_armour.pot_lid") && p.isShiftKeyDown() && (is(p.getOffhandItem(),".*lid|bowl") || is(p.getMainHandItem(),".*lid|bowl"))
-                && e.getSource().getSourcePosition()!=null && p.getLookAngle().dot(e.getSource().getSourcePosition().subtract(p.position()))>0)
-            e.setAmount(e.getAmount()*.4f);
         if(e.getSource().getDirectEntity() instanceof ServerPlayer other && Fellows.sameParty(p,other)
                 && (has(p,"coaching.spar") || has(other,"coaching.spar"))
                 && Coaching.practiceWeapon(p) && Coaching.practiceWeapon(other)) {
@@ -274,6 +271,7 @@ final class FieldMovement {
     }
     private static void tick(ServerPlayer p) {
         var d=state(p);
+        Makeshift.raise(p);
         if (p.onGround() && d.contains("dashed")) d.remove("dashed");
         if(active(p,"tuckRise") && d.contains("tuckLanding")) {
             var goal=BlockPos.of(d.getLong("tuckLanding")).getBottomCenter();

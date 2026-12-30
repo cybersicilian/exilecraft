@@ -190,6 +190,10 @@ final class TownActions implements FieldSociety.Town {
         SettlementData.get(bard.server).setDirty();
     }
 
+    @Override public boolean worker(ServerPlayer manager,Mob mob,boolean apply) {
+        return mob instanceof TownspersonEntity body && ManagementTalk.encourage(manager,body,apply);
+    }
+
     /** Visitors may have travelled beyond the town boundary. Count goodwill with the resident's own town. */
     @Override public boolean guest(ServerPlayer host, Mob mob, int regard) {
         if (!(mob instanceof TownspersonEntity guest) || !(mob.level() instanceof ServerLevel level)

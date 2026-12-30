@@ -147,7 +147,7 @@ public final class NtglChamber {
         if (turns<=0 || !settings.getBoolean(GunsmithingPerks.CLOCKWORK_KEY)
                 || !ExileSkills.has(p,GunsmithingPerks.CLOCKWORK_FEED) || !room(d)) return;
         var ammo = WeaponStateHelper.getCurrentAmmo(d);
-        var reserve = AmmoSlots.find(p,Ammo.Kind.BULLETS,s -> single(ammo,s));
+        var reserve = AmmoSlots.projectile(p,Ammo.Kind.BULLETS,s -> single(ammo,s));
         if (reserve.isEmpty())
             reserve = p.getInventory().items.stream().filter(s -> single(ammo,s)).findFirst().orElse(ItemStack.EMPTY);
         if (reserve.isEmpty()) return;

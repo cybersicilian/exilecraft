@@ -5485,6 +5485,8 @@
   "fluid_type.exile_core.butterbeer": "Butterbeer",
   "fluid_type.exile_core.mojito": "Mojito",
   "fluid_type.exile_core.margarita": "Margarita",
+  "curios.identifier.rockets": "Rockets",
+  "curios.modifiers.rockets": "When in a rocket slot",
   "curios.identifier.ammo": "Ammo",
   "curios.modifiers.ammo": "When in ammo slot:",
   "exile_core.guide.bug_bible.37.title": "Jar Critters (7)",

@@ -66,6 +66,12 @@ public final class AmmoSlots {
         return store == null ? 0 : Math.min(stack.getMaxStackSize(), store.limit(player, kind, index, stack));
     }
 
+    /** Preserve existing row priority before consulting dedicated rocket storage. */
+    public static ItemStack projectile(Player player, Ammo.Kind kind, Predicate<ItemStack> accepts) {
+        var first=find(player,kind,accepts);
+        return first.isEmpty() && kind!=Ammo.Kind.ROCKETS ? find(player,Ammo.Kind.ROCKETS,accepts) : first;
+    }
+
     /** The first slot stack of the kind that {@code accepts} takes, or empty. */
     public static ItemStack find(Player player, Ammo.Kind kind, Predicate<ItemStack> accepts) {
         for (ItemStack s : stacks(player, kind)) if (!s.isEmpty() && accepts.test(s)) return s;
@@ -136,7 +142,7 @@ public final class AmmoSlots {
             ItemStack weapon = event.getProjectileWeaponItemStack();
             if (!(weapon.getItem() instanceof ProjectileWeaponItem launcher)) return;
             // The slots are a deliberate pick like a hand, so they take what a hand may hold (a crossbow's rockets too).
-            ItemStack ammo = find(p, Ammo.Kind.ARROWS,
+            ItemStack ammo = projectile(p, Ammo.Kind.ARROWS,
                     launcher.getSupportedHeldProjectiles(weapon).or(launcher.getAllSupportedProjectiles(weapon)));
             if (!ammo.isEmpty()) event.setProjectileItemStack(ammo);
         }

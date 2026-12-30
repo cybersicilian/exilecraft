@@ -69,6 +69,14 @@ final class AmmoSlotChecks {
             helper.fail("Both growth perks gave " + AmmoSlots.stacks(p, ARROWS).size() + " ammo slots, expected 3");
             return;
         }
+        var rockets=Ammo.Kind.ROCKETS;
+        helper.assertTrue(AmmoSlots.stacks(p,rockets).size()==3,"both perks also expand the rocket row");
+        handler(p,rockets).getStacks().setStackInSlot(0,new ItemStack(Items.FIREWORK_ROCKET,3));
+        helper.assertTrue(p.getProjectile(new ItemStack(Items.CROSSBOW)).is(Items.FIREWORK_ROCKET),
+                "a crossbow can use the dedicated row");
+        helper.assertTrue(!p.getProjectile(new ItemStack(Items.BOW)).is(Items.FIREWORK_ROCKET),
+                "a bow still rejects rockets");
+        handler(p,rockets).getStacks().setStackInSlot(0,ItemStack.EMPTY);
         resize(p, 9);
         if (AmmoSlots.stacks(p, ARROWS).size() != Ammo.MAX) {
             helper.fail("Asking for 9 gave " + AmmoSlots.stacks(p, ARROWS).size() + " ammo slots, expected the cap " + Ammo.MAX);

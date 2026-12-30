@@ -146,14 +146,10 @@ public final class FieldCraft {
                 c -> c.block && c.off("unfired_.*|clay_ball") && StreamStones.sample(c)!=null, StreamStones::streak);
         add("gemcutting.pan_for_chips", "twelve gravel, an off-hand bowl and flowing water", "Aim at the bank next to flowing water. Wash twelve gravel in your bowl for one shard. Smelt the shard for rough citrine.",
                 StreamStones::canPan, StreamStones::pan);
-        add("improvised_weapons.chair_leg", "a wooden chair", "Break the chair into a club.",
-                c -> c.hand(".*chair"), c -> c.make(named(Items.WOODEN_SWORD,"Chair leg")));
-        add("improvised_weapons.fling_a_drink", "a bottle and a foe", "Splash your drink in its face.",
-                c -> c.h.is(Items.POTION) && c.mob!=null && !c.town(), c -> {
-            fx(c.mob,MobEffects.BLINDNESS,60); c.mob.setTarget(null); c.mob.clearFire();
-            Cue.motes(c.l,c.mob.getEyePosition(),ParticleTypes.SPLASH,15,.2);
-            return c.make(new ItemStack(Items.GLASS_BOTTLE));
-        });
+        add("improvised_weapons.chair_leg", "a wooden chair", "Break a held chair into a club with extra knockback.",
+                c -> Makeshift.chair(c.h), c -> c.make(Makeshift.club()));
+        add("improvised_weapons.fling_a_drink", "a potion or honey bottle and a foe", "Splash a visible foe to break its pursuit for three seconds. Keep the bottle.",
+                Makeshift::canSplash, Makeshift::splash);
         add("licking.salt_lick", "stone", "Taste the rock for salt.",
                 c -> c.block && c.s.isSolid(), c -> c.say(name(c.s).contains("salt")?"Salty":"Plain"));
         add("pottery.wedge_the_clay", "three clay balls on a board", "Knead a flowerpot blank. Join two wedged blanks to fire immediately.",

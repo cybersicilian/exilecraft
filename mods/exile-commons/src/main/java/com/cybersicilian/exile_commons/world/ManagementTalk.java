@@ -19,7 +19,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 
 /** A speech to the workers within earshot, or a reference from your employee for a day's work away from home. */
-final class ManagementTalk {
+public final class ManagementTalk {
     private static final String PEP_RALLY = "middle_management.pep_rally";
     private static final String TAKEOVER = "middle_management.hostile_takeover";
     private static final String LAST = "exile_worker_rally_day";
@@ -65,6 +65,18 @@ final class ManagementTalk {
                 && !body.isBaby() && !person.isChild(who.town().settlement.day)
                 && (person.employed() || person.profession != null || person.isSpecialist()
                 || HiredHands.serving(body.getServer(), person.id));
+    }
+
+    public static boolean encourage(ServerPlayer player,TownspersonEntity body,boolean apply) {
+        if (player.level()!=body.level() || body.getTarget()!=null) return false;
+        var who=TownTopics.speaker(player.serverLevel(),body).orElse(null);
+        if (who==null || !worker(body,who)) return false;
+        if (apply) {
+            var needs=who.person().needs;
+            needs.work=Math.min(100,needs.work+10);
+            SettlementData.get(player.getServer()).setDirty();
+        }
+        return true;
     }
 
     static int rally(ServerPlayer player, boolean apply) {

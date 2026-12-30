@@ -49,15 +49,15 @@
           "text": "break a chair for a club",
           "level": 5,
           "needs": "a wooden chair",
-          "how": "Alt + Use · Break the chair into a club."
+          "how": "Alt + Use · Break a held chair into a club with extra knockback."
         },
         {
           "id": "fling_a_drink",
           "name": "Fling a Drink",
           "text": "throw your drink in a foe's face",
           "level": 10,
-          "needs": "a bottle and a foe",
-          "how": "Alt + Use · Splash your drink in its face."
+          "needs": "a potion or honey bottle and a foe",
+          "how": "Alt + Use · Splash a visible foe to break its pursuit for three seconds. Keep the bottle."
         },
         {
           "id": "broken_bottle",
@@ -65,15 +65,15 @@
           "text": "smash a glass bottle on a foe and it becomes a dagger that lasts a few hits",
           "level": 15,
           "needs": "a glass bottle",
-          "how": "Smash a glass bottle on a foe and it becomes a dagger that lasts a few hits."
+          "how": "Land a melee hit on a foe with an empty glass bottle. The dagger lasts four landed melee hits."
         },
         {
           "id": "pan_block",
           "name": "Pan Block",
           "text": "raise a pan or pot as a shield",
           "level": 25,
-          "needs": "a pan or pot",
-          "how": "Sneak with a pan or pot in either hand and face the incoming blow."
+          "needs": "a pan, pot, skillet or empty bowl",
+          "how": "Crouch with a pan, pot, skillet or empty bowl in either hand. Face the blow to block it."
         },
         {
           "id": "table_flip",
@@ -96,8 +96,8 @@
           "name": "Tavern Legend",
           "text": "in a tavern brawl townsfolk cheer, and each hit you land heals you",
           "level": 90,
-          "needs": "a tavern",
-          "how": "Brawl in a tavern; townsfolk cheer and each hit heals you."
+          "needs": "a tavern and an adult patron",
+          "how": "Fight a foe in a tavern where an adult patron can see both of you. Land a melee hit to heal and hear a cheer."
         }
       ]
     }
