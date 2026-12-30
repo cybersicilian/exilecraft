@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 17:58 MST, by codex-mcp-client: Starfall Wiki #3798 published 163 skill graphs and shorter player pages at 957d92e8ff and 7f95a612d0. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 18:04 MST, by codex-mcp-client: #3709 recorded .8 entity cube deferral. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -128,7 +128,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Pair nearby, Ledger, trade, quotes, panels and company_houses v2 per interaction-lag receipt. Check Monster Lore, party hitbox counts, tell_refresh with mixed permissions, outfit changes and Bestiary tracking on paired Core. Run PartyMobsGameTest and compare matched frame and tick times. Test gas, pack swaps, builds, trophies, owned chests and affiliations alongside prior #3801 checks.
 
-**2026-12-29 · #3709** · [Loader scans](docs/state-memory.md#class-lists-during-mod-discovery), model, state and Mixin trials off.
+**2026-12-29 · #3709** · [Entity cubes](docs/state-memory.md#entity-model-cubes), loader scans, state and Mixin trials off.
 
 [Map, feats, traits, favicons, towns, storage, party trade and diary checks](docs/handoff/earlier-checks-2026-12-29-trade.md)
 
@@ -517,6 +517,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 18:04 MST** · codex-mcp-client · `h-d4e643` — #3709 recorded .8 entity cube deferral. **Next:** After #3750 check unopened lists, transformed geometry, frame tails and footprint in both profiles.
 - **2026-12-29 17:58 MST** · codex-mcp-client · `h-b4ae89` — Starfall Wiki #3798 published 163 skill graphs and shorter player pages at 957d92e8ff and 7f95a612d0. **Next:** Wiki work complete.
 - **2026-12-29 17:52 MST** · codex-mcp-client · `h-c09fd9` — Three Scales of Play landed after the .9 cut at f92998549f and fd4118ed21. **Next:** Paired build after .9 with Command protocol 11 and matching rules and provider. **Issues:** opened #3828, #3833.
 - **2026-12-29 17:44 MST** · codex-mcp-client · `h-db39f5` — #3709 isolated FML patch saved 34–37 MiB live heap with Twilight Forest open. **Next:** Check loader packaging, consumers and frames after #3750.

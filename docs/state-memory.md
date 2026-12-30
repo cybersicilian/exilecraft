@@ -2118,6 +2118,82 @@ maps before interpreting it as a process saving. Keep the candidate in
 saved worlds, resource reload, class loading, memory and frame-time tails
 in both profiles after #3750.
 
+## Entity Model Cubes
+
+Keep the private #3709 experiment out of both profiles. In the replay,
+deferring cubes saved up to 25.1 MiB of heap before use. All the savings
+disappeared when every model was accessed. First access can land on a frame
+that also pays for textures, visibility and other models.
+
+The survey checked 189,512 classes in 435 published .8 client jars and 282
+embedded archives plus the platform separately. Among the 418 top-level
+jars on active Light paths it found 17,188 calls to CubeListBuilder.addBox.
+The fixture recovered 15,395 of those calls in 10,055 part builders from
+1,186 methods. Goety accounted for 2,972 boxes and Monster Expansion for
+2,029. These are code locations. The number of layers created or actually
+used in a world is unknown.
+
+Sodium 0.8.13 stores a ModelCuboid alongside the original polygons. Its
+fallback still reads the polygons. Fusion inside Create Submarine directly
+reads and replaces the polygon array. Leaving it empty until the first
+vanilla draw would break that contract. Instead, the prototype keeps the
+part tree and poses eager, then bakes each eligible list of cubes on its
+first content read. Size and emptiness checks need no geometry. It accepts
+only immutable definition lists with the builder's original default face
+set by identity. Caller-supplied sets remain eager. The bounded version
+limits how many cubes can be deferred in each LayerDefinition.bakeRoot
+call, even if the layer contains many parts.
+
+### Measuring First Access
+
+The fixture makes one flat layer per method with constant texture width
+and height. It replays literal box chains with their offsets, dimensions,
+mirror settings, growth and UV origins. It uses synthetic poses, unique
+child names and one instance per chain. It retains all source layers.
+It does not execute mod control flow or reproduce animation, conditional
+registration, nested transforms, repeated replacement or GeckoLib models.
+
+Each row compares two separate trial JVMs with their paired controls.
+Java 21, G1, C1, one processor, a 100 to 384 MiB heap and string
+deduplication were fixed. The weave uses NeoForge 21.1.267, ModernFix
+5.28.0 cube deduplication, Sodium's cube patch and Moonlight 3.8.5 part
+dimensions. Other part mixins and GPU rendering were outside this test.
+After the contract checks these runs had no catalog warmup. Positive
+values are mean reductions in retained heap following forced collections
+in the fixture. The first sample visits every tenth method starting with
+the first, 119 layers. The next visits the rest.
+
+| Deferred per layer | Boxes delayed | Before use MiB | After sample MiB | After all MiB | First read p99 ms | Worst read ms |
+|---|---:|---:|---:|---:|---:|---:|
+| All eligible | 15,395 | 25.09 | 21.76 | −0.28 | 0.348–0.353 | 3.161 |
+| Up to 64 | 14,149 | 22.83 | 19.91 | −0.32 | 0.152–0.168 | 2.174 |
+| Up to 32 | 12,756 | 20.64 | 18.05 | −0.34 | 0.101–0.110 | 2.331 |
+
+The times measure thread CPU for iterating a layer and reading bounds.
+Eager controls reached 0.024–0.035 ms at p99 and 0.151 ms at worst.
+After three full warmups the 32-cube limit peaked at 0.122 ms, but
+retained 0.27 MiB extra after full use. Its median pass over all layers
+after repeated reads took 0.955–1.111 ms against 1.012–1.017 ms eager.
+Reading just the first layer during setup still left a 2.461 ms outlier
+with that limit. Several layers can still add work to the same frame.
+
+All 30 isolated processes, including a Serial GC cross-check without
+Moonlight, matched the same digest of cube identity relationships,
+bounds, polygon order, normals, positions, UVs and Sodium data for
+12,674 distinct cubes. Checks covered shared ModernFix cubes with
+independent poses, concurrent first reads, immutable contents and custom
+face sets. A concrete list type change, mutable mesh extensions, cache
+insertion order, reloads and early reads from other mods remain risks.
+
+The local evidence is in work/entitycube/evidence.zip. Run
+`python3 -B review.py` in a fresh extraction for the recorded comparisons.
+See REPLAY for the inputs and isolated commands. Neither FPS nor process
+memory follows from these heap and CPU numbers. After #3750, first count
+which lists survive unused in both profiles. Only consider a patch if
+many remain unopened through play and rejoin. Compare first encounters,
+crowds, resource reloads, transformed models, shader and fallback draws,
+physical footprint and frame-time tails under #3709 before changing defaults.
+
 ## Baked face layout
 
 The optional `faceBytes` setting reduces the shallow size of a standard
