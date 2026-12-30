@@ -75,7 +75,9 @@ export const financeStyle=`
  #filings.notices .mobileNews{display:none}
  #contracts .contract{grid-template-columns:1fr 1fr 1fr;gap:10px;padding:12px 10px}
  #contracts .headings{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0}
- #contracts .contract span:first-child{grid-column:span 2}
+ #contracts .contract>span:first-child{grid-column:span 2}
+ #contracts .contract>span:last-child{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+ #contracts .contract>span:last-child small{margin:0;flex:1 1 140px}
  #contracts i{display:block;color:var(--dim);font-size:12px;font-style:normal}
  #filters [name=book]{grid-column:1/-1}
  #filings .mobileNews{display:block}
@@ -120,8 +122,13 @@ export const financeStyle=`
 }
 @media(max-width:800px){
  #filters:has([name=expiry]:not([hidden])){grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
- #filters [name=expiry]{grid-row:4;grid-column:1}
- #filters [name=deal]{grid-row:4;grid-column:2/-1}
+ #filters:has([name=book]:not([hidden])){grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
+ #filters:has([name=book]:not([hidden])) [name=market]{grid-column:1;grid-row:2}
+ #filters [name=book]{grid-column:2/-1;grid-row:2}
+ #filters:has([name=book]:not([hidden])) select{font-size:13px;padding-inline:7px 17px}
+ #filters:has([name=book]:not([hidden]))>*{min-height:44px}
+ #filters [name=expiry]{grid-row:3;grid-column:1}
+ #filters [name=deal]{grid-row:3;grid-column:2/-1}
  #chains .chainTitle{padding-inline:10px}
  #chains .pair{padding-inline:10px}
 }

@@ -201,7 +201,7 @@ public final class TradingDesk {
             long issued=(prefix.equals("p")?4:10)-owners.getOrDefault(f.key(),0L);
             List<Tick> ticks=b.history.chart(b,asset);
             Firm parent=CorporateControl.parent(b,f);
-            String name=f.id==1?BANK:(f.association==null?f.kind.name():f.association.title)+" #"+f.id;
+            String name=f.id==1?BANK:(f.association==null?f.kind.title:f.association.title)+" #"+f.id;
             if(parent!=null && !f.failed) name+=" · Board #"+parent.id;
             stocks.add(new Stock(asset,name,f.kind,issued,owners.getOrDefault(who,0L),
                     b.get(who,asset),f.paid,f.earnings(),account==0 && b.manages(principal,f.id),f.failed,

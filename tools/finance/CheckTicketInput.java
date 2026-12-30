@@ -26,6 +26,17 @@ public final class CheckTicketInput {
             forms.addAll(create(s,"c2"));
             for(boolean buy:List.of(true,false)) forms.add(order(s,s.stocks().getFirst(),buy));
         }
+        assert com.cybersicilian.exile_core.purse.BeadText.readable(DeskMoney.amount(-1_020_304))
+            .equals("−1 diamond bead 2 sapphire beads 3 topaz beads 4 garnet beads");
+        for(var form:forms) for(var field:form.fields()) if(field.numeric()) {
+            boolean count=Set.of("Units","Shares","Days","Buyer Desk #").contains(field.label());
+            assert count!=field.tender():field;
+            if(field.max()>=101) {
+                var entry=type(field,"101");
+                assert entry.prompt().contains(DeskMoney.amount(101))==field.tender();
+                assert field.value(101).equals("101");
+            }
+        }
         int changed=0;
         for(Form form:forms) {
             var values=form.fields().stream().mapToInt(Field::initial).toArray();
@@ -58,7 +69,7 @@ public final class CheckTicketInput {
         assert !issues.choices().contains("p1");
         var picker=new TicketInput(issues,0);
         assert picker.choice(person,issues.choices().indexOf("c1")).contains("The Eternal Hoard");
-        assert picker.choice(person,issues.choices().indexOf("p2")).contains("BANK #2 · Preferred");
+        assert picker.choice(person,issues.choices().indexOf("p2")).contains("Garnet Trust #2 · Preferred");
         assert book.save().equals(before);
         System.out.println("PASS every numeric ticket limit, correction, zero and overflow refusal, named securities and no automatic signature");
         for(int height:List.of(228,248,312)) for(int y:List.of(24,25,96,100,101)) {

@@ -3,6 +3,8 @@ package com.cybersicilian.exile_commons.client;
 import com.cybersicilian.exile_commons.finance.*;
 import java.util.*;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.Font;
+import com.cybersicilian.exile_core.purse.BeadText;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
@@ -16,8 +18,46 @@ abstract class TradingPanel extends Screen {
     TradingPanel(Component title) { super(title); }
     int page,firstRow;
     private int pages=1,visibleRows;
-    record Row(String text,String action,Runnable run,Runnable sell) {
-        Row(String text,String action,Runnable run) { this(text,action,run,null); }
+    record Row(DeskIcon icon,String text,String action,Runnable run,Runnable sell,String description) {
+        Row(DeskIcon icon,String text,String action,Runnable run,Runnable sell) {
+            this(icon,text,action,run,sell,text);
+        }
+        Row(DeskIcon icon,String text,String action,Runnable run) { this(icon,text,action,run,null); }
+        Row(String text,String action,Runnable run,Runnable sell) { this(null,text,action,run,sell); }
+        Row(String text,String action,Runnable run) { this(null,text,action,run,null); }
+    }
+    static String money(long n) {
+        return DeskMoney.amount(n);
+    }
+
+    /** Preserve the native button, controller focus, pressed state, hint
+     * and full narration. The image shares the hit area with the label. */
+    private static final class Pictured extends Button {
+        final DeskIcon icon;
+        final String face;
+        Pictured(DeskIcon icon,int x,int y,int width,String face,String hint,Runnable action) {
+            super(x,y,width,18,Component.literal(face),b->action.run(),
+                n->Component.literal(BeadText.readable(hint)));
+            this.face=face;
+            this.icon=icon;
+        }
+        @Override public void renderString(GuiGraphics g,Font font,int ink) {
+            int span=font.width(face)+19;
+            int x=getX()+(getWidth()-span)/2;
+            icon.paint(g,x,getY()+1);
+            g.drawString(font,face,x+19,getY()+5,ink,true);
+        }
+    }
+    Button pictured(DeskIcon icon,int x,int y,int width,String label,String hint,Runnable action) {
+        if(width<42) return button(x,y,width,label,hint,action);
+        var btn=new Pictured(icon,left+x,top+y,width,clip(label,width-23),hint,action);
+        btn.setTooltip(Tooltip.create(Component.literal(hint)));
+        btn.active=!waiting;
+        buttons.add(addRenderableWidget(btn));
+        return btn;
+    }
+    void mark(DeskIcon icon,int x,int y) {
+        paint.add(()->icon.paint(canvas,left+x,top+y));
     }
     boolean waiting;
     int left,top,w,h;
@@ -68,7 +108,7 @@ abstract class TradingPanel extends Screen {
     Button button(int x,int y,int width,String label,String hint,Runnable action) {
         String face=clip(label,width-6);
         var btn=Button.builder(Component.literal(face),b->action.run()).bounds(left+x,top+y,width,18)
-            .createNarration(n->Component.literal(hint)).build();
+            .createNarration(n->Component.literal(BeadText.readable(hint))).build();
         btn.setTooltip(Tooltip.create(Component.literal(hint)));
         btn.active=!waiting;
         buttons.add(addRenderableWidget(btn));
@@ -114,13 +154,15 @@ abstract class TradingPanel extends Screen {
             Row row=rows.get(i+page*size);
             int rowY=y+13+20*i;
             if(i%2==0) shade(rowY);
+            int inset=row.icon()==null?0:19;
+            if(row.icon()!=null) mark(row.icon(),2,rowY+1);
             if(row.run()==null) {
-                line(3,rowY+5,w-6,row.text(),INK);
+                line(3+inset,rowY+5,w-6-inset,row.text(),INK);
                 continue;
             }
             boolean pair=row.sell()!=null;
-            line(3,rowY+5,w-(pair?99:78),row.text(),INK);
-            button(w-(pair?94:73),rowY,pair?46:73,row.action(),row.action()+" · "+row.text(),row.run());
+            line(3+inset,rowY+5,w-(pair?99:78)-inset,row.text(),INK);
+            button(w-(pair?94:73),rowY,pair?46:73,row.action(),row.action()+" · "+row.description(),row.run());
             if(pair) button(w-46,rowY,46,"Sell","Sell · "+row.text(),row.sell());
         }
         endRows();

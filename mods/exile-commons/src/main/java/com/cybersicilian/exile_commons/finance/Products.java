@@ -8,11 +8,18 @@ import static com.cybersicilian.exile_commons.finance.Contracts.Kind;
 /** One exhaustive list for drafting and explaining products. No client-supplied owner. */
 public final class Products {
     private Products() {}
-    public record Field(String label,List<String> choices,int initial,int max,List<String> captions) {
+    public record Field(String label,List<String> choices,int initial,int max,List<String> captions,boolean tender) {
+        public Field(String label,List<String> choices,int initial,int max,List<String> captions) {
+            this(label,choices,initial,max,captions,false);
+        }
         public Field(String label,List<String> choices,int initial,int max) {
             this(label,choices,initial,max,choices);
         }
-        public String caption(int n) { return numeric()?n<=0?"Set Limit":value(n):captions.get(n); }
+        public String caption(int n) {
+            if(!numeric()) return captions.get(n);
+            if(n<=0) return "Set Limit";
+            return tender?DeskMoney.amount(n):value(n);
+        }
         public boolean numeric() { return max>0; }
         public String value(int n) { return numeric()?String.valueOf(n):choices.get(n); }
     }
@@ -30,6 +37,8 @@ public final class Products {
     }
     static Field amount(String label,int value,int max) { return new Field(label,List.of(),value,max); }
     static Field amount(String label,int value) { return amount(label,value,1_000_000); }
+    static Field funds(String label,int value) { return funds(label,value,1_000_000); }
+    static Field funds(String label,int value,int max) { return new Field(label,List.of(),value,max,List.of(),true); }
     static Field select(String label,List<?> list) {
         return new Field(label,list.stream().map(Object::toString).toList(),0,0);
     }
@@ -100,8 +109,8 @@ public final class Products {
         }
         boolean debt=k.debt();
         fields.add(amount("Units",1,k==Kind.WRIT || k==Kind.CALAMITY?1:1_000_000));
-        fields.add(amount(debt?"Principal Each":k==Kind.CALAMITY?"Claim Cap":k==Kind.WRIT?"Bounty":"Strike / Face Each",k==Kind.WRIT?12:k==Kind.CALAMITY?8:2));
-        fields.add(amount(debt?"Total Interest":k==Kind.WRIT?"Signing Fee":"Total Premium",1));
+        fields.add(funds(debt?"Principal Each":k==Kind.CALAMITY?"Claim Cap":k==Kind.WRIT?"Bounty":"Strike / Face Each",k==Kind.WRIT?12:k==Kind.CALAMITY?8:2));
+        fields.add(funds(debt?"Total Interest":k==Kind.WRIT?"Signing Fee":"Total Premium",1));
         fields.add(k==Kind.CALAMITY?select("Days",List.of("7")):amount("Days",7,120));
         if(k==Kind.MORTGAGE || k==Kind.LOAN) fields.add(select("Repayment",List.of("Maturity","Daily")));
         return new Form(privateOffer?"Private Forward":label(k),risk(k),privateOffer?"forward":
@@ -142,21 +151,49 @@ public final class Products {
         var last=i.tape().isEmpty()?null:i.tape().getLast();
         String how=venue==0?"Best":"Desk #"+venue;
         String side=buy?"ask":"bid";
-        String label=own?"Own "+side+" at "+best.price()+". Avoid crossing your order.":
+        String label=own?"Own "+side+" at "+DeskMoney.amount(best.price())+". Avoid crossing your order.":
             best==null?"No "+side+" shown. Set a limit.":
-            how+" "+side+" "+best.price()+" × "+best.size()+".";
-        if(last!=null) label+=" Last "+last.price()+" on d"+last.day()+(s!=null && s.day()-last.day()>2?" (stale).":".");
+            how+" "+side+" "+DeskMoney.amount(best.price())+" × "+best.size()+".";
+        if(last!=null) label+=" Last "+DeskMoney.amount(last.price())+" on d"+last.day()+(s!=null && s.day()-last.day()>2?" (stale).":".");
         return form((buy?"Buy ":"Sell ")+i.asset(),label+" Unfilled lots lock "+(buy?"beads.":"shares. Seller pays fees."),
-            (buy?"buy ":"sell ")+i.asset(),amount("Shares",1),amount("Limit Each",price));
+            (buy?"buy ":"sell ")+i.asset(),amount("Shares",1),funds("Limit Each",price));
     }
-    public static String guide(Statement s,Stock i,Form form,int[] values) {
-        if(values.length!=3 || !form.fields().getLast().label().equals("Desk")) return form.hint();
-        var desk=form.fields().getLast().value(values[2]);
-        return order(s,i,form.verb().startsWith("buy "),desk.equals("best")?0:Integer.parseInt(desk)).hint();
+    /** Ticket-local state. Changing a venue only replaces an automatic price.
+     * Applying even the same number by hand makes the limit the player's. */
+    public static final class Draft {
+        private final Statement statement;
+        private final Stock stock;
+        private final Form form;
+        private final boolean routed;
+        private final int[] values;
+        private boolean entered;
+        public Draft(Statement statement,Stock stock,Form form) {
+            this.statement=statement;
+            this.stock=stock;
+            this.form=form;
+            values=form.fields().stream().mapToInt(Field::initial).toArray();
+            routed=values.length==3 && (form.verb().equals("buy "+stock.asset()) || form.verb().equals("sell "+stock.asset()));
+        }
+        private Form quote() {
+            String desk=form.fields().get(2).value(values[2]);
+            return order(statement,stock,form.verb().startsWith("buy "),desk.equals("best")?0:Integer.parseInt(desk));
+        }
+        public String hint() { return routed?quote().hint():form.hint(); }
+        public int get(int index) { return values[index]; }
+        public int size() { return values.length; }
+        public String instruction() { return form.instruction(values); }
+        public void set(int index,int value) {
+            var f=form.fields().get(index);
+            if(f.numeric()?value<1 || value>f.max():value<0 || value>=f.choices().size()) throw new IllegalArgumentException();
+            values[index]=value;
+            if(!routed) return;
+            if(index==1) entered=true;
+            if(index==2 && !entered) values[1]=quote().fields().get(1).initial();
+        }
     }
     private static Field commodity(Statement s,boolean delivery,String chosen) {
         var goods=ContractMenu.commodities(s,delivery);
-        var captions=goods.stream().map(id->id+" · "+s.stores().getOrDefault(id,0L)+" held · @"+s.quotes().get(id)).toList();
+        var captions=goods.stream().map(id->id+" · "+s.stores().getOrDefault(id,0L)+" held · @"+DeskMoney.amount(s.quotes().get(id))).toList();
         return new Field("Commodity",goods,Math.max(0,goods.indexOf(chosen)),0,captions);
     }
     public static Form goods(Statement s,String verb,String chosen) {
@@ -180,10 +217,10 @@ public final class Products {
         if(view.ask()>0) return List.of(form("Withdraw Sale",view.terms(),"unlistground now"));
         if(!view.active()) return List.of();
         List<Form> forms=new ArrayList<>();
-        forms.add(form("List Ground Lease",view.terms(),"listground",amount("Sale Price",4)));
+        forms.add(form("List Ground Lease",view.terms(),"listground",funds("Sale Price",4)));
         int days=(int)Math.min(120,view.end()-s.day()-1);
         if(days>=1) forms.add(form("Mortgage Ground",view.terms()+" Default transfers the remaining lease.",
-            "offer mortgage "+view.asset()+" 1",amount("Principal",4),amount("Interest",1),
+            "offer mortgage "+view.asset()+" 1",funds("Principal",4),funds("Interest",1),
             amount("Days",Math.min(days,6),days),select("Repayment",days>=2?List.of("Maturity","Daily"):List.of("Maturity"))));
         return forms;
     }
@@ -193,38 +230,38 @@ public final class Products {
             return List.of(form("Withdraw Request",s.assignment().terms(),"unstaff now"));
         return s.roles()==null?List.of():s.roles().stream()
             .map(r->form("Hire "+r.title,r.terms+" Seven days. Cost includes wages.","staff "+r.name().toLowerCase(Locale.ROOT),
-                amount("Total Limit",10))).toList();
+                funds("Total Limit",10))).toList();
     }
     public static List<Form> create(Statement s,String asset) {
         if(s.readOnly()) return List.of();
         var out=new ArrayList<Form>();
         if(s.account()==0) {
-            out.add(form("Deposit","Move Ledger beads into this branch vault.","deposit",amount("Beads",1)));
-            out.add(form("Withdraw","Return free beads to this town Ledger.","withdraw",amount("Beads",1)));
-            out.add(form("Found Charter","Two founder shares plus one bead filing fee. Funds and indices issue tradable shares.",
+            out.add(form("Deposit","Move Ledger beads into this branch vault.","deposit",funds("Beads",1)));
+            out.add(form("Withdraw","Return free beads to this town Ledger.","withdraw",funds("Beads",1)));
+            out.add(form("Found Charter","Two shares + "+DeskMoney.amount(1)+" filing fee. The charter keeps the rest.",
                 "found",select("Charter",Arrays.stream(Trade.values()).filter(t->t!=Trade.HOARD).toList()),
-                amount("Price Each",2),select("Registrar #",s.registrars())));
-            out.add(form("Public Works","One loan up to this amount. Seven days at 5% rounded up. Current cap "+s.subscription(),
-                "subscribe",amount("Limit",10)));
+                funds("Price Each",2),select("Registrar #",s.registrars())));
+            out.add(form("Public Works","One loan up to this amount. Seven days at 5% rounded up. Current cap "+DeskMoney.amount(s.subscription()),
+                "subscribe",funds("Limit",10)));
             if(s.subscription()>0) out.add(form("Cancel Subscription","Withdraw the unfilled instruction.","unsubscribe now"));
-            if(s.hearing()) out.add(form("Salvage Hearing","One court bead. The family receives one sixth. Review both costs before filing.",
+            if(s.hearing()) out.add(form("Salvage Hearing","Court "+DeskMoney.amount(1)+" · Family receives one sixth. Review both costs before filing.",
                 "hearing",select("Writ",s.writs())));
             if(!s.writs().isEmpty()) out.add(form("File Expedition Proof","Report at the issuing branch.","file",select("Writ",s.writs())));
-            out.add(form("Town Relief","Permanent treasury gift.","relief",amount("Beads",1)));
+            out.add(form("Town Relief","Permanent treasury gift.","relief",funds("Beads",1)));
         } else {
             if(s.posting()!=null) out.add(form("Advertise Vacancy",s.posting().review(),"recruit now"));
             if(s.gap()!=null) out.add(form("Bridge Bond",s.gap().terms(),"bridge now"));
             out.addAll(staffing(s));
             if(s.stocks().stream().anyMatch(i->i.asset().equals("c"+s.account()) &&
                     (i.kind()==Trade.BANK || i.kind()==Trade.COOP))) {
-                out.add(form("Branch Lending","One observed public debt issue. Tied to an open trading link.","branch",amount("Maximum",5)));
+                out.add(form("Branch Lending","One observed public debt issue. Tied to an open trading link.","branch",funds("Maximum",5)));
                 out.add(form("Recall Mandate","Cancel unused lending authority.","recall now"));
             }
             if(s.stocks().stream().anyMatch(i->i.asset().equals("c"+s.account()) && RoomHire.eligible(i.kind()))) {
-                out.add(form("Hire Evening Crew","One profitable extra shift. Limit includes material, rent and wages. Seven days.","evening",amount("Cost Limit",10)));
+                out.add(form("Hire Evening Crew","One profitable extra shift. Limit includes material, rent and wages. Seven days.","evening",funds("Cost Limit",10)));
                 out.add(form("Cancel Evening Hire","Withdraw a pending request at no charge.","unhire now"));
             }
-            if(!s.counters().isEmpty()) out.add(form("Sponsor Counter","Pay six now for a seven-day commission.","sponsor",select("Counter",s.counters())));
+            if(!s.counters().isEmpty()) out.add(form("Sponsor Counter","Pay "+DeskMoney.amount(6)+" now for seven days of commissions.","sponsor",select("Counter",s.counters())));
         }
         out.addAll(ground(s));
         for(String v:List.of("stock","deliver")) out.add(goods(s,v,""));
@@ -241,7 +278,7 @@ public final class Products {
         if(s.account()==0) {
             if(!s.heirs().isEmpty()) out.add(form("Name Heir","Transfer assets and liabilities together on retirement.","will",select("Sleeper",s.heirs())));
             succession(s).ifPresent(out::add);
-            out.add(form("Publish Ore Rumour","Publication costs two. A false report risks a fine.","rumour",amount("Claimed Price",1)));
+            out.add(form("Publish Ore Rumour","Publication costs "+DeskMoney.amount(2)+". A false report risks a fine.","rumour",funds("Claimed Price",1)));
             var directors=s.stocks().stream().filter(i->i.director()&&i.asset().startsWith("c")&&!i.closed()).map(i->i.asset().substring(1)).toList();
             if(!directors.isEmpty()) {
                 Field issuer=select("Charter #",directors);
@@ -272,7 +309,7 @@ public final class Products {
             out.add(form("Borrow and Sell","Post margin and sell the full loan into a real bid. Buyback costs can rise.","short "+d.id()));
         if(d.directed() && !d.live()) {
             if(!d.writer() && d.counter()==0)
-                out.add(form("Counter",terms,"counter "+d.id(),amount("Price Each",(int)Math.min(1_000_000,d.strike())),amount("Fee",1)));
+                out.add(form("Counter",terms,"counter "+d.id(),funds("Price Each",(int)Math.min(1_000_000,d.strike())),funds("Fee",1)));
             if(!d.writer()) out.add(form("Refuse",terms,"refuse "+d.id()));
             if(d.writer() && d.counter()>0) {
                 out.add(form("Decline",terms,"decline "+d.id()));
@@ -281,7 +318,7 @@ public final class Products {
         }
         if(d.live() && d.writer() && (d.kind().equals("LOAN") || d.kind().equals("MORTGAGE"))) {
             long remaining=d.units()*d.strike()-d.prepaid();
-            if(remaining>1) out.add(form("Instalment",terms,"instalment "+d.id(),amount("Principal",1,(int)Math.min(1_000_000,remaining-1))));
+            if(remaining>1) out.add(form("Instalment",terms,"instalment "+d.id(),funds("Principal",1,(int)Math.min(1_000_000,remaining-1))));
             out.add(form("Repay",terms,"repay "+d.id()));
         }
         if(d.live() && d.holder()) {
@@ -293,7 +330,7 @@ public final class Products {
                         out.add(form("Buy to Cover","Use posted margin and free cash only against a full return.","cover "+d.id()));
                     long extra=d.kind().equals("FUTURE")?d.units()*d.strike()-d.collateral():1_000_000;
                     if(d.margin()==0 && extra>0)
-                        out.add(form("Add Margin",terms,"margin "+d.id(),amount("Beads",1,(int)Math.min(extra,1_000_000))));
+                        out.add(form("Add Margin",terms,"margin "+d.id(),funds("Beads",1,(int)Math.min(extra,1_000_000))));
                     if(!shortfall && d.kind().equals("SHORT") && d.margin()>0) out.add(form("Return",terms,"return "+d.id()));
                 }
                 case LOAN,MORTGAGE,SAVINGS,BOND,SOVEREIGN,CONVERTIBLE -> {
@@ -301,7 +338,7 @@ public final class Products {
                     if(!firm.choices().isEmpty()) out.add(form("Assign",terms,"assign "+d.id(),firm));
                     if(Set.of("BOND","SOVEREIGN","CONVERTIBLE").contains(d.kind())) {
                         if(d.ask()>0) out.add(form("Unlist",terms,"unlist "+d.id()));
-                        out.add(form("List",terms,"list "+d.id(),amount("Sale Price",1)));
+                        out.add(form("List",terms,"list "+d.id(),funds("Sale Price",1)));
                     }
                 }
                 default -> { }

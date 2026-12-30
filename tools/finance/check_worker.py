@@ -36,6 +36,9 @@ def check(path, filings, contracts, works, inspect=False, credit=None, circles=(
         session.headers["Connection"] = "close"
         session.verify = str(path/'cert.pem')
 
+        from desk_art import verify_served
+        verify_served(session, site)
+
         def put(items, *, snapshot=None):
             market = e if snapshot is None else snapshot
             return session.put(site+'/v1/world/snapshot', json=report | dict(economy=market | dict(finance=items)),
@@ -127,7 +130,9 @@ def check(path, filings, contracts, works, inspect=False, credit=None, circles=(
         assert '37.50% to maturity if paid' in html and 'investor' not in json.dumps(extra)
         for bad in [[8,0,3], [8,"private",1],[0,0,0]]:
             assert put([extra[0] | dict(terms=[['BOND','beads',1,10,1,8,True,*bad]])])==400
-        assert "1 principal paid · 3 due · Daily · Next 1 on day 6" in html
+        import re
+        assert "1 principal paid · 3 due · Daily · Next 1 on day 6" in re.sub("<[^>]+>", "", html)
+        assert 'aria-label="3 garnet beads"' in html and 'aria-label="1 garnet bead"' in html
         for bad in ([1,3],[1,True],[1,{}],[1,"owner"],[3,2],[False,1]):
             assert put([extra[-1] | dict(terms=[['LOAN','c2',1,3,1,8,True,*bad]])])==400
         for tail in [0,3,"private",True]:
@@ -137,6 +142,7 @@ def check(path, filings, contracts, works, inspect=False, credit=None, circles=(
         assert put([extra[-1] | dict(basket=[[1,2,0,"private"]])])==400
         print('PASS option chain, bond terms, commodity, index constituents and privacy', flush=True)
         if inspect:
+            show(site,"SIGNS")
             show(site,"CHAIN")
             assert put(rows)==204
             show(site,"DEFAULT")

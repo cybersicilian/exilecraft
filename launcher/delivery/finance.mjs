@@ -2,13 +2,8 @@ import {period, claimsTable, validLoss, validGround, groundReport, validShift, v
 // The public tape contains no principal, order ID, town key or user-written text.
 import {validSeries, validWeek, weekly, sessions, optionFields, optionChains, filterChains} from "./finance_history.mjs";
 export {financeStyle} from "./finance_style.mjs";
-const names={
-  HOARD:"The Eternal Hoard",VENTURE:"Widows’ Walk Salvage",SHOP:"The Receipted Rat",WORKSHOP:"Saw & Surviving Son",
-  FACTORY:"The Night Shift",TRADER:"Last Cart Out",BANK:"Garnet Trust",COOP:"Mutual Misfortune",
-  BROKER:"The Middle Goblin",INSURER:"Acts of Gods",FUND:"Dragon’s Rest Fund",INDEX:"The Common Basket",
-  EXCHANGE:"The Bid Pit",CORPORATION:"Several Limited Liabilities"
-};
-const affiliations={CROWN:"Royal Bank of Last Resort",FAMILY:"Family Bank",GUILD:"Craft Mutual",ORDER:"Order of the Last Garnet"};
+import {money,deskRates,deskHead,issueBadge,deskLinks} from "./desk_view.mjs";
+import {names,affiliations,seal} from "./desk_art.mjs";
 const nameOf=f=>f.charter?affiliations[f.charter]:names[f.kind];
 const news={
   WRIT:"Expedition accounts filed",LAPSED:"The officer missed the deadline. The fee survived.",
@@ -168,18 +163,18 @@ export function validFinance(e,{list,row,integer}){
 }
 const fmt=n=>n.toLocaleString("en-US"),label=s=>s[0].toUpperCase()+s.slice(1).toLowerCase();
 function resale(ask,paid,when,due){
-  const listing=ask?"Ask "+fmt(ask)+" · "+(100*(due-ask)/ask).toFixed(2)+"% to maturity if paid":"";
-  return [listing,paid?"Last transfer "+fmt(paid)+" · Day "+fmt(when):""].filter(Boolean).join(" · ");
+  const listing=ask?"Ask "+money(ask)+" · "+(100*(due-ask)/ask).toFixed(2)+"% to maturity if paid":"";
+  return [listing,paid?"Last transfer "+money(paid)+" · Day "+fmt(when):""].filter(Boolean).join(" · ");
 }
 function transfer(kind,ask,paid,when,due,fee,end,live){
   if(kind==="LOAN"||kind==="MORTGAGE"){
-    const summary=ask?fmt(ask)+" principal paid · "+fmt(due-ask)+" due":fmt(due)+" due";
+    const summary=ask?money(ask)+" principal paid · "+money(due-ask)+" due":money(due)+" due";
     if(paid===undefined)return summary+" at maturity";
     // Daily deeds carry cumulative principal and the opening date in the two extra columns.
     if(!live)return summary+" · Daily principal from signing";
     const next=paid+Math.ceil((ask+1)*(end-paid)/(due-fee));
     const amount=next===end?due-ask:Math.floor((due-fee)*(next-paid)/(end-paid))-ask;
-    return summary+" · Daily · Next "+fmt(amount)+" on day "+fmt(next);
+    return summary+" · Daily · Next "+money(amount)+" on day "+fmt(next);
   }
   return resale(ask,paid,when,due);
 }
@@ -189,14 +184,15 @@ function rider(face,premium){
 function terms([kind,asset,n,price,fee,end,live,ask,paid,when]){
   const debt=["BOND","SOVEREIGN","LOAN","MORTGAGE","SAVINGS","CONVERTIBLE"].includes(kind);
   const rate=debt?" · "+(100*fee/(n*price)).toFixed(1)+"% promised over term":"";
-  return `<li><b>${label(kind)}</b> · ${asset==="ground"?"Market Ground":asset==="hunt"?"Great Hunt":asset} × ${fmt(n)} @ ${fmt(price)} · ${debt?"interest":"fee"} ${fmt(fee)}${rate}${kind==="POLICY"?" · "+rider(n*price,fee):""} · due day ${end} · ${live?"Signed":"Offered"} ${transfer(kind,ask,paid,when,n*price+fee,fee,end,live)}</li>`;
+  return `<li><b>${seal(kind)}${label(kind)}</b> · ${asset==="ground"?"Market Ground":asset==="hunt"?"Great Hunt":asset} × ${fmt(n)} @ ${money(price)} · ${debt?"interest":"fee"} ${money(fee)}${rate}${kind==="POLICY"?" · "+rider(n*price,fee):""} · due day ${end} · ${live?"Signed":"Offered"} ${transfer(kind,ask,paid,when,n*price+fee,fee,end,live)}</li>`;
 }
 // Finance is nested in the market page, whose goods table owns its own sort controls.
 function schedule(title,head,rows){
   const cell=(item,role)=>`<span role="${role}">${typeof item==="number"?fmt(item):item}</span>`;
+  const format=head.map(key=>["Beads","Price","Close","Strike","Paid"].includes(key)?money:fmt);
   return `<div class="statement" role="table" aria-label="${title}" style="--measures:${head.length}">
-    <div role="row">${[title,...head].map(x=>cell(x,"columnheader")).join("")}</div>
-    ${rows.map(([name,...values])=>`<div role="row">${cell(name,"rowheader")}${values.map(x=>cell(x,"cell")).join("")}</div>`).join("")}
+    <div role="row">${[title,...head].map(x=>cell(x==="Beads"?'<img class="bead" width="16" height="16" src="/economy/garnet.png" alt=""> Beads':x,"columnheader")).join("")}</div>
+    ${rows.map(([name,...values])=>`<div role="row">${cell(name,"rowheader")}${values.map((x,i)=>cell(typeof x==="number"?format[i](x):x,"cell")).join("")}</div>`).join("")}
   </div>`;
 }
 const close=q=>q.daily?.[0]??q.tape[0];
@@ -222,13 +218,13 @@ function comparison(filings,markets,day){
         <span aria-hidden="true"></span> ${events.length} ${events.length===1?"Report":"Reports"}</button>`:"";
       return `<div role="rowgroup" data-balance="${rank}" data-market="${market}" data-earn="${earn}" data-income="${f.dividends}">
        <div role="row" class="project">
-       <span role="cell"><button type="button" data-open="${rank}">${nameOf(f)}${f.id===1?"":" №"+f.id} ↗</button>
+       <span role="cell"><button type="button" data-open="${rank}">${issueBadge(f)}${nameOf(f)}${f.id===1?"":" №"+f.id} ↗</button>
         <small>${market} · ${f.failed?"Closed":label(f.kind)}</small></span>
-       <span role="cell"><i>Net</i><b>${fmt(earn)}</b><small>${fmt(f.income)} revenue</small></span>
-       <span role="cell"><i>Market Cap</i>${cap==="—"?"—":fmt(cap)}
+       <span role="cell"><i>Net</i><b>${money(earn)}</b><small>${money(f.income)} revenue</small></span>
+       <span role="cell"><i>Market Cap</i>${cap==="—"?"—":money(cap)}
          <small>7d · ${week?.change??"—"}</small>${toggle}</span>
-       <span role="cell"><i>Dividends</i>${fmt(f.dividends)}</span>
-       <span role="cell"><i>Cash / Debt</i>${fmt(f.cash)} / ${fmt(f.debt)}</span>
+       <span role="cell"><i>Dividends</i>${money(f.dividends)}</span>
+       <span role="cell"><i>Cash / Debt</i>${money(f.cash)} / ${money(f.debt)}</span>
        </div>
        ${toggle?period(events,market,day,rank,fmt):""}
       </div>`;
@@ -249,20 +245,26 @@ function accounts(f,profit,day){
     ${schedule("Ownership",classes.length===1?["Common"]:["Common","Preferred"],holders)}
     </div>${f.meeting?`<p class="meeting"><b>Director Election</b> · ${f.meeting[0]} of ${f.common.issued} common votes cast<br>
       ${f.meeting[1]?"Retaining earnings":"Scheduled dividends from available surplus"}. “The minutes are public. The minutes before the meeting cost extra.”</p>`:""}
-    <small>Lifetime totals through day ${fmt(day)}. Market cap requires a trade in each outstanding class within two days. — means unavailable.</small>`;
+    <small>Through day ${fmt(day)} · Cap needs a trade in each issued class within two days.</small>`;
 }
 function tape(q,day,kind){
   const rows=q.tape.map(([d,p,n,i])=>[i?"Issue":"Resale",d,p,n]);
   if(!rows.length)return `<div><b>${kind}</b><small>${q.daily?"Earlier trades below":"No recorded trades"}</small></div>`;
   const volume=q.tape.reduce((sum,t)=>sum+t[2],0);
   const gap=q.tape[0][1]-q.tape.at(-1)[1];
-  const move=rows.length>1?` · <span aria-label="Price change">${gap>0?"↑ +":gap<0?"↓ ":"→ "}${fmt(gap)}</span>`:"";
+  const move=rows.length>1?` · <span aria-label="Price change">${gap>0?"↑ +":gap<0?"↓ ":"→ "}${money(gap)}</span>`:"";
   const stale=day-q.tape[0][0]>2?" · stale":"";
   return `<div>${schedule(kind,["Day","Price","Units"],rows)}
       <small>${fmt(volume)} shares in these trades${move}${stale}</small></div>`;
 }
+function assetLink(group,title,asset,market,quoted){
+  if(group!=="Commodities")return title;
+  if(!quoted)return seal(asset)+title;
+  return `<a href="?market=${encodeURIComponent(market)}&amp;good=${encodeURIComponent(asset)}">${seal(asset)}${title} ↗</a>`;
+}
 // Each entry is already public. Never derive a trader's identity or a price from an unfilled offer.
-function instruments(filings,markets){
+function instruments(filings,markets,rows){
+  const quotes=new Set(rows.map(r=>r.index+"/"+r.good));
   const batches=new Map();
   for(const f of filings)for(const t of f.terms){
     const [kind,asset,n,price,fee,end,live,ask,paid,when]=t;
@@ -282,17 +284,17 @@ function instruments(filings,markets){
       const rate=kind==="POLICY"?`<small>${rider(n*price,fee)}</small>`:kind==="WRIT"?(asset==="ore"?"<small>3 fresh ore · crew receives a quarter</small>":
         asset==="hunt"?"<small>Great Hunt · half for a lesser quarry or a lost final blow</small>":"<small>Restless dead · officer must return</small>"):kind==="CALAMITY"?(asset==="cargo"?"<small>Marine · cash invoices only</small>":"<small>Storm and fire cover · town stores</small>"):group==="Credit"?`<small>${(100*fee/(n*price)).toFixed(2)}% promised for term</small>`:"";
       const issuer=kind==="SOVEREIGN"?"Town Treasury":kind==="WRIT"&&f.id===1?"Town Treasury":nameOf(f)+(f.id===1?"":" №"+f.id);
-      const title=asset==="hunt"?"Great Hunt":asset==="ground"?"Market Ground":/^[cp][0-9]+$/.test(asset)?(asset[0]==="c"?"Common №":"Preferred №")+asset.slice(1):asset.replaceAll("_"," ");
+      const title=asset==="beads"?"Gem Beads":asset==="hunt"?"Great Hunt":asset==="ground"?"Market Ground":/^[cp][0-9]+$/.test(asset)?(asset[0]==="c"?"Common №":"Preferred №")+asset.slice(1):asset.replaceAll("_"," ");
       output.push(`<div role="row" class="contract" data-kind="${kind}" data-group="${group}" data-market="${market}">
-        <span role="cell"><b>${label(kind)}</b> · ${title}<small>${market} · ${kind==="WRIT"?"Patron":"Filing"} ${issuer}</small></span>
-        <span role="cell"><i>Expires </i>Day ${fmt(end)}</span>
+        <span role="cell"><b>${seal(kind)}${label(kind)}</b> · ${assetLink(group,title,asset,market,quotes.has(f.market+"/"+asset))}<small>${market} · ${kind==="WRIT"?"Patron":"Filing"} ${issuer}</small></span>
+        <span role="cell"><i>Expires </i>${seal("DATE")}Day ${fmt(end)}</span>
         <span role="cell"><i>Units </i>${fmt(n)}</span>
-        <span role="cell"><i>${group==="Options"?"Strike":kind==="WRIT"?"Bounty":"Price"} </i>${fmt(price)}</span>
-        <span role="cell"><i>${group==="Credit"?"Interest":"Fee"} </i>${fmt(fee)}${rate}</span>
+        <span role="cell"><i>${group==="Options"?"Strike":group==="Credit"?"Principal":kind==="WRIT"?"Bounty":"Price"} </i>${money(price)}</span>
+        <span role="cell"><i>${group==="Credit"?"Interest":group==="Options"?"Premium":"Fee"} </i>${money(fee)}${rate}</span>
         <span role="cell">${live?"◆ Signed":"◇ Offered"}<small>${transfer(kind,ask,paid,when,n*price+fee,fee,end,live)}</small></span></div>`);
     }
   }
-  return `<div id="contracts" role="table" aria-label="Contract terms in garnet beads" hidden>
+  return `<div id="contracts" role="table" aria-label="Contract terms in gem beads" hidden>
     <div role="row" class="contract headings">${["Instrument / Market","Expiry","Units","Price / Strike","Fee / Interest","Status"].map(h=>`<b role="columnheader">${h}</b>`).join("")}</div>
     ${output.join("")}</div>`;
 }
@@ -304,7 +306,7 @@ export function filingFilters(filings=[]){
     <option value="Funds">Funds and Indices</option><option value="Banks">Financial Institutions</option>
     <option value="Works">Public Works</option><option value="Claims">Risks and Claims</option><option value="News">Latest Notices</option></select>${optionFields(filings)}`;
 }
-function filterFilings(form,term){
+function filterFilings(form,term,amount){
   const group=form.elements.book.value,market=form.elements.market.value;
   const contracts=["All","Credit","Commodities","Options","Other"].includes(group);
   const section=document.querySelector("#filings"),news=group==="News";
@@ -358,10 +360,11 @@ function filterFilings(form,term){
   const none=section.querySelector("#noFilings");
   none.hidden=count>0;
   none.textContent=contracts?"No matching public contracts. Change the view or clear the filters.":none.dataset.message;
-  if(contracts)document.querySelector("#hint").textContent="Grouped by market, asset and expiry. Prices are per unit. Fees cover the whole deed. A filing may list a third party’s offer on its shares. Offered terms can expire unsigned.";
+  if(contracts)document.querySelector("#hint").textContent="Unit price · Whole-contract fee · Offers can expire unsigned.";
   if(compare){
-    document.querySelector("#hint").textContent="Selected filings · "+earnings.toLocaleString("en-US")+" net · "+
-      dividends.toLocaleString("en-US")+" paid. Caps exclude stale prices. 7d uses common closes exactly a week apart plus cash dividends before fees.";
+    const hint=document.querySelector("#hint");
+    hint.textContent="Net ";amount(hint,earnings);hint.append("· Paid ");amount(hint,dividends);
+    hint.append("· 7d includes common dividends before fees. Stale prices excluded from caps.");
   }
   if(expeditions){
     const companies=count-writs;
@@ -369,21 +372,22 @@ function filterFilings(form,term){
     section.querySelector(".ruling").hidden=!companies;
     section.querySelector(".totals").hidden=true;
     document.querySelector("#count").textContent=companies+(companies===1?" venture":" ventures")+" · "+writs+(writs===1?" writ":" writs");
-    document.querySelector("#hint").textContent="Latest local returns and unexpired writs. Only a signed crew can earn the bounty. Proof stays private until filed.";
+    document.querySelector("#hint").textContent="Only a signed crew can earn the bounty. Proof stays private until filed.";
     none.textContent="No matching expeditions or public writs in these markets.";
   }
   if(group==="Works"){
-    document.querySelector("#hint").textContent="Latest town borrowing for food, repairs, roads and tools. Quantities show what arrived after losses.";
+    document.querySelector("#hint").textContent="Town loans · Deliveries after losses.";
     none.textContent="No public works filed for these markets.";
     document.querySelector("#count").textContent=count+(count===1?" project":" projects");
   }
   if(group==="Claims"){
-    document.querySelector("#hint").textContent="Four recent reports per market. Stores cover pays one bead per unit. Marine cover pays cash invoices. Both stop at the signed cap.";
+    const hint=document.querySelector("#hint");
+    hint.textContent="Store cover · ";amount(hint,1);hint.append("per unit. Marine cover · cash invoices. Both capped.");
     none.textContent="No local reports for these markets.";
     document.querySelector("#count").textContent=count+(count===1?" report":" reports");
   }
   if(chains)filterChains(form,term,market);
-  if(news)document.querySelector("#hint").textContent="The latest filed event for each visible charter, newest first.";
+  if(news)document.querySelector("#hint").textContent="Latest event per charter · newest first";
   const list=section.querySelector(".charters");
   const details=Array.from(list.children).sort((a,b)=>news?Number(b.dataset.day)-Number(a.dataset.day)||a.dataset.rank-b.dataset.rank:a.dataset.rank-b.dataset.rank);
   if(list.firstElementChild!==details[0]||list.dataset.sorted!==String(news)){
@@ -411,8 +415,8 @@ function publicWorks(f,filings,market){
   const due=a.principal+a.interest;
   return `<p><b>${causes[a.need].title} · Day ${fmt(a.day)}</b><br>
     ${fmt(a.received/1000)} of ${a.units} ${a.good.replaceAll("_"," ")} reached the stores. ${trialResult(a,fmt)}
-    ${source} advanced ${fmt(a.principal)} beads. ${fmt(due)} due on day ${fmt(a.end)}.
-    ${a.status==="DEFAULT"?`Default · recovered ${fmt(a.repaid)}. “We are assured the mayor’s intentions were excellent.”`:
+    ${source} advanced ${money(a.principal)}. ${money(due)} due on day ${fmt(a.end)}.
+    ${a.status==="DEFAULT"?`Default · recovered ${money(a.repaid)}. “We are assured the mayor’s intentions were excellent.”`:
       a.status==="REPAID"?"Repaid in full.":"Repayment pending."}
     <a href="?view=routes&amp;market=${encodeURIComponent(market)}">Local Routes ↗</a></p>`;
 }
@@ -431,9 +435,9 @@ function worksTable(filings,markets){
           <small>${market}</small><a href="?view=routes&amp;market=${encodeURIComponent(market)}">Local Routes ↗</a></span>
         <span role="cell"><i>Delivered</i>${fmt(a.received/1000)} / ${fmt(a.units)}
           <small>${a.good.replaceAll("_"," ")}</small>${trialResult(a,fmt)}</span>
-        <span role="cell"><i>Lender</i>${lender}<small>${fmt(a.principal)} advanced</small></span>
-        <span role="cell"><i>Due</i>${fmt(a.principal+a.interest)} beads<small>Day ${fmt(a.end)}</small></span>
-        <span role="cell"><b>${result}</b><small>${fmt(a.repaid)} repaid</small></span>
+        <span role="cell"><i>Lender</i>${lender}<small>${money(a.principal)} advanced</small></span>
+        <span role="cell"><i>Due</i>${money(a.principal+a.interest)}<small>Day ${fmt(a.end)}</small></span>
+        <span role="cell"><b>${result}</b><small>${money(a.repaid)} repaid</small></span>
       </div>`;
     }).join("")}
   </div>`;
@@ -453,7 +457,7 @@ function fundReport(f,filings,day){
       else value+=units*last[1];
     }
   }
-  return `<p><b>Equity Basket · ${complete?fmt(value)+" beads":"Unpriced"}</b><br>
+  return `<p><b>Equity Basket · ${complete?money(value):"Unpriced"}</b><br>
     Latest trades up to two days old. Excludes cash and other claims.</p><ul>${labels.map(x=>`<li>${x}</li>`).join("")}</ul>`;
 }
 const loans=["BOND","SOVEREIGN","SAVINGS","CONVERTIBLE","LOAN","MORTGAGE"];
@@ -513,14 +517,14 @@ function voyage(a){
       ["After insurance",net+c.paid-c.premium]);
     return `<section class="huntReport" aria-label="${title} Return">
       <p><b>${title} · Day ${fmt(a.day)}</b><br>${outcomes[a.result]}
-      ${c?`<small>Day ${fmt(c.day)} · ${c.paid?"Claim paid":"Claim denied"} · Limit ${fmt(c.limit)} · Patron recovered ${fmt(c.bounty-a.award)}</small>`:""}</p>
+      ${c?`<small>Day ${fmt(c.day)} · ${c.paid?"Claim paid":"Claim denied"} · Limit ${money(c.limit)} · Patron recovered ${money(c.bounty-a.award)}</small>`:""}</p>
       ${schedule("Writ Settlement",["Beads"],rows)}
       <small>${hunt?"The reeve pays the hunter separately. ":""}${c?"Only this writ and its settled claim are shown.":"No linked insurance settlement reported."}</small>
     </section>`;
   }
   return `<p><b>Expedition Return · Day ${fmt(a.day)}</b><br>${outcomes[a.result]}<br>
-    Award ${fmt(a.award)} − ${shift?"crew bonus":"wages"} ${fmt(a.wages)} − restitution ${fmt(a.restitution)} − fee ${fmt(a.fee)}
-    ${court?"− court fee 1":""} = <b>${fmt(a.award-a.wages-a.restitution-a.fee-court)} ${shift?"before shift costs":"net"}</b></p>`;
+    Award ${money(a.award)} − ${shift?"crew bonus":"wages"} ${money(a.wages)} − restitution ${money(a.restitution)} − fee ${money(a.fee)}
+    ${court?"− court fee "+money(1):""} = <b>${money(a.award-a.wages-a.restitution-a.fee-court)} ${shift?"before shift costs":"net"}</b></p>`;
 }
 function depthTable(f){
   const book=(q,title)=>{
@@ -541,54 +545,53 @@ function board(f,filings){
 }
 function filing(f,day,market,rank,filings){
   const q=f.common,last=close(q),profit=f.income-f.wages-f.inputs-f.fees;
-  const work=deskWork(f,news[f.news],fmt);
+  const work=deskWork(f,deskHead(f,news[f.news]),fmt);
   return `<details data-market="${market}" data-sector="${f.kind}" data-rank="${rank}" data-day="${work.day}">
-   <summary><span><strong>${nameOf(f)}${f.id===1?"":" №"+f.id}</strong>${f.kind==="HOARD"?"<em>Formerly Lehman Brother's</em>":""}
+   <summary><span><strong>${issueBadge(f)}${nameOf(f)}${f.id===1?"":" №"+f.id}</strong>${f.kind==="HOARD"?"<em>Formerly Lehman Brother's</em>":""}
      <small>${label(f.kind)} · ${market}</small></span>
-    <span>${last?fmt(last[1]):"—"}<small>${last?"Day "+last[0]+(day-last[0]>2?" · stale":""):"No trades"}</small></span>
-    <span>${f.failed?"Closed":`${q.bid||"—"} / ${q.ask||"—"}<small>${q.depth?q.depth+" at first ask":"No offer"}</small>`}</span>
-    <span class="earn"><span class="compact">Net </span>${fmt(profit)}<small>${fmt(f.dividends)} paid</small></span>
-    <span class="dispatch">${work.headline}<small>Day ${work.day}</small></span></summary>
+    <span class="deskValue">${last?money(last[1]):"—"}<small>${last?"Day "+last[0]+(day-last[0]>2?" · stale":""):"No trades"}</small></span>
+    <span>${f.failed?"Closed":`${q.bid?money(q.bid):"—"} / ${q.ask?money(q.ask):"—"}<small>${q.depth?q.depth+" at first ask":"No offer"}</small>`}</span>
+    <span class="earn deskValue"><span class="compact">Net </span>${money(profit)}<small>${money(f.dividends)} paid</small></span>
+    <span class="dispatch">${seal(f.news)}${work.headline}<small>Day ${work.day}</small></span></summary>
    <div class="report">${groundReport(f.ground,fmt)}${publicWorks(f,filings,market)}<p class="mobileNews">Day ${work.day} · ${work.headline}</p>${work.detail}
    ${board(f,filings)}${voyage(f.voyage)}
-   ${f.proceeds?`<p><b>Receiver Sales</b> · ${fmt(f.proceeds)} beads included in revenue through day ${fmt(day)}.<br>
-     Debt remaining · ${fmt(f.debt)}. Depositors rank ahead of bonds. “The inventory has found a better home than its owners.”</p>`:""}
+   ${f.proceeds?`<p><b>Receiver Sales</b> · ${money(f.proceeds)} included in revenue through day ${fmt(day)}.<br>
+     Debt remaining · ${money(f.debt)}. Depositors rank ahead of bonds. “The inventory has found a better home than its owners.”</p>`:""}
    ${f.kind==="VENTURE"?"<p>Your claim survives the death of the expedition. We regret that the collateral may not.</p>":""}
-   ${f.charter==="CROWN"?`<p><b>Founding Subscription</b> · Town treasury · 2 common at 10 each + 1 filing fee<br>
+   ${f.charter==="CROWN"?`<p><b>Founding Subscription</b> · Town treasury · 2 common at ${money(10)} each + ${money(1)} filing fee<br>
      Commercial loans · “His Majesty guarantees the seal. The seal guarantees nothing.”</p>`:
      f.charter?`<p>${f.charter==="ORDER"?"Treasury loans · The poor inherit the earth. The Order retains the mineral rights.":f.charter==="GUILD"?"Private loans · A skilled hand is worth two endorsements.":"Private and treasury loans · Death is a change of management."}</p>`:""}
    ${exposure(f.advance,day)}${bridgeSchedule(f,schedule)}
-   ${f.probate?`<p class="probate"><b>Estate Fees</b> · ${fmt(f.probate)} earned at one bead per succession.<br>
+   ${f.probate?`<p class="probate"><b>Estate Fees</b> · ${money(f.probate)} earned at ${money(1)} per succession.<br>
      “We waive the requirement that the client attend.”</p>`:""}
    ${activity(f)}
    ${accounts(f,profit,day)}
-   ${f.plant?`<p><b>Operating Capacity</b> · ${fmt(f.plant[0])} ${f.plant[0]===1?"lot":"lots"} per shift${f.plant[1]?`<br>Building fund · ${fmt(f.plant[1])} beads reserved until day ${f.plant[2]}<br>Needs a free worker and local materials. Unspent capital returns to the charter.`:""}</p>`:""}
+   ${f.plant?`<p>${seal(f.kind)}<b>Operating Capacity</b> · ${fmt(f.plant[0])} ${f.plant[0]===1?"lot":"lots"} per shift${f.plant[1]?`<br>Building fund · ${money(f.plant[1])} reserved until day ${f.plant[2]}<br>Needs a free worker and local materials. Unspent capital returns to the charter.`:""}</p>`:""}
    ${sessions(q,"Common",day,fmt,schedule)}${sessions(f.preferred,"Preferred",day,fmt,schedule)}
    ${depthTable(f)}
-   ${f.desk?`<p><b>Filing Desk №${f.id}</b> · 1 bead per charter · ${fmt(f.desk[0])} missed payments<br>
-     ${fmt(f.desk[2])} available for operations · ${f.desk[1]}% held against longer debt. Today’s and tomorrow’s payments take priority.
-     ${f.desk.length>=5?`<br>One bead per ${f.desk[3]} of each secondary sale per share · ${fmt(f.desk[4])} earned in trading fees.`:""}
-     ${f.desk.length===6&&["HOARD","BANK","COOP"].includes(f.kind)?`<br>Household transfers · 1 bead each · ${fmt(f.desk[5])} earned. The address is sealed. The postage is public.`:""}</p>`:""}
+   ${deskRates(f,fmt)}
    ${f.counter?`<p><b>${f.counter.shop.split("_").map(label).join(" ")} Counter</b> · ${day>=f.counter.end?"Ended":"Term to"} day ${f.counter.end}<br>
-     ${fmt(f.counter.gross)} in receipts · ${fmt(f.counter.earned)} in commissions · 6 paid up front</p>`:""}
+     ${money(f.counter.gross)} in receipts · ${money(f.counter.earned)} in commissions · ${money(6)} paid up front</p>`:""}
    ${fundReport(f,filings,day)}
    <div class="columns">${tape(q,day,"Common")}
-   <div>${f.kind==="HOARD"?"":`${tape(f.preferred,day,"Preferred")}<small>Bid ${f.preferred.bid||"—"} / Ask ${f.preferred.ask||"—"}</small>`}</div>
-   <div><b>Contracts</b><ul>${f.terms.map(terms).join("")||"<li>No public deeds</li>"}</ul></div></div>
-   <a href="?market=${encodeURIComponent(market)}">Market Prices ↗</a> · <a href="?view=routes&amp;market=${encodeURIComponent(market)}">Trade Routes ↗</a></div></details>`;
+   <div>${f.kind==="HOARD"?"":`${tape(f.preferred,day,"Preferred")}<small>Bid ${f.preferred.bid?money(f.preferred.bid):"—"} / Ask ${f.preferred.ask?money(f.preferred.ask):"—"}</small>`}</div>
+   <div>${seal("CONTRACTS")}<b>Contracts</b><ul>${f.terms.map(terms).join("")||"<li>No public deeds</li>"}</ul></div></div>
+   ${deskLinks(f,market)}</div></details>`;
 }
 export function financePanel(e,rows){
   const filings=e.finance||[],markets=new Map(rows.map(r=>[r.index,r.market]));
   return `<section id="filings" hidden aria-label="Finance">
-    <div class="totals"><b>Day ${fmt(e.day)}</b> · ${filings.filter(f=>!f.failed).length} active · ${filings.filter(f=>f.failed).length} closed · ${fmt(filings.reduce((n,f)=>n+f.dividends,0))} paid out in reported markets</div>
+    <div class="totals" aria-label="All Reported Markets"><b>${seal("DATE")}Day ${fmt(e.day)}</b> · ${filings.filter(f=>!f.failed).length} active · ${filings.filter(f=>f.failed).length} closed · ${money(filings.reduce((n,f)=>n+f.dividends,0))} paid</div>
     <div class="ruling"><b>Issuer / Branch</b><b>Common</b><b>Bid / Ask</b><b>Earnings</b><b class="dispatch">Latest Notice</b></div>
     <div class="charters">${filings.map((f,i)=>filing(f,e.day,markets.get(f.market),i,filings)).join("")}</div>
-    ${instruments(filings,markets)}
+    ${instruments(filings,markets,rows)}
     ${optionChains(filings,markets,e.day,fmt,nameOf)}
     ${worksTable(filings,markets)}
     ${claimsTable(filings,markets,fmt)}
     ${comparison(filings,markets,e.day)}
     <p id="noFilings" class="blank" hidden data-message="${filings.length?"No matching charters. Clear the filters to see all filings.":"No public filings from explored markets yet."}">${filings.length?"No matching charters. Clear the filters to see all filings.":"No public filings from explored markets yet."}</p>
-    <p class="caption">Town Ledger filings · Day ${fmt(e.day)} · Garnet beads · Up to 28 trading days, seven recent trades per class and twelve deeds per filing. — means unavailable. Private holdings and orders stay in game. Crouch and use a market board for your account.</p>
+    <p class="caption">Town Ledger · Day ${fmt(e.day)} · — unavailable<br>
+      Up to 28 trading days, 7 trades per class and 12 deeds.<br>
+      ${seal("VAULT")}Private portfolio · Crouch and use a market board.</p>
   </section>`;
 }

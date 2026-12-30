@@ -8,12 +8,19 @@ from pathlib import Path
 import os
 import subprocess
 import tempfile
-from check_rules import parse_gson, RULES, PACKAGE
+from check_rules import parse_gson, RULES, PACKAGE, ROOT
 
 CLIENT = PACKAGE.removesuffix('finance') + 'client'
 WORLD = PACKAGE.removesuffix('finance') + 'world'
 GUI = 'net.minecraft.client.gui'
 STUBS = {
+    'net.minecraft.resources.ResourceLocation': """
+public record ResourceLocation(String namespace,String path) {
+    public static ResourceLocation fromNamespaceAndPath(String ns,String path) {
+        assert ns.equals("exile_core") && path.matches("[a-z_]+(/[a-z_]+)+");
+        return new ResourceLocation(ns,path);
+    }
+}""",
     'net.minecraft.network.chat.Component': """
 public record Component(String text) {
     public static Component literal(String text) { return new Component(text); }
@@ -60,6 +67,13 @@ import java.util.function.*;
 import net.minecraft.network.chat.Component;
 public class Button {
     public String name,description;
+    public Button() {}
+    protected Button(int x,int y,int w,int h,Component label,Consumer<Button> action,Function<Object,Component> narration) {
+        name=label.text(); description=narration.apply(null).text(); this.action=action;
+        bounds(x,y,w,h);
+    }
+    public int getWidth() { return w; }
+    public void renderString(net.minecraft.client.gui.GuiGraphics g,net.minecraft.client.gui.Font f,int ink) {}
     public boolean active=true;
     public int x,y,w,h;
     public Consumer<Button> action;
@@ -105,6 +119,11 @@ import java.util.*;
 public class GuiGraphics {
     public record Text(int x,int y,int w,String value) {}
     public final List<Text> lines=new ArrayList<>();
+    public final List<Text> icons=new ArrayList<>();
+    public void blitSprite(net.minecraft.resources.ResourceLocation icon,int x,int y,int width,int height) {
+        assert width==16 && height==16;
+        icons.add(new Text(x,y,width,icon.path()));
+    }
     public void fill(int x,int y,int x2,int y2,int ink) {}
     public void drawString(Font font,String line,int x,int y,int ink,boolean shadow) {
         if(!line.isEmpty()) lines.add(new Text(x,y,font.width(line),line));
@@ -144,7 +163,9 @@ def main():
     with tempfile.TemporaryDirectory(prefix="finance-screen-") as temp:
         source = Path(temp)
         files = list(RULES.glob("*.java"))
-        files.extend(client/f"{name}.java" for name in ("TradingScreen", "TradingPanel", "OptionPanel", "ContractPanel"))
+        files.extend(client/f"{name}.java" for name in ("TradingScreen", "TradingPanel", "OptionPanel", "ContractPanel", "DeskIcon", "DeskRows"))
+        files.extend([ROOT/"libs/exile-rules/src/main/java/com/cybersicilian/exile/rules/Coins.java",
+                      ROOT/"mods/exile-core/src/main/java/com/cybersicilian/exile_core/purse/BeadText.java"])
         for name, body in {**STUBS, PACKAGE+".ScreenWalk": WALK}.items():
             pkg, _, base = name.rpartition(".")
             path = source/(base+".java")
@@ -179,6 +200,21 @@ public class ScreenWalk {
     static String actor;
     static boolean hosted;
     static List<GuiGraphics.Text> print;
+    static final Set<String> seen=new HashSet<>();
+    static boolean beads;
+    static void placed(GuiGraphics widget,int x,int y,int w,int h) {
+        for(var icon:widget.icons) {
+            seen.add(icon.value());
+            assert icon.x()>=x && icon.y()>=y && icon.x()+16<=x+w && icon.y()+16<=y+h:icon;
+            for(var t:widget.lines)
+                assert t.x()+t.w()<=icon.x() || t.x()>=icon.x()+16 || t.y()+8<=icon.y() || t.y()>=icon.y()+16:
+                    t+" over "+icon;
+        }
+        for(var text:widget.lines) {
+            beads|=text.value().chars().anyMatch(ch->com.cybersicilian.exile_core.purse.BeadText.isIcon((char)ch));
+            assert text.x()>=x && text.x()+text.w()<=x+w && text.y()>=y && text.y()+8<=y+h:text;
+        }
+    }
     static TradingDesk.Statement state() {
         return view(book,actor,account,"South Quay",120,List.of(),0,false,hosted?"Hosted · Read Only":"");
     }
@@ -197,7 +233,13 @@ public class ScreenWalk {
         var page=new GuiGraphics();
         screen.render(page,0,0,0);
         print=page.lines;
+        placed(page,0,0,w,h);
         for(var a:screen.widgets) {
+            var widget=new GuiGraphics();
+            a.renderString(widget,new Font(),-1);
+            placed(widget,a.x,a.y,a.w,a.h);
+            assert a.description.chars().noneMatch(ch->com.cybersicilian.exile_core.purse.BeadText.isIcon((char)ch));
+            for(var t:page.icons) assert t.x()+16<=a.x || t.x()>=a.x+a.w || t.y()+16<=a.y || t.y()>=a.y+a.h:t+" under "+a;
             assert !a.name.isBlank() && !a.description.isBlank():a;
             assert a.x>=0 && a.y>=0 && a.x+a.w<=w && a.y+a.h<=h && a.h>=14 && a.w>=18:a;
             for(var b:screen.widgets) if(a!=b)
@@ -261,7 +303,7 @@ public class ScreenWalk {
         quiet();
         assert book.save().equals(saved);
         Button sign=screen.widgets.stream().filter(b->b.active && b.name.startsWith("Sign")).findFirst().orElseThrow();
-        assert sign.description.startsWith("Sign") && sign.description.contains(terms);
+        assert sign.description.startsWith("Sign") && sign.description.contains(com.cybersicilian.exile_core.purse.BeadText.readable(terms));
         sign.action.accept(sign);
         assert consume("sign ").equals("sign fresh-seal");
         assert screen.widgets.stream().noneMatch(b->b.active);
@@ -405,7 +447,7 @@ public class ScreenWalk {
         assert state().claims().isEmpty();
         open(CUSTOMER,5,false); key(GLFW_KEY_1+2);
         seek("Take · "); press("Counter");
-        press("Price Each · 2 · Increase"); press("Review"); sign("counter "+id+" 3 1",false);
+        press("Price Each · 2 garnet beads · Increase"); press("Review"); sign("counter "+id+" 3 1",false);
         assert book.cash(lock(id))==4;
         own(BANKER,2); deal("Agree","agree");
         assert book.deals.get(id).live() && book.deals.get(id).price()==3;
@@ -439,6 +481,17 @@ public class ScreenWalk {
         open(CUSTOMER,0,false);
         key(GLFW_KEY_RIGHT_BRACKET);
         press("Trading History"); back();
+        press("Buy");
+        assert find("Limit Each · 70 garnet beads")!=null;
+        press("Desk · best · Increase");
+        press("Desk · 1 · Increase");
+        assert find("Review")==null && find("Limit Each · Set Limit")!=null;
+        press("Limit Each · Set Limit"); key(GLFW_KEY_1); key(GLFW_KEY_0); key(GLFW_KEY_1);
+        assert find("Apply to Ticket").description.contains("1 topaz bead 1 garnet bead");
+        press("Apply");
+        press("Desk · 2 · Increase");
+        assert find("Limit Each · 1 topaz bead 1 garnet bead")!=null;
+        back(); quiet();
         press("Buy"); press("Shares · ");
         key(GLFW_KEY_1); press("Apply"); quiet();
         press("Review"); sign("buy c2 1 ",false);
@@ -474,7 +527,7 @@ public class ScreenWalk {
     public static void main(String[] args) {
         if(!ScreenWalk.class.desiredAssertionStatus()) throw new AssertionError();
         for(int[] size:List.of(new int[]{320,240},new int[]{390,252},new int[]{640,360})) {
-            w=size[0]; h=size[1]; frames=0;
+            w=size[0]; h=size[1]; frames=0; seen.clear(); beads=false;
             int failures=0;
             for(var k:Kind.values()) {
                 try { cycle(k); }
@@ -492,8 +545,10 @@ public class ScreenWalk {
                 PacketDistributor.receive();
                 failures++;
             }
+            assert beads && seen.containsAll(Set.of("perk/trade/investor","perk/trade/barter","perk/forgery/trade_writ",
+                "perk/trade/ledger_keeping","ledger/diary/quill","perk/trade/caravans","perk/trade/guild_ties")):seen;
             if(failures>0) throw new AssertionError(failures+" incomplete screen workflows");
-            System.out.println("PASS inert desk widgets "+w+" × "+h+" · "+frames+" layouts, every deed, assignment, delivery, margin, early payment, private counter, insurance, dividends, shorts, stocks, options and hosted boundaries");
+            System.out.println("PASS inert desk widgets "+w+" × "+h+" · "+frames+" layouts and "+seen.size()+" native symbols, every deed, assignment, delivery, margin, early payment, private counter, insurance, dividends, shorts, stocks, options and hosted boundaries");
         }
     }
 }

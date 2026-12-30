@@ -1,3 +1,5 @@
+import {seal} from "./desk_art.mjs";
+import {money,spoken} from "./desk_view.mjs";
 // Trading sessions are sparse. Require both endpoints before comparing a week.
 export function validSeries(q,max,day,integer){
   for(const [key,cap,width] of [["daily",28,4],["premiums",8,6]]){
@@ -38,14 +40,14 @@ export function sessions(q,kind,day,fmt,schedule){
   let body="";
   if(rows.length>1||last&&!q.tape.length){
     const high=Math.max(...rows.map(r=>r[1])),peak=Math.max(...rows.map(r=>r[2]));
-    const caption=`${kind} · Days ${first[0]}–${last[0]} · Close ${fmt(last[1])}${day-last[0]>2?" · stale":""}`;
+    const caption=`${kind} · Days ${first[0]}–${last[0]} · Close `,age=day-last[0]>2?" · stale":"";
     const week=weekly(q,day);
-    const basis=week?`<small>7-Day Return · ${week.change} · ${fmt(week.first)} → ${fmt(week.last)} plus ${fmt(q.weekCash)} in dividends per share before fees</small>`:"";
+    const basis=week?`<small>7-Day Return · ${week.change} · ${money(week.first)} → ${money(week.last)} plus ${money(q.weekCash)} in dividends per share before fees</small>`:"";
     const marks=rows.map(([d,p,n],i)=>{
       const x=280-(i+1)*280/rows.length+140/rows.length,h=54*p/high,v=20*n/peak;
-      return `<g><title>Day ${d} · close ${p} · volume ${n}</title><path d="M${x} 58v-${h}" stroke="var(--gold)" stroke-width="4"/><circle cx="${x}" cy="${58-h}" r="3" fill="var(--gold)"/><path d="M${x} 86v-${v}" stroke="var(--sky)" stroke-width="7"/></g>`;
+      return `<g><title>Day ${d} · close ${spoken(p)} · volume ${n}</title><path d="M${x} 58v-${h}" stroke="var(--gold)" stroke-width="4"/><circle cx="${x}" cy="${58-h}" r="3" fill="var(--gold)"/><path d="M${x} 86v-${v}" stroke="var(--sky)" stroke-width="7"/></g>`;
     });
-    body=`<div class="sessions"><div><b>${caption}</b>${basis}<svg viewBox="0 0 280 90" role="img" aria-label="${caption}. Price above volume."><path stroke="var(--rule)" d="M0 58H280 M0 86H280"/>${marks.join("")}</svg>
+    body=`<div class="sessions"><div><b>${caption}${money(last[1])}${age}</b>${basis}<svg viewBox="0 0 280 90" role="img" aria-label="${caption}${spoken(last[1])}${age}. Price above volume."><path stroke="var(--rule)" d="M0 58H280 M0 86H280"/>${marks.join("")}</svg>
       <small>● Close above · ▮ volume below · trading days only</small></div>
       <div class="scrollDays" tabindex="0" aria-label="${kind} daily prices and volume">${schedule(kind+" History",["Close","Units","New"],rows.map(([d,p,n,a])=>["Day "+d,p,n,a]))}</div></div>`;
   }
@@ -92,24 +94,24 @@ export function optionChains(filings,markets,day,fmt,nameOf){
     const name=(common?"Common":"Preferred")+" · "+label(charter);
     const q=common?charter.common:charter.preferred;
     const last=q.daily?.[0]||q.tape[0];
-    const price=last?`Last ${fmt(last[1])} · Day ${fmt(last[0])}${day-last[0]>2?" · Stale":""}`:"No Trade Reported";
+    const price=last?`Last ${money(last[1])} · Day ${fmt(last[0])}${day-last[0]>2?" · Stale":""}`:"No Trade Reported";
     function side(offers,type){
       const entries=offers.sort((a,b)=>a.fee-b.fee||a.rank-b.rank).map(({rank,fee})=>{
         const source=filings[rank],who=label(source);
         return `<button type="button" data-leg="${type}" data-open="${rank}" data-filing="${who}"
-          aria-label="${type} premium ${fmt(fee)}. Open filing ${who}"><b>${fmt(fee)}</b>
+          aria-label="${type} premium ${spoken(fee)}. Open filing ${who}"><b>${money(fee)}</b>
           <span>№${source.id} ↗</span></button>`;
       });
       return `<div role="cell" class="leg">${entries.join("")||'<span aria-label="No public quote">—</span>'}</div>`;
     }
     const series=[...rows.values()].sort((a,b)=>a.end-b.end||a.strike-b.strike||a.units-b.units||a.signed-b.signed);
     const entries=series.map(r=>`<div class="pair" role="row" data-expiry="${r.end}" data-deal="${r.signed?"signed":"offer"}">
-      <div role="cell" class="terms"><b>Day ${fmt(r.end)}</b> · ${r.signed?"◆ Signed":"◇ Offered"}</div>
+      <div role="cell" class="terms"><b>${seal("DATE")}Day ${fmt(r.end)}</b> · ${r.signed?"◆ Signed":"◇ Offered"}</div>
       ${side(r.CALL,"Call")}
-      <div role="cell" class="strike"><b>${fmt(r.strike)}</b> × ${fmt(r.units)}</div>
+      <div role="cell" class="strike"><b>${money(r.strike)}</b> × ${fmt(r.units)}</div>
       ${side(r.PUT,"Put")}</div>`);
     groups.push(`<div role="table" class="chain" aria-label="${name} · ${market}" data-market="${market}">
-      <div role="row" class="chainTitle"><div role="cell"><button type="button" data-open="${issuer}">${name} ↗</button>
+      <div role="row" class="chainTitle"><div role="cell"><button type="button" data-open="${issuer}">${seal(charter.kind)}${name} ↗</button>
       <small>${market} · ${price}</small></div></div>
       <div role="row" class="pair heads">${["Expiry / Status","Calls","Strike × Lot","Puts"].map(h=>`<b role="columnheader">${h}</b>`).join("")}</div>
       ${entries.join("")}</div>`);
@@ -141,7 +143,7 @@ export function filterChains(form,term,market){
     count+=total;
   }
   document.querySelector("#count").textContent=count+(count===1?" option":" options");
-  document.querySelector("#hint").textContent="Premiums cover the whole lot. № opens the filing. Signed contracts are off the market. — means no public quote.";
+  document.querySelector("#hint").textContent="Premium per lot · Signed = taken · — no quote";
   const empty=document.querySelector("#noFilings");
   empty.hidden=count>0;
   empty.textContent="No matching options. Try another expiry or clear the filters.";

@@ -250,7 +250,7 @@ def deploy(pin,api,keys):
         raise PermissionError("The operator secret file must be private")
     with tempfile.TemporaryDirectory() as tmp:
         folder=Path(tmp)
-        for file in ("worker.mjs","account.mjs","account_ui.mjs","startup.mjs","friends.mjs","host.mjs","downloads.mjs","releases.mjs","release_archive.mjs","page.mjs","world.mjs","economy.mjs","finance.mjs","finance_history.mjs","finance_reports.mjs","finance_style.mjs","trade_routes.mjs","almanac.mjs","atlas.mjs","map_menu.mjs","map_tools.mjs","map_plan.mjs","map_routing.mjs","map_photos.mjs","map_assets.mjs","map_trade.mjs","atlas_style.mjs","map_players.mjs","territory.mjs","map_history.mjs"):
+        for file in ("worker.mjs","account.mjs","account_ui.mjs","startup.mjs","friends.mjs","host.mjs","downloads.mjs","releases.mjs","release_archive.mjs","page.mjs","world.mjs","economy.mjs","finance.mjs","finance_history.mjs","desk_art.mjs","desk_view.mjs","finance_reports.mjs","finance_style.mjs","trade_routes.mjs","almanac.mjs","atlas.mjs","map_menu.mjs","map_tools.mjs","map_plan.mjs","map_routing.mjs","map_photos.mjs","map_assets.mjs","map_trade.mjs","atlas_style.mjs","map_players.mjs","territory.mjs","map_history.mjs"):
             shutil.copy(ROOT/file,folder/file)
         # The local Worker and the live simulation viewer share one replay engine.
         shared = "../../libs/exile-sim/view/js/"

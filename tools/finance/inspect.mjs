@@ -1,3 +1,4 @@
+import {signWalk} from "./inspect_signs.mjs";
 import {eventWalk} from "./inspect_events.mjs";
 // Optional. Run from check_worker.py with a local Playwright installation and Chrome.
 const {chromium}=await import(process.env.FINANCE_PLAYWRIGHT||"playwright");
@@ -15,6 +16,12 @@ async function walk(browser,site,flags){
     p.setDefaultNavigationTimeout(180000);
     await p.goto(site+'/economy',{waitUntil:"domcontentloaded"});
     await p.locator('#capital').click();
+    if(flags.SIGNS){
+      await signWalk(p,out,width);
+      assert.deepEqual(errors,[]);
+      await p.close();
+      continue;
+    }
     if(flags.STAFF||flags.PRESS||flags.ESTATE||flags.RELAY||flags.RECRUIT){
       await eventWalk(p,flags,out,width);
       assert.deepEqual(errors,[]);
@@ -95,7 +102,7 @@ async function walk(browser,site,flags){
       assert((await p.locator("#contracts").innerText()).includes("Marine · cash invoices only"));
       await book.selectOption('Claims');
       const loss=p.locator("#claimsList [data-claim]").filter({hasText:"Shipwreck"});
-      assert.equal((await loss.innerText()).split("20 beads").length,3);
+      assert.equal(await loss.getByRole("img",{name:"20 garnet beads"}).count(),2);
       assert((await loss.innerText()).includes("Port invoices"));
       assert.equal(await loss.locator("a").count(),1);
       assert(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
@@ -109,7 +116,7 @@ async function walk(browser,site,flags){
       const bank=p.locator('#filings details[data-sector="BANK"]');
       if(!await bank.evaluate(el=>el.open))await bank.locator("summary").click();
       const fees=bank.locator(".probate");
-      assert((await fees.innerText()).includes("1 earned at one bead per succession"));
+      assert((await fees.innerText()).includes("1 earned at 1 per succession"));
       await fees.evaluate(el=>el.scrollIntoView({block:"center"}));
       assert(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
       if(out&&width!==320)await p.screenshot({path:out+'/probate-'+width+'.png',fullPage:true});
@@ -228,7 +235,8 @@ async function walk(browser,site,flags){
       const row=p.locator("#worksList [data-project]:visible");
       assert.equal(await row.count(),1);
       const text=await row.innerText();
-      for(const value of ["Outfitting Commission","2 / 2","Day 2","1 tool used","2 extra ore","1 to the town","6 advanced","7 beads","Day 8"])assert(text.includes(value),text);
+      for(const value of ["Outfitting Commission","2 / 2","Day 2","1 tool used","2 extra ore","1 to the town","6 advanced","Day 8"])assert(text.includes(value),text);
+      assert.equal(await row.getByRole("img",{name:"7 garnet beads"}).count(),1);
       await p.locator("[name=q]").fill("grain");
       assert.equal(await row.count(),0);
       await p.locator("[name=q]").fill("outfitting");
@@ -366,7 +374,8 @@ async function walk(browser,site,flags){
       const issuer=p.locator("#filings details").filter({has:reports.filter({hasText:"Default"})});
       const broker=issuer.filter({hasText:"Borrower"}).first();
       if(!await broker.evaluate(el=>el.open))await broker.locator("summary").click();
-      assert.match(await broker.locator("summary .earn").innerText(),/-5/);
+      assert.match(await broker.locator("summary .earn").innerText(),/−5/);
+      assert.equal(await broker.locator("summary .earn").getByRole("img",{name:"minus 5 garnet beads"}).count(),1);
       const history=broker.getByRole("table",{name:"Recent Settlements"});
       assert.match(await history.innerText(),/Short[\s\S]*Borrower[\s\S]*Default/);
       assert(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
@@ -381,7 +390,7 @@ async function walk(browser,site,flags){
       const estate=p.locator('#filings details:visible');
       assert.equal(await estate.count(),1);
       await estate.locator("summary").click();
-      assert.match(await estate.innerText(),/8 beads included in revenue/);
+      assert.match(await estate.innerText(),/8 included in revenue/);
       assert.match(await estate.innerText(),/Debt remaining · 1/);
       const summary=estate.locator("summary");
       assert.match(await summary.locator(":scope > span").nth(1).innerText(),/1\s*Day 1/);
@@ -460,7 +469,7 @@ async function walk(browser,site,flags){
       assert.equal(await store.count(),1);
       await store.locator('summary').click();
       assert.match(await store.innerText(),/6 in commissions/);
-      assert.match(await store.innerText(),/6 beads reserved until day 9/);
+      assert.match(await store.innerText(),/6 reserved until day 9/);
       await p.locator('[name=q]').fill('');
       await p.locator('[name=book]').selectOption('Works');
       const projects=p.locator('#worksList .project[data-market]:visible');
@@ -477,7 +486,7 @@ async function walk(browser,site,flags){
       assert.match(await claims.last().innerText(),/Beast Raid/);
       assert.match(await claims.last().innerText(),/Town watch/);
       assert(await p.evaluate(()=>document.body.scrollWidth<=innerWidth));
-      assert.match(await claims.first().innerText(),/12 beads/);
+      assert.equal(await claims.first().getByRole("img",{name:"12 garnet beads"}).count(),1);
       await p.reload();
       assert.equal(await p.locator('[name=book]').inputValue(),'Claims');
       if(out&&width!==320)await p.screenshot({path:out+'/claims-'+width+'.png',fullPage:true});

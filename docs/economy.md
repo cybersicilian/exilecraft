@@ -730,6 +730,8 @@ A nomination is known by its local number. Changing your platform releases its s
 
 Workers may favour reinvestment. A co-resident spouse may join a campaign. Banks and funds can back a paying charter if it can afford the distribution. The public **Ownership** report gives total votes and current policy. “The minutes are public. The minutes before the meeting cost extra.”
 
+**Reading the Counter.** The ruby share, spyglass, writ and vault mark the same counters in the Ledger and the Economy Explorer. Look for bead marks beside money. Plain numbers count shares, goods or days. A dash means the clerk has no price to quote. Point to a bead in the Explorer or use the screen reader to hear its name. Price fields take garnets. The counter keeps the value you typed when you change brokers.
+
 **Setting a Limit.** Buy starts at the best visible ask. Sell starts at the best bid. If the other side is empty or the best quote includes your own order, select **Set Limit**. A past trade has a date and can be stale. Choose a particular desk to see its quote or keep **Best** to search all open desks. Read the filled quantity, commission and any balance left in custody before signing.
 
 **Finding a Contract.** In **Contracts**, filter offers or your own deeds by Debt, Trade, Shares or Cover. Choose **New Contract or Charter** for the other side of a trade. Office includes staff and succession. Use 1–6 to switch groups while drafting. A link to Stocks, Goods, Orders or Accounts shows which requirement is missing. A covered call needs the selected class in your free holdings.

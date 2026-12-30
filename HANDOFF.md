@@ -70,7 +70,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-30 · [#3751](https://github.com/cybersicilian/exilecraft/issues/3751) · Group 161.** The .9 control reproduced two active copies and free short uses. The .10 source charges the first active tick and allows one sigil. Run the short activation and duplicate GameTests with Neo Vitae 1.1.54 in the next combined check. The .9 omission trials remain private.
 
-**2026-12-30 · Living Finance [#3820](https://github.com/cybersicilian/exilecraft/issues/3820)** · [Finance New Hires, Trade Estate Claims and Bridge a Bank Run](docs/finance/implementation-3820.md). 189 Java groups, 66 Python checks and responsive Worker passed. 1,538 screen layouts with inert widgets. Hosted writes off. Paired controls pending with #3838.
+**2026-12-30 · Living Finance [#3820](https://github.com/cybersicilian/exilecraft/issues/3820)** · [Read the Same Guild Marks and Gem Beads at Every Counter](docs/finance/implementation-3820.md). 190 Java groups, 66 Python checks and responsive Worker passed. 1,568 inert layouts. Hosted writes off. Matched game, native focus and restart pending with #3838.
 
 **2026-12-30 · #3709** · .8/.9 traits and lighting off. Private [frame caches](docs/state-memory.md#frame-caches-and-note-instruments) and [state thresholds](docs/state-memory.md#block-state-break-even-points). Check reads, frames and RAM via #3750.
 

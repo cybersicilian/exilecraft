@@ -6,7 +6,8 @@ import {publishMap,readMap} from "./map_history.mjs";
 import {secret} from "./friends.mjs";
 import {atlasClient,globe,surface,symbols,icon} from "./atlas.mjs";
 import {accountClient} from "./account_ui.mjs";
-import {beadPaths,beadImage,economy,explorer,validEconomy} from "./economy.mjs";
+import {economyPaths,economyImage} from "./desk_view.mjs";
+import {economy,explorer,validEconomy} from "./economy.mjs";
 import {validTrade,validCarts} from "./map_trade.mjs";
 import {almanac,live} from "./almanac.mjs";
 
@@ -258,7 +259,7 @@ export async function world(req,env,path) {
   }
   if (!["GET","HEAD"].includes(req.method)) return empty(405);
   const reply=(body,type)=>new Response(req.method==="HEAD"?null:body,{headers:{...headers,"Content-Type":type+"; charset=utf-8"}});
-  if(beadPaths.includes(path))return new Response(req.method==="HEAD"?null:beadImage(path),
+  if(economyPaths.includes(path))return new Response(req.method==="HEAD"?null:economyImage(path),
     {headers:{...headers,"Content-Type":"image/png","Cache-Control":"public, max-age=86400"}});
   if (path==="/economy/explorer.js") return reply(explorer,"text/javascript");
   if (path==="/world/routing.js") return reply(routingClient,"text/javascript");

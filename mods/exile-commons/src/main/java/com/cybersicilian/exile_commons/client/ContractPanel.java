@@ -48,7 +48,9 @@ final class ContractPanel {
             var need=item.need();
             String detail=need==null?form.hint():need.reason();
             String verb=need!=null?need.link().label:form.fields().isEmpty()?"Review":"Draft";
-            rows.add(new Row(form.label()+" · "+detail,verb,()->open.accept(form)));
+            var symbol=DeskIcon.ticket(form.verb());
+            String face=form.label()+(need==null?"":" · "+need.reason());
+            rows.add(new Row(symbol,face,verb,()->open.accept(form),null,form.label()+" · "+detail));
         }
         p.table("New Contract · "+account+" · "+rows.size(),rows,compact?24:44,
             "No "+drafts.label.toLowerCase(Locale.ROOT)+" actions for this account. Choose All or switch accounts.");
@@ -64,7 +66,7 @@ final class ContractPanel {
         if(filter) filters(p,y,offers,false,g->(int)available.stream().filter(g::includes).count(),
             g->{ offers=g; select(p,refresh); });
         var filtered=available.stream().filter(c->!filter || offers.includes(c)).map(row).toList();
-        p.table("Contract · Lot @ Face · Fee · Day",filtered,filter?y+21:y,
+        p.table("Deed and Due Day · Lot @ Face + Fee",filtered,filter?y+21:y,
             available.isEmpty()?"No matching contracts at this branch.":"No matches in this group. Choose All to see the register.");
     }
 }

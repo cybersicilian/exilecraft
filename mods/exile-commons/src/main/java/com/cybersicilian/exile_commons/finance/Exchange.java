@@ -10,11 +10,30 @@ import static java.lang.Math.*;
  * Custody is physical: cash or securities leave free balances when a lien is opened.
  */
 public final class Exchange {
-    public static final String BANK = "The Eternal Hoard", SIGN = "Formerly Lehman Brother's";
+    public static final String BANK = Trade.HOARD.title, SIGN = "Formerly Lehman Brother's";
     public static final String DISCLOSURE = "Your claim survives the death of the expedition. We regret that the collateral may not.";
     static final String CASH = "beads", HOARD = "f1", TOWN = "treasury";
     static final Gson JSON = new Gson();
-    public enum Trade { HOARD, VENTURE, SHOP, WORKSHOP, FACTORY, TRADER, BANK, COOP, BROKER, INSURER, FUND, INDEX, EXCHANGE, CORPORATION }
+    /** Stable save keys. Public trading names are shared with the Explorer,
+     * never taken from a character, household or a private Company. */
+    public enum Trade {
+        HOARD("The Eternal Hoard"),
+        VENTURE("Widows’ Walk Salvage"),
+        SHOP("The Receipted Rat"),
+        WORKSHOP("Saw & Surviving Son"),
+        FACTORY("The Night Shift"),
+        TRADER("Last Cart Out"),
+        BANK("Garnet Trust"),
+        COOP("Mutual Misfortune"),
+        BROKER("The Middle Goblin"),
+        INSURER("Acts of Gods"),
+        FUND("Dragon’s Rest Fund"),
+        INDEX("The Common Basket"),
+        EXCHANGE("The Bid Pit"),
+        CORPORATION("Several Limited Liabilities");
+        public final String title;
+        Trade(String title) { this.title=title; }
+    }
     enum News { CHARTER, WAGES, RETURN, EATEN, SALVAGE, DISPUTE, RUN, DEFAULT, LIQUIDATED, DIVIDEND, ELECTION, EXPANSION, EVENING, MERGER, RECOVERY, AUDIT, MARGIN, WRIT, LAPSED }
     static final class Firm {
         int id, scale = 1, missed;

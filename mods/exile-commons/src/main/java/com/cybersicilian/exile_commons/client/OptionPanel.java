@@ -41,9 +41,9 @@ final class OptionPanel {
             expiry==ALL?"All Expiries · Choose a Day":"Showing Day "+expiry+" · Change Expiry",dates)
             .active=!p.waiting && !book.expiries().isEmpty();
         int middle=Math.min(144,width*2/5),side=(width-middle)/2;
-        p.line(2,101,side-2,"Call Premium",RED_INK);
+        p.line(2,101,side-2,"↗ Call",RED_INK);
         p.line(side+2,101,middle-4,"Strike × Lot · Day",INK);
-        p.line(width-side+2,101,side-2,"Put Premium",RED_INK);
+        p.line(width-side+2,101,side-2,"↘ Put",RED_INK);
         var rows=book.rows(expiry);
         if(rows.isEmpty()) {
             p.wrap(view==View.MINE?"No written or purchased options for this class.":
@@ -56,15 +56,19 @@ final class OptionPanel {
             int y=114+20*i;
             if(i%2==0) p.shade(y);
             var t=series.terms();
-            p.line(side+3,y+5,middle-5,t.strike()+" × "+t.units()+" · "+t.day(),INK);
+            p.line(side+3,y+5,middle-5,TradingPanel.money(t.strike())+" × "+t.units()+" · d"+t.day(),INK);
             for(boolean call:new boolean[]{true,false}) {
                 int x=call?0:width-side;
                 List<Claim> offers=series.side(call);
                 if(offers.isEmpty()) p.line(x+side/2-3,y+5,side/2,"—",INK);
-                else p.button(x,y,side-1,series.face(call,s.readOnly()),series.hint(call,s.readOnly()),()->{
-                    if(offers.size()==1) inspect.accept(offers.getFirst());
-                    else { selected=series; calls=call; compare.run(); }
-                });
+                else {
+                    String price=offers.size()==1?action(offers.getFirst(),s.readOnly())+" "+
+                        TradingPanel.money(offers.getFirst().premium()):series.face(call,s.readOnly());
+                    p.button(x,y,side-1,price,series.hint(call,s.readOnly()),()->{
+                        if(offers.size()==1) inspect.accept(offers.getFirst());
+                        else { selected=series; calls=call; compare.run(); }
+                    });
+                }
             }
         }
         p.endRows();
@@ -72,8 +76,8 @@ final class OptionPanel {
     void dates(TradingPanel p,Statement s,Stock stock,Runnable refresh) {
         var book=new OptionChain(s,stock,view);
         List<Row> rows=new ArrayList<>();
-        rows.add(new Row("All Expiries",expiry==ALL?"Selected":"Show",()->{ expiry=ALL; refresh.run(); }));
-        book.expiries().forEach((end,total)->rows.add(new Row("Day "+end+" · "+total+(total==1?" deed":" deeds"),
+        rows.add(new Row(DeskIcon.DATE,"All Expiries",expiry==ALL?"Selected":"Show",()->{ expiry=ALL; refresh.run(); }));
+        book.expiries().forEach((end,total)->rows.add(new Row(DeskIcon.DATE,"Day "+end+" · "+total+(total==1?" deed":" deeds"),
             expiry==end?"Selected":"Show",()->{ expiry=end; refresh.run(); })));
         p.table(stock.asset()+" · "+view.label+" by Expiry",rows,24,"");
     }
@@ -82,7 +86,7 @@ final class OptionPanel {
         List<Row> rows=new ArrayList<>();
         for(Claim c:selected.side(calls)) {
             String title=c.writer()?(c.live()?"Written":"My Offer"):c.holder()?"Bought":c.issuer();
-            rows.add(new Row(c.premium()+" beads · "+title+" · #"+c.id(),action(c,s.readOnly()),()->inspect.accept(c)));
+            rows.add(new Row(DeskIcon.OPTIONS,TradingPanel.money(c.premium())+" · "+title+" · #"+c.id(),action(c,s.readOnly()),()->inspect.accept(c)));
         }
         p.table((calls?"Call":"Put")+" · "+t.description()+" · Total Premium",rows,25,"Offer closed");
     }

@@ -434,6 +434,12 @@ The screen probe checked 515, 512 and 511 layouts at 320 × 240, 390 × 252 and 
 - CheckRecruitment and RecruitmentJourney use a paid vacancy after a missed shift. Only direct ordinary mail can change migration ranking among eligible towns. A duplicate roll, inadequate reserve, household obligation, existing job, missing material, closed route or lack of housing prevents a premium. An actual move through EconomySync consumes a bedroom. Work takes one ore, adds an ingot and raises the purse from six to ten.
 - Compare RECRUIT, RELAY and ESTATE through `check_worker.py` and `inspect.mjs`. Each report must first be accepted on its matching market day. Household identities, settlement IDs, creditor addresses and road endpoints stay private. Only published bond terms can appear on a bridge schedule.
 
+### Shared Marks and Bead Amounts
+
+The Commons counter and the delivery Worker now share the existing guild, skill, vault and tender art. Regenerate the small public allowlist with `tools/finance/desk_art.py` when those icons change. Monetary fields and summaries use the native bead breakdown and names. Counts, fractions and dates stay distinct. The Explorer omits the conversion strip on all tabs. The player wiki explains denominations in one place. Keep the Worker modules, `cloud.py`, local world asset handler and client in sync. Public views still have no custody path.
+
+Source evidence for #3838 includes 190 finance groups, 1,568 inert layouts across three widths, the bead and art checks, 66 exporter tests, 39 local HTTPS checks, 15 world checks and 30 browser scenarios at 320, 390 and 1320 px. The native game, controller focus, hosted read-only restart and paired migration remain assigned to the shared candidate.
+
 ### Follow-Ups
 
 Keep [#3820](https://github.com/cybersicilian/exilecraft/issues/3820) open. These are implementation and verification gates for the original brief.

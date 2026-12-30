@@ -45,8 +45,8 @@ export async function eventWalk(p,flags,out,width){
   if(!await filed.evaluate(d=>d.open))await filed.locator("summary").click();
   const terms=await filed.locator(ESTATE?".receiverTransfer":".deskWork").innerText();
   assert(terms.includes(role)&&terms.includes("Day "+day));
-  if(ESTATE)assert(terms.includes("6 beads paid")&&terms.includes("collect 10 if")&&terms.includes("Depositors rank ahead"));
-  else assert(terms.includes(press?"one bead plus wages":"new shares"));
+  if(ESTATE)assert(terms.includes("6 paid")&&terms.includes("collect 10 if")&&terms.includes("Depositors rank ahead"));
+  else assert(terms.includes(press?"1 plus wages":"new shares"));
   if(press)assert(!(await p.locator("body").innerText()).includes("secret-diggings"));
   assert(!(await p.locator("body").innerText()).includes("n-staff"));
   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));

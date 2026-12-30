@@ -26,7 +26,27 @@ public final class CheckVenues {
         assert stock.asks().size()==2 && stock.asks().getFirst().venue()==1;
         var form=Products.order(s,stock,true);
         assert form.fields().getLast().choices().equals(List.of("best","1",""+desk));
-        String directed=form.instruction(new int[]{1,50,2});
+        var ticket=new Products.Draft(s,stock,form);
+        assert ticket.get(1)==41 && ticket.hint().contains(DeskMoney.amount(41));
+        ticket.set(2,2);
+        assert ticket.get(1)==50 && ticket.hint().contains(DeskMoney.amount(50));
+        String directed=ticket.instruction();
+        assert directed.equals("buy "+asset+" 1 50 "+desk);
+        ticket.set(1,50);
+        ticket.set(2,1);
+        assert ticket.get(1)==50 && ticket.hint().contains(DeskMoney.amount(41));
+        var writer=TradingDesk.view(b,"p-owner",0,"Town",0,List.of());
+        var own=new Products.Draft(writer,stock,Products.order(writer,stock,true));
+        own.set(2,2);
+        assert own.get(1)==0 && own.hint().contains("Own ask");
+        try { own.instruction(); throw new AssertionError(); }
+        catch(IllegalArgumentException expected) { assert expected.getMessage().contains("Limit"); }
+        own.set(2,0);
+        assert own.get(1)==41;
+        var empty=new Products.Draft(s,stock,Products.order(s,stock,false));
+        empty.set(2,1);
+        assert empty.get(1)==0 && empty.hint().contains("No bid");
+        System.out.println("PASS desk-specific suggested limits, empty venues, own orders and preserved manual price");
         Exchange after=b.draft();
         after.act("p-buyer",0,b.revision,directed);
         assert TradingDesk.review(b,after,"p-buyer",directed,0,0).contains("fee on these fills 1");

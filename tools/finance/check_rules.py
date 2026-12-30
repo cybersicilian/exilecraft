@@ -83,6 +83,8 @@ def records(name, lines):
 def main():
     gson = parse_gson()
     sources = sorted(RULES.glob("*.java"))
+    sources.extend([ROOT/"libs/exile-rules/src/main/java/com/cybersicilian/exile/rules/Coins.java",
+                    ROOT/"mods/exile-core/src/main/java/com/cybersicilian/exile_core/purse/BeadText.java"])
     tests = {p.stem: p for p in HERE.glob("Check*.java") if p.stem != "CheckWorks"}
     if not sources or not (set(EXPORTS) | {"CheckFinance"}) <= tests.keys():
         raise SystemExit("Missing finance sources or acceptance probes")

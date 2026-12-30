@@ -1,5 +1,7 @@
 // Local dated evidence is shared by the claims register and matched returns.
 // Only the counter that filed the event can supply it. No resident IDs enter either view.
+import {seal} from "./desk_art.mjs";
+import {money} from "./desk_view.mjs";
 const titleReport=["Title register","Public credit paused for seven days"];
 const risks={
   WILDFIRE:["Wildfire"],FLOOD:["Flood"],TORNADO:["Tornado"],SACK:["Sacking"],
@@ -45,7 +47,7 @@ export function validLoss(a,day,row,integer){
 function measured(cause,lost,fmt){
   if(cause==="LABOUR")return fmt(lost)+(lost===1?" shift":" shifts")+" unfilled";
   if(cause==="FREIGHT")return fmt(lost)+" units short";
-  if(cause==="WRECK")return fmt(lost)+" beads";
+  if(cause==="WRECK")return money(lost);
   return fmt(lost)+" units";
 }
 export function period(events,market,day,rank,fmt){
@@ -56,7 +58,7 @@ export function period(events,market,day,rank,fmt){
       const [title,source]=risks[cause];
       if(harvest)return `<li>Day ${fmt(day)} · ${title} · ${cropChange(harvest,fmt)}<small>${sources[harvest.source][0]} · Days ${fmt(harvest.observed-1)}–${fmt(harvest.observed)}</small></li>`;
       const amount=lost?` · ${measured(cause,lost,fmt)}`:"";
-      const cover=paid?` · ${fmt(paid)} beads paid`:"";
+      const cover=paid?` · ${money(paid)} paid`:"";
       return `<li><b>Day ${fmt(day)}</b> · ${title}${amount}${cover}<small>${source||"Relief ledger"}</small></li>`;
     }).join("")}</ol>
     <a href="?market=${encodeURIComponent(market)}">Market Prices ↗</a>
@@ -76,7 +78,7 @@ export function claimsTable(filings,markets,fmt){
        <span role="cell"><i>Filed</i>${fmt(day)}</span>
        <span role="cell"><i>Source</i>${harvest?cropSource(harvest,fmt):source}</span>
        <span role="cell"><i>Impact</i>${harvest?cropChange(harvest,fmt):!lost&&office&&!marine?"—":measured(cause,lost,fmt)}</span>
-       <span role="cell"><i>Paid</i>${marine?fmt(paid)+" beads":office&&!freight?"—":freight?"Excluded from stores":excluded?"Excluded":fmt(paid)+" beads"}</span>
+       <span role="cell"><i>Paid</i>${marine?money(paid):office&&!freight?"—":freight?"Excluded from stores":excluded?"Excluded":money(paid)}</span>
       </div>`;
     }).join("")}</div>`;
 }
@@ -91,17 +93,17 @@ export function validGround(f,day,integer,row){
 export function groundReport(g,fmt){
   if(!g)return "";
   const title=!g.end?"Open · 28 days":(g.active?"Registered":"Suspended")+" to day "+fmt(g.end);
-  const ask=g.ask&&g.active?" · "+(g.end?"Resale ask ":"Grant ")+fmt(g.ask):"";
+  const ask=g.ask&&g.active?" · "+(g.end?"Resale ask ":"Grant ")+money(g.ask):"";
   return `<p class="ground"><b>Market Ground</b> · ${title}${ask}<br>
-    Seven-day turnover ${fmt(g.turnover)} · eligible sales this lease ${fmt(g.gross)} · rent paid ${fmt(g.rent)}<br>
-    One bead per ten settled by each other firm. Moving the square can stop rent. The lease conveys no building rights.</p>`;
+    Seven-day turnover ${money(g.turnover)} · eligible sales this lease ${money(g.gross)} · rent paid ${money(g.rent)}<br>
+    ${money(1)} per ${money(10)} settled by each other firm. Moving the square can stop rent. The lease conveys no building rights.</p>`;
 }
 
 const shifts={
   BANKER:[["HOARD","BANK","COOP"],"Banker","Loan Funded","An officer screened a further debt application. The borrower still has to pay."],
   UNDERWRITER:[["HOARD","BANK","BROKER","FUND"],"Underwriter","Issue Underwritten","Bought new shares to fund a working shift. “The prospectus guarantees a place in the queue for bad news.”"],
   BROKER:[["HOARD","BANK","BROKER","EXCHANGE"],"Broker","Orders Crossed","Cleared a price gap between desks. “A third party has invoiced them for the difference.”"],
-  EDITOR:[["HOARD","BANK","BROKER","EXCHANGE"],"Editor","The Daily Assay","A verified dispatch went to press for one bead plus wages. “We withhold the price of ink for fear of a run.”"],
+  EDITOR:[["HOARD","BANK","BROKER","EXCHANGE"],"Editor","The Daily Assay","A verified dispatch went to press for "+money(1)+" plus wages. “We withhold the price of ink for fear of a run.”"],
   ANALYST:[["HOARD","BANK","BROKER","FUND"],"Analyst","Stake Purchased","Bought an existing share after reviewing earnings. “Scrutiny confers no immunity to dragons.”"]
 };
 export function validShift(f,day,integer,row){
@@ -129,9 +131,9 @@ export function deskWork(f,headline,fmt){
   if(!r)return last;
   const day=r.wages?r.hired:r.posted;
   const label=r.wages?"Outside Hire":"Hiring Notice";
-  const result=r.wages?fmt(r.wages)+" paid for the shift, including the premium.":"No outside hire recorded.";
-  const detail='<p class="recruitment"><b>'+label+'</b> · Day '+fmt(day)+'<br>'+
-    'Posted day '+fmt(r.posted)+' for one bead · +'+fmt(r.bonus)+' per lot. '+result+
+  const result=r.wages?money(r.wages)+" paid for the shift, including the premium.":"No outside hire recorded.";
+  const detail='<p class="recruitment">'+seal("HIRED")+'<b>'+label+'</b> · Day '+fmt(day)+'<br>'+
+    'Posted day '+fmt(r.posted)+' for '+money(1)+' · +'+money(r.bonus)+' per lot. '+result+
     '<br>“The letter travelled first class. The applicant walked.”</p>';
   if(day<last.day)return {...last,detail:last.detail+detail};
   return {headline:label,day,detail:detail+'<small>'+last.headline+' · Day '+fmt(last.day)+'</small>'+last.detail};
@@ -140,9 +142,9 @@ function receiverReport(f,headline,fmt){
   const last=staffReport(f,headline,fmt),r=f.transfer;
   if(!r)return last;
   const label={BOND:"Corporate Bond",SOVEREIGN:"Treasury Bond",CONVERTIBLE:"Convertible Bond"}[r.kind];
-  const detail=`<p class="receiverTransfer"><b>Receiver Sale</b> · Day ${fmt(r.day)} · ${label}<br>
-    ${fmt(r.price)} beads paid for ${fmt(r.principal)} principal. The buyer can collect ${fmt(r.promised)} if the issuer pays.
-    Outstanding estate claims · ${fmt(f.debt)}. Depositors rank ahead of bonds.<br>
+  const detail=`<p class="receiverTransfer">${seal("ESTATES")}<b>Receiver Sale</b> · Day ${fmt(r.day)} · ${label}<br>
+    ${money(r.price)} paid for ${money(r.principal)} principal. The buyer can collect ${money(r.promised)} if the issuer pays.
+    Outstanding estate claims · ${money(f.debt)}. Depositors rank ahead of bonds.<br>
     “We sold the promise. Fulfilment was never in stock.”</p>`;
   if(r.day<last.day)return {...last,detail:last.detail+detail};
   return {headline:"Receiver Sale",day:r.day,detail:detail+`<small>${last.headline} · Day ${fmt(last.day)}</small>`+last.detail};
@@ -197,7 +199,7 @@ export function bridgeSchedule(f,schedule){
   if(!f.bridge)return "";
   const [face,live]=f.bridge,a=f.advance;
   const rows=[["⇢ Expected",a.due,a.promised-a.collected],[live?"⇠ Due":"⇠ If funded",a.due+2,face+1]];
-  return '<div class="bridge"><p><b>Bridge Bond · '+(live?"Signed":"Offered")+'</b> · '+face+
+  return '<div class="bridge"><p>'+seal("BANK")+'<b>Bridge Bond · '+(live?"Signed":"Offered")+'</b> · '+money(face)+
     ' principal to meet withdrawals. Deposits rank first.</p>'+schedule("Branch Cash Flow",["Day","Beads"],rows)+
     '<small>Unsecured. A missed collection can break both promises. “The road is closed. Interest travels on foot.”</small></div>';
 }

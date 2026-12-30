@@ -34,6 +34,7 @@ public final class TicketInput {
     }
     public String prompt() {
         return field.label()+" · "+field.caption(original)+" → "+display()+
+            (field.tender() && value()>0?" garnets · "+DeskMoney.amount(value()):"")+
             ((overflow || !digits.isEmpty() && value()==0)?" · Out of range":"");
     }
     public String choice(Statement s,int index) {
@@ -44,7 +45,7 @@ public final class TicketInput {
                 return code+" · "+stock.name()+(key.startsWith("p")?" · Preferred":"");
         }
         if(field.label().equals("Commodity"))
-            return code+" · "+s.stores().getOrDefault(code,0L)+" held · fixing "+s.quotes().get(code);
+            return code+" · "+s.stores().getOrDefault(code,0L)+" held · fixing "+DeskMoney.amount(s.quotes().get(code));
         if(code.equals("best")) return "Best Price Across Desks";
         if(field.label().equals("Charter"))
             return code.charAt(0)+code.substring(1).toLowerCase(Locale.ROOT);
