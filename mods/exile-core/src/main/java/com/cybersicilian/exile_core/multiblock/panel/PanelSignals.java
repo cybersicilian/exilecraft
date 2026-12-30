@@ -2,8 +2,10 @@ package com.cybersicilian.exile_core.multiblock.panel;
 
 import java.util.HashSet;
 import java.util.List;
+import java.util.Optional;
 import java.util.regex.Pattern;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.ItemStack;
 
 /** An observation, never a list of actions. Unknown readings are absent. Units and labels are translation keys. */
 public record PanelSignals(List<Point> points, List<Change> changes) {
@@ -26,6 +28,19 @@ public record PanelSignals(List<Point> points, List<Change> changes) {
                     || !Double.isFinite(threshold) || label.length()>192 || unit.length()>128)
                 throw new IllegalArgumentException("Invalid machine reading "+key);
         }
+        /** A real tool or retrievable stack. An aggregate slot's display icon has no durability of its own. */
+        public static Optional<Point> durability(ItemStack tool) {
+            if (tool.isEmpty() || !tool.isDamageableItem()) return Optional.empty();
+            int life=tool.getMaxDamage();
+            if (life<=0) return Optional.empty();
+            return Optional.of(new Point("wear",life-tool.getDamageValue(),life,0,"",tool.getDescriptionId()));
+        }
+
+        public static Point cycle(long elapsed, int period) {
+            return new Point("cycle",Math.clamp(elapsed,0,period),period,0,
+                    "exile_core.machine.dial.unit.ticks","exile_core.machine.dial.cycle");
+        }
+
         public Point named(String id) { return new Point(id,value,capacity,threshold,unit,label); }
         public Point requiring(double amount) { return new Point(key,value,capacity,amount,unit,label); }
     }

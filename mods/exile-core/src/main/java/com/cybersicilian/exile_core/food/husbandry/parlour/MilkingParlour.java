@@ -17,6 +17,7 @@ import com.cybersicilian.exile_core.multiblock.panel.MachinePanelSource;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
 import com.cybersicilian.exile_core.multiblock.panel.MachineRecord;
 import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
+import com.cybersicilian.exile_core.multiblock.panel.PanelSignals.Point;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -234,9 +235,13 @@ public final class MilkingParlour implements FormedBehaviour, MachinePanelSource
         return a instanceof IShearable s && !(a instanceof MushroomCow) && s.isShearable(null, new ItemStack(Items.SHEARS), level, a.blockPosition());
     }
 
+    private static int shearsSlot(IItemHandler rack) {
+        return find(rack, it -> it.is(Tags.Items.TOOLS_SHEAR));
+    }
+
     /** Clips one animal with shears from the rack, which wear as in a hand; the fleece goes to the rack. */
     private static Took shear(Animal a, ServerLevel level, IItemHandler rack) {
-        int slot = find(rack, it -> it.is(Tags.Items.TOOLS_SHEAR));
+        int slot = shearsSlot(rack);
         if (slot < 0 || !(a instanceof IShearable s)) return Took.NONE;
         if (!hasRoom(rack)) return Took.FULL;
         ItemStack shears = rack.extractItem(slot, 1, false);
@@ -369,6 +374,18 @@ public final class MilkingParlour implements FormedBehaviour, MachinePanelSource
 
     @Override
     public MachinePanel.Flow flow(FormedMachine m) { return ParlourPanel.flow(m); }
+
+    @Override
+    public List<Point> instruments(FormedMachine m) {
+        var readings = new ArrayList<Point>(2);
+        int period = m.data().getInt(PERIOD);
+        if (period > 0) readings.add(Point.cycle(period - (m.data().getLong(NEXT) - m.level().getGameTime()), period));
+        // The panel shows a count. Only the exact next pair of shears can tell us how many uses are left.
+        IItemHandler rack = rack(m, m.level());
+        int slot = rack == null ? -1 : shearsSlot(rack);
+        if (slot >= 0) Point.durability(rack.getStackInSlot(slot)).ifPresent(readings::add);
+        return readings;
+    }
 
     @Override
     public List<MachineSettings.Def> settings() { return ParlourPanel.SETTINGS; }

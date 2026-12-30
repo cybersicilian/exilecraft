@@ -99,18 +99,14 @@ final class MachineSensors {
         int n=0;
         for (var slot:panel.flow().in()) {
             var stack=slot.stack();
-            if (!stack.isEmpty() && stack.isDamageableItem()) {
-                int life=stack.getMaxDamage();
-                if (life>0) add(new Point("wear",life-stack.getDamageValue(),life,0,"",stack.getDescriptionId()));
-            }
+            if (slot.allows(Buffer.TAKE)) Point.durability(stack).ifPresent(this::add);
             if (n++==0 && (slot.allows(Buffer.PUT) || !stack.isEmpty()) && Float.isFinite(slot.fill()))
                 add(new Point("load",100*slot.fill(),100,0,KEY+"unit.percent",KEY+"inlet_load"));
         }
         var batch=panel.recipe().batch();
         if (batch!=null) {
             if (batch.ticks()>0 && Float.isFinite(panel.flow().progress()))
-                add(new Point("cycle",Math.round(Math.clamp(panel.flow().progress(),0,1)*batch.ticks()),batch.ticks(),
-                        0,KEY+"unit.ticks",KEY+"cycle"));
+                add(Point.cycle(Math.round(panel.flow().progress()*batch.ticks()),batch.ticks()));
             for (int k=0;k<Math.min(batch.costs().size(),MachinePanelCodec.MAX);k++) cost(k,batch.costs().get(k));
         }
         if (Float.isFinite(panel.flow().progress()) && panel.flow()!=MachinePanel.Flow.NONE)

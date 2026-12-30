@@ -162,6 +162,7 @@ public final class PortContractGameTest {
                 List.of(), new MachinePanel.Upgrades(List.of(tuned), 3, 2, 3, List.of(high), List.of(name, ghost)),
                 List.of(), false, List.of(1), List.of(), ports, true);
         var encoded = MachinePanelCodec.encode(access, panel);
+        instruments(access, panel, encoded);
         check(encoded.since(MachinePanelCodec.encode(access, panel)).mask() == 0, "identical snapshots differ");
         stack.shrink(1);
         var delta = MachinePanelCodec.encode(access, panel).since(encoded);
@@ -183,5 +184,30 @@ public final class PortContractGameTest {
                 && after.flow().in().getFirst().quantity().equals("2/4"), "missing cost, timing or storage reading");
         check(after.flow().in().getFirst().stack().getCount() == 1 && after.flow().in().getFirst().allows(MachinePanel.Buffer.PUT),
                 "stale click state");
+    }
+
+    private static void instruments(RegistryAccess access, MachinePanel panel, PanelBands original) {
+        var shears = new ItemStack(Items.SHEARS);
+        shears.setDamageValue(shears.getMaxDamage() / 2);
+        var wear = PanelSignals.Point.durability(shears).orElseThrow();
+        check(wear.capacity() == shears.getMaxDamage() && wear.value() == shears.getMaxDamage() - shears.getDamageValue()
+                && PanelSignals.Point.durability(ItemStack.EMPTY).isEmpty()
+                && PanelSignals.Point.durability(new ItemStack(Items.BRICK)).isEmpty(), "invalid remaining uses");
+        for (int action : new int[]{MachinePanel.Buffer.PUT, MachinePanel.Buffer.TAKE}) {
+            var tool = new MachinePanel.Buffer(shears, 1, 0, false, panel.name(), action);
+            var slot = new MachinePanel(panel.at(), panel.name(), panel.era(), panel.state(), panel.gauges(),
+                    new MachinePanel.Flow(List.of(tool), .5f, List.of()), panel.recipe(), panel.settings(), panel.upgrades(),
+                    panel.crew(), panel.worked(), panel.record(), panel.jobs(), panel.ports(), true);
+            var reading = MachineSensors.readings(slot).get("wear");
+            check(action == MachinePanel.Buffer.PUT ? reading == null : wear.equals(reading), "display icons have no wear");
+        }
+        var trace = new PanelSignals(List.of(wear, PanelSignals.Point.cycle(170, 600)),
+                List.of(new PanelSignals.Change(70, 12345, MachinePanel.Kind.BLOCKED, Component.literal("Full"))));
+        var observed = new MachinePanel(panel.at(), panel.name(), panel.era(), panel.state(), panel.gauges(), panel.flow(),
+                panel.recipe(), panel.settings(), panel.upgrades(), panel.crew(), panel.worked(), panel.record(), panel.jobs(),
+                panel.ports(), trace, true);
+        var delta = MachinePanelCodec.encode(access, observed).since(original);
+        check(Integer.bitCount(delta.mask()) == 1, "reading changed unrelated bands");
+        check(trace.equals(MachinePanelCodec.decode(access, delta.applyTo(original), true).signals()), "lost the wear or fault");
     }
 }
