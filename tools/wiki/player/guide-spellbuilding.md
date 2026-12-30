@@ -65,6 +65,8 @@ For a long spell, point at a glyph in the bottom row to read what it does. When 
 
 Start with one **form** to aim the spell. Add an **effect** to say what happens. Place an **augment** directly after the word it changes. A row can include several effects. Try each change in a spare slot so you always have a spell that works.
 
+A **filter** decides whether the rest of the spell runs. Put it before the effect you want to limit. If the test fails, earlier effects still count. In **Projectile → Filter: Dark → Amplify → Harm**, Amplify lets the spell work in a brighter spot. Move Amplify after Harm to strengthen the hit instead.
+
 | Glyphs in Order | Base Cost | Circle | Where to Aim |
 | --- | --- | --- | --- |
 | Projectile → Harm | 25 | 1 | Fire at a creature. Both words are in the starting book. |

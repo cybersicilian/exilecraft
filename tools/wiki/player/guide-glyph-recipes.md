@@ -2,7 +2,7 @@ Pack for the [[ars_nouveau:scribes_table|Scribe’s Table]] by looking up a glyp
 
 Hold the book and use the table while standing upright. Selecting a recipe spends **Resonance**. Drop the ingredients on the table, then take and use the finished glyph. Return to [[guide-spellbuilding|Spellbuilding]] to put it in a spell.
 
-- **Role** tells you where to put a word. Start with a form, add effects and put an augment after the word it changes. Search for **form** or **augment** to compare them.
+- **Role** tells you where to put a word. Start with a form and add effects. Place a filter before the effects you want to limit. Put an augment directly after the word it changes. Search for **form**, **effect**, **filter** or **augment** to compare them.
 - **Base cost** is the word’s share of a cast in Resonance before modifiers. The fee beside the ingredients is what you spend at the table. Your starting book already has **Projectile, Touch, Self, Break and Harm**.
 - **Act** shows when to look for a glyph. A book may open before all its materials are available. Conjure Water needs Certus Quartz from Act 7.
 - **School** tells you which [[guide-wand-decks|wand or staff]] can carry the spell. A dash means this word adds no school. Check the other words too.

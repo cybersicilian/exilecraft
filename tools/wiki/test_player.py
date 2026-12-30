@@ -71,6 +71,9 @@ class PlayerWikiTests(unittest.TestCase):
         self.assertTrue(all(action.strip() for action in actions.values()))
         self.assertEqual(actions["ars_nouveau.glyph_projectile"], "Fire a bolt")
         self.assertEqual(actions["ars_nouveau.glyph_harm"], "Deal damage")
+        filters = {key for key, glyph in glyphs.items() if glyph["role"] == "Filter"}
+        self.assertEqual(filters, {key for key in glyphs if ":glyph_filter_" in key})
+        self.assertEqual(actions["not_enough_glyphs.glyph_filter_dark"], "In darkness only")
         pairs = "exile_core.spell_page.pair."
         for key, action in language.items():
             if key.startswith(pairs):
@@ -94,7 +97,7 @@ class PlayerWikiTests(unittest.TestCase):
         self.assertIn("earth essence, 2 × Iron Ingot, flint, brass sheet or bell shard", first)
         self.assertIn("Conjure Magelight", first)
         self.assertIn("Effect · Base cost 25", first)
-        for role, count in [("Form", 12), ("Effect", 93), ("Augment", 13)]:
+        for role, count in [("Form", 12), ("Effect", 77), ("Filter", 16), ("Augment", 13)]:
             self.assertEqual(body.count(f"{role} · Base cost "), count)
         self.assertIn("Arrow, wilden spike", second)
         self.assertIn("millstone", second)
