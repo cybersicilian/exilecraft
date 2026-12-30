@@ -116,7 +116,7 @@ Run FatalHitGameTest (741fa3a5f2) and the short and duplicate sigil tests (6004a
 
 **2026-12-29 · [Economic Observatory](libs/exile-sim/observatory/README.md)** · 244cd26a3e labels public markets by village, nearby pin or chunk centre across the Almanac. 6c2018946. Seattle live boards, 26/26 visible quotes and 643/643 opening prices matched on days 59–61. Native and served replay agree. Day 61 had one copper less than forecast. Pair the game, database and viewer and trace dawn transactions in [#3798](https://github.com/cybersicilian/exilecraft/issues/3798).
 
-**2026-12-30 · #1821 #3838** · 24 reviews open. Compare 693596cd9. Pair-test #3838 P01 including Salvage, broken tools, machine failures, dated landmarks and town elders.
+**2026-12-30 · #1821 #3838** · 20 reviews open. Compare 693596cd9. Pair-test #3838 P01 including coaches, train roofs, ship decks and contraband quotes.
 
 **2026-12-29 · #3838 #3749 #3461 #1821** [Boon audit](tools/skills/mechanics_review.tsv) · 356 reviewed, 66 mechanical changes, 49 clarifications. Stable IDs and gem beads. Paired perk_verbs and hand_work pending.
 

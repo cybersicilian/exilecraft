@@ -98,6 +98,7 @@ final class PerkPicker extends Screen {
                                 case "Charge" -> net.minecraft.world.item.Items.RED_BANNER;
                                 case "Pack" -> net.minecraft.world.item.Items.CHEST;
                                 case "Cairn" -> net.minecraft.world.item.Items.COBBLESTONE;
+                                case "Destination" -> net.minecraft.world.item.Items.MINECART;
                                 case "Crossing" -> net.minecraft.world.item.Items.ENDER_PEARL;
                                 default -> key.startsWith("Blaze·") ? net.minecraft.world.item.Items.FLINT
                                         : net.minecraft.world.item.Items.BELL;

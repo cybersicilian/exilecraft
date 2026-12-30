@@ -14,18 +14,14 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.npc.AbstractVillager;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
-import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
  * Odd-jobs Wave 7 (#1821): 35 perks finishing 8 entire niche trees to 100% live:
@@ -97,9 +93,7 @@ public final class OddJobsWaveSevenPerks {
     public static void init() {
         NeoForge.EVENT_BUS.addListener(OddJobsWaveSevenPerks::onBlockUse);
         NeoForge.EVENT_BUS.addListener(OddJobsWaveSevenPerks::onEntityUse);
-        NeoForge.EVENT_BUS.addListener(OddJobsWaveSevenPerks::onItemUse);
         OffMap.init();
-        NeoForge.EVENT_BUS.addListener(OddJobsWaveSevenPerks::onTick);
     }
 
     /** Forgery: stamps a forged document as aged/masterwork/trade writ. */
@@ -173,50 +167,5 @@ public final class OddJobsWaveSevenPerks {
             return;
         }
 
-    }
-
-    private static void onItemUse(PlayerInteractEvent.RightClickItem event) {
-        if (!(event.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
-        if (event.getHand() != InteractionHand.MAIN_HAND) return;
-        ServerLevel level = p.serverLevel();
-        // Copyist is an explicit choice in FieldObjects. Forgery checks the other four perks at the desk or stop.
-
-        // Legend Of The Road: the real behaviour lives with the law now (#1501).
-
-        // Hitchhiking: Backseat & Are We There Yet while riding
-        if (p.isPassenger()) {
-            Entity vehicle = p.getVehicle();
-            if (vehicle != null && ExileSkills.has(p, BACKSEAT)) {
-                Vec3 nudge = p.getLookAngle().scale(0.35);
-                vehicle.push(nudge.x, 0.0, nudge.z);
-                Cue.done(level, p.blockPosition());
-                ExileXp.awardFirst(p, Skill.named("hitchhiking"), 4.0, "backseat");
-            }
-            if (ExileSkills.has(p, ARE_WE_THERE_YET)) {
-                Cue.done(level, p.blockPosition());
-                ExileXp.awardFirst(p, Skill.named("hitchhiking"), 4.0, "are_we_there_yet");
-            }
-        }
-    }
-
-    private static void onTick(PlayerTickEvent.Post event) {
-        if (!(event.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
-        if (p.tickCount % 20 != 0) return;
-        ServerLevel level = p.serverLevel();
-
-        // Lie In Wait: the real behaviour lives with the law now (#1501).
-
-        // Hitchhiking: Lookout (from passenger seat highlight hostiles ahead) & Roof Rider (steady atop moving vehicle)
-        if (p.isPassenger() && ExileSkills.has(p, LOOKOUT)) {
-            for (Mob m : level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(32.0), e -> e instanceof Enemy && e.isAlive())) {
-                m.addEffect(new MobEffectInstance(MobEffects.GLOWING, 40, 0, false, false));
-            }
-        }
-        if (ExileSkills.has(p, ROOF_RIDER)) {
-            boolean atopEntity = !level.getEntities(p, p.getBoundingBox().move(0, -0.5, 0)).isEmpty();
-            if (atopEntity) {
-                p.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 30, 0, false, false));
-            }
-        }
     }
 }

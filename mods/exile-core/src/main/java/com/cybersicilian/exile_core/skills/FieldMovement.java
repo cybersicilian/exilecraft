@@ -10,7 +10,6 @@ import com.cybersicilian.exile_core.cue.Cue;
 import java.util.*;
 import net.minecraft.core.*;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.*;
 import net.minecraft.tags.*;
@@ -26,8 +25,6 @@ import net.neoforged.neoforge.event.entity.living.*;
 import net.neoforged.neoforge.event.entity.player.*;
 import static com.cybersicilian.exile_core.skills.PerkAction.*;
 import com.cybersicilian.exile_core.sky.LocalSky;
-import net.minecraft.world.entity.vehicle.Boat;
-import net.minecraft.world.entity.vehicle.AbstractMinecart;
 
 final class FieldMovement {
     static void init() {
@@ -90,22 +87,7 @@ final class FieldMovement {
             line(c.p,bow,bow.add(wind.normalize().scale(Math.min(6,2 + 2 * wind.length()))));
             return true;
         });
-        add("hitchhiking.thumb", "an empty hand", "Signal a passing boat or cart.",
-                c -> c.h.isEmpty() && !c.p.isPassenger(), c -> {
-            var ride = near(c.p,Entity.class,9).stream()
-                    .filter(e -> (e instanceof Boat || e instanceof AbstractMinecart)
-                            && e.getDeltaMovement().horizontalDistanceSqr()>.0001 && c.p.hasLineOfSight(e))
-                    .min(Comparator.comparingDouble(e -> c.p.distanceToSqr(e))).orElse(null);
-            if (ride==null) return false;
-            push(ride,ride.getDeltaMovement().multiply(.25,1,.25));
-            return true;
-        });
-        add("hitchhiking.good_company", "a ride with a driver", "Tell the driver a story to extend your ride.",
-                c -> c.p.isPassenger() && c.p.getVehicle().getControllingPassenger() instanceof Mob, c -> {
-            Mob driver=(Mob)c.p.getVehicle().getControllingPassenger();
-            var next=c.l.findNearestMapStructure(StructureTags.VILLAGE,c.p.blockPosition().relative(c.p.getDirection(),300),3,false);
-            return next!=null && driver.getNavigation().moveTo(next.getX(),next.getY(),next.getZ(),1);
-        });
+        Hitchhiking.register();
         add("last_legs.crawl", "", "Drag yourself forward while injured.",
                 c -> FieldMedicine.weak(c.p) && c.p.onGround(), c -> { push(c.p,c.p.getLookAngle().multiply(.16,0,.16)); return true; });
         add("running_away.duck_in", "hay, tall grass or a barrel", "Duck into cover.",

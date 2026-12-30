@@ -101,7 +101,7 @@ final class PerkAction {
 
     // A menu is a short-lived offer, never authority to run an action on another target.
     record Offer(long expires, net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> world,
-            UUID owner, UUID target, UUID vehicle, BlockPos block, BlockPos fluid, ItemStack main, ItemStack off, Set<String> ids,
+            UUID owner, UUID target, UUID vehicle, Hitchhiking.Target ride, BlockPos block, BlockPos fluid, ItemStack main, ItemStack off, Set<String> ids,
             boolean crouched, ItemStack selected, Map<String,ItemStack> hats) {
         boolean valid(PerkAction c,String id) {
             if (!world.equals(c.l.dimension()) || expires < c.now || !ids.contains(id)
@@ -109,6 +109,10 @@ final class PerkAction {
                 return false;
             // On moving water the block under the cursor changes every few ticks. The vessel and
             // any named swimmer are the actual targets. RescueLine rechecks the swimmer on selection.
+            if (id.startsWith("hitchhiking.")) {
+                c.ride = ride;
+                return Objects.equals(vehicle,vehicleOf(c.p)) && Hitchhiking.valid(c.p,id,ride);
+            }
             if (id.startsWith("helm.")) return Objects.equals(vehicle,vehicleOf(c.p));
             return Objects.equals(target,c.target==null?null:Characters.idOf(c.target))
                     && (!id.equals("feat.trusted_hand") || crouched || ItemStack.matches(selected,c.selected()))
@@ -173,7 +177,7 @@ final class PerkAction {
             if (rows.isEmpty()) Cue.no(p);
             else {
                 offers.put(p,new Offer(c.now+1200,c.l.dimension(),Characters.id(p),
-                        c.target==null?null:Characters.idOf(c.target),vehicleOf(p),c.block?c.b:null,c.fluid,
+                        c.target==null?null:Characters.idOf(c.target),vehicleOf(p),c.ride,c.block?c.b:null,c.fluid,
                         c.h.copy(),c.o.copy(),ids,c.crouched,c.selected().copy(),hats));
                 ToClient.send(p,new Choices(rows));
             }
@@ -189,7 +193,7 @@ final class PerkAction {
             var hats = HatTricks.options(c,rows,ids,Integer.parseInt(id.substring(HatTricks.MORE.length())));
             if (hats.isEmpty()) { Cue.no(p); return; }
             offers.put(p,new Offer(c.now+1200,c.l.dimension(),Characters.id(p),
-                    c.target==null?null:Characters.idOf(c.target),vehicleOf(p),c.block?c.b:null,c.fluid,
+                    c.target==null?null:Characters.idOf(c.target),vehicleOf(p),c.ride,c.block?c.b:null,c.fluid,
                     c.h.copy(),c.o.copy(),ids,c.crouched,c.selected().copy(),hats));
             ToClient.send(p,new Choices(rows));
             return;
@@ -219,6 +223,7 @@ final class PerkAction {
 
     boolean crouched;
     private ItemStack selected() { return target instanceof ServerPlayer q ? q.getMainHandItem() : ItemStack.EMPTY; }
+    Hitchhiking.Target ride;
     final ServerPlayer p;
     final ServerLevel l;
     final ItemStack h, o;

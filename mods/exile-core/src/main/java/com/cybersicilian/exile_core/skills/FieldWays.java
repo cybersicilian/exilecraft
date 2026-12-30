@@ -37,6 +37,9 @@ final class FieldWays {
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e)->{
             if(e.getEntity() instanceof ServerPlayer p) sync(p);
         });
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerRespawnEvent e)->{
+            if (e.getEntity() instanceof ServerPlayer p) sync(p);
+        });
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerChangedDimensionEvent e)->{
             if(e.getEntity() instanceof ServerPlayer p) {
                 if (has(p, ExplorationPerks.WORLDWALKER))
@@ -283,7 +286,7 @@ final class FieldWays {
     static void sync(ServerPlayer p) {
         var d=state(p);
         var rows=new ArrayList<String>(); rows.add("#pins");
-        for(String key:List.of("Cairn","Pack","Meeting","Charge","Crossing")) if(d.contains("pin"+key) && d.getString("world"+key).equals(p.level().dimension().location().toString()))
+        for(String key:List.of("Cairn","Pack","Meeting","Charge","Crossing","Destination")) if(d.contains("pin"+key) && d.getString("world"+key).equals(p.level().dimension().location().toString()))
             rows.add(key+" "+d.getLong("pin"+key));
         var team = Fellows.party(p).orElse(null);
         if (team==null) SHOWN.remove(p);

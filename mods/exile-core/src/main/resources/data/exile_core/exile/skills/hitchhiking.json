@@ -59,23 +59,23 @@
           "text": "hold out a thumb and a passing cart or boat slows for you",
           "level": 5,
           "needs": "an empty hand",
-          "how": "Alt + Use · Signal a passing boat or cart."
+          "how": "Alt + Use · Slow an empty cart or a party boat. Signal other pilots."
         },
         {
           "id": "good_company",
           "name": "Good Company",
           "text": "tell the driver a story and they take you one town further",
           "level": 10,
-          "needs": "a ride with a driver",
-          "how": "Alt + Use · Tell the driver a story to extend your ride."
+          "needs": "a paid coach arrival",
+          "how": "Alt + Use · Tell the driver a story within two minutes. Choose one adjoining town. Only border tolls apply."
         },
         {
           "id": "backseat",
           "name": "Backseat",
           "text": "as a passenger, nudge the steering once",
           "level": 15,
-          "needs": "a seat",
-          "how": "As a passenger, nudge the steering once."
+          "needs": "a party boat or stopped minecart",
+          "how": "Alt + Use · Look to one side to nudge the tiller or along a rail to push off once per ride."
         },
         {
           "id": "nap_in_transit",
@@ -83,7 +83,7 @@
           "text": "a ride counts as rest",
           "level": 25,
           "needs": "a seat",
-          "how": "Works by itself: a ride counts as rest."
+          "how": "Spend a minute moving in a passenger seat to rest. Stopping pauses the nap. Changing rides ends it."
         },
         {
           "id": "lookout",
@@ -91,23 +91,23 @@
           "text": "from a passenger seat, see hostiles ahead on the route",
           "level": 40,
           "needs": "a passenger seat",
-          "how": "Works by itself: from a passenger seat, hostiles ahead on the route show."
+          "how": "Travel as a passenger to see threats along the route. Only you see their outlines."
         },
         {
           "id": "are_we_there_yet",
           "name": "Are We There Yet",
           "text": "ask and the vehicle's destination marks your map",
           "level": 65,
-          "needs": "a passenger seat",
-          "how": "Ask the driver and the vehicle's destination marks your map."
+          "needs": "a passenger train or minecart",
+          "how": "Alt + Use · Mark the next station, brake or end of track."
         },
         {
           "id": "roof_rider",
           "name": "Roof Rider",
           "text": "ride on top of a train or ship as if in a seat",
           "level": 90,
-          "needs": "a train or ship",
-          "how": "Ride on top of a train or ship as if in a seat."
+          "needs": "a train roof or ship deck",
+          "how": "Alt + Use · Sit where you stand on a train or ship. Crouch to dismount. From a seat, change to a passing cart or party boat."
         }
       ]
     }

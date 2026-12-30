@@ -2179,24 +2179,24 @@
   "how": "Ask for news. Only a new tale uses your daily turn, shared across towns."
  },
  "hitchhiking.are_we_there_yet": {
-  "needs": "a passenger seat",
-  "how": "Ask the driver and the vehicle's destination marks your map."
+  "needs": "a passenger train or minecart",
+  "how": "Alt + Use · Mark the next station, brake or end of track."
  },
  "hitchhiking.backseat": {
-  "needs": "a seat",
-  "how": "As a passenger, nudge the steering once."
+  "needs": "a party boat or stopped minecart",
+  "how": "Alt + Use · Look to one side to nudge the tiller or along a rail to push off once per ride."
  },
  "hitchhiking.lookout": {
   "needs": "a passenger seat",
-  "how": "Works by itself: from a passenger seat, hostiles ahead on the route show."
+  "how": "Travel as a passenger to see threats along the route. Only you see their outlines."
  },
  "hitchhiking.nap_in_transit": {
   "needs": "a seat",
-  "how": "Works by itself: a ride counts as rest."
+  "how": "Spend a minute moving in a passenger seat to rest. Stopping pauses the nap. Changing rides ends it."
  },
  "hitchhiking.roof_rider": {
-  "needs": "a train or ship",
-  "how": "Ride on top of a train or ship as if in a seat."
+  "needs": "a train roof or ship deck",
+  "how": "Alt + Use · Sit where you stand on a train or ship. Crouch to dismount. From a seat, change to a passing cart or party boat."
  },
  "hoarding.bulk_lot": {
   "needs": "",
@@ -3882,8 +3882,8 @@
   "how": "Pour a crucible holding twice a mould's metal: it casts two parts at once."
  },
  "smuggling.dead_drop": {
-  "needs": "a barrel and contraband",
-  "how": "Place a barrel in a town that has a fence and leave banned goods in it: at the turn of the day, while you're about, the fence's runner takes them and leaves beads."
+  "needs": "a town with a fence",
+  "how": "Place a barrel outside a cove. Leave banned goods inside. The runner leaves gem beads at dawn while you and the drop are present."
  },
  "smuggling.mule": {
   "needs": "a pack animal",
@@ -3898,8 +3898,8 @@
   "how": "At night, aboard a boat, a town's guards neither stop nor shadow you."
  },
  "smuggling.smuggler_s_cove": {
-  "needs": "a barrel in your home",
-  "how": "Place a barrel under cover in your own home: it works as a dead drop anywhere, paying the fence's premium for any banned good."
+  "needs": "a covered cellar or sea cave",
+  "how": "Place a barrel between walls under a double roof, beneath your home bed or by ocean water. Crouch and use banned goods twice to quote and sell the held stack."
  },
  "sneaking.cling": {
   "needs": "a wall",
@@ -6310,11 +6310,11 @@
  },
  "hitchhiking.thumb": {
   "needs": "an empty hand",
-  "how": "Alt + Use · Signal a passing boat or cart."
+  "how": "Alt + Use · Slow an empty cart or a party boat. Signal other pilots."
  },
  "hitchhiking.good_company": {
-  "needs": "a ride with a driver",
-  "how": "Alt + Use · Tell the driver a story to extend your ride."
+  "needs": "a paid coach arrival",
+  "how": "Alt + Use · Tell the driver a story within two minutes. Choose one adjoining town. Only border tolls apply."
  },
  "hoarding.sit_on_it": {
   "needs": "a store",

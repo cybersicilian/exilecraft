@@ -3,14 +3,8 @@ package com.cybersicilian.exile_core.skills;
 import com.cybersicilian.exile_core.company.Fellows;
 import com.cybersicilian.exile_core.event.CombatEvents;
 import com.cybersicilian.exile_core.event.NicheActs;
-import java.util.Map;
-import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.stats.Stats;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -41,11 +35,8 @@ public final class AlongsidePerks {
     public static final String WATCH_YOUR_BACK = "social.watch_your_back", SAFETY_CATCH = "gunsmithing.safety_catch",
             NAP_IN_TRANSIT = "hitchhiking.nap_in_transit", FLYING_V = "gliding.flying_v", PASS_IT_OVER = "social.pass_it_over";
     static final double WATCH_REACH = 16, V_REACH = 8, PASS_REACH = 16;
-    static final int GLOW = 100, NAP = 1200;
+    static final int GLOW = 100;
     static final String SAFETY = "exile_safety_catch";
-
-    /** Nap in Transit: since when each player has ridden as a passenger. */
-    private static final Map<UUID, Long> RIDING = new ConcurrentHashMap<>();
 
     private AlongsidePerks() {}
 
@@ -90,23 +81,8 @@ public final class AlongsidePerks {
     private static void onTick(PlayerTickEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || !p.isAlive()) return;
         com.cybersicilian.exile_core.net.PrivateGlow.tick(p);
-        if (p.tickCount % 20 == 0) nap(p);
+        Hitchhiking.tick(p);
         if (ExileSkills.has(p, FLYING_V) && GlidePerks.gliding(p) && NicheActs.real(p)) flyingV(p);
-    }
-
-    private static void nap(ServerPlayer p) {
-        Entity ride = p.getVehicle();
-        boolean passenger = ride != null && ride.getControllingPassenger() != p && ExileSkills.has(p, NAP_IN_TRANSIT) && NicheActs.real(p);
-        if (!passenger) {
-            RIDING.remove(p.getUUID());
-            return;
-        }
-        long now = p.level().getGameTime();
-        long since = RIDING.computeIfAbsent(p.getUUID(), k -> now);
-        if (now - since >= NAP) {
-            p.resetStat(Stats.CUSTOM.get(Stats.TIME_SINCE_REST));
-            RIDING.put(p.getUUID(), now);
-        }
     }
 
     /** Flying V: a gliding party member behind the leader is drawn up to the leader's speed. */
