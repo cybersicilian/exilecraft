@@ -57,6 +57,8 @@ public final class FieldSociety {
         boolean memo(ServerPlayer p,BlockPos station);
     }
     public static Town host;
+    /** The roads module supplies the current trip, including unseen members of an escort. */
+    public static java.util.function.Predicate<Mob> roadWalker = m -> false;
     static boolean speaker(PerkAction c) { return c.town() && host!=null; }
     static boolean talk(PerkAction c,String topic) {
         String answer=host.story(c.p,c.mob,topic);
@@ -138,10 +140,11 @@ public final class FieldSociety {
                 c -> speaker(c), FieldNews::exchange);
         add("gossip.over_the_fence", "an awake adult with a trade", "Check the local supply and the wage for hiring this worker.",
                 c -> speaker(c) && !host.story(c.p,c.mob,"work_quote").isBlank(), c -> talk(c,"work_quote"));
-        add("highway_robbery.mask_up", "cloth", "Mask your face on the road.",
+        add("highway_robbery.mask_up", "cloth", "Tie a mask for one minute. It conceals you on the road.",
                 c -> c.hand(".*(cloth|wool)"), c -> { c.h.shrink(1); return c.buff("roadMask",1200); });
-        add("highway_robbery.stand_and_deliver", "a lone traveller", "Halt them for a moment.",
-                c -> speaker(c) && near(c.p,Mob.class,8).stream().filter(PerkAction::town).count()==1, c -> halt(c));
+        add("highway_robbery.stand_and_deliver", "a lone traveller on the road", "Stop a lone traveller for five seconds.",
+                c -> speaker(c) && host.road(c.p) && (roadWalker.test(c.mob) || c.mob instanceof net.minecraft.world.entity.npc.WanderingTrader)
+                        && near(c.p,Mob.class,8).stream().noneMatch(m -> m != c.mob && town(m)), FieldSociety::halt);
         add("history.ask_the_elders", "a town elder", "Ask who founded the town.",
                 c -> speaker(c), c -> talk(c,"founder"));
         add("hugging.group_hug", "two friends", "Embrace two nearby party members.",
@@ -327,7 +330,10 @@ public final class FieldSociety {
     public static boolean unrecognised(ServerPlayer p,Entity seen) {
         if(FeatTown.anonymous(p,seen))return true;
         if(FieldNews.elsewhere(p,seen)) return true;
-        return active(p,"roadMask") && host!=null && host.road(p);
+        return roadMask(p);
+    }
+    public static boolean roadMask(ServerPlayer p) {
+        return active(p,"roadMask") && has(p,"highway_robbery.mask_up") && host!=null && host.road(p);
     }
     static boolean masked(ServerPlayer p) { return active(p,"roadMask") || has(p,"criminal.hood_up") && FieldSignals.covered(p,p.getItemBySlot(EquipmentSlot.HEAD),"hood"); }
     public static boolean quiet(ServerPlayer p) {

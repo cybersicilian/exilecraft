@@ -46,56 +46,56 @@
           "name": "Comment",
           "text": "leave a note on a line and anyone who opens the program sees what it is for",
           "level": 5,
-          "needs": "named paper",
-          "how": "Alt + Use · Attach a comment to this program."
+          "needs": "a local program you wrote",
+          "how": "Type note FILE LINE WORDS at the terminal. Use - for the words to erase a note. Anyone using edit FILE sees the notes."
         },
         {
           "id": "step_through",
           "name": "Step Through",
           "text": "run a program one line at a time, at a key press",
           "level": 10,
-          "needs": "a program with an adjacent button",
-          "how": "Alt + Use · Pulse the clock by one step."
+          "needs": "a local Lua program",
+          "how": "Type step FILE. Press Enter for each line or Q to stop."
         },
         {
           "id": "rubber_duck",
           "name": "Rubber Duck",
           "text": "talk a program through to an Animatronic and it points at the wrong line",
           "level": 15,
-          "needs": "an animatronic",
-          "how": "Talk a program through to an animatronic and it points at the wrong line."
+          "needs": "your program and an adjacent Animatronic",
+          "how": "Type duck FILE to run it. On an error the Animatronic points and the terminal shows the line."
         },
         {
           "id": "watchdog",
           "name": "Watchdog",
           "text": "a program of yours that crashes restarts itself once",
           "level": 25,
-          "needs": "a program",
-          "how": "Works by itself: a program of yours that crashes restarts itself once."
+          "needs": "a program you wrote",
+          "how": "While you are awake, the shell retries your program once if it crashes. A deliberate stop stays stopped."
         },
         {
           "id": "turtle_recall",
           "name": "Turtle Recall",
           "text": "call your turtles home from wherever they are, with what they carry",
           "level": 40,
-          "needs": "a turtle",
-          "how": "Call your turtles home from wherever they are, with what they carry."
+          "needs": "one compass and a turtle you placed and started",
+          "how": "Alt + Use · Bind the compass to your turtle. Use it on a clear landing face to call that turtle with its cargo. Crouch to unlink."
         },
         {
           "id": "puppet_show",
           "name": "Puppet Show",
           "text": "an Animatronic running your program performs, and townsfolk gather to watch and like you for it",
           "level": 65,
-          "needs": "an animatronic running your program",
-          "how": "Run a program on an animatronic and townsfolk gather to watch and like you for it."
+          "needs": "your program and an adjacent Animatronic",
+          "how": "Type puppet FILE. End in a new pose within two minutes. Nearby townsfolk gather and can thank you once a day."
         },
         {
           "id": "remote_hands",
           "name": "Remote Hands",
           "text": "once a day, take a turtle's view and drive it yourself for a minute",
           "level": 90,
-          "needs": "a turtle",
-          "how": "Once a day, take a turtle's view and drive it yourself for a minute."
+          "needs": "a powered-down turtle you placed",
+          "how": "Alt + Use · Drive from its camera for a minute once a day. Use movement keys to drive and turn, jump and crouch for height, Esc to leave."
         }
       ]
     }

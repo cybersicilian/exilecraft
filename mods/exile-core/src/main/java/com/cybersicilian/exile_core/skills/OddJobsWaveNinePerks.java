@@ -104,7 +104,6 @@ public final class OddJobsWaveNinePerks {
             WAXED_RIND_KEY = "exile_preserving_waxed",
             SALVAGE_REBUILT_KEY = "exile_salvage_rebuilt";
 
-    private static final String REMOTE_HANDS_DAY = "exile_remote_hands_day";
 
     private OddJobsWaveNinePerks() {}
 
@@ -156,13 +155,6 @@ public final class OddJobsWaveNinePerks {
         return stack.getItem() instanceof Camera camera && camera.isActive(stack);
     }
 
-    /** Whether a block is a computer, turtle, or animatronic/mechanical puppet. */
-    public static boolean isProgramBlock(BlockState state) {
-        String path = BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath();
-        return path.contains("computer") || path.contains("turtle") || path.contains("animatronic")
-                || path.contains("monitor") || state.is(Blocks.COMMAND_BLOCK) || state.is(Blocks.OBSERVER);
-    }
-
     private static void onBlockUse(PlayerInteractEvent.RightClickBlock event) {
         if (!(event.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
         if (event.getHand() != InteractionHand.MAIN_HAND) return;
@@ -184,32 +176,6 @@ public final class OddJobsWaveNinePerks {
             return;
         }
 
-        // Programming: Rubber Duck, Watchdog, Turtle Recall, Puppet Show, Remote Hands on computer/observer blocks
-        if (p.isSecondaryUseActive() && isProgramBlock(state)) {
-            if (ExileSkills.has(p, RUBBER_DUCK)) {
-                level.sendParticles(ParticleTypes.ENCHANT, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 8, 0.3, 0.3, 0.3, 0.02);
-                ExileXp.awardFirst(p, Skill.named("programming"), 4.0, "rubber_duck");
-            }
-            if (ExileSkills.has(p, WATCHDOG)) ExileXp.awardFirst(p, Skill.named("programming"), 4.0, "watchdog");
-            if (ExileSkills.has(p, TURTLE_RECALL)) ExileXp.awardFirst(p, Skill.named("programming"), 5.0, "turtle_recall");
-            if (ExileSkills.has(p, PUPPET_SHOW)) {
-                for (AbstractVillager v : level.getEntitiesOfClass(AbstractVillager.class, p.getBoundingBox().inflate(16.0), LivingEntity::isAlive)) {
-                    v.getNavigation().moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 1.0);
-                    level.sendParticles(ParticleTypes.HEART, v.getX(), v.getY() + 2.0, v.getZ(), 2, 0.2, 0.2, 0.2, 0.01);
-                }
-                ExileXp.awardFirst(p, Skill.named("programming"), 6.0, "puppet_show");
-            }
-            if (ExileSkills.has(p, REMOTE_HANDS)) {
-                long day = level.getDayTime() / 24000L;
-                if (p.getPersistentData().getLong(REMOTE_HANDS_DAY) != day) {
-                    p.getPersistentData().putLong(REMOTE_HANDS_DAY, day);
-                    p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 1200, 0, false, false));
-                    ExileXp.awardFirst(p, Skill.named("programming"), 7.0, "remote_hands:" + day);
-                }
-            }
-            Cue.done(level, pos);
-            return;
-        }
     }
 
     private static void onBlockBreak(BlockEvent.BreakEvent event) {

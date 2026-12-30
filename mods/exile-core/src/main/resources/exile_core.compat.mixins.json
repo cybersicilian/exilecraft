@@ -26,6 +26,7 @@
     "computercraft.TurtleFuelMixin",
     "computercraft.TurtleToolDamageMixin",
     "computercraft.FsApiMixin",
+    "computercraft.TurtleMoveMixin",
     "pack.BackpackOpenPayloadMixin",
     "pack.BackpackContextItemAccess",
     "pack.TransferLockedRowsMixin",

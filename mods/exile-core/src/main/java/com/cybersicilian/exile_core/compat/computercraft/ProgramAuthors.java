@@ -28,7 +28,7 @@ public final class ProgramAuthors extends SavedData {
     static final int MAX_FILES = 256;
 
     /** {@code author} is a character id ({@link Characters#id}); data from before characters holds the account's. */
-    record Entry(UUID author, long paidDay) {}
+    record Entry(UUID author, long paidDay, LineNotes notes) {}
 
     // Runtime attribution only. A new server session needs a new run of an authored program.
     private final Map<Integer, UUID> lastRun = new HashMap<>();
@@ -60,8 +60,11 @@ public final class ProgramAuthors extends SavedData {
     public static void written(MinecraftServer server, int computer, String path, UUID author) {
         ProgramAuthors data = get(server);
         LinkedHashMap<String, Entry> files = data.computers.computeIfAbsent(computer, k -> new LinkedHashMap<>());
-        files.remove(norm(path));
-        files.put(norm(path), new Entry(author, Long.MIN_VALUE));
+        Entry previous = files.remove(norm(path));
+        Entry current = previous != null && author.equals(previous.author())
+                ? new Entry(author, previous.paidDay(), previous.notes().copy())
+                : new Entry(author, Long.MIN_VALUE, new LineNotes());
+        files.put(norm(path), current);
         while (files.size() > MAX_FILES) files.remove(files.keySet().iterator().next());
         data.setDirty();
     }
@@ -70,9 +73,21 @@ public final class ProgramAuthors extends SavedData {
     public static void carried(MinecraftServer server, int computer, String from, String to, boolean move) {
         ProgramAuthors data = get(server);
         Map<String, Entry> files = data.computers.get(computer);
-        Entry e = files == null ? null : move ? files.remove(norm(from)) : files.get(norm(from));
-        if (e != null) written(server, computer, to, e.author());
-        else if (files != null && files.remove(norm(to)) != null) data.setDirty();
+        if (files == null) return;
+        String source = norm(from), dest = norm(to);
+        if (source.equals(dest)) return;
+        Map<String, Entry> carried = new LinkedHashMap<>();
+        files.forEach((key, e) -> {
+            if (key.equals(source) || key.startsWith(source + "/"))
+                carried.put(dest + key.substring(source.length()), new Entry(e.author(), e.paidDay(), e.notes().copy()));
+        });
+        if (move) data.deleted(computer, source);
+        data.deleted(computer, dest);
+        for (var entry : carried.entrySet()) {
+            files.put(entry.getKey(), entry.getValue());
+            if (files.size() > MAX_FILES) files.remove(files.keySet().iterator().next());
+        }
+        if (!carried.isEmpty()) data.setDirty();
     }
 
     /** A program opened to run: its author, if awake, trains, once per program per Minecraft day. */
@@ -83,11 +98,12 @@ public final class ProgramAuthors extends SavedData {
         Entry e = files == null ? null : files.get(norm(path));
         long day = server.overworld().getDayTime() / 24000L;
         if (e == null) { data.lastRun.remove(computer); return; }
+        e.notes().seen();
         data.lastRun.put(computer, e.author());
         if (e.paidDay() == day) return;
         var author = Characters.awake(server, e.author());
         if (author == null) return;
-        files.put(norm(path), new Entry(e.author(), day));
+        files.put(norm(path), new Entry(e.author(), day, e.notes()));
         data.setDirty();
         NicheActs.credit(author, NicheMods.PROGRAM, ResourceLocation.fromNamespaceAndPath("computercraft", "program"), 0);
     }
@@ -99,6 +115,19 @@ public final class ProgramAuthors extends SavedData {
         return e == null ? null : e.author();
     }
 
+    @Nullable
+    Entry file(int computer, String path) {
+        var files = computers.get(computer);
+        return files == null ? null : files.get(norm(path));
+    }
+
+    void deleted(int computer, String path) {
+        var files = computers.get(computer);
+        if (files == null) return;
+        String key = norm(path);
+        if (files.keySet().removeIf(p -> p.equals(key) || p.startsWith(key + "/"))) setDirty();
+    }
+
     private static ProgramAuthors load(CompoundTag tag, HolderLookup.Provider registries) {
         ProgramAuthors data = new ProgramAuthors();
         for (String id : tag.getAllKeys()) {
@@ -106,7 +135,7 @@ public final class ProgramAuthors extends SavedData {
             LinkedHashMap<String, Entry> map = new LinkedHashMap<>();
             for (String path : files.getAllKeys()) {
                 CompoundTag f = files.getCompound(path);
-                if (f.hasUUID("author")) map.put(path, new Entry(f.getUUID("author"), f.getLong("paid")));
+                if (f.hasUUID("author")) map.put(path, new Entry(f.getUUID("author"), f.getLong("paid"), LineNotes.load(f)));
             }
             try {
                 data.computers.put(Integer.parseInt(id), map);
@@ -125,6 +154,7 @@ public final class ProgramAuthors extends SavedData {
                 CompoundTag f = new CompoundTag();
                 f.putUUID("author", e.author());
                 f.putLong("paid", e.paidDay());
+                e.notes().save(f);
                 t.put(path, f);
             });
             tag.put(Integer.toString(id), t);

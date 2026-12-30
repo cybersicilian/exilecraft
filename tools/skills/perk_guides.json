@@ -2140,23 +2140,23 @@
  },
  "highway_robbery.legend_of_the_road": {
   "needs": "a mask",
-  "how": "Wear your mask; that region's caravans hand over without a fight but ride with twice the escort."
+  "how": "Cover your face to force a handover. For seven days, new caravans within 1,024 blocks travel with twice the escort, at least one."
  },
  "highway_robbery.lie_in_wait": {
   "needs": "",
-  "how": "Crouch beside a road to hear caravans coming from 64 blocks."
+  "how": "Crouch within eight blocks of a town road. Listen for cart chains from the direction of approaching cargo."
  },
  "highway_robbery.over_the_hedge": {
   "needs": "",
-  "how": "Works by itself: a pursuing escort loses your trail once you leave the road."
+  "how": "Within a minute, get more than 24 blocks off the road you robbed before the witnesses report you."
  },
  "highway_robbery.spook_the_horses": {
-  "needs": "a bow or gun",
-  "how": "Land a shot within five blocks of a laden peddler and a quarter of the load spills on the road."
+  "needs": "a bow, crossbow or gun",
+  "how": "Shoot just over a caravan mule or hit the ground within five blocks of the peddler. A quarter of each good spills once per trip, up to one stack."
  },
  "highway_robbery.toll_collector": {
   "needs": "a toll sign",
-  "how": "Crouch-use a sign by a road with a weapon drawn to make it your toll sign for a day; peddlers who pass leave a little of their goods. Use it empty-handed to collect."
+  "how": "Crouch and use a weapon on a roadside sign. While you are in that world and the sign is loaded, passing peddlers leave goods. Use an empty hand to collect."
  },
  "history.annalist": {
   "needs": "the Chronicle",
@@ -3315,24 +3315,24 @@
   "how": "Alt + Use · Wax one portion. Hang it on a larder hook to pause spoilage in any room."
  },
  "programming.puppet_show": {
-  "needs": "an animatronic running your program",
-  "how": "Run a program on an animatronic and townsfolk gather to watch and like you for it."
+  "needs": "your program and an adjacent Animatronic",
+  "how": "Type puppet FILE. End in a new pose within two minutes. Nearby townsfolk gather and can thank you once a day."
  },
  "programming.remote_hands": {
-  "needs": "a turtle",
-  "how": "Once a day, take a turtle's view and drive it yourself for a minute."
+  "needs": "a powered-down turtle you placed",
+  "how": "Alt + Use · Drive from its camera for a minute once a day. Use movement keys to drive and turn, jump and crouch for height, Esc to leave."
  },
  "programming.rubber_duck": {
-  "needs": "an animatronic",
-  "how": "Talk a program through to an animatronic and it points at the wrong line."
+  "needs": "your program and an adjacent Animatronic",
+  "how": "Type duck FILE to run it. On an error the Animatronic points and the terminal shows the line."
  },
  "programming.turtle_recall": {
-  "needs": "a turtle",
-  "how": "Call your turtles home from wherever they are, with what they carry."
+  "needs": "one compass and a turtle you placed and started",
+  "how": "Alt + Use · Bind the compass to your turtle. Use it on a clear landing face to call that turtle with its cargo. Crouch to unlink."
  },
  "programming.watchdog": {
-  "needs": "a program",
-  "how": "Works by itself: a program of yours that crashes restarts itself once."
+  "needs": "a program you wrote",
+  "how": "While you are awake, the shell retries your program once if it crashes. A deliberate stop stays stopped."
  },
  "property.boarding_house": {
   "needs": "four separate bedrooms you built",
@@ -5541,12 +5541,12 @@
   "how": "Alt + Use · Pack one portion under fat in the crock."
  },
  "programming.comment": {
-  "needs": "named paper",
-  "how": "Alt + Use · Attach a comment to this program."
+  "needs": "a local program you wrote",
+  "how": "Type note FILE LINE WORDS at the terminal. Use - for the words to erase a note. Anyone using edit FILE sees the notes."
  },
  "programming.step_through": {
-  "needs": "a program with an adjacent button",
-  "how": "Alt + Use · Pulse the clock by one step."
+  "needs": "a local Lua program",
+  "how": "Type step FILE. Press Enter for each line or Q to stop."
  },
  "property.to_let": {
   "needs": "a placed sign by the door or a chest at Property 45",
@@ -5934,11 +5934,11 @@
  },
  "highway_robbery.mask_up": {
   "needs": "cloth",
-  "how": "Alt + Use · Mask your face on the road."
+  "how": "Alt + Use · Tie a mask for one minute. It conceals you on the road."
  },
  "highway_robbery.stand_and_deliver": {
-  "needs": "a lone traveller",
-  "how": "Alt + Use · Halt them for a moment."
+  "needs": "a lone traveller on the road",
+  "how": "Alt + Use · Stop a lone traveller for five seconds."
  },
  "hosting.lay_the_table": {
   "needs": "a bowl",

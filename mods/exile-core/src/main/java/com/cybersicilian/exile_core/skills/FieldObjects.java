@@ -105,10 +105,7 @@ final class FieldObjects {
                 c -> c.edit() && net.neoforged.fml.ModList.get().isLoaded("create")
                         && com.cybersicilian.exile_core.compat.Thump.obstructed(c.p,c.b),
                 c -> com.cybersicilian.exile_core.compat.Thump.clear(c.p,c.b));
-        add("programming.comment", "named paper", "Attach a comment to this program.",
-                c -> c.edit() && OddJobsWaveNinePerks.isProgramBlock(c.s) && c.h.is(Items.PAPER) && c.h.has(DataComponents.CUSTOM_NAME), c -> comment(c));
-        add("programming.step_through", "a program with an adjacent button", "Pulse the clock by one step.",
-                c -> c.edit() && OddJobsWaveNinePerks.isProgramBlock(c.s), c -> step(c));
+        ProgrammingPerks.actions();
         PropertyPerks.actions();
         add("vandalism.kick_over", "a pot, sign or lantern", "Kick over the block in front of you.",
                 c -> c.block && c.p.onGround() && c.p.distanceToSqr(c.b.getCenter())<=6.25 && StancePerks.kickable(c.s),
@@ -258,16 +255,6 @@ final class FieldObjects {
         for(var stack:view) counts.merge(label(stack),stack.getCount(),Integer::sum);
         Cue.read(c.p,counts.entrySet().stream().map(e->Component.literal(e.getKey()+" × "+e.getValue())).toList());
         return true;
-    }
-    static boolean comment(PerkAction c) {
-        if(c.l.getBlockEntity(c.b)==null) return false;
-        var be=c.l.getBlockEntity(c.b); be.getPersistentData().putString("exile_comment",label(c.h)); be.setChanged(); c.h.shrink(1); return true;
-    }
-    static boolean step(PerkAction c) {
-        for(var dir:Direction.values()) {
-            var at=c.b.relative(dir); var s=c.l.getBlockState(at);
-            if(s.getBlock() instanceof ButtonBlock button && allowed(c.p,at)) { button.press(s,c.l,at,c.p); return true; }
-        } return false;
     }
     static boolean book(ItemStack s) { return s.has(DataComponents.WRITTEN_BOOK_CONTENT) || s.has(DataComponents.WRITABLE_BOOK_CONTENT) || s.is(Items.PAPER); }
     private static ItemStack reading(LivingEntity reader) {

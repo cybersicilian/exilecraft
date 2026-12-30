@@ -1,0 +1,3 @@
+if not exilePrograms then return printError("The programming desk is unavailable.") end
+local file, line = ...
+require("exile.desk").annotate(file, line, table.concat({select(3, ...)}, " "))

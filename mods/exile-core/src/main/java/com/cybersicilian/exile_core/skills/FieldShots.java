@@ -252,8 +252,24 @@ public final class FieldShots {
         e.getDrops().add(drop);
     }
 
+    private static final String SCATTER = "exile_scatter_load";
+    private static void warningShot(ServerPlayer p, Entity shot) {
+        if (has(p,OddJobsWaveSevenPerks.SPOOK_THE_HORSES) && shot.addTag(SCATTER))
+            shot.getPersistentData().putUUID(SCATTER,com.cybersicilian.exile_core.character.Characters.id(p));
+    }
+    public static boolean warning(Projectile shot) { return shot.getTags().contains(SCATTER); }
+    public static boolean takeWarningShot(ServerPlayer p, Projectile shot) {
+        if (!shot.removeTag(SCATTER)) return false;
+        var tag = shot.getPersistentData();
+        if (!tag.hasUUID(SCATTER)) return false;
+        UUID who = tag.getUUID(SCATTER);
+        tag.remove(SCATTER);
+        return com.cybersicilian.exile_core.character.Characters.is(p,who) && shot.level() == p.level()
+                && p.isAlive() && !p.isSpectator();
+    }
     static void launch(EntityJoinLevelEvent e) {
         if(e.loadedFromDisk() || !(e.getEntity() instanceof AbstractArrow a) || !(a.getOwner() instanceof ServerPlayer p)) return;
+        if (!(a instanceof ThrownTrident)) warningShot(p,a);
         if(gun(p.getMainHandItem()) && com.cybersicilian.exile_core.event.CombatEvents.isGun(p.getMainHandItem()))
             round(p,a,p.getMainHandItem());
         var arrow=a.getPickupItemStackOrigin();
@@ -261,6 +277,7 @@ public final class FieldShots {
         if(marked(arrow,"line") && has(p,"archery.line_arrow")) a.addTag(LINE);
     }
     public static void round(ServerPlayer p,Entity shot,ItemStack gun) {
+        warningShot(p,shot);
         var d=state(p);
         if(marked(gun,"grains")) mark(gun,"grains","");
         if(marked(gun,"clean")) mark(gun,"clean","");
