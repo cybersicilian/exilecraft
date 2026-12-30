@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 23:29 MST · #3709 atlas replay.
+**Last updated:** 2026-12-29 23:31 MST, by codex-mcp-client: #3840 fixed all 44 Artefact differences on .10 main at 2dc6112040. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -74,7 +74,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [Three Scales of Play](docs/plans/three-scales.md)** · Local `f92998549f` and `fd4118ed21` follow the pinned .9 cut. The Command Post now plans streets, reserves draft lots and directs citizen construction. Supply orders, jobs, reserves and the Survey Desk Council share the local accounts. 202 targeted Java tests, three finance and works checks, two native restart tests and nine offline plan classifications passed. No Gradle build or launch. Use matched Command protocol 11 and provider for #3833 and #3828.
 
-**2026-12-29 · [Manufacturing #3827](docs/progression/manufacturing.md)** · 15 families, 424 specialist trials passed. [Garnet prices](http://exo/office/o-07aceb2e3208) and receipts landed through `29e8f928d2`. .9 lacks `528fc57056` for hooks and signs.
+**2026-12-29 · [Manufacturing #3827](docs/progression/manufacturing.md)** · 15 families, 424 trials passed. [Gem prices](http://exo/office/o-07aceb2e3208) through `29e8f928d2`. .9 lacks `528fc57056` for hooks and signs. .10 `2dc6112040` fixed all 44 Artefact differences (#3840).
 
 **2026-12-29 · [Crafting Grid Progression #700](docs/progression/design-calls-big-grids.md#machinery-and-assemblies)** · 140 recipes for 138 items now use the larger grids. All 250 hand and powered pairs, three bench upgrades and 99 fitting bindings passed. Put specific Ledger rows after defaults so the RBMK Console keeps its station. Combined play is with [#3798](https://github.com/cybersicilian/exilecraft/issues/3798).
 
@@ -173,7 +173,6 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - Blocked, M, #3833 — In a paired build after .9, follow one draft through a paid citizen build and room survey.
 - Blocked, M, #3828 — In that build, follow one workshop shortage from an Export Post through a seasonal ruling.
 
-- Agents, M, #3840 — Reconcile 44 artefact resources.
 - Blocked, M, #3827 — Check assembly, manufacturing, delivery and favours in .10.
 
 - Blocked, M, #3830 — Run handToolsAndPoweredStockAgree and follow the stock and assembly branches in the combined pack.
@@ -329,7 +328,6 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - [#3833](https://github.com/cybersicilian/exilecraft/issues/3833) — Confirm drafts, permissions, loaded citizen work, shared stock, reload and away growth. Start with StampGameTest.
 - [#3828](https://github.com/cybersicilian/exilecraft/issues/3828) — Verify Export Post sales, Trade, survey desks and one recorded ruling. See [Three Scales of Play](docs/plans/three-scales.md).
 
-- [#3840](https://github.com/cybersicilian/exilecraft/issues/3840) — Check tags and loot before regeneration.
 - [#3827](https://github.com/cybersicilian/exilecraft/issues/3827#issuecomment-8209638227) — Verify .10 pack and [settlements across dawn and reload](docs/progression/manufacturing.md#combined-settlement-verification).
 
 - [#3830](https://github.com/cybersicilian/exilecraft/issues/3830) — Verify tool wear, stock identity, aluminium rods versus airframe sheet and the optional craft sequences on #3798. See [Hand Tools and Shared Stock](docs/progression/DESIGN-CALLS.md#hand-tools-and-shared-stock-3830).
@@ -533,7 +531,9 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [21:10–21:48 MST](docs/handoff/deltas-2026-12-29-through-2148.md) · [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- **2026-12-29 23:29 MST** · `h-2c9407` · #3709 Test 99 copies via #3750.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-29 23:31 MST** · codex-mcp-client · `h-a16168` — #3840 fixed all 44 Artefact differences on .10 main at 2dc6112040. **Next:** #3838 and #3827 combined slot only. **Issues:** closed #3840.
+- **2026-12-29 23:29 MST** · codex-mcp-client · `h-2c9407` — #3709 Replayed 99 duplicate atlas entries. **Next:** Check frames and RAM via #3750.
 - **2026-12-29 22:59 MST** · codex-mcp-client · `h-e25666` — #3799 Doubled new pin and ping error. **Next:** #3799 paired play after .9.
 <!-- /composite:deltas -->
 
