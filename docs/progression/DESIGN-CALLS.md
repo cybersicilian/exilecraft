@@ -1,5 +1,20 @@
 # Design calls from the progression ledger
 
+## Spellbuilding and Scribing (#3843)
+
+The full draw determines the casting circle. Only a card that fires spends its charge.
+A branch can skip a card, and two copies of the same scroll can sit in different slots.
+Track the slot through the draw, including delayed plays. An Echo or Repeat of that slot
+shares its charge. Each successful spell still pays Resonance. Treat an instant spell
+like Touch as a successful cast when it resolves, even if no projectile appears.
+
+Keep the seven contingencies at the Archmage tier. Dragon’s Breath delays their recipes,
+but the spell part’s configured tier also sets the scribing fee and casting circle.
+Use the Arrow Rack and the shared arrows tag for Projectile. Pierce takes the same tag.
+The Mason Table, two Tinker’s Anvils and the Millstone replace retired workstations for
+Split, Gravity and Crush respectively. See [Spellbuilding Checks](spellbuilding-checks.md)
+for the progression and runtime checks.
+
 ## Artefact Fittings and Shared Resources (#3840)
 
 Frostmaw and the Echo of Tyros drop their cores in Act 5. The Tusk uses the Frostmaw Core.

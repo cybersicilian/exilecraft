@@ -1,9 +1,6 @@
 package com.cybersicilian.exile_core.spellcraft.deck;
 
-import com.cybersicilian.exile_core.cue.Cue;
-import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile.rules.spellcraft.Card;
-import com.cybersicilian.exile.rules.spellcraft.Casting;
 import com.cybersicilian.exile.rules.spellcraft.Circles;
 import com.cybersicilian.exile.rules.spellcraft.Deck;
 import com.cybersicilian.exile.rules.spellcraft.DeckCard;
@@ -12,8 +9,6 @@ import com.cybersicilian.exile.rules.spellcraft.Shot;
 import com.cybersicilian.exile.rules.spellcraft.Vessel;
 import com.cybersicilian.exile_core.spellcraft.CircleGate;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -104,22 +99,9 @@ public final class DeckRuntime {
         sourceOf(card).ifPresent(src -> src.teach(p, card));
     }
 
-    private static Optional<CardSource> sourceOf(ItemStack s) {
+    static Optional<CardSource> sourceOf(ItemStack s) {
         for (CardSource src : SOURCES) if (src.read(s).isPresent()) return Optional.of(src);
         return Optional.empty();
-    }
-
-    /** A wand's cards as laid, each payload tied back to its stack (by identity: two equal cards stay two). */
-    record Laid(List<Card> cards, Map<Card.Payload, ItemStack> stacks, List<ItemStack> all) {
-        static Laid of(List<ItemStack> stacks) {
-            List<Card> cards = new ArrayList<>();
-            Map<Card.Payload, ItemStack> by = new IdentityHashMap<>();
-            for (ItemStack s : stacks) card(s).ifPresent(c -> {
-                cards.add(c);
-                if (c instanceof Card.Payload p) by.put(p, s);
-            });
-            return new Laid(cards, by, stacks);
-        }
     }
 
     /** The cards on a wand, in order. */
@@ -191,8 +173,7 @@ public final class DeckRuntime {
 
     /** One use, its cards {@code empowered} levels up for free (a charged staff). */
     public static Played play(ServerPlayer p, ItemStack wand, Vessel.Stats stats, int empowered) {
-        List<ItemStack> stacks = cards(wand);
-        Laid laid = Laid.of(stacks);
+        CastCards laid = CastCards.deck(wand);
         DeckItems.State st = wand.getOrDefault(DeckItems.STATE.get(), DeckItems.State.TOP);
         int deferred = CastHandling.deferred(wand,st);
         boolean fusion = com.cybersicilian.exile_core.skills.ExileSkills.has(p,"channeling.spell_fusion");
@@ -210,13 +191,13 @@ public final class DeckRuntime {
             return new Played(Outcome.BEYOND, 0, false);
         }
         if (cast.recharge()) CastHandling.clear(wand);
-        Set<Card.Payload> spent = spendCharges(p, laid, shot);
-        store(wand, stacks);
-        Cast c = new Cast(p, laid, spent, stats.binding().burn(), stats.shaft().spread(), Math.max(0, empowered));
-        int fired = walk(c, shot, Origin.caster(p), 1f).size();
-        // Reprise: the cast that empties the deck goes off a second time, free.
-        if (cast.recharge() && com.cybersicilian.exile_core.skills.ExileSkills.has(p, REPRISE)) fired += walk(c, shot, Origin.caster(p), 1f).size();
-        return new Played(Outcome.CAST, fired, cast.recharge());
+        Cast c = new Cast(p, laid, stats.binding().burn(), stats.shaft().spread(), Math.max(0, empowered));
+        walk(c, shot, Origin.caster(p), 1f);
+        // Reprise plays the last draw again without spending a second card charge.
+        if (cast.recharge() && com.cybersicilian.exile_core.skills.ExileSkills.has(p, REPRISE)) {
+            walk(c, shot, Origin.caster(p), 1f);
+        }
+        return new Played(Outcome.CAST, laid.fired(), cast.recharge());
     }
 
     /**
@@ -231,21 +212,18 @@ public final class DeckRuntime {
     /** The same charge and circle checks as a tome page, spread over a bounded arc. */
     public static boolean page(ServerPlayer p, ItemStack card, int rays, int degrees) {
         if (rays < 1 || rays > 8 || degrees < 0 || degrees > 360) return false;
-        if (!(card(card).orElse(null) instanceof Card.Payload)) return false;
-        Laid laid = Laid.of(List.of(card));
-        Shot shot = new Shot.Leaf((Card.Payload) laid.cards().get(0));
+        CastCards laid = CastCards.page(card);
+        if (laid.cards().isEmpty() || !(laid.cards().getFirst() instanceof Card.Payload payload)) return false;
+        Shot shot = new Shot.Leaf(payload);
         if (!CircleGate.mayCast(p, Circles.ofShot(shot))) return false;
-        Set<Card.Payload> spent = spendCharges(p, laid, shot);
-        if (!spent.isEmpty()) return false;
-        int before = fizzles;
-        Cast cast = new Cast(p, laid, spent, 1f, 0f, 0);
+        Cast cast = new Cast(p, laid, 1f, 0f, 0);
         Origin eye = Origin.caster(p);
         for (int i = 0; i < rays; i++) {
             double yaw = rays == 1 ? 0 : degrees == 360 ? 360.0 * i / rays : degrees * (i / (rays - 1.0) - 0.5);
             Origin from = yaw == 0 ? eye : Origin.at(eye.pos(), eye.dir().yRot((float)Math.toRadians(yaw)), Optional.empty());
             walk(cast, shot, from, 1f / rays);
         }
-        return fizzles - before < rays;
+        return laid.fired() > 0;
     }
 
     /** Channeling's Grand Deck (#2421): a staff let go at its full charge plays every cast left in its deck at once. */
@@ -283,29 +261,8 @@ public final class DeckRuntime {
         return InteractionResultHolder.consume(wand);
     }
 
-    /**
-     * One cast in flight: who, the cards, the found cards that had no charge left, and the vessel's burn (the share of
-     * each card's Resonance it costs) and spread (degrees off true, each shot). Follow-ups keep both: a Trigger's
-     * card costs what its wand's binding says, however late it goes off, and keeps a charged staff's free Empowered levels.
-     */
-    record Cast(ServerPlayer caster, Laid laid, Set<Card.Payload> spent, float burn, float spread, int empowered) {}
-
-    /** Takes a charge from every found card in the shot; returns the ones that had none left (they fizzle). */
-    private static Set<Card.Payload> spendCharges(ServerPlayer p, Laid laid, Shot shot) {
-        Set<Card.Payload> spent = Collections.newSetFromMap(new IdentityHashMap<>());
-        for (Card.Payload c : shot.payloads()) {
-            ItemStack s = laid.stacks().get(c);
-            if (s == null || sourceOf(s).map(src -> !src.found(p, s)).orElse(true)) continue;
-            Casting.Charges ch = s.getOrDefault(DeckItems.CHARGES.get(), Casting.foundCharges(c.circle()));
-            if (ch.spent()) {
-                spent.add(c);
-            } else {
-                s.set(DeckItems.CHARGES.get(), ch.use());
-            }
-        }
-        if (!spent.isEmpty()) Cue.no(p, Why.EMPTY);   // a spent card fizzles in the hand: the knock, no words
-        return spent;
-    }
+    /** Delayed plays keep this draw's charges, burn, spread and free Empowered levels. */
+    record Cast(ServerPlayer caster, CastCards cards, float burn, float spread, int empowered) {}
 
     // ------------------------------------------------------------------ walking a shot
 
@@ -337,10 +294,8 @@ public final class DeckRuntime {
     private static List<Projectile> walkShot(Cast c, Shot shot, Origin from, float strength) {
         List<Projectile> out = new ArrayList<>();
         switch (shot) {
-            case Shot.Leaf l -> {
-                ItemStack s = c.laid().stacks().get(l.card());
-                if (s != null && !c.spent().contains(l.card())) out.addAll(fire(c, s, spread(c, from), strength));
-            }
+            case Shot.Leaf l -> c.cards().play(c.caster(), l.card(),
+                    (source, card) -> fire(c, source, card, spread(c, from), strength, out));
             case Shot.Together t -> t.shots().forEach(x -> out.addAll(walk(c, x, from, strength)));
             case Shot.Fanned f -> {
                 List<Shot> parts = f.shot() instanceof Shot.Together t ? t.shots() : List.of(f.shot());
@@ -353,9 +308,13 @@ public final class DeckRuntime {
                 for (int i = 0; i < d.times(); i++) out.addAll(walk(c, d.shot(), from, strength / d.times()));
             }
             case Shot.Follow f -> {
+                int before = c.cards().fired();
                 List<Projectile> carried = walk(c, f.carrier(), from, strength);
                 out.addAll(carried);
-                Follows.track(c, carried.isEmpty() ? null : carried.get(0), f.when(), f.then(), from, strength);
+                // An instant spell can carry a follow-up. A failed spell cannot.
+                if (c.cards().fired() > before) {
+                    Follows.track(c, carried.isEmpty() ? null : carried.getFirst(), f.when(), f.then(), from, strength);
+                }
             }
             case Shot.Branch b -> out.addAll(Logic.branch(c, b, from, strength));
             case Shot.Seek k -> out.addAll(Logic.seek(c, k, from, strength));
@@ -376,10 +335,6 @@ public final class DeckRuntime {
     private static float burning = 1f;
     /** The free Empowered levels of the cast whose card is being fired (a charged staff), 0 when none. */
     private static int empowering;
-    /** How many cards have fizzled since the server started: a Repeat stops when one of its plays fizzles. */
-    private static int fizzles;
-
-    static int fizzles() { return fizzles; }
 
     /** {@code from} turned a random amount within the vessel's spread, each way: a shaft's aim, shot by shot. */
     private static Origin spread(Cast c, Origin from) {
@@ -390,10 +345,9 @@ public final class DeckRuntime {
         return from.aimed(from.dir().xRot(pitch).yRot(yaw).normalize());
     }
 
-    private static List<Projectile> fire(Cast c, ItemStack card, Origin from, float strength) {
+    private static boolean fire(Cast c, CardSource source, ItemStack card, Origin from, float strength,
+                                List<Projectile> out) {
         ServerPlayer p = c.caster();
-        Optional<CardSource> src = sourceOf(card);
-        if (src.isEmpty()) return List.of();
         List<Projectile> caught = new ArrayList<>();
         List<Projectile> outerCatch = catching;
         ServerPlayer outerFor = catchingFor;
@@ -407,9 +361,9 @@ public final class DeckRuntime {
         empowering = c.empowered();
         // A source that casts from the caster's eyes (Iron's) goes off at another point with the caster stood in there.
         var aim = SpellWounds.begin(p,from);
-        StandIn back = !from.atCaster() && !src.get().placesItself() ? StandIn.at(p, from) : null;
+        StandIn back = StandIn.forCast(p, from, source);
         try {
-            if (!src.get().fire(p, card, from)) fizzles++;
+            if (!source.fire(p, card, from)) return false;
         } finally {
             SpellWounds.restore(aim);
             if (back != null) back.restore(p);
@@ -421,7 +375,8 @@ public final class DeckRuntime {
         }
         if (!from.atCaster() && back == null) relocate(caught, Origin.caster(p), from);
         if (strength != 1f) caught.forEach(pr -> STRENGTH.put(pr, strength));
-        return caught;
+        out.addAll(caught);
+        return true;
     }
 
     /** Channeling's Close Quarters (#2421): a spell cast at a foe within 3 blocks can't miss. */
@@ -460,10 +415,6 @@ public final class DeckRuntime {
     }
 
     /**
-     * The strength a spell's damage goes out at: a third for each of a Divide's three casts, 1 otherwise. Damage
-     * adapters pass the hit's direct entity (the projectile, or the caster for an instant spell).
-     */
-    /**
      * The share of its Resonance the card being fired costs: the vessel's binding burn while a deck card goes off, 1
      * otherwise. Each mod's cost hook multiplies by it (Ars' cost event; Iron's cards settle the difference after the
      * cast, {@code compat/irons/IronsCards}).
@@ -476,6 +427,7 @@ public final class DeckRuntime {
     /** The player whose deck card is being fired now, or null between casts (a vessel's traits watch what it spawns). */
     public static ServerPlayer casting() { return catchingFor; }
 
+    /** The divided damage multiplier on a captured projectile or the current instant spell. */
     public static float strength(Entity direct) {
         Float s = direct == null ? null : STRENGTH.get(direct);
         return s != null ? s : firing;

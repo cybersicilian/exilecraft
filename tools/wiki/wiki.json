@@ -970,6 +970,30 @@
       "topics": "wizard spellcraft spells scroll forge mana source botany ars nouveau glyph magic pixie dust resonant village ambrosia gaia pylon guardian crown"
     },
     {
+      "slug": "guide-spellbuilding",
+      "player_only": true,
+      "title": "Spellbuilding",
+      "blurb": "Write a bolt, copy it to parchment and check your casting circle.",
+      "section": "Beyond Landfall",
+      "topics": "spellbuilding spell building spells glyphs spellcraft channeling arcana resonance novice spell book ars nouveau scribe table parchment harm projectile scroll tome magic circle"
+    },
+    {
+      "slug": "guide-glyph-recipes",
+      "player_only": true,
+      "title": "Glyph Recipes",
+      "blurb": "Look up ingredients, schools and acts for every tier at the Scribe’s Table.",
+      "section": "Beyond Landfall",
+      "topics": "glyph recipe ingredients glyphs spellbuilding spell building book tier novice apprentice archmage scribe table harm projectile amplify conjure resonance schools focus"
+    },
+    {
+      "slug": "guide-wand-decks",
+      "player_only": true,
+      "title": "Wands, Staves and Decks",
+      "blurb": "Cut a focus, lay cards safely and combine spells with timing and logic.",
+      "section": "Beyond Landfall",
+      "topics": "spellbuilding spell building wand staff staves deck cards magic focus crystal shaft binding starglass arcana bench twin cast timer trigger expiry echo divide fan branch seek repeat logic school charges liquid resonance unravel"
+    },
+    {
       "slug": "guide-automation",
       "player_only": true,
       "title": "Machines and Automation",

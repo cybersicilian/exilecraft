@@ -52,12 +52,16 @@ def write_rows(out: Path, base: str, rows: list[str]) -> str:
 
 def row_index(out: Path, base: str, columns: tuple[str, ...], rows: list[str], label: str) -> str:
     """Only requested after typing. Store links and short labels instead of repeated recipe grids."""
-    name = write_rows(out, base, rows)
+    return row_filter(columns, label, len(rows), write_rows(out, base, rows))
+
+
+def row_filter(columns: tuple[str, ...], label: str, size: int, source: str = "") -> str:
+    """A table filter. Leave source empty to search all the rows already on this page."""
     headings = "".join(f"<th>{esc(label)}</th>" for label in columns)
     return (f'<div class="scope" hidden><input type="search" autocomplete="off" '
-            f'aria-label="Filter {esc(label)}" placeholder="Filter all {len(rows):,} entries…">'
+            f'aria-label="Filter {esc(label)}" placeholder="Filter all {size:,} entries…">'
             '<button type="button" class="reset" hidden>Clear</button></div>'
-            f'<div class="matches" data-rows="{name}" hidden><p role="status"></p>'
+            f'<div class="matches" data-rows="{esc(source)}" hidden><p role="status"></p>'
             f'<div class="tw"><table class="wt"><thead><tr>{headings}</tr></thead><tbody></tbody></table></div>'
             '<button type="button" class="more" hidden>Show More</button></div>')
 

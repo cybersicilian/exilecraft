@@ -11,7 +11,6 @@ import io.redspace.ironsspellbooks.api.registry.SpellRegistry;
 import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
 import io.redspace.ironsspellbooks.api.spells.ISpellContainer;
 import io.redspace.ironsspellbooks.api.spells.ISpellContainerMutable;
-import io.redspace.ironsspellbooks.api.spells.SpellSlot;
 import io.redspace.ironsspellbooks.api.util.Utils;
 import io.redspace.ironsspellbooks.item.SpellBook;
 import java.util.ArrayList;
@@ -69,9 +68,7 @@ public final class IronsTomes implements Tomes.Book {
 
     @Override
     public boolean shows(ItemStack tome, int place) {
-        AbstractSpell page = page(place);
-        for (SpellSlot slot : container(tome).getActiveSpells()) if (slot.getSpell() == page) return true;
-        return false;
+        return container(tome).getIndexForSpell(page(place)) >= 0;
     }
 
     @Override
@@ -85,10 +82,13 @@ public final class IronsTomes implements Tomes.Book {
 
     @Override
     public void close(ItemStack tome, int place) {
-        if (!shows(tome, place)) return;
-        ISpellContainerMutable pages = container(tome).mutableCopy();
-        pages.removeSpell(page(place));
-        ISpellContainer.set(tome, pages.toImmutable());
+        ISpellContainer book = container(tome);
+        // A card page can follow ordinary spells or an empty slot. Iron's 3.16.4 removeSpell
+        // stops at the first non-match. Resolve the stand-in's actual slot before removing it.
+        int index = book.getIndexForSpell(page(place));
+        if (index < 0) return;
+        ISpellContainerMutable pages = book.mutableCopy();
+        if (pages.removeSpellAtIndex(index)) ISpellContainer.set(tome, pages.toImmutable());
     }
 
     /**
@@ -96,10 +96,14 @@ public final class IronsTomes implements Tomes.Book {
      * whichever first holds a card at the page's place.
      */
     static ItemStack tome(ServerPlayer p, PageSpell page) {
-        for (ItemStack s : List.of(p.getMainHandItem(), p.getOffhandItem(), Utils.getPlayerSpellbookStack(p))) {
-            if (s != null && s.getItem() instanceof SpellBook && !Tomes.page(s, page.place()).isEmpty()) return s;
-        }
-        return ItemStack.EMPTY;
+        if (holds(p.getMainHandItem(), page)) return p.getMainHandItem();
+        if (holds(p.getOffhandItem(), page)) return p.getOffhandItem();
+        ItemStack worn = Utils.getPlayerSpellbookStack(p); // null when the spellbook slot is empty
+        return holds(worn, page) ? worn : ItemStack.EMPTY;
+    }
+
+    private static boolean holds(ItemStack stack, PageSpell page) {
+        return stack != null && stack.getItem() instanceof SpellBook && !Tomes.page(stack, page.place()).isEmpty();
     }
 
     /**

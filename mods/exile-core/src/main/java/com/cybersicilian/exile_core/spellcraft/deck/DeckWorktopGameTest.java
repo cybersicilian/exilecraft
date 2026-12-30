@@ -2,6 +2,10 @@ package com.cybersicilian.exile_core.spellcraft.deck;
 
 import static com.cybersicilian.exile_core.spellcraft.SpellcraftTestKit.expectTrue;
 
+import com.cybersicilian.exile.rules.spellcraft.Card;
+import com.cybersicilian.exile.rules.spellcraft.School;
+import com.cybersicilian.exile.rules.spellcraft.Vessel;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile.rules.spellcraft.DeckCard;
 import com.cybersicilian.exile.rules.spellcraft.LogicCard;
 import com.cybersicilian.exile_core.ExileCore;
@@ -134,6 +138,23 @@ public final class DeckWorktopGameTest {
         List<ItemStack> left = DeckRuntime.cards(taken);
         expectTrue(left.size() == 1 && left.get(0).get(DeckItems.KIND.get()) == DeckCard.TWIN,
                 "the wand keeps its deck when taken up: " + deck(taken));
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void theBenchDistinguishesActSchoolAndCapacity(GameTestHelper h) {
+        var base = DeckRuntime.TEST_WAND;
+        var stats = new Vessel.Stats(new Vessel.Crystal(1, 1, java.util.Set.of(School.EVOCATION)),
+                base.shaft(), base.binding(), false, false);
+        var bolt = new Card.Sentence(1, 0, java.util.Set.of(School.EVOCATION));
+        var mixed = new Card.Sentence(1, 0, java.util.Set.of(School.EVOCATION, School.FIRE));
+        expectTrue(DeckLaying.refusal(List.of(), stats, bolt, 3).isEmpty(), "compatible spell");
+        expectTrue(DeckLaying.refusal(List.of(), stats, mixed, 3).orElseThrow() == Why.WRONG_TOOL,
+                "every school must fit");
+        expectTrue(DeckLaying.refusal(List.of(), stats, DeckCard.FAN, 3).orElseThrow() == Why.UNSKILLED,
+                "a later control is act-locked");
+        expectTrue(DeckLaying.refusal(List.of(DeckItems.deckCard(DeckCard.TWIN)), stats, bolt, 3)
+                .orElseThrow() == Why.FULL, "capacity");
         h.succeed();
     }
 }

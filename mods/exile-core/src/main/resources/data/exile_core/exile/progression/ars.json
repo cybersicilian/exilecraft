@@ -707,7 +707,7 @@
       "change": "recipe",
       "skill": "arcana",
       "level": 30,
-      "station": "exile:arcana_bench"
+      "station": "exile_core:arcana_bench"
     },
     {
       "id": "ars_nouveau:arcane_core",
@@ -756,7 +756,7 @@
       "change": "recipe",
       "skill": "arcana",
       "level": 55,
-      "station": "exile:arcana_bench"
+      "station": "exile_core:arcana_bench"
     },
     {
       "id": "ars_nouveau:archwood_boat",
@@ -959,7 +959,8 @@
       "act": 3,
       "change": "keep",
       "skill": "arcana",
-      "level": 15
+      "level": 15,
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "ars_nouveau:blank_thread",
@@ -1827,7 +1828,7 @@
     {
       "id": "ars_nouveau:glyph_pierce",
       "act": 5,
-      "change": "gate",
+      "change": "recipe",
       "skill": "arcana",
       "level": 30,
       "station": "ars_nouveau:scribes_table"
@@ -1851,7 +1852,7 @@
     {
       "id": "ars_nouveau:glyph_projectile",
       "act": 3,
-      "change": "gate",
+      "change": "recipe",
       "skill": "arcana",
       "level": 15,
       "station": "ars_nouveau:scribes_table"
@@ -2181,7 +2182,8 @@
       "act": 3,
       "change": "keep",
       "skill": "farming",
-      "level": 15
+      "level": 15,
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "ars_nouveau:magelight_torch",
@@ -2265,7 +2267,7 @@
       "change": "recipe",
       "skill": "arcana",
       "level": 15,
-      "station": "exile:arcana_bench"
+      "station": "exile_core:arcana_bench"
     },
     {
       "id": "ars_nouveau:orange_sbed",
@@ -2754,7 +2756,7 @@
       "change": "recipe",
       "skill": "arcana",
       "level": 15,
-      "station": "exile:carpentry_bench"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "ars_nouveau:scryer_scroll",

@@ -4,6 +4,8 @@ from unittest.mock import patch
 
 import build
 import layout
+import player_content
+import player_tables
 from advancements import Atlas
 from player_text import gameplay_text
 from views import Site
@@ -46,11 +48,67 @@ class PlayerWikiTests(unittest.TestCase):
             self.assertFalse(any("Ian" in body or "design document" in body for body in pages.values()))
             self.assertTrue(all(g["html"] or g["gen"] for g in guides))
 
+    def test_spellbuilding_reads_the_live_parts_and_focus_stats(self):
+        site = Site({"meta": {"reference": False}, "pages": [], "guides": []}, lambda spec: None)
+        diagrams = player_tables.insert_tables(site, "<p>{{wand-parts}}</p>")
+        self.assertEqual(diagrams.count('<svg '), 3)
+        self.assertIn('aria-label="Focus Crystal. Keep row 1 columns 4, 5.', diagrams)
+        self.assertIn("Wand Binding", diagrams)
+        self.assertIn("Wand Shaft", diagrams)
+        self.assertIn('viewBox="0 0 16 16"', diagrams)
+        self.assertIn('viewBox="0 0 8 8"', diagrams)
+        table = player_tables.insert_tables(site, "<p>{{focus-crystals}}</p>")
+        self.assertIn('Starglass</th><td>3</td><td>1</td><td>Lightning, Evocation</td>', table)
+        self.assertIn('Shardglass</th><td>4</td><td>1</td><td>Ice, Nature, Holy</td>', table)
+        self.assertIn('Choir Prism</th><td>5</td><td>3</td>', table)
+
+    def test_glyph_recipes_cover_all_books_and_craftable_inputs(self):
+        data = {"meta": {"reference": False}, "pages": [], "guides": [], "items": {},
+                "tags": {"irons_spellbooks:evocation_focus": ["create:brass_sheet", "exile_frontier:bell_shard"]}}
+        site = Site(data, lambda spec: None)
+        body = player_tables.glyph_recipes(site)
+        first, second, third = body.split("<h2>")[1:]
+        self.assertEqual([part.count('scope="row"') for part in (first, second, third)], [55, 39, 24])
+        self.assertIn("Filter all 118 entries", body)
+        self.assertIn('data-rows=""', body)
+        self.assertIn("Projectile<br>", first)
+        self.assertIn("arrow rack, Arrow", first)
+        self.assertIn('Harm<br><span class="sub">Act 3 · Evocation', first)
+        self.assertIn("earth essence, 2 × Iron Ingot, flint, brass sheet or bell shard", first)
+        self.assertIn("Conjure Magelight", first)
+        self.assertIn("Effect · Base cost 25", first)
+        for role, count in [("Form", 12), ("Effect", 93), ("Augment", 13)]:
+            self.assertEqual(body.count(f"{role} · Base cost "), count)
+        self.assertIn("Arrow, wilden spike", second)
+        self.assertIn("millstone", second)
+        self.assertIn("2 × tinkers anvil", second)
+        self.assertIn("mason table", third)
+        self.assertIn("Homing Projectile", body)
+        self.assertIn("Redirect Placement", body)
+
     def test_reference_preserves_design_notes(self):
         doc = build.Doc(build.HERE / build.CONF["design_src"])
         guides = {g["s"]: g for g in build.reference_guides(doc)}
         self.assertIn("Gear rule:", guides["guide-gear"]["html"])
         self.assertIn("ledger-design-calls", guides)
+
+    def test_spellbuilding_guides_link_both_ways_and_render_the_live_tables(self):
+        with patch.object(build, "W", build.Wiki()), patch.object(build, "TITLE_MAP", {}):
+            guides = [g for g in build.guides(None, False)
+                      if g["s"] in ("guide-magic", "guide-spellbuilding", "guide-wand-decks", "guide-glyph-recipes")]
+            data = {"meta": {"reference": False}, "pages": [], "guides": guides, "items": {}}
+            site = Site(data, lambda spec: None)
+            player_content.connect(site, Atlas(site))
+            bodies = {g["s"]: layout.view_guide(site, g) for g in guides}
+            self.assertIn("guide-spellbuilding.html", bodies["guide-magic"])
+            self.assertIn("guide-wand-decks.html", bodies["guide-spellbuilding"])
+            self.assertIn("guide-spellbuilding.html", bodies["guide-wand-decks"])
+            self.assertIn("Harm Bolt", bodies["guide-spellbuilding"])
+            self.assertIn("guide-glyph-recipes.html", bodies["guide-spellbuilding"])
+            self.assertIn("guide-spellbuilding.html", bodies["guide-glyph-recipes"])
+            self.assertNotIn("{{", bodies["guide-glyph-recipes"])
+            self.assertIn("Starglass</th>", bodies["guide-wand-decks"])
+            self.assertNotIn("{{", bodies["guide-wand-decks"])
 
     def test_map_omits_pending_steps_and_links(self):
         atlas = Atlas(Site({"meta": {"reference": False}, "pages": [], "guides": []}, lambda spec: None))

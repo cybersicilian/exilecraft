@@ -175,18 +175,24 @@ const $ = (selector, root) => root.querySelector(selector);
 /* A local search covers every page of a long table. Keep native paging usable if the index is unavailable. */
 function lookup(section) {
   const scope = $(".scope", section), results = $(".matches", section), original = $(".unfiltered", section);
-  if (!results || location.protocol === "file:") return;
+  if (!results || (results.dataset.rows && location.protocol === "file:")) return;
   const key = section.id || "find";
   const input = $("input", scope), clear = $(".reset", scope), more = $(".more", results);
   const body = $("tbody", results), status = $("[role=status]", results);
   const normalize = text => text.toLowerCase().replace(/[-_]/g, " ").replace(/\s+/g, " ").trim();
   let matching = [], pending, sequence = 0, count = 0;
   async function load() {
-    const response = await fetch(results.dataset.rows, {mode: "same-origin"});
-    if (!response.ok) throw new Error("Missing table");
-    const template = document.createElement("template");
-    template.innerHTML = "<table><tbody>" + (await response.json()).join("") + "</tbody></table>";
-    const rows = template.content.querySelector("tbody").rows;
+    let rows;
+    if (results.dataset.rows) {
+      const response = await fetch(results.dataset.rows, {mode: "same-origin"});
+      if (!response.ok) throw new Error("Missing table");
+      const template = document.createElement("template");
+      template.innerHTML = "<table><tbody>" + (await response.json()).join("") + "</tbody></table>";
+      rows = template.content.querySelector("tbody").rows;
+    } else {
+      // Short reference tables have every row on the page. Keep the grouped originals for Clear.
+      rows = Array.from(original.querySelectorAll("tbody > tr"), row => row.cloneNode(true));
+    }
     return Array.from(rows, row => {
       const text = [...row.cells].map(cell => cell.textContent);
       for (const tag of row.querySelectorAll("[data-tag]")) {
@@ -200,7 +206,7 @@ function lookup(section) {
   function append() {
     for (const {row} of matching.slice(count, count + 24)) body.append(row);
     count = body.rows.length;
-    status.textContent = count ? "Showing " + count + " of " + matching.length + " matches" : "No matches. Try a shorter name.";
+    status.textContent = count ? "Showing " + count + " of " + matching.length + (matching.length === 1 ? " match" : " matches") : "No matches. Try a shorter name.";
     more.hidden = count >= matching.length;
     $(".tw", results).hidden = !count;
   }
