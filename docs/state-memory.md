@@ -1069,6 +1069,92 @@ also lost 9/10 and 10/10 tiered transition pairs. This is a CPU warning.
 No live FPS impact was measured. Keep the original fields and leave both
 private patches in the #3709 replay archive `work/rowcost/evidence.zip`.
 
+### Sharing Codec and Neighbor References
+
+**Keep codecRows private.** The .9 replay paired two references on
+StateHolder while retaining the original FerriteCore property table,
+index and lookup methods. This alternative replaces the earlier neighbor
+experiments. It removes a protected field. Unseen subclass reads,
+reflection and other transformations could break linkage. Do not use
+this layout on an unreviewed pack or combine the separate patches.
+
+On construction the holder stores the original codec. When a table is
+installed, it stores an immutable pair instead. Each worker holds a weak
+hint to its last pair. Reuse requires both identities to match. Clearing
+the table restores the codec alone. A volatile write publishes the pair.
+The two transition methods pass null for the unused table only after
+checking that FerriteCore sends that argument to its redirect and that
+the redirect never reads it. All actual table requests retain the
+original identity, including custom tables.
+
+The .9 scan checked 193,578 class entries in 819 mod archives and the
+merged 21.1.267 game classes. Only StateHolder directly read or wrote the
+propertiesCodec field in that scan. Both profile logs selected Accessories,
+FerriteCore and Create for this class. The replay checked that the Accessories
+accessor preserved codec identity through table changes. It invoked
+the game's codec selector separately. It covered concurrent writers, empty and repeated
+initialization, table replacement, all transitions on 4,096 states,
+36,736 model keys per combination and sixteen rejected changes or settings.
+Check actual save and network codecs separately.
+
+#### When the Layout Pays Off
+
+Use the .9 three-level field replay on Java 21 with compressed references.
+The holder comes from each fresh transformation. Subclasses preserve
+field widths and inheritance. The .7 census fixture has 2,405,090 states
+in 51,697 definitions. One 24-byte record per definition costs 1.18 MiB.
+At 801,697 records the eight-byte reduction ceases to pay for them.
+Concurrent construction, custom tables and changing definitions can
+increase the count.
+
+| Layout | Original → paired bytes | Modeled net saving |
+|---|---:|---:|
+| Stock, with or without deferred property views | 128 → 120 | 17.17 MiB |
+| Full traits | 88 → 88 | −1.18 MiB |
+| Full traits and deferred views | 96 → 88 | 17.17 MiB |
+| Five packed flags | 120 → 120 | −1.18 MiB |
+| Five packed flags and deferred views | 128 → 120 | 17.17 MiB |
+
+These are changes against each row's own control. Object alignment
+absorbs the missing reference in two rows. Keep full traits and lighting
+off on published .8 and .9.
+
+#### Shuffled Property Reads
+
+The first shared-JVM tiered comparison lost all 16 shuffled pairs both
+with and without deferred maps. The median penalties were 85% and 182%.
+In separate order checks the result changed direction. With ordinary
+maps the second implementation took 5.43% longer when it was the trial,
+then 3.37% longer when it was the original. Same-code controls used
+separate class loaders as well. Do not attribute those results to one
+field read.
+
+The follow-up held the property objects themselves identical across
+four isolated loaders, two per arm. Two new shuffle seeds reversed
+loader placement. Each run used 36 warmups and 24 rounds with balanced
+execution order. Values are the median percentage change in summed
+thread CPU per arm. Positive values are slower.
+
+| Property views | Shuffle seed | 261,120 shuffled iterations | 262,144 transitions |
+|---|---:|---:|---:|
+| Original | 1187 | +0.94% | −0.76% |
+| Original | 5939 | −2.27% | −1.29% |
+| Deferred | 1187 | +1.41% | −0.63% |
+| Deferred | 5939 | +0.74% | +1.66% |
+
+Within-arm comparisons of identical code ranged from −2.71% to +6.04%
+on shuffled reads. The initial slowdown did not reproduce consistently.
+Several conditions changed together on a busy Mac. This does not isolate
+the cause or establish FPS parity.
+
+The Dec 28 performance workspace holds work/cold9/cold.patch and
+evidence.zip. Run python3 -B verify.py in a fresh extraction. Keep
+exilecraft.experiment.codecRows off outside the pinned private trial.
+Before further use, repeat the field scan on the exact release, verify
+Mixin order, count distinct pairs in play and check save, registry,
+fluid and network behavior. Compare matched frame times and physical
+footprint through #3750. No credit toward measured process memory yet.
+
 ### Full Census Replay
 
 The combined rows below predate the air correction. With full traits
