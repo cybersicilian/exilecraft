@@ -87,8 +87,9 @@ def write_grids(inv, path):
 
 
 def equipment(inv, rid):
-    """Both equipment families use the output id as the last component of the recipe path."""
-    target = rid.partition(":")[0] + ":" + rid.rsplit("/", 1)[-1]
+    """The output uses the last path component, including when there is no subdirectory."""
+    namespace, _, path = rid.partition(":")
+    target = namespace + ":" + path.rsplit("/", 1)[-1]
     row = inv.pack.recipes.get(rid)
     if not row or not inv.pack.enabled(row) or row.get("type") not in GRIDS:
         return [f"{rid} missing or disabled equipment recipe"]
@@ -108,14 +109,14 @@ def equipment(inv, rid):
     return []
 
 
-def device(inv, name):
-    rid = f"exile_core:gadget/{name}"
+def device(inv, name, family="gadget"):
+    rid = f"exile_core:{family}/{name}"
     issues = equipment(inv, rid)
     if issues:
         return issues
     hand = inv.pack.recipes[rid]
     if hand["type"] == "exile_core:shaped":
-        powered = f"exile_core:mechanical/gadget/{name}"
+        powered = f"exile_core:mechanical/{family}/{name}"
         issues = equipment(inv, powered)
         if not issues:
             drive = inv.pack.recipes[powered]
@@ -177,6 +178,24 @@ def independent_routes(inv):
                     yield f"{route.id} and the hand recipe for {item} disagree on {role}"
 
 
+# These are player-facing alternatives. A surviving cheap input can otherwise mask a missing one.
+CHOICES = {
+    "exile_core:pack_fuel/kettle_pack": ("minecraft:coal", "minecraft:charcoal", "createbiomass:bio_pellet"),
+    "exile_core:comb_wax": ("complicated_bees:beeswax", "exile_frontier:amberwax"),
+    "exile_core:fin_materials": ("aquamirae:fin", "ars_nouveau:water_essence"),
+    "c:resins": ("exile_wilderness:pine_resin", "hexalia:tree_resin"),
+    "c:dusts/pixie": ("iceandfire:pixie_dust", "botania:pixie_dust"),
+}
+
+
+def alternatives(inv, choices):
+    for tag, items in choices.items():
+        options = inv.tags.choices({"tag": tag})
+        for item in items:
+            if item not in options or not active(inv.pack, item):
+                yield f"#{tag} cannot use {item}"
+
+
 def audit(inv, data=RESOURCES, fittings=FITTINGS):
     """Report the whole population. Apply gates only to systems with an explicit material contract."""
     totals = Counter(kind for _, kind in grids(inv))
@@ -188,13 +207,14 @@ def audit(inv, data=RESOURCES, fittings=FITTINGS):
     for path in sorted(fittings.glob("*.json")):
         totals["fittings"] += 1
         errors.extend(equipment(inv, "exile_tinkers:gun_perk/" + path.stem))
-    for path in sorted((data.parent / "recipe/gadget").glob("*.json")):
-        totals["travel gear"] += 1
-        errors.extend(device(inv, path.stem))
-    fuel = inv.tags.choices({"tag": "exile_core:pack_fuel/kettle_pack"})
-    for item in ("minecraft:coal", "minecraft:charcoal", "createbiomass:bio_pellet"):
-        if item not in fuel or not active(inv.pack, item):
-            errors.append(f"Kettle Pack cannot use {item}")
+    groups = {"gadget": "travel gear", "trinket": "trinkets", "class_accessory": "class accessories"}
+    for family, label in groups.items():
+        for path in sorted((data.parent / "recipe" / family).glob("*.json")):
+            totals[label] += 1
+            errors.extend(device(inv, path.stem, family))
+    for name in ("cloud_fly", "tandem_rig", "lure", "spinning_wheel", "bound_chest", "explosive/beenade"):
+        errors.extend(equipment(inv, "exile_core:" + name))
+    errors.extend(alternatives(inv, CHOICES))
     for path in sorted((data / "production_routes").glob("*.json")):
         for name, row in json.loads(path.read_text()).items():
             totals["routes"] += 1
@@ -221,7 +241,7 @@ def audit(inv, data=RESOURCES, fittings=FITTINGS):
         for item in background.get("kit", []):
             if not active(inv.pack, item["id"]):
                 errors.append(f"{background['id']} grants an unavailable {item['id']}")
-    for family in ("fittings", "travel gear", "routes", "fuelled posts", "origins", "class kits"):
+    for family in ("fittings", *groups.values(), "routes", "fuelled posts", "origins", "class kits"):
         if not totals[family]:
             errors.append(f"No {family} checked")
     return errors, totals

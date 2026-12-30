@@ -133,6 +133,36 @@ class PackMaterialsTest(unittest.TestCase):
         inv.pack.recipes[drive]["key"] = {**hand["key"], "W": {"item": self.PAPER}}
         self.assertIn("stock", materials.device(inv, name)[0])
 
+    def test_one_surviving_tag_member_does_not_cover_a_lost_source(self):
+        inv = self.inventory(self.PAPER)
+        options = {"test:sheet": [self.PAPER, self.PARCHMENT]}
+        self.assertFalse(list(materials.alternatives(inv, options)))
+        inv.pack.last[self.PARCHMENT]["change"] = "hide"
+        self.assertIn(self.PARCHMENT, next(materials.alternatives(inv, options)))
+        inv.pack.last[self.PARCHMENT]["change"] = "keep"
+        self.assertIn(self.LENS, next(materials.alternatives(inv, {"test:sheet": [self.LENS]})))
+
+    def test_big_trinkets_require_their_own_mechanical_pair(self):
+        inv = self.inventory(self.COIL, self.WOOD)
+        item = "exile_core:test_mask"
+        inv.pack.items.add(item)
+        inv.pack.last[item] = {"act": "1", "change": "keep"}
+        hand = inv.pack.recipes["exile_core:trinket/test_mask"] = {
+            "type": "exile_core:shaped", "pattern": ["WC CW"], "result": {"id": item},
+            "key": {"C": {"item": self.COIL}, "W": {"item": self.WOOD}}}
+        drive = dict(hand, type="create:mechanical_crafting")
+        inv.pack.recipes["exile_core:mechanical/gadget/test_mask"] = drive
+        self.assertIn("missing", materials.device(inv, "test_mask", "trinket")[0])
+        inv.pack.recipes["exile_core:mechanical/trinket/test_mask"] = drive
+        self.assertFalse(materials.device(inv, "test_mask", "trinket"))
+
+    def test_direct_recipe_has_a_single_namespace(self):
+        inv = self.inventory(self.COIL)
+        inv.pack.recipes[self.FITTING] = inv.pack.recipes[self.RID]
+        self.assertFalse(materials.equipment(inv, self.FITTING))
+        inv.pack.recipes[self.FITTING]["result"]["id"] = "other:test_fitting"
+        self.assertTrue(materials.equipment(inv, self.FITTING))
+
     def test_equipment_cannot_multiply_or_misdirect_the_output(self):
         inv = self.inventory(self.COIL)
         for result in [{"id": self.WOOD}, {"id": self.FITTING, "count": 2}]:

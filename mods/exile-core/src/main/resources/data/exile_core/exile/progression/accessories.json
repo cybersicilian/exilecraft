@@ -476,7 +476,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 30,
-      "station": "exile:workbench"
+      "station": "exile:engineering_bench"
     },
     {
       "id": "exile_core:petrel_wings",
@@ -548,7 +548,7 @@
       "change": "keep",
       "skill": "tailoring",
       "level": 30,
-      "station": "exile:workbench"
+      "station": "exile:engineering_bench"
     },
     {
       "id": "exile_core:tackle_belt",

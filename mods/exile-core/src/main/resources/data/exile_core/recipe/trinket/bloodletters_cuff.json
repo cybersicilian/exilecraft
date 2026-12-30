@@ -3,14 +3,14 @@
   "category": "equipment",
   "pattern": [
     "S S",
-    "SFS"
+    "SBS"
   ],
   "key": {
     "S": {
-      "tag": "c:ingots/steel"
+      "tag": "c:plates/steel"
     },
-    "F": {
-      "item": "minecraft:fermented_spider_eye"
+    "B": {
+      "item": "exile_core:congealed_blood"
     }
   },
   "result": {

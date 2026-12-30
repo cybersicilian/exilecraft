@@ -217,7 +217,7 @@
   },
   "exile_core:bound_chest": {
     "recipe": "exile_core:bound_chest",
-    "hint": "Craft a chest from 4 planks and 4 iron ingots. Have its intended owner do the binding."
+    "hint": "Put a Steel Lock in the centre, an iron plate on each side and a plank in each corner. Have the intended owner bind the chest."
   },
   "exile_core:box_trap": {
     "recipe": "exile_core:box_trap",
@@ -433,7 +433,15 @@
   },
   "exile_core:spinning_wheel": {
     "recipe": "exile_core:spinning_wheel",
-    "hint": "Tie 2 sticks to a wooden slab and 2 planks with cordage. Bring fibre to spin."
+    "hint": "Fit a slab between wooden rods. Place cordage, a steel rod and an empty Spool underneath, then a plank under each end. Bring wool to spin."
+  },
+  "alloyed:steel_nugget": {
+    "recipe": "alloyed:crafting/steel_nugget_from_decompacting",
+    "hint": "Divide a steel ingot at the crafting grid for nine steel nuggets."
+  },
+  "exile_core:steel_lock": {
+    "recipe": "exile_core:lockpick/steel_lock",
+    "hint": "Bend a steel rod over a steel plate at the workbench. Set one steel nugget on each side of the plate."
   },
   "exile_core:stick_post": {
     "action": "place",

@@ -1,13 +1,12 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "exile_core:shaped",
   "category": "equipment",
-  "pattern": [
-    "BSB",
-    "BTB"
-  ],
   "key": {
     "B": {
-      "item": "minecraft:bone"
+      "tag": "c:bones"
+    },
+    "D": {
+      "item": "deeperdarker:soul_dust"
     },
     "S": {
       "item": "minecraft:soul_sand"
@@ -16,8 +15,20 @@
       "tag": "c:strings"
     }
   },
+  "pattern": [
+    " BBB ",
+    "B   B",
+    "T D T",
+    " BSB "
+  ],
   "result": {
-    "id": "exile_core:mourners_mask",
-    "count": 1
-  }
+    "count": 1,
+    "id": "exile_core:mourners_mask"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "deeperdarker"
+    }
+  ]
 }

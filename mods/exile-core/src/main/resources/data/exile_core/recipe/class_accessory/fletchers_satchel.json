@@ -2,13 +2,16 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "pattern": [
-    "S S",
+    "SPS",
     "H H",
     "HHH"
   ],
   "key": {
     "S": {
       "tag": "c:strings"
+    },
+    "P": {
+      "tag": "c:springs/iron"
     },
     "H": {
       "tag": "exile_core:hides"

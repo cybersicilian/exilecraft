@@ -159,6 +159,29 @@ def recipe(pid: str, piece: Piece) -> str:
     return json.dumps(out, indent=2) + "\n"
 
 
+def recipe_files(family: str, pid: str, piece: Piece) -> dict[Path, str]:
+    """Generate a matching mechanical layout whenever the hand recipe needs a larger grid."""
+    root = RES / "data/exile_core/recipe"
+    out = {root / family / f"{pid}.json": recipe(pid, piece)}
+    if grids.ring_of(piece[3]) > 3:
+        drive = grids.build_mechanical(spec(pid, piece))
+        out[root / "mechanical" / family / f"{pid}.json"] = grids.dump(drive)
+    return out
+
+
+def check_powered(family: str, want: dict[Path, str]) -> None:
+    for path in (RES / "data/exile_core/recipe/mechanical" / family).glob("*.json"):
+        if path not in want:
+            sys.exit(f"Obsolete powered recipe, review before removal: {path.relative_to(ROOT)}")
+
+
+def cost(piece: Piece) -> str:
+    ring = grids.ring_of(piece[3])
+    if ring <= 3:
+        return piece[5]
+    return f"{piece[5]} ({ring}×{ring} {grids.STATION_WORDS[station(piece)]} or mechanical crafters)"
+
+
 def tag(values: Sequence[str | dict[str, str | bool]]) -> str:
     return json.dumps({"replace": False, "values": values}, indent=2) + "\n"
 
@@ -174,10 +197,7 @@ def files() -> dict[Path, str]:
                 {"parent": "minecraft:item/handheld" if family == "hooks" else "minecraft:item/generated",
                  "textures": {"layer0": f"minecraft:item/{STANDIN[pid]}" if pid in STANDIN else f"exile_core:item/{pid}"}},
                 indent=2) + "\n"
-            out[RES / f"data/exile_core/recipe/gadget/{pid}.json"] = recipe(pid, piece)
-            if grids.ring_of(piece[3]) > 3:
-                drive = grids.build_mechanical(spec(pid, piece))
-                out[RES / f"data/exile_core/recipe/mechanical/gadget/{pid}.json"] = grids.dump(drive)
+            out.update(recipe_files("gadget", pid, piece))
     for family in ids:
         out[RES / f"data/exile_core/tags/item/gadget/{family}.json"] = tag(ids[family])
     for pid, fuel in FUEL.items():
@@ -278,9 +298,7 @@ def tables() -> str:
             else:
                 x, y = f"{first:g}", ("" if second == 0 else f"{second * 20:g}")
             verb = piece[1] or "The plain pair: climbs and glides, nothing more"
-            bill = piece[5]
-            if (ring := grids.ring_of(piece[3])) > 3:
-                bill += f" ({ring}×{ring} {grids.STATION_WORDS[station(piece)]} or mechanical crafters)"
+            bill = cost(piece)
             out.append(f"| {piece[0]} (`exile_core:{pid}`) | {n['act']} | {verb} | {x} | {y} | {bill} | {piece[2]} |")
         out.append("")
     return "\n".join(out).rstrip() + "\n"
@@ -323,9 +341,7 @@ def main() -> None:
     if bad:
         sys.exit("\n".join(bad))
     want = files()
-    for path in (RES / "data/exile_core/recipe/mechanical/gadget").glob("*.json"):
-        if path not in want:
-            sys.exit(f"Obsolete powered recipe, review before removal: {path.relative_to(ROOT)}")
+    check_powered("gadget", want)
     want[LANG] = with_lang(LANG.read_text())
     want[LEDGER] = with_ledger(LEDGER.read_text())
     want[PROGRESSION] = with_progression(PROGRESSION.read_text())

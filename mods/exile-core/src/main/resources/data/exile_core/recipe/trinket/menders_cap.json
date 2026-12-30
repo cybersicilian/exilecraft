@@ -1,13 +1,23 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "botania"
+    }
+  ],
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "pattern": [
-    "MWM",
+    "MSM",
+    "WWW",
     "W W"
   ],
   "key": {
     "M": {
       "tag": "c:mushrooms"
+    },
+    "S": {
+      "item": "botania:infestation_spores"
     },
     "W": {
       "tag": "minecraft:wool"

@@ -38,7 +38,6 @@
     "exile_core:joinery/frames",
     "exile_core:paddle",
     "exile_core:rod_holder",
-    "exile_core:shelter/wooden_frame",
-    "exile_core:spinning_wheel"
+    "exile_core:shelter/wooden_frame"
   ]
 }

@@ -3,11 +3,15 @@
   "category": "equipment",
   "pattern": [
     "L L",
+    "S S",
     "N N"
   ],
   "key": {
     "L": {
       "tag": "c:leathers"
+    },
+    "S": {
+      "tag": "c:springs/electrum"
     },
     "N": {
       "tag": "c:nuggets/iron"

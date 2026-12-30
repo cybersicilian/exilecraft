@@ -3,7 +3,7 @@
   "category": "equipment",
   "pattern": [
     "K K",
-    "LSL"
+    "LFL"
   ],
   "key": {
     "K": {
@@ -12,8 +12,8 @@
     "L": {
       "tag": "c:leathers"
     },
-    "S": {
-      "tag": "c:slime_balls"
+    "F": {
+      "tag": "exile_core:fin_materials"
     }
   },
   "result": {
