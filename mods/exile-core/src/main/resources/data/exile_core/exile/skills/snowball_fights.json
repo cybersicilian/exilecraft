@@ -79,7 +79,7 @@
           "text": "a snowman you build draws snowballs and mobs",
           "level": 40,
           "needs": "snow blocks",
-          "how": "Build a snowman; it draws snowballs and mobs."
+          "how": "Cap two snow blocks with a carved pumpkin or jack o’lantern. The snowman draws snowballs and hostile mobs."
         },
         {
           "id": "avalanche",
@@ -95,7 +95,7 @@
           "text": "call a truce and every snowball in the air drops harmless",
           "level": 90,
           "needs": "",
-          "how": "Call a truce; every snowball in the air drops harmless."
+          "how": "Crouch and use a snowball to drop every flying snowball harmlessly."
         }
       ]
     }

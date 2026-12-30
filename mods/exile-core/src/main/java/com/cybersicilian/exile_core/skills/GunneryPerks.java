@@ -55,7 +55,7 @@ public final class GunneryPerks {
         if (ExileSkills.has(p, POINT_BLANK) && p.distanceTo(target) <= ARM) {
             target.knockback(STAGGER_PUSH, p.getX() - target.getX(), p.getZ() - target.getZ());
             target.hurtMarked = true;
-            target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, STAGGER_TICKS, STAGGER_LEVEL), p);
+            CombatBalance.stagger(target, STAGGER_TICKS, STAGGER_LEVEL, 0);
             if (target instanceof Mob mob) mob.getNavigation().stop();
             if (target.level() instanceof ServerLevel level)
                 level.sendParticles(ParticleTypes.SWEEP_ATTACK, target.getX(), target.getY(0.6), target.getZ(), 1, 0, 0, 0, 0);

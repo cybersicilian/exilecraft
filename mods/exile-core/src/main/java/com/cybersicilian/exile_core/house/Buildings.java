@@ -151,6 +151,15 @@ public final class Buildings {
         return b;
     }
 
+    /** The scanned building containing a player, for room-wide actions with an actual audience. */
+    public static Optional<Predicate<BlockPos>> interior(ServerPlayer player, String kind) {
+        var level = player.serverLevel();
+        var here = player.blockPosition();
+        if (level.canSeeSky(here)) return Optional.empty();
+        var house = house(player, level, new LoadedBlockGrid(level), here, level.getGameTime());
+        return house != null && house.kind.equals(kind) ? Optional.of(house::holds) : Optional.empty();
+    }
+
     private static House house(ServerPlayer p, ServerLevel level, LoadedBlockGrid grid, BlockPos feet, long now) {
         List<House> kept = HOUSES.computeIfAbsent(level.dimension(), d -> new ArrayList<>());
         kept.removeIf(h -> !h.valid(level, now));

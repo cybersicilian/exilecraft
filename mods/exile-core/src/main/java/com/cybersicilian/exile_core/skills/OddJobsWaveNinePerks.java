@@ -105,8 +105,7 @@ public final class OddJobsWaveNinePerks {
             POSTCARD_POS_KEY = "exile_photo_postcard_pos",
             SALVAGE_REBUILT_KEY = "exile_salvage_rebuilt";
 
-    private static final String REMOTE_HANDS_DAY = "exile_remote_hands_day",
-            GALLOP_COOLDOWN_TICK = "exile_riding_gallop_tick";
+    private static final String REMOTE_HANDS_DAY = "exile_remote_hands_day";
 
     private OddJobsWaveNinePerks() {}
 
@@ -115,6 +114,7 @@ public final class OddJobsWaveNinePerks {
         NeoForge.EVENT_BUS.addListener(OddJobsWaveNinePerks::onBlockBreak);
         NeoForge.EVENT_BUS.addListener(OddJobsWaveNinePerks::onEntityUse);
         NeoForge.EVENT_BUS.addListener(OddJobsWaveNinePerks::onItemUse);
+        MountCare.init();
         NeoForge.EVENT_BUS.addListener(OddJobsWaveNinePerks::onTick);
     }
 
@@ -277,7 +277,7 @@ public final class OddJobsWaveNinePerks {
                 || path.contains("gear") || path.contains("cog") || path.contains("machine");
         if (scrapBlock) {
             if (ExileSkills.has(p, PICK_CLEAN) && level.random.nextFloat() < 0.25f) {
-                ItemStack fitting = new ItemStack(Items.IRON_NUGGET, 2);
+                ItemStack fitting = TradePerks.reclaimed(new ItemStack(Items.IRON_NUGGET, 2));
                 if (!p.getInventory().add(fitting)) p.drop(fitting, false);
                 ExileXp.awardFirst(p, Skill.named("salvage"), 4.0, "pick_clean:" + event.getPos().asLong());
             }
@@ -302,23 +302,7 @@ public final class OddJobsWaveNinePerks {
 
         // Riding: Read the Horse & String on horses/mounts
         if (p.isSecondaryUseActive() && target instanceof AbstractHorse horse) {
-            if (ExileSkills.has(p, READ_THE_HORSE)) {
-                horse.addEffect(new MobEffectInstance(MobEffects.GLOWING, 100, 0));
-                Cue.done(level, horse.blockPosition());
-                ExileXp.awardFirst(p, Skill.named("riding"), 4.0, "read_the_horse");
-            }
-            if (ExileSkills.has(p, STRING) && held.is(Items.LEAD)) {
-                List<AbstractHorse> nearby = level.getEntitiesOfClass(AbstractHorse.class, horse.getBoundingBox().inflate(10.0),
-                        h -> h != horse && h.isTamed() && h.isAlive());
-                int chained = 0;
-                for (AbstractHorse other : nearby) {
-                    if (chained >= 2) break;
-                    other.setLeashedTo(p, true);
-                    chained++;
-                }
-                Cue.done(level, horse.blockPosition());
-                ExileXp.awardFirst(p, Skill.named("riding"), 5.0, "string");
-            }
+            MountCare.inspect(event,p,horse);
             return;
         }
 
@@ -402,20 +386,6 @@ public final class OddJobsWaveNinePerks {
     }
 
     private static void onTick(PlayerTickEvent.Post event) {
-        if (!(event.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
-        ServerLevel level = p.serverLevel();
-
-        // Riding: Gallop — sprinting while mounted gives the mount a brief speed burst
-        if (p.isPassenger() && p.getVehicle() instanceof AbstractHorse horse && p.isSprinting() && ExileSkills.has(p, GALLOP)) {
-            long now = level.getGameTime();
-            if (now >= p.getPersistentData().getLong(GALLOP_COOLDOWN_TICK)) {
-                p.getPersistentData().putLong(GALLOP_COOLDOWN_TICK, now + 160L);
-                horse.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 80, 1));
-                Vec3 fwd = p.getLookAngle().multiply(0.45, 0.0, 0.45);
-                horse.push(fwd.x, 0.0, fwd.z);
-                level.playSound(null, horse.blockPosition(), SoundEvents.HORSE_GALLOP, SoundSource.PLAYERS, 0.8f, 1.15f);
-                ExileXp.awardFirst(p, Skill.named("riding"), 5.0, "gallop");
-            }
-        }
+        if (event.getEntity() instanceof ServerPlayer p) MountCare.tick(p);
     }
 }

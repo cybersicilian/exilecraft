@@ -37,8 +37,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 /**
  * Sentinel's perks: the shield, plate armour, and standing between a foe and an ally. "Plate" is armour worth
  * {@link #PLATE} points or more (a full iron suit); an ally is a party member or your own tamed animal.
- * Interpose, Thin Line, Drag to Safety and Dead Weight are in {@link SentinelGuard}; Shield Up, Heavy Frame and Iron Grip
- * wait in perk_status/deferred.json.
+ * Interpose, Thin Line, Drag to Safety and Dead Weight are in {@link SentinelGuard}; Shield Up also needs the roll input and server hooks.
  */
 public final class SentinelPerks {
     public static final String SHIELD_REST = "sentinel.shield_rest", LOCK_SHIELDS = "sentinel.lock_shields", BASH = "sentinel.bash",
@@ -47,7 +46,7 @@ public final class SentinelPerks {
             IRON_WILL = "sentinel.iron_will", EYES_BEHIND = "sentinel.eyes_behind", COVER = "sentinel.cover",
             WAR_CRY = "sentinel.war_cry", HOLD_FAST = "sentinel.hold_fast";
     static final int PLATE = 15, AEGIS_COOLDOWN = 1200, FIGHT_COOLDOWN = 1200, REBUFF_TICKS = 40, EYES_TICKS = 30;
-    static final float REST_PER_SECOND = 6.0F, HEAVY_HIT = 6.0F, GLANCE_CHANCE = 0.5F, MAINTENANCE_SHARE = 0.25F;
+    static final float REST_PER_SECOND = 6.0F, HEAVY_HIT = 6.0F, MAINTENANCE_SHARE = 0.25F;
     static final double SIDE_BY_SIDE = 2.5, COVER_REACH = 2.5, CRY_REACH = 8, HOLD_REACH = 3, EYES_REACH = 8;
 
     /** Game time each perk on a once-a-while timer may next fire, per player. */
@@ -55,7 +54,19 @@ public final class SentinelPerks {
 
     private SentinelPerks() {}
 
+    /** Integrations repair their own native durability format. A query must leave the stack untouched. */
+    private static java.util.function.BiPredicate<ItemStack, Boolean> nativeRepair = (gear, apply) -> false;
+
+    public static void nativeRepair(java.util.function.BiPredicate<ItemStack, Boolean> repair) {
+        nativeRepair = repair;
+    }
+
     public static void init() {
+        NeoForge.EVENT_BUS.addListener(FightUses::tick);
+        NeoForge.EVENT_BUS.addListener(HeavyFrame::tick);
+        NeoForge.EVENT_BUS.addListener(HeavyFrame::changed);
+        NeoForge.EVENT_BUS.addListener(SentinelPerks::glance);
+        com.cybersicilian.exile_core.character.CharacterVerbs.sight(SentinelPerks::stalkers);
         NeoForge.EVENT_BUS.addListener(SentinelPerks::onIncoming);
         NeoForge.EVENT_BUS.addListener(SentinelPerks::onBlock);
         NeoForge.EVENT_BUS.addListener(SentinelPerks::onKnockback);
@@ -76,7 +87,7 @@ public final class SentinelPerks {
         return true;
     }
 
-    static boolean plated(LivingEntity e) { return e.getArmorValue() >= PLATE; }
+    public static boolean plated(LivingEntity e) { return e.getArmorValue() >= PLATE; }
 
     static boolean ally(ServerPlayer p, Entity o) {
         if (o == p) return false;
@@ -98,8 +109,7 @@ public final class SentinelPerks {
     }
 
     private static void stagger(LivingEntity e, int ticks) {
-        e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, ticks, 3, false, true));
-        e.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, ticks, 0, false, true));
+        CombatBalance.stagger(e, ticks, 3, 1);
     }
 
     /** Bulwark Stance, Glancing Blow, Lock Shields, Aegis and Cover: blows that never land. */
@@ -110,9 +120,9 @@ public final class SentinelPerks {
         Vec3 from = src.getSourcePosition();
         if (hit instanceof ServerPlayer p) {
             if (p.isBlocking() && src.getDirectEntity() instanceof Projectile && has(p, BULWARK)) { cancel(e, p); return; }
-            if (src.getDirectEntity() instanceof Projectile && plated(p) && from != null && fromSide(p, from) && p.getRandom().nextFloat() < GLANCE_CHANCE && has(p, GLANCING)) { cancel(e, p); return; }
-            if (p.isBlocking() && from != null && fromSide(p, from) && has(p, LOCK_SHIELDS) && lockedBeside(p)) { cancel(e, p); return; }
-            if (p.isBlocking() && has(p, AEGIS) && ready(p, AEGIS, AEGIS_COOLDOWN)) {
+            if (p.isBlocking() && from != null && fromSide(p, from) && lockedBeside(p)) { cancel(e, p); return; }
+            if (p.isBlocking() && (src.getEntity() instanceof LivingEntity || src.getDirectEntity() instanceof Projectile)
+                    && !p.isDamageSourceBlocked(src) && has(p, AEGIS) && ready(p, AEGIS, AEGIS_COOLDOWN)) {
                 p.level().playSound(null, p.blockPosition(), SoundEvents.BEACON_DEACTIVATE, SoundSource.PLAYERS, 0.8F, 1.8F);
                 cancel(e, p);
                 return;
@@ -136,7 +146,8 @@ public final class SentinelPerks {
     /** Lock Shields: another blocker stands at your shoulder. */
     private static boolean lockedBeside(ServerPlayer p) {
         return !p.level().getEntitiesOfClass(ServerPlayer.class, p.getBoundingBox().inflate(SIDE_BY_SIDE),
-                o -> o != p && o.isBlocking() && ally(p, o)).isEmpty();
+                o -> o != p && o.isBlocking() && ally(p, o) && p.distanceToSqr(o) <= SIDE_BY_SIDE * SIDE_BY_SIDE
+                        && (has(p, LOCK_SHIELDS) || has(o, LOCK_SHIELDS))).isEmpty();
     }
 
     private static void damageShield(ServerPlayer p, float amount) {
@@ -193,11 +204,12 @@ public final class SentinelPerks {
     /** War Cry: raising a shield while crouched turns every foe near you onto you, once a fight. */
     private static void onRaise(LivingEntityUseItemEvent.Start e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || !(e.getItem().getItem() instanceof ShieldItem) || !p.isCrouching()) return;
-        if (!has(p, WAR_CRY) || !ready(p, WAR_CRY, FIGHT_COOLDOWN)) return;
+        if (!has(p, WAR_CRY) || !FightUses.spend(p, WAR_CRY)) return;
         for (Mob m : p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(CRY_REACH),
                 m -> m instanceof Enemy && m.isAlive() && m.canAttack(p))) {
             m.setTarget(p);
         }
+        FeatCalls.ring(p);
         p.level().playSound(null, p.blockPosition(), SoundEvents.RAVAGER_ROAR, SoundSource.PLAYERS, 0.7F, 1.4F);
     }
 
@@ -207,12 +219,16 @@ public final class SentinelPerks {
                 || !p.getMainHandItem().isEmpty() || !has(p, MAINTENANCE)) return;
         boolean worn = false;
         for (EquipmentSlot slot : new EquipmentSlot[] {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
-            worn |= p.getItemBySlot(slot).isDamaged();
+            worn |= com.cybersicilian.exile_core.gear.BrokenGear.isBroken(p.getItemBySlot(slot))
+                    || nativeRepair.test(p.getItemBySlot(slot), false);
         }
-        if (!worn || !ready(p, MAINTENANCE, FIGHT_COOLDOWN)) return;
+        if (!worn || !HornPerks.fighting(p) || !FightUses.spend(p, MAINTENANCE)) return;
         for (EquipmentSlot slot : new EquipmentSlot[] {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
             ItemStack piece = p.getItemBySlot(slot);
-            if (piece.isDamaged()) piece.setDamageValue(Math.max(0, piece.getDamageValue() - (int) (piece.getMaxDamage() * MAINTENANCE_SHARE)));
+            if (com.cybersicilian.exile_core.gear.BrokenGear.isBroken(piece)) {
+                piece.setDamageValue(piece.getMaxDamage() - Math.max(1, (int) (piece.getMaxDamage() * MAINTENANCE_SHARE)));
+                piece.remove(com.cybersicilian.exile_core.gear.BrokenGear.BROKEN);
+            } else nativeRepair.test(piece, true);
         }
         p.level().playSound(null, p.blockPosition(), SoundEvents.ARMOR_EQUIP_CHAIN.value(), SoundSource.PLAYERS, 1.0F, 1.0F);
         e.setCanceled(true);
@@ -223,11 +239,35 @@ public final class SentinelPerks {
     private static void onTick(PlayerTickEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % 20 != 0 || !NicheActs.real(p)) return;
         if (p.isBlocking() && ExileSkills.has(p, SHIELD_REST)) Stamina.restore(p, REST_PER_SECOND);
-        if (!ExileSkills.has(p, EYES_BEHIND)) return;
-        for (Mob m : p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(EYES_REACH),
-                m -> m instanceof Enemy && m.getTarget() != null && m.getTarget() != p && ally(p, m.getTarget())
-                        && !inFront(m.getTarget(), m.position()))) {
-            m.addEffect(new MobEffectInstance(MobEffects.GLOWING, EYES_TICKS, 0, false, false));
-        }
+    }
+
+    private static java.util.List<Mob> stalkers(ServerPlayer p) {
+        if (!has(p, EYES_BEHIND)) return java.util.List.of();
+        return p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(EYES_REACH * 2),
+                m -> m.isAlive() && m.getTarget() != null && m.getTarget().distanceToSqr(p) <= EYES_REACH * EYES_REACH
+                        && m.distanceToSqr(m.getTarget()) <= EYES_REACH * EYES_REACH
+                        && ally(p, m.getTarget()) && !inFront(m.getTarget(), m.position()));
+    }
+
+    /** A grazing angle is within thirty degrees of the plane of the plate. Reflect the actual arrow. */
+    private static void glance(net.neoforged.neoforge.event.entity.ProjectileImpactEvent e) {
+        if (!(e.getProjectile() instanceof net.minecraft.world.entity.projectile.AbstractArrow arrow)
+                || arrow instanceof net.minecraft.world.entity.projectile.ThrownTrident
+                || !(e.getRayTraceResult() instanceof net.minecraft.world.phys.EntityHitResult impact)
+                || !(impact.getEntity() instanceof ServerPlayer p) || !plated(p) || !has(p, GLANCING)) return;
+        Vec3 normal = Vec3.directionFromRotation(0, p.getYRot());
+        Vec3 velocity = arrow.getDeltaMovement();
+        Vec3 reflected = ricochet(velocity, normal);
+        if (reflected == velocity) return;
+        e.setCanceled(true);
+        arrow.setDeltaMovement(reflected);
+        arrow.hasImpulse = true;
+        arrow.hurtMarked = true;
+        p.level().playSound(null, p.blockPosition(), SoundEvents.SHIELD_BLOCK, SoundSource.PLAYERS, .65f, 1.7f);
+    }
+
+    static Vec3 ricochet(Vec3 velocity, Vec3 normal) {
+        if (velocity.lengthSqr() < .0001 || Math.abs(velocity.normalize().dot(normal)) >= .5) return velocity;
+        return velocity.subtract(normal.scale(2 * velocity.dot(normal))).scale(.8);
     }
 }

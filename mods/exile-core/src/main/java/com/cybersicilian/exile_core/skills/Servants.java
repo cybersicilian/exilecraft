@@ -94,8 +94,22 @@ public final class Servants {
         return true;
     }
 
-    /** A guard's post; empty for any other servant or creature. */
+    private static final String FORMATION = "exile_formation_post";
+
+    static void formation(Mob m, BlockPos post) {
+        m.getPersistentData().putLong(FORMATION, post.asLong());
+        m.setTarget(null);
+        keep(m, post);
+    }
+
+    static void follow(Mob m) {
+        m.getPersistentData().remove(FORMATION);
+    }
+
+    /** Explicit formation overrides a servant's usual post without altering its lifespan or kind. */
     public static Optional<BlockPos> post(Entity e) {
+        if (isServant(e) && e.getPersistentData().contains(FORMATION))
+            return Optional.of(BlockPos.of(e.getPersistentData().getLong(FORMATION)));
         return isServant(e) && GUARD.equals(kind(e)) && e.getPersistentData().contains(POST)
                 ? Optional.of(BlockPos.of(e.getPersistentData().getLong(POST))) : Optional.empty();
     }
@@ -189,6 +203,7 @@ public final class Servants {
 
     /** A guard with nothing to fight: it takes the nearest hostile near its post, or walks back to it. */
     private static void keep(Mob m, BlockPos post) {
+        if (!m.level().hasChunkAt(post)) return;
         Mob foe = m.level().getEntitiesOfClass(Mob.class, new AABB(post).inflate(WATCH),
                 o -> o.isAlive() && o instanceof Enemy && !isServant(o)).stream()
                 .min(Comparator.comparingDouble(o -> o.distanceToSqr(m))).orElse(null);

@@ -31,8 +31,8 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 /**
  * Field perks (#2421), out among animals, piglins, snow and fields:
  * <ul>
- *   <li><b>Bartering's Hoglin Calm</b>: for a day after you barter with piglins, hoglins don't take you as their mark.</li>
- *   <li><b>Bartering's Brute Respect</b>: for a day after you barter with piglins, piglin brutes let you pass.</li>
+ *   <li><b>Bartering's Hoglin Calm</b>: trading partners keep nearby hoglins off you.</li>
+ *   <li><b>Bartering's Brute Respect</b>: brutes let you pass through a bastion you have traded with.</li>
  *   <li><b>Rustling's Hide in the Herd</b>: crouched among animals (three or more within 4 blocks), nothing takes you
  *       as its mark.</li>
  *   <li><b>Rustling's Hush</b>: an animal on your lead makes no noise.</li>
@@ -51,7 +51,7 @@ public final class FieldPerks {
     static final double HERD_REACH = 4, MAGNET_REACH = 4, TRIP_REACH = 0.9;
     static final int HERD_SIZE = 3, TRIP_EVERY = 100, DEW_REACH = 16;
     static final long DAY = 24000L;
-    private static final String BARTERED_AT = "exile_bartered_at", HUSHED = "exile_hushed_by";
+    private static final String HUSHED = "exile_hushed_by";
     /** Disaster Magnet's own share, so it never shares again. */
     private static boolean sharing;
     /** Dew Trap: the day each player last saw dawn. */
@@ -67,21 +67,39 @@ public final class FieldPerks {
 
     private static boolean has(ServerPlayer p, String perk) { return NicheActs.real(p) && ExileSkills.has(p, perk); }
 
-    /** Called when a player barters with a piglin (NicheMakes.bartered). */
-    public static void bartered(Entity thrower) {
-        if (thrower instanceof Player p) p.getPersistentData().putLong(BARTERED_AT, p.level().getGameTime());
+    private static String bastion(Entity e) {
+        if (!(e.level() instanceof net.minecraft.server.level.ServerLevel level)) return null;
+        var registry = level.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.STRUCTURE);
+        var structure = registry.get(net.minecraft.resources.ResourceLocation.withDefaultNamespace("bastion_remnant"));
+        if (structure == null) return null;
+        var start = level.structureManager().getStructureAt(e.blockPosition(), structure);
+        if (!start.isValid()) return null;
+        return "bastion:" + level.dimension().location() + ":" + start.getChunkPos().toLong();
     }
 
-    private static boolean barteredLately(ServerPlayer p) {
-        var d = p.getPersistentData();
-        return d.contains(BARTERED_AT) && p.level().getGameTime() - d.getLong(BARTERED_AT) < DAY;
+    public static void bartered(ServerPlayer p, net.minecraft.world.entity.monster.piglin.Piglin keeper) {
+        PerkAction.state(keeper).putBoolean("partner:" + com.cybersicilian.exile_core.character.Characters.id(p), true);
+        String key = bastion(keeper);
+        if (key != null) PerkAction.state(p).putBoolean(key, true);
+    }
+
+    private static boolean respected(ServerPlayer p, Entity guard) {
+        String key = bastion(guard);
+        return key != null && PerkAction.state(p).getBoolean(key);
+    }
+
+    private static boolean protectedHerd(ServerPlayer p, Hoglin hog) {
+        String partner = "partner:" + com.cybersicilian.exile_core.character.Characters.id(p);
+        return !hog.level().getEntitiesOfClass(net.minecraft.world.entity.monster.piglin.Piglin.class,
+                hog.getBoundingBox().inflate(16), keeper -> keeper.isAlive() && keeper.distanceToSqr(hog) <= 256
+                        && keeper.getTarget() != p && keeper.getPersistentData().getCompound("exile_actions").getBoolean(partner)).isEmpty();
     }
 
     private static void onTarget(LivingChangeTargetEvent e) {
         if (!(e.getNewAboutToBeSetTarget() instanceof ServerPlayer p) || e.getEntity().getType().is(Tags.EntityTypes.BOSSES)) return;
         LivingEntity mob = e.getEntity();
-        boolean calm = mob instanceof Hoglin && barteredLately(p) && has(p, HOGLIN_CALM)
-                || mob instanceof PiglinBrute && barteredLately(p) && has(p, BRUTE_RESPECT)
+        boolean calm = mob instanceof Hoglin hog && has(p, HOGLIN_CALM) && protectedHerd(p, hog)
+                || mob instanceof PiglinBrute && has(p, BRUTE_RESPECT) && respected(p, mob)
                 || p.isCrouching() && has(p, HERD) && p.level().getEntitiesOfClass(Animal.class, p.getBoundingBox().inflate(HERD_REACH)).size() >= HERD_SIZE;
         if (calm) e.setCanceled(true);
     }

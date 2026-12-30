@@ -17,7 +17,7 @@ import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.animal.horse.AbstractHorse;
+import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.FlowerPotBlock;
@@ -131,7 +131,7 @@ public final class StancePerks {
 
     /** Ground Tie: a crouched dismount pins the mount where it stands ({@link Tether}); the next rider frees it. */
     private static void onMount(EntityMountEvent e) {
-        if (!(e.getEntityBeingMounted() instanceof AbstractHorse horse) || horse.level().isClientSide()) return;
+        if (!(e.getEntityBeingMounted() instanceof Animal horse) || horse.level().isClientSide()) return;
         if (e.isMounting()) {
             Tether.free(horse, GROUND_TIED);
             return;

@@ -192,7 +192,9 @@ public final class ChemistryFieldPerks {
     /** Waft: a sniff at a tank, and a ghost of each fluid in it (its bucket, or the tank's own glance when none). */
     private static boolean waft(ServerPlayer p, ServerLevel level, BlockPos pos, @Nullable Direction side) {
         IFluidHandler h = level.getCapability(Capabilities.FluidHandler.BLOCK, pos, side);
+        if (h == null && side != null) h = level.getCapability(Capabilities.FluidHandler.BLOCK, pos, null);
         if (h == null || h.getTanks() == 0) return false;
+        var names = new java.util.LinkedHashSet<net.minecraft.network.chat.Component>();
         List<ItemStack> smells = new ArrayList<>();
         long held = 0, room = 0;
         for (int i = 0; i < h.getTanks(); i++) {
@@ -200,6 +202,7 @@ public final class ChemistryFieldPerks {
             room += h.getTankCapacity(i);
             if (in.isEmpty()) continue;
             held += in.getAmount();
+            names.add(in.getHoverName());
             ItemStack bucket = FluidUtil.getFilledBucket(in);
             if (!bucket.isEmpty()) smells.add(bucket);
         }
@@ -211,12 +214,14 @@ public final class ChemistryFieldPerks {
         } else {
             Cue.show(p, pos, smells.toArray(ItemStack[]::new));
         }
+        if (!names.isEmpty()) p.displayClientMessage(net.minecraft.network.chat.ComponentUtils.formatList(
+                names, net.minecraft.network.chat.Component.literal(" · ")), true);
         ExileXp.awardFirst(p, Skill.named("chemistry"), 2.0, "waft:" + BuiltInRegistries.BLOCK.getKey(level.getBlockState(pos).getBlock()));
         return true;
     }
 
     /** Sand Bucket: fire, a lit campfire, lit charges and primed TNT at the spot thrown on go out, for one sand. */
-    private static boolean sand(ServerPlayer p, ServerLevel level, BlockPos pos, @Nullable Direction face, ItemStack held) {
+    public static boolean sand(ServerPlayer p, ServerLevel level, BlockPos pos, @Nullable Direction face, ItemStack held) {
         BlockPos front = face == null ? pos : pos.relative(face);
         int out = 0;
         for (BlockPos at : new BlockPos[] {pos, front, front.above()}) {

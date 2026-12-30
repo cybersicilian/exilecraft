@@ -1,0 +1,11 @@
+{
+  "entries": [
+    {
+      "input": "minecraft:gray_terracotta",
+      "result": "minecraft:gray_glazed_terracotta",
+      "count": 1,
+      "ticks": 8000,
+      "energy": 0
+    }
+  ]
+}

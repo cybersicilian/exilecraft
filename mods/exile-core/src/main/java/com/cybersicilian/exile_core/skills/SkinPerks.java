@@ -42,7 +42,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * <ul>
  *   <li><b>Corrosion's Wash Off</b>: in water or rain, acid can't keep eating you: lingering acid harm (with no one
  *       behind it) is washed away, and any acid effect ends.</li>
- *   <li><b>Resilience's Hard Head</b>: a blow can't daze you: no nausea or blindness lands in the moment a blow does.</li>
+ *   <li><b>Resilience's Hard Head</b>: a head blow cannot deflect your aim. See CombatBalance.</li>
  *   <li><b>Afterglow's Glow</b>: while you carry a radiation dose, you light the dark round you (a light that moves
  *       with you, and a faint green shimmer). Others light a player the same way through {@link #lightsWhile}
  *       (alchemy's lantern draught, #86).</li>
@@ -54,10 +54,8 @@ public final class SkinPerks {
     public static final String WASH_OFF = "corrosion.wash_off", ETCH = "corrosion.etch",
             HARD_HEAD = "resilience.hard_head", GLOW = "afterglow.glow",
             HEAR_IT_TICK = "afterglow.hear_it_tick";
-    static final int GLOW_LEVEL = 11, DARK = 8, READ_TICKS = 20, BLOW_WINDOW = 1;
+    static final int GLOW_LEVEL = 11, DARK = 8, READ_TICKS = 20;
 
-    /** Hard Head: the game time of each player's last blow. */
-    private static final Map<UUID, Long> STRUCK = new ConcurrentHashMap<>();
     /** Glow: where each player's light stands. */
     private record Lit(ResourceKey<Level> level, BlockPos at) {}
     private static final Map<UUID, Lit> LIGHTS = new ConcurrentHashMap<>();
@@ -79,7 +77,6 @@ public final class SkinPerks {
 
     public static void init() {
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, SkinPerks::onHarm);
-        NeoForge.EVENT_BUS.addListener(SkinPerks::onEffect);
         NeoForge.EVENT_BUS.addListener(SkinPerks::onTick);
         NeoForge.EVENT_BUS.addListener(SkinPerks::onEtch);
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> {
@@ -97,20 +94,8 @@ public final class SkinPerks {
 
     private static void onHarm(LivingIncomingDamageEvent e) {
         if (e.isCanceled() || !(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
-        if (e.getSource().getDirectEntity() instanceof LivingEntity) STRUCK.put(p.getUUID(), p.level().getGameTime());
         if (e.getSource().getEntity() == null && Resistances.against(e.getSource()) == Resist.ACID && wet(p) && ExileSkills.has(p, WASH_OFF)) {
             e.setCanceled(true);
-        }
-    }
-
-    /** Hard Head. */
-    private static void onEffect(MobEffectEvent.Applicable e) {
-        if (!(e.getEntity() instanceof ServerPlayer p)) return;
-        Holder<MobEffect> fx = e.getEffectInstance().getEffect();
-        if (!fx.is(MobEffects.CONFUSION) && !fx.is(MobEffects.BLINDNESS)) return;
-        Long at = STRUCK.get(p.getUUID());
-        if (at != null && p.level().getGameTime() - at <= BLOW_WINDOW && ExileSkills.has(p, HARD_HEAD)) {
-            e.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
         }
     }
 

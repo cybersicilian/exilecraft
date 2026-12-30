@@ -23,21 +23,46 @@ import static com.cybersicilian.exile_core.skills.PerkAction.*;
 import com.cybersicilian.exile_core.stamina.Stamina;
 import static com.cybersicilian.exile_core.skills.FeatKit.*;
 import com.cybersicilian.exile_core.body.ExileBody;
-import net.neoforged.neoforge.event.level.ExplosionEvent;
+import net.minecraft.world.level.block.state.BlockState;
 
 public final class FeatCamp {
+    private static boolean fabric(BlockState state) {
+        if (state.is(BlockTags.WOOL) || state.is(BlockTags.BEDS)) return true;
+        var id = name(state);
+        return id.contains("tent") || id.contains("shelter") || id.contains("canvas") || id.contains("tarp");
+    }
+
+    /** A peg holds connected fabric. Do not claim unrelated buildings or load chunks during a storm. */
+    public static boolean pegged(ServerLevel level, BlockPos at, BlockState state) {
+        if (!fabric(state)) return false;
+        var marks = FieldMarks.get(level).sites;
+        if (marks.isEmpty()) return false;
+        var pending = new ArrayDeque<BlockPos>();
+        var visited = new HashSet<BlockPos>();
+        visited.add(at.immutable());
+        pending.add(at);
+        while (!pending.isEmpty()) {
+            var pos = pending.remove();
+            var mark = marks.get(pos.asLong());
+            if (mark != null && mark.getString("kind").equals("tent")
+                    && mark.getString("block").equals(name(level.getBlockState(pos)))) return true;
+            for (var side : Direction.values()) {
+                var next = pos.relative(side);
+                if (at.distManhattan(next) <= 12 && visited.add(next) && level.hasChunkAt(next)
+                        && fabric(level.getBlockState(next))) pending.add(next);
+            }
+        }
+        return false;
+    }
+
     static void init() {
         ServerPerkTicks.add(e -> tick((ServerPlayer) e.getEntity()));
         NeoForge.EVENT_BUS.addListener(FeatCamp::hurt);
         NeoForge.EVENT_BUS.addListener(FeatCamp::shield);
-        NeoForge.EVENT_BUS.addListener((ExplosionEvent.Detonate e) -> {
-            if (e.getLevel() instanceof ServerLevel l)
-                e.getAffectedBlocks().removeIf(b -> FieldMarks.markedAt(l, b, "tent"));
-        });
         Stamina.freeCosts(p -> active(p, "storyNight") && night(p));
         act("tent_peg", "Peg down a shelter with a stick.",
                 c
-                -> c.edit() && c.h.is(Items.STICK) && c.at(".*(tent|shelter|wool|bed|canvas|tarp).*"),
+                -> c.edit() && c.h.is(Items.STICK) && fabric(c.s),
                 c -> FieldMarks.place(c, "tent", 1, Long.MAX_VALUE - c.now));
         act("fire_circle", "Lay four cobblestones around a fire.",
                 c

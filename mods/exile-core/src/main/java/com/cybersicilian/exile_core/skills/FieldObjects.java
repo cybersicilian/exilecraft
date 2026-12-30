@@ -47,7 +47,6 @@ final class FieldObjects {
     static void init() {
         NeoForge.EVENT_BUS.addListener(FieldObjects::collect);
         NeoForge.EVENT_BUS.addListener(FieldObjects::use);
-        NeoForge.EVENT_BUS.addListener(FieldObjects::craft);
         NeoForge.EVENT_BUS.addListener(FieldObjects::enchant);
         NeoForge.EVENT_BUS.addListener(FieldObjects::grind);
         ServerPerkTicks.add(e->tick((ServerPlayer)e.getEntity()));
@@ -94,7 +93,8 @@ final class FieldObjects {
         add("logistics.fragile", "a package", "Mark a single parcel fragile.",
                 c -> c.h.getCount()==1 && (c.hand(".*(crate|package|parcel|box).*") || gift(c.h)), c -> { mark(c.h,"fragile","1"); c.h.set(DataComponents.MAX_STACK_SIZE,1); return true; });
         add("overachiever.gold_star", "an item made at mastery", "Affix a gold star.",
-                c -> marked(c.h,"master") && !marked(c.h,"star"), c -> { mark(c.h,"star","1"); sign(c.h,"★ "+label(c.h)); return true; });
+                c -> marked(c.h,"master") && !marked(c.h,"star")
+                        && read(c.h,"maker").equals(Characters.id(c.p).toString()), c -> { mark(c.h,"star","1"); sign(c.h,"★ "+label(c.h)); return true; });
         add("percussive_maintenance.kick_the_tyres", "a machine", "Hear whether it contains items.",
                 c -> c.edit() && c.l.getBlockEntity(c.b)!=null, c -> { sound(c.p,SoundEvents.ANVIL_HIT,items(c).isEmpty()?1.8f:.5f); return true; });
         add("percussive_maintenance.dislodge", "a chute or funnel", "Shake one trapped item into the outlet.",
@@ -147,12 +147,6 @@ final class FieldObjects {
             }
         }
         return false;
-    }
-    private static void craft(PlayerEvent.ItemCraftedEvent e) {
-        if(!(e.getEntity() instanceof ServerPlayer p) || !has(p,"overachiever.gold_star")) return;
-        for(String id:SkillLevels.skills()) if(com.cybersicilian.exile.rules.Skill.byId(id).filter(s->ExileSkills.level(p,s)>=99).isPresent()) {
-            mark(e.getCrafting(),"master",id); break;
-        }
     }
     private static boolean swap(PerkAction c) {
         ServerPlayer q=(ServerPlayer)c.target; var other=q.getMainHandItem();

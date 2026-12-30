@@ -54,6 +54,8 @@ public final class FieldMarks extends SavedData {
         return false;
     }
     final Map<Long,CompoundTag> sites=new HashMap<>();
+    final Map<Long,Long> walls = new HashMap<>();
+    final Map<UUID,CompoundTag> zones=new HashMap<>();
     static FieldMarks get(ServerLevel l) {
         return l.getDataStorage().computeIfAbsent(new Factory<>(FieldMarks::new,FieldMarks::load,null),"exile_perk_sites");
     }
@@ -62,11 +64,20 @@ public final class FieldMarks extends SavedData {
         for(var entry:n.getList("sites",10)) {
             CompoundTag t=(CompoundTag)entry;
             data.sites.put(t.getLong("pos"),t);
+            if (t.getString("kind").equals("wall"))
+                for (long cell : t.getLongArray("stones")) data.walls.put(cell,t.getLong("pos"));
             if (t.getString("kind").equals("oasis")) data.wells.add(BlockPos.of(t.getLong("pos")));
+        }
+        for (var value : n.getList("raidZones",10)) {
+            var zone = (CompoundTag)value;
+            if (zone.hasUUID("owner")) data.zones.put(zone.getUUID("owner"), zone);
         }
         return data;
     }
     @Override public CompoundTag save(CompoundTag n,HolderLookup.Provider reg) {
+        var savedZones = new ListTag();
+        zones.values().forEach(zone -> savedZones.add(zone.copy()));
+        n.put("raidZones", savedZones);
         ListTag tags=new ListTag(); sites.values().forEach(t->tags.add(t.copy())); n.put("sites",tags); return n;
     }
     public static boolean markedAt(ServerLevel l,BlockPos b,String kind) {
@@ -146,7 +157,7 @@ public final class FieldMarks extends SavedData {
                 c -> c.edit() && c.h.is(Items.CLAY_BALL) && FieldCraft.byWater(c) && c.s.is(BlockTags.DIRT), c -> { if(!c.l.setBlockAndUpdate(c.b,Blocks.CLAY.defaultBlockState())) return false; c.h.shrink(1); return true; });
         add("licking.lick_and_stick", "paper", "Stick a note to a wall.",
                 c -> c.edit() && c.h.is(Items.PAPER), c -> place(c,"paper",1,240000));
-        add("masonry.scribe_a_line", "chisel or flint", "Score a straight break along the stone.",
+        add("masonry.scribe_a_line", "chisel or flint", "Score a line. Mine its center with a pick to split the matching stone on either side.",
                 c -> c.edit() && c.hand("flint|.*chisel") && c.s.is(BlockTags.MINEABLE_WITH_PICKAXE), c -> score(c));
         add("napping.forty_winks", "a wall", "Rest against the wall.",
                 c -> c.p.horizontalCollision, c -> c.buff("nap",200));
@@ -168,8 +179,8 @@ public final class FieldMarks extends SavedData {
                 c -> c.edit() && (c.h.is(Items.SNOWBALL) || markedAt(c.l,c.b,"snow")), c -> snow(c));
         add("snowball_fights.snow_fort", "four snowballs", "Build a snow wall.",
                 c -> c.edit() && c.h.is(Items.SNOWBALL) && c.h.getCount()>=4, c -> wall(c,Blocks.SNOW_BLOCK,"fort"));
-        add("teaching.chalkboard", "named paper", "Pin a lesson to a board.",
-                c -> c.edit() && c.h.is(Items.PAPER) && c.h.has(DataComponents.CUSTOM_NAME) && (c.s.is(BlockTags.PLANKS) || c.at(".*board")), c -> place(c,"lesson",1,168000));
+        add("teaching.chalkboard", "named paper", "Name a skill on paper or use your last skill. Pin the lesson to a board.",
+                c -> c.edit() && c.h.is(Items.PAPER) && c.h.has(DataComponents.CUSTOM_NAME) && (c.s.is(BlockTags.PLANKS) || c.at(".*board")), Teaching::board);
         add("trapfinding.wedge", "iron nugget", "Wedge a pressure plate.",
                 c -> c.edit() && c.s.is(BlockTags.PRESSURE_PLATES) && c.h.is(Items.IRON_NUGGET), c -> place(c,"wedge",1,12000));
         add("undertaking.flowers", "a flower", "Protect the grave.",
@@ -231,15 +242,37 @@ public final class FieldMarks extends SavedData {
         c.h.setDamageValue(Math.max(0,c.h.getDamageValue()-12)); return true;
     }
     static boolean score(PerkAction c) {
+        if (!(c.s.is(BlockTags.BASE_STONE_OVERWORLD) || c.s.is(BlockTags.STONE_BRICKS)
+                || c.s.is(Blocks.COBBLESTONE) || c.s.is(BlockTags.WALLS)
+                || c.s.is(net.neoforged.neoforge.common.Tags.Blocks.STONES))
+                || c.s.hasBlockEntity() || c.s.getDestroySpeed(c.l,c.b)<0 || !place(c,"score",0,24000)) return false;
         var dir=c.p.getDirection().getClockWise();
-        int n=0;
-        for(int i=-1;i<=1;i++) {
-            var pos=c.b.relative(dir,i);
-            if(c.l.getBlockState(pos).equals(c.s) && allowed(c.p,pos) && !c.s.hasBlockEntity()
-                    && c.s.getDestroySpeed(c.l,pos)>=0 && c.p.hasCorrectToolForDrops(c.s)
-                    && c.p.gameMode.destroyBlock(pos)) n++;
+        var site=get(c.l).sites.get(c.b.asLong());
+        site.putInt("axis",dir.get2DDataValue());
+        site.putString("rock",BuiltInRegistries.BLOCK.getKey(c.s.getBlock()).toString());
+        line(c.p,c.b.relative(dir).getCenter(),c.b.relative(dir.getOpposite()).getCenter());
+        return true;
+    }
+
+    static boolean scored(ServerPlayer p, BlockPos at) {
+        var site = get(p.serverLevel()).sites.get(at.asLong());
+        return site != null && site.getString("kind").equals("score") && Characters.is(p,site.getUUID("owner"));
+    }
+
+    private static void cut(net.neoforged.neoforge.event.level.BlockDropsEvent e,ServerLevel l) {
+        var marks = get(l);
+        var site = marks.sites.remove(e.getPos().asLong());
+        marks.setDirty();
+        if (!(e.getBreaker() instanceof ServerPlayer p) || !Characters.is(p,site.getUUID("owner"))
+                || !has(p,"masonry.scribe_a_line") || !p.hasCorrectToolForDrops(e.getState())
+                || !site.getString("rock").equals(BuiltInRegistries.BLOCK.getKey(e.getState().getBlock()).toString())) return;
+        var axis = Direction.from2DDataValue(site.getInt("axis"));
+        for (var dir : List.of(axis,axis.getOpposite())) {
+            var b=e.getPos().relative(dir);
+            if (!allowed(p,b) || Locks.keepsOut(l,b,p) || !l.getBlockState(b).equals(e.getState())
+                    || marks.sites.containsKey(b.asLong()) || !p.hasCorrectToolForDrops(e.getState())) continue;
+            MiningPerks.cutSingle(p,b);
         }
-        return n>0;
     }
     static boolean milestone(PerkAction c) {
         if(!place(c,"milestone",0,480000)) return false;
@@ -317,6 +350,8 @@ public final class FieldMarks extends SavedData {
     }
     static void drops(net.neoforged.neoforge.event.level.BlockDropsEvent e) {
         if(!(e.getLevel() instanceof ServerLevel l)) return;
+        LivingRock.rubble(l,e);
+        if(markedAt(l,e.getPos(),"score")) { cut(e,l); return; }
         if(markedAt(l,e.getPos(),CrystalGrowth.SITE)) { CrystalGrowth.harvest(l,e); return; }
         if(markedAt(l,e.getPos(),"spear")) {
             var map=get(l); var site=map.sites.remove(e.getPos().asLong()); map.setDirty();
@@ -335,7 +370,7 @@ public final class FieldMarks extends SavedData {
     static void clear(BlockEvent.BreakEvent e) {
         if(!(e.getLevel() instanceof ServerLevel l)) return;
         var m=get(l); var t=m.sites.get(e.getPos().asLong());
-        if(t==null || CrystalGrowth.SITE.equals(t.getString("kind"))) return;
+        if(t==null || Set.of(CrystalGrowth.SITE,"score","wall").contains(t.getString("kind"))) return;
         m.wells.remove(e.getPos());
         if(t.contains("hat")) Block.popResource(l,e.getPos(),ItemStack.parseOptional(l.registryAccess(),t.getCompound("hat")));
         if(t.getString("kind").equals("snow")) Block.popResource(l,e.getPos(),new ItemStack(Items.SNOWBALL,t.getInt("count")));
@@ -346,7 +381,8 @@ public final class FieldMarks extends SavedData {
         var t=get(p.serverLevel()).sites.get(e.getPos().asLong());
         if(t==null) return;
         switch(t.getString("kind")) {
-            case "lesson","paper","milestone" -> tell(p,p,t.getString("label"));
+            case "lesson" -> Teaching.readBoard(p,t);
+            case "paper","milestone" -> tell(p,p,t.getString("label"));
             case "fence" -> Cue.show(p,e.getPos(),new ItemStack(Items.GOLD_NUGGET));
         }
     }
@@ -370,13 +406,17 @@ public final class FieldMarks extends SavedData {
         if(k.equals("mortar") || k.equals("pestFree") || k.equals("sluice") || k.equals("oasis"))return name(s).equals(t.getString("block"));
         if(k.equals(CrystalGrowth.SITE))return CrystalGrowth.tick(l,b,t);
         if(k.equals("gilded"))return ArcanePages.lit(l,b,t);
+        if(k.equals("score"))return !end && name(s).equals(t.getString("block"));
         if(k.equals("wall"))return LivingRock.tick(l,b,t);
         if(k.equals("notch"))return FeatTrails.notch(l,b,t);
         if(k.equals("piece") || k.equals("coolPot"))return Workshop.tick(l,b,t);
         if(k.equals("sentry"))return SentryOrders.tickWire(l,b,t);
+        if(k.equals("baitJar")) return ForagePerks.bait(l,b,t);
+        if(k.equals("jarLight")) return JarLight.tick(l,b,t);
         if(k.equals("glimmer")) {
             if(!s.is(Blocks.LIGHT))return false;
-            if(end)l.removeBlock(b,false);
+            if(end && s.getValue(net.minecraft.world.level.block.LightBlock.LEVEL)==12)
+                l.setBlockAndUpdate(b,s.getFluidState().createLegacyBlock());
             return !end;
         }
         if(k.equals("root")) {

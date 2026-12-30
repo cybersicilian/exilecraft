@@ -16,7 +16,42 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
 
 /** A taste uses the actual stack. A fitting borrows its stats without minting a tradeable item. */
-final class StallTrial {
+public final class StallTrial {
+    /** The offer list belongs to this menu, even for a townsperson served through BodyMerchant. */
+    public interface Counter { net.minecraft.world.item.trading.Merchant exile$trader(); }
+    public interface Keeper { net.minecraft.world.entity.Mob exile$keeper(); }
+
+    public static boolean supports(ItemStack stack) {
+        if (stack.isEmpty()) return false;
+        if (edible(stack)) return true;
+        for (var slot : EquipmentSlot.values()) {
+            var found = new boolean[1];
+            stack.forEachModifier(slot, (attribute, bonus) -> found[0] = true);
+            if (found[0]) return true;
+        }
+        return false;
+    }
+
+    public static void choose(ServerPlayer p, int menu, int line) {
+        if (!(p.containerMenu instanceof net.minecraft.world.inventory.MerchantMenu m)
+                || m.containerId != menu || !m.stillValid(p) || !m.getCarried().isEmpty()
+                || !FeatKit.feat(p, "free_sample") || !(m instanceof Counter counter)) return;
+        var trader = counter.exile$trader();
+        if (trader == null || trader.getTradingPlayer() != p || line < 0 || line >= m.getOffers().size()) return;
+        var keeper = trader instanceof Keeper bridge ? bridge.exile$keeper()
+                : trader instanceof net.minecraft.world.entity.Mob mob ? mob : null;
+        if (keeper == null || !keeper.isAlive() || keeper.level() != p.level() || keeper.distanceToSqr(p) > 64) return;
+        var offer = m.getOffers().get(line);
+        if (offer.isOutOfStock() || com.cybersicilian.exile_core.shop.ShopPrice.buysFromPlayer(offer)) return;
+        var stack = offer.getResult();
+        if (!eligible(p, stack) || !FeatKit.once(p, "sample:" + keeper.getUUID(), 1)) {
+            com.cybersicilian.exile_core.cue.Cue.no(p);
+            return;
+        }
+        tryOne(p, stack);
+        p.displayClientMessage(stack.getHoverName(), true);
+    }
+
     private record Bonus(Holder<Attribute> attribute, AttributeModifier modifier) {}
     private record Fitting(EquipmentSlot slot, long expires, ArrayList<Bonus> bonuses) {}
     private static final Map<ServerPlayer, Fitting> active = new WeakHashMap<>();

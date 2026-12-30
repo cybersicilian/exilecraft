@@ -47,7 +47,7 @@ public final class ThrowReturn {
 
     /** The player who threw a small blade, when Throwing trains on it; else null. */
     private static ServerPlayer thrower(Entity e) {
-        if (!(e instanceof AbstractArrow shot) || shot.getType().is(ThrowPerks.SPEARS)
+        if (!(e instanceof AbstractArrow shot) || !ThrowPerks.blade(shot)
                 || !(shot.getOwner() instanceof ServerPlayer p) || CombatEvents.shotSkill(shot, p) != Skill.THROWING) return null;
         return NicheActs.real(p) ? p : null;
     }
@@ -73,6 +73,7 @@ public final class ThrowReturn {
         if (blade.isEmpty()) return;
         if (ExileSkills.has(p, QUICK_CATCH)) p.getCooldowns().removeCooldown(blade.getItem());
         if (p.getMainHandItem().isEmpty()) p.setItemInHand(InteractionHand.MAIN_HAND, blade);
+        else if (p.getOffhandItem().isEmpty()) p.setItemInHand(InteractionHand.OFF_HAND, blade);
         else p.getInventory().placeItemBackInInventory(blade);
         p.level().playSound(null, p.blockPosition(), SoundEvents.TRIDENT_RETURN, SoundSource.PLAYERS, 0.7F, 1.4F);
     }
@@ -91,7 +92,7 @@ public final class ThrowReturn {
 
     private static void twin(ServerLevel level, ServerPlayer p, AbstractArrow shot) {
         ItemStack off = p.getOffhandItem();
-        if (shot.isRemoved() || off.isEmpty() || !off.is(shot.getPickupItemStackOrigin().getItem())) return;
+        if (!p.isAlive() || p.level()!=level || shot.isRemoved() || off.isEmpty() || !off.is(shot.getPickupItemStackOrigin().getItem())) return;
         if (!(shot.getType().create(level) instanceof AbstractArrow copy)) return;
         CompoundTag tag = shot.saveWithoutId(new CompoundTag());
         tag.remove("UUID");
@@ -103,7 +104,6 @@ public final class ThrowReturn {
         Vec3 v = shot.getDeltaMovement().yRot(TWIN_TURN);
         copy.setDeltaMovement(v);
         copy.setPos(shot.position().add(v.normalize().yRot((float) -Math.PI / 2).scale(0.4)));
-        off.shrink(1);
-        level.addFreshEntity(copy);
+        if (level.addFreshEntity(copy) && !p.getAbilities().instabuild) off.shrink(1);
     }
 }

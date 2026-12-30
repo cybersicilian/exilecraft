@@ -147,7 +147,7 @@ public final class QuirkPerks {
             if (w instanceof ServerPlayer other) {
                 if (!honeyed(other)) NicheTicks.sneeze(other);
             } else if (!w.getType().is(Tags.EntityTypes.BOSSES)) {
-                w.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, BLIND, 2), p);
+                CombatBalance.stagger(w, BLIND, 2, 0);
             }
         }
     }
@@ -162,7 +162,27 @@ public final class QuirkPerks {
             return;
         }
         var seeds = net.minecraft.core.registries.BuiltInRegistries.ITEM.getTag(ItemTags.VILLAGER_PLANTABLE_SEEDS);
-        seeds.flatMap(tag -> tag.getRandomElement(p.getRandom())).ifPresent(seed -> bird.spawnAtLocation(new ItemStack(seed)));
+        var data = PerkAction.state(p);
+        var known = data.getCompound("birdSeeds");
+        ItemStack picked = ItemStack.EMPTY;
+        int eligible = 0;
+        if (seeds.isPresent()) for (var seed : seeds.get()) {
+            var item = seed.value();
+            var key = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item).toString();
+            if (known.contains(key) || data.getCompound("collection").contains(key)
+                    || p.getInventory().contains(new ItemStack(item))
+                    || p.getStats().getValue(net.minecraft.stats.Stats.ITEM_PICKED_UP, item) > 0
+                    || p.getStats().getValue(net.minecraft.stats.Stats.ITEM_CRAFTED, item) > 0
+                    || p.getStats().getValue(net.minecraft.stats.Stats.ITEM_USED, item) > 0) continue;
+            if (p.getRandom().nextInt(++eligible) == 0) picked = new ItemStack(item);
+        }
+        if (picked.isEmpty()) {
+            bird.spawnAtLocation(Items.GOLD_NUGGET);
+            return;
+        }
+        known.putBoolean(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(picked.getItem()).toString(), true);
+        data.put("birdSeeds", known);
+        bird.spawnAtLocation(picked);
     }
 
     /** Sour Blood: called by the vampire's feed with the one fed upon. */
@@ -207,16 +227,36 @@ public final class QuirkPerks {
 
     // ---- Antivenom, Cursed -----------------------------------------------------------------------------------------
 
+    static MobEffectInstance poison(LivingEntity host) {
+        var ordinary = host.getEffect(MobEffects.POISON);
+        if (ordinary != null) return ordinary;
+        for (var effect : host.getActiveEffects()) {
+            if (effect.getEffect().value().getCategory() != MobEffectCategory.HARMFUL) continue;
+            var key = effect.getEffect().unwrapKey().orElse(null);
+            if (key != null && key.location().getPath().matches("(?:.+_)?(?:poison|venom|poisoning)(?:_.+)?")) return effect;
+        }
+        return null;
+    }
+
+    static boolean transfer(LivingEntity source, LivingEntity recipient, MobEffectInstance dose) {
+        if (dose == null || recipient.hasEffect(dose.getEffect()) || !recipient.canBeAffected(dose)) return false;
+        var copy = new MobEffectInstance(dose);
+        if (!source.removeEffect(dose.getEffect())) return false;
+        if (recipient.addEffect(copy, source)) return true;
+        source.addEffect(new MobEffectInstance(dose));
+        return false;
+    }
+
     /** Spit It Out: StrikeVerbs relays a crouched, empty-handed use at nothing while poisoned here. */
     public static void spit(ServerPlayer p) {
-        MobEffectInstance dose = p.getEffect(MobEffects.POISON);
+        MobEffectInstance dose = poison(p);
         if (dose == null || !p.isShiftKeyDown() || !p.getMainHandItem().isEmpty() || !has(p, SPIT)) return;
         Vec3 eye = p.getEyePosition(), end = eye.add(p.getLookAngle().scale(SPIT_REACH));
         EntityHitResult hit = ProjectileUtil.getEntityHitResult(p, eye, end, p.getBoundingBox().expandTowards(end.subtract(eye)).inflate(1),
                 o -> o instanceof LivingEntity && o.isAlive() && o != p, SPIT_REACH * SPIT_REACH);
-        if (hit == null || !(hit.getEntity() instanceof LivingEntity foe)) return;
-        p.removeEffect(MobEffects.POISON);
-        foe.addEffect(new MobEffectInstance(MobEffects.POISON, dose.getDuration(), dose.getAmplifier()), p);
+        if (hit == null || !(hit.getEntity() instanceof LivingEntity foe) || !p.hasLineOfSight(foe)
+                || p.isAlliedTo(foe) || SentinelPerks.ally(p, foe)
+                || foe instanceof ServerPlayer other && !p.canHarmPlayer(other) || !transfer(p, foe, dose)) return;
         p.level().playSound(null, p.blockPosition(), SoundEvents.LLAMA_SPIT, SoundSource.PLAYERS, 1.0F, 1.0F);
     }
 

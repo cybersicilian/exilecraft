@@ -31,7 +31,7 @@ public final class RodHolderBlockEntity extends BlockEntity implements Moves {
     private static final int CHECK_TICKS = 100;
     private ItemStack rod = ItemStack.EMPTY;
     private Optional<UUID> setter = Optional.empty();
-    private long fishedDay = -1;
+    private long fishedDay = -1, setAt = Long.MAX_VALUE;
     private final List<ItemStack> caught = new ArrayList<>();
 
     public RodHolderBlockEntity(BlockPos pos, BlockState state) {
@@ -63,6 +63,7 @@ public final class RodHolderBlockEntity extends BlockEntity implements Moves {
     void set(ItemStack stack, ServerPlayer by) {
         rod = stack;
         setter = Optional.of(Characters.id(by));
+        setAt = by.level().getDayTime();
         changed();
     }
 
@@ -74,6 +75,7 @@ public final class RodHolderBlockEntity extends BlockEntity implements Moves {
             rod = ItemStack.EMPTY;
             setter = Optional.empty();
         }
+        if (!caught.isEmpty() && level != null) setAt = level.getDayTime();
         caught.clear();
         changed();
         return out;
@@ -95,14 +97,20 @@ public final class RodHolderBlockEntity extends BlockEntity implements Moves {
 
     /** One try a night, in the hour before sunrise, while the line is baited and empty. */
     void fish(ServerLevel level, BlockState state) {
-        long day = Math.floorDiv(level.getDayTime(), 24000L);
-        if (rod.isEmpty() || !caught.isEmpty() || day == fishedDay || !FishingRules.nightLineHour(level.getDayTime())) return;
+        if (rod.isEmpty() || !caught.isEmpty()) return;
+        long now = level.getDayTime();
+        if (setAt == Long.MAX_VALUE) {
+            setAt = now;
+            setChanged();
+        }
+        long day = FishingRules.dueNight(now, setAt, fishedDay);
+        if (day < 0) return;
+        ServerPlayer by = setter.map(id -> Characters.awake(level.getServer(), id)).orElse(null);
+        if (by == null) return;
+        BlockPos water = NightLines.water(level, worldPosition, state.getValue(RodHolderBlock.FACING));
         fishedDay = day;
         setChanged();
-        // the setter's character, awake: a sleeper's line waits for it to wake
-        ServerPlayer by = setter.map(id -> Characters.awake(level.getServer(), id)).orElse(null);
-        BlockPos water = NightLines.water(level, worldPosition, state.getValue(RodHolderBlock.FACING));
-        if (by == null || water == null) return;
+        if (water == null) return;
         caught.addAll(NightLines.haul(level, water, by, rod));
         if (rod.isEmpty()) rod = ItemStack.EMPTY; // worn through on that catch
         changed();
@@ -123,6 +131,7 @@ public final class RodHolderBlockEntity extends BlockEntity implements Moves {
         if (!rod.isEmpty()) tag.put("rod", rod.save(registries));
         setter.ifPresent(id -> tag.putUUID("setter", id));
         tag.putLong("fished_day", fishedDay);
+        tag.putLong("set_at", setAt);
         ListTag list = new ListTag();
         for (ItemStack s : caught) list.add(s.save(registries));
         tag.put("caught", list);
@@ -134,6 +143,7 @@ public final class RodHolderBlockEntity extends BlockEntity implements Moves {
         rod = ItemStack.parseOptional(registries, tag.getCompound("rod"));
         setter = tag.hasUUID("setter") ? Optional.of(tag.getUUID("setter")) : Optional.empty();
         fishedDay = tag.contains("fished_day") ? tag.getLong("fished_day") : -1;
+        setAt = tag.contains("set_at") ? tag.getLong("set_at") : Long.MAX_VALUE;
         caught.clear();
         for (Tag t : tag.getList("caught", Tag.TAG_COMPOUND)) ItemStack.parse(registries, t).ifPresent(caught::add);
         if (tag.contains("parts")) parts.read(tag);   // a client's copy: only how the rod stands

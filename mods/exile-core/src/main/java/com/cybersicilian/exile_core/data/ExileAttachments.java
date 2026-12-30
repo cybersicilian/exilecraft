@@ -18,6 +18,9 @@ public final class ExileAttachments {
     public static final DeferredRegister<AttachmentType<?>> TYPES =
             DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, ExileCore.MODID);
 
+    public static final Supplier<AttachmentType<java.util.Set<Long>>> FLUES =
+            TYPES.register("flues", com.cybersicilian.exile_core.food.campfire.Flues::type);
+
     /** The player's Exile Core data; kept through death (skills and stomach are not lost on respawn). */
     public static final Supplier<AttachmentType<PlayerData>> PLAYER =
             TYPES.register("player", () -> AttachmentType.serializable(PlayerData::new).copyOnDeath().build());
@@ -25,6 +28,16 @@ public final class ExileAttachments {
     /** Per character: skill XP the party's rubber band holds, by skill id, until there is room ({@code company.Band}). */
     public static final Supplier<AttachmentType<java.util.Map<String, Long>>> XP_CACHE =
             TYPES.register("xp_cache", com.cybersicilian.exile_core.company.Band::type);
+
+    public static final Supplier<AttachmentType<net.minecraft.nbt.CompoundTag>> GROVES =
+            TYPES.register("groves", () -> AttachmentType.builder(() -> new net.minecraft.nbt.CompoundTag())
+                    .serialize(net.minecraft.nbt.CompoundTag.CODEC).build());
+
+    public static final Supplier<AttachmentType<Long2LongOpenHashMap>> FLAME_TINTS =
+            TYPES.register("flame_tints", ExileAttachments::longMap);
+
+    public static final Supplier<AttachmentType<Long2LongOpenHashMap>> SNUFFED =
+            TYPES.register("snuffed", ExileAttachments::longMap);
 
     /** Per chunk: blocks players placed that would pay work XP when broken ({@link PlacedBlocks}, #81). */
     public static final Supplier<AttachmentType<Long2IntOpenHashMap>> PLACED_BLOCKS =

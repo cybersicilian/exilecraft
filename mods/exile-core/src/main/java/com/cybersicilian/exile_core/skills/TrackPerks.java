@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.skills;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.event.CombatEvents;
 import com.cybersicilian.exile_core.event.NicheActs;
+import net.minecraft.world.entity.Entity;
 import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.Map;
@@ -45,10 +46,32 @@ public final class TrackPerks {
 
     private TrackPerks() {}
 
+    // Only real, loaded clouds interrupt sight. Test the segment, including two eyes outside the smoke.
+    private static final Map<AreaEffectCloud, Boolean> COVER = new WeakHashMap<>();
+    private static final String COVER_TAG = "exile_smoke_cover";
+
+    public static boolean obscured(Entity observer, Entity subject) {
+        if (observer.level().isClientSide() || COVER.isEmpty()) return false;
+        Vec3 from = observer.getEyePosition();
+        Vec3 delta = subject.getEyePosition().subtract(from);
+        double length = delta.lengthSqr();
+        if (length == 0) return false;
+        for (var cloud : COVER.keySet()) {
+            if (cloud.level() != observer.level() || cloud.isRemoved()) continue;
+            Vec3 toward = cloud.position().subtract(from);
+            double along = Math.clamp(toward.dot(delta) / length, 0, 1);
+            if (toward.distanceToSqr(delta.scale(along)) <= cloud.getRadius() * cloud.getRadius()) return true;
+        }
+        return false;
+    }
+
     public static void init() {
         NeoForge.EVENT_BUS.addListener(TrackPerks::onTick);
         NeoForge.EVENT_BUS.addListener(TrackPerks::onJoin);
         NeoForge.EVENT_BUS.addListener(TrackPerks::onImpact);
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent e) -> {
+            if (e.getEntity() instanceof AreaEffectCloud cloud && !e.getLevel().isClientSide()) COVER.remove(cloud);
+        });
     }
 
     private static void onTick(PlayerTickEvent.Post e) {
@@ -67,6 +90,8 @@ public final class TrackPerks {
 
     /** Smoke Arrows: a crouched archer's arrow is marked as it leaves the bow. */
     private static void onJoin(EntityJoinLevelEvent e) {
+        if (e.getEntity() instanceof AreaEffectCloud cloud && !e.getLevel().isClientSide() && cloud.getTags().contains(COVER_TAG))
+            COVER.put(cloud, true);
         if (e.loadedFromDisk() || e.getLevel().isClientSide() || !(e.getEntity() instanceof AbstractArrow arrow)
                 || !(arrow.getOwner() instanceof ServerPlayer p) || !p.isShiftKeyDown() || !NicheActs.real(p)
                 || CombatEvents.shotSkill(arrow, p) != Skill.ARCHERY || !ExileSkills.has(p, SMOKE)) return;
@@ -78,6 +103,8 @@ public final class TrackPerks {
         arrow.removeTag(SMOKE_TAG);
         Vec3 at = e.getRayTraceResult().getLocation();
         AreaEffectCloud cloud = new AreaEffectCloud(arrow.level(), at.x, at.y, at.z);
+        cloud.addTag(COVER_TAG);
+        cloud.setWaitTime(0);
         cloud.setRadius(SMOKE_RADIUS);
         cloud.setDuration(SMOKE_TICKS);
         cloud.setRadiusPerTick(0);

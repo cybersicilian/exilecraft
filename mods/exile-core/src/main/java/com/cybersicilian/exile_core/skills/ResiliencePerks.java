@@ -26,15 +26,14 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  */
 public final class ResiliencePerks {
     public static final String CALLUS = "resilience.callus", GRIT = "resilience.grit";
-    /** Two hits count as in a row when no other hit came between and the second came within this many ticks. */
-    static final int IN_A_ROW = 200;
+    public static final String FREE_ROLL = "exile_roll_hit_at";
 
-    /** The last hit each player took: its kind and when. */
+    /** A single injury may also produce vanilla damage on the same tick. */
     private static final Map<Player, Hit> LAST = new WeakHashMap<>();
     /** Players whose latest hit repeated the one before, with the tick it landed; its effects and fire are turned. */
     private static final Map<Player, Long> CALLUSED = new WeakHashMap<>();
 
-    private record Hit(String kind, long at) {}
+    private record Hit(String kind, long tick, java.lang.ref.WeakReference<DamageSource> source) {}
 
     private ResiliencePerks() {}
 
@@ -62,11 +61,21 @@ public final class ResiliencePerks {
 
     private static void onHurt(LivingDamageEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p) || e.getNewDamage() <= 0) return;
+        landed(p, e.getSource(), p.getHealth() + e.getNewDamage(), p.getHealth());
+    }
+
+    public static void landed(ServerPlayer p, DamageSource source, float previous, float current) {
+        if (!NicheActs.real(p) || previous <= current) return;
         long now = p.level().getGameTime();
-        Hit hit = new Hit(kind(e.getSource()), now);
-        Hit before = LAST.put(p, hit);
-        if (before != null && Objects.equals(before.kind(), hit.kind()) && now - before.at() <= IN_A_ROW
-                && ExileSkills.has(p, CALLUS)) {
+        Hit before = LAST.get(p);
+        if (before != null && before.tick == now && before.source.get() == source) return;
+        BruntPerks.taken(p, source, previous, current);
+        if (source.getEntity() != null && source.getEntity() != p && ExileSkills.has(p, "resilience.roll_with_it"))
+            p.getPersistentData().putLong(FREE_ROLL, now);
+        if (!ExileSkills.has(p, CALLUS)) return;
+        Hit hit = new Hit(kind(source), now, new java.lang.ref.WeakReference<>(source));
+        LAST.put(p, hit);
+        if (before != null && Objects.equals(before.kind(), hit.kind())) {
             CALLUSED.put(p, now);
             p.clearFire();   // a burning blow (a flaming arrow, a blaze's charge) has already set its fire
         } else {

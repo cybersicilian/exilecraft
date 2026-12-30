@@ -381,6 +381,8 @@ public final class RaidManager {
                 BlockPos at = chief != null ? chief.blockPosition() : center;
                 int[] lair = RaidDirector.lair(raid.centerX, raid.centerZ, RNG);
                 if (chief != null) {
+                    leader.seen(new RaidLeader.Sighting(level.dimension().location().toString(),
+                            at.getX(), at.getY(), at.getZ(), ChronicleData.day(level.getServer())), raid.town);
                     com.cybersicilian.exile_core.event.CrimeActs.escaped(chief, new BlockPos(lair[0], at.getY(), lair[1]));
                     vanish(level, chief);
                 }

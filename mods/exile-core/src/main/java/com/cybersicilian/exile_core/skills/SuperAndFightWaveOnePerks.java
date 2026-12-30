@@ -59,21 +59,14 @@ public final class SuperAndFightWaveOnePerks {
 
     // Fight Wave 1 (14 -> finishes Archery, Throwing, Warding, Gunnery, Sentinel, Channeling)
     public static final String TRIPWIRE = "archery.tripwire",
-            STORM_OF_BLADES = "throwing.storm_of_blades",
             TRIAGE = "warding.triage",
             WINDAGE = "gunnery.windage",
             SPIN_UP = "gunnery.spin_up",
             SHIELD_UP = "sentinel.shield_up",
             HEAVY_FRAME = "sentinel.heavy_frame",
-            IRON_GRIP = "sentinel.iron_grip",
-            OVERTONE = "channeling.overtone",
-            SPELL_FUSION = "channeling.spell_fusion",
-            BEAM = "channeling.beam",
-            PLATED_CASTING = "channeling.plated_casting",
-            STORM_WITHIN = "channeling.storm_within",
-            PALM = "channeling.palm";
+            IRON_GRIP = "sentinel.iron_grip";
 
-    static final String PALMED_KEY = "exile_palmed_charge", FINE_PRINT_KEY = "exile_fine_print_read";
+    static final String FINE_PRINT_KEY = "exile_fine_print_read";
     private static final Map<UUID, Long> SPIN_UP_UNTIL = new HashMap<>();
     private static final Map<UUID, Integer> SPIN_UP_STACKS = new HashMap<>();
     private static final Set<Long> RIGGED_TRIPWIRES = new HashSet<>();
@@ -113,9 +106,8 @@ public final class SuperAndFightWaveOnePerks {
 
     public static boolean isHeavyWeapon(ItemStack stack) {
         if (stack.isEmpty()) return false;
-        if (stack.is(ItemTags.AXES)) return true;
         String path = BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
-        return path.contains("hammer") || path.contains("sledge") || path.contains("cleaver") || path.contains("broad");
+        return path.endsWith("hammer") || path.endsWith("sledge");
     }
 
     /** Artisan Off the Bench (watching townsperson bids coin) & Offcuts (crafting leaves usable scrap). */
@@ -161,7 +153,7 @@ public final class SuperAndFightWaveOnePerks {
         }
     }
 
-    /** Fine Print, Storm of Blades, Channeling Beam, and Channeling Palm item interactions. */
+    /** Read the Fine Print. */
     private static void onItemUse(PlayerInteractEvent.RightClickItem e) {
         if (e.getHand() != InteractionHand.MAIN_HAND || !(e.getEntity() instanceof ServerPlayer p)
                 || !p.isSecondaryUseActive() || !NicheActs.real(p)) return;
@@ -176,72 +168,13 @@ public final class SuperAndFightWaveOnePerks {
             return;
         }
 
-        // 2. Throwing Storm of Blades: fan volley hitting every hostile in a 10-block cone ahead
-        if ((held.is(HuntingPerks.KNIVES) || held.is(ItemTags.SWORDS))
-                && !p.getCooldowns().isOnCooldown(held.getItem()) && ExileSkills.has(p, STORM_OF_BLADES)) {
-            e.setCanceled(true);
-            e.setCancellationResult(InteractionResult.SUCCESS);
-            Vec3 eye = p.getEyePosition();
-            Vec3 look = p.getLookAngle();
-            int hit = 0;
-            for (Monster m : level.getEntitiesOfClass(Monster.class, new AABB(eye, eye.add(look.scale(10.0))).inflate(3.0),
-                    t -> t.isAlive() && t.position().subtract(eye).normalize().dot(look) > 0.5)) {
-                m.hurt(level.damageSources().playerAttack(p), 8.0F);
-                hit++;
-            }
-            p.getCooldowns().addCooldown(held.getItem(), 200);
-            Cue.burst(level, eye.add(look.scale(1.5)), SoundEvents.PLAYER_ATTACK_SWEEP, 0.9F, 1.3F, ParticleTypes.SWEEP_ATTACK, Math.max(2, hit));
-            return;
-        }
-
-        // 3. Channeling Beam & Palm on focus tools
-        if (isFocusTool(held)) {
-            if (ExileSkills.has(p, BEAM) && !p.getCooldowns().isOnCooldown(held.getItem())) {
-                e.setCanceled(true);
-                e.setCancellationResult(InteractionResult.SUCCESS);
-                Vec3 eye = p.getEyePosition();
-                Vec3 look = p.getLookAngle();
-                for (Monster m : level.getEntitiesOfClass(Monster.class, new AABB(eye, eye.add(look.scale(18.0))).inflate(1.2),
-                        t -> t.isAlive() && t.position().subtract(eye).normalize().dot(look) > 0.9)) {
-                    m.hurt(level.damageSources().magic(), 9.0F);
-                }
-                p.getCooldowns().addCooldown(held.getItem(), 80);
-                Cue.burst(level, eye.add(look.scale(3.0)), SoundEvents.BEACON_ACTIVATE, 0.7F, 1.5F, ParticleTypes.END_ROD, 12);
-                return;
-            }
-            if (ExileSkills.has(p, PALM)) {
-                e.setCanceled(true);
-                e.setCancellationResult(InteractionResult.SUCCESS);
-                CustomData.update(DataComponents.CUSTOM_DATA, held, tag -> tag.putBoolean(PALMED_KEY, true));
-                level.playSound(null, p.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.6F, 1.5F);
-            }
-        }
     }
 
-    /** Combat hooks: Shield Up, Iron Grip, Windage, Spin-Up, Overtone, Spell Fusion, Storm Within, and Palm. */
+    /** Combat hooks for firearms. */
     private static void onDamage(LivingIncomingDamageEvent e) {
-        // Defender: Sentinel Shield Up
-        if (e.getEntity() instanceof ServerPlayer defender && NicheActs.real(defender) && ExileSkills.has(defender, SHIELD_UP)) {
-            boolean hasShield = defender.getOffhandItem().getItem() instanceof ShieldItem
-                    || defender.getMainHandItem().getItem() instanceof ShieldItem;
-            if (hasShield && (defender.isSprinting() || !defender.onGround())) {
-                e.setAmount(e.getAmount() * 0.70F);
-                defender.level().playSound(null, defender.blockPosition(), SoundEvents.SHIELD_BLOCK, SoundSource.PLAYERS, 0.7F, 1.15F);
-            }
-        }
-
         if (!(e.getSource().getEntity() instanceof ServerPlayer attacker) || !NicheActs.real(attacker)) return;
         LivingEntity target = e.getEntity();
         float dmg = e.getAmount();
-        ItemStack main = attacker.getMainHandItem();
-        ItemStack off = attacker.getOffhandItem();
-
-        // Sentinel Iron Grip: two-handed weapon + shield
-        if (e.getSource().isDirect() && isHeavyWeapon(main) && off.getItem() instanceof ShieldItem
-                && ExileSkills.has(attacker, IRON_GRIP)) {
-            dmg *= 1.15F;
-        }
-
         // Gunnery Windage & Spin-Up
         if (!e.getSource().isDirect()) {
             if (ExileSkills.has(attacker, WINDAGE) && (Sky.rainingNear(attacker.level(), attacker.blockPosition()) || attacker.getY() > 90)) {
@@ -257,31 +190,10 @@ public final class SuperAndFightWaveOnePerks {
             }
         }
 
-        // Channeling Overtone, Spell Fusion, Storm Within, Palm
-        boolean magicHit = e.getSource().is(DamageTypes.MAGIC) || e.getSource().is(DamageTypes.INDIRECT_MAGIC) || isFocusTool(main);
-        if (magicHit) {
-            if (ExileSkills.has(attacker, OVERTONE)) {
-                target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 80, 0));
-                target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 0));
-            }
-            if (ExileSkills.has(attacker, SPELL_FUSION) && (isFocusTool(off) || ArcanaCraftPerks.isCrystal(off))) {
-                dmg *= 1.30F;
-            }
-            if (ExileSkills.has(attacker, STORM_WITHIN) && (attacker.isSprinting() || !attacker.onGround())) {
-                dmg += 4.0F;
-                if (target.level() instanceof ServerLevel sl) {
-                    sl.sendParticles(ParticleTypes.ELECTRIC_SPARK, target.getX(), target.getY() + 1.0, target.getZ(), 8, 0.3, 0.3, 0.3, 0.05);
-                }
-            }
-            if (ExileSkills.has(attacker, PALM) && main.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).contains(PALMED_KEY)) {
-                dmg *= 1.50F;
-                CustomData.update(DataComponents.CUSTOM_DATA, main, tag -> tag.remove(PALMED_KEY));
-            }
-        }
         e.setAmount(dmg);
     }
 
-    /** Warding Triage, Sentinel Heavy Frame, Channeling Plated Casting, and Archery Tripwire trigger. */
+    /** Warding Triage and Archery Tripwire. */
     private static void onTick(PlayerTickEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % 40 != 17 || !p.isAlive() || !NicheActs.real(p)) return;
         ServerLevel level = p.serverLevel();
@@ -291,16 +203,6 @@ public final class SuperAndFightWaveOnePerks {
                     a -> a != p && a.isAlive() && a.getHealth() < a.getMaxHealth())) {
                 ally.addEffect(new MobEffectInstance(MobEffects.GLOWING, 60, 0, true, false, false));
             }
-        }
-
-        int armorPieces = 0;
-        for (ItemStack slot : p.getArmorSlots()) if (!slot.isEmpty()) armorPieces++;
-        if (armorPieces >= 3 && p.isSprinting() && ExileSkills.has(p, HEAVY_FRAME)) {
-            p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 60, 0, true, false, false));
-        }
-        if (armorPieces >= 3 && isFocusTool(p.getMainHandItem()) && ExileSkills.has(p, PLATED_CASTING)) {
-            if (p.hasEffect(MobEffects.MOVEMENT_SLOWDOWN)) p.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
-            p.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 60, 0, true, false, false));
         }
 
         // Tripwire snare activation

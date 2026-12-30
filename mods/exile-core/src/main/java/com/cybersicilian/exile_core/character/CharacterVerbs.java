@@ -176,7 +176,8 @@ public final class CharacterVerbs {
         if (has(p, BLOOD_FIRE) && p.tickCount % 40 == 0) bloodFire(p);
         if (has(p, TURNING_BLOOD)) turn(p);
         if (has(p, KNITTING) && p.tickCount % KNIT_TICKS == 0 && p.isAlive() && fed(p)) BodyVerbs.pulse(p, false);
-        ExileXp.of(p).calories().setBurn(has(p, EATS_FOR_TWO) ? BURNS : 1);
+        ExileXp.of(p).calories().setBurn((has(p, EATS_FOR_TWO) ? BURNS : 1)
+                * com.cybersicilian.exile_core.skills.Overachiever.appetite(p));
         outline(p);
         PeopleVerbs.tick(p);
         BoonVerbs.tick(p);

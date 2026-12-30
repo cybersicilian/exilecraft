@@ -12,6 +12,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.item.ShieldItem;
 import net.minecraft.world.phys.Vec3;
@@ -101,7 +102,7 @@ public final class SentinelGuard {
                 || !has(p, THIN_LINE)) return;
         boolean foes = !p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(LINE_TRIGGER),
                 m -> m instanceof Enemy && m.isAlive()).isEmpty();
-        if (!foes || !NicheActs.rationed(p, "thin_line", LINE_EVERY)) return;
+        if (!foes || !FightUses.spend(p, THIN_LINE)) return;
         LINE.put(p.getUUID(), p.level().getGameTime() + LINE_TICKS);
         p.level().playSound(null, p.blockPosition(), SoundEvents.ANVIL_PLACE, SoundSource.PLAYERS, 0.6F, 0.6F);
     }
@@ -125,26 +126,30 @@ public final class SentinelGuard {
         if (!(e.getEntity() instanceof ServerPlayer p) || p.level().isClientSide()) return;
         Long until = LINE.get(p.getUUID());
         if (until != null) {
-            if (p.level().getGameTime() > until || !p.isAlive()) LINE.remove(p.getUUID());
-            else if (p.tickCount % 2 == 0) holdLine(p);
+            if (p.level().getGameTime() >= until || !p.isAlive()) LINE.remove(p.getUUID());
+            else holdLine(p);
         }
         UUID dragged = DRAGGING.get(p.getUUID());
         if (dragged != null) drag(p, dragged);
     }
 
     private static void holdLine(ServerPlayer p) {
-        for (Mob m : p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(LINE_REACH),
-                m -> m instanceof Enemy && m.isAlive() && m.distanceTo(p) < LINE_REACH)) {
+        double reach = p.entityInteractionRange();
+        for (Mob m : p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(reach),
+                m -> m instanceof Enemy && m.isAlive() && m.distanceToSqr(p) <= reach * reach && !p.isAlliedTo(m))) {
             Vec3 away = m.position().subtract(p.position()).multiply(1, 0, 1);
-            if (away.lengthSqr() < 1e-4) continue;
+            if (away.lengthSqr() < 1e-4) away = Vec3.directionFromRotation(0, p.getYRot());
             away = away.normalize();
-            m.knockback(0.8, -away.x, -away.z);
+            Vec3 speed = m.getDeltaMovement();
+            m.getNavigation().stop();
+            m.setDeltaMovement(speed.add(away.scale(Math.max(0, .45 - speed.dot(away)))));
+            m.hurtMarked = true;
         }
     }
 
     private static void drag(ServerPlayer p, UUID id) {
         if (!(p.serverLevel().getEntity(id) instanceof ServerPlayer ally) || !ally.isAlive() || !p.isAlive()
-                || ally.getHealth() > ally.getMaxHealth() / 2 || ally.distanceTo(p) > DRAG_LEASH || !p.getMainHandItem().isEmpty()) {
+                || !SentinelPerks.ally(p, ally) || ally.getHealth() > ally.getMaxHealth() / 2 || ally.distanceTo(p) > DRAG_LEASH || !p.getMainHandItem().isEmpty()) {
             DRAGGING.remove(p.getUUID());
             return;
         }
@@ -155,10 +160,14 @@ public final class SentinelGuard {
         ally.hurtMarked = true;
     }
 
+    public static boolean anchored(Player player) {
+        return player instanceof ServerPlayer p && SentinelPerks.plated(p) && has(p, DEAD_WEIGHT);
+    }
+
     /** Dead Weight. */
     private static void onMount(EntityMountEvent e) {
         if (e.isMounting() && e.getEntityMounting() instanceof ServerPlayer p && e.getEntityBeingMounted() instanceof Enemy
-                && SentinelPerks.plated(p) && has(p, DEAD_WEIGHT)) {
+                && anchored(p)) {
             e.setCanceled(true);
         }
     }

@@ -58,6 +58,7 @@ public final class FieldLab {
         sound(p,SoundEvents.LEVER_CLICK,1.25f);
     }
     static void init() {
+        ThrownReagents.init();
         NeoForge.EVENT_BUS.addListener(FieldLab::puddle);
         NeoForge.EVENT_BUS.addListener(FieldLab::prime);
         add("alchemy.taste_the_spoon", "a spoon or stick", "Taste the nearest node. Look for the gold dot in the pot.",
@@ -78,28 +79,44 @@ public final class FieldLab {
         });
         add("chemistry.second_wash", "spent ash from a leaching tub", "Wash in a second tub.",
                 c -> c.edit() && c.at("leaching_tub") && marked(c.h,"ash") && !read(c.h,"ash").equals(c.b.toShortString()), c -> c.make(new ItemStack(Items.BONE_MEAL)));
-        add("chemistry.skim_the_dross", "a rod", "Skim a working hearth for slag.",
-                c -> c.edit() && c.hand("stick|.*rod") && c.at("roasting_hearth|cupel_hearth"), c -> prepare(c,"dross",false));
+        add("chemistry.skim_the_dross", "a rod and a hot crucible", "Skim the slag before pouring.",
+                c -> c.edit() && c.hand("stick|.*rod") && c.face == Direction.UP
+                        && c.l.getBlockEntity(c.b) instanceof com.cybersicilian.exile_core.pottery.CrucibleBlockEntity pot
+                        && pot.dross(), c -> {
+            ItemStack slag = item("molten_metals:slag_nugget", "immersiveengineering:slag", "tfmg:slag");
+            if (slag.isEmpty() || !(c.l.getBlockEntity(c.b) instanceof com.cybersicilian.exile_core.pottery.CrucibleBlockEntity pot)
+                    || !pot.skim()) return false;
+            give(c.p, slag);
+            sound(c.p, SoundEvents.LAVA_EXTINGUISH, 1.6f);
+            return true;
+        });
         add("chemistry.seed_crystal", "an amethyst shard", "Seed a cooling tub after the halfway point.",
-                c -> c.edit() && c.at("leaching_tub") && c.h.is(Items.AMETHYST_SHARD), c -> prepare(c,"seed",true));
-        add("chemistry.banked_fire", "ash or charcoal", "Bank a running retort to finish the batch.",
-                c -> c.edit() && c.at("retort") && c.hand(".*ash|charcoal"), c -> prepare(c,"banked",true));
+                c -> c.edit() && c.at("leaching_tub") && c.h.is(Items.AMETHYST_SHARD), c -> {
+            if (!(c.l.getBlockEntity(c.b) instanceof ApplianceBlockEntity be) || !be.seedCrystal()) return false;
+            c.h.shrink(1);
+            return true;
+        });
+        add("chemistry.banked_fire", "ash", "Bank a hot retort to finish its batch after the fire goes out.",
+                c -> c.edit() && c.at("retort") && (c.hand("ash|.*_ash|ashes") || c.h.is(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM,
+                        net.minecraft.resources.ResourceLocation.parse("c:dusts/ash")))), c -> bank(c));
         add("chemistry.reclaim_the_lead", "a spent cupel and off-hand water bucket", "Wash the cupel to reclaim lead.",
                 c -> marked(c.h,"cupel") && c.o.is(Items.WATER_BUCKET), c -> {
             ItemStack lead=item("create_dd:lead_nugget","immersiveengineering:nugget_lead","exile_core:lead_wire");
             if(lead.isEmpty()) return false;
             c.o.shrink(1); give(c.p,new ItemStack(Items.BUCKET)); return c.make(lead);
         });
-        add("chemistry.slow_match", "string and off-hand saltpetre", "Make a slow match. Use the match to light a fire.",
-                c -> c.h.is(Items.STRING) && c.off(".*(nitre|niter|saltpeter|saltpetre).*"), c -> {
-            c.o.shrink(1); var match=named(Items.FLINT_AND_STEEL,"Slow match"); match.setDamageValue(match.getMaxDamage()-8);
-            return c.make(match);
+        add("chemistry.slow_match", "string and off-hand saltpetre", "Light a fire or TNT with the cord. Hold it off hand to ignite a flintlock.",
+                c -> c.h.is(Items.STRING) && (c.off(".*(nitre|niter|saltpeter|saltpetre).*") || c.o.is(net.minecraft.tags.TagKey.create(
+                        net.minecraft.core.registries.Registries.ITEM, net.minecraft.resources.ResourceLocation.parse("c:dusts/saltpeter")))), c -> {
+            c.o.shrink(1);
+            return c.make(new ItemStack(com.cybersicilian.exile_core.explosive.Explosives.SLOW_MATCH.get()));
         });
         add("chemistry.coloured_flame", "metal salt or metal nugget", "Colour the fire for a minute.",
-                c -> c.hand(".*(salt|nugget).*") && c.at(".*fire") && c.edit(), c -> {
-            String metal=name(c.h); c.h.shrink(1);
-            c.data.putInt("flame",metal.contains("copper")?0x14ffbb:metal.contains("iron")?0xff7022:0xfad436);
-            c.data.putLong("fire",c.b.asLong()); return c.buff("colour",1200);
+                c -> c.edit() && com.cybersicilian.exile_core.chemistry.FlameColour.lit(c.s)
+                        && com.cybersicilian.exile_core.chemistry.FlameColour.colour(c.h) != 0, c -> {
+            if (!com.cybersicilian.exile_core.chemistry.FlameColour.apply(c.l, c.b, c.h)) return false;
+            c.h.shrink(1);
+            return true;
         });
         add("chemistry.corned_powder", "gunpowder and off-hand sieve or mesh", "Press wet powder through the mesh. Right-click a loaded flintlock with the grains to prime it.",
                 c -> c.h.is(Items.GUNPOWDER) && !marked(c.h,"corned") && c.off(".*(sieve|mesh).*") && c.p.isInWater(), c -> {
@@ -110,14 +127,6 @@ public final class FieldLab {
                 c -> c.block && KegWork.remaining(c.l,c.b)>0, c -> c.say(String.format(Locale.ROOT,"%.2f d",KegWork.remaining(c.l,c.b)/24000.0)));
         add("fermentation.top_up", "matching fresh must", "Top up the running keg.",
                 c -> c.edit() && !c.h.isEmpty() && KegWork.remaining(c.l,c.b)>0, c -> KegWork.topUp(c.l,c.b,c.h,c.p));
-        ServerPerkTicks.add(e->{
-            ServerPlayer p=(ServerPlayer)e.getEntity();
-            if(p.tickCount%8!=0 || !active(p,"colour")) return;
-            BlockPos pos=BlockPos.of(state(p).getLong("fire"));
-            if(!p.blockPosition().closerThan(pos,32) || !name(p.level().getBlockState(pos)).endsWith("fire")) return;
-            var color=net.minecraft.world.phys.Vec3.fromRGB24(state(p).getInt("flame")).toVector3f();
-            Cue.motes(p.serverLevel(),pos.getCenter().add(0,.45,0),new net.minecraft.core.particles.DustParticleOptions(color,1.4f),9,.2);
-        });
     }
 
     static ItemStack item(String... ids) {
@@ -149,17 +158,21 @@ public final class FieldLab {
         Cue.motes(level,i.position(),ParticleTypes.SPLASH,5,.45);
         for(var t:near(i,LivingEntity.class,.85)) { i.discard(); AlchemyEffects.apply(t,brew,true); break; }
     }
-    static boolean prepare(PerkAction c,String key,boolean consume) {
-        if(!(c.l.getBlockEntity(c.b) instanceof ApplianceBlockEntity be) || be.batch()==null || be.batch().carrying()
-                || be.getPersistentData().getBoolean("exile_"+key) || key.equals("seed") && be.batch().progress()<.5) return false;
-        be.getPersistentData().putBoolean("exile_"+key,true); be.setChanged();
-        if(consume) c.h.shrink(1);
+    private static boolean bank(PerkAction c) {
+        if (!(c.l.getBlockEntity(c.b) instanceof ApplianceBlockEntity be)
+                || be.getPersistentData().getBoolean("exile_banked") || !be.hotRetort()) return false;
+        be.getPersistentData().putBoolean("exile_banked", true);
+        be.setChanged();
+        c.h.shrink(1);
         return true;
     }
     public static void finish(ApplianceBlockEntity be,List<ItemStack> made) {
         var data=be.getPersistentData();
-        if(data.getBoolean("exile_seed")) made.add(new ItemStack(Items.AMETHYST_SHARD,2));
-        if(data.getBoolean("exile_dross")) made.add(named(Items.FLINT,"Slag"));
+        if(data.getBoolean("exile_seed")) made.add(new ItemStack(Items.AMETHYST_CLUSTER));
+        if(data.getBoolean("exile_dross")) {
+            ItemStack slag = item("molten_metals:slag_nugget", "immersiveengineering:slag", "tfmg:slag");
+            if (!slag.isEmpty()) made.add(slag);
+        }
         data.remove("exile_seed"); data.remove("exile_dross"); data.remove("exile_banked");
         String type=name(be.getBlockState());
         if(!(be.getLevel() instanceof ServerLevel level) || !type.matches("leaching_tub|cupel_hearth")) return;

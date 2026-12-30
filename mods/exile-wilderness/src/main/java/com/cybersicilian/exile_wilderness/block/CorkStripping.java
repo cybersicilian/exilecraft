@@ -82,6 +82,9 @@ public final class CorkStripping {
             BlockState next = copyBranchProperties(state, stripped.defaultBlockState());
             server.setBlock(pos, next, Block.UPDATE_ALL);
             int count = radius >= DOUBLE_YIELD_RADIUS ? 2 : 1;
+            if (event.getEntity() instanceof net.minecraft.server.level.ServerPlayer worker
+                    && com.cybersicilian.exile_core.skills.ExileSkills.has(worker,
+                            com.cybersicilian.exile_core.skills.LoggingPerks.BARK_STRIPPER)) count++;
             Direction face = event.getFace() == null ? Direction.UP : event.getFace();
             Block.popResourceFromFace(server, pos, face, new ItemStack(RingBlocks.CORK.get(), count));
             server.playSound(null, pos, SoundEvents.AXE_STRIP, SoundSource.BLOCKS, 1.0F, 1.0F);

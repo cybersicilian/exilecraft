@@ -405,7 +405,6 @@ public final class NicheActs {
     public void onUseEntity(PlayerInteractEvent.EntityInteract e) {
         if (e.isCanceled() || e.getLevel().isClientSide() || !real(e.getEntity()) || e.getHand() != InteractionHand.MAIN_HAND) return;
         Entity target = e.getTarget();
-        ItemStack held = e.getItemStack();
         if (emptyHanded(e)) {
             if (target instanceof Animal && oncePerDay(target, "petted")) pay(e.getEntity(), PET, type(target), 0);
             else if (real(target) && rationed(e.getEntity(), "hug:" + target.getUUID(), HOUR)) {
@@ -415,12 +414,13 @@ public final class NicheActs {
             }
             return;
         }
-        boolean wildBird = target instanceof Parrot parrot && !parrot.isTame() && held.is(ItemTags.PARROT_FOOD)
-                || target instanceof Chicken && held.is(ItemTags.CHICKEN_FOOD);
-        if (wildBird && !(target instanceof OwnableEntity o && o.getOwnerUUID() != null) && oncePerDay(target, "fed")) {
-            pay(e.getEntity(), FEED_BIRD, type(target), 0);
-            OddJobs.fedBird((ServerPlayer) e.getEntity(), target);
-        }
+    }
+
+    /** After a wild bird actually takes a seed, by hand or from a scattered stack. */
+    public static void fedBird(ServerPlayer player, Entity bird) {
+        if (!real(player) || !oncePerDay(bird, "fed")) return;
+        pay(player, FEED_BIRD, type(bird), 0);
+        OddJobs.fedBird(player, bird);
     }
 
     /** Stargazing: a spyglass raised to the night sky, once per compass point per night. */

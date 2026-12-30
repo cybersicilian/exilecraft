@@ -67,8 +67,10 @@ public final class ConstructPerks {
                 || CombatEvents.classOf(p.getMainHandItem()) != Skill.SUMMONING || !has(p, FORMATION)) return;
         BlockPos spot = e.getPos().relative(e.getFace() == null ? net.minecraft.core.Direction.UP : e.getFace());
         int sent = 0;
-        for (Mob m : p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(REACH), m -> m.isAlive() && mine(m, p))) {
-            if (!Golems.command(m, "GUARD", spot)) {
+        for (var m : FieldOrders.units(p)) {
+            PerkAction.state(m).remove("heel");
+            if (Servants.servantOf(m, p)) Servants.formation(m, spot);
+            else if (!Golems.command(m, "GUARD", spot)) {
                 if (!(m instanceof PathfinderMob walker)) continue;
                 walker.restrictTo(spot, HOLD);
                 walker.getNavigation().moveTo(spot.getX() + 0.5, spot.getY(), spot.getZ() + 0.5, 1.1);
@@ -87,7 +89,7 @@ public final class ConstructPerks {
         LivingEntity golem = e.getEntity();
         if (e.isCanceled() || !golem.getType().is(SkillActs.MINIONS) || !Golems.isGolem(golem) || !(golem instanceof OwnableEntity o)
                 || o.getOwnerUUID() == null || !(golem.level() instanceof ServerLevel level)) return;
-        if (!(level.getPlayerByUUID(o.getOwnerUUID()) instanceof ServerPlayer p) || p.distanceToSqr(golem) > REACH * REACH || !has(p, REWIND)) return;
+        if (!(level.getPlayerByUUID(o.getOwnerUUID()) instanceof ServerPlayer p) || !has(p, REWIND)) return;
         float was = golem.getHealth();
         golem.setHealth(1);   // the holder keeps the health it is packed with
         double x = golem.getX(), y = golem.getY(0.5), z = golem.getZ();
@@ -99,7 +101,19 @@ public final class ConstructPerks {
         e.setCanceled(true);
         level.sendParticles(ParticleTypes.REVERSE_PORTAL, x, y, z, 20, 0.4, 0.5, 0.4, 0.05);
         level.playSound(null, p.blockPosition(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.8F, 0.6F);
-        if (!p.getInventory().add(holder)) p.drop(holder, false);
+        if (p.getMainHandItem().isEmpty()) p.setItemInHand(InteractionHand.MAIN_HAND, holder);
+        else if (p.getOffhandItem().isEmpty()) p.setItemInHand(InteractionHand.OFF_HAND, holder);
+        else {
+            int empty = p.getInventory().getFreeSlot();
+            if (empty >= 0) {
+                p.getInventory().setItem(empty, p.getMainHandItem());
+                p.setItemInHand(InteractionHand.MAIN_HAND, holder);
+            } else {
+                // Never evict a held item. Reserve overflow for its owner.
+                var drop = p.drop(holder, false);
+                if (drop != null) drop.setTarget(p.getUUID());
+            }
+        }
     }
 
     /** Spotter: once a second, each holder's constructs pin what they see. */

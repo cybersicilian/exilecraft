@@ -18,8 +18,29 @@ final class PerkPicker extends Screen {
         this.rows=rows;
     }
     private static final java.util.Map<String,net.minecraft.core.BlockPos> pins=new java.util.LinkedHashMap<>();
+    private static void flag(net.neoforged.neoforge.client.event.RenderLevelStageEvent e) {
+        if (e.getStage() != net.neoforged.neoforge.client.event.RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS) return;
+        var pos = pins.get("Charge");
+        var mc = Minecraft.getInstance();
+        if (pos == null || mc.level == null || mc.options.hideGui || !mc.level.hasChunkAt(pos)) return;
+        var offset = pos.getCenter().subtract(e.getCamera().getPosition());
+        var pose = e.getPoseStack();
+        pose.pushPose();
+        pose.translate(offset.x, offset.y + 1.25, offset.z);
+        pose.mulPose(e.getCamera().rotation());
+        float size = (float)Math.clamp(offset.length() * .002, .025, .15);
+        pose.scale(size, -size, size);
+        var buffers = mc.renderBuffers().bufferSource();
+        mc.font.drawInBatch("!", -1, -5, 0xffffffff, false, pose.last().pose(), buffers,
+                net.minecraft.client.gui.Font.DisplayMode.SEE_THROUGH, 0xcc9a1919,
+                net.minecraft.client.renderer.LightTexture.FULL_BRIGHT);
+        pose.popPose();
+        buffers.endBatch();
+    }
+
     static void register(net.neoforged.bus.api.IEventBus bus) {
         bus.addListener(CampRenderer::register);
+        NeoForge.EVENT_BUS.addListener(PerkPicker::flag);
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.RenderPlayerEvent.Pre e) -> {
             if (ContainerHide.seated(e.getEntity())) e.setCanceled(true);
         });
@@ -46,6 +67,7 @@ final class PerkPicker extends Screen {
                 pins.forEach((key,b)->{
                     if(v.contains(b.getX(),b.getZ())) out.add(new com.cybersicilian.exile_core.map.MapLayers.Mark(
                             b.getX(),b.getZ(),0xfffbc461,new net.minecraft.world.item.ItemStack(switch(key) {
+                                case "Charge" -> net.minecraft.world.item.Items.RED_BANNER;
                                 case "Pack" -> net.minecraft.world.item.Items.CHEST;
                                 case "Cairn" -> net.minecraft.world.item.Items.COBBLESTONE;
                                 default -> net.minecraft.world.item.Items.BELL;

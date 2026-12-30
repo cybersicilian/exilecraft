@@ -35,6 +35,10 @@ public final class FeatLuck {
     }
     static void init() {
         NeoForge.EVENT_BUS.addListener(FeatLuck::incoming);
+        NeoForge.EVENT_BUS.addListener(FeatLuck::hatChanged);
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.item.ItemTossEvent e) -> {
+            if (marked(e.getEntity().getItem(), "hatOf")) e.getEntity().addTag("exile_manual_toss");
+        });
         NeoForge.EVENT_BUS.addListener(FeatLuck::open);
         NeoForge.EVENT_BUS.addListener(FeatLuck::bad);
         NeoForge.EVENT_BUS.addListener((LivingEntityUseItemEvent.Finish e) -> {
@@ -217,7 +221,43 @@ public final class FeatLuck {
                 || com.cybersicilian.exile_core.house.RoomUses.sharesRoom(level, victim, door.relative(facing.get().getOpposite()));
     }
 
+    private record LostHat(ItemStack hat, int at) {}
+    private static final Map<ServerPlayer, LostHat> lost = new WeakHashMap<>();
+
+    private static void hatChanged(LivingEquipmentChangeEvent e) {
+        if (e.getSlot() != EquipmentSlot.HEAD || !(e.getEntity() instanceof ServerPlayer p)) return;
+        lost.remove(p);
+        if (!p.isAlive() || !feat(p, "charmed_hat")) return;
+        ItemStack worn = p.getItemBySlot(EquipmentSlot.HEAD);
+        String owner = Characters.id(p).toString();
+        if (!worn.isEmpty()) {
+            if (!owner.equals(read(worn, "hatOf"))) mark(worn, "hatOf", owner);
+        } else if (owner.equals(read(e.getFrom(), "hatOf"))) {
+            lost.put(p, new LostHat(e.getFrom().copy(), p.tickCount));
+        }
+    }
+
+    private static void returnHat(ServerPlayer p) {
+        LostHat loss = lost.get(p);
+        if (loss == null || p.tickCount == loss.at) return;
+        lost.remove(p);
+        if (!p.isAlive() || !p.getItemBySlot(EquipmentSlot.HEAD).isEmpty() || p.tickCount - loss.at > 2
+                || !Characters.id(p).toString().equals(read(loss.hat, "hatOf")) || !feat(p, "charmed_hat")) return;
+        // Only consider the actual recent drop. Never mint a copy from the equipment snapshot.
+        for (ItemEntity drop : near(p, ItemEntity.class, 16)) {
+            if (drop.tickCount > 3 || drop.getTags().contains("exile_manual_toss") || !p.hasLineOfSight(drop)
+                    || drop.getOwner() != null && drop.getOwner() != p
+                    || !ItemStack.matches(drop.getItem(), loss.hat)) continue;
+            ItemStack hat = drop.getItem();
+            p.take(drop, hat.getCount());
+            drop.discard();
+            p.setItemSlot(EquipmentSlot.HEAD, hat);
+            return;
+        }
+    }
+
     static void tick(ServerPlayer p) {
+        if (!lost.isEmpty()) returnHat(p);
         if (feat(p, "sailor_s_luck") && p.isInWater() && p.level().isRaining()
                 && !p.isPassenger() && p.tickCount % 20 == 0) {
             fx(p, MobEffects.DOLPHINS_GRACE, 60);
@@ -238,14 +278,6 @@ public final class FeatLuck {
         }
         if (feat(p, "four_leaf") && p.getInventory().items.stream().anyMatch(i -> marked(i, "clover")))
             fx(p, MobEffects.LUCK, 40);
-        if (feat(p, "charmed_hat")) {
-            ItemStack hat = p.getItemBySlot(EquipmentSlot.HEAD);
-            if (!hat.isEmpty() && !Characters.id(p).toString().equals(read(hat, "hatOf")))
-                mark(hat, "hatOf", Characters.id(p).toString());
-            else if (hat.isEmpty())
-                for (var i : near(p, ItemEntity.class, 16))
-                    if (read(i.getItem(), "hatOf").equals(Characters.id(p).toString()) && p.hasLineOfSight(i))
-                        push(i, p.position().subtract(i.position()).normalize());
-        }
+
     }
 }

@@ -104,6 +104,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [Economic Observatory](libs/exile-sim/observatory/README.md)** · 244cd26a3e labels public markets by village, nearby pin or chunk centre across the Almanac. 6c2018946. Seattle live boards, 26/26 visible quotes and 643/643 opening prices matched on days 59–61. Native and served replay agree. Day 61 had one copper less than forecast. Pair the game, database and viewer and trace dawn transactions in [#3798](https://github.com/cybersicilian/exilecraft/issues/3798).
 
+**2026-12-29 · #1821 #3838** · 617 perk and feat reviews open, including legacy feathers. Check Job Lot, stalls and carriers in paired play.
+
 **2026-12-29 · #3838 #3749 #3461 #1821** [Boon audit](tools/skills/mechanics_review.tsv) · 356 reviewed, 66 mechanical changes, 49 clarifications. Stable IDs and gem beads. Paired perk_verbs and hand_work pending.
 
 **2026-12-29 · #3838 #3813** [Flaw trials](docs/creation-playtests.md#flaws) · 356 reviewed, 214 catalog entries revised. Stable IDs and prices. Five isolated tests passed. Paired creation and gameplay pending.

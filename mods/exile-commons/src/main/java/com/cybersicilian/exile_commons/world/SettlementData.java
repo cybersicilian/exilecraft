@@ -61,6 +61,8 @@ public final class SettlementData extends SavedData {
         public boolean capital;
         /** The character who set the town's charter down, or null (towns raised by the world, or older saves; #2309). */
         @javax.annotation.Nullable public UUID charteredBy;
+        @javax.annotation.Nullable public UUID guildMerchant;
+        public String specialty = "";
         /**
          * Whether {@code player}'s character counts as one of the town's own (#2516): the character who chartered it, or
          * a member of their house (docs/companies.md), so a house shares the town its charter holder raised. A town
@@ -113,7 +115,10 @@ public final class SettlementData extends SavedData {
 
         Town(Settlement settlement, String dimension, BlockPos center) {
             this.settlement = settlement;
-            settlement.retailReceipt=(keeper,copper)->CountingHouse.retail(this,keeper,copper);
+            settlement.retailReceipt=(keeper,copper)-> {
+                CountingHouse.retail(this,keeper,copper);
+                settlement.person(keeper).ifPresent(person -> ResidentAccounts.dividend(settlement, person, copper));
+            };
             this.dimension = dimension;
             this.center = center;
         }
@@ -598,6 +603,8 @@ public final class SettlementData extends SavedData {
         if (t.marketHall != null) tag.putLong("marketHall", t.marketHall.asLong());
         if (!t.shops.isEmpty()) tag.put("shops", ShopFronts.save(t.shops));
         if (t.returning != null) tag.put("shipmentReturn", t.returning.save());
+        if (t.guildMerchant != null) tag.putUUID("guildMerchant", t.guildMerchant);
+        if (!t.specialty.isEmpty()) tag.putString("specialty", t.specialty);
         if (t.charteredBy != null) tag.putUUID("charteredBy", t.charteredBy);
         if (t.tavern != null) tag.putLong("tavern", t.tavern.asLong());
         tag.putLong("treasury", s.market.treasury());
@@ -730,6 +737,8 @@ public final class SettlementData extends SavedData {
         if (tag.contains("marketHall")) t.marketHall = BlockPos.of(tag.getLong("marketHall"));
         ShopFronts.load(ShopFronts.read(tag), t.shops);
         if (tag.contains("shipmentReturn")) t.returning = CarryTransfer.Returning.load(tag.getCompound("shipmentReturn"));
+        if (tag.hasUUID("guildMerchant")) t.guildMerchant = tag.getUUID("guildMerchant");
+        t.specialty = tag.getString("specialty");
         if (tag.hasUUID("charteredBy")) t.charteredBy = tag.getUUID("charteredBy");
         if (tag.contains("tavern")) t.tavern = BlockPos.of(tag.getLong("tavern"));
         if (tag.contains("financeNotices")) t.notices.restore(tag.getByteArray("financeNotices"));
@@ -808,7 +817,7 @@ public final class SettlementData extends SavedData {
         pt.put("rel", rel);
         CompoundTag haggles = new CompoundTag();   // an offence still sour, a fixed-price people's memory (#2280)
         p.haggles.forEach((k, m) -> {
-            if (m.sourBy == 0 && m.fixedUntil < 0 && m.spokeDay < 0 && m.counteredDay < 0) return;
+            if (!m.hasAccount() && m.sourBy == 0 && m.fixedUntil < 0 && m.spokeDay < 0 && m.counteredDay < 0) return;
             CompoundTag h = new CompoundTag();
             h.putLong("spoke", m.spokeDay);
             h.putLong("countered", m.counteredDay);
@@ -816,6 +825,14 @@ public final class SettlementData extends SavedData {
             h.putLong("sourUntil", m.sourUntil);
             h.putLong("fixedUntil", m.fixedUntil);
             h.putInt("fixedAsk", m.fixedAsk);
+            if (m.hasAccount()) {
+                h.putBoolean("helped", m.helped);
+                h.putLong("invited", m.invited);
+                h.putLong("roundDay", m.roundDay);
+                h.putInt("warmth", m.warmth);
+                h.putInt("shares", m.shares);
+                h.putLong("hundredths", m.hundredths);
+            }
             haggles.put(k.toString(), h);
         });
         if (!haggles.isEmpty()) pt.put("haggles", haggles);
@@ -861,6 +878,14 @@ public final class SettlementData extends SavedData {
             m.sourUntil = h.getLong("sourUntil");
             m.fixedUntil = h.getLong("fixedUntil");
             m.fixedAsk = h.getInt("fixedAsk");
+            if (h.contains("roundDay")) {
+                m.helped = h.getBoolean("helped");
+                m.invited = h.getLong("invited");
+                m.roundDay = h.getLong("roundDay");
+                m.warmth = h.getInt("warmth");
+                m.shares = h.getInt("shares");
+                m.hundredths = h.getLong("hundredths");
+            }
             p.haggles.put(UUID.fromString(k), m);
         }
         if (pt.contains("employment", Tag.TAG_COMPOUND)) p.employment = loadEmployment(pt.getCompound("employment"));

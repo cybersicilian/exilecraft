@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.spellcraft.deck;
 
 import com.cybersicilian.exile.rules.spellcraft.Vessel;
+import com.cybersicilian.exile_core.spellcraft.deck.CastHandling;
 import java.util.List;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
@@ -32,7 +33,23 @@ public final class SpellWand extends Item implements VesselHolder {
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
-        return DeckRuntime.use(player, hand, stats());
+        return CastHandling.wand(player,hand,stats());
+    }
+
+    @Override
+    public int getUseDuration(ItemStack stack, net.minecraft.world.entity.LivingEntity entity) {
+        return CastHandling.TAP;
+    }
+
+    @Override
+    public void releaseUsing(ItemStack stack, Level level, net.minecraft.world.entity.LivingEntity entity, int left) {
+        CastHandling.tap(stack,entity,left);
+    }
+
+    @Override
+    public ItemStack finishUsingItem(ItemStack stack, Level level, net.minecraft.world.entity.LivingEntity entity) {
+        if (entity instanceof net.minecraft.server.level.ServerPlayer p) DeckRuntime.use(p,p.getUsedItemHand(),stats());
+        return stack;
     }
 
     @Override

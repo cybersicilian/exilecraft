@@ -103,7 +103,8 @@ public final class ShopValues {
             // marked goods, lifted ones paying more; anything else only if the fence takes it (its town's banned goods, #2720)
             return ShopPrice.marked(stack)
                     ? fence.get().quote(player, stack).map(q -> new Quote(lifted(player, q.copper()), q.market()))
-                    : fence.get().quote(player, stack);
+                    : fence.get().quote(player, stack).or(() ->
+                            com.cybersicilian.exile_core.skills.TradePerks.fallbackQuote(player, stack));
         }
         if (ShopPrice.marked(stack)) return Optional.empty();
         Optional<Order> order = order(player, m, stack);
@@ -174,6 +175,10 @@ public final class ShopValues {
         Optional<Fence> fence = fenceOf(player, m);
         if (fence.isPresent()) {
             long got = ShopPrice.marked(stack) ? lifted(player, fence.get().sell(player, stack)) : fence.get().sell(player, stack);
+            if (got == 0 && !ShopPrice.marked(stack)) {
+                got = com.cybersicilian.exile_core.skills.TradePerks.fallbackQuote(player, stack).map(Quote::copper).orElse(0L);
+                if (got > 0) stack.setCount(0);
+            }
             Purse.add(player, got);
             return got;
         }
@@ -226,6 +231,11 @@ public final class ShopValues {
 
     private record Order(Buyer buyer, int slot, Quote quote) {
         long sell(ServerPlayer player, MerchantMenu menu, ItemStack stack) {
+            if (slot == -2) {
+                stack.setCount(0);
+                Purse.add(player, quote.copper());
+                return quote.copper();
+            }
             if (slot >= 0) return sellByOffer(player, menu, slot, stack);
             long paid = buyer.sell(player, stack);
             if (paid > 0) Purse.add(player, paid);
@@ -250,6 +260,11 @@ public final class ShopValues {
                     best = paid;
                     slot = i;
                 }
+            }
+            // Preserve partial orders. Only a wholly rejected lot is available for a private bid.
+            if (best == 0) {
+                var fallback = com.cybersicilian.exile_core.skills.TradePerks.fallbackQuote(player, stack);
+                if (fallback.isPresent()) return Optional.of(new Order(buyer, -2, fallback.get()));
             }
             return Optional.of(new Order(buyer, slot, new Quote(best, true)));
         }

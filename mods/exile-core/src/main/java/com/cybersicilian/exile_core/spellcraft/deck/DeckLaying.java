@@ -85,6 +85,7 @@ public final class DeckLaying {
     /** Lays {@code cards} on {@code vessel} in place of its deck and starts the deck from the top. */
     static void relay(ItemStack vessel, List<ItemStack> cards) {
         DeckRuntime.store(vessel, cards);
+        CastHandling.clear(vessel);
         vessel.set(DeckItems.STATE.get(), DeckItems.State.TOP);
     }
 
@@ -94,7 +95,7 @@ public final class DeckLaying {
 
     /** The vessel's tooltip lines: slots used of its capacity, then its cards, the next one to play marked. */
     public static void tooltip(ItemStack vessel, Vessel.Stats stats, List<Component> lines) {
-        List<ItemStack> cards = DeckRuntime.cards(vessel);
+        List<ItemStack> cards = CastHandling.preview(vessel,stats,DeckRuntime.cards(vessel));
         int next = vessel.getOrDefault(DeckItems.STATE.get(), DeckItems.State.TOP).cursor();
         lines.add(Component.translatable("item.exile_core.test_wand.slots", cards.size(), stats.crystal().capacity())
                 .withStyle(ChatFormatting.GRAY));

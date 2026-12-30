@@ -90,6 +90,16 @@ public final class ShopFronts {
     /** The day's trade: what each one's work was worth, and a little for a calling or one of the town's named shops. */
     static void day(ServerLevel level, SettlementData.Town town) {
         Settlement s = town.settlement;
+        if (town.charteredBy != null && (town.guildMerchant == null || s.person(town.guildMerchant).isEmpty())) {
+            var leader = com.cybersicilian.exile_core.character.Characters.awake(level.getServer(), town.charteredBy);
+            if (leader != null && com.cybersicilian.exile_core.skills.TradePerks.extraMerchants(leader) > 0) {
+                Townsperson newcomer = new Townsperson(UUID.randomUUID(), null);
+                if (s.settle(newcomer)) {
+                    town.guildMerchant = newcomer.id;
+                    SettlementData.get(level.getServer()).setDirty();
+                }
+            }
+        }
         Set<UUID> named = TownShops.keepers(level, town).keySet();
         double prices = Math.max(1e-6, s.market.level());
         for (Townsperson p : s.people) {

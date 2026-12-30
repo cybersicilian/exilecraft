@@ -108,8 +108,10 @@ public final class OddJobsWaveFourPerks {
     private OddJobsWaveFourPerks() {}
 
     public static void init() {
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.HIGHEST, ChargeMarks::blast);
         NeoForge.EVENT_BUS.addListener(OddJobsWaveFourPerks::onBlockUse);
         NeoForge.EVENT_BUS.addListener(OddJobsWaveFourPerks::onItemUse);
+        PetLessons.init();
         NeoForge.EVENT_BUS.addListener(OddJobsWaveFourPerks::onEntityUse);
         NeoForge.EVENT_BUS.addListener(OddJobsWaveFourPerks::onBlockPlace);
         NeoForge.EVENT_BUS.addListener(OddJobsWaveFourPerks::onEat);
@@ -127,13 +129,21 @@ public final class OddJobsWaveFourPerks {
         ItemStack held = p.getMainHandItem();
 
         // 1. Bomb Squad: Shaped Charge
-        if (state.is(Blocks.TNT) && held.is(Items.FLINT_AND_STEEL) && ExileSkills.has(p, SHAPED_CHARGE)) {
+        if (state.is(Blocks.TNT) && (held.is(Items.FLINT_AND_STEEL) || held.is(com.cybersicilian.exile_core.explosive.Explosives.SLOW_MATCH.get())) && ExileSkills.has(p, SHAPED_CHARGE)
+                && ChargeMarks.snuffed(level, pos) && PerkAction.allowed(p, pos)
+                && !com.cybersicilian.exile_core.lockpick.Locks.keepsOut(level, pos, p)) {
             e.setCanceled(true);
+            e.setCancellationResult(InteractionResult.FAIL);
+            var charge = new net.minecraft.world.entity.item.PrimedTnt(level, pos.getX() + .5, pos.getY(), pos.getZ() + .5, p);
+            ChargeMarks.shape(charge, p.getDirection());
+            if (!level.addFreshEntity(charge)) return;
+            if (!level.removeBlock(pos, false)) {
+                charge.discard();
+                return;
+            }
             e.setCancellationResult(InteractionResult.SUCCESS);
-            level.removeBlock(pos, false);
+            level.playSound(null, pos, SoundEvents.TNT_PRIMED, SoundSource.BLOCKS, 1, 1);
             if (!p.getAbilities().instabuild) held.hurtAndBreak(1, p, EquipmentSlot.MAINHAND);
-            Direction dir = p.getDirection();
-            blastCone(level, pos, dir, p);
             ExileXp.awardFirst(p, Skill.require("bomb_squad"), 4.0, "shaped_charge");
             return;
         }
@@ -154,27 +164,6 @@ public final class OddJobsWaveFourPerks {
             Cue.done(level, pos);
             ExileXp.awardFirst(p, Skill.require("waste_management"), 3.0, "landlord:" + BuiltInRegistries.ITEM.getKey(held.getItem()));
         }
-    }
-
-    /** Blasts a forward-directed 3x3x4 cone along {@code dir}, leaving blocks behind {@code origin} intact. */
-    static int blastCone(ServerLevel level, BlockPos origin, Direction dir, ServerPlayer p) {
-        Direction right = dir.getClockWise();
-        int broken = 0;
-        for (int depth = 1; depth <= 4; depth++) {
-            for (int side = -1; side <= 1; side++) {
-                for (int dy = -1; dy <= 1; dy++) {
-                    BlockPos target = origin.relative(dir, depth).relative(right, side).offset(0, dy, 0);
-                    BlockState s = level.getBlockState(target);
-                    if (s.isAir() || s.getDestroySpeed(level, target) < 0 || s.getBlock().getExplosionResistance() > 100F) continue;
-                    level.destroyBlock(target, true, p);
-                    broken++;
-                }
-            }
-        }
-        Vec3 center = Vec3.atCenterOf(origin.relative(dir, 2));
-        level.playSound(null, origin, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.BLOCKS, 1.4F, 1.1F);
-        level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, center.x, center.y, center.z, 1, 0, 0, 0, 0);
-        return broken;
     }
 
     /** Mad Hatter: once a day, sneak-use an empty hand in air while bareheaded to pull a worn hat + surprise out of thin air. */
@@ -285,20 +274,8 @@ public final class OddJobsWaveFourPerks {
                 && pet.isOwnedBy(p) && ExileSkills.has(p, TRICK)) {
             e.setCanceled(true);
             e.setCancellationResult(InteractionResult.SUCCESS);
-            int next = (pet.getPersistentData().getInt(PET_TRICK_KEY) + 1) % 3;
-            pet.getPersistentData().putInt(PET_TRICK_KEY, next);
-            if (next == 0) {
-                pet.setOrderedToSit(true);
-            } else if (next == 1) {
-                pet.setOrderedToSit(false);
-                pet.getNavigation().moveTo(p, 1.3);
-            } else {
-                pet.setOrderedToSit(false);
-                for (ItemEntity drop : level.getEntitiesOfClass(ItemEntity.class, pet.getBoundingBox().inflate(12))) {
-                    drop.teleportTo(p.getX(), p.getY(), p.getZ());
-                    break;
-                }
-            }
+            int next = PetLessons.practice(p,pet,PET_TRICK_KEY);
+            if (next < 0) return;
             level.playSound(null, pet.blockPosition(), SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.NEUTRAL, 0.5F, 1.3F);
             level.sendParticles(ParticleTypes.HEART, pet.getX(), pet.getY() + 0.8, pet.getZ(), 4, 0.25, 0.2, 0.25, 0);
             ExileXp.awardFirst(p, Skill.require("petting"), 3.0, "trick:" + next);
@@ -308,12 +285,7 @@ public final class OddJobsWaveFourPerks {
         // 5. Petting: Beast Talk (bare-hand pat on any Animal reveals its thought/food wish diegetically)
         if (!p.isSecondaryUseActive() && held.isEmpty() && e.getTarget() instanceof Animal animal
                 && ExileSkills.has(p, BEAST_TALK)) {
-            ItemStack wish = animal.isInLove() ? ItemStack.EMPTY : new ItemStack(Items.WHEAT);
-            if (wish.isEmpty()) {
-                Cue.done(level, animal.blockPosition().above());
-            } else {
-                Cue.want(p, animal.blockPosition().above(), wish);
-            }
+            PetLessons.speak(p,animal);
             level.playSound(null, animal.blockPosition(), SoundEvents.NOTE_BLOCK_CHIME.value(), SoundSource.NEUTRAL, 0.5F, 1.2F);
             ExileXp.awardFirst(p, Skill.require("petting"), 2.0, "beast_talk:" + BuiltInRegistries.ENTITY_TYPE.getKey(animal.getType()));
         }

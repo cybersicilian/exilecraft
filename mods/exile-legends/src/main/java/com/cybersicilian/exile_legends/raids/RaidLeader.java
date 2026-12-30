@@ -24,6 +24,16 @@ public final class RaidLeader {
     public String force = "";
     /** Lair position (block x/z) once it has escaped; meaningless before. */
     public int lairX, lairZ;
+    public record Sighting(String dimension, int x, int y, int z, long day) {}
+    public Sighting lastSeen;
+    public final Map<UUID, Sighting> reports = new java.util.HashMap<>();
+
+    public boolean seen(Sighting at, UUID town) {
+        boolean changed = !at.equals(lastSeen);
+        lastSeen = at;
+        if (town != null) changed |= !at.equals(reports.put(town, at));
+        return changed;
+    }
     public boolean hasLair;
     /** The camp has been built and the leader placed there (it then lives in the lair's chunk). */
     public boolean lairBuilt;

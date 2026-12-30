@@ -46,7 +46,7 @@
           "text": "pass one rumour on and get one back",
           "level": 5,
           "needs": "a neighbour",
-          "how": "Alt + Use · Exchange news."
+          "how": "Alt + Use · Exchange a named paper or news you heard for a different story."
         },
         {
           "id": "over_the_fence",

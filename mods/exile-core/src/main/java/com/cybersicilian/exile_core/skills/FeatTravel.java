@@ -8,6 +8,7 @@ import net.minecraft.sounds.*;
 import net.minecraft.tags.*;
 import net.minecraft.world.effect.*;
 import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.animal.*;
 import net.minecraft.world.entity.projectile.*;
 import net.minecraft.world.item.*;
@@ -26,6 +27,17 @@ import net.minecraft.tags.DamageTypeTags;
 
 public final class FeatTravel {
     static final ResourceLocation STEP = ResourceLocation.fromNamespaceAndPath("exile_core", "sixth_toe");
+    /** Riding permission only. Never present a virtual saddle to inventory, loot or persistence. */
+    public static boolean bareback(Entity mount, Player rider) {
+        if (!feat(rider, "bareback") || !mount.isAlive() || mount instanceof AgeableMob animal && animal.isBaby())
+            return false;
+        if (mount instanceof net.minecraft.world.entity.animal.horse.AbstractHorse horse) return horse.isTamed();
+        if (mount instanceof TamableAnimal pet) return pet.isTame() && pet.isOwnedBy(rider);
+        // Aether checks isPlayerGrown in Moa.isSaddleable. Wild adult moas cannot be ridden.
+        return mount instanceof Saddleable saddle && saddle.isSaddleable()
+                && net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(mount.getType()).toString().equals("aether:moa");
+    }
+
     static void init() {
         ServerPerkTicks.add(e -> tick((ServerPlayer) e.getEntity()));
         NeoForge.EVENT_BUS.addListener(FeatTravel::door);
@@ -71,7 +83,10 @@ public final class FeatTravel {
                     return true;
                 });
         act("stair_counter", "Count floors at a building.",
-                c -> c.block, c -> c.say(floors(c, 1) + " ↑ · " + floors(c, -1) + " ↓"));
+                c -> c.block, c -> {
+                    var floors = com.cybersicilian.exile_core.house.RoomUses.storeys(c.p, c.b.relative(c.face));
+                    return floors != null && c.say(floors.above() + " ↑ · " + floors.below() + " ↓");
+                });
         act("plumb_eye", "Sight along a tower or wall.",
                 c -> c.block && c.face.getAxis().isHorizontal(), c -> plumb(c));
     }
@@ -96,19 +111,6 @@ public final class FeatTravel {
                              p -> feat(p, "doorstop"))
                             .isEmpty();
     }
-    static int floors(PerkAction c, int dy) {
-        int n = 0, air = 0;
-        for (int i = 1; i < 96; i++) {
-            BlockPos b = c.p.blockPosition().above(i * dy);
-            if (c.l.getBlockState(b).isSolid()) {
-                if (air >= 2)
-                    n++;
-                air = 0;
-            } else
-                air++;
-        }
-        return n;
-    }
     static boolean plumb(PerkAction c) {
         for (int i = 1; i <= 48; i++) {
             BlockPos b = c.b.above(i);
@@ -125,9 +127,13 @@ public final class FeatTravel {
     static boolean chimney(ServerPlayer p) {
         var b = p.blockPosition();
         var l = p.level();
-        return (l.getBlockState(b.east()).isSolid() && l.getBlockState(b.west()).isSolid()
-                       || l.getBlockState(b.north()).isSolid() && l.getBlockState(b.south()).isSolid())
-                && (l.getBlockState(b.above(2)).isAir() || name(l.getBlockState(b)).contains("chimney"));
+        if (name(l.getBlockState(b)).contains("chimney")) return true;
+        int sides = 0;
+        for (var side : Direction.Plane.HORIZONTAL) {
+            var at = b.relative(side);
+            if (l.hasChunkAt(at) && l.getBlockState(at).isSolid() && l.getBlockState(at.above()).isSolid()) sides++;
+        }
+        return sides >= 3 && !l.getBlockState(b.above(2)).isSolid();
     }
     static void tick(ServerPlayer p) {
         var s = p.getBlockStateOn();
@@ -156,10 +162,17 @@ public final class FeatTravel {
             push(p, new Vec3(0, -.32, 0));
             p.fallDistance = 0;
         }
-        if (feat(p, "chimney_sweep") && p.horizontalCollision && chimney(p)) {
-            push(p, new Vec3(0, p.isShiftKeyDown() ? -.18 : .18, 0));
-            p.clearFire();
-            p.fallDistance = 0;
+        if (feat(p, "chimney_sweep")) {
+            if (p.horizontalCollision && chimney(p)) {
+                push(p, new Vec3(0, p.isShiftKeyDown() ? -.18 : .18, 0));
+                p.clearFire();
+                p.fallDistance = 0;
+                state(p).putBoolean("inFlue", true);
+            } else if (state(p).getBoolean("inFlue") && !chimney(p)) {
+                state(p).remove("inFlue");
+                state(p).remove("soot");
+                com.cybersicilian.exile_core.body.Grime.wash(p);
+            }
         }
         if (p.tickCount % 5 != 0)
             return;

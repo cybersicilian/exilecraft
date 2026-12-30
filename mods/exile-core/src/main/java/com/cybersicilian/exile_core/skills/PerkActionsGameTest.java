@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.MockPlayers;
 import java.util.List;
+import com.cybersicilian.exile_core.shop.Haggling;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -24,6 +25,112 @@ public final class PerkActionsGameTest {
     public static void railsAndRumours(GameTestHelper h) {
         checkRoutes();
         h.succeed();
+    }
+
+    @GameTest(template="empty",templateNamespace="exile_core",batch="perk_verbs")
+    public static void combatThresholds(GameTestHelper h) {
+        checkGuard();
+        checkTrade();
+        h.succeed();
+    }
+
+    @GameTest(template="empty",templateNamespace="exile_core",batch="perk_verbs")
+    public static void forestry(GameTestHelper h) {
+        checkForestry();
+        h.succeed();
+    }
+
+    @GameTest(template="empty",templateNamespace="exile_core",batch="perk_verbs")
+    public static void training(GameTestHelper h) {
+        checkTraining();
+        h.succeed();
+    }
+
+    @GameTest(template="empty",templateNamespace="exile_core",batch="perk_verbs")
+    public static void secondGlance(GameTestHelper h) {
+        checkGlance();
+        h.succeed();
+    }
+
+    static void checkGlance() {
+        for (int gap=-1;gap<=601;gap++) {
+            if (SecondGlance.repeat(gap,true) != (gap>=0 && gap<=600)) throw new AssertionError(gap);
+            if (SecondGlance.repeat(gap,false) != (gap>=20 && gap<=600)) throw new AssertionError(gap);
+        }
+    }
+
+    static void checkTraining() {
+        for (int age = -2; age <= 20; age++) {
+            if (MountCare.secondTap(100,100-age) != (age >= 1 && age <= 7)) throw new AssertionError(age);
+            int expected = age < 3 ? 0 : age < 6 ? 1 : age < 9 ? 2 : 3;
+            if (PetLessons.learned(age) != expected) throw new AssertionError(age);
+        }
+        if (MountCare.secondTap(0,-1)) throw new AssertionError("First press");
+    }
+
+    static void checkForestry() {
+        for (int mask = 0; mask < 512; mask++) {
+            int n = 0, low = 5, high = -5;
+            for (int j = -4; j <= 4; j++) if ((mask & (1 << (j+4))) != 0) {
+                n++;
+                low = Math.min(low,j);
+                high = Math.max(high,j);
+            }
+            if (GroveCare.line(mask) != (n >= 3 && low < 0 && high > 0)) throw new AssertionError(mask);
+        }
+        for (var d : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+            for (String shape : List.of("beam", "bridge", "wall")) {
+                var points = new java.util.HashSet<BlockPos>();
+                int n = shape.equals("beam") ? 4 : 12;
+                for (int i=0; i<n; i++) points.add(GroveCare.segment(BlockPos.ZERO,d,shape,i));
+                if (points.size() != n || !points.contains(BlockPos.ZERO)) throw new AssertionError(shape);
+                var end = switch (shape) {
+                    case "bridge" -> BlockPos.ZERO.relative(d,5).relative(d.getClockWise());
+                    case "wall" -> BlockPos.ZERO.relative(d,3).above(2);
+                    default -> BlockPos.ZERO.relative(d,3);
+                };
+                if (!points.contains(end)) throw new AssertionError(end);
+            }
+        }
+    }
+
+    static void checkTrade() {
+        for (int percent = 1; percent <= 100; percent++) {
+            for (boolean second : new boolean[]{false, true}) {
+                int term = Haggling.settled(percent, second);
+                if (Haggling.negotiable(term) != second || Haggling.discount(term) != percent)
+                    throw new AssertionError("Negotiation state " + term);
+            }
+        }
+        if (!Haggling.negotiable(Haggling.OPEN) || Haggling.negotiable(Haggling.SHUT))
+            throw new AssertionError("Initial terms");
+        for (int price = 1; price <= 130; price++) {
+            long subsidy = TradePerks.cover(price, 100, TradePerks.inKind(100));
+            if (subsidy != (price > 100 && price <= 115 ? price - 100 : 0))
+                throw new AssertionError("Barter " + price);
+        }
+    }
+
+    static void checkGuard() {
+        int pulses = 0;
+        for (int remaining = 80; remaining >= -1; remaining--) {
+            if (WarriorPerks.bleedPulse(remaining)) pulses++;
+        }
+        if (pulses != 4) throw new AssertionError("Bleed needs four pulses, including the final second");
+        for (int x = -8; x <= 8; x++) for (int z = -8; z <= 8; z++) {
+            var velocity = new net.minecraft.world.phys.Vec3(x, 0, z);
+            var actual = SentinelPerks.ricochet(velocity, new net.minecraft.world.phys.Vec3(0, 0, 1));
+            if (x * x > 3 * z * z) {
+                if (Math.abs(actual.x - .8 * x) > 1e-6 || Math.abs(actual.z + .8 * z) > 1e-6)
+                    throw new AssertionError("Glancing angle " + velocity);
+            } else if (actual != velocity) throw new AssertionError("Square hit " + velocity);
+        }
+        if (!WarriorMoves.drop(3, null, 40) || WarriorMoves.drop(2.99f, null, 40)
+                || WarriorMoves.drop(1, 40d, 40) || !WarriorMoves.drop(1, 40.5, 40))
+            throw new AssertionError("Drop Strike needs a ledge, wall or full fall");
+        if (BruntPerks.crossed(6, 5, 5) || !BruntPerks.crossed(5, 4, 5)
+                || BruntPerks.crossed(3, 2, 5) || BruntPerks.crossed(6, 0, 5))
+            throw new AssertionError("Still Standing needs a living downward crossing");
     }
 
     @GameTest(template="empty",templateNamespace="exile_core",batch="perk_verbs")
@@ -61,6 +168,25 @@ public final class PerkActionsGameTest {
     }
 
     static void checkRoutes() {
+        int load = 0;
+        for (int tick = 0; tick < 199; tick++) {
+            if (FeatAnimals.nextHoofLoad(load, false) != load) throw new AssertionError("Standing mount");
+            load = FeatAnimals.nextHoofLoad(load, true);
+        }
+        if (load != 199 || FeatAnimals.nextHoofLoad(load, true) != 200) throw new AssertionError("Hoof warning");
+        for (int sign : new int[]{1, -1}) {
+            var trail = new com.cybersicilian.exile.rules.ClosedTrail(16, .4, .9, 2.5, 3);
+            for (int[] point : new int[][]{{0,0},{2,0},{4,0},{4,2},{2,2},{0,2}})
+                if (trail.visit(sign * point[0], point[1]) != null) throw new AssertionError("Open trail");
+            var loop = trail.visit(.1, .1);
+            if (loop == null || !loop.contains(sign * 2, 1) || loop.contains(sign * 5, 1)
+                    || loop.contains(sign * 2, 3) || trail.visit(.1,.1) != null)
+                throw new AssertionError("Skating perimeter");
+            trail.visit(2, 0);
+            trail.visit(2, 2);
+            trail.visit(7, 2);
+            if (trail.visit(0, 0) != null) throw new AssertionError("Teleport");
+        }
         for (var shape : net.minecraft.world.level.block.state.properties.RailShape.values()) {
             int ends = 0, raised = 0;
             for (var side : net.minecraft.core.Direction.values()) {

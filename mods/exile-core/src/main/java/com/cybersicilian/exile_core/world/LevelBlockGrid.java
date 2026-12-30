@@ -128,7 +128,7 @@ public final class LevelBlockGrid implements BlockGrid {
             if (trophy != null) return trophy;
         }
         FurnitureSpec block = FurnitureTable.INSTANCE.forBlock(s);
-        return block != null ? block : hung(cursor);
+        return block != null ? com.cybersicilian.exile_core.lumber.Joinery.grade(level, cursor, block) : hung(cursor);
     }
 
     /** Hung decor in each scanned section, keyed by cell (#851); looked up once per section per scan. */
@@ -167,6 +167,10 @@ public final class LevelBlockGrid implements BlockGrid {
             }
         }
         if (e instanceof ItemFrame frame && !frame.getItem().isEmpty()) {
+            if (com.cybersicilian.exile_core.skills.TailoringPerks.isPatterned(frame.getItem()))
+                return new FurnitureSpec(BuiltInRegistries.ITEM.getKey(frame.getItem().getItem()).toString(), "patterned_cloth", 2, "any", 0);
+            if (com.cybersicilian.exile_core.skills.TailoringPerks.isTooled(frame.getItem()))
+                return new FurnitureSpec(BuiltInRegistries.ITEM.getKey(frame.getItem().getItem()).toString(), "tooled_leather", 2, "any", 0);
             FurnitureSpec held = FurnitureTable.INSTANCE.forKey(BuiltInRegistries.ITEM.getKey(frame.getItem().getItem()));
             if (held != null) return held;
         }

@@ -94,7 +94,7 @@ final class Leverage {
 
     private static Component patrols(Ask a) {
         if (!CrimePerks.canSendPatrols(a.player(), a.entity())) return Ask.line(TalkLines.ANYTHING);
-        CrimePerks.sendPatrols(a.player(), a.townId());
+        CrimePerks.sendPatrols(a.player(), a.town());
         return Ask.line(TalkLines.PATROLS_DONE);
     }
 

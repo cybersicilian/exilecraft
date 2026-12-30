@@ -28,7 +28,10 @@ public final class ConstructionPerks {
     static final double PER_WINDOW = 0.1;
 
     /** The owner's perks that touch how their rooms score. */
-    public record Builder(boolean heirloom, boolean leadedLights, boolean skylights) {
+    public record Builder(boolean heirloom, boolean leadedLights, boolean skylights, boolean tapestry) {
+        public Builder(boolean heirloom, boolean leadedLights, boolean skylights) {
+            this(heirloom, leadedLights, skylights, false);
+        }
         public static final Builder NONE = new Builder(false, false, false);
     }
 
@@ -39,13 +42,15 @@ public final class ConstructionPerks {
     /** The perks of the home's owner ({@code character}): read from {@code owner} when awake, else as last seen. */
     public static Builder of(UUID character, @Nullable ServerPlayer owner) {
         if (owner == null) return LAST_SEEN.getOrDefault(character, Builder.NONE);
-        Builder b = new Builder(ExileSkills.has(owner, HEIRLOOM), ExileSkills.has(owner, LEADED_LIGHTS), ExileSkills.has(owner, SKYLIGHTS));
+        Builder b = new Builder(ExileSkills.has(owner, HEIRLOOM), ExileSkills.has(owner, LEADED_LIGHTS), ExileSkills.has(owner, SKYLIGHTS),
+                TailoringPerks.tapestryBonus(owner) > 0);
         LAST_SEEN.put(character, b);
         return b;
     }
 
     /** The room's score with its light read the builder's way (Leaded Lights, Skylights); unchanged without them. */
     public static RoomScore lit(RoomScore s, RoomSummary summary, Builder b) {
+        if (b.tapestry()) s = s.withTapestry();
         double light = s.light();
         if (b.leadedLights()) light = Math.min(1.0, light + PER_WINDOW * summary.windows());
         if (b.skylights() && summary.climate().skyGlass() > 0) light = 1.0;

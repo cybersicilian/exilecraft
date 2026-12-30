@@ -28,9 +28,37 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.FluidTags;
 import net.neoforged.neoforge.event.level.BlockEvent;
 
-final class FeatWild {
+public final class FeatWild {
     private static boolean thorns(PerkAction c, BlockPos b) {
         return name(c.l.getBlockState(b)).matches(".*(thorn|bramble|berry_bush|cactus).*");
+    }
+    public static void feather(Mob source, ItemStack item) {
+        if (item.isEmpty() || !net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item.getItem()).getPath().contains("feather") || marked(item, "birdType")) return;
+        var type = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(source.getType());
+        if (FieldAnimals.bird(source) || namedBird(item).filter(type::equals).isPresent())
+            mark(item, "birdType", type.toString());
+    }
+
+    private static String origin(ItemStack item) {
+        if (marked(item, "birdType")) {
+            var key = ResourceLocation.tryParse(read(item, "birdType"));
+            if (key != null) return net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getOptional(key)
+                    .map(t -> t.getDescription().getString()).orElse(key.toString());
+        }
+        if (marked(item,"bird")) return read(item,"bird");
+        return namedBird(item).flatMap(BuiltInRegistries.ENTITY_TYPE::getOptional)
+                .map(t -> t.getDescription().getString()).orElse("Unknown bird");
+    }
+
+    /** Some feathers identify their species in the item id, including stacks from older worlds. */
+    private static Optional<ResourceLocation> namedBird(ItemStack item) {
+        var id=BuiltInRegistries.ITEM.getKey(item.getItem());
+        String path=id.getPath();
+        if (!path.endsWith("_feather")) return Optional.empty();
+        String name=path.substring(0,path.length()-8);
+        if (id.getNamespace().equals("iceandfire") && name.equals("stymphalian_bird")) name="stymphalianbird";
+        if (name.isBlank()) return Optional.empty();
+        return Optional.of(ResourceLocation.fromNamespaceAndPath(id.getNamespace(),name));
     }
     static void init() {
         ServerPerkTicks.add(e -> tick((ServerPlayer) e.getEntity()));
@@ -38,11 +66,8 @@ final class FeatWild {
         NeoForge.EVENT_BUS.addListener(FeatWild::touch);
         NeoForge.EVENT_BUS.addListener(FeatWild::grow);
         NeoForge.EVENT_BUS.addListener((LivingDropsEvent e) -> {
-            if (!(e.getEntity() instanceof Mob bird) || !FieldAnimals.bird(bird))
-                return;
-            for (ItemEntity d : e.getDrops())
-                if (d.getItem().is(Items.FEATHER))
-                    mark(d.getItem(), "bird", bird.getType().getDescription().getString());
+            if (e.getEntity() instanceof Mob bird)
+                for (ItemEntity item : e.getDrops()) feather(bird, item.getItem());
         });
         act("ice_fisher", "Open ice with a tool, then stay beside the hole.",
                 c -> c.edit() && c.s.is(BlockTags.ICE) && (c.h.has(net.minecraft.core.component.DataComponents.TOOL)
@@ -64,20 +89,11 @@ final class FeatWild {
                     return true;
                 });
         act("warm_hands", "Thaw the edge of ice, a frozen pipe or a lock.",
-                c
-                -> c.edit() && c.h.isEmpty()
-                        && (c.s.is(Blocks.ICE) || c.s.is(Blocks.FROSTED_ICE) || c.at(".*(pipe|lock).*")
-                                || Locks.at(c.l, c.b).isPresent()),
-                c -> {
-                    if (c.s.is(BlockTags.ICE))
-                        return c.l.setBlockAndUpdate(c.b, Blocks.WATER.defaultBlockState());
-                    for (var side : Direction.values()) {
-                        var b = c.b.relative(side);
-                        if (c.l.getBlockState(b).is(Blocks.ICE) && allowed(c.p, b))
-                            return c.l.setBlockAndUpdate(b, Blocks.WATER.defaultBlockState());
-                    }
-                    return FieldMarks.place(c, "thawed", 0, 2400);
-                });
+                c -> c.block && c.h.isEmpty() && c.edit() && (melts(c.s) || c.at("(?:.*_)?(?:pipe|lock|lockbox)(?:_.*)?")
+                        || Locks.at(c.l, c.b).isPresent()
+                        || c.l.getBlockEntity(c.b) instanceof com.cybersicilian.exile_core.multiblock.form.FormedPartBlockEntity
+                        || c.l.getBlockEntity(c.b) instanceof com.cybersicilian.exile_core.multiblock.form.FormedMachine),
+                FeatWild::thaw);
         act("puddle_reader", "Look down into a puddle.",
                 c
                 -> c.p.getXRot() > 30
@@ -246,10 +262,16 @@ final class FeatWild {
                     return c.say(hour(c.p) + " · " + threats + " threats");
                 });
         act("feather_reader", "Read a feather.", c -> c.hand(".*feather.*"), c -> {
-            String bird = marked(c.h, "bird") ? read(c.h, "bird") : c.h.is(Items.FEATHER) ? "Chicken" : label(c.h);
-            near(c.p, Mob.class, 32).stream().filter(m -> FieldAnimals.bird(m) && label(m).equals(bird))
+            String bird = origin(c.h);
+            String type = read(c.h,"birdType");
+            if(type.isEmpty()) type = namedBird(c.h).map(Object::toString).orElse("");
+            String species = type;
+            if(!bird.equals("Unknown bird")) near(c.p, Mob.class, 32).stream()
+                    .filter(m -> m.isAlive() && (species.isEmpty()
+                            ? FieldAnimals.bird(m) && m.getType().getDescription().getString().equals(bird)
+                            : species.equals(BuiltInRegistries.ENTITY_TYPE.getKey(m.getType()).toString())))
                     .min(Comparator.comparingDouble(m -> m.distanceToSqr(c.p)))
-                    .ifPresent(m -> guide(c.p, m.blockPosition()));
+                    .ifPresent(m -> guide(c.p,m.blockPosition()));
             return c.say(bird);
         });
     }
@@ -265,12 +287,34 @@ final class FeatWild {
             e.setAmount(e.getAmount() + 5);
             p.getMainHandItem().shrink(1);
         }
+        if (e.getEntity() instanceof ServerPlayer victim && feat(victim, "nettle_hand")
+                && e.getSource().getMsgId().contains("nettle")) e.setCanceled(true);
         if (e.getEntity() instanceof ServerPlayer p && feat(p, "burr_proof")
                 && (e.getSource().is(DamageTypes.CACTUS) || e.getSource().is(DamageTypes.THORNS))) e.setCanceled(true);
         if (e.getEntity() instanceof ServerPlayer p && any(p, "burr_proof", "nettle_hand")
                 && e.getSource().is(DamageTypes.SWEET_BERRY_BUSH))
             e.setCanceled(true);
     }
+    private static boolean melts(net.minecraft.world.level.block.state.BlockState s) {
+        return s.is(Blocks.ICE) || s.is(Blocks.FROSTED_ICE);
+    }
+
+    private static boolean thaw(PerkAction c) {
+        if (com.cybersicilian.exile_core.lockpick.LockFrost.thaw(c.l, c.b)) return true;
+        if (melts(c.s)) return c.l.setBlockAndUpdate(c.b, Blocks.WATER.defaultBlockState());
+        if (com.cybersicilian.exile_core.world.capture.SpringHouse.thaw(c.l, c.b)) return true;
+        if (!c.at("(?:.*_)?(?:pipe|lock|lockbox)(?:_.*)?") && Locks.at(c.l, c.b).isEmpty()) return false;
+        for (var property : c.s.getProperties()) {
+            if (property instanceof net.minecraft.world.level.block.state.properties.BooleanProperty flag
+                    && Set.of("frozen", "iced", "frosted").contains(flag.getName()) && c.s.getValue(flag))
+                return c.l.setBlockAndUpdate(c.b, c.s.setValue(flag, false));
+        }
+        // Clear an ice plug at the inlet or over the keyhole, never waive lock ownership or pick wear.
+        var plug = c.b.relative(c.face);
+        return c.l.hasChunkAt(plug) && melts(c.l.getBlockState(plug)) && allowed(c.p, plug)
+                && !Locks.keepsOut(c.l, plug, c.p) && c.l.setBlockAndUpdate(plug, Blocks.WATER.defaultBlockState());
+    }
+
     static void touch(PlayerInteractEvent.RightClickBlock e) {
         if (!(e.getEntity() instanceof ServerPlayer p))
             return;
@@ -331,8 +375,6 @@ final class FeatWild {
             if (allowed(p, b) && l.getBlockState(b).is(BlockTags.ICE))
                 l.setBlockAndUpdate(b, Blocks.WATER.defaultBlockState());
         }
-        if (feat(p, "cold_hands") && p.isHolding(i -> is(i, ".*(ice|snowball|icicle).*")))
-            BodyTemperature.coolFor(p, 60);
         if (active(p, "kite"))
             for (var q : Fellows.partyNear(p, p.position(), 96))
                 if (q != p)

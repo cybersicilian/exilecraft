@@ -66,24 +66,24 @@
           "name": "Charge Call",
           "text": "allies who hear it sprint without stamina for a few seconds",
           "level": 15,
-          "needs": "an instrument",
-          "how": "Play a call: allies who hear it sprint without spending stamina for a few seconds."
+          "needs": "Call horn",
+          "how": "Sound it so nearby allies sprint without spending stamina for six seconds."
         },
         {
           "id": "warning_note",
           "name": "Warning Note",
           "text": "every hostile within 32 blocks shows to your group for a moment",
           "level": 25,
-          "needs": "an instrument",
-          "how": "Play a warning note: hostiles within 32 blocks glow for your group."
+          "needs": "Seek horn",
+          "how": "Reveal hostiles within 32 blocks to your group for five seconds."
         },
         {
           "id": "stand_fast",
           "name": "Stand Fast",
           "text": "allies can't be staggered for a few seconds",
           "level": 40,
-          "needs": "an instrument",
-          "how": "Play a call: allies cannot be staggered for a few seconds."
+          "needs": "Ponder horn",
+          "how": "Sound it to steady nearby allies against stagger and knockback."
         },
         {
           "id": "shatter_note",
@@ -98,8 +98,8 @@
           "name": "Dawn Horn",
           "text": "once a fight, a call that refills every ally's stamina",
           "level": 90,
-          "needs": "a horn",
-          "how": "Sound the horn once a fight to refill every ally's stamina."
+          "needs": "Sing horn",
+          "how": "Sound it once per fight to refill your group’s stamina."
         }
       ]
     },
@@ -160,8 +160,8 @@
           "name": "Anthem",
           "text": "one song holds for a whole boss fight",
           "level": 90,
-          "needs": "an instrument",
-          "how": "Play a song and it holds for a whole boss fight."
+          "needs": "a horn with a sustained effect",
+          "how": "Play near a boss to sustain one song while the fight lasts."
         }
       ]
     },

@@ -133,7 +133,7 @@
           "text": "loose at two marked targets at once",
           "level": 25,
           "needs": "a bow",
-          "how": "Mark two targets, then loose one arrow at both."
+          "how": "Face two targets marked by your group within 32 blocks and release at full draw."
         },
         {
           "id": "rain",
@@ -202,16 +202,16 @@
           "name": "Smoke Arrows",
           "text": "a cloud that blocks sight",
           "level": 40,
-          "needs": "a bow and a smoke arrow",
-          "how": "Shoot a smoke arrow to leave a cloud that blocks sight."
+          "needs": "a bow and an arrow",
+          "how": "Crouch as you shoot to leave a cloud that blocks sight."
         },
         {
           "id": "net_arrows",
           "name": "Net Arrows",
           "text": "ground flyers",
           "level": 65,
-          "needs": "a bow and a net arrow",
-          "how": "Shoot a net arrow to bring a flyer down."
+          "needs": "a bow and an airborne target",
+          "how": "Hit a flying creature to bring it down. Bosses resist the net."
         },
         {
           "id": "hunter_s_mark",
@@ -219,7 +219,7 @@
           "text": "everyone in your group sees a marked target through walls",
           "level": 90,
           "needs": "a bow",
-          "how": "Mark a target; your group sees it through walls."
+          "how": "Hit with a fully drawn arrow so your group sees the target through walls for ten seconds."
         }
       ]
     }

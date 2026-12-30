@@ -85,7 +85,7 @@ public final class StillnessPerks {
         if (e.getSource().getDirectEntity() instanceof ServerPlayer p && hurt != p && stillTicks(p) >= COIL
                 && NicheActs.real(p) && ExileSkills.has(p, COILED)) {
             STILL.put(p.getUUID(), new Still(p.position(), 0));   // spent: stand a minute again
-            hurt.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 3));
+            CombatBalance.stagger(hurt, 40, 3, 0);
             Vec3 away = hurt.position().subtract(p.position());
             hurt.knockback(1.0, -away.x, -away.z);
             ((ServerLevel) p.level()).sendParticles(ParticleTypes.CRIT, hurt.getX(), hurt.getY(0.6), hurt.getZ(), 12, 0.3, 0.3, 0.3, 0.2);

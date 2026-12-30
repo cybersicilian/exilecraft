@@ -26,6 +26,10 @@ import net.minecraft.server.level.ServerPlayer;
  * skill. One lesson a teacher a day for each player.
  */
 public final class TownLessons implements TownTopics.Provider {
+    public TownLessons() {
+        com.cybersicilian.exile_core.skills.Overachiever.teaching(TownLessons::handUp);
+    }
+
     static final String LESSON = "lesson";
     private static final long DAY = 24_000;
     /** Who has had a lesson from whom today: player, then teacher, to the day. In memory; a restart forgives it. */
@@ -61,6 +65,17 @@ public final class TownLessons implements TownTopics.Provider {
         TAUGHT.computeIfAbsent(player.getUUID(), k -> new ConcurrentHashMap<>()).put(e.getUUID(), level.getDayTime() / DAY);
         ExileXp.award(player, offer.get().skill, offer.get().lesson.xp());
         return Optional.of(Component.translatable("exile_commons.talk.lesson_done"));
+    }
+
+    /** Hand Up calls eligible teachers only. A raised hand gets their first approach, without taking payment. */
+    public static boolean handUp(ServerPlayer pupil) {
+        var teachers = pupil.serverLevel().getEntitiesOfClass(TownspersonEntity.class,pupil.getBoundingBox().inflate(16),
+                e -> e.isAlive() && e.getTarget() == null && e.hasLineOfSight(pupil) && offer(pupil,e).isPresent());
+        for (var teacher : teachers) {
+            teacher.getLookControl().setLookAt(pupil,90,45);
+            if (teacher.distanceToSqr(pupil) > 9) teacher.getNavigation().moveTo(pupil,1.2);
+        }
+        return !teachers.isEmpty();
     }
 
     private static Optional<Offer> offer(ServerPlayer player, TownspersonEntity e) {

@@ -224,13 +224,7 @@ public final class OddJobsWaveEightPerks {
         // Pest Control: Smoke Out (campfire drives out vermin) & Squeaky Clean (cleared house)
         if (p.isSecondaryUseActive() && (state.is(Blocks.CAMPFIRE) || state.is(Blocks.SOUL_CAMPFIRE))) {
             if (ExileSkills.has(p, SMOKE_OUT) && state.getValue(net.minecraft.world.level.block.CampfireBlock.LIT)) {
-                for (Silverfish pest : level.getEntitiesOfClass(Silverfish.class, p.getBoundingBox().inflate(12.0), LivingEntity::isAlive)) {
-                    var away = pest.position().subtract(pos.getCenter()).multiply(1, 0, 1).normalize();
-                    var out = pest.position().add(away.scale(10));
-                    pest.setTarget(null);
-                    pest.getNavigation().moveTo(out.x, out.y, out.z, 1.5);
-                    pest.setDeltaMovement(away.scale(.32).add(0, .12, 0));
-                }
+                if (!PestTrails.smoke(level,pos)) return;
                 Cue.done(level, pos);
                 ExileXp.awardFirst(p, Skill.named("pest_control"), 4.0, "smoke_out:" + pos.asLong());
             }

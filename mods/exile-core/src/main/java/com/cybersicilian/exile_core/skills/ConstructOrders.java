@@ -97,6 +97,12 @@ final class ConstructOrders {
         if (!(e.getEntity() instanceof Mob m) || m.level().isClientSide() || m.tickCount % 10 != 0)
             return;
         var d = m.getPersistentData();
+        if (active(m,"salvage") && m.getTarget() == null && m.level() instanceof net.minecraft.server.level.ServerLevel level) {
+            var owner = Servants.ownerOf(m);
+            if (owner == null && m instanceof OwnableEntity o) owner = o.getOwnerUUID();
+            if (owner != null && level.getPlayerByUUID(owner) instanceof ServerPlayer p
+                    && FieldOrders.mine(m,p) && has(p,ArmsPerks.SALVAGE)) perform(p,m,"salvage");
+        }
         if (d.contains(MEMBER)) {
             if (m.getVehicle() instanceof Mob host && host.isAlive() && active(host, LEADER)) {
                 m.setInvisible(true);
@@ -143,16 +149,19 @@ final class ConstructOrders {
                     }
                 }
             }
-            case "carrier" -> {
+            case "carrier", "salvage" -> {
                 if (unit.getTarget() != null)
                     return;
-                for (var i : near(unit, ItemEntity.class, 8)) {
+                for (var i : near(unit, ItemEntity.class, role.equals("salvage") ? 32 : 8)) {
+                    if (role.equals("salvage") && (!i.getPersistentData().hasUUID("exile_salvage")
+                            || !i.getPersistentData().getUUID("exile_salvage").equals(unit.getUUID()))) continue;
                     if (i.hasPickUpDelay() || i.getOwner() != null && i.getOwner() != p || !unit.hasLineOfSight(i)
                             || !allowed(p, i.blockPosition()))
                         continue;
                     if (unit.distanceToSqr(i) > 4)
                         unit.getNavigation().moveTo(i, 1.2);
                     else {
+                        i.getPersistentData().remove("exile_salvage");
                         i.teleportTo(p.getX(), p.getY(), p.getZ());
                         i.playerTouch(p);
                     }

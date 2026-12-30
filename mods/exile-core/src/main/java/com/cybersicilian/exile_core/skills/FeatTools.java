@@ -25,14 +25,15 @@ import com.cybersicilian.exile_core.stamina.Stamina;
 import static com.cybersicilian.exile_core.skills.FeatKit.*;
 import net.minecraft.world.entity.decoration.LeashFenceKnotEntity;
 import net.minecraft.tags.DamageTypeTags;
-import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.enchantment.Enchantments;
 import com.cybersicilian.exile_core.gear.BrokenGear;
 
 public final class FeatTools {
     static void init() {
-        NeoForge.EVENT_BUS.addListener(FeatTools::broken);
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.LeftClickBlock e) -> {
+            if (e.getEntity() instanceof ServerPlayer p && !previews.isEmpty()) clearPreview(p);
+        });
         NeoForge.EVENT_BUS.addListener(FeatTools::hurt);
         NeoForge.EVENT_BUS.addListener(FeatTools::made);
         NeoForge.EVENT_BUS.addListener((PlayerInteractEvent.EntityInteract e) -> {
@@ -42,9 +43,15 @@ public final class FeatTools {
         Stamina.freeSprints(p -> feat(p, "balanced_load") && balanced(p));
         ServerPerkTicks.add(e -> tick((ServerPlayer) e.getEntity()));
         act("flint_eye", "Read the fracture in stone.", c -> c.block && c.s.is(BlockTags.MINEABLE_WITH_PICKAXE), c -> {
-            point(c.p, c.b.relative(c.face));
+            clearPreview(c.p);
             float speed = c.s.getDestroyProgress(c.p, c.l, c.b);
-            return c.say(speed <= 0 ? "Unbreakable" : (int) Math.ceil(1 / speed) + " strokes · " + c.face.getName());
+            if (speed <= 0) return c.say("Unbreakable");
+            var blocks = new ArrayList<BlockPos>();
+            blocks.add(c.b);
+            blocks.addAll(MiningPerks.additionalCuts(c.p, c.b, c.s));
+            preview(c.p, blocks, 8);
+            previews.put(c.p, new Preview(blocks, c.p.tickCount + 40));
+            return c.say((int) Math.ceil(1 / speed) + " strokes · " + c.face.getName() + " · " + blocks.size() + " ×");
         });
         act("left_handed", "Use your off-hand item.", c -> !c.o.isEmpty() && !c.p.isUsingItem(), c -> offhand(c));
         act("juggler", "Juggle three small items in adjacent hotbar slots.", c -> hands(c.p), c -> {
@@ -164,15 +171,31 @@ public final class FeatTools {
             e.setAmount(Math.max(0, e.getAmount() - 4));
         if (e.getSource().is(DamageTypeTags.IS_FALL) && feat(p, "tumbler"))
             start(p, "safeFall", 3);
-        if (e.getSource().is(DamageTypes.SWEET_BERRY_BUSH) && feat(p, "splinter_proof"))
-            e.setCanceled(true);
+        if (e.getSource().is(net.minecraft.world.damagesource.DamageTypes.SWEET_BERRY_BUSH)
+                && feat(p,"splinter_proof")) e.setCanceled(true);
     }
     public static boolean protect(LivingEntity user, ItemStack item) {
         return user instanceof ServerPlayer p
                 && (feat(p, "tumbler") && (active(p, "safeFall") || p.fallDistance > 2)
                         || feat(p, "map_folder") && item.is(Items.FILLED_MAP) || marked(item, "soundClay")
-                        || feat(p, "egg_carrier") && is(item, ".*(egg|bottle|lantern).*")
-                        || feat(p, "splinter_proof") && is(item, ".*(wooden|bamboo|bone).*"));
+                        || feat(p, "egg_carrier") && is(item, ".*(egg|bottle|lantern).*"));
+    }
+
+    private static final List<java.util.function.Predicate<ItemStack>> SPLINTERING = new ArrayList<>();
+
+    public static void splinteringMaterials(java.util.function.Predicate<ItemStack> source) {
+        SPLINTERING.add(source);
+    }
+
+    /** Test material hooks only for players with Splinter Proof. */
+    public static int heldWear(LivingEntity user, ItemStack item, int wear) {
+        if (!(user instanceof ServerPlayer p) || wear <= 0 || !item.isDamageableItem()
+                || !feat(p, "splinter_proof")) return wear;
+        boolean wood = item.getItem() instanceof TieredItem tool && tool.getTier() == Tiers.WOOD;
+        if (!wood && SPLINTERING.stream().noneMatch(test -> test.test(item))
+                && !is(item, "(?:.*_)?(?:wood|wooden|bamboo|bone)(?:_.*)?")
+                && !item.is(Items.BOW) && !item.is(Items.FISHING_ROD)) return wear;
+        return 0;
     }
     static void made(PlayerEvent.ItemCraftedEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p))
@@ -190,23 +213,32 @@ public final class FeatTools {
                         1);
             else if (s.has(DataComponents.FOOD))
                 com.cybersicilian.exile_core.food.FoodStacks.stampCooked(s, p.serverLevel(), 2, 1);
-            else
+            else {
                 fx(p, MobEffects.LUCK, 1200);
+            }
         }
     }
-    static void broken(PlayerDestroyItemEvent e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || !feat(p, "tinker_s_luck")
-                || !e.getOriginal().has(DataComponents.TOOL))
-            return;
-        ItemStack head = e.getOriginal().copyWithCount(1);
-        head.setDamageValue(head.getMaxDamage() - 1);
-        BrokenGear.breakItem(head);
-        give(p, head);
+    private record Preview(List<BlockPos> blocks, int until) {}
+    private static final Map<ServerPlayer, Preview> previews = new WeakHashMap<>();
+
+    private static void preview(ServerPlayer p, List<BlockPos> blocks, int stage) {
+        for (int i = 0; i < blocks.size(); i++)
+            p.connection.send(new net.minecraft.network.protocol.game.ClientboundBlockDestructionPacket(
+                    Integer.MIN_VALUE + i, blocks.get(i), stage));
+    }
+
+    private static void clearPreview(ServerPlayer p) {
+        var old = previews.remove(p);
+        if (old != null) preview(p, old.blocks, -1);
     }
     private static boolean gemOre(net.minecraft.world.level.block.state.BlockState s) {
         return name(s).matches(".*(diamond|emerald|gem|quartz|ruby|sapphire|garnet|topaz).*ore");
     }
     static void tick(ServerPlayer p) {
+        if (!previews.isEmpty()) {
+            var old = previews.get(p);
+            if (old != null && p.tickCount >= old.until) clearPreview(p);
+        }
         if (p.tickCount % 20 == 0 && feat(p, "map_folder") && p.isHolding(Items.FILLED_MAP)
                 && p.isSprinting()) Stamina.restore(p, 2);
         if (feat(p, "juggler") && active(p, "juggler") && hands(p)) {

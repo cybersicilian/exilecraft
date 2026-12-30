@@ -46,10 +46,15 @@ public final class Sleep {
     /** Today on the overworld's clock, the one every player shares. */
     public static long today(ServerPlayer player) { return Rest.day(player.server.overworld().getDayTime()); }
 
+    private static final double TENT_SCORE = com.cybersicilian.exile.rules.RoomScore.shelter(9,1,10);
+
     private static void tick(ServerPlayer player) {
         PlayerData d = ExileXp.of(player);
         boolean changed = AlchemyEffects.level(player, VIGIL) > 0 ? d.restOn(today(player)) : d.refreshRest(today(player));
-        if (changed) Ledger.syncHud(player, false);
+        // A three-by-three shelter scores like one ordinary bed in a small room with one light.
+        boolean tent = com.cybersicilian.exile_core.skills.TailoringPerks.tentRoomBonus(player, player.serverLevel(),
+                player.getSleepingPos().orElse(player.blockPosition()));
+        if (d.shelter(tent ? TENT_SCORE : 0) || changed) Ledger.syncHud(player, false);
     }
 
     /** The night ended with everyone asleep (not a player leaving the bed early): rest them if the bed is home. */

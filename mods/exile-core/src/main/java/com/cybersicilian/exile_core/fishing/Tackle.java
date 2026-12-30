@@ -49,6 +49,8 @@ public final class Tackle {
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
             DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, ExileCore.MODID);
 
+    public static final DeferredItem<net.minecraft.world.item.BoneMealItem> FISH_MEAL =
+            ITEMS.registerItem("fish_meal", net.minecraft.world.item.BoneMealItem::new);
     public static final DeferredItem<Item> LURE = ITEMS.registerSimpleItem("lure", new Item.Properties().durability(LURE_WEAR));
     public static final List<DeferredItem<Item>> MADE_BAIT = BAITS.stream().map(ITEMS::registerSimpleItem).toList();
     /** The worn fishing pieces ({@link AnglerGear}), in its order. */
@@ -73,6 +75,7 @@ public final class Tackle {
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
                 e.accept(LURE);
+                e.accept(FISH_MEAL);
                 MADE_BAIT.forEach(e::accept);
                 e.accept(CLOUD_FLY);
                 GEAR.forEach(e::accept);

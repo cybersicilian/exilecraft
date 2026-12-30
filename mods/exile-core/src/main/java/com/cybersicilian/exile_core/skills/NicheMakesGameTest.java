@@ -114,7 +114,8 @@ public final class NicheMakesGameTest {
         piglin.setNoAi(true);
         gains(helper, "nm_barter", skill("bartering"), 1, p -> {
             p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.GOLD_INGOT));
-            NeoForge.EVENT_BUS.post(new PlayerInteractEvent.EntityInteract(p, InteractionHand.MAIN_HAND, piglin));
+            p.interactOn(piglin, InteractionHand.MAIN_HAND);
+            helper.assertTrue(piglin.getOffhandItem().is(Items.GOLD_INGOT), "Piglin must accept the gold");
         });
     }
 

@@ -37,6 +37,14 @@ public final class Shop {
 
     private Shop() {}
 
+    public record Sample(int containerId, int offer) implements CustomPacketPayload {
+        public static final Type<Sample> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "shop_sample"));
+        public static final StreamCodec<FriendlyByteBuf, Sample> CODEC = StreamCodec.of(
+                (buf, s) -> { buf.writeVarInt(s.containerId); buf.writeVarInt(s.offer); },
+                buf -> new Sample(buf.readVarInt(), buf.readVarInt()));
+        @Override public Type<Sample> type() { return TYPE; }
+    }
+
     /** Client to server: make the trade at {@code offer} once, or as many times as it can (up to {@link #BATCH}). */
     public record Trade(int offer, boolean batch) implements CustomPacketPayload {
         public static final Type<Trade> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "shop_trade"));
@@ -64,6 +72,10 @@ public final class Shop {
 
     public static void init(IEventBus modBus) {
         modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1")
+                .playToServer(Sample.TYPE, Sample.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
+                    if (ctx.player() instanceof ServerPlayer p)
+                        com.cybersicilian.exile_core.skills.StallTrial.choose(p, msg.containerId, msg.offer);
+                }))
                 .playToServer(Trade.TYPE, Trade.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
                     if (ctx.player() instanceof ServerPlayer p) trade(p, msg.offer, msg.batch);
                 }))
@@ -83,10 +95,12 @@ public final class Shop {
         MerchantOffers offers = m.getOffers();
         if (index < 0 || index >= offers.size()) return 0;
         MerchantOffer offer = offers.get(index);
-        if (!CounterTrade.barter(player, m, offer)) {
+        long concession = CounterTrade.barter(player, m, offer);
+        if (concession < 0) {
             CounterTrade.after(player, m, 0);
             return 0;
         }
+        if (concession > 0) Purse.add(player, concession);
         m.setSelectionHint(index);
         Slot out = m.getSlot(RESULT);
         int made = 0;
@@ -108,9 +122,12 @@ public final class Shop {
             made++;
         }
         returnPayment(player, m);
+        if (made == 0 && concession > 0) Purse.pay(player, concession);
         if (made > 0) Artefacts.sweep(player);   // a bought Artefact is claimed as it lands
         if (made > 0) {
             player.playNotifySound(SoundEvents.CHAIN_STEP, SoundSource.PLAYERS, 0.6F, 1.5F + player.getRandom().nextFloat() * 0.3F);
+            if (!ShopPrice.buysFromPlayer(offer))
+                com.cybersicilian.exile_core.skills.FieldNews.ordered(player, m);
             sendUses(player, m);
         }
         m.broadcastChanges();

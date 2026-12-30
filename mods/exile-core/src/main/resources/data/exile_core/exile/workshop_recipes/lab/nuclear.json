@@ -29,7 +29,7 @@
     "calories": 10,
     "first_xp": 120,
     "smoke": 2,
-    "perks": { "chemistry.draught_hood": "half_smoke" },
+    "perks": { "chemistry.draught_hood": "half_smoke", "chemistry.double_distil": "one_more" },
     "xp": 10
   },
   "exile_core:lab/uranium_hexafluoride": {
@@ -66,6 +66,7 @@
     "calories": 15,
     "first_xp": 150,
     "smoke": 1,
+    "perks": { "chemistry.double_distil": "one_more", "chemistry.draught_hood": "half_smoke" },
     "xp": 12
   },
   "exile_core:lab/weapons_grade_uranium": {
@@ -85,6 +86,7 @@
     "calories": 15,
     "first_xp": 200,
     "smoke": 1,
+    "perks": { "chemistry.double_distil": "one_more", "chemistry.draught_hood": "half_smoke" },
     "xp": 14
   }
 }

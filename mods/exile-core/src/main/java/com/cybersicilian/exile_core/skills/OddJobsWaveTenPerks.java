@@ -25,13 +25,10 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.animal.SnowGolem;
-import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.npc.AbstractVillager;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.Snowball;
 import net.minecraft.world.entity.vehicle.Boat;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -41,8 +38,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
-import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
@@ -122,8 +117,8 @@ public final class OddJobsWaveTenPerks {
         NeoForge.EVENT_BUS.addListener(OddJobsWaveTenPerks::onBlockUse);
         NeoForge.EVENT_BUS.addListener(OddJobsWaveTenPerks::onEntityUse);
         NeoForge.EVENT_BUS.addListener(OddJobsWaveTenPerks::onItemUse);
-        NeoForge.EVENT_BUS.addListener(OddJobsWaveTenPerks::onDamagePost);
-        NeoForge.EVENT_BUS.addListener(OddJobsWaveTenPerks::onProjectileImpact);
+        NeoForge.EVENT_BUS.addListener(IceMoves::strikeBlock);
+        SnowballFights.init();
         NeoForge.EVENT_BUS.addListener(OddJobsWaveTenPerks::onTick);
     }
 
@@ -270,37 +265,11 @@ public final class OddJobsWaveTenPerks {
         Entity target = event.getTarget();
         ItemStack held = p.getMainHandItem();
 
-        // Teaching: Patience, Pop Quiz, Hands-On, Field Trip, Legacy on fellow players
-        if (p.isSecondaryUseActive() && target instanceof ServerPlayer friend) {
-            boolean taught = false;
-            if (ExileSkills.has(p, PATIENCE)) {
-                friend.addEffect(new MobEffectInstance(MobEffects.LUCK, 400, 0));
-                ExileXp.awardFirst(p, Skill.named("teaching"), 4.0, "patience");
-                taught = true;
-            }
-            if (ExileSkills.has(p, POP_QUIZ)) {
-                ExileXp.awardFirst(p, Skill.named("teaching"), 4.0, "pop_quiz:" + (level.getDayTime() / 24000L));
-                taught = true;
-            }
-            if (ExileSkills.has(p, HANDS_ON)) {
-                friend.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 300, 1));
-                ExileXp.awardFirst(p, Skill.named("teaching"), 5.0, "hands_on");
-                taught = true;
-            }
-            if (ExileSkills.has(p, FIELD_TRIP)) {
-                friend.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 400, 0));
-                ExileXp.awardFirst(p, Skill.named("teaching"), 6.0, "field_trip");
-                taught = true;
-            }
-            if (ExileSkills.has(p, LEGACY)) {
-                friend.addEffect(new MobEffectInstance(MobEffects.HERO_OF_THE_VILLAGE, 600, 0));
-                ExileXp.awardFirst(p, Skill.named("teaching"), 8.0, "legacy");
-                taught = true;
-            }
-            if (taught) {
-                Cue.done(level, friend.blockPosition());
-                return;
-            }
+        if (p.isSecondaryUseActive() && target instanceof ServerPlayer friend && Teaching.pair(p,friend,held)) {
+            event.setCanceled(true);
+            event.setCancellationResult(InteractionResult.SUCCESS);
+            Cue.done(level,friend.blockPosition());
+            return;
         }
 
         // Tax Evasion: Cash Only, Charitable Foundation, Cooked Books on villagers/merchants
@@ -323,15 +292,7 @@ public final class OddJobsWaveTenPerks {
 
         // Snowball Fights: Truce (crouch-use snowball drops every flying snowball harmless)
         if (p.isSecondaryUseActive() && held.is(Items.SNOWBALL) && ExileSkills.has(p, TRUCE)) {
-            int dropped = 0;
-            for (Snowball sb : level.getEntitiesOfClass(Snowball.class, p.getBoundingBox().inflate(24.0))) {
-                sb.discard();
-                dropped++;
-            }
-            if (dropped >= 0) {
-                Cue.done(level, p.blockPosition());
-                ExileXp.awardFirst(p, Skill.named("snowball_fights"), 6.0, "truce");
-            }
+            SnowballFights.truce(p, event);
             return;
         }
 
@@ -359,61 +320,13 @@ public final class OddJobsWaveTenPerks {
             return;
         }
 
-        // Skating: Slapshot (kick nearby item far on ice) & Figure Eight (freeze nearby foes on ice)
-        if (p.isSecondaryUseActive() && isIceOrSnow(level.getBlockState(p.blockPosition().below()))) {
-            if (ExileSkills.has(p, SLAPSHOT)) {
-                Vec3 dir = p.getLookAngle().multiply(1.4, 0.1, 1.4);
-                for (ItemEntity item : level.getEntitiesOfClass(ItemEntity.class, p.getBoundingBox().inflate(3.0))) {
-                    item.setDeltaMovement(dir.x, 0.15, dir.z);
-                }
-                ExileXp.awardFirst(p, Skill.named("skating"), 4.0, "slapshot");
-            }
-            if (ExileSkills.has(p, FIGURE_EIGHT)) {
-                for (LivingEntity foe : level.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(6.0),
-                        e -> e instanceof Enemy && e.isAlive())) {
-                    foe.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 5));
-                    foe.setTicksFrozen(140);
-                }
-                level.sendParticles(ParticleTypes.SNOWFLAKE, p.getX(), p.getY() + 0.5, p.getZ(), 18, 2.0, 0.3, 2.0, 0.02);
-                Cue.done(level, p.blockPosition());
-                ExileXp.awardFirst(p, Skill.named("skating"), 7.0, "figure_eight");
-            }
-        }
-    }
-
-    private static void onDamagePost(LivingDamageEvent.Post event) {
-        if (!(event.getSource().getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
-        ServerLevel level = p.serverLevel();
-        // Skating: Blade Kick — melee strike while on ice throws freezing ice shards
-        if (isIceOrSnow(level.getBlockState(p.blockPosition().below())) && ExileSkills.has(p, BLADE_KICK)) {
-            LivingEntity victim = event.getEntity();
-            victim.setTicksFrozen(100);
-            victim.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1));
-            level.sendParticles(ParticleTypes.SNOWFLAKE, victim.getX(), victim.getY() + 1.0, victim.getZ(), 10, 0.3, 0.3, 0.3, 0.05);
-            ExileXp.awardFirst(p, Skill.named("skating"), 5.0, "blade_kick");
-        }
-    }
-
-    private static void onProjectileImpact(ProjectileImpactEvent event) {
-        if (!(event.getProjectile() instanceof Snowball sb)) return;
-        if (!(sb.getOwner() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
-        if (!(sb.level() instanceof ServerLevel level)) return;
-        // Snowball Fights: Avalanche — snowball hitting snow slows and pushes foes below
-        BlockPos hitPos = BlockPos.containing(event.getRayTraceResult().getLocation());
-        if (ExileSkills.has(p, AVALANCHE) && isIceOrSnow(level.getBlockState(hitPos))) {
-            AABB below = new AABB(hitPos).inflate(4.0, 3.0, 4.0);
-            for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, below, m -> m != p && m.isAlive())) {
-                e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 2));
-                e.setTicksFrozen(100);
-            }
-            level.sendParticles(ParticleTypes.SNOWFLAKE, hitPos.getX() + 0.5, hitPos.getY() + 0.8, hitPos.getZ() + 0.5, 24, 1.5, 0.8, 1.5, 0.04);
-            ExileXp.awardFirst(p, Skill.named("snowball_fights"), 5.0, "avalanche");
-        }
     }
 
     private static void onTick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
         ServerLevel level = p.serverLevel();
+
+        IceMoves.tick(p);
 
         // Skating: Sled — boat on snow glides fast
         if (p.isPassenger() && p.getVehicle() instanceof Boat boat && ExileSkills.has(p, SLED)) {
@@ -427,17 +340,6 @@ public final class OddJobsWaveTenPerks {
         }
 
         if (p.tickCount % 40 != 0) return;
-
-        // Snowball Fights: Snowman Decoy — snow golems near you draw hostile aggro
-        if (ExileSkills.has(p, SNOWMAN_DECOY)) {
-            List<SnowGolem> decoys = level.getEntitiesOfClass(SnowGolem.class, p.getBoundingBox().inflate(16.0), LivingEntity::isAlive);
-            if (!decoys.isEmpty()) {
-                SnowGolem decoy = decoys.get(0);
-                for (Monster m : level.getEntitiesOfClass(Monster.class, decoy.getBoundingBox().inflate(12.0), LivingEntity::isAlive)) {
-                    if (m.getTarget() == p) m.setTarget(decoy);
-                }
-            }
-        }
 
         // Watchkeeping: Night Shift (rest at dawn), Tracks at Dawn, Never Surprised (highlight approaching hostiles)
         if (ExileSkills.has(p, NEVER_SURPRISED)) {

@@ -51,6 +51,7 @@ public final class LookAtMask {
 
         @Override
         public void appendTooltip(ITooltip tooltip, BlockAccessor accessor, IPluginConfig config) {
+            ObservationJade.Glance.BLOCK.show(tooltip, accessor);
             mask(tooltip, accessor, LookAtJade.Reads.BLOCK.decodeFromData(accessor));
             // The player's chosen output is always readable. Keep its name off the cells they aim at.
             if (accessor.getBlockEntity() instanceof WorkPreview work) {
@@ -78,6 +79,7 @@ public final class LookAtMask {
 
         @Override
         public void appendTooltip(ITooltip tooltip, EntityAccessor accessor, IPluginConfig config) {
+            ObservationJade.Glance.ENTITY.show(tooltip, accessor);
             mask(tooltip, accessor, LookAtJade.Reads.ENTITY.decodeFromData(accessor));
         }
 

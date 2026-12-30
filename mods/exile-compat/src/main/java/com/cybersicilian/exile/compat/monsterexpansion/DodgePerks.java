@@ -30,7 +30,7 @@ import net.saksolm.monsterexpansion.api.PlayerRollEvent;
  *   <li><b>Dodging's Dance Partner</b>: roll through a foe's swing and you come up behind it.</li>
  *   <li><b>Dodging's Taunt</b>: a foe whose blows your rolls evade twice within five seconds staggers itself (slowed
  *       and weakened for two seconds).</li>
- *   <li><b>Resilience's Roll With It</b>: for five seconds after a hit lands on you, your next roll costs nothing.</li>
+ *   <li><b>Resilience's Roll With It</b>: after a hit lands on you, your next roll costs nothing.</li>
  *   <li><b>Agility's Combat Roll</b>: a roll begun with a foe that's after you within 3 blocks is untouchable twice as
  *       long.</li>
  *   <li><b>Agility's Flip</b>: a roll that evades a blow leaves you untouchable for half a second more as you come up.</li>
@@ -51,32 +51,35 @@ public final class DodgePerks {
     static final float WALL_HARM = 4F, SHOT_HARM = 4F;
     static final double CLOSE = 3;
     static final int FLIP_TICKS = 10;
-    static final long TAUNT_WINDOW = 100, ROLL_WINDOW = 100;
+    static final long TAUNT_WINDOW = 100;
     static final int STAGGER = 40;
     static final double BEHIND = 1.5;
-    private static final String MISSES = "exile_taunt_misses", MISSED_AT = "exile_taunt_at", HIT_AT = "exile_roll_hit_at", FLIP_UNTIL = "exile_flip_until";
+    private static final String MISSES = "exile_taunt_misses", MISSED_AT = "exile_taunt_at", HIT_AT = com.cybersicilian.exile_core.skills.ResiliencePerks.FREE_ROLL, FLIP_UNTIL = "exile_flip_until";
 
     private DodgePerks() {}
 
     public static void install() {
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, DodgePerks::checkCasting);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOW, DodgePerks::start);
         NeoForge.EVENT_BUS.addListener(DodgePerks::evaded);
-        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, DodgePerks::hit);
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, DodgePerks::flipped);
     }
 
     /** Flip follows the roll’s damage exceptions and exclusive end tick. */
+    private static void checkCasting(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickItem e) {
+        if (!(e.getEntity() instanceof ServerPlayer p)) return;
+        var roll = p.getCapability(net.saksolm.monsterexpansion.capabilities.ModCapabilities.ROLL_DATA);
+        if (roll == null || !roll.isRolling()) return;
+        if (com.cybersicilian.exile_core.combat.ParryWindow.guard(e.getItemStack())) {
+            if (!ExileSkills.has(p, "sentinel.shield_up")) e.setCanceled(true);
+        } else if (com.cybersicilian.exile_core.spellcraft.deck.CastHandling.focus(e.getItemStack())
+                && !ExileSkills.has(p,"channeling.storm_within")) e.setCanceled(true);
+    }
+
     static void flipped(LivingIncomingDamageEvent e) {
         if (!e.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY) && e.getEntity() instanceof ServerPlayer p
                 && p.getPersistentData().contains(FLIP_UNTIL) && p.level().getGameTime() < p.getPersistentData().getLong(FLIP_UNTIL)) {
             e.setCanceled(true);
-        }
-    }
-
-    /** Roll With It: a hit that lands is remembered. */
-    static void hit(LivingIncomingDamageEvent e) {
-        if (!e.isCanceled() && e.getAmount() > 0 && e.getEntity() instanceof ServerPlayer p && NicheActs.real(p)) {
-            p.getPersistentData().putLong(HIT_AT, p.level().getGameTime());
         }
     }
 
@@ -86,10 +89,16 @@ public final class DodgePerks {
                 p.getBoundingBox().inflate(CLOSE), m -> m.getTarget() == p && m.isAlive()).isEmpty()) {
             e.setIframeTicks(e.iframeTicks() * 2);
         }
-        var data = p.getPersistentData();
-        if (!data.contains(HIT_AT) || p.level().getGameTime() - data.getLong(HIT_AT) > ROLL_WINDOW || !ExileSkills.has(p, ROLL_WITH_IT)) return;
-        data.remove(HIT_AT);
-        e.setExhaustion(0);
+    }
+
+    static boolean freeRoll(ServerPlayer p) {
+        return p.getPersistentData().contains(HIT_AT) && ExileSkills.has(p, ROLL_WITH_IT);
+    }
+
+    static boolean spendFreeRoll(ServerPlayer p) {
+        if (!freeRoll(p)) return false;
+        p.getPersistentData().remove(HIT_AT);
+        return true;
     }
 
     static void evaded(PlayerRollEvent.Evaded e) {
@@ -123,8 +132,7 @@ public final class DodgePerks {
             return;
         }
         data.remove(MISSES);
-        foe.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, STAGGER, 3), p);
-        foe.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, STAGGER, 1), p);
+        com.cybersicilian.exile_core.skills.CombatBalance.stagger(foe, STAGGER, 3, 2);
     }
 
     /** Bullet Time: everything near slows for two seconds, and shots in flight lose most of their speed. */

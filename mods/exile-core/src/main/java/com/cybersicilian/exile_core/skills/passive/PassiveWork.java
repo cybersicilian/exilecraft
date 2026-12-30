@@ -149,7 +149,7 @@ public final class PassiveWork {
         ServerPlayer p = (ServerPlayer) user;
         double skip = Math.min(Passives.MOST, Passives.own(p, Kind.WEAR,
                 pv -> pv.items() != null && pv.items().test(stack.getItemHolder()), Cue.Hit.NONE)
-                + com.cybersicilian.exile_core.skills.Overachiever.spareWear(p));   // Muscle Memory (#2421)
+                + com.cybersicilian.exile_core.skills.Overachiever.spareWear(p, stack));   // Muscle Memory (#2421)
         int kept = amount;
         if (skip > 0) for (int i = 0; i < amount; i++) if (p.getRandom().nextDouble() < skip) kept--;
         return com.cybersicilian.exile_core.skills.OddmentPerks.juryRig(p, stack, kept);   // Salvage's Jury Rig (#2421)

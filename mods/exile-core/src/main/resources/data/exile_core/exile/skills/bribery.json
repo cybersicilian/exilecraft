@@ -60,7 +60,7 @@
           "text": "a gem bead left on the counter gets you the day's news with your order",
           "level": 10,
           "needs": "a townsperson and one garnet bead",
-          "how": "Alt + Use · Pay for today’s news."
+          "how": "Alt + Use · After a purchase, tip the seller one garnet bead at the counter for today’s news."
         },
         {
           "id": "no_hard_feelings",
@@ -100,7 +100,7 @@
           "text": "a guard captain you own sends the patrols elsewhere when you ask",
           "level": 90,
           "needs": "a guard captain you own",
-          "how": "Ask a guard you've bribed this week to send the patrols elsewhere: the watch looks away for a day, once a day."
+          "how": "Ask the senior guard on your payroll to send patrols away. You can ask once a day."
         }
       ]
     }

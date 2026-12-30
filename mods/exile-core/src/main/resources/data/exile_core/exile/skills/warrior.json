@@ -62,8 +62,8 @@
           "name": "Riposte",
           "text": "a parry opens a free strike",
           "level": 15,
-          "needs": "a shield",
-          "how": "Block a blow with your shield, then strike within two seconds for double damage."
+          "needs": "a shield or a parrying staff",
+          "how": "Parry a blow, then swing within two seconds. That swing costs no stamina."
         },
         {
           "id": "bleed",
@@ -117,7 +117,7 @@
           "text": "a blunt blow to a helmeted foe dazes it, and its aim wanders for a moment",
           "level": 10,
           "needs": "a hammer, mace or club",
-          "how": "Hit a foe wearing a helmet with a blunt weapon to daze and blind it briefly."
+          "how": "Hit a helmeted foe with a blunt weapon to make their aim wander."
         },
         {
           "id": "heavy_hand",
@@ -133,7 +133,7 @@
           "text": "smash from ledges and walls, not only falls",
           "level": 25,
           "needs": "a hammer, mace or club",
-          "how": "Fall onto foes and strike as you land to smash the ground around you."
+          "how": "Land with a blunt weapon after leaving a ledge, kicking off a wall or falling at least three blocks."
         },
         {
           "id": "sunder",
@@ -194,8 +194,8 @@
           "name": "Mounted",
           "text": "fight from a mount or vehicle",
           "level": 25,
-          "needs": "a spear or other polearm, and a horse",
-          "how": "Ride at a foe and strike it with your polearm."
+          "needs": "a mount or vehicle",
+          "how": "Strike with a melee weapon from a moving mount or vehicle."
         },
         {
           "id": "pin",

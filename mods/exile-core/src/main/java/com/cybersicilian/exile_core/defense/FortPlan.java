@@ -135,10 +135,22 @@ public record FortPlan(MultiblockDefinition definition, Job job, int range, int 
     }
 
     Survey scan(ServerLevel level, BlockPos at, int turn) {
+        return scan(level, at, turn, null);
+    }
+
+    Survey scan(ServerLevel level, BlockPos at, int turn, FrameRepairs repairs) {
         var bounds = bounds().get(turn);
         if (!level.hasChunksAt(at.offset(bounds.minX(),0,bounds.minZ()),at.offset(bounds.maxX(),0,bounds.maxZ()))) return null;
         var seen = new IdentityHashMap<BlockState,BlockInfo>();
-        return inspect(turn, c -> seen.computeIfAbsent(level.getBlockState(at.offset(c.dx(),c.dy(),c.dz())),MultiblockService::info));
+        var keys = definition.pattern().keys();
+        return inspect(turn, c -> {
+            var state = level.getBlockState(at.offset(c.dx(), c.dy(), c.dz()));
+            var effective = repairs == null ? state : repairs.effective(c, state);
+            var info = seen.computeIfAbsent(effective, MultiblockService::info);
+            if (repairs != null && !state.isAir() && BlockMatcher.anyMatches(keys.get(c.key()), info))
+                repairs.observe(c, state.getBlock());
+            return info;
+        });
     }
 
     Survey inspect(int turn, java.util.function.Function<Cell,BlockInfo> read) {

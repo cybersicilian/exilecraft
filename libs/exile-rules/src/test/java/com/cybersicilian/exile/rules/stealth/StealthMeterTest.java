@@ -16,16 +16,18 @@ class StealthMeterTest {
     }
 
     @Test
-    void halfNoticedFillsSlowerAndSeenDrains() {
+    void exposureFillsMoreSlowlyButDoesNotRequireConcealment() {
         assertTrue(StealthMeter.step(0, 0.3, 99) < StealthMeter.step(0, 0, 99));
-        assertTrue(StealthMeter.step(1, 1, 99) < 1);
-        assertEquals(0, StealthMeter.step(0.1, 1, 99));
+        double exposed = StealthMeter.step(0, 1, 99);
+        assertTrue(exposed > 0 && exposed < StealthMeter.step(0, 0, 99));
+        assertEquals(1, StealthMeter.step(1, 1, 99));
     }
 
     @Test
-    void aHitEmptiesItAndHoldsItEmpty() {
-        assertEquals(0, StealthMeter.step(1, 0, 0));
-        assertEquals(0, StealthMeter.step(0, 0, StealthMeter.HIT_LOCKOUT - 1));
-        assertTrue(StealthMeter.step(0, 0, StealthMeter.HIT_LOCKOUT) > 0);
+    void recentHitStopsOnlyTheExposedPath() {
+        assertEquals(0, StealthMeter.step(1, 1, 0));
+        assertEquals(0, StealthMeter.step(0, Notice.SEEN, StealthMeter.HIT_LOCKOUT - 1));
+        assertTrue(StealthMeter.step(0, 1, StealthMeter.HIT_LOCKOUT) > 0);
+        assertTrue(StealthMeter.step(0, 0, 0) > 0);
     }
 }

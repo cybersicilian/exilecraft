@@ -49,12 +49,64 @@ public final class TreeWork {
     private static final MethodHandle IS_STRIPPED = ByName.method(BRANCH, "isStrippedBranch", false, boolean.class);
     private static final MethodHandle STRIP = ByName.method(BRANCH, "stripBranch", false, void.class, BlockState.class,
             LevelAccessor.class, BlockPos.class, int.class);
+    private static final MethodHandle ROOT = ByName.method(DT + "tree.TreeHelper", "findRootNode", true,
+            BlockPos.class, Level.class, BlockPos.class);
+
+    public static BlockPos root(Level level, BlockPos branch) {
+        try {
+            return ROOT == null ? null : (BlockPos) ROOT.invoke(level, branch);
+        } catch (Throwable ignored) {
+            return null;
+        }
+    }
+
     private static final MethodHandle SPECIES_AT = ByName.method(DT + "tree.TreeHelper", "getExactSpecies", true, SPECIES,
             Level.class, BlockPos.class);
     private static final MethodHandle FAMILY_OF = ByName.method(SPECIES, "getFamily", false, FAMILY);
     private static final MethodHandle SEED_SPECIES = ByName.method(DT + "item.Seed", "getSpecies", false, SPECIES);
     private static final MethodHandle SET_SPECIES = ByName.method(SOIL, "setSpecies", false, void.class, Level.class,
             BlockPos.class, SPECIES);
+
+    private static final MethodHandle PLANT = ByName.method(SPECIES, "plantSapling", false,
+            boolean.class, LevelAccessor.class, BlockPos.class, boolean.class);
+    private static final MethodHandle CAP = ByName.method(SPECIES, "getMaxBranchRadius", false, int.class);
+    private static final MethodHandle SAPLING = ByName.method(DT + "block.sapling.DynamicSaplingBlock",
+            "getSpecies", false, SPECIES);
+    private static final MethodHandle LOG = ByName.method(FAMILY, "getPrimitiveLog", false, java.util.Optional.class);
+
+    public static Block log(Block sapling) {
+        if (SAPLING == null || !SAPLING.type().parameterType(0).isInstance(sapling)) return null;
+        try {
+            var family = FAMILY_OF.invoke(SAPLING.invoke(sapling));
+            return (Block) ((java.util.Optional<?>) LOG.invoke(family)).orElse(null);
+        } catch (Throwable ignored) { return null; }
+    }
+
+    public static boolean plant(ServerLevel level, BlockPos at, ItemStack seed) {
+        Object species = seedSpecies(seed);
+        if (species == null || PLANT == null) return false;
+        try { return (boolean) PLANT.invoke(species, level, at, false); }
+        catch (Throwable ignored) { return false; }
+    }
+
+    /** Only families that support thick trunks may claim neighbouring shell cells. */
+    public static int limit(ServerLevel level, BlockPos base) {
+        Object species = speciesAt(level, base.below());
+        try { return species == null ? 0 : (int) CAP.invoke(species); }
+        catch (Throwable ignored) { return 0; }
+    }
+
+    public static boolean thicken(ServerLevel level, BlockPos base, int target) {
+        if (stopped(level, base.below())) return false;
+        int cap = Math.min(target, limit(level, base));
+        var block = level.getBlockState(base);
+        int from = radius(block);
+        if (from == 0 || from >= cap || radius(level.getBlockState(base.above())) == 0) return false;
+        try {
+            int actual = (int) SET_RADIUS.invoke(block.getBlock(), level, base, cap, Direction.DOWN);
+            return actual > from;
+        } catch (Throwable ignored) { return false; }
+    }
 
     private TreeWork() {}
 

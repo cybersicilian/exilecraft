@@ -34,22 +34,25 @@ public final class BruntPerks {
             RELAY = "sprinting.relay", RIDE_DOWN = "riding.ride_down";
     static final float LOW = 0.25F, TRAMPLE = 4F;
     static final double THROW_RANGE = 3, RELAY_RANGE = 2, SMALL = 1.2, GALLOP = 0.35;
-    static final int STAND_EVERY = 1200, RELAY_TICKS = 200, RELAY_EVERY = 100;
+    static final int RELAY_TICKS = 200, RELAY_EVERY = 100;
 
     private BruntPerks() {}
 
     public static void init() {
-        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, BruntPerks::onTaken);
         NeoForge.EVENT_BUS.addListener(BruntPerks::onHit);
         ServerPerkTicks.add(BruntPerks::onTick);
     }
 
-    /** Still Standing: read as the hit comes in, after armour and resistances have cut it. */
-    private static void onTaken(LivingIncomingDamageEvent e) {
-        if (e.isCanceled() || !(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
+    /** Still Standing: read after the hit lands, after armour and resistances have cut it. */
+    static boolean crossed(float previous, float current, float line) {
+        return previous >= line && current < line && current > 0;
+    }
+
+    static void taken(ServerPlayer p, net.minecraft.world.damagesource.DamageSource source, float previous, float current) {
         float line = p.getMaxHealth() * LOW;
-        if (p.getHealth() < line || p.getHealth() - e.getAmount() >= line || !ExileSkills.has(p, STILL_STANDING)
-                || !NicheActs.rationed(p, "still_standing", STAND_EVERY)) return;
+        if (!crossed(previous, current, line) || !ExileSkills.has(p, STILL_STANDING)
+                || !(source.getEntity() instanceof LivingEntity || HornPerks.fighting(p))
+                || !FightUses.spend(p, STILL_STANDING)) return;
         for (Mob m : p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(THROW_RANGE), m -> m instanceof Enemy && m.isAlive())) {
             m.knockback(1.5, p.getX() - m.getX(), p.getZ() - m.getZ());
         }

@@ -175,6 +175,7 @@ public final class Locks {
         if (player.isCreative() || player.isSpectator()) return false;
         if (!LockRules.shut(lock.nightly(), level.getDayTime())) return false;
         if (keyHolder(level, lock, player)) return false;
+        if (com.cybersicilian.exile_core.skills.FieldSociety.invited(player, pos, lock)) return false;
         return !hasPass(level, player, pos);
     }
 

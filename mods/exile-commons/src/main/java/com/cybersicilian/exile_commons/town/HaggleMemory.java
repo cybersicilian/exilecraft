@@ -17,8 +17,18 @@ public final class HaggleMemory {
     public long fixedUntil = -1;
     public int fixedAsk;
 
+    /** Customer accounts share the keeper and character identities of the trading history. */
+    public boolean helped;
+    public long invited = -1, roundDay = -1;
+    public int warmth, shares;
+    public long hundredths;
+
+    public boolean hasAccount() {
+        return helped || warmth != 0 || shares != 0 || hundredths != 0;
+    }
+
     /** Nothing left worth saving. */
     public boolean blank(long day) {
-        return spokeDay < day && counteredDay < day && sourBy == 0 && fixedUntil <= day;
+        return !hasAccount() && spokeDay < day && counteredDay < day && sourBy == 0 && fixedUntil <= day;
     }
 }

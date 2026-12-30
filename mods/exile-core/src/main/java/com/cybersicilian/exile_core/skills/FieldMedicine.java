@@ -71,7 +71,12 @@ public final class FieldMedicine {
             c.h.shrink(1); c.o.shrink(1); return true;
         });
         add("resilience.cold_compress", "snow or wet cloth", "Apply a cold compress.",
-                c -> c.hand("snow|snowball|wet_.*"), c -> { c.h.shrink(1); c.p.removeEffect(MobEffects.MOVEMENT_SLOWDOWN); return c.buff("compress",600); });
+                c -> c.hand("snow|snow_block|snowball|wet_.*(cloth|rag|bandage)")
+                        || c.p.isInWaterRainOrBubble() && c.hand(".*(cloth|rag|wool|bandage)"), c -> {
+            if (!ExileBody.cool(c.p)) return false;
+            if (c.hand("snow|snow_block|snowball")) c.h.shrink(1);
+            return true;
+        });
         add("rotproof.salt_the_wound", "salt", "Stop withering before it spreads.",
                 c -> c.hand("salt|.*_salt") && c.p.hasEffect(MobEffects.WITHER), c -> { c.h.shrink(1); return c.p.removeEffect(MobEffects.WITHER); });
         add("rotproof.bind_it", "cloth", "Bind your worst limb during withering.",
@@ -141,7 +146,7 @@ public final class FieldMedicine {
     private static void tick(ServerPlayer p) {
         if(p.tickCount%10!=0) return;
         if(!p.isShiftKeyDown() && state(p).getBoolean("sneeze")) { state(p).remove("sneeze"); NicheTicks.sneeze(p); }
-        if(active(p,"compress") || active(p,"bound")) p.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
+        if(active(p,"bound")) p.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
         if(has(p,"spellshock.hackles")) for(Projectile bolt:near(p,Projectile.class,12))
             if((bolt instanceof AbstractHurtingProjectile || bolt instanceof ThrownPotion)
                     && bolt.getDeltaMovement().dot(p.position().subtract(bolt.position()))>0

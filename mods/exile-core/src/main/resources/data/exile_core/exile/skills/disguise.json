@@ -83,7 +83,7 @@
           "text": "call the head's mobs to a spot you look at",
           "level": 25,
           "needs": "a mob head worn",
-          "how": "Look at a spot and call the head's mobs to it."
+          "how": "Alt + Use · Call matching mobs to the spot in view."
         },
         {
           "id": "turncoat",

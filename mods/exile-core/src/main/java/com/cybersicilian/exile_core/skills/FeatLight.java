@@ -79,7 +79,7 @@ final class FeatLight {
                             + (until % 1000 * 60 / 1000) + " min");
                 });
         act("shadow_puppet", "Cast a beast’s shadow on a wall. Name it on paper.",
-                c -> c.block && c.face.getAxis().isHorizontal(), c -> puppet(c));
+                c -> c.block && c.face.getAxis().isHorizontal(), ShadowPuppet::cast);
         act("lantern_jaw", "Hold a lantern in your teeth or take it back.",
                 c -> c.hand(".*lantern") || c.data.contains("jaw"), c -> {
                     if (c.data.contains("jaw")) {
@@ -177,28 +177,6 @@ final class FeatLight {
                 return;
             }
     }
-    static boolean puppet(PerkAction c) {
-        String animal = c.h.has(DataComponents.CUSTOM_NAME) ? label(c.h) : "wolf";
-        var key = net.minecraft.resources.ResourceLocation.tryParse(animal.toLowerCase(Locale.ROOT).replace(' ', '_'));
-        if (key == null)
-            return false;
-        var type = BuiltInRegistries.ENTITY_TYPE.getOptional(key);
-        if (type.isEmpty() || type.get().getCategory() != MobCategory.CREATURE)
-            return false;
-        Vec3 center = c.b.getCenter().add(Vec3.atLowerCornerOf(c.face.getNormal()).scale(.6));
-        double width = type.get().getWidth(), height = type.get().getHeight();
-        for (int i = 0; i < 80; i++) {
-            double x = (c.p.getRandom().nextDouble() - .5) * width, y = c.p.getRandom().nextDouble() * height;
-            if (y < height * .4 && Math.abs(x) < width * .3 || y > height * .7 && x < width * .2)
-                continue;
-            c.l.sendParticles(ParticleTypes.SQUID_INK, center.x + (c.face.getStepZ() * x), center.y + y,
-                    center.z + (c.face.getStepX() * x), 1, 0, 0, 0, 0);
-        }
-        for (Animal a : near(c.p, Animal.class, 16))
-            if (a.getType() == type.get() && wild(a) && !a.isLeashed())
-                a.getNavigation().moveTo(center.x, center.y, center.z, 1.2);
-        return c.say(animal);
-    }
     static void glow(ServerPlayer p, BlockPos b) {
         var l = p.serverLevel();
         if (!l.isEmptyBlock(b) || !allowed(p, b))
@@ -215,8 +193,67 @@ final class FeatLight {
         map.sites.put(b.asLong(), t);
         map.setDirty();
     }
+    private record Light(ServerLevel level, Vec3 from, BlockPos lit) {}
+    private static final Map<ServerPlayer, Light> lights = new WeakHashMap<>();
+
+    private static boolean wick(ItemStack stack) {
+        return stack.getItem() instanceof BlockItem item
+                && (item.getBlock() instanceof TorchBlock || item.getBlock() instanceof CandleBlock);
+    }
+
+    /** Follow the actual path, even for a client-driven player whose server velocity has no horizontal component. */
+    private static void carried(ServerPlayer p) {
+        Light old = lights.get(p);
+        var level = p.serverLevel();
+        boolean holding = p.isHolding(FeatLight::wick) && feat(p, "candle_saver") && !FeatKit.wetGear(p);
+        if (old == null && !holding) return;
+        var point = BlockPos.containing(p.getEyePosition());
+        Vec3 step = old == null || old.level != level ? Vec3.ZERO : p.position().subtract(old.from);
+        boolean forward = holding && step.lengthSqr() > 1e-6 && step.lengthSqr() < 64
+                && step.normalize().dot(p.getLookAngle()) > 0;
+        BlockPos lit = null;
+        if (old != null && old.lit != null && old.level.hasChunkAt(old.lit)) {
+            var marks = FieldMarks.get(old.level);
+            var t = marks.sites.get(old.lit.asLong());
+            if (t != null && "glimmer".equals(t.getString("kind")) && p.getStringUUID().equals(t.getString("wick"))) {
+                if (forward && point.equals(old.lit) && old.level.getBlockState(point).is(Blocks.LIGHT)) {
+                    if (p.tickCount % 10 == 0) t.putLong("end", level.getGameTime() + 30);
+                    lit = point;
+                } else {
+                    marks.sites.remove(old.lit.asLong());
+                    marks.setDirty();
+                    var state = old.level.getBlockState(old.lit);
+                    if (state.is(Blocks.LIGHT) && state.getValue(LightBlock.LEVEL) == 12)
+                        old.level.setBlockAndUpdate(old.lit, state.getFluidState().createLegacyBlock());
+                }
+            }
+        }
+        if (!holding) {
+            lights.remove(p);
+            return;
+        }
+        if (forward && lit == null && (level.isEmptyBlock(point) || level.getBlockState(point).is(Blocks.WATER)
+                && level.getFluidState(point).isSource()) && allowed(p, point)) {
+            var map = FieldMarks.get(level);
+            if (map.sites.size() < 4096 && !map.sites.containsKey(point.asLong())
+                    && level.setBlockAndUpdate(point, Blocks.LIGHT.defaultBlockState().setValue(LightBlock.LEVEL, 12)
+                            .setValue(LightBlock.WATERLOGGED, level.getBlockState(point).is(Blocks.WATER)))) {
+                var t = new CompoundTag();
+                t.putLong("pos", point.asLong());
+                t.putString("kind", "glimmer");
+                t.putString("wick", p.getStringUUID());
+                t.putLong("end", level.getGameTime() + 30);
+                map.sites.put(point.asLong(), t);
+                map.setDirty();
+                lit = point;
+            }
+        }
+        lights.put(p, new Light(level, p.position(), lit));
+    }
+
     static void tick(ServerPlayer p) {
         FeatSky.glare(p);
+        if (!lights.isEmpty() || p.isHolding(FeatLight::wick)) carried(p);
         if (p.tickCount % 10 != 0)
             return;
         var d = state(p);
@@ -226,12 +263,11 @@ final class FeatLight {
                 && ready(p, "skyFall", 100))
             for (ItemEntity drop : near(p, ItemEntity.class, 32))
                 if (is(drop.getItem(), ".*(star|meteor|comet|astral).*")) glance(p, drop);
-        if (feat(p, "star_born")) FeatSky.birth(p);
+        if (!d.contains("starY") && com.cybersicilian.exile_core.sky.LocalSky.drawsOverworldSky(l)
+                && com.cybersicilian.exile_core.character.Characters.created(p)) FeatSky.birth(p);
         boolean flies = feat(p, "firefly") && night(p);
         if (flies) CampWildlife.swarm(p);
-        if (feat(p, "lantern_jaw") && d.contains("jaw")
-                || feat(p, "candle_saver") && p.isHolding(i -> is(i, ".*(candle|torch)"))
-                        && p.getLookAngle().dot(p.getDeltaMovement()) > 0)
+        if (feat(p, "lantern_jaw") && d.contains("jaw"))
             glow(p, b.above());
         if (active(p, "glow"))
             glow(p, look(p, 4).above());

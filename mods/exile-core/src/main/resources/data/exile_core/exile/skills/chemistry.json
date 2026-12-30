@@ -112,8 +112,8 @@
           "name": "Skim the Dross",
           "text": "draw a rod across a melt to take its slag off the top before you pour",
           "level": 5,
-          "needs": "a rod",
-          "how": "Alt + Use · Skim a working hearth for slag."
+          "needs": "a rod and a hot crucible",
+          "how": "Alt + Use · Skim the slag before pouring."
         },
         {
           "id": "seed_crystal",
@@ -136,8 +136,8 @@
           "name": "Banked Fire",
           "text": "bank a retort's fire with ash and it holds its heat long enough to finish the batch after the fuel is gone",
           "level": 25,
-          "needs": "ash or charcoal",
-          "how": "Alt + Use · Bank a running retort to finish the batch."
+          "needs": "ash",
+          "how": "Alt + Use · Bank a hot retort to finish its batch after the fire goes out."
         },
         {
           "id": "double_distil",
@@ -175,7 +175,7 @@
           "text": "soak cord in saltpetre for a match that smoulders in your hand and lights fuses, fires and guns without flint",
           "level": 5,
           "needs": "string and off-hand saltpetre",
-          "how": "Alt + Use · Make a slow match. Use the match to light a fire."
+          "how": "Alt + Use · Light a fire or TNT with the cord. Hold it off hand to ignite a flintlock."
         },
         {
           "id": "coloured_flame",
@@ -207,7 +207,7 @@
           "text": "black powder you mix comes out one grade better",
           "level": 40,
           "needs": "black powder",
-          "how": "Mix black powder; it comes out one grade better."
+          "how": "Grind black powder to gain ten grade points, up to 100."
         },
         {
           "id": "sand_bucket",
@@ -223,7 +223,7 @@
           "text": "a pinch of powder in the flame tells its grade",
           "level": 90,
           "needs": "a pinch of powder and a flame",
-          "how": "Burn a pinch of powder in a flame to read its grade."
+          "how": "Burn one pinch at a flame to see its grade. Crouch to use a lit hearth."
         }
       ]
     }

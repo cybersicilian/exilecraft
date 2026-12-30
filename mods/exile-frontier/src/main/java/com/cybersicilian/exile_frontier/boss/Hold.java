@@ -55,7 +55,7 @@ public final class Hold {
 
     /** Takes {@code player}: false while it already holds someone, or for a player it can't hold. */
     public boolean seize(Player player) {
-        if (held != null || !player.isAlive() || player.isSpectator() || player.isCreative()) return false;
+        if (held != null || com.cybersicilian.exile_core.skills.SentinelGuard.anchored(player) || !player.isAlive() || player.isSpectator() || player.isCreative()) return false;
         held = player.getUUID();
         ticks = 0;
         taken = 0.0F;

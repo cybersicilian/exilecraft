@@ -188,7 +188,7 @@ public final class NicheSkillsGameTest {
             ExileXp.of(p).progress().restorePerk(Bravery.FIRST_IN);
             ExileXp.of(p).progress().restorePerk(Bravery.DONT_LOOK_AWAY);
             z.hurt(p.damageSources().playerAttack(p), 2);
-            boolean staggered = z.hasEffect(MobEffects.MOVEMENT_SLOWDOWN) && z.getTarget() == p;
+            boolean staggered = CombatBalance.staggered(z) && z.getTarget() == p;
             float hurt = z.getHealth();
             z.heal(1);
             boolean held = z.getHealth() == hurt;

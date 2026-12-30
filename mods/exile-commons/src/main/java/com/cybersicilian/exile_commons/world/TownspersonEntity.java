@@ -483,6 +483,13 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
 
     @Override public boolean hurt(DamageSource source, float amount) {
         boolean hurt = super.hurt(source, amount);
+        if (hurt && source.getEntity() instanceof TownspersonEntity attacker && attacker != this
+                && level() instanceof ServerLevel server) {
+            person(server).ifPresent(victim -> {
+                victim.feel(attacker.getUUID(), Relationship.Event.HARMED);
+                SettlementData.get(server.getServer()).setDirty();
+            });
+        }
         if (hurt && source.getEntity() instanceof Player player && level() instanceof ServerLevel server) {
             person(server).ifPresent(person -> {
                 person.feel(Characters.id(player), Relationship.Event.HARMED);
@@ -568,6 +575,8 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
         }
         if (level() instanceof ServerLevel server) watch.tick(server);
         if (tickCount % 200 == 37 && level() instanceof ServerLevel server) followLedger(server);
+        if (!bound && !isSleeping() && !isMigrating() && customer == null && tickCount % 200 == getId() % 200
+                && level() instanceof ServerLevel server) ResidentAccounts.invite(server, this);
     }
 
     /**

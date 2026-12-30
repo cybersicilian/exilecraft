@@ -55,6 +55,7 @@ final class ErrandRewards {
         // Claim after the goods are accepted, before any reward callback can repeat the hand-in.
         book.done(who, e);
         Townsperson p = person.get();
+        TownHaggle.memory(p, who, town.get().settlement.day).helped = true;
         long pay = Math.min(e.pay(), p.purse);   // never money from nowhere: only what they hold now
         p.purse -= pay;
         if (pay > 0) Purse.add(player, pay);

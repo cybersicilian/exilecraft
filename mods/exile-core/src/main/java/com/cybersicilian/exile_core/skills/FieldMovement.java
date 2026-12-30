@@ -132,6 +132,7 @@ final class FieldMovement {
 
     private static void jump(LivingEvent.LivingJumpEvent e) {
         if(!(e.getEntity() instanceof ServerPlayer p)) return;
+        IceMoves.kick(p);
         if(has(p,"jumping.tuck_jump") && p.isShiftKeyDown()) push(p,p.getDeltaMovement().add(0,.13,0));
         if(p.getServer().getPlayerCount()>1)start(p,"boostJump",12);
     }

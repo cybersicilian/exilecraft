@@ -158,8 +158,7 @@ public final class FoodEvents {
 
     /** Baseline only. Work spends its own costs on top of this. */
     public static double burnPerSecond(ServerPlayer player, boolean exerting) {
-        return PaceTable.current().burn(REST_PER_SECOND * (exerting ? EXERTION : 1.0))
-                * com.cybersicilian.exile_core.skills.Overachiever.appetite(player);
+        return PaceTable.current().burn(REST_PER_SECOND * (exerting ? EXERTION : 1.0));
     }
 
     @SubscribeEvent

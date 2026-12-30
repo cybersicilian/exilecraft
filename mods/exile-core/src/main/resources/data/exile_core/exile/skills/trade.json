@@ -71,7 +71,7 @@
           "text": "offer several goods together as one lot, for one price and one haggle",
           "level": 10,
           "needs": "market goods in both hands",
-          "how": "Alt + Use · Sell both stacks as one lot."
+          "how": "Alt + Use · Negotiate one price for both stacks together."
         },
         {
           "id": "sharp_eye",
@@ -87,7 +87,7 @@
           "text": "trade goods for goods without beads",
           "level": 25,
           "needs": "goods",
-          "how": "Trade goods for goods without beads."
+          "how": "Put goods on the counter and buy with their value. An all-goods offer can cover up to 15% more."
         },
         {
           "id": "hard_bargain",
@@ -95,7 +95,7 @@
           "text": "a second haggle per deal",
           "level": 40,
           "needs": "",
-          "how": "Haggle a second time in the same deal."
+          "how": "Right-click a settled offer to haggle once more. Scroll with Ctrl to change your ask."
         },
         {
           "id": "fence",
@@ -133,7 +133,7 @@
           "text": "buy a drink for a whole tavern, and everyone in it warms to you for the day",
           "level": 10,
           "needs": "a tavern",
-          "how": "Alt + Use · Buy drinks for everyone nearby."
+          "how": "Alt + Use · Buy a round for the room. Guests warm to you until dawn."
         },
         {
           "id": "warm_greeting",
@@ -165,7 +165,7 @@
           "text": "settle disputes between townsfolk for standing",
           "level": 65,
           "needs": "",
-          "how": "Settle a dispute between townsfolk for standing."
+          "how": "Crouch and touch one of two feuding townsfolk with an empty hand while both are together."
         },
         {
           "id": "beloved",
@@ -187,7 +187,7 @@
           "text": "lay your goods out on a table and townsfolk buy from it while you stand by",
           "level": 5,
           "needs": "a table and market goods",
-          "how": "Alt + Use · Sell from this stack while you stay beside the table."
+          "how": "Alt + Use · Lay out your stack. Stay by the table to sell to passersby."
         },
         {
           "id": "tally_stick",
@@ -195,7 +195,7 @@
           "text": "split a tally stick with a merchant to buy now and pay when you next come",
           "level": 10,
           "needs": "a stick and a merchant",
-          "how": "Alt + Use · Buy the first available bead offer on credit."
+          "how": "Alt + Use · Split the stick for goods on credit. Pay on your next visit."
         },
         {
           "id": "ledger_keeping",
@@ -211,15 +211,15 @@
           "text": "send a pack carrier on a route between your towns",
           "level": 25,
           "needs": "a pack carrier",
-          "how": "Send a pack carrier on a route between your towns."
+          "how": "In your town, crouch and use a lead or chest on your own untethered pack animal with a chest. It walks toward another of your towns while the route is loaded."
         },
         {
           "id": "investor",
           "name": "Investor",
           "text": "put beads into a shop for a share of its sales",
           "level": 40,
-          "needs": "beads",
-          "how": "Put beads into a shop for a share of its sales."
+          "needs": "a gem bead",
+          "how": "Crouch and give a shopkeeper a bead for a 1% share of sales. Return empty-handed and crouch to collect."
         },
         {
           "id": "guild_ties",
@@ -227,15 +227,15 @@
           "text": "one more merchant moves into each town you lead",
           "level": 65,
           "needs": "",
-          "how": "Works by itself: one more merchant moves into each town you lead."
+          "how": "Leave a bedroom free in each town you lead for a new merchant."
         },
         {
           "id": "guild_founder",
           "name": "Guild Founder",
           "text": "found a guild that gives one town a specialty good of its own",
           "level": 90,
-          "needs": "",
-          "how": "Found a guild that gives one town a specialty good of its own."
+          "needs": "a banner and a market good",
+          "how": "Crouch and use a banner on a town bell or lectern with a sample of the specialty in your other hand."
         }
       ]
     }

@@ -29,7 +29,7 @@ public final class SettlePerksWaveTwoGameTest {
         ServerPlayer plain = trader(h, "plain_buyer");
         try {
 
-        h.assertTrue(TradePerks.haggleBonus(trader) > 0, "Hard Bargain should grant extra haggle discount");
+        h.assertTrue(TradePerks.secondAsk(trader) && !TradePerks.secondAsk(plain), "Hard Bargain reopens a settled price");
         h.assertTrue(TradePerks.haggleBonus(plain) == 0, "Plain buyer should get no Hard Bargain discount");
         h.assertTrue(TradePerks.barterCredit(trader, 100) == 115, "Barter should add 15% credit");
         h.assertTrue(TradePerks.barterCredit(plain, 100) == 100, "Plain buyer should get unchanged barter credit");
@@ -117,8 +117,10 @@ public final class SettlePerksWaveTwoGameTest {
         h.assertTrue(planks.getCount() == 7, "Quarter-Sawing should yield one extra plank");
 
         ItemStack[] riven = LoggingPerks.riveLog(h.getLevel(), Blocks.OAK_LOG.defaultBlockState());
-        h.assertTrue(riven.length == 2 && riven[0].is(Items.OAK_SLAB) && riven[1].is(Items.OAK_FENCE),
-                "Froe Work should rive an oak log into oak slabs and fences");
+        h.assertTrue(riven.length == 2 && riven[0].getCount() == 3 && riven[1].getCount() == 2
+                && (riven[0].is(Items.OAK_SLAB) || net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(riven[0].getItem()).toString().equals("mcwroofs:oak_roof"))
+                && (riven[1].is(Items.OAK_FENCE) || net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(riven[1].getItem()).toString().equals("mcwfences:oak_horse_fence")),
+                "Froe Work should rive an oak log into oak roofing and fence rails");
         h.assertTrue(LoggingPerks.isPitch(LoggingPerks.makePitch()), "Pitch Kiln pitch item should carry pitch marker");
         h.assertTrue(LoggingPerks.saplingFor(Blocks.BIRCH_LOG.defaultBlockState()) == Blocks.BIRCH_SAPLING,
                 "Coppicing should resolve birch sapling from birch log");
@@ -126,8 +128,8 @@ public final class SettlePerksWaveTwoGameTest {
         h.setBlock(new BlockPos(1, 2, 1), Blocks.OAK_LOG);
         h.setBlock(new BlockPos(2, 2, 1), Blocks.OAK_LOG);
         h.setBlock(new BlockPos(3, 2, 1), Blocks.OAK_LOG);
-        h.assertTrue(LoggingPerks.shelteredByWindbreak(h.getLevel(), h.absolutePos(new BlockPos(2, 2, 4))),
-                "Row of 3 oak logs within 8 blocks should shelter crops as a windbreak");
+        h.assertTrue(!LoggingPerks.shelteredByWindbreak(h.getLevel(), h.absolutePos(new BlockPos(2, 2, 4))),
+                "A wall of placed logs must not count as a planted windbreak");
 
         // On tilled ground: a crop set over air is broken by the next block set beside it (BushBlock.updateShape),
         // so the carrots uprooted the wheat, then went with it, and the wheat stood beside nothing.

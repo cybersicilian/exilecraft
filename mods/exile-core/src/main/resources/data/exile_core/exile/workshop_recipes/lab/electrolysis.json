@@ -94,7 +94,10 @@
     "seconds": 40,
     "calories": 5,
     "first_xp": 40,
-    "xp": 5
+    "xp": 5,
+    "perks": {
+      "chemistry.quick_leach": "half_time"
+    }
   },
   "exile_core:lab/electrolyse_molten_magnesium_chloride": {
     "_note": "Molten magnesium chloride splits into magnesium metal and chlorine.",

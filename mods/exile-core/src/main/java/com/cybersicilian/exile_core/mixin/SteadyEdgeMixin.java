@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.mixin;
 
+import com.cybersicilian.exile_core.skills.SureFooting;
+
 import com.cybersicilian.exile_core.character.Characters;
 import net.minecraft.world.entity.player.Player;
 import org.spongepowered.asm.mixin.Mixin;
@@ -21,11 +23,7 @@ public abstract class SteadyEdgeMixin {
                 || Characters.has(p, "cliff_sitter") && p.getDeltaMovement().horizontalDistanceSqr() < .001
                 || Characters.has(p, "rope_walker")
                         && (s.is(BlockTags.FENCES) || s.is(Blocks.CHAIN) || s.toString().contains("rope"))
-                || Characters.has(p, "beam_walker")
-                        && (s.is(Blocks.SCAFFOLDING) || s.is(BlockTags.LOGS) || s.toString().contains("beam"))
-                || Characters.has(p, "roof_runner")
-                        && (s.is(BlockTags.STAIRS) || s.is(BlockTags.SLABS)
-                                || s.toString().matches(".*(tile|thatch|roof).*")))
+                || SureFooting.steady(p, s))
             result.setReturnValue(true);
     }
 }

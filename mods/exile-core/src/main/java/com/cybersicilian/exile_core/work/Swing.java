@@ -90,6 +90,7 @@ public final class Swing {
 
     /** One counted stroke by {@code who} at {@code pos}: shows the body's beat and answers how many strokes it is worth. */
     public static int stroke(Worker who, BlockPos pos, int tempo, @Nullable Skill skill, WorkBeat verb, String family) {
+        if (who.unattended()) return 1;
         Beats.beat(who, verb, family);
         ServerPlayer player = who.asPlayer().filter(p -> !(p instanceof FakePlayer)).orElse(null);
         return player == null ? 1 : swing(player, who, pos, tempo, skill, phrase(verb));

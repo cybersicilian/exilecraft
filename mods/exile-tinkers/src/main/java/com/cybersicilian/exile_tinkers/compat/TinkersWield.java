@@ -29,6 +29,18 @@ public final class TinkersWield {
 
     public static void register() {
         WieldLevels.addSource(TinkersWield::required);
+        com.cybersicilian.exile_core.skills.SentinelPerks.nativeRepair((gear, apply) -> {
+            if (!(gear.getItem() instanceof slimeknights.tconstruct.library.tools.item.IModifiable)
+                    || !slimeknights.tconstruct.library.tools.nbt.ToolStack.isInitialized(gear)) return false;
+            var tool = slimeknights.tconstruct.library.tools.nbt.ToolStack.from(gear);
+            if (!tool.isBroken()) return false;
+            if (apply) {
+                int max = tool.getStats().getInt(slimeknights.tconstruct.library.tools.stat.ToolStats.DURABILITY);
+                tool.setDamage(Math.max(0, max - Math.max(1, max / 4)));
+            }
+            return true;
+        });
+        com.cybersicilian.exile_core.skills.FeatTools.splinteringMaterials(HeadMaterials::splinters);
     }
 
     /** The level the latest act among the stack's head materials asks; empty for anything that isn't a built tool. */

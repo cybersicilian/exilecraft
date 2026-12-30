@@ -266,6 +266,7 @@ public class ClayFormingBlockEntity extends BlockEntity implements ScenePose {
         if (level == null) return;
         finished = true;
         ItemStack out = new ItemStack(BuiltInRegistries.ITEM.get(result), Math.max(1, count));
+        if (player != null) com.cybersicilian.exile_core.skills.Workshop.crafted(player, out);
         int left = form.ballsLeftOver();
         // Construction XP, through Core's one award path; a bigger piece is more work
         if(player!=null)ExileXp.award(player, Skill.CONSTRUCTION, 2.0 + pattern.voxels() / 24.0);

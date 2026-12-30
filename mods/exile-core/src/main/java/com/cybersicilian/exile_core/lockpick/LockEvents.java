@@ -76,6 +76,16 @@ final class LockEvents {
         if(!Characters.is(p,lock.get().owner())&&Characters.awake(p.server,lock.get().owner()) instanceof ServerPlayer owner)
             com.cybersicilian.exile_core.skills.FeatTools.awaken(owner);
         LockNet.tell(p, pos, lock);   // the client's view of it, fresh on every use
+        if (!p.isCreative() && LockFrost.frozen(level, pos, lock.get())) {
+            if (held.isEmpty() && com.cybersicilian.exile_core.skills.FeatKit.feat(p, "warm_hands")
+                    && level.mayInteract(p, pos) && LockFrost.thaw(level, pos)) {
+                deny(e, InteractionResult.SUCCESS);
+                return;
+            }
+            p.displayClientMessage(net.minecraft.network.chat.Component.literal("❄ Frozen lock · Warm with a torch or clear the ice"), true);
+            deny(e, InteractionResult.FAIL);
+            return;
+        }
         if (!Locks.keepsOut(level, pos, lock.get(), p)) return;
         deny(e, InteractionResult.FAIL);
         InteractionHand pickHand = LockItems.isPick(p.getItemInHand(e.getHand())) ? e.getHand()

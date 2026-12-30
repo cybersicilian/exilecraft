@@ -3,6 +3,7 @@ exile_core,exile_core:clay_grenade,Clay Grenade,item,1,"Gunpowder, flint and a b
 exile_core,exile_core:powder_bomb,Powder Bomb,item,1,"Two gunpowder, a brick and string at the workbench",exile:workbench,,,keep,none,,"verb: heaves soft rock (as hard as stone) and drops all it breaks; strapped on a rabbit, a bomb rabbit"
 exile_core,exile_core:fill_bomb,Fill Bomb,item,1,"Gunpowder, a brick and four dirt at the workbench",exile:workbench,,,keep,none,,verb: fills the open cells round it with dirt (a ball of earth)
 exile_core,exile_core:wet_bomb,Wet Bomb,item,1,"Gunpowder, a brick and a water bottle at the workbench",exile:workbench,,,keep,none,,"verb: splashes water: puts out fire, quenches lava to obsidian or cobble, wets farmland"
+exile_core,exile_core:slow_match,Slow Match,item,1,Soak cord in saltpetre,,chemistry,5,keep,none,,Ignites fires and fuses and primes a flintlock
 exile_core,exile_core:smoke_bomb,Smoke Bomb,item,1,"Saltpeter, sugar and paper at the workbench (two)",exile:workbench,,,keep,none,,verb: a cloud nothing sees through for 10 s (Stealth's sight and mobs' targets)
 exile_core,exile_core:confetti_popper,Confetti Popper,item,1,"Gunpowder, paper and two dyes at the workbench (four)",exile:workbench,,,keep,none,,verb: a harmless bang and burst of colour (parties)
 exile_core,exile_core:bomb_fish,Bomb Fish,item,1,A rare catch on a Tide rod in overworld water,,,,keep,none,,"verb: thrown, a powder bomb's blast; not made"

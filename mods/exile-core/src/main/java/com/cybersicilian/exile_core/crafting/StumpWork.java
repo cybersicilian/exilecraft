@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.crafting;
 
+import com.cybersicilian.exile_core.skills.Teaching;
 import com.cybersicilian.exile_core.anim.Beats;
 import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile.rules.CraftGrid;
@@ -222,13 +223,24 @@ final class StumpWork {
             if (!TrayWork.workerStroke(stump, m.fit())) return true;   // a stroke of the work, the set not done yet
         }
         RecipeSkills.Rule rule = RecipeSkills.INSTANCE.rule(h.id());
-        if (rule != null && !rule.allows(who.level(rule.skill()))) {
+        ServerPlayer student = who.asPlayer().orElse(null);
+        int skillLevel = rule == null ? 0 : student == null ? who.level(rule.skill()) : Teaching.level(student,rule.skill());
+        if (rule != null && !rule.allows(skillLevel)) {
+            if (student != null) {
+                Teaching.failed(student,rule.skill(),rule.level(),"level");
+                Teaching.finish(student);
+            }
             who.cue(p -> Cue.no(p, pos(), Why.UNSKILLED));
             return false;
         }
         ItemStack out = h.value().assemble(layout.input(), level.registryAccess());
         if (out.isEmpty()) return false;
-        if (rule != null && rule.reach(who.level(rule.skill())).botches(level.random.nextDouble())) {
+        if (rule != null && rule.reach(skillLevel).botches(level.random.nextDouble())) {
+            if (student != null) {
+                Teaching.failed(student,rule.skill(),rule.level(),"level");
+                Teaching.finish(student);
+                if (Teaching.patient(student)) return false;
+            }
             // a worker reaching above their skill botches like a player does (ReachRules): the set is spent
             stump.spend(layout, h, who::receive, false);
             who.cue(p -> Cue.no(p, pos(), Why.UNSKILLED));
@@ -245,6 +257,13 @@ final class StumpWork {
             if (cook == null) Cooking.dishCooked(null, out, level, null);
             else Cooking.dishCooked(cook, out, level, null, Cooking.withFlavor(Cooking.rollGrade(cook), consumed),
                     Cooking.baseLevel(cook));   // the flavor of what went in (#3032)
+        }
+        com.cybersicilian.exile_core.lumber.Joinery.finish(out,consumed);
+        if (student != null) {
+            com.cybersicilian.exile_core.skills.Overachiever.made(student,out,rule == null ? trains : rule.skill());
+            com.cybersicilian.exile_core.skills.TextileWork.sew(student,out,consumed);
+            com.cybersicilian.exile_core.skills.Workshop.crafted(student,out);
+            Teaching.finish(student);
         }
         Worktop.place(level, pos(), MADE, out, MADE_AT);
         beat(who, stump.kind());   // the body's beat (#2884)

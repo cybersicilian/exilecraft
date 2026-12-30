@@ -5,6 +5,10 @@ import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_core.cue.Cue;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.CustomData;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.AABB;
@@ -28,7 +32,7 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
  *       heading, not the camp; a hunter who is away when it flees finds the trail cold (#1553).</li>
  * </ul>
  * Stakeout is Exile Legends' ({@code raids/CampCrimes}): the captain of a camp rides out to a hunter who waits at dusk.
- * Manacles: a chain on a named foe pins it for good. The poster unlocks, Bring Them In, Retainer and the bounty coin
+ * Manacles hold a beaten foe even if the lead breaks. The poster unlocks, Bring Them In, Retainer and the bounty coin
  * wait on towns posting bounties.
  */
 public final class Bounty {
@@ -47,6 +51,13 @@ public final class Bounty {
 
     public static boolean namedFoe(Entity e) { return e instanceof Enemy && e.hasCustomName(); }
 
+    public static final String BOUND = "exile_legends_bound";
+    private static final String CUFFS = "exile_manacles";
+
+    public static boolean cuffed(Entity foe) {
+        return foe.getPersistentData().getLong(PINNED) == Long.MAX_VALUE;
+    }
+
     public static boolean pinned(Entity foe) {
         return foe.getPersistentData().getLong(PINNED) > foe.level().getGameTime();
     }
@@ -57,20 +68,49 @@ public final class Bounty {
         if (e.getEntity() instanceof ServerPlayer p && namedFoe(by)) {
             double off = Mth.clamp(ExileSkills.bonus(p, NAMED_FOE_DAMAGE), 0, 1);
             if (off > 0) e.setAmount((float) (e.getAmount() * (1 - off)));
-        } else if (NicheActs.real(by) && namedFoe(e.getEntity())) {
+        }
+    }
+
+    @SubscribeEvent
+    public void onHit(net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post e) {
+        Entity by = e.getSource().getEntity();
+        if (e.getNewDamage() > 0 && NicheActs.real(by) && namedFoe(e.getEntity()) && !cuffed(e.getEntity())) {
             e.getEntity().getPersistentData().putUUID(HUNTER, by.getUUID());
             if (ExileSkills.has((ServerPlayer) by, NO_ESCAPE)) e.getEntity().getPersistentData().putLong(PINNED, e.getEntity().level().getGameTime() + PIN_TICKS);
         }
     }
 
-    /**
-     * Manacles (Bounty Hunting 30): a chain used on a named foe cuffs it: pinned for good, so it never slips away from
-     * the fight (No Escape's hold, without the minute's limit). One chain a foe; a foe already cuffed takes no second.
-     */
+    /** Forge one pair from a chain and an iron ingot. Keep ordinary chains available for their normal uses. */
+    @SubscribeEvent
+    public void forge(PlayerInteractEvent.RightClickBlock e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || !p.isShiftKeyDown() || !NicheActs.real(p)
+                || e.getHand() != net.minecraft.world.InteractionHand.MAIN_HAND
+                || !e.getItemStack().is(Items.CHAIN) || !p.getOffhandItem().is(Items.IRON_INGOT)
+                || e.getItemStack().getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).contains(CUFFS)
+                || !e.getLevel().getBlockState(e.getPos()).is(net.minecraft.tags.BlockTags.ANVIL)
+                || !p.level().mayInteract(p, e.getPos()) || !ExileSkills.has(p, MANACLES)
+                || com.cybersicilian.exile_core.lockpick.Locks.keepsOut(p.serverLevel(),e.getPos(),p)) return;
+        var cuffs = new net.minecraft.world.item.ItemStack(Items.CHAIN);
+        CustomData.update(DataComponents.CUSTOM_DATA, cuffs, t -> t.putBoolean(CUFFS, true));
+        cuffs.set(DataComponents.ITEM_NAME, net.minecraft.network.chat.Component.literal("Manacles"));
+        if (!p.getAbilities().instabuild) {
+            e.getItemStack().shrink(1);
+            p.getOffhandItem().shrink(1);
+        }
+        if (!p.getInventory().add(cuffs)) p.drop(cuffs, false);
+        p.level().playSound(null, e.getPos(), net.minecraft.sounds.SoundEvents.ANVIL_USE,
+                net.minecraft.sounds.SoundSource.BLOCKS, .75f, 1);
+        e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
+        e.setCanceled(true);
+    }
+
     @SubscribeEvent
     public void onChain(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.EntityInteract e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p) || !namedFoe(e.getTarget())
-                || !e.getItemStack().is(net.minecraft.world.item.Items.CHAIN)) return;
+                || !e.getItemStack().is(Items.CHAIN)
+                || !e.getItemStack().getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).contains(CUFFS)
+                || !e.getTarget().getPersistentData().hasUUID(BOUND)
+                || !p.getUUID().equals(e.getTarget().getPersistentData().getUUID(BOUND))) return;
         Entity foe = e.getTarget();
         if (!ExileSkills.has(p, MANACLES)) {
             Cue.no(p, foe, com.cybersicilian.exile_core.cue.Why.UNSKILLED);

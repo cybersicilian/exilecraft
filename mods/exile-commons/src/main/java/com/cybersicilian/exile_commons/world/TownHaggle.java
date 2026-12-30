@@ -12,6 +12,7 @@ import com.cybersicilian.exile_core.purse.Purse;
 import com.cybersicilian.exile_core.shop.Haggling;
 import com.cybersicilian.exile_core.shop.ShopCounter;
 import com.cybersicilian.exile_core.skills.ExileSkills;
+import com.cybersicilian.exile_core.skills.TradePerks;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.tongue.Hearing;
 import java.util.Collections;
@@ -78,6 +79,10 @@ public final class TownHaggle implements Haggling.Trader {
     }
 
     private static void forgive(Townsperson p, UUID who, HaggleMemory m, long day) {
+        if (m.warmth != 0 && day > m.roundDay) {
+            p.relationships.put(who, Regard.clamp(p.relationship(who) - m.warmth));
+            m.warmth = 0;
+        }
         if (m.sourBy > 0 && day >= m.sourUntil) {
             p.relationships.put(who, Regard.clamp(p.relationship(who) + m.sourBy));
             m.sourBy = 0;
@@ -124,7 +129,7 @@ public final class TownHaggle implements Haggling.Trader {
         for (int i = 0; i < out.length; i++) {
             MerchantOffer o = m.getOffers().get(i);
             Integer agreed = AGREED.get(o);
-            out[i] = agreed != null ? agreed : stall != null && sold(stall, o) ? Haggling.OPEN : Haggling.SHUT;
+            out[i] = agreed != null ? (TradePerks.secondAsk(p) ? agreed : Haggling.discount(agreed)) : stall != null && sold(stall, o) ? Haggling.OPEN : Haggling.SHUT;
         }
         return out;
     }
@@ -155,8 +160,18 @@ public final class TownHaggle implements Haggling.Trader {
         Townsperson p = trading.get().getValue();
         ServerLevel level = player.serverLevel();
         Haggle.Custom custom = custom(level, town, p);
+        MerchantOffer current = m.getOffers().get(offer);
+        int prior = AGREED.getOrDefault(current, Haggling.OPEN);
+        if (!sold(stall, current) || !Haggling.negotiable(prior) || (prior < Haggling.SHUT && !TradePerks.secondAsk(player)))
+            return new Haggle.Reply(Haggle.Answer.REFUSED, 0, 0, 0);
         Haggle.Reply reply = answer(town, p, Characters.id(player), custom, buyer(player, m, town, p), percent);
-        if (reply.answer() == Haggle.Answer.TAKEN && reply.percent() > 0) deal(stall, m, offer, reply.percent());
+        if (reply.answer() == Haggle.Answer.TAKEN && reply.percent() > 0) {
+            MerchantOffer fresh = deal(stall, offer, reply.percent());
+            m.getOffers().set(offer, fresh);
+            int previous = Haggling.discount(prior);
+            int total = previous + Math.round((100 - previous) * reply.percent() / 100f);
+            AGREED.put(fresh, Haggling.settled(total, previous == 0 && TradePerks.secondAsk(player)));
+        }
         SettlementData.get(level.getServer()).setDirty();
         return reply;
     }
@@ -191,6 +206,10 @@ public final class TownHaggle implements Haggling.Trader {
 
     /** The customer as the trader sees them at the counter. */
     static Haggle.Buyer buyer(ServerPlayer player, MerchantMenu m, SettlementData.Town town, Townsperson p) {
+        return buyer(player, town, p, goodsOn(ShopCounter.of(m)));
+    }
+
+    static Haggle.Buyer buyer(ServerPlayer player, SettlementData.Town town, Townsperson p, boolean goods) {
         ServerLevel level = player.serverLevel();
         UUID who = Characters.id(player);
         Optional<Tongue> tongue = TownTongues.speakerTongue(level, town, p);
@@ -201,7 +220,7 @@ public final class TownHaggle implements Haggling.Trader {
         int bartering = Skill.byId(SKILL).map(s -> ExileSkills.level(player, s)).orElse(0);
         HaggleMemory mem = memory(p, who, town.settlement.day);
         return new Haggle.Buyer(p.relationship(who), bartering, home ? known : common, home,
-                mem.spokeDay == town.settlement.day, kin, goodsOn(ShopCounter.of(m)));
+                mem.spokeDay == town.settlement.day, kin, goods);
     }
 
     /** Goods, not coins, set out on the counter: the customer means to pay in kind. */
@@ -214,15 +233,15 @@ public final class TownHaggle implements Haggling.Trader {
     }
 
     /** Writes a deal into the stall: the offer at its new price in the window's list, its lot or ware repriced with it. */
-    private static void deal(TownShop.Stall stall, MerchantMenu m, int index, int percent) {
-        MerchantOffer old = m.getOffers().get(index);
+    private static MerchantOffer deal(TownShop.Stall stall, int index, int percent) {
+        MerchantOffer old = stall.offers().get(index);
         ShopLots.Lot lot = stall.lots().get(old);
         TownShop.WareLot ware = stall.wares().get(old);
-        if (lot == null && ware == null) return;
+        if (lot == null && ware == null) return old;
         long copper = lot != null ? ShopLots.off(lot, percent).copper() : ware.discount(percent).copper();
         MerchantOffer fresh = TownShop.repriced(old, copper);
         if (old.isOutOfStock()) fresh.setToOutOfStock();
-        m.getOffers().set(index, fresh);
+        stall.offers().set(index, fresh);
         if (lot != null) {
             stall.lots().remove(old);
             stall.lots().put(fresh, ShopLots.off(lot, percent));
@@ -230,6 +249,21 @@ public final class TownHaggle implements Haggling.Trader {
             stall.wares().remove(old);
             stall.wares().put(fresh, ware.discount(percent));
         }
-        AGREED.put(fresh, percent);
+        return fresh;
+    }
+
+    static void callBack(TownShop.Stall stall, ServerPlayer customer, UUID person) {
+        if (!TradePerks.calledBack(customer, person)) return;
+        for (int i = 0; i < stall.offers().size(); i++) {
+            MerchantOffer o = stall.offers().get(i);
+            if (!sold(stall, o) || o.isOutOfStock()) continue;
+            ShopLots.Lot lot = stall.lots().get(o);
+            TownShop.WareLot ware = stall.wares().get(o);
+            if (lot != null ? ShopLots.off(lot, 10).copper() >= lot.copper()
+                    : ware.discount(10).copper() >= ware.copper()) continue;
+            deal(stall, i, 10);
+            TradePerks.honoured(customer);
+            return;
+        }
     }
 }

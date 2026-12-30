@@ -58,6 +58,7 @@ public final class DeckRuntime {
         NeoForge.EVENT_BUS.addListener(DeckRuntime::joined);
         NeoForge.EVENT_BUS.addListener((PlayLevelSoundEvent.AtPosition e) -> hush(e));
         NeoForge.EVENT_BUS.addListener((PlayLevelSoundEvent.AtEntity e) -> hush(e));
+        SpellWounds.init();
         Follows.init();
         Logic.init();
         LogicCardWriting.init();
@@ -179,7 +180,7 @@ public final class DeckRuntime {
         Played r = play(sp, vessel, stats, empowered);
         if (r.outcome() == Outcome.BEYOND) return InteractionResultHolder.fail(vessel);
         player.getCooldowns().addCooldown(vessel.getItem(),
-                r.recharge() ? stats.binding().recharge() : stats.shaft().castDelay());
+                CastHandling.delay(sp,r.recharge() ? stats.binding().recharge() : stats.shaft().castDelay()));
         return InteractionResultHolder.consume(vessel);
     }
 
@@ -193,15 +194,22 @@ public final class DeckRuntime {
         List<ItemStack> stacks = cards(wand);
         Laid laid = Laid.of(stacks);
         DeckItems.State st = wand.getOrDefault(DeckItems.STATE.get(), DeckItems.State.TOP);
-        Deck.Cast cast = Vessel.deck(stats, laid.cards(), Optional.empty(), st.seed()).at(st.cursor(), st.cycle()).cast();
+        int deferred = CastHandling.deferred(wand,st);
+        boolean fusion = com.cybersicilian.exile_core.skills.ExileSkills.has(p,"channeling.spell_fusion");
+        Deck.Cast cast = Vessel.deck(stats, laid.cards(), Optional.empty(), st.seed())
+                .at(st.cursor(), st.cycle()).cast(deferred, fusion ? 2 : 1);
         Deck after = cast.after();
         wand.set(DeckItems.STATE.get(), new DeckItems.State(after.cursor(), after.cycle(), st.seed()));
-        if (cast.shot().isEmpty()) return new Played(Outcome.EMPTY, 0, cast.recharge());
+        if (cast.shot().isEmpty()) {
+            if (cast.recharge()) CastHandling.clear(wand);
+            return new Played(Outcome.EMPTY, 0, cast.recharge());
+        }
         Shot shot = cast.shot().get();
         if (!CircleGate.mayCast(p, Circles.ofShot(shot))) {
             wand.set(DeckItems.STATE.get(), st);
             return new Played(Outcome.BEYOND, 0, false);
         }
+        if (cast.recharge()) CastHandling.clear(wand);
         Set<Card.Payload> spent = spendCharges(p, laid, shot);
         store(wand, stacks);
         Cast c = new Cast(p, laid, spent, stats.binding().burn(), stats.shaft().spread(), Math.max(0, empowered));
@@ -248,11 +256,17 @@ public final class DeckRuntime {
     public static void playAll(ServerPlayer p, InteractionHand hand, Vessel.Stats stats, int empowered) {
         ItemStack vessel = p.getItemInHand(hand);
         if (p.getCooldowns().isOnCooldown(vessel.getItem())) return;
-        for (int i = 0; i < MOST_CASTS; i++) {
+        var previous = vessel.getOrDefault(DeckItems.STATE.get(),DeckItems.State.TOP);
+        vessel.set(DeckItems.STATE.get(),new DeckItems.State(0,previous.cycle(),previous.seed()));
+        for (int i = 0; i < Math.max(MOST_CASTS,stats.crystal().capacity()); i++) {
             Played r = play(p, vessel, stats, empowered);
-            if (r.outcome() != Outcome.CAST || r.recharge()) break;
+            if (r.outcome() == Outcome.BEYOND) {
+                if (i==0) vessel.set(DeckItems.STATE.get(),previous);
+                break;
+            }
+            if (r.recharge()) break;
         }
-        p.getCooldowns().addCooldown(vessel.getItem(), stats.binding().recharge());
+        p.getCooldowns().addCooldown(vessel.getItem(), CastHandling.delay(p,stats.binding().recharge()));
     }
 
     /** Channeling's Spellwright perks read here: Cut the Deck (sneak-use) and Reprise (the last cast again, free). */
@@ -261,6 +275,7 @@ public final class DeckRuntime {
     /** Cut the Deck: a sneak-use turns the wand's deck back to its first card, without casting. */
     private static InteractionResultHolder<ItemStack> cutTheDeck(ServerPlayer p, ItemStack wand) {
         DeckItems.State st = wand.getOrDefault(DeckItems.STATE.get(), DeckItems.State.TOP);
+        CastHandling.clear(wand);
         wand.set(DeckItems.STATE.get(), new DeckItems.State(0, st.cycle(), st.seed()));
         p.getCooldowns().addCooldown(wand.getItem(), 10);
         p.level().playSound(null, p.blockPosition(), net.minecraft.sounds.SoundEvents.BOOK_PAGE_TURN,
@@ -297,7 +312,7 @@ public final class DeckRuntime {
     /** Quiet Casting: a caster with it walks every shot (follow-ups too) with the sounds it makes left unplayed. */
     public static final String QUIET_CASTING = "channeling.quiet_casting";
     /** Above zero while a quiet caster's shot is being walked; casts run on the server thread, start to end. */
-    private static int quiet;
+    private static int quiet, walking;
 
     /** Drops a sound made while a quiet cast is walked: the cast, its payloads' own cast sounds, the shots leaving. */
     private static void hush(PlayLevelSoundEvent e) {
@@ -308,9 +323,13 @@ public final class DeckRuntime {
     static List<Projectile> walk(Cast c, Shot shot, Origin from, float strength) {
         boolean hushed = quiet > 0 || com.cybersicilian.exile_core.skills.ExileSkills.has(c.caster(), QUIET_CASTING);
         if (hushed) quiet++;
+        walking++;
         try {
-            return walkShot(c, shot, from, strength);
+            var bolts = walkShot(c, shot, from, strength);
+            if (walking == 1) DirectedCasts.deliver(c.caster(),from,bolts,hushed);
+            return bolts;
         } finally {
+            walking--;
             if (hushed) quiet--;
         }
     }
@@ -387,10 +406,12 @@ public final class DeckRuntime {
         burning = c.burn();
         empowering = c.empowered();
         // A source that casts from the caster's eyes (Iron's) goes off at another point with the caster stood in there.
+        var aim = SpellWounds.begin(p,from);
         StandIn back = !from.atCaster() && !src.get().placesItself() ? StandIn.at(p, from) : null;
         try {
             if (!src.get().fire(p, card, from)) fizzles++;
         } finally {
+            SpellWounds.restore(aim);
             if (back != null) back.restore(p);
             catching = outerCatch;
             catchingFor = outerFor;
@@ -400,40 +421,20 @@ public final class DeckRuntime {
         }
         if (!from.atCaster() && back == null) relocate(caught, Origin.caster(p), from);
         if (strength != 1f) caught.forEach(pr -> STRENGTH.put(pr, strength));
-        if (from.atCaster() && !caught.isEmpty() && com.cybersicilian.exile_core.skills.ExileSkills.has(p, CLOSE_QUARTERS)) closeQuarters(p, caught);
         return caught;
     }
 
     /** Channeling's Close Quarters (#2421): a spell cast at a foe within 3 blocks can't miss. */
     public static final String CLOSE_QUARTERS = "channeling.close_quarters";
-    static final double CLOSE = 3, CLOSE_DOT = 0.5;
-
-    /** Turns every shot of the cast straight at the nearest hostile within 3 blocks ahead of the caster. */
-    private static void closeQuarters(ServerPlayer p, List<Projectile> caught) {
-        Vec3 eye = p.getEyePosition(), look = p.getLookAngle();
-        net.minecraft.world.entity.LivingEntity foe = null;
-        double best = CLOSE * CLOSE;
-        for (net.minecraft.world.entity.LivingEntity o : p.level().getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class,
-                p.getBoundingBox().inflate(CLOSE), o -> o.isAlive() && o instanceof net.minecraft.world.entity.monster.Enemy && p.hasLineOfSight(o))) {
-            Vec3 to = o.getBoundingBox().getCenter().subtract(eye);
-            if (to.lengthSqr() < best && to.normalize().dot(look) >= CLOSE_DOT) {
-                best = to.lengthSqr();
-                foe = o;
-            }
-        }
-        if (foe == null) return;
-        for (Projectile pr : caught) {
-            double speed = pr.getDeltaMovement().length();
-            Vec3 aim = foe.getBoundingBox().getCenter().subtract(pr.position()).normalize().scale(Math.max(speed, 0.5));
-            pr.setDeltaMovement(aim);
-            pr.hurtMarked = true;
-        }
-    }
+    static final double CLOSE = 3;
 
     private static void joined(EntityJoinLevelEvent e) {
         if (catching == null || e.loadedFromDisk() || !(e.getEntity() instanceof Projectile pr)) return;
         Entity owner = pr.getOwner();
-        if (owner == null || owner == catchingFor) catching.add(pr);
+        if (owner == null || owner == catchingFor) {
+            SpellWounds.capture(pr);
+            catching.add(pr);
+        }
     }
 
     /**

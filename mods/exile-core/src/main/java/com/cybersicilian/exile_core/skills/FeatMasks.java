@@ -53,7 +53,7 @@ final class FeatMasks {
                     || active(p, "limping") && (m instanceof Raider || FieldSociety.guard(m))
                             && m.getLastHurtByMob() != p
                     || feat(p, "scent_of_home") && owns(m, p)
-                    || feat(p, "no_shadow") && m instanceof net.minecraft.world.entity.monster.Phantom)
+                    || ShadowSense.unmarked(m, p))
                 e.setNewAboutToBeSetTarget(null);
         });
         act("scent_of_home", "Call your animals back with an empty hand.", c -> c.h.isEmpty(), c -> {
@@ -126,6 +126,7 @@ final class FeatMasks {
             else if (p.tickCount % 10 == 0)
                 fx(p, MobEffects.MOVEMENT_SLOWDOWN, 15);
         }
+        ShadowSense.dial(p);
         ContainerHide.tick(p);
     }
 }

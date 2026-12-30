@@ -19,6 +19,8 @@ abstract class CampfireSmokeMixin {
     @WrapWithCondition(method = "particleTick", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/level/block/CampfireBlock;makeParticles(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;ZZ)V"))
     private static boolean exile$thinSmoke(Level level, BlockPos pos, boolean signalFire, boolean extraSmoke) {
+        if (level.getBlockEntity(pos) instanceof CampfireBlockEntity fire
+                && com.cybersicilian.exile_core.food.campfire.CampfireFuel.of(fire).exile$vented()) return false;
         int stage = CampfireStage.of(level.getBlockState(pos));
         if (stage == FireRules.STAGE_DYING) return level.random.nextInt(4) == 0;
         if (stage == FireRules.STAGE_LOW) return level.random.nextInt(2) == 0;

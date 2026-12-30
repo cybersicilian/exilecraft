@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.skills;
 
 import com.cybersicilian.exile_core.character.Characters;
+import com.cybersicilian.exile_core.pottery.ClaySeams;
 import com.cybersicilian.exile_core.company.Fellows;
 import com.cybersicilian.exile_core.cue.Cue;
 import java.util.*;
@@ -115,14 +116,21 @@ public final class FieldCraft {
         });
         add("licking.salt_lick", "stone", "Taste the rock for salt.",
                 c -> c.block && c.s.isSolid(), c -> c.say(name(c.s).contains("salt")?"Salty":"Plain"));
-        add("pottery.wedge_the_clay", "three clay balls on a board", "Wedge the clay into a kiln-ready blank.",
-                c -> c.h.is(Items.CLAY_BALL) && c.h.getCount()>=3 && (c.s.is(BlockTags.PLANKS) || c.at(".*board")), c -> {
+        add("pottery.wedge_the_clay", "three clay balls on a board", "Knead a flowerpot blank. Join two wedged blanks to fire immediately.",
+                c -> c.h.is(Items.CLAY_BALL) && c.h.getCount()>=3 && c.edit() && (c.s.is(BlockTags.PLANKS) || c.at(".*board")), c -> {
             var blank=item("exile_core:unfired_flower_pot");
             if(blank.isEmpty()) return false;
+            ClaySeams.wedge(blank);
             c.h.shrink(2); return c.make(blank);
         });
-        add("pottery.slip", "an unfired flowerpot in each hand", "Join both with slip.",
-                c -> c.hand("unfired_flower_pot") && c.off("unfired_flower_pot") && byWater(c), c -> { c.o.shrink(1); return c.make(item("exile_core:unfired_cooking_pot")); });
+        add("pottery.slip", "an unfired flowerpot in each hand", "Join with slip. Let the seam dry for 30 seconds unless both pots were wedged.",
+                c -> c.hand("unfired_flower_pot") && c.off("unfired_flower_pot") && byWater(c), c -> {
+                    var pot=item("exile_core:unfired_cooking_pot");
+                    if(pot.isEmpty())return false;
+                    if(!ClaySeams.join(pot,c.h,c.o,c.now))c.say("Wet seam · Dry for 30 seconds before firing.");
+                    c.o.shrink(1);
+                    return c.make(pot);
+                });
         add("preserving.hang_to_dry", "herbs or peppers and a wooden beam", "Hang to dry. Collect after a day.",
                 c -> c.edit() && (c.s.is(BlockTags.LOGS) || c.at(".*beam")) && (c.hand(".*(herb|pepper|herbs)") || c.h.isEmpty()), c -> dry(c));
         add("preserving.pot_in_fat", "cooked meat and off-hand dripping or fat", "Pack a portion under fat.",
@@ -130,10 +138,10 @@ public final class FieldCraft {
         add("salvage.pull_nails", "four planks and an off-hand hammer", "Salvage nails from planks.",
                 c -> c.h.is(ItemTags.PLANKS) && c.h.getCount()>=4 && c.off(".*hammer") && c.o.isDamageableItem(), c -> {
             c.h.shrink(3); c.o.hurtAndBreak(1,c.p,EquipmentSlot.OFFHAND);
-            return c.make(named(Items.IRON_NUGGET,"Reclaimed nails"));
+            return c.make(TradePerks.reclaimed(named(Items.IRON_NUGGET,"Reclaimed nails")));
         });
         add("salvage.strip_wire", "a broken machine", "Salvage one length of wire.",
-                c -> BrokenGear.isBroken(c.h) || c.hand("broken_.*(motor|machine|generator)"), c -> c.make(item("createaddition:copper_wire","immersiveengineering:wire_copper","exile_core:red_wire")));
+                c -> BrokenGear.isBroken(c.h) || c.hand("broken_.*(motor|machine|generator)"), c -> c.make(TradePerks.reclaimed(item("createaddition:copper_wire","immersiveengineering:wire_copper","exile_core:red_wire"))));
         add("survivor.make_do", "a stick, bone or flint", "Spend it to make one tool stroke.",
                 c -> c.edit() && c.hand("stick|bone|flint") && c.l.getBlockEntity(c.b) instanceof com.cybersicilian.exile_core.work.Workable.Station, c -> {
             var station=(com.cybersicilian.exile_core.work.Workable.Station)c.l.getBlockEntity(c.b);
@@ -141,24 +149,25 @@ public final class FieldCraft {
                 if(station.stroke(com.cybersicilian.exile_core.work.Worker.of(c.p),new ItemStack(i))) { c.h.shrink(1); return true; }
             return false;
         });
-        add("tailoring.darn", "damaged garment and off-hand string", "Darn a tear.",
-                c -> c.h.isDamaged() && garment(c.h) && c.o.is(Items.STRING), c -> FieldAnimals.repair(c));
-        add("tailoring.flesh_the_hide", "fresh hide on a log", "Scrape a hide into preserved leather.",
-                c -> c.hand("pelt|.*hide") && c.block && c.s.is(BlockTags.LOGS), c -> c.make(TailoringPerks.makeGradedLeather(1)));
+        add("tailoring.darn", "a bone and shears, then a damaged garment and string",
+                "Shape a bone needle with off-hand shears. Keep it in your pack and darn with off-hand string.",
+                TextileWork::canDarn,TextileWork::darn);
+        add("tailoring.flesh_the_hide", "fresh hide on a log", "Scrape the hide clean to keep until tanning.",
+                c -> c.edit() && ForagePerks.isRawHide(c.h) && !marked(c.h,"fleshed") && c.s.is(BlockTags.LOGS),
+                TextileWork::flesh);
         add("tailoring.waxed_cloth", "coat and off-hand honeycomb", "Wax your coat against rain.",
-                c -> garment(c.h) && c.o.is(Items.HONEYCOMB) && !marked(c.h,"waxed"), c -> { mark(c.h,"waxed","1"); c.o.shrink(1); return true; });
-        add("tailoring.take_it_in", "a garment", "Refit and mend the garment once for your body.",
-                c -> garment(c.h) && !marked(c.h,"fitted"), c -> { mark(c.h,"fitted",Characters.id(c.p).toString()); if(c.h.isDamaged()) c.h.setDamageValue(c.h.getDamageValue()/2); return true; });
+                c -> TextileWork.clothGear(c.h) && c.o.is(Items.HONEYCOMB) && !marked(c.h,"waxed"), c -> { mark(c.h,"waxed","1"); c.o.shrink(1); return true; });
+        add("tailoring.take_it_in", "a garment cut for another body", "Refit the garment to restore its warmth on your body.",
+                c -> TextileWork.clothing(c.h) && (!marked(c.h,"fitted") || !TextileWork.fits(c.p,c.h)),
+                c -> { mark(c.h,"fitted",TextileWork.cut(c.p)); return true; });
         NeoForge.EVENT_BUS.addListener((LivingEntityUseItemEvent.Finish e)->{
             if(marked(e.getItem(),"cup_water")) e.setResultStack(ItemStack.EMPTY);
         });
     }
     static boolean gem(ItemStack h) { return h.is(TagsGem.GEMS) || is(h,".*(gem|crystal|quartz|shard|ruby|sapphire)"); }
     private interface TagsGem { TagKey<Item> GEMS=net.neoforged.neoforge.common.Tags.Items.GEMS; }
-    static boolean garment(ItemStack h) { return h.getItem() instanceof ArmorItem || is(h,".*(coat|cloak|tunic|dress|shirt|trousers|boots)"); }
     public static boolean waxed(ServerPlayer p) {
-        for(ItemStack s:p.getArmorSlots()) if(marked(s,"waxed")) return true;
-        return false;
+        return TextileWork.waterproof(p);
     }
     static boolean byWater(PerkAction c) {
         if(c.p.isInWater()) return true;
@@ -173,6 +182,15 @@ public final class FieldCraft {
     static void fire(PlayerInteractEvent.RightClickBlock e) {
         if(!(e.getEntity() instanceof ServerPlayer p) || !allowed(p,e.getPos())) return;
         var h=e.getItemStack(); var s=p.level().getBlockState(e.getPos());
+        if(s.is(Blocks.TERRACOTTA) && h.is(Items.GRAY_DYE) && marked(h,"offcut")
+                && !com.cybersicilian.exile_core.lockpick.Locks.keepsOut(p.serverLevel(),e.getPos(),p)){
+            if(p.level().setBlockAndUpdate(e.getPos(),Blocks.GRAY_TERRACOTTA.defaultBlockState())){
+                h.shrink(1);
+                e.setCanceled(true);
+                e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
+            }
+            return;
+        }
         if(!CampfireBlock.canLight(s) || !(marked(h,"tinder") || has(p,"survivor.last_match") && h.getCount()==1 && is(h,"stick|.*tinder|.*straw"))) return;
         if(p.level().setBlockAndUpdate(e.getPos(),s.setValue(CampfireBlock.LIT,true))) {
             h.shrink(1); e.setCanceled(true); e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
@@ -197,7 +215,7 @@ public final class FieldCraft {
         }
         return c.make(out);
     }
-    public static boolean sealed(ItemStack h) { return marked(h,"sealed"); }
+    public static boolean sealed(ItemStack h) { return h.has(DataComponents.CUSTOM_DATA) && (marked(h,"sealed") || marked(h,"fleshed")); }
     static boolean fit(PerkAction c) {
         if(c.o.getCount()==1 && c.o.is(Items.GOLD_NUGGET)) {
             var ring=named(Items.GOLD_NUGGET,label(c.h)+" setting");

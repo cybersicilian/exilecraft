@@ -270,7 +270,9 @@ public class PitKilnBlockEntity extends BlockEntity implements Workable.Station,
         }
         burnTotal = SkillGains.faster(ticks > 0 ? ticks : DEFAULT_TICKS,
                 ExileSkills.bonus(who.asPlayer().orElse(null), "pottery.kiln_speed"));
+        if (!ClaySeams.light(level, worldPosition, pieces, who)) return false;
         burnLeft = burnTotal;
+        com.cybersicilian.exile_core.food.campfire.Flues.firing(level, worldPosition, who.asPlayer().orElse(null));
         level.playSound(null, worldPosition, SoundEvents.FLINTANDSTEEL_USE, SoundSource.BLOCKS, 1f, 1f);
         setStage(BURNING, true);
         return true;

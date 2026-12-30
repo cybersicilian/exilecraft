@@ -29,10 +29,6 @@ public final class MomentPerks {
     static final String SHAKE_IT_OFF = "combat.shake_it_off", REPRISAL = "combat.reprisal", SHED = "magic.shed",
             COUNTERSPELL = "magic.counterspell";
     static final int REPRISAL_TICKS = 100, SHED_STILL = 40, SHED_EVERY = 1200;
-    /** What a stagger or a daze puts on you, which Shake It Off throws off. */
-    static final List<net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect>> STAGGERS = List.of(MobEffects.MOVEMENT_SLOWDOWN,
-            MobEffects.WEAKNESS, MobEffects.CONFUSION, MobEffects.BLINDNESS);
-
     /** Reprisal's opening: the weapon kind you blocked with, until when. */
     private record Opening(String kind, long until) {}
 
@@ -56,7 +52,7 @@ public final class MomentPerks {
             Weapon was = slot.get(p);
             if (was == null || was.slot != p.getInventory().selected || was.item != held.getItem()) {
                 slot.put(p, new Weapon(p.getInventory().selected, held.getItem()));
-                if (was != null) for (var effect : STAGGERS) p.removeEffect(effect);
+                if (was != null) com.cybersicilian.exile_core.skills.CombatBalance.recover(p);
             }
         } else slot.remove(p);
         shed(p);

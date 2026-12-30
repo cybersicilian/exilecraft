@@ -31,6 +31,14 @@ public final class PlayerData implements INBTSerializable<CompoundTag> {
     private Stomach stomach = new Stomach(CFG, FoodConfig.DEFAULTS, FoodTable.INSTANCE::dishKey);
     /** The score of the player's home (house.Houses keeps the house itself; this copy feeds the multiplier). */
     private double houseScore;
+    // Temporary shelter is checked in the world. Never store it as the score of a claimed house.
+    private double shelterScore;
+
+    public boolean shelter(double score) {
+        if (shelterScore == score) return false;
+        shelterScore = score;
+        return true;
+    }
     /** Open main-inventory rows (exile-rules Inventory): always 1 in play (the backpack carries the rest); storage's InventoryLock reads it. */
     private int inventoryRows = com.cybersicilian.exile.rules.Inventory.START_ROWS;
 
@@ -56,10 +64,11 @@ public final class PlayerData implements INBTSerializable<CompoundTag> {
     /** Set by house.Houses whenever the player's home is scanned. */
     public void setHouseScore(double score) { houseScore = Math.max(0, score); }
 
-    public double homeScore() { return houseScore; }
+    public double homeScore() { return Math.max(houseScore, shelterScore); }
 
     /** The home half as it counts: the house's own only while rested ({@link Rest}, #854). */
-    public double homeMultiplier() { return Rest.homeMultiplier(HomeScore.homeMultiplier(homeScore(), CFG), rested); }
+    public double homeMultiplier() { return Math.max(Rest.homeMultiplier(HomeScore.homeMultiplier(houseScore, CFG), rested),
+            HomeScore.homeMultiplier(shelterScore, CFG)); }
 
     /** The morning of the last night slept in your own bed, or a Vigil day ({@link Rest}); saved. */
     private long lastRestDay = Rest.UNKNOWN;

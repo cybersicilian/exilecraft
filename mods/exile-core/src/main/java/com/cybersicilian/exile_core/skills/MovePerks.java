@@ -113,11 +113,11 @@ public final class MovePerks {
         if (now.sprinting() && ExileSkills.has(p, GHOST_STEP)) ghostStep(p);
         if (now.sprinting() && p.onGround() && ExileSkills.has(p, CORNER)) corner(p, was.yaw(), now.yaw());
         if (ExileSkills.has(p, ROPE_CLIMB) && tryRopeClimb(p)) return;
+        if (!p.isInWater() && p.horizontalCollision && p.isCrouching() && ExileSkills.has(p, MOUNTAINEER) && tryMountaineer(p)) return;
         if (!p.onGround() && !p.isInWater()) {
             if (ExileSkills.has(p, AIR_TURN)) corner(p, was.yaw(), now.yaw());
             if (ExileSkills.has(p, CHIMNEY) && tryChimney(p)) return;
             if (ExileSkills.has(p, SHIMMY) && tryShimmy(p)) return;
-            if (ExileSkills.has(p, MOUNTAINEER) && tryMountaineer(p)) return;
             if (ExileSkills.has(p, LEDGE_VAULT) && tryLedgeVault(p)) return;
             if (ExileSkills.has(p, LEDGE_CATCH) && tryLedgeCatch(p)) return;
             if (ExileSkills.has(p, AGILITY_WALL_KICK) && tryAgilityWallKick(p)) return;
@@ -172,16 +172,34 @@ public final class MovePerks {
     /** Mountaineer: moving into natural stone while sneaking climbs natural cliff faces. */
     static boolean tryMountaineer(ServerPlayer p) {
         if (!p.horizontalCollision || !p.isCrouching()) return false;
-        net.minecraft.core.BlockPos face = p.blockPosition().relative(p.getDirection());
-        net.minecraft.world.level.block.state.BlockState s = p.level().getBlockState(face);
-        if (!s.is(net.minecraft.tags.BlockTags.BASE_STONE_OVERWORLD)
-                && !s.is(net.minecraft.tags.BlockTags.TERRACOTTA)
-                && !s.is(net.minecraft.tags.BlockTags.BASE_STONE_NETHER)
-                && !s.is(net.minecraft.world.level.block.Blocks.RED_SANDSTONE)
-                && !s.is(net.minecraft.world.level.block.Blocks.END_STONE)
-                && !s.is(net.minecraft.world.level.block.Blocks.DRIPSTONE_BLOCK)
-                && !s.is(net.minecraft.world.level.block.Blocks.CALCITE)
-                && !s.is(net.minecraft.world.level.block.Blocks.SANDSTONE)) return false;
+        var contact = p.getBoundingBox().inflate(.025, -.02, .025);
+        boolean rock = false;
+        for (var pos : net.minecraft.core.BlockPos.betweenClosed(
+                net.minecraft.core.BlockPos.containing(contact.minX, contact.minY, contact.minZ),
+                net.minecraft.core.BlockPos.containing(contact.maxX, contact.maxY, contact.maxZ))) {
+            if (!p.level().isLoaded(pos)) continue;
+            var state = p.level().getBlockState(pos);
+            if (!(state.is(Tags.Blocks.STONES) || state.is(Tags.Blocks.ORES)
+                    || state.is(net.minecraft.tags.BlockTags.BASE_STONE_OVERWORLD)
+                    || state.is(net.minecraft.tags.BlockTags.BASE_STONE_NETHER)
+                    || state.is(net.minecraft.tags.BlockTags.TERRACOTTA)
+                    || state.is(net.minecraft.world.level.block.Blocks.RED_SANDSTONE)
+                    || state.is(net.minecraft.world.level.block.Blocks.END_STONE)
+                    || state.is(net.minecraft.world.level.block.Blocks.DRIPSTONE_BLOCK)
+                    || state.is(net.minecraft.world.level.block.Blocks.CALCITE)
+                    || state.is(net.minecraft.world.level.block.Blocks.OBSIDIAN)
+                    || state.is(net.minecraft.world.level.block.Blocks.BASALT)
+                    || state.is(net.minecraft.world.level.block.Blocks.SMOOTH_BASALT)
+                    || state.is(net.minecraft.world.level.block.Blocks.SANDSTONE))) continue;
+            var shape = state.getCollisionShape(p.level(), pos);
+            if (!shape.isEmpty() && net.minecraft.world.phys.shapes.Shapes.joinIsNotEmpty(
+                    shape.move(pos.getX(), pos.getY(), pos.getZ()), net.minecraft.world.phys.shapes.Shapes.create(contact),
+                    net.minecraft.world.phys.shapes.BooleanOp.AND)) {
+                rock = true;
+                break;
+            }
+        }
+        if (!rock) return false;
         p.setDeltaMovement(p.getDeltaMovement().x * 0.5, 0.22, p.getDeltaMovement().z * 0.5);
         p.resetFallDistance();
         p.hurtMarked = true;
@@ -204,7 +222,7 @@ public final class MovePerks {
         for (var foe : p.level().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(.12),
                 le -> le instanceof Enemy && le.isAlive() && p.hasLineOfSight(le))) {
             Vec3 away = foe.position().subtract(p.position()).normalize();
-            foe.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 2));
+            CombatBalance.stagger(foe, 40, 2, 0);
             foe.knockback(.9, -away.x, -away.z);
             PerkAction.state(p).remove("wallImpact");
             break;

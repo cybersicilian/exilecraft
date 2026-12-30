@@ -157,7 +157,11 @@ public final class PostersGameTest {
         RaidData raids = RaidData.get(server);
         RaidLeader vosk = new RaidLeader(UUID.randomUUID(), "Vosk", s.id, s.name);
         vosk.raidsLed = 40;   // away oftener than any other test's leader: the most wanted
-        vosk.escape(town.center.getX() + 300, town.center.getZ());
+        vosk.escape(town.center.getX() - 300, town.center.getZ());
+        vosk.seen(new RaidLeader.Sighting(town.dimension, town.center.getX() + 30, town.center.getY(),
+                town.center.getZ(), 4), s.id);
+        h.assertTrue(Posters.asked(town, vosk, 11).equals(net.minecraft.network.chat.Component.translatable(
+                "exile_legends.poster.unseen")), "Old reports must expire");
         net.minecraft.world.entity.monster.Zombie body = h.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.ZOMBIE, new BlockPos(2, 2, 2));
         raids.leaders.put(vosk.id, vosk);
         raids.leaderEntities.put(vosk.id, body.getUUID());
@@ -173,7 +177,7 @@ public final class PostersGameTest {
                 wrong = !Posters.hand(hunter, vosk) ? "no poster handed to a hunter with Wanted Poster"
                         : Posters.hand(hunter, vosk) ? "a second poster for the same leader"
                         : Posters.posterOf(server, hunter.getInventory().getItem(0)).filter(l -> l == vosk).isEmpty() ? "the sheet does not name its leader"
-                        : !Posters.asked(town, vosk).equals(net.minecraft.network.chat.Component.translatable("exile_legends.poster.seen", "east"))
+                        : !Posters.asked(town, vosk, 5).equals(net.minecraft.network.chat.Component.translatable("exile_legends.poster.seen", "east"))
                                 ? "its own town should say it made off to the east"
                         : LairAsks.mostWanted(server).filter(l -> l == vosk).isEmpty() ? "the leader away oftenest is not the most wanted"
                         : !LairAsks.posted(server, s, hunter, vosk) ? "its own town's board does not carry its poster"
@@ -203,7 +207,7 @@ public final class PostersGameTest {
                         : vosk.status != RaidLeader.Status.DEAD ? "handed over, the leader's raiding is not over"
                         : body.isAlive() ? "handed over, the body still stands"
                         : raids.leaderEntities.containsKey(vosk.id) ? "the raid save still names the body"
-                        : !Posters.asked(town, vosk).equals(net.minecraft.network.chat.Component.translatable("exile_legends.poster.done"))
+                        : !Posters.asked(town, vosk, 5).equals(net.minecraft.network.chat.Component.translatable("exile_legends.poster.done"))
                                 ? "asked about a leader brought in, the town should say it is done for" : null;
             }
             if (wrong == null) {

@@ -40,7 +40,7 @@ public final class CompanionPerks {
     private CompanionPerks() {}
 
     public static void init() {
-        NeoForge.EVENT_BUS.addListener(CompanionPerks::onPet);
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, CompanionPerks::onPet);
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, CompanionPerks::onDeath);
         NeoForge.EVENT_BUS.addListener(CompanionPerks::onHit);
         NeoForge.EVENT_BUS.addListener(CompanionPerks::onTick);
@@ -51,6 +51,11 @@ public final class CompanionPerks {
                 && e.getItemStack().isEmpty() && e.getTarget() instanceof Animal a && NicheActs.real(p)) {
             a.getPersistentData().putUUID(PETTED_BY, p.getUUID());
         }
+    }
+
+    public static boolean trusts(LivingEntity mob, net.minecraft.world.entity.player.Player p) {
+        return PerkAction.active(mob,"calm") && PerkAction.state(mob).hasUUID("friend")
+                && PerkAction.state(mob).getUUID("friend").equals(p.getUUID());
     }
 
     private static boolean pettedBy(LivingEntity a, ServerPlayer p) {
@@ -70,6 +75,7 @@ public final class CompanionPerks {
         e.setCanceled(true);
         mount.setHealth(1.0F);
         mount.ejectPassengers();
+        MountCare.home((Animal) mount,p);
         mount.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, LIMP, 2));
         mount.level().playSound(null, mount.blockPosition(), SoundEvents.HORSE_HURT, SoundSource.NEUTRAL, 1.0F, 0.6F);
     }

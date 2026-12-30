@@ -125,7 +125,7 @@
           "text": "buy a round and everyone in the tavern hears one piece of your news",
           "level": 65,
           "needs": "a tavern",
-          "how": "Alt + Use · Share news over a round."
+          "how": "Alt + Use · Buy a round to share a named paper or news you heard."
         },
         {
           "id": "ceasefire",

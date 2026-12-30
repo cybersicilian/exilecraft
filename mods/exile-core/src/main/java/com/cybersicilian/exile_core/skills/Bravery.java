@@ -6,6 +6,8 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.net.ToClient;
 import java.util.List;
+import java.util.Map;
+import java.util.WeakHashMap;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.FriendlyByteBuf;
@@ -60,6 +62,9 @@ public final class Bravery {
         @Override
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
+
+    private static final Map<LivingEntity, Long> wounds = new WeakHashMap<>();
+    private static final Map<ServerPlayer, Long> inspired = new WeakHashMap<>();
 
     private Bravery() {}
 
@@ -120,22 +125,38 @@ public final class Bravery {
         }
         if (!daunting) return;
         if (ExileSkills.has(p, FIRST_IN) && foe.getHealth() + e.getNewDamage() >= foe.getMaxHealth()) firstIn(p, foe);
+        if (foe.getMaxHealth() < p.getMaxHealth() * DAUNTING) return;
+        if (ExileSkills.has(p, DONT_LOOK_AWAY)) wounds.put(foe, foe.level().getGameTime() + 100);
         if (ExileSkills.has(p, LEAD)) lead(p);
     }
 
     /** First In: the opening blow draws the foe and staggers it. */
     private static void firstIn(ServerPlayer p, LivingEntity foe) {
         if (foe instanceof Mob mob) mob.setTarget(p);
-        foe.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, STAGGER_TICKS, 2), p);
-        foe.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, STAGGER_TICKS, 0), p);
+        CombatBalance.stagger(foe, STAGGER_TICKS, 2, 1);
     }
 
-    /** Lead by Example: allies near see as steadily as this player does, for a while. */
+    private static boolean fear(Holder<MobEffect> effect) {
+        return effect.unwrapKey().map(k -> k.location().getPath().endsWith("fear")).orElse(false);
+    }
+
+    private static boolean active(Map<? extends LivingEntity, Long> timers, LivingEntity who) {
+        Long until = timers.get(who);
+        if (until == null) return false;
+        if (who.level().getGameTime() < until) return true;
+        timers.remove(who);
+        return false;
+    }
+
     private static void lead(ServerPlayer p) {
-        if (!NicheActs.rationed(p, "brave_lead", LEND_TICKS / 2)) return;
-        Sync lent = state(p, LEND_TICKS);
-        for (Player other : p.level().players()) {
-            if (other != p && other instanceof ServerPlayer ally && ally.distanceTo(p) <= LEAD_RANGE) ToClient.send(ally, lent);
+        long end = p.level().getGameTime() + LEND_TICKS;
+        for (ServerPlayer ally : p.serverLevel().players()) {
+            if (ally == p || !ally.isAlive() || ally.distanceTo(p) > LEAD_RANGE
+                    || !SentinelPerks.ally(p, ally) && !p.isAlliedTo(ally)) continue;
+            if (Long.valueOf(end).equals(inspired.put(ally, end))) continue;
+            for (var effect : List.copyOf(ally.getActiveEffects()))
+                if (fear(effect.getEffect())) ally.removeEffect(effect.getEffect());
+            ToClient.send(ally, new Sync(FEARLESS, 1, LEND_TICKS));
         }
     }
 
@@ -143,10 +164,12 @@ public final class Bravery {
     @SubscribeEvent
     public void onTarget(LivingChangeTargetEvent e) {
         if (!(e.getEntity() instanceof Mob mob) || !(mob instanceof Enemy)) return;
-        if (!(e.getNewAboutToBeSetTarget() instanceof ServerPlayer hurt) || hurt.getHealth() >= hurt.getMaxHealth() * HALF) return;
+        LivingEntity hurt = e.getNewAboutToBeSetTarget();
+        if (hurt == null || hurt.level().isClientSide || hurt.getHealth() >= hurt.getMaxHealth() * HALF) return;
         for (Player other : hurt.level().players()) {
             if (other == hurt || !NicheActs.real(other) || !other.isAlive() || other.distanceTo(hurt) > STEP_RANGE) continue;
-            if (!mob.canAttack(other) || !ExileSkills.has((ServerPlayer) other, STEP_IN)) continue;
+            if (!(other instanceof ServerPlayer guard) || !mob.canAttack(guard) || !ExileSkills.has(guard, STEP_IN)
+                    || !SentinelPerks.ally(guard, hurt) && !guard.isAlliedTo(hurt)) continue;
             e.setNewAboutToBeSetTarget(other);
             return;
         }
@@ -155,25 +178,41 @@ public final class Bravery {
     /** Outnumbered: with three or more hostiles on you, Weakness and Slowness can't take hold. */
     @SubscribeEvent
     public void onEffect(MobEffectEvent.Applicable e) {
+        if (e.getEntity() instanceof ServerPlayer ally && active(inspired, ally)
+                && e.getEffectInstance() != null && fear(e.getEffectInstance().getEffect())) {
+            e.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
+            return;
+        }
         if (e.getEffectInstance() == null || !HOLDS.contains(e.getEffectInstance().getEffect())) return;
         if (e.getEntity() instanceof ServerPlayer p && NicheActs.real(p) && ExileSkills.has(p, OUTNUMBERED) && outnumbered(p)) {
             e.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
         }
     }
 
-    /** Don't Look Away: a daunting foe can't heal while your blow is fresh (vanilla remembers it for five seconds). */
+    /** Another attacker taking kill credit cannot shorten a fresh wound. */
     @SubscribeEvent
     public void onHeal(LivingHealEvent e) {
-        if (e.getEntity() instanceof Enemy && e.getEntity().getKillCredit() instanceof ServerPlayer p && NicheActs.real(p)
-                && ExileSkills.has(p, DONT_LOOK_AWAY) && daunting(e.getEntity(), p)) e.setCanceled(true);
+        if (!e.getEntity().level().isClientSide && active(wounds, e.getEntity())) e.setCanceled(true);
     }
 
     /** What the client knows of its own nerve, read by the view mixins each frame. No client classes. */
+    @net.neoforged.fml.common.EventBusSubscriber(modid=ExileCore.MODID, value=net.neoforged.api.distmarker.Dist.CLIENT)
     public static final class ClientState {
         /** Perception ships its shake at full strength with no setting for it; the pack halves it (Ian, 2 Dec 2026). */
         public static final float PERCEPTION = 0.5F;
         private static volatile Sync own = new Sync(1, 0, 0), lent = own;
         private static volatile long lentUntil;
+
+        @SubscribeEvent
+        public static void tick(net.neoforged.neoforge.client.event.ClientTickEvent.Post event) {
+            if (lentUntil > 0 && !net.minecraft.client.Minecraft.getInstance().isPaused()) lentUntil--;
+        }
+
+        @SubscribeEvent
+        public static void logout(net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingOut event) {
+            lentUntil = 0;
+            own = new Sync(1, 0, 0);
+        }
 
         private ClientState() {}
 
@@ -183,11 +222,11 @@ public final class Bravery {
                 return;
             }
             lent = s;
-            lentUntil = System.currentTimeMillis() + s.lent() * 50L;
+            lentUntil = s.lent();
         }
 
         private static Sync now() {
-            return lent.calm() > own.calm() && System.currentTimeMillis() < lentUntil ? lent : own;
+            return lent.calm() > own.calm() && lentUntil > 0 ? lent : own;
         }
 
         /** How much of a shake, blur or muffle is left: 1 for none of the skill, 0 for Fearless. */

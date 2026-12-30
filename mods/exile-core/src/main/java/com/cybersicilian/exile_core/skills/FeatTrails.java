@@ -28,6 +28,24 @@ import net.minecraft.world.level.material.MapColor;
 
 final class FeatTrails {
     record Print(BlockPos pos, String name, String meal, long time, long hour, boolean web, long ate) {}
+    /** A top face need not be a full cube. Test a landing with this character's actual hitbox. */
+    private static String bearing(PerkAction c) {
+        if (!c.s.canSurvive(c.l, c.b)) return "↓";
+        if (c.s.getBlock() instanceof FallingBlock && FallingBlock.isFree(c.l.getBlockState(c.b.below()))) return "↓";
+        if (c.s.is(Blocks.SCAFFOLDING) && ScaffoldingBlock.getDistance(c.l, c.b) >= 7) return "↓";
+        var feet = net.minecraft.world.phys.shapes.CollisionContext.of(c.p);
+        var shape = c.s.getCollisionShape(c.l, c.b, feet);
+        if (shape.isEmpty()) return "↓";
+        var centre = c.b.getCenter();
+        for (var box : shape.toAabbs()) {
+            var landing = c.p.getBoundingBox().move(centre.x - c.p.getX(), c.b.getY() + box.maxY - c.p.getY(),
+                    centre.z - c.p.getZ());
+            if (box.move(c.b).intersects(landing.move(0, -.001, 0)) && c.l.noCollision(c.p, landing))
+                return "✓";
+        }
+        return "↓";
+    }
+
     private static boolean landmark(PerkAction c) {
         String dim = c.l.dimension().location().toString();
         var all = c.data.getCompound("landmarks");
@@ -83,14 +101,9 @@ final class FeatTrails {
                 c -> c.h.isEmpty() && (c.data.contains("landmarks") || c.data.contains("at:landmark"))
                         || c.block && c.h.is(Items.PAPER), FeatTrails::landmark);
         act("homing", "Follow your trail back.", c -> true, FeatTrails::retrace);
-        act("shortcut_nose", "Look along a passage to check your trail.", c -> true, c -> passage(c, true));
-        act("dead_end_sense", "Look down a tunnel.", c -> true, c -> passage(c, false));
-        act("bridge_sense", "Inspect a bridge or branch.",
-                c
-                -> c.block,
-                c
-                -> c.say(c.s.isFaceSturdy(c.l, c.b, Direction.UP) && !(c.s.getBlock() instanceof FallingBlock) ? "✓"
-                                                                                                               : "↓"));
+        act("shortcut_nose", "Look along a passage to check your trail.", c -> true, FeatTrails::passage);
+        act("dead_end_sense", "Look down a tunnel.", c -> true, PassageSurvey::inspect);
+        act("bridge_sense", "Inspect a bridge or branch.", c -> c.block, c -> c.say(bearing(c)));
         act("ford_finder", "Watch an animal beside water.",
                 c -> c.mob instanceof Animal, c -> {
                     if (!ford(c, c.mob.blockPosition())) return false;
@@ -283,7 +296,7 @@ final class FeatTrails {
         sign(map, "Trail · " + day(c.p));
         return c.make(map);
     }
-    static boolean passage(PerkAction c, boolean familiar) {
+    static boolean passage(PerkAction c) {
         var route = c.data.getCompound("route");
         var queue = new ArrayDeque<BlockPos>();
         var seen = new HashSet<BlockPos>();
@@ -296,12 +309,11 @@ final class FeatTrails {
                     || !c.l.hasChunkAt(b) || !c.l.getBlockState(b).getCollisionShape(c.l, b).isEmpty()
                     || !c.l.getBlockState(b.above()).getCollisionShape(c.l, b.above()).isEmpty())
                 continue;
-            if (familiar ? !b.closerThan(start, 4) && route.contains(Long.toString(b.asLong()))
-                         : !b.closerThan(start, 12))
+            if (!b.closerThan(start, 4) && route.contains(Long.toString(b.asLong())))
                 return guide(c.p, b);
             for (Direction side : Direction.Plane.HORIZONTAL) queue.add(b.relative(side));
         }
-        return c.say(familiar ? "—" : "Dead end");
+        return c.say("—");
     }
     static boolean ford(PerkAction c, BlockPos base) {
         for (var b : BlockPos.withinManhattan(base, 12, 2, 12))

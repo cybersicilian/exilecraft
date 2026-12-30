@@ -80,7 +80,7 @@
           "text": "a patch you mark shows on your map with its regrowth",
           "level": 25,
           "needs": "a map",
-          "how": "Mark a patch of wild plants to show it on your map with its regrowth."
+          "how": "Use a map on a plant. Hold the map to update the pin’s growth. A question mark means the area is unloaded."
         },
         {
           "id": "wild_cutting",
@@ -142,7 +142,7 @@
           "text": "a bait jar that draws a biome's critters at night",
           "level": 25,
           "needs": "a bait jar",
-          "how": "Set a bait jar at night to draw a biome's critters."
+          "how": "At night crouch and use a honey bottle or bait jar on a wild plant or log."
         },
         {
           "id": "terrarium",
@@ -158,7 +158,7 @@
           "text": "fireflies and glow critters in jars light a room",
           "level": 65,
           "needs": "a jar",
-          "how": "Keep fireflies and glow critters in jars to light a room."
+          "how": "Crouch and use a glass bottle on a firefly. For other glow critters, crouch and use their filled jar with an empty hand."
         },
         {
           "id": "collector",
@@ -196,7 +196,7 @@
           "text": "strip bark from wild trees to tan hides at the tanning rack, without alum",
           "level": 15,
           "needs": "a tanning rack",
-          "how": "Strip bark from wild trees and use it at the tanning rack instead of alum."
+          "how": "Strip bark with an axe. Use a raw hide on an empty drying rack with the bark in your other hand."
         },
         {
           "id": "wild_fibre",
@@ -220,7 +220,7 @@
           "text": "find tinder anywhere and start a fire in the rain",
           "level": 65,
           "needs": "a bow drill",
-          "how": "Works by itself: your bow drill catches in the rain as in the dry."
+          "how": "Crouch and use a bow drill in the air for dry kindling. The drill catches in rain as in dry weather."
         },
         {
           "id": "off_the_land",

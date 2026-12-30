@@ -103,12 +103,12 @@ public final class SuperskillsGameTest {
             data.progress().restorePerk("combat.rout");
             Zombie z = zombie(helper, 1), other = zombie(helper, 2);
             strike(p, z, Items.IRON_SWORD);
-            if (z.hasEffect(MobEffects.MOVEMENT_SLOWDOWN)) return "one weapon staggered";
+            if (CombatBalance.staggered(z)) return "one weapon staggered";
             strike(p, z, Items.BOW);   // a bow struck with is no weapon kind
-            if (z.hasEffect(MobEffects.MOVEMENT_SLOWDOWN)) return "a bow's stave staggered";
+            if (CombatBalance.staggered(z)) return "a bow's stave staggered";
             z.invulnerableTime = 0;
             z.hurt(p.damageSources().arrow(new net.minecraft.world.entity.projectile.Arrow(helper.getLevel(), p, new ItemStack(Items.ARROW), null), p), 1);
-            if (!z.hasEffect(MobEffects.MOVEMENT_SLOWDOWN)) return "a second kind didn't stagger";
+            if (!CombatBalance.staggered(z)) return "a second kind didn't stagger";
             other.setTarget(p);
             z.invulnerableTime = 0;
             z.hurt(p.damageSources().playerAttack(p), 1000);

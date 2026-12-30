@@ -86,8 +86,8 @@ public final class ArmsPerks {
         LivingEntity foe = e.getEntity();
         if (e.getSource().getEntity() instanceof ServerPlayer p && e.getSource().getDirectEntity() == p && foe != p
                 && CombatEvents.classOf(p.getMainHandItem()) == Skill.SUMMONING && has(p, BATON)) {
-            for (Mob m : p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(BATON_REACH), m -> m.isAlive() && mine(m, p) && m != foe)) {
-                m.setTarget(foe);
+            if (e.getNewDamage() > 0 && !(foe instanceof Mob pet && FieldOrders.mine(pet,p)) && !SentinelPerks.ally(p,foe)) {
+                for (Mob m : FieldOrders.units(p)) if (m != foe && m.canAttack(foe)) m.setTarget(foe);
             }
         }
         ServerPlayer gunner = gunner(e.getSource().getDirectEntity());
@@ -123,14 +123,13 @@ public final class ArmsPerks {
     /** Salvage. */
     private static void onDrops(LivingDropsEvent e) {
         Entity killer = e.getSource().getEntity();
-        if (killer == null || !killer.getType().is(SkillActs.MINIONS) || !(killer instanceof OwnableEntity o) || o.getOwnerUUID() == null
-                || !(e.getEntity().level() instanceof ServerLevel level)) return;
-        UUID owner = o.getOwnerUUID();
-        if (!(level.getPlayerByUUID(owner) instanceof ServerPlayer p) || p.distanceToSqr(killer) > BATON_REACH * BATON_REACH || !has(p, SALVAGE)) return;
-        for (ItemEntity drop : e.getDrops()) {
-            drop.setPos(p.getX(), p.getY(), p.getZ());
-            drop.setDeltaMovement(Vec3.ZERO);
-        }
+        if (!(killer instanceof Mob unit) || !(e.getEntity().level() instanceof ServerLevel level)) return;
+        UUID owner = Servants.ownerOf(unit);
+        if (owner == null && unit instanceof OwnableEntity o) owner = o.getOwnerUUID();
+        if (owner == null || !(level.getPlayerByUUID(owner) instanceof ServerPlayer p)
+                || !FieldOrders.mine(unit,p) || !has(p, SALVAGE)) return;
+        for (var drop : e.getDrops()) drop.getPersistentData().putUUID("exile_salvage", unit.getUUID());
+        PerkAction.start(unit,"salvage",600);
     }
 
     /** Through and Through: a round's hit on wood, glass or leaves doesn't stop it. */
@@ -157,13 +156,21 @@ public final class ArmsPerks {
                 m.addEffect(new MobEffectInstance(MobEffects.CONFUSION, SHOCKED, 0), gunner);
             }
         }
-        if (!(shot.getOwner() instanceof Mob firer)) return;
-        Vec3 at = e.getExplosion().center();
-        for (ServerPlayer p : e.getLevel().getEntitiesOfClass(ServerPlayer.class, new net.minecraft.world.phys.AABB(at, at).inflate(COUNTER_REACH))) {
-            if (has(p, COUNTER)) {
-                firer.addEffect(new MobEffectInstance(MobEffects.GLOWING, MARKED, 0, false, false));
-                return;
-            }
+        if (e.getLevel() instanceof ServerLevel level) counter(level, shot, e.getExplosion().center());
+    }
+
+    static void counter(ServerLevel level, Projectile shot, Vec3 impact) {
+        var info = shot.getPersistentData().getCompound("exile_actions");
+        if (info.getBoolean("counter_called")) return;
+        if (!info.contains("exile_muzzle") && !(shot.getOwner() instanceof net.minecraft.world.entity.monster.Enemy)) return;
+        info.putBoolean("counter_called", true);
+        Entity firer = info.hasUUID("exile_shooter") ? level.getEntity(info.getUUID("exile_shooter")) : shot.getOwner();
+        var from = info.contains("exile_muzzle") ? net.minecraft.core.BlockPos.of(info.getLong("exile_muzzle"))
+                : shot.getOwner().blockPosition();
+        for (var p : level.players()) {
+            if (p.distanceToSqr(impact) > COUNTER_REACH * COUNTER_REACH || p == firer
+                    || firer != null && (p.isAlliedTo(firer) || SentinelPerks.ally(p, firer)) || !has(p, COUNTER)) continue;
+            FeatKit.guide(p, from);
         }
     }
 }

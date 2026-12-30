@@ -148,6 +148,7 @@ public class KilnHatchBlock extends BaseEntityBlock implements Heat.Source {
         }
         float share = Waits.share(kiln, (float) kiln.progress(), kiln.burnLeft(), !kiln.damped(), level.getGameTime());
         if (random.nextInt(3) == 0) level.addParticle(ParticleTypes.SMALL_FLAME, x, y, z, 0, 0.01, 0);
-        Waits.smoke(level, x, pos.getY() + 0.9, z, share, random);
+        if (!com.cybersicilian.exile_core.food.campfire.Flues.vented(level, pos))
+            Waits.smoke(level, x, pos.getY() + 0.9, z, share, random);
     }
 }

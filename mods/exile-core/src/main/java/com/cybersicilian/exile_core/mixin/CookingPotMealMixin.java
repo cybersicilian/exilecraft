@@ -49,6 +49,7 @@ abstract class CookingPotMealMixin extends BlockEntity {
     private double exile$load;
     @Unique
     private int exile$mealBefore;
+    @Unique private boolean exile$lost;
 
     /**
      * Hot and clean, tainted and clean meals of a kind still share the meal slot (both loads pool, #2797, #2811) instead
@@ -69,9 +70,16 @@ abstract class CookingPotMealMixin extends BlockEntity {
         return merges;
     }
 
-    @Inject(method = "processCooking", at = @At("HEAD"), require = 0)
-    private void exile$readTaint(CallbackInfoReturnable<Boolean> cir) {
+    // cookTime has reset, but the new meal, its container and the ingredients have not moved.
+    @Inject(method = "processCooking", at = @At(value = "INVOKE",
+            target = "Lvectorwing/farmersdelight/common/crafting/CookingPotRecipe;getOutputContainer()Lnet/minecraft/world/item/ItemStack;"),
+            cancellable = true)
+    private void exile$readTaint(CallbackInfoReturnable<Boolean> cir,
+            @com.llamalad7.mixinextras.sugar.Local(argsOnly = true) RecipeHolder<?> recipe) {
         if (level == null || level.isClientSide()) return;
+        var outcome = Vessels.outcome(this,recipe.id());
+        exile$lost = outcome == Vessels.Outcome.LOST;
+        if (outcome == Vessels.Outcome.SAVED) { cir.setReturnValue(false); return; }
         List<ItemStack> one = new ArrayList<>();
         IItemHandler inv = getInventory();
         for (int i = 0; i < INGREDIENT_SLOTS && i < inv.getSlots(); i++) {
@@ -89,8 +97,9 @@ abstract class CookingPotMealMixin extends BlockEntity {
         RecipeHolder<?> recipe = ((RecipeCraftingHolder) (Object) this).getRecipeUsed();
         if (recipe == null) return;
         ItemStack meal = recipe.value().getResultItem(level.registryAccess());
-        if (Vessels.botches(this, recipe.id())) {
-            getMeal().shrink(meal.getCount());
+        if (exile$lost) {
+            int loss = Math.min(meal.getCount(), getMeal().getCount()-exile$mealBefore);
+            if (loss > 0) getMeal().shrink(loss);
             return;
         }
         int made = getMeal().getCount() - exile$mealBefore;

@@ -134,6 +134,10 @@ public final class Watch {
     }
 
     /** Whether {@code guard} is on {@code who}'s payroll today (Bribery's On the Payroll; Bought reads it). */
+    public static boolean paidThisWeek(ServerLevel level, UUID guard, UUID who) {
+        return WatchData.get(level.getServer()).paidThisWeek(guard, who, day(level));
+    }
+
     public static boolean onPayroll(ServerLevel level, UUID guard, UUID who) {
         return WatchData.get(level.getServer()).onPayroll(guard, who, day(level));
     }

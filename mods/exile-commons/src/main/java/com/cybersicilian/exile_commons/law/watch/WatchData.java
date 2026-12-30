@@ -170,6 +170,11 @@ public final class WatchData extends SavedData {
     }
 
     /** Whether {@code guard} looks away from {@code character} today: bribed often enough, lately enough. */
+    boolean paidThisWeek(UUID guard, UUID character, long today) {
+        Bribes b = bribes.get(key(guard, character));
+        return b != null && today >= b.lastDay && today - b.lastDay < WatchRules.PAYROLL_DAYS;
+    }
+
     boolean onPayroll(UUID guard, UUID character, long today) {
         Bribes b = bribes.get(key(guard, character));
         return b != null && WatchRules.onPayroll(b.count, b.lastDay, today);

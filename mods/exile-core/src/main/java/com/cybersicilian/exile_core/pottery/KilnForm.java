@@ -108,7 +108,8 @@ public final class KilnForm implements FormedBehaviour, MachinePanelSource {
             kiln.damp(!MachineSettings.running(machine));
             kiln.route(Fittings.fitted(machine, "exhaust").orElse(null));
             var outlet = kiln.exhaust(kiln.getBlockPos());
-            if (kiln.lit() && !kiln.damped() && !outlet.equals(kiln.getBlockPos()) && machine.level() instanceof ServerLevel level)
+            if (kiln.lit() && !kiln.damped() && !outlet.equals(kiln.getBlockPos()) && machine.level() instanceof ServerLevel level
+                    && (level.canSeeSky(outlet) || !com.cybersicilian.exile_core.food.campfire.Flues.vented(level, kiln.getBlockPos())))
                 level.sendParticles(net.minecraft.core.particles.ParticleTypes.CAMPFIRE_COSY_SMOKE,
                         outlet.getX() + .5, outlet.getY() + .05, outlet.getZ() + .5, 2, .08, .1, .08, .012);
             CompoundTag data = machine.data();

@@ -226,8 +226,13 @@ public final class PickpocketGameTest {
         String fault = null;
         if (Pickpocket.open(plain, z)) fault = "a hostile's pocket needs Pocket a Mob";
         else if (Pickpocket.open(front, z)) fault = "from the front needs Bump";
-        else if (!Pickpocket.open(bump, z)) fault = "Bump lifts from the front";
+        else if (Pickpocket.open(bump, z)) fault = "Bump needs contact";
         else {
+            bump.moveTo(z.getX(), z.getY(), z.getZ() + .61);
+            LiftedMark.mark(z.getMainHandItem(), z.getUUID(), "Previous Owner");
+            if (!Pickpocket.open(bump, z)) fault = "Bump lifts on contact from the front";
+        }
+        if (fault == null) {
             Log log = new Log();
             String[] f = {null};
             pinned(0.99, 0, log, () -> {

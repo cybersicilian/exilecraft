@@ -67,20 +67,8 @@ public final class FeatCalls {
             return true;
         });
         act("bell_voice", "Ring nearby bells.", c -> true, c -> {
-            boolean rang = false;
-            for (BlockPos b : BlockSense.near(c.l, c.p.blockPosition(), 10,
-                    s -> s.getBlock() instanceof BellBlock || name(s).contains("wind_chime")
-                            || name(s).contains("windchime"), 32)) {
-                if (!allowed(c.p, b)) continue;
-                if (c.l.getBlockState(b).getBlock() instanceof BellBlock bell)
-                    rang |= bell.attemptToRing(c.p, c.l, b, c.p.getDirection());
-                else {
-                    c.l.playSound(null, b, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 1, 1);
-                    c.l.gameEvent(c.p, net.minecraft.world.level.gameevent.GameEvent.BLOCK_ACTIVATE, b);
-                    rang = true;
-                }
-            }
-            return rang;
+            sound(c.p, SoundEvents.RAVAGER_ROAR, 1.4f);
+            return ring(c.p);
         });
         act("glass_voice", "Crack a pane or an empty bottle.",
                 c -> c.h.is(Items.GLASS_BOTTLE) || c.edit() && c.at(".*glass_pane"), c -> {
@@ -128,6 +116,31 @@ public final class FeatCalls {
             return c.buff("brave", 1200);
         });
     }
+    /** The pack's animated Nautilus chime uses its registered sound in animateTick.
+     * Decorative chimes without a sound borrow its voice, or a resonant vanilla chime. */
+    static boolean ring(ServerPlayer p) {
+        if (!feat(p, "bell_voice")) return false;
+        var level = p.serverLevel();
+        boolean rang = false;
+        for (BlockPos b : BlockSense.near(level, p.blockPosition(), 10, s -> s.getBlock() instanceof BellBlock
+                || name(s).contains("wind_chime") || name(s).contains("windchime"), 32)) {
+            if (!allowed(p, b)) continue;
+            if (level.getBlockState(b).getBlock() instanceof BellBlock bell) {
+                rang |= bell.attemptToRing(p, level, b, p.getDirection());
+            } else {
+                var sounds = BuiltInRegistries.SOUND_EVENT;
+                var id = BuiltInRegistries.BLOCK.getKey(level.getBlockState(b).getBlock());
+                var tone = sounds.getOptional(id).or(() -> sounds.getOptional(
+                        net.minecraft.resources.ResourceLocation.parse("dustydecorations:nautilus_wind_chime")))
+                        .orElse(SoundEvents.AMETHYST_BLOCK_CHIME);
+                level.playSound(null, b, tone, SoundSource.BLOCKS, .5f, .5f + level.random.nextFloat());
+                level.gameEvent(p, net.minecraft.world.level.gameevent.GameEvent.BLOCK_ACTIVATE, b);
+                rang = true;
+            }
+        }
+        return rang;
+    }
+
     static void hear(PlayLevelSoundEvent.AtEntity e) {
         if (!(e.getLevel() instanceof ServerLevel l) || !(e.getEntity() instanceof Animal a) || e.getSound() == null)
             return;

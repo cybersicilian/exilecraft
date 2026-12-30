@@ -101,7 +101,7 @@
           "text": "relight a snuffed TNT facing one way and it blasts only forward",
           "level": 90,
           "needs": "a snuffed TNT",
-          "how": "Relight a snuffed TNT facing one way so it blasts only forward."
+          "how": "Place TNT recovered by smothering it with sand. Face the blast direction, then sneak and light it with flint and steel."
         }
       ]
     }

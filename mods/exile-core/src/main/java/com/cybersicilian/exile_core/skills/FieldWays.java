@@ -60,7 +60,7 @@ final class FieldWays {
             }
         });
         add("bomb_squad.flag_it", "red banner", "Flag the charge for your party.",
-                c -> c.edit() && c.h.is(Items.RED_BANNER), c -> { c.h.shrink(1); party(c,c.b); return true; });
+                c -> c.h.is(Items.RED_BANNER) && c.edit() && ChargeMarks.near(c.l,c.b.relative(c.face)), ChargeMarks::flag);
         add("coaching.blow_the_whistle", "whistle or horn", "Point out your line of sight.",
                 c -> c.hand(".*(whistle|horn)"), c -> {
             sound(c.p,SoundEvents.NOTE_BLOCK_FLUTE.value(),2);
@@ -90,11 +90,10 @@ final class FieldWays {
                 c -> true, c -> { NavigationPerks.lead(c.p,BlockPos.containing(c.p.pick(128,1,false).getLocation()),12000); return true; });
         add("navigation.follow_the_water", "a stream", "Read the flow.",
                 c -> FieldCraft.byWater(c), c -> water(c));
-        add("observation.second_glance", "", "Inspect the same creature twice.",
-                c -> c.living!=null, c -> {
-            String id=c.target.getStringUUID();
-            if(id.equals(c.data.getString("glance"))) return c.say(ObservationPerks.weakSpot(c.p,c.target).orElse(label(c.target)+" · "+(int)c.living.getHealth()+"/"+(int)c.living.getMaxHealth()));
-            c.data.putString("glance",id); return ObservationPerks.tell(c.p,c.target);
+        add("observation.second_glance", "", "Inspect a block or creature twice.",
+                c -> c.block || c.target != null, c -> {
+            String odd = SecondGlance.read(c.p,c.target,c.b,true);
+            return c.say(odd == null ? "Look again" : odd);
         });
         add("observation.count_heads", "", "Count everyone in sight.",
                 c -> true, c -> c.say("× "+near(c.p,LivingEntity.class,24).stream().filter(c.p::hasLineOfSight).count()));
@@ -171,13 +170,20 @@ final class FieldWays {
     static void sync(ServerPlayer p) {
         var d=state(p);
         var rows=new ArrayList<String>(); rows.add("#pins");
-        for(String key:List.of("Cairn","Pack","Meeting")) if(d.contains("pin"+key) && d.getString("world"+key).equals(p.level().dimension().location().toString()))
+        for(String key:List.of("Cairn","Pack","Meeting","Charge")) if(d.contains("pin"+key) && d.getString("world"+key).equals(p.level().dimension().location().toString()))
             rows.add(key+" "+d.getLong("pin"+key));
         com.cybersicilian.exile_core.net.ToClient.send(p,new PerkAction.Choices(rows));
     }
     static void tick(ServerPlayer p) {
         if(p.tickCount%10!=0) return;
         var d=state(p); var l=p.serverLevel();
+        if (d.contains("pinCharge") && d.getString("worldCharge").equals(l.dimension().location().toString())) {
+            var pos = BlockPos.of(d.getLong("pinCharge"));
+            if (l.hasChunkAt(pos) && (!ChargeMarks.banner(l,pos) || !ChargeMarks.near(l,pos))) {
+                d.remove("pinCharge");
+                sync(p);
+            }
+        }
         if(has(p,"getting_lost.retrace") || has(p,"wayfarer.beaten_path") || active(p,"thread")) {
             var path=tracks.computeIfAbsent(p,key->new ArrayDeque<>());
             while(!path.isEmpty() && (path.getFirst().level!=l || path.getFirst().expires<l.getGameTime() || path.size()>=360)) path.removeFirst();

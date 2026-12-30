@@ -185,13 +185,15 @@ public final class WeatherAndSensePerks {
         BlockPos c = p.blockPosition(), best = null;
         double bestD = Double.MAX_VALUE;
         AABB box = new AABB(c).inflate(POWDER_REACH);
-        for (var x : level.getEntities((net.minecraft.world.entity.Entity) null, box, e -> e instanceof PrimedTnt || e instanceof ThrownCharge)) {
+        for (var x : level.getEntities((net.minecraft.world.entity.Entity) null, box, e -> e instanceof PrimedTnt || e instanceof ThrownCharge
+                || e instanceof net.minecraft.world.entity.item.ItemEntity drop && powder(drop.getItem()))) {
             double d = x.distanceToSqr(p);
-            if (d < bestD) { bestD = d; best = x.blockPosition(); }
+            if (d <= POWDER_REACH * POWDER_REACH && d < bestD) { bestD = d; best = x.blockPosition(); }
         }
         for (BlockPos pos : BlockPos.betweenClosed(c.offset(-POWDER_REACH, -POWDER_REACH, -POWDER_REACH), c.offset(POWDER_REACH, POWDER_REACH, POWDER_REACH))) {
-            if (!level.getBlockState(pos).is(Blocks.TNT)) continue;
             double d = pos.distSqr(c);
+            if (d >= bestD || d > POWDER_REACH * POWDER_REACH || !level.hasChunkAt(pos)
+                    || !level.getBlockState(pos).is(Blocks.TNT)) continue;
             if (d < bestD) { bestD = d; best = pos.immutable(); }
         }
         ChunkPos lo = new ChunkPos(c.offset(-POWDER_REACH, 0, -POWDER_REACH)), hi = new ChunkPos(c.offset(POWDER_REACH, 0, POWDER_REACH));
@@ -210,10 +212,15 @@ public final class WeatherAndSensePerks {
         return best;
     }
 
+    private static boolean powder(ItemStack s) {
+        return s.is(Items.GUNPOWDER) || s.is(Items.TNT) || BuiltInRegistries.ITEM.getKey(s.getItem()).getPath().contains("powder_bomb");
+    }
+
     static boolean holdsPowder(Container box) {
+        if (box instanceof net.minecraft.world.RandomizableContainer loot && loot.getLootTable() != null) return false;
         for (int i = 0; i < box.getContainerSize(); i++) {
             ItemStack s = box.getItem(i);
-            if (s.is(Items.GUNPOWDER) || s.is(Items.TNT) || BuiltInRegistries.ITEM.getKey(s.getItem()).getPath().contains("powder_bomb")) return true;
+            if (powder(s)) return true;
         }
         return false;
     }

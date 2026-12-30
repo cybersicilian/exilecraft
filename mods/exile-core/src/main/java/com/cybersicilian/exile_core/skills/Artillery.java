@@ -60,21 +60,39 @@ public final class Artillery {
             if (active(cannon, "crewed") && data.hasUUID("gunner") && !Characters.is(p, data.getUUID("gunner")))
                 return false;
             data.putUUID("gunner", Characters.id(p));
+            data.putLong("mount", pos.asLong());
+            // Index crewed mounts, without scanning all entities or limiting simultaneous guns by distance.
+            var ledger = state(p);
+            var mounts = ledger.getCompound("battery");
+            long now = l.getGameTime();
+            for (var id : java.util.Set.copyOf(mounts.getAllKeys()))
+                if (mounts.getCompound(id).getLong("until") <= now) mounts.remove(id);
+            var assignment = new CompoundTag();
+            assignment.putLong("until", now + 2400);
+            assignment.putLong("mount", pos.asLong());
+            assignment.putString("dimension", l.dimension().location().toString());
+            mounts.put(cannon.getStringUUID(), assignment);
+            ledger.put("battery", mounts);
             start(cannon, "crewed", 2400);
             sound(p, SoundEvents.LEVER_CLICK, 1);
             return true;
         }
-        if ((held.is(Items.FLINT_AND_STEEL) || held.is(Items.TORCH)) && has(p, BROADSIDE) && crewed(cannon, p)) {
+        if (((held.is(Items.FLINT_AND_STEEL) || held.is(com.cybersicilian.exile_core.explosive.Explosives.SLOW_MATCH.get())) || held.is(Items.TORCH)) && has(p, BROADSIDE) && crewed(cannon, p)) {
             if (!ready(p, "volley", 40))
                 return false;
-            for (var b : BlockSense.near(l, pos, 16, CbcMounts::isMount, 32)) {
-                if (!available(p, b))
-                    continue;
-                var g = CbcMounts.gun(l, b);
-                if (g != null && crewed(g, p))
-                    CbcMounts.volley(l, b);
+            var mounts = state(p).getCompound("battery");
+            boolean fired = CbcMounts.volley(l, pos);
+            for (var id : mounts.getAllKeys()) {
+                if (id.equals(cannon.getStringUUID())) continue;
+                var record = mounts.getCompound(id);
+                if (record.getLong("until") <= l.getGameTime()
+                        || !l.dimension().location().toString().equals(record.getString("dimension"))) continue;
+                BlockPos at = BlockPos.of(record.getLong("mount"));
+                if (!l.hasChunkAt(at) || !available(p, at)) continue;
+                var gun = CbcMounts.gun(l, at);
+                if (gun != null && id.equals(gun.getStringUUID()) && crewed(gun,p)) fired |= CbcMounts.volley(l, at);
             }
-            return true;
+            return fired;
         }
         var d = state(cannon);
         if (!active(cannon, "crewed") || !d.hasUUID("gunner") || held.isEmpty())
@@ -130,6 +148,10 @@ public final class Artillery {
     public static void launched(Entity gun, Projectile shot) {
         var p=gun.getControllingPassenger() instanceof ServerPlayer rider ? rider :
                 active(gun,"crewed") && state(gun).hasUUID("gunner") ? Characters.awake(gun.getServer(),state(gun).getUUID("gunner")) : null;
+        var info = state(shot);
+        info.putLong("exile_muzzle", state(gun).contains("mount")
+                ? state(gun).getLong("mount") : gun.blockPosition().asLong());
+        if (p != null) info.putUUID("exile_shooter", p.getUUID());
         if(p==null || p.level()!=gun.level() || !p.blockPosition().closerThan(gun.blockPosition(),24))return;
         gun.getPersistentData().remove("exile_swabbed");
         if (!has(p, RANGING_SHOT))
@@ -159,6 +181,7 @@ public final class Artillery {
                 || shot.getRemovalReason() == null || !shot.getRemovalReason().shouldDestroy())
             return;
         var d = shot.getPersistentData().getCompound("exile_actions");
+        if (d.contains("exile_muzzle")) ArmsPerks.counter(l, shot, shot.position());
         if (!d.hasUUID("battery"))
             return;
         Entity gun = l.getEntity(d.getUUID("battery"));

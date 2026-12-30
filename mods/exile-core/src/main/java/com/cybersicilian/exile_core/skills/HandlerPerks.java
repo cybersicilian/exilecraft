@@ -49,7 +49,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  *       mend slowly.</li>
  *   <li><b>Ring Test</b> ({@code enchanting.ring_test}): crouch and use an item on an enchanting table: it rings with
  *       the count of enchantments it can still hold.</li>
- *   <li><b>Unpick</b> ({@code tailoring.unpick}): crouch and use shears with wool, a carpet or a cloth garment in the
+ *   <li><b>Unpick</b> ({@code tailoring.unpick}): crouch and use shears with a carpet or a cloth garment in the
  *       other hand to pick it back into thread.</li>
  *   <li><b>Cut Thong</b> ({@code tailoring.cut_thong}): use a knife with leather in the other hand to cut it round into
  *       a lead.</li>
@@ -69,7 +69,7 @@ public final class HandlerPerks {
     static final double FEED_REACH = 32;
     static final int GROWING = 24_000, BREED_REST = 6_000, MEND = 60;
     /** Thread from one piece: wool, a carpet, a garment. */
-    static final int WOOL_THREAD = 4, CARPET_THREAD = 2, GARMENT_THREAD = 3;
+    static final int CARPET_THREAD = 2, GARMENT_THREAD = 3;
 
     private HandlerPerks() {}
 
@@ -120,10 +120,10 @@ public final class HandlerPerks {
         return true;
     }
 
-    /** Unpick: wool, a carpet or a cloth garment in the other hand back into thread; the shears wear. */
+    /** Unpick: a carpet or a cloth garment in the other hand back into thread; the shears wear. */
     private static boolean unpick(ServerPlayer p, ItemStack shears, ItemStack cloth) {
-        int thread = cloth.is(ItemTags.WOOL) ? WOOL_THREAD : cloth.is(ItemTags.WOOL_CARPETS) ? CARPET_THREAD
-                : cloth.is(CLOTHES) ? GARMENT_THREAD : 0;
+        int thread = cloth.is(ItemTags.WOOL_CARPETS) ? CARPET_THREAD
+                : TextileWork.clothing(cloth) ? GARMENT_THREAD : 0;
         if (thread == 0) return false;
         cloth.shrink(1);
         shears.hurtAndBreak(1, p, EquipmentSlot.MAINHAND);

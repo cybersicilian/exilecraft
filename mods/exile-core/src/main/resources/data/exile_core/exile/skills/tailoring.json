@@ -63,24 +63,24 @@
           "name": "Unpick",
           "text": "pick old cloth apart at the seams and wind it back into thread",
           "level": 5,
-          "needs": "shears",
-          "how": "Crouch and use shears on cloth or a cloth garment in your other hand."
+          "needs": "shears and a carpet or garment",
+          "how": "Crouch and use shears with the cloth in your other hand to recover thread."
         },
         {
           "id": "darn",
           "name": "Darn",
           "text": "mend a torn garment with needle and thread wherever you stand, with no bench",
           "level": 10,
-          "needs": "damaged garment and off-hand string",
-          "how": "Alt + Use · Darn a tear."
+          "needs": "a bone and shears, then a damaged garment and string",
+          "how": "Alt + Use · Shape a bone needle with off-hand shears. Keep it in your pack and darn with off-hand string."
         },
         {
           "id": "patterns",
           "name": "Patterns",
           "text": "patterned cloth that counts as a new decor style",
           "level": 15,
-          "needs": "a loom",
-          "how": "Weave patterned cloth; it counts as a new decor style."
+          "needs": "wool or carpet, dye and a loom",
+          "how": "Crouch and use the cloth at a loom with dye in your other hand. Hang it in an item frame."
         },
         {
           "id": "upholstery",
@@ -95,8 +95,8 @@
           "name": "Tapestry",
           "text": "decor counts as one more variety category",
           "level": 40,
-          "needs": "",
-          "how": "Works by itself: your decor counts as one more variety category."
+          "needs": "decor in a room",
+          "how": "The best decorative piece counts in one extra category when the room is assessed."
         },
         {
           "id": "dye_vats",
@@ -111,8 +111,8 @@
           "name": "Resonant Weave",
           "text": "cloth woven with Resonium thread holds a rune or a coating",
           "level": 90,
-          "needs": "a loom and thread",
-          "how": "Weave cloth with the special thread to hold a rune or a coating."
+          "needs": "Resonium dust, string and cloth gear",
+          "how": "Right-click one string with Resonium dust. Apply the thread to cloth gear, then add a compatible enchanted book or a brew."
         }
       ]
     },
@@ -126,7 +126,7 @@
           "text": "scrape a fresh hide clean on a log and it does not rot while it waits for the tanning",
           "level": 5,
           "needs": "fresh hide on a log",
-          "how": "Alt + Use · Scrape a hide into preserved leather."
+          "how": "Alt + Use · Scrape the hide clean to keep until tanning."
         },
         {
           "id": "cut_thong",
@@ -141,16 +141,16 @@
           "name": "Tanning Pits",
           "text": "tan hides with bark tannin into leather grades",
           "level": 15,
-          "needs": "a tanning pit, hides and bark",
-          "how": "Soak hides with bark in a tanning pit to make leather grades."
+          "needs": "hide, bark and a water cauldron",
+          "how": "Use a hide on the cauldron with bark in your other hand. Fleshed hides give grade II, then grade III at level 65."
         },
         {
           "id": "tooling",
           "name": "Tooling",
           "text": "stamp leather with patterns that count as decor",
           "level": 25,
-          "needs": "leather and a stamp",
-          "how": "Stamp leather with patterns; they count as decor."
+          "needs": "leather and shears or a knife",
+          "how": "Right-click leather or leather gear with shears or a knife. Hang it in an item frame as decor."
         },
         {
           "id": "quivers",
@@ -165,16 +165,16 @@
           "name": "Saddler",
           "text": "saddles, packs and harness for mounts and pack animals",
           "level": 65,
-          "needs": "leather and a workbench",
-          "how": "Craft saddles, packs and harness for mounts and pack animals."
+          "needs": "leather and a loom",
+          "how": "Crouch at the loom. Pair three hides with iron for a saddle, two with a chest for a pack or seven with a lead for a harness. Lead a pack animal and crouch-use the harnessed horse empty-handed."
         },
         {
           "id": "hidebound",
           "name": "Hidebound",
           "text": "leather tooled from a studied beast's hide carries one of that beast's traits",
           "level": 90,
-          "needs": "leather and a studied beast's hide",
-          "how": "Tool leather from a studied beast's hide; it carries one of that beast's traits."
+          "needs": "tooled leather armour and tanned leather",
+          "how": "Study the beast first. Tool armour made from its tanned hide or right-click tooled armour with its leather."
         }
       ]
     },
@@ -195,8 +195,8 @@
           "name": "Take It In",
           "text": "refit a garment cut for another body so that it sits right on yours",
           "level": 10,
-          "needs": "a garment",
-          "how": "Alt + Use · Refit and mend the garment once for your body."
+          "needs": "a garment cut for another body",
+          "how": "Alt + Use · Refit the garment to restore its warmth on your body."
         },
         {
           "id": "bedroll",
@@ -211,8 +211,8 @@
           "name": "Tents",
           "text": "a pitched tent counts as a small room for the home multiplier",
           "level": 25,
-          "needs": "a tent",
-          "how": "Pitch a tent; it counts as a small room for the home multiplier."
+          "needs": "a tent or a wool canopy",
+          "how": "Stand inside a pitched tent or under a wool canopy to gain the home bonus of a small bedroom."
         },
         {
           "id": "pouches",
@@ -223,7 +223,7 @@
             "inventory.rows": 1
           },
           "needs": "",
-          "how": "The extra row stays with you when you take off your backpack. Packrat and Pouches together fill all three personal rows."
+          "how": "Works by itself: it adds a row of nine slots to your pack and an extra ammo slot."
         },
         {
           "id": "glider",
@@ -242,7 +242,7 @@
             "inventory.rows": 1
           },
           "needs": "",
-          "how": "This row stays open without a backpack. Packrat and Pouches already give you all three rows."
+          "how": "Works by itself: it adds a third row of nine slots to your pack."
         }
       ]
     }

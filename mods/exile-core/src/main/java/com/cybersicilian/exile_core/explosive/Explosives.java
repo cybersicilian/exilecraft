@@ -46,6 +46,8 @@ public final class Explosives {
 
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Casing>> CASING = COMPONENTS.registerComponentType(
             "casing", b -> b.persistent(Casing.CODEC).networkSynchronized(Casing.STREAM_CODEC));
+    public static final DeferredItem<SlowMatch> SLOW_MATCH =
+            ITEMS.registerItem("slow_match", SlowMatch::new, new Item.Properties().durability(300));
     public static final Map<ChargeKind, DeferredItem<ChargeItem>> CHARGES = charges();
     public static final DeferredHolder<EntityType<?>, EntityType<ThrownCharge>> THROWN_CHARGE = ENTITIES.register("thrown_charge",
             () -> EntityType.Builder.<ThrownCharge>of(ThrownCharge::new, MobCategory.MISC)
@@ -89,6 +91,7 @@ public final class Explosives {
 
     private static void tab(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() != CreativeModeTabs.COMBAT) return;
+        event.accept(SLOW_MATCH);
         for (ChargeKind k : ChargeKind.values()) {
             for (Casing c : Casing.values()) event.accept(stack(k, c));
         }

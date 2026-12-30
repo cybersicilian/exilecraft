@@ -132,7 +132,7 @@
           "name": "Dip Net",
           "text": "scoop a single fish out of shallow water with a hand net",
           "level": 5,
-          "needs": "net",
+          "needs": "net and off-hand water bucket",
           "how": "Alt + Use · Scoop a fish in shallow water."
         },
         {
@@ -243,7 +243,7 @@
           "text": "fish the Reaches' strange fluids",
           "level": 90,
           "needs": "a fishing rod",
-          "how": "Cast into the strange fluid of the Reaches."
+          "how": "Use a voidproof rod in unusual Reach liquids or cast into the void."
         }
       ]
     }

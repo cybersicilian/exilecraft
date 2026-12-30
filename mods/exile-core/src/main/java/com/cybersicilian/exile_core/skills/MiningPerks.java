@@ -153,19 +153,38 @@ public final class MiningPerks {
     private static boolean stone(BlockState s) { return s.is(BlockTags.BASE_STONE_OVERWORLD) || s.is(Tags.Blocks.STONES); }
 
     /** Stone Stairs: crouch-mining the stone ahead at your feet also cuts the block above it and the one below, a step down. */
+    static void cutSingle(ServerPlayer p,BlockPos b) {
+        boolean previous = cutting;
+        cutting = true;
+        try { p.gameMode.destroyBlock(b); } finally { cutting = previous; }
+    }
+
     private static void onBreak(BlockEvent.BreakEvent e) {
-        if (cutting || !(e.getPlayer() instanceof ServerPlayer p) || p instanceof FakePlayer || !p.isCrouching()) return;
-        BlockPos pos = e.getPos();
-        if (pos.getY() != p.getBlockY() || !stone(e.getState()) || !p.hasCorrectToolForDrops(e.getState()) || !ExileSkills.has(p, STONE_STAIRS)) return;
+        if (cutting || !(e.getPlayer() instanceof ServerPlayer p) || p instanceof FakePlayer) return;
+        var cuts = additionalCuts(p, e.getPos(), e.getState());
+        if (cuts.isEmpty()) return;
         cutting = true;
         try {
-            for (BlockPos other : new BlockPos[] {pos.above(), pos.below()}) {
+            for (BlockPos other : cuts) {
                 BlockState s = p.serverLevel().getBlockState(other);
                 if (stone(s) && p.hasCorrectToolForDrops(s)) p.gameMode.destroyBlock(other);
             }
         } finally {
             cutting = false;
         }
+    }
+
+    /** The strike and its private preview must resolve the same extra blocks. */
+    static java.util.List<BlockPos> additionalCuts(ServerPlayer p, BlockPos pos, BlockState state) {
+        if (!p.isCrouching() || FieldMarks.scored(p,pos) || pos.getY() != p.getBlockY() || !stone(state)
+                || !p.hasCorrectToolForDrops(state) || !ExileSkills.has(p, STONE_STAIRS))
+            return java.util.List.of();
+        var cuts = new java.util.ArrayList<BlockPos>(2);
+        for (BlockPos other : new BlockPos[]{pos.above(), pos.below()}) {
+            var adjacent = p.serverLevel().getBlockState(other);
+            if (stone(adjacent) && p.hasCorrectToolForDrops(adjacent)) cuts.add(other);
+        }
+        return cuts;
     }
 
     /** Clean Break: rubble from stone you mine comes out as cut stone. */
@@ -205,7 +224,7 @@ public final class MiningPerks {
         // Tap Test reads natural rock for ore and caves; Hollow Knock reads built stone (anything that rings like stone
         // on a note block) for the rooms and passages behind it, never for ore.
         boolean tap = stone(knocked) && ExileSkills.has(p, TAP_TEST);
-        boolean hollow = !tap && !stone(knocked) && knocked.instrument() == NoteBlockInstrument.BASEDRUM
+        boolean hollow = (stone(knocked) || knocked.instrument() == NoteBlockInstrument.BASEDRUM)
                 && ExileSkills.has(p, HOLLOW_KNOCK);
         if (!tap && !hollow) return;
         long now = level.getGameTime();
@@ -216,10 +235,12 @@ public final class MiningPerks {
         SoundEvent sound = SoundEvents.STONE_HIT;
         float pitch = 0.6F;
         for (int d = 1; d <= TAP_DEPTH; d++) {
-            BlockState s = level.getBlockState(pos.relative(in, d));
+            var at = pos.relative(in,d);
+            if (!level.hasChunkAt(at)) break;
+            BlockState s = level.getBlockState(at);
             float near = 2.0F - 1.2F * (d - 1) / (TAP_DEPTH - 1);
             if (tap && s.is(Tags.Blocks.ORES)) { sound = SoundEvents.NOTE_BLOCK_BELL.value(); pitch = near; break; }
-            if (s.isAir()) { sound = SoundEvents.NOTE_BLOCK_BASEDRUM.value(); pitch = near * 0.6F; break; }
+            if (s.isAir() && (!hollow || level.isEmptyBlock(at.above()) || level.isEmptyBlock(at.below()))) { sound = SoundEvents.NOTE_BLOCK_BASEDRUM.value(); pitch = near * 0.6F; break; }
         }
         level.playSound(null, pos, sound, SoundSource.PLAYERS, 0.9F, pitch);
     }

@@ -38,6 +38,9 @@
     "calories": 15,
     "first_xp": 200,
     "smoke": 2,
-    "xp": 14
+    "xp": 14,
+    "perks": {
+      "chemistry.quick_leach": "half_time"
+    }
   }
 }

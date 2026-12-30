@@ -19,6 +19,9 @@ public interface Worker {
     /** Its body, standing at the station. */
     LivingEntity body();
 
+    /** A self-operating station has no moving worker to animate. */
+    default boolean unattended() { return false; }
+
     /** False when nothing it uses is spent (a creative player). */
     boolean spends();
 

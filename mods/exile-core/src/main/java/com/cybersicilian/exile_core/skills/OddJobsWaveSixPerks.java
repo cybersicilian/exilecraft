@@ -118,7 +118,6 @@ public final class OddJobsWaveSixPerks {
             CAKE_FILE_KEY = "exile_cake_file";
 
     private static final String CALLED_OUT_TAG = "exile_coached_target",
-            DISGUISE_CONFUSED_TAG = "exile_disguise_confused",
             ESCORT_COUNT_KEY = "exile_caravan_escorts",
             PARTNER_SEASON_KEY = "exile_caravan_partner_season",
             CAMP_UNTRACKABLE_UNTIL = "exile_bushcraft_untrackable";
@@ -136,7 +135,8 @@ public final class OddJobsWaveSixPerks {
         NeoForge.EVENT_BUS.addListener(OddJobsWaveSixPerks::onItemUse);
         NeoForge.EVENT_BUS.addListener(OddJobsWaveSixPerks::onIncomingDamage);
         NeoForge.EVENT_BUS.addListener(OddJobsWaveSixPerks::onDamagePost);
-        NeoForge.EVENT_BUS.addListener(OddJobsWaveSixPerks::onTarget);
+        NeoForge.EVENT_BUS.addListener(Disguises::changed);
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, OddJobsWaveSixPerks::onTarget);
         NeoForge.EVENT_BUS.addListener(OddJobsWaveSixPerks::onTick);
     }
 
@@ -185,9 +185,7 @@ public final class OddJobsWaveSixPerks {
 
     /** Whether a helmet item counts as a mob head disguise. */
     public static boolean isDisguiseHead(ItemStack stack) {
-        if (stack.isEmpty()) return false;
-        String path = BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
-        return path.endsWith("_head") || path.endsWith("_skull") || path.contains("mask");
+        return Disguises.head(stack);
     }
 
     /** Whether a block is a campfire, tent/bed, keg/barrel, or display frame. */
@@ -431,20 +429,6 @@ public final class OddJobsWaveSixPerks {
             return;
         }
 
-        // Disguise: Siren Call — crouch-use empty hand while wearing a disguise head to lure nearby mobs
-        if (p.isSecondaryUseActive() && held.isEmpty() && isDisguiseHead(p.getItemBySlot(EquipmentSlot.HEAD))
-                && ExileSkills.has(p, SIREN_CALL)) {
-            Vec3 lookSpot = p.position().add(p.getLookAngle().scale(8.0));
-            AABB box = p.getBoundingBox().inflate(20.0);
-            for (Mob mob : level.getEntitiesOfClass(Mob.class, box, m -> m instanceof Enemy && m.isAlive())) {
-                mob.getNavigation().moveTo(lookSpot.x, lookSpot.y, lookSpot.z, 1.15);
-            }
-            level.playSound(null, p.blockPosition(), SoundEvents.NOTE_BLOCK_CHIME.value(), SoundSource.PLAYERS, 0.8f, 0.85f);
-            Cue.done(level, p.blockPosition());
-            ExileXp.awardFirst(p, Skill.named("disguise"), 4.0, "siren_call");
-            return;
-        }
-
         // Coaching: Hype — crouch-use empty hand to cheer nearby allies within 8 blocks
         if (p.isSecondaryUseActive() && held.isEmpty() && ExileSkills.has(p, HYPE)) {
             AABB area = p.getBoundingBox().inflate(8.0);
@@ -490,19 +474,10 @@ public final class OddJobsWaveSixPerks {
         LivingEntity victim = event.getEntity();
         if (!(victim.level() instanceof ServerLevel level) || event.getNewDamage() <= 0f) return;
 
-        // Disguise: Turncoat — first strike from disguise blames the nearest other hostile mob
         if (event.getSource().getEntity() instanceof ServerPlayer p && NicheActs.real(p)
-                && isDisguiseHead(p.getItemBySlot(EquipmentSlot.HEAD)) && ExileSkills.has(p, TURNCOAT)
-                && victim instanceof Mob mob) {
-            List<Mob> others = level.getEntitiesOfClass(Mob.class, mob.getBoundingBox().inflate(10.0),
-                    m -> m != mob && m instanceof Enemy && m.isAlive());
-            if (!others.isEmpty()) {
-                Mob scapegoat = others.get(0);
-                mob.setTarget(scapegoat);
-                scapegoat.setTarget(mob);
-                Cue.done(level, mob.blockPosition());
-                ExileXp.awardFirst(p, Skill.named("disguise"), 5.0, "turncoat");
-            }
+                && victim instanceof Mob mob && ExileSkills.has(p, TURNCOAT) && Disguises.first(p, mob)) {
+            Cue.done(level, mob.blockPosition());
+            ExileXp.awardFirst(p, Skill.named("disguise"), 5.0, "turncoat");
         }
 
         // Doing Time's Yard Rules is the cell's own prisoner taking your side (Exile Commons law/watch/Inmates, #1501).
@@ -519,12 +494,11 @@ public final class OddJobsWaveSixPerks {
             return;
         }
 
-        // Disguise: Identity Crisis — a mob that sees through your disguise stands confused for 5 seconds
-        if (isDisguiseHead(p.getItemBySlot(EquipmentSlot.HEAD)) && ExileSkills.has(p, IDENTITY_CRISIS)
-                && !mob.getPersistentData().getBoolean(DISGUISE_CONFUSED_TAG)) {
-            mob.getPersistentData().putBoolean(DISGUISE_CONFUSED_TAG, true);
-            mob.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100, 4));
-            mob.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 100, 2));
+        if (Disguises.confused(mob)) {
+            event.setCanceled(true);
+            return;
+        }
+        if (ExileSkills.has(p, IDENTITY_CRISIS) && Disguises.discover(mob, p)) {
             event.setCanceled(true);
             Cue.done(level, mob.blockPosition());
             ExileXp.awardFirst(p, Skill.named("disguise"), 7.0, "identity_crisis");

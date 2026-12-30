@@ -65,7 +65,9 @@ public final class HandfulPerks {
     /** Molt, from Bird Feeding's own hook ({@code OddJobs.fedBird}). */
     public static void fedBird(ServerPlayer p, Entity bird) {
         if (!ExileSkills.has(p, MOLT) || !NicheActs.real(p)) return;
-        p.spawnAtLocation(Items.FEATHER);
+        ItemStack feather = new ItemStack(Items.FEATHER);
+        if (bird instanceof net.minecraft.world.entity.Mob source) FeatWild.feather(source, feather);
+        p.spawnAtLocation(feather);
     }
 
     private static boolean coin(ItemStack s) {
@@ -98,6 +100,7 @@ public final class HandfulPerks {
             for (ItemStack s : got) BehaviorUtils.throwItem(piglin, s, to);
         }
         if (!p.getAbilities().instabuild) held.shrink(trades);
+        com.cybersicilian.exile_core.event.NicheMakes.bartered(p, piglin);
         level.playSound(null, piglin.blockPosition(), SoundEvents.PIGLIN_ADMIRING_ITEM, SoundSource.NEUTRAL, 1F, 1F);
     }
 

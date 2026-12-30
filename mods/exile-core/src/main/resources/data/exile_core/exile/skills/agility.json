@@ -193,7 +193,7 @@
           "text": "climb any natural stone face",
           "level": 90,
           "needs": "",
-          "how": "Move into a natural stone face to climb it."
+          "how": "Crouch and move against a natural stone face to climb it."
         }
       ]
     },
@@ -207,7 +207,7 @@
           "text": "roll forward on landing to halve fall damage",
           "level": 5,
           "needs": "",
-          "how": "Land crouched. If you also know Tuck, keep moving to roll. A timed breakfall takes priority."
+          "how": "Hold crouch as you land from a fall."
         },
         {
           "id": "kip_up",
@@ -223,7 +223,7 @@
           "text": "double the time your roll protects you near a pursuing enemy",
           "level": 15,
           "needs": "",
-          "how": "Roll within three blocks of a mob targeting you."
+          "how": "Roll as an attack lands to go through it."
         },
         {
           "id": "wall_kick",
@@ -239,7 +239,7 @@
           "text": "turn in midair without losing speed",
           "level": 40,
           "needs": "",
-          "how": "Turn sharply in the air while moving."
+          "how": "Change direction in the middle of a dash."
         },
         {
           "id": "flip",
@@ -247,7 +247,7 @@
           "text": "stay protected for half a second after rolling through a melee hit",
           "level": 65,
           "needs": "",
-          "how": "Dodge a direct attack from a foe other than a boss."
+          "how": "Dodge to flip with a brief window of no damage."
         },
         {
           "id": "ghost_step",

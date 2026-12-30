@@ -27,7 +27,7 @@ public final class Cooking {
     private Cooking() {}
 
     /** The cook's Cooking level: it sets both the kitchen ring and the quality. Nothing boosts it. */
-    public static int baseLevel(ServerPlayer cook) { return ExileXp.of(cook).level(Skill.COOKING); }
+    public static int baseLevel(ServerPlayer cook) { return com.cybersicilian.exile_core.skills.Teaching.level(cook,Skill.COOKING); }
 
     /**
      * Rolls a grade for this cook; the flat grades come from the Cooking skill file's {@code cooking.quality} (#744).

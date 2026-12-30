@@ -28,6 +28,7 @@ import static com.cybersicilian.exile_core.skills.OddJobsWaveEightPerks.*;
 final class FieldSites {
     private FieldSites() {}
     static void init() {
+        ServerPerkTicks.add(e -> SeamSurvey.tick((ServerPlayer)e.getEntity()));
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, FieldSites::piston);
         NeoForge.EVENT_BUS.addListener(FieldSites::spawn);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, FieldSites::impact);
@@ -71,27 +72,8 @@ final class FieldSites {
         }
     }
 
-    // Never force terrain generation to count a vein. Show an explicit lower bound at the frontier.
     static void seam(ServerPlayer p, BlockPos origin) {
-        var l = p.serverLevel();
-        var rock = l.getBlockState(origin).getBlock();
-        var seen = new HashSet<BlockPos>();
-        var queue = new ArrayDeque<BlockPos>();
-        queue.add(origin);
-        boolean partial = false;
-        int count = 0;
-        while (!queue.isEmpty() && count < 1024) {
-            var b = queue.removeFirst();
-            if (!seen.add(b)) continue;
-            if (!l.hasChunkAt(b)) {
-                partial = true;
-                continue;
-            }
-            if (!l.getBlockState(b).is(rock)) continue;
-            count++;
-            for (Direction side : Direction.values()) queue.add(b.relative(side));
-        }
-        tell(p, p, rock.getName().getString() + " × " + count + (partial || !queue.isEmpty() ? "+" : ""));
+        SeamSurvey.begin(p,origin);
     }
 
     private static HouseData.House house(ServerLevel l, BlockPos b) {

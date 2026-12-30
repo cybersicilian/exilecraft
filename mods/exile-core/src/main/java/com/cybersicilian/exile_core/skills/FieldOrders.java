@@ -38,7 +38,21 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 final class FieldOrders {
     private static final Map<ServerPlayer,Deque<BlockPos>> trails=new WeakHashMap<>();
+    private static final Map<ServerPlayer,List<UUID>> replies = new WeakHashMap<>();
+
     static void init() {
+        com.cybersicilian.exile_core.character.CharacterVerbs.sight(p -> {
+            var ids = replies.get(p);
+            if (ids == null) return List.of();
+            if (!active(p, "rollCall")) {
+                replies.remove(p);
+                return List.of();
+            }
+            var live = new ArrayList<Mob>();
+            for (var id : ids)
+                if (p.serverLevel().getEntity(id) instanceof Mob m && mine(m,p) && m.isAlive()) live.add(m);
+            return live;
+        });
         SentryOrders.init();
         ConstructOrders.init();
         Artillery.init();
@@ -53,17 +67,30 @@ final class FieldOrders {
             c.mob.setItemSlot(EquipmentSlot.OFFHAND,c.h.split(1)); c.mob.setGuaranteedDrop(EquipmentSlot.OFFHAND);
             c.data.putUUID("standard",c.mob.getUUID()); return true;
         });
-        add("summoning.roll_call", "both hands empty", "Clap to locate your nearby constructs.",
+        add("summoning.roll_call", "both hands empty", "Clap to locate your constructs.",
                 c -> c.h.isEmpty() && c.o.isEmpty(), c -> {
             sound(c.p,SoundEvents.WOODEN_TRAPDOOR_CLOSE,2);
-            for(Mob m:near(c.p,Mob.class,48)) if(mine(m,c.p)) {
-                fx(m,MobEffects.GLOWING,100); sound(m,SoundEvents.IRON_GOLEM_STEP,1);
+            var ids = new ArrayList<UUID>();
+            for (var m : units(c.p)) {
+                ids.add(m.getUUID());
+                sound(m,SoundEvents.IRON_GOLEM_STEP,1);
+                if (m.distanceToSqr(c.p) > 48 * 48) {
+                    var pos = m.blockPosition();
+                    FeatKit.tellSelf(c.p, m.getName().getString()+" · "+pos.getX()+" "+pos.getY()+" "+pos.getZ());
+                }
             }
+            replies.put(c.p, ids);
+            start(c.p, "rollCall", 100);
             return true;
         });
         add("summoning.heel", "your construct", "Toggle following your footsteps.",
                 c -> mine(c.mob,c.p) && c.h.isEmpty(), c -> {
             var d=state(c.mob); d.putBoolean("heel",!d.getBoolean("heel"));
+            if (d.getBoolean("heel")) {
+                Servants.follow(c.mob);
+                c.mob.clearRestriction();
+                com.cybersicilian.exile_core.compat.golems.Golems.command(c.mob, "FOLLOW", c.p.blockPosition());
+            }
             d.remove("borrower"); return true;
         });
         add("summoning.wind_the_key", "your construct, empty hand", "Wind it for another minute or mend a permanent unit.",
@@ -80,6 +107,14 @@ final class FieldOrders {
             state(unit).remove("combat"); glance(c.p,unit); return true;
         });
     }
+    /** Explicit commands can reach every loaded unit without loading or simulating distant chunks. */
+    static List<Mob> units(ServerPlayer p) {
+        var result = new ArrayList<Mob>();
+        for (var e : p.serverLevel().getAllEntities())
+            if (e instanceof Mob m && m.isAlive() && mine(m,p)) result.add(m);
+        return result;
+    }
+
     static boolean mine(Mob m,ServerPlayer p) {
         return m!=null && (Servants.servantOf(m,p) || m.getType().is(SkillActs.MINIONS)
                 && m instanceof OwnableEntity owner && p.getUUID().equals(owner.getOwnerUUID()));

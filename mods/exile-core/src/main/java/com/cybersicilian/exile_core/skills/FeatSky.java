@@ -44,6 +44,7 @@ final class FeatSky {
     static boolean star(PerkAction c) {
         var p = c.p;
         birth(p);
+        if (!state(p).contains("starY")) return false;
         var sky = view(p, 0);
         if (sky == null || pin(p, "birth") == null
                 || com.cybersicilian.exile_core.world.weather.Sky.rainingNear(c.l, c.b))

@@ -253,6 +253,7 @@ public final class FlawEvents {
                     p.getCooldowns().addCooldown(hand.getItem(), 80);
             }
             case STAGGER -> {
+                if (com.cybersicilian.exile_core.skills.HornPerks.steady(p)) break;
                 p.stopUsingItem();
                 p.setSprinting(false);
                 Stamina.spend(p, Stamina.ROLL_COST);

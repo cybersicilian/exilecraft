@@ -44,7 +44,9 @@ public final class GearEvents {
     @SubscribeEvent
     public void tooltip(ItemTooltipEvent event) {
         if (BrokenGear.isBroken(event.getItemStack())) {
-            event.getToolTip().add(Component.translatable("exile_core.gear.broken").withStyle(ChatFormatting.RED));
+            event.getToolTip().add((BrokenGear.intactHead(event.getItemStack())
+                    ? Component.literal("Intact Head · Fit a stick at a repair station")
+                    : Component.translatable("exile_core.gear.broken")).withStyle(ChatFormatting.RED));
         }
     }
 
@@ -56,7 +58,7 @@ public final class GearEvents {
         ItemStack gear = event.getEntity().getMainHandItem();
         ItemStack material = event.getEntity().getOffhandItem();
         if (!gear.isDamageableItem() || !gear.isDamaged() || !BrokenGear.managed(gear)
-                || material.isEmpty() || !gear.getItem().isValidRepairItem(gear, material)) return;
+                || !BrokenGear.fits(gear, material)) return;
         event.setCanceled(true);
         event.setCancellationResult(InteractionResult.sidedSuccess(event.getLevel().isClientSide));
         if (!(event.getEntity() instanceof ServerPlayer player)) return;

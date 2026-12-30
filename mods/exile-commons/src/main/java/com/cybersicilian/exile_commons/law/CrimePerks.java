@@ -147,10 +147,14 @@ public final class CrimePerks {
     // ---- Wave Through and Bought -------------------------------------------------------------------------------------
 
     /** Whether {@code town}'s guards wave {@code p} through unsearched: one of the group standing here paid them. */
-    public static boolean wavedThrough(ServerPlayer p, SettlementData.Town town) {
+    public static boolean wavedThrough(ServerPlayer p, SettlementData.Town town, net.minecraft.world.entity.Entity searcher) {
+        if (!(searcher instanceof TownspersonEntity guard) || !guard.isGuard()
+                || town.settlement.person(guard.getUUID()).isEmpty()) return false;
         ServerLevel level = p.serverLevel();
         for (ServerPlayer q : level.getEntitiesOfClass(ServerPlayer.class, p.getBoundingBox().inflate(GROUP), NicheActs::real)) {
-            if (ExileSkills.has(q, WAVE_THROUGH) && Watch.paidGuard(level, town, Characters.id(q))) return true;
+            if ((q == p || com.cybersicilian.exile_core.company.Fellows.sameParty(q, p) || q.isAlliedTo(p))
+                    && q.distanceToSqr(p) <= GROUP * GROUP && ExileSkills.has(q, WAVE_THROUGH)
+                    && Watch.paidThisWeek(level, guard.getUUID(), Characters.id(q))) return true;
         }
         return false;
     }
@@ -159,14 +163,28 @@ public final class CrimePerks {
     public static boolean canSendPatrols(ServerPlayer p, TownspersonEntity guard) {
         long day = p.level().getDayTime() / 24_000L + 1;   // NicheActs.oncePerDay's day
         return guard.isGuard() && ExileSkills.has(p, BOUGHT) && NicheActs.memo(p).getLong(SENT_DAY) != day
-                && Watch.onPayroll(p.serverLevel(), guard.getUUID(), Characters.id(p));
+                && Watch.onPayroll(p.serverLevel(), guard.getUUID(), Characters.id(p))
+                && Watch.townOf(p.serverLevel(), guard).filter(t -> captain(t, guard)).isPresent();
     }
 
-    /** Bought: the town's watch looks away from {@code p} for a day. */
-    public static void sendPatrols(ServerPlayer p, UUID town) {
+    /** The senior member of the watch captains the roster. Stable UUID tie-break for the founding generation. */
+    static boolean captain(SettlementData.Town town, TownspersonEntity guard) {
+        return town.settlement.people.stream().filter(w -> Duties.watches(w.profession))
+                .min(java.util.Comparator.comparingLong((Townsperson w) -> w.grownOn).thenComparing(w -> w.id))
+                .map(w -> guard.getUUID().equals(w.id)).orElse(false);
+    }
+
+    public static void sendPatrols(ServerPlayer p, SettlementData.Town town) {
         if (!NicheActs.oncePerDay(p, SENT_DAY)) return;
         ServerLevel level = p.serverLevel();
-        Watch.lookAway(level, town, Characters.id(p), level.getGameTime() + WatchRules.STAND_DOWN_TICKS);
+        Watch.lookAway(level, town.settlement.id, Characters.id(p), level.getGameTime() + WatchRules.STAND_DOWN_TICKS);
+        for (Townsperson w : town.settlement.people) {
+            if (!(level.getEntity(w.id) instanceof TownspersonEntity guard) || !guard.isGuard()
+                    || guard.isSleeping() || guard.getTarget() != null) continue;
+            var point = net.minecraft.world.entity.ai.util.DefaultRandomPos.getPosAway(guard, 14, 4, p.position());
+            if (point != null && point.distanceToSqr(p.position()) > guard.distanceToSqr(p))
+                guard.getNavigation().moveTo(point.x, point.y, point.z, 1.05);
+        }
     }
 
     // ---- Leave Town and Bogeyman -------------------------------------------------------------------------------------

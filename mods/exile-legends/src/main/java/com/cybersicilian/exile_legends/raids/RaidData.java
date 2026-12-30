@@ -67,6 +67,19 @@ public final class RaidData extends SavedData {
         return leaders.values().stream().filter(l -> l.town.equals(town) && l.status == RaidLeader.Status.ESCAPED).findFirst();
     }
 
+    private static CompoundTag write(RaidLeader.Sighting s) {
+        var tag = new CompoundTag();
+        tag.putString("dimension", s.dimension());
+        tag.putInt("x", s.x()); tag.putInt("y", s.y()); tag.putInt("z", s.z());
+        tag.putLong("day", s.day());
+        return tag;
+    }
+
+    private static RaidLeader.Sighting readSighting(CompoundTag tag) {
+        return new RaidLeader.Sighting(tag.getString("dimension"), tag.getInt("x"), tag.getInt("y"),
+                tag.getInt("z"), tag.getLong("day"));
+    }
+
     @Override
     public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
         ListTag list = new ListTag();
@@ -84,6 +97,14 @@ public final class RaidData extends SavedData {
             c.putBoolean("lairBuilt", l.lairBuilt);
             c.putInt("lairX", l.lairX);
             c.putInt("lairZ", l.lairZ);
+            if (l.lastSeen != null) c.put("seen", write(l.lastSeen));
+            var reports = new ListTag();
+            l.reports.forEach((town, at) -> {
+                var sighting = write(at);
+                sighting.putUUID("town", town);
+                reports.add(sighting);
+            });
+            c.put("reports", reports);
             CompoundTag losses = new CompoundTag();
             l.losses.forEach((k, v) -> losses.putInt(k.name(), v));
             c.put("losses", losses);
@@ -135,6 +156,11 @@ public final class RaidData extends SavedData {
             l.lairBuilt = c.getBoolean("lairBuilt");
             l.lairX = c.getInt("lairX");
             l.lairZ = c.getInt("lairZ");
+            if (c.contains("seen")) l.lastSeen = readSighting(c.getCompound("seen"));
+            for (Tag record : c.getList("reports", Tag.TAG_COMPOUND)) {
+                var sighting = (CompoundTag) record;
+                if (sighting.hasUUID("town")) l.reports.put(sighting.getUUID("town"), readSighting(sighting));
+            }
             CompoundTag losses = c.getCompound("losses");
             for (String k : losses.getAllKeys()) {
                 try {

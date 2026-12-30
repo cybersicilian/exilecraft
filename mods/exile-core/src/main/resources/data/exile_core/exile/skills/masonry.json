@@ -47,7 +47,7 @@
           "text": "score a line across stone and blocks break only along it",
           "level": 5,
           "needs": "chisel or flint",
-          "how": "Alt + Use · Score a straight break along the stone."
+          "how": "Alt + Use · Score a line. Mine its center with a pick to split the matching stone on either side."
         },
         {
           "id": "dress_stone",
@@ -71,7 +71,7 @@
           "text": "see the size of a stone seam before you quarry it",
           "level": 25,
           "needs": "",
-          "how": "Sneak and use an empty hand on the seam. A plus sign marks a lower bound."
+          "how": "Sneak and use an empty hand on the seam. Stay nearby until the count settles. A plus sign marks unloaded terrain."
         },
         {
           "id": "mortar",
@@ -95,7 +95,7 @@
           "text": "a wall you built mends one block a night from its own rubble",
           "level": 90,
           "needs": "",
-          "how": "Build a stone wall and leave matching rubble near the gap. The wall repairs one block at night."
+          "how": "Build a stone wall. Leave its own rubble near a gap to repair one block each night."
         }
       ]
     }

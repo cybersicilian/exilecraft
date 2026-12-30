@@ -81,6 +81,7 @@ public final class ChannelingPerks {
         if (to.lengthSqr() < 1e-4 || to.normalize().dot(p.getLookAngle().multiply(1, 0, 1).normalize()) <= PARRY_DOT) return;
         if (!ExileSkills.has(p, STAFF_PARRY) || com.cybersicilian.exile_core.skills.superskill.MomentPerks.unguardable(src)) return;
         com.cybersicilian.exile_core.skills.superskill.MomentPerks.defended(p);
+        WarriorPerks.parried(p);
         e.setCanceled(true);
         p.level().playSound(null, p.blockPosition(), SoundEvents.SHIELD_BLOCK, SoundSource.PLAYERS, 0.9F, 1.3F);
         if (src.getDirectEntity() instanceof LivingEntity foe) foe.knockback(PARRY_PUSH, p.getX() - foe.getX(), p.getZ() - foe.getZ());
@@ -115,6 +116,8 @@ public final class ChannelingPerks {
         have.add(card);
         DeckRuntime.store(mine, give);
         DeckRuntime.store(theirs, have);
+        com.cybersicilian.exile_core.spellcraft.deck.CastHandling.clear(mine);
+        com.cybersicilian.exile_core.spellcraft.deck.CastHandling.clear(theirs);
         mine.set(DeckItems.STATE.get(), DeckItems.State.TOP);
         theirs.set(DeckItems.STATE.get(), DeckItems.State.TOP);
         p.level().playSound(null, friend.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.9F, 1.1F);
@@ -133,9 +136,10 @@ public final class ChannelingPerks {
         DeckItems.State st = wand.getOrDefault(DeckItems.STATE.get(), DeckItems.State.TOP);
         int next = Math.floorMod(st.cursor(), cards.size());
         int seen = 31 * (31 * (31 * p.getInventory().selected + cards.size()) + next) + st.cycle();
+        seen = 31 * seen + com.cybersicilian.exile_core.spellcraft.deck.CastHandling.deferred(wand,st);
         Integer before = SHOWN.put(p.getUUID(), seen);
         if ((before != null && before == seen) || !ExileSkills.has(p, NEXT_CARD)) return;
-        List<ItemStack> left = cards.subList(next, cards.size());
+        List<ItemStack> left = com.cybersicilian.exile_core.spellcraft.deck.CastHandling.preview(wand,VesselHolder.of(wand),cards).subList(next,cards.size());
         Cue.glance(p, Cue.hands(p), Cue.Gauge.FILL, (double) left.size() / cards.size(), left.toArray(ItemStack[]::new));
     }
 
@@ -146,6 +150,7 @@ public final class ChannelingPerks {
         if (!(player instanceof ServerPlayer p) || !NicheActs.real(p) || !ExileSkills.has(p, FIELD_SHUFFLE)) return false;
         BlockPos at = p.blockPosition();
         for (BlockPos pos : BlockPos.betweenClosed(at.offset(-REST_REACH, -REST_REACH, -REST_REACH), at.offset(REST_REACH, REST_REACH, REST_REACH))) {
+            if (!p.level().hasChunkAt(pos) || at.distSqr(pos)>REST_REACH*REST_REACH) continue;
             BlockState st = p.level().getBlockState(pos);
             if (st.is(BlockTags.CAMPFIRES) || st.is(BlockTags.BEDS)) return true;
         }

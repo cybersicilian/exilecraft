@@ -109,15 +109,39 @@ public final class SpringHouse implements FormedBehaviour, MachinePanelSource {
     }
 
     static Seep seep(Level level, BlockPos pos, int shafts) {
+        return seep(level, pos, shafts, false);
+    }
+
+    private static Seep currentSeep(FormedMachine m) {
+        return seep(m.level(), m.controllerPos(), Bays.count(m),
+                m.data().getLong("thawed_until") > m.level().getGameTime());
+    }
+
+    public static boolean thaw(ServerLevel level, BlockPos hit) {
+        var at = level.getBlockEntity(hit);
+        var pos = at instanceof com.cybersicilian.exile_core.multiblock.form.FormedPartBlockEntity part
+                ? part.masterPos() : hit;
+        if (!level.hasChunkAt(pos) || !(level.getBlockEntity(pos) instanceof FormedMachine m)
+                || !ID.equals(m.definition()) || !(hit.equals(pos) || spout(m).filter(hit::equals).isPresent())
+                || !currentSeep(m).frozen()) return false;
+        m.data().putLong("thawed_until", level.getGameTime() + 2400);
+        m.data().putBoolean(FROZEN, false);
+        m.data().putInt(RATE, (int)Math.round(currentSeep(m).mbMinute() * ServiceWork.rate(m)));
+        m.changed();
+        return true;
+    }
+
+    private static Seep seep(Level level, BlockPos pos, int shafts, boolean warmed) {
         RoomClimate.Outdoor out = RoomClimates.outdoor(level, pos);
+        double temperature = warmed ? Math.max(0, out.tempC()) : out.tempC();
         boolean raining = Sky.precipitating(level, pos.above(2));
         boolean wet = Catch.wetNeighbour(level, pos);
-        int mb = WaterCapture.springMbMinute(out.humidity(), wet, out.tempC(), raining);
+        int mb = WaterCapture.springMbMinute(out.humidity(), wet, temperature, raining);
         // A dry site has only the guaranteed trickle. A saturated floodplain supports three shafts.
-        int ground = WaterCapture.springMbMinute(out.humidity(), wet, out.tempC(), false);
+        int ground = WaterCapture.springMbMinute(out.humidity(), wet, temperature, false);
         double recharge = Math.clamp(out.humidity(), 0d, 1d) * (wet ? 3 : 1.5);
         mb += (int) Math.round(ground * .5 * Math.min(shafts, recharge));
-        return new Seep(mb, out.tempC() < 0.0);
+        return new Seep(mb, temperature < 0.0);
     }
 
     @Override
@@ -128,7 +152,7 @@ public final class SpringHouse implements FormedBehaviour, MachinePanelSource {
         if (!(m.level() instanceof ServerLevel level)) return;
         BlockPos at = m.controllerPos();
         if (Math.floorMod(level.getGameTime() + at.asLong(), PASS) != 0) return;
-        Seep s = seep(level, at, Bays.count(m));
+        Seep s = currentSeep(m);
         int rate = (int) Math.round(s.mbMinute() * ServiceWork.rate(m));
         m.data().putInt(RATE, rate);
         m.data().putBoolean(FROZEN, s.frozen());
@@ -214,7 +238,7 @@ public final class SpringHouse implements FormedBehaviour, MachinePanelSource {
 
     @Override
     public void formed(FormedMachine m) {
-        Seep s = seep(m.level(), m.controllerPos(), Bays.count(m));
+        Seep s = currentSeep(m);
         m.data().putInt(RATE, s.mbMinute());
         m.data().putBoolean(FROZEN, s.frozen());
         m.data().putDouble(REMAINDER, 0);

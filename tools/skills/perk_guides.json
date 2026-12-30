@@ -53,7 +53,7 @@
  },
  "agility.mountaineer": {
   "needs": "",
-  "how": "Move into a natural stone face to climb it."
+  "how": "Crouch and move against a natural stone face to climb it."
  },
  "agility.pace_setter": {
   "needs": "",
@@ -281,11 +281,11 @@
  },
  "archery.hunter_s_mark": {
   "needs": "a bow",
-  "how": "Mark a target; your group sees it through walls."
+  "how": "Hit with a fully drawn arrow so your group sees the target through walls for ten seconds."
  },
  "archery.net_arrows": {
-  "needs": "a bow and a net arrow",
-  "how": "Shoot a net arrow to bring a flyer down."
+  "needs": "a bow and an airborne target",
+  "how": "Hit a flying creature to bring it down. Bosses resist the net."
  },
  "archery.piercing": {
   "needs": "a bow",
@@ -300,8 +300,8 @@
   "how": "Shoot upward; the arrow falls as a volley."
  },
  "archery.smoke_arrows": {
-  "needs": "a bow and a smoke arrow",
-  "how": "Shoot a smoke arrow to leave a cloud that blocks sight."
+  "needs": "a bow and an arrow",
+  "how": "Crouch as you shoot to leave a cloud that blocks sight."
  },
  "archery.snare_arrows": {
   "needs": "a bow",
@@ -309,7 +309,7 @@
  },
  "archery.split_shot": {
   "needs": "a bow",
-  "how": "Mark two targets, then loose one arrow at both."
+  "how": "Face two targets marked by your group within 32 blocks and release at full draw."
  },
  "archery.stormfront": {
   "needs": "a bow and a coated arrow",
@@ -368,8 +368,8 @@
   "how": "Make five things in a row at one bench without walking off; you get Haste for a minute."
  },
  "artisan.left_to_set": {
-  "needs": "clay balls and a partly formed piece",
-  "how": "Alt + Use · Leave enough clay to finish the piece. Step away for ten seconds."
+  "needs": "clay for a partly formed piece or an empty hand at a partly turned crank",
+  "how": "Alt + Use · Leave enough material for the current piece and step away for ten seconds."
  },
  "artisan.mend_in_passing": {
   "needs": "a tool in hand and a station",
@@ -381,7 +381,7 @@
  },
  "artisan.offcuts": {
   "needs": "a station",
-  "how": "Craft food for Rind or a tool for Slag. Use the scraps as brown or gray dye."
+  "how": "Use Rind in a dye vat. Rub Slag onto terracotta and fire it in a built kiln for gray glaze."
  },
  "bartering.brute_respect": {
   "needs": "",
@@ -437,7 +437,7 @@
  },
  "bomb_squad.shaped_charge": {
   "needs": "a snuffed TNT",
-  "how": "Relight a snuffed TNT facing one way so it blasts only forward."
+  "how": "Place TNT recovered by smothering it with sand. Face the blast direction, then sneak and light it with flint and steel."
  },
  "bomb_squad.smother": {
   "needs": "wool blocks",
@@ -449,7 +449,7 @@
  },
  "bounty_hunting.manacles": {
   "needs": "smithed cuffs",
-  "how": "Use a chain on a named foe: cuffed, it can never slip away from the fight."
+  "how": "Sneak and use a chain on an anvil with an iron ingot in your off hand. Put the cuffs on a leader you have bound. Return within six blocks to take up a broken lead."
  },
  "bounty_hunting.no_escape": {
   "needs": "",
@@ -485,7 +485,7 @@
  },
  "bribery.bought": {
   "needs": "a guard captain you own",
-  "how": "Ask a guard you've bribed this week to send the patrols elsewhere: the watch looks away for a day, once a day."
+  "how": "Ask the senior guard on your payroll to send patrols away. You can ask once a day."
  },
  "bribery.hush_money": {
   "needs": "beads",
@@ -633,7 +633,7 @@
  },
  "channeling.palm": {
   "needs": "a wand",
-  "how": "Tap to skip a wand's next card and hold it for a later cast."
+  "how": "Tap to save the next card for the end of this cycle. Hold to cast."
  },
  "channeling.plated_casting": {
   "needs": "heavy armour",
@@ -653,7 +653,7 @@
  },
  "channeling.spell_fusion": {
   "needs": "a wand or staff with two spells",
-  "how": "Cast two spells together as one."
+  "how": "Cast to draw at least two spells together when available."
  },
  "channeling.spellblade": {
   "needs": "a melee weapon and a wand in your off hand",
@@ -693,7 +693,7 @@
  },
  "chemistry.flash_test": {
   "needs": "a pinch of powder and a flame",
-  "how": "Burn a pinch of powder in a flame to read its grade."
+  "how": "Burn one pinch at a flame to see its grade. Crouch to use a lit hearth."
  },
  "chemistry.nose_for_it": {
   "needs": "a mixed dust and a flame",
@@ -709,7 +709,7 @@
  },
  "chemistry.true_ratio": {
   "needs": "black powder",
-  "how": "Mix black powder; it comes out one grade better."
+  "how": "Grind black powder to gain ten grade points, up to 100."
  },
  "clumsiness.chain_of_events": {
   "needs": "",
@@ -1101,7 +1101,7 @@
  },
  "disguise.siren_call": {
   "needs": "a mob head worn",
-  "how": "Look at a spot and call the head's mobs to it."
+  "how": "Alt + Use · Call matching mobs to the spot in view."
  },
  "disguise.turncoat": {
   "needs": "a mob head worn",
@@ -1604,7 +1604,7 @@
  },
  "fishing.abyssal": {
   "needs": "a fishing rod",
-  "how": "Cast into the strange fluid of the Reaches."
+  "how": "Use a voidproof rod in unusual Reach liquids or cast into the void."
  },
  "fishing.cast_net": {
   "needs": "a fishing net",
@@ -1660,7 +1660,7 @@
  },
  "foraging.bark_tan": {
   "needs": "a tanning rack",
-  "how": "Strip bark from wild trees and use it at the tanning rack instead of alum."
+  "how": "Strip bark with an axe. Use a raw hide on an empty drying rack with the bark in your other hand."
  },
  "foraging.collector": {
   "needs": "four insect species in one specimen case",
@@ -1668,15 +1668,15 @@
  },
  "foraging.critter_lure": {
   "needs": "a bait jar",
-  "how": "Set a bait jar at night to draw a biome's critters."
+  "how": "At night crouch and use a honey bottle or bait jar on a wild plant or log."
  },
  "foraging.forage_patch": {
   "needs": "a map",
-  "how": "Mark a patch of wild plants to show it on your map with its regrowth."
+  "how": "Use a map on a plant. Hold the map to update the pin’s growth. A question mark means the area is unloaded."
  },
  "foraging.glowkeeper": {
   "needs": "a jar",
-  "how": "Keep fireflies and glow critters in jars to light a room."
+  "how": "Crouch and use a glass bottle on a firefly. For other glow critters, crouch and use their filled jar with an empty hand."
  },
  "foraging.net_sweep": {
   "needs": "a bug net",
@@ -1704,7 +1704,7 @@
  },
  "foraging.tinder": {
   "needs": "a bow drill",
-  "how": "Works by itself: your bow drill catches in the rain as in the dry."
+  "how": "Crouch and use a bow drill in the air for dry kindling. The drill catches in rain as in dry weather."
  },
  "foraging.wild_cutting": {
   "needs": "shears",
@@ -2668,7 +2668,7 @@
  },
  "logging.bark_stripper": {
   "needs": "an axe",
-  "how": "Strip a log to collect its bark for tannin and cork."
+  "how": "Strip timber for bark to leach into tannin. Peel a mature cork oak for extra cork."
  },
  "logging.coppicing": {
   "needs": "",
@@ -2680,31 +2680,31 @@
  },
  "logging.curved_timber": {
   "needs": "a saw",
-  "how": "Saw a log at the saw to cut curved beams."
+  "how": "Crouch and saw a placed log. Fit the sealed curves in arches and bridges or crouch and use one to mend a boat."
  },
  "logging.domino": {
   "needs": "an axe",
-  "how": "Works by itself: a tree you fell knocks down the next tree in its path, the way you face."
+  "how": "Fell a tree. Its falling trunk can knock down one tree it strikes."
  },
  "logging.fine_grain": {
   "needs": "a saw",
-  "how": "Works by itself: planks you saw by hand count as finer furniture material."
+  "how": "Saw planks by hand. Furniture made with them earns an extra point of room value."
  },
  "logging.froe_work": {
-  "needs": "a froe",
-  "how": "Use a froe on a log to split it into shingles and rails."
+  "needs": "an iron ingot and a stick",
+  "how": "Crouch and use the ingot on a sawhorse with the stick in your other hand. Use the froe on a log for roofing and rails."
  },
  "logging.grove_sense": {
-  "needs": "",
-  "how": "Look at a felled grove to see when it regrows."
+  "needs": "an empty hand",
+  "how": "Crouch and use a sapling, stump or tree to count mature trees. You get another reading when the young trees mature."
  },
  "logging.limbing": {
   "needs": "an axe",
   "how": "Fell a tree and its branches drop sticks and kindling as it lands."
  },
  "logging.living_timber": {
-  "needs": "a sapling",
-  "how": "Train a growing sapling into a beam, bridge or living wall."
+  "needs": "a stick, string or vine",
+  "how": "Crouch and use a stick for a beam, string for a bridge or a vine for a wall. Face the direction of growth and leave the sapling in light."
  },
  "logging.lumberlord": {
   "needs": "an axe",
@@ -2715,28 +2715,28 @@
   "how": "Chop a notch on the side of a log and the tree falls that way."
  },
  "logging.old_growth": {
-  "needs": "saplings",
-  "how": "Protect a grove and it grows giant trees over the years."
+  "needs": "honeycomb",
+  "how": "Crouch and use honeycomb in a grove of four trees including a giant species. Leave the trees standing for a year to thicken their trunks."
  },
  "logging.pitch_kiln": {
-  "needs": "a kiln",
-  "how": "Put resin or stumps in a kiln to make pitch and tar."
+  "needs": "resin or roots",
+  "how": "Crouch and use resin for pitch or mangrove roots for tar on a lit kiln, hearth or furnace. Seal timber or crouch and mend a damaged boat."
  },
  "logging.quarter_sawing": {
   "needs": "a saw",
-  "how": "Pick the grain when you buck a log at the saw; quarter-sawn planks build a new furniture style."
+  "how": "Crouch for the final stroke on a sawhorse. Use the planks for honey-coloured quarter-sawn furniture."
  },
  "logging.sawdust": {
   "needs": "a saw",
   "how": "Saw a log on a sawhorse and it gives sawdust as well, for fuel."
  },
  "logging.seed_pocket": {
-  "needs": "",
-  "how": "Break leaves and now and then a seed of a tree from another climate falls out."
+  "needs": "leaves and podzol",
+  "how": "Gather seeds from leaves. Crouch and plant a seed on podzol for a nursery bed suited to its native climate."
  },
  "logging.stump_puller": {
   "needs": "a shovel or axe",
-  "how": "Break the top of a stump with a shovel or axe to pull it out whole with its rooty soil; the roots give wood."
+  "how": "Break the top of a rooted stump to lift the whole stump and gather roots."
  },
  "logging.thinning": {
   "needs": "an axe",
@@ -2748,7 +2748,7 @@
  },
  "logging.windbreak": {
   "needs": "saplings",
-  "how": "Plant a row of trees to shelter crops and houses behind it."
+  "how": "Plant a line of three trees upwind. Mature trees protect the space behind them for eight blocks."
  },
  "logistics.consolidate": {
   "needs": "two packages",
@@ -2844,7 +2844,7 @@
  },
  "masonry.living_rock": {
   "needs": "",
-  "how": "Build a stone wall and leave matching rubble near the gap. The wall repairs one block at night."
+  "how": "Build a stone wall. Leave its own rubble near a gap to repair one block each night."
  },
  "masonry.mortar": {
   "needs": "mortar",
@@ -2852,7 +2852,7 @@
  },
  "masonry.seam_read": {
   "needs": "",
-  "how": "Sneak and use an empty hand on the seam. A plus sign marks a lower bound."
+  "how": "Sneak and use an empty hand on the seam. Stay nearby until the count settles. A plus sign marks unloaded terrain."
  },
  "masonry.slab_split": {
   "needs": "a chisel",
@@ -3036,7 +3036,7 @@
  },
  "observation.appraiser": {
   "needs": "",
-  "how": "Look at an item in a frame: the panel shows what it would fetch in beads."
+  "how": "Look at a display or item frame to see the market value of its contents."
  },
  "observation.field_notes": {
   "needs": "",
@@ -3068,7 +3068,7 @@
  },
  "overachiever.no_days_off": {
   "needs": "a skill at 99",
-  "how": "Works by itself: hunger and thirst drop 10% slower while you train a skill at 99."
+  "how": "Training at level 99 reduces your calorie costs by 10%."
  },
  "overachiever.study_group": {
   "needs": "a party member nearby",
@@ -3095,20 +3095,20 @@
   "how": "Hit a block beside a broken machine to put back every one that broke near it."
  },
  "performance.anthem": {
-  "needs": "an instrument",
-  "how": "Play a song and it holds for a whole boss fight."
+  "needs": "a horn with a sustained effect",
+  "how": "Play near a boss to sustain one song while the fight lasts."
  },
  "performance.call_and_response": {
   "needs": "an ally in earshot",
   "how": "Have an ally strike a foe on your half-second beat to refill Inspiration."
  },
  "performance.charge_call": {
-  "needs": "an instrument",
-  "how": "Play a call: allies who hear it sprint without spending stamina for a few seconds."
+  "needs": "Call horn",
+  "how": "Sound it so nearby allies sprint without spending stamina for six seconds."
  },
  "performance.dawn_horn": {
-  "needs": "a horn",
-  "how": "Sound the horn once a fight to refill every ally's stamina."
+  "needs": "Sing horn",
+  "how": "Sound it once per fight to refill your group’s stamina."
  },
  "performance.dirge": {
   "needs": "an instrument",
@@ -3139,16 +3139,16 @@
   "how": "Sound the horn or strike a high note to break the guard of nearby glass and crystal foes."
  },
  "performance.stand_fast": {
-  "needs": "an instrument",
-  "how": "Play a call: allies cannot be staggered for a few seconds."
+  "needs": "Ponder horn",
+  "how": "Sound it to steady nearby allies against stagger and knockback."
  },
  "performance.townsong": {
   "needs": "an instrument near townsfolk",
   "how": "Play for townsfolk to earn favour. Working villagers replenish their trades."
  },
  "performance.warning_note": {
-  "needs": "an instrument",
-  "how": "Play a warning note: hostiles within 32 blocks glow for your group."
+  "needs": "Seek horn",
+  "how": "Reveal hostiles within 32 blocks to your group for five seconds."
  },
  "performance.work_song": {
   "needs": "an instrument",
@@ -3164,7 +3164,7 @@
  },
  "pest_control.smoke_out": {
   "needs": "a campfire",
-  "how": "Sneak and use a lit campfire to drive silverfish away from the fire."
+  "how": "Sneak and use a lit campfire at the tunnel mouth to send vermin outside."
  },
  "pest_control.squeaky_clean": {
   "needs": "a house you've cleared",
@@ -3176,7 +3176,7 @@
  },
  "petting.beast_talk": {
   "needs": "an animal",
-  "how": "Interact with an animal to hear a line of what it thinks."
+  "how": "Use an empty hand on an animal while standing to hear a thought."
  },
  "petting.emotional_support": {
   "needs": "an animal beside you",
@@ -3192,7 +3192,7 @@
  },
  "petting.trick": {
   "needs": "a pet",
-  "how": "Pet a pet often and it learns sit, fetch or heel."
+  "how": "Crouch and pet your own animal with an empty hand. Every three pats teaches a new command, up to sit, heel and fetch."
  },
  "photography.candid": {
   "needs": "a camera",
@@ -3268,11 +3268,11 @@
  },
  "pottery.sherd_reader": {
   "needs": "a pottery sherd",
-  "how": "Alt + Use · Read its excavation site and look for undisturbed sediment nearby."
+  "how": "Alt + Use · Find the rest of the pot. Brush the spot with this sherd in your other hand."
  },
  "pottery.terracotta_guard": {
-  "needs": "two fired terracotta blocks on solid ground",
-  "how": "Alt + Use · Stand a clay figure on guard. It draws the raiders’ first blow."
+  "needs": "two clay blocks on a board or a fired figure",
+  "how": "Alt + Use · Shape a guard, fire it in a kiln and stand it on solid ground to draw the first raid blow."
  },
  "precision.dead_reckoning": {
   "needs": "an instrument",
@@ -3436,7 +3436,7 @@
  },
  "riding.bond": {
   "needs": "a mount",
-  "how": "Works by itself: your mount is downed instead of killed while you ride it, and limps home."
+  "how": "Once a day per mount, a lethal blow throws you. Your mount limps towards your bed or its home ground."
  },
  "riding.gallop": {
   "needs": "a mount",
@@ -3444,7 +3444,7 @@
  },
  "riding.read_the_horse": {
   "needs": "a horse",
-  "how": "Look at a horse to see its speed, jump and temper before taming it."
+  "how": "Crouch and use an empty hand on a horse to see its speed, jump strength and temper."
  },
  "riding.ride_down": {
   "needs": "a mount",
@@ -3452,7 +3452,7 @@
  },
  "riding.string": {
   "needs": "three mounts and leads",
-  "how": "Lead three mounts in a line."
+  "how": "Crouch and use leads on your first tame horse. Each link takes one lead and the next horse must be within six blocks."
  },
  "rotproof.already_dead": {
   "needs": "",
@@ -3615,7 +3615,7 @@
  },
  "sentinel.aegis": {
   "needs": "a shield",
-  "how": "Hold your shield raised: once a minute, one hit of any kind does nothing."
+  "how": "Keep your shield raised. Once a minute it catches a hit that would get past your guard."
  },
  "sentinel.anchor": {
   "needs": "",
@@ -3643,19 +3643,19 @@
  },
  "sentinel.eyes_behind": {
   "needs": "",
-  "how": "Works by itself: a foe stalking a party member's back within eight blocks glows."
+  "how": "Only you see the outline of a foe stalking an ally within eight blocks."
  },
  "sentinel.field_maintenance": {
-  "needs": "worn armour on you",
-  "how": "Crouch and right-click a block with an empty hand to mend a quarter of your armour's wear, once a minute."
+  "needs": "broken armour on you",
+  "how": "During a fight, crouch and right-click a block with an empty hand to tighten broken armour to a quarter durability. Use once per fight."
  },
  "sentinel.glancing_blow": {
   "needs": "heavy armour, a full iron suit or better",
-  "how": "Works by itself: half the arrows that strike you from the side glance off."
+  "how": "An arrow that grazes your plate bounces away."
  },
  "sentinel.heavy_frame": {
   "needs": "heavy armour, a full iron suit or better",
-  "how": "Works by itself: you sprint in heavy armour as freely as without it."
+  "how": "Sprint without the movement penalties from your plate."
  },
  "sentinel.hold_fast": {
   "needs": "a shield",
@@ -3675,7 +3675,7 @@
  },
  "sentinel.lock_shields": {
   "needs": "a shield",
-  "how": "Block beside a party member who also blocks: blows from the side can't reach you."
+  "how": "Block beside a blocking party member to protect both of you from side attacks."
  },
  "sentinel.rebuff": {
   "needs": "a shield",
@@ -3691,7 +3691,7 @@
  },
  "sentinel.thin_line": {
   "needs": "",
-  "how": "For ten seconds, no foe gets past your reach."
+  "how": "Raise your shield while standing near foes. Hold them outside your reach for ten seconds, once per fight."
  },
  "sentinel.war_cry": {
   "needs": "a shield",
@@ -3727,7 +3727,7 @@
  },
  "siegecraft.broadside": {
   "needs": "torch or flint and steel",
-  "how": "Sneak and use each mount empty-handed to crew it for two minutes. Repeat with a torch to fire your nearby battery."
+  "how": "Sneak and use each mount empty-handed to crew it for two minutes. Repeat with a torch to fire all loaded mounts you crew."
  },
  "siegecraft.clear_squib": {
   "needs": "stick and stuck shell",
@@ -3743,7 +3743,7 @@
  },
  "siegecraft.defuse": {
   "needs": "",
-  "how": "Use an empty hand on someone else's lit TNT or a hissing creeper to disarm it."
+  "how": "Use an empty hand on lit TNT or a hissing creeper to disarm it."
  },
  "siegecraft.field_of_fire": {
   "needs": "a turret",
@@ -3755,15 +3755,15 @@
  },
  "siegecraft.killzone": {
   "needs": "spyglass or banner",
-  "how": "During a raid, sneak and use the ground to focus nearby guns and sentries on that spot until the raid ends."
+  "how": "During a raid, sneak and use the ground to focus your turrets and sentries on that spot until the raid ends."
  },
  "siegecraft.mines": {
   "needs": "a charge",
   "how": "Crouch and use a charge on the top of a block to bury it."
  },
  "siegecraft.patch": {
-  "needs": "matching frame material",
-  "how": "During a raid, sneak and use the missing frame part on the turret to fit it."
+  "needs": "matching iron or copper nuggets, or the replacement part",
+  "how": "During a raid, sneak and use a nugget on the turret to brace a missing frame of that metal until the raid ends. Use the full part for a permanent repair."
  },
  "siegecraft.priority": {
   "needs": "a turret",
@@ -3779,7 +3779,7 @@
  },
  "skating.blade_kick": {
   "needs": "",
-  "how": "Kick while skating to throw ice shards."
+  "how": "Crouch and jump during a fast glide on ice to kick out a fan of ice shards."
  },
  "skating.figure_eight": {
   "needs": "",
@@ -3791,7 +3791,7 @@
  },
  "skating.slapshot": {
   "needs": "",
-  "how": "Hit a block or item on ice and it slides far."
+  "how": "Swing at an item on ice. For a movable block on ice, crouch and hit it with an empty hand."
  },
  "skating.sled": {
   "needs": "a boat",
@@ -3935,11 +3935,11 @@
  },
  "snowball_fights.snowman_decoy": {
   "needs": "snow blocks",
-  "how": "Build a snowman; it draws snowballs and mobs."
+  "how": "Cap two snow blocks with a carved pumpkin or jack o’lantern. The snowman draws snowballs and hostile mobs."
  },
  "snowball_fights.truce": {
   "needs": "",
-  "how": "Call a truce; every snowball in the air drops harmless."
+  "how": "Crouch and use a snowball to drop every flying snowball harmlessly."
  },
  "social.never_alone": {
   "needs": "a party member nearby",
@@ -4118,8 +4118,8 @@
   "how": "Alt + Use · Fuse nearby units into the chosen leader for 30 seconds."
  },
  "summoning.pack_up": {
-  "needs": "empty hand on a spell sentry",
-  "how": "Alt + Use · Pack up the sentry with its spell deck."
+  "needs": "empty hand on a turret or spell sentry",
+  "how": "Alt + Use · Pack up the sentry with its settings or deck."
  },
  "summoning.relay": {
   "needs": "two spell sentries",
@@ -4202,12 +4202,12 @@
   "how": "Glide on a paraglider; the weather's wind carries you along with it."
  },
  "tailoring.hidebound": {
-  "needs": "leather and a studied beast's hide",
-  "how": "Tool leather from a studied beast's hide; it carries one of that beast's traits."
+  "needs": "tooled leather armour and tanned leather",
+  "how": "Study the beast first. Tool armour made from its tanned hide or right-click tooled armour with its leather."
  },
  "tailoring.patterns": {
-  "needs": "a loom",
-  "how": "Weave patterned cloth; it counts as a new decor style."
+  "needs": "wool or carpet, dye and a loom",
+  "how": "Crouch and use the cloth at a loom with dye in your other hand. Hang it in an item frame."
  },
  "tailoring.pouches": {
   "needs": "",
@@ -4218,28 +4218,28 @@
   "how": "Works by itself: it opens one more ammo slot for arrows, rockets and bullets."
  },
  "tailoring.resonant_weave": {
-  "needs": "a loom and thread",
-  "how": "Weave cloth with the special thread to hold a rune or a coating."
+  "needs": "Resonium dust, string and cloth gear",
+  "how": "Right-click one string with Resonium dust. Apply the thread to cloth gear, then add a compatible enchanted book or a brew."
  },
  "tailoring.saddler": {
-  "needs": "leather and a workbench",
-  "how": "Craft saddles, packs and harness for mounts and pack animals."
+  "needs": "leather and a loom",
+  "how": "Crouch at the loom. Pair three hides with iron for a saddle, two with a chest for a pack or seven with a lead for a harness. Lead a pack animal and crouch-use the harnessed horse empty-handed."
  },
  "tailoring.tanning_pits": {
-  "needs": "a tanning pit, hides and bark",
-  "how": "Soak hides with bark in a tanning pit to make leather grades."
+  "needs": "hide, bark and a water cauldron",
+  "how": "Use a hide on the cauldron with bark in your other hand. Fleshed hides give grade II, then grade III at level 65."
  },
  "tailoring.tapestry": {
-  "needs": "",
-  "how": "Works by itself: your decor counts as one more variety category."
+  "needs": "decor in a room",
+  "how": "The best decorative piece counts in one extra category when the room is assessed."
  },
  "tailoring.tents": {
-  "needs": "a tent",
-  "how": "Pitch a tent; it counts as a small room for the home multiplier."
+  "needs": "a tent or a wool canopy",
+  "how": "Stand inside a pitched tent or under a wool canopy to gain the home bonus of a small bedroom."
  },
  "tailoring.tooling": {
-  "needs": "leather and a stamp",
-  "how": "Stamp leather with patterns; they count as decor."
+  "needs": "leather and shears or a knife",
+  "how": "Right-click leather or leather gear with shears or a knife. Hang it in an item frame as decor."
  },
  "tailoring.upholstery": {
   "needs": "furniture and cloth",
@@ -4266,24 +4266,24 @@
   "how": "Wearing no armour, a toll post charges you half."
  },
  "teaching.field_trip": {
-  "needs": "friends",
-  "how": "Lead friends to a place tied to a skill and each learns what it's good for."
+  "needs": "friends by a forge, reef, field or enchanting table",
+  "how": "Alt + Use · Explain this place to your party."
  },
  "teaching.hands_on": {
   "needs": "a friend",
-  "how": "Guide a friend's hand and for one action your level sets the result."
+  "how": "Crouch and touch a party member with an empty hand. Stay close to guide their next craft."
  },
  "teaching.legacy": {
   "needs": "an apprentice",
-  "how": "Make a skill Legendary and your apprentice is dealt its capstone as a card."
+  "how": "Crouch and use a book on a party member to take an apprentice. Make a skill Legendary while they are online to deal its capstone."
  },
  "teaching.patience": {
   "needs": "a friend",
-  "how": "Works by itself: a friend who fails near you keeps the ingredients."
+  "how": "Stand near a party member to save ingredients when a recipe fails. Lift the stockpot lid to retry."
  },
  "teaching.pop_quiz": {
   "needs": "a friend",
-  "how": "Quiz a friend on a skill and you each glimpse one of its perk cards."
+  "how": "Crouch and use paper on a party member. Name it for the skill or use the last skill you trained."
  },
  "throwing.dirty_fighting": {
   "needs": "sand or ash",
@@ -4319,7 +4319,7 @@
  },
  "throwing.storm_of_blades": {
   "needs": "a bandolier of knives",
-  "how": "Once a fight, throw every knife from your bandolier at the foes in front of you."
+  "how": "Once a fight, crouch and use with an empty off hand to throw every bandolier knife at foes ahead."
  },
  "throwing.tether": {
   "needs": "a throwing spear",
@@ -4331,7 +4331,7 @@
  },
  "throwing.thunderspear": {
   "needs": "a throwing spear",
-  "how": "Throw a spear in a storm or near a stormwire to strike lightning."
+  "how": "Hit a foe with a spear under a stormy sky or in the Strikefields to call lightning."
  },
  "throwing.twin_throw": {
   "needs": "two throwing knives",
@@ -4339,7 +4339,7 @@
  },
  "throwing.vanish": {
   "needs": "a thrown weapon",
-  "how": "Kill with a stealth strike (within half a second of it): you vanish for 3 s and Stealth refills."
+  "how": "Land a killing stealth strike to disappear for 3 seconds and refill Stealth."
  },
  "throwing.volley_throw": {
   "needs": "a throwing spear",
@@ -4367,7 +4367,7 @@
  },
  "trade.barter": {
   "needs": "goods",
-  "how": "Trade goods for goods without beads."
+  "how": "Put goods on the counter and buy with their value. An all-goods offer can cover up to 15% more."
  },
  "trade.beloved": {
   "needs": "",
@@ -4375,27 +4375,27 @@
  },
  "trade.caravans": {
   "needs": "a pack carrier",
-  "how": "Send a pack carrier on a route between your towns."
+  "how": "In your town, crouch and use a lead or chest on your own untethered pack animal with a chest. It walks toward another of your towns while the route is loaded."
  },
  "trade.fence": {
   "needs": "broken or salvaged goods",
   "how": "Sell broken and salvaged goods to a merchant."
  },
  "trade.guild_founder": {
-  "needs": "",
-  "how": "Found a guild that gives one town a specialty good of its own."
+  "needs": "a banner and a market good",
+  "how": "Crouch and use a banner on a town bell or lectern with a sample of the specialty in your other hand."
  },
  "trade.guild_ties": {
   "needs": "",
-  "how": "Works by itself: one more merchant moves into each town you lead."
+  "how": "Leave a bedroom free in each town you lead for a new merchant."
  },
  "trade.hard_bargain": {
   "needs": "",
-  "how": "Haggle a second time in the same deal."
+  "how": "Right-click a settled offer to haggle once more. Scroll with Ctrl to change your ask."
  },
  "trade.investor": {
-  "needs": "beads",
-  "how": "Put beads into a shop for a share of its sales."
+  "needs": "a gem bead",
+  "how": "Crouch and give a shopkeeper a bead for a 1% share of sales. Return empty-handed and crouch to collect."
  },
  "trade.ledger_keeping": {
   "needs": "",
@@ -4407,7 +4407,7 @@
  },
  "trade.mediator": {
   "needs": "",
-  "how": "Settle a dispute between townsfolk for standing."
+  "how": "Crouch and touch one of two feuding townsfolk with an empty hand while both are together."
  },
  "trade.patron": {
   "needs": "",
@@ -4666,7 +4666,7 @@
  },
  "warrior.drop_strike": {
   "needs": "a hammer, mace or club",
-  "how": "Fall onto foes and strike as you land to smash the ground around you."
+  "how": "Land with a blunt weapon after leaving a ledge, kicking off a wall or falling at least three blocks."
  },
  "warrior.earthsplitter": {
   "needs": "a hammer, mace or club",
@@ -4693,8 +4693,8 @@
   "how": "Hit an armed foe with a blunt weapon: sometimes it drops what it holds."
  },
  "warrior.mounted": {
-  "needs": "a spear or other polearm, and a horse",
-  "how": "Ride at a foe and strike it with your polearm."
+  "needs": "a mount or vehicle",
+  "how": "Strike with a melee weapon from a moving mount or vehicle."
  },
  "warrior.pin": {
   "needs": "a spear or other polearm",
@@ -4706,11 +4706,11 @@
  },
  "warrior.ring_the_helm": {
   "needs": "a hammer, mace or club",
-  "how": "Hit a foe wearing a helmet with a blunt weapon to daze and blind it briefly."
+  "how": "Hit a helmeted foe with a blunt weapon to make their aim wander."
  },
  "warrior.riposte": {
-  "needs": "a shield",
-  "how": "Block a blow with your shield, then strike within two seconds for double damage."
+  "needs": "a shield or a parrying staff",
+  "how": "Parry a blow, then swing within two seconds. That swing costs no stamina."
  },
  "warrior.shatter": {
   "needs": "a hammer, mace or club",
@@ -4921,16 +4921,16 @@
   "how": "Alt + Use · Wash in a second tub."
  },
  "chemistry.skim_the_dross": {
-  "needs": "a rod",
-  "how": "Alt + Use · Skim a working hearth for slag."
+  "needs": "a rod and a hot crucible",
+  "how": "Alt + Use · Skim the slag before pouring."
  },
  "chemistry.seed_crystal": {
   "needs": "an amethyst shard",
   "how": "Alt + Use · Seed a cooling tub after the halfway point."
  },
  "chemistry.banked_fire": {
-  "needs": "ash or charcoal",
-  "how": "Alt + Use · Bank a running retort to finish the batch."
+  "needs": "ash",
+  "how": "Alt + Use · Bank a hot retort to finish its batch after the fire goes out."
  },
  "chemistry.reclaim_the_lead": {
   "needs": "a spent cupel and off-hand water bucket",
@@ -4938,7 +4938,7 @@
  },
  "chemistry.slow_match": {
   "needs": "string and off-hand saltpetre",
-  "how": "Alt + Use · Make a slow match. Use the match to light a fire."
+  "how": "Alt + Use · Light a fire or TNT with the cord. Hold it off hand to ignite a flintlock."
  },
  "chemistry.coloured_flame": {
   "needs": "metal salt or metal nugget",
@@ -5210,7 +5210,7 @@
  },
  "summoning.roll_call": {
   "needs": "both hands empty",
-  "how": "Alt + Use · Clap to locate your nearby constructs."
+  "how": "Alt + Use · Clap to locate your constructs."
  },
  "summoning.heel": {
   "needs": "your construct",
@@ -5233,16 +5233,16 @@
   "how": "Alt + Use · Toggle hold fire."
  },
  "tailoring.unpick": {
-  "needs": "shears",
-  "how": "Crouch and use shears on cloth or a cloth garment in your other hand."
+  "needs": "shears and a carpet or garment",
+  "how": "Crouch and use shears with the cloth in your other hand to recover thread."
  },
  "tailoring.darn": {
-  "needs": "damaged garment and off-hand string",
-  "how": "Alt + Use · Darn a tear."
+  "needs": "a bone and shears, then a damaged garment and string",
+  "how": "Alt + Use · Shape a bone needle with off-hand shears. Keep it in your pack and darn with off-hand string."
  },
  "tailoring.flesh_the_hide": {
   "needs": "fresh hide on a log",
-  "how": "Alt + Use · Scrape a hide into preserved leather."
+  "how": "Alt + Use · Scrape the hide clean to keep until tanning."
  },
  "tailoring.cut_thong": {
   "needs": "a knife and a leather scrap",
@@ -5253,8 +5253,8 @@
   "how": "Alt + Use · Wax your coat against rain."
  },
  "tailoring.take_it_in": {
-  "needs": "a garment",
-  "how": "Alt + Use · Refit and mend the garment once for your body."
+  "needs": "a garment cut for another body",
+  "how": "Alt + Use · Refit the garment to restore its warmth on your body."
  },
  "trade.walk_away": {
   "needs": "a merchant",
@@ -5262,7 +5262,7 @@
  },
  "trade.job_lot": {
   "needs": "market goods in both hands",
-  "how": "Alt + Use · Sell both stacks as one lot."
+  "how": "Alt + Use · Negotiate one price for both stacks together."
  },
  "trade.ask_after": {
   "needs": "two townsfolk",
@@ -5270,15 +5270,15 @@
  },
  "trade.stand_a_round": {
   "needs": "a tavern",
-  "how": "Alt + Use · Buy drinks for everyone nearby."
+  "how": "Alt + Use · Buy a round for the room. Guests warm to you until dawn."
  },
  "trade.pitch_a_stall": {
   "needs": "a table and market goods",
-  "how": "Alt + Use · Sell from this stack while you stay beside the table."
+  "how": "Alt + Use · Lay out your stack. Stay by the table to sell to passersby."
  },
  "trade.tally_stick": {
   "needs": "a stick and a merchant",
-  "how": "Alt + Use · Buy the first available bead offer on credit."
+  "how": "Alt + Use · Split the stick for goods on credit. Pay on your next visit."
  },
  "warding.laying_on": {
   "needs": "empty hands",
@@ -5377,7 +5377,7 @@
   "how": "Alt + Use · Release your catch before reeling in."
  },
  "fishing.dip_net": {
-  "needs": "net",
+  "needs": "net and off-hand water bucket",
   "how": "Alt + Use · Scoop a fish in shallow water."
  },
  "fishing.bait_bucket": {
@@ -5470,7 +5470,7 @@
  },
  "linguistics.phrasebook": {
   "needs": "a book and a foreign speaker",
-  "how": "Alt + Use · Record a greeting and thanks."
+  "how": "Alt + Use · Record two phrases. Use the book to greet or crouch-use to give thanks."
  },
  "linguistics.point_and_name": {
   "needs": "an item and a speaker",
@@ -5494,7 +5494,7 @@
  },
  "masonry.scribe_a_line": {
   "needs": "chisel or flint",
-  "how": "Alt + Use · Score a straight break along the stone."
+  "how": "Alt + Use · Score a line. Mine its center with a pick to split the matching stone on either side."
  },
  "masonry.dress_stone": {
   "needs": "a chisel",
@@ -5526,11 +5526,11 @@
  },
  "pottery.wedge_the_clay": {
   "needs": "three clay balls on a board",
-  "how": "Alt + Use · Wedge the clay into a kiln-ready blank."
+  "how": "Alt + Use · Knead a flowerpot blank. Join two wedged blanks to fire immediately."
  },
  "pottery.slip": {
   "needs": "an unfired flowerpot in each hand",
-  "how": "Alt + Use · Join both with slip."
+  "how": "Alt + Use · Join with slip. Let the seam dry for 30 seconds unless both pots were wedged."
  },
  "preserving.hang_to_dry": {
   "needs": "herbs or peppers and a wooden beam",
@@ -5602,11 +5602,11 @@
  },
  "socialite.buy_a_round": {
   "needs": "a tavern",
-  "how": "Alt + Use · Share news over a round."
+  "how": "Alt + Use · Buy a round to share a named paper or news you heard."
  },
  "throwing.flick": {
   "needs": "flint or pebble",
-  "how": "Alt + Use · Flick at a button or frame."
+  "how": "Alt + Use · Flick at a button, displayed bottle or framed item."
  },
  "throwing.up_the_sleeve": {
   "needs": "a knife in your off hand",
@@ -5629,8 +5629,8 @@
   "how": "Crouch and drop an item."
  },
  "vampire.invitation": {
-  "needs": "a resident",
-  "how": "Alt + Use · Ask for an invitation after dark."
+  "needs": "a resident’s door",
+  "how": "Alt + Use · Knock when the owner is home to be invited in at night."
  },
  "vampire.lull": {
   "needs": "a frightened animal",
@@ -5746,7 +5746,7 @@
  },
  "bribery.leave_a_tip": {
   "needs": "a townsperson and one garnet bead",
-  "how": "Alt + Use · Pay for today’s news."
+  "how": "Alt + Use · After a purchase, tip the seller one garnet bead at the counter for today’s news."
  },
  "burglary.case_the_joint": {
   "needs": "a house door",
@@ -6006,7 +6006,7 @@
  },
  "observation.second_glance": {
   "needs": "",
-  "how": "Alt + Use · Inspect the same creature twice."
+  "how": "Alt + Use · Inspect a block or creature twice."
  },
  "observation.count_heads": {
   "needs": "",
@@ -6158,11 +6158,11 @@
  },
  "teaching.show_me": {
   "needs": "a friend at work",
-  "how": "Alt + Use · Check what your friend needs."
+  "how": "Alt + Use · Review a friend's latest failed recipe."
  },
  "teaching.chalkboard": {
   "needs": "named paper",
-  "how": "Alt + Use · Pin a lesson to a board."
+  "how": "Alt + Use · Name a skill on paper or use your last skill. Pin the lesson to a board."
  },
  "trapfinding.flour_dust": {
   "needs": "flour",
@@ -6274,7 +6274,7 @@
  },
  "freeloading.borrow_a_cup": {
   "needs": "a door with someone home",
-  "how": "Alt + Use · Ask a neighbour for sugar."
+  "how": "Alt + Use · Knock for sugar or hold a bucket offhand for milk."
  },
  "getting_ambushed.over_the_shoulder": {
   "needs": "",
@@ -6294,7 +6294,7 @@
  },
  "gossip.did_you_hear": {
   "needs": "a neighbour",
-  "how": "Alt + Use · Exchange news."
+  "how": "Alt + Use · Exchange a named paper or news you heard for a different story."
  },
  "gossip.over_the_fence": {
   "needs": "a working neighbour",
@@ -6393,8 +6393,8 @@
   "how": "Drop cheese on the ground."
  },
  "pest_control.find_the_hole": {
-  "needs": "",
-  "how": "Alt + Use · Trace pests to a nearby burrow."
+  "needs": "vermin droppings",
+  "how": "Alt + Use · Follow the trail back to the nest entrance."
  },
  "petting.offer_a_hand": {
   "needs": "an empty hand",

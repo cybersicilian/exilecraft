@@ -51,7 +51,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
  *       retainer from its treasury every {@link BountyRules#RETAINER_DAYS} days, while none of its leaders is at
  *       large and they are in the world to be paid.</li>
  *   <li><b>Wanted Poster</b> (the Manhunter perk): taking a card hands the hunter the poster itself, a sheet of
- *       paper made out to the leader; held in either hand it turns the compass to the leader's camp.</li>
+ *       paper made out to the leader; held in either hand it turns the compass to the last reported sighting.</li>
  *   <li><b>Ask Around</b>: that poster used on a townsperson; they say which way the leader made off, if it raids
  *       their town or camps within {@link BountyRules#ASKED_REACH} blocks of it.</li>
  * </ul>
@@ -158,13 +158,38 @@ public final class Posters implements TownEvents.Listener {
     }
 
     /** What a townsperson of {@code town} says to {@code l}'s poster: where it made off to, that it was never seen, or that it is done for. */
-    static Component asked(SettlementData.Town town, RaidLeader l) {
+    static Component asked(SettlementData.Town town, RaidLeader l, long day) {
         if (!LairAsks.stands(l)) return Component.translatable("exile_legends.poster.done");
-        BlockPos c = town.center;
-        double far = Math.sqrt((double) (l.lairX - c.getX()) * (l.lairX - c.getX()) + (double) (l.lairZ - c.getZ()) * (l.lairZ - c.getZ()));
-        return BountyRules.passedThisWay(l.town.equals(town.settlement.id), far)
-                ? Component.translatable("exile_legends.poster.seen", RaidManager.compass(c.getX(), c.getZ(), l.lairX, l.lairZ))
-                : Component.translatable("exile_legends.poster.unseen");
+        var seen = l.reports.get(town.settlement.id);
+        if (seen == null || day < seen.day() || day - seen.day() >= 7)
+            return Component.translatable("exile_legends.poster.unseen");
+        return Component.translatable("exile_legends.poster.seen",
+                RaidManager.compass(town.center.getX(), town.center.getZ(), seen.x(), seen.z()));
+    }
+
+    private static void observe(MinecraftServer server, RaidData data) {
+        for (var entry : data.leaderEntities.entrySet()) {
+            var leader = data.leaders.get(entry.getKey());
+            if (leader == null || !LairAsks.stands(leader)) continue;
+            for (var level : server.getAllLevels()) {
+                var body = level.getEntity(entry.getValue());
+                if (body == null || !body.isAlive()) continue;
+                var at = new RaidLeader.Sighting(level.dimension().location().toString(), body.getBlockX(),
+                        body.getBlockY(), body.getBlockZ(), Towns.day(server));
+                for (var player : level.players())
+                    if (!player.isSpectator() && !(player instanceof FakePlayer) && player.distanceToSqr(body) <= 48 * 48
+                            && player.hasLineOfSight(body) && !body.isInvisibleTo(player)) {
+                        if (leader.seen(at, null)) data.setDirty();
+                        break;
+                    }
+                for (var npc : level.getEntitiesOfClass(TownspersonEntity.class, body.getBoundingBox().inflate(32),
+                        n -> n.isAlive() && !n.isSleeping() && !body.isInvisible() && n.hasLineOfSight(body))) {
+                    var home = Towns.find(server, npc.getUUID());
+                    if (home.isPresent() && leader.seen(at, home.get().town().settlement.id)) data.setDirty();
+                }
+                break;
+            }
+        }
     }
 
     /** Ask Around (the Manhunter perk): a poster used on a townsperson; they say whether its leader passed their town. */
@@ -176,7 +201,7 @@ public final class Posters implements TownEvents.Listener {
         if (l.isEmpty() || home.isEmpty()) return;
         e.setCanceled(true);
         e.setCancellationResult(InteractionResult.SUCCESS);
-        Cue.say(person, asked(home.get().town(), l.get()));
+        Cue.say(person, asked(home.get().town(), l.get(), Towns.day(p.server)));
     }
 
     /** The town's day: every hunter in the world whose retainer here is due is paid it. */
@@ -217,12 +242,13 @@ public final class Posters implements TownEvents.Listener {
         ReeveData data = ReeveData.get(server);
         RaidData raids = RaidData.get(server);
         if (raids.leaders.isEmpty()) return;
+        observe(server, raids);
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
             if (p instanceof FakePlayer) continue;
-            // Wanted Poster: the poster in hand turns the compass to where its leader was last seen, its camp.
+            // Wanted Poster: the poster in hand turns the compass to the latest actual sighting.
             if (ExileSkills.has(p, WANTED_POSTER)) {
-                holding(p).ifPresent(l -> NavigationPerks.lead(p,
-                        new BlockPos(l.lairX, p.serverLevel().getSeaLevel(), l.lairZ), WANTED_LEAD_TICKS));
+                holding(p).map(l -> l.lastSeen).filter(s -> s.dimension().equals(p.level().dimension().location().toString()))
+                        .ifPresent(s -> NavigationPerks.lead(p, new BlockPos(s.x(), s.y(), s.z()), WANTED_LEAD_TICKS));
             }
             int level = CrimeActs.level(p, SKILL);
             if (level < BountyRules.WANTED) continue;

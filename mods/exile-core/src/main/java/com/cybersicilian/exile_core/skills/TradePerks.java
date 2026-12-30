@@ -18,6 +18,8 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.component.CustomData;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.common.NeoForge;
@@ -28,16 +30,14 @@ import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
  * <ul>
  *   <li><b>Warm Greeting</b>: a townsperson you have never dealt with starts one regard level warmer toward you
  *       (neutral strangers start friendly), while you are awake in the world ({@link #greeting}).</li>
- *   <li><b>Beloved</b>: no townsperson refuses you for how they feel about you (the liking gates); a shop short of
- *       stock or an errand still undone is another matter.</li>
+ *   <li><b>Beloved</b> waives service refusals while preserving stock and availability.</li>
  *   <li><b>Persuade</b>: once a day, any refusal is talked into a yes; that townsperson serves you until the next
  *       day.</li>
  *   <li><b>Sharp Eye</b>: every item tooltip shows a fair price in copper (from carried price slips or base
  *       appraisal).</li>
  *   <li><b>Barter</b>: trading goods for goods over the counter without coin gives a {@value #BARTER_BONUS_PCT}%
  *       credit bonus.</li>
- *   <li><b>Hard Bargain</b>: a second haggle pass when opening a merchant deal ({@value #HARD_BARGAIN_OFF} extra off
- *       each offer).</li>
+ *   <li><b>Hard Bargain</b> permits another negotiation on a settled offer.</li>
  *   <li><b>Fence</b>: sell broken and salvaged gear over any merchant's counter for salvage copper.</li>
  *   <li><b>Master Trader</b>: any merchant buys any unmarked kind of goods at a universal fair price.</li>
  * </ul>
@@ -50,13 +50,9 @@ public final class TradePerks {
             CARAVANS = "trade.caravans", INVESTOR = "trade.investor",
             GUILD_TIES = "trade.guild_ties", GUILD_FOUNDER = "trade.guild_founder";
     static final long DAY = 24000;
-    /** Extra discount from Hard Bargain's second haggle pass. */
-    public static final double HARD_BARGAIN_OFF = 0.10;
-    /** Credit bonus (%) when Barter covers a purchase with goods on the counter. */
+    /** Maximum concession when goods can cover the price without coins. */
     public static final int BARTER_BONUS_PCT = 15;
-    private static final String PERSUADED = "exile_persuaded", PRICES_KEY = "exile_seen_prices",
-            INVEST_KEY = "exile_shop_investments", DIVIDEND_DAY_KEY = "exile_dividend_day",
-            MEDIATED_DAY_KEY = "exile_mediated_day", GUILDS_KEY = "exile_founded_guilds";
+    private static final String PERSUADED = "exile_persuaded", PRICES_KEY = "exile_seen_prices";
 
     private TradePerks() {}
 
@@ -64,7 +60,6 @@ public final class TradePerks {
     public static void init() {
         NeoForge.EVENT_BUS.addListener(TradePerks::onEntityUse);
         NeoForge.EVENT_BUS.addListener(TradePerks::onBlockUse);
-        NeoForge.EVENT_BUS.addListener(TradePerks::onTick);
         if (FMLEnvironment.dist == Dist.CLIENT) {
             NeoForge.EVENT_BUS.addListener(TradePerks::onTooltip);
         }
@@ -100,7 +95,7 @@ public final class TradePerks {
         net.minecraft.world.entity.Entity target = e.getTarget();
         ItemStack held = p.getMainHandItem();
 
-        // Ledger Keeping + Patron: record merchant offers when talking to a villager
+        // Ledger Keeping: record merchant offers when talking to a villager
         if (target instanceof net.minecraft.world.entity.npc.AbstractVillager v) {
             if (ExileSkills.has(p, LEDGER_KEEPING)) {
                 for (var offer : v.getOffers()) {
@@ -111,58 +106,29 @@ public final class TradePerks {
                     }
                 }
             }
-            if (ExileSkills.has(p, PATRON) && !p.isSecondaryUseActive()) {
-                p.addEffect(new net.minecraft.world.effect.MobEffectInstance(
-                        net.minecraft.world.effect.MobEffects.HERO_OF_THE_VILLAGE, 400, 0, true, false, false));
-            }
         }
-
         if (!p.isSecondaryUseActive()) return;
 
-        // 1. Mediator: bare-handed crouch on a villager with another villager nearby settles a dispute for standing
-        if (target instanceof net.minecraft.world.entity.npc.AbstractVillager v && held.isEmpty() && ExileSkills.has(p, MEDIATOR)) {
-            long others = level.getEntitiesOfClass(net.minecraft.world.entity.npc.AbstractVillager.class,
-                    v.getBoundingBox().inflate(8.0), o -> o != v && o.isAlive()).size();
-            long day = level.getDayTime() / DAY;
-            if (others >= 1 && p.getPersistentData().getLong(MEDIATED_DAY_KEY) < day + 1L) {
+        if (target instanceof net.minecraft.world.entity.Mob body && FieldSociety.host != null) {
+            boolean done = held.isEmpty() && ExileSkills.has(p, MEDIATOR) && FieldSociety.host.deal(p, body, "mediate");
+            if (!done && ExileSkills.has(p, INVESTOR) && (held.isEmpty() || Purse.value(held) > 0))
+                done = FieldSociety.host.deal(p, body, held.isEmpty() ? "collect" : "invest");
+            if (done) {
                 e.setCanceled(true);
                 e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
-                p.getPersistentData().putLong(MEDIATED_DAY_KEY, day + 1L);
-                p.addEffect(new net.minecraft.world.effect.MobEffectInstance(
-                        net.minecraft.world.effect.MobEffects.HERO_OF_THE_VILLAGE, 2400, 0, true, false, true));
-                com.cybersicilian.exile_core.cue.Cue.burst(level, v.position().add(0, 1.5, 0),
-                        net.minecraft.sounds.SoundEvents.VILLAGER_CELEBRATE, 0.8F, 1.1F,
-                        net.minecraft.core.particles.ParticleTypes.HEART, 6);
-                com.cybersicilian.exile_core.data.ExileXp.awardFirst(p, com.cybersicilian.exile.rules.Skill.TRADE, 5.0, "mediate:" + day);
+                com.cybersicilian.exile_core.cue.Cue.done(level, body.blockPosition());
                 return;
             }
-        }
-
-        // 2. Investor: sneak-use gold ingot/coin on a villager to invest coin for daily sales dividends
-        if (target instanceof net.minecraft.world.entity.npc.AbstractVillager v
-                && (held.is(net.neoforged.neoforge.common.Tags.Items.INGOTS_GOLD) || Purse.value(held) > 0)
-                && ExileSkills.has(p, INVESTOR)) {
-            e.setCanceled(true);
-            e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
-            if (!p.getAbilities().instabuild) held.shrink(1);
-            CompoundTag inv = p.getPersistentData().getCompound(INVEST_KEY);
-            String k = v.getStringUUID();
-            inv.putInt(k, inv.getInt(k) + 1);
-            p.getPersistentData().put(INVEST_KEY, inv);
-            com.cybersicilian.exile_core.cue.Cue.done(level, v.blockPosition());
-            com.cybersicilian.exile_core.data.ExileXp.awardFirst(p, com.cybersicilian.exile.rules.Skill.TRADE, 5.0, "invest:" + k);
-            return;
         }
 
         // 3. Caravans: sneak-use lead or chest on a pack animal (donkey, mule, llama) to charter a caravan route
         if (target instanceof net.minecraft.world.entity.animal.horse.AbstractChestedHorse carrier
                 && (held.is(net.minecraft.world.item.Items.LEAD) || held.is(net.minecraft.world.item.Items.CHEST))
-                && ExileSkills.has(p, CARAVANS)) {
+                && ExileSkills.has(p, CARAVANS) && FieldSociety.host != null && carrier.hasChest()
+                && !carrier.isVehicle() && !carrier.isLeashed() && p.getUUID().equals(carrier.getOwnerUUID())
+                && FieldSociety.host.dispatch(p,carrier)) {
             e.setCanceled(true);
             e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
-            carrier.addEffect(new net.minecraft.world.effect.MobEffectInstance(
-                    net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED, 6000, 1, true, false, true));
-            carrier.getPersistentData().putBoolean("exile_caravan_carrier", true);
             com.cybersicilian.exile_core.cue.Cue.burst(level, carrier.position().add(0, 1.0, 0),
                     net.minecraft.sounds.SoundEvents.HORSE_SADDLE, 0.8F, 1.1F,
                     net.minecraft.core.particles.ParticleTypes.HAPPY_VILLAGER, 6);
@@ -181,31 +147,12 @@ public final class TradePerks {
         net.minecraft.core.BlockPos pos = e.getPos();
         net.minecraft.world.level.block.state.BlockState s = level.getBlockState(pos);
         if (!s.is(net.minecraft.world.level.block.Blocks.BELL) && !s.is(net.minecraft.world.level.block.Blocks.LECTERN)) return;
+        if (!level.mayInteract(p, pos) || FieldSociety.host == null || !FieldSociety.host.guild(p,pos)) return;
         e.setCanceled(true);
         e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
-        CompoundTag guilds = p.getPersistentData().getCompound(GUILDS_KEY);
-        guilds.putString(pos.getX() + "," + pos.getY() + "," + pos.getZ(),
-                net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(held.getItem()).getPath());
-        p.getPersistentData().put(GUILDS_KEY, guilds);
         com.cybersicilian.exile_core.cue.Cue.done(level, pos);
         level.playSound(null, pos, net.minecraft.sounds.SoundEvents.BELL_BLOCK, net.minecraft.sounds.SoundSource.BLOCKS, 0.9F, 1.1F);
         com.cybersicilian.exile_core.data.ExileXp.awardFirst(p, com.cybersicilian.exile.rules.Skill.TRADE, 8.0, "guild:" + pos.asLong());
-    }
-
-    /** Investor daily dividend payout and Guild Ties standing pulse. */
-    private static void onTick(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % 200 != 47 || !p.isAlive() || !NicheActs.real(p)) return;
-        if (ExileSkills.has(p, INVESTOR)) {
-            int shares = p.getPersistentData().getCompound(INVEST_KEY).size();
-            long day = p.serverLevel().getDayTime() / DAY;
-            if (shares > 0 && p.getPersistentData().getLong(DIVIDEND_DAY_KEY) < day + 1L) {
-                p.getPersistentData().putLong(DIVIDEND_DAY_KEY, day + 1L);
-                ItemStack dividend = new ItemStack(net.minecraft.world.item.Items.GOLD_NUGGET, Math.min(16, shares * 2));
-                if (!p.getInventory().add(dividend)) p.drop(dividend, false);
-                p.level().playSound(null, p.blockPosition(), net.minecraft.sounds.SoundEvents.EXPERIENCE_ORB_PICKUP,
-                        net.minecraft.sounds.SoundSource.PLAYERS, 0.6F, 1.3F);
-            }
-        }
     }
 
     /**
@@ -214,7 +161,7 @@ public final class TradePerks {
      */
     public static boolean waives(ServerPlayer p, UUID person, boolean liking) {
         if (!NicheActs.real(p)) return false;
-        if (liking && ExileSkills.has(p, BELOVED)) return true;
+        if (beloved(p)) return true;
         if (!ExileSkills.has(p, PERSUADE)) return false;
         CompoundTag root = p.getPersistentData();
         CompoundTag talked = root.getCompound(PERSUADED);
@@ -239,17 +186,47 @@ public final class TradePerks {
         return next < levels.length ? Math.max(felt, levels[next].from) : felt;
     }
 
-    /** Hard Bargain: extra haggle discount applied on a second pass when opening a merchant window. */
+    public static boolean secondAsk(ServerPlayer p) {
+        return NicheActs.real(p) && ExileSkills.has(p, HARD_BARGAIN);
+    }
+
+    public static boolean beloved(@Nullable Player p) {
+        return p instanceof ServerPlayer sp && NicheActs.real(sp) && ExileSkills.has(sp, BELOVED);
+    }
+
     public static double haggleBonus(ServerPlayer p) {
-        double off = NicheActs.real(p) && ExileSkills.has(p, HARD_BARGAIN) ? HARD_BARGAIN_OFF : 0.0;
-        if(FeatKit.feat(p,"haggler_s_ear")&&PerkAction.active(p,"lowerQuote"))off+=.1;
-        return PerkAction.active(p,"discount") && ExileSkills.has(p,"trade.walk_away") ? off + .1 : off;
+        return FeatKit.feat(p,"haggler_s_ear") && PerkAction.active(p,"lowerQuote") ? .1 : 0;
+    }
+
+    /** Only the keeper who called this customer back can honour this price, once. */
+    public static boolean calledBack(ServerPlayer p, UUID keeper) {
+        if (!PerkAction.active(p, "discount")) return false;
+        CompoundTag d = PerkAction.state(p);
+        return d.hasUUID("dealer") && keeper.equals(d.getUUID("dealer")) && ExileSkills.has(p, "trade.walk_away");
+    }
+
+    public static void honoured(ServerPlayer p) {
+        PerkAction.state(p).remove("discount");
     }
 
     /** Barter: boosts counter goods credit by {@value #BARTER_BONUS_PCT}% when bartering goods for goods. */
     public static long barterCredit(ServerPlayer p, long credit) {
         if (credit <= 0 || !NicheActs.real(p) || !ExileSkills.has(p, BARTER)) return credit;
+        return inKind(credit);
+    }
+
+    public static long inKind(long credit) {
         return Math.round(credit * (1.0 + BARTER_BONUS_PCT / 100.0));
+    }
+
+    /** A concession only closes a goods-only deal. It never pays out change. */
+    public static long cover(long price, long goods, long offered) {
+        return goods > 0 && price > goods && offered >= price ? price - goods : 0;
+    }
+
+    static ItemStack reclaimed(ItemStack output) {
+        if (!output.isEmpty()) CustomData.update(DataComponents.CUSTOM_DATA, output, tag -> tag.putBoolean("exile_salvaged", true));
+        return output;
     }
 
     /**
@@ -260,7 +237,9 @@ public final class TradePerks {
         if (stack.isEmpty() || !NicheActs.real(p) || ShopPrice.marked(stack) || Purse.value(stack) > 0) {
             return Optional.empty();
         }
-        if (stack.isDamageableItem() && stack.isDamaged() && ExileSkills.has(p, FENCE)) {
+        if (ExileSkills.has(p, FENCE) && (com.cybersicilian.exile_core.gear.BrokenGear.isBroken(stack)
+                || stack.isDamageableItem() && stack.isDamaged()
+                || stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).contains("exile_salvaged"))) {
             return Optional.of(new ShopValues.Quote(salvageCopper(stack), false));
         }
         if (ExileSkills.has(p, MASTER_TRADER)) {
@@ -323,7 +302,6 @@ public final class TradePerks {
         Player p = e.getEntity();
         ItemStack stack = e.getItemStack();
         if (p == null || stack.isEmpty() || !FightSync.clientHas(SHARP_EYE)) return;
-        if (Purse.value(stack) > 0) return;
         long copper = fairPrice(p, stack);
         if (copper <= 0) return;
         e.getToolTip().add(Component.translatable("exile_core.trade.sharp_eye", copper)

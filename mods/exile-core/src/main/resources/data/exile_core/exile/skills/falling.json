@@ -56,7 +56,7 @@
           "text": "take 40% less fall damage and limp for five seconds",
           "level": 5,
           "needs": "",
-          "how": "Land crouched. If you also know Breakfall, stop moving to tuck."
+          "how": "Hold crouch while falling."
         },
         {
           "id": "look_out_below",

@@ -45,8 +45,8 @@
           "name": "Invitation",
           "text": "knock and a townsperson asks you in; once asked, their door opens to you at night",
           "level": 5,
-          "needs": "a resident",
-          "how": "Alt + Use · Ask for an invitation after dark."
+          "needs": "a resident’s door",
+          "how": "Alt + Use · Knock when the owner is home to be invited in at night."
         },
         {
           "id": "lull",

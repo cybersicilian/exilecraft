@@ -29,6 +29,14 @@ public final class Haggling {
     /** {@link Terms} marks: the offer can be haggled, or never can (they buy it from you, or it is not theirs to price). */
     public static final int OPEN = 0, SHUT = -1;
 
+    /** Negative terms below SHUT preserve the agreed discount while a second round is available. */
+    public static int settled(int percent, boolean again) {
+        return again ? SHUT - percent : percent;
+    }
+
+    public static boolean negotiable(int term) { return term == OPEN || term < SHUT; }
+    public static int discount(int term) { return term < SHUT ? SHUT - term : Math.max(0, term); }
+
     private static final List<Trader> TRADERS = new CopyOnWriteArrayList<>();
 
     private Haggling() {}
@@ -154,7 +162,7 @@ public final class Haggling {
         Optional<Trader> trader = trader(p, m);
         if (trader.isEmpty() || offer < 0 || offer >= m.getOffers().size()) return Optional.empty();
         int[] terms = trader.get().terms(p, m);
-        if (offer >= terms.length || terms[offer] != OPEN) return Optional.empty();
+        if (offer >= terms.length || !negotiable(terms[offer]) || m.getOffers().get(offer).isOutOfStock()) return Optional.empty();
         Haggle.Reply reply = trader.get().ask(p, m, offer, Math.max(1, Math.min(MOST, percent)));
         ToClient.send(p, new Answered(m.containerId, offer, reply.answer().ordinal(), reply.percent(), m.getOffers()));
         m.broadcastChanges();

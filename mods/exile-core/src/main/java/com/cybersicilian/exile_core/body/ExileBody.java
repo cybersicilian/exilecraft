@@ -41,6 +41,8 @@ public final class ExileBody {
     public static BodyData data(Player player) { return player.getData(BodyInit.BODY); }
 
     /** Whether part health exists (First Aid New is loaded). */
+    public static boolean cool(ServerPlayer player) { return backend.cool(player); }
+
     public static boolean present() { return backend.present(); }
 
     /** The character system tells the body how much health every limb gains (Heart Containers and gear: {@code Vitals}). */

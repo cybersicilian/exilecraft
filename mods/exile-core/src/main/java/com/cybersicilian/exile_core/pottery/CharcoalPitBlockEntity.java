@@ -105,6 +105,7 @@ public class CharcoalPitBlockEntity extends BlockEntity implements Tell {
         if (level.getBlockEntity(fire) instanceof CharcoalPitBlockEntity pit) {
             pit.logs.addAll(pile);
             pit.left = TICKS;
+            com.cybersicilian.exile_core.food.campfire.Flues.firing(level, fire, player);
             pit.setChanged();
         }
         level.playSound(null, fire, SoundEvents.FLINTANDSTEEL_USE, SoundSource.BLOCKS, 1f, 1f);

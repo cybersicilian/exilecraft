@@ -351,8 +351,7 @@ public final class BoonVerbs {
         if (p == null || p == struck) return;
         if (bare(p) && !struck.getType().is(Tags.EntityTypes.BOSSES) && StrikeVerbs.ready(p, BAREHANDED)) {
             StrikeVerbs.spend(p, BAREHANDED, STAGGER_EVERY);
-            struck.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, STAGGER_TICKS, 2));
-            struck.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, STAGGER_TICKS, 0));
+            com.cybersicilian.exile_core.skills.CombatBalance.stagger(struck, STAGGER_TICKS, 2, 1);
         }
         if (p.fallDistance > 0 && !p.onGround()
                 && has(p, HARD_HEAD) && struck instanceof Mob mob && mob instanceof Enemy && !p.isAlliedTo(mob)

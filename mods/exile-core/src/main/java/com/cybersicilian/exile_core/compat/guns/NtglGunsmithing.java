@@ -102,11 +102,11 @@ public final class NtglGunsmithing {
     /** Percussion Lock: a wet flintlock's pull may fail, unless its shooter fires on caps. */
     private static void onPull(GunFireEvent.Pre e) {
         LivingEntity shooter = e.getEntity();
-        if (e.isClient() || e.isCanceled() || !(shooter.level() instanceof ServerLevel level) || !shooter.isInWaterOrRain()
+        if (e.isClient() || e.isCanceled() || !(shooter.level() instanceof ServerLevel level) || !com.cybersicilian.exile_core.skills.FeatKit.wetGear(shooter)
                 || !FLINTLOCK.equals(BuiltInRegistries.ITEM.getKey(e.getStack().getItem()))) return;
         if (shooter instanceof ServerPlayer p && NicheActs.real(p) && ExileSkills.has(p, PERCUSSION_LOCK)) return;
+        if (shooter.getOffhandItem().is(com.cybersicilian.exile_core.explosive.Explosives.SLOW_MATCH.get())) return;
         if (com.cybersicilian.exile_core.skills.FieldShots.primed(e.getStack())) return;
-        if (shooter instanceof ServerPlayer p && com.cybersicilian.exile_core.skills.FeatKit.feat(p,"oilskin")) return;
         if (shooter.getRandom().nextDouble() >= WET_MISFIRE) return;
         com.cybersicilian.exile_core.skills.FieldShots.jam(e.getStack());
         e.setCanceled(true);

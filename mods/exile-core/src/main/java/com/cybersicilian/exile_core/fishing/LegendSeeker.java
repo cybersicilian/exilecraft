@@ -108,9 +108,29 @@ public final class LegendSeeker {
             for (int i = 0; i < SIGN_TRIES; i++) {
                 BlockPos column = p.blockPosition().offset(p.getRandom().nextIntBetweenInclusive(-SIGN_REACH, SIGN_REACH), 0,
                         p.getRandom().nextIntBetweenInclusive(-SIGN_REACH, SIGN_REACH));
+                if (!level.hasChunkAt(column)) continue;
                 BlockPos at = signAt(level, column, sign);
-                if (at != null) show(level, p, at, sign.voidAbove() == null ? ParticleTypes.FISHING : ParticleTypes.REVERSE_PORTAL);
+                if (at != null) {
+                    show(level, p, at, sign.voidAbove() == null ? ParticleTypes.FISHING : ParticleTypes.REVERSE_PORTAL);
+                    chart(p, level, at, sign);
+                    break;
+                }
             }
+        }
+    }
+
+    /** One stable mark per habitat per chart. Never chart a different dimension or change a locked map. */
+    private static void chart(ServerPlayer p, ServerLevel level, BlockPos at, Sign sign) {
+        String key = ExileCore.MODID + ":legend/sign_" + SIGNS.indexOf(sign);
+        for (ItemStack stack : p.getHandSlots()) {
+            if (!stack.is(Items.FILLED_MAP) || stack.getOrDefault(DataComponents.MAP_DECORATIONS,
+                    MapDecorations.EMPTY).decorations().containsKey(key)) continue;
+            var map = net.minecraft.world.item.MapItem.getSavedData(stack,level);
+            if (map == null || map.locked || map.dimension != level.dimension()) continue;
+            int bound = 63 << map.scale;
+            if (Math.abs(at.getX()-map.centerX)>bound || Math.abs(at.getZ()-map.centerZ)>bound) continue;
+            var entry = new MapDecorations.Entry(LEGEND, at.getX(), at.getZ(), 0f);
+            stack.update(DataComponents.MAP_DECORATIONS, MapDecorations.EMPTY, d -> d.withDecoration(key, entry));
         }
     }
 

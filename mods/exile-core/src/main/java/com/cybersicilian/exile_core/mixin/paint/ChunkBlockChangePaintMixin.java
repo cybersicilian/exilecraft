@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.mixin.paint;
 import com.cybersicilian.exile_core.house.ChunkStamps;
 import com.cybersicilian.exile_core.house.RoomWeathering;
 import com.cybersicilian.exile_core.paint.Paints;
+import com.cybersicilian.exile_core.food.campfire.Flues;
 import com.cybersicilian.exile_core.storage.Bookcases;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -27,7 +28,14 @@ abstract class ChunkBlockChangePaintMixin {
         if (was != now) {
             LevelChunk chunk = (LevelChunk) (Object) this;
             Paints.blockChanged(chunk, pos, was, now);
+            if (!chunk.getLevel().isClientSide() && (Flues.lit(was) && !Flues.lit(now)
+                    || was.getBlock() != now.getBlock() && (was.hasBlockEntity() || Flues.lit(was))))
+                Flues.set(chunk, pos, false);
             if (was.getBlock() != now.getBlock() && !chunk.getLevel().isClientSide()) {
+                if (was.getBlock() instanceof net.minecraft.world.level.block.BaseFireBlock)
+                    com.cybersicilian.exile_core.crime.FireSpread.removed(chunk, pos);
+                if (was.is(net.minecraft.world.level.block.Blocks.TNT))
+                    com.cybersicilian.exile_core.skills.ChargeMarks.removed(chunk, pos);
                 RoomWeathering.clear(chunk, pos);
                 if (!was.isAir()) Bookcases.release(chunk, pos);
             }

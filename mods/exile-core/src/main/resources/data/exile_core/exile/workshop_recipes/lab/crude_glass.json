@@ -24,6 +24,9 @@
     "calories": 15,
     "first_xp": 30,
     "smoke": 1,
-    "xp": 3
+    "xp": 3,
+    "perks": {
+      "chemistry.draught_hood": "half_smoke"
+    }
   }
 }

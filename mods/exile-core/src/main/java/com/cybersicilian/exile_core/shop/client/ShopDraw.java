@@ -78,7 +78,7 @@ final class ShopDraw {
     private static final int[] OFFENDED = {4, 4, 4, 0, 4};
 
     static void haggle(GuiGraphics g, int x, int y, int index, Haggling.Terms terms, Haggling.Answered last) {
-        if (terms.at(index) > 0) {
+        if (Haggling.discount(terms.at(index)) > 0) {
             badge(g, x, y, DEAL, 0xFFB7EE94);
         } else if (last != null && last.offer() == index) {
             switch (last.said()) {

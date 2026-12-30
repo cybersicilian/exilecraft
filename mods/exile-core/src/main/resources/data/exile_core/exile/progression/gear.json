@@ -4189,8 +4189,18 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:fired_guard",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:fodder_net",
       "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:froe",
+      "act": 1,
       "change": "keep"
     },
     {
@@ -5758,6 +5768,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:unfired_guard",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:unfired_ingot_mould",
       "act": 0,
       "change": "keep"
@@ -5947,6 +5962,11 @@
     {
       "id": "exile_core:windswept_crate",
       "act": 5,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:wood_tar",
+      "act": 1,
       "change": "keep"
     },
     {

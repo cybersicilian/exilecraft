@@ -44,6 +44,7 @@ public final class FightClient {
     private FightClient() {}
 
     public static void init() {
+        PuppetRenderer.init();
         NeoForge.EVENT_BUS.addListener(FightClient::onInput);
         NeoForge.EVENT_BUS.addListener(FightClient::onTick);
     }
@@ -72,17 +73,25 @@ public final class FightClient {
         var draw = RangedGear.draw(p.getUseItem(), p, p.getTicksUsingItem());
         if (!draw.ready()) return;
         Vec3 at = p.getEyePosition().add(0, -0.1, 0);
-        Vec3 v = p.getLookAngle().scale(draw.power() * 3.0);
+        Vec3 motion = p.getKnownMovement();
+        Vec3 v = p.getLookAngle().scale(draw.power() * 3.0)
+                .add(motion.x, p.onGround() ? 0 : motion.y, motion.z);
         for (int t = 1; t <= ARC_TICKS; t++) {
             Vec3 next = at.add(v);
             HitResult hit = level.clip(new ClipContext(at, next, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p));
+            var segment = new net.minecraft.world.phys.AABB(at, hit.getLocation()).inflate(1);
+            var entity = net.minecraft.world.entity.projectile.ProjectileUtil.getEntityHitResult(level, p, at,
+                    hit.getLocation(), segment, other -> other != p && other.canBeHitByProjectile()
+                            && !other.isPassengerOfSameVehicle(p));
+            if (entity != null) hit = entity;
             if (hit.getType() != HitResult.Type.MISS) {
                 Vec3 end = hit.getLocation();
                 level.addParticle(ParticleTypes.CRIT, end.x, end.y, end.z, 0, 0.05, 0);
                 return;
             }
+            boolean wet = level.getFluidState(BlockPos.containing(at)).is(net.minecraft.tags.FluidTags.WATER);
             at = next;
-            v = v.scale(DRAG).add(0, -GRAVITY, 0);
+            v = v.scale(wet ? .6 : DRAG).add(0, -GRAVITY, 0);
             if (t % ARC_EVERY == 0) level.addParticle(ParticleTypes.ELECTRIC_SPARK, at.x, at.y, at.z, 0, 0, 0);
         }
     }

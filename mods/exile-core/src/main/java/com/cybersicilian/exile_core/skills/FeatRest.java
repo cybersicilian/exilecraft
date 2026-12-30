@@ -231,23 +231,57 @@ public final class FeatRest {
     private static String atlas(ServerPlayer p) {
         return "dream:" + p.level().dimension().location();
     }
+    private static final Set<ServerPlayer> searching = Collections.newSetFromMap(new WeakHashMap<>());
+
     private static void dream(ServerPlayer p) {
-        if (!feat(p, "dream_reader") || clock(p) > 3000 && clock(p) < 23000) return;
-        var d = state(p);
-        var map = d.getCompound(atlas(p));
-        int x = p.chunkPosition().x, z = p.chunkPosition().z;
-        int first = p.getRandom().nextInt(8);
-        for (int r = 8; r <= 256; r += 8)
-            for (int i = 0; i < 8; i++) {
-                var dir = Direction8.values()[(first + i) % 8];
-                int cx = x + dir.getStepX() * r, cz = z + dir.getStepZ() * r;
-                var pos = new BlockPos(cx * 16 + 8, p.getBlockY(), cz * 16 + 8);
-                if (!p.level().getWorldBorder().isWithinBounds(pos) || visited(map, cx, cz, false)) continue;
-                if (!once(p, "dream_reader", 1)) return;
-                guide(p, pos);
-                tellSelf(p, "☾ " + pos.getX() + " · " + pos.getZ());
+        if (!feat(p, "dream_reader") || clock(p) >= 3000
+                || state(p).getLong("day:dream_reader") == day(p) && state(p).contains("day:dream_reader")
+                || !searching.add(p)) return;
+        var query = new Dream(p.serverLevel(), com.cybersicilian.exile_core.character.Characters.id(p),
+                p.chunkPosition(),p.getRandom().nextInt(8),day(p));
+        query.seek(p,0);
+    }
+
+    // A character's atlas can be newer than the save. Ignore occupied terrain even if no personal bit was stored.
+    private record Dream(ServerLevel level, UUID owner, net.minecraft.world.level.ChunkPos start, int first, long morning) {
+        void seek(ServerPlayer p,int offset) {
+            if (p.isRemoved() || p.serverLevel()!=level || !com.cybersicilian.exile_core.character.Characters.is(p,owner)
+                    || day(p)!=morning || !feat(p,"dream_reader")) {
+                searching.remove(p);
                 return;
             }
+            var map=state(p).getCompound(atlas(p));
+            for (int i=offset; i<64; i++) {
+                int r=8 << (i/8);
+                var dir=Direction8.values()[(first+i)%8];
+                var key=new net.minecraft.world.level.ChunkPos(start.x+dir.getStepX()*r,start.z+dir.getStepZ()*r);
+                var pos=key.getMiddleBlockPosition(p.getBlockY());
+                if (!level.getWorldBorder().isWithinBounds(pos) || visited(map,key.x,key.z,false) || level.hasChunkAt(pos))
+                    continue;
+                var probe=new net.minecraft.nbt.visitors.CollectFields(new net.minecraft.nbt.visitors.FieldSelector(
+                        net.minecraft.nbt.LongTag.TYPE,"InhabitedTime"));
+                int next=i+1;
+                level.getChunkSource().chunkScanner().scanChunk(key,probe).whenCompleteAsync((ignored,error) -> {
+                    if (error!=null || p.isRemoved() || p.serverLevel()!=level || day(p)!=morning
+                            || !com.cybersicilian.exile_core.character.Characters.is(p,owner) || !feat(p,"dream_reader")) {
+                        searching.remove(p);
+                        return;
+                    }
+                    if (level.hasChunkAt(pos) || visited(state(p).getCompound(atlas(p)),key.x,key.z,false)
+                            || probe.getResult() instanceof net.minecraft.nbt.CompoundTag old
+                            && (!old.contains("InhabitedTime") || old.getLong("InhabitedTime")>0)) {
+                        seek(p,next);
+                        return;
+                    }
+                    searching.remove(p);
+                    if (!once(p, "dream_reader", 1)) return;
+                    guide(p,pos);
+                    tellSelf(p,"☾ " + pos.getX() + " · " + pos.getZ());
+                },level.getServer());
+                return;
+            }
+            searching.remove(p);
+        }
     }
     static void tick(ServerPlayer p) {
         // Record visits before a player chooses Dream Reader, once per chunk transition.
@@ -266,6 +300,13 @@ public final class FeatRest {
         if (p.tickCount % 10 != 0)
             return;
         var d = state(p);
+        // Ordinary dawn, including a dawn reached awake. A wake event may have already delivered it.
+        if (p.tickCount % 100 == 0 && clock(p)<3000 && !p.isSpectator()
+                && (!d.contains("lastDreamAttempt") || d.getLong("lastDreamAttempt")!=day(p))
+                && feat(p,"dream_reader")) {
+            d.putLong("lastDreamAttempt",day(p));
+            dream(p);
+        }
         boolean early = feat(p, "early_riser") && (clock(p) > 23200 || clock(p) < 1000);
         if (p.isSleeping() || virtual(p)) {
             if (early) {

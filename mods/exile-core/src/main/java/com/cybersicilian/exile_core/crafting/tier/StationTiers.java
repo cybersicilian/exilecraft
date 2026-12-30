@@ -54,7 +54,7 @@ public final class StationTiers {
 
         /** {@code player}'s level in the skill of the tier they work it at. */
         public int skillLevel(ServerPlayer player) {
-            return ExileXp.of(player).level(ladder.tier(usable(player)).skill());
+            return com.cybersicilian.exile_core.skills.Teaching.level(player,ladder.tier(usable(player)).skill());
         }
 
         /**

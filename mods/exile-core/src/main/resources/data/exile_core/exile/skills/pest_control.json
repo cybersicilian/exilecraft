@@ -61,8 +61,8 @@
           "name": "Find the Hole",
           "text": "follow the droppings to a nest's way in",
           "level": 10,
-          "needs": "",
-          "how": "Alt + Use · Trace pests to a nearby burrow."
+          "needs": "vermin droppings",
+          "how": "Alt + Use · Follow the trail back to the nest entrance."
         },
         {
           "id": "swatter",
@@ -78,7 +78,7 @@
           "text": "a campfire at a tunnel mouth drives vermin out of it",
           "level": 25,
           "needs": "a campfire",
-          "how": "Sneak and use a lit campfire to drive silverfish away from the fire."
+          "how": "Sneak and use a lit campfire at the tunnel mouth to send vermin outside."
         },
         {
           "id": "fumigate",

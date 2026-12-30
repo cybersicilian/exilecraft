@@ -36,6 +36,7 @@ public final class SkillDraft {
     /** Deals the next offer if one is pending and none is on the table; withdraws an offer the tables no longer know. */
     public static List<String> dealIfNeeded(ServerPlayer player) {
         Progress p = ExileXp.of(player).progress();
+        Teaching.offer(player,p);
         if (p.offer().isEmpty() && !p.needsDeal()) return p.offer();
         var rows = new RowOffers(p, ExileSkills.granted(player, InventoryLock.ROWS_GRANT))
                 .and(card -> card.kind() != Draft.Kind.FEAT || !BackgroundPick.blocked(player, card.id()));

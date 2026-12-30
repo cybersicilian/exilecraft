@@ -56,7 +56,7 @@
           "text": "clap, and each of your constructs answers: for a moment you see where every one stands, through walls",
           "level": 5,
           "needs": "both hands empty",
-          "how": "Alt + Use · Clap to locate your nearby constructs."
+          "how": "Alt + Use · Clap to locate your constructs."
         },
         {
           "id": "heel",
@@ -195,8 +195,8 @@
           "name": "Pack Up",
           "text": "pick a placed sentry up whole, deck and all",
           "level": 15,
-          "needs": "empty hand on a spell sentry",
-          "how": "Alt + Use · Pack up the sentry with its spell deck."
+          "needs": "empty hand on a turret or spell sentry",
+          "how": "Alt + Use · Pack up the sentry with its settings or deck."
         },
         {
           "id": "tripline",

@@ -21,6 +21,7 @@ public final class Fortification {
     public record Display(FortPlan.Motion motion, BlockPos drive, int turn, boolean running, Map<String,BlockPos> surfaces) {}
     private ResourceLocation id;
     private int turn;
+    private final FrameRepairs repairs = new FrameRepairs();
     private long nextSurvey, nextAction, burstUntil, nextSupport, nextAlarm;
     boolean raiseAlarm(long now) {
         if (now<nextAlarm) return false;
@@ -70,6 +71,7 @@ public final class Fortification {
         var site = new CompoundTag();
         site.putString("id",id.toString());
         site.putInt("turn",turn);
+        repairs.save(site);
         tag.put("fortification",site);
     }
 
@@ -88,6 +90,7 @@ public final class Fortification {
         var site=tag.getCompound("fortification");
         id=site.contains("id")?ResourceLocation.tryParse(site.getString("id")):null;
         turn=site.getInt("turn") & 3;
+        repairs.load(site);
         plan=null;
         survey=null;
         active=false;
@@ -147,21 +150,31 @@ public final class Fortification {
 
     /** A patch replaces a missing frame cell using the same material contract as the survey. */
     public boolean patch(TurretBlockEntity controller,ServerPlayer p,net.minecraft.world.item.ItemStack material){
-        if(!p.mayBuild() || id==null || !(material.getItem() instanceof net.minecraft.world.item.BlockItem part))return false;
+        if(!p.mayBuild() || id==null || material.isEmpty() || material!=p.getMainHandItem())return false;
+        var part=material.getItem() instanceof net.minecraft.world.item.BlockItem block ? block : null;
         var level=p.serverLevel();
         var origin=controller.getBlockPos();
-        if(!level.isRaided(origin))return false;
+        var raid=level.getRaidAt(origin);
+        if(raid==null || raid.isOver())return false;
         survey(controller,level);
-        if(survey==null || survey.missing()==0)return false;
+        if(survey==null || (survey.missing()==0 && (part==null || !repairs.braced())))return false;
         var keys=plan.definition().pattern().keys();
-        var patch=part.getBlock().defaultBlockState();
-        var actual=com.cybersicilian.exile_core.multiblock.MultiblockService.info(patch);
+        var actual=part==null ? null : MultiblockService.info(part.getBlock().defaultBlockState());
         for(var cell:plan.rotations().get(turn)){
             var at=origin.offset(cell.dx(),cell.dy(),cell.dz());
             if(!keys.containsKey(cell.key()) || !level.isEmptyBlock(at) || at.distSqr(origin)>256 || !level.mayInteract(p,at)
                     || !p.mayUseItemAt(at,net.minecraft.core.Direction.UP,material)
-                    || !BlockMatcher.anyMatches(keys.get(cell.key()),actual)
                     || com.cybersicilian.exile_core.lockpick.Locks.keepsOut(level,at,p))continue;
+            if(part==null) {
+                var brace=repairs.effective(cell,level.getBlockState(at));
+                if(!brace.isAir() || !repairs.fitsPlan(cell,keys.get(cell.key()))
+                        || !repairs.fit(cell,material,raid.getId()))continue;
+                material.consume(1,p);
+                survey(controller,level);
+                p.displayClientMessage(Component.literal("Frame braced for this raid"),true);
+                return true;
+            }
+            if(!BlockMatcher.anyMatches(keys.get(cell.key()),actual))continue;
             var hit=new net.minecraft.world.phys.BlockHitResult(at.getCenter(),net.minecraft.core.Direction.UP,at,false);
             var use=new net.minecraft.world.item.context.UseOnContext(p,net.minecraft.world.InteractionHand.MAIN_HAND,hit);
             if(!part.place(new net.minecraft.world.item.context.BlockPlaceContext(use)).consumesAction())return false;
@@ -173,7 +186,12 @@ public final class Fortification {
 
     private void survey(TurretBlockEntity be, ServerLevel level) {
         plan=FortPlan.get(id);
-        survey=plan!=null && plan.accepts(be.getBlockState()) ? plan.scan(level,be.getBlockPos(),turn) : null;
+        if(repairs.braced()){
+            var raid=level.getRaidAt(be.getBlockPos());
+            repairs.checkRaid(raid==null || raid.isOver() ? -1 : raid.getId());
+        }
+        survey=plan!=null && plan.accepts(be.getBlockState()) ? plan.scan(level,be.getBlockPos(),turn,repairs) : null;
+        if(repairs.changed())be.setChanged();
         if (survey!=null && plan.job()==SEISMIC) ListeningDrums.register(level,be.getBlockPos());
         else ListeningDrums.forget(level,be.getBlockPos());
         nextSurvey=level.getGameTime()+20;

@@ -143,7 +143,7 @@ public final class FlawVerbs {
             CharacterVerbs.sap(p, true);
         }
         if (has(p, VERTIGO) && p.onGround() && atDrop(p)) slow(p, 30, 2, true);
-        if (has(p, JUMPY) && !has(p,"stone_face") && !has(p,"veteran_s_calm") && p.getRandom().nextInt(STARTLE_SECONDS) == 0) startle(p);
+        if (has(p, JUMPY) && !has(p,"stone_face") && p.getRandom().nextInt(STARTLE_SECONDS) == 0) startle(p);
         if (has(p, CLAUSTROPHOBIC) && narrow(p)) TIGHT.add(p.getUUID());
         else TIGHT.remove(p.getUUID());
         if (has(p, ROOTLESS) && !p.level().canSeeSky(p.blockPosition().above())) {

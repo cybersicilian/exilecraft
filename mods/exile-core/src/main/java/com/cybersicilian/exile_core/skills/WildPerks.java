@@ -80,7 +80,7 @@ public final class WildPerks {
         LivingEntity foe = e.getEntity();
         if (foe.getType().is(Tags.EntityTypes.BOSSES)) return;
         if (ExileSkills.has(p, STATIC) && p.level().canSeeSky(p.blockPosition()) && Sky.thunderingNear(p.level(), p.blockPosition())) {
-            foe.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 30, 2));
+            CombatBalance.stagger(foe, 30, 2, 0);
             foe.knockback(0.6, p.getX() - foe.getX(), p.getZ() - foe.getZ());
             p.serverLevel().sendParticles(ParticleTypes.ELECTRIC_SPARK, foe.getX(), foe.getY(0.6), foe.getZ(), 8, 0.3, 0.3, 0.3, 0.1);
         }

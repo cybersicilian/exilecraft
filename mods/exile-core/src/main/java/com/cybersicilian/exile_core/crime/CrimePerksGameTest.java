@@ -324,7 +324,8 @@ public final class CrimePerksGameTest {
             h.getLevel().setBlockAndUpdate(door.east().below(), Blocks.OAK_PLANKS.defaultBlockState());
             h.getLevel().setBlockAndUpdate(door.east(), Blocks.FIRE.defaultBlockState());
             Zombie z = still(h, EntityType.ZOMBIE, 1, 2);
-            boolean thrown = Arson.backdraft(p, h.getLevel(), door);
+            boolean reversed = Arson.backdraft(h.getLevel(), door, net.minecraft.core.Direction.EAST);
+            boolean thrown = !reversed && Arson.backdraft(h.getLevel(), door, net.minecraft.core.Direction.WEST);
             boolean burning = z.isOnFire();
             h.getLevel().setBlockAndUpdate(door.east(), Blocks.AIR.defaultBlockState());
             h.getLevel().setBlockAndUpdate(door.east().below(), Blocks.AIR.defaultBlockState());

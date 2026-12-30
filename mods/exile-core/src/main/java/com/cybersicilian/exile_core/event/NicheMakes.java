@@ -15,7 +15,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.monster.piglin.Piglin;
-import net.minecraft.world.entity.monster.piglin.PiglinAi;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.LoomMenu;
 import net.minecraft.world.inventory.SmokerMenu;
@@ -74,14 +74,25 @@ public final class NicheMakes {
                     }
                 }
             }
+            mastery(player,made,MASONRY);
             NicheActs.credit(player, MASONRY, item(made), amount);
         }
-        else if (player.containerMenu instanceof LoomMenu) NicheActs.credit(player, DYE, item(made), 0);
+        else if (player.containerMenu instanceof LoomMenu) {
+            mastery(player,made,DYE);
+            NicheActs.credit(player,DYE,item(made),0);
+        }
         else if (smoking(player) && amount > 0) {
             if (player instanceof net.minecraft.server.level.ServerPlayer p)
                 com.cybersicilian.exile_core.food.FoodStacks.preserved(p, made);
+            mastery(player,made,PRESERVE);
             NicheActs.credit(player, PRESERVE, item(made), amount);
         }
+    }
+
+    private static void mastery(Player player, ItemStack result, ResourceLocation act) {
+        if (!(player instanceof net.minecraft.server.level.ServerPlayer p) || result.isEmpty()) return;
+        var rule = com.cybersicilian.exile_core.data.ActXpTable.of(act,item(result));
+        if (rule != null) com.cybersicilian.exile_core.skills.Overachiever.made(p,result,rule.skill());
     }
 
     /** Dyeing: a crafting-grid result that isn't itself a dye, made with one (wool, glass, leather, beds, candles). */
@@ -92,26 +103,18 @@ public final class NicheMakes {
         var grid = e.getInventory();
         for (int i = 0; i < grid.getContainerSize(); i++) {
             if (grid.getItem(i).is(Tags.Items.DYES)) {
+                mastery(e.getEntity(),made,DYE);
                 NicheActs.credit(e.getEntity(), DYE, item(made), 0);
                 return;
             }
         }
     }
 
-    /** From {@code mixin.PiglinBarterMixin}: gold thrown to a piglin that will barter for it. */
-    public static void bartered(Entity thrower) {
-        com.cybersicilian.exile_core.skills.FieldPerks.bartered(thrower);   // Hoglin Calm, Brute Respect
-        if (thrower instanceof Player p && NicheActs.rationed(p, "barter", BARTER_GAP)) NicheActs.credit(p, BARTER, null, 0);
-    }
-
-    /** Bartering by hand (gold given straight to a piglin), and Reading a held book. */
-    @SubscribeEvent(priority = EventPriority.LOWEST)
-    public void onUseEntity(PlayerInteractEvent.EntityInteract e) {
-        if (e.isCanceled() || e.getLevel().isClientSide() || e.getHand() != InteractionHand.MAIN_HAND) return;
-        if (e.getTarget() instanceof Piglin piglin && e.getItemStack().is(PiglinAi.BARTERING_ITEM) && !piglin.isBaby()
-                && piglin.getOffhandItem().isEmpty()) {
-            bartered(e.getEntity());
-        }
+    /** Both accepted vanilla handoffs and paid bulk trades pass through here. */
+    public static void bartered(Entity thrower, Piglin keeper) {
+        if (!(thrower instanceof ServerPlayer p) || !NicheActs.real(p)) return;
+        com.cybersicilian.exile_core.skills.FieldPerks.bartered(p, keeper);
+        if (NicheActs.rationed(p, "barter", BARTER_GAP)) NicheActs.credit(p, BARTER, null, 0);
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)

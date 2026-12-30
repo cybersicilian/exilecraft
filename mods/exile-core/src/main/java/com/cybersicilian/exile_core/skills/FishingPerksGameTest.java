@@ -63,12 +63,12 @@ public final class FishingPerksGameTest {
     public static void cleanGutGivesFishMealAndOilWithEveryFish(GameTestHelper h) {
         ServerPlayer gutter = angler(h, "clean_gut", FishingPerks.CLEAN_GUT);
         land(gutter, new ItemStack(Items.COD));
-        if (gutter.getInventory().countItem(Items.BONE_MEAL) != 1) { h.fail("Clean Gut should give fish meal with a cod"); return; }
+        if (gutter.getInventory().countItem(com.cybersicilian.exile_core.fishing.Tackle.FISH_MEAL.get()) != 1) { h.fail("Clean Gut should give fish meal with a cod"); return; }
         ServerPlayer plain = angler(h, "no_clean_gut");
         land(plain, new ItemStack(Items.COD));
-        if (plain.getInventory().countItem(Items.BONE_MEAL) != 0) { h.fail("without Clean Gut a cod gives nothing more"); return; }
+        if (plain.getInventory().countItem(com.cybersicilian.exile_core.fishing.Tackle.FISH_MEAL.get()) != 0) { h.fail("without Clean Gut a cod gives nothing more"); return; }
         land(gutter, new ItemStack(Items.STICK));
-        if (gutter.getInventory().countItem(Items.BONE_MEAL) != 1) { h.fail("junk on the hook is not gutted"); return; }
+        if (gutter.getInventory().countItem(com.cybersicilian.exile_core.fishing.Tackle.FISH_MEAL.get()) != 1) { h.fail("junk on the hook is not gutted"); return; }
         h.succeed();
     }
 

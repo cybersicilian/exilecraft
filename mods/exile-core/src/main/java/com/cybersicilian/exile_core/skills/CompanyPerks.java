@@ -16,7 +16,6 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.item.InstrumentItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.EnchantmentEffectComponents;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
@@ -52,7 +51,6 @@ public final class CompanyPerks {
     public static void init() {
         NeoForge.EVENT_BUS.addListener(CompanyPerks::onStart);
         NeoForge.EVENT_BUS.addListener(CompanyPerks::onFinish);
-        NeoForge.EVENT_BUS.addListener(CompanyPerks::onPlay);
         NeoForge.EVENT_BUS.addListener(CompanyPerks::onServerTick);
         NeoForge.EVENT_BUS.addListener(CompanyPerks::onTouch);
     }
@@ -76,9 +74,8 @@ public final class CompanyPerks {
         }
     }
 
-    private static void onPlay(PlayerInteractEvent.RightClickItem e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || !(e.getItemStack().getItem() instanceof InstrumentItem)
-                || p.getCooldowns().isOnCooldown(e.getItemStack().getItem()) || !NicheActs.real(p) || !ExileSkills.has(p, PIED_PIPER)) return;
+    static void pipe(ServerPlayer p) {
+        if (!NicheActs.real(p) || !ExileSkills.has(p, PIED_PIPER)) return;
         long until = p.level().getGameTime() + PIPING;
         for (Mob m : p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(PIPE_REACH), m -> m.isAlive() && m.getType().is(com.cybersicilian.exile_core.character.OddVerbs.VERMIN))) {
             m.setTarget(null);

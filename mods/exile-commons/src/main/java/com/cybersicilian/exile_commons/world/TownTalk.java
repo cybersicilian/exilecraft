@@ -122,7 +122,10 @@ final class TownTalk {
         if (e.residentId().filter(id -> !Commissions.by(id).isEmpty()).isPresent()) {
             options.add(new Talk.Option(COMMISSIONS, Component.translatable("exile_commons.talk.commissions")));
         }
-        TownErrands.option(player, e).ifPresent(options::add);   // everyday errands (#2279, #2514)
+        TownErrands.option(player, e).ifPresent(option -> {
+            if (ResidentAccounts.priority(player, e)) options.add(0, option);
+            else options.add(option);
+        });   // everyday errands (#2279, #2514)
         TownTongues.option(player, e).ifPresent(options::add);   // bilingual interpreter for the town's tongue (#2277)
         Lettings.option(player, e).ifPresent(options::add);
         RoomOffers.option(player, e).ifPresent(options::add);   // a free bedroom you stand in (docs/houses.md § Whose room)

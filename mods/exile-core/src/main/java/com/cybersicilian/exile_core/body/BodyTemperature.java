@@ -197,7 +197,8 @@ public final class BodyTemperature {
         VanityItems vanity = p.getData(Vanity.ITEMS.get());
         for (VanityItems.Place place : VanityItems.Place.values()) {
             Item worn = vanity.get(place).getItem();
-            if (worn instanceof ClothesItem || worn instanceof CloakItem) n++;
+            if ((worn instanceof ClothesItem || worn instanceof CloakItem)
+                    && com.cybersicilian.exile_core.skills.TextileWork.fits(p,vanity.get(place))) n++;
         }
         for (ToIntFunction<ServerPlayer> source : LAYER_SOURCES) n += source.applyAsInt(p);
         return n;

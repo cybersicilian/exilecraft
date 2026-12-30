@@ -80,7 +80,7 @@ public final class FieldShots {
         });
         add("gunsmithing.dry_fire", "an empty gun", "Test the lock before loading.",
                 c -> gun(c.h) && !loaded(c.p,c.h), c -> {
-            boolean risk=marked(c.h,"jam") || c.p.isInWaterOrRain() && c.hand(".*flintlock") && !primed(c.h);
+            boolean risk=marked(c.h,"jam") || FeatKit.wetGear(c.p) && !has(c.p,"gunsmithing.percussion_lock") && c.hand(".*flintlock") && !primed(c.h);
             sound(c.p,SoundEvents.DISPENSER_FAIL,risk?.5f:1.6f);
             return c.say(risk?"Misfire risk":"✓");
         });
@@ -98,7 +98,7 @@ public final class FieldShots {
                 c -> c.hand(".*seeds"), c -> flick(c,false));
         add("seed_spitting.spit_and_sow", "a seed", "Spit onto tilled soil.",
                 c -> c.hand(".*seeds") && c.h.getItem() instanceof BlockItem, c -> flick(c,true));
-        add("throwing.flick", "flint or pebble", "Flick at a button or frame.",
+        add("throwing.flick", "flint or pebble", "Flick at a button, displayed bottle or framed item.",
                 c -> c.hand("flint|.*pebble"), c -> flick(c,false));
         add("throwing.skip_a_stone", "flint or pebble", "Skip across water.",
                 c -> c.hand("flint|.*pebble"), c -> skip(c));
@@ -166,29 +166,66 @@ public final class FieldShots {
                 && shot.getDeltaMovement().lengthSqr()<.001 && !(shot instanceof ThrownTrident)) {
             give(c.p,shot.getPickupItemStackOrigin().copyWithCount(1)); shot.discard(); any=true;
         }
-        for(ItemEntity i:near(c.p,ItemEntity.class,6)) if(i.getItem().is(ItemTags.ARROWS) && !i.hasPickUpDelay()) i.playerTouch(c.p);
+        for (ItemEntity drop : near(c.p, ItemEntity.class, 6)) {
+            var data = drop.getPersistentData();
+            if (!data.hasUUID("exile_archer") || !c.p.getUUID().equals(data.getUUID("exile_archer"))) continue;
+            drop.setNoPickUpDelay();
+            drop.playerTouch(c.p);
+            any = true;
+        }
         return any;
     }
     static boolean pull(PerkAction c) {
+        if (!c.data.hasUUID("line")) return false;
         Entity t=c.l.getEntity(c.data.getUUID("line"));
-        if(t==null || t.distanceTo(c.p)>32 || !c.p.hasLineOfSight(t)) return false;
+        if(t==null || !t.isAlive() || t.distanceTo(c.p)>32 || !c.p.hasLineOfSight(t)
+                || !(t instanceof ItemEntity || t instanceof Mob m && m.getBbWidth()<1 && FieldAnimals.ours(m,c.p))) return false;
         push(t,c.p.position().subtract(t.position()).normalize().scale(1.25).add(0,.25,0));
         c.data.remove("hook"); return true;
     }
-    static void death(LivingDeathEvent e) {
-        if(e.getSource().getEntity() instanceof ServerPlayer p && has(p,"archery.pull_arrows") && e.getEntity() instanceof Mob m) {
-            var d=state(m);
-            if(!d.hasUUID("archer") || !p.getUUID().equals(d.getUUID("archer"))) return;
-            int n=d.getInt("arrows"); d.remove("arrows");
-            if(n>0) m.spawnAtLocation(new ItemStack(Items.ARROW,n));
+    // Credit the actual recoverable shaft exactly once, even for a piercing shot.
+    private static void embed(AbstractArrow arrow, ServerPlayer archer, Mob target) {
+        if (arrow.pickup != AbstractArrow.Pickup.ALLOWED || !has(archer, "archery.pull_arrows")) return;
+        ItemStack stack = arrow.getPickupItemStackOrigin();
+        if (!stack.is(ItemTags.ARROWS)) return;
+        var key = "embedded_" + archer.getUUID();
+        var data = state(target);
+        var shafts = data.getList(key, net.minecraft.nbt.Tag.TAG_COMPOUND);
+        shafts.add(stack.copyWithCount(1).save(target.registryAccess()));
+        data.put(key, shafts);
+        arrow.pickup = AbstractArrow.Pickup.DISALLOWED;
+    }
+
+    static void death(LivingDropsEvent e) {
+        if (!(e.getSource().getEntity() instanceof ServerPlayer p) || !(e.getEntity() instanceof Mob m)
+                || !has(p, "archery.pull_arrows")) return;
+        var d = state(m);
+        var key = "embedded_" + p.getUUID();
+        var stacks = d.getList(key, net.minecraft.nbt.Tag.TAG_COMPOUND);
+        d.remove(key);
+        for (int i = 0; i < stacks.size(); i++)
+            recovered(e, p, m, ItemStack.parseOptional(m.registryAccess(), stacks.getCompound(i)));
+        // Pre-component saves recorded just the count.
+        if (d.hasUUID("archer") && p.getUUID().equals(d.getUUID("archer"))) {
+            recovered(e, p, m, new ItemStack(Items.ARROW, d.getInt("arrows")));
+            d.remove("arrows");
         }
     }
+
+    private static void recovered(LivingDropsEvent e, ServerPlayer p, Mob m, ItemStack stack) {
+        if (stack.isEmpty()) return;
+        var drop = new ItemEntity(m.level(), m.getX(), m.getY(), m.getZ(), stack);
+        drop.setTarget(p.getUUID());
+        drop.getPersistentData().putUUID("exile_archer", p.getUUID());
+        e.getDrops().add(drop);
+    }
+
     static void launch(EntityJoinLevelEvent e) {
         if(e.loadedFromDisk() || !(e.getEntity() instanceof AbstractArrow a) || !(a.getOwner() instanceof ServerPlayer p)) return;
         if(gun(p.getMainHandItem())) round(p,a,p.getMainHandItem());
         var arrow=a.getPickupItemStackOrigin();
-        if(marked(arrow,"whistle") && has(p,"archery.whistler")) state(a).putBoolean("whistle",true);
-        if(marked(arrow,"line") && has(p,"archery.line_arrow")) state(a).putBoolean("line",true);
+        if(marked(arrow,"whistle") && has(p,"archery.whistler")) a.addTag(WHISTLE);
+        if(marked(arrow,"line") && has(p,"archery.line_arrow")) a.addTag(LINE);
     }
     public static void round(ServerPlayer p,Entity shot,ItemStack gun) {
         var d=state(p);
@@ -208,34 +245,60 @@ public final class FieldShots {
         }
     }
     static void hit(LivingDamageEvent.Post e) {
+        if (e.getNewDamage() > 0 && e.getSource().getDirectEntity() instanceof AbstractArrow arrow
+                && arrow.getOwner() instanceof ServerPlayer archer && e.getEntity() instanceof Mob mob)
+            embed(arrow, archer, mob);
         if(e.getSource().getEntity() instanceof ServerPlayer p && e.getSource().getDirectEntity()==p
                 && has(p,"gunnery.pistol_whip") && gun(p.getMainHandItem()) && !loaded(p,p.getMainHandItem()))
             e.getEntity().knockback(.65,p.getX()-e.getEntity().getX(),p.getZ()-e.getEntity().getZ());
     }
+    private static final String WHISTLE = "exile_whistler";
+    public static final String LINE = "exile_line_arrow";
+    private static final Map<AbstractArrow, Set<Mob>> listeners = new WeakHashMap<>();
+
+    private static void whistle(AbstractArrow arrow, Vec3 at) {
+        if (arrow.isSilent()) return;
+        arrow.level().playSound(null, at.x, at.y, at.z, SoundEvents.NOTE_BLOCK_FLUTE.value(), SoundSource.PLAYERS, 1, 2);
+        var heard = listeners.computeIfAbsent(arrow, ignored -> Collections.newSetFromMap(new WeakHashMap<>()));
+        heard.addAll(arrow.level().getEntitiesOfClass(Mob.class, new AABB(at, at).inflate(16),
+                m -> m instanceof net.minecraft.world.entity.monster.Enemy && m.distanceToSqr(at) <= 256));
+    }
+
     static void impact(ProjectileImpactEvent e) {
-        if(!(e.getProjectile() instanceof AbstractArrow a) || !(a.getOwner() instanceof ServerPlayer p)) return;
-        if(e.getRayTraceResult() instanceof EntityHitResult h && h.getEntity() instanceof Mob m && a.pickup==AbstractArrow.Pickup.ALLOWED
-                && a.getPickupItemStackOrigin().is(ItemTags.ARROWS) && has(p,"archery.pull_arrows")) {
-            var d=state(m);
-            int n=d.hasUUID("archer") && p.getUUID().equals(d.getUUID("archer"))?d.getInt("arrows"):0;
-            d.putUUID("archer",p.getUUID()); d.putInt("arrows",Math.min(64,n+1)); a.pickup=AbstractArrow.Pickup.DISALLOWED;
+        if (!(e.getProjectile() instanceof AbstractArrow a) || !(a.getOwner() instanceof ServerPlayer p)) return;
+        if (a.removeTag(WHISTLE)) {
+            var at = e.getRayTraceResult().getLocation();
+            whistle(a, at);
+            var heard = listeners.remove(a);
+            if (heard != null) for (var m : heard) {
+                if (!m.isAlive() || m.level() != a.level()) continue;
+                m.setTarget(null);
+                m.getNavigation().moveTo(at.x, at.y, at.z, 1.3);
+            }
         }
-        if(state(a).getBoolean("whistle")) for(var m:near(a,net.minecraft.world.entity.monster.Monster.class,20)) {
-            var at=e.getRayTraceResult().getLocation();
-            m.getNavigation().moveTo(at.x,at.y,at.z,1.3);
-        }
-        if(state(a).getBoolean("line")) {
-            Entity t=e.getRayTraceResult() instanceof EntityHitResult h?h.getEntity():near(a,ItemEntity.class,2).stream().findFirst().orElse(null);
-            if(t instanceof ItemEntity || t instanceof Mob m && m.getBbWidth()<1 && FieldAnimals.ours(m,p)) {
-                state(p).putUUID("line",t.getUUID()); start(p,"hook",400);
+        if (a.removeTag(LINE) && e.getRayTraceResult() instanceof EntityHitResult h) {
+            Entity t = h.getEntity();
+            if (t instanceof ItemEntity || t instanceof Mob m && m.getBbWidth() < 1 && FieldAnimals.ours(m, p)) {
+                state(p).putUUID("line", t.getUUID());
+                start(p, "hook", 400);
+                if (t instanceof ItemEntity) {
+                    // The line catches the stack. Do not damage or destroy it.
+                    e.setCanceled(true);
+                    if (a.pickup == AbstractArrow.Pickup.ALLOWED)
+                        t.spawnAtLocation(a.getPickupItemStackOrigin().copyWithCount(1));
+                    a.discard();
+                }
             }
         }
     }
+
     static void flight(EntityTickEvent.Post e) {
-        if(!(e.getEntity() instanceof AbstractArrow a) || a.tickCount%4!=0 || a.tickCount>80 || !(a.getOwner() instanceof ServerPlayer p)) return;
-        if(state(a).getBoolean("whistle") && a.getDeltaMovement().lengthSqr()>.02) sound(a,SoundEvents.NOTE_BLOCK_FLUTE.value(),2);
-        if(state(a).getBoolean("line")) line(p,p.getEyePosition(),a.position());
+        if (!(e.getEntity() instanceof AbstractArrow a) || a.isRemoved() || a.tickCount % 4 != 1
+                || !(a.getOwner() instanceof ServerPlayer p)) return;
+        if (a.getTags().contains(WHISTLE) && a.getDeltaMovement().lengthSqr() > .02) whistle(a, a.position());
+        if (a.getTags().contains(LINE)) line(p, p.getEyePosition(), a.position());
     }
+
     static boolean catchItem(PerkAction c) {
         for(ItemEntity i:near(c.p,ItemEntity.class,3)) if(!i.onGround() && i.getDeltaMovement().lengthSqr()>.01) {
             i.setNoPickUpDelay(); i.playerTouch(c.p); return true;
@@ -244,17 +307,22 @@ public final class FieldShots {
     }
     static boolean flick(PerkAction c,boolean plant) {
         var hit=(BlockHitResult)c.p.pick(14,1,false); var b=hit.getBlockPos();
-        if(!allowed(c.p,b)) return false;
+        if(hit.getType()!=HitResult.Type.BLOCK || !allowed(c.p,b)
+                || com.cybersicilian.exile_core.lockpick.Locks.keepsOut(c.l,b,c.p)) return false;
         var s=c.l.getBlockState(b);
         if(plant && s.is(Blocks.FARMLAND) && c.l.isEmptyBlock(b.above()) && allowed(c.p,b.above())) {
             var crop=((BlockItem)c.h.getItem()).getBlock().defaultBlockState();
             if(!crop.canSurvive(c.l,b.above()) || !c.l.setBlockAndUpdate(b.above(),crop)) return false;
             ExileServices.cropTraits().planted(c.l,b.above(),crop,c.h);
         } else if(!plant && s.getBlock() instanceof ButtonBlock button) button.press(s,c.l,b,c.p);
-        else if(!plant) {
+        else if(!plant && s.getBlock() instanceof com.cybersicilian.exile_core.storage.GearRackBlock shelf) {
+            if (!shelf.dislodge(c.p,hit)) return false;
+        } else if(!plant) {
             var frames=c.l.getEntitiesOfClass(ItemFrame.class,new AABB(b).inflate(.6));
-            if(frames.isEmpty()) return false;
-            frames.getFirst().hurt(c.p.damageSources().playerAttack(c.p),1);
+            var frame=frames.stream().filter(f -> !f.getItem().isEmpty() && allowed(c.p,f.blockPosition())
+                    && f.getBoundingBox().inflate(.08).clip(c.p.getEyePosition(),hit.getLocation()).isPresent())
+                    .min(java.util.Comparator.comparingDouble(c.p::distanceToSqr)).orElse(null);
+            if(frame==null || !frame.hurt(c.p.damageSources().playerAttack(c.p),1)) return false;
         } else return false;
         line(c.p,c.p.getEyePosition(),hit.getLocation()); c.h.shrink(1); return true;
     }
@@ -275,6 +343,10 @@ public final class FieldShots {
     }
     static void tick(ServerPlayer p) {
         var d=state(p);
+        if (p.tickCount % 4 == 0 && active(p, "hook") && d.hasUUID("line")) {
+            Entity caught = p.serverLevel().getEntity(d.getUUID("line"));
+            if (caught != null && caught.distanceTo(p) <= 32) line(p, p.getEyePosition(), caught.position());
+        }
         if(d.contains("sling")) {
             if(p.isShiftKeyDown()) d.putBoolean("aiming",true);
             else if(d.getBoolean("aiming")) { select(p,d.getInt("sling")); d.remove("sling"); d.remove("aiming"); }

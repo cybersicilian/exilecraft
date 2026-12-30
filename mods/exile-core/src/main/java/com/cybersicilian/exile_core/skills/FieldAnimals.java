@@ -63,7 +63,7 @@ final class FieldAnimals {
         p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetCameraPacket(p.getCamera()));
     }
 
-    static boolean bird(Mob m) { return m instanceof Parrot || m instanceof Chicken || kind(m).matches(".*(bird|crow|owl|hawk|duck|raven).*"); }
+    static boolean bird(Mob m) { return m instanceof Parrot || m instanceof Chicken || kind(m).matches("(?:.*_)?(?:[a-z]*bird|crow|owl|hawk|duck|raven|emu|roadrunner|penguin|falcon|eagle|gull|goose|peacock|turkey|ostrich|pigeon|finch|sparrow|flamingo|vulture|cassowary|pelican|toucan)(?:_.*)?"); }
     static boolean ours(Mob m,ServerPlayer p) {
         return !(m instanceof OwnableEntity o) || o.getOwnerUUID()==null || p.getUUID().equals(o.getOwnerUUID());
     }
@@ -76,7 +76,6 @@ final class FieldAnimals {
         NeoForge.EVENT_BUS.addListener(FieldAnimals::track);
         NeoForge.EVENT_BUS.addListener(FieldAnimals::lure);
         NeoForge.EVENT_BUS.addListener(FieldAnimals::mobTick);
-        NeoForge.EVENT_BUS.addListener(FieldAnimals::catchFish);
         add("bird_feeding.perch", "empty hand and a fed bird", "Hold out your arm to a bird you have fed.",
                 c -> stock(c) && bird(c.mob) && c.h.isEmpty() && !c.p.isVehicle() && !c.mob.isPassenger()
                         && state(c.mob).hasUUID("fedBy") && com.cybersicilian.exile_core.character.Characters.is(c.p,state(c.mob).getUUID("fedBy")), c -> {
@@ -92,20 +91,11 @@ final class FieldAnimals {
             } return false;
         });
         add("fishing.read_the_rise", "fishing rod", "Watch the surface above feeding fish.",
-                c -> c.h.getItem() instanceof FishingRodItem, c -> {
-            for(AbstractFish f:near(c.p,AbstractFish.class,18)) {
-                BlockPos b=f.blockPosition();
-                for(int i=0;i<8 && c.l.getFluidState(b).is(FluidTags.WATER);i++) b=b.above();
-                Cue.motes(c.l,b.getBottomCenter(),ParticleTypes.FISHING,12,.45);
-            } return true;
-        });
+                c -> c.h.getItem() instanceof FishingRodItem, FishingGround::rise);
         add("fishing.unhook", "cast line", "Release your catch before reeling in.",
                 c -> c.p.fishing!=null, c -> { c.p.fishing.discard(); return true; });
-        add("fishing.dip_net", "net", "Scoop a fish in shallow water.",
-                c -> c.hand(".*net") && c.mob instanceof AbstractFish && c.l.getFluidState(c.mob.blockPosition().above(2)).isEmpty(), c -> {
-            if(!c.mob.hurt(c.p.damageSources().playerAttack(c.p),c.mob.getMaxHealth())) return false;
-            c.h.hurtAndBreak(1,c.p,EquipmentSlot.MAINHAND); return true;
-        });
+        add("fishing.dip_net", "net and off-hand water bucket", "Scoop a fish in shallow water.",
+                c -> c.hand(".*net") && c.mob instanceof AbstractFish && c.o.is(Items.WATER_BUCKET), FishingGround::dip);
         add("fishing.bait_bucket", "fish bucket and off-hand rod", "Bait the next cast with a live fish.",
                 c -> c.hand("(cod|salmon|tropical_fish)_bucket") && c.o.getItem() instanceof FishingRodItem, c -> {
             if(marked(c.o,"bait")) return false;
@@ -148,14 +138,8 @@ final class FieldAnimals {
                 state(c.mob).putUUID("deliver",friend.getUUID()); start(c.mob,"flight",600); return true;
             } return false;
         });
-        add("pest_control.find_the_hole", "", "Trace pests to a nearby burrow.",
-                c -> c.block, c -> {
-            for(Mob m:near(c.p,Mob.class,16)) if(m.getType().is(NicheActs.VERMIN)) {
-                BlockPos hole=m.getRestrictCenter();
-                if(!m.hasRestriction()) hole=state(m).contains("den")?BlockPos.of(state(m).getLong("den")):m.blockPosition();
-                line(c.p,c.b.getCenter(),hole.getCenter()); NavigationPerks.lead(c.p,hole,300); return true;
-            } return false;
-        });
+        add("pest_control.find_the_hole", "vermin droppings", "Follow the trail back to the nest entrance.",
+                c -> c.block, PestTrails::follow);
         add("petting.offer_a_hand", "an empty hand", "Let the animal sniff your hand.",
                 c -> stock(c) && c.h.isEmpty(), c -> calm(c));
         add("petting.belly_rub", "a tamed pet", "Rub its belly and have it stay.",
@@ -232,14 +216,19 @@ final class FieldAnimals {
             meal(m,e.getItem());
     }
     private static void track(PlayerInteractEvent.EntityInteract e) {
-        if(e.getEntity() instanceof ServerPlayer p && e.getTarget() instanceof Animal a && a.isFood(e.getItemStack())){
+        if(e.getEntity() instanceof ServerPlayer p && e.getTarget() instanceof Animal a
+                && (a.isFood(e.getItemStack()) || a instanceof Parrot && e.getItemStack().is(ItemTags.PARROT_FOOD))){
+            boolean wild = bird(a) && (!(a instanceof OwnableEntity o) || o.getOwnerUUID() == null);
             var before=e.getItemStack().copy();
             var stack=e.getItemStack();
             int age=a.getAge();
             boolean love=a.isInLove();
             p.server.tell(new net.minecraft.server.TickTask(p.server.getTickCount()+1,()->{
                 if(a.isAlive() && (stack.getCount()<before.getCount() || !love && a.isInLove()
-                        || age<0 && a.getAge()>age+2))fed(p,a,before);
+                        || age<0 && a.getAge()>age+2 || wild && a instanceof Parrot parrot && parrot.isOwnedBy(p))) {
+                    fed(p,a,before);
+                    if (wild) NicheActs.fedBird(p,a);
+                }
             }));
         }
     }
@@ -249,17 +238,12 @@ final class FieldAnimals {
             || has(p,"insomnia.night_owl") && kind(m).matches(".*(bat|owl).*") && LocalSky.nightAt(p.serverLevel(),p.blockPosition()))
             e.setNewAboutToBeSetTarget(null);
     }
-    private static void catchFish(ItemFishedEvent e) {
-        if(!(e.getEntity() instanceof ServerPlayer p) || !has(p,"fishing.bait_bucket")) return;
-        for(ItemStack s:p.getHandSlots()) if(marked(s,"bait")) {
-            mark(s,"bait",""); e.damageRodBy(0); fx(p,MobEffects.LUCK,600); break;
-        }
-    }
     private static void lure(net.neoforged.neoforge.event.entity.item.ItemTossEvent e) {
         if(!(e.getPlayer() instanceof ServerPlayer p)) return;
         var drop=e.getEntity(); var s=drop.getItem();
-        if(is(s,".*seeds") && has(p,"bird_feeding.scatter_seed")) state(drop).putString("lure","birds");
-        else if(is(s,".*(cod|salmon|fish|scraps)") && has(p,"fishing.chum")) state(drop).putString("lure","fish");
+        if((s.is(ItemTags.PARROT_FOOD) || s.is(ItemTags.CHICKEN_FOOD) || s.is(ItemTags.VILLAGER_PLANTABLE_SEEDS)) && has(p,"bird_feeding.scatter_seed")) state(drop).putString("lure","birds");
+        else if((s.is(ItemTags.FISHES) || s.is(com.cybersicilian.exile_core.fishing.Tackle.FISH_MEAL.get())
+                || is(s,".*fish_scraps?|cut_bait|.*fish_slice|cod_slice|salmon_slice")) && has(p,"fishing.chum")) state(drop).putString("lure","fish");
         else if(is(s,".*cheese.*") && has(p,"pest_control.bait")) state(drop).putString("lure","pest");
         else if(is(s,"(cooked_)?(beef|mutton|chicken|rabbit|porkchop)") && has(p,"werewolf.share_the_kill")) state(drop).putString("lure","wolves");
         else if(s.has(DataComponents.FOOD) && has(p,"hunting.bait_pile")) state(drop).putString("lure","game");
@@ -272,17 +256,37 @@ final class FieldAnimals {
         if(lure.isEmpty()) return;
         for(Mob m:near(drop,Mob.class,16)) {
             if(!switch(lure) {
-                case "birds" -> bird(m);
+                case "birds" -> drop.onGround() && bird(m) && !m.isPassenger()
+                        && (!(m instanceof OwnableEntity pet) || pet.getOwnerUUID() == null);
                 case "fish" -> m instanceof AbstractFish && drop.isInWater();
-                case "pest" -> m.getType().is(NicheActs.VERMIN);
+                case "pest" -> drop.onGround() && m.getType().is(NicheActs.VERMIN) && !active(m,"smoked");
                 case "wolves" -> m instanceof Wolf;
                 default -> m instanceof Animal && Math.abs(LocalSky.solarTickOfDayAt(drop.level(),drop.blockPosition())-12000)<1800;
             }) continue;
-            m.getNavigation().moveTo(drop,1.15);
+            if ("birds".equals(lure)) {
+                m.getNavigation().moveTo(drop.getX(),drop.getY(),drop.getZ(),1.15);
+                if (!m.onGround()) {
+                    if (m.distanceToSqr(drop) < 4 && m.getY() > drop.getY() && m.hasLineOfSight(drop))
+                        m.getMoveControl().setWantedPosition(drop.getX(), drop.getY(), drop.getZ(), 1);
+                    continue;
+                }
+            } else {
+                if (lure.equals("pest")) m.setTarget(null);
+                m.getNavigation().moveTo(drop,1.15);
+            }
             if(m.distanceTo(drop)<1.5 && !drop.getItem().isEmpty()) {
+                if ("birds".equals(lure) && d.hasUUID("host") && m.hasLineOfSight(drop)
+                        && drop.level().getPlayerByUUID(d.getUUID("host")) instanceof ServerPlayer feeder) {
+                    state(m).putUUID("fedBy", Characters.id(feeder));
+                    NicheActs.fedBird(feeder,m);
+                }
                 meal(m,drop.getItem());
+                if (m instanceof AbstractFish) start(m,"feeding",160);
                 if(m instanceof Wolf) state(m).putUUID("friend",d.getUUID("host"));
-                drop.getItem().shrink(1); break;
+                var remainder = drop.getItem().copy();
+                remainder.shrink(1);
+                if (remainder.isEmpty()) drop.discard(); else drop.setItem(remainder);
+                break;
             }
         }
     }
@@ -290,6 +294,8 @@ final class FieldAnimals {
         if(!(e.getEntity().level() instanceof ServerLevel l) || e.getEntity().tickCount%20!=0) return;
         if(e.getEntity() instanceof ItemEntity i && i.getPersistentData().contains("exile_actions")) { attract(i); return; }
         if(!(e.getEntity() instanceof Mob m)) return;
+        if(m instanceof AbstractFish fish) FishingGround.graze(fish);
+        if (m.getType().is(NicheActs.VERMIN)) PestTrails.track(l,m);
         if(m instanceof Animal || m.getType().is(NicheActs.VERMIN)) {
             var d=state(m);
             if(!d.contains("den")) d.putLong("den",m.blockPosition().asLong());

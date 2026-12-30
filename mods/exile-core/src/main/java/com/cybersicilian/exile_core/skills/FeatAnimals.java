@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.skills;
 import java.util.*;
 import net.minecraft.core.*;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.*;
 import net.minecraft.tags.*;
@@ -31,7 +32,10 @@ import net.minecraft.world.entity.ambient.Bat;
 import net.minecraft.world.entity.monster.*;
 import net.neoforged.neoforge.event.entity.EntityMountEvent;
 
-final class FeatAnimals {
+public final class FeatAnimals {
+    public static void spray(Squid squid) {
+        if (squid.level() instanceof ServerLevel) start(squid, "spray", 40);
+    }
     static void init() {
         NeoForge.EVENT_BUS.addListener(FeatAnimals::ride);
         NeoForge.EVENT_BUS.addListener(FeatAnimals::touch);
@@ -69,10 +73,10 @@ final class FeatAnimals {
                 });
         act("squid_ink", "Catch ink from a startled squid in a bottle.",
                 c -> c.mob instanceof Squid && c.h.is(Items.GLASS_BOTTLE), c -> {
-                    if (c.mob.hurtTime <= 0 || !ready(c.mob, "squid_ink", 100))
-                        return false;
+                    if (!active(c.mob, "spray") || !c.mob.hasLineOfSight(c.p)) return false;
+                    state(c.mob).remove("spray");
                     c.h.shrink(1);
-                    ItemStack ink = named(Items.INK_SAC, "Bottled squid ink");
+                    ItemStack ink = named(c.mob instanceof GlowSquid ? Items.GLOW_INK_SAC : Items.INK_SAC, "Bottled squid ink");
                     give(c.p, ink);
                     return true;
                 });
@@ -122,7 +126,10 @@ final class FeatAnimals {
         });
         act("hoof_pick", "Tend a mount with an empty hand.",
                 c -> c.mob instanceof AbstractHorse && c.h.isEmpty() && FieldAnimals.ours(c.mob, c.p), c -> {
-                    if (c.mob.removeEffect(MobEffects.MOVEMENT_SLOWDOWN)) return c.say("Hooves clear");
+                    boolean stone=c.mob.getPersistentData().contains(STONE);
+                    if(stone)c.mob.getPersistentData().remove(STONE);
+                    if(c.mob.removeEffect(MobEffects.MOVEMENT_SLOWDOWN) || stone)
+                        return c.say(stone ? "Stone removed" : "Hooves clear");
                     if (c.mob.getHealth() < c.mob.getMaxHealth() && ready(c.mob, "hoofCare", 1200)) {
                         c.mob.heal(4);
                         return true;
@@ -190,6 +197,38 @@ final class FeatAnimals {
         }
         return false;
     }
+    private static final String STONE = "exile_hoof_stone";
+
+    /** Only a damaging landing on loose stone or a spike can lodge a stone. Normal gravel is safe. */
+    private static void hoofInjury(LivingDamageEvent.Post e) {
+        if (!(e.getEntity() instanceof AbstractHorse horse) || horse.level().isClientSide()
+                || e.getNewDamage() <= 0 || !horse.isAlive()) return;
+        var hit = e.getSource();
+        if (hit.is(net.minecraft.world.damagesource.DamageTypes.STALAGMITE)
+                || hit.is(net.minecraft.world.damagesource.DamageTypes.FALL) && horse.getBlockStateOn().is(Blocks.GRAVEL)) {
+            if (!horse.getPersistentData().contains(STONE)) horse.getPersistentData().putInt(STONE, 0);
+        }
+    }
+
+    static int nextHoofLoad(int load, boolean moving) {
+        return Math.min(200, load + (moving ? 1 : 0));
+    }
+
+    /** Warn before ten seconds of weight-bearing movement, then limp briefly until the stone works loose. */
+    private static void hoof(ServerPlayer rider, AbstractHorse horse) {
+        var data = horse.getPersistentData();
+        if (!data.contains(STONE) || horse.getControllingPassenger() != rider) return;
+        if (feat(rider, "hoof_pick") && ready(rider, "hoof", 100)) tellSelf(rider, "Stone in hoof");
+        int load = nextHoofLoad(data.getInt(STONE), horse.onGround()
+                && (horse.getKnownMovement().horizontalDistanceSqr() > .001
+                || horse.getDeltaMovement().horizontalDistanceSqr() > .001));
+        if (load < 200) data.putInt(STONE, load);
+        else {
+            data.remove(STONE);
+            horse.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100, 0));
+        }
+    }
+
     static boolean rough(Mob m) {
         return m.getBlockStateOn().is(Blocks.GRAVEL) || m.getBlockStateOn().is(Blocks.POINTED_DRIPSTONE);
     }
@@ -235,6 +274,7 @@ final class FeatAnimals {
                     h.setZza(0);
                 }
             }
+            hoof(p, h);
             if (feat(p, "hoof_pick") && rough(h) && ready(p, "hoof", 100))
                 tellSelf(p, "Stone underfoot");
             if (feat(p, "calm_seat")) {

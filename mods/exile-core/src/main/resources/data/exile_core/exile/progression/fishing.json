@@ -1049,6 +1049,11 @@
       "level": 1
     },
     {
+      "id": "exile_core:fish_meal",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:fish_weir",
       "act": 2,
       "change": "keep"

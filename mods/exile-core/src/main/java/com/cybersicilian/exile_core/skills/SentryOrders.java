@@ -65,8 +65,9 @@ public final class SentryOrders {
             sound(c.p, SoundEvents.LEVER_CLICK, stop ? .6f : 1);
             return c.say(stop ? "Ⅱ Hold fire" : "▶ Ready");
         });
-        add("summoning.pack_up", "empty hand on a spell sentry", "Pack up the sentry with its spell deck.",
-                c -> valid(c) && c.h.isEmpty() && Sentries.is(c.s), SentryOrders::pack);
+        add("summoning.pack_up", "empty hand on a turret or spell sentry", "Pack up the sentry with its settings or deck.",
+                c -> valid(c) && c.h.isEmpty() && (Sentries.is(c.s)
+                        || c.s.getBlock() instanceof com.cybersicilian.exile_core.defense.TurretBlock t && !t.trap()), SentryOrders::pack);
         add("summoning.tripline", "string on a spell sentry beside a tripwire",
                 "Connect the nearest wire, or tap again to unwire.",
                 c -> valid(c) && c.h.is(Items.STRING) && Sentries.is(c.s), SentryOrders::wire);
@@ -111,28 +112,32 @@ public final class SentryOrders {
         var raid = l.getRaidAt(target);
         if (raid == null || !raid.isActive() || raid.isOver())
             return false;
-        int count = 0;
-        for (var b : BlockSense.near(l, p.blockPosition(), 48,
-                     s
-                     -> Sentries.is(s) || s.getBlock() instanceof com.cybersicilian.exile_core.defense.TurretBlock,
-                     128)) {
-            var be = l.getBlockEntity(b);
-            if (be == null || !allowed(p, b))
-                continue;
-            var d = be.getPersistentData();
-            if (!d.hasUUID(OWNER) || !Characters.is(p, d.getUUID(OWNER)))
-                continue;
-            d.putLong(AREA, target.asLong());
-            d.putInt("exile_raid", raid.getId());
-            be.setChanged();
-            count++;
-        }
-        return count > 0;
+        // An order belongs to this character and raid, including mobile and presently unloaded posts.
+        var orders = FieldMarks.get(l);
+        var owner = Characters.id(p);
+        var order = new CompoundTag();
+        order.putUUID("owner", owner);
+        order.putInt("exile_raid", raid.getId());
+        order.putLong(AREA, target.asLong());
+        orders.zones.put(owner, order);
+        orders.setDirty();
+        return true;
     }
+
     public static BlockPos zone(ServerLevel l, BlockEntity be) {
         var d = be.getPersistentData();
-        if (!d.contains(AREA))
-            return null;
+        if (d.hasUUID(OWNER)) {
+            var orders = FieldMarks.get(l);
+            var owner = d.getUUID(OWNER);
+            var order = orders.zones.get(owner);
+            if (order != null) {
+                var current = l.getRaids().get(order.getInt("exile_raid"));
+                if (current != null && !current.isOver()) return BlockPos.of(order.getLong(AREA));
+                orders.zones.remove(owner);
+                orders.setDirty();
+            }
+        }
+        if (!d.contains(AREA)) return null;
         BlockPos b = BlockPos.of(d.getLong(AREA));
         var raid = l.getRaidAt(b);
         if (raid != null && raid.getId() == d.getInt("exile_raid") && !raid.isOver())
@@ -148,10 +153,12 @@ public final class SentryOrders {
             return false;
         if (be.getPersistentData().contains(TRIP))
             return c.say("Disconnect the tripwire first");
-        be.saveToItem(item, c.l.registryAccess());
+        if (be instanceof TurretBlockEntity)
+            item = com.cybersicilian.exile_core.keep.KeptState.stackFor(be, c.l.registryAccess());
+        else be.saveToItem(item, c.l.registryAccess());
         if (!item.has(DataComponents.BLOCK_ENTITY_DATA))
             return false;
-        mark(item, "post", "1");
+        if (Sentries.is(c.s)) mark(item, "post", "1");
         item.set(DataComponents.MAX_STACK_SIZE, 1);
         if (!c.l.removeBlock(c.b, false))
             return false;

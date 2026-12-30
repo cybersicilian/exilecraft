@@ -40,7 +40,7 @@ final class TierWork {
         if (player.getAbilities().instabuild) return false;
         return standing(be).map(s -> {
             StationTier needs = s.ladder().tier(rank);
-            int level = ExileXp.of(player).level(needs.skill());
+            int level = com.cybersicilian.exile_core.skills.Teaching.level(player,needs.skill());
             return s.ladder().reach(rank, s.usable(player), level, ReachRules.Config.DEFAULTS).botches(roll);
         }).orElse(false);
     }

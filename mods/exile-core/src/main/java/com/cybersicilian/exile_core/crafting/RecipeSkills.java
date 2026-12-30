@@ -57,7 +57,7 @@ public final class RecipeSkills extends SimpleJsonResourceReloadListener {
         private int effective(ServerPlayer player) {
             int ease = (int) Math.floor(Math.max(0.0,
                     com.cybersicilian.exile_core.skills.SkillStats.hook(player, com.cybersicilian.exile_core.skills.SkillStats.REACH_EASE)) + 1e-6);
-            return ExileXp.of(player).level(skill) + ease;
+            return com.cybersicilian.exile_core.skills.Teaching.level(player,skill) + ease;
         }
     }
 

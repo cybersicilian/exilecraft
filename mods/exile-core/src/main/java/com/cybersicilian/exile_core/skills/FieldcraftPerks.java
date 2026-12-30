@@ -94,7 +94,7 @@ public final class FieldcraftPerks {
 
     /** Per player: the crouch last listened through, the last animal watched and when weather was last shown. */
     private static final class Watch {
-        long earFor = -1, signAt = Long.MIN_VALUE;
+        long signAt = Long.MIN_VALUE;
         int watched = -1;
     }
 
@@ -104,10 +104,14 @@ public final class FieldcraftPerks {
 
     public static void init() {
         NeoForge.EVENT_BUS.addListener(FieldcraftPerks::onJoin);
+        NeoForge.EVENT_BUS.addListener(FieldcraftPerks::listen);
         NeoForge.EVENT_BUS.addListener(FieldcraftPerks::onItemUse);
         NeoForge.EVENT_BUS.addListener(FieldcraftPerks::onBlockUse);
         NeoForge.EVENT_BUS.addListener(FieldcraftPerks::onPlace);
         NeoForge.EVENT_BUS.addListener(FieldcraftPerks::onToss);
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.EntityInvulnerabilityCheckEvent e) -> {
+            if (e.getEntity() instanceof ItemEntity item && PerkAction.active(item,"underhand")) e.setInvulnerable(true);
+        });
         NeoForge.EVENT_BUS.addListener(FieldcraftPerks::onTick);
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent e) ->
                 WATCH.remove(e.getEntity().getUUID()));
@@ -129,6 +133,7 @@ public final class FieldcraftPerks {
     private static void onJoin(EntityJoinLevelEvent e) {
         if (e.loadedFromDisk() || !(e.getEntity() instanceof AbstractArrow arrow) || !(arrow.getOwner() instanceof ServerPlayer p)
                 || !NicheActs.real(p) || arrow.getDeltaMovement().length() >= HALF_DRAW || !ExileSkills.has(p, QUIET_LOOSE)) return;
+        arrow.addTag("exile_quiet_loose");
         arrow.setSilent(true);
         ExileXp.awardFirst(p, Skill.named("archery"), 3.0, "quiet_loose");
     }
@@ -152,8 +157,15 @@ public final class FieldcraftPerks {
                 || !level.getFluidState(bh.getBlockPos()).is(FluidTags.WATER)) return false;
         BlockPos at = bh.getBlockPos();
         int depth = 0;
-        while (depth < DEEPEST && level.getFluidState(at.below(depth)).is(FluidTags.WATER)) depth++;
-        Cue.glance(p, at, Cue.Gauge.WATER, depth / (double) DEEPEST);
+        while (at.getY() - depth >= level.getMinBuildHeight()
+                && level.getFluidState(at.below(depth)).is(FluidTags.WATER)) depth++;
+        if (skill.equals("fishing")) {
+            p.displayClientMessage(net.minecraft.network.chat.Component.literal("↧ " + depth + (depth == 1 ? " block" : " blocks")), true);
+            int step=Math.max(1,(depth+15)/16);
+            for (int i=0;i<depth;i+=step)
+                level.sendParticles(p, ParticleTypes.BUBBLE, false, at.getX()+.5,at.getY()-i+.5,at.getZ()+.5,1,0,0,0,0);
+        }
+        Cue.glance(p, at, Cue.Gauge.WATER, Math.min(1,depth / (double) DEEPEST));
         Cue.mark(p, at.below(depth));
         level.playSound(null, at, SoundEvents.GENERIC_SPLASH, SoundSource.PLAYERS, 0.3f, 1.5f);
         ExileXp.awardFirst(p, Skill.named(skill), 3.0, "sound:" + skill);
@@ -200,7 +212,13 @@ public final class FieldcraftPerks {
         HitResult hit = p.pick(8, 1.0f, false);
         if (!(hit instanceof BlockHitResult bh) || hit.getType() != HitResult.Type.BLOCK) return;
         ItemEntity item = e.getEntity();
-        Vec3 to = Vec3.atBottomCenterOf(bh.getBlockPos().above()).subtract(item.position());
+        BlockPos target = bh.getBlockPos();
+        var shape = p.level().getBlockState(target).getCollisionShape(p.level(),target);
+        if (shape.isEmpty()) return;
+        double top = shape.max(Direction.Axis.Y);
+        Vec3 to = Vec3.atBottomCenterOf(target).add(0,top,0).subtract(item.position());
+        if (!p.level().noCollision(item, item.getBoundingBox().move(to))) return;
+        PerkAction.start(item,"underhand",UNDERHAND_TICKS + 2);
         // An item falls 0.04 a tick and keeps 0.98 of its speed: solve for the throw that lands in UNDERHAND_TICKS.
         double carry = 0, fall = 0, keep = 1, drop = 0;
         for (int t = 0; t < UNDERHAND_TICKS; t++) {
@@ -218,7 +236,10 @@ public final class FieldcraftPerks {
         if (Stance.stoodNow(p) && Stance.lastCrouchTicks(p) >= 20 && ExileSkills.has(p, PACE_COUNT)) paceCount(p);
         if (p.tickCount % 10 != 0) return;
         Watch w = WATCH.computeIfAbsent(p.getUUID(), k -> new Watch());
-        if (ExileSkills.has(p, EAR_TO_THE_GROUND)) earToTheGround(p, w);
+        if (ExileSkills.has(p, EAR_TO_THE_GROUND) && p.onGround()
+                && Stance.crouchingFor(p) >= EAR_TICKS && p.getXRot() >= EAR_PITCH)
+            LISTENERS.putIfAbsent(p, Long.MIN_VALUE);
+        else LISTENERS.remove(p);
         if (ExileSkills.has(p, WALKING_STAFF)) walkingStaff(p);
         if (p.tickCount % 20 == 0 && ExileSkills.has(p, WEATHER_SIGN)) weatherSign(p, w);
     }
@@ -230,20 +251,29 @@ public final class FieldcraftPerks {
         ExileXp.awardFirst(p, Skill.named("exploration"), 2.0, "pace_count");
     }
 
-    /** Ear to the Ground: once a crouch, after two seconds looking down, what moves beneath is marked. */
-    private static void earToTheGround(ServerPlayer p, Watch w) {
-        long since = Stance.crouchStartedAt(p);
-        if (Stance.crouchingFor(p) < EAR_TICKS || p.getXRot() < EAR_PITCH || w.earFor == since) return;
-        w.earFor = since;
-        BlockPos c = p.blockPosition();
-        AABB below = new AABB(c.getX() - EAR_REACH, c.getY() - EAR_DEPTH, c.getZ() - EAR_REACH, c.getX() + EAR_REACH, c.getY() - 2, c.getZ() + EAR_REACH);
-        int heard = 0;
-        for (LivingEntity x : p.serverLevel().getEntitiesOfClass(LivingEntity.class, below, m -> m != p && m.isAlive())) {
-            Cue.mark(p, x.blockPosition());
-            if (++heard >= 8) break;
+    private static final Map<ServerPlayer,Long> LISTENERS = new java.util.WeakHashMap<>();
+
+    private static void listen(net.neoforged.neoforge.event.VanillaGameEvent event) {
+        if (!(event.getLevel() instanceof ServerLevel level) || LISTENERS.isEmpty()) return;
+        var type = event.getVanillaEvent();
+        boolean digging = type.is(net.minecraft.world.level.gameevent.GameEvent.BLOCK_DESTROY);
+        if (!digging && !type.is(net.minecraft.world.level.gameevent.GameEvent.STEP)) return;
+        var at = event.getEventPosition();
+        long now = level.getGameTime();
+        for (var entry : LISTENERS.entrySet()) {
+            var p = entry.getKey();
+            if (entry.getValue() > now || p.level() != level || !p.isAlive() || !p.onGround()
+                    || !p.isShiftKeyDown() || p.getXRot() < EAR_PITCH || p == event.getContext().sourceEntity()
+                    || at.y > p.getY() - 2 || at.y < p.getY() - EAR_DEPTH
+                    || at.subtract(p.position()).horizontalDistanceSqr() > EAR_REACH * EAR_REACH) continue;
+            entry.setValue(now + 5);
+            Cue.mark(p, BlockPos.containing(at));
+            var sound = digging ? SoundEvents.STONE_BREAK : SoundEvents.GRAVEL_STEP;
+            p.connection.send(new net.minecraft.network.protocol.game.ClientboundSoundPacket(
+                    net.minecraft.core.registries.BuiltInRegistries.SOUND_EVENT.wrapAsHolder(sound),
+                    SoundSource.BLOCKS, at.x, at.y, at.z, 3, .7f, p.getRandom().nextLong()));
+            ExileXp.awardFirst(p, Skill.named("siegecraft"), 3.0, "ear_to_the_ground");
         }
-        p.playNotifySound(SoundEvents.GRAVEL_STEP, SoundSource.PLAYERS, 0.3f, 0.5f);
-        ExileXp.awardFirst(p, Skill.named("siegecraft"), 3.0, "ear_to_the_ground");
     }
 
     static boolean spear(ItemStack s) {

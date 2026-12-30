@@ -54,7 +54,7 @@
           "text": "knock on a door and ask for a cup of flour, sugar or milk",
           "level": 10,
           "needs": "a door with someone home",
-          "how": "Alt + Use · Ask a neighbour for sugar."
+          "how": "Alt + Use · Knock for sugar or hold a bucket offhand for milk."
         },
         {
           "id": "seconds",
