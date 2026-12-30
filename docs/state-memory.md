@@ -263,6 +263,89 @@ checks leave Werewolves unchanged. Verify pack source identity, stencil,
 shader packs, overlapping effects, reload, first draw and frame tails before
 considering integration. This candidate is outside the .9 cut.
 
+### CelesTech Machine Glow Masks
+
+**Keep the 34 mask exclusions private.** On .9 the ordinary CelesTech
+machine sheets can be read from the block atlas by `ArmazonEnChunk`. Leave
+them there. The glow path takes a separate PNG through `LucesDatos.mascara`
+to `TiposRender.aditivo` and the entity vertex buffer. Both the machine
+renderer and the Create kinetic transducer use this path. No PNG, model,
+material or glow pass is removed by the trial.
+
+A scan of 435 client archives plus 384 embedded archives included 193,578
+class entries, 158,459 model paths and 109 atlas paths. No direct reference
+to the 34 mask sprite IDs was found. Dynamic paths, runtime-generated
+models and replacements can evade a file scan. The private filter checks
+CelesTech 0.601.2, an explicit list of keys, the source pack and the
+ordered pack IDs logged for each .9 profile. Pack IDs cannot detect
+content changes under the same name. The filter leaves explicit sprite
+constructors and texture overrides with the original loader. Auto, full
+atlas mode, an unknown pack list or version, or Standard without shared
+trial permission bypasses it.
+
+The Java 21 replay used the .9 client, NeoForge 21.1.267 and Sodium 0.8.13
+mip generation. The fixture resolved all 34 standalone paths through the
+installed mask method, decoded their PNGs and compared ordinary machine
+and override pixels to stock in both profiles. It used real sprite
+suppliers and the missing-texture entry. An earlier isolated single null
+supplier failed because `Util.sequence` uses `List.of` for one result.
+Minecraft prepends the missing texture to the block batch. Keep this
+filter scoped to that batch.
+
+| Modeled storage, MiB | Compact, mip 2 | Compact, mip 4 | Standard, mip 4 |
+|---|---:|---:|---:|
+| Duplicate native base pixels avoided | 41.82 | 41.82 | 103.72 |
+| Whole padded atlas RGBA8, stock → trial | 336 → 336 | 341 → 341 | 1,364 → 682 |
+| With [row trimming](atlas-rows.md), stock → trial | 294 → 231 | 298.38 → 234.44 | 809.88 → 639.38 |
+
+The control used 92,218 directory sprites and the trial 92,184. The two
+atlas rows are alternatives. Each includes the base and all GPU mip
+levels. Ignore unused space unless the allocation changes. Across the
+four layouts and three profile settings, all 9,957,708 Fabric, AE2 and
+GuideME queries found the original sprite. The Sodium encoder and modeled
+default shader kept every checked integer endpoint inside the sprite.
+No GL allocation, gameplay FPS or process delta was measured.
+
+ModernFix 5.28.0's own packer with the missing tile reproduced these
+padded sizes. Standard still fit 16,384 × 8,192 with 32 MiB of additional
+16 × 16 sprites. At 36 MiB it needed 16,384 × 16,384 again. The potential
+682 MiB difference depends on actual generated sprites, nested sources,
+load order and reload minima. Start with a fresh atlas. An unchanged size
+earns no credit for graphics storage.
+
+**Include Sodium in Compact comparisons.** Without its image hooks, 1,110
+Compact sprite sizes changed on the same files. In that control the atlas
+appeared to shrink to 8,192 × 4,096 after excluding the glow copies. Both
+.9 startup logs include Sodium's mip generator. With the hooks active,
+Compact had 85.47 MiB more unaligned base pixels before exclusions, mostly
+Superb Warfare and CelesTech, and both padded layouts stayed 8,192 square.
+The [earlier row estimates](atlas-rows.md) use other input sets and do
+not establish this saving. Preserve coverage checks and compare actual
+pixel filters before changing any mip selection.
+
+#### Why Keep the Base Images for Other Sprites?
+
+A separate lossless palette replay matched 132,223,212 bytes of eligible
+Compact pixels and 323,969,836 bytes in Standard including transparent RGB.
+Replacing the native pixels with just the measured Java arrays and records
+would reduce that isolated payload by 93.50 and 238.32 MiB respectively.
+Those estimates exclude the cost of integration. They overlap the glow
+mask trial. They also move 32.60 or 70.64 MiB onto the Java heap.
+
+Do not free level zero through a getter patch. JEI and Particular read
+`byMipLevel` directly. GuideME and other mods access `originalImage`.
+Those readers could reach released native memory. The separate palette
+test kept its originals and restored into new images only for comparison.
+
+The private `work/ink9/evidence.zip` in the Dec 28 mod performance
+workspace contains the code, input checks, results and `REPLAY`.
+The opt-in `masks.patch` requires `exilecraft.experiment.machineMasks`
+and the usual shared gate for Standard. It stays outside .10. After
+#3750 clearance, verify the mask filter actually runs, record dimensions
+including generated sprites and inspect lit machines, transducers,
+chunk geometry, overrides and shader packs. Check first draw, reload,
+rejoin, frame tails and physical footprint on matched routes.
+
 ### Blur Shader Reloads
 
 A private #3709 patch releases the full-window color image that owo-lib
