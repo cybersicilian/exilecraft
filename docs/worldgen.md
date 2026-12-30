@@ -470,7 +470,11 @@ structure's content stays where the ledger put it.
 **What pointed at a vanilla structure follows its rebuild** (#157, 2026-12-15). Switching a set off leaves every
 hook keyed on the old id pointing at nothing, so each moves with it: shipwreck maps lead to the Smuggler's Cache
 (`#minecraft:on_treasure_maps`), eyes of ender to the Sealed Gate (`#minecraft:eye_of_ender_located`), the Delver's
-charts and his captivity to the Hushed City (`#exile_frontier:delver_maps`, read by `ChartDeep` and `DelverCaptive`);
+charts and his captivity to the Hushed City (`#exile_frontier:delver_maps`, read by `ChartDeep` and `DelverCaptive`).
+Ars Additions and Goety include the Overgrown Reliquary in their jungle temple tags. Ars Additions also includes
+the Drowned Resonator in its monument tag. These optional targets in `datapacks/exile-world` preserve earlier map
+destinations (#3751).
+
 Tide's monument catches (Aquathorn, monument treasure, Battlegill) bite in the Drowned Resonator and the Wrecker at the
 Foundered Barge (overrides in Exile Wilderness `data/tide` and `data/fishofthieves`); the bestiary names the rebuild as
 a vanilla mob's home (`tools/progression/generators/vanilla/bestiary.json`); and a rebuild takes its original's
