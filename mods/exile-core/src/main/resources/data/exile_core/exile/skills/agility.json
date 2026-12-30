@@ -185,7 +185,7 @@
           "text": "move sideways along any edge while hanging",
           "level": 65,
           "needs": "",
-          "how": "Move sideways while hanging from an edge."
+          "how": "Strafe along a caught ledge. At an open lip above you, crouch to hold your height as you cross."
         },
         {
           "id": "mountaineer",
@@ -223,7 +223,7 @@
           "text": "double the time your roll protects you near a pursuing enemy",
           "level": 15,
           "needs": "",
-          "how": "Roll as an attack lands to go through it."
+          "how": "Roll with a pursuer close behind. The longer dodge window lets you cross its attack."
         },
         {
           "id": "wall_kick",
@@ -231,7 +231,7 @@
           "text": "kick off a wall into a foe to stagger it",
           "level": 25,
           "needs": "",
-          "how": "Sneak against a wall in midair and kick off into a foe."
+          "how": "Face a wall in midair and press Jump while crouching. Kick back into an enemy to stagger it."
         },
         {
           "id": "air_turn",
@@ -239,7 +239,7 @@
           "text": "turn in midair without losing speed",
           "level": 40,
           "needs": "",
-          "how": "Change direction in the middle of a dash."
+          "how": "Turn sharply in midair while moving fast to redirect your momentum."
         },
         {
           "id": "flip",
@@ -247,7 +247,7 @@
           "text": "stay protected for half a second after rolling through a melee hit",
           "level": 65,
           "needs": "",
-          "how": "Dodge to flip with a brief window of no damage."
+          "how": "Roll through a melee hit to keep your guard for another half second."
         },
         {
           "id": "ghost_step",

@@ -127,6 +127,12 @@ final class PerkAction {
 
     static void use(ServerPlayer p, String id) {
         if (!p.isAlive() || p.isSpectator() || ContainerHide.seated(p) || p.isSleeping() || !p.mayBuild()) return;
+        if (id.equals("wall_kick")) {
+            if (!p.onGround() && !p.isPassenger() && !p.isInWaterOrBubble() && !p.isInLava()
+                    && !p.isFallFlying() && !p.getAbilities().flying && p.isShiftKeyDown()
+                    && has(p, MovePerks.AGILITY_WALL_KICK)) MovePerks.tryAgilityWallKick(p);
+            return;
+        }
         if (id.equals("kip_up") || id.equals("air_dash")) {
             FieldMovement.jumpPressed(p, id.equals("kip_up"));
             return;

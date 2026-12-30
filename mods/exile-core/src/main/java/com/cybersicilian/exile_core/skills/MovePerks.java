@@ -120,7 +120,6 @@ public final class MovePerks {
             if (ExileSkills.has(p, SHIMMY) && tryShimmy(p)) return;
             if (ExileSkills.has(p, LEDGE_VAULT) && tryLedgeVault(p)) return;
             if (ExileSkills.has(p, LEDGE_CATCH) && tryLedgeCatch(p)) return;
-            if (ExileSkills.has(p, AGILITY_WALL_KICK) && tryAgilityWallKick(p)) return;
             if (ExileSkills.has(p, WALL_KICK)) tryWallKickUp(p);
         } else if (p.getPersistentData().contains(KICKED_UP)) {
             p.getPersistentData().remove(KICKED_UP);   // back on the ground (or in water): the next jump may kick again
@@ -294,14 +293,24 @@ public final class MovePerks {
 
     private static boolean holdLedge(ServerPlayer p) {
         var b = FeatKit.pin(p, "caughtEdge");
+        var face = p.getDirection();
+        var next = p.blockPosition().relative(face);
+        boolean shimmy = b != null && ExileSkills.has(p, SHIMMY);
+        if (shimmy && !b.equals(next) && b.getY() == next.getY() && b.distManhattan(next) == 1
+                && next.subtract(b).get(face.getAxis()) == 0 && !p.level().getBlockState(next.above()).blocksMotion()) {
+            b = next;
+            FeatKit.pin(p, "caughtEdge", next);
+        }
         if (b == null || p.isShiftKeyDown() || p.onGround() || !p.horizontalCollision
-                || !b.equals(p.blockPosition().relative(p.getDirection()))
+                || !b.equals(next)
                 || !p.level().getBlockState(b).blocksMotion() || !ExileSkills.has(p, LEDGE_CATCH)) {
             PerkAction.state(p).remove("caught");
             return false;
         }
         p.resetFallDistance();
-        PerkAction.push(p, Vec3.ZERO);
+        Vec3 v = p.getDeltaMovement();
+        Vec3 lateral = face.getAxis() == net.minecraft.core.Direction.Axis.X ? new Vec3(0,0,v.z) : new Vec3(v.x,0,0);
+        PerkAction.push(p, shimmy ? lateral : Vec3.ZERO);
         return true;
     }
 
@@ -349,7 +358,7 @@ public final class MovePerks {
     static boolean tryWallKick(ServerPlayer p) {
         if (!p.horizontalCollision || !p.isCrouching()) return false;
         long now = p.level().getGameTime();
-        if (now - p.getPersistentData().getLong(KICK_AT) < 10) return false;
+        if (p.getPersistentData().contains(KICK_AT) && now - p.getPersistentData().getLong(KICK_AT) < 10) return false;
         net.minecraft.core.Direction facing = p.getDirection();
         net.minecraft.core.BlockPos wall = p.blockPosition().relative(facing);
         if (!p.level().getBlockState(wall).blocksMotion() || !p.level().getBlockState(wall.above()).blocksMotion()) return false;

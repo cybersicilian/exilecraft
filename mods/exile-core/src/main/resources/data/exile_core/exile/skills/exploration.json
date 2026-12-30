@@ -73,10 +73,10 @@
         {
           "id": "cairn",
           "name": "Cairn",
-          "text": "stack three stones into a cairn that shows on your map and can be seen from far off",
+          "text": "spend three stones to set a personal landmark you can spot from afar",
           "level": 10,
           "needs": "three stones",
-          "how": "Alt + Use · Mark a cairn on your atlas."
+          "how": "Alt + Use · Mark this spot on the atlas. Crouch to see the landmark in the distance."
         },
         {
           "id": "triangulate",
@@ -89,10 +89,10 @@
         {
           "id": "contour",
           "name": "Contour",
-          "text": "the map shows heights",
+          "text": "stamp your height band and position on a map to compare routes",
           "level": 25,
-          "needs": "a map",
-          "how": "Works by itself: your maps show heights."
+          "needs": "a filled map",
+          "how": "Crouch and use a filled map in its region. A blue mark shows the last survey. Hover over the map to read its eight-block height band."
         },
         {
           "id": "core_samples",
@@ -116,10 +116,10 @@
         {
           "id": "cartographer_royal",
           "name": "Cartographer Royal",
-          "text": "map a whole region from a high point",
+          "text": "chart the coastline of a map from a summit in its region",
           "level": 90,
-          "needs": "a map",
-          "how": "Use a map on a summit, higher than the land around you, to chart the whole region it covers."
+          "needs": "a filled map",
+          "how": "Use an unlocked filled map on a summit under open sky. The outline fills in around the land you have walked."
         }
       ]
     },
@@ -130,26 +130,26 @@
         {
           "id": "rubbing",
           "name": "Rubbing",
-          "text": "press paper to a carved or ruined stone to take a rubbing, which the Ledger keeps",
+          "text": "take a rubbing of worked stone, then follow the same pattern through a ruin",
           "level": 5,
           "needs": "paper",
-          "how": "Alt + Use · Record a rubbing of stonework."
+          "how": "Alt + Use · Press paper to decorative stonework. Use the rubbing to locate another matching block. The Ledger keeps the first location."
         },
         {
           "id": "by_ear",
           "name": "By Ear",
-          "text": "stand still and the creatures you have studied are named by their calls as you hear them",
+          "text": "stand still to identify a studied creature out of sight by ear",
           "level": 10,
           "needs": "",
-          "how": "Works by itself while you stand still."
+          "how": "Stop and listen. A note and species name reveal the nearest hidden creature you have studied within twelve blocks."
         },
         {
           "id": "field_sketch",
           "name": "Field Sketch",
-          "text": "sketch a creature from a distance without it noticing",
+          "text": "sketch from twice as far away so you can stay outside a creature’s reach",
           "level": 15,
           "needs": "a sketching kit",
-          "how": "Works by itself: your sketching kit reaches twice as far, so you sketch a creature before it notices you."
+          "how": "Aim the kit with a clear line of sight. Its longer reach helps you study dangerous creatures before you approach."
         },
         {
           "id": "field_notes",
@@ -162,18 +162,18 @@
         {
           "id": "naturalist",
           "name": "Naturalist",
-          "text": "species habitats appear on the map",
+          "text": "mark a nearby animal’s location, species and biome on your map",
           "level": 40,
-          "needs": "a map",
-          "how": "Works by itself: species habitats appear on your map."
+          "needs": "a filled map",
+          "how": "Crouch and use a local map to mark the nearest loose animal within twenty-four blocks in red. Hover over the map to read the latest sighting."
         },
         {
           "id": "monster_lore",
           "name": "Monster Lore",
-          "text": "a studied creature's next attack is telegraphed",
+          "text": "get a warning when a studied enemy closes to strike or readies an item",
           "level": 65,
           "needs": "",
-          "how": "Works by itself: a studied creature's next attack is telegraphed."
+          "how": "Watch for sparks and listen for a sharp tap as a studied enemy targets you at striking range. Bosses give no warning."
         },
         {
           "id": "calls_and_lures",
@@ -200,50 +200,50 @@
         {
           "id": "way_to_camp",
           "name": "Way to Camp",
-          "text": "with no map in hand, a look at the sun or stars tells you which way your last camp lies",
+          "text": "mark a campfire and find your way back to it by the open sky",
           "level": 10,
-          "needs": "a clear sky",
-          "how": "Alt + Use · Look up to find your camp."
+          "needs": "a campfire or open sky",
+          "how": "Alt + Use · Mark a lit campfire. Look up under open sky to find it again. Without a mark you get a bearing to your bed."
         },
         {
           "id": "blaze_trail",
           "name": "Blaze Trail",
-          "text": "mark trees and stones into a trail that shows on everyone's map",
+          "text": "leave a trail of up to twelve numbered marks for your party to follow",
           "level": 15,
-          "needs": "a blade or chalk",
-          "how": "Mark a tree or stone to lay a trail that everyone sees on their map."
+          "needs": "a blade, axe or clay ball",
+          "how": "Alt + Use · Mark a tree or stone on your party’s atlases. Mark it again to remove it."
         },
         {
           "id": "map_sense",
           "name": "Map Sense",
-          "text": "a map's modifiers show before you run it",
+          "text": "read a destination on a map even when you are far outside its borders",
           "level": 25,
-          "needs": "a map to run",
-          "how": "Works by itself: a map's modifiers show before you run it."
+          "needs": "a filled map",
+          "how": "Alt + Use · Read the distance and bearing to the nearest destination, or the centre of an unmarked map."
         },
         {
           "id": "echo_runner",
           "name": "Echo Runner",
-          "text": "map runs reveal hidden side rooms",
+          "text": "listen through walls for hidden chests, traps and spawners",
           "level": 40,
-          "needs": "a map to run",
-          "how": "Works by itself: map runs reveal hidden side rooms."
+          "needs": "a filled map",
+          "how": "Crouch with a filled map in either hand. A chest marks hidden loot. A low note and a hook warn of a trapped chest or spawner."
         },
         {
           "id": "atlas_keeper",
           "name": "Atlas Keeper",
           "text": "copy maps for free",
           "level": 65,
-          "needs": "a map and an atlas",
-          "how": "Copy a map at no cost."
+          "needs": "a filled map and a book",
+          "how": "In your inventory, right-click a filled map with a book. Keep the book and both maps."
         },
         {
           "id": "worldwalker",
           "name": "Worldwalker",
-          "text": "the map device opens one more portal for your group",
+          "text": "after crossing worlds, guide your party back to your arrival point",
           "level": 90,
-          "needs": "the map device",
-          "how": "Works by itself: the map device opens one more portal for your group."
+          "needs": "a map or compass",
+          "how": "Alt + Use · Give your party a bearing back to the place you entered this world."
         }
       ]
     }
