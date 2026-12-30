@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-30 08:45 MST, by codex-mcp-client: #3838 #3751 613a15d4b8 adds optional Ars Additions and Goety structure targets. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-30 08:59 MST, by codex-mcp-client: #3838 #3751 3b54819cd moves two conditional Sift overrides to exile-world and corrects one positive recipe assertion. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -70,7 +70,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [Atlas #3799](https://github.com/cybersicilian/exilecraft/issues/3799)** · New pin and ping radii after .9 are 32/16/8/4/0 blocks. Saved readings persist.
 
-**2026-12-30 · [Nightly .10](http://exo/office/o-9993b05f5c22) · #3838** · [Checks](http://exo/office/o-4eb12b2d6f14). Unpinned. 4581324f05 guards #71. Pair finance through ba83caa818. 613a15d4b8 adds map targets. 55b1cd3e5d adds fittings. Pair panel v4 through efd0f2ac0. #3751 h-719bde and h-1e6357 own .9 trials. Run ~/Documents/Codex/2026-12-27/so/work/night10/audit.py on main. No removals.
+**2026-12-30 · [Nightly .10](http://exo/office/o-9993b05f5c22) · #3838** · [Checks](http://exo/office/o-4eb12b2d6f14). Unpinned. 4581324f05 guards #71. Pair finance through f76be37d58. Retest 3b54819cd willow and paper after packaging. 613a15d4b8 adds map targets. 55b1cd3e5d adds fittings. Pair panel v4 through efd0f2ac0. #3751 h-719bde and h-1e6357 own .9 trials. Control-b passed 136/150. Run ~/Documents/Codex/2026-12-27/so/work/night10/audit.py on main. No removals.
 
 **2026-12-29 · [Launcher 1.1.7 Build 108](https://github.com/cybersicilian/exilecraft/tree/launcher-v1.1.7-b108) · [#3706](https://github.com/cybersicilian/exilecraft/issues/3706)** · Signed update and Nightly .9 history live. Source `18668ab14c`, JAR `3f03662bee07`, ZIP `a2ad1094e15d`. Verified offline 107 → 108, both profile migrations and the installed Mac updater. Keep signing material outside Git.
 
@@ -489,11 +489,12 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [21:10–21:48 MST](docs/handoff/deltas-2026-12-29-through-2148.md) · [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-30 08:59 MST** · codex-mcp-client · `main` `83b6022`→`3b54819` (1 commit) · `h-989170` — #3838 #3751 3b54819cd moves two conditional Sift overrides to exile-world and corrects one positive recipe assertion. Verified both sealed jar inputs and 240 rule files, 18 tree, two pack route and one landmark test. Stock control-b 136/150. Eight client omission tours completed. **Next:** Retest StaticTreesGameTest and RecipeRulesGameTest with matching packaged data once authorized. Wait for the copied fixture, omissions and field checks under #3751. #3838 remains unpinned, transfers off, no release or build. **Decided:** The provider wins in 11 biomes on the stock control. Preserve both definitions in the higher-priority world pack. The campaign deliberately cuts crafting tables. Paper survives. Preserve all stock outcomes and private trials.
 - **2026-12-30 08:45 MST** · codex-mcp-client · `main` `6351836`→`613a15d` (2 commits) · `h-5aa9c6` — #3838 #3751 613a15d4b8 adds optional Ars Additions and Goety structure targets. Twelve merge checks, pack routes and data audits passed. **Next:** Check maps, loot and copied saves in paired play. Keep all jars and placements. Match Commons through ba83caa818. **Decided:** Keep map compatibility in exile-world, independent of private post110 and removal variants. World update check noted the existing duplicate epoch 7.
 - **2026-12-30 08:41 MST** · codex-mcp-client · `main` `65c67f8`→`6351836` (5 commits) · `h-055763` — #3709 Checked 159,384 model files and one-pass lookup across two supplier mixes. **Next:** Measure actual cache misses, reload, physical memory and frame times via #3750. **Decided:** Keep files9/listing.patch private. Scans allocate less but some misses and membership checks took longer.
 - **2026-12-30 08:20 MST** · codex-mcp-client · `main` `a4e670a`→`4bdcfe7` (7 commits) · `h-fa461a` — #3709 Tested two lossless sprite layouts across seven address accessors. **Next:** Check live model reads and raw pointer lifetimes via #3750. **Decided:** Keep both private. Pixel reads slowed and external fields can bypass restoration.
-- **2026-12-30 07:38 MST** · codex-mcp-client · `main` `9e98e59`→`a4e670a` (50 commits) · `h-ceb6f4` — Starfall Wiki #3841 live at 71dad888d2. Grid tags, linked stations, chain icons and filterable Used In passed eight live browser suites. All 22,400 deployed pages matched. No broken targets. **Next:** Complete for #3838. All 13,549 grids and 32,952 uses checked. Shared skill-link and recipe tests passed. Separate Field Guide work remains with its owner. No game build or launch. **Decided:** Published 23 tested tools/wiki files only. Shared main integrated 1f71ef1858c07227d40ff28ababbef113ef12463. Stations use the progression assignment and link to an article or process list. The graph picker keeps separate links for navigation and selection. **Issues:** opened #3841; closed #3841.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-30 07:38 MST** · codex-mcp-client · `h-ceb6f4` — Starfall Wiki #3841 live at 71dad888d2. **Next:** Complete for #3838. **Issues:** opened #3841; closed #3841.
 - **2026-12-30 07:32 MST** · codex-mcp-client · `h-c3ce8a` — #3709 Replayed 7,210 Mixin sources and bounded .9 state savings. **Next:** Check source reads, state occupancy, frame times and physical RAM via #3750.
 - **2026-12-30 07:09 MST** · codex-mcp-client · `h-a4d47b` — #3709 Checked generated sprites. **Next:** Verify source IDs, uploads and frames via #3750.
 - **2026-12-30 00:16 MST** · codex-mcp-client · `h-1f886d` — #3709 Replayed cutout sharing and checked .9 state counts. **Next:** Measure frames and RAM via #3750.
@@ -504,7 +505,6 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - **2026-12-29 23:46 MST** · codex-mcp-client · `h-11aed9` — #3821 added 21 Dusk instruments and 24 controls. **Next:** Capture live video and game sound after #3774 and #3751 turns.
 - **2026-12-29 23:36 MST** · codex-mcp-client · `h-26bb8f` — #3838 .10 landed missing-provider guards 4581324f05 and resident finance custody checks 22b8417b1f. **Next:** Reuse the serial owners for #3751 and #3774.
 - **2026-12-29 23:31 MST** · codex-mcp-client · `h-a16168` — #3840 fixed all 44 Artefact differences on .10 main at 2dc6112040. **Next:** #3838 and #3827 combined slot only. **Issues:** closed #3840.
-- **2026-12-29 23:29 MST** · codex-mcp-client · `h-2c9407` — #3709 Replayed 99 duplicate atlas entries. **Next:** Check frames and RAM via #3750.
 <!-- /composite:deltas -->
 
 ## Updating this document
