@@ -1272,8 +1272,8 @@
   },
   "carousing": {
     "tavern": [
-      {"id": "run_a_tab", "name": "Run a Tab", "text": "drink now and pay at the end of the night"},
-      {"id": "bar_song", "name": "Bar Song", "text": "start a song and the tavern joins in"},
+      {"id": "run_a_tab", "name": "Run a Tab", "text": "take a tavern drink on credit and settle at night"},
+      {"id": "bar_song", "name": "Bar Song", "text": "lead a tavern chorus that heals patrons, you and nearby party members"},
       "toast", "on_the_house", "belch", "drinking_contest", "last_one_standing"
     ]
   },

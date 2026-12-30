@@ -56,19 +56,20 @@ public final class CompanyPerks {
     }
 
     private static void onStart(LivingEntityUseItemEvent.Start e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || !e.getItem().is(NicheActs.ALCOHOL) || !ExileSkills.has(p, TOAST)) return;
+        if (!(e.getEntity() instanceof ServerPlayer p) || !TavernPerks.round(e.getItem()) || !ExileSkills.has(p, TOAST)) return;
         Map<Holder<MobEffect>, Integer> had = new HashMap<>();
         for (MobEffectInstance fx : p.getActiveEffects()) had.put(fx.getEffect(), fx.getDuration());
         BEFORE.put(p.getUUID(), had);
     }
 
     private static void onFinish(LivingEntityUseItemEvent.Finish e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || !e.getItem().is(NicheActs.ALCOHOL)) return;
+        if (!(e.getEntity() instanceof ServerPlayer p) || !TavernPerks.round(e.getItem())) return;
+        TavernPerks.shared(p);
         Map<Holder<MobEffect>, Integer> had = BEFORE.remove(p.getUUID());
         if (had == null || !NicheActs.real(p) || !ExileSkills.has(p, TOAST)) return;
-        for (MobEffectInstance fx : p.getActiveEffects()) {
+        for (MobEffectInstance fx : java.util.List.copyOf(p.getActiveEffects())) {
             if (fx.getDuration() <= had.getOrDefault(fx.getEffect(), -1)) continue;   // not from this drink
-            for (ServerPlayer mate : p.level().getEntitiesOfClass(ServerPlayer.class, p.getBoundingBox().inflate(TOAST_REACH), o -> o != p)) {
+            for (ServerPlayer mate : p.level().getEntitiesOfClass(ServerPlayer.class, p.getBoundingBox().inflate(TOAST_REACH), o -> o != p && o.distanceToSqr(p) <= TOAST_REACH * TOAST_REACH && TavernPerks.drinking(o))) {
                 mate.addEffect(new MobEffectInstance(fx), p);
             }
         }

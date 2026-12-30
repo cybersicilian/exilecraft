@@ -44,13 +44,8 @@ public final class FieldSongs {
         NeoForge.EVENT_BUS.addListener(FieldSongs::note);
         NeoForge.EVENT_BUS.addListener(FieldSongs::use);
         ServerPerkTicks.add(e -> tick((ServerPlayer)e.getEntity()));
-        add("carousing.bar_song", "an instrument at the bar", "Start a tavern chorus.",
-                c -> instrument(c) && FieldSociety.tavern(c), c -> {
-            for(Mob m:near(c.p,Mob.class,10)) if(town(m)) {
-                m.getLookControl().setLookAt(c.p); sound(m,SoundEvents.VILLAGER_CELEBRATE,1); fx(m,MobEffects.REGENERATION,100);
-            }
-            return play(c);
-        });
+        add("carousing.bar_song", "an instrument and a tavern audience", "Play for at least one awake patron. Allies in the room within ten blocks join in and recover for five seconds. Wait a minute to play again.",
+                c -> instrument(c) && !active(c.p, "barSong") && TavernPerks.venue(c) != null, TavernPerks::chorus);
         add("musicianship.hum_a_few_bars", "paper after hearing a song", "Write down the last tune you heard.",
                 c -> c.h.is(Items.PAPER) && c.data.contains("tune"), c -> c.make(named(Items.PAPER,"♫ "+c.data.getString("tune"))));
         add("musicianship.busk", "a hat on solid ground", "Set out your hat. Play nearby for tips, then retrieve it.",

@@ -96,8 +96,9 @@ public final class FieldSociety {
         add("burglary.case_the_joint", "a house door", "Watch the doorway for occupancy.",
                 c -> c.block && c.s.getBlock() instanceof DoorBlock, FieldVisits::watch);
         CaravanPerks.init();
-        add("carousing.run_a_tab", "a tavern and a bartender", "Take a drink on credit. Settle at nightfall.",
-                c -> speaker(c) && tavern(c), c -> borrow(c,true));
+        add("carousing.run_a_tab", "a merchant in the same tavern", "Ask for one drink on credit. A house mug costs two garnets when the merchant has no suitable offer. Your purse settles the tab at night.",
+                c -> TavernPerks.counter(c) && c.data.getLong("debt") == 0, TavernPerks::tab);
+        TavernPerks.init();
         add("criminal.hood_up", "a hood or helmet", "Toggle your hood.",
                 c -> !c.p.getItemBySlot(EquipmentSlot.HEAD).isEmpty(), c -> FieldSignals.cover(c.p,c.p.getItemBySlot(EquipmentSlot.HEAD),"hood"));
         add("criminal.whistle_from_the_corner", "party member", "Post a lookout by the corner.",
@@ -244,7 +245,7 @@ public final class FieldSociety {
         for(var offer:trader.getOffers()) {
             long due=ShopPrice.coins(offer);
             if(due<=0 || due>128 || !ShopPrice.goods(offer).isEmpty() || offer.isOutOfStock() || ShopPrice.buysFromPlayer(offer)) continue;
-            if(drink && !is(offer.getResult(),".*(wine|beer|ale|cider|drink|mead|juice).*")) continue;
+            if(drink && !TavernPerks.round(offer.getResult())) continue;
             c.data.putLong("debt",due); c.data.putUUID("creditor",c.mob.getUUID());
             c.data.putBoolean("tab",drink); start(c.p,"grace",200);
             if(!drink) {
@@ -252,7 +253,7 @@ public final class FieldSociety {
                 state(c.mob).putLong("tally"+Characters.id(c.p),due);
                 c.h.shrink(1); c.data.putString("onLoan",name(offer.getResult())); }
             give(c.p,offer.getResult().copy()); trader.notifyTrade(offer);
-            return c.say("−"+due);
+            return c.say("−"+Purse.format(due));
         } return false;
     }
     static boolean wave(PerkAction c) {
@@ -341,6 +342,7 @@ public final class FieldSociety {
         }
         if(active(p,"arms") && near(p,ServerPlayer.class,2).stream().anyMatch(q->q.isSprinting() && Fellows.sameParty(p,q)) && hug(p,1)) d.remove("arms");
         if(active(p,"watchHome")) FieldVisits.observe(p);
+        TavernPerks.morning(p,d);
         if(d.getLong("debt")>0) {
             boolean tab = d.getBoolean("tab");
             Entity keeper = d.hasUUID("creditor") ? p.serverLevel().getEntity(d.getUUID("creditor")) : null;
@@ -351,6 +353,7 @@ public final class FieldSociety {
                     && !(FeatKit.feat(p,"borrower") && d.getString("onLoan").equals(name(p.getMainHandItem())));
             if (due && Purse.pay(p,d.getLong("debt"))) {
                 if (!tab) state(keeper).remove("tally"+Characters.id(p));
+                if (tab) p.displayClientMessage(Component.literal("Tab paid · " + Purse.format(d.getLong("debt"))), true);
                 d.remove("debt");
                 d.remove("leftCounter");
             }

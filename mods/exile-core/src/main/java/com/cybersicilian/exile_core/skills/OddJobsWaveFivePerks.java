@@ -5,7 +5,6 @@ import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.event.NicheActs;
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -13,7 +12,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -28,11 +26,8 @@ import net.minecraft.world.entity.npc.AbstractVillager;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
@@ -71,7 +66,6 @@ public final class OddJobsWaveFivePerks {
     static final String IOU_KEY = "exile_bribery_iou",
             TAVERN_MUG_KEY = "exile_tavern_mug",
             RETAINER_WEEK_KEY = "exile_retainer_week",
-            ON_HOUSE_DAY_KEY = "exile_on_house_day",
             JUST_IN_CASE_DAY_KEY = "exile_just_in_case_day",
             BULK_LOT_KEY = "exile_bulk_lot";
 
@@ -80,8 +74,6 @@ public final class OddJobsWaveFivePerks {
     public static void init() {
         NeoForge.EVENT_BUS.addListener(OddJobsWaveFivePerks::onItemUse);
         NeoForge.EVENT_BUS.addListener(OddJobsWaveFivePerks::onEntityUse);
-        NeoForge.EVENT_BUS.addListener(OddJobsWaveFivePerks::onBlockUse);
-        NeoForge.EVENT_BUS.addListener(OddJobsWaveFivePerks::onFinishUse);
         NeoForge.EVENT_BUS.addListener(OddJobsWaveFivePerks::onTick);
     }
 
@@ -214,18 +206,6 @@ public final class OddJobsWaveFivePerks {
 
         // Iou: the real behaviour lives with the law now (#1501).
 
-        // 6. Drinking Contest: sneak-use a drink on a villager/townsperson to challenge them for their purse
-        if (target instanceof AbstractVillager && isDrink(held) && ExileSkills.has(p, DRINKING_CONTEST)) {
-            e.setCanceled(true);
-            e.setCancellationResult(InteractionResult.SUCCESS);
-            if (!p.getAbilities().instabuild) held.shrink(1);
-            ItemStack purse = new ItemStack(Items.GOLD_NUGGET, 3);
-            if (!p.getInventory().add(purse)) p.drop(purse, false);
-            Cue.burst(level, target.position().add(0, 1.4, 0), SoundEvents.GENERIC_DRINK, 0.8F, 1.1F, ParticleTypes.NOTE, 6);
-            ExileXp.awardFirst(p, Skill.named("carousing"), 5.0, "drinking_contest:" + (level.getDayTime() / 24000L));
-            return;
-        }
-
         // 7. Bulk Lot: sneak-use a full stack (64) on a villager/merchant to sell as one wholesale lot
         if (target instanceof AbstractVillager && held.getCount() >= 64 && ExileSkills.has(p, BULK_LOT)) {
             e.setCanceled(true);
@@ -239,53 +219,6 @@ public final class OddJobsWaveFivePerks {
         }
 
         // 8. Retainer is the town's own weekly pay to a hunter who cleared its poster (Exile Legends reeve/Posters, #1501).
-    }
-
-    /** Burglary Swap, Ghost, Make Yourself at Home, and Carousing On the House block interactions. */
-    private static void onBlockUse(PlayerInteractEvent.RightClickBlock e) {
-        if (e.getHand() != InteractionHand.MAIN_HAND || !(e.getEntity() instanceof ServerPlayer p)
-                || !NicheActs.real(p)) return;
-        ServerLevel level = p.serverLevel();
-        BlockPos pos = e.getPos();
-        BlockState state = level.getBlockState(pos);
-        ItemStack held = p.getMainHandItem();
-
-        // Make Yourself At Home: the real behaviour lives with the law now (#1501).
-
-        if (!p.isSecondaryUseActive()) return;
-
-        // 2. On the House: once per day, bare-hand sneak-use a barrel or keg to pour your free daily drink
-        if (held.isEmpty() && (state.is(net.neoforged.neoforge.common.Tags.Blocks.BARRELS_WOODEN) || BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath().contains("keg"))
-                && ExileSkills.has(p, ON_THE_HOUSE)) {
-            long day = level.getDayTime() / 24000L;
-            e.setCanceled(true);
-            e.setCancellationResult(InteractionResult.SUCCESS);
-            if (p.getPersistentData().getLong(ON_HOUSE_DAY_KEY) == day) {
-                Cue.no(p, pos, Why.TIME);
-                return;
-            }
-            p.getPersistentData().putLong(ON_HOUSE_DAY_KEY, day);
-            ItemStack mug = makeTavernMug();
-            if (!p.getInventory().add(mug)) p.drop(mug, false);
-            level.playSound(null, pos, SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 0.7F, 1.1F);
-            ExileXp.awardFirst(p, Skill.named("carousing"), 4.0, "on_the_house:" + day);
-            return;
-        }
-
-    }
-
-    /** Last One Standing: clears your drink's nausea/hangover and passes it to whoever drank beside you. */
-    private static void onFinishUse(LivingEntityUseItemEvent.Finish e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
-        if (!isDrink(e.getItem()) || !ExileSkills.has(p, LAST_ONE_STANDING)) return;
-        if (p.hasEffect(MobEffects.CONFUSION)) p.removeEffect(MobEffects.CONFUSION);
-        ServerLevel level = p.serverLevel();
-        for (LivingEntity other : level.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(8.0),
-                x -> x != p && x.isAlive())) {
-            other.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 160, 0));
-            break;
-        }
-        ExileXp.awardFirst(p, Skill.named("carousing"), 4.0, "last_standing:" + (level.getDayTime() / 24000L));
     }
 
     /** Hoard Glare (hostiles dazzled by your hoard). */

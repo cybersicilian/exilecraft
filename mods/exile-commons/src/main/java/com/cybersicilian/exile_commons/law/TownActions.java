@@ -44,6 +44,8 @@ final class TownActions implements FieldSociety.Town {
                 var elder=founder==null?null:p.serverLevel().getEntity(founder.id);
                 yield s.name+" · "+(player!=null?Characters.name(player):elder!=null?elder.getName().getString():"Founding families");
             }
+            case "stake" -> resident != null && m instanceof TownspersonEntity adult && !adult.isBaby()
+                    ? (resident.purse >= 3 ? Purse.format(3) : "News") : "";
             case "news" -> {
                 long date = com.cybersicilian.exile_core.calendar.WorldCalendar.today(p.server);
                 var feast = com.cybersicilian.exile_core.calendar.WorldCalendar.reckoning().feastOn(date);
@@ -161,6 +163,11 @@ final class TownActions implements FieldSociety.Town {
         var town=here(p); var t=person(p,m);
         if(town==null || t==null) return false;
         switch(kind) {
+            case "wager":
+                if (t.purse < 3 || Purse.balance(p) > Long.MAX_VALUE - 3) return false;
+                t.purse -= 3;
+                Purse.add(p, 3);
+                break;
             case "invest","collect": return ResidentAccounts.invest(p, town, t, kind.equals("collect"));
             case "mediate": return ResidentAccounts.mediate(p, town, t, m);
             case "round": return ResidentAccounts.round(p, town, m);
