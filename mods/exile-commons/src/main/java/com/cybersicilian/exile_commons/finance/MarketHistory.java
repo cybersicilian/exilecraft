@@ -6,7 +6,7 @@ import static com.cybersicilian.exile_commons.finance.Exchange.*;
 /** Security-local trading days outlive the town's rolling transaction tape.
  * A day with no fill has no close. Never backfill volume from a partial tape. */
 final class MarketHistory {
-    private record Close(long day,long price,long volume,long primary) {}
+    private record Close(long day,long price,long volume,long primary,Long subsequent) {}
     private record Premium(long day,long expiry,boolean put,long strike,long size,long fee) {}
     private Map<String,List<Close>> sessions=new TreeMap<>();
     private Map<String,List<Premium>> premiums=new TreeMap<>();
@@ -27,8 +27,23 @@ final class MarketHistory {
                 primary=Math.addExact(prior.primary,primary);
             }
         }
-        rows.add(new Close(fill.day(),fill.price(),volume,primary));
+        rows.add(new Close(fill.day(),fill.price(),volume,primary,0L));
         if(rows.size()>28) rows.removeFirst();
+    }
+    /** Cash per share after each trading day. Null on legacy closes with no
+     * payout evidence. Exclude the start date regardless of the order of fills. */
+    void distribute(String asset,long day,long each) {
+        var rows=sessions.get(asset);
+        if(rows!=null) rows.replaceAll(r->r.day>=day || r.subsequent==null?r:
+                new Close(r.day,r.price,r.volume,r.primary,Math.addExact(r.subsequent,each)));
+    }
+    TradingDesk.Week week(Exchange b,String asset) {
+        var rows=sessions.get(asset);
+        if(rows==null || rows.isEmpty() || rows.getLast().day!=b.day || b.issued(asset)==0 ||
+            b.firms.get(Integer.parseInt(asset.substring(1))).failed) return null;
+        for(var r:rows) if(r.day==b.day-7 && r.subsequent!=null)
+            return new TradingDesk.Week(r.price,rows.getLast().price,r.subsequent);
+        return null;
     }
     void option(Contracts.Deal d,long day) {
         // Only institutional public issues. No customer, writer identifier,

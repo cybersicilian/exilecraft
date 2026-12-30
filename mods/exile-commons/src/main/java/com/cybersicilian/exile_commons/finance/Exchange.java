@@ -394,6 +394,7 @@ public final class Exchange {
                 Contracts.income(this,e.getKey(),amount);
                 available-=amount; f.paid+=amount;
             }
+            history.distribute(key,day,each);
             f.report(News.DIVIDEND,day);
         }
     }

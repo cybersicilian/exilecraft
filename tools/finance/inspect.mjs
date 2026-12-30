@@ -14,6 +14,24 @@ try {
     p.setDefaultTimeout(60000);
     await p.goto(site+'/economy',{waitUntil:"domcontentloaded"});
     await p.locator('#capital').click();
+    if(process.env.WEEK){
+      const book=p.locator('[name=book]');
+      await book.selectOption('Compare');
+      const rows=p.locator('#comparison [data-balance]:visible');
+      const fund=rows.filter({hasText:"Dragon’s Rest Fund"});
+      assert((await fund.innerText()).includes("7d · +25.0%"));
+      assert((await rows.filter({hasText:"The Common Basket"}).innerText()).includes("7d · -50.0%"));
+      assert((await rows.filter({hasText:"The Eternal Hoard"}).innerText()).includes("7d · —"));
+      assert(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
+      if(out&&width!==320)await p.screenshot({path:out+'/compare-'+width+'.png',fullPage:true});
+      await fund.locator("button").click();
+      const result=p.locator('#filings details[open][data-sector="FUND"] .sessions');
+      assert((await result.first().innerText()).includes("4 → 3 plus 2"));
+      assert((await result.last().innerText()).includes("5 → 4 plus 1"));
+      assert.deepEqual(errors,[]);
+      await p.close();
+      continue;
+    }
     if(process.env.MARINE){
       const book=p.locator('[name=book]');
       await book.selectOption('Other');

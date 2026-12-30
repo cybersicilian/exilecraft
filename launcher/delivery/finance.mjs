@@ -1,4 +1,5 @@
 // The public tape contains no principal, order ID, town key or user-written text.
+import {validSeries, validWeek, weekly, sessions} from "./finance_history.mjs";
 export {financeStyle} from "./finance_style.mjs";
 const names={
   HOARD:"The Eternal Hoard",VENTURE:"Widows’ Walk Salvage",SHOP:"The Receipted Rat",WORKSHOP:"Saw & Surviving Son",
@@ -40,28 +41,10 @@ function validDepth(q,max,integer){
   }
   return !!count[0]===!!q.ask&&!!count[1]===!!q.bid;
 }
-function validSeries(q,max,day,integer){
-  for(const [key,cap,width] of [["daily",28,4],["premiums",8,6]]){
-    if(!Object.hasOwn(q,key))continue;
-    if(!Array.isArray(q[key])||!q[key].length||q[key].length>cap)return false;
-    let last=day;
-    for(const r of q[key]){
-      if(!Array.isArray(r)||r.length!==width||!integer(r[0],0,last))return false;
-      if(key==="daily"){
-        if(!integer(r[1],1,1e12)||!integer(r[2],1,1e12)||!integer(r[3],0,Math.min(max,r[2])))return false;
-        last=r[0]-1;
-      }else{
-        if(!integer(r[1],r[0]+1,r[0]+120)||!integer(r[2],0,1)||!r.slice(3).every(n=>integer(n,1,1e6))||!r[2]&&r[4]>max)return false;
-        last=r[0];
-      }
-    }
-  }
-  return !q.daily||!q.tape.length||q.daily[0][0]===q.tape[0][0]&&q.daily[0][1]===q.tape[0][1];
-}
 export function validFinance(e,{list,row,integer}){
   if(!Object.hasOwn(e,"finance"))return true;
   const keys=new Set(),amount=n=>integer(n,0,1e12);
-  const quote=(q,max)=>row(q,["issued","bid","ask","depth","tape",...["desks","daily","premiums"].filter(k=>q&&Object.hasOwn(q,k))])&&validDepth(q,max,integer)&&integer(q.issued,0,max)&&
+  const quote=(q,max)=>row(q,["issued","bid","ask","depth","tape",...["desks","daily","premiums","weekCash"].filter(k=>q&&Object.hasOwn(q,k))])&&validDepth(q,max,integer)&&integer(q.issued,0,max)&&
     integer(q.depth,0,max)&&amount(q.bid)&&amount(q.ask)&&list(q.tape,7,p=>Array.isArray(p)&&p.length===4&&
       integer(p[0],0,e.day)&&integer(p[1],1,1e12)&&integer(p[2],1,max)&&integer(p[3],0,1))&&validSeries(q,max,e.day,integer);
   return list(e.finance,96,f=>{
@@ -143,7 +126,7 @@ export function validFinance(e,{list,row,integer}){
     return typeof f.kind==="string"&&Object.hasOwn(names,f.kind)&&(f.kind==="HOARD")===(f.id===1)&&
       typeof f.news==="string"&&Object.hasOwn(news,f.news)&&integer(f.newsDay,0,e.day)&&typeof f.failed==="boolean"&&
       (f.news!=="EVENING"||!f.failed&&["WORKSHOP","FACTORY"].includes(f.kind)&&f.wages>=2&&f.fees>=2&&f.inputs>=1&&f.income>=4)&&
-      figures.every(k=>amount(f[k]))&&quote(f.common,10)&&quote(f.preferred,4)&&list(f.terms,12,t=>{
+      figures.every(k=>amount(f[k]))&&quote(f.common,10)&&quote(f.preferred,4)&&validWeek(f,e.day,integer)&&list(f.terms,12,t=>{
         if(!Array.isArray(t)||![7,8,9,10].includes(t.length))return false;
         const [kind,asset,size,price,fee,end,live,ask,paid,when]=t;
         if(t.length===8&&(!["LOAN","MORTGAGE"].includes(kind)||!live||!integer(size,1,1e6)||
@@ -212,7 +195,8 @@ function comparison(filings,markets,day){
        <span role="cell"><button type="button" data-open="${rank}">${nameOf(f)}${f.id===1?"":" №"+f.id} ↗</button>
         <small>${market} · ${f.failed?"Closed":label(f.kind)}</small></span>
        <span role="cell"><i>Net</i><b>${fmt(earn)}</b><small>${fmt(f.income)} revenue</small></span>
-       <span role="cell"><i>Market Cap</i>${cap==="—"?"—":fmt(cap)}</span>
+       <span role="cell"><i>Market Cap</i>${cap==="—"?"—":fmt(cap)}
+         <small>7d · ${weekly(f.common,day)?.change??"—"}</small></span>
        <span role="cell"><i>Dividends</i>${fmt(f.dividends)}</span>
        <span role="cell"><i>Cash / Debt</i>${fmt(f.cash)} / ${fmt(f.debt)}</span>
       </div>`;
@@ -331,7 +315,7 @@ function filterFilings(form,term){
   if(contracts)document.querySelector("#hint").textContent="Grouped by market, asset and expiry. Prices are per unit. Fees cover the whole deed. A filing may list a third party’s offer on its shares. Offered terms can expire unsigned.";
   if(compare){
     document.querySelector("#hint").textContent="Selected filings · "+earnings.toLocaleString("en-US")+" net · "+
-      dividends.toLocaleString("en-US")+" paid. Highest lifetime earnings first. Caps exclude stale or missing prices.";
+      dividends.toLocaleString("en-US")+" paid. Caps exclude stale prices. 7d uses common closes exactly a week apart plus cash dividends before fees.";
   }
   if(group==="Works"){
     document.querySelector("#hint").textContent="Latest town borrowing for food, repairs, roads and tools. Quantities show what arrived after losses.";
@@ -512,23 +496,6 @@ function depthTable(f){
   return `<div class="depth">${book(f.common,"Common Desks")}${book(f.preferred,"Preferred Desks")}</div>
     <small>Up to three levels per side. Secondary sellers pay the desk fee per share, rounded down. New issues are exempt.</small>`;
 }
-function sessions(q,kind,day){
-  const rows=q.daily||[],last=rows[0],first=rows.at(-1);
-  let body="";
-  if(rows.length>1||last&&!q.tape.length){
-    const high=Math.max(...rows.map(r=>r[1])),peak=Math.max(...rows.map(r=>r[2]));
-    const caption=`${kind} · Days ${first[0]}–${last[0]} · Close ${fmt(last[1])}${day-last[0]>2?" · stale":""}`;
-    const marks=rows.map(([d,p,n],i)=>{
-      const x=280-(i+1)*280/rows.length+140/rows.length,h=54*p/high,v=20*n/peak;
-      return `<g><title>Day ${d} · close ${p} · volume ${n}</title><path d="M${x} 58v-${h}" stroke="var(--gold)" stroke-width="4"/><circle cx="${x}" cy="${58-h}" r="3" fill="var(--gold)"/><path d="M${x} 86v-${v}" stroke="var(--sky)" stroke-width="7"/></g>`;
-    });
-    body=`<div class="sessions"><div><b>${caption}</b><svg viewBox="0 0 280 90" role="img" aria-label="${caption}. Price above volume."><path stroke="var(--rule)" d="M0 58H280 M0 86H280"/>${marks.join("")}</svg>
-      <small>● Close above · ▮ volume below · trading days only</small></div>
-      <div class="scrollDays" tabindex="0" aria-label="${kind} daily prices and volume">${schedule(kind+" History",["Close","Units","New"],rows.map(([d,p,n,a])=>["Day "+d,p,n,a]))}</div></div>`;
-  }
-  if(q.premiums)body+=`<div class="premiums">${schedule(kind+" Options",["Expiry","Strike","Units","Paid"],q.premiums.map(([d,end,put,k,n,fee])=>[(put?"Put":"Call")+" · d"+d,end,k,n,fee]))}<small>Premiums paid per contract at signing · charter writers only</small></div>`;
-  return body;
-}
 function board(f,filings){
   if(!f.parent&&f.kind!=="CORPORATION")return "";
   const links=filings.flatMap((p,i)=>p.market===f.market&&(p.id===f.parent||p.parent===f.id)?
@@ -558,7 +525,7 @@ function filing(f,day,market,rank,filings){
    ${activity(f)}
    ${accounts(f,profit,day)}
    ${f.plant?`<p><b>Operating Capacity</b> · ${fmt(f.plant[0])} lots per shift${f.plant[1]?`<br>Building fund · ${fmt(f.plant[1])} beads reserved until day ${f.plant[2]}<br>Needs a free worker and local materials. Unspent capital returns to the charter.`:""}</p>`:""}
-   ${sessions(q,"Common",day)}${sessions(f.preferred,"Preferred",day)}
+   ${sessions(q,"Common",day,fmt,schedule)}${sessions(f.preferred,"Preferred",day,fmt,schedule)}
    ${depthTable(f)}
    ${f.desk?`<p><b>Filing Desk №${f.id}</b> · 1 bead per charter · ${fmt(f.desk[0])} missed payments<br>
      ${fmt(f.desk[2])} available for operations · ${f.desk[1]}% held against longer debt. Today’s and tomorrow’s payments take priority.

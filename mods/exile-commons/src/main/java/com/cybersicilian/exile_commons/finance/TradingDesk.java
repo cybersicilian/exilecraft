@@ -9,8 +9,15 @@ public final class TradingDesk {
     private TradingDesk() {}
     public record Level(long price,long size,int venue,int divisor) {}
     public record Tick(long day,long price,long size) {}
+    public record Week(long start,long end,long cash) {
+        public String change() { return String.format(Locale.ROOT,"%+.1f%%",100.0*(end-start+cash)/start); }
+        public String details() {
+            return "Seven-day return "+change()+" · "+start+" → "+end+" plus "+cash+
+                " in cash dividends per share after the first day. Before fees. Uses closes on both dates. Your own fills can differ.";
+        }
+    }
     public record Stock(String asset,String name,Trade kind,long issued,long owned,long free,long paid,long earnings,
-                        boolean director,boolean closed,int scale,long work,List<Level> bids,List<Level> asks,List<Tick> tape) {}
+                        boolean director,boolean closed,int scale,long work,List<Level> bids,List<Level> asks,List<Tick> tape,Week week) {}
     public record Resting(int id,String asset,boolean bid,long units,long limit,long day,int venue) {}
     public record Claim(int id,String asset,String kind,long units,long strike,long premium,long end,
                         String issuer,boolean writer,boolean holder,boolean live,long ask,long collateral,long margin,long deadline,boolean directed,long counter,long counterFee,String evidence,long prepaid) {
@@ -124,7 +131,7 @@ public final class TradingDesk {
             stocks.add(new Stock(asset,name,f.kind,issued,owners.getOrDefault(who,0L),
                     b.get(who,asset),f.paid,f.earnings(),account==0 && b.manages(principal,f.id),f.failed,
                     f.scale,f.work==null?0:f.work.budget(),
-                    Venues.levels(b,asset,true),Venues.levels(b,asset,false),ticks));
+                    Venues.levels(b,asset,true),Venues.levels(b,asset,false),ticks,b.history.week(b,asset)));
         }
         var orders=b.orders.values().stream().filter(o->o.who().equals(who))
                 .map(o->new Resting(o.id(),o.asset(),o.bid(),o.units(),o.price(),o.day(),o.venue())).toList();

@@ -148,8 +148,20 @@ def filings(town, day, goods):
                     latest = r[0]
         return ("daily" not in q or not q["tape"] or q["daily"][0][:2]==q["tape"][0][:2])
 
+    def week(f):
+        total = 0
+        for q in (f['common'], f['preferred']):
+            if 'weekCash' not in q:
+                continue
+            closes = q.get('daily', [])
+            if (f['failed'] or not q['issued'] or not count(q['weekCash']) or not closes
+                    or closes[0][0] != day or not any(row[0] == day-7 for row in closes)):
+                return False
+            total += q['weekCash']
+        return total <= f['dividends']
+
     def quote(q, size):
-        if not isinstance(q, dict) or set(q)-{'desks','daily','premiums'} != {'bid', 'ask', 'issued', 'depth', 'tape'}:
+        if not isinstance(q, dict) or set(q)-{'desks','daily','premiums','weekCash'} != {'bid', 'ask', 'issued', 'depth', 'tape'}:
             return False
         tape = q['tape']
         return (count(q['issued'], size) and count(q['depth'], size) and count(q['bid']) and count(q['ask'])
@@ -348,7 +360,7 @@ def filings(town, day, goods):
                      or (f['kind']=='COOP' and f['charter'] in ('GUILD','ORDER')))
                 and (f["news"] != "EVENING" or (f["kind"] in ("FACTORY","WORKSHOP") and not f["failed"]
                      and f["wages"] >= 2 and f["fees"] >= 2 and f["inputs"] >= 1 and f["income"] >= 4))
-                and plant(f) and incidents(f) and project_notice(f) and advance(f) and desk(f) and probate(f) and basket(f) and quote(f['common'], 10) and quote(f['preferred'], 4)
+                and plant(f) and incidents(f) and project_notice(f) and advance(f) and desk(f) and probate(f) and basket(f) and quote(f['common'], 10) and quote(f['preferred'], 4) and week(f)
                 and ownership(f) and concession(f) and voyage(f) and activity(f)
                 and isinstance(f['terms'], list) and len(f['terms']) <= 12 and all(map(term, f['terms']))):
             seen.add(f['id'])
@@ -446,6 +458,7 @@ def add_economy(world, report, read, ids=None):
                 for field in ("common","preferred"):
                     q = dict(filing[field])
                     q.pop("premiums",None)
+                    q.pop("weekCash",None)
                     if "daily" in q:
                         q["daily"] = q["daily"][:1]
                     filing[field] = q

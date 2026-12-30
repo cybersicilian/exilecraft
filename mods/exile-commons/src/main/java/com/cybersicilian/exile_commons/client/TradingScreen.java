@@ -286,7 +286,7 @@ public final class TradingScreen extends Screen {
         line(1,81,w/2-2,"Last · "+price(s),RED_INK);
         line(w/2,81,w/2,"Yours "+s.owned()+" / "+s.issued()+" · free "+s.free(),INK);
         int third=w/3;
-        line(1,96,third,"Closes →",INK);
+        line(1,96,third,s.week()==null?"Closes →":"7d "+s.week().change(),INK);
         line(third,96,third,"Bid × Size #Desk",INK);
         line(third*2,96,third,"Ask × Size #Desk",INK);
         for(int i=0;i<3;i++) {
@@ -426,6 +426,10 @@ public final class TradingScreen extends Screen {
             state.claims().stream().filter(d->d.writer() || d.holder()).sorted(Comparator.comparingLong(Claim::margin).reversed())
                 .map(this::row).forEach(rows::add);
         } else if(category==5) {
+            var selectedStock=stock();
+            if(selectedStock.week()!=null) rows.add(new Row(selectedStock.asset()+" · market 7d "+selectedStock.week().change(),"Basis",()->{
+                returnTo=Sheet.MAIN; message=selectedStock.week().details(); sheet=Sheet.NOTE; reviewPage=0; rebuildWidgets();
+            }));
             for(var result:state.returns()) rows.add(new Row(result.row(),"Details",()->{
                 returnTo=Sheet.MAIN; message=result.details(); sheet=Sheet.NOTE; reviewPage=0; rebuildWidgets();
             }));
