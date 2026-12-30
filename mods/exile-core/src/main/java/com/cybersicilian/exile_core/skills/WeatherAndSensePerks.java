@@ -162,6 +162,7 @@ public final class WeatherAndSensePerks {
     /** Dark Eyes: in darkness the eyes open (night vision, no icon), and close a while after the light returns. */
     private static void darkEyes(ServerPlayer p, ServerLevel level) {
         if (level.getMaxLocalRawBrightness(p.blockPosition().above()) > DARK) return;
+        NightEdges.show(p, level);
         MobEffectInstance now = p.getEffect(MobEffects.NIGHT_VISION);
         if (now != null && (now.isInfiniteDuration() || now.getDuration() > DARK_EYES_FOR)) return;
         p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, DARK_EYES_FOR, 0, true, false, false));

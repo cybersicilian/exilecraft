@@ -5637,8 +5637,8 @@
   "how": "Alt + Use · Hum to calm it."
  },
  "vampire.taste": {
-  "needs": "a wounded animal",
-  "how": "Alt + Use · Taste its blood to learn its last meal and range."
+  "needs": "a wounded creature",
+  "how": "Alt + Use · Taste its blood to learn its last meal and recent whereabouts."
  },
  "vampire.clot": {
   "needs": "an empty hand",

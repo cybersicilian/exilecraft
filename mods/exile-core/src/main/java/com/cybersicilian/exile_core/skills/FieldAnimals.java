@@ -173,8 +173,10 @@ final class FieldAnimals {
                 c -> stock(c) && c.h.is(Items.SHEARS) && state(c.mob).contains("brand"), c -> brand(c));
         add("vampire.lull", "a frightened animal", "Hum to calm it.",
                 c -> stock(c), c -> calm(c));
-        add("vampire.taste", "a wounded animal", "Taste its blood to learn its last meal and range.",
-                c -> stock(c) && c.mob.getHealth()<c.mob.getMaxHealth(), c -> history(c,c.mob));
+        add("vampire.taste", "a wounded creature", "Taste its blood to learn its last meal and recent whereabouts.",
+                c -> c.mob != null && com.cybersicilian.exile_core.forms.Vampire.drinkable(c.mob)
+                        && c.mob.getHealth()<c.mob.getMaxHealth() && c.p.distanceToSqr(c.mob) <= 9,
+                c -> history(c,c.mob));
         add("werewolf.nose_down", "", "Sniff for recent tracks.",
                 c -> c.block, FieldAnimals::trail);
         add("werewolf.howl", "", "Howl for nearby wolves.",
@@ -206,7 +208,14 @@ final class FieldAnimals {
     }
     static boolean history(PerkAction c,Mob m) {
         var d=state(m);
-        return c.say((d.contains("meal")?d.getString("meal"):"—")+" · "+BlockPos.of(d.getLong("den")).toShortString());
+        String food = d.contains("meal") ? d.getString("meal") : "No recorded meal";
+        List<String> places = new ArrayList<>();
+        for (String key : List.of("den", "lastTrack", "track")) {
+            if (!d.contains(key)) continue;
+            String place = BlockPos.of(d.getLong(key)).toShortString();
+            if (!places.contains(place)) places.add(place);
+        }
+        return c.say(food + " · " + (places.isEmpty() ? "No recorded trail" : String.join(" → ", places)));
     }
     static boolean trail(PerkAction c) {
         for(Animal m:near(c.p,Animal.class,32)) {
@@ -313,13 +322,26 @@ final class FieldAnimals {
         if(!(e.getEntity().level() instanceof ServerLevel l) || e.getEntity().tickCount%20!=0) return;
         if(e.getEntity() instanceof ItemEntity i && i.getPersistentData().contains("exile_actions")) { attract(i); return; }
         if(!(e.getEntity() instanceof Mob m)) return;
+        if (m.getTarget() instanceof ServerPlayer target && VampireSight.unseen(m, target)) {
+            m.setTarget(null);
+            m.getNavigation().stop();
+        }
         if(m instanceof AbstractFish fish) FishingGround.graze(fish);
         if (m.getType().is(NicheActs.VERMIN)) PestTrails.track(l,m);
         if(m instanceof Animal || m.getType().is(NicheActs.VERMIN)) {
             var d=state(m);
             if(!d.contains("den")) d.putLong("den",m.blockPosition().asLong());
             if(m instanceof Animal a && m.tickCount%200==0) QuarrySigns.rest(l,a,d);
-            if(m.tickCount%200==0) { d.putLong("track",m.blockPosition().asLong()); d.putLong("passed",l.getGameTime()); }
+        }
+        if (m.tickCount % 200 == 0 && (m instanceof Animal || m.getType().is(NicheActs.VERMIN)
+                || com.cybersicilian.exile_core.forms.Vampire.drinkable(m)
+                && (m.getPersistentData().contains("exile_actions") || l.players().stream().anyMatch(
+                        p -> p.distanceToSqr(m) <= 32 * 32 && ExileSkills.has(p, "vampire.taste"))))) {
+            var data = state(m);
+            long here = m.blockPosition().asLong();
+            if (data.contains("track") && data.getLong("track") != here) data.putLong("lastTrack", data.getLong("track"));
+            data.putLong("track", here);
+            data.putLong("passed", l.getGameTime());
         }
         if(!m.getPersistentData().contains("exile_actions")) return;
         var d=state(m);

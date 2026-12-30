@@ -98,7 +98,7 @@ public final class FieldMedicine {
             return false;
         });
         add("vampire.clot", "an empty hand", "Close a bleeding wound.",
-                c -> c.h.isEmpty() && c.p.getHealth()<c.p.getMaxHealth(), c -> ExileBody.treatNeediest(c.p,Treatment.BANDAGE).isPresent());
+                c -> c.h.isEmpty() && WardBonds.bleeding(c.p), c -> WardBonds.staunch(c.p));
         com.cybersicilian.exile_core.character.CharacterVerbs.sight(p ->
                 has(p,"warding.triage") ? casualties(p) : List.of());
         add("warding.triage", "an empty hand", "Read nearby party injuries, worst first, and follow the bearing to the most urgent.",

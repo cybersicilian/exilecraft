@@ -14,6 +14,7 @@
     "superbwarfare.RelayTickMixin",
     "vampirism.FormPointsMixin",
     "vampirism.BloodCostMixin",
+    "vampirism.ShroudMixin",
     "vampirism.OldTasksMixin",
     "astikor.UsePlowCriterionMixin",
     "astikor.SeedDrillPlaceCriterionMixin",

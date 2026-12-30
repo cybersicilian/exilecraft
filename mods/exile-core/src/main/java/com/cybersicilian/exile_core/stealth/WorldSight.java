@@ -33,6 +33,8 @@ final class WorldSight implements Sight {
     @Override
     public double noticed(LivingEntity observer, LivingEntity target) {
         if (observer == target) return 1;
+        if (target instanceof net.minecraft.server.level.ServerPlayer p
+                && com.cybersicilian.exile_core.skills.VampireSight.unseen(observer, p)) return 0;
         if (observer.level() != target.level() || !target.isAlive()) return 0;
         if (target instanceof net.minecraft.world.entity.player.Player player
                 && com.cybersicilian.exile_core.skills.Disguises.recognizes(observer, player)

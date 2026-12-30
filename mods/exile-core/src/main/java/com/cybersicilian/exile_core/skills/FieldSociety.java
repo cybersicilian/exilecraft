@@ -299,13 +299,7 @@ public final class FieldSociety {
     static void target(LivingChangeTargetEvent e) {
         if(!(e.getNewAboutToBeSetTarget() instanceof ServerPlayer p) || !(e.getEntity() instanceof Mob m)) return;
         if(m instanceof Piglin && active(p,"truce") || has(p,"disguise.walk_the_walk") && Disguises.matches(p.getItemBySlot(EquipmentSlot.HEAD), m)
-                && p.getDeltaMovement().horizontalDistanceSqr()<.04 || has(p,"vampire.no_reflection") && window(p,m)) e.setNewAboutToBeSetTarget(null);
-    }
-    static boolean window(ServerPlayer p,Mob m) {
-        for(int i=1;i<16;i++) {
-            var b=BlockPos.containing(p.getEyePosition().lerp(m.getEyePosition(),i/16.0));
-            if(name(p.level().getBlockState(b)).contains("glass")) return true;
-        } return false;
+                && p.getDeltaMovement().horizontalDistanceSqr()<.04) e.setNewAboutToBeSetTarget(null);
     }
     static void breakPot(net.neoforged.neoforge.event.level.BlockEvent.BreakEvent e) {
         if(e.getPlayer() instanceof ServerPlayer p && has(p,"intimidation.break_something") && name(e.getState()).contains("pot"))

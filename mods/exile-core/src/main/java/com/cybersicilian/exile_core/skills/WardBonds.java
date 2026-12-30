@@ -121,14 +121,24 @@ public final class WardBonds {
     /** Tourniquet, from the empty-handed crouch-use relay ({@code StrikeVerbs}): every bleeding effect ends. */
     public static void tourniquet(ServerPlayer p) {
         if (!p.isAlive() || !ExileSkills.has(p, TOURNIQUET) || !NicheActs.real(p)) return;
-        List<MobEffectInstance> bleeding = new ArrayList<>();
-        for (MobEffectInstance fx : p.getActiveEffects()) {
-            if (fx.getEffect().unwrapKey().map(k -> k.location().getPath().endsWith("bleeding")).orElse(false)) bleeding.add(fx);
-        }
-        if (bleeding.isEmpty() && !WarriorPerks.bleeding(p)) return;
-        if (!NicheActs.rationed(p, "tourniquet", TOURNIQUET_EVERY)) return;
-        WarriorPerks.staunch(p);
-        for (MobEffectInstance fx : bleeding) p.removeEffect(fx.getEffect());
+        if (!bleeding(p) || !NicheActs.rationed(p, "tourniquet", TOURNIQUET_EVERY)) return;
+        staunch(p);
         p.level().playSound(null, p.blockPosition(), SoundEvents.ARMOR_EQUIP_LEATHER.value(), SoundSource.PLAYERS, 1F, 0.8F);
+    }
+
+    private static boolean bleed(MobEffectInstance fx) {
+        return fx.getEffect().unwrapKey().map(k -> k.location().getPath().endsWith("bleeding")).orElse(false);
+    }
+
+    static boolean bleeding(ServerPlayer p) {
+        return WarriorPerks.bleeding(p) || p.getActiveEffects().stream().anyMatch(WardBonds::bleed);
+    }
+
+    static boolean staunch(ServerPlayer p) {
+        boolean stopped = WarriorPerks.bleeding(p);
+        WarriorPerks.staunch(p);
+        for (MobEffectInstance fx : List.copyOf(p.getActiveEffects()))
+            if (bleed(fx)) stopped |= p.removeEffect(fx.getEffect());
+        return stopped;
     }
 }

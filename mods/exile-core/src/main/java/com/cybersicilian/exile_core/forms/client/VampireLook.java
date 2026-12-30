@@ -5,6 +5,10 @@ import com.cybersicilian.exile.rules.look.Layers;
 import com.cybersicilian.exile.rules.look.LookKit;
 import com.cybersicilian.exile_core.character.client.SleeperSkins;
 import com.cybersicilian.exile_core.forms.BeastSync;
+import com.cybersicilian.exile_core.skills.VampireSight;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
+import net.neoforged.neoforge.client.event.RenderPlayerEvent;
+import net.neoforged.neoforge.common.NeoForge;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -36,7 +40,22 @@ public final class VampireLook implements SleeperSkins.Restyle {
 
     private VampireLook() {}
 
-    public static void init() { SleeperSkins.restyle(new VampireLook()); }
+    public static void init() {
+        SleeperSkins.restyle(new VampireLook());
+        NeoForge.EVENT_BUS.addListener(VampireLook::conceal);
+        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> BeastSync.forget());
+    }
+
+    private static void conceal(RenderPlayerEvent.Pre e) {
+        var p = e.getEntity();
+        int flags = BeastSync.sight(p.getId());
+        var view = net.minecraft.client.Minecraft.getInstance();
+        if (flags != 0 && view.player != null && view.player != p && !view.player.isSpectator()
+                && ((flags & VampireSight.HIDDEN) != 0 || (flags & VampireSight.MIRRORLESS) != 0
+                    && VampireSight.reflective(p.level(), view.gameRenderer.getMainCamera().getPosition(), p.getEyePosition()))) {
+            e.setCanceled(true);
+        }
+    }
 
     @Override
     public Appearance look(AbstractClientPlayer player, LookKit kit, Appearance look) {

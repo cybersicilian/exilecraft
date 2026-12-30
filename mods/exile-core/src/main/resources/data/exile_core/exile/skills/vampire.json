@@ -107,8 +107,8 @@
           "name": "Taste",
           "text": "a drop of blood tells you what a creature last ate and where it has been",
           "level": 5,
-          "needs": "a wounded animal",
-          "how": "Alt + Use · Taste its blood to learn its last meal and range."
+          "needs": "a wounded creature",
+          "how": "Alt + Use · Taste its blood to learn its last meal and recent whereabouts."
         },
         {
           "id": "clot",
