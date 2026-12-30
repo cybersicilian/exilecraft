@@ -121,6 +121,13 @@ public final class ShopLots {
         return Math.max(1, value(cost(com.cybersicilian.exile.rules.folk.Haggle.price(copper, percent), true)));
     }
 
+    /** The best executable ask on this shelf, preserving both the resale boundary and the import floor. */
+    public static Lot bestAsk(Lot lot) {
+        if (lot.side() != Side.SELLS) return lot;
+        long price = value(cost(Math.max(1, lot.limit())));
+        return price < lot.copper() ? new Lot(lot.side(), lot.commodity(), lot.units(), price, lot.uses(), lot.limit()) : lot;
+    }
+
     /** A lot sold at a haggled price: the same goods, {@code percent} off. */
     public static Lot off(Lot lot, int percent) {
         long price = Math.max(value(cost(lot.limit())), off(lot.copper(), percent));

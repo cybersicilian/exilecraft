@@ -95,8 +95,7 @@ public final class FieldSociety {
                 c -> speaker(c), FieldNews::tip);
         add("burglary.case_the_joint", "a house door", "Watch the doorway for occupancy.",
                 c -> c.block && c.s.getBlock() instanceof DoorBlock, FieldVisits::watch);
-        add("caravaneering.road_news", "a travelling merchant", "Ask for road conditions.",
-                c -> speaker(c), c -> talk(c,"road"));
+        CaravanPerks.init();
         add("carousing.run_a_tab", "a tavern and a bartender", "Take a drink on credit. Settle at nightfall.",
                 c -> speaker(c) && tavern(c), c -> borrow(c,true));
         add("criminal.hood_up", "a hood or helmet", "Toggle your hood.",

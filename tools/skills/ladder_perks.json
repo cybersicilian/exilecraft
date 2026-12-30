@@ -890,7 +890,7 @@
   "caravaneering": {
     "wagon_road": [
       {"id": "hitch_on", "name": "Hitch On", "text": "tie a pack animal to a caravan's tail and it follows the caravan"},
-      {"id": "road_news", "name": "Road News", "text": "ask a caravan master what the road behind them was like"},
+      {"id": "road_news", "name": "Road News", "text": "check a merchant’s route, border toll and safety at both ends"},
       "load_check", "spare_wheel", "fair_share", "ambush_sense", "partner"
     ]
   },

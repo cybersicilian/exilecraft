@@ -552,24 +552,24 @@
   "how": "Crouch-use a shovel on a bed or bedroll. Stay within three blocks for up to a day. Water still soaks you."
  },
  "caravaneering.ambush_sense": {
-  "needs": "",
-  "how": "Works by itself: a minute before you reach a raider camp on the road, you know it lies ahead."
+  "needs": "a moving caravan",
+  "how": "Travel beside a merchant to hear about raider camps within 24 blocks of the route up to 128 blocks ahead."
  },
  "caravaneering.fair_share": {
-  "needs": "",
-  "how": "Works by itself: the town a caravan of yours reaches sells to you at the caravan's prices."
+  "needs": "a completed escort with goods sold to a town",
+  "how": "Walk with a merchant for at least a minute. For a day after the latest delivery, buy those goods at the destination’s lowest permitted price."
  },
  "caravaneering.load_check": {
-  "needs": "a caravan",
-  "how": "Look at a caravan to see what it carries and which town wants it."
+  "needs": "a merchant on the road",
+  "how": "Alt + Use · Read the remaining cargo and shortages at the next stop."
  },
  "caravaneering.partner": {
-  "needs": "",
-  "how": "Escort a caravan three times and it takes you on, with a share of its trade each season."
+  "needs": "a named travelling merchant",
+  "how": "Escort the same named merchant on three trips for at least a minute each. Online partners split ten percent of a sale after tolls, once a season."
  },
  "caravaneering.spare_wheel": {
-  "needs": "a broken-down cart",
-  "how": "Reach a broken-down cart on the road and it rolls again."
+  "needs": "a lead and a merchant on the road",
+  "how": "Alt + Use · Hold a lead to guide a detour for up to fifteen seconds. Put it away to resume the route."
  },
  "carousing.belch": {
   "needs": "",
@@ -5769,8 +5769,8 @@
   "how": "Alt + Use · Hitch a llama to a nearby caravan."
  },
  "caravaneering.road_news": {
-  "needs": "a travelling merchant",
-  "how": "Alt + Use · Ask for road conditions."
+  "needs": "a merchant on the road",
+  "how": "Alt + Use · Check the route, border, toll and safety at both ends."
  },
  "coaching.blow_the_whistle": {
   "needs": "whistle or horn",

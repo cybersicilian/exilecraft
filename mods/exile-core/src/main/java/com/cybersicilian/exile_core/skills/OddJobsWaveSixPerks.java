@@ -23,7 +23,6 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.monster.Enemy;
-import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.npc.AbstractVillager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -111,10 +110,7 @@ public final class OddJobsWaveSixPerks {
             HOUSE_STYLE_KEY = "exile_ferment_house_style",
             CAKE_FILE_KEY = "exile_cake_file";
 
-    private static final String CALLED_OUT_TAG = "exile_coached_target",
-            ESCORT_COUNT_KEY = "exile_caravan_escorts",
-            PARTNER_SEASON_KEY = "exile_caravan_partner_season",
-            CAMP_UNTRACKABLE_UNTIL = "exile_bushcraft_untrackable";
+    private static final String CALLED_OUT_TAG = "exile_coached_target";
 
     private static final Map<ServerPlayer, ScoutWatch> SCOUTING = new WeakHashMap<>();
 
@@ -288,42 +284,6 @@ public final class OddJobsWaveSixPerks {
             return;
         }
 
-        // Caravaneering: Load Check, Spare Wheel, Fair Share, Partner on traders / pack animals / carts
-        String ePath = BuiltInRegistries.ENTITY_TYPE.getKey(target.getType()).getPath();
-        boolean caravanEntity = target instanceof AbstractVillager || ePath.contains("llama") || ePath.contains("donkey")
-                || ePath.contains("mule") || ePath.contains("cart") || ePath.contains("wagon");
-        if (p.isSecondaryUseActive() && caravanEntity) {
-            if (ExileSkills.has(p, LOAD_CHECK)) {
-                if (target instanceof LivingEntity le) le.addEffect(new MobEffectInstance(MobEffects.GLOWING, 120, 0));
-                Cue.done(level, target.blockPosition());
-                ExileXp.awardFirst(p, Skill.named("caravaneering"), 4.0, "load_check");
-            }
-            if (ExileSkills.has(p, SPARE_WHEEL) && target instanceof LivingEntity le) {
-                le.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
-                le.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 400, 0));
-                le.heal(4.0f);
-                Cue.done(level, target.blockPosition());
-                ExileXp.awardFirst(p, Skill.named("caravaneering"), 4.0, "spare_wheel");
-            }
-            if (ExileSkills.has(p, FAIR_SHARE)) {
-                p.addEffect(new MobEffectInstance(MobEffects.HERO_OF_THE_VILLAGE, 600, 0));
-                ExileXp.awardFirst(p, Skill.named("caravaneering"), 5.0, "fair_share");
-            }
-            if (ExileSkills.has(p, PARTNER)) {
-                int escorts = p.getPersistentData().getInt(ESCORT_COUNT_KEY) + 1;
-                p.getPersistentData().putInt(ESCORT_COUNT_KEY, escorts);
-                long season = level.getDayTime() / (24000L * 28L);
-                if (escorts >= 3 && p.getPersistentData().getLong(PARTNER_SEASON_KEY) != season) {
-                    p.getPersistentData().putLong(PARTNER_SEASON_KEY, season);
-                    ItemStack share = new ItemStack(Items.GOLD_NUGGET, 4);
-                    if (!p.getInventory().add(share)) p.drop(share, false);
-                    Cue.done(level, target.blockPosition());
-                    ExileXp.awardFirst(p, Skill.named("caravaneering"), 8.0, "partner:" + season);
-                }
-            }
-            return;
-        }
-
         // Doing Time: Cellmate & Connections on nearby villagers/prisoners
         if (p.isSecondaryUseActive() && target instanceof AbstractVillager v) {
             // Connections: the real behaviour lives with the law now (#1501).
@@ -432,13 +392,6 @@ public final class OddJobsWaveSixPerks {
         if (p.tickCount % 20 != 0) return;
 
         if (ExileSkills.has(p, OLD_HAUNT)) CampSkills.haunt(p);
-
-        // Caravaneering: Ambush Sense — highlights nearby raiders/hostiles ahead on the road
-        if (ExileSkills.has(p, AMBUSH_SENSE)) {
-            for (Monster m : level.getEntitiesOfClass(Monster.class, p.getBoundingBox().inflate(32.0), LivingEntity::isAlive)) {
-                m.addEffect(new MobEffectInstance(MobEffects.GLOWING, 40, 0, false, false));
-            }
-        }
 
         // Coaching: Scouting Report & Read the Play — watching a foe for 3 seconds marks it for everyone
         if (ExileSkills.has(p, SCOUTING_REPORT) || ExileSkills.has(p, READ_THE_PLAY)) {

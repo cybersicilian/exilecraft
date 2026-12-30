@@ -308,6 +308,7 @@ public final class RoadsManager {
                 double pace = 0;
                 for (Player p : level.players()) {
                     if (p.isSpectator() || p.distanceToSqr(w) > COMPANY_RANGE * COMPANY_RANGE) continue;
+                    if (p instanceof ServerPlayer escort) CaravanWork.lookout(escort, w, t);
                     t.walkedWith(Characters.id(p), CHECK_SECONDS);
                     pace = Math.max(pace, ExileSkills.bonus(p, "caravaneering.caravan_speed_travel"));
                 }
@@ -412,13 +413,18 @@ public final class RoadsManager {
                 if (to.isEmpty()) return Optional.empty();
                 Settlement s = to.get().settlement;
                 List<String> sold = new ArrayList<>();
+                List<String> delivered = new ArrayList<>();
                 for (Map.Entry<String, Integer> e : t.cargo.entrySet()) {
                     DailyTick.goods.get(e.getKey()).ifPresent(c -> {
                         int n = s.market.sellToTown(c, e.getValue(), s.target(c), 1.0).units();
-                        if (n > 0) sold.add(n + " " + c.id());
+                        if (n > 0) {
+                            sold.add(n + " " + c.id());
+                            delivered.add(c.id());
+                        }
                     });
                 }
                 if (!escorts.isEmpty()) {
+                    CaravanWork.delivery(server, t, escorts, delivered);
                     // Brought in safe: both towns remember who walked the road with it.
                     for (UUID p : escorts) {
                         feel(s, p, Relationship.Event.DEFENDED_TOWN);

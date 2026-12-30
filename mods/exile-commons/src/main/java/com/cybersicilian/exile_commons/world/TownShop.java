@@ -262,6 +262,18 @@ public final class TownShop {
         for (int i = 0; i < stall.offers().size(); i++) {
             MerchantOffer offer = stall.offers().get(i);
             ShopLots.Lot lot = stall.lots().get(offer);
+            if (lot != null && lot.side() == ShopLots.Side.SELLS && customer instanceof ServerPlayer buyer
+                    && com.cybersicilian.exile_core.skills.CaravanPerks.discounted(buyer, s.id, lot.commodity())) {
+                var priced = ShopLots.bestAsk(lot);
+                if (priced.copper() < lot.copper()) {
+                    var replacement = repriced(offer, priced.copper());
+                    stall.offers().set(i, replacement);
+                    stall.lots().remove(offer);
+                    stall.lots().put(replacement, priced);
+                    offer = replacement;
+                    lot = priced;
+                }
+            }
             if (lot == null || lot.uses() <= 1) continue;
             Commodity c = DailyTick.goods.require(lot.commodity());
             int uses = TradePrices.uses(s.market, c, s.target(c), lot);

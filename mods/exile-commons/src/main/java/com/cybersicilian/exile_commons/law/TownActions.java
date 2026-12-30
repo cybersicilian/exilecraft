@@ -111,7 +111,6 @@ final class TownActions implements FieldSociety.Town {
                 }
                 yield prediction;
             }
-            case "road" -> s.name+" · "+s.guards+" guards · "+Math.round(s.safety)+"% safe";
             default -> s.name+" · "+s.people.size()+" residents · "+s.freeBeds+" free beds · "+s.guards+" guards";
         };
     }

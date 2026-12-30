@@ -42,6 +42,7 @@ public final class RoadsInit {
         });
         IEventBus game = NeoForge.EVENT_BUS;
         game.addListener((AddReloadListenerEvent e) -> e.addListener(RoadGoods.INSTANCE));
+        com.cybersicilian.exile_core.skills.CaravanPerks.register(new CaravanWork());
         game.addListener(RoadsManager::onServerTick);
         game.addListener(RoadsManager::onJoin);
         game.addListener(MerchantCircuits::onJoin);
