@@ -9,6 +9,7 @@ const affiliations={FAMILY:"Family Bank",GUILD:"Craft Mutual",ORDER:"Order of th
 const nameOf=f=>f.charter?affiliations[f.charter]:names[f.kind];
 const news={
   WRIT:"Expedition accounts filed",LAPSED:"The officer missed the deadline. The fee survived.",
+  EVENING:"Evening workshop hired. Two workers paid. The town sent the room its own payslip.",
   CHARTER:"Charter filed",WAGES:"Crew paid",RETURN:"Goods recovered. The crew requests a larger share.",
   EATEN:"Crew missing. The expedition is now a matter for the executors.",
   SALVAGE:"The guild recognised its pick marks. A fifth of salvage was returned.",
@@ -111,6 +112,7 @@ export function validFinance(e,{list,row,integer}){
     })))return false;
     return typeof f.kind==="string"&&Object.hasOwn(names,f.kind)&&(f.kind==="HOARD")===(f.id===1)&&
       typeof f.news==="string"&&Object.hasOwn(news,f.news)&&integer(f.newsDay,0,e.day)&&typeof f.failed==="boolean"&&
+      (f.news!=="EVENING"||!f.failed&&["WORKSHOP","FACTORY"].includes(f.kind)&&f.wages>=2&&f.fees>=2&&f.inputs>=1&&f.income>=4)&&
       figures.every(k=>amount(f[k]))&&quote(f.common,10)&&quote(f.preferred,4)&&list(f.terms,12,t=>{
         if(!Array.isArray(t)||![7,8,9,10].includes(t.length))return false;
         const [kind,asset,size,price,fee,end,live,ask,paid,when]=t;
@@ -183,7 +185,6 @@ function comparison(filings,markets,day){
     }).join("")}
   </div>`;
 }
-
 function accounts(f,profit,day){
   const classes=f.kind==="HOARD"?[f.common]:[f.common,f.preferred],cap=valuation(f,day);
   const holders=[["Outstanding",...classes.map(q=>q.issued)]];
@@ -253,7 +254,6 @@ export function filingFilters(){
     <option value="Funds">Funds and Indices</option><option value="Banks">Financial Institutions</option>
     <option value="Works">Public Works</option><option value="Claims">Risks and Claims</option><option value="News">Latest Notices</option></select>`;
 }
-
 function filterFilings(form,term){
   const group=form.elements.book.value,market=form.elements.market.value;
   const contracts=["All","Credit","Commodities","Options","Other"].includes(group);
@@ -381,7 +381,6 @@ function claimsTable(filings,markets){
       </div>`;
     }).join("")}</div>`;
 }
-
 function worksTable(filings,markets){
   const rows=filings.filter(f=>f.project).sort((a,b)=>b.project.day-a.project.day);
   return `<div id="worksList" role="table" aria-label="Public Works" hidden>

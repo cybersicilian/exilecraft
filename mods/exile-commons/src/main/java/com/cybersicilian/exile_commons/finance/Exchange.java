@@ -15,7 +15,7 @@ public final class Exchange {
     static final String CASH = "beads", HOARD = "f1", TOWN = "treasury";
     static final Gson JSON = new Gson();
     public enum Trade { HOARD, VENTURE, SHOP, WORKSHOP, FACTORY, TRADER, BANK, COOP, BROKER, INSURER, FUND, INDEX, EXCHANGE, CORPORATION }
-    enum News { CHARTER, WAGES, RETURN, EATEN, SALVAGE, DISPUTE, RUN, DEFAULT, LIQUIDATED, DIVIDEND, ELECTION, EXPANSION, MERGER, RECOVERY, AUDIT, MARGIN, WRIT, LAPSED }
+    enum News { CHARTER, WAGES, RETURN, EATEN, SALVAGE, DISPUTE, RUN, DEFAULT, LIQUIDATED, DIVIDEND, ELECTION, EXPANSION, EVENING, MERGER, RECOVERY, AUDIT, MARGIN, WRIT, LAPSED }
     static final class Firm {
         int id, scale = 1, missed;
         Trade kind;
@@ -24,6 +24,7 @@ public final class Exchange {
         long proceeds, income, wages, inputs, fees, commissions, postage, paid, reserve = 2, lastLoss = -1, lastRun = -1;
         Underwriting.Evidence evidence;
         Improvements.Order work;
+        RoomHire.Mandate hire;
         boolean failed, retain;
         List<BranchRecord.Entry> events=new ArrayList<>();
         News news = News.CHARTER;
@@ -479,6 +480,8 @@ public final class Exchange {
             case "dispatch" -> Intelligence.TERMS;
             case "receiver" -> "Purchase loose goods from a closed charter. Payment is final. Depositors rank ahead of bonds.";
             case "rumour" -> "Two beads to print. Misstating the ore fixing risks another six at audit.";
+            case "evening" -> "One extra shift within seven days, up to "+a[1]+" beads total. Hire a free worker, rent a workshop for one and buy one input. Needs a staffed day shift and a profitable local bid. No charge until filled.";
+            case "unhire" -> "Withdraw the pending evening request. No charge.";
             case "expand" -> Improvements.terms(firm((int)number(a[1])));
             case "halt" -> "Cancel before construction. Return the entire building fund to the charter.";
             case "merge" -> "The subsidiary closes permanently. Its assets pass to the parent.";
@@ -543,11 +546,16 @@ public final class Exchange {
                 actor=f.key();
                 a=Arrays.copyOfRange(a,2,a.length);
                 op=a[0];
-                require(Set.of("buy","sell","offer","forward","invite","take","exercise","cancel","close","assign","margin","return","cover","short","list","unlist","purchase","sponsor","counter","agree","retract","decline","refuse","repay","instalment","redeem","claim","branch","recall","dispatch","receiver").contains(op),"Outside the charter");
+                require(Set.of("buy","sell","offer","forward","invite","take","exercise","cancel","close","assign","margin","return","cover","short","list","unlist","purchase","sponsor","counter","agree","retract","decline","refuse","repay","instalment","redeem","claim","evening","unhire","branch","recall","dispatch","receiver").contains(op),"Outside the charter");
             }
             if(!Set.of("found","buy","sell","offer","forward","invite","exercise","margin","list","assign","merge","elect","counter","instalment","receiver").contains(op))
                 require(a.length==2,"Unexpected terms. Read /finance help");
             switch(op) {
+                case "evening","unhire" -> {
+                    require(actor.startsWith("f"),"Use the managed workshop or factory");
+                    if(op.equals("unhire")) require(a[1].equals("now"),"Choose Cancel Evening Hire");
+                    RoomHire.mandate(this,firm(Integer.parseInt(actor.substring(1))),op.equals("evening")?number(a[1]):0);
+                }
                 case "found" -> { require(a.length==3 || a.length==4,"found type price [registrar]");
                     found(actor,Trade.valueOf(a[1].toUpperCase(Locale.ROOT)),number(a[2]),a.length==4?(int)number(a[3]):1); }
                 case "buy","sell" -> {

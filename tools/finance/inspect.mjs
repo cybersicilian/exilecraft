@@ -14,6 +14,19 @@ try {
     p.setDefaultTimeout(60000);
     await p.goto(site+'/economy',{waitUntil:"domcontentloaded"});
     await p.locator('#capital').click();
+    if(process.env.HIRE){
+      const issuer=p.locator("#filings details").filter({hasText:"The Night Shift"});
+      if(!await issuer.evaluate(el=>el.open))await issuer.locator("summary").click();
+      assert.match(await issuer.innerText(),/Two workers paid/);
+      const operations=issuer.getByRole("table",{name:"Operations"});
+      assert.match(await operations.innerText(),/Net earnings\s+10/);
+      assert(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
+      await operations.scrollIntoViewIfNeeded();
+      if(out&&width!==320)await p.screenshot({path:out+'/evening-'+width+'.png',fullPage:true});
+      assert.deepEqual(errors,[]);
+      await p.close();
+      continue;
+    }
     if(process.env.SQUEEZE){
       const reports=p.getByRole("table",{name:"Recent Settlements",includeHidden:true});
       const issuer=p.locator("#filings details").filter({has:reports.filter({hasText:"Default"})});

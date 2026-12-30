@@ -146,6 +146,10 @@ public final class Products {
                 out.add(form("Branch Lending","One observed public debt issue. Tied to an open trading link.","branch",amount("Maximum",5)));
                 out.add(form("Recall Mandate","Cancel unused lending authority.","recall now"));
             }
+            if(s.stocks().stream().anyMatch(i->i.asset().equals("c"+s.account()) && RoomHire.eligible(i.kind()))) {
+                out.add(form("Hire Evening Crew","One profitable extra shift. Limit includes material, rent and wages. Seven days.","evening",amount("Cost Limit",10)));
+                out.add(form("Cancel Evening Hire","Withdraw a pending request at no charge.","unhire now"));
+            }
             out.add(form("Sponsor Counter","Pay six now for a seven-day commission.","sponsor",select("Counter",s.counters())));
         }
         for(String v:List.of("stock","deliver")) out.add(goods(s,v,""));

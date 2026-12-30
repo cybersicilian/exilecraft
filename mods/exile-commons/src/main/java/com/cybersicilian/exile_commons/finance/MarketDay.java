@@ -25,6 +25,7 @@ public final class MarketDay {
             shortfalls.merge(commodity,sent-received,Double::sum);
     }
     public long treasury;
+    public int workshops;
     public boolean local;
     private final Exchange b;
     public final LocalLots lots;
@@ -105,6 +106,7 @@ public final class MarketDay {
         var candidates=new ArrayList<>(people.stream().filter(p->p.fed&&!onDuty.contains(p.id)).toList());
         boolean construction=local && !c.shut && !shortage;
         for(Firm firm:b.firms.values()) {
+            RoomHire.expire(b,firm);
             Improvements.prepare(b,firm,construction);
             if(construction) Improvements.build(b,firm,candidates,lots);
         }
@@ -133,6 +135,7 @@ public final class MarketDay {
                 operate(f,worker,c,hazards);
                 if(f.lastRun==b.day) candidates.remove(worker);
             }
+            if(!shortage) RoomHire.close(b,this,employers,candidates);
         }
         if(local && !c.shut) b.estates.liquidateGoods(b,needed,lots);
         settle(b);

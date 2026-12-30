@@ -37,7 +37,9 @@ public final class RoomVerbs {
     private RoomVerbs() {}
 
     /** One verb open in a town: the room kind that opens it, how many of them count (at most {@link #MOST_ROOMS}). */
-    public record Open(RoomType room, int rooms, RoomCatalog.Unlock unlock) {}
+    public record Open(RoomType room, int rooms, RoomCatalog.Unlock unlock, int offset, int allocated) {
+        public Open(RoomType room, int rooms, RoomCatalog.Unlock unlock) { this(room,rooms,unlock,0,0); }
+    }
 
     /** Every verb open in the town today, in room order. */
     public static List<Open> open(Settlement s) {
@@ -201,13 +203,21 @@ public final class RoomVerbs {
         if (amount <= 0) return;
         // A room can add a second task for the same people. Count a crew once for that output.
         if (forecast != null) forecast.hands.merge(u.good(), forecast.allocated.getOrDefault(u.good(), workers), Math::max);
+        // A completed room task occupies real people even without a seat in
+        // their normal workplace. Forecasts must never consume a shift.
+        if (forecast == null) crew(s,u.trade()).skip(o.offset()).limit(o.allocated()>0?o.allocated():workers)
+                .forEach(p -> s.recordWork(p.id));
         stock.addStock(u.good(), amount);
         made.merge(u.good(), amount, Double::sum);
     }
 
     /** Workers available for a room's make verb, including those without a normal workplace seat. */
     public static long makeWorkers(Settlement s, String trade) {
+        return crew(s,trade).count();
+    }
+
+    private static java.util.stream.Stream<Townsperson> crew(Settlement s,String trade) {
         return s.people.stream().filter(p -> trade.equals(p.profession) && !p.isChild(s.day)
-                && !p.employed() && !Absences.away(s, p)).count();
+                && !p.employed() && !Absences.away(s, p));
     }
 }

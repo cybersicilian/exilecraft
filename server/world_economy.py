@@ -85,7 +85,7 @@ def routes(raw, ids, markets):
 
 
 CHARTERS = set('HOARD VENTURE SHOP WORKSHOP FACTORY TRADER BANK COOP BROKER INSURER FUND INDEX EXCHANGE CORPORATION'.split())
-NOTICES = set('CHARTER WAGES RETURN EATEN SALVAGE DISPUTE RUN DEFAULT LIQUIDATED DIVIDEND ELECTION EXPANSION MERGER RECOVERY AUDIT MARGIN WRIT LAPSED'.split())
+NOTICES = set('CHARTER WAGES RETURN EATEN SALVAGE DISPUTE RUN DEFAULT LIQUIDATED DIVIDEND ELECTION EXPANSION EVENING MERGER RECOVERY AUDIT MARGIN WRIT LAPSED'.split())
 DEEDS = set('CALL PUT FORWARD FUTURE BOND SOVEREIGN CONVERTIBLE MORTGAGE LOAN SHORT POLICY SWAP CREDIT SAVINGS CALAMITY WRIT'.split())
 COUNTERS = set('fishmonger chandler smelter gem_dealer sawyer mason corn_factor greengrocer draper tanner collier victualler ironmonger glazier joiner stationer apothecary armourer importer'.split())
 FIGURES = 'cash reserve income wages inputs fees debt dividends'.split()
@@ -305,6 +305,8 @@ def filings(town, day, goods):
                 and ('proceeds' not in f or (f['failed'] and f['id']!=1 and price(f['proceeds']) and f['proceeds']<=f['income']))
                 and ('charter' not in f or (f['kind']=='BANK' and f['charter']=='FAMILY')
                      or (f['kind']=='COOP' and f['charter'] in ('GUILD','ORDER')))
+                and (f["news"] != "EVENING" or (f["kind"] in ("FACTORY","WORKSHOP") and not f["failed"]
+                     and f["wages"] >= 2 and f["fees"] >= 2 and f["inputs"] >= 1 and f["income"] >= 4))
                 and plant(f) and incidents(f) and project_notice(f) and desk(f) and basket(f) and quote(f['common'], 10) and quote(f['preferred'], 4)
                 and ownership(f) and concession(f) and voyage(f) and activity(f)
                 and isinstance(f['terms'], list) and len(f['terms']) <= 12 and all(map(term, f['terms']))):

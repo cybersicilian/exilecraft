@@ -135,6 +135,16 @@ class MarketTest(unittest.TestCase):
             self.town["filings"]=[f|dict(plant=bad)]
             self.assertNotIn("finance",project(self.raw,self.report,{}))
 
+    def test_evening_shift(self):
+        q=dict(issued=0,bid=0,ask=0,depth=0,tape=[])
+        f=dict(id=2,kind="FACTORY",cash=50,reserve=2,income=26,wages=4,inputs=10,fees=2,debt=0,
+               dividends=0,newsDay=2,news="EVENING",failed=False,common=q,preferred=q,terms=[])
+        self.town["filings"]=[f]
+        self.assertEqual(project(self.raw,self.report,{})["finance"][0]["news"],"EVENING")
+        for bad in [dict(kind="SHOP"),dict(wages=1),dict(inputs=0),dict(fees=1),dict(income=2),dict(worker="private")]:
+            self.town["filings"]=[f|bad]
+            self.assertNotIn("finance",project(self.raw,self.report,{}))
+
     def test_transfer_receipts(self):
         q=dict(issued=0,bid=0,ask=0,depth=0,tape=[])
         f=dict(id=1,kind="HOARD",cash=4,reserve=2,income=3,wages=0,inputs=0,fees=0,debt=0,

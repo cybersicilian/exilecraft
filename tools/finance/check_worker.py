@@ -13,7 +13,7 @@ from test_delivery import worker
 from world_economy import project
 
 
-def check(path, filings, contracts, works, inspect=False, credit=None, circles=(), assay=None, cascade=None, squeeze=None):
+def check(path, filings, contracts, works, inspect=False, credit=None, circles=(), assay=None, cascade=None, squeeze=None, hire=None):
     world = secrets.token_urlsafe(48)
     report = dict(day=2, date=0, minute=800, distance=1250, online=[1,8], saved=1, weather='Clear', totals=[1,1,1],
                   sites=[dict(name='Salt Bay', kind='Village', day=1)], events=[], items=[],
@@ -187,6 +187,21 @@ def check(path, filings, contracts, works, inspect=False, credit=None, circles=(
             print("PASS actual receiver proceeds, estate debt, buyer privacy and excessive revenue rejection",flush=True)
             if inspect:
                 subprocess.run(["node",inspect,site],check=True,env=dict(os.environ,CASCADE="1"))
+        if hire:
+            report["day"]=2
+            register=dict(town,filings=hire)
+            e=project(dict(day=2,towns=[register,dict(register,x=32,id="hidden")]),report,{})
+            entries=e["finance"]
+            assert len(entries)==len(hire)==2 and put(entries)==204
+            assert not any(k in json.dumps(e) for k in ("n-alt","n-owner","n-smith","hidden"))
+            shift=entries[1]
+            assert shift["news"]=="EVENING" and shift["wages"]==4 and shift["inputs"]==10 and shift["fees"]==2
+            for bad in (dict(crew="private"),dict(kind="TRADER"),dict(wages=1),dict(fees=0),dict(income=3)):
+                assert put([shift | bad])==400
+            assert "Evening workshop hired" in session.get(site+'/economy?view=finance').text
+            print("PASS hired shift from two workers, actual costs, hidden town and forged labour rejection",flush=True)
+            if inspect:
+                subprocess.run(['node',inspect,site],check=True,env=dict(os.environ,HIRE='1'))
         if squeeze:
             report["day"]=5
             register=dict(town,filings=squeeze)
@@ -237,4 +252,5 @@ if __name__ == '__main__':
               [json.loads(line[7:]) for line in lines if line.startswith("CIRCLE ")],
               next((json.loads(line[6:]) for line in lines if line.startswith("ASSAY ")), None),
               next((json.loads(line[8:]) for line in lines if line.startswith("CASCADE ")), None),
-              next((json.loads(line[8:]) for line in lines if line.startswith("SQUEEZE ")), None))
+              next((json.loads(line[8:]) for line in lines if line.startswith("SQUEEZE ")), None),
+              next((json.loads(line[5:]) for line in lines if line.startswith("HIRE ")), None))

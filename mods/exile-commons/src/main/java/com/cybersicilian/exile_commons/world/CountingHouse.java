@@ -154,6 +154,7 @@ final class CountingHouse {
             var draft=book.tradingDraft(p.server.overworld().getDayTime()/24_000L,EconomyLink.financeBusy());
             String order=input.strip().toLowerCase(Locale.ROOT).replaceAll(" +"," ");
             if(order.startsWith("expand ")) Exchange.require(local(),"Local construction required");
+            if(order.contains(" evening ")) Exchange.require(local(),"Local workshop required");
             if(order.contains(" sponsor ")) Exchange.require(local(),"An active local counter is required");
             if(order.startsWith("relief ")) Exchange.require(local(),"The treasury is not local");
             if(order.startsWith("will ")) {
@@ -345,6 +346,7 @@ final class CountingHouse {
                     m.freight(load.commodity(),load.units(),load.received());
                 m.leanCrop=s.yieldOf(DailyTick.goods,"produce")<0.75;
                 m.mill=s.features.contains("mill");
+                m.workshops=s.rooms.getOrDefault(com.cybersicilian.exile_commons.room.RoomType.WORKSHOP,0);
                 m.shrine=s.rooms.entrySet().stream().anyMatch(room->room.getValue()>0 &&
                     room.getKey().is(com.cybersicilian.exile_commons.room.RoomType.SHRINE));
                 if(owned) com.cybersicilian.exile_commons.town.TownEvents.households(s,m.households);

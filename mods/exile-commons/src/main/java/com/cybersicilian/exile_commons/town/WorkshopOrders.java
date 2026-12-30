@@ -79,7 +79,8 @@ final class WorkshopOrders {
             // MAKE multiplies by the available workforce. Normalise this allocation to a per-worker rate.
             var u = new RoomCatalog.Unlock(b.trade(), "make", RoomCatalog.Does.MAKE, b.trade(),
                     b.product(), (double) count / request.hands, cost);
-            planned.add(new RoomVerbs.Open(b.room(), request.rooms, u));
+            int offset = staff.get(b.trade()) - budget.get(b.trade()) - used;
+            planned.add(new RoomVerbs.Open(b.room(), request.rooms, u, offset, used));
         }
         return planned;
     }
