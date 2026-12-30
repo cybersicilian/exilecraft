@@ -106,7 +106,10 @@ public final class FavourGameTest {
                 if (!key(quote.press("pay").line(), "changed") || Purse.balance(first) != before) return "stale payment";
                 var fresh = open(first, a);
                 String pay = fresh.button("pay");
-                fresh.select(pay);
+                Component receipt = fresh.select(pay).line();
+                if (!(receipt.getContents() instanceof TranslatableContents paid) || !key(receipt, "thanks")
+                        || paid.getArgs().length != 6 || !Purse.format(3).equals(paid.getArgs()[0])
+                        || !(paid.getArgs()[5] instanceof Component)) return "missing bead payment or town credit";
                 fresh.select(pay);
                 if (giver.purse != 0 || Purse.balance(first) != before + 3 || giver.relationship(me) < 8
                         || data.book(me).renown(id) != 1 || !trail.held(first).isEmpty()) return "bad receipt";

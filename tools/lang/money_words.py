@@ -9,8 +9,18 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-OLD = re.compile(r"\b(?:coins?|coinage|penn(?:y|ies)|coppers)\b|"
-                 r"(?:%(?:\d+\$)?s|forty|40|extra|your|one) copper\b(?! (?:ingot|sheet|block|rod|wire|ore|nugget|coil|plate|casing))", re.I)
+# Item counts, alloy ratios and parts (including Copper Casings) also use numbers.
+# Require a payment context for ambiguous quantities such as "3 copper for bronze".
+MATERIAL = r"(?! (?:ingot|sheet|block|rod|wire|ore|nugget|coil|plate|casing|spring|foil|gear|pipe|grate|stair|spool|bar|lantern|hood))"
+PRICE = re.compile(
+    r"\b(?:coppers|copper well spent|copper per piece|prices? (?:are )?in copper)\b"
+    r"|(?:%(?:\d+\$)?[sd]|\b(?:forty|40|extra|your|one)) copper\b" + MATERIAL +
+    r"|\b(?:costs?|worth|pays?|paid|charge[sd]?|saves?|spend|earns?|fee of|for) \d[\d,]* copper\b" + MATERIAL +
+    r"|\b\d[\d,]*-copper (?:good|fee|price|toll|payment|reward)\b"
+    r"|\b\d[\d,]* copper\b(?=$|[.!?*\"|]| (?:a day|a shard|at base|apiece|each|per|ready-made|in your purse)\b)",
+    re.IGNORECASE,
+)
+OLD = re.compile(r"\b(?:coins?|coinage|penn(?:y|ies))\b|" + PRICE.pattern, re.IGNORECASE)
 VISIBLE = {"name", "text", "how", "needs", "say", "title", "kit_text", "keepsake_text", "flaw_text"}
 
 
@@ -41,6 +51,15 @@ def coin_lines():
             for key, text in copy(json.loads(file.read_text(encoding="utf-8")), flat=flat):
                 if OLD.search(text):
                     out[f"{file.relative_to(ROOT)}{key}"] = text
+    # Guide links and media names can contain legacy identifiers. Check price
+    # phrases without mistaking paths such as field-coin-turret for currency.
+    for pattern in ("docs/economy.md", "docs/dialogue/favours.md", "docs/progression/manufacturing.md",
+                    "docs/progression/artefacts.md", "tools/wiki/player/*.md", "tools/wiki/field/comparisons.json",
+                    "tools/wiki/field/sections/*.json"):
+        for file in ROOT.glob(pattern):
+            for number, text in enumerate(file.read_text(encoding="utf-8").splitlines(), 1):
+                if match := PRICE.search(text):
+                    out[f"{file.relative_to(ROOT)}:{number}"] = text[max(0, match.start() - 35):match.end() + 35]
     return out
 
 
