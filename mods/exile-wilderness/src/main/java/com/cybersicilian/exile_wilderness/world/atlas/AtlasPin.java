@@ -35,10 +35,12 @@ public record AtlasPin(String dimension, int x, int z, String name, int radius) 
 
     public enum Action { SAVE, SHARE, WITHDRAW, PING }
 
+    private static final int MAX_RADIUS = 32;
+
     /** Largest horizontal error in blocks at the existing Navigation milestones. */
     public static int accuracy(int level) {
-        return level >= Fidelity.LODESTONE ? 0 : level >= Fidelity.NEAR_FAR ? 2
-                : level >= Fidelity.STEADY ? 4 : level >= Fidelity.WAYMARKS ? 8 : 16;
+        return level >= Fidelity.LODESTONE ? 0 : level >= Fidelity.NEAR_FAR ? 4
+                : level >= Fidelity.STEADY ? 8 : level >= Fidelity.WAYMARKS ? 16 : MAX_RADIUS;
     }
 
     /** Quantize once, on the server. The furthest corner of the odd-width cell is inside the stated radius.
@@ -64,7 +66,7 @@ public record AtlasPin(String dimension, int x, int z, String name, int radius) 
             Codec.INT.fieldOf("x").forGetter(AtlasPin::x),
             Codec.INT.fieldOf("z").forGetter(AtlasPin::z),
             Codec.string(1, LENGTH).fieldOf("name").forGetter(AtlasPin::name),
-            Codec.intRange(0, 16).optionalFieldOf("radius", 0).forGetter(AtlasPin::radius)).apply(i, AtlasPin::new));
+            Codec.intRange(0, MAX_RADIUS).optionalFieldOf("radius", 0).forGetter(AtlasPin::radius)).apply(i, AtlasPin::new));
     static final Codec<List<AtlasPin>> CODEC = PIN.listOf(0, LIMIT);
     static final StreamCodec<ByteBuf, AtlasPin> WIRE = StreamCodec.composite(
             ByteBufCodecs.STRING_UTF8, AtlasPin::dimension,

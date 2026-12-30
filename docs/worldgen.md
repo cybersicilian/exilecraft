@@ -1470,7 +1470,7 @@ filled map is the survey map (#239). The plan and what's left is #520.
     your party in that dimension gets a 15-second pulse. Click a pulse on the rim to centre on it.
     No perk is needed. A new ping replaces yours after a two-second cooldown.
   - **Read the margin of error.** Hover a pin or ping to see its radius. Navigation gives a maximum error of
-    16 blocks to start, 8 at level 20, 4 at 45, 2 at 70 and an exact block at 99. Waymark still unlocks named
+    32 blocks to start, 16 at level 20, 8 at 45, 4 at 70 and an exact block at 99. Waymark still unlocks named
     pins at 25. An existing mark keeps its reading when shared or renamed. Party positions stay accurate.
   - Other systems' layers lie over its maps and the minimap (`client/AtlasLayers`, Exile Core's `map/MapLayers`;
     Ian, 2026-12-04: MineTorio's map screen "Fold into atlas", #2105): air pollution as a sooty wash per chunk,

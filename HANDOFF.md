@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 22:45 MST, by codex-mcp-client: #3838 #3813 Reviewed 356 flaws and revised 214 catalog entries. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 22:59 MST, by codex-mcp-client: #3799 Doubled new pin and ping error. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2026-12-29 · [Atlas #3799](https://github.com/cybersicilian/exilecraft/issues/3799)** · New pin and ping radii after .9 are 32/16/8/4/0 blocks. Saved readings persist.
 
 **2026-12-29 · [Nightly .10](http://exo/office/o-9993b05f5c22) · #3838** · [Checks](http://exo/office/o-4eb12b2d6f14). 6a67d26c8d and 0cd1f13c70 landed. Unpinned. Run ~/Documents/Codex/2026-12-27/so/work/night10/audit.py on main. #3751 h-719bde and h-1e6357 own .9 trials. No removals.
 
@@ -228,7 +230,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 - Human, S, #3794 — Try the free stump traps, kitchen, pouch and bulk production with #3790 on .9.
 
-- Human, S, #3799 — Verify bearings, party privacy, ping expiry and pin accuracy in .9.
+- Human, S, #3799 — Check bearings, privacy, expiry and doubled margins after .9.
 
 - Human, S, #3796 — Try Grandma, Gnome and plain Disguise over a helmet, then an imprinted Wicked Mask in the helmet slot.
 
@@ -529,9 +531,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [21:10–21:48 MST](docs/handoff/deltas-2026-12-29-through-2148.md) · [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- **2026-12-29 22:45 MST** · codex-mcp-client · `h-b2454c` — #3838 #3813 Reviewed 356 flaws and revised 214 catalog entries. **Next:** #3813 paired trials on the next authorized .10 build.
-- **2026-12-29 22:37 MST** · codex-mcp-client · `h-0310d4` — Starfall Wiki #3839 live at 425af82999. **Next:** Complete. **Issues:** opened #3839; closed #3839.
-- **2026-12-29 22:35 MST** · codex-mcp-client · `h-9aca86` — #3827 uses gem beads through 29e8f928d2. **Next:** In the #3838 combined .10 slot check AssemblyGameTest, ManufacturingGameTest, CarryReceiptGameTest, FavourGameTest and settlements. **Issues:** opened #3840.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-29 22:59 MST** · codex-mcp-client · `h-e25666` — #3799 Doubled new pin and ping error. **Next:** #3799 paired play after .9.
 <!-- /composite:deltas -->
 
 ## Updating this document
