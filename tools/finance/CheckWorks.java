@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_commons.world;
 
 import java.util.*;
+import com.cybersicilian.exile.rules.company.Company;
 import com.cybersicilian.exile_commons.economy.*;
 import com.cybersicilian.exile_commons.economy.trade.TownTrade;
 import com.cybersicilian.exile_commons.finance.*;
@@ -61,6 +62,18 @@ public final class CheckWorks {
         matchedPricing(false);
         System.out.println("PASS actual market ask and bid on fractional stores, missing bid leaves the ingot with the producer");
         if(!CheckWorks.class.desiredAssertionStatus()) throw new IllegalStateException("Enable assertions");
+        var leader=new Company.Member(new UUID(4,2),new UUID(5,2),"Leader",1,Company.Rank.LEADER,1L);
+        var player=new Company.Member(new UUID(4,3),leader.account(),"Other",1,Company.Rank.MEMBER,2L);
+        var guild=Company.house(new UUID(8,9),"Guild",null,leader);
+        assert HouseOffice.mandate(Company.party(guild.id(),leader),leader.character())==null;
+        assert HouseOffice.mandate(guild,leader.character()).equals(guild.id());
+        assert guild.add(player,8) && HouseOffice.mandate(guild,player.character())==null;
+        assert guild.promote(leader.character(),player.character());
+        assert HouseOffice.mandate(guild,player.character()).equals(guild.id());
+        assert guild.demote(leader.character(),player.character());
+        assert HouseOffice.mandate(guild,player.character())==null;
+        assert HouseOffice.mandate(null,leader.character())==null;
+        System.out.println("PASS actual House rank, officer promotion and demotion, other character on same account and party refusal");
         // Retail and bulk sales share this receipt. The keeper keeps their
         // turnover score and the town remits only the commission.
         var market=village(4);

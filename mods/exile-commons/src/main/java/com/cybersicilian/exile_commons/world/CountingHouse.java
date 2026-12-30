@@ -44,11 +44,17 @@ final class CountingHouse {
     static void open(ServerPlayer p) { use(p,"desk"); }
     static void dismiss(ServerPlayer p) { pending.remove(p); }
     private static int use(ServerPlayer p,String input) { return use(p,input,null); }
+    private static UUID office(ServerPlayer p) {
+        return HouseOffice.mandate(com.cybersicilian.exile_core.company.Fellows.house(p).orElse(null),Characters.id(p));
+    }
     private static boolean statement(ServerPlayer p,DeskNet.Window w,Exchange b,String town,long balance,String msg,String receipt) {
         var roster=SleeperRegister.get(p.server).find(p.getUUID());
         List<String> heirs=roster==null?List.of():roster.sleepers().stream().filter(s->s.created()&&!w.character.equals(s.id()))
             .map(s->s.name()).limit(64).toList();
-        var view=TradingDesk.view(b,key(w.character),w.account,town,balance,heirs,w.receiving);
+        UUID office=office(p);
+        Exchange.require(w.house==null || w.house.equals(office),"House office expired. Reopen the Ledger");
+        String principal=w.house==null?key(w.character):com.cybersicilian.exile_commons.finance.HouseBooks.key(w.house);
+        var view=TradingDesk.view(b,principal,w.account,town,balance,heirs,w.receiving,office!=null);
         return DeskNet.send(p,w,b,view,msg,receipt);
     }
     static int use(ServerPlayer p,String input,DeskNet.Window w) {
@@ -57,18 +63,33 @@ final class CountingHouse {
             var data=SettlementData.get(p.server);
             var t=data.townAt(p.serverLevel(),p.blockPosition()).orElseThrow(()->new IllegalArgumentException("Visit a town first"));
             UUID id=Characters.id(p);
-            String who=key(id);
-            long balance=data.balance(t,id);
             Exchange book=t.finance;
+            if(w!=null) {
+                Exchange.require(w.valid(id,t.settlement.id,p.server.getTickCount()),"Window expired. Reopen the local Ledger.");
+                if(input.equals("desk house") || input.equals("desk personal")) {
+                    UUID next=office(p);
+                    boolean shared=input.equals("desk house");
+                    Exchange.require(!shared || next!=null,"Only a house leader or officer may open this purse");
+                    pending.remove(p);
+                    w.stop();
+                    w.account=0;
+                    w.house=shared?next:null;
+                    statement(p,w,book,t.settlement.name,data.balance(t,shared?next:id),shared?"House Equity · Cash and Shares":"Personal Account","");
+                    return 1;
+                }
+                Exchange.require(w.house==null || w.house.equals(office(p)),"House office expired. Return to Personal");
+            }
+            UUID owner=w==null || w.house==null?id:w.house;
+            String who=w==null || w.house==null?key(id):com.cybersicilian.exile_commons.finance.HouseBooks.key(owner);
+            long balance=data.balance(t,owner);
             if(w==null && input.equals("desk")) {
                 pending.remove(p);
                 if(statement(p,new DeskNet.Window(id,t.settlement.id),book,t.settlement.name,balance,"","")) return 1;
                 input="";
             }
             if(w!=null) {
-                Exchange.require(w.valid(id,t.settlement.id,p.server.getTickCount()),"Window expired. Reopen the local Ledger.");
                 if(input.equals("receive on") || input.equals("receive off")) {
-                    Exchange.require(w.account==0,"Use your personal account");
+                    Exchange.require(w.account==0 && w.house==null,"Use your personal account");
                     pending.remove(p);
                     w.stop();
                     if(input.endsWith(" on")) w.offerNumber();
@@ -145,7 +166,7 @@ final class CountingHouse {
             }
             DeskNet.Window recipient=null;
             if(order.matches("(manage [0-9]+ )?invite .*")) {
-                Exchange.require(w!=null,"Use Personal Forward at the local counter");
+                Exchange.require(w!=null && w.house==null,"Use Personal Forward at the local counter");
                 var args=order.split(" ");
                 int ticket=Integer.parseInt(args[order.startsWith("manage ")?3:1]);
                 Exchange.require(ticket>0 && ticket<=999,"Choose a visiting desk number");
@@ -204,7 +225,7 @@ final class CountingHouse {
                 market.addTreasury(cost);
                 FinanceStock.apply(t.shelves,market,Map.of(good,delta));
             }
-            if(after!=balance) t.accounts.put(id,after);
+            if(after!=balance) t.accounts.put(owner,after);
             t.finance=draft;
             if(recipient!=null) recipient.stop();
             data.setDirty();
@@ -309,6 +330,8 @@ final class CountingHouse {
             try {
                 var s=t.settlement;
                 var b=t.finance.draft();
+                if(owned) b.houses.reconcile(b,id->com.cybersicilian.exile_core.company.CompanyRegister.get(server).all().get(id)
+                    .filter(g->g.kind()==com.cybersicilian.exile.rules.company.Company.Kind.HOUSE).isPresent());
                 if(!b.heirs.isEmpty()) {
                     var registry=SleeperRegister.get(server);
                     for(var e:Map.copyOf(b.heirs).entrySet())

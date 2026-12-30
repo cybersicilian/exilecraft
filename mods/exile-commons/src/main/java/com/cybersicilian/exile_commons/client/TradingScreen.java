@@ -172,7 +172,7 @@ public final class TradingScreen extends Screen {
         left=(width-w)/2; top=(height-h)/2;
         line(2,4,w-144,state.town()+" · Day "+state.day(),RED_INK);
         if(sheet==Sheet.MAIN) {
-            String name=state.account()==0?"Personal":"Firm #"+state.account();
+            String name=state.account()==0?(state.house()?"House":"Personal"):(state.house()?"House #":"Firm #")+state.account();
             button(w-126,0,80,name,name+" · Switch Account",()->show(Sheet.ACCOUNTS));
             button(w-44,0,44,"↻","Refresh This Branch",()->send("view "+state.account()));
         } else button(w-64,0,64,"← Back",this::back);
@@ -194,12 +194,14 @@ public final class TradingScreen extends Screen {
             table("Share Register · Common (c) and Preferred (p)",rows,24,"No issues");
         } else {
             List<Row> rows=new ArrayList<>();
-            for(int id:state.accounts()) rows.add(new Row(id==0?"Your Character":state.stocks().stream()
+            if(state.officer()) rows.add(new Row(state.house()?"Your Character":"House Equity · Shared Purse","Open",
+                    ()->send(state.house()?"desk personal":"desk house")));
+            for(int id:state.accounts()) rows.add(new Row(id==0?(state.house()?"House Equity":"Your Character"):state.stocks().stream()
                 .filter(i->i.asset().equals("c"+id)).findFirst().orElseThrow().name(),"Open",()->send("view "+id)));
             table("Choose an Account",rows,24,"No managed accounts");
         }
     }
-    private String account() { return state.account()==0?"Personal":"Charter #"+state.account(); }
+    private String account() { return state.account()==0?(state.house()?"House Equity":"Personal"):(state.house()?"House Charter #":"Charter #")+state.account(); }
     private String price(Stock s) {
         if(s.closed()) return "Closed";
         if(s.tape().isEmpty()) return "No trades";
@@ -284,6 +286,11 @@ public final class TradingScreen extends Screen {
         });
     }
     private void chain() {
+        if(state.equityOnly()) {
+            wrap("The house holds unpledged equity. Open a controlled charter to trade options.",84,4);
+            button(0,128,w,"Choose an Account",()->show(Sheet.ACCOUNTS));
+            return;
+        }
         int n=w/2;
         button(0,79,n-1,"Write Call",()->ticket(Products.option(state,stock(),true)));
         button(n+1,79,n-1,"Write Put",()->ticket(Products.option(state,stock(),false)));
@@ -298,6 +305,12 @@ public final class TradingScreen extends Screen {
         }
     }
     private void contracts() {
+        if(state.equityOnly()) {
+            button(0,58,w,"House Capital and Charters",()->show(Sheet.NEW));
+            button(0,79,w,"Manage a Charter",()->show(Sheet.ACCOUNTS));
+            wrap(HouseBooks.NOTICE,104,7);
+            return;
+        }
         categories("Offers","Bond Sales","Goods","My Deeds","Estates");
         boolean personal=state.account()==0;
         button(0,78,personal?w-123:w,"+ New Contract or Charter",()->show(Sheet.NEW));

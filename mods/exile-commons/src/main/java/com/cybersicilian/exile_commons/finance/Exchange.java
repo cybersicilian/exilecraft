@@ -51,12 +51,13 @@ public final class Exchange {
     Map<Integer,Long> calls=new TreeMap<>();
     Map<String,List<String>> statements=new TreeMap<>();
     void entry(String who,String note) {
-        if(!who.startsWith("p") && !who.startsWith("f")) return;
+        if(!HouseBooks.records(who)) return;
         var rows=statements.computeIfAbsent(who,k->new ArrayList<>());
         rows.addFirst("Day "+day+" · "+note);
         if(rows.size()>16) rows.removeLast();
     }
     final Intelligence intelligence=new Intelligence();
+    public final HouseBooks houses=new HouseBooks();
     final Performance performance=new Performance();
     Map<String,TradingDesk.Flows> flows=new TreeMap<>();
     List<Print> tape = new ArrayList<>();
@@ -92,6 +93,7 @@ public final class Exchange {
         x.statements=new TreeMap<>(x.statements);
         x.flows=new TreeMap<>(x.flows);
         x.performance.restore();
+        x.houses.restore();
         x.intelligence.restore();
         x.orders=new TreeMap<>(x.orders);
         x.deals=new TreeMap<>(x.deals);
@@ -408,6 +410,7 @@ public final class Exchange {
     }
     /** Spot delivery. Only the authority owning the goods may supply these figures. */
     public long spot(String who,String good,long units,long value,long stores,long treasury,boolean buy) {
+        houses.authorize(who,buy?"stock":"deliver");
         require(quotes.containsKey(good) && units>0 && units<=100 && value>0,"Unknown local lot");
 
         if(buy) require(stores>=units,"Insufficient stock");
@@ -512,6 +515,7 @@ public final class Exchange {
         String[] a=request.toLowerCase(Locale.ROOT).strip().split(" +");
         require(request.length()<=160 && a.length>=2,"Read the prospectus first");
         String op=a[0];
+        houses.authorize(who,op);
         if(op.equals("will")) {
             require(a.length==2 && a[1].matches("p[0-9a-f-]{36}") && !who.equals(a[1]),"Name another sleeper");
             heirs.put(who,a[1]);

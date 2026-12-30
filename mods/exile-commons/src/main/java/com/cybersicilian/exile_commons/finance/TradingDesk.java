@@ -67,7 +67,8 @@ public final class TradingDesk {
     public record Statement(String town,long day,long ledger,long vault,Flows flows,List<Stock> stocks,
                             List<Resting> orders,List<Claim> claims,int account,List<Integer> accounts,List<String> counters,
                             Map<String,Long> quotes,Map<String,Long> stores,List<String> history,List<Integer> writs,
-                            long subscription,List<Integer> registrars,List<String> heirs,String voice,List<String> recoveries,List<String> reports,int receiving,List<Performance.Return> returns,List<ReceiverSales.Lot> lots) {
+                            long subscription,List<Integer> registrars,List<String> heirs,String voice,List<String> recoveries,List<String> reports,int receiving,List<Performance.Return> returns,List<ReceiverSales.Lot> lots,boolean officer,boolean house) {
+        public boolean equityOnly() { return house && account==0; }
         public String encode() {
             String json=JSON.toJson(this);
             require(json.length()<=230_000,"Statement too large. Read the paged register.");
@@ -76,7 +77,7 @@ public final class TradingDesk {
     }
     public static Statement read(String json) { return JSON.fromJson(json,Statement.class); }
     static void flow(Exchange b,String who,long cost,long sale,long dividend,long premium) {
-        if(who.startsWith("p") || who.startsWith("f")) b.flows.merge(who,new Flows(cost,sale,dividend,premium),Flows::plus);
+        if(HouseBooks.records(who)) b.flows.merge(who,new Flows(cost,sale,dividend,premium),Flows::plus);
     }
     static void stock(Exchange b,String asset,String buyer,String seller,long units,long value) {
         b.performance.exchange(b,asset,buyer,seller,units,value,0);
@@ -98,6 +99,11 @@ public final class TradingDesk {
         return view(b,principal,account,town,ledger,heirs,0);
     }
     public static Statement view(Exchange b,String principal,int account,String town,long ledger,List<String> heirs,int receiving) {
+        return view(b,principal,account,town,ledger,heirs,receiving,false);
+    }
+    public static Statement view(Exchange b,String principal,int account,String town,long ledger,List<String> heirs,int receiving,boolean officer) {
+        boolean house=HouseBooks.house(principal);
+        require(!house || officer,"House office required");
         require(account==0 || b.manages(principal,account),"Director only");
         String who=account==0?principal:"f"+account;
         var accounts=new ArrayList<Integer>();
@@ -130,7 +136,7 @@ public final class TradingDesk {
         return new Statement(town,max(0,b.day),ledger,b.cash(who),b.flows.getOrDefault(who,Flows.EMPTY),stocks,orders,claims,account,
             accounts,b.shops.available(b),b.quotes,b.holdings.getOrDefault(who,Map.of()),
             b.statements.getOrDefault(who,List.of()),b.writs.held(principal),b.projects.mandates.getOrDefault(who,0L),
-            b.firms.values().stream().filter(Banking::registrar).map(f->f.id).toList(),heirs,BranchRecord.voice(b.firm(1)),claimsOwed,b.intelligence.reports(b,who),receiving,b.performance.statement(b,who,stocks),ReceiverSales.list(b));
+            b.firms.values().stream().filter(Banking::registrar).map(f->f.id).toList(),house?List.of():heirs,BranchRecord.voice(b.firm(1)),claimsOwed,b.intelligence.reports(b,who),receiving,b.performance.statement(b,who,stocks),ReceiverSales.list(b),officer,house);
     }
 
     /** Run only after successful simulation. Quote actual fills and remaining collateral from that draft. */
@@ -232,6 +238,7 @@ public final class TradingDesk {
             }
             default -> { }
         }
+        if(HouseBooks.house(who)) note+="\n"+HouseBooks.NOTICE;
         return title+"\n"+impact+"\n"+note;
     }
 }

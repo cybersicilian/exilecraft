@@ -15,7 +15,7 @@ public final class Performance {
     }
     void retire(String account) { books.remove(account); }
     void record(Exchange b,String who,String asset,long units,long spent,long sold,long dividends) {
-        if(!(who.startsWith("p") || who.startsWith("f")) || who.equals("f"+asset.substring(1))) return;
+        if(!HouseBooks.records(who) || who.equals("f"+asset.substring(1))) return;
         var ledger=books.computeIfAbsent(who,k->new TreeMap<>());
         var prev=ledger.getOrDefault(asset,new Ledger(b.day,0,0,0,0));
         ledger.put(asset,new Ledger(prev.start,addExact(prev.units,units),addExact(prev.spent,spent),

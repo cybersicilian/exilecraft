@@ -33,7 +33,7 @@ public final class DeskNet {
         final UUID character,town;
         long revision;
         int account,deadline,receiving;
-        UUID invitation;
+        UUID invitation,house;
         void stop() { receiving=0; invitation=null; }
         void offerNumber() {
             int offset=java.util.concurrent.ThreadLocalRandom.current().nextInt(999);

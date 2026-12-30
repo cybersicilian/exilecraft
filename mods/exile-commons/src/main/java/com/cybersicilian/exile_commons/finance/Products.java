@@ -176,6 +176,8 @@ public final class Products {
                 out.add(form("Merge","A corporate parent needs every outside share.","merge",issuer,select("Target #",charters(s))));
             }
         }
+        if(s.equityOnly()) out.removeIf(f->!Set.of("deposit","withdraw","found","expand","halt","retain","merge").contains(f.verb()));
+        if(s.house()) out.removeIf(f->f.verb().equals("invite"));
         return out;
     }
     public static List<Form> actions(Statement s,Claim d) {
