@@ -602,6 +602,8 @@ If a new venture share order fills before publication, the town takes the six. T
 
 House Equity itself holds cash and shares. A bank it controls can accept deposits, make loans and fail independently. Losing office ends authority. On dissolution the next local close cancels outstanding house orders and gives the town the remaining trading vault and titles. The house’s original town Ledger stays separate. The bank still owes its depositors.
 
+**Ticket Controls.** Choose a value between − and + to open the keypad or the list of available terms. Use number keys or select digits. Apply changes only the draft. Back returns to the previous value. The list shows issuer names and commodity holdings. Use the wheel, Previous and Next, Page Up and Page Down, or Home and End on long registers. Under Contracts → Goods, choose Buy or sell from a holding. Review checks the actual lot at the counter. Only Sign This Receipt submits it.
+
 **Trading Hours.** Read the dated register during a checkpoint. A trade can be reviewed and signed only when the branch has settled the current market day. Refresh and review again after a change of day.
 
 **Share Returns.** Open Portfolio → Returns for a private breakdown by share class. Details shows what you paid, what you actually received after commission, dividends and how much of your free stock current bids would buy. The last trade can estimate the value of open shares for two days. An empty book offers no proceeds even when a recent trade suggests a fortune. The Hoard calls this distinction “the difference between an estate and a eulogy.” A closed charter has no remaining equity. Unmatched holdings, including inherited stock without a purchase record, have no calculated return.

@@ -14,12 +14,18 @@ import net.minecraft.network.chat.Component;
 import net.neoforged.neoforge.network.PacketDistributor;
 import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.*;
 import static java.lang.Math.*;
+import static org.lwjgl.glfw.GLFW.*;
 
 /** Keyboard-focusable native controls throughout. All prices, custody and receipts come from the branch. */
 public final class TradingScreen extends Screen {
     private enum Tab { Stocks, Options, Contracts, Portfolio }
-    private enum Sheet { MAIN, PICK, NEW, TICKET, DETAILS, REVIEW, NOTE, ACCOUNTS }
-    private record Row(String text,String action,Runnable run) {}
+    private enum Sheet { MAIN, PICK, NEW, TICKET, ENTRY, DETAILS, REVIEW, NOTE, ACCOUNTS }
+    private record Row(String text,String action,Runnable run,Runnable sell) {
+        Row(String text,String action,Runnable run) { this(text,action,run,null); }
+    }
+    private TicketInput input;
+    private int entryIndex,entrySlot,entryPage,mainPage,pages=1,firstRow,visibleRows;
+    private Sheet ticketFrom;
     private final String token;
     private Statement state;
     private Tab tab=Tab.Stocks;
@@ -60,7 +66,10 @@ public final class TradingScreen extends Screen {
             desk.reviewPage=0;
             if(!desk.receipt.isEmpty()) desk.sheet=Sheet.REVIEW;
             else if(r.statement().isEmpty()) desk.sheet=Sheet.NOTE;
-            else desk.sheet=Sheet.MAIN;
+            else {
+                if(desk.sheet!=Sheet.MAIN) desk.page=desk.mainPage;
+                desk.sheet=Sheet.MAIN;
+            }
             desk.rebuildWidgets();
         }
     }
@@ -85,13 +94,18 @@ public final class TradingScreen extends Screen {
     }
     @Override public boolean isPauseScreen() { return false; }
     private Stock stock() { return state.stocks().get(selection); }
-    private void show(Sheet s) { sheet=s; page=0; rebuildWidgets(); }
+    private void show(Sheet s) {
+        if(sheet==Sheet.MAIN) mainPage=page;
+        if(s==Sheet.MAIN) mainPage=0;
+        sheet=s; page=0; rebuildWidgets();
+    }
     private void back() {
+        if(sheet==Sheet.ENTRY) { exitEntry(); return; }
         if(plotting) { plotting=false; rebuildWidgets(); return; }
         if(sheet==Sheet.REVIEW || sheet==Sheet.NOTE) {
             receipt=""; message=""; sheet=returnTo;
-        } else if(sheet==Sheet.TICKET && selected!=null) sheet=Sheet.DETAILS;
-        else sheet=Sheet.MAIN;
+        } else if(sheet==Sheet.TICKET) sheet=ticketFrom;
+        else { if(sheet==Sheet.NEW || sheet==Sheet.PICK || sheet==Sheet.ACCOUNTS) page=mainPage; sheet=Sheet.MAIN; }
         rebuildWidgets();
     }
     @Override public void onClose() {
@@ -99,6 +113,7 @@ public final class TradingScreen extends Screen {
         else back();
     }
     private void preview(String v) {
+        if(sheet==Sheet.MAIN) mainPage=page;
         returnTo=sheet;
         plotting=false;
         payoff=null;
@@ -110,6 +125,8 @@ public final class TradingScreen extends Screen {
     }
     private void ticket(Form f) {
         if(sheet!=Sheet.DETAILS) selected=null;
+        ticketFrom=sheet;
+        if(sheet==Sheet.MAIN) mainPage=page;
         ticket=f;
         values=f.fields().stream().mapToInt(Field::initial).toArray();
         step=1;
@@ -117,6 +134,25 @@ public final class TradingScreen extends Screen {
         else { sheet=Sheet.TICKET; rebuildWidgets(); }
     }
     @Override public boolean keyPressed(int key,int scan,int modifiers) {
+        if(!waiting && modifiers==0 && !plotting) {
+            if(sheet==Sheet.ENTRY && ticket.fields().get(entryIndex).numeric()) {
+                if(key>=GLFW_KEY_0 && key<=GLFW_KEY_9) return typedDigit(key-GLFW_KEY_0);
+                if(key>=GLFW_KEY_KP_0 && key<=GLFW_KEY_KP_9) return typedDigit(key-GLFW_KEY_KP_0);
+                if(key==GLFW_KEY_BACKSPACE) return pad(-1);
+                if(key==GLFW_KEY_DELETE) return pad(-2);
+            }
+            if(pages>1) {
+                if(key==GLFW_KEY_PAGE_DOWN) return turn(page+1);
+                if(key==GLFW_KEY_PAGE_UP) return turn(page-1);
+                if(key==GLFW_KEY_HOME) return turn(0);
+                if(key==GLFW_KEY_END) return turn(pages-1);
+                int slot=buttons.indexOf(getFocused())-firstRow;
+                if(slot>=0 && slot<visibleRows) {
+                    if(key==GLFW_KEY_DOWN && slot==visibleRows-1 && page+1<pages) return turn(page+1);
+                    if(key==GLFW_KEY_UP && slot==0 && page>0) { turn(page-1); focus(firstRow+visibleRows-1); return true; }
+                }
+            }
+        }
         if(sheet==Sheet.MAIN && !waiting && modifiers==0) {
             int first=org.lwjgl.glfw.GLFW.GLFW_KEY_1;
             if(key>=first && key<first+Tab.values().length) {
@@ -132,6 +168,20 @@ public final class TradingScreen extends Screen {
             }
         }
         return super.keyPressed(key,scan,modifiers);
+    }
+    @Override public boolean mouseScrolled(double x,double y,double horizontal,double vertical) {
+        if(!waiting && pages>1 && vertical!=0 && x>=left && x<left+w && y>=top && y<top+h)
+            return turn(page+(vertical<0?1:-1));
+        return super.mouseScrolled(x,y,horizontal,vertical);
+    }
+    private boolean turn(int to) {
+        int next=clamp(to,0,pages-1);
+        if(next!=page) {
+            page=next;
+            rebuildWidgets();
+            focus(firstRow);
+        }
+        return true;
     }
     private void choose(int index) { selection=index; show(Sheet.MAIN); }
     private void focus(int i) {
@@ -167,7 +217,7 @@ public final class TradingScreen extends Screen {
         }
     }
     @Override protected void init() {
-        buttons.clear(); paint.clear();
+        buttons.clear(); paint.clear(); pages=1; visibleRows=0;
         w=min(width-12,480); h=min(height-12,312);
         left=(width-w)/2; top=(height-h)/2;
         line(2,4,w-144,state.town()+" · Day "+state.day(),RED_INK);
@@ -180,6 +230,7 @@ public final class TradingScreen extends Screen {
         if(sheet==Sheet.MAIN) main();
         else if(sheet==Sheet.REVIEW || sheet==Sheet.NOTE) review();
         else if(sheet==Sheet.TICKET) edit();
+        else if(sheet==Sheet.ENTRY) entry();
         else if(sheet==Sheet.DETAILS) details();
         else if(sheet==Sheet.NEW) {
             var rows=Products.create(state,stock().asset()).stream().map(f->new Row(f.label(),"Draft",()->ticket(f))).toList();
@@ -329,7 +380,8 @@ public final class TradingScreen extends Screen {
         if(category==2) {
             List<Row> rows=new ArrayList<>();
             for(var e:new TreeMap<>(state.quotes()).entrySet()) rows.add(new Row(e.getKey()+" @ "+e.getValue()+
-                    " · held "+state.stores().getOrDefault(e.getKey(),0L),"Buy",()->ticket(Products.goods(state,"stock",e.getKey()))));
+                    " · held "+state.stores().getOrDefault(e.getKey(),0L),"Buy",()->ticket(Products.goods(state,"stock",e.getKey())),
+                    state.stores().getOrDefault(e.getKey(),0L)>0?()->ticket(Products.goods(state,"deliver",e.getKey())):null));
             table("Local Fixings · Vault",rows,100,"No local fixing");
             return;
         }
@@ -384,21 +436,25 @@ public final class TradingScreen extends Screen {
     }
     private void table(String title,List<Row> rows,int y,String empty) {
         line(1,y,w-2,title,RED_INK);
-        int size=max(1,(h-y-48)/20);
-        int pages=max(1,Math.ceilDiv(rows.size(),size));
+        int size=TicketInput.rows(h,y);
+        pages=TicketInput.pages(rows.size(),size);
+        firstRow=buttons.size();
         page=min(page,pages-1);
         if(rows.isEmpty()) wrap(empty,y+20,3);
         for(int i=0;i<size && i+page*size<rows.size();i++) {
             Row row=rows.get(i+page*size);
             int rowY=y+13+20*i;
             if(i%2==0) shade(rowY);
-            line(3,rowY+5,w-78,row.text(),INK);
-            button(w-73,rowY,73,row.action(),row.action()+" · "+row.text(),row.run());
+            boolean pair=row.sell()!=null;
+            line(3,rowY+5,w-(pair?99:78),row.text(),INK);
+            button(w-(pair?94:73),rowY,pair?46:73,row.action(),row.action()+" · "+row.text(),row.run());
+            if(pair) button(w-46,rowY,46,"Sell","Sell · "+row.text(),row.sell());
         }
+        visibleRows=buttons.size()-firstRow;
         if(pages>1) {
-            button(0,h-33,54,"‹ Prev",()->{page--; rebuildWidgets();}).active=!waiting && page>0;
+            button(0,h-33,54,"‹ Prev","Previous Page · Page Up",()->turn(page-1)).active=!waiting && page>0;
             line(w/2-26,h-28,70,(page+1)+" / "+pages,INK);
-            button(w-54,h-33,54,"Next ›",()->{page++; rebuildWidgets();}).active=!waiting && page+1<pages;
+            button(w-54,h-33,54,"Next ›","Next Page · Page Down",()->turn(page+1)).active=!waiting && page+1<pages;
         }
     }
     private void edit() {
@@ -417,7 +473,18 @@ public final class TradingScreen extends Screen {
                 continue;
             }
             int x=w/2-6;
-            line(x+24,y+5,w-x-48,f.value(values[i]),INK);
+            boolean editable=f.numeric()?f.max()>1:f.choices().size()>1;
+            if(editable) {
+                int slot=buttons.size();
+                String label=f.value(values[i]);
+                button(x+24,y,w-x-48,label+" ›",f.label()+" · "+label+(f.numeric()?" · Enter Amount":" · Choose"),()->{
+                    entryIndex=index; entrySlot=slot; entryPage=page;
+                    input=new TicketInput(f,values[index]);
+                    page=f.numeric()?0:TicketInput.pageAt(values[index],f.choices().size(),TicketInput.rows(h,25));
+                    sheet=Sheet.ENTRY; rebuildWidgets();
+                    focus(f.numeric()?1:firstRow+values[index]%TicketInput.rows(h,25));
+                });
+            } else line(x+24,y+5,w-x-48,f.value(values[i]),INK);
             for(int direction:new int[]{-1,1}) {
                 String hint=f.label()+" · "+f.value(values[i])+(direction<0?" · Decrease":" · Increase");
                 int slot=buttons.size();
@@ -430,6 +497,48 @@ public final class TradingScreen extends Screen {
         }
         button(0,h-22,w/2-1,"Step ×"+step,()->{step=step==100000?1:step*10; rebuildWidgets();});
         button(w/2+1,h-22,w/2-1,"Review",()->preview(ticket.instruction(values))).active=valid && !waiting;
+    }
+    private void exitEntry() {
+        page=entryPage; sheet=Sheet.TICKET; input=null;
+        rebuildWidgets(); focus(entrySlot);
+    }
+    private boolean typedDigit(int n) {
+        pad(n);
+        if(input.value()>0) focus(buttons.size()-1);
+        return true;
+    }
+    private boolean pad(int n) {
+        int slot=buttons.indexOf(getFocused());
+        if(n==-2) input.clear();
+        else if(n==-1) input.erase();
+        else input.digit(n);
+        rebuildWidgets(); focus(slot);
+        return true;
+    }
+    private void entry() {
+        Field field=ticket.fields().get(entryIndex);
+        if(!field.numeric()) {
+            var rows=new ArrayList<Row>();
+            for(int i=0;i<field.choices().size();i++) {
+                int idx=i;
+                rows.add(new Row(input.choice(state,i),values[entryIndex]==i?"Selected":"Choose",()->{
+                    values[entryIndex]=idx; exitEntry();
+                }));
+            }
+            table("Choose "+field.label(),rows,25,"No choices");
+            return;
+        }
+        line(1,26,w-2,input.prompt(),RED_INK);
+        line(1,41,w-2,"1 – "+field.max()+" · Apply updates this ticket only",INK);
+        int width=min(w,270)/3, x=(w-width*3)/2;
+        for(int i=0;i<12;i++) {
+            int n=i<9?i+1:i==9?-2:i==10?0:-1;
+            String name=n==-2?"Clear":n==-1?"⌫":""+n;
+            button(x+i%3*width,57+i/3*23,width-2,name,(n==-1?"Backspace":name)+" · "+input.prompt(),()->pad(n));
+        }
+        button(x,151,width*3-2,"Apply",input.prompt()+" · Apply to Ticket",()->{
+            values[entryIndex]=input.value(); exitEntry();
+        }).active=!waiting && input.value()>0;
     }
     private void details() {
         if(selected.option()) button(w-140,0,73,"Payoff",selected.payoff().summary()+" Explore Payoff",()->{
@@ -497,7 +606,7 @@ public final class TradingScreen extends Screen {
         }
         line(2,25,w-4,sign?"Review and Sign · 30 Seconds":"Branch Notice",RED_INK);
         var lines=font.split(Component.literal(message),w-6);
-        int count=(h-87)/10;
+        int count=max(1,(h-87)/10);
         int pages=max(1,Math.ceilDiv(lines.size(),count));
         reviewPage=min(reviewPage,pages-1);
         for(int i=0;i<count && count*reviewPage+i<lines.size();i++) {
@@ -505,6 +614,7 @@ public final class TradingScreen extends Screen {
             paint.add(()->canvas.drawString(font,lines.get(reviewPage*count+idx),left+2,top+43+idx*10,INK,false));
         }
         if(pages>1) {
+            line(w/2-26,h-42,70,(reviewPage+1)+" / "+pages,INK);
             button(0,h-47,65,"‹ Prev",()->{ reviewPage--; rebuildWidgets(); }).active=!waiting && reviewPage>0;
             button(w-65,h-47,65,"Next ›",()->{ reviewPage++; rebuildWidgets(); }).active=!waiting && reviewPage+1<pages;
         }
