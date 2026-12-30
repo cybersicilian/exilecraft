@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_core.data;
 
 import com.cybersicilian.exile_core.ExileCore;
+import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
+import net.minecraft.nbt.CompoundTag;
 import com.cybersicilian.exile_core.event.GiantTrees;
 import com.cybersicilian.exile_core.event.PlacedBlocks;
 import com.cybersicilian.exile_core.house.OthersBeds;
@@ -28,6 +30,18 @@ public final class ExileAttachments {
     /** Per character: skill XP the party's rubber band holds, by skill id, until there is room ({@code company.Band}). */
     public static final Supplier<AttachmentType<java.util.Map<String, Long>>> XP_CACHE =
             TYPES.register("xp_cache", com.cybersicilian.exile_core.company.Band::type);
+
+    /** One primitive lookup per changed cell. Encode positions only at save time. */
+    public static final Supplier<AttachmentType<Long2ObjectOpenHashMap<CompoundTag>>> BUILT_WORK =
+            TYPES.register("built_work", () -> {
+                Codec<Long2ObjectOpenHashMap<CompoundTag>> codec=CompoundTag.CODEC.listOf().xmap(entries->{
+                    var cells=new Long2ObjectOpenHashMap<CompoundTag>();
+                    for(var entry:entries)cells.put(entry.getLong("pos"),entry);
+                    return cells;
+                },cells->java.util.List.copyOf(cells.values()));
+                return AttachmentType.builder(()->new Long2ObjectOpenHashMap<CompoundTag>())
+                        .serialize(codec,cells->!cells.isEmpty()).build();
+            });
 
     public static final Supplier<AttachmentType<net.minecraft.nbt.CompoundTag>> GROVES =
             TYPES.register("groves", () -> AttachmentType.builder(() -> new net.minecraft.nbt.CompoundTag())

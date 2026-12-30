@@ -33,4 +33,25 @@ public final class RemedyDishGameTest {
                 "a remedy dish cured food poisoning, which is the purging draught's");
         helper.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void butcheryPreservesOtherDropsAndCannotRecut(GameTestHelper h) {
+        if (!net.neoforged.fml.ModList.get().isLoaded("farmersdelight")) { h.succeed(); return; }
+        var loot = new java.util.ArrayList<net.minecraft.world.item.ItemStack>();
+        var raw = new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.CHICKEN, 2);
+        var stamp = new FoodStamp(7, 1, 15, 3, 4, true);
+        raw.set(ExileFood.STAMP.get(),stamp);
+        loot.add(raw);
+        loot.add(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.FEATHER));
+        CookingPerks.dress(loot);
+        CookingPerks.dress(loot);
+        h.assertTrue(loot.size()==3 && loot.getFirst().getCount()==4, "Two chickens yield four cuts only once");
+        h.assertTrue(loot.getFirst().get(ExileFood.STAMP.get()).batchDay()==7, "Cutting preserves age");
+        h.assertTrue(loot.get(1).is(net.minecraft.world.item.Items.BONE_MEAL) && loot.get(1).getCount()==2,
+                "Every dressed bird yields its bone meal");
+        h.assertTrue(loot.getLast().is(net.minecraft.world.item.Items.FEATHER),"Non-meat loot survives");
+        h.assertTrue(!CookingPerks.isRoot(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.BAKED_POTATO)),
+                "Baked dishes are not clamp roots");
+        h.succeed();
+    }
 }

@@ -22,6 +22,13 @@ import org.spongepowered.asm.mixin.injection.At;
  */
 @Mixin(LevelChunk.class)
 abstract class ChunkBlockChangePaintMixin {
+    @org.spongepowered.asm.mixin.injection.Inject(method="setBlockState",at=@At("HEAD"),cancellable=true)
+    private void exile$dryStone(BlockPos pos, BlockState now, boolean moved,
+            org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<BlockState> ci) {
+        if(com.cybersicilian.exile_core.skills.BuiltWork.rejects((LevelChunk)(Object)this,pos,now))
+            ci.setReturnValue(null);
+    }
+
     @ModifyExpressionValue(method = "setBlockState", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/chunk/"
             + "LevelChunkSection;setBlockState(IIILnet/minecraft/world/level/block/state/BlockState;)Lnet/minecraft/world/level/block/state/BlockState;"))
     private BlockState exile$unpaint(BlockState was, @Local(argsOnly = true) BlockPos pos, @Local(argsOnly = true) BlockState now) {
@@ -36,6 +43,7 @@ abstract class ChunkBlockChangePaintMixin {
                     com.cybersicilian.exile_core.crime.FireSpread.removed(chunk, pos);
                 if (was.is(net.minecraft.world.level.block.Blocks.TNT))
                     com.cybersicilian.exile_core.skills.ChargeMarks.removed(chunk, pos);
+                com.cybersicilian.exile_core.skills.BuiltWork.changed(chunk,pos,was,now);
                 RoomWeathering.clear(chunk, pos);
                 if (!was.isAir()) Bookcases.release(chunk, pos);
             }

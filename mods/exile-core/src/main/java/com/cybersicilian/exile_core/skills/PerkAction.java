@@ -143,6 +143,7 @@ final class PerkAction {
                 if (has(p,key) && a.matches.test(c) && ids.add(key))
                     rows.add(key+"\n"+displayName(key).replace('\n', ' ')+"\n"+a.needs+"\n"+a.how);
             }
+            SharedTable.options(p,c.now,rows,ids);
             if (rows.isEmpty()) Cue.no(p);
             else {
                 offers.put(p,new Offer(c.now+1200,c.l.dimension(),c.target==null?null:c.target.getUUID(),c.block?c.b:null,c.h.copy(),c.o.copy(),ids));
@@ -152,6 +153,10 @@ final class PerkAction {
         }
         Offer offer=offers.remove(p);
         if(offer==null || !offer.valid(c,id)) { Cue.no(p); return; }
+        if(id.startsWith("feast.")) {
+            if(!SharedTable.pick(p,id,c.now))Cue.no(p);
+            return;
+        }
         Action a = actions.get(id);
         if (a == null || !has(p,id) || !a.matches.test(c) || !a.run.test(c)) Cue.no(p);
         else p.swing(InteractionHand.MAIN_HAND,true);

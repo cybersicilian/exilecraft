@@ -79,16 +79,16 @@
           "name": "Butchery",
           "text": "break a carcass into cuts, each its own ingredient",
           "level": 15,
-          "needs": "a knife and a carcass",
-          "how": "Break a carcass into cuts at a butcher's block."
+          "needs": "a knife and fresh game",
+          "how": "Hunt with a knife in your off hand. Use Whole Game on the ground with the knife still there. You can also right-click raw chicken, beef, pork or mutton with the knife."
         },
         {
           "id": "seasoning",
           "name": "Seasoning",
           "text": "season a dish to suit one diner's favourite foods",
           "level": 25,
-          "needs": "a dish and seasonings",
-          "how": "Season a dish at the kitchen to suit one diner's favourite foods."
+          "needs": "a dish and spice mix",
+          "how": "Crouch and use the dish on a diner with spice in your other hand. For yourself, right-click the dish with spice in inventory."
         },
         {
           "id": "signature_dish",
@@ -125,8 +125,8 @@
           "name": "Wax Seal",
           "text": "seal a crock or jar with wax and what is in it stops ageing until someone breaks the seal",
           "level": 5,
-          "needs": "food and off-hand honeycomb",
-          "how": "Alt + Use · Seal one portion. Select again to open."
+          "needs": "wax and a filled jar or crock",
+          "how": "Alt + Use · Cap the vessel. Use an empty hand to break the seal."
         },
         {
           "id": "salt_down",
@@ -149,16 +149,16 @@
           "name": "Clamp Storage",
           "text": "keep roots in field clamps outdoors",
           "level": 25,
-          "needs": "roots and a spade",
-          "how": "Dig a field clamp outdoors and store roots in it."
+          "needs": "raw roots and outdoor soil or hay",
+          "how": "Crouch and use the roots outdoors to store them at quarter ageing speed. Crouch and use the same spot with an empty hand to retrieve them."
         },
         {
           "id": "live_cultures",
           "name": "Live Cultures",
           "text": "keep yeast, sourdough and vinegar mothers that make new ferments",
           "level": 40,
-          "needs": "a jar",
-          "how": "Keep yeast, sourdough and vinegar mothers in jars and use them to start new ferments."
+          "needs": "a storage jar and yeast, bread or vinegar",
+          "how": "Right-click the starter with a jar. Right-click sugar, flour or apple cider with the matching mother. Use it after one minute to pour."
         },
         {
           "id": "canner",
@@ -195,8 +195,8 @@
           "name": "Stock Pot",
           "text": "boil bones and scraps into stock, and a soup begun on stock starts with one ingredient already in",
           "level": 10,
-          "needs": "bone and off-hand bowl or stock and a mushroom",
-          "how": "Alt + Use · Boil stock, then add a mushroom to finish soup."
+          "needs": "bone and off-hand meat scraps, or bone broth",
+          "how": "Alt + Use · Load a hot empty pot. Serve the broth, then use it to start soup with one ingredient covered."
         },
         {
           "id": "trail_rations",
@@ -219,24 +219,24 @@
           "name": "Tavern Keeper",
           "text": "run a tavern room where townsfolk eat and trade rumours (requests, prices)",
           "level": 40,
-          "needs": "a tavern room",
-          "how": "Run a tavern room where townsfolk eat and trade rumours."
+          "needs": "a dish and a townsperson in a tavern",
+          "how": "Crouch and serve a dish to hear about local requests and prices."
         },
         {
           "id": "banquet",
           "name": "Banquet",
           "text": "a shared meal counts as variety for everyone who eats",
           "level": 65,
-          "needs": "company within 6 blocks",
-          "how": "Eat a dish with others near you; it counts as variety for each of them too."
+          "needs": "other diners within six blocks",
+          "how": "Eat within 30 seconds of each other. Everyone eating shares the variety from your dishes."
         },
         {
           "id": "feastmaker",
           "name": "Feastmaker",
           "text": "everyone at a feast picks one table effect from the dishes served",
           "level": 90,
-          "needs": "a feast table",
-          "how": "Serve a feast and everyone picks one table effect from the dishes."
+          "needs": "other diners within six blocks",
+          "how": "Eat together. Each diner can press Alt + Use to choose one table effect from the dishes served."
         }
       ]
     }

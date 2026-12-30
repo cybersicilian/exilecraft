@@ -10,6 +10,16 @@ import java.util.Set;
 import org.junit.jupiter.api.Test;
 
 class HouseTest {
+    @Test void oneHallServesEachBedroomOnce() {
+        var hall=new HomeScore.HouseRoom("town_hall",8,false);
+        var first=new HomeScore.HouseRoom("bedroom",4,true);
+        var second=new HomeScore.HouseRoom("bedroom",6,true);
+        assertEquals(12,HomeScore.withHall(List.of(first,second),0,hall));
+        assertEquals(14,HomeScore.withHall(List.of(first,second),1,hall));
+        assertEquals(12,HomeScore.withHall(List.of(first,hall),0,hall));
+        assertEquals(4,HomeScore.withHall(List.of(first),0,second));
+    }
+
     /** Solid inside [0..20]^3 except carved boxes; open air outside it. */
     static final class Block implements BlockGrid {
         final Set<Pos> open = new HashSet<>();

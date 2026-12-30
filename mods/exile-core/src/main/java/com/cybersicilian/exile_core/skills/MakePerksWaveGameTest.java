@@ -134,7 +134,13 @@ public final class MakePerksWaveGameTest {
         h.assertTrue("cone".equals(ArcanaCraftPerks.cycleFocusShape(crystal)), "Second Focus Cutting cycle selects cone");
         h.assertTrue(ArcanaCraftPerks.isScroll(ArcanaCraftPerks.makeScroll()), "Arcane Scroll carries scroll marker");
         h.assertTrue(ArcanaCraftPerks.flawGrade(Blocks.AMETHYST_CLUSTER.defaultBlockState()) == 4, "Cluster reads flaw grade 4");
-        h.assertTrue(ConstructionCraftPerks.isMasterwork(ConstructionCraftPerks.makeMasterwork()), "Masterwork furniture carries marker");
+        if (net.neoforged.fml.ModList.get().isLoaded("handcrafted")) {
+            var oak = new ItemStack(Items.OAK_PLANKS,4);
+            var seat = BuilderPlans.furniture(oak,new ItemStack(Items.STICK));
+            var desk = BuilderPlans.furniture(oak,new ItemStack(Items.BOOK));
+            h.assertTrue(ConstructionCraftPerks.isMasterwork(seat) && ConstructionCraftPerks.isMasterwork(desk)
+                    && seat.getItem()!=desk.getItem(), "Parts change the actual furniture");
+        }
         h.assertTrue(ConstructionCraftPerks.isOneWayPane(ConstructionCraftPerks.makeOneWayPane(2)), "One-Way Pane carries marker");
         h.assertTrue(ConstructionCraftPerks.mouldingFor(Blocks.OAK_PLANKS.defaultBlockState()) == Blocks.OAK_STAIRS, "Oak planks carve oak stairs moulding");
 

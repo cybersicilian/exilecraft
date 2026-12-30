@@ -812,44 +812,44 @@
   "how": "Works by itself: units under your orders cannot be knocked back."
  },
  "construction.arches": {
-  "needs": "stone blocks",
-  "how": "Place an arch or vault over a gap; it needs no supports."
+  "needs": "stone supports with a gap of 3 to 13 blocks",
+  "how": "Crouch and use masonry on the inside face of a support. Matching rows to the right form a vault when you have enough stone."
  },
  "construction.bastion": {
-  "needs": "walls you laid",
-  "how": "Works by itself: walls you laid mend themselves overnight."
+  "needs": "masonry you lay",
+  "how": "Your cracked or blasted walls mend at night. Keep the gap clear."
  },
  "construction.breach_mender": {
-  "needs": "",
-  "how": "Works by itself: repairs to your town's walls cost nothing."
+  "needs": "a builder in your chartered town",
+  "how": "Be present at dawn when repairs start. Your town pays no timber or stone for those repairs."
  },
  "construction.built_ins": {
-  "needs": "a cupboard or shelf",
-  "how": "Build a cupboard or shelf into a wall; it opens like a chest."
+  "needs": "an empty chest or barrel",
+  "how": "Crouch and use it on planks or a bookshelf to install a cupboard in the wall."
  },
  "construction.creaky_boards": {
-  "needs": "wooden floor boards you laid",
-  "how": "Works by itself: a creak sounds when anyone but you steps on boards you laid."
+  "needs": "planks",
+  "how": "Lay planks and listen for other footsteps on them. Stay nearby to see who stepped there."
  },
  "construction.cullet": {
   "needs": "broken glass",
   "how": "Sweep up broken glass and melt it back into glass."
  },
  "construction.dry_stone": {
-  "needs": "stone laid without mortar",
-  "how": "Works by itself: mortarless stone walls you lay drain water and never crack. A second hod slot opens beside your bag."
+  "needs": "stone or masonry",
+  "how": "Walls you lay drain water and resist cracks. A second hod slot holds building blocks."
  },
  "construction.fine_work": {
   "needs": "",
   "how": "Works by itself: your own crafting grid in the inventory grows to 3x3."
  },
  "construction.good_draw": {
-  "needs": "a fireplace you built",
-  "how": "Works by itself: a fireplace you build lets its smoke out, so the room never fills."
+  "needs": "a fireplace",
+  "how": "Build a campfire or light a hearth. Its smoke escapes above the roof."
  },
  "construction.grand_hall": {
-  "needs": "a large hall you built",
-  "how": "Works by itself: a hall you build counts toward every resident's home score."
+  "needs": "a hall of at least 200 interior blocks",
+  "how": "In your chartered town the best qualifying hall contributes to every resident’s home score while you are online."
  },
  "construction.heirloom": {
   "needs": "furniture in a room",
@@ -868,8 +868,8 @@
   "how": "Works by itself: each glazed window in your home counts twice when a room's light is read."
  },
  "construction.master_builder": {
-  "needs": "a carpentry bench",
-  "how": "Design a new furniture piece from parts at the carpentry bench."
+  "needs": "four planks and one part at a workbench",
+  "how": "Crouch and use planks with a stick for a chair, wool for a couch, stairs for a bench, a slab for a table, a book for a desk, a trapdoor for a cupboard, a button for a drawer or a glass pane for a shelf."
  },
  "construction.mouldings": {
   "needs": "a carpentry bench and wood",
@@ -880,12 +880,12 @@
   "how": "Build a defensive slot or hole into a wall."
  },
  "construction.one_way_pane": {
-  "needs": "a glass pane and silver",
-  "how": "Silver a glass pane; you see out while nobody sees in."
+  "needs": "a glass pane and a silver or iron nugget",
+  "how": "Right-click the pane with the nugget. Place it from indoors facing out."
  },
  "construction.rubble_fill": {
-  "needs": "a wall of stone with rubble and gravel inside",
-  "how": "Works by itself: a stone wall with a rubble core counts as solid. A hod slot opens beside your bag: it holds building blocks only."
+  "needs": "gravel and two stone faces",
+  "how": "Lay gravel between opposite stone faces. It stays up and resists blasts like stone. The hod takes building blocks."
  },
  "construction.skylights": {
   "needs": "glass in the roof, open to the sky",
@@ -896,40 +896,40 @@
   "how": "Place stained glass to give a room a decor style of its own."
  },
  "cooking.banquet": {
-  "needs": "company within 6 blocks",
-  "how": "Eat a dish with others near you; it counts as variety for each of them too."
+  "needs": "other diners within six blocks",
+  "how": "Eat within 30 seconds of each other. Everyone eating shares the variety from your dishes."
  },
  "cooking.big_pot": {
   "needs": "a cooking pot",
   "how": "Works by itself: a meal you cook in a cooking pot serves four."
  },
  "cooking.butchery": {
-  "needs": "a knife and a carcass",
-  "how": "Break a carcass into cuts at a butcher's block."
+  "needs": "a knife and fresh game",
+  "how": "Hunt with a knife in your off hand. Use Whole Game on the ground with the knife still there. You can also right-click raw chicken, beef, pork or mutton with the knife."
  },
  "cooking.canner": {
   "needs": "a kitchen and jars",
   "how": "Can a whole meal in jars; it keeps its table effects."
  },
  "cooking.clamp_storage": {
-  "needs": "roots and a spade",
-  "how": "Dig a field clamp outdoors and store roots in it."
+  "needs": "raw roots and outdoor soil or hay",
+  "how": "Crouch and use the roots outdoors to store them at quarter ageing speed. Crouch and use the same spot with an empty hand to retrieve them."
  },
  "cooking.curing_chamber": {
   "needs": "a larder",
   "how": "Hang cured cuts or cheese wheels on a larder in a cool room; each further 7 cool days adds a grade, up to 2 (a wheel counts from its first cool day)."
  },
  "cooking.feastmaker": {
-  "needs": "a feast table",
-  "how": "Serve a feast and everyone picks one table effect from the dishes."
+  "needs": "other diners within six blocks",
+  "how": "Eat together. Each diner can press Alt + Use to choose one table effect from the dishes served."
  },
  "cooking.larder_lord": {
   "needs": "a storehouse",
   "how": "Works by itself: food in containers inside your home never falls below Good while you keep it there."
  },
  "cooking.live_cultures": {
-  "needs": "a jar",
-  "how": "Keep yeast, sourdough and vinegar mothers in jars and use them to start new ferments."
+  "needs": "a storage jar and yeast, bread or vinegar",
+  "how": "Right-click the starter with a jar. Right-click sugar, flour or apple cider with the matching mother. Use it after one minute to pour."
  },
  "cooking.master_chef": {
   "needs": "a kitchen",
@@ -940,16 +940,16 @@
   "how": "Works by itself: a dish you cook at the kitchen splints the eater's worst limb, settles their stomach and warms off frost."
  },
  "cooking.seasoning": {
-  "needs": "a dish and seasonings",
-  "how": "Season a dish at the kitchen to suit one diner's favourite foods."
+  "needs": "a dish and spice mix",
+  "how": "Crouch and use the dish on a diner with spice in your other hand. For yourself, right-click the dish with spice in inventory."
  },
  "cooking.signature_dish": {
   "needs": "a kitchen and a book and quill",
   "how": "Write the dish's name on the first line of a book and quill, set it on the Cook's Table's shelf, pick the effect under Signature effect on the kitchen's panel, then cook the dish: that dish is your signature from then on."
  },
  "cooking.tavern_keeper": {
-  "needs": "a tavern room",
-  "how": "Run a tavern room where townsfolk eat and trade rumours."
+  "needs": "a dish and a townsperson in a tavern",
+  "how": "Crouch and serve a dish to hear about local requests and prices."
  },
  "cooking.trail_rations": {
   "needs": "a kitchen and meals",
@@ -4961,8 +4961,8 @@
   "how": "Alt + Use · Render dripping. Use it with raw meat to fry."
  },
  "cooking.wax_seal": {
-  "needs": "food and off-hand honeycomb",
-  "how": "Alt + Use · Seal one portion. Select again to open."
+  "needs": "wax and a filled jar or crock",
+  "how": "Alt + Use · Cap the vessel. Use an empty hand to break the seal."
  },
  "cooking.salt_down": {
   "needs": "raw meat and off-hand salt",
@@ -4973,8 +4973,8 @@
   "how": "Alt + Use · Call the party to the meal."
  },
  "cooking.stock_pot": {
-  "needs": "bone and off-hand bowl or stock and a mushroom",
-  "how": "Alt + Use · Boil stock, then add a mushroom to finish soup."
+  "needs": "bone and off-hand meat scraps, or bone broth",
+  "how": "Alt + Use · Load a hot empty pot. Serve the broth, then use it to start soup with one ingredient covered."
  },
  "enchanting.ring_test": {
   "needs": "an item in your off hand",

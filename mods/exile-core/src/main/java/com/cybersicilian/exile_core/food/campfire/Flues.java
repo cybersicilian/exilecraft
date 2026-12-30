@@ -27,10 +27,15 @@ public final class Flues {
                 .build();
     }
 
+    public static boolean chimney(net.minecraft.server.level.ServerPlayer player) {
+        return com.cybersicilian.exile_core.skills.ExileSkills.has(player,
+                com.cybersicilian.exile_core.skills.ConstructionCraftPerks.GOOD_DRAW);
+    }
+
     public static void firing(Level level, BlockPos at, net.minecraft.server.level.ServerPlayer lighter) {
         if (level.isClientSide) return;
         set(level.getChunkAt(at), at, lighter != null
-                && com.cybersicilian.exile_core.skills.FeatKit.feat(lighter, "flue") && !level.canSeeSky(at.above()));
+                && (chimney(lighter) || com.cybersicilian.exile_core.skills.FeatKit.feat(lighter, "flue") && !level.canSeeSky(at.above())));
     }
 
     public static boolean lit(BlockState s) {

@@ -59,6 +59,8 @@ public final class LevelBlockGrid implements BlockGrid {
                 || hatch(s, x, y, z)) return Kind.DOOR;
         if (!s.isAir() && RoomAirflow.window(s)) return Kind.WINDOW;
         if (s.is(Tags.Blocks.GLASS_BLOCKS) || s.is(Tags.Blocks.GLASS_PANES)) return Kind.WINDOW;
+        if (s.getBlock() instanceof com.cybersicilian.exile_core.storage.StorageBoxBlock
+                && com.cybersicilian.exile_core.skills.BuiltWork.recessed(level,cursor))return Kind.WALL;
         if (s.hasBlockEntity() && seal.test(level, cursor)) return Kind.WALL;   // a sealed belt (#2392)
         boolean solid = s.isCollisionShapeFullBlock(level, cursor);
         // Chiseled blocks in a shell must remain boundaries even when their shape is partial; a full block of

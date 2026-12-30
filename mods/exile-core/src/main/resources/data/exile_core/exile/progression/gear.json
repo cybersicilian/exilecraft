@@ -5297,6 +5297,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:silvered_pane",
+      "act": 1,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:sintering_furnace",
       "act": 9,
       "change": "keep"

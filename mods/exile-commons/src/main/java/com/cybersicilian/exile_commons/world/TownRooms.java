@@ -42,6 +42,13 @@ public final class TownRooms {
     /** The longest a clean survey stands, in ticks: one in five rebuilds looks again (#3419). */
     static final int SURVEY_MAX_TICKS = 5 * EVERY_TICKS;
 
+    static boolean builder(net.minecraft.server.MinecraftServer server, SettlementData.Town town, String perk) {
+        for (var player : server.getPlayerList().getPlayers())
+            if (!player.isSpectator() && town.member(player)
+                    && com.cybersicilian.exile_core.skills.ExileSkills.has(player,perk))return true;
+        return false;
+    }
+
     private record SurveyCache(ResourceKey<Level> dimension, int radius, int minCx, int minCz, int maxCx, int maxCz,
                                long stamp, long at, Set<String> features, @javax.annotation.Nullable BlockPos petBed,
                                Map<RoomType, Integer> counts, List<SettlementData.Town.PlacedRoom> placed,
@@ -152,6 +159,9 @@ public final class TownRooms {
             bedrooms = new ArrayList<>();   // in the order spare homes are handed out
             tavern = null;
             Set<Pos> visited = new HashSet<>();
+            HomeScore.HouseRoom hall=null;
+            var homes=new ArrayList<List<HomeScore.HouseRoom>>();
+            var bedroomIndex=new ArrayList<Integer>();
             LevelBlockGrid grid = new LevelBlockGrid(level);
             placed = new ArrayList<>();
             int[][] sides = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
@@ -190,13 +200,26 @@ public final class TownRooms {
                     if (type == RoomType.TAVERN && tavern == null) tavern = floor(room);
                     scores.add(new HomeScore.HouseRoom(type.id(), HomeScore.houseRoomScore(room, 0),
                             HomeScore.bedroomProblems(room).isEmpty()));
+                    var scored=scores.getLast();
+                    if(type.id().endsWith("_hall") && !scored.bed()
+                            && com.cybersicilian.exile_core.skills.ConstructionCraftPerks.isGrandHall(room.interior().size())
+                            && (hall==null || scored.score()>hall.score()))hall=scored;
                     kept.add(room);
                     placedAt.add(placed.size() - 1);
                 }
                 for (int j = 0; j < scores.size(); j++) {
-                    if (scores.get(j).bed()) bedrooms.add(new Bedroom(placedAt.get(j), kept.get(j).interior(), ownValue(scores, j),
-                            bedsIn(level, kept.get(j))));
+                    if (!scores.get(j).bed())continue;
+                    homes.add(scores);
+                    bedroomIndex.add(j);
+                    double own=ownValue(scores,j);
+                    bedrooms.add(new Bedroom(placedAt.get(j), kept.get(j).interior(), own,own,bedsIn(level, kept.get(j))));
                 }
+            }
+            // Cache both values. A charter member joining or leaving never invalidates the building survey.
+            if(hall!=null)for(int i=0;i<bedrooms.size();i++) {
+                var b=bedrooms.get(i);
+                var total=HomeScore.withHall(homes.get(i),bedroomIndex.get(i),hall);
+                bedrooms.set(i,new Bedroom(b.placed(),b.interior(),b.value(),total,b.beds()));
             }
             lastScanNanos = System.nanoTime() - t0;
             SURVEY_CACHE.put(cacheKey, new SurveyCache(level.dimension(), townRadius, minCx, minCz, maxCx, maxCz,
@@ -211,6 +234,7 @@ public final class TownRooms {
         // valued as that room and the house's shared rooms. The grown are placed first, so a child in their parents'
         // room never holds it. Every settler needs a bed of their own (Ian, 2026-12-11): one whose body is about and has
         // no bed is unhoused. Only one whose body is away and whose bed was never recorded takes a spare room in order.
+        boolean shared=builder(level.getServer(),town,com.cybersicilian.exile_core.skills.ConstructionCraftPerks.GRAND_HALL);
         List<Townsperson> people = new ArrayList<>(town.settlement.people);
         long day = town.settlement.day;
         people.sort(Comparator.comparing((Townsperson p) -> p.isChild(day) || p.livesAtHome(day)).thenComparing(p -> p.id));
@@ -233,7 +257,7 @@ public final class TownRooms {
                 continue;
             }
             person.housed = true;
-            person.homeValue = bedrooms.get(b).value();
+            person.homeValue = bedrooms.get(b).worth(shared);
             sleepers[b]++;
             if (owner[b] == null && !lodge[b]) owner[b] = person.id;
         }
@@ -241,7 +265,7 @@ public final class TownRooms {
         for (Townsperson person : unplaced) {
             while (next < bedrooms.size() && !open(bedrooms.get(next), lodge[next], sleepers[next], owner[next])) next++;
             person.housed = next < bedrooms.size();
-            person.homeValue = person.housed ? bedrooms.get(next).value() : 0;
+            person.homeValue = person.housed ? bedrooms.get(next).worth(shared) : 0;
             if (!person.housed) continue;
             sleepers[next]++;
             if (!lodge[next]) owner[next] = person.id;
@@ -313,7 +337,9 @@ public final class TownRooms {
     }
 
     /** A bedroom found by the survey: its place in the ledger, its cells, its worth to whoever sleeps there, its beds. */
-    private record Bedroom(int placed, Set<Pos> interior, double value, int beds) {}
+    private record Bedroom(int placed, Set<Pos> interior, double value, double communal, int beds) {
+        double worth(boolean shared) { return shared?communal:value; }
+    }
 
     /** Beds in a room, one per sleeping place (the head of a bed, where its point of interest stands). */
     private static int bedsIn(ServerLevel level, RoomScan.Room room) {

@@ -77,7 +77,8 @@ abstract class CampfireFuelMixin implements CampfireFuel {
             f.exile$setBurning(false);
             campfire.setChanged();
         }
-        if (f.exile$vented()) {
+        if (f.exile$vented() && level instanceof net.minecraft.server.level.ServerLevel server
+                && !com.cybersicilian.exile_core.skills.BuiltWork.draws(server,pos)) {
             f.exile$setVented(false);
             if (!level.isClientSide()) CampfireFuel.sync(level, pos, state);
         }

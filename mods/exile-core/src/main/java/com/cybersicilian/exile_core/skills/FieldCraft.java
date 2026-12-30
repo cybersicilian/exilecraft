@@ -2,6 +2,9 @@ package com.cybersicilian.exile_core.skills;
 
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.pottery.ClaySeams;
+import com.cybersicilian.exile_core.pottery.PotteryStorageBlock;
+import com.cybersicilian.exile_core.pottery.PotteryStorageBlockEntity;
+import com.cybersicilian.exile_core.compat.fd.FarmersPot;
 import com.cybersicilian.exile_core.company.Fellows;
 import com.cybersicilian.exile_core.cue.Cue;
 import java.util.*;
@@ -50,11 +53,7 @@ public final class FieldCraft {
         add("arson.tinder_bundle", "grass or straw and off-hand string", "Tie a dry bundle to light a campfire even in rain.",
                 c -> c.hand(".*grass|.*straw|wheat") && c.o.is(Items.STRING), c -> { c.o.shrink(1); return tinder(c,"Tinder bundle"); });
         add("cooking.laid_ready", "ingredients on the ground beside a cooking pot", "Stir in the next item in drop order.",
-                c -> c.edit() && c.at(".*cooking_pot"), c -> {
-            boolean inserted=false;
-            for(int i=0;i<16 && load(c);i++) inserted=true;
-            return inserted;
-        });
+                c -> c.edit() && c.at(".*cooking_pot"), FieldCraft::load);
         add("cooking.render", "fat or raw pork and a hot pan", "Render dripping. Use it with raw meat to fry.",
                 c -> heat(c) && (c.hand(".*fat|porkchop") || marked(c.h,"fat") && c.off(MEAT)), c -> {
             if(!marked(c.h,"fat")) return product(c,Items.HONEYCOMB,"Dripping","fat");
@@ -62,17 +61,19 @@ public final class FieldCraft {
             if(meal.isEmpty()) return false;
             c.o.shrink(1); return c.make(Cooking.dishCooked(c.p,meal,c.l,null));
         });
-        add("cooking.wax_seal", "food and off-hand honeycomb", "Seal one portion. Select again to open.",
-                c -> FoodStacks.food(c.h)!=null && (c.o.is(Items.HONEYCOMB) || marked(c.h,"sealed")), c -> seal(c));
+        add("cooking.wax_seal", "wax and a filled jar or crock", "Cap the vessel. Use an empty hand to break the seal.",
+                c -> marked(c.h,"sealed") && FoodStacks.food(c.h)!=null || c.edit()
+                        && (c.h.is(PotteryStorageBlock.WAX) || c.h.is(Items.HONEYCOMB))
+                        && c.l.getBlockEntity(c.b) instanceof PotteryStorageBlockEntity jar && !jar.sealed() && jar.holdsFood(),
+                FieldCraft::seal);
         add("cooking.salt_down", "raw meat and off-hand salt", "Salt one portion.",
                 c -> c.hand(MEAT) && c.off(".*salt") && !c.h.has(Pelts.SALTED.get()), c -> cure(c,false));
         add("cooking.dinner_bell", "a bell beside your table", "Call the party to the meal.",
-                c -> c.at(".*bell"), c -> { sound(c.p,SoundEvents.BELL_BLOCK,1); FieldWays.party(c,c.b); return true; });
-        add("cooking.stock_pot", "bone and off-hand bowl or stock and a mushroom", "Boil stock, then add a mushroom to finish soup.",
-                c -> heat(c) && (c.h.is(Items.BONE) && c.o.is(Items.BOWL) || marked(c.h,"stock") && c.off(".*mushroom")), c -> {
-            c.o.shrink(1);
-            return c.h.is(Items.BONE)?product(c,Items.BOWL,"Stock","stock"):c.make(new ItemStack(Items.MUSHROOM_STEW));
-        });
+                c -> c.edit() && c.s.getBlock() instanceof BellBlock && laidTable(c)!=null, FieldCraft::ring);
+        add("cooking.stock_pot", "bone and off-hand meat scraps, or bone broth",
+                "Load a hot empty pot. Serve the broth, then use it to start soup with one ingredient covered.",
+                c -> c.edit() && (c.h.is(Items.BONE) && isItem(c.o,"garnished:meat_scraps") || isItem(c.h,"farmersdelight:bone_broth") || marked(c.h,"stock"))
+                        && FarmersPot.heated(c.l,c.b) && FarmersPot.isEmpty(c.l,c.b), FieldCraft::stock);
         add("digging.sift", "gravel and off-hand mesh or net", "Sift for flint.",
                 c -> c.h.is(Items.GRAVEL) && c.off(".*(mesh|net|sieve|bars)"), c -> c.make(new ItemStack(Items.FLINT)));
         add("dyeing.swatch", "dye and off-hand paper", "Preview a swatch without spending dye.",
@@ -202,18 +203,20 @@ public final class FieldCraft {
         c.o.shrink(1); return c.make(piece);
     }
     static boolean seal(PerkAction c) {
-        ItemStack out=c.h.copyWithCount(1);
-        var stamp=out.get(ExileFood.STAMP.get());
-        long today=FoodStacks.today(c.l);
-        if(marked(out,"sealed")) {
-            long age=tag(out).getLong("age"); mark(out,"sealed","");
-            if(stamp!=null) out.set(ExileFood.STAMP.get(),FoodStamp.of(today-age,stamp.grade(),stamp.cookLevel(),FoodStacks.shelf(out,FoodStacks.food(out))));
-        } else {
-            mark(out,"sealed","1");
-            CustomData.update(DataComponents.CUSTOM_DATA,out,d->d.putLong("age",stamp==null?0:today-stamp.batchDay()));
-            c.o.shrink(1);
+        if(marked(c.h,"sealed")) { // Open portions kept from older saves.
+            ItemStack out=c.h.copyWithCount(1);
+            var stamp=out.get(ExileFood.STAMP.get());
+            long age=tag(out).getLong("age");
+            mark(out,"sealed","");
+            if(stamp!=null) out.set(ExileFood.STAMP.get(),FoodStamp.of(FoodStacks.today(c.l)-age,
+                    stamp.grade(),stamp.cookLevel(),FoodStacks.shelf(out,FoodStacks.food(out))));
+            return c.make(out);
         }
-        return c.make(out);
+        if(!(c.l.getBlockEntity(c.b) instanceof PotteryStorageBlockEntity jar))return false;
+        jar.setSealed(true);
+        if(!c.p.getAbilities().instabuild)c.h.shrink(1);
+        Cue.burst(c.l,c.b.getCenter().add(0,.4,0),SoundEvents.HONEYCOMB_WAX_ON,1f,1f,ParticleTypes.WAX_ON,8);
+        return true;
     }
     public static boolean sealed(ItemStack h) { return h.has(DataComponents.CUSTOM_DATA) && (marked(h,"sealed") || marked(h,"fleshed")); }
     static boolean fit(PerkAction c) {
@@ -243,13 +246,65 @@ public final class FieldCraft {
     static boolean load(PerkAction c) {
         var inputs=c.l.getCapability(Capabilities.ItemHandler.BLOCK,c.b,Direction.UP);
         if(inputs==null) return false;
-        var items=c.l.getEntitiesOfClass(ItemEntity.class,new AABB(c.b).inflate(1.5));
-        items.sort(Comparator.comparingInt(Entity::getId));
-        for(var i:items) if(!i.hasPickUpDelay() && i.getOwner()==c.p && !i.getItem().isEmpty() && i.getItem().has(DataComponents.FOOD)
-                && ItemHandlerHelper.insertItemStacked(inputs,i.getItem().copyWithCount(1),false).isEmpty()) {
-            i.setItem(i.getItem().copyWithCount(i.getItem().getCount()-1)); return true;
+        var first=c.l.getEntitiesOfClass(ItemEntity.class,new AABB(c.b).inflate(1.5),
+                i->i.isAlive() && i.getOwner()==c.p && (i.getTarget()==null || i.getTarget().equals(c.p.getUUID())))
+                .stream().min(Comparator.comparingInt(ItemEntity::getAge).reversed().thenComparingInt(Entity::getId)).orElse(null);
+        if(first==null || first.hasPickUpDelay())return false;
+        var stack=first.getItem();
+        // Repeated ingredients must occupy separate pot slots. Never leapfrog an earlier drop.
+        for(int slot=0;slot<inputs.getSlots();slot++) {
+            if(!inputs.getStackInSlot(slot).isEmpty() || !inputs.insertItem(slot,stack.copyWithCount(1),false).isEmpty())continue;
+            if(stack.getCount()==1)first.discard();
+            else first.setItem(stack.copyWithCount(stack.getCount()-1));
+            Cue.burst(c.l,c.b.getCenter().add(0,.4,0),SoundEvents.BUCKET_EMPTY,0.4f,1.4f,ParticleTypes.SPLASH,4);
+            return true;
         }
         return false;
+    }
+
+    private static boolean isItem(ItemStack stack,String id) {
+        return !stack.isEmpty() && BuiltInRegistries.ITEM.getKey(stack.getItem()).toString().equals(id);
+    }
+
+    static boolean stock(PerkAction c) {
+        boolean boil=c.h.is(Items.BONE);
+        var first=boil?c.h.copyWithCount(1):marked(c.h,"stock")?item("farmersdelight:bone_broth"):c.h.copyWithCount(1);
+        if(first.isEmpty() || !boil && FoodStacks.stage(first,FoodStacks.today(c.l))==com.cybersicilian.exile.rules.Spoilage.Stage.ROTTEN)return false;
+        first.set(DataComponents.ITEM_NAME,Component.literal(boil?"Stock Bone":"Soup Stock"));
+        var portions=boil?List.of(first,c.o.copyWithCount(1)):List.of(first);
+        if(!FarmersPot.load(c.l,c.b,portions,ItemStack.EMPTY))return false;
+        c.h.shrink(1);
+        if(boil)c.o.shrink(1);
+        return true;
+    }
+
+    static BlockPos laidTable(PerkAction c) {
+        for(var b:BlockPos.betweenClosed(c.b.offset(-2,-1,-2),c.b.offset(2,1,2))) {
+            if(!c.l.hasChunkAt(b))continue;
+            if(EatingPerks.hasSpread(c.l,b))return b.immutable();
+            if(c.l.getBlockEntity(b) instanceof com.cybersicilian.exile_core.food.kitchen.CooksTableBlockEntity table
+                    && table.hasMeal())return b.immutable();
+            String type=name(c.l.getBlockState(b));
+            if(!(type.equals("table") || type.endsWith("_table") && !type.endsWith("crafting_table")))continue;
+            var food=c.l.getBlockState(b.above());
+            if(food.getBlock() instanceof CakeBlock || name(food).endsWith("_feast")
+                    || FoodStacks.food(new ItemStack(food.getBlock()))!=null)return b.immutable();
+            for(var entity:c.l.getEntitiesOfClass(Entity.class,new AABB(b.above()).inflate(0,.2,0))) {
+                var stack=entity instanceof ItemEntity drop?drop.getItem():
+                        entity instanceof net.minecraft.world.entity.decoration.ItemFrame f?f.getItem():ItemStack.EMPTY;
+                if(!stack.isEmpty() && FoodStacks.food(stack)!=null)return b.immutable();
+            }
+        }
+        return null;
+    }
+
+    static boolean ring(PerkAction c) {
+        var table=laidTable(c);
+        if(table==null || !(c.s.getBlock() instanceof BellBlock bell) || !bell.attemptToRing(c.p,c.l,c.b,null))return false;
+        FieldWays.party(c,table);
+        for(var guest:Fellows.partyAwake(c.p))
+            guest.displayClientMessage(Component.literal("Dinner · "+c.l.dimension().location().getPath()+" · "+table.toShortString()),false);
+        return true;
     }
     static void tick(ServerPlayer p) {
         if(p.tickCount%100==0 && marked(p.getOffhandItem(),"setting")) fx(p,MobEffects.LUCK,120);

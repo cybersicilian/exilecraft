@@ -43,6 +43,7 @@ import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.level.ExplosionEvent;
 
 public final class FieldMarks extends SavedData {
+    final java.util.ArrayDeque<Long> cracks=new java.util.ArrayDeque<>();
     final Set<BlockPos> wells = new HashSet<>();
     public static boolean oasis(ServerLevel level, BlockPos pos) {
         var marks = get(level);
@@ -61,6 +62,7 @@ public final class FieldMarks extends SavedData {
     }
     private static FieldMarks load(CompoundTag n,HolderLookup.Provider reg) {
         var data=new FieldMarks();
+        for(long pos:n.getLongArray("cracks"))data.cracks.add(pos);
         for(var entry:n.getList("sites",10)) {
             CompoundTag t=(CompoundTag)entry;
             data.sites.put(t.getLong("pos"),t);
@@ -75,6 +77,7 @@ public final class FieldMarks extends SavedData {
         return data;
     }
     @Override public CompoundTag save(CompoundTag n,HolderLookup.Provider reg) {
+        if(!cracks.isEmpty())n.putLongArray("cracks",cracks.stream().mapToLong(Long::longValue).toArray());
         var savedZones = new ListTag();
         zones.values().forEach(zone -> savedZones.add(zone.copy()));
         n.put("raidZones", savedZones);
@@ -350,6 +353,10 @@ public final class FieldMarks extends SavedData {
     }
     static void drops(net.neoforged.neoforge.event.level.BlockDropsEvent e) {
         if(!(e.getLevel() instanceof ServerLevel l)) return;
+        if(markedAt(l,e.getPos(),FieldClamp.SITE)) {
+            FieldClamp.spill(l,e.getPos(),get(l).sites.get(e.getPos().asLong()));
+            return;
+        }
         LivingRock.rubble(l,e);
         if(markedAt(l,e.getPos(),"score")) { cut(e,l); return; }
         if(markedAt(l,e.getPos(),CrystalGrowth.SITE)) { CrystalGrowth.harvest(l,e); return; }
@@ -370,7 +377,7 @@ public final class FieldMarks extends SavedData {
     static void clear(BlockEvent.BreakEvent e) {
         if(!(e.getLevel() instanceof ServerLevel l)) return;
         var m=get(l); var t=m.sites.get(e.getPos().asLong());
-        if(t==null || Set.of(CrystalGrowth.SITE,"score","wall").contains(t.getString("kind"))) return;
+        if(t==null || Set.of(FieldClamp.SITE,CrystalGrowth.SITE,"score","wall").contains(t.getString("kind"))) return;
         m.wells.remove(e.getPos());
         if(t.contains("hat")) Block.popResource(l,e.getPos(),ItemStack.parseOptional(l.registryAccess(),t.getCompound("hat")));
         if(t.getString("kind").equals("snow")) Block.popResource(l,e.getPos(),new ItemStack(Items.SNOWBALL,t.getInt("count")));
@@ -381,6 +388,12 @@ public final class FieldMarks extends SavedData {
         var t=get(p.serverLevel()).sites.get(e.getPos().asLong());
         if(t==null) return;
         switch(t.getString("kind")) {
+            case FieldClamp.SITE -> {
+                if(p.isShiftKeyDown() && e.getItemStack().isEmpty() && FieldClamp.take(p,e.getPos(),t)){
+                    e.setCanceled(true);
+                    e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
+                }
+            }
             case "lesson" -> Teaching.readBoard(p,t);
             case "paper","milestone" -> tell(p,p,t.getString("label"));
             case "fence" -> Cue.show(p,e.getPos(),new ItemStack(Items.GOLD_NUGGET));
@@ -389,6 +402,7 @@ public final class FieldMarks extends SavedData {
     static void tick(LevelTickEvent.Post e) {
         if(!(e.getLevel() instanceof ServerLevel l) || l.getGameTime()%10!=0) return;
         var m=get(l);
+        BuiltWork.repair(l,m);
         for(var t:List.copyOf(m.sites.values())) {
             var pos=BlockPos.of(t.getLong("pos"));
             if(!l.hasChunkAt(pos)) {
@@ -403,6 +417,11 @@ public final class FieldMarks extends SavedData {
     static boolean run(ServerLevel l,BlockPos b,CompoundTag t) {
         String k=t.getString("kind"); var s=l.getBlockState(b);
         boolean end=l.getGameTime()>=t.getLong("end");
+        if(k.equals(FieldClamp.SITE)){
+            if(name(s).equals(t.getString("block")))return true;
+            FieldClamp.spill(l,b,t);
+            return false;
+        }
         if(k.equals("mortar") || k.equals("pestFree") || k.equals("sluice") || k.equals("oasis"))return name(s).equals(t.getString("block"));
         if(k.equals(CrystalGrowth.SITE))return CrystalGrowth.tick(l,b,t);
         if(k.equals("gilded"))return ArcanePages.lit(l,b,t);

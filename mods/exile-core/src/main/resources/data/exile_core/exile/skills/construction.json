@@ -81,16 +81,16 @@
           "name": "Creaky Boards",
           "text": "boards you lay creak under any foot but yours, so you hear who walks your floors",
           "level": 10,
-          "needs": "wooden floor boards you laid",
-          "how": "Works by itself: a creak sounds when anyone but you steps on boards you laid."
+          "needs": "planks",
+          "how": "Lay planks and listen for other footsteps on them. Stay nearby to see who stepped there."
         },
         {
           "id": "built_ins",
           "name": "Built-ins",
           "text": "a cupboard or shelf you build into a wall holds things like a chest and counts as furniture",
           "level": 15,
-          "needs": "a cupboard or shelf",
-          "how": "Build a cupboard or shelf into a wall; it opens like a chest."
+          "needs": "an empty chest or barrel",
+          "how": "Crouch and use it on planks or a bookshelf to install a cupboard in the wall."
         },
         {
           "id": "mouldings",
@@ -124,8 +124,8 @@
           "name": "Master Builder",
           "text": "design your own furniture pieces from parts",
           "level": 90,
-          "needs": "a carpentry bench",
-          "how": "Design a new furniture piece from parts at the carpentry bench."
+          "needs": "four planks and one part at a workbench",
+          "how": "Crouch and use planks with a stick for a chair, wool for a couch, stairs for a bench, a slab for a table, a book for a desk, a trapdoor for a cupboard, a button for a drawer or a glass pane for a shelf."
         }
       ]
     },
@@ -141,16 +141,16 @@
           "grants": {
             "kind_slot.hod": 1
           },
-          "needs": "a wall of stone with rubble and gravel inside",
-          "how": "Works by itself: a stone wall with a rubble core counts as solid. A hod slot opens beside your bag: it holds building blocks only."
+          "needs": "gravel and two stone faces",
+          "how": "Lay gravel between opposite stone faces. It stays up and resists blasts like stone. The hod takes building blocks."
         },
         {
           "id": "good_draw",
           "name": "Good Draw",
           "text": "a fireplace you build carries its smoke up and out, so it never fills the room",
           "level": 10,
-          "needs": "a fireplace you built",
-          "how": "Works by itself: a fireplace you build lets its smoke out, so the room never fills."
+          "needs": "a fireplace",
+          "how": "Build a campfire or light a hearth. Its smoke escapes above the roof."
         },
         {
           "id": "dry_stone",
@@ -160,16 +160,16 @@
           "grants": {
             "kind_slot.hod": 1
           },
-          "needs": "stone laid without mortar",
-          "how": "Works by itself: mortarless stone walls you lay drain water and never crack. A second hod slot opens beside your bag."
+          "needs": "stone or masonry",
+          "how": "Walls you lay drain water and resist cracks. A second hod slot holds building blocks."
         },
         {
           "id": "arches",
           "name": "Arches",
           "text": "arches and vaults that span gaps without supports",
           "level": 25,
-          "needs": "stone blocks",
-          "how": "Place an arch or vault over a gap; it needs no supports."
+          "needs": "stone supports with a gap of 3 to 13 blocks",
+          "how": "Crouch and use masonry on the inside face of a support. Matching rows to the right form a vault when you have enough stone."
         },
         {
           "id": "murder_holes",
@@ -184,16 +184,16 @@
           "name": "Breach Mender",
           "text": "repairs in your town are free",
           "level": 65,
-          "needs": "",
-          "how": "Works by itself: repairs to your town's walls cost nothing."
+          "needs": "a builder in your chartered town",
+          "how": "Be present at dawn when repairs start. Your town pays no timber or stone for those repairs."
         },
         {
           "id": "bastion",
           "name": "Bastion",
           "text": "walls you laid repair themselves overnight",
           "level": 90,
-          "needs": "walls you laid",
-          "how": "Works by itself: walls you laid mend themselves overnight."
+          "needs": "masonry you lay",
+          "how": "Your cracked or blasted walls mend at night. Keep the gap clear."
         }
       ]
     },
@@ -214,8 +214,8 @@
           "name": "One-Way Pane",
           "text": "a pane you silver lets you see out while nobody sees in",
           "level": 10,
-          "needs": "a glass pane and silver",
-          "how": "Silver a glass pane; you see out while nobody sees in."
+          "needs": "a glass pane and a silver or iron nugget",
+          "how": "Right-click the pane with the nugget. Place it from indoors facing out."
         },
         {
           "id": "leaded_lights",
@@ -254,8 +254,8 @@
           "name": "Grand Hall",
           "text": "a hall counts toward every resident's home score",
           "level": 90,
-          "needs": "a large hall you built",
-          "how": "Works by itself: a hall you build counts toward every resident's home score."
+          "needs": "a hall of at least 200 interior blocks",
+          "how": "In your chartered town the best qualifying hall contributes to every resident’s home score while you are online."
         }
       ]
     }

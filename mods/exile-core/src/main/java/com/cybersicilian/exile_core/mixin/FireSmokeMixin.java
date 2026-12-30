@@ -17,6 +17,9 @@ abstract class FireSmokeMixin {
     private boolean exile$smoke(Level level, ParticleOptions kind, double x, double y, double z,
             double vx, double vy, double vz,
             @com.llamalad7.mixinextras.sugar.Local(argsOnly = true) BlockPos pos) {
-        return kind != ParticleTypes.LARGE_SMOKE && kind != ParticleTypes.SMOKE || !Flues.vented(level, pos);
+        if(kind!=ParticleTypes.LARGE_SMOKE && kind!=ParticleTypes.SMOKE || !Flues.vented(level,pos))return true;
+        var exit=level.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING,pos);
+        if(!level.isOutsideBuildHeight(exit))level.addParticle(kind,x,Math.max(y,exit.getY()+.1),z,vx,vy,vz);
+        return false;
     }
 }

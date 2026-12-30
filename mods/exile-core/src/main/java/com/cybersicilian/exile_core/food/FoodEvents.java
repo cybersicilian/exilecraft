@@ -94,7 +94,7 @@ public final class FoodEvents {
                 .filter(id -> !Characters.account(player.server, id).equals(player.getUUID()))
                 .map(id -> Characters.awake(player.server, id)).orElse(null);
         // tastes by species (#1791): a relished food counts for a little more in the stomach, a disliked one for less
-        Tastes.Taste taste = CookingPerks.seasoned(eaten)
+        Tastes.Taste taste = CookingPerks.suits(eaten, player)
                 ? Tastes.Taste.RELISH
                 : Palates.taste(player.getData(Characters.DATA).species(), eaten, food.tier());
         var meal = com.cybersicilian.exile_core.skills.FeatMeals.share(player, food.calories(),
@@ -139,7 +139,7 @@ public final class FoodEvents {
             // eaten in a dining room the effect lasts half as long again (house/RoomUses, 2026-12-09)
             state.addTableEffect(com.cybersicilian.exile_core.house.RoomUses.dine(player, scaled, now));
         }
-        CookingPerks.shareFeast(player, applied, now);
+        com.cybersicilian.exile_core.skills.SharedTable.eat(player,food,applied,now);
         com.cybersicilian.exile_core.alchemy.AlchemyPerks.onEatInfused(player, eaten);
         if (!applied.isEmpty() && player.level() instanceof net.minecraft.server.level.ServerLevel sl) {
             // a good table: a contented glow off you; the effect and its time left live on the Ledger's Meals page

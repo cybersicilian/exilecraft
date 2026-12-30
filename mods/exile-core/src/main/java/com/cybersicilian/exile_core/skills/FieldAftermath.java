@@ -85,7 +85,8 @@ final class FieldAftermath {
             for(var q:Fellows.partyNear(p,p.position(),24)) if(q!=p && has(q,"undertaking.lay_out")) {
                 state(q).putUUID("friend",p.getUUID()); start(q,"fallen",6000);
             }
-        } else if(e.getEntity() instanceof Animal animal && e.getSource().getEntity() instanceof ServerPlayer p && has(p,"hunting.carry_pole")) {
+        } else if(e.getEntity() instanceof Animal animal && e.getSource().getEntity() instanceof ServerPlayer p && (has(p,"hunting.carry_pole")
+                || p.getOffhandItem().is(HuntingPerks.KNIVES) && has(p,"cooking.butchery"))) {
             FieldGear.kill(e,animal,p);
         }
     }

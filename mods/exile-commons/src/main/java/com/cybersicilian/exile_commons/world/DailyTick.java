@@ -121,6 +121,8 @@ public final class DailyTick {
             });
             com.cybersicilian.exile_commons.economy.Tier was = town.settlement.tier;
             var materials = town.shelves.beforeWork(town.settlement.market.stockView(), goods.workshops()::uses);
+            town.settlement.rebuilding.freeRepair = TownRooms.builder(server,town,
+                    com.cybersicilian.exile_core.skills.ConstructionCraftPerks.BREACH_MENDER);
             Settlement.DayReport report = town.settlement.step(goods, professions, UUID::randomUUID,
                     () -> world.flatMap(l -> SpecialistArrivals.next(l, town)));
             town.shelves.afterWork(materials, town.settlement.market.stockView());

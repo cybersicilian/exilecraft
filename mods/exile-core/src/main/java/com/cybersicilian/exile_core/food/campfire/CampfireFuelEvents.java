@@ -39,7 +39,8 @@ public final class CampfireFuelEvents {
         if (!level.hasChunkAt(pos)) return;
         var state = level.getBlockState(pos);
         if (Flues.lit(state)) {
-            if (com.cybersicilian.exile_core.skills.FeatKit.feat(player, "flue") && !level.canSeeSky(pos.above()))
+            if (state.getBlock() instanceof net.minecraft.world.level.block.BaseFireBlock && Flues.chimney(player)
+                    || com.cybersicilian.exile_core.skills.FeatKit.feat(player, "flue") && !level.canSeeSky(pos.above()))
                 Flues.set(level.getChunkAt(pos), pos, true);
             return;
         }
@@ -47,7 +48,8 @@ public final class CampfireFuelEvents {
                 || !(level.getBlockEntity(pos) instanceof CampfireBlockEntity fire)) return;
         var fuel = CampfireFuel.of(fire);
         if (fuel.exile$burning()) return;
-        boolean vent = com.cybersicilian.exile_core.skills.FeatKit.feat(player, "flue")
+        boolean vent = com.cybersicilian.exile_core.skills.BuiltWork.draws(level,pos)
+                || com.cybersicilian.exile_core.skills.FeatKit.feat(player, "flue")
                 && !level.canSeeSky(pos.above());
         if (fuel.exile$vented() != vent) {
             fuel.exile$setVented(vent);

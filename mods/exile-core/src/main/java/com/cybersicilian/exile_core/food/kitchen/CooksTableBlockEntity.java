@@ -200,6 +200,8 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
     /** A townsperson's finished dish waiting on the table, or empty. */
     ItemStack ready() { return ready; }
 
+    public boolean hasMeal() { return !ready.isEmpty() && FoodStacks.food(ready)!=null; }
+
     /** Puts {@code recipe} on the board: the dish a use on the board cooks next. */
     void show(ResourceLocation recipe) {
         if (recipe(recipe) == null) return;

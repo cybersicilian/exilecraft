@@ -370,6 +370,7 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
         }
         // Talking opens the box with their line and buttons (TownTalk), as Terraria's townsfolk talk.
         if (player instanceof net.minecraft.server.level.ServerPlayer sp && !isSleeping()) {
+            if (hand == InteractionHand.MAIN_HAND && TavernMeals.serve(sp,this))return InteractionResult.SUCCESS;
             if (hand == InteractionHand.MAIN_HAND && TownGestures.tryUse(sp, this)) return InteractionResult.SUCCESS;
             TownTalk.greet(sp, this);
             if (!isBaby()) TownGestures.hint(sp);

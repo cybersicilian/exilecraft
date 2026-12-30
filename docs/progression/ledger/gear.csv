@@ -288,6 +288,7 @@ exile_core,exile_core:unfired_axe_head_mould,Unfired Axe Head Mould,item,0,Clay 
 exile_core,exile_core:axe_head_mould,Axe Head Mould,item,0,Unfired Axe Head Mould fired in a pit kiln,,,,keep,none,,#165 Act 0 pottery
 exile_core,exile_core:unfired_blade_mould,Unfired Blade Mould,item,0,Clay formed by hand (16 voxels a clay ball),,,,keep,none,,#165 Act 0 pottery: fire it in a pit kiln
 exile_core,exile_core:blade_mould,Blade Mould,item,0,Unfired Blade Mould fired in a pit kiln,,,,keep,none,,#165 Act 0 pottery
+exile_core,exile_core:silvered_pane,One-Way Pane,block,1,Silver a glass pane with a nugget using One-Way Pane,,,,keep,none,,
 exile_core,exile_core:unfired_guard,Unfired Guard,item,0,Shape two clay blocks on a board with Terracotta Guard,,,,keep,none,,
 exile_core,exile_core:fired_guard,Terracotta Guard,item,0,Fire an Unfired Guard in a kiln,,,,keep,none,,
 exile_core,exile_core:unfired_bowl,Unfired Bowl,item,0,Clay formed by hand (16 voxels a clay ball),,,,keep,none,,#165 Act 0 pottery: fire it in a pit kiln
