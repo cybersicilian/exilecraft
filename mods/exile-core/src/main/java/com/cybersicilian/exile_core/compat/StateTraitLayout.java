@@ -113,9 +113,8 @@ public final class StateTraitLayout {
             }
             slot = src.var;
         }
-        // NeoForge delegates isAir to Block.isAir(state). The old private boolean is
-        // still written once. Preserve the source read but omit the unused copy.
-        if (full) removeUnusedAirCopy(state, init);
+        // BlockBehaviour.isAir(BlockState) reads the private isAir field as a
+        // nestmate. Keep it and its original write even when all local reads delegate.
         // Validate both sequences before changing either. No call separates the
         // field reads within one group. Keep each group's first receiver on the stack.
         state.fields.removeAll(fields);
@@ -136,28 +135,6 @@ public final class StateTraitLayout {
             }
         }
         return true;
-    }
-
-    private static void removeUnusedAirCopy(ClassNode state, MethodNode init) {
-        var field = state.fields.stream().filter(f -> f.name.equals("isAir")).findFirst().orElse(null);
-        if (field == null || !field.desc.equals("Z") || field.access != (ACC_PRIVATE | ACC_FINAL)
-                || field.visibleAnnotations != null || field.invisibleAnnotations != null) return;
-        FieldInsnNode write = null;
-        boolean delegates = false;
-        for (var method : state.methods) for (var op : method.instructions) {
-            if (method.name.equals("isAir") && method.desc.equals("()Z") && op instanceof MethodInsnNode call
-                    && call.owner.equals("net/minecraft/world/level/block/Block") && call.name.equals("isAir")
-                    && call.desc.equals("(Lnet/minecraft/world/level/block/state/BlockState;)Z")) delegates = true;
-            if (!(op instanceof FieldInsnNode f) || !isFlag(f, STATE, "isAir")) continue;
-            if (method != init || f.getOpcode() != PUTFIELD || write != null
-                    || !(f.getPrevious() instanceof FieldInsnNode from) || from.getOpcode() != GETFIELD
-                    || !isFlag(from, BLOCK + "$Properties", "isAir")) return;
-            write = f;
-        }
-        if (delegates && write != null) {
-            init.instructions.set(write, new InsnNode(POP2));
-            state.fields.remove(field);
-        }
     }
 
     private static void combine(ClassNode state, MethodNode init, List<FieldInsnNode> writes, List<Copy> copies,

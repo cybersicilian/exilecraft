@@ -30,11 +30,11 @@ final class ReadLayouts {
                     case "Stock" -> compact ? 120 : 128;
                     case "Reactions" -> 120;
                     case "Full" -> 88;
-                    case "Lighting" -> 80;
+                    case "Lighting" -> compact ? 80 : 88;
                     default -> throw new AssertionError(kind);
                 };
                 assert plain == expected - (extra.isEmpty() ? 0 : 8) : key + " " + plain;
-                assert views == plain + (!compact && kind.equals("Lighting") ? 8 : 0);
+                assert views == plain + (!compact && kind.equals("Full") ? 8 : 0);
                 System.out.printf("%s %d %d%n", key, plain, views);
             }
         }
