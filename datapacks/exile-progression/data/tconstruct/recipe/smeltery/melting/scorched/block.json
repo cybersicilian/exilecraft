@@ -1,0 +1,12 @@
+{
+  "type": "tconstruct:melting",
+  "neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "tconstruct"}],
+  "ingredient": [
+    {"tag": "tconstruct:scorched_blocks"},
+    {"item": "tconstruct:scorched_ladder"},
+    {"item": "tconstruct:scorched_lamp"}
+  ],
+  "result": {"amount": 1000, "fluid": "tconstruct:scorched_stone"},
+  "temperature": 500,
+  "time": 100
+}

@@ -1,0 +1,12 @@
+{
+  "type": "tconstruct:melting",
+  "neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "tconstruct"}],
+  "ingredient": [
+    {"tag": "tconstruct:seared_blocks"},
+    {"item": "tconstruct:seared_ladder"},
+    {"item": "tconstruct:seared_lamp"}
+  ],
+  "result": {"amount": 1000, "fluid": "tconstruct:seared_stone"},
+  "temperature": 600,
+  "time": 107
+}
