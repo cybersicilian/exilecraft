@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import com.cybersicilian.exile.rules.economy.Appetites;
 import com.cybersicilian.exile_commons.economy.trade.ShopRoster;
 import com.cybersicilian.exile_commons.room.RoomType;
+import com.cybersicilian.exile_commons.town.ChainReadout;
 import com.cybersicilian.exile_commons.town.Profession;
 import com.cybersicilian.exile_commons.town.RoomVerbs;
 import com.cybersicilian.exile_commons.town.Settlement;
@@ -296,7 +297,11 @@ class ManufacturingTest {
         var bought = new HashSet<String>();
         var refilled = new TreeSet<String>();
         for (int day = 1; day <= 84; day++) {
+            var forecast = ChainReadout.of(s, goods, jobs);
             var made = s.step(goods, jobs, UUID::randomUUID).produced();
+            for (var line : forecast) {
+                assertEquals(line.made(), made.getOrDefault(line.good(), 0.0), 1e-6, day + " " + line.good());
+            }
             for (String good : List.of("boards", "pegs", "cordage", "frames", "hinges", "iron_sheet", "panes")) {
                 if (made.getOrDefault(good, 0.0) > 0) {
                     seen.add(good);
