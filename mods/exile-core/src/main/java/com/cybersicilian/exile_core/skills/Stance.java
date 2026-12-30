@@ -85,7 +85,14 @@ public final class Stance {
         Edges e = EDGES.computeIfAbsent(p.getUUID(), k -> new Edges());
         long now = p.level().getGameTime();
         boolean crouching = p.isShiftKeyDown(), sprinting = p.isSprinting();
+        if (sliding(p) && (now>=SLIDES.get(p) || p.isPassenger() || p.isInWater() || p.horizontalCollision || !p.isAlive())) {
+            SLIDES.remove(p);
+            if (p.getForcedPose()==net.minecraft.world.entity.Pose.SWIMMING) p.setForcedPose(null);
+            FightSync.send(p,false);
+        }
         if (crouching && !e.crouching) {
+            if (e.sprinting && p.onGround() && !p.isPassenger() && !p.isInWater() && p.getForcedPose()==null
+                    && ExileSkills.has(p,"sprinting.slide")) slide(p);
             e.crouchedAt = now;
             e.crouchedFrom = p.position();
         }
@@ -97,6 +104,20 @@ public final class Stance {
         if (sprinting && !e.sprinting) e.sprintedAt = now;
         e.crouching = crouching;
         e.sprinting = sprinting;
+    }
+
+    private static final Map<ServerPlayer,Long> SLIDES = new java.util.WeakHashMap<>();
+
+    static boolean sliding(ServerPlayer p) { return SLIDES.containsKey(p); }
+
+    private static void slide(ServerPlayer p) {
+        var direction=p.getKnownMovement().multiply(1,0,1);
+        if (direction.lengthSqr()<.001) return;
+        SLIDES.put(p,p.level().getGameTime()+12);
+        p.setForcedPose(net.minecraft.world.entity.Pose.SWIMMING);
+        p.setPose(net.minecraft.world.entity.Pose.SWIMMING);
+        PerkAction.push(p,direction.normalize().scale(.58));
+        FightSync.send(p,false);
     }
 
     private static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {

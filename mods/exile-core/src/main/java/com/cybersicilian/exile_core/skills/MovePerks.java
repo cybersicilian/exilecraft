@@ -10,8 +10,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BiomeTags;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -91,17 +89,19 @@ public final class MovePerks {
     }
 
     private static void onFall(LivingFallEvent e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || e.getDistance() < DROP || !NicheActs.real(p)) return;
+        if (!(e.getEntity() instanceof ServerPlayer p) || e.getDistance() < .5F || !NicheActs.real(p)) return;
         List<LivingEntity> under = p.level().getEntitiesOfClass(LivingEntity.class,
                 p.getBoundingBox().expandTowards(0, -0.6, 0), le -> le != p && le.isAlive());
         if (under.isEmpty()) return;
-        LivingEntity foe = under.get(0);
-        if (ExileSkills.has(p, POUNCE) && !foe.getType().is(Tags.EntityTypes.BOSSES)) {
-            foe.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 50, 4));
-            foe.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 50, 1));
-            p.serverLevel().sendParticles(ParticleTypes.CRIT, foe.getX(), foe.getY(1), foe.getZ(), 10, 0.3, 0.2, 0.3, 0.1);
+        if (ExileSkills.has(p, POUNCE)) {
+            for (LivingEntity foe:under) {
+                if (!(foe instanceof Mob mob) || !MishapPerks.foe(p,mob) || mob.getY()>p.getY()+.2) continue;
+                Knockdown.topple(mob,50);
+                p.serverLevel().sendParticles(ParticleTypes.CRIT, foe.getX(), foe.getY(1), foe.getZ(), 10, 0.3, 0.2, 0.3, 0.1);
+                break;
+            }
         }
-        if (ExileSkills.has(p, BOUNCE)) {
+        if (e.getDistance()>=DROP && ExileSkills.has(p, BOUNCE)) {
             p.setDeltaMovement(p.getDeltaMovement().x, 0.7, p.getDeltaMovement().z);
             p.hurtMarked = true;
             p.level().playSound(null, p.blockPosition(), SoundEvents.SLIME_JUMP, SoundSource.PLAYERS, 0.7F, 1.3F);

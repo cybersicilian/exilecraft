@@ -36,7 +36,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  *   <li><b>Digging's Mole</b>: at a sprint, dirt and sand break four times as fast.</li>
  *   <li><b>Cursed's Hexed Ground</b>: stand still two seconds and the block under you is hexed (one at a time); a foe
  *       that steps on it stumbles, slowed and weakened.</li>
- *   <li><b>Improvised Armour's Clang</b>: a small foe (under 1.2 blocks tall) that hits your junk armour is stunned by
+ *   <li><b>Improvised Armour's Clang</b>: a hit on junk armour stuns nearby small foes (under 1.2 blocks tall) with
  *       the noise for a second.</li>
  * </ul>
  */
@@ -108,16 +108,11 @@ public final class KnockaboutPerks {
 
     /** Clang. */
     private static void onTaken(LivingIncomingDamageEvent e) {
-        if (e.isCanceled() || !(e.getEntity() instanceof ServerPlayer p) || !(e.getSource().getDirectEntity() instanceof Mob foe)
-                || foe.getBbHeight() >= SMALL || foe.getType().is(Tags.EntityTypes.BOSSES) || !NicheActs.real(p)
-                || !NicheActs.wears(p, NicheActs.JUNK) || !ExileSkills.has(p, CLANG)) return;
-        stun(foe, p);
+        if (e.isCanceled() || e.getAmount()<=0 || !(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)
+                || !ExileSkills.has(p, CLANG) || !NicheActs.wears(p, NicheActs.JUNK)) return;
+        for (Mob foe:p.level().getEntitiesOfClass(Mob.class,p.getBoundingBox().inflate(4),
+                m -> m.getBbHeight()<SMALL && p.distanceToSqr(m)<=16 && MishapPerks.foe(p,m)))
+            Knockdown.topple(foe,STUN);
         p.level().playSound(null, p.blockPosition(), SoundEvents.ANVIL_LAND, SoundSource.PLAYERS, 0.4F, 1.6F);
-    }
-
-    private static void stun(Mob foe, LivingEntity by) {
-        foe.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, STUN, 9), by);
-        foe.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, STUN, 2), by);
-        foe.getNavigation().stop();
     }
 }

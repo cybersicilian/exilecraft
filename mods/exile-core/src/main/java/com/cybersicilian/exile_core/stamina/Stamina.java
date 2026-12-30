@@ -309,7 +309,8 @@ public final class Stamina {
         } else if (player.isAlive()) {
             if (!canSprint(player)) player.setSprinting(false);
             if (!player.isPassenger() && (player.isSprinting() || player.isSwimming())
-                    && !com.cybersicilian.exile_core.skills.WaterPerks.treading(player)) {
+                    && !com.cybersicilian.exile_core.skills.WaterPerks.treading(player)
+                    && !com.cybersicilian.exile_core.skills.GlidePerks.drafting(player)) {
                 if (meter.value == 0.0F && player.isSprinting() && overreaches(player)) {
                     meter.lastSpend = now(player); // overreaching: no regen, and a leg pays instead of the bar
                     if (player.tickCount % 20 == 0) strain(player);

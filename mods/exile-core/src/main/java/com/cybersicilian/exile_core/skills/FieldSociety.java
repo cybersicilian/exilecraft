@@ -51,6 +51,8 @@ public final class FieldSociety {
         boolean deal(ServerPlayer p,Mob m,String kind);
         default boolean stall(ServerPlayer p,Mob customer,ItemStack item) { return false; }
         default boolean dispatch(ServerPlayer p,net.minecraft.world.entity.animal.horse.AbstractChestedHorse animal) { return false; }
+        default boolean cellWall(ServerPlayer p,BlockPos wall) { return false; }
+        default boolean guard(Mob entity) { return false; }
         default boolean hasFence(ServerLevel level, BlockPos wall) { return false; }
         default boolean road(ServerPlayer p) { return false; }
         default boolean guild(ServerPlayer p,BlockPos station) { return false; }
@@ -111,7 +113,7 @@ public final class FieldSociety {
         add("disguise.siren_call", "a mob head worn", "Call matching mobs to the spot in view.",
                 c -> c.block && Disguises.head(c.p.getItemBySlot(EquipmentSlot.HEAD)), Disguises::call);
         add("doing_time.tally_marks", "a cell wall", "Count the time remaining.",
-                c -> c.block && host!=null, c -> talk(c,"sentence"));
+                c -> c.block && host!=null && host.cellWall(c.p,c.b), c -> talk(c,"sentence"));
         add("doing_time.tin_cup", "a bowl or cup", "Rattle the bars.",
                 c -> c.at(".*bars") && c.hand("bowl|.*cup|.*mug"), c -> summon(c));
         add("fencing.hand_sign", "a fence", "Signal for the back shelf.",

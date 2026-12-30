@@ -47,6 +47,8 @@ final class FieldMovement {
         NeoForge.EVENT_BUS.addListener(FieldMovement::pushback);
         NeoForge.EVENT_BUS.addListener(FieldMovement::damage);
         NeoForge.EVENT_BUS.addListener(FieldMovement::toss);
+        add("running_away.scream", "once a minute", "Call nearby guards, golems and allies to your position.",
+                c -> true, c -> QuirkPerks.scream(c.p,MovePerks.chasers(c.p).stream().findFirst().orElse(null)));
         add("clumsiness.stop_drop_and_roll", "burning on solid ground", "Crouch facing clear ground and roll to put the fire out. Crawling also works.",
                 c -> c.p.isOnFire() && c.p.onGround() && c.p.isShiftKeyDown() && !c.p.isInLava() && !c.p.isPassenger(), c -> {
             Vec3 step = Vec3.directionFromRotation(0,c.p.getYRot()).scale(.7);
@@ -59,10 +61,17 @@ final class FieldMovement {
         add("agility.chalk_up", "chalk or white dye", "Chalk your grip before climbing.",
                 c -> c.hand(".*chalk|white_dye"), c -> { c.h.shrink(1); return c.buff("grip",12000); });
         add("dodging.feint", "a foe winding up", "Step aside and send the swing past you.",
-                c -> c.mob!=null && c.mob.getTarget()==c.p && readyToDodge(c), c -> {
-            Vec3 side=c.p.getLookAngle().cross(new Vec3(0,1,0)).normalize();
-            c.mob.setTarget(null); c.mob.getLookControl().setLookAt(c.p.getEyePosition().add(side.scale(-3)));
-            start(c.mob,"feint",12); start(c.p,"dodged",50); push(c.p,side.scale(.65)); return true;
+                c -> c.mob!=null && c.mob.getTarget()==c.p && c.mob.swinging && readyToDodge(c), c -> {
+            Vec3 side=Vec3.directionFromRotation(0,c.p.getYRot()+90);
+            Vec3 decoy=c.p.getEyePosition().add(side.scale(-3));
+            if (!c.l.noCollision(c.p,c.p.getBoundingBox().move(side.scale(.65)))) return false;
+            c.mob.getLookControl().setLookAt(decoy.x,decoy.y,decoy.z,180,90);
+            c.mob.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES,decoy);
+            state(c.mob).putUUID("feintTarget",c.p.getUUID());
+            start(c.mob,"feint",Math.max(1,6-c.mob.swingTime));
+            start(c.p,"dodged",50);
+            push(c.p,side.scale(.65));
+            return true;
         });
         add("falling.look_out_below", "", "Shout to warn allies below.",
                 c -> c.p.fallDistance>2, c -> {
@@ -150,8 +159,26 @@ final class FieldMovement {
     private static void jump(LivingEvent.LivingJumpEvent e) {
         if(!(e.getEntity() instanceof ServerPlayer p)) return;
         IceMoves.kick(p);
-        if(has(p,"jumping.tuck_jump") && p.isShiftKeyDown()) push(p,p.getDeltaMovement().add(0,.13,0));
+        if(p.isShiftKeyDown() && has(p,"jumping.tuck_jump")) tuck(p);
         if(p.getServer().getPlayerCount()>1)start(p,"boostJump",12);
+    }
+
+    // Rise beside the fence before crossing. A low ceiling or obstructed landing leaves the normal jump alone.
+    private static void tuck(ServerPlayer p) {
+        var forward=p.getDirection();
+        var feet=p.blockPosition();
+        var rail=feet.relative(forward);
+        if (!p.level().getBlockState(rail).is(BlockTags.FENCES)) return;
+        var landing=rail.relative(forward);
+        Vec3 across=landing.getBottomCenter().subtract(p.position()).multiply(1,0,1);
+        var body=p.getDimensions(Pose.STANDING).makeBoundingBox(p.position()).deflate(.001);
+        if (!p.level().noCollision(p,body.expandTowards(0,2.3,0))
+                || !p.level().noCollision(p,body.move(0,1.55,0).expandTowards(0,.75,0).expandTowards(across))
+                || !p.level().noCollision(p,body.move(across).expandTowards(0,2.3,0))) return;
+        var d=state(p);
+        d.putLong("tuckLanding",landing.asLong());
+        start(p,"tuckRise",10);
+        push(p,new Vec3(0,Math.max(.57,p.getDeltaMovement().y),0));
     }
 
     /** A short run-up still needs to cross the crouching ally's shoulders, directly against the wall. */
@@ -210,8 +237,13 @@ final class FieldMovement {
         }
     }
     private static void damage(LivingIncomingDamageEvent e) {
-        if(e.getSource().getEntity() instanceof Mob m && active(m,"feint")) e.setCanceled(true);
         if(!(e.getEntity() instanceof ServerPlayer p)) return;
+        if (e.getSource().getDirectEntity() instanceof Mob m && m==e.getSource().getEntity() && m.swinging
+                && active(m,"feint") && state(m).hasUUID("feintTarget") && state(m).getUUID("feintTarget").equals(p.getUUID())) {
+            state(m).remove("feintTarget");
+            e.setCanceled(true);
+            return;
+        }
         if(has(p,"improvised_armour.pot_lid") && p.isShiftKeyDown() && (is(p.getOffhandItem(),".*lid|bowl") || is(p.getMainHandItem(),".*lid|bowl"))
                 && e.getSource().getSourcePosition()!=null && p.getLookAngle().dot(e.getSource().getSourcePosition().subtract(p.position()))>0)
             e.setAmount(e.getAmount()*.4f);
@@ -235,6 +267,15 @@ final class FieldMovement {
     private static void tick(ServerPlayer p) {
         var d=state(p);
         if (p.onGround() && d.contains("dashed")) d.remove("dashed");
+        if(active(p,"tuckRise") && d.contains("tuckLanding")) {
+            var goal=BlockPos.of(d.getLong("tuckLanding")).getBottomCenter();
+            var delta=goal.subtract(p.position()).multiply(1,0,1);
+            if (delta.lengthSqr()>9 || p.isPassenger()) d.remove("tuckLanding");
+            else if (p.getY()>=goal.y+1.55 && p.level().noCollision(p,p.getBoundingBox().expandTowards(delta))) {
+                d.remove("tuckLanding");
+                push(p,delta.scale(.19).add(0,Math.max(.24,p.getDeltaMovement().y),0));
+            }
+        }
         if(active(p,"boostJump"))boost(p);
         if(active(p,"boostRise")){
             var top=BlockPos.of(d.getLong("boostTop")).getBottomCenter();

@@ -73,7 +73,7 @@
           "text": "crouch in a worn barrel and you are, to everyone, a barrel",
           "level": 25,
           "needs": "a worn barrel",
-          "how": "Crouch in a worn barrel and you are, to everyone, a barrel."
+          "how": "Crouch with a barrel on your head. Other players see a barrel and ordinary mobs lose track of you."
         },
         {
           "id": "full_bucket",

@@ -65,8 +65,8 @@ public final class StancePerks {
     static final int TUCK_LIMP = 100;
     /** Flare Out: the pitch (degrees, negative is up) that counts as pulling the nose up. */
     static final float FLARE_PITCH = -15f;
-    /** Off the Blocks: how soon after standing the sprint must start, and how long the burst lasts. */
-    static final int BLOCKS_GAP = 6, BLOCKS_BURST = 30;
+    /** Off the Blocks: how soon after standing the sprint must start, for first-stride credit. */
+    static final int BLOCKS_GAP = 1;
     static final ResourceLocation GROUND_TIED = Tether.id("ground_tied");
 
     private StancePerks() {}
@@ -92,6 +92,11 @@ public final class StancePerks {
 
     static void flare(ServerPlayer p, LivingFallEvent e) {
         e.setDamageMultiplier(0f);
+        p.stopFallFlying();
+        p.setSprinting(false);
+        var forward=p.getKnownMovement().multiply(1,0,1);
+        p.setDeltaMovement(forward.horizontalDistance()>.215 ? forward.normalize().scale(.215) : forward);
+        p.hurtMarked=true;
         Cue.motes(p.serverLevel(), p.position(), ParticleTypes.CLOUD, 6, 0.4);
         if (NicheActs.rationed(p, "flare_out", Landing.GAP))
             ExileXp.awardFirst(p, Skill.named("gliding"), 4.0, "flare_out");
@@ -154,7 +159,6 @@ public final class StancePerks {
         }
         // Off the Blocks: a sprint begun as you stand is at full pace from the first stride.
         if (Stance.sprintStartedNow(p) && Stance.stoodWithin(p, BLOCKS_GAP) && ExileSkills.has(p, OFF_THE_BLOCKS)) {
-            p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, BLOCKS_BURST, 1, false, false, true));
             ExileXp.awardFirst(p, Skill.named("sprinting"), 3.0, "off_the_blocks");
         }
         if (!p.isSprinting() || p.tickCount % 2 != 0) return;

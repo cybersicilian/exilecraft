@@ -9,8 +9,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.phys.Vec3;
@@ -27,8 +25,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * <ul>
  *   <li><b>Steady</b>: standing still, your shots go where you aim ({@code combat/RangedAim} asks {@link #steady}).</li>
  *   <li><b>Coiled</b>: after a minute standing still, your first blow staggers what it hits (slowed hard, knocked back).</li>
- *   <li><b>Immovable Object</b>: a creature that strikes you in melee while you stand still is thrown off its feet
- *       (knocked back, slowed to a crawl) and you aren't knocked back at all.</li>
+ *   <li><b>Immovable Object</b>: a charging mob that strikes you while planted falls over and you aren't knocked back at all.</li>
  * </ul>
  */
 public final class StillnessPerks {
@@ -51,6 +48,7 @@ public final class StillnessPerks {
 
     public static void init() {
         ServerPerkTicks.add(StillnessPerks::onTick);
+        NeoForge.EVENT_BUS.addListener(Knockdown::recover);
         NeoForge.EVENT_BUS.addListener(StillnessPerks::onHit);
         NeoForge.EVENT_BUS.addListener(StillnessPerks::onIncoming);
         NeoForge.EVENT_BUS.addListener(StillnessPerks::onKnockBack);
@@ -99,10 +97,10 @@ public final class StillnessPerks {
     private static void onIncoming(LivingIncomingDamageEvent e) {
         if (e.getEntity() instanceof ServerPlayer p && e.getSource().getDirectEntity() instanceof Mob m && m == e.getSource().getEntity()
                 && !m.getType().is(Tags.EntityTypes.BOSSES) && stillTicks(p) >= PLANTED && ExileSkills.has(p, IMMOVABLE)) {
-            Vec3 away = m.position().subtract(p.position());
-            m.knockback(1.2, -away.x, -away.z);
-            m.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 4));
-            m.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 40, 1));
+            Vec3 gap = p.position().subtract(m.position());
+            if (!Knockdown.charging(gap, m.getDeltaMovement(), m.isSprinting())
+                    && !Knockdown.charging(gap, m.position().subtract(m.xo,m.yo,m.zo), m.isSprinting())) return;
+            Knockdown.topple(m,40);
             p.serverLevel().playSound(null, m.blockPosition(), SoundEvents.SHIELD_BLOCK, SoundSource.PLAYERS, 0.8F, 0.6F);
         }
     }

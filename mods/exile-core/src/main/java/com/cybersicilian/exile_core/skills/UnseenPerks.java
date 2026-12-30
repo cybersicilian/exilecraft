@@ -55,6 +55,15 @@ public final class UnseenPerks {
         NeoForge.EVENT_BUS.addListener(UnseenPerks::onTarget);
     }
 
+    private static final net.minecraft.resources.ResourceLocation COSTUME =
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("exile_core","barrel_costume");
+
+    /** Tracking clients receive the equipment and transient attribute together, including late arrivals. */
+    static boolean disguised(net.minecraft.world.entity.player.Player p) {
+        return p.isCrouching() && p.getItemBySlot(EquipmentSlot.HEAD).is(Items.BARREL)
+                && p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED).hasModifier(COSTUME);
+    }
+
     private static boolean barrel(ServerPlayer p) {
         return p.isCrouching() && p.getItemBySlot(EquipmentSlot.HEAD).is(Items.BARREL) && ExileSkills.has(p, BARREL);
     }
@@ -68,7 +77,18 @@ public final class UnseenPerks {
     }
 
     private static void onTick(PlayerTickEvent.Post e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % 20 != 0 || !NicheActs.real(p)) return;
+        if (!(e.getEntity() instanceof ServerPlayer p)) return;
+        var speed=p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED);
+        boolean hide=barrel(p) && NicheActs.real(p);
+        boolean changed=hide!=speed.hasModifier(COSTUME);
+        if (changed) {
+            if (hide) speed.addTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(
+                    COSTUME,0,net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE));
+            else speed.removeModifier(COSTUME);
+        }
+        if (changed && hide) for (Mob m:MovePerks.chasers(p))
+            if (!m.getType().is(Tags.EntityTypes.BOSSES)) MovePerks.lose(m);
+        if (p.tickCount % 20 != 0 || !NicheActs.real(p)) return;
         if (p.isCrouching() && ExileSkills.has(p, VANISH)) vanish(p);
         if (barrel(p)) for (Mob m : p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(16),
                 m -> m.getTarget() == p && !m.getType().is(Tags.EntityTypes.BOSSES))) m.setTarget(null);

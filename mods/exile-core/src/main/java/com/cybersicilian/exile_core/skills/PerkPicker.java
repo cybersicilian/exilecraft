@@ -51,6 +51,16 @@ final class PerkPicker extends Screen {
         NeoForge.EVENT_BUS.addListener(PerkPicker::flag);
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.RenderPlayerEvent.Pre e) -> {
             if (ContainerHide.seated(e.getEntity())) e.setCanceled(true);
+            else if (UnseenPerks.disguised(e.getEntity())) {
+                e.setCanceled(true);
+                var pose=e.getPoseStack();
+                pose.pushPose();
+                pose.translate(-.5,0,-.5);
+                Minecraft.getInstance().getBlockRenderer().renderSingleBlock(
+                        net.minecraft.world.level.block.Blocks.BARREL.defaultBlockState(),pose,e.getMultiBufferSource(),
+                        e.getPackedLight(),net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY);
+                pose.popPose();
+            }
         });
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.RenderNameTagEvent e) -> {
             if(e.getEntity() instanceof net.minecraft.world.entity.player.Player p
@@ -119,10 +129,21 @@ final class PerkPicker extends Screen {
         }
     }
     private static boolean jumpHeld;
+    private static java.lang.ref.WeakReference<net.minecraft.world.entity.player.Player> sliding =
+            new java.lang.ref.WeakReference<>(null);
 
     private static void movement(net.neoforged.neoforge.client.event.MovementInputUpdateEvent e) {
         var p=e.getEntity();
         var input=e.getInput();
+        if (FightSync.clientHas("sprinting.slide")) {
+            if (p.getForcedPose()==null) {
+                p.setForcedPose(net.minecraft.world.entity.Pose.SWIMMING);
+                sliding=new java.lang.ref.WeakReference<>(p);
+            }
+        } else if (sliding.get()==p) {
+            if (p.getForcedPose()==net.minecraft.world.entity.Pose.SWIMMING) p.setForcedPose(null);
+            sliding.clear();
+        }
         boolean jump = Minecraft.getInstance().options.keyJump.isDown();
         if (jump && !jumpHeld && Minecraft.getInstance().screen == null) {
             boolean down = com.cybersicilian.exile_core.body.client.BodyClient.status.apply(p).downed() >= 0;
@@ -139,6 +160,17 @@ final class PerkPicker extends Screen {
         jumpHeld = jump;
         var v=p.getDeltaMovement();
         if(p.onGround()) {
+            // Input was already scaled for the previous crouched pose. Restore the first stride before
+            // vanilla checks sprint eligibility, leaving hunger, blindness and headroom checks in place.
+            if (p.isCrouching() && !p.isPassenger() && !p.isInWater() && input.up && !input.shiftKeyDown
+                    && Minecraft.getInstance().options.keySprint.isDown()
+                    && FightSync.clientHas(StancePerks.OFF_THE_BLOCKS)
+                    && p.level().noCollision(p,p.getDimensions(net.minecraft.world.entity.Pose.STANDING)
+                            .makeBoundingBox(p.position()).deflate(1.e-7))) {
+                input.shiftKeyDown=false;
+                input.forwardImpulse=input.down ? 0 : 1;
+                input.leftImpulse=(input.left ? 1 : 0)-(input.right ? 1 : 0);
+            }
             var floor=p.level().getBlockState(p.getOnPos());
             boolean rail=floor.is(net.minecraft.tags.BlockTags.FENCES) || floor.is(net.minecraft.tags.BlockTags.WALLS);
             if(rail && p.isSprinting() && FightSync.clientHas("agility.handrail")) {

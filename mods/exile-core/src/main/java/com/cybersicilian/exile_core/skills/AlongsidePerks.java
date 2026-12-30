@@ -86,7 +86,7 @@ public final class AlongsidePerks {
     private static void onTick(PlayerTickEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || !p.isAlive()) return;
         if (p.tickCount % 20 == 0) nap(p);
-        if (p.isFallFlying() && p.tickCount % 5 == 0 && ExileSkills.has(p, FLYING_V) && NicheActs.real(p)) flyingV(p);
+        if (ExileSkills.has(p, FLYING_V) && GlidePerks.gliding(p) && NicheActs.real(p)) flyingV(p);
     }
 
     private static void nap(ServerPlayer p) {
@@ -106,16 +106,16 @@ public final class AlongsidePerks {
 
     /** Flying V: a gliding party member behind the leader is drawn up to the leader's speed. */
     private static void flyingV(ServerPlayer lead) {
-        Vec3 pace = lead.getDeltaMovement();
+        Vec3 pace = lead.getKnownMovement();
         double speed = pace.length();
-        if (speed < 0.1) return;
-        Vec3 ahead = pace.normalize();
+        if (!Double.isFinite(speed)) return;
+        Vec3 ahead = speed<.001 ? lead.getLookAngle() : pace.normalize();
         for (ServerPlayer w : lead.serverLevel().getEntitiesOfClass(ServerPlayer.class, lead.getBoundingBox().inflate(V_REACH),
-                w -> w != lead && w.isFallFlying() && Fellows.sameParty(lead, w))) {
+                w -> w != lead && GlidePerks.gliding(w) && Fellows.sameParty(lead, w) && lead.distanceToSqr(w)<=V_REACH*V_REACH)) {
             if (lead.position().subtract(w.position()).dot(ahead) <= 0) continue;   // not behind
-            Vec3 v = w.getDeltaMovement();
-            if (v.length() >= speed || v.lengthSqr() == 0) continue;
-            w.setDeltaMovement(v.normalize().scale(speed));
+            Vec3 v = w.getKnownMovement();
+            if (Math.abs(v.length()-speed)<.001) continue;
+            w.setDeltaMovement(v.lengthSqr()<1.e-6 ? pace : v.normalize().scale(speed));
             w.hurtMarked = true;
         }
     }

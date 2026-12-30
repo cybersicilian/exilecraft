@@ -1899,8 +1899,8 @@
   "how": "Sneak and drop a single item for an ally; while they carry it, your place shows on their compass card."
  },
  "gliding.barrel_roll": {
-  "needs": "wings",
-  "how": "Roll mid-glide to dodge projectiles."
+  "needs": "wings or a paraglider",
+  "how": "Tap crouch in flight to roll past an incoming projectile."
  },
  "gliding.dive_bomb": {
   "needs": "wings",
@@ -1908,11 +1908,11 @@
  },
  "gliding.flying_v": {
   "needs": "wings",
-  "how": "Works by itself: allies gliding behind you match your speed."
+  "how": "Lead a party in flight. Gliders within eight blocks behind you match your speed."
  },
  "gliding.slipstream": {
   "needs": "wings",
-  "how": "Glide just behind a party member and your wings take no wear."
+  "how": "Glide within six blocks behind a party member to save stamina and wing durability."
  },
  "gliding.strafe": {
   "needs": "wings and a bow or thrown weapon",
@@ -2412,7 +2412,7 @@
  },
  "improvised_armour.just_a_barrel": {
   "needs": "a worn barrel",
-  "how": "Crouch in a worn barrel and you are, to everyone, a barrel."
+  "how": "Crouch with a barrel on your head. Other players see a barrel and ordinary mobs lose track of you."
  },
  "improvised_armour.spare_parts": {
   "needs": "junk armour",
@@ -3518,8 +3518,8 @@
   "how": "Lie still and animals and undead lose interest."
  },
  "running_away.scream": {
-  "needs": "",
-  "how": "Let out a shriek that calls guards, golems and allies to you."
+  "needs": "once a minute",
+  "how": "Alt + Use · Call nearby guards, golems and allies to your position."
  },
  "rustling.hide_in_the_herd": {
   "needs": "animals around you",
@@ -4027,7 +4027,7 @@
  },
  "sprinting.relay": {
   "needs": "an ally",
-  "how": "Sprint past an ally; they run as fast as you for ten seconds."
+  "how": "Sprint past an ally within two blocks to share your running speed for ten seconds."
  },
  "sprinting.slide": {
   "needs": "",
@@ -6130,7 +6130,7 @@
  },
  "sprinting.off_the_blocks": {
   "needs": "",
-  "how": "Sprint out of a crouch."
+  "how": "Hold forward and sprint as you release crouch to take your first stride at full pace."
  },
  "survivor.make_do": {
   "needs": "a stick, bone or flint",
@@ -6358,7 +6358,7 @@
  },
  "jumping.tuck_jump": {
   "needs": "",
-  "how": "Hold crouch at the top of a jump."
+  "how": "Face an adjacent fence. Jump while crouched with space above you and on the far side."
  },
  "jumping.puddle_jump": {
   "needs": "",

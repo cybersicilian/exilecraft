@@ -19,6 +19,17 @@ import net.minecraft.world.item.ItemStack;
 
 final class TownActions implements FieldSociety.Town {
     static void init() { FieldSociety.host=new TownActions(); }
+    @Override public boolean cellWall(ServerPlayer p, BlockPos wall) {
+        var s=WatchData.get(p.server).sentence(Characters.id(p)).orElse(null);
+        return s!=null && p.level().dimension().location().toString().equals(s.dimension)
+                && s.holds(p.blockPosition()) && s.wall(wall)
+                && wall.getY()>=s.min.getY() && wall.getY()<=s.max.getY();
+    }
+
+    @Override public boolean guard(Mob entity) {
+        return entity instanceof TownspersonEntity local && local.isGuard();
+    }
+
     static SettlementData.Town here(ServerPlayer p) {
         return SettlementData.get(p.server).townAt(p.serverLevel(),p.blockPosition()).orElse(null);
     }

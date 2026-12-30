@@ -222,16 +222,31 @@ public final class QuirkPerks {
 
     // ---- Running Away, Getting Ambushed ----------------------------------------------------------------------------
 
+    static boolean scream(ServerPlayer p, LivingEntity threat) {
+        if (!NicheActs.rationed(p,"scream",SCREAM_EVERY)) return false;
+        p.level().playSound(null,p.blockPosition(),SoundEvents.GOAT_SCREAMING_AMBIENT,SoundSource.PLAYERS,2F,1.2F);
+        for (var ally:p.serverLevel().players()) {
+            if (ally!=p && ally.distanceToSqr(p)<=SCREAM_REACH*SCREAM_REACH
+                    && (SentinelPerks.ally(p,ally) || p.isAlliedTo(ally))) {
+                com.cybersicilian.exile_core.cue.Cue.mark(ally,p.blockPosition());
+                ally.displayClientMessage(net.minecraft.network.chat.Component.literal("⚠ ").append(p.getDisplayName())
+                        .append("  "+p.blockPosition().toShortString()),true);
+            }
+        }
+        for (Mob guard:p.level().getEntitiesOfClass(Mob.class,p.getBoundingBox().inflate(SCREAM_REACH),
+                m -> m.isAlive() && m.getTarget()!=p && m.distanceToSqr(p)<=SCREAM_REACH*SCREAM_REACH
+                        && (m instanceof IronGolem || m instanceof TamableAnimal t && t.isOwnedBy(p) && !t.isOrderedToSit()
+                            || FieldSociety.host!=null && FieldSociety.host.guard(m)))) {
+            if (threat instanceof Mob foe && MishapPerks.foe(p,foe) && guard.canAttack(foe)) guard.setTarget(foe);
+            guard.getNavigation().moveTo(p,1.25);
+        }
+        return true;
+    }
+
     private static void onHurt(LivingIncomingDamageEvent e) {
         if (e.isCanceled() || e.getAmount() <= 0 || !(e.getEntity() instanceof ServerPlayer p)
                 || !(e.getSource().getEntity() instanceof LivingEntity foe) || foe == p) return;
-        if (p.getHealth() < p.getMaxHealth() / 2 && p.isSprinting() && has(p, SCREAM) && NicheActs.rationed(p, "scream", SCREAM_EVERY)) {
-            p.level().playSound(null, p.blockPosition(), SoundEvents.GOAT_SCREAMING_AMBIENT, SoundSource.PLAYERS, 1.5F, 1.2F);
-            for (Mob guard : p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(SCREAM_REACH),
-                    m -> m.isAlive() && (m instanceof IronGolem || m instanceof TamableAnimal t && t.isOwnedBy(p) && !t.isOrderedToSit()))) {
-                guard.setTarget(foe);
-            }
-        }
+        if (p.getHealth() < p.getMaxHealth()/2 && p.isSprinting() && has(p,SCREAM)) scream(p,foe);
         Vec3 to = foe.position().subtract(p.position());
         boolean unseen = to.lengthSqr() > 1e-4 && (p.getLookAngle().dot(to.normalize()) < 0 || !p.hasLineOfSight(foe));
         if (unseen && has(p, KNEW_IT) && today(p, KNEW_DAY)) foe.addEffect(new MobEffectInstance(MobEffects.GLOWING, MARKED, 0, false, false));

@@ -34,6 +34,7 @@ public final class GliderGusts {
     private GliderGusts() {}
 
     public static void init(IEventBus game) {
+        com.cybersicilian.exile_core.skills.GlidePerks.gliders(p -> Movement.get(p).state().paragliding());
         game.addListener((PlayerTickEvent.Post e) -> {
             if (e.getEntity() instanceof ServerPlayer p && p.tickCount % EVERY == 0) gust(p);
         });

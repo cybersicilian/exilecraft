@@ -141,6 +141,8 @@ public final class FieldPerks {
             Vec3 to = m.position().subtract(p.position()).multiply(1, 0, 1);
             if (!MishapPerks.foe(p, m) || to.lengthSqr() < 1e-4 || to.normalize().dot(look) < 0.5 || !NicheActs.rationed(p, "trip", TRIP_EVERY)) continue;
             m.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 6), p);
+            Knockdown.topple(m,40);
+            Knockdown.topple(p,20);
             m.knockback(0.6, -look.x, -look.z);
             p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 20, 3));
             p.setSprinting(false);

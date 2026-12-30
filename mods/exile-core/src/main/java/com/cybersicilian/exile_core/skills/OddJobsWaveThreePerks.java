@@ -352,7 +352,7 @@ public final class OddJobsWaveThreePerks {
         if (worn.isEmpty()) return ItemStack.EMPTY;
         if (worn.is(Items.BARREL)) return new ItemStack(Items.OAK_PLANKS);
         if (worn.is(Items.FLOWER_POT)) return new ItemStack(Items.BRICK);
-        if (worn.is(Items.CARVED_PUMPKIN)) return new ItemStack(Items.PUMPKIN_SEEDS);
+        if (worn.is(Items.CARVED_PUMPKIN)) return new ItemStack(Items.OAK_PLANKS);
         return new ItemStack(Items.IRON_NUGGET);
     }
 
