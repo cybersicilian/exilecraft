@@ -105,10 +105,10 @@ def chart(els: list[dict], href: Href) -> str:
              + "".join(f"<button class='chip' data-a='{a}'>By Act {a}</button>" for a in acts) + "</div>") if len(acts) > 1 else ""
     first = next((e for e in els if e.get("fan")), els[0])
     cards = "".join(f"<template id='el-{i}'>{card(e, href)}</template>" for i, e in enumerate(els))
-    return (f"<p>Every item in the pack is made of the elements on this chart: the {real} real ones its world uses and the "
-            f"{len(els) - real} that only the Starfall brought. Rings are acts, going outward from the fallen star: the act you can first "
-            "isolate an element in. Sectors are families. Point at an element for its card and what it is in; click it for its page. "
-            "A dashed ring means no ledger row isolates it yet.</p>" + chips
+    return (f"<p>Find the symbols from an item’s tooltip among {real} real elements and "
+            f"{len(els) - real} Starfall elements. Each ring marks the act when you can first isolate an element. "
+            "A dashed ring holds the rest. The sectors group related elements. "
+            "Hover or focus an element to see what contains it. Follow its link for more details.</p>" + chips
             + f"<div class='starchart'><svg class='stchart' viewBox='{-R} {-R} {2 * R} {2 * R}' role='img' aria-label=\"The Chemist's Chart\">"
             + "".join(svg) + f"</svg><div class='ptcard' id='ptcard'>{card(first, href)}</div></div>{cards}")
 

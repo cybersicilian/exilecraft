@@ -56,6 +56,19 @@ def merge(*lists: Iterable[str]) -> list[str]:
     return list(dict.fromkeys(e for lst in lists for e in lst))
 
 
+def merge_compounds(base: dict[str, str], compounds: dict[str, str],
+                    rows: dict[str, dict[str, int]]) -> dict[str, list[str]]:
+    """Match Makeup.of: keep base order, then add the largest parts first. Ties keep file order."""
+    out = {item: symbols.split() for item, symbols in base.items() if symbols}
+    for item, row in rows.items():
+        parts = sorted(row.items(), key=lambda pair: -pair[1])
+        additions = (compounds[key].split() for key, n in parts if n > 0 and key in compounds)
+        elements = merge(out.get(item, []), *additions)
+        if elements:
+            out[item] = elements
+    return out
+
+
 class Solver:
     def __init__(self, rules: RuleSet):
         self.rules = [(re.compile(r"\b(?:" + r["re"] + ")"), r["el"].split(), bool(r.get("weak"))) for r in rules.get("rules", [])]
