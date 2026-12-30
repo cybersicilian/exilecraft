@@ -601,7 +601,7 @@
     },
     {
       "id": "exile_frontier:frostmaw_core",
-      "act": 2,
+      "act": 5,
       "change": "keep"
     },
     {
@@ -1121,7 +1121,7 @@
     },
     {
       "id": "exile_frontier:sculptor_core",
-      "act": 5,
+      "act": 6,
       "change": "keep"
     },
     {
@@ -1404,7 +1404,7 @@
     },
     {
       "id": "exile_frontier:tyros_core",
-      "act": 8,
+      "act": 5,
       "change": "keep"
     },
     {

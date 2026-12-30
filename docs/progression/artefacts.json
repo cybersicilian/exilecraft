@@ -9,8 +9,13 @@
     "magic": ["staff", "wand"],
     "summoning": ["whip", "brass_horn", "lute"]
   },
+  "fitting_names": {
+    "exile_frontier:frostmaw_core": "Frostmaw Core",
+    "exile_frontier:sculptor_core": "Sculptor Core",
+    "exile_frontier:tyros_core": "Echo of Tyros Core"
+  },
   "fittings": {
-    "_note": "#2510: each crafted Artefact's prefab-plan fittings, laid beside the form's Tinkers parts on the assembly bench: the act's pack materials and the boss material its verb draws on (agent default; Act 10's boss materials wait on #2286). --check: every id known to the ledger or our mods, not cut, merged or hidden, and of the Artefact's act or earlier.",
+    "_note": "#2510: each crafted Artefact's prefab-plan fittings, laid beside the form's Tinkers parts on the assembly bench: the act's pack materials and the boss material its verb draws on (agent default; Act 10's boss materials wait on #2286). A nested list offers a choice for one fitting. Every item must exist and stay usable. Each slot needs an option available by the Artefact's act.",
     "beachcomber_maul": ["minecraft:copper_ingot", "minecraft:bone", "minecraft:kelp"],
     "conch_sling": ["minecraft:leather", "minecraft:flint", "minecraft:dried_kelp"],
     "hedge_witch_rod": ["minecraft:copper_ingot", "minecraft:spider_eye", "minecraft:fermented_spider_eye"],
@@ -31,9 +36,9 @@
     "keepers_moulded_knives": ["exile_frontier:scorchsteel_ingot", "alloyed:steel_ingot", "minecraft:quartz"],
     "disarming_staff": ["alloyed:steel_ingot", "exile_frontier:scorchsteel_ingot", "minecraft:magma_cream"],
     "imp_tamers_lash": ["exile_frontier:scorchsteel_ingot", "minecraft:blaze_powder", "minecraft:blaze_rod"],
-    "frostmaw_tusk": ["tconstruct:cobalt_ingot", "exile_frontier:cinderite_ingot", "minecraft:blue_ice"],
+    "frostmaw_tusk": ["tconstruct:cobalt_ingot", "exile_frontier:cinderite_ingot", "exile_frontier:frostmaw_core"],
     "leeward_bow": ["tconstruct:cobalt_ingot", "minecraft:breeze_rod", "minecraft:wind_charge"],
-    "sculptors_wand": ["tconstruct:cobalt_ingot", "exile_frontier:cinderite_ingot", "minecraft:pointed_dripstone"],
+    "sculptors_wand": ["tconstruct:cobalt_ingot", "exile_frontier:cinderite_ingot", ["minecraft:pointed_dripstone", "exile_frontier:sculptor_core"]],
     "guardians_lash": ["exile_frontier:cinderite_ingot", "tconstruct:cobalt_ingot", "tconstruct:hepatizon_ingot"],
     "echo_blade": ["deeperdarker:warden_carapace", "minecraft:echo_shard", "minecraft:echo_shard"],
     "vibration_bow": ["deeperdarker:warden_carapace", "minecraft:sculk_sensor", "minecraft:echo_shard"],
@@ -41,7 +46,7 @@
     "root_lash": ["deeperdarker:warden_carapace", "minecraft:sculk_vein", "minecraft:echo_shard"],
     "tithe_blade": ["exile_tinkers:starsteel_ingot", "minecraft:wither_rose", "minecraft:wither_rose"],
     "three_skull_crossbow": ["exile_tinkers:starsteel_ingot", "minecraft:wither_skeleton_skull", "minecraft:wither_skeleton_skull", "minecraft:wither_skeleton_skull"],
-    "brand_staff": ["exile_tinkers:starsteel_ingot", "minecraft:nether_star", "minecraft:wither_rose"],
+    "brand_staff": ["exile_tinkers:starsteel_ingot", "minecraft:nether_star", "exile_frontier:tyros_core"],
     "skull_lash": ["exile_tinkers:starsteel_ingot", "minecraft:wither_skeleton_skull", "minecraft:bone_block"],
     "dragon_harpoon": ["exile_wilderness:enderite_ingot", "tconstruct:dragon_scale", "minecraft:lead"],
     "gateway_crossbow": ["exile_wilderness:enderite_ingot", "minecraft:ender_eye", "minecraft:ender_eye"],

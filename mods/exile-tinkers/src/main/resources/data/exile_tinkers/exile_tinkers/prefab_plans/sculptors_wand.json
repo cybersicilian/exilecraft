@@ -14,8 +14,13 @@
     {
       "item": "exile_frontier:cinderite_ingot"
     },
-    {
-      "item": "exile_frontier:sculptor_core"
-    }
+    [
+      {
+        "item": "minecraft:pointed_dripstone"
+      },
+      {
+        "item": "exile_frontier:sculptor_core"
+      }
+    ]
   ]
 }

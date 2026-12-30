@@ -1,5 +1,18 @@
 # Design calls from the progression ledger
 
+## Artefact Fittings and Shared Resources (#3840)
+
+Frostmaw and the Echo of Tyros drop their cores in Act 5. The Tusk uses the Frostmaw Core.
+The Brand Staff needs the Echo of Tyros Core, starsteel and a Nether Star, so it stays in Act 7.
+The Sculptor’s trial moved to Act 6 in #1389. The Act 5 wand accepts pointed dripstone or the
+Sculptor Core in one slot. Both choices require the same cobalt and cinderite and claim the
+same unique wand. The [catalogue](artefacts.json) owns these choices.
+
+Artefact crossbows inherit the pack’s crossbow multipliers and retain their individual born traits.
+Shared item tags and loot lists keep their existing order. The generator updates only its own
+references, so the legendary and trophy hooks stay in place. Run
+`python3 -B tools/progression/artefacts.py --check` and the [regression tests](../../tools/progression/test_artefacts.py).
+
 ## Citizen Construction and the Council (#3833, #3828)
 
 A character supplies or builds by hand. The town chooses who works where and what the stores

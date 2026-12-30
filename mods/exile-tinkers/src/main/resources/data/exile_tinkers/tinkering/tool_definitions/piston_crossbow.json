@@ -36,7 +36,9 @@
     {
       "type": "tconstruct:multiply_stats",
       "multipliers": {
-        "tconstruct:durability": 2.0
+        "tconstruct:durability": 2.0,
+        "tconstruct:draw_speed": 0.5,
+        "tconstruct:projectile_damage": 1.65
       }
     },
     {
