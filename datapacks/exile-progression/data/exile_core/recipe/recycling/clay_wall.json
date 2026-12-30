@@ -1,0 +1,8 @@
+{
+  "type": "tconstruct:melting",
+  "neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "tconstruct"}],
+  "ingredient": {"item": "minecraft:brick_wall"},
+  "result": {"amount": 875, "fluid": "tconstruct:molten_clay"},
+  "temperature": 450,
+  "time": 96
+}
