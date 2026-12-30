@@ -70,6 +70,12 @@ public final class FirstAidBackend implements BodyBackend {
     }
 
     @Override
+    public void finishDeath(ServerPlayer player, DamageSource source) {
+        // First Aid intercepts setHealth. Use its own direct path to avoid a second damage distribution.
+        CommonUtils.killPlayerDirectly(player, source);
+    }
+
+    @Override
     public void damage(ServerPlayer player, BodyPart part, float amount, DamageSource source) {
         AbstractPlayerDamageModel model = model(player);
         if (model == null) {

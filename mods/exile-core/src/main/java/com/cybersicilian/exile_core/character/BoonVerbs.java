@@ -155,7 +155,7 @@ public final class BoonVerbs {
             HOME_TAG = "exile_core:went_home", GRAVE_TAG = "exile_core:shallow_grave";
 
     /** A pending stand and the day's use are distinct. Both belong to the saved body. */
-    private static final String STAND_UNTIL = "exile_core:stand_until";
+    static final String STAND_UNTIL = "exile_core:stand_until";
 
     private static long standUntil(ServerPlayer p) {
         return p.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG).getLong(STAND_UNTIL);
@@ -474,7 +474,7 @@ public final class BoonVerbs {
 
     private static void fall(ServerPlayer p) {
         kept(p).remove(STAND_UNTIL);
-        if (p.isAlive()) p.hurt(p.damageSources().source(DamageTypes.GENERIC_KILL), Float.MAX_VALUE);
+        ExileBody.finishDeath(p, p.damageSources().source(DamageTypes.GENERIC_KILL));
     }
 
     /** A death nothing took back: the killer's kind is remembered, and the held thing kept from the drops. */

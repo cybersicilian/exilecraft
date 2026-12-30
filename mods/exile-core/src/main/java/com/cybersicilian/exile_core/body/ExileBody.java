@@ -329,6 +329,11 @@ public final class ExileBody {
         }
     }
 
+    /** Resolve a failed rescue without letting a ward block the outcome or pass damage to an ally. */
+    public static void finishDeath(ServerPlayer player, DamageSource source) {
+        if (player.isAlive()) backend.finishDeath(player, source);
+    }
+
     /** Keeps a body that should have died standing: its vital parts (or its hearts) left with at least {@code health}. */
     public static void keepAlive(ServerPlayer player, float health) {
         player.setHealth(health);

@@ -19,6 +19,12 @@ public interface BodyBackend {
     /** Takes health from one part; kills the player when that part is fatal and reaches zero. */
     void damage(ServerPlayer player, BodyPart part, float amount, DamageSource source);
 
+    /** Finish an already decided death once, outside the incoming damage and totem pipeline. */
+    default void finishDeath(ServerPlayer player, DamageSource source) {
+        player.setHealth(0);
+        player.die(source);
+    }
+
     /** Heals one part; returns what was healed. */
     float heal(ServerPlayer player, BodyPart part, float amount);
 

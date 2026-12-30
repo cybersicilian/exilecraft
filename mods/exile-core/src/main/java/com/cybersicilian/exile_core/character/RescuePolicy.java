@@ -49,11 +49,14 @@ public final class RescuePolicy {
         return p.getData(Characters.DATA).rescue;
     }
 
+    /** A forced death, including a failed Last Stand, cannot spend another rescue. */
+    public static boolean rescuable(LivingDeathEvent event) {
+        return !event.isCanceled() && !event.getSource().is(DamageTypes.GENERIC_KILL);
+    }
+
     /** Check before decrementing lives, updating day stamps or drawing charge. */
     public static boolean available(LivingDeathEvent event, ServerPlayer player) {
-        // A failed Last Stand ends with a forced death. It must not spend a second rescue.
-        return !event.isCanceled() && !event.getSource().is(DamageTypes.GENERIC_KILL)
-                && (!single(player) || window(player).available(player.level().getGameTime()));
+        return rescuable(event) && (!single(player) || window(player).available(player.level().getGameTime()));
     }
 
     /** Only the listener that actually pays calls this. Keep vital parts alive as well as vanilla hearts. */
