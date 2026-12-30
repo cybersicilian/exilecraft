@@ -318,20 +318,21 @@ public final class FlawVerbs {
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public void onDead(LivingDeathEvent e) {
-        if (!e.isCanceled() && e.getEntity() instanceof ServerPlayer p && has(p, ROOTLESS)) died.add(p.getUUID());
+        if (!e.isCanceled() && e.getEntity() instanceof ServerPlayer p && has(p, ROOTLESS)) died.add(Characters.id(p));
     }
 
     /** Last, once the respawn has been read: the bed that brought a rootless body back won't again until slept in. */
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public void onRespawn(PlayerEvent.PlayerRespawnEvent e) {
-        if (e.getEntity() instanceof ServerPlayer p && died.remove(p.getUUID()) && !e.isEndConquered()) {
+        if (e.getEntity() instanceof ServerPlayer p && died.remove(Characters.id(p)) && !e.isEndConquered()) {
             p.setRespawnPosition(Level.OVERWORLD, null, 0, false, false);
         }
     }
 
-    @SubscribeEvent
-    public void onLogout(PlayerEvent.PlayerLoggedOutEvent e) {
-        UUID id = e.getEntity().getUUID();
+    static void forget(ServerPlayer p) {
+        UUID id = p.getUUID();
+        var speed = p.getAttribute(Attributes.BLOCK_BREAK_SPEED);
+        if (speed != null) speed.removeModifier(BLISTERS);
         LAST_COVER.remove(id);
         RESTLESS.remove(id);
         DIGGING.remove(id);

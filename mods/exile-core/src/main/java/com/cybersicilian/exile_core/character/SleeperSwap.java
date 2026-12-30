@@ -159,6 +159,8 @@ final class SleeperSwap {
      * data, attribute bases at their defaults, full health and food.
      */
     static void clear(ServerPlayer p) {
+        CharacterVerbs.clearTransient(p);
+        com.cybersicilian.exile_core.net.PrivateGlow.clear(p);
         p.getInventory().clearContent();
         p.getEnderChestInventory().clearContent();
         p.removeAllEffects();

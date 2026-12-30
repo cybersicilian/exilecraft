@@ -45,6 +45,17 @@ where both routes exist. Include a save and reload halfway through the recovery 
 | Sickly, Iron Stomach or Weak lungs, Stingproof | Treat an open wound or time stamina recovery. Infection and the doubled recovery delay still matter. |
 | Formici, Threadwalker | Riding a moving boat still weakens you. Compare a Pit fighter's substitute for Old wound and verify it cannot be bought twice. |
 
+### Switching Characters
+
+Use a disposable account with two sleepers. Log the character ID, remaining time, active effects and balances before and after each switch. Repeat after a reconnect and with a save from before .10.
+
+| First Character | Control on Second Character | Return to First Character |
+|---|---|---|
+| Trigger Switch Jitters on a crafting table and a longer recovery penalty. | Check full reach and normal recovery. Neither the short reach penalty nor the longer strain should transfer. | Resume only the time remaining. Reconnect during recovery and check the original expiry. |
+| Mark a target, track it through cover and stand still. | Look for stale outlines or an immediate stillness bonus at the same spot. | Acquire a new mark and wait the usual time to count as still. |
+| Hold paper with Silver Tongue and Notorious. | Use neither on the same species. Compare standing with a stranger. | Check the same standing and the independent paper scouting action. |
+| Pay one garnet for Garnet Patch and collect the first bead of the day. | Repeat on another eligible sleeper. Compare balances and one daily bonus apiece. | A second repair during cooldown and another pickup today cannot claim a new bonus. |
+
 ## Boons
 
 | Choice | ID | Trial |

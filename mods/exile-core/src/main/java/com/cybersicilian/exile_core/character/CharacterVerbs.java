@@ -148,14 +148,32 @@ public final class CharacterVerbs {
         WrittenFeatVerbs.init();   // feats written for the pool, brought into play (#3461)
         CreatureFeatVerbs.init();  // pool feats of creatures and finding: Purr, Pig Caller, Bleat, Bee Beard, Mason's Ear, ... (#3461)
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e) -> {
-            if (e.getEntity() instanceof ServerPlayer p) BackgroundPick.grantBoon(p);
+            if (e.getEntity() instanceof ServerPlayer p) {
+                BackgroundPick.grantBoon(p);
+                FlawEvents.restore(p);
+            }
         });
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> {
-            STOOD.remove(e.getEntity().getUUID());
-            STILL.remove(e.getEntity().getUUID());
-            SCENTING.remove(e.getEntity().getUUID());
+            if (e.getEntity() instanceof ServerPlayer p) clearTransient(p);
+        });
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerRespawnEvent e) -> {
+            if (e.getEntity() instanceof ServerPlayer p) FlawEvents.restore(p);
         });
         StrikeVerbs.init(modBus);
+    }
+
+    /** Local observations belong to the outgoing body, not the account that will wake next. */
+    static void clearTransient(ServerPlayer p) {
+        UUID account = p.getUUID();
+        STOOD.remove(account);
+        STILL.remove(account);
+        SCENTING.remove(account);
+        OddVerbs.forget(account);
+        PeopleVerbs.forget(account);
+        CreatureFeatVerbs.forget(account);
+        WrittenFeatVerbs.forget(account);
+        FlawVerbs.forget(p);
+        FlawEvents.forget(p);
     }
 
     static void tick(ServerPlayer p) {

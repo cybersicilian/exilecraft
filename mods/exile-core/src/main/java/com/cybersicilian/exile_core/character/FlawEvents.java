@@ -51,7 +51,7 @@ public final class FlawEvents {
     /** Leave the original lesson unclaimed. The same character can return to this passage for a second pass. */
     public static boolean needsReview(ServerPlayer p, String page) {
         if (p instanceof FakePlayer || p.isSpectator() || p.isCreative() || !Characters.created(p)) return false;
-        var review = new Review(p.getData(Characters.DATA).id, page);
+        var review = new Review(Characters.id(p), page);
         var facts = new FlawFacts(p);
         facts.reread = review.equals(REVIEWS.get(p));
         boolean waiting = false;
@@ -185,25 +185,51 @@ public final class FlawEvents {
         }
 
         void apply(ServerPlayer p) {
+            StrikeVerbs.extend(p,key(),120);
+            attach(p);
+        }
+
+        private String key() { return "penalty:" + name(); }
+
+        private void attach(ServerPlayer p) {
             var stat = p.getAttribute(attribute);
             if (stat == null) return;
             stat.addOrUpdateTransientModifier(modifier);
-            PENALTIES.computeIfAbsent(p, key -> new EnumMap<>(Penalty.class)).put(this, p.tickCount + 120);
+            PENALTIES.computeIfAbsent(p, key -> new EnumMap<>(Penalty.class)).put(this,StrikeVerbs.until(p,key()));
+        }
+
+        private void detach(ServerPlayer p) {
+            var stat = p.getAttribute(attribute);
+            if (stat != null) stat.removeModifier(modifier.id());
         }
     }
 
-    private static final WeakHashMap<ServerPlayer, EnumMap<Penalty, Integer>> PENALTIES = new WeakHashMap<>();
+    private static final WeakHashMap<ServerPlayer, EnumMap<Penalty, Long>> PENALTIES = new WeakHashMap<>();
+
+    static void forget(ServerPlayer p) {
+        LAST.remove(p);
+        REVIEWS.remove(p);
+        var active = PENALTIES.remove(p);
+        if (active != null) active.keySet().forEach(penalty -> penalty.detach(p));
+    }
+
+    /** Rebuild transient modifiers from the incoming body's remaining time. Never restart a full penalty. */
+    static void restore(ServerPlayer p) {
+        if (p.isCreative() || p.isSpectator()) return;
+        for (Penalty penalty : Penalty.values()) {
+            if (!StrikeVerbs.ready(p,penalty.key())) penalty.attach(p);
+        }
+    }
 
     @SubscribeEvent
     public void expire(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer p)) return;
         var active = PENALTIES.get(p);
         if (active == null) return;
+        long now = p.level().getGameTime();
         active.entrySet().removeIf(entry -> {
-            if (p.tickCount < entry.getValue() && p.isAlive() && !p.isCreative() && !p.isSpectator()) return false;
-            var penalty = entry.getKey();
-            var stat = p.getAttribute(penalty.attribute);
-            if (stat != null) stat.removeModifier(penalty.modifier.id());
+            if (now < entry.getValue() && p.isAlive() && !p.isCreative() && !p.isSpectator()) return false;
+            entry.getKey().detach(p);
             return true;
         });
         if (active.isEmpty()) PENALTIES.remove(p);

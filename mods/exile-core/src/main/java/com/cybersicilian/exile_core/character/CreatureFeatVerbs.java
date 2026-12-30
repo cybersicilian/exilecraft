@@ -100,6 +100,8 @@ public final class CreatureFeatVerbs {
 
     private CreatureFeatVerbs() {}
 
+    static void forget(UUID id) { SEEN.remove(id); }
+
     public static void init() {
         CharacterVerbs.sight(CreatureFeatVerbs::scout);
         NeoForge.EVENT_BUS.addListener(CreatureFeatVerbs::onSpeed);
@@ -109,7 +111,6 @@ public final class CreatureFeatVerbs {
         NeoForge.EVENT_BUS.addListener(CreatureFeatVerbs::onItemUse);
         NeoForge.EVENT_BUS.addListener(CreatureFeatVerbs::onKnock);
         NeoForge.EVENT_BUS.addListener(CreatureFeatVerbs::onBreak);
-        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> SEEN.remove(e.getEntity().getUUID()));
     }
 
     private static boolean has(ServerPlayer p, String verb) { return Characters.has(p, verb); }
