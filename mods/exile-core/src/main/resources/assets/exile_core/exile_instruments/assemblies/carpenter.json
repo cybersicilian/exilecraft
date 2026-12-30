@@ -1,0 +1,16 @@
+{
+  "machines": [],
+  "hosts": ["title/exile_core.carpenter.panel.name"],
+  "signatures": [],
+  "material": "timber",
+  "face": "combined",
+  "clock": "pulse",
+  "period": 930,
+  "speed": 1,
+  "layers": [
+    {"art": "frame", "box": [0, 0, 160, 112]},
+    {"art": "tray", "box": [21, 81, 118, 29]},
+    {"art": "rake", "box": [30, 49, 104, 29], "motion": "slide", "x": 15, "y": 0},
+    {"art": "runner", "box": [58, 17, 44, 39], "motion": "slide", "x": 17, "y": 0}
+  ]
+}

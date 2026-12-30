@@ -12,6 +12,7 @@ import net.minecraft.network.chat.Component;
 /** A tab exists only when the host has something to read or operate there. */
 enum MachinePage {
     WORK(HudGlyph.DIAL),
+    PROCESS(HudGlyph.TALLY),
     PORTS(HudGlyph.of(".#.#.", ".#.#.", "#####", ".###.", "..#..")),
     JOBS(HudGlyph.TALLY),
     SETUP(HudGlyph.of("..#..", "####.", "..#..", ".####", "..#.."));
@@ -23,6 +24,8 @@ enum MachinePage {
     static List<MachinePage> pages(MachinePanel p) {
         var pages = new ArrayList<MachinePage>();
         pages.add(WORK);
+        if (p.flow().in().size() > 1 || p.flow().out().size() > 1 || p.gauges().size() > 2
+                || p.recipe().selectable() || p.recipe().queue().size() > 1) pages.add(PROCESS);
         if (!p.ports().isEmpty()) pages.add(PORTS);
         if (!p.jobs().isEmpty()) pages.add(JOBS);
         if (hasSetup(p)) pages.add(SETUP);
@@ -31,7 +34,7 @@ enum MachinePage {
 
     static boolean hasSetup(MachinePanel p) {
         var u = p.upgrades();
-        return p.worked() || !p.crew().isEmpty() || !u.fitted().isEmpty() || !u.aboveGrade().isEmpty()
+        return !p.settings().isEmpty() || u.slots() > 0 || p.worked() || !p.crew().isEmpty() || !u.fitted().isEmpty() || !u.aboveGrade().isEmpty()
                 || !u.accepts().isEmpty();
     }
 
@@ -39,7 +42,7 @@ enum MachinePage {
 
     String count(MachinePanel p) {
         return switch (this) {
-            case WORK -> "";
+            case WORK, PROCESS -> "";
             case PORTS -> Integer.toString(p.ports().size());
             case JOBS -> Long.toString(p.jobs().stream().filter(MachinePanel.Job::stopped).count()) + "/" + p.jobs().size();
             case SETUP -> p.upgrades().slots() > 0 ? p.upgrades().fitted().size() + "/" + p.upgrades().slots() : "";
@@ -49,6 +52,7 @@ enum MachinePage {
     Component description(MachinePanel p) {
         return switch (this) {
             case WORK -> tr("tab.work.help");
+            case PROCESS -> tr("hardware.inspector");
             case PORTS -> tr("tab.ports.help", p.ports().size(), p.at().toShortString());
             case JOBS -> tr("tab.jobs.help", count(p));
             case SETUP -> tr("tab.setup.help", p.upgrades().open(), p.crew().stream().filter(h -> h.on()).count());

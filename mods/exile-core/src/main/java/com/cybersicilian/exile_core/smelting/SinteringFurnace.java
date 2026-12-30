@@ -293,8 +293,8 @@ public final class SinteringFurnace implements StockMachine {
         if (stock.count() < job.inCount()) return PanelReadings.need(m, PRESS, stock.kind().getItem(),
                 "short", job.inCount() - stock.count(), stock.kind().getHoverName());
         if (!stock.fits(List.of(job.output()))) return PanelReadings.full(m, OUTPUT);
-        if (argon(m) < job.argonMb()) return PanelReadings.need(m, GAS, Items.BUCKET, "argon_low", job.argonMb());
-        if (charge(m).getEnergyStored() < job.fe()) return PanelReadings.need(m, POWER, Items.REDSTONE, "fe_low", job.fe());
+        if (argon(m) < job.argonMb()) return PanelReadings.need(m, GAS, Items.BUCKET, "argon_short", job.argonMb() - argon(m));
+        if (charge(m).getEnergyStored() < job.fe()) return PanelReadings.need(m, POWER, Items.REDSTONE, "fe_short", job.fe() - charge(m).getEnergyStored());
         return PanelReadings.making(job.output());
     }
 

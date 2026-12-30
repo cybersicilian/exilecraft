@@ -12,7 +12,7 @@ from .inventory import labels, slots
 UNITS = {"ingots": 90, "nuggets": 10, "storage_blocks": 810, "plates": 90, "rods": 45, "wires": 45, "gears": 360}
 # Minimal paid metal for an intact body, even if the particular pack has no reclaimer for it.
 IRON = {"bucket": 270, "chain": 110, "iron_bars": 30, "rail": 30, "minecart": 450, "hopper": 450,
-        "lantern": 40, "soul_lantern": 40, "iron_ingot": 90, "iron_nugget": 10}
+        "lantern": 40, "soul_lantern": 40, "tripwire_hook": 20, "iron_ingot": 90, "iron_nugget": 10}
 GLASS = {"minecraft:glass": 1000, "minecraft:glass_bottle": 1000, "minecraft:glass_pane": 250}
 CLAY = {"minecraft:clay_ball": 16, "minecraft:clay": 64, "exile_core:unfired_bowl": 36,
         "exile_core:unfired_flower_pot": 40, "exile_core:unfired_bricks": 64}
@@ -64,7 +64,7 @@ def casting(inv, reclaim, issues, count):
         fluid, result = row.get("fluid", {}), row.get("result")
         if not isinstance(fluid, dict) or not isinstance(fluid.get("amount"), int):
             continue
-        liquid = fluid.get("tag", fluid.get("fluid", "")).partition(":molten_")[2]
+        liquid = liquid_name(fluid)
         if not liquid or liquid not in reclaim:
             continue
         if isinstance(result, str):
@@ -82,16 +82,58 @@ def casting(inv, reclaim, issues, count):
                 issues.append(f"{key} casts {n} {item} from {fluid['amount']} and recovers {refund * n} {liquid}")
 
 
+def liquid_name(liquid):
+    """The common tag and the concrete molten fluid have the same material unit."""
+    name = liquid.get("tag", liquid.get("fluid", liquid.get("id", "")))
+    if not isinstance(name, str):
+        return None
+    if name in {"tconstruct:seared_stone", "tconstruct:scorched_stone"}:
+        return name
+    if ":molten_" in name:
+        return name.partition(":molten_")[2]
+    return None
+
+
+def profile_bills(inv, reclaim, problems, count):
+    """Compare a whole batch with the cheapest eligible melting stock for its shape.
+
+    Stone stairs, walls and slabs can mix whole blocks, half blocks and mortar.
+    Only compare like fluids. Unrelated mortar and a reusable tool add no stock.
+    """
+    for liquid, values in reclaim.items():
+        for item, amount in values.items():
+            if not item.endswith(("_slab", "_stairs", "_wall")):
+                continue
+            for route in inv.after.get(item, ()):
+                if not route.bill or route.row.get("type") not in TYPES:
+                    continue
+                paid = 0
+                for part in route.bill:
+                    if isinstance(part, dict) and part.get("tag", "").startswith("exile_core:tools/"):
+                        continue
+                    if isinstance(part, dict) and part.get("item") == "minecraft:clay_ball":
+                        paid += values.get("minecraft:clay_ball", 0)
+                        continue
+                    choices = {i for i in inv.tags.choices(part) if alive(inv.pack, i)}
+                    if not choices or not choices.issubset(values):
+                        break  # A source material without a melt price needs the wider flow check.
+                    paid += min(values[i] for i in choices)
+                else:
+                    count["profile bills"] += 1
+                    if route.count * amount > paid:
+                        problems.append(f"{route.id} pays {paid} of {liquid} and recovers "
+                                        f"{route.count * amount} from {route.count} {item}")
+
+
 def melt_values(inv):
     reclaim = defaultdict(dict)
     for _, row in recovery(inv):
         if row.get("type") != "tconstruct:melting" or row.get("rate"):
             continue
         liquid = row["result"]
-        name = liquid.get("tag", liquid.get("fluid", ""))
-        if ":molten_" not in name:
+        metal = liquid_name(liquid)
+        if not metal:
             continue
-        metal = name.partition(":molten_")[2]
         for item in inv.tags.choices(row["ingredient"]):
             if alive(inv.pack, item):
                 reclaim[metal][item] = max(reclaim[metal].get(item, 0), liquid["amount"])
@@ -145,6 +187,7 @@ def restricted_stone_yield(route, prior):
 def bills(inv, problems, count):
     reclaim = melt_values(inv)
     casting(inv, reclaim, problems, count)
+    profile_bills(inv, reclaim, problems, count)
     values = amounts_paid(inv, reclaim)
     for stock, parts in values.items():
         for item, n in parts.items():

@@ -1,0 +1,23 @@
+{
+  "machines": [],
+  "hosts": ["title/exile_core.belt_drive.beam_pulley", "title/item.exile_core.drive_pulley"],
+  "source": "gauge.0",
+  "reverse": "setting.direction",
+  "layout": "pulley",
+  "signatures": [],
+  "material": "brass",
+  "face": "combined",
+  "clock": "rpm",
+  "period": 2000,
+  "speed": 1,
+  "layers": [
+    {"art": "frame", "box": [0, 0, 160, 112]},
+    {"art": "belting", "box": [5, 80, 150, 21]},
+    {"art": "roller", "box": [8, 65, 40, 40], "motion": "turn", "angle": 360},
+    {"art": "roller", "box": [111, 65, 40, 40], "motion": "turn", "angle": 360},
+    {"art": "sprocket", "box": [33, 31, 55, 55], "motion": "turn", "angle": 360},
+    {"art": "sprocket", "box": [82, 45, 44, 44], "motion": "turn", "angle": -360},
+    {"art": "hub", "box": [55, 53, 12, 12]},
+    {"art": "wheel", "box": [96, 10, 48, 48], "motion": "turn", "angle": 360}
+  ]
+}

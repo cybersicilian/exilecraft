@@ -1,0 +1,18 @@
+{
+  "machines": [],
+  "hosts": ["block/draconicevolution:reactor_core"],
+  "signatures": [],
+  "material": "ceramic",
+  "face": "combined",
+  "clock": "auto",
+  "period": 2400,
+  "speed": 1,
+  "layers": [
+    {"art": "coil", "box": [12, 19, 28, 73]},
+    {"art": "coil", "box": [120, 19, 28, 73]},
+    {"art": "sprocket", "box": [40, 15, 80, 80], "motion": "turn", "angle": 360},
+    {"art": "lens", "box": [51, 26, 58, 58], "motion": "turn", "angle": -360},
+    {"art": "arc", "box": [15, 44, 130, 21], "motion": "heat"},
+    {"art": "halo", "box": [50, 25, 60, 60], "motion": "pulse"}
+  ]
+}

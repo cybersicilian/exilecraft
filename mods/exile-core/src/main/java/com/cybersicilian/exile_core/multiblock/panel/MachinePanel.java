@@ -102,7 +102,7 @@ public record MachinePanel(BlockPos at, Component name, Era era, State state, Li
 
     /** A buffer in the Flow band: what it holds, how full it is (0 to 1, drawn in {@code tint}), locked to its item. */
     public record Buffer(ItemStack stack, float fill, int tint, boolean locked, Component hover, int actions, String quantity) {
-        public static final int TAKE = 1, PUT = 2, LOCK = 4, ORDER = 8;
+        public static final int TAKE = 1, PUT = 2, LOCK = 4, ORDER = 8, STROKE = 16;
         public Buffer(ItemStack stack, float fill, int tint, boolean locked, Component hover) {
             this(stack, fill, tint, locked, hover, 0);
         }

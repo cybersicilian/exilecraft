@@ -233,6 +233,21 @@ class ManufacturingTest {
         }
     }
 
+    @Test void heldOffersAndSplitPaymentsCannotMultiplyAWorkshopShelf() throws IOException {
+        var optional = resource("exile/economy/workshops_fittings");
+        optional.getAsJsonObject("commodities").entrySet().forEach(e ->
+                goods.add(EconomyRows.commodity(e.getKey(), e.getValue().getAsJsonObject())));
+        int stale = 0;
+        int partial = 0;
+        for (var commodity : goods.all()) {
+            var sequence = new MarketSequence(commodity);
+            sequence.check();
+            stale += sequence.staleOffers();
+            partial += sequence.partFilled();
+        }
+        assertTrue(stale > 0 && partial > 0, "Expected held quotes and limited stock to matter");
+    }
+
     @Test void equippedAndBasicLinesSpendTheSameMetalForDifferentYields() {
         for (boolean mill : List.of(false, true)) {
             var s = town(Tier.VILLAGE, "smith");

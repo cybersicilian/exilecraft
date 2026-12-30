@@ -1,0 +1,20 @@
+{
+  "machines": ["exile_core:sintering_furnace"],
+  "signatures": [],
+  "material": "iron",
+  "face": "meters",
+  "clock": "auto",
+  "period": 3000,
+  "speed": 1,
+  "firebox": true,
+  "layers": [
+    {"art": "pipe", "box": [1, 40, 54, 26]},
+    {"art": "pipe", "box": [105, 40, 54, 26]},
+    {"art": "chamber", "box": [24, 15, 112, 62]},
+    {"art": "glass", "box": [44, 30, 72, 31]},
+    {"art": "fire", "box": [44, 30, 72, 31], "motion": "heat"},
+    {"art": "halo", "box": [31, 20, 101, 53], "motion": "pulse"},
+    {"art": "platen", "box": [39, 61, 81, 21], "motion": "lift", "y": 10},
+    {"art": "platen", "box": [17, 87, 126, 22]}
+  ]
+}

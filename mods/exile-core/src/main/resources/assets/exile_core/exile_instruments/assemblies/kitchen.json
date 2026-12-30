@@ -1,0 +1,18 @@
+{
+  "machines": [],
+  "hosts": ["title/exile_core.kitchen.panel.name"],
+  "signatures": [],
+  "material": "brass",
+  "face": "combined",
+  "clock": "reading",
+  "period": 2000,
+  "speed": 3,
+  "layers": [
+    {"art": "frame", "box": [0, 0, 160, 112]},
+    {"art": "boiler", "box": [25, 42, 110, 61]},
+    {"art": "axle", "box": [75, 11, 11, 69], "motion": "swing", "angle": 31, "oy": 0.85},
+    {"art": "heat", "box": [48, 85, 65, 12], "motion": "heat"},
+    {"art": "spark", "box": [53, 43, 10, 10], "motion": "pulse", "speed": 3, "offset": 0.52},
+    {"art": "spark", "box": [95, 28, 10, 10], "motion": "pulse", "speed": 3, "offset": 0.52}
+  ]
+}

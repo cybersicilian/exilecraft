@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "materials": {
+    "timber": {
+      "weight": 1.15,
+      "resistance": 0.57,
+      "damping": 0.67,
+      "sounds": {
+        "press": {"sound": "minecraft:block.wooden_trapdoor.open", "volume": 0.15, "pitch": 0.73, "rest_ms": 100},
+        "snap": {"sound": "minecraft:block.wooden_trapdoor.close", "volume": 0.41, "pitch": 0.86, "rest_ms": 85},
+        "click": {"sound": "minecraft:block.wooden_button.click_on", "volume": 0.32, "pitch": 0.87, "rest_ms": 45},
+        "release": {"sound": "minecraft:block.wooden_button.click_off", "volume": 0.19, "pitch": 0.91, "rest_ms": 100},
+        "start": {"sound": "minecraft:block.barrel.open", "volume": 0.16, "pitch": 1.2, "rest_ms": 400},
+        "cycle": {"sound": "minecraft:block.bamboo_wood.hit", "volume": 0.24, "pitch": 0.78, "rest_ms": 560},
+        "seat": {"sound": "minecraft:block.wood.place", "volume": 0.22, "pitch": 1.15, "rest_ms": 115},
+        "warning": {"sound": "minecraft:block.note_block.didgeridoo", "volume": 0.25, "pitch": 0.64, "rest_ms": 1500}
+      }
+    },
+    "brass": {
+      "weight": 0.82,
+      "resistance": 0.43,
+      "damping": 0.63,
+      "sounds": {
+        "press": {"sound": "minecraft:block.lever.click", "volume": 0.14, "pitch": 0.97, "rest_ms": 90},
+        "snap": {"sound": "minecraft:block.copper_trapdoor.close", "volume": 0.28, "pitch": 1.33, "rest_ms": 90},
+        "click": {"sound": "minecraft:block.stone_button.click_on", "volume": 0.32, "pitch": 1.31, "rest_ms": 42},
+        "release": {"sound": "minecraft:block.stone_button.click_off", "volume": 0.17, "pitch": 1.24, "rest_ms": 80},
+        "start": {"sound": "minecraft:block.chain.place", "volume": 0.15, "pitch": 1.25, "rest_ms": 450},
+        "cycle": {"sound": "minecraft:block.chain.hit", "volume": 0.19, "pitch": 1.35, "rest_ms": 490},
+        "seat": {"sound": "minecraft:block.copper.place", "volume": 0.28, "pitch": 1.27, "rest_ms": 100},
+        "warning": {"sound": "minecraft:block.note_block.bell", "volume": 0.22, "pitch": 0.68, "rest_ms": 1300}
+      }
+    },
+    "iron": {
+      "weight": 1.37,
+      "resistance": 0.68,
+      "damping": 0.81,
+      "sounds": {
+        "press": {"sound": "minecraft:block.iron_trapdoor.open", "volume": 0.2, "pitch": 0.69, "rest_ms": 120},
+        "snap": {"sound": "minecraft:block.iron_trapdoor.close", "volume": 0.46, "pitch": 0.72, "rest_ms": 126},
+        "click": {"sound": "minecraft:block.lever.click", "volume": 0.37, "pitch": 0.85, "rest_ms": 63},
+        "release": {"sound": "minecraft:block.stone_button.click_off", "volume": 0.24, "pitch": 0.65, "rest_ms": 85},
+        "start": {"sound": "minecraft:block.piston.extend", "volume": 0.18, "pitch": 0.56, "rest_ms": 550},
+        "cycle": {"sound": "minecraft:block.anvil.hit", "volume": 0.13, "pitch": 0.52, "rest_ms": 760},
+        "seat": {"sound": "minecraft:block.metal.place", "volume": 0.24, "pitch": 0.78, "rest_ms": 115},
+        "warning": {"sound": "minecraft:block.note_block.iron_xylophone", "volume": 0.31, "pitch": 0.57, "rest_ms": 1250}
+      }
+    },
+    "ceramic": {
+      "weight": 0.76,
+      "resistance": 0.34,
+      "damping": 0.9,
+      "sounds": {
+        "press": {"sound": "minecraft:block.amethyst_block.hit", "volume": 0.1, "pitch": 1.34, "rest_ms": 62},
+        "snap": {"sound": "minecraft:block.copper_bulb.turn_on", "volume": 0.29, "pitch": 1.44, "rest_ms": 90},
+        "click": {"sound": "minecraft:block.stone_button.click_on", "volume": 0.2, "pitch": 1.62, "rest_ms": 42},
+        "release": {"sound": "minecraft:block.copper_bulb.turn_off", "volume": 0.13, "pitch": 1.63, "rest_ms": 84},
+        "start": {"sound": "minecraft:block.beacon.activate", "volume": 0.11, "pitch": 1.6, "rest_ms": 850},
+        "cycle": {"sound": "minecraft:block.amethyst_block.chime", "volume": 0.12, "pitch": 0.8, "rest_ms": 1050},
+        "seat": {"sound": "minecraft:block.amethyst_block.place", "volume": 0.15, "pitch": 1.27, "rest_ms": 128},
+        "warning": {"sound": "minecraft:block.respawn_anchor.deplete", "volume": 0.14, "pitch": 1.79, "rest_ms": 1530}
+      }
+    }
+  },
+  "layouts": {
+    "standard": [
+      {"kind": "lamp", "bind": "state", "box": [177, 1, 26, 24]},
+      {"kind": "lever", "bind": "setting.run", "box": [15, 29, 83, 74], "ms": 210, "reach": 47, "ease": "detent", "detents": [0, 1]},
+      {"kind": "selector", "bind": "setting.redstone", "box": [15, 105, 83, 35], "ms": 158, "start": -48, "reach": 96, "detents": [0, 0.5, 1], "material": "brass"},
+      {"kind": "chart", "bind": "record", "box": [327, 30, 186, 68], "ms": 485, "ease": "smooth"},
+      {"kind": "toggle", "bind": "setting.feed", "box": [330, 102, 51, 37], "ms": 132, "reach": 13, "ease": "detent", "detents": [0, 1]},
+      {"kind": "toggle", "bind": "setting.eject", "box": [385, 102, 54, 37], "ms": 132, "reach": 13, "ease": "detent", "detents": [0, 1]},
+      {"kind": "button", "bind": "action.locate", "box": [445, 102, 68, 37], "ms": 116, "reach": 2.1, "ease": "spring"},
+      {"kind": "engine", "bind": "drive", "box": [104, 28, 218, 114]},
+      {"kind": "needle", "bind": "gauge.0", "box": [106, 29, 106, 110], "ms": 510, "reach": 232, "start": 154, "ease": "spring", "material": "brass"},
+      {"kind": "needle", "bind": "gauge.1", "box": [213, 29, 106, 110], "ms": 540, "reach": 232, "start": 154, "ease": "spring", "material": "brass"},
+      {"kind": "crank", "bind": "action.stroke", "box": [248, 29, 72, 111], "ms": 260, "reach": 360, "ease": "smooth"},
+      {"kind": "buffer", "bind": "flow.in", "box": [13, 147, 96, 42]},
+      {"kind": "buffer", "bind": "flow.out", "box": [419, 147, 96, 42]},
+      {"kind": "track", "bind": "progress", "box": [109, 146, 310, 39], "ms": 440, "ease": "linear"},
+      {"kind": "recipe", "bind": "recipe", "box": [112, 185, 304, 16]},
+      {"kind": "sockets", "bind": "upgrades", "box": [12, 207, 89, 109], "ms": 190},
+      {"kind": "inventory", "bind": "inventory", "box": [110, 208, 293, 107], "ms": 160},
+      {"kind": "model", "bind": "ports", "box": [411, 206, 104, 111]}
+    ],
+    "pulley": {
+      "base": "standard",
+      "replace": {
+        "setting.redstone": {"bind": "setting.direction", "detents": [0, 1], "start": -31, "reach": 62}
+      }
+    }
+  }
+}

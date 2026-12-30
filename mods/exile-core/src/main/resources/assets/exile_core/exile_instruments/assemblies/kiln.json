@@ -1,0 +1,18 @@
+{
+  "machines": ["exile_core:kiln_1", "exile_core:kiln_2", "exile_core:kiln_2_mirrored", "exile_core:kiln_3", "exile_core:kiln_4", "exile_core:kiln_4_mirrored", "exile_core:kiln_5"],
+  "signatures": ["damper"],
+  "material": "timber",
+  "face": "combined",
+  "clock": "auto",
+  "period": 3700,
+  "speed": 1,
+  "firebox": true,
+  "layers": [
+    {"art": "chamber", "box": [24, 15, 112, 62]},
+    {"art": "glass", "box": [44, 30, 72, 31]},
+    {"art": "fire", "box": [44, 30, 72, 31], "motion": "heat"},
+    {"art": "halo", "box": [31, 20, 101, 53], "motion": "pulse"},
+    {"art": "gate", "box": [22, 28, 25, 54], "motion": "swing", "angle": 29, "oy": 0.1},
+    {"art": "tray", "box": [21, 81, 118, 29]}
+  ]
+}

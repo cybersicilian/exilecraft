@@ -157,6 +157,11 @@ public final class FormedMasterBlockEntity extends BlockEntity implements Formed
     /** Parts can be queried before the master is installed, and datapacks can replace an existing process. */
     void reconnect(@Nullable FormedBehaviour behaviour) {
         connected = behaviour;
+        invalidateFaces();
+    }
+
+    /** Wake networks which cache availability when an operator changes an item valve. */
+    public void invalidateFaces() {
         if (level == null || level.isClientSide()) return;
         for (var offset : originals.keySet()) {
             var at = worldPosition.offset(offset);

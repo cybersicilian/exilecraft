@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.multiblock.panel;
 
+import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
 import com.cybersicilian.exile_core.multiblock.MultiblockDefinition;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
 import java.util.List;
@@ -44,8 +45,16 @@ public record FormedHost(FormedMachine machine) implements MachineHost {
 
     @Override
     public MachinePanel.State state() {
-        return source().map(s -> s.state(machine)).orElseGet(() ->
-                MachinePanel.State.of(MachinePanel.Kind.IDLE, Component.translatable("exile_core.machine.why.unknown")));
+        return source().map(s -> s.state(machine)).orElseGet(() -> {
+            if (machine instanceof FormedMasterBlockEntity be && be.getLevel()!=null) {
+                var body=be.body();
+                if (body.moving(be,be.level().getGameTime()))
+                    return MachinePanel.State.of(MachinePanel.Kind.WORKING, Component.empty());
+                if (body.state()!=MachinePanel.Kind.IDLE)
+                    return MachinePanel.State.of(body.state(),Component.empty());
+            }
+            return MachinePanel.State.of(MachinePanel.Kind.IDLE,Component.translatable("exile_core.machine.why.unknown"));
+        });
     }
 
     @Override
@@ -61,7 +70,9 @@ public record FormedHost(FormedMachine machine) implements MachineHost {
     public List<MachinePanel.Port> ports() { return MachinePorts.of(machine); }
 
     @Override
-    public List<MachineSettings.Def> settings() { return source().map(MachinePanelSource::settings).orElse(List.of()); }
+    public List<MachineSettings.Def> settings() {
+        return MachinePorts.withValves(machine, source().map(MachinePanelSource::settings).orElse(List.of()));
+    }
 
     @Override
     public MultiblockDefinition.UpgradeSpec upgradeSpec() { return MachinePanels.spec(machine); }

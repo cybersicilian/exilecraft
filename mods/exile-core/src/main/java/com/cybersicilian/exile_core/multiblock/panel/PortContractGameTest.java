@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.multiblock.panel;
 
+import net.minecraft.network.chat.HoverEvent;
 import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeEffect;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.multiblock.LivePorts;
@@ -49,10 +50,16 @@ public final class PortContractGameTest {
         var open = new AtomicBoolean(true);
         var stock = new StockPort("in", "out", 2, () -> FormedStock.read(data, "work", 2, registries),
                 s -> { s.write(data, "work", registries); writes.incrementAndGet(); }, s -> s.is(Items.IRON_INGOT), () -> 75);
-        var in = new LivePorts.Items(new LivePorts.Bound<>(stock.face("in"), open::get));
-        var out = new LivePorts.Items(new LivePorts.Bound<>(stock.face("out"), open::get));
+        var feed = new AtomicBoolean(false);
+        var eject = new AtomicBoolean(false);
+        var in = new LivePorts.Items(new LivePorts.Bound<>(stock.face("in"), open::get), feed::get, eject::get);
+        var out = new LivePorts.Items(new LivePorts.Bound<>(stock.face("out"), open::get), feed::get, eject::get);
         var offered = new ItemStack(Items.IRON_INGOT, 60);
         offered.set(DataComponents.CUSTOM_NAME, Component.literal("Batch A"));
+        check(!in.isItemValid(0, offered) && in.insertItem(0, offered, true) == offered
+                && in.insertItem(0, offered, false) == offered && writes.get() == 0, "closed feed accepted items");
+        feed.set(true);
+        check(in.isItemValid(0, offered), "cached feed did not reopen");
         check(stock.face("wall") == null && out.getSlots() == 2 && in.getSlotLimit(0) == 75, "wrong face or capacity");
         check(in.insertItem(0, new ItemStack(Items.GOLD_INGOT), false).getCount() == 1, "wrong payment");
         check(in.insertItem(1, offered, false).getCount() == 60 && out.insertItem(0, offered, false).getCount() == 60,
@@ -72,6 +79,10 @@ public final class PortContractGameTest {
         check(!snapshot.fits(List.of(new ItemStack(Items.REDSTONE))), "invented table space");
         var shown = stock.flow(.25f);
         check(shown.in().getFirst().stack().getCount() == 64 && shown.out().size() == 2, "panel used invalid stack sizes");
+        check(out.extractItem(0, 5, true).isEmpty() && out.extractItem(0, 5, false).isEmpty()
+                && out.getStackInSlot(0).getCount() == 12 && writes.get() == 3, "closed eject lost stock");
+        feed.set(false);
+        eject.set(true);
         check(out.extractItem(0, 5, true).getCount() == 5 && writes.get() == 3, "preview consumed output");
         check(out.extractItem(0, 5, false).getCount() == 5 && out.getStackInSlot(0).getCount() == 7, "partial pull");
         check(out.extractItem(0, 64, false).getCount() == 7 && out.getStackInSlot(0).is(Items.GOLD_NUGGET), "table shifted twice");
@@ -80,6 +91,8 @@ public final class PortContractGameTest {
         for (var arg : List.of("out", "other"))
             check(!MachinePanels.permitted(shown, new MachinePanels.Act(BlockPos.ZERO, "put", arg, 0)), "write through " + arg);
         check(!MachinePanels.permitted(shown, new MachinePanels.Act(BlockPos.ZERO, "take", "out", -1)), "negative slot");
+        check(!MachinePanels.permitted(shown, new MachinePanels.Act(BlockPos.ZERO, "crank", "in", 0)), "invented crank");
+        feed.set(true);
         open.set(false);
         check(in.getSlots() == 0 && in.insertItem(0, offered, false) == offered && out.extractItem(0, 1, false).isEmpty()
                 && writes.get() == 5, "cached item face stayed open");
@@ -131,11 +144,13 @@ public final class PortContractGameTest {
             check(!MachinePlates.Plate.load(saved).hitsLever(face, point), "invisible lever on an old save");
         }
         var name = Component.literal("Factory Hall");
+        var ghost = Component.literal("Speed").withStyle(s -> s.withHoverEvent(
+                new HoverEvent(HoverEvent.Action.SHOW_ITEM, new HoverEvent.ItemStackInfo(new ItemStack(Items.BRICK)))));
         var ports = java.util.stream.IntStream.range(0, 90).mapToObj(i ->
                 new MachinePanel.Port(MachinePanel.Link.ITEM_OUT, BlockPos.ZERO.east(i), "staging",
                         MachinePanel.Access.FITTED, net.minecraft.core.Direction.SOUTH)).toList();
         var stack = new ItemStack(Items.BRICK, 2);
-        var input = new MachinePanel.Buffer(stack, .5f, 0, false, name, MachinePanel.Buffer.PUT, "2/4");
+        var input = new MachinePanel.Buffer(stack, .5f, 0, false, name, MachinePanel.Buffer.PUT | MachinePanel.Buffer.STROKE, "2/4");
         var batch = PanelReadings.batch(stack, new ItemStack(Items.BRICKS), 120, 2, 2000, 250, "gas").batch();
         var tuned = new MachinePanel.Fitted(new ItemStack(Items.GOLD_BLOCK), name, BlockPos.ZERO.west(), 2,
                 MachinePanels.effects(new UpgradeEffect(.5, -.25, 0, 0, 0, false)));
@@ -144,7 +159,7 @@ public final class PortContractGameTest {
         var panel = new MachinePanel(BlockPos.ZERO, name, MachinePanel.Era.MILL,
                 MachinePanel.State.of(MachinePanel.Kind.WORKING, name), List.of(),
                 new MachinePanel.Flow(List.of(input), .5f, List.of()), new MachinePanel.Recipe(List.of(stack), false, true, batch),
-                List.of(), new MachinePanel.Upgrades(List.of(tuned), 3, 2, 3, List.of(high), List.of(name)),
+                List.of(), new MachinePanel.Upgrades(List.of(tuned), 3, 2, 3, List.of(high), List.of(name, ghost)),
                 List.of(), false, List.of(1), List.of(), ports, true);
         var encoded = MachinePanelCodec.encode(access, panel);
         check(encoded.since(MachinePanelCodec.encode(access, panel)).mask() == 0, "identical snapshots differ");
@@ -153,10 +168,15 @@ public final class PortContractGameTest {
         check(Integer.bitCount(delta.mask()) == 2, "stack change resent unrelated bands");
         var after = MachinePanelCodec.decode(access, delta.applyTo(encoded), false);
         check(BlockPos.ZERO.west().equals(after.upgrades().fitted().getFirst().at()), "missing fitted location");
+        check(MachinePanels.permitted(after.flow(), new MachinePanels.Act(BlockPos.ZERO, "crank", "in", 0))
+                && !MachinePanels.permitted(after.flow(), new MachinePanels.Act(BlockPos.ZERO, "crank", "out", 0))
+                && !MachinePanels.permitted(after.flow(), new MachinePanels.Act(BlockPos.ZERO, "crank", "in", 1)), "crank gate");
         var u = after.upgrades();
         check(u.fitted().getFirst().effects().get(1).figure().getString().equals("-25%")
                         && u.aboveGrade().getFirst().grade() == 7 && u.aboveGrade().getFirst().effects().size() == 2
                         && u.accepts().getFirst().equals(name), "lost cost or incorrectly counted a high-grade attachment");
+        var hint = u.accepts().getLast().getStyle().getHoverEvent();
+        check(hint != null && hint.getValue(HoverEvent.Action.SHOW_ITEM).getItemStack().is(Items.BRICK), "missing ghost");
         check(after.ports().equals(ports) && after.recipe().selectable() && !after.opens(), "missing ports or action");
         check(after.recipe().batch() != null && after.recipe().batch().ticks() == 120 && after.recipe().batch().limit() == 2
                 && after.recipe().batch().costs().size() == 3 && after.recipe().batch().products().getFirst().icon().is(Items.BRICKS)

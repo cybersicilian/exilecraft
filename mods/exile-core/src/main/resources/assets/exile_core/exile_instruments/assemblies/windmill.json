@@ -1,0 +1,19 @@
+{
+  "machines": ["exile_core:windmill"],
+  "signatures": ["sails"],
+  "material": "era",
+  "face": "combined",
+  "clock": "rpm",
+  "period": 4500,
+  "speed": 1,
+  "source": "gauge.0",
+  "layers": [
+    {"art": "frame", "box": [0, 0, 160, 112]},
+    {"art": "wheel", "box": [48, 24, 64, 64], "motion": "turn", "angle": 360},
+    {"art": "sail", "box": [78, 52, 54, 19], "motion": "turn", "angle": 360, "rotation": 0, "ox": 0.037, "oy": 0.21},
+    {"art": "sail", "box": [78, 52, 54, 19], "motion": "turn", "angle": 360, "rotation": 90, "ox": 0.037, "oy": 0.21},
+    {"art": "sail", "box": [78, 52, 54, 19], "motion": "turn", "angle": 360, "rotation": 180, "ox": 0.037, "oy": 0.21},
+    {"art": "sail", "box": [78, 52, 54, 19], "motion": "turn", "angle": 360, "rotation": 270, "ox": 0.037, "oy": 0.21},
+    {"art": "hub", "box": [71, 47, 18, 18]}
+  ]
+}
