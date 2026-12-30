@@ -13,7 +13,7 @@ from test_delivery import worker
 from world_economy import project
 
 
-def check(path, filings, contracts, works, inspect=False):
+def check(path, filings, contracts, works, inspect=False, credit=None):
     world = secrets.token_urlsafe(48)
     report = dict(day=2, date=0, minute=800, distance=1250, online=[1,8], saved=1, weather='Clear', totals=[1,1,1],
                   sites=[dict(name='Salt Bay', kind='Village', day=1)], events=[], items=[],
@@ -124,10 +124,27 @@ def check(path, filings, contracts, works, inspect=False):
             subprocess.run(['node', inspect, site], check=True, env=dict(os.environ, CHAIN='1'))
             assert put(rows)==204
             subprocess.run(['node', inspect, site], check=True, env=dict(os.environ, CHAIN=''))
+        if credit:
+            report['day']=17
+            visible=dict(town,filings=credit)
+            hidden=dict(visible,x=32,id="undiscovered")
+            e=project(dict(day=17,towns=[visible,hidden]),report,{})
+            published=e["finance"]
+            assert len(published)==len(credit)==4
+            assert not any(name in json.dumps(e) for name in ("n-smith","n-banker","n-worker","undiscovered"))
+            works=next(f for f in published if f["kind"]=="FACTORY")
+            assert works["wages"]==2 and works["inputs"]==5 and works["debt"]==0
+            assert put(published)==204
+            html=session.get(site+'/economy?view=finance').text
+            assert "Borrower" in html and "Lender" in html and html.count("Day 17 · Mortgage")==2
+            print("PASS real resident mortgage close, one public market, both sides and no identities",flush=True)
+            if inspect:
+                subprocess.run(['node',inspect,site],check=True,env=dict(os.environ,CREDIT='1'))
 
 
 if __name__ == '__main__':
     with tempfile.TemporaryDirectory() as folder:
         lines = Path(sys.argv[1]).read_text().splitlines()
         check(Path(folder), json.loads(lines[-1]), json.loads(lines[-2].removeprefix('CONTRACTS ')), json.loads(lines[-3].removeprefix('WORKS ')),
-              sys.argv[2] if len(sys.argv)>2 else None)
+              sys.argv[2] if len(sys.argv)>2 else None,
+              next((json.loads(line[7:]) for line in lines if line.startswith("CREDIT ")), None))

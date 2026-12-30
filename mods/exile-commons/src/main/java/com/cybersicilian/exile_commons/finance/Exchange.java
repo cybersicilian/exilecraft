@@ -175,7 +175,8 @@ public final class Exchange {
         }
         for(var i:invited.entrySet()) {
             var d=deals.get(i.getKey());
-            require(d!=null && d.kind()==Contracts.Kind.FORWARD && i.getValue().startsWith("f") && (!d.live() || d.holder().equals(i.getValue())),"Invalid invitation");
+            require(d!=null && d.kind()==Contracts.Kind.FORWARD && (firms.values().stream().anyMatch(f->f.key().equals(i.getValue())) ||
+                i.getValue().matches("p[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}")) && !d.writer().equals(i.getValue()) && (!d.live() || d.holder().equals(i.getValue())),"Invalid invitation");
         }
         for(var market:List.of(resale,basis,lastSale)) for(var entry:market.entrySet()) {
             var claim=deals.get(entry.getKey());
@@ -345,12 +346,19 @@ public final class Exchange {
         }
     }
     public boolean hasEstate(String who) {
-        return estates.owed(who) || holdings.containsKey(who) || orders.values().stream().anyMatch(o->o.who.equals(who)) ||
+        return estates.owed(who) || invited.containsValue(who) || holdings.containsKey(who) || orders.values().stream().anyMatch(o->o.who.equals(who)) ||
                 deals.values().stream().anyMatch(d->d.writer().equals(who)||d.holder().equals(who)) ||
                 firms.values().stream().anyMatch(f->who.equals(f.director)) || projects.mandates.containsKey(who);
     }
     public void inherit(String dead,String heir) {
         require(!dead.equals(heir),"Self inheritance");
+        // If both sides pass to the same estate, unwind any funded counter first.
+        for(var d:List.copyOf(deals.values())) {
+            String buyer=invited.get(d.id());
+            if(dead.equals(buyer) && heir.equals(d.writer()) || heir.equals(buyer) && dead.equals(d.writer()))
+                Contracts.finish(this,d);
+        }
+        invited.replaceAll((id,buyer)->dead.equals(buyer)?heir:buyer);
         release(dead,heir);
         statements.remove(dead);
         estates.inherit(dead,heir);
@@ -442,6 +450,7 @@ public final class Exchange {
             case "repay" -> "Settle the outstanding principal and all promised interest early. The pledge returns now.";
             case "counter" -> "The branch holds the revised price and fee in full until accepted, withdrawn or expired.";
             case "agree" -> "Accept the funded price. Receive the fee now and the balance on physical delivery.";
+            case "refuse" -> "Decline this private forward. Goods and any counter payment return to their owners.";
             case "decline","retract" -> "Refund the proposed price and fee. The original offer stays open.";
             case "assign" -> "The recipient acquires the repayment claim for no consideration.";
             case "dividend" -> "Preferred holders are paid first. Only uncommitted realised gains can leave.";
@@ -461,6 +470,10 @@ public final class Exchange {
 
     /** A draft may be discarded after any error. The caller supplies the authentic Ledger balance. */
     public long act(String who,long balance,long expected,String request) {
+        return act(who,balance,expected,request,null);
+    }
+    /** Only the server may resolve a voluntary desk number to a local character. */
+    public long act(String who,long balance,long expected,String request,UUID recipient) {
         require(revision==expected,"The book changed. Read it again");
         long before=addExact(census(),balance);
         String[] a=request.toLowerCase(Locale.ROOT).strip().split(" +");
@@ -483,9 +496,9 @@ public final class Exchange {
                 actor=f.key();
                 a=Arrays.copyOfRange(a,2,a.length);
                 op=a[0];
-                require(Set.of("buy","sell","offer","forward","take","exercise","cancel","close","assign","margin","return","list","unlist","purchase","sponsor","counter","agree","retract","decline","repay","instalment","redeem","claim","branch","recall").contains(op),"Outside the charter");
+                require(Set.of("buy","sell","offer","forward","invite","take","exercise","cancel","close","assign","margin","return","list","unlist","purchase","sponsor","counter","agree","retract","decline","refuse","repay","instalment","redeem","claim","branch","recall").contains(op),"Outside the charter");
             }
-            if(!Set.of("found","buy","sell","offer","forward","exercise","margin","list","assign","merge","elect","counter","instalment").contains(op))
+            if(!Set.of("found","buy","sell","offer","forward","invite","exercise","margin","list","assign","merge","elect","counter","instalment").contains(op))
                 require(a.length==2,"Unexpected terms. Read /finance help");
             switch(op) {
                 case "found" -> { require(a.length==3 || a.length==4,"found type price [registrar]");
@@ -531,6 +544,13 @@ public final class Exchange {
                         require(a.length==3,"merge parent subsidiary");
                         Contracts.merge(this,f,firm((int)number(a[2])));
                     }
+                }
+                case "invite" -> {
+                    require(recipient!=null && a.length==7 && number(a[1])<=999 && !who.equals("p"+recipient),
+                        "Choose a different open desk here");
+                    Contracts.offer(this,actor,Contracts.Kind.FORWARD,a[2],number(a[3]),number(a[4]),number(a[5]),number(a[6]));
+                    invited.put(next-1,"p"+recipient);
+                    Contracts.dueNotice(this,deals.get(next-1),"private offer · review before signing");
                 }
                 default -> Contracts.command(this,actor,a);
             }

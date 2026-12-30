@@ -103,7 +103,7 @@ final class Contracts {
                     "No counteroffer for this account");
                 refund(b,d);
                 if(a[0].equals("agree")) {
-                    b.firm(Integer.parseInt(buyer.substring(1)));
+                    if(buyer.startsWith("f")) b.firm(Integer.parseInt(buyer.substring(1)));
                     Deal amended=new Deal(d.id,d.kind,d.writer,"",d.asset,d.units,proposal.price,proposal.fee,d.end,d.opened);
                     take(b,buyer,amended);
                     dueNotice(b,d,"accepted at "+proposal.price);
@@ -138,6 +138,11 @@ final class Contracts {
                 require(d.kind==Kind.POLICY && d.holder.equals(who) && Underwriting.proof(b,d)!=null,
                         "Only the insured venture can file a recorded loss");
                 BranchRecord.record(b,d,Underwriting.adjudicate(b,d));
+                finish(b,d);
+            }
+            case "refuse" -> {
+                require(!d.live() && who.equals(b.invited.get(d.id)),"Only the invited buyer can refuse");
+                dueNotice(b,d,"refused · goods and any counter payment released");
                 finish(b,d);
             }
             case "close" -> {

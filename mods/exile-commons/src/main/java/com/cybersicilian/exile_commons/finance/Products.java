@@ -93,6 +93,11 @@ public final class Products {
         return new Form(privateOffer?"Private Forward":label(k),risk(k),privateOffer?"forward":
             "offer "+k.name().toLowerCase(Locale.ROOT),fields);
     }
+    public static Form invitation(Statement s) {
+        var fields=new ArrayList<>(write(s,Kind.FORWARD,"",true).fields());
+        fields.set(0,amount("Buyer Desk #",1,999));
+        return new Form("Personal Forward","Use the buyer’s temporary number at this branch. Only that character can take or counter. Goods lock now.","invite",fields);
+    }
     public static Form option(Statement s,Stock i,boolean call) {
         return write(s,call?Kind.CALL:Kind.PUT,i.asset(),false);
     }
@@ -143,7 +148,10 @@ public final class Products {
             if(k==Kind.SOVEREIGN) continue; // Only the treasury can originate these.
             if(s.account()==0 && (k==Kind.BOND || k==Kind.CONVERTIBLE || k==Kind.SAVINGS)) continue;
             out.add(write(s,k,asset,false));
-            if(k==Kind.FORWARD) out.add(write(s,k,asset,true));
+            if(k==Kind.FORWARD) {
+                out.add(write(s,k,asset,true));
+                out.add(invitation(s));
+            }
         }
         if(s.account()==0) {
             if(!s.heirs().isEmpty()) out.add(form("Name Heir","Transfer assets and liabilities together on retirement.","will",select("Sleeper",s.heirs())));
@@ -171,6 +179,7 @@ public final class Products {
         if(d.directed() && !d.live()) {
             if(!d.writer() && d.counter()==0)
                 out.add(form("Counter",terms,"counter "+d.id(),amount("Price Each",(int)Math.min(1_000_000,d.strike())),amount("Fee",1)));
+            if(!d.writer()) out.add(form("Refuse",terms,"refuse "+d.id()));
             if(d.writer() && d.counter()>0) {
                 out.add(form("Decline",terms,"decline "+d.id()));
                 out.add(form("Close",terms,"close "+d.id()));

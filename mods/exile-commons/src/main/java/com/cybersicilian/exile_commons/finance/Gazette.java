@@ -109,7 +109,7 @@ final class Gazette {
                 b.firms.get(Integer.parseInt(o.who().substring(1))).director.equals(who))
             lines.add("Order "+o.id()+" · "+(o.bid()?"Buy ":"Sell ")+o.units()+" "+o.asset()+" @ "+o.price());
         for(var d:b.deals.values()) {
-            boolean mine=who.equals(d.writer())||who.equals(d.holder());
+            boolean mine=who.equals(d.writer())||who.equals(d.holder())||who.equals(b.invited.get(d.id()));
             if((d.live()||b.invited.containsKey(d.id()))&&!mine && !b.resale.containsKey(d.id()) && b.firms.values().stream().noneMatch(f->who.equals(f.director) &&
                     (d.writer().equals(f.key())||d.holder().equals(f.key())||f.key().equals(b.invited.get(d.id()))))) continue;
             lines.add("Deed "+d.id()+" · "+(d.live()?who.equals(d.writer())?"Written":who.equals(d.holder())?"Held":"Signed":"Open")+" "+d.kind()+
@@ -117,7 +117,8 @@ final class Gazette {
                 ((d.kind()==Contracts.Kind.SHORT||d.kind()==Contracts.Kind.FUTURE)&&d.live()?" · margin "+Contracts.margin(b,d):"")+
                 (b.resale.containsKey(d.id())?" · buy for "+b.resale.get(d.id())+" · promised "+(d.face()+d.fee()):"")+
                 (b.calls.containsKey(d.id())?" · cure by day "+(b.calls.get(d.id())+1):"")+
-                (b.invited.containsKey(d.id())?" · private to "+b.invited.get(d.id()):"")+
+                (b.invited.containsKey(d.id())?
+                    b.invited.get(d.id()).startsWith("f")?" · private to "+b.invited.get(d.id()):" · personal invitation":"")+
                 (b.counters.containsKey(d.id())?" · counter "+b.counters.get(d.id()).price()+" plus "+b.counters.get(d.id()).fee():"")+
                 (mine?" · custody "+b.holdings.getOrDefault(lock(d.id()),Map.of()):""));
         }

@@ -47,7 +47,7 @@ final class CountingHouse {
         var roster=SleeperRegister.get(p.server).find(p.getUUID());
         List<String> heirs=roster==null?List.of():roster.sleepers().stream().filter(s->s.created()&&!w.character.equals(s.id()))
             .map(s->s.name()).limit(64).toList();
-        var view=TradingDesk.view(b,key(w.character),w.account,town,balance,heirs);
+        var view=TradingDesk.view(b,key(w.character),w.account,town,balance,heirs,w.receiving);
         return DeskNet.send(p,w,b,view,msg,receipt);
     }
     static int use(ServerPlayer p,String input,DeskNet.Window w) {
@@ -66,10 +66,19 @@ final class CountingHouse {
             }
             if(w!=null) {
                 Exchange.require(w.valid(id,t.settlement.id,p.server.getTickCount()),"Window expired. Reopen the local Ledger.");
+                if(input.equals("receive on") || input.equals("receive off")) {
+                    Exchange.require(w.account==0,"Use your personal account");
+                    pending.remove(p);
+                    w.stop();
+                    if(input.endsWith(" on")) w.offerNumber();
+                    statement(p,w,book,t.settlement.name,balance,"","");
+                    return 1;
+                }
                 if(input.startsWith("view ")) {
                     int account=Integer.parseInt(input.substring(5));
                     Exchange.require(account==0 || book.manages(who,account),"Director only");
                     pending.remove(p);
+                    if(account!=0) w.stop();
                     w.account=account;
                     statement(p,w,book,t.settlement.name,balance,"","");
                     return 1;
@@ -124,7 +133,7 @@ final class CountingHouse {
             if(draft.day<0) draft.day=Math.max(0,p.server.overworld().getDayTime()/24000L);
             String order=input.strip().toLowerCase(Locale.ROOT).replaceAll(" +"," ");
             if(order.startsWith("file ") || order.contains(" take ") || order.startsWith("take ") ||
-                    order.matches("(manage [0-9]+ )?(exercise|return|margin|purchase|close|assign|list|unlist|offer|forward|agree|counter|decline|retract|repay|instalment|redeem|claim) .*")) Exchange.require(
+                    order.matches("(manage [0-9]+ )?(exercise|return|margin|purchase|close|assign|list|unlist|offer|forward|invite|agree|counter|refuse|decline|retract|repay|instalment|redeem|claim) .*")) Exchange.require(
                     draft.day>=p.server.overworld().getDayTime()/24000L,"Wait for the market to open for the day");
             if(order.startsWith("expand ")) Exchange.require(local(),"Local construction required");
             if(order.contains(" sponsor ")) Exchange.require(local(),"An active local counter is required");
@@ -136,6 +145,14 @@ final class CountingHouse {
                 var matches=roster.sleepers().stream().filter(s->s.created()&&s.name().equalsIgnoreCase(name)).toList();
                 Exchange.require(matches.size()==1,"Name one other sleeper on your register");
                 order="will "+key(matches.getFirst().id());
+            }
+            DeskNet.Window recipient=null;
+            if(order.matches("(manage [0-9]+ )?invite .*")) {
+                Exchange.require(w!=null,"Use Personal Forward at the local counter");
+                var args=order.split(" ");
+                int ticket=Integer.parseInt(args[order.startsWith("manage ")?3:1]);
+                Exchange.require(ticket>0 && ticket<=999,"Choose a visiting desk number");
+                recipient=DeskNet.destination(p,w,ticket);
             }
             String good=null,spotActor=who,spotOrder=order;
             if(order.matches("manage [0-9]+ (stock|deliver) .*")) {
@@ -164,12 +181,13 @@ final class CountingHouse {
                 Exchange.require(lot.units()==qty && (delta>0 || trial.stock(good)>=t.settlement.keep(commodity)),
                         "Not enough unreserved stock or cash");
                 cost=draft.spot(spotActor,good,qty,lot.coins(),(long)market.stock(good),market.treasury(),delta<0);
-            } else after=draft.act(who,balance,book.revision,order);
+            } else after=draft.act(who,balance,book.revision,order,recipient==null?null:recipient.character);
             if(!book.writs.carries(who) && draft.writs.carries(who))
                 for(var other:data.towns()) Exchange.require(other==t || !other.finance.writs.carries(who),
                         "Report your other expedition first");
             String result="Ledger "+balance+" → "+after+" · free vault "+book.receipt(spotActor)+" → "+draft.receipt(spotActor);
-            String seal=who+"|"+order+"|"+result+"|"+cost+"|"+draft.day;
+            String seal=who+"|"+order+"|"+result+"|"+cost+"|"+draft.day+
+                (recipient==null?"":"|"+recipient.character+"|"+recipient.invitation);
             if(!signing) {
                 UUID nonce=UUID.randomUUID();
                 pending.put(p,new Signature(nonce,t.settlement.id,book.revision,balance,input,seal,p.server.getTickCount()+600));
@@ -191,6 +209,7 @@ final class CountingHouse {
             }
             if(after!=balance) t.accounts.put(id,after);
             t.finance=draft;
+            if(recipient!=null) recipient.stop();
             data.setDirty();
             if(w!=null) {
                 if(w.account!=0 && !draft.manages(who,w.account)) w.account=0;

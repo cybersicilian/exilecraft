@@ -20,7 +20,7 @@ final class Founders {
             default -> "";
         };
     }
-    private static int skill(Trade kind,String job) {
+    static int skill(Trade kind,String job) {
         return switch(job) {
             case "miner","hunter","guard" -> kind==VENTURE?9:0;
             case "smith","smelter" -> kind==FACTORY?9:0;

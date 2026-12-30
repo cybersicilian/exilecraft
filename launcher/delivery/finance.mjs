@@ -416,10 +416,20 @@ const results={
   RETURNED:["SHORT","SAVINGS"],DEFAULT:[...loans,"FUTURE","SHORT"],REPAID:loans,CLAIM:["POLICY","CALAMITY"],
   DENIED:["POLICY"],FIXED:["SWAP"],LAPSED:["CALL","PUT","CREDIT","POLICY","CALAMITY","WRIT"]
 };
+function settlementRole({kind,writer}){
+  if(kind==="SAVINGS")return writer?"Bank":"Depositor";
+  if(loans.includes(kind))return writer?"Borrower":"Lender";
+  if(kind==="POLICY"||kind==="CALAMITY")return writer?"Insurer":"Policyholder";
+  if(kind==="WRIT")return writer?"Patron":"Expedition";
+  if(kind==="SHORT")return writer?"Lender":"Borrower";
+  if(kind==="FUTURE"||kind==="FORWARD")return writer?"Seller":"Buyer";
+  if(kind==="CREDIT")return writer?"Issuer":"Applicant";
+  return writer?"Writer":"Holder";
+}
 function activity(f){
   const spirit=f.steward==="TITHE"?"Tithe · “Vellum counts the living. I prefer to count the insured.”":
     f.steward==="VELLUM"?"Vellum · “Six crowns have fallen. Their debts are standing.”":"";
-  const rows=(f.events||[]).map(a=>["Day "+fmt(a.day)+" · "+label(a.kind),a.writer?"Writer":"Holder",label(a.result)]);
+  const rows=(f.events||[]).map(a=>["Day "+fmt(a.day)+" · "+label(a.kind),settlementRole(a),label(a.result)]);
   return (spirit?`<p><b>At the Counter</b><br>${spirit}</p>`:"")+
     (rows.length?schedule("Recent Settlements",["Side","Result"],rows):"");
 }

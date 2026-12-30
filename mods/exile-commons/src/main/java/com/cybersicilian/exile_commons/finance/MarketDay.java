@@ -80,7 +80,7 @@ public final class MarketDay {
             Improvements.prepare(b,firm,construction);
             if(construction) Improvements.build(b,firm,candidates,lots);
         }
-        int crew=0;
+        var employers=new ArrayList<Firm>();
         for(Firm f:List.copyOf(b.firms.values())) {
             if(f.failed) continue;
             switch(f.kind) {
@@ -90,9 +90,20 @@ public final class MarketDay {
                         if(sub!=f && !sub.failed && b.get(f.key(),"c"+sub.id)>0) b.elect(f.key(),sub,f.key());
                     }
                 }
-                default -> {
-                    if(!b.writs.busy(f.key()) && crew<candidates.size()) operate(f,candidates.get(crew++),c,hazards);
-                }
+                default -> { if(!b.writs.busy(f.key())) employers.add(f); }
+            }
+        }
+        // Every desk can fund this shift, even one chartered after its customer.
+        if(local && !c.shut) {
+            Banking.lend(b);
+            employers.sort(Comparator.comparingLong((Firm f)->f.lastRun).thenComparingInt(f->f.id));
+            for(Firm f:employers) {
+                if(candidates.isEmpty()) break;
+                Resident worker=candidates.stream().max(Comparator.comparingInt((Resident p)->
+                    Founders.skill(f.kind,p.trade())+(p.id().equals(f.clerk)?3:0))
+                    .thenComparingLong(p->-clamp(p.wage(),1,10))).orElseThrow();
+                operate(f,worker,c,hazards);
+                if(f.lastRun==b.day) candidates.remove(worker);
             }
         }
         if(local && !c.shut) b.estates.liquidateGoods(b,needed,lots);
@@ -219,9 +230,6 @@ public final class MarketDay {
         if(isBank(b,who)) {
             if(b.deals.values().stream().noneMatch(d->d.writer().equals(who)&&!d.live()&&d.kind()==Kind.SAVINGS) && due(b,who)<=b.cash(who))
                 offer(b,who,Kind.SAVINGS,CASH,1,8,f.kind==Trade.COOP?2:1,7);
-            for(Deal d:List.copyOf(b.deals.values())) if(Banking.accepts(b,f,d)) {
-                take(b,who,d); break;
-            }
         }
         if(f.kind==Trade.INDEX || f.kind==Trade.FUND || f.kind==Trade.BROKER || "Tithe".equals(f.director)) {
             for(Firm target:b.firms.values()) {
@@ -271,8 +279,11 @@ public final class MarketDay {
             b.change(who,input,-count);
             b.pay(who,TOWN,purchase.value());
             b.pay(who,worker.id,wage*count);
-            b.pay(who,HOARD,toll*count);
-            income(b,HOARD,toll*count);
+            Firm desk=Banking.counter(b,who);
+            b.pay(who,desk.key(),toll*count);
+            income(b,desk.key(),toll*count);
+            b.entry(who,"Shift · "+wage*count+" wages · "+purchase.value()+" supplies · "+toll*count+
+                " clearing at desk #"+desk.id);
             f.wages+=wage*count; f.inputs+=purchase.value(); f.fees+=toll*count;
             f.clerk=worker.id; f.lastRun=b.day;
             var cause=f.kind==Trade.VENTURE?

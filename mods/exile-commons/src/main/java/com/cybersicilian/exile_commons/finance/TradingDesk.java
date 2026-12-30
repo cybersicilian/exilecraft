@@ -62,7 +62,7 @@ public final class TradingDesk {
     public record Statement(String town,long day,long ledger,long vault,Flows flows,List<Stock> stocks,
                             List<Resting> orders,List<Claim> claims,int account,List<Integer> accounts,List<String> counters,
                             Map<String,Long> quotes,Map<String,Long> stores,List<String> history,List<Integer> writs,
-                            long subscription,List<Integer> registrars,List<String> heirs,String voice,List<String> recoveries,List<String> reports) {
+                            long subscription,List<Integer> registrars,List<String> heirs,String voice,List<String> recoveries,List<String> reports,int receiving) {
         public String encode() {
             String json=JSON.toJson(this);
             require(json.length()<=230_000,"Statement too large. Read the paged register.");
@@ -89,6 +89,9 @@ public final class TradingDesk {
             b.counters.containsKey(d.id())?b.counters.get(d.id()).fee():0,d.daily()?d.schedule(b.day):Underwriting.notice(b,d),d.prepaid());
     }
     public static Statement view(Exchange b,String principal,int account,String town,long ledger,List<String> heirs) {
+        return view(b,principal,account,town,ledger,heirs,0);
+    }
+    public static Statement view(Exchange b,String principal,int account,String town,long ledger,List<String> heirs,int receiving) {
         require(account==0 || b.manages(principal,account),"Director only");
         String who=account==0?principal:"f"+account;
         var accounts=new ArrayList<Integer>();
@@ -121,7 +124,7 @@ public final class TradingDesk {
         return new Statement(town,max(0,b.day),ledger,b.cash(who),b.flows.getOrDefault(who,Flows.EMPTY),stocks,orders,claims,account,
             accounts,b.shops.available(b),b.quotes,b.holdings.getOrDefault(who,Map.of()),
             b.statements.getOrDefault(who,List.of()),b.writs.held(principal),b.projects.mandates.getOrDefault(who,0L),
-            b.firms.values().stream().filter(Banking::registrar).map(f->f.id).toList(),heirs,BranchRecord.voice(b.firm(1)),claimsOwed,Gazette.reports(b));
+            b.firms.values().stream().filter(Banking::registrar).map(f->f.id).toList(),heirs,BranchRecord.voice(b.firm(1)),claimsOwed,Gazette.reports(b),receiving);
     }
 
     /** Run only after successful simulation. Quote actual fills and remaining collateral from that draft. */
@@ -184,9 +187,9 @@ public final class TradingDesk {
                 note=d.units()+" "+d.asset()+" × "+c.price()+" plus "+c.fee()+" fee · "+c.cost(d)+
                     " total · delivery day "+d.end()+". "+note;
             }
-            case "forward" -> {
+            case "forward","invite" -> {
                 var d=after.deals.get(before.next);
-                note="Private to charter #"+a[1]+". Lock "+d.units()+" "+d.asset()+" now. If accepted, receive "+
+                note=(a[0].equals("invite")?"Private to visiting desk #":"Private to charter #")+a[1]+". Lock "+d.units()+" "+d.asset()+" now. If accepted, receive "+
                     d.fee()+" on signing and "+d.face()+" at delivery on day "+d.end()+".";
             }
             case "assign" -> note="Give the entire claim and its recovery rights to charter #"+a[2]+" for no payment.";

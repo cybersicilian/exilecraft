@@ -245,8 +245,8 @@ public final class TradingScreen extends Screen {
         }
     }
     private Row row(Claim d) {
-        String title=d.kind()+" "+d.units()+"×"+d.asset()+" @"+d.strike()+" · "+d.premium()+" · d"+d.end();
-        if(!d.evidence().isEmpty()) title="! "+d.evidence();
+        String title=(d.directed()?"◆ Private · ":"")+d.kind()+" "+d.units()+"×"+d.asset()+" @"+d.strike()+" · "+d.premium()+" · d"+d.end();
+        if(!d.evidence().isEmpty()) title=d.kind().equals("POLICY")?"! "+d.evidence():d.kind()+" #"+d.id()+" · "+d.evidence();
         if(d.margin()>0) title="! +"+d.margin()+" "+title;
         if(d.ask()>0) title="Sale "+d.ask()+" · "+title;
         return new Row(title,d.action().isEmpty()?"Terms":d.action(),()->{
@@ -271,7 +271,15 @@ public final class TradingScreen extends Screen {
     }
     private void contracts() {
         categories("Offers","Bond Sales","Goods","My Deeds");
-        button(0,78,w,"+ New Contract or Charter",()->show(Sheet.NEW));
+        boolean personal=state.account()==0;
+        button(0,78,personal?w-123:w,"+ New Contract or Charter",()->show(Sheet.NEW));
+        if(personal) {
+            boolean open=state.receiving()>0;
+            button(w-121,78,121,open?"Stop · #"+state.receiving():"Receive Offer",
+                open?"Desk #"+state.receiving()+" · Share this number locally for one personal forward. Click to stop.":
+                "Get a temporary number for one private forward. This never accepts an offer.",
+                ()->send(open?"receive off":"receive on"));
+        }
         if(category==2) {
             List<Row> rows=new ArrayList<>();
             for(var e:new TreeMap<>(state.quotes()).entrySet()) rows.add(new Row(e.getKey()+" @ "+e.getValue()+

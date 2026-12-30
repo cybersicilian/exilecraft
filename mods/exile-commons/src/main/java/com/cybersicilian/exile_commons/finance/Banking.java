@@ -41,14 +41,42 @@ final class Banking {
     static Firm counter(Exchange b,String who) {
         // Familiar counters get repeat business. A default costs a bank its local custom.
         return b.firms.values().stream().filter(Banking::registrar)
-            .filter(f->!f.key().equals(who) && !who.equals(f.director))
+            .filter(f->!f.key().equals(who) && !who.equals(f.director) && !control(b,who).equals(f.director))
             .min(Comparator.comparingInt((Firm f)->f.missed)
                 .thenComparingInt(f->new SplittableRandom(((long)who.hashCode()<<32)^f.id).nextInt()))
             .orElse(b.firms.get(1));
     }
+    /** One mandate per lender and day. A routine request cannot displace an earlier
+     * application with the same offered daily yield. Each signature still debits the lender. */
+    static void lend(Exchange b) {
+        if(b.deals.size()>=230 || b.orders.size()>=490) return;
+        var requests=b.deals.values().stream()
+            .filter(d->d.debt() && !d.live() && d.kind()!=Kind.SAVINGS && d.end()>b.day)
+            .sorted(Comparator.comparingDouble((Deal d)->-(double)d.fee()/d.face()/(d.end()-b.day))
+                .thenComparingInt(Deal::id)).toList();
+        if(requests.isEmpty()) return;
+        var lenders=b.firms.values().stream().filter(f->!f.failed && isBank(b,f.key()))
+            .filter(f->b.estates.due(f.id)==0 && liquid(b,f)>0)
+            .sorted(Comparator.comparingInt((Firm f)->f.missed)
+                .thenComparingLong(f->-liquid(b,f)).thenComparingInt(f->-Venues.divisor(f)).thenComparingInt(f->f.id))
+            .toList();
+        for(Firm lender:lenders) for(Deal request:requests) {
+            if(b.deals.get(request.id()).live() || !accepts(b,lender,request)) continue;
+            take(b,lender.key(),request);
+            b.entry(request.writer(),"Funded by desk #"+lender.id+" · "+request.face()+" received · "+request.balance()+
+                " due by day "+request.end()+". "+request.schedule(b.day));
+            b.entry(lender.key(),"Deed #"+request.id()+" · lent "+request.face()+" · interest at risk "+request.fee());
+            break;
+        }
+    }
+    private static String control(Exchange b,String who) {
+        return who.startsWith("f")?b.firms.get(Integer.parseInt(who.substring(1))).director:who;
+    }
     static boolean accepts(Exchange b,Firm bank,Deal d) {
         if(b.estates.due(bank.id)>0 || !d.debt() || d.live() || d.end()<=b.day || d.kind()==Kind.SAVINGS ||
            d.writer().equals(bank.key()) || d.writer().equals(bank.director)) return false;
+        String owner=control(b,d.writer());
+        if(bank.director.equals(owner) || bank.key().equals(owner)) return false;
         long available=liquid(b,bank);
         if(b.perils.unrest(b.day)) {
             if(d.kind()==Kind.SOVEREIGN) return false;
@@ -69,6 +97,7 @@ final class Banking {
         long gross=0,remaining=d.units();
         for(Order o:b.orders.values().stream().filter(o->o.bid() && o.asset().equals(d.asset()))
                 .filter(o->!o.who().equals(d.writer())&&!o.who().equals(bank.key()))
+                .filter(o->!control(b,o.who()).equals(owner) && !control(b,o.who()).equals(bank.director))
                 .sorted(Comparator.comparingLong(Order::price).reversed()).toList()) {
             long n=min(remaining,o.units());
             gross=addExact(gross,multiplyExact(n,o.price()));

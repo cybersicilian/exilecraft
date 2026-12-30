@@ -14,6 +14,23 @@ try {
     p.setDefaultTimeout(60000);
     await p.goto(site+'/economy',{waitUntil:"domcontentloaded"});
     await p.locator('#capital').click();
+    if(process.env.CREDIT){
+      assert.equal(await p.locator('#filings details:visible').count(),4);
+      for(const [title,role] of [["The Night Shift","Borrower"],["Garnet Trust","Lender"]]){
+        await p.locator('[name=q]').fill(title);
+        const issuer=p.locator('#filings details:visible');
+        assert.equal(await issuer.count(),1);
+        if(!await issuer.evaluate(el=>el.open))await issuer.locator('summary').click();
+        const record=issuer.getByRole('table',{name:"Recent Settlements"});
+        assert.match(await record.innerText(),new RegExp("Mortgage[\\s\\S]*"+role+"[\\s\\S]*Repaid"));
+        assert(await record.evaluate(el=>el.scrollWidth<=el.parentElement.clientWidth+1));
+        assert(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
+        if(out&&width!==320)await p.screenshot({path:out+'/'+role.toLowerCase()+'-'+width+'.png',fullPage:true});
+      }
+      assert.deepEqual(errors,[]);
+      await p.close();
+      continue;
+    }
     assert.equal(await p.locator('#filings details:visible').count(),process.env.WORKS?5:3);
     if(process.env.WORKS){
       await p.locator('[name=q]').fill('heirloom');
