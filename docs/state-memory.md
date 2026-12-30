@@ -1786,6 +1786,65 @@ and reconnect. Measure physical footprint and frame times on matched live
 visits in both profiles. Collect class logs separately. Reject regressions in
 first-chunk latency, FPS or frame pacing even if startup improves.
 
+### Registrate Block Entity Factories
+
+Keep this extension private under [#3709](https://github.com/cybersicilian/exilecraft/issues/3709).
+It saved around 4.7 MiB of Metaspace at registration. A burst of 16 first
+lookups could cost over 11 ms more CPU in the isolated test. This makes it a
+poor candidate for a player entering a machine room with little frame time
+to spare. There is no measured process or FPS improvement.
+
+The .9 survey covered 435 mod archives and 384 embedded archives. It found
+521 Registrate factory sites, including 515 direct constructors in static
+initializers. The experiment selected 403 sites in 18 owners with at least
+five eligible sites and matching mod versions in both startup logs. Create
+6.0.10 and these add-ons use a three-argument factory. Registrate
+MC1.21-1.3.0+67 wraps it in a supplier that passes the type, position and
+state through when creating the block entity. This extends the existing
+two-argument rewrite without changing that call or caching a game object.
+
+Deferring all 403 before other mixins saved 8.58–8.73 MiB at registration,
+but one first link took 15.58 ms. Keep all 46 classes exceeding 2 ms in
+either discovery order eager. Both .9 logs also show Sable 2.0.6 adding a
+redstone contact to Create. A negative test caught a fallback that could
+mistake a modified contact for the ordinary list. The final experiment
+checks the contact field, verifies the ordered constructor names against
+the corresponding digest and leaves the added factory eager.
+
+The comparison below uses the actual Sable contact mixin in both arms.
+Of 404 factory instances, 49 stay eager and 355 use 19 generated classes.
+The fixture checked 13,332 calls per process with instrumented constructors,
+including argument identity, fresh results, exceptions and target order.
+It separately resolved all real constructor handles without initializing
+the mod registries. Each column compares one pair of Java 21 C1 processes
+with Serial GC and class logging. The reverse order omits the base-type
+preload and uses Standard shared gating.
+
+| Measurement | Forward | Reverse |
+|---|---:|---:|
+| Concrete classes linked at registration, stock → trial | 365 → 55 | 365 → 55 |
+| Less Metaspace at registration | 4.70 MiB | 4.72 MiB |
+| Less after every link | 0.45 MiB | 0.45 MiB |
+| Maximum first lookup CPU, stock → trial | 0.35 → 1.84 ms | 0.28 → 1.90 ms |
+| First 404 stand-in calls, stock → trial | 1.54 → 2.47 ms | 1.78 → 2.75 ms |
+
+Two fresh shuffled orders without class logging checked sensitivity to
+early links. In a second pair for each seed, the fixture also loaded the
+81 targeted classes mentioned as mixin destinations in both stock logs.
+This models early access elsewhere. The logs cannot establish that all
+81 would load independently. The advantage then shrank to 3.76–3.77 MiB.
+Peak summed thread CPU across 16 consecutive lookups was 8.81–10.41 ms
+with these early links and 11.92–12.16 ms without, versus 0.35–0.48 ms
+in the corresponding controls. These windows test clustered work. They
+do not identify how many lookups a real frame contains.
+
+Private evidence is in `work/class9/evidence.zip` beside `registrate.patch`
+in the Dec 28 mod performance workspace. Run `python3 -B verify.py` in
+an extracted copy. See `REPLAY` for the inputs and serial checks. Keep
+`registrateFactories` out of .10. Before reconsidering it, check actual
+class loads, Sable contacts and machine-heavy chunk timing through travel,
+reload and rejoin, plus footprint and frame times on the same release.
+
 ## Deferred nonliving entity factories
 
 The client trial `entitySuppliers` applies to 210 of 484 constructor sites

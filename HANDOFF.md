@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 22:01 MST, by codex-mcp-client: #3838 Metal sprites landed locally at c7a7a1dfbc. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 22:15 MST, by codex-mcp-client: #3709 Kept Registrate block entity deferral private after clustered first links cost up to 12.16 ms. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -138,7 +138,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Pair nearby, Ledger, trade, quotes, panels and company_houses v2 per interaction-lag receipt. Check Monster Lore, party hitbox counts, tell_refresh with mixed permissions, outfit changes and Bestiary tracking on paired Core. Run PartyMobsGameTest and compare matched frame and tick times. Test gas, pack swaps, builds, trophies, owned chests and affiliations alongside prior #3801 checks.
 
-**2026-12-29 · #3709** · [Nightly .9](docs/state-memory.md#nightly-9-startup-and-model-memory) · Leave full traits and lighting off on published .8/.9. [Air fix](docs/state-memory.md#block-state-layout-choices) on main. [Note-only layout](docs/state-memory.md#keeping-tool-and-piston-reads-direct) private, 18.38 MiB less heap in isolation. [Vertex hashing](docs/state-memory.md#vertex-hashing-and-small-scenes) private. Keep weak face reuse off.
+**2026-12-29 · #3709** · [Nightly .9](docs/state-memory.md#nightly-9-startup-and-model-memory) · Leave full traits and lighting off on published .8/.9. [Air fix](docs/state-memory.md#block-state-layout-choices) on main. Private [note storage](docs/state-memory.md#keeping-tool-and-piston-reads-direct), [vertex hashing](docs/state-memory.md#vertex-hashing-and-small-scenes) and [Registrate factories](docs/state-memory.md#registrate-block-entity-factories).
 
 [Map, feats, traits, favicons, towns, storage, party trade and diary checks](docs/handoff/earlier-checks-2026-12-29-trade.md)
 
@@ -525,6 +525,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [21:10–21:48 MST](docs/handoff/deltas-2026-12-29-through-2148.md) · [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-29 22:15 MST** · codex-mcp-client · `h-9409e2` — #3709 Kept Registrate block entity deferral private after clustered first links cost up to 12.16 ms. **Next:** Keep .8 and .9 full traits and lighting off.
 - **2026-12-29 22:01 MST** · codex-mcp-client · `h-c8bb1a` — #3838 Metal sprites landed locally at c7a7a1dfbc. **Next:** At the next authorized release, verify the 16 mod_look PNGs and inspect Andesite Alloy in game and on the published wiki.
 <!-- /composite:deltas -->
 
