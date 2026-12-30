@@ -21,7 +21,10 @@ final class Recovery {
     }
 
     private static boolean mixedStone(String material) {
-        return material.startsWith("#garnished:stone_types/") || material.equals("#garnished:amber_remnant_blocks");
+        // Create and its add-ons put full blocks, stairs and walls in the same item tag.
+        // Two blocks and two slabs make four stairs. Valuing a stair as a block creates stock.
+        return material.startsWith("#") && material.contains(":stone_types/")
+                || material.equals("#garnished:amber_remnant_blocks");
     }
 
     static boolean cut(Batch b) {
@@ -49,7 +52,7 @@ final class Recovery {
         return false;
     }
 
-    static JsonObject crushing(JsonObject r) {
+    static JsonObject process(JsonObject r) {
         if (!(r.get("ingredients") instanceof JsonArray inputs) || inputs.size() != 1
                 || !(inputs.get(0) instanceof JsonObject part)) return r;
         if (mixedStone(id(part))) {
@@ -57,6 +60,7 @@ final class Recovery {
             copy.getAsJsonArray("ingredients").set(0, whole(part));
             return copy;
         }
+        if (!"create:crushing".equals(text(r.get("type")))) return r;
         // A pressed plank costs eight chips and gives four sticks. Include the possible
         // bonus chip. The hand fence batch and powered saw both have to cover the refund.
         int limit = switch (id(part)) {

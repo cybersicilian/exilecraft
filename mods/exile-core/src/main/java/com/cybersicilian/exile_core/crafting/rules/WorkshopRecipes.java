@@ -32,8 +32,8 @@ public final class WorkshopRecipes {
             var entry = it.next();
             if (!(entry.getValue() instanceof JsonObject source)) continue;
             String type = text(source.get("type"));
-            if (type.equals("create:crushing")) {
-                var adjusted = Recovery.crushing(source);
+            if (type.equals("create:crushing") || type.equals("create:milling")) {
+                var adjusted = Recovery.process(source);
                 if (adjusted != source) entry.setValue(adjusted);
                 continue;
             }
