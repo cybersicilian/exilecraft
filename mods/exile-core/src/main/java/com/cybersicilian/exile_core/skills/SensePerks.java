@@ -70,13 +70,11 @@ public final class SensePerks {
             glint(p, BlockSense.near(p.serverLevel(), p.blockPosition(), SENSE,
                     s -> s.is(Blocks.CLAY) || s.is(Blocks.SUSPICIOUS_SAND) || s.is(Blocks.SUSPICIOUS_GRAVEL), MOST), ParticleTypes.WAX_ON);
         }
-        if (t == 40 && ExileSkills.has(p, GEODE_SENSE)) {
-            glint(p, BlockSense.near(p.serverLevel(), p.blockPosition(), SENSE, SensePerks::budding, MOST), ParticleTypes.END_ROD);
-        }
+        if (t == 40) Rockhounding.sense(p, SENSE, MOST);
         if (p.tickCount % NOSE_EVERY == 10 && ExileSkills.has(p, NOSE_FOR_IT)) nose(p);
     }
 
-    private static boolean budding(BlockState s) {
+    static boolean budding(BlockState s) {
         return s.is(Blocks.BUDDING_AMETHYST) || BuiltInRegistries.BLOCK.getKey(s.getBlock()).getPath().startsWith("budding_");
     }
 

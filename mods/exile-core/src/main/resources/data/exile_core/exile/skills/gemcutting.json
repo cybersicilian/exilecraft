@@ -165,8 +165,8 @@
           "name": "Inlay",
           "text": "set a gem into furniture: it counts as decor and sheds its effect on the room",
           "level": 90,
-          "needs": "a gem and furniture",
-          "how": "Set a gem into furniture; it counts as decor and sheds its effect on the room."
+          "needs": "a cut gem and furniture",
+          "how": "Crouch and use a cut gem on furniture to share its facet with everyone in the room. Break the furniture to retrieve it."
         }
       ]
     },
@@ -196,7 +196,7 @@
           "text": "geodes show on your vein sense",
           "level": 15,
           "needs": "",
-          "how": "Works by itself: geodes show on your vein sense."
+          "how": "Follow the pale glints toward budding geodes and geode nodules."
         },
         {
           "id": "crack_geode",
@@ -204,7 +204,7 @@
           "text": "open a geode with a hammer for its crystals whole",
           "level": 25,
           "needs": "a hammer and a geode",
-          "how": "Strike a geode with a hammer to open it for its crystals whole."
+          "how": "Break a geode nodule or wild amethyst growth with a forging or forming hammer to recover a whole crystal."
         },
         {
           "id": "fossil_hunter",
@@ -212,7 +212,7 @@
           "text": "dig sites show on your vein sense, and brushing never cracks a find",
           "level": 40,
           "needs": "a brush",
-          "how": "Works by itself: dig sites show on your vein sense, and brushing never cracks a find."
+          "how": "Follow golden glints to dig sites. Use a brush to recover the entire find intact."
         },
         {
           "id": "specimen_case",
@@ -220,7 +220,7 @@
           "text": "a cut stone in a display case counts for the museum and room value",
           "level": 65,
           "needs": "a display case and a cut stone",
-          "how": "Put a cut stone in a display case; it counts for the museum and room value."
+          "how": "Crouch and use a cut stone on a display case or pedestal. It counts as a museum trophy and adds to room value."
         },
         {
           "id": "heartstone",

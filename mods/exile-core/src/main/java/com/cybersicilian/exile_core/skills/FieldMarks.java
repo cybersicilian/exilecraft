@@ -48,6 +48,7 @@ public final class FieldMarks extends SavedData {
                 return true;
         return false;
     }
+    final Map<Long,com.cybersicilian.exile.rules.RoomScan.Placed> adornments = new HashMap<>();
     final Map<Long,CompoundTag> sites=new HashMap<>();
     final Map<Long,Long> walls = new HashMap<>();
     final Map<UUID,CompoundTag> zones=new HashMap<>();
@@ -60,6 +61,8 @@ public final class FieldMarks extends SavedData {
         for(var entry:n.getList("sites",10)) {
             CompoundTag t=(CompoundTag)entry;
             data.sites.put(t.getLong("pos"),t);
+            if (GemAdornments.SITE.equals(t.getString("kind")))
+                data.adornments.put(t.getLong("pos"), GemAdornments.placed(BlockPos.of(t.getLong("pos")),t.getBoolean("case")));
             if (t.getString("kind").equals("wall"))
                 for (long cell : t.getLongArray("stones")) data.walls.put(cell,t.getLong("pos"));
             if (t.getString("kind").equals("oasis")) data.wells.add(BlockPos.of(t.getLong("pos")));
@@ -388,6 +391,10 @@ public final class FieldMarks extends SavedData {
                 fruit.setNoPickUpDelay();
             }
         }
+        if (markedAt(l,e.getPos(),GemAdornments.SITE)) {
+            GemAdornments.drop(l,e);
+            return;
+        }
         if(markedAt(l,e.getPos(),FieldClamp.SITE)) {
             FieldClamp.spill(l,e.getPos(),get(l).sites.get(e.getPos().asLong()));
             return;
@@ -412,7 +419,7 @@ public final class FieldMarks extends SavedData {
     static void clear(BlockEvent.BreakEvent e) {
         if(!(e.getLevel() instanceof ServerLevel l)) return;
         var m=get(l); var t=m.sites.get(e.getPos().asLong());
-        if(t==null || Set.of(FieldClamp.SITE,CrystalGrowth.SITE,"score","wall").contains(t.getString("kind"))) return;
+        if(t==null || Set.of(FieldClamp.SITE,CrystalGrowth.SITE,GemAdornments.SITE,"score","wall").contains(t.getString("kind"))) return;
         m.wells.remove(e.getPos());
         if(t.contains("hat")) Block.popResource(l,e.getPos(),ItemStack.parseOptional(l.registryAccess(),t.getCompound("hat")));
         if(t.getString("kind").equals("snow")) Block.popResource(l,e.getPos(),new ItemStack(Items.SNOWBALL,t.getInt("count")));
@@ -452,6 +459,7 @@ public final class FieldMarks extends SavedData {
     static boolean run(ServerLevel l,BlockPos b,CompoundTag t) {
         String k=t.getString("kind"); var s=l.getBlockState(b);
         boolean end=l.getGameTime()>=t.getLong("end");
+        if (GemAdornments.SITE.equals(k)) return GemAdornments.tick(l,b,t);
         if (k.equals("bones")) return !end && name(s).equals(t.getString("block"));
         if (k.equals("orchard")) return !FarmPerks.orchard() || OrchardWork.tick(l, b, t);
         if(k.equals(FieldClamp.SITE)){

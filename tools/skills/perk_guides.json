@@ -1788,7 +1788,7 @@
  },
  "gemcutting.crack_geode": {
   "needs": "a hammer and a geode",
-  "how": "Strike a geode with a hammer to open it for its crystals whole."
+  "how": "Break a geode nodule or wild amethyst growth with a forging or forming hammer to recover a whole crystal."
  },
  "gemcutting.facet_choice": {
   "needs": "a gem and a lapidary wheel",
@@ -1796,19 +1796,19 @@
  },
  "gemcutting.fossil_hunter": {
   "needs": "a brush",
-  "how": "Works by itself: dig sites show on your vein sense, and brushing never cracks a find."
+  "how": "Follow golden glints to dig sites. Use a brush to recover the entire find intact."
  },
  "gemcutting.geode_sense": {
   "needs": "",
-  "how": "Works by itself: geodes show on your vein sense."
+  "how": "Follow the pale glints toward budding geodes and geode nodules."
  },
  "gemcutting.heartstone": {
   "needs": "a pickaxe and a vein",
   "how": "Find a vein's heart, one block that drops a crystal of that ore to cut as a gem."
  },
  "gemcutting.inlay": {
-  "needs": "a gem and furniture",
-  "how": "Set a gem into furniture; it counts as decor and sheds its effect on the room."
+  "needs": "a cut gem and furniture",
+  "how": "Crouch and use a cut gem on furniture to share its facet with everyone in the room. Break the furniture to retrieve it."
  },
  "gemcutting.matched_set": {
   "needs": "gems cut from one stone, worn together",
@@ -1828,7 +1828,7 @@
  },
  "gemcutting.specimen_case": {
   "needs": "a display case and a cut stone",
-  "how": "Put a cut stone in a display case; it counts for the museum and room value."
+  "how": "Crouch and use a cut stone on a display case or pedestal. It counts as a museum trophy and adds to room value."
  },
  "gemcutting.swap_setting": {
   "needs": "a gunsmith's vise, a hammer and a cut gem",

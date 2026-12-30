@@ -321,6 +321,11 @@ final class FieldAnimals {
     }
     static void mobTick(net.neoforged.neoforge.event.tick.EntityTickEvent.Post e) {
         if(!(e.getEntity().level() instanceof ServerLevel l) || e.getEntity().tickCount%20!=0) return;
+        if (e.getEntity() instanceof Display.ItemDisplay stone && stone.getPersistentData().contains(GemAdornments.DISPLAY)) {
+            var site = FieldMarks.get(l).sites.get(stone.getPersistentData().getLong(GemAdornments.DISPLAY));
+            if (site == null || !site.hasUUID("entity") || !stone.getUUID().equals(site.getUUID("entity"))) stone.discard();
+            return;
+        }
         if (e.getEntity() instanceof Display.ItemDisplay bone && bone.getPersistentData().contains("exile_bone_pile")) {
             var at = BlockPos.of(bone.getPersistentData().getLong("exile_bone_pile"));
             if (!FieldMarks.markedAt(l,at,"bones")) bone.discard();

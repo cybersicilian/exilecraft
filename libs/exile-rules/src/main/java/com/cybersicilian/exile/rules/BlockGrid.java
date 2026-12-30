@@ -10,6 +10,9 @@ public interface BlockGrid {
     /** The furniture at this position, or null. Furniture also counts as OPEN space for the fill. */
     default FurnitureSpec furniture(int x, int y, int z) { return null; }
 
+    /** Additional pieces fixed to already occupied cells, such as a decoration on a chair. */
+    default Iterable<RoomScan.Placed> adornments() { return java.util.List.of(); }
+
     /** Whether a wall here is bare ground nobody worked: dirt, sand, raw rock. Rooms dug out of it look rough. */
     default boolean unworked(int x, int y, int z) { return false; }
 

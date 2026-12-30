@@ -166,10 +166,16 @@ public final class SenseVerbs {
             BlockPos at = p.blockPosition().offset(r.nextInt(2 * VEIN_RANGE + 1) - VEIN_RANGE, r.nextInt(2 * VEIN_RANGE + 1) - VEIN_RANGE,
                     r.nextInt(2 * VEIN_RANGE + 1) - VEIN_RANGE);
             if (!level.isLoaded(at) || !level.getBlockState(at).is(Tags.Blocks.ORES)) continue;
-            BlockHitResult hit = level.clip(new ClipContext(eye, Vec3.atCenterOf(at), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p));
-            Vec3 glint = hit.getType() == HitResult.Type.MISS ? Vec3.atCenterOf(at) : hit.getLocation().add(eye.subtract(hit.getLocation()).normalize().scale(0.1));
-            show(p, ParticleTypes.WAX_OFF, glint, 3);
+            veinGlint(p, eye, at, ParticleTypes.WAX_OFF);
         }
+    }
+
+    /** Ore, geode and dig-site sense all mark the visible rock face toward the find. */
+    public static void veinGlint(ServerPlayer p, Vec3 eye, BlockPos at, ParticleOptions particle) {
+        BlockHitResult hit = p.level().clip(new ClipContext(eye, Vec3.atCenterOf(at), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p));
+        Vec3 glint = hit.getType() == HitResult.Type.MISS ? Vec3.atCenterOf(at)
+                : hit.getLocation().add(eye.subtract(hit.getLocation()).normalize().scale(0.1));
+        show(p, particle, glint, 3);
     }
 
     /** A few random blocks a second: hazards and loose ground in range glow red. */

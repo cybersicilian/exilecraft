@@ -5,8 +5,6 @@ import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.event.NicheActs;
-import java.util.ArrayList;
-import java.util.HashMap;
 import net.minecraft.network.chat.Component;
 import net.minecraft.nbt.ListTag;
 import com.cybersicilian.exile_core.bestiary.GemStacks;
@@ -24,9 +22,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.inventory.ClickAction;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -41,19 +36,18 @@ import net.neoforged.neoforge.event.ItemStackedOnOtherEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
-import net.neoforged.neoforge.event.level.BlockEvent;
 
 /**
  * Gemcutting's Make perks (#1819):
  * <ul>
  *   <li><b>Cleave Rough</b> ({@code gemcutting.cleave_rough}): right-click a pickaxe or knife onto a rough gem in
  *       inventory to cleave 1 rough stone into 2 smaller rough gems (once per stone).</li>
- *   <li><b>Crack Geode</b> ({@code gemcutting.crack_geode}): breaking an amethyst cluster or crystal node drops extra
+ *   <li><b>Crack Geode</b> ({@code gemcutting.crack_geode}): a hammer opens a nodule or crystal node for
  *       whole crystals instead of shattering.</li>
  *   <li><b>Bezel</b> ({@code gemcutting.bezel}): gems in dropped gear are held safely in their bezels and returned on
  *       respawn.</li>
  *   <li><b>Inlay</b> ({@code gemcutting.inlay}): sneak-use a gem on a piece of furniture (bookshelf, barrel, bed,
- *       chest, table) to inlay it, shedding a lasting Luck and Regeneration blessing across the room.</li>
+ *       chest, table) to inlay it, sharing the stone’s facet with occupants of that room.</li>
  * </ul>
  */
 public final class GemcuttingPerks {
@@ -68,8 +62,7 @@ public final class GemcuttingPerks {
             FOSSIL_HUNTER = "gemcutting.fossil_hunter",
             SPECIMEN_CASE = "gemcutting.specimen_case";
     static final String CLEAVED_KEY = "exile_cleaved", FACET_KEY = "exile_facet_choice",
-            RECUT_KEY = "exile_recut_style", RESONANT_CUT_KEY = "exile_resonant_cut",
-            GEM_EXHIBITS_KEY = "exile_gem_exhibits";
+            RESONANT_CUT_KEY = "exile_resonant_cut";
     private static final String[] FACETS = {"vitality", "swiftness", "focus", "luck"};
     private static volatile GemSockets sockets;
     private static final String SAVED_GEMS = "bezel_gems";
@@ -90,14 +83,13 @@ public final class GemcuttingPerks {
         c.p.displayClientMessage(sockets.preview(c.p, c.o, c.h), true);
         return true;
     }
-    private static final Map<Long, Integer> DISPLAYED_GEMS = new HashMap<>();
 
     private GemcuttingPerks() {}
 
     public static void init() {
         com.cybersicilian.exile_core.spellcraft.deck.DeckRuntime.source(new GemCard());
         NeoForge.EVENT_BUS.addListener(GemcuttingPerks::onStacked);
-        NeoForge.EVENT_BUS.addListener(GemcuttingPerks::onBreakGeode);
+        Rockhounding.init();
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, GemcuttingPerks::onDeathDrops);
         NeoForge.EVENT_BUS.addListener(GemcuttingPerks::onRespawn);
         NeoForge.EVENT_BUS.addListener(GemcuttingPerks::onInlay);
@@ -124,11 +116,6 @@ public final class GemcuttingPerks {
     /** Returns the tuned crystal pitch for a Resonant Cut gem, or empty string if untuned. */
     public static String resonantPitch(ItemStack gem) {
         return gem.isEmpty() ? "" : gem.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getString(RESONANT_CUT_KEY);
-    }
-
-    /** Specimen Case: count of cut stones displayed at {@code pos}. */
-    public static int displayedStoneCount(BlockPos pos) {
-        return DISPLAYED_GEMS.getOrDefault(pos.asLong(), 0);
     }
 
     /** Cleave Rough (tool on gem) and Resonant Cut (crystal on gem -> fused pitch). */
@@ -190,45 +177,10 @@ public final class GemcuttingPerks {
         p.level().playSound(null, p.blockPosition(), SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.PLAYERS, 0.7F, 1.3F);
     }
 
-    /** Crack Geode (extra whole crystals) and Fossil Hunter (brushing suspicious blocks never cracks a find). */
-    private static void onBreakGeode(BlockEvent.BreakEvent e) {
-        if (!(e.getPlayer() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
-        BlockState state = e.getState();
-        ServerLevel level = p.serverLevel();
-
-        if ((state.is(Blocks.SUSPICIOUS_SAND) || state.is(Blocks.SUSPICIOUS_GRAVEL))
-                && p.getMainHandItem().is(Items.BRUSH) && ExileSkills.has(p, FOSSIL_HUNTER)) {
-            Block.popResource(level, e.getPos(), new ItemStack(Items.BONE, 1));
-            Block.popResource(level, e.getPos(), new ItemStack(Items.AMETHYST_SHARD, 1));
-            level.playSound(null, e.getPos(), SoundEvents.BRUSH_SAND_COMPLETED, SoundSource.BLOCKS, 0.8F, 1.15F);
-            ExileXp.awardFirst(p, Skill.named("gemcutting"), 5.0, "fossil:" + BuiltInRegistries.BLOCK.getKey(state.getBlock()));
-            return;
-        }
-
-        if (!ExileSkills.has(p, CRACK_GEODE)) return;
-        if (!state.is(Blocks.AMETHYST_CLUSTER) && !state.is(Blocks.LARGE_AMETHYST_BUD)
-                && !state.is(Blocks.BUDDING_AMETHYST)) return;
-        Block.popResource(level, e.getPos(), new ItemStack(Items.AMETHYST_SHARD, 2));
-        level.playSound(null, e.getPos(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 0.8F, 1.4F);
-        ExileXp.awardFirst(p, Skill.named("gemcutting"), 5.0, "geode:" + BuiltInRegistries.BLOCK.getKey(state.getBlock()));
-    }
-
-    /** Matched Set (paired bonus for matching cut stones) and Fossil Hunter (vein-sense for nearby dig sites). */
     private static void onTick(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || !p.isAlive() || !NicheActs.real(p)) return;
         if (p.tickCount % 20 == 7 && sockets != null) GemFacets.apply(p, sockets.worn(p));
-        if (p.tickCount % 80 == 41 && p.getMainHandItem().is(Items.BRUSH) && ExileSkills.has(p, FOSSIL_HUNTER)) {
-            ServerLevel level = p.serverLevel();
-            BlockPos origin = p.blockPosition();
-            for (BlockPos q : BlockPos.betweenClosed(origin.offset(-12, -4, -12), origin.offset(12, 4, 12))) {
-                BlockState s = level.getBlockState(q);
-                if (s.is(Blocks.SUSPICIOUS_SAND) || s.is(Blocks.SUSPICIOUS_GRAVEL) || s.is(Blocks.BONE_BLOCK)) {
-                    Cue.mark(p, q.immutable());
-                    level.playSound(null, q, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 0.45F, 1.5F);
-                    break;
-                }
-            }
-        }
+        if (p.tickCount % 40 == 17) GemAdornments.aura(p);
     }
 
     /** Bezel: holds dropped gems safely across death and restores them on respawn. */
@@ -292,34 +244,16 @@ public final class GemcuttingPerks {
             return;
         }
 
-        // 3. Specimen Case: sneak-use a cut gem on a display case / specimen case to mount it for museum & room value
-        if (held.is(Tags.Items.GEMS) && isDisplayCase(state) && ExileSkills.has(p, SPECIMEN_CASE)) {
-            e.setCanceled(true);
-            e.setCancellationResult(InteractionResult.SUCCESS);
-            if (!p.getAbilities().instabuild) held.shrink(1);
-            int count = DISPLAYED_GEMS.merge(pos.asLong(), 1, Integer::sum);
-            var tag = p.getPersistentData().getCompound(GEM_EXHIBITS_KEY);
-            tag.putInt(Long.toString(pos.asLong()), count);
-            p.getPersistentData().put(GEM_EXHIBITS_KEY, tag);
-            Cue.done(level, pos);
-            Cue.burst(level, pos.getCenter().add(0, 0.4, 0), SoundEvents.AMETHYST_BLOCK_CHIME, 0.7F, 1.4F, ParticleTypes.END_ROD, 6);
-            ExileXp.awardFirst(p, Skill.named("gemcutting"), 5.0, "gem_case:" + pos.asLong() + ":" + count);
-            return;
-        }
-
-        // 4. Inlay: sneak-use a gem on furniture to inlay it and shed a room blessing on players within 8 blocks
-        if (!held.is(Tags.Items.GEMS) || !ExileSkills.has(p, INLAY) || !isFurniture(state)) return;
+        if (!cut(held)) return;
+        boolean display = isDisplayCase(state);
+        if (!(display ? ExileSkills.has(p, SPECIMEN_CASE) : isFurniture(state) && ExileSkills.has(p, INLAY))) return;
+        String id = GemStacks.gem(held).orElse("");
+        if (!GemAdornments.place(p, pos, held, display)) return;
         e.setCanceled(true);
         e.setCancellationResult(InteractionResult.SUCCESS);
-        if (!p.getAbilities().instabuild) held.shrink(1);
-        for (ServerPlayer ally : level.getEntitiesOfClass(ServerPlayer.class, p.getBoundingBox().inflate(8.0),
-                a -> a.isAlive())) {
-            ally.addEffect(new MobEffectInstance(MobEffects.LUCK, 2400, 0, true, false, true));
-            ally.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 200, 0, true, false, true));
-        }
         Cue.burst(level, pos.getCenter().add(0, 0.5, 0), SoundEvents.AMETHYST_BLOCK_CHIME,
-                0.8F, 1.3F, ParticleTypes.END_ROD, 10);
-        ExileXp.awardFirst(p, Skill.named("gemcutting"), 5.0, "inlay:" + BuiltInRegistries.ITEM.getKey(held.getItem()));
+                0.8F, 1.3F, ParticleTypes.END_ROD, 6);
+        ExileXp.awardFirst(p, Skill.named("gemcutting"), 5.0, (display ? "gem_case:" : "inlay:") + id);
     }
 
     static boolean isLapidaryStation(BlockState s) {

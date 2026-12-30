@@ -119,6 +119,10 @@ public final class RoomScan {
                 }
             }
         }
+        for (Placed extra : level.adornments()) {
+            if (seen.contains(extra.pos()) || scoredWalls.contains(extra.pos()) || windows.contains(extra.pos()))
+                furniture.add(extra);
+        }
         // A seat in the shell (a stair, mostly) is one only if the room is over it to sit in: a stair roof or a stair
         // course in the wall is no bench (2026-12-10, #3198).
         furniture.removeIf(f -> "seat".equals(f.spec().category()) && !seen.contains(f.pos())

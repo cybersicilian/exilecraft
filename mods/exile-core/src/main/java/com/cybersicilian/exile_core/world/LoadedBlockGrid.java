@@ -40,6 +40,11 @@ public record LoadedBlockGrid(ServerLevel level, LevelBlockGrid grid) implements
     public Kind kind(int x, int y, int z) { return loaded(x, z) ? grid.kind(x, y, z) : Kind.OPEN; }
 
     @Override
+    public Iterable<com.cybersicilian.exile.rules.RoomScan.Placed> adornments() {
+        return grid.adornments();
+    }
+
+    @Override
     public FurnitureSpec furniture(int x, int y, int z) { return loaded(x, z) ? grid.furniture(x, y, z) : null; }
 
     @Override

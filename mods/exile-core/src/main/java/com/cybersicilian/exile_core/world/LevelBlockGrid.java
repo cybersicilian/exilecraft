@@ -119,6 +119,11 @@ public final class LevelBlockGrid implements BlockGrid {
     }
 
     @Override
+    public Iterable<com.cybersicilian.exile.rules.RoomScan.Placed> adornments() {
+        return com.cybersicilian.exile_core.skills.GemAdornments.in(level);
+    }
+
+    @Override
     public FurnitureSpec furniture(int x, int y, int z) {
         BlockState s = at(x, y, z);
         if (secondHalf(s)) return null;
