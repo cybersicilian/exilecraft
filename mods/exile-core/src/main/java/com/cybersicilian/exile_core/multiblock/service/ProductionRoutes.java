@@ -58,7 +58,8 @@ public final class ProductionRoutes extends SimpleJsonResourceReloadListener {
         var id = ResourceLocation.parse(GsonHelper.getAsString(row, "item"));
         var item = BuiltInRegistries.ITEM.getOptional(id).orElse(null);
         int n = number(row, "count", 1, 64);
-        if (item == Items.AIR || (item != null && n > item.getDefaultInstance().getMaxStackSize()))
+        // A route specifies total units. RouteWork divides the bill and output into legal stacks.
+        if (item == Items.AIR)
             throw new IllegalArgumentException("Invalid stack " + id);
         return item == null ? null : new Stock(item, n);
     }
@@ -126,7 +127,13 @@ public final class ProductionRoutes extends SimpleJsonResourceReloadListener {
     }
 
     @Override protected void apply(Map<ResourceLocation,JsonElement> files, ResourceManager manager, ProfilerFiller profiler) {
-        try { index = read(files); }
+        try {
+            index = read(files);
+            if (ExileCore.LOGGER.isInfoEnabled()) {
+                long count = index.values().stream().flatMap(List::stream).map(Route::id).distinct().count();
+                ExileCore.LOGGER.info("Loaded {} production routes across {} stations", count, index.size());
+            }
+        }
         catch (RuntimeException e) { ExileCore.LOGGER.error("Keeping previous production routes after invalid data", e); }
     }
 }
