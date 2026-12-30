@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-30 · [#3751](https://github.com/cybersicilian/exilecraft/issues/3751) · Machine Checks.** Both saved .9 assemblers held four oak planks beside empty items-only chests. Check chest refusal and dropper delivery separately. The depot test checks the filtered stack at 64, 16 and the pack default. Run both assembler checks and depotsAreTheRobotsEnds on the combined private candidate under [#3838](https://github.com/cybersicilian/exilecraft/issues/3838). No gameplay change.
+
 **2026-12-30 · Spellbuilding [#3843](https://github.com/cybersicilian/exilecraft/issues/3843) and [#3844](https://github.com/cybersicilian/exilecraft/issues/3844).** Local main `19caf6806` and `0373c0f968` cover deck payments, glyph routes, Spell Order and ten Ledger chapters. [Player guide](http://exo/office/o-dc786914dc04) · [Checks](http://exo/office/o-44bc464f5398) · [Paired steps](docs/progression/spellbuilding-checks.md). The focused server passed 66 tests. The client covered 118 glyphs, 329 augment pairs, 50 captures and a separate title boot without Ars. Keep Core with exile-rules, Tinkers, Progression and the seven indexed Ars configs together for [#3838](https://github.com/cybersicilian/exilecraft/issues/3838). Paired .10 acceptance is open.
 
 **2026-12-30 · [#3751](https://github.com/cybersicilian/exilecraft/issues/3751) · Research.** Grand Assembly Table items reserved for Act 8 and 9 capstones validate again. All 114 generated technologies match the previous generator output. Review 29 pre-existing technology file differences before refreshing the tree. Keep the private provider trials separate.
