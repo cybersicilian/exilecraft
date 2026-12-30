@@ -229,6 +229,8 @@ public final class TradingScreen extends Screen {
             else button(size*2,162,size,"Options",()->{ tab=Tab.Options; category=0; show(Sheet.MAIN); });
         }
         if(s.asset().equals("c1") && h>=251) wrap(state.voice(),206,3);
+        else if(h>=237 && (s.scale()>1 || s.work()>0))
+            line(1,207,w-2,"Capacity "+s.scale()+(s.work()>0?" · building fund "+s.work():""),INK);
         button(0,184,w/2-1,"New Contract",()->show(Sheet.NEW));
         button(w/2+1,184,w/2-1,"Open Orders",()->{ tab=Tab.Portfolio; category=1; show(Sheet.MAIN); });
     }

@@ -40,6 +40,10 @@ def check(path, filings, contracts, works, inspect=False):
         rows = e['finance']
         for bad in [dict(market=1), dict(kind='constructor'), dict(desk=[1, 25, "name"]), dict(basket=[[3,1,0]]), dict(owner='private'), dict(terms=[['CALL','secret',1,1,1,3,False]])]:
             assert put([rows[0] | bad]) == 400
+        assert rows[1]['plant']==[1,0,0]
+        for bad in [[0,0,0],[10,7,4],[1,17,2],[1,7,10],[1,0,0,"n-builder"]]:
+            assert put([rows[1] | dict(plant=bad)])==400
+        assert put([rows[0] | dict(plant=[1,0,0])])==400
         book=rows[1]["common"]
         level=book["desks"][0]
         assert level[0]==1 and level[2]==book["ask"] and level[-1]==20
@@ -71,6 +75,7 @@ def check(path, filings, contracts, works, inspect=False):
             assert put([civic[-1] | dict(voyage=voyage | bad)])==400
         print("PASS filed expedition, wage and prior claim arithmetic and evidence secrecy", flush=True)
         store=civic[-2]
+        assert store['plant']==[1,6,9]
         assert store['counter']['earned']==6 and store['counter']['gross']==121
         for bad in [dict(shop='private'),dict(keeper='private'),dict(earned=7),dict(end=10)]:
             assert put([store | dict(counter=store['counter'] | bad)])==400
@@ -105,6 +110,10 @@ def check(path, filings, contracts, works, inspect=False):
         assert '37.50% to maturity if paid' in html and 'investor' not in json.dumps(extra)
         for bad in [[8,0,3], [8,"private",1],[0,0,0]]:
             assert put([extra[0] | dict(terms=[['BOND','beads',1,10,1,8,True,*bad]])])==400
+        assert "1 principal paid · 3 due" in html
+        for tail in [0,3,"private",True]:
+            assert put([extra[-1] | dict(terms=[['LOAN','c2',1,3,1,8,True,tail]])])==400
+        assert put([extra[-1] | dict(terms=[['LOAN','c2',1,3,1,8,False,1]])])==400
         assert 'data-group="Commodities"' in html and 'Equity Basket' in html
         assert put([extra[-1] | dict(basket=[[1,2,0,"private"]])])==400
         print('PASS option chain, bond terms, commodity, index constituents and privacy', flush=True)

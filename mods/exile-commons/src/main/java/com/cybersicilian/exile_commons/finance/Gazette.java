@@ -7,7 +7,7 @@ import static com.cybersicilian.exile_commons.finance.Exchange.*;
 final class Gazette {
     record Quote(long issued,long bid,long ask,long depth,List<long[]> tape,List<long[]> desks) {}
     record Filing(int id,Trade kind,long cash,long reserve,long income,long wages,long inputs,long fees,long debt,
-                  long dividends,long newsDay,News news,boolean failed,Quote common,Quote preferred,List<List<Object>> terms,List<long[]> basket,long[] desk,Projects.Notice project,List<Perils.Entry> incidents,Concessions.Report counter,long[] corporate,Expeditions.Return voyage,List<BranchRecord.Entry> events,String steward) {}
+                  long dividends,long newsDay,News news,boolean failed,Quote common,Quote preferred,List<List<Object>> terms,List<long[]> basket,long[] desk,Projects.Notice project,List<Perils.Entry> incidents,Concessions.Report counter,long[] corporate,Expeditions.Return voyage,List<BranchRecord.Entry> events,String steward,long[] plant) {}
     private static long corporate(Exchange b,Firm issuer,String asset) {
         long units=0;
         for(var e:b.owners(asset+issuer.id).entrySet()) {
@@ -49,6 +49,7 @@ final class Gazette {
                      !d.writer().startsWith("f") && !d.writer().equals(TOWN) && !d.live() &&
                      d.asset().matches("[cp]"+f.id))) continue;
                 List<Object> term=new ArrayList<>(List.of(d.kind(),d.asset(),d.units(),d.price(),d.fee(),d.end(),d.live()));
+                if(d.prepaid()>0) term.add(d.prepaid());
                 if(b.resale.containsKey(d.id()) || b.basis.containsKey(d.id())) {
                     term.add(b.resale.getOrDefault(d.id(),0L));
                     term.add(b.basis.getOrDefault(d.id(),0L));
@@ -60,7 +61,8 @@ final class Gazette {
                     Contracts.due(b,f.key()),f.paid,f.newsDay,f.news,f.failed,quote(b,"c"+f.id),quote(b,"p"+f.id),terms,portfolios.get(f.key()),
                     Banking.registrar(f)?new long[]{f.missed,Banking.cushion(f),Banking.liquid(b,f),Venues.divisor(f),f.commissions}:null,f.id==1?b.projects.last:null,
                     f.id==1&&!incidents.isEmpty()?incidents:null,b.shops.report(f.id),new long[]{corporate(b,f,"c"),corporate(b,f,"p")},b.writs.last(f.key()),
-                    f.events.isEmpty()?null:f.events,f.id==1?("Tithe".equals(f.director)?"TITHE":"VELLUM"):null));
+                    f.events.isEmpty()?null:f.events,f.id==1?("Tithe".equals(f.director)?"TITHE":"VELLUM"):null,
+                    Improvements.material(f.kind).isEmpty()?null:new long[]{f.scale,f.work==null?0:f.work.budget(),f.work==null?0:f.work.end()}));
         }
         return JSON.toJson(out);
     }

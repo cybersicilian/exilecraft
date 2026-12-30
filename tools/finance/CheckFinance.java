@@ -539,6 +539,8 @@ public final class CheckFinance {
         lender.shops.staff(lender,Map.of("smelter","n-smith"));
         lender.act("shop-owner",0,lender.revision,"manage "+shop+" sponsor smelter");
         assert lender.shops.sale(lender,"n-smith",121,121)==6;
+        lender.quotes.put("timber",1L);
+        lender.act("shop-owner",0,lender.revision,"expand "+shop);
         String officer="p-private";
         lender.act(officer,40,lender.revision,"deposit 40");
         lender.act(officer,0,lender.revision,"found venture 6");
@@ -565,6 +567,11 @@ public final class CheckFinance {
         b.act("investor",0,b.revision,"take "+bond);
         b.act("investor",0,b.revision,"list "+bond+" 8");
         offer(b,"f6",Kind.SWAP,"ore",1,2,1,5);
+        offer(b,"f6",Kind.LOAN,"c2",1,3,1,6);
+        int loan=b.next-1;
+        b.act("investor",0,b.revision,"take "+loan);
+        command(b,"f6",new String[]{"instalment",""+loan,"1"});
+        b.audit();
         System.out.println("CONTRACTS "+b.bulletin());
         System.out.println(snapshot);
     }

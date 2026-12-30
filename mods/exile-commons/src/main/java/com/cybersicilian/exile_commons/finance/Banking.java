@@ -25,7 +25,7 @@ final class Banking {
             if(d.kind()==Kind.FUTURE && d.holder().equals(f.key()))
                 keep=addExact(keep,d.face()-b.cash(lock(d.id())));
             if(!d.debt() || !d.writer().equals(f.key())) continue;
-            long due=addExact(d.face(),d.fee());
+            long due=d.balance();
             // Today's and tomorrow's creditors have first call. More distant maturities
             // can fund wages and supplies but never dividends or director withdrawals.
             keep=addExact(keep,d.end()<=b.day+1?due:ceilDiv(multiplyExact(due,cushion(f)),100));

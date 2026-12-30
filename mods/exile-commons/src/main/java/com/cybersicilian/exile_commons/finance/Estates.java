@@ -93,20 +93,12 @@ final class Estates {
     }
     /** Only surplus lots backed by a live local bid. Towns do not rescue
      * borrowers by purchasing at a model valuation. */
-    void liquidateGoods(Exchange b,Map<String,Long> needed) {
+    void liquidateGoods(Exchange b,Map<String,Long> needed,LocalLots lots) {
         for(int id:estates.keySet()) {
             Firm f=b.firms.get(id);
             if(!f.failed) continue;
             for(var e:new TreeMap<>(needed).entrySet()) {
-                long price=b.quotes.getOrDefault(e.getKey(),0L);
-                if(price<=0 || e.getValue()<=0 || b.cash(TOWN)<price) continue;
-                long n=min(min(e.getValue(),b.cash(TOWN)/price),b.get(f.key(),e.getKey()));
-                n=min(n,ceilDiv(max(0,due(id)-b.cash(f.key())),price));
-                if(n<=0) continue;
-                long cost=multiplyExact(n,price);
-                b.send(f.key(),TOWN,e.getKey(),n);
-                b.pay(TOWN,f.key(),cost);
-                Contracts.income(b,f.key(),cost);
+                long n=lots.sell(f,e.getKey(),e.getValue(),max(0,due(id)-b.cash(f.key())));
                 needed.put(e.getKey(),e.getValue()-n);
             }
         }

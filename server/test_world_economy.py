@@ -63,6 +63,27 @@ class MarketTest(unittest.TestCase):
             self.town["filings"]=[f | bad]
             self.assertNotIn("finance",project(self.raw,self.report,{}))
 
+    def test_principal_receipt(self):
+        q=dict(issued=0,bid=0,ask=0,depth=0,tape=[])
+        f=dict(id=2,kind="SHOP",cash=10,reserve=2,income=3,wages=0,inputs=0,fees=0,debt=7,
+               dividends=0,newsDay=1,news="CHARTER",failed=False,common=q,preferred=q,
+               terms=[["MORTGAGE","c3",1,8,1,13,True,2]])
+        self.town["filings"]=[f]
+        self.assertEqual(project(self.raw,self.report,{})["finance"][0]["terms"],f["terms"])
+        for bad in (0,8,True,"witness",[]):
+            self.town["filings"]=[f|dict(terms=[f["terms"][0][:-1]+[bad]])]
+            self.assertNotIn("finance",project(self.raw,self.report,{}))
+
+    def test_construction(self):
+        q=dict(issued=0,bid=0,ask=0,depth=0,tape=[])
+        f=dict(id=2,kind="SHOP",cash=10,reserve=2,income=3,wages=0,inputs=0,fees=0,debt=0,
+               dividends=0,newsDay=1,news="CHARTER",failed=False,common=q,preferred=q,terms=[],plant=[1,6,13])
+        self.town["filings"]=[f]
+        self.assertEqual(project(self.raw,self.report,{})["finance"][0]["plant"],[1,6,13])
+        for bad in [[1,5,13],[2,0,13],[1,6,11],[1,6,13,"foreman"],[True,0,0],[]]:
+            self.town["filings"]=[f|dict(plant=bad)]
+            self.assertNotIn("finance",project(self.raw,self.report,{}))
+
     def test_execution_desks(self):
         level=[1,0,20,4,20]
         q=dict(issued=0,bid=0,ask=20,depth=4,tape=[],desks=[level])

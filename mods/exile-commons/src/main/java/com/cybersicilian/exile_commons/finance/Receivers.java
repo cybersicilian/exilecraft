@@ -29,6 +29,7 @@ final class Receivers {
             boolean receiver=false;
             if(borrower.startsWith("f") && b.cash(borrower)<balance(today)) {
                 Firm f=b.firms.get(Integer.parseInt(borrower.substring(1)));
+                Improvements.cancel(b,f);
                 for(Order o:List.copyOf(b.orders.values()))
                     if(o.who().equals(borrower)) b.cancel(borrower,o.id());
                 for(Deal d:List.copyOf(b.deals.values())) {
@@ -59,7 +60,7 @@ final class Receivers {
     }
     private static long balance(List<Deal> claims) {
         long total=0;
-        for(Deal d:claims) total=addExact(total,addExact(d.face(),d.fee()));
+        for(Deal d:claims) total=addExact(total,d.balance());
         return total;
     }
     static void repay(Exchange b,Deal d) {
@@ -70,7 +71,7 @@ final class Receivers {
         long pool=min(total,b.cash(borrower));
         long cumulative=0, allocated=0;
         for(Deal d:claims) {
-            long owed=addExact(d.face(),d.fee());
+            long owed=d.balance();
             cumulative=addExact(cumulative,owed);
             // Exact cumulative division assigns indivisible beads once, in stable deed order.
             long target=BigInteger.valueOf(pool).multiply(BigInteger.valueOf(cumulative))
@@ -84,8 +85,8 @@ final class Receivers {
             b.entry(d.holder(),receipt);
             BranchRecord.record(b,d,paid==owed?BranchRecord.Result.REPAID:BranchRecord.Result.DEFAULT);
             b.projects.clear(b,d,paid);
-            long interest=max(0,paid-d.face());
-            long gain=paid-b.basis.getOrDefault(d.id(),d.face());
+            long interest=max(0,paid-d.principal());
+            long gain=paid-b.basis.getOrDefault(d.id(),d.principal());
             if(gain>0) income(b,d.holder(),gain);
             if(gain<0) expense(b,d.holder(),-gain);
             expense(b,borrower,interest);

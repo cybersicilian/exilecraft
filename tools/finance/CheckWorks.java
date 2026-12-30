@@ -26,7 +26,40 @@ public final class CheckWorks {
         book.dispatches.carry(seller.id.toString(),origin,2,8,8,true);
         return book;
     }
+    private static void matchedPricing(boolean accepts) {
+        var book=new Exchange();
+        var m=new MarketDay(book);
+        m.local=true;
+        m.treasury=500;
+        m.run(new MarketDay.Conditions(1,90,false,false,1,0));
+        book.act("p-owner",201,book.revision,"deposit 201");
+        book.act("p-owner",0,book.revision,"found factory 100");
+        var market=new Market(500);
+        market.setStock("ore",7.75);
+        market.setStock("ingots",0.5);
+        var ore=goods.require("ore");
+        var ingots=goods.require("ingots");
+        var close=new MarketDay(book);
+        close.local=true;
+        close.treasury=500;
+        close.prices.putAll(Map.of("ore",market.price(ore,6),"ingots",market.price(ingots,4)));
+        close.stock.putAll(Map.of("ore",5L,"ingots",0L));
+        close.people.add(new MarketDay.Resident("n-smith",0,2,90,true,"smith",0));
+        FinanceStock.bind(close.lots,market,ore,6,5);
+        FinanceStock.bind(close.lots,market,ingots,4,0);
+        if(!accepts) close.lots.bind("ingots",(n,buy)->0);
+        long input=market.quotePurchase(ore,1,6,1,false,200,2).coins();
+        long sale=accepts?market.quoteSale(ingots,1,4,1,false,0).coins():0;
+        close.run(new MarketDay.Conditions(2,90,false,false,1,0));
+        assert close.treasury==500+input-sale && close.stock.get("ore")==4;
+        assert close.stock.get("ingots")== (accepts?1:0);
+        assert TradingDesk.view(book,"p-owner",2,"Town",0,List.of()).stores().getOrDefault("ingots",0L)==(accepts?0L:1L);
+        assert book.census()+close.treasury+close.purses.get("n-smith")==701;
+    }
     public static void main(String[] args) {
+        matchedPricing(true);
+        matchedPricing(false);
+        System.out.println("PASS actual market ask and bid on fractional stores, missing bid leaves the ingot with the producer");
         if(!CheckWorks.class.desiredAssertionStatus()) throw new IllegalStateException("Enable assertions");
         // Retail and bulk sales share this receipt. The keeper keeps their
         // turnover score and the town remits only the commission.
@@ -50,29 +83,46 @@ public final class CheckWorks {
 
         Settlement seller=village(1),buyer=village(2),control=village(3);
         seller.market.setStock("stone",100);
+        var shelves=new StoreCount();
+        shelves.opening(Set.of(1L),true,Map.of("stone",100L),seller.market.stockView());
         var route=new Transport.Link(seller.id,buyer.id,8);
         route.built=Transport.Kind.TRAIL;
         Exchange book=observe(seller);
         var gap=new PublicWorks.Gap(Projects.Need.REPAIR,"stone",4);
-        assert PublicWorks.buy(book,buyer,seller,route,gap,List.of(),goods)==null;
+        assert PublicWorks.buy(book,buyer,seller,shelves,route,gap,List.of(),goods)==null;
         book.act("buyer",200,book.revision,"deposit 200");
         book.act("buyer",0,book.revision,"subscribe 100");
         var filled=new TownTrade.Shipment(seller.id,buyer.id,"grain",8,6.8,0,0,0);
-        assert PublicWorks.buy(book,buyer,seller,route,gap,List.of(filled),goods)==null;
+        assert PublicWorks.buy(book,buyer,seller,shelves,route,gap,List.of(filled),goods)==null;
         seller.setKeep("stone",100);
-        assert PublicWorks.buy(book,buyer,seller,route,gap,List.of(),goods)==null;
+        assert PublicWorks.buy(book,buyer,seller,shelves,route,gap,List.of(),goods)==null;
         seller.setKeep("stone",0);
         Market keeper=new Market(0);
         var original=TownTrade.law();
         try {
             TownTrade.setLaw((a,b)->TownTrade.Terms.CLOSED);
-            assert PublicWorks.buy(book,buyer,seller,route,gap,List.of(),goods)==null;
+            assert PublicWorks.buy(book,buyer,seller,shelves,route,gap,List.of(),goods)==null;
             TownTrade.setLaw((a,b)->new TownTrade.Terms(1,keeper));
-            var c=PublicWorks.buy(book,buyer,seller,route,gap,List.of(),goods);
+            var c=PublicWorks.buy(book,buyer,seller,shelves,route,gap,List.of(),goods);
             assert c!=null && c.row().units()==5 && keeper.treasury()==5;
+            assert shelves.available("stone",100)==95;
             assert seller.market.stock("stone")==95 && buyer.market.stock("stone")==4.25;
             assert seller.market.treasury()+keeper.treasury()+c.book().census()==200;
-            assert PublicWorks.buy(c.book().draft(),buyer,seller,route,gap,List.of(),goods)==null;
+            assert PublicWorks.buy(c.book().draft(),buyer,seller,shelves,route,gap,List.of(),goods)==null;
+            assert shelves.available("stone",100)==95;
+            var tag=new net.minecraft.nbt.CompoundTag();
+            shelves.write(tag);
+            var restored=new StoreCount();
+            restored.read(tag);
+            assert restored.collect(64,(g,n)->{restored.moved(g,-n);return n;})==5;
+            assert restored.collect(64,(g,n)->{throw new AssertionError();})==0;
+            assert restored.available("stone",95)==95;
+            FinanceStock.apply(restored,seller.market,Map.of("stone",3L));
+            FinanceStock.apply(restored,seller.market,Map.of("stone",-2L));
+            assert restored.available("stone",95)==95;
+            FinanceStock.apply(restored,seller.market,Map.of("stone",-3L));
+            assert restored.available("stone",95)==93;
+            System.out.println("PASS store survey, real shipment, save/reload, one physical draw, book surplus before shelves");
             for(Settlement town:List.of(buyer,control)) {
                 town.market.setStock("timber",8);
                 town.rebuilding.derelicts.add(123L);

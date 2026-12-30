@@ -20,7 +20,8 @@ public final class MarketDay {
     public long treasury;
     public boolean local;
     private final Exchange b;
-    public MarketDay(Exchange draft) { b=draft; }
+    public final LocalLots lots;
+    public MarketDay(Exchange draft) { b=draft; lots=new LocalLots(draft); }
 
     public void run(Conditions c) {
         if(c.day<=b.day) return;
@@ -72,8 +73,13 @@ public final class MarketDay {
                 households.recover(b,p);
             }
         }
-        if(local) new InstitutionalOrders(b,c,leanCrop).trade();
-        var candidates=people.stream().filter(p->p.fed&&!onDuty.contains(p.id)).toList();
+        if(local) new InstitutionalOrders(b,c,leanCrop,lots).trade();
+        var candidates=new ArrayList<>(people.stream().filter(p->p.fed&&!onDuty.contains(p.id)).toList());
+        boolean construction=local && !c.shut && !shortage;
+        for(Firm firm:b.firms.values()) {
+            Improvements.prepare(b,firm,construction);
+            if(construction) Improvements.build(b,firm,candidates,lots);
+        }
         int crew=0;
         for(Firm f:List.copyOf(b.firms.values())) {
             if(f.failed) continue;
@@ -89,7 +95,7 @@ public final class MarketDay {
                 }
             }
         }
-        if(local && !c.shut) b.estates.liquidateGoods(b,needed);
+        if(local && !c.shut) b.estates.liquidateGoods(b,needed,lots);
         settle(b);
         if(local && !shortage && !c.shut) {
             b.perils.insure(b,people.size());
@@ -239,7 +245,7 @@ public final class MarketDay {
         String input=InstitutionalOrders.input(f.kind);
         String output=Founders.output(f.kind);
         if(!b.quotes.containsKey(output)||!b.quotes.containsKey(input)) return;
-        long cost=b.quotes.get(input),wage=clamp(worker.wage,1,10);
+        long cost=lots.ask(input),wage=clamp(worker.wage,1,10);
         long toll=f.kind==Trade.VENTURE?2:1;
         // A surviving crew bargains for hazard pay. The extra money reaches the worker.
         if(b.perils.active(b.day,Perils.Cause.PLAGUE) || f.kind==Trade.VENTURE && b.perils.unrest(b.day)) wage+=2;
@@ -256,17 +262,18 @@ public final class MarketDay {
         // A mill adds one processing slot. It consumes a real extra lot, wage and toll.
         long capacity=f.scale+(mill && f.kind==Trade.SHOP?1L:0L);
         long held=min(min(capacity,b.get(who,input)),cash/(wage+toll));
-        long buy=min(min(capacity-held,b.get(TOWN,input)),(cash-held*(wage+toll))/(cost+wage+toll));
+        var purchase=lots.purchase(input,capacity-held,cash-held*(wage+toll),wage+toll);
+        long buy=purchase.units();
         long count=held+buy;
         if(f.kind==Trade.TRADER && c.roads==0) count=0;
         if(local && count>0) {
             b.send(TOWN,who,input,buy);
             b.change(who,input,-count);
-            b.pay(who,TOWN,cost*buy);
+            b.pay(who,TOWN,purchase.value());
             b.pay(who,worker.id,wage*count);
             b.pay(who,HOARD,toll*count);
             income(b,HOARD,toll*count);
-            f.wages+=wage*count; f.inputs+=cost*buy; f.fees+=toll*count;
+            f.wages+=wage*count; f.inputs+=purchase.value(); f.fees+=toll*count;
             f.clerk=worker.id; f.lastRun=b.day;
             var cause=f.kind==Trade.VENTURE?
                 hazards.draw(new Random(c.salt^((long)f.id<<32)^c.day*7919).nextInt(100)):null;
@@ -281,12 +288,9 @@ public final class MarketDay {
                 b.change(who,output,units);
             }
         }
-        long price=b.quotes.get(output);
-        long sell=local?min(b.get(who,output),b.cash(TOWN)/price):0;
-        if(sell>0) {
-            b.send(who,TOWN,output,sell);
-            b.pay(TOWN,who,sell*price);
-            f.income+=sell*price;
+        if(local) {
+            long sold=lots.sell(f,output,100,Long.MAX_VALUE);
+            needed.computeIfPresent(output,(key,n)->max(0,n-sold));
         }
         if(local && f.director.startsWith("n") && Banking.liquid(b,f)<cost+wage+toll && b.deals.size()<220 &&
                 b.deals.values().stream().noneMatch(d->d.writer().equals(who)))

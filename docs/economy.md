@@ -548,6 +548,10 @@ Crouch and use the top of a Town Ledger or a market board. You can also crouch a
 
 **At the Counter.** Vellum holds six shares and Tithe holds four. They invest from their own dividends. Vellum considers deposits at solvent competitors. Tithe looks for expedition shares at half the branch’s estimate of ore or less. A shortage of capital, war or severe danger puts Vellum back in control. Recent Settlements shows up to five institutional receipts. Private forward negotiations stay between the parties.
 
+**Working Stock.** A business pays the local asking price for each lot it buys. As stock changes, so does the next quote. The town bids for output from available funds. When the treasury cannot buy, the business keeps the unsold lots.
+
+**Expansion.** From your personal account, choose **New Contract or Charter → Expand**. Factories need one lot of ingots, shops and workshops need timber, and traders and ventures need tools. The branch holds the current material quote plus four beads for labour and one for a permit. A lower price returns the difference. A higher price, a shortage, a closed market or a busy crew delays construction. Unused funds return after seven days. **Cancel Expansion** returns them sooner. A finished extension adds one lot per shift. The firm must still pay for the extra inputs, labour and tolls.
+
 **Filing Desks.** On **Stocks**, the number after each price and quantity identifies the desk. Leave the ticket on **Best** to search all local desks by price and then filing time. Pick a desk number to trade only there. An unfilled balance stays with that desk. Best sends the balance to the most reliable desk, favouring lower fees. If the desk closes, its unfilled orders return to their owners.
 
 Each secondary seller pays one bead per full twenty of each share’s sale price at The Eternal Hoard. Banks charge one per 25, brokers and cooperatives one per 40, and rival exchanges one per 50. The seller sees the fee before confirming a fill. New issues pay the issuer in full. Vellum calls the exemption a temporary misunderstanding of eternity.
@@ -567,7 +571,7 @@ Put beads into your character's town account at the desk first. Use the followin
 | `found shop 2 5` | File through desk 5. An independent bank, cooperative, broker or exchange earns the filing bead. Without a number, The Eternal Hoard handles the papers. |
 | `buy c2 2 3`, `sell p2 1 5`, `cancel 8` | Place a limit order against the local charter number. Common uses c, preferred uses p. Cash or stock stays locked until filled or cancelled. Personal orders expire after seven days. |
 | `elect 2`, `elect 2 incumbent` | Vote common shares for yourself or the director. A majority controls the charter. |
-| `retain 2`, `dividend 2`, `expand 2` | Keep profit for operations, pay available earnings with preferred holders first, or spend ten free beads on capacity. |
+| `retain 2`, `dividend 2`, `expand 2` | Keep profit for operations, pay available earnings with preferred holders first, or reserve the cost of extra capacity. Use `halt 2` to cancel unbuilt work. |
 | `manage 2 buy c5 2 3`, `merge 2 5` | Trade as director. A corporation can absorb a firm after owning all outside shares and clearing its deeds. |
 | `stock ore 3`, `deliver ore 3` | Buy actual stores into custody or sell them back at successive town prices. |
 | `offer call c2 1 5 1 4` | Write one covered call at five beads, one bead total premium, four days. Every offer specifies kind, asset, quantity, unit price, total fee or interest, and days. |
@@ -582,6 +586,8 @@ Put beads into your character's town account at the desk first. Use the followin
 **Deeds.** Calls lock shares and puts lock the strike. A short borrows real shares, with margin measured at the last local trade. Forwards lock goods and the full purchase price. Futures lock goods and a quarter of the price, rounded up. Pay the balance from your free vault at expiry. Falling local prices can require more margin. An unmet call at the next dawn closes the future against its collateral or recalls a short. A commodity swap caps each side's loss at face. Use a local good for these contracts. A loan pledges shares and a mortgage pledges a shop or factory stake. Convertible debt can deliver pledged issuer shares. Use `beads` for bond, sovereign, savings, policy or credit. Only the town offers sovereign debt. A policy covers a venture loss after signing. Some supposed monsters are licensed toll collectors, so a premium below a quarter of cover can leave a claim unpaid.
 
 **Salvage.** The company buys grain, hires a resident and pays clearing expenses. Crews may return with ore or lose the expedition. The miners' guild can recover a fifth before any sale. A town has to afford the recovered goods before the firm can count a sale as income.
+
+**Loan Payments.** A loan or mortgage borrower can choose **Instalment** from **Contracts → My Deeds** to reduce the outstanding principal. The interest is fixed. Use **Repay** to clear the remainder and release the whole pledge. A borrower who pays four beads against ten principal and two interest still owes eight. The Eternal Hoard regards a partly repaid loan as an especially personal introduction.
 
 **Banking.** A desk lists its missed payments, cash available for operations and the share of longer debts it keeps in reserve. The whole of today’s and tomorrow’s payments comes first. Vellum keeps more cash than Tithe. The cooperative offers more interest for a week’s deposit and keeps a larger cushion than a private bank. Depositors can lose money. A bank assessing pledged shares considers the issuer’s available cash and outside bids. A splendid asking price has yet to repay a loan.
 

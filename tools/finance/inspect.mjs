@@ -30,6 +30,7 @@ try {
       assert.equal(await store.count(),1);
       await store.locator('summary').click();
       assert.match(await store.innerText(),/6 in commissions/);
+      assert.match(await store.innerText(),/6 beads reserved until day 9/);
       await p.locator('[name=q]').fill('');
       await p.locator('[name=book]').selectOption('Works');
       const projects=p.locator('#worksList .project[data-market]:visible');
@@ -108,10 +109,11 @@ try {
       assert.equal(await p.locator('#contracts .contract[data-market]:visible').count(),1);
       await p.locator('[name=q]').fill('');
       await book.selectOption('All');
-      assert.equal(await p.locator('#contracts .contract[data-market]:visible').count(),4);
+      assert.equal(await p.locator('#contracts .contract[data-market]:visible').count(),5);
       if(out&&width!==320)await p.screenshot({path:out+'/terms-'+width+'.png',fullPage:true});
       await book.selectOption('Credit');
-      assert.equal(await p.locator('#contracts .contract[data-market]:visible').count(),1);
+      assert.equal(await p.locator('#contracts .contract[data-market]:visible').count(),2);
+      assert.match(await p.locator("#contracts").innerText(),/1 principal paid · 3 due/);
       await book.selectOption('Commodities');
       assert.equal(await p.locator('#contracts .contract[data-market]:visible').count(),1);
       assert(await p.evaluate(()=>document.querySelector('#filings').scrollWidth<=document.querySelector('#filings').clientWidth+1));

@@ -43,7 +43,7 @@ export function validFinance(e,{list,row,integer}){
     integer(q.depth,0,max)&&amount(q.bid)&&amount(q.ask)&&list(q.tape,7,p=>Array.isArray(p)&&p.length===4&&
       integer(p[0],0,e.day)&&integer(p[1],1,1e12)&&integer(p[2],1,max)&&integer(p[3],0,1));
   return list(e.finance,96,f=>{
-    if(!row(f,["market","id","kind","news","newsDay","failed","common","preferred","terms",...(f&&Object.hasOwn(f,"project")?["project"]:[]),...(f&&Object.hasOwn(f,"desk")?["desk"]:[]),...(f&&Object.hasOwn(f,"basket")?["basket"]:[]),...(f&&Object.hasOwn(f,"incidents")?["incidents"]:[]),...["corporate","counter","voyage","steward","events"].filter(k=>f&&Object.hasOwn(f,k)),...figures])||
+    if(!row(f,["market","id","kind","news","newsDay","failed","common","preferred","terms",...(f&&Object.hasOwn(f,"project")?["project"]:[]),...(f&&Object.hasOwn(f,"desk")?["desk"]:[]),...(f&&Object.hasOwn(f,"basket")?["basket"]:[]),...(f&&Object.hasOwn(f,"incidents")?["incidents"]:[]),...["corporate","counter","voyage","steward","events","plant"].filter(k=>f&&Object.hasOwn(f,k)),...figures])||
        !integer(f.market,0,e.markets.length-1)||!integer(f.id,1,999999999))return false;
     const key=f.market+"-"+f.id;
     if(keys.has(key))return false;
@@ -52,6 +52,13 @@ export function validFinance(e,{list,row,integer}){
        !Array.isArray(f.desk)||![3,5].includes(f.desk.length)||
        f.desk.length===5&&(f.desk[3]!==commission[f.kind]||!amount(f.desk[4])||f.desk[4]>f.income)||!amount(f.desk[0])||!integer(f.desk[1],0,100)||
        !amount(f.desk[2])||f.desk[2]>f.cash))return false;
+    if(Object.hasOwn(f,"plant")){
+      if(!["SHOP","WORKSHOP","FACTORY","VENTURE","TRADER"].includes(f.kind)||
+         !Array.isArray(f.plant)||f.plant.length!==3)return false;
+      const [scale,held,end]=f.plant;
+      if(!integer(scale,1,10)||!integer(held,0,1000005)||!integer(end,0,e.day+7)||
+         (held===0?end!==0:scale===10||held<6||end<=e.day||f.failed))return false;
+    }
     if(Object.hasOwn(f,"steward")&&(f.kind!=="HOARD"||!["VELLUM","TITHE"].includes(f.steward)))return false;
     let prior=e.day;
     if(Object.hasOwn(f,"events")&&!list(f.events,5,a=>{
@@ -98,8 +105,10 @@ export function validFinance(e,{list,row,integer}){
     return typeof f.kind==="string"&&Object.hasOwn(names,f.kind)&&(f.kind==="HOARD")===(f.id===1)&&
       typeof f.news==="string"&&Object.hasOwn(news,f.news)&&integer(f.newsDay,0,e.day)&&typeof f.failed==="boolean"&&
       figures.every(k=>amount(f[k]))&&quote(f.common,10)&&quote(f.preferred,4)&&list(f.terms,12,t=>{
-        if(!Array.isArray(t)||![7,10].includes(t.length))return false;
+        if(!Array.isArray(t)||![7,8,10].includes(t.length))return false;
         const [kind,asset,size,price,fee,end,live,ask,paid,when]=t;
+        if(t.length===8&&(!["LOAN","MORTGAGE"].includes(kind)||!live||!integer(size,1,1e6)||
+           !integer(price,1,1e6)||!integer(ask,1,size*price-1)))return false;
         if(t.length===10&&(!["BOND","SOVEREIGN","CONVERTIBLE"].includes(kind)||!live||
            !integer(ask,0,1e6)||!integer(paid,0,1e6)||!integer(when,0,e.day)||!(ask||paid)||(!paid&&when)))return false;
         return kinds.includes(kind)&&(kind!=="WRIT"||asset==="beads"&&size===1&&integer(fee,1,250000)&&integer(price,8,1e6)&&fee*4<=price)&&(kind!=="CALAMITY"||asset==="beads"&&size===1&&integer(fee,1,1e6)&&integer(price,4,1e6)&&fee*4<=price)&&typeof asset==="string"&&(asset==="beads"||/^[cp][1-9][0-9]{0,8}$/.test(asset)||
@@ -113,10 +122,15 @@ function resale(ask,paid,when,due){
   const listing=ask?"Ask "+fmt(ask)+" · "+(100*(due-ask)/ask).toFixed(2)+"% to maturity if paid":"";
   return [listing,paid?"Last transfer "+fmt(paid)+" · Day "+fmt(when):""].filter(Boolean).join(" · ");
 }
+function transfer(kind,ask,paid,when,due){
+  if(kind==="LOAN"||kind==="MORTGAGE")
+    return ask?fmt(ask)+" principal paid · "+fmt(due-ask)+" due":fmt(due)+" due";
+  return resale(ask,paid,when,due);
+}
 function terms([kind,asset,n,price,fee,end,live,ask,paid,when]){
   const debt=["BOND","SOVEREIGN","LOAN","MORTGAGE","SAVINGS","CONVERTIBLE"].includes(kind);
   const rate=debt?" · "+(100*fee/(n*price)).toFixed(1)+"% promised over term":"";
-  return `<li><b>${label(kind)}</b> · ${asset} × ${fmt(n)} @ ${fmt(price)} · ${debt?"interest":"fee"} ${fmt(fee)}${rate} · due day ${end} · ${live?"Signed":"Offered"} ${resale(ask,paid,when,n*price+fee)}</li>`;
+  return `<li><b>${label(kind)}</b> · ${asset} × ${fmt(n)} @ ${fmt(price)} · ${debt?"interest":"fee"} ${fmt(fee)}${rate} · due day ${end} · ${live?"Signed":"Offered"} ${transfer(kind,ask,paid,when,n*price+fee)}</li>`;
 }
 // Finance is nested in the market page, whose goods table owns its own sort controls.
 function schedule(title,head,rows){
@@ -204,7 +218,7 @@ function instruments(filings,markets){
         <span role="cell"><i>Units </i>${fmt(n)}</span>
         <span role="cell"><i>${group==="Options"?"Strike":"Price"} </i>${fmt(price)}</span>
         <span role="cell"><i>${group==="Credit"?"Interest":"Fee"} </i>${fmt(fee)}${rate}</span>
-        <span role="cell">${live?"◆ Signed":"◇ Offered"}<small>${resale(ask,paid,when,n*price+fee)}</small></span></div>`);
+        <span role="cell">${live?"◆ Signed":"◇ Offered"}<small>${transfer(kind,ask,paid,when,n*price+fee)}</small></span></div>`);
     }
   }
   return `<div id="contracts" role="table" aria-label="Contract terms in garnet beads" hidden>
@@ -437,6 +451,7 @@ function filing(f,day,market,rank,filings){
    ${f.kind==="VENTURE"?"<p>Your claim survives the death of the expedition. We regret that the collateral may not.</p>":""}
    ${activity(f)}
    ${accounts(f,profit,day)}
+   ${f.plant?`<p><b>Operating Capacity</b> · ${fmt(f.plant[0])} lots per shift${f.plant[1]?`<br>Building fund · ${fmt(f.plant[1])} beads reserved until day ${f.plant[2]}<br>Needs a free worker and local materials. Unspent capital returns to the charter.`:""}</p>`:""}
    ${depthTable(f)}
    ${f.desk?`<p><b>Filing Desk №${f.id}</b> · 1 bead per charter · ${fmt(f.desk[0])} missed payments<br>
      ${fmt(f.desk[2])} available for operations · ${f.desk[1]}% held against longer debt. Today’s and tomorrow’s payments take priority.

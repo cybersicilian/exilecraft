@@ -150,7 +150,13 @@ public final class Products {
             var directors=s.stocks().stream().filter(i->i.director()&&i.asset().startsWith("c")&&!i.closed()).map(i->i.asset().substring(1)).toList();
             if(!directors.isEmpty()) {
                 Field issuer=select("Charter #",directors);
-                out.add(form("Expand","Spend ten free beads.","expand",issuer));
+                var producers=s.stocks().stream().filter(i->i.director() && i.asset().startsWith("c") &&
+                    !i.closed() && !Improvements.material(i.kind()).isEmpty()).toList();
+                var ready=producers.stream().filter(i->i.work()==0 && i.scale()<10).map(i->i.asset().substring(1)).toList();
+                var pending=producers.stream().filter(i->i.work()>0).map(i->i.asset().substring(1)).toList();
+                if(!ready.isEmpty()) out.add(form("Expand","Reserve one local material, four wages and one permit. Review the cap before signing.",
+                    "expand",select("Charter #",ready)));
+                if(!pending.isEmpty()) out.add(form("Cancel Expansion","Return unused capital to the charter.","halt",select("Charter #",pending)));
                 out.add(form("Retain Earnings","Suspend automatic dividends.","retain",issuer));
                 out.add(form("Merge","A corporate parent needs every outside share.","merge",issuer,select("Target #",charters(s))));
             }
@@ -169,8 +175,11 @@ public final class Products {
                 out.add(form("Close",terms,"close "+d.id()));
             }
         }
-        if(d.live() && d.writer() && (d.kind().equals("LOAN") || d.kind().equals("MORTGAGE")))
+        if(d.live() && d.writer() && (d.kind().equals("LOAN") || d.kind().equals("MORTGAGE"))) {
+            long remaining=d.units()*d.strike()-d.prepaid();
+            if(remaining>1) out.add(form("Instalment",terms,"instalment "+d.id(),amount("Principal",1,(int)Math.min(1_000_000,remaining-1))));
             out.add(form("Repay",terms,"repay "+d.id()));
+        }
         if(d.live() && d.holder()) {
             Field firm=select("Recipient #",charters(s));
             switch(Kind.valueOf(d.kind())) {

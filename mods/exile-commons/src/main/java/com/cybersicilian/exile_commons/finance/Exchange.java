@@ -22,6 +22,7 @@ public final class Exchange {
         String director, clerk;
         long income, wages, inputs, fees, commissions, paid, reserve = 2, lastLoss = -1, lastRun = -1;
         Underwriting.Evidence evidence;
+        Improvements.Order work;
         boolean failed, retain;
         List<BranchRecord.Entry> events=new ArrayList<>();
         News news = News.CHARTER;
@@ -161,6 +162,7 @@ public final class Exchange {
         require(firms.size()<=64 && orders.size()<=512 && deals.size()<=256 && holdings.size()<=4096,"Register full");
         for(var h:holdings.values()) for(long v:h.values()) require(v>0,"Bad custody");
         for(var f:firms.values()) {
+            Improvements.audit(this,f);
             require(f.events.size()<=5 && f.events.stream().allMatch(e->e.day()>=0 && e.day()<=day && e.kind()!=null && e.result()!=null),
                 "Invalid public receipts");
             require(total("c"+f.id)==10 && total("p"+f.id)==(f.id==1?0:4),"Broken share register");
@@ -186,6 +188,7 @@ public final class Exchange {
         }
         for(var d:deals.values()) {
             String escrow=lock(d.id());
+            require(d.prepaid()==0 || d.live() && d.secured() && d.prepaid()>0 && d.prepaid()<d.face(),"Invalid principal receipt");
             long pledged=switch(d.kind()) {
                 case PUT,SWAP,CREDIT,POLICY,CALAMITY,WRIT -> d.face();
                 default -> 0L;
@@ -333,6 +336,7 @@ public final class Exchange {
                 pay(f.key(),e.getKey(),amount);
                 entry(e.getKey(),key+" dividends +"+amount);
                 TradingDesk.flow(this,e.getKey(),0,0,amount,0);
+                Contracts.income(this,e.getKey(),amount);
                 available-=amount; f.paid+=amount;
             }
             f.report(News.DIVIDEND,day);
@@ -419,6 +423,8 @@ public final class Exchange {
             case "subscribe" -> "One local public works loan up to this limit. Seven days at 5% rounded up. The town may default. Cash stays available. Use unsubscribe now before funding to revoke.";
             case "unsubscribe" -> "Cancel the standing instruction. Signed debt stays in force.";
             case "rumour" -> "Two beads to print. Misstating the ore fixing risks another six at audit.";
+            case "expand" -> Improvements.terms(firm((int)number(a[1])));
+            case "halt" -> "Cancel before construction. Return the entire building fund to the charter.";
             case "merge" -> "The subsidiary closes permanently. Its assets pass to the parent.";
             case "relief" -> "A permanent gift to the town treasury.";
             case "purchase" -> {
@@ -430,6 +436,7 @@ public final class Exchange {
             case "branch" -> "Authorize one external bond up to "+a[1]+" beads, subject to the branch reserve. One to fourteen days. Delivery, road closures and default can delay or prevent recovery. No fixed yield.";
             case "recall" -> "Revoke the unfilled branch instruction. A signed advance remains due.";
             case "redeem" -> "Withdraw principal now. Forfeit all promised interest. A cash shortage can prevent withdrawal.";
+            case "instalment" -> "Reduce principal now. Interest stays fixed. Pledged shares remain locked until final payment.";
             case "repay" -> "Settle the outstanding principal and all promised interest early. The pledge returns now.";
             case "counter" -> "The branch holds the revised price and fee in full until accepted, withdrawn or expired.";
             case "agree" -> "Accept the funded price. Receive the fee now and the balance on physical delivery.";
@@ -474,9 +481,9 @@ public final class Exchange {
                 actor=f.key();
                 a=Arrays.copyOfRange(a,2,a.length);
                 op=a[0];
-                require(Set.of("buy","sell","offer","forward","take","exercise","cancel","close","assign","margin","return","list","unlist","purchase","sponsor","counter","agree","retract","decline","repay","redeem","claim","branch","recall").contains(op),"Outside the charter");
+                require(Set.of("buy","sell","offer","forward","take","exercise","cancel","close","assign","margin","return","list","unlist","purchase","sponsor","counter","agree","retract","decline","repay","instalment","redeem","claim","branch","recall").contains(op),"Outside the charter");
             }
-            if(!Set.of("found","buy","sell","offer","forward","exercise","margin","list","assign","merge","elect","counter").contains(op))
+            if(!Set.of("found","buy","sell","offer","forward","exercise","margin","list","assign","merge","elect","counter","instalment").contains(op))
                 require(a.length==2,"Unexpected terms. Read /finance help");
             switch(op) {
                 case "found" -> { require(a.length==3 || a.length==4,"found type price [registrar]");
@@ -508,15 +515,15 @@ public final class Exchange {
                     Firm f=firm((int)number(a[1]));
                     elect(actor,f,a.length==3 && a[2].equals("incumbent")?f.director:actor);
                 }
-                case "dividend","retain","expand","merge" -> {
+                case "dividend","retain","expand","halt","merge" -> {
                     Firm f=firm((int)number(a[1]));
-                    require(f.director.equals(actor),"Director only");
+                    require(manages(actor,f.id),"Director only");
                     if(op.equals("retain")) f.retain=true;
                     if(op.equals("dividend")) { f.retain=false; dividend(f); }
-                    if(op.equals("expand")) {
-                        require(free(f)>=10 && f.scale<10,"Expansion costs 10 free beads");
-                        pay(f.key(),HOARD,10); f.inputs+=10; firms.get(1).income+=10;
-                        f.scale++; f.report(News.EXPANSION,day);
+                    if(op.equals("expand")) Improvements.request(this,f);
+                    if(op.equals("halt")) {
+                        require(f.work!=null,"No pending build");
+                        Improvements.cancel(this,f);
                     }
                     if(op.equals("merge")) {
                         require(a.length==3,"merge parent subsidiary");
@@ -528,7 +535,7 @@ public final class Exchange {
             if(actor.startsWith("f")) {
                 Firm f=firm(Integer.parseInt(actor.substring(1)));
                 require(cash(actor)>=f.reserve,"Operating reserve");
-                if(op.equals("buy")||op.equals("purchase")||op.equals("counter")||op.equals("repay")) require(cash(actor)-f.reserve>=Contracts.due(this,actor),"Cash committed to creditors");
+                if(op.equals("buy")||op.equals("purchase")||op.equals("counter")||op.equals("repay")||op.equals("instalment")) require(cash(actor)-f.reserve>=Contracts.due(this,actor),"Cash committed to creditors");
             }
         }
         audit();

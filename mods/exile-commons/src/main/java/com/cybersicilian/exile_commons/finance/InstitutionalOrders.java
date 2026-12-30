@@ -12,10 +12,15 @@ final class InstitutionalOrders {
     private final MarketDay.Conditions conditions;
     private final List<Firm> actors;
     private final boolean leanCrop;
+    private final LocalLots lots;
     InstitutionalOrders(Exchange b,MarketDay.Conditions conditions) {
         this(b,conditions,false);
     }
     InstitutionalOrders(Exchange b,MarketDay.Conditions conditions,boolean leanCrop) {
+        this(b,conditions,leanCrop,new LocalLots(b));
+    }
+    InstitutionalOrders(Exchange b,MarketDay.Conditions conditions,boolean leanCrop,LocalLots lots) {
+        this.lots=lots;
         this.leanCrop=leanCrop;
         this.b=b;
         this.conditions=conditions;
@@ -65,17 +70,18 @@ final class InstitutionalOrders {
             }
         }
         if(f.kind==Trade.TRADER && conditions.roads()>0) {
-            long crop=spot("produce");
+            long crop=lots.ask("produce");
+            var lot=lots.purchase("produce",3,cash/2,0);
             if(crop>0 && b.get(TOWN,"produce")>8 && b.get(who,"produce")==0 && cash>crop*6 &&
-                    spot("meals")>crop+3 && !conditions.storm()) {
-                b.pay(who,TOWN,crop*3);
+                    lot.units()==3 && lots.bid("meals")>crop+3 && !conditions.storm()) {
+                b.pay(who,TOWN,lot.value());
                 b.send(TOWN,who,"produce",3);
-                f.inputs+=crop*3;
+                f.inputs+=lot.value();
                 return;
             }
             for(var target:b.firms.values()) {
                 String good=input(target.kind);
-                long price=spot(good);
+                long price=lots.ask(good);
                 if(good.isEmpty() || target.kind==Trade.TRADER || !independent(f,target.key()) ||
                     price<1 || price>=1_000_000 || b.get(target.key(),good)>0) continue;
                 // Carry only tradable surplus. Never raid the town's reserved ration.
@@ -213,6 +219,19 @@ final class InstitutionalOrders {
                 var counter=b.counters.get(d.id());
                 if(counter.price()>=spot(d.asset()) && spot(d.asset())>0 && independent(f,b.invited.get(d.id())))
                     command(b,who,new String[]{"agree",""+d.id()});
+                continue;
+            }
+            if(d.secured() && d.live() && d.writer().equals(who) && d.end()>b.day) {
+                String id=""+d.id();
+                // Only uncommitted earnings. A struggling workshop needs its working capital.
+                long excess=min(b.free(f),max(0,f.earnings()-f.paid));
+                if(d.opened()>=b.day || excess<=0 || f.missed>0) continue;
+                if(excess>=d.balance() && d.end()-b.day<=2)
+                    command(b,who,new String[]{"repay",id});
+                else if(d.principal()>1) {
+                    long amount=min(1_000_000L,min(excess,ceilDiv(d.principal(),d.end()-b.day+1)));
+                    command(b,who,new String[]{"instalment",id,""+amount});
+                }
                 continue;
             }
             if(!d.holder().equals(who) || d.end()<=b.day || !independent(f,d.writer())) continue;

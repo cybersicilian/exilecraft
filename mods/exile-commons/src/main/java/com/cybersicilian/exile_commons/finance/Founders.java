@@ -45,8 +45,8 @@ final class Founders {
         for(Trade kind:List.of(SHOP,WORKSHOP,FACTORY,TRADER,VENTURE)) {
             if(kind==VENTURE && (m.shortage || risk+40<b.danger) || kind==TRADER && c.roads()==0) continue;
             String input=InstitutionalOrders.input(kind);
-            long cost=b.quotes.getOrDefault(input,0L);
-            long sale=b.quotes.getOrDefault(output(kind),0L);
+            long cost=m.lots.ask(input);
+            long sale=m.lots.bid(output(kind));
             if(cost<=0 || sale<=0 || b.get(TOWN,input)<1 || b.cash(TOWN)<sale) continue;
             long proceeds=kind==VENTURE?sale*4*(100-b.danger)/100:sale;
             long charges=cost+clamp(p.wage(),1,10)+(kind==VENTURE?2:1);

@@ -8,12 +8,21 @@ import static com.cybersicilian.exile_commons.finance.BranchRecord.Result.*;
 /** Written terms are immutable. An offer locks the writer's leg before it is advertised. */
 final class Contracts {
     enum Kind { CALL, PUT, FORWARD, FUTURE, BOND, SOVEREIGN, CONVERTIBLE, MORTGAGE, LOAN, SHORT, POLICY, SWAP, CREDIT, SAVINGS, CALAMITY, WRIT }
-    record Deal(int id,Kind kind,String writer,String holder,String asset,long units,long price,long fee,long end,long opened) {
+    record Deal(int id,Kind kind,String writer,String holder,String asset,long units,long price,long fee,long end,long opened,long prepaid) {
+        Deal(int id,Kind kind,String writer,String holder,String asset,long units,long price,long fee,long end,long opened) {
+            this(id,kind,writer,holder,asset,units,price,fee,end,opened,0);
+        }
+        boolean secured() { return kind==Kind.LOAN || kind==Kind.MORTGAGE; }
+        long principal() { return subtractExact(face(),prepaid); }
+        long balance() { return addExact(principal(),fee); }
+        Deal payDown(long amount) {
+            return new Deal(id,kind,writer,holder,asset,units,price,fee,end,opened,addExact(prepaid,amount));
+        }
         boolean live() { return !holder.isEmpty(); }
         long face() { return multiplyExact(units,price); }
-        Deal sign(String who,long day) { return new Deal(id,kind,writer,who,asset,units,price,fee,end,day); }
+        Deal sign(String who,long day) { return new Deal(id,kind,writer,who,asset,units,price,fee,end,day,prepaid); }
         Deal inherit(String from,String into) {
-            return new Deal(id,kind,writer.equals(from)?into:writer,holder.equals(from)?into:holder,asset,units,price,fee,end,opened);
+            return new Deal(id,kind,writer.equals(from)?into:writer,holder.equals(from)?into:holder,asset,units,price,fee,end,opened,prepaid);
         }
         boolean debt() { return switch(kind) {
             case BOND,SOVEREIGN,CONVERTIBLE,MORTGAGE,LOAN,SAVINGS -> true;
@@ -37,7 +46,7 @@ final class Contracts {
         for(Deal d:b.deals.values()) if(d.live() && d.kind==Kind.FUTURE && d.holder.equals(who))
             sum=addExact(sum,d.face()-b.cash(lock(d.id)));
         else if(d.live() && d.debt() && d.writer.equals(who))
-            sum=addExact(sum,d.face()+d.fee);
+            sum=addExact(sum,d.balance());
         return sum;
     }
     static void command(Exchange b,String who,String[] a) {
@@ -94,10 +103,21 @@ final class Contracts {
                     bank.report(News.RUN,b.day);
                 }
             }
+            case "instalment" -> {
+                require(a.length==3 && d.live() && d.writer.equals(who) && d.secured(),"Choose your own secured loan");
+                long amount=number(a[2]);
+                require(amount<d.principal(),"Use Repay for the last principal and interest");
+                b.pay(who,d.holder,amount);
+                Deal revised=d.payDown(amount);
+                b.deals.put(d.id,revised);
+                String receipt=d.kind+" #"+d.id+" · principal paid "+amount+" · due "+revised.balance()+" on day "+d.end;
+                b.entry(who,receipt);
+                b.entry(d.holder,receipt);
+            }
             case "repay" -> {
                 require(d.live() && d.writer.equals(who) && (d.kind==Kind.LOAN || d.kind==Kind.MORTGAGE),
                     "Only a secured borrower may repay early");
-                require(b.cash(who)>=addExact(d.face(),d.fee),"Full principal and interest required");
+                require(b.cash(who)>=d.balance(),"Remaining principal and interest required");
                 Receivers.repay(b,d);
             }
             case "claim" -> {
@@ -348,6 +368,7 @@ final class Contracts {
                 d.asset.equals("c"+sub.id)||d.asset.equals("p"+sub.id)),"Settle outstanding deeds first");
         for(Order o:List.copyOf(b.orders.values())) if(o.who().equals(sub.key()) || o.asset().substring(1).equals(""+sub.id))
             b.cancel(o.who(),o.id());
+        Improvements.cancel(b,sub);
         Venues.close(b,sub);
         b.release(sub.key(),parent.key());
         sub.failed=true; parent.scale+=sub.scale;

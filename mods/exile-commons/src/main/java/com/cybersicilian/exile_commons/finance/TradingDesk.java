@@ -10,10 +10,10 @@ public final class TradingDesk {
     public record Level(long price,long size,int venue,int divisor) {}
     public record Tick(long day,long price,long size) {}
     public record Stock(String asset,String name,Trade kind,long issued,long owned,long free,long paid,long earnings,
-                        boolean director,boolean closed,List<Level> bids,List<Level> asks,List<Tick> tape) {}
+                        boolean director,boolean closed,int scale,long work,List<Level> bids,List<Level> asks,List<Tick> tape) {}
     public record Resting(int id,String asset,boolean bid,long units,long limit,long day,int venue) {}
     public record Claim(int id,String asset,String kind,long units,long strike,long premium,long end,
-                        String issuer,boolean writer,boolean holder,boolean live,long ask,long collateral,long margin,long deadline,boolean directed,long counter,long counterFee,String evidence) {
+                        String issuer,boolean writer,boolean holder,boolean live,long ask,long collateral,long margin,long deadline,boolean directed,long counter,long counterFee,String evidence,long prepaid) {
         public boolean option() { return kind.equals("CALL") || kind.equals("PUT"); }
         public String action() {
             if(!live && counter>0) return writer?"Agree":"Retract";
@@ -35,6 +35,7 @@ public final class TradingDesk {
         }
         public String terms() {
             String terms=kind+" "+units+" × "+asset+" @ "+strike+" · day "+end;
+            if(prepaid>0) terms+=" · principal paid "+prepaid+" · still due "+(units*strike+premium-prepaid);
             if(!evidence.isEmpty()) terms+=" · "+evidence;
             if(counter>0) terms+=" · counter "+counter+" each plus "+counterFee;
             if(!option()) return terms+" · "+issuer+" · fee "+premium+" · escrow "+collateral+
@@ -85,7 +86,7 @@ public final class TradingDesk {
             b.cash(lock(d.id())),liable?Contracts.margin(b,d):0,
             liable && b.calls.containsKey(d.id())?b.calls.get(d.id())+1:-1,b.invited.containsKey(d.id()),
             b.counters.containsKey(d.id())?b.counters.get(d.id()).price():0,
-            b.counters.containsKey(d.id())?b.counters.get(d.id()).fee():0,Underwriting.notice(b,d));
+            b.counters.containsKey(d.id())?b.counters.get(d.id()).fee():0,Underwriting.notice(b,d),d.prepaid());
     }
     public static Statement view(Exchange b,String principal,int account,String town,long ledger,List<String> heirs) {
         require(account==0 || b.manages(principal,account),"Director only");
@@ -105,7 +106,8 @@ public final class TradingDesk {
                 if(ticks.size()==16) break;
             }
             stocks.add(new Stock(asset,f.id==1?BANK:f.kind.name()+" #"+f.id,f.kind,issued,owners.getOrDefault(who,0L),
-                    b.get(who,asset),f.paid,f.earnings(),who.equals(f.director),f.failed,
+                    b.get(who,asset),f.paid,f.earnings(),account==0 && b.manages(principal,f.id),f.failed,
+                    f.scale,f.work==null?0:f.work.budget(),
                     Venues.levels(b,asset,true),Venues.levels(b,asset,false),ticks));
         }
         var orders=b.orders.values().stream().filter(o->o.who().equals(who))
@@ -166,9 +168,14 @@ public final class TradingDesk {
                 var d=before.deals.get((int)number(a[1]));
                 note="Return "+d.face()+" now. Forfeit "+d.fee()+" interest. This closes the deposit.";
             }
+            case "instalment" -> {
+                var d=after.deals.get((int)number(a[1]));
+                note="Pay "+a[2]+" principal now. Still due "+d.balance()+" by day "+d.end()+
+                     ", including "+d.fee()+" fixed interest. The pledge stays locked.";
+            }
             case "repay" -> {
                 var d=before.deals.get((int)number(a[1]));
-                note="Pay "+(d.face()+d.fee())+" now, including "+d.fee()+" interest. Release "+d.units()+" "+d.asset()+" from the pledge.";
+                note="Pay "+d.balance()+" now, including "+d.fee()+" interest. Release "+d.units()+" "+d.asset()+" from the pledge.";
             }
             case "counter","agree","decline","retract" -> {
                 int id=(int)number(a[1]);
@@ -187,7 +194,13 @@ public final class TradingDesk {
             case "stock","deliver" -> {
                 note="Physical stock · "+a[1]+" "+before.get(who,a[1])+" → "+after.get(who,a[1])+". Final at this quote.";
             }
-            case "expand" -> note="Permanently spend ten company beads for one more unit of capacity.";
+            case "expand","halt" -> {
+                var f=before.firm((int)number(a[1]));
+                var next=after.firm(f.id);
+                impact+="\nCharter #"+f.id+" · free cash "+before.free(f)+" → "+after.free(next);
+                if(next.work==null) note="Cancel the build. Return "+f.work.budget()+" to this charter.";
+                else note=Improvements.terms(next);
+            }
             case "retain" -> note="Suspend automatic dividends until a distribution is ordered.";
             case "elect" -> note="Common votes replace the director when a majority agrees.";
             case "cancel" -> {

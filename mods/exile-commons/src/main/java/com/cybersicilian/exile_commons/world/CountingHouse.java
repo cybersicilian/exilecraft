@@ -124,8 +124,9 @@ final class CountingHouse {
             if(draft.day<0) draft.day=Math.max(0,p.server.overworld().getDayTime()/24000L);
             String order=input.strip().toLowerCase(Locale.ROOT).replaceAll(" +"," ");
             if(order.startsWith("file ") || order.contains(" take ") || order.startsWith("take ") ||
-                    order.matches("(manage [0-9]+ )?(exercise|return|margin|purchase|close|assign|list|unlist|offer|forward|agree|counter|decline|retract|repay|redeem|claim) .*")) Exchange.require(
+                    order.matches("(manage [0-9]+ )?(exercise|return|margin|purchase|close|assign|list|unlist|offer|forward|agree|counter|decline|retract|repay|instalment|redeem|claim) .*")) Exchange.require(
                     draft.day>=p.server.overworld().getDayTime()/24000L,"Wait for the market to open for the day");
+            if(order.startsWith("expand ")) Exchange.require(local(),"Local construction required");
             if(order.contains(" sponsor ")) Exchange.require(local(),"An active local counter is required");
             if(order.startsWith("relief ")) Exchange.require(local(),"The treasury is not local");
             if(order.startsWith("will ")) {
@@ -186,7 +187,7 @@ final class CountingHouse {
             Exchange.require(sig.result.equals(seal),"Quote changed. Preview again");
             if(good!=null) {
                 market.addTreasury(cost);
-                market.addStock(good,delta);
+                FinanceStock.apply(t.shelves,market,Map.of(good,delta));
             }
             if(after!=balance) t.accounts.put(id,after);
             t.finance=draft;
@@ -284,6 +285,7 @@ final class CountingHouse {
                     m.prices.put(g.id(),price);
                     if(owned) {
                         before.put(g.id(),Math.max(0L,(long)s.market.stock(g.id())-s.keep(g)));
+                        FinanceStock.bind(m.lots,s.market,g,s.target(g),before.get(g.id()));
                         if(g.food() || g.id().equals("tools"))
                             m.needed.put(g.id(),Math.max(0L,(long)(s.keep(g)-s.market.stock(g.id()))));
                     }
@@ -324,7 +326,8 @@ final class CountingHouse {
                         Settlement.SHUT.test(s),roads,s.id.getLeastSignificantBits()));
                 if(owned) {
                     s.market.addTreasury(m.treasury-s.market.treasury());
-                    before.forEach((g,n)->s.market.addStock(g,m.stock.get(g)-n));
+                    before.replaceAll((g,n)->m.stock.get(g)-n);
+                    FinanceStock.apply(t.shelves,s.market,before);
                     for(var q:s.people) q.purse=m.purses.getOrDefault("n"+q.id,q.purse);
                 }
                 t.finance=b;

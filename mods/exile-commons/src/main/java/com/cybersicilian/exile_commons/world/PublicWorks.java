@@ -42,7 +42,7 @@ final class PublicWorks {
                     var source=data.town(link.a.equals(s.id)?link.b:link.a).orElse(null);
                     if(source==null || source.finance.day!=day || Settlement.SHUT.test(source.settlement)
                             || Settlement.SIMULATED.test(source.settlement)) continue;
-                    var shipment=buy(town.finance,s,source.settlement,link,gap,manifest,DailyTick.goods);
+                    var shipment=buy(town.finance,s,source.settlement,source.shelves,link,gap,manifest,DailyTick.goods);
                     if(shipment!=null) {
                         town.finance=shipment.book();
                         manifest.add(shipment.row());
@@ -79,7 +79,7 @@ final class PublicWorks {
     }
 
     record Purchase(Exchange book,TownTrade.Shipment row) {}
-    static Purchase buy(Exchange saved,Settlement buyer,Settlement seller,Transport.Link link,
+    static Purchase buy(Exchange saved,Settlement buyer,Settlement seller,StoreCount shelves,Transport.Link link,
                                           Gap gap,List<TownTrade.Shipment> manifest,CommodityRegistry goods) {
         if(!link.inRange() || !(link.a.equals(seller.id)&&link.b.equals(buyer.id) ||
                 link.b.equals(seller.id)&&link.a.equals(buyer.id))) return null;
@@ -102,7 +102,7 @@ final class PublicWorks {
         if(fill==null || seller.market.treasury()>Long.MAX_VALUE-fill.gross() ||
                 fill.toll()>0 && terms.keeper().treasury()>Long.MAX_VALUE-fill.toll()) return null;
         // All prices, custody, law and capacity checked on this thread before mutation.
-        seller.market.addStock(gap.good,-fill.sent());
+        FinanceStock.apply(shelves,seller.market,Map.of(gap.good,-(long)fill.sent()));
         buyer.market.addStock(gap.good,fill.arrived());
         seller.market.addTreasury(fill.gross()-fill.toll());
         if(fill.toll()>0) terms.keeper().addTreasury(fill.toll());
