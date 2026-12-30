@@ -521,11 +521,11 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - **2026-12-29 18:04 MST** · codex-mcp-client · `h-d4e643` — #3709 recorded .8 entity cube deferral. **Next:** After #3750 check unopened lists, transformed geometry, frame tails and footprint in both profiles.
 - **2026-12-29 17:58 MST** · codex-mcp-client · `h-b4ae89` — Starfall Wiki #3798 published 163 skill graphs and shorter player pages at 957d92e8ff and 7f95a612d0. **Next:** Wiki work complete.
 - **2026-12-29 17:52 MST** · codex-mcp-client · `h-c09fd9` — Three Scales of Play landed after the .9 cut at f92998549f and fd4118ed21. **Next:** Paired build after .9 with Command protocol 11 and matching rules and provider. **Issues:** opened #3828, #3833.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-29 17:44 MST** · codex-mcp-client · `h-db39f5` — #3709 isolated FML patch saved 34–37 MiB live heap with Twilight Forest open. **Next:** Check loader packaging, consumers and frames after #3750.
 - **2026-12-29 17:25 MST** · codex-mcp-client · `h-86cc48` — #3709 model-key replay deferred 811,675 keys. **Next:** Check first traversal and frames after #3750.
 - **2026-12-29 17:06 MST** · codex-mcp-client · `h-5c65f7` — #3709 state text trial kept 32,640 maps closed and cut CPU in 48 paired comparisons. **Next:** Check #3750 clearance, saved worlds, names, map occupancy and frame times before integration.
 - **2026-12-29 16:59 MST** · codex-mcp-client · `h-662bd8` — Manufacturing #3827 covers fourteen families and Joinery. **Next:** Run AssemblyGameTest and ManufacturingGameTest, trade through dawn and reload in #3798. **Issues:** opened #3827.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-29 16:42 MST** · codex-mcp-client · `h-011405` — #3709 verified 5,329 matching .8 mixins. **Next:** Check actual repeat reads, physical memory and frame times after #3750.
 - **2026-12-29 16:26 MST** · codex-mcp-client · `h-657f00` — Verified all 250 large recipe pairs and 99 fitting bindings (#700). **Next:** Combined in-game play check with #3798.
 - **2026-12-29 16:23 MST** · codex-mcp-client · `h-82930e` — All 67 material decisions approved. **Next:** Verify the two labels and ten recipes in paired play under #3798.
