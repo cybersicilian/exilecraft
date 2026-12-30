@@ -1,6 +1,7 @@
 """Feed the actual Java probe's final JSON line through the public exporter and local HTTPS Worker."""
 import json
 from browser_walk import browser_walk
+from check_events import sale, press_receipt, staff_receipt, bridge_receipt, recruit_receipt
 from pathlib import Path
 import secrets
 import sys
@@ -13,7 +14,7 @@ from test_delivery import worker
 from world_economy import project
 
 
-def check(path, filings, contracts, works, inspect=False, credit=None, circles=(), assay=None, cascade=None, squeeze=None, hire=None, group=None, bridge=None, court=None, crown=None, timeseries=None, probate=None, marine=None, week=None, labour=None, ground=None, staff=None, hunt=None, output=None, outfit=None, ballot=None, pairs=None, press=None):
+def check(path, filings, contracts, works, inspect=False, credit=None, circles=(), assay=None, cascade=None, squeeze=None, hire=None, group=None, bridge=None, court=None, crown=None, timeseries=None, probate=None, marine=None, week=None, labour=None, ground=None, staff=None, hunt=None, output=None, outfit=None, ballot=None, pairs=None, press=None, estate=None, relay=None, recruit=None):
     world = secrets.token_urlsafe(48)
     report = dict(day=2, date=0, minute=800, distance=1250, online=[1,8], saved=1, weather='Clear', totals=[1,1,1],
                   sites=[dict(name='Salt Bay', kind='Village', day=1)], events=[], items=[],
@@ -35,8 +36,9 @@ def check(path, filings, contracts, works, inspect=False, credit=None, circles=(
         session.headers["Connection"] = "close"
         session.verify = str(path/'cert.pem')
 
-        def put(items):
-            return session.put(site+'/v1/world/snapshot', json=report | dict(economy=e | dict(finance=items)),
+        def put(items, *, snapshot=None):
+            market = e if snapshot is None else snapshot
+            return session.put(site+'/v1/world/snapshot', json=report | dict(economy=market | dict(finance=items)),
                                headers={'Authorization':'Bearer '+world}).status_code
 
         rows = e['finance']
@@ -187,38 +189,27 @@ def check(path, filings, contracts, works, inspect=False, credit=None, circles=(
             print("PASS actual receiver proceeds, estate debt, buyer privacy and excessive revenue rejection",flush=True)
             if inspect:
                 show(site,"CASCADE")
+        if recruit:
+            report["day"]=6
+            recruit_receipt(town,recruit,report,project,put)
+            if inspect:
+                show(site,"RECRUIT")
+        if relay:
+            report["day"]=6
+            bridge_receipt(town,relay,report,project,put)
+            if inspect:
+                show(site,"RELAY")
+        if estate:
+            report["day"]=3
+            sale(town,estate,report,project,put)
+            if inspect:
+                show(site,"ESTATE")
         if press:
-            report["day"]=11
-            register=dict(town,filings=press)
-            e=project(dict(day=11,towns=[register,dict(register,x=32,id="hidden")]),report,{})
-            entries=e["finance"]
-            bank=entries[1]
-            assert len(entries)==2 and bank["shift"]==dict(day=11,role="EDITOR") and bank["fees"]==bank["wages"]==1
-            assert not any(k in json.dumps(e) for k in ("n-chief","hidden","secret-diggings","private-harbour","printed","origin"))
-            for bad in (dict(fees=0),dict(wages=0),dict(shift=bank["shift"]|dict(origin="secret-diggings")),
-                        dict(shift=bank["shift"]|dict(ore=48))):
-                assert put([bank|bad])==400
-            assert put(entries)==204
-            print("PASS paid press licence, editor wages and rejection of private origin or quote",flush=True)
+            press_receipt(town,press,report,project,put)
             if inspect:
                 show(site,"PRESS")
         if staff:
-            report["day"]=11
-            register=dict(town,filings=staff)
-            e=project(dict(day=11,towns=[register,dict(register,x=32,id="hidden")]),report,{})
-            entries=e["finance"]
-            assert len(entries)==3 and put(entries)==204
-            assert not any(k in json.dumps(e) for k in ("n-chief","n-staff","00000000-0000-001b-0000-0000000000bf","hidden","p-issuer","n-smith","officer"))
-            bank=entries[1]
-            assert bank["shift"]==dict(day=11,role="UNDERWRITER") and bank["wages"]==1
-            assert entries[2]["wages"]==2 and entries[2]["inputs"]==5
-            for bad in (dict(worker="n-staff"),dict(role="constructor"),dict(day=12),dict(role=[]),dict(day=False)):
-                assert "finance" not in project(dict(day=11,towns=[dict(town,filings=[staff[1]|dict(shift=bank["shift"]|bad)])]),report,{})
-                assert put([bank|dict(shift=bank["shift"]|bad)])==400
-            assert put([bank|dict(wages=0)])==400
-            assert put([entries[2]|dict(shift=bank["shift"])])==400
-            assert put(entries)==204
-            print("PASS desk payroll from real underwriting, stale identity, invented role, unpaid and future shift rejection",flush=True)
+            staff_receipt(town,staff,report,project,put)
             if inspect:
                 show(site,"STAFF")
         if ground:

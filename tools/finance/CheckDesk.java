@@ -92,6 +92,12 @@ public final class CheckDesk {
         var deed=get(buyer,5).claims().getFirst();
         sign(buyer,"manage 5 "+deed.instruction());
         assert get(buyer,5).claims().getFirst().holder();
+        // Equip the issuing desk with actual goods and a mortgageable
+        // factory stake. Release a preferred treasury lot for a convertible.
+        book.change("f2","grain",1);
+        sign(owner,"manage 2 buy c5 1 12");
+        int treasury=get(owner,2).orders().stream().filter(o->o.asset().equals("p2")).findFirst().orElseThrow().id();
+        sign(owner,"manage 2 cancel "+treasury);
         var catalogue=create(get(owner,2),"c2");
         var forms=EnumSet.noneOf(Kind.class);
         for(var form:catalogue) if(form.verb().startsWith("offer ")) {

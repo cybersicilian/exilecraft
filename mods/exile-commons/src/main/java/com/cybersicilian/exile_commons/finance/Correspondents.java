@@ -8,7 +8,7 @@ import static java.lang.Math.*;
 /** The borrowing branch alone owns the deed. A lender's register is a claim,
  * never a second balance. A closed route strands actual collections in custody. */
 public final class Correspondents {
-    record Circular(int serial,Kind kind,long amount,long interest,long end,boolean inGoodStanding) {}
+    record Circular(int serial,Kind kind,long amount,long interest,long end,boolean inGoodStanding,boolean bridge) {}
     private record Advance(int lender,int serial,Kind kind,long principal,long promised,long end,long returned,boolean impaired) {}
     public record Pair(Exchange source,Exchange destination,long principal,long recovered) {}
     private Map<String,Advance> advances=new TreeMap<>();
@@ -53,14 +53,16 @@ public final class Correspondents {
         var rows=new ArrayList<Circular>();
         for(var d:b.deals.values()) {
             if(d.live() || d.end()<=b.day || d.kind()!=Kind.BOND && d.kind()!=Kind.SOVEREIGN) continue;
+            var requesting=Refinancing.issuer(b,d);
             boolean good;
-            if(d.kind()==Kind.SOVEREIGN) good=b.projects.barredUntil<=b.day && !b.perils.unrest(b.day);
+            if(requesting!=null) good=Refinancing.current(b,requesting);
+            else if(d.kind()==Kind.SOVEREIGN) good=b.projects.barredUntil<=b.day && !b.perils.unrest(b.day);
             else {
                 var issuer=b.firms.get(Integer.parseInt(d.writer().substring(1)));
                 good=issuer!=null && !issuer.failed && issuer.missed==0 && issuer.lastRun>=0 &&
                     issuer.earnings()+b.cash(issuer.key())>=due(b,issuer.key())+d.face()+d.fee();
             }
-            rows.add(new Circular(d.id(),d.kind(),d.face(),d.fee(),d.end(),good));
+            rows.add(new Circular(d.id(),d.kind(),d.face(),d.fee(),d.end(),good,requesting!=null));
             if(rows.size()>=4) break;
         }
         return rows;
@@ -69,7 +71,7 @@ public final class Correspondents {
     private static String account(UUID source,int id) { return "r"+source+"/"+id; }
 
     /** Pure preview on two saved snapshots. The server thread replaces both
-     * references together. A second pass has no transferable coins or open deed. */
+     * references together. A second pass has no transferable beads or open deed. */
     public static Pair clear(UUID source,Exchange from,UUID destination,Exchange to,boolean open) {
         if(!open || source.equals(destination) || from==to || from.day!=to.day || from.day<0) return null;
         boolean outstanding=from.branches.advances.keySet().stream().anyMatch(k->k.startsWith(destination+"/"));
@@ -101,6 +103,11 @@ public final class Correspondents {
                 var d=b.deals.get(quote.serial);
                 if(d==null || d.live() || d.kind()!=quote.kind || d.end()!=quote.end ||
                     d.face()!=quote.amount || d.fee()!=quote.interest) continue;
+                // The lender acts on the delivered circular. The accepting
+                // counter checks that the exact offer is still open for draw.
+                if(quote.bridge && !Refinancing.willing(a,bank)) continue;
+                var requesting=Refinancing.issuer(b,d);
+                if(quote.bridge!=(requesting!=null) || requesting!=null && !Refinancing.current(b,requesting)) continue;
                 var proxy=account(source,d.id());
                 require(b.cash(proxy)==0,"Unsettled remittance");
                 a.change(bank.key(),CASH,-d.face());

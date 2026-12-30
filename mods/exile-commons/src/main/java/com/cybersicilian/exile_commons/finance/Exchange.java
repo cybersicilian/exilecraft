@@ -20,6 +20,9 @@ public final class Exchange {
         int id, scale = 1, missed;
         Trade kind;
         Associations.Charter association;
+        Refinancing.Bill bill;
+        Recruitment.Terms vacant;
+        Recruitment.Receipt recruitment;
         String director, clerk;
         long probate, proceeds, income, wages, inputs, fees, commissions, postage, paid, reserve = 2, lastLoss = -1, lastRun = -1;
         // Null on older registers and until the first measured vacancy.
@@ -27,6 +30,7 @@ public final class Exchange {
         Underwriting.Evidence evidence;
         Improvements.Order work;
         RoomHire.Mandate hire;
+        EstateMarket.Receipt transfer;
         DeskStaff.Instruction staff;
         DeskStaff.Shift shift;
         boolean failed, retain;
@@ -83,6 +87,7 @@ public final class Exchange {
     public Projects projects=new Projects();
     public MarketGround ground=new MarketGround();
     public Dispatches dispatches=new Dispatches();
+    public final Recruitment recruitment=new Recruitment();
     public Exchange() {
         Firm h = new Firm();
         h.kind = Trade.HOARD;
@@ -124,6 +129,7 @@ public final class Exchange {
         x.projects.restore();
         x.ground.restore();
         x.branches.restore();
+        x.recruitment.restore();
         x.remittances.restore();
         x.estates.restore();
         x.trustees.restore();
@@ -186,6 +192,7 @@ public final class Exchange {
         ground.audit(this);
         projects.audit(this);
         branches.audit(this);
+        recruitment.audit(this);
         remittances.audit(this);
         dispatches.paper.audit(this);
         intelligence.audit(this);
@@ -206,6 +213,8 @@ public final class Exchange {
             f.ballot.reconcile(this,f);
             Improvements.audit(this,f);
             DeskStaff.audit(this,f);
+            EstateMarket.audit(this,f);
+            Refinancing.audit(this,f);
             require(f.association==null || f.association.kind==f.kind,"Invalid charter affiliation");
             require(f.proceeds>=0 && f.proceeds<=f.income && (f.proceeds==0 || f.failed),"Invalid receiver proceeds");
             require(f.probate>=0 && f.probate<=f.income-f.commissions-f.postage,"Invalid probate fees");
@@ -583,7 +592,7 @@ public final class Exchange {
                 actor=f.key();
                 a=Arrays.copyOfRange(a,2,a.length);
                 op=a[0];
-                require(Set.of("elect","buy","sell","offer","forward","invite","take","exercise","cancel","close","assign","margin","return","cover","short","list","unlist","purchase","sponsor","counter","agree","retract","decline","refuse","repay","instalment","redeem","claim","evening","unhire","staff","unstaff","branch","recall","dispatch","receiver","buyground","listground","unlistground").contains(op),"Outside the charter");
+                require(Set.of("elect","buy","sell","offer","forward","invite","take","exercise","cancel","close","assign","margin","return","cover","short","list","unlist","purchase","sponsor","counter","agree","retract","decline","refuse","repay","instalment","redeem","claim","evening","unhire","staff","unstaff","recruit","bridge","branch","recall","dispatch","receiver","buyground","listground","unlistground").contains(op),"Outside the charter");
             }
             if(!Set.of("found","buy","sell","offer","forward","invite","exercise","margin","list","assign","merge","elect","counter","instalment","receiver","staff").contains(op))
                 require(a.length==2,"Unexpected terms. Read /finance help");
@@ -610,6 +619,14 @@ public final class Exchange {
                     require(a.length==4 || a.length==5,"buy/sell cN quantity price [desk]");
                     int venue=a.length==4 || a[4].equals("best")?0:(int)number(a[4]);
                     order(actor,a[1],op.equals("buy"),number(a[2]),number(a[3]),venue);
+                }
+                case "recruit" -> {
+                    require(!actor.equals(who) && a[1].equals("now"),"Select the hiring employer first");
+                    Recruitment.advertise(this,firm(Integer.parseInt(actor.substring(1))));
+                }
+                case "bridge" -> {
+                    require(!actor.equals(who) && a[1].equals("now"),"Select the borrowing bank first");
+                    Refinancing.issue(this,firm(Integer.parseInt(actor.substring(1))));
                 }
                 case "branch","recall" -> {
                     require(!actor.equals(who),"Select the lending bank first");

@@ -284,7 +284,9 @@ public final class DailyTick {
             if (other != null && from.settlement.features.contains("train_station")
                     && data.town(other).map(t -> t.settlement.features.contains("train_station")).orElse(false)) rail.add(other);
         }
-        Migration.destination(place(from), places, rail).flatMap(p -> data.town(p.id()))
+        Migration.destination(place(from), places, rail, Migration.ties, p -> CountingHouse.local()
+                ? from.finance.recruitment.preference(id, p.id(), level.getDayTime() / 24_000L) : 0)
+                .flatMap(p -> data.town(p.id()))
                 .ifPresent(to -> {
                     from.settlement.person(id).ifPresent(p -> {
                         TownTongues.ensurePerson(level, from, p);

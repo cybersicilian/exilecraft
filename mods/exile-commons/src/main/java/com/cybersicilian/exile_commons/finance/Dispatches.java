@@ -6,7 +6,7 @@ import static com.cybersicilian.exile_commons.finance.Exchange.*;
 /** A branch can forward an observation already made, never a query of tomorrow's market.
  * Delivery persists with the book. No remote IDs, prices or rumours enter the website. */
 public final class Dispatches {
-    record Letter(String origin,long observed,long arrives,long ore,boolean loss,boolean rumour,boolean spirit,Map<String,Long> offers,List<Correspondents.Circular> credit) {}
+    record Letter(String origin,long observed,long arrives,long ore,boolean loss,boolean rumour,boolean spirit,Map<String,Long> offers,List<Correspondents.Circular> credit,Recruitment.Notice job) {}
     private final List<Letter> letters=new ArrayList<>();
     final Newspaper paper=new Newspaper();
     private int audits;
@@ -27,9 +27,9 @@ public final class Dispatches {
         long travel=shipment?1:Math.max(1,(distance+speed-1L)/speed);
         if(!destination.isEmpty()) paper.receive(destination,from.dispatches.paper,from.day,travel);
         var credit=Correspondents.observe(from);
-        letters.add(new Letter(source,from.day,from.day+travel,price,loss,false,false,offers,credit));
+        letters.add(new Letter(source,from.day,from.day+travel,price,loss,false,false,offers,credit,Recruitment.observe(from)));
         if(from.cash(HOARD)>from.firms.get(1).reserve)
-            letters.add(new Letter(source,from.day,from.day+1,price,loss,false,true,offers,credit));
+            letters.add(new Letter(source,from.day,from.day+1,price,loss,false,true,offers,credit,null));
         while(letters.size()>256) letters.removeFirst();
     }
     record Copy(Letter secret,long publicDay) {}
@@ -48,7 +48,7 @@ public final class Dispatches {
         require(!b.quotes.isEmpty()&&b.quotes.containsKey("ore")&&letters.size()<250,"No local ore board");
         require(letters.stream().noneMatch(l->l.rumour&&l.origin.equals(author)),"One outstanding circular per author");
         b.pay(author,HOARD,2); b.firms.get(1).income+=2;
-        letters.add(new Letter(author,b.day,b.day+1,claim,claim!=b.quotes.get("ore"),true,false,null,null));
+        letters.add(new Letter(author,b.day,b.day+1,claim,claim!=b.quotes.get("ore"),true,false,null,null,null));
     }
     void dawn(Exchange b) {
         paper.expire(b.day);
@@ -95,7 +95,19 @@ public final class Dispatches {
         if(credulous) for(var l:letters) if(l.rumour && l.arrives==day) { sum+=l.ore; count++; }
         return sum/count;
     }
+    List<Recruitment.Letter> jobs(long day) {
+        var result=new ArrayList<Recruitment.Letter>();
+        var seen=new HashSet<String>();
+        for(var l:letters.reversed()) {
+            if(l.rumour || l.spirit || l.arrives>day || !seen.add(l.origin)) continue;
+            if(l.job!=null && l.job.posted()<=l.observed && day-l.job.posted()<=7)
+                result.add(new Recruitment.Letter(l.origin,l.job,day));
+        }
+        return result;
+    }
     void read(long day,List<String> out) {
+        jobs(day).stream().limit(3).forEach(l->out.add("Hiring letter · "+l.terms().trade()+
+            " · +"+l.terms().bonus()+" per lot if hired · posted day "+l.terms().posted()+". The job may already be filled."));
         for(var l:letters.reversed()) if(l.rumour && l.arrives==day) {
             out.add("Unverified circular · ore "+l.ore);
             break;

@@ -35,6 +35,18 @@ class MarketTest(unittest.TestCase):
             self.town["filings"]=[f|dict(charter=bad)]
             self.assertNotIn("finance",project(self.raw,self.report,{}))
 
+    def test_receiver_sale(self):
+        q=dict(issued=2,bid=0,ask=0,depth=0,tape=[])
+        sale=dict(kind="CONVERTIBLE",price=6,principal=8,promised=10,day=4)
+        f=dict(id=2,kind="BANK",cash=0,reserve=2,income=0,wages=0,inputs=0,fees=6,debt=10,
+               dividends=0,newsDay=3,news="LIQUIDATED",failed=True,common=q,preferred=q,terms=[],transfer=sale)
+        self.town["filings"]=[f]
+        self.assertEqual(project(self.raw,self.report,{})["finance"][0]["transfer"],sale)
+        for change in (dict(price=5),dict(price=False),dict(depositor="hidden"),dict(principal=5),
+                       dict(day=13),dict(promised=8),dict(kind=[]),dict(kind="SAVINGS")):
+            self.town["filings"]=[f | dict(transfer=sale|change)]
+            self.assertNotIn("finance",project(self.raw,self.report,{}))
+
     def test_press_privacy(self):
         q=dict(issued=2,bid=0,ask=0,depth=0,tape=[])
         shift=dict(role="EDITOR",day=11)

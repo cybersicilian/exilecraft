@@ -1,4 +1,4 @@
-import {period, claimsTable, validLoss, validGround, groundReport, validShift, deskWork, validIndemnity, validTrial, trialResult} from "./finance_reports.mjs";
+import {period, claimsTable, validLoss, validGround, groundReport, validShift, validTransfer, validRecruitment, validBridge, bridgeSchedule, deskWork, validIndemnity, validTrial, trialResult} from "./finance_reports.mjs";
 // The public tape contains no principal, order ID, town key or user-written text.
 import {validSeries, validWeek, weekly, sessions, optionFields, optionChains, filterChains} from "./finance_history.mjs";
 export {financeStyle} from "./finance_style.mjs";
@@ -49,7 +49,7 @@ export function validFinance(e,{list,row,integer}){
     integer(q.depth,0,max)&&amount(q.bid)&&amount(q.ask)&&list(q.tape,7,p=>Array.isArray(p)&&p.length===4&&
       integer(p[0],0,e.day)&&integer(p[1],1,1e12)&&integer(p[2],1,max)&&integer(p[3],0,1))&&validSeries(q,max,e.day,integer);
   return list(e.finance,96,f=>{
-    if(!row(f,["market","id","kind","news","newsDay","failed","common","preferred","terms",...(f&&Object.hasOwn(f,"project")?["project"]:[]),...(f&&Object.hasOwn(f,"desk")?["desk"]:[]),...(f&&Object.hasOwn(f,"basket")?["basket"]:[]),...(f&&Object.hasOwn(f,"incidents")?["incidents"]:[]),...["corporate","counter","voyage","steward","events","plant","charter","proceeds","parent","advance","probate","ground","shift","meeting"].filter(k=>f&&Object.hasOwn(f,k)),...figures])||
+    if(!row(f,["market","id","kind","news","newsDay","failed","common","preferred","terms",...(f&&Object.hasOwn(f,"project")?["project"]:[]),...(f&&Object.hasOwn(f,"desk")?["desk"]:[]),...(f&&Object.hasOwn(f,"basket")?["basket"]:[]),...(f&&Object.hasOwn(f,"incidents")?["incidents"]:[]),...["corporate","counter","voyage","steward","events","plant","charter","proceeds","parent","advance","probate","ground","shift","meeting","transfer","bridge","recruitment"].filter(k=>f&&Object.hasOwn(f,k)),...figures])||
        !integer(f.market,0,e.markets.length-1)||!integer(f.id,1,999999999))return false;
     const key=f.market+"-"+f.id;
     if(keys.has(key))return false;
@@ -59,6 +59,8 @@ export function validFinance(e,{list,row,integer}){
       if(f.failed||!Array.isArray(m)||m.length!==2||!integer(m[0],0,10)||!integer(m[1],0,1)||
          !m.some(Boolean)||m[0]>f.common?.issued)return false;
     }
+    if(Object.hasOwn(f,"recruitment")&&!validRecruitment(f,e.day,integer,row))return false;
+    if(Object.hasOwn(f,"transfer")&&!validTransfer(f,e.day,integer,row))return false;
     if(Object.hasOwn(f,"shift")&&!validShift(f,e.day,integer,row))return false;
     if(Object.hasOwn(f,"ground")&&!validGround(f,e.day,integer,row))return false;
     if(Object.hasOwn(f,"advance")){
@@ -68,6 +70,7 @@ export function validFinance(e,{list,row,integer}){
          !integer(a.collected,0,a.promised-1)||!integer(a.due,1,e.day+14)||
          typeof a.impaired!=="boolean"||!a.impaired&&a.collected!==0)return false;
     }
+    if(Object.hasOwn(f,"bridge")&&!validBridge(f,integer))return false;
     if(Object.hasOwn(f,"parent")&&(f.failed||["HOARD","CORPORATION"].includes(f.kind)||!integer(f.parent,2,999999999)||
        !e.finance.some(p=>p?.market===f.market&&p.id===f.parent&&p.kind==="CORPORATION"&&!p.failed)))return false;
     if(Object.hasOwn(f,"desk")&&(!["HOARD","BANK","COOP","BROKER","EXCHANGE"].includes(f.kind)||
@@ -554,7 +557,7 @@ function filing(f,day,market,rank,filings){
    ${f.charter==="CROWN"?`<p><b>Founding Subscription</b> · Town treasury · 2 common at 10 each + 1 filing fee<br>
      Commercial loans · “His Majesty guarantees the seal. The seal guarantees nothing.”</p>`:
      f.charter?`<p>${f.charter==="ORDER"?"Treasury loans · The poor inherit the earth. The Order retains the mineral rights.":f.charter==="GUILD"?"Private loans · A skilled hand is worth two endorsements.":"Private and treasury loans · Death is a change of management."}</p>`:""}
-   ${exposure(f.advance,day)}
+   ${exposure(f.advance,day)}${bridgeSchedule(f,schedule)}
    ${f.probate?`<p class="probate"><b>Estate Fees</b> · ${fmt(f.probate)} earned at one bead per succession.<br>
      “We waive the requirement that the client attend.”</p>`:""}
    ${activity(f)}

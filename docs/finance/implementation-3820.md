@@ -413,13 +413,34 @@ An Outpost Deed pays for chunk upkeep. Ownership.deed follows room occupancy. Ne
 - Run SavedSourceCheck on the Commons probe classpath. It round-trips synthetic simulation NBT through SimData without a real save, login or endpoint. AuthorityCheck covers a second world in the same session and switching an adapter off after attachment. A read-only register cannot issue a signature.
 - This does not authorize migration of a hosted economy. Keep the paired restart, authority and interrupted-checkpoint trials with [#3838](https://github.com/cybersicilian/exilecraft/issues/3838).
 
+### Contracts, Portfolio and Trading Controls
+
+Run `python3 -B tools/finance/check_screen.py` on Java 21 with the same local Gson as `check_rules.py`. It runs the production trading screens and settlement rules with inert widgets, an estimated font and a captured transport. Paired play must still check board and broker gestures, controller mapping, font metrics, network timeout and receipt replay.
+
+| Entry | Acceptance Evidence |
+| --- | --- |
+| Stocks and Options | Edit lot and limit, withhold Review when empty, buy, sell, cancel, inspect the register, distribute earnings, write a covered call, read payoff, take and exercise. CheckCatalogue separates stale prices and own orders from external bids. |
+| Debt | Offer, take, pay an instalment and retire both loan and mortgage. Convert debt, withdraw a deposit, list, unlist, buy and assign corporate and sovereign paper. Only the town originates sovereign debt. |
+| Trade | Fund a letter, pay a charter, counter a private forward against locked stock, agree and deliver. Top up futures margin and deliver. Settle a swap. CheckCatalogue separates a required cure from a voluntary deposit. |
+| Shares and Cover | Borrow and sell into a bid and buy to cover, or return after a margin payment. Write both option types, take and expire. File a venture loss. Offer a writ, accept through the venture and expire without proof. The town alone buys stores and cargo cover. |
+| Custody | No trade before final confirmation. Explore every group, orders, news, receipts, exposure and returns. Hosted windows have no financial actions. |
+
+The screen probe checked 515, 512 and 511 layouts at 320 × 240, 390 × 252 and 640 × 360. These counts measure visited states including revisits.
+
+### Bank Liquidity and Recruitment
+
+- CheckEstateMarket uses senior claims, one discounted security and a solvent buyer or a refusal. Six beads go to the depositor. The buyer can receive ten or lose six. Only one lender owns the obligation. The Gazette reports executed terms without identifying buyers or households.
+- CheckRefinancing follows three towns. A branch advance pays for a factory shift. A bridge sold to a different bank after courier delivery covers a seven-bead deposit gap. With the ingot sold the manufacturer pays thirteen, the borrowing bank repays eight and both depositors receive forty-one. Holding the ingot causes two bank failures. A later receiver sale recovers arrears in order. Also test cooperative refusal, thin spread, director mandate, changed balance, default and replay.
+- CheckRecruitment and RecruitmentJourney use a paid vacancy after a missed shift. Only direct ordinary mail can change migration ranking among eligible towns. A duplicate roll, inadequate reserve, household obligation, existing job, missing material, closed route or lack of housing prevents a premium. An actual move through EconomySync consumes a bedroom. Work takes one ore, adds an ingot and raises the purse from six to ten.
+- Compare RECRUIT, RELAY and ESTATE through `check_worker.py` and `inspect.mjs`. Each report must first be accepted on its matching market day. Household identities, settlement IDs, creditor addresses and road endpoints stay private. Only published bond terms can appear on a bridge schedule.
+
 ### Follow-Ups
 
 Keep [#3820](https://github.com/cybersicilian/exilecraft/issues/3820) open. These are implementation and verification gates for the original brief.
 
 - Exercise the paired release under [#3798](https://github.com/cybersicilian/exilecraft/issues/3798) when authorised. Prove NPC and player funding with a fresh and a migrated save, interrupted Annal round, replayed signature, character retirement, market-board and Ledger gestures, real daily export, hidden town and restart. Compare census, inventories and positions before and after. Preserve the release owner's queue.
 - Bring hosted custody to parity only with authoritative acknowledged transfers. Test denied access, lost reply, rewind and catch-up. Verify bounded catch-up across actual Annal checkpoints, server save interruption and reconnect, including absences beyond the Commons daily cap.
-- Extend private charter operations beyond funded plant, shop counters, ore, Great Hunt and restless dead writs and rented evening workshops to additional quest families and further realm mandates beyond the seat district. Keep resident mutuals separate from existing house authority. Extend recruitment to observed migration and outside hiring where household obligations permit. Expand correspondent products.
-- Verify one-use desk access in paired play. Verify registered commercial leaseholds on painted districts. Add additional liquidation markets beyond funded equities, requested staples and local inventory sales. Check longer cascades beyond two linked towns and cross-market squeezes beyond the verified two-broker case.
+- Extend private charter operations beyond funded plant, shop counters, ore, Great Hunt and restless dead writs and rented evening workshops to additional quest families and further realm mandates beyond the seat district. Keep resident mutuals separate from existing house authority. Verify work after unloaded migration and expand correspondent products beyond bilateral credit and short bridges.
+- Verify one-use desk access in paired play. Verify registered commercial leaseholds on painted districts. Add additional liquidation markets beyond funded equities, requested staples, performing debt and local inventory sales. Check longer cascades beyond three linked towns and cross-market squeezes beyond the verified two-broker case.
 - Broaden observations beyond commodity couriers, shortages and local closures to further realm events, migration, further outbreaks beyond public plague reports, hosted and unloaded physical district observations, discoveries beyond new mine grants, technical change beyond mills, vessel-specific records beyond daily convoy wrecks and remote shipping, further espionage and prosecutions beyond sealed dispatch audits. Use actual event provenance for each. Exercise the new hearing and insurance rider with real delve witnesses. Extend coverage where other quest families supply trustworthy evidence. Verify construction, relief, political and trade feedback.
 - Check controller and keyboard access through large paginated registers in paired play. Preserve discovery boundaries for additional filings.

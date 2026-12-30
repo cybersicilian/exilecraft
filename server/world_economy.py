@@ -376,6 +376,38 @@ def filings(town, day, goods):
         return (count(scale,10) and scale>0 and count(held,1000005) and count(end,day+7)
                 and ((held==0 and end==0) or (held>=6 and end>day and scale<10 and not f['failed'])))
 
+    def transfer(f):
+        if 'transfer' not in f:
+            return True
+        r=f['transfer']
+        return (f['failed'] and f['id']!=1 and isinstance(r,dict)
+                and set(r)=={'day','kind','principal','price','promised'}
+                and count(r['day'],day) and r['kind'] in ('BOND','SOVEREIGN','CONVERTIBLE')
+                and price(r['principal']) and price(r['price']) and price(r['promised'])
+                and r['price']==(r['principal']*3+3)//4 and r['price']<=10**6
+                and 0<r['promised']-r['principal']<=10**6)
+
+    def recruitment(f):
+        if 'recruitment' not in f:
+            return True
+        r=f['recruitment']
+        return (f['kind'] in ('SHOP','WORKSHOP','TRADER','FACTORY','VENTURE') and f['fees']>0
+                and isinstance(r,dict) and set(r)=={'posted','bonus','hired','wages'}
+                and count(r['posted'],day) and count(r['bonus'],2) and r['bonus']>0
+                and count(r['hired'],day) and count(r['wages'],f['wages'])
+                and (r['wages']==r['hired']==0 or r['wages']>r['bonus'] and r['posted']<r['hired']<=r['posted']+7))
+
+    def bridge(f):
+        if 'bridge' not in f:
+            return True
+        link=f['bridge']
+        a=f.get('advance')
+        return (a and not f['failed'] and isinstance(link,list) and len(link)==2
+                and count(link[0],10) and 2<=link[0]<a['promised'] and count(link[1],1)
+                and a['promised']-a['principal']>1
+                and any(term[:7]==['BOND','beads',1,link[0],1,a['due']+2,bool(link[1])]
+                        for term in f['terms']))
+
     def advance(f):
         if 'advance' not in f:
             return True
@@ -425,7 +457,7 @@ def filings(town, day, goods):
     seen = set()
     accepted=[]
     for f in rows[:64]:
-        if not isinstance(f, dict) or set(f) - {'basket','desk','project','incidents','corporate','counter','voyage','events','steward','plant','charter','proceeds','parent','advance','probate','ground','shift','meeting'} != set(FIGURES) | {
+        if not isinstance(f, dict) or set(f) - {'basket','desk','project','incidents','corporate','counter','voyage','events','steward','plant','charter','proceeds','parent','advance','probate','ground','shift','meeting','transfer','bridge','recruitment'} != set(FIGURES) | {
                 'id', 'kind', 'news', 'newsDay', 'failed', 'common', 'preferred', 'terms'}:
             continue
         if (price(f['id']) and f['id'] <= 999999999 and f['id'] not in seen
@@ -439,9 +471,9 @@ def filings(town, day, goods):
                      or (f['kind']=='COOP' and f['charter'] in ('GUILD','ORDER')))
                 and (f["news"] != "EVENING" or (f["kind"] in ("FACTORY","WORKSHOP") and not f["failed"]
                      and f["wages"] >= 2 and f["fees"] >= 2 and f["inputs"] >= 1 and f["income"] >= 4))
-                and shift(f) and ground(f) and plant(f) and incidents(f) and project_notice(f) and advance(f) and desk(f) and probate(f) and basket(f) and quote(f['common'], 10) and quote(f['preferred'], 4) and week(f)
+                and recruitment(f) and transfer(f) and shift(f) and ground(f) and plant(f) and incidents(f) and project_notice(f) and advance(f) and desk(f) and probate(f) and basket(f) and quote(f['common'], 10) and quote(f['preferred'], 4) and week(f)
                 and ownership(f) and concession(f) and voyage(f) and activity(f)
-                and isinstance(f['terms'], list) and len(f['terms']) <= 12 and all(map(term, f['terms']))):
+                and isinstance(f['terms'], list) and len(f['terms']) <= 12 and all(map(term, f['terms'])) and bridge(f)):
             seen.add(f['id'])
             accepted.append(f)
     # A single market can have one lease and at most one outstanding lien.

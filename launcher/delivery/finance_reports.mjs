@@ -110,7 +110,44 @@ export function validShift(f,day,integer,row){
     shifts[s.role][0].includes(f.kind)&&(!f.charter||s.role==="BANKER")&&f.wages>0&&
     (s.role!=="EDITOR"||f.fees>0);
 }
+export function validTransfer(f,day,integer,row){
+  const r=f.transfer;
+  return f.failed&&f.id!==1&&row(r,["day","kind","principal","price","promised"])&&
+    ["BOND","SOVEREIGN","CONVERTIBLE"].includes(r.kind)&&integer(r.day,0,day)&&
+    integer(r.principal,1,1e12)&&integer(r.price,1,1e6)&&r.price===Math.ceil(r.principal*3/4)&&
+    integer(r.promised,r.principal+1,r.principal+1e6);
+}
+export function validRecruitment(f,day,integer,row){
+  const r=f.recruitment;
+  return ["SHOP","WORKSHOP","TRADER","FACTORY","VENTURE"].includes(f.kind)&&f.fees>0&&
+    row(r,["posted","bonus","hired","wages"])&&integer(r.posted,0,day)&&integer(r.bonus,1,2)&&
+    integer(r.hired,0,day)&&integer(r.wages,0,f.wages)&&
+    (r.wages===0&&r.hired===0||r.wages>r.bonus&&r.posted<r.hired&&r.hired<=r.posted+7);
+}
 export function deskWork(f,headline,fmt){
+  const last=receiverReport(f,headline,fmt),r=f.recruitment;
+  if(!r)return last;
+  const day=r.wages?r.hired:r.posted;
+  const label=r.wages?"Outside Hire":"Hiring Notice";
+  const result=r.wages?fmt(r.wages)+" paid for the shift, including the premium.":"No outside hire recorded.";
+  const detail='<p class="recruitment"><b>'+label+'</b> · Day '+fmt(day)+'<br>'+
+    'Posted day '+fmt(r.posted)+' for one bead · +'+fmt(r.bonus)+' per lot. '+result+
+    '<br>“The letter travelled first class. The applicant walked.”</p>';
+  if(day<last.day)return {...last,detail:last.detail+detail};
+  return {headline:label,day,detail:detail+'<small>'+last.headline+' · Day '+fmt(last.day)+'</small>'+last.detail};
+}
+function receiverReport(f,headline,fmt){
+  const last=staffReport(f,headline,fmt),r=f.transfer;
+  if(!r)return last;
+  const label={BOND:"Corporate Bond",SOVEREIGN:"Treasury Bond",CONVERTIBLE:"Convertible Bond"}[r.kind];
+  const detail=`<p class="receiverTransfer"><b>Receiver Sale</b> · Day ${fmt(r.day)} · ${label}<br>
+    ${fmt(r.price)} beads paid for ${fmt(r.principal)} principal. The buyer can collect ${fmt(r.promised)} if the issuer pays.
+    Outstanding estate claims · ${fmt(f.debt)}. Depositors rank ahead of bonds.<br>
+    “We sold the promise. Fulfilment was never in stock.”</p>`;
+  if(r.day<last.day)return {...last,detail:last.detail+detail};
+  return {headline:"Receiver Sale",day:r.day,detail:detail+`<small>${last.headline} · Day ${fmt(last.day)}</small>`+last.detail};
+}
+function staffReport(f,headline,fmt){
   const s=f.shift;
   if(!s)return {headline,day:f.newsDay,detail:""};
   const [,role,title,description]=shifts[s.role];
@@ -144,4 +181,23 @@ export function trialResult(a,fmt){
   if(!a.trial)return "";
   const result=a.trial.ore?"2 extra ore · 1 to the town, 1 to the crew.":"No ore. “The bond survives the pick.”";
   return `<small>Day ${fmt(a.trial.day)} · 1 tool used<br>${result}</small>`;
+}
+
+// A bridge is one of the published bonds. Never count a second obligation
+// or infer a connection from coinciding maturity dates across markets.
+export function validBridge(f,integer){
+  const a=f.advance,b=f.bridge;
+  return !!a&&!f.failed&&Array.isArray(b)&&b.length===2&&integer(b[0],2,10)&&
+    b[0]<a.promised&&integer(b[1],0,1)&&a.promised-a.principal>1&&Array.isArray(f.terms)&&
+    f.terms.some(t=>Array.isArray(t)&&t[0]==="BOND"&&t[1]==="beads"&&t[2]===1&&
+      t[3]===b[0]&&t[4]===1&&t[5]===a.due+2&&t[6]===Boolean(b[1]));
+}
+
+export function bridgeSchedule(f,schedule){
+  if(!f.bridge)return "";
+  const [face,live]=f.bridge,a=f.advance;
+  const rows=[["⇢ Expected",a.due,a.promised-a.collected],[live?"⇠ Due":"⇠ If funded",a.due+2,face+1]];
+  return '<div class="bridge"><p><b>Bridge Bond · '+(live?"Signed":"Offered")+'</b> · '+face+
+    ' principal to meet withdrawals. Deposits rank first.</p>'+schedule("Branch Cash Flow",["Day","Beads"],rows)+
+    '<small>Unsecured. A missed collection can break both promises. “The road is closed. Interest travels on foot.”</small></div>';
 }

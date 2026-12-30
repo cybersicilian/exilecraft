@@ -33,7 +33,7 @@ public final class TicketInput {
         return n<=field.max()?n:0;
     }
     public String prompt() {
-        return field.label()+" · "+field.value(original)+" → "+display()+
+        return field.label()+" · "+field.caption(original)+" → "+display()+
             ((overflow || !digits.isEmpty() && value()==0)?" · Out of range":"");
     }
     public String choice(Statement s,int index) {

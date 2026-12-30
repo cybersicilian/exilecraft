@@ -1,3 +1,4 @@
+import {eventWalk} from "./inspect_events.mjs";
 // Optional. Run from check_worker.py with a local Playwright installation and Chrome.
 const {chromium}=await import(process.env.FINANCE_PLAYWRIGHT||"playwright");
 import assert from 'node:assert/strict';
@@ -14,21 +15,8 @@ async function walk(browser,site,flags){
     p.setDefaultNavigationTimeout(180000);
     await p.goto(site+'/economy',{waitUntil:"domcontentloaded"});
     await p.locator('#capital').click();
-    if(flags.STAFF||flags.PRESS){
-      const press=flags.PRESS;
-      const role=press?"Editor":"Underwriter";
-      await p.locator("[name=book]").selectOption("News");
-      await p.locator("[name=q]").fill(role);
-      const filed=p.locator("#filings details:visible");
-      assert.equal(await filed.count(),1);
-      assert.equal(await filed.getAttribute("data-day"),"11");
-      if(!await filed.evaluate(d=>d.open))await filed.locator("summary").click();
-      const terms=await filed.locator(".deskWork").innerText();
-      assert(terms.includes(role)&&terms.includes("Day 11")&&terms.includes(press?"one bead plus wages":"new shares"));
-      if(press)assert(!(await p.locator("body").innerText()).includes("secret-diggings"));
-      assert(!(await p.locator("body").innerText()).includes("n-staff"));
-      assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
-      if(out)await p.screenshot({path:out+(press?"/editor-":"/underwriter-")+width+".png",fullPage:true});
+    if(flags.STAFF||flags.PRESS||flags.ESTATE||flags.RELAY||flags.RECRUIT){
+      await eventWalk(p,flags,out,width);
       assert.deepEqual(errors,[]);
       await p.close();
       continue;

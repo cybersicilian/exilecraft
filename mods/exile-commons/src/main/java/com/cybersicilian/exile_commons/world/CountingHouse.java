@@ -327,9 +327,6 @@ final class CountingHouse {
         List<SettlementData.Town> towns=new ArrayList<>();
         data.towns().forEach(towns::add);
         towns.sort(Comparator.comparing(t->t.settlement.id));
-        Set<UUID> seen=new HashSet<>();
-        for(var town:towns) for(var p:town.settlement.people)
-            if(!seen.add(p.id)) post.ambiguous(p.id);
         for(var from:towns) {
             var s=from.settlement;
             if(from.finance.day!=day || Settlement.SHUT.test(s)) continue;
@@ -372,6 +369,15 @@ final class CountingHouse {
             ExileCommons.LOG.warn("Household post refused on day {}: {}",day,ex.getMessage());
         }
     }
+    /** Freeze ambiguous home addresses before either town employs the
+     * worker. A partially copied move may not earn two shifts or route mail. */
+    static Set<UUID> duplicateResidents(Iterable<SettlementData.Town> towns) {
+        Set<UUID> seen=new HashSet<>(),duplicate=new HashSet<>();
+        for(var town:towns) for(var p:town.settlement.people)
+            if(!seen.add(p.id)) duplicate.add(p.id);
+        return duplicate;
+    }
+
     static boolean dawn(MinecraftServer server,SettlementData data,long day) {
         return dawn(server,data,day,Map.of(),List.of());
     }
@@ -385,6 +391,8 @@ final class CountingHouse {
         for(var town:data.towns()) if(town.finance.day<day) { pendingDay=true; break; }
         if(!pendingDay) return changed;
         var post=new PostalNetwork();
+        var duplicates=duplicateResidents(data.towns());
+        duplicates.forEach(post::ambiguous);
         Map<UUID,List<TownTrade.Shipment>> arrivals=new HashMap<>();
         for(var load:freight) arrivals.computeIfAbsent(load.to(),id->new ArrayList<>()).add(load);
         // Freeze all origins at the previous close so iteration order cannot create instant news.
@@ -437,7 +445,7 @@ final class CountingHouse {
                         m.needed.put(g.id(),Math.max(0L,(long)(s.keep(g)-s.market.stock(g.id()))));
                 }
                 m.stock.putAll(before);
-                for(var q:s.people) if(!q.isChild(s.day)) {
+                for(var q:s.people) if(!q.isChild(s.day) && !duplicates.contains(q.id)) {
                     if(Workforce.committed(s,q) || q.employed() || com.cybersicilian.exile_commons.economy.TownWants.wage(s,q)>0 || q.isSpecialist() || s.workedToday(q.id) ||
                             com.cybersicilian.exile_commons.town.Absences.away(s,q) ||
                             q.profession!=null && (Settlement.SIMULATED.test(s) || Settlement.REAL_WORK.test(s,q.profession)))
@@ -455,7 +463,11 @@ final class CountingHouse {
                         q.needs.food>=60 && q.housed,Objects.toString(q.profession,""),regard));
                 }
                 DailyTick.level(server,t.dimension).ifPresent(level->
-                    TownShops.keepers(level,t).forEach((keeper,kind)->m.counters.put(kind.id(),"n"+keeper)));
+                    TownShops.keepers(level,t).forEach((keeper,kind)->{
+                        if(!duplicates.contains(keeper)) m.counters.put(kind.id(),"n"+keeper);
+                    }));
+                var present=new HashSet<String>();
+                for(var p:m.people) present.add(p.id());
                 int roads=0;
                 for(var link:TownLinks.linksOf(data,s.id)) {
                     if(!link.inRange()) continue;
@@ -463,6 +475,8 @@ final class CountingHouse {
                     var other=data.town(origin).orElse(null);
                     if(other==null || !open(other.settlement,s)) continue;
                     roads++;
+                    if(!Settlement.SHUT.test(other.settlement) && open(s,other.settlement))
+                        prior.get(origin).recruitment.arrivals(m,s.id,present,day);
                     // A retry without its own receipt cannot borrow a fast
                     // passage from the previous day's cached cargo.
                     boolean shipment=arrivals.getOrDefault(s.id,List.of()).stream().anyMatch(load->load.from().equals(origin) &&
@@ -478,7 +492,7 @@ final class CountingHouse {
                 before.replaceAll((g,n)->m.stock.get(g)-n);
                 FinanceStock.apply(t.shelves,s.market,before);
                 post.register(s.id,m);
-                for(var q:s.people) q.purse=m.purses.getOrDefault("n"+q.id,q.purse);
+                for(var q:s.people) if(!duplicates.contains(q.id)) q.purse=m.purses.getOrDefault("n"+q.id,q.purse);
                 bequests.run();
                 t.finance=b;
                 changed=true;

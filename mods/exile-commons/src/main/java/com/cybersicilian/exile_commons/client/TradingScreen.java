@@ -19,6 +19,7 @@ public final class TradingScreen extends TradingPanel {
     private TicketInput input;
     private int entryIndex,entrySlot,entryPage,mainPage;
     private final OptionPanel options=new OptionPanel();
+    private final ContractPanel contracts=new ContractPanel();
     private String message="",receipt="";
     private Sheet ticketFrom,detailsFrom=Sheet.MAIN;
     private final String token;
@@ -125,7 +126,21 @@ public final class TradingScreen extends TradingPanel {
             payoff=selected.payoff();
         send(v);
     }
+    private void follow(ContractMenu.Requirement need,String title) {
+        message=title+" · "+need.reason();
+        switch(need.link()) {
+            case INFO -> { returnTo=sheet; sheet=Sheet.NOTE; reviewPage=0; rebuildWidgets(); return; }
+            case ACCOUNTS -> { show(Sheet.ACCOUNTS); return; }
+            case SHARES -> { tab=Tab.Stocks; category=0; }
+            case GOODS -> { tab=Tab.Contracts; category=2; }
+            case GROUND -> { tab=Tab.Contracts; category=5; }
+            case ORDERS -> { tab=Tab.Portfolio; category=1; }
+        }
+        show(Sheet.MAIN);
+    }
     private void ticket(Form f) {
+        var need=ContractMenu.need(f);
+        if(need!=null) { follow(need,f.label()); return; }
         if(sheet!=Sheet.DETAILS) selected=null;
         ticketFrom=sheet;
         if(sheet==Sheet.MAIN) mainPage=page;
@@ -143,6 +158,11 @@ public final class TradingScreen extends TradingPanel {
                 if(key==GLFW_KEY_BACKSPACE) return pad(-1);
                 if(key==GLFW_KEY_DELETE) return pad(-2);
             }
+        }
+        if(!waiting && modifiers==0 && !plotting && sheet==Sheet.NEW && !state.equityOnly() &&
+                key>=GLFW_KEY_1 && key<GLFW_KEY_1+ContractMenu.Group.values().length) {
+            contracts.group(this,key-GLFW_KEY_1,this::rebuildWidgets);
+            return true;
         }
         if(sheet==Sheet.MAIN && !waiting && modifiers==0) {
             int first=org.lwjgl.glfw.GLFW.GLFW_KEY_1;
@@ -179,10 +199,8 @@ public final class TradingScreen extends TradingPanel {
         else if(sheet==Sheet.HISTORY) trades();
         else if(sheet==Sheet.EXPIRY) options.dates(this,state,stock(),()->show(Sheet.MAIN));
         else if(sheet==Sheet.SERIES) options.compare(this,state,this::inspect);
-        else if(sheet==Sheet.NEW) {
-            var rows=Products.create(state,stock().asset()).stream().map(f->new Row(f.label(),"Draft",()->ticket(f))).toList();
-            table("New Contract · "+account(),rows,24,"No eligible contracts");
-        } else if(sheet==Sheet.PICK) {
+        else if(sheet==Sheet.NEW) contracts.drafts(this,state,stock().asset(),account(),this::ticket,this::rebuildWidgets);
+        else if(sheet==Sheet.PICK) {
             List<Row> rows=new ArrayList<>();
             for(int i=0;i<state.stocks().size();i++) {
                 int idx=i;
@@ -355,13 +373,15 @@ public final class TradingScreen extends TradingPanel {
     }
     private Row row(Claim d) {
         String title=d.kind().equals("CALAMITY")?d.terms():(d.directed()?"◆ Private · ":"")+d.kind()+" "+d.units()+"×"+d.asset()+" @"+d.strike()+" · "+d.premium()+" · d"+d.end();
-        if(!d.evidence().isEmpty() && !d.kind().equals("MORTGAGE")) title=d.kind().equals("POLICY")?"! "+d.evidence():d.kind()+" #"+d.id()+" · "+d.evidence();
+        if(!d.evidence().isEmpty() && !d.kind().equals("MORTGAGE") && d.ask()==0) title=d.kind().equals("POLICY")?"! "+d.evidence():d.kind()+" #"+d.id()+" · "+d.evidence();
         if(d.margin()>0) title="! +"+d.margin()+" "+title;
         if(d.ask()>0) title="Sale "+d.ask()+" · "+title;
-        return new Row(title,state.readOnly() || d.action().isEmpty()?"Terms":d.action(),()->inspect(d));
+        return new Row(title,state.readOnly() || d.action().isEmpty() || ContractMenu.need(state,d)!=null?
+            "Terms":d.action(),()->inspect(d));
     }
     private void inspect(Claim d) {
         selected=d;
+        reviewPage=0;
         if(!state.readOnly() && d.option() && !d.instruction().isEmpty()) preview(d.instruction());
         else { detailsFrom=sheet; sheet=Sheet.DETAILS; rebuildWidgets(); }
     }
@@ -408,13 +428,15 @@ public final class TradingScreen extends TradingPanel {
             boolean open=state.receiving()>0;
             button(w-121,78,121,open?"Stop · #"+state.receiving():"Receive Offer",
                 open?"Desk #"+state.receiving()+" · Share this number locally for one personal forward. Click to stop.":
-                "Get a temporary number for one private forward. This never accepts an offer.",
+                "Receive Offer · Get a temporary number for one private forward. This never accepts an offer.",
                 ()->send(open?"receive off":"receive on"));
         }
         int topY=state.readOnly()?79:100;
         if(category==4) {
-            table("Receiver · Lot × Available @ Price",state.lots().stream().map(lot->
-                new Row(lot.label(),"Buy",state.readOnly()?null:()->ticket(Products.receiver(lot)))).toList(),topY,"No goods for sale by a receiver.");
+            var sales=new ArrayList<Row>();
+            state.claims().stream().filter(d->d.ask()>0 && d.receiver()).map(this::row).forEach(sales::add);
+            for(var lot:state.lots()) sales.add(new Row(lot.label(),"Buy",state.readOnly()?null:()->ticket(Products.receiver(lot))));
+            table("Receiver · Bonds and Goods",sales,topY,"No lots for sale by a receiver.");
             return;
         }
         if(category==2) {
@@ -425,11 +447,7 @@ public final class TradingScreen extends TradingPanel {
             table("Local Fixings · Vault",rows,topY,"No local fixing");
             return;
         }
-        table("Contract · Lot @ Face · Fee · Day",state.claims().stream().filter(d->switch(category) {
-            case 0 -> !d.live() && !d.writer();
-            case 1 -> d.ask()>0;
-            default -> d.holder() || d.writer();
-        }).map(this::row).toList(),topY,"No matching contracts at this branch.");
+        contracts.deeds(this,state,category,topY,this::row,this::rebuildWidgets);
     }
     private void portfolio() {
         categories("Positions","Orders","Risk","Receipts","News","Returns");
@@ -469,6 +487,10 @@ public final class TradingScreen extends TradingPanel {
                 " #"+o.venue()+" · day "+o.day(), "Cancel",state.readOnly()?null:()->preview("cancel "+o.id())));
             for(var c:state.claims()) if(c.writer() && !c.live() || c.holder() && c.ask()>0) rows.add(row(c));
         } else if(category==2) {
+            if(!state.readOnly() && state.posting()!=null)
+                rows.add(new Row(state.posting().label(),"Post",()->preview("recruit now")));
+            if(!state.readOnly() && state.gap()!=null)
+                rows.add(new Row(state.gap().label(),"Bridge",()->preview("bridge now")));
             for(Form hire:Products.staffing(state))
                 rows.add(new Row(state.assignment()==null?hire.label()+" · 7 days":state.assignment().label(),
                     state.assignment()==null?"Set Limit":"Cancel",()->ticket(hire)));
@@ -504,10 +526,11 @@ public final class TradingScreen extends TradingPanel {
     }
     private void edit() {
         line(1,23,w-2,ticket.label()+" · "+account()+" · vault "+state.vault(),RED_INK);
-        wrap(ticket.hint(),36,3);
+        wrap(Products.guide(state,stock(),ticket,values),36,3);
         boolean valid=true;
         for(int i=0;i<values.length;i++) {
             Field f=ticket.fields().get(i);
+            if(f.numeric() && values[i]<=0) valid=false;
             int y=68+20*i;
             int index=i;
             if(i%2==0) shade(y);
@@ -537,7 +560,7 @@ public final class TradingScreen extends TradingPanel {
                     int n=values[index];
                     values[index]=f.numeric()?clamp(n+step*direction,1,f.max()):floorMod(n+direction,f.choices().size());
                     rebuildWidgets(); focus(slot);
-                }).active=!waiting && (f.numeric()?f.max()>1:f.choices().size()>1);
+                }).active=!waiting && (f.numeric()?f.max()>1 && (direction>0?values[index]<f.max():values[index]>1):f.choices().size()>1);
             }
         }
         button(0,h-22,w/2-1,"Step ×"+step,()->{step=step==100000?1:step*10; rebuildWidgets();});
@@ -581,7 +604,7 @@ public final class TradingScreen extends TradingPanel {
             String name=n==-2?"Clear":n==-1?"⌫":""+n;
             button(x+i%3*width,57+i/3*23,width-2,name,(n==-1?"Backspace":name)+" · "+input.prompt(),()->pad(n));
         }
-        button(x,151,width*3-2,"Apply",input.prompt()+" · Apply to Ticket",()->{
+        button(x,151,width*3-2,"Apply","Apply to Ticket · "+input.prompt(),()->{
             values[entryIndex]=input.value(); exitEntry();
         }).active=!waiting && input.value()>0;
     }
@@ -589,13 +612,19 @@ public final class TradingScreen extends TradingPanel {
         if(com.cybersicilian.exile_commons.finance.MarketGround.asset(selected.asset())) button(w-138,0,72,"Terms",()->{
             returnTo=Sheet.DETAILS; message=selected.terms(); reviewPage=0; sheet=Sheet.NOTE; rebuildWidgets();
         });
-        if(selected.option()) button(w-140,0,73,"Payoff",selected.payoff().summary()+" Explore Payoff",()->{
+        if(selected.option()) button(w-140,0,73,"Payoff","Payoff · "+selected.payoff().summary(),()->{
             payoff=selected.payoff(); plotting=true; sample=payoff.strike(); rebuildWidgets();
         });
         line(2,25,w-4,"Deed #"+selected.id()+" · "+(selected.writer()?"Writer":selected.holder()?"Holder":"Available"),RED_INK);
-        wrap(selected.terms()+"\n"+Products.risk(selected.kind()),41,12);
+        pages(selected.terms()+"\n"+Products.risk(selected.kind()));
         if(state.readOnly()) {
             line(2,h-16,w-4,state.notice(),RED_INK);
+            return;
+        }
+        var need=ContractMenu.need(state,selected);
+        if(need!=null) {
+            if(need.link()==ContractMenu.Link.INFO) line(2,h-20,w-4,need.reason(),RED_INK);
+            else button(0,h-26,w,need.link().label+" · "+need.reason(),()->follow(need,selected.kind()));
             return;
         }
         var forms=Products.actions(state,selected);
@@ -647,18 +676,9 @@ public final class TradingScreen extends TradingPanel {
         String label=sheet==Sheet.REVIEW?"Back to Review":"Back to Terms";
         button(0,h-23,w,label,label+" · "+payoff.point(price)+" · "+payoff.summary(),this::back);
     }
-    private void review() {
-        boolean sign=!receipt.isEmpty();
-        if(sign && payoff!=null) {
-            button(w-140,0,73,"Payoff",payoff.summary()+" Explore Payoff",()->{
-                plotting=true;
-                sample=payoff.strike();
-                rebuildWidgets();
-            });
-        }
-        line(2,25,w-4,sign?"Review and Sign · 30 Seconds":"Branch Notice",RED_INK);
-        var lines=font.split(Component.literal(message),w-6);
-        int count=max(1,(h-87)/10);
+    private int pages(String text) {
+        var lines=font.split(Component.literal(text),w-6);
+        int count=max(1,(h-92)/10);
         int pages=max(1,Math.ceilDiv(lines.size(),count));
         reviewPage=min(reviewPage,pages-1);
         for(int i=0;i<count && count*reviewPage+i<lines.size();i++) {
@@ -666,13 +686,27 @@ public final class TradingScreen extends TradingPanel {
             paint.add(()->canvas.drawString(font,lines.get(reviewPage*count+idx),left+2,top+43+idx*10,INK,false));
         }
         if(pages>1) {
+            int target=buttons.size();
             line(w/2-26,h-42,70,(reviewPage+1)+" / "+pages,INK);
-            button(0,h-47,65,"‹ Prev",()->{ reviewPage--; rebuildWidgets(); }).active=!waiting && reviewPage>0;
-            button(w-65,h-47,65,"Next ›",()->{ reviewPage++; rebuildWidgets(); }).active=!waiting && reviewPage+1<pages;
+            button(0,h-47,65,"‹ Prev",()->{ reviewPage--; rebuildWidgets(); focus(target); }).active=!waiting && reviewPage>0;
+            button(w-65,h-47,65,"Next ›",()->{ reviewPage++; rebuildWidgets(); focus(target+1); }).active=!waiting && reviewPage+1<pages;
         }
+        return pages;
+    }
+    private void review() {
+        boolean sign=!receipt.isEmpty();
+        if(sign && payoff!=null) {
+            button(w-140,0,73,"Payoff","Payoff · "+payoff.summary(),()->{
+                plotting=true;
+                sample=payoff.strike();
+                rebuildWidgets();
+            });
+        }
+        line(2,25,w-4,sign?"Review and Sign · 30 Seconds":"Branch Notice",RED_INK);
+        int pages=pages(message);
         long price=state.visit()==null?0:state.visit().purchase();
         String submit=price>0?"Sign and Pay "+price+(price==1?" Bead":" Beads"):"Sign This Receipt";
-        if(sign) button(0,h-23,w,submit,message+" · "+submit,()->send("sign "+receipt))
+        if(sign) button(0,h-23,w,submit,submit+" · "+message,()->send("sign "+receipt))
             .active=!waiting && reviewPage+1==pages;
         else button(0,h-23,w,"Refresh Account",()->send("view "+state.account()));
     }

@@ -7,7 +7,7 @@ import static com.cybersicilian.exile_commons.finance.Exchange.*;
 final class Gazette {
     record Quote(long issued,long bid,long ask,long depth,List<long[]> tape,List<long[]> desks,List<long[]> daily,List<long[]> premiums,Long weekCash) {}
     record Filing(int id,Trade kind,long cash,long reserve,long income,long wages,long inputs,long fees,long debt,
-                  long dividends,long newsDay,News news,boolean failed,Quote common,Quote preferred,List<List<Object>> terms,List<long[]> basket,long[] desk,Projects.Notice project,List<Perils.Entry> incidents,Concessions.Report counter,long[] corporate,Expeditions.Return voyage,List<BranchRecord.Entry> events,String steward,long[] plant,Associations.Charter charter,Long proceeds,Integer parent,Correspondents.Exposure advance,Long probate,MarketGround.Report ground,DeskStaff.Shift shift,long[] meeting) {}
+                  long dividends,long newsDay,News news,boolean failed,Quote common,Quote preferred,List<List<Object>> terms,List<long[]> basket,long[] desk,Projects.Notice project,List<Perils.Entry> incidents,Concessions.Report counter,long[] corporate,Expeditions.Return voyage,List<BranchRecord.Entry> events,String steward,long[] plant,Associations.Charter charter,Long proceeds,Integer parent,Correspondents.Exposure advance,Long probate,MarketGround.Report ground,DeskStaff.Shift shift,long[] meeting,EstateMarket.Receipt transfer,long[] bridge,Recruitment.Receipt recruitment) {}
     private static long corporate(Exchange b,Firm issuer,String asset) {
         long units=0;
         for(var e:b.owners(asset+issuer.id).entrySet()) {
@@ -43,6 +43,7 @@ final class Gazette {
         }
         for(Firm f:b.firms.values()) {
             List<List<Object>> terms=new ArrayList<>();
+            int bridge=0;
             for(var d:b.deals.values()) {
                 if(terms.size()>=12) break;
                 if(b.invited.containsKey(d.id())) continue;
@@ -58,6 +59,7 @@ final class Gazette {
                     term.add(b.lastSale.getOrDefault(d.id(),0L));
                 }
                 terms.add(term);
+                if(Refinancing.matches(f,d)) bridge=d.id();
             }
             Firm parent=CorporateControl.parent(b,f);
             out.add(new Filing(f.id,f.kind,b.cash(f.key()),f.reserve,f.income,f.wages,f.inputs,f.fees,
@@ -67,7 +69,7 @@ final class Gazette {
                     f.events.isEmpty()?null:f.events,f.id==1?("Tithe".equals(f.director)?"TITHE":"VELLUM"):null,
                     Improvements.material(f.kind).isEmpty()?null:new long[]{f.scale,f.work==null?0:f.work.budget(),f.work==null?0:f.work.end()},f.association,f.proceeds>0?f.proceeds:null,
                     f.failed || parent==null?null:parent.id,b.branches.report(f.id),f.probate>0?f.probate:null,f.id==1?b.ground.report(b):null,f.shift,
-                    f.failed || f.votes.isEmpty() && !f.retain?null:new long[]{Ballot.turnout(f,b.owners("c"+f.id)),f.retain?1:0}));
+                    f.failed || f.votes.isEmpty() && !f.retain?null:new long[]{Ballot.turnout(f,b.owners("c"+f.id)),f.retain?1:0},f.transfer,Refinancing.publicTerms(b,f,bridge),f.recruitment));
         }
         return JSON.toJson(out);
     }
@@ -97,6 +99,16 @@ final class Gazette {
         }
         for(Firm f:b.firms.values()) if(f.shift!=null && f.shift.day()>after && b.day-f.shift.day()<=7)
             lines.add(f.shift.line(f.id));
+        for(Firm f:b.firms.values()) if(f.recruitment!=null) {
+            var r=f.recruitment;
+            long day=r.wages()==0?r.posted():r.hired();
+            if(day>after && b.day-day<=7) lines.add(r.news(f.id));
+        }
+        for(Firm f:b.firms.values()) if(f.transfer!=null && f.transfer.day()>after && b.day-f.transfer.day()<=7) {
+            var r=f.transfer;
+            lines.add("Day "+r.day()+" · Receiver #"+f.id+" sold "+r.kind()+" for "+r.price()+
+                ". The buyer may collect "+r.promised()+". Vellum: We sold the promise. Fulfilment was never in stock.");
+        }
         return lines;
     }
     static List<String> reports(Exchange b) {

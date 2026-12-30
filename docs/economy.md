@@ -664,11 +664,15 @@ Check **Finance → Public Works** in the Economy Explorer for the delivery, the
 
 **Late Collections.** A branch loan can pay a smith in the next town. The bank cannot spend the repayment until it arrives. In Economy Explorer, open the lender and check **Branch Advance**. An overdue payment can mean the road is closed. **In Recovery** means the receiver has confirmed a shortfall. Late collections go to outstanding creditors even after the bank closes. Vellum calls this “a considerable improvement on burial with one’s valuables.”
 
+**Bridge Bonds.** A bank can run out of beads just before its borrower pays. Check **Portfolio → Risk → Bridge** on the bank account. A qualified bank can seek two to ten beads to meet deposits falling due within three days. The bond costs one bead in interest and comes due two days after the expected collection. A blocked road changes neither date. Buyers can read **Branch Cash Flow** in the Economy Explorer. Depositors rank ahead of the bond.
+
 **Letters Home.** Spouses living apart can request a contribution to food and dependents. The receiving office checks the household still needs help. A fed partner may send up to half the money left after reserves and debt, with a bead for postage. A bank without spare capital cannot relay the letter. Only the collecting bank reports the fee. “Your family has our sympathy. Kindly enclose it with the exact change.”
 
 **Receiver Sales.** Open Contracts → Estates to buy unpledged inventory from a failed business. The number identifies the closed charter. Check the quantity, price and final transfer to your vault before signing. The reserve price is three quarters of the current local fixing, rounded up. The receiver offers no more units than the outstanding claims can absorb. The board rotates up to 64 lots a day. No bid means no proceeds.
 
 A staffed workshop, shop or factory may buy an input if the shift can cover its costs. Recovery can reach a bank in time to pay its depositors. A late recovery still pays waiting creditors in order of priority. It cannot reopen a failed bank. The Explorer counts receiver sales once within reported revenue. The last trade and the closure of the order book are separate facts.
+
+**Buying a Debt.** In **Contracts → Estates**, a receiver may also list a corporate bond, a treasury bond or a convertible. The price is three quarters of principal rounded up. Payment goes to waiting creditors in order. You take the entire claim, including the risk of collecting nothing. The borrower still owes the original amount. “We sold the promise. Fulfilment was never in stock.”
 
 **Family Estates.** The family register passes a deceased resident’s financial holdings, signed debts, orders and directorships to a surviving spouse, then a living child, parent or sibling. Where nobody qualifies, the town takes the estate. A standing instruction to make new loans ends on death.
 
@@ -726,6 +730,10 @@ A nomination is known by its local number. Changing your platform releases its s
 
 Workers may favour reinvestment. A co-resident spouse may join a campaign. Banks and funds can back a paying charter if it can afford the distribution. The public **Ownership** report gives total votes and current policy. “The minutes are public. The minutes before the meeting cost extra.”
 
+**Setting a Limit.** Buy starts at the best visible ask. Sell starts at the best bid. If the other side is empty or the best quote includes your own order, select **Set Limit**. A past trade has a date and can be stale. Choose a particular desk to see its quote or keep **Best** to search all open desks. Read the filled quantity, commission and any balance left in custody before signing.
+
+**Finding a Contract.** In **Contracts**, filter offers or your own deeds by Debt, Trade, Shares or Cover. Choose **New Contract or Charter** for the other side of a trade. Office includes staff and succession. Use 1–6 to switch groups while drafting. A link to Stocks, Goods, Orders or Accounts shows which requirement is missing. A covered call needs the selected class in your free holdings.
+
 **Trading History.** Choose **Last** in Stocks to inspect up to 16 closes per share class with volume and a seven-day comparison. The Explorer keeps up to 28 trading days. Gold dots show closing prices, blue bars show volume and New counts shares sold by the issuer. Days without a trade are skipped. A stale close can still set short collateral. In the Explorer, filter **Option Chains** by expiry and status. The two sides of a row refer to the same class, strike and lot. № opens the filing. Signed terms are off the market and a dash means there is no public quote. The options table records premiums actually paid to charter writers, even after expiry. A premium buys the right to exercise. “The right to regret the purchase remains free.”
 
 **Customer Shares.** With **Investor**, crouch and use a gem bead on a shopkeeper. Review the bead’s value and your share of sales before signing. The town takes one bead of that denomination. Each right pays one percent of that keeper’s gross sales. It carries no vote or resale value. **Portfolio → Positions** shows your share, whole beads ready and amounts still due. The counter can sell ten rights in all. Crouch and use an empty hand to collect whole beads. A mediator may settle a quarrel first. Fractions stay with that customer and keeper. A trader who moves takes the book along.
@@ -747,6 +755,8 @@ If the keeper dies, paid but uncollected beads go to the customer's local Ledger
 Town duties and construction take precedence. Paid desk work competes with the remaining employers for fed workers. **Portfolio → News** reports recent work by role. **Latest Notices** in the Economy Explorer shows the last paid assignment on the institution's filing. Vellum regrets the cost of employing the living. They regularly ask for lunch.
 
 **Hiring Hall.** When funded shifts outnumber available hands, a charter can offer up to two extra beads per lot. It needs supplies, an affordable wage and a local customer. The worker keeps the premium. A worker already on duty cannot work the shift. An idle employer can lose access to cautious banks’ unsecured credit until it resumes work or three days pass. Find unfilled shifts under **Risks and Claims**.
+
+**Outside Hires.** After a missed shift, check **Portfolio → Risk → Post** on the charter account. The posting desk takes one bead now. An ordinary letter must reach a worker in another town. A bed, a better life and an open route still matter. If the applicant moves, finds housing and works the shift within seven days, the employer pays the premium. The fee stands even if the applicant stays home. The Explorer reports the shift and wages without naming the worker.
 
 **Daily Settlement.** A running world closes the books even when players are away. A local checkpoint can delay the next close. During a calendar jump Commons processes up to the last seven days in order. Older dates receive no extra labour or freight. A bond can still fall due across a skipped date. The current thunderstorm applies only to the current day.
 

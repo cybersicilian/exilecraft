@@ -12,14 +12,19 @@ public final class Products {
         public Field(String label,List<String> choices,int initial,int max) {
             this(label,choices,initial,max,choices);
         }
-        public String caption(int n) { return numeric()?value(n):captions.get(n); }
+        public String caption(int n) { return numeric()?n<=0?"Set Limit":value(n):captions.get(n); }
         public boolean numeric() { return max>0; }
         public String value(int n) { return numeric()?String.valueOf(n):choices.get(n); }
     }
     public record Form(String label,String hint,String verb,List<Field> fields) {
         public String instruction(int[] values) {
             StringBuilder s=new StringBuilder(verb);
-            for(int i=0;i<fields.size();i++) s.append(" ").append(fields.get(i).value(values[i]));
+            for(int i=0;i<fields.size();i++) {
+                var field=fields.get(i);
+                if(field.numeric() && (values[i]<=0 || values[i]>field.max()))
+                    throw new IllegalArgumentException("Enter "+field.label());
+                s.append(" ").append(field.value(values[i]));
+            }
             return s.toString();
         }
     }
@@ -76,13 +81,14 @@ public final class Products {
     }
     static Form write(Statement s,Kind k,String security,boolean privateOffer) {
         var fields=new ArrayList<Field>();
-        if(privateOffer) fields.add(select("Buyer #",charters(s)));
+        if(privateOffer) fields.add(select("Buyer #",ContractMenu.other(s,0)));
         switch(k) {
-            case FUTURE,SWAP,FORWARD -> fields.add(select("Commodity",new TreeSet<>(s.quotes().keySet()).stream().toList()));
+            case FUTURE,SWAP,FORWARD -> fields.add(commodity(s,k!=Kind.SWAP,""));
             case SHORT,LOAN,MORTGAGE,CALL,PUT,CONVERTIBLE -> {
-                List<String> keys=s.stocks().stream().filter(i->!i.closed()).map(Stock::asset)
-                    .filter(a->k!=Kind.CONVERTIBLE || a.substring(1).equals(""+s.account())).toList();
-                fields.add(new Field("Security",keys,Math.max(0,keys.indexOf(security)),0));
+                var shares=s.stocks().stream().filter(i->ContractMenu.eligible(s,i,k)).toList();
+                List<String> keys=shares.stream().map(Stock::asset).toList();
+                List<String> captions=shares.stream().map(i->i.asset()+" · "+i.name()+" · "+i.free()+" free").toList();
+                fields.add(new Field("Security",keys,Math.max(0,keys.indexOf(security)),0,captions));
             }
             case CALAMITY -> fields.add(new Field("Cover",List.of("beads","cargo"),0,0,List.of("Town Stores","Sea Cargo")));
             case WRIT -> {
@@ -92,10 +98,7 @@ public final class Products {
             }
             default -> fields.add(select("Currency",List.of("beads")));
         }
-        boolean debt=switch(k) {
-            case BOND,SOVEREIGN,CONVERTIBLE,SAVINGS,LOAN,MORTGAGE -> true;
-            default -> false;
-        };
+        boolean debt=k.debt();
         fields.add(amount("Units",1,k==Kind.WRIT || k==Kind.CALAMITY?1:1_000_000));
         fields.add(amount(debt?"Principal Each":k==Kind.CALAMITY?"Claim Cap":k==Kind.WRIT?"Bounty":"Strike / Face Each",k==Kind.WRIT?12:k==Kind.CALAMITY?8:2));
         fields.add(amount(debt?"Total Interest":k==Kind.WRIT?"Signing Fee":"Total Premium",1));
@@ -110,28 +113,55 @@ public final class Products {
         return new Form("Personal Forward","Use the buyer’s temporary number at this branch. Only that character can take or counter. Goods lock now.","invite",fields);
     }
     public static Form option(Statement s,Stock i,boolean call) {
-        return write(s,call?Kind.CALL:Kind.PUT,i.asset(),false);
+        var ticket=write(s,call?Kind.CALL:Kind.PUT,i.asset(),false);
+        Field field=ticket.fields().getFirst();
+        if(field.choices().contains(i.asset())) return ticket;
+        var fields=new ArrayList<>(ticket.fields());
+        fields.set(0,select("Security",List.of()));
+        return new Form(ticket.label(),ticket.hint(),ticket.verb(),fields);
     }
-    public static Form order(Statement state,Stock i,boolean buy) {
-        Form base=order(i,buy);
-        if(state.registrars().size()<2) return base;
+    /** Prices and resting orders are from the same private statement. A
+     * missing quote leaves an empty limit, never a suggested one-bead sale. */
+    public static Form order(Statement s,Stock i,boolean buy) {
+        var base=order(s,i,buy,0);
+        if(s.registrars().size()<2) return base;
         var choices=new ArrayList<String>();
         choices.add("best");
-        state.registrars().forEach(id->choices.add(""+id));
+        s.registrars().forEach(id->choices.add(""+id));
         var fields=new ArrayList<>(base.fields());
         fields.add(select("Desk",choices));
-        return new Form(base.label(),"Best searches all desks by price then time. Choose a desk number to trade only there. Sellers pay commission.",base.verb(),fields);
+        return new Form(base.label(),base.hint(),base.verb(),fields);
     }
-    static Form order(Stock i,boolean buy) {
+    static Form order(Stock i,boolean buy) { return order(null,i,buy,0); }
+    private static Form order(Statement s,Stock i,boolean buy,int venue) {
         var depth=buy?i.asks():i.bids();
-        int price=depth.isEmpty()?1:(int)Math.min(1_000_000,depth.getFirst().price());
-        return form((buy?"Buy ":"Sell ")+i.asset(),"Limit order. Unfilled balances stay in custody until cancelled or expired.",
+        var best=depth.stream().filter(q->venue==0 || q.venue()==venue).findFirst().orElse(null);
+        boolean own=best!=null && s!=null && s.orders().stream().anyMatch(o->
+            o.bid()!=buy && o.asset().equals(i.asset()) && o.limit()==best.price() && o.venue()==best.venue());
+        int price=own || best==null || best.price()>1_000_000?0:(int)best.price();
+        var last=i.tape().isEmpty()?null:i.tape().getLast();
+        String how=venue==0?"Best":"Desk #"+venue;
+        String side=buy?"ask":"bid";
+        String label=own?"Own "+side+" at "+best.price()+". Avoid crossing your order.":
+            best==null?"No "+side+" shown. Set a limit.":
+            how+" "+side+" "+best.price()+" × "+best.size()+".";
+        if(last!=null) label+=" Last "+last.price()+" on d"+last.day()+(s!=null && s.day()-last.day()>2?" (stale).":".");
+        return form((buy?"Buy ":"Sell ")+i.asset(),label+" Unfilled lots lock "+(buy?"beads.":"shares. Seller pays fees."),
             (buy?"buy ":"sell ")+i.asset(),amount("Shares",1),amount("Limit Each",price));
     }
+    public static String guide(Statement s,Stock i,Form form,int[] values) {
+        if(values.length!=3 || !form.fields().getLast().label().equals("Desk")) return form.hint();
+        var desk=form.fields().getLast().value(values[2]);
+        return order(s,i,form.verb().startsWith("buy "),desk.equals("best")?0:Integer.parseInt(desk)).hint();
+    }
+    private static Field commodity(Statement s,boolean delivery,String chosen) {
+        var goods=ContractMenu.commodities(s,delivery);
+        var captions=goods.stream().map(id->id+" · "+s.stores().getOrDefault(id,0L)+" held · @"+s.quotes().get(id)).toList();
+        return new Field("Commodity",goods,Math.max(0,goods.indexOf(chosen)),0,captions);
+    }
     public static Form goods(Statement s,String verb,String chosen) {
-        var goods=s.quotes().keySet().stream().sorted().toList();
         return form(verb.equals("stock")?"Buy Goods":"Deliver Goods","The town quotes the whole lot before signing.",
-            verb,new Field("Commodity",goods,Math.max(0,goods.indexOf(chosen)),0),amount("Units",1,100));
+            verb,commodity(s,verb.equals("deliver"),chosen),amount("Units",1,100));
     }
     public static Form receiver(ReceiverSales.Lot lot) {
         return form("Buy From Receiver",lot.label()+". Final sale. Proceeds go to creditors.",
@@ -166,6 +196,7 @@ public final class Products {
                 amount("Total Limit",10))).toList();
     }
     public static List<Form> create(Statement s,String asset) {
+        if(s.readOnly()) return List.of();
         var out=new ArrayList<Form>();
         if(s.account()==0) {
             out.add(form("Deposit","Move Ledger beads into this branch vault.","deposit",amount("Beads",1)));
@@ -181,6 +212,8 @@ public final class Products {
             if(!s.writs().isEmpty()) out.add(form("File Expedition Proof","Report at the issuing branch.","file",select("Writ",s.writs())));
             out.add(form("Town Relief","Permanent treasury gift.","relief",amount("Beads",1)));
         } else {
+            if(s.posting()!=null) out.add(form("Advertise Vacancy",s.posting().review(),"recruit now"));
+            if(s.gap()!=null) out.add(form("Bridge Bond",s.gap().terms(),"bridge now"));
             out.addAll(staffing(s));
             if(s.stocks().stream().anyMatch(i->i.asset().equals("c"+s.account()) &&
                     (i.kind()==Trade.BANK || i.kind()==Trade.COOP))) {
@@ -191,14 +224,14 @@ public final class Products {
                 out.add(form("Hire Evening Crew","One profitable extra shift. Limit includes material, rent and wages. Seven days.","evening",amount("Cost Limit",10)));
                 out.add(form("Cancel Evening Hire","Withdraw a pending request at no charge.","unhire now"));
             }
-            out.add(form("Sponsor Counter","Pay six now for a seven-day commission.","sponsor",select("Counter",s.counters())));
+            if(!s.counters().isEmpty()) out.add(form("Sponsor Counter","Pay six now for a seven-day commission.","sponsor",select("Counter",s.counters())));
         }
         out.addAll(ground(s));
         for(String v:List.of("stock","deliver")) out.add(goods(s,v,""));
         out.add(form("Sealed Dispatch",Intelligence.TERMS,"dispatch sealed"));
+        Trade trade=ContractMenu.account(s);
         for(var k:Kind.values()) {
-            if(k==Kind.SOVEREIGN) continue; // Only the treasury can originate these.
-            if(s.account()==0 && (k==Kind.BOND || k==Kind.CONVERTIBLE || k==Kind.SAVINGS)) continue;
+            if(!Contracts.writer(k,trade,false)) continue;
             out.add(write(s,k,asset,false));
             if(k==Kind.FORWARD) {
                 out.add(write(s,k,asset,true));
@@ -228,6 +261,7 @@ public final class Products {
         return out;
     }
     public static List<Form> actions(Statement s,Claim d) {
+        if(s.readOnly() || s.equityOnly() || ContractMenu.need(s,d)!=null) return List.of();
         List<Form> out=new ArrayList<>();
         String terms=d.terms();
         boolean shortfall=d.kind().equals("SHORT") && d.live() && d.holder() &&
@@ -251,18 +285,20 @@ public final class Products {
             out.add(form("Repay",terms,"repay "+d.id()));
         }
         if(d.live() && d.holder()) {
-            Field firm=select("Recipient #",charters(s));
+            Field firm=select("Recipient #",ContractMenu.other(s,d.kind().equals("CREDIT")?0:d.writerFirm()));
             switch(Kind.valueOf(d.kind())) {
                 case CREDIT -> out.add(form("Pay Charter",terms,"exercise "+d.id(),firm));
                 case SHORT,FUTURE -> {
                     if(shortfall)
                         out.add(form("Buy to Cover","Use posted margin and free cash only against a full return.","cover "+d.id()));
-                    if(d.margin()==0) out.add(form("Add Margin",terms,"margin "+d.id(),amount("Beads",1)));
+                    long extra=d.kind().equals("FUTURE")?d.units()*d.strike()-d.collateral():1_000_000;
+                    if(d.margin()==0 && extra>0)
+                        out.add(form("Add Margin",terms,"margin "+d.id(),amount("Beads",1,(int)Math.min(extra,1_000_000))));
                     if(!shortfall && d.kind().equals("SHORT") && d.margin()>0) out.add(form("Return",terms,"return "+d.id()));
                 }
                 case LOAN,MORTGAGE,SAVINGS,BOND,SOVEREIGN,CONVERTIBLE -> {
                     if(d.kind().equals("SAVINGS")) out.add(form("Redeem",terms,"redeem "+d.id()));
-                    out.add(form("Assign",terms,"assign "+d.id(),firm));
+                    if(!firm.choices().isEmpty()) out.add(form("Assign",terms,"assign "+d.id(),firm));
                     if(Set.of("BOND","SOVEREIGN","CONVERTIBLE").contains(d.kind())) {
                         if(d.ask()>0) out.add(form("Unlist",terms,"unlist "+d.id()));
                         out.add(form("List",terms,"list "+d.id(),amount("Sale Price",1)));

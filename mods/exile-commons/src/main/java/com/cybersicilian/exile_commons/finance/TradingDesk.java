@@ -22,7 +22,7 @@ public final class TradingDesk {
                         boolean director,boolean closed,int scale,long work,List<Level> bids,List<Level> asks,List<Tick> tape,Week week,Ballot.Notice board) {}
     public record Resting(int id,String asset,boolean bid,long units,long limit,long day,int venue) {}
     public record Claim(int id,String asset,String kind,long units,long strike,long premium,long end,
-                        String issuer,boolean writer,boolean holder,boolean live,long ask,long collateral,long margin,long deadline,boolean directed,long counter,long counterFee,String evidence,long prepaid) {
+                        String issuer,int writerFirm,boolean writer,boolean holder,boolean live,long ask,long collateral,long margin,long deadline,boolean directed,long counter,long counterFee,String evidence,long prepaid,boolean receiver) {
         public boolean option() { return kind.equals("CALL") || kind.equals("PUT"); }
         public OptionPayoff payoff() {
             if(!option()) throw new IllegalStateException("Choose a call or put");
@@ -47,6 +47,22 @@ public final class TradingDesk {
                 default -> action().toLowerCase(Locale.ROOT)+" "+id;
             };
         }
+        public boolean debt() { return Contracts.Kind.valueOf(kind).debt(); }
+        public String yield(long cost) {
+            if(!debt() || cost<=0) return "";
+            long due=units*strike+premium-prepaid;
+            return String.format(Locale.ROOT,"%+.2f%% for the term if paid",100.0*(due-cost)/cost);
+        }
+        private String security() {
+            String lot=units+" "+asset;
+            String custody=collateral>0?" · "+collateral+" beads in escrow":"";
+            return switch(Contracts.Kind.valueOf(kind)) {
+                case LOAN,MORTGAGE,CONVERTIBLE -> " · pledged "+lot;
+                case SHORT -> live?custody+" · return "+lot:" · held "+lot;
+                case FUTURE,FORWARD -> " · held "+lot+custody;
+                default -> custody;
+            };
+        }
         public String terms() {
             String terms=kind+" "+units+" × "+asset+" @ "+strike+" · day "+end;
             if(kind.equals("CALAMITY")) terms=(asset.equals("cargo")?"Sea Cargo · cash invoices":"Town Stores · units lost")+" up to "+strike+" · day "+end;
@@ -55,9 +71,16 @@ public final class TradingDesk {
             if(prepaid>0) terms+=" · principal paid "+prepaid+" · still due "+(units*strike+premium-prepaid);
             if(!evidence.isEmpty()) terms+=" · "+evidence;
             if(counter>0) terms+=" · counter "+counter+" each plus "+counterFee;
-            if(!option()) return terms+" · "+issuer+" · fee "+premium+" · escrow "+collateral+
-                (ask==0?"":" · listed for "+ask)+
-                (margin==0?"":" · add "+margin+(deadline<0?"":" before day "+deadline));
+            if(!option()) {
+                if(debt()) {
+                    if(prepaid==0) terms+=" · "+(units*strike+premium)+" due";
+                    terms+=" · interest "+premium;
+                    if(ask>0) terms+=" · listed for "+ask+" · "+this.yield(ask);
+                    else if(!live) terms+=" · "+this.yield(units*strike);
+                } else terms+=" · fee "+premium;
+                return terms+" · "+issuer+security()+
+                    (margin==0?"":" · add "+margin+(deadline<0?"":" before day "+deadline));
+            }
             long face=multiplyExact(units,strike);
             boolean call=kind.equals("CALL");
             String cover=call?units+" shares":face+" beads";
@@ -100,7 +123,7 @@ public final class TradingDesk {
                             List<Resting> orders,List<Claim> claims,int account,List<Integer> accounts,List<String> counters,
                             Map<String,Long> quotes,Map<String,Long> stores,List<String> history,List<Integer> writs,boolean hearing,
                             long subscription,List<Integer> registrars,List<String> heirs,String voice,List<String> recoveries,List<String> reports,int receiving,List<Performance.Return> returns,List<ReceiverSales.Lot> lots,boolean officer,boolean house,int trustee,List<Integer> trustees,String notice,
-                            List<String> weekReports,MarketGround.View ground,DeskStaff.Pending assignment,List<DeskStaff.Role> roles,Visit visit) {
+                            List<String> weekReports,MarketGround.View ground,DeskStaff.Pending assignment,List<DeskStaff.Role> roles,Visit visit,Refinancing.Need gap,Recruitment.Terms posting) {
         public Stock common(Stock selected) {
             String key="c"+selected.asset().substring(1);
             return stocks.stream().filter(s->s.asset().equals(key)).findFirst().orElseThrow();
@@ -132,15 +155,21 @@ public final class TradingDesk {
         boolean writer=d.writer().equals(who);
         boolean liable=d.live() && !writer && (d.kind()==Contracts.Kind.SHORT || d.kind()==Contracts.Kind.FUTURE);
         String proof=d.daily()?d.schedule(b.day):Underwriting.notice(b,d);
+        if(b.resale.containsKey(d.id()) && EstateMarket.seller(b,d)!=null)
+            proof="Receiver sale · Your claim depends on the issuer. No recourse to the estate.";
+        var bank=Refinancing.issuer(b,d);
+        if(bank!=null) proof+=(proof.isEmpty()?"":" ")+"Bridge bond · Payment depends on day "+
+            bank.bill.need().collection()+" collections. No lien. A closed road can delay recovery.";
         if(MarketGround.asset(d.asset())) proof+=
             " Ground mortgage · "+b.ground.view(b,who).terms()+" Until default the borrower keeps rent. A short payment transfers the remaining lease.";
         return new Claim(d.id(),d.asset(),d.kind().name(),d.units(),d.price(),d.fee(),d.end(),
             d.writer().equals(TOWN)?"Town":d.writer().startsWith("f")?"Charter "+d.writer().substring(1):"Private",
+            d.writer().startsWith("f")?Integer.parseInt(d.writer().substring(1)):0,
             writer,d.holder().equals(who),d.live(),b.resale.getOrDefault(d.id(),0L),
             b.cash(lock(d.id())),liable?Contracts.margin(b,d):0,
             liable && b.calls.containsKey(d.id())?b.calls.get(d.id())+1:-1,b.invited.containsKey(d.id()),
             b.counters.containsKey(d.id())?b.counters.get(d.id()).price():0,
-            b.counters.containsKey(d.id())?b.counters.get(d.id()).fee():0,proof,d.prepaid());
+            b.counters.containsKey(d.id())?b.counters.get(d.id()).fee():0,proof,d.prepaid(),b.resale.containsKey(d.id()) && EstateMarket.seller(b,d)!=null);
     }
     public static Statement view(Exchange b,String principal,int account,String town,long ledger,List<String> heirs) {
         return view(b,principal,account,town,ledger,heirs,0);
@@ -199,7 +228,9 @@ public final class TradingDesk {
             account==0 && b.writs.hearing(b,principal),b.projects.mandates.getOrDefault(who,0L),
             b.firms.values().stream().filter(Banking::registrar).map(f->f.id).toList(),house?List.of():heirs,BranchRecord.voice(b.firm(1)),claimsOwed,reports,receiving,b.performance.statement(b,who,stocks),ReceiverSales.list(b),officer,house,b.trustees.selected(who),b.trustees.candidates(b,who),notice,
             stocks.stream().anyMatch(s->s.week()!=null)?Gazette.observed(b,b.day-7):List.of(),b.ground.view(b,who),account==0?null:DeskStaff.pending(b.firm(account)),
-            account==0?List.of():DeskStaff.roles(b.firm(account)),visit);
+            account==0?List.of():DeskStaff.roles(b.firm(account)),visit,
+            account==0?null:Refinancing.opportunity(b,b.firm(account)),
+            account==0?null:Recruitment.pending(b,b.firm(account)));
     }
 
     /** Run only after successful simulation. Quote actual fills and remaining collateral from that draft. */
@@ -299,7 +330,15 @@ public final class TradingDesk {
                 note=(a[0].equals("invite")?"Private to visiting desk #":"Private to charter #")+a[1]+". Lock "+d.units()+" "+d.asset()+" now. If accepted, receive "+
                     d.fee()+" on signing and "+d.face()+" at delivery on day "+d.end()+".";
             }
-            case "assign" -> note="Give the entire claim and its recovery rights to charter #"+a[2]+" for no payment.";
+            case "purchase" -> {
+                var d=before.deals.get((int)number(a[1]));
+                var c=claim(before,d,who);
+                note=c.terms()+"\n"+Products.risk(c.kind())+" The seller receives the sale price. The issuer receives nothing.";
+            }
+            case "assign" -> {
+                var d=before.deals.get((int)number(a[1]));
+                note="Give the entire "+d.balance()+" claim and its recovery rights to charter #"+a[2]+" for no payment.";
+            }
             case "list" -> note="Accept "+a[2]+" beads on sale. The buyer keeps repayment and collateral rights.";
             case "short" -> {
                 var d=after.deals.get((int)number(a[1]));
@@ -332,6 +371,16 @@ public final class TradingDesk {
                 impact+="\nCharter #"+f.id+" · free cash "+before.free(f)+" → "+after.free(next);
                 if(next.work==null) note="Cancel the build. Return "+f.work.budget()+" to this charter.";
                 else note=Improvements.terms(next);
+            }
+            case "recruit" -> {
+                var employer=before.firm(Integer.parseInt(who.substring(1)));
+                note=Recruitment.pending(before,employer).review();
+                impact+="\nOne posting. No right to displace a working resident.";
+            }
+            case "bridge" -> {
+                var draft=after.firm(Integer.parseInt(who.substring(1))).bill;
+                note=draft.need().terms()+" Unsecured. Deposits rank first. An unfunded request lapses if the gap changes.";
+                impact+="\nList bridge bond #"+draft.serial()+". No new cash until a lender signs.";
             }
             case "branch" -> {
                 Firm bank=before.firm(Integer.parseInt(who.substring(1)));

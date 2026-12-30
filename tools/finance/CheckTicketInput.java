@@ -18,6 +18,7 @@ public final class CheckTicketInput {
         book.quotes.put("grain",3L);
         book.change(CheckDesk.owner,"grain",4);
         CheckDesk.sign(CheckDesk.owner,"found bank 10");
+        book=CheckDesk.book;
         String before=book.save();
         var person=CheckDesk.get(CheckDesk.owner,0);
         var forms=new ArrayList<Form>();
@@ -51,7 +52,9 @@ public final class CheckTicketInput {
         var draft=goods(person,"deliver","grain");
         assert new TicketInput(draft.fields().getFirst(),0).choice(person,0).contains("4 held");
         assert draft.instruction(new int[]{0,type(draft.fields().get(1),"4").value()}).equals("deliver grain 4");
-        var issues=option(person,person.stocks().getFirst(),true).fields().getFirst();
+        var hoard=person.stocks().getFirst();
+        assert option(person,hoard,true).fields().getFirst().choices().isEmpty();
+        var issues=option(person,hoard,false).fields().getFirst();
         assert !issues.choices().contains("p1");
         var picker=new TicketInput(issues,0);
         assert picker.choice(person,issues.choices().indexOf("c1")).contains("The Eternal Hoard");

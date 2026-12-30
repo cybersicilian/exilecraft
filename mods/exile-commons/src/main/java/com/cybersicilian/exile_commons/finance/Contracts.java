@@ -7,7 +7,14 @@ import static com.cybersicilian.exile_commons.finance.BranchRecord.Result.*;
 
 /** Written terms are immutable. An offer locks the writer's leg before it is advertised. */
 final class Contracts {
-    enum Kind { CALL, PUT, FORWARD, FUTURE, BOND, SOVEREIGN, CONVERTIBLE, MORTGAGE, LOAN, SHORT, POLICY, SWAP, CREDIT, SAVINGS, CALAMITY, WRIT }
+    enum Kind { CALL, PUT, FORWARD, FUTURE, BOND, SOVEREIGN, CONVERTIBLE, MORTGAGE, LOAN, SHORT, POLICY, SWAP, CREDIT, SAVINGS, CALAMITY, WRIT;
+        boolean debt() {
+            return switch(this) {
+                case BOND,SOVEREIGN,CONVERTIBLE,MORTGAGE,LOAN,SAVINGS -> true;
+                default -> false;
+            };
+        }
+    }
     record Deal(int id,Kind kind,String writer,String holder,String asset,long units,long price,long fee,long end,long opened,long prepaid,boolean daily) {
         Deal(int id,Kind kind,String writer,String holder,String asset,long units,long price,long fee,long end,long opened) {
             this(id,kind,writer,holder,asset,units,price,fee,end,opened,0,false);
@@ -40,10 +47,7 @@ final class Contracts {
         Deal inherit(String from,String into) {
             return new Deal(id,kind,writer.equals(from)?into:writer,holder.equals(from)?into:holder,asset,units,price,fee,end,opened,prepaid,daily);
         }
-        boolean debt() { return switch(kind) {
-            case BOND,SOVEREIGN,CONVERTIBLE,MORTGAGE,LOAN,SAVINGS -> true;
-            default -> false;
-        }; }
+        boolean debt() { return kind.debt(); }
     }
     record Counter(long price,long fee) {
         long cost(Deal d) { return addExact(multiplyExact(d.units,price),fee); }
@@ -236,14 +240,18 @@ final class Contracts {
             require(asset.equals(CASH),"Use beads");
         else if(MarketGround.asset(asset)) b.ground.secure(b,d);
         else b.security(asset);
+        Trade trade=who.startsWith("f")?b.firm(Integer.parseInt(who.substring(1))).kind:null;
+        require(writer(kind,trade,who.equals(TOWN)),switch(kind) {
+            case SOVEREIGN -> "Town only";
+            case SAVINGS -> "Bank deposits only";
+            case BOND -> "Corporate issuer only";
+            default -> "Pledge your own treasury stock";
+        });
         switch(kind) {
             case WRIT -> require(units==1 && days>=2 && price>=8 && fee*4<=price,"Writ needs a bounty of eight or more and a fee up to a quarter");
             case CALAMITY -> require(units==1 && days==7 && fee*4<=price,"Offer calamity beads 1 cap premium 7 with premium at most a quarter of cap");
-            case SOVEREIGN -> require(who.equals(TOWN),"Town only");
-            case BOND -> require(who.startsWith("f"),"Corporate issuer only");
-            case SAVINGS -> require(isBank(b,who),"Bank deposits only");
             case CONVERTIBLE -> require(who.equals("f"+asset.substring(1)),"Pledge your own treasury stock");
-            case MORTGAGE -> require(MarketGround.asset(asset) || b.security(asset).kind==Trade.SHOP || b.security(asset).kind==Trade.FACTORY,
+            case MORTGAGE -> require(MarketGround.asset(asset) || property(b.security(asset).kind),
                     "Mortgage a market lease or a shop or factory stake");
             default -> { }
         }
@@ -254,14 +262,26 @@ final class Contracts {
         }
         b.deals.put(id,d);
     }
+    static boolean writer(Kind kind,Trade trade,boolean town) {
+        return switch(kind) {
+            case SOVEREIGN -> town;
+            case SAVINGS -> bank(trade);
+            case BOND,CONVERTIBLE -> trade!=null;
+            default -> true;
+        };
+    }
+    static boolean bank(Trade trade) { return trade==Trade.HOARD || trade==Trade.BANK || trade==Trade.COOP; }
+    static boolean property(Trade trade) { return trade==Trade.SHOP || trade==Trade.FACTORY; }
     static boolean isBank(Exchange b,String key) {
-        return key.startsWith("f") && Set.of(Trade.HOARD,Trade.BANK,Trade.COOP).contains(b.firm(Integer.parseInt(key.substring(1))).kind);
+        return key.startsWith("f") && bank(b.firm(Integer.parseInt(key.substring(1))).kind);
     }
     static void take(Exchange b,String who,Deal d) {
         require(!d.live()&&!who.equals(d.writer)&&d.end>b.day && !b.counters.containsKey(d.id),"Unavailable deed");
         String escrow=lock(d.id);
         require(b.invited.getOrDefault(d.id,who).equals(who),"Private forward");
         if(MarketGround.asset(d.asset)) b.ground.secure(b,d);
+        var borrower=Refinancing.issuer(b,d);
+        require(borrower==null || Refinancing.current(b,borrower),"The deposit gap changed");
         if(d.debt()) b.pay(who,d.writer,d.face());
         else {
             if(d.kind==Kind.WRIT) b.writs.depart(b,d,who);
@@ -304,7 +324,9 @@ final class Contracts {
         Long ask=b.resale.get(d.id);
         require(ask!=null && d.end>b.day && d.live() && !d.writer.equals(who) && !d.holder.equals(who),
                 "Choose another holder’s live listing");
+        EstateMarket.check(b,d,ask);
         b.pay(who,d.holder,ask);
+        EstateMarket.record(b,d,ask,who);
         long gain=ask-b.basis.getOrDefault(d.id,d.face());
         if(gain>0) income(b,d.holder,gain);
         if(gain<0) expense(b,d.holder,-gain);
@@ -321,6 +343,8 @@ final class Contracts {
         }
         if(d.kind==Kind.POLICY) b.writs.closePolicy(d);
         if(d.kind==Kind.WRIT && (!Salvage.ore(d) || d.end<=b.day)) b.writs.expire(b,d);
+        var borrower=Refinancing.issuer(b,d);
+        if(borrower!=null) borrower.bill=null;
         b.shortSales.remove(d.id);
         b.deals.remove(d.id); b.invited.remove(d.id); b.calls.remove(d.id);
         b.resale.remove(d.id); b.basis.remove(d.id); b.lastSale.remove(d.id);
@@ -407,6 +431,7 @@ final class Contracts {
         }
         b.estates.recover(b);
         Receivers.clear(b);
+        EstateMarket.list(b);
     }
     static void merge(Exchange b,Firm parent,Firm sub) {
         require(parent!=sub && sub.id!=1 && parent.kind==Trade.CORPORATION,"Choose a corporate parent and another firm");

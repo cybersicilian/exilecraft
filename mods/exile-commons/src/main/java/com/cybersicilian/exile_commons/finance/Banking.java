@@ -30,7 +30,7 @@ final class Banking {
             // can fund wages and supplies but never dividends or director withdrawals.
             keep=addExact(keep,max(d.dueOn(b.day+1),ceilDiv(multiplyExact(due,cushion(f)),100)));
         }
-        return max(0,b.cash(f.key())-keep);
+        return max(0,b.cash(f.key())-max(keep,Refinancing.protect(b,f)));
     }
     static boolean registrar(Firm f) {
         return !f.failed && switch(f.kind) {
@@ -104,6 +104,7 @@ final class Banking {
         if(d.kind()==Kind.SOVEREIGN) return d.face()<=10;
         if(d.kind()==Kind.BOND) {
             Firm firm=b.firms.get(Integer.parseInt(d.writer().substring(1)));
+            if(Refinancing.matches(firm,d)) return Refinancing.willing(b,bank) && Refinancing.current(b,firm);
             if(firm.failed || firm.missed>0 || firm.lastRun<0) return false;
             if(cushion(bank)>=40 && LabourMarket.unstaffed(b,firm)) return false;
             long capital=max(0,b.cash(firm.key())+firm.earnings()-due(b,firm.key()));

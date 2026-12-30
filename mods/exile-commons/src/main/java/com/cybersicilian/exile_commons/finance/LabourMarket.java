@@ -10,7 +10,7 @@ import static com.cybersicilian.exile_commons.finance.MarketDay.*;
 final class LabourMarket {
     private LabourMarket() {}
     record Match(Firm firm,Resident worker,long premium) {}
-    private static Match bid(Exchange b,MarketDay day,Conditions c,Firm f,List<Resident> hands) {
+    static Match bid(Exchange b,MarketDay day,Conditions c,Firm f,List<Resident> hands) {
         if(f.kind==Trade.TRADER && c.roads()==0 || f.kind==Trade.VENTURE && day.shortage) return null;
         String input=InstitutionalOrders.input(f.kind),output=Founders.output(f.kind);
         if(!b.quotes.containsKey(input) || !b.quotes.containsKey(output)) return null;
@@ -64,8 +64,11 @@ final class LabourMarket {
         var local=day.people.stream().filter(Resident::fed).toList();
         if(local.isEmpty()) return;
         int missed=0;
-        for(Firm f:remaining) if(bid(b,day,c,f,local)!=null) {
+        for(Firm f:remaining) {
+            var bid=bid(b,day,c,f,local);
+            if(bid==null) continue;
             f.vacancy=b.day;
+            Recruitment.missed(b,day,c,bid);
             b.entry(f.key(),"Shift unfilled · all available hands engaged. No wages drawn.");
             missed++;
         }

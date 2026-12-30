@@ -16,6 +16,8 @@ public final class MarketDay {
     public final List<Resident> people=new ArrayList<>();
     public final Households households=new Households();
     public final Set<String> onDuty=new HashSet<>();
+    final Map<String,Recruitment.Notice> applicants=new TreeMap<>();
+    final Set<String> ambiguous=new HashSet<>();
     public boolean shortage,leanCrop,mill,shrine,crownSeat;
     public Map<String,Double> harvest=Map.of();
     private final Map<String,Double> shortfalls=new TreeMap<>();
@@ -119,7 +121,9 @@ public final class MarketDay {
             }
         }
         var subscribers=local && !c.shut?Associations.organize(b,this,investors):Set.<String>of();
+        EstateMarket.list(b);
         for(var p:investors) if(!subscribers.contains(p.id)) invest(p,c);
+        if(local && !c.shut && !shortage) EstateMarket.invest(b);
         if(local && !c.shut) Ballot.institutions(b);
         if(local && !c.shut && !shortage) CorporateControl.invest(b);
         if(local) new InstitutionalOrders(b,c,leanCrop,lots).trade();
@@ -142,11 +146,25 @@ public final class MarketDay {
         }
         // Every desk can fund this shift, even one chartered after its customer.
         if(local && !c.shut) {
+            for(Firm bank:b.firms.values()) Refinancing.review(b,bank,true);
             Banking.lend(b);
             Associations.charter(b,this,candidates);
             DeskStaff.hire(b,this,c,candidates);
             employers.sort(Comparator.comparingLong((Firm f)->f.lastRun).thenComparingInt(f->f.id));
             List<Firm> pending=new ArrayList<>(employers);
+            // A paid notice gives an actual arrival the first interview.
+            // The employer, worker and supplies still have to be available.
+            if(!applicants.isEmpty()) for(var employer:employers) {
+                var offer=Recruitment.match(b,this,c,employer,candidates);
+                if(offer==null) continue;
+                long wages=employer.wages;
+                pending.remove(employer);
+                operate(employer,offer.worker(),c,hazards,offer.premium());
+                if(employer.lastRun==b.day) {
+                    candidates.remove(offer.worker());
+                    Recruitment.paid(b,employer,employer.wages-wages);
+                }
+            }
             while(!pending.isEmpty() && !candidates.isEmpty()) {
                 var offer=LabourMarket.next(b,this,c,pending,candidates);
                 pending.remove(offer.firm());
@@ -156,8 +174,10 @@ public final class MarketDay {
             LabourMarket.vacancies(b,this,c,pending);
             if(!shortage) RoomHire.close(b,this,employers,candidates);
         }
+        if(local) b.recruitment.apply(b,this,c,candidates);
         if(local && !c.shut) b.estates.liquidateGoods(b,needed,lots);
         settle(b);
+        for(Firm bank:b.firms.values()) Refinancing.review(b,bank,false);
         b.ground.expire(b);
         if(local && !c.shut) b.ground.manage(b);
         if(local && !shortage && !c.shut) {
@@ -223,7 +243,8 @@ public final class MarketDay {
         for(var entry:List.copyOf(b.resale.entrySet())) {
             Deal bond=b.deals.get(entry.getKey());
             long price=entry.getValue();
-            if(bond.end()<=b.day || price>b.cash(p.id)/2 || p.id.equals(bond.holder()) ||
+            if(c.shut || bond.end()<=b.day || price>b.cash(p.id)/2 || p.id.equals(bond.holder()) ||
+                    p.id.equals(Banking.control(b,bond.writer())) ||
                     price>=bond.face()+bond.fee() || p.mood<50) continue;
             boolean solvent=bond.writer().equals(TOWN)?b.cash(TOWN)>=due(b,TOWN):
                     b.cash(bond.writer())>=due(b,bond.writer());

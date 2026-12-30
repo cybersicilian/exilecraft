@@ -26,7 +26,8 @@ final class OptionPanel {
         boolean write=!s.readOnly() && !stock.closed();
         int edge=write?width/6:0;
         if(write) {
-            p.button(0,79,edge-1,"+ Call","Write Covered Call",()->ticket.accept(Products.option(s,stock,true)));
+            boolean canWrite=stock.free()>0;
+            p.button(0,79,edge-1,canWrite?"+ Call":"Stocks",canWrite?"Write Covered Call":"A covered call needs free shares of this class. Open Stocks.",()->ticket.accept(Products.option(s,stock,true)));
             p.button(width-edge+1,79,edge-1,"+ Put","Write Cash-Secured Put",()->ticket.accept(Products.option(s,stock,false)));
         }
         int tab=(width-2*edge)*3/10;
