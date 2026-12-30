@@ -43,34 +43,34 @@
         {
           "id": "trace",
           "name": "Trace",
-          "text": "trace a signature through thin paper",
+          "text": "trace an author’s signature to forge without an ink sac",
           "level": 5,
-          "needs": "paper and a signed book in the off hand",
-          "how": "Alt + Use · Trace the author’s signature."
+          "needs": "blank paper or parchment and an unmarked signed book in the off hand",
+          "how": "Alt + Use · Trace the signature. Crouch and use the tracing at a desk with your other hand empty."
         },
         {
           "id": "blot",
           "name": "Blot",
-          "text": "lift fresh ink off a page with bread, leaving it blank",
+          "text": "lift the last changed page with bread while the ink is wet",
           "level": 10,
-          "needs": "quill book and off-hand bread",
-          "how": "Alt + Use · Lift the ink."
+          "needs": "a recently edited book and quill and off-hand bread",
+          "how": "Alt + Use · Check the wet page number on the book. Blot that page within a minute of saving."
         },
         {
           "id": "aged_ink",
           "name": "Aged Ink",
-          "text": "a forged paper looks years old",
+          "text": "age your ink so guards and toll keepers accept more forgeries",
           "level": 15,
-          "needs": "ink and paper",
-          "how": "Works by itself: a forged paper looks years old, and is taken a little more readily."
+          "needs": "a blank sheet and ink or a traced signature",
+          "how": "Look for faded ink on your forged papers and toll writs. It helps both pass inspection."
         },
         {
           "id": "copyist",
           "name": "Copyist",
-          "text": "copy a map or book in one go; lawful",
+          "text": "copy an unmarked map or signed book for one blank sheet",
           "level": 25,
-          "needs": "a map or book and paper",
-          "how": "Copy a map or book in one go; it's lawful."
+          "needs": "a lawful filled map or signed book and off-hand blank paper or parchment",
+          "how": "Alt + Use · Spend one sheet to copy it. A second-generation book cannot be copied."
         },
         {
           "id": "trade_writ",
@@ -78,15 +78,15 @@
           "text": "a forged toll writ passes a toll post in place of beads",
           "level": 40,
           "needs": "a forged toll writ",
-          "how": "With no town after you, forge at a desk: it makes a toll writ. A toll post takes it in place of beads, once; seen through, it is fraud."
+          "how": "With no town after you, forge at a desk. A staffed post takes one writ for a toll. If exposed, you still owe the toll and face fraud."
         },
         {
           "id": "pin_it_on_them",
           "name": "Pin It on Them",
-          "text": "a forged confession moves a mark from you to \"a stranger\"",
+          "text": "a forged confession can clear even the gravest heat in one town",
           "level": 65,
           "needs": "a forged confession",
-          "how": "Works by itself: the papers you forge are confessions in a stranger's name. Taken at a guard's stop, one clears your heat however grave."
+          "how": "A guard who accepts your confession blames a stranger. At Forgery 99, Letters Patent take precedence."
         },
         {
           "id": "masterwork",

@@ -58,7 +58,7 @@ public final class FieldMarks extends SavedData {
     static FieldMarks get(ServerLevel l) {
         return l.getDataStorage().computeIfAbsent(new Factory<>(FieldMarks::new,FieldMarks::load,null),"exile_perk_sites");
     }
-    private static FieldMarks load(CompoundTag n,HolderLookup.Provider reg) {
+    static FieldMarks load(CompoundTag n,HolderLookup.Provider reg) {
         var data=new FieldMarks();
         data.thunderStart=n.getLong("thunderStart");
         for(long pos:n.getLongArray("cracks"))data.cracks.add(pos);
@@ -170,10 +170,7 @@ public final class FieldMarks extends SavedData {
                         || c.s.is(TreeFellPerks.BRANCHES) || c.s.is(BlockTags.BASE_STONE_OVERWORLD)), WildSurvey::track);
         add("foraging.pitch_glue", "knife or axe, then damaged gear", "Tap spruce, pine or fir. Return a day later with worn gear.",
                 c -> c.edit() && WildSurvey.conifer(c.s), FieldMarks::pitch);
-        add("gardening.weed_mat", "sacking or wool", "Suppress weeds at a plant.",
-                c -> c.edit() && c.hand(".*(sack|wool|burlap)") && (c.s.is(BlockTags.CROPS) || c.s.is(BlockTags.FLOWERS)), c -> place(c,"mat",1,96000));
-        add("gardening.stake", "stick", "Stake a flower upright.",
-                c -> c.edit() && c.h.is(Items.STICK) && c.s.is(BlockTags.FLOWERS), c -> place(c,"stake",1,96000));
+        GardenBeds.init();
         add("grounding.wet_finger", "wet empty hand", "Check a wire without touching it.",
                 c -> c.h.isEmpty() && c.at(".*(wire|cable|redstone).*") && (c.p.isInWaterRainOrBubble() || FieldCraft.byWater(c)), c -> c.show(new ItemStack(c.l.hasNeighborSignal(c.b) || c.s.getSignal(c.l,c.b,Direction.UP)>0 ? Items.REDSTONE_TORCH:Items.STICK)));
         add("grounding.earth_stake", "a lightning rod", "Ground the area.",
@@ -424,12 +421,12 @@ public final class FieldMarks extends SavedData {
         for(var i:e.getDrops()) if(is(i.getItem(),".*seed.*|potato|carrot")) sign(i.getItem(),t.getString("label"));
     }
     static void trample(BlockEvent.FarmlandTrampleEvent e) {
-        if(e.getLevel() instanceof ServerLevel l && (markedAt(l,e.getPos(),"mulch") || markedAt(l,e.getPos().above(),"stake"))) e.setCanceled(true);
+        if(e.getLevel() instanceof ServerLevel l && (markedAt(l,e.getPos(),"mulch") || GardenBeds.staked(l,e.getPos().above()))) e.setCanceled(true);
     }
     static void clear(BlockEvent.BreakEvent e) {
         if(!(e.getLevel() instanceof ServerLevel l)) return;
         var m=get(l); var t=m.sites.get(e.getPos().asLong());
-        if(t==null || Set.of(FieldClamp.SITE,CrystalGrowth.SITE,GemAdornments.SITE,CampSkills.BAG,"score","wall").contains(t.getString("kind"))) return;
+        if(t==null || FlowerCare.planted(t) || Set.of(FieldClamp.SITE,CrystalGrowth.SITE,GemAdornments.SITE,CampSkills.BAG,"score","wall").contains(t.getString("kind"))) return;
         m.wells.remove(e.getPos());
         if(t.contains("hat")) Block.popResource(l,e.getPos(),ItemStack.parseOptional(l.registryAccess(),t.getCompound("hat")));
         if(t.getString("kind").equals("snow")) Block.popResource(l,e.getPos(),new ItemStack(Items.SNOWBALL,t.getInt("count")));
@@ -492,6 +489,7 @@ public final class FieldMarks extends SavedData {
     static boolean run(ServerLevel l,BlockPos b,CompoundTag t) {
         String k=t.getString("kind"); var s=l.getBlockState(b);
         boolean end=l.getGameTime()>=t.getLong("end");
+        if (FlowerCare.planted(t)) return FlowerCare.tick(l,b,s,t);
         if (CampSkills.BAG.equals(k)) return CampSkills.bag(l,b,s,t);
         if (GemAdornments.SITE.equals(k)) return GemAdornments.tick(l,b,t);
         if (k.equals("egg")) {
@@ -569,15 +567,12 @@ public final class FieldMarks extends SavedData {
             case "prune" -> {
                 if(!winter(l)) { Block.popResource(l,b,new ItemStack(Items.APPLE,2)); return false; }
             }
-            case "mat" -> {
-                if(l.getGameTime()%200==0) for(Direction d:Direction.Plane.HORIZONTAL)
-                    if(l.getBlockState(b.relative(d)).is(Blocks.SHORT_GRASS)) l.removeBlock(b.relative(d),false);
-            }
+            case "mat" -> GardenBeds.weed(l,b,t);
             case "stake" -> {
-                if(!s.canSurvive(l,b)) return false;
-                for(Mob mob:l.getEntitiesOfClass(Mob.class,new AABB(b).inflate(.6)))
-                    if(mob instanceof Animal) push(mob,mob.position().subtract(b.getCenter()).multiply(1,0,1).normalize().scale(.25));
+                if (!s.canSurvive(l,b)) return false;
+                GardenBeds.protect(l,b);
             }
+            case "hedge" -> { return GardenBeds.turn(l,b,t); }
             case "window","seat","vacant" -> {
                 if(l.getGameTime()%60==0) for(Mob m:l.getEntitiesOfClass(Mob.class,new AABB(b).inflate(12),PerkAction::town)) {
                     if(m.distanceToSqr(b.getCenter())<3) { if(k.equals("seat")) { m.getNavigation().stop(); m.setPose(Pose.SITTING); start(m,"seated",120); } }

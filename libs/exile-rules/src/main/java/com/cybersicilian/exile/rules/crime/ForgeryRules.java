@@ -9,7 +9,7 @@ package com.cybersicilian.exile.rules.crime;
  * <p>The other papers are the same sheet with something more on it ({@link Marks}): a pressed seal (Seal Copy, 45)
  * and aged ink make it likelier to be taken; a confession (Pin It on Them) clears heat however grave, the mark moved
  * to "a stranger"; a hand of Letters Patent (99) makes a title's writ, which clears any heat and turns the watch away
- * for a season. A toll writ (Trade Writ) is shown at a toll post instead of coin ({@link #writChance}).
+ * for a season. A toll writ (Trade Writ) is shown at a toll post instead of beads ({@link #writChance}).
  */
 public final class ForgeryRules {
     /** Steady Hand: forged papers pass a quick look. */
@@ -18,7 +18,7 @@ public final class ForgeryRules {
     public static final int FORGED_PARDON = 70;
     /** The gravest heat a forged pardon clears (the doc's "a mark of severity 2 or less"). */
     public static final int PARDON_SEVERITY = 2;
-    /** What a paper seen through weighs as fraud, in copper, a step of severity. */
+    /** What a paper seen through weighs as fraud, in garnets, a step of severity. */
     public static final long FRAUD_WORTH = 100;
     private static final double BASE = 0.30, SKILL = 0.35, STEADY = 0.15, GRAVE = 0.07;
 

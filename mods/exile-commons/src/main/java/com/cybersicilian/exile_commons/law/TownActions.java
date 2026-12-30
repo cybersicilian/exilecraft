@@ -2,6 +2,7 @@ package com.cybersicilian.exile_commons.law;
 
 import com.cybersicilian.exile_commons.law.fence.Fences;
 import com.cybersicilian.exile_commons.law.fence.FenceSale;
+import com.cybersicilian.exile_commons.law.watch.Watch;
 import com.cybersicilian.exile_commons.law.watch.WatchData;
 import com.cybersicilian.exile_commons.town.*;
 import com.cybersicilian.exile_commons.world.*;
@@ -78,6 +79,7 @@ final class TownActions implements FieldSociety.Town {
         var resident=person(p,m);
         var s=town.settlement;
         return switch(topic) {
+            case "weather" -> m instanceof TownspersonEntity g && Watch.questioning(p,g) ? "?" : "";
             case "pawn" -> {
                 long price=pawn(p,m,town,resident);
                 yield price>0 ? Purse.format(price) : "";
@@ -204,10 +206,19 @@ final class TownActions implements FieldSociety.Town {
         return true;
     }
 
+    @Override public boolean isFence(ServerPlayer p, Mob m) {
+        var town = here(p);
+        return town != null && m instanceof TownspersonEntity && m.isAlive() && m.level() == p.level()
+                && town.settlement.person(m.getUUID()).isPresent()
+                && Fences.fenceIn(p.serverLevel(),town.settlement.id).filter(m.getUUID()::equals).isPresent();
+    }
+
     @Override public boolean deal(ServerPlayer p,Mob m,String kind) {
         var town=here(p); var t=person(p,m);
         if(town==null || t==null) return false;
         switch(kind) {
+            case "weather": return m instanceof TownspersonEntity g && Watch.changeSubject(p,g);
+            case "loom": return m instanceof TownspersonEntity resident && resident.attend(p);
             case "pawn": {
                 long price=pawn(p,m,town,t);
                 if (price<=0) return false;
@@ -242,8 +253,8 @@ final class TownActions implements FieldSociety.Town {
             case "mediate": return ResidentAccounts.mediate(p, town, t, m);
             case "round": return ResidentAccounts.round(p, town, m);
             case "fence":
-                return m instanceof TownspersonEntity entity && Fences.fenceIn(p.serverLevel(),town.settlement.id).filter(t.id::equals).isPresent()
-                        && FenceSale.open(p,entity,town.settlement.id);
+                return m instanceof TownspersonEntity entity && isFence(p,m)
+                        && FenceSale.open(p,entity,town.settlement.id,true);
             case "lot": return StreetMarket.trade(p,town,t,m,List.of(p.getMainHandItem(),p.getOffhandItem()));
             case "introduce":
                 var second=other(p,m); if(second==null) return false;

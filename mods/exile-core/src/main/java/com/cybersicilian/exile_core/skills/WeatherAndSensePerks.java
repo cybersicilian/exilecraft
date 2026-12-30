@@ -24,8 +24,6 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.PrimedTnt;
-import net.minecraft.world.entity.monster.Enemy;
-import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ChunkPos;
@@ -48,8 +46,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  *       feel the first drops, though the sky is clear.</li>
  *   <li><b>Count the Seconds</b> ({@code storm_chasing.count_the_seconds}): a lightning strike in sight shows how far
  *       off it fell on a dial, and a near one is marked.</li>
- *   <li><b>One Eye Open</b> ({@code getting_ambushed.one_eye_open}): asleep, you wake as soon as a hostile comes near
- *       the bed.</li>
+ *   <li><b>One Eye Open</b> ({@code getting_ambushed.one_eye_open}): a hostile or a stranger stepping near the bed wakes you.</li>
  *   <li><b>Soul Sight</b> ({@code lich.soul_sight}): a faint soul light hangs over every creature near death.</li>
  *   <li><b>Dark Eyes</b> ({@code vampire.dark_eyes}): in darkness your eyes open to it.</li>
  *   <li><b>Sniff Powder</b> ({@code bomb_squad.sniff_powder}): gunpowder, TNT and lit charges a few blocks off, in the
@@ -107,6 +104,7 @@ public final class WeatherAndSensePerks {
     private WeatherAndSensePerks() {}
 
     public static void init() {
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, AmbushSense::step);
         NeoForge.EVENT_BUS.addListener(WeatherAndSensePerks::onTick);
         NeoForge.EVENT_BUS.addListener(WeatherAndSensePerks::onJoin);
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent e) ->
@@ -117,7 +115,6 @@ public final class WeatherAndSensePerks {
         if (!(event.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
         ServerLevel level = p.serverLevel();
         int t = p.tickCount;
-        if (t % 10 == 0 && p.isSleeping() && ExileSkills.has(p, ONE_EYE_OPEN)) oneEyeOpen(p, level);
         if (t % 20 == 0) {
             Senses s = senses(p);
             if (ExileSkills.has(p, SOUL_SIGHT)) soulSight(p, level);
@@ -164,11 +161,8 @@ public final class WeatherAndSensePerks {
         }
     }
 
-    /** One Eye Open: a hostile within reach of the bed wakes the sleeper at once. */
-    private static void oneEyeOpen(ServerPlayer p, ServerLevel level) {
-        if (FeatKit.feat(p, "heavy_sleeper")) return;
-        AABB near = p.getBoundingBox().inflate(WAKE_REACH);
-        if (level.getEntitiesOfClass(Mob.class, near, m -> m instanceof Enemy && m.isAlive()).isEmpty()) return;
+    static void oneEyeOpen(ServerPlayer p) {
+        if (!p.isSleeping() || FeatKit.feat(p, "heavy_sleeper") || !ExileSkills.has(p, ONE_EYE_OPEN)) return;
         p.stopSleepInBed(true, true);
         p.playNotifySound(SoundEvents.PLAYER_BREATH, SoundSource.PLAYERS, 0.8f, 1.3f);
         ExileXp.awardFirst(p, Skill.named("getting_ambushed"), 4.0, "one_eye_open");

@@ -37,7 +37,7 @@ final class WaysOut {
 
     private static Component tale(Ask a) {
         if (!talesHere(a)) return Ask.line(TalkLines.ANYTHING);
-        LawPerks.tellTale(a.level(), a.townId(), a.me());
+        if (!LawPerks.tellTale(a.player(),a.town(),a.entity())) return Ask.line(TalkLines.ANYTHING);
         return Ask.line(TalkLines.TALL_TALE_DONE);
     }
 

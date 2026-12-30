@@ -1532,7 +1532,7 @@
  },
  "fencing.back_room": {
   "needs": "a fence",
-  "how": "Ask the town's fence to hide you; the watch stops hunting you while you stay near it, two minutes at most."
+  "how": "Ask the fence for cover. Stay within ten blocks. Moving away, changing bodies or leaving the world ends cover."
  },
  "fencing.far_from_home": {
   "needs": "marked goods",
@@ -1719,12 +1719,12 @@
   "how": "Works by itself: wild crops you forage drop seed of a fresh line for the breeder."
  },
  "forgery.aged_ink": {
-  "needs": "ink and paper",
-  "how": "Works by itself: a forged paper looks years old, and is taken a little more readily."
+  "needs": "a blank sheet and ink or a traced signature",
+  "how": "Look for faded ink on your forged papers and toll writs. It helps both pass inspection."
  },
  "forgery.copyist": {
-  "needs": "a map or book and paper",
-  "how": "Copy a map or book in one go; it's lawful."
+  "needs": "a lawful filled map or signed book and off-hand blank paper or parchment",
+  "how": "Alt + Use · Spend one sheet to copy it. A second-generation book cannot be copied."
  },
  "forgery.masterwork": {
   "needs": "",
@@ -1732,11 +1732,11 @@
  },
  "forgery.pin_it_on_them": {
   "needs": "a forged confession",
-  "how": "Works by itself: the papers you forge are confessions in a stranger's name. Taken at a guard's stop, one clears your heat however grave."
+  "how": "A guard who accepts your confession blames a stranger. At Forgery 99, Letters Patent take precedence."
  },
  "forgery.trade_writ": {
   "needs": "a forged toll writ",
-  "how": "With no town after you, forge at a desk: it makes a toll writ. A toll post takes it in place of beads, once; seen through, it is fraud."
+  "how": "With no town after you, forge at a desk. A staffed post takes one writ for a toll. If exposed, you still owe the toll and face fraud."
  },
  "freeloading.dine_and_dash": {
   "needs": "a tavern merchant",
@@ -1759,24 +1759,24 @@
   "how": "Alt + Use · Ask for two garnet beads. Once a day, with no repayment."
  },
  "gardening.cutting": {
-  "needs": "shears",
-  "how": "Clip a flower or bush with shears to take a cutting you can plant elsewhere."
+  "needs": "shears and a garden flower or shrub",
+  "how": "Alt + Use · Take one cutting a day. Clip the lower half of a tall flower or a ripe berry bush."
  },
  "gardening.deadhead": {
-  "needs": "shears",
-  "how": "Clip a spent flower with shears and it blooms again sooner."
+  "needs": "shears and a seasonal seed head",
+  "how": "Alt + Use · Clip the spent head. Pick the new bloom by hand after a minute for two flowers."
  },
  "gardening.evergreen": {
-  "needs": "a garden",
-  "how": "Works by itself: a garden you keep stays in bloom through winter."
+  "needs": "one honeycomb and a winter wildflower",
+  "how": "Alt + Use · Protect the seasonal flowers in a five-by-five bed through the local winter."
  },
  "gardening.hedge_maze": {
-  "needs": "shrubs",
-  "how": "Works by itself: mobs that wander into a hedge maze you planted lose their way."
+  "needs": "shears and two planted hedges",
+  "how": "Alt + Use · Trim the middle of a three-block row facing another across a one-block path. Pursuers lose you here for four days."
  },
  "gardening.trellis": {
-  "needs": "climbing flower seeds",
-  "how": "Plant a climbing flower beside a wall or fence and it grows up it."
+  "needs": "a flowering azalea and off-hand bone meal",
+  "how": "Alt + Use · Train flowering leaves up the side of a wall or fence, up to four blocks high."
  },
  "gemcutting.bezel": {
   "needs": "a socketed gem",
@@ -1844,15 +1844,15 @@
  },
  "getting_ambushed.check_corners": {
   "needs": "",
-  "how": "Peek round a corner to see what's behind it for a moment."
+  "how": "Face along the wall toward an open corner. Only you see the outline, out to ten blocks."
  },
  "getting_ambushed.counter_ambush": {
   "needs": "a weapon",
-  "how": "Strike within a second of being ambushed for a critical hit."
+  "how": "Turn and strike after taking damage from behind. A blocked blow gives no opening."
  },
  "getting_ambushed.i_knew_it": {
   "needs": "",
-  "how": "Works by itself: once a day, whatever ambushed you is marked for every ally."
+  "how": "Take a hit from behind or out of sight. Your party in this world can see the attacker’s outline for thirty seconds."
  },
  "getting_ambushed.jumpy": {
   "needs": "",
@@ -2488,7 +2488,7 @@
  },
  "intimidation.bogeyman": {
   "needs": "",
-  "how": "Works by itself: your name in a town's rumours keeps every witness there quiet."
+  "how": "Scare a witness into silence. For a week, the town repeats your name and witnesses there keep quiet."
  },
  "intimidation.good_cop": {
   "needs": "a groupmate",
@@ -2792,7 +2792,7 @@
  },
  "lying.lost_my_way": {
   "needs": "",
-  "how": "Works by itself: a guard who sees you trespass tells you the way out and makes no report."
+  "how": "Cross a door you picked. Follow the guard back out before the escort ends."
  },
  "lying.seeds_of_doubt": {
   "needs": "",
@@ -2800,7 +2800,7 @@
  },
  "lying.tall_tale": {
   "needs": "a townsperson who doesn't dislike you",
-  "how": "In a town where you have heat, tell a townsperson a story: the watch looks the wrong way for two minutes. Once a day in each town."
+  "how": "When you have heat, tell a resident a story. The watch searches the false trail for two minutes. Once per day in each town."
  },
  "lying.wasn_t_me": {
   "needs": "a witness and a mob nearby",
@@ -5873,8 +5873,8 @@
   "how": "Alt + Use · Leave a sign by the fence."
  },
  "fencing.hand_sign": {
-  "needs": "a fence",
-  "how": "Alt + Use · Signal for the back shelf."
+  "needs": "a town’s resident fence",
+  "how": "Alt + Use · Ask for ink and paper from the back shelf or sell marked goods without washing them."
  },
  "firemaking.feather_stick": {
   "needs": "stick and off-hand knife or axe",
@@ -5885,20 +5885,20 @@
   "how": "Watch the same lit campfire under open sky for three seconds. Look for sun, rain, snow or lightning."
  },
  "forgery.trace": {
-  "needs": "paper and a signed book in the off hand",
-  "how": "Alt + Use · Trace the author’s signature."
+  "needs": "blank paper or parchment and an unmarked signed book in the off hand",
+  "how": "Alt + Use · Trace the signature. Crouch and use the tracing at a desk with your other hand empty."
  },
  "forgery.blot": {
-  "needs": "quill book and off-hand bread",
-  "how": "Alt + Use · Lift the ink."
+  "needs": "a recently edited book and quill and off-hand bread",
+  "how": "Alt + Use · Check the wet page number on the book. Blot that page within a minute of saving."
  },
  "gardening.weed_mat": {
-  "needs": "sacking or wool",
-  "how": "Alt + Use · Suppress weeds at a plant."
+  "needs": "wool and a crop or flower",
+  "how": "Alt + Use · Cover a bed for four days. Two nearby weeds make one bone meal."
  },
  "gardening.stake": {
-  "needs": "stick",
-  "how": "Alt + Use · Stake a flower upright."
+  "needs": "a stick and a crop or flower",
+  "how": "Alt + Use · Stake a bed for four days. Keep animals back and protect the surrounding farmland."
  },
  "gift_giving.wrap": {
   "needs": "one stack and off-hand paper",
@@ -5950,7 +5950,7 @@
  },
  "intimidation.loom": {
   "needs": "a seated resident",
-  "how": "Alt + Use · Command their attention."
+  "how": "Alt + Use · Stand over the resident to hold their attention until you move away."
  },
  "intimidation.break_something": {
   "needs": "a pot",
@@ -5977,8 +5977,8 @@
   "how": "Alt + Use · Give them a convincing explanation before they report you."
  },
  "lying.change_the_subject": {
-  "needs": "a guard",
-  "how": "Alt + Use · Distract a questioning guard with the weather."
+  "needs": "a guard questioning you",
+  "how": "Alt + Use · Talk about the weather to end this stop. Your heat stays."
  },
  "middle_management.open_door": {
   "needs": "",
@@ -6022,7 +6022,7 @@
  },
  "pickpocketing.window_shop": {
   "needs": "",
-  "how": "Look at a mark from behind."
+  "how": "Sneak behind a mark and open their pockets. Read the silhouettes before choosing what to lift."
  },
  "pickpocketing.cutpurse": {
   "needs": "a knife",
@@ -6282,7 +6282,7 @@
  },
  "getting_ambushed.one_eye_open": {
   "needs": "",
-  "how": "Sleep."
+  "how": "Sleep normally. Quiet steps and party members do not wake you. Heavy Sleeper still wins."
  },
  "getting_lost.retrace": {
   "needs": "",

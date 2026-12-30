@@ -23,6 +23,7 @@ import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.hints.ExileHints;
 import com.cybersicilian.exile_core.purse.Purse;
 import com.cybersicilian.exile_core.skills.ExileSkills;
+import com.cybersicilian.exile_core.world.weather.Sky;
 import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.HashMap;
@@ -44,6 +45,27 @@ import net.minecraft.world.item.ItemStack;
  * player at a time, kept here by character id and not saved.
  */
 final class Challenge {
+    private static final String WEATHER = "watch.weather";
+    private static final String SUBJECT = "lying.change_the_subject";
+
+    static boolean questioning(ServerPlayer p,TownspersonEntity g) {
+        return g.isAlive() && g.isGuard() && !g.isSleeping() && g.level()==p.level() && g.distanceToSqr(p)<=36
+                && g.getTarget()!=p && line(p,g).isPresent() && ExileSkills.has(p,SUBJECT)
+                && g.getPersistentData().getLong("subject/"+Characters.id(p))<=p.level().getGameTime();
+    }
+
+    static Optional<Component> weather(ServerPlayer p,TownspersonEntity g) {
+        if (!questioning(p,g)) return Optional.empty();
+        UUID who=Characters.id(p);
+        STOPS.remove(who);
+        g.forgetQuestion(p);
+        g.getPersistentData().putLong("subject/"+who,p.level().getGameTime()+1200);
+        var pos=p.blockPosition();
+        var sky=Sky.thunderingNear(p.level(),pos) ? "⚡" : Sky.rainingNear(p.level(),pos) ? "☂" : "☀";
+        return Optional.of(Component.translatableWithFallback("exile_commons.watch.weather",
+                "%s  Some weather today. Now, what was I asking you?",sky));
+    }
+
     static final String PAY = "watch.pay", GOODS = "watch.goods", COME = "watch.come", GREASE = "watch.grease",
             BRIBE = "watch.bribe", THREATEN = "watch.threaten", LIE = "watch.lie", WALK = "watch.walk",
             BANKRUPT = "watch.bankrupt", FORGED = "watch.forged";
@@ -167,6 +189,8 @@ final class Challenge {
         if (ExileSkills.has(p, LawPerks.BANKRUPTCY) && LawPerks.canGoBankrupt(p, town.settlement.id)) {
             out.add(new Talk.Option(BANKRUPT, line("option.bankrupt")));   // Tax Evasion 90
         }
+        if (questioning(p,guard)) out.add(new Talk.Option(WEATHER,
+                Component.translatableWithFallback("exile_commons.watch.option.weather","Change the Subject")));
         out.add(new Talk.Option(WALK, line("option.walk")));
         return out;
     }
@@ -181,6 +205,7 @@ final class Challenge {
         Standing st = Law.standing(p.serverLevel(), town.settlement.id, who);
         long fine = st.fineCopper();
         return Optional.ofNullable(switch (option) {
+            case WEATHER -> weather(p,guard).orElse(held(s));
             case PAY -> pay(p, guard, town, fine, LawEnds.Clearance.FINE_PAID, "paid", false);
             case GOODS -> pay(p, guard, town, WatchRules.goodsFine(fine), LawEnds.Clearance.GOODS_RETURNED, "goods_back", true);
             case GREASE -> grease(p, guard, town, st);

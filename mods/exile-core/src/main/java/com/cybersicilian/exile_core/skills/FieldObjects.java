@@ -5,7 +5,6 @@ import com.cybersicilian.exile_core.cue.Cue;
 import java.util.*;
 import net.minecraft.core.*;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -40,6 +39,7 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 final class FieldObjects {
     static void init() {
         NeoForge.EVENT_BUS.addListener(CollectionBook::collect);
+        NeoForge.EVENT_BUS.addListener(DocumentWork::tooltip);
         NeoForge.EVENT_BUS.addListener(FieldObjects::use);
         NeoForge.EVENT_BUS.addListener(FieldObjects::enchant);
         NeoForge.EVENT_BUS.addListener(FieldObjects::grind);
@@ -70,10 +70,12 @@ final class FieldObjects {
                 c -> c.edit() && c.at(".*bookshelf"), BookWork::spines);
         add("enchanting.dog_ear", "an enchanted book and compatible off-hand gear", "Cycle pages away from the bench. At the Arcana bench, apply the marked page or the first compatible one to off-hand gear.",
                 c -> c.h.is(Items.ENCHANTED_BOOK) && c.h.getCount() == 1 && mayStrip(c.p,c.h), BookWork::dogEar);
-        add("forgery.trace", "paper and a signed book in the off hand", "Trace the author’s signature.",
-                c -> c.h.is(Items.PAPER) && c.o.has(DataComponents.WRITTEN_BOOK_CONTENT), c -> c.make(named(Items.PAPER,c.o.get(DataComponents.WRITTEN_BOOK_CONTENT).author())));
-        add("forgery.blot", "quill book and off-hand bread", "Lift the ink.",
-                c -> c.h.has(DataComponents.WRITABLE_BOOK_CONTENT) && c.o.is(Items.BREAD), c -> { c.h.set(DataComponents.WRITABLE_BOOK_CONTENT,WritableBookContent.EMPTY); c.o.shrink(1); return true; });
+        add("forgery.trace", "blank paper or parchment and an unmarked signed book in the off hand", "Trace the signature. Crouch and use the tracing at a desk with your other hand empty.",
+                c -> !DocumentWork.tracing(c.h,c.o).isEmpty(), c -> c.make(DocumentWork.tracing(c.h,c.o)));
+        add("forgery.blot", "a recently edited book and quill and off-hand bread", "Check the wet page number on the book. Blot that page within a minute of saving.",
+                DocumentWork::canBlot, c -> DocumentWork.blot(c.h,c.o,c.now));
+        add("forgery.copyist", "a lawful filled map or signed book and off-hand blank paper or parchment", "Spend one sheet to copy it. A second-generation book cannot be copied.",
+                c -> !DocumentWork.copy(c.h,c.o).isEmpty(), DocumentWork::copy);
         add("gift_giving.wrap", "one stack and off-hand paper", "Wrap a stack. Anyone can use the parcel to open it.",
                 c -> !c.h.isEmpty() && c.o.is(Items.PAPER) && packable(c.h), c -> wrap(c));
         add("gift_giving.gift_card", "a wrapped gift and off-hand named paper", "Add the paper’s line to the gift.",

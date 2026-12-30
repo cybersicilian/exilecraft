@@ -7,6 +7,7 @@ import com.cybersicilian.exile_commons.ExileCommons;
 import com.cybersicilian.exile_commons.registry.CommonsRegistries;
 import com.cybersicilian.exile_commons.town.Townsperson;
 import com.cybersicilian.exile_commons.world.TownShop;
+import com.cybersicilian.exile_commons.law.Law;
 import com.cybersicilian.exile_commons.world.TownShopGameTest;
 import com.cybersicilian.exile_commons.world.TownspersonEntity;
 import com.cybersicilian.exile_core.data.ExileXp;
@@ -76,6 +77,37 @@ public final class FenceGameTest {
         } finally {
             seller.containerMenu=seller.inventoryMenu;
             com.cybersicilian.exile_core.api.MockPlayers.leave(seller);
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "perk_verbs")
+    public static void handSignSkipsWashingAndReusedWindowsCannotSell(GameTestHelper h) {
+        var shop = TownShopGameTest.shop(h, "butcher");
+        var fence = fence(h, shop);
+        var p = com.cybersicilian.exile_core.api.MockPlayers.join(h, "fence_sign");
+        try {
+            var host = com.cybersicilian.exile_core.skills.FieldSociety.host;
+            com.cybersicilian.exile_core.api.MockPlayers.trained(p, fence.blockPosition(), Skill.named("fencing"), 99, "fencing.hand_sign");
+            var goods = marked(new ItemStack(grain(), GRAIN));
+            p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, goods);
+            long before = Purse.balance(p);
+            h.assertTrue(host.isFence(p, fence) && !host.isFence(p, shop.entity()) && host.deal(p, fence, "fence"),
+                    "signal only the resident fence");
+            var window = (MerchantMenu) p.containerMenu;
+            h.assertTrue(fence.getOffers().stream().anyMatch(o->o.getResult().is(net.minecraft.world.item.Items.INK_SAC))
+                    && fence.getOffers().stream().anyMatch(o->o.getResult().is(net.minecraft.world.item.Items.PAPER)),
+                    "Hand Sign should reveal ink and paper on the back shelf");
+            h.assertTrue(ShopValues.quote(p, window, goods).isPresent() && Purse.balance(p) == before && Law.stolen(goods),
+                    "opening the counter must not wash the goods");
+            var other = new MerchantMenu(window.containerId, p.getInventory(), shop.entity());
+            p.containerMenu = other;
+            h.assertTrue(ShopValues.quote(p, other, goods).isEmpty() && ShopValues.sell(p, other, goods) == 0
+                    && goods.getCount() == GRAIN, "a different counter reused the window number");
+            p.containerMenu = window;
+            p.closeContainer();
+        } finally {
+            com.cybersicilian.exile_core.api.MockPlayers.leave(p);
         }
         h.succeed();
     }

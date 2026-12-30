@@ -36,7 +36,13 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * <p>Hoppers and pipes still reach a locked container: a lock keeps people out, not machines (docs/crime/thief.md,
  * #1449 item 3).
  */
-final class LockEvents {
+public final class LockEvents {
+    /** The side from which this visitor picked the door, available through the trespass report. */
+    public static Optional<Vec3> approach(ServerPlayer p,BlockPos door) {
+        var w=WATCHES.get(p.getUUID());
+        return w!=null && w.level==p.level() && w.door.equals(door) ? Optional.of(w.from) : Optional.empty();
+    }
+
     /** After a door pick: report trespass once the picker is this far through it, on its other side. */
     private static final double THROUGH = 0.6, NEAR = 4;
 
@@ -160,8 +166,11 @@ final class LockEvents {
             return;
         }
         if (through(p, w)) {
-            WATCHES.remove(p.getUUID());
-            LockPicking.report(w.level, w.door, p, CrimeKind.TRESPASS, w.owner);
+            try {
+                LockPicking.report(w.level, w.door, p, CrimeKind.TRESPASS, w.owner);
+            } finally {
+                WATCHES.remove(p.getUUID(),w);
+            }
         }
     }
 

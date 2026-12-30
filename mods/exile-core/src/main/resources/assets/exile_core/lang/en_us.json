@@ -4199,6 +4199,8 @@
   "tooltip.exile_core.artefact": "✦ Artefact: the only one",
   "tooltip.exile_core.artefact.pending": "✦ Artefact: yours when you take it, if nobody makes it first",
   "tooltip.exile_core.measure": "Holds %s of %s mB",
+  "item.exile_core.tracing": "Traced Signature of %s",
+  "tooltip.exile_core.wet_page": "Wet ink on page %s",
   "tooltip.exile_core.fish_undersized": "Undersized: keep from %s cm; at Fishing 45, crouch and use toward water to let it go",
   "exile_core.nearby.title": "Nearby (%s blocks)",
   "exile_core.nearby.search": "Search nearby storage",

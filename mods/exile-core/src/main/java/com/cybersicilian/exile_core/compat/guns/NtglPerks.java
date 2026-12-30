@@ -239,6 +239,9 @@ public final class NtglPerks {
             event.setCanceled(true);
             return;
         }
+        if (!event.isCanceled() && shot.getShooter() instanceof ServerPlayer
+                && event.getRayTrace() instanceof net.minecraft.world.phys.EntityHitResult)
+            com.cybersicilian.exile_core.skills.WarningShots.impact(shot,event.getRayTrace());
         if (event.isCanceled() || !(shot.getShooter() instanceof ServerPlayer p) || !NicheActs.real(p)
                 || !(event.getRayTrace() instanceof net.minecraft.world.phys.BlockHitResult hit)
                 || hit.getType() != net.minecraft.world.phys.HitResult.Type.BLOCK) return;
@@ -248,6 +251,7 @@ public final class NtglPerks {
             event.setCanceled(true);
             return;
         }
+        com.cybersicilian.exile_core.skills.WarningShots.impact(shot,hit);
         if (carried(p,gun) && !gun.is(SIDEARMS))
             com.cybersicilian.exile_core.skills.GunPractice.strike(p,gun,shot,hit.getBlockPos());
     }
@@ -257,6 +261,7 @@ public final class NtglPerks {
                 || !(shot.getShooter() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
         ItemStack gun = shot.getWeapon();
         if (gun == null || gun.isEmpty()) return;
+        com.cybersicilian.exile_core.skills.WarningShots.launch(p,shot);
         boolean braced = com.cybersicilian.exile_core.skills.GunsmithShots.fire(p,shot,gun);
         if (fanning) return;
         com.cybersicilian.exile_core.skills.FieldShots.round(p,shot,gun);

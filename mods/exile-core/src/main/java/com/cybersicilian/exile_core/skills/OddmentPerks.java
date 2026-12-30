@@ -10,21 +10,14 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
-import net.minecraft.tags.BlockTags;
-import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.item.component.CustomData;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
-import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 /**
  * Small perks on everyday things (#2421):
@@ -41,14 +34,12 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 public final class OddmentPerks {
     public static final String JURY_RIG = "salvage.jury_rig", CUTTING = "gardening.cutting", BRAIN_FREEZE = "shivering.brain_freeze",
             COFFEE_RUN = "insomnia.coffee_run";
-    static final int CUTTING_EVERY = 10;
     static final double MENDED = 0.9;
     private static final String RIGGED = "exile_jury_rigged";
 
     private OddmentPerks() {}
 
     public static void init() {
-        NeoForge.EVENT_BUS.addListener(OddmentPerks::onUseBlock);
         NeoForge.EVENT_BUS.addListener(OddmentPerks::onDrink);
     }
 
@@ -65,18 +56,6 @@ public final class OddmentPerks {
         CustomData.update(DataComponents.CUSTOM_DATA, stack, t -> t.putBoolean(RIGGED, true));
         p.level().playSound(null, p.blockPosition(), SoundEvents.CHAIN_PLACE, SoundSource.PLAYERS, 0.6F, 1.3F);
         return Math.max(0, stack.getMaxDamage() - 1 - stack.getDamageValue());
-    }
-
-    /** Cutting. */
-    private static void onUseBlock(PlayerInteractEvent.RightClickBlock e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || !e.getItemStack().is(Tags.Items.TOOLS_SHEAR)) return;
-        BlockState s = e.getLevel().getBlockState(e.getPos());
-        if (!s.is(BlockTags.SMALL_FLOWERS) || !ExileSkills.has(p, CUTTING) || !NicheActs.real(p) || !NicheActs.rationed(p, "cutting", CUTTING_EVERY)) return;
-        e.setCanceled(true);
-        e.setCancellationResult(InteractionResult.SUCCESS);
-        Block.popResource(e.getLevel(), e.getPos(), new ItemStack(s.getBlock().asItem()));
-        e.getItemStack().hurtAndBreak(1, p, e.getHand() == net.minecraft.world.InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
-        e.getLevel().playSound(null, e.getPos(), SoundEvents.SHEEP_SHEAR, SoundSource.PLAYERS, 0.6F, 1.4F);
     }
 
     private static String path(ItemStack s) { return BuiltInRegistries.ITEM.getKey(s.getItem()).getPath(); }

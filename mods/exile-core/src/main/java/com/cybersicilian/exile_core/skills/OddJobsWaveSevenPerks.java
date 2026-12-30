@@ -149,33 +149,6 @@ public final class OddJobsWaveSevenPerks {
         BlockState state = level.getBlockState(pos);
         ItemStack held = p.getMainHandItem();
 
-        // Gardening: Deadhead (shears on flower spawns fresh bloom), Trellis (flower on fence/wall), Evergreen (flower protection)
-        if (p.isSecondaryUseActive() && state.is(BlockTags.FLOWERS)) {
-            if (held.is(Items.SHEARS) && ExileSkills.has(p, DEADHEAD)) {
-                ItemStack bloom = new ItemStack(state.getBlock().asItem());
-                if (!bloom.isEmpty() && !p.getInventory().add(bloom)) p.drop(bloom, false);
-                level.playSound(null, pos, SoundEvents.SHEEP_SHEAR, SoundSource.PLAYERS, 0.7f, 1.2f);
-                level.sendParticles(ParticleTypes.HAPPY_VILLAGER, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 6, 0.2, 0.2, 0.2, 0.02);
-                Cue.done(level, pos);
-                ExileXp.awardFirst(p, Skill.named("gardening"), 4.0, "deadhead:" + (level.getDayTime() / 24000L));
-                event.setCancellationResult(InteractionResult.SUCCESS);
-                event.setCanceled(true);
-                return;
-            }
-            if (ExileSkills.has(p, EVERGREEN)) {
-                level.sendParticles(ParticleTypes.HAPPY_VILLAGER, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 8, 0.3, 0.3, 0.3, 0.02);
-                Cue.done(level, pos);
-                ExileXp.awardFirst(p, Skill.named("gardening"), 5.0, "evergreen");
-            }
-        }
-        if (p.isSecondaryUseActive() && (state.is(BlockTags.FENCES) || state.is(BlockTags.WALLS))
-                && ExileSkills.has(p, TRELLIS) && held.is(Items.VINE)) {
-            level.sendParticles(ParticleTypes.HAPPY_VILLAGER, pos.getX() + 0.5, pos.getY() + 0.8, pos.getZ() + 0.5, 8, 0.3, 0.3, 0.3, 0.02);
-            Cue.done(level, pos);
-            ExileXp.awardFirst(p, Skill.named("gardening"), 4.0, "trellis");
-            return;
-        }
-
         // Getting Lost: Lucky Find — opening an empty container while far from spawn guarantees a find
         if (level.getBlockEntity(pos) instanceof Container box && ExileSkills.has(p, LUCKY_FIND)) {
             if (box.isEmpty() && pos.distSqr(level.getSharedSpawnPos()) > 256.0 * 256.0) {
@@ -290,25 +263,7 @@ public final class OddJobsWaveSevenPerks {
         if (!(event.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
         if (event.getHand() != InteractionHand.MAIN_HAND) return;
         ServerLevel level = p.serverLevel();
-        ItemStack held = p.getMainHandItem();
-
-        // Forgery: Copyist
-        if (p.isSecondaryUseActive() && (held.is(Items.PAPER) || held.is(Items.FILLED_MAP) || held.is(Items.WRITTEN_BOOK))) {
-            boolean any = false;
-            if (ExileSkills.has(p, COPYIST) && (held.is(Items.FILLED_MAP) || held.is(Items.WRITTEN_BOOK))) {
-                ItemStack copy = held.copyWithCount(1);
-                if (!p.getInventory().add(copy)) p.drop(copy, false);
-                ExileXp.awardFirst(p, Skill.named("forgery"), 4.0, "copyist");
-                any = true;
-            }
-            // Aged Ink, Trade Writ, Pin It on Them and Masterwork are read where a paper is forged and shown
-            // (Commons' law/Forgery, #1501): they do nothing to a bare sheet waved in the air.
-            if (any) {
-                level.playSound(null, p.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.8f, 1.0f);
-                Cue.done(level, p.blockPosition());
-                return;
-            }
-        }
+        // Copyist is an explicit choice in FieldObjects. Forgery checks the other four perks at the desk or stop.
 
         // Legend Of The Road: the real behaviour lives with the law now (#1501).
 
@@ -350,16 +305,6 @@ public final class OddJobsWaveSevenPerks {
         if (!(event.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
         if (p.tickCount % 20 != 0) return;
         ServerLevel level = p.serverLevel();
-
-        // Gardening: Hedge Maze — mobs walking next to leaves/hedges lose their way
-        if (ExileSkills.has(p, HEDGE_MAZE)) {
-            for (Mob mob : level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(16.0), m -> m instanceof Enemy && m.isAlive())) {
-                if (level.getBlockState(mob.blockPosition().north()).is(BlockTags.LEAVES)
-                        || level.getBlockState(mob.blockPosition().south()).is(BlockTags.LEAVES)) {
-                    mob.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 1, false, false));
-                }
-            }
-        }
 
         // Getting Lost: Bushwhack — brush, shallow water and snow don't slow you far from spawn
         if (ExileSkills.has(p, BUSHWHACK) && p.blockPosition().distSqr(level.getSharedSpawnPos()) > 128.0 * 128.0) {

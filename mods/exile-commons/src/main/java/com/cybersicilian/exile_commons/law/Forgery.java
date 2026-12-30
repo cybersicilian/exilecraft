@@ -13,6 +13,7 @@ import com.cybersicilian.exile_commons.registry.CommonsRegistries;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.crafting.RoleMaterials;
+import com.cybersicilian.exile_core.skills.DocumentWork;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.event.NicheActs;
@@ -64,7 +65,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  * in the pack is spent to press a wax seal on it, Aged Ink ages it (both make it likelier to be taken), and with Pin It
  * on Them it is a confession in a stranger's name, which clears heat however grave. A hand of Letters Patent (99)
  * makes a title's writ: taken, it clears any heat and the town's watch looks away for a season. With Trade Writ and no
- * town after them, a forger makes a toll writ instead ({@link #writ}), shown at a toll post in place of coin
+ * town after them, a forger makes a toll writ instead ({@link #writ}), shown at a toll post in place of beads
  * ({@link #showWrit}). A deed and a letter of introduction are not forged: the pack has no letter, and an outpost
  * deed's worth is the town's standing, which no paper carries (DESIGN-CALLS, "Forgery's other papers").
  *
@@ -106,17 +107,28 @@ public final class Forgery {
             } else if (tag.getBoolean(CONFESSION)) {
                 lines.add(Component.translatable("item.exile_commons.forged_paper.confession"));
             }
+            if (tag.getBoolean(AGED)) lines.add(Component.translatable("item.exile_commons.forged_paper.aged"));
             if (tag.getBoolean(SEALED)) lines.add(Component.translatable("item.exile_commons.forged_paper.sealed"));
         }
     }
 
     private static void onUse(PlayerInteractEvent.RightClickBlock e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p) || e.getHand() != InteractionHand.MAIN_HAND) return;
-        if (!p.isShiftKeyDown() || !RoleMaterials.blankSheet(p.getMainHandItem()) || !ink(p.getOffhandItem())) return;
+        if (!p.isShiftKeyDown() || !materials(p)) return;
         if (!desk(e.getLevel().getBlockState(e.getPos()))) return;
         forge(p, e.getPos());
         e.setCanceled(true);
         e.setCancellationResult(InteractionResult.SUCCESS);
+    }
+
+    private static boolean materials(ServerPlayer p) {
+        return p.getOffhandItem().isEmpty() ? DocumentWork.traced(p.getMainHandItem())
+                : RoleMaterials.blankSheet(p.getMainHandItem()) && ink(p.getOffhandItem());
+    }
+
+    private static void spend(ServerPlayer p) {
+        p.getMainHandItem().shrink(1);
+        if (!p.getOffhandItem().isEmpty()) p.getOffhandItem().shrink(1);
     }
 
     static boolean desk(BlockState state) {
@@ -128,7 +140,7 @@ public final class Forgery {
     }
 
     /**
-     * {@code p} forges at {@code desk}: a sheet of paper from the main hand and ink from the other become a forged
+     * {@code p} forges at {@code desk}: a traced signature or a blank sheet and an ink sac become a forged
      * paper for the town where their heat is hottest. Empty, with a no at the desk, when no town wants them.
      */
     static Optional<ItemStack> forge(ServerPlayer p, BlockPos desk) {
@@ -138,9 +150,8 @@ public final class Forgery {
         for (Standing st : Law.standings(level, who)) {
             Optional<SettlementData.Town> town = towns.town(st.town());
             if (st.heat() <= 0 || town.isEmpty()) continue;
-            if (!RoleMaterials.blankSheet(p.getMainHandItem()) || !ink(p.getOffhandItem())) break;
-            p.getMainHandItem().shrink(1);
-            p.getOffhandItem().shrink(1);
+            if (!materials(p)) break;
+            spend(p);
             int hand = level(p);
             ItemStack paper = paper(st.town(), town.get().settlement.name, hand, ExileSkills.bonus(p, PASSES),
                     marks(p, hand, ExileSkills.has(p, PIN_IT_ON_THEM)));
@@ -151,9 +162,8 @@ public final class Forgery {
             return Optional.of(paper);
         }
         // Nobody after them: a forger of Trade Writ makes a toll writ, good at any toll post.
-        if (ExileSkills.has(p, TRADE_WRIT) && RoleMaterials.blankSheet(p.getMainHandItem()) && ink(p.getOffhandItem())) {
-            p.getMainHandItem().shrink(1);
-            p.getOffhandItem().shrink(1);
+        if (ExileSkills.has(p, TRADE_WRIT) && materials(p)) {
+            spend(p);
             int hand = level(p);
             ItemStack paper = writ(hand, ExileSkills.bonus(p, PASSES), marks(p, hand, false));
             if (!p.getInventory().add(paper.copy())) p.drop(paper.copy(), false);
@@ -197,7 +207,7 @@ public final class Forgery {
         return stack(what);
     }
 
-    /** A forged toll writ: made out to no town, shown at any toll post in place of coin. */
+    /** A forged toll writ: made out to no town, shown at any toll post in place of beads. */
     public static ItemStack writ(int hand, double bonus, ForgeryRules.Marks marks) {
         CompoundTag what = written(hand, bonus, marks);
         what.putBoolean(WRIT, true);

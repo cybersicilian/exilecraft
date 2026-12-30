@@ -15,7 +15,7 @@ import com.cybersicilian.exile_core.skills.ExileSkills;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
+import java.util.WeakHashMap;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
@@ -37,64 +37,82 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 public final class FenceSale implements ShopValues.Fence {
     static final ResourceLocation SALE = ExileCommons.id("fence_sale");
     private static final String FENCING = "fencing";
-    private static final Map<UUID, Session> SESSIONS = new ConcurrentHashMap<>();
+    // Server thread only. A container number can be reused in the same login.
+    private static final Map<AbstractContainerMenu, Session> SESSIONS = new WeakHashMap<>();
 
-    /** A fence's window open to a player: the window's id, the fence and its town. */
-    private record Session(int containerId, UUID fence, UUID town) {}
+    private record Session(UUID customer, UUID fence, UUID town) {}
+
+    private static Session session(ServerPlayer p) {
+        Session s = SESSIONS.get(p.containerMenu);
+        return s != null && Characters.is(p, s.customer()) ? s : null;
+    }
 
     private FenceSale() {}
 
     static void init() {
         ShopValues.registerFence(new FenceSale());
         NeoForge.EVENT_BUS.addListener((PlayerContainerEvent.Close e) -> {
-            Session s = SESSIONS.get(e.getEntity().getUUID());
-            if (s != null && e.getContainer().containerId == s.containerId()) SESSIONS.remove(e.getEntity().getUUID());
+            if (e.getEntity() instanceof ServerPlayer) SESSIONS.remove(e.getContainer());
         });
-        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> SESSIONS.remove(e.getEntity().getUUID()));
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> {
+            if (e.getEntity() instanceof ServerPlayer p) SESSIONS.remove(p.containerMenu);
+        });
     }
 
     /** Opens {@code fence}'s window to {@code player}; false when the fence is serving someone else. */
     public static boolean open(ServerPlayer player, TownspersonEntity fence, UUID town) {
+        return open(player,fence,town,false);
+    }
+
+    public static boolean open(ServerPlayer player,TownspersonEntity fence,UUID town,boolean sign) {
         Player serving = fence.getTradingPlayer();
         if (serving != null && serving != player) return false;
+        var previous = player.containerMenu;
         fence.setTradingPlayer(player);
-        fence.openTradingScreen(player, fence.getDisplayName(), 1);
-        if (player.containerMenu instanceof MerchantMenu m) begin(player, m, fence.getUUID(), town);
+        if (sign && !fence.showShelf(player,town)) {
+            if (serving==null) fence.setTradingPlayer(null);
+            return false;
+        }
+        fence.openTradingScreen(player, sign ? net.minecraft.network.chat.Component.translatableWithFallback(
+                "exile_commons.fence.back_shelf","%s · Back Shelf",fence.getDisplayName()) : fence.getDisplayName(), 1);
+        if (!(player.containerMenu instanceof MerchantMenu m) || m == previous) {
+            if (serving == null) fence.setTradingPlayer(null);
+            return false;
+        }
+        begin(player, m, fence.getUUID(), town);
         return true;
     }
 
     /** Makes {@code menu} {@code fence}'s window for {@code player} (GameTests set one up by hand). */
     static void begin(ServerPlayer player, AbstractContainerMenu menu, UUID fence, UUID town) {
-        SESSIONS.put(player.getUUID(), new Session(menu.containerId, fence, town));
+        SESSIONS.put(menu, new Session(Characters.id(player), fence, town));
     }
 
     @Override
     public boolean keeps(ServerPlayer player, MerchantMenu menu) {
-        Session s = SESSIONS.get(player.getUUID());
-        return s != null && player.containerMenu == menu && menu.containerId == s.containerId();
+        return player.containerMenu == menu && session(player) != null;
     }
 
     @Override
     public Optional<ShopValues.Quote> quote(ServerPlayer player, ItemStack stack) {
-        long copper = Math.max(price(player, stack), banned(player, stack));
-        Session session = SESSIONS.get(player.getUUID());
-        if (session != null) copper = FenceJob.price(player,session.town(),session.fence(),copper,false);
-        return copper > 0 ? Optional.of(new ShopValues.Quote(copper, false)) : Optional.empty();
+        Session s = session(player);
+        if (s == null) return Optional.empty();
+        long base = Math.max(price(player, stack), banned(player, stack, s));
+        long value = FenceJob.price(player, s.town(), s.fence(), base, false);
+        return value > 0 ? Optional.of(new ShopValues.Quote(value, false)) : Optional.empty();
     }
 
     @Override
     public long sell(ServerPlayer player, ItemStack stack) {
-        long marked = price(player, stack), banned = banned(player, stack), copper = Math.max(marked, banned);
-        if (copper <= 0) return 0;
+        Session s = session(player);
+        if (s == null) return 0;
+        long marked = price(player, stack), banned = banned(player, stack, s), value = Math.max(marked, banned);
+        if (value <= 0) return 0;
         stack.setCount(0);
-        if (marked >= banned) NicheActs.credit(player, SALE, null, FenceRules.saleLevel(copper));
-        else com.cybersicilian.exile_commons.law.contraband.Smuggling.sold(player, copper);   // banned goods train Smuggling (#2720)
-        Session s = SESSIONS.get(player.getUUID());
-        if (s != null) {
-            traded(player, s);
-            return FenceJob.price(player,s.town(),s.fence(),copper,true);
-        }
-        return copper;
+        if (marked >= banned) NicheActs.credit(player, SALE, null, FenceRules.saleLevel(value));
+        else com.cybersicilian.exile_commons.law.contraband.Smuggling.sold(player, value);
+        traded(player, s);
+        return FenceJob.price(player, s.town(), s.fence(), value, true);
     }
 
     /**
@@ -112,9 +130,8 @@ public final class FenceSale implements ShopValues.Fence {
     }
 
     /** What this window's fence pays for goods its town bans (#2720); 0 outside a fence's window or for lawful goods. */
-    private static long banned(ServerPlayer player, ItemStack stack) {
-        Session s = SESSIONS.get(player.getUUID());
-        if (s == null || stack.isEmpty()) return 0;
+    private static long banned(ServerPlayer player, ItemStack stack, Session s) {
+        if (stack.isEmpty()) return 0;
         return SettlementData.get(player.getServer()).town(s.town())
                 .map(t -> com.cybersicilian.exile_commons.law.contraband.Smuggling.fencePrice(player, t, stack)).orElse(0L);
     }

@@ -205,11 +205,27 @@ public final class CrimePerks {
 
     /** Bogeyman: every witness of {@code town} still on the way to the watch about {@code who} thinks better of it. */
     public static int quiet(ServerLevel level, UUID town, UUID who) {
+        var player=Characters.awake(level.getServer(),who);
+        if (player!=null && ExileSkills.has(player,BOGEYMAN)) {
+            var law=LawData.get(level.getServer());
+            var news=law.rumours.getCompound(town.toString());
+            news.putLong("fear/"+who,Law.today(level)+7);
+            news.putString("name/"+who,Characters.name(player));
+            law.rumours.put(town.toString(),news);
+            law.setDirty();
+        }
         int dropped = 0;
         for (Law.Pending p : Law.pendingAgainst(level, who)) {
             if (p.town().equals(town)) dropped += Law.silence(level, p.witness(), who, LawEnds.Silence.SCARED_OFF);
         }
         return dropped;
+    }
+
+    /** A threat travels with the weekly news. The town remembers a name, not the account. */
+    public static Optional<String> rumour(ServerLevel level,UUID town,UUID who) {
+        var news=LawData.get(level.getServer()).rumours.getCompound(town.toString());
+        if (!news.contains("fear/"+who) || news.getLong("fear/"+who)<=Law.today(level)) return Optional.empty();
+        return Optional.of(news.getString("name/"+who));
     }
 
     // ---- Shakedown, Make an Example and Protection (Intimidation 45, 70, 99) ---------------------------------------

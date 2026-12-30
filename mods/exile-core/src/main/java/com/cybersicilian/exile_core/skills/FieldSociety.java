@@ -7,25 +7,20 @@ import java.util.*;
 import net.minecraft.core.*;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.*;
 import net.minecraft.tags.*;
-import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.*;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.animal.*;
 import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.*;
 import net.minecraft.world.item.*;
-import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.block.*;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.*;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.*;
@@ -54,6 +49,7 @@ public final class FieldSociety {
         default boolean callJailer(ServerPlayer p,BlockPos bars) { return false; }
         default boolean cellWall(ServerPlayer p,BlockPos wall) { return false; }
         default boolean guard(Mob entity) { return false; }
+        default boolean isFence(ServerPlayer player, Mob person) { return false; }
         default boolean hasFence(ServerLevel level, BlockPos wall) { return false; }
         default boolean road(ServerPlayer p) { return false; }
         default boolean guild(ServerPlayer p,BlockPos station) { return false; }
@@ -118,8 +114,8 @@ public final class FieldSociety {
         add("doing_time.tin_cup", "a bowl or cup and reachable cell bars", "Call a jailer to the outside of your cell bars.",
                 c -> c.at(".*bars") && c.hand("bowl|.*cup|.*mug") && host!=null && host.cellWall(c.p,c.b),
                 FieldSociety::summon);
-        add("fencing.hand_sign", "a fence", "Signal for the back shelf.",
-                c -> speaker(c), c -> host.deal(c.p,c.mob,"fence"));
+        add("fencing.hand_sign", "a town’s resident fence", "Ask for ink and paper from the back shelf or sell marked goods without washing them.",
+                c -> speaker(c) && host.isFence(c.p,c.mob), c -> host.deal(c.p,c.mob,"fence"));
         add("freeloading.hover", "an awake cook or baker", "Ask the cook for a taste. A cook offers one each day.",
                 c -> speaker(c) && !active(c.mob,"sample") && !host.story(c.p,c.mob,"sample").isEmpty(),
                 c -> {
@@ -150,8 +146,10 @@ public final class FieldSociety {
                 c -> c.h.isEmpty(), c -> hug(c.p,2));
         add("hugging.open_arms", "empty arms", "Invite a running friend to hug.",
                 c -> c.h.isEmpty() && c.o.isEmpty(), c -> c.buff("arms",200));
-        add("intimidation.loom", "a seated resident", "Command their attention.",
-                c -> speaker(c) && (c.mob.isPassenger() || c.mob.getPose()==Pose.SITTING), c -> halt(c));
+        add("intimidation.loom", "a seated resident", "Stand over the resident to hold their attention until you move away.",
+                c -> speaker(c) && (c.mob.isPassenger() || c.mob.getPose()==Pose.SITTING)
+                        && !c.p.isShiftKeyDown() && c.p.distanceToSqr(c.mob)<=9 && c.p.hasLineOfSight(c.mob),
+                c -> host.deal(c.p,c.mob,"loom"));
         add("linguistics.phrasebook", "a book and a foreign speaker", "Record two phrases. Use the book to greet or crouch-use to give thanks.",
                 c -> speaker(c) && c.h.is(Items.BOOK) && Tongues.of(c.mob).isPresent(), c -> {
             var tongue=Tongues.of(c.mob).orElseThrow();
@@ -164,8 +162,8 @@ public final class FieldSociety {
                 c -> c.block && allowed(c.p,c.b) && c.s.is(BlockTags.WOODEN_DOORS) && c.hand(".*(lockpick|lock_pick).*"), c -> rake(c));
         add("lying.straight_face","a friendly townsperson","Give them a convincing explanation before they report you.",
                 c -> speaker(c), c -> { c.data.putUUID("excuse",c.mob.getUUID()); return c.buff("straight",200); });
-        add("lying.change_the_subject", "a guard", "Distract a questioning guard with the weather.",
-                c -> speaker(c) && guard(c.mob), c -> { c.data.putUUID("story",c.mob.getUUID()); c.say(c.l.isRaining()?"☂":"☀"); return c.buff("change",200); });
+        add("lying.change_the_subject", "a guard questioning you", "Talk about the weather to end this stop. Your heat stays.",
+                c -> speaker(c) && !host.story(c.p,c.mob,"weather").isEmpty(), c -> host.deal(c.p,c.mob,"weather"));
         add("middle_management.memo", "named paper at an employee’s station", "Pin a Hold or Work order.",
                 c -> host!=null && c.edit() && c.h.is(Items.PAPER) && c.h.has(DataComponents.CUSTOM_NAME), c -> host.memo(c.p,c.b));
         add("overachiever.hand_up", "an empty hand", "Signal a teacher for attention.",
@@ -322,14 +320,12 @@ public final class FieldSociety {
         return true;
     }
     public static boolean hasStory(ServerPlayer p,UUID id) {
-        return FeatTown.believed(p) || active(p,"straight") && state(p).hasUUID("excuse") && id.equals(state(p).getUUID("excuse"))
-                || active(p,"change") && state(p).hasUUID("story") && id.equals(state(p).getUUID("story"));
+        return FeatTown.believed(p) || active(p,"straight") && state(p).hasUUID("excuse") && id.equals(state(p).getUUID("excuse"));
     }
     public static boolean unrecognised(ServerPlayer p,Entity seen) {
         if(FeatTown.anonymous(p,seen))return true;
         if(FieldNews.elsewhere(p,seen)) return true;
-        if(active(p,"roadMask") && host!=null && host.road(p)) return true;
-        return seen instanceof Mob m && guard(m) && active(p,"change") && hasStory(p,m.getUUID()) && ready(p,"distracted",1200);
+        return active(p,"roadMask") && host!=null && host.road(p);
     }
     static boolean masked(ServerPlayer p) { return active(p,"roadMask") || has(p,"criminal.hood_up") && FieldSignals.covered(p,p.getItemBySlot(EquipmentSlot.HEAD),"hood"); }
     public static boolean quiet(ServerPlayer p) {

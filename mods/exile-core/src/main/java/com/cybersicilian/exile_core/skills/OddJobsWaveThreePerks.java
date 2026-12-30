@@ -7,7 +7,6 @@ import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.event.NicheActs;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -17,13 +16,10 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -41,7 +37,6 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
-import org.joml.Vector3f;
 
 /**
  * Odd-jobs wave 3 perk verbs (#1821), finishing nine niche trees to 100% live:
@@ -54,7 +49,7 @@ import org.joml.Vector3f;
  *   <li><b>Licking — Acquired Taste</b> ({@code licking.acquired_taste}): sneak-use a mob drop to study its creature
  *       in the Bestiary.</li>
  *   <li><b>Getting Ambushed — Check Corners</b> ({@code getting_ambushed.check_corners}): crouching beside a wall
- *       briefly highlights hostiles lurking out of sight within 10 blocks.</li>
+ *       reveals nearby hostiles visible one step around the corner only to the scout.</li>
  *   <li><b>Improvised Armour — Dented &amp; Spare Parts</b> ({@code improvised_armour.dented},
  *       {@code improvised_armour.spare_parts}): taking a hit in junk armour dents it to charge your next melee blow,
  *       and shakes loose salvage parts.</li>
@@ -270,19 +265,7 @@ public final class OddJobsWaveThreePerks {
     private static void onTick(PlayerTickEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || !p.isAlive() || !NicheActs.real(p)) return;
 
-        // 1. Check Corners: while sneaking next to a solid wall, briefly glow hostiles lurking out of sight
-        if (p.tickCount % 20 == 7 && p.isCrouching() && ExileSkills.has(p, CHECK_CORNERS)) {
-            ServerLevel level = p.serverLevel();
-            BlockPos eye = BlockPos.containing(p.getEyePosition());
-            boolean nearWall = !level.getBlockState(eye.north()).isAir() || !level.getBlockState(eye.south()).isAir()
-                    || !level.getBlockState(eye.east()).isAir() || !level.getBlockState(eye.west()).isAir();
-            if (nearWall) {
-                for (Mob m : level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(10.0),
-                        mob -> mob instanceof Enemy && mob.isAlive() && !p.hasLineOfSight(mob))) {
-                    m.addEffect(new MobEffectInstance(MobEffects.GLOWING, 45, 0, true, false, false));
-                }
-            }
-        }
+        if (p.tickCount % 20 == 7 && p.isCrouching() && ExileSkills.has(p, CHECK_CORNERS)) AmbushSense.peek(p);
 
         // 2. Demolition Derby: riding a mount or vehicle at speed smashes fences and glass panes ahead
         if (p.tickCount % 4 == 0 && p.isPassenger() && ExileSkills.has(p, DEMOLITION_DERBY)) {

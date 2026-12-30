@@ -168,9 +168,13 @@ public final class Pickpocket {
         int level = level(p);
         List<ItemStack> items = Pockets.view(p.serverLevel(), v, mark, p);
         int full = 0;
-        if (!PickpocketRules.seesContents(level) && !ExileSkills.has(p, "pickpocketing.window_shop")) {
+        if (!PickpocketRules.seesContents(level)) {
+            boolean shapes=ExileSkills.has(p,"pickpocketing.window_shop");
             for (int i = 0; i < items.size(); i++) {
-                if (!items.get(i).isEmpty()) full |= 1 << i;
+                if (!items.get(i).isEmpty()) {
+                    full |= 1 << i;
+                    if (shapes) full=PocketShape.of(items.get(i)).put(full,i);
+                }
                 items.set(i, ItemStack.EMPTY);
             }
         }

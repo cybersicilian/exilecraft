@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.pickpocket.client;
 
 import com.cybersicilian.exile_core.pickpocket.PocketNet;
+import com.cybersicilian.exile_core.pickpocket.PocketShape;
 import com.cybersicilian.exile_core.stealth.client.StealthClient;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
@@ -125,6 +126,14 @@ public final class PocketScreen extends Screen {
         }
     }
 
+    // Stitch each silhouette in the pocket's linen. Shape order follows PocketShape.
+    private static final int[][] PROFILES={
+        {}, {96,112,56,29,14,23,33}, {30,63,72,8,8,8,8},
+        {28,8,8,28,62,62,28}, {30,54,62,62,62,62,62}, {8,54,73,73,73,54,8},
+        {28,62,127,127,127,62,28}, {64,32,16,8,4,2,1}, {6,10,18,34,18,10,6},
+        {96,120,124,60,28,6,1}, {62,99,127,62,28,8,0}, {54,28,8,28,62,127,62}
+    };
+
     private void pocket(GuiGraphics g, int i, int mouseX, int mouseY) {
         int x = slotX(i), y = slotY(i);
         boolean hand = i >= pockets();
@@ -135,6 +144,15 @@ public final class PocketScreen extends Screen {
         if (!s.isEmpty()) {
             g.renderItem(s, x + 3, y + 4);
             g.renderItemDecorations(font, s, x + 3, y + 4);
+        } else if (PocketShape.read(view.full(),i)!=PocketShape.HIDDEN) {
+            var profile=PocketShape.read(view.full(),i);
+            var outline=PROFILES[profile.ordinal()];
+            for (int row=0;row<outline.length;row++) {
+                int top=y+6+row*2;
+                for (int col=0;col<7;col++) if ((outline[row] & (1<<col))!=0)
+                    g.fill(x+4+col*2,top,x+6+col*2,top+2,LINEN);
+            }
+            if (hover) g.renderTooltip(font,Component.literal(profile.name().toLowerCase(java.util.Locale.ROOT)),mouseX,mouseY);
         } else if (view.holds(i)) {
             g.fill(x + 5, y + 9, x + SLOT - 5, y + SLOT - 3, BULGE); // felt, not seen
             g.fill(x + 7, y + 11, x + SLOT - 9, y + 13, LINEN);

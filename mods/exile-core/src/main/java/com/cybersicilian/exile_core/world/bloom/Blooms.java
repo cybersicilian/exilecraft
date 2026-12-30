@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.world.bloom;
 import com.cybersicilian.exile.rules.calendar.Reckonings;
 import com.cybersicilian.exile.rules.growth.BloomStage;
 import com.cybersicilian.exile_core.sky.LocalSeasons;
+import com.cybersicilian.exile_core.skills.FlowerCare;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import javax.annotation.Nullable;
@@ -10,6 +11,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -69,6 +71,11 @@ public final class Blooms {
 
     /** The stage a flower with window {@code w} shows at {@code pos} now. */
     public static BloomStage stage(Level level, BlockPos pos, BloomStage.Window w) {
+        var tended = GardenView.at(level,pos);
+        return tended == null ? natural(level,pos,w) : tended;
+    }
+
+    private static BloomStage natural(Level level, BlockPos pos, BloomStage.Window w) {
         return BloomStage.at(LocalSeasons.at(level, pos).month(), Reckonings.FALL.months().size(), w);
     }
 
@@ -84,7 +91,8 @@ public final class Blooms {
         ServerLevel level = e.getLevel();
         BlockPos pos = e.getPos();
         boolean shears = e.getTool().canPerformAction(ItemAbilities.SHEARS_DIG);
-        BloomStage stage = stage(level, pos, w);
+        BloomStage stage = FlowerCare.harvest(level,pos,state,natural(level,pos,w),
+                e.getBreaker() instanceof ServerPlayer && e.getTool().isEmpty(),e.getDrops());
         if (!stage.dropsFlower(shears)) {
             Item flower = state.getBlock().asItem();
             e.getDrops().removeIf(drop -> drop.getItem().is(flower));
