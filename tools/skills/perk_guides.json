@@ -1068,8 +1068,8 @@
   "how": "Carry a bandage, rag, cloth or piece of wool in either hand to keep out smoke and dust. It does not supply air."
  },
  "digging.backfill": {
-  "needs": "a shovel",
-  "how": "Hit the floor of a hole you dug with a shovel and it fills back in."
+  "needs": "a shovel and matching dirt, sand or gravel",
+  "how": "Crouch and hit the floor of one of your holes. Refill open digs within four blocks, bottom up. Grass takes dirt."
  },
  "digging.clay_nose": {
   "needs": "",
@@ -1077,15 +1077,15 @@
  },
  "digging.mole": {
   "needs": "a shovel",
-  "how": "Sprint while digging dirt and sand without stopping."
+  "how": "Sprint and dig the dirt, sand or gravel at your feet just ahead. The shovel also cuts the loose block above it."
  },
  "digging.sinkhole": {
   "needs": "a shovel",
-  "how": "Crouch three times fast while looking at a foe within 12 blocks: the dirt or sand under it gives way."
+  "how": "With your shovel out, aim at a small grounded foe within 12 blocks and crouch three times in 1½ seconds. It needs two layers of dirt, sand or gravel over a solid floor."
  },
  "digging.steady_brush": {
   "needs": "a brush",
-  "how": "Works by itself: a brush never breaks a find."
+  "how": "Hold a brush in either hand when breaking a suspicious block. You still recover its find."
  },
  "disguise.costume_change": {
   "needs": "two mob heads",
@@ -5833,8 +5833,8 @@
   "how": "Crouch and use a shovel on the ground."
  },
  "digging.sift": {
-  "needs": "gravel and off-hand mesh or net",
-  "how": "Alt + Use · Sift for flint."
+  "needs": "gravel and off-hand iron bars, mesh, net or sieve",
+  "how": "Alt + Use · Sift one gravel into flint."
  },
  "disguise.mirror_check": {
   "needs": "water or mirror",

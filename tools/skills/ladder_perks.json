@@ -943,7 +943,7 @@
   "digging": {
     "dig_site": [
       {"id": "test_pit", "name": "Test Pit", "text": "dig one spadeful to see the layers beneath, without making a hole"},
-      {"id": "sift", "name": "Sift", "text": "shake a spadeful through a sieve and the small finds stay in it"},
+      {"id": "sift", "name": "Sift", "text": "sift gravel for a guaranteed piece of flint"},
       "steady_brush", "clay_nose", "backfill", "mole", "sinkhole"
     ]
   },

@@ -108,8 +108,8 @@ public final class FieldCraft {
                 "Load a hot empty pot. Serve the broth, then use it to start soup with one ingredient covered.",
                 c -> c.edit() && (c.h.is(Items.BONE) && isItem(c.o,"garnished:meat_scraps") || isItem(c.h,"farmersdelight:bone_broth") || marked(c.h,"stock"))
                         && FarmersPot.heated(c.l,c.b) && FarmersPot.isEmpty(c.l,c.b), FieldCraft::stock);
-        add("digging.sift", "gravel and off-hand mesh or net", "Sift for flint.",
-                c -> c.h.is(Items.GRAVEL) && c.off(".*(mesh|net|sieve|bars)"), c -> c.make(new ItemStack(Items.FLINT)));
+        add("digging.sift", "gravel and off-hand iron bars, mesh, net or sieve", "Sift one gravel into flint.",
+                c -> c.h.is(Items.GRAVEL) && (c.o.is(Items.IRON_BARS) || c.off("(?:.*_)?(?:mesh|net|sieve)")), c -> c.make(new ItemStack(Items.FLINT)));
         add("dyeing.swatch", "a dye and off-hand paper or dyeable gear", "Preview the dye on paper or its blend with the gear’s colour. Check whether the shade suits local camouflage.",
                 c -> c.h.getItem() instanceof DyeItem && (c.o.is(Items.PAPER) || c.o.is(ItemTags.DYEABLE)), DyePerks::swatch);
         add("dyeing.tie_dye", "dyeable gear and off-hand dye", "Apply one dye. If the cloth is already coloured, mix the old and new shades in equal parts.",

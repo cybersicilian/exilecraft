@@ -59,18 +59,18 @@
         {
           "id": "sift",
           "name": "Sift",
-          "text": "shake a spadeful through a sieve and the small finds stay in it",
+          "text": "sift gravel for a guaranteed piece of flint",
           "level": 10,
-          "needs": "gravel and off-hand mesh or net",
-          "how": "Alt + Use · Sift for flint."
+          "needs": "gravel and off-hand iron bars, mesh, net or sieve",
+          "how": "Alt + Use · Sift one gravel into flint."
         },
         {
           "id": "steady_brush",
           "name": "Steady Brush",
-          "text": "a brush never breaks a find",
+          "text": "rescue the buried find if you break suspicious sand or gravel with a brush in hand",
           "level": 15,
           "needs": "a brush",
-          "how": "Works by itself: a brush never breaks a find."
+          "how": "Hold a brush in either hand when breaking a suspicious block. You still recover its find."
         },
         {
           "id": "clay_nose",
@@ -83,26 +83,26 @@
         {
           "id": "backfill",
           "name": "Backfill",
-          "text": "one swing refills a hole you dug",
+          "text": "fill nearby holes you dug using matching soil from your pack",
           "level": 40,
-          "needs": "a shovel",
-          "how": "Hit the floor of a hole you dug with a shovel and it fills back in."
+          "needs": "a shovel and matching dirt, sand or gravel",
+          "how": "Crouch and hit the floor of one of your holes. Refill open digs within four blocks, bottom up. Grass takes dirt."
         },
         {
           "id": "mole",
           "name": "Mole",
-          "text": "dig through dirt and sand at a sprint without stopping",
+          "text": "sprint into a dig and clear a passage two blocks high",
           "level": 65,
           "needs": "a shovel",
-          "how": "Sprint while digging dirt and sand without stopping."
+          "how": "Sprint and dig the dirt, sand or gravel at your feet just ahead. The shovel also cuts the loose block above it."
         },
         {
           "id": "sinkhole",
           "name": "Sinkhole",
-          "text": "stamp three times and the ground under a foe gives way, dropping it two blocks down",
+          "text": "stamp three times to drop a foe into a two-block pit",
           "level": 90,
           "needs": "a shovel",
-          "how": "Crouch three times fast while looking at a foe within 12 blocks: the dirt or sand under it gives way."
+          "how": "With your shovel out, aim at a small grounded foe within 12 blocks and crouch three times in 1½ seconds. It needs two layers of dirt, sand or gravel over a solid floor."
         }
       ]
     }
