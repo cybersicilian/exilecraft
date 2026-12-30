@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "minecraft:gravel"
+    }
+  ],
+  "result": [
+    {
+      "item": {
+        "count": 1,
+        "id": "minecraft:sand"
+      }
+    },
+    {
+      "chance": 0.1,
+      "item": {
+        "count": 1,
+        "id": "minecraft:flint"
+      }
+    }
+  ],
+  "tool": [
+    {
+      "action": "shovel_dig",
+      "type": "farmersdelight:item_ability"
+    },
+    {
+      "tag": "minecraft:shovels"
+    }
+  ],
+  "type": "farmersdelight:cutting"
+}
