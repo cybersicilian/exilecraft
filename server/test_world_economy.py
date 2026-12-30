@@ -24,6 +24,17 @@ class MarketTest(unittest.TestCase):
                          x=-16, z=0, treasury=1234, people=['private'], market=[self.item])
         self.raw = dict(version=1, day=12, towns=[self.town], world='private')
 
+    def test_joint_charter(self):
+        q=dict(issued=3,bid=0,ask=0,depth=0,tape=[])
+        f=dict(id=2,kind="COOP",cash=14,reserve=2,income=0,wages=0,inputs=0,fees=0,debt=0,
+               dividends=0,newsDay=1,news="CHARTER",failed=False,common=q,preferred=q,terms=[])
+        for name in ("GUILD","ORDER"):
+            self.town["filings"]=[f|dict(charter=name)]
+            self.assertEqual(project(self.raw,self.report,{})["finance"][0]["charter"],name)
+        for bad in ["FAMILY", [],"spouse",None,{"name":"private"}]:
+            self.town["filings"]=[f|dict(charter=bad)]
+            self.assertNotIn("finance",project(self.raw,self.report,{}))
+
     def test_institutional_receipts(self):
         q=dict(issued=2,bid=0,ask=0,depth=0,tape=[])
         row=dict(day=12,kind="SHORT",writer=True,result="RETURNED")

@@ -324,6 +324,8 @@ final class CountingHouse {
                     m.freight(load.commodity(),load.units(),load.received());
                 m.leanCrop=s.yieldOf(DailyTick.goods,"produce")<0.75;
                 m.mill=s.features.contains("mill");
+                m.shrine=s.rooms.entrySet().stream().anyMatch(room->room.getValue()>0 &&
+                    room.getKey().is(com.cybersicilian.exile_commons.room.RoomType.SHRINE));
                 if(owned) com.cybersicilian.exile_commons.town.TownEvents.households(s,m.households);
                 m.shortage=DailyTick.goods.all().stream().filter(g->g.food()).mapToDouble(g->s.market.stock(g.id())).sum()<s.population();
                 m.treasury=owned?s.market.treasury():0;

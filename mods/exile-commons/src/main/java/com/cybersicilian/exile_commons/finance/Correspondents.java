@@ -86,6 +86,7 @@ public final class Correspondents {
             long limit=min(Banking.liquid(a,bank)/2,automatic?10:mandates.getOrDefault(bank.id,0L));
             if(limit==0) continue;
             for(var quote:a.dispatches.offers(destination.toString(),a.day,bank.id==1)) {
+                if(!Associations.mandate(bank.association,quote.kind)) continue;
                 if(!quote.inGoodStanding || quote.amount>limit || quote.interest>quote.amount/2 ||
                     quote.end<=a.day+1 || quote.end>a.day+14 || quote.amount<2) continue;
                 var d=b.deals.get(quote.serial);

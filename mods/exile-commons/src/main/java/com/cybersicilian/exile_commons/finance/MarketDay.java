@@ -16,7 +16,7 @@ public final class MarketDay {
     public final List<Resident> people=new ArrayList<>();
     public final Households households=new Households();
     public final Set<String> onDuty=new HashSet<>();
-    public boolean shortage,leanCrop,mill;
+    public boolean shortage,leanCrop,mill,shrine;
     public Double harvest;
     private final Map<String,Double> shortfalls=new TreeMap<>();
     /** Observe receipts after transport has booked the loss. Never debit stores twice. */
@@ -81,18 +81,21 @@ public final class MarketDay {
         if(local && !shortage && b.projects.barredUntil<=b.day && treasury<5 && b.deals.size()<220 && b.deals.values().stream().noneMatch(d->d.writer().equals(TOWN)))
             offer(b,TOWN,Kind.SOVEREIGN,CASH,1,10,1,6);
         if(local) b.shops.staff(b,c.shut?Map.of():counters);
+        var investors=new ArrayList<Resident>();
         int active=0;
         int start=people.size()>24?floorMod(c.day,people.size()):0;
         if(local) for(int i=0;i<people.size() && active<24;i++) {
             Resident p=people.get((start+i)%people.size());
             if(p.fed && purses.get(p.id)>=households.reserve(p)) {
                 active++;
-                invest(p,c);
+                investors.add(p);
             } else if(purses.get(p.id)<households.reserve(p) && b.hasEstate(p.id)) {
                 active++;
                 households.recover(b,p);
             }
         }
+        var subscribers=local && !c.shut?Associations.organize(b,this,investors):Set.<String>of();
+        for(var p:investors) if(!subscribers.contains(p.id)) invest(p,c);
         if(local) new InstitutionalOrders(b,c,leanCrop,lots).trade();
         var candidates=new ArrayList<>(people.stream().filter(p->p.fed&&!onDuty.contains(p.id)).toList());
         boolean construction=local && !c.shut && !shortage;
@@ -161,12 +164,17 @@ public final class MarketDay {
         b.audit();
     }
 
+    private int risk(Resident p) {
+        int value=households.risk(p);
+        return b.perils.unrest(b.day)?max(5,value/2):value;
+    }
+    long budget(Resident p) {
+        return local?min(1000,max(0,purses.get(p.id)-households.reserve(p)))*risk(p)/100:0;
+    }
     private void invest(Resident p,Conditions c) {
-        long reserve=households.reserve(p);
         long purse=purses.get(p.id);
-        int risk=households.risk(p);
-        if(b.perils.unrest(b.day)) risk=max(5,risk/2);
-        long budget=local?min(1000,max(0,purse-reserve))*risk/100:0;
+        int risk=risk(p);
+        long budget=budget(p);
         if(budget>0) {
             purses.put(p.id,purse-budget);
             b.change(p.id,CASH,budget);

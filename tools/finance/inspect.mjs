@@ -14,6 +14,19 @@ try {
     p.setDefaultTimeout(60000);
     await p.goto(site+'/economy',{waitUntil:"domcontentloaded"});
     await p.locator('#capital').click();
+    if(process.env.CIRCLE){
+      await p.locator('[name=q]').fill("Last Penny");
+      const bank=p.locator('#filings details:visible');
+      assert.equal(await bank.count(),1);
+      await bank.locator("summary").click();
+      assert.match(await bank.innerText(),/mineral rights/);
+      assert.match(await bank.innerText(),/Lender/);
+      assert(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
+      if(out&&width!==320)await p.screenshot({path:out+'/order-'+width+'.png',fullPage:true});
+      assert.deepEqual(errors,[]);
+      await p.close();
+      continue;
+    }
     if(process.env.CREDIT){
       assert.equal(await p.locator('#filings details:visible').count(),4);
       for(const [title,role] of [["The Night Shift","Borrower"],["Garnet Trust","Lender"]]){

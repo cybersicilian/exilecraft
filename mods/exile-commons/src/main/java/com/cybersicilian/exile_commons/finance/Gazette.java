@@ -7,7 +7,7 @@ import static com.cybersicilian.exile_commons.finance.Exchange.*;
 final class Gazette {
     record Quote(long issued,long bid,long ask,long depth,List<long[]> tape,List<long[]> desks) {}
     record Filing(int id,Trade kind,long cash,long reserve,long income,long wages,long inputs,long fees,long debt,
-                  long dividends,long newsDay,News news,boolean failed,Quote common,Quote preferred,List<List<Object>> terms,List<long[]> basket,long[] desk,Projects.Notice project,List<Perils.Entry> incidents,Concessions.Report counter,long[] corporate,Expeditions.Return voyage,List<BranchRecord.Entry> events,String steward,long[] plant) {}
+                  long dividends,long newsDay,News news,boolean failed,Quote common,Quote preferred,List<List<Object>> terms,List<long[]> basket,long[] desk,Projects.Notice project,List<Perils.Entry> incidents,Concessions.Report counter,long[] corporate,Expeditions.Return voyage,List<BranchRecord.Entry> events,String steward,long[] plant,Associations.Charter charter) {}
     private static long corporate(Exchange b,Firm issuer,String asset) {
         long units=0;
         for(var e:b.owners(asset+issuer.id).entrySet()) {
@@ -63,7 +63,7 @@ final class Gazette {
                     Banking.registrar(f)?new long[]{f.missed,Banking.cushion(f),Banking.liquid(b,f),Venues.divisor(f),f.commissions,f.postage}:null,f.id==1?b.projects.last:null,
                     f.id==1&&!incidents.isEmpty()?incidents:null,b.shops.report(f.id),new long[]{corporate(b,f,"c"),corporate(b,f,"p")},b.writs.last(f.key()),
                     f.events.isEmpty()?null:f.events,f.id==1?("Tithe".equals(f.director)?"TITHE":"VELLUM"):null,
-                    Improvements.material(f.kind).isEmpty()?null:new long[]{f.scale,f.work==null?0:f.work.budget(),f.work==null?0:f.work.end()}));
+                    Improvements.material(f.kind).isEmpty()?null:new long[]{f.scale,f.work==null?0:f.work.budget(),f.work==null?0:f.work.end()},f.association));
         }
         return JSON.toJson(out);
     }
@@ -83,6 +83,12 @@ final class Gazette {
             };
             lines.add("Day "+e.day()+" · "+note);
         }
+        for(Firm f:b.firms.values()) if(!f.failed && f.association!=null)
+            lines.add(f.association.title+" #"+f.id+" · "+switch(f.association) {
+                case ORDER -> "Treasury credit. The poor inherit the earth. The Order retains the mineral rights.";
+                case GUILD -> "Private credit. A skilled hand is worth two endorsements.";
+                case FAMILY -> "Commercial and treasury credit. Death is a change of management.";
+            });
         b.dispatches.read(b.day,lines);
         if(b.projects.last!=null) lines.add(b.projects.text());
         return lines;

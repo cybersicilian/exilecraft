@@ -295,13 +295,15 @@ def filings(town, day, goods):
         return
     seen = set()
     for f in rows[:64]:
-        if not isinstance(f, dict) or set(f) - {'basket','desk','project','incidents','corporate','counter','voyage','events','steward','plant'} != set(FIGURES) | {
+        if not isinstance(f, dict) or set(f) - {'basket','desk','project','incidents','corporate','counter','voyage','events','steward','plant','charter'} != set(FIGURES) | {
                 'id', 'kind', 'news', 'newsDay', 'failed', 'common', 'preferred', 'terms'}:
             continue
         if (price(f['id']) and f['id'] <= 999999999 and f['id'] not in seen
                 and isinstance(f['kind'], str) and f['kind'] in CHARTERS and (f['id'] == 1) == (f['kind'] == 'HOARD')
                 and isinstance(f['news'], str) and f['news'] in NOTICES and count(f['newsDay'], day)
                 and type(f['failed']) is bool and all(count(f[k]) for k in FIGURES)
+                and ('charter' not in f or (f['kind']=='BANK' and f['charter']=='FAMILY')
+                     or (f['kind']=='COOP' and f['charter'] in ('GUILD','ORDER')))
                 and plant(f) and incidents(f) and project_notice(f) and desk(f) and basket(f) and quote(f['common'], 10) and quote(f['preferred'], 4)
                 and ownership(f) and concession(f) and voyage(f) and activity(f)
                 and isinstance(f['terms'], list) and len(f['terms']) <= 12 and all(map(term, f['terms']))):

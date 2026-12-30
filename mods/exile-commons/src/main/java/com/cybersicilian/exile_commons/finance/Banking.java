@@ -77,6 +77,8 @@ final class Banking {
            d.writer().equals(bank.key()) || d.writer().equals(bank.director)) return false;
         String owner=control(b,d.writer());
         if(bank.director.equals(owner) || bank.key().equals(owner)) return false;
+        if(bank.association!=null && (!Associations.mandate(bank.association,d.kind()) ||
+            b.owners("c"+bank.id).containsKey(owner))) return false;
         long available=liquid(b,bank);
         if(b.perils.unrest(b.day)) {
             if(d.kind()==Kind.SOVEREIGN) return false;

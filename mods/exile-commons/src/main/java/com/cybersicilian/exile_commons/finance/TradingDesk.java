@@ -108,7 +108,7 @@ public final class TradingDesk {
                 ticks.addFirst(new Tick(t.day(),t.price(),t.units()));
                 if(ticks.size()==16) break;
             }
-            stocks.add(new Stock(asset,f.id==1?BANK:f.kind.name()+" #"+f.id,f.kind,issued,owners.getOrDefault(who,0L),
+            stocks.add(new Stock(asset,f.id==1?BANK:(f.association==null?f.kind.name():f.association.title)+" #"+f.id,f.kind,issued,owners.getOrDefault(who,0L),
                     b.get(who,asset),f.paid,f.earnings(),account==0 && b.manages(principal,f.id),f.failed,
                     f.scale,f.work==null?0:f.work.budget(),
                     Venues.levels(b,asset,true),Venues.levels(b,asset,false),ticks));

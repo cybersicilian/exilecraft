@@ -5,6 +5,8 @@ const names={
   BROKER:"The Middle Goblin",INSURER:"Acts of Gods",FUND:"Dragon’s Rest Fund",INDEX:"The Common Basket",
   EXCHANGE:"The Bid Pit",CORPORATION:"Several Limited Liabilities"
 };
+const affiliations={FAMILY:"Family Bank",GUILD:"Craft Mutual",ORDER:"Order of the Last Penny"};
+const nameOf=f=>f.charter?affiliations[f.charter]:names[f.kind];
 const news={
   WRIT:"Expedition accounts filed",LAPSED:"The officer missed the deadline. The fee survived.",
   CHARTER:"Charter filed",WAGES:"Crew paid",RETURN:"Goods recovered. The crew requests a larger share.",
@@ -43,7 +45,7 @@ export function validFinance(e,{list,row,integer}){
     integer(q.depth,0,max)&&amount(q.bid)&&amount(q.ask)&&list(q.tape,7,p=>Array.isArray(p)&&p.length===4&&
       integer(p[0],0,e.day)&&integer(p[1],1,1e12)&&integer(p[2],1,max)&&integer(p[3],0,1));
   return list(e.finance,96,f=>{
-    if(!row(f,["market","id","kind","news","newsDay","failed","common","preferred","terms",...(f&&Object.hasOwn(f,"project")?["project"]:[]),...(f&&Object.hasOwn(f,"desk")?["desk"]:[]),...(f&&Object.hasOwn(f,"basket")?["basket"]:[]),...(f&&Object.hasOwn(f,"incidents")?["incidents"]:[]),...["corporate","counter","voyage","steward","events","plant"].filter(k=>f&&Object.hasOwn(f,k)),...figures])||
+    if(!row(f,["market","id","kind","news","newsDay","failed","common","preferred","terms",...(f&&Object.hasOwn(f,"project")?["project"]:[]),...(f&&Object.hasOwn(f,"desk")?["desk"]:[]),...(f&&Object.hasOwn(f,"basket")?["basket"]:[]),...(f&&Object.hasOwn(f,"incidents")?["incidents"]:[]),...["corporate","counter","voyage","steward","events","plant","charter"].filter(k=>f&&Object.hasOwn(f,k)),...figures])||
        !integer(f.market,0,e.markets.length-1)||!integer(f.id,1,999999999))return false;
     const key=f.market+"-"+f.id;
     if(keys.has(key))return false;
@@ -54,6 +56,8 @@ export function validFinance(e,{list,row,integer}){
          f.desk[5]&&!["HOARD","BANK","COOP"].includes(f.kind))||
        f.desk.length>=5&&(f.desk[3]!==commission[f.kind]||!amount(f.desk[4])||f.desk[4]>f.income)||!amount(f.desk[0])||!integer(f.desk[1],0,100)||
        !amount(f.desk[2])||f.desk[2]>f.cash))return false;
+    if(Object.hasOwn(f,"charter")&&!(f.kind==="BANK"&&f.charter==="FAMILY"||
+       f.kind==="COOP"&&["GUILD","ORDER"].includes(f.charter)))return false;
     if(Object.hasOwn(f,"plant")){
       if(!["SHOP","WORKSHOP","FACTORY","VENTURE","TRADER"].includes(f.kind)||
          !Array.isArray(f.plant)||f.plant.length!==3)return false;
@@ -168,7 +172,7 @@ function comparison(filings,markets,day){
       const market=markets.get(f.market),earn=f.income-f.wages-f.inputs-f.fees;
       const cap=valuation(f,day);
       return `<div role="row" class="project" data-balance="${rank}" data-market="${market}" data-earn="${earn}" data-income="${f.dividends}">
-       <span role="cell"><button type="button" data-open="${rank}">${names[f.kind]}${f.id===1?"":" №"+f.id} ↗</button>
+       <span role="cell"><button type="button" data-open="${rank}">${nameOf(f)}${f.id===1?"":" №"+f.id} ↗</button>
         <small>${market} · ${f.failed?"Closed":label(f.kind)}</small></span>
        <span role="cell"><i>Net</i><b>${fmt(earn)}</b><small>${fmt(f.income)} revenue</small></span>
        <span role="cell"><i>Market Cap</i>${cap==="—"?"—":fmt(cap)}</span>
@@ -223,7 +227,7 @@ function instruments(filings,markets){
       a.market.localeCompare(b.market)||a.asset.localeCompare(b.asset)||a.end-b.end||a.price-b.price)){
     for(const {f,kind,n,fee,live,ask,paid,when} of items.sort((a,b)=>a.kind.localeCompare(b.kind)||a.fee-b.fee)){
       const rate=kind==="WRIT"?"<small>Restless dead · officer must return</small>":kind==="CALAMITY"?"<small>Storm and fire cover · town stores</small>":group==="Credit"?`<small>${(100*fee/(n*price)).toFixed(2)}% promised for term</small>`:"";
-      const issuer=kind==="SOVEREIGN"?"Town Treasury":kind==="WRIT"&&f.id===1?"Town Treasury":names[f.kind]+(f.id===1?"":" №"+f.id);
+      const issuer=kind==="SOVEREIGN"?"Town Treasury":kind==="WRIT"&&f.id===1?"Town Treasury":nameOf(f)+(f.id===1?"":" №"+f.id);
       const title=/^[cp][0-9]+$/.test(asset)?(asset[0]==="c"?"Common №":"Preferred №")+asset.slice(1):asset.replaceAll("_"," ");
       output.push(`<div role="row" class="contract" data-group="${group}" data-market="${market}">
         <span role="cell"><b>${label(kind)}</b> · ${title}<small>${market} · Filing ${issuer}</small></span>
@@ -326,7 +330,7 @@ function publicWorks(f,filings,market){
   const a=f.project;
   if(!a)return "";
   const lender=filings.find(x=>x.market===f.market&&x.id===a.lender);
-  const source=!a.lender?"Private subscription":lender?names[lender.kind]+" №"+lender.id:"Local institution";
+  const source=!a.lender?"Private subscription":lender?nameOf(lender)+" №"+lender.id:"Local institution";
   const due=a.principal+a.interest;
   return `<p><b>${causes[a.need].title} · Day ${fmt(a.day)}</b><br>
     ${fmt(a.received/1000)} of ${a.units} ${a.good.replaceAll("_"," ")} reached the stores.
@@ -381,7 +385,7 @@ function worksTable(filings,markets){
     ${rows.map(f=>{
       const a=f.project,market=markets.get(f.market);
       const institution=filings.find(x=>x.market===f.market&&x.id===a.lender);
-      const lender=a.lender?institution?names[institution.kind]+" №"+a.lender:"Local institution":"Private subscription";
+      const lender=a.lender?institution?nameOf(institution)+" №"+a.lender:"Local institution":"Private subscription";
       const result=a.status==="REPAID"?"✓ Repaid":a.status==="DEFAULT"?"! Default":"◷ Open";
       return `<div role="row" data-project="1" class="project" data-market="${market}">
         <span role="cell"><b>${causes[a.need].title}</b> · Day ${fmt(a.day)}
@@ -403,7 +407,7 @@ function fundReport(f,filings,day){
   let value=0,complete=true;
   for(const [id,c,p] of f.basket){
     const issuer=filings.find(x=>x.market===f.market&&x.id===id);
-    labels.push((issuer?names[issuer.kind]:"Charter")+" №"+id+" · "+[c&&c+" common",p&&p+" preferred"].filter(Boolean).join(", "));
+    labels.push((issuer?nameOf(issuer):"Charter")+" №"+id+" · "+[c&&c+" common",p&&p+" preferred"].filter(Boolean).join(", "));
     for(const [units,q] of [[c,issuer?.common],[p,issuer?.preferred]]){
       if(!units)continue;
       const last=q?.tape[0];
@@ -466,7 +470,7 @@ function filing(f,day,market,rank,filings){
   const q=f.common,last=q.tape[0],profit=f.income-f.wages-f.inputs-f.fees;
 
   return `<details data-market="${market}" data-sector="${f.kind}" data-rank="${rank}" data-day="${f.newsDay}">
-   <summary><span><strong>${names[f.kind]}${f.id===1?"":" №"+f.id}</strong>${f.kind==="HOARD"?"<em>Formerly Lehman Brother's</em>":""}
+   <summary><span><strong>${nameOf(f)}${f.id===1?"":" №"+f.id}</strong>${f.kind==="HOARD"?"<em>Formerly Lehman Brother's</em>":""}
      <small>${label(f.kind)} · ${market}</small></span>
     <span>${f.failed?"Closed":last?fmt(last[1]):"—"}<small>${last?"Day "+last[0]+(day-last[0]>2?" · stale":""):"No trades"}</small></span>
     <span>${q.bid||"—"} / ${q.ask||"—"}<small>${q.depth?q.depth+" at first ask":"No offer"}</small></span>
@@ -475,6 +479,7 @@ function filing(f,day,market,rank,filings){
    <div class="report">${publicWorks(f,filings,market)}<p class="mobileNews">Day ${f.newsDay} · ${news[f.news]}</p>
    ${voyage(f.voyage)}
    ${f.kind==="VENTURE"?"<p>Your claim survives the death of the expedition. We regret that the collateral may not.</p>":""}
+   ${f.charter?`<p>${f.charter==="ORDER"?"Treasury loans · The poor inherit the earth. The Order retains the mineral rights.":f.charter==="GUILD"?"Private loans · A skilled hand is worth two endorsements.":"Private and treasury loans · Death is a change of management."}</p>`:""}
    ${activity(f)}
    ${accounts(f,profit,day)}
    ${f.plant?`<p><b>Operating Capacity</b> · ${fmt(f.plant[0])} lots per shift${f.plant[1]?`<br>Building fund · ${fmt(f.plant[1])} beads reserved until day ${f.plant[2]}<br>Needs a free worker and local materials. Unspent capital returns to the charter.`:""}</p>`:""}

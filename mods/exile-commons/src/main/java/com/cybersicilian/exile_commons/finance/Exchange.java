@@ -19,6 +19,7 @@ public final class Exchange {
     static final class Firm {
         int id, scale = 1, missed;
         Trade kind;
+        Associations.Charter association;
         String director, clerk;
         long income, wages, inputs, fees, commissions, postage, paid, reserve = 2, lastLoss = -1, lastRun = -1;
         Underwriting.Evidence evidence;
@@ -166,6 +167,7 @@ public final class Exchange {
         for(var h:holdings.values()) for(long v:h.values()) require(v>0,"Bad custody");
         for(var f:firms.values()) {
             Improvements.audit(this,f);
+            require(f.association==null || f.association.kind==f.kind,"Invalid charter affiliation");
             require(f.postage>=0 && f.postage<=f.income-f.commissions,"Invalid remittance fees");
             require(f.events.size()<=5 && f.events.stream().allMatch(e->e.day()>=0 && e.day()<=day && e.kind()!=null && e.result()!=null),
                 "Invalid public receipts");

@@ -13,7 +13,7 @@ from test_delivery import worker
 from world_economy import project
 
 
-def check(path, filings, contracts, works, inspect=False, credit=None):
+def check(path, filings, contracts, works, inspect=False, credit=None, circles=()):
     world = secrets.token_urlsafe(48)
     report = dict(day=2, date=0, minute=800, distance=1250, online=[1,8], saved=1, weather='Clear', totals=[1,1,1],
                   sites=[dict(name='Salt Bay', kind='Village', day=1)], events=[], items=[],
@@ -132,6 +132,25 @@ def check(path, filings, contracts, works, inspect=False, credit=None):
             subprocess.run(['node', inspect, site], check=True, env=dict(os.environ, CHAIN='1'))
             assert put(rows)==204
             subprocess.run(['node', inspect, site], check=True, env=dict(os.environ, CHAIN=''))
+        if circles:
+            report["day"]=11
+            names={"FAMILY":"Family Bank","GUILD":"Craft Mutual","ORDER":"Order of the Last Penny"}
+            assert len(circles)==len(names)
+            for source in circles:
+                e=project(dict(day=11,towns=[dict(town,filings=source)]),report,{})
+                rows=e["finance"]
+                assert not any(who in json.dumps(e) for who in ("n-first","n-second","n-maker"))
+                desk=next(f for f in rows if "charter" in f)
+                assert desk["common"]["issued"]==3 and desk["cash"]==14
+                assert put(rows)==204
+                html=session.get(site+'/economy?view=finance').text
+                assert names.pop(desk["charter"]) in html and "Lender" in html
+                for bad in [dict(charter="secret"),dict(kind="TRADER"),dict(charter=["ORDER"]),dict(spouse="family")]:
+                    assert put([desk|bad])==400
+            assert not names
+            print("PASS three joint bank charters with funded loans, public mandates and no member identity",flush=True)
+            if inspect:
+                subprocess.run(['node',inspect,site],check=True,env=dict(os.environ,CIRCLE='1'))
         if credit:
             report['day']=17
             visible=dict(town,filings=credit)
@@ -155,4 +174,5 @@ if __name__ == '__main__':
         lines = Path(sys.argv[1]).read_text().splitlines()
         check(Path(folder), json.loads(lines[-1]), json.loads(lines[-2].removeprefix('CONTRACTS ')), json.loads(lines[-3].removeprefix('WORKS ')),
               sys.argv[2] if len(sys.argv)>2 else None,
-              next((json.loads(line[7:]) for line in lines if line.startswith("CREDIT ")), None))
+              next((json.loads(line[7:]) for line in lines if line.startswith("CREDIT ")), None),
+              [json.loads(line[7:]) for line in lines if line.startswith("CIRCLE ")])
