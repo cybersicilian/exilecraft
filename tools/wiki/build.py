@@ -40,11 +40,12 @@ import makeup as MK  # noqa: E402
 import jardata as JD  # noqa: E402
 import recipe_inputs as RI  # noqa: E402
 import recipe_materials as RM  # noqa: E402
+sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parents[1] / 'encyclopedia'))
+import player as PLAYER  # noqa: E402  (the Compendium's player pass over the design document, #839)
+# world imports progression's build.py by name. Keep it ahead of the encyclopedia's build.py.
 sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parents[1] / 'progression'))
 import recipe_rules  # noqa: E402  (removals Exile Core applies from rule files)
 from acts import acts as declared_acts  # noqa: E402  (the Acts table: names and Ages)
-sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parents[1] / 'encyclopedia'))
-import player as PLAYER  # noqa: E402  (the Compendium's player pass over the design document, #839)
 import zipfile
 from collections import Counter, defaultdict
 from dataclasses import dataclass
