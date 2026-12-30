@@ -124,6 +124,7 @@
     "create.RotationPropagatorMixin",
     "create.KineticStressMixin",
     "create.BeltBodyMixin",
+    "create.FluidLineMixin",
     "create.BeltSegmentInsertMixin",
     "create.BeltInventoryAccess",
     "create.BeltHoldMixin",

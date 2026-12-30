@@ -51,6 +51,31 @@ public final class Plan {
         this.store = new LinkedHashMap<>(store);
     }
 
+    /** Missing input units for one batch. Each unit of stock can cover only one input.
+     * Reject routes that cannot make the requested product or require it to start. */
+    public static long shortfall(String product, Way route, Map<String, Long> stock) {
+        if (route.out().getOrDefault(product, 0L) <= 0) return Long.MAX_VALUE;
+        Map<String, Long> used = new LinkedHashMap<>();
+        long total = 0;
+        for (Part part : route.in()) {
+            long left = part.amount();
+            boolean possible = false;
+            for (String option : part.options()) {
+                if (product.equals(option)) continue;
+                possible = true;
+                long count = stock.getOrDefault(option, 0L) - used.getOrDefault(option, 0L);
+                if (count <= 0) continue;
+                long taken = Math.min(left, count);
+                used.merge(option, taken, Long::sum);
+                left -= taken;
+                if (left == 0) break;
+            }
+            if (!possible || Long.MAX_VALUE - total <= left) return Long.MAX_VALUE;
+            total += left;
+        }
+        return total;
+    }
+
     public static Result work(List<Goal> goals, Ways ways, Map<String, Long> store) {
         Plan plan = new Plan(ways, store);
         List<Line> lines = new ArrayList<>();

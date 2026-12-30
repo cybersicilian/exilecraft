@@ -108,6 +108,7 @@ public final class WireBundleBlock extends BaseEntityBlock {
     protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block from, BlockPos fromPos, boolean moving) {
         super.neighborChanged(state, level, pos, from, fromPos, moving);
         if (level.isClientSide || !(level.getBlockEntity(pos) instanceof WireBundleBlockEntity be)) return;
+        if (!signal && fromPos.equals(pos.below())) Substations.invalidate(be);
         be.relink();
         // a trigger beside the tile changed; another wire tile's change settles its own networks (WireSignals.around)
         if (signal && !(level.getBlockEntity(fromPos) instanceof WireBundleBlockEntity)) WireSignals.update(level, pos);

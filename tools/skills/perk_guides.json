@@ -1268,28 +1268,28 @@
   "how": "Works by itself: a cursed weapon's curse falls on what you hit instead of you."
  },
  "engineering.belt_sense": {
-  "needs": "",
-  "how": "Works by itself: look at a belt or pipe to see its throughput."
+  "needs": "a Create belt or pipe",
+  "how": "Look for one second to see items crossing the belt or the volume delivered by the pipe network each second."
  },
  "engineering.blueprints": {
-  "needs": "a blueprint item",
-  "how": "Copy a built machine room into a blueprint others can build from."
+  "needs": "an empty map",
+  "how": "Crouch and use the map on opposite room corners, up to 4,096 blocks and 32 along any side. Anyone can crouch and use the plan on the same anchor face repeatedly to see the next blocks, starting at the lower northwest corner."
  },
  "engineering.clockmaker": {
-  "needs": "a workbench and clockwork parts",
-  "how": "Build a clockwork automaton that does one task."
+  "needs": "a clock and a crafting table or anvil",
+  "how": "Crouch and use the clock at the bench. Use the finished automaton in the air to pick up nearby loose items."
  },
  "engineering.colour_code": {
-  "needs": "a dye",
-  "how": "Dye a belt or pipe; it connects only to others of its colour."
+  "needs": "dye and a Create belt, pump or pipe",
+  "how": "Crouch and use dye on the belt or on each pipe and pump in a line. Cargo passes between matching channels."
  },
  "engineering.dual_patterns": {
-  "needs": "an assembler",
-  "how": "Load an assembler with two recipes."
+  "needs": "your AE2 molecular assembler and a second encoded pattern",
+  "how": "Crouch and use the pattern on the assembler to store it. Crouch and use an empty hand to swap patterns when idle, or use paper to recover the spare."
  },
  "engineering.factory_mind": {
-  "needs": "",
-  "how": "Works by itself: the Ledger plans and shows your production chains."
+  "needs": "a goal on the Ledger’s Plan page",
+  "how": "The Ledger fills in recipe choices using available stock. Pick a recipe yourself to override the suggested production chain."
  },
  "engineering.field_repair": {
   "needs": "a wrench in your main hand",
@@ -1304,12 +1304,12 @@
   "how": "Put batteries above the breaker and machines below. After a trip, reduce the load or add power. Once the line can meet demand within 20 MW for 2 seconds, it resets even while you are away. A handle you open stays open."
  },
  "engineering.hand_crank": {
-  "needs": "a small machine and a free hand",
-  "how": "Use a small machine by hand when its power fails."
+  "needs": "an idle small Create machine",
+  "how": "Crouch and use an empty hand to turn one unpowered machine for two seconds. It must draw at most four stress units per RPM."
  },
  "engineering.hot_work": {
-  "needs": "",
-  "how": "Rewire a live line without switching it off."
+  "needs": "wire cutters and a spare energy wire",
+  "how": "Crouch and cut a strand with its replacement colour in your other hand. All six sockets keep their settings."
  },
  "engineering.insulation": {
   "needs": "",
@@ -1320,8 +1320,8 @@
   "how": "Set a battery, or a wire taking energy in, beside a lightning rod; a strike on it while you are near charges them."
  },
  "engineering.logic": {
-  "needs": "a wiring block",
-  "how": "Place more gates in each wiring block."
+  "needs": "redstone and two logic gates",
+  "how": "Place one gate. Crouch and use redstone on it with the second gate in your other hand. Its logic combines the bottom two lamps before the first gate reads the stack."
  },
  "engineering.overclock": {
   "needs": "a wrench in your off hand, main hand empty",
@@ -1336,20 +1336,20 @@
   "how": "Crouch and use the pin to read the remaining stress capacity. Cut a Shaft on a Mechanical Saw for a spare. The pin breaks under overload."
  },
  "engineering.stencils": {
-  "needs": "a stencil",
-  "how": "Use a stencil on a pipe or belt to label what it carries."
+  "needs": "paper and a loaded Create belt or pipe",
+  "how": "Crouch and use paper while cargo is passing. Anyone looking at the line can read its label."
  },
  "engineering.substations": {
-  "needs": "a transformer",
-  "how": "Link two distant grids through one transformer."
+  "needs": "a copper block and a copper ingot",
+  "how": "Set a wire on the copper block. Crouch and use the ingot on that wire and then on a distant wire in the same dimension. Matching colours share power while both ends are loaded. Repeat to unlink."
  },
  "engineering.test_lamp": {
   "needs": "a Light Bulb and a power wire",
   "how": "Sneak and use the bulb on a power wire. Sparks show stored charge. Smoke means the line is empty or switched off."
  },
  "engineering.tolerances": {
-  "needs": "a mechanical crafter",
-  "how": "Run a mechanical crafter on Smithing-grade parts."
+  "needs": "a Create mechanical crafter and a marked forging blank",
+  "how": "Forge the pattern by hand first. In your crafter, spread the exact number of matching ingots across separate cells, including the blank. Keep hot-work metals hot to make a Fine part."
  },
  "exploration.atlas_keeper": {
   "needs": "a filled map and a book",

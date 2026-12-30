@@ -137,6 +137,15 @@ public class WireBundleBlockEntity extends BlockEntity implements ScenePose {
         return true;
     }
 
+    /** Change a conductor in one network update, retaining all six socket settings. */
+    boolean splice(WireColour old, WireColour replacement) {
+        if (signal || !has(old) || has(replacement)) return false;
+        colours = (colours & ~(1 << old.ordinal())) | (1 << replacement.ordinal());
+        System.arraycopy(modes, old.ordinal() * 6, modes, replacement.ordinal() * 6, 6);
+        rewired();
+        return true;
+    }
+
     /** Takes a colour out; false when the tile doesn't hold it. */
     public boolean remove(WireColour c) {
         if (!has(c)) return false;
@@ -206,6 +215,7 @@ public class WireBundleBlockEntity extends BlockEntity implements ScenePose {
             next |= WireLook.pack(c, wires, blocks);
         }
         boolean first = !linked;
+        if (first && !signal) Substations.invalidate(this);
         linked = true;
         if (next == links) {
             // back from a chunk load: a network walked while this tile was unloaded stopped at it

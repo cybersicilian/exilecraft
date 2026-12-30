@@ -1,6 +1,21 @@
 package com.cybersicilian.exile_core.mixin.compat.ae2;
 
 import appeng.api.crafting.IPatternDetails;
+import appeng.api.crafting.PatternDetailsHelper;
+import appeng.util.inv.AppEngInternalInventory;
+import com.cybersicilian.exile_core.character.Characters;
+import com.cybersicilian.exile_core.compat.CompatAttachments;
+import com.cybersicilian.exile_core.compat.PatternSlot;
+import com.cybersicilian.exile_core.cue.Cue;
+import java.util.List;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
+import org.spongepowered.asm.mixin.Final;
+import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import appeng.api.networking.IGridNode;
 import appeng.api.networking.ticking.TickRateModulation;
 import appeng.api.stacks.KeyCounter;
@@ -29,7 +44,64 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * {@code Patterns} gates crafting recipes only. {@code require = 0}: an AE2 update leaves the assembler ungated.
  */
 @Mixin(value = MolecularAssemblerBlockEntity.class, remap = false)
-abstract class AssemblerPatternMixin {
+abstract class AssemblerPatternMixin implements PatternSlot {
+    @Shadow @Final private AppEngInternalInventory patternInv;
+    @Shadow @Final private AppEngInternalInventory gridInv;
+    @Shadow private boolean forcePlan;
+    @Shadow private double progress;
+    @Unique private static final String EXILE$SPARE = "exile_second_pattern";
+
+    @Unique
+    private ItemStack exile$spare(BlockEntity be) {
+        var tag = be.getPersistentData();
+        if (!tag.contains(EXILE$SPARE)) return ItemStack.EMPTY;
+        return ItemStack.parseOptional(be.getLevel().registryAccess(), tag.getCompound(EXILE$SPARE));
+    }
+
+    @Override
+    public boolean exile$pattern(ServerPlayer p, ItemStack hand) {
+        var be = (BlockEntity) (Object) this;
+        if (!be.hasData(CompatAttachments.MACHINE_OWNER)
+                || !Characters.id(p).equals(be.getData(CompatAttachments.MACHINE_OWNER))) return false;
+        var spare = exile$spare(be);
+        if (spare.isEmpty()) {
+            if (hand.isEmpty() || !patternInv.isItemValid(0, hand)
+                    || !(PatternDetailsHelper.decodePattern(hand, be.getLevel()) instanceof IMolecularAssemblerSupportedPattern pattern)
+                    || !exile$may(pattern)) return false;
+            spare = hand.copyWithCount(1);
+            be.getPersistentData().put(EXILE$SPARE, spare.save(p.registryAccess()));
+            if (!p.getAbilities().instabuild) hand.shrink(1);
+        } else if (hand.is(Items.PAPER)) {
+            be.getPersistentData().remove(EXILE$SPARE);
+            if (!p.getInventory().add(spare)) p.drop(spare, false);
+        } else if (hand.isEmpty()) {
+            var active = patternInv.getStackInSlot(0);
+            if (forcePlan || !gridInv.isEmpty() || progress > 0
+                    || !(PatternDetailsHelper.decodePattern(spare, be.getLevel()) instanceof IMolecularAssemblerSupportedPattern pattern)
+                    || !exile$may(pattern)) {
+                Cue.no(p, be.getBlockPos());
+                return true;
+            }
+            if (active.isEmpty()) be.getPersistentData().remove(EXILE$SPARE);
+            else be.getPersistentData().put(EXILE$SPARE, active.save(p.registryAccess()));
+            patternInv.setItemDirect(0, spare);
+        } else return false;
+        be.setChanged();
+        Cue.done(p.serverLevel(), be.getBlockPos());
+        return true;
+    }
+
+    @Inject(method = "addAdditionalDrops", at = @At("TAIL"))
+    private void exile$recover(Level level, BlockPos pos, List<ItemStack> drops, CallbackInfo ci) {
+        var spare = exile$spare((BlockEntity) (Object) this);
+        if (!spare.isEmpty()) drops.add(spare);
+    }
+
+    @Inject(method = "clearContent", at = @At("TAIL"))
+    private void exile$clear(CallbackInfo ci) {
+        ((BlockEntity) (Object) this).getPersistentData().remove(EXILE$SPARE);
+    }
+
     @Shadow
     private IMolecularAssemblerSupportedPattern myPlan;
 

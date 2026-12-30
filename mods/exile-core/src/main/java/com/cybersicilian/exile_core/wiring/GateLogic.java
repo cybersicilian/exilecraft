@@ -22,6 +22,11 @@ public enum GateLogic implements StringRepresentable {
         };
     }
 
+    boolean cascade(int input, int first, int on, int lamps) {
+        if (input == 0 || lamps < 2) return out(on, lamps);
+        return out(on - first + (values()[input - 1].out(first, 2) ? 1 : 0), lamps - 1);
+    }
+
     public String path() { return name().toLowerCase(Locale.ROOT) + "_gate"; }
 
     @Override

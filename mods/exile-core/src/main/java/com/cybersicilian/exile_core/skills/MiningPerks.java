@@ -57,9 +57,6 @@ public final class MiningPerks {
     static final String HELMET_LAMP_KEY = "exile_helmet_lamp";
     /** How deep a knock carries into the rock. */
     static final int TAP_DEPTH = 6, TAP_EVERY = 10;
-    /** What Clean Break turns rubble into, where the name alone doesn't say (see {@link #cut}). */
-    static final Map<Item, Item> CUT = Map.of(Items.COBBLESTONE, Items.STONE_BRICKS, Items.BLACKSTONE, Items.POLISHED_BLACKSTONE_BRICKS);
-
     private static final Map<Player, Long> LAST_TAP = new WeakHashMap<>();
     /** Set while Stone Stairs cuts its extra blocks, so they don't cut more. */
     private static boolean cutting;
@@ -211,8 +208,9 @@ public final class MiningPerks {
      * pack is covered ("cobbled_deepslate" and "x_cobblestone" or "x_cobble" become "x_bricks"). Null when none exists.
      */
     static Item cut(Item rubble) {
-        Item known = CUT.get(rubble);
-        if (known != null) return known;
+        // Registry objects are needed only for a drop, never for registering the action rows.
+        if (rubble == Items.COBBLESTONE) return Items.STONE_BRICKS;
+        if (rubble == Items.BLACKSTONE) return Items.POLISHED_BLACKSTONE_BRICKS;
         ResourceLocation id = BuiltInRegistries.ITEM.getKey(rubble);
         String path = id.getPath(), rock = path.startsWith("cobbled_") ? path.substring(8)
                 : path.endsWith("_cobblestone") ? path.substring(0, path.length() - 12)

@@ -25,6 +25,14 @@ final class PlanSheet {
     record Row(Plan.Line line, int depth, boolean goal) {}
 
     private Plan.Result plan;
+    private boolean automatic;
+
+    private static boolean automatic() {
+        var view = LedgerClient.latest;
+        var skill = view == null ? null : view.skill(com.cybersicilian.exile.rules.Skill.ENGINEERING);
+        return skill != null && skill.perks().stream().anyMatch(line -> line.taken()
+                && line.id().equals(com.cybersicilian.exile_core.skills.EngineeringWavePerks.FACTORY_MIND));
+    }
     private List<Row> written = List.of();
     private int edition = -1, pagesRead = -1;
     private Map<String, Long> store = Map.of();
@@ -36,13 +44,14 @@ final class PlanSheet {
     /** Works the Plan out against {@code have}, unless nothing it rests on has changed. */
     void work(Map<String, Long> have) {
         if (plan != null && !stale() && have.equals(store)) return;
-        if (stale()) {
+        if (stale() || automatic) {
             named.clear();
             ways.clear();
             leaves.clear();
         }
         edition = Jotter.edition();
         pagesRead = RecipeBook.edition();
+        automatic = automatic();
         store = have;
         List<Plan.Goal> goals = new ArrayList<>();
         for (Jotter.Goal g : Jotter.goals()) {
@@ -56,7 +65,7 @@ final class PlanSheet {
     }
 
     boolean stale() {
-        return pagesRead != RecipeBook.edition() || edition != Jotter.edition();
+        return automatic != automatic() || pagesRead != RecipeBook.edition() || edition != Jotter.edition();
     }
 
     Plan.Result plan() { return plan; }
@@ -94,6 +103,22 @@ final class PlanSheet {
         if (t != null && leaf == null && chosen == null) {
             List<Leaf> all = RecipeBook.ways(t);
             if (all.size() == 1) leaf = all.get(0);
+            else if (automatic) {
+                Plan.Way best = null;
+                long cost = Long.MAX_VALUE;
+                for (Leaf candidate : all) {
+                    Plan.Way route = way(candidate);
+                    if (route == null) continue;
+                    long missing = Plan.shortfall(key, route, store);
+                    if (missing < cost) {
+                        best = route;
+                        cost = missing;
+                        if (cost == 0) break;
+                    }
+                }
+                ways.put(key, best);
+                return best;
+            }
         }
         Plan.Way way = leaf == null ? null : way(leaf);
         ways.put(key, way);

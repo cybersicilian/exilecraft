@@ -5,6 +5,8 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.work.Worker;
+import com.cybersicilian.exile_core.skills.ExileSkills;
+import com.cybersicilian.exile_core.skills.EngineeringWavePerks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
@@ -64,7 +66,20 @@ final class WireCutters {
         Vec3 px = e.getHitVec().getLocation().subtract(Vec3.atLowerCornerOf(pos)).scale(16);
         WireGeometry.Part part = WireGeometry.aimed(be.look(), px);
         if (part == null) return;
-        cut(sl, pos, be, part.colour(), Worker.of(player), held);
+        ItemStack spare = player.getOffhandItem();
+        Worker who = Worker.of(player);
+        if (!be.isSignal() && player.isSecondaryUseActive() && spare.getItem() instanceof WireItem wire
+                && !wire.signal && ExileSkills.has(player, EngineeringWavePerks.HOT_WORK)) {
+            if (!sl.mayInteract(player, pos) || !player.mayUseItemAt(pos, e.getFace(), spare)
+                    || !be.splice(part.colour(), wire.colour)) return;
+            if (who.spends()) {
+                spare.shrink(1);
+                who.receive(new ItemStack(Wiring.wire(part.colour())));
+            }
+            who.use(held);
+            be.pluck();
+            WireBundleBlock.click(level, pos);
+        } else cut(sl, pos, be, part.colour(), who, held);
         com.cybersicilian.exile_core.event.HandActs.wireTurned(player);   // Engineering (#2145), as the wrench's turn
     }
 

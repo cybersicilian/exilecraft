@@ -81,6 +81,8 @@ public final class WireGrid {
         while (!todo.isEmpty() && seen.size() <= MAX_TILES) {
             BlockPos p = todo.poll();
             if (!(level.getBlockEntity(p) instanceof WireBundleBlockEntity be)) continue;
+            BlockPos remote = Substations.peer(level, be, c);
+            if (remote != null && seen.add(remote)) todo.add(remote);
             WireLook look = be.look();
             for (Direction d : Direction.values()) {
                 if (look.toBlock(c, d) && be.mode(c, d).inserts()) out.add(new End(p, d));
