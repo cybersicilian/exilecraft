@@ -62,6 +62,23 @@ class PlayerWikiTests(unittest.TestCase):
         self.assertIn('Shardglass</th><td>4</td><td>1</td><td>Ice, Nature, Holy</td>', table)
         self.assertIn('Choir Prism</th><td>5</td><td>3</td>', table)
 
+    def test_spell_editor_explains_every_recipe_glyph(self):
+        glyphs = player_tables.read(player_tables.ROOT / "tools/wiki/player/glyphs.json")
+        language = player_tables.read(player_tables.resources("exile_core") / "assets/exile_core/lang/en_us.json")
+        prefix = "exile_core.spell_page.word."
+        actions = {key.removeprefix(prefix): action for key, action in language.items() if key.startswith(prefix)}
+        self.assertEqual(set(actions), {key.replace(":", ".") for key in glyphs})
+        self.assertTrue(all(action.strip() for action in actions.values()))
+        self.assertEqual(actions["ars_nouveau.glyph_projectile"], "Fire a bolt")
+        self.assertEqual(actions["ars_nouveau.glyph_harm"], "Deal damage")
+        pairs = "exile_core.spell_page.pair."
+        for key, action in language.items():
+            if key.startswith(pairs):
+                namespace, glyph, source, augment = key.removeprefix(pairs).split(".")
+                self.assertIn(f"{namespace}:{glyph}", glyphs)
+                self.assertEqual(glyphs[f"{source}:{augment}"]["role"], "Augment")
+                self.assertTrue(action.strip())
+
     def test_glyph_recipes_cover_all_books_and_craftable_inputs(self):
         data = {"meta": {"reference": False}, "pages": [], "guides": [], "items": {},
                 "tags": {"irons_spellbooks:evocation_focus": ["create:brass_sheet", "exile_frontier:bell_shard"]}}
@@ -104,6 +121,8 @@ class PlayerWikiTests(unittest.TestCase):
             self.assertIn("guide-wand-decks.html", bodies["guide-spellbuilding"])
             self.assertIn("guide-spellbuilding.html", bodies["guide-wand-decks"])
             self.assertIn("Harm Bolt", bodies["guide-spellbuilding"])
+            self.assertIn("Read Spell Order", bodies["guide-spellbuilding"])
+            self.assertIn("Move Amplify after Harm", bodies["guide-spellbuilding"])
             self.assertIn("guide-glyph-recipes.html", bodies["guide-spellbuilding"])
             self.assertIn("guide-spellbuilding.html", bodies["guide-glyph-recipes"])
             self.assertNotIn("{{", bodies["guide-glyph-recipes"])

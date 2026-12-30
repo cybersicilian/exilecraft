@@ -42,6 +42,25 @@ For Common Ink, take [[exile_core:tannin|Tannin]], [[chemlib:iron_ii_sulfate_dus
 
 If a key does something else, check the Ars Nouveau bindings in **Controls**. A spell needs a way to reach its target and an effect to apply there. Changing the name alone does not change what fires.
 
+### Read Spell Order
+
+Press **J** to open **The Ledger**. In **Guides**, search for **Spellbuilding** to find the steps in game. Its first chapter shows your current spell keys.
+
+An empty slot shows **Build a Spell**. Pick a glyph on the left and watch the right page change. Read **Spell Order** from top to bottom. The same glyphs run from left to right along the bottom of the book.
+
+| Try This | What Changes |
+| --- | --- |
+| Choose **Projectile** | The form sends a bolt. The page asks for an effect because the bolt has nothing to do on impact. |
+| Add **Harm** | The bolt deals damage on impact. The spell costs 25 Resonance before discounts. |
+| Add **Amplify** | The indented step says **Boost Harm**. It strengthens the hit and brings the base cost to 45. |
+| Add a second **Amplify** | The spell reaches circle 2 and costs 65 before discounts. Check your Channeling before you cast it. |
+
+The gem shows the cost of one cast. An **ish** ending means you see an estimate. At **Precision 45**, you see the exact cost. The circle tells you how advanced the spell is. You still need enough Arcana to copy it and enough Channeling to cast it.
+
+If the page says **Move Amplify after Harm**, click Amplify and Harm in the bottom row to take them out. Pick Harm first, then Amplify. The next glyph fills the first open space, even if the gap is in the middle. Check the order before choosing **Create**.
+
+For a long spell, point at a glyph in the bottom row to read what it does. When glyphs fill both pages, look above **Search** for the order, cost and circle. Search for a single word to free the right page again.
+
 ## Try a Spell in a Spare Slot
 
 Start with one **form** to aim the spell. Add an **effect** to say what happens. Place an **augment** directly after the word it changes. A row can include several effects. Try each change in a spare slot so you always have a spell that works.

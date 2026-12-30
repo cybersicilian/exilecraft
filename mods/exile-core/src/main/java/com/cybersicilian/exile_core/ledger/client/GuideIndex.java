@@ -44,6 +44,8 @@ final class GuideIndex {
             return title.getString() + " " + mod + " " + topic.label().getString() + " " + id + " "
                     + id.toString().replace('_', ' ') + switch (id.getNamespace()) {
                 case "voltaic" -> " nuclear science electrodynamics power reactor";
+                case "exile_core" -> " " + Language.getInstance().getOrDefault(
+                        "exile_core.guide." + id.getPath() + ".keywords", "");
                 case "create" -> " ponder scenes tutorials";
                 case "tconstruct" -> " tinkers construct";
                 case "ae2" -> " storage applied energistics";
@@ -79,6 +81,7 @@ final class GuideIndex {
         }
         item("immersiveengineering:manual");
         item("minetorio:guide_book");
+        if (ModList.get().isLoaded("ars_nouveau")) written("spellbuilding", Topic.MAGIC);
         item("ars_nouveau:worn_notebook");
         if (ModList.get().isLoaded("apotheosis")) worldTiers();
         item("alexscaves:cave_book");
