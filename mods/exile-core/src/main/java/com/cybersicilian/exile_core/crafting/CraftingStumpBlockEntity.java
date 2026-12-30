@@ -554,7 +554,8 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
                     : com.cybersicilian.exile_core.storage.StorageGrade.made(TierWork.grade(player, this),   // rougher below its recipe's level
                             ExileXp.of(player).level(rule.skill()), rule.level()));
             String saving = SkillPassives.materialStat(station.skill());   // Construction: less material per piece
-            if (saving != null && !SkillPassives.craftsBack(level, out, consumed)) SkillPassives.spareOne(player, consumed, saving);
+            if (!com.cybersicilian.exile_core.skills.HatTricks.spare(player,out,consumed)
+                    && saving != null && !SkillPassives.craftsBack(level, out, consumed)) SkillPassives.spareOne(player, consumed, saving);
             // the stump is a crafting grid too: hints and progression hear what was made here
             com.cybersicilian.exile_core.hints.ExileHints.fire(player, "craft", out.copy());
             double xp = rule != null && rule.xp() > 0 ? rule.xp() : used * station.xpPerIngredient();

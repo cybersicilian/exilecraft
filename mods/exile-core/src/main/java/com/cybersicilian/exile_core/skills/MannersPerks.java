@@ -71,8 +71,8 @@ public final class MannersPerks {
         if (e.getSlot() != EquipmentSlot.HEAD || e.getFrom().isEmpty() || !e.getTo().isEmpty()
                 || !(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p) || !ExileSkills.has(p, DOFF)) return;
         var bosses = p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(BOSS_RANGE),
-                m -> m.isAlive() && m.getType().is(Tags.EntityTypes.BOSSES) && m.hasLineOfSight(p));
-        if (bosses.isEmpty() || !NicheActs.rationed(p, "doff", DOFF_EVERY)) return;
+                m -> m.isAlive() && m.getType().is(Tags.EntityTypes.BOSSES) && m.distanceToSqr(p) <= BOSS_RANGE * BOSS_RANGE && m.hasLineOfSight(p));
+        if (bosses.isEmpty() || !OddJobsWaveFourPerks.isHat(e.getFrom()) || !PerkAction.ready(p, "doff", DOFF_EVERY)) return;
         for (Mob boss : bosses) {
             boss.getNavigation().stop();
             boss.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, LOOK, 9), p);

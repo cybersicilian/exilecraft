@@ -2,7 +2,6 @@ package com.cybersicilian.exile_core.skills;
 
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.cue.Cue;
-import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.event.NicheActs;
 import java.util.HashMap;
@@ -10,13 +9,10 @@ import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -24,18 +20,14 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.animal.Animal;
-import net.minecraft.world.entity.npc.AbstractVillager;
 import net.minecraft.world.item.ArmorItem;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
-import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
  * Odd-jobs Wave 4 perk verbs (#1821), finishing nine niche trees to 100% live (together with {@code Arson.NOT_ME} for
@@ -54,9 +46,6 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  *   <li><b>Plundering — Trophy &amp; Dread Name</b> ({@code plundering.trophy}, {@code plundering.dread_name}): built
  *       in Exile Legends on its raid leaders' camps ({@code raids/CampCrimes}, #1553), not here.</li>
  *   <li><b>Garbage Day and Landlord</b> use the town board, treasury and physical landfill in TownWaste.</li>
- *   <li><b>Hats — Thinking Cap, Hats Off &amp; Mad Hatter</b> ({@code hats.thinking_cap}, {@code hats.hats_off},
- *       {@code hats.mad_hatter}): first craft of the day in a new hat spares an ingredient; gift a hat to a villager for
- *       standing; once a day pull a worn hat and small surprise out of thin air.</li>
  * </ul>
  */
 public final class OddJobsWaveFourPerks {
@@ -75,9 +64,6 @@ public final class OddJobsWaveFourPerks {
             MAD_HATTER = "hats.mad_hatter";
 
     static final String GRAVE_CLEAR_KEY = "exile_grave_clear_until", PLUNDER_COUNT_KEY = "exile_plunder_count",
-            THINK_DAY_KEY = "exile_think_hat_day",
-            CRAFTED_HATS_KEY = "exile_crafted_hats", WORN_HATS_KEY = "exile_worn_hats",
-            MAD_HAT_DAY_KEY = "exile_mad_hat_day",
             PET_TRICK_KEY = "exile_pet_trick";
 
     private static final Map<Long, Long> TROPHY_BANNERS = new HashMap<>();
@@ -87,12 +73,9 @@ public final class OddJobsWaveFourPerks {
     public static void init() {
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.HIGHEST, ChargeMarks::blast);
         NeoForge.EVENT_BUS.addListener(OddJobsWaveFourPerks::onBlockUse);
-        NeoForge.EVENT_BUS.addListener(OddJobsWaveFourPerks::onItemUse);
         PetLessons.init();
         NeoForge.EVENT_BUS.addListener(OddJobsWaveFourPerks::onEntityUse);
         NeoForge.EVENT_BUS.addListener(OddJobsWaveFourPerks::onBlockPlace);
-        NeoForge.EVENT_BUS.addListener(OddJobsWaveFourPerks::onCraft);
-        NeoForge.EVENT_BUS.addListener(OddJobsWaveFourPerks::onTick);
     }
 
     /** Shaped Charge (sneak-flint&steel on TNT). */
@@ -126,70 +109,12 @@ public final class OddJobsWaveFourPerks {
 
     }
 
-    /** Mad Hatter: once a day, sneak-use an empty hand in air while bareheaded to pull a worn hat + surprise out of thin air. */
-    private static void onItemUse(PlayerInteractEvent.RightClickItem e) {
-        if (e.getHand() != InteractionHand.MAIN_HAND || !(e.getEntity() instanceof ServerPlayer p)
-                || !p.isSecondaryUseActive() || !p.getMainHandItem().isEmpty() || !NicheActs.real(p)) return;
-        if (!p.getItemBySlot(EquipmentSlot.HEAD).isEmpty() || !ExileSkills.has(p, MAD_HATTER)) return;
-        ServerLevel level = p.serverLevel();
-        long today = level.getDayTime() / 24000L;
-        CompoundTag data = p.getPersistentData();
-        if (data.getLong(MAD_HAT_DAY_KEY) == today && data.contains(MAD_HAT_DAY_KEY)) {
-            Cue.no(p, p.blockPosition(), Why.TIME);
-            return;
-        }
-        data.putLong(MAD_HAT_DAY_KEY, today);
-        ItemStack hat = pickRememberedHat(p);
-        p.setItemSlot(EquipmentSlot.HEAD, hat);
-        ItemStack surprise = switch (level.random.nextInt(3)) {
-            case 0 -> new ItemStack(Items.COOKIE, 2);
-            case 1 -> new ItemStack(Items.RABBIT_FOOT);
-            default -> new ItemStack(Items.GLOW_BERRIES, 3);
-        };
-        if (!p.getInventory().add(surprise)) p.drop(surprise, false);
-        level.playSound(null, p.blockPosition(), SoundEvents.FIREWORK_ROCKET_TWINKLE, SoundSource.PLAYERS, 0.8F, 1.25F);
-        level.sendParticles(ParticleTypes.HAPPY_VILLAGER, p.getX(), p.getY() + 1.8, p.getZ(), 8, 0.3, 0.2, 0.3, 0);
-        ExileXp.awardFirst(p, Skill.require("hats"), 4.0, "mad_hatter");
-        e.setCanceled(true);
-        e.setCancellationResult(InteractionResult.SUCCESS);
-    }
-
-    static ItemStack pickRememberedHat(ServerPlayer p) {
-        String raw = p.getPersistentData().getString(WORN_HATS_KEY);
-        if (!raw.isEmpty()) {
-            String[] ids = raw.split(",");
-            String pick = ids[p.getRandom().nextInt(ids.length)];
-            Item found = BuiltInRegistries.ITEM.getOptional(ResourceLocation.tryParse(pick)).orElse(null);
-            if (found != null && found != Items.AIR) return new ItemStack(found);
-        }
-        return new ItemStack(Items.LEATHER_HELMET);
-    }
-
-    /** Tall Tales, Snitch, Trick, Beast Talk, and Hats Off on entity interaction. */
+    /** Teach a pet or hear its food wish. */
     private static void onEntityUse(PlayerInteractEvent.EntityInteract e) {
         if (e.getHand() != InteractionHand.MAIN_HAND || !(e.getEntity() instanceof ServerPlayer p)
                 || !NicheActs.real(p)) return;
         ServerLevel level = p.serverLevel();
         ItemStack held = p.getMainHandItem();
-
-        // 1. Hats Off: sneak-give a hat/helmet to a villager for standing
-        if (p.isSecondaryUseActive() && isHat(held) && e.getTarget() instanceof AbstractVillager villager
-                && ExileSkills.has(p, HATS_OFF)) {
-            if (!villager.getItemBySlot(EquipmentSlot.HEAD).isEmpty()) {
-                Cue.no(p, villager.blockPosition(), Why.FULL);
-                return;
-            }
-            e.setCanceled(true);
-            e.setCancellationResult(InteractionResult.SUCCESS);
-            villager.setItemSlot(EquipmentSlot.HEAD, held.copyWithCount(1));
-            if (!p.getAbilities().instabuild) held.shrink(1);
-            p.addEffect(new MobEffectInstance(MobEffects.HERO_OF_THE_VILLAGE, 400, 0, true, false));
-            level.playSound(null, villager.blockPosition(), SoundEvents.VILLAGER_YES, SoundSource.NEUTRAL, 0.9F, 1.1F);
-            level.sendParticles(ParticleTypes.HAPPY_VILLAGER, villager.getX(), villager.getY() + 1.8, villager.getZ(),
-                    6, 0.3, 0.2, 0.3, 0);
-            ExileXp.awardFirst(p, Skill.require("hats"), 4.0, "hats_off");
-            return;
-        }
 
         // Petting: Trick (sneak bare-hand on owned TamableAnimal cycles sit / heel / fetch)
         if (p.isSecondaryUseActive() && held.isEmpty() && e.getTarget() instanceof TamableAnimal pet
@@ -224,54 +149,6 @@ public final class OddJobsWaveFourPerks {
         // Plundering's Trophy is Exile Legends' camp banner, hung in a town (raids/CampCrimes, #1553).
     }
 
-    /** Thinking Cap: first craft of the day in a hat you've never crafted in spares one ingredient. */
-    private static void onCraft(PlayerEvent.ItemCraftedEvent e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p) || !ExileSkills.has(p, THINKING_CAP)) return;
-        ItemStack head = p.getItemBySlot(EquipmentSlot.HEAD);
-        if (head.isEmpty()) return;
-        ServerLevel level = p.serverLevel();
-        long today = level.getDayTime() / 24000L;
-        CompoundTag data = p.getPersistentData();
-        if (data.getLong(THINK_DAY_KEY) == today && data.contains(THINK_DAY_KEY)) return;
-        String hatId = BuiltInRegistries.ITEM.getKey(head.getItem()).toString();
-        String seen = data.getString(CRAFTED_HATS_KEY);
-        if (seen.contains(hatId)) return;
-        Container inv = e.getInventory();
-        for (int i = 0; i < inv.getContainerSize(); i++) {
-            ItemStack ing = inv.getItem(i);
-            if (!ing.isEmpty()) {
-                ItemStack refund = ing.copyWithCount(1);
-                if (!p.getInventory().add(refund)) p.drop(refund, false);
-                data.putLong(THINK_DAY_KEY, today);
-                data.putString(CRAFTED_HATS_KEY, seen.isEmpty() ? hatId : seen + "," + hatId);
-                level.playSound(null, p.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.7F, 1.3F);
-                ExileXp.awardFirst(p, Skill.require("hats"), 4.0, "thinking_cap:" + hatId);
-                return;
-            }
-        }
-    }
-
-    /** Slow player tick: Vision Quest, Dread Name and remembering worn hats for Mad Hatter. */
-    private static void onTick(PlayerTickEvent.Post e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % 100 != 41 || !NicheActs.real(p)) return;
-        ServerLevel level = p.serverLevel();
-        CompoundTag data = p.getPersistentData();
-
-        // Remember worn hats for Mad Hatter
-        ItemStack head = p.getItemBySlot(EquipmentSlot.HEAD);
-        if (!head.isEmpty() && ExileSkills.has(p, MAD_HATTER)) {
-            String id = BuiltInRegistries.ITEM.getKey(head.getItem()).toString();
-            String worn = data.getString(WORN_HATS_KEY);
-            if (!worn.contains(id) && worn.length() < 512) {
-                data.putString(WORN_HATS_KEY, worn.isEmpty() ? id : worn + "," + id);
-            }
-        }
-
-        // 3. Plundering's Dread Name is Exile Legends': a force plundered three times leaves its camp empty when
-        //    the plunderer finds it (raids/CampCrimes, #1553).
-
-    }
-
     /** Only grant the epiphany once the atlas has found an unvisited destination. */
     static void triggerVisionQuest(ServerPlayer p) {
         ServerLevel level = p.serverLevel();
@@ -282,8 +159,8 @@ public final class OddJobsWaveFourPerks {
     }
 
     static boolean isHat(ItemStack stack) {
-        if (stack.isEmpty()) return false;
-        if (stack.is(Items.CARVED_PUMPKIN)) return true;
-        return stack.getItem() instanceof ArmorItem armor && armor.getEquipmentSlot() == EquipmentSlot.HEAD;
+        return !stack.isEmpty() && (stack.is(com.cybersicilian.exile_core.event.NicheMods.HATS)
+                || stack.is(Items.CARVED_PUMPKIN)
+                || stack.getItem() instanceof ArmorItem armor && armor.getEquipmentSlot() == EquipmentSlot.HEAD);
     }
 }

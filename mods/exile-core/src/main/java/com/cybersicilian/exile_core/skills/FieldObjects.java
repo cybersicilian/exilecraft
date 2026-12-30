@@ -94,17 +94,17 @@ final class FieldObjects {
                 c -> c.edit() && c.l.getBlockEntity(c.b) instanceof Container, c -> contents(c));
         add("hoarding.squirrel_away", "soil", "Bury a stack. Return empty-handed to dig it up.",
                 c -> c.edit() && c.s.is(BlockTags.DIRT), c -> cache(c,"soil"));
-        add("logistics.manifest", "a parcel", "View its manifest.",
-                c -> c.h.has(DataComponents.CONTAINER) || gift(c.h), c -> manifest(c));
-        add("logistics.fragile", "a package", "Mark a single parcel fragile.",
-                c -> c.h.getCount()==1 && (c.hand(".*(crate|package|parcel|box).*") || gift(c.h)), c -> { mark(c.h,"fragile","1"); c.h.set(DataComponents.MAX_STACK_SIZE,1); return true; });
+        FreightPerks.actions();
         add("overachiever.gold_star", "an item made at mastery", "Affix a gold star.",
                 c -> marked(c.h,"master") && !marked(c.h,"star")
                         && read(c.h,"maker").equals(Characters.id(c.p).toString()), c -> { mark(c.h,"star","1"); sign(c.h,"★ "+label(c.h)); return true; });
         add("percussive_maintenance.kick_the_tyres", "a machine", "Hear whether it contains items.",
                 c -> c.edit() && c.l.getBlockEntity(c.b)!=null, c -> { sound(c.p,SoundEvents.ANVIL_HIT,items(c).isEmpty()?1.8f:.5f); return true; });
-        add("percussive_maintenance.dislodge", "a chute or funnel", "Shake one trapped item into the outlet.",
-                c -> c.edit() && c.at(".*(chute|funnel|hopper)"), c -> dislodge(c));
+        add("percussive_maintenance.dislodge", "a jammed Create chute or funnel and a fist or blunt weapon",
+                "Thump to release a stalled load or knock a parcel clear of a funnel mouth. A left click also works.",
+                c -> c.edit() && net.neoforged.fml.ModList.get().isLoaded("create")
+                        && com.cybersicilian.exile_core.compat.Thump.obstructed(c.p,c.b),
+                c -> com.cybersicilian.exile_core.compat.Thump.clear(c.p,c.b));
         add("programming.comment", "named paper", "Attach a comment to this program.",
                 c -> c.edit() && OddJobsWaveNinePerks.isProgramBlock(c.s) && c.h.is(Items.PAPER) && c.h.has(DataComponents.CUSTOM_NAME), c -> comment(c));
         add("programming.step_through", "a program with an adjacent button", "Pulse the clock by one step.",
@@ -215,11 +215,13 @@ final class FieldObjects {
         gift.shrink(1); give(p,contents);
         e.setCanceled(true); e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
     }
-    static boolean manifest(PerkAction c) {
-        if(gift(c.h)) return c.show(unwrap(c.p,c.h));
-        var list=c.h.getOrDefault(DataComponents.CONTAINER,ItemContainerContents.EMPTY).stream().filter(s->!s.isEmpty()).limit(16).toList();
-        if(list.isEmpty()) return false;
-        Cue.showLoad(c.p,c.b,list); return true;
+    static List<ItemStack> heldCargo(PerkAction c) {
+        if (gift(c.h)) {
+            ItemStack wrapped = unwrap(c.p, c.h);
+            return wrapped.isEmpty() ? List.of() : List.of(wrapped);
+        }
+        return c.h.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY)
+                .stream().filter(item -> !item.isEmpty()).toList();
     }
     enum Lid {
         HOLLOW(1.7f,"Empty"), LOADED(.5f,"Goods inside"), SEALED(1f,"Unopened");
@@ -256,19 +258,6 @@ final class FieldObjects {
         for(var stack:view) counts.merge(label(stack),stack.getCount(),Integer::sum);
         Cue.read(c.p,counts.entrySet().stream().map(e->Component.literal(e.getKey()+" × "+e.getValue())).toList());
         return true;
-    }
-    static boolean dislodge(PerkAction c) {
-        if(Locks.keepsOut(c.l,c.b,c.p) || Locks.keepsOut(c.l,c.b.below(),c.p) || !allowed(c.p,c.b.below())) return false;
-        var from=c.l.getCapability(Capabilities.ItemHandler.BLOCK,c.b,Direction.DOWN);
-        var to=c.l.getCapability(Capabilities.ItemHandler.BLOCK,c.b.below(),Direction.UP);
-        if(from==null || to==null || from==to) return false;
-        for(int i=0;i<from.getSlots();i++) {
-            var one=from.extractItem(i,1,true);
-            if(one.isEmpty() || !ItemHandlerHelper.insertItemStacked(to,one,true).isEmpty()) continue;
-            var left=ItemHandlerHelper.insertItemStacked(to,from.extractItem(i,1,false),false);
-            if(!left.isEmpty()) Block.popResource(c.l,c.b,left);
-            return true;
-        } return false;
     }
     static boolean comment(PerkAction c) {
         if(c.l.getBlockEntity(c.b)==null) return false;

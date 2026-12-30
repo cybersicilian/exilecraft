@@ -61,12 +61,33 @@ public final class Thump {
 
     private Thump() {}
 
+    public static boolean obstructed(ServerPlayer p,BlockPos pos) {
+        var held = p.getMainHandItem();
+        return (held.isEmpty() || held.is(BLUNT))
+                && p.serverLevel().getBlockEntity(pos) instanceof com.cybersicilian.exile_core.compat.create.Obstruction;
+    }
+
+    public static boolean clear(ServerPlayer p,BlockPos pos) {
+        if (!obstructed(p,pos) || !ExileSkills.has(p,"percussive_maintenance.dislodge")
+                || !com.cybersicilian.exile_core.compat.create.Obstruction.access(p,pos)
+                || !(p.serverLevel().getBlockEntity(pos) instanceof com.cybersicilian.exile_core.compat.create.Obstruction load)
+                || !load.exile$clear(p)) return false;
+        com.cybersicilian.exile_core.cue.Cue.done(p.serverLevel(),pos);
+        if (NicheActs.rationed(p,"thump",PAY_GAP))
+            NicheActs.credit(p,ACT,BuiltInRegistries.BLOCK.getKey(p.level().getBlockState(pos).getBlock()),0);
+        return true;
+    }
+
     static void init(IEventBus game) {
         game.addListener((PlayerInteractEvent.LeftClickBlock e) -> {
             if (e.getAction() != PlayerInteractEvent.LeftClickBlock.Action.START) return;
             if (!(e.getEntity() instanceof ServerPlayer p) || p instanceof FakePlayer || !(e.getLevel() instanceof ServerLevel level)) return;
             ItemStack held = p.getMainHandItem();
             if (!held.isEmpty() && !held.is(BLUNT)) return;
+            if (!e.isCanceled() && clear(p,e.getPos())) {
+                e.setCanceled(true);
+                return;
+            }
             if (level.getBlockEntity(e.getPos()) instanceof KineticBlockEntity k) machine(p, level, k);
             List<BlockPos> spots = brokenBeside(level, e.getPos());
             if (!spots.isEmpty()) thump(p, level, spots, held.isEmpty());

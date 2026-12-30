@@ -70,6 +70,8 @@ public final class NicheMods {
 
     /** A hat ({@code #exile_core:hats}) this player has never worn before. */
     public static void hatOn(Player player, ItemStack hat) {
+        if (player instanceof net.minecraft.server.level.ServerPlayer p && NicheActs.real(p))
+            com.cybersicilian.exile_core.skills.HatTricks.remember(p,hat);
         if (hat.is(HATS) && NicheMakes.firstTime(player, "hats", BuiltInRegistries.ITEM.getKey(hat.getItem()).toString())) {
             NicheActs.credit(player, HAT, BuiltInRegistries.ITEM.getKey(hat.getItem()), 0);
         }

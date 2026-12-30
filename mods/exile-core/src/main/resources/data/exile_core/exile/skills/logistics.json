@@ -45,56 +45,56 @@
           "name": "Manifest",
           "text": "read what a package holds without opening it",
           "level": 5,
-          "needs": "a parcel",
-          "how": "Alt + Use · View its manifest."
+          "needs": "a parcel, gift or filled container",
+          "how": "Alt + Use · Read the address and full tally without opening it. Only the recipient can read sealed mail."
         },
         {
           "id": "fragile",
           "name": "Fragile",
           "text": "mark a package fragile and nothing is stacked on it, so what is in it arrives unbroken",
           "level": 10,
-          "needs": "a package",
-          "how": "Alt + Use · Mark a single parcel fragile."
+          "needs": "one Create package",
+          "how": "Alt + Use · Protect it against crushing, water and rough handling. Other parcels cannot rest on it."
         },
         {
           "id": "sealed",
           "name": "Sealed",
           "text": "a package you seal opens for its addressee only",
           "level": 15,
-          "needs": "a package",
-          "how": "Seal a package so it opens for its addressee only."
+          "needs": "one plain Create package and its recipient in sight",
+          "how": "Alt + Use · Seal this delivery for the character you face. Only they can open it."
         },
         {
           "id": "consolidate",
           "name": "Consolidate",
           "text": "merge two half-full packages bound for one place",
           "level": 25,
-          "needs": "two packages",
-          "how": "Merge two half-full packages bound for one place."
+          "needs": "two plain Create packages with the same address, one in each hand",
+          "how": "Alt + Use · Pack them together if all stacks fit. Sealed mail and linked orders stay separate."
         },
         {
           "id": "milk_run",
           "name": "Milk Run",
           "text": "a schedule you write stops only at stations with something waiting",
           "level": 40,
-          "needs": "a schedule",
-          "how": "Write a schedule that stops only at stations with something waiting."
+          "needs": "a Create schedule you wrote",
+          "how": "Alt + Use · Toggle skipping empty mail stops. Save edits first. Editing resets this choice."
         },
         {
           "id": "cross_dock",
           "name": "Cross-Dock",
           "text": "a package passing a station you mark is readdressed by what it holds",
           "level": 65,
-          "needs": "a station you mark",
-          "how": "Mark a station; a package passing it is readdressed by what it holds."
+          "needs": "a train station, a sample and off-hand paper named for the destination",
+          "how": "Alt + Use · Forward plain parcels addressed to this station that contain only this item. Crouch to clear."
         },
         {
           "id": "just_in_time",
           "name": "Just in Time",
           "text": "a station you supply holds only what it needs, and the rest waits at the depot",
           "level": 90,
-          "needs": "a station and a depot",
-          "how": "Supply a station; it holds only what it needs and the rest waits at the depot."
+          "needs": "a train station on a barrel with one Create depot beside the barrel",
+          "how": "Alt + Use · Hold the desired stock and mark the station. The depot tops up the barrel to that count. Crouch to stop."
         }
       ]
     }

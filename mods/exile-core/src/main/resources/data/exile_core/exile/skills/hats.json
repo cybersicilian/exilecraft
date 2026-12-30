@@ -46,56 +46,56 @@
           "name": "Feather in Your Cap",
           "text": "stick a feather in your hat and your group picks you out in a crowd",
           "level": 5,
-          "needs": "feather and off-hand hat",
-          "how": "Alt + Use · Add a plume to your hat."
+          "needs": "a feather and one off-hand hat",
+          "how": "Alt + Use · Spend one feather on your hat. Wear it to show a plume to party members within 24 blocks."
         },
         {
           "id": "hat_trick",
           "name": "Hat Trick",
-          "text": "catch a thrown item in your hat",
+          "text": "hold out a hat to catch a passing throw",
           "level": 10,
-          "needs": "a hat",
-          "how": "Alt + Use · Catch a tossed item."
+          "needs": "a hat in hand",
+          "how": "Alt + Use · Keep holding the hat. For four seconds catch the first item another player tosses within three blocks."
         },
         {
           "id": "doff",
           "name": "Doff",
           "text": "take your hat off in front of a boss and it stops to look",
           "level": 15,
-          "needs": "a hat",
-          "how": "Take your hat off in front of a boss and it stops to look."
+          "needs": "a worn hat",
+          "how": "Remove your hat in view of a boss within sixteen blocks to distract it for three seconds. Once a minute."
         },
         {
           "id": "thinking_cap",
           "name": "Thinking Cap",
-          "text": "in a hat you've never crafted in, your first craft of the day spares one ingredient",
+          "text": "save one ingredient each day by crafting in a new kind of hat",
           "level": 25,
-          "needs": "a hat you have never crafted in",
-          "how": "Craft the first item of the day in a new hat and it spares one ingredient."
+          "needs": "a new hat and a crafting grid or stump",
+          "how": "Wear a new kind of hat for a craft that uses two or more ingredients. Reversible crafts, reusable tools and returned containers do not qualify."
         },
         {
           "id": "boomerang_brim",
           "name": "Boomerang Brim",
           "text": "throw your hat and it comes back",
           "level": 40,
-          "needs": "a hat",
-          "how": "Throw your hat and it comes back."
+          "needs": "a hat in hand",
+          "how": "Crouch-use a hat to throw it. It strikes for one heart and returns to your feet on impact."
         },
         {
           "id": "hats_off",
           "name": "Hats Off",
-          "text": "townsfolk wearing hats you gave them like you more",
+          "text": "give a resident a hat to wear and gain up to five points of regard",
           "level": 65,
-          "needs": "",
-          "how": "Works by itself: townsfolk wearing hats you gave them like you more."
+          "needs": "a hat and a bareheaded adult resident",
+          "how": "Alt + Use · Give the resident your hat for five points of regard."
         },
         {
           "id": "mad_hatter",
           "name": "Mad Hatter",
           "text": "once a day, pull any hat you've worn out of thin air, and a small surprise with it",
           "level": 90,
-          "needs": "",
-          "how": "Once a day, pull any hat you have worn out of thin air, with a small surprise."
+          "needs": "an empty hand and a hat you’ve worn",
+          "how": "Open Alt + Use and choose a fresh hat of a familiar kind or retrieve the original from your Ender Chest. Either choice brings a surprise once a day."
         }
       ]
     }

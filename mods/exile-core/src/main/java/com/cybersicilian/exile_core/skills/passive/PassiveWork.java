@@ -114,6 +114,7 @@ public final class PassiveWork {
         if (!NicheActs.real(e.getEntity())) return;
         ServerPlayer p = (ServerPlayer) e.getEntity();
         ItemStack out = e.getCrafting();
+        if (com.cybersicilian.exile_core.skills.HatTricks.spareGrid(p,out,e.getInventory())) return;
         for (Passive pv : Passives.of(Kind.SAVE)) {
             if (pv.items() == null || !pv.items().test(out.getItemHolder()) || ExileSkills.bonus(p, pv.stat()) <= 0) continue;
             // Snapshot only when a matching passive can refund an ingredient.

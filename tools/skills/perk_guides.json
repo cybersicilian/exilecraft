@@ -2099,24 +2099,24 @@
   "how": "Alt + Use · Right-click the gun with the fitting in your pack. Switch between singles and pairs. A pair spends two rounds."
  },
  "hats.boomerang_brim": {
-  "needs": "a hat",
-  "how": "Throw your hat and it comes back."
+  "needs": "a hat in hand",
+  "how": "Crouch-use a hat to throw it. It strikes for one heart and returns to your feet on impact."
  },
  "hats.doff": {
-  "needs": "a hat",
-  "how": "Take your hat off in front of a boss and it stops to look."
+  "needs": "a worn hat",
+  "how": "Remove your hat in view of a boss within sixteen blocks to distract it for three seconds. Once a minute."
  },
  "hats.hats_off": {
-  "needs": "",
-  "how": "Works by itself: townsfolk wearing hats you gave them like you more."
+  "needs": "a hat and a bareheaded adult resident",
+  "how": "Alt + Use · Give the resident your hat for five points of regard."
  },
  "hats.mad_hatter": {
-  "needs": "",
-  "how": "Once a day, pull any hat you have worn out of thin air, with a small surprise."
+  "needs": "an empty hand and a hat you’ve worn",
+  "how": "Open Alt + Use and choose a fresh hat of a familiar kind or retrieve the original from your Ender Chest. Either choice brings a surprise once a day."
  },
  "hats.thinking_cap": {
-  "needs": "a hat you have never crafted in",
-  "how": "Craft the first item of the day in a new hat and it spares one ingredient."
+  "needs": "a new hat and a crafting grid or stump",
+  "how": "Wear a new kind of hat for a craft that uses two or more ingredients. Reversible crafts, reusable tools and returned containers do not qualify."
  },
  "helm.dark_running": {
   "needs": "a boat or ship",
@@ -2751,24 +2751,24 @@
   "how": "Plant a line of three trees upwind. Mature trees protect the space behind them for eight blocks."
  },
  "logistics.consolidate": {
-  "needs": "two packages",
-  "how": "Merge two half-full packages bound for one place."
+  "needs": "two plain Create packages with the same address, one in each hand",
+  "how": "Alt + Use · Pack them together if all stacks fit. Sealed mail and linked orders stay separate."
  },
  "logistics.cross_dock": {
-  "needs": "a station you mark",
-  "how": "Mark a station; a package passing it is readdressed by what it holds."
+  "needs": "a train station, a sample and off-hand paper named for the destination",
+  "how": "Alt + Use · Forward plain parcels addressed to this station that contain only this item. Crouch to clear."
  },
  "logistics.just_in_time": {
-  "needs": "a station and a depot",
-  "how": "Supply a station; it holds only what it needs and the rest waits at the depot."
+  "needs": "a train station on a barrel with one Create depot beside the barrel",
+  "how": "Alt + Use · Hold the desired stock and mark the station. The depot tops up the barrel to that count. Crouch to stop."
  },
  "logistics.milk_run": {
-  "needs": "a schedule",
-  "how": "Write a schedule that stops only at stations with something waiting."
+  "needs": "a Create schedule you wrote",
+  "how": "Alt + Use · Toggle skipping empty mail stops. Save edits first. Editing resets this choice."
  },
  "logistics.sealed": {
-  "needs": "a package",
-  "how": "Seal a package so it opens for its addressee only."
+  "needs": "one plain Create package and its recipient in sight",
+  "how": "Alt + Use · Seal this delivery for the character you face. Only they can open it."
  },
  "looting.ammo_belt": {
   "needs": "a quiver or pouch holding ammunition",
@@ -5485,12 +5485,12 @@
   "how": "Alt + Use · Rake the simplest town lock in one loud pass."
  },
  "logistics.manifest": {
-  "needs": "a parcel",
-  "how": "Alt + Use · View its manifest."
+  "needs": "a parcel, gift or filled container",
+  "how": "Alt + Use · Read the address and full tally without opening it. Only the recipient can read sealed mail."
  },
  "logistics.fragile": {
-  "needs": "a package",
-  "how": "Alt + Use · Mark a single parcel fragile."
+  "needs": "one Create package",
+  "how": "Alt + Use · Protect it against crushing, water and rough handling. Other parcels cannot rest on it."
  },
  "masonry.scribe_a_line": {
   "needs": "chisel or flint",
@@ -6301,12 +6301,12 @@
   "how": "Alt + Use · Check the local supply and the wage for hiring this worker."
  },
  "hats.feather_in_your_cap": {
-  "needs": "feather and off-hand hat",
-  "how": "Alt + Use · Add a plume to your hat."
+  "needs": "a feather and one off-hand hat",
+  "how": "Alt + Use · Spend one feather on your hat. Wear it to show a plume to party members within 24 blocks."
  },
  "hats.hat_trick": {
-  "needs": "a hat",
-  "how": "Alt + Use · Catch a tossed item."
+  "needs": "a hat in hand",
+  "how": "Alt + Use · Keep holding the hat. For four seconds catch the first item another player tosses within three blocks."
  },
  "hitchhiking.thumb": {
   "needs": "an empty hand",
@@ -6385,8 +6385,8 @@
   "how": "Alt + Use · Hear whether it contains items."
  },
  "percussive_maintenance.dislodge": {
-  "needs": "a chute or funnel",
-  "how": "Alt + Use · Shake one trapped item into the outlet."
+  "needs": "a jammed Create chute or funnel and a fist or blunt weapon",
+  "how": "Alt + Use · Thump to release a stalled load or knock a parcel clear of a funnel mouth. A left click also works."
  },
  "pest_control.bait": {
   "needs": "cheese",

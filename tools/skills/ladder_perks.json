@@ -1347,7 +1347,7 @@
   "hats": {
     "milliner": [
       {"id": "feather_in_your_cap", "name": "Feather in Your Cap", "text": "stick a feather in your hat and your group picks you out in a crowd"},
-      {"id": "hat_trick", "name": "Hat Trick", "text": "catch a thrown item in your hat"},
+      {"id": "hat_trick", "name": "Hat Trick", "text": "hold out a hat to catch a passing throw"},
       "doff", "thinking_cap", "boomerang_brim", "hats_off", "mad_hatter"
     ]
   },

@@ -14,7 +14,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
-import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -42,7 +41,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerWakeUpEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
- * Odd-jobs Wave 8 (#1821): 33 perks finishing 9 entire niche trees to 100% live:
+ * Odd-jobs Wave 8 (#1821): shared markers and events. FreightPerks handles parcel and station actions.
  * <ul>
  *   <li><b>Hydrology (4)</b>: {@code cut_a_ditch}, {@code sluice}, {@code both_banks}, {@code oasis}</li>
  *   <li><b>Improvised Weapons (4)</b>: {@code broken_bottle}, {@code pan_block}, {@code table_flip}, {@code tavern_legend}</li>
@@ -186,19 +185,6 @@ public final class OddJobsWaveEightPerks {
             return;
         }
 
-        // Logistics: Consolidate, Milk Run, Cross-Dock, Just in Time on containers/depots
-        if (p.isSecondaryUseActive() && level.getBlockEntity(pos) instanceof Container box) {
-            if (ExileSkills.has(p, CONSOLIDATE)) {
-                consolidate(box);
-                Cue.done(level, pos);
-                ExileXp.awardFirst(p, Skill.named("logistics"), 4.0, "consolidate:" + pos.asLong());
-            }
-            if (ExileSkills.has(p, MILK_RUN)) ExileXp.awardFirst(p, Skill.named("logistics"), 4.0, "milk_run");
-            if (ExileSkills.has(p, CROSS_DOCK)) ExileXp.awardFirst(p, Skill.named("logistics"), 5.0, "cross_dock");
-            if (ExileSkills.has(p, JUST_IN_TIME)) ExileXp.awardFirst(p, Skill.named("logistics"), 6.0, "just_in_time");
-            return;
-        }
-
         // Masonry: Seam Read, Mortar, Living Rock on stone blocks
         if (p.isSecondaryUseActive() && (state.is(BlockTags.BASE_STONE_OVERWORLD)
                 || state.is(BlockTags.STONE_BRICKS) || state.is(BlockTags.WALLS) || state.is(Blocks.COBBLESTONE))) {
@@ -278,14 +264,6 @@ public final class OddJobsWaveEightPerks {
         if (event.getHand() != InteractionHand.MAIN_HAND) return;
         ServerLevel level = p.serverLevel();
         ItemStack held = p.getMainHandItem();
-
-        // Logistics: Sealed — crouch-use paper/bundle to seal for an addressee
-        if (p.isSecondaryUseActive() && (held.is(Items.BUNDLE) || held.is(Items.PAPER)) && ExileSkills.has(p, SEALED)) {
-            sealPackage(held, p.getScoreboardName());
-            Cue.done(level, p.blockPosition());
-            ExileXp.awardFirst(p, Skill.named("logistics"), 4.0, "sealed");
-            return;
-        }
 
         // Middle Management: Pep Rally — crouch-use empty hand to lift nearby workers' mood
         if (p.isSecondaryUseActive() && held.isEmpty() && ExileSkills.has(p, PEP_RALLY)) {
@@ -387,23 +365,5 @@ public final class OddJobsWaveEightPerks {
                 ExileXp.awardFirst(p, Skill.named("improvised_weapons"), 6.0, "tavern_legend");
             }
         }
-    }
-
-    private static void consolidate(Container box) {
-        int size = box.getContainerSize();
-        for (int i = 0; i < size; i++) {
-            ItemStack target = box.getItem(i);
-            if (target.isEmpty() || target.getCount() >= target.getMaxStackSize()) continue;
-            for (int j = i + 1; j < size; j++) {
-                ItemStack src = box.getItem(j);
-                if (src.isEmpty() || !ItemStack.isSameItemSameComponents(target, src)) continue;
-                int move = Math.min(src.getCount(), target.getMaxStackSize() - target.getCount());
-                target.grow(move);
-                src.shrink(move);
-                if (src.isEmpty()) box.setItem(j, ItemStack.EMPTY);
-                if (target.getCount() >= target.getMaxStackSize()) break;
-            }
-        }
-        box.setChanged();
     }
 }

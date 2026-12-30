@@ -48,6 +48,7 @@ public final class FieldShots {
         return marked(gun,"half") && (p.fallDistance>1 || p.hurtTime>0);
     }
     static void init() {
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, HatTricks::tossed);
         ServerPerkTicks.add(e->tick((ServerPlayer)e.getEntity()));
         NeoForge.EVENT_BUS.addListener(FieldShots::ammo);
         NeoForge.EVENT_BUS.addListener(FieldShots::launch);
@@ -96,10 +97,15 @@ public final class FieldShots {
                 c -> gun(c.h) && loaded(c.p,c.h), c -> unload(c));
         add("gunsmithing.wadding", "a loaded gun and off-hand cloth or wool", "Spend cloth or wool on a loaded gun. The next shot resists damp and has less spread when aimed at least fifteen degrees down.",
                 c -> GunsmithingPerks.supported(c.h) && c.off(".*(cloth|wool)") && loaded(c.p,c.h) && !marked(c.h,"wadding"), c -> { mark(c.h,"wadding","1"); c.o.shrink(1); return true; });
-        add("hats.feather_in_your_cap", "feather and off-hand hat", "Add a plume to your hat.",
-                c -> c.h.is(Items.FEATHER) && c.off(".*(cap|hat|helmet)") && !marked(c.o,"feather"), c -> { c.h.shrink(1); mark(c.o,"feather","1"); return true; });
-        add("hats.hat_trick", "a hat", "Catch a tossed item.",
-                c -> c.hand(".*(cap|hat|helmet)"), c -> catchItem(c));
+        add("hats.feather_in_your_cap", "a feather and one off-hand hat", "Spend one feather on your hat. Wear it to show a plume to party members within 24 blocks.",
+                c -> c.h.is(Items.FEATHER) && OddJobsWaveFourPerks.isHat(c.o) && c.o.getCount() == 1 && !marked(c.o,"feather"), c -> { c.h.shrink(1); mark(c.o,"feather","1"); return true; });
+        add("hats.hat_trick", "a hat in hand", "Keep holding the hat. For four seconds catch the first item another player tosses within three blocks.",
+                c -> OddJobsWaveFourPerks.isHat(c.h) && !active(c.p,"catchHat"), c -> {
+            start(c.p,"catchHat",80);
+            return true;
+        });
+        add("hats.hats_off", "a hat and a bareheaded adult resident", "Give the resident your hat for five points of regard.",
+                HatTricks::accepts, HatTricks::give);
         add("seed_spitting.ptooey", "a seed", "Spit at a button or frame.",
                 c -> c.hand(".*seeds"), c -> flick(c,false));
         add("seed_spitting.spit_and_sow", "a seed", "Spit onto tilled soil.",
@@ -327,12 +333,6 @@ public final class FieldShots {
         if (a.getTags().contains(LINE)) line(p, p.getEyePosition(), a.position());
     }
 
-    static boolean catchItem(PerkAction c) {
-        for(ItemEntity i:near(c.p,ItemEntity.class,3)) if(!i.onGround() && i.getDeltaMovement().lengthSqr()>.01) {
-            i.setNoPickUpDelay(); i.playerTouch(c.p); return true;
-        }
-        return false;
-    }
     static boolean flick(PerkAction c,boolean plant) {
         var hit=(BlockHitResult)c.p.pick(14,1,false); var b=hit.getBlockPos();
         if (!plant) {
@@ -387,6 +387,7 @@ public final class FieldShots {
     }
     static void tick(ServerPlayer p) {
         var d=state(p);
+        if (d.getLong("catchHat") > p.level().getGameTime()) HatTricks.catchOne(p);
         if (p.tickCount % 4 == 0 && active(p, "hook") && d.hasUUID("line")) {
             Entity caught = p.serverLevel().getEntity(d.getUUID("line"));
             if (caught != null && caught.distanceTo(p) <= 32) line(p, p.getEyePosition(), caught.position());
