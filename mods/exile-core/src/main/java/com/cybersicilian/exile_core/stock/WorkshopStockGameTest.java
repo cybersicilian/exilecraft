@@ -2,7 +2,13 @@ package com.cybersicilian.exile_core.stock;
 
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.crafting.ToolShapelessRecipe;
+import com.simibubi.create.content.kinetics.crafter.MechanicalCraftingRecipe;
+import com.simibubi.create.content.kinetics.crafter.RecipeGridHandler;
+import com.simibubi.create.content.kinetics.crafter.RecipeGridHandler.GroupedItems;
 import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
+import net.createmod.catnip.math.Pointing;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -10,6 +16,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.ShapedRecipe;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -52,7 +59,10 @@ public final class WorkshopStockGameTest {
             for (int i = 0; i < input.size(); i++) {
                 var stack = input.getItem(i);
                 if (!stack.is(ToolShapelessRecipe.TOOLS)) continue;
-                h.assertTrue(remaining.get(i).is(stack.getItem()), "Lost tool " + stack);
+                var tool = remaining.get(i);
+                h.assertTrue(tool.is(stack.getItem()) && tool.getCount() == 1, "Lost or copied tool " + stack);
+                if (stack.isDamageableItem() && stack.getMaxDamage() > 1)
+                    h.assertTrue(tool.getDamageValue() == stack.getDamageValue() + 1, "Expected one use of " + stack);
                 returned++;
             }
             h.assertTrue(returned == 1, "Expected one reusable tool for " + id);
@@ -96,6 +106,60 @@ public final class WorkshopStockGameTest {
                 expect(h, MetalStock.rolled(level, item("chemlib:aluminum_ingot")), "immersiveengineering:stick_aluminum", 2);
         }
         if (mods.isLoaded("tfmg")) grid(h, 2, screws, 0, "tfmg:rebar", file);
+        if (mods.isLoaded("tfmg") && mods.isLoaded("createdeco") && mods.isLoaded("almostunified"))
+            CastIron.check(h);
         h.succeed();
+    }
+
+    // Keep Create linkage behind the full-pack guard. These two finishes share one ingot.
+    private static final class CastIron {
+        private static final String INGOT = "tfmg:cast_iron_ingot";
+        private static final Set<String> PRODUCTS = Set.of("tfmg:cast_iron_bars", "tfmg:cast_iron_ladder",
+                "createdeco:industrial_iron_bars", "createdeco:industrial_iron_ladder");
+
+        static void check(GameTestHelper h) {
+            var hand = new HashSet<>(PRODUCTS);
+            var powered = new HashSet<>(PRODUCTS);
+            var ingot = item(INGOT);
+            for (var holder : h.getLevel().getRecipeManager().getRecipes()) {
+                if (!(holder.value() instanceof ShapedRecipe recipe)) continue;
+                boolean driven = recipe instanceof MechanicalCraftingRecipe;
+                if (!driven && recipe.getType() != RecipeType.CRAFTING) continue;
+                var result = recipe.getResultItem(h.getLevel().registryAccess());
+                String product = BuiltInRegistries.ITEM.getKey(result.getItem()).toString();
+                if (!PRODUCTS.contains(product)) continue;
+                h.assertTrue((driven ? powered : hand).remove(product), "Duplicate profile " + holder.id());
+                String[] parts = recipe.getIngredients().stream().map(slot -> {
+                    if (slot.isEmpty()) return "";
+                    if (slot.test(ingot)) return INGOT;
+                    h.assertTrue(!driven && slot.getItems().length > 0, "Missing stock in " + holder.id());
+                    return BuiltInRegistries.ITEM.getKey(slot.getItems()[0].getItem()).toString();
+                }).toArray(String[]::new);
+                h.assertTrue(Arrays.asList(parts).contains(INGOT), "Cannot use cast iron in " + holder.id());
+                int count = product.endsWith("_ladder") ? 6 : driven ? 18 : 16;
+                if (driven) drive(h, recipe.getWidth(), product, count, parts);
+                else grid(h, recipe.getWidth(), product, count, parts);
+            }
+            h.assertTrue(hand.isEmpty() && powered.isEmpty(), "Missing profiles by hand " + hand + ", driven " + powered);
+        }
+
+        // Join each row towards the right, then feed rows down. Create tries regular recipes first
+        // when enabled, so looking up the mechanical recipe by its own id would miss a collision.
+        private static void drive(GameTestHelper h, int width, String product, int count, String[] parts) {
+            GroupedItems rows = null;
+            for (int i = 0; i < parts.length; i += width) {
+                var row = new GroupedItems(item(parts[i]));
+                for (int j = 1; j < width; j++) {
+                    var next = new GroupedItems(item(parts[i + j]));
+                    row.mergeOnto(next, Pointing.RIGHT);
+                    row = next;
+                }
+                if (rows != null) rows.mergeOnto(row, Pointing.DOWN);
+                rows = row;
+            }
+            var actual = RecipeGridHandler.tryToApplyRecipe(h.getLevel(), rows);
+            h.assertTrue(actual != null, "Crafter found no recipe for " + product);
+            expect(h, actual, product, count);
+        }
     }
 }
