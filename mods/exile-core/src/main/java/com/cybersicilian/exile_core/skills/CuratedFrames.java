@@ -5,6 +5,7 @@ import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.critters.SpecimenCase;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.event.NicheActs;
+import com.cybersicilian.exile_core.house.HomeCollections;
 import com.cybersicilian.exile_core.house.ChunkStamps;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
@@ -110,6 +111,14 @@ public final class CuratedFrames {
         var frame = (ItemFrame)c.target;
         if (frame.getItem().isEmpty() || !allowed(c.p,frame.blockPosition())) return false;
         clean(frame);
+        String key=HomeCollections.displayKey(frame.getItem());
+        var doubles=near(c.p,ItemFrame.class,12).stream()
+                .filter(other -> other!=frame && c.p.hasLineOfSight(other) && key.equals(HomeCollections.displayKey(other.getItem())))
+                .toList();
+        doubles.stream().min(java.util.Comparator.comparingDouble(c.p::distanceToSqr))
+                .ifPresent(other -> Cue.mark(c.p,other.blockPosition()));
+        c.p.displayClientMessage(Component.literal(doubles.isEmpty() ? "✓ No matching frame in sight"
+                : "×" + (1+doubles.size()) + " · Same exhibit"),true);
         Cue.motes(c.l,frame.position(),ParticleTypes.CLOUD,4,.1);
         return true;
     }
@@ -127,7 +136,7 @@ public final class CuratedFrames {
 
     // One clean day in full colour. Dust gradually dulls the piece over the next four.
     static int displayLight(long age, int light) {
-        int boost = Math.clamp(15 - Math.max(0,age-24000)/6000, -2, 15);
+        int boost = Math.clamp(15 - Math.max(0,age-24000)/6000, 0, 15);
         return Math.clamp((light >> 20 & 15)+boost,0,15)<<20 | Math.clamp((light >> 4 & 15)+boost,0,15)<<4;
     }
 }

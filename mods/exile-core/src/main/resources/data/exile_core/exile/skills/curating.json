@@ -51,10 +51,10 @@
         {
           "id": "dust",
           "name": "Dust",
-          "text": "wipe a display clean and its piece shows its true colours again",
+          "text": "clean an exhibit and spot duplicate subjects among nearby frames",
           "level": 10,
           "needs": "a cloth or brush",
-          "how": "Alt + Use · Wipe a framed piece to restore its full colour."
+          "how": "Alt + Use · Wipe a framed piece to restore its colour and mark the nearest matching exhibit in sight within twelve blocks."
         },
         {
           "id": "pinned",
@@ -67,10 +67,10 @@
         {
           "id": "diorama",
           "name": "Diorama",
-          "text": "a terrarium dressed with its critter's own blocks shows it moving and calling in its habitat",
+          "text": "recreate a critter’s habitat so its species counts in your home collection",
           "level": 25,
-          "needs": "a terrarium and its critter's blocks",
-          "how": "Crouch and use the block from the catch site on a framed critter jar. Use leaves or flowers for a bottled butterfly."
+          "needs": "a framed critter jar and matching terrain",
+          "how": "Crouch and use the block from the catch site on a framed critter jar. Use leaves or flowers for a bottled butterfly. The resident moves and calls in its habitat."
         },
         {
           "id": "loan",

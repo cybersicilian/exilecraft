@@ -39,7 +39,8 @@ public final class OddJobsWaveGameTest {
         if (CollectionBook.transfer(data,b,"B",c) || !borrowed.equals(data)
                 || !CollectionBook.transfer(data,b,"B",a) || !original.equals(data))
             throw new AssertionError("Only the original lender can receive the returned piece intact");
-        if (CuratedFrames.displayLight(0,0) != 0xf000f0 || CuratedFrames.displayLight(144000,0xf000f0) >= 0xf000f0)
+        if (CuratedFrames.displayLight(0,0) != 0xf000f0 || CuratedFrames.displayLight(144000,0x600040) != 0x600040
+                || CuratedFrames.displayLight(36000,0) <= 0 || CuratedFrames.displayLight(36000,0) >= 0xf000f0)
             throw new AssertionError("Full colour and accumulated dust");
     }
 

@@ -922,7 +922,7 @@
   "curating": {
     "gallery": [
       {"id": "label", "name": "Label", "text": "write a card for a display, and visitors read where the piece came from"},
-      {"id": "dust", "name": "Dust", "text": "wipe a display clean and its piece shows its true colours again"},
+      {"id": "dust", "name": "Dust", "text": "clean an exhibit and spot duplicate subjects among nearby frames"},
       "pinned", "diorama", "loan", "provenance", "museum"
     ]
   },

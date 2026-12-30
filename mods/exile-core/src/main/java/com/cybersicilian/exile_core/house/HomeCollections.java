@@ -127,9 +127,19 @@ public final class HomeCollections {
         return out;
     }
 
-    private static void item(List<Exhibit> out, ItemStack shown) {
-        if (shown.isEmpty()) return;
+    /** Use the same subjects for the home review and a curator looking for duplicate frames. */
+    public static String displayKey(ItemStack shown) {
+        return shown.isEmpty() ? "" : exhibit(shown).key();
+    }
+
+    private static Exhibit exhibit(ItemStack shown) {
+        var resident = com.cybersicilian.exile_core.skills.Diorama.subject(shown);
+        if (resident != null) return new Exhibit(CREATURE + resident, resident);
         ResourceLocation id = BuiltInRegistries.ITEM.getKey(shown.getItem());
-        out.add(new Exhibit(id.toString(), id));
+        return new Exhibit(id.toString(), id);
+    }
+
+    private static void item(List<Exhibit> out, ItemStack shown) {
+        if (!shown.isEmpty()) out.add(exhibit(shown));
     }
 }

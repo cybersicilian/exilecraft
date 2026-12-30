@@ -55,7 +55,7 @@ final class FieldObjects {
                 c -> c.edit() && c.s.is(BlockTags.PLANKS), c -> cache(c,"board"));
         add("curating.label", "paper and a framed piece", "Write the origin on a card. For an unknown find, name the paper with its origin first.",
                 c -> c.target instanceof ItemFrame f && !f.getItem().isEmpty() && c.h.is(Items.PAPER), CuratedFrames::card);
-        add("curating.dust", "a cloth or brush", "Wipe a framed piece to restore its full colour.",
+        add("curating.dust", "a cloth or brush", "Wipe a framed piece to restore its colour and mark the nearest matching exhibit in sight within twelve blocks.",
                 c -> c.target instanceof ItemFrame f && !f.getItem().isEmpty() && c.hand(".*(brush|cloth|wool)"), CuratedFrames::dust);
         add("enchanting.makers_seal", "one enchanted item and the Arcana bench", "Seal an enchanted item at the Arcana bench or release your own seal before grinding.",
                 c -> c.edit() && EnchantingPerks.arcanaBench(c.s) && BookWork.canSeal(c), BookWork::seal);

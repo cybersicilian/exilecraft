@@ -988,8 +988,8 @@
   "how": "Works by itself: doors, gates and containers you open or shut make no vibration."
  },
  "curating.diorama": {
-  "needs": "a terrarium and its critter's blocks",
-  "how": "Crouch and use the block from the catch site on a framed critter jar. Use leaves or flowers for a bottled butterfly."
+  "needs": "a framed critter jar and matching terrain",
+  "how": "Crouch and use the block from the catch site on a framed critter jar. Use leaves or flowers for a bottled butterfly. The resident moves and calls in its habitat."
  },
  "curating.loan": {
   "needs": "a piece in your collection",
@@ -5810,7 +5810,7 @@
  },
  "curating.dust": {
   "needs": "a cloth or brush",
-  "how": "Alt + Use · Wipe a framed piece to restore its full colour."
+  "how": "Alt + Use · Wipe a framed piece to restore its colour and mark the nearest matching exhibit in sight within twelve blocks."
  },
  "cursed.knock_on_wood": {
   "needs": "bare hand on wood after an accident",

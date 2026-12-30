@@ -58,12 +58,13 @@ public final class Diorama {
             String ground = PerkAction.tag(item).getString(GROUND);
             boolean butterfly = PerkAction.name(item).startsWith("bottled_butterfly_");
             if (!(floor.equals(ground) || butterfly && (terrain.is(BlockTags.FLOWERS) || terrain.is(BlockTags.LEAVES)))) continue;
-            if (floor.equals(PerkAction.tag(jar).getString(FLOOR))) return false;
+            if (floor.equals(PerkAction.tag(jar).getString(FLOOR)) && animal.equals(PerkAction.tag(jar).getString(VOICE))) return false;
             CustomData.update(DataComponents.CUSTOM_DATA,jar,t -> {
                 t.putString(FLOOR,floor);
                 t.putString(VOICE,animal);
             });
             frame.setItem(jar,false);
+            com.cybersicilian.exile_core.house.ChunkStamps.mark(p.serverLevel(),frame.blockPosition());
             held.consume(1,p);
             call(frame);
             return true;
@@ -78,13 +79,19 @@ public final class Diorama {
         return id == null ? null : BuiltInRegistries.BLOCK.getOptional(id).map(Block::defaultBlockState).orElse(null);
     }
 
-    static void call(ItemFrame frame) {
-        var jar = frame.getItem();
-        if (!jar.is(Holders.CRITTER_JAR.get()) || !jar.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).contains(VOICE)
-                || !frame.level().hasNearbyAlivePlayer(frame.getX(),frame.getY(),frame.getZ(),12)) return;
+    /** A habitat represents its subject only as long as the resident is still in the jar. */
+    public static ResourceLocation subject(ItemStack jar) {
+        if (!jar.is(Holders.CRITTER_JAR.get()) || floor(jar) == null) return null;
         String voice = PerkAction.tag(jar).getString(VOICE);
         var id = ResourceLocation.tryParse(voice);
-        if (id == null || HolderItem.lines(jar).lines().stream().noneMatch(line -> resident(line.item()).equals(voice))) return;
+        if (id == null || HolderItem.lines(jar).lines().stream().noneMatch(line -> resident(line.item()).equals(voice))) return null;
+        return id;
+    }
+
+    static void call(ItemFrame frame) {
+        if (!frame.level().hasNearbyAlivePlayer(frame.getX(),frame.getY(),frame.getZ(),12)) return;
+        var id = subject(frame.getItem());
+        if (id == null) return;
         var type = BuiltInRegistries.ENTITY_TYPE.getOptional(id).orElse(null);
         if (type == null || !(type.create(frame.level()) instanceof net.minecraft.world.entity.Mob mob)) return;
         mob.setPos(frame.position());
