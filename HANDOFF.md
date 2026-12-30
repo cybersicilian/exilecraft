@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 17:44 MST, by codex-mcp-client: #3709 isolated FML patch saved 34–37 MiB live heap with Twilight Forest open. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 17:52 MST, by codex-mcp-client: Three Scales of Play landed after the .9 cut at f92998549f and fd4118ed21. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2026-12-29 · [Three Scales of Play](docs/plans/three-scales.md)** · Local `f92998549f` and `fd4118ed21` follow the pinned .9 cut. The Command Post now plans streets, reserves draft lots and directs citizen construction. Supply orders, jobs, reserves and the Survey Desk Council share the local accounts. 202 targeted Java tests, three finance and works checks, two native restart tests and nine offline plan classifications passed. No Gradle build or launch. Use matched Command protocol 11 and provider for #3833 and #3828.
 
 **2026-12-29 · [Manufacturing #3827](docs/progression/manufacturing.md)** · Fourteen recipe families and Joinery share fitted recipes and finite shop stock. Run `python3 -B tools/progression/check_manufacturing.py` with local pins. The combined settlement, Ledger and assembly checks stay with #3798.
 
@@ -153,6 +155,9 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 [28 December checks for towns, quest marks, bladder, meadow art, households, Veil, Ponder and crafting](docs/handoff/checks-2026-12-28-towns.md)
 
 ## Triage
+
+- Blocked, M, #3833 — In a paired build after .9, follow one draft through a paid citizen build and room survey.
+- Blocked, M, #3828 — In that build, follow one workshop shortage from an Export Post through a seasonal ruling.
 
 - Blocked, M, #3827 — Run AssemblyGameTest and ManufacturingGameTest, buy a casement, fulfil an order and recheck shelves after dawn in #3798.
 
@@ -287,12 +292,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 - Owners, M, #3704 — Reconcile each recovered file with its owner and latest main before applying it.
 
-- Agents, M, #3580 — Run construction reserve, poster and fixed-stock tests. Confirm a stale offer cannot pay.
-- Agents, M, #3091 — Close and reprice a load. Reject its old Take. Reload a partial slip and reject duplicate pay.
-- Human, M, #3337 — Start Survival, share a spare, mill flour, open The Tolling Ring and rejoin. Record unaided stalls.
-- Agents, M, #3641 — Test tall and wide visitors, both rotations, a blocked door, decoys and a quick return before a hint.
-- Agents, M, #3341 — Check field notes, species, region edges and salt attraction on expiry.
-- Agents, S, #3699 — Teach plain use for posts and verify against whittling.
+[Earlier play checks](docs/handoff/earlier-play-and-delivery-2026-12-29.md#play-checks) · #3580, #3091, #3337, #3641, #3341, #3699.
 
 ## Set up/run/test/deploy
 
@@ -310,6 +310,9 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3833](https://github.com/cybersicilian/exilecraft/issues/3833) — Confirm drafts, permissions, loaded citizen work, shared stock, reload and away growth. Start with StampGameTest.
+- [#3828](https://github.com/cybersicilian/exilecraft/issues/3828) — Verify Export Post sales, Trade, survey desks and one recorded ruling. See [Three Scales of Play](docs/plans/three-scales.md).
 
 - [#3827](https://github.com/cybersicilian/exilecraft/issues/3827) — [Making, Buying and Manufacturing](docs/progression/manufacturing.md) covers the hand, powered, market and recovery checks. Verify loaded variants and local and linked stock through a real restock in #3798.
 
@@ -465,18 +468,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 [Production, writer, altar, compass, crucible and .3 play checks](docs/handoff/earlier-play-checks-2026-12-29.md) · #3716, #3715, #3712, #3713, #3711, #3710, #3708.
 
-- [#3700](https://github.com/cybersicilian/exilecraft/issues/3700) · Check alternate opening routes in the [Survival guide](http://exo/office/o-fe5ba64ffd76) with two players.
-
-- [#3702](https://github.com/cybersicilian/exilecraft/issues/3702) · [Player checks](docs/dialogue/neighbours.md) cover the Caretaker, trade memory, speech, visitor permissions, confirmed orders and saved stock levels. Run FavourGameTest.chalkAndCopper and [check parent credit](docs/dialogue/favours.md) on the next requested build.
-
-- [#3707](https://github.com/cybersicilian/exilecraft/issues/3707) · [VPS acceptance](server/README.md) — Confirm signed-in play, recovery from backup and real idle update, failed trial and manual rollback on a disposable world. Keep production separate.
-
-- [#3706](https://github.com/cybersicilian/exilecraft/issues/3706) · Use the isolated operator profile in the 2026-12-27 exil Codex workspace (work/private-cloud, XDG_CONFIG_HOME and owner.json). Preserve its keys outside Git. The owner replaced account gating with copyable launcher access. See [operator guide](launcher/delivery/README.md) for rotation, suspension and rebuilding. Publish with the current checkout or paired operator ZIP from i-want-an-exilecraft-server-please. Older deployments drop the server route. Share only Exilecraft-Player.zip.
-
-- [#3704](https://github.com/cybersicilian/exilecraft/issues/3704) · Keep refs/composite/kept/77e0e338f… (46 tracked) and 91d7a6153… (47 untracked in its third parent). Verified against 93 starting digests after concurrent merges. No blanket restore.
-- [#3705](https://github.com/cybersicilian/exilecraft/issues/3705) · On the next requested build, verify coupling splits, wool pairs, equipment slots and one shared deed. Check 5 delivered, 3 lost, 2 remaining. Repeat on a legacy save with ten earlier sacks, six outside view. Expect 12 after reload and two counts. Write-off and refill wait for all census chunks.
-- [#3506](https://github.com/cybersicilian/exilecraft/issues/3506), [#3497](https://github.com/cybersicilian/exilecraft/issues/3497), [#3505](https://github.com/cybersicilian/exilecraft/issues/3505), [#3574](https://github.com/cybersicilian/exilecraft/issues/3574) · [Art, trees, tides and habitats](docs/handoff/current-state-archive.md) still need play checks.
-- [#3703](https://github.com/cybersicilian/exilecraft/issues/3703) · Verify the launcher on macOS, Linux and Windows. Keep the [receiver](launcher/receiver/README.md) offline until deployment is requested.
+[Earlier play, hosting and launcher checks](docs/handoff/earlier-play-and-delivery-2026-12-29.md#open-work) · #3700, #3702, #3707, #3706, #3704, #3705, #3506, #3497, #3505, #3574, #3703. Keep the receiver offline until requested. Preserve operator keys outside Git and follow the delivery checks before release.
 
 [Play checks for deliveries, wake, delves, bosses and equipment](docs/handoff/older-play-checks-2026-12-29.md) · #3580, #3091, #3341, #3641, #3300, #3297, #3450, #2391, #3337, #3699, #3700, #3595, #3596, #3597, #3600, #3594.
 
@@ -506,6 +498,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Decisions
 
+- 2026-12-29 · #3833, #3828 — Drafts reserve land only. Survey again on commissioning. A forecast spends no stock. Council action needs a fresh signature. Keep local town management available without a recorded history.
+
 - 2026-12-29 · #3830 — Keep the Wooden Peg as the dowel. Credit the finished part regardless of production method so a machine can replace a hand step without stalling the Ledger.
 
 - #3821 · Draw ports from the synced frame. Manual and automated jobs share the same stores and costs.
@@ -523,6 +517,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 17:52 MST** · codex-mcp-client · `h-c09fd9` — Three Scales of Play landed after the .9 cut at f92998549f and fd4118ed21. **Next:** Paired build after .9 with Command protocol 11 and matching rules and provider. **Issues:** opened #3828, #3833.
 - **2026-12-29 17:44 MST** · codex-mcp-client · `h-db39f5` — #3709 isolated FML patch saved 34–37 MiB live heap with Twilight Forest open. **Next:** Check loader packaging, consumers and frames after #3750.
 - **2026-12-29 17:25 MST** · codex-mcp-client · `h-86cc48` — #3709 model-key replay deferred 811,675 keys. **Next:** Check first traversal and frames after #3750.
 - **2026-12-29 17:06 MST** · codex-mcp-client · `h-5c65f7` — #3709 state text trial kept 32,640 maps closed and cut CPU in 48 paired comparisons. **Next:** Check #3750 clearance, saved worlds, names, map occupancy and frame times before integration.
