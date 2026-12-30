@@ -144,7 +144,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Pair nearby, Ledger, trade, quotes, panels and company_houses v2 per interaction-lag receipt. Check Monster Lore, party hitbox counts, tell_refresh with mixed permissions, outfit changes and Bestiary tracking on paired Core. Run PartyMobsGameTest and compare matched frame and tick times. Test gas, pack swaps, builds, trophies, owned chests and affiliations alongside prior #3801 checks.
 
-**2026-12-29 · #3709** · .8/.9 traits and lighting off. [Private trials](docs/state-memory.md#standalone-textures-and-atlas-headroom).
+**2026-12-29 · #3709** · .8/.9 traits and lighting off. Private [atlas](docs/state-memory.md#standalone-textures-and-atlas-headroom) and [codec rows](docs/state-memory.md#sharing-codec-and-neighbor-references).
 
 [Map, feats, traits, favicons, towns, storage, party trade and diary checks](docs/handoff/earlier-checks-2026-12-29-trade.md)
 
@@ -533,6 +533,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-30 00:00 MST** · codex-mcp-client · `h-221145` — #3827 Map 674b2119d2 verifies 27,392 rows. **Next:** #3838 combined slot only.
+- **2026-12-30 00:00 MST** · codex-mcp-client · `h-e4dd2e` — #3709 Tested codec rows privately. **Next:** Check real codecs and frames via #3750.
 - **2026-12-29 23:56 MST** · codex-mcp-client · `h-00ca82` — #3838 verified 146 fitting paths at 55b1cd3e5d, generator and 4 metal tests. **Next:** #3838 paired equipment and automation tests.
 - **2026-12-29 23:52 MST** · codex-mcp-client · `h-b2b54f` — #3827 Gem prices f5b97d05b9. **Next:** #3838 combined slot.
 - **2026-12-29 23:46 MST** · codex-mcp-client · `h-11aed9` — #3821 added 21 Dusk instruments and 24 controls. **Next:** Capture live video and game sound after #3774 and #3751 turns.
