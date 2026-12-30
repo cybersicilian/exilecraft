@@ -17,6 +17,17 @@ class MapCaptionsTest {
         assertTrue(layout.at(625, 70, 92, 16).isEmpty());
     }
 
+    @Test void exposeTheFullNameBesideEitherTableWhenTheAnchorIsStillVisible() {
+        var layout = new MapCaptions(800, 480);
+        layout.reserve(410, 30, 378, 310);
+        layout.reserve(4, 40, 150, 280);
+        var east = layout.at(402, 85, 120, 16).orElseThrow();
+        var west = layout.at(160, 110, 120, 16).orElseThrow();
+        assertTrue(east.contains(402, 85) && east.x() + east.w() <= 408);
+        assertTrue(west.contains(160, 110) && west.x() >= 156);
+        assertTrue(layout.at(440, 85, 40, 16).isEmpty());
+    }
+
     @Test void denseNamesNeverCoverControlsOrEachOther() {
         for (int width = 320; width <= 1920; width += 8) {
             int height = width * 9 / 16;

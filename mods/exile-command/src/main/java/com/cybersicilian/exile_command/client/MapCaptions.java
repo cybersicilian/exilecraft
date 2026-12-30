@@ -33,11 +33,19 @@ final class MapCaptions {
         int left = Math.clamp(x - w / 2, GAP, width - w - GAP);
         for (int i = 0; i <= REACH * 2; i++) {
             int dy = ((i + 1) / 2) * (i % 2 == 0 ? 1 : -1) * (h + GAP);
-            var b = new Bounds(left, y - h / 2 + dy, w, h);
-            if (b.y < GAP || b.y + h > height - GAP) continue;
-            if (controls.stream().anyMatch(b::hits) || taken.stream().anyMatch(b::hits)) continue;
-            taken.add(b);
-            return Optional.of(b);
+            int top = y - h / 2 + dy;
+            if (top < GAP || top + h > height - GAP) continue;
+            // Keep the pointer within the nameplate. A visible anchor near a side panel can
+            // still have a full name on its exposed side, with the same vertical leader.
+            int low = Math.max(GAP, x - w + GAP), high = Math.min(x - GAP, width - w - GAP);
+            for (int j = 0; j < 3; j++) {
+                int at = j == 0 ? left : j == 1 ? low : high;
+                if (j > 0 && (low > high || at == left)) continue;
+                var b = new Bounds(at, top, w, h);
+                if (controls.stream().anyMatch(b::hits) || taken.stream().anyMatch(b::hits)) continue;
+                taken.add(b);
+                return Optional.of(b);
+            }
         }
         return Optional.empty();
     }

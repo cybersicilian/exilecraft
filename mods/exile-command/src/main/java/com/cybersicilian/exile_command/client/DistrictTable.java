@@ -79,7 +79,7 @@ final class DistrictTable {
     private void row(GuiGraphics g, Font font, DistrictTray.Shown d, int x, int y, int mouseX, int mouseY) {
         DistrictStatus.Status s = d.view().status();
         int cx = x;
-        g.fill(cx, y + 2, cx + 6, y + 8, 0xFF000000 | d.kind().rgb);
+        ZoneLayer.seal(g, d.mark(), cx + 3, y + 5);
         String name = editor.name(d);
         g.drawString(font, font.plainSubstrByWidth(name, Column.NAME.width - 14), cx + 9, y + 2, editor.editing(d) ? HEAD : TEXT);
         cx += Column.NAME.width;

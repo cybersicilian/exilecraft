@@ -97,7 +97,13 @@ final class TownPage {
     }
 
     boolean zoning() { return open && tab == Tab.ZONES; }
-    boolean zoneSelected(int id) { return zoning() && zones.selected(id); }
+    int zoneFocus(int mx, int my) {
+        if (!zoning()) return -1;
+        if (zones.survey.compact()) return zones.highlight(-1, mx, my, !contains(mx, my));
+        int left = x0() + PAD, top = Y + PAD + HEAD_H + TAB_H + ROW + 2;
+        int at = mx >= left && mx < left + grid().width() ? window().hit(scroll, my, top, ROW) : -1;
+        return zones.highlight(at, mx, my, !contains(mx, my) && !screen.districts.open);
+    }
     boolean typed(char c) { return zoning() && zones.typed(c); }
 
     private void workforce() {
@@ -395,15 +401,18 @@ final class TownPage {
     }
 
     void reserve(MapCaptions captions) {
-        if (open) captions.reserve(x0(), Y, grid().outer(), height());
+        if (zoning() && zones.survey.compact()) zones.survey.reserve(captions);
+        else if (open) captions.reserve(x0(), Y, grid().outer(), height());
     }
 
     boolean contains(double x, double y) {
+        if (zoning() && zones.survey.compact()) return zones.survey.contains(x, y);
         return open && x >= x0() && x < x0() + grid().outer() && y >= Y && y < Y + height();
     }
 
     boolean scroll(double x, double y, double delta) {
         if (!contains(x, y)) return false;
+        if (zoning() && zones.survey.compact()) return true;
         if (delta != 0) scroll = window().clamp(scroll + (delta < 0 ? 1 : -1));
         if (tab == Tab.GOODS) { selected = ""; keyboard = false; }
         if (tab == Tab.JOBS) { jobs.clearFocus(); findingJob = false; }
@@ -415,6 +424,10 @@ final class TownPage {
 
     boolean click(double x, double y, int button) {
         if (!contains(x, y)) return false;
+        if (zoning() && zones.survey.compact()) {
+            if (button == 0) zones.overview();
+            return true;
+        }
         if (button != 0 && tab != Tab.JOBS && tab != Tab.GOODS && tab != Tab.WORKERS && tab != Tab.ZONES) {
             if (tab == Tab.CAMP) camp.cancel();
             if (tab == Tab.WORKS) WorksTab.cancelErase();
@@ -438,6 +451,11 @@ final class TownPage {
             return true;
         }
         if (y < rowsTop) {
+            if (zoning() && button == 0 && y >= rowsTop - ROW && dx >= grid().locate()
+                    && (zones.rows() > 0 || zones.survey.active())) {
+                zones.overview();
+                return true;
+            }
             if (tab == Tab.GOODS && y >= rowsTop - ROW && x < x0 + PAD + SupplyTable.FIND) {
                 if (button == 0) find.start();
                 else if (button == 1) find.clear();
@@ -540,6 +558,10 @@ final class TownPage {
 
     void render(GuiGraphics g, Font font, int mouseX, int mouseY) {
         if (!open) return;
+        if (zoning() && zones.survey.compact()) {
+            zones.survey.returnButton(g, font, mouseX, mouseY);
+            return;
+        }
         TownView v = TownLayer.view();
         TownView.Figures f = v.figures();
         if (tab == Tab.JOBS && jobs.refreshed()) findingJob = true;

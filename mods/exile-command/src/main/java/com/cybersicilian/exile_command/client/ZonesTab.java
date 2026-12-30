@@ -25,11 +25,12 @@ final class ZonesTab {
     private static final DistrictKind[] KINDS = DistrictKind.values();
     private final ZoneLabel editor = new ZoneLabel();
     private final TacticalScreen screen;
-    private int focus = -1, paint = -1;
+    final ZoneSurvey survey;
+    private int focus = -1, paint = -1, preview = -1;
     private boolean keys;
     private int lastX, lastY;
 
-    ZonesTab(TacticalScreen screen) { this.screen = screen; }
+    ZonesTab(TacticalScreen screen) { this.screen = screen; survey = new ZoneSurvey(screen); }
 
     static Item iconFor(DistrictKind kind) {
         return switch (kind) {
@@ -54,10 +55,32 @@ final class ZonesTab {
         return -1;
     }
     boolean selected(int id) { return id == focus; }
+    /** A hover previews a boundary without changing the keyboard target, priority or camera. */
+    int highlight(int row, int mx, int my, boolean onMap) {
+        preview = -1;
+        if (editing() || keys && mx == lastX && my == lastY) return paint < 0 ? focus : -1;
+        if (row >= 0 && row < rows()) preview = DistrictTray.book().get(row).view().id();
+        else if (onMap && my >= TownGrid.TOP && my < screen.height - TableWindow.STRIP) {
+            var hit = screen.input.groundAt(mx, my);
+            if (hit != null) for (var d : DistrictTray.book()) {
+                if (!d.cells().contains(hit.getX(), hit.getZ())) continue;
+                preview = d.view().id();
+                if (!d.kind().crosses()) break;
+            }
+        }
+        return preview >= 0 ? preview : index() >= 0 ? focus : -1;
+    }
+
     boolean typed(char c) { return editor.typed(c); }
     boolean editing() { return editor.typing(); }
-    void leave() { editor.cancel(); paint = -1; keys = false; }
-    void scroll() { leave(); focus = -1; }
+    void leave() { survey.leave(); clearPointer(); }
+    private void clearPointer() { editor.cancel(); paint = preview = -1; keys = false; }
+    void overview() {
+        clearPointer();
+        survey.toggle();
+        announce(List.of(survey.hint()));
+    }
+    void scroll() { clearPointer(); focus = -1; }
 
     private void order(DistrictTray.Shown d, int rank) {
         int old = d.view().priority();
@@ -77,7 +100,7 @@ final class ZonesTab {
         else if (dx >= grid.peg() && dx < grid.hands()) DistrictTable.stepPeg(d, -step);
         else if (button == 1 && dx < grid.zone()) editor.start(d);
         else if (button == 0 && dx < 18) screen.districts.forJob(d.kind());
-        else if (button == 0) DistrictTray.fly(d);
+        else if (button == 0) survey.locate(d);
     }
 
     void palette(int dx, TownGrid grid) {
@@ -87,6 +110,12 @@ final class ZonesTab {
 
     boolean key(int key, int first, int visible) {
         if (editor.key(key)) return true;
+        if (key == GLFW.GLFW_KEY_Z && (rows() > 0 || survey.active())
+                || key == GLFW.GLFW_KEY_ESCAPE && survey.active() && paint < 0) {
+            overview();
+            return true;
+        }
+        if (survey.compact()) return false;
         if (key == GLFW.GLFW_KEY_LEFT_BRACKET || key == GLFW.GLFW_KEY_RIGHT_BRACKET) {
             boolean next = key == GLFW.GLFW_KEY_RIGHT_BRACKET;
             paint = paint < 0 ? (next ? 0 : KINDS.length - 1) : Math.floorMod(paint + (next ? 1 : -1), KINDS.length);
@@ -121,7 +150,7 @@ final class ZonesTab {
             var d = DistrictTray.book().get(at);
             switch (key) {
                 case GLFW.GLFW_KEY_F2 -> editor.start(d);
-                case GLFW.GLFW_KEY_ENTER, GLFW.GLFW_KEY_KP_ENTER, GLFW.GLFW_KEY_F -> DistrictTray.fly(d);
+                case GLFW.GLFW_KEY_ENTER, GLFW.GLFW_KEY_KP_ENTER, GLFW.GLFW_KEY_F -> survey.locate(d);
                 case GLFW.GLFW_KEY_P, GLFW.GLFW_KEY_SPACE -> order(d, d.view().priority() == 0 ? 2 : 0);
                 case GLFW.GLFW_KEY_MINUS, GLFW.GLFW_KEY_KP_SUBTRACT -> DistrictTable.stepPeg(d, -1);
                 case GLFW.GLFW_KEY_EQUAL, GLFW.GLFW_KEY_KP_ADD -> DistrictTable.stepPeg(d, 1);
@@ -189,7 +218,12 @@ final class ZonesTab {
         icon(g, Items.PLAYER_HEAD, x + grid.hands() + 13, y + 9);
         icon(g, Items.CHEST, x + grid.yieldAt() + 17, y + 9);
         label(g, f, word("state").getString(), x + grid.reason() + 2, y + 5, grid.locate() - grid.reason(), INK);
-        if (in && my >= y && my < y + h) tip = List.of(word("zone_columns"), word("zone_keys"));
+        boolean header = in && my >= y && my < y + h;
+        boolean canSurvey = rows() > 0 || survey.active();
+        if (canSurvey) ZoneSurvey.symbol(g, x + grid.locate() + 10, y + 9, survey.active(),
+                header && dx >= grid.locate() ? GOLD : INK);
+        if (header) tip = canSurvey && dx >= grid.locate() ? List.of(survey.hint())
+                : List.of(word("zone_columns"), word("zone_keys"));
         if (rows() == 0) label(g, f, word("no_zones").getString(), x + 4, y + h + 5, w - 8, DIM);
         for (int i = first; i < Math.min(first + count, rows()); i++) {
             var d = DistrictTray.book().get(i);
@@ -198,12 +232,14 @@ final class ZonesTab {
             boolean over = in && my >= top && my < top + h;
             var s = d.view().status();
             int rank = d.view().priority();
-            row(g, x, top, w, h - 1, i, over, selected(d.view().id()));
+            boolean linked = preview >= 0 ? preview == d.view().id() : selected(d.view().id());
+            row(g, x, top, w, h - 1, i, over, linked);
             icon(g, iconFor(d.kind()), x + 10, cy);
-            int room = grid.zone() - 21;
+            ZoneLayer.seal(g, d.mark(), x + 22, cy);
+            int room = grid.zone() - 31;
             String name = editor.name(d);
             if (editor.editing(d)) while (name.length() > 1 && f.width(name) > room) name = name.substring(1);
-            label(g, f, name, x + 19, cy - 4, room, editor.editing(d) ? GOLD : rank == 0 ? DIM : INK);
+            label(g, f, name, x + 29, cy - 4, room, editor.editing(d) ? GOLD : rank == 0 ? DIM : INK);
             if (rank >= 0) priority(g, f, x + grid.zone(), top, 28, h, WorkPriority.fromNumber(rank), true,
                     over && dx >= grid.zone() && dx < grid.size());
             label(g, f, Integer.toString(d.cells().size()), x + grid.size() + 5, cy - 4, 29, DIM);
@@ -242,7 +278,8 @@ final class ZonesTab {
             var k = KINDS[i];
             int left = x + grid.iconLeft(i, KINDS.length);
             g.fill(left + 1, bar + 3, left + 20, bar + 22, i == pick ? SELECT : BED);
-            icon(g, iconFor(k), left + 10, bar + 12);
+            icon(g, iconFor(k), left + 10, bar + 11);
+            g.fill(left + 3, bar + 18, left + 18, bar + 20, 0xFF000000 | k.rgb);
             if (i == pick) {
                 g.renderOutline(left + 1, bar + 3, 19, 19, GOLD);
                 tip = List.of(kind(k), word("paint_hint"));
