@@ -218,8 +218,8 @@ public final class MarketNews {
             if (good == null) return lines;
             double target = s.target(good);
             if (floor > 0 && counter) {
-                var bid = market.quoteSale(good, quantity, target, 1, false, floor);
-                if (bid.units() > 0 || sell == null) lines.add(new Line(Venue.COUNTER, new Fill(1, bid)));
+                var bid = market.quoteSale(good, Math.min(quantity, sample.getMaxStackSize()), target, 1, false, floor);
+                if (bid.units() > 0 || sell == null) lines.add(stacked(Venue.COUNTER, bid, quantity));
             }
             int count = Math.min(quantity, sample.getMaxStackSize());
             Double factor = trays.get(good.id());

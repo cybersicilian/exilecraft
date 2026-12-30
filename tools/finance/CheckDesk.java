@@ -50,14 +50,28 @@ public final class CheckDesk {
             assert quote.contains("writer locks") && quote.contains("Buyer net");
             var c=get(buyer,0).claims().getFirst();
             assert c.action().equals("Buy");
+            assert quote.contains("writer net") && quote.contains("Break-even");
+            assert c.payoff().net(2)==-1;
             assert sign(buyer,c.instruction()).contains("premium");
             assert get(buyer,5).claims().isEmpty();
             var held=get(buyer,0).claims().getFirst();
             assert held.action().equals("Exercise");
-            sign(buyer,held.instruction());
+            assert sign(buyer,held.instruction()).contains(held.payoff().delivery().toLowerCase(Locale.ROOT));
             assert get(buyer,0).claims().isEmpty();
         }
         assert get(owner,0).flows().premiums()==2 && get(buyer,0).flows().premiums()==-2;
+        for(boolean call:List.of(true,false)) {
+            var longSide=new OptionPayoff(call,false,3,10,5);
+            var shortSide=new OptionPayoff(call,true,3,10,5);
+            assert longSide.threshold().contains(call?"above 12":"below 8");
+            for(long price=0;price<=20;price++) assert longSide.net(price)==-shortSide.net(price);
+            assert longSide.net(call?12:8)==1 && longSide.net(call?11:9)==-2;
+            assert longSide.move(0,1)==1 && longSide.move(20,1)==20;
+        }
+        assert new OptionPayoff(false,false,2,2,5).threshold().contains("cannot");
+        var huge=new OptionPayoff(true,true,1_000_000,1_000_000,1_000_000);
+        assert huge.net(huge.upper())==-999_999_000_000L && huge.move(999999,1)==huge.strike();
+        System.out.println("PASS paired payoff curves, indivisible premium, exact delivery, expensive put and large covered call");
         book.change(owner,"grain",4);
         sign(owner,"forward 5 grain 1 3 1 4");
         assert get(buyer,0).claims().isEmpty() && get(owner,2).claims().isEmpty();

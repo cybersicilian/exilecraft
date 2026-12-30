@@ -321,8 +321,9 @@ unit prices. **Limit** explains why a trade would stop short.
 
 - **Shop** shows the offer that fills the most whole items in one visit, with the better total
   breaking a tie. Buys use your current purse. Bring enough room to carry the purchase.
-- **Counter** shows how much the town will take as the price falls. The travelling buyer
-  takes ordinary surplus at their own rate. For local workshop orders the balance stays in your hands.
+- **Counter** shows how much the town can take from one stack as the price falls. Physical storage
+  can reduce the town's actual take. The travelling buyer takes ordinary surplus at their own rate.
+  For local workshop orders the balance stays in your hands.
 - **Tray** and **Stall** show the best standing stall prices for a single stack. Each unit
   changes the price of the next. Your purse gives a planning budget for the tray. At the
   stall the beads you set down are the actual budget.
@@ -558,7 +559,7 @@ Crouch and use the top of a Town Ledger or a market board. You can also crouch a
 
 Each secondary seller pays one bead per full twenty of each share’s sale price at The Eternal Hoard. Banks charge one per 25, brokers and cooperatives one per 40, and rival exchanges one per 50. The seller sees the fee before confirming a fill. New issues pay the issuer in full. Vellum calls the exemption a temporary misunderstanding of eternity.
 
-**Options** shows calls and puts by expiry and strike. The premium covers the entire lot. Write against available shares or cash, buy an open offer or exercise a right before its deadline. **Contracts** lists open deeds, bond sales, goods and your signed terms. Use **New Contract or Charter** for deposits, borrowing, shipments, insurance, public subscriptions, a new firm or an expedition. A charter director can file an expedition return from the personal account. A treasury can commission work or raise debt on its own.
+**Options** shows calls and puts by expiry and strike. On the review page, choose **Payoff** to try different share prices. The horizontal line is zero gain. The marker shows the selected price and the signed result includes the whole premium. Compare that with the cash or shares the ticket requires on exercise. The chart assumes you exercise when it pays to do so. The bank will not exercise for you. The chart leaves out any gain or loss on shares you already own. The premium covers the entire lot. Write against available shares or cash, buy an open offer or exercise a right before its deadline. **Contracts** lists open deeds, bond sales, goods and your signed terms. Use **New Contract or Charter** for deposits, borrowing, shipments, insurance, public subscriptions, a new firm or an expedition. A charter director can file an expedition return from the personal account. A treasury can commission work or raise debt on its own.
 
 **Review** asks the branch to calculate the actual trade. **Sign This Receipt** confirms it within thirty seconds. A changed book requires a fresh quote. Vellum calls this the grace period. Tithe charges interest on the word “grace”.
 
