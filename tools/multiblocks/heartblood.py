@@ -94,40 +94,48 @@ def sculpt(p, k):
         for a,Y,d,w,tex in [(0,3,0,6,iron),(3,5,.25,5.5,gold),(5,8,.5,5,horn),(8,11,0,4,horn),
                              (11,14,0,3,horn),(14,17,1,2.5,horn),(17,19,2.5,2,horn),(19,21,4,1.25,horn)]:
             corner(b,d,a,d,d+w,Y,d+w,tex)
-        # A ribbed heart and paired brass cannulas meet the centre of each outward pipe face.
-        for y,Y,w,tex in [(0,1,5,iron),(1,2,4.5,gold),(2,3,3,wine),
-                           (3,7,2.55,sinew),(7,8,4,wine),(8,9,4.75,sinew)]:
-            corner(b,10-w,y,10-w,10+w,Y,10+w,tex)
+        # The bowl is centred two pixels toward the altar. Keep the pipe sockets
+        # at block centre on both outward faces, tucked below the lip.
+        def tier(y, top, half, mat):
+            cut = 1 if half>=3 else 0
+            corner(b,10-half+cut,y,10-half,10+half-cut,top,10+half,mat)
+            if cut:
+                for x in (10-half,10+half-cut):
+                    corner(b,x,y,10-half+cut,x+cut,top,10+half-cut,mat)
+        for part in [(0,1,4.5,iron), (1,1.6,4.2,gold), (1.6,2.25,3,iron),
+                     (2.25,3,1.75,gold), (3,6.6,.92,gold), (4.1,5.9,1.25,iron),
+                     (6.6,7.25,1.8,horn), (7.25,8,2.75,gold), (8,9,3.5,iron),
+                     (9,9.6,4.2,gold), (9.6,10,5,iron)]:
+            tier(*part)
+        fluid = k.dressing('cup_'+str(i), when=['key:cup_'+str(i)], lit=True)
         for transpose in (False,True):
             def side(s,x,y,z,X,Y,Z,tex):
                 if transpose:
                     corner(s,z,y,x,Z,Y,X,tex)
                 else:
                     corner(s,x,y,z,X,Y,Z,tex)
-            side(b,6.6,6.6,.85,9.4,9.4,7,wine)
-            for w,z,Z,tex in [(2.35,.3,1.45,gold),(1.8,.16,.32,iron),(1.12,.04,.17,sinew)]:
+            side(b,7,7,1,9,9,7,iron)
+            for w,z,Z,tex in [(2.1,.3,1.45,gold),(1.65,.16,.32,iron),(1,.04,.17,wine)]:
                 side(b,8-w,8-w,z,8+w,8+w,Z,tex)
-            side(b,7,7,2,9,9,3,horn)
-            for delta in (-1,1):
-                x=10+delta*3.4
-                side(b,x-.58,2,8.2,x+.58,5.2,10.9,horn)
-                side(b,x-.63,5.2,7.5,x+.63,7.9,11.6,sinew)
-                side(b,x-.7,7.9,6.35,x+.7,9.6,10,horn)
-        # Enamel fangs alternate with veins along a raised lip.
-        for y,Y,w,tex in [(9,11,5,sinew),(11,12,5.5,horn)]:
-            for sign in (-1,1):
-                lo,hi=(10-w,6) if sign==-1 else (14,10+w)
-                corner(b,lo,y,10-w,hi,Y,10+w,tex)
-                corner(b,6,y,lo,14,Y,hi,tex)
-        for x in (5.35,13.55):
-            for z in (5.35,13.55):
-                corner(b,x,12,z,x+1.1,13.6,z+1.1,horn)
-                corner(b,x+.25,13.6,z+.25,x+.85,14.3,z+.85,horn)
-        fluid = k.dressing('cup_'+str(i), when=['key:cup_'+str(i)], lit=True)
-        corner(fluid,6,9,6,14,11.65,14,blood)
-        for x in (8,11):
-            corner(fluid,x,9,4.8,x+.78,11.5,5.1,blood)
-            corner(fluid,4.8,9,x,5.1,11.5,x+.78,blood)
+            for mirror in (False,True):
+                def face(s,x,y,z,X,Y,Z,tex):
+                    if mirror:
+                        z,Z=20-Z,20-z
+                    side(s,x,y,z,X,Y,Z,tex)
+                # A gilt setting frames the dark enamel on each face.
+                face(b,6,10,5,14,13,6,iron)
+                face(b,8.5,10.5,4.7,11.5,13,5,gold)
+                face(b,9.3,9.6,4.7,10.7,10.5,5,gold)
+                face(b,9.2,10.35,4.5,10.8,12.45,4.7,stone)
+                face(fluid,9.2,10.35,4.38,10.8,12.45,4.5,blood)
+                # Rolled lip and ivory highlight around an eight-pixel opening.
+                face(b,6,13,4.4,14,14,6,gold)
+                face(b,7,14,4.8,13,14.4,5.8,horn)
+                if not transpose:
+                    # Raised flutes clip the square corners of the cup.
+                    for x in (5,14):
+                        face(b,x,10,5,x+1,14,6,gold)
+        corner(fluid,6,10,6,14,13.82,14,blood)
     return k
 
 

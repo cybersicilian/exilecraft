@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-30 10:41 MST, by codex-mcp-client: #3838 .10 intake. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-30 11:03 MST, by codex-mcp-client: Ritual Cairn chalices #3789. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,7 +64,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-**2026-12-30 · [Ritual Cairn #3789](https://github.com/cybersicilian/exilecraft/issues/3789).** All 33 seals use native pixel art. The two starter patterns stay unchanged. Use the [book’s updated patterns](docs/crafting-stations.md) to reset older wells by hand. Verify the six leaves and offhand costs in play.
+**2026-12-30 · [Ritual Cairn #3789](https://github.com/cybersicilian/exilecraft/issues/3789).** All 33 seals use native pixel art. The two starter patterns stay unchanged. Use the [book’s updated patterns](docs/crafting-stations.md) to reset older wells by hand. The book and world chalices now show matching fill states. Verify the six leaves, offhand costs, partial pipe fill and bottle withdrawals in play.
 
 **2026-12-30 · House of Boul #3834 · .10** · [Seven rooms and live shop](docs/progression/DESIGN-CALLS.md#nightly-10-city-3834). Update the supervisor before staging five packs. #3838 reserved N10-3838-P01. In-game acceptance pending.
 
@@ -495,6 +495,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [00:00–08:20 MST](docs/handoff/deltas-2026-12-30-through-0820.md) · [23:36–23:52 MST](docs/handoff/deltas-2026-12-29-through-2352.md) · [21:10–21:48 MST](docs/handoff/deltas-2026-12-29-through-2148.md) · [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-30 11:03 MST** · codex-mcp-client · `main` at `c3c4826`, no commits · `h-e7633b` — Ritual Cairn chalices #3789. Reworked four in-world cups and pulse, added matching full and empty pixel sprites. Verified offline previews, 17 altar tests, generator checks, static analysis of three Java files. No build. **Next:** Check all four chalices, stem pulse during pipe fill and liquid height after bottle withdrawals on next coordinated #3789 play run. **Decided:** Use the same sprites at integer scales in the book. Keep the existing pipe sockets and public storage states.
 - **2026-12-30 10:41 MST** · codex-mcp-client · `main` `ef1c190`→`1f3b477` (20 commits) · `h-7eb4b1` — #3838 .10 intake. Landed fc06a07c7 Chalk Sign and 1c9c2c2ce Light Fingers. Verified all 22 submitted rows resolved in b7a407d69. At 1f3b47794, 214 of 442 source reviews resolved. House 85a280282 passed two local upgrade and rejection tests. #3751 client 96 passed locally, 42 partial. **Next:** Reconcile the remaining #3749 reviews with both active editors. Reuse the #3751 copied-stock reopen and nine individual omissions, verify #134 death and #161 sigil retests. Run night10/audit.py and check_cut.py. Pair Common, Core, Legends, supervisor and finance delivery. Keep #3838 unpinned. **Decided:** Keep hosted writes disabled. Source-only, no build, launches, adoption or release. Review tracker o-96af530bc47f.
 - **2026-12-30 10:35 MST** · codex-mcp-client · `main` `8ffea6d`→`b79ba44` (4 commits) · `h-abd200` — Ritual Cairn #3712 #3789. Drew 33 seals, chalice and folio on the GUI pixel grid. 31 patterns now use pack materials. Verified ledger and sprites, all 64 material combinations, 16 station tests, 5 advancement tests and 3 Java files by static analysis. No build. **Next:** At the next coordinated play check under #3789 inspect all six leaves, set Bloom and Forked Sky, verify the personal offhand debit and that existing well stacks stay put. **Decided:** Resolve optional ingredients before quoting and matching. Preserve the two starter patterns. Keep one 16 px sprite per rite at integer scales.
 - **2026-12-30 10:34 MST** · codex-mcp-client · `main` `8ffea6d`→`b79ba44` (4 commits) · `h-da3f81` — #3834 #3823 #3838 .10 House. Fixed the dedicated server’s five-pack rejection and rollback migration. Added Orrery ships for discovered sea crossings. 17 packaging and 41 Java tests passed, plus six offline Minecraft folder/resource cases. **Next:** Intake #3838 must use the updated supervisor before staging five packs. Verify real fresh and existing save selection, reopen, two characters’ sky, ship visibility and returns in the shared paired run. District interiors and Emporium boundary remain under #3834. **Decided:** Keep the four core packs mandatory. Use the town register discovery rule and only timed, surveyed sea freight. No simulated local invoices or shop bypass.

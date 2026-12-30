@@ -184,8 +184,10 @@ UWWVvu...... UWWVVvu....V .UWWVVvuuuV. .uUWWVVVVVv. ..uuUWWWVv.. ....uuuuu..."""
 ....UUUU.... ...UCCCUu... ..CUCCUUuu.. .CUUUUuUuUU. CUUuUYWWuuuU
 UUuuYYWuuuuu uuuYYWuuuuuu ..YYWW...C.. .YYYYYYY.c.. .c..YYW...c. ...YYW..c... ..YY...c.... .Y..........""",
     "cup": """
-....p..P.... ....R..p.... .YYYYYYYYYY. .YpPppppRya. .YpRRRRRrya. .YYyrrrraya.
-..YyRRRraa.. ...YyyyyA... .....Ya..... .....Ya..... ....Yyya.... ..YYYYyyya.. ..aaaaaAAA..""",
+...WWYYYYyy... ..YHPpppppRy.. .YppRRRRRRrAy. AYyyyRRRRyyaAA
+Y.YdpRRRrrsA.A A.YYdrRRrdaA.a .aaYYsrrdaaaa. ....AYYyya....
+.....aYYa..... .....YpRa..... .....ArrA..... ......Ya......
+....aYYyya.... ...YyyaaAAA...""",
     "frost_thorn": """
 ...........C. .........CCc. .....C..CWCc. ....C..CWCcb. ..C.C.CWCcb..
 ...CCCWCcb.C. ....CWCcbCC.. ...CWCcb..... .WWWCcbccC... ..WWCb...C... ...WWC......C ..ab.CC...... .ab..........""",
@@ -240,6 +242,11 @@ WW.........WW WCW.......WCW .WCW.....WCW. ..WCW...WCW.. ...WCW.WCW... ....WCWCW.
     "peace": """
 .W........... .WW......W... .WWW....WW... ..WWW..WWW... .WWWWW.WWW... ..WWWWWw..WW.
 ...wwWWWWWWkY .WWWWWWWWWWw. ..WWWWWWwww.L WWwwwwwww..LG .wwwwww..LGg. ...ww..LGg... ......g......""",
+    "empty": """
+...WWYYYYyy... ..YASSsdddda.. .YssddkkkkkAy. AYyyysdddyyaAA
+Y.YddsdddssA.A A.YYdsddddaA.a .aaYYsdddaaaa. ....AYYyya....
+.....aYYa..... .....Ywsa..... .....AdkA..... ......Ya......
+....aYYyya.... ...YyyaaAAA...""",
 }
 
 
@@ -267,7 +274,11 @@ if __name__ == "__main__":
         client = OUT.parents[5] / "java/com/cybersicilian/exile_core/crafting/client/PlinthArt.java"
         source = client.read_text()
         for index, name in enumerate(CUTS):
-            case = "NONE, CANCEL, REFRESH" if name == "cup" else name.upper()
+            if name in ("cup", "empty"):
+                if f"int {name.upper()} = {index};" not in source:
+                    sys.exit(f"Check {name} in {client}")
+                continue
+            case = name.upper()
             if f"case {case} -> {index};" not in source:
                 sys.exit(f"Atlas cell {index} must match {case} in {client}")
     for stem, sprite in (("folio", folio()), ("illuminations", atlas())):

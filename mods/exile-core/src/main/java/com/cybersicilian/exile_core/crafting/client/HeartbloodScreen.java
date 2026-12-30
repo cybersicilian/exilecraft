@@ -259,7 +259,7 @@ final class HeartbloodScreen extends Screen {
         for(int i=0;i<4;i++) {
             int l=cx+(i%2==0 ? -46 : 46),top=y+129+i/2*19;
             boolean full=(panel.cups() & 1<<i)!=0;
-            cup(g,l,top,full,t);
+            cup(g,l,top,1,full,t);
             if(inside(mx,my,l-7,top-7,15,15)) hint=label(full ? "draw" : "pour");
         }
         int top=y+164;
@@ -279,8 +279,8 @@ final class HeartbloodScreen extends Screen {
     private void blood(GuiGraphics g,float t) {
         int cx=x+232;
         center(g,label("stored",Integer.bitCount(panel.cups())),cx,y+26,Dusk.GILT_HI);
-        emblem(g,cx,y+63,48,Action.NONE);
-        for(int i=0;i<4;i++) cup(g,cx-30+i*20,y+97,(panel.cups()&1<<i)!=0,t);
+        cup(g,cx,y+63,3,panel.cups()!=0,t);
+        for(int i=0;i<4;i++) cup(g,cx-30+i*20,y+97,1,(panel.cups()&1<<i)!=0,t);
         center(g,label("basin"),cx,y+111,Dusk.GILT_HI);
         center(g,label("feed"),cx,y+123,Dusk.TEXT);
         center(g,label("hunt"),cx,y+134,Dusk.TEXT);

@@ -104,6 +104,30 @@ class HeartbloodAltar(unittest.TestCase):
                     self.assertTrue(hi[0] < .01 or lo[0] > 15.99 or hi[2] < .01 or lo[2] > 15.99,
                                     (piece["model"], lo, hi, "keep the altar accessible"))
 
+    def test_chalice_surfaces_fit_the_four_bowls(self):
+        body = read(DATA / "exile/multiblocks/heartblood_circle.json")["form"]["body"]
+        models = ASSETS / "models/formed"
+        for index in range(4):
+            cup = read(models / f"heartblood_circle_cup_{index}.json")
+            # Full depth and all four inlays switch together on one cup key.
+            self.assertEqual(len(cup["elements"]), 5)
+            def bounds(e):
+                return [[(v-8)*body["scale"]+offset for v,offset in zip(e[k],body["at"])]
+                        for k in ("from","to")]
+            corners = [bounds(e) for e in cup["elements"]]
+            lo, hi = max(corners, key=lambda pair: pair[1][1])
+            for axis, bit in ((0,1), (2,2)):
+                # Same centre as the partial surface and the pulsing stem.
+                center = 8 + (14 if index & bit else -14)
+                self.assertAlmostEqual(lo[axis], center-4, places=2)
+                self.assertAlmostEqual(hi[axis], center+4, places=2)
+            self.assertAlmostEqual(lo[1], 26, places=2)
+            self.assertAlmostEqual(hi[1], 29.82, places=2)
+        # The renderer moves the partial surface, keeping its top below the rim.
+        meniscus = read(models / "heartblood_meniscus.json")["elements"][0]
+        self.assertEqual(meniscus["from"], [4,7.78,4])
+        self.assertEqual(meniscus["to"], [12,8.22,12])
+
     def test_physical_patterns_are_reversals_and_keep_boss_recipes_distinct(self):
         props = read(DATA / "exile/multiblocks/heartblood_circle.json")["properties"]
         spells = props["rites"]

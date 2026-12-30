@@ -96,8 +96,10 @@ def models():
     m.box(HORN,-.7,1.5,-.7,1.4,1.5,1.4)
     yield "ember",m
     m = Model()
-    m.box(WINE,-3,-1.9,-3,6,3.8,6)
-    m.box(BLOOD,-3.25,-1,-3.25,6.5,2,6.5)
+    # Faceted stone at the waist of a filled or filling chalice.
+    m.box(BLOOD,-1.53,-.64,-1.53,3.06,1.28,3.06)
+    m.box(WINE,-1.2,.64,-1.2,2.4,.5,2.4)
+    m.box(WINE,-1.2,-1.14,-1.2,2.4,.5,2.4)
     yield "pulse",m
     m = Model()
     m.box(BLOOD,-4,-.22,-4,8,.44,8)

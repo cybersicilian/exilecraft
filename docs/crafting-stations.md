@@ -341,7 +341,7 @@ Peace leaves existing monsters in place. Spawners, summons, eggs, animals and wo
 Connect an input pipe to any formed chalice. All four share 1,000 mB. Each 250 mB completes one
 cup. Partial measures stay in the Cairn and count toward the next cup. A glass bottle draws only a
 complete cup. Pipes accept Essentia Vitae, blood in the common blood tag and Liquid Resonance,
-the fluid the blood altar supplies to pipes. The ribbed sacs pulse when fed. Empty the cups before
+the fluid the blood altar supplies to pipes. The jewel in the stem pulses as the bowl fills. Four red inlays light up when the chalice is full. Empty the cups before
 dismantling the base, which also discards any partial measure.
 
 **Confluence.** At the height of the basin, place a blood altar (Ara Vitae), Resonance pool

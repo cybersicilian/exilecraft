@@ -87,10 +87,11 @@ final class CairnDressing implements FormedDressings.Dressing {
             pose.pushPose();
             pose.translate(d.getX()*.875,1+5./16,d.getZ()*.875);
             float beat = (float)Math.pow(Math.max(0,Math.cos(t*12+i*.48)),4);
-            var sac = models.getModel(PULSE);
-            if (sac!=models.getMissingModel()) drawPart(sac,pose,buffers,LightTexture.FULL_BRIGHT,.91f+.18f*beat);
+            var jewel = models.getModel(PULSE);
+            if (jewel!=models.getMissingModel()) drawPart(jewel,pose,buffers,LightTexture.FULL_BRIGHT,.91f+.18f*beat);
             if (!full) {
-                pose.translate(0,(4.25+2.35*fraction)/16,0);
+                // Surface is .22 px above its pivot. Keep it between the floor (10) and full line (13.82).
+                pose.translate(0,(4.78+3.82*fraction)/16,0);
                 var surface=models.getModel(SURFACE);
                 if (surface!=models.getMissingModel()) drawPart(surface,pose,buffers,LightTexture.FULL_BRIGHT,1);
             }

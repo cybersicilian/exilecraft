@@ -12,6 +12,8 @@ import static com.cybersicilian.exile_core.ui.client.dusk.DuskArt.*;
 final class PlinthArt {
     static final int INK=0x362018, RED=0x781F20, FADED=0x745039, ROSE=0xFF9690;
     private static final ResourceLocation BOOK=texture("folio"), ATLAS=texture("illuminations");
+    private static final int CUP = 15;
+    private static final int EMPTY = 34;
     private PlinthArt() {}
     private static ResourceLocation texture(String n) {
         return ResourceLocation.fromNamespaceAndPath("exile_core","textures/gui/plinth/"+n+".png");
@@ -41,7 +43,7 @@ final class PlinthArt {
             case HEART_WARD -> 12;
             case IRON_OATH -> 13;
             case TEMPEST -> 14;
-            case NONE, CANCEL, REFRESH -> 15;
+            case NONE, CANCEL, REFRESH -> CUP;
             case FROST_THORN -> 16;
             case GALE_NAIL -> 17;
             case BELL_BRAND -> 18;
@@ -61,6 +63,10 @@ final class PlinthArt {
             case BATTLE -> 32;
             case PEACE -> 33;
         };
+        stamp(g,x,y,size,i);
+    }
+
+    private static void stamp(GuiGraphics g,int x,int y,int size,int i) {
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
         g.blit(ATLAS,x-size/2,y-size/2,size,size,i%6*16,i/6*16,16,16,96,96);
@@ -93,18 +99,15 @@ final class PlinthArt {
         }
     }
 
-    static void cup(GuiGraphics g,int x,int y,boolean full,float t) {
-        int gold=opaque(Dusk.GILT);
-        g.fill(x,y,x+1,y+6,gold);
-        g.fill(x-3,y+5,x+4,y+6,gold);
-        for(int i=0;i<6;i++) {
-            int w=i<3 ? 5 : 7-i;
-            g.fill(x-w,y-5+i,x+w+1,y-4+i,gold);
-            if(i>0) g.fill(x-w+1,y-5+i,x+w,y-4+i,opaque(full ? i==1 ? ROSE : Dusk.HEALTH : Dusk.SLOT));
+    static void cup(GuiGraphics g,int x,int y,int scale,boolean full,float t) {
+        stamp(g,x,y,16*scale,full ? CUP : EMPTY);
+        if (!full) return;
+        // A short glint crosses the liquid once every three seconds.
+        int step=(int)t%60/2;
+        if (step<6) {
+            int left=x+(step-3)*scale;
+            g.fill(left,y-6*scale,left+scale,y-5*scale,opaque(0xFFF5D9));
         }
-        g.fill(x-4,y-5,x-1,y-4,opaque(Dusk.GILT_HI));
-        g.fill(x-2,y+4,x+3,y+5,gold);
-        if(full) diamond(g,x-3+(int)(t/4)%7,y-4,0,opaque(Dusk.TEXT));
     }
 
     static void ribbon(GuiGraphics g,int x,int y,int w,int h,boolean lit) {
