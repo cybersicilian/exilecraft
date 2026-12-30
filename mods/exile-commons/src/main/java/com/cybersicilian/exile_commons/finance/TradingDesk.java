@@ -15,6 +15,10 @@ public final class TradingDesk {
     public record Claim(int id,String asset,String kind,long units,long strike,long premium,long end,
                         String issuer,boolean writer,boolean holder,boolean live,long ask,long collateral,long margin,long deadline,boolean directed,long counter,long counterFee,String evidence,long prepaid) {
         public boolean option() { return kind.equals("CALL") || kind.equals("PUT"); }
+        public OptionPayoff payoff() {
+            if(!option()) throw new IllegalStateException("Choose a call or put");
+            return new OptionPayoff(kind.equals("CALL"),writer,units,strike,premium);
+        }
         public String action() {
             if(!live && counter>0) return writer?"Agree":"Retract";
             if(!live) return writer?"Close":option()?"Buy":"Take";
@@ -163,6 +167,7 @@ public final class TradingDesk {
                     (a[0].equals("take") || a[0].equals("offer")?" "+note:""));
                 impact+="\nFree "+d.asset()+" "+before.get(who,d.asset())+" → "+after.get(who,d.asset());
                 if(a[0].equals("offer") && !d.debt()) note+=" Premium arrives only if taken.";
+                if(c.option() && !a[0].equals("close")) note+="\n"+c.payoff().summary();
                 if(d.debt()) note+=" Total due "+d.balance()+" by day "+d.end()+".";
                 if(a[0].equals("exercise") && d.kind()==Contracts.Kind.CREDIT) note+=" Pay charter #"+a[2]+" "+d.face()+" now.";
                 if(a[0].equals("exercise")) note+=" Exercise ends the deed.";

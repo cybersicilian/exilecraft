@@ -28,6 +28,9 @@ public final class TradingScreen extends Screen {
     private Form ticket;
     private int[] values;
     private Claim selected;
+    private OptionPayoff payoff;
+    private boolean plotting;
+    private long sample;
     private boolean waiting;
     private int left,top,w,h;
     private String message="",receipt="";
@@ -84,6 +87,7 @@ public final class TradingScreen extends Screen {
     private Stock stock() { return state.stocks().get(selection); }
     private void show(Sheet s) { sheet=s; page=0; rebuildWidgets(); }
     private void back() {
+        if(plotting) { plotting=false; rebuildWidgets(); return; }
         if(sheet==Sheet.REVIEW || sheet==Sheet.NOTE) {
             receipt=""; message=""; sheet=returnTo;
         } else if(sheet==Sheet.TICKET && selected!=null) sheet=Sheet.DETAILS;
@@ -96,6 +100,12 @@ public final class TradingScreen extends Screen {
     }
     private void preview(String v) {
         returnTo=sheet;
+        plotting=false;
+        payoff=null;
+        if(sheet==Sheet.TICKET && (ticket.verb().equals("offer call") || ticket.verb().equals("offer put")))
+            payoff=new OptionPayoff(ticket.verb().equals("offer call"),true,values[1],values[2],values[3]);
+        else if(selected!=null && selected.option() && (v.startsWith("take ") || v.startsWith("exercise ")))
+            payoff=selected.payoff();
         send(v);
     }
     private void ticket(Form f) {
@@ -160,12 +170,13 @@ public final class TradingScreen extends Screen {
         buttons.clear(); paint.clear();
         w=min(width-12,480); h=min(height-12,312);
         left=(width-w)/2; top=(height-h)/2;
-        line(2,4,w-129,state.town()+" · Day "+state.day(),RED_INK);
+        line(2,4,w-144,state.town()+" · Day "+state.day(),RED_INK);
         if(sheet==Sheet.MAIN) {
             String name=state.account()==0?"Personal":"Firm #"+state.account();
             button(w-126,0,80,name,name+" · Switch Account",()->show(Sheet.ACCOUNTS));
             button(w-44,0,44,"↻","Refresh This Branch",()->send("view "+state.account()));
         } else button(w-64,0,64,"← Back",this::back);
+        if(plotting) { plot(); return; }
         if(sheet==Sheet.MAIN) main();
         else if(sheet==Sheet.REVIEW || sheet==Sheet.NOTE) review();
         else if(sheet==Sheet.TICKET) edit();
@@ -403,6 +414,9 @@ public final class TradingScreen extends Screen {
         button(w/2+1,h-22,w/2-1,"Review",()->preview(ticket.instruction(values))).active=valid && !waiting;
     }
     private void details() {
+        if(selected.option()) button(w-140,0,73,"Payoff",selected.payoff().summary()+" Explore Payoff",()->{
+            payoff=selected.payoff(); plotting=true; sample=payoff.strike(); rebuildWidgets();
+        });
         line(2,25,w-4,"Deed #"+selected.id()+" · "+(selected.writer()?"Writer":selected.holder()?"Holder":"Available"),RED_INK);
         wrap(selected.terms()+"\n"+Products.risk(selected.kind()),41,12);
         var forms=Products.actions(state,selected);
@@ -412,8 +426,57 @@ public final class TradingScreen extends Screen {
             button(width*i,h-26,width-1,form.label(),()->ticket(form));
         }
     }
+    private void plot() {
+        long hi=payoff.upper(),price=sample;
+        long loValue=min(payoff.net(0),payoff.net(hi)),hiValue=max(payoff.net(0),payoff.net(hi));
+        long floor=min(0,loValue),ceiling=max(0,hiValue);
+        line(2,24,w-4,(payoff.call()?"Call":"Put")+" · "+(payoff.writer()?"Writer":"Buyer")+
+            " · "+payoff.units()+" × "+payoff.strike()+" · premium "+payoff.premium(),RED_INK);
+        line(2,37,w-4,payoff.point(price),INK);
+        int y=top+51,depth=max(18,h-176);
+        paint.add(()->{
+            int zero=y+(int)(depth*ceiling/(ceiling-floor));
+            canvas.fill(left,y,left+w,y+depth+1,PAPER_SHADE);
+            canvas.fill(left,zero,left+w,zero+1,INK);
+            int mark=left+(int)((w-1)*price/hi);
+            canvas.fill(mark,y,mark+1,y+depth+1,INK);
+            int prev=-1;
+            for(int x=0;x<w;x++) {
+                double at=(double)x*hi/(w-1);
+                double value=max(0.0,payoff.call()?at-payoff.strike():payoff.strike()-at)*payoff.units()-payoff.premium();
+                int next=y+(int)round(depth*(ceiling-(payoff.writer()?-value:value))/(ceiling-floor));
+                if(prev<0) prev=next;
+                canvas.fill(left+x,min(prev,next),left+x+1,max(prev,next)+2,RED_INK);
+                prev=next;
+            }
+            int center=y+(int)(depth*(ceiling-payoff.net(price))/(ceiling-floor));
+            canvas.fill(mark-2,center-2,mark+3,center+3,INK);
+        });
+        line(2,h-117,w/3,"0",INK);
+        line(w/3,h-117,w/3,"Share Price →",INK);
+        line(w-60,h-117,60,""+hi,INK);
+        int i=0;
+        for(long n:new long[]{0,payoff.move(price,-1),payoff.strike(),payoff.move(price,1),hi}) {
+            int slot=buttons.size();
+            String caption=List.of("Zero","−","Strike","+","High").get(i);
+            button(i*w/5,h-104,w/5-1,caption,caption+" · "+payoff.point(n),()->{
+                sample=n; rebuildWidgets(); focus(slot);
+            });
+            i++;
+        }
+        wrap(payoff.threshold()+" "+payoff.delivery()+". Assumes favourable exercise before expiry. Excludes underlying gains and losses.",h-81,5);
+        String label=sheet==Sheet.REVIEW?"Back to Review":"Back to Terms";
+        button(0,h-23,w,label,label+" · "+payoff.point(price)+" · "+payoff.summary(),this::back);
+    }
     private void review() {
         boolean sign=!receipt.isEmpty();
+        if(sign && payoff!=null) {
+            button(w-140,0,73,"Payoff",payoff.summary()+" Explore Payoff",()->{
+                plotting=true;
+                sample=payoff.strike();
+                rebuildWidgets();
+            });
+        }
         line(2,25,w-4,sign?"Review and Sign · 30 Seconds":"Branch Notice",RED_INK);
         var lines=font.split(Component.literal(message),w-6);
         int count=(h-87)/10;
