@@ -1,0 +1,14 @@
+{
+  "_comment": "Fans that ventilate a working while they turn (#321, mine/Ventilation); a stopped one moves no air.",
+  "replace": false,
+  "values": [
+    {
+      "id": "create:encased_fan",
+      "required": false
+    },
+    {
+      "id": "dndesires:industrial_fan",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "conditions": {
+    "block": [
+      "create:encased_fan",
+      "dndesires:industrial_fan"
+    ],
+    "properties": {
+      "facing": "up"
+    }
+  },
+  "height": 12
+}

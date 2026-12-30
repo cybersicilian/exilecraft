@@ -1,0 +1,105 @@
+{
+  "replace": true,
+  "values": [
+    "chipped:angry_deepslate",
+    "chipped:blank_deepslate_carving",
+    "chipped:bordered_deepslate",
+    "chipped:brick_bordered_deepslate",
+    "chipped:carved_deepslate",
+    "chipped:checkered_deepslate_tiles",
+    "chipped:cracked_disordered_deepslate_bricks",
+    "chipped:creeper_deepslate_carving",
+    "chipped:crying_deepslate",
+    "chipped:curly_deepslate_pillar",
+    "chipped:cut_blank_deepslate",
+    "chipped:cut_deepslate_column",
+    "chipped:deepslate_mini_tiles",
+    "chipped:deepslate_pillar_top",
+    "chipped:deepslate_scales",
+    "chipped:duh_deepslate",
+    "chipped:edged_deepslate_bricks",
+    "chipped:engraved_deepslate",
+    "chipped:eroded_deepslate",
+    "chipped:etched_deepslate_bricks",
+    "chipped:fine_deepslate_pillar",
+    "chipped:glad_deepslate",
+    "chipped:inlayed_deepslate",
+    "chipped:inscribed_deepslate",
+    "chipped:loded_deepslate",
+    "chipped:massive_deepslate_bricks",
+    "chipped:ornate_deepslate_pillar",
+    "chipped:overlapping_deepslate_tiles",
+    "chipped:pillar_deepslate_bricks",
+    "chipped:prismal_deepslate_remnants",
+    "chipped:rough_deepslate",
+    "chipped:rounded_deepslate_bricks",
+    "chipped:runic_carved_deepslate",
+    "chipped:sad_deepslate",
+    "chipped:sanded_deepslate",
+    "chipped:simple_deepslate_pillar",
+    "chipped:smooth_deepslate_column",
+    "chipped:smooth_inlayed_deepslate",
+    "chipped:smooth_ringed_deepslate",
+    "chipped:smoothed_double_inlayed_deepslate",
+    "chipped:spider_deepslate_carving",
+    "chipped:spiraled_deepslate",
+    "chipped:stacked_deepslate_bricks",
+    "chipped:thick_inlayed_deepslate",
+    "chipped:tiled_bordered_deepslate",
+    "chipped:tiled_deepslate",
+    "chipped:tiled_deepslate_column",
+    "chipped:tiny_brick_bordered_deepslate",
+    "chipped:tiny_deepslate_bricks",
+    "chipped:tiny_layered_deepslate_bricks",
+    "chipped:tiny_layered_deepslate_slabs",
+    "chipped:trodden_deepslate",
+    "chipped:unamused_deepslate",
+    "chipped:vertical_cut_deepslate",
+    "chipped:vertical_disordered_deepslate_bricks",
+    "chipped:weathered_deepslate",
+    {
+      "id": "deepslate",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:deepslate_basket_weave_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:deepslate_clover_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:deepslate_crystal_floor",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:deepslate_diamond_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:deepslate_dumble_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:deepslate_flagstone",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:deepslate_honeycomb_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:deepslate_running_bond",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:deepslate_square_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:deepslate_windmill_weave",
+      "required": false
+    }
+  ]
+}
