@@ -119,7 +119,7 @@ def java_replay(folder, source=SOURCE):
     cp.extend(str(p) for p in sorted((dev / "artifacts").glob("*-merged.jar")))
     cp.extend(legacy.read_text().splitlines())
     cp = os.pathsep.join(cp)
-    names = ("ConstructionRecipes", "FittedRecipes", "DecorativeJoinery",
+    names = ("ConstructionRecipes", "FittedRecipes", "DecorativeJoinery", "GeneratedTimber",
              "ShelterUpgrades", "WorkshopRecipes", "Recovery", "Fabrication", "Household", "WorkshopParts", "Assembly")
     sources = [source / "crafting/rules" / (name + ".java") for name in names]
     subprocess.run(["javac", "-J-Xmx640m", "-J-XX:ActiveProcessorCount=2", "-proc:none", "-implicit:none", "-sourcepath", "",

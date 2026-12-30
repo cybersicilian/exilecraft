@@ -41,6 +41,25 @@ def assembly_yields(row):
                 yield item, units * Fraction(str(r.get("chance", 1))) / total
 
 
+FILLED_MOLD = "exile_tinkers:filled_ingot_mold"
+
+
+def mold_charge(part):
+    """MoldPour stores a concrete fluid ID. The face tint is cosmetic, the fill is not."""
+    if not isinstance(part, dict) or part.get("strict"):
+        return None
+    if part.get("id") != FILLED_MOLD and not (
+            part.get("type") == "neoforge:components" and part.get("items") == FILLED_MOLD):
+        return None
+    state = part.get("components")
+    if not isinstance(state, dict) or state.keys() - {"exile_tinkers:mold_fluid", "minecraft:dyed_color"}:
+        return None
+    fluid = state.get("exile_tinkers:mold_fluid")
+    if isinstance(fluid, str) and ":" in fluid:
+        return f"{FILLED_MOLD}[{fluid}]"
+    return None
+
+
 def melt(fluid):
     """Match the same common molten material names as the casting and refund checks."""
     if not isinstance(fluid, dict) or not isinstance(fluid.get("amount"), int) or fluid["amount"] <= 0:
@@ -84,6 +103,9 @@ class Network:
     def select(self, part, *, output=False):
         if isinstance(part, dict):
             part = part.get("basePredicate", part)
+        charge = mold_charge(part)
+        if charge and alive(self.inv.pack, FILLED_MOLD):
+            return charge
         options = frozenset(i for i in self.inv.tags.choices(part) if alive(self.inv.pack, i))
         if not options:
             return None
@@ -138,6 +160,7 @@ class Network:
         if melting:
             stock = self.select(row["ingredient"])
             if not stock:
+                self.skipped["unresolved foundry stock"] += 1
                 return
             inputs[stock] += 1
             outputs[name] += fluid["amount"]
@@ -146,13 +169,16 @@ class Network:
             if row.get("cast_consumed"):
                 cast = self.select(row.get("cast"))
                 if not cast:
+                    self.skipped["unresolved foundry stock"] += 1
                     return
                 inputs[cast] += 1
             result = row.get("result")
             if isinstance(result, dict) and ("material" in result or "components" in result):
+                self.skipped["component-dependent cast"] += 1
                 return
             product = self.select(result, output=True)
             if not product:
+                self.skipped["unresolved foundry stock"] += 1
                 return
             outputs[product] += result.get("count", 1) if isinstance(result, dict) else 1
         self.count["foundry"] += 1
@@ -214,6 +240,13 @@ class Network:
                     if alive(self.inv.pack, item):
                         table[item] += n
             for stack in row.get("results", ()):
+                charge = mold_charge(stack)
+                if charge and alive(self.inv.pack, FILLED_MOLD):
+                    units = stack.get("count", 1)
+                    chance = Fraction(str(stack.get("chance", 1)))
+                    expected[charge] += units * chance
+                    if chance == 1:
+                        fixed[charge] += units
                 name = melt(stack)
                 if name and stack.get("chance", 1) == 1:
                     expected[name] += stack["amount"]
@@ -224,8 +257,13 @@ class Network:
         for key, row in sorted(self.inv.pack.recipes.items()):
             if not self.inv.pack.possible(row):
                 continue
-            if row.get("type") in TYPES | ADDITIONAL | {"chipped:workbench"}:
+            kind = row.get("type")
+            if kind in TYPES | ADDITIONAL | {"chipped:workbench"}:
                 self.recipe(key, row)
+            elif kind in {"create:filling", "create:emptying"}:
+                # Other containers have their own empty-item and fluid semantics.
+                if any(map(mold_charge, slots(row))) or any(map(mold_charge, row.get("results", ()))):
+                    self.recipe(key, row)
         for key, row in recovery(self.inv):
             self.foundry(key, row)
         for routes in self.inv.after.values():

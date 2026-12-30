@@ -34,7 +34,9 @@ GROUPS = {
          "rocketnautics/recipe/crushing/lunar_shattered_regolith.json"),
 }
 CLASSES = {
-    CORE: ("crafting/rules", ("Assembly", "FittedRecipes", "WorkshopRecipes", "Recovery")),
+    CORE: ("crafting/rules", ("Assembly", "ConstructionRecipes", "DecorativeJoinery", "Fabrication",
+                               "FittedRecipes", "GeneratedTimber", "Household", "Recovery",
+                               "ShelterUpgrades", "WorkshopParts", "WorkshopRecipes")),
     COMMONS: ("economy", ("ShopLots", "TownWants", "TradePrices", "WorkshopCatalog")),
 }
 

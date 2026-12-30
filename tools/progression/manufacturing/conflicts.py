@@ -4,8 +4,6 @@ from __future__ import annotations
 import check_duplicate_recipes as grids
 from recipe_stations import StationModel, Unifier
 
-from .families import family_of
-
 
 def collisions(inventory, prior):
     """Return added conflicts, including a changed recipe hiding an unchanged one.
@@ -33,8 +31,6 @@ def collisions(inventory, prior):
         found = set()
         for case, a, b in grids.clashes(indexed, workshop_ids=changed):
             if case in ("duplicate", "subsumed") and a.count == b.count:
-                continue
-            if not (family_of(a.out) or family_of(b.out)):
                 continue
             pair = sorted(((a.id, a.out, a.count), (b.id, b.out, b.count)))
             found.add((case, *pair))

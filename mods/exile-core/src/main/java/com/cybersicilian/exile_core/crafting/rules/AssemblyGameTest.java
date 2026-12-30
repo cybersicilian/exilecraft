@@ -83,6 +83,37 @@ public final class AssemblyGameTest {
         h.assertTrue(!takes(inputs, excluded), id + " accepts " + excluded);
     }
 
+    private static void checkFinishes(GameTestHelper h) {
+        var mods = ModList.get();
+        if (mods.isLoaded("mcwpaths") && mods.isLoaded("everycomp") && mods.isLoaded("iceandfire")) {
+            String path = "everycomp:mcp/iceandfire/dreadwood_planks_path";
+            String board = "iceandfire:dreadwood_planks", saw = "exile_tinkers:saw";
+            craft(h, 2, path, 6, board, FittedRecipes.PEG, saw, "");
+            craft(h, 2, path, 0, board, saw);
+            craft(h, 2, "minecraft:stick", 4, board, saw);
+        }
+        if (mods.isLoaded("interiors")) {
+            craft(h, 2, "interiors:red_chair", 1, "interiors:white_chair", "minecraft:red_dye");
+            craft(h, 2, "interiors:red_floor_chair", 1, "interiors:white_floor_chair", "minecraft:red_dye");
+        }
+        if (mods.isLoaded("immersiveengineering") && mods.isLoaded("farmersdelight")) {
+            String cloth = "farmersdelight:canvas";
+            for (var metal : List.of("copper", "electrum")) {
+                String bare = "immersiveengineering:wirecoil_" + metal;
+                craft(h, 3, bare + "_ins", 4, cloth, bare, cloth, bare, cloth, bare, cloth, bare, cloth);
+                craft(h, 2, bare, 1, bare + "_ins", "immersiveengineering:wirecutter");
+            }
+        }
+        if (!mods.isLoaded("mcwfurnitures")) return;
+        String glass = "minecraft:glass", seal = "minecraft:clay_ball";
+        craft(h, 2, "mcwfurnitures:oak_glass_table", 1, glass, seal, "mcwfurnitures:oak_coffee_table", "");
+        if (mods.isLoaded("everycomp") && mods.isLoaded("alexscaves")) {
+            String base = "everycomp:mcfur/alexscaves/pewen_";
+            craft(h, 2, base + "glass_table", 1, glass, seal, base + "coffee_table", "");
+            craft(h, 2, base + "glass_table", 0, glass, seal, "mcwfurnitures:oak_end_table", "");
+        }
+    }
+
     private static void checkRecovery(GameTestHelper h) {
         var mods = ModList.get();
         checkStock(h, "create:crushing/crimsite_recycling", "create:cut_crimsite", "create:cut_crimsite_stairs");
@@ -130,6 +161,7 @@ public final class AssemblyGameTest {
             h.assertTrue(!row.getResultItem(level.registryAccess()).isEmpty(), "No result for " + key);
         }
         checkRecovery(h);
+        checkFinishes(h);
         var needHand = new HashSet<>(PRODUCTS);
         var needDrive = new HashSet<>(PRODUCTS);
         int boats = 0, signs = 0, compat = 0, machines = 0;

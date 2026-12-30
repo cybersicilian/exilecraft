@@ -11,11 +11,11 @@ from check_duplicate_recipes import match_multiset, overlaps
 from manufacturing.checks import availability, bypasses, reachable
 from manufacturing.commerce import Economy
 from manufacturing.conflicts import collisions
-from manufacturing.conservation import examine, gains, split
+from manufacturing.conservation import examine, gains, split, stacks
 from manufacturing.families import family_of
 from manufacturing.inventory import Inventory
 from manufacturing.generated import add_generated
-from manufacturing.stock import joinery_routes, stock_routes
+from manufacturing.stock import joinery_routes, stock_routes, work_finishes
 import workshop_stock
 
 
@@ -84,6 +84,28 @@ class TransformTest(unittest.TestCase):
         inv.pack.recipes["other:variant"]["ingredients"].pop(0)
         self.assertTrue(any("1750" in s for s in examine(inv, EMPTY)[0]))
 
+    def test_workshop_and_joinery_products_must_appear_in_the_export(self):
+        for item, family in [
+            ("everycomp:sd/iceandfire/dreadwood_half_drawers_1", "joinery"),
+            ("everycomp:mcp/iceandfire/dreadwood_planks_path", "joinery"),
+            ("everycomp:q/vinery/dark_cherry_hedge", "joinery"),
+            ("immersiveengineering:stairs_treated_wood_horizontal", "joinery"),
+            ("neovitae:dungeon_brick_slab_st", "joinery"),
+            ("nuclearscience:radiationshieldingtrapdoor", "metal"),
+            ("supplementaries:vinery/way_sign_dark_cherry", "signs"),
+            ("camping:sleeping_bag_yellow", "textiles"),
+            ("immersiveengineering:wirecoil_copper_ins", "signals"),
+            ("create:metal_bracket", "metal"),
+            ("petrolsparts:shaft_half", "mechanics"),
+            ("minecraft:brick", "pottery"),
+            ("minecraft:stone_bricks", "joinery"),
+        ]:
+            self.assertEqual(family, family_of(item), item)
+        for path in ("workshop/demo", "joinery/assembly/demo"):
+            row = grid("mod:unnamed", 1, "mod:stock")
+            inv = fixture(["mod:unnamed", "mod:stock"], {"exile_core:" + path: row})
+            self.assertIn("no manufacturing family", availability(inv)[0])
+
     def test_no_recipe_or_retired_ingredient(self):
         r = grid("minecraft:bucket", 1, "#c:rods/iron")
         missing = fixture(["minecraft:bucket"], {}, prior={"old:bucket": r})
@@ -147,6 +169,113 @@ class SharedGridTest(unittest.TestCase):
         rows = {"test:sky": first, "test:red": second}
         self.assertEqual(["overlap"], [r[0] for r in collisions(fixture([], rows, tags), {})])
         self.assertFalse(collisions(fixture([], rows, tags, rows), rows))
+
+
+class FinishTest(unittest.TestCase):
+    def test_a_grid_can_clash_even_if_neither_result_has_a_known_suffix(self):
+        board, saw = "mod:board", "mod:saw"
+        tags = {"minecraft:planks": {board}, "exile_core:tools/saws": {saw}}
+        sticks = grid("minecraft:stick", 4, "#minecraft:planks", "#exile_core:tools/saws")
+        path = grid("mod:paving", 6, board, "#exile_core:tools/saws")
+        path["type"] = sticks["type"] = "exile_core:tool_shapeless"
+        prior = {"mod:first": sticks}
+        rows = {**prior, "mod:second": path}
+        self.assertEqual(["overlap"], [r[0] for r in collisions(fixture([], rows, tags, prior), prior)])
+        path["ingredients"].append({"item": "exile_core:wooden_peg"})
+        self.assertFalse(collisions(fixture([], rows, tags, prior), prior))
+
+    def test_aliases_of_the_same_compound_keep_all_choices(self):
+        inv = fixture(["test:pine", "test:oak"], {})
+        for alias in ("children", "ingredients"):
+            ingredient = {"type": "neoforge:compound", alias: [{"item": "test:pine"}, {"item": "test:oak"}]}
+            self.assertEqual({"test:oak", "test:pine"}, inv.tags.choices(ingredient))
+
+    def test_captured_modules_keep_species_and_finish(self):
+        for wood, source, expected in [
+            ("createdieselgenerators:chip_wood", "minecraft:oak_log", "createdieselgenerators:chip_wood_beam"),
+            ("tconstruct:enderbark", "minecraft:oak_slab", "tconstruct:enderbark_planks_slab"),
+            ("garnished:sepia", "minecraft:stripped_oak_log", "garnished:stripped_sepia_stem"),
+            ("culturaldelights:beanstalk", "minecraft:oak_log", "culturaldelights:beanstalk"),
+            ("ars_nouveau:archwood", "minecraft:oak_log", "ars_nouveau:blue_archwood_log"),
+            ("trees:cedar", "mcwbridges:rope_oak_bridge", "everycomp:mcb/trees/rope_cedar_bridge"),
+            ("trees:cedar", "mcwfurnitures:stripped_oak_end_table", "everycomp:mcfur/trees/stripped_cedar_end_table"),
+            ("trees:cedar", "quark:oak_vertical_slab", "everycomp:q/trees/cedar_vertical_slab"),
+        ]:
+            part = {"type": "moonlight:block_type_swap", "from": "minecraft:oak", "to": wood,
+                    "block_type": "minecraft:wood_type", "ingredient": {"item": source}}
+            row = grid("test:stool", 1)
+            row["ingredients"].append(part)
+            inv = fixture(["test:stool", expected, source], {"x:stool": row})
+            self.assertEqual({expected}, inv.tags.choices(part))
+            self.assertEqual(expected, inv.after["test:stool"][0].describe(inv.tags))
+            self.assertFalse(work_finishes(inv)[0])
+            missing = fixture(["test:stool", source], {"x:stool": row})
+            self.assertTrue(work_finishes(missing)[0], source)
+
+    def test_a_glazed_table_requires_its_own_coffee_table_and_a_driven_option(self):
+        base = "everycomp:mcfur/trees/cedar"
+        item, stand = base + "_glass_table", base + "_coffee_table"
+        glass = "minecraft:glass"
+        stock = [item, stand, glass]
+        hand = grid(item, 1, glass, stand, "#exile_core:seals")
+        powered = {**grid(item, 1, glass, stand), "type": "create:mechanical_crafting"}
+        data = {"a:t": hand, "b:t": powered, "c:t": grid(stand, 1, "trees:cedar_log")}
+        self.assertFalse(work_finishes(fixture(stock, data))[0])
+        powered["ingredients"][1]["item"] = "mcwfurnitures:oak_end_table"
+        self.assertTrue(work_finishes(fixture(stock, data))[0])
+        del data["b:t"]
+        self.assertTrue(work_finishes(fixture(stock, data))[0])
+
+    def test_stripping_insulation_cannot_pay_for_an_extra_coil(self):
+        bare = "immersiveengineering:wirecoil_copper"
+        covered, cloth = bare + "_ins", "farmersdelight:canvas"
+        hand = grid(covered, 4, *([cloth] * 5 + [bare] * 4))
+        motor = {**grid(covered, 4, *([cloth] * 2 + [bare] * 4)), "type": "create:mechanical_crafting"}
+        recipes = {"x:h": hand, "x:m": motor, "x:s": grid(bare, 1, covered, "immersiveengineering:wirecutter")}
+        self.assertFalse(work_finishes(fixture([bare, covered, cloth], recipes))[0])
+        recipes["x:s"]["result"]["count"] = 2
+        self.assertTrue(work_finishes(fixture([bare, covered, cloth], recipes))[0])
+
+    def test_tints_cannot_be_removed_or_cross_between_chair_heights(self):
+        seat = "interiors:red_floor_chair"
+        source = grid(seat, 1, "#interiors:floor_chairs", "#c:red_dyes")
+        tints = {"x:red": grid(seat, 1, "#interiors:floor_chairs", "#c:dyes/red")}
+        prior = {"x:old": source}
+        self.assertFalse(work_finishes(fixture([seat], tints, prior=prior))[0])
+        tints["x:red"]["ingredients"][0]["tag"] = "interiors:chairs"
+        self.assertTrue(work_finishes(fixture([seat], tints, prior=prior))[0])
+        self.assertTrue(work_finishes(fixture([seat], {}, prior=prior))[0])
+
+    def test_paid_block_colours_are_not_interchangeable_with_fluid_or_tool_components(self):
+        colour = {"minecraft:block_state": {"color": "red", "dyed": "true"}}
+        for parts, tracked in [(colour, True), ({"minecraft:block_state": {"level": "5"}}, False),
+                               ({"minecraft:potion_contents": {"potion": "minecraft:water"}}, False)]:
+            row = {"result": {"id": "mod:lamp", "count": 2, "components": parts}}
+            self.assertEqual([("mod:lamp", 2)] if tracked else [], list(stacks(row)))
+
+    def test_cherry_salvage_preserves_the_cabinet_without_restoring_retired_timber(self):
+        import recipe_rules
+        rules = recipe_rules.load()
+        for suffix in ("cutting/dark_cherry_log", "cutting/dark_cherry_wood",
+                       "salvaging/dark_cherry_furniture", "salvaging/dark_cherry_chest_boat"):
+            key = "everycomp:fd/vinery/" + suffix
+            self.assertTrue(rules.removes_by_id(key), key)
+        root = Path(__file__).resolve().parents[2] / "datapacks/exile-progression/data"
+        recipe = json.loads((root / "exile_core/recipe/recycling/cherry_cabinet.json").read_text())
+        self.assertFalse(rules.removes("exile_core:recycling/cherry_cabinet", recipe))
+        self.assertEqual([{"item": "vinery:dark_cherry_cabinet"}], recipe["ingredients"])
+        self.assertEqual({"farmersdelight", "vinery"}, {p["modid"] for p in recipe["neoforge:conditions"]})
+        self.assertFalse(list(stacks(recipe)))
+        self.assertEqual([("minecraft:cherry_planks", 0.75)], list(stacks(recipe, True)))
+
+    def test_purchasable_cloth_is_usable_as_insulation(self):
+        economy = Economy.read()
+        self.assertIn("cloth", economy.paths())
+        self.assertEqual(["farmersdelight:canvas"], economy.items["cloth"])
+        self.assertEqual("cloth", economy.jobs["tailor"]["product"])
+        self.assertIn("shepherd", economy.orders["cloth"]["sellers"])
+        self.assertEqual("village", economy.goods["cloth"]["min_tier"])
+        self.assertEqual(36, (5 - 2) * economy.goods["cloth"]["base_value"])
 
 
 class StockTest(unittest.TestCase):

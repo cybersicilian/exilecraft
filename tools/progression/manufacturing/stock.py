@@ -6,7 +6,7 @@ from collections import Counter
 from recipe_stations import Unifier
 import workshop_stock
 from .families import FRAME, PEG
-from .inventory import labels
+from .inventory import labels, slots
 
 TOOLS = "exile_core:tool_shapeless"
 SAW = "#exile_core:tools/saws"
@@ -124,4 +124,78 @@ def joinery_routes(inv):
             if (assemblies or len(saws) != 1 or saws[0].bill != [timber[0]] or saws[0].count != count
                     or saws[0].row.get("processing_time") != 50):
                 problems.append(f"{item} needs one 50-tick saw recipe for {count} from the matching wood")
+    return problems, counts
+
+
+def work_finishes(inv):
+    """Do not let an unresolved template masquerade as a stock item or as a free finish."""
+    problems, counts = [], Counter()
+    for key, row in inv.pack.recipes.items():
+        if not inv.pack.possible(row):
+            continue
+        for part in slots(row):
+            if not isinstance(part, dict) or part.get("type") != "moonlight:block_type_swap":
+                continue
+            actual = inv.tags.species(part)
+            if actual is part:
+                problems.append(f"{key} unresolved {part.get('to')} profile for {part.get('ingredient')}")
+            elif not any(i in inv.pack.items and i not in inv.pack.cut for i in inv.tags.choices(actual)):
+                problems.append(f"{key} no stock for {part.get('to')} profile {actual}")
+            counts["wood slots"] += 1
+
+    def check_pair(product, inspect):
+        stages = set()
+        for row in inv.after.get(product, ()):
+            if row.stage not in ("hand", "assembly"):
+                continue
+            stages.add(row.stage)
+            inspect(row)
+        if stages != {"hand", "assembly"}:
+            problems.append(f"{product} needs both a bench and a driven finish")
+
+    def table(route):
+        coffee = route.product.removesuffix("glass_table") + "coffee_table"
+        end = route.product.removesuffix("glass_table") + "end_table"
+        slots = [inv.tags.choices(p) for p in route.bill]
+        if not any(coffee in s and s <= {coffee, end} for s in slots) or not inv.after.get(coffee):
+            problems.append(f"{route.id} needs a craftable matching base {coffee}")
+        size = 3 if route.stage == "hand" else 2
+        if len(slots) != size or {"minecraft:glass"} not in slots or route.count != 1:
+            problems.append(f"{route.id} needs one full glass top per table")
+        if (route.stage == "hand") != ("#exile_core:seals" in route.names):
+            problems.append(f"{route.id} should use a seal only by hand")
+
+    def wire(route):
+        bare = route.product.removesuffix("_ins")
+        bill = Counter(name for p in route.bill for name in labels(p))
+        canvas = 5 if route.stage == "hand" else 2
+        if route.count != 4 or bill != {bare: 4, "farmersdelight:canvas": canvas}:
+            problems.append(f"{route.id} expected four matching coils and {canvas} canvas per four")
+
+    for product in inv.before.keys() | inv.after.keys():
+        if product in inv.pack.cut or product not in inv.pack.items:
+            continue
+        if product.startswith(("mcwfurnitures:", "everycomp:mcfur/")) and product.endswith("_glass_table"):
+            check_pair(product, table)
+            counts["glass tables"] += 1
+        if product.startswith("immersiveengineering:wirecoil_") and product.endswith("_ins"):
+            check_pair(product, wire)
+            for strip in inv.after.get(product.removesuffix("_ins"), ()):
+                if product in strip.names and strip.count > sum(product in labels(p) for p in strip.bill):
+                    problems.append(f"{strip.id} strips more wire than it takes")
+            counts["insulated coils"] += 1
+        if product.startswith("interiors:") and product.endswith("_chair"):
+            kind = "floor_chair" if product.endswith("_floor_chair") else "chair"
+            chair = "#interiors:" + kind + "s"
+            colour = product.split(":")[1].removesuffix("_" + kind)
+            original = any(chair in labels(part) for key in inv.before.get(product, ())
+                           for part in slots(inv.prior[key]))
+            tints = [r for r in inv.after.get(product, ()) if chair in r.names]
+            if original and not tints:
+                problems.append(f"{product} lost its {kind} recolouring route")
+            for route in tints:
+                cost = Counter(name for p in route.bill for name in labels(p))
+                if cost != {chair: 1, "#c:dyes/" + colour: 1} or route.count != 1:
+                    problems.append(f"{route.id} must recolour one matching chair with {colour} dye")
+                counts["chair tints"] += 1
     return problems, counts

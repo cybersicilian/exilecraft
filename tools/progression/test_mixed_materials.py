@@ -8,7 +8,7 @@ import unittest
 
 from manufacturing.conservation import bills
 from manufacturing.flows import Flow, closed, solve, verify_prices, verify_steps
-from manufacturing.mixed import Network, assembly_yields, materials
+from manufacturing.mixed import FILLED_MOLD, Network, assembly_yields, materials, mold_charge
 from test_manufacturing import fixture, grid
 
 
@@ -97,6 +97,33 @@ class CertificateTest(unittest.TestCase):
         self.assertEqual([first, part, part, part], materials(row))
         self.assertEqual({"m:gear": Fraction(9, 5), "m:scrap": Fraction(1, 10)}, dict(assembly_yields(row)))
 
+    def test_uncosted_casts_and_melts_are_in_the_totals(self):
+        iron = {"tag": "c:molten_iron", "amount": 90}
+        mold = {"type": "tconstruct:casting_table", "fluid": iron, "result": "m:bar"}
+        rows = {
+            "a:melt": {"type": "tconstruct:melting", "ingredient": {"tag": "m:unknown"}, "result": iron},
+            "b:cast": {**mold, "cast_consumed": True, "cast": {"item": "m:missing"}},
+            "c:custom": {**mold, "result": {"id": "m:bar", "material": "m:inlay"}},
+            "d:unavailable": {**mold, "result": "m:missing"},
+            "e:bar": mold,
+        }
+        net = Network(fixture(["m:bar"], rows)).compile()
+        self.assertEqual(1, net.count["foundry"])
+        self.assertEqual({"unresolved foundry stock": 3, "component-dependent cast": 1}, net.skipped)
+
+    def test_mould_tint_does_not_change_the_metal(self):
+        def filled(fluid):
+            return {"id": FILLED_MOLD, "components": {"exile_tinkers:mold_fluid": fluid, "minecraft:dyed_color": {}}}
+
+        iron = filled("tconstruct:molten_iron")
+        match = {"type": "neoforge:components", "items": FILLED_MOLD,
+                 "components": {"exile_tinkers:mold_fluid": "tconstruct:molten_iron"}}
+        self.assertEqual(mold_charge(iron), mold_charge(match))
+        self.assertNotEqual(mold_charge(iron), mold_charge(filled("tconstruct:molten_gold")))
+        self.assertIsNone(mold_charge({**match, "strict": True}))
+        iron["components"]["other:state"] = 42
+        self.assertIsNone(mold_charge(iron))
+
     def test_process_fluids_and_unresolved_stock_are_not_free(self):
         inv = fixture(["m:log"], {"a": grid("m:log", 2, "m:log", "#m:unknown"),
                                    "b": {"type": "create:mixing", "ingredients": [
@@ -129,6 +156,27 @@ class MixedTest(unittest.TestCase):
             self.assertEqual(not screened, bool(finding))
             if finding:
                 self.assertTrue(set(rows) <= {step.name for _, step in finding.steps})
+
+    def test_mould_may_be_drained_or_quenched_without_refunding_both(self):
+        mold, metal, ingot = "molten_metals:ingot_mold", "oritech:still_molten_adamant", "m:ingot"
+        held = {"exile_tinkers:mold_fluid": metal}
+        item = {"type": "neoforge:components", "items": FILLED_MOLD, "components": held}
+        for amount, count in [(90, 1), (91, 1), (90, 2)]:
+            rows = {
+                "a:fill": {"type": "create:filling", "ingredients": [
+                    {"item": mold}, {"type": "neoforge:tag", "tag": "c:molten_adamant", "amount": 90}],
+                    "results": [{"id": FILLED_MOLD, "components": held}]},
+                "b:empty": {"type": "create:emptying", "ingredients": [item],
+                            "results": [{"id": mold}, {"id": metal, "amount": amount}]},
+                "c:quench": {"type": "create:splashing", "ingredients": [item],
+                             "results": [{"id": ingot, "count": count}, {"id": mold}]},
+                "d:melt": {"type": "create:mixing", "ingredients": [{"item": ingot}],
+                           "results": [{"id": metal, "amount": 90}]},
+            }
+            net = Network(fixture([mold, ingot, FILLED_MOLD], rows)).compile()
+            self.assertEqual(4, len(net.fixed))
+            self.assertFalse(net.skipped)
+            self.assertEqual(amount > 90 or count > 1, bool(solve(net.fixed, net.virtual).finding))
 
     def test_reversible_joint_products_and_a_better_refund(self):
         rows = [Flow("split", {"bar": -1, "chip": 2, "ring": 1})]

@@ -25,7 +25,7 @@ TYPES = {"create:mechanical_crafting", "minecraft:crafting_shaped", "minecraft:c
 
 
 def stacks(row, weighted=False):
-    """Skip fluids and dynamic components. For the risk scan include exact expected by-product yields."""
+    """Skip fluids and functional components. For the risk scan include exact expected by-product yields."""
     for key in ("result", "results", "output", "outputs"):
         value = row.get(key)
         for stack in (value if isinstance(value, list) else [value]):
@@ -39,7 +39,14 @@ def stacks(row, weighted=False):
             name = stack.get("item", stack)
             if isinstance(name, dict):
                 if "components" in name:
-                    continue
+                    # A colour-only lamp or cushion still has its full material value.
+                    # Pool decorative dyes but keep levels, fluid, contents and tool state opaque.
+                    parts = name["components"]
+                    if not isinstance(parts, dict) or set(parts) != {"minecraft:block_state"}:
+                        continue
+                    state = parts["minecraft:block_state"]
+                    if not isinstance(state, dict) or not state or not state.keys() <= {"color", "dyed"}:
+                        continue
                 item = name.get("id")
                 n = name.get("count", stack.get("count", 1))
             else:
@@ -89,6 +96,9 @@ def liquid_name(liquid):
         return None
     if name in {"tconstruct:seared_stone", "tconstruct:scorched_stone"}:
         return name
+    # Oritech registers the still form under this prefix in the same common molten tags.
+    if name.startswith("oritech:still_molten_"):
+        return name.removeprefix("oritech:still_molten_")
     if ":molten_" in name:
         return name.partition(":molten_")[2]
     return None

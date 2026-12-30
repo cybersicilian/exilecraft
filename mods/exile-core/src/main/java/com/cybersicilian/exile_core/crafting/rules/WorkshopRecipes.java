@@ -62,7 +62,7 @@ public final class WorkshopRecipes {
             if (!present.test(out)) continue;
             Batch b = new Batch(source, out, type);
             if (b.stock.isEmpty()) continue;
-            if (!Recovery.cut(b) && !Fabrication.fit(b) && !Household.fit(b)
+            if (!GeneratedTimber.fit(b, present) && !Recovery.cut(b) && !Fabrication.fit(b) && !Household.fit(b)
                     && !Assembly.fit(b, present) && !WorkshopParts.fit(b)) continue;
             if (b.unsupported) continue;
             if (b.hand == null) it.remove();
@@ -74,6 +74,7 @@ public final class WorkshopRecipes {
             }
         }
         machines.forEach(recipes::putIfAbsent);
+        recipes.replaceAll((ignored, recipe) -> GeneratedTimber.complete(recipe, present));
     }
 
     /** Price extra output against the actual powered inputs. This includes the full grid

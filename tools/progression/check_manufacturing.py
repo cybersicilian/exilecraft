@@ -18,7 +18,7 @@ from manufacturing.generated import add_generated
 from manufacturing.inventory import Inventory
 from manufacturing.providers import index, read_index
 from manufacturing.sources import market_sources, supplement
-from manufacturing.stock import joinery_routes, stock_routes
+from manufacturing.stock import joinery_routes, stock_routes, work_finishes
 
 
 def report(label, issues):
@@ -54,6 +54,9 @@ def review(inv, economy, prior, routes=None):
     ]:
         count += report(name, checker(inv))
     count += report("Unified workshop stock", stock_routes(inv))
+    problems, finishes = work_finishes(inv)
+    print("Finishes", ", ".join(f"{n:,} {name}" for name, n in sorted(finishes.items())))
+    count += report("Wood profiles, upholstery and insulation", problems)
     problems, profiles = joinery_routes(inv)
     print("Joinery profiles", ", ".join(f"{n} {name}" for name, n in sorted(profiles.items())))
     count += report("Hand and powered joinery", problems)
