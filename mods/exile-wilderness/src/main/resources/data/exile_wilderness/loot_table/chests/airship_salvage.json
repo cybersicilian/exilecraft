@@ -30,6 +30,21 @@
                 "min": 2,
                 "max": 6
               }
+            },
+            {
+              "function": "exile_core:field_supply",
+              "item": "createaddition:copper_wire",
+              "limit": 2,
+              "conditions": [
+                {
+                  "condition": "exile_core:player_act",
+                  "act": 1
+                },
+                {
+                  "condition": "minecraft:random_chance",
+                  "chance": 0.65
+                }
+              ]
             }
           ]
         },
@@ -45,6 +60,17 @@
                 "min": 2,
                 "max": 6
               }
+            },
+            {
+              "function": "exile_core:field_supply",
+              "item": "farmersdelight:canvas",
+              "limit": 3,
+              "conditions": [
+                {
+                  "condition": "minecraft:random_chance",
+                  "chance": 0.65
+                }
+              ]
             }
           ]
         },
@@ -60,6 +86,21 @@
                 "min": 2,
                 "max": 5
               }
+            },
+            {
+              "function": "exile_core:field_supply",
+              "item": "exile_wilderness:cloudcloth",
+              "limit": 1,
+              "conditions": [
+                {
+                  "condition": "exile_core:player_act",
+                  "act": 2
+                },
+                {
+                  "condition": "minecraft:random_chance",
+                  "chance": 0.65
+                }
+              ]
             }
           ]
         },

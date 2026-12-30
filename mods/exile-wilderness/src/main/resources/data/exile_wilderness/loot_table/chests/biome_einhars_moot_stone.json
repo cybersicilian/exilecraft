@@ -35,6 +35,17 @@
                 "min": 1,
                 "max": 3
               }
+            },
+            {
+              "function": "exile_core:field_supply",
+              "item": "exile_core:ash_flatbread",
+              "limit": 3,
+              "conditions": [
+                {
+                  "condition": "minecraft:random_chance",
+                  "chance": 0.65
+                }
+              ]
             }
           ]
         },
@@ -50,6 +61,17 @@
                 "min": 2,
                 "max": 4
               }
+            },
+            {
+              "function": "exile_core:field_supply",
+              "item": "supplementaries:flax",
+              "limit": 3,
+              "conditions": [
+                {
+                  "condition": "minecraft:random_chance",
+                  "chance": 0.65
+                }
+              ]
             }
           ]
         },

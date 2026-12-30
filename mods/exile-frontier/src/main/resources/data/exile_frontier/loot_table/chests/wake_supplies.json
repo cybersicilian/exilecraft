@@ -15,6 +15,17 @@
                 "min": 2,
                 "max": 4
               }
+            },
+            {
+              "function": "exile_core:field_supply",
+              "item": "vinery:white_grape",
+              "limit": 3,
+              "conditions": [
+                {
+                  "condition": "minecraft:random_chance",
+                  "chance": 0.65
+                }
+              ]
             }
           ]
         }
@@ -25,7 +36,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:sweet_berries",
+          "name": "exile_core:ash_flatbread",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -53,6 +64,17 @@
                 "min": 2,
                 "max": 4
               }
+            },
+            {
+              "function": "exile_core:field_supply",
+              "item": "farmersdelight:onion",
+              "limit": 2,
+              "conditions": [
+                {
+                  "condition": "minecraft:random_chance",
+                  "chance": 0.65
+                }
+              ]
             }
           ]
         }
@@ -129,6 +151,17 @@
                 "min": 6,
                 "max": 12
               }
+            },
+            {
+              "function": "exile_core:field_supply",
+              "item": "garnished:dried_dulse_kelp",
+              "limit": 3,
+              "conditions": [
+                {
+                  "condition": "minecraft:random_chance",
+                  "chance": 0.65
+                }
+              ]
             }
           ]
         }

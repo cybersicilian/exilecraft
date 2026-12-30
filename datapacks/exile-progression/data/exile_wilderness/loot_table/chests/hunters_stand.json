@@ -20,6 +20,17 @@
                 "min": 1,
                 "max": 3
               }
+            },
+            {
+              "function": "exile_core:field_supply",
+              "item": "exile_core:raw_hide",
+              "limit": 1,
+              "conditions": [
+                {
+                  "condition": "minecraft:random_chance",
+                  "chance": 0.65
+                }
+              ]
             }
           ]
         },
@@ -80,6 +91,17 @@
                 "min": 1,
                 "max": 4
               }
+            },
+            {
+              "function": "exile_core:field_supply",
+              "item": "farmersdelight:canvas",
+              "limit": 2,
+              "conditions": [
+                {
+                  "condition": "minecraft:random_chance",
+                  "chance": 0.65
+                }
+              ]
             }
           ]
         },
@@ -95,6 +117,17 @@
                 "min": 1,
                 "max": 3
               }
+            },
+            {
+              "function": "exile_core:field_supply",
+              "item": "exile_core:rock_salt",
+              "limit": 3,
+              "conditions": [
+                {
+                  "condition": "minecraft:random_chance",
+                  "chance": 0.65
+                }
+              ]
             }
           ]
         },
