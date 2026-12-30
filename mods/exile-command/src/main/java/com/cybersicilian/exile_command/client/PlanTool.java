@@ -59,8 +59,7 @@ final class PlanTool {
 
     boolean key(int key) {
         if (key == GLFW.GLFW_KEY_C) {
-            open = !open;
-            if (!open) drop();
+            screen.tool(GLFW.GLFW_KEY_C);
             return true;
         }
         if (key == GLFW.GLFW_KEY_ESCAPE && picked != null) {

@@ -2,6 +2,10 @@ package com.cybersicilian.exile_command.net;
 
 import com.cybersicilian.exile_command.ExileCommand;
 import com.cybersicilian.exile_command.compat.CommonsJobs;
+import com.cybersicilian.exile_command.compat.CommonsBuilding;
+import com.cybersicilian.exile.rules.work.job.JobBook;
+import java.util.UUID;
+import net.minecraft.core.UUIDUtil;
 import com.cybersicilian.exile_command.post.Sessions;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
@@ -60,13 +64,17 @@ public final class JobNetwork {
     }
 
     /** Server to client: the post's town's job sheets and how many of its people have no trade (-1: the post stands in no town). */
-    public record Book(int jobless, List<Row> rows) implements CustomPacketPayload {
-        public static final Book NONE = new Book(-1, List.of());
+    public record Book(UUID town, int jobless, List<Row> rows, boolean mayEdit, boolean changed) implements CustomPacketPayload {
+        public static final Book NONE = new Book(new UUID(0, 0), -1, List.of(), false, false);
         public static final Type<Book> TYPE = new Type<>(ExileCommand.id("job_book"));
         public static final StreamCodec<ByteBuf, Book> CODEC = StreamCodec.of((buf, b) -> {
+            UUIDUtil.STREAM_CODEC.encode(buf, b.town);
             ByteBufCodecs.VAR_INT.encode(buf, b.jobless + 1);
             Row.CODEC.apply(ByteBufCodecs.list(MAX_ROWS)).encode(buf, b.rows);
-        }, buf -> new Book(ByteBufCodecs.VAR_INT.decode(buf) - 1, Row.CODEC.apply(ByteBufCodecs.list(MAX_ROWS)).decode(buf)));
+            buf.writeBoolean(b.mayEdit);
+            buf.writeBoolean(b.changed);
+        }, buf -> new Book(UUIDUtil.STREAM_CODEC.decode(buf), ByteBufCodecs.VAR_INT.decode(buf) - 1,
+                Row.CODEC.apply(ByteBufCodecs.list(MAX_ROWS)).decode(buf), buf.readBoolean(), buf.readBoolean()));
 
         @Override
         public Type<Book> type() { return TYPE; }
@@ -85,18 +93,32 @@ public final class JobNetwork {
         /** Pins {@code units} (entity ids) to the trade {@code id}; an empty id lets them go back to the market. */
         PIN;
 
-        static final StreamCodec<ByteBuf, Act> CODEC = ByteBufCodecs.idMapper(i -> values()[Math.floorMod(i, values().length)], Act::ordinal);
+        static final StreamCodec<ByteBuf, Act> CODEC = ByteBufCodecs.idMapper(i ->
+                i >= 0 && i < values().length ? values()[i] : ASK, Act::ordinal);
     }
 
     /** Client to server: one change to the town's job book. */
-    public record Order(Act act, String id, int value, List<Integer> units) implements CustomPacketPayload {
+    public record Order(Act act, String id, int value, List<Integer> units, UUID town, int before) implements CustomPacketPayload {
         public static final Type<Order> TYPE = new Type<>(ExileCommand.id("job_order"));
         public static final StreamCodec<ByteBuf, Order> CODEC = StreamCodec.composite(Act.CODEC, Order::act,
                 ByteBufCodecs.stringUtf8(64), Order::id, ByteBufCodecs.VAR_INT, Order::value,
-                ByteBufCodecs.VAR_INT.apply(ByteBufCodecs.list(MAX_UNITS)), Order::units, Order::new);
+                ByteBufCodecs.VAR_INT.apply(ByteBufCodecs.list(MAX_UNITS)), Order::units,
+                UUIDUtil.STREAM_CODEC, Order::town, ByteBufCodecs.VAR_INT, Order::before, Order::new);
 
         public static Order ask() {
-            return new Order(Act.ASK, "", 0, List.of());
+            return new Order(Act.ASK, "", 0, List.of(), Book.NONE.town(), 0);
+        }
+
+        /** Compare the field the player saw. A later reply must not revert another commander's order. */
+        public boolean current(UUID land, JobBook jobs) {
+            if (!town.equals(land)) return false;
+            return switch (act) {
+                case POSTS -> !jobs.closed(id) && before == jobs.posts(id) && value >= 0 && value <= JobBook.MAX_POSTS;
+                case CLOSE -> before == (jobs.closed(id) ? 1 : 0) && value == 1 - before;
+                case TASK -> before == (jobs.off(id) ? 1 : 0) && value == 1 - before;
+                case PIN -> !units.isEmpty();
+                case ASK -> false;
+            };
         }
 
         @Override
@@ -120,13 +142,11 @@ public final class JobNetwork {
         Sessions.Session s = Sessions.get(p);
         if (s == null || p.serverLevel().dimension() != s.dimension()) return;
         ServerLevel level = p.serverLevel();
-        if (msg.act() != Act.ASK) {
-            boolean set = ModList.get().isLoaded("exile_commons") && CommonsJobs.apply(level, s.post(), msg);
-            if (!set) {
-                Cue.no(p, Why.CHOOSE);
-                return;
-            }
-        }
-        PacketDistributor.sendToPlayer(p, book(level, s.post()));
+        boolean allowed = ModList.get().isLoaded("exile_commons")
+                && CommonsBuilding.maySetPolicy(p, s, msg.act() == Act.ASK ? null : msg.town());
+        boolean changed = msg.act() != Act.ASK && (!allowed || !CommonsJobs.apply(level, s.post(), msg));
+        if (changed) Cue.no(p, allowed ? Why.CHOOSE : Why.OWNED);
+        var latest = book(level, s.post());
+        PacketDistributor.sendToPlayer(p, new Book(latest.town(), latest.jobless(), latest.rows(), allowed, changed));
     }
 }

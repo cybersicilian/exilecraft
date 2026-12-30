@@ -16,7 +16,7 @@ import net.minecraft.server.level.ServerPlayer;
  * figure; its plain words show on hover (icons before words). Exile Legends fills it ({@link ExileServices#realm});
  * sent under {@value #KEY}, and the client keeps the last in {@link #latest}.
  *
- * @param house the house's name, or "" for a character the records do not know yet
+ * @param house the page title, or "" when no realm provider is installed
  */
 public record RealmPage(String house, List<Row> rows) {
     public static final String KEY = "realm";
@@ -29,10 +29,10 @@ public record RealmPage(String house, List<Row> rows) {
     }
 
     /** Where a row stands on the page: the house and its titles on the left, its dealings on the right. */
-    public enum Section { HOUSE, TITLES, CLAIMS, PACTS, GRUDGES, PLOTS }
+    public enum Section { HOUSE, TITLES, CLAIMS, PACTS, GRUDGES, PLOTS, COUNCIL }
 
     /** What a row's icon shows. */
-    public enum Icon { LEADER, MEMBER, KIN, BARONY, DUCHY, KINGDOM, CLAIM, FORGED, PACT, GRUDGE, HELD_AGAINST, SIGN, SCHEME }
+    public enum Icon { LEADER, MEMBER, KIN, BARONY, DUCHY, KINGDOM, CLAIM, FORGED, PACT, GRUDGE, HELD_AGAINST, SIGN, SCHEME, TABLE }
 
     /** One row: its icon, its name, a short figure beside it ("" for none), and the plain line its hover shows. */
     public record Row(Section section, Icon icon, String name, String figure, String detail) {}

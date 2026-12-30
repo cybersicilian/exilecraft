@@ -1,0 +1,105 @@
+package com.cybersicilian.exile_commons.economy;
+
+import com.cybersicilian.exile.rules.work.SupplyCause;
+import com.cybersicilian.exile_commons.room.RoomType;
+import com.cybersicilian.exile_commons.town.ChainReadout;
+import com.cybersicilian.exile_commons.town.Profession;
+import com.cybersicilian.exile_commons.town.RoomVerbs;
+import com.cybersicilian.exile_commons.town.Settlement;
+import com.cybersicilian.exile_commons.town.Townsperson;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+class WorkshopForecastTest {
+    private final Settlement town = new Settlement(new UUID(0, 2), "Quay", 20_000);
+    private final CommodityRegistry goods = new CommodityRegistry();
+    private final Map<String, Profession> jobs = new HashMap<>();
+    private final Townsperson worker = new Townsperson(new UUID(0, 1), null);
+
+    @BeforeEach void market() throws IOException {
+        var orders = new HashMap<String, JsonObject>();
+        for (String name : new String[] {"defaults", "workshops", "workshops_fittings"}) {
+            String path = "/data/exile_commons/exile/economy/" + name + ".json";
+            try (var in = getClass().getResourceAsStream(path)) {
+                assertNotNull(in, path);
+                var root = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
+                if (root.has("commodities")) root.getAsJsonObject("commodities").entrySet().forEach(e ->
+                        goods.add(EconomyRows.commodity(e.getKey(), e.getValue().getAsJsonObject())));
+                if (root.has("professions")) root.getAsJsonObject("professions").entrySet().forEach(e ->
+                        jobs.put(e.getKey(), EconomyRows.profession(e.getKey(), e.getValue().getAsJsonObject())));
+                if (root.has("workshops")) root.getAsJsonObject("workshops").entrySet().forEach(e ->
+                        orders.put(e.getKey(), e.getValue().getAsJsonObject()));
+            }
+        }
+        goods.workshops(WorkshopCatalog.read(orders, goods, jobs, new ArrayList<>()));
+        town.tier = Tier.VILLAGE;
+        worker.profession = "armorer";
+    }
+
+    private ChainReadout.Row row(String good) {
+        return ChainReadout.of(town, goods, jobs).stream().filter(r -> r.good().equals(good)).findFirst().orElseThrow();
+    }
+
+    @Test void diagnoseTheRealBatchThenRunItWithoutSpendingFromThePreview() {
+        assertEquals(SupplyCause.ROOM, row("iron_sheet").cause());
+        assertEquals("workshop", row("iron_sheet").subject());
+        town.rooms.put(RoomType.WORKSHOP, 1);
+        assertEquals(SupplyCause.STAFF, row("iron_sheet").cause());
+        town.jobs.close("armorer", true);
+        assertEquals(SupplyCause.CLOSED, row("iron_sheet").cause());
+        town.jobs.close("armorer", false);
+        town.people.add(worker);
+        assertEquals(SupplyCause.INPUT, row("iron_sheet").cause());
+        assertEquals("ingots", row("iron_sheet").focus());
+        assertTrue(row("ingots").supply() > 0);
+        town.rooms.put(RoomType.SMITHY, 1);
+        town.market.setStock("ingots", 10);
+        var predicted = row("iron_sheet");
+        assertEquals(1, predicted.makers());
+        assertEquals(4, predicted.made());
+        assertEquals(predicted, row("iron_sheet"));
+        assertTrue(worker.skillXp.isEmpty());
+        assertEquals(10, town.market.stock("ingots"));
+        assertEquals(0, town.market.stock("iron_sheet"));
+        assertEquals(predicted.made(), RoomVerbs.work(town, goods, jobs).get("iron_sheet"), 1e-6);
+        assertEquals(6, town.market.stock("ingots"));
+    }
+
+    @Test void workingAtAStationIsDifferentFromAnEmptyPost() {
+        town.rooms.put(RoomType.WORKSHOP, 1);
+        town.people.add(worker);
+        var old = Settlement.REAL_WORK;
+        try {
+            Settlement.REAL_WORK = (s, trade) -> s == town && trade.equals("armorer");
+            assertEquals(SupplyCause.PHYSICAL, row("iron_sheet").cause());
+            assertEquals(0, row("iron_sheet").made());
+        } finally {
+            Settlement.REAL_WORK = old;
+        }
+    }
+
+    @Test void oneHandHasOneBatchEvenWhenTwoLinesAreReady() {
+        town.tier = Tier.CITY;
+        town.rooms.put(RoomType.WORKSHOP, 1);
+        worker.profession = "smith";
+        town.people.add(worker);
+        var lines = goods.workshops().batches().stream().filter(b -> b.trade().equals("smith")
+                && b.room() == RoomType.WORKSHOP).toList();
+        assertTrue(lines.size() >= 2);
+        for (var b : lines) b.perUnit().keySet().forEach(id -> town.market.setStock(id, 100));
+        var forecast = ChainReadout.of(town, goods, jobs);
+        assertTrue(forecast.stream().anyMatch(r -> r.cause() == SupplyCause.BUSY && "smith".equals(r.subject())));
+        assertEquals(1, lines.stream().filter(b -> row(b.product()).makers() > 0).count());
+        assertTrue(forecast.size() > 128);
+    }
+}

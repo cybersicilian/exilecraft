@@ -1,0 +1,57 @@
+{
+  "style": "stamp",
+  "district": "workshop",
+  "icon": "minecraft:composter",
+  "max_count": 0,
+  "trades": [],
+  "tags": [
+    "room:farmhouse"
+  ],
+  "variants": [
+    {
+      "variant": "a",
+      "orientation": 0,
+      "stages": [
+        {
+          "stage": 0,
+          "act": 1,
+          "structure": "exile_command:blueprints/stamp/farmhouse",
+          "size": [
+            5,
+            7,
+            7
+          ],
+          "priority": 1,
+          "ground": -1,
+          "beds": 0,
+          "points": [
+            {
+              "kind": "door",
+              "pos": [
+                2,
+                1,
+                0
+              ]
+            },
+            {
+              "kind": "store",
+              "pos": [
+                1,
+                1,
+                5
+              ]
+            },
+            {
+              "kind": "work",
+              "pos": [
+                2,
+                1,
+                4
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "style": "stamp",
+  "district": "workshop",
+  "icon": "handcrafted:oak_desk",
+  "max_count": 0,
+  "trades": [],
+  "tags": [
+    "room:study"
+  ],
+  "variants": [
+    {
+      "variant": "a",
+      "orientation": 0,
+      "stages": [
+        {
+          "stage": 0,
+          "act": 0,
+          "structure": "exile_command:blueprints/stamp/study",
+          "size": [
+            7,
+            8,
+            6
+          ],
+          "priority": 1,
+          "ground": -1,
+          "beds": 0,
+          "points": [
+            {
+              "kind": "door",
+              "pos": [
+                3,
+                1,
+                0
+              ]
+            },
+            {
+              "kind": "work",
+              "pos": [
+                3,
+                1,
+                2
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

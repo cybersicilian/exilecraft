@@ -1,4 +1,10 @@
 {
+  "city_planning": {
+    "trigger": "look",
+    "match": "exile_command:command_post",
+    "text": "exile_command.hint.process.city",
+    "tooltip": true
+  },
   "_note": "How-to cards for this mod's hand-worked blocks (docs/feedback.md, \"How a process is taught\"); tools/pack-audit/howto_coverage.py lists blocks still without one.",
   "alarm_bell": {
     "trigger": "look",

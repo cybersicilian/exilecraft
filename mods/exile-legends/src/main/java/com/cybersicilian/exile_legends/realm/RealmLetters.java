@@ -23,6 +23,12 @@ import java.util.Map;
 import java.util.UUID;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.ClickEvent;
+import net.minecraft.server.network.Filterable;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.WrittenBookContent;
 import net.minecraft.server.level.ServerPlayer;
 
 /**
@@ -39,7 +45,7 @@ public final class RealmLetters {
 
     /** Processes live season events, clearing prior turn local orders and delivering signed realm letters. */
     static void onSeason(MinecraftServer server, SimService.Season season) {
-        RealmOrders.clearTurn();
+        RealmOrders.season(season);
         RealmState state = season.after();
         if (state == null || state.seats().isEmpty()) return;
 
@@ -94,6 +100,32 @@ public final class RealmLetters {
         Words.letter(player, title, from, body, replies);
     }
 
+    /** A letter opens just its own reply away from the table. House and target are checked again at signing. */
+    static boolean carries(ServerPlayer player, PlayerOrder.Kind kind, int target) {
+        String command = RealmOrders.command(kind, target);
+        for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
+            ItemStack stack = player.getInventory().getItem(i);
+            if (!stack.is(Items.WRITTEN_BOOK)) continue;
+            WrittenBookContent content = stack.get(DataComponents.WRITTEN_BOOK_CONTENT);
+            if (content == null) continue;
+            for (Filterable<Component> page : content.pages()) {
+                if (hasClickCommand(page.raw(), command)) return true;
+            }
+        }
+        return false;
+    }
+
+    private static boolean hasClickCommand(Component c, String command) {
+        ClickEvent click = c.getStyle().getClickEvent();
+        if (click != null && click.getAction() == ClickEvent.Action.RUN_COMMAND && command.equals(click.getValue())) {
+            return true;
+        }
+        for (Component sib : c.getSiblings()) {
+            if (hasClickCommand(sib, command)) return true;
+        }
+        return false;
+    }
+
     private static List<ServerPlayer> onlineMembers(MinecraftServer server, RealmState state, HouseId house) {
         Map<PersonId, HouseId> personHouse = new HashMap<>();
         for (Person p : state.people()) {
@@ -104,7 +136,7 @@ public final class RealmLetters {
             if (!house.equals(personHouse.get(s.person()))) continue;
             try {
                 ServerPlayer p = Characters.awake(server, UUID.fromString(s.character()));
-                if (p != null) out.add(p);
+                if (p != null && RealmOrders.belongs(p, state, house)) out.add(p);
             } catch (IllegalArgumentException ignored) {
             }
         }

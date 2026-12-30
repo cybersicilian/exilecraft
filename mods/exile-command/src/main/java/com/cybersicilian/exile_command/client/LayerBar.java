@@ -9,6 +9,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import org.lwjgl.glfw.GLFW;
 
 /**
  * The view's strategy bar, bottom left: one click per layer, lit while it shows (the town's edge, T; the weak points,
@@ -19,12 +20,13 @@ import net.minecraft.world.item.Items;
  * Words wait on hover.
  */
 final class LayerBar {
-    private static final int CELL = 18, PAD = 3, H = 22, FIGURE = 30;
+    private static final int CELL = 18, PAD = 3, H = 22;
     private static final int BG = 0xB0101418, LIT = 0x60FFD27F, HOVER = 0x30FFFFFF, TEXT = 0xFFE8E8E8, SHORT = 0xFFFFB030,
             SAFE = 0xFF55DD55, UNEASY = 0xFFFFB030, AFRAID = 0xFFFF5050;
-    private static final int TERRITORY = 0, WEAK = 1, WATCH = 2, TOWN = 3, TOOL = 4, TRADE = 5, PAGE = 6, GUARDS = 7,
-            POSTS = 8, SAFETY = 9, PEOPLE = 10, MOOD = 11, TIER = 12, NONE = -1;
-    private static final int TOGGLES = 7, FIGURES = 6;
+    private static final int TERRITORY = 0, WEAK = 1, WATCH = 2, TOWN = 3, TOOL = 4, TRADE = 5, PAGE = 6,
+            BUILD = 7, DISTRICTS = 8, WALLS = 9, WORKS = 10, GUARDS = 11, POSTS = 12,
+            SAFETY = 13, PEOPLE = 14, MOOD = 15, TIER = 16, NONE = -1;
+    private static final int TOGGLES = 11, FIGURES = 6;
 
     private final TacticalScreen screen;
 
@@ -33,20 +35,24 @@ final class LayerBar {
     }
 
     private int y0() {
-        return screen.height - H - 6;
+        return screen.height - TableWindow.STRIP;
+    }
+
+    private int figureWidth() {
+        return Math.clamp((screen.width - 24 - PAD * 2 - TOGGLES * CELL) / FIGURES, 15, 42);
     }
 
     private int width() {
-        return PAD * 2 + TOGGLES * CELL + FIGURES * FIGURE;
+        return PAD * 2 + TOGGLES * CELL + FIGURES * figureWidth();
     }
 
-    /** Cell under (x, y): the seven buttons, then the six figures. */
+    /** Cell under (x, y): the tool buttons, then the six figures. */
     private int cellAt(double x, double y) {
         int x0 = 6 + PAD;
         if (y < y0() + 2 || y >= y0() + 2 + CELL || x < x0) return NONE;
         int dx = (int) (x - x0);
         if (dx < TOGGLES * CELL) return dx / CELL;
-        int f = (dx - TOGGLES * CELL) / FIGURE;
+        int f = (dx - TOGGLES * CELL) / figureWidth();
         return f < FIGURES ? GUARDS + f : NONE;
     }
 
@@ -64,6 +70,10 @@ final class LayerBar {
             case PAGE, PEOPLE, MOOD, TIER -> screen.townPage.toggle();
             case TOOL, GUARDS, POSTS, SAFETY -> screen.watch.pickUp(!screen.watch.posting);
             case TRADE -> screen.trade.toggle();
+            case BUILD -> screen.tool(GLFW.GLFW_KEY_N);
+            case WALLS -> screen.tool(GLFW.GLFW_KEY_C);
+            case DISTRICTS -> screen.tool(GLFW.GLFW_KEY_K);
+            case WORKS -> screen.townPage.toggleWorks();
             default -> {
             }
         }
@@ -74,36 +84,47 @@ final class LayerBar {
         int x = 6, y = y0();
         g.fill(x, y, x + width(), y + H, BG);
         boolean[] lit = {TerritoryLayer.shown(), DefenceLayer.shown(), WatchTool.shown(), TownLayer.shown(), screen.watch.posting,
-                screen.trade.open, screen.townPage.open};
+                screen.trade.open, screen.townPage.open, screen.stamps.open, screen.districts.open, screen.plans.open,
+                screen.townPage.watchingWorks()};
         ItemStack[] icons = {new ItemStack(Items.FILLED_MAP), new ItemStack(Items.CRACKED_STONE_BRICKS), new ItemStack(Items.SPYGLASS),
-                new ItemStack(Items.BELL), new ItemStack(Items.ARMOR_STAND), new ItemStack(Items.BARREL), new ItemStack(Items.BOOK)};
+                new ItemStack(Items.BELL), new ItemStack(Items.ARMOR_STAND), new ItemStack(Items.BARREL), new ItemStack(Items.BOOK),
+                new ItemStack(Items.OAK_DOOR), new ItemStack(Items.WHEAT), new ItemStack(Items.STONE_BRICK_WALL),
+                new ItemStack(Items.SCAFFOLDING)};
         int hovered = cellAt(mouseX, mouseY);
         for (int i = 0; i < TOGGLES; i++) {
             int cx = x + PAD + i * CELL;
             if (lit[i]) g.fill(cx - 1, y + 1, cx + 17, y + 19, LIT);
             else if (hovered == i) g.fill(cx - 1, y + 1, cx + 17, y + 19, HOVER);
             g.renderItem(icons[i], cx, y + 2);
+            if (lit[i]) g.fill(cx, y + H - 3, cx + 16, y + H - 1, SHORT);
         }
         DefenceView v = UnitBook.defence();
         DefenceView.Ward w = v.ward();
         int fx = x + PAD + TOGGLES * CELL;
         figure(g, font, new ItemStack(Items.IRON_HELMET), w.guards() + "/" + w.wanted(), fx, y, w.guards() < w.wanted() ? SHORT : TEXT);
         int manned = v.posts().size() - v.unmanned();
-        figure(g, font, new ItemStack(Items.ARMOR_STAND), manned + "/" + v.posts().size(), fx + FIGURE, y, v.unmanned() > 0 ? SHORT : TEXT);
+        figure(g, font, new ItemStack(Items.ARMOR_STAND), manned + "/" + v.posts().size(), fx + figureWidth(), y, v.unmanned() > 0 ? SHORT : TEXT);
         String safety = w.safety() < 0 ? "?" : Integer.toString(w.safety());
         int sc = w.safety() < 0 ? TEXT : w.safety() >= 60 ? SAFE : w.safety() >= 35 ? UNEASY : AFRAID;
-        figure(g, font, new ItemStack(Items.SHIELD), safety, fx + 2 * FIGURE, y, sc);
+        figure(g, font, new ItemStack(Items.SHIELD), safety, fx + 2 * figureWidth(), y, sc);
         TownView.Figures t = TownLayer.view().figures();
-        figure(g, font, new ItemStack(Items.WHITE_BED), t.people() + "/" + t.freeBeds(), fx + 3 * FIGURE, y, t.freeBeds() == 0 ? SHORT : TEXT);
+        figure(g, font, new ItemStack(Items.WHITE_BED), t.people() + "/" + t.freeBeds(), fx + 3 * figureWidth(), y, t.freeBeds() == 0 ? SHORT : TEXT);
         int mc = t.mood() < 0 ? TEXT : t.mood() >= 60 ? SAFE : t.mood() >= 35 ? UNEASY : AFRAID;
-        figure(g, font, new ItemStack(Items.CAKE), t.mood() < 0 ? "?" : Integer.toString(t.mood()), fx + 4 * FIGURE, y, mc);
-        figure(g, font, new ItemStack(Items.BELL), t.tier().isEmpty() ? "?" : Integer.toString(tierNumber(t.tier())), fx + 5 * FIGURE, y, TEXT);
+        figure(g, font, new ItemStack(Items.CAKE), t.mood() < 0 ? "?" : Integer.toString(t.mood()), fx + 4 * figureWidth(), y, mc);
+        figure(g, font, new ItemStack(Items.BELL), t.tier().isEmpty() ? "?" : Integer.toString(tierNumber(t.tier())), fx + 5 * figureWidth(), y, TEXT);
         tooltip(g, font, v, hovered, mouseX, mouseY);
     }
 
-    private static void figure(GuiGraphics g, Font font, ItemStack icon, String n, int x, int y, int color) {
-        DefenceIcons.small(g, icon, x, y + 7);
-        g.drawString(font, n, x + 10, y + 7, color);
+    private void figure(GuiGraphics g, Font font, ItemStack icon, String n, int x, int y, int color) {
+        int width = figureWidth();
+        if (font.width(n) + 11 > width) {
+            DefenceIcons.small(g, icon, x + (width - 8) / 2, y + 1);
+            String compact = n.contains("/") ? n.substring(0, n.indexOf('/')) : n;
+            g.drawCenteredString(font, font.plainSubstrByWidth(compact, width), x + width / 2, y + 11, color);
+        } else {
+            DefenceIcons.small(g, icon, x, y + 7);
+            g.drawString(font, n, x + 10, y + 7, color);
+        }
     }
 
     private static void tooltip(GuiGraphics g, Font font, DefenceView v, int cell, int mouseX, int mouseY) {
@@ -118,6 +139,10 @@ final class LayerBar {
             case TOOL -> tip.add(Component.translatable("layers.exile_command.posts_tool"));
             case TRADE -> tip.add(Component.translatable("layers.exile_command.trade"));
             case PAGE -> tip.add(Component.translatable("layers.exile_command.town_page"));
+            case BUILD -> tip.add(Component.translatable("city.exile_command.build_help"));
+            case WALLS -> tip.add(Component.translatable("city.exile_command.walls"));
+            case DISTRICTS -> tip.add(Component.translatable("city.exile_command.districts"));
+            case WORKS -> tip.add(Component.translatable("city.exile_command.works"));
             case GUARDS -> tip.add(Component.translatable("layers.exile_command.guards", w.guards(), w.wanted()));
             case POSTS -> tip.add(Component.translatable("layers.exile_command.posts", v.posts().size() - v.unmanned(), v.posts().size()));
             case SAFETY -> tip.add(w.safety() < 0 ? Component.translatable("layers.exile_command.safety_unknown")

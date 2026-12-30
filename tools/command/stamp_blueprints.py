@@ -11,6 +11,7 @@ hides is refused. Plan coordinates: x east, z south, y up; the door is on the no
 floor (y 0) replaces the topsoil (ground -1). Interior air is written so the builders clear the room first.
 
     python3 tools/command/stamp_blueprints.py          # writes into the Command mod's resources
+    python3 tools/command/stamp_blueprints.py --check-rooms  # also survey the built plans
     python3 tools/command/stamp_blueprints.py --check  # fails when a written file differs from what it would write
 """
 from __future__ import annotations
@@ -57,13 +58,13 @@ def door(out: dict, x: int, z: int, block: str = "minecraft:oak_door") -> None:
 
 
 def storehouse() -> tuple[dict, dict]:
-    """The 5x5 storehouse the phase 7 GameTest names: four barrels make Commons type the room a storehouse."""
+    """The 5x5 storehouse the phase 7 GameTest names: four crates make Commons type the room a storehouse."""
     b = shell(5, 5, 3, "minecraft:cobblestone", "minecraft:oak_log", "minecraft:oak_planks", "minecraft:oak_slab", {"type": "bottom"})
     door(b, 2, 0)
     for x, z in ((1, 3), (2, 3), (3, 3), (3, 2)):
-        b[(x, 1, z)] = ("minecraft:barrel", {"facing": "up", "open": "false"})
+        b[(x, 1, z)] = ("exile_core:oak_crate", {})
     b[(1, 2, 1)] = ("minecraft:wall_torch", {"facing": "east"})
-    meta = {"district": "stockpile", "icon": "minecraft:barrel", "size": [5, 5, 5],
+    meta = {"district": "stockpile", "icon": "exile_core:oak_crate", "size": [5, 5, 5],
             "points": [{"kind": "store", "pos": [2, 1, 3]}, {"kind": "door", "pos": [2, 1, 0]}]}
     return b, meta
 
@@ -74,7 +75,7 @@ def cottage() -> tuple[dict, dict]:
     door(b, 2, 0)
     b[(3, 1, 3)] = ("minecraft:white_bed", {"facing": "south", "part": "foot", "occupied": "false"})
     b[(3, 1, 4)] = ("minecraft:white_bed", {"facing": "south", "part": "head", "occupied": "false"})
-    b[(1, 1, 4)] = ("minecraft:chest", {"facing": "east", "type": "single", "waterlogged": "false"})
+    b[(1, 1, 4)] = ("exile_core:oak_crate", {})
     b[(1, 2, 1)] = ("minecraft:wall_torch", {"facing": "east"})
     b[(0, 2, 3)] = ("minecraft:glass_pane", {"east": "false", "west": "false", "north": "true", "south": "true", "waterlogged": "false"})
     b[(4, 2, 2)] = ("minecraft:glass_pane", {"east": "false", "west": "false", "north": "true", "south": "true", "waterlogged": "false"})
@@ -93,7 +94,7 @@ def smithy() -> tuple[dict, dict]:
     b[(1, 1, 3)] = ("tconstruct:seared_bricks", {})
     b[(3, 1, 3)] = ("tconstruct:seared_bricks", {})
     b[(2, 1, 3)] = ("tconstruct:smeltery_controller", {"facing": "north"})
-    b[(3, 1, 1)] = ("minecraft:barrel", {"facing": "up", "open": "false"})
+    b[(3, 1, 1)] = ("exile_core:oak_crate", {})
     meta = {"district": "workshop", "icon": "tconstruct:smeltery_controller", "size": [5, 5, 5],
             "points": [{"kind": "work", "pos": [2, 1, 2]}, {"kind": "store", "pos": [3, 1, 1]}]}
     return b, meta
@@ -104,14 +105,129 @@ def mill() -> tuple[dict, dict]:
     b = shell(5, 5, 3, "minecraft:cobblestone", "minecraft:oak_log", "minecraft:oak_planks", "minecraft:oak_slab", {"type": "bottom"})
     door(b, 2, 0)
     b[(2, 1, 3)] = ("create:millstone", {})
-    b[(1, 1, 3)] = ("minecraft:barrel", {"facing": "up", "open": "false"})
+    b[(1, 1, 3)] = ("exile_core:oak_crate", {})
     b[(1, 2, 1)] = ("minecraft:wall_torch", {"facing": "east"})
     meta = {"district": "workshop", "icon": "create:millstone", "size": [5, 5, 5],
             "points": [{"kind": "work", "pos": [2, 1, 2]}, {"kind": "store", "pos": [1, 1, 3]}]}
     return b, meta
 
 
-TEMPLATES = {"storehouse": storehouse, "cottage": cottage, "smithy": smithy, "mill": mill}
+def gable(w: int, d: int, district: str, icon: str, roof: str = "oak") -> tuple[dict, dict]:
+    """Timber frame and a stepped roof. The middle aisle runs from the door to the work point."""
+    mid = w // 2
+    b = shell(w, d, 3, "minecraft:cobblestone", "minecraft:oak_log", "minecraft:oak_planks", "minecraft:oak_planks", {})
+    door(b, mid, 0)
+    for z in (0, d - 1):
+        for x in range(1, w - 1):
+            b[x, 3, z] = ("minecraft:oak_log", {"axis": "x"})
+    for z in range(d):
+        for i in range(mid):
+            for x, side in ((i, "east"), (w - i - 1, "west")):
+                b[x, 4 + i, z] = (f"minecraft:{roof}_stairs", {"half": "bottom", "shape": "straight",
+                                                                "facing": side, "waterlogged": "false"})
+                for y in range(5, 4 + i):
+                    b[x, y, z] = ("minecraft:oak_planks", {})
+        for y in range(4, 4 + mid):
+            b[mid, y, z] = ("minecraft:oak_log", {"axis": "z"}) if y == 3 + mid else ("minecraft:oak_planks", {})
+        b[mid, 4 + mid, z] = (f"minecraft:{roof}_slab", {"type": "bottom", "waterlogged": "false"})
+    for x in (0, w - 1):
+        for z in range(2, d - 1, 2):
+            b[x, 2, z] = ("minecraft:glass_pane", {"east": "false", "west": "false", "north": "true",
+                                                    "south": "true", "waterlogged": "false"})
+    b[1, 2, 1] = ("minecraft:wall_torch", {"facing": "east"})
+    return b, {"district": district, "icon": icon, "size": [w, mid + 5, d],
+               "points": [{"kind": "door", "pos": [mid, 1, 0]}]}
+
+
+def crate(b: dict, meta: dict, x: int, z: int) -> None:
+    b[x, 1, z] = ("exile_core:oak_crate", {})
+    meta["points"].append({"kind": "store", "pos": [x, 1, z]})
+
+
+def workshop() -> tuple[dict, dict]:
+    """A builder's own workplace with the pack's stump and bench."""
+    b, meta = gable(5, 6, "workshop", "exile_core:oak_crafting_stump")
+    b[1, 1, 4] = ("exile_core:oak_crafting_stump", {"facing": "east"})
+    b[3, 1, 4] = ("exile_core:workbench", {"facing": "west"})
+    crate(b, meta, 3, 1)
+    meta["points"].append({"kind": "work", "pos": [2, 1, 4]})
+    return b, meta
+
+
+def bunkroom() -> tuple[dict, dict]:
+    """Three full beds with walkable approaches and a clear exit."""
+    b, meta = gable(7, 6, "residential", "minecraft:red_bed")
+    meta["beds"] = 3
+    for x in (1, 3, 5):
+        for part, z in (("foot", 3), ("head", 4)):
+            b[x, 1, z] = ("minecraft:white_bed", {"facing": "south", "part": part, "occupied": "false"})
+        meta["points"].append({"kind": "sleep", "pos": [x, 1, 3]})
+    b[5, 1, 1] = ("exile_core:oak_crate", {})
+    return b, meta
+
+
+def farmhouse() -> tuple[dict, dict]:
+    """Fodder qualifies a farmhouse even before the neighbouring field's first sowing."""
+    b, meta = gable(5, 7, "workshop", "minecraft:composter")
+    b[1, 1, 4] = ("minecraft:composter", {"level": "0"})
+    for z in (4, 5):
+        b[3, 1, z] = ("minecraft:hay_block", {"axis": "y"})
+    crate(b, meta, 1, 5)
+    meta["points"].append({"kind": "work", "pos": [2, 1, 4]})
+    return b, meta
+
+
+def study() -> tuple[dict, dict]:
+    """A Survey Desk for the Council, accessible from its top and sides, and shelves for a scribe."""
+    b, meta = gable(7, 6, "workshop", "handcrafted:oak_desk", "stone_brick")
+    b[3, 1, 3] = ("handcrafted:oak_desk", {"facing": "north", "waterlogged": "false"})
+    for x in (1, 5):
+        for y in (1, 2):
+            b[x, y, 4] = ("minecraft:bookshelf", {})
+    meta["points"].append({"kind": "work", "pos": [3, 1, 2]})
+    return b, meta
+
+
+def exchange() -> tuple[dict, dict]:
+    """An Export Post with a separate row of three town stores facing the delivery aisle."""
+    b, meta = gable(7, 5, "stockpile", "exile_commons:trade_post", "stone_brick")
+    b[5, 1, 2] = ("exile_commons:trade_post", {"facing": "west"})
+    for z in (1, 2, 3):
+        b[1, 1, z] = ("exile_core:oak_barrel", {})
+        meta["points"].append({"kind": "store", "pos": [1, 1, z]})
+    meta["points"].append({"kind": "work", "pos": [4, 1, 2]})
+    return b, meta
+
+
+TEMPLATES = {"storehouse": storehouse, "cottage": cottage, "smithy": smithy, "mill": mill,
+             "workshop": workshop, "bunkroom": bunkroom, "farmhouse": farmhouse, "study": study, "exchange": exchange}
+
+
+# First entry is the actual room, then the broader kinds the settlement counts it toward.
+# The smithy is open to the street. Its controller supplies the feature, never a workplace seat.
+ROOMS = {"storehouse": ("storehouse",), "cottage": ("bedroom",), "smithy": (), "mill": ("gristmill", "farmhouse"),
+         "workshop": ("joinery", "workshop"), "bunkroom": ("bunkroom", "bedroom"), "farmhouse": ("farmhouse",),
+         "study": ("study",), "exchange": ("storehouse",)}
+FIXTURES = {"smithy": "tconstruct:smeltery_controller", "mill": "create:millstone", "study": "handcrafted:oak_desk",
+            "exchange": "exile_commons:trade_post", "workshop": "exile_core:workbench"}
+
+
+def check_room(name: str, path: Path, stage: dict) -> list[str]:
+    import room_census
+    rooms = room_census.judge(str(path))
+    found = [r["type"] for r in rooms]
+    beds = sum(r["furniture"].get("bed", 0) for r in rooms)
+    errors = []
+    if found != list(ROOMS[name][:1]):
+        errors.append(f"{name}: expected {ROOMS[name][:1]}, found {found}")
+    if beds != stage["beds"]:
+        errors.append(f"{name}: expected {stage['beds']} beds, found {beds}")
+    if name in FIXTURES:
+        _, at = room_census.load(str(path))
+        if not any(block == FIXTURES[name] for block, _, _ in at.values()):
+            errors.append(f"{name}: missing {FIXTURES[name]}")
+    print(f"{name} · Act {stage['act']} · {', '.join(found) or 'open front'} · {beds} beds")
+    return errors
 
 
 def stage_act(blocks: dict, acts: ledger_acts.Acts) -> int:
@@ -135,7 +251,8 @@ def build(name: str, acts: ledger_acts.Acts) -> tuple[dict, bytes]:
     nbt = gzip.compress(nbt_write.dump(nbt_write.template(size, placed)), compresslevel=6, mtime=0)
     stage = {"stage": 0, "act": stage_act(blocks, acts), "structure": f"exile_command:blueprints/stamp/{name}",
              "size": list(size), "priority": 1, "ground": -1, "beds": meta.get("beds", 0), "points": meta["points"]}
-    bp = {"style": "stamp", "district": meta["district"], "icon": meta["icon"], "max_count": 0, "trades": [], "tags": [],
+    bp = {"style": "stamp", "district": meta["district"], "icon": meta["icon"], "max_count": 0, "trades": [],
+          "tags": ["room:" + room for room in ROOMS[name]],
           "variants": [{"variant": "a", "orientation": 0, "stages": [stage]}]}
     return bp, nbt
 
@@ -143,7 +260,9 @@ def build(name: str, acts: ledger_acts.Acts) -> tuple[dict, bytes]:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--check", action="store_true", help="fail when the written files differ")
+    ap.add_argument("--check-rooms", action="store_true", help="also verify room types, beds and key fixtures")
     args = ap.parse_args(argv)
+    errors = []
     acts = ledger_acts.Acts(LEDGER)
     stale = []
     for name in TEMPLATES:
@@ -151,19 +270,23 @@ def main(argv: list[str] | None = None) -> int:
         jpath = RES / "command_blueprints" / "stamp" / f"{name}.json"
         npath = RES / "structure" / "blueprints" / "stamp" / f"{name}.nbt"
         text = json.dumps(bp, indent=2) + "\n"
-        if args.check:
+        if args.check or args.check_rooms:
             if not jpath.exists() or jpath.read_text() != text or not npath.exists() or gzip.decompress(npath.read_bytes()) != gzip.decompress(nbt):
                 stale.append(name)
+            elif args.check_rooms:
+                errors.extend(check_room(name, npath, bp["variants"][0]["stages"][0]))
             continue
         jpath.parent.mkdir(parents=True, exist_ok=True)
         npath.parent.mkdir(parents=True, exist_ok=True)
         jpath.write_text(text)
         npath.write_bytes(nbt)
         print(f"{name}: act {bp['variants'][0]['stages'][0]['act']}, {jpath.relative_to(ROOT)}")
+    if errors:
+        print("\n".join(errors))
     if stale:
         print("stale: " + ", ".join(stale) + " (run tools/command/stamp_blueprints.py)")
         return 1
-    return 0
+    return int(bool(errors))
 
 
 if __name__ == "__main__":

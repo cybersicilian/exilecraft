@@ -90,6 +90,10 @@ public final class FogOfWar {
         return !g.seenAt(e.getBlockX(), e.getBlockZ());
     }
 
+    static boolean sees(BlockPos at) {
+        return grid != null && grid.seenAt(at.getX(), at.getZ());
+    }
+
     /** Tests the next cells from {@code eye} and rebuilds the cover when enough has changed. */
     static void tick(Level level, Lookout look) {
         SightGrid g = grid;

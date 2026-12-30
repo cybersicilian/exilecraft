@@ -129,6 +129,7 @@ final class BuildWork {
             return Clear.REFUSED;
         }
         work.outstanding.add(pos.asLong());
+        plans.at(pos).ifPresent(gap -> work.issued.put(pos.asLong(), gap.time()));
         return Clear.PLANNED;
     }
 
@@ -144,6 +145,7 @@ final class BuildWork {
     static boolean groundwork(ServerLevel level, TownBuilds.Site site, TownBuilds.Work work, Job job, TownPlan.Ground ground) {
         PlanBook plans = PlanBook.get(level);
         work.outstanding.removeIf(p -> plans.at(BlockPos.of(p)).isEmpty());
+        work.issued.keySet().retainAll(work.outstanding);
         Optional<Earthworks> e = earthworks(level, site, job, ground);
         if (e.isEmpty()) return false; // not all loaded
         int skipped = work.skipped; // refusals are counted once, when the ground is ready, not once a pass
@@ -157,6 +159,7 @@ final class BuildWork {
                 work.outstanding.add(p.asLong());
             } else if (plans.planPiece(level, p, Blocks.DIRT.defaultBlockState())) {
                 work.outstanding.add(p.asLong());
+                plans.at(p).ifPresent(gap -> work.issued.put(p.asLong(), gap.time()));
             } else if (plans.size() >= PlanBook.CAP) {
                 return false;
             }

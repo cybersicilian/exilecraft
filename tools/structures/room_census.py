@@ -206,11 +206,13 @@ def kind(name: str) -> str:
     path = name.split(":")[-1]
     if path.endswith(("_door", "trapdoor", "fence_gate")):
         return "DOOR"
-    if "glass" in path and furniture(name) is None and not any(f in name for f in FIXTURE_WORDS):
-        return "WINDOW"  # the game asks the glass tags; a glassblower's bench is not a window
+    # LevelBlockGrid checks glazing before furniture. A pane marked as window furniture still seals the room.
+    row = furniture(name)
+    if "glass" in path and (row and row["category"] == "window"
+                            or row is None and not any(f in name for f in FIXTURE_WORDS)):
+        return "WINDOW"
     if path.endswith(("_stairs", "_slab")):
         return "WALL"  # LevelBlockGrid: stairs and slabs are walls and roofs, seats or not (counted from the shell)
-    row = furniture(name)
     # LevelBlockGrid: a light that isn't a full block is a light the fill walks through, furniture or not
     if path.endswith(LIGHT_ENDS) and path not in LIGHT_SOLID and not (row and row["category"] in ("decor", "decoration")):
         return "LIGHT"

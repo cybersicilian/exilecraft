@@ -137,9 +137,8 @@ final class TacticalInput {
 
     private void arm(OrderKind kind) {
         if (screen.selected.isEmpty()) return;
+        screen.closeTools();
         armed = kind;
-        screen.plans.drop();
-        screen.districts.drop();
     }
 
     /** Whether the right button has moved far enough since it went down to be a turn, not a click. */

@@ -89,7 +89,7 @@ public final class ConstructionSupply {
     }
 
     /** Work can wait on another person's plan. Only a piece this work actually posted can draw from the town. */
-    private static boolean issued(TownBuilds.Work w, GapBook.Gap gap) {
+    static boolean issued(TownBuilds.Work w, GapBook.Gap gap) {
         long pos = gap.pos().asLong();
         return w != null && w.outstanding.contains(pos) && Long.valueOf(gap.time()).equals(w.issued.get(pos));
     }
@@ -97,7 +97,7 @@ public final class ConstructionSupply {
     /** Other people's plans and unstamped work from old saves still use ordinary stock. */
     static Map<Item, Integer> outside(PlanBook plans, TownBuilds.Town town) {
         Map<Item, Integer> all = new HashMap<>();
-        for (TownBuilds.Work work : town.works.values()) outside(plans, work, all);
+        for (TownBuilds.Work work : town.works.values()) if (!work.policy.paused()) outside(plans, work, all);
         if (town.cutting != null) outside(plans, town.cutting, all);
         return all;
     }
@@ -117,7 +117,7 @@ public final class ConstructionSupply {
         if (plans.at(gap.pos()).orElse(null) != gap || plans.drawer(gap.pos()).isPresent()) return null;
         TownBuilds.Town owner = null;
         for (TownBuilds.Town town : TownBuilds.get(level).towns().values()) {
-            if (!issued(town.cutting, gap) && town.works.values().stream().noneMatch(w -> issued(w, gap))) continue;
+            if (!issued(town.cutting, gap) && town.works.values().stream().noneMatch(w -> !w.policy.paused() && issued(w, gap))) continue;
             if (owner != null) return null;
             owner = town;
         }

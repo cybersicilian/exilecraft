@@ -15,6 +15,10 @@ public final class AnnalWire implements SimWire {
     public static final String ID = "annal-local-v1";
     private static final int LIMIT = 64 << 20;
     private final Process child;
+    private volatile boolean standaloneCompanies;
+
+    /** Older local adapters require an economy snapshot before any economy report, even one with no towns. */
+    public boolean standaloneCompanies() { return standaloneCompanies; }
     private final DataInputStream input;
     private final DataOutputStream output;
 
@@ -60,7 +64,11 @@ public final class AnnalWire implements SimWire {
     }
 
     public List<Map<String, Object>> rows(String view) {
-        return read(send(view, List.of()));
+        List<Map<String, Object>> rows = read(send(view, List.of()));
+        if (view.equals("my_worlds")) {
+            standaloneCompanies = rows.stream().anyMatch(r -> Boolean.TRUE.equals(r.get("standalone_companies")));
+        }
+        return rows;
     }
 
     public Map<String, Object> towns(long checkpoint, String snapshot) {

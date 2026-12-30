@@ -1,6 +1,10 @@
 package com.cybersicilian.exile_command.role;
 
+import com.cybersicilian.exile_command.role.growth.BuilderDispatch;
 import java.util.Collection;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
@@ -37,12 +41,42 @@ public final class PlanBook extends GapBook {
     /** Who drew each plan, so raising it trains them in Commanding (#1951). */
     private final Map<Long, UUID> drawers = new HashMap<>();
 
+    // Held pieces remain addressable by the work that issued them, outside the active dispatch limit.
+    // The policy in TownBuilds is authoritative, including after a save, so this index is never saved.
+    private final Set<Long> held = new HashSet<>();
+    private boolean indexed;
+
     private PlanBook() {
-        super(CAP);
+        super(Integer.MAX_VALUE);
     }
 
     public static PlanBook get(ServerLevel level) {
-        return level.getDataStorage().computeIfAbsent(new SavedData.Factory<>(PlanBook::new, PlanBook::load, null), NAME);
+        PlanBook plans = level.getDataStorage().computeIfAbsent(new SavedData.Factory<>(PlanBook::new, PlanBook::load, null), NAME);
+        if (!plans.indexed) {
+            plans.indexed = true;
+            BuilderDispatch.restore(level, plans);
+        }
+        return plans;
+    }
+
+    /** The limit controls new issues. Resuming a job never evicts somebody else's plans. */
+    @Override protected boolean put(Gap gap) { return size() < CAP && super.put(gap); }
+    @Override public int size() { return super.size() - held.size(); }
+
+    public void hold(Gap gap, boolean paused) {
+        if (at(gap.pos()).orElse(null) != gap || drawer(gap.pos()).isPresent()) return;
+        if (paused) held.add(gap.pos().asLong());
+        else held.remove(gap.pos().asLong());
+    }
+
+    public boolean active(Gap gap) {
+        return !held.contains(gap.pos().asLong()) && at(gap.pos()).orElse(null) == gap;
+    }
+
+    @Override public List<Gap> within(BlockPos near, int radius) {
+        List<Gap> offered = super.within(near, radius);
+        if (!held.isEmpty()) offered.removeIf(g -> held.contains(g.pos().asLong()));
+        return offered;
     }
 
     /** Pieces with a block entity that are safe to plan and set whole (turrets, the alarm bell): placed as any block is. */
@@ -154,7 +188,7 @@ public final class PlanBook extends GapBook {
         int n = 0;
         for (BlockPos p : spots) {
             Optional<Gap> g = at(p);
-            if (g.isPresent()) {
+            if (!held.contains(p.asLong()) && g.isPresent()) {
                 if (upperHalf(g.get().state()) != null) clear(p.above());
                 clear(p);
                 n++;
@@ -171,6 +205,7 @@ public final class PlanBook extends GapBook {
     @Override
     public void clear(BlockPos pos) {
         super.clear(pos);
+        held.remove(pos.asLong());
         drawers.remove(pos.asLong());
     }
 

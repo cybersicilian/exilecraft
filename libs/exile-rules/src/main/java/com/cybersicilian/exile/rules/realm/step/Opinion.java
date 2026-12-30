@@ -13,12 +13,14 @@ import com.cybersicilian.exile.rules.realm.people.TraitTag;
 import com.cybersicilian.exile.rules.realm.world.TownView;
 
 import java.util.ArrayList;
+import java.util.EnumMap;
 import java.util.List;
 import java.util.Optional;
 
 /**
  * Step 3: each vassal's opinion of its liege moves 15% of the way to a target built from the tithe, kinship, distance,
- * the liege's wars, famine help, legitimacy and grudges. Drift is state, not news: it rides in one quiet event.
+ * the liege's wars, famine help, legitimacy and grudges ({@link Regard}, one term each, which a court shows). Drift is
+ * state, not news: it rides in one quiet event.
  */
 final class Opinion {
     private Opinion() {
@@ -28,11 +30,9 @@ final class Opinion {
         Index ix = x.ix;
         List<HoldingDrift> drift = new ArrayList<>();
         for (Holding v : ix.s.holdings()) {
-            if (v.liege().isEmpty() || v.holder().isEmpty()) continue;
-            Holding l = ix.holding(v.liege().get());
-            if (l.holder().isEmpty() || l.holder().equals(v.holder())) continue;
-            int target = target(ix, v, l);
-            int o = Math.max(-100, Math.min(100, v.opinion() + (target - v.opinion()) * x.t.opinionPct() / 100));
+            Holding l = heeds(ix, v);
+            if (l == null) continue;
+            int o = drifted(ix, v, l);
             int low = o <= x.t.lowOpinion() ? v.lowSeasons() + 1 : 0;
             boolean outgrown = ix.own(v) * 2 > ix.own(l) * 3 && o < 0;
             int grow = outgrown ? v.outgrowSeasons() + 1 : 0;
@@ -43,8 +43,28 @@ final class Opinion {
         if (!drift.isEmpty()) x.emit(new Drifted(x.head(0, LandId.NONE), drift, List.of(), List.of()));
     }
 
-    /** T, the opinion this vassal drifts toward (the spec's formula, term by term). */
+    /** The liege whose opinion this vassal drifts on this season, or null: none, no holder, or its own holder. */
+    static Holding heeds(Index ix, Holding v) {
+        if (v.liege().isEmpty() || v.holder().isEmpty()) return null;
+        Holding l = ix.holding(v.liege().get());
+        return l.holder().isEmpty() || l.holder().equals(v.holder()) ? null : l;
+    }
+
+    /** The vassal's opinion of {@code l} after this season's drift: 15% of the way to {@link #target}. */
+    static int drifted(Index ix, Holding v, Holding l) {
+        int target = target(ix, v, l);
+        return Math.max(-100, Math.min(100, v.opinion() + (target - v.opinion()) * ix.c.tuning().opinionPct() / 100));
+    }
+
+    /** T, the opinion this vassal drifts toward: the sum of its {@link #terms}, held to -100..100. */
     static int target(Index ix, Holding v, Holding l) {
+        int t = 0;
+        for (int term : terms(ix, v, l).values()) t += term;
+        return Math.max(-100, Math.min(100, t));
+    }
+
+    /** The spec's formula, term by term (zero terms included), in {@link Regard} order. */
+    static EnumMap<Regard, Integer> terms(Index ix, Holding v, Holding l) {
         Person vp = ix.person(v.holder().get());
         Person lp = ix.person(l.holder().get());
         Culture vc = ix.culture(v.culture());
@@ -52,15 +72,16 @@ final class Opinion {
         HouseId lh = lp.house();
         int turn = ix.turn();
         int fair = Math.max(1, vc.fairTithe());
-        int t = vc.baseline();
-        t += 12 * affinity(vp, lp);
-        t -= 60 * Math.max(0, v.titheRatePermille() - fair) / fair;
+        EnumMap<Regard, Integer> t = new EnumMap<>(Regard.class);
+        t.put(Regard.BASELINE, vc.baseline());
+        t.put(Regard.LEANINGS, 12 * affinity(vp, lp));
+        t.put(Regard.TITHE, -(60 * Math.max(0, v.titheRatePermille() - fair) / fair));
         boolean rival = ix.s.claims().stream().anyMatch(c -> c.house().equals(vh) && c.on().equals(l.id()));
-        t -= rival ? 25 : 0;
-        t += kin(ix, vp, lp) ? 20 : 0;
-        t -= 4 * Math.max(0, ix.geo.hops(ix.seat(l), ix.seat(v)) - 2);
+        t.put(Regard.RIVAL_CLAIM, rival ? -25 : 0);
+        t.put(Regard.KIN, kin(ix, vp, lp) ? 20 : 0);
+        t.put(Regard.DISTANCE, -(4 * Math.max(0, ix.geo.hops(ix.seat(l), ix.seat(v)) - 2)));
         long direct = ix.vassals(l).stream().filter(h -> !h.holder().equals(l.holder())).count();
-        t -= 5 * (int) Math.max(0, direct - 3 - (lp.has(TraitTag.JUST) ? 1 : 0));
+        t.put(Regard.CROWDED_COURT, -(5 * (int) Math.max(0, direct - 3 - (lp.has(TraitTag.JUST) ? 1 : 0))));
         boolean lost = false;
         boolean won = false;
         for (Claim c : ix.s.claims()) {
@@ -69,16 +90,18 @@ final class Opinion {
             Holding on = ix.holding(c.on());
             if (on != null && ix.houseOf(on).equals(Optional.of(lh))) won = true;
         }
-        t += won ? 15 : 0;
-        t -= lost ? 20 : 0;
+        t.put(Regard.WAR_WON, won ? 15 : 0);
+        t.put(Regard.WAR_LOST, lost ? -20 : 0);
         Optional<TownView> seat = ix.seatTown(v);
+        int famine = 0;
         if (seat.isPresent() && seat.get().fedPermille() < 600) {
             boolean aided = ix.seatTown(l).map(s -> s.stockDays() >= 8).orElse(false);
-            t += aided ? 25 : -30;
+            famine = aided ? 25 : -30;
         }
-        t -= (100 - l.legitimacy()) * 3 / 10;
-        t -= ix.rel().heat(vh, lh) / 10;
-        return Math.max(-100, Math.min(100, t));
+        t.put(Regard.FAMINE, famine);
+        t.put(Regard.LEGITIMACY, -((100 - l.legitimacy()) * 3 / 10));
+        t.put(Regard.GRUDGE, -(ix.rel().heat(vh, lh) / 10));
+        return t;
     }
 
     /** Shared leanings minus clashing ones, -2..2. */

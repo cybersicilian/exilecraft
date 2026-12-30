@@ -5,6 +5,7 @@ import com.cybersicilian.exile.rules.district.Districts;
 import com.cybersicilian.exile_command.ExileCommand;
 import com.cybersicilian.exile_command.compat.CommonsDistricts;
 import com.cybersicilian.exile_command.post.Sessions;
+import com.cybersicilian.exile_command.post.PostRules;
 import com.cybersicilian.exile_command.post.Zoning;
 import com.cybersicilian.exile_command.role.work.DistrictStatus;
 import com.cybersicilian.exile_core.cue.Cue;
@@ -146,7 +147,7 @@ public final class DistrictNetwork {
 
     private static void paint(ServerPlayer p, Paint msg) {
         Sessions.Session s = Sessions.get(p);
-        if (s == null) return;
+        if (!PostRules.civic(p, s)) return;
         DistrictKind kind = DistrictKind.of(msg.kind()).orElse(null);
         if (kind == null || Zoning.paint(p, s, kind, msg.from(), msg.to(), msg.erase()) == 0) {
             Cue.no(p, msg.to(), Why.PLACE);
@@ -157,7 +158,7 @@ public final class DistrictNetwork {
 
     private static void road(ServerPlayer p, Road msg) {
         Sessions.Session s = Sessions.get(p);
-        if (s == null) return;
+        if (!PostRules.civic(p, s)) return;
         if (Zoning.road(p, s, msg.points(), msg.width()) == 0) {
             Cue.no(p, msg.points().isEmpty() ? p.blockPosition() : msg.points().getLast(), Why.PLACE);
             return;
@@ -167,14 +168,14 @@ public final class DistrictNetwork {
 
     private static void peg(ServerPlayer p, Peg msg) {
         Sessions.Session s = Sessions.get(p);
-        if (s == null) return;
+        if (!PostRules.civic(p, s)) return;
         if (!Zoning.peg(p, s, msg.id(), msg.value())) Cue.no(p, Why.CHOOSE);
         else PacketDistributor.sendToPlayer(p, list(p.serverLevel(), s.post()));
     }
 
     private static void rename(ServerPlayer p, Rename msg) {
         Sessions.Session s = Sessions.get(p);
-        if (s == null) return;
+        if (!PostRules.civic(p, s)) return;
         if (!Zoning.rename(p, s, msg.id(), msg.name())) Cue.no(p, Why.CHOOSE);
         else PacketDistributor.sendToPlayer(p, list(p.serverLevel(), s.post()));
     }

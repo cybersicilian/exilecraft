@@ -4,7 +4,10 @@
   "icon": "create:millstone",
   "max_count": 0,
   "trades": [],
-  "tags": [],
+  "tags": [
+    "room:gristmill",
+    "room:farmhouse"
+  ],
   "variants": [
     {
       "variant": "a",

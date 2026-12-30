@@ -41,7 +41,7 @@ final class Unrest {
                     .filter(v -> v.holder().isPresent() && !v.holder().equals(l.holder())).toList();
             if (vassals.isEmpty()) continue;
             HouseId lh = ix.houseOf(l).orElseThrow();
-            List<Holding> faction = faction(ix, vassals, lh);
+            List<Holding> faction = faction(ix, vassals, lh).members();
             boolean refused = false;
             if (faction.size() >= 2) refused = demand(x, l, lh, faction);
             for (Holding v : vassals) {
@@ -55,8 +55,12 @@ final class Unrest {
         fealty(x, moved);
     }
 
+    /** Unhappy vassals sharing a grievance, and the grievance (TAXED when none: an over-fair tithe counts as one). */
+    record Faction(Grudge.Tag grievance, List<Holding> members) {
+    }
+
     /** The biggest group of unhappy vassals sharing a grudge tag (an over-fair tithe counts as TAXED). */
-    private static List<Holding> faction(Index ix, List<Holding> vassals, HouseId lh) {
+    static Faction faction(Index ix, List<Holding> vassals, HouseId lh) {
         Map<Grudge.Tag, List<Holding>> by = new EnumMap<>(Grudge.Tag.class);
         for (Holding v : vassals) {
             if (v.opinion() > ix.c.tuning().factionOpinion()) continue;
@@ -67,15 +71,26 @@ final class Unrest {
             for (Grudge.Tag t : tags) by.computeIfAbsent(t, k -> new ArrayList<>()).add(v);
         }
         List<Holding> best = List.of();
+        Grudge.Tag why = Grudge.Tag.TAXED;
         long bestPower = -1;
-        for (List<Holding> group : by.values()) {
-            long p = group.stream().mapToLong(ix::power).sum();
+        for (Map.Entry<Grudge.Tag, List<Holding>> group : by.entrySet()) {
+            long p = group.getValue().stream().mapToLong(ix::power).sum();
             if (p > bestPower) {
-                best = group;
+                best = group.getValue();
+                why = group.getKey();
                 bestPower = p;
             }
         }
-        return best;
+        return new Faction(why, best);
+    }
+
+    /**
+     * Whether a liege grants a faction's demand when no player decides: always when the faction has 80% of the liege's
+     * own strength, else unless the one deciding is proud (a faction forms only at half the liege's own, so a humbler
+     * liege always grants). The council's steward reads it too ({@code realm.court.Council}), with its own leanings.
+     */
+    static boolean grants(long faction, long own, boolean proud) {
+        return faction * 10 >= own * 8 || (!proud && faction * 100 >= own * 35);
     }
 
     /** Returns true when the demand was refused. */
@@ -91,7 +106,7 @@ final class Unrest {
         boolean proud = ix.person(l.holder().get()).has(TraitTag.PROUD);
         boolean grant;
         if (x.player(lh)) grant = x.order(lh, PlayerOrder.Kind.GRANT).isPresent();
-        else grant = f * 10 >= own * 8 || (!proud && f * 100 >= own * 35);
+        else grant = grants(f, own, proud);
         if (grant) {
             x.emit(new DemandGranted(x.head(Ctx.sal(30, l.rank()), seat, List.of(formed.cause()), l.id().v()),
                     l.id(), ids));

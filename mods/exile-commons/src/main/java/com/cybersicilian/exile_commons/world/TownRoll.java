@@ -50,6 +50,7 @@ public final class TownRoll {
             for (String id : next.missing()) note(out, Tab.TOWN, tr("build", feature(id)));
             if (next.ready()) note(out, Tab.TOWN, tr("recount"));
         });
+        if (loaded && !r.closed()) SupplyOrders.next(s).ifPresent(line -> note(out, Tab.TOWN, line));
         heading(out, Tab.TOWN, "arrivals");
         if (r.closed()) {
             note(out, Tab.TOWN, tr("closed"));

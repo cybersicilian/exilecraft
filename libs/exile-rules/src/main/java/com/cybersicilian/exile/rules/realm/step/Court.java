@@ -255,24 +255,30 @@ final class Court {
      */
     private static void swear(Ctx x, HouseId h, HoldingId to, LandId companySeat, Map<HouseId, PersonId> leader) {
         Index ix = x.ix;
-        Holding n = ix.holding(to);
-        Optional<HouseId> nh = n == null || n.liege().isPresent() ? Optional.empty() : ix.houseOf(n);
-        if (nh.isEmpty() || nh.get().equals(h) || x.rel().atWar(h, nh.get())) return;
-        Optional<Holding> own = ix.realm(h);
-        if (own.isPresent()) {
-            Holding b = own.get();
-            if (b.rank().compareTo(n.rank()) >= 0 || ix.geo.hops(ix.seat(b), ix.seat(n)) > x.t.reachHops()) return;
-            x.emit(new SworeFealty(x.head(Ctx.sal(35, b.rank()), ix.seat(b), h.v(), b.id().v(), n.id().v()), b.id(),
-                    n.id(), OATH_OPINION, Tithe.rateFor(ix, n, ix.culture(b.culture()))));
-            return;
-        }
         PersonId p = leader.get(h);
-        Holding g = companySeat == null ? null : ix.barony(companySeat).orElse(null);
-        if (p == null || g == null || x.player(nh.get()) || g.liege().isEmpty() || !ix.top(g).id().equals(n.id())) return;
-        if (!g.holder().equals(n.holder()) || g.lands().contains(ix.seat(n))) return;
-        x.emit(new HoldingChangedHands(x.head(Ctx.sal(30, g.rank()), ix.seat(g), p.v(), g.id().v()), g.id(),
-                Optional.of(p), g.liege(), GRANT_OPINION, Tithe.rateFor(ix, n, ix.culture(g.culture())), 100,
-                Why.GRANTED));
+        CouncilOptions.oath(ix, h, ix.holding(to), companySeat, p != null).ifPresent(o -> {
+            Holding g = o.subject();
+            if (o.grant()) {
+                x.emit(new HoldingChangedHands(x.head(Ctx.sal(30, g.rank()), ix.seat(g), p.v(), g.id().v()), g.id(),
+                        Optional.of(p), g.liege(), GRANT_OPINION, o.tithePermille(), 100, Why.GRANTED));
+            } else {
+                x.emit(new SworeFealty(x.head(Ctx.sal(35, g.rank()), ix.seat(g), h.v(), g.id().v(), to.v()), g.id(),
+                        to, OATH_OPINION, o.tithePermille()));
+            }
+        });
+    }
+
+    /** Run just the chosen plot in an isolated context. No events escape into the season. */
+    static boolean canPlot(Index ix, HouseId h, PersonId leader, PlayerOrder.Kind kind, int target) {
+        Ctx preview = new Ctx(ix, Step.COURT, List.of(), ix.s.nextId(), new Purses());
+        Optional<Person> who = plotter(ix, h, leader == null ? Map.of() : Map.of(h, leader));
+        switch (kind) {
+            case SCHEME -> scheme(preview, h, who, new PersonId(target));
+            case STEAL -> steal(preview, h, who, new ArtifactId(target));
+            case ABDUCT -> abduct(preview, h, who, new PersonId(target));
+            default -> { return false; }
+        }
+        return !preview.events().isEmpty();
     }
 
     /** A murder plot, for a claim the house holds on one of the victim's titles or a hot grudge on the victim's house. */

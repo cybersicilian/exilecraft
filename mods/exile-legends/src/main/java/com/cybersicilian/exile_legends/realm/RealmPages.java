@@ -37,7 +37,7 @@ import net.minecraft.server.level.ServerPlayer;
  * The Ledger's Realm page from the realm records (#2318, docs/plans/ck3-layer.md C11): the character's house (its
  * people, who holds its titles), its titles, its claims with where they came from, its pacts and grudges both ways,
  * and the plots it knows of: the signs of a plot on it, and its own schemes. Plain words, each with its number
- * (docs/feedback.md § Plain words). Empty until the records seat the character (#2309).
+ * (docs/feedback.md § Plain words). Explains the table even before the records seat the character.
  */
 final class RealmPages {
     private static final int SEASONS = 4;
@@ -50,16 +50,19 @@ final class RealmPages {
 
     static RealmPage page(ServerPlayer p) {
         Optional<Index> found = RealmTrade.index(p.server);
-        if (found.isEmpty()) return RealmPage.EMPTY;
+        if (found.isEmpty()) return guide(false);
         Index ix = found.get();
         String me = Characters.id(p).toString();
         Person self = ix.s.seats().stream().filter(s -> s.character().equals(me)).findFirst()
                 .map(s -> ix.person(s.person())).filter(Person::alive).orElse(null);
-        if (self == null) return RealmPage.EMPTY;
+        if (self == null || !RealmOrders.belongs(p, ix.s, self.house())) return guide(true);
         Names n = new Names(ix, p.server);
         HouseId h = self.house();
         int now = ix.s.turn();
         List<Row> rows = new ArrayList<>();
+        rows.add(new Row(Section.COUNCIL, Icon.TABLE, "Map Table", Integer.toString(RealmOrders.queued(h).size()),
+                "Crouch-use the top of a Survey Desk to compare towns, review past decisions and sign orders. "
+                        + "The number shows pending orders for the next season."));
         for (Person m : ix.members(h)) {
             if (!m.alive()) continue;
             boolean seated = ix.seated(m.id()), titled = !ix.heldBy(m.id()).isEmpty();
@@ -68,7 +71,8 @@ final class RealmPages {
             String age = what + ", " + m.age(now) / SEASONS + " years old";
             rows.add(new Row(Section.HOUSE, icon, n.person(m.id()), "", age));
             for (Holding t : ix.heldBy(m.id())) {
-                String under = t.liege().map(ix::holding).map(l -> ", sworn to " + n.holding(l)).orElse(", free");
+                String under = t.liege().map(ix::holding).map(l -> ", sworn to " + n.holding(l) + ", "
+                        + CouncilFolio.share(t.titheRatePermille()) + " tithe").orElse(", free");
                 rows.add(new Row(Section.TITLES, rank(t), n.holding(t), Integer.toString(Math.max(1, t.lands().size())),
                         "Held by " + n.person(m.id()) + under + ", legitimacy " + t.legitimacy() + "%"));
             }
@@ -129,6 +133,19 @@ final class RealmPages {
             }
         }
         return new RealmPage(n.house(h), rows);
+    }
+
+    private static RealmPage guide(boolean records) {
+        String reason = records ? "Your house is awaiting a seat in the current records. Check again after a season."
+                : "Diplomacy needs a live realm with a surveyed history. Charter management works without one.";
+        return new RealmPage("Realm", List.of(
+                new Row(Section.COUNCIL, Icon.TABLE, "Map Table", "",
+                        "Crouch-use the top of a Survey Desk to compare your house's chartered towns and set export reserves."),
+                new Row(Section.COUNCIL, Icon.PACT, "Realm Records", "", reason),
+                new Row(Section.HOUSE, Icon.MEMBER, "Town Life", "",
+                        "Read the Census Board for work. Use the scroll on an Export Post to supply a shortage."),
+                new Row(Section.HOUSE, Icon.BARONY, "Charter", "",
+                        "Found a town or join a founder's house. A charter on surveyed land gives your house a home.")));
     }
 
     private static Icon rank(Holding t) {

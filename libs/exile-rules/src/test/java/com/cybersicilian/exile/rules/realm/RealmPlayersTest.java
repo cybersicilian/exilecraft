@@ -22,6 +22,8 @@ import com.cybersicilian.exile.rules.realm.model.Plot;
 import com.cybersicilian.exile.rules.realm.model.Rank;
 import com.cybersicilian.exile.rules.realm.model.RealmState;
 import com.cybersicilian.exile.rules.realm.world.CompanyView;
+import com.cybersicilian.exile.rules.realm.step.CouncilOptions;
+import com.cybersicilian.exile.rules.realm.step.Forecast;
 import com.cybersicilian.exile.rules.realm.world.PlayerOrder;
 import com.cybersicilian.exile.rules.realm.world.WorldView;
 import org.junit.jupiter.api.Test;
@@ -293,6 +295,11 @@ class RealmPlayersTest {
         Holding far = r.s().holdings().stream().filter(g -> !g.lands().isEmpty())
                 .filter(g -> at.geo().hops(land, ix.seat(g)) > at.c().tuning().reachHops() + 2).findFirst().orElseThrow();
         List<RealmEvent> e = new ArrayList<>();
+        CouncilOptions choices = new CouncilOptions(ix, h, Optional.of(land), Optional.of(r.person(A)));
+        assertFalse(choices.canForge(far));
+        assertFalse(choices.canForge(home));
+        assertTrue(choices.canForge(near));
+        assertFalse(choices.canPress(near));
         r = r.turn(roster, List.of(new PlayerOrder(h, PlayerOrder.Kind.FABRICATE, far.id().v())), e);
         assertFalse(e.stream().anyMatch(x -> x instanceof RealmEvent.ClaimGained g && g.claim().house().equals(h)),
                 "no forged claim out of reach");
@@ -338,24 +345,37 @@ class RealmPlayersTest {
         Holding liege = ix.top(g);
         assumeTrue(g.holder().equals(liege.holder()) && g.liege().isPresent(), "still the ruler's own barony");
         List<RealmEvent> e = new ArrayList<>();
+        var options = new CouncilOptions(ix, h, Optional.of(land), Optional.of(r.person(A)));
+        assertTrue(options.oath(g).isEmpty(), "a vassal cannot grant this title");
+        assertTrue(new CouncilOptions(ix, h, Optional.empty(), Optional.of(r.person(A))).oath(liege).isEmpty());
+        var preview = options.oath(liege).orElseThrow();
+        assertTrue(preview.grant());
+        assertEquals(g.id(), preview.subject().id());
         r = r.turn(roster, List.of(new PlayerOrder(h, PlayerOrder.Kind.SWEAR, liege.id().v())), e);
         assertTrue(e.stream().anyMatch(x -> x instanceof RealmEvent.HoldingChangedHands c && c.holding().equals(g.id())
                 && c.why() == RealmEvent.Why.GRANTED), "the liege grants the barony under the town");
         Holding after = r.ix().barony(land).orElseThrow();
         assertEquals(Optional.of(r.person(A)), after.holder(), "the house's leader holds it");
         assertEquals(g.liege(), after.liege(), "as the liege's vassal");
+        assertEquals(preview.tithePermille(), after.titheRatePermille());
     }
 
     @Test
     void aFreeChartedBaronySwearsToAGreaterRealmInReach() {
-        Run r = start();
-        Index ix0 = r.ix();
+        // Keep vacant land next to an independent duke. Generated histories may have settled every border.
+        Hand map = new Hand(RealmFixture.config(7), 3);
+        Person duke = map.adult(map.house(RealmFixture.SETTLER));
+        Holding duchy = map.duchy(duke);
+        map.barony(0, duke, duchy, 0, 0);
+        map.barony(1, duke, duchy, 0, 0);
+        map.town(0, 30);
+        map.town(1, 10);
+        map.town(2, 5);
+        Run r = new Run(map.state(), map.world(), map.config, Geo.of(map.lands));
         Geo geo = r.geo();
         int reach = r.c().tuning().reachHops();
-        Optional<LandId> wild = r.w().lands().stream().map(l -> l.id()).filter(l -> ix0.barony(l).isEmpty())
-                .filter(l -> ix0.tops().stream().anyMatch(t -> t.rank().compareTo(Rank.BARONY) > 0
-                        && geo.hops(l, ix0.seat(t)) <= reach)).findFirst();
-        assumeTrue(wild.isPresent(), "the fixture has wild land in reach of a duchy or kingdom");
+        Optional<LandId> wild = Optional.of(new LandId(2));
+        assertTrue(r.ix().barony(wild.get()).isEmpty());
         List<CompanyView> roster = List.of(new CompanyView("house-1", wild, List.of(m(A, true))));
         r = r.turn(roster, List.of(), new ArrayList<>());
         HouseId h = r.house("house-1");
@@ -363,9 +383,15 @@ class RealmPlayersTest {
         Holding own = ix.barony(wild.get()).orElseThrow();
         Holding to = ix.tops().stream().filter(t -> t.rank().compareTo(Rank.BARONY) > 0)
                 .filter(t -> geo.hops(wild.get(), ix.seat(t)) <= reach).findFirst().orElseThrow();
-        assumeTrue(ix.houseOf(to).map(o -> !ix.rel().atWar(h, o)).orElse(false), "a liege at peace with it");
+        assertTrue(ix.houseOf(to).map(o -> !ix.rel().atWar(h, o)).orElse(false), "a liege at peace with it");
         List<RealmEvent> e = new ArrayList<>();
+        var options = new CouncilOptions(ix, h, wild, Optional.of(r.person(A)));
+        assertTrue(options.oath(own).isEmpty());
+        var preview = options.oath(to).orElseThrow();
+        assertFalse(preview.grant());
+        assertEquals(own.id(), preview.subject().id());
         r = r.turn(roster, List.of(new PlayerOrder(h, PlayerOrder.Kind.SWEAR, to.id().v())), e);
+        assertEquals(preview.tithePermille(), r.ix().barony(wild.get()).orElseThrow().titheRatePermille());
         assertTrue(e.stream().anyMatch(x -> x instanceof RealmEvent.SworeFealty f && f.vassal().equals(own.id())
                 && f.liege().equals(to.id())), "the oath is taken");
         assertEquals(Optional.of(to.id()), r.ix().barony(wild.get()).orElseThrow().liege());
@@ -383,6 +409,12 @@ class RealmPlayersTest {
         Index ix = r.ix();
         int maxAge = r.c().tuning().marryMaxAge();
         int now = r.s().turn();
+        var offers = Forecast.matches(ix, h, Integer.MAX_VALUE);
+        assertFalse(offers.isEmpty());
+        assertEquals(offers.size(), offers.stream().map(m -> m.with().id()).distinct().count());
+        assertTrue(offers.stream().allMatch(m -> m.heir().id().equals(groom) && ix.adult(m.with())
+                && !ix.closeKin(m.heir(), m.with()) && ix.heldBy(m.with().id()).isEmpty()
+                && !ix.house(m.with().house()).player() && m.with().age(now) <= maxAge));
         List<Person> brides = r.s().people().stream().filter(p -> p.alive() && ix.adult(p)
                 && p.sex() == Person.Sex.FEMALE && p.age(now) <= maxAge && !ix.house(p.house()).player()
                 && ix.house(p.house()).living() && ix.heldBy(p.id()).isEmpty()

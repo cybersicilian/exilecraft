@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_command.client;
 
+import com.cybersicilian.exile.rules.command.StreetPlan;
 import com.cybersicilian.exile_command.net.BuildNetwork;
 import com.cybersicilian.exile_command.net.StampNetwork;
 import java.util.ArrayList;
@@ -23,7 +24,7 @@ import org.lwjgl.glfw.GLFW;
  * The template tray (docs/plans/command-post-rts.md phase 7, #1925; N): the buildings the town may stamp, each its icon
  * on parchment, reddened with a count when the stores lack items for it. Pick one and its footprint follows the cursor
  * on the ground, its door side in gold; R turns it a quarter, a click stamps it for the town's builders to raise from
- * the stores (the template stays picked, so a row of houses is a click each), and right-click or Esc puts it down.
+ * the stores (a drag lays a row and the template stays picked), and right-click or Esc puts it down.
  * Words wait on hover.
  *
  * <p>The tray's last cell is the outline (docs/commissions.md): click two corners on the ground and the town decides
@@ -43,7 +44,45 @@ public final class StampTray {
     /** The template picked, by blueprint id; null while none is. */
     @Nullable private String picked;
     /** Quarter turns clockwise from the template's own facing (door north). */
-    private int turns;
+    private int turns, first;
+    private int age;
+    private String requestedRoom = "";
+    private boolean fromTown;
+    @Nullable private StampNetwork.Book previous;
+
+    /** Wait for this town's current plans before choosing. No order goes out until a new ground click. */
+    void forRoom(String room) {
+        screen.tool(GLFW.GLFW_KEY_N);
+        requestedRoom = room;
+        previous = book;
+        fromTown = true;
+    }
+
+    void tick() {
+        if (!open) return;
+        if (++age % 160 == 0) send("", BlockPos.ZERO);
+        if (requestedRoom.isEmpty() || previous == book) return;
+        int at = book.forRoom(requestedRoom);
+        if (at < 0) {
+            screen.toast(text("no_room", SupplyTable.label(requestedRoom)));
+            screen.townPage.afterPlan(false);
+            return;
+        }
+        requestedRoom = "";
+        previous = null;
+        picked = book.rows().get(at).id();
+        first = at / capacity() * capacity();
+        screen.toast(text("room_plan", name(picked)));
+    }
+
+    private boolean canInspect() { return open && picked == null && !outlining && !capturing; }
+
+    boolean inspecting(double x, double y) {
+        return canInspect() && PlannedLots.hit(book, screen, x, y) != null;
+    }
+    private static final int PREVIOUS = -2, NEXT = -3;
+    @Nullable private BlockPos start;
+    @Nullable private static Component receipt;
     /** Capturing (C, #3188): the box's first corner once clicked, null before; {@link #capturing} while the mode is on. */
     @Nullable private BlockPos corner;
     private boolean capturing;
@@ -58,15 +97,32 @@ public final class StampTray {
 
     /** The server's book, kept while a view is open. */
     public static void received(StampNetwork.Book msg) {
-        if (TacticalView.active) book = msg;
+        if (!TacticalView.active) return;
+        book = msg;
+        if (!msg.feedback().isEmpty()) receipt = text(msg.feedback(), msg.sites());
     }
 
     /** The view closed: forget the town's templates. */
     static void end() {
         book = StampNetwork.Book.NONE;
+        receipt = null;
+    }
+
+    private static Component text(String key, Object... args) {
+        return Component.translatable("city.exile_command." + key, args);
+    }
+
+    void openTray() {
+        open = true;
+        age = 0;
+        send("", BlockPos.ZERO);
     }
 
     void drop() {
+        requestedRoom = "";
+        previous = null;
+        fromTown = false;
+        start = null;
         picked = null;
         capturing = false;
         outlining = false;
@@ -84,23 +140,32 @@ public final class StampTray {
         return Math.abs(far.getX() - corner.getX()) >= MOST || Math.abs(far.getZ() - corner.getZ()) >= MOST;
     }
 
+    private void putDown() {
+        boolean back = fromTown;
+        drop();
+        if (back) {
+            open = false;
+            screen.townPage.afterPlan(true);
+        }
+    }
+
     boolean key(int key) {
+        if (fromTown && key == GLFW.GLFW_KEY_ESCAPE) {
+            putDown();
+            return true;
+        }
         if (key == GLFW.GLFW_KEY_N) {
-            open = !open;
-            if (open) {
-                screen.plans.open = false;
-                screen.plans.drop();
-                send("", BlockPos.ZERO);
-            } else {
-                drop();
-            }
+            screen.tool(key);
             return true;
         }
         if (key == GLFW.GLFW_KEY_C && open) {
-            capturing = !capturing;
-            outlining = false;
-            corner = null;
-            picked = null;
+            boolean enable = !capturing;
+            drop();
+            capturing = enable;
+            return true;
+        }
+        if (open && (key == GLFW.GLFW_KEY_PAGE_UP || key == GLFW.GLFW_KEY_PAGE_DOWN)) {
+            page(key == GLFW.GLFW_KEY_PAGE_UP ? -1 : 1);
             return true;
         }
         if (key == GLFW.GLFW_KEY_ESCAPE && (picked != null || capturing || outlining)) {
@@ -121,6 +186,14 @@ public final class StampTray {
     /** A press on the tray picks a template; with one picked, a left click on the ground stamps it. */
     boolean click(double x, double y, int button) {
         int cell = open ? cellAt(x, y) : NONE;
+        if (button == 0 && !requestedRoom.isEmpty()) {
+            if (cell == NONE) return true;
+            drop();
+        }
+        if (cell == PREVIOUS || cell == NEXT) {
+            if (button == 0) page(cell == NEXT ? 1 : -1);
+            return true;
+        }
         if (cell != NONE) {
             if (button == 0 && cell == book.rows().size()) {
                 boolean on = !outlining;
@@ -130,8 +203,8 @@ public final class StampTray {
                 screen.plans.drop();
                 screen.districts.drop();
             } else if (button == 0 && cell < book.rows().size()) {
-                outlining = false;
-                corner = null;
+                capturing = outlining = false;
+                corner = start = null;
                 String id = book.rows().get(cell).id();
                 picked = id.equals(picked) ? null : id;
                 screen.input.armed = null;
@@ -139,6 +212,14 @@ public final class StampTray {
                 screen.districts.drop();
             }
             return true;
+        }
+        if (button == 0 && canInspect()) {
+            var pin = PlannedLots.hit(book, screen, x, y);
+            if (pin != null) {
+                screen.townPage.showWorks();
+                WorksTab.inspect(book.townId(), pin.site());
+                return true;
+            }
         }
         if (capturing && button == 0) {
             BlockPos at = screen.input.groundAt(x, y);
@@ -165,21 +246,35 @@ public final class StampTray {
             return true;
         }
         if (picked == null || button != 0) return false;
-        BlockPos at = screen.input.groundAt(x, y);
-        if (at != null) {
-            send(picked, at);
-            screen.mark(Vec3.atBottomCenterOf(at).add(0, 0.05, 0), PICKED);
-        }
+        start = screen.input.groundAt(x, y);
         return true;
     }
 
     /** A right click (not a camera turn) puts the template down; false when it isn't the tray's. */
     boolean released(double x, double y, int button) {
-        if (button == 1 && (picked != null || outlining) && !screen.input.turned()) {
-            drop();
+        if (button == 0 && start != null) {
+            BlockPos a = start;
+            start = null;
+            BlockPos b = screen.input.groundAt(x, y);
+            var row = pickedRow();
+            if (row == null || b == null || contains(x, y) || screen.layers.contains(x, y)) return true;
+            var street = line(row, a, b);
+            if (street.tooLong()) screen.toast(text("too_long", StreetPlan.LIMIT));
+            else if (Minecraft.getInstance().getConnection() != null) {
+                PacketDistributor.sendToServer(new StampNetwork.Order(row.id(), a, b, turns));
+            }
+            return true;
+        }
+        if (button == 1 && (fromTown || picked != null || capturing || outlining) && !screen.input.turned()) {
+            putDown();
             return true;
         }
         return false;
+    }
+
+    private StreetPlan line(StampNetwork.Row row, BlockPos a, BlockPos b) {
+        return StreetPlan.draw(row.width(), row.depth(), turns, new StreetPlan.Lot(a.getX(), a.getZ()),
+                new StreetPlan.Lot(b.getX(), b.getZ()));
     }
 
     boolean contains(double x, double y) {
@@ -195,12 +290,16 @@ public final class StampTray {
     // --- drawing ---
 
     void render(GuiGraphics g, Font font, int mouseX, int mouseY) {
+        if (receipt != null) {
+            screen.toast(receipt);
+            receipt = null;
+        }
+        if (open) PlannedLots.render(book, screen, g, font, mouseX, mouseY,
+                canInspect() && !contains(mouseX, mouseY) && !screen.layers.contains(mouseX, mouseY));
         StampNetwork.Row row = pickedRow();
         if (row == null && picked != null) picked = null; // the template left the book
         if (row != null) {
-            if (!contains(mouseX, mouseY)) ghost(g, row, mouseX, mouseY);
-            g.drawCenteredString(font, Component.translatable("screen.exile_command.stamp_hint", name(row.id())),
-                    screen.width / 2, screen.height / 2 + 12, PICKED);
+            if (!contains(mouseX, mouseY)) ghost(g, font, row, mouseX, mouseY);
         }
         if (outlining) {
             if (corner != null && !contains(mouseX, mouseY)) outline(g, font, mouseX, mouseY);
@@ -233,22 +332,41 @@ public final class StampTray {
     }
 
     /** The footprint the click would stamp, standing on the ground, its door side in gold. */
-    private void ghost(GuiGraphics g, StampNetwork.Row row, int mouseX, int mouseY) {
+    private void ghost(GuiGraphics g, Font font, StampNetwork.Row row, int mouseX, int mouseY) {
         Minecraft mc = Minecraft.getInstance();
-        BlockPos at = screen.input.groundAt(mouseX, mouseY);
-        if (mc.level == null || at == null) return;
-        boolean quarter = turns % 2 == 1;
-        int fx = quarter ? row.depth() : row.width(), fz = quarter ? row.width() : row.depth();
+        BlockPos end = screen.input.groundAt(mouseX, mouseY);
+        if (mc.level == null || end == null) return;
+        var street = line(row, start == null ? end : start, end);
+        for (var lot : street.lots()) {
+            BlockPos at = new BlockPos(lot.x(), end.getY(), lot.z());
+            boolean clear = !street.tooLong() && mc.level.hasChunkAt(at);
+            footprint(g, at, street.width(), street.depth(), clear ? GHOST : BAD);
+        }
+        int count = street.lots().size();
+        int missing = row.shortages().get(count - 1);
+        Component line = street.tooLong() ? text("too_long", StreetPlan.LIMIT)
+                : start == null ? text("brush", name(row.id()))
+                : text(missing > 0 ? "need" : "ready", name(row.id()), count, missing);
+        int w = Math.min(screen.width - 12, font.width(line) + 8);
+        int y = trayY() - 16;
+        g.fill((screen.width - w) / 2, y, (screen.width + w) / 2, y + 13, WOOD);
+        g.drawCenteredString(font, font.plainSubstrByWidth(line.getString(), w - 6), screen.width / 2, y + 2,
+                street.tooLong() ? BAD : PICKED);
+    }
+
+    private void footprint(GuiGraphics g, BlockPos at, int fx, int fz, int line) {
+        Minecraft mc = Minecraft.getInstance();
         int x0 = at.getX() - fx / 2, z0 = at.getZ() - fz / 2;
-        double y = mc.level.getHeight(Heightmap.Types.MOTION_BLOCKING, at.getX(), at.getZ()) + 0.05;
+        double y = (mc.level.hasChunkAt(at) ? mc.level.getHeight(Heightmap.Types.MOTION_BLOCKING,
+                at.getX(), at.getZ()) : at.getY()) + 0.05;
         Vec3[] c = {new Vec3(x0, y, z0), new Vec3(x0 + fx, y, z0), new Vec3(x0 + fx, y, z0 + fz), new Vec3(x0, y, z0 + fz)};
         int w = screen.width, h = screen.height;
         for (int i = 0; i < 4; i++) {
             // Sides north, east, south, west in order; the door side is the one the turns carry north to.
-            int color = i == turns ? DOOR : GHOST;
+            int color = i == turns && line != BAD ? DOOR : line;
             Draw.path(g, w, h, c[i], c[(i + 1) % 4], color);
-            Draw.path(g, w, h, c[i].add(0, 2, 0), c[(i + 1) % 4].add(0, 2, 0), GHOST);
-            Draw.path(g, w, h, c[i], c[i].add(0, 2, 0), GHOST);
+            Draw.path(g, w, h, c[i].add(0, 2, 0), c[(i + 1) % 4].add(0, 2, 0), line);
+            Draw.path(g, w, h, c[i], c[i].add(0, 2, 0), line);
         }
     }
 
@@ -261,26 +379,52 @@ public final class StampTray {
         return screen.height - (CELL + PAD * 2) * 2 - 10;
     }
 
+    private int capacity() {
+        return Math.max(1, (screen.width - 2 * PAD - 12) / CELL - 3);
+    }
+
+    private int slots() { return Math.min(capacity(), book.rows().size()); }
+    private boolean paged() { return book.rows().size() > capacity(); }
+    private int shown() {
+        first = Math.clamp(first, 0, Math.max(0, book.rows().size() - slots()));
+        return slots() + (paged() ? 3 : 1);
+    }
+    private void page(int dir) {
+        first = Math.clamp(first + dir * capacity(), 0, Math.max(0, book.rows().size() - slots()));
+    }
+    boolean scroll(double x, double y, double dy) {
+        if (!open || !paged() || !contains(x, y) || dy == 0) return false;
+        page(dy > 0 ? -1 : 1);
+        return true;
+    }
+
     private int cellAt(double x, double y) {
-        int cells = book.rows().size() + 1;
+        int cells = shown();
         int x0 = trayX(cells) + PAD, y0 = trayY() + PAD;
         if (y < y0 || y >= y0 + CELL || x < x0 || x >= x0 + cells * CELL) return NONE;
-        return (int) ((x - x0) / CELL);
+        int i = (int) ((x - x0) / CELL);
+        if (i == cells - 1) return book.rows().size();
+        if (paged() && (i == 0 || i == cells - 2)) return i == 0 ? PREVIOUS : NEXT;
+        return first + i - (paged() ? 1 : 0);
     }
 
     private void tray(GuiGraphics g, Font font, int mouseX, int mouseY) {
         List<StampNetwork.Row> rows = book.rows();
-        int cells = rows.size() + 1, x0 = trayX(cells), y0 = trayY();
+        int cells = shown(), x0 = trayX(cells), y0 = trayY();
         g.fill(x0, y0, x0 + cells * CELL + PAD * 2, y0 + CELL + PAD * 2, WOOD);
-        for (int i = 0; i < rows.size(); i++) {
-            StampNetwork.Row r = rows.get(i);
-            int cx = x0 + PAD + i * CELL, cy = y0 + PAD;
+        if (paged()) {
+            g.drawCenteredString(font, "‹", x0 + PAD + 10, y0 + PAD + 6, first > 0 ? PICKED : DIM);
+            g.drawCenteredString(font, "›", x0 + PAD + (cells - 2) * CELL + 10, y0 + PAD + 6, PICKED);
+        }
+        for (int i = 0; i < slots(); i++) {
+            StampNetwork.Row r = rows.get(first + i);
+            int cx = x0 + PAD + (i + (paged() ? 1 : 0)) * CELL, cy = y0 + PAD;
             g.fill(cx + 1, cy + 1, cx + CELL - 1, cy + CELL - 1, r.id().equals(picked) ? PICKED : r.lacking() > 0 ? SHORT : PARCHMENT);
             ItemStack stack = icon(r);
             g.renderItem(stack, cx + 2, cy + 2);
             if (r.lacking() > 0) g.renderItemDecorations(font, stack, cx + 2, cy + 2, "-" + r.lacking());
         }
-        int ox = x0 + PAD + rows.size() * CELL, oy = y0 + PAD;
+        int ox = x0 + PAD + (cells - 1) * CELL, oy = y0 + PAD;
         g.fill(ox + 1, oy + 1, ox + CELL - 1, oy + CELL - 1, outlining ? PICKED : PARCHMENT);
         g.renderItem(new ItemStack(Items.MAP), ox + 2, oy + 2);
         if (capturing) {
@@ -295,10 +439,18 @@ public final class StampTray {
             g.renderComponentTooltip(font, List.of(Component.translatable("screen.exile_command.outline"),
                     Component.translatable("screen.exile_command.outline_tip", LEAST, LEAST)), mouseX, mouseY);
         }
-        if (hovered != NONE && hovered < rows.size()) {
+        if (hovered == PREVIOUS || hovered == NEXT)
+            g.renderTooltip(font, text("more", first + 1, first + slots(), rows.size()), mouseX, mouseY);
+        if (hovered >= 0 && hovered < rows.size()) {
             StampNetwork.Row r = rows.get(hovered);
             List<Component> tip = new ArrayList<>();
             tip.add(name(r.id()));
+            ResourceLocation id = ResourceLocation.tryParse(r.id());
+            if (id != null) {
+                String key = "blueprint." + id.getNamespace() + "." + id.getPath().replace('/', '.') + ".purpose";
+                if (net.minecraft.client.resources.language.I18n.exists(key)) tip.add(Component.translatable(key));
+            }
+            tip.add(text("stamp_help"));
             tip.add(Component.translatable("screen.exile_command.stamp_size", r.width(), r.depth()));
             tip.add(r.lacking() > 0 ? Component.translatable("screen.exile_command.stamp_lacking", r.lacking())
                     : Component.translatable("screen.exile_command.stamp_paid"));
@@ -313,8 +465,9 @@ public final class StampTray {
     }
 
     /** A template's name: {@code blueprint.<ns>.<path with dots>}. */
-    private static Component name(String id) {
+    static Component name(String id) {
         ResourceLocation rl = ResourceLocation.tryParse(id);
-        return rl == null ? Component.literal(id) : Component.translatable("blueprint." + rl.getNamespace() + "." + rl.getPath().replace('/', '.'));
+        return rl == null ? Component.literal(id) : Component.translatableWithFallback("blueprint." + rl.getNamespace()
+                + "." + rl.getPath().replace('/', '.'), rl.getPath().substring(rl.getPath().lastIndexOf('/') + 1).replace('_', ' '));
     }
 }

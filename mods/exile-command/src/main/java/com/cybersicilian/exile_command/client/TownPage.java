@@ -32,7 +32,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import org.lwjgl.glfw.GLFW;
 
 /**
- * The Command Post's town page (docs/plans/command-post-rts.md phase 6, #753; B, or the strategy bar's book):
+ * The Command Post's town page (docs/plans/command-post-rts.md phase 6, #753; O, or the strategy bar's book):
  * <ul>
  *   <li>Header strip: treasury, people &amp; free beds, mood, safety, tier and next-tier requirements (hover).</li>
  *   <li>Goods tab: production chain readout (made/day, used/day, stock, makers, open trade).</li>
@@ -65,6 +65,15 @@ final class TownPage {
     boolean open;
     private Tab tab = Tab.GOODS;
     private int scroll;
+    private int goodsScroll;
+    private String selected = "";
+    private boolean keyboard;
+    private boolean findingJob;
+    private boolean fromGoods, fromWorks;
+    private int worksScroll;
+    private int rosterAge;
+    private final TableSearch<TownView.Good> find = new TableSearch<>(TownView.Good::id, this::filter);
+    private List<TownView.Good> lastGoods;
     private final JobsTab jobs;
     private final WorksTab works = new WorksTab();
 
@@ -73,18 +82,87 @@ final class TownPage {
         this.jobs = new JobsTab(screen);
     }
 
+    TableSearch<?> search() { return open && tab == Tab.GOODS ? find : null; }
+
+    private List<TownView.Good> goods() { return find.rows(TownLayer.view().goods()); }
+
+    private void filter() {
+        scroll = 0;
+        selected = goods().isEmpty() ? "" : goods().getFirst().id();
+        keyboard = true;
+    }
+
     void toggle() {
         open = !open;
-        if (open) scroll = 0;
+        if (open) {
+            screen.closeTools();
+            screen.trade.close();
+        }
         if (open && tab == Tab.JOBS) JobsTab.ask();
         if (open && tab == Tab.WORKS) WorksTab.ask();
     }
 
     /** Opens the page on the works and their bills (an outline's building just went on the ground). */
     void showWorks() {
+        screen.closeTools();
+        fromWorks = false;
+        screen.trade.close();
         open = true;
+        fromGoods = false;
         tab = Tab.WORKS;
         scroll = 0;
+    }
+
+    boolean watchingWorks() { return open && tab == Tab.WORKS; }
+
+    void tick() {
+        if (watchingWorks()) works.tick();
+        if (open && tab == Tab.JOBS && ++rosterAge % 160 == 0) JobsTab.ask();
+    }
+
+    void toggleWorks() {
+        if (watchingWorks()) open = false;
+        else {
+            showWorks();
+            WorksTab.ask();
+        }
+    }
+
+    void build() { screen.tool(GLFW.GLFW_KEY_N); }
+
+    void builders() {
+        worksScroll = scroll;
+        fromWorks = true;
+        tab = Tab.JOBS;
+        scroll = 0;
+        jobs.focus("builder");
+        findingJob = true;
+    }
+
+    void lookAt(Vec3 point) {
+        open = false;
+        TacticalView.lookAt(point);
+        screen.mark(point, GOLD);
+    }
+
+    private void select(Tab next) {
+        if (tab == Tab.GOODS) goodsScroll = scroll;
+        tab = next;
+        scroll = tab == Tab.GOODS ? goodsScroll : 0;
+        fromWorks = fromGoods = false;
+        keyboard = findingJob = false;
+        jobs.clearFocus();
+        if (tab == Tab.JOBS) JobsTab.ask();
+        if (tab == Tab.WORKS) WorksTab.ask();
+    }
+
+    void afterPlan(boolean available) {
+        if (tab == Tab.JOBS) {
+            screen.closeTools();
+            open = findingJob = true;
+            JobsTab.ask();
+        } else if (available) restoreGoods();
+        else showRooms();
     }
 
     boolean key(int key) {
@@ -92,8 +170,46 @@ final class TownPage {
             toggle();
             return true;
         }
-        if (key == GLFW.GLFW_KEY_ESCAPE && open) {
-            open = false;
+        if (!open) return false;
+        if (key == GLFW.GLFW_KEY_ESCAPE) {
+            if (fromWorks) {
+                showWorks();
+                scroll = worksScroll;
+                WorksTab.ask();
+            } else if (fromGoods) restoreGoods();
+            else open = false;
+            return true;
+        }
+        if (key == GLFW.GLFW_KEY_LEFT || key == GLFW.GLFW_KEY_RIGHT) {
+            int step = key == GLFW.GLFW_KEY_LEFT ? -1 : 1;
+            select(Tab.values()[Math.floorMod(tab.ordinal() + step, Tab.values().length)]);
+            return true;
+        }
+        if (tab == Tab.JOBS && jobs.key(key, scroll, bodyRows())) {
+            if (open) scroll = window().reveal(scroll, jobs.focusIndex());
+            return true;
+        }
+        if (tab == Tab.WORKS) return works.key(this, key, scroll, bodyRows());
+        if (tab != Tab.GOODS) return false;
+        var goods = goods();
+        if (goods.isEmpty()) return false;
+        int at = selectedIndex(goods);
+        int dir = switch (key) {
+            case GLFW.GLFW_KEY_DOWN -> 1;
+            case GLFW.GLFW_KEY_UP -> -1;
+            case GLFW.GLFW_KEY_PAGE_DOWN -> window().rows();
+            case GLFW.GLFW_KEY_PAGE_UP -> -window().rows();
+            default -> 0;
+        };
+        if (dir != 0) {
+            at = at < 0 ? window().clamp(scroll) : Mth.clamp(at + dir, 0, goods.size() - 1);
+            keyboard = true;
+            selected = goods.get(at).id();
+            scroll = window().reveal(scroll, at);
+            return true;
+        }
+        if (at >= 0 && (key == GLFW.GLFW_KEY_ENTER || key == GLFW.GLFW_KEY_KP_ENTER)) {
+            act(goods.get(at), true);
             return true;
         }
         return false;
@@ -103,14 +219,67 @@ final class TownPage {
         return (screen.width - WIDTH) / 2;
     }
 
-    private int bodyRows() {
-        return Math.min(MAX_ROWS, Math.max(1, totalRows()));
+    private TableWindow window() {
+        int fixed = Y + PAD * 2 + HEAD_H + TAB_H + ROW + 4;
+        return TableWindow.aboveTools(totalRows(), screen.height, fixed, ROW, MAX_ROWS);
+    }
+
+    private int bodyRows() { return window().rows(); }
+
+    private int selectedIndex(List<TownView.Good> goods) {
+        for (int i = 0; i < goods.size(); i++) if (goods.get(i).id().equals(selected)) return i;
+        return -1;
+    }
+
+    void showRooms() {
+        screen.closeTools();
+        open = true;
+        tab = Tab.ROOMS;
+        scroll = 0;
+    }
+
+    void restoreGoods() {
+        open = true;
+        tab = Tab.GOODS;
+        scroll = window().reveal(goodsScroll, selectedIndex(goods()));
+        fromGoods = false;
+    }
+
+    private void act(TownView.Good row, boolean advice) {
+        selected = row.id();
+        goodsScroll = scroll;
+        fromGoods = true;
+        if (advice) {
+            switch (row.cause()) {
+                case STAFF, CLOSED, BUSY -> {
+                    tab = Tab.JOBS;
+                    scroll = 0;
+                    jobs.focus(row.subject());
+                    findingJob = true;
+                    return;
+                }
+                case ROOM -> {
+                    screen.stamps.forRoom(row.subject());
+                    return;
+                }
+                case PHYSICAL -> {
+                    tab = Tab.STATIONS;
+                    scroll = 0;
+                    screen.toast(SupplyTable.action(row));
+                    return;
+                }
+                default -> { }
+            }
+        }
+        open = false;
+        screen.trade.show(advice && row.cause() == com.cybersicilian.exile.rules.work.SupplyCause.INPUT
+                ? row.subject() : row.id());
     }
 
     private int totalRows() {
         TownView v = TownLayer.view();
         return switch (tab) {
-            case GOODS -> v.goods().size();
+            case GOODS -> goods().size();
             case ROOMS -> roomSummary(v.rooms()).size() + storeSummary().size();
             case STATIONS -> v.stations().size();
             case JOBS -> jobs.rows();
@@ -128,30 +297,44 @@ final class TownPage {
 
     boolean scroll(double x, double y, double delta) {
         if (!contains(x, y)) return false;
-        int max = Math.max(0, totalRows() - MAX_ROWS);
-        scroll = Mth.clamp(scroll + (delta < 0 ? 1 : -1), 0, max);
+        if (delta != 0) scroll = window().clamp(scroll + (delta < 0 ? 1 : -1));
+        if (tab == Tab.GOODS) { selected = ""; keyboard = false; }
+        if (tab == Tab.JOBS) { jobs.clearFocus(); findingJob = false; }
         return true;
     }
 
     boolean click(double x, double y, int button) {
         if (!contains(x, y)) return false;
-        if (button != 0 && tab != Tab.JOBS) return true;
+        if (button != 0 && tab != Tab.JOBS && tab != Tab.GOODS) return true;
         int x0 = x0(), tabY = Y + PAD + HEAD_H;
         if (y >= tabY && y < tabY + TAB_H) {
             int tabW = (WIDTH - PAD * 2) / Tab.values().length;
             int idx = (int) ((x - (x0 + PAD)) / tabW);
             if (button == 0 && idx >= 0 && idx < Tab.values().length) {
-                tab = Tab.values()[idx];
-                scroll = 0;
-                if (tab == Tab.JOBS) JobsTab.ask();
-                if (tab == Tab.WORKS) WorksTab.ask();
+                select(Tab.values()[idx]);
             }
             return true;
         }
         int rowsTop = tabY + TAB_H + ROW + 2;
-        if (y < rowsTop) return true;
-        int idx = scroll + (int) ((y - rowsTop) / ROW);
-        if (tab == Tab.WORKS) return true;
+        if (y < rowsTop) {
+            if (tab == Tab.GOODS && y >= rowsTop - ROW && x < x0 + PAD + SupplyTable.FIND) {
+                if (button == 0) find.start();
+                else if (button == 1) find.clear();
+            }
+            if (tab == Tab.WORKS && y >= rowsTop - ROW) works.header(this, (int) x - x0 - PAD);
+            return true;
+        }
+        int idx = window().hit(scroll, y, rowsTop, ROW);
+        if (idx < 0) return true;
+        if (tab == Tab.GOODS) {
+            keyboard = false;
+            if (button == 0) act(goods().get(idx), x >= x0 + PAD + SupplyTable.NEXT);
+            return true;
+        }
+        if (tab == Tab.WORKS) {
+            works.click(this, idx, (int) (x - x0 - PAD));
+            return true;
+        }
         if (tab == Tab.JOBS) {
             jobs.click(idx, (int) (x - (x0 + PAD)), button);
             return true;
@@ -222,6 +405,17 @@ final class TownPage {
         if (!open) return;
         TownView v = TownLayer.view();
         TownView.Figures f = v.figures();
+        if (tab == Tab.JOBS && jobs.refreshed()) findingJob = true;
+        if (tab == Tab.JOBS && findingJob && jobs.focusIndex() >= 0) {
+            scroll = window().reveal(scroll, jobs.focusIndex());
+            findingJob = false;
+        }
+        if (tab == Tab.WORKS) scroll = works.reveal(scroll, window());
+        if (tab == Tab.GOODS && lastGoods != goods()) {
+            lastGoods = goods();
+            scroll = window().reveal(scroll, selectedIndex(lastGoods));
+        }
+        scroll = window().clamp(scroll);
         int x = x0(), y = Y, h = height();
         g.fill(x, y, x + WIDTH, y + h, BG);
         g.renderOutline(x, y, WIDTH, h, 0x60FFD27F);
@@ -232,11 +426,12 @@ final class TownPage {
         renderTabs(g, font, cx, tabY, mouseX, mouseY);
         int bodyY = tabY + TAB_H + 2;
         switch (tab) {
-            case GOODS -> renderGoods(g, font, v.goods(), cx, bodyY, mouseX, mouseY);
+            case GOODS -> SupplyTable.render(g, font, find, goods(), cx, bodyY, WIDTH - PAD * 2, ROW, scroll,
+                    bodyRows(), selected, keyboard, mouseX, mouseY);
             case ROOMS -> renderRoomsAndStores(g, font, v.rooms(), cx, bodyY, mouseX, mouseY);
             case STATIONS -> renderStations(g, font, v.stations(), cx, bodyY, mouseX, mouseY);
-            case JOBS -> jobs.render(g, font, cx, bodyY, WIDTH - PAD * 2, ROW, scroll, MAX_ROWS, mouseX, mouseY);
-            case WORKS -> works.render(g, font, cx, bodyY, WIDTH - PAD * 2, ROW, scroll, MAX_ROWS, mouseX, mouseY);
+            case JOBS -> jobs.render(g, font, cx, bodyY, WIDTH - PAD * 2, ROW, scroll, bodyRows(), mouseX, mouseY);
+            case WORKS -> works.render(g, font, cx, bodyY, WIDTH - PAD * 2, ROW, scroll, bodyRows(), mouseX, mouseY);
         }
     }
 
@@ -303,37 +498,6 @@ final class TownPage {
         }
     }
 
-    private void renderGoods(GuiGraphics g, Font font, List<TownView.Good> goods, int cx, int y, int mouseX, int mouseY) {
-        int w = WIDTH - PAD * 2;
-        g.fill(cx, y, cx + w, y + ROW - 1, HEAD);
-        g.drawString(font, Component.translatable("town_page.exile_command.col.good"), cx + 3, y + 4, GOLD);
-        g.drawString(font, Component.translatable("town_page.exile_command.col.made"), cx + 92, y + 4, GOLD);
-        g.drawString(font, Component.translatable("town_page.exile_command.col.used"), cx + 130, y + 4, GOLD);
-        g.drawString(font, Component.translatable("town_page.exile_command.col.stock"), cx + 168, y + 4, GOLD);
-        g.drawString(font, Component.translatable("town_page.exile_command.col.makers"), cx + 206, y + 4, GOLD);
-        g.drawString(font, Component.translatable("town_page.exile_command.col.open"), cx + 236, y + 4, GOLD);
-
-        if (goods.isEmpty()) {
-            g.drawString(font, Component.translatable("trade.exile_command.no_goods"), cx + 4, y + ROW + 4, DIM);
-            return;
-        }
-        int end = Math.min(goods.size(), scroll + MAX_ROWS);
-        for (int i = scroll; i < end; i++) {
-            TownView.Good row = goods.get(i);
-            int ry = y + ROW * (i - scroll + 1);
-            g.fill(cx, ry + ROW - 1, cx + w, ry + ROW, LINE);
-            int netColor = row.netTenths() < 0 ? BAD : row.netTenths() > 0 ? GOOD : TEXT;
-            g.drawString(font, trim(font, titleCase(row.id()), 86), cx + 3, ry + 4, TEXT);
-            g.drawString(font, tenths(row.madeTenths()), cx + 92, ry + 4, row.madeTenths() > 0 ? GOOD : DIM);
-            g.drawString(font, tenths(row.usedTenths()), cx + 130, ry + 4, row.usedTenths() > 0 ? netColor : DIM);
-            g.drawString(font, Integer.toString(row.stock()), cx + 168, ry + 4, TEXT);
-            g.drawString(font, Integer.toString(row.makers()), cx + 206, ry + 4, row.makers() > 0 ? TEXT : DIM);
-            if (!row.openTrade().isEmpty()) {
-                g.drawString(font, trim(font, titleCase(row.openTrade()), 60), cx + 236, ry + 4, WARN);
-            }
-        }
-    }
-
     private void renderRoomsAndStores(GuiGraphics g, Font font, List<TownView.Room> rooms, int cx, int y, int mouseX, int mouseY) {
         int w = WIDTH - PAD * 2;
         g.fill(cx, y, cx + w, y + ROW - 1, HEAD);
@@ -348,7 +512,7 @@ final class TownPage {
             g.drawString(font, Component.translatable("town_page.exile_command.no_rooms"), cx + 4, y + ROW + 4, DIM);
             return;
         }
-        int end = Math.min(total, scroll + MAX_ROWS);
+        int end = Math.min(total, scroll + bodyRows());
         for (int i = scroll; i < end; i++) {
             int ry = y + ROW * (i - scroll + 1);
             boolean hov = mouseX >= cx && mouseX < cx + w && mouseY >= ry && mouseY < ry + ROW;
@@ -384,7 +548,7 @@ final class TownPage {
         Minecraft mc = Minecraft.getInstance();
         PathfinderMob candidate = pickWorker();
         int btnX = cx + w - 22;
-        int end = Math.min(stations.size(), scroll + MAX_ROWS);
+        int end = Math.min(stations.size(), scroll + bodyRows());
         for (int i = scroll; i < end; i++) {
             TownView.Station st = stations.get(i);
             int ry = y + ROW * (i - scroll + 1);
@@ -462,10 +626,6 @@ final class TownPage {
         return BuiltInRegistries.ITEM.containsKey(id)
                 ? BuiltInRegistries.ITEM.get(id).getDescription().getString()
                 : titleCase(id.getPath());
-    }
-
-    private static String tenths(int v) {
-        return v % 10 == 0 ? Integer.toString(v / 10) : String.format(Locale.ROOT, "%.1f", v / 10.0);
     }
 
     private static String formatCoins(long copper) {

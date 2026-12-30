@@ -19,6 +19,7 @@ import com.cybersicilian.exile.rules.realm.model.Pact;
 import com.cybersicilian.exile.rules.realm.model.War;
 import com.cybersicilian.exile.rules.realm.trade.TradeLaw;
 import com.cybersicilian.exile.rules.realm.world.Gift;
+import com.cybersicilian.exile.rules.realm.step.CouncilOptions;
 import com.cybersicilian.exile.rules.realm.world.PlayerOrder;
 import com.cybersicilian.exile.rules.realm.world.TieView;
 import com.cybersicilian.exile.rules.realm.world.WorldView;
@@ -104,6 +105,7 @@ class RealmDiplomacyTest {
         assertTrue(made(WorldTurn.run(h.state(), h.world(), h.config).events(), Pact.Kind.TRADE).isEmpty(),
                 "nobody binds a player house without its asking");
         Holding theirs = h.index().realm(hs[1]).orElseThrow();
+        assertTrue(new CouncilOptions(h.index(), player, Optional.empty(), Optional.empty()).canTreat(hs[1]));
         WorldView w = h.world();
         w = new WorldView(w.lands(), w.towns(), w.ties(), w.fought(), w.shocks(),
                 List.of(new PlayerOrder(player, PlayerOrder.Kind.TREAT, theirs.id().v())));
@@ -372,5 +374,29 @@ class RealmDiplomacyTest {
             Hand h = pair(hs, Diplomacy.GIFT_BELOW + 5, 9, 5, true);
             assertTrue(made(WorldTurn.run(h.state(), h.world(), config(seed)).events(), Pact.Kind.GOODWILL).isEmpty());
         }
+    }
+
+    @Test
+    void councilRespectsStandingAndAnExistingTreaty() {
+        HouseId[] hs = new HouseId[2];
+        Hand h = pair(hs, Diplomacy.TRADE_ASKED_AT - 1, 5, 5, true);
+        assertFalse(new CouncilOptions(h.index(), hs[0], Optional.empty(), Optional.empty()).canTreat(hs[1]));
+        h = pair(hs, Diplomacy.TRADE_ASKED_AT, 5, 5, true);
+        assertTrue(new CouncilOptions(h.index(), hs[0], Optional.empty(), Optional.empty()).canTreat(hs[1]));
+        h.pacts.add(new Pact(hs[0], hs[1], Pact.Kind.TRADE, Hand.TURN + 3, false));
+        assertFalse(new CouncilOptions(h.index(), hs[0], Optional.empty(), Optional.empty()).canTreat(hs[1]));
+    }
+
+    @Test
+    void oneEffectiveOrderPerDecision() {
+        for (PlayerOrder.Kind a : PlayerOrder.Kind.values()) {
+            assertTrue(CouncilOptions.conflicts(a, a));
+            for (PlayerOrder.Kind b : PlayerOrder.Kind.values())
+                assertEquals(CouncilOptions.conflicts(a, b), CouncilOptions.conflicts(b, a));
+        }
+        assertTrue(CouncilOptions.conflicts(PlayerOrder.Kind.DECLARE, PlayerOrder.Kind.HOLD_PEACE));
+        assertTrue(CouncilOptions.conflicts(PlayerOrder.Kind.GRANT, PlayerOrder.Kind.REFUSE));
+        assertTrue(CouncilOptions.conflicts(PlayerOrder.Kind.MARRY, PlayerOrder.Kind.ACCEPT));
+        assertFalse(CouncilOptions.conflicts(PlayerOrder.Kind.TREAT, PlayerOrder.Kind.FABRICATE));
     }
 }

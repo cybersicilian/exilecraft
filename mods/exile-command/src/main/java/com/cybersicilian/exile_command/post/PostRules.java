@@ -2,6 +2,10 @@ package com.cybersicilian.exile_command.post;
 
 import com.cybersicilian.exile_command.CommandConfig;
 import com.cybersicilian.exile_command.compat.CommonsPosts;
+import com.cybersicilian.exile_command.compat.CommonsBuilding;
+import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
+import net.minecraft.server.level.ServerPlayer;
 import com.cybersicilian.exile_command.logic.Elevation;
 import com.cybersicilian.exile_command.logic.Territory;
 import com.cybersicilian.exile_command.order.Lookout;
@@ -31,6 +35,14 @@ public final class PostRules {
     /** Whether Exile Commons, which keeps towns and their districts, is loaded. */
     public static boolean commons() {
         return ModList.get().isLoaded("exile_commons");
+    }
+
+    /** Houses decide lasting changes to their own town. A standalone Command installation has no charters. */
+    public static boolean civic(ServerPlayer player, Sessions.Session session) {
+        if (session == null) return false;
+        if (!commons() || CommonsBuilding.maySetPolicy(player, session, null)) return true;
+        Cue.no(player, session.post(), Why.OWNED);
+        return false;
     }
 
     /** The ground this post may act on: its town's, with Exile Commons, else everywhere in range. */

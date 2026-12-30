@@ -314,12 +314,12 @@ public final class CommandNetwork {
     }
 
     public static void register(RegisterPayloadHandlersEvent event) {
-        DistrictNetwork.register(event.registrar("9"));   // the district tray (#2442)
-        TradeNetwork.register(event.registrar("9"));      // trade orders from the post (#1926)
-        JobNetwork.register(event.registrar("9"));        // the town page's Jobs tab (docs/townsfolk-jobs.md)
-        StampNetwork.register(event.registrar("9"));      // buildings stamped from the post (#1925)
-        BuildNetwork.register(event.registrar("9"));      // buildings by outline, and the Works tab (docs/commissions.md)
-        event.registrar("9")
+        DistrictNetwork.register(event.registrar("10"));   // the district tray (#2442)
+        TradeNetwork.register(event.registrar("10"));      // trade orders from the post (#1926)
+        JobNetwork.register(event.registrar("10"));        // the town page's Jobs tab (docs/townsfolk-jobs.md)
+        StampNetwork.register(event.registrar("10"));      // buildings stamped from the post (#1925)
+        BuildNetwork.register(event.registrar("10"));      // buildings by outline, and the Works tab (docs/commissions.md)
+        event.registrar("10")
                 .playToClient(OpenView.TYPE, OpenView.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> ClientBridge.open(msg)))
                 .playToClient(CloseView.TYPE, CloseView.CODEC, (msg, ctx) -> ctx.enqueueWork(ClientBridge::close))
                 .playToClient(Units.TYPE, Units.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> ClientBridge.units(msg)))
@@ -445,7 +445,7 @@ public final class CommandNetwork {
     /** A wall planned (or cleared) from the view: refused with a knock-out at its far end, else the outlines at once. */
     private static void plan(ServerPlayer player, PlanWall msg) {
         Sessions.Session s = Sessions.get(player);
-        if (s == null) return;
+        if (!PostRules.civic(player, s)) return;
         if (Planning.wall(player, s, msg.from(), msg.to(), msg.height(), msg.turns(), msg.item(), msg.erase()) == 0) {
             Cue.no(player, msg.to(), Why.PLACE);
             return;
@@ -456,6 +456,7 @@ public final class CommandNetwork {
     private static void command(ServerPlayer player, Command msg) {
         Sessions.Session s = Sessions.get(player);
         if (s == null || msg.units().isEmpty()) return;
+        if (msg.kind() == OrderKind.WORK && !PostRules.civic(player, s)) return;
         int n = Orders.issue(player.serverLevel(), PostRules.lookout(player.serverLevel(), player, s.post(), s.range()), player,
                 msg.units(), msg.kind(), msg.target(), msg.targetEntity(), msg.queue(), msg.stance(), msg.facing(), msg.slots(), msg.faces());
         if (n == 0 && msg.kind().onGround()) Cue.no(player, msg.target(), Why.PLACE); // knocked out at the spot, under the camera

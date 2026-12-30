@@ -1,10 +1,12 @@
 {
   "style": "stamp",
   "district": "stockpile",
-  "icon": "minecraft:barrel",
+  "icon": "exile_core:oak_crate",
   "max_count": 0,
   "trades": [],
-  "tags": [],
+  "tags": [
+    "room:storehouse"
+  ],
   "variants": [
     {
       "variant": "a",

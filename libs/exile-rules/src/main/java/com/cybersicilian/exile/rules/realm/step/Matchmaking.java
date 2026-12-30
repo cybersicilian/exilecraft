@@ -38,7 +38,7 @@ final class Matchmaking {
 
     static void run(Ctx x) {
         Index ix = x.ix;
-        List<Person> free = ix.s.people().stream().filter(p -> single(ix, p, x)).toList();
+        List<Person> free = ix.s.people().stream().filter(p -> single(ix, p)).toList();
         List<Person> seekers = free.stream().filter(p -> heir(ix, p) || ix.seated(p.id()))
                 .sorted(Comparator.comparing((Person p) -> -rank(ix, p)).thenComparing(Person::id)).toList();
         Set<Integer> wed = new HashSet<>();
@@ -53,12 +53,9 @@ final class Matchmaking {
                     .isPresent();
             if (player && order.isEmpty() && !courted) continue;
             for (Person b : free) {
-                if (b.sex() == a.sex() || wed.contains(b.id().v()) || !mayWed(ix, a, b)) continue;
-                if (!ca.marries(ix.cultureOf(b.house())) || x.rel().atWar(a.house(), b.house())) continue;
-                if (x.player(b.house()) || player && heir(ix, b)) continue;
+                if (wed.contains(b.id().v()) || !suits(ix, ca, a, b)) continue;
                 if (order.isPresent() && order.get().target() != b.id().v()) continue;
-                int score = x.rel().tie(a.house(), b.house()) + (heir(ix, b) ? 15 : 0)
-                        + 10 / (1 + Math.abs(rank(ix, a) - rank(ix, b)));
+                int score = score(ix, a, b);
                 if (score > bestScore) {
                     best = b;
                     bestScore = score;
@@ -109,13 +106,24 @@ final class Matchmaking {
         return Optional.empty();
     }
 
+    static boolean suits(Index ix, Culture ca, Person a, Person b) {
+        return b.sex() != a.sex() && mayWed(ix, a, b) && ca.marries(ix.cultureOf(b.house()))
+                && !ix.rel().atWar(a.house(), b.house()) && !ix.house(b.house()).player()
+                && !(ix.house(a.house()).player() && heir(ix, b));
+    }
+
+    static int score(Index ix, Person a, Person b) {
+        return ix.rel().tie(a.house(), b.house()) + (heir(ix, b) ? 15 : 0)
+                + 10 / (1 + Math.abs(rank(ix, a) - rank(ix, b)));
+    }
+
     /** Not close kin, not of one house, and not of one given name (no Kestra weds a Kestra). */
     static boolean mayWed(Index ix, Person a, Person b) {
         return !a.given().equals(b.given()) && !ix.closeKin(a, b);
     }
 
-    private static boolean single(Index ix, Person p, Ctx x) {
-        if (!p.alive() || !ix.adult(p) || p.age(x.turn) > x.t.marryMaxAge()) return false;
+    static boolean single(Index ix, Person p) {
+        if (!p.alive() || !ix.adult(p) || p.age(ix.turn()) > ix.c.tuning().marryMaxAge()) return false;
         if (!ix.house(p.house()).living() || !ix.cultureOf(p.house()).landed()) return false;
         return p.spouse().map(ix::person).map(s -> !s.alive()).orElse(true);
     }

@@ -1,0 +1,73 @@
+{
+  "style": "stamp",
+  "district": "stockpile",
+  "icon": "exile_commons:trade_post",
+  "max_count": 0,
+  "trades": [],
+  "tags": [
+    "room:storehouse"
+  ],
+  "variants": [
+    {
+      "variant": "a",
+      "orientation": 0,
+      "stages": [
+        {
+          "stage": 0,
+          "act": 1,
+          "structure": "exile_command:blueprints/stamp/exchange",
+          "size": [
+            7,
+            8,
+            5
+          ],
+          "priority": 1,
+          "ground": -1,
+          "beds": 0,
+          "points": [
+            {
+              "kind": "door",
+              "pos": [
+                3,
+                1,
+                0
+              ]
+            },
+            {
+              "kind": "store",
+              "pos": [
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "kind": "store",
+              "pos": [
+                1,
+                1,
+                2
+              ]
+            },
+            {
+              "kind": "store",
+              "pos": [
+                1,
+                1,
+                3
+              ]
+            },
+            {
+              "kind": "work",
+              "pos": [
+                4,
+                1,
+                2
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

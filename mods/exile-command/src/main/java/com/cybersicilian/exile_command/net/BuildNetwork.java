@@ -1,6 +1,9 @@
 package com.cybersicilian.exile_command.net;
 
+import com.cybersicilian.exile.rules.command.BuildQueue;
 import com.cybersicilian.exile_command.ExileCommand;
+import com.cybersicilian.exile_command.compat.CommonsBuilding;
+import java.util.UUID;
 import com.cybersicilian.exile_command.compat.CommonsTowns;
 import com.cybersicilian.exile_command.order.Lookout;
 import com.cybersicilian.exile_command.post.PostRules;
@@ -32,7 +35,25 @@ import net.neoforged.neoforge.server.ServerLifecycleHooks;
 public final class BuildNetwork {
     private BuildNetwork() {}
 
-    public static final int MAX_ROWS = 12, MAX_NEEDS = 32;
+    public static final int MAX_ROWS = 12, MAX_NEEDS = 128;
+    public enum Feedback { NONE, CHANGED, STALE, DENIED }
+    public enum Phase { PLANNED, GROUND, CLEAR, STRUCTURE, FITTING, LAST, UNLOADED, UNAVAILABLE }
+
+    /** The position is for the camera. Only the current post's town and an exact site and stage may give orders. */
+    public record Site(String key, int stage, long revision, BlockPos origin, BuildQueue.Mode mode, Phase phase,
+                       int hands, int skipped, int shortBy, int omitted) {
+        static final StreamCodec<ByteBuf, Site> CODEC = StreamCodec.of((b, v) -> {
+            ByteBufCodecs.stringUtf8(64).encode(b, v.key);
+            ByteBufCodecs.VAR_INT.encode(b, v.stage);
+            b.writeLong(v.revision);
+            BlockPos.STREAM_CODEC.encode(b, v.origin);
+            b.writeByte(v.mode.ordinal());
+            b.writeByte(v.phase.ordinal());
+            for (int n : new int[] {v.hands, v.skipped, v.shortBy, v.omitted}) ByteBufCodecs.VAR_INT.encode(b, n);
+        }, b -> new Site(ByteBufCodecs.stringUtf8(64).decode(b), ByteBufCodecs.VAR_INT.decode(b), b.readLong(),
+                BlockPos.STREAM_CODEC.decode(b), BuildQueue.Mode.values()[b.readUnsignedByte()], Phase.values()[b.readUnsignedByte()],
+                ByteBufCodecs.VAR_INT.decode(b), ByteBufCodecs.VAR_INT.decode(b), ByteBufCodecs.VAR_INT.decode(b), ByteBufCodecs.VAR_INT.decode(b)));
+    }
 
     /** One line of a bill: the item, how many the work still needs, how many the stores hold, and whether craftsfolk can make it. */
     public record Need(String item, int need, int have, boolean makes) {
@@ -44,9 +65,9 @@ public final class BuildNetwork {
      * One work: its blueprint id, the kind it was commissioned as ("" for a stamp or the town's own growth), how far
      * along it is (percent of its steps), and its bill, most lacking first.
      */
-    public record Row(String blueprint, String kind, int done, List<Need> needs) {
+    public record Row(String blueprint, String kind, int done, Site site, List<Need> needs) {
         static final StreamCodec<ByteBuf, Row> CODEC = StreamCodec.composite(ByteBufCodecs.stringUtf8(128), Row::blueprint,
-                ByteBufCodecs.stringUtf8(32), Row::kind, ByteBufCodecs.VAR_INT, Row::done,
+                ByteBufCodecs.stringUtf8(32), Row::kind, ByteBufCodecs.VAR_INT, Row::done, Site.CODEC, Row::site,
                 Need.CODEC.apply(ByteBufCodecs.list(MAX_NEEDS)), Row::needs, Row::new);
     }
 
@@ -54,21 +75,60 @@ public final class BuildNetwork {
      * Server to client: the town's works. {@code note} is how an outline order went ({@code Commissions.Reply} id, ""
      * for none) with the kind and the trade it was chosen for; {@code town} is false when the post stands in no town.
      */
-    public record Works(boolean town, String note, String kind, String trade, int craftsfolk, List<Row> rows) implements CustomPacketPayload {
-        public static final Works NONE = new Works(false, "", "", "", 0, List.of());
+    public record Works(boolean town, String note, String kind, String trade, int craftsfolk, int builders, int helpers, boolean mayPlan,
+                        UUID townId, int first, int total, Feedback feedback, List<Row> rows) implements CustomPacketPayload {
+        public static final Works NONE = new Works(false, "", "", "", 0, 0, 0, false, new UUID(0, 0), 0, 0, Feedback.NONE, List.of());
+        public Works {
+            rows = List.copyOf(rows);
+            if (first < 0 || total < first || rows.size() > MAX_ROWS || rows.size() > total - first)
+                throw new IllegalArgumentException("Bad construction page");
+        }
+
         public static final Type<Works> TYPE = new Type<>(ExileCommand.id("build_works"));
         public static final StreamCodec<ByteBuf, Works> CODEC = StreamCodec.of((buf, w) -> {
-            ByteBufCodecs.BOOL.encode(buf, w.town());
-            ByteBufCodecs.stringUtf8(32).encode(buf, w.note());
-            ByteBufCodecs.stringUtf8(32).encode(buf, w.kind());
-            ByteBufCodecs.stringUtf8(64).encode(buf, w.trade());
-            ByteBufCodecs.VAR_INT.encode(buf, w.craftsfolk());
-            Row.CODEC.apply(ByteBufCodecs.list(MAX_ROWS)).encode(buf, w.rows());
-        }, buf -> new Works(ByteBufCodecs.BOOL.decode(buf), ByteBufCodecs.stringUtf8(32).decode(buf), ByteBufCodecs.stringUtf8(32).decode(buf),
-                ByteBufCodecs.stringUtf8(64).decode(buf), ByteBufCodecs.VAR_INT.decode(buf), Row.CODEC.apply(ByteBufCodecs.list(MAX_ROWS)).decode(buf)));
+            buf.writeBoolean(w.town);
+            ByteBufCodecs.stringUtf8(32).encode(buf, w.note);
+            ByteBufCodecs.stringUtf8(32).encode(buf, w.kind);
+            ByteBufCodecs.stringUtf8(64).encode(buf, w.trade);
+            ByteBufCodecs.VAR_INT.encode(buf, w.craftsfolk);
+            ByteBufCodecs.VAR_INT.encode(buf, w.builders);
+            ByteBufCodecs.VAR_INT.encode(buf, w.helpers);
+            buf.writeBoolean(w.mayPlan);
+            buf.writeLong(w.townId.getMostSignificantBits()).writeLong(w.townId.getLeastSignificantBits());
+            ByteBufCodecs.VAR_INT.encode(buf, w.first);
+            ByteBufCodecs.VAR_INT.encode(buf, w.total);
+            buf.writeByte(w.feedback.ordinal());
+            Row.CODEC.apply(ByteBufCodecs.list(MAX_ROWS)).encode(buf, w.rows);
+        }, b -> new Works(b.readBoolean(), ByteBufCodecs.stringUtf8(32).decode(b), ByteBufCodecs.stringUtf8(32).decode(b),
+                ByteBufCodecs.stringUtf8(64).decode(b), ByteBufCodecs.VAR_INT.decode(b), ByteBufCodecs.VAR_INT.decode(b),
+                ByteBufCodecs.VAR_INT.decode(b), b.readBoolean(), new UUID(b.readLong(), b.readLong()), ByteBufCodecs.VAR_INT.decode(b),
+                ByteBufCodecs.VAR_INT.decode(b), Feedback.values()[b.readUnsignedByte()],
+                Row.CODEC.apply(ByteBufCodecs.list(MAX_ROWS)).decode(b)));
+        @Override public Type<Works> type() { return TYPE; }
+    }
 
-        @Override
-        public Type<Works> type() { return TYPE; }
+    /** Reading a page or a map pin uses change -1. An edit names the last policy revision the player saw. */
+    public record Order(UUID townId, String site, int stage, long revision, int change, int first) implements CustomPacketPayload {
+        public static final Type<Order> TYPE = new Type<>(ExileCommand.id("build_policy"));
+        public static final StreamCodec<ByteBuf, Order> CODEC = StreamCodec.of((b, o) -> {
+            b.writeLong(o.townId.getMostSignificantBits()).writeLong(o.townId.getLeastSignificantBits());
+            ByteBufCodecs.stringUtf8(64).encode(b, o.site);
+            ByteBufCodecs.VAR_INT.encode(b, o.stage);
+            b.writeLong(o.revision);
+            b.writeByte(o.change);
+            ByteBufCodecs.VAR_INT.encode(b, o.first);
+        }, b -> new Order(new UUID(b.readLong(), b.readLong()), ByteBufCodecs.stringUtf8(64).decode(b),
+                ByteBufCodecs.VAR_INT.decode(b), b.readLong(), b.readByte(), ByteBufCodecs.VAR_INT.decode(b)));
+
+        public static Order read(Works book, int first) { return new Order(book.townId(), "", 0, 0, -1, first); }
+
+        public static Order inspect(UUID town, String site) { return new Order(town, site, 0, 0, -1, 0); }
+
+        public static Order edit(Works book, Site site, BuildQueue.Change change) {
+            return new Order(book.townId(), site.key(), site.stage(), site.revision(), change.ordinal(), book.first());
+        }
+
+        @Override public Type<Order> type() { return TYPE; }
     }
 
     /**
@@ -89,10 +149,33 @@ public final class BuildNetwork {
     }
 
     static void register(PayloadRegistrar r) {
+        r.playToServer(Order.TYPE, Order.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
+            if (ctx.player() instanceof ServerPlayer p) control(p, msg);
+        }));
         r.playToClient(Works.TYPE, Works.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> ClientBridge.works(msg)))
                 .playToServer(Outline.TYPE, Outline.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
                     if (ctx.player() instanceof ServerPlayer p) outline(p, msg);
                 }));
+    }
+
+    private static void control(ServerPlayer p, Order msg) {
+        Sessions.Session session = Sessions.get(p);
+        if (session == null || !PostRules.commons() || msg.first() < 0) return;
+        var town = Stamps.townAt(p.serverLevel(), session.post());
+        Feedback result = Feedback.NONE;
+        if (msg.change() == -1 && !msg.site().isEmpty()) {
+            if (town.isEmpty() || !town.get().id().equals(msg.townId())) return;
+        } else if (!msg.site().isEmpty()) {
+            if (town.isEmpty() || !CommonsBuilding.mayPlan(p, session, town.get())) result = Feedback.DENIED;
+            else result = WorksBook.change(p.serverLevel(), town.get(), msg) ? Feedback.CHANGED : Feedback.STALE;
+        }
+        reply(p, session, town, "", "", "", msg.first(), result, msg.site());
+    }
+
+    private static void reply(ServerPlayer p, Sessions.Session session, Optional<CommonsTowns.View> town, String note,
+                              String kind, String trade, int first, Feedback feedback, String focus) {
+        boolean sign = town.isPresent() && CommonsBuilding.mayPlan(p, session, town.get());
+        PacketDistributor.sendToPlayer(p, WorksBook.of(p.serverLevel(), town, note, kind, trade, sign, first, feedback, focus));
     }
 
     private static void outline(ServerPlayer p, Outline msg) {
@@ -101,7 +184,11 @@ public final class BuildNetwork {
         ServerLevel level = p.serverLevel();
         Optional<CommonsTowns.View> town = Stamps.townAt(level, s.post());
         if (msg.a().equals(msg.b())) {
-            PacketDistributor.sendToPlayer(p, WorksBook.of(level, town, "", "", ""));
+            reply(p, s, town, "", "", "", 0, Feedback.NONE, "");
+            return;
+        }
+        if (town.isPresent() && !CommonsBuilding.mayPlan(p, s, town.get())) {
+            reply(p, s, town, "", "", "", 0, Feedback.DENIED, "");
             return;
         }
         Commissions.Outcome out;
@@ -115,7 +202,7 @@ public final class BuildNetwork {
                     : new Commissions.Outcome(p.getUUID(), Commissions.Reply.NO_GROUND, "", "");
         }
         if (out.reply() != Commissions.Reply.PLANNING && out.reply() != Commissions.Reply.RAISED) Cue.no(p, msg.a(), Why.PLACE);
-        PacketDistributor.sendToPlayer(p, WorksBook.of(level, town, out.reply().id(), out.kind(), out.trade()));
+        reply(p, s, town, out.reply().id(), out.kind(), out.trade(), 0, Feedback.NONE, "");
     }
 
     /** Tells the keeper who drew an outline how its plan ended, if they still watch from a post. */
@@ -125,6 +212,6 @@ public final class BuildNetwork {
         Sessions.Session s = p == null ? null : Sessions.get(p);
         if (s == null || p.serverLevel().dimension() != s.dimension()) return;
         ServerLevel level = p.serverLevel();
-        PacketDistributor.sendToPlayer(p, WorksBook.of(level, Stamps.townAt(level, s.post()), out.reply().id(), out.kind(), out.trade()));
+        reply(p, s, Stamps.townAt(level, s.post()), out.reply().id(), out.kind(), out.trade(), 0, Feedback.NONE, "");
     }
 }

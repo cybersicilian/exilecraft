@@ -7,6 +7,7 @@ import com.cybersicilian.exile_command.role.DamageLedger;
 import com.cybersicilian.exile_command.role.GapBook;
 import com.cybersicilian.exile_command.role.PlanBook;
 import com.cybersicilian.exile_command.role.Task;
+import com.cybersicilian.exile_command.role.growth.BuilderDispatch;
 import com.cybersicilian.exile_command.role.growth.ConstructionSupply;
 import com.cybersicilian.exile_command.skill.Commanding;
 import java.util.List;
@@ -75,14 +76,21 @@ public final class Mender extends Work {
     /** Gaps it has filled or taken down since it was made, so the give-up watch counts from the last one. */
     private int finished;
 
-    public Mender(PathfinderMob mob) {
+    private final boolean volunteer;
+    private java.util.UUID home;
+
+    public Mender(PathfinderMob mob) { this(mob, false); }
+
+    public Mender(PathfinderMob mob, boolean volunteer) {
         super(mob);
+        this.volunteer = volunteer;
     }
 
     @Override
     public boolean find() {
         ServerLevel level = (ServerLevel) mob.level();
         lacking = false;
+        if (volunteer) return find(level, PlanBook.get(level));
         // Under an alert the planned walls go up before repairs (#1922).
         if (duty == Alarm.Duty.PLANS_FIRST) return find(level, PlanBook.get(level)) || find(level, DamageLedger.get(level));
         return find(level, DamageLedger.get(level)) || find(level, PlanBook.get(level));
@@ -91,7 +99,12 @@ public final class Mender extends Work {
     /** The nearest gap in {@code book} it can fill now, with the store to fetch its block from. */
     private boolean find(ServerLevel level, GapBook from) {
         int searches = 0;
-        for (GapBook.Gap d : from.within(mob.blockPosition(), RANGE)) {
+        var search = BuilderDispatch.seek(level, from, mob, RANGE);
+        if (volunteer) {
+            if (search.home().isEmpty()) return false;
+            home = search.home().get().town();
+        }
+        for (GapBook.Gap d : search.gaps()) {
             if (!workable(level, from, d)) continue;
             if (from instanceof PlanBook && ConstructionSupply.available(level, d)) {
                 take(level, from, d);
@@ -104,9 +117,8 @@ public final class Mender extends Work {
                     lacking = true;
                     continue;
                 }
-                if (++searches > SEARCHES) return false;
-                java.util.Optional<BlockPos> at = CoreStores.locate(level, DamageLedger.storesCentre(d.pos()), STORES,
-                        s -> s.is(d.cost()));
+                if (++searches > SEARCHES) continue;
+                var at = search.locate(level, d);
                 if (at.isEmpty()) {
                     lackedAt.put(d.cost(), level.getGameTime());
                     lacking = true;
@@ -123,9 +135,10 @@ public final class Mender extends Work {
     /** The nearest gap of the same book that takes another {@code item} of its armful; false when there is none. */
     private boolean next(ServerLevel level, Item item) {
         if (item == Items.AIR || carried.isEmpty() && armful <= 0) return false;
-        for (GapBook.Gap d : book.within(mob.blockPosition(), RANGE)) {
+        for (GapBook.Gap d : BuilderDispatch.seek(level, book, mob, RANGE).gaps()) {
             if (d.cost() != item || !workable(level, book, d)) continue;
             if (carried.isEmpty()) {
+                if (source == null || !level.isLoaded(source)) return false;
                 armful--;
                 carried = CoreStores.take(level, source, 1, s -> s.is(item), 1);
                 if (carried.isEmpty()) return false;   // the store ran out meanwhile: look again
@@ -155,6 +168,7 @@ public final class Mender extends Work {
 
     /** Whether {@code d} is there to do and free for it now; one already done, or never to be, is struck off. */
     private boolean workable(ServerLevel level, GapBook from, GapBook.Gap d) {
+        if (volunteer && !BuilderDispatch.first(level, home, d)) return false;
         if (takenByAnother(level, d.pos())) return false;
         BlockState now = level.getBlockState(d.pos());
         boolean done = d.state().isAir() ? !PlanBook.clearable(level, d.pos(), now) // a take-down: gone, or not ours to take
@@ -190,6 +204,13 @@ public final class Mender extends Work {
         if (by != null && by.job != null && by.job.pos().equals(pos) && !by.mob.isRemoved() && by.mob.isAlive() && by.mob.level() == level) return true;
         TAKEN.remove(at, held);
         return false;
+    }
+
+    /** The site register counts actual assignments, including the walk to pick up stock. */
+    public static boolean assigned(ServerLevel level, GapBook.Gap gap) {
+        var held = TAKEN.get(net.minecraft.core.GlobalPos.of(level.dimension(), gap.pos()));
+        Mender worker = held == null ? null : held.get();
+        return worker != null && worker.job == gap && worker.mob.level() == level && worker.mob.isAlive();
     }
 
     /** The job is over, done or not: its gap is anybody's again. */
@@ -235,7 +256,11 @@ public final class Mender extends Work {
     public boolean tick() {
         if (job == null) return false;
         ServerLevel level = (ServerLevel) mob.level();
+        // A hold, replacement, or an unloaded destination sends the carried piece back through stop().
+        if (!level.isLoaded(job.pos()) || book instanceof PlanBook plans && !plans.active(job)
+                || volunteer && !BuilderDispatch.first(level, home, job)) return false;
         if (store != null) {
+            if (!level.isLoaded(store)) return false;
             if (!walk(store, 2.5)) return !outOfReach();
             Item cost = job.cost();
             ItemStack got = CoreStores.take(level, store, 1, s -> s.is(cost), 1);
@@ -346,8 +371,9 @@ public final class Mender extends Work {
         super.stop();
         if (!carried.isEmpty()) {
             // Back to the store it came from; past that, wherever near has room.
-            ItemStack rest = source == null ? carried : CoreStores.put(mob.level(), source, 0, carried);
-            if (!rest.isEmpty()) rest = CoreStores.put(mob.level(), job != null ? job.pos() : mob.blockPosition(), STORES, rest);
+            ItemStack rest = source == null || !mob.level().hasChunkAt(source)
+                    ? carried : CoreStores.put(mob.level(), source, 0, carried);
+            if (!rest.isEmpty()) rest = CoreStores.put(mob.level(), mob.blockPosition(), STORES, rest);
             if (!rest.isEmpty()) mob.spawnAtLocation(rest);
         }
         carried = ItemStack.EMPTY;

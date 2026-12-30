@@ -10,6 +10,23 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class LiveCaravanMapTest {
     @Test
+    void cargoInTransitIsDirectionalAndExpiresWithoutBeingCountedAsStock() {
+        var a = UUID.randomUUID();
+        var b = UUID.randomUUID();
+        var moving = List.of(new Caravans.Caravan(1, a, b, "grain", 12.5, 100, 300),
+                new Caravans.Caravan(2, b, a, "grain", 5, 100, 300),
+                new Caravans.Caravan(3, a, b, "grain", 0.75, 100, 300),
+                new Caravans.Caravan(4, a, b, "tools", Double.NaN, 100, 300));
+        var traffic = Caravans.traffic(165, 150, 100, moving);
+        assertTrue(traffic.linked());
+        assertEquals(3, traffic.loads().size());
+        assertEquals(java.util.Map.of("grain", 132), traffic.inboundTenths(b));
+        assertEquals(java.util.Map.of("grain", 50), traffic.inboundTenths(a));
+        assertTrue(Caravans.traffic(166, 150, 100, moving).loads().isEmpty());
+        assertTrue(Caravans.traffic(165, 300, 100, moving).inboundTenths(b).isEmpty());
+    }
+
+    @Test
     void positionsFollowGameTimeAndExpire(@TempDir Path logs) throws Exception {
         var a = UUID.randomUUID();
         var b = UUID.randomUUID();

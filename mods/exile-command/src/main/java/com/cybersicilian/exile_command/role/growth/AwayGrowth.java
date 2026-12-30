@@ -4,7 +4,6 @@ import com.cybersicilian.exile.rules.growth.VillageGrowth;
 import com.cybersicilian.exile_command.compat.CommonsTowns;
 import com.cybersicilian.exile_command.compat.CoreStores;
 import com.cybersicilian.exile_command.role.PlanBook;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -68,7 +67,7 @@ final class AwayGrowth {
         if (t.seen < 0 || now % AWAY_EVERY != 0) return false; // never seen: founded when its chunk loads
         if (AnnalGrowth.on()) return false; // Annal keeps the books (AnnalGrowth)
         boolean changed = false;
-        if (!t.works.isEmpty() || t.awayPick != null) {
+        if (t.works.values().stream().anyMatch(w -> !w.policy.paused()) || t.awayPick != null) {
             int was = t.owed;
             t.owed = Math.min(OWED_CAP, t.owed + STEPS_PER_MINUTE);
             changed = t.owed != was;
@@ -144,11 +143,12 @@ final class AwayGrowth {
      */
     static boolean catchUp(ServerLevel level, TownBuilds.Town t, CommonsTowns.View town, TownPlan.Ground ground) {
         boolean annal = AnnalGrowth.on();
-        if (annal ? t.works.values().stream().noneMatch(w -> w.due > 0) : t.owed <= 0) return false;
+        if (annal ? t.works.values().stream().noneMatch(w -> w.due > 0 && !w.policy.paused()) : t.owed <= 0) return false;
         int pass = PER_PASS, owed = annal ? 0 : t.owed, spent = 0;
         PlanBook plans = PlanBook.get(level);
-        for (Iterator<TownBuilds.Work> it = t.works.values().iterator(); it.hasNext() && pass > 0; ) {
-            TownBuilds.Work w = it.next();
+        for (TownBuilds.Work w : t.queue()) {
+            if (pass <= 0) break;
+            if (w.policy.paused()) continue;
             int[] left = {pass, annal ? w.due : owed};
             if (left[1] <= 0) continue;
             boolean done = lay(level, t, town, ground, plans, w, left, !annal);
@@ -157,7 +157,7 @@ final class AwayGrowth {
             pass = left[0];
             if (annal) w.due -= used;
             else owed -= used;
-            if (done) it.remove();
+            if (done) t.works.remove(w.site);
         }
         if (!annal) {
             // Owed steps nothing could use (every work waits on the stores or a mender) are kept, not lost; but a town

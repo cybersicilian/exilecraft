@@ -5,7 +5,6 @@ import com.cybersicilian.exile_command.ExileCommand;
 import com.cybersicilian.exile_command.compat.CommonsTowns;
 import com.cybersicilian.exile_command.compat.CoreStores;
 import java.util.HashMap;
-import java.util.Iterator;
 import java.util.Map;
 import java.util.Optional;
 import java.util.SplittableRandom;
@@ -99,13 +98,13 @@ public final class TownGrowth {
                 changed = true;
             }
         }
-        for (Iterator<TownBuilds.Work> it = t.works.values().iterator(); it.hasNext(); ) {
-            TownBuilds.Work w = it.next();
+        for (TownBuilds.Work w : t.queue()) {
+            if (w.policy.paused()) continue;
             TownBuilds.Site site = t.sites.get(w.site);
             Optional<BuildWork.Job> job = site == null ? Optional.empty() : BuildWork.job(level, site, w);
             if (job.isEmpty()) {
                 Scaffolds.strike(level, w);
-                it.remove(); // its blueprint left the data: the site keeps what stands
+                t.works.remove(w.site); // its blueprint left the data: the site keeps what stands
                 if (site != null) site.complete = true;
                 changed = true;
                 continue;
@@ -121,7 +120,7 @@ public final class TownGrowth {
                 BuildWork.finish(site, w, job.get());
                 site.unchalked = !Fittings.chalk(level, site, job.get()); // a workshop's in crates take their samples (#2451, #2796)
                 Scaffolds.strike(level, w);
-                it.remove();
+                t.works.remove(w.site);
                 t.growth.finished();
                 changed = true;
             } else if (w.cursor != before || w.outstanding.size() != out) {
@@ -135,6 +134,7 @@ public final class TownGrowth {
     static boolean scaffold(ServerLevel level, TownBuilds.Town t, TownPlan.Ground ground) {
         boolean raised = false;
         for (TownBuilds.Work w : t.works.values()) {
+            if (w.policy.paused()) continue;
             TownBuilds.Site site = t.sites.get(w.site);
             if (site == null || !level.isLoaded(site.origin)) continue;
             Optional<BuildWork.Job> job = BuildWork.job(level, site, w);
@@ -267,6 +267,7 @@ public final class TownGrowth {
     static Map<Item, Integer> workClaims(ServerLevel level, TownBuilds.Town t) {
         Map<Item, Integer> out = new HashMap<>();
         for (TownBuilds.Work w : t.works.values()) {
+            if (w.policy.paused()) continue;
             TownBuilds.Site site = t.sites.get(w.site);
             if (site == null) continue;
             BuildWork.job(level, site, w).ifPresent(j -> BuildWork.owing(level, w, j).forEach((i, n) -> out.merge(i, n, Integer::sum)));

@@ -1,5 +1,7 @@
 # The Command Post as the seat of the town (plan)
 
+The Build tray, street plans, citizen crews, Works controls and Goods referrals are covered in [Three Scales of Play](three-scales.md#city-planning).
+
 Ian, 2026-12-02: "We do need to flesh out tower defence options and management - the "RTS" side of town management.
 This should intersect somewhat with Anno - I could stay in my command post building up the town, etc."
 

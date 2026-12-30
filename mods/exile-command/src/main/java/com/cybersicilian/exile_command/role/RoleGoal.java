@@ -5,6 +5,7 @@ import com.cybersicilian.exile.rules.work.goal.WorkGoal;
 import com.cybersicilian.exile_command.CommandRegistries;
 import com.cybersicilian.exile_command.post.Alarms;
 import com.cybersicilian.exile_command.role.work.Guard;
+import com.cybersicilian.exile_command.role.growth.BuilderDispatch;
 import com.cybersicilian.exile_command.role.work.Hand;
 import com.cybersicilian.exile_command.role.work.Hauler;
 import com.cybersicilian.exile_command.role.work.Medic;
@@ -40,6 +41,7 @@ public final class RoleGoal extends Goal {
     private Work work;
     @Nullable
     private Work active;
+    @Nullable private Mender volunteer;
     private boolean busy;
     private int look;
     private int ticks;
@@ -126,6 +128,14 @@ public final class RoleGoal extends Goal {
             active = nearHome;
             return true;
         }
+        if (role == RoleKind.CIVILIAN && duty == Alarm.Duty.USUAL
+                && BuilderDispatch.called((ServerLevel) mob.level(), mob)) {
+            if (volunteer == null) volunteer = new Mender(mob, true);
+            if (volunteer.find()) {
+                active = volunteer;
+                return true;
+            }
+        }
         if (work != null) work.duty(duty);
         if (work != null && work.find()) {
             active = work;
@@ -141,6 +151,7 @@ public final class RoleGoal extends Goal {
         if (++recheck >= LOOK_EVERY) { // the alarm moved: look again under the new duty
             recheck = 0;
             if (Alarms.duty((ServerLevel) mob.level(), mob, role) != duty) return false;
+            if (active == volunteer && !BuilderDispatch.called((ServerLevel) mob.level(), mob)) return false;
         }
         // Work gives way to shelter when hostiles come near; shelter ends by itself when they're gone.
         return active == shelter || active == nearHome || !role.shelters() || Work.hostiles(mob, Shelter.NEAR).isEmpty();

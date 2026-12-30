@@ -3,6 +3,9 @@ package com.cybersicilian.exile_commons.world;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.InteractionResult;
@@ -35,9 +38,15 @@ import org.jetbrains.annotations.Nullable;
  */
 public final class TradePostBlock extends FacingEntityBlock implements Part.Parted {
     public static final MapCodec<TradePostBlock> CODEC = simpleCodec(TradePostBlock::new);
-    private static final List<Part> PARTS = List.of(Part.of("tray", 3, 9, 2, 8, 10.5, 7), Part.of("dish", 10, 9, 5.5, 14, 10.5, 8.5));
+    private static final List<Part> PARTS = List.of(Part.of("tray", 3, 9, 2, 8, 10.5, 7), Part.of("dish", 10, 9, 5.5, 14, 10.5, 8.5),
+            Part.of("orders", 10, 9, 2, 15, 11, 4));
 
-    public TradePostBlock(Properties properties) { super(Shapes.or(box(1, 0, 2, 15, 9, 14), box(0, 7, 1, 16, 9, 15), box(1, 9, 9, 6, 14, 14)), properties); }
+    public TradePostBlock(Properties properties) { super(Shapes.or(box(1, 0, 2, 15, 9, 14), box(0, 7, 1, 16, 9, 15), box(1, 9, 9, 6, 14, 14), box(10, 9, 2, 15, 11, 4)), properties); }
+    @Override public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> lines, TooltipFlag flag) {
+        lines.add(Component.translatableWithFallback("exile_commons.supply.hint",
+                "Use the tied scroll to read orders. Use goods on it to fill a shortage."));
+    }
+
     @Override protected MapCodec<? extends BaseEntityBlock> codec() { return CODEC; }
     @Override public List<Part> parts(BlockState state) { return PARTS; }
 
@@ -47,6 +56,10 @@ public final class TradePostBlock extends FacingEntityBlock implements Part.Part
         if (!(level.getBlockEntity(pos) instanceof TradePostBlockEntity post) || stack.isEmpty()
                 || !post.items().isItemValid(0, stack)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (level.isClientSide()) return ItemInteractionResult.SUCCESS;
+        if (Part.is("orders", state, pos, hit.getLocation()) && player instanceof ServerPlayer seller) {
+            SupplyOrders.offer(seller, post, stack);
+            return ItemInteractionResult.CONSUME;
+        }
         ItemStack left = post.items().insertItem(0, stack.copy(), false);
         if (left.getCount() < stack.getCount()) {
             stack.setCount(left.getCount());
@@ -60,6 +73,10 @@ public final class TradePostBlock extends FacingEntityBlock implements Part.Part
         if (level.isClientSide()) return InteractionResult.SUCCESS;
         if (!(level.getBlockEntity(pos) instanceof TradePostBlockEntity post)) return InteractionResult.PASS;
         String part = Part.at(state, pos, hit.getLocation()).map(Part::name).orElse("");
+        if (part.equals("orders") && player instanceof ServerPlayer reader) {
+            SupplyOrders.read(reader, post);
+            return InteractionResult.CONSUME;
+        }
         int from = part.equals("tray") ? 0 : 1, to = part.equals("tray") ? 1 : post.items().getSlots();
         boolean took = false;
         long proceeds = 0;

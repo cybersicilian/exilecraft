@@ -112,10 +112,12 @@ final class RealmSeasons {
         Optional<SimService.EconomyReport> economy = economy(server);
         if (economy.isPresent() && sim.clock(economy.get(), calendar(server, ages.get()))) return 0;
         int due = ages.get().turnOn(WorldCalendar.reckoning(), day);
+        if (sim.turn() >= due || most <= 0) return 0;
+        var report = economy.or(() -> roster(server));
         int n = 0;
         while (sim.turn() < due && n < most) {
-            if (economy.isPresent()) sim.turn(economy.get());
-            else sim.turn(Optional.<SimService.Report>empty());   // the rules' own towns while Commons runs its towns here
+            if (report.isPresent()) sim.turn(report.get());
+            else sim.turn(Optional.<SimService.Report>empty());
             n++;
         }
         return n;
@@ -153,10 +155,22 @@ final class RealmSeasons {
                 WorldCalendar.dated(server, 0));
     }
 
+    /**
+     * The economy overlay with zero mapped lands leaves the realm's own towns and their history in place.
+     * A plain Report with zero towns would replace them. Never register the economy clock on a roster alone.
+     */
+    static Optional<SimService.EconomyReport> roster(MinecraftServer server) {
+        if (SimSetup.annalEnabled() && SimSetup.annal().filter(w -> w.standaloneCompanies()).isEmpty())
+            return Optional.empty();
+        var companies = RealmCompanies.report(server);
+        if (companies.isEmpty()) return Optional.empty();
+        return Optional.of(new SimService.EconomyReport(server.getWorldData().getLevelName(), Map.of(), Set.of(), companies));
+    }
+
     /** Forces the next season, whatever the calendar says ({@code /legends realm turn}). */
     static boolean force(MinecraftServer server) {
         if (RealmData.get(server).made().isEmpty() || ExileServices.sim().records().isEmpty()) return false;
-        Optional<SimService.EconomyReport> economy = economy(server);
+        Optional<SimService.EconomyReport> economy = economy(server).or(() -> roster(server));
         if (economy.isPresent()) ExileServices.sim().turn(economy.get());
         else ExileServices.sim().turn(Optional.<SimService.Report>empty());
         return true;

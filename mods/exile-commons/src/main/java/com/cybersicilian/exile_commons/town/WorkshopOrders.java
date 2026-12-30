@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_commons.town;
 
 import com.cybersicilian.exile_commons.economy.CommodityRegistry;
+import com.cybersicilian.exile_commons.economy.Market;
 import com.cybersicilian.exile_commons.economy.TownWants;
 import com.cybersicilian.exile_commons.economy.WorkshopCatalog.Batch;
 import com.cybersicilian.exile_commons.room.RoomCatalog;
@@ -17,7 +18,8 @@ final class WorkshopOrders {
 
     private WorkshopOrders() {}
 
-    static List<RoomVerbs.Open> plan(Settlement s, CommodityRegistry goods) {
+    static List<RoomVerbs.Open> plan(Settlement s, CommodityRegistry goods, Market shelves,
+                                     WorkshopDay.Forecast forecast) {
         var batches = goods.workshops().batches();
         if (batches.isEmpty() || s.rooms.isEmpty()) return List.of();
         Map<String, Integer> staff = new HashMap<>();
@@ -31,7 +33,7 @@ final class WorkshopOrders {
                     Settlement.REAL_WORK.test(s, t) ? 0 : (int) RoomVerbs.makeWorkers(s, t));
             int hands = Math.min(workers, rooms * Settlement.WORKERS_PER_ROOM);
             if (hands <= 0) continue;
-            double stock = s.market.stock(c.id());
+            double stock = shelves.stock(c.id());
             double goal = 2 * Math.max(s.target(c), c.orderSize());
             if (stock >= goal) continue;
             long rotation = position++;
@@ -50,20 +52,28 @@ final class WorkshopOrders {
             // A workshop floor has one set of seats even if a smith, joiner and tailor all work there.
             int free = seats.getOrDefault(b.room(), request.rooms * Settlement.WORKERS_PER_ROOM);
             int hands = Math.min(free, Math.min(request.hands, budget.get(b.trade())));
-            if (hands <= 0) continue;
+            if (hands <= 0) {
+                if (forecast != null) forecast.busy.put(b.product(), b.trade());
+                continue;
+            }
             boolean equipped = b.improved() != null && s.rooms.getOrDefault(b.improved(), 0) > 0;
             int capacity = b.capacity(equipped);
             var cost = b.cost(equipped);
             int count = Math.min(request.limit, capacity * hands);
             for (var input : cost.entrySet()) {
-                double spare = available.computeIfAbsent(input.getKey(), id -> Math.max(0,
-                        s.market.stock(id) - TownWants.reserve(s, goods.require(id))));
-                count = Math.min(count, (int) Math.floor(spare / input.getValue() + 1e-8));
+                double spare = available.computeIfAbsent(input.getKey(), id ->
+                        shelves.stock(id) - TownWants.reserve(s, goods.require(id)));
+                count = Math.min(count, (int) Math.floor(Math.max(0, spare) / input.getValue() + 1e-8));
             }
-            if (count < 1) continue;
+            if (count < 1) {
+                if (forecast != null) cost.forEach((id, amount) ->
+                        forecast.waiting(b.product(), id, amount - available.get(id)));
+                continue;
+            }
             for (var input : cost.entrySet())
                 available.merge(input.getKey(), -count * input.getValue(), Double::sum);
             int used = Math.ceilDiv(count, capacity);
+            if (forecast != null) forecast.allocated.put(b.product(), used);
             budget.merge(b.trade(), -used, Integer::sum);
             seats.put(b.room(), free - used);
             // MAKE multiplies by the available workforce. Normalise this allocation to a per-worker rate.

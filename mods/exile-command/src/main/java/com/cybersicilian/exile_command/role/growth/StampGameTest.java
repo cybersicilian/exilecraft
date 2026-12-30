@@ -1,8 +1,15 @@
 package com.cybersicilian.exile_command.role.growth;
 
+import com.cybersicilian.exile.rules.command.BuildQueue;
+import com.cybersicilian.exile.rules.command.StreetPlan;
 import com.cybersicilian.exile_command.ExileCommand;
+import com.cybersicilian.exile_command.net.BuildNetwork;
+import com.cybersicilian.exile_command.role.PlanBook;
 import com.cybersicilian.exile_command.compat.CommonsTowns;
 import com.cybersicilian.exile_command.role.RoleGameTest;
+import com.cybersicilian.exile_command.role.work.Mender;
+import com.cybersicilian.exile_commons.town.Townsperson;
+import com.cybersicilian.exile_commons.world.TownClock;
 import com.cybersicilian.exile_commons.economy.Tier;
 import com.cybersicilian.exile_commons.room.RoomType;
 import com.cybersicilian.exile_commons.world.SettlementData;
@@ -69,6 +76,100 @@ public final class StampGameTest {
         });
     }
 
+    @GameTest(template = "field", timeoutTicks = 16000, batch = "stamp_street")
+    public static void buildersRespectAStreetWithAHeldSite(GameTestHelper h) {
+        var prepared = setup(h, List.of("storehouse", "storehouse"), true);
+        if (prepared.isEmpty()) return;
+        var s = prepared.get();
+        var level = h.getLevel();
+        var plans = PlanBook.get(level);
+        var left = s.sites().get(0);
+        var right = s.sites().get(1);
+        var land = s.town().settlement.id;
+        TownGrowth.work(level, s.builds());
+        var w = s.builds().works.get(left.id);
+        h.assertTrue(!w.issued.isEmpty(), "the builders should already have a call from the first lot");
+        var view = Stamps.townAt(level, s.town().center).orElseThrow();
+        var toggle = BuildQueue.Change.TOGGLE.ordinal();
+        var pause = new BuildNetwork.Order(land, w.site, w.stage, w.policy.revision(), toggle, 0);
+        h.assertTrue(WorksBook.change(level, view, pause), "the first lot pauses before its first builder arrives");
+        h.assertTrue(!WorksBook.change(level, view, pause), "a repeated packet cannot undo a hold");
+        for (var piece : w.issued.keySet()) {
+            var gap = plans.at(BlockPos.of(piece)).orElseThrow();
+            h.assertTrue(!plans.active(gap), "issued pieces withdraw too");
+        }
+        var remote = s.town().center.west(60);
+        var jobs = BuilderDispatch.sites(level, plans, remote, List.of(), land);
+        h.assertTrue(!jobs.isEmpty(), "a resident can hear their town's other lot beyond a local search");
+        h.assertTrue(jobs.stream().noneMatch(g -> w.issued.containsKey(g.pos().asLong())), "a held piece stayed on the board");
+        h.assertTrue(BuilderDispatch.sites(level, plans, remote, List.of(), java.util.UUID.randomUUID()).isEmpty(),
+                "a builder from another town cannot be sent here");
+        int saved = w.cursor;
+        h.succeedWhen(() -> {
+            if (!right.complete) h.fail("the second storehouse is still going up");
+            if (w.policy.paused()) {
+                h.assertTrue(!left.complete && w.cursor == saved, "the first lot must wait until resumed");
+                var resume = new BuildNetwork.Order(land, w.site, w.stage, w.policy.revision(), toggle, 0);
+                h.assertTrue(WorksBook.change(level, view, resume), "resume the first lot");
+            }
+            raised(h, s);
+        });
+    }
+
+    @GameTest(template = "field", timeoutTicks = 13000, batch = "stamp_workshop")
+    public static void aStampedWorkshopGivesTheBuildersAWorkplace(GameTestHelper h) {
+        var prepared = setup(h, List.of("workshop"));
+        if (prepared.isEmpty()) return;
+        var s = prepared.get();
+        h.succeedWhen(() -> {
+            raised(h, s);
+            RaiseGameTest.loadTown(h.getLevel(), s.town().center);
+            TownRooms.refresh(h.getLevel(), s.town());
+            h.assertTrue(s.town().settlement.rooms.entrySet().stream()
+                            .anyMatch(r -> r.getKey().is(RoomType.WORKSHOP) && r.getValue() > 0),
+                    "the raised workshop or joinery must be usable by builders");
+        });
+    }
+
+    @GameTest(template = "field", timeoutTicks = 200, batch = "stamp_help")
+    public static void anUnassignedResidentAnswersBuildFirstUntilTheForemanPauses(GameTestHelper h) {
+        var prepared = setup(h, List.of("workshop"));
+        if (prepared.isEmpty()) return;
+        var s = prepared.get();
+        var level = h.getLevel();
+        var view = Stamps.townAt(level, s.town().center).orElseThrow();
+        var mob = h.spawn(RoleGameTest.townsperson(), new BlockPos(7, 2, 4));
+        mob.setHome(s.town().center);
+        mob.setOutfit(null);
+        var person = new Townsperson(mob.getUUID(), null);
+        s.town().settlement.people.add(person);
+        TownClock.Source morning = (l, t) -> t == s.town() ? l.dimensionType().timeOfDay(4000L) : Double.NaN;
+        TownClock.install(morning);
+        try {
+            TownGrowth.work(level, s.builds());
+            var w = s.builds().works.get(s.sites().getFirst().id);
+            h.assertTrue(!BuilderDispatch.called(level, mob), "ordinary orders leave idle residents to their day");
+            var call = new BuildNetwork.Order(view.id(), w.site, w.stage, w.policy.revision(),
+                    BuildQueue.Change.PRIORITY.ordinal(), 0);
+            h.assertTrue(WorksBook.change(level, view, call), "prioritise the first workshop");
+            h.assertTrue(BuilderDispatch.called(level, mob), "an adult resident in this town can answer the call");
+            var work = new Mender(mob, true);
+            h.assertTrue(work.find(), "the helper can claim a real piece before the town has a workshop");
+            try {
+                var hold = new BuildNetwork.Order(view.id(), w.site, w.stage, w.policy.revision(),
+                        BuildQueue.Change.TOGGLE.ordinal(), 0);
+                h.assertTrue(WorksBook.change(level, view, hold), "hold the site mid-task");
+                h.assertTrue(!BuilderDispatch.called(level, mob) && !work.tick(), "the helper must release the piece");
+            } finally {
+                work.stop();
+            }
+            h.assertTrue(person.profession == null && mob.outfit().isEmpty(), "helping cannot change a job");
+        } finally {
+            TownClock.remove(morning);
+        }
+        h.succeed();
+    }
+
     /** The town, its stamped sites, and where they stand. */
     private record Setup(SettlementData.Town town, TownBuilds.Town builds, List<TownBuilds.Site> sites,
                          List<net.minecraft.world.entity.PathfinderMob> builders) {
@@ -97,6 +198,10 @@ public final class StampGameTest {
 
     /** Flat ground, a town kept from growing on its own, the templates stamped in a row east of the field, and their cost in barrels. */
     private static Optional<Setup> setup(GameTestHelper h, List<String> names) {
+        return setup(h, names, false);
+    }
+
+    private static Optional<Setup> setup(GameTestHelper h, List<String> names, boolean street) {
         ServerLevel level = h.getLevel();
         int east = 14 + names.size() * 8;
         // The buildings stand past the field template, whose chunks alone the runner keeps loaded and ticking: a lot
@@ -134,6 +239,21 @@ public final class StampGameTest {
                 return Optional.empty();
             }
             BlockPos at = h.absolutePos(new BlockPos(18 + i * 8, 2, 3));
+            if (street) {
+                if (i == 0) {
+                    var start = new StreetPlan.Lot(at.getX(), at.getZ());
+                    var end = new StreetPlan.Lot(at.getX() + 7, at.getZ());
+                    int size = t.sites.size();
+                    h.assertTrue(Stamps.street(level, view.get(), tpl.get(), 0, start, end,
+                            p -> p.getX() != end.x()) == 0 && t.sites.size() == size,
+                            "the second lot is out of sight, so neither may be ordered");
+                    h.assertTrue(Stamps.street(level, view.get(), tpl.get(), 0, start, end, p -> true) == 2,
+                            "one gesture should order two sites");
+                    sites.addAll(t.sites.values().stream().skip(size).toList());
+                }
+                steps.get().cost().forEach((item, n) -> RaiseGameTest.stacks(stock, item, n + 1));
+                continue;
+            }
             Optional<TownBuilds.Site> site = Stamps.stamp(level, view.get(), tpl.get(), at.getX(), at.getZ(), 0);
             if (site.isEmpty()) {
                 h.fail("the template " + id + " should stand on flat town ground at " + at + why(level, view.get(), tpl.get(), at));

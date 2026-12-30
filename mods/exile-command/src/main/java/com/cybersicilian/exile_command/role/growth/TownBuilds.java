@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_command.role.growth;
 
+import com.cybersicilian.exile.rules.command.BuildQueue;
 import com.cybersicilian.exile.rules.growth.VillageGrowth;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -66,6 +67,15 @@ public final class TownBuilds extends SavedData {
         public final String site;
         public final int stage;
         public int cursor;
+        BuildQueue.Policy policy = BuildQueue.Policy.DEFAULT;
+
+        boolean change(int stage, long seen, BuildQueue.Change change) {
+            if (this.stage != stage) return false;
+            var next = policy.change(seen, change);
+            if (next.isEmpty()) return false;
+            policy = next.get();
+            return true;
+        }
         public final Set<Long> outstanding = new HashSet<>();
         // Position and plan tick disambiguate a wait for somebody else's piece from a job issued here.
         final Map<Long, Long> issued = new HashMap<>();
@@ -144,6 +154,13 @@ public final class TownBuilds extends SavedData {
         public final Map<String, Site> sites = new LinkedHashMap<>();
         public final Map<String, Work> works = new LinkedHashMap<>();
         int nextId;
+
+        /** Stable within each priority band, so two equal projects retain the order in which they were laid out. */
+        List<Work> queue() {
+            var result = new ArrayList<>(works.values());
+            result.sort(java.util.Comparator.comparing(w -> w.policy.mode()));
+            return result;
+        }
 
         public List<VillageGrowth.Building> buildings() {
             List<VillageGrowth.Building> out = new ArrayList<>();
@@ -373,6 +390,11 @@ public final class TownBuilds extends SavedData {
         wt.putString("site", w.site);
         wt.putInt("stage", w.stage);
         wt.putInt("cursor", w.cursor);
+        if (!w.policy.equals(BuildQueue.Policy.DEFAULT)) {
+            wt.putString("priority", w.policy.mode().name());
+            wt.putString("resume", w.policy.resume().name());
+            wt.putLong("revision", w.policy.revision());
+        }
         if (w.due > 0) wt.putInt("due", w.due);
         wt.putInt("skipped", w.skipped);
         wt.putBoolean("grounded", w.grounded);
@@ -389,6 +411,9 @@ public final class TownBuilds extends SavedData {
     static Work loadWork(CompoundTag w) {
         Work work = new Work(w.getString("site"), w.getInt("stage"));
         work.cursor = w.getInt("cursor");
+        var resume = BuildQueue.Mode.saved(w.getString("resume"));
+        work.policy = new BuildQueue.Policy(BuildQueue.Mode.saved(w.getString("priority")),
+                resume == BuildQueue.Mode.PAUSED ? BuildQueue.Mode.NORMAL : resume, w.getLong("revision"));
         work.due = w.getInt("due");
         work.skipped = w.getInt("skipped");
         // A work saved before ground work (#2519) that had begun its steps stands on its ground already.

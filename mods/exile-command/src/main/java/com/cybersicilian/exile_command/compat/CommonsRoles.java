@@ -33,6 +33,24 @@ public final class CommonsRoles {
         return mob instanceof TownspersonEntity t ? Optional.ofNullable(t.home()) : Optional.empty();
     }
 
+    public record Home(UUID town, BlockPos hall) {}
+
+    /** Only a resident receives distant sites. Walking over another boundary cannot change the home crew. */
+    public static Optional<Home> builderHome(ServerLevel level, PathfinderMob mob) {
+        if (!(mob instanceof TownspersonEntity t)) return Optional.empty();
+        var data = SettlementData.get(level.getServer());
+        BlockPos home = t.home() == null ? mob.blockPosition() : t.home();
+        var town = data.townAt(level, home).filter(v -> v.settlement.person(t.getUUID()).isPresent());
+        if (town.isEmpty()) {
+            String dimension = level.dimension().location().toString();
+            for (var v : data.towns()) {
+                if (v.dimension.equals(dimension) && v.settlement.person(t.getUUID()).isPresent())
+                    return Optional.of(new Home(v.settlement.id, v.center));
+            }
+        }
+        return town.map(v -> new Home(v.settlement.id, v.center));
+    }
+
     /** The centre of the town {@code pos} is in, if any. */
     public static Optional<BlockPos> townCenter(ServerLevel level, BlockPos pos) {
         return SettlementData.get(level.getServer()).townAt(level, pos).map(t -> t.center);

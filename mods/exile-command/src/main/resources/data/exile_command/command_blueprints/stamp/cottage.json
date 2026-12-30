@@ -4,7 +4,9 @@
   "icon": "minecraft:white_bed",
   "max_count": 0,
   "trades": [],
-  "tags": [],
+  "tags": [
+    "room:bedroom"
+  ],
   "variants": [
     {
       "variant": "a",

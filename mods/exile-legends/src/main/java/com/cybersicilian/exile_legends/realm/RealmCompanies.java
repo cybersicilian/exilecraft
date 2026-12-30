@@ -27,8 +27,8 @@ import net.minecraft.world.level.Level;
  * first overworld town (by id) one of its members chartered ({@code SettlementData.Town.charteredBy}).
  *
  * <p>Characters have no sex of their own yet: the records read a slender build as female, a broad one as male, so the
- * Court step can seat heirs (a stand-in until creation asks; noted on #2309). The companies ride the economy's report
- * ({@link RealmSeasons#economy}); a season on the rules' stand-in towns reports none, and the last ones stand.
+ * Court step can seat heirs (a stand-in until creation asks; noted on #2309). Companies ride the linked economy
+ * report or, before any town links, a roster-only overlay ({@link RealmSeasons#roster}).
  */
 final class RealmCompanies {
     static final String ALONE = "c:";

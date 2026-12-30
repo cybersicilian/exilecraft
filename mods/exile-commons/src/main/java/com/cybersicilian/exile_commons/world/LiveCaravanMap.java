@@ -40,15 +40,13 @@ public final class LiveCaravanMap {
     }
 
     static Frame capture(long now, long tick, long lastRead, List<Caravans.Caravan> moving) {
-        // The link reads every 600 ticks. Allow one missed round.
-        boolean linked = lastRead > 0 && now >= lastRead && now - lastRead <= 65;
+        var traffic = Caravans.traffic(now, tick, lastRead, moving);
         List<Cart> carts = new ArrayList<>();
-        if (linked) for (var c : moving) {
-            if (!c.onTheRoad(tick) || !Double.isFinite(c.cargo()) || c.cargo() <= 0) continue;
+        for (var c : traffic.loads()) {
             carts.add(new Cart(c.id(), c.from(), c.to(), c.good(), c.cargo(), c.progress(tick)));
             if (carts.size() == 512) break;
         }
-        return new Frame(now, linked, carts);
+        return new Frame(now, traffic.linked(), carts);
     }
 
     @SubscribeEvent

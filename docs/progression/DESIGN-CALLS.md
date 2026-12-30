@@ -1,5 +1,19 @@
 # Design calls from the progression ledger
 
+## Citizen Construction and the Council (#3833, #3828)
+
+A character supplies or builds by hand. The town chooses who works where and what the stores
+should cover. The realm sets the terms of trade and political commitments. Keep one physical
+world and one set of accounts for all three. A preview must leave inventories and skill progress
+alone. Confirm a consequential decision against current authority, stock and the current season.
+
+Build First lets up to two unassigned adults help during work hours. It solves the first Workshop
+problem without creating permanent jobs, free materials or another labor pool. Plans can name
+their surveyed room and its parents so a shortage can point at an eligible blueprint. A Smithy
+with an open front supplies a town feature. A Workshop supplies work seats.
+
+See [Three Scales of Play](../plans/three-scales.md) for controls, invariants and acceptance.
+
 ## Candle Wax and Pixie Dust (#3751)
 
 A plain candle accepts honeycomb, beeswax, tallow or Wicked Wax. Subtract Amberwax only there so

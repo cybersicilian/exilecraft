@@ -220,33 +220,42 @@ public final class TownTrade {
                          long tollMilli) {
     }
 
-    /** The unit the seller would sell and the buyer would buy, or null when either side says no. */
-    private static Offer offer(Commodity c, Stall seller, Stall buyer, double keep, Way way) {
-        Terms terms = way.terms;
-        if (!terms.open()) {
-            return null; // the way is shut
-        }
+    public enum Barrier { NONE, CLOSED, RESERVE, FULL, PRICE, TOLL, FUNDS }
+
+    /** One unit at today's prices. A quote spends no coin, pays no old debt and reserves no cargo space.
+     * Tolls are in thousandths of a copper. The real haul accumulates them over all cargo on the same road. */
+    public record Quote(Barrier barrier, long ask, long worth, long price, long tollMilli, boolean credit) {
+        private static final Quote CLOSED = blocked(Barrier.CLOSED);
+        private static final Quote RESERVED = blocked(Barrier.RESERVE);
+        private static final Quote FULL = blocked(Barrier.FULL);
+        private static Quote blocked(Barrier reason) { return new Quote(reason, 0, 0, 0, 0, false); }
+        public boolean possible() { return barrier == Barrier.NONE; }
+    }
+
+    /** Read the same offer as a local haul. Delivery is the share that survives the road, not the town's reserve. */
+    public static Quote quote(Commodity c, Stall seller, Stall buyer, double delivery, Terms terms) {
+        if (!terms.open()) return Quote.CLOSED;
         double sellerTarget = seller.target.applyAsDouble(c);
         double buyerTarget = buyer.target.applyAsDouble(c);
         double sellerStock = seller.market.stock(c.id());
-        if (sellerStock < 1 || sellerStock - 1 < Math.max(sellerTarget, seller.keep.applyAsDouble(c))) {
-            return null; // nothing above its own target, or its keep level, to spare
-        }
-        if (buyerTarget <= 0 || buyer.market.stock(c.id()) >= buyerTarget) {
-            return null; // not short
-        }
+        if (sellerStock < 1 || sellerStock - 1 < Math.max(sellerTarget, seller.keep.applyAsDouble(c))) return Quote.RESERVED;
+        if (buyerTarget <= 0 || buyer.market.stock(c.id()) >= buyerTarget) return Quote.FULL;
+
         long ask = seller.market.price(c, sellerTarget);
-        long worth = (long) Math.floor(buyer.market.price(c, buyerTarget) * keep);
+        long worth = (long) Math.floor(buyer.market.price(c, buyerTarget) * delivery);
         long price = (ask + worth) / 2;
         long tollMilli = terms.tollMilli(price);
-        if (worth <= ask || price * 1000 - tollMilli < ask * 1000) {
-            return null; // no gap worth the road
-        }
         boolean credit = price > buyer.market.treasury();
-        if (credit && (!onCredit(c) || seller.market.treasury() < Math.ceilDiv(tollMilli, 1000))) {
-            return null; // the buyer can't pay, and this good isn't one a neighbour sends on the tab
-        }
-        return new Offer(c, seller, buyer, price, worth - ask, credit, way, tollMilli);
+        Barrier reason = Barrier.NONE;
+        if (worth <= ask) reason = Barrier.PRICE;
+        else if (price * 1000 - tollMilli < ask * 1000) reason = Barrier.TOLL;
+        else if (credit && (!onCredit(c) || seller.market.treasury() < Math.ceilDiv(tollMilli, 1000))) reason = Barrier.FUNDS;
+        return new Quote(reason, ask, worth, price, tollMilli, credit);
+    }
+
+    private static Offer offer(Commodity c, Stall seller, Stall buyer, double delivery, Way way) {
+        Quote q = quote(c, seller, buyer, delivery, way.terms);
+        return q.possible() ? new Offer(c, seller, buyer, q.price, q.worth - q.ask, q.credit, way, q.tollMilli) : null;
     }
 
     /** The wider gap wins; ties keep the first found, so the order of goods and ends breaks them. */

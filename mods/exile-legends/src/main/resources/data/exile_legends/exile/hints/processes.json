@@ -1,4 +1,10 @@
 {
+  "council_table": {
+    "trigger": "look",
+    "match": "#exile_core:survey_desks",
+    "text": "exile_legends.hint.council",
+    "tooltip": true
+  },
   "_note": "How-to cards for this mod's hand-worked blocks (docs/feedback.md, \"How a process is taught\"); tools/pack-audit/howto_coverage.py lists blocks still without one.",
   "census_board": {
     "trigger": "look",

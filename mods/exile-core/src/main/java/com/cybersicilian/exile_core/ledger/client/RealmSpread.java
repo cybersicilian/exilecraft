@@ -15,50 +15,78 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
-/**
- * The Ledger's Realm page (#2318, docs/plans/ck3-layer.md C11): the house and its titles on the left, its claims,
- * pacts, grudges and known plots on the right, each row an icon, a name and a figure, its plain words on hover (icons
- * before words, docs/feedback.md § Plain words). A section with nothing in it is left out; rows past the page's foot
- * are counted on a last line.
- */
+/** The two leaves scroll independently. Each section stays reachable even after a long list of claims. */
 final class RealmSpread {
-    private static final int ROW = 17, GAP = 6;
+    private static final int ROW = 17;
+    private static final List<Section> LEFT = List.of(Section.COUNCIL, Section.HOUSE, Section.TITLES);
+    private static final List<Section> RIGHT = List.of(Section.PLOTS, Section.CLAIMS, Section.PACTS, Section.GRUDGES);
+    private final ListScroll left = new ListScroll(), right = new ListScroll();
+    private String house = "";
+    private int capacity = 1;
+    private record Line(Section section, Row row) {}
 
-    private RealmSpread() {}
-
-    static void draw(LedgerCtx c) {
+    void draw(LedgerCtx c) {
         RealmPage page = RealmPage.latest;
-        c.header(Component.literal(page.house()), c.lx());
-        int y = c.top() + 20;
-        y = section(c, page, Section.HOUSE, c.lx(), y);
-        section(c, page, Section.TITLES, c.lx(), y);
-        c.header(tr("realm.dealings"), c.rx());
-        y = c.top() + 20;
-        boolean any = false;
-        for (Section s : List.of(Section.CLAIMS, Section.PACTS, Section.GRUDGES, Section.PLOTS)) {
-            any |= !page.of(s).isEmpty();
-            y = section(c, page, s, c.rx(), y);
+        if (!house.equals(page.house())) {
+            house = page.house();
+            left.home();
+            right.home();
         }
-        if (!any) c.wrap(tr("realm.none"), c.rx(), y, FADED);
+        c.header(Component.literal(c.font().plainSubstrByWidth(house, w())), c.lx());
+        c.header(tr("realm.dealings"), c.rx());
+        capacity = Math.max(1, (c.bottom() - c.top() - 34) / ROW);
+        column(c, page, LEFT, left, c.lx());
+        column(c, page, RIGHT, right, c.rx());
     }
 
-    /** A section's title and its rows from {@code y}; where the next section starts. */
-    private static int section(LedgerCtx c, RealmPage page, Section s, int x, int y) {
-        List<Row> rows = page.of(s);
-        if (rows.isEmpty() || y + 2 * ROW > c.bottom()) return y;
-        String key = "realm." + s.name().toLowerCase(Locale.ROOT);
-        c.text(tr(key), x, y, FADED);
-        c.hot().add(x, y - 2, w(), 12, null, List.of(tr(key + ".tip")));
-        y += 12;
-        for (int i = 0; i < rows.size(); i++) {
-            if (y + 2 * ROW > c.bottom() && i < rows.size() - 1) {
-                c.text(tr("realm.more", rows.size() - i), x + 20, y + 4, FADED);
-                return y + ROW + GAP;
-            }
-            row(c, rows.get(i), x, y);
-            y += ROW;
+    boolean scroll(double mx, double my, double dy) {
+        return left.scrolled(mx, my, dy) || right.scrolled(mx, my, dy);
+    }
+
+    boolean key(int key) {
+        int stride = switch (key) {
+            case org.lwjgl.glfw.GLFW.GLFW_KEY_PAGE_UP -> -capacity;
+            case org.lwjgl.glfw.GLFW.GLFW_KEY_PAGE_DOWN -> capacity;
+            default -> 0;
+        };
+        if (stride == 0) return false;
+        left.page(stride);
+        right.page(stride);
+        return true;
+    }
+
+    private void column(LedgerCtx c, RealmPage page, List<Section> sections, ListScroll scroll, int x) {
+        List<Line> all = new ArrayList<>();
+        for (Section section : sections) {
+            List<Row> rows = page.of(section);
+            if (rows.isEmpty()) continue;
+            all.add(new Line(section, null));
+            for (Row row : rows) all.add(new Line(section, row));
         }
-        return y + GAP;
+        int top = c.top() + 20;
+        int start = scroll.from(all.size(), capacity, x, top, w(), c.bottom() - top);
+        if (all.isEmpty()) {
+            c.wrap(tr("realm.none"), x, top, FADED);
+            return;
+        }
+        int end = Math.min(start + capacity, all.size());
+        for (int i = start; i < end; i++) {
+            Line line = all.get(i);
+            int y = top + (i - start) * ROW;
+            if (line.row != null) row(c, line.row, x, y);
+            else if (line.section == Section.COUNCIL) {
+                c.text(Component.translatableWithFallback("exile_core.ledger.realm.council", "Council"), x, y + 4, FADED);
+            } else {
+                String key = "realm." + line.section.name().toLowerCase(Locale.ROOT);
+                c.text(tr(key), x, y + 4, FADED);
+                c.hot().add(x, y, w(), ROW - 1, null, List.of(tr(key + ".tip")));
+            }
+        }
+        if (all.size() > capacity) {
+            int foot = c.bottom() - 11;
+            scroll.arrows(c.g(), c.font(), x, foot, capacity, c.hot());
+            c.right((start + 1) + "–" + end + "/" + all.size(), x + w(), foot, FADED);
+        }
     }
 
     private static void row(LedgerCtx c, Row r, int x, int y) {
@@ -89,6 +117,8 @@ final class RealmSpread {
             case HELD_AGAINST -> Items.ARROW;
             case SIGN -> Items.SPYGLASS;
             case SCHEME -> Items.INK_SAC;
+            case TABLE -> net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(
+                    net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("handcrafted", "oak_desk")).orElse(Items.MAP);
         });
     }
 }

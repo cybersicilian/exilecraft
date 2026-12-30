@@ -37,6 +37,7 @@ public final class RealmInit {
         RealmRoads.init();    // a realm's towns joined by roads to its capitals (Ian, 2026-12-03)
         RealmCourts.init();   // the courts over each town, for the law's warrants (docs/crime/realm.md)
         RealmPages.init();    // the Ledger's Realm page (#2318)
+        modBus.addListener(CouncilNetwork::register);
         RealmOrders.init();   // map-table folio & letter-reply realm orders (#2310)
         Archive.init(modBus);     // the Archive room's lectern: the Chronicle as bound volumes (#1428)
         RealmMap.init(modBus);

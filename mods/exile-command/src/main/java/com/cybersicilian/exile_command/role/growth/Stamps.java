@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_command.role.growth;
 
 import com.cybersicilian.exile_command.compat.CommonsTowns;
+import com.cybersicilian.exile.rules.command.StreetPlan;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -99,6 +100,31 @@ public final class Stamps {
         return catalogue(level, town).stream().filter(t -> t.blueprint().id().equals(id)).findFirst();
     }
 
+    /** Reuse one survey of stores and outstanding bills for every stamp and every length of street. */
+    public record Inventory(Map<ResourceLocation, Long> stock, Map<Item, Integer> claims) {
+        public static Inventory of(ServerLevel level, CommonsTowns.View town) {
+            var builds = TownBuilds.get(level).town(town.id());
+            return new Inventory(TownGrowth.stores(level, builds, town.hall()), TownGrowth.claims(level, builds));
+        }
+
+        public List<Integer> shortages(ServerLevel level, Template t) {
+            var steps = Fittings.steps(level, t.blueprint(), t.variant(), t.first());
+            if (steps.isEmpty()) return List.of();
+            var cost = steps.get().cost();
+            List<Integer> gaps = new ArrayList<>();
+            for (int i = 1; i <= StreetPlan.LIMIT; i++) {
+                long missing = 0;
+                for (var line : cost.entrySet()) {
+                    var key = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(line.getKey());
+                    long free = Math.max(0L, stock.getOrDefault(key, 0L) - claims.getOrDefault(line.getKey(), 0));
+                    missing += Math.max(0L, (long) i * line.getValue() - free);
+                }
+                gaps.add((int) Math.min(missing, Integer.MAX_VALUE));
+            }
+            return List.copyOf(gaps);
+        }
+    }
+
     /** What the town's stores lack to raise {@code t}, after what its works under way still owe, by item; empty when they can. */
     public static Map<Item, Integer> lacking(ServerLevel level, CommonsTowns.View town, Template t) {
         Optional<StageSteps.Steps> steps = Fittings.steps(level, t.blueprint(), t.variant(), t.first());
@@ -126,9 +152,36 @@ public final class Stamps {
             for (TownBuilds.Site s : b.sites.values()) Sites.rect(s).ifPresent(taken::add);
             taken.addAll(Sites.cut(b));
         });
+        for (int[] shop : CommonsTowns.shops(level, town.id()))
+            taken.add(new Sites.Rect(shop[0], shop[1], shop[2], shop[3]));
         if (taken.stream().anyMatch(r -> r.overlaps(rect, MARGIN))) return Optional.empty();
         return Sites.origin(level, rect, LiveGround.of(level, town), t.first())
                 .map(y -> new Sites.Placement(new BlockPos(rect.x0(), y, rect.z0()), rotation(turns)));
+    }
+
+    /** A visible, fully loaded street. Check its shore rim as the ground survey samples that too. */
+    public static int street(ServerLevel level, CommonsTowns.View town, Template t, int turns,
+                             StreetPlan.Lot start, StreetPlan.Lot end, java.util.function.Predicate<BlockPos> visible) {
+        if (turns < 0 || turns > 3) return 0;
+        var plan = StreetPlan.draw(t.first().size().getX(), t.first().size().getZ(), turns, start, end);
+        if (plan.tooLong() || Fittings.steps(level, t.blueprint(), t.variant(), t.first()).isEmpty()) return 0;
+        Optional<List<Sites.Placement>> survey = plan.survey(lot -> {
+            int x = lot.x() - plan.width() / 2, z = lot.z() - plan.depth() / 2;
+            BlockPos low = new BlockPos(x - 1, town.hall().getY(), z - 1);
+            BlockPos high = new BlockPos(x + plan.width(), town.hall().getY(), z + plan.depth());
+            if (!level.hasChunksAt(low, high) || !level.getWorldBorder().isWithinBounds(low)
+                    || !level.getWorldBorder().isWithinBounds(high) || !town.contains(lot.x(), lot.z())) return Optional.empty();
+            int y = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, lot.x(), lot.z());
+            if (!visible.test(new BlockPos(lot.x(), y - 1, lot.z()))) return Optional.empty();
+            return placement(level, town, t, lot.x(), lot.z(), turns);
+        });
+        if (survey.isEmpty()) return 0;
+        TownBuilds book = TownBuilds.get(level);
+        TownBuilds.Town settlement = book.town(town.id());
+        for (var lot : survey.get()) {
+            book.start(settlement, t.blueprint().id(), t.variant().name(), lot.origin(), lot.rotation());
+        }
+        return survey.get().size();
     }
 
     /** Stamps {@code t} there: a new site and its first work in the town's builds; empty when it can't stand there. */

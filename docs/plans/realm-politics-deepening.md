@@ -1,5 +1,7 @@
 # Realm economy and diplomacy: deepening to CK3 grade
 
+See [The Council](three-scales.md#the-council) for the implemented player controls, including the difference between a reserve, a road estimate and a treaty.
+
 Ian, 2026-12-02: "Let's flesh out the NPC mechanics, the CK3 mechanics, and the tower defense mechanics", then, of
 this lane: "I'm more interested in economic and diplomatic gameplay for the Ck3 slice over the internal affairs".
 So this plan is about **goods, coin and standing moving between towns, realms and the players' house**, as players

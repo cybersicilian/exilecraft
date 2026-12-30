@@ -150,9 +150,7 @@ final class PrepList {
     /** Picking up the banner or the glass puts down whatever else the hand held. */
     private void putDownTools(boolean up) {
         if (!up) return;
-        screen.watch.pickUp(false);
-        screen.input.armed = null;
-        screen.plans.drop();
+        screen.closeTools();
     }
 
     /**

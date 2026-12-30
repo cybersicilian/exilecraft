@@ -97,6 +97,16 @@ public final class TradePostBlockEntity extends BlockEntity implements KeepsStat
         return net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this);
     }
 
+    /** The parchment and the automated tray always sell to the same market. */
+    static SettlementData.Town buyer(ServerLevel level, BlockPos pos) {
+        return SettlementData.get(level.getServer()).nearest(level, pos, REACH).orElse(null);
+    }
+
+    /** The scroll, its delivery check and the till must all quote the same next unit. */
+    static long bid(com.cybersicilian.exile_commons.town.Settlement town, Commodity good) {
+        return TradePrices.bid(town.market, good, town.market.stock(good.id()), town.target(good), 1, false);
+    }
+
     public static void serverTick(Level level, BlockPos pos, BlockState state, TradePostBlockEntity post) {
         if (!(level instanceof ServerLevel server) || level.getGameTime() % 20 != 0) return;
         ItemStack input = post.inventory.getStackInSlot(0);
@@ -104,11 +114,11 @@ public final class TradePostBlockEntity extends BlockEntity implements KeepsStat
         Commodity commodity = EconomyData.commodityFor(input).orElse(null);
         if (commodity == null) return;
         SettlementData data = SettlementData.get(server.getServer());
-        SettlementData.Town town = data.nearest(server, pos, REACH).orElse(null);
+        SettlementData.Town town = buyer(server, pos);
         if (town == null || commodity.minTier().ordinal() > town.settlement.tier.ordinal()) return;
         TownStock.refresh(server, town);
         Market market = town.settlement.market;
-        long price = TradePrices.bid(market, commodity, market.stock(commodity.id()), town.settlement.target(commodity), 1, false);
+        long price = bid(town.settlement, commodity);
         if (price <= 0 || market.treasury() < price || !post.canPay(price)) return;
         ItemStack one = input.copyWithCount(1);
         if (!TownStock.put(server, town, one, true).isEmpty()) return;
@@ -121,7 +131,7 @@ public final class TradePostBlockEntity extends BlockEntity implements KeepsStat
         data.setDirty();
     }
 
-    private boolean canPay(long amount) {
+    boolean canPay(long amount) {
         long[] counts = Coins.split(amount);
         for (int i = 0; i < counts.length; i++) {
             ItemStack held = inventory.getStackInSlot(i + 1);

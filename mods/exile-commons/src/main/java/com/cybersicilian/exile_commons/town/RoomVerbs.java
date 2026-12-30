@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_commons.town;
 
 import com.cybersicilian.exile_commons.economy.CommodityRegistry;
+import com.cybersicilian.exile_commons.economy.Market;
 import com.cybersicilian.exile_commons.room.RoomCatalog;
 import com.cybersicilian.exile_commons.room.RoomCatalog.Does;
 import com.cybersicilian.exile_commons.room.RoomType;
@@ -64,8 +65,14 @@ public final class RoomVerbs {
 
     /** The two economies consume the same ordered work, including limited trade batches. */
     public static List<Open> production(Settlement s, CommodityRegistry goods) {
+        return production(s, goods, s.market, null);
+    }
+
+    /** Plan against the same shelves that earlier shifts just used. A forecast owns a private stock snapshot. */
+    private static List<Open> production(Settlement s, CommodityRegistry goods, Market stock,
+                                         WorkshopDay.Forecast forecast) {
         List<Open> work = open(s);
-        work.addAll(WorkshopOrders.plan(s, goods));
+        work.addAll(WorkshopOrders.plan(s, goods, stock, forecast));
         return work;
     }
 
@@ -160,18 +167,23 @@ public final class RoomVerbs {
      * level. Returns what was made. A trade the town works in the world ({@link Settlement#REAL_WORK}) makes nothing here.
      */
     public static Map<String, Double> work(Settlement s, CommodityRegistry goods, Map<String, Profession> professions) {
+        return work(s, goods, professions, s.market, null);
+    }
+
+    static Map<String, Double> work(Settlement s, CommodityRegistry goods, Map<String, Profession> professions,
+                                    Market stock, WorkshopDay.Forecast forecast) {
         Map<String, Double> made = new HashMap<>();
         int teach = 0;
-        for (Open o : production(s, goods)) {
+        for (Open o : production(s, goods, stock, forecast)) {
             RoomCatalog.Unlock u = o.unlock();
             switch (u.does()) {
-                case MAKE -> make(s, goods, o, made);
-                case COIN -> s.market.addTreasury(Math.round(u.amount() * o.rooms()));
+                case MAKE -> make(s, goods, o, made, stock, forecast);
+                case COIN -> stock.addTreasury(Math.round(u.amount() * o.rooms()));
                 case TEACH -> teach = Math.max(teach, (int) u.amount());
                 default -> { }
             }
         }
-        if (teach > 0) for (Townsperson p : s.people) {
+        if (forecast == null && teach > 0) for (Townsperson p : s.people) {
             Profession job = p.profession == null ? null : professions.get(p.profession);
             if (job == null || p.isChild(s.day) || p.level(job.skill()) >= teach) continue;
             p.addXp(job.skill(), Profession.xpForLevel(teach) - p.skillXp.getOrDefault(job.skill(), 0L));
@@ -179,17 +191,17 @@ public final class RoomVerbs {
         return made;
     }
 
-    private static void make(Settlement s, CommodityRegistry goods, Open o, Map<String, Double> made) {
+    private static void make(Settlement s, CommodityRegistry goods, Open o, Map<String, Double> made,
+                             Market stock, WorkshopDay.Forecast forecast) {
         RoomCatalog.Unlock u = o.unlock();
         if (goods.get(u.good()).isEmpty() || Settlement.REAL_WORK.test(s, u.trade())) return;
-        long workers = makeWorkers(s, u.trade());
-        double amount = Math.min(workers, (long) o.rooms() * Settlement.WORKERS_PER_ROOM) * u.amount();
-        for (Map.Entry<String, Double> in : u.from().entrySet()) {
-            if (in.getValue() > 0) amount = Math.min(amount, Math.max(0, s.market.stock(in.getKey())) / in.getValue());
-        }
+        int workers = Math.min((int) makeWorkers(s, u.trade()), o.rooms() * Settlement.WORKERS_PER_ROOM);
+        double amount = workers * u.amount();
+        amount = WorkshopDay.consume(s, goods, stock, u.good(), amount, u.from(), false, forecast);
         if (amount <= 0) return;
-        for (Map.Entry<String, Double> in : u.from().entrySet()) s.market.addStock(in.getKey(), -amount * in.getValue());
-        s.market.addStock(u.good(), amount);
+        // A room can add a second task for the same people. Count a crew once for that output.
+        if (forecast != null) forecast.hands.merge(u.good(), forecast.allocated.getOrDefault(u.good(), workers), Math::max);
+        stock.addStock(u.good(), amount);
         made.merge(u.good(), amount, Double::sum);
     }
 

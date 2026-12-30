@@ -1,0 +1,66 @@
+{
+  "style": "stamp",
+  "district": "residential",
+  "icon": "minecraft:red_bed",
+  "max_count": 0,
+  "trades": [],
+  "tags": [
+    "room:bunkroom",
+    "room:bedroom"
+  ],
+  "variants": [
+    {
+      "variant": "a",
+      "orientation": 0,
+      "stages": [
+        {
+          "stage": 0,
+          "act": 0,
+          "structure": "exile_command:blueprints/stamp/bunkroom",
+          "size": [
+            7,
+            8,
+            6
+          ],
+          "priority": 1,
+          "ground": -1,
+          "beds": 3,
+          "points": [
+            {
+              "kind": "door",
+              "pos": [
+                3,
+                1,
+                0
+              ]
+            },
+            {
+              "kind": "sleep",
+              "pos": [
+                1,
+                1,
+                3
+              ]
+            },
+            {
+              "kind": "sleep",
+              "pos": [
+                3,
+                1,
+                3
+              ]
+            },
+            {
+              "kind": "sleep",
+              "pos": [
+                5,
+                1,
+                3
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # Buildings by outline: commissions, bills and craftsfolk
 
+For the Command Post, citizen construction, priority, supply and holds shared with street plans, see [City Planning](plans/three-scales.md#city-planning).
+
 **Ian, 2026-12-18:** "professions require specific buildings to do; and you can build it yourself OR you can go into a
 birds eye view from the command post; place where you want the building and draw a minimally sized outline, Wayworks
 will generate what the building is based on what materials are commonly in stock, what skills workers have, etc., and

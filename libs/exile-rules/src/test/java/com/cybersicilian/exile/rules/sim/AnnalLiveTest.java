@@ -2,7 +2,17 @@ package com.cybersicilian.exile.rules.sim;
 
 import com.cybersicilian.exile.rules.realm.FeaturedFixture;
 import com.cybersicilian.exile.rules.realm.RealmFixture;
+import com.cybersicilian.exile.rules.realm.calc.Geo;
+import com.cybersicilian.exile.rules.realm.calc.Index;
+import com.cybersicilian.exile.rules.realm.model.Person;
+import com.cybersicilian.exile.rules.realm.step.CouncilOptions;
+import com.cybersicilian.exile.rules.realm.step.CouncilResults;
+import com.cybersicilian.exile.rules.realm.world.CompanyView;
+import com.cybersicilian.exile.rules.realm.world.PlayerOrder;
 import java.nio.file.Path;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import java.util.Optional;
 import java.util.concurrent.TimeUnit;
 import org.junit.jupiter.api.Test;
@@ -38,6 +48,57 @@ class AnnalLiveTest {
                     assertEquals(AnnalWire.ID, saved.token());
                 }
             }
+        }
+    }
+
+    @Test
+    void theCouncilsOrderReachesTheSeasonBeforeTheFirstMarketSync(@TempDir Path save) throws Exception {
+        var binary = Path.of(System.getProperty("exile.annal"));
+        var folder = save.resolve("council");
+        var f = FeaturedFixture.setup(27, 40);
+        var spec = new SimService.Spec(f.config(), f.lands(), FeaturedFixture.quotas(RealmFixture.points(27, 40)),
+                3, 12, Optional.empty());
+        var geo = Geo.of(f.lands());
+        SimClient.Save saved;
+        PlayerOrder order;
+        try (var wire = new AnnalWire(binary, folder);
+             var c = new SimClient(token -> wire, SimClient.Save.NEW, System.err::println, 10, () -> "")) {
+            c.make(spec);
+            await(c, 12);
+            assertTrue(wire.standaloneCompanies());
+            var start = new Index(c.records().orElseThrow(), f.world(), geo, f.config());
+            var home = f.lands().stream().map(l -> l.id()).filter(l -> start.barony(l).isEmpty())
+                    .filter(l -> start.tops().stream().anyMatch(t -> geo.hops(l, start.seat(t)) <= f.config().tuning().reachHops()))
+                    .findFirst().orElseThrow();
+            var member = new CompanyView.Member("one", Person.Sex.FEMALE, true);
+            var company = new CompanyView("c:one", Optional.of(home), List.of(member));
+            var report = new SimService.EconomyReport("world", Map.of(), Set.of(), List.of(company));
+            c.turn(report);
+            await(c, 13);
+            var state = c.records().orElseThrow();
+            var house = state.companies().getFirst().house();
+            var leader = state.seats().getFirst().person();
+            var ix = new Index(state, f.world(), geo, f.config());
+            assertEquals(Optional.of(leader), ix.barony(home).orElseThrow().holder());
+            var options = new CouncilOptions(ix, house, Optional.of(home), Optional.of(leader));
+            var target = ix.tops().stream().filter(options::canForge).findFirst().orElseThrow();
+            order = new PlayerOrder(house, PlayerOrder.Kind.FABRICATE, target.id().v());
+            c.deed("petition", order);
+            c.turn(report);
+            await(c, 14);
+            var past = c.look(14, 14).get(60, TimeUnit.SECONDS).getFirst();
+            assertTrue(new CouncilResults(c.records().orElseThrow(), past.events()).recorded(order));
+            saved = c.save();
+            assertTrue(saved.outbox().isEmpty());
+        }
+        try (var wire = new AnnalWire(binary, folder);
+             var c = new SimClient(token -> wire, saved, System.err::println, 10, () -> "")) {
+            await(c, 14);
+            var past = c.look(14, 14).get(60, TimeUnit.SECONDS).getFirst();
+            var state = c.records().orElseThrow();
+            assertTrue(new CouncilResults(state, past.events()).recorded(order));
+            assertEquals(1, state.claims().stream().filter(cl -> cl.house().equals(order.house())
+                    && cl.on().v() == order.target()).count());
         }
     }
 

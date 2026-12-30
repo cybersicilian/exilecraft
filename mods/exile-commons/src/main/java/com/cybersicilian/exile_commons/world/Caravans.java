@@ -5,7 +5,9 @@ import com.cybersicilian.exile_commons.ExileCommons;
 import com.cybersicilian.exile_commons.town.Transport;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.TreeMap;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
@@ -34,6 +36,31 @@ public final class Caravans {
         public boolean onTheRoad(long now) {
             return now >= leftAt && now < arrives;
         }
+    }
+
+    /** Last reported cargo still travelling, in game time. Stock is credited only by the economy on arrival. */
+    public record Traffic(boolean linked, List<Caravan> loads) {
+        public Traffic { loads = List.copyOf(loads); }
+
+        public Map<String, Integer> inboundTenths(UUID town) {
+            Map<String, Double> totals = new HashMap<>();
+            for (var c : loads) if (town.equals(c.to())) totals.merge(c.good(), c.cargo(), Double::sum);
+            Map<String, Integer> tenths = new TreeMap<>();
+            totals.forEach((id, n) -> tenths.put(id, (int) Math.floor(n * 10 + 1e-6)));
+            return Map.copyOf(tenths);
+        }
+    }
+
+    public static Traffic traffic(long tick) {
+        return traffic(System.currentTimeMillis() / 1000, tick, observed, moving);
+    }
+
+    static Traffic traffic(long now, long tick, long lastRead, List<Caravan> moving) {
+        // The link reads every 600 ticks. Allow one missed round, then stop advertising the last cargo.
+        boolean linked = lastRead > 0 && now >= lastRead && now - lastRead <= 65;
+        if (!linked) return new Traffic(false, List.of());
+        return new Traffic(true, moving.stream().filter(c -> c.onTheRoad(tick)
+                && Double.isFinite(c.cargo()) && c.cargo() > 0).toList());
     }
 
     private static volatile long observed;

@@ -1,56 +1,132 @@
 package com.cybersicilian.exile_command.role.growth;
 
+import com.cybersicilian.exile.rules.command.BuildQueue;
+import com.cybersicilian.exile_command.compat.CommonsBuilding;
 import com.cybersicilian.exile_command.compat.CommonsJobs;
 import com.cybersicilian.exile_command.compat.CommonsTowns;
 import com.cybersicilian.exile_command.net.BuildNetwork;
+import com.cybersicilian.exile_command.net.StampNetwork;
+import com.cybersicilian.exile_command.net.StampNetwork.Pin;
+import com.cybersicilian.exile_command.net.BuildNetwork.Feedback;
+import com.cybersicilian.exile_command.net.BuildNetwork.Need;
+import com.cybersicilian.exile_command.net.BuildNetwork.Phase;
+import com.cybersicilian.exile_command.role.PlanBook;
+import com.cybersicilian.exile_command.role.work.Mender;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
+import java.util.UUID;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.item.Item;
 
-/**
- * A town's works as its page shows them (docs/commissions.md): every building under way, how far along, and its bill
- * of materials, which is what the work still owes the stores beside what they hold. A line the stores can't cover is
- * marked when the town's craftsfolk can make the item ({@link BuildCrafts}), so the keeper knows whether to bring the
- * thing itself or the raw stock it is made of.
- */
+/** The same site order guides builders and the stores forecast. A site may still work with a partial bill. */
 public final class WorksBook {
     private WorksBook() {}
 
-    public static BuildNetwork.Works of(ServerLevel level, Optional<CommonsTowns.View> town, String note, String kind, String trade) {
-        if (town.isEmpty()) return new BuildNetwork.Works(false, note, kind, trade, 0, List.of());
-        CommonsTowns.View view = town.get();
-        int craftsfolk = CommonsJobs.count(level, view.hall(), BuildCrafts.CRAFTSFOLK);
-        Optional<TownBuilds.Town> builds = TownBuilds.get(level).existing(view.id());
-        if (builds.isEmpty()) return new BuildNetwork.Works(true, note, kind, trade, craftsfolk, List.of());
-        TownBuilds.Town t = builds.get();
-        Map<ResourceLocation, Long> stock = TownGrowth.stores(level, t, view.hall());
-        TownTemplates kept = TownTemplates.get(level);
-        List<BuildNetwork.Row> rows = new ArrayList<>();
-        // Newest first: the outline just drawn is the row the keeper wants.
-        List<TownBuilds.Work> works = new ArrayList<>(t.works.values());
-        for (int i = works.size() - 1; i >= 0 && rows.size() < BuildNetwork.MAX_ROWS; i--) {
-            TownBuilds.Work w = works.get(i);
-            TownBuilds.Site site = t.sites.get(w.site);
-            Optional<BuildWork.Job> job = site == null ? Optional.empty() : BuildWork.job(level, site, w);
-            if (job.isEmpty()) continue;
-            int steps = Math.max(1, job.get().steps().size());
-            List<BuildNetwork.Need> needs = new ArrayList<>();
-            for (Map.Entry<Item, Integer> e : BuildWork.owing(level, w, job.get()).entrySet()) {
-                ResourceLocation id = BuiltInRegistries.ITEM.getKey(e.getKey());
-                int have = (int) Math.min(Integer.MAX_VALUE, stock.getOrDefault(id, 0L));
-                needs.add(new BuildNetwork.Need(id.toString(), e.getValue(), have, have < e.getValue() && BuildCrafts.makeable(level, e.getKey())));
-            }
-            needs.sort(Comparator.comparingInt((BuildNetwork.Need n) -> Math.min(0, n.have() - n.need())).thenComparing(BuildNetwork.Need::item));
-            if (needs.size() > BuildNetwork.MAX_NEEDS) needs = new ArrayList<>(needs.subList(0, BuildNetwork.MAX_NEEDS));
-            rows.add(new BuildNetwork.Row(site.blueprint.toString(), kept.kind(site.blueprint),
-                    Math.min(100, w.cursor * 100 / steps), List.copyOf(needs)));
+    static boolean change(UUID town, TownBuilds.Town builds, BuildNetwork.Order msg) {
+        if (!town.equals(msg.townId()) || msg.change() < 0 || msg.change() >= BuildQueue.Change.values().length) return false;
+        var w = builds.works.get(msg.site());
+        return w != null && w.change(msg.stage(), msg.revision(), BuildQueue.Change.values()[msg.change()]);
+    }
+
+    public static boolean change(ServerLevel level, CommonsTowns.View town, BuildNetwork.Order msg) {
+        TownBuilds book = TownBuilds.get(level);
+        var t = book.existing(town.id()).orElse(null);
+        if (t == null || !change(town.id(), t, msg)) return false;
+        BuilderDispatch.refresh(PlanBook.get(level), t.works.get(msg.site()));
+        book.setDirty();
+        return true;
+    }
+
+    /** Give loaded footprints to the local planner. No bill scans, chunk requests or other towns. */
+    public static List<Pin> pins(ServerLevel level, UUID townId) {
+        var town = TownBuilds.get(level).existing(townId);
+        if (town.isEmpty()) return List.of();
+        List<Pin> result = new ArrayList<>();
+        for (var w : town.get().queue()) {
+            var s = town.get().sites.get(w.site);
+            if (s == null || !level.isLoaded(s.origin)) continue;
+            Sites.rect(s).ifPresent(r -> result.add(new Pin(w.site, s.blueprint.toString(), s.origin,
+                    r.x1() - r.x0(), r.z1() - r.z0(), w.policy.mode())));
+            if (result.size() >= StampNetwork.MAX_ROWS) break;
         }
-        return new BuildNetwork.Works(true, note, kind, trade, craftsfolk, rows);
+        return List.copyOf(result);
+    }
+
+    static int page(List<TownBuilds.Work> queue, int first, String focus) {
+        if (!focus.isEmpty()) {
+            for (int i = 0; i < queue.size(); i++) if (focus.equals(queue.get(i).site)) {
+                first = i;
+                break;
+            }
+        }
+        return Math.clamp(first, 0, Math.max(0, queue.size() - 1)) / BuildNetwork.MAX_ROWS * BuildNetwork.MAX_ROWS;
+    }
+
+    public static BuildNetwork.Works of(ServerLevel level, Optional<CommonsTowns.View> town, String note, String kind,
+                                        String trade, boolean sign, int start, Feedback feedback, String focus) {
+        if (town.isEmpty()) return new BuildNetwork.Works(false, note, kind, trade, 0, 0, 0, false,
+                BuildNetwork.Works.NONE.townId(), 0, 0, feedback, List.of());
+        var view = town.get();
+        int crafts = CommonsJobs.count(level, view.hall(), BuildCrafts.CRAFTSFOLK);
+        int hands = CommonsBuilding.builders(level, view);
+        int helpers = CommonsBuilding.helpers(level, view.id()).size();
+        var t = TownBuilds.get(level).existing(view.id()).orElse(null);
+        if (t == null || t.works.isEmpty()) return new BuildNetwork.Works(true, note, kind, trade, crafts, hands, helpers,
+                sign, view.id(), 0, 0, feedback, List.of());
+        var stock = new BuildQueue.Stock<>(TownGrowth.stores(level, t, view.hall()));
+        var kept = TownTemplates.get(level);
+        var plans = PlanBook.get(level);
+        List<BuildNetwork.Row> rows = new ArrayList<>();
+        var queue = t.queue();
+        queue.removeIf(w -> !t.sites.containsKey(w.site));
+        if (!focus.isEmpty() && queue.stream().noneMatch(w -> w.site.equals(focus))) feedback = Feedback.STALE;
+        int first = page(queue, start, focus);
+        for (int i = 0; i < queue.size() && rows.size() < BuildNetwork.MAX_ROWS; i++) {
+            TownBuilds.Work w = queue.get(i);
+            var site = t.sites.get(w.site);
+            var job = BuildWork.job(level, site, w);
+            List<Need> needs = bill(level, stock, w, job, i >= first);
+            if (i < first) continue;
+            int shortBy = needs.stream().mapToInt(n -> Math.max(0, n.need() - n.have())).sum();
+            int omitted = Math.max(0, needs.size() - BuildNetwork.MAX_NEEDS);
+            int assigned = 0;
+            for (long pos : w.issued.keySet()) {
+                var gap = plans.at(BlockPos.of(pos)).orElse(null);
+                if (gap != null && ConstructionSupply.issued(w, gap) && Mender.assigned(level, gap)) assigned++;
+            }
+            var detail = new BuildNetwork.Site(site.id, w.stage, w.policy.revision(), site.origin, w.policy.mode(),
+                    phase(level, site, w, job), assigned, w.skipped, shortBy, omitted);
+            int done = job.map(j -> BuildQueue.progress(w.cursor, w.outstanding.size(), w.skipped, j.steps().size())).orElse(0);
+            rows.add(new BuildNetwork.Row(site.blueprint.toString(), kept.kind(site.blueprint), done, detail,
+                    List.copyOf(needs.subList(0, needs.size() - omitted))));
+        }
+        return new BuildNetwork.Works(true, note, kind, trade, crafts, hands, helpers, sign, view.id(), first, queue.size(), feedback, rows);
+    }
+
+    private static List<Need> bill(ServerLevel level, BuildQueue.Stock<ResourceLocation> stock, TownBuilds.Work work,
+                                   Optional<BuildWork.Job> job, boolean visible) {
+        if (job.isEmpty()) return List.of();
+        List<Need> needs = new ArrayList<>();
+        for (var e : BuildWork.owing(level, work, job.get()).entrySet()) {
+            var id = BuiltInRegistries.ITEM.getKey(e.getKey());
+            int n = e.getValue(), have = stock.available(id, n, work.policy.paused());
+            if (visible) needs.add(new Need(id.toString(), n, have, have < n && BuildCrafts.makeable(level, e.getKey())));
+        }
+        needs.sort(Comparator.comparingInt((Need n) -> Math.min(0, n.have() - n.need())).thenComparing(Need::item));
+        return needs;
+    }
+
+    private static Phase phase(ServerLevel level, TownBuilds.Site s, TownBuilds.Work w, Optional<BuildWork.Job> job) {
+        if (job.isEmpty()) return Phase.UNAVAILABLE;
+        if (!level.isLoaded(s.origin)) return Phase.UNLOADED;
+        if (!w.grounded) return w.outstanding.isEmpty() ? Phase.PLANNED : Phase.GROUND;
+        var steps = job.get().steps();
+        if (steps.isEmpty()) return Phase.LAST;
+        int cursor = w.cursor - (w.outstanding.isEmpty() ? 0 : 1);
+        return Phase.valueOf(steps.get(Math.clamp(cursor, 0, steps.size() - 1)).phase().name());
     }
 }

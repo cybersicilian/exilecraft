@@ -36,6 +36,8 @@ public final class Settlement {
     private final Set<UUID> workedToday=new HashSet<>();
     public boolean workedToday(UUID person) { return workedToday.contains(person); }
 
+    void recordWork(UUID person) { workedToday.add(person); }
+
     /** Called after the customer paid for an outgoing sale. Never used for purchases by the town. */
     public java.util.function.ObjLongConsumer<UUID> retailReceipt=(keeper,copper)->{};
     public final UUID id;
@@ -274,7 +276,7 @@ public final class Settlement {
         // here it only reads how fed its people are, for their needs, and leaves its stores to the simulation.
         boolean simulated = SIMULATED.test(this);
         workedToday.clear();
-        if (!simulated) spoil(goods);
+        if (!simulated) spoil(goods, market);
         Map<String, Double> produced = simulated ? Map.of() : produce(goods, professions);
         Map<String, Double> stores = simulated ? Map.copyOf(market.stockView()) : Map.of();
         double[] food = eat(goods);
@@ -307,11 +309,15 @@ public final class Settlement {
     }
 
     /** The day's spoilage, each food at its rate scaled by the town's season (docs/seasons.md § N2). */
-    private void spoil(CommodityRegistry goods) {
-        double scale = SeasonYield.spoilScale(season);
+    double spoilShare(Commodity c) {
+        return c.spoil() <= 0 ? 0
+                : Math.min(1, c.spoil() * SeasonYield.spoilScale(season) * RoomVerbs.spoilFactor(this, c.id()));
+    }
+
+    void spoil(CommodityRegistry goods, Market stock) {
         for (Commodity c : goods.all()) {
-            double share = Math.min(1, c.spoil() * scale * RoomVerbs.spoilFactor(this, c.id()));   // a granary keeps seed (#3198)
-            if (share > 0) market.addStock(c.id(), -market.stock(c.id()) * share);
+            double share = spoilShare(c);
+            if (share > 0) stock.addStock(c.id(), -stock.stock(c.id()) * share);
         }
     }
 
@@ -348,48 +354,7 @@ public final class Settlement {
     }
 
     private Map<String, Double> produce(CommodityRegistry goods, Map<String, Profession> professions) {
-        Map<String, Double> made = new HashMap<>();
-        Map<String, Integer> seats = new HashMap<>();
-        for (Townsperson p : people) {
-            if (p.profession == null || p.isChild(day) || p.employed() || Absences.away(this, p)) {
-                continue; // a hired hand works their station, not their trade
-            }
-            Profession job = professions.get(p.profession);
-            if (job == null || REAL_WORK.test(this, p.profession)) {
-                continue; // no such trade, or the town works it in the world: its goods come as items
-            }
-            int used = seats.merge(job.workRoom().name(), 1, Integer::sum);
-            if (used > rooms.getOrDefault(job.workRoom(), 0) * WORKERS_PER_ROOM) {
-                continue; // no workplace left for them today
-            }
-            Map.Entry<String, Double> work = today(goods, job);
-            double amount = job.output() * Profession.levelFactor(p.level(job.skill())) * Mood.outputFactor(p.needs.mood())
-                    * RoomVerbs.yieldFactor(this, p.profession)   // a sawmill's boards, a smeltery's ingots (#3198)
-                    * WORK.applyAsDouble(this, p);
-            for (Map.Entry<String, Double> in : job.inputs().entrySet()) {
-                if (in.getValue() > 0) {
-                    double spare = market.stock(in.getKey())
-                            - (job.surplus() ? goods.get(in.getKey()).map(this::target).orElse(0.0) : 0);
-                    amount = Math.min(amount, Math.max(0, spare) / in.getValue());
-                }
-            }
-            if (amount <= 0) {
-                continue;
-            }
-            for (Map.Entry<String, Double> in : job.inputs().entrySet()) {
-                market.addStock(in.getKey(), -amount * in.getValue());
-            }
-            workedToday.add(p.id);
-            p.addXp(job.skill(), Math.round(amount * 10));
-            amount *= work.getValue(); // the land's yield this month: the work is the same, the harvest is not
-            if (amount <= 0) {
-                continue;
-            }
-            market.addStock(work.getKey(), amount);
-            made.merge(work.getKey(), amount, Double::sum);
-        }
-        RoomVerbs.work(this, goods, professions).forEach((good, n) -> made.merge(good, n, Double::sum));   // rooms' verbs (#3198)
-        return made;
+        return WorkshopDay.run(this, goods, professions, market, null);
     }
 
     /** Returns {fed fraction, distinct foods eaten, share of meals}. */

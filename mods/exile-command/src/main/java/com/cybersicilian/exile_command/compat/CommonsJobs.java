@@ -72,7 +72,8 @@ public final class CommonsJobs {
             }
             // The trades the town works first, most hands first; then the rest by name.
             rows.sort(Comparator.comparingInt((JobNetwork.Row r) -> -r.people()).thenComparing(JobNetwork.Row::trade));
-            return new JobNetwork.Book(jobless, rows.size() > JobNetwork.MAX_ROWS ? List.copyOf(rows.subList(0, JobNetwork.MAX_ROWS)) : rows);
+            return new JobNetwork.Book(s.id, jobless, List.copyOf(rows.subList(0, Math.min(rows.size(), JobNetwork.MAX_ROWS))),
+                    false, false);
         });
     }
 
@@ -136,6 +137,7 @@ public final class CommonsJobs {
         if (town.isEmpty()) return false;
         Settlement s = town.get().settlement;
         JobBook book = s.jobs;
+        if (!order.current(s.id, book)) return false;
         boolean trade = DailyTick.professions.containsKey(order.id());
         switch (order.act()) {
             case POSTS -> {

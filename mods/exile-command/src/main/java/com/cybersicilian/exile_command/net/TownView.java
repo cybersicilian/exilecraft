@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_command.net;
 
+import com.cybersicilian.exile.rules.work.SupplyCause;
 import com.cybersicilian.exile_command.ExileCommand;
 import java.util.ArrayList;
 import java.util.List;
@@ -12,13 +13,15 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
  * Server to client (#2440, #753): the town layer and town page of the post's strategy bar. Its work stations, each with
  * the hand working it (an entity id, -1 for none) and how it stands; its typed rooms with their floors' boxes and the
  * free bedrooms; its figures (people against beds, mood, safety, treasury, tier and what the next one lacks); and its
- * production chain readout (made, used, stock, makers, open trade). Sent on open and every 40 ticks while a view is open.
+ * production chain readout (made, used, stock, makers, market volume and constraints). Sent on open and every 40 ticks while a view is open.
  */
 public record TownView(List<Station> stations, List<Room> rooms, Figures figures, List<Good> goods)
         implements CustomPacketPayload {
     public static final Type<TownView> TYPE = new Type<>(ExileCommand.id("town_view"));
     public static final TownView NONE = new TownView(List.of(), List.of(), Figures.NONE, List.of());
     static final int MAX = 128;
+    // A full market can have more lines than the town has rooms. Bound it independently.
+    static final int MAX_GOODS = 256;
     public static final StreamCodec<FriendlyByteBuf, TownView> CODEC = StreamCodec.of(TownView::write, TownView::read);
 
     public TownView(List<Station> stations, List<Room> rooms, Figures figures) {
@@ -34,7 +37,8 @@ public record TownView(List<Station> stations, List<Room> rooms, Figures figures
     public record Room(String type, BlockPos min, BlockPos max, boolean freeBed) {}
 
     /** One row of the goods chain readout (rates in tenths of a unit per day, #753). */
-    public record Good(String id, int madeTenths, int usedTenths, int stock, int makers, String openTrade) {
+    public record Good(String id, int madeTenths, int usedTenths, int stock, int makers, long traded,
+                       SupplyCause cause, String subject, int supply, int shortDays, int metPercent) {
         public int netTenths() { return madeTenths - usedTenths; }
     }
 
@@ -84,7 +88,7 @@ public record TownView(List<Station> stations, List<Room> rooms, Figures figures
         b.writeVarInt(f.lacksPeople());
         b.writeVarInt(Math.min(8, f.lacks().size()));
         for (String l : f.lacks().subList(0, Math.min(8, f.lacks().size()))) b.writeUtf(l, 32);
-        List<Good> g = v.goods.subList(0, Math.min(MAX, v.goods.size()));
+        List<Good> g = v.goods.subList(0, Math.min(MAX_GOODS, v.goods.size()));
         b.writeVarInt(g.size());
         for (Good good : g) {
             b.writeUtf(good.id(), 48);
@@ -92,7 +96,12 @@ public record TownView(List<Station> stations, List<Room> rooms, Figures figures
             b.writeVarInt(good.usedTenths());
             b.writeVarInt(good.stock());
             b.writeVarInt(good.makers());
-            b.writeUtf(good.openTrade(), 32);
+            b.writeVarLong(good.traded());
+            b.writeEnum(good.cause());
+            b.writeUtf(good.subject(), 64);
+            b.writeVarInt(good.supply());
+            b.writeVarInt(good.shortDays());
+            b.writeByte(good.metPercent());
         }
     }
 
@@ -110,10 +119,11 @@ public record TownView(List<Station> stations, List<Room> rooms, Figures figures
         n = cap(b.readVarInt(), 8);
         List<String> lacks = new ArrayList<>(n);
         for (int i = 0; i < n; i++) lacks.add(b.readUtf(32));
-        n = cap(b.readVarInt(), MAX);
+        n = cap(b.readVarInt(), MAX_GOODS);
         List<Good> goods = new ArrayList<>(n);
         for (int i = 0; i < n; i++) {
-            goods.add(new Good(b.readUtf(48), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readUtf(32)));
+            goods.add(new Good(b.readUtf(48), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readVarLong(),
+                    b.readEnum(SupplyCause.class), b.readUtf(64), b.readVarInt(), b.readVarInt(), b.readByte()));
         }
         return new TownView(List.copyOf(stations), List.copyOf(rooms),
                 new Figures(people, free, mood, safety, treasury, tier, next, lacksPeople, List.copyOf(lacks)),

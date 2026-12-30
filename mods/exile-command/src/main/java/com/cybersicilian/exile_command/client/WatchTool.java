@@ -52,15 +52,17 @@ final class WatchTool {
     }
 
     void pickUp(boolean up) {
-        posting = up;
-        picked = -1;
-        if (up) {
-            shown = true;
-            screen.input.armed = null;
-            screen.plans.drop();
-            screen.prep.placingRally = false;
-            screen.prep.placingFire = false;
+        if (!up) {
+            drop();
+            return;
         }
+        screen.closeTools();
+        shown = posting = true;
+    }
+
+    void drop() {
+        posting = false;
+        picked = -1;
     }
 
     boolean key(int key) {

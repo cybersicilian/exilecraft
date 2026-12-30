@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_command.net;
 
+import com.cybersicilian.exile.rules.command.StreetPlan;
 import com.cybersicilian.exile_command.ExileCommand;
+import com.cybersicilian.exile_command.compat.CommonsBuilding;
 import com.cybersicilian.exile_command.compat.CommonsTowns;
 import com.cybersicilian.exile_command.order.Lookout;
 import com.cybersicilian.exile_command.post.PostRules;
@@ -11,7 +13,11 @@ import com.cybersicilian.exile_core.cue.Why;
 import io.netty.buffer.ByteBuf;
 import java.util.ArrayList;
 import java.util.List;
+import com.cybersicilian.exile.rules.command.BuildQueue;
+import com.cybersicilian.exile_command.role.growth.WorksBook;
 import java.util.Optional;
+import java.util.UUID;
+import net.minecraft.core.UUIDUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -19,7 +25,6 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.level.levelgen.Heightmap;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
@@ -34,34 +39,71 @@ public final class StampNetwork {
     private StampNetwork() {}
 
     /** The most templates sent to a view. */
-    public static final int MAX_ROWS = 16;
+    public static final int MAX_ROWS = 128;
 
-    /** One template: its blueprint id, the item it is drawn by ("" for none), its footprint unturned, and how many items the stores lack for it. */
-    public record Row(String id, String icon, int width, int depth, int lacking) {
+    /** Shortages by street length, after all open bills. Each index covers the whole line of lots. */
+    public record Row(String id, String icon, int width, int depth, List<Integer> shortages, List<String> rooms) {
+        public Row {
+            shortages = List.copyOf(shortages);
+            rooms = List.copyOf(rooms);
+            if (shortages.size() != StreetPlan.LIMIT || width < 1 || depth < 1)
+                throw new IllegalArgumentException("Incomplete template");
+        }
+        public int lacking() { return shortages.getFirst(); }
         static final StreamCodec<ByteBuf, Row> CODEC = StreamCodec.composite(ByteBufCodecs.stringUtf8(128), Row::id,
                 ByteBufCodecs.stringUtf8(128), Row::icon, ByteBufCodecs.VAR_INT, Row::width, ByteBufCodecs.VAR_INT, Row::depth,
-                ByteBufCodecs.VAR_INT, Row::lacking, Row::new);
+                ByteBufCodecs.VAR_INT.apply(ByteBufCodecs.list(StreetPlan.LIMIT)), Row::shortages,
+                ByteBufCodecs.stringUtf8(48).apply(ByteBufCodecs.list(8)), Row::rooms, Row::new);
     }
 
-    /** Server to client: the post's town's templates; {@code town} false when the post stands in no town. */
-    public record Book(boolean town, List<Row> rows) implements CustomPacketPayload {
+    /** Small outlines for the planning view. Detailed bills stay on demand. */
+    public record Pin(String site, String blueprint, BlockPos origin, int width, int depth, BuildQueue.Mode mode) {
+        static final StreamCodec<ByteBuf, Pin> CODEC = StreamCodec.composite(
+                ByteBufCodecs.stringUtf8(64), Pin::site, ByteBufCodecs.stringUtf8(128), Pin::blueprint,
+                BlockPos.STREAM_CODEC, Pin::origin, ByteBufCodecs.VAR_INT, Pin::width, ByteBufCodecs.VAR_INT, Pin::depth,
+                ByteBufCodecs.VAR_INT.map(i -> BuildQueue.Mode.values()[i], BuildQueue.Mode::ordinal), Pin::mode, Pin::new);
+
+        public BlockPos middle() { return origin.offset(width / 2, 0, depth / 2); }
+    }
+
+    public record Book(boolean town, List<Row> rows, UUID townId, List<Pin> pins, String feedback, int sites) implements CustomPacketPayload {
+        public Book {
+            rows = List.copyOf(rows);
+            pins = List.copyOf(pins);
+        }
+        /** Prefer a plan the stores can afford. A captured or locked template need never be guessed from its name. */
+        public int forRoom(String room) {
+            int best = -1;
+            for (int i = 0; i < rows.size(); i++) {
+                Row row = rows.get(i);
+                if (!row.rooms().contains(room)) continue;
+                if (best < 0 || row.lacking() < rows.get(best).lacking()
+                        || row.lacking() == rows.get(best).lacking()
+                        && row.width() * row.depth() < rows.get(best).width() * rows.get(best).depth()) best = i;
+            }
+            return best;
+        }
+        public Book(boolean town, List<Row> rows) { this(town, rows, new UUID(0, 0), List.of(), "", 0); }
+        Book reply(String message, int count) { return new Book(town, rows, townId, pins, message, count); }
         public static final Book NONE = new Book(false, List.of());
         public static final Type<Book> TYPE = new Type<>(ExileCommand.id("stamp_book"));
         public static final StreamCodec<ByteBuf, Book> CODEC = StreamCodec.composite(ByteBufCodecs.BOOL, Book::town,
-                Row.CODEC.apply(ByteBufCodecs.list(MAX_ROWS)), Book::rows, Book::new);
+                Row.CODEC.apply(ByteBufCodecs.list(MAX_ROWS)), Book::rows, UUIDUtil.STREAM_CODEC, Book::townId,
+                Pin.CODEC.apply(ByteBufCodecs.list(MAX_ROWS)), Book::pins,
+                ByteBufCodecs.stringUtf8(24), Book::feedback, ByteBufCodecs.VAR_INT, Book::sites, Book::new);
 
-        @Override
-        public Type<Book> type() { return TYPE; }
+        @Override public Type<Book> type() { return TYPE; }
     }
 
-    /** Client to server: stamp template {@code id} centred on {@code at}, turned {@code turns} quarters; an empty id only asks for the book. */
-    public record Order(String id, BlockPos at, int turns) implements CustomPacketPayload {
+    /** Only endpoints are sent. The town recomputes the lots with the actual template and the current sight line. */
+    public record Order(String id, BlockPos at, BlockPos end, int turns) implements CustomPacketPayload {
+        public Order(String id, BlockPos at, int turns) { this(id, at, at, turns); }
         public static final Type<Order> TYPE = new Type<>(ExileCommand.id("stamp_order"));
         public static final StreamCodec<ByteBuf, Order> CODEC = StreamCodec.composite(ByteBufCodecs.stringUtf8(128), Order::id,
-                BlockPos.STREAM_CODEC, Order::at, ByteBufCodecs.VAR_INT, Order::turns, Order::new);
+                BlockPos.STREAM_CODEC, Order::at, BlockPos.STREAM_CODEC, Order::end,
+                ByteBufCodecs.VAR_INT, Order::turns, Order::new);
 
-        @Override
-        public Type<Order> type() { return TYPE; }
+        @Override public Type<Order> type() { return TYPE; }
     }
 
     /** Client to server: keep a copy of the building boxed between ground spots {@code a} and {@code b} (#3188). */
@@ -89,24 +131,34 @@ public final class StampNetwork {
         if (!PostRules.commons()) return Book.NONE;
         Optional<CommonsTowns.View> town = Stamps.townAt(level, post);
         if (town.isEmpty()) return Book.NONE;
+        var stock = Stamps.Inventory.of(level, town.get());
         List<Row> rows = new ArrayList<>();
         for (Stamps.Template t : Stamps.catalogue(level, town.get())) {
             if (rows.size() >= MAX_ROWS) break;
-            int lacking = Stamps.lacking(level, town.get(), t).values().stream().mapToInt(Integer::intValue).sum();
-            rows.add(new Row(t.blueprint().id().toString(), t.blueprint().icon(), t.first().size().getX(), t.first().size().getZ(), lacking));
+            var gaps = stock.shortages(level, t);
+            if (!gaps.isEmpty()) rows.add(new Row(t.blueprint().id().toString(), t.blueprint().icon(),
+                    t.first().size().getX(), t.first().size().getZ(), gaps,
+                    t.blueprint().tags().stream().filter(k -> k.startsWith("room:") && k.length() <= 53)
+                            .map(k -> k.substring(5)).sorted().limit(8).toList()));
         }
-        return new Book(true, rows);
+        return new Book(true, rows, town.get().id(), WorksBook.pins(level, town.get().id()), "", 0);
     }
 
     private static void order(ServerPlayer p, Order msg) {
         Sessions.Session s = Sessions.get(p);
         if (s == null || p.serverLevel().dimension() != s.dimension()) return;
         ServerLevel level = p.serverLevel();
-        if (!msg.id().isEmpty() && !stamp(p, s, msg)) {
-            Cue.no(p, msg.at(), Why.PLACE);
+        if (!PostRules.commons()) return;
+        if (msg.id().isEmpty()) {
+            PacketDistributor.sendToPlayer(p, book(level, s.post()));
             return;
         }
-        PacketDistributor.sendToPlayer(p, book(level, s.post()));
+        var town = Stamps.townAt(level, s.post());
+        boolean sign = town.isPresent() && CommonsBuilding.mayPlan(p, s, town.get());
+        int count = sign ? stamp(p, s, msg, town.get()) : 0;
+        if (count == 0) Cue.no(p, s.post(), Why.PLACE);
+        var current = book(level, s.post());
+        PacketDistributor.sendToPlayer(p, current.reply(!sign ? "rank" : count == 0 ? "blocked" : "planned", count));
     }
 
     /** Keeps a copy of the boxed building when the post can see both corners and the box is the town's. */
@@ -116,26 +168,22 @@ public final class StampNetwork {
         ServerLevel level = p.serverLevel();
         Optional<CommonsTowns.View> town = Stamps.townAt(level, s.post());
         Lookout look = PostRules.lookout(level, p, s.post(), s.range());
-        boolean kept = town.isPresent() && look.reachesBlock(level, msg.a().below()) && look.reachesBlock(level, msg.b().below())
+        boolean sign = town.isPresent() && CommonsBuilding.mayPlan(p, s, town.get());
+        boolean kept = sign && level.isLoaded(msg.a()) && level.isLoaded(msg.b()) && look.reachesBlock(level, msg.a().below()) && look.reachesBlock(level, msg.b().below())
                 && com.cybersicilian.exile_command.role.growth.TownTemplates.get(level)
                         .capture(level, town.get(), msg.a(), msg.b(), Math.min(town.get().act(), 9)).isPresent();
-        if (!kept) Cue.no(p, msg.a(), Why.PLACE);
-        PacketDistributor.sendToPlayer(p, book(level, s.post()));
+        if (!kept) Cue.no(p, s.post(), Why.PLACE);
+        PacketDistributor.sendToPlayer(p, book(level, s.post()).reply(!sign ? "rank" : kept ? "captured" : "uncopied", 0));
     }
 
-    /** Stamps the order's template when the post can see its spot and it can stand there. */
-    private static boolean stamp(ServerPlayer p, Sessions.Session s, Order msg) {
+    private static int stamp(ServerPlayer p, Sessions.Session s, Order msg, CommonsTowns.View town) {
         ServerLevel level = p.serverLevel();
         ResourceLocation id = ResourceLocation.tryParse(msg.id());
-        if (id == null || !PostRules.commons() || !level.isLoaded(msg.at())) return false;
-        Optional<CommonsTowns.View> town = Stamps.townAt(level, s.post());
-        if (town.isEmpty()) return false;
-        Optional<Stamps.Template> t = Stamps.template(level, town.get(), id);
-        if (t.isEmpty()) return false;
-        BlockPos ground = new BlockPos(msg.at().getX(), level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, msg.at().getX(), msg.at().getZ()),
-                msg.at().getZ());
+        if (id == null || !level.isLoaded(msg.at())) return 0;
+        var template = Stamps.template(level, town, id);
+        if (template.isEmpty()) return 0;
         Lookout look = PostRules.lookout(level, p, s.post(), s.range());
-        if (!look.reachesBlock(level, ground.below())) return false;
-        return Stamps.stamp(level, town.get(), t.get(), msg.at().getX(), msg.at().getZ(), msg.turns()).isPresent();
+        return Stamps.street(level, town, template.get(), msg.turns(), new StreetPlan.Lot(msg.at().getX(), msg.at().getZ()),
+                new StreetPlan.Lot(msg.end().getX(), msg.end().getZ()), pos -> look.reachesBlock(level, pos));
     }
 }

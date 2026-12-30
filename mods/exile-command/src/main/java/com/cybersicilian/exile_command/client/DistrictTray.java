@@ -79,7 +79,24 @@ final class DistrictTray {
         return false;
     }
 
+    private boolean fromJobs;
+
+    void forJob(DistrictKind kind) {
+        screen.tool(GLFW.GLFW_KEY_K);
+        picked = kind;
+        fromJobs = true;
+        screen.toast(Component.translatable("city.exile_command.draw_job",
+                Component.translatable("district.exile_command." + kind.id())));
+    }
+
+    private void putDown() {
+        boolean back = fromJobs;
+        drop();
+        if (back) screen.townPage.afterPlan(true);
+    }
+
     void drop() {
+        fromJobs = false;
         picked = null;
         dragFrom = null;
         road.clear();
@@ -87,16 +104,15 @@ final class DistrictTray {
 
     boolean key(int key) {
         if (key == GLFW.GLFW_KEY_K) {
-            open = !open;
-            if (!open) drop();
+            screen.tool(GLFW.GLFW_KEY_K);
             return true;
         }
         if (key == GLFW.GLFW_KEY_ENTER && picked == DistrictKind.ROAD && !road.isEmpty()) {
             sendRoad();
             return true;
         }
-        if (key == GLFW.GLFW_KEY_ESCAPE && picked != null) {
-            drop();
+        if (key == GLFW.GLFW_KEY_ESCAPE && (picked != null || fromJobs)) {
+            putDown();
             return true;
         }
         return false;
@@ -147,7 +163,7 @@ final class DistrictTray {
             return true;
         }
         if (button == 1 && picked != null && !screen.input.turned()) {
-            drop();
+            putDown();
             return true;
         }
         return false;

@@ -135,7 +135,12 @@ final class AnnalGrowth {
     /** A town in sight's works, in order: key, plan, how far each has gone, and its steps' goods once a session. */
     private static List<Object> works(ServerLevel level, TownBuilds.Town t) {
         List<Object> out = new ArrayList<>();
-        for (TownBuilds.Work w : t.works.values()) {
+        for (TownBuilds.Work w : t.queue()) {
+            // The seen report replaces the active queue. Resend the recipe on resuming a held site.
+            if (w.policy.paused()) {
+                SENT.remove(w);
+                continue;
+            }
             TownBuilds.Site site = t.sites.get(w.site);
             Optional<BuildWork.Job> job = site == null ? Optional.empty() : BuildWork.job(level, site, w);
             if (job.isEmpty()) continue;
@@ -201,7 +206,7 @@ final class AnnalGrowth {
                     book.upgrade(t, s); // an upgrade Annal began while nobody was near
                     work = t.works.get(key);
                 }
-                if (work.stage != stage) continue;
+                if (work.stage != stage || work.policy.paused()) continue;
                 work.due = due;
                 SENT.remove(work); // Annal may raise it while away and forget its steps: send them again when seen
             }

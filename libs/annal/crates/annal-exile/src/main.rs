@@ -116,7 +116,8 @@ impl Server {
             "my_worlds" => {
                 return Ok(match &self.ledger {
                     None => json!([]),
-                    Some(l) => json!([{"id":1,"name":"world","turn":l.turn,"until":l.until}]),
+                    Some(l) => json!([{"id":1,"name":"world","turn":l.turn,"until":l.until,
+                        "standalone_companies":true}]),
                 });
             }
             "create_world" if self.ledger.is_none() => {
@@ -193,7 +194,13 @@ impl Server {
                         let report = string(&a[2])?;
                         let events = if report.contains("\"economy\"") {
                             let r: Value = serde_json::from_str(report).map_err(err)?;
-                            let held = self.towns.as_ref().ok_or("missing towns")?.held(&r);
+                            // A roster alone overlays no economic towns. Keep the simulated settlements
+                            // and advance their history even before this process sees its first town snapshot.
+                            let held = if r["lands"].as_object().is_some_and(|lands| lands.is_empty()) {
+                                Vec::new()
+                            } else {
+                                self.towns.as_ref().ok_or("missing towns")?.held(&r)
+                            };
                             world
                                 .on_economy(
                                     &held,

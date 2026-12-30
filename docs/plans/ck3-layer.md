@@ -1,5 +1,7 @@
 # The CK3 layer: houses, titles, claims, succession and intrigue
 
+See [The Council](three-scales.md#the-council) for the Survey Desk, local and live access, offices, signatures and seasonal results.
+
 Ian, 2026-12-05: "Build out CK3 layer." The economy-and-diplomacy plan ([realm-politics-deepening.md](realm-politics-deepening.md))
 covers goods, coin, pacts and tribute; this plan covers the Crusader Kings side that players live in: a house, a title,
 a claim to press, a succession, and plots that other characters take part in as well. Politics live in the realm rules

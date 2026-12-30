@@ -149,6 +149,7 @@ public final class LedgerScreen extends Screen {
     private final WorksPage worksPage = new WorksPage();
     private ChartSpread chartSpread;
     private HistorySpread historySpread;
+    private final RealmSpread realmSpread = new RealmSpread();
     private final CataloguePage cataloguePage = new CataloguePage(this);
     private final RecipesPage recipesPage = new RecipesPage(this);
     private final PlanPage planPage = new PlanPage(this);
@@ -459,7 +460,7 @@ public final class LedgerScreen extends Screen {
             case WORKS -> worksPage.draw(c);
             case BODY -> BodyPage.draw(c);
             case COMPANY -> CompanySpread.draw(c);
-            case REALM -> RealmSpread.draw(c);
+            case REALM -> realmSpread.draw(c);
             case PLACES -> placesPage().draw(c);
             case FISHING -> fishGallery().draw(c, this::toBestiary);
             case CATALOGUE, RECIPES, PLAN -> things().draw(c);
@@ -694,6 +695,7 @@ public final class LedgerScreen extends Screen {
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
         if (film != null) return true;
+        if (spread == Spread.REALM && realmSpread.scroll(mouseX / k, mouseY / k, scrollY)) return true;
         ListSearch<?> search = search();
         if (spread == Spread.MULTIBLOCKS && mouseX / k >= rx && !book.hover((int) (mouseX / k), (int) (mouseY / k))) {
             // Some trackpads report a shifted vertical wheel on the horizontal axis.
@@ -762,6 +764,7 @@ public final class LedgerScreen extends Screen {
         }
         if (settings.keyPressed(spread, keyCode, scanCode)) return true;
         if (spread == Spread.DIARY && diaryPage.key(keyCode)) return true;
+        if (spread == Spread.REALM && realmSpread.key(keyCode)) return true;
         if (spread == Spread.TREE && advancementsPage().key(keyCode)) return true;
         if (spread == Spread.GUIDES && guides().key(keyCode, scanCode, modifiers)) return true;
         ListSearch<?> search = search();

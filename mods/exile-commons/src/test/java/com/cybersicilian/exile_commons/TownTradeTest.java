@@ -178,6 +178,50 @@ class TownTradeTest {
     }
 
     @Test
+    void theNextUnitShowsWhyAFreePassageWouldMatterWithoutMovingAnyGoods() {
+        Stall a = stall(new Market(5_000), 2);
+        Stall b = stall(new Market(5_000), 50);
+        a.market().setStock("ingots", 100);
+        Commodity c = GOODS.require("ingots");
+        var route = link(a, b, Kind.TRAIL);
+        double delivery = 1 - route.built.loss;
+        Coffer keeper = new Coffer(0);
+        var high = new Terms(10_000, keeper);
+        var blocked = TownTrade.quote(c, a, b, delivery, high);
+        assertEquals(TownTrade.Barrier.TOLL, blocked.barrier());
+        var free = TownTrade.quote(c, a, b, delivery, Terms.FREE);
+        assertTrue(free.possible());
+        assertEquals(free.price(), blocked.price());
+        assertEquals(10_000_000, blocked.tollMilli());
+        assertEquals(100, a.market().stock("ingots"));
+        assertEquals(0, b.market().stock("ingots"));
+        assertEquals(0, keeper.treasury());
+        assertEquals(5_000, b.market().treasury());
+        assertTrue(TownTrade.haul(route, a, b, GOODS, high).isEmpty());
+        var sent = TownTrade.haul(route, a, b, GOODS, Terms.FREE);
+        assertFalse(sent.isEmpty());
+        assertEquals(c.id(), sent.getFirst().commodity());
+    }
+
+    @Test
+    void aReleasedReserveIsDistinctFromCreditAndFromThePrice() {
+        Stall a = stall(new Market(0), 2);
+        Stall b = stall(new Market(0), 50);
+        a.market().setStock("grain", 100);
+        a.market().setStock("ingots", 100);
+        Commodity food = GOODS.require("grain"), metal = GOODS.require("ingots");
+        Stall held = new Stall(a.id(), a.market(), a.target(), c -> 100);
+        assertEquals(TownTrade.Barrier.RESERVE, TownTrade.quote(food, held, b, 1, Terms.FREE).barrier());
+        var q = TownTrade.quote(food, a, b, 1, Terms.FREE);
+        assertTrue(q.possible() && q.credit());
+        assertEquals(TownTrade.Barrier.FUNDS, TownTrade.quote(metal, a, b, 1, Terms.FREE).barrier());
+        assertEquals(TownTrade.Barrier.PRICE, TownTrade.quote(food, a, b, 0, Terms.FREE).barrier());
+        assertEquals(TownTrade.Barrier.CLOSED, TownTrade.quote(food, a, b, 1, Terms.CLOSED).barrier());
+        b.market().setStock(food.id(), b.target().applyAsDouble(food));
+        assertEquals(TownTrade.Barrier.FULL, TownTrade.quote(food, a, b, 1, Terms.FREE).barrier());
+    }
+
+    @Test
     void tollsGoToTheKeeperAndAHighTollStopsTrade() {
         Stall a = stall(new Market(5_000), 2);
         Stall b = stall(new Market(5_000), 50);

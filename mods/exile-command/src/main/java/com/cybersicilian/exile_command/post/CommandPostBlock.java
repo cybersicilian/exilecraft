@@ -2,6 +2,11 @@ package com.cybersicilian.exile_command.post;
 
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
+import com.cybersicilian.exile_core.cue.Words;
+import com.cybersicilian.exile_command.CommandConfig;
+import java.util.List;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.TooltipFlag;
 
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
@@ -32,6 +37,12 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * Broken, it gives the glass back.
  */
 public final class CommandPostBlock extends Block {
+    @Override public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> lines, TooltipFlag flag) {
+        if (PostRules.commons()) lines.add(Component.translatable("message.exile_command.room_hint"));
+        lines.add(Component.translatable("message.exile_command.height_hint", CommandConfig.minElevation()));
+        lines.add(Component.translatable("message.exile_command.controls_hint"));
+    }
+
     /** A spotter's glass is fitted. */
     public static final BooleanProperty SPOTTER = BooleanProperty.create("spotter");
 
@@ -82,6 +93,8 @@ public final class CommandPostBlock extends Block {
         Optional<Component> problem = PostRules.problem(server, pos);
         if (problem.isPresent()) {
             Cue.no(sp, pos, Why.PLACE);
+            // Inspect the survey on the table. Keep the actual height and required height together.
+            Words.read(sp, getName(), problem.get());
             return InteractionResult.CONSUME;
         }
         Sessions.open(sp, pos);

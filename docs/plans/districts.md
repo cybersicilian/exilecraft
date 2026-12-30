@@ -1,5 +1,7 @@
 # Districts: zoning a town from the Command Post (plan)
 
+For planning a street, drawing roads and getting a crew to the new work, see [City Planning](three-scales.md#city-planning).
+
 Ian, 2026-12-06: "in cities and settlements I manage I'd like to be able to set up districts for npcs to auto log,
 auto farm, build mines (with ramps), roads, designate as residential or commercial districts, etc".
 
