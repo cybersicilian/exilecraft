@@ -402,6 +402,104 @@ work/zippublic/evidence.zip. Run `python3 -B verify.py` in a fresh
 extraction. REPLAY describes the isolated runs. No release defaults
 or content changed.
 
+## Reading Classes and Models
+
+The #3709 replay compared two independent patches against unchanged
+SecureJarHandler 3.0.8. Both matched the complete .8 Light input check
+above, including all 638,527 files, 55,767 directories, ordering, sizes,
+sampled seeks, metadata and content. JarContents returned the same
+packages, services and sampled resources, including nested archives.
+Neither patch changes which classes initialize or which models bake.
+
+### Reusing an Archive Index
+
+The first patch moves the stock filesystem walk out of the measured
+launch. A private preparation step creates immutable directory images
+for the same 404 archives. The other 14 keep their original mounts.
+The images take 35,064,020 bytes. Preparation took 17.60 s of main
+thread CPU under C1, including 14.93 s to hash 1,763,935,801 bytes.
+This one-time cost is separate from all repeated mount timings below.
+
+The fixture checks the image against an independent list of SHA-256
+digests and matches the runtime, time zone and archive digest in the
+verified image. It restores implicit directory times at mount. A missing,
+empty or modified index fell back to the original provider. So did a
+time zone change and a replacement archive with the same length and
+modification time. The latter exposed its new content. Rebuilding its
+index restored the optimized path.
+
+The timed comparisons use normal JVM tiered compilation for **both**
+arms. C1 alone imposed a large checksum cost. The client launcher does
+not set that limit. Keep G1, one active processor and string deduplication
+as in the earlier isolated probes. Each comparison runs stock, patch,
+patch, stock in fresh JVMs. Each value below averages two JVMs at the
+end of the read workload. Heap is used heap after collection and process
+is absolute macOS physical footprint. All values are MiB.
+
+Heap limits | Stock heap | Reused heap | Stock process | Reused process
+--- | ---: | ---: | ---: | ---:
+96–480 MiB | 202.87 | 137.62 | 532.09 | 452.07
+480 MiB fixed | 202.79 | 137.79 | 572.97 | 571.11
+
+Relative to each JVM's own warmup, the patch saved 65.12–65.48 MiB
+of retained heap. After reading, the process used 75.56 and 84.48 MiB
+less with flexible commitment. With fixed commitment it used 0.30 MiB
+more in one pair and 4.02 MiB less in the other. The early fixed-heap
+result of 59–60 MiB less immediately after mount did not persist.
+
+Opening the archives allocated 161 MiB versus 215 MiB. Mount CPU rose
+from 0.22–0.33 s to 1.51–1.75 s. Verifying 1,696,231,758 archive bytes
+accounted for 1.21–1.40 s of each trial. Pack.java checks installed
+copies during staging. That check cannot establish unchanged bytes at
+each future launch. Keep independent verification in the comparison.
+Second-pass reads also took more CPU in all four pairs.
+
+### Changing Only the Read Channel
+
+The second patch leaves all original mounts, paths and indexes in place.
+It changes the one read call in UnionFileSystem.byteChannel after the
+union selects a backing file. For a regular JDK ZipPath up to 64 MiB
+opened for reading, the patch reads the stream into an array of the
+declared size and checks the end of the stream. An in-memory seekable
+channel owns that array. Other paths retain the original operation.
+Tests covered stored, compressed and empty entries, rejected writes,
+seeks, direct buffers, missing paths, closure, concurrent enumeration
+and a plain-file fallback. The separate comparison never consults the
+prepared directory images.
+
+Each JVM sampled every fifth class or model JSON path, shuffled with a
+fixed seed and read all 55,352 files twice using Files.readAllBytes.
+Each pass returned the same 167,923,558 bytes and CRC32C. These are
+synthetic reads, with no mod code execution. The full parity test
+separately compared all decompressed bytes with SHA-256.
+
+Across eight measured passes the change cut cumulative main-thread
+allocation by 912.89–913.14 MiB per pass. In the second pass each pair
+went from 1,459.75 to 546.70 MiB. That is **62.5% less allocation**.
+Retained heap growth differed by at most 0.14 MiB. After both passes
+physical memory ranged from 9.77 MiB lower to 9.66 MiB higher.
+The fixed-heap pairs used more process memory and more read CPU on both
+passes. Across all pairs first-pass CPU ranged from 0.91 to 2.19 s
+for stock and 0.88 to 1.31 s for the trial. Second-pass CPU increased
+in three of four pairs. Neither patch demonstrates a frame time gain.
+
+### Decision for the Client
+
+Keep both experiments private. Neither justifies a smaller heap cap.
+The channel is independent of the directory format, but both changes
+eliminate much of the same temporary allocation. Do not add the two
+effects. Test the read change alone if actual resource reloads show GC
+stalls from channel creation. Verify channel lifetime, signed reads and
+nested file handling on the modular loader. Reusable images additionally
+need trusted distribution of the digest list, invalidation and protection
+against file replacement. Run matched reload, play and rejoin checks on
+both profiles after #3750. The 6 GB goal still needs an OS measurement.
+
+The private sources and measured logs are in work/zipreuse/evidence.zip.
+Run `python3 -B verify.py` after extraction. REPLAY identifies the inputs,
+preparation costs, paired test order and measurements. No production
+code, launch flags, game resources or dependency versions changed.
+
 ## Combined build checks
 
 Rebuild both exile-earlywindow and exile-core. Check both profiles for the startup line
