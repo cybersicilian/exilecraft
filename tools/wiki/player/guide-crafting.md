@@ -31,7 +31,7 @@ Use a chisel on one plank for a wooden bowl. A saw turns a stick into two pegs. 
 | Insulate four coils | Put four bare coils of one voltage in a diamond. Fill the four corners and centre with canvas. | Feed two rows of coil, canvas, coil. |
 | Bind a book | Put three sheets over a cover and cordage. Leather or canvas works. | Feed the sheets and cover directly into the grid. |
 
-For a candle, put one wick over the wax. A short piece of string or cordage works. To make three at once, set a length of string above the middle of a row of three wax in Mechanical Crafters.
+For a [[minecraft:candle|plain candle]], place string or [[exile_tinkers:cordage|cordage]] above honeycomb, beeswax, tallow or wicked wax. Save [[exile_frontier:amberwax|Amberwax]] for sealing. To make three at once, set a length of string above the middle of a row of three wax in Mechanical Crafters.
 
 ## Finish a Piece
 
@@ -48,6 +48,8 @@ Four fired bricks in a square make one block. Chisel one block into two slabs, t
 Keep whole stone for the crusher. A chisel can change the finish on a slab, but an ore-bearing stair or wall cannot replace a full block in the mill.
 
 If you need wood chips, check the body of a hanging sign before crushing it. A sign made from logs yields 31 or 32 chips. A canvas sign yields 20 or 21, and a framed or cactus sign yields 7 or 8. All three can also drop iron nuggets from the chain.
+
+A cut copper stair returns **150 mB** in the smeltery. Four stairs give 600 mB, including weathered or oxidized stairs.
 
 ## Why Can’t I Make This?
 

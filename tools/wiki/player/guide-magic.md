@@ -18,6 +18,15 @@ Mystical flowers glow at dusk. Gather their petals and mill Starglass for Resoni
 2. Drop petals and a seed into the water to grow a working flower. Plant a generating flower such as an Endoflame. Set up a [[adv:exile_core:botany/mana_pool|Mana Spreader]] to carry its mana into a [[Mana Pool]].
 3. Try an infusion. Drop an ender pearl into a full pool to make a [[adv:exile_core:botany/infusion|mana pearl]]. Steel gives manasteel. Glass gives managlass.
 
+## Choose the Right Pixie Dust
+
+| To Make | Dust to Use |
+| --- | --- |
+| A Gaia Pylon, Warp Lens or Orechid | [[botania:pixie_dust|Resonant Pixie Dust]] |
+| [[iceandfire:ambrosia|Ambrosia]] | [[iceandfire:pixie_dust|Village Pixie Dust]] |
+
+For a **Gaia Pylon**, put a [[exile_core:installation_guardian_crown|Guardian Crown]] between two Elementium Ingots. Place Resonant Pixie Dust above the crown and gold below.
+
 ## Write a Spell With Glyphs
 
 Infuse **two portions of Resonium dust** in the pool. Each takes 5,000 mana and makes one source gem. Take both gems, a book, leather, gold and common ink to the Arcana Bench for a [[adv:exile_frontier:first_spark/novice|Novice Spell Book]].

@@ -2,6 +2,14 @@ A potato and a fire are enough for the simplest recipe at a [[Cook’s Table]]. 
 
 For [[adv:exile_core:landfall/route_eat|Eat Well]], eat one meal in a claimed home while the host is there, or eat three meals on the road.
 
+## Check Your Meals
+
+Hold **Alt** and press the Ledger key (**J** by default) to open **Meals**. Check your remaining calories before you set out. Hover over a dish for its serving size and nutrients. Recent meals also affect skill XP.
+
+## Pack Apples
+
+Put **nine apples** in a Basin under a Mechanical Press. Power the press to make one [[quark:apple_crate|Apple Crate]]. To unpack it, put the crate alone in the crafting grid. Both this crate and the [[fruitsdelight:apple_crate|Fruits Delight crate]] give back nine apples.
+
 ## Set Up a Kitchen
 
 1. Put each appliance against the table or against an appliance that touches it. Put a [[adv:exile_core:kitchen/pot|cooking pot]] over heat for soups and stews.
