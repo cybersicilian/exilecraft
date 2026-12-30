@@ -93,8 +93,8 @@
           "name": "Blow It Back",
           "text": "breathe a cloud you stand in at a foe",
           "level": 90,
-          "needs": "",
-          "how": "Breathe out in a cloud you stand in and it goes at a foe."
+          "needs": "an empty hand",
+          "how": "Crouch in a cloud, aim at a foe within five blocks and use your empty hand."
         }
       ]
     }

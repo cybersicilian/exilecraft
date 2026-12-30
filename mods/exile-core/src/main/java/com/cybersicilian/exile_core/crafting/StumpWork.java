@@ -253,6 +253,7 @@ final class StumpWork {
         // a Cooking station's dish is stamped with its batch day (and, by a player, a grade)
         Skill trains = StationAssignments.INSTANCE.station(stump.station()).skill();
         if (trains == Skill.COOKING && FoodStacks.food(out) != null) {
+            com.cybersicilian.exile_core.food.DishIngredients.record(out,consumed);
             ServerPlayer cook = who.asPlayer().orElse(null);
             if (cook == null) Cooking.dishCooked(null, out, level, null);
             else Cooking.dishCooked(cook, out, level, null, Cooking.withFlavor(Cooking.rollGrade(cook), consumed),

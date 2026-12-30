@@ -127,10 +127,28 @@ public final class MishapPerks {
         e.setCanceled(true);
     }
 
-    /** Comet's landing: every creature near is thrown out from it and hurt. */
+    /** A shallow nine-block impact bowl in exposed terrain, using normal player breaking and claim checks. */
+    private static void crater(ServerPlayer p) {
+        var level = p.serverLevel();
+        var center = p.getOnPos();
+        for (int x=-1;x<=1;x++) for (int z=-1;z<=1;z++) {
+            var pos = center.offset(x,0,z);
+            if (!PerkAction.allowed(p,pos) || !level.isEmptyBlock(pos.above())
+                    || com.cybersicilian.exile_core.lockpick.Locks.keepsOut(level,pos,p)) continue;
+            var state = level.getBlockState(pos);
+            if (state.hasBlockEntity() || !state.getFluidState().isEmpty()
+                    || !(state.is(BlockTags.DIRT) || state.is(BlockTags.SAND) || state.is(Blocks.GRAVEL)
+                        || state.is(BlockTags.BASE_STONE_OVERWORLD) || state.is(BlockTags.BASE_STONE_NETHER))) continue;
+            if (!level.getBlockState(pos.below()).isFaceSturdy(level,pos.below(),net.minecraft.core.Direction.UP)) continue;
+            p.gameMode.destroyBlock(pos);
+        }
+    }
+
+    /** Comet's landing throws foes away, leaving allies and bystanders in place. */
     private static void comet(ServerPlayer p) {
-        for (LivingEntity le : p.level().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(COMET_REACH),
-                le -> le != p && le.isAlive())) {
+        crater(p);
+        for (Mob le : p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(COMET_REACH),
+                m -> foe(p,m) && p.distanceToSqr(m)<=COMET_REACH*COMET_REACH)) {
             le.knockback(COMET_PUSH, p.getX() - le.getX(), p.getZ() - le.getZ());
             le.hurtMarked = true;
             le.hurt(p.damageSources().playerAttack(p), COMET_HURT);

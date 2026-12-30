@@ -103,8 +103,8 @@
           "name": "Comet",
           "text": "from 30 blocks up with nothing in hand, you land in a crater and throw foes clear",
           "level": 90,
-          "needs": "an empty hand",
-          "how": "Fall from 30 blocks up with an empty hand to land in a crater and throw foes clear."
+          "needs": "both hands empty",
+          "how": "Fall at least 30 blocks with both hands empty. Your landing breaks exposed ground where you can dig and throws foes clear."
         }
       ]
     }

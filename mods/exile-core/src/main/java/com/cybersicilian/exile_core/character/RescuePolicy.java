@@ -59,7 +59,7 @@ public final class RescuePolicy {
         if (single(player)) {
             window(player).spent(player.level().getGameTime(), SleeperSwap.COMBAT_TICKS);
             player.displayClientMessage(Component.translatable("exile_core.rescue." + source.name().toLowerCase(java.util.Locale.ROOT)), true);
-        } else if (source != Source.LIVES) {
+        } else if (source != Source.LIVES && source != Source.NOT_TODAY) {
             player.setHealth(health);
             return;
         }

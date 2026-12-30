@@ -50,7 +50,8 @@ public final class AimSway {
     }
 
     static double spread(LocalPlayer p, Skill skill) {
-        if (skill == null) return 0;
+        if (skill == null || com.cybersicilian.exile_core.skills.FightSync.clientHas(
+                com.cybersicilian.exile_core.skills.StillnessPerks.STEADY)) return 0;
         if (skill == Skill.GUNNERY && com.cybersicilian.exile_core.skills.FightSync.clientHas(
                 com.cybersicilian.exile_core.skills.GunneryRest.REST)
                 && com.cybersicilian.exile_core.skills.GunneryRest.rested(p)) return 0;

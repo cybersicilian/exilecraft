@@ -171,19 +171,36 @@ public final class Blasts {
         level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, dirt), at.x, at.y, at.z, 60, radius / 2, radius / 2, radius / 2, 0.1);
     }
 
+    /** A splash can reach a flame without quenching lava or changing farmland. */
+    public static void extinguish(ServerLevel level, net.minecraft.server.level.ServerPlayer player, Vec3 at, float radius) {
+        for (BlockPos pos : ball(at,radius,level::hasChunkAt)) {
+            BlockState state = level.getBlockState(pos);
+            if (!(state.is(BlockTags.FIRE) || state.getBlock() instanceof CampfireBlock
+                    || state.getBlock() instanceof AbstractCandleBlock)) continue;
+            if (player.mayBuild() && level.mayInteract(player,pos) && level.getWorldBorder().isWithinBounds(pos)
+                    && player.mayUseItemAt(pos,Direction.UP,player.getMainHandItem()))
+                putOut(level,player,pos,state);
+        }
+    }
+
+    private static boolean putOut(ServerLevel level, Entity who, BlockPos pos, BlockState state) {
+        if (state.is(BlockTags.FIRE)) return place(level,who,pos,Blocks.AIR.defaultBlockState());
+        if ((state.getBlock() instanceof CampfireBlock || state.getBlock() instanceof AbstractCandleBlock)
+                && state.hasProperty(BlockStateProperties.LIT) && state.getValue(BlockStateProperties.LIT))
+            return place(level,who,pos,state.setValue(BlockStateProperties.LIT,false));
+        return false;
+    }
+
     /** Water: fire out, lava quenched (a source to obsidian, a flow to cobblestone), farmland wet, what water hurts scalded. */
     static void wet(ServerLevel level, Entity source, @Nullable Entity owner, Vec3 at, float radius) {
         Entity who = who(source, owner);
         for (BlockPos p : ball(at, radius, p -> true)) {
             BlockState s = level.getBlockState(p);
-            if (s.is(BlockTags.FIRE)) place(level, who, p, Blocks.AIR.defaultBlockState());
-            else if (s.getFluidState().is(FluidTags.LAVA)) place(level, who, p,
+            if (putOut(level,who,p,s)) continue;
+            if (s.getFluidState().is(FluidTags.LAVA)) place(level, who, p,
                     (s.getFluidState().isSource() ? Blocks.OBSIDIAN : Blocks.COBBLESTONE).defaultBlockState());
             else if (s.getBlock() instanceof FarmBlock && s.getValue(FarmBlock.MOISTURE) < FarmBlock.MAX_MOISTURE) {
                 level.setBlock(p, s.setValue(FarmBlock.MOISTURE, FarmBlock.MAX_MOISTURE), 2);
-            } else if ((s.getBlock() instanceof CampfireBlock || s.getBlock() instanceof AbstractCandleBlock)
-                    && s.hasProperty(BlockStateProperties.LIT) && s.getValue(BlockStateProperties.LIT)) {
-                place(level, who, p, s.setValue(BlockStateProperties.LIT, false));
             }
         }
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, AABB.ofSize(at, radius * 2, radius * 2, radius * 2))) {

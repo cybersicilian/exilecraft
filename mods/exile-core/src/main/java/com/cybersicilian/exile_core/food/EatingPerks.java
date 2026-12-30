@@ -6,14 +6,12 @@ import com.cybersicilian.exile.rules.Spoilage;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.data.FoodTable;
-import com.cybersicilian.exile_core.data.PlayerData;
 import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.house.RoomUses;
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
@@ -27,7 +25,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.npc.AbstractVillager;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
@@ -45,8 +42,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  *       rest back in its bowl as a half portion.</li>
  *   <li><b>Spread</b> ({@code eating.spread}): sneak-use a dish onto a table to set out a 4-serving spread; anyone
  *       who eats from the table receives its table effects.</li>
- *   <li><b>Eating Contest</b> ({@code eating.eating_contest}): finish a hearty feast beside a townsperson to win the
- *       contest and receive a freshly cooked dish from them once a day.</li>
+ *   <li><b>Eating Contest</b> ({@code eating.eating_contest}): finish your dish before your opponent to win a daily meal.</li>
  * </ul>
  */
 public final class EatingPerks {
@@ -54,21 +50,20 @@ public final class EatingPerks {
             SPREAD = "eating.spread", EATING_CONTEST = "eating.eating_contest";
     public static final String LEFTOVER_KEY = "exile_leftover";
     static final int SPREAD_SERVINGS = 4;
-    static final long SPREAD_LIFE_TICKS = 6000L, CONTEST_WINDOW = 300L, DAY = 24000L;
-    static final double CONTEST_REACH = 6.0;
+    static final long SPREAD_LIFE_TICKS = 6000L;
 
     private record Spread(List<Cuisine.TableEffect> effects, double calories, int servings, long expiresAt) {}
-    private record ContestRun(long lastAt, int dishes) {}
 
     private static final Map<GlobalPos, Spread> SPREADS = new ConcurrentHashMap<>();
-    private static final Map<UUID, ContestRun> CONTESTS = new ConcurrentHashMap<>();
 
     private EatingPerks() {}
 
     public static void init() {
-        NeoForge.EVENT_BUS.addListener(EatingPerks::onStartEat);
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST,EatingPerks::onStartEat);
         NeoForge.EVENT_BUS.addListener(EatingPerks::onStopEat);
-        NeoForge.EVENT_BUS.addListener(EatingPerks::onFinishEat);
+        NeoForge.EVENT_BUS.addListener(EatingPerks::onHeld);
+        NeoForge.EVENT_BUS.addListener(EatingPerks::bowl);
+        EatingContest.init();
         NeoForge.EVENT_BUS.addListener(EatingPerks::onUseTable);
     }
 
@@ -79,17 +74,40 @@ public final class EatingPerks {
 
     /** Sniff: raising spoiled, rotten, or toxin-tainted food gives an immediate olfactory warning burst. */
     private static void onStartEat(LivingEntityUseItemEvent.Start e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p) || !ExileSkills.has(p, SNIFF)) return;
-        ItemStack stack = e.getItem();
+        if (!(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
+        if (ExileSkills.has(p,LEFTOVERS)) p.getPersistentData().putInt("exile_meal_duration",e.getDuration());
+        if (ExileSkills.has(p,SNIFF)) sniff(p,e.getItem());
+    }
+
+    private static void onHeld(net.neoforged.neoforge.event.entity.living.LivingEquipmentChangeEvent e) {
+        if (e.getSlot().getType()!=net.minecraft.world.entity.EquipmentSlot.Type.HAND || e.getTo().isEmpty()
+                || !(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p) || !ExileSkills.has(p,SNIFF)) return;
+        sniff(p,e.getTo());
+    }
+
+    private static void sniff(ServerPlayer p, ItemStack stack) {
         Food food = FoodStacks.food(stack);
         if (food == null) return;
         FoodStamp stamp = stack.get(ExileFood.STAMP.get());
         Spoilage.Stage stage = stamp == null ? Spoilage.Stage.FRESH : stamp.stage(FoodStacks.today(p.level()));
         boolean turned = stage == Spoilage.Stage.SPOILING || stage == Spoilage.Stage.ROTTEN || stack.has(ExileFood.TOXINS.get());
         if (turned) {
+            long now = p.level().getGameTime();
+            if (now < p.getPersistentData().getLong("exile_next_sniff")) return;
+            p.getPersistentData().putLong("exile_next_sniff",now+20);
             Cue.burst(p.serverLevel(), p.position().add(0, 1.5, 0), SoundEvents.SNIFFER_SNIFFING, 0.8F, 0.7F,
                     ParticleTypes.SNEEZE, 5);
         }
+    }
+
+    private static void bowl(LivingEntityUseItemEvent.Finish e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p) || p.hasInfiniteMaterials()
+                || !e.getResultStack().is(Items.BOWL) || e.getResultStack().has(DataComponents.FOOD)
+                || !ExileSkills.has(p,"eating.clean_plate") || FoodStacks.food(e.getItem())==null) return;
+        var used = e.getResultStack().copy();
+        CustomData.update(DataComponents.CUSTOM_DATA,used,t -> t.putString("exile_crumbs","meal"));
+        used.set(DataComponents.ITEM_NAME,net.minecraft.network.chat.Component.literal("Used Bowl"));
+        e.setResultStack(used);
     }
 
     /** Leftovers: stopping a dish partway through saves a half portion in its bowl and banks half the calories. */
@@ -97,47 +115,19 @@ public final class EatingPerks {
         if (!(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p) || !ExileSkills.has(p, LEFTOVERS)) return;
         ItemStack stack = e.getItem();
         Food food = FoodStacks.food(stack);
-        if (food == null || !food.tier().isDish() || isLeftover(stack)
-                || FoodTable.INSTANCE.durabilityServings(stack)) return;
-        int max = stack.getUseDuration(p);
-        int eaten = max - e.getDuration();
-        if (max <= 0 || eaten < (int) Math.ceil(max * 0.35) || eaten >= max) return;
-
-        PlayerData data = ExileXp.of(p);
-        data.calories().eat(food.firstHalfCalories());
+        if (food == null || !food.tier().isDish() || isLeftover(stack)) return;
+        int duration = p.getPersistentData().getInt("exile_meal_duration");
+        if (!Portions.halfway(duration,e.getDuration())) return;
+        ItemStack half = Portions.save(p,stack);
+        if (half.isEmpty()) return;
+        ExileXp.of(p).calories().eat(food.firstHalfCalories());
         com.cybersicilian.exile_core.skills.RestPerks.ate(p);
-        ItemStack half = stack.copyWithCount(1);
-        CustomData.update(DataComponents.CUSTOM_DATA, half, tag -> tag.putBoolean(LEFTOVER_KEY, true));
-        if (!p.getAbilities().instabuild) stack.shrink(1);
         if (stack.isEmpty()) {
             p.setItemInHand(p.getUsedItemHand(), half);
         } else {
             p.getInventory().placeItemBackInInventory(half);
         }
         p.level().playSound(null, p.blockPosition(), SoundEvents.GENERIC_EAT, SoundSource.PLAYERS, 0.6F, 1.2F);
-    }
-
-    /** Eating Contest: eat beside a townsperson (two dishes in 15s, or one hearty dish) to win a cooked meal once a day. */
-    private static void onFinishEat(LivingEntityUseItemEvent.Finish e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p) || !ExileSkills.has(p, EATING_CONTEST)) return;
-        Food food = FoodStacks.food(e.getItem());
-        if (food == null || !food.tier().isDish()) return;
-        List<AbstractVillager> folk = p.level().getEntitiesOfClass(AbstractVillager.class,
-                p.getBoundingBox().inflate(CONTEST_REACH), AbstractVillager::isAlive);
-        if (folk.isEmpty()) return;
-        long now = p.level().getGameTime();
-        ContestRun prev = CONTESTS.get(p.getUUID());
-        int count = (prev != null && now - prev.lastAt() <= CONTEST_WINDOW) ? prev.dishes() + 1 : 1;
-        CONTESTS.put(p.getUUID(), new ContestRun(now, count));
-        if (count < 2 && food.calories() < 250.0) return;
-        if (!NicheActs.rationed(p, "eating_contest", DAY)) return;
-        CONTESTS.remove(p.getUUID());
-        AbstractVillager host = folk.get(0);
-        ItemStack gift = new ItemStack(p.getRandom().nextBoolean() ? Items.RABBIT_STEW : Items.MUSHROOM_STEW);
-        FoodStacks.stampCooked(gift, p.level(), 2, 50);
-        p.getInventory().placeItemBackInInventory(gift);
-        Cue.burst(p.serverLevel(), host.position().add(0, 1.7, 0), SoundEvents.VILLAGER_CELEBRATE, 0.8F, 1.1F,
-                ParticleTypes.HAPPY_VILLAGER, 6);
     }
 
     /** Spread: sneak-use a dish on a table to lay it out; right-click with empty hand to take a serving. */

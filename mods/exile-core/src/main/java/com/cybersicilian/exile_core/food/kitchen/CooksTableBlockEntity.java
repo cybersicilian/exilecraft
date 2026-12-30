@@ -318,7 +318,7 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
                 cookingLevel,
                 com.cybersicilian.exile_core.food.GrownWhere.total(used),
                 com.cybersicilian.exile_core.contamination.LandContamination.total(used),
-                Characters.idOf(who.body()), player.isEmpty()));
+                Characters.idOf(who.body()), player.isEmpty()).withIngredients(com.cybersicilian.exile_core.food.DishIngredients.collect(used)));
         setChanged();
         level.playSound(null, worldPosition, SoundEvents.FIRE_AMBIENT, SoundSource.BLOCKS, 0.6f, 1.0f);
         return true;
@@ -364,7 +364,7 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
                 cookingLevel,
                 com.cybersicilian.exile_core.food.GrownWhere.total(ingredients),
                 com.cybersicilian.exile_core.contamination.LandContamination.total(ingredients),
-                Characters.idOf(who.body()), player.isEmpty(), true, ingredients, container, ItemStack.EMPTY, false));
+                Characters.idOf(who.body()), player.isEmpty(), true, ingredients, container, ItemStack.EMPTY, false).withIngredients(com.cybersicilian.exile_core.food.DishIngredients.collect(ingredients)));
         setChanged();
         level.playSound(null, worldPosition, SoundEvents.FIRE_AMBIENT, SoundSource.BLOCKS, 0.6f, 1.0f);
         return true;
@@ -396,6 +396,7 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
 
     /** A finished dish: a townsperson's waits on the table, stamped; a player's pops out and trains Cooking. */
     private void serve(Level level, BlockPos pos, ItemStack dish, WorkshopRecipes.Recipe r, Dish d) {
+        com.cybersicilian.exile_core.food.DishIngredients.record(dish,d.ingredients);
         if (!d.fdPot) {   // FD's CookingPotMealMixin already carried taint & contamination onto the real pot's meal
             com.cybersicilian.exile_core.food.GrownWhere.carry(dish, d.taint);   // tainted ingredients taint it (#2456)
             com.cybersicilian.exile_core.contamination.LandContamination.carryBatch(dish, d.hot, dish.getCount());   // hot ones load it (#2797)

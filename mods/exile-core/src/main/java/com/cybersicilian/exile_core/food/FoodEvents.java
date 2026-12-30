@@ -122,7 +122,7 @@ public final class FoodEvents {
             }
         }
 
-        FoodTable.Entry row = FoodTable.INSTANCE.entry(eaten.getItem());
+        FoodTable.Entry row = FoodTable.INSTANCE.entry(Portions.original(eaten).getItem());
         SignatureDish signature = eaten.get(ExileFood.SIGNATURE.get());
         List<Cuisine.TableEffect> effects = new ArrayList<>(2);
         if (signature != null) {   // the cook's own choice replaces the row's (Signature Dish, Master Chef: #1822)
@@ -353,6 +353,7 @@ public final class FoodEvents {
             ItemStack s = grid.getItem(i);
             if (!s.isEmpty()) in.add(s.copyWithCount(1));
         }
+        com.cybersicilian.exile_core.food.DishIngredients.record(out,in);
         Cooking.dishCooked(player, out, player.level(), null, Cooking.withFlavor(Cooking.rollGrade(player), in),
                 Cooking.baseLevel(player));
     }

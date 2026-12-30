@@ -1048,8 +1048,8 @@
   "how": "Works by itself: allies with implants within 16 blocks see what your optic implant sees."
  },
  "deep_breaths.blow_it_back": {
-  "needs": "",
-  "how": "Breathe out in a cloud you stand in and it goes at a foe."
+  "needs": "an empty hand",
+  "how": "Crouch in a cloud, aim at a foe within five blocks and use your empty hand."
  },
  "deep_breaths.fan_it_out": {
   "needs": "",
@@ -1169,19 +1169,19 @@
  },
  "eating.eating_contest": {
   "needs": "a townsfolk",
-  "how": "Beat a townsfolk at an eating contest; they cook for you once a day."
+  "how": "Crouch and offer an adult resident a serving, then finish your own dish before they do. Win a meal now. Crouch and use an empty hand on the same cook each day for another."
  },
  "eating.leftovers": {
   "needs": "a dish",
-  "how": "Stop eating a dish halfway; it goes back in its bowl as a half portion."
+  "how": "Stop after the halfway point to save half a serving in its bowl. Carry a spare bowl for a dish without one."
  },
  "eating.pie_face": {
   "needs": "a pie",
-  "how": "Throw any pie to blind and slow."
+  "how": "Crouch and use a pie to throw it. A direct hit blinds and slows for three seconds."
  },
  "eating.sniff": {
   "needs": "food",
-  "how": "Look at food or hold it to smell whether it has turned."
+  "how": "Pick up or hold food to smell spoilage or contamination. Check the tooltip for days remaining."
  },
  "eating.spread": {
   "needs": "a dish and a table",
@@ -1416,8 +1416,8 @@
   "how": "Land in water: it throws out, puts fires out and soaks foes within 3 blocks."
  },
  "falling.comet": {
-  "needs": "an empty hand",
-  "how": "Fall from 30 blocks up with an empty hand to land in a crater and throw foes clear."
+  "needs": "both hands empty",
+  "how": "Fall at least 30 blocks with both hands empty. Your landing breaks exposed ground where you can dig and throws foes clear."
  },
  "falling.soft_target": {
   "needs": "",
@@ -2544,7 +2544,7 @@
  },
  "last_legs.not_today": {
   "needs": "",
-  "how": "Works by itself: once a day, when you'd be downed, you're thrown to the nearest safe block at 1 health."
+  "how": "Once a day, a lethal hit sends you to the closest safe footing within sixteen blocks if there is room."
  },
  "lich.bone_armour": {
   "needs": "",
@@ -5854,11 +5854,11 @@
  },
  "eating.savour": {
   "needs": "",
-  "how": "Hold crouch while you eat."
+  "how": "Stay crouched while eating slowly to name the ingredients recorded when the dish was made."
  },
  "eating.clean_plate": {
-  "needs": "bread and off-hand bowl",
-  "how": "Alt + Use · Wipe the bowl and eat the last crumbs."
+  "needs": "bread and a used bowl in the other hand",
+  "how": "Alt + Use · Wipe the bowl with bread. Eat the bread and crumbs and keep the clean bowl."
  },
  "emberskin.blow_on_it": {
   "needs": "",
@@ -5958,7 +5958,7 @@
  },
  "last_legs.lean_on": {
   "needs": "",
-  "how": "Stand against a wall or beside an ally."
+  "how": "Stand beside a wall or a close ally to support an injured leg. Press Jump when downed to stand with their help."
  },
  "last_legs.crawl": {
   "needs": "",
@@ -6150,7 +6150,7 @@
  },
  "swimming.tread_water": {
   "needs": "",
-  "how": "Stand still in deep water."
+  "how": "Hold still at the surface. Crouch to dive."
  },
  "swimming.duck_dive": {
   "needs": "",

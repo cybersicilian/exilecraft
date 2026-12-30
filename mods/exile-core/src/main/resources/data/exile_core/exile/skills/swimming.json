@@ -55,7 +55,7 @@
           "text": "stay at the surface without sinking or tiring",
           "level": 5,
           "needs": "",
-          "how": "Stand still in deep water."
+          "how": "Hold still at the surface. Crouch to dive."
         },
         {
           "id": "duck_dive",

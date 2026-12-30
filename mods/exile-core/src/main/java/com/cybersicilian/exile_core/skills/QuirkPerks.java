@@ -74,6 +74,17 @@ public final class QuirkPerks {
         NeoForge.EVENT_BUS.addListener(QuirkPerks::onStrikeBlock);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, QuirkPerks::onHurt);
         NeoForge.EVENT_BUS.addListener(QuirkPerks::onTarget);
+        ServerPerkTicks.add(e -> {
+            var p = (ServerPlayer)e.getEntity();
+            int still = StillnessPerks.stillTicks(p);
+            if (still<MOSS_TICKS || still%20!=0 || !mossed(p)) return;
+            var level = p.serverLevel();
+            level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK,
+                    net.minecraft.world.level.block.Blocks.MOSS_BLOCK.defaultBlockState()),p.getX(),p.getY(.55),p.getZ(),
+                    still==MOSS_TICKS ? 24 : 3,.26,.52,.26,.005);
+            for (var m : MovePerks.chasers(p))
+                if (!m.getType().is(Tags.EntityTypes.BOSSES)) MovePerks.lose(m);
+        });
         NeoForge.EVENT_BUS.addListener(QuirkPerks::onEffect);
     }
 

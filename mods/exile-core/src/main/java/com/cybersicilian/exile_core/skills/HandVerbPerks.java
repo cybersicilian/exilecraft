@@ -9,7 +9,6 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
@@ -36,8 +35,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.block.AbstractCandleBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -132,6 +129,7 @@ public final class HandVerbPerks {
     public static void init() {
         NeoForge.EVENT_BUS.addListener(HandVerbPerks::onBlockUse);
         NeoForge.EVENT_BUS.addListener(HandVerbPerks::onItemUse);
+        NeoForge.EVENT_BUS.addListener(HandVerbPerks::savour);
         NeoForge.EVENT_BUS.addListener(HandVerbPerks::onEaten);
     }
 
@@ -479,31 +477,18 @@ public final class HandVerbPerks {
 
     // ---- Eating ----------------------------------------------------------------------------------------------
 
-    /** Savour: a dish eaten crouched shows what it was made from, from the first recipe that makes it. */
+    private static void savour(LivingEntityUseItemEvent.Start e) {
+        if (!e.getEntity().isShiftKeyDown() || !e.getItem().has(net.minecraft.core.component.DataComponents.FOOD)) return;
+        if (e.getEntity() instanceof ServerPlayer p ? NicheActs.real(p) && ExileSkills.has(p,SAVOUR)
+                : e.getEntity() instanceof net.minecraft.world.entity.player.Player
+                && e.getEntity().level().isClientSide() && FightSync.clientHas(SAVOUR)) e.setDuration(e.getDuration()*2);
+    }
+
     private static void onEaten(LivingEntityUseItemEvent.Finish e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p) || !p.isShiftKeyDown()) return;
         ItemStack dish = e.getItem();
         if (!dish.has(net.minecraft.core.component.DataComponents.FOOD) || !ExileSkills.has(p, SAVOUR)) return;
-        Optional<List<ItemStack>> found = ingredientsOf(p.serverLevel(), dish);
-        if (found.isEmpty() || found.get().isEmpty()) return;
-        Cue.show(p, Cue.hands(p), found.get().toArray(ItemStack[]::new));
+        if (!com.cybersicilian.exile_core.food.DishIngredients.taste(p,dish)) return;
         ExileXp.awardFirst(p, Skill.named("eating"), 2.0, "savour:" + path(dish));
-    }
-
-    static Optional<List<ItemStack>> ingredientsOf(ServerLevel level, ItemStack dish) {
-        for (RecipeHolder<?> h : level.getRecipeManager().getRecipes()) {
-            if (h.value().isSpecial() || !ItemStack.isSameItem(h.value().getResultItem(level.registryAccess()), dish)) continue;
-            List<ItemStack> out = new ArrayList<>();
-            List<Item> seen = new ArrayList<>();
-            for (Ingredient in : h.value().getIngredients()) {
-                ItemStack[] options = in.getItems();
-                if (options.length == 0 || seen.contains(options[0].getItem())) continue;
-                seen.add(options[0].getItem());
-                out.add(options[0].copyWithCount(1));
-                if (out.size() >= 8) break;
-            }
-            return Optional.of(out);
-        }
-        return Optional.empty();
     }
 }

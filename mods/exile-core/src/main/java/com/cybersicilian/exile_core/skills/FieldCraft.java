@@ -47,6 +47,23 @@ import static com.cybersicilian.exile_core.skills.FieldLab.item;
 
 public final class FieldCraft {
     private static final String MEAT="(beef|chicken|rabbit|porkchop|mutton|venison|cod|salmon)";
+    private static boolean wipe(PerkAction c) {
+        var food = FoodStacks.food(c.h);
+        if (food == null) return false;
+        var bowl = c.o.copyWithCount(1);
+        CustomData.update(DataComponents.CUSTOM_DATA,bowl,t -> t.remove("exile_crumbs"));
+        bowl.set(DataComponents.ITEM_NAME,Items.BOWL.getDefaultInstance().get(DataComponents.ITEM_NAME));
+        c.o.shrink(1);
+        if (c.o.isEmpty()) c.p.setItemInHand(InteractionHand.OFF_HAND,bowl);
+        else give(c.p,bowl);
+        var before = c.h.copy();
+        var eaten = c.h.finishUsingItem(c.l,c.p);
+        c.p.setItemInHand(InteractionHand.MAIN_HAND,
+                net.neoforged.neoforge.event.EventHooks.onItemUseFinish(c.p,before,0,eaten));
+        Cue.done(c.l,c.b);
+        return true;
+    }
+
     static void init() {
         Workshop.init();
         NeoForge.EVENT_BUS.addListener(FieldCraft::fire);
@@ -99,8 +116,9 @@ public final class FieldCraft {
                 c -> c.h.is(ItemTags.DYEABLE) && c.h.getCount()==1 && c.o.getItem() instanceof DyeItem, DyePerks::dyeCloth);
         add("dyeing.colourfast", "gear dyed twice with Tie Dye and an empty off hand", "Turn the garment inside out to switch between the last two shades without spending dye. The active shade survives repairs.",
                 c -> c.h.is(ItemTags.DYEABLE) && c.o.isEmpty() && tag(c.h).contains(DyePerks.LINING_RGB), c -> DyePerks.reverse(c.h));
-        add("eating.clean_plate", "bread and off-hand bowl", "Wipe the bowl and eat the last crumbs.",
-                c -> c.h.is(Items.BREAD) && c.o.is(Items.BOWL) && c.p.canEat(false), c -> { c.p.getFoodData().eat(1,.4f); return c.make(new ItemStack(Items.WHEAT_SEEDS)); });
+        add("eating.clean_plate", "bread and a used bowl in the other hand", "Wipe the bowl with bread. Eat the bread and crumbs and keep the clean bowl.",
+                c -> c.h.is(Items.BREAD) && c.o.is(Items.BOWL) && marked(c.o,"crumbs")
+                        && !c.o.has(DataComponents.FOOD) && c.p.canEat(false) && !c.p.isUsingItem(), FieldCraft::wipe);
         add("firemaking.feather_stick", "stick and off-hand knife or axe", "Shave instant tinder. Use on a campfire.",
                 c -> c.h.is(Items.STICK) && (c.off(".*knife") || c.o.is(ItemTags.AXES)), c -> tinder(c,"Feather stick"));
         add("foraging.nibble_test", "food, flower, mushroom or herb", "Test the plant or food without consuming it.",

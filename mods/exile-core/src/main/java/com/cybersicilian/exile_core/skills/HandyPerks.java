@@ -52,7 +52,10 @@ public final class HandyPerks {
         NeoForge.EVENT_BUS.addListener(HandyPerks::onCrafted);
     }
 
-    private static boolean pie(ItemStack s) { return BuiltInRegistries.ITEM.getKey(s.getItem()).getPath().endsWith("pie"); }
+    private static boolean pie(ItemStack s) {
+        String path = BuiltInRegistries.ITEM.getKey(s.getItem()).getPath();
+        return path.equals("pie") || path.endsWith("_pie") || path.endsWith("_pie_slice") || path.endsWith("_slice_of_pie");
+    }
 
     private static void onUseItem(PlayerInteractEvent.RightClickItem e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || !p.isShiftKeyDown() || !pie(e.getItemStack()) || !NicheActs.real(p)
@@ -61,7 +64,7 @@ public final class HandyPerks {
         thrown.setItem(e.getItemStack().copyWithCount(1));
         thrown.addTag(PIE_TAG);
         thrown.shootFromRotation(p, p.getXRot(), p.getYRot(), 0F, 1.2F, 1F);
-        p.level().addFreshEntity(thrown);
+        if (!p.level().addFreshEntity(thrown)) return;
         if (!p.getAbilities().instabuild) e.getItemStack().shrink(1);
         p.level().playSound(null, p.blockPosition(), SoundEvents.SNOWBALL_THROW, SoundSource.PLAYERS, 0.6F, 0.6F);
         e.setCanceled(true);
@@ -95,15 +98,19 @@ public final class HandyPerks {
     /** Blow It Back, from the empty-handed crouch-use relay ({@code StrikeVerbs}). */
     public static void blow(ServerPlayer p) {
         if (!p.isAlive() || !ExileSkills.has(p, BLOW_BACK) || !NicheActs.real(p)) return;
-        Vec3 push = p.getLookAngle().multiply(1, 0, 1);
-        if (push.lengthSqr() < 1.0E-4) return;
-        push = push.normalize().scale(BLOW);
+        var eye = p.getEyePosition();
+        var gaze = p.getLookAngle();
+        var target = p.level().getEntitiesOfClass(net.minecraft.world.entity.Mob.class,p.getBoundingBox().inflate(BLOW),
+                foe -> MishapPerks.foe(p,foe) && p.distanceToSqr(foe)<=BLOW*BLOW
+                        && foe.getBoundingBox().inflate(.45).clip(eye,eye.add(gaze.scale(BLOW))).isPresent())
+                .stream().min(java.util.Comparator.comparingDouble(p::distanceToSqr)).orElse(null);
+        if (target == null) return;
         boolean blew = false;
         for (AreaEffectCloud c : p.level().getEntitiesOfClass(AreaEffectCloud.class, p.getBoundingBox().inflate(8),
                 c -> c.distanceToSqr(p) <= c.getRadius() * c.getRadius())) {
             if (!blew && !NicheActs.rationed(p, "blow_it_back", BLOW_EVERY)) return;
             blew = true;
-            c.setPos(c.getX() + push.x, c.getY(), c.getZ() + push.z);
+            c.setPos(target.position());
         }
         if (blew) p.level().playSound(null, p.blockPosition(), SoundEvents.PHANTOM_FLAP, SoundSource.PLAYERS, 0.5F, 1.4F);
     }

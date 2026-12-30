@@ -59,7 +59,8 @@ public final class WaterPerks {
         if (!(e.getSource().getEntity() instanceof ServerPlayer p) || e.getSource().getDirectEntity() != p || foe == p
                 || !p.isInWater() || !foe.isInWater() || foe.getType().is(Tags.EntityTypes.BOSSES) || !NicheActs.real(p)
                 || !ExileSkills.has(p, UNDERTOW)) return;
-        HELD.put(foe, foe.level().getGameTime() + UNDER);
+        if (HELD.put(foe, foe.level().getGameTime() + UNDER)==null && foe instanceof ServerPlayer sp)
+            FightSync.send(sp,false);
     }
 
     private static void onServerTick(ServerTickEvent.Post e) {
@@ -67,8 +68,9 @@ public final class WaterPerks {
         for (Iterator<Map.Entry<LivingEntity, Long>> it = HELD.entrySet().iterator(); it.hasNext(); ) {
             Map.Entry<LivingEntity, Long> held = it.next();
             LivingEntity foe = held.getKey();
-            if (!foe.isAlive() || !foe.isInWater() || foe.level().getGameTime() > held.getValue()) {
+            if (!foe.isAlive() || !foe.isInWater() || foe.level().getGameTime() >= held.getValue()) {
                 it.remove();
+                if (foe instanceof ServerPlayer sp && sp.isAlive()) FightSync.send(sp,false);
                 continue;
             }
             Vec3 v = foe.getDeltaMovement();
@@ -77,9 +79,22 @@ public final class WaterPerks {
         }
     }
 
+    static boolean canTread(ServerPlayer p) {
+        return !HELD.containsKey(p) && ExileSkills.has(p,"swimming.tread_water");
+    }
+
+    public static boolean treading(ServerPlayer p) {
+        return p.isInWater() && !p.isUnderWater() && !p.isShiftKeyDown() && !p.isPassenger()
+                && p.getDeltaMovement().horizontalDistanceSqr()<.01 && canTread(p);
+    }
+
     private static void onTick(PlayerTickEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
         boolean wet = p.isInWater();
+        if (wet && p.getDeltaMovement().y<0 && treading(p)) {
+            Vec3 v=p.getDeltaMovement();
+            p.setDeltaMovement(v.x,0,v.z);
+        }
         double[] last = LAST.computeIfAbsent(p, k -> new double[] {p.getY(), 0});
         boolean popped = last[1] > 0 && !wet && p.getY() - last[0] > POP_RISE;
         last[0] = p.getY();

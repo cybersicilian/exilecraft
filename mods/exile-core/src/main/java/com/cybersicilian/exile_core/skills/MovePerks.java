@@ -61,7 +61,24 @@ public final class MovePerks {
 
     private MovePerks() {}
 
+    private static final java.util.Map<Mob,Dust> DUSTED = new java.util.WeakHashMap<>();
+    private record Dust(java.util.UUID player,long until) {}
+
+    static void lose(Mob mob) {
+        mob.getBrain().eraseMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.ATTACK_TARGET);
+        mob.getBrain().eraseMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.WALK_TARGET);
+        mob.setTarget(null);
+        mob.getNavigation().stop();
+    }
+
     public static void init() {
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent e) -> {
+            if (!(e.getNewAboutToBeSetTarget() instanceof ServerPlayer p) || !(e.getEntity() instanceof Mob m)) return;
+            var dust = DUSTED.get(m);
+            if (dust == null) return;
+            if (p.level().getGameTime()>=dust.until()) DUSTED.remove(m);
+            else if (dust.player().equals(p.getUUID())) e.setCanceled(true);
+        });
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, MovePerks::onFall);   // before Soft Target takes the fall
         ServerPerkTicks.add(MovePerks::onTick);
         NeoForge.EVENT_BUS.addListener(MovePerks::onToss);
@@ -100,7 +117,10 @@ public final class MovePerks {
         if (now.sprinting() && !was.sprinting() && ExileSkills.has(p, DUST)) {
             Vec3 facing = p.getLookAngle().multiply(1, 0, 1);
             for (Mob m : chasers(p)) {
-                if (m.position().subtract(p.position()).dot(facing) < 0 && !m.getType().is(Tags.EntityTypes.BOSSES)) m.setTarget(null);
+                if (m.position().subtract(p.position()).dot(facing)<0 && !m.getType().is(Tags.EntityTypes.BOSSES)) {
+                    DUSTED.put(m,new Dust(p.getUUID(),p.level().getGameTime()+20));
+                    lose(m);
+                }
             }
             p.serverLevel().sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, p.getX(), p.getY() + 0.2, p.getZ(), 6, 0.4, 0.1, 0.4, 0.01);
         }

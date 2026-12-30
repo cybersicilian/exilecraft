@@ -1,6 +1,9 @@
 package com.cybersicilian.exile_core.skills;
 
 import com.cybersicilian.exile_core.body.ExileBody;
+import com.cybersicilian.exile.rules.body.BodyPart;
+import com.cybersicilian.exile.rules.body.BodyHealth;
+import java.util.WeakHashMap;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.food.FoodStacks;
@@ -31,7 +34,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  *   <li><b>Fasting's Hollow</b>: while you're hungry, creatures that hunt by scent (wolves, foxes, bears, hoglins) can't
  *       take you as their mark, unless you've hurt them.</li>
  *   <li><b>Falling's Walk It Off</b>: for a minute after a fall hurts you, every second you walk knits a little.</li>
- *   <li><b>Falling's Cannonball</b>: dropping 8 blocks or more into water throws it out: fires within 3 blocks go out
+ *   <li><b>Falling's Cannonball</b>: landing in water throws it out: fires within 3 blocks go out
  *       and the foes there are soaked and slowed.</li>
  *   <li><b>Napping's Catnap</b>: lying in a bed for three seconds by day knits limbs,
  *       once every five minutes.</li>
@@ -54,8 +57,7 @@ public final class RestPerks {
     /** Walk It Off: how long after the fall (ticks) and what a walked second knits. */
     static final long WALK_WINDOW = 1200;
     static final float WALK_KNIT = 0.5F;
-    /** Cannonball: the drop that counts and the splash's reach. */
-    static final float DROP = 8;
+    /** Cannonball: the splash radius. */
     static final double SPLASH = 3;
     /** Catnap: what it knits and how often. */
     static final float NAP_KNIT = 6;
@@ -114,7 +116,54 @@ public final class RestPerks {
     private static void onFall(LivingFallEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
         if (hungry(p) && ExileSkills.has(p, LIGHT_FEET)) e.setDamageMultiplier(e.getDamageMultiplier() * 0.5F);
-        if (e.getDistance() > 3 && ExileSkills.has(p, WALK_IT_OFF)) data(p).putLong("fell", p.level().getGameTime());
+        if (e.getDistance()>0 && ExileSkills.has(p,WALK_IT_OFF)) {
+            BodyHealth body = ExileBody.health(p);
+            if (body!=null) impacts.put(p,body.copy());
+        }
+    }
+
+    private static final WeakHashMap<ServerPlayer,BodyHealth> impacts = new WeakHashMap<>();
+
+    // Fall events precede damage. Record actual health lost, not height, and never mend pre-existing loss.
+    private static void measureFall(ServerPlayer p, CompoundTag data, BodyHealth before) {
+        BodyHealth after = ExileBody.health(p);
+        if (after==null || !p.isAlive()) return;
+        CompoundTag losses = new CompoundTag();
+        for (var part : BodyPart.values()) {
+            if (part==BodyPart.HEAD || part==BodyPart.TORSO || after.health(part)>=before.health(part)) continue;
+            losses.putDouble(part.name(),before.health(part));
+            losses.putDouble(part.name()+"Left",before.health(part)-after.health(part));
+        }
+        if (losses.isEmpty()) return;
+        data.put("fallInjury",losses);
+        data.putLong("fell",p.level().getGameTime());
+        data.putFloat("walked",p.walkDist);
+    }
+
+    private static void mendFall(ServerPlayer p, CompoundTag data, long now) {
+        if (!data.contains("fallInjury")) return;
+        if (now-data.getLong("fell")>=WALK_WINDOW || !ExileSkills.has(p,WALK_IT_OFF)) {
+            data.remove("fallInjury");
+            return;
+        }
+        float distance = p.walkDist-data.getFloat("walked");
+        data.putFloat("walked",p.walkDist);
+        if (!p.onGround() || p.isPassenger() || distance<=1) return;
+        var losses = data.getCompound("fallInjury");
+        BodyHealth body = ExileBody.health(p);
+        if (body==null) return;
+        for (var part : BodyPart.values()) {
+            String key = part.name();
+            if (!losses.contains(key)) continue;
+            double remaining = Math.min(losses.getDouble(key+"Left"),losses.getDouble(key)-body.health(part));
+            if (remaining>0) remaining-=ExileBody.knit(p,part,(float)Math.min(remaining,WALK_KNIT));
+            if (remaining>0) losses.putDouble(key+"Left",remaining);
+            else {
+                losses.remove(key);
+                losses.remove(key+"Left");
+            }
+        }
+        if (losses.isEmpty()) data.remove("fallInjury");
     }
 
     private static void onTick(PlayerTickEvent.Post e) {
@@ -126,23 +175,20 @@ public final class RestPerks {
             if (ticks < 3*FAST) quest.putInt("fastTicks",++ticks);
             if (fasted(ticks) && p.tickCount%100==0) FeatRest.seek(p,true);
         }
+        BodyHealth before = impacts.remove(p);
+        if (before!=null) measureFall(p,d,before);
         // Cannonball: the tick the faller meets the water
         boolean wet = p.isInWater();
-        if (wet && !d.getBoolean("wet") && d.getFloat("drop") >= DROP && ExileSkills.has(p, CANNONBALL)) splash(p);
+        if (wet && !d.getBoolean("wet") && d.getFloat("drop") > 0 && ExileSkills.has(p, CANNONBALL)) splash(p);
         d.putBoolean("wet", wet);
         d.putFloat("drop", p.fallDistance);
         if (p.tickCount % 20 != 0) return;
         long now = p.level().getGameTime();
-        // Walk It Off: a second's walking on the ground within the minute after the fall
-        if (now - d.getLong("fell") < WALK_WINDOW && p.onGround() && p.walkDist - d.getFloat("walked") > 1) ExileBody.knit(p, WALK_KNIT);
-        d.putFloat("walked", p.walkDist);
+        mendFall(p,d,now);
         if (hungry(p) && ExileSkills.has(p,HOLLOW)) {
             for (var mob : MovePerks.chasers(p)) {
                 if (!mob.getType().is(SCENT) || mob.getLastHurtByMob()==p) continue;
-                mob.getBrain().eraseMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.ATTACK_TARGET);
-                mob.getBrain().eraseMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.WALK_TARGET);
-                mob.setTarget(null);
-                mob.getNavigation().stop();
+                MovePerks.lose(mob);
             }
         }
         // Light on Your Feet: a light jump while hungry
@@ -151,13 +197,23 @@ public final class RestPerks {
         }
     }
 
+    public interface Soaked {
+        void exile$soak(long until);
+    }
+
     private static void splash(ServerPlayer p) {
         ServerLevel level = p.serverLevel();
         level.sendParticles(ParticleTypes.SPLASH, p.getX(), p.getY() + 0.5, p.getZ(), 60, 1.5, 0.5, 1.5, 0.4);
         level.playSound(null, p.blockPosition(), SoundEvents.GENERIC_SPLASH, SoundSource.PLAYERS, 1.2F, 0.7F);
-        for (LivingEntity near : level.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(SPLASH), e -> e != p)) {
+        com.cybersicilian.exile_core.explosive.Blasts.extinguish(level,p,p.position(),(float)SPLASH);
+        for (LivingEntity near : level.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(SPLASH),
+                e -> e != p && p.distanceToSqr(e)<=SPLASH*SPLASH)) {
             near.clearFire();
-            if (near instanceof Enemy) near.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100, 1));
+            if (near instanceof net.minecraft.world.entity.Mob mob && MishapPerks.foe(p,mob)) {
+                if (near instanceof Soaked wet) wet.exile$soak(level.getGameTime()+100);
+                near.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100, 1));
+                level.sendParticles(ParticleTypes.DRIPPING_WATER,near.getX(),near.getEyeY(),near.getZ(),8,.3,.2,.3,0);
+            }
         }
         p.clearFire();
     }

@@ -47,15 +47,15 @@
           "text": "eat slowly and name every ingredient in a dish",
           "level": 5,
           "needs": "",
-          "how": "Hold crouch while you eat."
+          "how": "Stay crouched while eating slowly to name the ingredients recorded when the dish was made."
         },
         {
           "id": "clean_plate",
           "name": "Clean Plate",
           "text": "wipe the bowl with bread and get the bowl back clean",
           "level": 10,
-          "needs": "bread and off-hand bowl",
-          "how": "Alt + Use · Wipe the bowl and eat the last crumbs."
+          "needs": "bread and a used bowl in the other hand",
+          "how": "Alt + Use · Wipe the bowl with bread. Eat the bread and crumbs and keep the clean bowl."
         },
         {
           "id": "sniff",
@@ -63,7 +63,7 @@
           "text": "smell whether food has turned before you eat it",
           "level": 15,
           "needs": "food",
-          "how": "Look at food or hold it to smell whether it has turned."
+          "how": "Pick up or hold food to smell spoilage or contamination. Check the tooltip for days remaining."
         },
         {
           "id": "leftovers",
@@ -71,7 +71,7 @@
           "text": "a dish you stop halfway goes back in its bowl as a half portion",
           "level": 25,
           "needs": "a dish",
-          "how": "Stop eating a dish halfway; it goes back in its bowl as a half portion."
+          "how": "Stop after the halfway point to save half a serving in its bowl. Carry a spare bowl for a dish without one."
         },
         {
           "id": "spread",
@@ -87,7 +87,7 @@
           "text": "beat a townsfolk at an eating contest and they cook for you once a day",
           "level": 65,
           "needs": "a townsfolk",
-          "how": "Beat a townsfolk at an eating contest; they cook for you once a day."
+          "how": "Crouch and offer an adult resident a serving, then finish your own dish before they do. Win a meal now. Crouch and use an empty hand on the same cook each day for another."
         },
         {
           "id": "pie_face",
@@ -95,7 +95,7 @@
           "text": "throw any pie to blind and slow",
           "level": 90,
           "needs": "a pie",
-          "how": "Throw any pie to blind and slow."
+          "how": "Crouch and use a pie to throw it. A direct hit blinds and slows for three seconds."
         }
       ]
     }

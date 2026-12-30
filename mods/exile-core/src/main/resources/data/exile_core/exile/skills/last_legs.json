@@ -58,7 +58,7 @@
           "text": "lean on a wall or an ally to stand when your legs are hurt",
           "level": 5,
           "needs": "",
-          "how": "Stand against a wall or beside an ally."
+          "how": "Stand beside a wall or a close ally to support an injured leg. Press Jump when downed to stand with their help."
         },
         {
           "id": "crawl",
@@ -106,7 +106,7 @@
           "text": "once a day, when you'd be downed, you're thrown to the nearest safe block with 1 health instead",
           "level": 90,
           "needs": "",
-          "how": "Works by itself: once a day, when you'd be downed, you're thrown to the nearest safe block at 1 health."
+          "how": "Once a day, a lethal hit sends you to the closest safe footing within sixteen blocks if there is room."
         }
       ]
     }

@@ -80,7 +80,11 @@ final class FieldMovement {
             return true;
         });
         add("helm.heave_to", "aboard a vessel", "Stop your vessel.",
-                c -> c.p.getVehicle()!=null && c.p.getVehicle().getControllingPassenger()==c.p, c -> { push(c.p.getVehicle(),Vec3.ZERO); return c.buff("heave",60); });
+                c -> HelmPerks.aboard(c.p) && c.p.getVehicle().getControllingPassenger()==c.p, c -> {
+                    c.data.putUUID("heaveVessel",c.p.getVehicle().getUUID());
+                    push(c.p.getVehicle(),Vec3.ZERO);
+                    return c.buff("heave",60);
+                });
         add("helm.read_the_wind", "aboard a vessel", "Read the wind from the bow.",
                 c -> c.p.isPassenger(), c -> {
             Vec3 bow=c.p.getVehicle().position().add(c.p.getVehicle().getForward().scale(1.4)).add(0,1,0);
@@ -88,9 +92,13 @@ final class FieldMovement {
         });
         add("hitchhiking.thumb", "an empty hand", "Signal a passing boat or cart.",
                 c -> c.h.isEmpty() && !c.p.isPassenger(), c -> {
-            for(Entity e:near(c.p,Entity.class,9)) if(e instanceof Boat || e instanceof AbstractMinecart) {
-                push(e,e.getDeltaMovement().scale(.25)); return true;
-            } return false;
+            var ride = near(c.p,Entity.class,9).stream()
+                    .filter(e -> (e instanceof Boat || e instanceof AbstractMinecart)
+                            && e.getDeltaMovement().horizontalDistanceSqr()>.0001 && c.p.hasLineOfSight(e))
+                    .min(Comparator.comparingDouble(e -> c.p.distanceToSqr(e))).orElse(null);
+            if (ride==null) return false;
+            push(ride,ride.getDeltaMovement().multiply(.25,1,.25));
+            return true;
         });
         add("hitchhiking.good_company", "a ride with a driver", "Tell the driver a story to extend your ride.",
                 c -> c.p.isPassenger() && c.p.getVehicle().getControllingPassenger() instanceof Mob, c -> {
@@ -126,7 +134,7 @@ final class FieldMovement {
     static void jumpPressed(ServerPlayer p, boolean getUp) {
         if (!ready(p,"pressJump",3)) return;
         if (getUp) {
-            if (has(p,"agility.kip_up")) ExileBody.revive(p);
+            if (has(p,"agility.kip_up") || GritPerks.supported(p,ExileBody.health(p))) ExileBody.revive(p);
             return;
         }
         if (p.onGround() || p.isPassenger() || p.getAbilities().flying || p.isFallFlying() || p.isInWaterOrBubble()
@@ -245,15 +253,15 @@ final class FieldMovement {
             else if(p.distanceTo(q)>1.5) push(q,p.position().subtract(q.position()).scale(.23));
         }
         if(p.tickCount%5!=0) return;
-        if(active(p,"heave") && p.isPassenger() && p.getVehicle().getControllingPassenger()==p) push(p.getVehicle(),Vec3.ZERO);
+        if(active(p,"heave") && p.isPassenger() && p.getVehicle().getControllingPassenger()==p
+                && d.hasUUID("heaveVessel") && d.getUUID("heaveVessel").equals(p.getVehicle().getUUID()))
+            push(p.getVehicle(),Vec3.ZERO);
         if(has(p,"jumping.puddle_jump")) {
             if(p.isInWater() && active(p,"landing")) {
                 for(LivingEntity t:near(p,LivingEntity.class,3)) { t.clearFire(); Cue.motes(p.serverLevel(),t.getEyePosition(),ParticleTypes.SPLASH,10,.5); }
                 d.remove("landing");
             } else if(p.fallDistance>.3f) start(p,"landing",10);
         }
-        if(has(p,"last_legs.lean_on") && (p.horizontalCollision || !Fellows.partyNear(p,p.position(),1.5).stream().filter(a->a!=p).toList().isEmpty()))
-            p.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
         if(has(p,"bravery.stare_down") && p.getDeltaMovement().horizontalDistanceSqr()<.002)
             for(Mob m:near(p,Mob.class,7)) if(m.getTarget()==p && p.hasLineOfSight(m)
                     && p.getLookAngle().dot(m.getEyePosition().subtract(p.getEyePosition()).normalize())>.98) {

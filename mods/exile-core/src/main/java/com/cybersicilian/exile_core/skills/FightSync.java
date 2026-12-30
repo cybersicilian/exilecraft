@@ -44,7 +44,7 @@ public record FightSync(List<String> perks) implements CustomPacketPayload {
             Senses.GUT_FEELING, Senses.PINS_AND_NEEDLES, Senses.BODY_CLOCK,
             com.cybersicilian.exile_core.stamina.Stamina.LEDGE_HANG,
             "channeling.palm", "channeling.storm_within", "sentinel.shield_up", "sentinel.iron_grip",
-            "agility.skid_stop", "agility.handrail", "agility.kip_up", MovePerks.AGILITY_WALL_KICK, "archery.pick_the_shaft", "getting_ambushed.over_the_shoulder", "photography.frame_up", "photography.self_portrait", "photography.spirit_photography", "skating.snowplough", "swimming.tread_water",
+            "agility.skid_stop", "agility.handrail", "agility.kip_up", GritPerks.LEAN, HandVerbPerks.SAVOUR, MovePerks.AGILITY_WALL_KICK, "archery.pick_the_shaft", "getting_ambushed.over_the_shoulder", "photography.frame_up", "photography.self_portrait", "photography.spirit_photography", "skating.snowplough",
             FarmPerks.MUTATION_SENSE, TradePerks.SHARP_EYE, TradePerks.BARTER, HuntingPerks.TROPHY_SCORE, SmithingMakePerks.REMELT,
             com.cybersicilian.exile_core.food.EatingPerks.SNIFF);
 
@@ -77,6 +77,9 @@ public record FightSync(List<String> perks) implements CustomPacketPayload {
     static void send(ServerPlayer sp, boolean always) {
         List<String> held = new ArrayList<>();
         for (String perk : CLIENT_PERKS) if (ExileSkills.has(sp, perk)) held.add(perk);
+        if (WaterPerks.canTread(sp)) held.add("swimming.tread_water");
+        if (StillnessPerks.steady(sp)) held.add(StillnessPerks.STEADY);
+        if (GritPerks.fullStride(sp)) held.add(GritPerks.GRIT_TEETH);
         if (Naps.dreaming(sp)) held.add("napping.dream_walk");
         if (FeatSenses.clearStorm(sp)) held.add(FeatSenses.CLEAR_STORM);
         if (!always && held.equals(SENT.get(sp.getUUID()))) return;

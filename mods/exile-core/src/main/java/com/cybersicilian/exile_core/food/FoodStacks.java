@@ -39,7 +39,8 @@ public final class FoodStacks {
     /** The food profile of a stack, or null when it is not food. */
     public static Food food(ItemStack stack) {
         if (stack.isEmpty()) return null;
-        Food f = FoodTable.INSTANCE.forStack(stack, stack.get(DataComponents.FOOD));
+        ItemStack source = Portions.original(stack);
+        Food f = FoodTable.INSTANCE.forStack(source, source.get(DataComponents.FOOD));
         if (f != null && EatingPerks.isLeftover(stack)) f = f.remainder();
         if (f != null && stack.has(ExileFood.CURED.get())) return com.cybersicilian.exile.rules.Curing.cured(f);
         return f != null && stack.has(com.cybersicilian.exile_core.food.pickle.PickleRegistry.PICKLED.get())

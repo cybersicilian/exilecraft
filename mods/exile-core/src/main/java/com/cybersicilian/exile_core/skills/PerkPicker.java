@@ -126,7 +126,7 @@ final class PerkPicker extends Screen {
         boolean jump = Minecraft.getInstance().options.keyJump.isDown();
         if (jump && !jumpHeld && Minecraft.getInstance().screen == null) {
             boolean down = com.cybersicilian.exile_core.body.client.BodyClient.status.apply(p).downed() >= 0;
-            if (down && FightSync.clientHas("agility.kip_up"))
+            if (down && (FightSync.clientHas("agility.kip_up") || FightSync.clientHas(GritPerks.LEAN)))
                 PacketDistributor.sendToServer(new PerkAction.Request("kip_up"));
             else if (!down && !p.onGround() && input.shiftKeyDown && p.horizontalCollision
                     && FightSync.clientHas(MovePerks.AGILITY_WALL_KICK))
@@ -169,7 +169,8 @@ final class PerkPicker extends Screen {
                 if(skid)p.setSprinting(false);
             }
         }
-        if(FightSync.clientHas("swimming.tread_water") && p.isInWater() && !p.isUnderWater() && !input.shiftKeyDown && v.y<0)
+        if(FightSync.clientHas("swimming.tread_water") && p.isInWater() && !p.isUnderWater()
+                && !p.isPassenger() && !input.shiftKeyDown && v.horizontalDistanceSqr()<.01 && v.y<0)
             p.setDeltaMovement(v.x,0,v.z);
     }
     static void open(List<String> rows) {
