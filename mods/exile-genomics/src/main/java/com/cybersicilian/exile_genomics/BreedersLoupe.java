@@ -42,8 +42,8 @@ public final class BreedersLoupe extends Item {
         if (!CropGenetics.bred(ctx.getLevel(), state)) return InteractionResult.PASS;
         if (ctx.getLevel() instanceof ServerLevel level && ctx.getPlayer() instanceof ServerPlayer p) {
             Optional<Genome> g = CropGenetics.genomeAt(level, ctx.getClickedPos(), state);
-            if (p.isShiftKeyDown() && ExileSkills.has(p, GENEWEAVER) && com.cybersicilian.exile_core.event.NicheActs.real(p)) {
-                CropGenetics.set(level).ifPresent(set -> g.ifPresent(genome -> lockNext(level, ctx, p, set, genome)));
+            if (canLock(p, ctx.getClickedPos())) {
+                CropGenetics.set(level).ifPresent(set -> g.ifPresent(genome -> PlantedGenes.put(level, ctx.getClickedPos(), lockNext(p, set, genome))));
                 return InteractionResult.SUCCESS;
             }
             CropGenetics.set(level).ifPresent(set -> g.ifPresent(genome -> tell(p, set, genome, state.getBlock().getName())));
@@ -75,6 +75,11 @@ public final class BreedersLoupe extends Item {
         if (player instanceof ServerPlayer p && target.level() instanceof ServerLevel level)
             LivestockGenetics.set(level.registryAccess()).ifPresent(set ->
                     LivestockGenetics.genome(level, target).ifPresent(genome -> {   // an animal reads by Husbandry, not Farming
+                        if (canLock(p, target.blockPosition()) && (!(target instanceof net.minecraft.world.entity.OwnableEntity owner)
+                                || owner.getOwnerUUID() == null || p.getUUID().equals(owner.getOwnerUUID()))) {
+                            LivestockGenetics.put(target, lockNext(p, set, genome));
+                            return;
+                        }
                         List<Component> lines = new ArrayList<>(GenomeText.lines(set, genome, ExileSkills.level(p, Skill.HUSBANDRY)));
                         lines.addAll(LivestockPerks.pedigreeLines(target));
                         tell(p, target.getName(), lines);
@@ -82,14 +87,19 @@ public final class BreedersLoupe extends Item {
         return InteractionResult.sidedSuccess(player.level().isClientSide);
     }
 
-    /** Locks the gene after the one locked now, in the set's order; past the last, the crop is unlocked. */
-    private static void lockNext(ServerLevel level, UseOnContext ctx, ServerPlayer p, GeneSet set, Genome genome) {
+    private static boolean canLock(ServerPlayer p, net.minecraft.core.BlockPos pos) {
+        return p.isShiftKeyDown() && p.mayBuild() && p.level().mayInteract(p, pos)
+                && ExileSkills.has(p, GENEWEAVER) && com.cybersicilian.exile_core.event.NicheActs.real(p);
+    }
+
+    /** Locks the gene after the one locked now, in the set's order; past the last, the line is unlocked. */
+    private static Genome lockNext(ServerPlayer p, GeneSet set, Genome genome) {
         List<String> ids = set.genes().stream().map(com.cybersicilian.exile.rules.genome.Gene::id).toList();
         int at = genome.locked().map(ids::indexOf).orElse(-1);
         String next = at + 1 < ids.size() ? ids.get(at + 1) : null;
-        PlantedGenes.put(level, ctx.getClickedPos(), genome.lock(next));
         Cue.read(p, List.of(next == null ? Component.translatable("exile_genomics.loupe.unlocked")
                 : Component.translatable("exile_genomics.loupe.locked", Component.translatable("exile_genomics.gene." + next))));
+        return genome.lock(next);
     }
 
     static void tell(ServerPlayer p, GeneSet set, Genome genome, Component what) {

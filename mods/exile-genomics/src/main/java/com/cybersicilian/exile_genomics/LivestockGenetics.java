@@ -140,6 +140,7 @@ public final class LivestockGenetics {
         Map<String, AllelePair> genes = new HashMap<>(genome.genes());
         for (int i = 0; i < times; i++) {
             Gene g = set.genes().get(level.random.nextInt(set.genes().size()));
+            if (genome.locked().filter(g.id()::equals).isPresent()) continue;
             String allele = g.alleles().get(level.random.nextInt(g.alleles().size())).id();
             AllelePair p = set.pair(genome, g);
             genes.put(g.id(), level.random.nextBoolean() ? AllelePair.of(allele, p.second()) : AllelePair.of(p.first(), allele));

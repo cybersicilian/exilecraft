@@ -1433,35 +1433,35 @@
  },
  "farming.backcross": {
   "needs": "a hybrid crop beside its true-bred parent line",
-  "how": "Harvest a hybrid grown beside its true-bred parent line and its seed comes back as that line."
+  "how": "Choose one true-bred neighbour or brush its pollen onto the hybrid. Crouch to harvest. A gene locked on the hybrid stays with the seed."
  },
  "farming.companion_planting": {
   "needs": "crop seeds",
-  "how": "Plant crops beside their pairs to keep pests off."
+  "how": "Grow a different crop or flower beside each plant. The paired beds resist trampling while you are within thirty-two blocks."
  },
  "farming.cover_crops": {
   "needs": "clover or bean seeds",
-  "how": "Plant clover or beans in a field and they put nitrogen back as they grow."
+  "how": "Tend clover or beans within thirty-two blocks. Check the soil after a growth stage."
  },
  "farming.geneweaver": {
-  "needs": "a crop or animal",
-  "how": "Lock one gene on a crop or animal so crosses keep it."
+  "needs": "a breeder’s loupe",
+  "how": "Crouch and use the loupe to cycle through traits, then once more to unlock. If both parents have locks, the mother’s takes priority."
  },
  "farming.hand_pollination": {
   "needs": "",
-  "how": "Crouch and touch a flowering crop bare-handed, then another of its kind: the first becomes the second's only pollen father."
+  "how": "Crouch with an empty hand and touch two unripe crops of one species within a minute. The first becomes the only donor for the second."
  },
  "farming.hot_compost": {
-  "needs": "a compost heap",
-  "how": "Build a compost heap beside a greenhouse to heat it."
+  "needs": "a composter and a greenhouse",
+  "how": "Keep a composter at least half full within three blocks of the greenhouse beds. Check the temperature while you are in this world."
  },
  "farming.mutation_sense": {
   "needs": "",
-  "how": "Open the Ledger to see one more mutation condition."
+  "how": "Open Breeding in the Ledger with a seed of one parent. Check which other crop and conditions you need before planting."
  },
  "farming.seed_saving": {
   "needs": "a row of ripe crops",
-  "how": "Harvest a ripe crop by hand: one seed it drops copies the highest-yield plant in its row."
+  "how": "Stand upright and break the crop with an empty hand. Use a tool for an ordinary cross. The search follows the longer row up to eight blocks each way."
  },
  "farming.seed_vault": {
   "needs": "a seed packet and a fence post",
@@ -1477,7 +1477,7 @@
  },
  "farming.terracing": {
   "needs": "a hoe",
-  "how": "Cut terraces on a hillside to hold water and grow paddy crops."
+  "how": "Till a lower row beside raised earth, stone or another field. Work within ten blocks to keep the lower bed moist."
  },
  "farming.topworking": {
   "needs": "a scion",
@@ -5026,7 +5026,7 @@
  },
  "farming.dibble": {
   "needs": "seeds",
-  "how": "Crouch and plant on tilled soil."
+  "how": "Plant while crouched with seeds in your main hand. The row stops at a gap, an obstacle or your last seed."
  },
  "farming.mulch": {
   "needs": "straw or leaves",
@@ -5037,8 +5037,8 @@
   "how": "Alt + Use · Label a crop and its seed drops."
  },
  "farming.sprout_test": {
-  "needs": "a seed and off-hand cloth by water",
-  "how": "Alt + Use · Read the sprouting crop and its traits."
+  "needs": "a plantable seed and off-hand cloth, wool or paper",
+  "how": "Alt + Use · Read a seed by water. An untested seed separates from the stack with the traits you see."
  },
  "farming.winter_pruning": {
   "needs": "shears in winter",

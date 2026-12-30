@@ -80,7 +80,9 @@ public final class BreedingPage implements LedgerPages.Page {
         if (kind.isEmpty()) return false;
         if (!carried(p).isEmpty()) return true;
         Set<String> seen = seen(p);
-        return kind.get().mutations().stream().anyMatch(m -> m.visible(seen));
+        boolean sense = com.cybersicilian.exile_core.skills.FightSync.clientHas(
+                com.cybersicilian.exile_core.skills.FarmPerks.MUTATION_SENSE);
+        return kind.get().mutations().stream().anyMatch(m -> visible(m, seen, sense));
     }
 
     @Override
@@ -134,6 +136,10 @@ public final class BreedingPage implements LedgerPages.Page {
 
     // ---- Right: what the children show -----------------------------------------------------------------------------
 
+    private static boolean visible(Mutation m, Set<String> seen, boolean sense) {
+        return m.visible(seen) || sense && (seen.contains(m.parentA()) || seen.contains(m.parentB()));
+    }
+
     private void odds(LedgerCtx c, GenomeKind kind, Set<String> seen, int farming) {
         GeneSet set = kind.set();
         int x = c.rx();
@@ -141,9 +147,11 @@ public final class BreedingPage implements LedgerPages.Page {
         int y = c.top() + 18;
         if (first == null || second == null) {
             y = c.wrap(Component.translatable("exile_genomics.breeding.pick"), x, y, FADED) + 6;
-            boolean sense = hasPerk(c.view(), Skill.FARMING, com.cybersicilian.exile_core.skills.FarmPerks.MUTATION_SENSE);
+            boolean sense = com.cybersicilian.exile_core.skills.FightSync.clientHas(
+                    com.cybersicilian.exile_core.skills.FarmPerks.MUTATION_SENSE);
             crosses(c, kind.mutations().stream()
-                    .filter(m -> m.visible(seen) || (sense && (seen.contains(m.parentA()) || seen.contains(m.parentB()))))
+                    .filter(m -> visible(m, seen, sense))
+                    .sorted(java.util.Comparator.comparing(m -> sense && m.visible(seen)))
                     .toList(), seen, y);
             return;
         }
@@ -280,15 +288,6 @@ public final class BreedingPage implements LedgerPages.Page {
     private static int farming(LedgerView view) {
         LedgerView.SkillPage page = view == null ? null : view.skill(Skill.FARMING);
         return page == null ? 0 : page.level();
-    }
-
-    private static boolean hasPerk(LedgerView view, Skill skill, String perkId) {
-        LedgerView.SkillPage page = view == null ? null : view.skill(skill);
-        if (page == null) return false;
-        for (LedgerView.PerkLine p : page.perks()) {
-            if (p.taken() && perkId.equals(p.id())) return true;
-        }
-        return false;
     }
 
     /** Everything the player carries, a holder's lines one by one (a seed packet's seeds). */

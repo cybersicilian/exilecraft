@@ -148,8 +148,16 @@ public final class CropHarvest extends LootModifier {
      * crop itself when its father carries the same genes.
      */
     static Genome child(GeneSet set, Genome crop, Genome father, RandomGenerator random, Hands hands) {
-        if (hands.keepsLine() && father.genes().equals(crop.genes())) return crop;
-        return hands.backcross() && CropPerks.backcross(set, crop, father) ? father : Breeding.offspring(set, crop, father, random);
+        if (hands.keepsLine() && father.genes().equals(crop.genes()))
+            return crop.locked().isPresent() || father.locked().isEmpty() ? crop : crop.lock(father.locked().get());
+        if (!hands.backcross() || !CropPerks.backcross(set, crop, father))
+            return Breeding.offspring(set, crop, father, random);
+        var locked = crop.locked().flatMap(set::gene);
+        if (locked.isEmpty()) return father;
+        var gene = locked.get();
+        var pair = set.pair(crop, gene);
+        Genome result = father.with(gene.id(), pair).lock(gene.id());
+        return pair.equals(set.pair(father, gene)) ? result : result.unnamed();
     }
 
     static Genome donor(Genome crop, List<Genome> donors, RandomGenerator random) {

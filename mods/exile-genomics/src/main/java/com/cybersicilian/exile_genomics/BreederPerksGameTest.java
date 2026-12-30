@@ -92,6 +92,20 @@ public final class BreederPerksGameTest {
     }
 
     @GameTest(template = "empty")
+    public static void aDeliberateLockSurvivesBackcrossAndLineKeeping(GameTestHelper h) {
+        Genome locked = HYBRID.lock("growth");
+        var offspring = seeds(h, locked, GOLD.named("Gold"), new CropHarvest.Hands(true, false));
+        for (Genome child : offspring) {
+            h.assertTrue(child.locked().equals(locked.locked()) && child.line().isEmpty(), "Retain lock and retire mismatched name");
+            h.assertTrue(child.genes().get("growth").equals(HYBRID.genes().get("growth")), "Locked pair");
+            h.assertTrue(child.genes().get("yield").equals(GOLD.genes().get("yield")), "Rest of backcross");
+        }
+        for (Genome child : seeds(h, HYBRID, locked, new CropHarvest.Hands(false, true)))
+            h.assertTrue(child.locked().equals(locked.locked()), "The donor lock survives a same-line harvest");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
     public static void aLineKeeperKeepsAHybridField(GameTestHelper h) {
         CropHarvest.Hands keeper = new CropHarvest.Hands(false, true);
         if (!all(seeds(h, HYBRID, HYBRID, keeper), HYBRID)) {

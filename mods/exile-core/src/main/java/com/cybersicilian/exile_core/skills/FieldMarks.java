@@ -125,11 +125,10 @@ public final class FieldMarks extends SavedData {
                 c -> c.edit() && c.s.is(Blocks.FARMLAND) && (c.h.is(ItemTags.LEAVES) || c.hand("wheat|.*straw")), c -> place(c,"mulch",1,72000));
         add("farming.line_tag", "a named tag", "Label a crop and its seed drops.",
                 c -> c.edit() && c.s.is(BlockTags.CROPS) && c.h.is(Items.NAME_TAG) && c.h.has(DataComponents.CUSTOM_NAME), c -> place(c,"line",1,96000));
-        add("farming.sprout_test", "a seed and off-hand cloth by water", "Read the sprouting crop and its traits.",
-                c -> c.hand(".*seeds") && c.off(".*(cloth|wool|paper)") && FieldCraft.byWater(c), c -> {
-            var crop=c.h.getItem() instanceof BlockItem i?i.getBlock().getName().getString():label(c.h);
-            return c.say(crop+" · "+label(c.h)+" · "+c.h.getComponentsPatch().toString().substring(0,Math.min(80,c.h.getComponentsPatch().toString().length())));
-        });
+        add("farming.sprout_test", "a plantable seed and off-hand cloth, wool or paper", "Read a seed by water. An untested seed separates from the stack with the traits you see.",
+                c -> c.h.getItem() instanceof BlockItem i && i.getBlock() instanceof CropBlock
+                        && c.off(".*(cloth|wool|paper)") && FieldCraft.byWater(c),
+                c -> com.cybersicilian.exile_core.api.ExileServices.cropTraits().identifySeed(c.p, c.h));
         add("farming.winter_pruning", "shears in winter", "Prune dormant fruiting leaves.",
                 c -> c.edit() && c.s.is(BlockTags.LEAVES) && c.h.is(Items.SHEARS) && winter(c.l), c -> place(c,"prune",0,2400000));
         add("farming.picking_ladder", "a ladder", "Reach the ripe crown from a ladder.",

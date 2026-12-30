@@ -84,7 +84,7 @@ final class CropPerks {
         if (!(e.getPlayer() instanceof ServerPlayer p) || !NicheActs.real(p) || !(e.getLevel() instanceof ServerLevel level)) return;
         BlockState state = e.getState();
         if (!(state.getBlock() instanceof CropBlock) || !CropGenetics.mature(state) || !CropGenetics.bred(level, state)
-                || !ExileSkills.has(p, FarmPerks.SEED_SAVING)) return;
+                || !p.getMainHandItem().isEmpty() || p.isShiftKeyDown() || !ExileSkills.has(p, FarmPerks.SEED_SAVING)) return;
         Optional<GeneSet> set = CropGenetics.set(level);
         if (set.isEmpty()) return;
         bestOfRow(level, e.getPos(), state, set.get())
@@ -119,6 +119,7 @@ final class CropPerks {
             for (Direction d : new Direction[] {axis, axis.getOpposite()}) {
                 for (int i = 1; i <= ROW; i++) {
                     BlockPos at = pos.relative(d, i);
+                    if (!level.hasChunkAt(at)) break;
                     BlockState s = level.getBlockState(at);
                     if (!(s.getBlock() instanceof CropBlock) || !CropGenetics.species(s).equals(species)) break;
                     row.add(at);
@@ -149,7 +150,7 @@ final class CropPerks {
 
     /** Whether {@code p}'s harvests backcross. */
     static boolean backcrosses(ServerPlayer p) {
-        return NicheActs.real(p) && ExileSkills.has(p, FarmPerks.BACKCROSS);
+        return NicheActs.real(p) && p.isShiftKeyDown() && ExileSkills.has(p, FarmPerks.BACKCROSS);
     }
 
     /** A backcross: a hybrid crop with a true-bred father of the same species. */

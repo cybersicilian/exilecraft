@@ -107,7 +107,7 @@ public final class FieldcraftPerks {
         NeoForge.EVENT_BUS.addListener(FieldcraftPerks::listen);
         NeoForge.EVENT_BUS.addListener(FieldcraftPerks::onItemUse);
         NeoForge.EVENT_BUS.addListener(FieldcraftPerks::onBlockUse);
-        NeoForge.EVENT_BUS.addListener(FieldcraftPerks::onPlace);
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, FieldcraftPerks::onPlace);
         NeoForge.EVENT_BUS.addListener(FieldcraftPerks::onToss);
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.EntityInvulnerabilityCheckEvent e) -> {
             if (e.getEntity() instanceof ItemEntity item && PerkAction.active(item,"underhand")) e.setInvulnerable(true);
@@ -187,23 +187,34 @@ public final class FieldcraftPerks {
         e.setCancellationResult(InteractionResult.SUCCESS);
     }
 
-    /** Dibble: a seed planted crouched goes on into each empty tilled block ahead, while the seeds in hand last. */
+    private record Row(ServerLevel level, BlockPos first, Direction ahead, BlockState crop, ItemStack seed) {}
+    private static final Map<ServerPlayer, Row> ROWS = new java.util.WeakHashMap<>();
+
+    // NeoForge restores the pre-use hand during placement. Spend only what remains after the placement commits.
     private static void onPlace(BlockEvent.EntityPlaceEvent e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p) || !p.isShiftKeyDown()
-                || !(e.getPlacedBlock().getBlock() instanceof CropBlock) || !ExileSkills.has(p, DIBBLE)) return;
-        ItemStack seeds = p.getMainHandItem();
-        if (!(seeds.getItem() instanceof BlockItem bi) || bi.getBlock() != e.getPlacedBlock().getBlock()) return;
+        if (e.isCanceled() || !(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p) || !p.isShiftKeyDown()
+                || !(e.getPlacedBlock().getBlock() instanceof CropBlock crop) || e.getBlockSnapshot().getState() == e.getPlacedBlock()
+                || !ExileSkills.has(p, DIBBLE)) return;
+        var seeds = p.getMainHandItem();
+        if (!(seeds.getItem() instanceof BlockItem bi) || bi.getBlock() != crop || crop.getAge(e.getPlacedBlock()) != 0) return;
+        ROWS.put(p, new Row(p.serverLevel(), e.getPos().immutable(), p.getDirection(), e.getPlacedBlock(), seeds.copyWithCount(1)));
+    }
+
+    private static void sow(ServerPlayer p, Row row) {
         ServerLevel level = p.serverLevel();
-        Direction ahead = p.getDirection();
+        ItemStack seeds = p.getMainHandItem();
+        if (level != row.level() || !level.hasChunkAt(row.first()) || level.getBlockState(row.first()) != row.crop()
+                || !ItemStack.isSameItemSameComponents(seeds, row.seed()) || !ExileSkills.has(p, DIBBLE)) return;
         int sown = 0;
         for (int i = 1; i <= DIBBLE_ROW && (p.getAbilities().instabuild || !seeds.isEmpty()); i++) {
-            BlockPos at = e.getPos().relative(ahead, i);
-            if (!level.getBlockState(at).isAir() || !level.getBlockState(at.below()).is(Blocks.FARMLAND)) break;
-            level.setBlock(at, e.getPlacedBlock(), Block.UPDATE_ALL);
+            BlockPos at = row.first().relative(row.ahead(), i);
+            if (!PerkAction.allowed(p, at) || !level.isEmptyBlock(at) || !level.getBlockState(at.below()).is(Blocks.FARMLAND)
+                    || !row.crop().canSurvive(level, at) || !level.setBlock(at, row.crop(), Block.UPDATE_ALL)) break;
+            com.cybersicilian.exile_core.api.ExileServices.cropTraits().planted(level, at, row.crop(), row.seed());
             if (!p.getAbilities().instabuild) seeds.shrink(1);
             sown++;
         }
-        if (sown > 0) ExileXp.awardFirst(p, Skill.named("farming"), 3.0, "dibble");
+        if (sown > 0) ExileXp.awardFirst(p, Skill.FARMING, 3.0, "dibble");
     }
 
     /** Underhand: an item dropped crouched is lobbed to land on top of the block looked at. */
@@ -233,6 +244,8 @@ public final class FieldcraftPerks {
 
     private static void onTick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
+        Row row = ROWS.remove(p);
+        if (row != null) sow(p, row);
         if (Stance.stoodNow(p) && Stance.lastCrouchTicks(p) >= 20 && ExileSkills.has(p, PACE_COUNT)) paceCount(p);
         if (p.tickCount % 10 != 0) return;
         Watch w = WATCH.computeIfAbsent(p.getUUID(), k -> new Watch());

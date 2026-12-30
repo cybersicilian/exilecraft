@@ -48,6 +48,7 @@ public final class FarmPerks {
         NeoForge.EVENT_BUS.addListener(FarmPerks::onTouch);
         NeoForge.EVENT_BUS.addListener(FarmPerks::onGraftTree);
         NeoForge.EVENT_BUS.addListener(FarmPerks::onFieldTick);
+        NeoForge.EVENT_BUS.addListener(FarmPerks::onTrample);
     }
 
     /** Returns the fruit scion ids grafted onto the tree trunk at {@code pos} (0, 1 for Topworking, or 2 for Twin Graft). */
@@ -96,7 +97,20 @@ public final class FarmPerks {
                 || path.contains("cherry") || path.contains("orange") || path.contains("lemon") || path.contains("berry");
     }
 
-    /** Companion Planting (adjacent differing crops boost growth) and Terracing (hillside farmland stays wet). */
+    /** Trampling leaves a companion row standing while its farmer is nearby. */
+    private static void onTrample(net.neoforged.neoforge.event.level.BlockEvent.FarmlandTrampleEvent e) {
+        if (!(e.getLevel() instanceof ServerLevel level)) return;
+        BlockPos crop = e.getPos().above();
+        BlockState plant = level.getBlockState(crop);
+        if (!(plant.getBlock() instanceof net.minecraft.world.level.block.CropBlock) || !hasCompanion(level, crop, plant)) return;
+        for (ServerPlayer p : level.players()) {
+            if (p.blockPosition().closerThan(crop, COVER_REACH) && NicheActs.real(p) && ExileSkills.has(p, COMPANION_PLANTING)) {
+                e.setCanceled(true);
+                return;
+            }
+        }
+    }
+
     private static void onFieldTick(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % FIELD_EVERY != 29 || !NicheActs.real(p)) return;
         boolean companion = ExileSkills.has(p, COMPANION_PLANTING);

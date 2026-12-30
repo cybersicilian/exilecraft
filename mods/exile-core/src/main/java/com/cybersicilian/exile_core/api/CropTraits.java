@@ -32,6 +32,9 @@ public interface CropTraits {
     /** Replants a harvested plot from a matching packet. A failed placement leaves the line in the packet. */
     default boolean plantPinned(ServerLevel level, BlockPos pos, BlockState young, Item seed) { return false; }
 
+    /** Identify one plantable seed and show its traits. A newly identified line stays on the tested seed. */
+    default boolean identifySeed(net.minecraft.server.level.ServerPlayer player, ItemStack seed) { return false; }
+
     /** Records that {@code seed} was just planted as {@code state} at {@code pos} by something that fires no place event. */
     default void planted(ServerLevel level, BlockPos pos, BlockState state, ItemStack seed) {}
 }

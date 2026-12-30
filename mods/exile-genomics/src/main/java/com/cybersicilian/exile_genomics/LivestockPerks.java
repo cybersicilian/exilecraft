@@ -71,7 +71,7 @@ public final class LivestockPerks {
         }
 
         // Hardy Line: breeding in a cold/freezing or dry climate imprints hardiness to that climate.
-        if (ExileSkills.has(p, HusbandryPerks.HARDY_LINE)) {
+        if (ExileSkills.has(p, HusbandryPerks.HARDY_LINE) && out.locked().filter("hardiness"::equals).isEmpty()) {
             RoomClimate.Outdoor outdoor = RoomClimates.outdoor(level, young.blockPosition());
             RoomClimate.Warmth warmth = RoomClimate.Warmth.of(outdoor.tempC());
             RoomClimate.Wetness wetness = RoomClimate.Wetness.of(outdoor.humidity());
@@ -182,7 +182,7 @@ public final class LivestockPerks {
     private static Genome promoteBestAllele(GeneSet set, Genome m, Genome f, Genome child) {
         for (String geneId : BENEFICIAL_GENES) {
             Gene g = set.gene(geneId).orElse(null);
-            if (g == null) continue;
+            if (g == null || child.locked().filter(g.id()::equals).isPresent()) continue;
             var mShow = set.showing(m, g);
             var fShow = set.showing(f, g);
             var best = mShow.dominance() >= fShow.dominance() ? mShow : fShow;
@@ -201,7 +201,7 @@ public final class LivestockPerks {
         for (int i = 0; i < candidates.length; i++) {
             int idx = (start + i) % candidates.length;
             Gene g = set.gene(geneIds[idx]).orElse(null);
-            if (g == null) continue;
+            if (g == null || child.locked().filter(g.id()::equals).isPresent()) continue;
             String allele = candidates[idx];
             boolean exists = g.alleles().stream().anyMatch(a -> a.id().equals(allele));
             if (exists && !set.showing(child, g).id().equals(allele)) {

@@ -328,13 +328,13 @@
   },
   "farming": {
     "grower": [
-      {"id": "dibble", "name": "Dibble", "text": "crouch as you plant and the seed goes into every tilled block in the row ahead of you"},
+      {"id": "dibble", "name": "Dibble", "text": "crouch to sow up to nine connected plots in a row"},
       {"id": "mulch", "name": "Mulch", "text": "lay straw or leaves over planted soil and it holds its water through a dry spell"},
       "companion_planting", "cover_crops", "seed_saving", "hot_compost", "terracing"
     ],
     "breeder": [
       {"id": "line_tag", "name": "Line Tag", "text": "tie a tag on a plant to name its line, and the seeds it gives carry that name"},
-      {"id": "sprout_test", "name": "Sprout Test", "text": "wet a seed on cloth and watch it sprout to read its traits before you plant the rest"},
+      {"id": "sprout_test", "name": "Sprout Test", "text": "test one seed before you plant and keep its identified line"},
       "backcross", "hand_pollination", "mutation_sense", "seed_vault", "geneweaver"
     ],
     "orchardist": [
