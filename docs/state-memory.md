@@ -2,6 +2,9 @@
 
 [Memory #3709](https://github.com/cybersicilian/exilecraft/issues/3709) · [Release checks](play-measurements.md) · [Class and texture diagnostics](compact-residency.md)
 
+**Published .8 and .9** · Leave full traits and lighting disabled. See the
+[air field compatibility check](#block-state-layout-choices).
+
 These nineteen independent client trials are off by default. Compact accepts the individual
 flags below. Standard additionally needs `-Dexilecraft.experiment.shared=true`
 ([shared trials](content-consolidation.md)). They use Exile Core
@@ -370,10 +373,7 @@ and game initialization. Recheck with a new pin and log after dependency changes
 
   The constructor now stores the lava ignition flag and piston reaction in one byte
   before the map-color callback. The five pinned piston reactions and null all round-trip.
-  With stateTraits, NeoForge's private isAir copy can also be omitted when the
-  constructor is the only field user and isAir() delegates to Block.isAir(state).
-  The original property read and public method stay in place. A new field reader,
-  changed access or annotations keep the field. Check reflective access on upgrades.
+  Keep NeoForge’s private air field for the outer block read.
   The original piston override runs before consulting that byte. Liquid, map color and
   occlusion keep their own fields. Quark 4.1-489 exposes mapColor to LeafCarpetBlock and
   More Culling reads canOcclude. The eleven later values still come from the properties
@@ -421,6 +421,21 @@ footprint for the 6,000,000,000-byte Mac target. Windows still needs direct vali
 
 ## Block state layout choices
 
+**Keep `stateTraits=true` and `stateTraits=lighting` off on published
+.8 and .9.** These optional rewrites remove the private `isAir` field.
+NeoForge 21.1.267 delegates the state getter to the block, whose default
+implementation reads that same field as a Java nestmate. Looking only
+at methods on the state missed this caller. Neither profile enables
+these experiments by default.
+
+The checkout preserves the field and its original constructor write.
+The offline test runs the actual outer method in an isolated class
+hierarchy with the rewritten field layout. Both published helpers
+produced `NoSuchFieldError` in the full and lighting cases. The corrected
+version returned both true and false. The old results below can still
+describe field sizes, but cannot establish runtime compatibility.
+The correction has no effect on stock or `reactions`.
+
 Use one value of `-Dexilecraft.experiment.stateTraits` for each isolated run.
 Omitting the argument keeps the original fields. All three experimental values require
 the pinned NeoForge client. Standard also requires the shared flag above.
@@ -430,18 +445,20 @@ the pinned NeoForge client. Standard also requires the shared flag above.
 | Omitted | 128 B | 120 B | None |
 | `reactions` | 120 B | 112 B | None |
 | `true` | 88 B | 80 B | 48 B per distinct live snapshot object |
-| `lighting` | 80 B | 72 B | Full storage plus 24 B per live lighting row |
+| `lighting` | 88 B | 80 B | Full storage plus 24 B per live lighting row |
 
-These Java 21 sizes use the 30-mixin replay above. The stateViews flag fits in the
-first three modes. The cache costs below apply separately to the stateSlots column.
+These Java 21 sizes use the corrected code with ordinary headers.
+Deferred views add eight bytes with full traits, including when slots
+are active. The plugin falls back to full traits if lighting and views
+are both requested. Cache rows have a separate cost.
 The stateTraits options overlap. At 2,405,090 states, packing only reactions
 would save **18.35 MiB** of shallow heap regardless of how often properties change.
 The full option saves another 32 bytes per state less the snapshot rows. It beats
 the smaller change below 1,603,394 rows. At one row per block the estimated total
 remains 89.38 MiB. All three still need in-game memory and FPS checks.
 
-Try the full option first for memory. If it causes a regression, isolate the
-piston and lava change with `reactions`. This version leaves the air copy, all
+On a corrected build compare full traits alone first. To isolate the
+piston and lava change use `reactions`. This version leaves the air copy, all
 eleven later fields and all their getters in place. It packs a nullable piston
 reaction and the lava ignition flag in a byte before the map-color callback.
 No per-state snapshot, cache or lookup map is needed. FerriteCore's neighbour
@@ -484,7 +501,7 @@ The packaged plugin and helper origins are checked before sizing. An altered
 manifest and changed core were rejected separately. Neither input establishes
 the published client's live order, state counts, row occupancy or play memory.
 
-Both implementations reproduced the table above. The published full trial
+The two full layouts agreed without views. The published full trial
 used 88 bytes per state and 48 per snapshot. The layout with stateSlots used
 80 per state plus cache rows. The newer full-face sharing change affects
 the number of private cache rows, leaving shallow state size unchanged.
@@ -523,44 +540,25 @@ scan of 667 archives including nested dependencies (184,316 classes) found
 no direct field references from mods to the three private game fields on this
 hierarchy. The Sift uses a mixin shadow. Reflection and later rewrites remain risks.
 
-The extra benefit over `true` is **8 bytes per state minus 24 per live lighting
-row**. At the .7 counts of 2,405,090 states and 51,697 blocks, sharing one full
-snapshot per block gives the following estimates before indexes and JVM overhead.
-
-| Lighting rows per block | Extra saving over full | Total over stock |
-|---:|---:|---:|
-| 1 | 17.17 MiB | 106.55 MiB |
-| 4 | 13.62 MiB | 103.00 MiB |
-| 8 | 8.88 MiB | 98.26 MiB |
-| 16 | −0.58 MiB | 88.80 MiB |
-
-Measure actual live rows after loading, travel and reload. At 801,697 lighting
-rows the extra benefit disappears even before overhead. The 1,024 initial rows
-consume about 28 KiB including their array. Each constructing thread has 1,024
+With the air field restored, lighting and full traits occupy the same
+space on Java 21. Each live lighting row costs an additional 24 bytes.
+Leave this mode off. The 1,024 initial rows consume about 28 KiB including
+their array. Each constructing thread also has 1,024
 weak slots. A 32-slot hash made 8,192 rows for a repeating 64-value grid.
 Direct indexing retained just 64 in that replay. Out-of-range lights still
-compare their full integer values and can displace other entries. When
-`stateViews` is requested, its extra flag takes the eight bytes back and the
-plugin falls back to `true`.
+compare their full integer values and can displace other entries. The plugin falls back to full traits with deferred views.
 
 The same `--stack` check verifies both sizes, five changed inputs and 1,536 cases
 per cache layout using the transformed assignments and Sift branches. It supplies
 the ichor predicate result and samples each stage with controlled inputs.
-The timing probe uses corresponding 88 and 80 byte objects, six warmups and nine
-alternating samples of 1,048,576 reads. Each pair below is median thread CPU in
-milliseconds for **full / lighting**. Mixed reads also include the packed reaction,
-shape, liquid and tool requirement. The grid shares 64 rows. The second workload
-uses 128 blocks of 64 states with four lights per block and 512 rows in total.
+The corrected probe uses 88-byte objects on both sides. For 1,048,576
+reads the repeated grid took 1.198 → 1.482 ms for emission and 2.714 →
+3.504 ms for mixed reads. Across 128 block groups with four lights each
+the same checks took 1.073 → 1.905 ms and 3.086 → 4.310 ms. These are
+median thread CPU times over nine alternating samples after six warmups.
 
-| Synthetic read pattern | Private repeat | Shared checkout |
-|---|---:|---:|
-| Grid, emission | 3.050 / 3.812 | 2.096 / 2.709 |
-| Grid, mixed | 7.182 / 8.820 | 7.122 / 8.508 |
-| Block groups, emission | 2.585 / 4.103 | 2.729 / 3.997 |
-| Block groups, mixed | 7.261 / 10.889 | 6.217 / 9.568 |
-
-Keep this mode off. The extra read slowed every case in both
-runs. Check ichorlogged lighting, chunk rebuilds, median and slow-frame times
+The extra read slowed all four comparisons. Check ichorlogged lighting,
+chunk rebuilds, median and slow-frame times
 against both stock and full on the same route before considering it. A smaller
 object alone cannot establish a process or frame-time win.
 
@@ -603,7 +601,7 @@ It does not bootstrap registries or run a rendering thread.
 | Hierarchy with stateTraits=true | 88 B | 80 B |
 | New cache row per private state, plus two shared | 0 B | 24 B |
 
-The stateViews mode flag fit in all six layouts above. The additional saving over
+With stateViews the full-trait row becomes 96 B and 88 B. The additional saving over
 each baseline is approximately (8 × states − 24 × (private rows + 2)) bytes.
 A state holding several caches pays for one row. A cleared soft reference still
 occupies a private row until the field is reset. At 2,405,090 states the theoretical
@@ -817,12 +815,16 @@ layout saves 32 bytes per state before snapshot costs. With 51,697 snapshots
 that gives **71.03 MiB** versus **89.38 MiB** against ordinary headers. Adding
 18.35 MiB to 89.38 MiB double-counts the same bytes. Reactions alone save
 zero on compact headers. Slots still save 8 bytes per state before row costs.
-Lighting alone measured 80 bytes in all three runs. Adding the view flag
-made that 88 on ordinary headers and 80 with compact headers. The existing
-fallback to full traits remains in effect for that combination on all runtimes.
+After the air correction, lighting measured 88 bytes with ordinary
+headers and 80 with compact headers. Full traits with deferred views
+measured 96 and 88 respectively. The plugin selects full traits when
+lighting and views are both requested.
 Keep the current runtime and trial defaults pending live performance checks.
 
 ### Neighbor Table References
+
+The full and lighting rows below predate the air correction. Do not use
+these historical sizes for current projections.
 
 FerriteCore 7.0.3 with neighbor lookup replacement enabled and neighbor table
 population disabled still assigns a reference to every StateHolder. A
@@ -909,6 +911,10 @@ No live FPS impact was measured. Keep the original fields and leave both
 private patches in the #3709 replay archive `work/rowcost/evidence.zip`.
 
 ### Full Census Replay
+
+The combined rows below predate the air correction. With full traits
+and deferred views together, allow another 18.35 MiB of shallow heap
+at this census size on Java 21. Recheck physical memory separately.
 
 How much of the 6 GB gap could the largest state changes cover together?
 The .7 Compact census has 2,405,090 states and 51,697 blocks. Its largest
@@ -1076,6 +1082,79 @@ changed. The private patch and logs are in work/meshtraits/evidence.zip.
 Run `python3 -B verify.py` after extraction. REPLAY lists the inputs,
 the guard checks and the commands for fresh runs.
 
+### Keeping Predicates on the State
+
+**Test the private two-byte layout before sharing predicate records.**
+In the .9 replay both approaches measured 112 bytes per state. Sharing
+suffocation, post-processing and instrument data also needed a 24-byte
+record per run. The two-byte approach leaves every predicate, destroy
+speed, light, offset, air and occlusion on the state. One byte holds lava,
+liquid and the nullable piston reaction before the map-color callback.
+The other holds the tool, particle and replacement flags and a nullable
+note instrument after the callback. No enum ordinal is saved to disk.
+
+The .9 audit checked 193,578 mod class entries. It found no direct reads
+of the replaced fields through BlockStateBase or BlockState by those mods.
+The separate NeoForge scan **did** find the outer air reader. The final
+replays require that field. The earlier packed run without it is invalid.
+Access transformers, coremods, indirect reflection and later mixins still
+require review. Two Alloyed access rules target fields of the instrument
+enum. The fixture uses the 23 declared constant names, without loading
+the sound registry. Check actual pack instruments before promotion.
+
+The 34-hook .9 replay exercised all seven getters before and after a
+callback that changed the source properties. Each of 4,608 combinations
+ran with slots on and off. Only the constructor and seven getter names
+changed. Both versions rejected 13 altered constructors, six field changes
+and a field collision. Mock profile and version checks ran separately.
+
+#### Allocation and Read Costs
+
+The [census](#full-census-replay) used 2,405,090 states, 2,404,646 open
+property wrappers, slots off and a fixed 600 MiB heap. Two runs per layout
+reversed the order. Compared with stock, the packed layout reduced heap
+growth by **36.74 MiB** and macOS physical growth by **36.32 MiB**.
+The absolute process difference after collection was 38.23 MiB. Varying
+the inputs at every state still saved 36.74 MiB of heap in a stress run.
+These figures exclude rendering, the game registries and most classes.
+With deferred views the packed state measures 120 bytes, halving the
+shallow saving before wrapper costs. Slots subtract eight bytes in either
+case and can add private cache rows.
+
+The table uses separate loops for each workload, a stratified sample
+across all 51,697 blocks, and the same 262,144 accesses per layout.
+Each result is median paired thread CPU change from stock across 24
+rounds in two tiered JVMs. Positive values mean slower. Both private
+versions pack identical fields. The mask variant returns a zero or one
+integer for each boolean at the JVM level.
+
+| Reads | Boolean Helpers | Integer Masks |
+|---|---:|---:|
+| Mixed renderer, 512-state palette | −1.2% | +0.4% |
+| Mixed renderer, shuffled | −4.6% | −0.2% |
+| Mixed renderer, sequential | −4.5% | −1.5% |
+| Shuffled speed and three predicates | +1.8% | +0.4% |
+| Shuffled speed and tool | +3.7% | +3.7% |
+| Shuffled note instrument | +21.7% | +25.7% |
+| Shuffled lava, liquid and piston | +40.4% | +34.1% |
+
+The shuffled lava, liquid and piston loop took 1.96 ms stock, 2.79 ms
+with booleans and 2.61 ms with masks. Instrument reads took 1.37, 1.71
+and 1.61 ms respectively. Treat these as possible costs even though the
+mixed renderer loops usually improved. The original shared-record trial
+kept renderer, mining and conductor reads direct but cost 18.50 MiB of
+extra heap when adjacent states always needed different records.
+
+Keep these alternatives private. Verify terrain particles, redstone,
+tool requirements, piston overrides, liquids, replacement, note blocks,
+reload, server join, physical memory and frame-time tails after #3750.
+The private #3709 archive `work/hot9/evidence.zip` contains `flags.patch`,
+`mask.patch`, `direct.patch` and the separate `occupancy.patch` for
+counting partial record runs. The latter was checked through JFR and
+the reader with controlled frames. Its projections apply to the two
+partial layouts on Java 21 only. None of these savings can be added
+to the full-trait estimate.
+
 ### Measuring state cache occupancy
 
 Run separately from frame comparisons on an operator-approved build containing
@@ -1117,7 +1196,7 @@ Keep the normal module access rules. Missing observations give no estimate.
   registry contents, **traitEstimateFloorBytes** uses this upper bound on
   snapshot count for a conservative full-trait layout estimate. It is absent
   as a number without the full layout. The reader subtracts 48 bytes per run
-  from the gross saving of 40 bytes per state, or 32 with compact headers.
+  from 40 bytes per state, or 32 with compact headers or deferred views.
 * **directViews** counts states using the FerriteCore direct path. The subset
   **unopenedViews** has no materialized property map at observation. The probe
   reads the fields without calling the map getter. **unopenedViewBytes**
@@ -2241,7 +2320,7 @@ values, empty maps and explicit replacement. Four readers race first access via 
 getters. The fixture also checks each half of the transformation on its own.
 The 30-mixin layout check in `check-state-memory.sh "$GAME" --stack` accounts for the
 additional mode flag. The original layout stayed at 128 bytes. With stateTraits the
-flag initially pushed 88 bytes to 96. Omitting the unused air copy restored 88.
+flag increases the corrected layout from 88 to 96 bytes.
 
 | 262,144 synthetic holders | Original wrappers | Deferred wrappers | Wrapper space saved |
 |---|---:|---:|---:|

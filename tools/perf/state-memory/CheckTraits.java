@@ -77,7 +77,7 @@ public class CheckTraits extends ClassLoader {
         if (configs.length > 0) checkViewFlag(nodes, before);
         if(!StateTraitLayout.apply(node))throw new AssertionError("pinned target refused");
         verify(node);
-        assert node.fields.stream().noneMatch(f -> f.name.equals("isAir"));
+        new CheckAir().check(node, published != null);
         var withReader=original();
         var reader=new MethodNode(ACC_PRIVATE, "readFlag", "()Z", null, null);
         reader.visitVarInsn(ALOAD,0);
@@ -99,6 +99,10 @@ public class CheckTraits extends ClassLoader {
                     && call.name.equals("apply")) events.add("callback");
         }
         int cursor = -1;
+        if (published == null) {
+            assert java.util.Collections.frequency(events,"isAir")==1;
+            assert events.indexOf("isAir") < events.indexOf("exile$reaction");
+        }
         for (String event : new String[]{"liquid", "exile$reaction", "callback", "mapColor", "canOcclude", "exile$traits"}) {
             assert events.indexOf(event) > cursor : events;
             cursor = events.indexOf(event);
@@ -185,7 +189,10 @@ public class CheckTraits extends ClassLoader {
         long withFlag=size(nodes);
         holder.fields.remove(flag);
         System.out.println("stateViews layout "+base+" -> "+withFlag);
-        assert base==withFlag;
+        var state=nodes.get(NAME.replace('.', '/'));
+        boolean full=state.fields.stream().anyMatch(f->f.name.equals("exile$traits"))
+                && state.fields.stream().anyMatch(f->f.name.equals("isAir"));
+        assert withFlag==base+(full?8:0);
     }
     static long size(Map<String,ClassNode> nodes) throws Exception {
         var model = new CheckTraits().layout("net/minecraft/world/level/block/state/BlockState",nodes);

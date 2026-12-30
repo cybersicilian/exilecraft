@@ -132,7 +132,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Pair nearby, Ledger, trade, quotes, panels and company_houses v2 per interaction-lag receipt. Check Monster Lore, party hitbox counts, tell_refresh with mixed permissions, outfit changes and Bestiary tracking on paired Core. Run PartyMobsGameTest and compare matched frame and tick times. Test gas, pack swaps, builds, trophies, owned chests and affiliations alongside prior #3801 checks.
 
-**2026-12-29 · #3709** · [Nightly .9](docs/state-memory.md#nightly-9-startup-and-model-memory) · Compare bakeKeys + bakeVariants first. [Mixed suppliers](docs/state-memory.md#mixed-registry-suppliers) private.
+**2026-12-29 · #3709** · [Nightly .9](docs/state-memory.md#nightly-9-startup-and-model-memory) · Leave full traits and lighting off on published .8/.9. [Air fix](docs/state-memory.md#block-state-layout-choices) on main. Packed trials private.
 
 [Map, feats, traits, favicons, towns, storage, party trade and diary checks](docs/handoff/earlier-checks-2026-12-29-trade.md)
 

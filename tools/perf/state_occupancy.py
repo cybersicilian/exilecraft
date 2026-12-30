@@ -71,8 +71,9 @@ def summarize(trace, events):
         # One row per qualifying state plus the two shared rows. The sparse estimate
         # excludes class/static overhead and uses the current helper, even for stock input.
         slots = v["privateRows"] if v["packed"] else v["needsRow"]
-        # Compact headers already shrink the stock state by eight bytes.
-        trait_delta = 32 if header == 8 else 40
+        # Compact headers shrink stock. With ordinary headers, deferred views
+        # push full traits to 96 bytes when the outer isAir read is preserved.
+        trait_delta = 32 if header == 8 or v.get("views") else 40
         rows.append(dict(firstFrame=a, lastFrame=b, scene=scene, visit=visit, world=world, states=n,
                          allFocused=all(f.active and f.focused for f in frames),
                          allAlive=all(f.alive for f in frames) if visit else None,

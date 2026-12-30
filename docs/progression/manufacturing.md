@@ -122,6 +122,14 @@ The Moonlight, Every Compat and Supplementaries capture (`db80e5e8a1f6`) supplie
 
 The base catalogue has 135 goods, 112 workshop lines and 28 trades. With all six fittings available, the same 28 trades handle 141 goods across 118 workshop lines. The audit also checks 29 other listings and three room bills. The source tests cover 92 Ledger layouts and 1,312 field directions. The market sequence test interleaves direct orders and held offers across every commodity, including optional stock. It checks cash and goods after each trade at a fixed town and demand level. Across both catalogues, 9,936 seeded sequences checked 753,508 steps, including 93,204 partial fills. The counter also rejected 39,105 stale offers. Production, hauling and changes in demand can legitimately yield a profit.
 
+### Forecast and Restocking Checks
+
+When two jobs compete for the same bench, the supply readout uses the next morning's rotation. Looking twice leaves the queue and stock alone. Real work still uses the current day. A linked town owns its own shift and the local readout remains an estimate.
+
+The daily test compares the projected quantities with the next settlement step over 84 days of purchases and restocking. A separate simulation paired basic and improved equipment in each catalogue, with and without weekly supply deliveries. Each simulated city had 77 workers. The supplied cities also began with more raw stock. Within each pair, the equipment was the only difference.
+
+Over 364 days in each of the eight cities, all 401,856 product forecasts matched production. The counters handled 25,979 one-piece purchases and paid for 6,990 deliveries. In the base catalogue without deliveries, the basic city made 83 distinct workshop products and the equipped city made 88. With supplied inputs the counts were 92 and 95. A town can still run short of crews, materials or buyers. The simulations used the Java settlement and market rules. They did not load a world or a linked database.
+
 ### Loaded Server and Package Checks
 
 The published .9 package with SHA-256 prefix `2fb1fccfc65f` had 414 pinned providers including 26 embedded pins, plus 25 internal or replacement jars. The disposable server loaded 56,227 recipes without a recipe parsing error and loaded all 213 production routes. The 27 material probes passed, including five positive candle cases and the amber wax rejection. The 12 smeltery recipe reads covered 20 partial shapes and 63 full inputs. The server saved all dimensions and exited cleanly.

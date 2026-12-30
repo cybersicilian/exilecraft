@@ -97,9 +97,22 @@ class WorkshopForecastTest {
                 && b.room() == RoomType.WORKSHOP).toList();
         assertTrue(lines.size() >= 2);
         for (var b : lines) b.perUnit().keySet().forEach(id -> town.market.setStock(id, 100));
+        long today = town.day;
         var forecast = ChainReadout.of(town, goods, jobs);
         assertTrue(forecast.stream().anyMatch(r -> r.cause() == SupplyCause.BUSY && "smith".equals(r.subject())));
-        assertEquals(1, lines.stream().filter(b -> row(b.product()).makers() > 0).count());
         assertTrue(forecast.size() > 128);
+
+        // A second look must leave the same order first in line for the coming shift.
+        assertEquals(forecast, ChainReadout.of(town, goods, jobs));
+        assertEquals(today, town.day);
+        var produced = town.step(goods, jobs, UUID::randomUUID).produced();
+        int running = 0;
+        for (var line : lines) {
+            String id = line.product();
+            var expected = forecast.stream().filter(r -> r.good().equals(id)).findFirst().orElseThrow();
+            if (expected.makers() > 0) running++;
+            assertEquals(expected.made(), produced.getOrDefault(id, 0.0), 1e-6, id);
+        }
+        assertEquals(1, running);
     }
 }

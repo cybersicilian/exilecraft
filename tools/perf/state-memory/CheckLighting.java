@@ -51,11 +51,13 @@ public class CheckLighting extends ClassLoader {
             layouts.put(state.name,state);
             long bytes=CheckTraits.size(layouts);
             System.out.println("lighting slots="+slots+" bytes="+bytes);
-            assert bytes==(slots?72:80);
+            boolean published = System.getProperty("test.published") != null;
+            new CheckAir().check(state, published);
+            assert bytes==(slots?80:88)-(published?8:0);
             var holder=copy(nodes.get("net/minecraft/world/level/block/state/StateHolder"));
             holder.fields.add(new FieldNode(ACC_PRIVATE|ACC_SYNTHETIC,"exile$stateView$direct","Z",null,null));
             layouts.put(holder.name,holder);
-            assert CheckTraits.size(layouts)==bytes+8;
+            assert CheckTraits.size(layouts)==bytes+(published?8:0);
             new CheckLighting().exercise(state);
         }
     }
@@ -169,6 +171,7 @@ public class CheckLighting extends ClassLoader {
         }
     }
     private static final class Packed extends Padding {
+        boolean isAir;
         final Lit row;
         Packed(Lit row) { this.row=row; }
     }
@@ -211,7 +214,7 @@ public class CheckLighting extends ClassLoader {
             System.out.println("lighting variants="+variants+" rows="+rows.size()+" of "+plain.length);
             assert rows.size()==variants;
         }
-        assert Sizes.size(plain[0])==88 && Sizes.size(packed[0])==80;
+        assert Sizes.size(plain[0])==88 && Sizes.size(packed[0])==88;
         System.out.println("lighting repeated grid");
         for (boolean onlyLight:new boolean[]{true,false}) time(onlyLight);
         // 128 blocks of 64 states each, switching snapshots between blocks and repeating four lights.
