@@ -13,6 +13,7 @@ public final class RolesInit {
         modBus.addListener((RegisterGameTestsEvent e) -> {
             e.register(RoleGameTest.class);
             e.register(StationHandGameTest.class);
+            e.register(DayHireGameTest.class);
             e.register(CrateHaulGameTest.class);
             e.register(WoodlotGameTest.class);
             e.register(HiredDistrictGameTest.class);

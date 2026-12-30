@@ -140,7 +140,8 @@ public final class RoleGoal extends Goal implements SupplyTrip {
     }
 
     private boolean free() {
-        return !mob.hasData(CommandRegistries.ORDER) && !mob.isPassenger() && !mob.isSleeping();
+        return !mob.hasData(CommandRegistries.ORDER) && !mob.isPassenger() && !mob.isSleeping()
+                && !Roles.followingEmployer(mob);
     }
 
     @Override

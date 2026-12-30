@@ -87,10 +87,11 @@ public final class Roles {
      * ends, and a townsperson is hired on its town's books for a daily wage (Exile Commons).
      */
     public static void assign(PathfinderMob mob, BlockPos station, UUID employer) {
-        mob.removeData(CommandRegistries.ORDER);
-        mob.setData(CommandRegistries.STATION, station.immutable());
-        set(mob, RoleKind.WORKER);
-        if (commons() && mob.level() instanceof ServerLevel level) CommonsRoles.hire(level, mob, station, employer);
+        tryAssign(mob, station, employer);
+    }
+
+    public static boolean tryAssign(PathfinderMob mob, BlockPos station, UUID employer) {
+        return post(mob, RoleKind.WORKER, station, station, employer);
     }
 
     /**
@@ -99,10 +100,30 @@ public final class Roles {
      * paid from the Work Crates beside {@code pay} (the district's in crate).
      */
     public static void hireForDistrict(PathfinderMob mob, BlockPos spot, BlockPos pay, UUID employer) {
+        tryHireForDistrict(mob, spot, pay, employer);
+    }
+
+    public static boolean tryHireForDistrict(PathfinderMob mob, BlockPos spot, BlockPos pay, UUID employer) {
+        return post(mob, RoleKind.DISTRICT, spot, pay, employer);
+    }
+
+    /** A stale offer must leave the previous order, station, navigation and role intact. */
+    private static boolean post(PathfinderMob mob, RoleKind role, BlockPos spot, BlockPos pay, UUID employer) {
+        if (!(mob.level() instanceof ServerLevel level)) return false;
+        if (commons() && !CommonsRoles.tryHire(level, mob, pay, employer)) return false;
         mob.removeData(CommandRegistries.ORDER);
-        set(mob, RoleKind.DISTRICT);
+        set(mob, role);
         mob.setData(CommandRegistries.STATION, spot.immutable());
-        if (commons() && mob.level() instanceof ServerLevel level) CommonsRoles.hire(level, mob, pay, employer);
+        return true;
+    }
+
+    /** Other commanders' existing orders pause during a day hire and resume on release. */
+    public static boolean permitsOrder(PathfinderMob mob, @javax.annotation.Nullable UUID by) {
+        return !commons() || !(mob.level() instanceof ServerLevel level) || CommonsRoles.permitsOrder(level, mob, by);
+    }
+
+    static boolean followingEmployer(PathfinderMob mob) {
+        return commons() && mob.level() instanceof ServerLevel level && CommonsRoles.onDayHire(level, mob);
     }
 
     /** The station a worker works (or the district ground a hired district hand was put on), if it has one. */

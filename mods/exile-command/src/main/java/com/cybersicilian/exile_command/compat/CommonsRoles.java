@@ -7,6 +7,7 @@ import com.cybersicilian.exile_commons.world.DailyTick;
 import com.cybersicilian.exile_commons.world.Payroll;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_commons.world.TownspersonEntity;
+import com.cybersicilian.exile_core.character.Characters;
 import java.util.Optional;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
@@ -126,6 +127,30 @@ public final class CommonsRoles {
 
     /** What payday means for a worker's day: work it, wait for the wage, or the job is over. */
     public enum Pay { WORK, UNPAID, LEFT }
+
+    /** Preview new paid work only. An existing shift keeps running after its wage is paid. */
+    public static boolean canWork(ServerLevel level, PathfinderMob mob) {
+        return isTownsperson(mob) && Payroll.canWork(level, mob);
+    }
+
+    public static boolean onDayHire(ServerLevel level, PathfinderMob mob) {
+        return isTownsperson(mob) && Payroll.contract(level, mob).isPresent();
+    }
+
+    /** A saved order names the player, but the service contract belongs to their current character. */
+    public static boolean permitsOrder(ServerLevel level, PathfinderMob mob, @javax.annotation.Nullable UUID by) {
+        if (!isTownsperson(mob)) return true;
+        var hire = Payroll.contract(level, mob).orElse(null);
+        if (hire == null) return true;
+        var employer = Characters.awake(level.getServer(), hire.employer());
+        return employer != null && employer.getUUID().equals(by);
+    }
+
+    /** Book the job first. Only someone without a town account may take an unpaid station. */
+    public static boolean tryHire(ServerLevel level, PathfinderMob mob, BlockPos pay, UUID employer) {
+        if (Payroll.hire(level, mob, pay, employer)) return true;
+        return Payroll.canWork(level, mob) && person(level, mob).isEmpty();
+    }
 
     /** Hires them in their town's books to work the station for {@code employer} (#690). */
     public static void hire(ServerLevel level, PathfinderMob mob, BlockPos station, UUID employer) {

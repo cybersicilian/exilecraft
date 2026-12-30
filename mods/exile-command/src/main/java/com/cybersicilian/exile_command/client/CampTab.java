@@ -404,10 +404,10 @@ public final class CampTab {
         var r = book.people().get(index);
         var label = r.name().isEmpty() ? text("person", index + 1) : Component.literal(r.name());
         var job = r.trade().isEmpty() ? text("hand") : SupplyTable.label(r.trade());
-        var task = r.task().showActivity() || r.duty().equals("available")
-                ? Component.translatable(r.task().langKey()) : text(r.duty().equals("build") ? "building" : r.duty());
+        var task = Component.translatable(r.task().activityKey(r.duty()));
         var status = text("assignment", job, task);
-        return new Row(r.housed() ? Items.WHITE_BED : Items.CAMPFIRE, label, status, text(r.entity() < 0 ? "hidden" : "find"),
+        var icon = Task.DAY_HIRE.equals(r.duty()) ? Items.CLOCK : r.housed() ? Items.WHITE_BED : Items.CAMPFIRE;
+        return new Row(icon, label, status, text(r.entity() < 0 ? "hidden" : "find"),
                 text(r.housed() ? "housed" : "camping", label, status), false);
     }
 

@@ -35,6 +35,7 @@ public final class CommonsSkills {
     }
 
     static String duty(net.minecraft.server.level.ServerLevel level, TownspersonEntity mob) {
+        if (CommonsRoles.onDayHire(level, mob)) return Task.DAY_HIRE;
         if (mob.isSleeping()) return "sleeping";
         return RoleGoal.shift(mob).map(d -> d.name().toLowerCase(Locale.ROOT))
                 .orElseGet(() -> CommonsRoles.workPhase(level, mob) ? "available" : "off_shift");
@@ -90,7 +91,8 @@ public final class CommonsSkills {
             var profile = new Profile(TownVoice.forPerson(p.id, p.profession).temperament().key(), friend,
                     p.routine.effort(town.day), skill, java.util.Arrays.stream(WorkPlan.Work.values())
                     .map(job -> cell(p, job.skill(skill))).toList(), outlook);
-            var state = new State(Workforce.held(town, p), p.workPlan.bits(), duty,
+            String held = Task.DAY_HIRE.equals(duty) ? Task.DAY_HIRE : Workforce.held(town, p);
+            var state = new State(held, p.workPlan.bits(), duty,
                     mob == null ? Task.IDLE : Roles.task(mob), needs, profile);
             var cells = page.skills().stream().map(id -> cell(p, id)).toList();
             rows.add(new Row(p.id, name(p, mob), Objects.toString(p.profession, ""), town.jobs.pin(p.id).orElse(""),

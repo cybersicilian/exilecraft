@@ -46,12 +46,7 @@ final class WorkerTable {
 
     static Component activity(Row r) {
         var s = r.state();
-        if (s.duty().equals("sleeping") || s.duty().equals("away") || s.duty().equals("arriving"))
-            return word("now." + s.duty());
-        if (s.task().showActivity()) return Component.translatable(s.task().langKey());
-        if (s.task() == Task.IDLE && s.duty().equals("off_shift")) return word("now.off_shift");
-        if (s.duty().equals("available") || s.duty().equals("off_shift")) return Component.translatable(s.task().langKey());
-        return word("now." + s.duty());
+        return Component.translatable(s.task().activityKey(s.duty()));
     }
 
     private static Component title(Row row) {
@@ -170,7 +165,7 @@ final class WorkerTable {
             row(g, x, top, w, h - 1, j, j == over, j == focus);
             label(g, f, SkillTable.name(r), x + 4, top + 5, grid.activity() - 7, j == focus ? GOLD : INK);
             label(g, f, activity(r).getString(), x + grid.activity(), top + 5, grid.mood() - grid.activity() - 2,
-                    r.state().task().free() ? DIM : PALE);
+                    r.state().task().free() && r.held().isEmpty() ? DIM : PALE);
             int mood = r.state().needs().mood();
             g.drawCenteredString(f, Integer.toString(mood), x + grid.mood() + 12, top + 3, tone(mood));
             meter(g, x + grid.mood() + 3, top + h - 5, 18, mood, tone(mood));
@@ -183,6 +178,7 @@ final class WorkerTable {
             if (outlook.warning()) g.drawString(f, "!", x + grid.end() + 2, top + 5, WARN, false);
             else if (!outlook.lesson().isEmpty()) g.drawString(f, "+", x + grid.end() + 1, top + 5, GREEN, false);
             if (over == j && dx >= grid.end()) target(g, x + w - 16, top + h / 2, GOLD);
+            else if (Task.DAY_HIRE.equals(r.held())) icon(g, Items.CLOCK, x + w - 16, top + h / 2);
             else if (!edit) icon(g, Items.IRON_BARS, x + w - 16, top + h / 2);
             else if (!r.pin().isEmpty()) icon(g, Items.NAME_TAG, x + w - 16, top + h / 2);
             else if (!r.job().isEmpty()) JobsTab.jobIcon(g, r.job(), x + w - 20, top + 5);

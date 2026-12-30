@@ -61,7 +61,8 @@ public final class Sight {
 
     /** A unit the player may order: a pathfinding mob in the tag or enlisted ({@link Roles#unit}), alive, and not someone else's pet. */
     public static boolean commandable(Entity e, Player player) {
-        if (!(e instanceof PathfinderMob m) || !m.isAlive() || !Roles.unit(m)) return false;
+        if (!(e instanceof PathfinderMob m) || !m.isAlive() || !Roles.unit(m)
+                || !Roles.permitsOrder(m, player.getUUID())) return false;
         return !(e instanceof OwnableEntity o) || o.getOwnerUUID() == null || o.getOwnerUUID().equals(player.getUUID());
     }
 }
