@@ -1,7 +1,9 @@
 """Offline station, recipe and model contracts for the Ritual Cairn (#3712)."""
+import csv
 import json
 import sys
 import unittest
+from itertools import combinations
 from collections import Counter
 from pathlib import Path
 
@@ -122,16 +124,61 @@ class HeartbloodAltar(unittest.TestCase):
             detail = "star.range" if name.startswith("star_") else name + ".detail"
             self.assertIn("exile_core.heartblood." + detail, lang)
 
+    def test_materials_fit_the_course_and_school(self):
+        props = read(DATA / "exile/multiblocks/heartblood_circle.json")["properties"]
+        # Gold corners open II in Act 2, obsidian opens III in Act 4. A Star
+        # already requires a Wither kill. Blood and eldritch open later.
+        ledger = {}
+        for filename in ("ars", "botania", "create-core", "food", "gear", "magic", "materials", "vanilla"):
+            with (ROOT / "docs/progression/ledger" / (filename+".csv")).open() as source:
+                for row in csv.DictReader(source):
+                    if row["act"].isdigit() and row["change"] in {"keep", "gate", "recipe"}:
+                        ledger[row["item"]] = int(row["act"])
+        cuts = read(ROOT / "datapacks/exile-progression/data/exile_core/exile/recipe_rules/ledger_cuts.json")
+        mods = set()
+        for key, rite in props["rites"].items():
+            act = max((0,1,2,4,4,4)[rite["tier"]], {"blood":5, "eldritch":6}.get(rite["school"],0),
+                      4 if key.startswith("star_") else 0)
+            wells = [props["focus"][k] for k in "".join(rite["pattern"])]
+            if key not in ("storm_sight", "featherfall"):
+                self.assertTrue(any(isinstance(v, dict) for v in wells), key)
+            for value in wells + ([rite["offering"]] if "offering" in rite else []):
+                item = value if isinstance(value, str) else value["item"]
+                mods.add(item.split(":")[0])
+                entry = "botania:*_mystical_petal" if item.endswith("_mystical_petal") else item
+                self.assertNotIn(item, cuts["remove_outputs"])
+                self.assertIn(entry, ledger, key)
+                self.assertLessEqual(ledger[entry], act, (key, item))
+        self.assertGreaterEqual(len(mods - {"minecraft"}), 6)
+
+    def test_partial_installs_keep_one_distinct_pattern_per_rite(self):
+        props = read(DATA / "exile/multiblocks/heartblood_circle.json")["properties"]
+        rites = props["rites"]
+        values = list(props["focus"].values()) + [r["offering"] for r in rites.values() if "offering" in r]
+        mods = {v["item"].split(":")[0] for v in values if isinstance(v, dict)}
+        for n in range(len(mods)+1):
+            for installed in combinations(sorted(mods), n):
+                def resolve(v):
+                    if isinstance(v, str):
+                        return v
+                    self.assertTrue(v["fallback"].startswith("minecraft:"))
+                    return v["item"] if v["item"].split(":")[0] in installed else v["fallback"]
+                seen = set()
+                for name, rite in rites.items():
+                    pattern = tuple(resolve(props["focus"][k]) for k in "".join(rite["pattern"]))
+                    self.assertNotIn(pattern, seen, (name, installed))
+                    seen.add(pattern)
+                    self.assertIn("minecraft:feather", pattern)
+                    self.assertNotIn("minecraft:nether_star", pattern)
+                    if "offering" in rite:
+                        self.assertNotIn(resolve(rite["offering"]), ("minecraft:air", "minecraft:nether_star"))
+
     def test_each_layer_adds_recognizable_rites_and_a_steeper_sacrifice(self):
         props = read(DATA / "exile/multiblocks/heartblood_circle.json")["properties"]
         rites = props["rites"]
         self.assertEqual(Counter(r["tier"] for k,r in rites.items() if not k.startswith("star_")), {1:5, 2:5, 3:7, 4:5, 5:5})
-        patterns = set()
         for name, r in rites.items():
             self.assertEqual(list(map(len, r["pattern"])), [3, 3])
-            pattern = tuple(props["focus"][k] for k in "".join(r["pattern"]))
-            self.assertNotIn(pattern, patterns)
-            patterns.add(pattern)
             self.assertLessEqual(min(4, r["tier"]), r["blood"])
             self.assertLessEqual(r["blood"], 4)
             self.assertEqual(r.get("count", 0), r["tier"] - 1)
@@ -182,7 +229,6 @@ class HeartbloodAltar(unittest.TestCase):
             self.assertGreater(rite["resonance"],0)
             self.assertGreater(rite["ticks"],0)
             self.assertEqual(rite["blood"],rite["tier"])
-            self.assertTrue(all(props["focus"][k] != "minecraft:nether_star" for k in "".join(rite["pattern"])))
 
     def test_battle_and_peace(self):
         rites = read(DATA / "exile/multiblocks/heartblood_circle.json")["properties"]["rites"]
@@ -198,11 +244,11 @@ class HeartbloodAltar(unittest.TestCase):
                           ("iron_oath",3),("tempest",3)):
             self.assertEqual(rites[key]["tier"],tier)
         self.assertEqual(rites["soul_stitch"]["offering"], "minecraft:amethyst_shard")
-        for name, size in [("folio",(1536,1024)), ("illuminations",(1254,1254))]:
+        for name, size in [("folio",(320,236)), ("illuminations",(96,96))]:
             file = ASSETS / "textures/gui/plinth" / (name+".png")
             import struct
             self.assertEqual(struct.unpack(">II",file.read_bytes()[16:24]),size)
-            self.assertTrue(read(Path(str(file)+".mcmeta"))["texture"]["blur"])
+            self.assertFalse(read(Path(str(file)+".mcmeta"))["texture"]["blur"])
 
     def test_storage_and_station_identity(self):
         lang = read(ASSETS / "lang/en_us.json")

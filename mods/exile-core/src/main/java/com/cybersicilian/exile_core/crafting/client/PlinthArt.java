@@ -3,8 +3,6 @@ package com.cybersicilian.exile_core.crafting.client;
 import com.cybersicilian.exile_core.crafting.HeartbloodMessages.Action;
 import com.cybersicilian.exile_core.ui.client.dusk.Dusk;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.resources.ResourceLocation;
 
@@ -22,46 +20,11 @@ final class PlinthArt {
     static void book(GuiGraphics g,int x,int y) {
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
-        g.blit(BOOK,x,y,320,236,0,0,1536,1024,1536,1024);
+        g.blit(BOOK,x,y,320,236,0,0,320,236,320,236);
         RenderSystem.disableBlend();
     }
 
     static void emblem(GuiGraphics g,int x,int y,int size,Action action) {
-        var symbol=switch(action) {
-            case STAR_HASTE -> Items.IRON_INGOT;
-            case STAR_SPEED -> Items.SUGAR;
-            case STAR_LEAP -> Items.FEATHER;
-            case STAR_GUARD -> Items.COPPER_INGOT;
-            case STAR_MIGHT -> Items.BLAZE_POWDER;
-            case STAR_RENEWAL -> Items.HONEYCOMB;
-            case FROST_THORN -> Items.SNOWBALL;
-            case GALE_NAIL -> Items.FEATHER;
-            case BELL_BRAND -> Items.BELL;
-            case OWL_EYE -> Items.GOLDEN_CARROT;
-            case DEEP_PICK -> Items.DEEPSLATE_TILES;
-            case FORKED_SKY -> Items.LIGHTNING_ROD;
-            case RED_BRIAR -> Items.SWEET_BERRIES;
-            case HOLLOW_BELL -> Items.ECHO_SHARD;
-            case RALLY -> Items.GOLD_BLOCK;
-            case WHITE_ASH -> Items.WHITE_TULIP;
-            case BATTLE -> Items.IRON_SWORD;
-            case PEACE -> Items.LILY_OF_THE_VALLEY;
-            default -> null;
-        };
-        if (symbol!=null) {
-            int radius=size/2;
-            for(int n=0;n<8;n++) {
-                double a=n*Math.PI/4;
-                diamond(g,x+(int)(radius*Math.cos(a)),y+(int)(radius*Math.sin(a)),size/26,opaque(n%2==0 ? Dusk.GILT : ink(action)));
-            }
-            float scale=size/22f;
-            g.pose().pushPose();
-            g.pose().translate(x,y,0);
-            g.pose().scale(scale,scale,1);
-            g.renderItem(new ItemStack(symbol),-8,-8);
-            g.pose().popPose();
-            return;
-        }
         int i=switch(action) {
             case STORM_SIGHT -> 0;
             case FEATHERFALL -> 1;
@@ -78,12 +41,29 @@ final class PlinthArt {
             case HEART_WARD -> 12;
             case IRON_OATH -> 13;
             case TEMPEST -> 14;
-            default -> 15;
+            case NONE, CANCEL, REFRESH -> 15;
+            case FROST_THORN -> 16;
+            case GALE_NAIL -> 17;
+            case BELL_BRAND -> 18;
+            case OWL_EYE -> 19;
+            case DEEP_PICK -> 20;
+            case FORKED_SKY -> 21;
+            case RED_BRIAR -> 22;
+            case HOLLOW_BELL -> 23;
+            case RALLY -> 24;
+            case WHITE_ASH -> 25;
+            case STAR_HASTE -> 26;
+            case STAR_SPEED -> 27;
+            case STAR_LEAP -> 28;
+            case STAR_GUARD -> 29;
+            case STAR_MIGHT -> 30;
+            case STAR_RENEWAL -> 31;
+            case BATTLE -> 32;
+            case PEACE -> 33;
         };
-        int u=i%4*314, v=i/4*314;
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
-        g.blit(ATLAS,x-size/2,y-size/2,size,size,u+3,v+3,307,307,1254,1254);
+        g.blit(ATLAS,x-size/2,y-size/2,size,size,i%6*16,i/6*16,16,16,96,96);
         RenderSystem.disableBlend();
     }
 
@@ -118,17 +98,19 @@ final class PlinthArt {
         g.fill(x,y,x+1,y+6,gold);
         g.fill(x-3,y+5,x+4,y+6,gold);
         for(int i=0;i<6;i++) {
-            int w=5-i*i/5;
+            int w=i<3 ? 5 : 7-i;
             g.fill(x-w,y-5+i,x+w+1,y-4+i,gold);
-            if(i>0 && w>0) g.fill(x-w+1,y-5+i,x+w,y-4+i,opaque(full ? i==1 ? ROSE : Dusk.HEALTH : Dusk.SLOT));
+            if(i>0) g.fill(x-w+1,y-5+i,x+w,y-4+i,opaque(full ? i==1 ? ROSE : Dusk.HEALTH : Dusk.SLOT));
         }
+        g.fill(x-4,y-5,x-1,y-4,opaque(Dusk.GILT_HI));
+        g.fill(x-2,y+4,x+3,y+5,gold);
         if(full) diamond(g,x-3+(int)(t/4)%7,y-4,0,opaque(Dusk.TEXT));
     }
 
     static void ribbon(GuiGraphics g,int x,int y,int w,int h,boolean lit) {
         for(int i=0;i<h;i++) {
-            int cut=Math.max(0,4-Math.min(i,h-1-i));
-            int color=i==0 || i==h-1 ? Dusk.GILT : lit ? 0x9B2C2D : 0x681921;
+            int cut=Math.max(0,3-Math.min(i,h-1-i));
+            int color=i==0 ? Dusk.GILT : i==1 ? 0xBC4736 : i>=h-2 ? 0x471228 : lit ? 0x9B2C2D : 0x741C2C;
             g.fill(x+cut,y+i,x+w-cut,y+i+1,opaque(color));
         }
     }

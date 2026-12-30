@@ -210,12 +210,12 @@ rite spends its own blood, sacrifice and Resonance. The reusable well items stay
 
 | Layer | Aura | Far / near | Blood | Offhand sacrifice | Resonance |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Haste | TFT / CAC | 1 | — | 18 over 3s |
-| 1 | Speed | FAF / LCL | 1 | — | 18 over 3s |
-| 2 | Jump Boost | FCF / FAF | 2 | 1 × feather | 26 over 4s |
-| 2 | Resistance | CFC / TAT | 2 | 1 × copper ingot | 30 over 4.5s |
-| 3 | Strength | BFB / GAG | 3 | 2 × blaze powder | 40 over 5.5s |
-| 4 | Regeneration | DFD / GWG | 4 | 3 × honeycomb | 52 over 7s |
+| 1 | Haste | zFz / CAC | 1 | — | 18 over 3s |
+| 1 | Speed | FsF / LCL | 1 | — | 18 over 3s |
+| 2 | Jump Boost | FaF / FAF | 2 | 1 × arcane essence | 26 over 4s |
+| 2 | Resistance | CFC / TdT | 2 | 1 × brass ingot | 30 over 4.5s |
+| 3 | Strength | xFx / GAG | 3 | 2 × cinder flour | 40 over 5.5s |
+| 4 | Regeneration | pFp / GjG | 4 | 3 × mana powder | 52 over 7s |
 
 Forks of light jump from the horns to the casting seal or the beam. Each rite traces its own sign over the basin and in the open book during channeling.
 The beam previews the rite as you channel. Cancel to restore the previous light. The moving sign
@@ -242,35 +242,46 @@ the basin, set one focus per well in the far row and then the near row. Gilt mar
 C is copper ingot, A amethyst shard, F feather, S snowball, K kelp, D dandelion, B blaze powder,
 I ink sac and G gold ingot, N bone, W wheat, T iron ingot and L lapis lazuli. The school must be open even when the layer is complete.
 
+The additional letters refer to these reusable materials. Use the item pictured in the book.
+The wells keep their contents. Channeling costs Resonance, and a completed rite spends blood and the listed offhand sacrifice.
+
+| Mod | Well key and material |
+| --- | --- |
+| Ars Nouveau | `g` air essence, `j` water essence, `m` magebloom fiber, `n` source gem, `s` sourceberry, `x` fire essence |
+| Botania | `o` mana pearl, `p` pink mystical petal, `u` blue mystical petal, `v` manasteel ingot, `w` white mystical petal, `y` yellow mystical petal |
+| Iron’s Spells ’n Spellbooks | `a` arcane cloth, `d` divine pearl, `e` arcane essence, `f` frozen bone, `i` permafrost shard, `l` lightning bottle |
+| Create | `U` brass nugget, `c` cinder flour, `q` rose quartz, `r` polished rose quartz, `t` brass ingot, `z` zinc ingot |
+| Exile Core | `b` congealed blood, `h` raw hide, `k` rock salt |
+
 | Tier | Rite | School | Far / near | Blood | Offhand sacrifice | Resonance |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | Storm Sight | lightning | CAC / FAF | 1 | — | 16 over 3s |
 | 1 | Featherfall | evocation | FAF / CAC | 1 | — | 12 over 2.5s |
-| 1 | Windstep | evocation | FCF / ACA | 1 | — | 14 over 2.5s |
-| 1 | Moon Hound | evocation | NFN / ACA | 1 | — | 20 over 4s |
-| 1 | Sunbreak | lightning | DFD / CGC | 1 | — | 20 over 4s |
-| 2 | Rime Bind | ice | SAS / FCF | 2 | 1 × snowball | 24 over 4s |
-| 2 | Tide Lung | nature | KFK / ACA | 2 | 1 × pufferfish | 24 over 3.5s |
-| 2 | Bloom | holy | DFD / ACA | 2 | 1 × honeycomb | 28 over 4.5s |
-| 2 | Rain Song | nature | KFK / WCW | 2 | 1 × lapis lazuli | 28 over 5s |
-| 2 | Soul Stitch | holy | NAN / FIF | 2 | 1 × amethyst shard | 32 over 5s |
-| 3 | Cinder Skin | fire | BFB / CAC | 3 | 2 × magma cream | 36 over 5s |
-| 3 | Night Veil | evocation | IFI / ACA | 3 | 2 × phantom membrane | 38 over 5s |
-| 3 | Heart Ward | blood | GFG / CAC | 4 | 2 × congealed blood | 44 over 6s |
-| 3 | Iron Oath | evocation | TFT / TNT | 4 | 2 × iron ingot | 48 over 6s |
-| 3 | Tempest | lightning | CLC / FAF | 4 | 2 × gold ingot | 46 over 6s |
-| 3 | Battle | blood | TNT / BFB | 3 | 2 × blaze powder | 48 over 6s |
-| 3 | Peace | holy | DFD / WAW | 3 | 2 × honeycomb | 48 over 6s |
-| 4 | Frost Thorn | ice | SFS / TAT | 4 | 3 × snowball | 48 over 7s |
-| 4 | Gale Nail | evocation | FCF / TAT | 4 | 3 × feather | 48 over 7s |
-| 4 | Bell Brand | lightning | GCG / FLF | 4 | 3 × gold ingot | 52 over 7s |
-| 4 | Owl Eye | nature | IFI / NAN | 4 | 3 × golden carrot | 46 over 7s |
-| 4 | Deep Pick | evocation | TAT / CFC | 4 | 3 × iron ingot | 50 over 7s |
-| 5 | Forked Sky | lightning | LCL / AFA | 4 | 4 × amethyst shard | 64 over 8s |
-| 5 | Red Briar | blood | NBN / GFG | 4 | 4 × congealed blood | 68 over 8s |
-| 5 | Hollow Bell | eldritch | INI / FTF | 4 | 4 × echo shard | 60 over 8s |
-| 5 | Rally | holy | GTG / DFD | 4 | 4 × gold ingot | 64 over 8s |
-| 5 | White Ash | holy | DBD / AFA | 4 | 4 × honeycomb | 56 over 8s |
+| 1 | Windstep | evocation | FaF / ACA | 1 | — | 14 over 2.5s |
+| 1 | Moon Hound | evocation | NFN / AhA | 1 | — | 20 over 4s |
+| 1 | Sunbreak | lightning | yFy / CUC | 1 | — | 20 over 4s |
+| 2 | Rime Bind | ice | fAf / FCF | 2 | 1 × permafrost shard | 24 over 4s |
+| 2 | Tide Lung | nature | KFK / AkA | 2 | 1 × raw cod slice | 24 over 3.5s |
+| 2 | Bloom | holy | pFp / ACA | 2 | 1 × sourceberry | 28 over 4.5s |
+| 2 | Rain Song | nature | uFu / WCW | 2 | 1 × rock salt | 28 over 5s |
+| 2 | Soul Stitch | holy | NeN / FIF | 2 | 1 × amethyst shard | 32 over 5s |
+| 3 | Cinder Skin | fire | cFc / CAC | 3 | 2 × fire essence | 36 over 5s |
+| 3 | Night Veil | evocation | IFI / mCm | 3 | 2 × common ink | 38 over 5s |
+| 3 | Heart Ward | blood | GFG / CrC | 4 | 2 × congealed blood | 44 over 6s |
+| 3 | Iron Oath | evocation | TFT / vNv | 4 | 2 × mana powder | 48 over 6s |
+| 3 | Tempest | lightning | ClC / FAF | 4 | 2 × arcane essence | 46 over 6s |
+| 3 | Battle | blood | TbT / BFB | 3 | 2 × cinder flour | 48 over 6s |
+| 3 | Peace | holy | wFw / WAW | 3 | 2 × sourceberry | 48 over 6s |
+| 4 | Frost Thorn | ice | iFi / TAT | 4 | 3 × frozen bone | 48 over 7s |
+| 4 | Gale Nail | evocation | FgF / TAT | 4 | 3 × magebloom fiber | 48 over 7s |
+| 4 | Bell Brand | lightning | GtG / FLF | 4 | 3 × brass ingot | 52 over 7s |
+| 4 | Owl Eye | nature | IFI / NnN | 4 | 3 × sourceberry | 46 over 7s |
+| 4 | Deep Pick | evocation | TqT / CFC | 4 | 3 × zinc ingot | 50 over 7s |
+| 5 | Forked Sky | lightning | LtL / nFn | 4 | 4 × air essence | 64 over 8s |
+| 5 | Red Briar | blood | NxN / GFG | 4 | 4 × congealed blood | 68 over 8s |
+| 5 | Hollow Bell | eldritch | IoI / FTF | 4 | 4 × echo shard | 60 over 8s |
+| 5 | Rally | holy | GTG / wFw | 4 | 4 × divine pearl | 64 over 8s |
+| 5 | White Ash | holy | wcw / dFd | 4 | 4 × mana powder | 56 over 8s |
 
 Touch the basin with an **amethyst shard** to sound the pattern without opening the book.
 The shard stays in your hand. Touch again to cancel. Use the book for Soul Stitch so you can
@@ -398,7 +409,10 @@ livestock, tame companions, servants or bosses. A captive gives blood only. Soul
 requires a player kill on the dais.
 
 Edit the pattern, power, costs, sacrifices and layer materials in
-`exile/multiblocks/heartblood_circle.json`. The book reads course materials from the server.
+`exile/multiblocks/heartblood_circle.json`. The server resolves each well and sacrifice before sending the book.
+An item ID is required as written. For an object with `item` and `fallback`, the fallback applies
+only if the main item is missing from the registry. It cannot substitute for a missing stack.
+Regenerate the book textures with `python3 tools/gui/cairn_folio.py`.
 The server logic lives in `crafting/HeartbloodCircle`, `HeartbloodLayout`, `CairnWatch` and `RitualRules`.
 Regenerate the hearth tiles with `python3 tools/multiblocks/heartblood.py` and the body with
 `python3 tools/multiblocks/formed_models.py`.
