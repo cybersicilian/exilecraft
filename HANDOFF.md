@@ -64,7 +64,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-**2026-12-30 · Living Finance [#3820](https://github.com/cybersicilian/exilecraft/issues/3820)** · [Fund quarantine supplies and give mine grants a staffed, risky first shift](docs/finance/implementation-3820.md). 159 Java groups, 62 Python checks and responsive Worker passed. Hosted writes blocked. Verify paired play and real realm turns with #3838.
+**2026-12-30 · Living Finance [#3820](https://github.com/cybersicilian/exilecraft/issues/3820)** · [Let common owners elect a board and keep crowded registers playable](docs/finance/implementation-3820.md). 166 Java groups, 63 Python checks and responsive Worker passed. Verified all 512 orders and 256 contracts round-trip. Hosted writes blocked. Check matched controls in #3838.
 
 **2026-12-30 · #3709** · .8/.9 traits and lighting off. Private [sprite storage](docs/state-memory.md#pixel-access-after-model-upload) and [state thresholds](docs/state-memory.md#block-state-break-even-points). Check reads, frames and RAM via #3750.
 

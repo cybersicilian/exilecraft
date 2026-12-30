@@ -24,7 +24,7 @@ public final class DeskNet {
         static final Type<Reply> TYPE=new Type<>(ExileCommons.id("finance_statement"));
         static final StreamCodec<ByteBuf,Reply> CODEC=StreamCodec.composite(
             ByteBufCodecs.stringUtf8(36),Reply::window,ByteBufCodecs.BOOL,Reply::open,
-            ByteBufCodecs.stringUtf8(230000),Reply::statement,ByteBufCodecs.stringUtf8(2048),Reply::message,
+            ByteBufCodecs.stringUtf8(TradingDesk.WIRE_LIMIT),Reply::statement,ByteBufCodecs.stringUtf8(2048),Reply::message,
             ByteBufCodecs.stringUtf8(36),Reply::receipt,Reply::new);
         public Type<Reply> type() { return TYPE; }
     }

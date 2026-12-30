@@ -13,7 +13,7 @@ from test_delivery import worker
 from world_economy import project
 
 
-def check(path, filings, contracts, works, inspect=False, credit=None, circles=(), assay=None, cascade=None, squeeze=None, hire=None, group=None, bridge=None, court=None, crown=None, timeseries=None, probate=None, marine=None, week=None, labour=None, ground=None, staff=None, hunt=None, output=None, outfit=None):
+def check(path, filings, contracts, works, inspect=False, credit=None, circles=(), assay=None, cascade=None, squeeze=None, hire=None, group=None, bridge=None, court=None, crown=None, timeseries=None, probate=None, marine=None, week=None, labour=None, ground=None, staff=None, hunt=None, output=None, outfit=None, ballot=None):
     world = secrets.token_urlsafe(48)
     report = dict(day=2, date=0, minute=800, distance=1250, online=[1,8], saved=1, weather='Clear', totals=[1,1,1],
                   sites=[dict(name='Salt Bay', kind='Village', day=1)], events=[], items=[],
@@ -349,6 +349,23 @@ def check(path, filings, contracts, works, inspect=False, credit=None, circles=(
             print("PASS treasury charter, bank service, no government identity, hidden realm and wrong charter rejection",flush=True)
             if inspect:
                 subprocess.run(["node",inspect,site],check=True,env=dict(os.environ,CROWN="1"))
+        if ballot:
+            report["day"]=1
+            market=dict(town,filings=ballot)
+            e=project(dict(day=1,towns=[market,dict(market,x=32,id="hidden")]),report,{})
+            entries=e["finance"]
+            assert len(entries)==2 and put(entries)==204
+            assert not any(k in json.dumps(e) for k in ("private","p-backer","p-founder","slate","p-nominee","hidden"))
+            assert entries[1]["meeting"]==[3,1] and entries[1]["common"]["issued"]==5
+            for meeting in ([1],[0,0],[True,1],[1,2],[6,0],[3,1,2],{"turnout":1},None):
+                altered=ballot[1]|dict(meeting=meeting)
+                assert put([altered|dict(market=0)])==400
+                assert "finance" not in project(dict(day=1,towns=[dict(town,filings=[altered])]),report,{})
+            assert put([entries[1]|dict(failed=True)])==400
+            assert put(entries)==204
+            print("PASS minority coalition, aggregate turnout and policy only, invalid votes and hidden shareholders rejected",flush=True)
+            if inspect:
+                subprocess.run(["node",inspect,site],check=True,env=dict(os.environ,BALLOT="1"))
         if outfit:
             report["day"]=2
             local=dict(town,filings=outfit)
@@ -553,4 +570,5 @@ if __name__ == '__main__':
               next((json.loads(line[6:]) for line in lines if line.startswith("STAFF ")), None),
               next((json.loads(line[5:]) for line in lines if line.startswith("HUNT ")), None),
               next((json.loads(line[6:]) for line in lines if line.startswith("YIELD ")), None),
-              next((json.loads(line[7:]) for line in lines if line.startswith("OUTFIT ")), None))
+              next((json.loads(line[7:]) for line in lines if line.startswith("OUTFIT ")), None),
+              next((json.loads(line[7:]) for line in lines if line.startswith("BALLOT ")), None))

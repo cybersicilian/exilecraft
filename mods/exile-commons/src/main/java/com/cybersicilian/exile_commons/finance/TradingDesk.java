@@ -7,6 +7,8 @@ import static java.lang.Math.*;
 /** A single character's branch statement. Never send the clearing book to a client. */
 public final class TradingDesk {
     private TradingDesk() {}
+    public static final int WIRE_LIMIT=230_000;
+    private static final BoundedJson WIRE=new BoundedJson(WIRE_LIMIT,2*1024*1024);
     public record Level(long price,long size,int venue,int divisor) {}
     public record Tick(long day,long price,long size) {}
     public record Week(long start,long end,long cash) {
@@ -17,7 +19,7 @@ public final class TradingDesk {
         }
     }
     public record Stock(String asset,String name,Trade kind,long issued,long owned,long free,long paid,long earnings,
-                        boolean director,boolean closed,int scale,long work,List<Level> bids,List<Level> asks,List<Tick> tape,Week week) {}
+                        boolean director,boolean closed,int scale,long work,List<Level> bids,List<Level> asks,List<Tick> tape,Week week,Ballot.Notice board) {}
     public record Resting(int id,String asset,boolean bid,long units,long limit,long day,int venue) {}
     public record Claim(int id,String asset,String kind,long units,long strike,long premium,long end,
                         String issuer,boolean writer,boolean holder,boolean live,long ask,long collateral,long margin,long deadline,boolean directed,long counter,long counterFee,String evidence,long prepaid) {
@@ -99,6 +101,14 @@ public final class TradingDesk {
                             Map<String,Long> quotes,Map<String,Long> stores,List<String> history,List<Integer> writs,boolean hearing,
                             long subscription,List<Integer> registrars,List<String> heirs,String voice,List<String> recoveries,List<String> reports,int receiving,List<Performance.Return> returns,List<ReceiverSales.Lot> lots,boolean officer,boolean house,int trustee,List<Integer> trustees,String notice,
                             List<String> weekReports,MarketGround.View ground,DeskStaff.Pending assignment,List<DeskStaff.Role> roles,Visit visit) {
+        public Stock common(Stock selected) {
+            String key="c"+selected.asset().substring(1);
+            return stocks.stream().filter(s->s.asset().equals(key)).findFirst().orElseThrow();
+        }
+        public Stock preferred(Stock selected) {
+            String key="p"+selected.asset().substring(1);
+            return stocks.stream().filter(s->s.asset().equals(key)).findFirst().orElse(null);
+        }
         public String weekDetails(Stock stock) {
             require(stock.week()!=null,"Both closing prices are required");
             String observations=weekReports==null || weekReports.isEmpty()?"No local reports filed.":String.join("\n",weekReports);
@@ -107,13 +117,9 @@ public final class TradingDesk {
         }
         public boolean readOnly() { return notice!=null && !notice.isEmpty(); }
         public boolean equityOnly() { return house && account==0; }
-        public String encode() {
-            String json=JSON.toJson(this);
-            require(json.length()<=230_000,"Statement too large. Read the paged register.");
-            return json;
-        }
+        public String encode() { return WIRE.encode(JSON.toJson(this)); }
     }
-    public static Statement read(String json) { return JSON.fromJson(json,Statement.class); }
+    public static Statement read(String json) { return JSON.fromJson(WIRE.decode(json),Statement.class); }
     static void flow(Exchange b,String who,long cost,long sale,long dividend,long premium) {
         if(HouseBooks.records(who)) b.flows.merge(who,new Flows(cost,sale,dividend,premium),Flows::plus);
     }
@@ -171,7 +177,8 @@ public final class TradingDesk {
             stocks.add(new Stock(asset,name,f.kind,issued,owners.getOrDefault(who,0L),
                     b.get(who,asset),f.paid,f.earnings(),account==0 && b.manages(principal,f.id),f.failed,
                     f.scale,f.work==null?0:f.work.budget(),
-                    Venues.levels(b,asset,true),Venues.levels(b,asset,false),ticks,b.history.week(b,asset)));
+                    Venues.levels(b,asset,true),Venues.levels(b,asset,false),ticks,b.history.week(b,asset),
+                    prefix.equals("c")?f.ballot.notice(b,f,who,owners,notice!=null && !notice.isEmpty()):null));
         }
         var orders=b.orders.values().stream().filter(o->o.who().equals(who))
                 .map(o->new Resting(o.id(),o.asset(),o.bid(),o.units(),o.price(),o.day(),o.venue())).toList();
@@ -336,13 +343,8 @@ public final class TradingDesk {
             case "retain" -> note="Suspend automatic dividends until a distribution is ordered.";
             case "elect" -> {
                 int id=(int)number(a[1]);
-                Firm firm=after.firm(id);
-                String candidate=firm.votes.get(who);
-                long votes=after.owners("c"+id).entrySet().stream()
-                    .filter(e->candidate.equals(firm.votes.get(e.getKey()))).mapToLong(Map.Entry::getValue).sum();
-                note=votes+" of "+after.issued("c"+id)+" common votes. "+
-                    (firm.director.equals(before.firm(id).director)?"Director unchanged.":
-                    "Replaces the director now. The new board can trade and borrow for this charter.");
+                title="Director Election · Charter #"+id;
+                note=Ballot.preview(before,after,id,who,a);
             }
             case "cancel" -> {
                 var o=before.orders.get((int)number(a[1]));

@@ -34,6 +34,7 @@ public final class Exchange {
         News news = News.CHARTER;
         long newsDay;
         Map<String,String> votes = new TreeMap<>();
+        final Ballot ballot=new Ballot();
         String key() { return "f"+id; }
         long earnings() { return income-wages-inputs-fees; }
         void report(News event, long day) { news = event; newsDay = day; }
@@ -119,7 +120,7 @@ public final class Exchange {
         x.holdings.replaceAll((key,assets)->new TreeMap<>(assets));
         x.heirs=new TreeMap<>(x.heirs);
         x.quotes=new TreeMap<>(x.quotes);
-        for(Firm f:x.firms.values()) f.votes=new TreeMap<>(f.votes);
+        for(Firm f:x.firms.values()) { f.votes=new TreeMap<>(f.votes); f.ballot.restore(); }
         x.projects.restore();
         x.ground.restore();
         x.branches.restore();
@@ -201,6 +202,7 @@ public final class Exchange {
         require(firms.size()<=64 && orders.size()<=512 && deals.size()<=256 && holdings.size()<=4096,"Register full");
         for(var h:holdings.values()) for(long v:h.values()) require(v>0,"Bad custody");
         for(var f:firms.values()) {
+            f.ballot.reconcile(this,f);
             Improvements.audit(this,f);
             DeskStaff.audit(this,f);
             require(f.association==null || f.association.kind==f.kind,"Invalid charter affiliation");
@@ -353,6 +355,7 @@ public final class Exchange {
             units-=size;
         }
         if(units>0) orders.put(id,new Order(id,who,asset,buy,limit,units,day,restAt));
+        if(asset.startsWith("c")) f.ballot.reconcile(this,f);
     }
     void cancel(String who,int id) {
         Order o=orders.get(id);
@@ -379,19 +382,7 @@ public final class Exchange {
         return total(asset)-owners(asset).getOrDefault("f"+asset.substring(1),0L);
     }
     void elect(String voter,Firm f,String candidate) {
-        Map<String,Long> register=owners("c"+f.id);
-        require(register.containsKey(voter)&&register.containsKey(candidate)&&!candidate.equals(f.key()),"Only common holders stand");
-        if(candidate.startsWith("f")) {
-            Firm office=firm(Integer.parseInt(candidate.substring(1)));
-            require(office.kind==Trade.CORPORATION && CorporateControl.eligible(f),"Only a holding corporation can stand for an operating charter");
-        }
-        f.votes.put(voter,candidate);
-        long votes=register.entrySet().stream().filter(e->candidate.equals(f.votes.get(e.getKey()))).mapToLong(Map.Entry::getValue).sum();
-        if(votes*2>issued("c"+f.id) && !f.director.equals(candidate)) {
-            CorporateControl.revoke(this,f);
-            entry(f.key(),"New director · "+votes+" common votes. The chair is vacant only between signatures.");
-            f.director=candidate; f.report(News.ELECTION,day);
-        }
+        f.ballot.cast(this,f,voter,candidate,Ballot.Policy.CURRENT);
     }
     void dividend(Firm f) {
         long available=min(free(f),f.earnings()-f.paid);
@@ -653,8 +644,7 @@ public final class Exchange {
                 case "cancel" -> cancel(actor,(int)number(a[1]));
                 case "elect" -> {
                     Firm f=firm((int)number(a[1]));
-                    require(a.length==2 || a.length==3 && a[2].equals("incumbent"),"Choose yourself or the incumbent");
-                    elect(actor,f,a.length==3?f.director:actor);
+                    f.ballot.sign(this,f,actor,a);
                 }
                 case "dividend","retain","expand","halt","merge" -> {
                     Firm f=firm((int)number(a[1]));

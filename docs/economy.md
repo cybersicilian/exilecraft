@@ -714,6 +714,14 @@ Land the final blow on a quarry of Act IV or higher to recover the full bounty. 
 
 Open **7d** in Stocks or **Basis** in Portfolio → Returns to see the two closes, dividends and local reports filed between the closes. In the Explorer, expand **Reports** beside the return. A warehouse clerk can swear to the missing barrels. The clerk cannot swear why someone sold the mill.
 
+**Director Elections.** In **Stocks → Register**, read how many common and preferred shares are outstanding, how many other charters own, and your own total including pledged shares and open offers. Open **Details** for costs, reserves and debts. Unissued shares and preferred shares have no vote.
+
+Common holders can back the incumbent, support another nominee or stand. **Retain Earnings** keeps the profits in the charter. **Resume Dividends** restores the five-day distribution of available surplus. Each account votes its whole common stake. Exactly half is a tie. A majority changes signing authority immediately. Review the effect before signing.
+
+A nomination is known by its local number. Changing your platform releases its supporters. **Withdraw** ends your candidacy. **Abstain** withdraws your vote. Offering shares for sale leaves you on the register until a buyer takes them. After you sell your last common share you must vote again if you return.
+
+Workers may favour reinvestment. A co-resident spouse may join a campaign. Banks and funds can back a paying charter if it can afford the distribution. The public **Ownership** report gives total votes and current policy. “The minutes are public. The minutes before the meeting cost extra.”
+
 **Trading History.** Stocks shows up to 16 closes per share class. The Explorer keeps up to 28 trading days. Gold dots show closing prices, blue bars show volume and New counts shares sold by the issuer. Days without a trade are skipped. A stale close can still set short collateral. The options table records premiums actually paid to charter writers, even after expiry. A premium buys the right to exercise. “The right to regret the purchase remains free.”
 
 **Customer Shares.** With **Investor**, crouch and use a gem bead on a shopkeeper. Review the bead’s value and your share of sales before signing. The town takes one bead of that denomination. Each right pays one percent of that keeper’s gross sales. It carries no vote or resale value. **Portfolio → Positions** shows your share, whole beads ready and amounts still due. The counter can sell ten rights in all. Crouch and use an empty hand to collect whole beads. A mediator may settle a quarrel first. Fractions stay with that customer and keeper. A trader who moves takes the book along.

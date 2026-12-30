@@ -7,7 +7,7 @@ import net.minecraft.core.BlockPos;
 import static com.cybersicilian.exile_commons.world.FinanceAccess.*;
 
 /** No live player, world or inventory. Call the exact quote, signature preflight,
- * settlement and private statement path with a counted handoff of one coin. */
+ * settlement and private statement path with a counted handoff of one bead. */
 public final class ShopOfferCheck {
     private static final UUID A=new UUID(0,17), B=new UUID(0,18), K=new UUID(0,19), W=new UUID(0,20);
     private static void refused(Runnable r) {
@@ -28,7 +28,7 @@ public final class ShopOfferCheck {
         Runnable take=()->hand[0]-=100;
         var offer=ShopOffer.quote(LOCAL,A,keeper,100,market.treasury());
         var review=offer.review("Sprig");
-        assert review.contains("100 beads") && review.contains("0% → 1%") && review.contains("No sales") && review.contains("Sprig");
+        assert review.contains("one gem bead") && review.contains("100 garnets") && review.contains("0% → 1%") && review.contains("No sales") && review.contains("Sprig");
         assert keeper.haggles.isEmpty() && book.revision==0 && market.treasury()==2;
         refused(()->book.requireTradingDay(9,false));
         refused(()->book.requireTradingDay(8,true));

@@ -21,8 +21,8 @@ import static com.cybersicilian.exile_commons.world.SettlementData.Town;
 record ShopOffer(Terms terms,ItemStack coin) {
     record Terms(UUID customer,UUID keeper,long price,int owned,int issued) {
         String review(String name) {
-            return "Shop Receipts · "+name+"\nPay one coin from your hand worth "+price+
-                (price==1?" bead.":" beads.")+" The town keeps it.\nYour share of this keeper’s gross sales "+
+            return "Shop Receipts · "+name+"\nPay one gem bead from your hand worth "+price+
+                (price==1?" garnet.":" garnets.")+" The town keeps it.\nYour share of this keeper’s gross sales "+
                 owned+"% → "+(owned+1)+"% · "+(issued+1)+" of 10 sold.\n"+
                 "Use an empty hand while crouching to collect whole beads. No votes, resale or refund. "+
                 "No sales means no income. Payments end if the keeper dies.";
@@ -30,7 +30,7 @@ record ShopOffer(Terms terms,ItemStack coin) {
     }
     static Terms quote(FinanceAccess access,UUID customer,Townsperson keeper,long price,long treasury) {
         access.requireSettlement();
-        require(price>0,"Hold a coin the town accepts");
+        require(price>0,"Hold a gem bead the town accepts");
         Math.addExact(price,treasury);
         int issued=0;
         for(var claim:keeper.haggles.values()) {
@@ -85,7 +85,7 @@ record ShopOffer(Terms terms,ItemStack coin) {
         return new ShopOffer(terms,hand.copyWithCount(1));
     }
     static void confirm(Terms quoted,Terms actual,boolean sameCoin) {
-        require(sameCoin && quoted.equals(actual),"The shop, holder, coin or number sold changed. Review again.");
+        require(sameCoin && quoted.equals(actual),"The shop, holder, bead or number sold changed. Review again.");
     }
     /** No client input can choose a customer, a keeper or the value of the hand. */
     static void settle(FinanceAccess access,Town town,Townsperson keeper,Terms terms,UUID customer,

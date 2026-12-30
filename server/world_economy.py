@@ -254,6 +254,11 @@ def filings(town, day, goods):
                 and a['wages']==award//4 and a['restitution']==(award//3 if result=='KIN' else award//6 if result=='HEARING' else 0))
 
     def ownership(f):
+        if 'meeting' in f:
+            m=f['meeting']
+            if (f['failed'] or not isinstance(m,list) or len(m)!=2 or not count(m[0],f['common']['issued'])
+                    or not count(m[1],1) or not (m[0] or m[1])):
+                return False
         if 'corporate' not in f:
             return True
         c=f['corporate']
@@ -414,7 +419,7 @@ def filings(town, day, goods):
     seen = set()
     accepted=[]
     for f in rows[:64]:
-        if not isinstance(f, dict) or set(f) - {'basket','desk','project','incidents','corporate','counter','voyage','events','steward','plant','charter','proceeds','parent','advance','probate','ground','shift'} != set(FIGURES) | {
+        if not isinstance(f, dict) or set(f) - {'basket','desk','project','incidents','corporate','counter','voyage','events','steward','plant','charter','proceeds','parent','advance','probate','ground','shift','meeting'} != set(FIGURES) | {
                 'id', 'kind', 'news', 'newsDay', 'failed', 'common', 'preferred', 'terms'}:
             continue
         if (price(f['id']) and f['id'] <= 999999999 and f['id'] not in seen

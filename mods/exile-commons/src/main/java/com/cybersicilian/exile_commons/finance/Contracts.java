@@ -324,6 +324,10 @@ final class Contracts {
         b.shortSales.remove(d.id);
         b.deals.remove(d.id); b.invited.remove(d.id); b.calls.remove(d.id);
         b.resale.remove(d.id); b.basis.remove(d.id); b.lastSale.remove(d.id);
+        if(d.asset.matches("c[0-9]+")) {
+            Firm f=b.firms.get(Integer.parseInt(d.asset.substring(1)));
+            if(f!=null) f.ballot.reconcile(b,f);
+        }
     }
     static void finish(Exchange b,Deal d) {
         refund(b,d);

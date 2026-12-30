@@ -19,7 +19,7 @@ import static org.lwjgl.glfw.GLFW.*;
 /** Keyboard-focusable native controls throughout. All prices, custody and receipts come from the branch. */
 public final class TradingScreen extends Screen {
     private enum Tab { Stocks, Options, Contracts, Portfolio }
-    private enum Sheet { MAIN, PICK, NEW, TICKET, ENTRY, DETAILS, REVIEW, NOTE, ACCOUNTS }
+    private enum Sheet { MAIN, PICK, NEW, TICKET, ENTRY, DETAILS, REVIEW, NOTE, ACCOUNTS, BOARD }
     private record Row(String text,String action,Runnable run,Runnable sell) {
         Row(String text,String action,Runnable run) { this(text,action,run,null); }
     }
@@ -117,7 +117,7 @@ public final class TradingScreen extends Screen {
         if(sheet==Sheet.REVIEW || sheet==Sheet.NOTE) {
             receipt=""; message=""; sheet=returnTo;
         } else if(sheet==Sheet.TICKET) sheet=ticketFrom;
-        else { if(sheet==Sheet.NEW || sheet==Sheet.PICK || sheet==Sheet.ACCOUNTS) page=mainPage; sheet=Sheet.MAIN; }
+        else { if(sheet==Sheet.NEW || sheet==Sheet.PICK || sheet==Sheet.ACCOUNTS || sheet==Sheet.BOARD) page=mainPage; sheet=Sheet.MAIN; }
         rebuildWidgets();
     }
     @Override public void onClose() {
@@ -244,6 +244,7 @@ public final class TradingScreen extends Screen {
         else if(sheet==Sheet.TICKET) edit();
         else if(sheet==Sheet.ENTRY) entry();
         else if(sheet==Sheet.DETAILS) details();
+        else if(sheet==Sheet.BOARD) board();
         else if(sheet==Sheet.NEW) {
             var rows=Products.create(state,stock().asset()).stream().map(f->new Row(f.label(),"Draft",()->ticket(f))).toList();
             table("New Contract · "+account(),rows,24,"No eligible contracts");
@@ -318,7 +319,8 @@ public final class TradingScreen extends Screen {
             }
         }
         paint.add(()->chart(s.tape(),third-8));
-        line(1,148,w-2,"Earnings "+s.earnings()+" · dividends paid "+s.paid()+" · "+(s.director()?"Director":"Holder register"),INK);
+        line(1,148,w-101,"Net "+s.earnings()+" · dividends "+s.paid()+(s.director()?" · Director":""),INK);
+        if(state.common(s).board()!=null) button(w-96,143,96,"Register ›","Ownership and Director Election",()->show(Sheet.BOARD));
         if(state.readOnly()) {
             button(0,162,w/2-1,"View Options",()->{ tab=Tab.Options; category=0; show(Sheet.MAIN); });
             button(w/2+1,162,w/2-1,"Open Orders",()->{ tab=Tab.Portfolio; category=1; show(Sheet.MAIN); });
@@ -346,6 +348,47 @@ public final class TradingScreen extends Screen {
             line(1,207,w-2,"Capacity "+s.scale()+(s.work()>0?" · building fund "+s.work():""),INK);
         button(0,184,w/2-1,"New Contract",()->show(Sheet.NEW));
         button(w/2+1,184,w/2-1,"Open Orders",()->{ tab=Tab.Portfolio; category=1; show(Sheet.MAIN); });
+    }
+    private void board() {
+        var common=state.common(stock());
+        var preferred=state.preferred(stock());
+        var n=common.board();
+        int x=w/2, p=w*3/4;
+        line(2,25,w-4,common.name()+" · "+(common.closed()?"Closed":n.retain()?"Retaining Earnings":"Surplus Dividends"),RED_INK);
+        line(2,40,x,"Share Register",RED_INK);
+        line(x,40,p-x,"Common",RED_INK);
+        if(preferred!=null) line(p,40,w-p,"Preferred",RED_INK);
+        long[] c={common.issued(),n.corporate(),common.issued()-n.corporate(),10-common.issued(),common.owned()};
+        long[] pref=preferred==null?null:new long[]{preferred.issued(),n.preferredCorporate(),preferred.issued()-n.preferredCorporate(),4-preferred.issued(),preferred.owned()};
+        String[] labels={"Outstanding","  Other Charters","  Other Holders","Unissued",
+            state.account()==Integer.parseInt(common.asset().substring(1))?"Yours · Treasury":"Yours · Incl. Pledges"};
+        for(int i=0;i<labels.length;i++) {
+            int y=52+11*i;
+            int ink=i==4?RED_INK:INK;
+            line(2,y,x-3,labels[i],ink);
+            line(x,y,p-x,""+c[i],ink);
+            if(pref!=null) line(p,y,w-p,""+pref[i],ink);
+        }
+        var rows=new ArrayList<Row>();
+        String counts=n.cast()+" / "+common.issued()+" common votes · "+(common.issued()/2+1)+" to elect";
+        String full=common.name()+" · "+counts+"\nCash "+n.cash()+" · reserve "+n.reserve()+" · debt "+n.debt()+
+            "\nWages "+n.wages()+" · inputs "+n.inputs()+" · fees and losses "+n.fees()+
+            "\nNet earnings "+common.earnings()+" · dividends paid "+common.paid()+
+            "\nCommon shares vote even while offered or pledged. Preferred shares have first claim on dividends. " +
+            "The charter’s own unissued shares never vote. Selling your last common share ends your vote and nomination. "+
+            "Changing a nomination releases its supporters. A majority replaces the director immediately."+
+            "\n“Two heads, one vote. See Schedule Hydra for the exception.”";
+        for(var choice:n.choices()) {
+            boolean view=state.readOnly() || choice.signed();
+            rows.add(new Row(choice.label(),state.readOnly()?"Read":choice.action(),()->{
+                if(!view) { preview(choice.order()); return; }
+                returnTo=Sheet.BOARD; message=choice.label()+"\n"+full; reviewPage=0; sheet=Sheet.NOTE; rebuildWidgets();
+            }));
+        }
+        rows.add(new Row("Cash "+n.cash()+" · debt "+n.debt()+" · rules","Details",()->{
+            returnTo=Sheet.BOARD; message=full; reviewPage=0; sheet=Sheet.NOTE; rebuildWidgets();
+        }));
+        table(common.closed()?"Final Register":counts,rows,113,"No common shares issued");
     }
     private void chart(List<Tick> tape,int width) {
         int baseline=top+142;

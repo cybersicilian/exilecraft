@@ -260,6 +260,20 @@ class MarketTest(unittest.TestCase):
         self.town["filings"]=[f | dict(incidents=[hit]*5)]
         self.assertNotIn("finance",project(self.raw,self.report,{}))
 
+    def test_common_meeting(self):
+        q=dict(issued=4,bid=0,ask=0,depth=0,tape=[])
+        f=dict(id=2,kind="SHOP",cash=1,reserve=2,income=0,wages=0,inputs=0,fees=0,debt=0,
+               dividends=0,newsDay=1,news="ELECTION",failed=False,common=q,preferred=q,terms=[])
+        def publish(result):
+            self.town["filings"]=[f|dict(meeting=result)]
+            return project(self.raw,self.report,{}).get("finance",[])
+        for meeting in ([4,0],[2,1],[0,1]):
+            self.assertEqual(publish(meeting)[0]["meeting"],meeting)
+        for missing in (None,"private",{},[],[0,0],[5,1],[3,1,"nominee"],[True,0],[4,False],[1,2]):
+            self.assertFalse(publish(missing))
+        f["failed"]=True
+        self.assertFalse(publish([3,1]))
+
     def test_outfit_and_quarantine(self):
         a=dict(need="OUTFIT",good="tools",units=2,received=1500,day=6,principal=6,interest=1,end=13,
                lender=4,status="FUNDED",repaid=0)

@@ -49,11 +49,16 @@ export function validFinance(e,{list,row,integer}){
     integer(q.depth,0,max)&&amount(q.bid)&&amount(q.ask)&&list(q.tape,7,p=>Array.isArray(p)&&p.length===4&&
       integer(p[0],0,e.day)&&integer(p[1],1,1e12)&&integer(p[2],1,max)&&integer(p[3],0,1))&&validSeries(q,max,e.day,integer);
   return list(e.finance,96,f=>{
-    if(!row(f,["market","id","kind","news","newsDay","failed","common","preferred","terms",...(f&&Object.hasOwn(f,"project")?["project"]:[]),...(f&&Object.hasOwn(f,"desk")?["desk"]:[]),...(f&&Object.hasOwn(f,"basket")?["basket"]:[]),...(f&&Object.hasOwn(f,"incidents")?["incidents"]:[]),...["corporate","counter","voyage","steward","events","plant","charter","proceeds","parent","advance","probate","ground","shift"].filter(k=>f&&Object.hasOwn(f,k)),...figures])||
+    if(!row(f,["market","id","kind","news","newsDay","failed","common","preferred","terms",...(f&&Object.hasOwn(f,"project")?["project"]:[]),...(f&&Object.hasOwn(f,"desk")?["desk"]:[]),...(f&&Object.hasOwn(f,"basket")?["basket"]:[]),...(f&&Object.hasOwn(f,"incidents")?["incidents"]:[]),...["corporate","counter","voyage","steward","events","plant","charter","proceeds","parent","advance","probate","ground","shift","meeting"].filter(k=>f&&Object.hasOwn(f,k)),...figures])||
        !integer(f.market,0,e.markets.length-1)||!integer(f.id,1,999999999))return false;
     const key=f.market+"-"+f.id;
     if(keys.has(key))return false;
     keys.add(key);
+    if(Object.hasOwn(f,"meeting")){
+      const m=f.meeting;
+      if(f.failed||!Array.isArray(m)||m.length!==2||!integer(m[0],0,10)||!integer(m[1],0,1)||
+         !m.some(Boolean)||m[0]>f.common?.issued)return false;
+    }
     if(Object.hasOwn(f,"shift")&&!validShift(f,e.day,integer,row))return false;
     if(Object.hasOwn(f,"ground")&&!validGround(f,e.day,integer,row))return false;
     if(Object.hasOwn(f,"advance")){
@@ -234,7 +239,9 @@ function accounts(f,profit,day){
     ${schedule("Capital",["Beads"],[["Cash",f.cash],["Reserve target",f.reserve],["Debt due",f.debt],
       ["Dividends paid",f.dividends],["Market cap",cap]])}
     ${schedule("Ownership",classes.length===1?["Common"]:["Common","Preferred"],holders)}
-    </div><small>Lifetime totals through day ${fmt(day)}. Market cap requires a trade in each outstanding class within two days. — means unavailable.</small>`;
+    </div>${f.meeting?`<p class="meeting"><b>Director Election</b> · ${f.meeting[0]} of ${f.common.issued} common votes cast<br>
+      ${f.meeting[1]?"Retaining earnings":"Scheduled dividends from available surplus"}. “The minutes are public. The minutes before the meeting cost extra.”</p>`:""}
+    <small>Lifetime totals through day ${fmt(day)}. Market cap requires a trade in each outstanding class within two days. — means unavailable.</small>`;
 }
 function tape(q,day,kind){
   const rows=q.tape.map(([d,p,n,i])=>[i?"Issue":"Resale",d,p,n]);

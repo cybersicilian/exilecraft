@@ -120,6 +120,7 @@ public final class MarketDay {
         }
         var subscribers=local && !c.shut?Associations.organize(b,this,investors):Set.<String>of();
         for(var p:investors) if(!subscribers.contains(p.id)) invest(p,c);
+        if(local && !c.shut) Ballot.institutions(b);
         if(local && !c.shut && !shortage) CorporateControl.invest(b);
         if(local) new InstitutionalOrders(b,c,leanCrop,lots).trade();
         var candidates=new ArrayList<>(people.stream().filter(p->p.fed&&!onDuty.contains(p.id)).toList());
@@ -246,7 +247,7 @@ public final class MarketDay {
                 }
             }
             if(held>0) {
-                b.elect(p.id,f,p.id);
+                if(!c.shut) f.ballot.resident(b,f,p,households,risk);
                 if((p.mood<45 || b.danger>risk+40 || c.day%5==0) && !p.id.equals(f.director)) {
                     b.order(p.id,a,false,1,max(1,b.cash(f.key())/10+1)); break;
                 }

@@ -158,6 +158,26 @@ try {
       await p.close();
       continue;
     }
+    if(process.env.BALLOT){
+      const q=p.locator("[name=q]");
+      await q.fill("Receipted Rat");
+      const issuer=p.locator("#filings details:visible");
+      assert.equal(await issuer.count(),1);
+      if(!await issuer.evaluate(d=>d.open)){
+        await issuer.locator("summary").focus();
+        await p.keyboard.press("Enter");
+      }
+      const meeting=issuer.locator(".meeting");
+      assert.match(await meeting.innerText(),/3 of 5 common votes cast/);
+      assert.match(await meeting.innerText(),/Retaining earnings/);
+      assert(!(await p.locator("body").innerText()).includes("p-backer"));
+      assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+      await meeting.evaluate(el=>el.scrollIntoView({block:"center"}));
+      if(out)await p.screenshot({path:out+"/meeting-"+width+".png"});
+      assert.deepEqual(errors,[]);
+      await p.close();
+      continue;
+    }
     if(process.env.OUTFIT){
       await p.locator("[name=book]").selectOption("Works");
       const row=p.locator("#worksList [data-project]:visible");
